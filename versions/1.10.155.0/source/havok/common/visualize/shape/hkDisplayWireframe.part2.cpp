@@ -55,26 +55,6 @@ DisplayWireframe_14192a4a0* hkDisplayWireframe_ctor(DisplayWireframe_14192a4a0* 
 }
 }   // namespace f4m_14192a4a0
 
-// @f4 0x14192a500
-// hkDisplayWireframe::getWireframeGeometry   hkdisplaywireframe.cpp:18
-namespace f4m_14192a510 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x70];
-    void* m70; // +0x70
-    int m78; // +0x78
-};
-
-void hkArrayBase_append(void*, void*, void*, int);
-
-void hkDisplayWireframe_getWireframeGeometry(Object* apArg1, void* apArg2, void* apArg3)
-{
-    hkArrayBase_append(apArg2, apArg3, apArg1->m70, apArg1->m78);
-}
-}   // namespace f4m_14192a510
-
 // @f4 0x14192a5d0
 // hkDisplayWireframe::`scalar deleting destructor'
 namespace f4m_14192a5e0 {

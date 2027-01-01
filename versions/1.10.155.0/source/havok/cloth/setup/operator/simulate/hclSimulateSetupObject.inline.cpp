@@ -5,8 +5,11 @@ class __declspec(dllexport) hclSimulateOperator;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintsettype.h"
 #include "havok/source/cloth/cloth/operator/simulate/hclsimulateoperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"

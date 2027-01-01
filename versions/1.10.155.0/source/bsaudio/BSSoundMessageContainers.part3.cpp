@@ -4,18 +4,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x141aee550
-// SoundMessageList::~SoundMessageList   bssoundmessagecontainers.cpp:28
-namespace f4m_141aee560 {
-void SoundMessageList_Clear();
-
-void SoundMessageList_dtor(void)
-{
-    SoundMessageList_Clear();
-    return;
-}
-}   // namespace f4m_141aee560
-
 // @f4 0x141aee560
 // SoundMessageList::RemoveHead   bssoundmessagecontainers.cpp:36
 namespace f4m_141aee570 {
@@ -56,38 +44,6 @@ QueueNode* SoundMessageList_RemoveHead(NodeQueue* queue)
     return node;
 }
 }   // namespace f4m_141aee570
-
-// @f4 0x141aee5b0
-// SoundMessageList::AddHead   bssoundmessagecontainers.cpp:60
-namespace f4m_141aee5c0 {
-struct Node
-{
-    uint8_t unknown000[0x28];
-    Node* previous;
-    Node* next;
-};
-
-struct List
-{
-    Node* last;
-    Node* first;
-};
-
-void SoundMessageList_AddHead(List* list, Node* node)
-{
-    Node* tail = list->last;
-    if (tail == 0 && list->first == tail)
-    {
-        list->first = node;
-        list->last = node;
-        return;
-    }
-    node->previous = tail;
-    node->next = 0;
-    list->last->next = node;
-    list->last = node;
-}
-}   // namespace f4m_141aee5c0
 
 // @f4 0x141aee5f0
 // SoundMessageList::RemoveTail   bssoundmessagecontainers.cpp:76
@@ -188,32 +144,6 @@ void RenderCommandList::PushBack(RenderCommand* command)
     tail = command;
 }
 }   // namespace f4m_141aee650
-
-// @f4 0x141aee680
-// SoundMessageList::SwapContents   bssoundmessagecontainers.cpp:118
-namespace f4m_141aee690 {
-// src: REASONED exchanges the two corresponding fields in each record.
-void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* second) {
-    const uint64_t savedFirst = second[0];
-    const uint64_t savedSecond = second[1];
-    second[0] = first[0];
-    second[1] = first[1];
-    first[0] = savedFirst;
-    first[1] = savedSecond;
-}
-}   // namespace f4m_141aee690
-
-// @f4 0x141aee7b0
-// SoundMessageStack::~SoundMessageStack   bssoundmessagecontainers.cpp:151
-namespace f4m_141aee7c0 {
-void SoundMessageStack_Clear();
-
-void SoundMessageStack_dtor(void)
-{
-    SoundMessageStack_Clear();
-    return;
-}
-}   // namespace f4m_141aee7c0
 
 // @f4 0x141aee7c0
 // SoundMessageStack::Push   bssoundmessagecontainers.cpp:159

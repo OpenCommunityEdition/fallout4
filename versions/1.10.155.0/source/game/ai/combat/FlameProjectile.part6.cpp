@@ -157,17 +157,6 @@ void FlameProjectile::ResetExpirationTimer()
 }
 }   // namespace f4m_140fb6f20
 
-// @f4 0x140fb70a0
-// FlameProjectile::IsFlameProjectile   flameprojectile.cpp:65
-namespace f4m_140fb70b0 {
-class FlameProjectile;
-
-bool FlameProjectile_IsFlameProjectile(const FlameProjectile*)
-{
-    return true;
-}
-}   // namespace f4m_140fb70b0
-
 // @f4 0x140fb80b0
 // FlameProjectile::Handle3DLoaded   flameprojectile.cpp:69
 namespace f4m_140fb80c0 {
@@ -307,149 +296,6 @@ void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjecti
 }
 }   // namespace f4m_140fb8180
 
-// @f4 0x140fb8200
-// FlameProjectile::LoadGame   flameprojectile.cpp:382
-namespace f4m_140fb8210 {
-// Loads a flame projectile from a save: the projectile's own state, then its expiration timer and cone angle.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class BGSLoadFormBuffer
-{
-public:
-    void BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-};
-
-// src: RTTI (Projectile)
-class Projectile
-{
-public:
-    void Projectile_LoadGame(BGSLoadFormBuffer* buffer);   // Projectile::LoadGame, the base class's own
-
-    unsigned char unknown000[0x270];
-};
-
-// src: RTTI (FlameProjectile); fields after CommonLibF4 Projectiles.h.
-class FlameProjectile : public Projectile
-{
-public:
-    void FlameProjectile_LoadGame(BGSLoadFormBuffer* buffer);
-
-    float expirationTimer;
-    float coneAngle;
-};
-
-void FlameProjectile::FlameProjectile_LoadGame(BGSLoadFormBuffer* buffer)
-{
-    Projectile::Projectile_LoadGame(buffer);
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&expirationTimer, sizeof(expirationTimer), sizeof(expirationTimer));
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&coneAngle, sizeof(coneAngle), sizeof(coneAngle));
-}
-}   // namespace f4m_140fb8210
-
-// @f4 0x140fb8260
-// FlameProjectile::InitLoadGame   flameprojectile.cpp:392
-namespace f4m_140fb8270 {
-void Projectile_InitLoadGame();
-
-void FlameProjectile_InitLoadGame(void)
-{
-    Projectile_InitLoadGame();
-    return;
-}
-}   // namespace f4m_140fb8270
-
-// @f4 0x140fb8270
-// FlameProjectile::FinishLoadGame   flameprojectile.cpp:399
-namespace f4m_140fb8280 {
-void Projectile_FinishLoadGame();
-
-void FlameProjectile_FinishLoadGame(void)
-{
-    Projectile_FinishLoadGame();
-    return;
-}
-}   // namespace f4m_140fb8280
-
-// @f4 0x140fb8280
-// FlameProjectile::Revert   flameprojectile.cpp:406
-namespace f4m_140fb8290 {
-// Reverts a flame projectile: the projectile's own revert, then its expiration timer and cone angle go back to
-// zero.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-class BGSLoadFormBuffer;
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (Projectile)
-class Projectile
-{
-public:
-    void Projectile_Revert(BGSLoadFormBuffer* buffer);   // Projectile::Revert, the base class's own
-
-    unsigned char unknown000[0x270];
-};
-
-// src: RTTI (FlameProjectile); fields after CommonLibF4 Projectiles.h.
-class FlameProjectile : public Projectile
-{
-public:
-    void FlameProjectile_Revert(BGSLoadFormBuffer* buffer);
-
-    float expirationTimer;
-    float coneAngle;
-};
-
-void FlameProjectile::FlameProjectile_Revert(BGSLoadFormBuffer* buffer)
-{
-    Projectile::Projectile_Revert(buffer);
-    expirationTimer = 0.0f;
-    coneAngle = 0.0f;
-}
-}   // namespace f4m_140fb8290
-
-// @f4 0x140fb8340
-// <lambda_05606a4bf2b49ce22ea21483c8bf6133>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140fb8350 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_05606a4b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140fb8350
-
-// @f4 0x140fb84a0
-// <lambda_74c48a2efa1889a6d321aab1954a74a9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140fb84b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_74c48a2e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140fb84b0
-
-// @f4 0x140fb84c0
-// <lambda_74c48a2efa1889a6d321aab1954a74a9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140fb84d0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_74c48a2e(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140fb84d0
-
 // @f4 0x140fb8590
 // FlameProjectile::`scalar deleting destructor'
 namespace f4m_140fb85a0 {
@@ -510,18 +356,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ab5030
 
-// @f4 0x142ab5050
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ab5060 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ab5060
-
 // @f4 0x142ab5060
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142ab5070 {
@@ -545,89 +379,6 @@ void init_MaxKeyValue_5()
     atexit_f(destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142ab5080
-
-// @f4 0x142ab50d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab50e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab50e0
-
-// @f4 0x142ab50f0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ab5100 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab5100
-
-// @f4 0x142ab5110
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ab5120 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab5120
-
-// @f4 0x142ab5130
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ab5140 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab5140
-
-// @f4 0x142ab5150
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab5160 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad6d54;
-extern float DAT_145ad6d58;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145ad6d54 = fBS2HkScaleSC_f;
-    DAT_145ad6d58 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ab5160
-
-// @f4 0x142ab5180
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab5190 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad6d44;
-extern float DAT_145ad6d48;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145ad6d44 = fHk2BSScaleSC;
-    DAT_145ad6d48 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab5190
 
 // @f4 0x142be8720
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -658,16 +409,6 @@ void DestroyNiPtrArray_142be8730() {
     }
 }
 }   // namespace f4m_142be8730
-
-// @f4 0x142be87a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be87b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be87b0
 
 // @f4 0x142be87b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -3,6 +3,7 @@
 #ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/collide/1axissweep/hk1axissweep.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

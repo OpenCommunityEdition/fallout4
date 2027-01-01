@@ -441,38 +441,6 @@ void MovementActorAvoidanceParameters_Read(char* object, Stream_1425629c0* strea
 }
 }   // namespace f4m_1425629c0
 
-// @f4 0x1425629f0
-// MovementActorAvoidanceParameters::CopyTo   movementactoravoidanceparameters.cpp:149
-namespace f4m_142562a00 {
-extern "C" {
-    void BSTArray_CopyTo(void* self);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_8;
-    uint32_t unk_field_16;
-    uint32_t unk_field_20;
-    uint32_t unk_field_24;
-    uint32_t unk_field_28;
-};
-
-struct SourceObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_8;
-    uint32_t unk_field_16;
-    uint32_t unk_field_20;
-    uint32_t unk_field_24;
-    uint32_t unk_field_28;
-};
-
-void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* source) {
-    BSTArray_CopyTo(self);
-    uint32_t val = self->unk_field_24;
-    source->unk_field_24 = val;
-}
-}   // namespace f4m_142562a00
-
 // @f4 0x142562a60
 // BSTArray<unsigned int,BSTSmallArrayHeapAllocator<4> >::CopyTo<unsigned int,BSTSmallArrayHeapAllocator<4> >   bstarray.inl:166
 namespace f4m_142562a70 {

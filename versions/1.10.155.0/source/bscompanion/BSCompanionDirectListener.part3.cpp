@@ -5,26 +5,6 @@
 #include <memory>
 #include <stdint.h>
 
-// @f4 0x141b0cb70
-// BSCompanionDirectListener::~BSCompanionDirectListener   bscompaniondirectlistener.cpp:36
-namespace f4m_141b0cb80 {
-uint64_t BSSocket_Disconnect(uint64_t);
-uint64_t BSSocket_Close(uint64_t);
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t BSCompanionIListener_dtor(uint64_t);
-
-extern unsigned char DAT_142e0a838[];
-
-uint64_t BSCompanionDirectListener_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(DAT_142e0a838);
-    BSSocket_Disconnect((arg1 + 8));
-    BSSocket_Close(arg1 + 0x8);
-    BSFixedString_dtor(arg1 + 0x18);
-    return BSCompanionIListener_dtor(arg1);
-}
-}   // namespace f4m_141b0cb80
-
 // @f4 0x141b0cbc0
 // BSCompanionDirectListener::Accept   bscompaniondirectlistener.cpp:44
 namespace f4m_141b0cbd0 {

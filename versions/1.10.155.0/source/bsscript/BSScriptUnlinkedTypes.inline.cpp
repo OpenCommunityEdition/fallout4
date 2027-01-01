@@ -3,6 +3,8 @@
 namespace BSScript { namespace Internal { class __declspec(dllexport) NativeFunctionStub; } }
 namespace BSScript { namespace UnlinkedTypes { struct __declspec(dllexport) DebugInfo; } }
 namespace BSScript { namespace UnlinkedTypes { struct __declspec(dllexport) Property; } }
+class __declspec(dllexport) BSBitReader;
+class __declspec(dllexport) BSBitWriter;
 namespace BSScript { namespace UnlinkedTypes { class __declspec(dllexport) Function; } }
 namespace BSScript { namespace Internal { class __declspec(dllexport) ScriptFunction; } }
 namespace BSScript { namespace UnlinkedTypes { class __declspec(dllexport) InstructionBuilder; } }
@@ -10,6 +12,7 @@ namespace BSScript { namespace UnlinkedTypes { class __declspec(dllexport) Instr
 #include <functional>
 #include <xtr1common>
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -17,7 +20,9 @@ namespace BSScript { namespace UnlinkedTypes { class __declspec(dllexport) Instr
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bsmain/bsbitstream.h"
 #include "bsscript/bsscriptbytecode.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternalscriptfunction.h"
 #include "bsscript/bsscriptpropertytypeinfo.h"
@@ -55,6 +60,7 @@ template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned i
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned char, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned char, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, unsigned char const &)>(void (&)(BSFixedString const &, unsigned char const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<BSContainer::HashMapDeleter<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *>>(BSContainer::HashMapDeleter<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *> &, bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::UnlinkedTypes::Property *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::Property *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<BSContainer::HashMapDeleter<BSFixedString, BSScript::UnlinkedTypes::Property *>>(BSContainer::HashMapDeleter<BSFixedString, BSScript::UnlinkedTypes::Property *> &, bool);
+template void BSScript::ErrorLogger::PostError<char const[50]>(char const (&)[50], char const *, BSScript::ErrorLogger::Severity);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(unsigned int const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem **&& std::move<BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem **&>(BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem **&);

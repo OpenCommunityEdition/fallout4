@@ -6,37 +6,6 @@
 #include <float.h>
 #include "NiPoint3.h"
 
-// @f4 0x141c36b90
-// NiBSplineCompColorInterpolator::CopyMembers   nibsplinecompcolorinterpolator.cpp:133
-namespace f4m_141c36ba0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x48];
-	unsigned int u48;
-	unsigned int u4c;
-};
-
-struct Arg1
-{
-	char pad00[0x48];
-	unsigned int u48;
-	unsigned int u4c;
-};
-
-void NiBSplineColorInterpolator_CopyMembers();
-
-void NiBSplineCompColorInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiBSplineColorInterpolator_CopyMembers();
-	apArg1->u48 = apThis->u48;
-	unsigned int v0 = apThis->u4c;
-	apArg1->u4c = v0;
-}
-}   // namespace f4m_141c36ba0
-
 // @f4 0x141c36d00
 // NiBSplineCompColorInterpolator::CreateObject   nibsplinecompcolorinterpolator.cpp:146
 namespace f4m_141c36d10 {

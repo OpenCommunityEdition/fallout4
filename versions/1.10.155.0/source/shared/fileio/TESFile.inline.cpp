@@ -5,6 +5,7 @@ class __declspec(dllexport) BSFile;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BSSystemFile;
 namespace BSResource { class __declspec(dllexport) Location; }
+class __declspec(dllexport) FileFinder;
 class __declspec(dllexport) NiBinaryStream;
 class __declspec(dllexport) MemoryManager;
 
@@ -16,17 +17,22 @@ class __declspec(dllexport) MemoryManager;
 #include "bscore/bstsingleton.h"
 #include "bscore/memorymanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcelocation.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfile.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
+#include "bssystem/filefinder.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

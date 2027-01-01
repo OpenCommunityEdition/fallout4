@@ -70,39 +70,6 @@ ReferenceRequest* ReferenceRequest::OpenContainerMenuEventData_ctor(ObjectRefere
 }
 }   // namespace f4m_141263640
 
-// @f4 0x1412636d0
-// OpenContainerMenuMessage::OpenContainerMenuMessage   containermenu.cpp:77
-namespace f4m_1412636e0 {
-void UIMessage_ctor(char*);
-extern char DAT_142d863f8[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* OpenContainerMenuMessage_ctor(char* p0, char* p1)
-{
-    UIMessage_ctor(p0);
-    *reinterpret_cast<char**>(p0) = DAT_142d863f8;
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p1);
-    *reinterpret_cast<uint32_t*>((p0 + 0x18)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p1 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0x1C)) = v3;
-    uint8_t v4 = *reinterpret_cast<uint8_t*>((p1 + 0x8));
-    *reinterpret_cast<uint8_t*>((p0 + 0x20)) = v4;
-    return p0;
-}
-}   // namespace f4m_1412636e0
-
-// @f4 0x141263720
-// OpenContainerMenuMessage::GetContainerMenuEventData   containermenu.cpp:85
-namespace f4m_141263730 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* OpenContainerMenuMessage_GetContainerMenuEventData(char* p0)
-{
-    char* v1 = *reinterpret_cast<char**>(p0);
-    char* r2 = (*reinterpret_cast<char* (***)(char*)>(p0))[2](p0);
-    return (r2 + 0x18);
-}
-}   // namespace f4m_141263730
-
 // @f4 0x141263840
 // ContainerMenu::~ContainerMenu   containermenu.cpp:357
 namespace f4m_141263850 {
@@ -1188,50 +1155,6 @@ BSContainer::ForEachResult lambda_ddaa98aa32d5d4bf21938e7fed09bc7a::operator()(c
 }
 }   // namespace f4m_141267460
 
-// @f4 0x1412677c0
-// <lambda_3f6df571976c416d67ef3adb3ae42bb5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412677d0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3f6df571_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412677d0
-
-// @f4 0x141267a50
-// <lambda_23212c897ae60119a43cd196e8b183fd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141267a60 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_23212c89_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_141267a60
-
-// @f4 0x141267a70
-// <lambda_23212c897ae60119a43cd196e8b183fd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141267a80 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_23212c89(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_141267a80
-
 // @f4 0x141267d80
 // <lambda_e684aac89406b89ccd660fb89311638e>::operator()   inventoryuseruiinterface.h:105
 namespace f4m_141267d90 {
@@ -1281,48 +1204,6 @@ int IndexedItemVisitor_141267d90::operator()(void* item)
     return result;
 }
 }   // namespace f4m_141267d90
-
-// @f4 0x141267ec0
-// BSTArray<nsContainerMenu::BatteryCollector::Data,BSTArrayHeapAllocator>::Add<unsigned int,TESBoundObject *,unsigned int>   bstarray.inl:653
-namespace f4m_141267ed0 {
-struct Object;
-struct Elem1_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Elem1_0
-{
-	unsigned int u0;
-	char pad04[0x4];
-	unsigned __int64 u8;
-	unsigned int u10;
-	char pad14[0x4];
-};
-
-
-
-unsigned int BSTArray_Add_3(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
-	{
-	v1->u0 = (unsigned int)auiArg1;
-	v1->u8 = auiArg2;
-	v1->u10 = (unsigned int)auiArg3;
-	}
-	}
-	return r0;
-}
-}   // namespace f4m_141267ed0
 
 // @f4 0x141268080
 // FindFirstGreaterEqualSorted<unsigned int,<lambda_77cf27659ab6a38da20939f53163831b>,BSTSmallArrayHeapAllocator<16>,unsigned int>   bstarrayalg.inl:210
@@ -2058,55 +1939,6 @@ int SortedInsert_f(SortedArray_141268c00* self, void* value, SortKey_141268c00**
 }
 }   // namespace f4m_141268c00
 
-// @f4 0x141268e10
-// TMenuFactory<ContainerMenu,&g_pContainerMenuNameA>::TMenuFactory<ContainerMenu,&g_pContainerMenuNameA>   tmenufactory.h:39
-namespace f4m_141268e20 {
-extern unsigned char g_pContainerMenuNameA_f[];
-extern void* DAT_1458d0898;
-extern unsigned char DAT_145a66dd0[];
-
-void TMenuFactory_CreateMenu();
-void* UI_ctor(void*);
-void UI_RegisterMenu(void*, void*, void (*)(), void*);
-
-void* TMenuFactory_ctor(void* object, void* object2)
-{
-    if (DAT_1458d0898 == 0) {
-        DAT_1458d0898 = UI_ctor(DAT_145a66dd0);
-    }
-    UI_RegisterMenu(DAT_1458d0898, g_pContainerMenuNameA_f, TMenuFactory_CreateMenu, object2);
-    return object;
-}
-}   // namespace f4m_141268e20
-
-// @f4 0x141268e70
-// nsContainerMenu::BatteryCollector::BatteryCollector   containermenu.cpp:136
-namespace f4m_141268e80 {
-struct Member10
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10 k10;
-	unsigned __int64 u18;
-	unsigned int u20;
-};
-void BSTArrayHeapAllocator_ctor(Object* apThis);
-void BSTArrayBase_ctor(void* apThis);
-
-Object* nsContainerMenu_BatteryCollector_ctor(Object* apThis)
-{
-	BSTArrayHeapAllocator_ctor(apThis);
-	BSTArrayBase_ctor(&apThis->k10);
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_141268e80
-
 // @f4 0x141268fc0
 // BSScrapArray<InventoryUserUIInterfaceEntry>::~BSScrapArray<InventoryUserUIInterfaceEntry>
 namespace f4m_141268fd0 {
@@ -2197,30 +2029,6 @@ int nsContainerMenu_BatteryCollector_op_call(__int64 a0, __int64 a1)
 }
 }   // namespace f4m_141269190
 
-// @f4 0x1412691f0
-// nsContainerMenu::BatteryCollector::operator()   containermenu.cpp:147
-namespace f4m_141269200 {
-uint8_t PowerArmor_IsPowerArmorBattery(char*);
-void BSTArray_Add_3(char*, uint32_t, char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t nsContainerMenu_BatteryCollector_op_call_2(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    char* value2 = *reinterpret_cast<char**>(value1);
-    uint8_t result3 = PowerArmor_IsPowerArmorBattery(value2);
-    if (result3 != 0) {
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x18));
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x20));
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
-        char* value7 = *reinterpret_cast<char**>(value4);
-        BSTArray_Add_3(arg0, value6, value7, value5);
-    }
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) += 1;
-    return 1;
-}
-}   // namespace f4m_141269200
-
 // @f4 0x141269240
 // nsContainerMenu::CanPickPocketAliasChecker::operator()   containermenu.cpp:182
 namespace f4m_141269250 {
@@ -2248,26 +2056,6 @@ uint32_t FUN_141269250_Object::nsContainerMenu_CanPickPocketAliasChecker_op_call
     return clear ? 1 : 0;
 }
 }   // namespace f4m_141269250
-
-// @f4 0x141269260
-// nsContainerMenu::ConfirmTakeAllTheThingsCallback::operator()   containermenu.cpp:122
-namespace f4m_141269270 {
-char* InterfaceStrings_QContainerMenu();
-void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
-void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
-extern char strTakeAllTheThings_f[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsContainerMenu_ConfirmTakeAllTheThingsCallback_op_call(char* arg0, uint8_t arg1)
-{
-    if (arg1 == 0) {
-        char* result1 = InterfaceStrings_QContainerMenu();
-        BSUIMessageData_SendUIStringMessage(result1, 6, strTakeAllTheThings_f);
-    }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
-}
-}   // namespace f4m_141269270
 
 // @f4 0x141269820
 // ContainerMenu::`scalar deleting destructor'
@@ -2309,67 +2097,6 @@ void *ObjectStub::ContainerMenu_scalar_deleting_destructor(unsigned int flag)
     return this;
 }
 }   // namespace f4m_141269830
-
-// @f4 0x142ac7920
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ac7930 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac7930
-
-// @f4 0x142ac7940
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ac7950 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac7950
-
-// @f4 0x142ac7960
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ac7970 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac7970
-
-// @f4 0x142ac79f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ac7a00 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac7a00
-
-// @f4 0x142ac7a10
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ac7a20 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac7a20
 
 // @f4 0x142ac7a30
 // `dynamic initializer for 'g_ContainerMenuFactory''   containermenu.cpp:54
@@ -2441,68 +2168,6 @@ void nsContainerMenu_init_strTakeAllTheThings()
     atexit_f(nsContainerMenu_destroy_strTakeAllTheThings);
 }
 }   // namespace f4m_142ac7ae0
-
-// @f4 0x142ac7b60
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ac7b70 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adb5a4;
-extern float DAT_145adb5a8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adb5a4 = fBS2HkScaleSC_f;
-	DAT_145adb5a8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ac7b70
-
-// @f4 0x142ac7b90
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ac7ba0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adb594;
-extern float DAT_145adb598;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adb594 = fHk2BSScaleSC;
-	DAT_145adb598 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac7ba0
-
-// @f4 0x142bf0f00
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bf0f10 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bf0f10() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bf0f10
 
 // @f4 0x142bf1000
 // nsContainerMenu::`dynamic atexit destructor for 'strSwitchLeft''

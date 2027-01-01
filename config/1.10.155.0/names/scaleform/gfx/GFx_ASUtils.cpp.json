@@ -62,15 +62,12 @@
 "?GFxPOSITIVE_INFINITY_Bytes@f4m_1421ae920@@3_KB": "GFxPOSITIVE_INFINITY_Bytes",
 "?GFxPOSITIVE_ZERO_Bytes@f4m_1421ae820@@3_KB": "GFxPOSITIVE_ZERO_Bytes",
 "?GFxPOSITIVE_ZERO_Bytes@f4m_1421ae940@@3_KA": "GFxPOSITIVE_ZERO_Bytes",
-"?GFx_ASUtils_Escape@f4m_1421ae1e0@@YAXPEAX00@Z": "?Escape@ASUtils@GFx@Scaleform@@YAXPEBD_KPEAVString@3@@Z",
 "?GFx_ASUtils_EscapePath@f4m_1421ae1f0@@YAXPEAX00@Z": "?EscapePath@ASUtils@GFx@Scaleform@@YAXPEBD_KPEAVString@3@@Z",
-"?GFx_ASUtils_EscapeWithMask@f4m_1421ae1e0@@YAXPEAX000@Z": "?EscapeWithMask@ASUtils@GFx@Scaleform@@YAXPEBD_KPEAVString@3@PEBI@Z",
 "?GFx_ASUtils_EscapeWithMask@f4m_1421ae1f0@@YAXPEAX000@Z": "?EscapeWithMask@ASUtils@GFx@Scaleform@@YAXPEBD_KPEAVString@3@PEBI@Z",
 "?GFx_NumberUtil_IntToString@f4m_1421ae600@@YAPEBDJPEAD_K@Z": "?IntToString@NumberUtil@GFx@Scaleform@@YAPEBDJQEAD_K@Z",
 "?GFx_NumberUtil_IntToString@f4m_1421ae690@@YAPEADIPEAD_KH@Z": "?IntToString@NumberUtil@GFx@Scaleform@@YAPEBDJQEAD_K@Z",
 "?GFx_NumberUtil_MAX_VALUE@f4m_1421ae880@@YANXZ": "?MAX_VALUE@NumberUtil@GFx@Scaleform@@YANXZ",
 "?GFx_NumberUtil_NEGATIVE_INFINITY@NumberUtil@GFx@Scaleform@f4m_1421ae8c0@@SANXZ": "?NEGATIVE_INFINITY@NumberUtil@GFx@Scaleform@@YANXZ",
-"?GFx_NumberUtil_readDigit@f4m_1421af8c0@@YAHD@Z": "?readDigit@NumberUtil@GFx@Scaleform@@YAJD@Z",
 "?GetCharAt@String@Scaleform@f4m_1421aea60@@QEBAK_K@Z": "?GetCharAt@String@Scaleform@@QEBAK_K@Z",
 "?GetLength@String@Scaleform@f4m_1421aea60@@QEBA_KXZ": "?GetLength@String@Scaleform@@QEBA_KXZ",
 "?IsNEGATIVE_ZERO@NumberUtil@GFx@Scaleform@f4m_1421ae800@@YA_NN@Z": "?IsNEGATIVE_ZERO@NumberUtil@GFx@Scaleform@@YA_NN@Z",
@@ -90,7 +87,6 @@
 "?WriteHexWord@Formatter@AS3@ASUtils@GFx@Scaleform@f4m_1421af810@@QEAAXG@Z": "?WriteHexWord@Formatter@AS3@ASUtils@GFx@Scaleform@@AEAAXG@Z",
 "?fn_1421ae690@f4m_1421ae690@@YAPEADIPEAD_KH@Z": "?IntToString@NumberUtil@GFx@Scaleform@@YAPEBDJQEAD_KH@Z",
 "?mask_2@f4m_1421ae1f0@@3PAEA": "mask",
-"?mask_f@f4m_1421ae1e0@@3PAEA": "mask",
 "Scaleform_UTF8Util_DecodeNextChar_Advance0": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z"
 }
 }

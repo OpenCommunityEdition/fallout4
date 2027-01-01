@@ -1,4 +1,10 @@
+#include "bshavok/bsclothutils.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "havok/source/cloth/cloth/buffer/hclbuffer.h"
+#include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
+
+namespace BSClothUtils { extern SettingT<INISettingCollection> bAnimClothLOD; }
 
 namespace BSClothUtils {
 
@@ -11,5 +17,37 @@ SettingT<INISettingCollection> bEnableScaling("bEnableScaling:Cloth", true);
 SettingT<INISettingCollection> fMaxRootDistanceBeforeTeleport("fMaxRootDistanceBeforeTeleport:Cloth", 100.0f);
 SettingT<INISettingCollection> fMaxRootAngleBeforeTeleport("fMaxRootAngleBeforeTeleport:Cloth", 1.5707964f);
 SettingT<INISettingCollection> fMaxBoneSpeedBeforeDefaultStiffness("fMaxBoneSpeedBeforeDefaultStiffness", 50.0f);
+
+void BSTransformSet::BeginFrame(float afPreviousFrameRemainder, float afCurrentFrameReminder, float afFrameDelta, float afStepLength,
+                                unsigned int auiNumSteps) {
+    fFrameDelta = afFrameDelta;
+    uiStepCounter = 0;
+    uiNumSteps = auiNumSteps;
+    fPreviousFrameRemainder = afPreviousFrameRemainder;
+    fCurrentFrameRemainder = afCurrentFrameReminder;
+    fStepLength = afStepLength;
+}
+
+void BSTransformSet::ResetPrediction() {
+    bFirstFrame = true;
+    bFirstStep = true;
+}
+
+bool BSTransformSet::QClothSupportsLOD() const {
+    return SimulateStateIndex != -1 && AnimateStateIndex != -1 && bAnimClothLOD.Bool();
+}
+
+hclBuffer *BSInstantiationUtil::getUserDisplayBuffer(const hclBufferDefinition *apBufferDefinition) {
+    return instantiateBSTriShapeBuffer(apBufferDefinition);
+}
+
+hclBuffer *BSInstantiationUtil::getUserStaticBuffer(const hclBufferDefinition *apBufferDefinition) {
+    return instantiateBSTriShapeBuffer(apBufferDefinition);
+}
+
+void BSInstantiationUtil::instantiate() {
+    instantiateBuffers();
+    instantiateTransformSet();
+}
 
 }  // namespace BSClothUtils

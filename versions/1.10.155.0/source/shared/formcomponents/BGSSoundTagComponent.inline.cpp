@@ -3,6 +3,7 @@
 class __declspec(dllexport) BGSSoundTagComponent;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "shared/formcomponents/bgssoundtagcomponent.h"

@@ -21,7 +21,7 @@ void NiMatrix3::TransformVectors(unsigned short uiVerts, const NiPoint3 *pModel,
 
 bool NiMatrix3::ToEulerAnglesXZY(float &rfXAngle, float &rfZAngle, float &rfYAngle) const {
     float fRmY = NI_HALF_PI;
-    float fRpY = m_pEntry[1].v.x;
+    float fRpY = m_pEntry[1].X();
     float fZ;
     if (fRpY > -1.0f) {
         if (fRpY < 1.0f)
@@ -35,16 +35,16 @@ bool NiMatrix3::ToEulerAnglesXZY(float &rfXAngle, float &rfZAngle, float &rfYAng
     float fX;
     if (fZ < fRmY) {
         if (fZ > -fRmY) {
-            rfXAngle = -NiFastATan2(m_pEntry[1].v.z, m_pEntry[1].v.y);
-            rfYAngle = -NiFastATan2(m_pEntry[2].v.x, m_pEntry[0].v.x);
+            rfXAngle = -NiFastATan2(m_pEntry[1].Z(), m_pEntry[1].v.y);
+            rfYAngle = -NiFastATan2(m_pEntry[2].X(), m_pEntry[0].X());
             return true;
         }
-        float fB = m_pEntry[2].v.z;
-        float fA = -m_pEntry[0].v.z;
+        float fB = m_pEntry[2].Z();
+        float fA = -m_pEntry[0].Z();
         fX = NiFastATan2(fA, fB);
     } else {
-        float fB2 = m_pEntry[2].v.z;
-        float fA2 = -m_pEntry[0].v.z;
+        float fB2 = m_pEntry[2].Z();
+        float fA2 = -m_pEntry[0].Z();
         fX = -NiFastATan2(fA2, fB2);
     }
     rfYAngle = 0.0f;
@@ -54,7 +54,7 @@ bool NiMatrix3::ToEulerAnglesXZY(float &rfXAngle, float &rfZAngle, float &rfYAng
 
 bool NiMatrix3::ToEulerAnglesZYX(float &rfZAngle, float &rfYAngle, float &rfXAngle) const {
     float fRmY = NI_HALF_PI;
-    float fRpY = m_pEntry[0].v.z;
+    float fRpY = m_pEntry[0].Z();
     float y;
     if (fRpY > -1.0f) {
         if (fRpY < 1.0f)
@@ -68,13 +68,13 @@ bool NiMatrix3::ToEulerAnglesZYX(float &rfZAngle, float &rfYAngle, float &rfXAng
     float z;
     if (y < fRmY) {
         if (y > -fRmY) {
-            rfZAngle = -NiFastATan2(m_pEntry[0].v.y, m_pEntry[0].v.x);
-            rfXAngle = -NiFastATan2(m_pEntry[1].v.z, m_pEntry[2].v.z);
+            rfZAngle = -NiFastATan2(m_pEntry[0].v.y, m_pEntry[0].X());
+            rfXAngle = -NiFastATan2(m_pEntry[1].Z(), m_pEntry[2].Z());
             return true;
         }
-        z = NiFastATan2(-m_pEntry[1].v.x, m_pEntry[2].v.x);
+        z = NiFastATan2(-m_pEntry[1].X(), m_pEntry[2].X());
     } else {
-        z = -NiFastATan2(-m_pEntry[1].v.x, m_pEntry[2].v.x);
+        z = -NiFastATan2(-m_pEntry[1].X(), m_pEntry[2].X());
     }
     rfXAngle = 0.0f;
     rfZAngle = z;
@@ -95,17 +95,17 @@ bool NiMatrix3::SlowToEulerAngleXYZ(NiPoint3 &aOutAngle) const {
     aOutAngle.y = -angle;
     if (!(aOutAngle.y > halfPi)) {
         if (aOutAngle.y >= -halfPi) {
-            aOutAngle.x = -atan2f(-m_pEntry[2].v.y, m_pEntry[2].v.z);
+            aOutAngle.x = -atan2f(-m_pEntry[2].Y(), m_pEntry[2].v.z);
             aOutAngle.z = -atan2f(-m_pEntry[1].v.x, m_pEntry[0].v.x);
             return true;
         }
-        float y = m_pEntry[1].v.y;
-        float fValue = m_pEntry[0].v.y;
+        float y = m_pEntry[1].Y();
+        float fValue = m_pEntry[0].Y();
         aOutAngle.z = 0.0f;
         aOutAngle.x = atan2f(fValue, y);
     } else {
-        float y2 = m_pEntry[1].v.y;
-        float fValue2 = m_pEntry[0].v.y;
+        float y2 = m_pEntry[1].Y();
+        float fValue2 = m_pEntry[0].Y();
         aOutAngle.z = 0.0f;
         aOutAngle.x = -atan2f(fValue2, y2);
     }

@@ -61,18 +61,6 @@ NiTriShape* NiTriShape_CreateClone(ObjectStream* stream, void* arg)
 }
 }   // namespace f4m_141bc9ca0
 
-// @f4 0x141bc9d60
-// NiTriShape::CopyMembers   nitrishape.cpp:120
-namespace f4m_141bc9d70 {
-void NiTriBasedGeom_CopyMembers();
-
-void NiTriShape_CopyMembers(void)
-{
-    NiTriBasedGeom_CopyMembers();
-    return;
-}
-}   // namespace f4m_141bc9d70
-
 // @f4 0x141bc9dc0
 // NiTriShape::CreateObject   nitrishape.cpp:138
 namespace f4m_141bc9dd0 {
@@ -330,18 +318,6 @@ NiTriShape::NiTriShape(uint16_t usVertices, NiGeometryData::TPtrAllocation<NiPoi
     vtable = DAT_142e18c08;
 }
 }   // namespace f4m_141bca390
-
-// @f4 0x141bca480
-// NiTriShape::CopyTo   nitrishape.cpp:131
-namespace f4m_141bca490 {
-void NiTriBasedGeom_CopyMembers();
-
-void NiTriShape_CopyTo(void)
-{
-    NiTriBasedGeom_CopyMembers();
-    return;
-}
-}   // namespace f4m_141bca490
 
 // @f4 0x142aefb50
 // `dynamic initializer for 'NiTriShape::ms_RTTI''   nitrishape.cpp:22

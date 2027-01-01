@@ -4,17 +4,6 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141ab9500
-// hkxAnimatedVector::staticClass   hkxanimatedvectorreflection.cpp:64
-namespace f4m_141ab9510 {
-extern unsigned char hkxAnimatedVectorClass_f[];
-
-void* hkxAnimatedVector_staticClass()
-{
-    return hkxAnimatedVectorClass_f;
-}
-}   // namespace f4m_141ab9510
-
 // @f4 0x141ab9510
 // finishLoadedObjecthkxAnimatedVector   hkxanimatedvectorreflection.cpp:71
 namespace f4m_141ab9520 {

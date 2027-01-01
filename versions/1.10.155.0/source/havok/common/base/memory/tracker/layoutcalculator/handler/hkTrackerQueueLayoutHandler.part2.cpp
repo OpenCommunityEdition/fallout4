@@ -79,14 +79,3 @@ void hkTrackerQueueLayoutHandler::getReferences(
     }
 }
 }   // namespace f4m_141ac5510
-
-// @f4 0x141ac56b0
-// hkTrackerQueueLayoutHandler::getSize   hktrackerqueuelayouthandler.cpp:53
-namespace f4m_141ac56c0 {
-// src: PC_PDB_2019 0x141ac56c0
-// hkTrackerQueueLayoutHandler::getSize(hkTrackerTypeTreeNode const*, hkTrackerLayoutCalculator*)
-unsigned __int64 hkTrackerQueueLayoutHandler_getSize(const void* node, void* calc)
-{
-    return 24;
-}
-}   // namespace f4m_141ac56c0

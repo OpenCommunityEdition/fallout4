@@ -6,15 +6,23 @@ class __declspec(dllexport) BGSAction;
 class __declspec(dllexport) TESIdleForm;
 struct __declspec(dllexport) CONDITION_ITEM_DATA;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstcaseinsensitivestringmap.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
@@ -22,12 +30,14 @@ struct __declspec(dllexport) CONDITION_ITEM_DATA;
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
 #include "gamebryo/corelibs/nimain/nitstringmap.h"
+#include "shared/ai/tescondition.h"
 #include "shared/ai/tesconditionitem.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsactiondata.h"
 #include "shared/tesforms/character/bgsaction.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/tesidlemanager.h"
+#include "shared/tesforms/character/tesidlemanager.local.h"
 
 template unsigned int AddUnique<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>(BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator> &, IDLE_ANIM_ROOT *const &);
 template void AllocateSufficient<BSFixedString, BSScrapArrayAllocator>(BSTArray<BSFixedString, BSScrapArrayAllocator> &, unsigned int);
@@ -38,6 +48,7 @@ template unsigned int Find<IDLE_ANIM_ROOT *, ArrayEqualFunctor<IDLE_ANIM_ROOT *,
 template unsigned int Find<IDLE_ANIM_ROOT *, BSScrapArrayAllocator, IDLE_ANIM_ROOT *>(BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator> const &, IDLE_ANIM_ROOT *const &);
 template unsigned int Find<TESIdleForm *, ArrayEqualFunctor<TESIdleForm *, TESIdleForm *>, BSTArrayHeapAllocator, TESIdleForm *>(BSTArray<TESIdleForm *, BSTArrayHeapAllocator> const &, TESIdleForm *const &, unsigned int, ArrayEqualFunctor<TESIdleForm *, TESIdleForm *> const &);
 template BSContainer::ForEachResult BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<TESIdleForm>>(BSContainer::ArrayElementDeleter<TESIdleForm> &);
+template bool TESCondition::IsTrue<ConditionItemIsTrueForActivateObjectCheck>(ConditionCheckParams &, ConditionItemIsTrueForActivateObjectCheck const &) const;
 template bool RemoveFirstEqual<TESIdleForm *, ArrayEqualFunctor<TESIdleForm *, TESIdleForm *>, BSTArrayHeapAllocator, TESIdleForm *>(BSTArray<TESIdleForm *, BSTArrayHeapAllocator> &, TESIdleForm *const &, ArrayEqualFunctor<TESIdleForm *, TESIdleForm *> const &);
 template bool RemoveFirstEqual<TESIdleForm *, BSTArrayHeapAllocator, TESIdleForm *>(BSTArray<TESIdleForm *, BSTArrayHeapAllocator> &, TESIdleForm *const &);
 template BSContainer::ArrayElementDeleter<TESIdleForm>::ArrayElementDeleter();

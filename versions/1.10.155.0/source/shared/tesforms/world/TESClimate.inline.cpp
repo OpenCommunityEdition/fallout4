@@ -1,14 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESClimate.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) WeatherEntry;
+class __declspec(dllexport) Sky;
 class __declspec(dllexport) TESClimate;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bssimplelist.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "game/magic/referenceeffect.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/sky/sky.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/tesclimate.h"
 #include "shared/tesforms/world/tesweatherlist.h"

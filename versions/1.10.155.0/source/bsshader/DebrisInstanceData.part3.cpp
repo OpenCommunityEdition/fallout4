@@ -64,27 +64,6 @@ void* NVFlex_DebrisInstanceData_ctor(Object* apArg1)
 }
 }   // namespace f4m_1428dc1a0
 
-// @f4 0x1428dc2b0
-// NVFlex::DebrisInstanceData::QEmpty   debrisinstancedata.cpp:32
-namespace f4m_1428dc2c0 {
-// NVFlex_DebrisInstanceData_QEmpty: whether the 32-bit value at +0x20 is zero.
-// src: reasoned (name unknown)
-struct Object_1428dc2c0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint32_t value;  // 20
-
-    bool NVFlex_DebrisInstanceData_QEmpty();
-};
-
-bool Object_1428dc2c0::NVFlex_DebrisInstanceData_QEmpty()
-{
-    return value == 0;
-}
-}   // namespace f4m_1428dc2c0
-
 // @f4 0x1428dc2c0
 // NVFlex::DebrisInstanceData::Write   debrisinstancedata.cpp:43
 namespace f4m_1428dc2d0 {
@@ -276,32 +255,6 @@ namespace NVFlex
     }
 }
 }   // namespace f4m_1428dc420
-
-// @f4 0x1428dc460
-// NVFlex::DebrisInstanceDataOwner::~DebrisInstanceDataOwner   debrisinstancedata.cpp:101
-namespace f4m_1428dc470 {
-struct Member160
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x158];
-	Member160 k160;
-};
-extern void* DAT_14309eb48[];
-void BSTArray_dtor(void* apThis);
-void BSGeometry_dtor(Object* apThis);
-
-void NVFlex_DebrisInstanceDataOwner_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_14309eb48;
-	BSTArray_dtor(&apThis->k160);
-	BSGeometry_dtor(apThis);
-}
-}   // namespace f4m_1428dc470
 
 // @f4 0x1428dc4a0
 // NVFlex::DebrisInstanceDataOwner::CreateInstanceData   debrisinstancedata.cpp:108
@@ -521,43 +474,6 @@ void* NVFlex_DebrisInstanceData_scalar_deleting_destructor(void* apArg1, int apA
     return apArg1;
 }
 }   // namespace f4m_1428dc9c0
-
-// @f4 0x1428dca10
-// NVFlex::DebrisInstanceDataOwner::`scalar deleting destructor'
-namespace f4m_1428dca20 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x158];
-    unsigned char m160; // +0x160
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14309eb48[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSGeometry_dtor(void*);
-void* BSTArray_dtor(void*, int);
-
-void* NVFlex_DebrisInstanceDataOwner_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_14309eb48;
-    BSTArray_dtor(&apArg1->m160, apArg2);
-    BSGeometry_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428dca20
 
 // @f4 0x142b502a0
 // `dynamic initializer for 'NVFlex::DebrisInstanceDataOwner::ms_RTTI''   debrisinstancedata.cpp:95

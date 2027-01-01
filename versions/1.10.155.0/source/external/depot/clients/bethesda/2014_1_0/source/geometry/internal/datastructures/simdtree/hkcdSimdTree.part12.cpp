@@ -6563,14 +6563,6 @@ void Build_RefitT_refitBranch_3(Owner_141847490* owner, void* arg, uint32_t bitC
 }
 }   // namespace f4m_141847490
 
-// @f4 0x14184aa10
-// hkcdSimdTreeUtils::Build::EmptyRunnable::run   hkcdsimdtree.cpp:261
-namespace f4m_14184aa20 {
-void Build_EmptyRunnable_run()
-{
-}
-}   // namespace f4m_14184aa20
-
 // @f4 0x14184aa20
 // hkcdSimdTreeUtils::Build::Task::run   hkcdsimdtree.cpp:746
 namespace f4m_14184aa30 {

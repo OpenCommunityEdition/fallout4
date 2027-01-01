@@ -12,6 +12,7 @@ class __declspec(dllexport) hkQsTransformf;
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -19,6 +20,7 @@ class __declspec(dllexport) hkQsTransformf;
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/memory/allocator/hkmemoryallocator.h"
 #endif
 
 template <class Function, Function pFunction>

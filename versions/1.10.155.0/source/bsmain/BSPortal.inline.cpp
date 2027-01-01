@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPortal;
 class __declspec(dllexport) BSPortalSharedNode;
+class __declspec(dllexport) BSMultiBound;
 
+#include "bsmain/bsmultibound.h"
 #include "bsmain/bsportal.h"
 

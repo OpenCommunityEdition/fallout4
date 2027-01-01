@@ -1152,32 +1152,6 @@ void BGSMod::Attachment::Mod::SetLooseMod(TESObjectMISC* apMod)
 }
 }   // namespace f4m_1402f1e50
 
-// @f4 0x1402f1fa0
-// BGSMod::Attachment::Mod::GetHighResOrFirstPersonModelName   bgsmod_object.cpp:661
-namespace f4m_1402f1fb0 {
-extern uint32_t TESModelDB_ExistsIn(uint64_t);
-extern uint32_t Attachment_Mod_GetHighResLODModel(uint64_t, uint64_t, uint32_t);
-extern uint32_t Attachment_Mod_GetFirstPersonModel(uint64_t, uint64_t, uint32_t);
-
-char Attachment_Mod_GetHighResOrFirstPersonModelName(uint64_t argument1,char argument2,int64_t argument3,uint32_t argument4)
-{
-  char value1;
-
-  if (argument3 != 0) {
-    if (((argument2 != '\0') && (value1 = Attachment_Mod_GetFirstPersonModel((uint64_t)(argument1), (uint64_t)(argument3), (uint32_t)(argument4)), value1 != '\0')) &&
-       (value1 = TESModelDB_ExistsIn((uint64_t)(argument3)), value1 != '\0')) {
-      return value1;
-    }
-    value1 = Attachment_Mod_GetHighResLODModel((uint64_t)(argument1), (uint64_t)(argument3), (uint32_t)(argument4));
-    if (value1 != '\0') {
-      value1 = TESModelDB_ExistsIn((uint64_t)(argument3));
-      return value1;
-    }
-  }
-  return '\0';
-}
-}   // namespace f4m_1402f1fb0
-
 // @f4 0x1402f2020
 // BGSMod::Attachment::Mod::GetHighResLODModel   bgsmod_object.cpp:883
 namespace f4m_1402f2030 {
@@ -1429,29 +1403,6 @@ char BGSMod::Attachment::Mod::GetFirstPersonModel(char* asBuffer, unsigned int a
     return 0;
 }
 }   // namespace f4m_1402f2150
-
-// @f4 0x1402f2260
-// BGSMod::Attachment::Mod::InitializeData   bgsmod_object.cpp:250
-namespace f4m_1402f2270 {
-struct Object;
-
-#pragma pack(push, 1)
-struct Object
-{
-	char pad00[0xc2];
-	unsigned int uc2;
-	unsigned char uc6;
-};
-#pragma pack(pop)
-
-
-
-void Attachment_Mod_InitializeData(Object* apThis)
-{
-	apThis->uc6 = apThis->uc6 & 0xfc;
-	apThis->uc2 = 0;
-}
-}   // namespace f4m_1402f2270
 
 // @f4 0x1402f2280
 // BGSMod::Attachment::Mod::ClearData   bgsmod_object.cpp:258
@@ -2447,26 +2398,6 @@ unsigned char BGSMod::Attachment::Mod::CalculateModRank(
     return cResult;
 }
 }   // namespace f4m_1402f2b10
-
-// @f4 0x1402f2c90
-// BGSMod::Attachment::Mod::GetRankSuffix   bgsmod_object.cpp:1124
-namespace f4m_1402f2ca0 {
-struct Entry_1402f2ca0 {
-    void* pad;
-    void* value;
-};
-
-extern Entry_1402f2ca0* DAT_1436e1f20[11];
-extern void* DAT_1436e2100;
-
-void* Attachment_Mod_GetRankSuffix(uint32_t index)
-{
-    void* result = DAT_1436e2100;
-    if (index <= 10)
-        result = DAT_1436e1f20[index]->value;
-    return result;
-}
-}   // namespace f4m_1402f2ca0
 
 // @f4 0x1402f2cc0
 // BGSMod::Attachment::Mod::Queue   bgsmod_object.cpp:440
@@ -3617,50 +3548,6 @@ bool FindVisitor1402f4030::lambda_81b9bb63_op_call(VisitedObject1402f4030* objec
     return *found != 0;
 }
 }   // namespace f4m_1402f4030
-
-// @f4 0x1402f4110
-// <lambda_9210a1173b9d044d7dcbd87d6d173c30>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402f4120 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9210a117_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402f4120
-
-// @f4 0x1402f4270
-// <lambda_0e8f5a20eeac5490e00305907542ebf1>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402f4280 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_0e8f5a20_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1402f4280
-
-// @f4 0x1402f4290
-// <lambda_0e8f5a20eeac5490e00305907542ebf1>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402f42a0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_0e8f5a20(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1402f42a0
 
 // @f4 0x1402f4330
 // <lambda_4f9556149d844c5faa3d0b8f42df04be>::operator()   bsconnectpoint.h:411

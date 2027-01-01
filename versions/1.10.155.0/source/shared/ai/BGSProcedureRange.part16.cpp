@@ -28,21 +28,6 @@
 #include <stdio.h>
 #include <limits.h>
 
-// @f4 0x140014a60
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_140014a60 {
-extern const __m128 hkMath_hkSse_floatTwo;
-
-__m128 hkMath_quadReciprocal(const __m128* value)
-{
-    __m128 c = hkMath_hkSse_floatTwo;
-    __m128 r = _mm_rcp_ps(*value);
-    __m128 p = _mm_mul_ps(*value, r);
-    __m128 q = _mm_sub_ps(c, p);
-    return _mm_mul_ps(q, r);
-}
-}   // namespace f4m_140014a60
-
 // @f4 0x140014bf0
 // BGSProcedureRange::BGSProcedureRange   bgsprocedurerange.cpp:438
 namespace f4m_140014bf0 {
@@ -114,24 +99,6 @@ BGSProcedureRange* BGSProcedureRange::BGSProcedureRange_ctor()
 }
 }   // namespace f4m_140014bf0
 
-// @f4 0x140014c70
-// BGSProcedureRange::GetNumParamsExpected   bgsprocedurerange.cpp:457
-namespace f4m_140014c70 {
-// BGSProcedureRange_GetNumParamsExpected: returns the constant 15.
-// src: reasoned â€” immediate-return shape.
-int BGSProcedureRange_GetNumParamsExpected(void* self) { return 15; }
-}   // namespace f4m_140014c70
-
-// @f4 0x140014c80
-// BGSProcedureRange::GetCanSucceed   bgsprocedurerange.cpp:448
-namespace f4m_140014c80 {
-// Always true (a trivial override).
-bool BGSProcedureRange_GetCanSucceed()
-{
-    return true;
-}
-}   // namespace f4m_140014c80
-
 // @f4 0x140014c90
 // BGSProcedureRange::Process   bgsprocedurerange.cpp:476
 namespace f4m_140014c90 {
@@ -180,28 +147,6 @@ void BGSProcedureRange_Process(VClass* self, Arg2* arg2)
     }
 }
 }   // namespace f4m_140014c90
-
-// @f4 0x140014d10
-// BGSProcedureRange::ProcessHigh   bgsprocedurerange.cpp:724
-namespace f4m_140014d10 {
-struct FormProcessor;
-struct FormContext;
-
-void BGSProcedureRange_UpdateLeader(FormProcessor* processor, FormContext* context);
-void BGSProcedureRange_UpdateStartIdlingCooldown(FormProcessor* processor, FormContext* context);
-bool BGSProcedureRange_DoGuidedRanging(FormProcessor* processor, FormContext* context);
-void BGSProcedureRange_DoDynamicRanging(FormProcessor* processor, FormContext* context);
-
-void BGSProcedureRange_ProcessHigh(FormProcessor* processor, FormContext* context)
-{
-    BGSProcedureRange_UpdateLeader(processor, context);
-    BGSProcedureRange_UpdateStartIdlingCooldown(processor, context);
-    if (!BGSProcedureRange_DoGuidedRanging(processor, context))
-    {
-        BGSProcedureRange_DoDynamicRanging(processor, context);
-    }
-}
-}   // namespace f4m_140014d10
 
 // @f4 0x140014d60
 // BGSProcedureRange::ProcessLow   bgsprocedurerange.cpp:503
@@ -572,15 +517,6 @@ void RegisterProcedureRangeFactory() // src: RTTI
     }
 }
 }   // namespace f4m_140017a80
-
-// @f4 0x140018010
-// BGSProcedureRangeExecState::CleanUp   bgsprocedurerange.cpp:1621
-namespace f4m_140018010 {
-// Does nothing (an empty override or callback).
-void BGSProcedureRangeExecState_CleanUp()
-{
-}
-}   // namespace f4m_140018010
 
 // @f4 0x140018020
 // BGSProcedureRangeExecState::RecycleChildren   bgsprocedurerange.cpp:1627
@@ -1743,22 +1679,6 @@ void FUN_ADDRESS(const Payload* self, WriteBuffer* buffer)
 }
 }   // namespace f4m_140019680
 
-// @f4 0x140019760
-// RangeFollowerInfo::LoadGame   bgsprocedurerange.cpp:2072
-namespace f4m_140019760 {
-void AITimeStamp_LoadGame(void*, void*);
-void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
-
-void RangeFollowerInfo_LoadGame(int* self, void* arg2)
-{
-    AITimeStamp_LoadGame(self, arg2);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, self + 1, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, self + 2, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, self + 3, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, self + 4, 4, 4);
-}
-}   // namespace f4m_140019760
-
 // @f4 0x140019a00
 // RangeLeaderInfo::LoadGame   bgsprocedurerange.cpp:2258
 namespace f4m_140019a00 {
@@ -2222,27 +2142,6 @@ void SetDesiredMoveModeAndPathingSpeed_f(Owner300* self, float value)
         AIProcess_SetActorsAnimation(sink, self, flags, 0);
 }
 }   // namespace f4m_14001b790
-
-// @f4 0x14001b8e0
-// `anonymous namespace'::IsPlayerInDialogue   bgsprocedurerange.cpp:330
-namespace f4m_14001b8e0 {
-extern void* DAT_1458ceb30;
-extern void* DAT_1458ceb28;
-bool PlayerCamera_QCameraEquals(void*, int);
-
-struct Obj {
-    char pad[0x4c];
-    char field4c;
-};
-
-bool IsPlayerInDialogue_f()
-{
-    Obj* p = (Obj*)DAT_1458ceb30;
-    if (p->field4c != 0 || PlayerCamera_QCameraEquals(DAT_1458ceb28, 0xc))
-        return true;
-    return false;
-}
-}   // namespace f4m_14001b8e0
 
 // @f4 0x14001b920
 // `anonymous namespace'::FixPathingLocationZ   bgsprocedurerange.cpp:338
@@ -7052,78 +6951,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_3() {
     }
 }
 }   // namespace f4m_140025300
-
-// @f4 0x1400254e0
-// BSSimpleList<Setting *>::Remove   bssimplelist.inl:125
-namespace f4m_1400254e0 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-
-// Singly linked list whose first node is stored inline in the list.
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
-
-typedef void (*NodeDeleter)(ListNode* node, void* context);
-
-void BSSimpleList_RemoveAll(ListNode* node, int flags);
-
-// Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
-{
-    void* value = *item;
-    if (!value)
-        return;
-    ListNode* second = list->next;
-    if (!second && !list->item)
-        return;
-    ListNode* prev = list;
-    ListNode* node = list;
-    do {
-        if (node->item == value)
-            break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
-        return;
-    if (node == list) {
-        if (second) {
-            list->next = second->next;
-            list->item = second->item;
-            second->next = 0;
-            if (deleter)
-                deleter(second, context);
-            else
-            {
-                BSSimpleList_RemoveAll(second, 0);
-                if (DAT_1438cce00 != 2)
-                    MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                MemoryManager_Deallocate(&DAT_1438cc980, second, false);
-            }
-        } else {
-            list->item = 0;
-        }
-    } else {
-        prev->next = node->next;
-        node->next = 0;
-        if (deleter)
-            deleter(node, context);
-        else
-        {
-            BSSimpleList_RemoveAll(node, 0);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-        }
-    }
-}
-}   // namespace f4m_1400254e0
 
 // @f4 0x140025610
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040

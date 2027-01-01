@@ -1,8 +1,30 @@
+#include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/bscullingprocess.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsshadowdirectionallight.h"
+#include "bsshader/bsshadowlight.h"
+
+namespace CullingJob { bool QBatchEnabled(); }
+namespace CullingJob { void WaitBatch(); }
 
 SettingT<INIPrefSettingCollection> fShadowDistance("fShadowDistance:Display", 3000.0f);
 SettingT<INIPrefSettingCollection> fDirShadowDistance("fDirShadowDistance:Display", 3000.0f);
 SettingT<INISettingCollection> fSunUpdateThreshold("fSunUpdateThreshold:Display", 0.5f);
 SettingT<INISettingCollection> fSunShadowUpdateTime("fSunShadowUpdateTime:Display", 1.0f);
 SettingT<INIPrefSettingCollection> fShadowBiasScale("fShadowBiasScale:Display", 1.0f);
+
+void BSShadowDirectionalLight::Accumulate(BSCullingGroup *apCullingGroup) {}
+
+void BSShadowDirectionalLight::Render(unsigned int auiIndexFlags) {
+    if (CullingJob::QBatchEnabled())
+        CullingJob::WaitBatch();
+    for (unsigned int i = 0; i < uiShadowMapCount; ++i) {
+        if (((1 << i) & auiIndexFlags) != 0)
+            RenderShadowMap(lShadowMapData[i]);
+    }
+}
+
+unsigned int BSShadowDirectionalLight::GetPassExtraParam(unsigned int auiAccumFlag) const {
+    return auiAccumFlag;
+}

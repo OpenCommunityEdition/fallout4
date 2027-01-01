@@ -1,6 +1,8 @@
 #include <math.h>
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiQuaternion::NiQuaternion(float w, float x, float y, float z) {
     m_fW = w;
@@ -16,6 +18,14 @@ NiQuaternion::NiQuaternion(float fAngle, const NiPoint3 &axis) {
     m_fX = s * axis.x;
     m_fY = s * axis.y;
     m_fZ = s * axis.z;
+}
+
+NiQuaternion NiQuaternion::operator+(const NiQuaternion &q) const {
+    return NiQuaternion(q.m_fW + m_fW, q.m_fX + m_fX, q.m_fY + m_fY, q.m_fZ + m_fZ);
+}
+
+NiQuaternion NiQuaternion::operator-(const NiQuaternion &q) const {
+    return NiQuaternion(m_fW - q.m_fW, m_fX - q.m_fX, m_fY - q.m_fY, m_fZ - q.m_fZ);
 }
 
 NiQuaternion NiQuaternion::operator-() const {
@@ -49,12 +59,35 @@ void NiQuaternion::FromAngleAxis(float angle, const NiPoint3 &axis) {
     m_fZ = sinHalf * axis.z;
 }
 
+void NiQuaternion::LoadBinary(NiStream &stream) {
+    NiBinaryStream *stream2 = &stream.Istr();
+    stream2->Read(this, 4);
+    stream2 = &stream.Istr();
+    stream2->Read(&m_fX, 4);
+    stream2 = &stream.Istr();
+    stream2->Read(&m_fY, 4);
+    stream2 = &stream.Istr();
+    stream2->Read(&m_fZ, 4);
+}
+
+void NiQuaternion::SaveBinary(NiStream &stream) {
+    Snap();
+    NiBinaryStream *m_pkOstr = &stream.Ostr();
+    m_pkOstr->Write(this, 4);
+    m_pkOstr = &stream.Ostr();
+    m_pkOstr->Write(&m_fX, 4);
+    m_pkOstr = &stream.Ostr();
+    m_pkOstr->Write(&m_fY, 4);
+    m_pkOstr = &stream.Ostr();
+    m_pkOstr->Write(&m_fZ, 4);
+}
+
 void NiQuaternion::FromEulerAnglesXYZ(float afXAngle, float afYAngle, float afZAngle) {
-    afXAngle = afXAngle * -0.5f;
+    afXAngle *= -0.5f;
     float cycz = cosf(afXAngle);
-    afYAngle = afYAngle * 0.5f;
+    afYAngle *= 0.5f;
     float sysz = cosf(afYAngle);
-    afZAngle = afZAngle * -0.5f;
+    afZAngle *= -0.5f;
     float cz = cosf(afZAngle);
     float sx = sinf(afXAngle);
     float sy = sinf(afYAngle);
@@ -72,5 +105,5 @@ float NiQuaternion::Lerp(float v0, float v1, float fPerc) {
 }
 
 float NiQuaternion::CounterWarp(float t, float fCos) {
-    return t * (0.5854922f * ((1.0f - 0.8227969f *fCos) * (1.0f - 0.8227969f *fCos)) + (1.0f + t * (0.5854922f * ((1.0f - 0.8227969f *fCos) * (1.0f - 0.8227969f *fCos))) * (2.0f * t - 3.0f)));
+    return t * (0.5854922f * ((1.0f - 0.8227969f * fCos) * (1.0f - 0.8227969f * fCos)) + (1.0f + t * (0.5854922f * ((1.0f - 0.8227969f * fCos) * (1.0f - 0.8227969f * fCos))) * (2.0f * t - 3.0f)));
 }

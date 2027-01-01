@@ -115,18 +115,6 @@ uint64_t * Render_GlyphFitter_scalar_deleting_destructor(uint64_t *argument1,uin
 }
 }   // namespace f4m_1424765f0
 
-// @f4 0x142476620
-// Scaleform::Render::GlyphFitter::AddVertex   render_glyphfitter.h:65
-namespace f4m_142476630 {
-void Render_GlyphFitter_LineTo();
-
-void Render_GlyphFitter_AddVertex(void)
-{
-    Render_GlyphFitter_LineTo();
-    return;
-}
-}   // namespace f4m_142476630
-
 // @f4 0x142476680
 // Scaleform::Render::GlyphFitter::Clear   render_glyphfitter.cpp:39
 namespace f4m_142476690 {

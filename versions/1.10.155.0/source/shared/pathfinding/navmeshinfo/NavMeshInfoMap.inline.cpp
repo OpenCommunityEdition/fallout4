@@ -3,6 +3,8 @@
 class __declspec(dllexport) NavMeshInfo;
 struct __declspec(dllexport) PathingCellInfo;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -10,12 +12,18 @@ struct __declspec(dllexport) PathingCellInfo;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfo.h"
 #include "shared/pathfinding/pathing/pathingcellinfo.h"

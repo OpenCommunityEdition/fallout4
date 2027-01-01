@@ -4,8 +4,6 @@
 "?calcTypeSize@hkTrackerLayoutCalculator@f4m_141ac5710@@QEAA_KPEBVhkTrackerTypeTreeNode@2@@Z": "?calcTypeSize@hkTrackerLayoutCalculator@@QEAA_KPEBVhkTrackerTypeTreeNode@@@Z",
 "?getReferences@hkTrackerPointerMapLayoutHandler@f4m_141ac5710@@UEAAXPEAUhkTrackerLayoutBlock@2@PEBXPEBVhkTrackerTypeTreeNode@2@PEAVhkTrackerLayoutCalculator@2@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@f4m_141ac5710@@UhkContainerTempAllocator@@@@@Z": "?getReferences@hkTrackerPointerMapLayoutHandler@@UEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z",
 "?hkMultiMap_getMemSize@f4m_141ac5710@@YAHPEBX@Z": "?getMemSize@?$hkMultiMap@_K_KU?$hkMultiMapOperations@_K@@UhkContainerHeapAllocator@@@@QEBAHXZ",
-"?hkSubString_op_equals@f4m_141ac5b90@@YAXPEAX0PEBD@Z": "??8hkSubString@@QEBA?AVhkBool@@PEBD@Z",
-"?hkTrackerPointerMapLayoutHandler_getSize@f4m_141ac5b90@@YAHPEAXPEAUObject@1@@Z": "?getSize@hkTrackerPointerMapLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z",
 "?newNamedNode@hkTrackerTypeTreeCache@f4m_141ac5710@@QEAAPEBVhkTrackerTypeTreeNode@2@W4Type@32@PEBDVhkBool@@@Z": "?newNamedNode@hkTrackerTypeTreeCache@@QEAAPEBVhkTrackerTypeTreeNode@@W4Type@2@PEBDVhkBool@@@Z"
 }
 }

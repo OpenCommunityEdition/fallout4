@@ -583,39 +583,6 @@ void GroupSet::TESDataHandler_RemoveFastFromFormList(uint8_t index, void* item)
 }
 }   // namespace f4m_1401127e0
 
-// @f4 0x140112880
-// TESDataHandler::GetSizeOfFormList   tesdatahandler.cpp:2113
-namespace f4m_140112890 {
-struct FUN_140112890_Entry
-{
-    uint32_t value;
-    uint8_t  unk04[0x14];
-};
-
-// Reasoned: the value of entry i (24-byte entries at 0x78).
-struct FUN_140112890_Table
-{
-    uint32_t TESDataHandler_GetSizeOfFormList(uint8_t index) const;
-
-    uint8_t             unk00[0x78];
-    FUN_140112890_Entry entries[1]; // 0x78
-};
-
-uint32_t FUN_140112890_Table::TESDataHandler_GetSizeOfFormList(uint8_t index) const
-{
-    return entries[index].value;
-}
-}   // namespace f4m_140112890
-
-// @f4 0x1401128a0
-// TESDataHandler::SortScriptList   tesdatahandler.cpp:2127
-namespace f4m_1401128b0 {
-// Does nothing (an empty override or callback).
-void TESDataHandler_SortScriptList()
-{
-}
-}   // namespace f4m_1401128b0
-
 // @f4 0x1401128b0
 // TESDataHandler::GetAddonNode   tesdatahandler.cpp:2035
 namespace f4m_1401128c0 {
@@ -1909,34 +1876,6 @@ extern "C" void TESDataHandler_AddCompiledFile(Cls_1401158c0* self, Obj_1401158c
     obj->unk_372 = 0;
 }
 }   // namespace f4m_1401158c0
-
-// @f4 0x140115930
-// TESDataHandler::ClearFileList   tesdatahandler.cpp:786
-namespace f4m_140115940 {
-// The thread-local value at .tls offset 0x9c0.  src: reasoned name
-extern "C" __declspec(thread) int etMemContextS;
-
-// Updates the object's state.  src: reasoned name
-extern "C" void TESFile_DeleteFileList(void* self);
-
-// The object.  src: reasoned name
-struct Self
-{
-    char pad000[0xfb0];
-};
-
-// Runs the update under a temporary thread-local value.
-// src: reasoned name
-void TESDataHandler_ClearFileList(Self* self)
-{
-    int old = etMemContextS;
-    etMemContextS = 0x56;
-
-    TESFile_DeleteFileList((char*)self + 0xfb0);
-
-    etMemContextS = old;
-}
-}   // namespace f4m_140115940
 
 // @f4 0x140116010
 // TESDataHandler::FindAndInsertFiles   tesdatahandler.cpp:3324
@@ -3801,16 +3740,6 @@ TESFile* TESDataHandler::GetHighestMasterFile() const
 }
 }   // namespace f4m_14011aea0
 
-// @f4 0x14011b050
-// TESDataHandler::IsFormIDCreated   tesdatahandler.cpp:8472
-namespace f4m_14011b060 {
-// True when the second argument is 0xFF000000 or above; the first argument is not read.
-bool TESDataHandler_IsFormIDCreated(void* a_unused, unsigned int a_value)
-{
-	return a_value >= 0xFF000000u;
-}
-}   // namespace f4m_14011b060
-
 // @f4 0x14011b060
 // TESDataHandler::InitAllForms   tesdatahandler.cpp:4418
 namespace f4m_14011b070 {
@@ -4538,33 +4467,6 @@ uint64_t TESDataHandler_PSGRegistrationListener_ProcessEvent(void* visitor, cons
 }
 }   // namespace f4m_14011d810
 
-// @f4 0x14011d920
-// TESDataHandler::IsFormIDInUse   tesdatahandler.cpp:8373
-namespace f4m_14011d930 {
-extern unsigned __int64 pSaveLoadGame;
-unsigned __int64 TESForm_GetFormByNumericID(unsigned int);
-unsigned char BGSSaveLoadGame_IsFormIDInUse(unsigned __int64, unsigned int);
-unsigned char TESForm_IsUnloadedFormID(unsigned int);
-
-unsigned char TESDataHandler_IsFormIDInUse(void*, unsigned int auiArg1)
-{
-	unsigned __int64 r0 = TESForm_GetFormByNumericID((unsigned int)auiArg1);
-	if (!r0)
-	{
-	unsigned char r1 = BGSSaveLoadGame_IsFormIDInUse(pSaveLoadGame, (unsigned int)auiArg1);
-	if (!(unsigned char)r1)
-	{
-	unsigned char r2 = TESForm_IsUnloadedFormID((unsigned int)auiArg1);
-	if (!(unsigned char)r2)
-	{
-	return (unsigned char)r2;
-	}
-	}
-	}
-	return 1;
-}
-}   // namespace f4m_14011d930
-
 // @f4 0x14011db00
 // <lambda_2676b1836a0082a998bfce81f1c3901a>::operator()   tesdatahandler.cpp:566
 namespace f4m_14011db10 {
@@ -4742,83 +4644,6 @@ bool IsStartsEnabledQuestID(unsigned int auiID)
 
 }
 }   // namespace f4m_14011dc80
-
-// @f4 0x14011dfa0
-// `anonymous namespace'::SortScriptArray   tesdatahandler.cpp:2120
-namespace f4m_14011dfb0 {
-// Orders two named objects by their case-insensitive name.
-struct NamedObject {
-    virtual void VFunc00();
-    virtual void VFunc01();
-    virtual void VFunc02();
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08();
-    virtual void VFunc09();
-    virtual void VFunc0A();
-    virtual void VFunc0B();
-    virtual void VFunc0C();
-    virtual void VFunc0D();
-    virtual void VFunc0E();
-    virtual void VFunc0F();
-    virtual void VFunc10();
-    virtual void VFunc11();
-    virtual void VFunc12();
-    virtual void VFunc13();
-    virtual void VFunc14();
-    virtual void VFunc15();
-    virtual void VFunc16();
-    virtual void VFunc17();
-    virtual void VFunc18();
-    virtual void VFunc19();
-    virtual void VFunc1A();
-    virtual void VFunc1B();
-    virtual void VFunc1C();
-    virtual void VFunc1D();
-    virtual void VFunc1E();
-    virtual void VFunc1F();
-    virtual void VFunc20();
-    virtual void VFunc21();
-    virtual void VFunc22();
-    virtual void VFunc23();
-    virtual void VFunc24();
-    virtual void VFunc25();
-    virtual void VFunc26();
-    virtual void VFunc27();
-    virtual void VFunc28();
-    virtual void VFunc29();
-    virtual void VFunc2A();
-    virtual void VFunc2B();
-    virtual void VFunc2C();
-    virtual void VFunc2D();
-    virtual void VFunc2E();
-    virtual void VFunc2F();
-    virtual void VFunc30();
-    virtual void VFunc31();
-    virtual void VFunc32();
-    virtual void VFunc33();
-    virtual void VFunc34();
-    virtual void VFunc35();
-    virtual void VFunc36();
-    virtual void VFunc37();
-    virtual void VFunc38();
-    virtual void VFunc39();
-    virtual const char* GetName();  // vtable slot 0x3a; src: reasoned name
-};
-
-// src: reasoned name
-int CompareNamedObjects(NamedObject* left, NamedObject* right)  // SortScriptArray_f
-{
-    const char* rightName = right->GetName();
-    int cmp = _stricmp(left->GetName(), rightName);
-    if (cmp > 0)
-        return 1;
-    return (cmp >= 0) - 1;
-}
-}   // namespace f4m_14011dfb0
 
 // @f4 0x14011e230
 // <lambda_4760523d9fb2d74e1ad35634c5dff9f5>::operator()   tesdatahandler.cpp:2964
@@ -5661,87 +5486,6 @@ void lambda_38d013ea_op_call(TESForm* apChildForm, TESObjectCELL* apCell, TESObj
 }
 }   // namespace f4m_14011edc0
 
-// @f4 0x14011ee40
-// `anonymous namespace'::SortGlobArray   tesdatahandler.cpp:11359
-namespace f4m_14011ee50 {
-class TESForm
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual const char* GetEditorID();
-};
-
-namespace {
-// src: PC_PDB_2019 0x14011ee50
-int SortGlobArray(TESForm* apFormID1, TESForm* apFormID2)
-{
-    const char* a = apFormID2->GetEditorID();
-    const char* b = apFormID1->GetEditorID();
-    int result = _stricmp(b, a);
-    if (result > 0)
-        return 1;
-    return result < 0 ? -1 : 0;
-}
-}
-}   // namespace f4m_14011ee50
-
 // @f4 0x14011eeb0
 // `anonymous namespace'::SortRaceArray   tesdatahandler.cpp:11365
 namespace f4m_14011eec0 {
@@ -5786,23 +5530,6 @@ bool lambda_0b23ba47_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_14011f040
 
-// @f4 0x14011f0b0
-// <lambda_25767eaeed49886c7b11996af551cd3d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14011f0c0 {
-extern void* DAT_1458d08a8;
-
-void BSResource_Streamer_RescheduleEntry_4(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_25767eae_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_4(static_cast<char*>(DAT_1458d08a8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14011f0c0
-
 // @f4 0x14011f280
 // <lambda_bc92677679183938012b2d21d689c6c2>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14011f290 {
@@ -5830,62 +5557,6 @@ bool lambda_bc926776_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14011f290
-
-// @f4 0x14011f350
-// <lambda_a2657beb6dbc205ea89b8cb9f34311a6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14011f360 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458d08a8;
-
-void BSResource_EntryDBBase_ForceLoadEntry_3(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a2657beb_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458d08a8);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_3(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14011f360
-
-// @f4 0x14011f3a0
-// <lambda_a2657beb6dbc205ea89b8cb9f34311a6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14011f3b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458d08a8;
-
-void BSResource_EntryDBBase_ForceLoadEntry_3(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a2657beb(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458d08a8);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_3(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14011f3b0
 
 // @f4 0x1401202e0
 // BSTArray<BGSDefaultObject *,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::FormAdder>   bstarray.h:676
@@ -5918,38 +5589,6 @@ uint32_t ItemList::BSTArray_ForEach_3()
     return 1;
 }
 }   // namespace f4m_1401202f0
-
-// @f4 0x140120340
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_158d6047d1d9959d507b235cbde74d18> >   bstarray.h:712
-namespace f4m_140120350 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_4(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140120350
 
 // @f4 0x1401203c0
 // BSTArray<BSFixedString,BSTArrayHeapAllocator>::ForEach<<lambda_39c10eae3610cdae4031bc4639f0eb9e> >   bstarray.h:700
@@ -7916,122 +7555,6 @@ bool ScatterTable_140122c00::SetAt(ScatterEntry_140122c00* entries, uint32_t has
 }
 }   // namespace f4m_140122c00
 
-// @f4 0x140124050
-// `anonymous namespace'::InitJL::InitJL   tesdatahandler.cpp:436
-namespace f4m_140124060 {
-uint64_t BSJobs_JobList_ctor(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
-
-uint64_t InitJL_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    BSJobs_JobList_ctor(arg1, arg2, 1, 4, 0x800, 8, 0, 0, 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
-    return arg1;
-}
-}   // namespace f4m_140124060
-
-// @f4 0x1401241b0
-// ProjectileLaunchData::ProjectileLaunchData   projectile.h:207
-#pragma push_macro("ProjectileLaunchData_1401241c0")
-namespace f4m_1401241c0 {
-// addr: 0x1401241c0
-// src: reasoned from PC_PDB_2019 0x1401241c0
-
-#define ProjectileLaunchData_1401241c0 ProjectileLaunchData
-
-class AlchemyItem;
-class BGSProjectile;
-class CombatController;
-class MagicItem;
-class TBO_InstanceData;
-class TESAmmo;
-class TESForm;
-class TESObjectCELL;
-class TESObjectREFR;
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-void* BGSObjectInstance_ctor(void* self, TESForm*, TBO_InstanceData*);
-
-struct NP_1401241c0 { float unk00; float unk04; float unk08; NP_1401241c0(){unk00=NiPoint3_ZERO;unk04=DAT_145c08da4;unk08=DAT_145c08da8;} };
-
-class ProjectileLaunchData_1401241c0
-{
-public:
-    ProjectileLaunchData_1401241c0();
-
-    NP_1401241c0 Origin;   // 00 NiPoint3
-    NP_1401241c0 ContactNormal;   // 0C NiPoint3
-    BGSProjectile* pProjectileBase;   // 18
-    TESObjectREFR* pShooter;   // 20
-    CombatController* pShooterCombatController;   // 28
-    uint8_t FromWeapon[0x10];   // 30 BGSObjectInstanceT<TESObjectWEAP>
-    TESAmmo* pFromAmmo;   // 40
-    struct { uint32_t unk00; } EquipIndex;   // 48 BGSEquipIndex
-    float fZAngle;   // 4C
-    float fXAngle;   // 50
-    float fYAngle;   // 54
-    TESObjectREFR* pHomingTarget;   // 58
-    TESObjectCELL* pParentCell;   // 60
-    MagicItem* pSpell;   // 68
-    struct { uint32_t unk00; uint8_t pad04[0x4]; } eCastingSource;   // 70 MagicSystem::CastingSource
-    AlchemyItem* pPoison;   // 78
-    int iArea;   // 80
-    float fPower;   // 84
-    float fScale;   // 88
-    float fConeOfFireRadiusMult;   // 8C
-    struct { uint32_t unk00; } eTargetLimb;   // 90 BGSBodyPartDefs::LIMB_ENUM
-    bool bAlwaysHit;   // 94
-    bool bNoDamageOutsideCombat;   // 95
-    bool bAutoAim;   // 96
-    bool bUseOrigin;   // 97
-    bool bDeferInitialization;   // 98
-    bool bTracer;   // 99
-    bool bForceConeOfFire;   // 9A
-    bool bIntentionalMiss;   // 9B
-    bool bAllow3D;   // 9C
-    bool bPenetrates;   // 9D
-    bool bIgnoreNearCollisions;   // 9E
-};
-
-ProjectileLaunchData_1401241c0::ProjectileLaunchData_1401241c0()
-    : Origin(), ContactNormal()
-{
-    pProjectileBase = 0;
-    pShooter = 0;
-    pShooterCombatController = 0;
-    BGSObjectInstance_ctor(&FromWeapon, 0, 0);
-    pFromAmmo = 0;
-    EquipIndex.unk00 = (uint32_t)0xffffffff;
-    fZAngle = 0.0f;
-    fXAngle = 0.0f;
-    fYAngle = 0.0f;
-    pHomingTarget = 0;
-    pParentCell = 0;
-    pSpell = 0;
-    eCastingSource.unk00 = (uint32_t)0x4;
-    pPoison = 0;
-    iArea = 0;
-    fPower = 1.0f;
-    fScale = 1.0f;
-    fConeOfFireRadiusMult = 1.0f;
-    eTargetLimb.unk00 = (uint32_t)0xffffffff;
-    bAlwaysHit = false;
-    bNoDamageOutsideCombat = false;
-    bAutoAim = false;
-    bUseOrigin = false;
-    bDeferInitialization = false;
-    bTracer = false;
-    bForceConeOfFire = false;
-    bIntentionalMiss = false;
-    bAllow3D = true;
-    bPenetrates = false;
-    bIgnoreNearCollisions = false;
-}
-}   // namespace f4m_1401241c0
-#pragma pop_macro("ProjectileLaunchData_1401241c0")
-
 // @f4 0x1401243a0
 // BSScrapArray<NavMesh *>::~BSScrapArray<NavMesh *>
 namespace f4m_1401243b0 {
@@ -8182,41 +7705,6 @@ extern "C" void NiTPointerListBase_RemoveAll(void* self);
 void NiTList_dtor(void* self) { NiTPointerListBase_RemoveAll(self); }
 }   // namespace f4m_140124d50
 
-// @f4 0x140124db0
-// std::unique_ptr<`anonymous namespace'::InitJL,std::default_delete<`anonymous namespace'::InitJL> >::~unique_ptr<`anonymous namespace'::InitJL,std::default_delete<`anonymous namespace'::InitJL> >   memory:1398
-namespace f4m_140124dc0 {
-struct MemoryManager;
-struct OwnedObject;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSJobs_JobList_dtor(OwnedObject* object);
-
-// Owning pointer to a heap object (destroys and frees it when the holder goes away).
-struct OwnedObjectHolder
-{
-    OwnedObject* object;
-
-    void std_unique_ptr_dtor();
-};
-
-// Destroys the held object and returns its memory to the game heap.
-void OwnedObjectHolder::std_unique_ptr_dtor()
-{
-    OwnedObject* held = object;
-    if (held)
-    {
-        BSJobs_JobList_dtor(held);
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, held, false);
-    }
-}
-}   // namespace f4m_140124dc0
-
 // @f4 0x140124e50
 // BGSStoryManagerBranchNode::~BGSStoryManagerBranchNode   bgsstorymanagerbranchnode.h:23
 namespace f4m_140124e60 {
@@ -8326,60 +7814,6 @@ void* TESObjectREFR_op_new(uint64_t size)
 }
 }   // namespace f4m_140125080
 
-// @f4 0x140125390
-// std::unique_ptr<`anonymous namespace'::InitJL,std::default_delete<`anonymous namespace'::InitJL> >::operator=   memory:1310
-namespace f4m_1401253a0 {
-extern "C" void BSJobs_JobList_dtor(void* ptr);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct FUN_1401253a0_Struct {
-    void* ptr;
-};
-
-extern "C" FUN_1401253a0_Struct* std_unique_ptr_op_assign(FUN_1401253a0_Struct* self)
-{
-    void* ptr = self->ptr;
-    if (ptr != nullptr) {
-        BSJobs_JobList_dtor(ptr);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, ptr, false);
-        self->ptr = nullptr;
-    }
-    return self;
-}
-}   // namespace f4m_1401253a0
-
-// @f4 0x140125900
-// std::default_delete<`anonymous namespace'::InitJL>::operator()   memory:1149
-namespace f4m_140125910 {
-// Allocator instance used for the block and the lock word that guards it.
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void BSJobs_JobList_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
-// Runs the finaliser and hands the block to the default allocator.
-void std_default_delete_op_call(void* unused, void* object)
-{
-    if (object == nullptr)
-        return;
-
-    BSJobs_JobList_dtor(object);
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-}
-}   // namespace f4m_140125910
-
 // @f4 0x140125970
 // BarterFindFunctor::operator()   tesdatahandler.cpp:11275
 namespace f4m_140125980 {
@@ -8464,43 +7898,6 @@ uint32_t StoreResolvedObjectHandle(void *capture, void *object) {
   return value == BSUntypedPointerHandle_hNull;
 }
 }   // namespace f4m_140125a10
-
-// @f4 0x140125a30
-// `anonymous namespace'::FormAdder::operator()   tesdatahandler.cpp:9251
-namespace f4m_140125a40 {
-extern void* DAT_1458cf080;
-void TESDataHandler_AddFormToDataHandler(void*);
-
-int FormAdder_op_call()
-{
-    TESDataHandler_AddFormToDataHandler(DAT_1458cf080);
-    return 1;
-}
-}   // namespace f4m_140125a40
-
-// @f4 0x140125a70
-// `anonymous namespace'::ObstacleAdder::operator()   tesdatahandler.cpp:5063
-namespace f4m_140125a80 {
-void TESObjectCELL_AddObstaclesAndDoors(void*, void*);
-
-int ObstacleAdder_op_call(void* apArg1, void* apArg2)
-{
-    TESObjectCELL_AddObstaclesAndDoors(apArg2, apArg2);
-    return 1;
-}
-}   // namespace f4m_140125a80
-
-// @f4 0x140125a90
-// `anonymous namespace'::ObstacleRemover::operator()   tesdatahandler.cpp:5069
-namespace f4m_140125aa0 {
-void TESObjectCELL_RemoveObstaclesAndDoors(void*, void*);
-
-int ObstacleRemover_op_call(void* apArg1, void* apArg2)
-{
-    TESObjectCELL_RemoveObstaclesAndDoors(apArg2, apArg2);
-    return 1;
-}
-}   // namespace f4m_140125aa0
 
 // @f4 0x140126020
 // `anonymous namespace'::ArchiveClearRegistrationListener::`scalar deleting destructor'
@@ -8618,28 +8015,6 @@ void* BGSStoryManagerBranchNode::BGSStoryManagerBranchNode_scalar_deleting_destr
     return this;
 }
 }   // namespace f4m_1401261f0
-
-// @f4 0x140126370
-// `anonymous namespace'::InitJL::`scalar deleting destructor'
-namespace f4m_140126380 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSJobs_JobList_dtor(void* object);
-
-void* InitJL_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    BSJobs_JobList_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140126380
 
 // @f4 0x1401263d0
 // TESDataHandler::PSGRegistrationListener::`scalar deleting destructor'
@@ -8951,33 +8326,6 @@ void InitJL::DoExtInit(void*)
 }
 }   // namespace f4m_1401282f0
 
-// @f4 0x140128340
-// `anonymous namespace'::InitJL::DoGetNVInfoMap   tesdatahandler.cpp:587
-namespace f4m_140128350 {
-extern void* tes_f;
-
-void* TES_GetNavMeshInfoMap(void*);
-void TESForm_InitItem(void*);
-
-void InitJL_DoGetNVInfoMap()
-{
-    TESForm_InitItem(TES_GetNavMeshInfoMap(tes_f));
-}
-}   // namespace f4m_140128350
-
-// @f4 0x140128360
-// `anonymous namespace'::InitJL::DoInitAV   tesdatahandler.cpp:573
-namespace f4m_140128370 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void ActorValue_InitializeActorValues();
-
-void InitJL_DoInitAV_2(void)
-{
-    ActorValue_InitializeActorValues();
-    return;
-}
-}   // namespace f4m_140128370
-
 // @f4 0x140128370
 // `anonymous namespace'::InitJL::DoInitStoryNodes   tesdatahandler.cpp:577
 namespace f4m_140128380 {
@@ -9192,55 +8540,6 @@ void InitJL_DoIt()
 }
 }   // namespace f4m_1401285c0
 
-// @f4 0x140128630
-// `anonymous namespace'::InitJL::DoTemplateActorBaseCopy   tesdatahandler.cpp:583
-namespace f4m_140128640 {
-class TESDataHandler;
-
-struct InitJobListData
-{
-    uint64_t unk00;                // the job list itself starts here
-    TESDataHandler* dataHandler;   // 0x08
-};
-extern InitJobListData* DAT_1458d31b0;
-
-void TESDataHandler_TemplateActorBaseCopy(TESDataHandler* dataHandler);
-
-// Job "TemplateActorBC" that TESDataHandler::InitAllForms adds to its job list; the argument of the job is not used.
-void InitJL_DoTemplateActorBaseCopy_2(void* jobData)
-{
-    TESDataHandler_TemplateActorBaseCopy(DAT_1458d31b0->dataHandler);
-}
-}   // namespace f4m_140128640
-
-// @f4 0x140128ba0
-// TESFileCollection::GetFileForID   tesfile.h:802
-namespace f4m_140128bb0 {
-struct FUN_140128bb0_Struct {
-    uint64_t* unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint64_t* unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-};
-
-extern "C" void* TESFileCollection_GetFileForID(FUN_140128bb0_Struct* self, uint32_t handle)
-{
-    uint32_t high = handle >> 0x18;
-    if (high == 0xFE) {
-        uint32_t idx = (handle >> 0xC) & 0xFFF;
-        if (idx < self->unk28) {
-            return reinterpret_cast<void*>(self->unk18[idx]);
-        }
-    } else if (high < self->unk10) {
-        return reinterpret_cast<void*>(self->unk00[high]);
-    }
-    return nullptr;
-}
-}   // namespace f4m_140128bb0
-
 // @f4 0x140128be0
 // TESDataHandler::GetFileList   tesdatahandler.h:373
 namespace f4m_140128bf0 {
@@ -9319,24 +8618,6 @@ Sky* Sky_GetInstance()
     return sky;
 }
 }   // namespace f4m_140128cb0
-
-// @f4 0x140128dc0
-// `anonymous namespace'::InitJL::GetNVInfoMap   tesdatahandler.cpp:487
-namespace f4m_140128dd0 {
-extern void* DAT_1458d31b0;
-extern void* tes_f;
-
-void* TES_GetNavMeshInfoMap(void*);
-void InitJL_DoGetNVInfoMap();
-void BSJobs_JobList_AddJob(void*, void (*)(), int, const char*);
-
-void InitJL_GetNVInfoMap()
-{
-    if (TES_GetNavMeshInfoMap(tes_f) != 0) {
-        BSJobs_JobList_AddJob(DAT_1458d31b0, InitJL_DoGetNVInfoMap, 0, "GetNVInfoMap");
-    }
-}
-}   // namespace f4m_140128dd0
 
 // @f4 0x140129040
 // BarterFindFunctor::GetOriginalReference   tesdatahandler.cpp:11269
@@ -9524,77 +8805,12 @@ BSEventNotifyControl ArchiveClearRegistrationListener::ProcessEvent(const BSReso
 }
 }   // namespace f4m_14012a950
 
-// @f4 0x14012b0e0
-// TESQuest::QRunning   tesquest.h:323
-namespace f4m_14012b0f0 {
-// src: PC_PDB_2019 0x14012b0f0
-
-class TESQuest
-{
-public:
-    bool QRunning() const;
-
-private:
-    char m_kUnused00[0xf4];  // +0x00
-
-    union
-    {
-        unsigned char ucFlags;           // +0xf4
-        volatile unsigned char vcFlags;  // +0xf4
-    };
-
-    char m_kUnusedF5[0x2d0 - 0xf5];  // +0xf5
-    void* spPromoteTask;             // +0x2d0
-};
-
-bool TESQuest::QRunning() const
-{
-    unsigned char ucStopped;
-
-    return (ucFlags & 1) != 0 && ((ucStopped = vcFlags >> 7) & 1) == 0 && spPromoteTask == 0;
-}
-}   // namespace f4m_14012b0f0
-
 // @f4 0x14012b130
 // BSResource::Archive2::DataReader::QStream   bsresourcearchive2.h:129
 namespace f4m_14012b140 {
 // Returns the object itself.
 void* Archive2_DataReader_QStream(void* self) { return self; }
 }   // namespace f4m_14012b140
-
-// @f4 0x14012b180
-// GameVM::QVM   bgsgamevm.h:178
-namespace f4m_14012b190 {
-struct RefObject_14012b190
-{
-    virtual void Release(int flags) = 0;
-
-    long refCount;              
-};
-
-struct SourceObject_14012b190
-{
-    uint8_t unk00[0xB0];
-    RefObject_14012b190* ref;             
-};
-
-void GameVM_QVM(SourceObject_14012b190* source, RefObject_14012b190** slot)
-{
-    RefObject_14012b190* incoming = source->ref;
-    RefObject_14012b190* previous = *slot;
-
-    if (incoming != previous)
-    {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-
-        *slot = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->Release(1);
-    }
-}
-}   // namespace f4m_14012b190
 
 // @f4 0x14012b2d0
 // BSResource::Stream::Read   bsresourcestream.h:88
@@ -9810,119 +9026,6 @@ uint8_t TESForm_AllFormsByEditorID_SetAt(AllFormsByEditorID* apThis, const char*
     return value8;
 }
 }   // namespace f4m_14012c7c0
-
-// @f4 0x14012cf30
-// BSImagespaceShaderLensFlare::SetSolarLensFlareDO   bsimagespaceshaderlensflare.h:204
-namespace f4m_14012cf40 {
-extern void* BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
-
-void BSLensFlareRenderData_ClearTextures(void*);
-void BSLensFlareRenderData_LoadTextures(void*);
-
-void BSImagespaceShaderLensFlare_SetSolarLensFlareDO(void* object)
-{
-    if (object != BSImagespaceShaderLensFlare_pSolarLensFlare_DO) {
-        if (BSImagespaceShaderLensFlare_pSolarLensFlare_DO != 0) {
-            BSLensFlareRenderData_ClearTextures(BSImagespaceShaderLensFlare_pSolarLensFlare_DO);
-        }
-        BSImagespaceShaderLensFlare_pSolarLensFlare_DO = object;
-        if (object != 0) {
-            BSLensFlareRenderData_LoadTextures(object);
-        }
-    }
-}
-}   // namespace f4m_14012cf40
-
-// @f4 0x14012d130
-// std::unique_ptr<`anonymous namespace'::InitJL,std::default_delete<`anonymous namespace'::InitJL> >::_Delete   memory:1442
-namespace f4m_14012d140 {
-struct MemoryManager;
-
-struct Reference
-{
-    void* object;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void BSJobs_JobList_dtor(void* object);
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
-
-void std_unique_ptr_Delete(Reference* reference)
-{
-    void* object = reference->object;
-    if (object == NULL)
-        return;
-    BSJobs_JobList_dtor(object);
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-}
-}   // namespace f4m_14012d140
-
-// @f4 0x14012d5d0
-// std::unique_ptr<`anonymous namespace'::InitJL,std::default_delete<`anonymous namespace'::InitJL> >::reset   memory:1432
-namespace f4m_14012d5e0 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-// Heap object torn down by BSJobs_JobList_dtor.
-struct OwnedObject
-{
-    uint64_t data;
-};
-
-void BSJobs_JobList_dtor(OwnedObject* object);
-
-// Sole owner of one heap object.
-struct OwnedPointer
-{
-    OwnedObject* object;
-
-    void std_unique_ptr_reset(OwnedObject* replacement);
-};
-
-// Replaces the owned object, destroying and freeing the previous one.
-void OwnedPointer::std_unique_ptr_reset(OwnedObject* replacement)
-{
-    OwnedObject* previous = object;
-    if (replacement != previous)
-    {
-        if (previous)
-        {
-            BSJobs_JobList_dtor(previous);
-            GameHeapFree(previous);
-        }
-        object = replacement;
-    }
-}
-}   // namespace f4m_14012d5e0
-
-// @f4 0x1429a9920
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429a9930 {
-extern uint8_t destroy_MaxKeyValue_5;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_5(void) {
-    return atexit_f(&destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_1429a9930
 
 // @f4 0x1429a9930
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCellGeomet   bsresourcestreamer.h:162
@@ -10159,77 +9262,6 @@ void init_VendorKeywordLinkedRefFormList()
     atexit_f(destroy_VendorKeywordLinkedRefFormList);
 }
 }   // namespace f4m_1429a9b80
-
-// @f4 0x1429aa090
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429aa0a0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429aa0a0
-
-// @f4 0x1429aa0d0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429aa0e0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429aa0e0
-
-// @f4 0x1429aa4c0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429aa4d0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d31e4;
-extern "C" float DAT_1458d31e8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d31e4 = v;
-    DAT_1458d31e8 = v;
-}
-}   // namespace f4m_1429aa4d0
-
-// @f4 0x1429aa4f0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429aa500 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d31d4;
-extern "C" float DAT_1458d31d8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d31d4 = v;
-    DAT_1458d31d8 = v;
-}
-}   // namespace f4m_1429aa500
-
-// @f4 0x142b568c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b568d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_13()
-{
-}
-}   // namespace f4m_142b568d0
 
 // @f4 0x142b568d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCell

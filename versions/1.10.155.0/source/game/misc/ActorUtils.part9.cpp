@@ -2362,19 +2362,6 @@ uint32_t lambda_b7a29f16_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140ca7b90
 
-// @f4 0x140ca7c20
-// <lambda_bfa7a2eba363f91e3ad909e1a466f459>::operator()   tesobjectrefr.h:1062
-namespace f4m_140ca7c30 {
-extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
-extern "C" int DamageResistanceCollector_op_call(void*, void*);
-int lambda_bfa7a2eb_op_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped(arg2, 0)) {
-        return DamageResistanceCollector_op_call(*self, arg2);
-    }
-    return 1;
-}
-}   // namespace f4m_140ca7c30
-
 // @f4 0x140ca7da0
 // <lambda_ba7236887239279fc6acdb9a49024a12>::operator()   tesobjectrefr.h:1072
 namespace f4m_140ca7db0 {
@@ -2944,76 +2931,6 @@ struct Obj {
 extern "C" void BGSTypedFormValuePair_ForEachPair_3(unsigned __int64, void*);
 void TESObjectARMO_InstanceData_ForEachDamageType_2(Obj* self, unsigned __int64 a) { BGSTypedFormValuePair_ForEachPair_3(a, self->m_v); }
 }   // namespace f4m_140ca89b0
-
-// @f4 0x140ca89b0
-// TESObjectREFR::ForEachEquippedItem<`anonymous namespace'::DamageResistanceCollector>   tesobjectrefr.h:1058
-namespace f4m_140ca89c0 {
-// Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
-struct EntryLock140ca89c0 {
-    uint32_t words[2];
-};
-
-void BSReadWriteLock_LockForRead(EntryLock140ca89c0* lock) throw();
-void BSReadWriteLock_UnlockRead(EntryLock140ca89c0* lock) throw();
-
-struct ReadLockGuard140ca89c0 {
-    EntryLock140ca89c0* lock;
-    ReadLockGuard140ca89c0(EntryLock140ca89c0* target) : lock(target) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard140ca89c0()
-    {
-        if (lock)
-            BSReadWriteLock_UnlockRead(lock);
-    }
-};
-
-// 16-byte entry.  src: reasoned layout
-struct Entry140ca89c0 {
-    void* first;
-    void* second;
-};
-
-// Entry list: array data at +0x58, count at +0x68, lock at +0x78.  src: reasoned layout
-struct EntryList140ca89c0 {
-    uint8_t unk00[0x58];
-    Entry140ca89c0* entries;
-    uint32_t capacity;
-    uint32_t pad64;
-    uint32_t count;
-    uint8_t unk6C[0xc];
-    EntryLock140ca89c0 lock;
-
-    inline Entry140ca89c0* Begin() { return !count ? 0 : entries; }
-    inline Entry140ca89c0* End() { return !count ? 0 : entries + count; }
-};
-
-struct EntryOwner140ca89c0 {
-    uint8_t unk00[0xf8];
-    EntryList140ca89c0* list;
-};
-
-struct EntryVisitor140ca89c0;
-
-bool BGSInventoryItem_IsEquipped(Entry140ca89c0* entry, void* filter) throw();
-uint32_t DamageResistanceCollector_op_call(EntryVisitor140ca89c0* visitor, Entry140ca89c0* entry) throw();
-
-// src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries_140ca89c0(EntryOwner140ca89c0* owner, EntryVisitor140ca89c0* visitor)
-{
-    EntryList140ca89c0* list = owner->list;
-    if (!list)
-        return;
-    ReadLockGuard140ca89c0 guard(&list->lock);
-    struct { Entry140ca89c0* p; } it;
-    it.p = list->Begin();
-    Entry140ca89c0* end = list->End();
-    for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
-            if (DamageResistanceCollector_op_call(visitor, it.p) != 1)
-                break;
-        }
-    }
-}
-}   // namespace f4m_140ca89c0
 
 // @f4 0x140ca8a60
 // TESObjectREFR::ForEachEquippedItem<`anonymous namespace'::ResistanceCollection>   tesobjectrefr.h:1058

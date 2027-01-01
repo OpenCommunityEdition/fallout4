@@ -284,56 +284,6 @@ __int64 Scaleform_HashSetBase_findIndex(__int64 a0, __int64 a1)
 }
 }   // namespace f4m_14226e460
 
-// @f4 0x14226e770
-// Scaleform::Render::Text::ParagraphFormat::ParagraphFormat   text_core.h:422
-namespace f4m_14226e780 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
-    unsigned short m1a; // +0x1a
-    unsigned short m1c; // +0x1c
-    unsigned short m1e; // +0x1e
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
-    unsigned short m1a; // +0x1a
-    unsigned short m1c; // +0x1c
-    unsigned short m1e; // +0x1e
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
-};
-
-void Text_ParagraphFormat_CopyTabStops(Object*, void*, void*);
-
-Object* Text_ParagraphFormat_ctor(Object* apArg1, Object2* apArg2, void* apArg3)
-{
-    apArg1->m0 = apArg3;
-    apArg1->m8 = 1;
-    apArg1->m10 = 0;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m1a = apArg2->m1a;
-    apArg1->m1c = apArg2->m1c;
-    apArg1->m1e = apArg2->m1e;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m22 = apArg2->m22;
-    Text_ParagraphFormat_CopyTabStops(apArg1, apArg2->m10, apArg3);
-    return apArg1;
-}
-}   // namespace f4m_14226e780
-
 // @f4 0x14226e7f0
 // Scaleform::Render::Text::TextFormat::TextFormat   text_core.cpp:59
 namespace f4m_14226e800 {
@@ -590,50 +540,6 @@ void Text_ParagraphFormat_dtor(Object* apArg1)
 }
 }   // namespace f4m_14226e9b0
 
-// @f4 0x14226eb30
-// Scaleform::Render::Text::ParagraphFormat::operator=   text_core.cpp:587
-namespace f4m_14226eb40 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
-    unsigned short m1a; // +0x1a
-    unsigned short m1c; // +0x1c
-    unsigned short m1e; // +0x1e
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
-};
-
-struct Object2
-{
-    uint8_t pad0[0x18];
-    unsigned short m18; // +0x18
-    unsigned short m1a; // +0x1a
-    unsigned short m1c; // +0x1c
-    unsigned short m1e; // +0x1e
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
-};
-
-void Text_ParagraphFormat_CopyTabStops(Object2*, void*);
-
-void* Text_ParagraphFormat_op_assign(Object2* apArg1, Object* apArg2)
-{
-    apArg1->m18 = apArg2->m18;
-    apArg1->m1a = apArg2->m1a;
-    apArg1->m1c = apArg2->m1c;
-    apArg1->m1e = apArg2->m1e;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m22 = apArg2->m22;
-    Text_ParagraphFormat_CopyTabStops(apArg1, apArg2->m10);
-    return apArg1;
-}
-}   // namespace f4m_14226eb40
-
 // @f4 0x14226ed70
 // Scaleform::Render::Text::ParagraphFormat::AllocTabStops   text_core.cpp:543
 namespace f4m_14226ed80 {
@@ -794,28 +700,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14226f100
 
-// @f4 0x14226f530
-// Scaleform::Render::Text::TextFormat::ClearFontHandle   text_core.h:301
-namespace f4m_14226f540 {
-struct Object_14226f540
-{
-    char unk00[0x38];
-    void* unk38;                 
-    char unk40[0x0a];
-    uint16_t flags;              
-};
-
-void Scaleform_RefCountImpl_Release(void* ptr);
-
-void Text_TextFormat_ClearFontHandle(Object_14226f540* object)
-{
-    if (object->unk38 != 0)
-        Scaleform_RefCountImpl_Release(object->unk38);
-    object->unk38 = 0;
-    object->flags &= 0xf7ff;
-}
-}   // namespace f4m_14226f540
-
 // @f4 0x14226f5b0
 // Scaleform::Render::Text::ParagraphFormat::ClearTabStops   text_core.h:489
 namespace f4m_14226f5c0 {
@@ -857,19 +741,6 @@ void Text_ParagraphFormat_ClearTabStops(Target_14226f5c0* target)
     target->flags &= 0xffbf;
 }
 }   // namespace f4m_14226f5c0
-
-// @f4 0x14226f5f0
-// Scaleform::Render::Text::TextFormat::ClearUrl   text_core.h:312
-namespace f4m_14226f600 {
-extern void Scaleform_String_Clear(uint64_t);
-
-void Text_TextFormat_ClearUrl(int64_t argument1)
-{
-  Scaleform_String_Clear((uint64_t)(argument1 + 0x20));
-  *(uint16_t *)(argument1 + 0x4a) = *(uint16_t *)(argument1 + 0x4a) & 0xfeff;
-  return;
-}
-}   // namespace f4m_14226f600
 
 // @f4 0x14226f640
 // Scaleform::Render::Text::ParagraphFormat::CopyTabStops   text_core.cpp:572
@@ -1055,44 +926,6 @@ bool Text_Allocator_FlushTextFormatCache(TextAllocator_14226f800* pThis, bool no
 } } }
 }   // namespace f4m_14226f800
 
-// @f4 0x14226f8c0
-// Scaleform::Render::Text::ParagraphFormat::FreeTabStops   text_core.cpp:550
-namespace f4m_14226f8d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-
-void Text_ParagraphFormat_FreeTabStops(Object2* apArg1)
-{
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m10);
-    apArg1->m10 = 0;
-}
-}   // namespace f4m_14226f8d0
-
 // @f4 0x14226f970
 // Scaleform::Render::Text::TextFormat::GetFontList   text_core.cpp:154
 namespace f4m_14226f980 {
@@ -1151,58 +984,6 @@ FontListString const& FontListFormat::Text_TextFormat_GetFontList() const
 	return emptyStr_f;
 }
 }   // namespace f4m_14226f980
-
-// @f4 0x14226fc30
-// Scaleform::Render::Text::ParagraphFormat::GetTabStops   text_core.cpp:523
-namespace f4m_14226fc40 {
-// src: PC_PDB_2019 0x14226fc40
-// Scaleform::Render::Text::ParagraphFormat::GetTabStops
-
-namespace Scaleform { namespace Render { namespace Text {
-
-class ParagraphFormat
-{
-public:
-    const unsigned int* GetTabStops(unsigned int* pnum) const;
-
-private:
-    void* pAllocator;           // 0x00
-    unsigned int RefCount;      // 0x08
-    unsigned int* pTabStops;    // 0x10
-};
-
-const unsigned int* ParagraphFormat::GetTabStops(unsigned int* pnum) const
-{
-    if (pTabStops)
-    {
-        if (pnum)
-            *pnum = *pTabStops;
-        return pTabStops + 1;
-    }
-    return 0;
-}
-
-} } } // namespace Scaleform::Render::Text
-}   // namespace f4m_14226fc40
-
-// @f4 0x14226fc50
-// Scaleform::Render::Text::ParagraphFormat::GetTabStops   text_core.h:486
-namespace f4m_14226fc60 {
-// Text_ParagraphFormat_GetTabStops: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t Text_ParagraphFormat_GetTabStops(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_14226fc60
 
 // @f4 0x14226fc60
 // Scaleform::Render::Text::ParagraphFormat::InitByDefaultValues   text_core.cpp:476
@@ -1680,29 +1461,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142270840
 
-// @f4 0x142270a30
-// Scaleform::Render::Text::TextFormat::IsUrlCleared   text_core.h:327
-namespace f4m_142270a40 {
-void* Scaleform_String_GetLength(void* object);
-
-struct FlaggedObject_142270a40
-{
-    uint8_t unk00[0x20];
-    uint8_t sub[0x2a];   
-    uint16_t flags;      
-};
-
-bool Text_TextFormat_IsUrlCleared(FlaggedObject_142270a40* object)
-{
-    if ((object->flags & 0x100) != 0)
-    {
-        if (Scaleform_String_GetLength(&object->sub) == 0)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_142270a40
-
 // @f4 0x142271200
 // Scaleform::Render::Text::Allocator::Remove   text_core.cpp:717
 namespace f4m_142271210 {
@@ -1896,18 +1654,6 @@ void TextFormat::SetFontList(const char* names, size_t length) {
 }
 }   // namespace f4m_1422715c0
 
-// @f4 0x1422717c0
-// Scaleform::Render::Text::TextFormat::SetFontName   text_core.cpp:160
-namespace f4m_1422717d0 {
-void Text_TextFormat_SetFontList();
-
-void Text_TextFormat_SetFontName(void)
-{
-    Text_TextFormat_SetFontList();
-    return;
-}
-}   // namespace f4m_1422717d0
-
 // @f4 0x1422717d0
 // Scaleform::Render::Text::TextFormat::SetFontName   text_core.cpp:169
 namespace f4m_1422717e0 {
@@ -1930,22 +1676,6 @@ void Scaleform::Render::Text::TextFormat::SetFontName(char const* pfontName, uns
     SetFontList(pfontName, fontNameSz);
 }
 }   // namespace f4m_1422717e0
-
-// @f4 0x1422717f0
-// Scaleform::Render::Text::TextFormat::SetFontName   text_core.cpp:184
-namespace f4m_142271800 {
-extern uint64_t Scaleform_SFwcslen(uint64_t);
-extern void Text_TextFormat_SetFontList_2(uint64_t, uint64_t, uint64_t);
-
-void Text_TextFormat_SetFontName_2(uint64_t argument1,uint64_t argument2,int64_t argument3)
-{
-  if (argument3 == -1) {
-    argument3 = Scaleform_SFwcslen((uint64_t)(argument2));
-  }
-  Text_TextFormat_SetFontList_2((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3));
-  return;
-}
-}   // namespace f4m_142271800
 
 // @f4 0x142271830
 // Scaleform::Render::Text::TextFormat::SetFontSize   text_core.h:282
@@ -1976,52 +1706,6 @@ void Text_TextFormat_SetFontSize(Value_142271840* value, float amount)
     }
 }
 }   // namespace f4m_142271840
-
-// @f4 0x142271870
-// Scaleform::Render::Text::TextFormat::SetFontSizeInFixp   text_core.h:276
-namespace f4m_142271880 {
-// src: PC_PDB_2019 0x142271880
-void Text_TextFormat_SetFontSizeInFixp(void* self, unsigned int value) {
-    unsigned short out = 0xffff;
-    if (value <= 0x10000) out = (unsigned short)value;
-    *(unsigned short*)((char*)self + 0x4a) |= 8;
-    *(unsigned short*)((char*)self + 0x46) = out;
-}
-}   // namespace f4m_142271880
-
-// @f4 0x142271890
-// Scaleform::Render::Text::TextFormat::SetImageDesc   text_core.h:303
-namespace f4m_1422718a0 {
-void Scaleform_RefCountNTSImpl_Release(void* ptr);
-
-struct RefCounted_1422718a0
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;   
-};
-
-struct Object_1422718a0
-{
-    uint8_t unk00[0x30];
-    RefCounted_1422718a0* ref;   
-    uint8_t unk38[0x12];
-    uint16_t flags;              
-};
-
-void Text_TextFormat_SetImageDesc(Object_1422718a0* self, RefCounted_1422718a0* ref)
-{
-    if (ref != nullptr)
-        ++ref->refCount;
-
-    if (self->ref != nullptr)
-        Scaleform_RefCountNTSImpl_Release(self->ref);
-
-    uint16_t* flags = &self->flags;
-    self->ref = ref;
-    *flags |= 0x200;
-}
-}   // namespace f4m_1422718a0
 
 // @f4 0x1422718e0
 // Scaleform::Render::Text::TextFormat::SetItalic   text_core.cpp:251
@@ -2109,123 +1793,6 @@ namespace Text
 }
 }
 }   // namespace f4m_1422718f0
-
-// @f4 0x142271960
-// Scaleform::Render::Text::TextFormat::SetKerning   text_core.cpp:283
-namespace f4m_142271970 {
-struct Object_142271970
-{
-    uint8_t unk00[0x48];
-    uint8_t flags48;     
-    uint8_t unk49;
-    uint16_t flags4a;    
-};
-
-void Text_TextFormat_SetKerning(Object_142271970* object, bool enabled)
-{
-    if (enabled)
-        object->flags48 |= 8;
-    else
-        object->flags48 &= 0xf7;
-
-    object->flags4a |= 0x80;
-}
-}   // namespace f4m_142271970
-
-// @f4 0x142271980
-// Scaleform::Render::Text::ParagraphFormat::SetLeading   text_core.h:468
-namespace f4m_142271990 {
-struct FlagsObject_142271990
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint16_t unk1a;
-    uint16_t value;     
-    uint16_t unk1e;
-    uint16_t unk20;
-    uint16_t flags;     
-};
-
-void Text_ParagraphFormat_SetLeading(FlagsObject_142271990* object, uint16_t value)
-{
-    object->flags |= 8;
-    object->value = value;
-}
-}   // namespace f4m_142271990
-
-// @f4 0x142271990
-// Scaleform::Render::Text::ParagraphFormat::SetLeftMargin   text_core.h:473
-namespace f4m_1422719a0 {
-// src: REASONED 0x1422719a0 - paragraph-format setter: it stores one of the numeric format
-// fields and sets its dirty bit in the flag word, exactly like its neighbours.
-
-namespace Scaleform
-{
-namespace Render
-{
-namespace Text
-{
-class ParagraphFormat
-{
-public:
-    void Text_ParagraphFormat_SetLeftMargin(unsigned short value);
-
-private:
-    unsigned __int64 m_unknown0[2];
-    void* m_tabStops;
-    unsigned int m_unknown18;
-    unsigned short m_value1;
-    unsigned short m_value2;
-    unsigned short m_value3;
-    unsigned short m_flags;
-};
-
-void ParagraphFormat::Text_ParagraphFormat_SetLeftMargin(unsigned short value)
-{
-    m_flags |= 0x10;
-    m_value2 = value;
-}
-}
-}
-}
-}   // namespace f4m_1422719a0
-
-// @f4 0x1422719a0
-// Scaleform::Render::Text::TextFormat::SetLetterSpacingInFixp   text_core.h:268
-namespace f4m_1422719b0 {
-struct Object_1422719b0
-{
-    uint8_t unk00[0x44];   
-    uint16_t value;        
-    uint8_t unk46[0x04];   
-    uint16_t flags;        
-};
-
-void Text_TextFormat_SetLetterSpacingInFixp(Object_1422719b0* object, uint16_t value)
-{
-    object->flags |= 2;
-    object->value = value;
-}
-}   // namespace f4m_1422719b0
-
-// @f4 0x1422719b0
-// Scaleform::Render::Text::ParagraphFormat::SetRightMargin   text_core.h:478
-namespace f4m_1422719c0 {
-struct FlagsObject_1422719c0
-{
-    uint8_t unk00[0x20];
-    uint16_t value;     
-    uint16_t flags;     
-};
-
-void Text_ParagraphFormat_SetRightMargin(FlagsObject_1422719c0* object, uint16_t value)
-{
-    object->flags |= 0x20;
-    object->value = value;
-}
-}   // namespace f4m_1422719c0
 
 // @f4 0x1422719c0
 // Scaleform::Render::Text::ParagraphFormat::SetTabStops   text_core.cpp:488
@@ -2333,100 +1900,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1422719d0
 
-// @f4 0x142271ac0
-// Scaleform::Render::Text::ParagraphFormat::SetTabStops   text_core.cpp:512
-namespace f4m_142271ad0 {
-struct MemoryManager_142276d00;
-
-struct HandleObject_142271ad0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* handle;              
-    uint64_t unk18;
-    uint16_t unk20;
-    uint16_t flags;            
-};
-
-class HandleManager_142271ad0
-{
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* handle);
-};
-
-extern MemoryManager_142276d00* Scaleform_Memory_pGlobalHeap;
-
-void Text_ParagraphFormat_CopyTabStops(HandleObject_142271ad0* object, void* arg);
-
-void Text_ParagraphFormat_SetTabStops(HandleObject_142271ad0* object, uint32_t* count)
-{
-    if (count != 0 && *count > 0)
-    {
-        Text_ParagraphFormat_CopyTabStops(object, count);
-        object->flags |= 0x40;
-        return;
-    }
-
-    (*reinterpret_cast<HandleManager_142271ad0**>(&Scaleform_Memory_pGlobalHeap))->unk60(object->handle);
-    object->handle = 0;
-    object->flags &= 0xffbf;
-}
-}   // namespace f4m_142271ad0
-
-// @f4 0x142271b10
-// Scaleform::Render::Text::ParagraphFormat::SetTabStopsElement   text_core.cpp:535
-namespace f4m_142271b20 {
-void Text_ParagraphFormat_SetTabStopsElement(int64_t argument1,uint32_t argument2,uint32_t argument3)
-{
-  uint32_t *value1;
-
-  value1 = *(uint32_t **)(argument1 + 0x10);
-  if ((value1 != (uint32_t *)0x0) && (argument2 < *value1)) {
-    value1[argument2 + 1] = argument3;
-  }
-  return;
-}
-}   // namespace f4m_142271b20
-
-// @f4 0x142271b30
-// Scaleform::Render::Text::TextFormat::SetUnderline   text_core.cpp:270
-namespace f4m_142271b40 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct TextFormat
-{
-    uint8_t unknown000[0x48];
-    uint8_t flags;
-    uint16_t unknown04a;
-};
-
-void Text_TextFormat_SetUnderline(TextFormat* object, bool underline)
-{
-    if (underline)
-    {
-        object->flags |= 4;
-        object->unknown04a |= 0x40;
-    }
-    else
-    {
-        object->flags &= 0xfb;
-        object->unknown04a |= 0x40;
-    }
-}
-}   // namespace f4m_142271b40
-
 // @f4 0x142271b50
 // Scaleform::Render::Text::TextFormat::SetUrl   text_core.cpp:225
 namespace f4m_142271b60 {
@@ -2460,25 +1933,6 @@ void Text_TextFormat_SetUrl_2(int64_t argument1,int64_t argument2,int64_t argume
   return;
 }
 }   // namespace f4m_142271b90
-
-// @f4 0x142271bf0
-// Scaleform::Render::Text::TextFormat::SetUrl   text_core.cpp:215
-namespace f4m_142271c00 {
-extern uint64_t Scaleform_SFwcslen(uint64_t);
-extern void Scaleform_String_AppendString_2(uint64_t, uint64_t, uint64_t);
-extern void Scaleform_String_Clear(uint64_t);
-
-void Text_TextFormat_SetUrl_3(int64_t argument1,uint64_t argument2,int64_t argument3)
-{
-  if (argument3 == -1) {
-    argument3 = Scaleform_SFwcslen((uint64_t)(argument2));
-  }
-  Scaleform_String_Clear((uint64_t)(argument1 + 0x20));
-  Scaleform_String_AppendString_2((uint64_t)(argument1 + 0x20), (uint64_t)(argument2), (uint64_t)(argument3));
-  *(uint16_t *)(argument1 + 0x4a) = *(uint16_t *)(argument1 + 0x4a) | 0x100;
-  return;
-}
-}   // namespace f4m_142271c00
 
 // @f4 0x142271c60
 // Scaleform::Render::Text::ParagraphFormat::TabStopsEqual   text_core.cpp:556

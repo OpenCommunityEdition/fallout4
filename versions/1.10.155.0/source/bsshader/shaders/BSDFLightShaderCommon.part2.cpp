@@ -1,19 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x1428db970
-// BSDFLightShaderCommonFeatures::ConvertFilterSettingToFeature   bsdflightshadercommon.cpp:31
-namespace f4m_1428db980 {
-// 0 for 0, otherwise the bit 1 << (value + 18).
-uint32_t BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature(uint32_t value)
-{
-    if (!value) {
-        return 0;
-    }
-    return 1 << (value + 18);
-}
-}   // namespace f4m_1428db980
-
 // @f4 0x1428db990
 // BSDFLightShaderVertexConstants::GetString   bsdflightshadercommon.cpp:41
 namespace f4m_1428db9a0 {
@@ -31,16 +18,6 @@ const char* BSDFLightShaderVertexConstants_GetString(uint32_t index)
     }
 }
 }   // namespace f4m_1428db9a0
-
-// @f4 0x1428db9b0
-// BSDFLightShaderVertexConstants::GetSize   bsdflightshadercommon.cpp:54
-namespace f4m_1428db9c0 {
-// 4 for zero, 0 otherwise.
-uint32_t BSDFLightShaderVertexConstants_GetSize(int32_t value)
-{
-    return value ? 0 : 4;
-}
-}   // namespace f4m_1428db9c0
 
 // @f4 0x1428db9d0
 // BSDFLightShaderPixelConstants::GetString   bsdflightshadercommon.cpp:66
@@ -282,39 +259,3 @@ LightKeyword* BuildLightKeywordList(unsigned int flags, LightKeyword* out)
     return out;
 }
 }   // namespace f4m_1428dbc10
-
-// @f4 0x1428dbfa0
-// BSDFLightShaderMacros::GetVertexShaderID   bsdflightshadercommon.cpp:289
-namespace f4m_1428dbfb0 {
-int BSDFLightShaderMacros_GetVertexShaderID()
-{
-    return 0;
-}
-}   // namespace f4m_1428dbfb0
-
-// @f4 0x1428dbfb0
-// BSDFLightShaderMacros::GetPixelShaderID   bsdflightshadercommon.cpp:298
-namespace f4m_1428dbfc0 {
-// name: caller BSDFLightShader::SetupTechnique
-
-// src: reasoned name (clears the bits of a form's change flags that are not allowed to persist)
-uint32_t BSDFLightShader_SanitizeTechniqueFlags(uint32_t flags)
-{
-    if (flags & 0x140)
-        flags &= 0xf801257f;
-    if (!(flags & 0x4003a))
-        flags &= 0xfc07ff7f;
-    return flags;
-}
-}   // namespace f4m_1428dbfc0
-
-// @f4 0x1428dbfe0
-// BSDFLightShaderMacros::GetShaderVersion   bsdflightshadercommon.cpp:339
-namespace f4m_1428dbff0 {
-// Reports a zero result; the caller only reads the returned status.
-int BSDFLightShaderMacros_GetShaderVersion(int status)
-{
-    (void)status;
-    return 0;
-}
-}   // namespace f4m_1428dbff0

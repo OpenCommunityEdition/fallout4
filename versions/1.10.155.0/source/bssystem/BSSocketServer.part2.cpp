@@ -6,27 +6,6 @@
 #include <stdlib.h>
 #include <intrin.h>
 
-// @f4 0x142971890
-// BSSocketServer::BSSocketServer   bssocketserver.cpp:23
-namespace f4m_1429718a0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 uiValue;
-};
-extern void* DAT_1430a2e88[];
-void BSSocket_ctor(Object* apThis);
-
-Object* BSSocketServer_ctor(Object* apThis)
-{
-	BSSocket_ctor(apThis);
-	apThis->pVtable = DAT_1430a2e88;
-	apThis->uiValue = 0xffffffffffffffff;
-	return apThis;
-}
-}   // namespace f4m_1429718a0
-
 // @f4 0x1429718c0
 // BSSocketServer::Connect   bssocketserver.cpp:172
 namespace f4m_1429718d0 {

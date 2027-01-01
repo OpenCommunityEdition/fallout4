@@ -203,66 +203,6 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldSpreadCtlrView* controller, PSysCtl
 }
 }   // namespace f4m_141c69d40
 
-// @f4 0x141c69dd0
-// NiPSysAirFieldSpreadCtlr::GetTargetFloatValue   nipsysairfieldspreadctlr.cpp:49
-namespace f4m_141c69de0 {
-// The spread of the controlled air field.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
-class NiPSysModifier : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-    bool active;   // 028
-};
-
-// src: RTTI (NiPSysFieldModifier); the field as the NIF format names it (src: nif.xml (NifTools), Max Distance), with
-// its square after it (our own words).
-class NiPSysFieldModifier : public NiPSysModifier
-{
-public:
-    unsigned char unknown030[0x14];
-    float maxDistance;          // 044
-    float maxDistanceSquared;   // 048
-};
-
-// src: RTTI (NiPSysAirFieldModifier); the fields as the NIF format names them (src: nif.xml (NifTools), Air Friction,
-// Inherit Velocity, Spread).
-class NiPSysAirFieldModifier : public NiPSysFieldModifier
-{
-public:
-    unsigned char unknown050[0x28];
-    float airFriction;       // 078
-    float inheritVelocity;   // 07C
-    unsigned char unknown080[0x4];
-    float spread;            // 084
-};
-
-// src: RTTI (NiPSysModifierCtlr; bases NiSingleInterpController, NiInterpController, NiTimeController); the modifier
-// it controls (found by the modifier name the NIF format stores) is named in our own words.
-class NiPSysModifierCtlr : public NiObject
-{
-public:
-    unsigned char unknown010[0x48];
-    NiPSysModifier* modifier;   // 058
-};
-
-// src: RTTI (NiPSysAirFieldSpreadCtlr; base NiPSysModifierFloatCtlr)
-class NiPSysAirFieldSpreadCtlr : public NiPSysModifierCtlr
-{
-public:
-    void NiPSysAirFieldSpreadCtlr_GetTargetFloatValue(float& value) const;
-};
-
-void NiPSysAirFieldSpreadCtlr::NiPSysAirFieldSpreadCtlr_GetTargetFloatValue(float& value) const
-{
-    value = static_cast<NiPSysAirFieldModifier*>(modifier)->spread;
-}
-}   // namespace f4m_141c69de0
-
 // @f4 0x142af2e90
 // `dynamic initializer for 'NiPSysAirFieldSpreadCtlr::ms_RTTI''   nipsysairfieldspreadctlr.cpp:21
 namespace f4m_142af2ea0 {

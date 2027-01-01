@@ -15,11 +15,9 @@
 "?getVtablehkReferencedObject_f@f4m_142ae1b50@@YAPEAXXZ": "getVtablehkReferencedObject",
 "?hkBaseObjectClass_f@f4m_142ae1ae0@@3PAEA": "?hkBaseObjectClass@@3VhkClass@@B",
 "?hkClass_ctor@f4m_142ae1ae0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkReferencedObjectClass_f@f4m_1417b9d30@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkReferencedObjectClass_f@f4m_142ae1ae0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkReferencedObjectTypeInfo_f@f4m_142ae1b50@@3PEBDEB": "?hkReferencedObjectTypeInfo@@3VhkTypeInfo@@B",
 "?hkReferencedObject_Members@f4m_142ae1ae0@@3PAEA": "?Members@hkReferencedObject@@2QBUhkInternalClassMember@@B",
-"?hkReferencedObject_staticClass@f4m_1417b9d30@@YAPEAXXZ": "?staticClass@hkReferencedObject@@SAAEBVhkClass@@XZ",
 "?init_hkReferencedObjectClass@f4m_142ae1ae0@@YAXXZ": "`dynamic initializer for 'hkReferencedObjectClass''",
 "?init_hkReferencedObjectTypeInfo@f4m_142ae1b50@@YAXXZ": "`dynamic initializer for 'hkReferencedObjectTypeInfo''"
 }

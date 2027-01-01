@@ -10,36 +10,6 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 
-// @f4 0x14129c040
-// LocksPicked::RegisterSink   lockpickingmenu.cpp:110
-namespace f4m_14129c050 {
-struct Object;
-struct Owner;
-Owner* LocksPicked_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocksPicked_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(LocksPicked_QEventSource(object), object);
-}
-}   // namespace f4m_14129c050
-
-// @f4 0x14129c070
-// LocksPicked::UnregisterSink   lockpickingmenu.cpp:115
-namespace f4m_14129c080 {
-struct Object;
-struct Owner;
-Owner* LocksPicked_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocksPicked_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(LocksPicked_QEventSource(object), object);
-}
-}   // namespace f4m_14129c080
-
 // @f4 0x14129c590
 // LockpickingMenu::~LockpickingMenu   lockpickingmenu.cpp:237
 namespace f4m_14129c5a0 {
@@ -970,88 +940,6 @@ EventSource* LocksPicked_QEventSource()
 }
 }   // namespace f4m_14129ed50
 
-// @f4 0x14129ede0
-// LocksPicked::NotifyOfLockPicked   lockpickingmenu.cpp:120
-namespace f4m_14129edf0 {
-// An empty tag object.
-struct Tag14129edf0 {
-};
-// Get the target.
-void* LocksPicked_QEventSource();
-void BSTEventSource_Notify(void* target, const Tag14129edf0& tag);
-
-void LocksPicked_NotifyOfLockPicked()
-{
-    BSTEventSource_Notify(LocksPicked_QEventSource(), Tag14129edf0());
-}
-}   // namespace f4m_14129edf0
-
-// @f4 0x14129eea0
-// <lambda_3e70bee196de0e6de40ea3f47de0425b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14129eeb0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3e70bee1_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14129eeb0
-
-// @f4 0x14129f020
-// <lambda_c16bfc13c22b9c82b30e856254f83b69>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14129f030 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c16bfc13_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14129f030
-
-// @f4 0x14129f040
-// <lambda_c16bfc13c22b9c82b30e856254f83b69>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14129f050 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_c16bfc13(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14129f050
-
-// @f4 0x14129f300
-// TMenuFactory<LockpickingMenu,&g_pLockpickingMenuNameA>::TMenuFactory<LockpickingMenu,&g_pLockpickingMenuNameA>   tmenufactory.h:39
-namespace f4m_14129f310 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the LockpickingMenu creator with the UI, creating the UI on first use.  src: STRING "LockpickingMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "LockpickingMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_14129f310
-
 // @f4 0x14129f3c0
 // BSTEventSource<LocksPicked::Event>::~BSTEventSource<LocksPicked::Event>
 namespace f4m_14129f3d0 {
@@ -1178,19 +1066,6 @@ void init_Identity()
 }
 }   // namespace f4m_142acced0
 
-// @f4 0x142accf30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142accf40 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142accf40
-
 // @f4 0x142accf40
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142accf50 {
@@ -1229,19 +1104,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142accf70
-
-// @f4 0x142accfc0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142accfd0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142accfd0
 
 // @f4 0x142acd970
 // `dynamic initializer for 'g_LockpickingMenuFactory''   lockpickingmenu.cpp:57
@@ -1330,48 +1192,6 @@ void init_strRotatePick()
     atexit_f(destroy_strRotatePick);
 }
 }   // namespace f4m_142acda50
-
-// @f4 0x142acda70
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142acda80 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adbf24;
-extern float DAT_145adbf28;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adbf24 = fBS2HkScaleSC_f;
-	DAT_145adbf28 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142acda80
-
-// @f4 0x142acdaa0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142acdab0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adbf14;
-extern float DAT_145adbf18;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adbf14 = fHk2BSScaleSC;
-	DAT_145adbf18 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142acdab0
-
-// @f4 0x142bf4100
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bf4110 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bf4110
 
 // @f4 0x142bf4110
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

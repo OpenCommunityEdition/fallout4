@@ -1,16 +1,26 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSMasterParticleSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) BSMasterParticleSystem;
+class __declspec(dllexport) BSValueNode;
 class __declspec(dllexport) BSPSysMultiTargetEmitterCtlr;
 
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmain/bsmasterparticlesystem.h"
+#include "bsmain/bsmasterparticlesystem.local.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspsysmultitargetemitterctlr.h"
+#include "bsmain/bsvaluenode.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niparticles.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
+#include "gamebryo/gamebryoenums.h"
 
+template void ArrayQuickSortRecursive<NiPointer<NiAVObject>, SortFunctor, BSTArrayHeapAllocator>(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> &, SortFunctor const &, unsigned int, unsigned int);
+template void QuickSort<NiPointer<NiAVObject>, SortFunctor, BSTArrayHeapAllocator>(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> &, SortFunctor const &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<FindNiParticlesFunctor>(NiAVObject *, FindNiParticlesFunctor &);
 template NiParticles *&& std::move<NiParticles *&>(NiParticles *&);
 template BSTArray<NiParticles *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<NiParticles *>::BSTArrayConstIterator(NiParticles *const *);

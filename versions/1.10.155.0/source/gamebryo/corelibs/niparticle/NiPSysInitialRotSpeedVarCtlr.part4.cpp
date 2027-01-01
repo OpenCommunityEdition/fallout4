@@ -110,69 +110,6 @@ bool NiPSysInitialRotSpeedVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2* ar
 }
 }   // namespace f4m_141c74c90
 
-// @f4 0x141c74d20
-// NiPSysInitialRotSpeedVarCtlr::GetTargetFloatValue   nipsysinitialrotspeedvarctlr.cpp:48
-namespace f4m_141c74d30 {
-struct Inner_141c74d30
-{
-    uint8_t unk00[0x34];
-    uint32_t value; // 0x34
-};
-
-struct Object_141c74d30
-{
-    void NiPSysInitialRotSpeedVarCtlr_GetTargetFloatValue(uint32_t* value) const;
-
-    uint8_t unk00[0x58];
-    Inner_141c74d30* inner; // 0x58
-};
-
-// Copies the inner object's value out.
-void Object_141c74d30::NiPSysInitialRotSpeedVarCtlr_GetTargetFloatValue(uint32_t* value) const
-{
-    *value = inner->value;
-}
-}   // namespace f4m_141c74d30
-
-// @f4 0x141c74d30
-// NiPSysInitialRotSpeedVarCtlr::SetTargetFloatValue   nipsysinitialrotspeedvarctlr.cpp:54
-namespace f4m_141c74d40 {
-// NiPSysInitialRotSpeedVarCtlr_SetTargetFloatValue: sets the float at +0x34 of the object held at +0x58.
-// src: reasoned (name unknown)
-struct Inner_141c74d40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint32_t unk30;  // 30
-    float    value;  // 34
-};
-
-struct Object_141c74d40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    Inner_141c74d40* inner;  // 58
-
-    void NiPSysInitialRotSpeedVarCtlr_SetTargetFloatValue(float a_value);
-};
-
-void Object_141c74d40::NiPSysInitialRotSpeedVarCtlr_SetTargetFloatValue(float a_value)
-{
-    inner->value = a_value;
-}
-}   // namespace f4m_141c74d40
-
 // @f4 0x142af39a0
 // `dynamic initializer for 'NiPSysInitialRotSpeedVarCtlr::ms_RTTI''   nipsysinitialrotspeedvarctlr.cpp:20
 namespace f4m_142af39b0 {

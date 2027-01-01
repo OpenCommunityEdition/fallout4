@@ -10,17 +10,6 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 
-// @f4 0x14000f4b0
-// BGSProcedureHeadtrack::GetNumParamsExpected   bgsprocedureheadtrack.cpp:64
-namespace f4m_14000f4b0 {
-class BGSProcedureHeadtrack;
-
-unsigned int BGSProcedureHeadtrack_GetNumParamsExpected(const BGSProcedureHeadtrack*)
-{
-    return 0x5u;
-}
-}   // namespace f4m_14000f4b0
-
 // @f4 0x14000f870
 // BGSProcedureHeadtrack::InitSDM   bgsprocedureheadtrack.cpp:71
 namespace f4m_14000f870 {
@@ -125,46 +114,6 @@ void RegisterProcedureHeadtrackFactory() // src: RTTI
 }
 }   // namespace f4m_14000f870
 
-// @f4 0x14000f9a0
-// BGSProcedureHeadtrackExecState::BGSProcedureHeadtrackExecState   bgsprocedureheadtrack.cpp:210
-namespace f4m_14000f9a0 {
-extern char DAT_142c49c48;
-void* BGSProcedureHeadtrackExecState_ctor(void* self) {
-    void** p = (void**)self;
-    *p++ = &DAT_142c49c48;
-    *(float*)p = -3.402823466e38f;
-    *((char*)p + 4) = 0;
-    return self;
-}
-}   // namespace f4m_14000f9a0
-
-// @f4 0x14000f9c0
-// BGSProcedureHeadtrackExecState::~BGSProcedureHeadtrackExecState   bgsprocedureheadtrack.cpp:214
-namespace f4m_14000f9c0 {
-// Object whose vtable is installed here (src: RTTI IProcedureTreeExecState).
-struct IProcedureTreeExecState {
-    const void* const* vtable;
-};
-
-// vtable of IProcedureTreeExecState (src: RTTI .?AVIProcedureTreeExecState@@)
-extern const void* const DAT_142c49808[];
-
-// src: RTTI (constructor of IProcedureTreeExecState with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructIProcedureTreeExecState_14000f9c0(IProcedureTreeExecState* object)
-{
-    object->vtable = DAT_142c49808;
-}
-}   // namespace f4m_14000f9c0
-
-// @f4 0x14000f9e0
-// BGSProcedureHeadtrackExecState::RecycleChildren   bgsprocedureheadtrack.cpp:238
-namespace f4m_14000f9e0 {
-// BGSProcedureHeadtrackExecState vtable slot 2 (RTTI): an empty handler that does nothing and returns.
-void BGSProcedureHeadtrackExecState_RecycleChildren()
-{
-}
-}   // namespace f4m_14000f9e0
-
 // @f4 0x14000f9f0
 // BGSProcedureHeadtrackExecState::CleanUp   bgsprocedureheadtrack.cpp:224
 namespace f4m_14000f9f0 {
@@ -205,30 +154,6 @@ void BGSProcedureHeadtrackExecState_SaveGame(Src_fa30* src, Arr_fa30* arr)
     arr->pos = n;
 }
 }   // namespace f4m_14000fa30
-
-// @f4 0x14000fa90
-// BGSProcedureHeadtrackExecState::LoadGame   bgsprocedureheadtrack.cpp:192
-namespace f4m_14000fa90 {
-extern "C" void AITimeStamp_LoadGame(void*);
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
-
-struct Src_fa90 { char pad[0xc]; uint8_t val; };
-
-void BGSProcedureHeadtrackExecState_LoadGame(Src_fa90* src, void* arr)
-{
-    AITimeStamp_LoadGame((char*)src + 8);
-    BGSLoadGameBuffer_LoadDataEndian(arr, (char*)src + 0xc, 1, 1);
-}
-}   // namespace f4m_14000fa90
-
-// @f4 0x14000fad0
-// BGSProcedureHeadtrackExecState::InitLoadGame   bgsprocedureheadtrack.cpp:200
-namespace f4m_14000fad0 {
-// Does nothing (an empty override or callback).
-void BGSProcedureHeadtrackExecState_InitLoadGame()
-{
-}
-}   // namespace f4m_14000fad0
 
 // @f4 0x14000fb40
 // UnitTestBGSProcedureHeadtrack   bgsprocedureheadtrack.cpp:245
@@ -310,118 +235,6 @@ void DestroyNamedEntry_14000fb40() {
 }
 }   // namespace f4m_14000fb40
 
-// @f4 0x14000fc00
-// <lambda_1d99b1bcfc91781ae3500b3fe4247ac6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14000fc00 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_1d99b1bc_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14000fc00
-
-// @f4 0x14000fd30
-// <lambda_7f2560cddf4c7a36b396ce1664e23e5c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14000fd30 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_7f2560cd_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14000fd30
-
-// @f4 0x14000fd50
-// <lambda_7f2560cddf4c7a36b396ce1664e23e5c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14000fd50 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_7f2560cd(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14000fd50
-
-// @f4 0x1400110a0
-// BGSTypedItem<BGSProcedureHeadtrackExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_1400110a0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1400110a0
-
-// @f4 0x140011360
-// BGSProcedureHeadtrackExecState::`scalar deleting destructor'
-namespace f4m_140011360 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSProcedureHeadtrackExecState_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140011360
-
 // @f4 0x140011700
 // BSGetCurrentThreadID   bscoreutils_win32.inl:31
 namespace f4m_140011700 {
@@ -433,44 +246,6 @@ unsigned int BSGetCurrentThreadID()
     return GetCurrentThreadId();
 }
 }   // namespace f4m_140011700
-
-// @f4 0x140011e30
-// BGSProcedureBase::InitActorLocation   bgsprocedure.h:154
-namespace f4m_140011e30 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-};
-
-
-void BGSProcedureBase_InitActorLocation(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
-    return;
-}
-}   // namespace f4m_140011e30
-
-// @f4 0x1429a0210
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429a0220 {
-void destroy_MaxKeyValue_4();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_4()
-{
-    return atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429a0220
 
 // @f4 0x1429a02a0
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''   bgstypeditem.h:57
@@ -616,31 +391,6 @@ void init_TypeName_11() {
 }
 }   // namespace f4m_1429a03b0
 
-// @f4 0x1429a0410
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a0420 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a0420
-
-// @f4 0x1429a0450
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429a0460 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a0460
-
 // @f4 0x1429a04b0
 // `dynamic initializer for 'kProcedureHeadtrackParamTypes''   bgsprocedureheadtrack.cpp:54
 namespace f4m_1429a04c0 {
@@ -720,52 +470,6 @@ void init_kProcedureHeadtrackParamTypes()
     DAT_1436cb640 = 0;
 }
 }   // namespace f4m_1429a04c0
-
-// @f4 0x1429a0650
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a0660 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458cd114;
-extern "C" float DAT_1458cd118;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458cd114 = v;
-    DAT_1458cd118 = v;
-}
-}   // namespace f4m_1429a0660
-
-// @f4 0x1429a0680
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a0690 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458cd104;
-extern "C" float DAT_1458cd108;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458cd104 = v;
-    DAT_1458cd108 = v;
-}
-}   // namespace f4m_1429a0690
-
-// @f4 0x142b518e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b518f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b518f0
 
 // @f4 0x142b51930
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''

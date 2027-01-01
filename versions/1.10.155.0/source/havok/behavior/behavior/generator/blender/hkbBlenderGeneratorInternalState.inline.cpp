@@ -4,6 +4,7 @@ class __declspec(dllexport) hkbBlenderGeneratorInternalState;
 
 #include "havok/behavior/behavior/generator/blender/hkbblendergenerator.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergeneratorinternalstate.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"

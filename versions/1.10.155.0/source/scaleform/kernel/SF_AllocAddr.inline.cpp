@@ -19,6 +19,7 @@ template Scaleform::AllocAddrNode const * Scaleform::RadixTree<Scaleform::AllocA
 template Scaleform::AllocAddrNode const * Scaleform::RadixTree<Scaleform::AllocAddrNode, Scaleform::AllocAddr::AddrAccessor>::GetRightmost(Scaleform::AllocAddrNode const *);
 template Scaleform::AllocAddrNode * Scaleform::RadixTree<Scaleform::AllocAddrNode, Scaleform::AllocAddr::AddrAccessor>::Insert(Scaleform::AllocAddrNode *);
 template Scaleform::AllocAddrNode * Scaleform::RadixTree<Scaleform::AllocAddrNode, Scaleform::AllocAddr::SizeAccessor>::Insert(Scaleform::AllocAddrNode *);
+template void Scaleform::RadixTreeMulti<Scaleform::AllocAddrNode, Scaleform::AllocAddr::SizeAccessor>::Insert(Scaleform::AllocAddrNode *);
 template bool Scaleform::List<Scaleform::AllocAddrNode, Scaleform::AllocAddrNode>::IsEmpty() const;
 template Scaleform::AllocAddrNode * Scaleform::RadixTreeMulti<Scaleform::AllocAddrNode, Scaleform::AllocAddr::SizeAccessor>::PullBestGrEq(unsigned __int64);
 template void Scaleform::List<Scaleform::AllocAddrNode, Scaleform::AllocAddrNode>::PushBack(Scaleform::AllocAddrNode *);

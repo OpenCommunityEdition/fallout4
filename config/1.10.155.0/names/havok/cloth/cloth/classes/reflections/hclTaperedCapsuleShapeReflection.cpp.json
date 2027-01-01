@@ -16,8 +16,6 @@
 "?hclTaperedCapsuleShapeClass_f@f4m_142b0f690@@3PAEA": "?hclTaperedCapsuleShapeClass@@3VhkClass@@B",
 "?hclTaperedCapsuleShapeTypeInfo_f@f4m_142b0f700@@3UClothTypeInfo@1@A": "?hclTaperedCapsuleShapeTypeInfo@@3VhkTypeInfo@@B",
 "?hclTaperedCapsuleShape_Members@f4m_142b0f690@@3PAEA": "?Members@hclTaperedCapsuleShape@@2QBUhkInternalClassMember@@B",
-"?hclTaperedCapsuleShape_createTransformedShape@f4m_141e039a0@@YAXXZ": "?createTransformedShape@hclTaperedCapsuleShape@@QEBAPEAV1@AEBVhkTransformf@@AEAUhclShapeBufferStorage@hclShape@@@Z",
-"?hclTaperedCapsuleShape_createTransformedShapeVirtual@f4m_141e039a0@@YAXXZ": "?createTransformedShapeVirtual@hclTaperedCapsuleShape@@UEBAPEAVhclShape@@AEBVhkTransformf@@AEAUhclShapeBufferStorage@2@@Z",
 "?hclTaperedCapsuleShape_ctor@f4m_141e038b0@@YAPEAUObject@1@PEAU21@@Z": "??0hclTaperedCapsuleShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hclTaperedCapsuleShape_dtor@f4m_141e038d0@@YAXPEAPEAX@Z": "??1hclTaperedCapsuleShape@@UEAA@XZ",
 "?hclTaperedCapsuleShape_getClosestPoint4@f4m_141e039b0@@YAXXZ": "?getClosestPoint4@hclTaperedCapsuleShape@@QEBAXQEBVhkVector4f@@AEBV2@QEBGQEAV2@3AEAV2@@Z",

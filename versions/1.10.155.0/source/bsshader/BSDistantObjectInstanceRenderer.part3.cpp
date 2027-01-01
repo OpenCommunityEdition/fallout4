@@ -974,62 +974,6 @@ extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(Cls_142830a60* 
 }
 }   // namespace f4m_142830a60
 
-// @f4 0x142830b40
-// <lambda_e44a435ad8dc786b332bf70e03b5550a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142830b50 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_e44a435a_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_142830b50
-
-// @f4 0x142830bd0
-// <lambda_f9b34460c03172a71b1ad44c4cbc7233>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142830be0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_f9b34460_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142830be0
-
-// @f4 0x142830bf0
-// <lambda_f9b34460c03172a71b1ad44c4cbc7233>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142830c00 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_f9b34460(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142830c00
-
 // @f4 0x142830ec0
 // BSDistantObjectInstanceRenderer::InstancedGeom::InstancedGeom
 namespace f4m_142830ed0 {
@@ -1063,25 +1007,3 @@ InstancedGeom::InstancedGeom() : geometry(0)
 }
 }
 }   // namespace f4m_142830ed0
-
-// @f4 0x142b4bbc0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4bbd0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4bbd0
-
-// @f4 0x142c09390
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c093a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c093a0

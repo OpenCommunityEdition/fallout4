@@ -6,10 +6,17 @@ class __declspec(dllexport) hkQTransformf;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkTransformf;
 
+#include <xmmintrin.h>
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/qtransform/hkqtransformf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hkpackedvector3.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyqualityid.h"
+#include "havok/physics/physics/dynamics/material/hknpmaterialid.h"
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -17,10 +24,9 @@ class __declspec(dllexport) hkTransformf;
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyqualityid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkVector4f const & hkVector4f::getConstant<48>();
 template unsigned short hkIntVector::getU16<1>() const;
 template unsigned short hkIntVector::getU16<3>() const;
@@ -32,8 +38,3 @@ template hkRefPtr<hkLocalFrame>::hkRefPtr();
 template void hkRefPtr<hkLocalFrame>::operator=(hkLocalFrame *);
 template hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant> hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>::invalid();
 template unsigned char hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>::valueUnchecked() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

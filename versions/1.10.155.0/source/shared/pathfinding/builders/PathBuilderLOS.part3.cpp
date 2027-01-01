@@ -90,35 +90,6 @@ extern "C" void* BSPathingSolution_GetVirtualNode(Cls_1407a5a70* self, uint32_t 
 }
 }   // namespace f4m_1407a5a70
 
-// @f4 0x1407a5a90
-// BSPathingSolution::GetVirtualNodeCount   bspathingsolution.h:506
-namespace f4m_1407a5aa0 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    long long unk58;
-    long long unk60;
-    long long unk68;
-    long long unk70;
-    long long unk78;
-    unsigned int unk80;
-};
-
-unsigned int BSPathingSolution_GetVirtualNodeCount(C* self)
-{
-    return self->unk80;
-}
-}   // namespace f4m_1407a5aa0
-
 // @f4 0x142a66e50
 // PathBuilderLOS::`dynamic initializer for 'autoRegisterPathBuilderLOSPath''   pathbuilderlos.cpp:34
 namespace f4m_142a66e60 {
@@ -134,42 +105,6 @@ void PathBuilderLOS_init_autoRegisterPathBuilderLOSPath()
 	atexit_f(PathBuilderLOS_destroy_autoRegisterPathBuilderLOSPath);
 }
 }   // namespace f4m_142a66e60
-
-// @f4 0x142a66e80
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a66e90 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a66e90
-
-// @f4 0x142a66ea0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a66eb0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a66eb0
-
-// @f4 0x142a66ec0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a66ed0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a66ed0
 
 // @f4 0x142bbe7e0
 // PathBuilderLOS::`dynamic atexit destructor for 'autoRegisterPathBuilderLOSPath''

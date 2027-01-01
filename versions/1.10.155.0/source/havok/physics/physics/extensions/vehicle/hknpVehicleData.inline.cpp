@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpVehicleFrictionDescription;
 
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -11,10 +13,8 @@ class __declspec(dllexport) hkpVehicleFrictionDescription;
 #include "havok/physics/physics/extensions/vehicle/hknpvehicledata.h"
 #include "havok/physics/physics/extensions/vehicle/suspension/hknpvehiclesuspension.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::construct<signed char>(signed char *, int, hkTrait::TraitBool<1>);
 template hkArray<hknpVehicleData::WheelComponentParams, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hknpVehicleData::WheelComponentParams>::hkArrayBase();
@@ -25,7 +25,6 @@ template void hkArrayBase<signed char>::_setSize(hkMemoryAllocator &, int);
 template void hkArray<signed char, hkContainerHeapAllocator>::setSize(int);
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkArray<signed char, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<signed char>::hkArrayBase();
 template int hkArrayBase<signed char>::getSize() const;

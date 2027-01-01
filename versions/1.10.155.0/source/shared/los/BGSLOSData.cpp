@@ -1,3 +1,5 @@
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "shared/los/bgslosdata.h"
 #include "shared/los/bgslosdata.local.h"
 #include "shared/los/bgslosutilities.h"
 
@@ -8,3 +10,5 @@ bool BitReader::ReadBit() {
     uiPosition = uiPosition2 + 1;
     return BGSLOSUtilities::TestBit(pInput, uiPosition2);
 }
+
+BGSLOSData::BGSLOSData() : pLOSData(0), pQuadGridOffsetArray(0), uiLOSDataSize(0), usIndexCount(0) {}

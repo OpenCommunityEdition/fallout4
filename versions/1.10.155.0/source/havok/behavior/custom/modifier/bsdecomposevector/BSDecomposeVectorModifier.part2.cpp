@@ -121,46 +121,6 @@ void* AllocAndConstruct_141f65030(void* arg) {
 }
 }   // namespace f4m_141f65030
 
-// @f4 0x141f65070
-// BSDecomposeVectorModifier::update   bsdecomposevectormodifier.cpp:64
-namespace f4m_141f65080 {
-// Four floats (a colour or a vector of four).
-struct Float4
-{
-	float m_x;
-	float m_y;
-	float m_z;
-	float m_w;
-};
-
-// An object keeping a present and a previous value of four floats.
-struct Float4History
-{
-	uint64_t m_unk00;
-	uint64_t m_unk08;
-	uint64_t m_unk10;
-	uint64_t m_unk18;
-	uint64_t m_unk20;
-	uint64_t m_unk28;
-	uint64_t m_unk30;
-	uint64_t m_unk38;
-	uint64_t m_unk40;
-	uint64_t m_unk48;
-	uint64_t m_unk50;
-	uint64_t m_unk58;
-	Float4 m_current;
-	Float4 m_previous;
-
-	void BSDecomposeVectorModifier_update();
-};
-
-// Keeps the present value as the previous one.
-void Float4History::BSDecomposeVectorModifier_update()
-{
-	m_previous = m_current;
-}
-}   // namespace f4m_141f65080
-
 // @f4 0x141f65090
 // BSDecomposeVectorModifier::BSDecomposeVectorModifier   bsdecomposevectormodifier.cpp:48
 namespace f4m_141f650a0 {

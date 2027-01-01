@@ -355,26 +355,6 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
 }
 }   // namespace f4m_1409bf7d0
 
-// @f4 0x1409bf8f0
-// `anonymous namespace'::UpdateFaceAnimationDatas   eyetracking.cpp:566
-namespace f4m_1409bf900 {
-extern void* DAT_145a5daa0[];
-
-void BSFaceGenAnimationData_SetLidsToFollowEyes(void* obj, float value);
-
-// Applies each value in the input array to the corresponding object in the
-// global table, skipping table slots that are empty.
-void UpdateFaceAnimationDatas_f(float* values, uint32_t count)
-{
-    void** table = DAT_145a5daa0;
-    for (uint32_t i = 0; i < count; ++i) {
-        void* obj = table[i];
-        if (obj)
-            BSFaceGenAnimationData_SetLidsToFollowEyes(obj, values[i]);
-    }
-}
-}   // namespace f4m_1409bf900
-
 // @f4 0x1409bf950
 // EyeTrackingService::InitSDM   eyetracking.cpp:583
 namespace f4m_1409bf960 {

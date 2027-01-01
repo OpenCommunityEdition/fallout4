@@ -1,7 +1,12 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldattenuationctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
 NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
@@ -10,17 +15,32 @@ NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr(const char *pcModifierNam
 NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr() {
 }
 
+void NiPSysFieldAttenuationCtlr::GetTargetFloatValue(float &fValue) {
+    fValue = static_cast<NiPSysFieldModifier *>(m_pkModifier)->GetAttenuation();
+}
+
+void NiPSysFieldAttenuationCtlr::SetTargetFloatValue(float fValue) {
+    static_cast<NiPSysFieldModifier *>(m_pkModifier)->SetAttenuation(fValue);
+}
+
 void NiPSysFieldAttenuationCtlr::CopyMembers(NiPSysFieldAttenuationCtlr *pkDest, NiCloningProcess &kCloning) {
     NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysFieldAttenuationCtlr {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysFieldAttenuationCtlr::CreateObject();
 }
 
 }  // namespace CreateNS_NiPSysFieldAttenuationCtlr
+
+NiObject *NiPSysFieldAttenuationCtlr::CreateObject() {
+    AutoMemContext tempMemContext7(MC_GB_PARTICLES, false, __FILE__, __LINE__);
+    NiObject *pObject;
+    pObject = new NiPSysFieldAttenuationCtlr;
+    return pObject;
+}
 
 void NiPSysFieldAttenuationCtlr::LoadBinary(NiStream &kStream) {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);

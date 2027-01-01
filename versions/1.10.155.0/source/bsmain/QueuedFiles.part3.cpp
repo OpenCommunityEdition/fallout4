@@ -50,26 +50,6 @@ bool QueuedFile::GetAllChildrenFinished() const
 }
 }   // namespace f4m_141ca7d20
 
-// @f4 0x141ca7d30
-// QueuedFile::QQueueing   queuedfiles.cpp:172
-namespace f4m_141ca7d40 {
-// An object whose state is shared: other code claims and releases it while users are still reading
-// it, so the state word is written by operations that must not lose an update. Only that one word
-// is looked at here.
-struct SharedState {
-    uint8_t unknown00[0x58];   // +0x00  the rest of the object, untouched here
-    volatile uint32_t state;   // +0x58  the state itself, changed while readers are looking
-};
-
-// Whether the object is currently in the one state this question is about. The state takes more
-// than one value; anything else, including a change that lands between the read and the answer,
-// counts as no.
-bool QueuedFile_QQueueing(SharedState* self)
-{
-    return self->state == 1;
-}
-}   // namespace f4m_141ca7d40
-
 // @f4 0x141ca7d40
 // QueuedFile::QueueMe   queuedfiles.cpp:104
 namespace f4m_141ca7d50 {
@@ -241,27 +221,6 @@ void QueuedFile::CheckFinished() throw()
     }
 }
 }   // namespace f4m_141ca7db0
-
-// @f4 0x141ca7ed0
-// QueuedFile::Run   queuedfiles.cpp:83
-namespace f4m_141ca7ee0 {
-// Does nothing (an empty override or callback).
-void QueuedFile_Run()
-{
-}
-}   // namespace f4m_141ca7ee0
-
-// @f4 0x141ca7ee0
-// QueuedFile::Finish   queuedfiles.cpp:145
-namespace f4m_141ca7ef0 {
-void QueuedFile_CheckFinished();
-
-void QueuedFile_Finish(void)
-{
-    QueuedFile_CheckFinished();
-    return;
-}
-}   // namespace f4m_141ca7ef0
 
 // @f4 0x141ca7ef0
 // QueuedFile::Requeue   queuedfiles.cpp:269
@@ -565,52 +524,6 @@ unsigned int QueuedFile_GetChildCountFinished(const Object_141ca8180* object)
 }
 }   // namespace f4m_141ca8180
 
-// @f4 0x141ca8190
-// QueuedFile::DoOnQueueMe   queuedfiles.cpp:332
-namespace f4m_141ca81a0 {
-class AddCellGrassTask;
-
-void QueuedFile_DoOnQueueMe(AddCellGrassTask*)
-{
-}
-}   // namespace f4m_141ca81a0
-
-// @f4 0x141ca81a0
-// QueuedFile::DoOnChildrenFinished   queuedfiles.cpp:333
-namespace f4m_141ca81b0 {
-class AddCellGrassTask;
-
-void QueuedFile_DoOnChildrenFinished(AddCellGrassTask*)
-{
-}
-}   // namespace f4m_141ca81b0
-
-// @f4 0x141ca81b0
-// QueuedFile::DoOnTaskFinished   queuedfiles.cpp:334
-namespace f4m_141ca81c0 {
-class AddCellGrassTask;
-
-void QueuedFile_DoOnTaskFinished(AddCellGrassTask*)
-{
-}
-}   // namespace f4m_141ca81c0
-
-// @f4 0x141ca81c0
-// QueuedNamedFile::~QueuedNamedFile   queuedfiles.cpp:339
-namespace f4m_141ca81d0 {
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t QueuedFile_dtor(uint64_t);
-
-extern unsigned char DAT_142e2e558[];
-
-uint64_t QueuedNamedFile_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x60) - 0x60) = reinterpret_cast<uintptr_t>(DAT_142e2e558);
-    BSFixedString_dtor((arg1 + 0x60));
-    return QueuedFile_dtor(arg1);
-}
-}   // namespace f4m_141ca81d0
-
 // @f4 0x141ca8210
 // QueuedNamedFile::GetDescription   queuedfiles.cpp:355
 namespace f4m_141ca8220 {
@@ -696,61 +609,6 @@ void* QueuedChildren_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141ca8410
 
-// @f4 0x141ca8460
-// QueuedFile::`scalar deleting destructor'
-namespace f4m_141ca8470 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void QueuedFile_dtor(void*, int);
-
-void* QueuedFile_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    QueuedFile_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ca8470
-
-// @f4 0x141ca84c0
-// QueuedNamedFile::`scalar deleting destructor'
-namespace f4m_141ca84d0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e2e558[];
-void BSFixedString_dtor(void* ptr);
-void QueuedFile_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* QueuedNamedFile_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142e2e558;
-    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 96);
-    QueuedFile_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141ca84d0
-
 // @f4 0x141ca85c0
 // QueuedChildren::Add   queuedfiles.cpp:39
 namespace f4m_141ca85d0 {
@@ -775,36 +633,3 @@ extern "C" void QueuedChildren_Add(void* self, RefCounted_141ca85d0** slot)
     }
 }
 }   // namespace f4m_141ca85d0
-
-// @f4 0x141ca87b0
-// QueuedFile::SetParent   queuedfiles.cpp:55
-namespace f4m_141ca87c0 {
-struct Counted141ca87c0 {
-    virtual ~Counted141ca87c0();
-
-    uint8_t unk08[0x28];
-    volatile long refCount;
-};
-
-struct Owner141ca87c0 {
-    uint8_t unk00[0x48];
-    Counted141ca87c0* object;
-};
-
-void QueuedFile_AddChild(Counted141ca87c0* object, Owner141ca87c0* owner);
-
-// Replaces the owner's counted object and attaches the new one to the owner.
-void QueuedFile_SetParent(Owner141ca87c0* owner, Counted141ca87c0* object)
-{
-    Counted141ca87c0* old = owner->object;
-    if (old != object) {
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-        owner->object = object;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
-    }
-    if (owner->object)
-        QueuedFile_AddChild(owner->object, owner);
-}
-}   // namespace f4m_141ca87c0

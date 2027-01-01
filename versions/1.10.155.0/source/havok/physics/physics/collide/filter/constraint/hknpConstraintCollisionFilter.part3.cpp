@@ -30,44 +30,6 @@ Object* hknpConstraintCollisionFilter_ctor(Object* apThis)
 }
 }   // namespace f4m_14176a8b0
 
-// @f4 0x14176a8e0
-// hknpConstraintCollisionFilter::hknpConstraintCollisionFilter   hknpconstraintcollisionfilter.cpp:22
-namespace f4m_14176a8f0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142dc4848[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* hknpConstraintCollisionFilter_ctor_2();
-};
-// Base class constructor.
-void hknpPairCollisionFilter_ctor_2(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::hknpConstraintCollisionFilter_ctor_2()
-{
-    hknpPairCollisionFilter_ctor_2(this);
-    vftable = DAT_142dc4848;
-    return this;
-}
-}   // namespace f4m_14176a8f0
-
-// @f4 0x14176a910
-// hknpConstraintCollisionFilter::~hknpConstraintCollisionFilter   hknpconstraintcollisionfilter.cpp:26
-namespace f4m_14176a920 {
-extern void* DAT_142dc4848[];
-void hknpConstraintCollisionFilter_unsubscribeFromWorld(void* apThis);
-void hknpPairCollisionFilter_dtor(void* apThis);
-
-void hknpConstraintCollisionFilter_dtor(void** apThis)
-{
-	*apThis = DAT_142dc4848;
-	hknpConstraintCollisionFilter_unsubscribeFromWorld(apThis);
-	hknpPairCollisionFilter_dtor(apThis);
-}
-}   // namespace f4m_14176a920
-
 // @f4 0x14176a940
 // hknpConstraintCollisionFilter::updateFromWorld   hknpconstraintcollisionfilter.cpp:31
 namespace f4m_14176a950 {
@@ -222,23 +184,6 @@ void hknpConstraintCollisionFilter_subscribeToWorld(Object* apThis, Arg1* apArg1
 	apThis->p30 = apArg1;
 }
 }   // namespace f4m_14176aa40
-
-// @f4 0x14176aaa0
-// hknpConstraintCollisionFilter::unsubscribeFromWorld   hknpconstraintcollisionfilter.cpp:52
-namespace f4m_14176aab0 {
-extern "C" void hkSignal_unsubscribeAll(void* self, void* owner);
-
-extern "C" void hknpConstraintCollisionFilter_unsubscribeFromWorld(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* ptr = *reinterpret_cast<void**>(p + 0x30);
-    if (ptr != nullptr) {
-        hkSignal_unsubscribeAll(reinterpret_cast<uint8_t*>(ptr) + 0x560, self);
-        hkSignal_unsubscribeAll(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(p + 0x30)) + 0x568, self);
-        *reinterpret_cast<void**>(p + 0x30) = nullptr;
-    }
-}
-}   // namespace f4m_14176aab0
 
 // @f4 0x14176ac50
 // hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::subscribe<hknpConstraintCollisionFilter,void (__cdecl hknpConstraintCollisionFilter::*)(hknpWorld *,hkHandle<uns   hksignalslots.hxx:97

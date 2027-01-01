@@ -4,6 +4,6 @@
 extern int siCounter;
 
 NiMainSDM::NiMainSDM() {
-    if (siCounter++ == 0)
+    if (!siCounter++)
         NiStaticDataManager::SetRootLibrary(Init, Shutdown);
 }

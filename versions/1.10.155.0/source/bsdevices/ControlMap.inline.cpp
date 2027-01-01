@@ -6,14 +6,25 @@ class __declspec(dllexport) IDEvent;
 #include <xmemory0>
 #include <xstring>
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsdevices/controlmap.h"
 #include "bsdevices/usereventdefines.h"
+#include "bssystem/bsfixedstring.h"
 
+template unsigned int ArrayPartitionRecursive<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), unsigned int, unsigned int);
+template void ArrayQuickSortRecursive<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), unsigned int, unsigned int);
 template void BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::ConstructItems<ControlMap::LinkedMapping const &>(unsigned int, unsigned int, ControlMap::LinkedMapping const &);
 template void BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator>::ConstructItems<ControlMap::UserEventMapping const &>(unsigned int, unsigned int, ControlMap::UserEventMapping const &);
 template void BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator>::ConstructItems<UserEvents::INPUT_CONTEXT_ID const &>(unsigned int, unsigned int, UserEvents::INPUT_CONTEXT_ID const &);
+template unsigned int Find<ControlMap::UserEventMapping, bool (*)(ControlMap::UserEventMapping const &, BSFixedString const &), BSTArrayHeapAllocator, BSFixedString>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> const &, BSFixedString const &, unsigned int, bool (*const &)(ControlMap::UserEventMapping const &, BSFixedString const &));
+template unsigned int Find<ControlMap::UserEventMapping, bool (*)(ControlMap::UserEventMapping const &, unsigned char), BSTArrayHeapAllocator, unsigned char>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> const &, unsigned char const &, unsigned int, bool (*const &)(ControlMap::UserEventMapping const &, unsigned char));
+template unsigned int FindFirstGreaterEqualSorted<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator, ControlMap::UserEventMapping>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> const &, ControlMap::UserEventMapping const &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &));
+template unsigned int FindFirstGreaterEqualSorted<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator, ControlMap::UserEventMapping>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> const &, ControlMap::UserEventMapping const &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), bool &);
+template void QuickSort<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &));
+template unsigned int SortedFind<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator, ControlMap::UserEventMapping>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> const &, ControlMap::UserEventMapping const &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &));
+template unsigned int SortedInsert<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> &, ControlMap::UserEventMapping const &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &));
 template BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator>::BSTArray();

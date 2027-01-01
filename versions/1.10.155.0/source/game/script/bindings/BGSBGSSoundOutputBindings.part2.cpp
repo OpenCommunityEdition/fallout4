@@ -6,19 +6,6 @@
 #include <utility>
 #include <intrin.h>
 
-// @f4 0x1413b8480
-// GameScript::BindBGSSoundOutputTypeToScript   bgsbgssoundoutputbindings.cpp:18
-namespace f4m_1413b8490 {
-// src: STRING "OutputModel" (the script object type name it passes); reasoned name. It forwards the type id 0x87 and
-// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSSoundOutputTypeToScript(void** owner)
-{
-    void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x87, "OutputModel");
-}
-}   // namespace f4m_1413b8490
-
 // @f4 0x142ad8150
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad8160 {

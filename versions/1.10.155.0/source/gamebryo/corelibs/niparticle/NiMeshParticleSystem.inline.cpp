@@ -5,5 +5,4 @@ class __declspec(dllexport) NiMeshParticleSystem;
 
 #include "gamebryo/corelibs/niparticle/nimeshparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nimeshpsysdata.h"
-#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 

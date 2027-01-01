@@ -63,40 +63,6 @@ void BSPrecomputedVisibility_KillSDM()
 }
 }   // namespace f4m_1427acf60
 
-// @f4 0x1427acf90
-// BSPrecomputedVisibility::CellVisibilityData::CellVisibilityData   bsprecomputedvisibility.cpp:701
-namespace f4m_1427acfa0 {
-struct Object_1427acfa0 {
-    uint32_t kind;  // 00
-    void* data;     // 08
-};
-
-// Initializes to kind 0 with no data.
-Object_1427acfa0* BSPrecomputedVisibility_CellVisibilityData_ctor(Object_1427acfa0* object)
-{
-    object->kind = 0;
-    object->data = 0;
-    return object;
-}
-}   // namespace f4m_1427acfa0
-
-// @f4 0x1427acfb0
-// BSPrecomputedVisibility::CellVisibilityData::CellVisibilityData   bsprecomputedvisibility.cpp:708
-namespace f4m_1427acfc0 {
-struct Object_1427acfc0 {
-    uint32_t kind;  // 00
-    void* data;     // 08
-};
-
-// Initializes to kind 0 with the given data.
-Object_1427acfc0* BSPrecomputedVisibility_CellVisibilityData_ctor_2(Object_1427acfc0* object, void* data)
-{
-    object->kind = 0;
-    object->data = data;
-    return object;
-}
-}   // namespace f4m_1427acfc0
-
 // @f4 0x1427acfd0
 // BSPrecomputedVisibility::CellVisibilityData::~CellVisibilityData   bsprecomputedvisibility.cpp:713
 namespace f4m_1427acfe0 {
@@ -753,27 +719,6 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(Object* apArg1
 }
 }   // namespace f4m_1427adfb0
 
-// @f4 0x1427ae2c0
-// BSPrecomputedVisibility::MultiCellVisibilityData::GetQueryLaunched   bsprecomputedvisibility.cpp:1113
-namespace f4m_1427ae2d0 {
-struct FUN_1427ae2d0_Object;
-bool BSJobs_JobList_IsSubmitted(FUN_1427ae2d0_Object* object);
-
-// Reasoned: BSJobs_JobList_IsSubmitted of the object at 0x48, or false.
-struct FUN_1427ae2d0_Owner
-{
-    bool BSPrecomputedVisibility_MultiCellVisibilityData_GetQueryLaunched() const;
-
-    uint8_t               unk00[0x48];
-    FUN_1427ae2d0_Object* object; // 0x48
-};
-
-bool FUN_1427ae2d0_Owner::BSPrecomputedVisibility_MultiCellVisibilityData_GetQueryLaunched() const
-{
-    return object ? BSJobs_JobList_IsSubmitted(object) : false;
-}
-}   // namespace f4m_1427ae2d0
-
 // @f4 0x1427af3b0
 // BSPrecomputedVisibility::MultiCellVisibilityData::IsDynamicObject   bsprecomputedvisibility.cpp:2044
 namespace f4m_1427af3c0 {
@@ -818,50 +763,6 @@ bool ScatterSetContains_1427af3c0(Owner_1427af3c0* table, uint64_t key)
     return table->table.find(key) ? true : false;
 }
 }   // namespace f4m_1427af3c0
-
-// @f4 0x1427afb80
-// BSPrecomputedVisibility::MultiCellVisibilityData::Pause   bsprecomputedvisibility.cpp:1903
-namespace f4m_1427afb90 {
-struct CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
-
-class CriticalSectionGuard
-{
-public:
-    explicit CriticalSectionGuard(CRITICAL_SECTION* section) : section(section)
-    {
-        EnterCriticalSection(section);
-    }
-    ~CriticalSectionGuard()
-    {
-        if (section)
-            LeaveCriticalSection(section);
-    }
-
-private:
-    CRITICAL_SECTION* section;
-};
-
-// src: reasoned name; sets a state flag while holding the object's critical section.
-void SetSynchronizedStateFlag(void* state)
-{
-    CriticalSectionGuard guard(reinterpret_cast<CRITICAL_SECTION*>(
-        static_cast<char*>(state) + 8));
-    *reinterpret_cast<bool*>(static_cast<char*>(state) + 0x104) = true;
-}
-}   // namespace f4m_1427afb90
-
-// @f4 0x1427afbc0
-// BSPrecomputedVisibility::MultiCellVisibilityData::Resume   bsprecomputedvisibility.cpp:1911
-namespace f4m_1427afbd0 {
-struct Obj {
-    char m_pad_0x0[0x104];
-    unsigned char m_value;
-};
-
-void BSPrecomputedVisibility_MultiCellVisibilityData_Resume(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_1427afbd0
 
 // @f4 0x1427afbd0
 // BSPrecomputedVisibility::MultiCellVisibilityData::IsCellVisibilityActive   bsprecomputedvisibility.cpp:1919
@@ -1022,19 +923,6 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Shadow
 	}
 }
 }   // namespace f4m_1427afde0
-
-// @f4 0x1427afe50
-// BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQueryFn   bsprecomputedvisibility.cpp:1093
-namespace f4m_1427afe60 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPrecomputedVisibility_BackgroundQuery_Query();
-
-void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn(void)
-{
-    BSPrecomputedVisibility_BackgroundQuery_Query();
-    return;
-}
-}   // namespace f4m_1427afe60
 
 // @f4 0x1427afe60
 // BSPrecomputedVisibility::MultiCellVisibilityData::LaunchShadowQueryFn   bsprecomputedvisibility.cpp:1102
@@ -1200,15 +1088,6 @@ void MultiCellVisibilityData::SubmitTomeCollectionBuildJob(bool aBuildImmediatel
 }
 }   // namespace f4m_1427afeb0
 
-// @f4 0x1427b0280
-// BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask::Finish   bsprecomputedvisibility.cpp:2191
-namespace f4m_1427b0290 {
-// Does nothing (an empty override or callback).
-void MultiCellVisibilityData_TomeCollectionBuildTask_Finish()
-{
-}
-}   // namespace f4m_1427b0290
-
 // @f4 0x1427b0290
 // BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask::GenerateKey   bsprecomputedvisibility.cpp:2186
 namespace f4m_1427b02a0 {
@@ -1257,54 +1136,6 @@ void CellLoaderTask::GenerateKey_1427b02a0()
     iKey = (int64_t(serial) << 16) + (uint64_t(priority) << 56) + static_cast<unsigned short>(sequence);
 }
 }   // namespace f4m_1427b02a0
-
-// @f4 0x1427b02d0
-// BSPrecomputedVisibility::EnableCameraBufferZone   bsprecomputedvisibility.cpp:657
-namespace f4m_1427b02e0 {
-// mov byte ptr [rip -> BSPrecomputedVisibility_bUseCameraBufferZone], cl. // src: reasoned name
-
-extern "C" { extern unsigned char BSPrecomputedVisibility_bUseCameraBufferZone; }
-
-void BSPrecomputedVisibility_EnableCameraBufferZone(char v)
-{
-    BSPrecomputedVisibility_bUseCameraBufferZone = v;
-}
-}   // namespace f4m_1427b02e0
-
-// @f4 0x1427b02e0
-// BSPrecomputedVisibility::EnableCameraZShift   bsprecomputedvisibility.cpp:664
-namespace f4m_1427b02f0 {
-// mov byte ptr [rip -> BSPrecomputedVisibility_bUseCameraZShift], cl. // src: reasoned name
-
-extern "C" { extern unsigned char BSPrecomputedVisibility_bUseCameraZShift; }
-
-void BSPrecomputedVisibility_EnableCameraZShift(char v)
-{
-    BSPrecomputedVisibility_bUseCameraZShift = v;
-}
-}   // namespace f4m_1427b02f0
-
-// @f4 0x1427b02f0
-// BSPrecomputedVisibility::QDefaultAccurateOcclusionThreshold   bsprecomputedvisibility.cpp:670
-namespace f4m_1427b0300 {
-extern float DAT_1438c41e8;
-
-float BSPrecomputedVisibility_QDefaultAccurateOcclusionThreshold()
-{
-    return DAT_1438c41e8;
-}
-}   // namespace f4m_1427b0300
-
-// @f4 0x1427b0300
-// BSPrecomputedVisibility::SetAccurateOcclusionThreshold   bsprecomputedvisibility.cpp:677
-namespace f4m_1427b0310 {
-extern float BSPrecomputedVisibility_fAccurateOcclusionThreshold;
-
-void BSPrecomputedVisibility_SetAccurateOcclusionThreshold(float value)
-{
-    BSPrecomputedVisibility_fAccurateOcclusionThreshold = value;
-}
-}   // namespace f4m_1427b0310
 
 // @f4 0x1427b0310
 // BSPrecomputedVisibility::DoorStateData::SetDoorIDOpen   bsprecomputedvisibility.cpp:818
@@ -3240,38 +3071,6 @@ Object* BSPrecomputedVisibility_BackgroundQuery_ctor(Object* apThis)
 }
 }   // namespace f4m_1427b3990
 
-// @f4 0x1427b3a20
-// BSPrecomputedVisibility::BackgroundShadowQuery::BackgroundShadowQuery   bsprecomputedvisibility.cpp:909
-namespace f4m_1427b3a30 {
-struct Member19008
-{
-	char data[0x20];
-};
-
-struct Object
-{
-	char pad00[0x19000];
-	unsigned __int64 u19000;
-	Member19008 k19008;
-	unsigned __int64 u19028;
-	unsigned int u19030;
-	unsigned int u19034;
-};
-void Umbra_QueryExt_ctor(Object* apThis);
-void Umbra_IndexList_ctor_2(void* apThis);
-
-Object* BSPrecomputedVisibility_BackgroundShadowQuery_ctor(Object* apThis)
-{
-	Umbra_QueryExt_ctor(apThis);
-	apThis->u19000 = 0;
-	Umbra_IndexList_ctor_2(&apThis->k19008);
-	apThis->u19028 = 0;
-	apThis->u19030 = 0;
-	apThis->u19034 = 0xffffffff;
-	return apThis;
-}
-}   // namespace f4m_1427b3a30
-
 // @f4 0x1427b3b30
 // BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask::TomeCollectionBuildTask   bsprecomputedvisibility.h:298
 namespace f4m_1427b3b40 {
@@ -4011,20 +3810,6 @@ int BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
     return result;
 }
 }   // namespace f4m_1427b5a90
-
-// @f4 0x1427b5b50
-// BSPrecomputedVisibility::BackgroundShadowQuery::Query   bsprecomputedvisibility.cpp:950
-namespace f4m_1427b5b60 {
-extern "C" void Umbra_QueryExt_queryStaticShadowCasters(void* self, void* a2, void* a3, uint32_t a4, uint32_t a5, uint32_t a6, uint64_t a7);
-
-extern "C" void BSPrecomputedVisibility_BackgroundShadowQuery_Query(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint32_t v = *reinterpret_cast<uint32_t*>(p + 0x19034);
-    void* q = *reinterpret_cast<void**>(p + 0x19000);
-    Umbra_QueryExt_queryStaticShadowCasters(self, q, p + 0x19008, 0, v, 5, 0);
-}
-}   // namespace f4m_1427b5b60
 
 // @f4 0x1427b5d10
 // BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040

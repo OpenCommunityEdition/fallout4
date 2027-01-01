@@ -6,51 +6,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x140252020
-// std::allocator<std::_Func_impl<std::_Callable_obj<<lambda_9656ec2329d67b8d2c13d09269547511>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridConnection const &,std::_   xmemory0:590
-#pragma push_macro("MemoryManager_1402522d0")
-namespace f4m_140252030 {
-// addr: 0x1402522d0
-// src: Fallout allocator wrapper (PC_PDB_2019 0x1402522d0)
-
-namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
-
-#define MemoryManager_1402522d0 MemoryManager
-class MemoryManager_1402522d0
-{
-protected:
-    static void UpdateInitState(char* a, unsigned int* b);
-public:
-    void* Allocate(unsigned __int64 size, unsigned int align, bool aligned);
-    static void* Alloc_1402522d0(unsigned __int64 count);
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager_1402522d0 DAT_1438cc980;
-
-struct Elem24_1402522d0 { char b[24]; };
-
-extern unsigned int DAT_1438cce00;
-void* MemoryManager_1402522d0::Alloc_1402522d0(unsigned __int64 count)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_1402522d0::UpdateInitState((char*)&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980.Allocate(count * 24, 0, false);
-}
-
-Elem24_1402522d0* std_allocator_allocate(void* self, unsigned __int64 count)
-{
-    void* p = 0;
-    if (count != 0)
-    {
-        if (count > 0xaaaaaaaaaaaaaaaULL || (p = MemoryManager_1402522d0::Alloc_1402522d0(count)) == 0)
-            std::_Xbad_alloc();
-    }
-    return (Elem24_1402522d0*)p;
-}
-}   // namespace f4m_140252030
-#pragma pop_macro("MemoryManager_1402522d0")
-
 // @f4 0x140252090
 // std::allocator<std::_Func_impl<std::_Callable_obj<<lambda_99b9e662d59d0132ee41231142149a68>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridConnection const &,std::_   xmemory0:590
 #pragma push_macro("MemoryManager_140251e00")
@@ -94,48 +49,6 @@ Elem32_140251e00* std_allocator_allocate_2(void* self, unsigned __int64 count)
 }
 }   // namespace f4m_1402520a0
 #pragma pop_macro("MemoryManager_140251e00")
-
-// @f4 0x140252100
-// std::allocator<std::_Func_impl<std::_Callable_obj<<lambda_a3113fde1043ec947d3abfa6f74f6964>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridAdjacencyMapNode &,std::_   xmemory0:590
-namespace f4m_140252110 {
-extern char     DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton() throw()
-	{
-		if (DAT_1438cce00 != 2)
-			UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-		return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-	}
-	void* Allocate(uint64_t a_size, uint32_t a_alignment, bool a_aligned) throw();
-
-protected:
-	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
-};
-
-namespace std { __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(); }
-
-// src: PC_PDB_2019 0x140252110 - std::allocator<_Func_impl<lambda,...>>::allocate (24-byte function object)
-struct FuncImplStorage { uint64_t raw[3]; };
-
-struct FuncImplAllocator
-{
-	FuncImplStorage* std_allocator_allocate_3(size_t count);
-};
-
-FuncImplStorage* FuncImplAllocator::std_allocator_allocate_3(size_t count)
-{
-	void* ptr = 0;
-	if (count == 0)
-		;
-	else if (static_cast<size_t>(-1) / sizeof(FuncImplStorage) < count || (ptr = MemoryManager::GetSingleton().Allocate(count * sizeof(FuncImplStorage), 0, false)) == 0)
-		std::_Xbad_alloc();
-	return static_cast<FuncImplStorage*>(ptr);
-}
-}   // namespace f4m_140252110
 
 // @f4 0x140252170
 // std::allocator<std::_Func_impl<std::_Callable_obj<<lambda_ad2bacf630a3b2a6c2dc56862e4d85e3>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridAdjacencyMapNode &,std::_   xmemory0:590
@@ -226,50 +139,6 @@ Elem32_140251e00* std_allocator_allocate_5(void* self, unsigned __int64 count)
 }
 }   // namespace f4m_1402521f0
 #pragma pop_macro("MemoryManager_140251e00")
-
-// @f4 0x140252250
-// std::allocator<std::_Func_impl<std::_Callable_obj<<lambda_e0e0472162cfbe6e8d034c0e6eba28aa>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridAdjacencyMapNode &,std::_   xmemory0:590
-#pragma push_macro("MemoryManager_140252260")
-namespace f4m_140252260 {
-// addr: 0x140252260
-// src: Fallout allocator wrapper (PC_PDB_2019 0x140252260)
-
-namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
-
-#define MemoryManager_140252260 MemoryManager
-class MemoryManager_140252260
-{
-protected:
-    static void UpdateInitState(char* a, unsigned int* b);
-public:
-    void* Allocate(unsigned __int64 size, unsigned int align, bool aligned);
-    static void* Alloc_140252260(unsigned __int64 count);
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager_140252260 DAT_1438cc980;
-
-struct Elem16_140252260 { char b[16]; };
-
-void* MemoryManager_140252260::Alloc_140252260(unsigned __int64 count)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_140252260::UpdateInitState((char*)&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980.Allocate(count * 16, 0, false);
-}
-
-Elem16_140252260* std_allocator_allocate_6(void* self, unsigned __int64 count)
-{
-    void* p = 0;
-    if (count != 0)
-    {
-        if (count > 0xfffffffffffffffULL || (p = MemoryManager_140252260::Alloc_140252260(count)) == 0)
-            std::_Xbad_alloc();
-    }
-    return (Elem16_140252260*)p;
-}
-}   // namespace f4m_140252260
-#pragma pop_macro("MemoryManager_140252260")
 
 // @f4 0x1402522c0
 // std::allocator<std::_Func_impl<std::_Callable_obj<<lambda_f84b8c60e39bd2e01c8ba533b9b1d54f>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridAdjacencyMapNode &,std::_   xmemory0:590
@@ -363,51 +232,6 @@ Position PagedBuffer::BSTObjectArena_begin_2() const
     return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
 }
 }   // namespace f4m_140252940
-
-// @f4 0x1402529a0
-// BSTObjectArena<PowerUtils::GridSaveLoadData,BSTObjectArenaScrapAlloc,32>::begin   bstobjectarena.h:555
-namespace f4m_1402529b0 {
-// addr: 0x1402529b0
-// src: Fallout object arena iterator begin (PC_PDB_2019 0x1402529b0)
-
-struct ArenaPage_1402529b0 {
-    uint8_t data[0x180];
-    ArenaPage_1402529b0* pNext;
-};
-
-struct ArenaIterator_1402529b0 {
-    void* pos;
-    void* page;
-    ArenaIterator_1402529b0(void* a_pos, void* a_page) : pos(a_pos), page(a_page) {}
-    ArenaIterator_1402529b0(const ArenaIterator_1402529b0& a_rhs) : pos(a_rhs.pos), page(a_rhs.page) {}
-};
-
-struct Arena_1402529b0 {
-    void* pad0;
-    void* pHead;
-    void* pad10;
-    ArenaPage_1402529b0* pTail;
-    void* pad20;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-
-    char* GetAddPos()
-    {
-        char* pos = pCurrAddPos;
-        if (pTail && pos >= (char*)&pTail->pNext && pTail->pNext)
-            pos = (char*)pTail->pNext;
-        return pos;
-    }
-
-    ArenaIterator_1402529b0 BSTObjectArena_begin_3();
-};
-
-ArenaIterator_1402529b0 Arena_1402529b0::BSTObjectArena_begin_3()
-{
-    return pCurrHeadPos == pCurrAddPos ? ArenaIterator_1402529b0(GetAddPos(), 0) : ArenaIterator_1402529b0(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace f4m_1402529b0
 
 // @f4 0x140252a90
 // hknpShapeQueryInterface::castShape   hknpshapequeryinterface.inl:82

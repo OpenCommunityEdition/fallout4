@@ -485,20 +485,6 @@ void AccumulatingValueModifierEffect::AccumulatingValueModifierEffect_ModifyOnFi
 }
 }   // namespace f4m_140c4d870
 
-// @f4 0x140c4d8c0
-// <lambda_76b6a4f574688c4f11b0a4b482adedf6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c4d8d0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_76b6a4f5_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c4d8d0
-
 // @f4 0x140c4d9c0
 // <lambda_9c5f314c1d660fcbb5480061e80fafe1>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c4d9d0 {
@@ -512,37 +498,6 @@ bool lambda_9c5f314c_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c4d9d0
-
-// @f4 0x140c4da50
-// <lambda_f7e2834157fc5fc3e80e3c083d06543d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c4da60 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_f7e28341_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c4da60
-
-// @f4 0x140c4da70
-// <lambda_f7e2834157fc5fc3e80e3c083d06543d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c4da80 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_f7e28341(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c4da80
 
 // @f4 0x140c4db70
 // <lambda_8bec9e973af6e764a22aa30e7ecacd12>::operator()   bsqueuedresourcecollection.h:251
@@ -866,18 +821,6 @@ void* ScalarDeletingDestructor(AccumulatingValueModifierEffect* object, unsigned
 }
 }   // namespace f4m_140c4e040
 
-// @f4 0x142a94130
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a94140 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a94140
-
 // @f4 0x142a94190
 // `anonymous namespace'::`dynamic initializer for 'accumulatorRegistrar''   accumulatingvaluemodifiereffect.cpp:36
 namespace f4m_142a941a0 {
@@ -892,94 +835,3 @@ void init_accumulatorRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a69e90, 32, AccumulatingValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
 }   // namespace f4m_142a941a0
-
-// @f4 0x142a941c0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a941d0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a941d0
-
-// @f4 0x142a941e0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a941f0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a941f0
-
-// @f4 0x142a94200
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a94210 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a94210
-
-// @f4 0x142a94220
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a94230 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a94230
-
-// @f4 0x142a94240
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a94250 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69eb4;
-extern float DAT_145a69eb8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a69eb4 = fBS2HkScaleSC_f;
-	DAT_145a69eb8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a94250
-
-// @f4 0x142a94270
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a94280 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69ea4;
-extern float DAT_145a69ea8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a69ea4 = fHk2BSScaleSC;
-	DAT_145a69ea8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a94280
-
-// @f4 0x142bd4780
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bd4790 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd4790

@@ -1,3 +1,4 @@
+#include <float.h>
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
@@ -7,11 +8,15 @@
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysresetonloopctlr.h"
 
+NiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr() {
+    m_fLastScaledTime = -FLT_MAX;
+}
+
 bool NiPSysResetOnLoopCtlr::TargetIsRequiredType() const {
-    NiObjectNET * child = m_pkTarget;
+    NiObjectNET *child = m_pkTarget;
     if (!child)
         return false;
-    NiRTTI * pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
+    NiRTTI *pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
     if (!pkTmp)
         return false;
     do {
@@ -28,7 +33,7 @@ void NiPSysResetOnLoopCtlr::CopyMembers(NiPSysResetOnLoopCtlr *pkDest, NiCloning
 
 namespace CreateNS_NiPSysResetOnLoopCtlr {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysResetOnLoopCtlr::CreateObject();
 }
 

@@ -3,39 +3,6 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x140c783c0
-// NonActorMagicTarget::GetTargetStatsObject   nonactormagictarget.cpp:38
-namespace f4m_140c783d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* NonActorMagicTarget_GetTargetStatsObject(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_140c783d0
-
-// @f4 0x140c783d0
-// NonActorMagicTarget::SetTargetStatsObject   nonactormagictarget.cpp:43
-namespace f4m_140c783e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void NonActorMagicTarget_SetTargetStatsObject(UnkObject* self, void* value) {
-    self->unk30 = value;
-}
-}   // namespace f4m_140c783e0
-
 // @f4 0x140c783e0
 // NonActorMagicTarget::AddTarget   nonactormagictarget.cpp:48
 namespace f4m_140c783f0 {
@@ -51,78 +18,6 @@ uint32_t NonActorMagicTarget_AddTarget(void* object)
     return result;
 }
 }   // namespace f4m_140c783f0
-
-// @f4 0x140c78420
-// NonActorMagicTarget::CanAddActiveEffect   nonactormagictarget.cpp:66
-namespace f4m_140c78430 {
-class NonActorMagicTarget;
-
-bool NonActorMagicTarget_CanAddActiveEffect(const NonActorMagicTarget*)
-{
-    return true;
-}
-}   // namespace f4m_140c78430
-
-// @f4 0x140c78430
-// NonActorMagicTarget::GetActiveEffectList   nonactormagictarget.cpp:58
-namespace f4m_140c78440 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-void* NonActorMagicTarget_GetActiveEffectList(UnkObject* self) {
-    return &self->unk20;
-}
-}   // namespace f4m_140c78440
-
-// @f4 0x140c784d0
-// <lambda_7a0c5f31ee24a4e51898ac2c6035fbcf>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c784e0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_7a0c5f31_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c784e0
-
-// @f4 0x140c78630
-// <lambda_191cc6a1158386c36e0432df1a0a85a8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c78640 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_191cc6a1_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c78640
-
-// @f4 0x140c78650
-// <lambda_191cc6a1158386c36e0432df1a0a85a8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c78660 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_191cc6a1(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c78660
 
 // @f4 0x140c786f0
 // NonActorMagicTarget::~NonActorMagicTarget

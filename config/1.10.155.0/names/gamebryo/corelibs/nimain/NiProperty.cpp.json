@@ -1,8 +1,6 @@
 {
 "2": {
-"?NiObjectNET_CopyMembers@f4m_141baaee0@@YAXXZ": "?CopyMembers@NiObjectNET@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiObjectNET_ms_RTTI@f4m_142aeefa0@@3UTypeInfo@1@A": "?ms_RTTI@NiObjectNET@@2VNiRTTI@@B",
-"?NiProperty_CopyMembers@f4m_141baaee0@@YAXXZ": "?CopyMembers@NiProperty@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiProperty_ms_RTTI@f4m_142aeefa0@@3UTypeRegistration@1@A": "?ms_RTTI@NiProperty@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142aeefa0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142aeefa0@@YAXXZ": "`dynamic initializer for 'NiProperty::ms_RTTI''",

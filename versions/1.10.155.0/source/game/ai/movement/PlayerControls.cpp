@@ -1,10 +1,18 @@
+#include <math.h>
+#include "bscore/bstevent.h"
+#include "bscore/bstimer.h"
+#include "bsdevices/bsinputdevicemanager.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/movement/playercontrols.h"
 #include "game/ai/movement/playercontrols.local.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 
 namespace PlayerControlsUtils { void ProcessLookControls(PlayerControlsData &); }
+namespace SpellAttack { namespace { BSTEventSource<Event> &QEventSource(); } }
+extern BSTimer appTimer;
 
 SettingT<INISettingCollection> fReverseDirThreshold_G("fReverseDirThreshold:Controls", 0.3f);
 SettingT<INISettingCollection> fMovementAxisDeadzone_G("fMovementAxisDeadzone:Controls", 0.0f);
@@ -46,12 +54,43 @@ SettingT<INISettingCollection> fDualCastChordTime("fDualCastChordTime:Controls",
 SettingT<INISettingCollection> fTriggerLatchEngagePercent("fTriggerLatchEngagePercent:Controls", 0.33f);
 SettingT<INISettingCollection> fTriggerLatchReleasePercent("fTriggerLatchReleasePercent:Controls", 0.15f);
 SettingT<INISettingCollection> fAttackQueueThresholdSec("fAttackQueueThresholdSec:Controls", 0.1667f);
+
+namespace SpellAttack {
+
+void RegisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().RegisterSink(apSink);
+}
+
+void UnregisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().UnregisterSink(apSink);
+}
+
+}  // namespace SpellAttack
+
 SettingT<INISettingCollection> uPlayerControlScheme("uPlayerControlScheme:Controls", 0u);
 SettingT<INISettingCollection> fLookCurveSensitivityThreshold_G("fLookCurveSensitivityThreshold:Controls", 0.1f);
 SettingT<INISettingCollection> fLookSnapToAxisStrength_G("fLookSnapToAxisStrength:Controls", 0.15f);
 
+void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY) {
+    CameraAutoRotationX = aDirectionX;
+    CameraAutoRotationY = aDirectionY;
+}
+
 void PlayerControls::HandleLookingInput() {
     PlayerControlsUtils::ProcessLookControls(Data);
+}
+
+bool PlayerControls::QIsRunning() const {
+    bool bGamepadConnected = BSInputDeviceManager::QInstance().IsGamepadConnected();
+    return bGamepadConnected || Data.bRunning != bGamepadConnected;
+}
+
+void LookHandler::PerFrameUpdate() {
+    if (BSInputDeviceManager::QInstance().IsGamepadConnected() &&
+        fabsf(rData.LookInputVec.x * rData.LookInputVec.x + rData.LookInputVec.y * rData.LookInputVec.y - 1.0f) <= 0.0001f)
+        fThumbstickMaxedSec = appTimer.QRealTimeDeltaSeconds() + fThumbstickMaxedSec;
+    else
+        fThumbstickMaxedSec = 0.0f;
 }
 
 void AttackBlockHandler::ResetRightAttackHeldSeconds() {
@@ -74,9 +113,43 @@ bool AttackBlockHandler::QLeftAttackHeld() const {
     return bLeftAttackButtonHeld;
 }
 
+void AttackBlockHandler::UpdateHeldStateActive(const ButtonEvent *apButtonEvent) {
+    if (!bLeftAttackButtonHeld && !bRightAttackButtonHeld)
+        bHeldStateActive = false;
+    else
+        bHeldStateActive = true;
+}
+
+void AttackBlockHandler::SetHeldStateActive(bool abFlag) {
+    bHeldStateActive = abFlag;
+    if (!abFlag) {
+        bLeftAttackButtonHeld = false;
+        bRightAttackButtonHeld = false;
+    }
+}
+
 void TogglePOVHandler::DebounceTogglePOV() {
     bPressRegistered = false;
     NearbyWorkshop = false;
+}
+
+void PlayerControls::FinishLoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    Data.bCheckHeldStates = true;
+}
+
+void PlayerControls::Revert(BGSLoadGameBuffer *apLoadGameBuffer) {
+    pSprintHandler->SetHeldStateActive(false);
+    pAttackHandler->SetHeldStateActive(false);
+    pRunHandler->SetHeldStateActive(false);
+}
+
+void PlayerControls::ClearTogglePOV() {
+    TogglePOVHandler *pTogglePOVHandler2 = pTogglePOVHandler;
+    Data.bTogglePOV = false;
+    if (pTogglePOVHandler2) {
+        pTogglePOVHandler2->bPressRegistered = false;
+        pTogglePOVHandler2->NearbyWorkshop = false;
+    }
 }
 
 void PlayerControls::PerFrameReset() {

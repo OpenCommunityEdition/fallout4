@@ -259,21 +259,3 @@ float GameScript_st_Math_tan(void* vm, uint32_t stackId, void* base, float afVal
     return tanf(afValue);
 }
 }   // namespace f4m_1413d51f0
-
-// @f4 0x1413d5db0
-// `GameScript::BindMathToScript'::`2'::st_Math_abs::Math_abs   bgsmathbindings.cpp:179
-namespace f4m_1413d5dc0 {
-float f_2_st_Math_abs_Math_abs(void*, void*, void*, float value)
-{
-    return fabsf(value);
-}
-}   // namespace f4m_1413d5dc0
-
-// @f4 0x1413d5dd0
-// `GameScript::BindMathToScript'::`3'::st_Math_sqrt::Math_sqrt   bgsmathbindings.cpp:190
-namespace f4m_1413d5de0 {
-float f_3_st_Math_sqrt_Math_sqrt(void*, void*, void*, float value)
-{
-    return sqrtf(value);
-}
-}   // namespace f4m_1413d5de0

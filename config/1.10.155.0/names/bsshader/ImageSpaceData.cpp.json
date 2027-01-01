@@ -9,7 +9,6 @@
 "?ImageSpaceBaseData_ctor@f4m_14284c680@@YAPEAUObject@1@PEAU21@@Z": "??0ImageSpaceBaseData@@QEAA@XZ",
 "?ImageSpaceData_ApplyBaseModifier@f4m_14284cd30@@YAXAEAUBlendState@1@AEBUBlendParameters@1@1M@Z": "?ApplyBaseModifier@ImageSpaceData@@QEAAXAEBUImageSpaceBaseData@@0M@Z",
 "?ImageSpaceData_SetBaseData@LightState@f4m_14284cb60@@QEAAXAEBULightParams@2@@Z": "?SetBaseData@ImageSpaceData@@QEAAXPEBUImageSpaceBaseData@@@Z",
-"?InitializeFieldsACAnd58And60And68And70And8CAndA4And98@f4m_14284cb20@@YAXPEAE@Z": "?ClearModData@ImageSpaceData@@QEAAXXZ",
 "?etMemContextS@f4m_14284cd30@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "ImageSpaceData_ApplyModifierData": "?ApplyModifierData@ImageSpaceData@@QEAAXAEBUImageSpaceModData@@@Z"
 }

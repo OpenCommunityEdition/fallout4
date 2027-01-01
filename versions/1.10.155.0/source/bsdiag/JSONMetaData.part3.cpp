@@ -761,35 +761,6 @@ bool BGSJSONUtil::GetIsTupleArrayType(Json::Value& arHelpData)
 }
 }   // namespace f4m_14296f8d0
 
-// @f4 0x14296f9f0
-// BGSJSONUtil::GetEnumerationCount   jsonmetadata.cpp:324
-namespace f4m_14296fa00 {
-extern void* BGSJSONUtil_ENUMERATION_JSON_NAME;
-void* Json_Value_op_at_2(void* object, void* key);
-void Json_Value_size(void* entry);
-
-// Looks the global key at 0x1438cc798 up for the object and passes the result to Json_Value_size.
-void BGSJSONUtil_GetEnumerationCount(void* object)
-{
-    Json_Value_size(Json_Value_op_at_2(object, BGSJSONUtil_ENUMERATION_JSON_NAME));
-}
-}   // namespace f4m_14296fa00
-
-// @f4 0x14296fa20
-// BGSJSONUtil::GetEnumeratedValue   jsonmetadata.cpp:334
-namespace f4m_14296fa30 {
-extern void* BGSJSONUtil_ENUMERATION_JSON_NAME;
-void* Json_Value_op_at_2(void* object, void* key);
-void* Json_Value_op_at_3(void* entry, uint32_t index);
-void Json_Value_asCString(void* entry);
-
-// Looks up the global key, then entry index of it, and passes that to Json_Value_asCString.
-void BGSJSONUtil_GetEnumeratedValue(void* object, uint32_t index)
-{
-    Json_Value_asCString(Json_Value_op_at_3(Json_Value_op_at_2(object, BGSJSONUtil_ENUMERATION_JSON_NAME), index));
-}
-}   // namespace f4m_14296fa30
-
 // @f4 0x14296fa60
 // BGSJSONUtil::AddSpinnerData   jsonmetadata.cpp:340
 namespace f4m_14296fa70 {
@@ -887,88 +858,6 @@ uint64_t BGSJSONUtil_CreateEnumeratedType(uint64_t argument1,uint64_t *argument2
   return argument1;
 }
 }   // namespace f4m_14296fcf0
-
-// @f4 0x14296fdf0
-// BGSJSONUtil::GetGroupName   jsonmetadata.cpp:363
-namespace f4m_14296fe00 {
-extern void* DAT_1438cc768;
-
-bool Json_Value_isMember(void* object, void* data);
-void* Json_Value_op_at(void* object, void* data);
-void* Json_Value_asCString(void* result);
-
-void* BGSJSONUtil_GetGroupName(void* object)
-{
-    if (Json_Value_isMember(object, DAT_1438cc768))
-    {
-        void* result = Json_Value_op_at(object, DAT_1438cc768);
-        return Json_Value_asCString(result);
-    }
-    return NULL;
-}
-}   // namespace f4m_14296fe00
-
-// @f4 0x14296fe40
-// BGSJSONUtil::GetDependencyName   jsonmetadata.cpp:373
-namespace f4m_14296fe50 {
-// `anonymous namespace'::DEPENDENCY_JSON_NAME, the JSON key "dependencyName". // src: PDB 1.10.155
-extern const char* DAT_1438cc770;
-
-// Json::Value::isMember(Json::Value* self, const char* key) -> bool // src: PDB 1.10.155
-extern bool Json_Value_isMember(void* self, const char* key);
-// Json::Value::operator[](Json::Value* self, const char* key) -> Json::Value* // src: PDB 1.10.155
-extern void* Json_Value_op_at(void* self, const char* key);
-// Json::Value::asCString(Json::Value* self) -> const char* // src: PDB 1.10.155
-extern const char* Json_Value_asCString(void* self);
-
-// BGSJSONUtil::GetDependencyName // src: PDB 1.10.155
-const char* BGSJSONUtil_GetDependencyName(void* arGroup)
-{
-    if (Json_Value_isMember(arGroup, DAT_1438cc770))
-        return Json_Value_asCString(Json_Value_op_at(arGroup, DAT_1438cc770));
-    return nullptr;
-}
-}   // namespace f4m_14296fe50
-
-// @f4 0x14296feb0
-// BGSJSONUtil::GetNameFromHelpData   jsonmetadata.cpp:390
-namespace f4m_14296fec0 {
-extern void* DAT_1438cc728;
-
-bool Json_Value_isMember(void* object, void* data);
-void* Json_Value_op_at(void* object, void* data);
-void* Json_Value_asCString(void* result);
-
-void* BGSJSONUtil_GetNameFromHelpData(void* object)
-{
-    if (Json_Value_isMember(object, DAT_1438cc728))
-    {
-        void* result = Json_Value_op_at(object, DAT_1438cc728);
-        return Json_Value_asCString(result);
-    }
-    return NULL;
-}
-}   // namespace f4m_14296fec0
-
-// @f4 0x14296ff00
-// BGSJSONUtil::GetDescriptionFromHelpData   jsonmetadata.cpp:400
-namespace f4m_14296ff10 {
-extern void* DAT_1438cc730;
-
-bool Json_Value_isMember(void* object, void* data);
-void* Json_Value_op_at(void* object, void* data);
-void* Json_Value_asCString(void* result);
-
-void* BGSJSONUtil_GetDescriptionFromHelpData(void* object)
-{
-    if (Json_Value_isMember(object, DAT_1438cc730))
-    {
-        void* result = Json_Value_op_at(object, DAT_1438cc730);
-        return Json_Value_asCString(result);
-    }
-    return NULL;
-}
-}   // namespace f4m_14296ff10
 
 // @f4 0x14296ff50
 // BGSJSONUtil::GetTypeFromHelpData   jsonmetadata.cpp:410

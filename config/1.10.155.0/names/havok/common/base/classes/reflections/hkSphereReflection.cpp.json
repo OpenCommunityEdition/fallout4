@@ -2,10 +2,8 @@
 "2": {
 "?cleanupLoadedObjecthkSphere_f@f4m_141de8d30@@YAXXZ": "cleanupLoadedObjecthkSphere",
 "?hkClass_ctor@f4m_142b00be0@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkSphereClass_f@f4m_141de8d20@@3PAEA": "?hkSphereClass@@3VhkClass@@B",
 "?hkSphereClass_f@f4m_142b00be0@@3PAEA": "?hkSphereClass@@3VhkClass@@B",
 "?hkSphere_Members@f4m_142b00be0@@3PAEA": "?Members@hkSphere@@2QBUhkInternalClassMember@@B",
-"?hkSphere_staticClass@f4m_141de8d20@@YAPEAXXZ": "?staticClass@hkSphere@@SAAEBVhkClass@@XZ",
 "?init_hkSphereClass@f4m_142b00be0@@YAXXZ": "`dynamic initializer for 'hkSphereClass''"
 }
 }

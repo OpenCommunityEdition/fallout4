@@ -294,182 +294,6 @@ void TESObjectLAND::SetFormID(uint32_t aiID, bool abUpdateFile)
 }
 }   // namespace f4m_14039cf00
 
-// @f4 0x14039cfb0
-// TESObjectLAND::ClearData   tesland.cpp:890
-namespace f4m_14039cfc0 {
-void TESForm_ClearData(void*);
-void TESObjectLAND_UnLoadVertices(void*);
-
-void TESObjectLAND_ClearData(void* apArg1)
-{
-    TESForm_ClearData(apArg1);
-    TESObjectLAND_UnLoadVertices(apArg1);
-}
-}   // namespace f4m_14039cfc0
-
-// @f4 0x14039cfe0
-// TESObjectLAND::SetAltered   tesland.cpp:3203
-namespace f4m_14039cff0 {
-// Marks the land altered or not as any form does; when altered, its parent cell is marked altered too.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class TESFile;
-class TESForm;
-class TESObjectREFR;
-class TESBoundObject;
-class TESWaterForm;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class BGSPreviewTransform;
-class BGSSoundTagComponent;
-class BGSSoundDescriptorForm;
-class BGSVoiceType;
-class BSFixedString;
-class TBO_InstanceData;
-class NiAVObject;
-class Actor;
-struct FORM;
-struct FORM_GROUP;
-template <class Key, class Value> class BSTHashMap;
-template <class T> class NiPointer;
-template <class CharT> class BSStringT;
-
-namespace BGSMod
-{
-    namespace Template
-    {
-        class Items;
-    }
-}
-
-// src: CommonLibF4 FormComponents.h
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent();                                        // 02
-    virtual void ClearDataComponent();                                             // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
-
-// src: RTTI (TESForm); slots and members after CommonLibF4 TESForms.h.
-class TESForm : public BaseFormComponent
-{
-public:
-    void TESForm_SetAltered(bool altered);   // TESForm's SetAltered (slot 29)
-
-    virtual void InitializeData();                                                         // 07
-    virtual void ClearData();                                                              // 08
-    virtual bool Load(TESFile* file);                                                      // 09
-    virtual bool LoadPartial(TESFile* file);                                               // 0A
-    virtual bool LoadEdit(TESFile* file);                                                  // 0B
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // 0C
-    virtual bool AddChange(uint32_t changeFlags);                                          // 0D
-    virtual void RemoveChange(uint32_t changeFlags);                                       // 0E
-    virtual bool FindInFileFast(TESFile* file);                                            // 0F
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* buffer) const;                           // 10
-    virtual void SaveGame(BGSSaveFormBuffer* buffer);                                      // 11
-    virtual void LoadGame(BGSLoadFormBuffer* buffer);                                      // 12
-    virtual void InitLoadGame(BGSLoadFormBuffer* buffer);                                  // 13
-    virtual void FinishLoadGame(BGSLoadFormBuffer* buffer);                                // 14
-    virtual void Revert(BGSLoadFormBuffer* buffer);                                        // 15
-    virtual void InitItemImpl();                                                           // 16
-    virtual TESFile* GetRevertFile() const;                                                // 17
-    virtual TESFile* GetDescriptionOwnerFile() const;                                      // 18
-    virtual uint8_t GetSavedFormType() const;                                              // 19 (ENUM_FORM_ID)
-    virtual void GetFormDetailedString(char* buffer, uint32_t size) const;                 // 1A
-    virtual bool GetKnown() const;                                                         // 1B
-    virtual bool GetRandomAnim() const;                                                    // 1C
-    virtual bool GetPlayable(const TBO_InstanceData* data) const;                          // 1D
-    virtual bool IsHeadingMarker() const;                                                  // 1E
-    virtual bool IsHeadtrackMarker() const;                                                // 1F
-    virtual bool GetDangerous() const;                                                     // 20
-    virtual bool QHasCurrents() const;                                                     // 21
-    virtual bool GetObstacle() const;                                                      // 22
-    virtual bool QIsLODLandObject() const;                                                 // 23
-    virtual bool GetOnLocalMap() const;                                                    // 24
-    virtual bool GetMustUpdate() const;                                                    // 25
-    virtual void SetOnLocalMap(bool value);                                                // 26
-    virtual bool GetIgnoredBySandbox() const;                                              // 27
-    virtual void SetDelete(bool deleted);                                                  // 28
-    virtual void SetAltered(bool altered);                                                 // 29
-    virtual void SaveObjectBound();                                                        // 2A
-    virtual void LoadObjectBound(TESFile* file);                                           // 2B
-    virtual void SavePreviewTransform(uint32_t chunkID);                                   // 2C (CHUNK_ID)
-    virtual void LoadPreviewTransform(TESFile* file);                                      // 2D
-    virtual bool IsBoundObject() const;                                                    // 2E
-    virtual bool IsObject() const;                                                         // 2F
-    virtual bool IsMagicItem() const;                                                      // 30
-    virtual bool IsWater() const;                                                          // 31
-    virtual TESObjectREFR* IsReference();                                                  // 33
-    virtual const TESObjectREFR* IsReference() const;                                      // 32
-    virtual uint32_t GetRefCount() const;                                                  // 34
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& subTag) const;         // 35
-    virtual void Copy(TESForm* copy);                                                      // 36
-    virtual bool BelongsInGroup(FORM* groupFORM, bool allowParentGroups, bool currentOnly);   // 37
-    virtual void CreateGroupData(FORM* outGroupFORM, FORM_GROUP* parentGroup);             // 38
-    virtual uint32_t GetFormEditorIDLength() const;                                        // 39
-    virtual const char* GetFormEditorID() const;                                           // 3A
-    virtual bool SetFormEditorID(const char* editorID);                                    // 3B
-    virtual bool IsParentForm();                                                           // 3C
-    virtual bool IsParentFormTree();                                                       // 3D
-    virtual bool IsFormTypeChild(uint8_t type);                                            // 3E
-    virtual bool LoopingActivate(TESObjectREFR* itemActivated, TESObjectREFR* actionRef);  // 3F
-    virtual bool Activate(TESObjectREFR* itemActivated, TESObjectREFR* actionRef, TESBoundObject* objectToGet,
-                          int32_t count);                                                  // 40
-    virtual void SetFormID(uint32_t id, bool updateFile);                                  // 41
-    virtual const char* GetObjectTypeName() const;                                         // 42
-    virtual bool QAvailableInGame() const;                                                 // 43
-    virtual BGSMod::Template::Items* GetObjectTemplate();                                  // 44
-    virtual BGSPreviewTransform* GetPreviewTransform();                                    // 45
-    virtual BGSSoundTagComponent* GetSoundTagComponent();                                  // 46
-    virtual uint32_t GetFilledSlots() const;                                               // 47
-    virtual uint32_t GetFilledSlotsImpl() const;                                           // 48
-    virtual float GetDesirability(TBO_InstanceData* instanceData, const TESForm* user) const;   // 49
-
-    void* sourceFiles;          // 08 (TESFileContainer)
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1A (ENUM_FORM_ID)
-    unsigned char unknown01B[0x5];
-};
-
-// src: RTTI (TESObjectCELL)
-class TESObjectCELL : public TESForm
-{
-};
-
-// src: RTTI (TESChildCell)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
-
-// src: RTTI (TESObjectLAND; TESChildCell at +0x20); parentCell after CommonLibF4 TESForms.h
-class TESObjectLAND : public TESForm, public TESChildCell
-{
-public:
-    void TESObjectLAND_SetAltered(bool altered);   // TESObjectLAND's SetAltered (slot 29)
-
-    unsigned char unknown028[0x8];   // data
-    TESObjectCELL* parentCell;       // 030
-};
-
-void TESObjectLAND::TESObjectLAND_SetAltered(bool altered)
-{
-    TESForm::TESForm_SetAltered(altered);
-    if (altered && parentCell)
-        parentCell->SetAltered(true);
-}
-}   // namespace f4m_14039cff0
-
 // @f4 0x14039d020
 // TESObjectLAND::BelongsInGroup   tesland.cpp:3221
 namespace f4m_14039d030 {
@@ -771,35 +595,6 @@ void TESObjectLAND::FillLands8(TESObjectLAND **pL8, bool abForceLoad, bool *apLo
 }
 }   // namespace f4m_14039d150
 
-// @f4 0x14039d6b0
-// TESObjectLAND::AssignTexture   tesland.cpp:3454
-namespace f4m_14039d6c0 {
-// Reads the record into the local buffer.  src: reasoned name
-extern "C" bool TESObjectLAND_GetCoordData(void* aSelf, void* aOut, void* a2, int aSize);
-
-// The object being updated.  src: reasoned name
-struct Self
-{
-    char pad000[0x28];
-    unsigned int m_uFlags28;  // 0x28
-};
-
-// The record buffer.  src: reasoned name
-struct Record
-{
-    char m_auData[0x50];
-};
-
-// Reads the record and marks the object as updated.
-// src: reasoned name
-void TESObjectLAND_AssignTexture(Self* self, void* a2)
-{
-    Record record;
-    if (TESObjectLAND_GetCoordData(self, &record, a2, 8))
-        self->m_uFlags28 |= 4;
-}
-}   // namespace f4m_14039d6c0
-
 // @f4 0x14039d750
 // TESObjectLAND::GetMainTexture   tesland.cpp:3511
 namespace f4m_14039d760 {
@@ -898,48 +693,6 @@ void* WeightTable_14039d7b0::TESObjectLAND_GetMainTexture(uint8_t group, uint16_
     return result;
 }
 }   // namespace f4m_14039d7b0
-
-// @f4 0x14039d900
-// TESObjectLAND::GetTextureIndex   tesland.cpp:3594
-namespace f4m_14039d910 {
-uint32_t TESObjectLAND_GetTextureIndex(int64_t argument1,uint8_t argument2,int64_t argument3)
-
-
-
-{
-
-  uint32_t value1;
-
-  int64_t *destination2;
-
-  
-
-  if (((argument3 != 0) && (argument2 < 4)) && (*(int64_t *)(argument1 + 0x40) != 0)) {
-
-    value1 = 0;
-
-    destination2 = (int64_t *)(*(int64_t *)(argument1 + 0x40) + 0x63e0 + (uint64_t)argument2 * 0x60);
-
-    do {
-
-      if (*destination2 == argument3) {
-
-        return value1;
-
-      }
-
-      value1 = value1 + 1;
-
-      destination2 = destination2 + 1;
-
-    } while (value1 < 0xc);
-
-  }
-
-  return 0xffffffff;
-
-}
-}   // namespace f4m_14039d910
 
 // @f4 0x14039d950
 // TESObjectLAND::GetFirstFreeIndex   tesland.cpp:3618
@@ -1752,36 +1505,6 @@ void TESObjectLAND_SetCell(int64_t argument1,int64_t argument2)
 }
 }   // namespace f4m_1403a0810
 
-// @f4 0x1403a1870
-// TESObjectLAND::UnLoadVertices   tesland.cpp:1790
-namespace f4m_1403a1880 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x28];
-	unsigned int u28;
-	char pad2c[0x14];
-	unsigned __int64 u40;
-};
-
-extern __declspec(thread) unsigned int etMemContextS;
-void TESObjectLAND_Detach3D(Object*);
-void TESObjectLAND_LoadedLandData_Release(unsigned __int64);
-
-unsigned char TESObjectLAND_UnLoadVertices(Object* apThis)
-{
-	unsigned int v0 = etMemContextS;
-	etMemContextS = 0x69;
-	apThis->u28 = apThis->u28 & 0xfffffff7;
-	TESObjectLAND_Detach3D(apThis);
-	TESObjectLAND_LoadedLandData_Release(apThis->u40);
-	apThis->u40 = 0;
-	etMemContextS = v0;
-	return 1;
-}
-}   // namespace f4m_1403a1880
-
 // @f4 0x1403a2220
 // TESObjectLAND::ShouldQuadBeCulled   tesland.cpp:3108
 namespace f4m_1403a2230 {
@@ -2534,28 +2257,6 @@ bool TESObjectLAND_GetLandHeight_2(PathQuery* self, void* arg, float* out)
 }
 }   // namespace f4m_1403a3930
 
-// @f4 0x1403a39b0
-// TESObjectLAND::GetLandHeight   tesland.cpp:5200
-namespace f4m_1403a39c0 {
-struct FUN_1403a39c0_Result
-{
-    uint64_t unk00;
-    float    value; // 0x08
-    uint32_t unk0c;
-};
-
-void TESObjectLAND_GetVertex(void* a, void* b, void* c, FUN_1403a39c0_Result* result);
-
-// Reasoned: condition-style getter: the value of the computed result.
-bool TESObjectLAND_GetLandHeight_3(void* a, void* b, void* c, float* value)
-{
-    FUN_1403a39c0_Result result;
-    TESObjectLAND_GetVertex(a, b, c, &result);
-    *value = result.value;
-    return true;
-}
-}   // namespace f4m_1403a39c0
-
 // @f4 0x1403a39e0
 // TESObjectLAND::GetMinBlockHeight   tesland.cpp:5215
 namespace f4m_1403a39f0 {
@@ -2616,30 +2317,6 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
     return minimum;
 }
 }   // namespace f4m_1403a39f0
-
-// @f4 0x1403a3cd0
-// TESObjectLAND::GetLandColor   tesland.cpp:5351
-namespace f4m_1403a3ce0 {
-struct Target;
-struct Arg;
-
-// src: reasoned name
-struct Source {
-    char unknown000[0x18];
-    uint32_t first;
-    char unknown01c[0x20];
-    uint32_t second;
-};
-
-void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, Arg* arg);
-
-// Passes the source's two values on; always succeeds.
-bool TESObjectLAND_GetLandColor(Target* target, const Source* source, Arg* arg)
-{
-    TESObjectLAND_GetColorA(target, source->first, source->second, arg);
-    return true;
-}
-}   // namespace f4m_1403a3ce0
 
 // @f4 0x1403a3cf0
 // TESObjectLAND::GetLandColor   tesland.cpp:5297
@@ -2762,52 +2439,6 @@ void TESObjectLAND_GetColorA(TerrainObj* self, int32_t y, int32_t x, Color4* out
     out->a = 1.0f;
 }
 }   // namespace f4m_1403a4560
-
-// @f4 0x1403a4610
-// TESObjectLAND::SetColorA   tesland.cpp:869
-namespace f4m_1403a4620 {
-// src: PC_PDB_2019 (NiColorA)
-class NiColorA
-{
-public:
-    float r;    // 00
-    float g;    // 04
-    float b;    // 08
-    float a;    // 0c
-};
-
-// src: PC_PDB_2019 (TESObjectLAND, reduced)
-class TESObjectLAND
-{
-public:
-    enum
-    {
-        QUAD_COUNT = 4,
-        QUAD_VERTEX_COUNT = 289     // 17 x 17 vertices per quadrant
-    };
-
-    struct LoadedLandData
-    {
-        char cUnknown0000[0x4860];
-        unsigned char ucVertexColors[QUAD_COUNT][QUAD_VERTEX_COUNT][3];    // 4860 rgb per vertex
-    };
-
-    void SetColorA(int aiBlock, int index, const NiColorA& arColor);
-
-private:
-    char cUnknown00[0x40];
-    LoadedLandData* pLoadedData;    // 40
-};
-
-// src: PC_PDB_2019 0x1403a4620
-// Stores a vertex colour of one quadrant as bytes (alpha is not kept).
-void TESObjectLAND::SetColorA(int aiBlock, int index, const NiColorA& arColor)
-{
-    pLoadedData->ucVertexColors[aiBlock][index][0] = (unsigned char)(arColor.r * 255.0f);
-    pLoadedData->ucVertexColors[aiBlock][index][1] = (unsigned char)(arColor.g * 255.0f);
-    pLoadedData->ucVertexColors[aiBlock][index][2] = (unsigned char)(arColor.b * 255.0f);
-}
-}   // namespace f4m_1403a4620
 
 // @f4 0x1403a46a0
 // TESObjectLAND::GetGeometry   tesland.cpp:4984
@@ -2955,15 +2586,6 @@ bool TESObjectLAND_1403a5e10::TESObjectLAND_VertexInRect(tagRECT_1403a5e10* apRe
 }
 }   // namespace f4m_1403a5e10
 
-// @f4 0x1403a5f10
-// TESObjectLAND::IsLandAltered   tesland.cpp:3354
-namespace f4m_1403a5f20 {
-// src: REASONED tests whether any selected bits of the field are set.
-bool ByteAt28HasMaskBitsWith27(const uint8_t* fields) {
-    return (fields[40] & 0x27) != 0;
-}
-}   // namespace f4m_1403a5f20
-
 // @f4 0x1403a5f20
 // TESObjectLAND::IsLoaded   tesland.cpp:3362
 namespace f4m_1403a5f30 {
@@ -2979,41 +2601,6 @@ bool TESObjectLAND_IsLoaded(const Flags* apThis)
 	return apThis->ucField;
 }
 }   // namespace f4m_1403a5f30
-
-// @f4 0x1403a5f30
-// TESObjectLAND::MarkLoaded   tesland.cpp:3373
-namespace f4m_1403a5f40 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[10] |= 0x8;
-    } else {
-        fields[10] &= ~0x8;
-    }
-}
-}   // namespace f4m_1403a5f40
-
-// @f4 0x1403a5f50
-// TESObjectLAND::GetDefaultTexture   tesland.cpp:605
-namespace f4m_1403a5f60 {
-extern void* DAT_1459d6b78;
-
-void* TESObjectLAND_GetDefaultTexture()
-{
-    return DAT_1459d6b78;
-}
-}   // namespace f4m_1403a5f60
-
-// @f4 0x1403a5f60
-// TESObjectLAND::GetDefTriListBLOCK   tesland.cpp:611
-namespace f4m_1403a5f70 {
-extern void* DAT_1459d6b10;
-
-void* TESObjectLAND_GetDefTriListBLOCK()
-{
-    return DAT_1459d6b10;
-}
-}   // namespace f4m_1403a5f70
 
 // @f4 0x1403a5f70
 // TESObjectLAND::RunGeometryEnum   tesland.cpp:5546
@@ -3191,35 +2778,6 @@ extern "C" float* TESObjectLAND_GetWorldOffsetForBlock(Cls_1403a60e0* self, floa
     return out;
 }
 }   // namespace f4m_1403a60e0
-
-// @f4 0x1403a6190
-// TESObjectLAND::InitializeStatics   tesland.cpp:623
-namespace f4m_1403a61a0 {
-extern unsigned char TESObjectLAND_bStaticsDefined;
-void TESObjectLAND_LoadedLandData_InitSDM();
-
-void TESObjectLAND_InitializeStatics()
-{
-    TESObjectLAND_LoadedLandData_InitSDM();
-    TESObjectLAND_bStaticsDefined = 1;
-}
-}   // namespace f4m_1403a61a0
-
-// @f4 0x1403a61b0
-// TESObjectLAND::KillStatics   tesland.cpp:634
-namespace f4m_1403a61c0 {
-extern unsigned char TESObjectLAND_bStaticsDefined;
-void TESObjectLAND_LoadedLandData_KillSDM();
-
-void TESObjectLAND_KillStatics()
-{
-    if (TESObjectLAND_bStaticsDefined != 0)
-    {
-        TESObjectLAND_LoadedLandData_KillSDM();
-    }
-    TESObjectLAND_bStaticsDefined = 0;
-}
-}   // namespace f4m_1403a61c0
 
 // @f4 0x1403a6790
 // TESObjectLAND::MergeMatchingTextures   tesland.cpp:1856
@@ -3526,24 +3084,6 @@ void TESObjectLAND_GetNormal(const TESObjectLAND* land, int32_t row, int32_t col
     out->Unitize();
 }
 }   // namespace f4m_1403a6f20
-
-// @f4 0x1403a6fb0
-// TESObjectLAND::SetVertex   tesland.cpp:813
-namespace f4m_1403a6fc0 {
-extern "C" void TESObjectLAND_SetVertex(void* self, int32_t x, int32_t y, void* r9)
-{
-    uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    uint8_t* field = *reinterpret_cast<uint8_t**>(base + 0x40);
-    if (field != nullptr) {
-        float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r9) + 8);
-        value -= *reinterpret_cast<float*>(field + 0x6568);
-        int64_t ix = static_cast<int64_t>(x);
-        int64_t iy = static_cast<int64_t>(y);
-        int64_t index = ix * 0x121 + iy;
-        *reinterpret_cast<float*>(field + index * 4 + 0x20) = value;
-    }
-}
-}   // namespace f4m_1403a6fc0
 
 // @f4 0x1403a6ff0
 // TESObjectLAND::SetNormal   tesland.cpp:835
@@ -3949,51 +3489,6 @@ TESObjectLAND::LoadedLandData::LoadedLandData() : unk6560(0), unk6568(0)
 }
 }   // namespace f4m_1403a7d70
 
-// @f4 0x1403a7fe0
-// TESObjectLAND::RemoveFromLandShaderBuffers   tesland.cpp:2158
-namespace f4m_1403a7ff0 {
-// Does nothing (an empty override or callback).
-void TESObjectLAND_RemoveFromLandShaderBuffers()
-{
-}
-}   // namespace f4m_1403a7ff0
-
-// @f4 0x1403a7ff0
-// TESObjectLAND::UpdateGPUShaderBuffers   tesland.cpp:2232
-namespace f4m_1403a8000 {
-// Does nothing (an empty override or callback).
-void TESObjectLAND_UpdateGPUShaderBuffers()
-{
-}
-}   // namespace f4m_1403a8000
-
-// @f4 0x1403a8000
-// TESObjectLAND::ClearLandShaderBuffers   tesland.cpp:2250
-namespace f4m_1403a8010 {
-// Does nothing (an empty override or callback).
-void TESObjectLAND_ClearLandShaderBuffers()
-{
-}
-}   // namespace f4m_1403a8010
-
-// @f4 0x1403a8010
-// TESObjectLAND::CullLandShaderBuffers   tesland.cpp:2270
-namespace f4m_1403a8020 {
-// Does nothing (an empty override or callback).
-void TESObjectLAND_CullLandShaderBuffers()
-{
-}
-}   // namespace f4m_1403a8020
-
-// @f4 0x1403a8020
-// TESObjectLAND::DebugOutputLandShaderData   tesland.cpp:2313
-namespace f4m_1403a8030 {
-// Does nothing (an empty override or callback).
-void TESObjectLAND_DebugOutputLandShaderData()
-{
-}
-}   // namespace f4m_1403a8030
-
 // @f4 0x1403a9100
 // TESObjectLAND::RemoveTextureFromArrays   tesland.cpp:3831
 namespace f4m_1403a9110 {
@@ -4067,20 +3562,6 @@ void TESObjectLAND::RemoveTextureFromArrays(unsigned char acBlock, unsigned shor
 }
 }   // namespace f4m_1403a9110
 
-// @f4 0x1403a91f0
-// `anonymous namespace'::UpdateGrassVisibility   tesland.cpp:144
-namespace f4m_1403a9200 {
-// Same code as 0x1414d8440 (matched). Original name unknown.
-
-void TESObjectCELL_ShowGrass(void* apThis);
-
-void UpdateGrassVisibility_f(void* apThis)
-{
-	if (apThis)
-		TESObjectCELL_ShowGrass(apThis);
-}
-}   // namespace f4m_1403a9200
-
 // @f4 0x1403a9390
 // <lambda_b263f41a68e6cbde357721d9bf9f9d52>::operator()   tesland.cpp:5431
 namespace f4m_1403a93a0 {
@@ -4138,134 +3619,6 @@ void lambda_b263f41a68e6cbde357721d9bf9f9d52::operator()(unsigned int auiLineIdx
     }
 }
 }   // namespace f4m_1403a93a0
-
-// @f4 0x1403a9460
-// <lambda_a0a545dbabf917c1cb27712a3d710715>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403a9470 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a0a545db_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403a9470
-
-// @f4 0x1403a94e0
-// <lambda_11ed22cde8f2cd43f46797469f5f50b7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403a94f0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_11ed22cd_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403a94f0
-
-// @f4 0x1403a9570
-// <lambda_baca713c8a59f9e42edfa623de3607a9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403a9580 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_baca713c_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1403a9580
-
-// @f4 0x1403a95c0
-// <lambda_baca713c8a59f9e42edfa623de3607a9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1403a95d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_baca713c(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1403a95d0
-
-// @f4 0x1403a9640
-// <lambda_9c53c1eefd5b4d0cafea36360f10a3fb>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403a9650 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_9c53c1ee_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1403a9650
-
-// @f4 0x1403a9660
-// <lambda_9c53c1eefd5b4d0cafea36360f10a3fb>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1403a9670 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_9c53c1ee(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1403a9670
 
 // @f4 0x1403a9cb0
 // BSScrapArray<BGSTextureSet *>::~BSScrapArray<BGSTextureSet *>
@@ -4367,106 +3720,6 @@ void* TESObjectLAND_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_1403aa260
 
-// @f4 0x1403aa780
-// TESObjectCELL::GetLandNode   tesobjectcell.h:1290
-namespace f4m_1403aa790 {
-extern "C" void* TESObjectCELL_Get3D(void* self);
-
-struct Mid_1403aa790 {
-    uint8_t unk00[0x10];
-    void* unk10;
-};
-
-struct Top_1403aa790 {
-    uint8_t unk00[0x128];
-    void* unk128;
-    uint8_t unk130[2];
-    uint16_t unk132;
-};
-
-extern "C" void* TESObjectCELL_GetLandNode(void* self, uint32_t index)
-{
-    Top_1403aa790* p = static_cast<Top_1403aa790*>(TESObjectCELL_Get3D(self));
-    if (p != nullptr && static_cast<uint16_t>(2) < p->unk132) {
-        Mid_1403aa790* m = static_cast<Mid_1403aa790*>(p->unk128);
-        void* q = m->unk10;
-        if (q != nullptr) {
-            void** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(q) + 0x128);
-            return table[index];
-        }
-    }
-    return nullptr;
-}
-}   // namespace f4m_1403aa790
-
-// @f4 0x1403aa800
-// TESObjectLAND::GetSaveParentCell   tesland.h:432
-namespace f4m_1403aa810 {
-class TESObjectCELL;
-
-// The child-cell interface is a secondary base of the land record.
-
-class LandChildCell
-{
-public:
-    TESObjectCELL* TESObjectLAND_GetSaveParentCell() const;
-
-private:
-    const void* childCellVtable;
-    uint32_t landFlags;
-    TESObjectCELL* parentCell;
-};
-
-TESObjectCELL* LandChildCell::TESObjectLAND_GetSaveParentCell() const
-{
-    return parentCell;
-}
-}   // namespace f4m_1403aa810
-
-// @f4 0x1403aa880
-// TESObjectCELL::IsNodeCulled   tesobjectcell.h:1327
-namespace f4m_1403aa890 {
-extern uint32_t TESObjectCELL_iNodeCullFlags; // a global flag word
-
-// Reasoned: tests one bit of the global flag word.
-bool TESObjectCELL_IsNodeCulled(uint32_t bit)
-{
-    return ((TESObjectCELL_iNodeCullFlags & (1 << bit)) != 0) ? true : false;
-}
-}   // namespace f4m_1403aa890
-
-// @f4 0x1403aa910
-// BSGeometry::SetProperty   bsgeometry.h:135
-namespace f4m_1403aa920 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x138.  src: reasoned name
-struct Holder {
-    char unknown000[0x138];
-    RefObject* object;
-
-    void BSGeometry_SetProperty(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::BSGeometry_SetProperty(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_1403aa920
-
 // @f4 0x1403aa980
 // DirectX::PackedVector::XMConvertFloatToHalf   directxpackedvector.inl:103
 namespace f4m_1403aa990 {
@@ -4499,18 +3752,6 @@ uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float Value)
 }
 }   // namespace f4m_1403aa990
 
-// @f4 0x1429cb6c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429cb6d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429cb6d0
-
 // @f4 0x1429cb6d0
 // `anonymous namespace'::`dynamic initializer for 'LoadedLandDataCacheLock''   tesland.cpp:5763
 namespace f4m_1429cb6e0 {
@@ -4521,19 +3762,6 @@ void init_LoadedLandDataCacheLock()
     DAT_1459d6b9c = 0;
 }
 }   // namespace f4m_1429cb6e0
-
-// @f4 0x1429cb800
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429cb810 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429cb810
 
 // @f4 0x1429cbe10
 // `anonymous namespace'::`dynamic initializer for 'sLandFactory''   tesland.cpp:123
@@ -4549,39 +3777,3 @@ void init_sLandFactory()
     atexit_f(destroy_sLandFactory);
 }
 }   // namespace f4m_1429cbe20
-
-// @f4 0x1429cbe40
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429cbe50 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1459d6bb4;
-extern "C" float DAT_1459d6bb8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1459d6bb4 = v;
-    DAT_1459d6bb8 = v;
-}
-}   // namespace f4m_1429cbe50
-
-// @f4 0x1429cbe70
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429cbe80 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1459d6ba4;
-extern "C" float DAT_1459d6ba8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1459d6ba4 = v;
-    DAT_1459d6ba8 = v;
-}
-}   // namespace f4m_1429cbe80

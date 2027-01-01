@@ -1,3 +1,4 @@
+#include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
 
 void CombatPath::RestartPath() {
@@ -6,3 +7,5 @@ void CombatPath::RestartPath() {
     else
         Start();
 }
+
+AutoRegisterCombatObject<CombatAnimatedPath> registerCombatAnimatedPath;

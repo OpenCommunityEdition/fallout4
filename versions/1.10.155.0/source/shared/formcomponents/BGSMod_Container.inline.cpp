@@ -9,15 +9,20 @@ class __declspec(dllexport) TESBoundObject;
 class __declspec(dllexport) BGSKeyword;
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/bsdatabuffer.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/formcomponents/bgsmod_container.h"
 #include "shared/formcomponents/tesform.h"

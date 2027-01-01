@@ -2,13 +2,23 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkTrackerScanSnapshot;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/memory/system/util/hkmemorysnapshot.h"
 #include "havok/common/base/memory/tracker/scancalculator/hktrackerscansnapshot.h"
 #include "havok/common/base/reflection/typetree/hktrackertypetreenode.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/memory/system/util/hkmemorysnapshot.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template int hkPointerMap<hkTrackerScanSnapshot::Block const *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template int hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
@@ -26,6 +36,7 @@ template unsigned __int64 hkPointerMapCast<hkTrackerScanSnapshot::Block const *,
 template unsigned __int64 hkPointerMapCast<hkTrackerTypeTreeNode const *, unsigned __int64>::StoreCast(hkTrackerTypeTreeNode const *);
 template hkTrackerScanSnapshot::Block *const * hkArrayBase<hkTrackerScanSnapshot::Block *>::begin() const;
 template hkResult hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::get(hkTrackerTypeTreeNode const *, int *) const;
+template struct Emit<const hkArray<hkTrackerScanSnapshot::Block *, hkContainerHeapAllocator> & (hkTrackerScanSnapshot::*)() const, &hkTrackerScanSnapshot::getBlocks>;
 template int hkArrayBase<hkTrackerScanSnapshot::Block *>::getSize() const;
 template int hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::getSize() const;
 template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::getSize() const;

@@ -25,13 +25,6 @@
 "?DAT_142cbe5e8@f4m_141db4d50@@3PAEA": "??_7Slot@?$hkSignal2@PEAVhknpWorld@@UhknpBodyId@@@@6B@",
 "?DAT_142e43358@f4m_141db4b90@@3PADA": "??_7hknpClosestUniqueBodyIdHitCollector@@6B@",
 "?DAT_143828470@f4m_141db4b90@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
-"?DAT_146544264@f4m_142af83a0@@3MA": "vBS2HkScaleSC+0x4",
-"?DAT_146544268@f4m_142af83a0@@3MA": "vBS2HkScaleSC+0x8",
-"?bhkConvert_init_fBS2HkScaleSC@f4m_142af8380@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
-"?bhkConvert_init_vBS2HkScaleSC@f4m_142af83a0@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
-"?fBS2HkScaleSC_f@f4m_142af8380@@3MA": "fBS2HkScaleSC",
-"?fBS2HkScaleSC_f@f4m_142af83a0@@3MA": "fBS2HkScaleSC",
-"?fHk2BSScaleSC@f4m_142af8380@@3MA": "fHk2BSScaleSC",
 "?hkMemoryRouter_s_memoryRouter@f4m_141db4d90@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141db4d90@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141db4e70@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141db4e70@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141db4ea0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141db4ea0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
@@ -50,7 +43,6 @@
 "?hknpUniqueBodyIdHitCollector_ctor@f4m_141db4b90@@YAPEAXPEAX@Z": "??0hknpUniqueBodyIdHitCollector@@QEAA@XZ",
 "?hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal@f4m_141db4a30@@YAXXZ": "?onBodyDestroyedSignal@hknpUniqueBodyIdHitCollector@@AEAAXPEAVhknpWorld@@UhknpBodyId@@@Z",
 "?hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal@hknpUniqueBodyIdHitCollector@f4m_141db4b00@@QEAAXPEAVhknpWorld@2@UhknpBodyId@2@@Z": "?onBodyDestroyedSignal@hknpUniqueBodyIdHitCollector@@AEAAXPEAVhknpWorld@@UhknpBodyId@@@Z",
-"?hknpUniqueBodyIdHitCollector_registerAsLatentCollector@f4m_141db4a30@@YAXPEAUObject@1@PEAUObject3@1@@Z": "?registerAsLatentCollector@hknpUniqueBodyIdHitCollector@@QEAAXAEAVhknpBSWorld@@@Z",
-"?vBS2HkScaleSC_f@f4m_142af83a0@@3MA": "vBS2HkScaleSC"
+"?hknpUniqueBodyIdHitCollector_registerAsLatentCollector@f4m_141db4a30@@YAXPEAUObject@1@PEAUObject3@1@@Z": "?registerAsLatentCollector@hknpUniqueBodyIdHitCollector@@QEAAXAEAVhknpBSWorld@@@Z"
 }
 }

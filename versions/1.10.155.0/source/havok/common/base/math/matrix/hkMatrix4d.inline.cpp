@@ -7,11 +7,13 @@ class __declspec(dllexport) hkMatrix4d;
 
 #include "havok/common/base/math/matrix/hkmatrix3d.h"
 #include "havok/common/base/math/matrix/hkmatrix4d.h"
+#include "havok/common/base/math/matrix/hkmatrix4util.h"
 #include "havok/common/base/math/matrix/hktransformd.h"
 #include "havok/common/base/math/qtransform/hkqtransformd.h"
 #include "havok/common/base/math/vector/hksimddouble64.h"
 #include "havok/common/base/math/vector/hkvector4d.h"
 #include "havok/common/base/math/vector/hkvector4dcomparison.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -49,3 +51,4 @@ template struct Emit<void (hkVector4d::*)(const hkSimdDouble64 &), &hkVector4d::
 template void hkVector4d::store<4>(float *) const;
 template void hkVector4d::store<4>(double *) const;
 template struct Emit<void (hkVector4d::*)(), &hkVector4d::zeroComponent<3>>;
+template hkResult hkMatrix4UtilImpl<double>::setInverse(hkMatrix4d const &, hkMatrix4d &, hkSimdDouble64 const &);

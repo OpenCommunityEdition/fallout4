@@ -44,53 +44,6 @@ void* PathFollowerStateKeepLastDirection_ctor(Object* apArg1)
 }
 }   // namespace f4m_142568fe0
 
-// @f4 0x142569030
-// PathFollowerStateKeepLastDirection::~PathFollowerStateKeepLastDirection   pathfollowerstatekeeplastdirection.cpp:38
-namespace f4m_142569040 {
-struct DispatchObject142569040 { const void* dispatch; };
-extern const char DAT_1430367b8[];
-void IPathFollowerState_dtor(DispatchObject142569040* self);
-
-void PathFollowerStateKeepLastDirection_dtor(DispatchObject142569040* self)
-{
-    self->dispatch = DAT_1430367b8;
-    IPathFollowerState_dtor(self);
-}
-}   // namespace f4m_142569040
-
-// @f4 0x142569050
-// PathFollowerStateKeepLastDirection::Init   pathfollowerstatekeeplastdirection.cpp:46
-namespace f4m_142569060 {
-struct QueryState
-{
-    void* owner;
-    void* filter;
-    __m128 direction;
-    float distance;
-    const void* context;
-
-    void PathFollowerStateKeepLastDirection_Init(const __m128& direction, float distance, const void* context);
-};
-
-void QueryState::PathFollowerStateKeepLastDirection_Init(const __m128& queryDirection, float queryDistance,
-                              const void* queryContext)
-{
-    _mm_store_ps(direction.m128_f32, _mm_load_ps(queryDirection.m128_f32));
-    distance = queryDistance;
-    context = queryContext;
-}
-}   // namespace f4m_142569060
-
-// @f4 0x142569070
-// PathFollowerStateKeepLastDirection::Init   pathfollowerstatekeeplastdirection.cpp:54
-namespace f4m_142569080 {
-// Stores a 16-byte vector into the object's member at offset 0x10.
-void PathFollowerStateKeepLastDirection_Init_2(void* object, const __m128* value)
-{
-    *reinterpret_cast<__m128*>(static_cast<char*>(object) + 0x10) = *value;
-}
-}   // namespace f4m_142569080
-
 // @f4 0x142569200
 // PathFollowerStateKeepLastDirection::SaveGame   pathfollowerstatekeeplastdirection.cpp:85
 namespace f4m_142569210 {
@@ -211,65 +164,6 @@ void PathFollowerStateKeepLastDirection::LoadGame(BSPathingStreamRead& arStream,
     pCheckEndReachedFunctor = arFunctorMapper.Unknown10(uiFunctorID);
 }
 }   // namespace f4m_142569290
-
-// @f4 0x142569310
-// PathFollowerStateKeepLastDirection::`scalar deleting destructor'
-namespace f4m_142569320 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IPathFollowerState_dtor(void* object);
-
-// src: RTTI (PathFollowerStateKeepLastDirection, vtable slot 0 is its scalar deleting destructor)
-class PathFollowerStateKeepLastDirection
-{
-public:
-	virtual ~PathFollowerStateKeepLastDirection() { IPathFollowerState_dtor(this); }
-
-	void* PathFollowerStateKeepLastDirection_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* PathFollowerStateKeepLastDirection::PathFollowerStateKeepLastDirection_scalar_deleting_destructor(unsigned int flags)
-{
-	this->PathFollowerStateKeepLastDirection::~PathFollowerStateKeepLastDirection();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_142569320
-
-// @f4 0x142b408d0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142b408e0 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142b408e0
-
-// @f4 0x142b408f0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142b40900 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142b40900
 
 // @f4 0x142b40910
 // Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247

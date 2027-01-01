@@ -5,17 +5,26 @@ class __declspec(dllexport) TESQuestTarget;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) BGSQuestObjective;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstobjectarena.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
+#include "shared/tesforms/character/bgsquestobjective.local.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesquesttarget.h"
 

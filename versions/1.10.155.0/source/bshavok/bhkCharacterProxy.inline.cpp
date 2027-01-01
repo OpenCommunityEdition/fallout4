@@ -3,6 +3,7 @@
 class __declspec(dllexport) hknpBSCharacterProxy;
 
 #include "bshavok/bhkcharacterproxy.h"
+#include "bshavok/bhkconvert.h"
 #ifdef BETAVERSION
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/types/hkrefptr.h"

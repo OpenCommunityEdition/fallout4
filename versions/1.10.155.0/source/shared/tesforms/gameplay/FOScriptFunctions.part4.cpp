@@ -75,23 +75,6 @@ bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* owner, void* request, Qu
 }
 }   // namespace f4m_1404c6210
 
-// @f4 0x1404c6870
-// <lambda_135283281c7d01d95142e432efbc7a89>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404c6880 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_13528328_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1404c6880
-
 // @f4 0x1404c6970
 // <lambda_b6a1f49a241c03374b2a84322c4538ff>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1404c6980 {
@@ -108,34 +91,6 @@ bool lambda_b6a1f49a_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1404c6980
-
-// @f4 0x1404c6a00
-// <lambda_ea4cfa799bea0fccf99c40122137c374>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404c6a10 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_ea4cfa79_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1404c6a10
-
-// @f4 0x1404c6a20
-// <lambda_ea4cfa799bea0fccf99c40122137c374>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1404c6a30 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_ea4cfa79(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1404c6a30
 
 // @f4 0x1404c6b20
 // <lambda_0c93692c769376be895c4447647eccd3>::operator()   bsqueuedresourcecollection.h:251
@@ -174,103 +129,3 @@ bool lambda_0c93692c_op_call(void* unused, Record** recordSlot) {
     return true;
 }
 }   // namespace f4m_1404c6b30
-
-// @f4 0x1429d0c70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d0c80 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d0c80
-
-// @f4 0x1429d0c80
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_1429d0c90 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void atexit_f(void (*)());
-void BSAttachTechniques_destroy_AttachTechniqueM();
-
-void BSAttachTechniques_init_AttachTechniqueM()
-{
-    atexit_f(BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_1429d0c90
-
-// @f4 0x1429d0ce0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d0cf0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d0cf0
-
-// @f4 0x1429d0d60
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d0d70 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1459d9cd4;
-extern "C" float DAT_1459d9cd8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1459d9cd4 = v;
-    DAT_1459d9cd8 = v;
-}
-}   // namespace f4m_1429d0d70
-
-// @f4 0x1429d0d90
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d0da0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1459d9cc4;
-extern "C" float DAT_1459d9cc8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1459d9cc4 = v;
-    DAT_1459d9cc8 = v;
-}
-}   // namespace f4m_1429d0da0
-
-// @f4 0x142b6c190
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6c1a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b6c1a0
-
-// @f4 0x142b6c1a0
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142b6c1b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1436f06c8;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM() { BSTScatterTableBase_dtor(&DAT_1436f06c8); }
-}   // namespace f4m_142b6c1b0

@@ -64,65 +64,6 @@ NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* sel
 }
 }   // namespace f4m_141c72760
 
-// @f4 0x141c72820
-// NiPSysGravityFieldModifier::CopyMembers   nipsysgravityfieldmodifier.cpp:166
-namespace f4m_141c72830 {
-struct Object;
-
-struct Member50_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x50];
-	Member50_Object k50;
-};
-
-void NiPSysFieldModifier_CopyMembers();
-void NiPSysGravityFieldModifier_SetDirection(unsigned __int64, void*);
-
-void NiPSysGravityFieldModifier_CopyMembers(Object* apThis, unsigned __int64 auiArg1)
-{
-	NiPSysFieldModifier_CopyMembers();
-	NiPSysGravityFieldModifier_SetDirection(auiArg1, &apThis->k50);
-}
-}   // namespace f4m_141c72830
-
-// @f4 0x141c728c0
-// NiPSysGravityFieldModifier::RegisterStreamables   nipsysgravityfieldmodifier.cpp:220
-namespace f4m_141c728d0 {
-void NiPSysFieldModifier_RegisterStreamables();
-
-void NiPSysGravityFieldModifier_RegisterStreamables(void)
-{
-    NiPSysFieldModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c728d0
-
-// @f4 0x141c72a00
-// NiPSysGravityFieldModifier::NiPSysGravityFieldModifier   nipsysgravityfieldmodifier.cpp:29
-namespace f4m_141c72a10 {
-// The virtual table of NiPSysGravityFieldModifier, written into the object before the derived members.
-// src: RTTI
-extern "C" uint8_t DAT_142e2aca8[];
-
-extern "C" void NiPSysFieldModifier_ctor(void* self, void* arg2, void* arg3, void* arg4, float value5, uint8_t flag6, float value7);
-extern "C" void NiPSysGravityFieldModifier_SetDirection(void* self, void* vector);
-
-// Initializes the field modifier: base state, virtual table, then the gravity direction.  src: RTTI (class key)
-void* NiPSysGravityFieldModifier_Init(void* self, void* arg2, void* arg3, void* arg4, float value5, uint8_t flag6,
-                                      float value7, void* vector)
-{
-    NiPSysFieldModifier_ctor(self, arg2, arg3, arg4, value5, flag6, value7);
-    *(void**)self = DAT_142e2aca8;
-    NiPSysGravityFieldModifier_SetDirection(self, vector);
-    return self;
-}
-}   // namespace f4m_141c72a10
-
 // @f4 0x141c72e50
 // NiPSysGravityFieldModifier::ProcessClone   nipsysgravityfieldmodifier.cpp:173
 namespace f4m_141c72e60 {

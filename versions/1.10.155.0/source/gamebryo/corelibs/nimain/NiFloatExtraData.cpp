@@ -1,7 +1,13 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nifloatextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+void NiFloatExtraData::CopyMembers(NiFloatExtraData *pDest, NiCloningProcess &kCloning) {
+    NiExtraData::CopyMembers(pDest, kCloning);
+    pDest->m_fValue = m_fValue;
+}
 
 namespace CreateNS_NiFloatExtraData {
 

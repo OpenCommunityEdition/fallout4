@@ -1,14 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDFloatingQuestMarkers.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudfloatingquestmarkers.h"
 #include "game/interface/hud/hudmarkerdata.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDFloatingQuestMarkers::QuestMarker *>(HUDFloatingQuestMarkers::QuestMarker *);
 template unsigned int BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>, BSTArrayHeapAllocator>::Add<HUDFloatingQuestMarkers::QuestMarker *>(HUDFloatingQuestMarkers::QuestMarker *);
@@ -76,3 +87,8 @@ template BSTArrayIterator<HUDFloatingQuestMarkers::QuestMarker *> BSTArray<HUDFl
 template BSTArrayIterator<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>> BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>, BSTArrayHeapAllocator>::end();
 template HUDFloatingQuestMarkers::QuestMarker * std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>::get() const;
 template std::default_delete<HUDFloatingQuestMarkers::QuestMarker> & std::_Unique_ptr_base<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>, 1>::get_deleter();
+
+#ifdef BETAVERSION
+template HUDMarkerData & mustDerefHelper::mustDerefT<HUDMarkerData>(HUDMarkerData *, char const *);
+template HUDFloatingQuestMarkers::QuestMarker & mustDerefHelper::mustDerefT<HUDFloatingQuestMarkers::QuestMarker>(HUDFloatingQuestMarkers::QuestMarker *, char const *);
+#endif

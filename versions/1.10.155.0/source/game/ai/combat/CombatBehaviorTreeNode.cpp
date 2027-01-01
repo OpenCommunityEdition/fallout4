@@ -1,0 +1,103 @@
+#include "bssystem/bsfixedstring.h"
+#include "game/ai/combat/combatbehaviorcontroller.h"
+#include "game/ai/combat/combatbehaviorthread.h"
+#include "game/ai/combat/combatbehaviortree.h"
+#include "game/ai/combat/combatbehaviortreenode.h"
+#include "game/ai/combat/combatcontroller.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+
+CombatBehaviorTreeNode::CombatBehaviorTreeNode() : pParent(0), pChildArray(0), uiChildCount(0) {}
+
+CombatBehaviorTreeNode::~CombatBehaviorTreeNode() {
+    for (unsigned int i = 0; i < uiChildCount; ++i)
+        delete pChildArray[i];
+}
+
+const BSFixedString &CombatBehaviorTreeNode::GetName() const {
+    return Name;
+}
+
+void CombatBehaviorTreeNode::Enter(CombatBehaviorThread *apCombatBehaviorThread) const {}
+
+void CombatBehaviorTreeNode::Exit(CombatBehaviorThread *apCombatBehaviorThread) const {}
+
+void CombatBehaviorTreeNode::Update(CombatBehaviorThread *apThread) const {
+    apThread->Ascend();
+}
+
+void CombatBehaviorTreeNode::Abort(CombatBehaviorThread *apThread) const {
+    apThread->Ascend();
+}
+
+void CombatBehaviorTreeNode::SaveGame(CombatBehaviorThread *apCombatBehaviorThread, BGSSaveFormBuffer *apSaveFormBuffer) const {}
+
+void CombatBehaviorTreeNode::LoadGame(CombatBehaviorThread *apCombatBehaviorThread, BGSLoadFormBuffer *apLoadFormBuffer) const {}
+
+bool CombatBehaviorTreeNode::Validate(const CombatBehaviorTreeNode *apCombatBehaviorTreeNode) const {
+    return true;
+}
+
+void CombatBehaviorTreeNode::SetParent(CombatBehaviorTreeNode *apParent) {
+    pParent = apParent;
+}
+
+unsigned int CombatBehaviorTreeNode::FindChildIndex(const BSFixedString &arID) const {
+    for (unsigned int i = 0; i < uiChildCount; ++i) {
+        if (pChildArray[i]->Name == arID)
+            return i;
+    }
+    return 0xFFFFFFFF;
+}
+
+bool CombatBehaviorTreeRootNode::Validate(const CombatBehaviorTreeNode *apNode) const {
+    return apNode->QChildCount() == 1 && !apNode->QParent();
+}
+
+void CombatBehaviorTreeRootNode::SaveGame(CombatBehaviorThread *apThread, BGSSaveFormBuffer *apSaveGameBuffer) const {}
+
+void CombatBehaviorTreeLinkNode::Enter(CombatBehaviorThread *apThread) const {
+    const CombatBehaviorTree *pBehaviorTree = apThread->QController()->QCombatController()->GetBehaviorTree(LinkName);
+    if (pBehaviorTree && pBehaviorTree->QRoot()) {
+        apThread->Descend(pBehaviorTree->QRoot());
+    } else {
+        apThread->SetStatus(CombatBehaviorThread::FAILED);
+        apThread->Ascend();
+    }
+}
+
+const BSFixedString &CombatBehaviorTreeWrapperNode::GetName() const {
+    return pNode->GetName();
+}
+
+void CombatBehaviorTreeWrapperNode::Enter(CombatBehaviorThread *apThread) const {
+    pNode->Enter(apThread);
+}
+
+void CombatBehaviorTreeWrapperNode::Exit(CombatBehaviorThread *apThread) const {
+    pNode->Exit(apThread);
+}
+
+void CombatBehaviorTreeWrapperNode::Update(CombatBehaviorThread *apThread) const {
+    pNode->Update(apThread);
+}
+
+void CombatBehaviorTreeWrapperNode::Abort(CombatBehaviorThread *apThread) const {
+    pNode->Abort(apThread);
+}
+
+void CombatBehaviorTreeWrapperNode::SaveGame(CombatBehaviorThread *apThread, BGSSaveFormBuffer *apSaveGameBuffer) const {
+    pNode->SaveGame(apThread, apSaveGameBuffer);
+}
+
+void CombatBehaviorTreeWrapperNode::LoadGame(CombatBehaviorThread *apThread, BGSLoadFormBuffer *apLoadGameBuffer) const {
+    pNode->LoadGame(apThread, apLoadGameBuffer);
+}
+
+bool CombatBehaviorTreeWrapperNode::Validate(const CombatBehaviorTreeNode *apNode) const {
+    return pNode->Validate(apNode);
+}
+
+void CombatBehaviorTreeRootNode::Abort(CombatBehaviorThread *apThread) const {
+    Update(apThread);
+}

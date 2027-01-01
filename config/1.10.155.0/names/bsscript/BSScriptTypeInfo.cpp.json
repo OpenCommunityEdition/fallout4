@@ -1,7 +1,5 @@
 {
 "2": {
-"?BSScript_IComplexType_dtor@f4m_1426fcdc0@@YAXPEAX@Z": "??1IComplexType@BSScript@@UEAA@XZ",
-"?BSScript_IComplexType_scalar_deleting_destructor@f4m_1426fcdf0@@YAPEAXPEAPEAXI@Z": "??_EIComplexType@BSScript@@UEAAPEAXI@Z",
 "?BSScript_TypeInfo_GetArrayObjectTypeInfo@f4m_1426fcd00@@YAPEAUCastable_1426fcd00@1@PEAUTaggedValue_1426fcd00@1@@Z": "?GetArrayObjectTypeInfo@TypeInfo@BSScript@@QEBAPEAVObjectTypeInfo@2@XZ",
 "?BSScript_TypeInfo_GetArrayStructTypeInfo@f4m_1426fcd60@@YAPEA_JPEIA_K@Z": "?GetArrayStructTypeInfo@TypeInfo@BSScript@@QEBAPEAVStructTypeInfo@2@XZ",
 "?BSScript_TypeInfo_GetStructTypeInfo@TypeInfo@f4m_1426fcca0@@QEBAPEAVStructTypeInfo@2@XZ": "?GetStructTypeInfo@TypeInfo@BSScript@@QEBAPEAVStructTypeInfo@2@XZ",

@@ -3,16 +3,31 @@
 namespace HoursPassed { struct __declspec(dllexport) Event; }
 struct __declspec(dllexport) BGSAppPausedEvent;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
+#include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/menus/sleepwaitmenu.h"
+#include "game/interface/menus/sleepwaitmenu.local.h"
 #include "shared/events/bgsapppausedevent.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template void BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HoursPassed::Event> *const &>(unsigned int, unsigned int, BSTEventSink<HoursPassed::Event> *const &);
 template unsigned int Find<BSTEventSink<HoursPassed::Event> *, ArrayEqualFunctor<BSTEventSink<HoursPassed::Event> *, BSTEventSink<HoursPassed::Event> *>, BSTArrayHeapAllocator, BSTEventSink<HoursPassed::Event> *>(BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<HoursPassed::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<HoursPassed::Event> *, BSTEventSink<HoursPassed::Event> *> const &);
@@ -25,6 +40,7 @@ template BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::BS
 template BSTArrayConstIterator<BSTEventSink<HoursPassed::Event> *>::BSTArrayConstIterator(BSTEventSink<HoursPassed::Event> *const *);
 template BSTArrayIterator<BSTEventSink<HoursPassed::Event> *>::BSTArrayIterator(BSTEventSink<HoursPassed::Event> **);
 template BSTEventSource<HoursPassed::Event>::BSTEventSource();
+template TMenuFactory<SleepWaitMenu, g_pSleepWaitMenuNameA>::TMenuFactory(void (*)());
 template BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<HoursPassed::Event> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<HoursPassed::Event> *>::~BSTArrayIterator();
@@ -37,6 +53,7 @@ template bool ArrayEqualFunctor<BSTEventSink<HoursPassed::Event> *, BSTEventSink
 template unsigned int BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<HoursPassed::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::Clear(bool);
+template IMenu * TMenuFactory<SleepWaitMenu, g_pSleepWaitMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<HoursPassed::Event> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<HoursPassed::Event>::Notify(HoursPassed::Event const &);

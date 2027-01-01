@@ -4,17 +4,6 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141ab9b80
-// hkxAttribute::staticClass   hkxattributereflection.cpp:79
-namespace f4m_141ab9b90 {
-extern unsigned char hkxAttributeClass_f[];
-
-void* hkxAttribute_staticClass()
-{
-    return hkxAttributeClass_f;
-}
-}   // namespace f4m_141ab9b90
-
 // @f4 0x141ab9b90
 // finishLoadedObjecthkxAttribute   hkxattributereflection.cpp:86
 namespace f4m_141ab9ba0 {

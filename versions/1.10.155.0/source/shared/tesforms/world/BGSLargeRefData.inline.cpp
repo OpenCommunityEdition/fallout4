@@ -1,19 +1,32 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLargeRefData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) BSFadeNode;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
-#include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "shared/tesforms/world/bgslargerefdata.h"
 #include "shared/tesforms/world/bgslargerefdata.local.h"
 #include "shared/tesforms/world/bgslocation.h"
@@ -28,6 +41,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointe
 template void BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>::ConstructItems<BGSLargeRefData::REF_CELL_DATA const &>(unsigned int, unsigned int, BGSLargeRefData::REF_CELL_DATA const &);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>>>::ForEach<BSContainer::ForEachValueFunctor<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, OverlapRefDataRemoverFunc>>(BSContainer::ForEachValueFunctor<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, OverlapRefDataRemoverFunc> &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<BSContainer::ForEachValueFunctor<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, OverlapRefDataRemoverFunc>>(BSContainer::ForEachValueFunctor<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, OverlapRefDataRemoverFunc> &) const;
+template void ExtraLargeRefOwnerCells::ForEachOwner<OwnerCellChecker>(OwnerCellChecker &);
 template void BSContainer::ForEachValue<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTDefaultScatterTable, OverlapRefDataRemoverFunc>(BSTHashMap<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTDefaultScatterTable> const &, OverlapRefDataRemoverFunc &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<QueuedPromoteLargeReferencesTask>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<QueuedPromoteLargeReferencesTask>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<QueuedPromoteLargeReferencesTask>>(BSTScatterTableEntry<unsigned int, NiPointer<QueuedPromoteLargeReferencesTask>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, NiPointer<QueuedPromoteLargeReferencesTask> &) const;

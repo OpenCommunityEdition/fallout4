@@ -4,18 +4,6 @@
 #include <stdarg.h>
 #include <new>
 
-// @f4 0x1421ae1d0
-// Scaleform::GFx::ASUtils::Escape   gfx_asutils.cpp:135
-namespace f4m_1421ae1e0 {
-extern unsigned char mask_f[];
-void GFx_ASUtils_EscapeWithMask(void*, void*, void*, void*);
-
-void GFx_ASUtils_Escape(void* apArg1, void* apArg2, void* apArg3)
-{
-    GFx_ASUtils_EscapeWithMask(apArg1, apArg2, apArg3, mask_f);
-}
-}   // namespace f4m_1421ae1e0
-
 // @f4 0x1421ae1e0
 // Scaleform::GFx::ASUtils::EscapePath   gfx_asutils.cpp:143
 namespace f4m_1421ae1f0 {
@@ -821,18 +809,3 @@ void Scaleform::GFx::ASUtils::AS3::Formatter::WriteHexWord(unsigned short v)
     ++pBuf;
 }
 }   // namespace f4m_1421af810
-
-// @f4 0x1421af8b0
-// Scaleform::GFx::NumberUtil::readDigit   gfx_asutils.cpp:737
-namespace f4m_1421af8c0 {
-int GFx_NumberUtil_readDigit(char c)
-{
-    if ((uint8_t)(c - 0x30) <= 9)
-        return c - 0x30;
-    if ((uint8_t)(c - 0x61) <= 0x19)
-        return c - 0x57;
-    if ((uint8_t)(c - 0x41) <= 0x19)
-        return c - 0x37;
-    return -1;
-}
-}   // namespace f4m_1421af8c0

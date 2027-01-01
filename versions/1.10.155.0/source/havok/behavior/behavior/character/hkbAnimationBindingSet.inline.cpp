@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbAnimationBindingWithTriggers;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasedefs.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"

@@ -6,6 +6,9 @@ namespace Scaleform { class __declspec(dllexport) Memory; }
 class __declspec(dllexport) HUDComponentBase;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -14,18 +17,23 @@ class __declspec(dllexport) HUDComponentBase;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudactiveeffectsmodel.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_string.h"
 #ifdef BETAVERSION
-#include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_array.h"
 #endif
 
@@ -171,7 +179,12 @@ template void BSTEventSource<PlayerActiveEffectIconsEvent>::RegisterSink(BSTEven
 template struct Emit<void (Scaleform::String::DataDesc::*)(), &Scaleform::String::DataDesc::Release>;
 template void BSTArray<BSTEventSink<PlayerActiveEffectIconsEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetAlpha>;
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(unsigned int), &Scaleform::GFx::Value::DisplayInfo::SetFlags>;
 template void BSTOptional<PlayerActiveEffectIcons>::SetValue(PlayerActiveEffectIcons const &);
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(bool), &Scaleform::GFx::Value::DisplayInfo::SetVisible>;
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetX>;
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetY>;
 template void BSTEventSource<PlayerActiveEffectIconsEvent>::UnregisterSink(BSTEventSink<PlayerActiveEffectIconsEvent> *);
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTArrayHeapAllocator>::end();

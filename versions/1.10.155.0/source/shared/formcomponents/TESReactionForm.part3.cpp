@@ -46,33 +46,6 @@ void GROUP_REACTION_LoadFrom(Record_140165180* out, ByteStream_140165180* stream
 }
 }   // namespace f4m_140165180
 
-// @f4 0x140165240
-// TESReactionForm::TESReactionForm   tesreactionform.cpp:49
-namespace f4m_140165250 {
-// Not a PairOfUInt32: the PDB (PC_PDB_2019) shows TESReactionForm: BSSimpleList<GROUP_REACTION*> m_reactionList at +8 here. A plain pair until the real type is written.
-struct PairOfUInt32 {
-    uint32_t first;
-    uint32_t second;
-};
-
-// TESReactionForm: the two spin locks occupy offsets 8 and 0x10 and the
-// reaction type byte sits at 0x18; the vftable is installed by the constructor.
-class TESReactionForm {
-public:
-    TESReactionForm() : lock1(), lock2(), type(14) {}
-    virtual void Update();
-    PairOfUInt32 lock1;
-    PairOfUInt32 lock2;
-    uint8_t type;
-};
-
-TESReactionForm* TESReactionForm_ctor(TESReactionForm* p)
-{
-    p->TESReactionForm::TESReactionForm();
-    return p;
-}
-}   // namespace f4m_140165250
-
 // @f4 0x1401652d0
 // TESReactionForm::CopyComponent   tesreactionform.cpp:176
 namespace f4m_1401652e0 {
@@ -380,45 +353,6 @@ int32_t PriorityList::TESReactionForm_GetHighestReaction(void** best, PriorityFi
 }
 }   // namespace f4m_1401657b0
 
-// @f4 0x1401659d0
-// TESReactionForm::GetReaction   tesreactionform.cpp:1187
-namespace f4m_1401659e0 {
-struct Node
-{
-    void* key;
-    uint32_t value;
-};
-
-struct Link
-{
-    Node* node;
-    Link* next;
-};
-
-struct Object
-{
-    uint8_t unknown000[8];
-    Link link;
-};
-
-uint32_t TESReactionForm_GetReaction(Object* object, void* key)
-{
-    if (key == nullptr)
-        return 0;
-    Link* link = &object->link;
-    while (link != nullptr)
-    {
-        Node* node = link->node;
-        if (node == nullptr)
-            return 0;
-        if (node->key == key)
-            return node->value;
-        link = link->next;
-    }
-    return 0;
-}
-}   // namespace f4m_1401659e0
-
 // @f4 0x140165a10
 // TESReactionForm::ModReaction   tesreactionform.cpp:1253
 namespace f4m_140165a20 {
@@ -542,46 +476,6 @@ void TESReactionForm::ModReaction(TESForm* apForm, int aiReaction)
 
 }
 }   // namespace f4m_140165a20
-
-// @f4 0x140165b90
-// TESReactionForm::GetFactionCombatRelation   tesreactionform.cpp:1297
-namespace f4m_140165ba0 {
-struct Entry
-{
-    void* unknown000;
-    uint8_t unknown008[4];
-    uint32_t unknown00c;
-};
-
-struct Node
-{
-    Entry* unknown000;
-    Node* unknown008;
-};
-
-struct Object
-{
-    uint8_t unknown000[8];
-    Node unknown008;
-};
-
-uint32_t TESReactionForm_GetFactionCombatRelation(Object* object, void* key)
-{
-    if (key == nullptr)
-        return 0;
-    Node* node = &object->unknown008;
-    while (node != nullptr)
-    {
-        Entry* entry = node->unknown000;
-        if (entry == nullptr)
-            return 0;
-        if (entry->unknown000 == key)
-            return entry->unknown00c;
-        node = node->unknown008;
-    }
-    return 0;
-}
-}   // namespace f4m_140165ba0
 
 // @f4 0x140165bd0
 // TESReactionForm::SetFightReaction   tesreactionform.cpp:1318

@@ -27,18 +27,6 @@
 "?vBS2HkScaleSC@f4m_141da5b30@@3T__m128@@B": "vBS2HkScaleSC"
 },
 "3": {
-"?DAT_142c4b1d0@f4m_141da5810@@3MA": "__real@43800000",
-"?DAT_142c66a64@f4m_141da5820@@3MA": "__real@42000000",
-"?DAT_1465441f4@f4m_142af7ea0@@3MA": "vBS2HkScaleSC+0x4",
-"?DAT_1465441f8@f4m_142af7ea0@@3MA": "vBS2HkScaleSC+0x8",
-"?DecalCaster_GenerateDecalLayerCollisions@f4m_141da5830@@YA_KH_N@Z": "?GenerateDecalLayerCollisions@DecalCaster@@YA_KW4CUSTOM_PICK@1@_N@Z",
-"?DecalCaster_QLargeDecalWidth@f4m_141da5810@@YAMXZ": "?QLargeDecalWidth@DecalCaster@@YAMXZ",
-"?DecalCaster_QSmallDecalWidth@f4m_141da5820@@YAMXZ": "?QSmallDecalWidth@DecalCaster@@YAMXZ",
-"?bhkConvert_init_fBS2HkScaleSC@f4m_142af7e80@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
-"?bhkConvert_init_vBS2HkScaleSC@f4m_142af7ea0@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
-"?fBS2HkScaleSC_f@f4m_142af7e80@@3MA": "fBS2HkScaleSC",
-"?fBS2HkScaleSC_f@f4m_142af7ea0@@3MA": "fBS2HkScaleSC",
-"?fHk2BSScaleSC@f4m_142af7e80@@3MA": "fHk2BSScaleSC",
-"?vBS2HkScaleSC_f@f4m_142af7ea0@@3MA": "vBS2HkScaleSC"
+"?DecalCaster_GenerateDecalLayerCollisions@f4m_141da5830@@YA_KH_N@Z": "?GenerateDecalLayerCollisions@DecalCaster@@YA_KW4CUSTOM_PICK@1@_N@Z"
 }
 }

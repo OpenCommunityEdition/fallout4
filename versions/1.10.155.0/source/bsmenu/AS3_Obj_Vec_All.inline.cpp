@@ -2,12 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Impl { class __declspec(dllexport) CompareAsNumberInd; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Impl { class __declspec(dllexport) CompareAsStringInd; } } } }
-namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) Value; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class __declspec(dllexport) Vector_String; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class __declspec(dllexport) Vector_double; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class __declspec(dllexport) Vector_int; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class __declspec(dllexport) Vector_object; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class __declspec(dllexport) Vector_uint; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) Value; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) VM; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) ArrayBase; } } }
 
@@ -27,6 +27,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport
 #include "scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.h"
 #include "scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h"
 #include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_memoryheap.h"

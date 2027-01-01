@@ -2,15 +2,24 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSNavmeshCoverEdge;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 
 template unsigned int AddUnique<unsigned short, BSScrapArrayAllocator>(BSTArray<unsigned short, BSScrapArrayAllocator> &, unsigned short const &);

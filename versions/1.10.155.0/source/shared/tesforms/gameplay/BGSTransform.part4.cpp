@@ -100,50 +100,6 @@ void BGSTransform_InitializeData(Container* object)
 }
 }   // namespace f4m_1402e0a30
 
-// @f4 0x1402e0da0
-// <lambda_ae0c2dea822859c63a68da0455161820>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402e0db0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ae0c2dea_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402e0db0
-
-// @f4 0x1402e0e30
-// <lambda_ba6c15d336646712ac3c846372beced1>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402e0e40 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_ba6c15d3_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1402e0e40
-
-// @f4 0x1402e0e50
-// <lambda_ba6c15d336646712ac3c846372beced1>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402e0e60 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_ba6c15d3(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1402e0e60
-
 // @f4 0x1402e10c0
 // BGSTransform::`scalar deleting destructor'
 namespace f4m_1402e10d0 {

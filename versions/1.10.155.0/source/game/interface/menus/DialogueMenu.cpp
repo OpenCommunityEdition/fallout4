@@ -1,4 +1,8 @@
+#include "bsdevices/bsinputdevicemanager.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/imenu.h"
+#include "game/interface/menus/dialoguemenu.h"
 
 SettingT<INISettingCollection> fDialogueScreenDivider("fDialogueScreenDivider:Dialogue", 0.2f);
 SettingT<INISettingCollection> fDialogueScreenBottomDivider("fDialogueScreenBottomDivider:Dialogue", 0.1f);
@@ -22,3 +26,14 @@ SettingT<INISettingCollection> iDialogueSC_Hard_TintB("iDialogueSC_Hard_TintB:In
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowR("iDialogueSC_Hard_GlowR:Interface", 124);
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowG("iDialogueSC_Hard_GlowG:Interface", 12);
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowB("iDialogueSC_Hard_GlowB:Interface", 6);
+
+void DialogueMenu::MapCodeObjectFunctions() {
+    MapCodeMethodToASFunction("registerObjects", 0);
+    MapCodeMethodToASFunction("onButtonRelease", 1);
+    MapCodeMethodToASFunction("OnSpeechChallengeAnimComplete", 2);
+}
+
+bool DialogueMenu::ShouldHandleEvent(const InputEvent *apEvent) {
+    return IMenu::ShouldHandleEvent(apEvent) || (apEvent->QEventType() == IET_CURSOR_MOVE &&
+        !BSInputDeviceManager::QInstance().QUsingGamepad());
+}

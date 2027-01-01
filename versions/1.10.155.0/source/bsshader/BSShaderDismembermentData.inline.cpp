@@ -4,8 +4,13 @@ namespace BSDismember { class __declspec(dllexport) BSShaderDismembermentExtraDa
 
 #include "bscore/bstarray.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderdismembermentdata.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#endif
 
 template void BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::ConstructItems<BSDismember::Blade const &>(unsigned int, unsigned int, BSDismember::Blade const &);
 template BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::BSTArray();

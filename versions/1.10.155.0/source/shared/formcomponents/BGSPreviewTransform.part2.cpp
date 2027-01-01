@@ -53,29 +53,6 @@ void BGSPreviewTransform_InitComponent(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140054a60
 
-// @f4 0x140054ae0
-// BGSPreviewTransform::CopyComponent   bgspreviewtransform.cpp:99
-namespace f4m_140054ae0 {
-struct FormComponent {
-    virtual void Initialize();
-    virtual uint32_t GetComponentType() const;
-};
-
-struct PreviewTransform : FormComponent {
-    void* transform;
-    void BGSPreviewTransform_CopyComponent(const FormComponent* source);
-};
-
-void PreviewTransform::BGSPreviewTransform_CopyComponent(const FormComponent* source)
-{
-    if (source) {
-        const uint32_t sourceType = source->GetComponentType();
-        if (sourceType == GetComponentType())
-            transform = static_cast<const PreviewTransform*>(source)->transform;
-    }
-}
-}   // namespace f4m_140054ae0
-
 // @f4 0x1429a29f0
 // `dynamic initializer for 'DefaultPreviewTransform''   bgspreviewtransform.cpp:28
 namespace f4m_1429a2a00 {

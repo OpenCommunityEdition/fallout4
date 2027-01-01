@@ -4,27 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1421af8e0
-// Scaleform::Log::~Log   sf_log.cpp:41
-namespace f4m_1421af8f0 {
-// src: PC_PDB_2019 0x1421af8f0
-namespace Scaleform {
-class Log;
-extern "C" Log* volatile Scaleform_SF_GlobalLog;
-extern "C" void Scaleform_RefCountImplCore_dtor(Log*);
-class Log { public: virtual ~Log(); };
-Log::~Log() { if (this == Scaleform_SF_GlobalLog) Scaleform_SF_GlobalLog = 0; Scaleform_RefCountImplCore_dtor(this); }
-}
-}   // namespace f4m_1421af8f0
-
-// @f4 0x1421af910
-// Scaleform::Log::DefaultLogMessageVarg   sf_log.cpp:86
-namespace f4m_1421af920 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_Log_DefaultLogMessageVarg() {
-}
-}   // namespace f4m_1421af920
-
 // @f4 0x1421af920
 // Scaleform::Log::FormatLog   sf_log.cpp:65
 #pragma push_macro("_TRUNCATE")
@@ -180,17 +159,6 @@ Log* Log::GetDefaultLog()
 }
 }   // namespace f4m_1421afa50
 
-// @f4 0x1421afaa0
-// Scaleform::Log::GetGlobalLog   sf_log.cpp:116
-namespace f4m_1421afab0 {
-extern void* Scaleform_SF_GlobalLog;
-
-void* Scaleform_Log_GetGlobalLog()
-{
-    return Scaleform_SF_GlobalLog;
-}
-}   // namespace f4m_1421afab0
-
 // @f4 0x1421afac0
 // Scaleform::Log::LogMessageById   sf_log.cpp:56
 namespace f4m_1421afad0 {
@@ -217,14 +185,6 @@ void Log::Scaleform_Log_LogMessageById(const LogMessageId* id, const char* pfmt,
     this->logById(&local, pfmt, args);
 }
 }   // namespace f4m_1421afad0
-
-// @f4 0x1421afaf0
-// Scaleform::Log::LogMessageVarg   sf_log.cpp:51
-namespace f4m_1421afb00 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_Log_LogMessageVarg() {
-}
-}   // namespace f4m_1421afb00
 
 // @f4 0x1421afb00
 // Scaleform::SFstrcat   sf_std.h:167

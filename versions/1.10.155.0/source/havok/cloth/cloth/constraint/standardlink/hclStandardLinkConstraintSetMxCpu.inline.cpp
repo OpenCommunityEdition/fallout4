@@ -1,21 +1,26 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclStandardLinkConstraintSetMxCpu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/standardlink/hclstandardlinkconstraintsetmx.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/mx/hkmxrealf.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
 template hclStandardLinkConstraintSetMx::Batch const * hkAddByteOffsetConst<hclStandardLinkConstraintSetMx::Batch>(hclStandardLinkConstraintSetMx::Batch const *, __int64);
 template hkArray<hclStandardLinkConstraintSetMx::Batch, hkContainerHeapAllocator>::hkArray();
 template hkArray<hclStandardLinkConstraintSetMx::Single, hkContainerHeapAllocator>::hkArray();
@@ -25,8 +30,6 @@ template hclStandardLinkConstraintSetMx::Batch const * hkArrayBase<hclStandardLi
 template int hkArrayBase<hclStandardLinkConstraintSetMx::Batch>::getSize() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
 template void hkMxVectorf_Implementation::addMulSHR2<4>(hkVector4f *, hkSimdFloat32 const *, hkVector4f const *);
 template void hkArrayUtil::construct<hkMxVectorf<4>>(hkMxVectorf<4> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMxVectorf<4>>(hkMxVectorf<4> *, int, hkTrait::TraitBool<0>);

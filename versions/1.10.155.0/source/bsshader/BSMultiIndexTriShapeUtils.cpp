@@ -6,25 +6,31 @@
 
 namespace BSMultiIndexTriShapeUtils { extern bool bUseInverseWorldTransform; }
 
+void BSMaterialObject::EnsureLoaded() {}
+
 namespace BSMultiIndexTriShapeUtils {
 
 void SetUseInverseWorldTransform(bool abUse) {
     bUseInverseWorldTransform = abUse;
 }
 
-DoProcessMultiIndexGeometry::DoProcessMultiIndexGeometry(const NiPoint3 &avWorldDirection, float afThreshold, bool &abProcessed) : vWorldDirection(avWorldDirection), fThreshold(afThreshold), bProcessed(abProcessed) {}
+DoProcessMultiIndexGeometry::DoProcessMultiIndexGeometry(const NiPoint3 &avWorldDirection, float afThreshold, bool &abProcessed) :
+                                                         vWorldDirection(avWorldDirection), fThreshold(afThreshold),
+                                                         bProcessed(abProcessed) {}
 
 void HashToVector(unsigned int auiHash, NiPoint3 &arVector, float &afThreshold) {
     afThreshold = static_cast<float>(auiHash >> 18);
-    arVector.x = static_cast<float>(auiHash &0x3F) * 0.015873017f * 2.0f - 1.0f;
+    arVector.x = static_cast<float>(auiHash & 0x3F) * 0.015873017f * 2.0f - 1.0f;
     arVector.y = static_cast<float>((auiHash >> 6) & 0x3F) * 0.015873017f * 2.0f - 1.0f;
     arVector.z = static_cast<float>((auiHash >> 12) & 0x3F) * 0.015873017f * 2.0f - 1.0f;
     arVector.Unitize();
 }
 
-DoSetShaderProperty::DoSetShaderProperty(BSMultiIndexTriShape *apMITriShape, BSFadeNode *apFadeNode) : pMITriShape(apMITriShape), pFadeNode(apFadeNode) {}
+DoSetShaderProperty::DoSetShaderProperty(BSMultiIndexTriShape *apMITriShape, BSFadeNode *apFadeNode) : pMITriShape(apMITriShape),
+                                         pFadeNode(apFadeNode) {}
 
-DoProcessShaderProperty::DoProcessShaderProperty(BSMaterialObject *apMaterial, BSFadeNode *apFadeNode) : pMaterial(apMaterial), pFadeNode(apFadeNode) {}
+DoProcessShaderProperty::DoProcessShaderProperty(BSMaterialObject *apMaterial, BSFadeNode *apFadeNode) : pMaterial(apMaterial),
+                                                 pFadeNode(apFadeNode) {}
 
 DoClearMultiIndexData::DoClearMultiIndexData() {}
 

@@ -1,21 +1,33 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSRelationship.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSRelationship;
 class __declspec(dllexport) BGSAssociationType;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/bgsassociationtype.h"
 #include "shared/tesforms/character/bgsrelationship.h"
+#include "shared/tesforms/character/bgsrelationship.local.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned __int64 const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSRelationship *>(BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, BGSRelationship *&) const;
+template bool TESFile::GetChunkDataStruct<RELATIONSHIP_DATA>(RELATIONSHIP_DATA &);
 template bool BGSLoadGameBuffer::LoadFormID<BGSAssociationType>(BGSAssociationType *&);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned __int64 const &, BGSRelationship *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(unsigned __int64 const &, BGSRelationship *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);

@@ -1,15 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_Abc.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Code; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) HasTraits; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) NamespaceInfo; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) StringView; } } } }
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Code; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ClassTable; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ConstPool; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MetadataTable; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MethodBodyTable; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MethodTable; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ScriptTable; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) TraitTable; } } } }
 
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_constpool.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<int (*)(const unsigned char *&), &Scaleform::GFx::AS3::Abc::Read8<unsigned char>>;
 template Scaleform::ArrayBase<Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData();
 template Scaleform::ArrayDataBase<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();

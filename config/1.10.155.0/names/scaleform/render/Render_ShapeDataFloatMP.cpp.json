@@ -16,11 +16,8 @@
 "3": {
 "?InitIdentityMatrix142b365f0@f4m_142b365f0@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "?Render_Matrix3x4_Identity@f4m_142b365f0@@3UMatrix3x4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
-"?Render_ShapeDataFloatMP_CountLayers@f4m_1423ffb90@@YAXPEAUObject@1@@Z": "?CountLayers@ShapeDataFloatMP@Render@Scaleform@@QEAAXXZ",
 "?Render_ShapeDataFloatMP_dtor@f4m_1423ffac0@@YAXPEAUObject@1@@Z": "??1ShapeDataFloatMP@Render@Scaleform@@UEAA@XZ",
 "?Render_ShapeDataFloatMP_scalar_deleting_destructor@f4m_1423ffb40@@YAPEAUTarget@1@PEAU21@H@Z": "??_EShapeDataFloatMP@Render@Scaleform@@UEAAPEAXI@Z",
-"?Render_ShapeDataFloatTempl_EndShape@f4m_1423ffb90@@YAX_K@Z": "?EndShape@?$ShapeDataFloatTempl@V?$Array@E$01UArrayDefaultPolicy@Scaleform@@@Scaleform@@@Render@Scaleform@@QEAAXXZ",
-"?Render_ShapeMeshProvider_AttachShape@f4m_1423ffb90@@YAXPEAUObject@1@_KI@Z": "?AttachShape@ShapeMeshProvider@Render@Scaleform@@QEAAXPEAVShapeDataInterface@23@0@Z",
 "?Render_ShapeMeshProvider_dtor@f4m_1423ffac0@@YAXPEAUObject@1@@Z": "??1ShapeMeshProvider@Render@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImpl_Release@f4m_1423ffac0@@YAX_K@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "Render_ShapeMeshProvider_dtor": "??1ShapeMeshProvider@Render@Scaleform@@UEAA@XZ",

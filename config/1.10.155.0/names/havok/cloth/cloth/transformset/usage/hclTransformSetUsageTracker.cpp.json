@@ -16,7 +16,6 @@
 "?hclTransformSetUsageTracker_flagAllTransformsWritten@Grid_141fb15e0@f4m_141fb15e0@@QEAAXHH@Z": "?flagAllTransformsWritten@hclTransformSetUsageTracker@@QEAAXIW4Component@hclTransformSetUsage@@@Z",
 "?hclTransformSetUsageTracker_flagTransformRead@BitTableHolder@f4m_141fb1620@@QEAAXHHH@Z": "?flagTransformRead@hclTransformSetUsageTracker@@QEAAXIIW4Component@hclTransformSetUsage@@@Z",
 "?hclTransformSetUsageTracker_flagTransformWritten@f4m_141fb1680@@YAX_JHHH@Z": "?flagTransformWritten@hclTransformSetUsageTracker@@QEAAXIIW4Component@hclTransformSetUsage@@@Z",
-"?hclTransformSetUsageTracker_getClothData@f4m_141fb16c0@@YA_JPEB_J@Z": "?getClothData@hclTransformSetUsageTracker@@QEBAPEBVhclClothData@@XZ",
 "?hclTransformSetUsageTracker_isFullyWritten@Grid_141fb1b50@f4m_141fb1b50@@QEAA?AUResult_141fb1b50@2@HH@Z": "?isFullyWritten@hclTransformSetUsageTracker@@IEBA?AVhkBool@@IW4Component@hclTransformSetUsage@@@Z",
 "?hclTransformSetUsageTracker_isRead@BitSetGrid@f4m_141fb1a00@@QEBA?AUAnyResult@2@HH@Z": "?isRead@hclTransformSetUsageTracker@@IEBA?AVhkBool@@IW4Component@hclTransformSetUsage@@@Z",
 "?hclTransformSetUsageTracker_isReadBeforeWrite@Obj@f4m_141fb1a70@@QEAAPEA_NPEA_NHH@Z": "?isReadBeforeWrite@hclTransformSetUsageTracker@@IEBA?AVhkBool@@IW4Component@hclTransformSetUsage@@@Z",

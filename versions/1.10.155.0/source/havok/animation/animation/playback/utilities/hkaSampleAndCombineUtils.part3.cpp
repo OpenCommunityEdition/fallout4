@@ -157,39 +157,6 @@ void hkaSampleAndCombineUtils::scaleTranslations(float scaleR, hkQsTransformf* p
 }
 }   // namespace f4m_141889b20
 
-// @f4 0x141889b50
-// hkaSampleAndCombineUtils::copyReferencePose   hkasampleandcombineutils.cpp:278
-namespace f4m_141889b60 {
-struct Source_141889b60 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint32_t unk34;
-    void* unk38;
-    uint64_t unk40;
-    void* unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint32_t unk60;
-};
-
-void hkaSampleAndCombineUtils_copyReferencePose(void* a, void* b, void* c, uint32_t d, void* e, uint32_t f);
-
-void hkaSampleAndCombineUtils_copyReferencePose_2(void* a, void* b, Source_141889b60* source)
-{
-    uint32_t f = source->unk60;
-    uint32_t d = source->unk30;
-    void* e = source->unk48;
-    void* c = source->unk38;
-
-    hkaSampleAndCombineUtils_copyReferencePose(a, b, c, d, e, f);
-}
-}   // namespace f4m_141889b60
-
 // @f4 0x141889b80
 // hkaSampleAndCombineUtils::copyReferencePose   hkasampleandcombineutils.cpp:287
 namespace f4m_141889b90 {
@@ -209,15 +176,6 @@ void hkaSampleAndCombineUtils::copyReferencePose(hkQsTransformf* pose, float* fl
     hkString::memCpy4(floats, referenceFloats, static_cast<int>(numFloats));
 }
 }   // namespace f4m_141889b90
-
-// @f4 0x141889be0
-// hkMath::min2<unsigned int,unsigned int>   hkssemathfuncs.inl:856
-namespace f4m_141889bf0 {
-int hkMath_min2(int apArg1, int apArg2)
-{
-    return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141889bf0
 
 // @f4 0x141889c20
 // hkQsTransformf::setInterpolate4   hkqstransformf.inl:127

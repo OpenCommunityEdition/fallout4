@@ -3,6 +3,9 @@
 class __declspec(dllexport) hkObjectResource;
 
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/common/serialize/resource/hkobjectresource.h"
 #include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
 #include "havok/source/common/base/reflection/registry/hktypeinforegistry.h"
 #include "havok/source/common/base/types/hkrefptr.h"

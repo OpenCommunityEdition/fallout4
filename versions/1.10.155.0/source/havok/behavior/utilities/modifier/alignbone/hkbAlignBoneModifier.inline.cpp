@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbAlignBoneModifier;
 
 #include "havok/behavior/utilities/modifier/alignbone/hkbalignbonemodifier.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkEnum<hkbAlignBoneModifier::AlignModeABAM, signed char>::hkEnum(hkbAlignBoneModifier::AlignModeABAM);

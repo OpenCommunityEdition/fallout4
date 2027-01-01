@@ -4,101 +4,6 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141940b60
-// hkObjectResource::getName   hkobjectresource.cpp:61
-namespace f4m_141940b70 {
-struct Obj_141940b70
-{
-    void* hkObjectResource_getName();
-};
-
-void* Obj_141940b70::hkObjectResource_getName()
-{
-    return 0;
-}
-}   // namespace f4m_141940b70
-
-// @f4 0x141940cf0
-// hkObjectResource::getImportsExports   hkobjectresource.cpp:66
-namespace f4m_141940d00 {
-// src: PC_PDB_2019 0x141940d00
-
-struct hkContainerHeapAllocator
-{
-};
-
-class hkResource
-{
-public:
-    struct Import
-    {
-    };
-
-    struct Export
-    {
-    };
-
-    virtual void getClassName() const;
-
-    char data[8];
-};
-
-template <class T>
-class hkArrayBase
-{
-    const T* m_data;
-    unsigned int m_size;
-};
-
-template <class T, class A>
-class hkArray : hkArrayBase<T>
-{
-};
-
-struct hkVariant
-{
-    unsigned char data[16];
-};
-
-template <class T>
-struct hkRefPtr
-{
-    T* m_p;
-};
-
-class hkClassNameRegistry
-{
-};
-
-class hkTypeInfoRegistry
-{
-};
-
-class hkObjectResource : public hkResource
-{
-public:
-    virtual void getImportsExports(hkArray<hkResource::Import, hkContainerHeapAllocator>& impOut, hkArray<hkResource::Export, hkContainerHeapAllocator>& expOut) const;
-
-    hkVariant m_topLevelObject;
-    hkRefPtr<hkClassNameRegistry const> m_classRegistry;
-    hkRefPtr<hkTypeInfoRegistry const> m_typeRegistry;
-};
-
-static_assert(sizeof(hkResource) == 16, "hkResource size");
-static_assert(sizeof(hkArray<hkResource::Import, hkContainerHeapAllocator>) == 16, "hkArray Import size");
-static_assert(sizeof(hkArray<hkResource::Export, hkContainerHeapAllocator>) == 16, "hkArray Export size");
-static_assert(sizeof(hkVariant) == 16, "hkVariant size");
-static_assert(sizeof(hkRefPtr<hkClassNameRegistry const>) == 8, "hkRefPtr size");
-static_assert(offsetof(hkObjectResource, m_topLevelObject) == 16, "m_topLevelObject offset");
-static_assert(offsetof(hkObjectResource, m_classRegistry) == 32, "m_classRegistry offset");
-static_assert(offsetof(hkObjectResource, m_typeRegistry) == 40, "m_typeRegistry offset");
-static_assert(sizeof(hkObjectResource) == 48, "hkObjectResource size");
-
-void hkObjectResource::getImportsExports(hkArray<hkResource::Import, hkContainerHeapAllocator>& impOut, hkArray<hkResource::Export, hkContainerHeapAllocator>& expOut) const
-{
-}
-}   // namespace f4m_141940d00
-
 // @f4 0x141940d00
 // hkObjectResource::getContentsPointer   hkobjectresource.cpp:70
 namespace f4m_141940d10 {
@@ -150,25 +55,6 @@ void* hkObjectResource_stealContentsPointer(hkObjectResource* self) {
     return result;
 }
 }   // namespace f4m_141940da0
-
-// @f4 0x141940dc0
-// hkObjectResource::getContentsTypeName   hkobjectresource.cpp:96
-namespace f4m_141940dd0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void hkClass_getName(void*);
-
-void hkObjectResource_getContentsTypeName(Object* apArg1)
-{
-    hkClass_getName(apArg1->m18);
-}
-}   // namespace f4m_141940dd0
 
 // @f4 0x141940dd0
 // hkObjectResource::setClassNameRegistry   hkobjectresource.cpp:51

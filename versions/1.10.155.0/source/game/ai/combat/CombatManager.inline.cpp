@@ -2,18 +2,28 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CombatGroup;
 class __declspec(dllexport) CombatDebugManager;
+class __declspec(dllexport) CombatManager;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) Actor;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatcontroller.h"
@@ -34,6 +44,7 @@ class __declspec(dllexport) Actor;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "shared/misc/handletypes.h"
+#include "shared/misc/lipsynchanimdb.h"
 #ifdef BETAVERSION
 #include "game/ai/combat/combatcoverutilities.h"
 #endif
@@ -206,4 +217,5 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUnty
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template void BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64>>>::GetKey(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetKeyImpl(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &) const;
 #endif

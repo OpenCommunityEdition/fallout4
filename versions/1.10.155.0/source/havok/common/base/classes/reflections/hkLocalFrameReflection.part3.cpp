@@ -4,39 +4,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x1419bec90
-// hkLocalFrame::staticClass   hklocalframereflection.cpp:59
-namespace f4m_1419beca0 {
-extern unsigned char hkLocalFrameClass_f[];
-
-void* hkLocalFrame_staticClass()
-{
-    return hkLocalFrameClass_f;
-}
-}   // namespace f4m_1419beca0
-
-// @f4 0x1419beca0
-// hkLocalFrameGroup::staticClass   hklocalframereflection.cpp:89
-namespace f4m_1419becb0 {
-extern unsigned char hkLocalFrameGroupClass_f[];
-
-void* hkLocalFrameGroup_staticClass()
-{
-    return hkLocalFrameGroupClass_f;
-}
-}   // namespace f4m_1419becb0
-
-// @f4 0x1419becb0
-// hkSimpleLocalFrame::staticClass   hklocalframereflection.cpp:161
-namespace f4m_1419becc0 {
-extern unsigned char hkSimpleLocalFrameClass_f[];
-
-void* hkSimpleLocalFrame_staticClass()
-{
-    return hkSimpleLocalFrameClass_f;
-}
-}   // namespace f4m_1419becc0
-
 // @f4 0x1419becc0
 // finishLoadedObjecthkLocalFrameGroup   hklocalframereflection.cpp:96
 namespace f4m_1419becd0 {

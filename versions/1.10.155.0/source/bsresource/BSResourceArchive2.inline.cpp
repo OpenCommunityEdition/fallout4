@@ -4,8 +4,10 @@ namespace BSResource { class __declspec(dllexport) Stream; }
 namespace BSResource { class __declspec(dllexport) StreamBase; }
 namespace BSResource { class __declspec(dllexport) AsyncStream; }
 namespace BSResource { class __declspec(dllexport) Location; }
+namespace BSResource { namespace Archive2 { class __declspec(dllexport) DataReader; } }
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -298,6 +300,7 @@ template BSTArrayIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> 
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor>::operator()(BSResource::SDirectory2::Cursor *);
 template unsigned int BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Add(BSResource::Archive2::Index::Entry const &);
 template void BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
+template void BSTEventSource<BSResource::Archive2::StreamOpenedEvent>::Notify(BSResource::Archive2::StreamOpenedEvent const &);
 template BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode const * BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::QLeafNode(void const *);
 template bool BSBTreeFile::PageBasics<BSResource::ID, 4096>::TryOverflowLeft(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSResource::ID const &, unsigned __int64, unsigned int, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int);
 template BSTArrayIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *> BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::begin();

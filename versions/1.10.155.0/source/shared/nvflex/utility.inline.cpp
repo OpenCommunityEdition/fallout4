@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for utility.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace NVFlex { struct __declspec(dllexport) Triangle; }
+struct __declspec(dllexport) hkStridedVertices;
 struct __declspec(dllexport) hknpShapeCollectorWithInplaceTriangle;
 struct __declspec(dllexport) hkGeometry;
 class __declspec(dllexport) NiPoint3;
@@ -8,20 +9,28 @@ class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkQuaternionf;
 class __declspec(dllexport) NiQuaternion;
 class __declspec(dllexport) CFilter;
+class __declspec(dllexport) bhkWorld;
 class __declspec(dllexport) bhkNPCollisionObjectBase;
 class __declspec(dllexport) bhkNPCollisionObject;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkIntVector;
 class __declspec(dllexport) hkcdVertex;
+class __declspec(dllexport) hknpBSWorld;
 class __declspec(dllexport) hkAabb;
+class __declspec(dllexport) hknpBody;
+class __declspec(dllexport) hkIntSpaceUtil;
 class __declspec(dllexport) hkMatrix3f;
 
+#include <xmmintrin.h>
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhknpcollisionobject.h"
+#include "bshavok/bhkworld.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
@@ -40,16 +49,22 @@ class __declspec(dllexport) hkMatrix3f;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/relarray/hkrelarray.h"
+#include "havok/source/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
+#include "havok/source/common/base/types/geometry/hkstridedvertices.h"
+#include "havok/source/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
+#include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
+#include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "sdk/nvidia/include/flex.h"
 #include "shared/nvflex/pinnedarrayallocator.h"
 #include "shared/nvflex/utility.h"
+#include "shared/nvflex/utility.local.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #endif
 
@@ -60,6 +75,10 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+template void ArrayQuickSortRecursive<NiPoint3, NVFlex::ArrayQuickSortFunctorNiPoint3, BSTArrayHeapAllocator>(BSTArray<NiPoint3, BSTArrayHeapAllocator> &, NVFlex::ArrayQuickSortFunctorNiPoint3 const &, unsigned int, unsigned int);
 template unsigned int BSCRC32::CRC<NiPoint3>(NiPoint3 const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiPoint3, BSIntToType<12>>(NiPoint3 const &, unsigned int, BSIntToType<12>);
 template void BSTArray<int, BSTArrayHeapAllocator>::ConstructItems<int const &>(unsigned int, unsigned int, int const &);
@@ -67,6 +86,7 @@ template void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructItems<NiPoint3
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiPoint3 const &, unsigned int &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiPoint3 const &, BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (NiPoint3 const &, unsigned int const &)>(void (&)(NiPoint3 const &, unsigned int const &), bool);
+template void QuickSort<NiPoint3, NVFlex::ArrayQuickSortFunctorNiPoint3, BSTArrayHeapAllocator>(BSTArray<NiPoint3, BSTArrayHeapAllocator> &, NVFlex::ArrayQuickSortFunctorNiPoint3 const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, NiPoint3 const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(NiPoint3 const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template unsigned char * hkMemoryAllocator::_bufAlloc<unsigned char>(int &);
@@ -215,6 +235,7 @@ template int hkArrayBase<int>::getCapacity() const;
 template int hkArrayBase<hkGeometry::Triangle>::getCapacity() const;
 template int hkArrayBase<hkVector4f>::getCapacity() const;
 template int hkArrayBase<int>::getSize() const;
+template int hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::getSize() const;
 template int hkArrayBase<hkGeometry::Triangle>::getSize() const;
 template int hkArrayBase<hkVector4f>::getSize() const;
 template void hkArray<int, hkContainerHeapAllocator>::pushBack(int const &);
@@ -222,9 +243,6 @@ template struct Emit<void (hknpShape::GetShapeKeysConfig::*)(), &hknpShape::GetS
 template void hkVector4UtilImpl<float>::setNormalOfTriangle(hkVector4f &, hkVector4f const &, hkVector4f const &, hkVector4f const &);
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void BSTArray<NiColorA, BSTArrayHeapAllocator>::ConstructItems<NiColorA const &>(unsigned int, unsigned int, NiColorA const &);
 template unsigned short && std::move<unsigned short &>(unsigned short &);
 template NiColorA & BSTArray<NiColorA, BSTArrayHeapAllocator>::operator[](unsigned int);

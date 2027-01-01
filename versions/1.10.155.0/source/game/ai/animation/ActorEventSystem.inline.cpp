@@ -9,6 +9,8 @@
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/animation/actoreventsystem.h"
+#include "game/ai/animation/actoreventsystem.local.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAt<IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *>(BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::KillTable<void (BSFixedString const &, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *const &)>(void (&)(BSFixedString const &, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *const &), bool);

@@ -7,31 +7,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1417db7f0
-// hkDataObjectUtil::toResource   hkdataobjectutil.cpp:480
-namespace f4m_1417db800 {
-extern void* hkSingleton_s_instance;
-
-void hkDataObjectUtil_toResourceWithRegistry(void* self, void* value, uint32_t index);
-
-struct Provider_1417db800
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void* unk28();
-};
-
-void hkDataObjectUtil_toResource(void* self, uint32_t index)
-{
-    Provider_1417db800* provider = (Provider_1417db800*)hkSingleton_s_instance;
-    void* value = provider->unk28();
-    return hkDataObjectUtil_toResourceWithRegistry(self, value, index);
-}
-}   // namespace f4m_1417db800
-
 // @f4 0x1417dbab0
 // hkDataObjectUtil::toObject   hkdataobjectutil.cpp:469
 namespace f4m_1417dbac0 {
@@ -118,40 +93,6 @@ hkTypeManager::Type* hkDataObjectUtil::getBasicType(hkTypeManager& typeManager, 
 	}
 }
 }   // namespace f4m_1417dbc10
-
-// @f4 0x1417dbcc0
-// hkDataObjectUtil::getTypeFromMemberType   hkdataobjectutil.cpp:681
-namespace f4m_1417dbcd0 {
-class hkClass
-{
-public:
-    const char* getName() const;
-};
-namespace hkClassMember
-{
-enum Type { TYPE_VOID };
-}
-class hkTypeManager
-{
-public:
-    struct Type;
-};
-namespace hkDataObjectUtil
-{
-hkTypeManager::Type* getTypeFromMemberTypeClassName(hkTypeManager& typeManager, hkClassMember::Type mtype, hkClassMember::Type stype, const char* className, int count);
-hkTypeManager::Type* getTypeFromMemberType(hkTypeManager& typeManager, hkClassMember::Type mtype, hkClassMember::Type stype, hkClass const* klass, int count);
-}
-// src: PC_PDB_2019 0x1417dbcd0
-hkTypeManager::Type* hkDataObjectUtil::getTypeFromMemberType(hkTypeManager& typeManager, hkClassMember::Type mtype, hkClassMember::Type stype, hkClass const* klass, int count)
-{
-    hkTypeManager::Type* pType;
-    if (klass)
-        pType = getTypeFromMemberTypeClassName(typeManager, mtype, stype, klass->getName(), count);
-    else
-        pType = getTypeFromMemberTypeClassName(typeManager, mtype, stype, 0, count);
-    return pType;
-}
-}   // namespace f4m_1417dbcd0
 
 // @f4 0x1417dbe40
 // hkDataObjectUtil::deepCopyWorld   hkdataobjectutil.cpp:693
@@ -1996,30 +1937,6 @@ public:
 
 template hkBool hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::isOk() const;
 }   // namespace f4m_1417de870
-
-// @f4 0x1417de8f0
-// Copier::isReferencedObject   hkdataobjectutil.cpp:115
-namespace f4m_1417de900 {
-extern uint8_t hkReferencedObjectClass_f[];
-extern uint64_t hkClass_isSuperClass(uint64_t, uint64_t, uint64_t);
-extern uint64_t hkClass_hasVtable(uint64_t, uint64_t);
-
-uint64_t Copier_isReferencedObject(uint64_t argument1,uint64_t argument2)
-{
-  char *value1;
-  uint8_t buffer18 [8];
-  uint8_t buffer20 [8];
-
-  value1 = (char *)hkClass_hasVtable((uint64_t)(argument2), (uint64_t)(buffer18));
-  if (*value1 != '\0') {
-    value1 = (char *)hkClass_isSuperClass((uint64_t)(hkReferencedObjectClass_f), (uint64_t)(buffer20), (uint64_t)(argument2));
-    if (*value1 != '\0') {
-      return 1;
-    }
-  }
-  return 0;
-}
-}   // namespace f4m_1417de900
 
 // @f4 0x1417deac0
 // Copier::postFinishObjects   hkdataobjectutil.cpp:284

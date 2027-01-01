@@ -4,6 +4,7 @@ class __declspec(dllexport) hknpRagdollController;
 class __declspec(dllexport) hkQsTransformf;
 
 #include "havok/animation/physicsbridge/ragdoll/controller/hknpragdollcontroller.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"

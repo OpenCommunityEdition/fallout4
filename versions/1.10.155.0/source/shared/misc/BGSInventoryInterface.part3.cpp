@@ -1142,104 +1142,6 @@ int32_t lambda_4d59f1ce_op_call(void *object, void *input) {
 }
 }   // namespace f4m_1401a4390
 
-// @f4 0x1401a4470
-// <lambda_9b51f70248721b9f6a5391b485436b0c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401a4480 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9b51f702_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401a4480
-
-// @f4 0x1401a45f0
-// <lambda_4bf0c2f9957e51534596db7d3be812e0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401a4600 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_4bf0c2f9_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1401a4600
-
-// @f4 0x1401a4610
-// <lambda_4bf0c2f9957e51534596db7d3be812e0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401a4620 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_4bf0c2f9(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1401a4620
-
-// @f4 0x1401a47f0
-// FindFirstGreaterEqualSorted<BGSInventoryInterface::Agent,BGSInventoryInterface,BSTArrayHeapAllocator,unsigned int>   bstarrayalg.inl:210
-namespace f4m_1401a4800 {
-// One entry of the searched array: a 32-bit key followed by two payload fields.
-struct KeyedEntry {
-    uint32_t key;
-    uint32_t payload;
-    uint32_t extra;
-};
-
-// The searched dynamic array: the element block, its capacity and the element count.
-struct KeyedEntryArray {
-    KeyedEntry* entries;
-    uint32_t capacity;
-    uint32_t reserved;
-    uint32_t count;
-};
-
-// Binary search of the array for the entry whose key matches; reports whether it was found
-// and returns its index, or the index where the entry would be inserted.
-// src: reasoned name (ordered keyed array lookup)
-int FindFirstGreaterEqualSorted_f(KeyedEntryArray* array, const uint32_t* key, uint32_t unusedFlags, bool* found)
-{
-    *found = false;
-    int count = (int)array->count;
-    int foundIndex = -1;
-    if (count == 0) {
-        return 0;
-    }
-
-    int low = 0;
-    int high = count - 1;
-    while (low <= high && foundIndex == -1) {
-        uint32_t mid = low + ((high - low) >> 1);
-        uint32_t searchKey = *key;
-        uint32_t entryKey = array->entries[mid].key;
-        int compare = (searchKey < entryKey) ? -1 : (int)(searchKey > entryKey);
-        if (compare > 0) {
-            low = mid + 1;
-        } else if (compare < 0) {
-            high = mid - 1;
-        } else {
-            foundIndex = mid;
-            *found = true;
-        }
-    }
-
-    if (foundIndex != -1) {
-        return foundIndex;
-    }
-    return low;
-}
-}   // namespace f4m_1401a4800
-
 // @f4 0x1401a4920
 // BGSInventoryItem::ForEachStack<<lambda_4d59f1ce8dcb1d06d33e14fcd6275c7d> >   bgsinventoryitem.h:265
 namespace f4m_1401a4930 {
@@ -1455,17 +1357,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429aee80
 
-// @f4 0x1429aeea0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429aeeb0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429aeeb0
-
 // @f4 0x1429aeec0
 // AgentLock::`dynamic initializer for 'cs''   bgsinventoryinterface.cpp:31
 namespace f4m_1429aeed0 {
@@ -1515,16 +1406,6 @@ void ReleaseObjectHandleTable_142b59520()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b59520
-
-// @f4 0x142b59590
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b595a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b595a0
 
 // @f4 0x142b595a0
 // AgentLock::`dynamic atexit destructor for 'cs''

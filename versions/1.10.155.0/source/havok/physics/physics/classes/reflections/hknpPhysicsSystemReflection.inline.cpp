@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpPhysicsSystemData;
 
+#include "havok/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 

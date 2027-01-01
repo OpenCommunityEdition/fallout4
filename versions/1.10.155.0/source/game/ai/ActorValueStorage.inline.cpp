@@ -1,9 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ActorValueStorage.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actorvaluestorage.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/actorvalue.h"

@@ -1,4 +1,7 @@
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/movementplannerupdatedata.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/ai/movement/movementplanneragentwarp.h"
 
 namespace {
@@ -13,3 +16,39 @@ SettingT<INISettingCollection> fMinFailureDistanceSC("fMinFailureDistance:Pathfi
 }  // namespace
 
 IMovementSetWarp::~IMovementSetWarp() {}
+
+const BSFixedString &MovementPlannerAgentWarp::GetAgentType() const {
+    static BSFixedString typeString("FailSafe Warp");
+    return typeString;
+}
+
+const BSFixedString &MovementPlannerAgentWarp::QClassAgentType() {
+    static BSFixedString typeString("FailSafe Warp");
+    return typeString;
+}
+
+unsigned char MovementPlannerAgentWarp::GetAgentSaveType() const {
+    return 139;
+}
+
+unsigned char MovementPlannerAgentWarp::QClassAgentSaveType() {
+    return 139;
+}
+
+void MovementPlannerAgentWarp::RegisterWithController(IMovementControllerRegisterInterface &arRegisterInterface) {
+    pRegisterInterface = &arRegisterInterface;
+    arRegisterInterface.RegisterInterface(IMovementSetWarp::TypeString, *this);
+}
+
+void MovementPlannerAgentWarp::UnregisterWithController() {
+    if (pRegisterInterface) {
+        pRegisterInterface->UnregisterInterface(IMovementSetWarp::TypeString);
+        pRegisterInterface = 0;
+    }
+}
+
+void MovementPlannerAgentWarp::Kill() {
+    pActor = 0;
+}
+
+void MovementPlannerAgentWarp::UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta &arMovementPlannerUpdateDataLargeDelta) {}

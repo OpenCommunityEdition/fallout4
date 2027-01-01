@@ -4,14 +4,19 @@ class __declspec(dllexport) BGSRefAlias;
 class __declspec(dllexport) BGSRefCollectionAlias;
 class __declspec(dllexport) BGSBaseAlias;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsrefalias.h"
 #include "shared/tesforms/character/bgsrefcollectionalias.h"

@@ -3,62 +3,6 @@
 #include <stdint.h>
 #include <wchar.h>
 
-// @f4 0x14210fc20
-// Scaleform::Alg::LowerBoundSliced<Scaleform::GUnicodePairType const [641],unsigned short,bool (__cdecl*)(Scaleform::GUnicodePairType const &,unsigned short)>   sf_alg.h:515
-namespace f4m_14210fc30 {
-extern "C" {
-    typedef bool (*FUN_14210fc30_Cmp)(void* elem, uint16_t value);
-}
-
-extern "C" int64_t Scaleform_Alg_LowerBoundSliced(void* base, int64_t lo, int64_t hi, uint16_t* key, FUN_14210fc30_Cmp cmp)
-{
-    int64_t count = hi - lo;
-    int64_t pos = lo;
-    if (count > 0) {
-        do {
-            uint16_t value = *key;
-            int64_t half = count >> 1;
-            int64_t mid = half + pos;
-            if (cmp((uint8_t*)base + mid * 4, value)) {
-                pos = mid + 1;
-                count += -1 - half;
-            } else {
-                count = half;
-            }
-        } while (count > 0);
-    }
-    return pos;
-}
-}   // namespace f4m_14210fc30
-
-// @f4 0x14210fcc0
-// Scaleform::Alg::LowerBoundSliced<Scaleform::GUnicodePairType const [677],unsigned short,bool (__cdecl*)(Scaleform::GUnicodePairType const &,unsigned short)>   sf_alg.h:515
-namespace f4m_14210fcd0 {
-extern "C" {
-    typedef bool (*FUN_14210fc30_Cmp)(void* elem, uint16_t value);
-}
-
-extern "C" int64_t Scaleform_Alg_LowerBoundSliced_2(void* base, int64_t lo, int64_t hi, uint16_t* key, FUN_14210fc30_Cmp cmp)
-{
-    int64_t count = hi - lo;
-    int64_t pos = lo;
-    if (count > 0) {
-        do {
-            uint16_t value = *key;
-            int64_t half = count >> 1;
-            int64_t mid = half + pos;
-            if (cmp((uint8_t*)base + mid * 4, value)) {
-                pos = mid + 1;
-                count += -1 - half;
-            } else {
-                count = half;
-            }
-        } while (count > 0);
-    }
-    return pos;
-}
-}   // namespace f4m_14210fcd0
-
 // @f4 0x14210fd70
 // Scaleform::SFstrcpy   sf_std.h:145
 namespace f4m_14210fd80 {
@@ -70,34 +14,6 @@ void* Scaleform_SFstrcpy(void* object)
     return object;
 }
 }   // namespace f4m_14210fd80
-
-// @f4 0x14210fd90
-// Scaleform::SFstricmp   sf_std.cpp:29
-namespace f4m_14210fda0 {
-void stricmp();
-
-void Scaleform_SFstricmp(void)
-{
-    stricmp();
-    return;
-}
-}   // namespace f4m_14210fda0
-
-// @f4 0x14210fda0
-// Scaleform::SFstrnicmp   sf_std.cpp:63
-namespace f4m_14210fdb0 {
-// src: PC_PDB_2019 0x14210fdb0
-extern "C" int __cdecl _strnicmp(const char* a, const char* b, unsigned __int64 count);
-
-namespace Scaleform
-{
-    // src: PC_PDB_2019 0x14210fdb0
-    int SFstrnicmp(const char* a, const char* b, unsigned __int64 count)
-    {
-        return _strnicmp(a, b, count);
-    }
-}
-}   // namespace f4m_14210fdb0
 
 // @f4 0x14210fe60
 // Scaleform::SFtowlower   sf_std.cpp:1042
@@ -266,20 +182,6 @@ void* Scaleform_SFwcscpy(void* object)
     return object;
 }
 }   // namespace f4m_14210fff0
-
-// @f4 0x142110010
-// Scaleform::SFwcslen   sf_std.cpp:146
-namespace f4m_142110020 {
-// Reasoned: the length of a 16-bit string.
-uint64_t Scaleform_SFwcslen(const uint16_t* text)
-{
-    uint64_t length = (uint64_t)-1;
-    do
-        ++length;
-    while (text[length] != 0);
-    return length;
-}
-}   // namespace f4m_142110020
 
 // @f4 0x142110020
 // Scaleform::SFwcsncpy   sf_std.cpp:106

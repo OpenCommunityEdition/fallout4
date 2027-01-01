@@ -2,8 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiTimeController;
 class __declspec(dllexport) NiPSysGravityModifier;
+class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) BSTempEffectParticle;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
@@ -11,16 +14,22 @@ class __declspec(dllexport) BSTempEffectParticle;
 #include "bscore/bstscrapset.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsresource/bsresourceutil.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysgravitymodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tempeffects/bstempeffectparticle.h"
 #include "shared/tempeffects/bstempeffectparticle.local.h"
 

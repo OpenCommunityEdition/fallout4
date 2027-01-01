@@ -223,17 +223,6 @@ void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141ef2470
 
-// @f4 0x141ef24b0
-// hkbRigidBodyRagdollControlsModifier::modify   hkbrigidbodyragdollcontrolsmodifier.cpp:83
-namespace f4m_141ef24c0 {
-void hkbRagdollModifierUtils_rigidBodyRagdollControlsModifierModify(void*, void*, void*);
-
-void hkbRigidBodyRagdollControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
-{
-    hkbRagdollModifierUtils_rigidBodyRagdollControlsModifierModify(apArg1, apArg3, apArg3);
-}
-}   // namespace f4m_141ef24c0
-
 // @f4 0x141ef24c0
 // hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier   hkbrigidbodyragdollcontrolsmodifier.cpp:49
 namespace f4m_141ef24d0 {

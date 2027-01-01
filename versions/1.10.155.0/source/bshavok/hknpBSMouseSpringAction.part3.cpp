@@ -90,45 +90,6 @@ Object2_141dc1f50* hknpBSMouseSpringAction_ctor(Object2_141dc1f50* apArg1, Objec
 }
 }   // namespace f4m_141dc1f50
 
-// @f4 0x141dc2010
-// hknpBSMouseSpringAction::applyAction   hknpbsmousespringaction.cpp:160
-namespace f4m_141dc2020 {
-void hknpBSMouseSpringAction_applyAction(void*, void*, void*, unsigned char);
-
-int hknpBSMouseSpringAction_applyAction_2(void* apArg1, void* apArg2, void* apArg3)
-{
-    hknpBSMouseSpringAction_applyAction(apArg1, apArg2, apArg3, 1);
-    return 0;
-}
-}   // namespace f4m_141dc2020
-
-// @f4 0x141dc2030
-// hknpBSMouseSpringAction::applyActionForPhysicsUpdate   hknpbsmousespringaction.cpp:148
-namespace f4m_141dc2040 {
-void hknpBSMouseSpringAction_applyAction(void*, void*, void*, int);
-
-int hknpBSMouseSpringAction_applyActionForPhysicsUpdate(void* apArg1, void* apArg2, void* apArg3)
-{
-    hknpBSMouseSpringAction_applyAction(apArg1, apArg2, apArg3, 0);
-    return 0;
-}
-}   // namespace f4m_141dc2040
-
-// @f4 0x141dc2050
-// hknpBSMouseSpringAction::setWorldPosition   hknpbsmousespringaction.cpp:170
-namespace f4m_141dc2060 {
-struct Object_141dc2060
-{
-    uint8_t unk00[0x90];   
-    __m128 value;          
-};
-
-void hknpBSMouseSpringAction_setWorldPosition(Object_141dc2060* object, const __m128* value)
-{
-    object->value = *value;
-}
-}   // namespace f4m_141dc2060
-
 // @f4 0x141dc2070
 // hknpBSMouseSpringAction::setGoalRotation   hknpbsmousespringaction.cpp:196
 namespace f4m_141dc2080 {
@@ -171,42 +132,6 @@ void hknpBSMouseSpringAction_setGoalRotation(OutputObject_141dc2080* output, voi
     output->result = local.rows;
 }
 }   // namespace f4m_141dc2080
-
-// @f4 0x141dc20d0
-// hknpBSMouseSpringAction::getWorldPosition   hknpbsmousespringaction.cpp:178
-namespace f4m_141dc20e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x90];
-    unsigned char m90; // +0x90
-};
-
-
-void* hknpBSMouseSpringAction_getWorldPosition(Object* apArg1)
-{
-    return &apArg1->m90;
-}
-}   // namespace f4m_141dc20e0
-
-// @f4 0x141dc20e0
-// hknpBSMouseSpringAction::getLocalPosition   hknpbsmousespringaction.cpp:186
-namespace f4m_141dc20f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
-};
-
-
-void* hknpBSMouseSpringAction_getLocalPosition(Object* apArg1)
-{
-    return &apArg1->ma0;
-}
-}   // namespace f4m_141dc20f0
 
 // @f4 0x141dc2680
 // hknpBSMouseSpringAction::`scalar deleting destructor'

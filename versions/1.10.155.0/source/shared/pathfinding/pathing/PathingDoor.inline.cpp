@@ -2,17 +2,23 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingDoor;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
 
 template BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator=<PathingDoor>(BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &);

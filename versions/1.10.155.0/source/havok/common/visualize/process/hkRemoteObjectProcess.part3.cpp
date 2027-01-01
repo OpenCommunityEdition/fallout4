@@ -6,22 +6,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x141a8efe0
-// hkRemoteObjectClientSideListener::sendObject   hkremoteobjectprocess.cpp:18
-namespace f4m_141a8eff0 {
-struct CallbackHolder_141a8eff0
-{
-    uint64_t unk00;
-    void (*callback)(void* arg);
-};
-
-void hkRemoteObjectClientSideListener_sendObject(CallbackHolder_141a8eff0* holder, void* arg)
-{
-    if (holder->callback != 0)
-        holder->callback(arg);
-}
-}   // namespace f4m_141a8eff0
-
 // @f4 0x141a8f000
 // hkRemoteObjectProcess::hkRemoteObjectProcess   hkremoteobjectprocess.cpp:27
 namespace f4m_141a8f010 {
@@ -68,56 +52,6 @@ hkRemoteObjectProcess* hkRemoteObjectProcess::hkRemoteObjectProcess_ctor()
     return this;
 }
 }   // namespace f4m_141a8f010
-
-// @f4 0x141a8f040
-// hkRemoteObjectProcess::~hkRemoteObjectProcess   hkremoteobjectprocess.cpp:31
-namespace f4m_141a8f050 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-    uint8_t pad18[0x28];
-    void* m40; // +0x40
-    int m48; // +0x48
-    int m4c; // +0x4c
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
-};
-
-extern unsigned char DAT_142c4a7c0[];
-extern unsigned char DAT_142dd4048[];
-extern unsigned char DAT_142e028f8[];
-extern unsigned char DAT_142e02928[];
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void* hkRemoteObjectProcess_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e028f8;
-    apArg1->m10 = DAT_142e02928;
-    int value = (&apArg1->m4c)[0];
-    apArg1->m48 = 0;
-    if (value >= 0)
-    {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m40, (value & 0x3fffffff) * 8);
-    }
-    apArg1->m40 = 0;
-    apArg1->m4c = 0x80000000;
-    apArg1->m10 = DAT_142dd4048;
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_141a8f050
 
 // @f4 0x141a8f0c0
 // hkRemoteObjectProcess::addListener   hkremoteobjectprocess.cpp:39
@@ -196,45 +130,6 @@ void hkRemoteObjectProcess::sendObject(hkDisplaySerializeOStream* stream, hkRefe
 }
 }   // namespace f4m_141a8f190
 
-// @f4 0x141a8f200
-// hkRemoteObjectProcess::init   hkremoteobjectprocess.cpp:35
-namespace f4m_141a8f210 {
-struct Obj_141a8f210
-{
-    void hkRemoteObjectProcess_init();
-};
-
-void Obj_141a8f210::hkRemoteObjectProcess_init()
-{
-}
-}   // namespace f4m_141a8f210
-
-// @f4 0x141a8f210
-// hkRemoteObjectProcess::getConsumableCommands   hkremoteobjectprocess.cpp:64
-namespace f4m_141a8f220 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-extern unsigned char remoteObject_cmds[];
-
-void* hkRemoteObjectProcess_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
-{
-    apArg2->m0 = remoteObject_cmds;
-    apArg3->m0 = 1;
-    return remoteObject_cmds;
-}
-}   // namespace f4m_141a8f220
-
 // @f4 0x141a8f3f0
 // hkRemoteObjectProcess::create   hkremoteobjectprocess.cpp:105
 namespace f4m_141a8f400 {
@@ -258,53 +153,3 @@ int64_t hkRemoteObjectProcess_create(void)
   return 0;
 }
 }   // namespace f4m_141a8f400
-
-// @f4 0x141a8f440
-// hkRemoteObjectProcess::registerProcess   hkremoteobjectprocess.cpp:110
-namespace f4m_141a8f450 {
-extern int hkRemoteObjectProcess_m_tag;
-extern void* hkSingleton_s_instance;
-int hkProcessFactory_registerProcess(void*, const char*, void (*)());
-void hkRemoteObjectProcess_create();
-
-void hkRemoteObjectProcess_registerProcess()
-{
-    hkRemoteObjectProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_s_instance, "RemoteObject", hkRemoteObjectProcess_create);
-}
-}   // namespace f4m_141a8f450
-
-// @f4 0x141a8f610
-// hkRemoteObjectProcess::`scalar deleting destructor'
-namespace f4m_141a8f620 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkRemoteObjectProcess_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141a8f620(hkObj* self, uint32_t flags) {
-    hkRemoteObjectProcess_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x50 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141a8f620

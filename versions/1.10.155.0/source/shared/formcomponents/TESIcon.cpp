@@ -2,6 +2,6 @@
 
 TESIcon::TESIcon() {}
 
-const char * TESIcon::GetDefaultPath() const {
+const char *TESIcon::GetDefaultPath() const {
     return "Textures";
 }

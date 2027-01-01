@@ -1729,17 +1729,6 @@ void CollectionManager<hkcdPlanarGeometryPolygonCollection>::getUnusedCollection
 #pragma pop_macro("NOMINMAX")
 #pragma pop_macro("WIN32_LEAN_AND_MEAN")
 
-// @f4 0x141f04de0
-// hkcdOperandImpl::SrcPoly::less   hkcdplanarcsgoperand.cpp:65
-namespace f4m_141f04df0 {
-struct Entry_141f04df0 { unsigned char unknown[4]; unsigned key; };
-
-bool hkcdOperandImpl_SrcPoly_less(const Entry_141f04df0* left, const Entry_141f04df0* right)
-{
-    return left->key < right->key;
-}
-}   // namespace f4m_141f04df0
-
 // @f4 0x141f04ee0
 // hkcdPlanarCsgOperand::removeGeometrySources   hkcdplanarcsgoperand.inl:118
 namespace f4m_141f04ef0 {

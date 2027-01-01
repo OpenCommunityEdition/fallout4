@@ -2350,96 +2350,6 @@ bool lambda_05602a3a(void* item)
 }
 }   // namespace f4m_14108f890
 
-// @f4 0x14108f980
-// BSTArray<CombatUnreachableTarget,BSTArrayHeapAllocator>::Add<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BGSWorldLocation,float>   bstarray.inl:653
-namespace f4m_14108f990 {
-// src: PC_PDB_2019 0x14108f990
-// Game/AI/Combat/CombatState.cpp
-
-class Actor;
-class TESForm;
-
-extern const float AITimer_fTimer;
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
-
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
-
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation(const BGSWorldLocation& aSrc) : Point(aSrc.Point), pSpace(aSrc.pSpace) {}
-
-    NiPoint3 Point;     // 0x00
-    TESForm* pSpace;    // 0x10
-};
-
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aSrc) : uiValue(aSrc.uiValue) {}
-
-    unsigned int uiValue;  // 0x00
-};
-
-template <class T, class Storage>
-class BSPointerHandle : public Storage
-{
-public:
-    BSPointerHandle(const BSPointerHandle& aSrc) : Storage(aSrc) {}
-};
-
-class CombatUnreachableTarget
-{
-public:
-    CombatUnreachableTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > aTarget,
-                            BGSWorldLocation aLocation,
-                            float aTime)
-        : hTarget(aTarget), Location(aLocation), fTime(aTime), fTimeout(AITimer_fTimer)
-    {
-    }
-
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x00
-    BGSWorldLocation Location;                                       // 0x08
-    float fTime;                                                     // 0x20
-    float fTimeout;                                                  // 0x24
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class P0, class P1, class P2>
-    void ConstructItem(unsigned int uiIndex, P0 aP0, P1 aP1, P2 aP2)
-    {
-        T* pEntry = static_cast<T*>(data) + uiIndex;
-        if (pEntry)
-            new (pEntry) T(aP0, aP1, aP2);
-    }
-
-    template <class P0, class P1, class P2>
-    unsigned int Add(P0 aP0, P1 aP1, P2 aP2)
-    {
-        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        unsigned int uiIndex = AddUninitialized(kFunctor, capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-            ConstructItem(uiIndex, aP0, aP1, aP2);
-        return uiIndex;
-    }
-};
-
-typedef BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator> CombatUnreachableTargetArray;
-
-template unsigned int CombatUnreachableTargetArray::Add<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BGSWorldLocation, float>(
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > aP0, BGSWorldLocation aP1, float aP2);
-}   // namespace f4m_14108f990
-
 // @f4 0x14108fa40
 // BSTArray<UnreachableLocation,BSTArrayHeapAllocator>::Add<BGSWorldLocation,float>   bstarray.inl:641
 namespace f4m_14108fa50 {
@@ -2513,82 +2423,6 @@ uint32_t BSTArray_Add(ElementArray* self, const Source* pSource, float fW)
     return index;
 }
 }   // namespace f4m_14108fa50
-
-// @f4 0x14108fb10
-// BSTArray<CombatUnreachableTarget,BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BGSWorldLocation,float>   bstarray.inl:1380
-namespace f4m_14108fb20 {
-// src: PC_PDB_2019 0x14108fb20
-// BSTArray<CombatUnreachableTarget,BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BGSWorldLocation,float>
-// (Game/AI/Combat/CombatState.cpp)
-
-extern float AITimer_fTimer;
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
-class TESForm;
-class Actor;
-
-struct BGSWorldLocation {
-    NiPoint3 Point;
-    TESForm* pSpace;
-    BGSWorldLocation() {}
-    BGSWorldLocation(const BGSWorldLocation& o) : Point(o.Point), pSpace(o.pSpace) {}
-};
-
-template <unsigned N, unsigned M>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
-
-template <class T, class Base>
-class BSPointerHandle : public Base {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : Base(o) {}
-};
-
-class AITimeStamp {
-public:
-    float fTimeStamp;
-    AITimeStamp() : fTimeStamp(AITimer_fTimer) {}
-};
-
-class CombatUnreachableTarget {
-public:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;
-    BGSWorldLocation TargetLocation;
-    float fDistance;
-    AITimeStamp fTimeStamp;
-
-    CombatUnreachableTarget(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& h, const BGSWorldLocation& loc, float dist)
-        : hTarget(h), TargetLocation(loc), fDistance(dist) {}
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-private:
-    template <class A0, class A1, class A2>
-    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0, A1 aP1, A2 aP2);
-};
-
-template <class T, class Allocator>
-template <class A0, class A1, class A2>
-void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0, A1 aP1, A2 aP2)
-{
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0, aP1, aP2);
-        ++p;
-    }
-}
-
-template void BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BGSWorldLocation, float>(unsigned int, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BGSWorldLocation, float);
-}   // namespace f4m_14108fb20
 
 // @f4 0x14108fcc0
 // BSTArray<UnreachableLocation,BSTArrayHeapAllocator>::ConstructItems<BGSWorldLocation,float>   bstarray.inl:1366
@@ -3138,39 +2972,6 @@ bool UnreachableLocationArray::SetSize(uint32_t newSize)
 }
 }   // namespace f4m_141091c30
 
-// @f4 0x142aba730
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142aba740 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142aba740
-
-// @f4 0x142aba760
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142aba770 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142aba770
-
 // @f4 0x142aba790
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142aba7a0 {
@@ -3182,38 +2983,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142aba7a0
-
-// @f4 0x142aba7e0
-// `dynamic initializer for 'CombatDisarmedTimeStampKey''   combatstate.cpp:62
-namespace f4m_142aba7f0 {
-extern char DAT_142d63fa0;
-
-struct KeyObject {
-    void* vtable;
-};
-
-extern KeyObject CombatDisarmedTimeStampKey_f;
-extern char DAT_142d0ce28;
-extern __declspec(thread) int etMemContextS;
-
-void CombatBlackboardMemberBase_ctor(KeyObject* object, const char* name);
-void* BSTSingletonImplicit_QInstance();
-void CombatBlackboardManager_AddMember(void* manager, KeyObject* key);
-void destroy_CombatDisarmedTimeStampKey();
-int atexit_f(void (*callback)());
-
-// Registers one static key object and returns the registrar's result.
-int init_CombatDisarmedTimeStampKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDisarmedTimeStampKey_f, &DAT_142d63fa0);
-    CombatDisarmedTimeStampKey_f.vtable = &DAT_142d0ce28;
-    int saved = etMemContextS;
-    etMemContextS = 0x71;
-    void* manager = BSTSingletonImplicit_QInstance();
-    CombatBlackboardManager_AddMember(manager, &CombatDisarmedTimeStampKey_f);
-    etMemContextS = saved;
-    return atexit_f(destroy_CombatDisarmedTimeStampKey);
-}
-}   // namespace f4m_142aba7f0
 
 // @f4 0x142aba8d0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -3227,42 +2996,6 @@ void bhkConvert_init_fBS2HkScaleSC()
     fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
 }
 }   // namespace f4m_142aba8e0
-
-// @f4 0x142aba8f0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142aba900 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142aba900
-
-// @f4 0x142aba910
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142aba920 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142aba920
-
-// @f4 0x142aba930
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142aba940 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142aba940
 
 // @f4 0x142aba950
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
@@ -3296,36 +3029,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 }
 }   // namespace f4m_142aba990
 
-// @f4 0x142beac00
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142beac10 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142beac10() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142beac10
-
 // @f4 0x142beac80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142beac90 {
@@ -3335,14 +3038,3 @@ void destroy_MaxKeyValue_3()
 {
 }
 }   // namespace f4m_142beac90
-
-// @f4 0x142beac90
-// `dynamic atexit destructor for 'CombatDisarmedTimeStampKey''
-namespace f4m_142beaca0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char CombatDisarmedTimeStampKey_f;
-void CombatBlackboardMemberBase_dtor(void *object);
-
-void destroy_CombatDisarmedTimeStampKey() { CombatBlackboardMemberBase_dtor(&CombatDisarmedTimeStampKey_f); }
-}   // namespace f4m_142beaca0

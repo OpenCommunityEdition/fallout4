@@ -5,13 +5,23 @@ class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSScene;
 class __declspec(dllexport) BGSSceneActionRadio;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/bgssceneactionradio.h"

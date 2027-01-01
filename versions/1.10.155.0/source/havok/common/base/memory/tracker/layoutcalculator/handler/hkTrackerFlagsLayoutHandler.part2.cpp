@@ -1,14 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141ac6240
-// hkTrackerFlagsLayoutHandler::getReferences   hktrackerflagslayouthandler.cpp:17
-namespace f4m_141ac6250 {
-// Empty stub: returns immediately without touching any state.
-void hkTrackerFlagsLayoutHandler_getReferences() {
-}
-}   // namespace f4m_141ac6250
-
 // @f4 0x141ac6250
 // hkTrackerFlagsLayoutHandler::getSize   hktrackerflagslayouthandler.cpp:22
 namespace f4m_141ac6260 {

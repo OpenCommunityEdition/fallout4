@@ -4,6 +4,8 @@
 
 namespace Rumble { void ModifyContinuous(unsigned int, float); }
 namespace { extern unsigned int uiCurrentContinuous; }
+namespace { extern bool bRumble; }
+namespace { extern unsigned int AutoRumblePauseObjCount; }
 
 namespace {
 
@@ -32,8 +34,21 @@ SettingT<INISettingCollection> fBigVibrationFactor("fBigVibrationFactor:Controls
 
 namespace Rumble {
 
+void InitSDM() {
+    uiCurrentContinuous = 0;
+}
+
+void SetRumble(bool abRumble) {
+    bRumble = abRumble;
+}
+
 void StopContinuousRumble(unsigned int auiKey) {
     ModifyContinuous(auiKey, 0.0f);
+}
+
+AutoRumblePause::~AutoRumblePause() {
+    if (AutoRumblePauseObjCount != 0)
+        --AutoRumblePauseObjCount;
 }
 
 }  // namespace Rumble

@@ -1,0 +1,14 @@
+#include "game/ai/combat/combatinventoryitem.h"
+#include "game/ai/combat/combatobject.h"
+
+namespace {
+
+AutoRegisterCombatObject<CombatInventoryItemMelee> registerCombatInventoryItemMelee;
+AutoRegisterCombatObject<CombatInventoryItemRanged> registerCombatInventoryItemRanged;
+AutoRegisterCombatObject<CombatInventoryItemGrenade> registerCombatInventoryItemGrenade;
+AutoRegisterCombatObject<CombatInventoryItemThrown> registerCombatInventoryItemThrown;
+AutoRegisterCombatObject<CombatInventoryItemShield> registerCombatInventoryItemShield;
+AutoRegisterCombatObject<CombatInventoryItemOneHandedBlock> registerCombatInventoryItemOneHandedBlock;
+AutoRegisterCombatObject<CombatInventoryItemTorch> registerCombatInventoryItemTorch;
+
+}  // namespace

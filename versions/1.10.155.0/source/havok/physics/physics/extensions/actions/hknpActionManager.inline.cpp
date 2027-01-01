@@ -1,14 +1,22 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpActionManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpActionManager;
+class __declspec(dllexport) hknpWorld;
 
 #include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/bitfield/hkbitfield.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/util/hkmemutil.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
+#include "havok/physics/physics/dynamics/world/hknpworld.h"
+#include "havok/physics/physics/extensions/actions/hknpactionmanager.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
@@ -16,10 +24,10 @@ class __declspec(dllexport) hknpActionManager;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"
 #include "havok/source/physics/physics/extensions/actions/hknpactionmanager.h"
 

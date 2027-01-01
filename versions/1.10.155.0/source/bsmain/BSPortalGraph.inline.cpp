@@ -1,20 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPortalGraph.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPortalGraphEntry;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSCompoundFrustum;
 #endif
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bscompoundfrustum.h"
 #include "bsmain/bsmultiboundroom.h"
+#include "bsmain/bsportalgraph.h"
 #include "bsmain/bsportalgraph.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::Add<BSMultiBoundRoom *>(BSMultiBoundRoom *);
 template unsigned int BSCRC32::CRC<void const *>(void const *const &, unsigned int);
@@ -94,6 +104,7 @@ template void BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::MoveItems(unsi
 template void BSTScatterTableKernel<BSTScatterTableTraits<void const *, BSCompoundFrustum *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void const *, BSCompoundFrustum *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(void const *const &, BSCompoundFrustum *const &);
 template void const *const & BSTScatterTableDefaultKVStorage<void const *, BSCompoundFrustum *>::QKey() const;
 template void const *const & BSTScatterTableEntry<void const *, BSCompoundFrustum *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template struct Emit<const BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator> & (BSPortalGraphEntry::*)(), &BSPortalGraphEntry::QRoomAccumList>;
 template BSTScatterTableEntry<void const *, BSCompoundFrustum *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<void const *, BSCompoundFrustum *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void const *, BSCompoundFrustum *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template BSCompoundFrustum *const & BSTScatterTableDefaultKVStorage<void const *, BSCompoundFrustum *>::QValue() const;
 template BSCompoundFrustum *const & BSTScatterTableEntry<void const *, BSCompoundFrustum *, ::BSTScatterTableDefaultKVStorage>::QValue() const;

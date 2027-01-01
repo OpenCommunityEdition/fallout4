@@ -73,24 +73,6 @@ hkbNode_1418bb520::hkbNode_1418bb520(int nodeType)
 }
 }   // namespace f4m_1418bb520
 
-// @f4 0x1418bb670
-// hkbNode::isValid   hkbnode.cpp:52
-namespace f4m_1418bb680 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x43];
-    unsigned char m43; // +0x43
-};
-
-
-bool hkbNode_isValid(Object* apArg1)
-{
-    return (apArg1->m43 != 0);
-}
-}   // namespace f4m_1418bb680
-
 // @f4 0x1418bb680
 // hkbNode::cloneNode   hkbnode.cpp:57
 namespace f4m_1418bb690 {
@@ -163,20 +145,6 @@ hkbNode *hkbNode::cloneNode(hkbBehaviorGraph &rootBehavior) const
   return clone;
 }
 }   // namespace f4m_1418bb690
-
-// @f4 0x1418bb7a0
-// hkbNode::createInternalState   hkbnode.cpp:145
-namespace f4m_1418bb7b0 {
-struct Obj_1418bb7b0
-{
-    void* hkbNode_createInternalState();
-};
-
-void* Obj_1418bb7b0::hkbNode_createInternalState()
-{
-    return 0;
-}
-}   // namespace f4m_1418bb7b0
 
 // @f4 0x1418bb7b0
 // hkbNode::getActiveVariables   hkbnode.cpp:150

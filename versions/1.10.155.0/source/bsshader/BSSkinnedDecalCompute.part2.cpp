@@ -36,36 +36,3 @@ void BSSkinnedDecalCompute_InitSDM(unsigned __int64 auiArg0)
 	BSComputeShader_LoadTechniquesFromStream(v0, auiArg0);
 }
 }   // namespace f4m_1428604b0
-
-// @f4 0x142860510
-// BSSkinnedDecalCompute::ReloadShaders   bsskinneddecalcompute.cpp:40
-namespace f4m_142860520 {
-extern void* BSSkinnedDecalCompute_pSkinnedDecalCS;
-void BSComputeShader_FreeComputeShaders(void*);
-
-void BSSkinnedDecalCompute_ReloadShaders()
-{
-    BSComputeShader_FreeComputeShaders(BSSkinnedDecalCompute_pSkinnedDecalCS);
-}
-}   // namespace f4m_142860520
-
-// @f4 0x142860530
-// BSSkinnedDecalCompute::KillSDM   bsskinneddecalcompute.cpp:68
-namespace f4m_142860540 {
-extern void* BSSkinnedDecalCompute_pSkinnedDecalCS;
-void BSComputeShader_FreeComputeShaders(void*);
-
-void BSSkinnedDecalCompute_KillSDM()
-{
-    BSComputeShader_FreeComputeShaders(BSSkinnedDecalCompute_pSkinnedDecalCS);
-}
-}   // namespace f4m_142860540
-
-// @f4 0x142860550
-// BSSkinnedDecalCompute::CompileShaders   bsskinneddecalcompute.cpp:22
-namespace f4m_142860560 {
-// Does nothing (an empty override or callback).
-void BSSkinnedDecalCompute_CompileShaders()
-{
-}
-}   // namespace f4m_142860560

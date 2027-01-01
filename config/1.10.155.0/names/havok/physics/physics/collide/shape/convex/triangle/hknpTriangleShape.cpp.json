@@ -17,7 +17,6 @@
 "?createEmptyTriangleShape@hknpTriangleShape@f4m_14151e670@@SAPEAV12@M@Z": "?createEmptyTriangleShape@hknpTriangleShape@@SAPEAV1@M@Z",
 "?hkSingleton_s_instance@f4m_14151ea40@@3PEAUSource_14151ea40@1@EA": "?s_instance@?$hkSingleton@VhknpGlobals@@@@2PEAVhknpGlobals@@EA",
 "?hknpInplaceTriangleShape_ctor@f4m_14151ea40@@YAPEAUTarget_14151ea40@1@PEAU21@M@Z": "??0hknpInplaceTriangleShape@@QEAA@M@Z",
-"?hknpTriangleShape_calcSize@Obj_14151e9b0@f4m_14151e9b0@@QEAAHXZ": "?calcSize@hknpTriangleShape@@UEBAHXZ",
 "?setVertices@hknpTriangleShape@f4m_14151e860@@QEAAXAEBVhkVector4f@@000@Z": "?setVertices@hknpTriangleShape@@QEAAXAEBVhkVector4f@@000@Z",
 "?target_14151eca0@f4m_14151eca0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpTriangleShape@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

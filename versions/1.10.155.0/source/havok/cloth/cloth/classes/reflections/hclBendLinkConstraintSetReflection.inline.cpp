@@ -3,6 +3,7 @@
 class __declspec(dllexport) hclBendLinkConstraintSet;
 
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintset.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

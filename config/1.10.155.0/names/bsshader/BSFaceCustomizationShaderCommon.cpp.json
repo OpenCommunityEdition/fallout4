@@ -1,15 +1,8 @@
 {
 "2": {
-"?BSFaceCustomizationShaderMacros_Get@f4m_1428df0d0@@YAPEAXPEAUObj@1@PEAPEAX@Z": "?Get@BSFaceCustomizationShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
-"?BSFaceCustomizationShaderMacros_GetPixelShaderID@f4m_1428df100@@YAHH@Z": "?GetPixelShaderID@BSFaceCustomizationShaderMacros@@YAII@Z",
-"?BSFaceCustomizationShaderMacros_GetShaderVersion@f4m_1428df110@@YAHH@Z": "?GetShaderVersion@BSFaceCustomizationShaderMacros@@YAIXZ",
-"?BSFaceCustomizationShaderMacros_GetVertexShaderID@f4m_1428df0f0@@YAHH@Z": "?GetVertexShaderID@BSFaceCustomizationShaderMacros@@YAII@Z",
 "?BSFaceCustomizationShaderPixelConstants_GetSize@f4m_1428df060@@YAHH@Z": "?GetSize@BSFaceCustomizationShaderPixelConstants@@YAIII@Z",
-"?BSFaceCustomizationShaderPixelConstants_GetString@f4m_1428df010@@YAPEBDI@Z": "?GetString@BSFaceCustomizationShaderPixelConstants@@YAPEBDI@Z",
 "?BSFaceCustomizationShaderSamplers_GetString@f4m_1428df080@@YAPEBDI@Z": "?GetString@BSFaceCustomizationShaderSamplers@@YAPEBDI@Z",
-"?BSFaceCustomizationShaderVertexConstants_GetSize@f4m_1428deff0@@YAII@Z": "?GetSize@BSFaceCustomizationShaderVertexConstants@@YAII@Z",
 "?BSFaceCustomizationShaderVertexConstants_GetString@f4m_1428defc0@@YAPEBDI@Z": "?GetString@BSFaceCustomizationShaderVertexConstants@@YAPEBDI@Z",
-"?DAT_14309e7d0@f4m_1428df010@@3QBDB": "??_C@_0EA@DKHCAEMB@Add?9your?9constant?9to?9BSDFLightSh@",
 "?DAT_14309fae0@f4m_1428defc0@@3QBDB": "??_C@_0EL@BEBHNECP@Add?9your?9constant?9to?9BSFaceCusto@",
 "?DAT_14309fbc0@f4m_1428df080@@3QBDB": "??_C@_0EE@EALLILJM@Add?9your?9constant?9to?9BSFaceCusto@"
 }

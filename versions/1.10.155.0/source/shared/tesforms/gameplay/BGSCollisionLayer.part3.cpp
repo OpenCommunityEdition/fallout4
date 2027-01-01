@@ -499,18 +499,6 @@ void BGSCollisionLayer::BGSCollisionLayer_ClearData()
 }
 }   // namespace f4m_1404a7290
 
-// @f4 0x1404a72b0
-// BGSCollisionLayer::SetDelete   bgscollisionlayer.cpp:167
-namespace f4m_1404a72c0 {
-void TESForm_SetDelete();
-
-void BGSCollisionLayer_SetDelete(void)
-{
-    TESForm_SetDelete();
-    return;
-}
-}   // namespace f4m_1404a72c0
-
 // @f4 0x1404a72c0
 // BGSCollisionLayer::GenerateBitField   bgscollisionlayer.cpp:156
 namespace f4m_1404a72d0 {

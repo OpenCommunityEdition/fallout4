@@ -5,6 +5,7 @@ struct __declspec(dllexport) hkSubString;
 class __declspec(dllexport) hkXmlLexAnalyzer;
 class __declspec(dllexport) hkParserBuffer;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/substring/hksubstring.h"

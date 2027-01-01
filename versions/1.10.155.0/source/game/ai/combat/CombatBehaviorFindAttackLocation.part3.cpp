@@ -2164,27 +2164,6 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathi
 }
 }   // namespace f4m_141114750
 
-// @f4 0x1411153f0
-// CombatInventory::QAdjustedOptimalMaxRange   combatinventory.h:131
-namespace f4m_141115400 {
-struct Obj_141115400 {
-    uint8_t unk00[0x1b8];
-    float unk1b8;
-    uint8_t unk1bc[0x20];
-    float unk1dc;
-};
-
-extern "C" float CombatInventory_QAdjustedOptimalMaxRange(Obj_141115400* self)
-{
-    float a = self->unk1dc;
-    float b = self->unk1b8;
-    if (b < a) {
-        a = b;
-    }
-    return a;
-}
-}   // namespace f4m_141115400
-
 // @f4 0x141116630
 // CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::Search   combattunnelpath.inl:103
 namespace f4m_141116640 {

@@ -21,7 +21,6 @@
 "?hkMapBase_clearAndDeallocate@f4m_141fcd3d0@@YAXPEAX0@Z": "?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?hkMapBase_ctor@f4m_141fcd3b0@@YAXPEAX@Z": "??0?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@PEAXH@Z",
 "?hkMapBase_dtor@f4m_141fcd3d0@@YAXPEAX@Z": "??1?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@XZ",
-"?hkMath_min2@f4m_141fcd350@@YAHHH@Z": "hkMath::min2<int,int>",
 "?hkbRealToIntMap_ctor@f4m_141fcd3b0@@YAPEAXPEAX@Z": "??0hkbRealToIntMap@@QEAA@PEAXH@Z",
 "?hkbRealToIntMap_dtor@f4m_141fcd3d0@@YAXPEAX@Z": "??1hkbRealToIntMap@@QEAA@XZ",
 "?setRealTrackData@hkbRagdollModifierUtils@f4m_141fcd310@@CAXAEAVhkbGeneratorOutput@2@HM@Z": "?setRealTrackData@hkbRagdollModifierUtils@@CAXAEAVhkbGeneratorOutput@@HM@Z",

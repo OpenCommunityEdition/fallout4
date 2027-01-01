@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSPlatform { struct __declspec(dllexport) BSEventLogInfo; }
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsstring.h"
 #include "bsplatform/bsbnetlogger.h"
 

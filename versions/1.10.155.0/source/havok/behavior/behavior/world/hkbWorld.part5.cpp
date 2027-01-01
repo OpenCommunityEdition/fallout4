@@ -8,99 +8,6 @@
 #include <windows.h>
 #include <Windows.h>
 
-// @f4 0x1418c1e00
-// hkbWorld::getUp   hkbworld.cpp:154
-namespace f4m_1418c1e10 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xe0];
-    unsigned char me0; // +0xe0
-};
-
-
-void* hkbWorld_getUp(Object* apArg1)
-{
-    return &apArg1->me0;
-}
-}   // namespace f4m_1418c1e10
-
-// @f4 0x1418c1e10
-// hkbWorld::setUp   hkbworld.cpp:159
-namespace f4m_1418c1e20 {
-class hkbSceneModifier;
-class hkbCharacter;
-class hkbWorldListener;
-
-// Havok's growing array: the block, the count and the capacity with its flags.
-template <class T>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Reference-counted pointer.
-template <class T>
-class hkRefPtr
-{
-public:
-    T* m_ptr;
-};
-
-// The header every Havok reference-counted object carries.
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    short m_referenceCount;            // 0x08
-    unsigned short m_memSizeAndFlags;  // 0x0a
-};
-
-// Symbol names and their ids, as the behaviour linker keeps them.
-class hkbSymbolLinker
-{
-public:
-    ~hkbSymbolLinker();
-
-    void* m_symbols;         // 0x00
-    int m_symbolCount;       // 0x08
-    int m_symbolCapacity;    // 0x0c
-    void* m_mapData;         // 0x10
-    int m_mapSize;           // 0x18
-    int m_mapCapacity;       // 0x1c
-    void* m_cache;           // 0x20
-};
-
-// Four-float vector of the SSE build the behaviour world keeps its directions in.
-typedef __m128 hkVector4f;
-
-class hkbWorld : public hkReferencedObject
-{
-public:
-    void setUp(const hkVector4f& up);
-
-    hkArray<hkRefPtr<hkbSceneModifier> > m_sceneModifiers;  // 0x10
-    hkArray<hkbCharacter*> m_characters;                    // 0x20
-    hkArray<hkbWorldListener*> m_listeners;                 // 0x30
-    hkbSymbolLinker m_eventLinker;                          // 0x40
-    hkbSymbolLinker m_variableLinker;                       // 0x68
-    hkbSymbolLinker m_attributeLinker;                      // 0x90
-    hkbSymbolLinker m_characterPropertyLinker;              // 0xb8
-    hkVector4f m_up;                                        // 0xe0
-};
-
-// src: PC_PDB_2019 0x1418c1e20
-void hkbWorld::setUp(const hkVector4f& up)
-{
-    m_up = up;
-}
-}   // namespace f4m_1418c1e20
-
 // @f4 0x1418c1e30
 // hkbWorld::addCharacter   hkbworld.cpp:192
 namespace f4m_1418c1e40 {
@@ -338,22 +245,6 @@ void hkbWorld_addListener(PtrArrayOwner_1418c2100* owner, void* value)
     array->size++;
 }
 }   // namespace f4m_1418c2100
-
-// @f4 0x1418c21b0
-// hkbWorld::getListeners   hkbworld.cpp:284
-namespace f4m_1418c21c0 {
-struct Obj_1418c21c0
-{
-    char pad[48];
-    char f;
-    void* hkbWorld_getListeners();
-};
-
-void* Obj_1418c21c0::hkbWorld_getListeners()
-{
-    return &f;
-}
-}   // namespace f4m_1418c21c0
 
 // @f4 0x1418c21c0
 // hkbWorld::step   hkbworld.cpp:396
@@ -1024,107 +915,6 @@ void hkbWorld::setPhysicsInterface(hkbPhysicsInterface* physicsInterface)
 }
 }   // namespace f4m_1418c2ad0
 
-// @f4 0x1418c2d10
-// hkbWorld::unlink   hkbworld.cpp:346
-namespace f4m_1418c2d20 {
-struct SubObject_1418c2d20;
-
-struct Owner_1418c2d20
-{
-    void* unk00;                       
-    void* unk08;                       
-    void* unk10;                       
-    void* unk18;                       
-    void* unk20;                       
-    void* unk28;                       
-    void* unk30;                       
-    void* unk38;                       
-    void* unk40;                       
-    void* unk48;                       
-    void* unk50;                       
-    void* unk58;                       
-    void* unk60;                       
-    void* unk68;                       
-    void* unk70;                       
-    void* unk78;                       
-    SubObject_1418c2d20* unk80;        
-};
-
-struct SubObject_1418c2d20
-{
-    uint64_t unk00;   
-    uint64_t unk08;   
-    uint64_t unk10;   
-    uint64_t unk18;   
-    uint64_t unk20;   
-    uint64_t unk28;   
-    uint64_t unk30;   
-    uint64_t unk38;   
-    uint64_t unk40;   
-    uint64_t unk48;   
-    uint64_t unk50;   
-    uint64_t unk58;   
-    uint64_t unk60;   
-    uint64_t unk68;   
-    uint64_t unk70;   
-    uint64_t unk78;   
-    uint64_t unk80;   
-    uint64_t unk88;   
-    uint64_t unk90;   
-    uint64_t unk98;   
-    uint64_t unka0;   
-    uint64_t unka8;   
-    uint64_t unkb0;   
-    uint64_t unkb8;   
-    uint64_t unkc0;   
-    uint64_t unkc8;   
-    uint64_t unkd0;   
-    uint64_t unkd8;   
-    uint64_t unke0;   
-    uint64_t unke8;   
-    uint64_t unkf0;   
-    uint64_t unkf8;   
-    uint64_t unk100;  
-    uint64_t unk108;  
-    uint64_t unk110;  
-    uint64_t unk118;  
-    uint64_t unk120;  
-    uint64_t unk128;  
-    uint64_t unk130;  
-    uint64_t unk138;  
-    uint64_t unk140;  
-    uint64_t unk148;  
-    uint64_t unk150;  
-    uint64_t unk158;  
-    uint64_t unk160;  
-    uint64_t unk168;  
-    uint64_t unk170;  
-    uint64_t unk178;  
-    uint64_t unk180;  
-    uint64_t unk188;  
-    uint64_t unk190;  
-    uint64_t unk198;  
-    uint64_t unk1a0;  
-    uint8_t unk1a8;   
-    uint8_t unk1a9;   
-    uint8_t unk1aa;   
-    uint8_t enabled;  
-};
-
-void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(Owner_1418c2d20* owner);
-void hkbBehaviorLinkingUtils_removeAnnotationTriggers(SubObject_1418c2d20* sub);
-
-void hkbWorld_unlink(void* unused, Owner_1418c2d20* owner)
-{
-    SubObject_1418c2d20* sub = owner->unk80;
-    if (sub != 0 && sub->enabled != 0)
-    {
-        hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(owner);
-        hkbBehaviorLinkingUtils_removeAnnotationTriggers(sub);
-    }
-}
-}   // namespace f4m_1418c2d20
-
 // @f4 0x1418c2d50
 // hkbWorld::getEventId   hkbworld.cpp:362
 namespace f4m_1418c2d60 {
@@ -1313,31 +1103,6 @@ void hkbWorld::deallocateWorkingData() {
   m_workingData = 0;
 }
 }   // namespace f4m_1418c3300
-
-// @f4 0x1418c34c0
-// hkbWorld::updateAllCharacters   hkbworld.cpp:843
-namespace f4m_1418c34d0 {
-class hkbCharacter;
-class hkbWorld;
-struct hkbContext;
-extern void hkbWorld_updateCharacter(float deltaTime, const hkbContext& context, hkbCharacter& character, hkbWorld* world);
-struct hkbContext { hkbCharacter* m_character; char pad[0x58]; };
-struct StepWorkingData { hkbContext* m_contexts; void* a; void* b; int m_numCharacters; float m_deltaTime; };
-class hkbWorld {
-public:
-    void updateAllCharacters(float deltaTime);
-    char pad[0x100];
-    StepWorkingData* m_workingData;
-};
-
-// src: PC_PDB_2019 0x1418c34d0
-void hkbWorld::updateAllCharacters(float deltaTime)
-{
-    for (int i = 0; i < m_workingData->m_numCharacters; i++) {
-        hkbWorld_updateCharacter(deltaTime, m_workingData->m_contexts[i], *m_workingData->m_contexts[i].m_character, this);
-    }
-}
-}   // namespace f4m_1418c34d0
 
 // @f4 0x1418c3550
 // hkbWorld::updateCharacter   hkbworld.cpp:851

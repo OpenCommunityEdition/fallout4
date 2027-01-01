@@ -1,0 +1,8 @@
+#include "havok/common/base/memory/tracker/layoutcalculator/handler/hktrackerqueuelayouthandler.h"
+#include "havok/common/base/memory/tracker/layoutcalculator/hktrackerlayoutcalculator.h"
+#include "havok/common/base/reflection/typetree/hktrackertypetreenode.h"
+
+unsigned __int64 hkTrackerQueueLayoutHandler::getSize(const hkTrackerTypeTreeNode *apTrackerTypeTreeNode,
+                                                      hkTrackerLayoutCalculator *apTrackerLayoutCalculator) {
+    return 24;
+}

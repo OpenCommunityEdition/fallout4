@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbLayerGenerator;
 
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/generator/blender/layer/hkblayergenerator.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

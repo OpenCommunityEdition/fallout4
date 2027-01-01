@@ -541,20 +541,6 @@ void hkpWheelConstraintData::setInBodySpace(hkVector4f const& pivotA, hkVector4f
 #pragma pop_macro("hkSse_piOver2")
 #pragma pop_macro("hkSse_signMask")
 
-// @f4 0x14192e480
-// hkpWheelConstraintData::getType   hkpwheelconstraintdata.cpp:168
-namespace f4m_14192e490 {
-struct Obj_14192e490
-{
-    int hkpWheelConstraintData_getType();
-};
-
-int Obj_14192e490::hkpWheelConstraintData_getType()
-{
-    return 9;
-}
-}   // namespace f4m_14192e490
-
 // @f4 0x14192e490
 // hkpWheelConstraintData::isValid   hkpwheelconstraintdata.cpp:157
 #pragma push_macro("HK_FORCE_INLINE")
@@ -728,25 +714,6 @@ hkBool hkpWheelConstraintData::isValid() const
 }
 }   // namespace f4m_14192e4a0
 #pragma pop_macro("HK_FORCE_INLINE")
-
-// @f4 0x14192e590
-// hkpWheelConstraintData::getConstraintInfo   hkpwheelconstraintdata.cpp:137
-namespace f4m_14192e5a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpWheelConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x150, apArg2);
-}
-}   // namespace f4m_14192e5a0
 
 // @f4 0x14192e5b0
 // hkpWheelConstraintData::getRuntimeInfo   hkpwheelconstraintdata.cpp:142

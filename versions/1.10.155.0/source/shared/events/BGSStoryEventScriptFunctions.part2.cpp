@@ -5,17 +5,6 @@
 #include "BSSpinLock.h"
 #include <new>
 
-// @f4 0x1407ee310
-// BGSStoryEventScriptFunctions::QFunctionName   bgsstoryeventscriptfunctions.cpp:31
-namespace f4m_1407ee320 {
-extern void* pEventDataFunctionNames[];
-
-void* BGSStoryEventScriptFunctions_QFunctionName(int32_t index)
-{
-    return pEventDataFunctionNames[index];
-}
-}   // namespace f4m_1407ee320
-
 // @f4 0x1407ee330
 // BGSStoryEventScriptFunctions::GetEventData   bgsstoryeventscriptfunctions.cpp:42
 namespace f4m_1407ee340 {

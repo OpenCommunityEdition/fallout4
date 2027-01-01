@@ -3,6 +3,8 @@
 class __declspec(dllexport) hknpNullShapeTagCodec;
 class __declspec(dllexport) hknpShapeTagCodec;
 
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/physics/physics/collide/shape/tagcodec/null/hknpnullshapetagcodec.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"

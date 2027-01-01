@@ -1,23 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclSkinOperatorCpu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkMatrix4f;
+class __declspec(dllexport) hclBufferUtils;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
+#include "havok/cloth/cloth/buffer/utils/hclbufferutils.h"
 #include "havok/cloth/cloth/operator/skin/hclskinoperator.h"
 #include "havok/cloth/cloth/operator/skin/hclskinoperator.local.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
+void (*phkMath_forcePrefetch_64)(const void *) = &hkMath::forcePrefetch<64>;
+void (*phkMath_forcePrefetch_16)(const void *) = &hkMath::forcePrefetch<16>;
 template void hkArrayUtil::construct<hclDualQuaternion>(hclDualQuaternion *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hclDualQuaternion>(hclDualQuaternion *, int, hkTrait::TraitBool<0>);
 template hclDualQuaternion * hkAllocateStack<hclDualQuaternion>(int, char const *);
@@ -43,11 +51,3 @@ template int hkArrayBase<hclSkinOperator::BoneInfluence>::getSize() const;
 template void hkArrayBase<hclDualQuaternion>::setSizeUnchecked(int);
 template hkBool hkLocalArray<hclDualQuaternion>::wasReallocated() const;
 template hkBool hkLocalArray<hkMatrix4f>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
-void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
-void (*phkMath_forcePrefetch_64)(const void *) = &hkMath::forcePrefetch<64>;
-void (*phkMath_forcePrefetch_16)(const void *) = &hkMath::forcePrefetch<16>;
-#endif

@@ -121,84 +121,6 @@ void MovementTweenerArbiter_dtor(uint64_t *argument1)
 }
 }   // namespace f4m_1424f6580
 
-// @f4 0x1424f6670
-// MovementTweenerArbiter::GetPipelineStage   movementtweenerarbiter.cpp:98
-namespace f4m_1424f6680 {
-extern char IMovementTweenerAgent_StageString;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* MovementTweenerArbiter_GetPipelineStage() const;
-};
-
-const void* BGSProcedureRangeExecState::MovementTweenerArbiter_GetPipelineStage() const
-{
-    return &IMovementTweenerAgent_StageString;
-}
-}   // namespace f4m_1424f6680
-
-// @f4 0x1424f6680
-// MovementTweenerArbiter::GetArbiterType   movementtweenerarbiter.cpp:108
-namespace f4m_1424f6690 {
-extern int DAT_146594760;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassArbiterType_2_destroy_typeString();
-
-void* MovementTweenerArbiter_GetArbiterType()
-{
-    if ((DAT_146594760 & 1) == 0)
-    {
-        DAT_146594760 = DAT_146594760 | 1;
-        BSFixedString_ctor(typeString_f, "Tweener Arbiter");
-        atexit_f(QClassArbiterType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1424f6690
-
-// @f4 0x1424f66e0
-// MovementTweenerArbiter::QClassArbiterType   movementtweenerarbiter.cpp:118
-namespace f4m_1424f66f0 {
-extern int DAT_146594760;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassArbiterType_2_destroy_typeString();
-
-void* MovementTweenerArbiter_QClassArbiterType()
-{
-    if ((DAT_146594760 & 1) == 0)
-    {
-        DAT_146594760 = DAT_146594760 | 1;
-        BSFixedString_ctor(typeString_f, "Tweener Arbiter");
-        atexit_f(QClassArbiterType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1424f66f0
-
-// @f4 0x1424f6740
-// MovementTweenerArbiter::GetArbiterSaveType   movementtweenerarbiter.cpp:127
-namespace f4m_1424f6750 {
-// MovementTweenerArbiter virtual slot 3: reports a fixed arbiter kind.
-unsigned char MovementTweenerArbiter_GetArbiterSaveType()
-{
-    return 4;
-}
-}   // namespace f4m_1424f6750
-
-// @f4 0x1424f6750
-// MovementTweenerArbiter::QClassArbiterSaveType   movementtweenerarbiter.cpp:135
-namespace f4m_1424f6760 {
-uint8_t MovementTweenerArbiter_QClassArbiterSaveType()
-{
-    return 4;
-}
-}   // namespace f4m_1424f6760
-
 // @f4 0x1424f6760
 // MovementTweenerArbiter::RegisterWithController   movementtweenerarbiter.cpp:143
 namespace f4m_1424f6770 {
@@ -257,35 +179,6 @@ extern "C" void MovementTweenerArbiter_RegisterWithController(FUN_1424f6770_Stru
 }
 }   // namespace f4m_1424f6770
 
-// @f4 0x1424f67b0
-// MovementTweenerArbiter::UnregisterWithController   movementtweenerarbiter.cpp:160
-namespace f4m_1424f67c0 {
-class MovementTweenerArbiter;
-
-extern const void* IMovementSetTweener_TypeString;  // an interface id
-extern const void* IMovementQueryTweener_TypeString;  // an interface id
-
-struct Registry_1424f67c0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Remove(const void* const* id);
-};
-
-// src: RTTI (slot 12 of MovementTweenerArbiter's vtable); the function's name is not known. Withdraws its two interfaces from the
-// registry kept at +0x100 and forgets the registry.
-void MovementTweenerArbiter_UnregisterWithController(MovementTweenerArbiter* object)
-{
-    Registry_1424f67c0*& registry = *reinterpret_cast<Registry_1424f67c0**>(reinterpret_cast<char*>(object) + 0x100);
-    if (registry) {
-        registry->Remove(&IMovementSetTweener_TypeString);
-        registry->Remove(&IMovementQueryTweener_TypeString);
-        registry = 0;
-    }
-}
-}   // namespace f4m_1424f67c0
-
 // @f4 0x1424f6800
 // MovementTweenerArbiter::Activate   movementtweenerarbiter.cpp:178
 namespace f4m_1424f6810 {
@@ -305,34 +198,6 @@ void MovementTweenerArbiter_Activate(MovementTweenerArbiter* object)
 }
 }   // namespace f4m_1424f6810
 
-// @f4 0x1424f6830
-// MovementTweenerArbiter::Init   movementtweenerarbiter.cpp:187
-namespace f4m_1424f6840 {
-extern "C" float NiPoint3_ZERO;
-extern "C" float DAT_145c08da4;
-extern "C" float DAT_145c08da8;
-
-struct Cls_1424f6840 {
-    uint8_t unk00[0x28];
-    float f28;
-    float f2c;
-    float f30;
-    float f34;
-    float f38;
-    float f3c;
-};
-
-extern "C" void MovementTweenerArbiter_Init(Cls_1424f6840* self)
-{
-    self->f28 = NiPoint3_ZERO;
-    self->f2c = DAT_145c08da4;
-    self->f30 = DAT_145c08da8;
-    self->f34 = NiPoint3_ZERO;
-    self->f38 = DAT_145c08da4;
-    self->f3c = DAT_145c08da8;
-}
-}   // namespace f4m_1424f6840
-
 // @f4 0x1424f6890
 // MovementTweenerArbiter::UpdateSmallDelta   movementtweenerarbiter.cpp:228
 namespace f4m_1424f68a0 {
@@ -347,16 +212,6 @@ void MovementTweenerArbiter_UpdateSmallDelta(MovementTweenerArbiter* object, cha
     MovementTweenerArbiter_Update(object, record + 0xF0, record + 0x130);
 }
 }   // namespace f4m_1424f68a0
-
-// @f4 0x1424f68b0
-// MovementTweenerArbiter::UpdateLargeDelta   movementtweenerarbiter.cpp:237
-namespace f4m_1424f68c0 {
-class MovementTweenerArbiter;
-
-void MovementTweenerArbiter_UpdateLargeDelta(MovementTweenerArbiter*)
-{
-}
-}   // namespace f4m_1424f68c0
 
 // @f4 0x1424f68c0
 // MovementTweenerArbiter::SetupTweenerForNextAnim   movementtweenerarbiter.cpp:347
@@ -1063,80 +918,6 @@ void MovementTweenerArbiter::LoadGame(BSPathingStreamRead& arStream)
 }
 }   // namespace f4m_1424f6db0
 
-// @f4 0x1424f7320
-// MovementTweenerAgent::MovementTweenerAgent   movementtweenerarbiter.cpp:37
-namespace f4m_1424f7330 {
-extern void* DAT_14302f6d8[];
-extern void* DAT_14302f750[];
-void MovementAgent_ctor(void* apThis);
-
-void** MovementTweenerAgent_ctor(void** apThis)
-{
-	MovementAgent_ctor(apThis);
-	apThis[0] = DAT_14302f6d8;
-	apThis[3] = DAT_14302f750;
-	return apThis;
-}
-}   // namespace f4m_1424f7330
-
-// @f4 0x1424f7360
-// MovementTweenerAgent::~MovementTweenerAgent   movementtweenerarbiter.cpp:42
-namespace f4m_1424f7370 {
-// IMovementTweenerAgent subobject of MovementTweenerAgent: only its vtable is touched here
-struct MovementTweenerAgent_IMovementTweenerAgent {
-    const void* const* vtable;
-};
-
-// MovementTweenerAgent: a MovementAgent (vtable at +0) implementing IMovementTweenerAgent (vtable at +0x18).  src: RTTI
-struct MovementTweenerAgent {
-    const void* const* vtable;
-    uint8_t unk08[0x10];
-    MovementTweenerAgent_IMovementTweenerAgent iface;
-};
-
-// vtables of MovementTweenerAgent and of its IMovementTweenerAgent subobject (src: RTTI)
-extern const void* const DAT_14302f6d8[];
-extern const void* const DAT_14302f750[];
-// IMovementTweenerAgent subobject destructor
-void IPipelineStageInterface_dtor(MovementTweenerAgent_IMovementTweenerAgent* iface);
-// MovementAgent base destructor
-void MovementAgent_dtor(MovementTweenerAgent* agent);
-
-// src: RTTI: destructor of MovementTweenerAgent
-void DestroyMovementTweenerAgent(MovementTweenerAgent* agent)
-{
-    agent->vtable = DAT_14302f6d8;
-    agent->iface.vtable = DAT_14302f750;
-    IPipelineStageInterface_dtor(&agent->iface);
-    MovementAgent_dtor(agent);
-}
-}   // namespace f4m_1424f7370
-
-// @f4 0x1424f73a0
-// MovementTweenerAgent::GetPipelineStageInterface   movementtweenerarbiter.cpp:49
-namespace f4m_1424f73b0 {
-extern "C" {
-    extern const void* IMovementTweenerAgent_StageString;
-}
-
-struct TargetObject
-{
-    uint8_t unk00[0x18];
-};
-
-extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(TargetObject* self, void* ptr)
-{
-    if (*(void**)ptr == IMovementTweenerAgent_StageString)
-    {
-        if (self != nullptr)
-        {
-            return (void*)((uint8_t*)self + 0x18);
-        }
-    }
-    return nullptr;
-}
-}   // namespace f4m_1424f73b0
-
 // @f4 0x1424f73c0
 // MovementTweenerAgent::GetTweenerAgentType   movementtweenerarbiter.cpp:56
 namespace f4m_1424f73d0 {
@@ -1222,44 +1003,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }
 }   // namespace f4m_1424f7900
 
-// @f4 0x1424f7af0
-// MovementTweenerAgent::`scalar deleting destructor'
-namespace f4m_1424f7b00 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// MovementTweenerAgent (src: RTTI)
-struct MovementTweenerAgent {
-    const void* const* vtable;
-    char unknown08[0x10];
-    const void* const* vtableIMovementTweenerAgent;
-};
-
-// src: RTTI vtable ??_7MovementTweenerAgent@@6B@
-extern const void* const DAT_14302f6d8[];
-// src: RTTI vtable ??_7MovementTweenerAgent@@6BIMovementTweenerAgent@@@
-extern const void* const DAT_14302f750[];
-void IPipelineStageInterface_dtor(void* object);
-void MovementAgent_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the MovementTweenerAgent vtable)
-MovementTweenerAgent* MovementTweenerAgent_ScalarDeletingDestructor(MovementTweenerAgent* object, uint32_t flags)
-{
-    object->vtable = DAT_14302f6d8;
-    object->vtableIMovementTweenerAgent = DAT_14302f750;
-    IPipelineStageInterface_dtor(&object->vtableIMovementTweenerAgent);
-    MovementAgent_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1424f7b00
-
 // @f4 0x1424f7b70
 // MovementTweenerArbiter::`scalar deleting destructor'
 namespace f4m_1424f7b80 {
@@ -1319,42 +1062,6 @@ void InitializeIMovementQueryTweenerFixedString()
 }
 }   // namespace f4m_142b3a090
 
-// @f4 0x142b3a270
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3a280 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3a280
-
-// @f4 0x142b3a290
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3a2a0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3a2a0
-
-// @f4 0x142b3a2b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3a2c0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3a2c0
-
 // @f4 0x142c025a0
 // `dynamic atexit destructor for 'IMovementTweenerAgent::StageString''
 namespace f4m_142c025b0 {
@@ -1390,14 +1097,3 @@ void destroy_autoRegisterMovementTweenerArbiter()
     DAT_146594750 = &DAT_14302ed88;
 }
 }   // namespace f4m_142c025d0
-
-// @f4 0x142c02620
-// `MovementTweenerArbiter::QClassArbiterType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c02630 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassArbiterType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c02630

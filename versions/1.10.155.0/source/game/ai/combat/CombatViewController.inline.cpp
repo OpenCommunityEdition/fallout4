@@ -7,9 +7,17 @@ class __declspec(dllexport) CombatViewControllerStandard;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) AITimer;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/aitimer.h"
@@ -22,6 +30,7 @@ class __declspec(dllexport) AITimer;
 
 template CombatPtr::operator CombatViewControllerPath *() const;
 template CombatDelegate<void (CombatPathStateChangeEvent const &)> CombatDelegateUtilities::CombatDelegateFactory1<CombatViewControllerPath, void, CombatPathStateChangeEvent const &>::CreateDelegate<&CombatViewControllerPath::ProcessEvent>(CombatViewControllerPath *);
+template CombatDelegateUtilities::CombatDelegateFactory1<CombatViewControllerPath, void, CombatPathStateChangeEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatViewControllerPath, void, CombatPathStateChangeEvent const &>(void (CombatViewControllerPath::*)(CombatPathStateChangeEvent const &));
 template AutoRegisterCombatObject<CombatViewControllerGlance>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatViewControllerPath>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatViewControllerStandard>::AutoRegisterCombatObject();
@@ -46,6 +55,9 @@ template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerStandard, Com
 template BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>::~BSTDerivedCreator();
+template CombatObjectBase * BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>::Create() const;
 template void BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>::Destroy(CombatObjectBase const *) const;

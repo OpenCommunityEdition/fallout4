@@ -8,36 +8,6 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141db9980
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_141db9990 {
-// Clears the top bit of each 32-bit lane of the vector (the absolute value of four floats) and returns it.
-__m128i hkMath_quadFabs(const __m128i* value)
-{
-    return _mm_srli_epi32(_mm_slli_epi32(*value, 1), 1);
-}
-}   // namespace f4m_141db9990
-
-// @f4 0x141db99a0
-// bhkStream::SetSaveTargetLayout   bhkstream.cpp:24
-namespace f4m_141db99b0 {
-extern unsigned int DAT_1465442c0;
-void bhkStream_SetSaveTargetLayout(unsigned int value)
-{
-    DAT_1465442c0 = value;
-}
-}   // namespace f4m_141db99b0
-
-// @f4 0x141db99b0
-// bhkStream::GetSaveTargetLayout   bhkstream.cpp:28
-namespace f4m_141db99c0 {
-extern unsigned int DAT_1465442c0;
-unsigned int bhkStream_GetSaveTargetLayout()
-{
-    return DAT_1465442c0;
-}
-}   // namespace f4m_141db99c0
-
 // @f4 0x141db99c0
 // bhkStream::SaveBinary   bhkstream.cpp:39
 namespace f4m_141db99d0 {

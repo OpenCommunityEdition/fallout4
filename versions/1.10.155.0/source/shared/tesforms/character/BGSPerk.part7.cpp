@@ -13,36 +13,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x14056f2c0
-// PerkAdded::RegisterSink   bgsperk.cpp:101
-namespace f4m_14056f2d0 {
-struct Object;
-struct Owner;
-Owner* PerkAdded_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void PerkAdded_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(PerkAdded_QEventSource(object), object);
-}
-}   // namespace f4m_14056f2d0
-
-// @f4 0x14056f2f0
-// PerkAdded::UnregisterSink   bgsperk.cpp:106
-namespace f4m_14056f300 {
-struct Object;
-struct Owner;
-Owner* PerkAdded_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void PerkAdded_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(PerkAdded_QEventSource(object), object);
-}
-}   // namespace f4m_14056f300
-
 // @f4 0x14056f320
 // PerkAdded::NotifyOfAddedPerk   bgsperk.cpp:111
 namespace f4m_14056f330 {
@@ -66,26 +36,6 @@ void PerkAdded_NotifyOfAddedPerk(void* owner, void* value, uint8_t kind)
     BSTEventSource_Notify(PerkAdded_QEventSource(), &key);
 }
 }   // namespace f4m_14056f330
-
-// @f4 0x14056f520
-// BGSPerkEntry::SetParent   bgsperk.cpp:237
-namespace f4m_14056f530 {
-// Does nothing (an empty override or callback).
-void BGSPerkEntry_SetParent()
-{
-}
-}   // namespace f4m_14056f530
-
-// @f4 0x14056f530
-// BGSPerkEntry::GetID   bgsperk.cpp:244
-namespace f4m_14056f540 {
-class BGSPerkEntry;
-
-unsigned int BGSPerkEntry_GetID(const BGSPerkEntry*)
-{
-    return 0xffffu;
-}
-}   // namespace f4m_14056f540
 
 // @f4 0x14056f540
 // QuestPerkEntryData::LoadFrom   bgsperk.cpp:1391
@@ -873,119 +823,6 @@ void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, void* pArg)
 }
 }   // namespace f4m_14056ff20
 
-// @f4 0x140570220
-// BGSEntryPointPerkEntry::SetParent   bgsperk.cpp:726
-namespace f4m_140570230 {
-// Sets the entry's perk, and the perk of its function data when it has one.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSPerk)
-class BGSPerk;
-
-// src: RTTI (BGSEntryPointFunctionData)
-class BGSEntryPointFunctionData
-{
-public:
-    virtual ~BGSEntryPointFunctionData();
-    void BGSEntryPointFunctionData_SetParentPerk(BGSPerk* perk);   // sets the data's perk
-};
-
-// src: RTTI (BGSPerkEntry)
-class BGSPerkEntry
-{
-public:
-    virtual ~BGSPerkEntry();
-
-    unsigned char unknown008[0x10];
-};
-
-// src: RTTI (BGSEntryPointPerkEntry); the function data and perk fields are named in our own words
-class BGSEntryPointPerkEntry : public BGSPerkEntry
-{
-public:
-    void BGSEntryPointPerkEntry_SetParent(BGSPerk* newPerk);
-
-    BGSEntryPointFunctionData* functionData;   // 018
-    unsigned char unknown020[0x8];
-    BGSPerk* perk;                             // 028
-};
-
-void BGSEntryPointPerkEntry::BGSEntryPointPerkEntry_SetParent(BGSPerk* newPerk)
-{
-    perk = newPerk;
-    if (functionData)
-        functionData->BGSEntryPointFunctionData_SetParentPerk(newPerk);
-}
-}   // namespace f4m_140570230
-
-// @f4 0x140570240
-// BGSEntryPointPerkEntry::GetID   bgsperk.cpp:736
-namespace f4m_140570250 {
-// The ID of the entry's function data, or 0xFFFF without function data.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSPerk)
-class BGSPerk;
-
-// src: RTTI (BGSEntryPointFunctionData)
-class BGSEntryPointFunctionData
-{
-public:
-    virtual ~BGSEntryPointFunctionData();
-    uint16_t BGSEntryPointFunctionData_GetID() const;   // the data's ID
-};
-
-// src: RTTI (BGSPerkEntry)
-class BGSPerkEntry
-{
-public:
-    virtual ~BGSPerkEntry();
-
-    unsigned char unknown008[0x10];
-};
-
-// src: RTTI (BGSEntryPointPerkEntry); the function data and perk fields are named in our own words
-class BGSEntryPointPerkEntry : public BGSPerkEntry
-{
-public:
-    uint16_t BGSEntryPointPerkEntry_GetID() const;
-
-    BGSEntryPointFunctionData* functionData;   // 018
-    unsigned char unknown020[0x8];
-    BGSPerk* perk;                             // 028
-};
-
-uint16_t BGSEntryPointPerkEntry::BGSEntryPointPerkEntry_GetID() const
-{
-    if (functionData)
-        return functionData->BGSEntryPointFunctionData_GetID();
-    return 0xFFFF;
-}
-}   // namespace f4m_140570250
-
-// @f4 0x140570260
-// BGSEntryPointPerkEntry::SetConditionParams   bgsperk.cpp:769
-namespace f4m_140570270 {
-struct Record_140570270
-{
-    unsigned __int64 field00, field08;
-    unsigned char index;
-};
-
-extern void BGSEntryPoint_SetConditionParams(int index, void* context, void* const* values);
-
-void BGSEntryPointPerkEntry_SetConditionParams(const Record_140570270* record, void* context, void* const* values)
-{
-    BGSEntryPoint_SetConditionParams(record->index, context, values);
-}
-}   // namespace f4m_140570270
-
 // @f4 0x140570270
 // BGSEntryPointPerkEntry::ApplyPerkEntry   bgsperk.cpp:745
 namespace f4m_140570280 {
@@ -1148,24 +985,6 @@ void PerkRankData_LoadFrom(PackedResult* out, Reader* reader)
 }
 }   // namespace f4m_140570360
 
-// @f4 0x1405703c0
-// PerkRankData::operator==   bgsperk.cpp:173
-namespace f4m_1405703d0 {
-struct Key
-{
-    uint64_t unknown000;
-    uint8_t unknown008;
-};
-
-bool PerkRankData_op_equals(const Key* left, const Key* right)
-{
-    uint64_t value = right->unknown000;
-    if (left->unknown000 == value && left->unknown008 == right->unknown008)
-        return true;
-    return false;
-}
-}   // namespace f4m_1405703d0
-
 // @f4 0x1405704b0
 // BGSPerk::~BGSPerk   bgsperk.cpp:790
 namespace f4m_1405704c0 {
@@ -1263,17 +1082,6 @@ void BGSPerk_dtor(BGSPerk* perk)
     TESForm_dtor(perk);
 }
 }   // namespace f4m_1405704c0
-
-// @f4 0x140570570
-// BGSPerk::Init   bgsperk.cpp:496
-namespace f4m_140570580 {
-extern uint8_t DAT_143713f10;
-void* MainStatus_RegisterForStageEvents(void*);
-
-void* BGSPerk_Init(void) {
-    return MainStatus_RegisterForStageEvents(&DAT_143713f10);
-}
-}   // namespace f4m_140570580
 
 // @f4 0x140570590
 // BGSPerk::Kill   bgsperk.cpp:506
@@ -1410,50 +1218,6 @@ void BGSPerk::ValidatePerkChains()
     }
 }
 }   // namespace f4m_140570610
-
-// @f4 0x1405706a0
-// BGSPerk::InitializeData   bgsperk.cpp:796
-namespace f4m_1405706b0 {
-// Sets a perk form's data to its defaults: one rank, playable, no next perk and no sound.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-class BGSSoundDescriptorForm;
-
-struct PerkData
-{
-    bool trait;
-    int8_t level;
-    int8_t numRanks;
-    bool playable;
-    bool hidden;
-};
-
-// src: RTTI (BGSPerk)
-class BGSPerk
-{
-public:
-    void BGSPerk_InitializeData();
-
-    unsigned char unknown000[0x58];
-    PerkData data;
-    unsigned char unknown05D[0x23];
-    BGSPerk* nextPerk;
-    BGSSoundDescriptorForm* sound;
-};
-
-void BGSPerk::BGSPerk_InitializeData()
-{
-    data.trait = false;
-    data.level = 0;
-    data.numRanks = 1;
-    data.playable = true;
-    data.hidden = false;
-    nextPerk = 0;
-    sound = 0;
-}
-}   // namespace f4m_1405706b0
 
 // @f4 0x1405706d0
 // BGSPerk::ClearData   bgsperk.cpp:812
@@ -2006,39 +1770,6 @@ void BGSPerk_GetIsPlayable(int64_t argument1)
 }
 }   // namespace f4m_140570ea0
 
-// @f4 0x140570f90
-// BGSPerk::PerkEntryRankSortFunction   bgsperk.cpp:1142
-namespace f4m_140570fa0 {
-struct CompareItem_140570fa0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual int unk20();
-    uint8_t priority;   
-    uint8_t subPriority; 
-};
-
-int BGSPerk_PerkEntryRankSortFunction(CompareItem_140570fa0* a, CompareItem_140570fa0* b)
-{
-    if (a->priority < b->priority)
-        return -1;
-    if (a->priority > b->priority)
-        return 1;
-    if (a->subPriority > b->subPriority)
-        return -1;
-    if (a->subPriority < b->subPriority)
-        return 1;
-    int va = a->unk20();
-    int vb = b->unk20();
-    if (va < vb)
-        return -1;
-    va = a->unk20();
-    vb = b->unk20();
-    return va > vb ? 1 : 0;
-}
-}   // namespace f4m_140570fa0
-
 // @f4 0x140571040
 // BGSPerk::PerkEntryPrioritySortFunction   bgsperk.cpp:1164
 namespace f4m_140571050 {
@@ -2487,89 +2218,6 @@ void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aS
 }
 }   // namespace f4m_140571690
 
-// @f4 0x140571730
-// BGSPerk::FindPerkInRanksVisitor::operator()   bgsperk.cpp:121
-namespace f4m_140571740 {
-uint32_t BGSPerk_FindPerkInRanksVisitor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-        if (!(value2 != value1)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
-            return 0;
-        }
-        return 1;
-    }
-    return 1;
-}
-}   // namespace f4m_140571740
-
-// @f4 0x140571760
-// BGSPerk::AddPerkVisitor::operator()   bgsperk.cpp:139
-namespace f4m_140571770 {
-struct Manager140571770;
-
-extern Manager140571770* TaskQueueInterface_pInstance;
-
-struct Owner140571770 {
-    uint8_t unk00[0x5a];
-    uint8_t maxLevel;
-};
-
-struct Source140571770 {
-    void* unk00;
-    void* target;
-    Owner140571770* owner;
-    uint8_t level;
-    bool changed;
-};
-
-struct Record140571770 {
-    Owner140571770* owner;
-    uint8_t level;
-};
-
-void TaskQueueInterface_QueueApplyPerk(Manager140571770* manager, void* target, Owner140571770* owner, uint8_t oldLevel, uint8_t newLevel);
-
-// Moves the record to the source's level when it belongs to the same owner and the level is allowed.
-uint32_t BGSPerk_AddPerkVisitor_op_call(Source140571770* source, Record140571770* record)
-{
-    if (record && record->owner == source->owner && record->level != source->level &&
-        source->level <= source->owner->maxLevel) {
-        TaskQueueInterface_QueueApplyPerk(TaskQueueInterface_pInstance, source->target, source->owner, record->level, source->level);
-        record->level = source->level;
-        source->changed = true;
-        return 0;
-    }
-    return 1;
-}
-}   // namespace f4m_140571770
-
-// @f4 0x1405717e0
-// BGSPerk::ApplyPerksVisitor::operator()   bgsperk.cpp:161
-namespace f4m_1405717f0 {
-uint64_t TaskQueueInterface_QueueApplyPerk(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
-
-extern uint64_t TaskQueueInterface_pInstance;
-
-uint32_t BGSPerk_ApplyPerksVisitor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (arg2 == 0) {
-        return 1;
-    }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (value1 == 0) {
-        return 1;
-    }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value4 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueApplyPerk(value4, value3, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
-    return 1;
-}
-}   // namespace f4m_1405717f0
-
 // @f4 0x140571880
 // PerkAdded::`anonymous namespace'::QEventSource   bgsperk.cpp:94
 namespace f4m_140571890 {
@@ -2618,23 +2266,6 @@ BSTEventSource_140571890* GetEventSource_140571890()
 }
 }   // namespace f4m_140571890
 
-// @f4 0x140571a30
-// <lambda_1e33c37cc625901f499a857be07c8619>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140571a40 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_1e33c37c_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140571a40
-
 // @f4 0x140571ab0
 // <lambda_483b34115f5e5d3aee36ec18f8f02e5b>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140571ac0 {
@@ -2655,34 +2286,6 @@ bool lambda_483b3411_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_140571ac0
-
-// @f4 0x140571c30
-// <lambda_41a1a38055b24380b755dfc123e7afdd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140571c40 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_41a1a380_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140571c40
-
-// @f4 0x140571c50
-// <lambda_41a1a38055b24380b755dfc123e7afdd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140571c60 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_41a1a380(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140571c60
 
 // @f4 0x140571c80
 // <lambda_c4dbb8ce8e04ee78b7382d52110486c7>::operator()   bsqueuedresourcecollection.h:251
@@ -3331,144 +2934,6 @@ void BSTEventSource_dtor(Object* object) {
 }
 }   // namespace f4m_140572c30
 
-// @f4 0x140572e80
-// `anonymous namespace'::ApplyPerkEntryPointsVisitor::operator()   bgsperk.cpp:897
-namespace f4m_140572e90 {
-class Node_140572e90
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual int32_t GetType();                 // 0x20
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Attach(void* value);          // 0x58
-
-    uint8_t depth;              // 0x08
-};
-
-// Visit callback: attaches the value to direct children (one level deeper) of type 2.
-struct AttachVisitor_140572e90
-{
-    uint32_t ApplyPerkEntryPointsVisitor_op_call(Node_140572e90* node);
-
-    void* value;                // 0x00
-    uint8_t depth;              // 0x08
-};
-
-uint32_t AttachVisitor_140572e90::ApplyPerkEntryPointsVisitor_op_call(Node_140572e90* node)
-{
-    if (node && node->depth + 1 == depth && node->GetType() == 2)
-        node->Attach(value);
-    return 1;
-}
-}   // namespace f4m_140572e90
-
-// @f4 0x140572ed0
-// `anonymous namespace'::ApplyPerkVisitor::operator()   bgsperk.cpp:849
-namespace f4m_140572ee0 {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
-
-uint64_t ApplyPerkVisitor_op_call(uint64_t *argument1,int64_t *argument2)
-
-
-
-{
-
-  if (argument2 != (int64_t *)0x0) {
-
-    if (*(uint8_t *)(argument2 + 1) + 1 == (uint32_t)*(uint8_t *)(argument1 + 1)) {
-
-      (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x60)))((uint64_t)(argument2), (uint64_t)(*argument1));
-
-      return 1;
-
-    }
-
-    if (*(uint8_t *)(argument2 + 1) + 1 == (uint32_t)*(uint8_t *)((int64_t)argument1 + 9)) {
-
-      (*reinterpret_cast<const StoredCallback2*>((*argument2 + 0x58)))((uint64_t)(argument2), (uint64_t)(*argument1));
-
-    }
-
-  }
-
-  return 1;
-
-}
-}   // namespace f4m_140572ee0
-
-// @f4 0x140572f20
-// `anonymous namespace'::InitItemsPerkVisitor::operator()   bgsperk.cpp:827
-namespace f4m_140572f30 {
-struct Object
-{
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030(uint64_t value) = 0;
-};
-
-struct Source
-{
-    uint64_t unknown000;
-};
-
-uint32_t InitItemsPerkVisitor_op_call(Source* source, Object* object)
-{
-    if (object != NULL)
-    {
-        object->unknown030(source->unknown000);
-    }
-    return 1;
-}
-}   // namespace f4m_140572f30
-
-// @f4 0x140572f50
-// `anonymous namespace'::RemovePerkVisitor::operator()   bgsperk.cpp:877
-namespace f4m_140572f60 {
-struct Object
-{
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
-    virtual void unknown048() = 0;
-    virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(void* value) = 0;
-};
-
-struct Owner
-{
-    void* unknown000;
-};
-
-int RemovePerkVisitor_op_call(Owner* owner, Object* object)
-{
-    if (object != NULL)
-    {
-        object->unknown060(owner->unknown000);
-    }
-    return 1;
-}
-}   // namespace f4m_140572f60
-
 // @f4 0x140572fa0
 // TESCondition::`vector deleting destructor'
 namespace f4m_140572fb0 {
@@ -3657,30 +3122,6 @@ void* MainStatusHandler_scalar_deleting_destructor(PolymorphicObject* object, ui
 }
 }   // namespace f4m_140573330
 
-// @f4 0x140573f80
-// `anonymous namespace'::MainStatusHandler::ProcessEvent   bgsperk.cpp:78
-namespace f4m_140573f90 {
-void BGSPerk_ValidatePerkChains(void* object, const uint32_t& value);
-
-int MainStatusHandler_ProcessEvent(void* object, const uint32_t& value)
-{
-    if (value == 2)
-        BGSPerk_ValidatePerkChains(object, value);
-    return 0;
-}
-}   // namespace f4m_140573f90
-
-// @f4 0x1429d4040
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429d4050 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d4050
-
 // @f4 0x1429d4050
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429d4060 {
@@ -3702,19 +3143,6 @@ void init_ConditionLock()
     DAT_1459da654 = 0;
 }
 }   // namespace f4m_1429d4070
-
-// @f4 0x1429d40c0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d40d0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d40d0
 
 // @f4 0x1429d4140
 // `anonymous namespace'::`dynamic initializer for 'sPerkFactory''   bgsperk.cpp:53
@@ -3757,48 +3185,6 @@ int RegisterExitDestructor_MainStatusHandler()
     return atexit_f(destroy_theMainStatusHandler);
 }
 }   // namespace f4m_1429d4190
-
-// @f4 0x1429d4190
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d41a0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459da674;
-extern float DAT_1459da678;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459da674 = fBS2HkScaleSC_f;
-	DAT_1459da678 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d41a0
-
-// @f4 0x1429d41c0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d41d0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459da664;
-extern float DAT_1459da668;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459da664 = fHk2BSScaleSC;
-	DAT_1459da668 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d41d0
-
-// @f4 0x142b6d600
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b6d610 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b6d610
 
 // @f4 0x142b6d610
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

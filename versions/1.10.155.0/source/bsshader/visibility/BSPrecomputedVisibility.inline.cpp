@@ -17,9 +17,12 @@ namespace Umbra { class __declspec(dllexport) OcclusionBuffer; }
 #include "bsmain/iomanager.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bspreculledobjects.h"
 #include "bsshader/visibility/bsprecomputedvisibility.h"
+#include "bsshader/visibility/bsprecomputedvisibility.local.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -28,7 +31,15 @@ namespace Umbra { class __declspec(dllexport) OcclusionBuffer; }
 #include "sdk/umbra/interface/umbradefs.hpp"
 #ifdef BETAVERSION
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int AddUnique<Umbra::Tome const *, BSScrapArrayAllocator>(BSTArray<Umbra::Tome const *, BSScrapArrayAllocator> &, Umbra::Tome const *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy> *, unsigned int, NiAVObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor &);
@@ -170,6 +181,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiAVObje
 template char const * BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::PageEnd(BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::Page const *);
 template unsigned int BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::QAllocSize() const;
 template void * BSTSingletonSDMOpStaticBuffer<BSPrecomputedVisibility::MultiCellVisibilityData>::QBuffer();
+template struct Emit<unsigned int (BSFadeNode::FlattenedGeometryData::*)() const, &BSFadeNode::FlattenedGeometryData::QFlags>;
 template NiAVObject *const & BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>::QKey() const;
 template NiAVObject *const & BSTSetKeyValuePolicy<NiAVObject *, NiAVObject *>::QKey() const;
 template unsigned int BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::QSize() const;

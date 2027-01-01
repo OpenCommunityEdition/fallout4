@@ -13,8 +13,11 @@ class __declspec(dllexport) BSPrecisionTimer;
 #include "bscore/bsstring.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bscore/bstscattertable.h"
 #include "bsmenu/bsguioverlay.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/debug/overlay/basicoverlay.h"
 #include "shared/formcomponents/tesform.h"
 #endif
 
@@ -57,8 +60,10 @@ template void BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::Init();
 template unsigned __int64 BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template char const * BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::QString() const;
 template int BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
+template bool BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
 template void BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
+template int BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
 template void std::basic_ifstream<char, std::char_traits<char>>::_Assign_rv(std::basic_ifstream<char, std::char_traits<char>> &&);
 template bool std::_Func_class<TESForm *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template bool std::_Func_class<void, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;

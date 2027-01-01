@@ -8,58 +8,6 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 
-// @f4 0x141b96510
-// NiExtraData::CreateObject   niextradata.cpp:321
-namespace f4m_141b96520 {
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager* mgr, uint32_t* state);
-extern void NiObject_ctor(void* obj);
-extern void BSFixedString_ctor(void* str);
-
-extern __declspec(thread) int32_t etMemContextS;
-
-struct AutoMemContext {
-    int32_t prev;
-    AutoMemContext(int32_t ctx) : prev(etMemContextS) { etMemContextS = ctx; }
-    ~AutoMemContext() { etMemContextS = prev; }
-};
-
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
-class __declspec(novtable) NiObject {
-public:
-    NiObject() { NiObject_ctor(this); }
-    virtual ~NiObject();
-    uint32_t refCount;
-};
-
-class NiExtraData : public NiObject {
-public:
-    BSFixedString name;
-
-    NiExtraData() {}
-
-    static NiObject* CreateObject();  // src: RTTI
-};
-
-NiObject* NiExtraData::CreateObject() {
-    AutoMemContext ctx(0x3c);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* mem = DAT_1438cc980.Allocate(sizeof(NiExtraData), 0, false);
-    if (mem) {
-        return new (mem) NiExtraData();
-    }
-    return nullptr;
-}
-}   // namespace f4m_141b96520
-
 // @f4 0x141b966f0
 // NiExtraDataContainer::Clone   niextradata.cpp:30
 namespace f4m_141b96700 {

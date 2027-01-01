@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSArtObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bsmain/bsmodeldb.h"
@@ -9,6 +11,7 @@
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

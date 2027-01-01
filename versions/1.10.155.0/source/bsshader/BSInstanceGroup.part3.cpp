@@ -675,47 +675,6 @@ extern "C" void BSInstanceGroupPass_Render_2(FUN_1428a20e0_Struct* self)
 }
 }   // namespace f4m_1428a20e0
 
-// @f4 0x1428a2130
-// <lambda_ebe87d63fef5d22a71006c637487114d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428a2140 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_ebe87d63_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1428a2140
-
-// @f4 0x1428a21c0
-// <lambda_acb57a9124adaf73f985694492e58fbc>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428a21d0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_acb57a91_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428a21d0
-
-// @f4 0x1428a21e0
-// <lambda_acb57a9124adaf73f985694492e58fbc>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428a21f0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_acb57a91(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428a21f0
-
 // @f4 0x1428a22b0
 // BSInstanceGroupPass::BSInstanceGroupPass   bsinstancegroup.h:70
 namespace f4m_1428a22c0 {

@@ -1320,41 +1320,6 @@ void* GFx_FontHandle_ctor(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_1422de250
 
-// @f4 0x1422de290
-// Scaleform::Render::Text::FontHandle::FontHandle   text_fontmanager.h:81
-namespace f4m_1422de2a0 {
-// rewrite: vol (insights L0646)
-
-// src: PC_PDB_2019 0x1422de2a0 (declaration types; members are read and written at byte offsets)
-
-extern uint8_t DAT_142d274a0[];
-extern uint8_t DAT_142edf9c8[];
-void Scaleform_RefCountImpl_AddRef(uint8_t*);
-void Scaleform_StringLH_CopyConstructHelper(uint8_t*, uint8_t*);
-
-struct Vol1422de2a0_8_uint32_t
-{
-    uint8_t pad0[0x8];
-    uint32_t volatile f;
-};
-
-uint64_t Text_FontHandle_ctor(uint8_t* a0, uint8_t* a1)
-{
-    *(uint64_t*)(a0) = (uint64_t)DAT_142d274a0;
-    ((Vol1422de2a0_8_uint32_t*)(a0))->f = 1;
-    *(uint64_t*)(a0) = (uint64_t)DAT_142edf9c8;
-    *(uint64_t*)((a0 + 0x20) - 0x10) = *(uint64_t*)(a1 + 0x10);
-    *(uint32_t*)((a0 + 0x20) - 0x8) = *(uint32_t*)(a1 + 0x18);
-    Scaleform_StringLH_CopyConstructHelper((a0 + 0x20), (a1 + 0x20));
-    *(uint32_t*)(a0 + 0x28) = *(uint32_t*)(a1 + 0x28);
-    if ((*(uint64_t*)(a1 + 0x30) != (uint64_t)0)) {
-        Scaleform_RefCountImpl_AddRef((uint8_t*)*(uint64_t*)(a1 + 0x30));
-    }
-    *(uint64_t*)(a0 + 0x30) = *(uint64_t*)(a1 + 0x30);
-    return (uint64_t)a0;
-}
-}   // namespace f4m_1422de2a0
-
 // @f4 0x1422de3c0
 // Scaleform::GFx::FontManager::FontManager   gfx_fontmanager.cpp:98
 namespace f4m_1422de3d0 {
@@ -2159,50 +2124,6 @@ void* GFx_FontManager_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1422df130
-
-// @f4 0x1422df160
-// Scaleform::Render::Text::FontManagerBase::`scalar deleting destructor'
-namespace f4m_1422df170 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142ee7c28[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
-
-void* Text_FontManagerBase_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142ee7c28;
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422df170
 
 // @f4 0x1422df1b0
 // Scaleform::GFx::AddSearchInfo   gfx_fontmanager.cpp:290

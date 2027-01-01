@@ -52,18 +52,3 @@ void BSPlatform_BSCoreServicesManager_dtor(ManagedBlock_1425da0a0* object)
     }
 }
 }   // namespace f4m_1425da0a0
-
-// @f4 0x1425da100
-// BSPlatform::BSCoreServicesManager::Initialize   bscoreservicesmanager.cpp:74
-namespace f4m_1425da110 {
-// The caller's object as this setter sees it.
-struct ValueHolder {
-    void *unk000;     // +0x00
-    uint32_t unk008;  // +0x08
-};
-
-void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t value)
-{
-    self->unk008 = value;
-}
-}   // namespace f4m_1425da110

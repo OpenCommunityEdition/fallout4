@@ -5,9 +5,15 @@
 #include "gamebryo/corelibs/niparticle/nipsyscolormodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
+NiPSysColorModifier::NiPSysColorModifier() {
+    m_spColorData = 0;
+    m_fLoKeyTime = 0.0f;
+    m_fHiKeyTime = 0.0f;
+}
+
 namespace CreateNS_NiPSysColorModifier {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysColorModifier::CreateObject();
 }
 

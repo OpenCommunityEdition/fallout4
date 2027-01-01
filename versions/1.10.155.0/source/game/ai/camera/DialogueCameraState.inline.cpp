@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DialogueCameraState.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ThirdPersonState;
 class __declspec(dllexport) PlayerControls;
 class __declspec(dllexport) BGSCameraShot;
 class __declspec(dllexport) PlayerCharacter;
@@ -10,21 +11,33 @@ class __declspec(dllexport) ButtonEvent;
 class __declspec(dllexport) ThumbstickEvent;
 class __declspec(dllexport) PlayerCamera;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/playercamera.h"
+#include "game/ai/camera/thirdpersonstate.h"
 #include "game/ai/movement/playercontrols.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/bsidleinputwatcher.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
 #include "shared/tesforms/world/tesobjectrefr.h"

@@ -1,8 +1,0 @@
-{
-"2": {
-"?NiMemManager_SDMShutdown@f4m_141b411d0@@YAXXZ": "?_SDMShutdown@NiMemManager@@SAXXZ",
-"?NiSystemDesc_ShutdownSystemDesc@f4m_141b411d0@@YAXXZ": "?ShutdownSystemDesc@NiSystemDesc@@SAXXZ",
-"?NiSystemSDM_Shutdown@f4m_141b411d0@@YAXXZ": "?Shutdown@NiSystemSDM@@SAXXZ",
-"?NiSystemSDM_ms_bInitialized@f4m_141b411d0@@3EA": "?ms_bInitialized@NiSystemSDM@@1_NA"
-}
-}

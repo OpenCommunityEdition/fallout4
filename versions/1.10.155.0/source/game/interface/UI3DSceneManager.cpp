@@ -1,10 +1,12 @@
 #include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bslight.h"
 #include "game/gameenums.h"
 #include "game/interface/ui3dscenemanager.h"
 #include "game/interface/ui3dscenemanager.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -88,12 +90,26 @@ void UI3DSceneManager::AttachLightingToNode(NiNode *apNode) {
         LightingSchemes[eLightScheme]->AttachLightsToNode(apNode);
 }
 
+MenuLight::MenuLight(const NiColor &arColor, const NiPoint3 &arPosition, float afRadius, float afDimmer) : Color(arColor),
+                     Location(arPosition), fRadius(afRadius), fDimmerValue(afDimmer) {
+    spLight = 0;
+    pNext = 0;
+    pNode = 0;
+    bAttachedToNode = false;
+}
+
 void MenuLight::UpdateLights() {
     for (MenuLight *pNext2 = pNext; pNext2; pNext2 = pNext2->pNext)
         ;
 }
 
 void MenuLight::AddLights() {}
+
+void MenuLight::SetLast(MenuLight *apNext) {
+    if (pNext)
+        pNext->SetLast(apNext);
+    pNext = apNext;
+}
 
 void UI3DSceneManager::QCameraPosition(NiPoint3 &akPos) const {
     if (spUICamera)

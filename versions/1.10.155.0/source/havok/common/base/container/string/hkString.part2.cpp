@@ -307,18 +307,6 @@ float hkString_atof(const char* object)
 }
 }   // namespace f4m_141654ac0
 
-// @f4 0x141654ae0
-// hkString::strStr   hkstring.cpp:227
-namespace f4m_141654af0 {
-extern void (*imp_strstr)(void);
-
-void hkString_strStr(void)
-{
-    imp_strstr();
-    return;
-}
-}   // namespace f4m_141654af0
-
 // @f4 0x141654af0
 // hkString::findAllOccurrences   hkstring.cpp:354
 namespace f4m_141654b00 {
@@ -423,30 +411,6 @@ namespace hkString
     }
 }
 }   // namespace f4m_141654b00
-
-// @f4 0x141654be0
-// hkString::strChr   hkstring.cpp:232
-namespace f4m_141654bf0 {
-extern void (*imp_strchr)(void);
-
-void hkString_strChr(void)
-{
-    imp_strchr();
-    return;
-}
-}   // namespace f4m_141654bf0
-
-// @f4 0x141654bf0
-// hkString::strRchr   hkstring.cpp:237
-namespace f4m_141654c00 {
-extern void (*imp_strrchr)(void);
-
-void hkString_strRchr(void)
-{
-    imp_strrchr();
-    return;
-}
-}   // namespace f4m_141654c00
 
 // @f4 0x141654c00
 // hkString::beginsWith   hkstring.cpp:370
@@ -600,22 +564,6 @@ int hkString::lastIndexOf(const char* str, char c)
 }
 }   // namespace f4m_141654e10
 
-// @f4 0x141654e90
-// hkString::strDup   hkstring.cpp:243
-namespace f4m_141654ea0 {
-uint32_t hkString_strLen();
-void* hkMemoryRouter_easyAlloc(void* array, uint32_t index);
-void hkString_strCpy(void* item, void* source);
-
-void* hkString_strDup(void* source, void* array)
-{
-    uint32_t index = hkString_strLen();
-    void* item = hkMemoryRouter_easyAlloc(array, index + 1);
-    hkString_strCpy(item, source);
-    return item;
-}
-}   // namespace f4m_141654ea0
-
 // @f4 0x141654ee0
 // hkString::strNdup   hkstring.cpp:260
 namespace f4m_141654ef0 {
@@ -636,17 +584,6 @@ uint8_t* hkString_strNdup(uint8_t* a0, int32_t a1, uint8_t* a2)
     return r1;
 }
 }   // namespace f4m_141654ef0
-
-// @f4 0x141654f50
-// hkString::strFree   hkstring.cpp:251
-namespace f4m_141654f60 {
-void hkMemoryRouter_easyFree(void*, void*);
-
-void hkString_strFree(void* apArg1, void* apArg2)
-{
-    hkMemoryRouter_easyFree(apArg2, apArg1);
-}
-}   // namespace f4m_141654f60
 
 // @f4 0x141654f70
 // hkString::strFree   hkstring.cpp:255

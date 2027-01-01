@@ -1,6 +1,7 @@
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaaccumulator.h"
 #include "gamebryo/corelibs/nimain/nibacktofrontaccumulator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nivisiblearray.h"
@@ -21,9 +22,16 @@ bool NiAlphaAccumulator::RegisterObject(BSGeometry *apGeometry) {
     return false;
 }
 
+void NiAlphaAccumulator::CopyMembers(NiAlphaAccumulator *pkDest, NiCloningProcess &kCloning) {
+    NiBackToFrontAccumulator::CopyMembers(pkDest, kCloning);
+    pkDest->m_bObserveNoSortHint = m_bObserveNoSortHint;
+    bool bResult = m_bSortByClosestPoint;
+    pkDest->m_bSortByClosestPoint = bResult;
+}
+
 namespace CreateNS_NiAlphaAccumulator {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiAlphaAccumulator::CreateObject();
 }
 

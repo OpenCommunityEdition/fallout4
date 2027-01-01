@@ -1,25 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141ecfa40
-// hkbDockingGenerator::update   hkbdockinggenerator.cpp:85
-namespace f4m_141ecfa50 {
-extern float DAT_143863e80;
-extern void hkbDockingGenerator_intializeDockingInterval(void);
-
-void hkbDockingGenerator_update(int64_t argument1,uint64_t argument2,float argument3)
-{
-  if ((*(char *)(argument1 + 0xb0) == '\0') &&
-     ((DAT_143863e80 == *(float *)(argument1 + 0xd0) || (DAT_143863e80 == *(float *)(argument1 + 0xd4)))
-     )) {
-    hkbDockingGenerator_intializeDockingInterval();
-  }
-  *(float *)(argument1 + 0xcc) = *(float *)(argument1 + 200);
-  *(float *)(argument1 + 200) = *(float *)(argument1 + 200) + argument3;
-  return;
-}
-}   // namespace f4m_141ecfa50
-
 // @f4 0x141ed0140
 // hkbDockingGenerator::intializeDockingInterval   hkbdockinggenerator.cpp:222
 namespace f4m_141ed0150 {

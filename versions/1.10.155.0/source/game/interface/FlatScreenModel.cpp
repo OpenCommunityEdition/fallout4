@@ -1,4 +1,6 @@
+#include "bscore/bstevent.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/ui.h"
 #include "game/interface/flatscreenmodel.h"
 #include "game/interface/interface3drenderer.h"
 
@@ -14,4 +16,19 @@ SettingT<INISettingCollection> fUIFlatModel_TranslateZ("fUIFlatModel_TranslateZ:
 
 Interface3D::Renderer *FlatScreenModel::GetRenderer() {
     return Interface3D::Renderer::GetByName(CustomRendererName);
+}
+
+BSEventNotifyControl FlatScreenModel::ProcessEvent(const UIAdvanceMenusFunctionCompleteEvent &arUIAdvanceMenusFunctionCompleteEvent,
+                                                   BSTEventSource<UIAdvanceMenusFunctionCompleteEvent> *apTEventSource) {
+    Interface3D::Renderer *pByName = Interface3D::Renderer::GetByName(CustomRendererName);
+    if (pByName) {
+        bool bCustomRendererHasQuads = UI::QInstance().CustomRendererHasQuads(CustomRendererName);
+        if (bCustomRendererHasQuads != pByName->QEnabled()) {
+            if (bCustomRendererHasQuads)
+                pByName->Enable(false);
+            else
+                pByName->Disable();
+        }
+    }
+    return Continue;
 }

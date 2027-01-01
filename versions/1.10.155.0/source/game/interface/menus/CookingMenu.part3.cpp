@@ -10,66 +10,6 @@
 #include <cstdint>
 #include "BSFixedString.h"
 
-// @f4 0x140b10c60
-// CookingMenu::CookingMenu   cookingmenu.cpp:38
-namespace f4m_140b10c70 {
-class __declspec(novtable) SWFToCodeFunctionHandler
-{
-public:
-    virtual void Dummy0();
-    uint64_t field08;
-};
-
-class __declspec(novtable) BSInputEventUser
-{
-public:
-    virtual void Dummy1();
-    uint64_t field18;
-};
-
-class GameMenuBase_FUN_140b178e0 : public SWFToCodeFunctionHandler, public BSInputEventUser
-{
-public:
-    GameMenuBase_FUN_140b178e0(uint32_t flag) throw();
-    uint8_t pad[0x810 - 0x20];
-};
-
-class BSTArrayHeapAllocator_FUN_141b10fd0
-{
-public:
-    BSTArrayHeapAllocator_FUN_141b10fd0() throw();
-    void* data;
-    uint32_t capacity;
-};
-
-class BSTArrayBase_FUN_141b10d00
-{
-public:
-    BSTArrayBase_FUN_141b10d00() throw();
-    uint32_t size;
-};
-
-template <class T>
-class Array_140b10c70 : public BSTArrayHeapAllocator_FUN_141b10fd0, public BSTArrayBase_FUN_141b10d00
-{
-};
-
-class CookingMenu : public GameMenuBase_FUN_140b178e0
-{
-public:
-    CookingMenu() throw();
-    virtual void Dummy2();
-
-    Array_140b10c70<void*> items;   // 0x810
-    uint8_t flags[2];             // 0x828
-};
-
-CookingMenu::CookingMenu() throw() : GameMenuBase_FUN_140b178e0(1)
-{
-    flags[0] = 0; flags[1] = 0;
-}
-}   // namespace f4m_140b10c70
-
 // @f4 0x140b10d50
 // CookingMenu::AdvanceMovie   cookingmenu.cpp:50
 namespace f4m_140b10d60 {
@@ -871,58 +811,6 @@ int lambda_139aa64f2301610636e3611088f8e106::operator()(const SortedItem& arObj1
 }
 }   // namespace f4m_140b12070
 
-// @f4 0x140b12970
-// <lambda_11b999de3cca1d25f13a9abe725fb42f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b12980 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_5(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_11b999de_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_5(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b12980
-
-// @f4 0x140b12c20
-// <lambda_3ee5db9eb2f90eebebe1d72abee9c8c6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b12c30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_3ee5db9e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b12c30
-
-// @f4 0x140b12c40
-// <lambda_3ee5db9eb2f90eebebe1d72abee9c8c6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b12c50 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_3ee5db9e(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b12c50
-
 // @f4 0x140b12d50
 // ArrayPartitionRecursive<BGSConstructibleObject *,<lambda_67c4a64c0d05ee3ddd027b2d81386c2d>,BSTArrayHeapAllocator>   bstarrayalg.inl:49
 namespace f4m_140b12d60 {
@@ -1517,72 +1405,6 @@ int BSVisit_TraverseScenegraphGeometries(Object_140b13a80* object, void* visitor
 }
 }   // namespace f4m_140b13a80
 
-// @f4 0x140b13c20
-// TMenuFactory<CookingMenu,&g_pCookingMenuNameA>::TMenuFactory<CookingMenu,&g_pCookingMenuNameA>   tmenufactory.h:39
-namespace f4m_140b13c30 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the CookingMenu creator with the UI, creating the UI on first use.  src: STRING "CookingMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "CookingMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b13c30
-
-// @f4 0x140b13f20
-// CookingMenu::`scalar deleting destructor'
-namespace f4m_140b13f30 {
-extern "C" void CookingMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *CookingMenu_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::CookingMenu_scalar_deleting_destructor(unsigned int flag)
-{
-    CookingMenu_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_140b13f30
-
 // @f4 0x142a83350
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a83360 {
@@ -1633,67 +1455,6 @@ void InitIdentityMatrix_142a833a0()
 }
 }   // namespace f4m_142a833a0
 
-// @f4 0x142a83420
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a83430 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_5();
-
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a83430
-
-// @f4 0x142a83480
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a83490 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a83490
-
-// @f4 0x142a834a0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a834b0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a834b0
-
-// @f4 0x142a834c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a834d0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a834d0
-
-// @f4 0x142a834e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a834f0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a834f0
-
 // @f4 0x142a83500
 // `dynamic initializer for 'g_CookingMenuFactory''   cookingmenu.cpp:28
 namespace f4m_142a83510 {
@@ -1713,40 +1474,6 @@ void init_g_CookingMenuFactory()
     UI_RegisterMenu(p, "CookingMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a83510
-
-// @f4 0x142a83540
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a83550 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a67174;
-extern float DAT_145a67178;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a67174 = fBS2HkScaleSC_f;
-    DAT_145a67178 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a83550
-
-// @f4 0x142a83570
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a83580 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a67164;
-extern float DAT_145a67168;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a67164 = fHk2BSScaleSC;
-    DAT_145a67168 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a83580
 
 // @f4 0x142bcbe50
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1777,13 +1504,3 @@ void DestroyNiPtrArray_142bcbe60() {
     }
 }
 }   // namespace f4m_142bcbe60
-
-// @f4 0x142bcbef0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bcbf00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bcbf00

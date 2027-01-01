@@ -4,23 +4,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141dfb210
-// hclConvexPlanesShape::staticClass   hclconvexplanesshapereflection.cpp:68
-namespace f4m_141dfb220 {
-extern char hclConvexPlanesShapeClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclConvexPlanesShape_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclConvexPlanesShape_staticClass() const
-{
-    return &hclConvexPlanesShapeClass_f;
-}
-}   // namespace f4m_141dfb220
-
 // @f4 0x141dfb220
 // finishLoadedObjecthclConvexPlanesShape   hclconvexplanesshapereflection.cpp:75
 namespace f4m_141dfb230 {
@@ -96,18 +79,6 @@ ConvexPlanesShape* hclConvexPlanesShape_ctor(ConvexPlanesShape* self)
     return self;
 }
 }   // namespace f4m_141dfb270
-
-// @f4 0x141dfb340
-// hclConvexPlanesShape::createTransformedShapeVirtual   hclconvexplanesshape.h:55
-namespace f4m_141dfb350 {
-void hclConvexPlanesShape_createTransformedShape();
-
-void hclConvexPlanesShape_createTransformedShapeVirtual(void)
-{
-    hclConvexPlanesShape_createTransformedShape();
-    return;
-}
-}   // namespace f4m_141dfb350
 
 // @f4 0x141dfb350
 // hclConvexPlanesShape::getClosestPoint4   hclconvexplanesshape.inl:12

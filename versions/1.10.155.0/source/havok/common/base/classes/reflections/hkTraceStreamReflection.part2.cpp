@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8d50
-// hkTraceStream::Title::staticClass   hktracestreamreflection.cpp:61
-namespace f4m_141de8d60 {
-extern unsigned char hkTraceStreamTitleClass_f[];
-
-void* hkTraceStream_Title_staticClass()
-{
-    return hkTraceStreamTitleClass_f;
-}
-}   // namespace f4m_141de8d60
-
 // @f4 0x141de8d60
 // cleanupLoadedObjecthkTraceStreamTitle   hktracestreamreflection.cpp:68
 namespace f4m_141de8d70 {

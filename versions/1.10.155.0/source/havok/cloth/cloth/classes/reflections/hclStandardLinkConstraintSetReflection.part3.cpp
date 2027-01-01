@@ -1,40 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e02140
-// hclStandardLinkConstraintSet::staticClass   hclstandardlinkconstraintsetreflection.cpp:111
-namespace f4m_141e02150 {
-extern char hclStandardLinkConstraintSetClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclStandardLinkConstraintSet_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_staticClass() const
-{
-    return &hclStandardLinkConstraintSetClass_f;
-}
-}   // namespace f4m_141e02150
-
-// @f4 0x141e02150
-// hclStandardLinkConstraintSet::Link::staticClass   hclstandardlinkconstraintsetreflection.cpp:63
-namespace f4m_141e02160 {
-extern char hclStandardLinkConstraintSetLinkClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclStandardLinkConstraintSet_Link_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_Link_staticClass() const
-{
-    return &hclStandardLinkConstraintSetLinkClass_f;
-}
-}   // namespace f4m_141e02160
-
 // @f4 0x141e02160
 // cleanupLoadedObjecthclStandardLinkConstraintSetLink   hclstandardlinkconstraintsetreflection.cpp:70
 namespace f4m_141e02170 {

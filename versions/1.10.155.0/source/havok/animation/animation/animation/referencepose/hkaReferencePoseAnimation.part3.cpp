@@ -5,31 +5,6 @@
 #include "havok_base.h"
 #include <cstdint>
 
-// @f4 0x1419ae580
-// hkaReferencePoseAnimation::sampleTracks   hkareferenceposeanimation.cpp:42
-namespace f4m_1419ae590 {
-class hkaReferencePoseAnimation
-{
-public:
-    virtual void hkaReferencePoseAnimation_sampleTracks(float time, void* transformTracksOut, float* floatTracksOut) const;
-    virtual void vfunc1() = 0;
-    virtual void vfunc2() = 0;
-    virtual void vfunc3() = 0;
-    virtual void vfunc4() = 0;
-    virtual void sampleTracks(float time, int numTransformTracks, void* transformTracksOut, int numFloatTracks, float* floatTracksOut) const = 0;
-
-    uint64_t unk8;
-    uint64_t unk10;
-    int m_numTransformTracks;
-    int m_numFloatTracks;
-};
-
-void hkaReferencePoseAnimation::hkaReferencePoseAnimation_sampleTracks(float time, void* transformTracksOut, float* floatTracksOut) const
-{
-    sampleTracks(time, m_numTransformTracks, transformTracksOut, m_numFloatTracks, floatTracksOut);
-}
-}   // namespace f4m_1419ae590
-
 // @f4 0x1419ae5b0
 // hkaReferencePoseAnimation::samplePartialTracks   hkareferenceposeanimation.cpp:48
 namespace f4m_1419ae5c0 {
@@ -194,16 +169,6 @@ void hkaReferencePoseAnimation::sampleIndividualFloatTracks(float time, const in
 }
 }   // namespace f4m_1419ae690
 
-// @f4 0x1419ae7d0
-// hkaReferencePoseAnimation::getNumDataChunks   hkareferenceposeanimation.cpp:90
-namespace f4m_1419ae7e0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int hkaReferencePoseAnimation_getNumDataChunks()
-{
-    return 1;
-}
-}   // namespace f4m_1419ae7e0
-
 // @f4 0x1419ae7e0
 // hkaReferencePoseAnimation::getDataChunks   hkareferenceposeanimation.cpp:102
 namespace f4m_1419ae7f0 {
@@ -222,20 +187,6 @@ void hkaReferencePoseAnimation_getDataChunks(void* apArg1, void* apArg2, void* a
     apArg4->m8 = 0x40;
 }
 }   // namespace f4m_1419ae7f0
-
-// @f4 0x1419ae800
-// hkaReferencePoseAnimation::getMaxSizeOfCombinedDataChunks   hkareferenceposeanimation.cpp:122
-namespace f4m_1419ae810 {
-struct Obj_1419ae810
-{
-    int hkaReferencePoseAnimation_getMaxSizeOfCombinedDataChunks();
-};
-
-int Obj_1419ae810::hkaReferencePoseAnimation_getMaxSizeOfCombinedDataChunks()
-{
-    return 0x40;
-}
-}   // namespace f4m_1419ae810
 
 // @f4 0x1419ae810
 // hkaReferencePoseAnimation::samplePartialWithDataChunks   hkareferenceposeanimation.cpp:140
@@ -451,111 +402,6 @@ hkaAnimation::hkaAnimation() : m_type(HK_UNKNOWN_ANIMATION), m_duration(0.0f)
     m_extractedMotion = 0;
 }
 }   // namespace f4m_1419aea40
-
-// @f4 0x1419af4b0
-// hkaAnimation::getExtractedMotionDeltaReferenceFrame   hkaanimation.inl:83
-namespace f4m_1419af4c0 {
-// src: Havok 2014.1.0 SDK, Animation/Animation/Animation/hkaAnimation.h and hkaAnimation.inl,
-// Animation/Animation/Motion/hkaAnimatedReferenceFrame.h, Common/Base/Object/hkBaseObject.h,
-// Common/Base/Object/hkReferencedObject.h, Common/Base/Types/hkRefPtr.h and hkRefPtr.inl,
-// Common/Base/Math/Header/hkMathHeaderAliases1.h, Common/Base/Types/hkBaseTypes.h
-
-typedef float hkFloat32;
-typedef hkFloat32 hkReal;
-typedef unsigned int hkUint32;
-
-class hkClass;
-class hkQsTransformf;
-typedef hkQsTransformf hkQsTransform;
-
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    TYPE* operator->() const { return m_pntr; }
-
-private:
-    TYPE* m_pntr;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-
-    virtual const hkClass* getClassType() const;
-
-protected:
-    virtual void deleteThisReferencedObject() const;
-
-private:
-    hkUint32 m_memSizeAndRefCount;
-};
-
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-public:
-    virtual void getReferenceFrame(hkReal time, hkQsTransform& motionOut) const = 0;
-    virtual void getDeltaReferenceFrame(hkReal time, hkReal nextTime, int loops, hkQsTransform& deltaMotionOut,
-                                        hkReal cropStartAmount, hkReal cropEndAmount) const = 0;
-};
-
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    // src: PC_PDB_2019 0x1419af4c0
-    void getExtractedMotionDeltaReferenceFrame(hkReal time, hkReal nextTime, int loops, hkQsTransform& deltaMotionOut,
-                                               hkReal cropStartAmount, hkReal cropEndAmount) const;
-
-    uint8_t unknown010[0x10];
-    hkRefPtr<const hkaAnimatedReferenceFrame> m_extractedMotion;
-};
-
-// src: PC_PDB_2019 0x1419af4c0 (function name)
-void hkaAnimation::getExtractedMotionDeltaReferenceFrame(hkReal time, hkReal nextTime, int loops,
-                                                         hkQsTransform& deltaMotionOut, hkReal cropStartAmount,
-                                                         hkReal cropEndAmount) const
-{
-    return m_extractedMotion->getDeltaReferenceFrame(time, nextTime, loops, deltaMotionOut, cropStartAmount,
-                                                     cropEndAmount);
-}
-}   // namespace f4m_1419af4c0
-
-// @f4 0x1419af4c0
-// hkaAnimation::getExtractedMotionReferenceFrame   hkaanimation.inl:78
-namespace f4m_1419af4d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-};
-
-
-void hkaAnimation_getExtractedMotionReferenceFrame(Object* apArg1)
-{
-    apArg1->m20->vf4();
-}
-}   // namespace f4m_1419af4d0
 
 // @f4 0x1419af510
 // hkaReferencePoseAnimation::setSkeleton   hkareferenceposeanimation.inl:41

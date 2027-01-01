@@ -45,13 +45,7 @@
 "?ApplyStatisticalMorphToBase_f@f4m_1406827a0@@YAXPEBUHeadMorph@1@MPEAUMorphPoint@1@I@Z": "?ApplyStatisticalMorphToBase@?A0x5ddb18ed@@YAXPEBUFffTriStatMorphS@@MPEAVNiPoint3@@I@Z",
 "?ApplyStatisticalMorphToGeometry@?A0x@f4m_1406826b0@@YAXPEBUFffTriStatMorphS@2@MPEAVNiPoint3@2@1@Z": "?ApplyStatisticalMorphToGeometry@?A0x5ddb18ed@@YAXPEBUFffTriStatMorphS@@MPEAVNiPoint3@@1@Z",
 "?ApplyWrinkleWeightsToGeometry@?A0x@f4m_140682f50@@YAXPEBUWrinkleWeightData@2@MPEAMI@Z": "?ApplyWrinkleWeightsToGeometry@?A0x5ddb18ed@@YAXPEBUWrinkleWeightData@@MPEAMI@Z",
-"?BSResource_EntryDBBase_ForceLoadEntry@f4m_140682240@@YAXPEAUDispatchSink@1@PEAURecord@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
-"?BSResource_Streamer_RescheduleEntry@f4m_1406821f0@@YAXPEAX_KI@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?CompactingStore_Accessor_ctor@f4m_1406827a0@@YAXPEAUMorphAccess@1@@Z": "??0Accessor@CompactingStore@@QEAA@XZ",
-"?CompactingStore_Accessor_dtor@f4m_1406827a0@@YAXPEAUMorphAccess@1@@Z": "??1Accessor@CompactingStore@@QEAA@XZ",
-"?DAT_1458cd0a0@f4m_1406821f0@@3PEAUOwnerStandIn@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458cd0a0@f4m_140682240@@3PEAUDispatcher@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
-"?lambda_3917b636_op_call@f4m_1406821f0@@YA_NPEAIPEA_K@Z": "<lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()",
-"?lambda_4b841932_op_call@f4m_140682240@@YA_NPEAXPEAPEAURecord@1@@Z": "<lambda_4b8419320259b2f2cc53891aa22d910e>::operator()"
+"?CompactingStore_Accessor_dtor@f4m_1406827a0@@YAXPEAUMorphAccess@1@@Z": "??1Accessor@CompactingStore@@QEAA@XZ"
 }
 }

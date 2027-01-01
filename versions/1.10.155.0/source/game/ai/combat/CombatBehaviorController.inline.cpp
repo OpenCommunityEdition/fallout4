@@ -3,6 +3,9 @@
 class __declspec(dllexport) CombatBehaviorThread;
 class __declspec(dllexport) CombatBehaviorResource;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -10,9 +13,14 @@ class __declspec(dllexport) CombatBehaviorResource;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorresource.h"

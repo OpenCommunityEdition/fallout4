@@ -5,6 +5,7 @@ class __declspec(dllexport) hkbFootIkControlsModifier;
 
 #include "havok/behavior/behavior/modifier/footik/hkbfootikcontroldata.h"
 #include "havok/behavior/behavior/modifier/footik/hkbfootikcontrolsmodifier.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

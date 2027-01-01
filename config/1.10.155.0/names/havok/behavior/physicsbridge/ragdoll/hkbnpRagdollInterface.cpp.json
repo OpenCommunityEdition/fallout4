@@ -98,5 +98,18 @@
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbnpRagdollInterface_dtor": "??1hkbnpRagdollInterface@@UEAA@XZ",
 "hknpPhysicsSystem_addToWorld": "?addToWorld@hknpPhysicsSystem@@QEAAXW4AdditionMode@hknpWorld@@V?$hkFlags@W4AdditionFlagsEnum@hknpWorld@@E@@W4Enum@hknpActivationMode@@@Z"
+},
+"7": {
+"?hkContainerHeapAllocator_s_alloc@f4m_141738860@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMapBase_clearAndDeallocate@f4m_141738860@@YAXPEAX0@Z": "?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?hkMapBase_dtor@f4m_141738860@@YAXPEAX@Z": "??1?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@XZ",
+"?hkPointerMap_dtor@f4m_141738860@@YAXPEAX@Z": "??1?$hkPointerMap@PEBVhknpShape@@PEAV1@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"hkArrayUtil_reserve": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"hkArrayUtil_reserveMore": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"hkArray_swap": "?swap@?$hkArray@PEAVhkReferencedObject@@UhkContainerHeapAllocator@@@@QEAAXAEAV1@@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkbnpRagdollInterface_dtor": "??1hkbnpRagdollInterface@@UEAA@XZ",
+"hknpPhysicsSystem_addToWorld": "?addToWorld@hknpPhysicsSystem@@QEAAXW4AdditionMode@hknpWorld@@V?$hkFlags@W4AdditionFlagsEnum@hknpWorld@@E@@W4Enum@hknpActivationMode@@@Z"
 }
 }

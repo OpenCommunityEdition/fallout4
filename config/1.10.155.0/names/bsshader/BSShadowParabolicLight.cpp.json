@@ -54,28 +54,12 @@
 "5": {
 "?Accumulate_7_destroy_kpbculler@f4m_142c0bc10@@YAXXZ": "`BSShadowParabolicLight::Accumulate'::`7'::`dynamic atexit destructor for 'kpbculler''",
 "?BSParabolicCullingProcess_dtor@f4m_142c0bc10@@YAXPEAX@Z": "??1BSParabolicCullingProcess@@UEAA@XZ",
-"?BSResource_EntryDB_Force@f4m_1428db860@@YAXPEAXPEAPEAX@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
-"?BSResource_EntryDB_Force@f4m_1428db880@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
-"?BSResource_Streamer_RescheduleEntry@f4m_1428db7d0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?BSShadowLight_RenderShadowMap@f4m_1428db720@@YAXPEAVBSShadowParabolicLight@1@PEAUParabolicShadowMap@1@@Z": "?RenderShadowMap@BSShadowLight@@QEAAXAEAUShadowMapData@1@@Z",
-"?BSShadowLight_dtor@f4m_1428dad50@@YA_K_K@Z": "??1BSShadowLight@@UEAA@XZ",
-"?BSShadowParabolicLight_dtor@f4m_1428dad50@@YA_K_K@Z": "??1BSShadowParabolicLight@@UEAA@XZ",
 "?BSShadowParabolicLight_dtor@f4m_1428db8d0@@YAXPEAXH@Z": "??1BSShadowParabolicLight@@UEAA@XZ",
-"?BSShadowParabolicLight_fCurrentDir@f4m_1428db720@@3MA": "?fCurrentDir@BSShadowParabolicLight@@1MA",
-"?BSShadowParabolicLight_fCurrentRenderRadius@f4m_1428db720@@3MA": "?fCurrentRenderRadius@BSShadowParabolicLight@@1MA",
 "?BSShadowParabolicLight_scalar_deleting_destructor@f4m_1428db8d0@@YAPEAXPEAXH@Z": "??_EBSShadowParabolicLight@@UEAAPEAXI@Z",
-"?DAT_14309e608@f4m_1428dad50@@3PAEA": "??_7BSShadowParabolicLight@@6B@",
 "?DAT_1438cc980@f4m_1428db8d0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1428db8d0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1458d0800@f4m_1428db7d0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458d0800@f4m_1428db860@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458d0800@f4m_1428db880@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
 "?MemoryManager_Deallocate@f4m_1428db8d0@@YAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1428db8d0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?RenderShadowMaps@f4m_1428db720@@YAXPEAVBSShadowParabolicLight@1@I@Z": "?Render@BSShadowParabolicLight@@UEAAXI@Z",
-"?kpbculler_f@f4m_142c0bc10@@3DA": "kpbculler",
-"?lambda_0bcdae91_op_call@f4m_1428db7d0@@YA_NPEAIPEAPEAX@Z": "<lambda_0bcdae9107366f08cd3017310fea0edd>::operator()",
-"?lambda_5837d9fb@f4m_1428db880@@YA_NPEAX@Z": "<lambda_5837d9fb82e1c4e8b7a4713b611f4a4e>::<helper_func_cdecl>",
-"?lambda_5837d9fb_op_call@f4m_1428db860@@YA_NPEAXPEAPEAX@Z": "<lambda_5837d9fb82e1c4e8b7a4713b611f4a4e>::operator()"
+"?kpbculler_f@f4m_142c0bc10@@3DA": "kpbculler"
 }
 }

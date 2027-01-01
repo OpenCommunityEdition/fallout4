@@ -3,6 +3,7 @@
 class __declspec(dllexport) hknpBallGun;
 
 #include "havok/common/base/reflection/attributes/hkattributes.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpballgun.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"

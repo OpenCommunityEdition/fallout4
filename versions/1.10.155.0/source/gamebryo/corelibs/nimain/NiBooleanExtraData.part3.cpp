@@ -6,34 +6,6 @@
 #include "Setting.h"
 #include <xmmintrin.h>
 
-// @f4 0x141bd0320
-// NiBooleanExtraData::CopyMembers   nibooleanextradata.cpp:30
-namespace f4m_141bd0330 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned char u18;
-};
-
-struct Arg1
-{
-	char pad00[0x18];
-	unsigned char u18;
-};
-
-void NiExtraData_CopyMembers();
-
-void NiBooleanExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiExtraData_CopyMembers();
-	unsigned char v0 = apThis->u18;
-	apArg1->u18 = (unsigned char)v0;
-}
-}   // namespace f4m_141bd0330
-
 // @f4 0x141bd0350
 // NiBooleanExtraData::LoadBinary   nibooleanextradata.cpp:43
 namespace f4m_141bd0360 {
@@ -196,27 +168,6 @@ void NiBooleanExtraData::NiBooleanExtraData_SaveBinary(NiStream& stream)
     stream.ostr->Write(&stored, sizeof(stored));
 }
 }   // namespace f4m_141bd03d0
-
-// @f4 0x141bd04f0
-// NiBooleanExtraData::NiBooleanExtraData   nibooleanextradata.inl:18
-namespace f4m_141bd0500 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned char uiValue;
-};
-extern void* DAT_142e19978[];
-void NiExtraData_ctor(Object* apThis);
-
-Object* NiBooleanExtraData_ctor(Object* apThis)
-{
-	NiExtraData_ctor(apThis);
-	apThis->pVtable = DAT_142e19978;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_141bd0500
 
 // @f4 0x142aefe40
 // `dynamic initializer for 'NiBooleanExtraData::ms_RTTI''   nibooleanextradata.cpp:20

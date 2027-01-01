@@ -1,15 +1,10 @@
 {
 "2": {
 "??_7BSSysInfoSystemUtility@f4m_14292d070@@6B@": "??_7BSSysInfoSystemUtility@@6B@",
-"?BSSysInfoSystemUtility_Destroy@f4m_14292cfa0@@YAXPEAVObject_14292cfa0@1@@Z": "?Destroy@BSSysInfoSystemUtility@@QEAAXXZ",
 "?BSSysInfoSystemUtility_GetEFIGSLanguage@f4m_14292d030@@YAHH@Z": "?GetEFIGSLanguage@BSSysInfoSystemUtility@@SA?AW4LANGUAGE@1@W421@@Z",
 "?BSSysInfoSystemUtility_GetLanguage@f4m_14292cfc0@@YAHPEBD@Z": "?GetLanguage@BSSysInfoSystemUtility@@SA?AW4LANGUAGE@1@QEBD@Z",
-"?BSSysInfoSystemUtility_Initialize@f4m_14292cf90@@YAX_J@Z": "?Initialize@BSSysInfoSystemUtility@@QEAAXXZ",
 "?BSSysInfoSystemUtility_LanguageStringsA@f4m_14292cfc0@@3PAPEBDA": "?LanguageStringsA@BSSysInfoSystemUtility@@2QBQEBDB",
-"?BSSysInfoSystemUtility_ctor@f4m_14292d050@@YAPEAUObject@1@PEAU21@@Z": "??0BSSysInfoSystemUtility@@IEAA@XZ",
-"?BSSysInfoSystemUtility_dtor@f4m_14292cf70@@YAXPEAX@Z": "??1BSSysInfoSystemUtility@@UEAA@XZ",
 "?BSSysInfoSystemUtility_scalar_deleting_destructor@BSSysInfoSystemUtility@f4m_14292d070@@QEAAPEAXI@Z": "??_EBSSysInfoSystemUtility@@UEAAPEAXI@Z",
-"?DAT_1430a2100@f4m_14292d050@@3PAPEAXA": "??_7BSSysInfoSystemUtility@@6B@",
 "?DAT_1438cc980@f4m_14292d070@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14292d070@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Deallocate@f4m_14292d070@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

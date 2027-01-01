@@ -242,15 +242,6 @@ void TESEffectShader_dtor(Object* apArg1)
 }
 }   // namespace f4m_140311170
 
-// @f4 0x1403111f0
-// TESEffectShader::InitializeData   teseffectshader.cpp:142
-namespace f4m_140311200 {
-// Does nothing (an empty override or callback).
-void TESEffectShader_InitializeData()
-{
-}
-}   // namespace f4m_140311200
-
 // @f4 0x140311200
 // TESEffectShader::Load   teseffectshader.cpp:223
 namespace f4m_140311210 {
@@ -990,80 +981,6 @@ void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState_1403122e0* state, float 
 }
 }   // namespace f4m_1403122e0
 
-// @f4 0x140312440
-// TESEffectShader::CalculateEdgeEffectPulse   teseffectshader.cpp:667
-namespace f4m_140312450 {
-extern float NI_TWO_PI;
-// src: reasoned — evaluates a sine wave from frequency and amplitude
-// parameters.
-float EvaluateObjectSineWave(const void *object, float phase) {
-  const uint8_t *data = static_cast<const uint8_t *>(object);
-  return sinf(NI_TWO_PI * phase *
-              *reinterpret_cast<const float *>(data + 0x9C)) *
-         *reinterpret_cast<const float *>(data + 0x98);
-}
-}   // namespace f4m_140312450
-
-// @f4 0x140312480
-// TESEffectShader::CalculateFillEffectPulse   teseffectshader.cpp:673
-namespace f4m_140312490 {
-extern float NI_TWO_PI;
-// src: reasoned — evaluates a sine wave from frequency and amplitude
-// parameters.
-float EvaluateSecondarySineWave(const void *object, float phase) {
-  const uint8_t *data = static_cast<const uint8_t *>(object);
-  return sinf(NI_TWO_PI * phase *
-              *reinterpret_cast<const float *>(data + 0x74)) *
-         *reinterpret_cast<const float *>(data + 0x70);
-}
-}   // namespace f4m_140312490
-
-// @f4 0x1403124b0
-// TESEffectShader::GetFullEffectTime   teseffectshader.cpp:737
-namespace f4m_1403124c0 {
-struct Bounds_1403124c0
-{
-    char pad00[0x60];
-    float minX;      
-    float minY;      
-    float minZ;      
-    char pad6c[0x1c];
-    float maxX;      
-    float maxY;      
-    float maxZ;      
-};
-
-float TESEffectShader_GetFullEffectTime(const Bounds_1403124c0* bounds)
-{
-    float maxSum = bounds->maxY + bounds->maxX + bounds->maxZ;
-    float minSum = bounds->minY + bounds->minX + bounds->minZ;
-    if (maxSum > minSum)
-        return maxSum;
-    return minSum;
-}
-}   // namespace f4m_1403124c0
-
-// @f4 0x1403124f0
-// TESEffectShader::GetFadeInTime   teseffectshader.cpp:747
-namespace f4m_140312500 {
-struct Bounds140312500 {
-    uint8_t unk00[0x60];
-    float x60;
-    float y64;
-    uint8_t unk68[0x20];
-    float x88;
-    float y8C;
-};
-
-// The larger of the two sums.
-float TESEffectShader_GetFadeInTime(Bounds140312500* bounds)
-{
-    float second = bounds->y8C + bounds->x88;
-    float first = bounds->y64 + bounds->x60;
-    return second > first ? second : first;
-}
-}   // namespace f4m_140312500
-
 // @f4 0x140312520
 // `anonymous namespace'::CreateNiColorA   teseffectshader.cpp:109
 namespace f4m_140312530 {
@@ -1168,123 +1085,6 @@ extern "C" uint8_t CheckNodeFilter_f(FUN_1403126d0_Object* rcx, void* rdx)
     return 0;
 }
 }   // namespace f4m_1403126d0
-
-// @f4 0x1403126f0
-// <lambda_af771232347587a9f5926d3e90b515a1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140312700 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_af771232_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140312700
-
-// @f4 0x140312770
-// <lambda_e3f6928155de1422f8f686ded777a83d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140312780 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e3f69281_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140312780
-
-// @f4 0x140312800
-// <lambda_da7e51acbe2259a5c7f4f0cac9d5ca59>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140312810 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_da7e51ac_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140312810
-
-// @f4 0x140312850
-// <lambda_da7e51acbe2259a5c7f4f0cac9d5ca59>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140312860 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_da7e51ac(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140312860
-
-// @f4 0x1403128d0
-// <lambda_e833d36636e87a4aa1383ea9dca22adf>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403128e0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_e833d366_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1403128e0
-
-// @f4 0x1403128f0
-// <lambda_e833d36636e87a4aa1383ea9dca22adf>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140312900 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e833d366(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140312900
 
 // @f4 0x140312fb0
 // TESEffectShader::`scalar deleting destructor'
@@ -1907,18 +1707,6 @@ struct Owner_1403134e0 {
 // Stores the incoming value into the object's field.
 void BSEffectShaderData_SetZTestFunc(Owner_1403134e0* p, int value) { p->value = value; }
 }   // namespace f4m_1403134e0
-
-// @f4 0x1429c3370
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c3380 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c3380
 
 // @f4 0x1429c33f0
 // `anonymous namespace'::`dynamic initializer for 'sEffectShaderFactory''   teseffectshader.cpp:66

@@ -53,7 +53,6 @@
 "?Render_DICommand_Clear_ExecuteHW@f4m_1423fa250@@YAXPEADPEAX@Z": "?ExecuteHW@DICommand_Clear@Render@Scaleform@@UEBAXAEAUDICommandContext@23@@Z",
 "?Render_DICommand_CreateTexture_ExecuteHW@f4m_1423fa310@@YA_NPEAUTextureImageRef@1@PEAURenderImageRef@1@@Z": "?ExecuteHW@DICommand_CreateTexture@Render@Scaleform@@UEBAXAEAUDICommandContext@23@@Z",
 "?Render_DICommand_Draw_ExecuteDiscard@f4m_1423f67b0@@YAXPEAUObject@1@@Z": "?ExecuteDiscard@DICommand_Draw@Render@Scaleform@@UEAAXXZ",
-"?Render_DICommand_Threshold_ExecuteHWCopyAction@f4m_1423fb300@@YAXXZ": "?ExecuteHWCopyAction@DICommand_Threshold@Render@Scaleform@@UEBAXAEAUDICommandContext@23@PEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@@Z",
 "?Render_DrawableImageContext_AddTreeRootToKillList@f4m_1423f67b0@@YAX_K0@Z": "?AddTreeRootToKillList@DrawableImageContext@Render@Scaleform@@QEAAXPEAVTreeRoot@23@@Z",
 "?Render_DrawableImage_createTextureFromManager@f4m_1423fa310@@YA_NPEAUTextureImage@1@PEAURenderImage@1@PEAUTextureManager@1@@Z": "?createTextureFromManager@DrawableImage@Render@Scaleform@@IEAA_NPEAVHAL@23@PEAVTextureManager@23@@Z",
 "?Render_HAL_applyBlendMode@HAL@Render@Scaleform@f4m_1423fa940@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z",

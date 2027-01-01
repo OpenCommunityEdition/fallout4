@@ -3,6 +3,7 @@
 namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadQueueEntryMT; } }
 
 #include "scaleform/gfx/gfx_playertasks.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_refcount.h"
 
 template Scaleform::Ptr<Scaleform::GFx::LoadBinaryTask>::Ptr();

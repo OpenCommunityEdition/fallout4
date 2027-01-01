@@ -93,17 +93,6 @@ __fastcall BSTweenerModifier::BSTweenerModifier(hkFinishLoadedObjectFlag flag) {
 }
 }   // namespace f4m_141f76360
 
-// @f4 0x141f76390
-// BSTweenerModifier::isValid   bstweenermodifier.cpp:177
-namespace f4m_141f763a0 {
-class BSTweenerModifier;
-
-bool BSTweenerModifier_isValid(const BSTweenerModifier*)
-{
-    return true;
-}
-}   // namespace f4m_141f763a0
-
 // @f4 0x141f763a0
 // BSTweenerModifier::cloneNode   bstweenermodifier.cpp:68
 namespace f4m_141f763b0 {
@@ -170,15 +159,6 @@ extern "C" void BSTweenerModifier_activate(void* self, FUN_141f76400_Src* src)
     *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
 }
 }   // namespace f4m_141f76400
-
-// @f4 0x141f76440
-// BSTweenerModifier::update   bstweenermodifier.cpp:88
-namespace f4m_141f76450 {
-// Adds the delta to the float stored at offset 0xC0 of the modifier.
-void BSTweenerModifier_update(uint8_t* self, int unused, float delta) {
-    *(float*)(self + 0xC0) = delta + *(float*)(self + 0xC0);
-}
-}   // namespace f4m_141f76450
 
 // @f4 0x141f766e0
 // BSTweenerModifier::BSTweenerModifier   bstweenermodifier.cpp:61

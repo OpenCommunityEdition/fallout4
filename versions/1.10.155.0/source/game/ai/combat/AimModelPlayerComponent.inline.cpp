@@ -1,20 +1,32 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AimModelPlayerComponent.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiPoint3A;
+class __declspec(dllexport) AimModel;
 
+#include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
-#include "game/ai/actor.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/aimmodel.h"
 #include "game/ai/combat/aimmodelplayercomponent.h"
 #include "game/ai/processlists.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -23,6 +35,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void BSTArray<AimModelPlayerComponent::ActorTarget, BSTSmallArrayHeapAllocator<96>>::ConstructItems<AimModelPlayerComponent::ActorTarget const &>(unsigned int, unsigned int, AimModelPlayerComponent::ActorTarget const &);
 template unsigned int FindFirstGreaterEqualSorted<AimModelPlayerComponent::ActorTarget, int (AimModelPlayerComponent::ActorTarget const &, AimModelPlayerComponent::ActorTarget const &), BSTSmallArrayHeapAllocator<96>, AimModelPlayerComponent::ActorTarget>(BSTArray<AimModelPlayerComponent::ActorTarget, BSTSmallArrayHeapAllocator<96>> const &, AimModelPlayerComponent::ActorTarget const &, int (&)(AimModelPlayerComponent::ActorTarget const &, AimModelPlayerComponent::ActorTarget const &));
 template unsigned int FindFirstGreaterEqualSorted<AimModelPlayerComponent::ActorTarget, int (AimModelPlayerComponent::ActorTarget const &, AimModelPlayerComponent::ActorTarget const &), BSTSmallArrayHeapAllocator<96>, AimModelPlayerComponent::ActorTarget>(BSTArray<AimModelPlayerComponent::ActorTarget, BSTSmallArrayHeapAllocator<96>> const &, AimModelPlayerComponent::ActorTarget const &, int (&)(AimModelPlayerComponent::ActorTarget const &, AimModelPlayerComponent::ActorTarget const &), bool &);
@@ -54,7 +67,3 @@ template void const * BSTSmallArrayHeapAllocator<96>::QBuffer() const;
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<96>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 template void BSTArray<AimModelPlayerComponent::ActorTarget, BSTSmallArrayHeapAllocator<96>>::RemoveLast();
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

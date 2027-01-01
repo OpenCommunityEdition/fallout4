@@ -1,14 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Perks.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) ReferenceCountedPerk;
+class __declspec(dllexport) Perks;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/perks.h"
+#include "game/ai/perks.local.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/tesforms/character/bgsperk.h"
 

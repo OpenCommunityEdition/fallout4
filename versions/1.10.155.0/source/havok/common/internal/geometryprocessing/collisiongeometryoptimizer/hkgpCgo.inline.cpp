@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkgpCgo.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkgpCgo;
+struct __declspec(dllexport) hkgpCgoInternal;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/tree/hksortedtree.h"
@@ -47,6 +49,7 @@ template hkArrayBase<hkSortedTree<hkgpCgoInternal::EdgeInfo *, hkgpCgoInternal::
 template hkArrayBase<hkgpCgoInternal::Set>::~hkArrayBase();
 template hkArrayBase<hkgpCgoInternal::TriangleInfo>::~hkArrayBase();
 template hkArrayBase<hkgpCgoInternal::VertexInfo>::~hkArrayBase();
+template hkSortedTree<hkgpCgoInternal::EdgeInfo *, hkgpCgoInternal::EdgeInfo, int, 16>::~hkSortedTree();
 template hkSortedTree<hkgpCgoInternal::EdgeInfo *, hkgpCgoInternal::EdgeInfo, int, 16>::Node & hkArrayBase<hkSortedTree<hkgpCgoInternal::EdgeInfo *, hkgpCgoInternal::EdgeInfo, int, 16>::Node>::operator[](int);
 template void hkArrayBase<hkgpCgoInternal::EdgeInfo *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkgpCgoInternal::EdgeInfo>::_clearAndDeallocate(hkMemoryAllocator &);

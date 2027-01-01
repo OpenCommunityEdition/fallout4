@@ -5,7 +5,9 @@ class __declspec(dllexport) BSFogProperty;
 
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfogproperty.h"
 #include "gamebryo/corelibs/nimain/nifogproperty.h"
 

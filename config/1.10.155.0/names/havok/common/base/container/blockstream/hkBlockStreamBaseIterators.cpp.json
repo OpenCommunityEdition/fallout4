@@ -22,7 +22,6 @@
 "?hkBlockStreamBase_Writer_finalize@f4m_14175e740@@YAXPEAUStream_14175e740@1@@Z": "?finalize@Writer@hkBlockStreamBase@@QEAAXXZ",
 "?hkBlockStreamBase_Writer_setToEndOfStream@f4m_14175e650@@YAXPEA_J_J1@Z": "?setToEndOfStream@Writer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@@Z",
 "?hkBlockStreamBase_Writer_setToStartOfStream@f4m_14175e620@@YAXPEAVWriter@hkBlockStreamBase@1@PEAVhkThreadLocalBlockStreamAllocator@1@PEAVStream@31@@Z": "?setToStartOfStream@Writer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@@Z",
-"?hkMath_min2@f4m_14175e9f0@@YAHHH@Z": "hkMath::min2<int,int>",
 "?setNumElements@Block@hkBlockStreamBase@f4m_14175eaa0@@QEAAXG@Z": "?setNumElements@Block@hkBlockStreamBase@@QEAAXG@Z"
 }
 }

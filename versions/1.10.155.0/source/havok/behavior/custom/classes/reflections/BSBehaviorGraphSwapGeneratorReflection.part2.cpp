@@ -2,23 +2,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df09a0
-// BSBehaviorGraphSwapGenerator::staticClass   bsbehaviorgraphswapgeneratorreflection.cpp:92
-namespace f4m_141df09b0 {
-extern char BSBehaviorGraphSwapGeneratorClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSBehaviorGraphSwapGenerator_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::BSBehaviorGraphSwapGenerator_staticClass() const
-{
-    return &BSBehaviorGraphSwapGeneratorClass_f;
-}
-}   // namespace f4m_141df09b0
-
 // @f4 0x141df09b0
 // finishLoadedObjectBSBehaviorGraphSwapGenerator   bsbehaviorgraphswapgeneratorreflection.cpp:99
 namespace f4m_141df09c0 {

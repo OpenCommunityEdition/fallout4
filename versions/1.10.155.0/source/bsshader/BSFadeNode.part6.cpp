@@ -1141,115 +1141,6 @@ void BSFadeNode::MergeWorldBounds()
 }
 }   // namespace f4m_1427d2950
 
-// @f4 0x1427d2a40
-// RegisterBSFadeNode   bsfadenode.cpp:1013
-namespace f4m_1427d2a50 {
-void NiNode_CreateObject();
-void NiStream_RegisterLoader(const char*, void (*)());
-
-void RegisterBSFadeNode()
-{
-    NiStream_RegisterLoader("BSFadeNode", NiNode_CreateObject);
-}
-}   // namespace f4m_1427d2a50
-
-// @f4 0x1427d2a60
-// UnregisterBSFadeNode   bsfadenode.cpp:1019
-namespace f4m_1427d2a70 {
-void NiStream_UnregisterLoader(const char*);
-
-void UnregisterBSFadeNode()
-{
-    NiStream_UnregisterLoader("BSFadeNode");
-}
-}   // namespace f4m_1427d2a70
-
-// @f4 0x1427d2a80
-// CheckFlag   bsfadenode.cpp:1385
-namespace f4m_1427d2a90 {
-bool CheckFlag_f(int a, int b) { return (a & b) != 0; }
-}   // namespace f4m_1427d2a90
-
-// @f4 0x1427d2a90
-// SetFlag   bsfadenode.cpp:1386
-namespace f4m_1427d2aa0 {
-// Sets or clears the mask bits in flags.
-uint32_t SetFlag(uint32_t flags, uint32_t mask, bool set)
-{
-    if (set) {
-        return flags | mask;
-    }
-    return ~mask & flags;
-}
-}   // namespace f4m_1427d2aa0
-
-// @f4 0x1427d2ab0
-// <lambda_0eb890f7848b2e1e6247ef22da1bd91d>::<lambda_0eb890f7848b2e1e6247ef22da1bd91d>   bsqueuedresourcecollection.h:216
-namespace f4m_1427d2ac0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_0eb890f7_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1427d2ac0
-
-// @f4 0x1427d2ac0
-// <lambda_0eb890f7848b2e1e6247ef22da1bd91d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1427d2ad0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_0eb890f7_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1427d2ad0
-
-// @f4 0x1427d2b50
-// <lambda_eec004f984080c245de9f2fa76e2b2aa>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1427d2b60 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_eec004f9_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1427d2b60
-
-// @f4 0x1427d2b70
-// <lambda_eec004f984080c245de9f2fa76e2b2aa>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1427d2b80 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_eec004f9(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1427d2b80
-
 // @f4 0x1427d2cb0
 // DoBuildGeomArray::DoBuildGeomArray   bsfadenode.cpp:1401
 namespace f4m_1427d2cc0 {
@@ -1374,48 +1265,6 @@ uint32_t ShadowSceneNode_QAlwaysUpdateLights(const void* self)
 }
 }   // namespace f4m_1427d32a0
 
-// @f4 0x1427d32b0
-// BSFadeNode::QFadeOutMultiplier   bsfadenode.h:191
-namespace f4m_1427d32c0 {
-extern "C" float BSFadeNode_pfFadeOutMultiplierA[];
-
-float BSFadeNode_QFadeOutMultiplier(int32_t index)
-{
-    float val = BSFadeNode_pfFadeOutMultiplierA[index];
-    return val;
-}
-}   // namespace f4m_1427d32c0
-
-// @f4 0x1427d32e0
-// BSFadeNode::QForceNoLightingUpdate   bsfadenode.h:277
-namespace f4m_1427d32f0 {
-struct Object_1427d32f0 {
-    char pad00[0x108];
-    uint64_t flags;  // 108
-};
-
-// Bit 51 of the flags at +0x108.
-uint32_t BSFadeNode_QForceNoLightingUpdate(Object_1427d32f0* object)
-{
-    return (object->flags >> 51) & 1;
-}
-}   // namespace f4m_1427d32f0
-
-// @f4 0x1427d32f0
-// BSFadeNode::QMeshLODUseBoundScale   bsfadenode.h:280
-namespace f4m_1427d3300 {
-struct Object_1427d3300 {
-    char pad00[0x108];
-    uint64_t flags;  // 108
-};
-
-// Bit 32 of the flags at +0x108.
-uint32_t BSFadeNode_QMeshLODUseBoundScale(Object_1427d3300* object)
-{
-    return (object->flags >> 32) & 1;
-}
-}   // namespace f4m_1427d3300
-
 // @f4 0x1427d3300
 // BSFadeNode::QMinNearDistance   bsfadenode.h:188
 namespace f4m_1427d3310 {
@@ -1428,21 +1277,6 @@ int BSFadeNode_QMinNearDistance(void)
     return DAT_1438c4ea0;
 }
 }   // namespace f4m_1427d3310
-
-// @f4 0x1427d3310
-// BSFadeNode::QNeedsLightingUpdate   bsfadenode.h:274
-namespace f4m_1427d3320 {
-struct Object_1427d3320 {
-    char pad00[0x108];
-    uint64_t flags;  // 108
-};
-
-// Bit 33 of the flags at +0x108.
-uint32_t BSFadeNode_QNeedsLightingUpdate(Object_1427d3320* object)
-{
-    return (object->flags >> 33) & 1;
-}
-}   // namespace f4m_1427d3320
 
 // @f4 0x142b4a5d0
 // `dynamic initializer for 'BSFadeNode::ms_RTTI''   bsfadenode.cpp:38

@@ -2,22 +2,31 @@
 // Once the code there uses them itself, their lines can go.
 namespace CombatMathUtilities { class __declspec(dllexport) Capsule; }
 class __declspec(dllexport) CombatPosition;
+class __declspec(dllexport) CombatPositionTracker;
 namespace CombatMathUtilities { class __declspec(dllexport) LineSegment; }
 class __declspec(dllexport) CombatUtilities;
-class __declspec(dllexport) CombatPositionTracker;
 class __declspec(dllexport) CombatMovementEvent;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) CombatInventory;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/actor.h"
@@ -50,6 +59,8 @@ template CombatDelegate<void (CombatPathStateChangeEvent const &)> CombatDelegat
 template void CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker, void, CombatPathStateChangeEvent const &>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>(CombatPtr const &, CombatPathStateChangeEvent const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, CombatPositionMap::Key const &, BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<CombatPosition>(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, CombatPositionMap::Key const &, CombatPosition &) const;
+template CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker, void, CombatMovementEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatPositionTracker, void, CombatMovementEvent const &>(void (CombatPositionTracker::*)(CombatMovementEvent const &));
+template CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker, void, CombatPathStateChangeEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatPositionTracker, void, CombatPathStateChangeEvent const &>(void (CombatPositionTracker::*)(CombatPathStateChangeEvent const &));
 template unsigned int CombatEventUtilities::GetEventID<CombatMovementEvent const>();
 template void BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (CombatPositionMap::Key const &, CombatPosition const &)>(void (&)(CombatPositionMap::Key const &, CombatPosition const &), bool);
 template void CombatEventSource::Register<CombatMovementEvent const>(CombatDelegate<void (CombatMovementEvent const &)> const &);
@@ -104,6 +115,7 @@ template BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatt
 template BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<CombatPositionMap::Key, CombatPosition, BSTDefaultScatterTable<CombatPositionMap::Key, CombatPosition>>>::Begin() const;
 template BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> *, CombatPositionMap::Key const &, CombatPosition const &);
+template CombatObjectBase * BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>::Create() const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> *);

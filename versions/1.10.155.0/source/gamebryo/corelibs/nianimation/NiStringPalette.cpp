@@ -1,4 +1,6 @@
 #include <string.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "gamebryo/corelibs/nianimation/nistringpalette.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -10,6 +12,12 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiStringPalette
+
+NiObject *NiStringPalette::CreateObject() {
+    AutoMemContext tempMemContext5(MC_GB_ANIMATION, false, __FILE__, __LINE__);
+    NiStringPalette *pkObject = new NiStringPalette;
+    return pkObject;
+}
 
 bool NiStringPalette::RegisterStreamables(NiStream &kStream) {
     return NiObject::RegisterStreamables(kStream);

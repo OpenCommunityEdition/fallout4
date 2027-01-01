@@ -1027,32 +1027,6 @@ void BSGeometryConstructor_AddLine(DebugDrawState* state, const Point3& start, c
 }
 }   // namespace f4m_141ce36c0
 
-// @f4 0x141ce3dd0
-// BSGeometryConstructor::Flush   bsgeometryconstructor.cpp:468
-namespace f4m_141ce3de0 {
-struct Object;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x28];
-	Member28_Object k28;
-};
-
-void BSNiTriShapeConstructor_Flush();
-void BSNiLinesConstructor_Flush(void*);
-
-void BSGeometryConstructor_Flush(Object* apThis)
-{
-	BSNiTriShapeConstructor_Flush();
-	BSNiLinesConstructor_Flush(&apThis->k28);
-}
-}   // namespace f4m_141ce3de0
-
 // @f4 0x141ce3e20
 // BSGeometryConstructor::SetParentNode   bsgeometryconstructor.cpp:482
 namespace f4m_141ce3e30 {
@@ -1200,55 +1174,6 @@ ManagedObject* BSSupportedShapeConstructor_scalar_deleting_destructor(ManagedObj
     return object;
 }
 }   // namespace f4m_141ce4970
-
-// @f4 0x141ce49c0
-// BSArrowConstructor::`scalar deleting destructor'
-namespace f4m_141ce49d0 {
-extern unsigned char DAT_1438cc980[];  // MemoryManager cbuffer
-extern unsigned DAT_1438cce00;         // MemoryManager init fence
-
-void MemoryManager_UpdateInitState(void *cbuffer, unsigned *initFence);   // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
-
-void BSShapeConstructor_dtor(void *self);  // BSShapeConstructor::~BSShapeConstructor  // src: PDB 1.10.155
-
-// BSArrowConstructor::`scalar deleting destructor' (virtual slot 0)  // src: PDB 1.10.155
-void *BSArrowConstructor_scalar_deleting_destructor(void *thisPtr, int shouldDeallocate)
-{
-    BSShapeConstructor_dtor(thisPtr);
-    if (shouldDeallocate & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, thisPtr, false);
-    }
-    return thisPtr;
-}
-}   // namespace f4m_141ce49d0
-
-// @f4 0x141ce4c60
-// BSOrientedBoxConstructor::`scalar deleting destructor'
-namespace f4m_141ce4c70 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSShapeConstructor_dtor(void*, int);
-
-void* BSOrientedBoxConstructor_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSShapeConstructor_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ce4c70
 
 // @f4 0x141ce4de0
 // BSNiLinesConstructor::AddLine   bsnilinesconstructor.h:31

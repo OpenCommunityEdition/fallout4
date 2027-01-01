@@ -303,20 +303,6 @@ void TESTrackedEvents_KillSDM()
 }
 }   // namespace f4m_140d65e60
 
-// @f4 0x140d66060
-// <lambda_f3f2666ad418f9aba10a55630ea28bf9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d66070 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f3f2666a_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d66070
-
 // @f4 0x140d66160
 // <lambda_5cb9db26a9a4ad66266dd62b53476aec>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d66170 {
@@ -330,33 +316,6 @@ bool lambda_5cb9db26_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140d66170
-
-// @f4 0x140d661f0
-// <lambda_cb55aac6b8d8f132694e821b053f23f2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d66200 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_cb55aac6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140d66200
-
-// @f4 0x140d66210
-// <lambda_cb55aac6b8d8f132694e821b053f23f2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d66220 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_cb55aac6(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140d66220
 
 // @f4 0x140d66330
 // <lambda_3b3b69077a21d815fe0d734fa0f1f33b>::operator()   bsqueuedresourcecollection.h:251
@@ -880,48 +839,6 @@ void* ScalarDeletingDestructor(ActorItemEquippedToMiscStatHandler* object, unsig
     return object;
 }
 }   // namespace f4m_140d67e00
-
-// @f4 0x140d67e40
-// `anonymous namespace'::ActorKillToMiscStatHandler::`scalar deleting destructor'
-namespace f4m_140d67e50 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace ActorKill {
-    struct Event;
-}
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UEvent@ActorKill@@@@)
-template <>
-class BSTEventSink<ActorKill::Event> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (.?AUActorKillToMiscStatHandler@?A0x41bb9023@@; in an anonymous namespace in the original)
-struct ActorKillToMiscStatHandler : public BSTEventSink<ActorKill::Event> {
-public:
-    virtual ~ActorKillToMiscStatHandler() {}
-};
-
-// src: RTTI (slot 0 of ActorKillToMiscStatHandler's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ActorKillToMiscStatHandler* object, unsigned int flags)
-{
-    object->ActorKillToMiscStatHandler::~ActorKillToMiscStatHandler();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140d67e50
 
 // @f4 0x140d67e90
 // `anonymous namespace'::BookReadToMiscStatHandler::`scalar deleting destructor'
@@ -2654,49 +2571,6 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t a0, uint8_t* a1)
 }
 }   // namespace f4m_140d689e0
 
-// @f4 0x140d68ae0
-// `anonymous namespace'::BookReadToMiscStatHandler::ProcessEvent   testrackedevents.cpp:363
-namespace f4m_140d68af0 {
-extern "C" unsigned char TESTrackedEvents_strSkillBooksRead[];
-extern "C" unsigned __int64 DAT_1459d7430;
-
-// src: PDB 1.10.155  MiscStatManager::Increment
-void MiscStatManager_Increment(__int64, char);
-
-// Keyword interface of a TESForm; HasKeyword is virtual slot 1.
-struct IKeywordFormBase  // src: PDB 1.10.155
-{
-    virtual void firstSlot();
-    virtual bool HasKeyword(const void* keyword, const void* extra);
-};
-
-// The book shown to the player; its keyword interface lives at 0x148.
-struct BookObject  // src: PDB 1.10.155
-{
-    char reserved[0x148];
-    IKeywordFormBase keywordFormBase;
-};
-
-// BooksRead event: the book the player read.
-struct BooksReadEvent  // src: PDB 1.10.155
-{
-    BookObject* pBook;
-};
-
-// src: PDB 1.10.155  `anonymous namespace'::BookReadToMiscStatHandler::ProcessEvent
-__int64 BookReadToMiscStatHandler_ProcessEvent(void* self, const BooksReadEvent* arEvt, void* source)
-{
-    BookObject* book = arEvt->pBook;
-    if (book != nullptr)
-    {
-        const void* keyword = (const void*)DAT_1459d7430;
-        if (book->keywordFormBase.HasKeyword(keyword, nullptr))
-            MiscStatManager_Increment((__int64)TESTrackedEvents_strSkillBooksRead, 1);
-    }
-    return 0;
-}
-}   // namespace f4m_140d68af0
-
 // @f4 0x140d68bf0
 // `anonymous namespace'::CriticalHitToMiscStatHandler::ProcessEvent   testrackedevents.cpp:585
 namespace f4m_140d68c00 {
@@ -2729,31 +2603,6 @@ extern "C" int CriticalHitToMiscStatHandler_ProcessEvent(Cls_140d68c00* self, Cl
     return 0;
 }
 }   // namespace f4m_140d68c00
-
-// @f4 0x140d68c60
-// `anonymous namespace'::DaysPassedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:568
-namespace f4m_140d68c70 {
-uint64_t MiscStatManager_ModVal(uint64_t, uint32_t, uint8_t);
-uint64_t PlayerCharacter_GetDifficultyLevel(uint64_t);
-
-extern unsigned char TESTrackedEvents_strDaysPassed[];
-extern uint64_t pPlayer;
-extern unsigned char TESTrackedEvents_strDaysSurvived[];
-
-uint32_t DaysPassedToMiscStatHandler_ProcessEvent(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strDaysPassed), value1, 1);
-    const uint64_t value3 = pPlayer;
-    const uint64_t callResult2 = PlayerCharacter_GetDifficultyLevel(value3);
-    if (static_cast<uint32_t>(callResult2) != 6) {
-        return 0;
-    }
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2);
-    MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strDaysSurvived), value5, 1);
-    return 0;
-}
-}   // namespace f4m_140d68c70
 
 // @f4 0x140d68cb0
 // `anonymous namespace'::DisarmedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:606
@@ -2800,34 +2649,6 @@ extern "C" int32_t FatmanDeathsToMiscStatHandler_ProcessEvent(void* self, void* 
     return 0;
 }
 }   // namespace f4m_140d68cf0
-
-// @f4 0x140d68d10
-// `anonymous namespace'::FusionCoreConsumedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:323
-namespace f4m_140d68d20 {
-struct ResourceRegistration;
-extern ResourceRegistration TESTrackedEvents_strFusionCoresConsumed;
-
-int32_t MiscStatManager_Increment(ResourceRegistration* registration, bool notify);
-
-int32_t FusionCoreConsumedToMiscStatHandler_ProcessEvent()
-{
-    MiscStatManager_Increment(&TESTrackedEvents_strFusionCoresConsumed, true);
-    return 0;
-}
-}   // namespace f4m_140d68d20
-
-// @f4 0x140d68d30
-// `anonymous namespace'::FusionCoreEjectedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:336
-namespace f4m_140d68d40 {
-extern unsigned char TESTrackedEvents_strCoresEjected[];
-void MiscStatManager_Increment(void*, unsigned char);
-
-int FusionCoreEjectedToMiscStatHandler_ProcessEvent()
-{
-    MiscStatManager_Increment(TESTrackedEvents_strCoresEjected, 1);
-    return 0;
-}
-}   // namespace f4m_140d68d40
 
 // @f4 0x140d68d50
 // `anonymous namespace'::HarvestToMiscStatHandler::ProcessEvent   testrackedevents.cpp:194
@@ -2879,32 +2700,6 @@ int HoursPassedHandler::HoursPassedToMiscStatHandler_ProcessEvent(const HoursPas
     return 0;
 }
 }   // namespace f4m_140d68da0
-
-// @f4 0x140d68dc0
-// `anonymous namespace'::InventoryKillStatHandler::ProcessEvent   testrackedevents.cpp:450
-namespace f4m_140d68dd0 {
-struct EventSink;
-struct EventSource;
-struct EventHandler;
-
-struct SourceEvent
-{
-    void* payload;
-    EventSource* source;
-};
-
-extern EventSource* pPlayer;
-extern EventHandler TESTrackedEvents_strPantsExploded;
-
-void MiscStatManager_ModVal(EventHandler* handler, uint32_t event, bool active);
-
-uint32_t InventoryKillStatHandler_ProcessEvent(EventSink*, const SourceEvent& event)
-{
-    if (event.source == pPlayer)
-        MiscStatManager_ModVal(&TESTrackedEvents_strPantsExploded, 1, true);
-    return 0;
-}
-}   // namespace f4m_140d68dd0
 
 // @f4 0x140d68df0
 // `anonymous namespace'::InventoryToMiscStatHandler::ProcessEvent   testrackedevents.cpp:408
@@ -3082,32 +2877,6 @@ __int64 ItemCraftedToMiscStatHandler_ProcessEvent(void* self, const ItemCraftedE
 }
 }   // namespace f4m_140d68e80
 
-// @f4 0x140d68f90
-// `anonymous namespace'::ItemPlacedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:746
-namespace f4m_140d68fa0 {
-extern unsigned char TESTrackedEvents_strObjectsBuilt[];
-void MiscStatManager_Increment(void*, unsigned char);
-
-int ItemPlacedToMiscStatHandler_ProcessEvent()
-{
-    MiscStatManager_Increment(TESTrackedEvents_strObjectsBuilt, 1);
-    return 0;
-}
-}   // namespace f4m_140d68fa0
-
-// @f4 0x140d68fb0
-// `anonymous namespace'::ItemScrappedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:733
-namespace f4m_140d68fc0 {
-extern unsigned char TESTrackedEvents_strItemsScrapped[];
-void MiscStatManager_Increment(void*, unsigned char);
-
-int ItemScrappedToMiscStatHandler_ProcessEvent()
-{
-    MiscStatManager_Increment(TESTrackedEvents_strItemsScrapped, 1);
-    return 0;
-}
-}   // namespace f4m_140d68fc0
-
 // @f4 0x140d68fd0
 // `anonymous namespace'::ItemsPickpocketedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:633
 namespace f4m_140d68fe0 {
@@ -3136,69 +2905,6 @@ uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t arg1, uint64_t
     return 0;
 }
 }   // namespace f4m_140d68fe0
-
-// @f4 0x140d69020
-// `anonymous namespace'::ItemsStolenToMiscStatHandler::ProcessEvent   testrackedevents.cpp:665
-namespace f4m_140d69030 {
-// Event sink: forwards the event's 32-bit ID to the manager at TESTrackedEvents_strItemsStolen (with the flag set) and keeps the event
-// going (returns 0, continue).
-
-struct Manager1458df3e0
-{
-	void MiscStatManager_ModVal(uint32_t a_id, bool a_flag);
-};
-
-extern Manager1458df3e0 TESTrackedEvents_strItemsStolen;
-
-struct IdEvent
-{
-	uint32_t id;  // 00
-};
-
-struct EventSink140d69030
-{
-	uint32_t ItemsStolenToMiscStatHandler_ProcessEvent(const IdEvent& a_event, void* a_source);
-};
-
-uint32_t EventSink140d69030::ItemsStolenToMiscStatHandler_ProcessEvent(const IdEvent& a_event, void* a_source)
-{
-	TESTrackedEvents_strItemsStolen.MiscStatManager_ModVal(a_event.id, true);
-	return 0;
-}
-}   // namespace f4m_140d69030
-
-// @f4 0x140d69040
-// `anonymous namespace'::JunkItemFoundStatHandler::ProcessEvent   testrackedevents.cpp:438
-namespace f4m_140d69050 {
-uint64_t MiscStatManager_ModVal(uint64_t, uint32_t, uint8_t);
-
-extern unsigned char TESTrackedEvents_strJunkCollected[];
-
-uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strJunkCollected), value1, 1);
-    return 0;
-}
-}   // namespace f4m_140d69050
-
-// @f4 0x140d69060
-// `anonymous namespace'::LevelIncreaseToMiscStatHandler::ProcessEvent   testrackedevents.cpp:785
-namespace f4m_140d69070 {
-extern unsigned char TESTrackedEvents_strSurvivalLevelUps[];
-extern void* pPlayer;
-
-void MiscStatManager_Increment(void*, bool);
-uint32_t PlayerCharacter_GetDifficultyLevel(void*);
-
-int LevelIncreaseToMiscStatHandler_ProcessEvent()
-{
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == 6) {
-        MiscStatManager_Increment(TESTrackedEvents_strSurvivalLevelUps, true);
-    }
-    return 0;
-}
-}   // namespace f4m_140d69070
 
 // @f4 0x140d69090
 // `anonymous namespace'::LocationDiscoveryMiscStatHandler::ProcessEvent   testrackedevents.cpp:798
@@ -3294,44 +3000,6 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Object3* apArg2)
 }
 }   // namespace f4m_140d690a0
 
-// @f4 0x140d69140
-// `anonymous namespace'::MineDisarmedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:759
-namespace f4m_140d69150 {
-extern unsigned char TESTrackedEvents_strMinesDisarmed[];
-void MiscStatManager_Increment(void*, unsigned char);
-
-int MineDisarmedToMiscStatHandler_ProcessEvent()
-{
-    MiscStatManager_Increment(TESTrackedEvents_strMinesDisarmed, 1);
-    return 0;
-}
-}   // namespace f4m_140d69150
-
-// @f4 0x140d69160
-// `anonymous namespace'::MysteriousStrangerToMiscStatHandler::ProcessEvent   testrackedevents.cpp:772
-namespace f4m_140d69170 {
-struct MiscStat;
-struct MysteriousStrangerEvent;
-struct MysteriousStrangerEventSource;
-struct MysteriousStrangerToMiscStatHandler;
-
-extern MiscStat TESTrackedEvents_strMysteriousStrangerVisits;
-void MiscStatManager_Increment(MiscStat* stat, uint8_t increment);
-
-enum EventResult
-{
-    ContinueEvent = 0
-};
-
-EventResult MysteriousStrangerToMiscStatHandler_ProcessEvent(MysteriousStrangerToMiscStatHandler* handler,
-                         const MysteriousStrangerEvent& event,
-                         MysteriousStrangerEventSource* source)
-{
-    MiscStatManager_Increment(&TESTrackedEvents_strMysteriousStrangerVisits, 1);
-    return ContinueEvent;
-}
-}   // namespace f4m_140d69170
-
 // @f4 0x140d69180
 // `anonymous namespace'::ObjectiveStateToMiscStatHandler::ProcessEvent   testrackedevents.cpp:504
 namespace f4m_140d69190 {
@@ -3376,21 +3044,6 @@ int ObjectiveStateToMiscStatHandler_ProcessEvent(void* self, ObjectiveEvent* ev)
     return 0;
 }
 }   // namespace f4m_140d69190
-
-// @f4 0x140d691c0
-// `anonymous namespace'::PlayerAddictedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:349
-namespace f4m_140d691d0 {
-extern "C" void* TESTrackedEvents_strTimesAddicted;
-extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
-
-extern "C" int32_t PlayerAddictedToMiscStatHandler_ProcessEvent(void* self, void* obj)
-{
-    if (*reinterpret_cast<void**>(obj) != nullptr) {
-        MiscStatManager_Increment(&TESTrackedEvents_strTimesAddicted, 1);
-    }
-    return 0;
-}
-}   // namespace f4m_140d691d0
 
 // @f4 0x140d691e0
 // `anonymous namespace'::QuestStatusToMiscStatHandler::ProcessEvent   testrackedevents.cpp:466
@@ -3476,32 +3129,6 @@ int QuestStatusToMiscStatHandler::QuestStatusToMiscStatHandler_ProcessEvent(Hand
 }
 }   // namespace f4m_140d691f0
 
-// @f4 0x140d692d0
-// `anonymous namespace'::SpeechChallengeSucceededStatHandler::ProcessEvent   testrackedevents.cpp:620
-namespace f4m_140d692e0 {
-extern unsigned char TESTrackedEvents_strSpeechSuccesses[];
-void MiscStatManager_Increment(void*, unsigned char);
-
-int SpeechChallengeSucceededStatHandler_ProcessEvent()
-{
-    MiscStatManager_Increment(TESTrackedEvents_strSpeechSuccesses, 1);
-    return 0;
-}
-}   // namespace f4m_140d692e0
-
-// @f4 0x140d692f0
-// `anonymous namespace'::TerminalsHackedToMiscStatHandler::ProcessEvent   testrackedevents.cpp:652
-namespace f4m_140d69300 {
-extern unsigned char TESTrackedEvents_strComputersHacked[];
-void MiscStatManager_Increment(void*, unsigned char);
-
-int TerminalsHackedToMiscStatHandler_ProcessEvent()
-{
-    MiscStatManager_Increment(TESTrackedEvents_strComputersHacked, 1);
-    return 0;
-}
-}   // namespace f4m_140d69300
-
 // @f4 0x140d69310
 // `anonymous namespace'::TrespassToMiscStatHandler::ProcessEvent   testrackedevents.cpp:520
 namespace f4m_140d69320 {
@@ -3556,19 +3183,6 @@ void InitIdentityMatrix_142aa40d0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142aa40d0
-
-// @f4 0x142aa4130
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142aa4140 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142aa4140
 
 // @f4 0x142aa4140
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -4154,61 +3768,6 @@ int RegisterExitDestructor_TrespassToMiscStatHandler()
     return atexit_f(destroy_TrespassHandler);
 }
 }   // namespace f4m_142aa4430
-
-// @f4 0x142aa4430
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aa4440 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa4440
-
-// @f4 0x142aa44b0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aa44c0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ac6594;
-extern float DAT_145ac6598;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ac6594 = fBS2HkScaleSC_f;
-	DAT_145ac6598 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aa44c0
-
-// @f4 0x142aa44e0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aa44f0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ac6584;
-extern float DAT_145ac6588;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ac6584 = fHk2BSScaleSC;
-	DAT_145ac6588 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa44f0
-
-// @f4 0x142bdc860
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bdc870 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bdc870
 
 // @f4 0x142bdc870
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

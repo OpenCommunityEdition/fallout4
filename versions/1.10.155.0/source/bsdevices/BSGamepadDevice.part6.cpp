@@ -1,57 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141b2e1d0
-// ThumbstickDirectionHandler::ResetRepeat   bsgamepaddevice.cpp:261
-namespace f4m_141b2e1e0 {
-struct Record_141b2e1e0
-{
-    unsigned int current;
-    unsigned int initial;
-    unsigned __int64 field08;
-    unsigned int first;
-    unsigned int second;
-};
-
-// src: reasoned - restores the initial value and clears the final pair of fields.
-void ResetRecordValues(Record_141b2e1e0* record)
-{
-    record->current = record->initial;
-    record->first = 0;
-    record->second = 0;
-}
-}   // namespace f4m_141b2e1e0
-
-// @f4 0x141b2e320
-// BSGamepadDevice::SetDirectionRepeatRates   bsgamepaddevice.cpp:149
-namespace f4m_141b2e330 {
-struct RangeSettings
-{
-    unsigned char prefix[0x74];
-    float primaryUpper;
-    float primaryLower;
-    unsigned char secondaryState[0x14];
-    float secondaryUpper;
-    float secondaryLower;
-
-    void BSGamepadDevice_SetDirectionRepeatRates(float lower, float upper, bool primary);
-};
-
-void RangeSettings::BSGamepadDevice_SetDirectionRepeatRates(float lower, float upper, bool primary)
-{
-    if (primary)
-    {
-        primaryLower = lower;
-        primaryUpper = upper;
-    }
-    else
-    {
-        secondaryLower = lower;
-        secondaryUpper = upper;
-    }
-}
-}   // namespace f4m_141b2e330
-
 // @f4 0x141b2e350
 // BSGamepadDevice::RestoreDirectionRepeatRates   bsgamepaddevice.cpp:158
 namespace f4m_141b2e360 {
@@ -99,16 +48,6 @@ void NormalizeThumbstick(GamepadDevice* device, int rawX, int rawY, float* x, fl
     *y = axis;
 }
 }   // namespace f4m_141b2e390
-
-// @f4 0x141b2e590
-// BSGamepadDevice::FLerp   bsgamepaddevice.cpp:58
-namespace f4m_141b2e5a0 {
-// Maps value from the range [inMin, inMax] onto [outMin, outMax] linearly.  src: reasoned name
-float RemapRange(float outMin, float outMax, float inMin, float inMax, float value)
-{
-    return (value - inMin) / (inMax - inMin) * (outMax - outMin) + outMin;
-}
-}   // namespace f4m_141b2e5a0
 
 // @f4 0x141b2e5c0
 // BSGamepadDevice::FLerp01   bsgamepaddevice.cpp:65

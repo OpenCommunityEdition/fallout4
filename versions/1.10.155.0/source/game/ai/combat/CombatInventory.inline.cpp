@@ -4,6 +4,7 @@ class __declspec(dllexport) CombatEquippedItem;
 class __declspec(dllexport) CombatInventoryItemResource;
 class __declspec(dllexport) CombatInventoryItemSlot;
 class __declspec(dllexport) CombatEquipment;
+class __declspec(dllexport) CombatInventoryItemDataMap;
 class __declspec(dllexport) CombatInventoryItem;
 class __declspec(dllexport) ExtraDataList;
 class __declspec(dllexport) CombatInventory;
@@ -12,6 +13,7 @@ class __declspec(dllexport) CombatMagicItemData;
 class __declspec(dllexport) CombatInventoryItemMagic;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"

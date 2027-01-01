@@ -3,15 +3,19 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hkSweptTransformf;
 class __declspec(dllexport) hkIntVector;
 #endif
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/math/swepttransform/hkswepttransformf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
+#include "havok/source/common/base/math/swepttransform/hkswepttransformf.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #endif
 

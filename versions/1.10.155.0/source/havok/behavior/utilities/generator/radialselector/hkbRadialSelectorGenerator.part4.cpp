@@ -52,26 +52,6 @@ void* hkbRadialSelectorGenerator_ctor(Object* apArg1)
 }
 }   // namespace f4m_141f53110
 
-// @f4 0x141f534d0
-// hkbRadialSelectorGenerator::activate   hkbradialselectorgenerator.cpp:188
-namespace f4m_141f534e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xac];
-    unsigned char mac; // +0xac
-};
-
-void hkbRadialSelectorGenerator_chooseBestPair(Object*);
-
-void hkbRadialSelectorGenerator_activate(Object* apArg1)
-{
-    apArg1->mac = 0;
-    hkbRadialSelectorGenerator_chooseBestPair(apArg1);
-}
-}   // namespace f4m_141f534e0
-
 // @f4 0x141f534f0
 // hkbRadialSelectorGenerator::getMaxNumChildren   hkbradialselectorgenerator.cpp:78
 namespace f4m_141f53500 {
@@ -275,80 +255,6 @@ void hkbRadialSelectorGenerator_cloneNode(uint64_t argument1)
   return;
 }
 }   // namespace f4m_141f53970
-
-// @f4 0x141f539b0
-// hkbRadialSelectorGenerator::generate   hkbradialselectorgenerator.cpp:279
-namespace f4m_141f539c0 {
-class hkaSkeleton;
-class hkbGeneratorOutput;
-
-class hkbCharacterSetup { public: char pad[0x20]; hkaSkeleton* m_animationSkeleton; };
-class hkbCharacter { public: char pad[0x78]; hkbCharacterSetup* m_setup; };
-class hkbContext { public: hkbCharacter* m_character; };
-
-struct hkbGeneratorOutputUtils
-{
-    static void copyGeneratorOutput(const hkbGeneratorOutput& source, hkbGeneratorOutput& destination);
-    static void blendOutputs(const hkaSkeleton* skeleton, const hkbGeneratorOutput& a, const hkbGeneratorOutput& b, float weight, hkbGeneratorOutput& output);
-};
-
-class hkbGenerator
-{
-public:
-    virtual ~hkbGenerator();
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-    virtual void v21(); virtual void v22();
-    virtual void generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float timeOffset) const = 0;
-    char pad[0x88 - 8];
-};
-
-class hkbRadialSelectorGenerator : public hkbGenerator
-{
-public:
-    virtual void generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float timeOffset) const;
-
-    char m_generatorPairs[0x98 - 0x88];
-    float m_angle;                      // 0x98
-    float m_radius;                     // 0x9c
-    int m_currentGeneratorPairIndex;    // 0xa0
-    int m_currentEndpointIndex;         // 0xa4
-    float m_currentFraction;            // 0xa8
-};
-
-// src: PC_PDB_2019 0x141f539c0
-void hkbRadialSelectorGenerator::generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float timeOffset) const
-{
-    if (m_currentEndpointIndex == -1)
-    {
-        hkbGeneratorOutputUtils::blendOutputs(context.m_character->m_setup->m_animationSkeleton, *activeChildrenOutput[0], *activeChildrenOutput[1], m_currentFraction, output);
-    }
-    else if (&output != activeChildrenOutput[0])
-    {
-        hkbGeneratorOutputUtils::copyGeneratorOutput(*activeChildrenOutput[0], output);
-    }
-}
-}   // namespace f4m_141f539c0
-
-// @f4 0x141f53a00
-// hkbRadialSelectorGenerator::canRecycleOutput   hkbradialselectorgenerator.cpp:300
-namespace f4m_141f53a10 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa4];
-    int ma4; // +0xa4
-};
-
-
-bool hkbRadialSelectorGenerator_canRecycleOutput(Object* apArg1)
-{
-    return (apArg1->ma4 != -1);
-}
-}   // namespace f4m_141f53a10
 
 // @f4 0x141f53a20
 // hkbRadialSelectorGenerator::updateSync   hkbradialselectorgenerator.cpp:195

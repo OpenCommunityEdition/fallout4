@@ -3,35 +3,6 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 
-// @f4 0x1428e01f0
-// BSDirectoryMonitor::BSDirectoryMonitor   bsdirectorymonitor.cpp:194
-namespace f4m_1428e0200 {
-void* BSDirectoryMonitor_ctor(void** self) { *self = NULL; return self; }
-}   // namespace f4m_1428e0200
-
-// @f4 0x1428e0210
-// BSDirectoryMonitor::~BSDirectoryMonitor   bsdirectorymonitor.cpp:197
-namespace f4m_1428e0220 {
-// BSDirectoryMonitor_dtor: deletes the object it holds (through its virtual destructor) and clears the pointer.
-// src: reasoned (name unknown)
-class Inner_1428e0220 {
-public:
-    virtual ~Inner_1428e0220();
-};
-
-struct Object_1428e0220 {
-    Inner_1428e0220* object;  // 00
-
-    void BSDirectoryMonitor_dtor();
-};
-
-void Object_1428e0220::BSDirectoryMonitor_dtor()
-{
-    delete object;
-    object = 0;
-}
-}   // namespace f4m_1428e0220
-
 // @f4 0x1428e0240
 // BSDirectoryMonitor::StartMonitoring   bsdirectorymonitor.cpp:206
 namespace f4m_1428e0250 {
@@ -218,23 +189,6 @@ void* BSDirectoryMonitorThread_scalar_deleting_destructor(BSDirectoryMonitorThre
     return self;
 }
 }   // namespace f4m_1428e0430
-
-// @f4 0x1428e04b0
-// BSDirectoryMonitorThread::Init   bsdirectorymonitor.cpp:69
-namespace f4m_1428e04c0 {
-void BSThread_Initialize(void* thread, uint32_t stackSize, const char* name);
-void BSThread_SetThreadPriority(void* thread, int32_t processor);
-void BSThread_SetName(void* thread, const char* name);
-
-// Creates the "Directory Monitor" thread (16 KB stack) and starts it.
-bool BSDirectoryMonitorThread_Init(void* thread)
-{
-    BSThread_Initialize(thread, 0x4000, "Directory Monitor");
-    BSThread_SetThreadPriority(thread, -1);
-    BSThread_SetName(thread, "Directory Monitor");
-    return true;
-}
-}   // namespace f4m_1428e04c0
 
 // @f4 0x1428e0510
 // BSDirectoryMonitorThread::Suspend   bsdirectorymonitor.cpp:152

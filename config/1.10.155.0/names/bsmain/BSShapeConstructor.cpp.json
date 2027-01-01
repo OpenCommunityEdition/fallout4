@@ -64,22 +64,14 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z"
 },
 "10": {
-"??1BSShapeConstructor@f4m_141d03be0@@UEAA@XZ": "??1BSShapeConstructor@@UEAA@XZ",
-"??_7BSShapeConstructor@f4m_141d03be0@@6B@": "??_7BSShapeConstructor@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?AllocateSufficient@f4m_141d08aa0@@YAXAEAUUshortArrayScrap@1@I@Z": "??$AllocateSufficient@GVBSScrapArrayAllocator@@@@YAXAEAV?$BSTArray@GVBSScrapArrayAllocator@@@@I@Z",
-"?AllocateSufficient_f@f4m_141d08ae0@@YAX_K0@Z": "??$AllocateSufficient@VNiPoint3@@VBSScrapArrayAllocator@@@@YAXAEAV?$BSTArray@VNiPoint3@@VBSScrapArrayAllocator@@@@I@Z",
 "?BSBoxConstructor_CreateTriangleData@BSBoxConstructor@f4m_141d04270@@UEBA_NAEAU?$BSTArray@UNiPoint3@f4m_141d04270@@VBSScrapArrayAllocator@@@2@PEAXAEAU?$BSTArray@GVBSScrapArrayAllocator@@@2@@Z": "?CreateTriangleData@BSBoxConstructor@@UEAA_NAEAV?$BSScrapArray@VNiPoint3@@@@AEAV?$BSScrapArray@VNiColorA@@@@AEAV?$BSScrapArray@G@@@Z",
 "?BSBoxConstructor_CreateWireData@BSBoxConstructor@f4m_141d04580@@UEBA_NAEAU?$BSTArray@UNiPoint3@f4m_141d04580@@VBSScrapArrayAllocator@@@2@PEAXAEAU?$BSTArray@_NVBSScrapArrayAllocator@@@2@@Z": "?CreateWireData@BSBoxConstructor@@UEAA_NAEAV?$BSScrapArray@VNiPoint3@@@@AEAV?$BSScrapArray@VNiColorA@@@@AEAV?$BSScrapArray@E@@@Z",
 "?BSFlatArrowConstructor_CreateTriangleData@f4m_141d07bc0@@YA_NPEAUArrow@1@PEAU?$ScratchArray@UVertex@f4m_141d07bc0@@@1@PEAXPEAU?$ScratchArray@G@1@@Z": "?CreateTriangleData@BSFlatArrowConstructor@@UEAA_NAEAV?$BSScrapArray@VNiPoint3@@@@AEAV?$BSScrapArray@VNiColorA@@@@AEAV?$BSScrapArray@G@@@Z",
-"?BSShapeConstructor_CreateTriangleData@f4m_141d03c00@@YA_NPEBVBSShapeConstructor@1@@Z": "?CreateTriangleData@BSShapeConstructor@@UEAA_NAEAV?$BSScrapArray@VNiPoint3@@@@AEAV?$BSScrapArray@VNiColorA@@@@AEAV?$BSScrapArray@G@@@Z",
 "?BSSphereConstructor_CreateTriangleData@f4m_141d05150@@YAE_J000@Z": "?CreateTriangleData@BSSphereConstructor@@UEAA_NAEAV?$BSScrapArray@VNiPoint3@@@@AEAV?$BSScrapArray@VNiColorA@@@@AEAV?$BSScrapArray@G@@@Z",
 "?BSTArrayBase_SetAllocSize@f4m_141d07bc0@@YA_NPEAUBSTArrayBase@@PEAUIAllocatorFunctor@2@III@Z": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z",
-"?BSTArrayBase_SetAllocSize@f4m_141d08aa0@@YAXAEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@III@Z": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z",
-"?BSTArrayBase_SetAllocSize@f4m_141d08ae0@@YA_K_K0III@Z": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z",
 "?DAT_142c496c8@f4m_141d05150@@3PAEA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
 "?DAT_142c49db8@f4m_141d05150@@3PAEA": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
-"?DAT_142c49db8@f4m_141d08ae0@@3PAEA": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
 "BSSphereConstructor_CreateVertexArray": "?CreateVertexArray@BSSphereConstructor@@QEAAXAEAV?$BSScrapArray@VNiPoint3@@@@@Z",
 "BSTArrayBase_AddUninitialized": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "BSTArrayBase_SetAllocSize": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z"

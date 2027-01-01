@@ -1,26 +1,40 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSRefAlias.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESContainer;
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) BGSRefAlias;
 class __declspec(dllexport) BGSBaseAlias;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "shared/ai/package.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsoverridepackcollection.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/magic/spellitem.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsrefalias.h"

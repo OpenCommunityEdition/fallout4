@@ -7,20 +7,33 @@ class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiPointLight;
 class __declspec(dllexport) BSFlattenedBoneRef;
 struct __declspec(dllexport) RefAttachTechniqueInput;
+class __declspec(dllexport) BSXFlags;
 namespace BSAttachTechniques { struct __declspec(dllexport) AttachTechniqueInput; }
 namespace BSSkin { class __declspec(dllexport) Instance; }
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
+#include "bscore/bscrc32.h"
+#include "bscore/bsstringutilities.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspsysarrayemitter.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bsxflags.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
@@ -36,8 +49,13 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/gamebryoenums.h"
 #include "shared/misc/bgsattachtechniques.h"
+#include "shared/misc/bgsattachtechniques.local.h"
 #include "shared/misc/xgamesetting.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -60,6 +78,8 @@ template void BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>, B
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSAttachTechniques::BSAttachTechnique *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BSAttachTechniques::BSAttachTechnique *const &)>(void (&)(BSFixedString const &, BSAttachTechniques::BSAttachTechnique *const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, NiPointer<NiAVObject> const &, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(NiPointer<NiAVObject> const &, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<BGSParticleArrayAttach::AttachNodeVisitor>(NiAVObject *, BGSParticleArrayAttach::AttachNodeVisitor &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<BGSParticleArrayAttach::EmitterVisitor>(NiAVObject *, BGSParticleArrayAttach::EmitterVisitor &);
 template BSTArray<BSPSysArrayEmitter *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<NiPointer<NiAVObject>>::BSTArrayConstIterator(NiPointer<NiAVObject> const *);
@@ -113,6 +133,7 @@ template BSPSysArrayEmitter *const & BSTArray<BSPSysArrayEmitter *, BSTArrayHeap
 template NiAVObject const *& BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiTransform const *& BSTArray<NiTransform const *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<NiAVObject> const & BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template NiPointer<NiPSysModifier>::operator NiPSysModifier *() const;
 template NiStringsExtraData * NiPointer<NiStringsExtraData>::operator->() const;
 template NiPointer<NiAVObject> & BSTArrayIterator<NiPointer<NiAVObject>>::operator*() const;
 template BSTArrayIterator<NiPointer<NiAVObject>> & BSTArrayIterator<NiPointer<NiAVObject>>::operator++();
@@ -177,5 +198,7 @@ template BSTArrayIterator<NiPointer<NiAVObject>> BSTArray<NiPointer<NiAVObject>,
 template NiAVObject * NiPointer<NiAVObject>::getPtr() const;
 
 #ifdef BETAVERSION
+template BSFlattenedBoneTree * NiAssertCastHelper<BSFlattenedBoneTree, NiAVObject>(NiAVObject *);
+template void BSStringUtilities::Split<BSFixedString, BSTArrayHeapAllocator>(char const *, char const *, BSTArray<BSFixedString, BSTArrayHeapAllocator> &, bool);
 template bool NiPointer<NiAVObject>::operator!=(NiAVObject *) const;
 #endif

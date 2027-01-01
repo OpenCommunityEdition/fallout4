@@ -5,11 +5,17 @@ class __declspec(dllexport) BSBoneMap;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsbonemap.h"
+#include "bsmain/bsbonemap.local.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/gamebryoenums.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiAVObject *, BSTDefaultScatterTable<BSFixedString, NiAVObject *>>>::ForEach<BoneMapCompareFunc>(BoneMapCompareFunc &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<BoneMapCompareFunc>(BoneMapCompareFunc &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<FillBoneMapFunctor>(NiAVObject *, FillBoneMapFunctor &);
 template BSTDefaultScatterTable<BSFixedString, NiAVObject *>::BSTDefaultScatterTable();
 template BSTHashMap<BSFixedString, NiAVObject *, ::BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiAVObject *, BSTDefaultScatterTable<BSFixedString, NiAVObject *>>>::BSTHashMapBase();

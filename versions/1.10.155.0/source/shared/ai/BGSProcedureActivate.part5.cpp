@@ -11,23 +11,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1406c39a0
-// BGSProcedureActivate::GetNumParamsExpected   bgsprocedureactivate.cpp:135
-namespace f4m_1406c39b0 {
-// src: RTTI .?AVBGSProcedureActivate@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureActivate {
-public:
-    virtual uint32_t BGSProcedureActivate_GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 2 for this class.
-uint32_t BGSProcedureActivate::BGSProcedureActivate_GetNumParamsExpected()
-{
-    return 2;
-}
-}   // namespace f4m_1406c39b0
-
 // @f4 0x1406c39b0
 // BGSProcedureActivate::InitExecState   bgsprocedureactivate.cpp:226
 namespace f4m_1406c39c0 {
@@ -375,67 +358,6 @@ Object* BGSProcedureActivateExecState_ctor(Object* apThis)
 }
 }   // namespace f4m_1406c3cc0
 
-// @f4 0x1406c3d10
-// BGSProcedureActivateExecState::Init   bgsprocedureactivate.cpp:1325
-namespace f4m_1406c3d20 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	char pad48[0x10];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned char u60;
-	unsigned char u61;
-};
-
-
-
-void BGSProcedureActivateExecState_Init(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
-{
-	apThis->u30 = auiArg1;
-	apThis->u38 = auiArg3;
-	apThis->u40 = auiArg4;
-	apThis->u58 = (unsigned int)auiArg2;
-	apThis->u5c = 0;
-	apThis->u60 = 0;
-	apThis->u61 = (unsigned char)((unsigned char)auiArg5);
-}
-}   // namespace f4m_1406c3d20
-
-// @f4 0x1406c3d40
-// BGSProcedureActivateExecState::Init   bgsprocedureactivate.cpp:1339
-namespace f4m_1406c3d50 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	char pad40[0x18];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned char u60;
-};
-
-void BGSProcedureActivateExecState_SetLocationFromTarget();
-
-void BGSProcedureActivateExecState_Init_2(Object* apThis, void*, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned __int64 auiArg4)
-{
-	apThis->u30 = auiArg2;
-	apThis->u58 = (unsigned int)auiArg3;
-	apThis->u5c = 0;
-	apThis->u60 = 0;
-	apThis->u38 = auiArg4;
-	BGSProcedureActivateExecState_SetLocationFromTarget();
-}
-}   // namespace f4m_1406c3d50
-
 // @f4 0x1406c3d70
 // BGSProcedureActivateExecState::~BGSProcedureActivateExecState   bgsprocedureactivate.cpp:1427
 namespace f4m_1406c3d80 {
@@ -616,24 +538,6 @@ void BGSProcedureActivateExecState::Process(BGSProcessContext& arContext)
     }
 }
 }   // namespace f4m_1406c3f40
-
-// @f4 0x1406c3fc0
-// BGSProcedureActivateExecState::SetExternalTarget   bgsprocedureactivate.cpp:1587
-namespace f4m_1406c3fd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void BGSProcedureActivateExecState_SetExternalTarget(UnkObject* self, void* value) {
-    self->unk30 = value;
-}
-}   // namespace f4m_1406c3fd0
 
 // @f4 0x1406c3fd0
 // BGSProcedureActivateExecState::SetPathRequest   bgsprocedureactivate.cpp:1599
@@ -1421,57 +1325,6 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }
 }   // namespace f4m_1406c42d0
 
-// @f4 0x1406c4600
-// BGSProcedureActivateExecState::InitLoadGame   bgsprocedureactivate.cpp:1574
-namespace f4m_1406c4610 {
-struct Arg;
-// Takes the forwarded argument.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
-    virtual void Unknown25();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0xd0
-};
-
-// An object with an optional part at +0x40.  src: reasoned name
-struct Owner {
-    char unknown000[0x40];
-    Part* part;
-
-    void BGSProcedureActivateExecState_InitLoadGame(Arg* arg);
-};
-
-// Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureActivateExecState_InitLoadGame(Arg* arg)
-{
-    if (part)
-        part->Handle(arg);
-}
-}   // namespace f4m_1406c4610
-
 // @f4 0x1406c6ce0
 // BGSProcedureActivateExecState::ActivationCompletionInfo::SaveGame   bgsprocedureactivate.cpp:1556
 #pragma push_macro("BSHandleRefObject_1406c6cf0")
@@ -1548,40 +1401,6 @@ void ActivationCompletionInfo_1406c6cf0::Save_1406c6cf0(BGSSaveGameBuffer_1406c6
 }
 }   // namespace f4m_1406c6cf0
 #pragma pop_macro("BSHandleRefObject_1406c6cf0")
-
-// @f4 0x1406c6dd0
-// BGSProcedureActivateExecState::ActivationCompletionInfo::LoadGame   bgsprocedureactivate.cpp:1565
-namespace f4m_1406c6de0 {
-extern "C" void BGSLoadGameBuffer_LoadFormID(void* self, void* src);
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t size, uint32_t count);
-
-extern "C" void BGSProcedureActivateExecState_ActivationCompletionInfo_LoadGame(void* self, void* writer)
-{
-    BGSLoadGameBuffer_LoadFormID(writer, self);
-    BGSLoadGameBuffer_LoadFormID(writer, reinterpret_cast<uint8_t*>(self) + 4);
-    BGSLoadGameBuffer_LoadDataEndian(writer, reinterpret_cast<uint8_t*>(self) + 8, 4, 4);
-}
-}   // namespace f4m_1406c6de0
-
-// @f4 0x1406c6e80
-// `anonymous namespace'::GetAmountToTake   bgsprocedureactivate.cpp:78
-namespace f4m_1406c6e90 {
-extern "C" int TESObjectREFR_GetInventoryObjectCount(void* self, void* ptr);
-
-extern "C" int GetAmountToTake_f(void* self, void* ptr, int count)
-{
-    int result;
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xE0) == ptr) {
-        result = 1;
-    } else {
-        result = TESObjectREFR_GetInventoryObjectCount(self, ptr);
-    }
-    if (result < count) {
-        count = result;
-    }
-    return count;
-}
-}   // namespace f4m_1406c6e90
 
 // @f4 0x1406c6ec0
 // `anonymous namespace'::IsDogmeatFetching   bgsprocedureactivate.cpp:90
@@ -2197,56 +2016,6 @@ void DestroyNamedEntry_1406c7320() {
 }
 }   // namespace f4m_1406c7320
 
-// @f4 0x1406c73d0
-// <lambda_40c3882fb2a079cd63bd8703a8fa9589>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406c73e0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_40c3882f_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406c73e0
-
-// @f4 0x1406c74e0
-// <lambda_847c6c1650d1ec988bf662f816336d45>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406c74f0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_847c6c16_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1406c74f0
-
-// @f4 0x1406c7500
-// <lambda_847c6c1650d1ec988bf662f816336d45>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406c7510 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_847c6c16(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406c7510
-
 // @f4 0x1406c7ac0
 // BGSTypedItem<BGSProcedureActivateExecState,IProcedureTreeExecState>::`scalar deleting destructor'
 namespace f4m_1406c7ad0 {
@@ -2304,25 +2073,6 @@ void* BGSProcedureActivateExecState_scalar_deleting_destructor(void* apArg1, int
     return apArg1;
 }
 }   // namespace f4m_1406c7c70
-
-// @f4 0x1406c7e50
-// ActorPackage::GetUsePrefSpeed   actorpackage.h:103
-namespace f4m_1406c7e60 {
-struct Record_1406c7e60
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned int unk20;
-    unsigned int flags;
-};
-unsigned char ActorPackage_GetUsePrefSpeed(const Record_1406c7e60* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 13);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1406c7e60
 
 // @f4 0x1406c7f40
 // BSPathingSolution::MakeSplineForNodes   bspathingsolution.h:737
@@ -2418,17 +2168,6 @@ void BSPathingGoal_SetHeightType(Record_1406c8180* record, unsigned char value)
     record->flags |= value;
 }
 }   // namespace f4m_1406c8180
-
-// @f4 0x142a582c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a582d0 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a582d0
 
 // @f4 0x142a58310
 // `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationPointRadius,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57
@@ -2606,31 +2345,6 @@ void init_TypeName_13() {
 }
 }   // namespace f4m_142a584a0
 
-// @f4 0x142a58500
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a58510 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a58510
-
-// @f4 0x142a58540
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a58550 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a58550
-
 // @f4 0x142a585a0
 // `dynamic initializer for 'kProcedureActivateParamTypes''   bgsprocedureactivate.cpp:130
 namespace f4m_142a585b0 {
@@ -2671,48 +2385,6 @@ void* init_kProcedureActivateParamTypes()
     return &DAT_1458ceb08;
 }
 }   // namespace f4m_142a585b0
-
-// @f4 0x142a58640
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a58650 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a05034;
-extern float DAT_145a05038;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a05034 = fBS2HkScaleSC_f;
-	DAT_145a05038 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a58650
-
-// @f4 0x142a58670
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a58680 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a05024;
-extern float DAT_145a05028;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a05024 = fHk2BSScaleSC;
-	DAT_145a05028 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a58680
-
-// @f4 0x142bb9410
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bb9420 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142bb9420
 
 // @f4 0x142bb9440
 // `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPointRadius,BGSAIWorldLocation>::TypeName''

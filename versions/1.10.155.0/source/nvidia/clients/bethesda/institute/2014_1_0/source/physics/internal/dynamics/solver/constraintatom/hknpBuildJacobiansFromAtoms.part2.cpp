@@ -151,16 +151,6 @@ __m128 __cdecl quadAtan2(const __m128& y, const __m128& x)
 }
 }   // namespace f4m_1419d29d0
 
-// @f4 0x1419d7a20
-// hknpBeginConstraints   hknpbuildjacobiansfromatoms.cpp:37
-namespace f4m_1419d7a30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void hknpBeginConstraints_f()
-{
-}
-}   // namespace f4m_1419d7a30
-
 // @f4 0x1419d7e60
 // NpJacobianBuilder::setLocalTransformsFromAtom   hkpbuildjacobianfromatoms.hxx:241
 namespace f4m_1419d7e70 {

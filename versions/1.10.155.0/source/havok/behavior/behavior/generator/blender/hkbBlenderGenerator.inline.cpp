@@ -8,18 +8,25 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/behavior/behavior/character/hkbboneweightarray.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergenerator.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergeneratorchild.h"
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template hkbGeneratorSyncInfo & hkbBehaviorGraph::accessSyncInfo<0>(hkbGenerator const *);
 template void hkArrayUtil::construct<hkbBlenderGenerator::ChildInternalState>(hkbBlenderGenerator::ChildInternalState *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbBlenderGeneratorChild *>(hkbBlenderGeneratorChild **, int, hkbBlenderGeneratorChild *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbGenerator *>(hkbGenerator **, int, hkbGenerator *const &, hkTrait::TraitBool<1>);

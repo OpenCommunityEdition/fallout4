@@ -9,7 +9,9 @@ namespace BSProceduralGeometry { namespace Lightning { class __declspec(dllexpor
 #include "bscore/bstarray.h"
 #include "bsmain/bsproceduralgeometry.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
@@ -43,8 +45,10 @@ template BSTArrayConstIterator<BSProceduralGeometry::Lightning::Instance::Branch
 template BSTArrayIterator<BSProceduralGeometry::Lightning::Instance::BranchInfo> & BSTArrayIterator<BSProceduralGeometry::Lightning::Instance::BranchInfo>::operator++();
 template void std::default_delete<BSLightingShaderProperty>::operator()(BSLightingShaderProperty *) const;
 template unsigned int BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::Add(BSProceduralGeometry::Lightning::Instance::BranchInfo const &);
+template unsigned int BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::QAllocSize() const;
 template struct Emit<BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator> & (BSProceduralGeometry::Lightning::Instance::*)(), &BSProceduralGeometry::Lightning::Instance::QBranches>;

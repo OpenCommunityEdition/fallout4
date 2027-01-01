@@ -4,27 +4,41 @@ class __declspec(dllexport) BGSLoadedReferenceCollection;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) NiPoint3;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
+#include "shared/tesforms/world/bgsloadedreferencecollection.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 template unsigned int BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::Add<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BGSObjectInstance, float>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BGSObjectInstance, float);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template void BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::ConstructItems<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BGSObjectInstance, float>(unsigned int, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BGSObjectInstance, float);
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTDefaultScatterTable<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>>::ForEach<RunEnumRefsFunc>(RunEnumRefsFunc &) const;
+template void LoadedReferenceMap::ForEach<RunEnumRefsFunc>(RunEnumRefsFunc &) const;
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTDefaultScatterTable<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>>::ForEach<RunEnumRefsSimplifiedFunc>(RunEnumRefsSimplifiedFunc &) const;
+template void LoadedReferenceMap::ForEach<RunEnumRefsSimplifiedFunc>(RunEnumRefsSimplifiedFunc &) const;
 template void BGSInventoryList::ForEach<FindObjectIterator>(FindObjectIterator &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<RunEnumRefsFunc>(RunEnumRefsFunc &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<RunEnumRefsSimplifiedFunc>(RunEnumRefsSimplifiedFunc &) const;
 template void TESObjectREFR::ForEachInventoryItem<FindObjectIterator>(FindObjectIterator &, bool) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &)>(void (&)(unsigned int const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);

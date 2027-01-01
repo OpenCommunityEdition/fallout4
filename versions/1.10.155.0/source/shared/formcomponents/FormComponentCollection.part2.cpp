@@ -159,48 +159,6 @@ void FormComponentCollection_InitFormComponentArray(FormComponents* parts, TESFo
 }
 }   // namespace f4m_1401474c0
 
-// @f4 0x140147ab0
-// FormComponentCollection::InitializeDataAllComponents   formcomponentcollection.cpp:156
-namespace f4m_140147ac0 {
-extern "C" void FormComponentCollection_InitializeDataAllComponents(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint64_t count = 0x2E;
-    do {
-        void* obj = *reinterpret_cast<void**>(p);
-        if (obj != nullptr) {
-            void** vtable = *reinterpret_cast<void***>(obj);
-            typedef void (*Func)(void*);
-            Func fn = reinterpret_cast<Func>(vtable[2]);
-            fn(obj);
-        }
-        p += 8;
-    } while (--count);
-}
-}   // namespace f4m_140147ac0
-
-// @f4 0x140147af0
-// FormComponentCollection::ClearDataAllComponents   formcomponentcollection.cpp:166
-namespace f4m_140147b00 {
-struct Cls_140147b00 {
-    void* ptr;
-};
-
-extern "C" void FormComponentCollection_ClearDataAllComponents(Cls_140147b00* self)
-{
-    Cls_140147b00* p = self;
-    uint64_t count = 0x2E;
-    do {
-        void* obj = p->ptr;
-        if (obj != nullptr) {
-            void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[3])(obj);
-        }
-        ++p;
-    } while (--count);
-}
-}   // namespace f4m_140147b00
-
 // @f4 0x140147b30
 // FormComponentCollection::CopyAllComponents   formcomponentcollection.cpp:178
 namespace f4m_140147b40 {
@@ -241,34 +199,3 @@ void ComponentSlotSet::CopyAndRelink(ComponentSlotSet* sourceSet)
     }
 }
 }   // namespace f4m_140147b40
-
-// @f4 0x140147bc0
-// FormComponentCollection::InitAllComponents   formcomponentcollection.cpp:217
-namespace f4m_140147bd0 {
-struct RecordVisitor;
-struct RecordGroup {
-    virtual void Release();
-    virtual void Clear();
-    virtual uint32_t GetSize();
-    virtual bool IsEmpty();
-    virtual void Accept(RecordVisitor*);
-};
-
-struct RecordGroups {
-    RecordGroup* groups[46];
-};
-
-void FormComponentCollection_InitAllComponents(const RecordGroups* collection, RecordVisitor* visitor)
-{
-    if (visitor) {
-        RecordGroup* const* slot = collection->groups;
-        size_t remaining = sizeof(collection->groups) / sizeof(*slot);
-        do {
-            RecordGroup* group = *slot;
-            if (group)
-                group->Accept(visitor);
-            ++slot;
-        } while (--remaining);
-    }
-}
-}   // namespace f4m_140147bd0

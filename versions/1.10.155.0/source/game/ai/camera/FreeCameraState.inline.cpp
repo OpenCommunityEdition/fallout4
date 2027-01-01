@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bscore/bstscattertable.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 

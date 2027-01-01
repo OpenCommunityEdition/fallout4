@@ -8,21 +8,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141f8c680
-// hknpGunProjectile::~hknpGunProjectile   hknpprojectilegun.cpp:28
-namespace f4m_141f8c690 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c4a7c0[];
-}
-
-void hknpGunProjectile_dtor(void* self)
-{
-    *(void**)self = DAT_142c4a7c0;
-}
-}   // namespace f4m_141f8c690
-
 // @f4 0x141f8c6a0
 // hknpGunProjectile::destroy   hknpprojectilegun.cpp:34
 namespace f4m_141f8c6b0 {
@@ -96,47 +81,6 @@ void* hknpGunProjectile_addToWorld(const char* object, void* block)
     return block;
 }
 }   // namespace f4m_141f8c740
-
-// @f4 0x141f8c760
-// hknpGunProjectile::removeFromWorld   hknpprojectilegun.cpp:53
-namespace f4m_141f8c770 {
-void hknpWorld_removeBodies(void* registry, uint32_t* handle, int first, int second);
-
-// Releases the operator's handle (+0x14) in the registry with hknpWorld_removeBodies when it is set, and marks it unset.
-void hknpGunProjectile_removeFromWorld(char* object, void* registry)
-{
-    uint32_t* handle = reinterpret_cast<uint32_t*>(object + 0x14);
-    if (*handle != 0x7FFFFFFF) {
-        hknpWorld_removeBodies(registry, handle, 1, 1);
-        *handle = 0x7FFFFFFF;
-    }
-}
-}   // namespace f4m_141f8c770
-
-// @f4 0x141f8c7a0
-// hknpGunProjectile::update   hknpprojectilegun.cpp:76
-namespace f4m_141f8c7b0 {
-struct Operator_141f8c7b0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Step(void* first, float delta);
-};
-
-// Unless the operator is disabled (bit 0 of +0x10), advances its time (+0x18) by the step and runs its seventh
-// virtual function with the same arguments.
-void hknpGunProjectile_update(Operator_141f8c7b0* object, void* first, float delta)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    if (!(bytes[0x10] & 1)) {
-        *reinterpret_cast<float*>(bytes + 0x18) = delta + *reinterpret_cast<float*>(bytes + 0x18);
-        object->Step(first, delta);
-    }
-}
-}   // namespace f4m_141f8c7b0
 
 // @f4 0x141f8c7d0
 // hknpGunProjectile::flyTrue   hknpprojectilegun.cpp:104
@@ -215,51 +159,6 @@ void hknpGunProjectile::flyTrue(hknpWorld *npWorld, hknpBodyId bodyId,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f8ca80
-// hknpGunProjectile::onDestroy   hknpprojectilegun.cpp:62
-namespace f4m_141f8ca90 {
-class hknpWorld;
-
-// src: PC_PDB_2019 0x141f8ca90
-class hknpGunProjectile
-{
-public:
-    virtual void onDestroy(hknpWorld* npWorld);
-
-private:
-    void _destroyBody(hknpWorld* npWorld);
-};
-
-// src: PC_PDB_2019 0x141f8ca90
-void hknpGunProjectile::onDestroy(hknpWorld* npWorld)
-{
-    _destroyBody(npWorld);
-}
-}   // namespace f4m_141f8ca90
-
-// @f4 0x141f8ca90
-// hknpGunProjectile::_destroyBody   hknpprojectilegun.cpp:67
-namespace f4m_141f8caa0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x14];
-    int m14; // +0x14
-};
-
-void hknpGunProjectile_removeFromWorld(Object*);
-
-void hknpGunProjectile_destroyBody(Object* apArg1)
-{
-    if (apArg1->m14 != 0x7fffffff)
-    {
-        hknpGunProjectile_removeFromWorld(apArg1);
-        apArg1->m14 = 0x7fffffff;
-    }
-}
-}   // namespace f4m_141f8caa0
-
 // @f4 0x141f8cac0
 // hknpProjectileGun::hknpProjectileGun   hknpprojectilegun.cpp:141
 namespace f4m_141f8cad0 {
@@ -314,34 +213,6 @@ hknpProjectileGun::hknpProjectileGun(hknpWorld* npWorld)
     hkSignal2_subscribe(signal, this, hknpProjectileGun_onContactImpulseEvent, DAT_142ea8ef0);
 }
 }   // namespace f4m_141f8cad0
-
-// @f4 0x141f8cb40
-// hknpProjectileGun::hknpProjectileGun   hknpprojectilegun.cpp:150
-namespace f4m_141f8cb50 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    void* m50; // +0x50
-    int m58; // +0x58
-    unsigned int m5c; // +0x5c
-};
-
-extern unsigned char DAT_142ea8e88[];
-void hknpFirstPersonGun_ctor_2(void*);
-
-void* hknpProjectileGun_ctor(Object* apArg1)
-{
-    hknpFirstPersonGun_ctor_2(apArg1);
-    apArg1->m0 = DAT_142ea8e88;
-    apArg1->m5c = 0x80000000;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141f8cb50
 
 // @f4 0x141f8cb80
 // hknpProjectileGun::~hknpProjectileGun   hknpprojectilegun.cpp:156
@@ -403,119 +274,6 @@ void hknpProjectileGun_dtor(ProjectileGun_141f8cb90* self)
     hknpFirstPersonGun_dtor(self);
 }
 }   // namespace f4m_141f8cb90
-
-// @f4 0x141f8cc10
-// hknpProjectileGun::stepGun   hknpprojectilegun.cpp:252
-namespace f4m_141f8cc20 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hknpWorld;
-class hkTransformf;
-
-struct hknpBodyId
-{
-    uint32_t value;
-};
-
-class hknpProjectileGun
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058(float, hknpWorld*, hknpBodyId, const hkTransformf&, bool, bool);
-
-    struct Data
-    {
-        uint8_t unknown008[0x40];
-        float timeRemaining;
-    };
-    Data data;
-};
-
-void hknpProjectileGun_stepGun(hknpProjectileGun* object, float delta, hknpWorld* world, hknpBodyId body, const hkTransformf& transform, bool first, bool second)
-{
-    if (object->data.timeRemaining > 0.0f)
-        object->data.timeRemaining -= delta;
-    object->unknown058(delta, world, body, transform, first, second);
-}
-}   // namespace f4m_141f8cc20
-
-// @f4 0x141f8cc60
-// hknpProjectileGun::fireGun   hknpprojectilegun.cpp:237
-namespace f4m_141f8cc70 {
-typedef void (*Callback0V)(void);
-
-void hknpProjectileGun_fireGun(int64_t *argument1)
-{
-  if (*(float *)(argument1 + 9) <= 0.0) {
-    *(uint32_t *)(argument1 + 9) = *(uint32_t *)((int64_t)argument1 + 0x44);
-                     ((Callback0V)(*(uint64_t *)(*argument1 + 0x50)))();
-    return;
-  }
-  return;
-}
-}   // namespace f4m_141f8cc70
-
-// @f4 0x141f8cc80
-// hknpProjectileGun::reset   hknpprojectilegun.cpp:283
-namespace f4m_141f8cc90 {
-void hknpProjectileGun_clearProjectiles();
-
-void hknpProjectileGun_reset(void)
-{
-    hknpProjectileGun_clearProjectiles();
-    return;
-}
-}   // namespace f4m_141f8cc90
-
-// @f4 0x141f8cc90
-// hknpProjectileGun::onUpdate   hknpprojectilegun.cpp:262
-namespace f4m_141f8cca0 {
-// src: PC_PDB_2019 0x141f8cca0
-// hknpProjectileGun::onUpdate - Havok FirstPerson example gun update hook.
-// The projectile gun is a subclass of hknpFirstPersonGun; only the three
-// per-frame projectile passes are performed here.
-
-class hknpWorld {
-    unsigned __int64 m_unk00;
-};
-
-struct hknpBodyId {
-    unsigned int m_index;
-};
-
-class hkTransformf {
-    // hkRotationf m_rotation; hkVector4f m_translation;
-};
-
-class hknpProjectileGun {
-protected:
-    void updateProjectiles(float timeStep);
-    void clearHitProjectiles();
-    void removeDestroyedProjectiles();
-
-public:
-    virtual void onUpdate(float timeStep, hknpWorld* world, hknpBodyId characterBody,
-                          const hkTransformf& viewTransform, bool fire, bool fireRmb);
-};
-
-void hknpProjectileGun::onUpdate(float timeStep, hknpWorld*, hknpBodyId,
-                                 const hkTransformf&, bool, bool)
-{
-    updateProjectiles(timeStep);
-    clearHitProjectiles();
-    removeDestroyedProjectiles();
-}
-}   // namespace f4m_141f8cca0
 
 // @f4 0x141f8ccc0
 // hknpProjectileGun::onContactImpulseEvent   hknpprojectilegun.cpp:291
@@ -1455,42 +1213,6 @@ hkSlot* hkSignal2_MemberSlot_scalar_deleting_destructor(hkSlot* self, uint8_t fr
     return self;
 }
 }   // namespace f4m_141f8d3f0
-
-// @f4 0x141f8d480
-// hknpProjectileGun::`scalar deleting destructor'
-namespace f4m_141f8d490 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpProjectileGun_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f8d490(hkObj* self, uint32_t flags) {
-    hknpProjectileGun_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x68 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f8d490
 
 // @f4 0x141f8d5a0
 // hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<hknpProjectileGun,void (__cdecl hknpProjectileGun::*)(hknpEventHandlerInput const &,hknpEvent const &)>::call   hksignalslots.hxx:58

@@ -124,28 +124,6 @@ BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(hkFinishLoadedObjectFla
 }
 }   // namespace f4m_141f669d0
 
-// @f4 0x141f66a10
-// BSEventEveryNEventsModifier::activate   bseventeveryneventsmodifier.cpp:69
-namespace f4m_141f66a20 {
-class BSEventEveryNEventsModifier;
-
-void BSEventEveryNEventsModifier_ChooseNewRandomNumber(BSEventEveryNEventsModifier* object);
-
-// src: RTTI (slot 7 of BSEventEveryNEventsModifier's vtable); the function's name is not known. Restarts the modifier:
-// the period (+0x80) is at least 1, the event count (+0x7C) is cleared, and BSEventEveryNEventsModifier_ChooseNewRandomNumber runs when +0x7A is set.
-void BSEventEveryNEventsModifier_activate(BSEventEveryNEventsModifier* object)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    if (static_cast<signed char>(bytes[0x80]) <= 0) {
-        bytes[0x80] = 1;
-    }
-    *reinterpret_cast<uint32_t*>(bytes + 0x7C) = 0;
-    if (bytes[0x7A]) {
-        BSEventEveryNEventsModifier_ChooseNewRandomNumber(object);
-    }
-}
-}   // namespace f4m_141f66a20
-
 // @f4 0x141f66a40
 // BSEventEveryNEventsModifier::handleEvent   bseventeveryneventsmodifier.cpp:82
 namespace f4m_141f66a50 {
@@ -252,60 +230,6 @@ void* AllocAndConstruct_141f66b20(void* arg) {
     return mem ? BSEventEveryNEventsModifier_ctor(mem, arg) : 0;
 }
 }   // namespace f4m_141f66b20
-
-// @f4 0x141f66b60
-// BSEventEveryNEventsModifier::isValid   bseventeveryneventsmodifier.cpp:109
-namespace f4m_141f66b70 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x58];
-	unsigned int u58;
-	char pad5c[0xc];
-	unsigned int u68;
-	char pad6c[0xc];
-	unsigned char u78;
-	unsigned char u79;
-};
-
-extern char DAT_142ea4a90[];
-extern char DAT_142ea4ac8[];
-extern char DAT_142ea4b10[];
-extern char DAT_142ea4b70[];
-extern char DAT_142ea4b98[];
-void hkStringPtr_op_assign(unsigned __int64, void*);
-
-unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
-{
-	if ((signed char)((unsigned char)apThis->u78) <= 0)
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea4a90);
-	return 0;
-	}
-	if ((signed char)((unsigned char)apThis->u79) <= 0)
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea4ac8);
-	return 0;
-	}
-	if ((signed char)((unsigned char)apThis->u79) > (signed char)((unsigned char)apThis->u78))
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea4b10);
-	return 0;
-	}
-	if (apThis->u58 == 0xffffffff)
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea4b70);
-	return 0;
-	}
-	if (apThis->u68 == 0xffffffff)
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea4b98);
-	return 0;
-	}
-	return 1;
-}
-}   // namespace f4m_141f66b70
 
 // @f4 0x141f66c00
 // BSEventEveryNEventsModifier::ChooseNewRandomNumber   bseventeveryneventsmodifier.cpp:129

@@ -28,22 +28,16 @@
 "?MemoryManager_UpdateInitState@f4m_141bd3ca0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141bd3ff0@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiNode_ctor@f4m_141bd3ca0@@YAPEAUObject2@1@PEAXH@Z": "??0NiNode@@QEAA@I@Z",
-"?NiParticleMeshesData_LinkObject@f4m_141bd3af0@@YA_K_K0@Z": "?LinkObject@NiParticleMeshesData@@UEAAXAEAVNiStream@@@Z",
-"?NiParticleMeshesData_RegisterStreamables@f4m_141bd3b50@@YAEPEAUObject@1@_K@Z": "?RegisterStreamables@NiParticleMeshesData@@UEAA_NAEAVNiStream@@@Z",
 "?NiParticleMeshesData_RemoveParticle@f4m_141bd3e50@@YAXPEAUObject_141bd3e50@1@G@Z": "?RemoveParticle@NiParticleMeshesData@@UEAAXG@Z",
-"?NiParticleMeshesData_SetActiveVertexCount@f4m_141bd3de0@@YAXPEAUParticleMeshesData@1@G@Z": "?SetActiveVertexCount@NiParticleMeshesData@@UEAAXG@Z",
 "?NiParticleMeshesData_ctor@f4m_141bd3c40@@YAPEAVNiObject@1@PEAX@Z": "??0NiParticleMeshesData@@QEAA@XZ",
 "?NiParticleMeshesData_ctor@f4m_141bd3ca0@@YAPEAXPEAUObject@1@@Z": "??0NiParticleMeshesData@@QEAA@XZ",
 "?NiParticleMeshesData_ms_RTTI@f4m_142aeffe0@@3UTypeRegistration@1@A": "?ms_RTTI@NiParticleMeshesData@@2VNiRTTI@@B",
 "?NiParticleMeshesData_scalar_deleting_destructor@f4m_141bd3ff0@@YAPEAXPEAUObject_141bd3ff0@1@I@Z": "??_ENiParticleMeshesData@@UEAAPEAXI@Z",
-"?NiParticlesData_LinkObject@f4m_141bd3af0@@YA_KXZ": "?LinkObject@NiParticlesData@@UEAAXAEAVNiStream@@@Z",
-"?NiParticlesData_RegisterStreamables@f4m_141bd3b50@@YAEXZ": "?RegisterStreamables@NiParticlesData@@UEAA_NAEAVNiStream@@@Z",
 "?NiParticlesData_RemoveParticle@f4m_141bd3e50@@YAXPEAUObject_141bd3e50@1@G@Z": "?RemoveParticle@NiParticlesData@@UEAAXG@Z",
 "?NiParticlesData_ctor@f4m_141bd3ca0@@YAXPEAX@Z": "??0NiParticlesData@@QEAA@XZ",
 "?NiParticlesData_dtor@f4m_141bd3ff0@@YAXPEAUObject_141bd3ff0@1@@Z": "??1NiParticlesData@@UEAA@XZ",
 "?NiParticlesData_ms_RTTI@f4m_142aeffe0@@3UTypeInfo@1@A": "?ms_RTTI@NiParticlesData@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142aeffe0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiStream_GetObjectFromLinkID@f4m_141bd3af0@@YA_K_K@Z": "?GetObjectFromLinkID@NiStream@@QEAAPEAVNiObject@@XZ",
 "?init_ms_RTTI@f4m_142aeffe0@@YAXXZ": "`dynamic initializer for 'NiParticleMeshesData::ms_RTTI''"
 }
 }

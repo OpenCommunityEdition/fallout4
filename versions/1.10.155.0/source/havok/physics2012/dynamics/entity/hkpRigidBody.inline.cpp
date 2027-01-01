@@ -6,14 +6,21 @@ class __declspec(dllexport) hkReferencedObject;
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
+#include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/matrix/hkmatrix3util.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/base/types/physics/motionstate/hkmotionstate.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -27,6 +34,7 @@ template void hkArrayUtil::destruct<hkSimpleProperty>(hkSimpleProperty *, int, h
 template hkSimdFloat32 const hkSimdFloat32::getConstant<21>();
 template hkVector4f * hkAllocateChunk<hkVector4f>(int, int);
 template hkArray<hkSimpleProperty, hkContainerHeapAllocator> & hkArray<hkSimpleProperty, hkContainerHeapAllocator>::operator=(hkArray<hkSimpleProperty, hkContainerHeapAllocator> const &);
+template void hkMatrix3UtilImpl<float>::_getDiagonal(hkMatrix3f const &, hkVector4f &);
 template hkResult hkArrayBase<hkSimpleProperty>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkSimpleProperty>::copy(hkSimpleProperty *, hkSimpleProperty const *, int);
 template hkArrayBase<hkSimpleProperty> & hkArrayBase<hkSimpleProperty>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkSimpleProperty> const &, hkTrait::TraitBool<0>);

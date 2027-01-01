@@ -1,8 +1,14 @@
+#include <intrin.h>
 #include <windows.h>
+#include "bscore/bsautolock.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bseventflags.h"
+#include "bscore/bsreadwritelock.h"
+#include "bscore/bstarray.h"
 #include "bscore/bsthread.h"
 #include "bscore/bstsingleton.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bssystemfile.h"
 #include "bssystem/bssystemfilestreamer.h"
 #include "bssystem/bssystemfilestreamer.local.h"
 
@@ -72,6 +78,10 @@ const FileKey &FileKey::operator=(const FileKey &aRhs) {
     return *this;
 }
 
+bool FileKey::operator==(const FileKey &aRhs) const {
+    return FileID == aRhs.FileID & Offset == aRhs.Offset;
+}
+
 const Node &FileAccessNode::QNode(const ControlRequest *apReq) {
     return apReq->TRFile;
 }
@@ -103,12 +113,21 @@ BSSystemFileStreamer::Streamer::ControlThread::ControlThread() {
 BSSystemFileStreamer::Streamer::PhysicalReadThread::PhysicalReadThread() {
 }
 
-BSEventFlag * BSSystemFileStreamer::Streamer::GetThreadEventFlag() {
+namespace BSSystemFileStreamer {
+
+unsigned __int64 Streamer::GetFileVersion(unsigned int auiID) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoLock(FileVersionProtect);
+    return FileVersionA[auiID];
+}
+
+}  // namespace BSSystemFileStreamer
+
+BSEventFlag *BSSystemFileStreamer::Streamer::GetThreadEventFlag() {
     return static_cast<BSEventFlag *>(TlsGetValue(ThreadEventTls));
 }
 
-BSEventFlag * BSSystemFileStreamer::Streamer::SetThreadEventFlag(BSEventFlag *apEventFlag) {
-    BSEventFlag * presult = static_cast<BSEventFlag *>(TlsGetValue(ThreadEventTls));
+BSEventFlag *BSSystemFileStreamer::Streamer::SetThreadEventFlag(BSEventFlag *apEventFlag) {
+    BSEventFlag *presult = static_cast<BSEventFlag *>(TlsGetValue(ThreadEventTls));
     TlsSetValue(ThreadEventTls, apEventFlag);
     return presult;
 }
@@ -126,7 +145,67 @@ void Streamer::Signal() {
     ControlHasWork.Signal();
 }
 
+}  // namespace BSSystemFileStreamer
+
+bool BSSystemFileStreamer::Streamer::ReadAtAsync(const BSSystemFile *apFile, const BSSystemFileStreamer::ID &arID, void *apBuffer,
+    unsigned __int64 aSize, unsigned __int64 aOffset, unsigned int aPriority, volatile unsigned int *apSignal,
+    unsigned int &arSignalsToWait, unsigned __int64 *apRead, bool abCache, BSEventFlag *apEventFlag) {
+    bool bresult = Request(apFile, arID, apBuffer, aSize, aOffset, aPriority, apSignal, arSignalsToWait, apRead, abCache, apEventFlag);
+    if (bresult && *apSignal != arSignalsToWait)
+        ControlHasWork.Signal();
+    return bresult;
+}
+
+void BSSystemFileStreamer::Streamer::RequestUncache(bool abBlock) {
+    if (!bEnabled)
+        return;
+    unsigned int uiSpin = 0;
+    __int64 uiRequestID = BSAtomicIncrement(uiUncacheRequestID);
+    ControlHasWork.Signal();
+    if (abBlock) {
+        while (uiRequestID > uiUncachedHandledID) {
+            if (uiSpin < 10000) {
+                ++uiSpin;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
+        }
+    }
+}
+
+namespace BSSystemFileStreamer {
+
 void Streamer::SetThreadAffinityEnabled(bool aEnabled) {}
+
+void Streamer::RemoveEntryFromQueue(Entry *&arpQueue, Entry *apEntry) {
+    Entry *pRight = apEntry->pRight;
+    if (pRight == apEntry) {
+        arpQueue = 0;
+    } else {
+        if (apEntry == arpQueue)
+            arpQueue = pRight;
+        pRight->pLeft = apEntry->pLeft;
+        apEntry->pLeft->pRight = pRight;
+    }
+}
+
+void Streamer::MakeHot(Entry *apEntry) {
+    ++HotEntryCount;
+    if (pOldestHot) {
+        apEntry->pRight = pOldestHot;
+        apEntry->pLeft = pOldestHot->pLeft;
+        pOldestHot->pLeft->pRight = apEntry;
+        pOldestHot->pLeft = apEntry;
+        if (apEntry->uiTotalBytes == 0)
+            pOldestHot = apEntry;
+    } else {
+        apEntry->pRight = apEntry;
+        apEntry->pLeft = apEntry;
+        pOldestHot = apEntry;
+    }
+    apEntry->IsHot = 1;
+}
 
 }  // namespace BSSystemFileStreamer
 
@@ -153,12 +232,31 @@ BSSystemFileStreamer::ID::~ID() {
 
 namespace BSSystemFileStreamer {
 
+AsyncParams &AsyncParams::Reset(unsigned int aPriority, bool abCache) {
+    if (pEventFlag)
+        pEventFlag->Reset();
+    uiPriority = aPriority;
+    uiRead = 0;
+    uiSignalsToWait = 0;
+    uiSignal = 0;
+    bCache = abCache;
+    return *this;
+}
+
 void Enable(bool abEnable) {
-    BSTSingletonImplicit<BSSystemFileStreamer::Streamer>::QInstance().Enable(abEnable);
+    BSTSingletonImplicit<Streamer>::QInstance().Enable(abEnable);
 }
 
 void UncacheAll(bool abBlock) {
-    BSTSingletonImplicit<BSSystemFileStreamer::Streamer>::QInstance().RequestUncache(abBlock);
+    BSTSingletonImplicit<Streamer>::QInstance().RequestUncache(abBlock);
+}
+
+void GetIDForPath(ID &arID, const BSFixedString &arPath) {
+    BSTSingletonImplicit<Streamer>::QInstance().RegisterPath(arID, arPath);
+}
+
+void WaitOnSignalCount(volatile unsigned int *apSignal, unsigned int aSignalCount, bool abCached, BSEventFlag *apEventFlag) {
+    BSTSingletonImplicit<Streamer>::QInstance().WaitOnSignalCount(apSignal, aSignalCount, abCached, apEventFlag);
 }
 
 void EnableBulkLoading(bool abEnable) {

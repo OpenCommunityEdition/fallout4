@@ -4,52 +4,6 @@
 #include <float.h>
 #include <string.h>
 
-// @f4 0x141003b90
-// CombatCoverSegment::CheckOffset   combatcovermap.cpp:43
-namespace f4m_141003ba0 {
-struct TargetStruct
-{
-    uint8_t unk00[8];
-    float min;
-    float max;
-};
-
-extern "C" bool CombatCoverSegment_CheckOffset(TargetStruct* self, float value)
-{
-    if (value >= self->min && value <= self->max)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141003ba0
-
-// @f4 0x141003bb0
-// CombatCoverSegment::CheckOffset   combatcovermap.cpp:52
-namespace f4m_141003bc0 {
-// src: PC_PDB_2019 0x141003bc0
-
-class Range
-{
-public:
-    char cPad[8];
-    float fMin;              // 0x8
-    float fMax;              // 0xC
-
-    bool Contains(float afStart, float afWidth);
-};
-
-bool Range::Contains(float afStart, float afWidth)
-{
-    float fEnd = afWidth * 0.5f - 0.0001f;
-
-    if (afStart - fEnd < this->fMin || afStart + fEnd > this->fMax)
-        return false;
-
-    return true;
-}
-}   // namespace f4m_141003bc0
-
 // @f4 0x141004c90
 // CombatCoverReservation::FindClosestFreeSegment   combatcovermap.cpp:411
 namespace f4m_141004ca0 {

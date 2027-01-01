@@ -391,41 +391,6 @@ BSPortal* BSPortal::Clone()
 }
 }   // namespace f4m_141ccb2e0
 
-// @f4 0x141ccb4a0
-// BSPortalSharedNode::`scalar deleting destructor'
-namespace f4m_141ccb4b0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSPortalSharedNode_dtor(void*, int);
-
-void* BSPortalSharedNode_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSPortalSharedNode_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ccb4b0
-
-// @f4 0x141ccb510
-// BSMultiBound::QCullResult   bsmultibound.h:58
-namespace f4m_141ccb520 {
-struct Obj {
-    char m_pad_0x0[0x18];
-    char* m_value;
-};
-
-int BSMultiBound_QCullResult(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x10) : 0; }
-}   // namespace f4m_141ccb520
-
 // @f4 0x141ccb520
 // BSMultiBoundNode::QCullResult   bsmultiboundnode.h:77
 namespace f4m_141ccb530 {

@@ -3,6 +3,10 @@
 class __declspec(dllexport) BGSWorldLocation;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 

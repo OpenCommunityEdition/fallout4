@@ -1247,21 +1247,6 @@ void SharedValueSlot::BSScript_Object_SetHandle(SharedValue* replacement)
 }
 }   // namespace f4m_1426eda00
 
-// @f4 0x1426edaa0
-// BSScript::IHandleReaderWriter::~IHandleReaderWriter   bsscriptobject.cpp:785
-namespace f4m_1426edab0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142d8e310[];
-}
-
-void BSScript_IHandleReaderWriter_dtor(void* self)
-{
-    *(void**)self = DAT_142d8e310;
-}
-}   // namespace f4m_1426edab0
-
 // @f4 0x1426edac0
 // <lambda_aa508c0490b5d03f84e8df305b079f1d>::<lambda_aa508c0490b5d03f84e8df305b079f1d>   bsscriptobject.cpp:764
 namespace f4m_1426edad0 {

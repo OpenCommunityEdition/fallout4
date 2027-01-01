@@ -254,20 +254,6 @@ extern "C" bool lambda_76cad91b_op_call(FUN_140d22860_Struct* self, Param_140d22
 }
 }   // namespace f4m_140d22860
 
-// @f4 0x140d22920
-// <lambda_4e7d49176b838630d112e8b3e8cb2468>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d22930 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_4e7d4917_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d22930
-
 // @f4 0x140d229a0
 // <lambda_8e4441687109bd2b901da9fb0a2a0ab4>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d229b0 {
@@ -281,33 +267,6 @@ bool lambda_8e444168_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140d229b0
-
-// @f4 0x140d22b00
-// <lambda_2f74f30afa6e9f0b0290135d90f4d087>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d22b10 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_2f74f30a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140d22b10
-
-// @f4 0x140d22b20
-// <lambda_2f74f30afa6e9f0b0290135d90f4d087>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d22b30 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_2f74f30a(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140d22b30
 
 // @f4 0x140d22b70
 // <lambda_863d5447cabb622c8c0ab689d5e516b3>::operator()   bsqueuedresourcecollection.h:251
@@ -1184,59 +1143,6 @@ int AIProcess_ForEachEquippedWeapon_4(Rel140d23760* self, void* p2)
 }
 }   // namespace f4m_140d23760
 
-// @f4 0x140d23800
-// EnhanceWeaponEffect::EnhanceWeaponEffect   enhanceweaponeffect.cpp:65
-namespace f4m_140d23810 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xb0];
-	void** pVtableb8;
-	unsigned __int64 uc0;
-};
-extern void* DAT_142d3b158[];
-void DualValueModifierEffect_ctor(Object* apThis);
-extern void* DAT_142d3b280[];
-
-Object* EnhanceWeaponEffect_ctor(Object* apThis)
-{
-	DualValueModifierEffect_ctor(apThis);
-	apThis->pVtable = DAT_142d3b158;
-	apThis->uc0 = 0;
-	apThis->pVtableb8 = DAT_142d3b280;
-	return apThis;
-}
-}   // namespace f4m_140d23810
-
-// @f4 0x140d238c0
-// EnhanceWeaponEffect::`scalar deleting destructor'
-namespace f4m_140d238d0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Object
-{
-	char pad00[0xb8];
-	void** pVtableb8;
-};
-extern void* DAT_142d3b138[];
-void ActiveEffect_dtor(Object* apThis);
-
-Object* EnhanceWeaponEffect_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtableb8 = DAT_142d3b138;
-	ActiveEffect_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140d238d0
-
 // @f4 0x140d23930
 // EnhanceWeaponEffect::CheckCast   enhanceweaponeffect.cpp:182
 namespace f4m_140d23940 {
@@ -1632,78 +1538,6 @@ extern "C" void EnhanceWeaponEffect_FinishLoadGame(Cls_140d23be0* self, void* ar
 }
 }   // namespace f4m_140d23be0
 
-// @f4 0x140d23c30
-// EnhanceWeaponEffect::GetAdditionalActorValue   enhanceweaponeffect.cpp:235
-namespace f4m_140d23c40 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
-};
-
-void* EnhanceWeaponEffect_GetAdditionalActorValue(Obj* self) { return self->m_value; }
-}   // namespace f4m_140d23c40
-
-// @f4 0x140d23c40
-// EnhanceWeaponEffect::GetAssociatedEnchantment   enhanceweaponeffect.cpp:258
-namespace f4m_140d23c50 {
-uint64_t ActiveEffect_QEffectSetting(uint64_t);
-
-uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t arg1)
-{
-    const uint64_t callResult91 = ActiveEffect_QEffectSetting(arg1);
-    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(callResult91 + 0x78);
-    if (!(value141 == 0)) {
-        const uint64_t callResult241 = ActiveEffect_QEffectSetting(arg1);
-        const uint64_t value291 = *reinterpret_cast<const uint64_t*>(callResult241 + 0x78);
-        const uint8_t value331 = *reinterpret_cast<const uint8_t*>(value291 + 0x1a);
-        if (!(value331 != 0x18)) {
-            const uint64_t callResult421 = ActiveEffect_QEffectSetting(arg1);
-            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(callResult421 + 0x78);
-            return value471;
-        } else {
-            return static_cast<uint64_t>(0);
-        }
-    } else {
-        return static_cast<uint64_t>(0);
-    }
-}
-}   // namespace f4m_140d23c50
-
-// @f4 0x140d23c90
-// EnhanceWeaponEffect::GetNoWeaponString   enhanceweaponeffect.cpp:242
-namespace f4m_140d23ca0 {
-// Same code as 0x140043c10 (matched). Original name unknown.
-
-extern void* DAT_143732188;
-
-void* EnhanceWeaponEffect_GetNoWeaponString_2()
-{
-    return DAT_143732188;
-}
-}   // namespace f4m_140d23ca0
-
-// @f4 0x140d23ca0
-// EnhanceWeaponEffect::GetSecondaryAVWeight   enhanceweaponeffect.cpp:228
-namespace f4m_140d23cb0 {
-extern float DAT_142c48d60;
-
-float EnhanceWeaponEffect_GetSecondaryAVWeight()
-{
-    return DAT_142c48d60;
-}
-}   // namespace f4m_140d23cb0
-
-// @f4 0x140d23cb0
-// EnhanceWeaponEffect::GetWeaponEnchantedString   enhanceweaponeffect.cpp:249
-namespace f4m_140d23cc0 {
-extern void* DAT_1437321a0;
-
-void* EnhanceWeaponEffect_GetWeaponEnchantedString()
-{
-    return DAT_1437321a0;
-}
-}   // namespace f4m_140d23cc0
-
 // @f4 0x140d23da0
 // EnhanceWeaponEffect::ProcessEvent   enhanceweaponeffect.cpp:132
 namespace f4m_140d23db0 {
@@ -2026,36 +1860,6 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
 }
 }   // namespace f4m_140d23f40
 
-// @f4 0x140d24070
-// EnhanceWeaponEffect::Start   enhanceweaponeffect.cpp:81
-namespace f4m_140d24080 {
-void ActiveEffect_Dispel(void*, bool);
-void ValueModifierEffect_Start(void*);
-uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(void*);
-
-void EnhanceWeaponEffect_Start(void* object)
-{
-    if (EnhanceWeaponEffect_SetWeaponEnchantment(object) == 0) {
-        ActiveEffect_Dispel(object, true);
-        return;
-    }
-    ValueModifierEffect_Start(object);
-}
-}   // namespace f4m_140d24080
-
-// @f4 0x142a9ee30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a9ee40 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a9ee40
-
 // @f4 0x142a9ee90
 // `anonymous namespace'::`dynamic initializer for 'enhanceWeaponRegistrar''   enhanceweaponeffect.cpp:369
 namespace f4m_142a9eea0 {
@@ -2071,70 +1875,3 @@ void init_enhanceWeaponRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a73ca4, 39, EnhanceWeaponEffect_Instantiate, EnhanceWeaponEffect_CheckCast, CheckEnhanceWeaponTarget_f);
 }
 }   // namespace f4m_142a9eea0
-
-// @f4 0x142a9eed0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a9eee0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9eee0
-
-// @f4 0x142a9ef10
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a9ef20 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a9ef20
-
-// @f4 0x142a9ef70
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a9ef80 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a73cc4;
-extern float DAT_145a73cc8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a73cc4 = fBS2HkScaleSC_f;
-	DAT_145a73cc8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a9ef80
-
-// @f4 0x142a9efa0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a9efb0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a73cb4;
-extern float DAT_145a73cb8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a73cb4 = fHk2BSScaleSC;
-	DAT_145a73cb8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9efb0
-
-// @f4 0x142bd9590
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bd95a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bd95a0

@@ -957,63 +957,6 @@ void hkcdMathErrorBoundsCalculator_Vector_dot3(const hkcdMathErrorBoundsCalculat
 }
 }   // namespace f4m_141f13670
 
-// @f4 0x141f13870
-// hkInt128Vector4::dot<3>   hkint128vector4.inl:212
-namespace f4m_141f13880 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
-};
-
-void hkSimdInt_setAdd(void*, void*, void*);
-void hkSimdInt_setMul(void*, void*, void*);
-
-void* hkInt128Vector4_dot(Object2* apArg1, void* apArg2, Object* apArg3)
-{
-    unsigned char tmp[32];
-    hkSimdInt_setMul(apArg2, apArg1, apArg3);
-    hkSimdInt_setMul(tmp, &apArg1->m10, &apArg3->m10);
-    hkSimdInt_setAdd(apArg2, apArg2, tmp);
-    hkSimdInt_setMul(tmp, &apArg1->m20, &apArg3->m20);
-    hkSimdInt_setAdd(apArg2, apArg2, tmp);
-    return apArg2;
-}
-}   // namespace f4m_141f13880
-
-// @f4 0x141f138f0
-// hkInt128Vector4::dot<3>   hkint128vector4.inl:200
-namespace f4m_141f13900 {
-extern void hkSimdInt_setAdd(uint64_t, uint64_t, uint64_t);
-extern void hkSimdInt_setMul_2(uint64_t, uint64_t, uint64_t);
-
-uint64_t hkInt128Vector4_dot_2(int64_t argument1,uint64_t argument2,uint64_t *argument3)
-{
-  uint8_t buffer48 [32];
-  uint8_t buffer28 [32];
-
-  hkSimdInt_setMul_2((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(*argument3));
-  hkSimdInt_setMul_2((uint64_t)(buffer48), (uint64_t)(argument1 + 0x10), (uint64_t)(argument3[1]));
-  hkSimdInt_setMul_2((uint64_t)(buffer28), (uint64_t)(argument1 + 0x20), (uint64_t)(argument3[2]));
-  hkSimdInt_setAdd((uint64_t)(argument2), (uint64_t)(argument2), (uint64_t)(buffer48));
-  hkSimdInt_setAdd((uint64_t)(argument2), (uint64_t)(argument2), (uint64_t)(buffer28));
-  return argument2;
-}
-}   // namespace f4m_141f13900
-
 // @f4 0x141f13b10
 // hkAllocateStack<hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> >   hkmemoryrouter.h:372
 namespace f4m_141f13b20 {
@@ -1168,41 +1111,6 @@ void hkInt128Vector4_setSub(Object3* apArg1, Object2* apArg2, Object* apArg3)
     hkSimdInt_setSub(&apArg1->m20, &apArg2->m20, &apArg3->m20);
 }
 }   // namespace f4m_141f16430
-
-// @f4 0x141f16470
-// hkInt64Vector4::setUnsignedMul_128<2>   hksseint64vector4.inl:578
-namespace f4m_141f16480 {
-// The low 32 bits of each 64-bit lane.
-static inline __m128i lowHalves(__m128i v)
-{
-    return _mm_srli_epi64(_mm_slli_epi64(v, 32), 32);
-}
-
-// Full 128-bit products of the unsigned 64-bit lanes 1 and 3 of origA and origB: lane 3 goes to zw, lane 1 to xy,
-// each as (high, low).
-// hkInt64Vector4::setUnsignedMul_128<2> (PC_PDB_2019): hkInt64Vector4 is only declared in the shared header, so the
-// vectors are taken as their hkQuadUlong storage.
-void hkInt64Vector4_setUnsignedMul_128(hkQuadUlong* result, const hkQuadUlong& origA, const hkQuadUlong& origB)
-{
-    const __m128i a = _mm_castpd_si128(_mm_unpackhi_pd(_mm_castsi128_pd(origA.zw), _mm_castsi128_pd(origA.xy)));
-    const __m128i b = _mm_castpd_si128(_mm_unpackhi_pd(_mm_castsi128_pd(origB.zw), _mm_castsi128_pd(origB.xy)));
-
-    const __m128i ll = _mm_mul_epu32(b, a);
-    const __m128i aHi = _mm_srli_epi64(a, 32);
-    const __m128i bHi = _mm_srli_epi64(b, 32);
-    const __m128i hh = _mm_mul_epu32(bHi, aHi);
-    const __m128i hl = _mm_mul_epu32(aHi, b);
-    const __m128i lh = _mm_mul_epu32(bHi, a);
-
-    const __m128i mid = _mm_add_epi64(_mm_add_epi64(lowHalves(lh), lowHalves(hl)), _mm_srli_epi64(ll, 32));
-    const __m128i high = _mm_add_epi64(_mm_add_epi64(_mm_add_epi64(hh, _mm_srli_epi64(hl, 32)), _mm_srli_epi64(lh, 32)),
-                                       _mm_srli_epi64(mid, 32));
-    const __m128i low = _mm_or_si128(lowHalves(ll), _mm_slli_epi64(mid, 32));
-
-    result->xy = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(low), 0xee));
-    result->zw = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(low), 0x44));
-}
-}   // namespace f4m_141f16480
 
 // @f4 0x141f16610
 // hkInt128Vector4::subMul<3>   hkint128vector4.inl:190
@@ -1843,22 +1751,6 @@ void _setTransformedPos(hkVector4d& out, const hkTransformd& t, const hkVector4d
     out._setTransformedPos(t,v);
 }
 }   // namespace f4m_141f18160
-
-// @f4 0x141f18230
-// hkSimdInt<256>::addMul   hksimdint.inl:192
-namespace f4m_141f18240 {
-extern void hkSimdInt_setAdd(uint64_t, uint64_t, uint64_t);
-extern void hkSimdInt_setMul(uint64_t);
-
-void hkSimdInt_addMul(uint64_t argument1)
-{
-  uint8_t buffer28 [32];
-
-  hkSimdInt_setMul((uint64_t)(buffer28));
-  hkSimdInt_setAdd((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(buffer28));
-  return;
-}
-}   // namespace f4m_141f18240
 
 // @f4 0x141f18260
 // hkcdPlanarGeometryPlanesCollection::addPlane   hkcdplanargeometryplanescollection.inl:59
@@ -5133,39 +5025,6 @@ void hkcdPlanarGeometryPlanesCollection_getPlane(const hkcdPlanarGeometryPlanesC
 }
 }   // namespace f4m_141f1db20
 
-// @f4 0x141f1dfb0
-// hkSimdInt<128>::increment   hkssesimdint128.inl:71
-namespace f4m_141f1dfc0 {
-extern const __m128i DAT_142c49190;
-
-void hkSimdInt_increment(__m128i* value)
-{
-    __m128i sign = DAT_142c49190;
-    __m128i v = *value;
-
-    __m128i carry = _mm_srli_si128(sign, 12);
-    carry = _mm_srli_epi32(carry, 31);
-    carry = _mm_add_epi64(carry, v);
-
-    __m128i xored = _mm_xor_si128(v, sign);
-    __m128i carryXor = _mm_xor_si128(carry, sign);
-
-    __m128i gt1 = _mm_cmpgt_epi32(xored, carryXor);
-    __m128i gt2 = _mm_cmpgt_epi32(carryXor, xored);
-
-    __m128i shuffled2 = _mm_shuffle_epi32(gt2, 0xf5);
-    __m128i shuffled1 = _mm_shuffle_epi32(gt1, 0xb1);
-    __m128i combined = _mm_or_si128(shuffled1, gt1);
-    __m128i masked = _mm_andnot_si128(shuffled2, combined);
-
-    __m128i shifted = _mm_srli_epi64(masked, 0x3f);
-    shifted = _mm_slli_si128(shifted, 8);
-    __m128i result = _mm_add_epi64(shifted, carry);
-
-    *value = result;
-}
-}   // namespace f4m_141f1dfc0
-
 // @f4 0x141f1e010
 // hkcdPlanarGeometryPrimitives::Collection<28>::insert   hkcdplanargeometryprimitivescollection.inl:135
 namespace f4m_141f1e020 {
@@ -5651,13 +5510,6 @@ namespace f4m_141f1ebc0 {
 void (hkSimdInt<256>::*force_emit)(const hkSimdInt<256>&) = &hkSimdInt<256>::setAbs;
 }   // namespace f4m_141f1ebc0
 
-// @f4 0x141f1ec40
-// hkSimdInt<128>::setAbs   hksimdint128.inl:38
-namespace f4m_141f1ec50 {
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
-void (hkSimdInt<128>::*force_emit)(const hkSimdInt<128>&) = &hkSimdInt<128>::setAbs;
-}   // namespace f4m_141f1ec50
-
 // @f4 0x141f1ecc0
 // hkInt64Vector4::setAbs   hkint64vector4.inl:30
 namespace f4m_141f1ecd0 {
@@ -5742,58 +5594,6 @@ namespace f4m_141f1f730 {
 typedef void (hkcdMathErrorBoundsCalculator::Scalar::*PF_)(hkcdMathErrorBoundsCalculator::Scalar const &,hkcdMathErrorBoundsCalculator::Scalar const &);
 PF_ volatile keep_fn = &hkcdMathErrorBoundsCalculator::Scalar::setDiv;
 }   // namespace f4m_141f1f730
-
-// @f4 0x141f1f860
-// hkSimdInt<256>::setFlipSign   hksimdint.inl:152
-namespace f4m_141f1f870 {
-extern __m128 DAT_142ea1b10;
-
-struct hkSimdInt128 {
-    __m128i value;
-};
-
-struct hkSimdInt256 {
-    hkSimdInt128 m_hi;
-    hkSimdInt128 m_lo;
-};
-
-struct hkVector4fComparison {
-    __m128 m_mask;
-};
-
-extern "C" void hkSimdInt_increment_2(hkSimdInt256* obj);
-
-template <int N>
-class hkSimdInt;
-
-template <>
-class hkSimdInt<256> : public hkSimdInt256 {
-public:
-    void setFlipSign(hkSimdInt<256> const& a, hkVector4fComparison const& sign);
-};
-
-// src: PC_PDB_2019 0x141f1f870
-void hkSimdInt<256>::setFlipSign(hkSimdInt<256> const& a, hkVector4fComparison const& sign)
-{
-    hkSimdInt256 vNeg;
-    __m128i mask = _mm_castps_si128(DAT_142ea1b10);
-    vNeg.m_hi.value = _mm_andnot_si128(a.m_hi.value, mask);
-    vNeg.m_lo.value = _mm_andnot_si128(a.m_lo.value, mask);
-    hkSimdInt_increment_2(&vNeg);
-    __m128i s0 = _mm_castps_si128(sign.m_mask);
-    __m128i t0 = s0;
-    t0 = _mm_and_si128(t0, vNeg.m_hi.value);
-    s0 = _mm_andnot_si128(s0, a.m_hi.value);
-    t0 = _mm_or_si128(t0, s0);
-    this->m_hi.value = t0;
-    __m128i s1 = _mm_castps_si128(sign.m_mask);
-    __m128i t1 = s1;
-    s1 = _mm_andnot_si128(s1, a.m_lo.value);
-    t1 = _mm_and_si128(t1, vNeg.m_lo.value);
-    t1 = _mm_or_si128(t1, s1);
-    this->m_lo.value = t1;
-}
-}   // namespace f4m_141f1f870
 
 // @f4 0x141f1f8f0
 // hkSimdInt<128>::setFlipSign   hksimdint128.inl:28
@@ -5897,30 +5697,6 @@ void hkSimdInt<256>::setFromInt32(int i)
     m_hi = _mm_shuffle_epi32(low, 0xff);
 }
 }   // namespace f4m_141f1fa40
-
-// @f4 0x141f1fa60
-// hkSimdInt<128>::setFromInt32   hkssesimdint128.inl:14
-namespace f4m_141f1fa70 {
-// src: PC_PDB_2019 0x141f1fa70
-
-template <int N> class hkSimdInt;
-
-template <> class hkSimdInt<128>
-{
-public:
-    __m128i m_quad;
-
-    void setFromInt32(int i);
-};
-
-void hkSimdInt<128>::setFromInt32(int i)
-{
-    __m128i v = _mm_castps_si128(_mm_load_ss((const float *)&i));
-    __m128i b = _mm_shuffle_epi32(v, 0);
-    __m128i sign = _mm_srai_epi32(b, 31);
-    m_quad = _mm_or_si128(_mm_slli_si128(sign, 4), v);
-}
-}   // namespace f4m_141f1fa70
 
 // @f4 0x141f1fa90
 // hkSimdInt<128>::setFromUint64   hkssesimdint128.inl:40
@@ -6195,56 +5971,6 @@ void hkSimdInt128Impl::Shr<53, 0>::shr(const hkSimdInt<128>& iIn, hkSimdInt<128>
     iOut.m_quad = _mm_or_si128(signFill, loShifted);
 }
 }   // namespace f4m_141f21c60
-
-// @f4 0x141f21cb0
-// hkInt64Vector4::storeXy   hksseint64vector4.inl:740
-namespace f4m_141f21cc0 {
-struct hkInt64Vector4
-{
-    __m128i m_quad;
-    char pad[16];
-};
-
-struct hkSimdInt128
-{
-    __m128i m_quad;
-};
-
-// src: PC_PDB_2019 0x141f21cc0
-void hkInt64Vector4_storeXy(const hkInt64Vector4* self, hkSimdInt128& x)
-{
-    __m128d v = _mm_load_pd((const double*)&self->m_quad);
-    v = _mm_shuffle_pd(v, v, 1);
-    _mm_store_si128(&x.m_quad, _mm_castpd_si128(v));
-}
-}   // namespace f4m_141f21cc0
-
-// @f4 0x141f21cc0
-// hkInt64Vector4::storeZw   hksseint64vector4.inl:749
-namespace f4m_141f21cd0 {
-template <int N>
-class hkSimdInt
-{
-public:
-    __m128i m_quad;
-};
-
-class hkInt64Vector4
-{
-public:
-    // src: PC_PDB_2019 0x141f21cd0
-    void storeZw(hkSimdInt<128>& x) const;
-
-private:
-    __m128i m_quadLow;  // 0x00
-    __m128d m_quadHigh; // 0x10
-};
-
-void hkInt64Vector4::storeZw(hkSimdInt<128>& x) const
-{
-    x.m_quad = _mm_castpd_si128(_mm_shuffle_pd(m_quadHigh, m_quadHigh, 1));
-}
-}   // namespace f4m_141f21cd0
 
 // @f4 0x141f21cd0
 // hkVector4UtilImpl<double>::transformPoints   hkvector4util.inl:659

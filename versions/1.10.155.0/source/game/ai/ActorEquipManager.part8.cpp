@@ -148,79 +148,6 @@ bool ActorEquipManager::EquipSpell(Actor* apActor, SpellItem* apSpell, BGSEquipS
 }
 }   // namespace f4m_140e1bf80
 
-// @f4 0x140e1c030
-// ActorEquipManager::EquipSpell   actorequipmanager.cpp:282
-namespace f4m_140e1c040 {
-extern "C" void* Actor_GetMagicEquipSlot(void* self, uint32_t arg);
-extern "C" bool ActorEquipManager_EquipSpell(void* self, void* a, void* b, void* c);
-
-extern "C" bool ActorEquipManager_EquipSpell_2(void* self, void* a, void* b, uint32_t arg)
-{
-    if (a == nullptr || b == nullptr) {
-        return true;
-    }
-    void* r = Actor_GetMagicEquipSlot(a, arg);
-    return ActorEquipManager_EquipSpell(self, a, b, r);
-}
-}   // namespace f4m_140e1c040
-
-// @f4 0x140e1c320
-// ActorEquipManager::UnequipSpell   actorequipmanager.cpp:361
-namespace f4m_140e1c330 {
-extern "C" void* Actor_GetMagicEquipSlot(void* self, uint32_t index);
-extern "C" void ActorEquipManager_UnequipSpell(void* self, void* a, void* b, void* c);
-
-extern "C" void ActorEquipManager_UnequipSpell_2(void* self, void* rdx, void* r8, uint32_t r9d)
-{
-    if (rdx == nullptr) {
-        return;
-    }
-    if (r8 != nullptr) {
-        void* rax = Actor_GetMagicEquipSlot(rdx, r9d);
-        ActorEquipManager_UnequipSpell(self, rdx, r8, rax);
-    }
-}
-}   // namespace f4m_140e1c330
-
-// @f4 0x140e1c5d0
-// ActorEquipManager::UnequipItem   actorequipmanager.cpp:401
-namespace f4m_140e1c5e0 {
-struct Arg2;
-struct Type1_0;
-
-struct Arg2
-{
-	Type1_0* p0;
-	char pad08[0x8];
-	unsigned __int64 u10;
-};
-
-struct Type1_0
-{
-	char pad00[0x1a];
-	unsigned char u1a;
-};
-
-void ActorEquipManager_UnequipSpell(unsigned __int64, unsigned __int64, Type1_0*, unsigned __int64);
-void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, Arg2*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
-
-void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, Arg2* apArg2, unsigned int auiArg3)
-{
-	if (auiArg1)
-	{
-	Type1_0* v0 = apArg2->p0;
-	if (apArg2->p0->u1a == 0x19)
-	{
-	unsigned __int64 v1 = apArg2->u10;
-	ActorEquipManager_UnequipSpell(auiArg0, auiArg1, v0, apArg2->u10);
-	return;
-	}
-	unsigned __int64 v2 = apArg2->u10;
-	ActorEquipManager_UnequipObject(auiArg0, auiArg1, apArg2, (unsigned int)auiArg3 | 0xffffffff, apArg2->u10, 0xffffffff, (unsigned char)auiArg3, 1, 0, 0, 0);
-	}
-}
-}   // namespace f4m_140e1c5e0
-
 // @f4 0x140e1c640
 // ActorEquipManager::UnequipItems   actorequipmanager.cpp:416
 namespace f4m_140e1c650 {
@@ -1490,47 +1417,6 @@ void UnequipMagicItemCallback(void* context, Actor* actor, void* unused, MagicIt
 }
 }   // namespace f4m_140e1d8b0
 
-// @f4 0x140e1d920
-// <lambda_6bb8fceac2a92b5dd8a2f1c2693d2d03>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e1d930 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_6bb8fcea_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e1d930
-
-// @f4 0x140e1dbd0
-// <lambda_0d679f4f6e0022991d93a8d8551d84bd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e1dbe0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_0d679f4f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140e1dbe0
-
-// @f4 0x140e1dbf0
-// <lambda_0d679f4f6e0022991d93a8d8551d84bd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e1dc00 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_0d679f4f(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140e1dc00
-
 // @f4 0x140e1df70
 // <lambda_0dd7b51047f1f81285978c35c1eaf128>::operator()   actorequipmanager.cpp:713
 namespace f4m_140e1df80 {
@@ -1888,38 +1774,6 @@ int lambda_59e4fc32(void* apArg1)
     return 1;
 }
 }   // namespace f4m_140e1e290
-
-// @f4 0x140e1f170
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_0ca8c5cb3fa75f3dd94d9430b3863cf1> >   bstarray.h:712
-namespace f4m_140e1f180 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_2(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140e1f180
 
 // @f4 0x140e1f1f0
 // BSTArray<EquippedItem,BSScrapArrayAllocator>::ForEach<<lambda_1b1d7206bf6ea905052104693262b5e9> >   bstarray.h:700
@@ -3079,20 +2933,6 @@ int BGSInventoryEquipSlots_ForEachEquipSlotIndex(uint32_t* flags, Context_FUN_14
 }
 }   // namespace f4m_140e1fc90
 
-// @f4 0x140e1ff10
-// BGSEquipSlot::ForEachRequiredBaseSlot<<lambda_0dd7b51047f1f81285978c35c1eaf128> >   bgsequipslot.h:79
-namespace f4m_140e1ff20 {
-// An empty tag object.
-struct Tag140e1ff20 {
-};
-void BGSEquipSlot_ForEachBaseSlot_3(void* a, const Tag140e1ff20& tag, void* b);
-
-void BGSEquipSlot_ForEachRequiredBaseSlot(void* a, void* b)
-{
-    BGSEquipSlot_ForEachBaseSlot_3(a, Tag140e1ff20(), b);
-}
-}   // namespace f4m_140e1ff20
-
 // @f4 0x140e1ff30
 // BGSEquipSlot::ForEachRequiredBaseSlot<<lambda_5a9970005eded8196be7e5d68cd0cb76> >   bgsequipslot.h:79
 namespace f4m_140e1ff40 {
@@ -3150,22 +2990,6 @@ int BGSInventoryItem_ForEachStack(SearchList* list, SearchData* search)
 }
 }   // namespace f4m_140e1ff60
 
-// @f4 0x140e1ffc0
-// ObjectEquipParams::GetInstanceData<BGSObjectInstanceT<TESBoundObject> >   actorequipmanager.h:71
-namespace f4m_140e1ffd0 {
-// src: PC_PDB_2019 0x140e1ffd0
-struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long refCount; };
-struct BGSObjectInstanceT { void* field00; TBO_InstanceData* instance; };
-struct ObjectEquipParams { const TBO_InstanceData* GetInstanceData(const BGSObjectInstanceT& aEquipItem); };
-struct P { TBO_InstanceData* ptr; };
-const TBO_InstanceData* ObjectEquipParams::GetInstanceData(const BGSObjectInstanceT& aEquipItem)
-{
-    P h = { aEquipItem.instance };
-    if (h.ptr != nullptr && _InterlockedDecrement(&h.ptr->refCount) == 0) delete h.ptr;
-    return h.ptr;
-}
-}   // namespace f4m_140e1ffd0
-
 // @f4 0x140e206d0
 // BGSObjectInstanceT<TESBoundObject>::BGSObjectInstanceT<TESBoundObject>
 namespace f4m_140e206e0 {
@@ -3194,19 +3018,6 @@ void InitIdentityMatrix_142aa7440()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142aa7440
-
-// @f4 0x142aa74c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142aa74d0 {
-void destroy_MaxKeyValue_5();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142aa74d0
 
 // @f4 0x142aa74d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -3257,73 +3068,6 @@ void init_EquipLock()
     DAT_145ac72cc = 0;
 }
 }   // namespace f4m_142aa7560
-
-// @f4 0x142aa7560
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aa7570 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa7570
-
-// @f4 0x142aa75a0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aa75b0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa75b0
-
-// @f4 0x142aa7600
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aa7610 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ac72e4;
-extern float DAT_145ac72e8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ac72e4 = fBS2HkScaleSC_f;
-	DAT_145ac72e8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aa7610
-
-// @f4 0x142aa7630
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aa7640 {
-extern float fHk2BSScaleSC;
-extern NiPoint3 vHk2BSScaleSC_f;
-
-// Dynamic initializer: sets every component of the vector to the shared value.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float value = fHk2BSScaleSC;
-    vHk2BSScaleSC_f.x = value;
-    vHk2BSScaleSC_f.y = value;
-    vHk2BSScaleSC_f.z = value;
-}
-}   // namespace f4m_142aa7640
-
-// @f4 0x142bdf0b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bdf0c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bdf0c0
 
 // @f4 0x142bdf0c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -70,48 +70,6 @@ hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseC
 }
 }   // namespace f4m_141769de0
 
-// @f4 0x141769e20
-// hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseConfig   hknpbroadphaseconfig.cpp:22
-namespace f4m_141769e30 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void hknpBroadPhaseConfig_ctor(ConstructedObject* object);
-
-extern const char DAT_142dc4738;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* hknpDefaultBroadPhaseConfig_ctor_2(ConstructedObject* object)
-{
-    hknpBroadPhaseConfig_ctor(object);
-    object->vtable = &DAT_142dc4738;
-    return object;
-}
-}   // namespace f4m_141769e30
-
-// @f4 0x141769e50
-// hknpDefaultBroadPhaseConfig::getNumLayers   hknpbroadphaseconfig.cpp:42
-namespace f4m_141769e60 {
-// Fixed result: always reports four.
-int hknpDefaultBroadPhaseConfig_getNumLayers()
-{
-    return 4;
-}
-}   // namespace f4m_141769e60
-
-// @f4 0x141769e60
-// hknpDefaultBroadPhaseConfig::getLayer   hknpbroadphaseconfig.cpp:47
-namespace f4m_141769e70 {
-uint64_t* hknpDefaultBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
-{
-    return base + (uint64_t)index + 2;
-}
-}   // namespace f4m_141769e70
-
 // @f4 0x141769e80
 // hknpDefaultBroadPhaseConfig::getLayerIndices   hknpbroadphaseconfig.cpp:54
 namespace f4m_141769e90 {
@@ -139,20 +97,6 @@ void hknpDefaultBroadPhaseConfig_getLayerIndices(void* context, const uint32_t* 
     }
 }
 }   // namespace f4m_141769e90
-
-// @f4 0x141769ed0
-// hknpBroadPhaseConfig::Layer::Layer
-namespace f4m_141769ee0 {
-// src: PC_PDB_2019 0x141769ee0  hknpBroadPhaseConfig::Layer::Layer()
-struct hknpBroadPhaseConfig_Layer_ctor
-{
-    hknpBroadPhaseConfig_Layer_ctor();
-};
-
-hknpBroadPhaseConfig_Layer_ctor::hknpBroadPhaseConfig_Layer_ctor()
-{
-}
-}   // namespace f4m_141769ee0
 
 // @f4 0x141769ee0
 // hknpBroadPhaseConfig::hknpBroadPhaseConfig   hknpbroadphaseconfig.h:44

@@ -5,16 +5,25 @@ namespace BSScript { class __declspec(dllexport) Object; }
 namespace BSScript { class __declspec(dllexport) Variable; }
 namespace BSScript { class __declspec(dllexport) Array; }
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsscript/bsscriptarray.h"
 #include "bsscript/bsscriptarraywrapper.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
@@ -22,6 +31,7 @@ namespace BSScript { class __declspec(dllexport) Array; }
 #include "bsscript/bsscripttypetraits.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/script/bgsgamescriptutils.h"
 
 template void BSScript::ArrayWrapper<BSScript::Variable>::GetArrayCopy<BSScrapArrayAllocator>(BSTArray<BSScript::Variable, BSScrapArrayAllocator> &, BSScript::IVirtualMachine &) const;
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[55]>(char const (&)[55], unsigned int, BSScript::ErrorLogger::Severity) const;

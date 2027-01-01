@@ -1,7 +1,4 @@
 {
-"2": {
-"?hkMath_quadReciprocal@f4m_1419e7d70@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal"
-},
 "3": {
 "?hk1dAngularBilateralConstraintBuildJacobian@f4m_1419e8440@@YAXAEBVhkp1dAngularBilateralConstraintInfo@1@AEBVhkpConstraintQueryIn@1@AEAVhkpConstraintQueryOut@1@@Z": "hk1dAngularBilateralConstraintBuildJacobian",
 "?hk1dLinearBilateralConstraintBuildJacobian@f4m_1419e7d90@@YAXAEBVhkp1dLinearBilateralConstraintInfo@1@AEBVhkpConstraintQueryIn@1@AEAVhkpConstraintQueryOut@1@@Z": "hk1dLinearBilateralConstraintBuildJacobian",

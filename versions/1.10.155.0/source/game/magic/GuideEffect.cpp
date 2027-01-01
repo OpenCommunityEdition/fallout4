@@ -26,3 +26,5 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FindNearestObject
 }
 
 }  // namespace
+
+void GuideEffect::Update(float afValue) {}

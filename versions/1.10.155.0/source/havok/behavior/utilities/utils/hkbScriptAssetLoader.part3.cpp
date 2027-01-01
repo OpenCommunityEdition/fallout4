@@ -106,22 +106,6 @@ void hkbScriptAssetLoader::clearEntries()
 }
 }   // namespace f4m_141a5de40
 
-// @f4 0x141a5dfc0
-// hkbScriptAssetLoader::accessScriptEntries   hkbscriptassetloader.cpp:67
-namespace f4m_141a5dfd0 {
-struct Obj_141a5dfd0
-{
-    char pad[24];
-    char f;
-    void* hkbScriptAssetLoader_accessScriptEntries();
-};
-
-void* Obj_141a5dfd0::hkbScriptAssetLoader_accessScriptEntries()
-{
-    return &f;
-}
-}   // namespace f4m_141a5dfd0
-
 // @f4 0x141a5e040
 // hkbScriptAssetLoader::ScriptEntry::~ScriptEntry
 namespace f4m_141a5e050 {

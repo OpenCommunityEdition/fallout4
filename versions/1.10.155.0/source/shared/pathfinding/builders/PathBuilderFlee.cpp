@@ -7,7 +7,8 @@ namespace PathBuilderFlee { bool BuildFleePath(const BSTSmartPointer<PathingRequ
 
 namespace PathBuilderFlee {
 
-bool PathBuilderFleePath::BuildPath(const BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderFleePath::BuildPath(const BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildFleePath(aspRequest, aspRetSolution);
 }
 

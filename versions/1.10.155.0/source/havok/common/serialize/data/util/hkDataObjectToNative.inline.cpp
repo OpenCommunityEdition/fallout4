@@ -5,6 +5,7 @@ class __declspec(dllexport) hkDataArray_Value;
 class __declspec(dllexport) hkDataObject_Value;
 class __declspec(dllexport) hkClassMember;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringptr.h"
@@ -16,12 +17,20 @@ class __declspec(dllexport) hkClassMember;
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/reflection/hkclassmember.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/data/util/hkdataobjecttonative.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template char * hkMemoryAllocator::_blockAlloc<char>(int);
 template signed char * hkMemoryAllocator::_bufAlloc<signed char>(int &);
@@ -67,3 +76,4 @@ template hkDataObjectToNative::Alloc & hkArrayBase<hkDataObjectToNative::Alloc>:
 template hkDataObjectToNative::PointerInfo & hkArrayBase<hkDataObjectToNative::PointerInfo>::_expandOne(hkMemoryAllocator &);
 template hkDataObjectToNative::Alloc & hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator>::expandOne();
 template hkDataObjectToNative::PointerInfo & hkArray<hkDataObjectToNative::PointerInfo, hkContainerTempAllocator>::expandOne();
+template struct Emit<void (hkDataObjectToNative::Alloc::*)(void *, int), &hkDataObjectToNative::Alloc::set>;

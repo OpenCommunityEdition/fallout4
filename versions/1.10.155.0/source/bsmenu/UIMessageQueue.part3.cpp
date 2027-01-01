@@ -46,27 +46,6 @@ TrackedObject* UIMessageQueue_ctor(TrackedObject* self)
 }
 }   // namespace f4m_14204cb10
 
-// @f4 0x14204cb50
-// UIMessageQueue::~UIMessageQueue   uimessagequeue.cpp:22
-namespace f4m_14204cb60 {
-extern "C" void BSTArray_dtor(void* arg1);
-
-extern "C" {
-    extern uint64_t DAT_1458d0ac8;
-}
-
-extern "C" void UIMessageQueue_dtor(void* self)
-{
-    
-    
-    
-    
-    
-    BSTArray_dtor((uint8_t*)self + 8);
-    DAT_1458d0ac8 = 0;
-}
-}   // namespace f4m_14204cb60
-
 // @f4 0x14204cc80
 // UIMessageQueue::HasMessage   uimessagequeue.cpp:59
 namespace f4m_14204cc90 {

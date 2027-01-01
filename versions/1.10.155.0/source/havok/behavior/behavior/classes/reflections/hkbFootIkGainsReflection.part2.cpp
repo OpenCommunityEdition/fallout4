@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8f50
-// hkbFootIkGains::staticClass   hkbfootikgainsreflection.cpp:252
-namespace f4m_141de8f60 {
-extern unsigned char hkbFootIkGainsClass_f[];
-
-void* hkbFootIkGains_staticClass()
-{
-    return hkbFootIkGainsClass_f;
-}
-}   // namespace f4m_141de8f60
-
 // @f4 0x141de8f60
 // finishLoadedObjecthkbFootIkGains   hkbfootikgainsreflection.cpp:259
 namespace f4m_141de8f70 {

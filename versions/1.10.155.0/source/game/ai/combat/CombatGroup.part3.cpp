@@ -1773,25 +1773,6 @@ void CombatGroup::UpdateStealthPoints() {
 }
 }   // namespace f4m_141031060
 
-// @f4 0x141033690
-// CombatUtilities::CalculateDistance<Actor *,NiPoint3>   combatutilities.h:139
-namespace f4m_1410336a0 {
-class SquaredLengthSource;
-
-// src: reasoned layout from this function: the owner (the source first)
-struct SquaredLengthOwner {
-    SquaredLengthSource* source;   // 00
-};
-
-float CombatUtilities_CalculateDistanceSquared(SquaredLengthSource* source);   // a squared length
-
-// src: the function's name is not known. Returns the square root of CombatUtilities_CalculateDistanceSquared for the owner's source.
-float CombatUtilities_CalculateDistance(SquaredLengthOwner* owner)
-{
-    return sqrtf(CombatUtilities_CalculateDistanceSquared(owner->source));
-}
-}   // namespace f4m_1410336a0
-
 // @f4 0x141034940
 // Find<CombatSearchLocation,<lambda_9bc4a40ed05a0dbc34cb7b94248a7f3b>,BSTArrayHeapAllocator,int>   bstarrayalg.h:197
 namespace f4m_141034950 {

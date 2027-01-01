@@ -3,8 +3,12 @@
 namespace NVFlex { class __declspec(dllexport) DebrisNode; }
 
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/nvflex/debrisinstancemanager.h"
 #include "shared/nvflex/debrisnode.h"
 

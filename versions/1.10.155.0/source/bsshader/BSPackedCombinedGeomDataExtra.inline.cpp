@@ -8,6 +8,7 @@ class __declspec(dllexport) BSMergeInstancedTriShape;
 class __declspec(dllexport) BSTriShape;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
@@ -18,7 +19,9 @@ class __declspec(dllexport) BSTriShape;
 #include "bsmain/bsmergeinstancedtrishape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bspackedcombinedgeomdataextra.h"
 #include "bssystem/bssystemfile.h"

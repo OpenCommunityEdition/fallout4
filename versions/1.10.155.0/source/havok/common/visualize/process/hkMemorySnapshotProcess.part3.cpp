@@ -29,20 +29,6 @@ int64_t hkMemorySnapshotProcess_create(uint64_t argument1)
 }
 }   // namespace f4m_141a8ed10
 
-// @f4 0x141a8ed60
-// hkMemorySnapshotProcess::registerProcess   hkmemorysnapshotprocess.cpp:21
-namespace f4m_141a8ed70 {
-extern int hkMemorySnapshotProcess_m_tag;
-extern void* hkSingleton_s_instance;
-int hkProcessFactory_registerProcess(void*, const char*, void (*)());
-void hkMemorySnapshotProcess_create();
-
-void hkMemorySnapshotProcess_registerProcess()
-{
-    hkMemorySnapshotProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_s_instance, "* Grab Memory Snapshot", hkMemorySnapshotProcess_create);
-}
-}   // namespace f4m_141a8ed70
-
 // @f4 0x141a8ee70
 // hkMemorySnapshotProcess::hkMemorySnapshotProcess   hkmemorysnapshotprocess.cpp:32
 namespace f4m_141a8ee80 {

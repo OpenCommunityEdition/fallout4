@@ -26,7 +26,8 @@ NiAnimationKey *NiAnimationKey::CreateArray(unsigned int auiValue) {
 
 void NiAnimationKey::DeleteArray(NiAnimationKey *apAnimationKey) {}
 
-void NiAnimationKey::Interpolate(float afValue, const NiAnimationKey *apAnimationKey, const NiAnimationKey *apAnimationKey2, void *apBuffer) {}
+void NiAnimationKey::Interpolate(float afValue, const NiAnimationKey *apAnimationKey, const NiAnimationKey *apAnimationKey2,
+                                 void *apBuffer) {}
 
 bool NiAnimationKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1) {
     return key0.m_fTime == key1.m_fTime;

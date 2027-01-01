@@ -3,16 +3,20 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) NiStream;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hkSweptTransformf;
 #endif
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "bscore/bstarrayalg.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/math/swepttransform/hkswepttransformf.h"
 #endif
 
 #ifdef BETAVERSION

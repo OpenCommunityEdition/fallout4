@@ -3,14 +3,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141f714a0
-// hkpCogWheelConstraintData::getType   hkpcogwheelconstraintdata.cpp:116
-namespace f4m_141f714b0 {
-class hkpCogWheelConstraintData { public: virtual int getType() const; };
-// src: PC_PDB_2019 0x141f714b0
-int hkpCogWheelConstraintData::getType() const { return 22; }
-}   // namespace f4m_141f714b0
-
 // @f4 0x141f714b0
 // hkpCogWheelConstraintData::isValid   hkpcogwheelconstraintdata.cpp:108
 namespace f4m_141f714c0 {
@@ -47,44 +39,6 @@ hkBool hkpCogWheelConstraintData::isValid() const
 }
 }   // namespace f4m_141f714c0
 
-// @f4 0x141f715a0
-// hkpCogWheelConstraintData::getConstraintInfo   hkpcogwheelconstraintdata.cpp:121
-namespace f4m_141f715b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpCogWheelConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
-}
-}   // namespace f4m_141f715b0
-
-// @f4 0x141f715c0
-// hkpCogWheelConstraintData::getRuntimeInfo   hkpcogwheelconstraintdata.cpp:126
-namespace f4m_141f715d0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-void hkpCogWheelConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
-{
-    apArg3->m4 = 1;
-    apArg3->m0 = 0x20;
-}
-}   // namespace f4m_141f715d0
-
 // @f4 0x141f715d0
 // hkpCogWheelConstraintData::Atoms::Atoms   hkpcogwheelconstraintdata.h:61
 namespace f4m_141f715e0 {
@@ -103,13 +57,3 @@ Object* hkpCogWheelConstraintData_Atoms_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141f715e0
-
-// @f4 0x141f71600
-// hkpCogWheelConstraintData::Atoms::getAtoms   hkpcogwheelconstraintdata.h:66
-namespace f4m_141f71610 {
-// Returns its argument unchanged.
-void* hkpCogWheelConstraintData_Atoms_getAtoms(void* object)
-{
-    return object;
-}
-}   // namespace f4m_141f71610

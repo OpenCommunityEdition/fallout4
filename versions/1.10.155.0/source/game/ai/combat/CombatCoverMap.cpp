@@ -1,8 +1,35 @@
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bsnavmeshhandles.h"
 #include "game/ai/combat/combatcovermap.h"
+#include "game/ai/combat/combatcoverutilities.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
 SettingT<INISettingCollection> bDebugCombatCoverReservations("bDebugCombatCoverReservations:Combat", false);
 
 bool CombatCoverSegment::CheckFree(float afWidth) const {
     return !pCoverLocation && fEnd - fStart >= afWidth;
 }
+
+bool CombatCoverSegment::CheckOffset(float afOffset) const {
+    return afOffset >= fStart && afOffset <= fEnd;
+}
+
+bool CombatCoverSegment::CheckOffset(float afOffset, float afWidth) const {
+    return afOffset - (afWidth * 0.5f - 0.0001f) >= fStart && afWidth * 0.5f - 0.0001f + afOffset <= fEnd;
+}
+
+float CombatCoverSegment::CalculateDistance(float afOffset) const {
+    if (afOffset > fEnd)
+        return afOffset - fEnd;
+    if (afOffset < fStart)
+        return fStart - afOffset;
+    return 0.0f;
+}
+
+void CombatCoverSegment::SetData(float afStart, float afEnd, CombatCoverLocation *apCoverLocation) {
+    fStart = afStart;
+    fEnd = afEnd;
+    pCoverLocation = apCoverLocation;
+}
+
+CombatCoverReservation::CombatCoverReservation(const CombatCoverEdge &arCoverEdge) : CoverEdge(arCoverEdge) {}

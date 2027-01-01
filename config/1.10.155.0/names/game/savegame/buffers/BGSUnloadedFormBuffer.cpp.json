@@ -25,7 +25,6 @@
 "?BGSUnloadedFormBuffer_GetOverhead@f4m_140d0b070@@YA_K_K000@Z": "?GetOverhead@BGSUnloadedFormBuffer@@QEBAIXZ",
 "?BGSUnloadedFormBuffer_GetUncompressedSize@f4m_140d0aff0@@YAHPEAUReader@1@@Z": "?GetUncompressedSize@BGSUnloadedFormBuffer@@QEBAIXZ",
 "?BGSUnloadedFormBuffer_Load@f4m_140d0aa30@@YAXPEAUObject3_140d0aa30@1@PEAUObject_140d0aa30@1@@Z": "?Load@BGSUnloadedFormBuffer@@QEAAXPEAVBGSSaveLoadFile@@@Z",
-"?BGSUnloadedFormBuffer_QBufferOffset@f4m_140d0b0b0@@YAHXZ": "?QBufferOffset@BGSUnloadedFormBuffer@@QEBAIXZ",
 "?BGSUnloadedFormBuffer_Save@f4m_140d0a930@@YAXPEAUFormBuffer@1@PEAVBGSSaveLoadFile@1@IUChangeFlags@1@@Z": "?Save@BGSUnloadedFormBuffer@@QEAAXPEAVBGSSaveLoadFile@@IVBGSChangeFlags@@@Z",
 "?GetSizeTypeSize@f4m_140d0b070@@YA_KI_K00@Z": "?GetSizeTypeSize@@YAIW4SIZE_TYPE@@@Z",
 "?LoadGameSizeFromBuffer@f4m_140d0a930@@YAIPEADAEAIW4SIZE_TYPE@1@@Z": "?LoadGameSizeFromBuffer@@YAIPEADAEAIW4SIZE_TYPE@@@Z",

@@ -141,15 +141,6 @@ hknpSphereShape hknpSphereShape_ctor(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace f4m_141578360
 
-// @f4 0x141578390
-// hknpSphereShape::calcMinAngleBetweenFaces   hknpsphereshape.cpp:43
-namespace f4m_1415783a0 {
-float hknpSphereShape_calcMinAngleBetweenFaces()
-{
-    return 3.1415927f;
-}
-}   // namespace f4m_1415783a0
-
 // @f4 0x1415783a0
 // hknpSphereShape::buildMassProperties   hknpsphereshape.cpp:48
 namespace f4m_1415783b0 {

@@ -1,18 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMatrixfNm.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkMatrixfNm;
+class __declspec(dllexport) hkVectorNf;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/matrix/hkmatrixfnm.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvectornf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -21,6 +23,9 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+int (*phkMath_hkToIntFast)(const float) = &hkMath::hkToIntFast;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkArrayUtil::construct<float *>(float **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<float *>(float **, int, hkTrait::TraitBool<1>);
 template struct Emit<void (hkVector4f::*)(), &hkVector4f::zeroComponent<1>>;
@@ -44,9 +49,3 @@ template hkVector4f * hkArrayBase<hkVector4f>::end();
 template hkVector4f const * hkArrayBase<hkVector4f>::end() const;
 template int hkArrayBase<float *>::getCapacity() const;
 template void hkArray<float *, hkContainerHeapAllocator>::setSize(int);
-
-#ifdef BETAVERSION
-int (*phkMath_hkToIntFast)(const float) = &hkMath::hkToIntFast;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-float (*phkMath_fabs)(const float) = &hkMath::fabs;
-#endif

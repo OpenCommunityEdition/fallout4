@@ -3,15 +3,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x14243e400
-// Scaleform::Link_RenderStats   render_stats.cpp:40
-namespace f4m_14243e410 {
-// Does nothing (an empty override or callback).
-void Scaleform_Link_RenderStats()
-{
-}
-}   // namespace f4m_14243e410
-
 // @f4 0x142b37f50
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:61
 namespace f4m_142b37f60 {

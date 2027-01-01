@@ -43,14 +43,3 @@ void hkTrackerRefPtrLayoutHandler_getReferences(Owner_141ac4f90* unused, Owner_1
     array->unk08++;
 }
 }   // namespace f4m_141ac4f90
-
-// @f4 0x141ac4fe0
-// hkTrackerRefPtrLayoutHandler::getSize   hktrackerrefptrlayouthandler.cpp:29
-namespace f4m_141ac4ff0 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int hkTrackerRefPtrLayoutHandler_getSize()
-{
-    return 8;
-}
-}   // namespace f4m_141ac4ff0

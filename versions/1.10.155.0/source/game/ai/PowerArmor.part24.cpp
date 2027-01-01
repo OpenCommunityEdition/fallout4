@@ -1802,26 +1802,6 @@ extern "C" void PowerArmor_ResetModLimbConditionActorValues()
 }
 }   // namespace f4m_1409d0430
 
-// @f4 0x1409d04b0
-// `anonymous namespace'::CompareObjectFormTypes   powerarmor.cpp:162
-namespace f4m_1409d04c0 {
-// Match test for the inventory search of the power armor code: the same form, or two forms of the same type.
-bool CompareObjectFormTypes_f(const TESForm* first, const TESForm* second)
-{
-    return first == second || (first && second && first->cFormType == second->cFormType);
-}
-}   // namespace f4m_1409d04c0
-
-// @f4 0x1409d04e0
-// `anonymous namespace'::CompareObjects   powerarmor.cpp:165
-namespace f4m_1409d04f0 {
-// Same code as 0x14042f280 (matched). Original name unknown.
-bool CompareObjects_f(const void* left, const void* right)
-{
-    return left == right;
-}
-}   // namespace f4m_1409d04f0
-
 // @f4 0x1409d04f0
 // `anonymous namespace'::GetArmorDamageResistance   powerarmor.cpp:174
 namespace f4m_1409d0500 {
@@ -6411,19 +6391,6 @@ uint32_t lambda_725ad6b9_op_call(VisitedItem* const* const& holder)
 }
 }   // namespace f4m_1409d64a0
 
-// @f4 0x1409d64c0
-// <lambda_41933b2e48bd6a975122981dcd6c8075>::operator()   tesobjectrefr.h:1072
-namespace f4m_1409d64d0 {
-extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
-extern "C" int lambda_e1854635_op_call(void*, void*);
-int lambda_41933b2e_op_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped(arg2, 0)) {
-        return lambda_e1854635_op_call(*self, arg2);
-    }
-    return 1;
-}
-}   // namespace f4m_1409d64d0
-
 // @f4 0x1409d6520
 // <lambda_cbfb5b9540d0924d0fcbc99a025bb9c6>::operator()   tesobjectrefr.h:1072
 namespace f4m_1409d6530 {
@@ -6520,19 +6487,6 @@ __int64 __fastcall lambda_fdcdf72a_op_call(const BGSInventoryItem* arItem, BGSIn
     return 1LL;
 }
 }   // namespace f4m_1409d6620
-
-// @f4 0x1409d6880
-// <lambda_76959bb453a389eea44ebf3125539cc5>::operator()   tesobjectrefr.h:1062
-namespace f4m_1409d6890 {
-extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
-extern "C" int FindPowerArmorUnwearablesConditionFunctor_op_call(void*, void*);
-int lambda_76959bb4_op_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped(arg2, 0)) {
-        return FindPowerArmorUnwearablesConditionFunctor_op_call(*self, arg2);
-    }
-    return 1;
-}
-}   // namespace f4m_1409d6890
 
 // @f4 0x1409d68e0
 // <lambda_d6afe4bd9225fbda3d2ff941e4b6bf4e>::operator()   powerarmor.cpp:2338
@@ -7177,48 +7131,6 @@ uint32_t ItemVisitor::lambda_329ee52b_op_call(const ItemSelection* selection)
 }
 }   // namespace f4m_1409d7230
 
-// @f4 0x1409d76b0
-// BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::QueueAddonsFunctor>   bstarray.h:688
-namespace f4m_1409d76c0 {
-struct Visitor_1409d76c0;
-
-// A 16-byte entry.
-struct Entry_1409d76c0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-uint32_t QueueAddonsFunctor_op_call(Visitor_1409d76c0* visitor, Entry_1409d76c0* entry); // 1 to continue
-
-struct List_1409d76c0
-{
-    uint32_t BSTArray_ForEach(Visitor_1409d76c0* visitor);
-
-    Entry_1409d76c0* begin() { return size == 0 ? NULL : entries; }
-    Entry_1409d76c0* end() { return size == 0 ? NULL : entries + size; }
-
-    Entry_1409d76c0* entries; // 0x00
-    uint64_t         unk08;
-    uint32_t         size;    // 0x10
-};
-
-// Visits every entry until the visitor returns something other than 1, and returns that.
-uint32_t List_1409d76c0::BSTArray_ForEach(Visitor_1409d76c0* visitor)
-{
-    uint32_t result = 1;
-    for (Entry_1409d76c0& entry : *this)
-    {
-        result = QueueAddonsFunctor_op_call(visitor, &entry);
-        if (result != 1)
-        {
-            break;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1409d76c0
-
 // @f4 0x1409d7720
 // BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::SetAddonTextureDegradeFunctor>   bstarray.h:688
 namespace f4m_1409d7730 {
@@ -7431,57 +7343,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
     return eResult;
 }
 }   // namespace f4m_1409d7800
-
-// @f4 0x1409d78e0
-// BGSInventoryList::ForEach<<lambda_037cda4001602e94609d4fb6ad97afc8> >   bgsinventorylist.h:151
-namespace f4m_1409d78f0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void BSReadWriteLock_LockForRead();  // LockForRead
-    void BSReadWriteLock_UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->BSReadWriteLock_UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
-
-class LockedVisitor;
-
-struct LockedContainer;
-
-// Walks the guarded container with the visitor. The game keeps no unwind state across this call, so it is
-// declared as not throwing.
-void BSTArray_ForEach_2(LockedContainer* container, LockedVisitor& visitor) throw();
-
-// src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
-    char unk00[0x58];
-    char container[0x20];  // 58
-    BSReadWriteLock lock;  // 78
-};
-
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
-// read lock.
-void BGSInventoryList_ForEach(LockedContainerOwner* owner, LockedVisitor& visitor)
-{
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_ForEach_2(reinterpret_cast<LockedContainer*>(owner->container), visitor);
-}
-}   // namespace f4m_1409d78f0
 
 // @f4 0x1409d7930
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_053df5611f1db8de2536db32f57770f7> >   bstarray.h:712
@@ -10354,76 +10215,6 @@ void EntryOwner_VisitEntries_1409d9f70(EntryOwner1409d9f70* owner, EntryVisitor1
 }
 }   // namespace f4m_1409d9f70
 
-// @f4 0x1409da010
-// TESObjectREFR::ForEachEquippedItem<`anonymous namespace'::FindPowerArmorUnwearablesConditionFunctor>   tesobjectrefr.h:1058
-namespace f4m_1409da020 {
-// Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
-struct EntryLock1409da020 {
-    uint32_t words[2];
-};
-
-void BSReadWriteLock_LockForRead(EntryLock1409da020* lock) throw();
-void BSReadWriteLock_UnlockRead(EntryLock1409da020* lock) throw();
-
-struct ReadLockGuard1409da020 {
-    EntryLock1409da020* lock;
-    ReadLockGuard1409da020(EntryLock1409da020* target) : lock(target) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard1409da020()
-    {
-        if (lock)
-            BSReadWriteLock_UnlockRead(lock);
-    }
-};
-
-// 16-byte entry.  src: reasoned layout
-struct Entry1409da020 {
-    void* first;
-    void* second;
-};
-
-// Entry list: array data at +0x58, count at +0x68, lock at +0x78.  src: reasoned layout
-struct EntryList1409da020 {
-    uint8_t unk00[0x58];
-    Entry1409da020* entries;
-    uint32_t capacity;
-    uint32_t pad64;
-    uint32_t count;
-    uint8_t unk6C[0xc];
-    EntryLock1409da020 lock;
-
-    inline Entry1409da020* Begin() { return !count ? 0 : entries; }
-    inline Entry1409da020* End() { return !count ? 0 : entries + count; }
-};
-
-struct EntryOwner1409da020 {
-    uint8_t unk00[0xf8];
-    EntryList1409da020* list;
-};
-
-struct EntryVisitor1409da020;
-
-bool BGSInventoryItem_IsEquipped(Entry1409da020* entry, void* filter) throw();
-uint32_t FindPowerArmorUnwearablesConditionFunctor_op_call(EntryVisitor1409da020* visitor, Entry1409da020* entry) throw();
-
-// src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries_1409da020(EntryOwner1409da020* owner, EntryVisitor1409da020* visitor)
-{
-    EntryList1409da020* list = owner->list;
-    if (!list)
-        return;
-    ReadLockGuard1409da020 guard(&list->lock);
-    struct { Entry1409da020* p; } it;
-    it.p = list->Begin();
-    Entry1409da020* end = list->End();
-    for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
-            if (FindPowerArmorUnwearablesConditionFunctor_op_call(visitor, it.p) != 1)
-                break;
-        }
-    }
-}
-}   // namespace f4m_1409da020
-
 // @f4 0x1409da0c0
 // TESDataHandler::ForEachFormOfType<<lambda_0676c622f58f1ca55dadecf387547c7f> >   tesdatahandler.h:413
 namespace f4m_1409da0d0 {
@@ -11924,20 +11715,6 @@ Object_1409dc150* Object_1409dc150::FindPowerArmorUnwearablesConditionFunctor_ct
 }
 }   // namespace f4m_1409dc150
 
-// @f4 0x1409dc180
-// `anonymous namespace'::LoadWatcher::LoadWatcher   powerarmor.cpp:138
-namespace f4m_1409dc190 {
-extern void* DAT_142d110c0[];
-void MainStatus_RegisterForStageEvents(void* apThis);
-
-void** LoadWatcher_ctor(void** apThis)
-{
-	*apThis = DAT_142d110c0;
-	MainStatus_RegisterForStageEvents(apThis);
-	return apThis;
-}
-}   // namespace f4m_1409dc190
-
 // @f4 0x1409dc250
 // BSScrapArray<TESObjectARMO *>::~BSScrapArray<TESObjectARMO *>
 namespace f4m_1409dc260 {
@@ -12031,21 +11808,6 @@ void FindPowerArmorUnwearablesConditionFunctor_dtor(ScrapArrayOwner10* owner)
     BSTArrayBase_dtor(&array->base);
 }
 }   // namespace f4m_1409dc3d0
-
-// @f4 0x1409dc3f0
-// `anonymous namespace'::LoadWatcher::~LoadWatcher   powerarmor.cpp:143
-namespace f4m_1409dc400 {
-extern void* DAT_142d110c0[];
-extern void* DAT_142c4df38[];
-void MainStatus_UnregisterForStageEvents(void* apThis);
-
-void LoadWatcher_dtor(void** apThis)
-{
-	*apThis = DAT_142d110c0;
-	MainStatus_UnregisterForStageEvents(apThis);
-	*apThis = DAT_142c4df38;
-}
-}   // namespace f4m_1409dc400
 
 // @f4 0x1409dc550
 // PowerArmor::CheckOutfitKeywordFunctor::operator()   powerarmor.cpp:509
@@ -12349,40 +12111,6 @@ bool SetAddonTextureDegradeFunctor_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_1409dc7a0
 
-// @f4 0x1409dc970
-// `anonymous namespace'::LoadWatcher::`scalar deleting destructor'
-namespace f4m_1409dc980 {
-// ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
-
-extern "C" {
-    extern char DAT_142d110c0[];
-    extern char DAT_142c4df38[];
-    extern int DAT_1438cce00;
-    extern char DAT_1438cc980[];
-    void MainStatus_UnregisterForStageEvents(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
-}
-
-struct LoadWatcher_scalar_deleting_destructor {
-    void* vptr;
-
-    LoadWatcher_scalar_deleting_destructor(int flag);
-};
-
-LoadWatcher_scalar_deleting_destructor::LoadWatcher_scalar_deleting_destructor(int flag)
-{
-    vptr = DAT_142d110c0;
-    MainStatus_UnregisterForStageEvents(this);
-    vptr = DAT_142c4df38;
-    if (flag & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-}
-}   // namespace f4m_1409dc980
-
 // @f4 0x1409dcc30
 // LoadedReferenceMap::GetCount   bgsloadedreferencecollection.h:55
 namespace f4m_1409dcc40 {
@@ -12434,24 +12162,6 @@ unsigned int LoadedReferenceMap::GetCount()
     return ReferenceMap.size();
 }
 }   // namespace f4m_1409dcc40
-
-// @f4 0x1409dcd70
-// `anonymous namespace'::LoadWatcher::ProcessEvent   powerarmor.cpp:149
-namespace f4m_1409dcd80 {
-struct StateChangeEvent {
-    uint32_t state;
-};
-
-void PowerArmor_ResetModLimbConditionActorValues(void* sink);
-
-// src: reasoned name (event sink: refreshes when the event's state is 2, then continues dispatch)
-uint32_t ProcessStateChangeEvent(void* sink, const StateChangeEvent* event)
-{
-    if (event->state == 2)
-        PowerArmor_ResetModLimbConditionActorValues(sink);
-    return 0;
-}
-}   // namespace f4m_1409dcd80
 
 // @f4 0x1409dce30
 // ActorValue::QPOWER_ARMOR_BATTERY   actorvalue.h:241

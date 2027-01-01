@@ -77,15 +77,6 @@ void hkbRagdollModifierUtils::setRealTrackData(hkbGeneratorOutput& output, int t
 }
 }   // namespace f4m_141fcd310
 
-// @f4 0x141fcd340
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_141fcd350 {
-int hkMath_min2(int apArg1, int apArg2)
-{
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141fcd350
-
 // @f4 0x141fcd3a0
 // hkbRealToIntMap::hkbRealToIntMap   hkbragdollmodifierutils.cpp:97
 namespace f4m_141fcd3b0 {

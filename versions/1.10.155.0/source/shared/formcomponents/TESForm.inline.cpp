@@ -8,23 +8,38 @@ namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) BSFixedString;
 class __declspec(dllexport) BGSBipedObjectForm;
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) GameVM;
 class __declspec(dllexport) TESHealthForm;
 class __declspec(dllexport) TESWeightForm;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsscript/bsscriptconstants.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsmemstorage.h"
 #include "bssystem/bsstorage.h"
+#include "game/ai/actor.h"
+#include "game/script/bgsgamevm.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsbipedobjectform.h"
@@ -52,6 +67,8 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<TESForm *>(BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, TESForm *&) const;
 template bool TESFile::GetChunkDataStructArray<BGSTypedFormValuePair::FILE_DATA>(BGSTypedFormValuePair::FILE_DATA *, unsigned int);
 template bool TESFile::GetChunkDataStructArray<BGSTypedFormValuePair::OLD_FILE_DATA>(BGSTypedFormValuePair::OLD_FILE_DATA *, unsigned int);
+template Actor * GetFormAsTypeChecked<Actor>(TESForm *);
+template Actor const * GetFormAsTypeChecked<Actor>(TESForm const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, TESForm *const &)>(void (&)(BSFixedString const &, TESForm *const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, TESForm *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESForm *const &, TESForm *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);

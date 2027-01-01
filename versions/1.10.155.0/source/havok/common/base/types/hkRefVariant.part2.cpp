@@ -158,38 +158,3 @@ void hkRefPtr<Obj_1418e1f40>::operator=(Obj_1418e1f40* e) {
     m_pntr = e;
 }
 }   // namespace f4m_1418e1f40
-
-// @f4 0x1418e1fc0
-// hkRefVariant::getClass   hkrefvariant.cpp:51
-namespace f4m_1418e1fd0 {
-// src: PC_PDB_2019 0x1418e1fd0
-
-class hkClassTypeRegistry
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual const void* GetClassOf(const void* type);   // +0x30
-};
-
-extern hkClassTypeRegistry* hkSingleton_s_instance;
-
-class hkRefVariant
-{
-public:
-    const void* getClass() const;
-
-    const void* m_pType;   // +0x00
-};
-
-const void* hkRefVariant::getClass() const
-{
-    if (m_pType)
-        return hkSingleton_s_instance->GetClassOf(m_pType);
-    return 0;
-}
-}   // namespace f4m_1418e1fd0

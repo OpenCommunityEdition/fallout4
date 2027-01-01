@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nikeyframemanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -28,6 +31,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiKeyframeManager
+
+NiObject *NiKeyframeManager::CreateObject() {
+    AutoMemContext tempMemContext6(MC_GB_ANIMATION, false, __FILE__, __LINE__);
+    return new NiKeyframeManager;
+}
 
 bool NiKeyframeManager::RegisterStreamables(NiStream &kStream) {
     return NiTimeController::RegisterStreamables(kStream);

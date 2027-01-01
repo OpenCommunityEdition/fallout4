@@ -42,21 +42,12 @@
 "4": {
 "?AutoRegisterPathBuilderFactory_ctor@f4m_142a66f30@@YAXPEAXH@Z": "??0?$AutoRegisterPathBuilderFactory@VPathingRequestOptimalLocation@@VPathBuilderOptimalLocationPath@PathBuilderOptimalLocation@@@@QEAA@I@Z",
 "?DAT_142c69d00@f4m_142bbe800@@3DA": "??_7IPathBuilderFactoryBase@@6B@",
-"?DEG_15_f@f4m_142a66f60@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a66f80@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a66fa0@@3MA": "DEG_1",
-"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a66f60@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
-"?Movement_Constants_init_fSmallAngleS@f4m_142a66f80@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
-"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a66fa0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
 "?PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath@f4m_142a66f30@@3DA": "?autoRegisterPathBuilderOptimalLocationPath@PathBuilderOptimalLocation@@3V?$AutoRegisterPathBuilderFactory@VPathingRequestOptimalLocation@@VPathBuilderOptimalLocationPath@PathBuilderOptimalLocation@@@@A",
 "?PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath@f4m_142bbe800@@3PEAXEA": "?autoRegisterPathBuilderOptimalLocationPath@PathBuilderOptimalLocation@@3V?$AutoRegisterPathBuilderFactory@VPathingRequestOptimalLocation@@VPathBuilderOptimalLocationPath@PathBuilderOptimalLocation@@@@A",
 "?PathBuilderOptimalLocation_destroy_autoRegisterPathBuilderOptimalLocationPath@f4m_142a66f30@@YAXXZ": "PathBuilderOptimalLocation::`dynamic atexit destructor for 'autoRegisterPathBuilderOptimalLocationPath''",
 "?PathBuilderOptimalLocation_destroy_autoRegisterPathBuilderOptimalLocationPath@f4m_142bbe800@@YAXXZ": "PathBuilderOptimalLocation::`dynamic atexit destructor for 'autoRegisterPathBuilderOptimalLocationPath''",
 "?PathBuilderOptimalLocation_init_autoRegisterPathBuilderOptimalLocationPath@f4m_142a66f30@@YAXXZ": "PathBuilderOptimalLocation::`dynamic initializer for 'autoRegisterPathBuilderOptimalLocationPath''",
 "?PathingRequestOptimalLocation_GetClassType@f4m_142a66f30@@YAHXZ": "?GetClassType@PathingRequestOptimalLocation@@SAIXZ",
-"?atexit_f@f4m_142a66f30@@YAHP6AXXZ@Z": "atexit",
-"?fMaxAngleToConsiderForwardC_f@f4m_142a66f60@@3MA": "fMaxAngleToConsiderForwardC",
-"?fSmallAngleS_f@f4m_142a66f80@@3MA": "fSmallAngleS",
-"?fSmallAngleSpeedS_f@f4m_142a66fa0@@3MA": "fSmallAngleSpeedS"
+"?atexit_f@f4m_142a66f30@@YAHP6AXXZ@Z": "atexit"
 }
 }

@@ -3,15 +3,21 @@
 class __declspec(dllexport) FlameProjectile;
 class __declspec(dllexport) NiPSysEmitter;
 
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/combat/flameprojectile.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

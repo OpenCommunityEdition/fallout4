@@ -3,27 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 
-// @f4 0x141e14180
-// hknpStaticCompoundShape::hknpStaticCompoundShape   hknpstaticcompoundshape.cpp:39
-namespace f4m_141e14190 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e99da8[];
-void hknpCompoundShape_ctor(void*);
-
-void* hknpStaticCompoundShape_ctor(Object* apArg1)
-{
-    hknpCompoundShape_ctor(apArg1);
-    apArg1->m0 = DAT_142e99da8;
-    return apArg1;
-}
-}   // namespace f4m_141e14190
-
 // @f4 0x141e141b0
 // hknpStaticCompoundShape::~hknpStaticCompoundShape   hknpstaticcompoundshape.cpp:44
 namespace f4m_141e141c0 {
@@ -79,69 +58,3 @@ void hknpStaticCompoundShape_dtor(Object* apArg1)
     hknpCompoundShape_dtor(apArg1);
 }
 }   // namespace f4m_141e141c0
-
-// @f4 0x141e14230
-// hknpStaticCompoundShape::getClassType   hknpstaticcompoundshape.cpp:53
-namespace f4m_141e14240 {
-extern unsigned char hknpStaticCompoundShapeClass[];
-
-void* hknpStaticCompoundShape_getClassType()
-{
-    return hknpStaticCompoundShapeClass;
-}
-}   // namespace f4m_141e14240
-
-// @f4 0x141e14240
-// hknpStaticCompoundShape::calcSize   hknpstaticcompoundshape.cpp:60
-namespace f4m_141e14250 {
-// src: PC_PDB_2019 0x141e14250
-// hknpStaticCompoundShape::calcSize() const - virtual slot 5.
-// The shape is 208 bytes (0xd0) wide; calcSize reports that fixed size.
-class hknpStaticCompoundShape {
-public:
-    virtual int calcSize() const;
-};
-
-int hknpStaticCompoundShape::calcSize() const {
-    return 208;
-}
-}   // namespace f4m_141e14250
-
-// @f4 0x141e142a0
-// hknpStaticCompoundShape::`scalar deleting destructor'
-namespace f4m_141e142b0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-struct hkMemoryRouter {
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
-
-class hknpStaticCompoundShape {
-public:
-    virtual ~hknpStaticCompoundShape();
-    uint16_t m_propertyBag;
-    uint16_t m_memSizeAndRefCount;
-    char pad0C[0xC4];
-};
-
-// src: PC_PDB_2019 0x141e142b0
-void* hknpStaticCompoundShape_scalar_deleting_destructor(hknpStaticCompoundShape* self, unsigned int flags) {
-    self->hknpStaticCompoundShape::~hknpStaticCompoundShape();
-    if (flags & 1) {
-        uint16_t memSize = self->m_memSizeAndRefCount;
-        int numBytes = (memSize == 0xffff) ? 0xd0 : memSize;
-        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->m_heap->blockFree(self, numBytes);
-    }
-    return self;
-}
-}   // namespace f4m_141e142b0

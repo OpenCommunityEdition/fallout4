@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbParticleSystemEventPayload;
 
 #include "havok/behavior/utilities/payload/particlesystem/hkbparticlesystemeventpayload.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkEnum<hkbParticleSystemEventPayload::SystemType, unsigned char>::hkEnum();

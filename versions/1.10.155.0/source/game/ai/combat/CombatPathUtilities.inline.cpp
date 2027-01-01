@@ -7,6 +7,7 @@ class __declspec(dllexport) CombatPathDestinationRefs;
 class __declspec(dllexport) CombatPathingGoalPolicyFollow;
 class __declspec(dllexport) CombatPathingSolution;
 class __declspec(dllexport) CombatPathingTweener;
+class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) CombatPathDestinationRef;
 class __declspec(dllexport) CombatPathRequestFlight;
 class __declspec(dllexport) CombatPathRequestFlyingAttack;
@@ -19,6 +20,8 @@ class __declspec(dllexport) CombatPathRequestStraightPath;
 class __declspec(dllexport) CombatPathRequestWeightedMultiGoal;
 namespace CombatMathUtilities { class __declspec(dllexport) LineSegment; }
 class __declspec(dllexport) CombatFollowTargetPathController;
+class __declspec(dllexport) BSPathingStart;
+class __declspec(dllexport) CombatAimController;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -40,6 +43,7 @@ class __declspec(dllexport) CombatFollowTargetPathController;
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatcoveredpath.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatevents.h"
@@ -51,6 +55,7 @@ class __declspec(dllexport) CombatFollowTargetPathController;
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
 #include "game/ai/combat/combatpathutilities.h"
+#include "game/ai/combat/combatpathutilities.local.h"
 #include "game/ai/combat/combatsharedpath.h"
 #include "game/ai/combat/combattunnelpath.h"
 #include "game/ai/combat/combatutilities.h"
@@ -2480,3 +2485,11 @@ template BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>> BSTArra
 template BSTArrayConstIterator<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>> BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>::end() const;
 template BSTArrayConstIterator<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>> BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>> BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::end() const;
+
+#ifdef BETAVERSION
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFly>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyAction>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyHover>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyLand>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyOrbit>::CreateRequest();
+#endif

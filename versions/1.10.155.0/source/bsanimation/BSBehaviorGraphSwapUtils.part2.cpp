@@ -47,18 +47,6 @@ void BSBehaviorGraphSwapUtils_KillSDM()
 }
 }   // namespace f4m_1416fcba0
 
-// @f4 0x1416fcbd0
-// BSBehaviorGraphSwapUtils::GetTemplateStateMachine   bsbehaviorgraphswaputils.cpp:135
-namespace f4m_1416fcbe0 {
-extern unsigned __int64 DAT_145b04548;
-
-unsigned __int64 BSBehaviorGraphSwapUtils_GetTemplateStateMachine()
-{
-
-	return DAT_145b04548 + 8;
-}
-}   // namespace f4m_1416fcbe0
-
 // @f4 0x1416fcbf0
 // BSBehaviorGraphSwapUtils::OncePerLoadSetUpBehaviorGraphSwap   bsbehaviorgraphswaputils.cpp:142
 namespace f4m_1416fcc00 {
@@ -397,76 +385,6 @@ bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* self
 }
 }   // namespace f4m_1416fce30
 
-// @f4 0x1416fce80
-// <lambda_037d895b252bccf7232e2204a7e61bce>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1416fce90 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_037d895b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1416fce90
-
-// @f4 0x1416fcf10
-// <lambda_d3ba6af6c1b353422280cb32230abd38>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1416fcf20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d3ba6af6_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1416fcf20
-
-// @f4 0x1416fcf60
-// <lambda_d3ba6af6c1b353422280cb32230abd38>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1416fcf70 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d3ba6af6(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1416fcf70
-
 // @f4 0x1416fd040
 // `anonymous namespace'::StateMachineDefaultConstruction::StateMachineDefaultConstruction   bsbehaviorgraphswaputils.cpp:106
 namespace f4m_1416fd050 {
@@ -501,42 +419,6 @@ Machine_1416fd050* StateMachineDefaultConstruction_ctor(Machine_1416fd050* self)
     return self;
 }
 }   // namespace f4m_1416fd050
-
-// @f4 0x1416fd120
-// `anonymous namespace'::StateMachineDefaultConstruction::~StateMachineDefaultConstruction
-namespace f4m_1416fd130 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x148];
-};
-
-struct Member150_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	Member150_Object k150;
-};
-
-extern unsigned __int64 DAT_145b04548;
-unsigned __int64 hkbGenerator_dtor(void*);
-unsigned __int64 hkbStateMachine_dtor(void*);
-
-void StateMachineDefaultConstruction_dtor(Object* apThis)
-{
-	unsigned __int64 r0 = hkbGenerator_dtor(&apThis->k150);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->k8);
-	unsigned __int64 v1 = r1;
-	DAT_145b04548 = 0;
-}
-}   // namespace f4m_1416fd130
 
 // @f4 0x1416fd180
 // `anonymous namespace'::BehaviorGraphSwapInstanceInitializationFunctor::operator()   bsbehaviorgraphswaputils.cpp:82
@@ -648,80 +530,6 @@ BehaviorGraphSwapSetupFunctor* BehaviorGraphSwapSetupFunctor_scalar_deleting_des
 }
 }   // namespace f4m_1416fd250
 
-// @f4 0x1416fd2e0
-// `anonymous namespace'::StateMachineDefaultConstruction::`scalar deleting destructor'
-namespace f4m_1416fd2f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x147];
-    unsigned char m150; // +0x150
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-extern void* DAT_145b04548;
-void* hkbStateMachine_dtor(void*);
-void* hkbGenerator_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* StateMachineDefaultConstruction_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    hkbGenerator_dtor(&apArg1->m150, apArg2);
-    hkbStateMachine_dtor(&apArg1->m8);
-    DAT_145b04548 = 0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1416fd2f0
-
-// @f4 0x1416fd360
-// BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::StateMachineDefaultConstruction>::Destroy   bstsingleton.h:225
-namespace f4m_1416fd370 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x148];
-};
-
-struct Member150_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	Member150_Object k150;
-};
-
-extern unsigned __int64 DAT_145b04548;
-unsigned __int64 hkbGenerator_dtor(void*);
-unsigned __int64 hkbStateMachine_dtor(void*);
-
-void BSTSingletonSDMOpStaticBuffer_Destroy(Object* apThis)
-{
-	unsigned __int64 r0 = hkbGenerator_dtor(&apThis->k150);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->k8);
-	unsigned __int64 v1 = r1;
-	DAT_145b04548 = 0;
-}
-}   // namespace f4m_1416fd370
-
 // @f4 0x1416fd390
 // BSTSingletonSDM<`anonymous namespace'::StateMachineDefaultConstruction,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_1416fd3a0 {
@@ -753,68 +561,3 @@ void BSTSingletonSDMBase_InitSDM()
     }
 }
 }   // namespace f4m_1416fd3d0
-
-// @f4 0x1416fd3f0
-// BSTSingletonSDM<`anonymous namespace'::StateMachineDefaultConstruction,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_1416fd400 {
-uint64_t hkbGenerator_dtor(uint64_t);
-uint64_t hkbStateMachine_dtor(uint64_t);
-
-extern uint64_t DAT_145b04548;
-
-void BSTSingletonSDM_KillSDM()
-{
-    const uint64_t value1 = DAT_145b04548;
-    if (value1 == 0) {
-        return;
-    }
-    hkbGenerator_dtor(value1 + 0x150);
-    hkbStateMachine_dtor(value1 + 0x8);
-    DAT_145b04548 = 0;
-    return;
-}
-}   // namespace f4m_1416fd400
-
-// @f4 0x1416fd430
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::StateMachineDefaultConstruction,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::StateMachineDefaultConstruction> > >::KillSDM   bstsingleton.h:128
-namespace f4m_1416fd440 {
-uint64_t hkbGenerator_dtor(uint64_t);
-uint64_t hkbStateMachine_dtor(uint64_t);
-
-extern uint64_t DAT_145b04548;
-
-void BSTSingletonSDMBase_KillSDM()
-{
-    const uint64_t value1 = DAT_145b04548;
-    if (value1 == 0) {
-        return;
-    }
-    hkbGenerator_dtor(value1 + 0x150);
-    hkbStateMachine_dtor(value1 + 0x8);
-    DAT_145b04548 = 0;
-    return;
-}
-}   // namespace f4m_1416fd440
-
-// @f4 0x142ae0fc0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ae0fd0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ae0fd0
-
-// @f4 0x142bfc870
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bfc880 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfc880

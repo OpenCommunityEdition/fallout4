@@ -344,15 +344,3 @@ void nullCacheCreator_f()
 {
 }
 }   // namespace f4m_14176a4f0
-
-// @f4 0x14176a5b0
-// hknpCollisionDispatcher::createCollisionCache   hknpcollisiondispatcher.inl:32
-namespace f4m_14176a5c0 {
-typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
-
-void hknpCollisionDispatcher_createCollisionCache(int64_t argument1,int argument2,int argument3,uint64_t argument4,uint64_t argument5, uint64_t argument6,uint64_t argument7)
-{
-                     ((Callback4V)(*(uint64_t *)(argument1 + 8 + ((int64_t)argument2 * 5 + (int64_t)argument3) * 8)))((uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6), (uint64_t)(argument7));
-  return;
-}
-}   // namespace f4m_14176a5c0

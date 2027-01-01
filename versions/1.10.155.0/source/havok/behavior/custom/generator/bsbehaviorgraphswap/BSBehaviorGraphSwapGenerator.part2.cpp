@@ -5,22 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418a4780
-// IBehaviorGraphSwapSingleton::~IBehaviorGraphSwapSingleton   bsbehaviorgraphswapgenerator.cpp:28
-namespace f4m_1418a4790 {
-// The destructor of IBehaviorGraphSwapSingleton: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class IBehaviorGraphSwapSingleton {
-public:
-    virtual ~IBehaviorGraphSwapSingleton();
-};
-
-IBehaviorGraphSwapSingleton::~IBehaviorGraphSwapSingleton()
-{
-}
-}   // namespace f4m_1418a4790
-
 // @f4 0x1418a47a0
 // BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator   bsbehaviorgraphswapgenerator.cpp:37
 namespace f4m_1418a47b0 {
@@ -397,17 +381,6 @@ void BSBehaviorGraphSwapGenerator_generate(Generator_1418a49f0* generator, void*
     profilePush_1418a49f0(DAT_142c630d0);
 }
 }   // namespace f4m_1418a49f0
-
-// @f4 0x1418a4b20
-// BSBehaviorGraphSwapGenerator::canRecycleOutput   bsbehaviorgraphswapgenerator.cpp:138
-namespace f4m_1418a4b30 {
-class BSBehaviorGraphSwapGenerator;
-
-bool BSBehaviorGraphSwapGenerator_canRecycleOutput(const BSBehaviorGraphSwapGenerator*)
-{
-    return true;
-}
-}   // namespace f4m_1418a4b30
 
 // @f4 0x1418a4b30
 // BSBehaviorGraphSwapGenerator::updateSync   bsbehaviorgraphswapgenerator.cpp:145

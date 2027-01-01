@@ -201,21 +201,6 @@ void hkbJigglerModifier::activate(const hkbContext& context)
 }   // namespace f4m_141ee5fb0
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ee6150
-// hkbJigglerModifier::update   hkbjigglermodifier.cpp:443
-namespace f4m_141ee6160 {
-struct Object_141ee6160
-{
-    uint8_t unk00[0x90];   
-    float value;           
-};
-
-void hkbJigglerModifier_update(Object_141ee6160* object, float unused, float delta)
-{
-    object->value += delta;
-}
-}   // namespace f4m_141ee6160
-
 // @f4 0x141ee6170
 // hkbJigglerModifier::isValid   hkbjigglermodifier.cpp:448
 namespace f4m_141ee6180 {
@@ -299,53 +284,6 @@ void hkbJigglerModifier_cloneNode(uint64_t argument1)
   return;
 }
 }   // namespace f4m_141ee6240
-
-// @f4 0x141ee6280
-// hkbJigglerModifier::modify   hkbjigglermodifier.cpp:112
-namespace f4m_141ee6290 {
-struct hkbGeneratorOutput
-{
-    void*  m_tracks;      // 0x00
-    bool   m_deleteTracks; // 0x08
-};
-
-struct hkbJigglerModifier
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void modify(hkbContext const& context, hkbGeneratorOutput& inOut);
-    virtual void v24(hkbContext const& context, hkbGeneratorOutput& inOut, float timeStep);
-    virtual void v25();
-    virtual void v26();
-};
-
-// src: PC_PDB_2019 0x141ee6290
-void hkbJigglerModifier::modify(hkbContext const& context, hkbGeneratorOutput& inOut)
-{
-    v24(context, inOut, 0.0f);
-}
-}   // namespace f4m_141ee6290
 
 // @f4 0x141ee7320
 // hkbJigglerModifier::addJigglerGroup   hkbjigglermodifier.cpp:480

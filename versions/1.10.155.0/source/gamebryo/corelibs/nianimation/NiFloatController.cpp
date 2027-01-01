@@ -6,6 +6,14 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+void NiFloatController::CopyMembers(NiFloatController *pDest, NiCloningProcess &kCloning) {
+    NiTimeController::CopyMembers(pDest, kCloning);
+    if (m_spFloatData) {
+        NiObject *pCreateClone = m_spFloatData->CreateClone(kCloning);
+        pDest->m_spFloatData = static_cast<NiFloatData *>(pCreateClone);
+    }
+}
+
 void NiFloatController::ProcessClone(NiCloningProcess &kCloning) {
     NiTimeController::ProcessClone(kCloning);
     if (m_spFloatData)
@@ -15,6 +23,12 @@ void NiFloatController::ProcessClone(NiCloningProcess &kCloning) {
 void NiFloatController::LoadBinary(NiStream &stream) {
     NiTimeController::LoadBinary(stream);
     stream.ReadLinkID();
+}
+
+void NiFloatController::LinkObject(NiStream &stream) {
+    NiTimeController::LinkObject(stream);
+    NiObject *pObjectFromLinkID = stream.GetObjectFromLinkID();
+    m_spFloatData = static_cast<NiFloatData *>(pObjectFromLinkID);
 }
 
 bool NiFloatController::RegisterStreamables(NiStream &stream) {

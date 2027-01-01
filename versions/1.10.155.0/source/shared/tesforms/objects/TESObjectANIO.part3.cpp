@@ -54,29 +54,6 @@ void* TESObjectANIO_ctor(Object* apArg1)
 }
 }   // namespace f4m_14032d4d0
 
-// @f4 0x14032d560
-// TESObjectANIO::~TESObjectANIO   tesobjectanio.cpp:36
-namespace f4m_14032d570 {
-uint64_t TESForm_ClearData();
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t BGSModelMaterialSwap_dtor(uint64_t);
-uint64_t TESForm_dtor(uint64_t);
-
-extern unsigned char DAT_142c7ade8[];
-extern unsigned char DAT_142c7b048[];
-
-uint64_t TESObjectANIO_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c7ade8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_142c7b048);
-    TESForm_ClearData();
-    BSFixedString_dtor(arg1 + 0x68);
-    BSFixedString_dtor(arg1 + 0x60);
-    BGSModelMaterialSwap_dtor(arg1 + 0x20);
-    return TESForm_dtor(arg1);
-}
-}   // namespace f4m_14032d570
-
 // @f4 0x14032d8f0
 // TESObjectANIO::InitItemImpl   tesobjectanio.cpp:42
 namespace f4m_14032d900 {
@@ -113,73 +90,6 @@ void TESObjectANIO::InitItemImpl()
         TESForm_SetInitialized(true);
 }
 }   // namespace f4m_14032d900
-
-// @f4 0x14032db70
-// TESObjectANIO::`scalar deleting destructor'
-namespace f4m_14032db80 {
-struct MemoryManager;
-struct StringEntry;
-struct MaterialSwap;
-class TESObjectANIO;
-
-struct ModelComponent
-{
-    const void* dispatchTable;
-    StringEntry* meshPath;
-    void* textureData;
-    void* modelData;
-    void* textureSwaps;
-    uint32_t textureSwapCount;
-    uint32_t modelFlags;
-    MaterialSwap* materialSwap;
-    void* modelCache;
-};
-
-extern const void* DAT_142c7b048;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void TESForm_ClearData(TESObjectANIO* object);
-void BSFixedString_dtor(StringEntry** string);
-void BGSModelMaterialSwap_dtor(ModelComponent* model);
-void TESForm_dtor(TESObjectANIO* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-class TESObjectANIO
-{
-public:
-    virtual ~TESObjectANIO()
-    {
-        model.dispatchTable = &DAT_142c7b048;
-        TESForm_ClearData(this);
-        BSFixedString_dtor(&animationName);
-        BSFixedString_dtor(&attachmentName);
-        BGSModelMaterialSwap_dtor(&model);
-        TESForm_dtor(this);
-    }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint64_t formState;
-    ModelComponent model;
-    StringEntry* attachmentName;
-    StringEntry* animationName;
-};
-
-TESObjectANIO* TESObjectANIO_scalar_deleting_destructor(TESObjectANIO* object, uint32_t flags)
-{
-    object->TESObjectANIO::~TESObjectANIO();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14032db80
 
 // @f4 0x1429c4e40
 // `anonymous namespace'::`dynamic initializer for 'sAnimObjectFactory''   tesobjectanio.cpp:24

@@ -6,41 +6,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x14048f3b0
-// TESWeatherList::TESWeatherList   tesweatherlist.cpp:39
-namespace f4m_14048f3c0 {
-extern "C" {
-    void TESWeatherList_FlushList(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-};
-
-TargetObject* TESWeatherList_ctor(TargetObject* self) {
-    self->unk_field_1 = 0;
-    self->unk_field_2 = 0;
-
-    TESWeatherList_FlushList(self);
-
-    return self;
-}
-}   // namespace f4m_14048f3c0
-
-// @f4 0x14048f3e0
-// TESWeatherList::~TESWeatherList   tesweatherlist.cpp:49
-namespace f4m_14048f3f0 {
-void BSSimpleList_dtor(void*);
-void TESWeatherList_FlushList(void*);
-
-void TESWeatherList_dtor(void* apArg1)
-{
-    TESWeatherList_FlushList(apArg1);
-    BSSimpleList_dtor(apArg1);
-}
-}   // namespace f4m_14048f3f0
-
 // @f4 0x14048f650
 // TESWeatherList::GetRandomWeather   tesweatherlist.cpp:102
 namespace f4m_14048f660 {

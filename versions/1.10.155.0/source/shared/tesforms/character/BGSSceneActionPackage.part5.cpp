@@ -100,23 +100,6 @@ void BGSSceneActionPackage::InitItem(BGSScene* scene)
 }
 }   // namespace f4m_14059bb30
 
-// @f4 0x14059bc30
-// BGSSceneActionPackage::GetActionType   bgssceneactionpackage.cpp:381
-namespace f4m_14059bc40 {
-// src: RTTI .?AVBGSSceneActionPackage@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSSceneActionPackage {
-public:
-    virtual uint32_t BGSSceneActionPackage_GetActionType();  // vtable slot 8
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSSceneActionPackage::BGSSceneActionPackage_GetActionType()
-{
-    return 1;
-}
-}   // namespace f4m_14059bc40
-
 // @f4 0x14059bf40
 // BGSSceneActionPackage::EndAction   bgssceneactionpackage.cpp:170
 namespace f4m_14059bf50 {
@@ -275,42 +258,6 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
 }
 }   // namespace f4m_14059c0e0
 
-// @f4 0x14059c1c0
-// BGSSceneActionPackage::LoadGame   bgssceneactionpackage.cpp:305
-namespace f4m_14059c1d0 {
-struct LoadContext;
-struct SaveStream;
-
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t count) throw();
-
-// src: RTTI
-struct BGSSceneActionPackage {
-    void BGSSceneActionPackage_LoadGame(LoadContext* context, SaveStream* stream) throw();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t index;
-    uint32_t unk24;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t count;
-};
-
-void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, LoadContext* context, SaveStream* stream) throw();
-
-// Reads the selected index, keeps it inside the list, then lets the base loader continue.
-void BGSSceneActionPackage::BGSSceneActionPackage_LoadGame(LoadContext* context, SaveStream* stream) throw()
-{
-    BGSLoadGameBuffer_LoadDataEndian(stream, &index, 4, 4);
-    if (index >= count) {
-        index = count - 1;
-    }
-    BGSSceneAction_LoadGame(this, context, stream);
-}
-}   // namespace f4m_14059c1d0
-
 // @f4 0x14059c230
 // BGSSceneActionPackage::SaveGame   bgssceneactionpackage.cpp:321
 namespace f4m_14059c240 {
@@ -348,41 +295,6 @@ void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, SceneWrite
     BGSSceneAction_SaveGame(action, buffer);
 }
 }   // namespace f4m_14059c240
-
-// @f4 0x14059c2a0
-// BGSSceneActionPackage::Revert   bgssceneactionpackage.cpp:331
-namespace f4m_14059c2b0 {
-// Resets the package action: the value at +0x20 to zero, then the scene action's own reset.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSSceneAction)
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    void BGSSceneAction_Revert();   // the scene action's own reset at slot 0B
-    void BGSSceneAction_ResetActionData();   // the scene action's own reset at slot 0D
-};
-
-// src: RTTI (BGSSceneActionPackage); the fields are named by their offset
-class BGSSceneActionPackage : public BGSSceneAction
-{
-public:
-    void BGSSceneActionPackage_Revert();
-
-    unsigned char unknown008[0x18];
-    uint32_t unknown020;   // 020
-};
-
-void BGSSceneActionPackage::BGSSceneActionPackage_Revert()
-{
-    unknown020 = 0;
-    BGSSceneAction::BGSSceneAction_Revert();
-}
-}   // namespace f4m_14059c2b0
 
 // @f4 0x14059c360
 // BGSSceneActionPackage::CalculateCurrentScenePackage   bgssceneactionpackage.cpp:226
@@ -597,126 +509,3 @@ LAB_14059c536:
     return (uint32_t)!v3;
 }
 }   // namespace f4m_14059c430
-
-// @f4 0x14059c6a0
-// <lambda_40c67d7b732a8544edd4f4cf9856855d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14059c6b0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_40c67d7b_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14059c6b0
-
-// @f4 0x14059c800
-// <lambda_c19683e31f270155291a17b76dbe2600>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14059c810 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_c19683e3_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14059c810
-
-// @f4 0x14059c820
-// <lambda_c19683e31f270155291a17b76dbe2600>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14059c830 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_c19683e3(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14059c830
-
-// @f4 0x1429d5170
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d5180 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429d5180
-
-// @f4 0x1429d51d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d51e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d51e0
-
-// @f4 0x1429d5210
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429d5220 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d5220
-
-// @f4 0x1429d5270
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d5280 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459daa14;
-extern float DAT_1459daa18;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459daa14 = fBS2HkScaleSC_f;
-	DAT_1459daa18 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d5280
-
-// @f4 0x1429d52a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d52b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459daa04;
-extern float DAT_1459daa08;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459daa04 = fHk2BSScaleSC;
-	DAT_1459daa08 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d52b0
-
-// @f4 0x142b6df90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6dfa0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b6dfa0

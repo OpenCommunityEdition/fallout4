@@ -5859,32 +5859,6 @@ void hknpDeactivationStepInfo::addAllBodyLinksSt(hknpWorld const & world, hkPoin
 }   // namespace f4m_141757c20
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141757d60
-// hknpDeactivationStepInfo::addActiveBodyPairsBegin   hknpdeactivationmanager.cpp:1301
-namespace f4m_141757d70 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0xc];
-    int mc; // +0xc
-};
-
-
-void* hknpDeactivationStepInfo_addActiveBodyPairsBegin(Object* apArg1)
-{
-    void* value = apArg1->m0;
-    apArg1->m0->mc = 0;
-    return value;
-}
-}   // namespace f4m_141757d70
-
 // @f4 0x141757d80
 // hknpDeactivationStepInfo::addActiveBodyPairs   hknpdeactivationmanager.cpp:1313
 namespace f4m_141757d90 {
@@ -5986,24 +5960,6 @@ __int64 hknpDeactivationStepInfo_addActiveBodyPairs_2(__int64 obj, __int64 unuse
     return result;
 }
 }   // namespace f4m_141757e00
-
-// @f4 0x141757e80
-// hknpDeactivationStepInfo::addActiveBodyPairsEnd   hknpdeactivationmanager.cpp:1306
-namespace f4m_141757e90 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x198];
-    unsigned char m198; // +0x198
-};
-
-
-void hknpDeactivationStepInfo_addActiveBodyPairsEnd(Object* apArg1)
-{
-    apArg1->m198 = 0;
-}
-}   // namespace f4m_141757e90
 
 // @f4 0x141757e90
 // hknpDeactivationStepInfo::combineActivityBitFields   hknpdeactivationmanager.cpp:1343
@@ -6460,33 +6416,6 @@ Elem* getMotionIdFromGlobalSolverId_f(Elem* pOut, int idx, bool bSearch, Source*
     return pOut;
 }
 }   // namespace f4m_141758d20
-
-// @f4 0x141759000
-// hkAlgorithm::quickSort<hknpDeactivatedIsland *,`anonymous namespace'::CompareIslands>   hksort.inl:143
-namespace f4m_141759010 {
-// src: PC_PDB_2019 0x141759010
-
-struct IslandIdHandle;
-
-namespace hkAlgorithm
-{
-template <typename T>
-struct less
-{
-};
-}
-
-// The recursion step's instantiation is reached by its address.
-void hkAlgorithm_quickSortRecursive(IslandIdHandle* pArr, int lo, int hi, hkAlgorithm::less<IslandIdHandle> cmpLess);
-
-void hkAlgorithm_quickSort(IslandIdHandle* pArr, int iSize, hkAlgorithm::less<IslandIdHandle> cmpLess)
-{
-    if (iSize > 1)
-    {
-        hkAlgorithm_quickSortRecursive(pArr, 0, iSize - 1, cmpLess);
-    }
-}
-}   // namespace f4m_141759010
 
 // @f4 0x141759060
 // hkAlgorithm::quickSortRecursive<hknpDeactivatedIsland *,`anonymous namespace'::CompareIslands>   hksort.inl:92

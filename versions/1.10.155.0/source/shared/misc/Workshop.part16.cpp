@@ -3,33 +3,6 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 
-// @f4 0x140234020
-// BSTArray<TESObjectREFR *,BSScrapArrayAllocator>::BSTArray<TESObjectREFR *,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_140234030 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140234030 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls140234030* BSTArray_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-Cls140234030* Cls140234030::BSTArray_ctor()
-{
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_140234030
-
 // @f4 0x140234050
 // BSTArray<Workshop::WorkshopMenuNode *,BSTArrayHeapAllocator>::BSTArray<Workshop::WorkshopMenuNode *,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_140234060 {
@@ -220,21 +193,6 @@ Cls1402341e0* Cls1402341e0::BSTArray_ctor_9()
 }
 }   // namespace f4m_1402341e0
 
-// @f4 0x140234200
-// BSTArray<PowerUtils::GridSaveLoadData,BSTArrayHeapAllocator>::BSTArray<PowerUtils::GridSaveLoadData,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140234210 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_10(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140234210
-
 // @f4 0x140234220
 // BSTArray<Workshop::MovingStackedItem,BSTArrayHeapAllocator>::BSTArray<Workshop::MovingStackedItem,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_140234230 {
@@ -249,33 +207,6 @@ Obj* BSTArray_ctor_11(Obj* self)
     return self;
 }
 }   // namespace f4m_140234230
-
-// @f4 0x140234240
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_140234250 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140234250 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls140234250* BSTArray_ctor_12();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-Cls140234250* Cls140234250::BSTArray_ctor_12()
-{
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_140234250
 
 // @f4 0x140234270
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >,BSScrapArrayAllocator>::BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObje   bstarray.inl:43

@@ -5,72 +5,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x141b2cfd0
-// ButtonEvent::ButtonEvent   bsinputevent.cpp:22
-namespace f4m_141b2cfe0 {
-struct Object;
-struct Arg1;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned int u10;
-	char pad14[0x10];
-	unsigned int u24;
-	Member28_Object k28;
-	unsigned int u30;
-	unsigned char u34;
-	char pad35[0x3];
-	unsigned int u38;
-	unsigned int u3c;
-};
-
-struct Member28_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int u8;
-	char pad0c[0x18];
-	unsigned int u24;
-	Member28_Arg1 k28;
-	unsigned int u30;
-	unsigned char u34;
-	char pad35[0x3];
-	unsigned int u38;
-	unsigned int u3c;
-};
-
-extern void* DAT_142d1e238[];
-void IDEvent_ctor();
-void BSFixedString_op_assign(void*, void*);
-
-Object* ButtonEvent_ctor(Object* apThis, Arg1* apArg1)
-{
-	IDEvent_ctor();
-	apThis->u10 = 0;
-	apThis->pVtable = DAT_142d1e238;
-	apThis->u8 = apArg1->u8;
-	apThis->u24 = apArg1->u24;
-	apThis->u30 = apArg1->u30;
-	apThis->u38 = apArg1->u38;
-	apThis->u3c = apArg1->u3c;
-	BSFixedString_op_assign(&apThis->k28, &apArg1->k28);
-	apThis->u34 = (unsigned char)apArg1->u34;
-	return apThis;
-}
-}   // namespace f4m_141b2cfe0
-
 // @f4 0x141b2d040
 // ButtonEvent::Init   bsinputevent.cpp:41
 namespace f4m_141b2d050 {
@@ -286,30 +220,6 @@ void TimedEvent::ThumbstickEvent_Init(uint32_t eventID, uint32_t eventTarget, fl
     handled = false;
 }
 }   // namespace f4m_141b2d1e0
-
-// @f4 0x141b2d2a0
-// KinectEvent::Init   bsinputevent.cpp:131
-namespace f4m_141b2d2b0 {
-void BSFixedString_op_assign(void* target, void* source);
-
-struct Event_141b2d2b0 {
-    char unk00[0x24];
-    unsigned int value;  // 24
-    char first[0xc];     // 28
-    bool handled;        // 34
-    char unk35[3];
-    char second[8];      // 38
-};
-
-// src: reasoned; resets the event value, copies both names (BSFixedString_op_assign) and clears the handled flag. Name unknown.
-void KinectEvent_Init(Event_141b2d2b0* event, void* first, void* second)
-{
-    event->value = 0;
-    BSFixedString_op_assign(event->first, first);
-    BSFixedString_op_assign(event->second, second);
-    event->handled = false;
-}
-}   // namespace f4m_141b2d2b0
 
 // @f4 0x141b2d390
 // BSInputEventQueue::RestartTimeCount   bsinputevent.cpp:311

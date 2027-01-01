@@ -1,12 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiFloatData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiAnimationKey;
+class __declspec(dllexport) NiFloatKey;
 
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nifloatdata.h"
+#include "gamebryo/corelibs/nianimation/nifloatkey.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoadEnum<NiAnimationKey::KeyType>(NiBinaryStream &, NiAnimationKey::KeyType *);

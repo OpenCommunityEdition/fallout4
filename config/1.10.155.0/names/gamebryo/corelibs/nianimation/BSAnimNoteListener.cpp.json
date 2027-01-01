@@ -1,10 +1,8 @@
 {
 "2": {
-"??_7?$NiTPrimitiveArray@PEAUBSAnimReceiverType@BSAnimNoteListener@f4m_141c26e00@@@f4m_141c26e00@@6B@": "??_7?$NiTPrimitiveArray@PEAUBSAnimReceiverType@BSAnimNoteListener@@@@6B@",
 "?Allocate@MemoryManager@f4m_141c26f00@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSAnimNoteListener_UnregisterAll@Pool_141c27100@f4m_141c27100@@QEAA_NXZ": "?UnregisterAll@BSAnimNoteListener@@QEAA_NXZ",
 "?BSAnimNoteListener_Update@f4m_141c271c0@@YAX_K0@Z": "?Update@BSAnimNoteListener@@QEAAXPEAVBSAnimNote@@@Z",
-"?BSAnimNoteListener_ctor@f4m_141c26e00@@YAPEAV?$NiTPrimitiveArray@PEAUBSAnimReceiverType@BSAnimNoteListener@f4m_141c26e00@@@1@PEAV21@@Z": "??0BSAnimNoteListener@@QEAA@XZ",
 "?BSAnimNoteListener_dtor@f4m_141c26e30@@YAX_J@Z": "??1BSAnimNoteListener@@QEAA@XZ",
 "?DAT_142e1ee38@f4m_141c26e30@@3PAEA": "??_7?$NiTArray@PEAUBSAnimReceiverType@BSAnimNoteListener@@V?$NiTMallocInterface@PEAUBSAnimReceiverType@BSAnimNoteListener@@@@@@6B@",
 "?DAT_1438cc980@f4m_141c26e30@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

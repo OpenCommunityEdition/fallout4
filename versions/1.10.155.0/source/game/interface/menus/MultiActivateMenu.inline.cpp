@@ -6,6 +6,9 @@ class __declspec(dllexport) IMultiActivateUser;
 class __declspec(dllexport) MultiActivateUseRolloverEvent;
 class __declspec(dllexport) CursorMoveEvent;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
@@ -14,9 +17,17 @@ class __declspec(dllexport) CursorMoveEvent;
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstvalueevent.h"
 #include "bsdevices/bsinputevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/activatechoicelistener.h"
 #include "game/ai/bgsplayerevents.h"
@@ -25,6 +36,7 @@ class __declspec(dllexport) CursorMoveEvent;
 #include "game/interface/companionlistener.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/multiactivatemenu.h"
+#include "game/interface/uiutils.h"
 #include "shared/tesforms/character/bgsentrypointfunction.h"
 
 template BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(ActivateChoiceListener *);
@@ -60,6 +72,7 @@ template BSTValueEvent<MultiActivateRolloverMode>::BSTValueEvent(MultiActivateRo
 template BSTValueEvent<MultiActivateRolloverMode>::BSTValueEvent();
 template BSTValueEventSource<CompanionMenuEnabled>::BSTValueEventSource(bool const &);
 template BSTValueEventSource<MultiActivateUseRolloverEvent>::BSTValueEventSource();
+template TMenuFactory<MultiActivateMenu, g_pMultiActivateMenuNameA>::TMenuFactory(void (*)());
 template BSTArray<BGSEntryPointFunctionDataActivateChoice *, BSTSmallArrayHeapAllocator<32>>::~BSTArray();
 template BSTArray<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<MultiActivateUseRolloverEvent> *>::~BSTArrayConstIterator();
@@ -102,6 +115,7 @@ template void BSTValueEventSource<MultiActivateUseRolloverEvent>::BroadcastEvent
 template void BSTArray<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTValueEventSource<CompanionMenuEnabled>::ClearValue();
 template void BSTValueEventSource<MultiActivateUseRolloverEvent>::ClearValue();
+template IMenu * TMenuFactory<MultiActivateMenu, g_pMultiActivateMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTEventSource<MultiActivateUseRolloverEvent>::Notify(MultiActivateUseRolloverEvent const &);
 template BSEventNotifyControl BSTValueEventSource<CompanionMenuEnabled>::ProcessEvent(BSTValueRequestEvent<CompanionMenuEnabled> const &, BSTEventSource<BSTValueRequestEvent<CompanionMenuEnabled>> *);

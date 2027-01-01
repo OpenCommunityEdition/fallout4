@@ -662,50 +662,6 @@ void Render_TreeCacheShapeLayer_dtor(Object* apArg1)
 }
 }   // namespace f4m_1421e0250
 
-// @f4 0x1421e03d0
-// Scaleform::Render::SortKey::operator=   render_bundle.h:256
-namespace f4m_1421e03e0 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    Object2* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1(void*);
-};
-
-struct Object3
-{
-    Object4* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object4
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*);
-};
-
-
-void* Render_SortKey_op_assign(Object3* apArg1, Object* apArg2)
-{
-    apArg2->m0->vf1(apArg2->m8);
-    apArg1->m0->vf2(apArg1->m8);
-    apArg1->m0 = (Object4*)apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    return apArg1;
-}
-}   // namespace f4m_1421e03e0
-
 // @f4 0x1421e0530
 // Scaleform::Render::Scale9GridData::`scalar deleting destructor'
 namespace f4m_1421e0540 {
@@ -938,58 +894,6 @@ float Render_TreeCacheShapeLayer_GetMorphRatio(Object_1421e0ff0* object)
     return owner->value;
 }
 }   // namespace f4m_1421e0ff0
-
-// @f4 0x1421e1070
-// Scaleform::Render::TreeCacheShape::GetNode   render_treeshape.cpp:44
-namespace f4m_1421e1080 {
-// Stand-in for the object whose layout is not yet in the shared headers:
-// the only known member is a pointer at offset 0x20.
-class Object20
-{
-public:
-    char unk00;
-    char unk01;
-    char unk02;
-    char unk03;
-    char unk04;
-    char unk05;
-    char unk06;
-    char unk07;
-    char unk08;
-    char unk09;
-    char unk0A;
-    char unk0B;
-    char unk0C;
-    char unk0D;
-    char unk0E;
-    char unk0F;
-    char unk10;
-    char unk11;
-    char unk12;
-    char unk13;
-    char unk14;
-    char unk15;
-    char unk16;
-    char unk17;
-    char unk18;
-    char unk19;
-    char unk1A;
-    char unk1B;
-    char unk1C;
-    char unk1D;
-    char unk1E;
-    char unk1F;
-    void * unk20;
-
-    void * Render_TreeCacheShape_GetNode();
-};
-
-// Render_TreeCacheShape_GetNode: returns the pointer stored at offset 0x20 of the object.
-void * Object20::Render_TreeCacheShape_GetNode()
-{
-    return this->unk20;
-}
-}   // namespace f4m_1421e1080
 
 // @f4 0x1421e1080
 // Scaleform::Render::TreeCacheNode::GetNodeData   render_treecachenode.h:308
@@ -1371,26 +1275,6 @@ void Render_TreeCacheShapeLayer_HandleChanges(Object_1421e1550* obj, uint32_t fl
 }
 }   // namespace f4m_1421e1550
 
-// @f4 0x1421e1600
-// Scaleform::Render::TreeCacheMeshBase::HandleRemoveNode   render_treecachenode.h:595
-namespace f4m_1421e1610 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
-};
-
-void Render_TreeCacheNode_HandleRemoveNode(void*);
-
-void Render_TreeCacheMeshBase_HandleRemoveNode(Object* apArg1)
-{
-    Render_TreeCacheNode_HandleRemoveNode(apArg1);
-    apArg1->ma0 = 1;
-}
-}   // namespace f4m_1421e1610
-
 // @f4 0x1421e1690
 // Scaleform::Render::NF_MaskNode_MapTo_PartOfMask   render_constants.h:103
 namespace f4m_1421e16a0 {
@@ -1433,40 +1317,6 @@ void Render_TreeCacheShapeLayer_RemoveMesh(Object* apArg1)
     apArg1->mb8 = 0;
 }
 }   // namespace f4m_1421e18c0
-
-// @f4 0x1421e19a0
-// Scaleform::Render::MeshBase::SetScale9Grid   render_primitive.h:293
-namespace f4m_1421e19b0 {
-struct Holder_1421e19b0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* ptr;
-};
-
-void Scaleform_RefCountImpl_AddRef(void* pointer);
-void Scaleform_RefCountImpl_Release(void* pointer);
-
-void Render_MeshBase_SetScale9Grid(Holder_1421e19b0* holder, void* pointer) {
-    if (pointer != 0)
-        Scaleform_RefCountImpl_AddRef(pointer);
-
-    void* previous = holder->ptr;
-    if (previous != 0)
-        Scaleform_RefCountImpl_Release(previous);
-
-    holder->ptr = pointer;
-}
-}   // namespace f4m_1421e19b0
 
 // @f4 0x1421e19f0
 // Scaleform::Render::TreeCacheShape::UpdateChildSubtree   render_treeshape.cpp:368
@@ -1824,18 +1674,6 @@ int Render_BundleEntry_clearBundlePtr(Object* apArg1)
     return 0;
 }
 }   // namespace f4m_1421e2530
-
-// @f4 0x1421e2a10
-// Scaleform::Render::TreeCacheShapeLayer::propagate3DFlag   render_treeshape.cpp:928
-namespace f4m_1421e2a20 {
-void Render_TreeCacheShapeLayer_updateSortKey();
-
-void Render_TreeCacheShapeLayer_propagate3DFlag(void)
-{
-    Render_TreeCacheShapeLayer_updateSortKey();
-    return;
-}
-}   // namespace f4m_1421e2a20
 
 // @f4 0x1421e2a20
 // Scaleform::Render::TreeCacheShapeLayer::propagateEdgeAA   render_treeshape.cpp:916

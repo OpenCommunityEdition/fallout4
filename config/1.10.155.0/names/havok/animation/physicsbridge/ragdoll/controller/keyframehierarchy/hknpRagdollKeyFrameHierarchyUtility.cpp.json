@@ -11,16 +11,6 @@
 "?setBodyLinearVelocity@hknpWorld@f4m_141a75530@@QEAAXUhknpBodyId@2@AEBVhkVector4f@@@Z": "?setBodyLinearVelocity@hknpWorld@@QEAAXUhknpBodyId@@AEBVhkVector4f@@@Z"
 },
 "4": {
-"?allocateFromNewSlab@hkLifoAllocator@f4m_141a76450@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"?hkAllocateStack_f@f4m_141a76380@@YAPEAUElem@1@H@Z": "??$hkAllocateStack@UMatrixCache@?A0xaba01f8b@hknpRagdollKeyFrameHierarchyUtility@@@@YAPEAUMatrixCache@?A0xaba01f8b@hknpRagdollKeyFrameHierarchyUtility@@HPEBD@Z",
-"?hkDeallocateStack_f@f4m_141a763d0@@YAXPEAXH@Z": "??$hkDeallocateStack@UMatrixCache@?A0xaba01f8b@hknpRagdollKeyFrameHierarchyUtility@@@@YAXPEAUMatrixCache@?A0xaba01f8b@hknpRagdollKeyFrameHierarchyUtility@@H@Z",
-"?hkLifoAllocator_slowBlockFree@f4m_141a763d0@@YAXPEAULifoAllocator_14162f5f0_141a763d0@1@PEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
-"?hkLifoAllocator_slowBlockFree@f4m_141a764d0@@YAXPEAUScrapHeapa764d0@1@PEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
-"?hkLocalBuffer_ctor@f4m_141a76450@@YAPEAUhkLocalBuffer@1@PEAU21@HPEBD@Z": "??0?$hkLocalBuffer@UMatrixCache@?A0xaba01f8b@hknpRagdollKeyFrameHierarchyUtility@@@@QEAA@HPEBD@Z",
-"?hkLocalBuffer_dtor@ScrapBlocka764d0@f4m_141a764d0@@QEAAXXZ": "??1?$hkLocalBuffer@UMatrixCache@?A0xaba01f8b@hknpRagdollKeyFrameHierarchyUtility@@@@QEAA@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a763d0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a76450@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a764d0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkQuaternionf_set@f4m_141a75410@@YAXAEAVhkQuaternionf@@AEBVhkRotationf@@@Z": "?set@hkQuaternionf@@QEAAXAEBVhkRotationf@@@Z",
 "?hknpWorld_getBodyAngularVelocity@f4m_141a75410@@YAXPEBUhknpWorld@1@UhknpBodyId@1@AEAVhkVector4f@@@Z": "?getBodyAngularVelocity@hknpWorld@@QEBAXUhknpBodyId@@AEAVhkVector4f@@@Z",
 "?hknpWorld_getBodyLinearVelocity@f4m_141a75410@@YAAEBVhkVector4f@@PEBUhknpWorld@1@UhknpBodyId@1@@Z": "?getBodyLinearVelocity@hknpWorld@@QEBAAEBVhkVector4f@@UhknpBodyId@@@Z",

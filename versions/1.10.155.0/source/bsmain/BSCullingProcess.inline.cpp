@@ -4,6 +4,7 @@ namespace DirectX { struct __declspec(dllexport) XMFLOAT4A; }
 class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) NiCullingProcess;
 class __declspec(dllexport) BSCompoundFrustum;
+class __declspec(dllexport) BSCuller;
 
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -18,6 +19,7 @@ class __declspec(dllexport) BSCompoundFrustum;
 #include "bsshader/bsshaderaccumulator.h"
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -47,10 +49,13 @@ template BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStor
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTSingletonSDM<CullingJob::BatchCull, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<CullerArenaScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<CullingJob::SubGroupScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull, BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CullerArenaScrapHeap, BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<CullingJob::SubGroupScrapHeap, BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>::BSTSingletonSDMOpStaticBuffer();
 template NiPointer<NiAccumulator>::NiPointer(NiPointer<NiAccumulator> const &);
 template NiPointer<NiAccumulator>::NiPointer(NiAccumulator *);
@@ -78,10 +83,13 @@ template BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStor
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTSingletonSDM<CullingJob::BatchCull, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<CullerArenaScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<CullingJob::SubGroupScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull, BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CullerArenaScrapHeap, BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<CullingJob::SubGroupScrapHeap, BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>::~BSTSingletonSDMOpStaticBuffer();
 template NiPointer<NiAccumulator>::~NiPointer();
 template NiPointer<NiAccumulator> & NiPointer<NiAccumulator>::operator=(NiPointer<NiAccumulator> const &);
@@ -112,6 +120,7 @@ template NiAccumulator * NiPointer<NiAccumulator>::Acquire(NiAccumulator *);
 template unsigned int BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>::AddUninitialized();
+template BSCuller * BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Allocate();
 template BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Iterator BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Begin() const;
 template BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Iterator BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Begin() const;
@@ -125,6 +134,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::
 template CullingJob::BatchCull * BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>::Create();
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>::Destroy(CullingJob::BatchCull *);
+template void BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>::Destroy(CullerArenaScrapHeap *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -134,6 +144,7 @@ template BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Iterator BSTObj
 template bool BSTHashMapBase<BSTHashMapTraits<NiAVObject *, bool, BSTDefaultScatterTable<NiAVObject *, bool>>>::GetAt(NiAVObject *const &, bool &) const;
 template BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiAVObject *const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(NiAVObject *const &, bool &) const;
+template struct Emit<bool (BSFadeNode::FlattenedGeometryData::*)(unsigned int) const, &BSFadeNode::FlattenedGeometryData::GetFlags>;
 template BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -144,7 +155,9 @@ template bool BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>
 template bool BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTSingletonSDM<CullingJob::BatchCull, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<CullerArenaScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull, BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CullerArenaScrapHeap, BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>>>::KillSDM();
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(NiAVObject *const &, bool const &);
 template char const * BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::PageEnd(BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Page const *);
 template char const * BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::PageEnd(BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Page const *);
@@ -152,14 +165,19 @@ template CullingJob::SubGroup const * BSTObjectArena<CullingJob::SubGroup, BSCul
 template BSCuller const * BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::PageEndT(BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Page const *);
 template BSCuller const * BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::PageEndT(BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Page const *);
 template unsigned int BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>::QAllocSize() const;
+template struct Emit<const NiBound & (BSFadeNode::FlattenedGeometryData::*)() const, &BSFadeNode::FlattenedGeometryData::QBound>;
 template void * BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>::QBuffer();
 template bool BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::QEmpty() const;
 template CullingJob::BatchCull & BSTSingletonSDM<CullingJob::BatchCull, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template CullerArenaScrapHeap & BSTSingletonSDM<CullerArenaScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template CullingJob::SubGroupScrapHeap & BSTSingletonSDM<CullingJob::SubGroupScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template CullingJob::BatchCull & BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull, BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>>>::QInstance();
+template CullerArenaScrapHeap & BSTSingletonSDMBase<BSTSDMTraits<CullerArenaScrapHeap, BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>>>::QInstance();
 template CullingJob::SubGroupScrapHeap & BSTSingletonSDMBase<BSTSDMTraits<CullingJob::SubGroupScrapHeap, BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>>>::QInstance();
 template CullingJob::BatchCull *& BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull, BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>>>::QInstancePtr();
+template CullerArenaScrapHeap *& BSTSingletonSDMBase<BSTSDMTraits<CullerArenaScrapHeap, BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>>>::QInstancePtr();
 template CullingJob::SubGroupScrapHeap *& BSTSingletonSDMBase<BSTSDMTraits<CullingJob::SubGroupScrapHeap, BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>>>::QInstancePtr();
 template NiAVObject *const & BSTScatterTableDefaultKVStorage<NiAVObject *, bool>::QKey() const;
 template NiAVObject *const & BSTScatterTableEntry<NiAVObject *, bool, ::BSTScatterTableDefaultKVStorage>::QKey() const;
@@ -188,7 +206,11 @@ template BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Iterator BSTObj
 
 #ifdef BETAVERSION
 template BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::~BSTObjectArena();
+template void BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::ClearFront(bool);
+template CullerArenaScrapHeap * BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>::Create();
 template CullingJob::SubGroupScrapHeap * BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>::Create();
+template void BSTSingletonSDM<CullerArenaScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<CullingJob::SubGroupScrapHeap, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CullerArenaScrapHeap, BSTSingletonSDMOpStaticBuffer<CullerArenaScrapHeap>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<CullingJob::SubGroupScrapHeap, BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>>>::InitSDM();
 #endif

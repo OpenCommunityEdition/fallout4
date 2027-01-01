@@ -8,7 +8,9 @@ class __declspec(dllexport) BSCombinedTriShape;
 #include "bsmain/bscombinedtrishape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturearray.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 

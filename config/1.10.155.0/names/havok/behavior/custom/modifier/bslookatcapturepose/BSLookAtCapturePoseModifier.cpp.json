@@ -8,7 +8,6 @@
 "??0hkbNode@f4m_141f6c190@@QEAA@W4hkbNodeType@1@@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
 "??_7BSLookAtCapturePoseModifier@f4m_141f6c190@@6B@": "??_7BSLookAtCapturePoseModifier@@6B@",
 "?AllocAndConstruct_141f6c210@f4m_141f6c210@@YAPEAXPEAX@Z": "?cloneNode@BSLookAtCapturePoseModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
-"?Apply@ByteLagCopy_141f6c260@f4m_141f6c260@@QEAAXXZ": "?activate@BSLookAtCapturePoseModifier@@UEAAXAEBVhkbContext@@@Z",
 "?BSLookAtCapturePoseModifier_ctor@f4m_141f6c940@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0BSLookAtCapturePoseModifier@@IEAA@AEBV0@@Z",
 "?BSLookAtCapturePoseModifier_getActiveEvents@f4m_141f6c270@@YAXPEAVBSLookAtCapturePoseModifier@1@PEAX@Z": "?getActiveEvents@BSLookAtCapturePoseModifier@@UEBAXAEAV?$hkPointerMap@H_NUhkContainerHeapAllocator@@@@@Z",
 "?BSLookAtCapturePoseModifier_handleEvent@f4m_141f6c2a0@@YAXPEAVBSLookAtCapturePoseModifier@1@PEADPEBH@Z": "?handleEvent@BSLookAtCapturePoseModifier@@UEAAXAEBVhkbContext@@VhkbEvent@@@Z",

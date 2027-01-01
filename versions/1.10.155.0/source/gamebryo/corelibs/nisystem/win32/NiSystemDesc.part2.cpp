@@ -5,66 +5,6 @@
 #include <stddef.h>
 #include <string.h>
 
-// @f4 0x141b40110
-// NiSystemDesc::InitSystemDesc   nisystemdesc.cpp:24
-namespace f4m_141b40120 {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern void* NiSystemDesc_ms_pkSystemDesc;
-
-struct TimingInfo
-{
-    uint32_t processorCount;   
-    float frequency;           
-};
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-
-void NiSystemDesc_InitSystemDesc()
-{
-    if ((*reinterpret_cast<int*>(&DAT_1438cce00)) != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<uint64_t*>(DAT_1438cc980), reinterpret_cast<int*>(&DAT_1438cce00));
-
-    TimingInfo* info = (TimingInfo*)MemoryManager_Allocate(reinterpret_cast<uint64_t*>(DAT_1438cc980), 8, 0, 0);
-    if (info)
-    {
-        SYSTEM_INFO sysInfo;
-        GetSystemInfo(&sysInfo);
-        info->processorCount = sysInfo.dwNumberOfProcessors;
-
-        LARGE_INTEGER frequency;
-        QueryPerformanceFrequency(&frequency);
-        info->frequency = (float)frequency.QuadPart;
-
-        NiSystemDesc_ms_pkSystemDesc = info;
-    }
-    else
-    {
-        NiSystemDesc_ms_pkSystemDesc = 0;
-    }
-}
-}   // namespace f4m_141b40120
-
-// @f4 0x141b401a0
-// NiSystemDesc::ShutdownSystemDesc   nisystemdesc.cpp:30
-namespace f4m_141b401b0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void* NiSystemDesc_ms_pkSystemDesc;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiSystemDesc_ShutdownSystemDesc()
-{
-    void* value = NiSystemDesc_ms_pkSystemDesc;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, value, 0);
-}
-}   // namespace f4m_141b401b0
-
 // @f4 0x141b401f0
 // NiSystemDesc::NiSystemDesc   nisystemdesc.cpp:35
 namespace f4m_141b40200 {

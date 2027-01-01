@@ -113,21 +113,6 @@ void* AllocAndConstruct_141f72720(void* arg) {
 }
 }   // namespace f4m_141f72720
 
-// @f4 0x141f72760
-// BSRandomAlarmModifier::activate   bsrandomalarmmodifier.cpp:70
-namespace f4m_141f72770 {
-class BSRandomAlarmModifier;
-
-float BSRandomAlarmModifier_ChooseNewRandomNumber(BSRandomAlarmModifier* object);
-
-// src: RTTI (slot 7 of BSRandomAlarmModifier's vtable); the function's name is not known. Picks the next alarm time
-// with BSRandomAlarmModifier_ChooseNewRandomNumber and stores it at +0x74.
-void BSRandomAlarmModifier_activate(BSRandomAlarmModifier* object)
-{
-    *reinterpret_cast<float*>(reinterpret_cast<char*>(object) + 0x74) = BSRandomAlarmModifier_ChooseNewRandomNumber(object);
-}
-}   // namespace f4m_141f72770
-
 // @f4 0x141f72900
 // BSRandomAlarmModifier::BSRandomAlarmModifier   bsrandomalarmmodifier.cpp:55
 namespace f4m_141f72910 {

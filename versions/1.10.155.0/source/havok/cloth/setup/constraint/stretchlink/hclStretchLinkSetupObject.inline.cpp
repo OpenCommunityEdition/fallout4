@@ -9,6 +9,7 @@ class __declspec(dllexport) hclStretchLinkConstraintSetMx;
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintsetmx.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"

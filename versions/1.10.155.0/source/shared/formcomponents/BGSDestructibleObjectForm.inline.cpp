@@ -4,17 +4,23 @@ class __declspec(dllexport) BSCriticalSection;
 class __declspec(dllexport) DestructibleObjectStage;
 class __declspec(dllexport) NiMatrix3;
 struct __declspec(dllexport) SAVE_DESTRUCTIBLE_OBJECT_DATA;
+class __declspec(dllexport) BGSObjectInstance;
 class __declspec(dllexport) NiControllerManager;
-class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) BGSDestructibleObjectForm;
+class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) CFilter;
 class __declspec(dllexport) IAnimationGraphManagerHolder;
 class __declspec(dllexport) BSRangeNode;
 class __declspec(dllexport) NiTimeController;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) Explosion;
+class __declspec(dllexport) BSFadeNode;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -23,17 +29,26 @@ class __declspec(dllexport) NiAVObject;
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsblastnode.h"
 #include "bsmain/bsdamagestage.h"
 #include "bsmain/bsdebrisnode.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsrangenode.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/queuedfiles.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatthreatmap.h"
+#include "game/ai/combat/explosion.h"
 #include "game/ai/combat/projectile.h"
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
@@ -47,6 +62,7 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
@@ -85,6 +101,7 @@ template BSTArray<NiNode *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::~BSTArrayConstIterator();
 template NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::~NiTMap();
 template NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::~NiTMapBase();
+template BGSObjectInstanceT<TESObjectWEAP> & BGSObjectInstanceT<TESObjectWEAP>::operator=(BGSObjectInstanceT<TESObjectWEAP> const &);
 template bool BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator!=(BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> const &) const;
 template QueuedFile * NiPointer<QueuedFile>::operator->() const;
 template BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> const & BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator*() const;
@@ -103,6 +120,7 @@ template BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatte
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, NiControllerSequence *&) const;
 template void * NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::GetFirstPos() const;
 template void NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::GetNext(void *&, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &, unsigned int &) const;
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (Projectile::*)() const, &Projectile::GetShooter>;
 template BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template bool NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::IsKeysEqual(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>) const;

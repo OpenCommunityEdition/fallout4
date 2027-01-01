@@ -14,39 +14,6 @@ void* hkRootLevelContainer_ctor(void* value)
 }
 }   // namespace f4m_141748c50
 
-// @f4 0x141748c50
-// hkRootLevelContainer::NamedVariant::NamedVariant   hkrootlevelcontainer.cpp:13
-namespace f4m_141748c60 {
-struct ParseNode_141748c60
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-void hkStringPtr_ctor(void* node);
-void hkStringPtr_op_assign(void* node, void* value);
-void hkRefVariant_set(void* node, void* text, void* context);
-void* hkRefVariant_getClass(void* node);
-void* hkClass_getName(void* value);
-
-ParseNode_141748c60* hkRootLevelContainer_NamedVariant_ctor(ParseNode_141748c60* node, void* first, void* text, void* context)
-{
-    hkStringPtr_ctor(node);
-    hkStringPtr_ctor(&node->unk08);
-    node->unk10 = 0;
-    hkStringPtr_op_assign(node, first);
-    hkRefVariant_set(&node->unk10, text, context);
-    void* parsed = hkRefVariant_getClass(&node->unk10);
-    void* converted = 0;
-    if (parsed != 0) {
-        converted = hkClass_getName(hkRefVariant_getClass(&node->unk10));
-    }
-    hkStringPtr_op_assign(&node->unk08, converted);
-    return node;
-}
-}   // namespace f4m_141748c60
-
 // @f4 0x141748ea0
 // hkRootLevelContainer::findObjectByType   hkrootlevelcontainer.cpp:32
 namespace f4m_141748eb0 {
@@ -178,23 +145,6 @@ void* hkRootLevelContainer::findObjectByName(const char* objectName, const void*
     return 0;
 }
 }   // namespace f4m_141748fd0
-
-// @f4 0x141749070
-// `anonymous namespace'::hasRootLevelContainer   hkrootlevelcontainer.cpp:68
-namespace f4m_141749080 {
-extern uint64_t hkClass_getName(uint64_t);
-extern uint64_t hkString_strCmp(uint64_t, uint64_t);
-
-bool hasRootLevelContainer_f(int64_t argument1)
-{
-  uint64_t value1;
-  int value2;
-
-  value1 = hkClass_getName((uint64_t)(*(uint64_t *)(argument1 + 8)));
-  value2 = (int)hkString_strCmp((uint64_t)(value1), (uint64_t)("hkRootLevelContainer"));
-  return value2 == 0;
-}
-}   // namespace f4m_141749080
 
 // @f4 0x141749340
 // hkRefVariant::operator=   hkrefvariant.inl:29

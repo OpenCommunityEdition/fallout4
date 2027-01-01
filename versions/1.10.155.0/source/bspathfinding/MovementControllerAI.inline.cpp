@@ -2,15 +2,18 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) BSPathingStreamSimpleBufferRead;
+struct __declspec(dllexport) MovementHandlerUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementPathManagerUpdateData;
 struct __declspec(dllexport) MovementPlannerUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementPlannerUpdateDataSmallDelta;
+struct __declspec(dllexport) MovementHandlerOutputDataSmallDelta;
 class __declspec(dllexport) MovementAgent;
 class __declspec(dllexport) MovementArbiter;
 #endif
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
@@ -18,16 +21,21 @@ class __declspec(dllexport) MovementArbiter;
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementarbiter.h"
 #include "bspathfinding/movementcontrollerai.h"
+#include "bspathfinding/movementcontrollerai.local.h"
 #include "bspathfinding/movementcontrollerdescription.h"
 #include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #ifdef BETAVERSION
 #include "bspathfinding/bspathingstreamsimplebuffer.h"
+#include "bspathfinding/movementhandleroutputdata.h"
+#include "bspathfinding/movementhandlerupdatedata.h"
 #include "bspathfinding/movementpathmanagerupdatedata.h"
 #include "bspathfinding/movementplannerupdatedata.h"
 #endif
 
+template BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, IMovementInterface *>, BSTSmallArrayHeapAllocator<176>>::Add<BSFixedString const &, IMovementInterface *>(BSFixedString const &, IMovementInterface *);
 template unsigned int BSTArray<BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Add<MovementArbiter *>(MovementArbiter *);
 template unsigned int BSTArray<BSTTuple<char const *, unsigned int>, BSScrapArrayAllocator>::Add<char const *, unsigned int>(char const *, unsigned int);
@@ -39,6 +47,10 @@ template void BSTArray<BSTTuple<unsigned int, unsigned int>, BSScrapArrayAllocat
 template void BSTArray<BSTTuple<BSFixedString, IMovementInterface *>, BSTSmallArrayHeapAllocator<176>>::ConstructItems<BSFixedString const &, IMovementInterface *>(unsigned int, unsigned int, BSFixedString const &, IMovementInterface *);
 template void BSTArray<BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::ConstructItems<MovementArbiter *>(unsigned int, unsigned int, MovementArbiter *);
 template void BSTArray<BSTTuple<char const *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<char const *, unsigned int>(unsigned int, unsigned int, char const *, unsigned int);
+template unsigned int Find<BSTTuple<char const *, unsigned int>, TupleUtils::FirstObjectComparisonFunctor<char const *, unsigned int>, BSScrapArrayAllocator, char const *>(BSTArray<BSTTuple<char const *, unsigned int>, BSScrapArrayAllocator> const &, char const *const &, unsigned int, TupleUtils::FirstObjectComparisonFunctor<char const *, unsigned int> const &);
+template unsigned int Find<BSTTuple<BSFixedString, IMovementInterface *>, TupleUtils::FirstObjectComparisonFunctor<BSFixedString, IMovementInterface *>, BSTSmallArrayHeapAllocator<176>, BSFixedString>(BSTArray<BSTTuple<BSFixedString, IMovementInterface *>, BSTSmallArrayHeapAllocator<176>> const &, BSFixedString const &, unsigned int, TupleUtils::FirstObjectComparisonFunctor<BSFixedString, IMovementInterface *> const &);
+template unsigned int Find<MovementControllerAI::ActiveAgentSmartPtr, bool (MovementAgent const *, BSFixedString const &), BSTSmallArrayHeapAllocator<8>, BSFixedString>(BSTArray<MovementControllerAI::ActiveAgentSmartPtr, BSTSmallArrayHeapAllocator<8>> const &, BSFixedString const &, unsigned int, bool (&)(MovementAgent const *, BSFixedString const &));
+template unsigned int Find<MovementControllerAI::ActiveArbiterSmartPtr, bool (MovementArbiter const *, BSFixedString const &), BSTSmallArrayHeapAllocator<16>, BSFixedString>(BSTArray<MovementControllerAI::ActiveArbiterSmartPtr, BSTSmallArrayHeapAllocator<16>> const &, BSFixedString const &, unsigned int, bool (&)(MovementArbiter const *, BSFixedString const &));
 template BSScrapArray<BSTTuple<char const *, unsigned int>>::BSScrapArray(unsigned int);
 template BSScrapArray<BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<char const *, unsigned int>, BSScrapArrayAllocator>::BSTArray(unsigned int);
@@ -57,9 +69,7 @@ template BSTSmallArray<MovementControllerAI::ActiveAgentSmartPtr, 1>::BSTSmallAr
 template BSTSmallArray<MovementControllerAI::ActiveArbiterSmartPtr, 2>::BSTSmallArray(unsigned int);
 template BSTSmallArray<MovementControllerAI::ActiveArbiterSmartPtr, 2>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<176>::BSTSmallArrayHeapAllocator();
-template BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementAgent *);
-template BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementArbiter *);
 template BSTTuple<char const *, unsigned int>::BSTTuple(char const *const &, unsigned int const &);
 template BSTTuple<BSFixedString, IMovementInterface *>::BSTTuple(BSFixedString const &, IMovementInterface *const &);

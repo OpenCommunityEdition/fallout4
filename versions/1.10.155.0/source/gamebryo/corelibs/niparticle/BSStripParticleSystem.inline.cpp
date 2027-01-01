@@ -3,5 +3,4 @@
 class __declspec(dllexport) BSStripParticleSystem;
 
 #include "gamebryo/corelibs/niparticle/bsstripparticlesystem.h"
-#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 

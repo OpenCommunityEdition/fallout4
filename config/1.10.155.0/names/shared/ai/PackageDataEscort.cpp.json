@@ -1,33 +1,17 @@
 {
-"2": {
-"??1TESEscortPackageData@f4m_140723190@@UEAA@XZ": "??1TESEscortPackageData@@UEAA@XZ",
-"??_7TESEscortPackageData@f4m_140723190@@6B@": "??_7TESEscortPackageData@@6B@",
-"??_7TESPackageData@f4m_140723190@@6B@": "??_7TESPackageData@@6B@"
-},
 "3": {
-"??_R0?AVTESEscortPackageData@f4m_1407232a0@@@8": "??_R0?AVTESEscortPackageData@@@8",
-"??_R0?AVTESPackageData@f4m_1407232a0@@@8": "??_R0?AVTESPackageData@@@8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_1407233e0@@YAXPEAVBGSLoadGameBuffer@1@PEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?DAT_142cfc048@f4m_140723480@@3PAEA": "??_7TESPackageData@@6B@",
-"?DAT_142cfc2d0@f4m_140723130@@3PAPEAXA": "??_7TESEscortPackageData@@6B@",
-"?DAT_142cfc2d0@f4m_140723160@@3PAPEAXA": "??_7TESEscortPackageData@@6B@",
-"?DAT_142cfc2d0@f4m_140723480@@3PAEA": "??_7TESEscortPackageData@@6B@",
 "?DAT_143743128@f4m_1407231d0@@3PAEA": "??_R0?AVTESPackageData@@@8",
 "?DAT_1437432a8@f4m_1407231d0@@3PAEA": "??_R0?AVTESEscortPackageData@@@8",
 "?DAT_1438cc980@f4m_1407231d0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_1407233e0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_140723480@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1407231d0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_1407233e0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_140723480@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_140723340@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?MemoryManager_Allocate@f4m_1407231d0@@YAPEAXPEAXHHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_Deallocate@f4m_140723480@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1407231d0@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1407233e0@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_140723480@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?PackageLocation_Compare@EscortLocationComparison@f4m_1407232a0@@QEAA_NPEAULocationDescriptor@2@@Z": "?Compare@PackageLocation@@QEAA_NPEAV1@@Z",
 "?PackageLocation_Copy@f4m_1407231d0@@YAPEAXPEAX0H@Z": "?Copy@PackageLocation@@QEAAXPEBV1@_N@Z",
 "?PackageLocation_LoadGame@f4m_1407233e0@@YAXPEAXPEAVBGSLoadGameBuffer@1@@Z": "?LoadGame@PackageLocation@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?PackageLocation_ctor@f4m_1407231d0@@YAPEAXPEAX@Z": "??0PackageLocation@@QEAA@XZ",
@@ -35,12 +19,7 @@
 "?RTDynamicCast@f4m_1407231d0@@YAPEAUObject3@1@PEAXH00H@Z": "__RTDynamicCast",
 "?SaveGame@PackageLocation@f4m_140723340@@QEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@PackageLocation@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
 "?SaveGame@TESEscortPackageData@f4m_140723340@@UEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESEscortPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?TESEscortPackageData_Compare@EscortComparison@f4m_1407232a0@@QEAA_NPEAVTESPackageData@2@@Z": "?Compare@TESEscortPackageData@@UEAA_NPEAVTESPackageData@@@Z",
 "?TESEscortPackageData_Copy@f4m_1407231d0@@YAXPEAUObject@1@PEAX@Z": "?Copy@TESEscortPackageData@@UEAAXPEAVTESPackageData@@PEAVTESForm@@@Z",
-"?TESEscortPackageData_InitItem@TESEscortPackageData@f4m_140723330@@UEAAXXZ": "?InitItem@TESEscortPackageData@@UEAAXPEAVTESForm@@@Z",
-"?TESEscortPackageData_LoadGame@f4m_1407233e0@@YAXPEAUTESEscortPackageData@1@PEAVBGSLoadGameBuffer@1@@Z": "?LoadGame@TESEscortPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
-"?TESEscortPackageData_ctor@f4m_140723130@@YAPEAUObject@1@PEAU21@@Z": "??0TESEscortPackageData@@QEAA@XZ",
-"?TESEscortPackageData_ctor_2@f4m_140723160@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0TESEscortPackageData@@QEAA@AEAUPACK_ESCORT_DATA@@@Z",
-"?TESEscortPackageData_scalar_deleting_destructor@f4m_140723480@@YAPEAXPEAUObject@1@H@Z": "??_ETESEscortPackageData@@UEAAPEAXI@Z"
+"?TESEscortPackageData_LoadGame@f4m_1407233e0@@YAXPEAUTESEscortPackageData@1@PEAVBGSLoadGameBuffer@1@@Z": "?LoadGame@TESEscortPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
 }
 }

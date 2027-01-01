@@ -309,45 +309,6 @@ void hkMemoryTrack::read(void* data, int numBytes)
 }
 }   // namespace f4m_1418e2ef0
 
-// @f4 0x1418e2fa0
-// hkMemoryTrackStreamWriter::clear   hkarraystreamwriter.cpp:139
-namespace f4m_1418e2fb0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void hkMemoryTrack_clear(void*);
-
-void hkMemoryTrackStreamWriter_clear(Object* apArg1)
-{
-    hkMemoryTrack_clear(apArg1->m10);
-}
-}   // namespace f4m_1418e2fb0
-
-// @f4 0x1418e2fb0
-// hkMemoryTrackStreamWriter::write   hkarraystreamwriter.cpp:144
-namespace f4m_1418e2fc0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void hkMemoryTrack_write(void*, void*, int);
-
-int hkMemoryTrackStreamWriter_write(Object* apArg1, void* apArg2, int apArg3)
-{
-    hkMemoryTrack_write(apArg1->m10, apArg2, apArg3);
-    return apArg3;
-}
-}   // namespace f4m_1418e2fc0
-
 // @f4 0x1418e2fd0
 // hkMemoryTrackStreamReader::hkMemoryTrackStreamReader   hkarraystreamwriter.cpp:182
 namespace f4m_1418e2fe0 {
@@ -517,20 +478,6 @@ int hkMemoryTrackStreamReader::read(void* buf, int nbytes)
     return 0;
 }
 }   // namespace f4m_1418e30a0
-
-// @f4 0x1418e3180
-// hkMemoryTrackStreamReader::skip   hkarraystreamwriter.cpp:233
-namespace f4m_1418e3190 {
-struct Obj_1418e3190
-{
-    int hkMemoryTrackStreamReader_skip();
-};
-
-int Obj_1418e3190::hkMemoryTrackStreamReader_skip()
-{
-    return 0;
-}
-}   // namespace f4m_1418e3190
 
 // @f4 0x1418e3190
 // hkArrayStreamWriter::clear   hkarraystreamwriter.cpp:152

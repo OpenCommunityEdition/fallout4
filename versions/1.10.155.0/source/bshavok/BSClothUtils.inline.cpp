@@ -8,12 +8,15 @@ class __declspec(dllexport) hclTransformSet;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) hkMatrix4f;
 
+#include <xmmintrin.h>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bsclothutils.h"
+#include "bsmain/bsnodevisitation.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
@@ -23,7 +26,9 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
+#include "havok/common/base/math/matrix/hkmatrix4util.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -38,10 +43,17 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/source/cloth/cloth/transformset/hcltransformsetdefinition.h"
 #include "havok/source/cloth/cloth/transformset/usage/hcltransformsetusage.h"
 #include "havok/source/cloth/cloth/utilities/instantiation/hclinstantiationutil.h"
+#include "havok/source/common/base/algorithm/sort/hksort.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+unsigned int (*phkBitFieldImpl_op_or)(unsigned int, unsigned int) = &hkBitFieldImpl::op_or;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+void (*phkBitFieldImpl_inplaceBitwiseOp_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_unsigned_int___cdecl_unsigned_int_unsigned_int)(hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > &, const hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > &, unsigned int (*)(unsigned int, unsigned int)) = &hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> >, hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> >, unsigned int (__cdecl*)(unsigned int, unsigned int)>;
 template unsigned int BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Add<NiPointer<NiAVObject>>(NiPointer<NiAVObject>);
 template unsigned int BSTArray<NiPoint3A, BSTArrayHeapAllocator>::Add<NiPoint3>(NiPoint3);
 template void BSTArray<NiPoint3A, BSTArrayHeapAllocator>::ConstructItems<NiPoint3>(unsigned int, unsigned int, NiPoint3);
@@ -138,6 +150,7 @@ template int hkArrayBase<hclTransformSetDefinition const *>::getSize() const;
 template int hkArrayBase<hclClothState::TransformSetAccess>::getSize() const;
 template int hkArrayBase<hclTransformSetUsage::TransformTracker>::getSize() const;
 template int hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::getStartBit() const;
+template hkResult hkMatrix4UtilImpl<float>::invert(hkMatrix4f &, hkSimdFloat32 const &);
 template hkBool hkArrayBase<hclClothState const *>::isEmpty() const;
 template void hkArray<unsigned short, hkContainerTempAllocator>::pushBack(unsigned short const &);
 template hkResult hkArray<unsigned short, hkContainerTempAllocator>::reserve(int);

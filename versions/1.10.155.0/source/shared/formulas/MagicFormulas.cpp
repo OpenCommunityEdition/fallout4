@@ -1,4 +1,32 @@
+#include "bsmain/setting.h"
+#include "shared/ai/actorvalueowner.h"
+#include "shared/formulas/magicformulas.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/sharedenums.h"
+
+extern SettingT<GameSettingCollection> fMagicEnchantmentChargeMult;
+extern SettingT<GameSettingCollection> fMagicEnchantmentChargeBase;
+extern SettingT<GameSettingCollection> fMagickaReturnMult;
+extern SettingT<GameSettingCollection> fMagickaReturnBase;
+extern SettingT<GameSettingCollection> fWortcraftChanceIntDenom;
+extern SettingT<GameSettingCollection> fWortcraftChanceLuckDenom;
+extern SettingT<GameSettingCollection> fWortAlchmult;
+extern SettingT<GameSettingCollection> fWortStrMult;
+extern SettingT<GameSettingCollection> fMagicEnchantmentDrainMult;
+extern SettingT<GameSettingCollection> fMagicEnchantmentDrainBase;
+extern SettingT<GameSettingCollection> fMagicCEEnchantMagOffset;
+extern SettingT<GameSettingCollection> fMagicDiseaseTransferMult;
+extern SettingT<GameSettingCollection> fMagicDiseaseTransferBase;
+extern SettingT<GameSettingCollection> fMagicDualCastingTimeMult;
+extern SettingT<GameSettingCollection> fMagicDualCastingTimeBase;
+extern SettingT<GameSettingCollection> fMagicDualCastingEffectivenessMult;
+extern SettingT<GameSettingCollection> fMagicDualCastingEffectivenessBase;
+extern SettingT<GameSettingCollection> fMagicDualCastingCostMult;
+extern SettingT<GameSettingCollection> fMagicDualCastingCostBase;
+extern SettingT<GameSettingCollection> iGrandSoulActorLevel;
+extern SettingT<GameSettingCollection> iGreaterSoulActorLevel;
+extern SettingT<GameSettingCollection> iCommonSoulActorLevel;
+extern SettingT<GameSettingCollection> iLesserSoulActorLevel;
 
 SettingT<GameSettingCollection> fMagicUnitsPerFoot("fMagicUnitsPerFoot", 22.0f);
 SettingT<GameSettingCollection> fMagicAreaBaseCostMult("fMagicAreaBaseCostMult", 0.15f);
@@ -163,14 +191,78 @@ SettingT<GameSettingCollection> fVANSButtonHeldThreshold("fVANSButtonHeldThresho
 SettingT<GameSettingCollection> fWardAngleForExplosions("fWardAngleForExplosions", 90.0f);
 SettingT<GameSettingCollection> fMagicLesserPowerCooldownTimer("fMagicLesserPowerCooldownTimer", 3.0f);
 SettingT<GameSettingCollection> fMagicConcentrationNotCasterMaintainedTimer("fMagicConcentrationNotCasterMaintainedTimer", 1.0f);
+
+float MagicFormulas::GetEnchantmentCharge(float afSpellCost) {
+    return fMagicEnchantmentChargeMult.Float() * afSpellCost + fMagicEnchantmentChargeBase.Float();
+}
+
+float MagicFormulas::CalcMagickaReturn(int aiWillpower, int aiStuntedMagicka, float afMaxMagicka) {
+    if (aiStuntedMagicka > 0)
+        return 0.0f;
+    return (static_cast<float>(aiWillpower) * fMagickaReturnMult.Float() + fMagickaReturnBase.Float()) * (afMaxMagicka * 0.01f);
+}
+
+float MagicFormulas::GetWortcraftChance(int aiAlchemySkill, int aiLuck, int aiIntelligence) {
+    return static_cast<float>(aiIntelligence) * fWortcraftChanceIntDenom.Float() + static_cast<float>(aiAlchemySkill) + static_cast<float>(aiLuck) * fWortcraftChanceLuckDenom.Float();
+}
+
+float MagicFormulas::GetWortcraftEffectStrength(float afAlchemyLuckModded) {
+    return fWortAlchmult.Float() * afAlchemyLuckModded * fWortStrMult.Float();
+}
+
+int MagicFormulas::CalcWortcraftDuration(float afEffectStrength) {
+    return static_cast<int>(afEffectStrength);
+}
+
+float MagicFormulas::CalcConstantEffectEnchantmentDrain(float afSpellCost) {
+    return fMagicEnchantmentDrainMult.Float() * afSpellCost + fMagicEnchantmentDrainBase.Float();
+}
+
+float MagicFormulas::CalcConstantEffectMagnitude(float afValue, float afValue2, int aiValue) {
+    if (afValue * afValue2 + fMagicCEEnchantMagOffset.Float() + 0.5f - static_cast<float>(static_cast<int>(afValue * afValue2 + fMagicCEEnchantMagOffset.Float() + 0.5f)) < 0.0f)
+        return static_cast<float>(static_cast<int>(afValue * afValue2 + fMagicCEEnchantMagOffset.Float() + 0.5f)) - 1.0f;
+    return static_cast<float>(static_cast<int>(afValue * afValue2 + fMagicCEEnchantMagOffset.Float() + 0.5f));
+}
+
+float MagicFormulas::CalcDiseaseTransferChance(int aiResistance) {
+    return static_cast<float>(100 - (aiResistance < 100 ? aiResistance :
+        100)) * fMagicDiseaseTransferMult.Float() + fMagicDiseaseTransferBase.Float();
+}
+
 SettingT<GameSettingCollection> fMagicAccumulatingModifierEffectHoldDuration("fMagicAccumulatingModifierEffectHoldDuration", 0.5f);
 SettingT<GameSettingCollection> fMagicDefaultAccumulatingModifierEffectRate("fMagicDefaultAccumulatingModifierEffectRate", 1.0f);
 SettingT<GameSettingCollection> fMagicWardPowerMaxBase("fMagicWardPowerMaxBase", 0.5f);
 SettingT<GameSettingCollection> fMagicWardPowerMaxMult("fMagicWardPowerMaxMult", 0.0f);
 SettingT<GameSettingCollection> fMagicDualCastingTimeBase("fMagicDualCastingTimeBase", 0.0f);
 SettingT<GameSettingCollection> fMagicDualCastingTimeMult("fMagicDualCastingTimeMult", 1.5f);
+
+float MagicFormulas::CalcDualCastingTime(ActorValueOwner *apActorValueOwner, float afValue) {
+    return fMagicDualCastingTimeMult.Float() * afValue + fMagicDualCastingTimeBase.Float();
+}
+
 SettingT<GameSettingCollection> fMagicDualCastingEffectivenessBase("fMagicDualCastingEffectivenessBase", 2.0f);
 SettingT<GameSettingCollection> fMagicDualCastingEffectivenessMult("fMagicDualCastingEffectivenessMult", 0.0f);
+
+float MagicFormulas::CalcDualCastingEffectivenessMult(ActorValueOwner *apActorValueOwner, float afValue) {
+    return fMagicDualCastingEffectivenessMult.Float() * afValue + fMagicDualCastingEffectivenessBase.Float();
+}
+
 SettingT<GameSettingCollection> fMagicDualCastingCostBase("fMagicDualCastingCostBase", 0.0f);
 SettingT<GameSettingCollection> fMagicDualCastingCostMult("fMagicDualCastingCostMult", 1.5f);
+
+float MagicFormulas::CalcDualCastCost(ActorValueOwner *apActorValueOwner, float afValue) {
+    return fMagicDualCastingCostMult.Float() * afValue + fMagicDualCastingCostBase.Float();
+}
+
+SOUL_LEVEL MagicFormulas::GetActorSoulLevel(unsigned int auiActorLevel, bool abActorIsNPC) {
+    if (!abActorIsNPC && auiActorLevel < iGrandSoulActorLevel.Int()) {
+        if (auiActorLevel >= iGreaterSoulActorLevel.Int())
+            return SOUL_GREATER;
+        if (auiActorLevel >= iCommonSoulActorLevel.Int())
+            return SOUL_COMMON;
+        return auiActorLevel < iLesserSoulActorLevel.Int() ? SOUL_PETTY : SOUL_LESSER;
+    }
+    return SOUL_GRAND;
+}
+
 SettingT<GameSettingCollection> iMaxPlayerRunes("iMaxPlayerRunes", 6);

@@ -51,50 +51,6 @@ void HUDScreenModel_dtor(void* self)
 }
 }   // namespace f4m_140a02f50
 
-// @f4 0x140a03010
-// HUDScreenModel::ProcessEvent   hudscreenmodel.cpp:76
-namespace f4m_140a03020 {
-struct HUDItem;
-struct HUDItemTable;
-
-extern HUDItemTable* DAT_1458d0898;
-
-HUDItem* Interface3D_Renderer_GetByName(HUDItemTable* table);
-bool UI_CustomRendererHasQuads(HUDItemTable* table, HUDItemTable* screenData);
-void Interface3D_Renderer_Enable(HUDItem* item, bool value);
-void Interface3D_Renderer_Disable(HUDItem* item);
-
-struct HUDItem {
-    uint8_t padding[0x4c];
-    bool enabled;
-};
-
-struct HUDItemTable {
-};
-
-struct HUDScreenModel {
-    uint8_t padding[0x10];
-    HUDItemTable data;
-};
-
-// HUDScreenModel virtual function slot 1: refresh the highlighted item state.
-int HUDScreenModel_ProcessEvent(HUDScreenModel* self)
-{
-    HUDItemTable* data = &self->data;
-    HUDItem* item = Interface3D_Renderer_GetByName(data);
-    if (item == nullptr)
-        return 0;
-    bool state = UI_CustomRendererHasQuads(DAT_1458d0898, data);
-    if (state == item->enabled)
-        return 0;
-    if (state)
-        Interface3D_Renderer_Enable(item, false);
-    else
-        Interface3D_Renderer_Disable(item);
-    return 0;
-}
-}   // namespace f4m_140a03020
-
 // @f4 0x140a03090
 // HUDScreenModel::InitModel   hudscreenmodel.cpp:99
 namespace f4m_140a030a0 {

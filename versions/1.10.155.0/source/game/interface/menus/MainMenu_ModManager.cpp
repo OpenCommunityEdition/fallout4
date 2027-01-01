@@ -2,7 +2,12 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/mainmenu_modmanager.local.h"
+#include "game/interface/menus/startmenubase.h"
 #include "game/interface/uimessagedata.h"
+
+namespace ModManager { void ProcessPendingImageLoads(); }
+namespace ModManager { void CleanUpTextureData(); }
+namespace ModManager { extern bool _ChangedPluginOrder; }
 
 SettingT<INISettingCollection> sModsDownloadDirectory("sModsDownloadDirectory:Bethesda.net", "Mods");
 SettingT<INISettingCollection> bTESTGameDataWait("bTESTGameDataWait:Bethesda.net", true);
@@ -54,7 +59,8 @@ void DownloadedTextureData::ClearAgeCounter() {
     _AgeCounter_S = 0;
 }
 
-AsyncModRequest::AsyncModRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent) : _ID(aID), _Type(aType), _Result(BSPlatform::BNET_NONE), _AffectedContentID(aAffectedContent) {}
+AsyncModRequest::AsyncModRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent) : _ID(aID), _Type(aType),
+                                 _Result(BSPlatform::BNET_NONE), _AffectedContentID(aAffectedContent) {}
 
 AsyncModRequest::~AsyncModRequest() {}
 
@@ -67,3 +73,12 @@ DeleteAllMods_ConfirmCallback::DeleteAllMods_ConfirmCallback() {}
 CloseModManager_ConfirmCallback::CloseModManager_ConfirmCallback() {}
 
 }  // namespace ModManager
+
+void StartMenuBase::UpdateModManager_RenderLock() {
+    ModManager::ProcessPendingImageLoads();
+    ModManager::CleanUpTextureData();
+}
+
+bool StartMenuBase::HasModPluginOrderChanged() {
+    return ModManager::_ChangedPluginOrder;
+}

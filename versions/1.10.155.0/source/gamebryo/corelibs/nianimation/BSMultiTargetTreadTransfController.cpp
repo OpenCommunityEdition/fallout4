@@ -1,6 +1,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/bsblendtreadtransfinterpolator.h"
 #include "gamebryo/corelibs/nianimation/bsmultitargettreadtransfcontroller.h"
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -78,6 +79,10 @@ unsigned short BSMultiTargetTreadTransfController::GetInterpolatorCount() const 
     return usNumInterps;
 }
 
+const char *BSMultiTargetTreadTransfController::GetInterpolatorID(unsigned short ausIndex) {
+    return pLinksA[ausIndex]->pTarget->GetName().QString();
+}
+
 unsigned short BSMultiTargetTreadTransfController::GetInterpolatorIndexFx(const BSFixedString &arName) const {
     for (unsigned short us = 0; us < usNumInterps; ++us) {
         NiAVObject *t = pLinksA[us]->pTarget;
@@ -87,7 +92,20 @@ unsigned short BSMultiTargetTreadTransfController::GetInterpolatorIndexFx(const 
     return INVALID_INDEX;
 }
 
+NiInterpolator *BSMultiTargetTreadTransfController::GetInterpolator(unsigned short ausIndex) const {
+    return &BlendInterpsA[ausIndex];
+}
+
 void BSMultiTargetTreadTransfController::SetInterpolator(NiInterpolator *, unsigned short) {
+}
+
+bool BSMultiTargetTreadTransfController::InterpolatorIsCorrectType(NiInterpolator *apInterpolator, unsigned short ausValue) const {
+    return apInterpolator->IsTransformValueSupported();
+}
+
+NiBlendInterpolator *BSMultiTargetTreadTransfController::CreateBlendInterpolator(unsigned short ausValue, bool abValue, bool abValue2,
+                                                                                 float afValue, unsigned char aucValue) const {
+    return &BlendInterpsA[ausValue];
 }
 
 void BSMultiTargetTreadTransfController::SynchronizePoseInterpolator(NiInterpolator *, unsigned short) {
@@ -109,6 +127,14 @@ void BSMultiTargetTreadTransfController::ReAllocateStorage(unsigned short ausCou
             pLinksA[us] = poldLinksA[us];
         _NiFree(poldLinksA);
     }
+}
+
+BSBlendTreadTransfInterpolator *BSMultiTargetTreadTransfController::GetBlendInterpolator(unsigned short ausIndex) {
+    return &BlendInterpsA[ausIndex];
+}
+
+NiAVObject *BSMultiTargetTreadTransfController::GetInterpolatorTarget(unsigned short ausIndex) {
+    return pLinksA[ausIndex]->pTarget;
 }
 
 unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject *apTarget) {

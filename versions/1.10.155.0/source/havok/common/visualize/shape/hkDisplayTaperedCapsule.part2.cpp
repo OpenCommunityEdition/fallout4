@@ -143,11 +143,3 @@ void hkDisplayTaperedCapsule::buildGeometry()
     return;
 }
 }   // namespace f4m_141aabfa0
-
-// @f4 0x141aac050
-// hkDisplayTaperedCapsule::getWireframeGeometry   hkdisplaytaperedcapsule.cpp:31
-namespace f4m_141aac060 {
-// Empty stub: returns immediately without touching any state.
-void hkDisplayTaperedCapsule_getWireframeGeometry() {
-}
-}   // namespace f4m_141aac060

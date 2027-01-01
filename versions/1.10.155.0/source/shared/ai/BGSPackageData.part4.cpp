@@ -9,65 +9,6 @@
 #include <atomic>
 #include "TESForm.h"
 
-// @f4 0x1406a93c0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406a93d0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406a93d0
-
-// @f4 0x1406a9410
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406a9420 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1406a9420
-
 // @f4 0x1406a9470
 // <lambda_799b7a452b9037e1ea5b8d49699ce11f>::operator()   aiprocess.h:1380
 namespace f4m_1406a9480 {
@@ -95,24 +36,6 @@ int lambda_83efdad9_op_call(Target** slot)
     return 1;
 }
 }   // namespace f4m_1406a94b0
-
-// @f4 0x1406a94c0
-// BGSPackageDataValidationContext::BGSPackageDataValidationContext   bgspackagedata.cpp:60
-namespace f4m_1406a94d0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BGSPackageDataValidationContext_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1406a94d0
 
 // @f4 0x1406a94e0
 // BGSPackageDataBool::GetDescription   bgspackagedata.cpp:647
@@ -283,42 +206,6 @@ void BGSPackageDataBool::Load(TESFile* apFile)
 }
 }   // namespace f4m_1406a9640
 
-// @f4 0x1406a96b0
-// BGSPackageDataBool::Validate   bgspackagedata.cpp:676
-namespace f4m_1406a96c0 {
-// src: RTTI .?AVBGSPackageDataBool@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataBool {
-public:
-    virtual bool BGSPackageDataBool_Validate();  // vtable slot 5
-    virtual void BGSPackageDataBool_InitLoadGame();  // vtable slot 9
-};
-
-// Always answers true for this class.
-bool BGSPackageDataBool::BGSPackageDataBool_Validate()
-{
-    return true;
-}
-}   // namespace f4m_1406a96c0
-
-// @f4 0x1406a96c0
-// BGSPackageDataBool::QType   bgspackagedata.cpp:682
-namespace f4m_1406a96d0 {
-class BSFixedString;
-extern BSFixedString kPackageDataBoolTypeName_f;
-
-class BGSPackageDataBool {
-public:
-    virtual const BSFixedString& GetTypeName() const;
-};
-
-// src: RTTI identifies the class. The static fixed string names the package data type.
-const BSFixedString& BGSPackageDataBool::GetTypeName() const
-{
-    return kPackageDataBoolTypeName_f;
-}
-}   // namespace f4m_1406a96d0
-
 // @f4 0x1406a96d0
 // BGSPackageDataBool::SaveGame   bgspackagedata.cpp:690
 namespace f4m_1406a96e0 {
@@ -414,42 +301,6 @@ extern "C" void BGSPackageDataBool_LoadGame(Obj_1406a9740* self, void* arg)
 }
 }   // namespace f4m_1406a9740
 
-// @f4 0x1406a9790
-// BGSPackageDataBool::InitLoadGame   bgspackagedata.cpp:707
-namespace f4m_1406a97a0 {
-// src: RTTI .?AVBGSPackageDataBool@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataBool {
-public:
-    virtual bool BGSPackageDataBool_Validate();  // vtable slot 5
-    virtual void BGSPackageDataBool_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataBool::BGSPackageDataBool_InitLoadGame()
-{
-}
-}   // namespace f4m_1406a97a0
-
-// @f4 0x1406a97a0
-// BGSPackageDataFloat::GetDescription   bgspackagedata.cpp:589
-namespace f4m_1406a97b0 {
-// name: vtable BGSPackageDataFloat slot 10, format "%f"
-
-class BSString;
-
-extern const char DAT_142c4c190[];
-
-int FormatBSString(BSString* str, const char* format, ...);
-
-// src: reasoned name (forwards a float field to the string formatter with a fixed format)
-int BGSPackageDataFloat_GetDataAsString(void* obj, BSString* str)
-{
-    float value = *(float*)((char*)obj + 0x10);
-    return FormatBSString(str, DAT_142c4c190, (double)value);
-}
-}   // namespace f4m_1406a97b0
-
 // @f4 0x1406a97d0
 // BGSPackageDataFloat::SaveGame   bgspackagedata.cpp:597
 namespace f4m_1406a97e0 {
@@ -489,45 +340,6 @@ extern "C" void BGSPackageDataFloat_LoadGame(void* rcx, void* rdx) {
     BGSLoadGameBuffer_LoadDataEndian(rcx_val, rdx_val, (uint32_t)r8_val, 4);
 }
 }   // namespace f4m_1406a9840
-
-// @f4 0x1406a9850
-// BGSPackageDataFloat::InitLoadGame   bgspackagedata.cpp:611
-namespace f4m_1406a9860 {
-// src: RTTI .?AVBGSPackageDataFloat@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataFloat {
-public:
-    virtual void BGSPackageDataFloat_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataFloat::BGSPackageDataFloat_InitLoadGame()
-{
-}
-}   // namespace f4m_1406a9860
-
-// @f4 0x1406a9860
-// BGSPackageDataInt::GetDescription   bgspackagedata.cpp:618
-namespace f4m_1406a9870 {
-class BSString;
-int FormatBSString(BSString* out, const char* format, ...); // src: the import's mangled name
-
-extern const char DAT_142c4c18c[]; // the format
-
-// Reasoned: formats the value at 0x10 into a string.
-struct FUN_1406a9870_Object
-{
-    int BGSPackageDataInt_GetDescription(BSString* out) const;
-
-    uint8_t  unk00[0x10];
-    uint32_t value; // 0x10
-};
-
-int FUN_1406a9870_Object::BGSPackageDataInt_GetDescription(BSString* out) const
-{
-    return FormatBSString(out, DAT_142c4c18c, value);
-}
-}   // namespace f4m_1406a9870
 
 // @f4 0x1406a9880
 // BGSPackageDataInt::SaveGame   bgspackagedata.cpp:626
@@ -570,22 +382,6 @@ extern "C" void BGSPackageDataInt_LoadGame(void* rcx, void* rdx) {
     BGSLoadGameBuffer_LoadDataEndian(rcx_val, rdx_val, (uint32_t)r8_val, 4);
 }
 }   // namespace f4m_1406a98e0
-
-// @f4 0x1406a98f0
-// BGSPackageDataInt::InitLoadGame   bgspackagedata.cpp:640
-namespace f4m_1406a9900 {
-// src: RTTI .?AVBGSPackageDataInt@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataInt {
-public:
-    virtual void BGSPackageDataInt_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataInt::BGSPackageDataInt_InitLoadGame()
-{
-}
-}   // namespace f4m_1406a9900
 
 // @f4 0x1406a9900
 // BGSPackageDataRefOLD::InitItem   bgspackagedata.cpp:161
@@ -697,89 +493,6 @@ void* BGSPackageDataRefOLD_GetObjectA(Object* apArg1, Tag)
     return object;
 }
 }   // namespace f4m_1406a9a40
-
-// @f4 0x1406a9aa0
-// BGSPackageDataRefOLD::GetAcquireType   bgspackagedata.cpp:94
-namespace f4m_1406a9ab0 {
-// src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataRefOLD {
-public:
-    virtual bool BGSPackageDataRefOLD_IsRefAtLocation();  // vtable slot 3
-    virtual uint32_t BGSPackageDataRefOLD_GetAcquireType();  // vtable slot 6
-    virtual bool BGSPackageDataRefOLD_GetHasFurtherTargets();  // vtable slot 8
-    virtual void BGSPackageDataRefOLD_AdvanceToNextTarget();  // vtable slot 9
-    virtual uint32_t BGSPackageDataRefOLD_GetCount();  // vtable slot 10
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSPackageDataRefOLD::BGSPackageDataRefOLD_GetAcquireType()
-{
-    return 1;
-}
-}   // namespace f4m_1406a9ab0
-
-// @f4 0x1406a9b20
-// BGSPackageDataRefOLD::GetHasFurtherTargets   bgspackagedata.cpp:105
-namespace f4m_1406a9b30 {
-// src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataRefOLD {
-public:
-    virtual bool BGSPackageDataRefOLD_IsRefAtLocation();  // vtable slot 3
-    virtual uint32_t BGSPackageDataRefOLD_GetAcquireType();  // vtable slot 6
-    virtual bool BGSPackageDataRefOLD_GetHasFurtherTargets();  // vtable slot 8
-    virtual void BGSPackageDataRefOLD_AdvanceToNextTarget();  // vtable slot 9
-    virtual uint32_t BGSPackageDataRefOLD_GetCount();  // vtable slot 10
-};
-
-// Always answers false for this class.
-bool BGSPackageDataRefOLD::BGSPackageDataRefOLD_GetHasFurtherTargets()
-{
-    return false;
-}
-}   // namespace f4m_1406a9b30
-
-// @f4 0x1406a9b30
-// BGSPackageDataRefOLD::AdvanceToNextTarget   bgspackagedata.cpp:110
-namespace f4m_1406a9b40 {
-// src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataRefOLD {
-public:
-    virtual bool BGSPackageDataRefOLD_IsRefAtLocation();  // vtable slot 3
-    virtual uint32_t BGSPackageDataRefOLD_GetAcquireType();  // vtable slot 6
-    virtual bool BGSPackageDataRefOLD_GetHasFurtherTargets();  // vtable slot 8
-    virtual void BGSPackageDataRefOLD_AdvanceToNextTarget();  // vtable slot 9
-    virtual uint32_t BGSPackageDataRefOLD_GetCount();  // vtable slot 10
-};
-
-// Does nothing in this class.
-void BGSPackageDataRefOLD::BGSPackageDataRefOLD_AdvanceToNextTarget()
-{
-}
-}   // namespace f4m_1406a9b40
-
-// @f4 0x1406a9b40
-// BGSPackageDataRefOLD::GetCount   bgspackagedata.cpp:117
-namespace f4m_1406a9b50 {
-// src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataRefOLD {
-public:
-    virtual bool BGSPackageDataRefOLD_IsRefAtLocation();  // vtable slot 3
-    virtual uint32_t BGSPackageDataRefOLD_GetAcquireType();  // vtable slot 6
-    virtual bool BGSPackageDataRefOLD_GetHasFurtherTargets();  // vtable slot 8
-    virtual void BGSPackageDataRefOLD_AdvanceToNextTarget();  // vtable slot 9
-    virtual uint32_t BGSPackageDataRefOLD_GetCount();  // vtable slot 10
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSPackageDataRefOLD::BGSPackageDataRefOLD_GetCount()
-{
-    return 1;
-}
-}   // namespace f4m_1406a9b50
 
 // @f4 0x1406a9b50
 // BGSPackageDataRefOLD::GetDescription   bgspackagedata.cpp:565
@@ -946,236 +659,6 @@ void BGSPackageDataRefOLD::GetDescription(BSStringDyn& arBuf, TESForm*) const
 }
 }   // namespace f4m_1406a9b60
 
-// @f4 0x1406a9c60
-// BGSPackageDataRefOLD::InternalLoad   bgspackagedata.cpp:136
-namespace f4m_1406a9c70 {
-enum CHUNK_ID { kCNAM = 'MANC' };
-
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* data, unsigned int size);
-    bool NextChunk();
-};
-
-class BGSPackageDataRefOLD
-{
-    virtual void InternalLoad(TESFile* file);
-
-    char precedingFormID[0x18 - sizeof(void*)];
-    uint32_t formID;
-};
-
-// src: PC_PDB_2019 0x1406a9c70
-void BGSPackageDataRefOLD::InternalLoad(TESFile* file)
-{
-    if (file->GetTESChunk() == kCNAM) {
-        uint32_t referenceID;
-        memset(&referenceID, 0, sizeof(referenceID));
-        file->GetChunkData(&referenceID, sizeof(referenceID));
-        file->NextChunk();
-        formID = referenceID;
-    }
-}
-}   // namespace f4m_1406a9c70
-
-// @f4 0x1406a9cc0
-// BGSPackageDataLocation::GetDescription   bgspackagedata.cpp:714
-namespace f4m_1406a9cd0 {
-struct Part;
-void PackageLocation_GetDescription(Part* part);
-
-// An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
-    char unknown000[0x10];
-    Part* part;
-
-    void BGSPackageDataLocation_GetDescription();
-};
-
-// Hands the part on when there is one.
-void Owner::BGSPackageDataLocation_GetDescription()
-{
-    if (part)
-        PackageLocation_GetDescription(part);
-}
-}   // namespace f4m_1406a9cd0
-
-// @f4 0x1406a9ce0
-// BGSPackageDataLocation::AllocateLocation   bgspackagedata.cpp:298
-namespace f4m_1406a9cf0 {
-// Hands out a value.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void* Get() = 0;  // vtable +0x8
-};
-
-// An object with an optional part at +0x18.  src: reasoned name
-struct Owner {
-    char unknown000[0x18];
-    Part* part;
-
-    void* BGSPackageDataLocation_AllocateLocation();
-};
-
-// The part's value, or null when there is no part.
-void* Owner::BGSPackageDataLocation_AllocateLocation()
-{
-    return part ? part->Get() : 0;
-}
-}   // namespace f4m_1406a9cf0
-
-// @f4 0x1406a9d00
-// BGSPackageDataLocation::GetAsPackageLocation   bgspackagedata.cpp:304
-namespace f4m_1406a9d10 {
-// Hands out a value.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void* Get() = 0;  // vtable +0x10
-};
-
-// An object with an optional part at +0x18.  src: reasoned name
-struct Owner {
-    char unknown000[0x18];
-    Part* part;
-
-    void* BGSPackageDataLocation_GetAsPackageLocation();
-};
-
-// The part's value, or null when there is no part.
-void* Owner::BGSPackageDataLocation_GetAsPackageLocation()
-{
-    return part ? part->Get() : 0;
-}
-}   // namespace f4m_1406a9d10
-
-// @f4 0x1406a9d20
-// BGSPackageDataLocation::IsRefAtLocation   bgspackagedata.cpp:311
-namespace f4m_1406a9d30 {
-class Inner_1406a9d30
-{
-public:
-    virtual bool Slot0(void* a, void* b);
-    virtual bool Slot1(void* a, void* b);
-    virtual bool Slot2(void* a, void* b);
-    virtual bool Slot3(void* a, void* b);
-};
-
-class Provider_1406a9d30
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual Inner_1406a9d30* GetInner();
-};
-
-class Owner_1406a9d30
-{
-public:
-    char pad[0x18];
-    Provider_1406a9d30* provider; // 0x18
-    bool BGSPackageDataLocation_IsRefAtLocation(void* a, void* b);
-};
-
-bool Owner_1406a9d30::BGSPackageDataLocation_IsRefAtLocation(void* a, void* b)
-{
-    bool result = false;
-    if (provider)
-    {
-        Inner_1406a9d30* inner = provider->GetInner();
-        if (inner)
-            result = inner->Slot3(a, b);
-    }
-    return result;
-}
-}   // namespace f4m_1406a9d30
-
-// @f4 0x1406a9e20
-// BGSPackageDataLocation::QIsCurrLoc   bgspackagedata.cpp:343
-namespace f4m_1406a9e30 {
-extern "C" {
-    uint32_t PackageLocation_GetLocType(void* param);
-}
-
-struct FUN_1406a9e30_Param {
-    uint8_t unk00[0x10];
-    void* target;
-};
-
-bool BGSPackageDataLocation_QIsCurrLoc(FUN_1406a9e30_Param* self) {
-    uint32_t result = PackageLocation_GetLocType(self->target);
-    return (result == 2);
-}
-}   // namespace f4m_1406a9e30
-
-// @f4 0x1406a9e40
-// BGSPackageDataLocation::SaveGame   bgspackagedata.cpp:723
-namespace f4m_1406a9e50 {
-// BGSPackageDataLocation_SaveGame: passes the call on to the object held at +0x10.
-// src: reasoned (name unknown)
-struct Inner_1406a9e50 {
-    uint64_t unk00;  // 00
-
-    void PackageLocation_SaveGame();
-};
-
-struct Object_1406a9e50 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_1406a9e50* inner;  // 10
-
-    void BGSPackageDataLocation_SaveGame();
-};
-
-void Object_1406a9e50::BGSPackageDataLocation_SaveGame()
-{
-    inner->PackageLocation_SaveGame();
-}
-}   // namespace f4m_1406a9e50
-
-// @f4 0x1406a9e50
-// BGSPackageDataLocation::LoadGame   bgspackagedata.cpp:730
-namespace f4m_1406a9e60 {
-// BGSPackageDataLocation_LoadGame: passes the call on to the object held at +0x10.
-// src: reasoned (name unknown)
-struct Inner_1406a9e60 {
-    uint64_t unk00;  // 00
-
-    void PackageLocation_LoadGame();
-};
-
-struct Object_1406a9e60 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_1406a9e60* inner;  // 10
-
-    void BGSPackageDataLocation_LoadGame();
-};
-
-void Object_1406a9e60::BGSPackageDataLocation_LoadGame()
-{
-    inner->PackageLocation_LoadGame();
-}
-}   // namespace f4m_1406a9e60
-
-// @f4 0x1406a9e60
-// BGSPackageDataLocation::InitLoadGame   bgspackagedata.cpp:737
-namespace f4m_1406a9e70 {
-// src: RTTI .?AVBGSPackageDataLocation@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataLocation {
-public:
-    virtual void BGSPackageDataLocation_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataLocation::BGSPackageDataLocation_InitLoadGame()
-{
-}
-}   // namespace f4m_1406a9e70
-
 // @f4 0x1406a9e70
 // BGSPackageDataLocation::InternalLoad   bgspackagedata.cpp:272
 namespace f4m_1406a9e80 {
@@ -1253,30 +736,6 @@ void BGSPackageDataLocation::InternalLoad(TESFile* apFile)
 }
 }   // namespace f4m_1406a9e80
 
-// @f4 0x1406a9f70
-// BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper   bgspackagedata.cpp:359
-namespace f4m_1406a9f80 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	void** pVtable8;
-	unsigned __int64 u10;
-};
-
-extern void* DAT_142ceeab8[];
-extern void* DAT_142ceeae8[];
-
-Object* BGSPackageDataLocationWrapper_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	apThis->u10 = auiArg1;
-	apThis->pVtable = DAT_142ceeab8;
-	apThis->pVtable8 = DAT_142ceeae8;
-	return apThis;
-}
-}   // namespace f4m_1406a9f80
-
 // @f4 0x1406a9fa0
 // BGSPackageDataLocationWrapper::~BGSPackageDataLocationWrapper   bgspackagedata.cpp:363
 namespace f4m_1406a9fb0 {
@@ -1313,48 +772,6 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *argument1)
   return;
 }
 }   // namespace f4m_1406a9fb0
-
-// @f4 0x1406aa030
-// BGSPackageDataLocationWrapper::InitItem   bgspackagedata.cpp:368
-namespace f4m_1406aa040 {
-// src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataLocationWrapper {
-public:
-    virtual void BGSPackageDataLocationWrapper_InitItem();  // vtable slot 1
-    virtual void BGSPackageDataLocationWrapper_Load();  // vtable slot 2
-    virtual bool BGSPackageDataLocationWrapper_Compare();  // vtable slot 4
-    virtual bool BGSPackageDataLocationWrapper_Validate();  // vtable slot 5
-    virtual void BGSPackageDataLocationWrapper_RemapInterruptData();  // vtable slot 6
-    virtual void BGSPackageDataLocationWrapper_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_InitItem()
-{
-}
-}   // namespace f4m_1406aa040
-
-// @f4 0x1406aa040
-// BGSPackageDataLocationWrapper::Load   bgspackagedata.cpp:376
-namespace f4m_1406aa050 {
-// src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataLocationWrapper {
-public:
-    virtual void BGSPackageDataLocationWrapper_InitItem();  // vtable slot 1
-    virtual void BGSPackageDataLocationWrapper_Load();  // vtable slot 2
-    virtual bool BGSPackageDataLocationWrapper_Compare();  // vtable slot 4
-    virtual bool BGSPackageDataLocationWrapper_Validate();  // vtable slot 5
-    virtual void BGSPackageDataLocationWrapper_RemapInterruptData();  // vtable slot 6
-    virtual void BGSPackageDataLocationWrapper_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_Load()
-{
-}
-}   // namespace f4m_1406aa050
 
 // @f4 0x1406aa050
 // BGSPackageDataLocationWrapper::Copy   bgspackagedata.cpp:380
@@ -1421,135 +838,6 @@ void __fastcall BGSPackageDataLocationWrapper_Copy(BGSPackageDataLocationWrapper
 }
 }   // namespace f4m_1406aa060
 
-// @f4 0x1406aa0f0
-// BGSPackageDataLocationWrapper::Compare   bgspackagedata.cpp:393
-namespace f4m_1406aa100 {
-// src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataLocationWrapper {
-public:
-    virtual void BGSPackageDataLocationWrapper_InitItem();  // vtable slot 1
-    virtual void BGSPackageDataLocationWrapper_Load();  // vtable slot 2
-    virtual bool BGSPackageDataLocationWrapper_Compare();  // vtable slot 4
-    virtual bool BGSPackageDataLocationWrapper_Validate();  // vtable slot 5
-    virtual void BGSPackageDataLocationWrapper_RemapInterruptData();  // vtable slot 6
-    virtual void BGSPackageDataLocationWrapper_InitLoadGame();  // vtable slot 9
-};
-
-// Always answers true for this class.
-bool BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_Compare()
-{
-    return true;
-}
-}   // namespace f4m_1406aa100
-
-// @f4 0x1406aa100
-// BGSPackageDataLocationWrapper::Validate   bgspackagedata.cpp:399
-namespace f4m_1406aa110 {
-// src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataLocationWrapper {
-public:
-    virtual void BGSPackageDataLocationWrapper_InitItem();  // vtable slot 1
-    virtual void BGSPackageDataLocationWrapper_Load();  // vtable slot 2
-    virtual bool BGSPackageDataLocationWrapper_Compare();  // vtable slot 4
-    virtual bool BGSPackageDataLocationWrapper_Validate();  // vtable slot 5
-    virtual void BGSPackageDataLocationWrapper_RemapInterruptData();  // vtable slot 6
-    virtual void BGSPackageDataLocationWrapper_InitLoadGame();  // vtable slot 9
-};
-
-// Always answers true for this class.
-bool BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_Validate()
-{
-    return true;
-}
-}   // namespace f4m_1406aa110
-
-// @f4 0x1406aa110
-// BGSPackageDataLocationWrapper::RemapInterruptData   bgspackagedata.cpp:406
-namespace f4m_1406aa120 {
-// src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataLocationWrapper {
-public:
-    virtual void BGSPackageDataLocationWrapper_InitItem();  // vtable slot 1
-    virtual void BGSPackageDataLocationWrapper_Load();  // vtable slot 2
-    virtual bool BGSPackageDataLocationWrapper_Compare();  // vtable slot 4
-    virtual bool BGSPackageDataLocationWrapper_Validate();  // vtable slot 5
-    virtual void BGSPackageDataLocationWrapper_RemapInterruptData();  // vtable slot 6
-    virtual void BGSPackageDataLocationWrapper_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_RemapInterruptData()
-{
-}
-}   // namespace f4m_1406aa120
-
-// @f4 0x1406aa120
-// BGSPackageDataLocationWrapper::SaveGame   bgspackagedata.cpp:410
-namespace f4m_1406aa130 {
-class PinnedArrayAllocator;
-void BGSAIWorldLocation_SaveLocation(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void BGSPackageDataLocationWrapper_SaveGame();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* allocator;
-};
-
-void PinnedArrayAllocatorFunctor::BGSPackageDataLocationWrapper_SaveGame()
-{
-    BGSAIWorldLocation_SaveLocation(allocator);
-}
-}   // namespace f4m_1406aa130
-
-// @f4 0x1406aa130
-// BGSPackageDataLocationWrapper::LoadGame   bgspackagedata.cpp:416
-namespace f4m_1406aa140 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-};
-
-unsigned __int64 BGSAIWorldLocation_LoadLocation(unsigned __int64);
-
-void BGSPackageDataLocationWrapper_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 r0 = BGSAIWorldLocation_LoadLocation(auiArg1);
-	unsigned __int64 v0 = r0;
-	apThis->u8 = v0;
-}
-}   // namespace f4m_1406aa140
-
-// @f4 0x1406aa160
-// BGSPackageDataLocationWrapper::InitLoadGame   bgspackagedata.cpp:422
-namespace f4m_1406aa170 {
-// src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataLocationWrapper {
-public:
-    virtual void BGSPackageDataLocationWrapper_InitItem();  // vtable slot 1
-    virtual void BGSPackageDataLocationWrapper_Load();  // vtable slot 2
-    virtual bool BGSPackageDataLocationWrapper_Compare();  // vtable slot 4
-    virtual bool BGSPackageDataLocationWrapper_Validate();  // vtable slot 5
-    virtual void BGSPackageDataLocationWrapper_RemapInterruptData();  // vtable slot 6
-    virtual void BGSPackageDataLocationWrapper_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_InitLoadGame()
-{
-}
-}   // namespace f4m_1406aa170
-
 // @f4 0x1406aa170
 // BGSPackageDataLocationWrapper::GetDescription   bgspackagedata.cpp:441
 namespace f4m_1406aa180 {
@@ -1571,179 +859,6 @@ extern "C" int BGSPackageDataLocationWrapper_GetDescription(Obj_1406aa180* self,
     return BSStringT_SPrintF(bsString, DAT_142ceec70, resolved);
 }
 }   // namespace f4m_1406aa180
-
-// @f4 0x1406aa1b0
-// BGSPackageDataLocationWrapper::QType   bgspackagedata.cpp:447
-namespace f4m_1406aa1c0 {
-class BSFixedString;
-extern BSFixedString kPackageDataLocationWrapperTypeName_f;
-
-class BGSPackageDataLocationWrapper {
-public:
-    virtual const BSFixedString& GetTypeName() const;
-};
-
-// src: RTTI identifies the class. The static fixed string names the package data type.
-const BSFixedString& BGSPackageDataLocationWrapper::GetTypeName() const
-{
-    return kPackageDataLocationWrapperTypeName_f;
-}
-}   // namespace f4m_1406aa1c0
-
-// @f4 0x1406aa1c0
-// BGSPackageDataLocationWrapper::AllocateLocation   bgspackagedata.cpp:456
-namespace f4m_1406aa1d0 {
-// BGSPackageDataLocationWrapper_AllocateLocation: calls virtual function 1 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_1406aa1d0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();  // 08
-};
-
-struct Object_1406aa1d0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_1406aa1d0* inner;  // 10
-
-    void BGSPackageDataLocationWrapper_AllocateLocation();
-};
-
-void Object_1406aa1d0::BGSPackageDataLocationWrapper_AllocateLocation()
-{
-    inner->Unk01();
-}
-}   // namespace f4m_1406aa1d0
-
-// @f4 0x1406aa1e0
-// BGSPackageDataLocationWrapper::GetAsPackageLocation   bgspackagedata.cpp:474
-namespace f4m_1406aa1f0 {
-class BGSPackageDataLocationWrapper;
-
-int BGSPackageDataLocationWrapper_GetAsPackageLocation(const BGSPackageDataLocationWrapper*)
-{
-    return 0;
-}
-}   // namespace f4m_1406aa1f0
-
-// @f4 0x1406aa1f0
-// BGSPackageDataLocationWrapper::IsRefAtLocation   bgspackagedata.cpp:462
-namespace f4m_1406aa200 {
-class FUN_1406aa200_Handler
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();    virtual bool Handle(void* value); // 0x28
-};
-
-// Reasoned: asks the handler at 0x10 (false without one; the first argument is not used).
-struct FUN_1406aa200_Owner
-{
-    bool BGSPackageDataLocationWrapper_IsRefAtLocation(void* unused, void* value);
-
-    uint8_t                 unk00[0x10];
-    FUN_1406aa200_Handler* handler; // 0x10
-};
-
-bool FUN_1406aa200_Owner::BGSPackageDataLocationWrapper_IsRefAtLocation(void* unused, void* value)
-{
-    if (handler)
-        return handler->Handle(value);
-    return false;
-}
-}   // namespace f4m_1406aa200
-
-// @f4 0x1406aa210
-// BGSPackageDataLocationWrapper::QTypeS   bgspackagedata.cpp:480
-namespace f4m_1406aa220 {
-extern void* kPackageDataLocationWrapperTypeName_f;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fd8.
-void* BGSPackageDataLocationWrapper_QTypeS()
-{
-    return &kPackageDataLocationWrapperTypeName_f;
-}
-}   // namespace f4m_1406aa220
-
-// @f4 0x1406aa220
-// BGSPackageDataTargetSelector::GetDescription   bgspackagedata.cpp:744
-namespace f4m_1406aa230 {
-void PackageTarget_GetDescription(void* selector);
-
-// src: RTTI (BGSPackageDataTargetSelector, virtual slot 10)
-class BGSPackageDataTargetSelector
-{
-public:
-    char pad00[0x10];
-    void* selector;   // 0x10
-
-    void BGSPackageDataTargetSelector_GetDescription();
-};
-
-// Forwards to PackageTarget_GetDescription for the selector, when there is one.
-void BGSPackageDataTargetSelector::BGSPackageDataTargetSelector_GetDescription()
-{
-    if (selector)
-        PackageTarget_GetDescription(selector);
-}
-}   // namespace f4m_1406aa230
-
-// @f4 0x1406aa240
-// BGSPackageDataTargetSelector::SaveGame   bgspackagedata.cpp:753
-namespace f4m_1406aa250 {
-// src: RTTI .?AVBGSPackageDataTargetSelector@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataTargetSelector {
-public:
-    virtual void BGSPackageDataTargetSelector_SaveGame();  // vtable slot 7
-    virtual void BGSPackageDataTargetSelector_LoadGame();  // vtable slot 8
-    virtual void BGSPackageDataTargetSelector_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataTargetSelector::BGSPackageDataTargetSelector_SaveGame()
-{
-}
-}   // namespace f4m_1406aa250
-
-// @f4 0x1406aa250
-// BGSPackageDataTargetSelector::LoadGame   bgspackagedata.cpp:760
-namespace f4m_1406aa260 {
-// src: RTTI .?AVBGSPackageDataTargetSelector@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataTargetSelector {
-public:
-    virtual void BGSPackageDataTargetSelector_SaveGame();  // vtable slot 7
-    virtual void BGSPackageDataTargetSelector_LoadGame();  // vtable slot 8
-    virtual void BGSPackageDataTargetSelector_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataTargetSelector::BGSPackageDataTargetSelector_LoadGame()
-{
-}
-}   // namespace f4m_1406aa260
-
-// @f4 0x1406aa260
-// BGSPackageDataTargetSelector::InitLoadGame   bgspackagedata.cpp:767
-namespace f4m_1406aa270 {
-// src: RTTI .?AVBGSPackageDataTargetSelector@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataTargetSelector {
-public:
-    virtual void BGSPackageDataTargetSelector_SaveGame();  // vtable slot 7
-    virtual void BGSPackageDataTargetSelector_LoadGame();  // vtable slot 8
-    virtual void BGSPackageDataTargetSelector_InitLoadGame();  // vtable slot 9
-};
-
-// Does nothing in this class.
-void BGSPackageDataTargetSelector::BGSPackageDataTargetSelector_InitLoadGame()
-{
-}
-}   // namespace f4m_1406aa270
 
 // @f4 0x1406aa270
 // BGSPackageDataTargetSelector::InternalLoad   bgspackagedata.cpp:496
@@ -1899,27 +1014,6 @@ void UnitTestBGSPackageDataFactory() {
 }
 }   // namespace f4m_1406aa350
 
-// @f4 0x1406aa5f0
-// <lambda_ab0418bf8f018c0182175bd83ff90201>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406aa600 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_ab0418bf_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406aa600
-
 // @f4 0x1406aa670
 // <lambda_7d4d007a422633b5a2e72a841c213770>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1406aa680 {
@@ -1940,72 +1034,6 @@ bool lambda_7d4d007a_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_1406aa680
-
-// @f4 0x1406aa720
-// <lambda_d1926287e9bff77933e08bbbd2c0a97b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406aa730 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_d1926287_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1406aa730
-
-// @f4 0x1406aa770
-// <lambda_d1926287e9bff77933e08bbbd2c0a97b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406aa780 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1926287(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1406aa780
 
 // @f4 0x1406aa7f0
 // <lambda_3afa466a32cbc75092a3ae7ac4f553b5>::operator()   bsqueuedresourcecollection.h:251
@@ -2756,71 +1784,6 @@ extern "C" void BGSAIWorldLocationFactory_DestroySafe(void* self)
 }
 }   // namespace f4m_1406ad9d0
 
-// @f4 0x1406adf90
-// BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,kPackageDataRefTypeName,0>::QData   bgsnamedpackagedata.h:387
-namespace f4m_1406adfa0 {
-// BGSPackageDataBasicTemplate_QData: returns the 32-bit handle at +0x18 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_1406adfa0 {
-    Handle_1406adfa0(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_1406adfa0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint32_t handle;  // 18
-
-    Handle_1406adfa0 BGSPackageDataBasicTemplate_QData();
-};
-
-Handle_1406adfa0 Object_1406adfa0::BGSPackageDataBasicTemplate_QData()
-{
-    return Handle_1406adfa0(handle);
-}
-}   // namespace f4m_1406adfa0
-
-// @f4 0x1406adfa0
-// BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle,PackageLocation,kPackageDataLocationTypeName>::QData   bgsnamedpackagedata.h:558
-namespace f4m_1406adfb0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* BGSPackageDataPointerTemplate_QData(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_1406adfb0
-
-// @f4 0x1406ae010
-// BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,kPackageDataRefTypeName,0>::QTypeS   bgsnamedpackagedata.h:383
-namespace f4m_1406ae020 {
-extern void* kPackageDataRefTypeName_f;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fa8.
-void* BGSPackageDataBasicTemplate_QTypeS()
-{
-    return &kPackageDataRefTypeName_f;
-}
-}   // namespace f4m_1406ae020
-
-// @f4 0x1406ae020
-// BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle,PackageLocation,kPackageDataLocationTypeName>::QTypeS   bgsnamedpackagedata.h:554
-namespace f4m_1406ae030 {
-extern void* kPackageDataLocationTypeName_f;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fc8.
-void* BGSPackageDataPointerTemplate_QTypeS()
-{
-    return &kPackageDataLocationTypeName_f;
-}
-}   // namespace f4m_1406ae030
-
 // @f4 0x142a56090
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a560a0 {
@@ -2852,28 +1815,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a560d0
-
-// @f4 0x142a560d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a560e0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a560e0
-
-// @f4 0x142a560e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a560f0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a560f0
 
 // @f4 0x142a560f0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -2934,18 +1875,6 @@ void init_TypeName() {
     atexit_f(destroy_TypeName);
 }
 }   // namespace f4m_142a56140
-
-// @f4 0x142a56190
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a561a0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a561a0
 
 // @f4 0x142a561a0
 // `dynamic initializer for 'autoRegBGSPackageDataBool''   bgspackagedata.cpp:532
@@ -3511,26 +2440,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bb8430
-
-// @f4 0x142bb8480
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bb8490 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142bb8490
-
-// @f4 0x142bb8490
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bb84a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142bb84a0
 
 // @f4 0x142bb84a0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

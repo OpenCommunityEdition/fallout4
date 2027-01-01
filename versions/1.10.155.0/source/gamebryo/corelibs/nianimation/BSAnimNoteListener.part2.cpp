@@ -6,64 +6,6 @@
 #include <float.h>
 #include <atomic>
 
-// @f4 0x141c26df0
-// BSAnimNoteListener::BSAnimNoteListener   bsanimnotelistener.cpp:31
-namespace f4m_141c26e00 {
-void* NiMalloc_f(size_t bytes);      // NiAlloc
-
-namespace BSAnimNoteListener
-{
-    struct BSAnimReceiverType;
-}
-
-// src: RTTI (vtable ??_7?$NiTMallocInterface@...)
-template <class T>
-class NiTMallocInterface
-{
-};
-
-// Gamebryo NiTArray (src: Gamebryo SDK layout): sizes are 16-bit.
-template <class T, class Allocator>
-class NiTArray
-{
-public:
-    NiTArray() throw()
-    {
-        maxSize = 0;
-        base = 0;
-        size = 0;
-        growBy = 1;
-        usedSize = 0;
-    }
-    virtual ~NiTArray() {}
-
-    T* base;            // 0x08
-    uint16_t maxSize;   // 0x10
-    uint16_t size;      // 0x12
-    uint16_t usedSize;  // 0x14
-    uint16_t growBy;    // 0x16
-};
-
-template <class T>
-class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >
-{
-public:
-    NiTPrimitiveArray() throw()
-        : NiTArray<T, NiTMallocInterface<T> >()
-    {
-    }
-    virtual ~NiTPrimitiveArray() {}
-};
-
-typedef NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType*> Array_141c26e00;
-
-Array_141c26e00* BSAnimNoteListener_ctor(Array_141c26e00* self)
-{
-    self->Array_141c26e00::NiTPrimitiveArray();
-    return self;
-}
-}   // namespace f4m_141c26e00
-
 // @f4 0x141c26e20
 // BSAnimNoteListener::~BSAnimNoteListener   bsanimnotelistener.cpp:35
 namespace f4m_141c26e30 {

@@ -1,19 +1,27 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSolverData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpConstraint;
 class __declspec(dllexport) hknpMxJacobianSorter;
+class __declspec(dllexport) hknpSolverData;
 struct __declspec(dllexport) hknpAddContactConstraintRangeCommand;
 class __declspec(dllexport) hknpSingleThreadedSolverData;
-class __declspec(dllexport) hknpSolverData;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
+#include "havok/physics/physics/dynamics/constraint/hknpconstraint.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpcollisionpair.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
 #include "havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpmxjacobiansorter.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
+#include "havok/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -25,6 +33,7 @@ class __declspec(dllexport) hknpSolverData;
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 
+unsigned char (*phkMath_max2_unsigned_char_unsigned_char)(unsigned char, unsigned char) = &hkMath::max2<unsigned char, unsigned char>;
 template void hkArrayUtil::construct<hknpSolverData::ThreadData>(hknpSolverData::ThreadData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpSolverData::ThreadData>(hknpSolverData::ThreadData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpCsAtomJacRange>(hknpCsAtomJacRange *, int, hkTrait::TraitBool<0>);
@@ -67,7 +76,3 @@ template int hkArrayBase<hknpSolverData::ThreadData>::getCapacity() const;
 template int hkArrayBase<hknpCsAtomJacRange>::getCapacity() const;
 template int hkArrayBase<hknpCsContactJacRange>::getCapacity() const;
 template void hkArray<hknpSolverData::ThreadData, hkContainerHeapAllocator>::setSize(int);
-
-#ifdef BETAVERSION
-unsigned char (*phkMath_max2_unsigned_char_unsigned_char)(unsigned char, unsigned char) = &hkMath::max2<unsigned char, unsigned char>;
-#endif

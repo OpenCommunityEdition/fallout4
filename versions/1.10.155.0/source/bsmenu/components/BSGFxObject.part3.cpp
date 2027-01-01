@@ -4,30 +4,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x1420f0680
-// BSGFxObject::BSGFxObjectInit::BSGFxObjectInit   bsgfxobject.cpp:26
-namespace f4m_1420f0690 {
-void BSFixedStringCS_ctor(void* str, const char* text); // constructs a fixed string
-
-// src: reasoned
-struct NamedValue_1420f0690
-{
-    NamedValue_1420f0690(const char* name, void* object, uint32_t value);
-
-    uint8_t  name[8]; // 0x00
-    void*    object;  // 0x08
-    uint32_t value;   // 0x10
-};
-
-// Constructor.
-NamedValue_1420f0690::NamedValue_1420f0690(const char* n, void* o, uint32_t v)
-{
-    BSFixedStringCS_ctor(name, n);
-    object = o;
-    value = v;
-}
-}   // namespace f4m_1420f0690
-
 // @f4 0x1420f06c0
 // BSGFxObject::BSGFxObject   bsgfxobject.cpp:31
 namespace f4m_1420f06d0 {
@@ -307,127 +283,6 @@ public:
 BSGFxObject::BSGFxObject(const BSFixedStringCS& text) : Value(text.QString()) {}
 }   // namespace f4m_1420f0880
 
-// @f4 0x1420f0a50
-// BSGFxObject::Invoke   bsgfxobject.cpp:310
-namespace f4m_1420f0a60 {
-void Value_ObjectInterface_Invoke(void* a, void* b, void* c, void* d, void* e, uint64_t f, bool g);
-
-struct Object_1420f0a60
-{
-    void BSGFxObject_Invoke(void* a, void* b, void* c, uint32_t d);
-
-    void*    unk00; // 0x00
-    uint32_t flags; // 0x08
-    void*    unk10; // 0x10
-};
-
-void Object_1420f0a60::BSGFxObject_Invoke(void* a, void* b, void* c, uint32_t d)
-{
-    Value_ObjectInterface_Invoke(unk00, unk10, b, a, c, d, (flags & 0x8f) == 10);
-}
-}   // namespace f4m_1420f0a60
-
-// @f4 0x1420f0a90
-// BSGFxObject::Invoke   bsgfxobject.cpp:316
-namespace f4m_1420f0aa0 {
-void Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSGFxObject_Invoke_2(char* arg0, char* arg1, char* arg2)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value3 = *reinterpret_cast<char**>(arg0);
-    uint32_t value4 = value1 & 0x8f;
-    bool value5 = value4 == 0xA;
-    Value_ObjectInterface_Invoke(value3, value2, arg2, arg1, 0, 0, value5);
-}
-}   // namespace f4m_1420f0aa0
-
-// @f4 0x1420f0ad0
-// BSGFxObject::HasMember   bsgfxobject.cpp:322
-namespace f4m_1420f0ae0 {
-void Value_ObjectInterface_HasMember(void* first, void* second, void* arg, bool kind);
-
-// Reasoned: forwards with whether the masked type (0x08 & 0x8f) is 10.
-struct FUN_1420f0ae0_Object
-{
-    void BSGFxObject_HasMember(void* arg);
-
-    void*    first;  // 0x00
-    uint32_t flags;  // 0x08
-    void*    second; // 0x10
-};
-
-void FUN_1420f0ae0_Object::BSGFxObject_HasMember(void* arg)
-{
-    Value_ObjectInterface_HasMember(first, second, arg, (flags & 0x8f) == 0xa);
-}
-}   // namespace f4m_1420f0ae0
-
-// @f4 0x1420f0b00
-// BSGFxObject::GetMember   bsgfxobject.cpp:327
-namespace f4m_1420f0b10 {
-struct Object {
-    void* unknown000;
-    uint32_t unknown008;
-    uint8_t unknown00c[4];
-    void* unknown010;
-};
-
-void Value_ObjectInterface_GetMember(void* object, void* target, void* source, void* context, bool condition);
-
-void BSGFxObject_GetMember(Object* object, void* source, void* context)
-{
-    uint32_t flags = object->unknown008;
-    void* destination = object->unknown010;
-    void* target = object->unknown000;
-    Value_ObjectInterface_GetMember(target, destination, source, context, (flags & 0x8f) == 0xa);
-}
-}   // namespace f4m_1420f0b10
-
-// @f4 0x1420f0b40
-// BSGFxObject::SetMember   bsgfxobject.cpp:332
-namespace f4m_1420f0b50 {
-struct Object {
-    void* unknown000;
-    uint32_t unknown008;
-    uint8_t unknown00c[4];
-    void* unknown010;
-};
-
-void Value_ObjectInterface_SetMember(void* object, void* target, void* source, void* context, bool condition);
-
-void BSGFxObject_SetMember(Object* object, void* source, void* context)
-{
-    uint32_t flags = object->unknown008;
-    void* destination = object->unknown010;
-    void* target = object->unknown000;
-    Value_ObjectInterface_SetMember(target, destination, source, context, (flags & 0x8f) == 0xa);
-}
-}   // namespace f4m_1420f0b50
-
-// @f4 0x1420f0b80
-// BSGFxObject::SetMember   bsgfxobject.cpp:337
-namespace f4m_1420f0b90 {
-struct Object {
-    void* unknown000;
-    uint32_t unknown008;
-    uint8_t unknown00c[4];
-    void* unknown010;
-};
-
-void Value_ObjectInterface_SetMember(void* object, void* target, void* source, void* context, bool condition);
-
-void BSGFxObject_SetMember_2(Object* object, void* source, void* context)
-{
-    uint32_t flags = object->unknown008;
-    void* destination = object->unknown010;
-    void* target = object->unknown000;
-    Value_ObjectInterface_SetMember(target, destination, source, context, (flags & 0x8f) == 0xa);
-}
-}   // namespace f4m_1420f0b90
-
 // @f4 0x1420f0bc0
 // BSGFxObject::GetArraySize   bsgfxobject.cpp:342
 namespace f4m_1420f0bd0 {
@@ -647,18 +502,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* path)
 }
 }   // namespace f4m_1420f0dc0
 
-// @f4 0x1420f0df0
-// BSGFxObject::GetMemberObjectByPath   bsgfxobject.cpp:139
-namespace f4m_1420f0e00 {
-void BSGFxObject_AcquireFlashObjectByMemberName(void*, void*);
-
-void* BSGFxObject_GetMemberObjectByPath(void* apArg1, void* apArg2)
-{
-    BSGFxObject_AcquireFlashObjectByMemberName(apArg2, apArg1);
-    return apArg2;
-}
-}   // namespace f4m_1420f0e00
-
 // @f4 0x1420f0e90
 // BSGFxObject::GetMemberBool   bsgfxobject.cpp:149
 namespace f4m_1420f0ea0 {
@@ -854,29 +697,6 @@ void BSGFxObject_SetMemberUInt(GFxValue* thisPtr, const char* apMemberName, unsi
         Value_ObjectInterface_ObjectRelease(newValue.pObjectInterface, &newValue, newValue.mValue.pData);
 }
 }   // namespace f4m_1420f1210
-
-// @f4 0x1420f1390
-// BSGFxObject::GetParentMovie   bsgfxobject.cpp:238
-namespace f4m_1420f13a0 {
-struct Inner_1420f13a0
-{
-    uint8_t unk00[0x8];
-    void* value; // 0x08
-};
-
-struct Object_1420f13a0
-{
-    void* BSGFxObject_GetParentMovie() const;
-
-    Inner_1420f13a0* inner; // 0x00
-};
-
-// Returns the inner object's value.
-void* Object_1420f13a0::BSGFxObject_GetParentMovie() const
-{
-    return inner->value;
-}
-}   // namespace f4m_1420f13a0
 
 // @f4 0x1420f1530
 // BSGFxObject::AcquireFlashObjectByPath   bsgfxobject.cpp:363

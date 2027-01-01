@@ -142,38 +142,6 @@ void DDS_DDSDescr_CalcShifts(BitWidths_142420750* self)
 }
 }   // namespace f4m_142420750
 
-// @f4 0x142420ae0
-// Scaleform::Render::DDS::DDSFileImageSource::GetMipmapCount   dds_imagereader.cpp:168
-namespace f4m_142420af0 {
-struct Record_142420af0
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-};
-int DDS_DDSFileImageSource_GetMipmapCount(const Record_142420af0* record)
-{
-    return record->unk4c;
-}
-}   // namespace f4m_142420af0
-
 // @f4 0x142420af0
 // Scaleform::Render::DDS::Image_ParseDDSHeader   dds_imagereader.cpp:183
 namespace f4m_142420b00 {

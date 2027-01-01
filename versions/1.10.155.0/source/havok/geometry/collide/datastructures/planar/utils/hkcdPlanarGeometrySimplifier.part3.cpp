@@ -434,77 +434,6 @@ void hkndPlanarSimplificationImpl::Simplifier::extractBoundaryPlanes(PlaneId sup
 }
 }   // namespace f4m_141fefeb0
 
-// @f4 0x141ff0860
-// hkndPlanarSimplificationImpl::Simplifier::~Simplifier
-namespace f4m_141ff0870 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
-    void* m30; // +0x30
-    int m38; // +0x38
-    int m3c; // +0x3c
-    unsigned char m40; // +0x40
-    uint8_t pad41[0x2f];
-    unsigned char m70; // +0x70
-    uint8_t pad71[0x2f];
-    unsigned char ma0; // +0xa0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void* hkcdPlanarGeometry_dtor(void*);
-void* hkcdPlanarSolid_dtor(void*);
-void* hkcdConvexCellsTree_dtor(void*);
-
-void hkndPlanarSimplificationImpl_Simplifier_dtor(Object* apArg1)
-{
-    hkcdConvexCellsTree_dtor(&apArg1->ma0);
-    hkcdPlanarSolid_dtor(&apArg1->m70);
-    hkcdPlanarGeometry_dtor(&apArg1->m40);
-    int value4 = apArg1->m3c;
-    apArg1->m38 = 0;
-    if (value4 >= 0)
-    {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m30, (value4 & 0x3fffffff) * 4);
-    }
-    apArg1->m30 = 0;
-    apArg1->m3c = 0x80000000;
-    int value6 = (&apArg1->m2c)[0];
-    apArg1->m28 = 0;
-    if (value6 >= 0)
-    {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value6 & 0x3fffffff) * 4);
-    }
-    apArg1->m20 = 0;
-    (&apArg1->m2c)[0] = 0x80000000;
-    int value8 = apArg1->m1c;
-    apArg1->m18 = 0;
-    if (value8 >= 0)
-    {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value8 & 0x3fffffff) * 8);
-    }
-    apArg1->m1c = 0x80000000;
-    (&apArg1->m10)[0] = 0;
-}
-}   // namespace f4m_141ff0870
-
 // @f4 0x141ff0e00
 // hkndPlanarSimplificationImpl::EdgePolyPair::edgeLess   hkcdplanargeometrysimplifier.cpp:81
 namespace f4m_141ff0e10 {
@@ -513,25 +442,3 @@ bool hkndPlanarSimplificationImpl_EdgePolyPair_edgeLess(const unsigned* left, co
     return (*left & ~(1u << 28)) < (*right & ~(1u << 28));
 }
 }   // namespace f4m_141ff0e10
-
-// @f4 0x141ff0f40
-// hkndPlanarSimplificationImpl::PolyMtlPair::less   hkcdplanargeometrysimplifier.cpp:57
-namespace f4m_141ff0f50 {
-struct Entry_141ff0f50 { unsigned key, index; };
-
-bool hkndPlanarSimplificationImpl_PolyMtlPair_less(const Entry_141ff0f50* left, const Entry_141ff0f50* right)
-{
-    return left->key < right->key || (left->key == right->key && left->index < right->index);
-}
-}   // namespace f4m_141ff0f50
-
-// @f4 0x141ff0f60
-// hkndPlanarSimplificationImpl::EdgePolyPair::polyLess   hkcdplanargeometrysimplifier.cpp:75
-namespace f4m_141ff0f70 {
-struct Entry_141ff0f70 { unsigned char unknown[4]; unsigned key; };
-
-bool hkndPlanarSimplificationImpl_EdgePolyPair_polyLess(const Entry_141ff0f70* left, const Entry_141ff0f70* right)
-{
-    return left->key < right->key;
-}
-}   // namespace f4m_141ff0f70

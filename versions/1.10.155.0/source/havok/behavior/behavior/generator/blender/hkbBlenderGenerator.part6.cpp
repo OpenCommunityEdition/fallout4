@@ -445,30 +445,6 @@ void hkbBlenderGenerator::deactivate(const hkbContext& context) {
 }
 }   // namespace f4m_1418cbb50
 
-// @f4 0x1418cbbe0
-// hkbBlenderGenerator::getMaxNumChildren   hkbblendergenerator.cpp:349
-namespace f4m_1418cbbf0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa8];
-    int ma8; // +0xa8
-    uint8_t padac[0x28];
-    int md4; // +0xd4
-};
-
-
-int hkbBlenderGenerator_getMaxNumChildren(Object* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 1) != 0)
-    {
-        return apArg1->md4;
-    }
-    return apArg1->ma8;
-}
-}   // namespace f4m_1418cbbf0
-
 // @f4 0x1418cbc00
 // hkbBlenderGenerator::getChildren   hkbblendergenerator.cpp:361
 namespace f4m_1418cbc10 {
@@ -636,72 +612,6 @@ void hkbBlenderGenerator_generate(const hkbBlenderGenerator& gen, const Context_
     hkbBlenderGeneratorUtils::generateInternal(gen, childOutputs, output, *(const hkQsTransformf*)((char*)tracks->header + tracks->header->dataOffset), (const hkaSkeleton*)skeleton, skeleton->referencePose);
 }
 }   // namespace f4m_1418cbef0
-
-// @f4 0x1418ccc70
-// hkbBlenderGenerator::setLocalTime   hkbblendergenerator.cpp:313
-namespace f4m_1418ccc80 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-};
-
-
-void hkbBlenderGenerator_setLocalTime(Object* apArg1)
-{
-    apArg1->vf25();
-}
-}   // namespace f4m_1418ccc80
-
-// @f4 0x1418ccc80
-// hkbBlenderGenerator::startEcho   hkbblendergenerator.cpp:452
-namespace f4m_1418ccc90 {
-class hkbBlenderGenerator
-{
-public:
-    virtual void startEcho(float echoDuration);
-
-    char m_generatorBase[0xCC];
-    int m_numActiveChildren;
-    short m_beginIntervalIndex;
-    short m_endIntervalIndex;
-    bool m_initSync;
-    bool m_doSubtractiveBlend;
-};
-
-// Echoes are not blended: just resync the children on the next update.
-// src: PC_PDB_2019 0x1418ccc90
-void hkbBlenderGenerator::startEcho(float echoDuration)
-{
-    m_initSync = true;
-}
-}   // namespace f4m_1418ccc90
 
 // @f4 0x1418ccc90
 // hkbBlenderGenerator::setGenerator   hkbblendergenerator.cpp:473
@@ -914,78 +824,6 @@ BlenderGenerator::BlenderGenerator(FinishFlag flag)
         type = 3;
 }
 }   // namespace f4m_1418cd540
-
-// @f4 0x1418cd5b0
-// hkbBehaviorGraph::accessSyncInfo<0>   hkbbehaviorgraph.inl:246
-namespace f4m_1418cd5c0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
-
-class hkbGeneratorSyncInfo
-{
-public:
-    hkbGeneratorSyncInfo() throw();
-    static void* operator new(size_t nbytes) throw()
-    {
-        return hkMemoryRouter::getInstance().heap().blockAlloc((int)nbytes);
-    }
-    static void operator delete(void*, size_t) {}
-
-    char pad00[0xa8];
-};
-
-class hkbNode
-{
-public:
-    char pad00[0x78];
-};
-
-class hkbGenerator : public hkbNode
-{
-public:
-    hkbGeneratorSyncInfo* m_syncInfo;   // 0x78
-    char pad80[8];
-};
-
-class hkbBehaviorGraph : public hkbGenerator
-{
-public:
-    hkbNode* getNodeClone(hkbNode* node) const throw();
-
-    template <int N>
-    hkbGeneratorSyncInfo& accessSyncInfo(const hkbGenerator* gen);
-
-    char pad88[0x1b0 - 0x88];
-};
-
-// src: PC_PDB_2019 0x1418cd5c0
-template <>
-hkbGeneratorSyncInfo& hkbBehaviorGraph::accessSyncInfo<0>(const hkbGenerator* gen)
-{
-    hkbGenerator* clone = static_cast<hkbGenerator*>(getNodeClone(const_cast<hkbGenerator*>(gen)));
-    if (!clone->m_syncInfo)
-        clone->m_syncInfo = new hkbGeneratorSyncInfo();
-    return *clone->m_syncInfo;
-}
-}   // namespace f4m_1418cd5c0
 
 // @f4 0x1418cd610
 // hkAlgorithm::bubbleSort<short,LessThan>   hksort.inl:250

@@ -16,12 +16,22 @@ class __declspec(dllexport) ActorState;
 namespace CombatMathUtilities { class __declspec(dllexport) ShapeCollection; }
 namespace CombatMathUtilities { class __declspec(dllexport) Shape; }
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"

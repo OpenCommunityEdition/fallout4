@@ -183,21 +183,6 @@ void bhkNPCollisionObject::ReleaseSystemInstance()
 }
 }   // namespace f4m_141d81840
 
-// @f4 0x141d81870
-// bhkNPCollisionObject::LockMotionImpl   bhknpcollisionobject.cpp:1193
-namespace f4m_141d81880 {
-// src: RTTI - bhkNPCollisionObject vtable slot 44 (LockMotionImpl)
-// Tail-call the base implementation with motion type 2.
-struct BhkNpcSelf {
-    void bhkNPCollisionObject_SetMotionType(int motionType);
-};
-
-void bhkNPCollisionObject_LockMotionImpl(BhkNpcSelf* self)
-{
-    self->bhkNPCollisionObject_SetMotionType(2);
-}
-}   // namespace f4m_141d81880
-
 // @f4 0x141d81880
 // bhkNPCollisionObjectUnlinked::LinkExtraData::~LinkExtraData   bhknpcollisionobject.cpp:1081
 namespace f4m_141d81890 {
@@ -772,19 +757,6 @@ void bhkNPCollisionProxyObject::LockMotionImpl() {
     lock.Leave();
 }
 }   // namespace f4m_141d81eb0
-
-// @f4 0x141d81f80
-// CreateNS_bhkNPCollisionObject::Create   bhknpcollisionobject.cpp:141
-namespace f4m_141d81f90 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void bhkNPCollisionObject_CreateObject();
-
-void CreateNS_bhkNPCollisionObject_Create(void)
-{
-    bhkNPCollisionObject_CreateObject();
-    return;
-}
-}   // namespace f4m_141d81f90
 
 // @f4 0x141d81fe0
 // <lambda_d03840807b42757dc47c0247dac6f857>::operator()   bhknpcollisionobject.cpp:1181

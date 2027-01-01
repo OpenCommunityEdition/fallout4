@@ -16,18 +16,6 @@
 #include <cstdint>
 #include <emmintrin.h>
 
-// @f4 0x14005b720
-// hkMath::clamp<int,int,int>   hkssemathfuncs.inl:889
-namespace f4m_14005b720 {
-// src: signed comparisons bound the input to the supplied minimum and maximum.
-int ClampSignedInteger(int value, int minimum, int maximum)
-{
-    if (value < minimum)
-        return minimum;
-    return value > maximum ? maximum : value;
-}
-}   // namespace f4m_14005b720
-
 // @f4 0x14005b740
 // CellHfCollision::CellHfCollision   cellhfcollision.cpp:70
 namespace f4m_14005b740 {
@@ -1065,38 +1053,6 @@ void hkObjectResource_stealContents(uint64_t arg1)
 }
 }   // namespace f4m_14005d8b0
 
-// @f4 0x14005dd20
-// `anonymous namespace'::hknpBSHeightFieldShape::hknpBSHeightFieldShape   cellhfcollision.cpp:33
-namespace f4m_14005dd20 {
-extern "C" {
-void hknpHeightFieldShape_ctor(void* shape, const void* config);
-void hknpHeightFieldShape_buildMinMaxTree(void* shape);
-extern const uintptr_t DAT_142c4cc98[];
-}
-
-// src: hknpBSHeightFieldShape vtable; initializes the height field shape.
-void* InitializeBSHeightFieldShape(void* shape, const void* config,
-                                   const void* heights, const void* materials,
-                                   float heightScale)
-{
-    uint8_t* object = static_cast<uint8_t*>(shape);
-    const uint8_t* settings = static_cast<const uint8_t*>(config);
-
-    hknpHeightFieldShape_ctor(shape, config);
-    const uintptr_t* vtable = DAT_142c4cc98;
-    *reinterpret_cast<float*>(object + 0x104) = heightScale;
-    *reinterpret_cast<const uintptr_t**>(object) = vtable;
-    *reinterpret_cast<const void**>(object + 0xf0) = heights;
-    *reinterpret_cast<const void**>(object + 0xf8) = materials;
-    *reinterpret_cast<uint32_t*>(object + 0x108) =
-        *reinterpret_cast<const uint32_t*>(settings + 0x20);
-    *reinterpret_cast<uint32_t*>(object + 0x100) =
-        *reinterpret_cast<const uint32_t*>(settings + 0x24) - 1;
-    hknpHeightFieldShape_buildMinMaxTree(shape);
-    return shape;
-}
-}   // namespace f4m_14005dd20
-
 // @f4 0x14005de80
 // hknpPhysicsSystemData::hknpPhysicsSystemData   hknpphysicssystem.h:30
 namespace f4m_14005de80 {
@@ -1160,71 +1116,6 @@ Object* hknpPhysicsSystemData_ctor(Object* apThis)
 }
 }   // namespace f4m_14005de80
 
-// @f4 0x14005e890
-// `anonymous namespace'::hknpBSHeightFieldShape::~hknpBSHeightFieldShape   cellhfcollision.cpp:38
-namespace f4m_14005e890 {
-struct Member30
-{
-	char data[0x80];
-};
-
-struct Memberb0
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	Member30 k30;
-	Memberb0 kb0;
-};
-extern void* DAT_142c4cc98[];
-void hknpMinMaxQuadTree_dtor(void* apThis);
-void hknpSparseCompactMap_dtor(void* apThis);
-void hknpShape_dtor(Object* apThis);
-
-void hknpBSHeightFieldShape_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c4cc98;
-	hknpMinMaxQuadTree_dtor(&apThis->kb0);
-	hknpSparseCompactMap_dtor(&apThis->k30);
-	hknpShape_dtor(apThis);
-}
-}   // namespace f4m_14005e890
-
-// @f4 0x14005e930
-// hknpCompositeShape::~hknpCompositeShape
-namespace f4m_14005e930 {
-extern "C" {
-    void hknpSparseCompactMap_dtor(void* a);
-    void* hknpShape_dtor(void* a);
-}
-
-void* hknpCompositeShape_dtor(char* self)
-{
-    hknpSparseCompactMap_dtor(self + 0x30);
-    return hknpShape_dtor(self);
-}
-}   // namespace f4m_14005e930
-
-// @f4 0x14005e9b0
-// hknpHeightFieldShape::~hknpHeightFieldShape
-namespace f4m_14005e9b0 {
-extern "C" {
-    void hknpMinMaxQuadTree_dtor(void* a);
-    void hknpSparseCompactMap_dtor(void* a);
-    void* hknpShape_dtor(void* a);
-}
-void* hknpHeightFieldShape_dtor(char* self)
-{
-    hknpMinMaxQuadTree_dtor(self + 0xb0);
-    hknpSparseCompactMap_dtor(self + 0x30);
-    return hknpShape_dtor(self);
-}
-}   // namespace f4m_14005e9b0
-
 // @f4 0x14005ef20
 // CellHfCollision::`scalar deleting destructor'
 namespace f4m_14005ef20 {
@@ -1259,59 +1150,6 @@ void* DestroyCellHfCollision(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_14005ef20
-
-// @f4 0x14005f080
-// `anonymous namespace'::hknpBSHeightFieldShape::`scalar deleting destructor'
-namespace f4m_14005f080 {
-extern uint8_t DAT_142c4cc98;
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct Vtable_14005f080 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
-};
-
-struct TlsBlock_14005f080 {
-    uint8_t unk00[0x58];
-    Vtable_14005f080* unk58;
-};
-
-struct Object_14005f080 {
-    void* vtable;              
-    uint16_t unk08;
-    uint16_t unk0a;
-    uint8_t unk0c[0x24];
-    uint8_t unk30[0x80];
-    uint8_t unkB0[0x60];
-};
-
-void hknpMinMaxQuadTree_dtor(void* object);
-void hknpSparseCompactMap_dtor(void* object);
-void hknpShape_dtor(void* object);
-
-Object_14005f080* hknpBSHeightFieldShape_scalar_deleting_destructor(Object_14005f080* object, uint32_t flags)
-{
-    object->vtable = (void*)&DAT_142c4cc98;
-    hknpMinMaxQuadTree_dtor(object->unkB0);
-    hknpSparseCompactMap_dtor(object->unk30);
-    hknpShape_dtor(object);
-
-    if (flags & 1)
-    {
-        uint32_t size = 0x110;
-        uint16_t stored = object->unk0a;
-        if (stored != 0xffff)
-            size = stored;
-
-        TlsBlock_14005f080* tls = (TlsBlock_14005f080*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Vtable_14005f080* vt = tls->unk58;
-        vt->unk10(object, size);
-    }
-
-    return object;
-}
-}   // namespace f4m_14005f080
 
 // @f4 0x14005f280
 // hknpPhysicsSystemData::`scalar deleting destructor'
@@ -1361,98 +1199,6 @@ void NiSinCos(float fRadians, float& fSin, float& fCos)
     fCos = cosf(fRadians);
 }
 }   // namespace f4m_14005f580
-
-// @f4 0x14005f600
-// NiAVObject::SetCollisionObject   niavobject.inl:439
-namespace f4m_14005f600 {
-struct RefTarget_14005f600
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140(void* owner);
-
-    long refCount;
-    void* owner;
-};
-
-struct Owner_14005f600
-{
-    uint8_t unk000[0x100];
-    RefTarget_14005f600* target;
-};
-
-void NiAVObject_SetCollisionObject(Owner_14005f600* owner, RefTarget_14005f600* incoming)
-{
-    RefTarget_14005f600* previous = owner->target;
-
-    if (previous != incoming)
-    {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-
-        owner->target = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->unk08();
-    }
-
-    RefTarget_14005f600* target = owner->target;
-    if (target != 0 && target->owner != owner)
-        target->unk140(owner);
-}
-}   // namespace f4m_14005f600
-
-// @f4 0x14005fdd0
-// `anonymous namespace'::hknpBSHeightFieldShape::calcSize   cellhfcollision.cpp:40
-namespace f4m_14005fdd0 {
-struct Obj_14005fdd0
-{
-    int hknpBSHeightFieldShape_calcSize();
-};
-
-int Obj_14005fdd0::hknpBSHeightFieldShape_calcSize()
-{
-    return 0x110;
-}
-}   // namespace f4m_14005fdd0
 
 // @f4 0x140060870
 // `anonymous namespace'::hknpBSHeightFieldShape::getQuadInfoAt   cellhfcollision.cpp:43
@@ -1555,52 +1301,3 @@ void hknpShape_setProperty(void* self, uint16_t index, void* value)
     hkRefCountedProperties_addPropertyInternal(*(void**)((uint8_t*)self + 0x20), index, value, 0);
 }
 }   // namespace f4m_140060d70
-
-// @f4 0x1429a2e00
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a2e10 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a2e10
-
-// @f4 0x1429a2e20
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a2e30 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458cf184;
-extern "C" float DAT_1458cf188;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458cf184 = v;
-    DAT_1458cf188 = v;
-}
-}   // namespace f4m_1429a2e30
-
-// @f4 0x1429a2e50
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a2e60 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458cf174;
-extern "C" float DAT_1458cf178;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458cf174 = v;
-    DAT_1458cf178 = v;
-}
-}   // namespace f4m_1429a2e60

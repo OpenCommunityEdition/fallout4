@@ -15,94 +15,6 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416eef50
-// IndividualClipAnimationSpeedContour::IndividualClipAnimationSpeedContour   animationspeedinformationconcreteclasses.cpp:51
-namespace f4m_1416eef60 {
-void AnimationSpeedContour_ctor(void* contour) throw();     // AnimationSpeedContour constructor
-void BSFixedString_ctor(void* string) throw();      // BSFixedString default constructor
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-// src: RTTI
-class BSFixedString {
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    const char* data;
-};
-
-// src: RTTI (base of IndividualClipAnimationSpeedContour; its constructor is not bound yet)
-class __declspec(novtable) AnimationSpeedContour {
-public:
-    AnimationSpeedContour() { AnimationSpeedContour_ctor(this); }
-    virtual ~AnimationSpeedContour();
-
-    // set up by the out-of-line constructor
-    uint32_t refCount;                 // 08
-    BSTArrayHeapAllocator firstItems;  // 10
-    BSTArrayBase firstCount;           // 20
-    BSTArrayHeapAllocator secondItems; // 28
-    BSTArrayBase secondCount;          // 38
-    const char* name;                  // 40 (BSFixedString)
-    const char* typeName;              // 48 (BSFixedString)
-    uint32_t index;                    // 50
-    uint32_t flags;                    // 54
-};
-
-// src: RTTI
-class IndividualClipAnimationSpeedContour : public AnimationSpeedContour {
-public:
-    IndividualClipAnimationSpeedContour();
-    virtual ~IndividualClipAnimationSpeedContour();
-
-    float speedMin;
-    float speedMax;
-    float speedScale;
-    BSFixedString clipName;
-    uint32_t clipIndex;
-};
-
-// src: RTTI (class name and vtable)
-IndividualClipAnimationSpeedContour::IndividualClipAnimationSpeedContour()
-    : speedMin(NiPoint3_ZERO), speedMax(DAT_145c08da4), speedScale(DAT_145c08da8), clipIndex(0)
-{
-}
-}   // namespace f4m_1416eef60
-
-// @f4 0x1416eefb0
-// IndividualClipAnimationSpeedContour::~IndividualClipAnimationSpeedContour   animationspeedinformationconcreteclasses.cpp:55
-namespace f4m_1416eefc0 {
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t AnimationSpeedContour_dtor(uint64_t);
-
-extern unsigned char DAT_142dc1490[];
-
-uint64_t IndividualClipAnimationSpeedContour_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x68) - 0x68) = reinterpret_cast<uintptr_t>(DAT_142dc1490);
-    BSFixedString_dtor((arg1 + 0x68));
-    return AnimationSpeedContour_dtor(arg1);
-}
-}   // namespace f4m_1416eefc0
-
-// @f4 0x1416ef3e0
-// IndividualClipAnimationSpeedContour::GetContourTypeImpl   animationspeedinformationconcreteclasses.cpp:161
-namespace f4m_1416ef3f0 {
-extern char IndividualClipAnimationSpeedContourNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* IndividualClipAnimationSpeedContour_GetContourTypeImpl() const;
-};
-
-const void* BGSProcedureRangeExecState::IndividualClipAnimationSpeedContour_GetContourTypeImpl() const
-{
-    return &IndividualClipAnimationSpeedContourNameSC_f;
-}
-}   // namespace f4m_1416ef3f0
-
 // @f4 0x1416ef3f0
 // IndividualClipAnimationSpeedContour::LoadBinaryImpl   animationspeedinformationconcreteclasses.cpp:168
 namespace f4m_1416ef400 {
@@ -283,23 +195,6 @@ SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
 }
 }   // namespace f4m_1416ef4f0
 
-// @f4 0x1416efc10
-// SpeedSampledAnimationSpeedContour::GetContourTypeImpl   animationspeedinformationconcreteclasses.cpp:346
-namespace f4m_1416efc20 {
-extern char SpeedSampledAnimationSpeedContourNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* SpeedSampledAnimationSpeedContour_GetContourTypeImpl() const;
-};
-
-const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetContourTypeImpl() const
-{
-    return &SpeedSampledAnimationSpeedContourNameSC_f;
-}
-}   // namespace f4m_1416efc20
-
 // @f4 0x1416efc20
 // SpeedSampledAnimationSpeedContour::LoadBinaryImpl   animationspeedinformationconcreteclasses.cpp:353
 namespace f4m_1416efc30 {
@@ -441,53 +336,6 @@ CollectionAnimationSpeedContour::CollectionAnimationSpeedContour() throw()
 }
 }   // namespace f4m_1416efd30
 
-// @f4 0x1416efd70
-// CollectionAnimationSpeedContour::~CollectionAnimationSpeedContour   animationspeedinformationconcreteclasses.cpp:408
-namespace f4m_1416efd80 {
-struct Member58
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x50];
-	Member58 k58;
-};
-extern void* DAT_142dc1500[];
-void BSTArray_dtor_2(void* apThis);
-void AnimationSpeedContour_dtor(Object* apThis);
-
-void CollectionAnimationSpeedContour_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142dc1500;
-	BSTArray_dtor_2(&apThis->k58);
-	AnimationSpeedContour_dtor(apThis);
-}
-}   // namespace f4m_1416efd80
-
-// @f4 0x1416efdb0
-// CollectionAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionImpl   animationspeedinformationconcreteclasses.cpp:446
-namespace f4m_1416efdc0 {
-struct SpeedContour {
-    char base[0x70];
-    bool useAlternateContour;
-};
-
-extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForDirectionCont(SpeedContour*, void*, void*, void*, void*, void*);
-extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourH(SpeedContour*, void*, void*, void*, void*, void*);
-
-void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl(SpeedContour* contour, void* context, void* input,
-                    void* output, void* state, void* extraData)
-{
-    if (contour->useAlternateContour)
-        return CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForDirectionCont(contour, context, input, output, state, extraData);
-
-    return CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourH(contour, context, input, output, state, extraData);
-}
-}   // namespace f4m_1416efdc0
-
 // @f4 0x1416efdf0
 // CollectionAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl   animationspeedinformationconcreteclasses.cpp:454
 namespace f4m_1416efe00 {
@@ -540,23 +388,6 @@ bool Evaluate(CollectionAnimationSpeedContour* collection, float time, void* con
     return result;
 }
 }   // namespace f4m_1416efe00
-
-// @f4 0x1416f02c0
-// CollectionAnimationSpeedContour::GetContourTypeImpl   animationspeedinformationconcreteclasses.cpp:525
-namespace f4m_1416f02d0 {
-extern char CollectionAnimationSpeedContourNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* CollectionAnimationSpeedContour_GetContourTypeImpl() const;
-};
-
-const void* BGSProcedureRangeExecState::CollectionAnimationSpeedContour_GetContourTypeImpl() const
-{
-    return &CollectionAnimationSpeedContourNameSC_f;
-}
-}   // namespace f4m_1416f02d0
 
 // @f4 0x1416f02d0
 // CollectionAnimationSpeedContour::LoadBinaryImpl   animationspeedinformationconcreteclasses.cpp:532
@@ -763,94 +594,6 @@ unsigned int FindFirstGreaterEqualSorted_2(const BSTArray<NiPoint2, BSTArrayHeap
     return (unsigned int)iLow;
 }
 }   // namespace f4m_1416f15b0
-
-// @f4 0x1416f2330
-// CollectionAnimationSpeedContour::`scalar deleting destructor'
-namespace f4m_1416f2340 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member58
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x50];
-	Member58 k58;
-};
-extern void* DAT_142dc1500[];
-void BSTArray_dtor_2(void* apThis);
-void AnimationSpeedContour_dtor(Object* apThis);
-
-Object* CollectionAnimationSpeedContour_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142dc1500;
-	BSTArray_dtor_2(&apThis->k58);
-	AnimationSpeedContour_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_1416f2340
-
-// @f4 0x1416f2420
-// IndividualClipAnimationSpeedContour::`scalar deleting destructor'
-namespace f4m_1416f2430 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-class AnimationContourBase_FUN_1416eb590 {
-public:
-    virtual ~AnimationContourBase_FUN_1416eb590() throw();
-
-private:
-    char reserved[0x60];
-};
-
-class BSFixedString_FUN_141b41e60 {
-public:
-    ~BSFixedString_FUN_141b41e60() throw();
-
-private:
-    const char* value;
-};
-
-// src: RTTI
-class IndividualClipAnimationSpeedContour : public AnimationContourBase_FUN_1416eb590 {
-public:
-    virtual ~IndividualClipAnimationSpeedContour() throw() {}
-
-    static void operator delete(void* memory) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(memory, false);
-    }
-
-    void* IndividualClipAnimationSpeedContour_scalar_deleting_destructor(unsigned int flags);
-
-private:
-    BSFixedString_FUN_141b41e60 clipName;
-};
-
-void* IndividualClipAnimationSpeedContour::IndividualClipAnimationSpeedContour_scalar_deleting_destructor(unsigned int flags) {
-    this->IndividualClipAnimationSpeedContour::~IndividualClipAnimationSpeedContour();
-    if (flags & 1) {
-        operator delete(this);
-    }
-    return this;
-}
-}   // namespace f4m_1416f2430
 
 // @f4 0x1416f2490
 // SpeedSampledAnimationSpeedContour::`scalar deleting destructor'

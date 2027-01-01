@@ -888,144 +888,6 @@ unsigned int TESAmmo::GetInventoryAmmoTotal(TESObjectREFR& arRef, TESAmmo* apAmm
 }
 }   // namespace f4m_14030d110
 
-// @f4 0x14030d210
-// TESAmmo::GetReloadsWithAmmoRef   tesammo.cpp:282
-namespace f4m_14030d220 {
-extern "C" {
-    extern void* DAT_1458e3258;
-    extern void* DAT_1458e32c8;
-}
-
-extern "C" bool TESAmmo_GetReloadsWithAmmoRef(void* self)
-{
-    if (self != nullptr)
-    {
-        if (self == DAT_1458e3258 || self == DAT_1458e32c8)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_14030d220
-
-// @f4 0x14030d240
-// TESAmmo::SaveGame   tesammo.cpp:289
-namespace f4m_14030d250 {
-// Saves an ammunition form for a save game: the form's own state, then its value component.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; the bases and their offsets after CommonLibF4
-// TESBoundObjects.h and FormComponents.h.
-class BGSSaveFormBuffer;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void TESForm_SaveGame(BGSSaveFormBuffer* buffer);   // TESForm::SaveGame (src: CommonLibF4 TESForms.h, slot 11)
-
-    unsigned char unknown008[0x18];
-};
-
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned char unknown020[0x48];
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    unsigned char unknown008[0x8];
-};
-
-class BGSModelMaterialSwap
-{
-public:
-    virtual ~BGSModelMaterialSwap();
-
-    unsigned char unknown008[0x38];
-};
-
-class TESIcon
-{
-public:
-    virtual ~TESIcon();
-
-    unsigned char unknown008[0x8];
-};
-
-class BGSMessageIcon
-{
-public:
-    virtual ~BGSMessageIcon();
-
-    unsigned char unknown008[0x10];
-};
-
-class TESValueForm
-{
-public:
-    virtual ~TESValueForm();
-    void TESValueForm_SaveGame(BGSSaveFormBuffer* buffer);
-
-    unsigned char unknown008[0x8];
-};
-
-// src: RTTI (TESAmmo)
-class TESAmmo :
-    public TESBoundObject,
-    public TESFullName,
-    public BGSModelMaterialSwap,
-    public TESIcon,
-    public BGSMessageIcon,
-    public TESValueForm
-{
-public:
-    void TESAmmo_SaveGame(BGSSaveFormBuffer* buffer);
-};
-
-void TESAmmo::TESAmmo_SaveGame(BGSSaveFormBuffer* buffer)
-{
-    TESForm::TESForm_SaveGame(buffer);
-    TESValueForm::TESValueForm_SaveGame(buffer);
-}
-}   // namespace f4m_14030d250
-
-// @f4 0x14030d280
-// TESAmmo::LoadGame   tesammo.cpp:297
-namespace f4m_14030d290 {
-struct Arg;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// An object with a member at +0xe0.  src: reasoned name
-struct Owner {
-    char unknown000[0xe0];
-    Member member;
-
-    void TESAmmo_LoadGame(Arg* arg);
-};
-
-void TESForm_LoadGame(Owner* owner, Arg* arg);
-void TESValueForm_LoadGame(Member* member, Arg* arg);
-
-// Lets the object and then its member handle the argument.
-void Owner::TESAmmo_LoadGame(Arg* arg)
-{
-    TESForm_LoadGame(this, arg);
-    TESValueForm_LoadGame(&member, arg);
-}
-}   // namespace f4m_14030d290
-
 // @f4 0x14030d2c0
 // TESAmmo::HandleRemoveItemFromContainer   tesammo.cpp:307
 namespace f4m_14030d2d0 {
@@ -1062,37 +924,6 @@ extern "C" void TESAmmo_HandleRemoveItemFromContainer(Obj_14030d2d0* self, Arg_1
     }
 }
 }   // namespace f4m_14030d2d0
-
-// @f4 0x14030d310
-// TESAmmo::GetFilledSlotsImpl   tesammo.cpp:326
-namespace f4m_14030d320 {
-class TESAmmo;
-
-unsigned int TESAmmo_GetFilledSlotsImpl(const TESAmmo*)
-{
-    return 0x28u;
-}
-}   // namespace f4m_14030d320
-
-// @f4 0x14030d320
-// TESAmmo::GetDesirability   tesammo.cpp:336
-namespace f4m_14030d330 {
-float GamePlayFormulas_GetActorAmmoDesirability(uint16_t value); // a 16-bit value as a float
-
-// Reasoned: the float at 0x170 rounded through a 16-bit integer.
-struct FUN_14030d330_Object
-{
-    float TESAmmo_GetDesirability() const;
-
-    uint8_t unk000[0x170];
-    float   value; // 0x170
-};
-
-float FUN_14030d330_Object::TESAmmo_GetDesirability() const
-{
-    return GamePlayFormulas_GetActorAmmoDesirability((uint16_t)value);
-}
-}   // namespace f4m_14030d330
 
 // @f4 0x14030d340
 // TESAmmo::ClearData   tesammo.cpp:90
@@ -1180,123 +1011,6 @@ BSContainer::ForEachResult lambda_6d0ff64618133919ea31a0498591426b::operator()(c
     return BSContainer::kContinue;
 }
 }   // namespace f4m_14030d390
-
-// @f4 0x14030d410
-// <lambda_1bb8b0d9cccc5a78261559eebd9e01b4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14030d420 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_1bb8b0d9_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14030d420
-
-// @f4 0x14030d490
-// <lambda_08d59b5d60147b6355a0d8c2e225c3fa>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14030d4a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_08d59b5d_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14030d4a0
-
-// @f4 0x14030d520
-// <lambda_85fcba6326777856b02e6290c076b7ea>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14030d530 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_85fcba63_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14030d530
-
-// @f4 0x14030d570
-// <lambda_85fcba6326777856b02e6290c076b7ea>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14030d580 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_85fcba63(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14030d580
-
-// @f4 0x14030d5f0
-// <lambda_15b03ed2ea56ea8fd9701d0a59aeb29f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14030d600 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_15b03ed2_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14030d600
-
-// @f4 0x14030d610
-// <lambda_15b03ed2ea56ea8fd9701d0a59aeb29f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14030d620 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_15b03ed2(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14030d620
 
 // @f4 0x14030d670
 // <lambda_2f1ad5b44122da25ca388a139a66bf5a>::operator()   bhkutilfunctions.h:241
@@ -2164,28 +1878,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429c3120
 
-// @f4 0x1429c3130
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429c3140 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429c3140
-
-// @f4 0x1429c3140
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429c3150 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429c3150
-
 // @f4 0x1429c3150
 // `dynamic initializer for 'AmmoJunkJet_DO''   tesammo.cpp:49
 namespace f4m_1429c3160 {
@@ -2215,18 +1907,6 @@ void init_AmmoSyringer_DO()
     atexit_f(destroy_AmmoSyringer_DO);
 }
 }   // namespace f4m_1429c31a0
-
-// @f4 0x1429c31d0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c31e0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c31e0
 
 // @f4 0x1429c31e0
 // `dynamic initializer for 'NotJunkJetAmmo_DO''   tesammo.cpp:50
@@ -2304,26 +1984,6 @@ void DestroyNiPtrArray_142b63ad0() {
     }
 }
 }   // namespace f4m_142b63ad0
-
-// @f4 0x142b63b30
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b63b40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b63b40
-
-// @f4 0x142b63b40
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b63b50 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b63b50
 
 // @f4 0x142b63b50
 // `dynamic atexit destructor for 'AmmoJunkJet_DO''

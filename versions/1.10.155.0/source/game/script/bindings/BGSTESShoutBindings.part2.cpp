@@ -6,32 +6,6 @@
 #include <stddef.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14144d3d0
-// GameScript::BindTESShoutTypeToScript   bgstesshoutbindings.cpp:18
-namespace f4m_14144d3e0 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 123 as "Shout".  src: STRING "Shout"
-void GameScript_BindTESShoutTypeToScript(Holder* holder)
-{
-    holder->sink->Report(123, "Shout");
-}
-}   // namespace f4m_14144d3e0
-
 // @f4 0x142adcda0
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142adcdb0 {

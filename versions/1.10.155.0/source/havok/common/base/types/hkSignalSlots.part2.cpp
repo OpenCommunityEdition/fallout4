@@ -206,29 +206,6 @@ void hkSignal_printReport(uint64_t *argument1)
 }
 }   // namespace f4m_1416a5430
 
-// @f4 0x1416a5570
-// hkSignal::destroy   hksignalslots.cpp:149
-namespace f4m_1416a5580 {
-// Reads the current flag.  src: reasoned name
-extern "C" void* hkBaseSystem_isInitialized(void* aOut);
-
-// Applies the update.  src: reasoned name
-extern "C" void hkSignal_reset(void* aSelf);
-
-// Applies the update when the flag is set.
-// src: reasoned name
-void hkSignal_destroy(void* self)
-{
-    {
-        unsigned char local;
-        unsigned char* flag = (unsigned char*)hkBaseSystem_isInitialized(&local);
-        if (*flag == 0)
-            return;
-    }
-    hkSignal_reset(self);
-}
-}   // namespace f4m_1416a5580
-
 // @f4 0x1416a55b0
 // hkSignal::reset   hksignalslots.cpp:165
 namespace f4m_1416a55c0 {

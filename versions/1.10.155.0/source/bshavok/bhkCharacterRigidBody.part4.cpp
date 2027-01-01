@@ -1755,32 +1755,3 @@ void init_CloneCrit()
     DAT_14657737c = 0;
 }
 }   // namespace f4m_142b14d70
-
-// @f4 0x142b14d70
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142b14d80 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142b14d80
-
-// @f4 0x142b14d90
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142b14da0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146577384;
-extern float DAT_146577388;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_146577384 = fBS2HkScaleSC_f;
-	DAT_146577388 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142b14da0

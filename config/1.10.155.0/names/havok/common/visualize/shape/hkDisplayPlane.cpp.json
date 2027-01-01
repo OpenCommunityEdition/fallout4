@@ -12,10 +12,6 @@
 "4": {
 "?DAT_142c68178@f4m_141aaa790@@3PAEA": "??_7hkGeometry@@6B@",
 "?hkDisplayPlane_buildGeometry@f4m_141aaa790@@YAXPEAUObject4@1@@Z": "?buildGeometry@hkDisplayPlane@@UEAAXXZ",
-"?hkDisplayPlane_getCenter@f4m_141aaaa70@@YAPEAXPEAUObject@1@@Z": "?getCenter@hkDisplayPlane@@QEAAAEAVhkVector4f@@XZ",
-"?hkDisplayPlane_getExtents@f4m_141aaaa90@@YAPEAXPEAUObject@1@@Z": "?getExtents@hkDisplayPlane@@QEAAAEAVhkVector4f@@XZ",
-"?hkDisplayPlane_getNormal@f4m_141aaaa60@@YAPEAPEAXPEAUUnkContainer@1@@Z": "?getNormal@hkDisplayPlane@@QEAAAEAVhkVector4f@@XZ",
-"?hkDisplayPlane_getPerpToNormal@f4m_141aaaa80@@YAPEAXPEAUObject@1@@Z": "?getPerpToNormal@hkDisplayPlane@@QEAAAEAVhkVector4f@@XZ",
 "?hkGeometryUtils_createPlaneGeometry@f4m_141aaa790@@YAXPEAX000PEAUObject3@1@@Z": "?createPlaneGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@000AEAUhkGeometry@@@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141aaa790@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",

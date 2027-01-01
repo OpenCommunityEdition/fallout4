@@ -164,70 +164,6 @@ void hkSolverAllocator::setBuffer(void* vbuffer, int bufferSize)
 }
 }   // namespace f4m_141e20830
 
-// @f4 0x141e208b0
-// hkSolverAllocator::~hkSolverAllocator   hksolverallocator.cpp:23
-namespace f4m_141e208c0 {
-extern "C" void* DAT_142e9b5b8;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);
-extern "C" void hkMemoryAllocator_dtor(void* self);
-
-extern "C" void hkSolverAllocator_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142e9b5b8;
-    DeleteCriticalSection(p + 0x440);
-    hkMemoryAllocator_dtor(self);
-}
-}   // namespace f4m_141e208c0
-
-// @f4 0x141e208f0
-// hkSolverAllocator::blockAlloc   hksolverallocator.cpp:48
-namespace f4m_141e20900 {
-int hkSolverAllocator_allocate(void* object, uint32_t* size, bool flag);
-
-int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
-{
-    if (size != 0)
-    {
-        uint32_t aligned = (size + 0x7f) & 0xffffff80;
-        return hkSolverAllocator_allocate(object, &aligned, true);
-    }
-    return 0;
-}
-}   // namespace f4m_141e20900
-
-// @f4 0x141e20930
-// hkSolverAllocator::blockFree   hksolverallocator.cpp:65
-namespace f4m_141e20940 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct hkSolverAllocator
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(void* address, int size);
-};
-
-void hkSolverAllocator_blockFree(hkSolverAllocator* allocator, void* address, int size)
-{
-    if (address != nullptr && size != 0)
-        allocator->unknown020(address, (size + 0x7f) & 0xffffff80);
-}
-}   // namespace f4m_141e20940
-
-// @f4 0x141e20960
-// hkSolverAllocator::bufAlloc   hksolverallocator.cpp:73
-namespace f4m_141e20970 {
-void hkSolverAllocator_allocate(void*, void*, int);
-
-void hkSolverAllocator_bufAlloc(void* apArg1, void* apArg2)
-{
-    hkSolverAllocator_allocate(apArg1, apArg2, 0);
-}
-}   // namespace f4m_141e20970
-
 // @f4 0x141e20970
 // hkSolverAllocator::bufFree   hksolverallocator.cpp:160
 namespace f4m_141e20980 {
@@ -540,18 +476,6 @@ void* hkSolverAllocator::allocate(int& numBytesIn, bool useExactSize)
     return result;
 }
 }   // namespace f4m_141e20c40
-
-// @f4 0x141e20e20
-// hkSolverAllocator::`scalar deleting destructor'
-namespace f4m_141e20e30 {
-void hkSolverAllocator_dtor(void*);
-
-void* hkSolverAllocator_scalar_deleting_destructor(void* apArg1)
-{
-    hkSolverAllocator_dtor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141e20e30
 
 // @f4 0x141e20e90
 // hkSolverAllocator::getAllocatedSize   hksolverallocator.h:66

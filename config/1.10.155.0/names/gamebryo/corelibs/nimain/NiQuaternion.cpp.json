@@ -14,13 +14,8 @@
 "?next_f@f4m_141ba94c0@@3QBHB": "next"
 },
 "3": {
-"??GFloat4_141ba8b70@f4m_141ba8b70@@QEBA?AU01@AEBU01@@Z": "??GNiQuaternion@@QEBA?AV0@AEBV0@@Z",
 "?DAT_142c48f30@f4m_141ba9660@@3MB": "__xmm@7fffffff7fffffff7fffffff7fffffff",
 "?DAT_142e14260@f4m_141ba9660@@3MB": "__real@322bcc77",
-"?NiQuaternion_LoadBinary@f4m_141ba96e0@@YAXPEAUValues_141ba96e0@1@PEAULoader_141ba96e0@1@@Z": "?LoadBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
-"?NiQuaternion_SaveBinary@f4m_141ba9790@@YAXPEAUNiQuaternion@1@PEAUNiStream@1@@Z": "?SaveBinary@NiQuaternion@@QEAAXAEAVNiStream@@@Z",
-"?NiQuaternion_Snap@Quaternion@f4m_141ba9660@@QEAAXXZ": "?Snap@NiQuaternion@@QEAAXXZ",
-"?NiQuaternion_Snap@f4m_141ba9790@@YAXPEAUNiQuaternion@1@@Z": "?Snap@NiQuaternion@@QEAAXXZ",
-"?NiQuaternion_op_plus@Vector4@f4m_141ba8b20@@QEBA?AU12@AEBU12@@Z": "??HNiQuaternion@@QEBA?AV0@AEBV0@@Z"
+"?NiQuaternion_Snap@Quaternion@f4m_141ba9660@@QEAAXXZ": "?Snap@NiQuaternion@@QEAAXXZ"
 }
 }

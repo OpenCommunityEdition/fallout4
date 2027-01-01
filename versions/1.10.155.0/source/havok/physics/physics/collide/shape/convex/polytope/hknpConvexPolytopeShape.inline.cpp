@@ -1,30 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpConvexPolytopeShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkSimdFloat32;
-
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
-#include "havok/common/base/container/hkcontainerallocators.h"
-#include "havok/common/base/math/vector/hksimdfloat32.h"
-#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/relarray/hkrelarray.h"
-#include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.h"
+#include "havok/common/base/container/relarray/hkrelarray.h"
+#include "havok/common/base/memory/util/hkmemutil.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/collide/shape/convex/polytope/hknpconvexpolytopeshape.h"
 
-template void hkMemUtil::memCpy<1>(void *, void const *, int);
-template hkArray<unsigned char, hkContainerHeapAllocator>::hkArray(unsigned char *, int, int);
-template hkArrayBase<unsigned char>::hkArrayBase(unsigned char *, int, int);
-template hkInplaceArray<unsigned char, 64, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkRefPtr<hkgpConvexHull>::hkRefPtr();
-template hkInplaceArray<unsigned char, 64, hkContainerHeapAllocator>::~hkInplaceArray();
-template hkRefPtr<hkgpConvexHull>::~hkRefPtr();
-template void hkRefPtr<hkgpConvexHull>::operator=(hkgpConvexHull *);
-template unsigned char const & hkRelArray<unsigned char>::operator[](int) const;
-template void hkArrayBase<unsigned char>::_setSize(hkMemoryAllocator &, int);
-template int * hkArrayBase<int>::begin();
-template unsigned char const * hkRelArray<unsigned char>::begin() const;
-template unsigned short hkRelArray<unsigned char>::getOffset() const;
-template unsigned short hkRelArray<unsigned char>::getSize() const;
-template void hkArrayBase<unsigned char>::removeAtAndCopy(int);
-template void hkRefPtr<hkgpConvexHull>::setAndDontIncrementRefCount(hkgpConvexHull *);
-template void hkArray<unsigned char, hkContainerHeapAllocator>::setSize(int);
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+float (*phkMath_asin)(const float) = &hkMath::asin;
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;

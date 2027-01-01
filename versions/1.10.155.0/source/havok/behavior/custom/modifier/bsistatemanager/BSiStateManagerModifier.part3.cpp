@@ -222,15 +222,6 @@ void* AllocAndConstruct_141f67e30(void* arg) {
 }
 }   // namespace f4m_141f67e30
 
-// @f4 0x141f67fd0
-// BSIStateManagerModifier::BSIStateManagerStateListener::clone   bsistatemanagermodifier.cpp:133
-namespace f4m_141f67fe0 {
-void* BSIStateManagerModifier_BSIStateManagerStateListener_clone(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141f67fe0
-
 // @f4 0x141f67fe0
 // BSIStateManagerModifier::BSIStateManagerStateListener::onEnterImplementation   bsistatemanagermodifier.cpp:141
 namespace f4m_141f67ff0 {

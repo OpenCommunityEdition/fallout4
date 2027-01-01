@@ -4,17 +4,6 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1419b5f20
-// hknpPhysicsSystemData::staticClass   hknpphysicssystemreflection.cpp:75
-namespace f4m_1419b5f30 {
-extern unsigned char hknpPhysicsSystemDataClass_f[];
-
-void* hknpPhysicsSystemData_staticClass()
-{
-    return hknpPhysicsSystemDataClass_f;
-}
-}   // namespace f4m_1419b5f30
-
 // @f4 0x1419b5f30
 // finishLoadedObjecthknpPhysicsSystemData   hknpphysicssystemreflection.cpp:82
 namespace f4m_1419b5f40 {

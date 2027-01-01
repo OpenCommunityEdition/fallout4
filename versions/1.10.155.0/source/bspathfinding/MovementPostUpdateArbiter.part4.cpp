@@ -5,103 +5,6 @@
 #include <string.h>
 #include "BSTArray.h"
 
-// @f4 0x1425391c0
-// IMovementQueryDeltas::~IMovementQueryDeltas   movementpostupdatearbiter.cpp:37
-namespace f4m_1425391d0 {
-struct DispatchObject1425391d0 { const void* dispatch; };
-extern const char DAT_143033358[];
-void IMovementInterface_dtor(DispatchObject1425391d0* self);
-
-void IMovementQueryDeltas_dtor(DispatchObject1425391d0* self)
-{
-    self->dispatch = DAT_143033358;
-    IMovementInterface_dtor(self);
-}
-}   // namespace f4m_1425391d0
-
-// @f4 0x1425391e0
-// IMovementDeltaStore::~IMovementDeltaStore   movementpostupdatearbiter.cpp:40
-namespace f4m_1425391f0 {
-struct DispatchObject1425391f0 { const void* dispatch; };
-extern const char DAT_143033388[];
-void IMovementInterface_dtor(DispatchObject1425391f0* self);
-
-void IMovementDeltaStore_dtor(DispatchObject1425391f0* self)
-{
-    self->dispatch = DAT_143033388;
-    IMovementInterface_dtor(self);
-}
-}   // namespace f4m_1425391f0
-
-// @f4 0x142539200
-// MovementPostUpdateArbiter::MovementPostUpdateArbiter   movementpostupdatearbiter.cpp:48
-namespace f4m_142539210 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-class MovementArbiter_FUN_14253a2b0
-{
-public:
-    MovementArbiter_FUN_14253a2b0() throw();
-    virtual void Dummy0();
-
-    char pad08[0x18 - 0x8];
-};
-
-class __declspec(novtable) MovementArbiter : public MovementArbiter_FUN_14253a2b0
-{
-public:
-    MovementArbiter() throw() {}
-    virtual void Dummy1();
-};
-
-class __declspec(novtable) IMovementQueryDeltas
-{
-public:
-    virtual void Dummy2();
-};
-
-class __declspec(novtable) IMovementDeltaStore
-{
-public:
-    virtual void Dummy3();
-};
-
-struct DeltaState_FUN_142539d90
-{
-    DeltaState_FUN_142539d90() throw();
-
-    char pad00[0x60];
-};
-
-struct Vec3_142539210
-{
-    Vec3_142539210() throw() : x(NiPoint3_ZERO), y(DAT_145c08da4), z(DAT_145c08da8) {}
-    float x, y, z;
-};
-
-class MovementPostUpdateArbiter : public MovementArbiter, public IMovementQueryDeltas, public IMovementDeltaStore
-{
-public:
-    MovementPostUpdateArbiter() throw();
-    virtual void Dummy4();
-
-    char pad28[0x30 - 0x28];
-    DeltaState_FUN_142539d90 deltas;    // 0x30
-    Vec3_142539210 vec;                 // 0x90
-    uint8_t flag;                       // 0x9c
-    char pad9d[3];
-    uint64_t extra;                     // 0xa0
-};
-
-MovementPostUpdateArbiter::MovementPostUpdateArbiter() throw()
-{
-    flag = 0;
-    extra = 0;
-}
-}   // namespace f4m_142539210
-
 // @f4 0x142539290
 // MovementPostUpdateArbiter::~MovementPostUpdateArbiter   movementpostupdatearbiter.cpp:54
 namespace f4m_1425392a0 {
@@ -160,89 +63,6 @@ void MovementPostUpdateArbiter_teardown(Arbiter* self) {
 }
 }   // namespace f4m_1425392a0
 
-// @f4 0x142539340
-// MovementPostUpdateArbiter::GetPipelineStage   movementpostupdatearbiter.cpp:64
-namespace f4m_142539350 {
-extern int DAT_146594b30;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassArbiterType_2_destroy_typeString();
-
-void* MovementPostUpdateArbiter_GetPipelineStage()
-{
-    if ((DAT_146594b30 & 1) == 0)
-    {
-        DAT_146594b30 = DAT_146594b30 | 1;
-        BSFixedString_ctor(typeString_f, "Post Update Arbiter");
-        atexit_f(QClassArbiterType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142539350
-
-// @f4 0x1425393a0
-// MovementPostUpdateArbiter::GetArbiterType   movementpostupdatearbiter.cpp:75
-namespace f4m_1425393b0 {
-extern int DAT_146594b30;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassArbiterType_2_destroy_typeString();
-
-void* MovementPostUpdateArbiter_GetArbiterType()
-{
-    if ((DAT_146594b30 & 1) == 0)
-    {
-        DAT_146594b30 = DAT_146594b30 | 1;
-        BSFixedString_ctor(typeString_f, "Post Update Arbiter");
-        atexit_f(QClassArbiterType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1425393b0
-
-// @f4 0x142539400
-// MovementPostUpdateArbiter::QClassArbiterType   movementpostupdatearbiter.cpp:85
-namespace f4m_142539410 {
-extern int DAT_146594b30;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassArbiterType_2_destroy_typeString();
-
-void* MovementPostUpdateArbiter_QClassArbiterType()
-{
-    if ((DAT_146594b30 & 1) == 0)
-    {
-        DAT_146594b30 = DAT_146594b30 | 1;
-        BSFixedString_ctor(typeString_f, "Post Update Arbiter");
-        atexit_f(QClassArbiterType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142539410
-
-// @f4 0x142539460
-// MovementPostUpdateArbiter::GetArbiterSaveType   movementpostupdatearbiter.cpp:94
-namespace f4m_142539470 {
-// Virtual slot 3: the arbiter's stage index.
-unsigned char MovementPostUpdateArbiter_GetArbiterSaveType()
-{
-    return 3;
-}
-}   // namespace f4m_142539470
-
-// @f4 0x142539470
-// MovementPostUpdateArbiter::QClassArbiterSaveType   movementpostupdatearbiter.cpp:102
-namespace f4m_142539480 {
-// Returns a small constant stage index.
-unsigned char MovementPostUpdateArbiter_QClassArbiterSaveType()
-{
-    return 3;
-}
-}   // namespace f4m_142539480
-
 // @f4 0x142539480
 // MovementPostUpdateArbiter::RegisterWithController   movementpostupdatearbiter.cpp:110
 namespace f4m_142539490 {
@@ -266,35 +86,6 @@ void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter*
     (*reinterpret_cast<Registry_142539490**>(bytes + 0xA0))->Find(&IMovementDeltaStore_TypeString, bytes + 0x20);
 }
 }   // namespace f4m_142539490
-
-// @f4 0x1425394d0
-// MovementPostUpdateArbiter::UnregisterWithController   movementpostupdatearbiter.cpp:127
-namespace f4m_1425394e0 {
-class MovementPostUpdateArbiter;
-
-extern const void* IMovementQueryDeltas_TypeString;  // an interface id
-extern const void* IMovementDeltaStore_TypeString;  // an interface id
-
-struct Registry_1425394e0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Remove(const void* const* id);
-};
-
-// src: RTTI (slot 12 of MovementPostUpdateArbiter's vtable); the function's name is not known. Withdraws its two interfaces from the
-// registry kept at +0xA0 and forgets the registry.
-void MovementPostUpdateArbiter_UnregisterWithController(MovementPostUpdateArbiter* object)
-{
-    Registry_1425394e0*& registry = *reinterpret_cast<Registry_1425394e0**>(reinterpret_cast<char*>(object) + 0xA0);
-    if (registry) {
-        registry->Remove(&IMovementQueryDeltas_TypeString);
-        registry->Remove(&IMovementDeltaStore_TypeString);
-        registry = 0;
-    }
-}
-}   // namespace f4m_1425394e0
 
 // @f4 0x142539520
 // MovementPostUpdateArbiter::Init   movementpostupdatearbiter.cpp:146
@@ -775,98 +566,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }
 }   // namespace f4m_142539f90
 
-// @f4 0x14253a020
-// IMovementDeltaStore::`scalar deleting destructor'
-namespace f4m_14253a030 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementDeltaStore, vtable slot 0 is its scalar deleting destructor)
-class IMovementDeltaStore
-{
-public:
-	virtual ~IMovementDeltaStore() { IMovementInterface_dtor(this); }
-
-	void* IMovementDeltaStore_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementDeltaStore::IMovementDeltaStore_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementDeltaStore::~IMovementDeltaStore();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14253a030
-
-// @f4 0x14253a080
-// IMovementQueryDeltas::`scalar deleting destructor'
-namespace f4m_14253a090 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementQueryDeltas, vtable slot 0 is its scalar deleting destructor)
-class IMovementQueryDeltas
-{
-public:
-	virtual ~IMovementQueryDeltas() { IMovementInterface_dtor(this); }
-
-	void* IMovementQueryDeltas_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementQueryDeltas::IMovementQueryDeltas_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementQueryDeltas::~IMovementQueryDeltas();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14253a090
-
-// @f4 0x14253a0e0
-// MovementPostUpdateArbiter::`scalar deleting destructor'
-namespace f4m_14253a0f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementPostUpdateArbiter_dtor(void*, int);
-
-void* MovementPostUpdateArbiter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementPostUpdateArbiter_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14253a0f0
-
 // @f4 0x142b3c8b0
 // `dynamic initializer for 'IMovementDeltaStore::TypeString''   movementpostupdatearbiter.cpp:41
 namespace f4m_142b3c8c0 {
@@ -901,42 +600,6 @@ void init_TypeString()
     atexit_f(destroy_TypeString_2);
 }
 }   // namespace f4m_142b3c8f0
-
-// @f4 0x142b3ca70
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3ca80 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3ca80
-
-// @f4 0x142b3ca90
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3caa0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3caa0
-
-// @f4 0x142b3cab0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3cac0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3cac0
 
 // @f4 0x142c03240
 // `dynamic atexit destructor for 'IMovementDeltaStore::TypeString''
@@ -973,14 +636,3 @@ void destroy_autoRegisterMovementPostUpdateArbiter()
     DAT_146594b10 = &DAT_14302ed88;
 }
 }   // namespace f4m_142c03270
-
-// @f4 0x142c03270
-// `MovementPostUpdateArbiter::QClassArbiterType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03280 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassArbiterType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03280

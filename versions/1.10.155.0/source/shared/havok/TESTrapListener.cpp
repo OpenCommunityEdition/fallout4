@@ -8,12 +8,8 @@ SettingT<INISettingCollection> fTriggerEventDelayMS("fTriggerEventDelayMS:Havok"
 
 namespace ActiveTriggers {
 
-bool FindTrigger(const TrapTriggerInfo &arOne, const TrapTriggerInfo &arTwo) {
-    return arOne.hTriggerRef == arTwo.hTriggerRef;
-}
-
-bool FindHitRef(const TrapTriggerInfo &arOne, const TrapTriggerInfo &arTwo) {
-    return arOne.hHitRef == arTwo.hHitRef;
+bool CompareTrapTriggerInfo(const TrapTriggerInfo &arOne, const TrapTriggerInfo &arTwo) {
+    return arOne.hHitRef == arTwo.hHitRef && arOne.hTriggerRef == arTwo.hTriggerRef;
 }
 
 }  // namespace ActiveTriggers

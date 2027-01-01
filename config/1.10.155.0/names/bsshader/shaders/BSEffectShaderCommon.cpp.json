@@ -2,8 +2,6 @@
 "2": {
 "?BSEffectShaderMacros_Get@f4m_1428df5b0@@YAPEAUShaderMacro@1@IPEAU21@@Z": "?Get@BSEffectShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?BSEffectShaderMacros_GetPixelShaderID@f4m_1428df9a0@@YAII@Z": "?GetPixelShaderID@BSEffectShaderMacros@@YAII@Z",
-"?BSEffectShaderMacros_GetShaderVersion@f4m_1428df9c0@@YAHPEAX@Z": "?GetShaderVersion@BSEffectShaderMacros@@YAIXZ",
-"?BSEffectShaderMacros_GetVertexShaderID@f4m_1428df990@@YAII@Z": "?GetVertexShaderID@BSEffectShaderMacros@@YAII@Z",
 "?BSEffectShaderPixelConstants_GetSize@f4m_1428df470@@YAII@Z": "?GetSize@BSEffectShaderPixelConstants@@YAIII@Z",
 "?BSEffectShaderSamplers_GetString@f4m_1428df510@@YAPEBDI@Z": "?GetString@BSEffectShaderSamplers@@YAPEBDI@Z",
 "?BSEffectShaderVertexConstants_GetPerGeometryRegisterCount@f4m_1428df260@@YAHI@Z": "?GetPerGeometryRegisterCount@BSEffectShaderVertexConstants@@YAII@Z",

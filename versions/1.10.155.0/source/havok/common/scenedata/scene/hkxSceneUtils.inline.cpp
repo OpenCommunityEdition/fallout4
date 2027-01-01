@@ -6,12 +6,15 @@ class __declspec(dllexport) hkQuaternionf;
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"

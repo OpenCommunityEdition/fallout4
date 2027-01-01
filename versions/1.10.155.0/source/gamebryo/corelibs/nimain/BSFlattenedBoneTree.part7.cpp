@@ -189,52 +189,6 @@ bool BSFlattenedBoneTree::GetBoneByName(NiAVObject* apRoot, const BSFixedString&
 }
 }   // namespace f4m_141ba1420
 
-// @f4 0x141ba1500
-// BSFlattenedBoneTree::RemoveAVObjectFromScenegraph   bsflattenedbonetree.cpp:881
-namespace f4m_141ba1510 {
-struct Arg1;
-
-struct Member10_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x10];
-	Member10_Arg1 k10;
-};
-
-unsigned __int64 BSFlattenedBoneTree_Find(unsigned __int64, unsigned int);
-unsigned int BSFlattenedBoneTree_GetBoneIndex(unsigned __int64, void*);
-void BSFlattenedBoneTree_RemoveBone(unsigned __int64, unsigned int);
-void NiAVObject_DetachFromScenegraph(Arg1*);
-
-unsigned char BSFlattenedBoneTree_RemoveAVObjectFromScenegraph(unsigned __int64 auiArg0, Arg1* apArg1)
-{
-	if (auiArg0)
-	{
-	if (apArg1)
-	{
-	unsigned __int64 r0 = BSFlattenedBoneTree_Find(auiArg0, 1);
-	if (r0)
-	{
-	unsigned int r1 = BSFlattenedBoneTree_GetBoneIndex(r0, &apArg1->k10);
-	if ((int)((unsigned int)r1) < 0)
-	{
-	return 0;
-	}
-	BSFlattenedBoneTree_RemoveBone(r0, (unsigned int)r1);
-	return 1;
-	}
-	NiAVObject_DetachFromScenegraph(apArg1);
-	return 0;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_141ba1510
-
 // @f4 0x141ba1580
 // BSFlattenedBoneTree::RemoveBone   bsflattenedbonetree.cpp:813
 namespace f4m_141ba1590 {
@@ -602,40 +556,6 @@ int BSFlattenedBoneTree::GetBoneIndex(BSFixedString const& arBoneName) const {
     return iResult;
 }
 }   // namespace f4m_141ba1860
-
-// @f4 0x141ba1c00
-// BSFlattenedBoneTree::GetBoneNode   bsflattenedbonetree.cpp:530
-namespace f4m_141ba1c10 {
-class NiNode {};
-
-struct FlattenedBone_141ba1c10
-{
-	char pad00[0x88];
-	NiNode* object;
-	char pad90[0x10];
-};
-
-class BSFlattenedBoneTree : public NiNode
-{
-	char pad0[0x148];
-	FlattenedBone_141ba1c10* pBoneA; // src: PDB 1.10.155
-
-public:
-	NiNode* GetBoneNode(int aiBone) const; // src: PC_PDB_2019 0x141ba1c10
-};
-
-NiNode* BSFlattenedBoneTree::GetBoneNode(int aiBone) const
-{
-	NiNode* pkNode = nullptr;
-	BSFlattenedBoneTree* pkResult = const_cast<BSFlattenedBoneTree*>(this);
-	if (aiBone < 0)
-		return pkResult;
-	FlattenedBone_141ba1c10* bone = pkResult->pBoneA + aiBone;
-	if (bone->object != nullptr)
-		pkNode = bone->object;
-	return pkNode;
-}
-}   // namespace f4m_141ba1c10
 
 // @f4 0x141ba1e30
 // BSFlattenedBoneTree::GetObjectByName   bsflattenedbonetree.cpp:599
@@ -1127,31 +1047,6 @@ void BSFlattenedBoneTree_AttachDeferredNodes(Owner_141ba2270* owner)
 }
 }   // namespace f4m_141ba2270
 
-// @f4 0x141ba2330
-// BSFlattenedBoneTree::FlattenedBone::~FlattenedBone   bsflattenedbonetree.cpp:43
-namespace f4m_141ba2340 {
-extern "C" void BSFixedString_dtor(void* self);
-
-struct FUN_141ba2340_Struct {
-    uint64_t unk00[17];
-    void* unk88;
-    uint64_t unk90[2];
-};
-
-extern "C" void BSFlattenedBoneTree_FlattenedBone_dtor(FUN_141ba2340_Struct* self)
-{
-    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x90);
-    void* ref = self->unk88;
-    if (ref != nullptr) {
-        long* count = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8);
-        if (_InterlockedDecrement(count) == 0) {
-            void** vtable = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(ref);
-        }
-    }
-}
-}   // namespace f4m_141ba2340
-
 // @f4 0x141ba2640
 // <lambda_697500f7ec1d3cd293c780e60cdc209d>::operator()   bsflattenedbonetree.cpp:629
 namespace f4m_141ba2650 {
@@ -1614,66 +1509,6 @@ int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* v
 }
 }   // namespace f4m_141ba2d90
 
-// @f4 0x141ba2e50
-// BSScrapArray<`anonymous namespace'::ChildBoneAccum>::BSScrapArray<`anonymous namespace'::ChildBoneAccum>   bsscraparray.inl:35
-namespace f4m_141ba2e60 {
-// BSScrapArray_ctor: initialises an empty scrap-heap array and reserves room for a_count
-// 24-byte elements.
-
-void BSTArrayBase_ctor(BSTArrayBase* a_base);
-void BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count,
-                   uint32_t a_itemSize);
-
-struct ScrapEntryArray
-{
-    ScrapEntryArray* BSScrapArray_ctor(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-ScrapEntryArray* ScrapEntryArray::BSScrapArray_ctor(uint32_t a_count)
-{
-    allocator.heap = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
-    BSTArrayBase_ctor(&base);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 0x18);
-    return this;
-}
-}   // namespace f4m_141ba2e60
-
-// @f4 0x141ba2ec0
-// BSTArray<`anonymous namespace'::ChildBoneAccum,BSScrapArrayAllocator>::BSTArray<`anonymous namespace'::ChildBoneAccum,BSScrapArrayAllocator>   bstarray.inl:56
-namespace f4m_141ba2ed0 {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<`anonymous_namespace'::ChildBoneAccum, BSScrapArrayAllocator>
-class Anonymous_namespace_ChildBoneAccumScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    Anonymous_namespace_ChildBoneAccumScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-Anonymous_namespace_ChildBoneAccumScrapBSTArray* Anonymous_namespace_ChildBoneAccumScrapBSTArray::BSTArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 24  /* sizeof(`anonymous_namespace'::ChildBoneAccum) */);
-    return this;
-}
-}   // namespace f4m_141ba2ed0
-
 // @f4 0x141ba2f70
 // BSFlattenedBoneTree::FlattenedBone::FlattenedBone
 namespace f4m_141ba2f80 {
@@ -1724,38 +1559,6 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_141ba2fc0
-
-// @f4 0x141ba2fe0
-// BSTArray<`anonymous namespace'::ChildBoneAccum,BSScrapArrayAllocator>::~BSTArray<`anonymous namespace'::ChildBoneAccum,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_141ba2ff0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_141ba2ff0
 
 // @f4 0x141ba3030
 // BSFlattenedBoneTree::FlattenedBone::operator=
@@ -1966,53 +1769,6 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_destructor(Object* apArg
 }
 }   // namespace f4m_141ba3290
 
-// @f4 0x141ba3300
-// BSTArray<`anonymous namespace'::ChildBoneAccum,BSScrapArrayAllocator>::Add   bstarray.inl:616
-namespace f4m_141ba3310 {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_Add();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_Add()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 24);
-}
-}   // namespace f4m_141ba3310
-
-// @f4 0x141ba3360
-// BSTArray<`anonymous namespace'::ChildBoneAccum,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141ba3370 {
-struct Anonymous_namespace_ChildBoneAccum;  // `anonymous_namespace'::ChildBoneAccum
-class ScrapHeap;
-
-// BSTArray<`anonymous_namespace'::ChildBoneAccum, BSScrapArrayAllocator>
-struct Anonymous_namespace_ChildBoneAccumArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_ChildBoneAccumArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(`anonymous_namespace'::ChildBoneAccum) */);
-}
-}   // namespace f4m_141ba3370
-
 // @f4 0x141ba33a0
 // `anonymous namespace'::CanBeCollapsed   bsflattenedbonetree.cpp:107
 namespace f4m_141ba33b0 {
@@ -2117,88 +1873,6 @@ bool CanBeCollapsed(const NiNode& arNode)
 
 }
 }   // namespace f4m_141ba33b0
-
-// @f4 0x141ba3400
-// BSTArray<`anonymous namespace'::ChildBoneAccum,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141ba3410 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_Clear(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_141ba3410
-
-// @f4 0x141ba3490
-// BSTArray<`anonymous namespace'::ChildBoneAccum,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141ba34a0 {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 24);
-}
-}   // namespace f4m_141ba34a0
-
-// @f4 0x141ba34d0
-// `anonymous namespace'::IsCollapsibleNodeType   bsflattenedbonetree.cpp:96
-namespace f4m_141ba34e0 {
-// Owner of the virtual slot that resolves the registered target object.
-class TargetOwner {
-public:
-    virtual void* v00();
-    virtual void* v01();
-    virtual void* v02();
-};
-
-extern unsigned char NiNode_ms_RTTI;
-
-bool IsCollapsibleNodeType_f(TargetOwner* self)
-{
-    if (self == nullptr) {
-        return false;
-    }
-    if (self->v02() == &NiNode_ms_RTTI) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141ba34e0
 
 // @f4 0x142aeeb40
 // `dynamic initializer for 'BSFlattenedBoneTree::ms_RTTI''   bsflattenedbonetree.cpp:40

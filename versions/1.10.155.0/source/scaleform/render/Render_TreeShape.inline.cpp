@@ -2,21 +2,33 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) SortKey; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKey; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) TransformArgs; } }
+namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) EntryRef; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeNode; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeRoot; } }
+namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Entry; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) OrigScale9ParentState; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheRoot; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheMeshBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBase; } }
 
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_bundle.h"
+#include "scaleform/render/render_context.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_matrix3x4.h"
+#include "scaleform/render/render_matrix4x4.h"
 #include "scaleform/render/render_meshkey.h"
 #include "scaleform/render/render_primitive.h"
+#include "scaleform/render/render_statebag.h"
 #include "scaleform/render/render_states.h"
 #include "scaleform/render/render_treecachenode.h"
+#include "scaleform/render/render_treenode.h"
 #include "scaleform/render/render_types2d.h"
 #include "scaleform/render/renderer2dimpl.h"
 
@@ -28,6 +40,12 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template Scaleform::Ptr<Scaleform::Render::Bundle>::Ptr(Scaleform::Ptr<Scaleform::Render::Bundle> &);
+template Scaleform::Render::OrigScale9ParentState const * Scaleform::Render::TreeNode::NodeData::GetState<Scaleform::Render::OrigScale9ParentState>() const;
+template Scaleform::Render::OrigScale9ParentState const * Scaleform::Render::StateBag::GetState<Scaleform::Render::OrigScale9ParentState>() const;
+template Scaleform::Render::Scale9State const * Scaleform::Render::TreeNode::NodeData::GetState<Scaleform::Render::Scale9State>() const;
+template Scaleform::Render::Scale9State const * Scaleform::Render::StateBag::GetState<Scaleform::Render::Scale9State>() const;
+template Scaleform::Render::Matrix3x4<float>::Matrix3x4(Scaleform::Render::Matrix3x4<float>::NoInitType);
+template Scaleform::Render::Matrix4x4<float>::Matrix4x4(Scaleform::Render::Matrix4x4<float>::NoInitType);
 template Scaleform::Ptr<Scaleform::Render::Scale9GridData>::Ptr(Scaleform::Render::Scale9GridData &);
 template Scaleform::Ptr<Scaleform::Render::MeshBase>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::MeshKey>::Ptr();

@@ -536,75 +536,6 @@ float Scale9GridInfo::GetYScale() const
 } } // Scaleform::Render
 }   // namespace f4m_14236c5c0
 
-// @f4 0x14236c620
-// Scaleform::Render::Scale9GridData::MakeMeshKey   render_scale9grid.cpp:39
-namespace f4m_14236c630 {
-struct Object;
-struct Arg1;
-
-struct Member70_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	char pad30[0xc];
-	unsigned int u3c;
-	char pad40[0xc];
-	unsigned int u4c;
-	char pad50[0x20];
-	Member70_Object k70;
-};
-
-struct Member20_Arg1
-{
-	char data[0xc];
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	Member20_Arg1 k20;
-	unsigned int u2c;
-	unsigned int u30;
-};
-
-void Render_MeshKey_CalcMatrixKey(void*, void*, unsigned int);
-
-void Render_Scale9GridData_MakeMeshKey(Object* apThis, Arg1* apArg1)
-{
-	apArg1->u0 = apThis->u10;
-	apArg1->u4 = apThis->u14;
-	apArg1->u8 = apThis->u18;
-	apArg1->uc = apThis->u1c;
-	apArg1->u10 = apThis->u20;
-	apArg1->u14 = apThis->u24;
-	apArg1->u18 = apThis->u28;
-	apArg1->u1c = apThis->u2c;
-	Render_MeshKey_CalcMatrixKey(&apThis->k70, &apArg1->k20, 0);
-	apArg1->u2c = apThis->u3c;
-	unsigned int v0 = apThis->u4c;
-	apArg1->u30 = v0;
-}
-}   // namespace f4m_14236c630
-
 // @f4 0x14236c690
 // Scaleform::ArrayStaticBuffPOD<unsigned short,72,2>::PushBack   sf_arraystaticbuff.h:51
 namespace f4m_14236c6a0 {
@@ -1154,34 +1085,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14236cf90
-
-// @f4 0x14236d090
-// Scaleform::Render::Scale9GridTess::cmpCodes   render_scale9grid.h:135
-namespace f4m_14236d0a0 {
-bool Render_Scale9GridTess_cmpCodes(const unsigned* left, const unsigned* right)
-{
-    return *left < *right;
-}
-}   // namespace f4m_14236d0a0
-
-// @f4 0x14236d0a0
-// Scaleform::Render::Scale9GridTess::cmpSlopes   render_scale9grid.h:140
-namespace f4m_14236d0b0 {
-// Same code as 0x142377440 (matched). Original name unknown.
-
-struct FloatKey_14236d0b0
-{
-	void* unk00;
-	float m_key;
-
-	bool Render_Scale9GridTess_cmpSlopes(const FloatKey_14236d0b0& a_other) const;
-};
-
-bool FloatKey_14236d0b0::Render_Scale9GridTess_cmpSlopes(const FloatKey_14236d0b0& a_other) const
-{
-	return a_other.m_key > m_key;
-}
-}   // namespace f4m_14236d0b0
 
 // @f4 0x14236d100
 // Scaleform::Render::Scale9GridTess::tessellateArea   render_scale9grid.cpp:493

@@ -1132,27 +1132,6 @@ void BGSQueuedObjectInitialLoad_Perform(uint64_t arg1)
 }
 }   // namespace f4m_1407c90b0
 
-// @f4 0x1407c9190
-// BGSTerrainUpdateManager::RequestExistence   bgsterrainupdatemanager.cpp:23
-namespace f4m_1407c91a0 {
-bool BGSTerrainUpdateManager_RequestTerrainExistence(void* a, void* b, int* c);
-bool BGSTerrainUpdateManager_RequestObjectExistence(void* a, void* b, int* c);
-
-bool BGSTerrainUpdateManager_RequestExistence(void* a, void* b, int* c)
-{
-    int kind = *c;
-    if (kind == 1)
-    {
-        return BGSTerrainUpdateManager_RequestTerrainExistence(a, b, c);
-    }
-    if (kind == 2)
-    {
-        return BGSTerrainUpdateManager_RequestObjectExistence(a, b, c);
-    }
-    return false;
-}
-}   // namespace f4m_1407c91a0
-
 // @f4 0x1407c91b0
 // BGSTerrainUpdateManager::ProcessUpdates   bgsterrainupdatemanager.cpp:232
 namespace f4m_1407c91c0 {

@@ -12,13 +12,8 @@
 "?exportTimers@hknpCvxCompositeKeysTimers@f4m_1419d1eb0@@QEAAXPEAVhkMonitorStream@2@@Z": "?exportTimers@hknpCvxCompositeKeysTimers@@QEAAXPEAVhkMonitorStream@@@Z",
 "?exportTimers@hknpCvxCompositeTimers@f4m_1419d1eb0@@QEAAXPEAVhkMonitorStream@2@@Z": "?exportTimers@hknpCvxCompositeTimers@@QEAAXPEAVhkMonitorStream@@@Z",
 "?exportTimers@hknpCvxCvxDetectorTimers@f4m_1419d1870@@QEAAXAEAUhkMonitorStream@2@@Z": "?exportTimers@hknpCvxCvxDetectorTimers@@QEAAXPEAVhkMonitorStream@@@Z",
-"?hknpCollideTimers_exportTimers@f4m_1419d24c0@@YAXPEAUObject@1@PEAX@Z": "?exportTimers@hknpCollideTimers@@QEAAXPEAVhkMonitorStream@@@Z",
 "?hknpCompositeCompositeTimers_exportTimers@f4m_1419d2140@@YAXPEAUObject@1@PEAUObject2@1@@Z": "?exportTimers@hknpCompositeCompositeTimers@@QEAAXPEAVhkMonitorStream@@@Z",
-"?hknpCompositeCompositeTimers_exportTimers@f4m_1419d24c0@@YAXPEAX0@Z": "?exportTimers@hknpCompositeCompositeTimers@@QEAAXPEAVhkMonitorStream@@@Z",
 "?hknpCvxCompositeKeysTimers_exportTimers@f4m_1419d2140@@YAXPEAX0@Z": "?exportTimers@hknpCvxCompositeKeysTimers@@QEAAXPEAVhkMonitorStream@@@Z",
-"?hknpCvxCompositeTimers_exportTimers@f4m_1419d24c0@@YAXPEAX0@Z": "?exportTimers@hknpCvxCompositeTimers@@QEAAXPEAVhkMonitorStream@@@Z",
-"?hknpCvxCvxDetectorTimers_exportTimers@f4m_1419d24c0@@YAXPEAUObject@1@PEAX@Z": "?exportTimers@hknpCvxCvxDetectorTimers@@QEAAXPEAVhkMonitorStream@@@Z",
-"?hknpSdfDetectorTimers_exportTimers@f4m_1419d1b40@@YAXPEAE0@Z": "?exportTimers@hknpSdfDetectorTimers@@QEAAXPEAVhkMonitorStream@@@Z",
-"?hknpSdfDetectorTimers_exportTimers@f4m_1419d24c0@@YAXPEAX0@Z": "?exportTimers@hknpSdfDetectorTimers@@QEAAXPEAVhkMonitorStream@@@Z"
+"?hknpSdfDetectorTimers_exportTimers@f4m_1419d1b40@@YAXPEAE0@Z": "?exportTimers@hknpSdfDetectorTimers@@QEAAXPEAVhkMonitorStream@@@Z"
 }
 }

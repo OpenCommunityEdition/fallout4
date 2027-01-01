@@ -89,7 +89,6 @@
 "?BSFixedString_dtor@f4m_1426ec040@@YAXPEAVBSFixedString@1@@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_1426edb30@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_op_shift_left@f4m_1426edb30@@YAXPEAXPEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
-"?BSScript_IHandleReaderWriter_dtor@f4m_1426edab0@@YAXPEAX@Z": "??1IHandleReaderWriter@BSScript@@UEAA@XZ",
 "?BSScript_ObjectTypeInfo_GetNameForVariable@f4m_1426edb30@@YAXPEAX0I@Z": "?GetNameForVariable@ObjectTypeInfo@BSScript@@QEBA_NAEAVBSFixedString@@I@Z",
 "?BSScript_ObjectTypeInfo_GetVariableCount@f4m_1426ebfa0@@YAIPEAVScriptStructType@1@@Z": "?GetVariableCount@ObjectTypeInfo@BSScript@@QEBAIXZ",
 "?BSScript_ObjectTypeInfo_GetVariableCount@f4m_1426ec190@@YA_K_K@Z": "?GetVariableCount@ObjectTypeInfo@BSScript@@QEBAIXZ",

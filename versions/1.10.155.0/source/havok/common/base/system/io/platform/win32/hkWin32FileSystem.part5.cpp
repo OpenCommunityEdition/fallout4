@@ -272,24 +272,6 @@ uint64_t s_convertWindowsFiletimeToUnixTime_f(uint32_t high, uint32_t low)
 }
 }   // namespace f4m_1416dd610
 
-// @f4 0x1416dd7f0
-// `anonymous namespace'::Win32Impl::Win32Impl   hkwin32filesystem.cpp:206
-namespace f4m_1416dd800 {
-extern uint8_t DAT_142dc0df0[];
-extern void hkStringPtr_ctor(uint64_t, uint64_t);
-
-uint64_t * Win32Impl_ctor(uint64_t *argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
-{
-  argument1[2] = argument2;
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dc0df0);
-  hkStringPtr_ctor((uint64_t)(argument1 + 3), (uint64_t)(argument3));
-  hkStringPtr_ctor((uint64_t)(argument1 + 4), (uint64_t)(argument4));
-  argument1[5] = 0;
-  return argument1;
-}
-}   // namespace f4m_1416dd800
-
 // @f4 0x1416dd990
 // `anonymous namespace'::Win32Impl::~Win32Impl   hkwin32filesystem.cpp:250
 namespace f4m_1416dd9a0 {
@@ -354,81 +336,6 @@ void Iterator_Impl_op_new(unsigned long long value)
     data->handler->Handle(static_cast<uint32_t>(value));
 }
 }   // namespace f4m_1416dd9f0
-
-// @f4 0x1416dda10
-// hkFileSystem::Iterator::Impl::operator delete   hkfilesystem.h:180
-namespace f4m_1416dda20 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void Iterator_Impl_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_1416dda20
-
-// @f4 0x1416dda90
-// hkFileSystem::Iterator::Impl::`scalar deleting destructor'
-namespace f4m_1416ddaa0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1416ddaa0(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1416ddaa0
 
 // @f4 0x1416ddaf0
 // `anonymous namespace'::Win32Impl::`scalar deleting destructor'

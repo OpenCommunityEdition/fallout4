@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSOutfit.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template void AllocateSufficient<TESForm *, BSTArrayHeapAllocator>(BSTArray<TESForm *, BSTArrayHeapAllocator> &, unsigned int);
 template TESForm *&& std::move<TESForm *&>(TESForm *&);
 template ConcreteFormFactory<BGSOutfit, 128>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSOutfit, 128, 83, 1>::ConcreteObjectFormFactory(char const *);

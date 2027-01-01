@@ -1542,35 +1542,6 @@ void init_ShapeCastResultA()
 }
 }   // namespace f4m_142af8930
 
-// @f4 0x142af8b60
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af8b70 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af8b70
-
-// @f4 0x142af8b80
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af8b90 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1465653c4;
-extern float DAT_1465653c8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1465653c4 = fBS2HkScaleSC_f;
-	DAT_1465653c8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af8b90
-
 // @f4 0x142c00470
 // `anonymous namespace'::`dynamic atexit destructor for 'ClosestRequestA''
 namespace f4m_142c00480 {

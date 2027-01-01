@@ -49,48 +49,6 @@ void hkReferencedObject::removeReferences(const hkReferencedObject* const* objec
 }
 }   // namespace f4m_1414ba040
 
-// @f4 0x1414ba0b0
-// hkReferencedObject::setLockMode   hkreferencedobject.cpp:110
-namespace f4m_1414ba0c0 {
-// The engine-wide settings object for referenced objects (the shared symbols do not name the global
-// at 0x145b02a50).
-class ReferencedObjectSettings
-{
-public:
-    uint8_t Header[0x10];       // 0x00
-    int     LockMode;           // 0x10
-};
-
-extern ReferencedObjectSettings* hkSingleton_s_instance;
-
-// Writes the lock mode into the global settings object.
-// src: REASONED (the body stores its argument through the global; the pack's PDB name for the
-// address is getLockMode, which is a getter, so the placeholder is kept)
-void hkReferencedObject_setLockMode(int mode)
-{
-    hkSingleton_s_instance->LockMode = mode;
-}
-}   // namespace f4m_1414ba0c0
-
-// @f4 0x1414ba0d0
-// hkReferencedObject::getLockMode   hkreferencedobject.cpp:131
-namespace f4m_1414ba0e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    int m10; // +0x10
-};
-
-extern Object* hkSingleton_s_instance;
-
-int hkReferencedObject_getLockMode()
-{
-    return hkSingleton_s_instance->m10;
-}
-}   // namespace f4m_1414ba0e0
-
 // @f4 0x1414ba0f0
 // hkReferencedObject::lockAll   hkreferencedobject.cpp:137
 namespace f4m_1414ba100 {
@@ -318,46 +276,6 @@ void hkReferencedObject_deinitializeLock()
     hkSingleton_s_instance = 0;
 }
 }   // namespace f4m_1414ba2d0
-
-// @f4 0x1414ba320
-// hkReferencedObject::getClassType   hkreferencedobject.cpp:34
-namespace f4m_1414ba330 {
-int hkReferencedObject_getClassType()
-{
-    return 0;
-}
-}   // namespace f4m_1414ba330
-
-// @f4 0x1414ba330
-// hkReferencedObject::deleteThisReferencedObject   hkreferencedobject.cpp:162
-namespace f4m_1414ba340 {
-// Havok base object types. The shared headers do not declare them.
-// src: PC_PDB_2019 0x1414ba340
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-protected:
-    virtual void deleteThisReferencedObject() const;
-
-public:
-    unsigned int m_memSizeAndRefCount; // 0x08
-};
-
-void hkReferencedObject::deleteThisReferencedObject() const
-{
-    if (this)
-        delete this;
-}
-}   // namespace f4m_1414ba340
 
 // @f4 0x1414ba350
 // finishLoadedObjecthkBaseObject   hkreferencedobject.cpp:12

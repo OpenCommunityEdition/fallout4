@@ -2031,19 +2031,6 @@ void* NodeRegistryOwner::Text_TextStyleParserHandlerBase_GetStyle(const HashKey&
 }
 }   // namespace f4m_142455420
 
-// @f4 0x142455460
-// Scaleform::GFx::Text::StyleManager::GetStyles   text_stylesheet.cpp:1486
-namespace f4m_142455470 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* Text_StyleManager_GetStyles(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_142455470
-
 // @f4 0x142455470
 // Scaleform::GFx::Text::StyleManager::GetTempStyleKey   text_stylesheet.h:153
 namespace f4m_142455480 {

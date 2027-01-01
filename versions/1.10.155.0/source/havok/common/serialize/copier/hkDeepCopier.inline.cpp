@@ -4,23 +4,40 @@
 class __declspec(dllexport) hkRelocationInfo;
 #endif
 
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/serialize/copier/hkdeepcopier.local.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #ifdef BETAVERSION
-#include "havok/common/base/container/array/hkarrayutil.h"
-#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/serialize/hkrelocationinfo.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 #endif
 
 template unsigned __int64 hkPointerMap<void const *, void *, hkContainerHeapAllocator>::StoreCast<void *>(void *);
 template unsigned __int64 hkPointerMap<void const *, void *, hkContainerHeapAllocator>::StoreCast<void const *>(void const *);
+template void hkArrayUtil::destruct<Copy>(Copy *, int, hkTrait::TraitBool<0>);
+template hkArray<Copy, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<Copy>::hkArrayBase();
 template hkPointerMap<void *, int, hkContainerHeapAllocator>::hkPointerMap();
+template hkArray<Copy, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<Copy>::~hkArrayBase();
 template hkPointerMap<void *, int, hkContainerHeapAllocator>::~hkPointerMap();
+template Copy & hkArrayBase<Copy>::operator[](int);
+template void hkArrayBase<Copy>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<Copy>::_pushBack(hkMemoryAllocator &, Copy const &);
+template void hkArrayBase<Copy>::clear();
+template void hkArray<Copy, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<Copy>::getCapacity() const;
+template int hkArrayBase<Copy>::getSize() const;
 template void * hkPointerMap<void const *, void *, hkContainerHeapAllocator>::getWithDefault(void const *, void *) const;
 template unsigned int hkPointerMap<void const *, void *, hkContainerHeapAllocator>::insert(void const *, void *);
+template void hkArray<Copy, hkContainerHeapAllocator>::pushBack(Copy const &);
 
 #ifdef BETAVERSION
 template int hkPointerMap<void *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);

@@ -10,8 +10,5 @@
 "?hkContainerTempAllocator_s_alloc@f4m_141ac5000@@3UAllocator@hkContainerTempAllocator@@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?isValid@?$hkCachedHashMap@UhkStringMapOperations@f4m_141ac5000@@UhkContainerHeapAllocator@@@f4m_141ac5000@@QEBA?AVhkBool@@PEAVDummy@2@@Z": "?isValid@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA?AVhkBool@@PEAVDummy@@@Z",
 "?newNamedNode@hkTrackerTypeTreeCache@f4m_141ac5000@@QEAAPEBVhkTrackerTypeTreeNode@2@W4Type@32@PEBDVhkBool@@@Z": "?newNamedNode@hkTrackerTypeTreeCache@@QEAAPEBVhkTrackerTypeTreeNode@@W4Type@2@PEBDVhkBool@@@Z"
-},
-"3": {
-"?getSize@hkTrackerStringMapLayoutHandler@f4m_141ac5340@@UEAA_KPEBVhkTrackerTypeTreeNode@2@PEAVhkTrackerLayoutCalculator@2@@Z": "?getSize@hkTrackerStringMapLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z"
 }
 }

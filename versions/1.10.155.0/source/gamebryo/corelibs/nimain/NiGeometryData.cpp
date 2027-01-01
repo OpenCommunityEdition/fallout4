@@ -8,7 +8,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 void NiGeometryData::SetConsistency(NiGeometryData::Consistency eConsistency) {
-    NiAdditionalGeometryData * record = m_spAdditionalGeomData;
+    NiAdditionalGeometryData *record = m_spAdditionalGeomData;
     if (!record || !record->GetVBReady()) {
         m_usDirtyFlags &= ~0x7000;
         m_usDirtyFlags |= static_cast<unsigned short>(eConsistency);
@@ -20,14 +20,21 @@ void NiGeometryData::MarkAsChanged(unsigned short usFlags) {
         m_usDirtyFlags |= usFlags & 0xFFF;
 }
 
-void NiGeometryData::ReplaceData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, NiGeometryData::DataFlags eNBTMethod) {
+void NiGeometryData::ReplaceData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+                                 NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor,
+                                 NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets,
+                                 NiGeometryData::DataFlags eNBTMethod) {
     m_usVertices = usVertices;
     VertexA = pkVertex;
     ColorA = pkColor;
     NormalA = pkNormal;
     TextureA = pkTexture;
     m_usDataFlags &= ~0xF001;
-    m_usDataFlags |= (usNumTextureSets &1) | eNBTMethod;
+    m_usDataFlags |= (usNumTextureSets & 1) | eNBTMethod;
+}
+
+void NiGeometryData::SetAdditionalGeometryData(NiAdditionalGeometryData *pkAddData) {
+    m_spAdditionalGeomData = pkAddData;
 }
 
 void NiGeometryData::IndexQSort(unsigned short *pusIndex, int l, int r, const NiPoint3 *apVertices, const NiPoint3 *apNormals,

@@ -5,16 +5,23 @@ class __declspec(dllexport) IMovementQueryPathFollowing;
 class __declspec(dllexport) IMovementSetPathFollowing;
 struct __declspec(dllexport) PathFollowerActionExecuteData;
 struct __declspec(dllexport) PathFollowerActionPrepareData;
+class __declspec(dllexport) PathIdleData;
 struct __declspec(dllexport) MovementTweenerAgentOutputData;
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) IMovementQueryActorAvoidance;
+class __declspec(dllexport) MovementAgentPathFollowerStandard;
+class __declspec(dllexport) BSPathingSolution;
 struct __declspec(dllexport) IMovementPlannerAgent;
 class __declspec(dllexport) BSPathingGoal;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/bspathinggoal.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/imovementformidmanager.h"
@@ -30,6 +37,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentactoravoider.h"
 #include "bspathfinding/movementagentpathfollowerstandard.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementtweeneragentoutputdata.h"
 #include "bspathfinding/pathfollowerstateplayidle.h"

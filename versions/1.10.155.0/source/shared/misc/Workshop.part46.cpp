@@ -6,48 +6,6 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x14021b090
-// <lambda_9b3c5070bffabcd1e8e9f6d91c3e9bd9>::operator()   workshop.cpp:15176
-namespace f4m_14021b0a0 {
-extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void* self, void** out);
-extern "C" bool TESFurniture_IsWorkbench(void* self, int a);
-extern "C" void TESObjectREFR_RemoveAllItems(void* self, void* a, int b);
-
-struct Cls_14021b0a0 {
-    uint8_t unk00[0xe0];
-    uint8_t* unk_e0;
-};
-
-struct RefCounted_14021b0a0 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-extern "C" int lambda_9b3c5070_op_call(void** self, void* a)
-{
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer(a, &result);
-    void* ptr = result;
-    if (ptr != nullptr) {
-        uint8_t* inner = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(ptr) + 0xe0);
-        if (inner[0x1a] == 0x2a) {
-            if (TESFurniture_IsWorkbench(inner, 0)) {
-                void* v = *self;
-                TESObjectREFR_RemoveAllItems(ptr, *reinterpret_cast<void**>(v), 0);
-            }
-        }
-        RefCounted_14021b0a0* rc = reinterpret_cast<RefCounted_14021b0a0*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_14021b0a0
-
 // @f4 0x14021b140
 // <lambda_c4c3ab257d571aab70464853c673a406>::operator()   workshop.cpp:15372
 namespace f4m_14021b150 {
@@ -239,77 +197,6 @@ bool SetKeywordValue_f(void* context, unsigned char flag, void* target)
     return present;
 }
 }   // namespace f4m_14021b570
-
-// @f4 0x14021b5a0
-// <lambda_420da21ad78890d0de772a391a4e4dfb>::operator()   workshop.cpp:16659
-namespace f4m_14021b5b0 {
-struct Arg1;
-struct Result0;
-struct Local18;
-struct Object;
-struct Result1;
-struct Type5_0;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-};
-
-struct Result0
-{
-	char pad00[0x1a];
-	unsigned char u1a;
-};
-
-struct Local18
-{
-	char pad00[0x8];
-};
-
-struct Object
-{
-	Type5_0* p0;
-};
-
-struct Result1
-{
-	unsigned int u0;
-};
-
-struct Type5_0
-{
-	unsigned int u0;
-};
-
-extern unsigned __int64 DAT_1459dd7b8;
-Result0* TESForm_GetFormByNumericID(unsigned int);
-Result1* TESObjectREFR_GetHandle(Result0*, void*);
-
-unsigned int lambda_420da21a_op_call(Object* apThis, Arg1* apArg1)
-{
-	Local18 kLocal18;
-	unsigned __int64 v0 = DAT_1459dd7b8;
-	if (v0)
-	{
-	if (apArg1->u0 == v0)
-	{
-	Result0* r0 = TESForm_GetFormByNumericID(apArg1->u8);
-	if (r0)
-	{
-	if (r0->u1a == 0x40)
-	{
-	Result1* r1 = TESObjectREFR_GetHandle(r0, &kLocal18);
-	unsigned int v1 = r1->u0;
-	apThis->p0->u0 = v1;
-	}
-	}
-	return 0;
-	}
-	}
-	return 1;
-}
-}   // namespace f4m_14021b5b0
 
 // @f4 0x14021b610
 // <lambda_7a77919173cc3a47f183223ea843cbb3>::operator()   workshop.cpp:17137

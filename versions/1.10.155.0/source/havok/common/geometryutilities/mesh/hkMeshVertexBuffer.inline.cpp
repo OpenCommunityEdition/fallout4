@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMeshVertexBuffer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

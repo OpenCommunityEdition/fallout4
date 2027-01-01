@@ -12,6 +12,7 @@ namespace BSScript { class __declspec(dllexport) TypeInfo; }
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstsmallsharedarray.h"
 #include "bsscript/bsscriptboundscript.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobjectbindpolicy.local.h"
@@ -37,6 +38,7 @@ template void BSTArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerI
 template void BSTArray<BSScript::MergedBoundScript, BSScrapArrayAllocator>::ConstructItems<BSScript::MergedBoundScript const &>(unsigned int, unsigned int, BSScript::MergedBoundScript const &);
 template void BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>::CopyFrom<BSScrapArrayAllocator>(BSTArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> const &);
 template void BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>::CopyTo<BSScrapArrayAllocator>(BSTArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> &) const;
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSScript::MergedBoundScript, BSTDefaultScrapScatterTable<BSFixedString, BSScript::MergedBoundScript>>>::ForEach<BSScript::ConvertScriptMapToList>(BSScript::ConvertScriptMapToList &) const;
 template void BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, BSTDefaultScatterTable<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>>>>::ForEach<BSScript::ObjBindPolicyInternal::CopyHandlesFunctor>(BSScript::ObjBindPolicyInternal::CopyHandlesFunctor &) const;
 template BSContainer::ForEachResult BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>::ForEach<BSScript::ObjBindPolicyInternal::FindBoundObjectOnParentFunctor>(BSScript::ObjBindPolicyInternal::FindBoundObjectOnParentFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>>(BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>> &) const;

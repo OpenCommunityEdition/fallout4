@@ -95,80 +95,6 @@ void hkThreadMemory::blockFree(void * p, int nbytes)
 }
 }   // namespace f4m_141e20fc0
 
-// @f4 0x141e21020
-// hkThreadMemory::bufAlloc   hkthreadmemory.cpp:13
-namespace f4m_141e21030 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1(int);
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-
-void hkThreadMemory_bufAlloc(Object* apArg1, Object2* apArg2)
-{
-    apArg1->vf1(apArg2->m0);
-}
-}   // namespace f4m_141e21030
-
-// @f4 0x141e21030
-// hkThreadMemory::bufFree   hkthreadmemory.cpp:17
-namespace f4m_141e21040 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-};
-
-
-void hkThreadMemory_bufFree(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
-    return;
-}
-}   // namespace f4m_141e21040
-
-// @f4 0x141e21040
-// hkThreadMemory::bufRealloc   hkthreadmemory.cpp:21
-namespace f4m_141e21050 {
-struct hkThreadMemory
-{
-    virtual ~hkThreadMemory();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufRealloc(void* pold, int oldNum, int& reqNumInOut);
-    uint8_t pad08[0x1b8];
-};
-
-void* hkThreadMemory_blockAlloc(hkThreadMemory* obj, int numBytes);
-void hkThreadMemory_blockFree(hkThreadMemory* obj, void* p, int numBytes);
-void hkMemUtil_memCpy(void* dst, const void* src, int numBytes);
-
-// src: PC_PDB_2019 0x141e21050
-void* hkThreadMemory::bufRealloc(void* pold, int oldNum, int& reqNumInOut)
-{
-    int copyNum = oldNum;
-    void* result = hkThreadMemory_blockAlloc(this, reqNumInOut);
-    if (result != 0)
-    {
-        if (reqNumInOut < copyNum)
-            copyNum = reqNumInOut;
-        hkMemUtil_memCpy(result, pold, copyNum);
-    }
-    hkThreadMemory_blockFree(this, pold, oldNum);
-    return result;
-}
-}   // namespace f4m_141e21050
-
 // @f4 0x141e210c0
 // hkThreadMemory::blockAllocBatch   hkthreadmemory.cpp:31
 namespace f4m_141e210d0 {
@@ -332,31 +258,6 @@ hkThreadMemory1* hkThreadMemory_ctor_2(hkThreadMemory1* self, void* arg)
 }
 }   // namespace f4m_141e21270
 
-// @f4 0x141e212d0
-// hkThreadMemory::setMemory   hkthreadmemory.cpp:124
-namespace f4m_141e212e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-};
-
-
-void hkThreadMemory_setMemory(Object* apArg1, void* apArg2, int apArg3)
-{
-    if (apArg2 != 0)
-    {
-        apArg1->m8 = apArg2;
-        apArg1->m10 = apArg3;
-        return;
-    }
-    apArg1->m8 = 0;
-}
-}   // namespace f4m_141e212e0
-
 // @f4 0x141e212f0
 // hkThreadMemory::releaseCachedMemory   hkthreadmemory.cpp:138
 namespace f4m_141e21300 {
@@ -485,64 +386,6 @@ void hkThreadMemory::getMemoryStatistics(MemoryStatistics& u) const
     u.m_largestBlock = -1;
 }
 }   // namespace f4m_141e213c0
-
-// @f4 0x141e21450
-// hkThreadMemory::getAllocatedSize   hkthreadmemory.cpp:279
-namespace f4m_141e21460 {
-class hkMemoryAllocator
-{
-public:
-    virtual void* allocatorFn0();
-    virtual void* allocatorFn1();
-    virtual void* allocatorFn2();
-    virtual void* allocatorFn3();
-    virtual void* allocatorFn4();
-    virtual void* allocatorFn5();
-    virtual void* allocatorFn6();
-    virtual void* allocatorFn7();
-    virtual void* allocatorFn8();
-    virtual int getAllocatedSize(void const* obj, int numBytes) const;
-};
-
-struct hkThreadMemory : hkMemoryAllocator
-{
-    struct FreeList
-    {
-        void* m_blocks;
-        int m_numBlocks;
-    };
-
-    hkMemoryAllocator* m_memory;
-    int m_maxNumElemsOnFreeList;
-    FreeList m_free_list[17];
-    int m_row_to_size_lut[17];
-    char m_small_size_to_row_lut[41];
-    int m_large_size_to_row_lut[8];
-
-    virtual int getAllocatedSize(void const* obj, int numBytes) const;
-};
-
-// src: PC_PDB_2019 0x141e21460
-int hkThreadMemory::getAllocatedSize(void const* obj, int numBytes) const
-{
-    if (numBytes <= 8192)
-    {
-        int row;
-        if (numBytes <= 640)
-        {
-            __int64 index = (numBytes + 15) >> 4;
-            row = m_small_size_to_row_lut[index];
-        }
-        else
-        {
-            __int64 index = (numBytes - 1) >> 10;
-            row = m_large_size_to_row_lut[index];
-        }
-        numBytes = m_row_to_size_lut[row];
-    }
-    return m_memory->getAllocatedSize(obj, numBytes);
-}
-}   // namespace f4m_141e21460
 
 // @f4 0x141e214b0
 // hkThreadMemory::onRowEmpty   hkthreadmemory.cpp:150

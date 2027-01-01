@@ -2,15 +2,22 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpCompressedHeightFieldShape;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpcompressedheightfieldshape.h"
+#include "havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshape.h"
+#include "havok/physics/physics/collide/shape/composite/heightfield/hknpminmaxquadtree.h"
+#include "havok/physics/physics/collide/shape/composite/hknpcompositeshape.h"
+#include "havok/physics/physics/collide/shape/composite/hknpsparsecompactmap.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/shape/composite/heightfield/compressed/hknpcompressedheightfieldshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/heightfield/hknpminmaxquadtree.h"
 
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template unsigned short * hkMemoryAllocator::_bufAlloc<unsigned short>(int &);
 template void hkMemoryAllocator::_bufFree<unsigned short>(void *, int);
 template void hkArrayUtil::construct<unsigned short>(unsigned short *, int, hkTrait::TraitBool<1>);
@@ -27,7 +34,3 @@ template hkArrayBase<unsigned short> & hkArrayBase<unsigned short>::copyFromArra
 template int hkArrayBase<unsigned short>::getSize() const;
 template hkBool hkArrayBase<unsigned short>::isEmpty() const;
 template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int);
-
-#ifdef BETAVERSION
-int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
-#endif

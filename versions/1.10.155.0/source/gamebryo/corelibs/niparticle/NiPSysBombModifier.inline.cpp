@@ -4,6 +4,7 @@ class __declspec(dllexport) NiPSysBombModifier;
 
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysbombmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoadEnum<NiPSysBombModifier::DecayType>(NiBinaryStream &, NiPSysBombModifier::DecayType *);

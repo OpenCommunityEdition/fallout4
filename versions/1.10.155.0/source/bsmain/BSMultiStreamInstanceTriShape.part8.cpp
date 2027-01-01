@@ -701,46 +701,6 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue()
 }
 }   // namespace f4m_141cc4bd0
 
-// @f4 0x141cc4e80
-// BSTArray<BSMultiStreamInstanceTriShape::GroupAttachTask,BSTArrayHeapAllocator>::Add<BSMultiStreamInstanceTriShape *,BSMultiStreamInstanceTriShape::InstanceGroup *,BSTArray<unsigned int,BSTArrayHeapAll   bstarray.inl:653
-namespace f4m_141cc4e90 {
-struct Object;
-struct Elem1_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Elem1_0
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-};
-
-
-
-unsigned int BSTArray_Add(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
-	{
-	v1->u0 = auiArg1;
-	v1->u8 = auiArg2;
-	v1->u10 = auiArg3;
-	}
-	}
-	return r0;
-}
-}   // namespace f4m_141cc4e90
-
 // @f4 0x141cc5100
 // BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup   bsmultistreaminstancetrishape.cpp:51
 namespace f4m_141cc5110 {

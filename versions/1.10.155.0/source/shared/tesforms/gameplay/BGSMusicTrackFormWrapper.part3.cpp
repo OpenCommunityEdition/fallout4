@@ -43,26 +43,6 @@ BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper() : TESForm(), BSIMusicTrack(
 }
 }   // namespace f4m_1404ba6a0
 
-// @f4 0x1404ba6d0
-// BGSMusicTrackFormWrapper::~BGSMusicTrackFormWrapper   bgsmusictrackformwrapper.cpp:32
-namespace f4m_1404ba6e0 {
-extern "C" void* DAT_142c911c8;
-extern "C" void* DAT_142c91428;
-extern "C" void* DAT_142c910f8;
-extern "C" void BGSMusicTrackFormWrapper_ClearData(void* self);
-extern "C" void TESForm_dtor(void* self);
-
-extern "C" void BGSMusicTrackFormWrapper_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142c911c8;
-    *reinterpret_cast<void**>(p + 0x20) = &DAT_142c91428;
-    BGSMusicTrackFormWrapper_ClearData(self);
-    *reinterpret_cast<void**>(p + 0x20) = &DAT_142c910f8;
-    TESForm_dtor(self);
-}
-}   // namespace f4m_1404ba6e0
-
 // @f4 0x1404ba720
 // BGSMusicTrackFormWrapper::Load   bgsmusictrackformwrapper.cpp:72
 namespace f4m_1404ba730 {
@@ -848,44 +828,6 @@ void Object_1404bac00::BGSMusicTrackFormWrapper_DoClearDucking()
     inner->Unk0A();
 }
 }   // namespace f4m_1404bac00
-
-// @f4 0x1404bae30
-// BGSMusicTrackFormWrapper::`scalar deleting destructor'
-namespace f4m_1404bae40 {
-extern "C" void* DAT_142c911c8;
-extern "C" void* DAT_142c91428;
-extern "C" void* DAT_142c910f8;
-extern "C" void BGSMusicTrackFormWrapper_ClearData(void* self);
-extern "C" void TESForm_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct BGSMusicTrackFormWrapper_1404bae40 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* vtable20;
-};
-
-extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_destructor(BGSMusicTrackFormWrapper_1404bae40* self, int flags)
-{
-    self->vtable = &DAT_142c911c8;
-    self->vtable20 = &DAT_142c91428;
-    BGSMusicTrackFormWrapper_ClearData(self);
-    self->vtable20 = &DAT_142c910f8;
-    TESForm_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_1404bae40
 
 // @f4 0x1429d0620
 // `anonymous namespace'::`dynamic initializer for 'sMusicTrackFactory''   bgsmusictrackformwrapper.cpp:19

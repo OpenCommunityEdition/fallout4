@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for VDBOverlay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include "bscore/bstscattertable.h"
 #include "havok/common/visualize/hkprocessfactory.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/object/hksingleton.h"

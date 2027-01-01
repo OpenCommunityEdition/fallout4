@@ -12584,29 +12584,6 @@ struct Obj {
 Obj* CombatNavmeshSearchT_QSearchPolicy_4(Obj* self) { return self ? (Obj*)((char*)self + 0x1f8) : 0; }
 }   // namespace f4m_1408bcdf0
 
-// @f4 0x1408bcdf0
-// CombatSuppressiveFireBehavior::QSelfSuppression   combattacticalutilities.h:58
-namespace f4m_1408bce00 {
-// An object with two 32-bit values at +0x1C and +0x20.
-struct Counter_1408bce00
-{
-	void* unk00;           // 00
-	void* unk08;           // 08
-	void* unk10;           // 10
-	int unk18;             // 18
-	unsigned int m_used;   // 1C
-	unsigned int m_total;  // 20
-
-	bool CombatSuppressiveFireBehavior_QSelfSuppression() const;
-};
-
-// True when the two values are equal.
-bool Counter_1408bce00::CombatSuppressiveFireBehavior_QSelfSuppression() const
-{
-	return m_used == m_total;
-}
-}   // namespace f4m_1408bce00
-
 // @f4 0x1408bce00
 // CombatCoveredPathParameters::QStopDistance   combatcoveredpath.h:110
 namespace f4m_1408bce10 {
@@ -12691,31 +12668,6 @@ uint8_t CombatPathingSearchPolicyTunnel_QTunneled(const FieldHolder_u8_1c* holde
     return holder->field;
 }
 }   // namespace f4m_1408bce80
-
-// @f4 0x1408bce80
-// CombatSuppressiveFireBehavior::QValid   combattacticalutilities.h:49
-namespace f4m_1408bce90 {
-// src: reasoned name. A buffer: its room at +8 and two counts at +0x1c and +0x20.
-struct CountedBuffer {
-    char unk00[8];
-    uint32_t room;    // 08
-    char unk0C[0x10];
-    uint32_t first;   // 1C
-    uint32_t second;  // 20
-};
-
-// src: reasoned name. Whether there is something and room for one item (two when the counts differ).
-bool CombatSuppressiveFireBehavior_QValid(CountedBuffer* buffer)
-{
-    if (buffer->first) {
-        uint32_t needed = (buffer->first != buffer->second) + 1;
-        if (buffer->room >= needed) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1408bce90
 
 // @f4 0x1408bcea0
 // CombatPathRequest<CombatPathingRequestCovered>::Queue   combatpath.inl:112

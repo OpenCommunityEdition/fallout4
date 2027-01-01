@@ -2075,76 +2075,6 @@ ManagedBufferCursor* BSStreamer_ScrapStreamer_ctor(ManagedBufferCursor* buffer, 
 }
 }   // namespace f4m_140052470
 
-// @f4 0x140052570
-// BGSMod::Template::Item::~Item   bgsmod_template.h:151
-namespace f4m_140052570 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-extern const void* DAT_142c4c208[];   // BGSMod::Template::Item vtable
-extern const void* DAT_142c4bf38[];   // BaseFormComponent vtable
-
-// Heap array member: data pointer and count.
-struct ItemArray {
-    void* data;       // 0x00
-    uint32_t size;    // 0x08
-};
-
-void BSTDataBuffer_FreeBuffer(ItemArray* array);   // ItemArray destructor
-void BSFixedStringCS_dtor(void* text);         // string member destructor
-
-// Object template item.  src: RTTI (BGSMod::Template::Item)
-struct TemplateItem {
-    const void* const* vtable;   // 0x00
-    void* name;                  // 0x08
-    ItemArray entries;           // 0x10
-    void* unk20;                 // 0x20
-    void* buffer;                // 0x28
-    uint32_t unk30;              // 0x30
-    bool bufferUsed;             // 0x34
-
-    void Template_Item_dtor();
-};
-
-// Destructor body: frees the buffer, destroys the members, restores the base vtable.
-void TemplateItem::Template_Item_dtor()
-{
-    vtable = DAT_142c4c208;
-    void* memory = buffer;
-    bufferUsed = false;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    DAT_1438cc980.Deallocate(memory, false);
-    buffer = 0;
-    BSTDataBuffer_FreeBuffer(&entries);
-    BSFixedStringCS_dtor(&name);
-    vtable = DAT_142c4bf38;
-}
-}   // namespace f4m_140052570
-
-// @f4 0x140052690
-// BGSMod::Template::Item::`scalar deleting destructor'
-namespace f4m_140052690 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void Template_Item_dtor(void* object);
-
-void* Template_Item_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    Template_Item_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140052690
-
 // @f4 0x1400526f0
 // BGSMod::Template::Items::`scalar deleting destructor'
 namespace f4m_1400526f0 {
@@ -2205,42 +2135,6 @@ TemplateItems* Template_Items_scalar_deleting_destructor(TemplateItems* self, in
     return self;
 }
 }   // namespace f4m_1400526f0
-
-// @f4 0x1400528f0
-// BGSMod::Template::Item::GetData   bgsmod_template.h:155
-namespace f4m_1400528f0 {
-extern void BGSMod_Container_GetData(void*);
-
-struct S { char pad[0x34]; uint8_t f34; char rest[0x20]; };
-struct D {
-    char pad[0x18];
-    uint64_t f18;
-    uint16_t f20;
-    uint16_t f22;
-    uint16_t f24;
-    uint8_t f26;
-    uint8_t f27;
-    uint8_t f28;
-    uint8_t f29;
-    uint8_t f2a;
-};
-
-D* Template_Item_GetData(S* self, D* dst)
-{
-    char* src = (char*)self + 0x10;
-    dst->f28 = self->f34;
-    dst->f18 = *(uint64_t*)(src + 0x18);
-    dst->f20 = *(uint8_t*)(src + 0x22);
-    dst->f22 = *(uint8_t*)(src + 0x23);
-    dst->f24 = *(uint16_t*)(src + 0x20);
-    dst->f26 = *(uint8_t*)(src + 0x25);
-    dst->f27 = *(uint8_t*)(src + 0x26);
-    dst->f2a = (*(uint8_t*)(src + 0x27) >> 1) & 1;
-    dst->f29 = *(uint8_t*)(src + 0x27) & 1;
-    BGSMod_Container_GetData(src);
-    return dst;
-}
-}   // namespace f4m_1400528f0
 
 // @f4 0x1400529a0
 // BGSMod::Template::Item::HasNameKeyword   bgsmod_template.h:203

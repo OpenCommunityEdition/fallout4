@@ -36,31 +36,6 @@ extern "C" TESLevSpell_14031e250* TESLevSpell_ctor(TESLevSpell_14031e250* self)
 }
 }   // namespace f4m_14031e250
 
-// @f4 0x14031e2a0
-// TESLevSpell::~TESLevSpell   teslevspell.cpp:46
-namespace f4m_14031e2b0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x60];
-	void** pVtable68;
-};
-extern void* DAT_142c78b28[];
-extern void* DAT_142c78e68[];
-void TESForm_ClearData(Object* apThis);
-void TESLeveledList_dtor(void* apThis);
-void TESBoundObject_dtor(Object* apThis);
-
-void TESLevSpell_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c78b28;
-	apThis->pVtable68 = DAT_142c78e68;
-	TESForm_ClearData(apThis);
-	TESLeveledList_dtor(&apThis->pVtable68);
-	TESBoundObject_dtor(apThis);
-}
-}   // namespace f4m_14031e2b0
-
 // @f4 0x14031e760
 // TESLevSpell::GetLeveledSpell   teslevspell.cpp:172
 namespace f4m_14031e770 {
@@ -488,60 +463,6 @@ __int64 TESLevSpell_GetLeveledSpells_2(__int64 a0)
 }
 }   // namespace f4m_14031eb20
 
-// @f4 0x14031ed10
-// TESLevSpell::GetCanContainFormsOfType   teslevspell.cpp:241
-namespace f4m_14031ed20 {
-// TESLevSpell virtual slot 11: recognized spell category check. // src: RTTI (owner in pack.json)
-
-struct TESLevSpell {
-    bool IsSpecialCategory(unsigned int value);
-};
-
-bool TESLevSpell::IsSpecialCategory(unsigned int value)
-{
-    return value == 0x19 || value == 0x55;
-}
-}   // namespace f4m_14031ed20
-
-// @f4 0x14031ed30
-// TESLevSpell::SaveGame   teslevspell.cpp:307
-namespace f4m_14031ed40 {
-void TESForm_SaveGame(void*, void*);
-void TESLeveledList_SaveGame(void*, void*);
-
-void TESLevSpell_SaveGame(void* apArg1, void* apArg2)
-{
-    TESForm_SaveGame(apArg1, apArg2);
-    TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
-}
-}   // namespace f4m_14031ed40
-
-// @f4 0x14031ed70
-// TESLevSpell::LoadGame   teslevspell.cpp:315
-namespace f4m_14031ed80 {
-void TESForm_LoadGame(void*, void*);
-void TESLeveledList_LoadGame(void*, void*);
-
-void TESLevSpell_LoadGame(void* apArg1, void* apArg2)
-{
-    TESForm_LoadGame(apArg1, apArg2);
-    TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
-}
-}   // namespace f4m_14031ed80
-
-// @f4 0x14031edb0
-// TESLevSpell::Revert   teslevspell.cpp:323
-namespace f4m_14031edc0 {
-void TESForm_Revert(void*, void*);
-void TESLeveledList_Revert(void*, void*);
-
-void TESLevSpell_Revert(void* apArg1, void* apArg2)
-{
-    TESForm_Revert(apArg1, apArg2);
-    TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
-}
-}   // namespace f4m_14031edc0
-
 // @f4 0x14031edf0
 // TESLevSpell::CalculateCurrentForm   teslevspell.cpp:97
 namespace f4m_14031ee00 {
@@ -648,40 +569,6 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
 }
 }   // namespace f4m_14031ee00
 
-// @f4 0x14031f020
-// <lambda_8a81a20c6d05610e4e53e6409b501f57>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14031f030 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8a81a20c_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14031f030
-
-// @f4 0x14031f0a0
-// <lambda_82da6c9b390c34baca4586e02ae03c93>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14031f0b0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_82da6c9b_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14031f0b0
-
 // @f4 0x14031f120
 // <lambda_c7053dbf817b0eba9a311892d1c38b4b>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14031f130 {
@@ -698,89 +585,6 @@ bool lambda_c7053dbf_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_14031f130
-
-// @f4 0x14031f1b0
-// <lambda_9af65224e08d314f2d12f2e524821813>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14031f1c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9af65224_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14031f1c0
-
-// @f4 0x14031f200
-// <lambda_9af65224e08d314f2d12f2e524821813>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14031f210 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9af65224(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14031f210
-
-// @f4 0x14031f280
-// <lambda_30832dc71c718fccf78129ec61a65079>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14031f290 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_30832dc7_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14031f290
-
-// @f4 0x14031f2a0
-// <lambda_30832dc71c718fccf78129ec61a65079>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14031f2b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_30832dc7(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14031f2b0
 
 // @f4 0x14031f2d0
 // <lambda_480acfb0f890f3164d85127a7e0125f9>::operator()   bsqueuedresourcecollection.h:251
@@ -834,37 +638,6 @@ void* BSSimpleList_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_14031f540
-
-// @f4 0x14031f670
-// TESLevSpell::`scalar deleting destructor'
-namespace f4m_14031f680 {
-extern "C" void* DAT_142c78b28;
-extern "C" void* DAT_142c78e68;
-extern "C" void TESForm_ClearData(void* self);
-extern "C" void TESLeveledList_dtor(void* self);
-extern "C" void TESBoundObject_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-extern "C" void* TESLevSpell_scalar_deleting_destructor(void* self, uint32_t flags)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142c78b28;
-    *reinterpret_cast<void**>(p + 0x68) = &DAT_142c78e68;
-    TESForm_ClearData(p);
-    TESLeveledList_dtor(p + 0x68);
-    TESBoundObject_dtor(p);
-    if ((flags & 1) != 0) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, p, false);
-    }
-    return p;
-}
-}   // namespace f4m_14031f680
 
 // @f4 0x14031f7a0
 // ConcreteFormFactory<TESLevSpell,85>::Create   tesform.h:210
@@ -967,67 +740,6 @@ void BSSimpleList_RemoveAll(ItemList* list, NodeCallback callback, void* context
 }
 }   // namespace f4m_14031f8d0
 
-// @f4 0x1429c4100
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c4110 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c4110
-
-// @f4 0x1429c4110
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429c4120 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429c4120
-
-// @f4 0x1429c4130
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429c4140 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c4140
-
-// @f4 0x1429c4150
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429c4160 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c4160
-
-// @f4 0x1429c4170
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429c4180 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c4180
-
 // @f4 0x1429c4190
 // `anonymous namespace'::`dynamic initializer for 'sLeveledSpellFactory''   teslevspell.cpp:30
 namespace f4m_1429c41a0 {
@@ -1044,42 +756,6 @@ void init_sLeveledSpellFactory()
 	atexit_f(destroy_sLeveledSpellFactory);
 }
 }   // namespace f4m_1429c41a0
-
-// @f4 0x1429c41c0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429c41d0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e3724;
-extern "C" float DAT_1458e3728;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e3724 = v;
-    DAT_1458e3728 = v;
-}
-}   // namespace f4m_1429c41d0
-
-// @f4 0x1429c41f0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429c4200 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e3714;
-extern "C" float DAT_1458e3718;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e3714 = v;
-    DAT_1458e3718 = v;
-}
-}   // namespace f4m_1429c4200
 
 // @f4 0x142b64240
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

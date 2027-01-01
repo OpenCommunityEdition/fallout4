@@ -6,6 +6,7 @@
 #include "bscore/bstevent.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bscore/bstscattertable.h"
 #include "game/misc/deferreddeleter.h"
 #endif
 

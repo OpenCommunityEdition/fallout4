@@ -4,6 +4,8 @@ class __declspec(dllexport) hkDefaultMemoryTracker;
 struct __declspec(dllexport) hkDefaultMemoryTrackerAllocator;
 
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/container/stringmap/hkcachedhashmap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/tracker/default/hkdefaultmemorytracker.h"

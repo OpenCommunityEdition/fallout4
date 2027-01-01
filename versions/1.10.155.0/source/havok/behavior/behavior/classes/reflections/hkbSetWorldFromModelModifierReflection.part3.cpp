@@ -2,17 +2,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de70e0
-// hkbSetWorldFromModelModifier::staticClass   hkbsetworldfrommodelmodifierreflection.cpp:130
-namespace f4m_141de70f0 {
-extern unsigned char hkbSetWorldFromModelModifierClass_f[];
-
-void* hkbSetWorldFromModelModifier_staticClass()
-{
-    return hkbSetWorldFromModelModifierClass_f;
-}
-}   // namespace f4m_141de70f0
-
 // @f4 0x141de7110
 // cleanupLoadedObjecthkbSetWorldFromModelModifier   hkbsetworldfrommodelmodifierreflection.cpp:143
 namespace f4m_141de7120 {

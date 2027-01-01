@@ -3,6 +3,7 @@
 namespace BSScript { struct __declspec(dllexport) IMemoryPagePolicy; }
 namespace BSScript { class __declspec(dllexport) MemoryPage; }
 
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptmemorypagepolicy.h"
 #include "bssystem/bstsmartpointer.h"
 

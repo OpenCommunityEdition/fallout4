@@ -4,19 +4,6 @@
 #include <new>
 #include "BSFixedString.h"
 
-// @f4 0x1412c7850
-// GameScript::BindBGSIdleMarkerTypeToScript   bgsbgsidlemarkerbindings.cpp:18
-namespace f4m_1412c7860 {
-// src: STRING "IdleMarker" (the script object type name it passes); reasoned name. It forwards the type id 0x31 and
-// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSIdleMarkerTypeToScript(void** owner)
-{
-    void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x31, "IdleMarker");
-}
-}   // namespace f4m_1412c7860
-
 // @f4 0x142ad2050
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad2060 {

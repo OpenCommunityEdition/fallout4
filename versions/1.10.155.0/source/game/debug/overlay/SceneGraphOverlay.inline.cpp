@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include "bscore/bsstring.h"
+#include "bscore/bstscattertable.h"
 #endif
 
 #ifdef BETAVERSION
@@ -30,6 +31,8 @@ template unsigned __int64 BSStringT<char, 72, ::FixedLengthMemoryManagementPol>:
 template unsigned __int64 BSStringT<char, 2880, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template char const * BSStringT<char, 72, ::FixedLengthMemoryManagementPol>::QString() const;
 template char const * BSStringT<char, 2880, ::FixedLengthMemoryManagementPol>::QString() const;
+template bool BSStringT<char, 72, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
+template bool BSStringT<char, 2880, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
 template void BSStringT<char, 72, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 2880, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 72, ::FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);

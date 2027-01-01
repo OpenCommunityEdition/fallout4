@@ -209,16 +209,6 @@ void ImageSpaceEffect::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apP
 }
 }   // namespace f4m_1428ce3a0
 
-// @f4 0x1428ce4c0
-// ImageSpaceEffect::Dispatch   imagespaceeffect.cpp:290
-namespace f4m_1428ce4d0 {
-class ImageSpaceEffectVatsTarget;
-
-void ImageSpaceEffect_Dispatch(ImageSpaceEffectVatsTarget*)
-{
-}
-}   // namespace f4m_1428ce4d0
-
 // @f4 0x1428ce4d0
 // ImageSpaceEffect::AcquireRenderTargets   imagespaceeffect.cpp:483
 namespace f4m_1428ce4e0 {
@@ -422,59 +412,6 @@ void ImageSpaceEffect_ApplyEffectTextures(Owner* owner, uint32_t index)
     }
 }
 }   // namespace f4m_1428ce670
-
-// @f4 0x1428ce7d0
-// ImageSpaceEffect::SetEffectCount   imagespaceeffect.cpp:302
-namespace f4m_1428ce7e0 {
-struct ImageSpaceEffect;
-struct ImageSpaceEffectParam;
-struct ImageSpaceTexture;
-struct EffectInput;
-
-// Fixed-size array of pointers the engine manages itself.  src: PDB 1.10.155
-template <class T>
-struct NiTPrimitiveArray {
-    void* vftable;
-    T* data;
-    uint16_t maxSize;
-    uint16_t size;
-    uint16_t elementSize;
-    uint16_t pad;
-};
-
-// One image-space post process pass and the render targets it feeds.  src: PDB 1.10.155
-struct ImageSpaceEffect {
-    void* vftable;
-    bool bIsActive;
-    bool bParamsChanged;
-    char pad[6];
-    NiTPrimitiveArray<ImageSpaceEffect*> pEffectList;
-    NiTPrimitiveArray<ImageSpaceEffectParam*> pEffectParamList;
-    NiTPrimitiveArray<ImageSpaceTexture*> pTextures;
-    NiTPrimitiveArray<ImageSpaceTexture*> pVSTextures;
-    NiTPrimitiveArray<EffectInput*> pEffectInputs;
-    NiTPrimitiveArray<int*> pEffectOutput;
-    bool bIsComputeShader;
-    unsigned int iNbOutput;
-    bool bUseDynamicResolution;
-
-    void SetEffectCount(unsigned int aiCount);  // src: PDB 1.10.155
-};
-
-void NiTArray_SetSize(NiTPrimitiveArray<ImageSpaceEffect*>* pList, unsigned int aiCount);
-void NiTArray_SetSize_2(NiTPrimitiveArray<ImageSpaceEffectParam*>* pList, unsigned int aiCount);
-void NiTArray_SetSize_3(NiTPrimitiveArray<EffectInput*>* pList, unsigned int aiCount);
-void NiTArray_SetSize_4(NiTPrimitiveArray<int*>* pList, unsigned int aiCount);
-
-// Resizes every per-pass array of this effect to the new pass count.
-void ImageSpaceEffect::SetEffectCount(unsigned int aiCount)
-{
-    NiTArray_SetSize(&pEffectList, aiCount);
-    NiTArray_SetSize_2(&pEffectParamList, aiCount);
-    NiTArray_SetSize_3(&pEffectInputs, aiCount);
-    NiTArray_SetSize_4(&pEffectOutput, aiCount);
-}
-}   // namespace f4m_1428ce7e0
 
 // @f4 0x1428ce820
 // ImageSpaceEffect::SetEffect   imagespaceeffect.cpp:319

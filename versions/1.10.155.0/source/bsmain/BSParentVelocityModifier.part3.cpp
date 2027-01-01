@@ -58,34 +58,6 @@ Result2* BSParentVelocityModifier_CreateClone(Object* apThis, unsigned __int64 a
 }
 }   // namespace f4m_141cfbeb0
 
-// @f4 0x141cfbf30
-// BSParentVelocityModifier::CopyMembers   bsparentvelocitymodifier.cpp:162
-namespace f4m_141cfbf40 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x38];
-	unsigned int u38;
-};
-
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned int u38;
-};
-
-void NiPSysModifier_CopyMembers();
-
-void BSParentVelocityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_CopyMembers();
-	unsigned int v0 = apThis->u38;
-	apArg1->u38 = v0;
-}
-}   // namespace f4m_141cfbf40
-
 // @f4 0x141cfbf60
 // BSParentVelocityModifier::LoadBinary   bsparentvelocitymodifier.cpp:190
 namespace f4m_141cfbf70 {
@@ -124,30 +96,6 @@ void Record::BSParentVelocityModifier_LoadBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 }   // namespace f4m_141cfbf70
-
-// @f4 0x141cfbfb0
-// BSParentVelocityModifier::LinkObject   bsparentvelocitymodifier.cpp:201
-namespace f4m_141cfbfc0 {
-void NiPSysModifier_LinkObject();
-
-void BSParentVelocityModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141cfbfc0
-
-// @f4 0x141cfbfc0
-// BSParentVelocityModifier::RegisterStreamables   bsparentvelocitymodifier.cpp:211
-namespace f4m_141cfbfd0 {
-void NiPSysModifier_RegisterStreamables();
-
-void BSParentVelocityModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cfbfd0
 
 // @f4 0x141cfbfd0
 // BSParentVelocityModifier::SaveBinary   bsparentvelocitymodifier.cpp:220
@@ -210,58 +158,6 @@ void BSParentVelocityModifier_CreateObject()
     }
 }
 }   // namespace f4m_141cfc080
-
-// @f4 0x141cfc0d0
-// BSParentVelocityModifier::BSParentVelocityModifier   bsparentvelocitymodifier.cpp:33
-namespace f4m_141cfc0e0 {
-// BSParentVelocityModifier::BSParentVelocityModifier  // src: PDB 1.10.155
-// Constructs a parent velocity modifier with zeroed history.
-
-extern const unsigned char DAT_142e33f08[];     // BSParentVelocityModifier vftable  // src: PDB 1.10.155
-
-void NiPSysModifier_ctor(void* object);               // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
-
-struct NiPoint3                                 // src: PDB 1.10.155
-{
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
-extern const NiPoint3 NiPoint3_ZERO;            // NiPoint3::ZERO  // src: PDB 1.10.155
-
-struct BSParentVelocityModifier                 // src: PDB 1.10.155
-{
-    const void* vftable;        // 0x00
-    char pad_08[0x10];          // 0x08
-    int m_uiOrder;              // 0x18
-    char pad_1c[0x14];          // 0x1c
-    float fLastTimeDelta;       // 0x30
-    float fTimeLast;            // 0x34
-    float fDamping;             // 0x38
-    NiPoint3 pntLast;           // 0x3c
-    NiPoint3 velLast;           // 0x48
-};
-
-BSParentVelocityModifier* BSParentVelocityModifier_ctor(BSParentVelocityModifier* self)
-{
-    NiPSysModifier_ctor(self);
-    self->m_uiOrder = 3000;
-    self->vftable = DAT_142e33f08;
-    self->pntLast = NiPoint3_ZERO;
-    self->velLast = NiPoint3_ZERO;
-    *reinterpret_cast<__int64*>(&self->fTimeLast) = 0;
-    self->fLastTimeDelta = 0.0f;
-    return self;
-}
-}   // namespace f4m_141cfc0e0
 
 // @f4 0x141cfc160
 // BSParentVelocityModifier::BSParentVelocityModifier   bsparentvelocitymodifier.cpp:47
@@ -399,78 +295,6 @@ void BSParentVelocityModifier::Initialize(NiPSysData* apData, unsigned short aiN
     apVerts[aiNewParticle] -= velLast * fLastTimeDelta;
 }
 }   // namespace f4m_141cfc470
-
-// @f4 0x141cfc500
-// BSParentVelocityModifier::HandleReset   bsparentvelocitymodifier.cpp:138
-namespace f4m_141cfc510 {
-extern float NiPoint3_ZERO; // NiPoint3::ZERO
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-// src: RTTI
-class BSParentVelocityModifier
-{
-public:
-    void BSParentVelocityModifier_HandleReset();
-
-    uint8_t  unk00[0x3C];
-    NiPoint3 velocity; // 0x3C
-};
-
-// Virtual slot 42: clears the stored parent velocity.
-void BSParentVelocityModifier::BSParentVelocityModifier_HandleReset()
-{
-    velocity.x = NiPoint3_ZERO;
-    velocity.y = DAT_145c08da4;
-    velocity.z = DAT_145c08da8;
-}
-}   // namespace f4m_141cfc510
-
-// @f4 0x141cfc530
-// CreateNS_BSParentVelocityModifier::Create   bsparentvelocitymodifier.cpp:183
-namespace f4m_141cfc540 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSParentVelocityModifier_ctor(void*);
-
-void CreateNS_BSParentVelocityModifier_Create()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_Allocate(DAT_1438cc980, 88, 0, 0);
-    if (result != 0) {
-        BSParentVelocityModifier_ctor(result);
-    }
-}
-}   // namespace f4m_141cfc540
-
-// @f4 0x141cfc590
-// BSParentVelocityModifier::`scalar deleting destructor'
-namespace f4m_141cfc5a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* BSParentVelocityModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cfc5a0
 
 // @f4 0x142af5890
 // `dynamic initializer for 'BSParentVelocityModifier::ms_RTTI''   bsparentvelocitymodifier.cpp:24

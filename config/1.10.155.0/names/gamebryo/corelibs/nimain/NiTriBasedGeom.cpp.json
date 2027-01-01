@@ -1,9 +1,7 @@
 {
 "3": {
-"?NiGeometry_CopyMembers@f4m_141bc9af0@@YAXXZ": "?CopyMembers@NiGeometry@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiGeometry_ms_RTTI@f4m_142aefaf0@@3UTypeInfo@1@A": "?ms_RTTI@NiGeometry@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142aefaf0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiTriBasedGeom_CopyMembers@f4m_141bc9af0@@YAXXZ": "?CopyMembers@NiTriBasedGeom@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiTriBasedGeom_GetRenderableTris@f4m_141bc9b80@@YAIPEBUObject_141bc9b80@1@@Z": "?GetRenderableTris@NiTriBasedGeom@@UEAAII@Z",
 "?NiTriBasedGeom_ms_RTTI@f4m_142aefaf0@@3UTypeRegistration@1@A": "?ms_RTTI@NiTriBasedGeom@@2VNiRTTI@@B",
 "?init_ms_RTTI@f4m_142aefaf0@@YAXXZ": "`dynamic initializer for 'NiTriBasedGeom::ms_RTTI''"

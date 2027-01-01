@@ -202,58 +202,6 @@ UI_MESSAGE_RESULTS VignetteMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace f4m_140be9d60
 
-// @f4 0x140be9dd0
-// VignetteMenu::MapCodeObjectFunctions   vignettemenu.cpp:70
-namespace f4m_140be9de0 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
-
-// Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "OnAnimateOutComplete" and 0.  src: STRING "OnAnimateOutComplete"
-void CallOnAnimateOutComplete(void* target)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "OnAnimateOutComplete", 0);
-}
-}   // namespace f4m_140be9de0
-
-// @f4 0x140be9df0
-// VignetteMenu::Call   vignettemenu.cpp:77
-namespace f4m_140be9e00 {
-char* InterfaceStrings_QVignetteMenu();
-void UIMessageQueue_AddMessage(char*, char*, uint32_t);
-extern char* DAT_1458d0ac8;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VignetteMenu_Call(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x30));
-    if (value1 == 0) {
-        char* value2 = DAT_1458d0ac8;
-        char* result3 = InterfaceStrings_QVignetteMenu();
-        UIMessageQueue_AddMessage(value2, result3, 3);
-    }
-}
-}   // namespace f4m_140be9e00
-
-// @f4 0x140be9e30
-// TMenuFactory<VignetteMenu,&g_pVignetteMenuNameA>::TMenuFactory<VignetteMenu,&g_pVignetteMenuNameA>   tmenufactory.h:39
-namespace f4m_140be9e40 {
-extern unsigned char g_pVignetteMenuNameA_f[];
-extern void* DAT_1458d0898;
-extern unsigned char DAT_145a66dd0[];
-
-void TMenuFactory_CreateMenu();
-void* UI_ctor(void*);
-void UI_RegisterMenu(void*, void*, void (*)(), void*);
-
-void* TMenuFactory_ctor(void* object, void* object2)
-{
-    if (DAT_1458d0898 == 0) {
-        DAT_1458d0898 = UI_ctor(DAT_145a66dd0);
-    }
-    UI_RegisterMenu(DAT_1458d0898, g_pVignetteMenuNameA_f, TMenuFactory_CreateMenu, object2);
-    return object;
-}
-}   // namespace f4m_140be9e40
-
 // @f4 0x142a8d670
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:61
 namespace f4m_142a8d680 {

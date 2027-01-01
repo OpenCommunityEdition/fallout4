@@ -6,17 +6,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x1419357b0
-// hkClass::staticClass   hkclassreflection.cpp:95
-namespace f4m_1419357c0 {
-extern unsigned char hkClassClass_f[];
-
-void* hkClass_staticClass()
-{
-    return hkClassClass_f;
-}
-}   // namespace f4m_1419357c0
-
 // @f4 0x1419357c0
 // cleanupLoadedObjecthkClass   hkclassreflection.cpp:102
 namespace f4m_1419357d0 {

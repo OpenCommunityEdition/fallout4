@@ -1,6 +1,5 @@
 {
 "2": {
-"?BSTweenerModifier_modifySyncInfo@f4m_141f76470@@YAXPEAVBSTweenerModifier@1@PEAXPEBD@Z": "?modifySyncInfo@BSTweenerModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorSyncInfo@@@Z",
 "?InterpolateRotation@BSTweenerModifier@f4m_141f764b0@@IEAAXAEBVhkQuaternionf@@0MAEAV3@@Z": "?InterpolateRotation@BSTweenerModifier@@IEAAXAEBVhkQuaternionf@@0MAEAV2@@Z",
 "?hkMonitorStream_m_instance@f4m_141f764b0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?modify@BSTweenerModifier@f4m_141f764b0@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z": "?modify@BSTweenerModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z"
@@ -16,8 +15,6 @@
 "??_7hkbModifier@f4m_141f766f0@@6B@": "??_7hkbModifier@@6B@",
 "?AllocAndConstruct_141f763b0@f4m_141f763b0@@YAPEAXPEAX@Z": "?cloneNode@BSTweenerModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSTweenerModifier_ctor@f4m_141f762e0@@YAPEAXPEAUObject@1@@Z": "??0BSTweenerModifier@@QEAA@XZ",
-"?BSTweenerModifier_isValid@f4m_141f763a0@@YA_NPEBVBSTweenerModifier@1@@Z": "?isValid@BSTweenerModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
-"?BSTweenerModifier_update@f4m_141f76450@@YAXPEAEHM@Z": "?update@BSTweenerModifier@@UEAAXAEBVhkbContext@@M@Z",
 "?DAT_142ea6cf8@f4m_141f76360@@3QBEB": "??_7BSTweenerModifier@@6B@",
 "?DeleteBSTweenerModifier@f4m_141f76830@@YAPEAXPEAXI@Z": "??_EBSTweenerModifier@@UEAAPEAXI@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141f76830@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

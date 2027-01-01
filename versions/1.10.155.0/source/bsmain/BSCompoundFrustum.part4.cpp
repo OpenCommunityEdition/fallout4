@@ -403,27 +403,6 @@ void BSCompoundFrustum_Reset(Object_141cf0e40* object)
 }
 }   // namespace f4m_141cf0e40
 
-// @f4 0x141cf0ea0
-// BSCompoundFrustum::Process   bscompoundfrustum.cpp:1999
-namespace f4m_141cf0eb0 {
-bool BSCompoundFrustum_Process(void* a, void* part);
-
-struct Object_141cf0eb0 {
-    char unk00[0xb0];
-    char part[0xc];   // b0
-    int count;        // bc
-};
-
-// src: reasoned; BSCompoundFrustum_Process on the +0xb0 part when the count is set, else false. Name unknown.
-bool BSCompoundFrustum_Process_2(void* a, Object_141cf0eb0* object)
-{
-    if (object->count) {
-        return BSCompoundFrustum_Process(a, object->part);
-    }
-    return false;
-}
-}   // namespace f4m_141cf0eb0
-
 // @f4 0x141cf0ec0
 // BSCompoundFrustum::Process   bscompoundfrustum.cpp:2017
 namespace f4m_141cf0ed0 {
@@ -741,72 +720,6 @@ uint64_t BSCompoundFrustum_ProcessOcclusionShape(uint64_t arg1, uint64_t arg2)
     return BSCompoundFrustum_ProcessMultiBound(arg1, value4);
 }
 }   // namespace f4m_141cf1260
-
-// @f4 0x141cf12b0
-// BSCompoundFrustum::SetCamera   bscompoundfrustum.cpp:107
-namespace f4m_141cf12c0 {
-struct Arg1;
-struct Object;
-
-struct Member70_Arg1
-{
-	char data[0x30];
-};
-
-struct Member160_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x70];
-	Member70_Arg1 k70;
-	unsigned int ua0;
-	unsigned int ua4;
-	unsigned int ua8;
-	char padac[0xb4];
-	Member160_Arg1 k160;
-};
-
-struct Member30_Object
-{
-	char data[0x70];
-};
-
-struct Object
-{
-	char pad00[0x30];
-	Member30_Object k30;
-	unsigned int ua0;
-	unsigned int ua4;
-	unsigned int ua8;
-	char padac[0x4];
-	Arg1* pb0;
-	char padb8[0x8];
-	unsigned __int64 uc0;
-	unsigned int uc8;
-	unsigned short ucc;
-};
-
-void NiFrustumPlanes_Set(void*, void*, void*);
-
-void BSCompoundFrustum_SetCamera(Object* apThis, Arg1* apArg1)
-{
-	if (apArg1)
-	{
-	NiFrustumPlanes_Set(&apThis->k30, &apArg1->k160, &apArg1->k70);
-	apThis->ua0 = apArg1->ua0;
-	apThis->ua4 = apArg1->ua4;
-	unsigned int v0 = apArg1->ua8;
-	apThis->ua8 = v0;
-	}
-	apThis->pb0 = apArg1;
-	apThis->uc0 = 0;
-	apThis->ucc = 0;
-	apThis->uc8 = 0;
-}
-}   // namespace f4m_141cf12c0
 
 // @f4 0x141cf1330
 // BSCompoundFrustum::StartGroupIntersection   bscompoundfrustum.cpp:131
@@ -1868,43 +1781,6 @@ const BSCoreUtils::BSCPUFeatures *const BSGetCPUFeatures() {
 }
 }   // namespace f4m_141cf2f70
 #pragma pop_macro("BIT")
-
-// @f4 0x141cf31d0
-// BSTArray<NiFrustumPlanes,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_141cf31e0 {
-class NiPlane;
-extern NiPlane* NiPlane_ctor(NiPlane*) throw();
-
-class NiPlane {
-    float normal[3];
-    float constant;
-public:
-    NiPlane() { NiPlane_ctor(this); }
-};
-
-class __declspec(align(16)) NiFrustumPlanes {
-    NiPlane m_akCullingPlanes[6];
-    unsigned m_uiActivePlanes;
-    unsigned m_uiBaseActivePlanes;
-public:
-    NiFrustumPlanes() : m_uiActivePlanes(63), m_uiBaseActivePlanes(63) {}
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
-
-template<>
-// src: PC_PDB_2019 0x141cf31e0
-void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::ConstructDefaultItems(
-    unsigned aiStartIndex, unsigned aiCount)
-{
-    NiFrustumPlanes* next = static_cast<NiFrustumPlanes*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) NiFrustumPlanes;
-}
-}   // namespace f4m_141cf31e0
 
 // @f4 0x142af5470
 // `dynamic initializer for 'BSCompoundFrustum::CompoundFrustumCache''   bscompoundfrustum.cpp:2055

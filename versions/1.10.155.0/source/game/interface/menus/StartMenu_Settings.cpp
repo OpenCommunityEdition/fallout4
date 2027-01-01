@@ -31,6 +31,7 @@ SettingT<INISettingCollection> bInvertMovementThumbstick("bInvertMovementThumbst
 
 namespace nsStartMenu_Settings {
 
-MarkAsShownFunctor::MarkAsShownFunctor(Scaleform::GFx::Movie &arUIMovie, Scaleform::GFx::Value &arEntryList) : rUIMovie(arUIMovie), rEntryList(arEntryList) {}
+MarkAsShownFunctor::MarkAsShownFunctor(Scaleform::GFx::Movie &arUIMovie, Scaleform::GFx::Value &arEntryList) : rUIMovie(arUIMovie),
+                                       rEntryList(arEntryList) {}
 
 }  // namespace nsStartMenu_Settings

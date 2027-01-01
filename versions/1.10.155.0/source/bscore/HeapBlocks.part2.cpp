@@ -7,18 +7,6 @@
 #include <new>
 #include <cstdint>
 
-// @f4 0x141b1f5e0
-// HeapBlock::Init   heapblocks.cpp:25
-namespace f4m_141b1f5f0 {
-// src: REASONED initializes selected object fields from the argument and defaults.
-void InitializeFieldsFromArgumentAt0And10And18And8(uint8_t* fields, uint64_t value) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = value;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-}
-}   // namespace f4m_141b1f5f0
-
 // @f4 0x141b1f600
 // HeapBlock::InitAsFree   heapblocks.cpp:43
 namespace f4m_141b1f610 {
@@ -38,16 +26,6 @@ void HeapBlock_InitAsFree(Slot* obj, uint64_t value)
     obj->first = 0;
 }
 }   // namespace f4m_141b1f610
-
-// @f4 0x141b1f630
-// HeapBlock::VerifyMemoryCommitted   heapblocks.cpp:69
-namespace f4m_141b1f640 {
-// Returns zero.
-int HeapBlock_VerifyMemoryCommitted()
-{
-    return 0;
-}
-}   // namespace f4m_141b1f640
 
 // @f4 0x141b1f640
 // HeapBlockFreeHead::TreeInsert   heapblocks.cpp:533
@@ -405,18 +383,6 @@ void ReplaceTreeNode_f(Tree_141b1fa70* tree, Node_141b1fa70* oldNode, Node_141b1
     oldNode->header &= 0x7fffffffffffffffULL;
 }
 }   // namespace f4m_141b1fa70
-
-// @f4 0x141b1fb00
-// BSSwap<HeapBlockFreeHead *>   bscoreutils.h:112
-namespace f4m_141b1fb10 {
-// src: REASONED exchanges the selected fields after reading both values.
-void ExchangeQwordFieldsAt0And0_141b1fb10(uint64_t* a, uint64_t* b) {
-    const uint64_t first = a[0];
-    const uint64_t second = b[0];
-    b[0] = first;
-    a[0] = second;
-}
-}   // namespace f4m_141b1fb10
 
 // @f4 0x141b1fb10
 // `anonymous namespace'::Iterate<`anonymous namespace'::LeftRight>   heapblocks.cpp:440

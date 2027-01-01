@@ -254,25 +254,6 @@ void hkResourceContainer_tryToResolveLinks(void* source, void* arg)
 }
 }   // namespace f4m_141ef7b70
 
-// @f4 0x141ef7c20
-// hkMemoryResourceHandle::hkMemoryResourceHandle   hkresourcehandle.cpp:15
-namespace f4m_141ef7c30 {
-extern uint8_t DAT_142ea13e8[];
-extern void hkStringPtr_ctor(uint64_t);
-
-uint64_t * hkMemoryResourceHandle_ctor(uint64_t *argument1)
-{
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142ea13e8);
-  argument1[2] = 0;
-  hkStringPtr_ctor((uint64_t)(argument1 + 3));
-  argument1[4] = 0;
-  *(uint32_t *)(argument1 + 5) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x2c) = 0x80000000;
-  return argument1;
-}
-}   // namespace f4m_141ef7c30
-
 // @f4 0x141ef7d90
 // hkMemoryResourceHandle::getName   hkresourcehandle.cpp:37
 namespace f4m_141ef7da0 {
@@ -297,25 +278,6 @@ char const* hkMemoryResourceHandle_getName(hkMemoryResourceHandle const* object,
 }
 }   // namespace f4m_141ef7da0
 
-// @f4 0x141ef7db0
-// hkMemoryResourceHandle::setName   hkresourcehandle.cpp:47
-namespace f4m_141ef7dc0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void hkStringPtr_op_assign(void*);
-
-void hkMemoryResourceHandle_setName(Object* apArg1)
-{
-    hkStringPtr_op_assign(&apArg1->m18);
-}
-}   // namespace f4m_141ef7dc0
-
 // @f4 0x141ef7dc0
 // hkMemoryResourceHandle::getObject   hkresourcehandle.cpp:53
 namespace f4m_141ef7dd0 {
@@ -334,44 +296,6 @@ uint64_t hkMemoryResourceHandle_getObject(FUN_14231e9c0_Object *object)
     return object->unk10;
 }
 }   // namespace f4m_141ef7dd0
-
-// @f4 0x141ef7dd0
-// hkMemoryResourceHandle::getClass   hkresourcehandle.cpp:59
-namespace f4m_141ef7de0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void hkRefVariant_getClass(void*);
-
-void hkMemoryResourceHandle_getClass(Object* apArg1)
-{
-    hkRefVariant_getClass(&apArg1->m10);
-}
-}   // namespace f4m_141ef7de0
-
-// @f4 0x141ef7de0
-// hkMemoryResourceHandle::setObject   hkresourcehandle.cpp:65
-namespace f4m_141ef7df0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void hkRefVariant_set(void*);
-
-void hkMemoryResourceHandle_setObject(Object* apArg1)
-{
-    hkRefVariant_set(&apArg1->m10);
-}
-}   // namespace f4m_141ef7df0
 
 // @f4 0x141ef7df0
 // hkMemoryResourceHandle::addExternalLink   hkresourcehandle.cpp:71
@@ -425,28 +349,6 @@ void hkMemoryResourceHandle_addExternalLink(Owner_141ef7e00* owner, const void* 
     hkStringPtr_op_assign(&entry->unk08, (const char*)second);
 }
 }   // namespace f4m_141ef7e00
-
-// @f4 0x141ef82a0
-// hkMemoryResourceContainer::hkMemoryResourceContainer   hkresourcehandle.cpp:248
-namespace f4m_141ef82b0 {
-extern uint8_t DAT_142ea1468[];
-extern void hkStringPtr_ctor_2(uint64_t);
-
-uint64_t * hkMemoryResourceContainer_ctor(uint64_t *argument1)
-{
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142ea1468);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 2));
-  argument1[3] = 0;
-  argument1[4] = 0;
-  *(uint32_t *)(argument1 + 5) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x2c) = 0x80000000;
-  argument1[6] = 0;
-  *(uint32_t *)(argument1 + 7) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x3c) = 0x80000000;
-  return argument1;
-}
-}   // namespace f4m_141ef82b0
 
 // @f4 0x141ef84e0
 // hkMemoryResourceContainer::getName   hkresourcehandle.cpp:336
@@ -552,21 +454,6 @@ void hkMemoryResourceContainer::hkMemoryResourceContainer_destroyContainer(hkRes
 }
 }   // namespace f4m_141ef8b90
 
-// @f4 0x141ef8cb0
-// hkMemoryResourceContainer::getNumContainers   hkresourcehandle.cpp:369
-namespace f4m_141ef8cc0 {
-// src: PC_PDB_2019 0x141ef8cc0
-class hkMemoryResourceContainer {
-public:
-    virtual int getNumContainers();
-};
-
-int hkMemoryResourceContainer::getNumContainers()
-{
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x38);
-}
-}   // namespace f4m_141ef8cc0
-
 // @f4 0x141ef9000
 // hkMemoryResourceContainer::findContainerByName   hkresourcehandle.cpp:374
 namespace f4m_141ef9010 {
@@ -659,193 +546,3 @@ void* hkContainerResourceMap_findObjectByName(Source_141ef9230* source, void* ar
     return result->unk38();
 }
 }   // namespace f4m_141ef9230
-
-// @f4 0x141ef9280
-// hkArrayUtil::construct<hkMemoryResourceHandle::ExternalLink>   hkarrayutil.inl:15
-namespace f4m_141ef9290 {
-extern void hkStringPtr_ctor(uint64_t);
-
-void hkArrayUtil_construct(int64_t argument1,uint32_t argument2)
-{
-  uint64_t value1;
-
-  if (0 < (int)argument2) {
-    value1 = (uint64_t)argument2;
-    do {
-      if (argument1 != 0) {
-        hkStringPtr_ctor((uint64_t)(argument1));
-        hkStringPtr_ctor((uint64_t)(argument1 + 8));
-      }
-      argument1 = argument1 + 0x10;
-      value1 = value1 - 1;
-    } while (value1 != 0);
-  }
-  return;
-}
-}   // namespace f4m_141ef9290
-
-// @f4 0x141ef9860
-// hkMemoryResourceHandle::ExternalLink::ExternalLink   hkresourcehandle.h:262
-namespace f4m_141ef9870 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void hkStringPtr_ctor(void*);
-
-void* hkMemoryResourceHandle_ExternalLink_ctor(Object* apArg1)
-{
-    hkStringPtr_ctor(apArg1);
-    hkStringPtr_ctor(&apArg1->m8);
-    return apArg1;
-}
-}   // namespace f4m_141ef9870
-
-// @f4 0x141efa220
-// hkMemoryResourceContainer::`scalar deleting destructor'
-namespace f4m_141efa230 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkMemoryResourceContainer_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141efa230(hkObj* self, uint32_t flags) {
-    hkMemoryResourceContainer_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x40 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141efa230
-
-// @f4 0x141efa280
-// hkMemoryResourceHandle::`scalar deleting destructor'
-namespace f4m_141efa290 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkMemoryResourceHandle_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141efa290(hkObj* self, uint32_t flags) {
-    hkMemoryResourceHandle_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141efa290
-
-// @f4 0x141efa730
-// hkArrayBase<hkMemoryResourceHandle::ExternalLink>::_expandOne   hkarray.inl:361
-namespace f4m_141efa740 {
-struct PairEntry_141efa740
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-struct PairEntryArray_141efa740
-{
-    PairEntry_141efa740* data;
-    int32_t size;
-    uint32_t flags;
-};
-
-void hkArrayUtil_reserveMore(void* lock, PairEntryArray_141efa740* array, uint32_t count);
-void hkStringPtr_ctor(void* item);
-
-PairEntry_141efa740* hkArrayBase_expandOne(PairEntryArray_141efa740* array, void* lock)
-{
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x10);
-
-    PairEntry_141efa740* entry = array->data + array->size;
-    if (entry != 0)
-    {
-        hkStringPtr_ctor(&entry->unk00);
-        hkStringPtr_ctor(&entry->unk08);
-    }
-
-    return array->data + array->size++;
-}
-}   // namespace f4m_141efa740
-
-// @f4 0x141efaea0
-// hkArray<hkMemoryResourceHandle::ExternalLink,hkContainerHeapAllocator>::expandOne   hkarray.h:351
-namespace f4m_141efaeb0 {
-struct PairEntryArray_141efa740;
-
-struct PairEntry_141efaeb0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-struct PairEntryArray_141efaeb0
-{
-    PairEntry_141efaeb0* data;
-    int32_t size;
-    uint32_t flags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,PairEntryArray_141efa740*,uint32_t);
-void hkStringPtr_ctor(void* item);
-
-PairEntry_141efaeb0* hkArray_expandOne(PairEntryArray_141efaeb0* array)
-{
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PairEntryArray_141efa740*)array, 0x10);
-
-    PairEntry_141efaeb0* entry = array->data + array->size;
-    if (entry != 0)
-    {
-        hkStringPtr_ctor(&entry->unk00);
-        hkStringPtr_ctor(&entry->unk08);
-    }
-
-    return array->data + array->size++;
-}
-}   // namespace f4m_141efaeb0

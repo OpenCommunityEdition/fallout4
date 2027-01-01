@@ -5,6 +5,7 @@ class __declspec(dllexport) hkSetIntFloatPair;
 class __declspec(dllexport) hkSetUint32;
 class __declspec(dllexport) hkSetUint64;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"

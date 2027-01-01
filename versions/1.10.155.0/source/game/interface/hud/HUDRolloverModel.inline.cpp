@@ -7,10 +7,17 @@ class __declspec(dllexport) PipboyLightEvent;
 class __declspec(dllexport) PlayerActivatePickRefEvent;
 class __declspec(dllexport) PlayerCrosshairModeEvent;
 class __declspec(dllexport) ShowRolloverParameters;
+class __declspec(dllexport) TESActorBaseData;
+class __declspec(dllexport) Actor;
 struct __declspec(dllexport) ViewCasterUpdateData;
 class __declspec(dllexport) ActorValue;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoreenums.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -22,10 +29,17 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsdevices/usereventdefines.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actordef.h"
 #include "game/ai/aiprocess.h"
@@ -34,18 +48,20 @@ class __declspec(dllexport) ActorValue;
 #include "game/gameenums.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudquickcontainerdatamodel.h"
+#include "game/interface/hud/hudrollovermodel.h"
 #include "game/interface/menus/hudtypes.h"
 #include "game/interface/pipboymanager.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgslocalizedstring.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesflora.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template void BSSwap<char *>(char *&, char *&);
 template void BSTArray<BSTEventSink<HUDCommmandModeEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDCommmandModeEvent> *const &>(unsigned int, unsigned int, BSTEventSink<HUDCommmandModeEvent> *const &);
@@ -431,8 +447,6 @@ template BSTArrayIterator<BSTEventSink<PlayerCrosshairModeEvent> *>::~BSTArrayIt
 template BSTEventSink<AutoLoadDoorRolloverEvent>::~BSTEventSink();
 template BSTEventSink<HUDReinitializedEvent>::~BSTEventSink();
 template BSTEventSink<PickRefStateChangedEvent>::~BSTEventSink();
-template BSTEventSink<TESCommandModeEnterEvent>::~BSTEventSink();
-template BSTEventSink<TESCommandModeExitEvent>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent>>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>::~BSTEventSink();

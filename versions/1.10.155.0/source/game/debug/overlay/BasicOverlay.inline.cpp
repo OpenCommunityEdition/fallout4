@@ -3,8 +3,13 @@
 #ifdef BETAVERSION
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bsmenu/bsguioverlay.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/debug/overlay/basicoverlay.h"
 #endif
 
 #ifdef BETAVERSION
+template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BasicOverlay *);
 template BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::operator-(BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> const &) const;
+template BasicOverlay * BSTSmartPointerIntrusiveRefCount<BasicOverlay>::Acquire(BasicOverlay *);
 #endif

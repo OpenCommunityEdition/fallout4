@@ -44,8 +44,6 @@
 "?hkContainerHeapAllocator_s_alloc@f4m_141942a30@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkOstream_op_shift_left@f4m_141942ed0@@YA_K_K0@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
 "?hkString_atoll@f4m_141942780@@YA_KPEBDPEAPEBD@Z": "?atoll@hkString@@YA_JPEBDH@Z",
-"?hkXmlStreamParser_advance@f4m_141941f10@@YAHPEAX@Z": "?_advance@hkXmlStreamParser@@IEAA?AW4Token@1@XZ",
-"?hkXmlStreamParser_advance_2@f4m_141941f10@@YAXPEAUObject@1@@Z": "?advance@hkXmlStreamParser@@QEAA?AW4Token@1@XZ",
 "?hkXmlStreamParser_extractAttributes@Obj_141942c60@f4m_141942c60@@QEAAXXZ": "?_extractAttributes@hkXmlStreamParser@@IEAAXXZ",
 "?hkXmlStreamParser_getBlockName@f4m_141942ed0@@YA_K_K0@Z": "?getBlockName@hkXmlStreamParser@@QEBA?AUhkSubString@@XZ",
 "?hkXmlStreamParser_getLexeme@f4m_141942230@@YAPEA_J_JPEA_J@Z": "?getLexeme@hkXmlStreamParser@@QEBA?AUhkSubString@@XZ",

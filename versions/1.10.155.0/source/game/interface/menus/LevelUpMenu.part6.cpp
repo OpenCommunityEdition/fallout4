@@ -300,18 +300,6 @@ UI_MESSAGE_RESULTS LevelUpMenu::ProcessMessage(UIMessage &arMessage) {
 }
 }   // namespace f4m_140b384e0
 
-// @f4 0x140b38710
-// LevelUpMenu::PreDisplay   levelupmenu.cpp:357
-namespace f4m_140b38720 {
-void LevelUpMenu_InitTextures();
-
-void LevelUpMenu_PreDisplay(void)
-{
-    LevelUpMenu_InitTextures();
-    return;
-}
-}   // namespace f4m_140b38720
-
 // @f4 0x140b38720
 // LevelUpMenu::AdvanceMovie   levelupmenu.cpp:427
 namespace f4m_140b38730 {
@@ -1096,17 +1084,6 @@ void PerkAccumulatorFunc::MarkPerkChainProcessed(const BGSPerk* apPerk)
 }
 }   // namespace f4m_140b3a440
 
-// @f4 0x140b3a5f0
-// nsLevelUpMenu::TriggerLevelUpSound   levelupmenu.cpp:83
-namespace f4m_140b3a600 {
-extern unsigned char nsLevelUpMenu_ShouldPlayLevelUpSound;
-
-void nsLevelUpMenu_TriggerLevelUpSound()
-{
-    nsLevelUpMenu_ShouldPlayLevelUpSound = 1;
-}
-}   // namespace f4m_140b3a600
-
 // @f4 0x140b3a600
 // nsLevelUpMenu::ShowMenu   levelupmenu.cpp:88
 namespace f4m_140b3a610 {
@@ -1239,83 +1216,6 @@ void nsLevelUpMenu_OnLevelUpMessageDisplayed()
     DAT_145a67384 = value;
 }
 }   // namespace f4m_140b3a6c0
-
-// @f4 0x140b3a840
-// <lambda_161bd32392eb9f471f2235522af40b78>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b3a850 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_161bd323_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b3a850
-
-// @f4 0x140b3ab20
-// <lambda_52eb583a0792def880206b9b3c998901>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b3ab30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_52eb583a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b3ab30
-
-// @f4 0x140b3ab40
-// <lambda_52eb583a0792def880206b9b3c998901>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b3ab50 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_52eb583a(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b3ab50
-
-// @f4 0x140b3b3e0
-// TMenuFactory<LevelUpMenu,&g_pLevelUpMenuNameA>::TMenuFactory<LevelUpMenu,&g_pLevelUpMenuNameA>   tmenufactory.h:39
-namespace f4m_140b3b3f0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the LevelUpMenu creator with the UI, creating the UI on first use.  src: STRING "LevelUpMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "LevelUpMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b3b3f0
 
 // @f4 0x140b3b440
 // nsLevelUpMenu::LevelUpPromptRequest::LevelUpPromptRequest   levelupmenu.cpp:119
@@ -1608,29 +1508,6 @@ void* UserEvents_QZoomOut()
 }
 }   // namespace f4m_140b3ba40
 
-// @f4 0x140b3ba90
-// nsLevelUpMenu::LevelUpPromptRequest::onPromptPressed   levelupmenu.cpp:130
-namespace f4m_140b3baa0 {
-extern void nsLevelUpMenu_ShowMenu(unsigned int value);
-void nsLevelUpMenu_LevelUpPromptRequest_onPromptPressed()
-{
-    nsLevelUpMenu_ShowMenu(0);
-}
-}   // namespace f4m_140b3baa0
-
-// @f4 0x142a848d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a848e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a848e0
-
 // @f4 0x142a84aa0
 // `dynamic initializer for 'g_LevelUpMenuFactory''   levelupmenu.cpp:48
 namespace f4m_142a84ab0 {
@@ -1650,40 +1527,6 @@ void init_g_LevelUpMenuFactory()
     UI_RegisterMenu(p, "LevelUpMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a84ab0
-
-// @f4 0x142a84ae0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a84af0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a67374;
-extern float DAT_145a67378;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a67374 = fBS2HkScaleSC_f;
-    DAT_145a67378 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a84af0
-
-// @f4 0x142a84b10
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a84b20 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a67364;
-extern float DAT_145a67368;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a67364 = fHk2BSScaleSC;
-    DAT_145a67368 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a84b20
 
 // @f4 0x142bcc7d0
 // `UserEvents::QPipboy'::`2'::`dynamic atexit destructor for 'PipboyStr''

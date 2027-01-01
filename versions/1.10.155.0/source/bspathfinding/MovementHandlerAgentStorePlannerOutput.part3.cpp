@@ -57,112 +57,6 @@ void* MovementHandlerAgentStorePlannerOutput_ctor(Object* apArg1)
 }
 }   // namespace f4m_1425509b0
 
-// @f4 0x142550a40
-// MovementHandlerAgentStorePlannerOutput::QClassAgentType   movementhandleragentstoreplanneroutput.cpp:41
-namespace f4m_142550a50 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
-extern uint32_t DAT_146594f68;
-extern FixedString typeString_f;
-
-void BSFixedString_ctor(FixedString* string, const char* text);
-int atexit_f(void (*function)());
-void QClassAgentType_2_destroy_typeString();
-
-// The "Store Planner Output" name, built on first use and released at exit.
-const FixedString* MovementHandlerAgentStorePlannerOutput_QClassAgentType()
-{
-    if (!(DAT_146594f68 & 1))
-    {
-        DAT_146594f68 |= 1;
-        BSFixedString_ctor(&typeString_f, "Store Planner Output");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return &typeString_f;
-}
-}   // namespace f4m_142550a50
-
-// @f4 0x142550ab0
-// MovementHandlerAgentStorePlannerOutput::GetAgentType   movementhandleragentstoreplanneroutput.cpp:33
-namespace f4m_142550ac0 {
-extern int DAT_146594f68;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString_2();
-
-void* MovementHandlerAgentStorePlannerOutput_GetAgentType()
-{
-    if ((DAT_146594f68 & 1) == 0)
-    {
-        DAT_146594f68 = DAT_146594f68 | 1;
-        BSFixedString_ctor(typeString_f, "Store Planner Output");
-        atexit_f(QClassAgentType_2_destroy_typeString_2);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142550ac0
-
-// @f4 0x142550b10
-// MovementHandlerAgentStorePlannerOutput::GetAgentSaveType   movementhandleragentstoreplanneroutput.cpp:50
-namespace f4m_142550b20 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementHandlerAgentStorePlannerOutput_GetAgentSaveType() { return 21; }
-}   // namespace f4m_142550b20
-
-// @f4 0x142550b20
-// MovementHandlerAgentStorePlannerOutput::RegisterWithController   movementhandleragentstoreplanneroutput.cpp:66
-namespace f4m_142550b30 {
-class MovementHandlerAgentStorePlannerOutput;
-
-extern const void* IMovementQueryDesiredDeltas_TypeString;  // an interface id
-
-struct Registry_142550b30 {
-    virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
-};
-
-// src: RTTI (slot 4 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
-// asks it (its second virtual function) for the interface IMovementQueryDesiredDeltas_TypeString, stored at +0x20.
-void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandlerAgentStorePlannerOutput* object, Registry_142550b30* registry)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry_142550b30**>(bytes + 0x60) = registry;
-    registry->Find(&IMovementQueryDesiredDeltas_TypeString, bytes + 0x20);
-}
-}   // namespace f4m_142550b30
-
-// @f4 0x142550b50
-// MovementHandlerAgentStorePlannerOutput::UnregisterWithController   movementhandleragentstoreplanneroutput.cpp:79
-namespace f4m_142550b60 {
-class MovementHandlerAgentStorePlannerOutput;
-
-extern const void* IMovementQueryDesiredDeltas_TypeString;
-
-struct Registry_142550b60 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Remove(const void* const* id);
-};
-
-// src: RTTI (slot 10 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Withdraws the interface IMovementQueryDesiredDeltas_TypeString from the
-// registry kept at +0x60 (its fifth virtual function) and forgets the registry.
-void MovementHandlerAgentStorePlannerOutput_UnregisterWithController(MovementHandlerAgentStorePlannerOutput* object)
-{
-    Registry_142550b60*& registry = *reinterpret_cast<Registry_142550b60**>(reinterpret_cast<char*>(object) + 0x60);
-    if (registry) {
-        registry->Remove(&IMovementQueryDesiredDeltas_TypeString);
-        registry = 0;
-    }
-}
-}   // namespace f4m_142550b60
-
 // @f4 0x142550b90
 // MovementHandlerAgentStorePlannerOutput::UpdateSmallDelta   movementhandleragentstoreplanneroutput.cpp:94
 namespace f4m_142550ba0 {
@@ -342,16 +236,6 @@ void MovementHandlerAgentStorePlannerOutput::UpdateSmallDelta(MovementHandlerAge
                                              arUpdateData.rUpdateData.Translation.QSpeed());
 }
 }   // namespace f4m_142550ba0
-
-// @f4 0x142550c50
-// MovementHandlerAgentStorePlannerOutput::UpdateLargeDelta   movementhandleragentstoreplanneroutput.cpp:106
-namespace f4m_142550c60 {
-class MovementHandlerAgentStorePlannerOutput;
-
-void MovementHandlerAgentStorePlannerOutput_UpdateLargeDelta(MovementHandlerAgentStorePlannerOutput*)
-{
-}
-}   // namespace f4m_142550c60
 
 // @f4 0x142550c60
 // MovementHandlerAgentStorePlannerOutput::GetDesiredMovementSpeed   movementhandleragentstoreplanneroutput.cpp:112
@@ -555,42 +439,6 @@ void* MovementHandlerAgentStorePlannerOutput_scalar_deleting_destructor(uint8_t*
 }
 }   // namespace f4m_1425511c0
 
-// @f4 0x142b3f5d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3f5e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3f5e0
-
-// @f4 0x142b3f5f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3f600 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3f600
-
-// @f4 0x142b3f610
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3f620 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3f620
-
 // @f4 0x142c03cb0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentStorePlannerOutput''
 namespace f4m_142c03cc0 {
@@ -604,14 +452,3 @@ void destroy_autoRegisterMovementHandlerAgentStorePlannerOutput()
     DAT_146594f58 = &DAT_142c69048;
 }
 }   // namespace f4m_142c03cc0
-
-// @f4 0x142c03cc0
-// `MovementHandlerAgentStorePlannerOutput::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03cd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString_2() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03cd0

@@ -50,35 +50,6 @@ void* BGSCameraPath_ctor(Object* apArg1)
 }
 }   // namespace f4m_14049f320
 
-// @f4 0x14049f4c0
-// BGSCameraPath::InitializeData   bgscamerapath.cpp:121
-namespace f4m_14049f4d0 {
-// Sets a camera path form's data to its defaults: no path flags, no parent or previous path.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-// src: RTTI (BGSCameraPath)
-class BGSCameraPath
-{
-public:
-    void BGSCameraPath_InitializeData();
-
-    unsigned char unknown000[0x38];
-    int8_t dataFlags;                    // data.flags (PATH_DATA)
-    unsigned char unknown039[0xF];
-    BGSCameraPath* parentPath;
-    BGSCameraPath* prevPath;
-};
-
-void BGSCameraPath::BGSCameraPath_InitializeData()
-{
-    dataFlags = 0;
-    parentPath = 0;
-    prevPath = 0;
-}
-}   // namespace f4m_14049f4d0
-
 // @f4 0x14049f4e0
 // BGSCameraPath::ClearData   bgscamerapath.cpp:133
 namespace f4m_14049f4f0 {
@@ -986,160 +957,6 @@ NiFormArray* FormArrayOwner::BGSCameraPath_CreateChildArray()
 }
 }   // namespace f4m_1404a0280
 
-// @f4 0x1404a0330
-// BGSCameraPath::GetAllowNoShots   bgscamerapath.cpp:595
-namespace f4m_1404a0340 {
-struct RecordFlags
-{
-    bool : 7;
-    bool highFlag : 1;
-};
-
-bool BGSCameraPath_GetAllowNoShots(const void* record)
-{
-    const char* data = static_cast<const char*>(record);
-    const RecordFlags* flags = reinterpret_cast<const RecordFlags*>(data + 0x38);
-    return flags->highFlag;
-}
-}   // namespace f4m_1404a0340
-
-// @f4 0x1404a0340
-// BGSCameraPath::SetAllowNoShots   bgscamerapath.cpp:605
-namespace f4m_1404a0350 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt38Mask80(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[56] |= 0x80;
-    } else {
-        fields[56] &= ~0x80;
-    }
-}
-}   // namespace f4m_1404a0350
-
-// @f4 0x1404a0360
-// BGSCameraPath::GetRandomPaths   bgscamerapath.cpp:615
-namespace f4m_1404a0370 {
-struct Flags
-{
-	char pad00[0x38];
-	unsigned char ucLow : 6;
-	unsigned char ucField : 1;
-};
-
-bool BGSCameraPath_GetRandomPaths(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1404a0370
-
-// @f4 0x1404a0370
-// BGSCameraPath::SetRandomPaths   bgscamerapath.cpp:625
-namespace f4m_1404a0380 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[56] |= 0x40;
-    } else {
-        fields[56] &= ~0x40;
-    }
-}
-}   // namespace f4m_1404a0380
-
-// @f4 0x1404a0390
-// BGSCameraPath::GetZoomDefault   bgscamerapath.cpp:635
-namespace f4m_1404a03a0 {
-struct Object1404a03a0 {
-    uint8_t unk00[0x38];
-    uint8_t flags;
-};
-
-// True when neither of the two low flag bits is set.
-bool BGSCameraPath_GetZoomDefault(Object1404a03a0* object)
-{
-    return !(object->flags & 1) && !(object->flags & 2);
-}
-}   // namespace f4m_1404a03a0
-
-// @f4 0x1404a03b0
-// BGSCameraPath::SetZoomDefault   bgscamerapath.cpp:644
-namespace f4m_1404a03c0 {
-// Clears two flag bits in a byte field. // src: reasoned name
-
-void BGSCameraPath_SetZoomDefault(void* self)
-{
-    *(unsigned char*)((char*)self + 0x38) &= 0xfc;
-}
-}   // namespace f4m_1404a03c0
-
-// @f4 0x1404a03c0
-// BGSCameraPath::GetZoomDisable   bgscamerapath.cpp:652
-namespace f4m_1404a03d0 {
-struct Record_1404a03d0
-{
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-    unsigned char unk0d;
-    unsigned char unk0e;
-    unsigned char unk0f;
-    unsigned char unk10;
-    unsigned char unk11;
-    unsigned char unk12;
-    unsigned char unk13;
-    unsigned char unk14;
-    unsigned char unk15;
-    unsigned char unk16;
-    unsigned char unk17;
-    unsigned char unk18;
-    unsigned char unk19;
-    unsigned char unk1a;
-    unsigned char unk1b;
-    unsigned char unk1c;
-    unsigned char unk1d;
-    unsigned char unk1e;
-    unsigned char unk1f;
-    unsigned char unk20;
-    unsigned char unk21;
-    unsigned char unk22;
-    unsigned char unk23;
-    unsigned char unk24;
-    unsigned char unk25;
-    unsigned char unk26;
-    unsigned char unk27;
-    unsigned char unk28;
-    unsigned char unk29;
-    unsigned char unk2a;
-    unsigned char unk2b;
-    unsigned char unk2c;
-    unsigned char unk2d;
-    unsigned char unk2e;
-    unsigned char unk2f;
-    unsigned char unk30;
-    unsigned char unk31;
-    unsigned char unk32;
-    unsigned char unk33;
-    unsigned char unk34;
-    unsigned char unk35;
-    unsigned char unk36;
-    unsigned char unk37;
-    bool flag : 1;
-};
-bool BGSCameraPath_GetZoomDisable(const Record_1404a03d0* record)
-{
-    return record->flag;
-}
-}   // namespace f4m_1404a03d0
-
 // @f4 0x1404a03d0
 // BGSCameraPath::SetZoomDisable   bgscamerapath.cpp:661
 namespace f4m_1404a03e0 {
@@ -1160,39 +977,6 @@ void FUN_1404a03e0_Object::BGSCameraPath_SetZoomDisable()
     pending = 0;
 }
 }   // namespace f4m_1404a03e0
-
-// @f4 0x1404a03f0
-// BGSCameraPath::GetZoomShotList   bgscamerapath.cpp:669
-namespace f4m_1404a0400 {
-struct Flags
-{
-	char pad00[0x38];
-	unsigned char ucLow : 1;
-	unsigned char ucField : 1;
-};
-
-bool BGSCameraPath_GetZoomShotList(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1404a0400
-
-// @f4 0x1404a0400
-// BGSCameraPath::SetZoomShotList   bgscamerapath.cpp:678
-namespace f4m_1404a0410 {
-struct Record_1404a0410
-{
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30;
-    unsigned char flags;
-};
-
-// src: reasoned - clears flag bit zero and sets flag bit one.
-void SetSecondAndClearFirstFlag(Record_1404a0410* record)
-{
-    record->flags &= 0xfe;
-    record->flags |= 2;
-}
-}   // namespace f4m_1404a0410
 
 // @f4 0x1404a06d0
 // BGSCameraPath::GetChildByIndex   bgscamerapath.cpp:878
@@ -1447,24 +1231,6 @@ extern "C" void BGSCameraPath_RemoveChildAtIndex(Cls_1404a08f0* self, uint32_t i
 }
 }   // namespace f4m_1404a08f0
 
-// @f4 0x1404a09c0
-// BGSCameraPath::RemoveChild   bgscamerapath.cpp:983
-namespace f4m_1404a09d0 {
-uint64_t NiFormArray_GetIndexForForm(uint64_t);
-uint64_t BGSCameraPath_RemoveChildAtIndex(uint64_t, uint32_t);
-
-void BGSCameraPath_RemoveChild(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-        if (!(value131 == 0)) {
-            const uint64_t callResult221 = NiFormArray_GetIndexForForm(value131);
-            BGSCameraPath_RemoveChildAtIndex(arg1, static_cast<uint32_t>(callResult221));
-        }
-    }
-}
-}   // namespace f4m_1404a09d0
-
 // @f4 0x1404a0a00
 // BGSCameraPath::ContainsChild   bgscamerapath.cpp:999
 namespace f4m_1404a0a10 {
@@ -1710,51 +1476,6 @@ extern "C" bool BGSCameraPath_CheckShotConditions(void* a, void* b, void* c, Nod
     return false;
 }
 }   // namespace f4m_1404a0ea0
-
-// @f4 0x1404a0f30
-// <lambda_ff51918221b955264e4bb6b8f4ea14a5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404a0f40 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ff519182_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1404a0f40
-
-// @f4 0x1404a0fc0
-// <lambda_7a18565657fe9eec8320d1ac6b9245bd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404a0fd0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_7a185656_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1404a0fd0
-
-// @f4 0x1404a0fe0
-// <lambda_7a18565657fe9eec8320d1ac6b9245bd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1404a0ff0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_7a185656(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1404a0ff0
 
 // @f4 0x1404a14a0
 // BGSCameraPath::`scalar deleting destructor'

@@ -1,3 +1,4 @@
+#include "bscore/bstevent.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/menus/lockpickingmenu.h"
@@ -7,6 +8,7 @@
 
 extern TESObjectMISC *pLockpick;
 extern NiPointer<PlayerCharacter> pPlayer;
+namespace LocksPicked { namespace { BSTEventSource<Event> &QEventSource(); } }
 
 SettingT<INISettingCollection> fPickRotationSpeed("fPickRotationSpeed:Interface", 400.0f);
 SettingT<INISettingCollection> fPickMouseRotationSpeed("fPickMouseRotationSpeed:Interface", 15.0f);
@@ -29,6 +31,22 @@ SettingT<INISettingCollection> fLockpickMenuLightDiffuseY("fLockpickMenuLightDif
 SettingT<INISettingCollection> fLockpickMenuLightDiffuseZ("fLockpickMenuLightDiffuseZ:Interface", 0.9f);
 SettingT<INISettingCollection> fLockpickMenuLightRadius("fLockpickMenuLightRadius:Interface", 480.0f);
 SettingT<INISettingCollection> fLockpickingBrightness("fLockpickingBrightness:Interface", 2.5f);
+
+namespace LocksPicked {
+
+void RegisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().RegisterSink(apSink);
+}
+
+void UnregisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().UnregisterSink(apSink);
+}
+
+void NotifyOfLockPicked() {
+    QEventSource().Notify(Event());
+}
+
+}  // namespace LocksPicked
 
 unsigned int LockpickingMenu::GetNumLockpicks() {
     return pPlayer->GetInventoryObjectCount(pLockpick);

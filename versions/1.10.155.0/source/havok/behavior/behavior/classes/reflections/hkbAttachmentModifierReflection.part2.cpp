@@ -5,17 +5,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141ddfb10
-// hkbAttachmentModifier::staticClass   hkbattachmentmodifierreflection.cpp:195
-namespace f4m_141ddfb20 {
-extern unsigned char hkbAttachmentModifierClass_f[];
-
-void* hkbAttachmentModifier_staticClass()
-{
-    return hkbAttachmentModifierClass_f;
-}
-}   // namespace f4m_141ddfb20
-
 // @f4 0x141ddfb20
 // finishLoadedObjecthkbAttachmentModifier   hkbattachmentmodifierreflection.cpp:202
 namespace f4m_141ddfb30 {

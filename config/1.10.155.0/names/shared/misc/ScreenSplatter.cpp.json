@@ -123,7 +123,6 @@
 "?DAT_1458def80@f4m_1429b38e0@@3PEAXEA": "?spTextures@ScreenSplatter@@1PAV?$NiPointer@VNiTexture@@@@A+0x10",
 "?DetachAllChildren@NiNode@f4m_1401e51c0@@QEAAXXZ": "?DetachAllChildren@NiNode@@QEAAXXZ",
 "?NiNode_DetachAllChildren@f4m_1401e4ee0@@YAXPEAX@Z": "?DetachAllChildren@NiNode@@QEAAXXZ",
-"?NiPoint2_op_plus@f4m_1401e64a0@@YAPEAUVector2@1@PEBU21@PEAU21@0@Z": "??HNiPoint2@@QEBA?AV0@AEBV0@@Z",
 "?QInstance@?$BSTSingletonImplicit@VScreenSplatterTextureManager@f4m_1401e51c0@@@f4m_1401e51c0@@SAAEAVScreenSplatterTextureManager@2@XZ": "?QInstance@?$BSTSingletonImplicit@VScreenSplatterTextureManager@@@@SAAEAVScreenSplatterTextureManager@@XZ",
 "?RandomBool@f4m_1401e6820@@YA_NM@Z": "?RandomBool@@YA_NM@Z",
 "?RegisterType_BSSplatterExtraData@f4m_1429b3880@@YAXXZ": "`dynamic initializer for 'BSSplatterExtraData::ms_RTTI''",

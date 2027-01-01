@@ -4,34 +4,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418fd430
-// hknpPrepareConstraintsTask::hknpPrepareConstraintsTask   hknpconstraintsetuptask.cpp:24
-namespace f4m_1418fd440 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-};
-
-extern unsigned char DAT_142dd4878[];
-
-Object* hknpPrepareConstraintsTask_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
-    apArg1->m0 = DAT_142dd4878;
-    apArg1->m18 = apArg3;
-    apArg1->m20 = apArg4;
-    return apArg1;
-}
-}   // namespace f4m_1418fd440
-
 // @f4 0x1418fd460
 // hknpPrepareConstraintsTask::process   hknpconstraintsetuptask.cpp:34
 namespace f4m_1418fd470 {
@@ -222,17 +194,6 @@ void hknpPrepareConstraintsTask::process()
     }
 }
 }   // namespace f4m_1418fd470
-
-// @f4 0x1418fd670
-// hknpPrepareConstraintsTask::getName   hknpconstraintsetuptask.cpp:29
-namespace f4m_1418fd680 {
-void hkStringBuf_op_assign(void*, const char*);
-
-void hknpPrepareConstraintsTask_getName(void* apArg1, void* apArg2)
-{
-    hkStringBuf_op_assign(apArg2, "Prepare Constraints");
-}
-}   // namespace f4m_1418fd680
 
 // @f4 0x1418fd690
 // hknpBuildConstraintJacobiansTask::hknpBuildConstraintJacobiansTask   hknpconstraintsetuptask.cpp:66
@@ -455,58 +416,3 @@ void hknpBuildConstraintJacobiansTask::process() {
 }
 }   // namespace f4m_1418fd6e0
 #pragma pop_macro("HK_TIMER_INTERN")
-
-// @f4 0x1418fda20
-// hknpBuildConstraintJacobiansTask::getName   hknpconstraintsetuptask.cpp:71
-namespace f4m_1418fda30 {
-struct Task_1418fda30
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    int flag;                       
-};
-
-void hkStringBuf_op_assign(void* task, const char* name);
-
-void hknpBuildConstraintJacobiansTask_getName(Task_1418fda30* self, void* task)
-{
-    const char* name = self->flag == 0 ? "Build Active Constraint Jacobians" : "Build Activated Constraint Jacobians";
-    hkStringBuf_op_assign(task, name);
-}
-}   // namespace f4m_1418fda30
-
-// @f4 0x1418fdba0
-// hknpPrepareConstraintsTask::`scalar deleting destructor'
-namespace f4m_1418fdbb0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1418fdbb0(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1418fdbb0

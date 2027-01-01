@@ -1,10 +1,6 @@
 {
 "2": {
 "?BSDFPrePassShaderMacros_Get@f4m_1428ddfd0@@YAPEAUShaderDefine_1428ddfd0@1@IPEAU21@@Z": "?Get@BSDFPrePassShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
-"?BSDFPrePassShaderMacros_GetDomainShaderID@f4m_1428de520@@YAII@Z": "?GetDomainShaderID@BSDFPrePassShaderMacros@@YAII@Z",
-"?BSDFPrePassShaderMacros_GetHullShaderID@f4m_1428de4f0@@YAII@Z": "?GetHullShaderID@BSDFPrePassShaderMacros@@YAII@Z",
-"?BSDFPrePassShaderMacros_GetPixelShaderID@f4m_1428de550@@YAII@Z": "?GetPixelShaderID@BSDFPrePassShaderMacros@@YAII@Z",
-"?BSDFPrePassShaderMacros_GetShaderVersion@f4m_1428de560@@YAHH@Z": "?GetShaderVersion@BSDFPrePassShaderMacros@@YAIXZ",
 "?BSDFPrePassShaderMacros_GetVertexShaderID@f4m_1428de4c0@@YAII@Z": "?GetVertexShaderID@BSDFPrePassShaderMacros@@YAII@Z",
 "?DAT_146721bc6@f4m_1428ddfd0@@3_NA": "?St@BSShaderManager@@0UState@1@A+0x56",
 "?DAT_1467336c0@f4m_1428ddfd0@@3IA": "$S4",

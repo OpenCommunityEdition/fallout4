@@ -1,9 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkFourTransposedPointsf.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkFourTransposedPointsf;
 class __declspec(dllexport) hkIntVector;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hkfourtransposedpointsf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"

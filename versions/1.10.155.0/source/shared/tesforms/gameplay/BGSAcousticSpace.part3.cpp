@@ -76,43 +76,6 @@ extern "C" BGSAcousticSpace* BGSAcousticSpace_ctor(BGSAcousticSpace* space)
 }
 }   // namespace f4m_14049e970
 
-// @f4 0x14049e9d0
-// BGSAcousticSpace::InitializeData   bgsacousticspace.cpp:47
-namespace f4m_14049e9e0 {
-// Sets an acoustic space form's data to its defaults: no sounds, region or reverb, no weather attenuation, not
-// interior.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESBoundObjects.h.
-class BGSSoundDescriptorForm;
-class TESRegion;
-class BGSReverbParameters;
-
-// src: RTTI (BGSAcousticSpace)
-class BGSAcousticSpace
-{
-public:
-    void BGSAcousticSpace_InitializeData();
-
-    unsigned char unknown000[0x68];
-    BGSSoundDescriptorForm* loopingSound;
-    TESRegion* soundRegion;
-    BGSReverbParameters* reverbType;
-    uint16_t weatherAttenMillibels;
-    bool isInterior;
-};
-
-void BGSAcousticSpace::BGSAcousticSpace_InitializeData()
-{
-    loopingSound = 0;
-    soundRegion = 0;
-    reverbType = 0;
-    weatherAttenMillibels = 0;
-    isInterior = false;
-}
-}   // namespace f4m_14049e9e0
-
 // @f4 0x14049ea00
 // BGSAcousticSpace::Load   bgsacousticspace.cpp:80
 namespace f4m_14049ea10 {
@@ -480,47 +443,6 @@ void BGSAcousticSpace::BGSAcousticSpace_InitItemImpl()
     TESForm_SetInitialized(this, true);
 }
 }   // namespace f4m_14049ecf0
-
-// @f4 0x14049ede0
-// BGSAcousticSpace::Clone3D   bgsacousticspace.cpp:144
-namespace f4m_14049edf0 {
-class FUN_14049edf0_Object
-{
-public:
-    virtual void Unk000();
-    virtual void DeleteThis(); // 0x08
-    volatile long refCount;    // 0x08
-};
-
-// Reasoned: clears the held pointer and drops its reference.
-void BGSAcousticSpace_Clone3D(void* unused1, void* unused2, FUN_14049edf0_Object** held)
-{
-    FUN_14049edf0_Object* object = *held;
-    if (object)
-    {
-        *held = NULL;
-        if (_InterlockedDecrement(&object->refCount) == 0)
-            object->DeleteThis();
-    }
-}
-}   // namespace f4m_14049edf0
-
-// @f4 0x14049ee10
-// BGSAcousticSpace::UnClone3D   bgsacousticspace.cpp:157
-namespace f4m_14049ee20 {
-class BGSAcousticSpace;
-void TESObject_ClearRequesterHandle(BGSAcousticSpace* space);
-
-class BGSAcousticSpace {
-public:
-    virtual void BGSAcousticSpace_UnClone3D();
-};
-
-void BGSAcousticSpace::BGSAcousticSpace_UnClone3D()
-{
-    TESObject_ClearRequesterHandle(this);
-}
-}   // namespace f4m_14049ee20
 
 // @f4 0x14049f1f0
 // ConcreteFormFactory<BGSAcousticSpace,19>::Create   tesform.h:210

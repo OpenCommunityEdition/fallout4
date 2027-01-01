@@ -1,5 +1,8 @@
+#include <math.h>
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "shared/ai/actorvalue.h"
+#include "shared/ai/actorvalueowner.h"
 #include "shared/formulas/aiformulas.h"
 #include "shared/formulas/aiformulas.local.h"
 #include "shared/misc/xgamesetting.h"
@@ -7,6 +10,16 @@
 extern SettingT<GameSettingCollection> fBleedoutRate;
 extern SettingT<GameSettingCollection> fSpeechcraftFavorMin;
 extern SettingT<GameSettingCollection> fSpeechcraftFavorMax;
+extern SettingT<GameSettingCollection> fCrimeAlarmRespMult;
+namespace BSRandom { float Float(float, float); }
+extern SettingT<GameSettingCollection> fFollowMatchSpeedZoneWidth;
+extern SettingT<GameSettingCollection> fFollowWalkZoneMult;
+extern SettingT<GameSettingCollection> fAIMaxWanderTime;
+extern SettingT<GameSettingCollection> fAIEnergyLevelMult;
+extern SettingT<GameSettingCollection> fAIEnergyLevelBase;
+extern SettingT<GameSettingCollection> fAIIdleWaitTime;
+extern SettingT<GameSettingCollection> fVoiceRateBase;
+extern SettingT<GameSettingCollection> fDefaultBowSpeedBonus;
 
 SettingT<GameSettingCollection> fSneakAmbushTargetMod("fSneakAmbushTargetMod", 0.5f);
 SettingT<GameSettingCollection> fSneakVisualRatingMult("fSneakVisualRatingMult", 0.025f);
@@ -552,7 +565,16 @@ SettingT<GameSettingCollection> fAIRangeLineFormationSpacing("fAIRangeLineFormat
 SettingT<GameSettingCollection> fAIRangeWaypointVelocityFactor("fAIRangeWaypointVelocityFactor", 2.0f);
 SettingT<GameSettingCollection> fActorLookingHeightMult("fActorLookingHeightMult", 0.75f);
 
-PerActivitySettings::PerActivitySettings(SettingT<GameSettingCollection> &apStartMin, SettingT<GameSettingCollection> &apStartMax, SettingT<GameSettingCollection> &apDurMin, SettingT<GameSettingCollection> &apDurMax) : StartMin(apStartMin), StartMax(apStartMax), DurMin(apDurMin), DurMax(apDurMax) {}
+PerActivitySettings::PerActivitySettings(SettingT<GameSettingCollection> &apStartMin, SettingT<GameSettingCollection> &apStartMax,
+                                         SettingT<GameSettingCollection> &apDurMin, SettingT<GameSettingCollection> &apDurMax) :
+                                         StartMin(apStartMin), StartMax(apStartMax), DurMin(apDurMin), DurMax(apDurMax) {}
+
+float AiFormulas::RandomHour(float afMin, float afMax) {
+    float fFloat = BSRandom::Float(afMin, afMin > afMax ? afMax + 24.0f : afMax);
+    if (fFloat - 24.0f < 0.0f)
+        return fFloat;
+    return fFloat - 24.0f;
+}
 
 SettingT<GameSettingCollection> fPlayerDetectionSneakBase("fPlayerDetectionSneakBase", 0.0f);
 SettingT<GameSettingCollection> fPlayerDetectionSneakMult("fPlayerDetectionSneakMult", 1.0f);
@@ -568,10 +590,50 @@ SettingT<GameSettingCollection> fPickPocketWeightMult("fPickPocketWeightMult", -
 SettingT<GameSettingCollection> fPickPocketMinChance("fPickPocketMinChance", 5.0f);
 SettingT<GameSettingCollection> fPickPocketMaxChance("fPickPocketMaxChance", 95.0f);
 SettingT<GameSettingCollection> fPickPocketPlaceChanceMult("fPickPocketPlantChanceMult", 1.0f);
+
+bool AiFormulas::ComputeShouldSendAlarm(int aiDispostiontotarget, int aiResponsiblity) {
+    return static_cast<float>(aiDispostiontotarget) < static_cast<float>(aiResponsiblity) * fCrimeAlarmRespMult.Float();
+}
+
+float AiFormulas::ComputeTimeTillNextWander(int aiEngergyLevel) {
+    return BSRandom::Float(0.0f,
+        (fAIMaxWanderTime.Float() - (static_cast<float>(aiEngergyLevel) * fAIEnergyLevelMult.Float() + fAIEnergyLevelBase.Float())) * 0.5f);
+}
+
+float AiFormulas::ComputeTimeTillNextIdle(int aiEngergyLevel) {
+    float fFloat = fAIEnergyLevelMult.Float();
+    float fFloat2 = fAIEnergyLevelBase.Float();
+    float fFloat3 = fAIIdleWaitTime.Float();
+    if (fabsf((100.0f - (static_cast<float>(aiEngergyLevel) * fFloat + fFloat2 + fFloat3)) * 0.01f) > 0.0f &&
+        60.0f - fabsf((100.0f - (static_cast<float>(aiEngergyLevel) * fFloat + fFloat2 + fFloat3)) * 0.01f) * 40.0f >= 0.0f)
+        return 60.0f - fabsf((100.0f - (static_cast<float>(aiEngergyLevel) * fFloat + fFloat2 + fFloat3)) * 0.01f) * 40.0f;
+    return 0.0f;
+}
+
 SettingT<GameSettingCollection> fAVDUnarmedDamageMult("fAVDUnarmedDamageMult", 0.5f);
 SettingT<GameSettingCollection> fAVDMeleeDamageMult("fAVDMeleeDamageMult", 0.01f);
 SettingT<GameSettingCollection> iVoicePointsDefault("iVoicePointsDefault", 50);
 SettingT<GameSettingCollection> fVoiceRateBase("fVoiceRateBase", 5.0f);
+
+float AiFormulas::AVDeriveVoiceRate(const ActorValueOwner *apActor, const ActorValueInfo &arInfo) {
+    return fVoiceRateBase.Float();
+}
+
+float AiFormulas::GetFollowRadiusWalk(float afbasePackRadius) {
+    return fFollowWalkZoneMult.Float() * afbasePackRadius;
+}
+
+float AiFormulas::GetFollowRadiusSlow(float afbasePackRadius) {
+    return afbasePackRadius;
+}
+
+float AiFormulas::GetFollowRadiusStartMoving(float afbasePackRadius) {
+    return fFollowMatchSpeedZoneWidth.Float() * 0.5f + afbasePackRadius;
+}
+
+float AiFormulas::GetFollowRadiusMatchSpeed(float afbasePackRadius) {
+    return fFollowMatchSpeedZoneWidth.Float() + afbasePackRadius;
+}
 
 bool FollowerDist::operator>(const FollowerDist &aFollowerDist) const {
     if (fPackDesiredDist == aFollowerDist.fPackDesiredDist)
@@ -604,6 +666,11 @@ float AiFormulas::CalcBleedoutTimer(float afCurrentHealth, float afBleedoutHealt
 }
 
 SettingT<GameSettingCollection> fDefaultBowSpeedBonus("fDefaultBowSpeedBonus", 0.5f);
+
+float AiFormulas::AVDeriveBowSpeedBonus(const ActorValueOwner *apActor, const ActorValueInfo &arInfo) {
+    return fDefaultBowSpeedBonus.Float();
+}
+
 SettingT<GameSettingCollection> fSpeechcraftFavorMin("fSpeechcraftFavorMin", 0.5f);
 SettingT<GameSettingCollection> fSpeechcraftFavorMax("fSpeechcraftFavorMax", 1.0f);
 

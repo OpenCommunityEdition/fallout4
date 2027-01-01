@@ -200,43 +200,6 @@ GradientRamp::GradientRamp(const GradientRecord *records, unsigned recordCount,
 } // namespace Scaleform
 }   // namespace f4m_142366960
 
-// @f4 0x142366f70
-// Scaleform::Render::GradientData::~GradientData   render_gradients.cpp:46
-namespace f4m_142366f80 {
-uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
-class DispatchInterface142366f80_26 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern unsigned char DAT_142f00338[];
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-
-uint64_t Render_GradientData_dtor(uint64_t arg1)
-{
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142f00338);
-    if (!(value61 == 0)) {
-        const uint64_t value281 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281);
-        reinterpret_cast<DispatchInterface142366f80_26*>(value281)->Invoke(value61);
-    }
-    return Scaleform_RefCountImplCore_dtor(arg1);
-}
-}   // namespace f4m_142366f80
-
 // @f4 0x142366fb0
 // Scaleform::Render::GradientImage::~GradientImage   render_gradients.cpp:430
 namespace f4m_142366fc0 {
@@ -318,24 +281,6 @@ bool Render_GradientData_op_equals(const FilterDescription* filter, const Filter
 }
 }   // namespace f4m_142367030
 
-// @f4 0x1423670a0
-// Scaleform::Render::GradientRecord::operator==   render_gradients.h:51
-namespace f4m_1423670b0 {
-struct Object
-{
-    uint8_t unknown000;
-    uint8_t unknown001[0x3];
-    uint32_t unknown004;
-};
-
-bool Render_GradientRecord_op_equals(const Object* first, const Object* second)
-{
-    if (first->unknown000 == second->unknown000 && first->unknown004 == second->unknown004)
-        return true;
-    return false;
-}
-}   // namespace f4m_1423670b0
-
 // @f4 0x1423670c0
 // Scaleform::Render::GradientRecord::operator!=   render_gradients.h:55
 namespace f4m_1423670d0 {
@@ -351,57 +296,6 @@ bool ActionKey::operator!=(const ActionKey& other) const {
     return !(*this == other);
 }
 }   // namespace f4m_1423670d0
-
-// @f4 0x142367160
-// Scaleform::Render::GradientData::`scalar deleting destructor'
-namespace f4m_142367170 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142f00338[];
-void Scaleform_RefCountImplCore_dtor(Object*);
-
-Object* Render_GradientData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    void* value = apArg1->m18;
-    apArg1->m0 = DAT_142f00338;
-    if (value != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(value);
-    }
-    Scaleform_RefCountImplCore_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142367170
 
 // @f4 0x1423671c0
 // Scaleform::Render::GradientImage::`scalar deleting destructor'
@@ -1610,62 +1504,6 @@ uint16_t* Render_GradientRamp_applyGammaDir(uint16_t* dst, const uint8_t* src, f
     return dst;
 }
 }   // namespace f4m_1423683d0
-
-// @f4 0x1423684c0
-// Scaleform::Render::GradientRamp::applyGammaDir   render_gradients.cpp:230
-namespace f4m_1423684d0 {
-// The input scale.  src: reasoned name
-extern "C" float DAT_142c75d78;
-
-// The output scale.  src: reasoned name
-extern "C" float DAT_142c4c1a0;
-
-// The rounding offset.  src: reasoned name
-extern "C" float DAT_142c4b1a0;
-
-// Raises the base to the exponent.  src: CRT
-extern "C" float powf(float aBase, float aExponent);
-
-// Rounds down.  src: CRT
-extern "C" float floorf(float aValue);
-
-// Scales the byte through the power curve.
-// src: reasoned name
-long long Render_GradientRamp_applyGammaDir_2(unsigned char a1, float a2)
-{
-    float v = (float)a1 / DAT_142c75d78;
-    float p = powf(v, a2);
-    return (long long)floorf(p * DAT_142c4c1a0 + DAT_142c4b1a0);
-}
-}   // namespace f4m_1423684d0
-
-// @f4 0x142368500
-// Scaleform::Render::GradientRamp::applyGammaInv   render_gradients.cpp:235
-namespace f4m_142368510 {
-// The input scale.  src: reasoned name
-extern "C" float DAT_142c75d78;
-
-// The output scale.  src: reasoned name
-extern "C" float DAT_142c4c1a0;
-
-// The rounding offset.  src: reasoned name
-extern "C" float DAT_142c4b1a0;
-
-// Raises the base to the exponent.  src: CRT
-extern "C" float powf(float aBase, float aExponent);
-
-// Rounds down.  src: CRT
-extern "C" float floorf(float aValue);
-
-// Scales the byte through the power curve.
-// src: reasoned name
-long long Render_GradientRamp_applyGammaInv(unsigned short a1, float a2)
-{
-    float v = (float)a1 / DAT_142c4c1a0;
-    float p = powf(v, a2);
-    return (long long)floorf(p * DAT_142c75d78 + DAT_142c4b1a0);
-}
-}   // namespace f4m_142368510
 
 // @f4 0x142368540
 // Scaleform::Render::GradientRamp::blendColors   render_gradients.cpp:250

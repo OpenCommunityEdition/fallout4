@@ -7,19 +7,6 @@
 #include <intrin.h>
 #include <stddef.h>
 
-// @f4 0x1413b18a0
-// GameScript::BindBGSProjectileTypeToScript   bgsbgsprojectilebindings.cpp:18
-namespace f4m_1413b18b0 {
-// src: STRING "Projectile" (the script object type name it passes); reasoned name. It forwards the type id 0x33 and
-// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSProjectileTypeToScript(void** owner)
-{
-    void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x33, "Projectile");
-}
-}   // namespace f4m_1413b18b0
-
 // @f4 0x142ad78c0
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad78d0 {

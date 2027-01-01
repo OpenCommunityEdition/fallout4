@@ -8,23 +8,40 @@ class __declspec(dllexport) CompanionListener;
 class __declspec(dllexport) PlayerControls;
 class __declspec(dllexport) InputEvent;
 class __declspec(dllexport) HeldStateHandler;
+class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) BSInputEventUser;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/movement/playercontrols.h"
+#include "game/ai/movement/playercontrols.local.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/companionlistener.h"
 #include "game/interface/hud/hudevents.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
+#include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #ifdef BETAVERSION
 #include "bscore/bstsmallarray.h"
 #endif

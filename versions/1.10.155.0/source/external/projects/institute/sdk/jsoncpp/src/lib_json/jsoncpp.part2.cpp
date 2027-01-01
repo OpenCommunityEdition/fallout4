@@ -199,74 +199,6 @@ void Json_CharReaderBuilder_dtor(Json::CharReaderBuilder* object)
 }
 }   // namespace f4m_14148a4a0
 
-// @f4 0x14148a4d0
-// Json::Value::CommentInfo::~CommentInfo   jsoncpp.cpp:2592
-namespace f4m_14148a4e0 {
-namespace Json {
-
-class Value
-{
-public:
-    struct CommentInfo
-    {
-        ~CommentInfo();
-        char* comment_;
-    };
-};
-
-Value::CommentInfo::~CommentInfo()
-{
-    if (comment_)
-        free(comment_);
-}
-
-}
-}   // namespace f4m_14148a4e0
-
-// @f4 0x14148a530
-// Json::Exception::~Exception   jsoncpp.cpp:2554
-namespace f4m_14148a540 {
-void FreeDefaultAlignedAllocation(void* block); // the engine's default free
-
-// src: reasoned (std::string on the engine allocator: inline buffer of 16, size at +0x10, capacity at +0x18)
-struct String_14148a540
-{
-    ~String_14148a540()
-    {
-        if (capacity >= 16)
-            FreeDefaultAlignedAllocation(buffer.pointer);
-        capacity = 15;
-        size = 0;
-        buffer.local[0] = 0;
-    }
-
-    union
-    {
-        char  local[16];
-        char* pointer;
-    } buffer;
-    size_t size;
-    size_t capacity;
-};
-
-namespace Json
-{
-// src: RTTI (jsoncpp)
-class Exception : public std::exception
-{
-public:
-    virtual ~Exception() throw();
-
-    String_14148a540 message; // 0x18
-};
-}
-
-// Destructor: frees the message, then the std::exception part.
-Json::Exception::~Exception() throw()
-{
-}
-}   // namespace f4m_14148a540
-
 // @f4 0x14148a580
 // Json::CharReader::Factory::~Factory   json.h:1466
 namespace f4m_14148a590 {
@@ -286,26 +218,6 @@ Json::CharReader::Factory::~Factory()
 {
 }
 }   // namespace f4m_14148a590
-
-// @f4 0x14148a590
-// Json::StreamWriter::Factory::~Factory   jsoncpp.cpp:5012
-namespace f4m_14148a5a0 {
-// The destructor of Json::StreamWriter::Factory: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace Json {
-namespace StreamWriter {
-// src: RTTI
-class Factory {
-public:
-    virtual ~Factory();
-};
-}
-}
-
-Json::StreamWriter::Factory::~Factory()
-{
-}
-}   // namespace f4m_14148a5a0
 
 // @f4 0x14148a5a0
 // Json::LogicError::~LogicError
@@ -338,76 +250,6 @@ LogicError::~LogicError() {}
 }
 }   // namespace f4m_14148a5b0
 
-// @f4 0x14148a5f0
-// Json::OurCharReader::~OurCharReader
-namespace f4m_14148a600 {
-extern void* DAT_142db8750[];
-void Json_OurReader_dtor(void* apThis);
-
-void Json_OurCharReader_dtor(void** apThis)
-{
-	Json_OurReader_dtor(apThis + 2);
-	*apThis = DAT_142db8750;
-}
-}   // namespace f4m_14148a600
-
-// @f4 0x14148a620
-// Json::OurReader::~OurReader
-namespace f4m_14148a630 {
-// A string with a 16-byte small buffer, a size and a capacity.  src: reasoned name
-struct SmallString {
-    char buffer[0x10];  // +0x00 (a heap pointer once capacity exceeds 15)
-    size_t size;        // +0x10
-    size_t capacity;    // +0x18
-};
-
-// The object being torn down.  src: reasoned name
-struct LargeObject {
-    void* block00;        // +0x00
-    char pad08[0x20];
-    void* block28;        // +0x28
-    char pad30[0x20];
-    SmallString first;    // +0x50
-    char pad70[0x28];
-    SmallString second;   // +0x98
-};
-
-// Releases one default-aligned block.  src: reasoned name
-extern "C" void op_delete(void* block);
-
-// Releases the sub-object at +0x28.  src: reasoned name
-extern "C" void std_deque_Tidy(void* member);
-
-// Releases the nested object.  src: reasoned name
-extern "C" void std_deque_Tidy_2(LargeObject* self);
-
-// Releases the strings, the +0x28 sub-object and the two blocks.
-// src: reasoned name
-void Json_OurReader_dtor(LargeObject* self)
-{
-    if (self->second.capacity >= 0x10)
-        op_delete(*reinterpret_cast<void**>(self->second.buffer));
-    self->second.capacity = 0xF;
-    self->second.size = 0;
-    self->second.buffer[0] = 0;
-
-    if (self->first.capacity >= 0x10)
-        op_delete(*reinterpret_cast<void**>(self->first.buffer));
-    self->first.capacity = 0xF;
-    self->first.size = 0;
-    self->first.buffer[0] = 0;
-
-    std_deque_Tidy(&self->block28);
-    op_delete(self->block28);
-    self->block28 = NULL;
-
-    std_deque_Tidy_2(self);
-
-    op_delete(self->block00);
-    self->block00 = NULL;
-}
-}   // namespace f4m_14148a630
-
 // @f4 0x14148a700
 // Json::RuntimeError::~RuntimeError
 namespace f4m_14148a710 {
@@ -438,24 +280,6 @@ public:
 RuntimeError::~RuntimeError() {}
 }
 }   // namespace f4m_14148a710
-
-// @f4 0x14148a750
-// Json::StreamWriter::~StreamWriter   jsoncpp.cpp:5009
-namespace f4m_14148a760 {
-// The destructor of Json::StreamWriter: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace Json {
-// src: RTTI
-class StreamWriter {
-public:
-    virtual ~StreamWriter();
-};
-}
-
-Json::StreamWriter::~StreamWriter()
-{
-}
-}   // namespace f4m_14148a760
 
 // @f4 0x14148a820
 // Json::StyledWriter::~StyledWriter   json.h:1817
@@ -593,24 +417,6 @@ void Json_Value_dtor(Variant_14148a8b0* value)
     }
 }
 }   // namespace f4m_14148a8b0
-
-// @f4 0x14148a990
-// Json::Writer::~Writer   jsoncpp.cpp:4225
-namespace f4m_14148a9a0 {
-// The destructor of Json::Writer: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace Json {
-// src: RTTI
-class Writer {
-public:
-    virtual ~Writer();
-};
-}
-
-Json::Writer::~Writer()
-{
-}
-}   // namespace f4m_14148a9a0
 
 // @f4 0x14148a9c0
 // Json::Value::CZString::operator=   jsoncpp.cpp:2653

@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbManualSelectorGeneratorInternalState;
 
 #include "havok/behavior/behavior/generator/manualselector/hkbmanualselectorgeneratorinternalstate.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"

@@ -125,75 +125,6 @@ NiObject* NiMeshPSysData::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace f4m_141c66140
 
-// @f4 0x141c66240
-// NiMeshPSysData::CopyMembers   nimeshpsysdata.cpp:187
-namespace f4m_141c66250 {
-uint64_t NiPSysData_CopyMembers();
-class DispatchInterface141c66250_2a {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual void ReservedSlot15() = 0;
-    virtual void ReservedSlot16() = 0;
-    virtual void ReservedSlot17() = 0;
-    virtual void ReservedSlot18() = 0;
-    virtual void ReservedSlot19() = 0;
-    virtual void ReservedSlot20() = 0;
-    virtual void ReservedSlot21() = 0;
-    virtual void ReservedSlot22() = 0;
-    virtual void ReservedSlot23() = 0;
-    virtual void ReservedSlot24() = 0;
-    virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141c66250_5a {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint32_t NiMeshPSysData_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    NiPSysData_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb0);
-    const uint64_t callResult421 = reinterpret_cast<DispatchInterface141c66250_2a*>(value291)->Invoke(arg3);
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arg2 + 0xb0);
-    if (!(value481 == callResult421)) {
-        if (!(callResult421 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg2 + 0xb0) = callResult421;
-        if (!(value481 == 0)) {
-            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
-            if (!(atomicValue811 != 0)) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value481);
-                reinterpret_cast<DispatchInterface141c66250_5a*>(value481)->Invoke();
-            }
-        }
-    }
-    const uint8_t value931 = *reinterpret_cast<const uint8_t*>(arg1 + 0xb8);
-    *reinterpret_cast<uint8_t*>(arg2 + 0xb8) = static_cast<uint8_t>(static_cast<uint32_t>(value931));
-    return static_cast<uint32_t>(value931);
-}
-}   // namespace f4m_141c66250
-
 // @f4 0x141c662c0
 // NiMeshPSysData::LoadBinary   nimeshpsysdata.cpp:210
 namespace f4m_141c662d0 {
@@ -353,49 +284,6 @@ void NiMeshPSysData::LoadBinary(NiStream& stream) {
     NiStream_ReadLinkID(stream);
 }
 }   // namespace f4m_141c662d0
-
-// @f4 0x141c664d0
-// NiMeshPSysData::LinkObject   nimeshpsysdata.cpp:259
-namespace f4m_141c664e0 {
-uint64_t NiPSysData_LinkObject();
-uint64_t NiStream_GetObjectFromLinkID(uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141c664e0_47 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t NiMeshPSysData_LinkObject(uint64_t arg1, uint64_t arg2)
-{
-    NiPSysData_LinkObject();
-    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arg2);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb0);
-    if (value291 == callResult241) {
-        return callResult241;
-    } else {
-        if (!(callResult241 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg1 + 0xb0) = callResult241;
-        if (value291 == 0) {
-            return callResult241;
-        } else {
-            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
-            if (atomicValue621 != 0) {
-                return callResult241;
-            } else {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult711 = reinterpret_cast<DispatchInterface141c664e0_47*>(value291)->Invoke();
-                return callResult711;
-            }
-        }
-    }
-}
-}   // namespace f4m_141c664e0
 
 // @f4 0x141c66580
 // NiMeshPSysData::SaveBinary   nimeshpsysdata.cpp:278

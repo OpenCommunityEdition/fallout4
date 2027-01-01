@@ -6,27 +6,6 @@
 #include "TESForm.h"
 #include "BSSimpleList.h"
 
-// @f4 0x140c797f0
-// PeakValueModifierEffect::PeakValueModifierEffect   peakvaluemodifiereffect.cpp:42
-namespace f4m_140c79800 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xa0];
-	volatile unsigned __int64 uiValue;
-};
-extern void* DAT_142d311c8[];
-void ValueModifierEffect_ctor(Object* apThis);
-
-Object* PeakValueModifierEffect_ctor(Object* apThis)
-{
-	ValueModifierEffect_ctor(apThis);
-	apThis->pVtable = DAT_142d311c8;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_140c79800
-
 // @f4 0x140c79830
 // PeakValueModifierEffect::~PeakValueModifierEffect   peakvaluemodifiereffect.cpp:47
 namespace f4m_140c79840 {
@@ -235,19 +214,6 @@ PeakValueModifierEffect* PeakValueModifierEffect_Instantiate(void* apActor, void
 }
 }   // namespace f4m_140c799b0
 
-// @f4 0x140c79a70
-// PeakValueModifierEffect::OnAdd   peakvaluemodifiereffect.cpp:177
-namespace f4m_140c79a80 {
-void PeakValueModifierEffect_FindListPosition(void*, void*);
-void ValueModifierEffect_OnAdd(void*, void*);
-
-void PeakValueModifierEffect_OnAdd(void* apArg1, void* apArg2)
-{
-    PeakValueModifierEffect_FindListPosition(apArg1, apArg2);
-    ValueModifierEffect_OnAdd(apArg1, apArg2);
-}
-}   // namespace f4m_140c79a80
-
 // @f4 0x140c79aa0
 // PeakValueModifierEffect::OnRemove   peakvaluemodifiereffect.cpp:187
 namespace f4m_140c79ab0 {
@@ -416,45 +382,6 @@ void PeakValueModifierEffect::OnRemove()
 }
 }   // namespace f4m_140c79ab0
 
-// @f4 0x140c79bd0
-// PeakValueModifierEffect::FinishLoadGame   peakvaluemodifiereffect.cpp:285
-namespace f4m_140c79be0 {
-void ActiveEffect_FinishLoadGame(void*, void*);
-void PeakValueModifierEffect_FindListPosition(void*, void*);
-
-void PeakValueModifierEffect_FinishLoadGame(void* apArg1, void* apArg2)
-{
-    PeakValueModifierEffect_FindListPosition(apArg1, apArg2);
-    ActiveEffect_FinishLoadGame(apArg1, apArg2);
-}
-}   // namespace f4m_140c79be0
-
-// @f4 0x140c79c00
-// PeakValueModifierEffect::Compare   peakvaluemodifiereffect.cpp:295
-namespace f4m_140c79c10 {
-// src: reasoned layout from this function: the effect's setting (its archetype at +0xD0; 0x22 is peak value)
-struct PeakValueEffectSetting {
-    uint8_t unk00[0xd0];
-    uint32_t archetype;   // D0
-};
-
-class ActiveEffect;
-PeakValueEffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* effect);              // the effect's setting
-float ActiveEffect_GetMagnitude(ActiveEffect* effect);                                // the effect's magnitude
-bool PeakValueModifierEffect_IsPeakValueMatch(ActiveEffect* effect, ActiveEffect* other);            // whether the two compare
-int32_t ActiveEffect_Compare(ActiveEffect* effect, ActiveEffect* other);         // the base comparison
-
-// src: RTTI (slot 15 of PeakValueModifierEffect's vtable); the function's name is not known. Compares two peak-value
-// effects by magnitude (the other's minus this one's, truncated); other effects use the base comparison.
-int32_t PeakValueModifierEffect_Compare(ActiveEffect* effect, ActiveEffect* other)
-{
-    if (ActiveEffect_QEffectSetting(other)->archetype == 0x22 && PeakValueModifierEffect_IsPeakValueMatch(effect, other)) {
-        return static_cast<int32_t>(ActiveEffect_GetMagnitude(other) - ActiveEffect_GetMagnitude(effect));
-    }
-    return ActiveEffect_Compare(effect, other);
-}
-}   // namespace f4m_140c79c10
-
 // @f4 0x140c79c80
 // PeakValueModifierEffect::EvaluateActiveStatus   peakvaluemodifiereffect.cpp:243
 namespace f4m_140c79c90 {
@@ -550,21 +477,6 @@ void PeakValueModifierEffect::EvaluateActiveStatus(float afTimeDelta, bool abFor
         pTarget->EffectActiveStatusChanged(this);
 }
 }   // namespace f4m_140c79c90
-
-// @f4 0x140c79d80
-// PeakValueModifierEffect::GetKeyword   peakvaluemodifiereffect.cpp:90
-namespace f4m_140c79d90 {
-struct Arg;
-struct Result;
-Result* ActiveEffect_QEffectSetting(Arg* arg);
-void EffectSetting_GetAssociatedKeyword(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void PeakValueModifierEffect_GetKeyword(Arg* arg)
-{
-    EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(arg));
-}
-}   // namespace f4m_140c79d90
 
 // @f4 0x140c79da0
 // PeakValueModifierEffect::HasMatchingKeyword   peakvaluemodifiereffect.cpp:98
@@ -744,51 +656,6 @@ ForEachResult_140c7a2d0 lambda_0ee65758_op_call(PeakLambda_140c7a2d0* l, const P
     return (ForEachResult_140c7a2d0)(*l->result == 0);
 }
 }   // namespace f4m_140c7a2d0
-
-// @f4 0x140c7a3f0
-// <lambda_312f44d89e478c605155122b8bf1b3b7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c7a400 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_312f44d8_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c7a400
-
-// @f4 0x140c7a5d0
-// <lambda_27f99532e0b3a124c717cfc8de4310fb>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c7a5e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_27f99532_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c7a5e0
-
-// @f4 0x140c7a5f0
-// <lambda_27f99532e0b3a124c717cfc8de4310fb>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c7a600 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_27f99532(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c7a600
 
 // @f4 0x140c7a6e0
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<<lambda_0ee65758b76473e8bdbcda8174991d83> >   bstarray.h:700
@@ -1307,19 +1174,6 @@ void* PeakValueModifierEffect_scalar_deleting_destructor(Object* apArg1, int apA
 }
 }   // namespace f4m_140c7a9e0
 
-// @f4 0x142a97a30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a97a40 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a97a40
-
 // @f4 0x142a97a50
 // `anonymous namespace'::`dynamic initializer for 'peakValueRegistrar''   peakvaluemodifiereffect.cpp:33
 namespace f4m_142a97a60 {
@@ -1334,13 +1188,3 @@ void init_peakValueRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ac18, 34, PeakValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
 }   // namespace f4m_142a97a60
-
-// @f4 0x142bd5c20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bd5c30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd5c30

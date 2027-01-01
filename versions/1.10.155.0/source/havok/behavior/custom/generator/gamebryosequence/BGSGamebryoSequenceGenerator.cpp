@@ -1,0 +1,23 @@
+#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/character/hkbcharacter.h"
+#include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/event/hkbevent.h"
+#include "havok/source/behavior/custom/generator/gamebryosequence/bgsgamebryosequencegenerator.h"
+
+BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger() : m_fTime(0.0f) {
+    m_Event.m_id = -1;
+}
+
+bool BGSGamebryoSequenceGenerator::isValid(const hkbCharacter *apHkbCharacter, hkStringPtr &arStringPtr) const {
+    if (!m_pSequence) {
+        arStringPtr = "m_pSequence is NULL (unset).";
+        return false;
+    }
+    return true;
+}
+
+void BGSGamebryoSequenceGenerator::activate(const hkbContext &arHkbContext) {
+    m_fTime = 0.0f;
+    m_bDelayedActivate = true;
+}

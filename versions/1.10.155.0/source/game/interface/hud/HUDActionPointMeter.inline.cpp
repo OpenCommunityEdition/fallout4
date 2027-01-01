@@ -6,6 +6,9 @@ class __declspec(dllexport) HUDComponentBase;
 class __declspec(dllexport) HUDMeter;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -14,10 +17,15 @@ class __declspec(dllexport) HUDMeter;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudevents.h"
@@ -26,6 +34,9 @@ class __declspec(dllexport) HUDMeter;
 #include "game/interface/menus/hudmenu.h"
 #include "game/interface/uimessagedata.h"
 #include "scaleform/gfx/gfx_player.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -203,5 +214,6 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleE
 template std::default_delete<BSGFxShaderFXTarget> & std::_Unique_ptr_base<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>, 1>::get_deleter();
 
 #ifdef BETAVERSION
+template BSGFxShaderFXTarget & mustDerefHelper::mustDerefT<BSGFxShaderFXTarget>(BSGFxShaderFXTarget *, char const *);
 template BSGFxShaderFXTarget * std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::get() const;
 #endif

@@ -13,34 +13,6 @@
 #include "NiRefObject.h"
 #include <type_traits>
 
-// @f4 0x142843070
-// BSPackedCombinedGeomDataExtra::LinkObject   bspackedcombinedgeomdataextra.cpp:1516
-namespace f4m_142843080 {
-class NiStream;
-
-class BSPackedCombinedGeomDataExtra {
-public:
-    virtual void LinkObject(NiStream& stream);
-};
-
-// src: RTTI identifies the owner. The modding community documents this NiObject slot.
-void BSPackedCombinedGeomDataExtra::LinkObject(NiStream& stream)
-{
-}
-}   // namespace f4m_142843080
-
-// @f4 0x142843080
-// BSPackedCombinedGeomDataExtra::RegisterStreamables   bspackedcombinedgeomdataextra.cpp:1526
-namespace f4m_142843090 {
-void NiExtraData_RegisterStreamables();
-
-void BSPackedCombinedGeomDataExtra_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_142843090
-
 // @f4 0x142843090
 // BSPackedCombinedGeomDataExtra::SaveBinary   bspackedcombinedgeomdataextra.cpp:1366
 namespace f4m_1428430a0 {
@@ -104,17 +76,6 @@ void BSPackedCombinedGeomDataExtra::SaveBinary(NiStream& arStream)
     BSTScatterTableBase_ForEachImpl(&mapB[8], &c);
 }
 }   // namespace f4m_1428430a0
-
-// @f4 0x1428431b0
-// BSPackedCombinedGeomDataExtra::IsEqual   bspackedcombinedgeomdataextra.cpp:1534
-namespace f4m_1428431c0 {
-class BSPackedCombinedGeomDataExtra;
-
-bool BSPackedCombinedGeomDataExtra_IsEqual(const BSPackedCombinedGeomDataExtra*)
-{
-    return false;
-}
-}   // namespace f4m_1428431c0
 
 // @f4 0x1428431c0
 // BSPackedCombinedGeomDataExtra::CreateObject   bspackedcombinedgeomdataextra.cpp:1361
@@ -714,34 +675,6 @@ void Owner_1428459f0::BSPackedSharedGeometryBuilder_Build(Source_1428459f0* src)
 }
 }   // namespace f4m_1428459f0
 
-// @f4 0x1428461f0
-// BSPackedCombinedSharedGeomDataExtra::LinkObject   bspackedcombinedgeomdataextra.cpp:1813
-namespace f4m_142846200 {
-class NiStream;
-
-class BSPackedCombinedSharedGeomDataExtra {
-public:
-    virtual void LinkObject(NiStream& stream);
-};
-
-// src: RTTI identifies the owner. The modding community documents this NiObject slot.
-void BSPackedCombinedSharedGeomDataExtra::LinkObject(NiStream& stream)
-{
-}
-}   // namespace f4m_142846200
-
-// @f4 0x142846200
-// BSPackedCombinedSharedGeomDataExtra::RegisterStreamables   bspackedcombinedgeomdataextra.cpp:1823
-namespace f4m_142846210 {
-void NiExtraData_RegisterStreamables();
-
-void BSPackedCombinedSharedGeomDataExtra_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_142846210
-
 // @f4 0x142846210
 // BSPackedCombinedSharedGeomDataExtra::SaveBinary   bspackedcombinedgeomdataextra.cpp:1641
 namespace f4m_142846220 {
@@ -792,38 +725,6 @@ void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t a1, int64_t a2)
     BSTScatterTableBase_ForEachImpl_3((void*)(a1 + 0x50), &outer);
 }
 }   // namespace f4m_142846220
-
-// @f4 0x142846360
-// BSPackedCombinedSharedGeomDataExtra::IsEqual   bspackedcombinedgeomdataextra.cpp:1831
-namespace f4m_142846370 {
-class BSPackedCombinedSharedGeomDataExtra;
-
-bool BSPackedCombinedSharedGeomDataExtra_IsEqual(const BSPackedCombinedSharedGeomDataExtra*)
-{
-    return false;
-}
-}   // namespace f4m_142846370
-
-// @f4 0x142846430
-// BSPackedCombinedSharedGeomDataExtra::BSPackedCombinedSharedGeomDataExtra   bspackedcombinedgeomdataextra.cpp:1625
-namespace f4m_142846440 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xa8];
-	unsigned __int64 uiValue;
-};
-extern void* DAT_143097de8[];
-void BSPackedCombinedGeomDataExtra_ctor(Object* apThis);
-
-Object* BSPackedCombinedSharedGeomDataExtra_ctor(Object* apThis)
-{
-	BSPackedCombinedGeomDataExtra_ctor(apThis);
-	apThis->pVtable = DAT_143097de8;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_142846440
 
 // @f4 0x142846470
 // BSPackedCombinedSharedGeomDataExtra::~BSPackedCombinedSharedGeomDataExtra   bspackedcombinedgeomdataextra.cpp:1629
@@ -1288,19 +1189,6 @@ unsigned lambda_53e3c4f4cda987fbc02499e096156eee::operator()(
 }
 }   // namespace f4m_142846a60
 
-// @f4 0x1428473c0
-// CreateNS_BSPackedCombinedGeomDataExtra::Create   bspackedcombinedgeomdataextra.cpp:1361
-namespace f4m_1428473d0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPackedCombinedGeomDataExtra_CreateObject();
-
-void CreateNS_BSPackedCombinedGeomDataExtra_Create(void)
-{
-    BSPackedCombinedGeomDataExtra_CreateObject();
-    return;
-}
-}   // namespace f4m_1428473d0
-
 // @f4 0x1428473e0
 // <lambda_af23bc1602ead984e8c567cc3b3b7043>::operator()   bspackedcombinedgeomdataextra.cpp:1385
 namespace f4m_1428473f0 {
@@ -1444,19 +1332,6 @@ bool lambda_ca936b57_op_call(Object* object, void* context, const Request* reque
 }
 }   // namespace f4m_142847650
 
-// @f4 0x1428476b0
-// CreateNS_BSPackedCombinedSharedGeomDataExtra::Create   bspackedcombinedgeomdataextra.cpp:1637
-namespace f4m_1428476c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPackedCombinedSharedGeomDataExtra_CreateObject();
-
-void CreateNS_BSPackedCombinedSharedGeomDataExtra_Create(void)
-{
-    BSPackedCombinedSharedGeomDataExtra_CreateObject();
-    return;
-}
-}   // namespace f4m_1428476c0
-
 // @f4 0x1428476e0
 // <lambda_77732676595522dbe41a97ff2e1c5df2>::operator()   bspackedcombinedgeomdataextra.cpp:1687
 namespace f4m_1428476f0 {
@@ -1559,47 +1434,6 @@ int SaveCombinedGeomRecord(Owner* owner, uint64_t* apData, Record* arData) {
     return 1;
 }
 }   // namespace f4m_1428476f0
-
-// @f4 0x142847910
-// <lambda_2954bf3fc1c5d47ec8cdb0f3a570c7ac>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142847920 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_2954bf3f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_142847920
-
-// @f4 0x142847a10
-// <lambda_d3d942f2e9acb7073c563715a0236c96>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142847a20 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_d3d942f2_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142847a20
-
-// @f4 0x142847a30
-// <lambda_d3d942f2e9acb7073c563715a0236c96>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142847a40 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* apManager, void* apArg);
-
-bool lambda_d3d942f2(void* apArg)
-{
-	BSResource_EntryDB_Force_2(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142847a40
 
 // @f4 0x142847b70
 // <lambda_992ea5f00aaa6c4eeb0101bc7f108112>::operator()   bspackedcombinedgeomdataextra.h:127

@@ -1,5 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSInputEnableManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSInputEnableLayer;
+class __declspec(dllexport) InputEnableLayerDestroyedEvent;
+class __declspec(dllexport) OtherEventEnabledEvent;
+class __declspec(dllexport) UserEventEnabledEvent;
+
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -8,6 +13,13 @@
 #include "bsdevices/bsinputenablemanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<InputEnableLayerDestroyedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<InputEnableLayerDestroyedEvent> *const &);
 template void BSTArray<BSTEventSink<OtherEventEnabledEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<OtherEventEnabledEvent> *const &>(unsigned int, unsigned int, BSTEventSink<OtherEventEnabledEvent> *const &);
@@ -85,16 +97,22 @@ template unsigned int BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent> *, B
 template unsigned int BSTArray<BSTEventSink<OtherEventEnabledEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<UserEventEnabledEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSInputEnableManager::EnableLayer, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template bool BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSInputEnableManager::EnableLayer, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
+template bool BSTArray<BSInputEnableManager::EnableLayer, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
+template struct Emit<void (BSInputEnableManager::EnableLayer::*)(unsigned int &, unsigned int &) const, &BSInputEnableManager::EnableLayer::MergeWithFlags>;
 template void BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<OtherEventEnabledEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<UserEventEnabledEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<InputEnableLayerDestroyedEvent>::Notify(InputEnableLayerDestroyedEvent const &);
 template void BSTEventSource<OtherEventEnabledEvent>::Notify(OtherEventEnabledEvent const &);
 template void BSTEventSource<UserEventEnabledEvent>::Notify(UserEventEnabledEvent const &);
+template struct Emit<bool (BSInputEnableManager::EnableLayer::*)(unsigned int) const, &BSInputEnableManager::EnableLayer::OtherFlagsSet>;
+template struct Emit<unsigned int (BSInputEnableManager::EnableLayer::*)() const, &BSInputEnableManager::EnableLayer::QInputUserEventFlags>;
+template struct Emit<unsigned int (BSInputEnableManager::EnableLayer::*)() const, &BSInputEnableManager::EnableLayer::QOtherInputEventFlags>;
 template void BSTEventSource<InputEnableLayerDestroyedEvent>::RegisterSink(BSTEventSink<InputEnableLayerDestroyedEvent> *);
 template void BSTEventSource<OtherEventEnabledEvent>::RegisterSink(BSTEventSink<OtherEventEnabledEvent> *);
 template void BSTEventSource<UserEventEnabledEvent>::RegisterSink(BSTEventSink<UserEventEnabledEvent> *);
@@ -102,9 +120,14 @@ template void BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent> *, BSTArrayH
 template void BSTArray<BSTEventSink<OtherEventEnabledEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<UserEventEnabledEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void * BSTObjectArena<BSInputEnableManager::ActiveDisableLayerInfo, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template struct Emit<void (BSInputEnableManager::EnableLayer::*)(), &BSInputEnableManager::EnableLayer::Reset>;
+template struct Emit<void (BSInputEnableManager::EnableLayer::*)(unsigned int, bool), &BSInputEnableManager::EnableLayer::SetOtherFlag>;
+template bool BSTArray<BSInputEnableManager::EnableLayer, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template struct Emit<void (BSInputEnableManager::EnableLayer::*)(unsigned int, bool), &BSInputEnableManager::EnableLayer::SetUserFlag>;
 template void BSTEventSource<InputEnableLayerDestroyedEvent>::UnregisterSink(BSTEventSink<InputEnableLayerDestroyedEvent> *);
 template void BSTEventSource<OtherEventEnabledEvent>::UnregisterSink(BSTEventSink<OtherEventEnabledEvent> *);
 template void BSTEventSource<UserEventEnabledEvent>::UnregisterSink(BSTEventSink<UserEventEnabledEvent> *);
+template struct Emit<bool (BSInputEnableManager::EnableLayer::*)(unsigned int) const, &BSInputEnableManager::EnableLayer::UserFlagsSet>;
 template BSTArrayIterator<BSTEventSink<InputEnableLayerDestroyedEvent> *> BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<OtherEventEnabledEvent> *> BSTArray<BSTEventSink<OtherEventEnabledEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<UserEventEnabledEvent> *> BSTArray<BSTEventSink<UserEventEnabledEvent> *, BSTArrayHeapAllocator>::begin();

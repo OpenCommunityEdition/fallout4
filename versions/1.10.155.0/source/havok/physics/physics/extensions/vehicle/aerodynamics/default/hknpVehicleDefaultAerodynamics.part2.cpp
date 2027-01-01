@@ -206,23 +206,3 @@ float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardSpeed) co
     return (-0.5f * m_airDensity * m_dragCoefficient * m_frontalArea) * hkMath::fabs(forwardSpeed) * forwardSpeed;
 }
 }   // namespace f4m_141f959f0
-
-// @f4 0x141f95a20
-// hknpVehicleDefaultAerodynamics::calcAerodynamicLift   hknpvehicledefaultaerodynamics.cpp:31
-namespace f4m_141f95a30 {
-// src: PC_PDB_2019 0x141f95a30
-
-struct RatioSource
-{
-    unsigned char m_state[0x10];
-    float m_a;
-    float m_b;
-    unsigned char m_gap[4];
-    float m_c;
-};
-
-float hknpVehicleDefaultAerodynamics_calcAerodynamicLift(const RatioSource* self, float x)
-{
-    return self->m_a * 0.5f * self->m_c * self->m_b * x * x;
-}
-}   // namespace f4m_141f95a30

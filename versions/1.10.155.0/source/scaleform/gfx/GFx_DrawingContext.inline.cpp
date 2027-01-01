@@ -11,6 +11,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeMeshPr
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_shapedatadefs.h"
 #include "scaleform/render/render_shapemeshprovider.h"
+#include "scaleform/render/render_treenode.h"
 
 template <class Function, Function pFunction>
 struct Emit {

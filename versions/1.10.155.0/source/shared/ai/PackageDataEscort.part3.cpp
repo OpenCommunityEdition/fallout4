@@ -5,55 +5,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x140723120
-// TESEscortPackageData::TESEscortPackageData   packagedataescort.cpp:39
-namespace f4m_140723130 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
-};
-extern void* DAT_142cfc2d0[];
-
-Object* TESEscortPackageData_ctor(Object* apThis)
-{
-	apThis->u8 = 0;
-	apThis->u10 = 0xc8;
-	apThis->pVtable = DAT_142cfc2d0;
-	return apThis;
-}
-}   // namespace f4m_140723130
-
-// @f4 0x140723150
-// TESEscortPackageData::TESEscortPackageData   packagedataescort.cpp:45
-namespace f4m_140723160 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-extern void* DAT_142cfc2d0[];
-
-Object* TESEscortPackageData_ctor_2(Object* apThis, Arg1* apArg1)
-{
-	apThis->u8 = 0;
-	apThis->pVtable = DAT_142cfc2d0;
-	apThis->u10 = apArg1->u0;
-	return apThis;
-}
-}   // namespace f4m_140723160
-
 // @f4 0x1407231c0
 // TESEscortPackageData::Copy   packagedataescort.cpp:57
 namespace f4m_1407231d0 {
@@ -124,54 +75,6 @@ void TESEscortPackageData_Copy(Object* apArg1, void* apArg2)
     }
 }
 }   // namespace f4m_1407231d0
-
-// @f4 0x140723290
-// TESEscortPackageData::Compare   packagedataescort.cpp:78
-namespace f4m_1407232a0 {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-class TESPackageData { public: virtual ~TESPackageData(); };
-class TESEscortPackageData { public: virtual ~TESEscortPackageData(); };
-struct LocationDescriptor;
-struct EscortLocationComparison { bool PackageLocation_Compare(LocationDescriptor*); };
-struct EscortComparison {
- void* m_vtbl; LocationDescriptor* m_pPackageTarget; int m_iValue;
- bool TESEscortPackageData_Compare(TESPackageData* compare);
-};
-bool EscortComparison::TESEscortPackageData_Compare(TESPackageData* compare)
-{
-    EscortComparison* other = reinterpret_cast<EscortComparison*>(dynamic_cast<TESEscortPackageData*>(compare));
-    if (!other)
-        return true;
-    if (m_pPackageTarget)
-    {
-        if (reinterpret_cast<EscortLocationComparison*>(m_pPackageTarget)->PackageLocation_Compare(other->m_pPackageTarget))
-            return true;
-    }
-    else if (other->m_pPackageTarget)
-    {
-        return true;
-    }
-    if (m_iValue != other->m_iValue)
-        return true;
-    return false;
-}
-}   // namespace f4m_1407232a0
-
-// @f4 0x140723320
-// TESEscortPackageData::InitItem   packagedataescort.cpp:101
-namespace f4m_140723330 {
-// src: RTTI .?AVTESEscortPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class TESEscortPackageData {
-public:
-    virtual void TESEscortPackageData_InitItem();  // vtable slot 3
-};
-
-// Does nothing in this class.
-void TESEscortPackageData::TESEscortPackageData_InitItem()
-{
-}
-}   // namespace f4m_140723330
 
 // @f4 0x140723330
 // TESEscortPackageData::SaveGame   packagedataescort.cpp:149
@@ -323,47 +226,3 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
     }
 }
 }   // namespace f4m_1407233e0
-
-// @f4 0x140723470
-// TESEscortPackageData::`scalar deleting destructor'
-namespace f4m_140723480 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    Object2* m8; // +0x8
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142cfc048[];
-extern unsigned char DAT_142cfc2d0[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* TESEscortPackageData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142cfc2d0;
-    if (apArg1->m8 != 0)
-    {
-        apArg1->m8->vf0(1);
-    }
-    apArg1->m0 = DAT_142cfc048;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140723480

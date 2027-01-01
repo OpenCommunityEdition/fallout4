@@ -3,4 +3,5 @@
 class __declspec(dllexport) hknpCircularSurfaceVelocity;
 
 #include "havok/physics/physics/dynamics/modifier/surfacevelocity/circularsurfacevelocity/hknpcircularsurfacevelocity.h"
+#include "havok/physics/physics/dynamics/modifier/surfacevelocity/hknpsurfacevelocity.h"
 

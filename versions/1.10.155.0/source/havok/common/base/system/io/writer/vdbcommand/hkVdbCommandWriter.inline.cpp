@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkVdbCommandWriter;
 struct __declspec(dllexport) hkContainerDebugAllocator;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/system/io/writer/vdbcommand/hkvdbcommandwriter.h"
 #include "havok/source/common/base/container/array/hkarray.h"

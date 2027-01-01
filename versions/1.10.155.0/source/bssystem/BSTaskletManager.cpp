@@ -1,3 +1,6 @@
+#include <intrin.h>
+#include <windows.h>
+#include "bscore/bssemaphore.h"
 #include "bssystem/bstasklet.h"
 #include "bssystem/bstaskletdata.h"
 #include "bssystem/bstaskletgroup.h"
@@ -23,10 +26,13 @@ void BSTaskletData::OnComplete() {
 BSTaskletGroupData::~BSTaskletGroupData() {
 }
 
-void BSTaskletGroupData::SetMaxConcurrent(unsigned int __formal) {
+void BSTaskletGroupData::SetMaxConcurrent(unsigned int) {
 }
 
-void BSTaskletManager::SetTaskletThreadPriority(unsigned int __formal, int __formal_) {
+BSTaskletManager::~BSTaskletManager() {
+}
+
+void BSTaskletManager::SetTaskletThreadPriority(unsigned int, int) {
 }
 
 void BSTaskletManager::InstanceAvailable() {
@@ -34,13 +40,35 @@ void BSTaskletManager::InstanceAvailable() {
 
 bool BSTaskletManager::CreateTaskGroup(BSTaskletGroup &aResult) {
     if (bAvailable) {
-        BSTaskletGroupData * pData;
+        BSTaskletGroupData *pData;
         bool bResult = CreateTaskGroupData(pData);
         aResult.SetGroupData(pData);
         return bResult;
     }
     aResult.SetGroupData(0);
     return false;
+}
+
+bool BSTaskletManager::RegisterOnStartupCallback(BSTaskletManagerCallback *apCallback) {
+    if (!QInstance().InstanceSema.QCount() && siNumStartup < 16) {
+        spOnStartup[siNumStartup++] = apCallback;
+        return true;
+    }
+    return false;
+}
+
+bool BSTaskletManager::RegisterOnExitCallback(BSTaskletManagerCallback *apCallback) {
+    if (!QInstance().InstanceSema.QCount() && siNumExit < 16) {
+        spOnExit[siNumExit++] = apCallback;
+        return true;
+    }
+    return false;
+}
+
+void BSTaskletManager::SignalInstanceAvailable() {
+    InstanceSema.Signal();
+    bSignaled = true;
+    InstanceAvailable();
 }
 
 BSTaskletManagerCallback::~BSTaskletManagerCallback() {}

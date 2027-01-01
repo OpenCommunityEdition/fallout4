@@ -1,10 +1,35 @@
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nifile.h"
+
+NiFile *NiFile::GetFile(const char *pcName, NiFile::OpenMode eMode, unsigned int uiSize) {
+    return ms_pfnFileCreateFunc(pcName, eMode, uiSize);
+}
+
+NiFile *NiFile::DefaultFileCreateFunc(const char *pcName, NiFile::OpenMode eMode, unsigned int uiSize) {
+    return new NiFile(pcName, eMode, uiSize);
+}
+
+void NiFile::SetFileCreateFunc(NiFile * (*pfnFunc)(const char *, NiFile::OpenMode, unsigned int)) {
+    if (!pfnFunc)
+        pfnFunc = DefaultFileCreateFunc;
+    ms_pfnFileCreateFunc = pfnFunc;
+}
+
+bool NiFile::Access(const char *pcName, NiFile::OpenMode eMode) {
+    return ms_pfnFileAccessFunc(pcName, eMode);
+}
 
 bool NiFile::DefaultFileAccessFunc(const char *pcName, NiFile::OpenMode eMode) {
     NiFile kFile(pcName, eMode, 0);
     bool open = kFile.m_bGood;
     return open;
+}
+
+void NiFile::SetFileAccessFunc(bool (*pfnFunc)(const char *, NiFile::OpenMode)) {
+    if (!pfnFunc)
+        pfnFunc = DefaultFileAccessFunc;
+    ms_pfnFileAccessFunc = pfnFunc;
 }
 
 NiFile::operator bool() const {
@@ -15,14 +40,35 @@ void NiFile::Seek(__int64 iNumBytes) {
     Seek(iNumBytes, ms_iSeekCur);
 }
 
-char * NiFile::GetBuffer() {
+bool NiFile::CreateDirectoryA(const char *pcDirName) {
+    return ms_pfnCreateDirFunc(pcDirName);
+}
+
+void NiFile::SetCreateDirectoryFunc(bool (*pfnFunc)(const char *)) {
+    bool (*pData)(const char *) = pfnFunc;
+    if (!pfnFunc)
+        pData = DefaultCreateDirectoryFunc;
+    ms_pfnCreateDirFunc = pData;
+}
+
+bool NiFile::DirectoryExists(const char *pcDirName) {
+    return ms_pfnDirExistsFunc(pcDirName);
+}
+
+void NiFile::SetDirectoryExistsFunc(bool (*pfnFunc)(const char *)) {
+    bool (*pData)(const char *) = pfnFunc;
+    if (!pfnFunc)
+        pData = DefaultDirectoryExistsFunc;
+    ms_pfnDirExistsFunc = pData;
+}
+
+char *NiFile::GetBuffer() {
     return m_pBuffer;
 }
 
 void NiFile::GetBufferInfo(NiBinaryStream::BufferInfo &aInfo) {
     aInfo.pvBuffer = m_pBuffer;
-    unsigned __int64 uiValue = GetFileSize();
-    aInfo.uiTotalSize = uiValue;
+    aInfo.uiTotalSize = GetFileSize();
     aInfo.uiBufferAllocSize = m_uiBufferAllocSize;
     aInfo.uiBufferReadSize = m_uiBufferReadSize;
     aInfo.uiBufferPos = m_uiPos;

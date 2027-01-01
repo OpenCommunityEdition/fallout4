@@ -4,9 +4,11 @@ class __declspec(dllexport) IMovementQueryState;
 class __declspec(dllexport) MovementVector;
 struct __declspec(dllexport) BSPathingFaceTarget;
 
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bspathingfacetarget.h"
 #include "bspathfinding/imovementquerystate.h"
 #include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmodifiers.h"
 #include "bspathfinding/movementtypes.h"
 #include "bssystem/bsfixedstring.h"

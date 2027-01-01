@@ -69,61 +69,6 @@ uint64_t BGSDialogueBranch_dtor(uint64_t arg1)
 }
 }   // namespace f4m_140560230
 
-// @f4 0x140560270
-// BGSDialogueBranch::InitializeData   bgsdialoguebranch.cpp:47
-namespace f4m_140560280 {
-// Sets a dialogue branch form's data to its defaults: flags 1, no quest, no starting topic.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-class TESQuest;
-class TESTopic;
-
-// src: RTTI (BGSDialogueBranch)
-class BGSDialogueBranch
-{
-public:
-    void BGSDialogueBranch_InitializeData();
-
-    unsigned char unknown000[0x20];
-    uint32_t flags;
-    unsigned char unknown024[0x4];
-    TESQuest* quest;
-    TESTopic* startingTopic;
-};
-
-void BGSDialogueBranch::BGSDialogueBranch_InitializeData()
-{
-    flags = 1;
-    quest = 0;
-    startingTopic = 0;
-}
-}   // namespace f4m_140560280
-
-// @f4 0x140560290
-// BGSDialogueBranch::ClearData   bgsdialoguebranch.cpp:55
-namespace f4m_1405602a0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-};
-
-
-void BGSDialogueBranch_ClearData(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s7();
-    return;
-}
-}   // namespace f4m_1405602a0
-
 // @f4 0x1405602a0
 // BGSDialogueBranch::Load   bgsdialoguebranch.cpp:61
 namespace f4m_1405602b0 {
@@ -757,69 +702,6 @@ void BGSDialogueBranch_SetQuest(Object* apThis, unsigned __int64 auiArg1)
 	}
 }
 }   // namespace f4m_140560810
-
-// @f4 0x140560860
-// BGSDialogueBranch::SetStartingTopic   bgsdialoguebranch.cpp:168
-namespace f4m_140560870 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void BGSDialogueBranch_SetStartingTopic(UnkObject* self, void* value) {
-    self->unk30 = value;
-}
-}   // namespace f4m_140560870
-
-// @f4 0x1405608e0
-// <lambda_4500315457e197e3996df523e6a4eb67>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405608f0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_45003154_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1405608f0
-
-// @f4 0x140560970
-// <lambda_48daa3abec5d7847cd964f046837d4b1>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140560980 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_48daa3ab_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140560980
-
-// @f4 0x140560990
-// <lambda_48daa3abec5d7847cd964f046837d4b1>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405609a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_48daa3ab(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1405609a0
 
 // @f4 0x140560aa0
 // BGSDialogueBranch::`scalar deleting destructor'

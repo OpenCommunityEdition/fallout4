@@ -4,7 +4,9 @@ class __declspec(dllexport) BSSkyShaderProperty;
 class __declspec(dllexport) BSShaderAccumulator;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/shaders/bsskyshaderproperty.h"
 

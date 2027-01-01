@@ -15,54 +15,6 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1428e0730
-// BSShaderResourceManager::CreateTriShape   bsshaderresourcemanager.cpp:40
-namespace f4m_1428e0740 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_CreateTriShape(void*);
-
-void* BSShaderResourceManager_CreateTriShape(void) {
-    return BSGraphics_Renderer_CreateTriShape(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0740
-
-// @f4 0x1428e0750
-// BSShaderResourceManager::CreateTriShape   bsshaderresourcemanager.cpp:46
-namespace f4m_1428e0760 {
-void BSGraphics_Utility_CreateTriShape(unsigned int, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
-
-void BSShaderResourceManager_CreateTriShape_2(void*, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned __int64 auiArg6)
-{
-	BSGraphics_Utility_CreateTriShape((unsigned int)auiArg1, auiArg6, auiArg2, auiArg3, auiArg4, 0, 0, 0, 0, auiArg5, 0, 0, 0, 0, 0, 0);
-}
-}   // namespace f4m_1428e0760
-
-// @f4 0x1428e07c0
-// BSShaderResourceManager::CreateTriShape   bsshaderresourcemanager.cpp:53
-namespace f4m_1428e07d0 {
-class BSShaderResourceManager;
-
-void* BSGraphics_Utility_CreateTriShape(uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15, bool p16);  // the renderer's creation call behind this slot
-
-// src: RTTI (slot 1 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
-// arguments to BSGraphics_Utility_CreateTriShape unchanged.
-void* BSShaderResourceManager_CreateTriShape_3(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15, bool p16)
-{
-    return BSGraphics_Utility_CreateTriShape(a, b, c, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16);
-}
-}   // namespace f4m_1428e07d0
-
-// @f4 0x1428e0890
-// BSShaderResourceManager::CreateTriShapeRendererData   bsshaderresourcemanager.cpp:59
-namespace f4m_1428e08a0 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_CreateTriShape_2(void*);
-
-void* BSShaderResourceManager_CreateTriShapeRendererData(void) {
-    return BSGraphics_Renderer_CreateTriShape_2(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e08a0
-
 // @f4 0x1428e08b0
 // BSShaderResourceManager::CreateSubIndexTriShape   bsshaderresourcemanager.cpp:66
 namespace f4m_1428e08c0 {
@@ -76,44 +28,6 @@ void BSShaderResourceManager_CreateSubIndexTriShape(void* owner, int a, int b, v
     BSGraphics_Utility_CreateSubIndexTriShape(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p);
 }
 }   // namespace f4m_1428e08c0
-
-// @f4 0x1428e0980
-// BSShaderResourceManager::IncRefTriShape   bsshaderresourcemanager.cpp:72
-namespace f4m_1428e0990 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_IncRef(void*);
-
-void* BSShaderResourceManager_IncRefTriShape(void) {
-    return BSGraphics_Renderer_IncRef(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0990
-
-// @f4 0x1428e09a0
-// BSShaderResourceManager::DecRefTriShape   bsshaderresourcemanager.cpp:78
-namespace f4m_1428e09b0 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_DecRef(void*);
-
-void* BSShaderResourceManager_DecRefTriShape(void) {
-    return BSGraphics_Renderer_DecRef(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e09b0
-
-// @f4 0x1428e09c0
-// BSShaderResourceManager::CreateDynamicTriShape   bsshaderresourcemanager.cpp:84
-namespace f4m_1428e09d0 {
-class BSShaderResourceManager;
-
-void* BSGraphics_Utility_CreateDynamicTriShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
-                    void* l, void* m, void* n, void* o, void* p);  // the renderer's creation call behind this slot
-
-// src: RTTI (slot 9 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
-// arguments to BSGraphics_Utility_CreateDynamicTriShape in that call's order, with the parameters this slot does not take left at 0.
-void* BSShaderResourceManager_CreateDynamicTriShape(BSShaderResourceManager* manager, uint32_t a, uint32_t b, void* d, void* e, void* f, void* k, void* c)
-{
-    return BSGraphics_Utility_CreateDynamicTriShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
-}
-}   // namespace f4m_1428e09d0
 
 // @f4 0x1428e0a50
 // BSShaderResourceManager::CreateDynamicTriShape   bsshaderresourcemanager.cpp:91
@@ -135,28 +49,6 @@ void BSShaderResourceManager_CreateDynamicTriShape_2(uint32_t a1, uint32_t a2, u
                   a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
 }
 }   // namespace f4m_1428e0a60
-
-// @f4 0x1428e0b20
-// BSShaderResourceManager::IncRefDynamicTriShape   bsshaderresourcemanager.cpp:97
-namespace f4m_1428e0b30 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_IncRef_2(void*);
-
-void* BSShaderResourceManager_IncRefDynamicTriShape(void) {
-    return BSGraphics_Renderer_IncRef_2(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0b30
-
-// @f4 0x1428e0b40
-// BSShaderResourceManager::DecRefDynamicTriShape   bsshaderresourcemanager.cpp:103
-namespace f4m_1428e0b50 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_DecRef_2(void*);
-
-void* BSShaderResourceManager_DecRefDynamicTriShape(void) {
-    return BSGraphics_Renderer_DecRef_2(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0b50
 
 // @f4 0x1428e0b60
 // BSShaderResourceManager::ConvertBSTriShapeToBSDynamicTriShape   bsshaderresourcemanager.cpp:115
@@ -231,81 +123,6 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(Visitor_1428e0
 }
 }   // namespace f4m_1428e0b70
 
-// @f4 0x1428e0c30
-// BSShaderResourceManager::ApplyMaterials   bsshaderresourcemanager.cpp:134
-namespace f4m_1428e0c40 {
-// src: PC_PDB_2019 void BSShaderResourceManager::ApplyMaterials(NiAVObject*) (bsshaderresourcemanager.cpp:134, vtable slot 13)
-struct BSShaderData {
-    static void ApplyMaterials(void* object);
-};
-
-struct BSShaderResourceManager {
-    void ApplyMaterials(void* object);
-};
-
-void BSShaderResourceManager::ApplyMaterials(void* object)
-{
-    BSShaderData::ApplyMaterials(object);
-}
-}   // namespace f4m_1428e0c40
-
-// @f4 0x1428e0c40
-// BSShaderResourceManager::SetTriShapeStreamDynamicFlags   bsshaderresourcemanager.cpp:139
-namespace f4m_1428e0c50 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(void*);
-
-void* BSShaderResourceManager_SetTriShapeStreamDynamicFlags(void) {
-    return BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0c50
-
-// @f4 0x1428e0c60
-// BSShaderResourceManager::CreateParticleShape   bsshaderresourcemanager.cpp:148
-namespace f4m_1428e0c70 {
-class BSShaderResourceManager;
-
-int BSShaderResourceManager_CreateParticleShape(const BSShaderResourceManager*)
-{
-    return 0;
-}
-}   // namespace f4m_1428e0c70
-
-// @f4 0x1428e0c70
-// BSShaderResourceManager::IncRefParticleShape   bsshaderresourcemanager.cpp:153
-namespace f4m_1428e0c80 {
-class BSShaderResourceManager;
-
-void BSShaderResourceManager_IncRefParticleShape(BSShaderResourceManager*)
-{
-}
-}   // namespace f4m_1428e0c80
-
-// @f4 0x1428e0c80
-// BSShaderResourceManager::DecRefParticleShape   bsshaderresourcemanager.cpp:157
-namespace f4m_1428e0c90 {
-class BSShaderResourceManager;
-
-void BSShaderResourceManager_DecRefParticleShape(BSShaderResourceManager*)
-{
-}
-}   // namespace f4m_1428e0c90
-
-// @f4 0x1428e0c90
-// BSShaderResourceManager::CreateLineShape   bsshaderresourcemanager.cpp:165
-namespace f4m_1428e0ca0 {
-class BSShaderResourceManager;
-
-void* BSGraphics_Utility_CreateLineShape(uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15);  // the renderer's creation call behind this slot
-
-// src: RTTI (slot 18 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
-// arguments to BSGraphics_Utility_CreateLineShape unchanged.
-void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15)
-{
-    return BSGraphics_Utility_CreateLineShape(a, b, c, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15);
-}
-}   // namespace f4m_1428e0ca0
-
 // @f4 0x1428e0d60
 // BSShaderResourceManager::CreateDynamicLineShape   bsshaderresourcemanager.cpp:172
 namespace f4m_1428e0d70 {
@@ -326,77 +143,6 @@ void BSShaderResourceManager_CreateDynamicLineShape(uint32_t a1, uint32_t a2, ui
                   a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
 }
 }   // namespace f4m_1428e0d70
-
-// @f4 0x1428e0e30
-// BSShaderResourceManager::CreateDynamicLineShape   bsshaderresourcemanager.cpp:178
-namespace f4m_1428e0e40 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_CreateDynamicLineShape(void*);
-
-void* BSShaderResourceManager_CreateDynamicLineShape_2(void) {
-    return BSGraphics_Renderer_CreateDynamicLineShape(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0e40
-
-// @f4 0x1428e0e50
-// BSShaderResourceManager::CreateDynamicLineShape   bsshaderresourcemanager.cpp:184
-namespace f4m_1428e0e60 {
-class BSShaderResourceManager;
-
-void* BSGraphics_Utility_CreateDynamicLineShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
-                    void* l, void* m, void* n, void* o, void* p);  // the renderer's creation call behind this slot
-
-// src: RTTI (slot 19 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
-// arguments to BSGraphics_Utility_CreateDynamicLineShape in that call's order, with the parameters this slot does not take left at 0.
-void* BSShaderResourceManager_CreateDynamicLineShape_3(BSShaderResourceManager* manager, uint32_t a, uint32_t b, void* d, void* e, void* f, void* k, void* c)
-{
-    return BSGraphics_Utility_CreateDynamicLineShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
-}
-}   // namespace f4m_1428e0e60
-
-// @f4 0x1428e0ee0
-// BSShaderResourceManager::IncRefLines   bsshaderresourcemanager.cpp:202
-namespace f4m_1428e0ef0 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_IncRef_3(void*);
-
-void* BSShaderResourceManager_IncRefLines(void) {
-    return BSGraphics_Renderer_IncRef_3(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0ef0
-
-// @f4 0x1428e0f00
-// BSShaderResourceManager::DecRefLines   bsshaderresourcemanager.cpp:208
-namespace f4m_1428e0f10 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_DecRef_3(void*);
-
-void* BSShaderResourceManager_DecRefLines(void) {
-    return BSGraphics_Renderer_DecRef_3(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0f10
-
-// @f4 0x1428e0f20
-// BSShaderResourceManager::IncRefDynamicLines   bsshaderresourcemanager.cpp:190
-namespace f4m_1428e0f30 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_IncRef_4(void*);
-
-void* BSShaderResourceManager_IncRefDynamicLines(void) {
-    return BSGraphics_Renderer_IncRef_4(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0f30
-
-// @f4 0x1428e0f40
-// BSShaderResourceManager::DecRefDynamicLines   bsshaderresourcemanager.cpp:196
-namespace f4m_1428e0f50 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_DecRef_4(void*);
-
-void* BSShaderResourceManager_DecRefDynamicLines(void) {
-    return BSGraphics_Renderer_DecRef_4(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e0f50
 
 // @f4 0x1428e0f60
 // BSShaderResourceManager::LoadTexture   bsshaderresourcemanager.cpp:214
@@ -507,28 +253,6 @@ void BSShaderResourceManager_CreateStreamingTexture(BSShaderResourceManager* man
 }
 }   // namespace f4m_1428e1040
 
-// @f4 0x1428e10c0
-// BSShaderResourceManager::ReadStreamingTextureData   bsshaderresourcemanager.cpp:258
-namespace f4m_1428e10d0 {
-struct Object
-{
-    uint8_t unknown000[0x38];
-    void* item;
-};
-
-extern unsigned char BSGraphics_gRenderer[];
-
-extern "C" bool BSGraphics_Renderer_ReadStreamingTextureData(void* data, void* item);
-
-bool BSShaderResourceManager_ReadStreamingTextureData(void* context, Object* object)
-{
-    void* item = object->item;
-    if (item != nullptr)
-        return BSGraphics_Renderer_ReadStreamingTextureData(BSGraphics_gRenderer, item);
-    return false;
-}
-}   // namespace f4m_1428e10d0
-
 // @f4 0x1428e10e0
 // BSShaderResourceManager::CreateStreamingTextureArraySlice   bsshaderresourcemanager.cpp:269
 namespace f4m_1428e10f0 {
@@ -560,34 +284,6 @@ bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceMa
     return false;
 }
 }   // namespace f4m_1428e10f0
-
-// @f4 0x1428e1170
-// BSShaderResourceManager::ReadStreamingTextureDataToArraySlice   bsshaderresourcemanager.cpp:285
-namespace f4m_1428e1180 {
-extern uint8_t BSGraphics_gRenderer[]; // the shared registry
-
-bool BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(void* registry, void* key);
-
-struct FUN_1428e1180_Item
-{
-    uint8_t unk00[0x38];
-    void*   key; // 0x38
-};
-
-// Reasoned: looks the item's key up in the shared registry (the owner is not used).
-struct FUN_1428e1180_Owner
-{
-    bool BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const FUN_1428e1180_Item* item) const;
-};
-
-bool FUN_1428e1180_Owner::BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const FUN_1428e1180_Item* item) const
-{
-    void* key = item->key;
-    if (key)
-        return BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(BSGraphics_gRenderer, key);
-    return false;
-}
-}   // namespace f4m_1428e1180
 
 // @f4 0x1428e1190
 // BSShaderResourceManager::FinishStreamingTexture   bsshaderresourcemanager.cpp:297
@@ -637,78 +333,6 @@ void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* man
     }
 }
 }   // namespace f4m_1428e11a0
-
-// @f4 0x1428e1200
-// BSShaderResourceManager::IncRefTexture   bsshaderresourcemanager.cpp:309
-namespace f4m_1428e1210 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_IncRef_5(void*);
-
-void* BSShaderResourceManager_IncRefTexture(void) {
-    return BSGraphics_Renderer_IncRef_5(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e1210
-
-// @f4 0x1428e1220
-// BSShaderResourceManager::DecRefTexture   bsshaderresourcemanager.cpp:315
-namespace f4m_1428e1230 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_DecRef_5(void*);
-
-void* BSShaderResourceManager_DecRefTexture(void) {
-    return BSGraphics_Renderer_DecRef_5(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e1230
-
-// @f4 0x1428e1240
-// BSShaderResourceManager::GetTextureWidthHeight   bsshaderresourcemanager.cpp:321
-namespace f4m_1428e1250 {
-// name: vtable BSShaderResourceManager slot 34
-
-extern char BSGraphics_gRenderer;
-
-void BSGraphics_Renderer_GetTextureDimensions(void* target, void* source);
-
-// src: reasoned name (resolves a form from a reference; clears two out-params when the reference is null)
-void BSShaderResourceManager_ForwardRendererData_1428e1250(void* unused, void* ref, uint32_t* outA, uint32_t* outB)
-{
-    void* form = *(void**)((char*)ref + 0x38);
-    if (form) {
-        BSGraphics_Renderer_GetTextureDimensions(&BSGraphics_gRenderer, form);
-        return;
-    }
-    *outA = 0;
-    *outB = 0;
-}
-}   // namespace f4m_1428e1250
-
-// @f4 0x1428e1270
-// BSShaderResourceManager::GetTextureFormat   bsshaderresourcemanager.cpp:332
-namespace f4m_1428e1280 {
-extern uint8_t BSGraphics_gRenderer[]; // the shared registry
-
-uint32_t BSGraphics_Renderer_GetTextureFormat(void* registry, void* key);
-
-struct FUN_1428e1280_Item
-{
-    uint8_t unk00[0x38];
-    void*   key; // 0x38
-};
-
-// Reasoned: looks the item's key up in the shared registry (the owner is not used).
-struct FUN_1428e1280_Owner
-{
-    uint32_t BSShaderResourceManager_GetTextureFormat(const FUN_1428e1280_Item* item) const;
-};
-
-uint32_t FUN_1428e1280_Owner::BSShaderResourceManager_GetTextureFormat(const FUN_1428e1280_Item* item) const
-{
-    void* key = item->key;
-    if (key)
-        return BSGraphics_Renderer_GetTextureFormat(BSGraphics_gRenderer, key);
-    return 0;
-}
-}   // namespace f4m_1428e1280
 
 // @f4 0x1428e1290
 // BSShaderResourceManager::UpdateTextureToDesiredMipLevel   bsshaderresourcemanager.cpp:336
@@ -961,28 +585,6 @@ void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t arg1, uint64_
     return;
 }
 }   // namespace f4m_1428e1510
-
-// @f4 0x1428e1530
-// BSShaderResourceManager::CreateVertexBuffer   bsshaderresourcemanager.cpp:444
-namespace f4m_1428e1540 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_CreateVertexBuffer(void*);
-
-void* BSShaderResourceManager_CreateVertexBuffer(void) {
-    return BSGraphics_Renderer_CreateVertexBuffer(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e1540
-
-// @f4 0x1428e1550
-// BSShaderResourceManager::DecRefVertexBuffer   bsshaderresourcemanager.cpp:450
-namespace f4m_1428e1560 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_DecRef_6(void*);
-
-void* BSShaderResourceManager_DecRefVertexBuffer(void) {
-    return BSGraphics_Renderer_DecRef_6(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e1560
 
 // @f4 0x1428e1570
 // BSShaderResourceManager::CreateDefaultEffectShaderProperty   bsshaderresourcemanager.cpp:456
@@ -1279,52 +881,6 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
 }
 }   // namespace f4m_1428e1740
 
-// @f4 0x1428e1820
-// BSShaderResourceManager::CreateTangentSpace   bsshaderresourcemanager.cpp:483
-namespace f4m_1428e1830 {
-// BSShaderResourceManager virtual function slot 47: forwards to the renderer's implementation BSGraphics_Utility_CreateTangentSpace.
-// src: RTTI (owner class)
-
-void* BSGraphics_Utility_CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, void* a_fourth, void* a_fifth, void* a_sixth,
-                    void* a_seventh, void* a_eighth);
-
-class BSShaderResourceManager  // src: RTTI
-{
-public:
-	void* BSShaderResourceManager_CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, void* a_fourth, void* a_fifth,
-	                    void* a_sixth, void* a_seventh, void* a_eighth);
-};
-
-void* BSShaderResourceManager::BSShaderResourceManager_CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, void* a_fourth,
-                                             void* a_fifth, void* a_sixth, void* a_seventh, void* a_eighth)
-{
-	return BSGraphics_Utility_CreateTangentSpace(a_first, a_second, a_third, a_fourth, a_fifth, a_sixth, a_seventh, a_eighth);
-}
-}   // namespace f4m_1428e1830
-
-// @f4 0x1428e1880
-// BSShaderResourceManager::UpdateIndexBufferForInstancing   bsshaderresourcemanager.cpp:489
-namespace f4m_1428e1890 {
-extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_UpdateIndexBufferForInstancing(void*);
-
-void* BSShaderResourceManager_UpdateIndexBufferForInstancing(void) {
-    return BSGraphics_Renderer_UpdateIndexBufferForInstancing(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_1428e1890
-
-// @f4 0x1428e18a0
-// BSShaderResourceManager::FindIntersectionsTriShapeFastPath   bsshaderresourcemanager.cpp:495
-namespace f4m_1428e18b0 {
-void* BSGraphics_Utility_FindIntersectionsTriShapeFastPath(void* a, void* b, void* c, void* d);
-
-// Calls BSGraphics_Utility_FindIntersectionsTriShapeFastPath with the arguments rotated (the first one dropped).
-void* BSShaderResourceManager_FindIntersectionsTriShapeFastPath(void* unused, void* a, void* b, void* c, void* d)
-{
-    return BSGraphics_Utility_FindIntersectionsTriShapeFastPath(a, b, c, d);
-}
-}   // namespace f4m_1428e18b0
-
 // @f4 0x1428e18c0
 // BSShaderResourceManager::GetShaderFrameCount   bsshaderresourcemanager.cpp:501
 namespace f4m_1428e18d0 {
@@ -1473,73 +1029,6 @@ void GetRendererVectors(BSShaderResourceManager* manager, NiPoint3& first, NiPoi
 }
 }   // namespace f4m_1428e19c0
 
-// @f4 0x1428e1a40
-// <lambda_ebb22b8bb97c22ff6e37d1ae3a1defd6>::<lambda_ebb22b8bb97c22ff6e37d1ae3a1defd6>   bsqueuedresourcecollection.h:216
-namespace f4m_1428e1a50 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_ebb22b8b_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1428e1a50
-
-// @f4 0x1428e1a50
-// <lambda_ebb22b8bb97c22ff6e37d1ae3a1defd6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428e1a60 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_ebb22b8b_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1428e1a60
-
-// @f4 0x1428e1ae0
-// <lambda_8eb7cd8f55fd40ee1d4f35e5537ce4ee>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428e1af0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8eb7cd8f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428e1af0
-
-// @f4 0x1428e1b00
-// <lambda_8eb7cd8f55fd40ee1d4f35e5537ce4ee>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428e1b10 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_8eb7cd8f(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428e1b10
-
 // @f4 0x1428e1b30
 // BSMeshLODTriShape::BSMeshLODTriShape   bsmeshlodtrishape.h:48
 namespace f4m_1428e1b40 {
@@ -1671,18 +1160,6 @@ void* BSShaderResourceManager_scalar_deleting_destructor(void* apArg1, int apArg
 }
 }   // namespace f4m_1428e1c50
 
-// @f4 0x142b502f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b50300 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b50300
-
 // @f4 0x142b50300
 // `dynamic initializer for 'gShaderResourceManagerInstance''   bsshaderresourcemanager.cpp:28
 namespace f4m_142b50310 {
@@ -1694,16 +1171,6 @@ void init_gShaderResourceManagerInstance()
     atexit_f(destroy_gShaderResourceManagerInstance);
 }
 }   // namespace f4m_142b50310
-
-// @f4 0x142c0bc20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c0bc30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142c0bc30
 
 // @f4 0x142c0bc30
 // `dynamic atexit destructor for 'gShaderResourceManagerInstance''

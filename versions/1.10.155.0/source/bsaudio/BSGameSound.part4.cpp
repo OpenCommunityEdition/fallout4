@@ -1397,107 +1397,6 @@ unsigned short BSGameSound::Calc2DAttenuation() const
 }
 }   // namespace f4m_141aef980
 
-// @f4 0x141aefa60
-// FindFirstGreaterThanSorted<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int>   bstarrayalg.inl:286
-namespace f4m_141aefa70 {
-// src: PC_PDB_2019 0x141aefa70
-// FindFirstGreaterThanSorted<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int>
-// (BSAudio/BSGameSound.cpp)
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
-    const T& operator[](uint32_t aiIndex) const { return static_cast<const T*>(Allocator::data)[aiIndex]; }
-};
-
-template <class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& arLeft, const T& arRight) const { return arLeft > arRight; }
-};
-
-template <class T, class Functor, class Allocator, class V>
-unsigned int FindFirstGreaterThanSorted(const BSTArray<T, Allocator>& arArray, const V& arValue, const Functor& arFunctor)
-{
-    if (arArray.size != 0) {
-        unsigned int uiLow = 0;
-        unsigned int uiHigh = arArray.size - 1;
-        while (uiLow != uiHigh) {
-            unsigned int uiMid = uiLow + ((uiHigh - uiLow) >> 1);
-            if (arFunctor(arValue, arArray[uiMid]) || !arFunctor(arArray[uiMid], arValue)) {
-                uiLow = uiMid + 1;
-            } else {
-                if (uiMid <= uiLow)
-                    break;
-                uiHigh = uiMid - 1;
-            }
-        }
-        if (!arFunctor(arValue, arArray[uiLow]) && arFunctor(arArray[uiLow], arValue))
-            return uiLow;
-        if (uiLow == arArray.size - 1)
-            return 0xFFFFFFFF;
-        return uiLow + 1;
-    }
-    return 0xFFFFFFFF;
-}
-
-template unsigned int FindFirstGreaterThanSorted<unsigned int, ArrayQuickSortFunctor<unsigned int>, BSTArrayHeapAllocator, unsigned int>(const BSTArray<unsigned int, BSTArrayHeapAllocator>&, const unsigned int&, const ArrayQuickSortFunctor<unsigned int>&);
-}   // namespace f4m_141aefa70
-
-// @f4 0x141aefb00
-// FindFirstGreaterThanSorted<unsigned int,BSTArrayHeapAllocator>   bstarrayalg.inl:329
-namespace f4m_141aefb10 {
-// src: reasoned name unknown; kept as the placeholder.
-// Binary search in a sorted key array: the index of the first key greater than *key, or -1 when there is none.
-
-struct SortedKeys141aefb10
-{
-    uint32_t* keys;
-    void* unk08;
-    uint32_t count;
-
-    static int Compare(const uint32_t& a, const uint32_t& b)
-    {
-        if (a > b)
-            return 1;
-        if (b > a)
-            return -1;
-        return 0;
-    }
-
-    int32_t FindFirstGreaterThanSorted_f(const uint32_t* key) const;
-};
-
-int32_t SortedKeys141aefb10::FindFirstGreaterThanSorted_f(const uint32_t* key) const
-{
-    if (count != 0)
-    {
-        uint32_t lo = 0;
-        uint32_t hi = count - 1;
-        while (lo != hi)
-        {
-            uint32_t mid = lo + (hi - lo) / 2;
-            if (Compare(*key, keys[mid]) < 0)
-            {
-                if (mid <= lo)
-                    break;
-                hi = mid - 1;
-            }
-            else
-            {
-                lo = mid + 1;
-            }
-        }
-        if (Compare(*key, keys[lo]) < 0)
-            return lo;
-        if (lo == count - 1)
-            return -1;
-        return lo + 1;
-    }
-    return -1;
-}
-}   // namespace f4m_141aefb10
-
 // @f4 0x141aefc10
 // BSTSmartPointer<BSAudioDataSrcBase,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
 namespace f4m_141aefc20 {
@@ -1552,28 +1451,6 @@ void* BSGameSound_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141aefc60
-
-// @f4 0x141aefd30
-// BSGameSound::IsEnvelopeLoopFast   bsgamesound.h:229
-namespace f4m_141aefd40 {
-struct Obj {
-    char m_pad_0x0[0x94];
-    unsigned m_value;
-};
-
-unsigned BSGameSound_IsEnvelopeLoopFast(Obj* self) { return (self->m_value >> 12) & 1; }
-}   // namespace f4m_141aefd40
-
-// @f4 0x141aefd90
-// BSGameSound::QFreqDirty   bsgamesound.h:182
-namespace f4m_141aefda0 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    unsigned m_value;
-};
-
-unsigned BSGameSound_QFreqDirty(Obj* self) { return (self->m_value >> 15) & 1; }
-}   // namespace f4m_141aefda0
 
 // @f4 0x141aefdb0
 // BSTSmartPointerIntrusiveRefCount<BSAudioDataSrcBase>::Release   bstsmartpointer.h:428

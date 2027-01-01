@@ -119,20 +119,6 @@ RetargetBodyBlend* BSRetargetBodyBlend_ctor(RetargetBodyBlend* self, BlendOption
 }
 }   // namespace f4m_141f72c50
 
-// @f4 0x141f72c90
-// BSRetargetBodyBlend::~BSRetargetBodyBlend   bsretargetbodyblend.cpp:54
-namespace f4m_141f72ca0 {
-struct DispatchObject141f72ca0 { const void* dispatch; };
-extern const char DAT_142ea64b8[];
-void hkbGenerator_dtor(DispatchObject141f72ca0* self);
-
-void BSRetargetBodyBlend_dtor(DispatchObject141f72ca0* self)
-{
-    self->dispatch = DAT_142ea64b8;
-    hkbGenerator_dtor(self);
-}
-}   // namespace f4m_141f72ca0
-
 // @f4 0x141f72cb0
 // BSRetargetBodyBlend::getChildren   bsretargetbodyblend.cpp:73
 namespace f4m_141f72cc0 {
@@ -259,26 +245,6 @@ void* AllocAndConstruct_141f72da0(void* arg) {
     return mem ? BSRetargetBodyBlend_ctor_2(mem, arg) : 0;
 }
 }   // namespace f4m_141f72da0
-
-// @f4 0x141f72de0
-// BSRetargetBodyBlend::generate   bsretargetbodyblend.cpp:114
-namespace f4m_141f72df0 {
-struct Arg2;
-
-struct Arg2
-{
-	unsigned __int64 u0;
-};
-
-void hkbGeneratorOutputUtils_copyGeneratorOutput(unsigned __int64, unsigned __int64);
-void BSRetargetBodyBlendUtils_generateInternal(unsigned __int64, unsigned __int64, Arg2*, unsigned __int64);
-
-void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
-{
-	hkbGeneratorOutputUtils_copyGeneratorOutput(apArg2->u0, auiArg3);
-	BSRetargetBodyBlendUtils_generateInternal(auiArg1, auiArg0, apArg2, auiArg3);
-}
-}   // namespace f4m_141f72df0
 
 // @f4 0x141f72e40
 // BSRetargetBodyBlend::BSRetargetBodyBlend   bsretargetbodyblend.cpp:49

@@ -270,28 +270,6 @@ void NiSequence_LinkObject(__int64 a0, __int64 a1)
 }
 }   // namespace f4m_141c44db0
 
-// @f4 0x141c44f40
-// NiSequence::CreateObject   nisequence.cpp:148
-namespace f4m_141c44f50 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiSequence_ctor(void*, int, int, int);
-
-void NiSequence_CreateObject()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_Allocate(DAT_1438cc980, 88, 0, 0);
-    if (result != 0) {
-        NiSequence_ctor(result, 0, 12, 12);
-    }
-}
-}   // namespace f4m_141c44f50
-
 // @f4 0x141c45140
 // NiSequence::CreateFromKFFile   nisequence.cpp:59
 namespace f4m_141c45150 {

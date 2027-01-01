@@ -237,37 +237,3 @@ void hkDisplayAABB::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemor
     lines[23].set(m_maxExtent(0), m_minExtent(1), m_minExtent(2));
 }
 }   // namespace f4m_141929fc0
-
-// @f4 0x14192a3c0
-// hkDisplayAABB::getMinExtent   hkdisplayaabb.cpp:66
-namespace f4m_14192a3d0 {
-// src: PC_PDB_2019 0x14192a3d0
-class hkVector4f;
-class hkDisplayAABB {
-public:
-    class hkVector4f const & getMinExtent();
-};
-
-class hkVector4f const & hkDisplayAABB::getMinExtent()
-{
-    return *reinterpret_cast<class hkVector4f const*>(reinterpret_cast<const char*>(this) + 0x70);
-}
-}   // namespace f4m_14192a3d0
-
-// @f4 0x14192a3d0
-// hkDisplayAABB::getMaxExtent   hkdisplayaabb.cpp:72
-namespace f4m_14192a3e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-
-void* hkDisplayAABB_getMaxExtent(Object* apArg1)
-{
-    return &apArg1->m80;
-}
-}   // namespace f4m_14192a3e0

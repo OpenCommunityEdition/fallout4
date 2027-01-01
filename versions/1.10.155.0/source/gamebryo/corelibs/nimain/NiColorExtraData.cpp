@@ -1,4 +1,5 @@
 #include <string.h>
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nicolorextradata.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
@@ -26,9 +27,17 @@ void NiColorExtraData::SetValue(NiColor kColor) {
     m_kColorA.b = kColor.b;
 }
 
+void NiColorExtraData::CopyMembers(NiColorExtraData *pDest, NiCloningProcess &kCloning) {
+    NiExtraData::CopyMembers(pDest, kCloning);
+    pDest->m_kColorA.r = m_kColorA.r;
+    pDest->m_kColorA.g = m_kColorA.g;
+    pDest->m_kColorA.b = m_kColorA.b;
+    pDest->m_kColorA.a = m_kColorA.a;
+}
+
 namespace CreateNS_NiColorExtraData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiColorExtraData::CreateObject();
 }
 
@@ -55,8 +64,8 @@ void NiColorExtraData::SaveBinary(NiStream &kStream) {
 bool NiColorExtraData::IsEqual(NiObject *pObject) {
     if (pObject && m_kColorA.r == static_cast<NiColorExtraData *>(pObject)->m_kColorA.r
         && m_kColorA.g == static_cast<NiColorExtraData *>(pObject)->m_kColorA.g
-            && m_kColorA.b == static_cast<NiColorExtraData *>(pObject)->m_kColorA.b
-                && m_kColorA.a == static_cast<NiColorExtraData *>(pObject)->m_kColorA.a)
+        && m_kColorA.b == static_cast<NiColorExtraData *>(pObject)->m_kColorA.b
+        && m_kColorA.a == static_cast<NiColorExtraData *>(pObject)->m_kColorA.a)
         return true;
     return false;
 }

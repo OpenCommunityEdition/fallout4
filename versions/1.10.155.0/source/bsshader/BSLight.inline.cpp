@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSLight.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4A; }
+class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) BSLight;
+class __declspec(dllexport) NiLight;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -10,10 +12,14 @@ class __declspec(dllexport) BSLight;
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsportal.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
+#include "bsshader/bsshadermanager.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"

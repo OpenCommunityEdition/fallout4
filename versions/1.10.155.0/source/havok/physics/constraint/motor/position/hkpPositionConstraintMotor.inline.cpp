@@ -7,6 +7,10 @@ class __declspec(dllexport) hkpConstraintMotor;
 class __declspec(dllexport) hkpLimitedForceConstraintMotor;
 #endif
 
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraint/motor/hkpconstraintmotor.h"
+#include "havok/physics/constraint/motor/limitedforce/hkplimitedforceconstraintmotor.h"
+#include "havok/physics/constraint/motor/position/hkppositionconstraintmotor.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/motor/hkpconstraintmotor.h"
 #include "havok/source/physics/constraint/motor/position/hkppositionconstraintmotor.h"

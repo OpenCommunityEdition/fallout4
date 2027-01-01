@@ -323,52 +323,6 @@ void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void
 }
 }   // namespace f4m_141b40da0
 
-// @f4 0x141b40e00
-// NiStandardAllocator::ReallocateExternal   nistandardallocator.cpp:308
-namespace f4m_141b40e10 {
-struct Arg2;
-struct Arg3;
-
-struct Arg2
-{
-	unsigned __int64 u0;
-};
-
-struct Arg3
-{
-	unsigned char u0;
-};
-
-extern unsigned int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void*, void*);
-unsigned __int64 MemoryManager_Reallocate(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned char);
-unsigned __int64 ourMemalignRealloc_f(unsigned __int64, unsigned int, unsigned __int64);
-extern "C" void* __cdecl memset(void*, int, size_t);
-
-unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3, unsigned int auiArg4)
-{
-	unsigned __int64 v1;
-	if ((unsigned int)auiArg4 != 0xe)
-	{
-	unsigned __int64 v0 = apArg2->u0;
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-	}
-	unsigned __int64 r1 = MemoryManager_Reallocate(DAT_1438cc980, auiArg1, v0, 0, 0);
-	v1 = r1;
-	}
-	else
-	{
-	unsigned __int64 r2 = ourMemalignRealloc_f(auiArg1, apArg3->u0, apArg2->u0);
-	v1 = r2;
-	}
-	memset((void*)v1, 0, apArg2->u0);
-	return v1;
-}
-}   // namespace f4m_141b40e10
-
 // @f4 0x141b40e90
 // NiStandardAllocator::Initialize   nistandardallocator.cpp:330
 namespace f4m_141b40ea0 {
@@ -437,17 +391,6 @@ void NiStandardAllocator_Shutdown(NiStandardAllocator* allocator)
     NiStandardAllocator_ms_pkSmallAlloc = 0;
 }
 }   // namespace f4m_141b40f10
-
-// @f4 0x141b40fa0
-// NiStandardAllocator::GetSmallAllocator   nistandardallocator.cpp:351
-namespace f4m_141b40fb0 {
-extern void* NiStandardAllocator_ms_pkSmallAlloc;
-
-void* NiStandardAllocator_GetSmallAllocator()
-{
-    return NiStandardAllocator_ms_pkSmallAlloc;
-}
-}   // namespace f4m_141b40fb0
 
 // @f4 0x141b40fb0
 // NiStandardAllocator::GetSizeFromAddress   nistandardallocator.cpp:357
@@ -531,26 +474,3 @@ void* NiSmallObjectAllocator_scalar_deleting_destructor(void* a_object, int a_fl
     return a_object;
 }
 }   // namespace f4m_141b41090
-
-// @f4 0x141b41110
-// ourMemalignRealloc   newoverloads.h:191
-namespace f4m_141b41120 {
-extern unsigned int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void*, void*);
-unsigned int MemoryManager_Reallocate(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned char);
-
-unsigned int ourMemalignRealloc_f(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	if (auiArg0)
-	{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-	}
-	unsigned int r1 = MemoryManager_Reallocate(DAT_1438cc980, auiArg0, auiArg2, (unsigned int)auiArg1, 1);
-	return (unsigned int)r1;
-	}
-	return 0;
-}
-}   // namespace f4m_141b41120

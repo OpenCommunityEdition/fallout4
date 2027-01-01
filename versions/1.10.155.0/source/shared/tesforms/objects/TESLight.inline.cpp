@@ -5,27 +5,41 @@ class __declspec(dllexport) BGSOpenCloseForm;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) NiColor;
 class __declspec(dllexport) TESObjectLIGH;
+class __declspec(dllexport) NiPointLight;
 class __declspec(dllexport) NiLight;
 class __declspec(dllexport) BGSGodRays;
-class __declspec(dllexport) NiPointLight;
+class __declspec(dllexport) NiTexture;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bslight.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nipointlight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/bgsopencloseform.h"
 #include "shared/formcomponents/bgspropertysheet.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
+#include "shared/tesforms/objects/bgslensflare.h"
 #include "shared/tesforms/objects/teslight.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsgodrays.h"
@@ -38,6 +52,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template bool TESForm::InitItemT<BGSLensFlare>(BGSLensFlare *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemTT<BGSLensFlare, TESForm::DefaultFormIDResolver<BGSLensFlare>>(BGSLensFlare *&, unsigned int &, TESForm *);
 template ConcreteFormFactory<TESObjectLIGH, 34>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESObjectLIGH, 34, 6, 3>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory();
@@ -48,6 +64,7 @@ template SettingT<INISettingCollection> const & SettingT<INISettingCollection>::
 template bool SettingT<INISettingCollection>::operator==(bool) const;
 template NiLight * NiPointer<NiLight>::operator->() const;
 template NiTexture * NiPointer<NiTexture>::operator->() const;
+template BGSLensFlare * TESForm::DefaultFormIDResolver<BGSLensFlare>::operator()(unsigned int &);
 template TESForm * ConcreteFormFactory<TESObjectLIGH, 34>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<TESObjectLIGH, 34>::GetFormID() const;
 template char const * ConcreteFormFactory<TESObjectLIGH, 34>::GetFormName() const;

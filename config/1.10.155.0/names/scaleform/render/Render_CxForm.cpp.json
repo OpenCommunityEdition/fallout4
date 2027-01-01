@@ -1,8 +1,6 @@
 {
 "2": {
-"??0Cxform@Render@Scaleform@f4m_1421ad990@@QEAA@XZ": "??0Cxform@Render@Scaleform@@QEAA@XZ",
 "??9Cxform@Render@Scaleform@f4m_1421ada30@@QEBA_NAEBV0123@@Z": "??9Cxform@Render@Scaleform@@QEBA_NAEBV012@@Z",
-"?Append_NonOpt@Cxform@Render@Scaleform@f4m_1421adad0@@QEAAXAEBV1234@@Z": "?Append_NonOpt@Cxform@Render@Scaleform@@QEAAXAEBV123@@Z",
 "?DAT_142c48d60@f4m_1421adbd0@@3MA": "__real@3f800000",
 "?DAT_142c5b73c@f4m_1421adc50@@3MA": "__real@3b808081",
 "?Prepend_NonOpt@Cxform@Render@Scaleform@f4m_1421adcc0@@QEAAXAEBV1234@@Z": "?Prepend_NonOpt@Cxform@Render@Scaleform@@QEAAXAEBV123@@Z",
@@ -14,9 +12,7 @@
 "?Render_Cxform_Normalize@f4m_1421adc40@@YAXPEAE@Z": "?Normalize@Cxform@Render@Scaleform@@QEAAXXZ",
 "?Render_Cxform_Normalize_NonOpt@f4m_1421adc50@@YAXPEAUVector4_1421adc50@1@@Z": "?Normalize_NonOpt@Cxform@Render@Scaleform@@QEAAXXZ",
 "?Render_Cxform_Prepend@f4m_1421adca0@@YAXPEAUCxform@1@PEBU21@@Z": "?Prepend@Cxform@Render@Scaleform@@QEAAXAEBV123@@Z",
-"?Render_Cxform_SetIdentity@f4m_1421add50@@YAXQEAVCxform@Render@Scaleform@1@@Z": "?SetIdentity@Cxform@Render@Scaleform@@QEAAXXZ",
 "?Render_Cxform_SetToAppend@f4m_1421add80@@YAXPEAUMatrix4_1421add80@1@PEBU21@1@Z": "?SetToAppend@Cxform@Render@Scaleform@@QEAAXAEBV123@0@Z",
-"?Render_Cxform_SetToAppend_NonOpt@f4m_1421adda0@@YAXPEAM00@Z": "?SetToAppend_NonOpt@Cxform@Render@Scaleform@@QEAAXAEBV123@0@Z",
 "?Render_Cxform_op_equals@f4m_1421ad9c0@@YAEPEAM0@Z": "??8Cxform@Render@Scaleform@@QEBA_NAEBV012@@Z",
 "?Transform@Cxform@Render@Scaleform@f4m_1421ade40@@QEBA?AVColor@234@V5234@@Z": "?Transform@Cxform@Render@Scaleform@@QEBA?AVColor@23@V423@@Z",
 "?tffinv@f4m_1421adc40@@3T__m128@@A": "tffinv"

@@ -5,25 +5,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141fd4c10
-// hkMT19937RandomGenerator::hkMT19937RandomGenerator   hkmt19937randomgenerator.cpp:34
-namespace f4m_141fd4c20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-};
-
-
-Object* hkMT19937RandomGenerator_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141fd4c20
-
 // @f4 0x141fd4c30
 // hkMT19937RandomGenerator::~hkMT19937RandomGenerator   hkmt19937randomgenerator.cpp:37
 namespace f4m_141fd4c40 {

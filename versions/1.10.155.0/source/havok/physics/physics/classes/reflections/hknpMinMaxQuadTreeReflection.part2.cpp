@@ -3,28 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141e0a1b0
-// hknpMinMaxQuadTree::MinMaxLevel::staticClass   hknpminmaxquadtreereflection.cpp:62
-namespace f4m_141e0a1c0 {
-extern unsigned char hknpMinMaxQuadTreeMinMaxLevelClass_f[];
-
-void* hknpMinMaxQuadTree_MinMaxLevel_staticClass()
-{
-    return hknpMinMaxQuadTreeMinMaxLevelClass_f;
-}
-}   // namespace f4m_141e0a1c0
-
-// @f4 0x141e0a1c0
-// hknpMinMaxQuadTree::staticClass   hknpminmaxquadtreereflection.cpp:117
-namespace f4m_141e0a1d0 {
-extern unsigned char hknpMinMaxQuadTreeClass_f[];
-
-void* hknpMinMaxQuadTree_staticClass()
-{
-    return hknpMinMaxQuadTreeClass_f;
-}
-}   // namespace f4m_141e0a1d0
-
 // @f4 0x141e0a1d0
 // finishLoadedObjecthknpMinMaxQuadTreeMinMaxLevel   hknpminmaxquadtreereflection.cpp:69
 namespace f4m_141e0a1e0 {

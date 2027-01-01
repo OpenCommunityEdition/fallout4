@@ -69,8 +69,6 @@
 "?aabbOverlaps@hkcdSimdTree@f4m_14184bf40@@QEBAXAEBUhkAabb@2@AEAULeafCollectorQuery@hkcdSimdTreeUtils@2@I@Z": "??$aabbOverlaps@ULeafCollectorQuery@hkcdSimdTreeUtils@@@hkcdSimdTree@@QEBAXAEBVhkAabb@@AEAULeafCollectorQuery@hkcdSimdTreeUtils@@I@Z",
 "?compactAndCount@CompactAndCount_GenericSimd@hkcdSimdTreeUtils@f4m_14186ed10@@SAHAEBVhkVector4fComparison@@AEBVhkIntVector@@1PEIAV5@2@Z": "?compactAndCount@CompactAndCount_GenericSimd@hkcdSimdTreeUtils@@SAHAEBVhkVector4fComparison@@AEBVhkIntVector@@1PEIAV4@2@Z",
 "?hkSingleton_s_instance@f4m_14184bef0@@3PEAUObject@1@EA": "?s_instance@?$hkSingleton@VhkHardwareInfo@@@@2PEAVhkHardwareInfo@@EA",
-"?hkcdSimdTreeUtils_BufferedQuery_flush@f4m_14186ef70@@YAXPEAUObject@1@@Z": "?flush@BufferedQuery@hkcdSimdTreeUtils@@QEAAXXZ",
-"?hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded@f4m_14186f080@@YAXPEAUBufferOwner_14186f080@1@@Z": "?flushIfNeeded@BufferedQuery@hkcdSimdTreeUtils@@QEAAXXZ",
 "?hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded@f4m_14186efe0@@YAXPEAUObject@1@@Z": "?flushIfNeeded@?$PairwiseQueryWrapper@$00UBufferedQuery@hkcdSimdTreeUtils@@@hkcdSimdTreeUtils@@QEAAXXZ",
 "?hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_2@f4m_14186f030@@YAXPEAUObject@1@@Z": "?flushIfNeeded@?$PairwiseQueryWrapper@$0A@UBufferedQuery@hkcdSimdTreeUtils@@@hkcdSimdTreeUtils@@QEAAXXZ",
 "?hkcdSimdTreeUtils_aabbOverlaps_Trampoline@f4m_14184bf30@@YAXXZ": "??$aabbOverlaps_Trampoline@$0A@ULeafCollectorQuery@hkcdSimdTreeUtils@@@hkcdSimdTreeUtils@@YAXPEBUhkcdSimdTree@@AEBUTransposedAabb@1@AEAULeafCollectorQuery@0@I@Z",

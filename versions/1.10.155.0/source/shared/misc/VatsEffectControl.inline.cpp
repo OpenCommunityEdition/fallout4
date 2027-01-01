@@ -18,6 +18,7 @@ class __declspec(dllexport) BSBatchRenderer;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsmallarray.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadermanager.h"

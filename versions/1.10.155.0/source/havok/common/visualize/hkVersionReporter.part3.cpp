@@ -4,24 +4,6 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a78630
-// hkVersionReporter::receiveVersionInformation   hkversionreporter.cpp:191
-namespace f4m_141a78640 {
-extern void hkIArchive_dtor(uint64_t);
-extern void hkVersionReporter_receiveVersionInformation(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-extern void hkDisplaySerializeIStream_ctor(uint64_t);
-
-uint64_t hkVersionReporter_receiveVersionInformation_2(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6)
-{
-  uint8_t buffer28 [32];
-
-  hkDisplaySerializeIStream_ctor((uint64_t)(buffer28));
-  hkVersionReporter_receiveVersionInformation((uint64_t)(argument1), (uint64_t)(buffer28), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6));
-  hkIArchive_dtor((uint64_t)(buffer28));
-  return argument1;
-}
-}   // namespace f4m_141a78640
-
 // @f4 0x141a786b0
 // hkVersionReporter::receiveVersionInformation   hkversionreporter.cpp:197
 namespace f4m_141a786c0 {

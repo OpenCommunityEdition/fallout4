@@ -1,18 +1,11 @@
 {
 "2": {
-"??0TESRegionData@f4m_14028c480@@QEAA@XZ": "??0TESRegionData@@QEAA@XZ",
-"??_7TESRegionData@f4m_14028c480@@6B@": "??_7TESRegionData@@6B@",
-"?ConstructTESRegionData@f4m_14028c4d0@@YAXPEAUTESRegionData@1@@Z": "??1TESRegionData@@UEAA@XZ",
-"?DAT_142c6a098@f4m_14028c4a0@@3PAPEAXA": "??_7TESRegionData@@6B@",
-"?DAT_142c6a098@f4m_14028c4d0@@3QBQEBXB": "??_7TESRegionData@@6B@",
 "?DAT_142c6a098@f4m_14028c530@@3DA": "??_7TESRegionData@@6B@",
 "?DAT_1438cc980@f4m_14028c530@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14028c530@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Deallocate@f4m_14028c530@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_14028c530@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?SetPercentageIfValid@f4m_14028c520@@YA_NPEAURecord_14028c520@1@E@Z": "?SetPriority@TESRegionData@@QEAA_NE@Z",
-"?TESRegionData_LoadRegionData@TESRegionData@f4m_14028c4f0@@QEAA_NPEBURDAT@2@@Z": "?LoadRegionData@TESRegionData@@UEAA_NPEAUREGION_DATA_BASE@@@Z",
-"?TESRegionData_ctor@Object@f4m_14028c4a0@@QEAAPEAU12@AEBU12@@Z": "??0TESRegionData@@QEAA@AEBV0@@Z",
 "?TESRegionData_scalar_deleting_destructor@f4m_14028c530@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_ETESRegionData@@UEAAPEAXI@Z"
 }
 }

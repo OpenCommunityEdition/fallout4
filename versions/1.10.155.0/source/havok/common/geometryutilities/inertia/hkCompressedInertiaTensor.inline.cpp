@@ -2,13 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkIntVector;
 
-#include "havok/common/base/math/vector/hkintvector.h"
-#ifdef BETAVERSION
 #include <xmmintrin.h>
-#endif
+#include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/matrix/hkmatrix3util.h"
+#include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 
-template void hkIntVector::setBroadcast<3>(hkIntVector const &);
-
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif
+template void hkIntVector::setBroadcast<3>(hkIntVector const &);
+template void hkMatrix3UtilImpl<float>::_getDiagonal(hkMatrix3f const &, hkVector4f &);

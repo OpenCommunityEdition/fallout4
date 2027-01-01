@@ -2,15 +2,28 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpMotionPropertiesLibrary;
 class __declspec(dllexport) hknpMotionProperties;
+class __declspec(dllexport) hknpMotionManager;
+class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hknpMotion;
 
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/bitfield/hkbitfield.h"
+#include "havok/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotion.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotionmanager.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotionproperties.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
+#include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
@@ -26,9 +39,7 @@ class __declspec(dllexport) hknpMotion;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -37,6 +48,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::construct<hkFreeListArrayElement<hknpMotionProperties>>(hkFreeListArrayElement<hknpMotionProperties> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkFreeListArrayElement<hknpMotionProperties>>(hkFreeListArrayElement<hknpMotionProperties> *, int, hkTrait::TraitBool<1>);
 template unsigned int * hkAllocateStack<unsigned int>(int, char const *);
@@ -69,16 +82,14 @@ template hkFreeListArrayElement<hknpMotionProperties> * hkArrayBase<hkFreeListAr
 template int hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::get(int) const;
 template int hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::getCapacity() const;
 template int hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::getCapacity() const;
+template struct Emit<const hknpMotion & (hknpMotionManager::MotionIterator::*)() const, &hknpMotionManager::MotionIterator::getMotion>;
 template int hkBitFieldStorage<hkLocalArray<unsigned int>>::getOffset() const;
 template int hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::getSize() const;
 template hkArray<hknpMotionProperties, hkContainerHeapAllocator> const & hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::getStorage() const;
 template unsigned int hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::isAllocated(hknpMotionPropertiesId) const;
 template struct Emit<bool (hknpMotionManager::MotionIterator::*)() const, &hknpMotionManager::MotionIterator::isValid>;
+template struct Emit<void (hknpMotionManager::MotionIterator::*)(), &hknpMotionManager::MotionIterator::next>;
+template void hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::release(hknpMotionPropertiesId);
 template hkResult hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::set(int);
 template hkBool hkLocalArray<unsigned int>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
-#endif

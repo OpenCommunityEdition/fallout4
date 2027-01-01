@@ -2,7 +2,6 @@
 "2": {
 "?BGSDefaultObject_ctor@f4m_1429a2a00@@YAXPEAXPEBDE1@Z": "??0BGSDefaultObject@@QEAA@PEBDE0@Z",
 "?BGSDefaultObject_dtor@f4m_142b52960@@YAXPEAX@Z": "??1BGSDefaultObject@@UEAA@XZ",
-"?BGSPreviewTransform_CopyComponent@PreviewTransform@f4m_140054ae0@@QEAAXPEBUFormComponent@2@@Z": "?CopyComponent@BGSPreviewTransform@@UEAAXPEAVBaseFormComponent@@PEAVTESForm@@@Z",
 "?BGSPreviewTransform_InitComponent@f4m_140054a60@@YAX_K0@Z": "?InitComponent@BGSPreviewTransform@@UEAAXPEAVTESForm@@@Z",
 "?BGSPreviewTransform_Load@f4m_140054a20@@YAXPEADPEAX@Z": "?Load@BGSPreviewTransform@@QEAAXPEAVTESFile@@@Z",
 "?DAT_1436cb140@f4m_140054a60@@3PAEA": "??_R0?AVTESForm@@@8",

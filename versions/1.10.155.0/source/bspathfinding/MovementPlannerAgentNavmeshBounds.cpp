@@ -1,5 +1,11 @@
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/movementplanneragentnavmeshbounds.h"
 #include "bspathfinding/movementplanneragentnavmeshbounds.local.h"
+#include "bspathfinding/movementplannerupdatedata.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 
 SettingT<INISettingCollection> fNavmeshBoundsMinTimeOfImpactSC("fNavmeshBoundsMinTimeOfImpact:Pathfinding", 0.0333f);
 
@@ -7,8 +13,44 @@ namespace {
 
 SettingT<INISettingCollection> fNavmeshBoundsActorRadiusMultiplierSC("fNavmeshBoundsActorRadiusMultiplier:Pathfinding", 1.0f);
 
+}  // namespace
+
+void MovementPlannerAgentNavmeshBounds::RegisterWithController(IMovementControllerRegisterInterface &arRegisterInterface) {
+    pRegisterInterface = &arRegisterInterface;
+}
+
+void MovementPlannerAgentNavmeshBounds::UnregisterWithController() {
+    if (pRegisterInterface)
+        pRegisterInterface = 0;
+}
+
+const BSFixedString &MovementPlannerAgentNavmeshBounds::GetAgentType() const {
+    static BSFixedString typeString("NavMesh Bounds");
+    return typeString;
+}
+
+const BSFixedString &MovementPlannerAgentNavmeshBounds::QClassAgentType() {
+    static BSFixedString typeString("NavMesh Bounds");
+    return typeString;
+}
+
+unsigned char MovementPlannerAgentNavmeshBounds::GetAgentSaveType() const {
+    return 15;
+}
+
+unsigned char MovementPlannerAgentNavmeshBounds::QClassAgentSaveType() {
+    return 15;
+}
+
+void MovementPlannerAgentNavmeshBounds::UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta &arMovementPlannerUpdateDataLargeDelta) {}
+
+namespace {
+
 bool CheckPathAgainstPolygonFunctor::QIntersects() const {
     return bResult;
 }
 
 }  // namespace
+
+void MovementPlannerAgentNavmeshBounds::AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest,
+                                                                 BSTSmartPointerIntrusiveRefCount> &arTSmartPointer) {}

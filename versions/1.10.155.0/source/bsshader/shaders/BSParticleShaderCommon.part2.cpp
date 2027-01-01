@@ -104,52 +104,6 @@ uint32_t BSParticleShaderVertexConstants_GetSize(uint32_t kind)
 }
 }   // namespace f4m_14291bbd0
 
-// @f4 0x14291bc30
-// BSParticleShaderPixelConstants::GetString   bsparticleshadercommon.cpp:97
-namespace f4m_14291bc40 {
-// BSParticleShaderPixelConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
-// for the constant to be added.
-
-const char* BSParticleShaderPixelConstants_GetString(uint32_t index)
-{
-    switch (index)
-    {
-    case 0:
-        return "ColorScale";
-    default:
-        return "Add-your-constant-to-BSLightingShaderPixelConstants::GetString()";
-    }
-}
-}   // namespace f4m_14291bc40
-
-// @f4 0x14291bc50
-// BSParticleShaderPixelConstants::GetSize   bsparticleshadercommon.cpp:109
-namespace f4m_14291bc60 {
-// Returns 1 when the given value is zero, 0 otherwise.
-int BSParticleShaderPixelConstants_GetSize(int value)
-{
-    return value == 0;
-}
-}   // namespace f4m_14291bc60
-
-// @f4 0x14291bc60
-// BSParticleShaderSamplers::GetString   bsparticleshadercommon.cpp:121
-namespace f4m_14291bc70 {
-extern const char DAT_14309ead0[];
-
-// The name of texture slot index (0 "SourceTexture", 1 "GrayscaleTexture").
-const char* BSParticleShaderSamplers_GetString(uint32_t index)
-{
-    switch (index) {
-    case 0:
-        return "SourceTexture";
-    case 1:
-        return "GrayscaleTexture";
-    }
-    return DAT_14309ead0;
-}
-}   // namespace f4m_14291bc70
-
 // @f4 0x14291bc90
 // BSParticleShaderMacros::Get   bsparticleshadercommon.cpp:140
 namespace f4m_14291bca0 {
@@ -214,21 +168,3 @@ uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t value)
     return result;
 }
 }   // namespace f4m_14291bdb0
-
-// @f4 0x14291bdc0
-// BSParticleShaderMacros::GetPixelShaderID   bsparticleshadercommon.cpp:194
-namespace f4m_14291bdd0 {
-// Returns argument 1 unchanged.
-int BSParticleShaderMacros_GetPixelShaderID(int value) { return value; }
-}   // namespace f4m_14291bdd0
-
-// @f4 0x14291bdd0
-// BSParticleShaderMacros::GetShaderVersion   bsparticleshadercommon.cpp:200
-namespace f4m_14291bde0 {
-// mov eax, 7. // src: reasoned name
-
-int BSParticleShaderMacros_GetShaderVersion(void)
-{
-    return 7;
-}
-}   // namespace f4m_14291bde0

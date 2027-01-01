@@ -25,14 +25,12 @@
 "?DAT_143805468@f4m_141255d60@@3MA": "?fTweenCamZoomFOVMod@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?NiPoint2_ZERO@f4m_141255cf0@@3UNiPoint2@1@A": "?ZERO@NiPoint2@@2V1@B",
 "?NiPoint2_ZERO@f4m_141255d60@@3PEADEA": "?ZERO@NiPoint2@@2V1@B",
-"?NiPoint2_ZERO@f4m_1412560f0@@3PEADEA": "?ZERO@NiPoint2@@2V1@B",
 "?NiQuaternion_FromEulerAnglesXYZ@f4m_141255f40@@YAXPEAUQuat_141255f40@1@MMM@Z": "?FromEulerAnglesXYZ@NiQuaternion@@QEAAXMMM@Z",
 "?NiQuaternion_IDENTITY@f4m_141255cf0@@3UNiQuaternion@1@A": "?IDENTITY@NiQuaternion@@2V1@B",
 "?NiQuaternion_op_multiply@f4m_141255f40@@YAPEAUQuat_141255f40@1@PEAU21@0@Z": "??XNiQuaternion@@QEAAAEAV0@AEBV0@@Z",
 "?PlayerCamera_GetDefaultFOV@f4m_141255d60@@YAMPEAD@Z": "?GetDefaultFOV@PlayerCamera@@QEBAMXZ",
 "?TweenMenuCameraState_Begin@f4m_141255d60@@YAMPEAD@Z": "?Begin@TweenMenuCameraState@@UEAAXXZ",
 "?TweenMenuCameraState_End@TweenMenuCameraState@f4m_141255dc0@@QEAAXXZ": "?End@TweenMenuCameraState@@UEAAXXZ",
-"?TweenMenuCameraState_GetRotation@TweenMenuCameraState_141255f40@f4m_141255f40@@UEAAXPEAUQuat_141255f40@2@@Z": "?GetRotation@TweenMenuCameraState@@UEBAXAEAVNiQuaternion@@@Z",
-"?TweenMenuCameraState_ZoomInAndCloseCamera@f4m_1412560f0@@YAXPEAD@Z": "?ZoomInAndCloseCamera@TweenMenuCameraState@@QEAAXXZ"
+"?TweenMenuCameraState_GetRotation@TweenMenuCameraState_141255f40@f4m_141255f40@@UEAAXPEAUQuat_141255f40@2@@Z": "?GetRotation@TweenMenuCameraState@@UEBAXAEAVNiQuaternion@@@Z"
 }
 }

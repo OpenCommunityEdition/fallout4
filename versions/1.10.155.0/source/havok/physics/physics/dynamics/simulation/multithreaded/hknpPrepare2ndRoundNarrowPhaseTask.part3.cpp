@@ -44,33 +44,6 @@ Object* hknpPrepare2ndRoundNarrowPhaseTask_ctor(Object* apArg1, void* apArg2, vo
 }
 }   // namespace f4m_1418fc910
 
-// @f4 0x1418fc950
-// hknpPrepare2ndRoundNarrowPhaseTask::setOutputTasks   hknpprepare2ndroundnarrowphasetask.cpp:36
-namespace f4m_1418fc960 {
-// src: PC_PDB_2019 0x1418fc960
-class hknpNarrowPhaseTask;
-class hknpPrepare2ndRoundNarrowPhaseTask {
-public:
-    void setOutputTasks(class hknpNarrowPhaseTask *, class hknpNarrowPhaseTask *);
-};
-
-void hknpPrepare2ndRoundNarrowPhaseTask::setOutputTasks(class hknpNarrowPhaseTask * arg0, class hknpNarrowPhaseTask *)
-{
-    *reinterpret_cast<class hknpNarrowPhaseTask **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x28) = arg0;
-}
-}   // namespace f4m_1418fc960
-
-// @f4 0x1418fd0f0
-// hknpPrepare2ndRoundNarrowPhaseTask::getName   hknpprepare2ndroundnarrowphasetask.cpp:42
-namespace f4m_1418fd100 {
-void hkStringBuf_op_assign(void*, const char*);
-
-void hknpPrepare2ndRoundNarrowPhaseTask_getName(void* apArg1, void* apArg2)
-{
-    hkStringBuf_op_assign(apArg2, "Prepare Narrow Phase 2");
-}
-}   // namespace f4m_1418fd100
-
 // @f4 0x1418fd100
 // hkArrayUtil::construct<hknpNarrowPhaseTask::NewPairSubTask>   hkarrayutil.inl:15
 namespace f4m_1418fd110 {

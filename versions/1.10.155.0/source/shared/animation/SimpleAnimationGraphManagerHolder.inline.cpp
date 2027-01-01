@@ -3,9 +3,12 @@
 class __declspec(dllexport) IOTask;
 class __declspec(dllexport) IAnimationGraphManagerLoadingTask;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/iomanager.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/animation/simpleanimationgraphmanagerholder.local.h"

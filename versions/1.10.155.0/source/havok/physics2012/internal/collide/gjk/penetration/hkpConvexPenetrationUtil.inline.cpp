@@ -7,6 +7,8 @@ class __declspec(dllexport) hkcdWingedEdge;
 #ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "external/depot/clients/bethesda/2014_1_0/source/geometry/internal/types/hkcdwingededge.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #endif
 

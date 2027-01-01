@@ -1,8 +1,11 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bscore/memorymanager.h"
+#include "bscore/scrapheap.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
@@ -21,18 +24,32 @@
 #include "shared/tesforms/objects/tesobjectdef.h"
 
 namespace { extern bool bFormFactoriesInitialized; }
-namespace { extern IFormFactory * pFormFactoriesA[159]; }
+namespace { extern IFormFactory *pFormFactoriesA[159]; }
 extern BaseFormComponent * (*pComponentAccessFuncA[159])(TESForm *, unsigned int);
-extern BGSSaveLoadGame * pSaveLoadGame;
-extern IOManager * pIOManager;
+extern BGSSaveLoadGame *pSaveLoadGame;
+extern IOManager *pIOManager;
 
-RegisterComponentAccessFunction::RegisterComponentAccessFunction(unsigned char aeFormType, BaseFormComponent * (*apfnFunc)(TESForm *, unsigned int)) {
+RegisterComponentAccessFunction::RegisterComponentAccessFunction(unsigned char aeFormType,
+                                                                 BaseFormComponent * (*apfnFunc)(TESForm *, unsigned int)) {
     pComponentAccessFuncA[aeFormType] = apfnFunc;
 }
 
 namespace {
 
+void InitializeFactories() {
+    if (!bFormFactoriesInitialized) {
+        memset(pFormFactoriesA, 0, 1272);
+        bFormFactoriesInitialized = true;
+    }
+}
+
 ObjectFactoryVisitor::ObjectFactoryVisitor(IFormFactory::IFactoryVisitor &arVisitor) : rVisitor(arVisitor) {}
+
+BSContainer::ForEachResult ObjectFactoryVisitor::VisitFactory(const IFormFactory &arFactory) {
+    if (arFactory.GetObjectType() != OBJECT_COUNT)
+        return rVisitor.VisitFactory(arFactory);
+    return BSContainer::Continue;
+}
 
 ObjectTypeFinder::ObjectTypeFinder(OBJECT_TYPE aeType) : eType(aeType), pFactory(0) {}
 
@@ -42,7 +59,7 @@ IFormFactory::~IFormFactory() {}
 
 IFormFactory::IFactoryVisitor::~IFactoryVisitor() {}
 
-IFormFactory * IFormFactory::GetFormFactory(unsigned char aucType) {
+IFormFactory *IFormFactory::GetFormFactory(unsigned char aucType) {
     if (!bFormFactoriesInitialized) {
         memset(&pFormFactoriesA, 0, 1272);
         bFormFactoriesInitialized = true;
@@ -70,7 +87,7 @@ void IFormFactory::UnregisterFormFactory(unsigned char aucType) {
         pFormFactoriesA[aucType] = 0;
 }
 
-const char * IFormFactory::GetObjectName() const {
+const char *IFormFactory::GetObjectName() const {
     return 0;
 }
 
@@ -82,11 +99,11 @@ OBJECT_CATEGORY_TYPE IFormFactory::GetObjectCategory() const {
     return CATEGORY_COUNT;
 }
 
-const BGSMod::Property::BridgeI * IFormFactory::GetPropertyBridge() const {
+const BGSMod::Property::BridgeI *IFormFactory::GetPropertyBridge() const {
     return 0;
 }
 
-const char * TESForm::GetFormTypeName(unsigned char acFormID) {
+const char *TESForm::GetFormTypeName(unsigned char acFormID) {
     if (!bFormFactoriesInitialized) {
         memset(&pFormFactoriesA, 0, 1272);
         bFormFactoriesInitialized = true;
@@ -96,11 +113,11 @@ const char * TESForm::GetFormTypeName(unsigned char acFormID) {
     return "UNKNOWN";
 }
 
-const char * TESForm::GetFormTypeName() const {
+const char *TESForm::GetFormTypeName() const {
     return GetFormTypeName(cFormType);
 }
 
-BaseFormComponent * TESForm::GetFormComponentFromForm(TESForm *apForm, unsigned int auiFormType, unsigned int auiComponentType) {
+BaseFormComponent *TESForm::GetFormComponentFromForm(TESForm *apForm, unsigned int auiFormType, unsigned int auiComponentType) {
     if (pComponentAccessFuncA[auiFormType])
         return pComponentAccessFuncA[auiFormType](apForm, auiComponentType);
     return 0;
@@ -117,7 +134,7 @@ void TESForm::ClearDataComponent() {
 }
 
 ENUM_FORM_ID TESForm::GetFormTypeByNumericID(unsigned int aiSearchID) {
-    TESForm * pFormByNumericID = GetFormByNumericID(aiSearchID);
+    TESForm *pFormByNumericID = GetFormByNumericID(aiSearchID);
     if (pFormByNumericID)
         return static_cast<ENUM_FORM_ID>(pFormByNumericID->cFormType);
     return TESFile::GetTypeForTransientFormID(aiSearchID);
@@ -309,15 +326,19 @@ void BSVMLoadTask::Finish() {
     pIOManager->AddPostProcessTask(this);
 }
 
+void BSVMLoadTask::PostProcess() {
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);
+}
+
 SettingT<INISettingCollection> bBackgroundLoadVMData("bBackgroundLoadVMData:General", true);
 
 void TESForm::LoadSoundTagComponent(TESFile *apFile) {
-    BGSSoundTagComponent * pSoundTagComponent = GetSoundTagComponent();
+    BGSSoundTagComponent *pSoundTagComponent = GetSoundTagComponent();
     if (pSoundTagComponent)
         pSoundTagComponent->Load(apFile);
 }
 
-TESFile * TESForm::GetOwnerMaster() const {
+TESFile *TESForm::GetOwnerMaster() const {
     return SourceFiles.GetMaster(false);
 }
 
@@ -346,13 +367,13 @@ bool TESForm::FormIDMatchesWithoutIndex(unsigned int aiID) const {
 void TESForm::AddCompileIndex(unsigned int &aiID, TESFile *apFile) {
     if (aiID - 1 > 2046) {
         if (apFile) {
-            TESFile * pIndexFile = apFile->GetIndexFile((aiID >> 24) + 1);
+            TESFile *pIndexFile = apFile->GetIndexFile((aiID >> 24) + 1);
             (!pIndexFile ? apFile : pIndexFile)->AdjustFormIDFileIndex(aiID);
         }
     }
 }
 
-const char * TESForm::GetTextForParsedSubTag(const BSFixedString &aSubTag) const {
+const char *TESForm::GetTextForParsedSubTag(const BSFixedString &aSubTag) const {
     return TESFullName::GetFullName(this);
 }
 

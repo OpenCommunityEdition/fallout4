@@ -1,6 +1,7 @@
 #include <float.h>
 #include "gamebryo/corelibs/nianimation/nibsplinecolorinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nibsplinecompcolorinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
@@ -29,6 +30,13 @@ float NiBSplineCompColorInterpolator::GetHalfRange(unsigned short usChannel) con
 
 bool NiBSplineCompColorInterpolator::UsesCompressedControlPoints() const {
     return true;
+}
+
+void NiBSplineCompColorInterpolator::CopyMembers(NiBSplineCompColorInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBSplineColorInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_afCompScalars[0] = m_afCompScalars[0];
+    float fValue = m_afCompScalars[1];
+    pkDest->m_afCompScalars[1] = fValue;
 }
 
 namespace CreateNS_NiBSplineCompColorInterpolator {

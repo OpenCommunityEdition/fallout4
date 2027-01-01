@@ -90,7 +90,8 @@ void OptimizationData::Reset() {
 
 SetCullMarkersFunctor::SetCullMarkersFunctor(bool abCull) : bCull(abCull) {}
 
-SetCullMarkersMultiBoundFunctor::SetCullMarkersMultiBoundFunctor(bool abCull, const TESObjectSTAT *apBoundMarker) : pBoundMarker(apBoundMarker), bCull(abCull) {}
+SetCullMarkersMultiBoundFunctor::SetCullMarkersMultiBoundFunctor(bool abCull, const TESObjectSTAT *apBoundMarker) :
+                                                                 pBoundMarker(apBoundMarker), bCull(abCull) {}
 
 }  // namespace
 
@@ -118,10 +119,12 @@ void TES::ShowLoadingAreaMessage(const char *apText) {}
 
 namespace {
 
-RunCellTestFunctor::RunCellTestFunctor(unsigned __int64 auiCellTestStartTime, unsigned int auiOptions) : uiCellTestStartTime(auiCellTestStartTime), uiOptions(auiOptions) {}
+RunCellTestFunctor::RunCellTestFunctor(unsigned __int64 auiCellTestStartTime, unsigned int auiOptions) :
+                                       uiCellTestStartTime(auiCellTestStartTime), uiOptions(auiOptions) {}
 
 CollectReferences::CollectReferences(BSScrapArray<NiPointer<TESObjectREFR> > &arOutArray) : rOutArray(arOutArray) {}
 
-FindClosestReference::FindClosestReference(const NiPoint3 &arCenter, NiPointer<TESObjectREFR> &aspOutRef) : Center(arCenter), fClosestDistSqr(FLT_MAX), rspClosestRef(aspOutRef) {}
+FindClosestReference::FindClosestReference(const NiPoint3 &arCenter, NiPointer<TESObjectREFR> &aspOutRef) : Center(arCenter),
+                                           fClosestDistSqr(FLT_MAX), rspClosestRef(aspOutRef) {}
 
 }  // namespace

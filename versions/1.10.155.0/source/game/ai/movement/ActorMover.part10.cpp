@@ -23,26 +23,6 @@ extern "C" char DAT_142d46fc0;
 Obj* ActorMover_ctor(Obj* self, void* v) { self->m_arg = v; self->m_vt = &DAT_142d46fc0; return self; }
 }   // namespace f4m_140f1ed30
 
-// @f4 0x140f1ed40
-// ActorMover::~ActorMover   actormover.cpp:86
-namespace f4m_140f1ed50 {
-// src: RTTI
-class ActorMover
-{
-public:
-    ActorMover() {}
-    virtual ~ActorMover();
-
-    void ActorMover_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void ActorMover::ActorMover_dtor()
-{
-    this->ActorMover::ActorMover();
-}
-}   // namespace f4m_140f1ed50
-
 // @f4 0x140f1ed60
 // ActorMover::SetGoal   actormover.cpp:100
 namespace f4m_140f1ed70 {
@@ -1451,94 +1431,6 @@ void ActorMover_BuildRequest_2(unsigned __int64 auiArg0, unsigned __int64 auiArg
 }
 }   // namespace f4m_140f21920
 
-// @f4 0x140f22cc0
-// <lambda_d42345d7a2560e1ac9b7fa1f3e973b8f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f22cd0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_d42345d7_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140f22cd0
-
-// @f4 0x140f22dd0
-// <lambda_24e49ca539e01d47297cd207354a88ba>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f22de0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_24e49ca5_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140f22de0
-
-// @f4 0x140f22df0
-// <lambda_24e49ca539e01d47297cd207354a88ba>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f22e00 {
-// Callee declarations
-extern void __fastcall BSResource_EntryDB_Force(void* a1, void* a2);
-extern void* DAT_1438ccfd8;
-
-// Lambda helper: forces the handle through the global singleton, always succeeds // src: PDB 1.10.155
-char __cdecl lambda_24e49ca5(void* aHandle) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, aHandle);
-    return 1;
-}
-}   // namespace f4m_140f22e00
-
-// @f4 0x140f23ca0
-// ActorMover::`scalar deleting destructor'
-namespace f4m_140f23cb0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVActorMover@@)
-class ActorMover {
-public:
-    virtual ~ActorMover() {}
-
-    void* ScalarDeletingDestructor(unsigned int flags);
-};
-
-// src: RTTI (slot 0 of ActorMover's vtable: its scalar deleting destructor, written out). Runs the destructor chain,
-// which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ActorMover::ScalarDeletingDestructor(unsigned int flags)
-{
-    this->ActorMover::~ActorMover();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140f23cb0
-
 // @f4 0x140f23d20
 // BSTDerivedCreator<MovementParameters,IMovementParameters>::Create   bstcreatefactory.h:110
 namespace f4m_140f23d30 {
@@ -1625,30 +1517,6 @@ IMovementParameters* BSTDerivedCreator<MovementParameters, IMovementParameters>:
 }
 }   // namespace f4m_140f23d30
 
-// @f4 0x142aae040
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142aae050 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142aae050
-
-// @f4 0x142aae050
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142aae060 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142aae060
-
 // @f4 0x142aae0b0
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterMovementParameters''   actormover.cpp:72
 namespace f4m_142aae0c0 {
@@ -1690,83 +1558,6 @@ void init_autoRegisterMovementParametersFixed()
     atexit_f(destroy_autoRegisterMovementParametersFixed);
 }
 }   // namespace f4m_142aae110
-
-// @f4 0x142aae150
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aae160 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aae160
-
-// @f4 0x142aae270
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aae280 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aae280
-
-// @f4 0x142aae3b0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aae3c0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad28e4;
-extern float DAT_145ad28e8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad28e4 = fBS2HkScaleSC_f;
-	DAT_145ad28e8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aae3c0
-
-// @f4 0x142aae3e0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aae3f0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad28d4;
-extern float DAT_145ad28d8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad28d4 = fHk2BSScaleSC;
-	DAT_145ad28d8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aae3f0
-
-// @f4 0x142be4dd0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142be4de0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be4de0
-
-// @f4 0x142be4de0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142be4df0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142be4df0
 
 // @f4 0x142be4df0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementParameters''

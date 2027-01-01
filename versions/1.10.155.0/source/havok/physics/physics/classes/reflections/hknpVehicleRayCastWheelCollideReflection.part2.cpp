@@ -3,17 +3,6 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e09f60
-// hknpVehicleRayCastWheelCollide::staticClass   hknpvehicleraycastwheelcollidereflection.cpp:56
-namespace f4m_141e09f70 {
-extern unsigned char hknpVehicleRayCastWheelCollideClass_f[];
-
-void* hknpVehicleRayCastWheelCollide_staticClass()
-{
-    return hknpVehicleRayCastWheelCollideClass_f;
-}
-}   // namespace f4m_141e09f70
-
 // @f4 0x141e09f70
 // finishLoadedObjecthknpVehicleRayCastWheelCollide   hknpvehicleraycastwheelcollidereflection.cpp:63
 namespace f4m_141e09f80 {

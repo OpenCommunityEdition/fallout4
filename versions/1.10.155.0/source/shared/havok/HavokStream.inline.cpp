@@ -8,18 +8,25 @@ class __declspec(dllexport) hkFileSystem;
 class __declspec(dllexport) hkStreamReader;
 struct __declspec(dllexport) hkResult;
 class __declspec(dllexport) BGSCollisionLayer;
-class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) bhkCollisionFilter;
 class __declspec(dllexport) HavokError;
 
 #include "bsanimation/animationfilemanagersingleton.h"
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstsingleton.h"
-#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkmultithreadedsystem.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -36,19 +43,27 @@ class __declspec(dllexport) HavokError;
 #include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/system/io/filesystem/hkfilesystem.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/modifier/hknpmodifier.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/havok/havokerror.h"
+#include "shared/havok/havokstream.local.h"
 #include "shared/havok/ragdollfurniturelistener.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/gameplay/bgscollisionlayer.h"
 #ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bspathfinding/movementdefines.h"
 #include "game/ai/bgsplayerevents.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #endif
 
+template void TESDataHandler::ForEachFormOfType<HavokSystem::ApplyEditorDataFunctor>(ENUM_FORM_ID, HavokSystem::ApplyEditorDataFunctor &);
 template int hkPointerMap<int, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<int, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template void hkArrayUtil::constructWithCopy<HavokError::hkFileLine>(HavokError::hkFileLine *, int, HavokError::hkFileLine const &, hkTrait::TraitBool<0>);

@@ -10,24 +10,6 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 
-// @f4 0x1416e6f30
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_1416e6f40 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_1416e6f40
-
 // @f4 0x1416e6f60
 // hknpMotionPropertiesLibrary::hknpMotionPropertiesLibrary   hknpmotionpropertieslibrary.cpp:18
 namespace f4m_1416e6f70 {
@@ -670,39 +652,6 @@ hknpMotionPropertiesId hkFreeListArray<hknpMotionProperties, hknpMotionPropertie
 }
 }   // namespace f4m_1416e8180
 
-// @f4 0x1416e8360
-// hknpWorld::getSolverInfo   hknpworld.inl:19
-namespace f4m_1416e8370 {
-struct Object;
-
-struct Member330_Object
-{
-	char data[0x360];
-};
-
-struct Member690_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x330];
-	Member330_Object k330;
-	Member690_Object k690;
-};
-
-void hknpThreadSafetyCheck_acquireReadAccess(void*);
-void hknpThreadSafetyCheck_releaseReadAccess(void*);
-
-void* hknpWorld_getSolverInfo(Object* apThis)
-{
-	hknpThreadSafetyCheck_acquireReadAccess(&apThis->k690);
-	hknpThreadSafetyCheck_releaseReadAccess(&apThis->k690);
-	return &apThis->k330;
-}
-}   // namespace f4m_1416e8370
-
 // @f4 0x1416e84c0
 // hkArrayBase<hknpMotionProperties>::indexOf   hkarray.inl:236
 namespace f4m_1416e84d0 {
@@ -740,32 +689,3 @@ int BlockArray_1416e84d0::hkArrayBase_indexOf(const Block_1416e84d0* key, int st
     return -1;
 }
 }   // namespace f4m_1416e84d0
-
-// @f4 0x1416e86f0
-// hknpMotionProperties::FreeListArrayOperations::setEmpty   hknpmotionproperties.inl:35
-namespace f4m_1416e8700 {
-struct Obj_1416e8700 {
-    uint32_t value;             // 0x00
-    char pad04[0x34];
-    uint8_t tag;                // 0x38
-
-    void hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t newValue);
-};
-
-extern float DAT_142dbc0e0;
-extern float DAT_142c48d60;
-void hknpMotionProperties_setPreset(Obj_1416e8700* obj, int mode, float a, float b) throw();
-
-void Obj_1416e8700::hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t newValue)
-{
-//@@BODY
-    if (this) {
-        float b = DAT_142c48d60;
-        float a = DAT_142dbc0e0;
-        value = 0;
-        hknpMotionProperties_setPreset(this, 1, a, b);
-    }
-    tag = 0xff;
-    value = newValue;
-}
-}   // namespace f4m_1416e8700

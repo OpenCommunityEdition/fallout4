@@ -61,59 +61,6 @@ NiBezRotKey* NiBezRotKey_CreateFromStream(NiStream& stream, unsigned int uiNumKe
 }
 }   // namespace f4m_141c4c730
 
-// @f4 0x141c4c8d0
-// NiBezRotKey::CreateArray   nibezrotkey.cpp:59
-namespace f4m_141c4c8e0 {
-extern MemoryManager DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*) throw();
-
-class NiQuaternion
-{
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-    NiQuaternion() throw() {}
-    NiQuaternion(float fW, float fX, float fY, float fZ) throw();
-};
-
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-    NiAnimationKey() throw() : m_fTime(-1.0f) {}
-};
-
-class NiRotKey : public NiAnimationKey
-{
-public:
-    NiQuaternion m_Quat;
-    NiRotKey() throw() : m_Quat(0.0f, 0.0f, 0.0f, 0.0f) {}
-};
-
-class NiBezRotKey : public NiRotKey
-{
-public:
-    NiQuaternion m_IntQuat;
-    NiBezRotKey() throw() {}
-    ~NiBezRotKey() throw() {}
-
-    static void* operator new[](size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return DAT_1438cc980.Allocate(size, 0, false);
-    }
-
-    static NiAnimationKey* CreateArray(unsigned int uiNumKeys) throw();
-};
-
-// src: PC_PDB_2019 0x141c4c8e0
-NiAnimationKey* NiBezRotKey::CreateArray(unsigned int uiNumKeys) throw()
-{
-    return new NiBezRotKey[uiNumKeys];
-}
-}   // namespace f4m_141c4c8e0
-
 // @f4 0x141c4ca00
 // NiBezRotKey::Insert   nibezrotkey.cpp:110
 namespace f4m_141c4ca10 {

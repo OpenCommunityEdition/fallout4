@@ -1,15 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathingDebugManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bspathfinding/bspathingdebugmanager.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/imovementformidmanager.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #endif

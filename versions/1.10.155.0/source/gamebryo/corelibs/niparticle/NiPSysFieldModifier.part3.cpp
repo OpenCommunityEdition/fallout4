@@ -3,51 +3,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141c802e0
-// NiPSysFieldModifier::CopyMembers   nipsysfieldmodifier.cpp:47
-namespace f4m_141c802f0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned __int64 u30;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned char u40;
-	char pad41[0x3];
-	unsigned int u44;
-	unsigned int u48;
-};
-
-struct Arg1
-{
-	char pad00[0x30];
-	unsigned __int64 u30;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned char u40;
-	char pad41[0x3];
-	unsigned int u44;
-	unsigned int u48;
-};
-
-void NiPSysModifier_CopyMembers();
-
-void NiPSysFieldModifier_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = (unsigned char)apThis->u40;
-	apArg1->u44 = apThis->u44;
-	unsigned int v0 = apThis->u48;
-	apArg1->u48 = v0;
-}
-}   // namespace f4m_141c802f0
-
 // @f4 0x141c80330
 // NiPSysFieldModifier::LoadBinary   nipsysfieldmodifier.cpp:87
 namespace f4m_141c80340 {
@@ -108,30 +63,6 @@ void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream* stream)
 	self->maxDistanceSqr = self->maxDistance * self->maxDistance;
 }
 }   // namespace f4m_141c80340
-
-// @f4 0x141c80400
-// NiPSysFieldModifier::LinkObject   nipsysfieldmodifier.cpp:103
-namespace f4m_141c80410 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned __int64 u30;
-};
-
-unsigned __int64 NiPSysModifier_LinkObject();
-unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
-
-void NiPSysFieldModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 r0 = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = NiStream_GetObjectFromLinkID(auiArg1);
-	unsigned __int64 v1 = r1;
-	apThis->u30 = v1;
-}
-}   // namespace f4m_141c80410
 
 // @f4 0x141c80450
 // NiPSysFieldModifier::SaveBinary   nipsysfieldmodifier.cpp:115
@@ -336,60 +267,6 @@ void NiPSysFieldModifier_ProcessClone(NiPSysFieldModifier* self, NiCloningProces
     }
 }
 }   // namespace f4m_141c80650
-
-// @f4 0x141c80750
-// NiPSysFieldModifier::NiPSysFieldModifier   nipsysfieldmodifier.cpp:37
-namespace f4m_141c80760 {
-#pragma pack(push, 1)
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned char u40;
-	char pad41[0x3];
-	unsigned __int64 u44;
-};
-#pragma pack(pop)
-void NiPSysModifier_ctor_2(Object* apThis);
-extern void* DAT_142e2d4e8[];
-
-Object* NiPSysFieldModifier_ctor_2(Object* apThis)
-{
-	NiPSysModifier_ctor_2(apThis);
-	apThis->pVtable = DAT_142e2d4e8;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	apThis->u44 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c80760
-
-// @f4 0x141c80790
-// NiPSysFieldModifier::`scalar deleting destructor'
-namespace f4m_141c807a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysFieldModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c807a0
 
 // @f4 0x142af40d0
 // `dynamic initializer for 'NiPSysFieldModifier::ms_RTTI''   nipsysfieldmodifier.cpp:21

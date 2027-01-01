@@ -21,17 +21,11 @@
 "?imp_memcpy_s@f4m_141bcfd80@@3P6AHPEAX_KPEBX1@ZEA": "__imp_memcpy_s"
 },
 "3": {
-"?DAT_142e19808@f4m_141bd0150@@3PAPEAXA": "??_7NiBinaryExtraData@@6B@",
 "?LoadBinary@NiBinaryExtraData@f4m_141bcff10@@QEAAXPEAUNiStream@2@@Z": "?LoadBinary@NiBinaryExtraData@@UEAAXAEAVNiStream@@@Z",
-"?NiBinaryExtraData_CopyMembers@f4m_141bcfea0@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?CopyMembers@NiBinaryExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiBinaryExtraData_ctor@f4m_141bd0150@@YAPEAUObject@1@PEAU21@@Z": "??0NiBinaryExtraData@@IEAA@XZ",
 "?NiBinaryExtraData_ms_RTTI@f4m_142aefe30@@3UTypeRegistration@1@A": "?ms_RTTI@NiBinaryExtraData@@2VNiRTTI@@B",
-"?NiExtraData_CopyMembers@f4m_141bcfea0@@YAXXZ": "?CopyMembers@NiExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiExtraData_LoadBinary@f4m_141bcff10@@YAXPEAUNiBinaryExtraData@1@PEAUNiStream@1@@Z": "?LoadBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z",
 "?NiExtraData_SaveBinary@f4m_141bcffc0@@YAXPEAUBinaryExtraDataStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z",
-"?NiExtraData_ctor@f4m_141bd0150@@YAXPEAUObject@1@@Z": "??0NiExtraData@@QEAA@XZ",
 "?NiExtraData_ms_RTTI@f4m_142aefe30@@3UTypeInfo@1@A": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
-"?NiMalloc@f4m_141bcfea0@@YA_K_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?NiMalloc@f4m_141bcff10@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?NiRTTI_ctor@f4m_142aefe30@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?SaveBinary@f4m_141bcffc0@@YAXPEAUBinaryExtraDataStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiBinaryExtraData@@UEAAXAEAVNiStream@@@Z",

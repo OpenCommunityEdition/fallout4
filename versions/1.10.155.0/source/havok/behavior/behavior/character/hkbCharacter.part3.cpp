@@ -115,28 +115,6 @@ hkbSpatialQueryInterface* hkbCharacter::getSpatialQueryInterface() const
 }
 }   // namespace f4m_14187e1e0
 
-// @f4 0x14187e210
-// hkbCharacter::setWorld   hkbcharacter.cpp:118
-namespace f4m_14187e220 {
-class hkbWorld;
-
-// src: PC_PDB_2019 (hkbCharacter; only the world pointer at 0xa0 is used here)
-class hkbCharacter {
-public:
-    void setWorld(hkbWorld* world);
-
-    uint8_t unk00[0xa0];
-    hkbWorld* m_world;   // a0
-};
-
-// Sets the behavior world the character belongs to.
-// src: PC_PDB_2019 0x14187e220
-void hkbCharacter::setWorld(hkbWorld* world)
-{
-    m_world = world;
-}
-}   // namespace f4m_14187e220
-
 // @f4 0x14187e3c0
 // hkbCharacter::getNearbyCharacters   hkbcharacter.cpp:124
 #pragma push_macro("hkSse_floatHalf")
@@ -513,54 +491,6 @@ void hkbCharacter_allocateOutput(uint8_t* self)
 }
 }   // namespace f4m_14187ec60
 
-// @f4 0x14187ece0
-// hkbCharacter::setCapabilities   hkbcharacter.cpp:660
-namespace f4m_14187ecf0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    int md0; // +0xd0
-    int md4; // +0xd4
-};
-
-void hkbCharacter_ensureDriversSupportCapabilities(Object*, int);
-void hkbCharacter_refreshOutput(Object*);
-
-void hkbCharacter_setCapabilities(Object* apArg1, int apArg2)
-{
-    int value = apArg1->md4;
-    apArg1->md0 = apArg2;
-    apArg1->md4 = apArg2;
-    hkbCharacter_ensureDriversSupportCapabilities(apArg1, apArg2);
-    if (value != apArg1->md4)
-    {
-        hkbCharacter_refreshOutput(apArg1);
-    }
-}
-}   // namespace f4m_14187ecf0
-
-// @f4 0x14187ed30
-// hkbCharacter::optimizeCapabilities   hkbcharacter.cpp:677
-namespace f4m_14187ed40 {
-extern void hkbCharacter_clearUnsupportedBits(uint64_t, uint64_t, uint8_t);
-extern void hkbCharacter_refreshOutput(uint64_t);
-
-void hkbCharacter_optimizeCapabilities(int64_t argument1)
-{
-  int value1;
-
-  value1 = *(int *)(argument1 + 0xd4);
-  *(uint32_t *)(argument1 + 0xd4) = *(uint32_t *)(argument1 + 0xd0);
-  hkbCharacter_clearUnsupportedBits((uint64_t)(argument1), (uint64_t)(argument1 + 0xd4), (uint8_t)(1));
-  if (value1 != *(int *)(argument1 + 0xd4)) {
-    hkbCharacter_refreshOutput((uint64_t)(argument1));
-  }
-  return;
-}
-}   // namespace f4m_14187ed40
-
 // @f4 0x14187ed90
 // hkbCharacter::setAssetManager   hkbcharacter.cpp:731
 namespace f4m_14187eda0 {
@@ -903,80 +833,6 @@ void hkbCharacter_setRagdollInterface(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_14187efe0
 
-// @f4 0x14187f080
-// hkbCharacter::getLuaState   hkbcharacter.cpp:442
-namespace f4m_14187f090 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xc0];
-    void* mc0; // +0xc0
-};
-
-
-void* hkbCharacter_getLuaState(Object* apArg1)
-{
-    return apArg1->mc0;
-}
-}   // namespace f4m_14187f090
-
-// @f4 0x14187f090
-// hkbCharacter::clearUnsupportedBits   hkbcharacter.cpp:171
-namespace f4m_14187f0a0 {
-extern void hkbCharacter_ensureDriversSupportCapabilities(uint64_t, uint64_t);
-
-void hkbCharacter_clearUnsupportedBits(int64_t argument1,uint32_t *argument2,char argument3)
-{
-  int64_t value1;
-
-  if (*(int64_t *)(argument1 + 0x48) == 0) {
-    *argument2 = *argument2 & 0xffffffdf;
-  }
-  if ((*(int64_t *)(argument1 + 0x78) == 0) ||
-     (value1 = *(int64_t *)(*(int64_t *)(argument1 + 0x78) + 0x40), value1 == 0)) {
-    *argument2 = *argument2 & 0xffffffa5;
-  }
-  else {
-    if (*(int64_t *)(value1 + 0x30) == 0) {
-      *argument2 = *argument2 & 0xffffffef;
-    }
-    if (*(int64_t *)(value1 + 0x98) == 0) {
-      *argument2 = *argument2 & 0xffffffbf;
-    }
-    if (*(int64_t *)(value1 + 0xa0) == 0) {
-      *argument2 = *argument2 & 0xfffffff7;
-    }
-    if (*(int64_t *)(value1 + 0xb8) == 0) {
-      *argument2 = *argument2 & 0xfffffffd;
-    }
-  }
-  if (argument3 != '\0') {
-    hkbCharacter_ensureDriversSupportCapabilities((uint64_t)(argument1), (uint64_t)(*argument2));
-    return;
-  }
-  if (*(int64_t *)(argument1 + 0x40) == 0) {
-    *argument2 = *argument2 & 0xffffffdf;
-  }
-  if (*(int64_t *)(argument1 + 0x50) == 0) {
-    *argument2 = *argument2 & 0xffffffef;
-  }
-  if (*(int64_t *)(argument1 + 0x58) == 0) {
-    *argument2 = *argument2 & 0xffffffbf;
-  }
-  if (*(int64_t *)(argument1 + 0x60) == 0) {
-    *argument2 = *argument2 & 0xfffffff7;
-  }
-  if (*(int64_t *)(argument1 + 0x68) == 0) {
-    *argument2 = *argument2 & 0xfffffffb;
-  }
-  if (*(int64_t *)(argument1 + 0x70) == 0) {
-    *argument2 = *argument2 & 0xffffff7f;
-  }
-  return;
-}
-}   // namespace f4m_14187f0a0
-
 // @f4 0x14187f140
 // hkbCharacter::ensureDriversSupportCapabilities   hkbcharacter.cpp:207
 #pragma push_macro("g_vectorfConstants")
@@ -1271,23 +1127,6 @@ void hkbCharacter::getOutputSetupInternal(hkbGeneratorOutput::OutputSetup& setup
         setup.m_numAttributes = hkbBehaviorGraph_getNumAttributes(m_behaviorGraph);
 }
 }   // namespace f4m_14187f5f0
-
-// @f4 0x14187f6d0
-// hkbCharacter::refreshOutput   hkbcharacter.cpp:344
-namespace f4m_14187f6e0 {
-struct Object_14187f6e0 {
-    char pad00[0x30];
-    void* pTarget;
-};
-
-void hkbCharacter_allocateOutput(Object_14187f6e0* object);
-
-void hkbCharacter_refreshOutput(Object_14187f6e0* object)
-{
-    if (object->pTarget != 0)
-        hkbCharacter_allocateOutput(object);
-}
-}   // namespace f4m_14187f6e0
 
 // @f4 0x14187f6f0
 // hkbCharacter::filterRigidBodyResults   hkbcharacter.cpp:399

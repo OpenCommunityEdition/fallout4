@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

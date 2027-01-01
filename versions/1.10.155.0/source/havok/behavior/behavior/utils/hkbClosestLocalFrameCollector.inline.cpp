@@ -4,5 +4,6 @@ class __declspec(dllexport) hkLocalFrameCollector;
 class __declspec(dllexport) hkbClosestLocalFrameCollector;
 
 #include "havok/behavior/behavior/utils/hkbclosestlocalframecollector.h"
+#include "havok/common/base/types/geometry/localframe/hklocalframe.h"
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
 

@@ -11,54 +11,6 @@
 #include <emmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14172a9a0
-// BShkbUtils::GraphInspectionFunctor::operator()   bshkbgraphinspection.cpp:464
-namespace f4m_14172a9b0 {
-// Always false (a trivial override).
-bool BShkbUtils_GraphInspectionFunctor_op_call()
-{
-    return false;
-}
-}   // namespace f4m_14172a9b0
-
-// @f4 0x14172a9b0
-// BShkbUtils::GraphInspectionFunctor::operator()   bshkbgraphinspection.cpp:475
-namespace f4m_14172a9c0 {
-// Always true (a trivial override).
-bool BShkbUtils_GraphInspectionFunctor_op_call_2()
-{
-    return true;
-}
-}   // namespace f4m_14172a9c0
-
-// @f4 0x14172a9c0
-// BShkbUtils::GraphInspectionFunctor::operator()   bshkbgraphinspection.cpp:484
-namespace f4m_14172a9d0 {
-// Always true (a trivial override).
-bool BShkbUtils_GraphInspectionFunctor_op_call_3()
-{
-    return true;
-}
-}   // namespace f4m_14172a9d0
-
-// @f4 0x14172a9d0
-// BShkbUtils::GraphInspectionFunctor::operator()   bshkbgraphinspection.cpp:492
-namespace f4m_14172a9e0 {
-// Does nothing (an empty override or callback).
-void BShkbUtils_GraphInspectionFunctor_op_call_4()
-{
-}
-}   // namespace f4m_14172a9e0
-
-// @f4 0x14172a9e0
-// BShkbUtils::GraphInspectionFunctor::ActivateBlenderGeneratorChild   bshkbgraphinspection.cpp:501
-namespace f4m_14172a9f0 {
-// Does nothing (an empty override or callback).
-void BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild()
-{
-}
-}   // namespace f4m_14172a9f0
-
 // @f4 0x14172a9f0
 // BShkbUtils::SearchAllStateMachineChildrenFunctor::operator()   bshkbgraphinspection.cpp:511
 namespace f4m_14172aa00 {
@@ -626,91 +578,6 @@ foundState:
 }
 }   // namespace f4m_14172b210
 
-// @f4 0x14172c820
-// <lambda_56a6ebab5bc325cac3b1a496b055b523>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14172c830 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_56a6ebab_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_14172c830
-
-// @f4 0x14172c8b0
-// <lambda_ccf6d39877a889adac42980316eb3f27>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14172c8c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ccf6d398_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14172c8c0
-
-// @f4 0x14172c900
-// <lambda_ccf6d39877a889adac42980316eb3f27>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14172c910 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ccf6d398(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14172c910
-
 // @f4 0x14172cbf0
 // BSScrapArray<BShkbUtils::StateRecursionData>::~BSScrapArray<BShkbUtils::StateRecursionData>
 namespace f4m_14172cc00 {
@@ -769,15 +636,3 @@ uint32_t hkbUtils_convertInternalIdToInternalId(VirtualObject *first, VirtualObj
   return value;
 }
 }   // namespace f4m_14172cdd0
-
-// @f4 0x142ae1390
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ae13a0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ae13a0

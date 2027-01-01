@@ -189,20 +189,6 @@ void hknpTriangleShape::setVertices(const hkVector4f& a, const hkVector4f& b, co
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14151e9a0
-// hknpTriangleShape::calcSize   hknptriangleshape.cpp:86
-namespace f4m_14151e9b0 {
-struct Obj_14151e9b0
-{
-    int hknpTriangleShape_calcSize();
-};
-
-int Obj_14151e9b0::hknpTriangleShape_calcSize()
-{
-    return 0xf0;
-}
-}   // namespace f4m_14151e9b0
-
 // @f4 0x14151e9b0
 // hknpTriangleShape::buildMassProperties   hknptriangleshape.cpp:53
 namespace f4m_14151e9c0 {

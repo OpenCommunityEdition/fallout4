@@ -3,17 +3,24 @@
 struct __declspec(dllexport) AMMO_SAVE_DATA;
 class __declspec(dllexport) TESAmmo;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bshavok/bhkutilfunctions.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 

@@ -9,6 +9,9 @@ class __declspec(dllexport) TargetEntry;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) bhkWorld;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -18,16 +21,29 @@ class __declspec(dllexport) bhkWorld;
 #include "bscore/bstscrapset.h"
 #include "bscore/bstsmallarray.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
+#include "bshavok/bhkttnode.h"
 #include "bshavok/bhkworld.h"
+#include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/havok/bgszonetargetlistener.h"
 #include "shared/havok/testraplistener.local.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template unsigned int AddUnique<hknpBodyId, BSTSmallArrayHeapAllocator<4>>(BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>> &, hknpBodyId const &);
 template void BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::ConstructItems<ActiveTriggers::TrapTriggerInfo const &>(unsigned int, unsigned int, ActiveTriggers::TrapTriggerInfo const &);
@@ -76,6 +92,7 @@ template void BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::Cl
 template void BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBody const *, BSTObjectArenaScrapAlloc, 32>::End() const;
+template unsigned int bhkTTNode<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::GetFlags(unsigned int) const;
 template unsigned int BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<ActiveTriggers::TrapTriggerInfo>);
 template bool BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::InitialReserve(unsigned int);
 template void BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);

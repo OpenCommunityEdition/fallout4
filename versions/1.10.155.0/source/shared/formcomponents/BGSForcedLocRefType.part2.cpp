@@ -23,16 +23,3 @@ void BGSForcedLocRefType_InitComponent(S* self, void* p)
     self->f8 = dynamic_cast<BGSLocationRefType*>(f);
 }
 }   // namespace f4m_140049dc0
-
-// @f4 0x140049e30
-// BGSForcedLocRefType::CopyComponent   bgsforcedlocreftype.cpp:79
-namespace f4m_140049e30 {
-void BGSForcedLocRefType_CopyComponent(void* self, void* arg)
-{
-    void** vt = *(void***)arg;
-    uint32_t r = ((uint32_t (*)(void*))vt[1])(arg);
-    if (r == 0x524c4643) {
-        *(void**)((char*)self + 8) = *(void**)((char*)arg + 8);
-    }
-}
-}   // namespace f4m_140049e30

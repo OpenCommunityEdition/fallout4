@@ -1,16 +1,10 @@
 {
 "2": {
-"?BSAwardsSystemUtility_ctor@f4m_141482080@@YAXPEAUConstructedObject@1@@Z": "??0BSAwardsSystemUtility@@IEAA@XZ",
 "?BSAwardsSystemUtility_dtor@f4m_1414821a0@@YAXPEAXH@Z": "??1BSAwardsSystemUtility@@UEAA@XZ",
 "?BSSteamAwardsSystemUtility_DoClearAward@BSSteamAwardsSystemUtility@f4m_1414820c0@@QEAAXI@Z": "?DoClearAward@BSSteamAwardsSystemUtility@@EEAAXH@Z",
-"?BSSteamAwardsSystemUtility_DoDestroy@f4m_141482120@@YAXPEAVBSSteamAwardsSystemUtility@1@@Z": "?DoDestroy@BSSteamAwardsSystemUtility@@EEAAXXZ",
-"?BSSteamAwardsSystemUtility_DoGetUltimateAwardEarned@f4m_141482190@@YA_NPEBVBSSteamAwardsSystemUtility@1@@Z": "?DoGetUltimateAwardEarned@BSSteamAwardsSystemUtility@@EEBA_NXZ",
-"?BSSteamAwardsSystemUtility_DoInitialize@f4m_1414820b0@@YAXPEAVBSSteamAwardsSystemUtility@1@@Z": "?DoInitialize@BSSteamAwardsSystemUtility@@EEAAXXZ",
 "?BSSteamAwardsSystemUtility_DoUnlockAward@f4m_141482130@@YAXHH@Z": "?DoUnlockAward@BSSteamAwardsSystemUtility@@EEAAXH@Z",
-"?BSSteamAwardsSystemUtility_ctor@f4m_141482080@@YAPEAUConstructedObject@1@PEAU21@@Z": "??0BSSteamAwardsSystemUtility@@QEAA@XZ",
 "?BSSteamAwardsSystemUtility_scalar_deleting_destructor@f4m_1414821a0@@YAPEAXPEAXH@Z": "??_EBSSteamAwardsSystemUtility@@UEAAPEAXI@Z",
 "?BSsprintf@f4m_141482130@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
-"?DAT_142db63a8@f4m_141482080@@3DB": "??_7BSSteamAwardsSystemUtility@@6B@",
 "?DAT_142db63e0@f4m_141482130@@3QBDB": "??_C@_0BF@POGFBGBH@NEW_ACHIEVEMENT_?$CFd_0?$AA@",
 "?DAT_1438cc980@f4m_1414821a0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1414821a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

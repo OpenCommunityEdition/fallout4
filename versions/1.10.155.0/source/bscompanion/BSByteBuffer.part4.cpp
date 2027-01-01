@@ -103,15 +103,6 @@ uint32_t BSByteBuffer_Write(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_141b0a730
 
-// @f4 0x141b0a780
-// BSByteBuffer::Clear   bsbytebuffer.cpp:85
-namespace f4m_141b0a790 {
-void BSByteBuffer_Clear(void* self)
-{
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x28) = 0;
-}
-}   // namespace f4m_141b0a790
-
 // @f4 0x141b0a790
 // BSByteBuffer::CopyDataTo   bsbytebuffer.cpp:93
 namespace f4m_141b0a7a0 {

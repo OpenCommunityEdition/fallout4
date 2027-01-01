@@ -8,8 +8,10 @@ class __declspec(dllexport) BSScrapArrayAllocator;
 class __declspec(dllexport) BSReadWriteLock;
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -20,7 +22,9 @@ class __declspec(dllexport) BSReadWriteLock;
 #include "bscore/bstsmallarray.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.local.h"

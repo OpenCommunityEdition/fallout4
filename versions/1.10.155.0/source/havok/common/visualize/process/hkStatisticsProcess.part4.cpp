@@ -30,20 +30,6 @@ int64_t hkStatisticsProcess_create(uint64_t argument1)
 }
 }   // namespace f4m_141a8f8a0
 
-// @f4 0x141a8f8f0
-// hkStatisticsProcess::registerProcess   hkstatisticsprocess.cpp:30
-namespace f4m_141a8f900 {
-extern int hkStatisticsProcess_m_tag;
-extern void* hkSingleton_s_instance;
-int hkProcessFactory_registerProcess(void*, const char*, void (*)());
-void hkStatisticsProcess_create();
-
-void hkStatisticsProcess_registerProcess()
-{
-    hkStatisticsProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_s_instance, "Statistics", hkStatisticsProcess_create);
-}
-}   // namespace f4m_141a8f900
-
 // @f4 0x141a905f0
 // hkMonitorStreamStringMap::~hkMonitorStreamStringMap
 namespace f4m_141a90600 {

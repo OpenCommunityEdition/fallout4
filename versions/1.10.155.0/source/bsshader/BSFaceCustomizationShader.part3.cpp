@@ -249,38 +249,6 @@ void BSFaceCustomizationShader::BSFaceCustomizationShader_RestoreTechnique(uint3
 }
 }   // namespace f4m_142883f20
 
-// @f4 0x142884080
-// BSFaceCustomizationShader::SetupMaterial   bsfacecustomizationshader.cpp:191
-namespace f4m_142884090 {
-class BSShaderMaterial;
-
-class BSFaceCustomizationShader {
-public:
-    virtual void SetupMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSFaceCustomizationShader::SetupMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_142884090
-
-// @f4 0x142884090
-// BSFaceCustomizationShader::RestoreMaterial   bsfacecustomizationshader.cpp:200
-namespace f4m_1428840a0 {
-class BSShaderMaterial;
-
-class BSFaceCustomizationShader {
-public:
-    virtual void RestoreMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSFaceCustomizationShader::RestoreMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_1428840a0
-
 // @f4 0x1428840a0
 // BSFaceCustomizationShader::SetupGeometry   bsfacecustomizationshader.cpp:207
 namespace f4m_1428840b0 {
@@ -427,52 +395,6 @@ void BSFaceCustomizationShader::BSFaceCustomizationShader_SetupGeometry() {
   }
 }
 }   // namespace f4m_1428840b0
-
-// @f4 0x1428843e0
-// BSFaceCustomizationShader::RestoreGeometry   bsfacecustomizationshader.cpp:263
-namespace f4m_1428843f0 {
-class BSRenderPass;
-
-class BSFaceCustomizationShader {
-public:
-    virtual void RestoreGeometry(BSRenderPass* currentPass);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSFaceCustomizationShader::RestoreGeometry(BSRenderPass* currentPass)
-{
-}
-}   // namespace f4m_1428843f0
-
-// @f4 0x1428843f0
-// BSFaceCustomizationShader::GetShaderDeclFromID   bsfacecustomizationshader.cpp:80
-namespace f4m_142884400 {
-// Returns zero.
-int BSFaceCustomizationShader_GetShaderDeclFromID() { return 0; }
-}   // namespace f4m_142884400
-
-// @f4 0x142884400
-// BSFaceCustomizationShader::GetTechniqueName   bsfacecustomizationshader.cpp:276
-namespace f4m_142884410 {
-void BSsprintf(void* buffer, uint32_t size, const char* text);
-
-// Writes "BSFaceCustomization" into the buffer.
-void BSFaceCustomizationShader_GetTechniqueName(void* unused1, void* unused2, void* buffer, uint32_t size)
-{
-    BSsprintf(buffer, size, "BSFaceCustomization");
-}
-}   // namespace f4m_142884410
-
-// @f4 0x142884420
-// BSFaceCustomizationShader::GetTechniqueCount   bsfacecustomizationshader.cpp:285
-namespace f4m_142884430 {
-// mov eax, 1. // src: reasoned name
-
-int BSFaceCustomizationShader_GetTechniqueCount(void)
-{
-    return 1;
-}
-}   // namespace f4m_142884430
 
 // @f4 0x142884430
 // BSFaceCustomizationShader::`scalar deleting destructor'

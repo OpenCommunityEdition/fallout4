@@ -11,36 +11,6 @@
 #include <windows.h>
 #include "BSSpinLock.h"
 
-// @f4 0x141db5320
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_141db5330 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_141db5330
-
-// @f4 0x141db5340
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141db5350 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_141db5350
-
 // @f4 0x141db5f60
 // bhkRagdollPenetrationUtil::ResetSystems   bhkragdollpenetrationutil.cpp:496
 namespace f4m_141db5f70 {
@@ -1040,74 +1010,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_141db7520
 
-// @f4 0x141db7c30
-// hkaNpRagdollPenetrationDetector::Output::~Output
-namespace f4m_141db7c40 {
-// src: reasoned name unknown; kept as the placeholder.
-
-struct Elem141db7c40;
-void hkaNpRagdollPenetrationDetector_BonePenetration_dtor(Elem141db7c40* elem);
-
-// Element of 0x30 bytes whose destructor is hkaNpRagdollPenetrationDetector_BonePenetration_dtor.
-struct Elem141db7c40 {
-    uint8_t unk00[0x30];
-
-    ~Elem141db7c40() { hkaNpRagdollPenetrationDetector_BonePenetration_dtor(this); }
-};
-
-// Global heap allocator; the fifth virtual frees a buffer of a given byte size.
-struct Allocator141db7c40 {
-    virtual ~Allocator141db7c40();
-    virtual void* BlockAlloc(int32_t numBytes);
-    virtual void BlockFree(void* p, int32_t numBytes);
-    virtual void* BufAlloc(int32_t& reqNumBytes);
-    virtual void BufFree(void* p, int32_t numBytes);
-};
-
-extern Allocator141db7c40 hkContainerHeapAllocator_s_alloc;
-
-// Runs the destructors of count elements, last first.
-template <typename T>
-inline void DestructRange(T* t, int32_t count)
-{
-    for (int32_t i = count - 1; i >= 0; i--) {
-        t[i].~T();
-    }
-}
-
-// Array with data pointer, signed count and capacity; the capacity's top bit marks memory it does not own.
-struct Array141db7c40 {
-    Elem141db7c40* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-
-    void Clear()
-    {
-        DestructRange(data, size);
-        size = 0;
-    }
-
-    int32_t GetCapacity() const { return capacityAndFlags & 0x3fffffff; }
-
-    void ClearAndDeallocate(Allocator141db7c40& alloc)
-    {
-        Clear();
-        if ((capacityAndFlags & 0x80000000) == 0) {
-            alloc.BufFree(data, GetCapacity() * (int32_t)sizeof(Elem141db7c40));
-        }
-        data = 0;
-        capacityAndFlags = 0x80000000;
-    }
-
-    void hkaNpRagdollPenetrationDetector_Output_dtor();
-};
-
-void Array141db7c40::hkaNpRagdollPenetrationDetector_Output_dtor()
-{
-    ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
-}
-}   // namespace f4m_141db7c40
-
 // @f4 0x141db7dd0
 // `anonymous namespace'::hknpRagdollPenetrationHitCollector::operator delete   bhkragdollpenetrationutil.cpp:392
 namespace f4m_141db7de0 {
@@ -1475,32 +1377,3 @@ void hknpRagdollPenetrationHitCollector::addHit(const hknpCollisionResult& hit)
     hknpClosestHitCollector::addHit(hit);
 }
 }   // namespace f4m_141db8c40
-
-// @f4 0x142af8580
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af8590 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af8590
-
-// @f4 0x142af85a0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af85b0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1465442b4;
-extern float DAT_1465442b8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1465442b4 = fBS2HkScaleSC_f;
-	DAT_1465442b8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af85b0

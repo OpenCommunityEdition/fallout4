@@ -11,11 +11,8 @@
 "3": {
 "??$GetChunkDataStructStream@UBGSDualCastDataDEF@f4m_14006b6a0@@@TESFile@f4m_14006b6a0@@QEAA_NAEAUBGSDualCastDataDEF@1@@Z": "??$GetChunkDataStructStream@UBGSDualCastDataDEF@@@TESFile@@QEAA_NAEAUBGSDualCastDataDEF@@@Z",
 "??_7?$ConcreteFormFactory@VBGSDualCastData@f4m_142b52ae0@@$0IF@@f4m_142b52ae0@@6B@": "??_7?$ConcreteFormFactory@VBGSDualCastData@@$0IF@@@6B@",
-"??_7BGSDualCastData@f4m_14006b670@@6B@": "??_7BGSDualCastData@@6B@",
 "?BGSDualCastData_InitItemImpl@f4m_14006b870@@YAXPEAUBGSDualCastData@1@@Z": "?InitItemImpl@BGSDualCastData@@UEAAXXZ",
 "?BGSDualCastData_ctor@f4m_14006b620@@YAPEAUObject@1@PEAU21@@Z": "??0BGSDualCastData@@QEAA@XZ",
-"?BGSDualCastData_dtor@f4m_14006b670@@YAPEAXPEAVBGSDualCastData@1@@Z": "??1BGSDualCastData@@UEAA@XZ",
-"?BGSDualCastData_scalar_deleting_destructor@f4m_14006c210@@YAPEAUS@1@PEAU21@I@Z": "??_EBGSDualCastData@@UEAAPEAXI@Z",
 "?DAT_142c4d8a8@f4m_14006b620@@3PAPEAXA": "??_7BGSDualCastData@@6B@",
 "?DAT_142c4dc38@f4m_1429a3010@@3PAPEAXA": "??_7?$ConcreteObjectFormFactory@VBGSDualCastData@@$0IF@$0FP@$01@@6B@",
 "?DAT_1436cb140@f4m_14006b870@@3PAEA": "??_R0?AVTESForm@@@8",

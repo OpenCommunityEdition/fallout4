@@ -10,12 +10,14 @@ SettingT<INISettingCollection> fMaxCollisionTimeSC("fMaxCollisionTime:Pathfindin
 SettingT<INISettingCollection> bFacePathVectorSC("bFacePathVector:Pathfinding", true);
 SettingT<INISettingCollection> fSlowDownMultiplierSC("fSlowDownMultiplier:Pathfinding", 0.5f);
 
-void MovementPlannerArbiter::SetDataTracker(IMovementAgentDataTracker<IMovementPlannerAgent, MovementPlannerAgentReturnDataSmallDelta> &arTracker) {
+void MovementPlannerArbiter::SetDataTracker(IMovementAgentDataTracker<IMovementPlannerAgent,
+                                            MovementPlannerAgentReturnDataSmallDelta> &arTracker) {
     pDataTracker = &arTracker;
 }
 
 namespace {
 
-VelocitySample::VelocitySample(float afHeading, float afSpeed, bool abCheckObstacles) : fHeading(afHeading), fSpeed(afSpeed), bCheckObstacles(abCheckObstacles) {}
+VelocitySample::VelocitySample(float afHeading, float afSpeed, bool abCheckObstacles) : fHeading(afHeading), fSpeed(afSpeed),
+                               bCheckObstacles(abCheckObstacles) {}
 
 }  // namespace

@@ -322,26 +322,3 @@ void hclTransformSet::updateInverseTransposesGeneric(hkBitField& transformsToUpd
     }
 }
 }   // namespace f4m_141e19cf0
-
-// @f4 0x141e19de0
-// hclTransformSet::notifyBeginAccess   hcltransformset.cpp:73
-namespace f4m_141e19df0 {
-// A four-byte result returned through memory.
-struct Result_141e19df0
-{
-    Result_141e19df0(uint32_t value) : value(value) {}
-
-    uint32_t value;
-};
-
-struct Object_141e19df0
-{
-    Result_141e19df0 hclTransformSet_notifyBeginAccess();
-};
-
-// Always returns 0.
-Result_141e19df0 Object_141e19df0::hclTransformSet_notifyBeginAccess()
-{
-    return Result_141e19df0(0);
-}
-}   // namespace f4m_141e19df0

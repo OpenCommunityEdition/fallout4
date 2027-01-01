@@ -252,41 +252,6 @@ void ResourceHolder::Render_FileImageSource_dtor()
 }
 }   // namespace f4m_142423400
 
-// @f4 0x142423420
-// Scaleform::Render::ImageScanlineBufferImpl::~ImageScanlineBufferImpl   render_imagefileutil.cpp:184
-namespace f4m_142423430 {
-class DispatchInterface142423430_17 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-
-void Render_ImageScanlineBufferImpl_dtor(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x38);
-    if (value1 == 0) {
-        return;
-    }
-    const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    reinterpret_cast<DispatchInterface142423430_17*>(value2)->Invoke(value3);
-    return;
-}
-}   // namespace f4m_142423430
-
 // @f4 0x142423450
 // Scaleform::Render::FileImageSource::`scalar deleting destructor'
 namespace f4m_142423460 {
@@ -780,46 +745,3 @@ Texture* MemoryBufferImage::GetTexture(TextureManager* pmanager)
 }
 }}
 }   // namespace f4m_1424235b0
-
-// @f4 0x1424237c0
-// Scaleform::Render::FileImageSource::seekFileToDecodeStart   render_imagefileutil.cpp:40
-namespace f4m_1424237d0 {
-struct Target_1424237d0
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual uint64_t v15(uint64_t key, int arg);
-};
-
-struct Owner_1424237d0
-{
-    bool Render_FileImageSource_seekFileToDecodeStart();
-
-    char pad[0x20];
-    Target_1424237d0* target;   // 0x20
-    uint64_t key;               // 0x28
-};
-
-bool Owner_1424237d0::Render_FileImageSource_seekFileToDecodeStart()
-{
-    if (target)
-    {
-        if (target->v15(key, 0) == key)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_1424237d0

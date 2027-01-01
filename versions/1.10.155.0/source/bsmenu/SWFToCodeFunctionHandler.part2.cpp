@@ -3,20 +3,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142110080
-// SWFToCodeFunctionHandler::~SWFToCodeFunctionHandler   swftocodefunctionhandler.cpp:27
-namespace f4m_142110090 {
-struct DispatchObject142110090 { const void* dispatch; };
-extern const char DAT_142d274e0[];
-void Scaleform_RefCountImplCore_dtor(DispatchObject142110090* self);
-
-void SWFToCodeFunctionHandler_dtor(DispatchObject142110090* self)
-{
-    self->dispatch = DAT_142d274e0;
-    Scaleform_RefCountImplCore_dtor(self);
-}
-}   // namespace f4m_142110090
-
 // @f4 0x1421100a0
 // SWFToCodeFunctionHandler::RegisterCodeObject   swftocodefunctionhandler.cpp:34
 namespace f4m_1421100b0 {
@@ -155,28 +141,6 @@ void SWFToCodeFunctionHandler_UnregisterCodeObject(void* apArg1, Object* apArg2)
     }
 }
 }   // namespace f4m_142110220
-
-// @f4 0x142110360
-// SWFToCodeFunctionHandler::MapCodeObjectFunctions   swftocodefunctionhandler.cpp:84
-namespace f4m_142110370 {
-class ButtonBarMenu;
-
-// src: RTTI (slot 2 of ButtonBarMenu's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void SWFToCodeFunctionHandler_MapCodeObjectFunctions(ButtonBarMenu* object)
-{
-}
-}   // namespace f4m_142110370
-
-// @f4 0x142110370
-// SWFToCodeFunctionHandler::Call   swftocodefunctionhandler.cpp:93
-namespace f4m_142110380 {
-class ButtonBarMenu;
-
-// src: RTTI (slot 1 of ButtonBarMenu's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void SWFToCodeFunctionHandler_Call(ButtonBarMenu* object)
-{
-}
-}   // namespace f4m_142110380
 
 // @f4 0x142110380
 // SWFToCodeFunctionHandler::MapCodeMethodToASFunction   swftocodefunctionhandler.cpp:71

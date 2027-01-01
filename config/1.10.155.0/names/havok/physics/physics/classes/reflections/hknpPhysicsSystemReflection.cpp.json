@@ -15,11 +15,9 @@
 "?hkClass_ctor@f4m_142ae5840@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkReferencedObjectClass_f@f4m_142ae5840@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hknpPhysicsSystemDataClass_Members@f4m_142ae5840@@3PAEA": "hknpPhysicsSystemDataClass_Members",
-"?hknpPhysicsSystemDataClass_f@f4m_1419b5f30@@3PAEA": "?hknpPhysicsSystemDataClass@@3VhkClass@@B",
 "?hknpPhysicsSystemDataClass_f@f4m_142ae5840@@3PAEA": "?hknpPhysicsSystemDataClass@@3VhkClass@@B",
 "?hknpPhysicsSystemDataTypeInfo_f@f4m_142ae58b0@@3PEBDEB": "?hknpPhysicsSystemDataTypeInfo@@3VhkTypeInfo@@B",
 "?hknpPhysicsSystemData_ctor@f4m_1419b5f40@@YAXPEAX@Z": "??0hknpPhysicsSystemData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpPhysicsSystemData_staticClass@f4m_1419b5f30@@YAPEAXXZ": "?staticClass@hknpPhysicsSystemData@@SAAEBVhkClass@@XZ",
 "?init_hknpPhysicsSystemDataClass@f4m_142ae5840@@YAXXZ": "`dynamic initializer for 'hknpPhysicsSystemDataClass''",
 "?init_hknpPhysicsSystemDataTypeInfo@f4m_142ae58b0@@YAXXZ": "`dynamic initializer for 'hknpPhysicsSystemDataTypeInfo''"
 }

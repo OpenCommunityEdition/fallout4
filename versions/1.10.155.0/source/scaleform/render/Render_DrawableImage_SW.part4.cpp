@@ -5,56 +5,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1423fb4e0
-// Scaleform::Render::ImageSwizzlerContext::ImageSwizzlerContext   render_image.h:734
-namespace f4m_1423fb4f0 {
-struct Obj_1423fb4f0 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    void* unk20;
-    void* unk28;
-};
-
-extern "C" Obj_1423fb4f0* Render_ImageSwizzlerContext_ctor(Obj_1423fb4f0* self, void* arg1, void* arg2)
-{
-    self->unk00 = arg1;
-    self->unk10 = arg2;
-    self->unk08 = nullptr;
-    self->unk18 = 0;
-    self->unk20 = nullptr;
-    self->unk28 = nullptr;
-    void** vtable = *reinterpret_cast<void***>(arg1);
-    typedef void (*VFunc)(void*, Obj_1423fb4f0*);
-    VFunc func = reinterpret_cast<VFunc>(vtable[1]);
-    func(arg1, self);
-    return self;
-}
-}   // namespace f4m_1423fb4f0
-
-// @f4 0x1423fb950
-// Scaleform::Render::PerlinGenerator::CosInterpolate   render_drawableimage_sw.cpp:777
-namespace f4m_1423fb960 {
-extern const float DAT_142c48d60;  // 1.0f
-extern const float DAT_142c4b1a0;  // 0.5f
-
-// Interpolator that eases between two values along half a cosine wave.
-class CosineInterpolator
-{
-public:
-    float Interpolate(float from, float to, float t) const;
-};
-
-// src: reasoned name (blend weight (1 - cos(t * pi)) / 2 between from and to).
-float CosineInterpolator::Interpolate(float from, float to, float t) const
-{
-    float weight = (DAT_142c48d60 - cosf(t * 3.14159265f)) * DAT_142c4b1a0;
-    return (DAT_142c48d60 - weight) * from + weight * to;
-}
-}   // namespace f4m_1423fb960
-
 // @f4 0x1423fb9d0
 // Scaleform::Render::DICommand_Clear::ExecuteSW   render_drawableimage_sw.cpp:51
 namespace f4m_1423fb9e0 {
@@ -3078,38 +3028,6 @@ void Render_DICommand_SetPixels_ExecuteSW(RegionFill* fill, ImageHolder* holder,
         *fill->result = true;
 }
 }   // namespace f4m_1423fed00
-
-// @f4 0x1423ff150
-// Scaleform::Render::ImageSwizzlerContext::GetPixelInScanline   render_image.h:749
-namespace f4m_1423ff160 {
-struct Object;
-class Type1_0;
-
-struct Object
-{
-	Type1_0* p0;
-};
-
-class Type1_0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5(unsigned __int64, Object*, unsigned int);
-};
-
-
-
-unsigned __int64 Render_ImageSwizzlerContext_GetPixelInScanline(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
-{
-	apThis->p0->V5(auiArg1, apThis, (unsigned int)auiArg2);
-	return auiArg1;
-}
-}   // namespace f4m_1423ff160
 
 // @f4 0x1423ff1a0
 // Scaleform::Render::PerlinGenerator::InterpolatedNoise   render_drawableimage_sw.cpp:729

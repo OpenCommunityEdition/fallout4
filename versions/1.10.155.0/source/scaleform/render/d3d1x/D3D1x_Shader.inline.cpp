@@ -1,9 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for D3D1x_Shader.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace D3D1x { struct __declspec(dllexport) FragShader; } } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) SourceFormatHash; } }
+namespace Scaleform { namespace Render { namespace D3D1x { struct __declspec(dllexport) VertexShader; } } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) ShaderManager; } } }
 
 #include <d3d11.h>
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/d3d1x/d3d1x_shader.h"

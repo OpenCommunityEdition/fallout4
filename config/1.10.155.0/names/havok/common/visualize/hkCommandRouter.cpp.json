@@ -9,7 +9,6 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_141a91d30@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMultiMap_insert@f4m_141a91760@@YAXPEAUTarget_141a91760@1@EPEAUSource_141a91760@1@@Z": "?insert@?$hkMultiMap@_K_KU?$hkMultiMapOperations@_K@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z",
 "?hkReplayStreamReader_dtor@f4m_141a91c60@@YAPEAXPEAUObject@1@@Z": "??1hkReplayStreamReader@@UEAA@XZ",
-"?hkReplayStreamReader_isOk@f4m_141a91ef0@@YAPEAXPEAUObject@1@PEAX@Z": "?isOk@hkReplayStreamReader@@UEBA?AVhkBool@@XZ",
 "?hkReplayStreamReader_op_delete@f4m_141a91d30@@YAXPEAUGameObject@1@_K@Z": "??3hkReplayStreamReader@@SAXPEAX_K@Z",
 "?hkReplayStreamReader_op_new@f4m_141a91d00@@YAX_K@Z": "??2hkReplayStreamReader@@SAPEAX_K@Z",
 "?hkString_memCpy@f4m_141a91f20@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",

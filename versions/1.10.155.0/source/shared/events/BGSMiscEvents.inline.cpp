@@ -36,9 +36,14 @@ class __declspec(dllexport) BGSServedTime;
 class __declspec(dllexport) BGSStartQuestEvent;
 class __declspec(dllexport) BGSTrespassEvent;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventautoregister.h"
 

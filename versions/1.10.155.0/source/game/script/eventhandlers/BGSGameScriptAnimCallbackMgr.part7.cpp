@@ -854,32 +854,6 @@ extern "C" void GameScript_GetEventSources(uint32_t id, Cls_1412cc130* self)
 }
 }   // namespace f4m_1412cc130
 
-// @f4 0x1412cc190
-// GameScript::`anonymous namespace'::SendEventFunctor   bgsgamescriptanimcallbackmgr.cpp:158
-namespace f4m_1412cc1a0 {
-void Internal_AnimationEventCallback_Send(void* ptr);
-
-int32_t GameScript_SendEventFunctor(void* unused, const void** value)
-{
-    if (*value != nullptr)
-        Internal_AnimationEventCallback_Send(const_cast<void*>(*value));
-    return 1;
-}
-}   // namespace f4m_1412cc1a0
-
-// @f4 0x1412cc1c0
-// GameScript::`anonymous namespace'::GraphDeadFunctor   bgsgamescriptanimcallbackmgr.cpp:169
-namespace f4m_1412cc1d0 {
-void Internal_AnimationEventCallback_SendGraphDead(void* ptr);
-
-int32_t GameScript_GraphDeadFunctor(void* unused, const void** value)
-{
-    if (*value != nullptr)
-        Internal_AnimationEventCallback_SendGraphDead(const_cast<void*>(*value));
-    return 1;
-}
-}   // namespace f4m_1412cc1d0
-
 // @f4 0x1412cc210
 // <lambda_3dbd811ff149bd5578ab6a4d127170a7>::operator()   bgsgamescriptanimcallbackmgr.cpp:358
 namespace f4m_1412cc220 {
@@ -1225,117 +1199,6 @@ uint32_t lambda_c20c7763_op_call(char* arg0, char* arg1, char* arg2)
 }
 }   // namespace f4m_1412cc5c0
 
-// @f4 0x1412cc650
-// <lambda_af847409908eb0c00274e4428f8b0168>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412cc660 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_af847409_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412cc660
-
-// @f4 0x1412cc6d0
-// <lambda_164938026ceddcc2921dc6a09dfe7c08>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412cc6e0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_16493802_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412cc6e0
-
-// @f4 0x1412cc990
-// <lambda_cdb2ef706f698becf2a1ec504a92de0c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412cc9a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cdb2ef70_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412cc9a0
-
-// @f4 0x1412cc9e0
-// <lambda_cdb2ef706f698becf2a1ec504a92de0c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412cc9f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cdb2ef70(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412cc9f0
-
-// @f4 0x1412cca60
-// <lambda_7188bea6db62a8fe55b43b204050e284>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412cca70 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_7188bea6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1412cca70
-
-// @f4 0x1412cca80
-// <lambda_7188bea6db62a8fe55b43b204050e284>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412cca90 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_7188bea6(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_1412cca90
-
 // @f4 0x1412ccab0
 // BSScript::Internal::BindCObject<TESObjectREFR>   bsscripttypetraitsobject.inl:21
 namespace f4m_1412ccac0 {
@@ -1558,18 +1421,6 @@ char* std_Func_impl_ctor_3(char* p0, char* p1)
     return p0;
 }
 }   // namespace f4m_1412cccb0
-
-// @f4 0x1412cccf0
-// BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)>::BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)><GameScript::`anonymous namespace'::AnimationEventArgu   bstscrapfunction.h:74
-namespace f4m_1412ccd00 {
-void BSCore_CreateThreadScrapFunction(void* apThis);
-
-void* BSTThreadScrapFunction_ctor(void* apThis)
-{
-	BSCore_CreateThreadScrapFunction(apThis);
-	return apThis;
-}
-}   // namespace f4m_1412ccd00
 
 // @f4 0x1412ccd10
 // std::_Callable_base<GameScript::`anonymous namespace'::AnimationEventArguments,0>::_Callable_base<GameScript::`anonymous namespace'::AnimationEventArguments,0><GameScript::`anonymous namespace'::Anima   xrefwrap:317
@@ -3776,23 +3627,6 @@ void Holder::Internal_CachedErrorMessageImpl_dtor_3()
 }
 }   // namespace f4m_1412d0260
 
-// @f4 0x1412d0290
-// std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,   functional:239
-namespace f4m_1412d02a0 {
-void BSFixedString_dtor(void* member);
-extern char DAT_142d8e138[];
-extern char DAT_142ca2068[];
-
-// src: reasoned name (a destructor body written out: stores its own vtable DAT_142d8e138, destroys the member at offset 0x10
-// with BSFixedString_dtor, then restores the base vtable DAT_142ca2068).
-void std_Func_impl_dtor(void** object)
-{
-    object[0] = DAT_142d8e138;
-    BSFixedString_dtor(reinterpret_cast<char*>(object) + 0x10);
-    object[0] = DAT_142ca2068;
-}
-}   // namespace f4m_1412d02a0
-
 // @f4 0x1412d03a0
 // GameScript::`anonymous namespace'::CleanupCallbacksFunctor::~CleanupCallbacksFunctor
 namespace f4m_1412d03b0 {
@@ -4189,43 +4023,6 @@ CachedErrorMessageImpl1412d1220* CachedErrorMessageImpl1412d1220::ScalarDeleting
 }
 }   // namespace f4m_1412d1220
 
-// @f4 0x1412d1280
-// std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,
-namespace f4m_1412d1290 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142ca2068[];
-extern unsigned char DAT_142d8e138[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*, int);
-
-void* std_Func_impl_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d8e138;
-    BSFixedString_dtor(&apArg1->m10, apArg2);
-    apArg1->m0 = DAT_142ca2068;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1412d1290
-
 // @f4 0x1412d27e0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_3dbd811ff149bd5578ab6a4d127170a7> >::GetErrorMsg   bsscripterrorlogger.h:164
 namespace f4m_1412d27f0 {
@@ -4418,109 +4215,6 @@ AnimationEventFuncImpl* std_Func_impl_Copy(const AnimationEventFuncImpl* self, v
 }
 }   // namespace f4m_1412d4220
 
-// @f4 0x1412d42b0
-// std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,   functional:239
-namespace f4m_1412d42c0 {
-// src: RTTI. std::_Func_impl<std::_Callable_obj<AnimationEventArguments>, BSTThreadScrapSTLAllocator<void>, ...>,
-// virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
-// the block back to the thread scrap heap).
-
-extern int DAT_1438cce00;           // MemoryManager singleton init state
-extern char DAT_1438cc980;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
-void ScrapHeap_Deallocate(void* heap, void* block);
-
-struct BSTThreadScrapSTLAllocator
-{
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
-    template <class T> void destroy(T* object) { object->~T(); }
-    void deallocate(void* block, size_t)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&DAT_1438cc980), block);
-    }
-    int state;   // set by the default constructor; copies leave it unset
-};
-
-struct AnimationEventArgumentsFuncImpl
-{
-    virtual AnimationEventArgumentsFuncImpl* _Copy(void* where) = 0;
-    virtual AnimationEventArgumentsFuncImpl* _Move(void* where) = 0;
-    virtual int _Do_call() = 0;
-    virtual const void* _Target_type() const = 0;
-    virtual void _Delete_this(bool deallocate);
-    virtual ~AnimationEventArgumentsFuncImpl() {}
-
-    void* callee;
-    BSTThreadScrapSTLAllocator allocator;
-};
-
-void AnimationEventArgumentsFuncImpl::_Delete_this(bool deallocate)
-{
-    BSTThreadScrapSTLAllocator al = allocator;
-    al.destroy(this);
-    if (deallocate)
-        al.deallocate(this, 1);
-}
-}   // namespace f4m_1412d42c0
-
-// @f4 0x1412d4310
-// std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,   functional:239
-namespace f4m_1412d4320 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void GameScript_AnimationEventArguments_op_call(void*);
-
-void std_Func_impl_Do_call(Object* apArg1)
-{
-    GameScript_AnimationEventArguments_op_call(&apArg1->m8);
-}
-}   // namespace f4m_1412d4320
-
-// @f4 0x1412d4320
-// std::_Callable_base<GameScript::`anonymous namespace'::AnimationEventArguments,0>::_Get   xrefwrap:326
-namespace f4m_1412d4330 {
-// Returns the object it was given (src: reasoned name).
-void* std_Callable_base_Get(void* object)
-{
-    return object;
-}
-}   // namespace f4m_1412d4330
-
-// @f4 0x1412d4330
-// std::_Callable_base<GameScript::`anonymous namespace'::AnimationEventArguments,0>::_Get   xrefwrap:321
-namespace f4m_1412d4340 {
-// Returns the object it was given (src: reasoned name).
-void* std_Callable_base_Get_2(void* object)
-{
-    return object;
-}
-}   // namespace f4m_1412d4340
-
-// @f4 0x1412d4340
-// std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,   functional:239
-namespace f4m_1412d4350 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* std_Func_impl_Get(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1412d4350
-
 // @f4 0x1412d4350
 // std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,   functional:239
 namespace f4m_1412d4360 {
@@ -4581,70 +4275,6 @@ AnimationEventFuncImpl* std_Func_impl_Move(const AnimationEventFuncImpl* self, v
 }
 }   // namespace f4m_1412d4360
 
-// @f4 0x1412d4470
-// std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,   functional:239
-namespace f4m_1412d4480 {
-// src: reasoned name
-
-extern unsigned char DAT_14380af50[];
-
-void* std_Func_impl_Target_type()
-{
-    return DAT_14380af50;
-}
-}   // namespace f4m_1412d4480
-
-// @f4 0x1412d4480
-// BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std   bstscrapstlallocator.h:105
-namespace f4m_1412d4490 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-class ScrapAllocator;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
-
-void* BSTThreadScrapSTLAllocator_allocate(ScrapAllocator*, size_t count)
-{
-    const size_t bytes = count * 40;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    return ScrapHeap_Allocate(heap, bytes, 8);
-}
-}   // namespace f4m_1412d4490
-
-// @f4 0x1412d4510
-// BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::`anonymous namespace'::AnimationEventArguments,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std   bstscrapstlallocator.h:114
-namespace f4m_1412d4520 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-class ScrapAllocator;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
-
-void BSTThreadScrapSTLAllocator_deallocate(ScrapAllocator*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    ScrapHeap_Deallocate(heap, block);
-}
-}   // namespace f4m_1412d4520
-
 // @f4 0x142ad23b0
 // GameScript::`anonymous namespace'::`dynamic initializer for 'sOnAnimationEventC''   bgsgamescriptanimcallbackmgr.cpp:26
 namespace f4m_142ad23c0 {
@@ -4679,23 +4309,6 @@ int GameScript_init_sOnAnimationEventUnregisteredC()
 }
 }   // namespace f4m_142ad23f0
 
-// @f4 0x142ad24a0
-// ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
-namespace f4m_142ad24b0 {
-struct BSFixedString;
-extern BSFixedString sUserFlagConditional_f;
-void BSFixedString_ctor_3(BSFixedString* string, const char* text);
-void ScriptShared_destroy_sUserFlagConditional();
-int atexit_f(void (*function)());
-
-// Builds the global "conditional" string and schedules its release.  src: STRING "conditional"
-int ScriptShared_init_sUserFlagConditional()
-{
-    BSFixedString_ctor_3(&sUserFlagConditional_f, "conditional");
-    return atexit_f(ScriptShared_destroy_sUserFlagConditional);
-}
-}   // namespace f4m_142ad24b0
-
 // @f4 0x142bf6e20
 // GameScript::`anonymous namespace'::`dynamic atexit destructor for 'sOnAnimationEventC''
 namespace f4m_142bf6e30 {
@@ -4717,14 +4330,3 @@ void BSFixedString_dtor(void *object);
 
 void GameScript_destroy_sOnAnimationEventUnregisteredC() { BSFixedString_dtor(&sOnAnimationEventUnregisteredC_f); }
 }   // namespace f4m_142bf6e40
-
-// @f4 0x142bf6e70
-// ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''
-namespace f4m_142bf6e80 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUserFlagConditional_f;
-void BSFixedString_dtor(void *object);
-
-void ScriptShared_destroy_sUserFlagConditional() { BSFixedString_dtor(&sUserFlagConditional_f); }
-}   // namespace f4m_142bf6e80

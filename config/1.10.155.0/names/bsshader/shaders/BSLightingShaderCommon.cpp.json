@@ -1,12 +1,7 @@
 {
 "3": {
 "?BSLightingShaderMacros_Get@f4m_1428bd7f0@@YAPEAUShaderMacro@1@IPEAU21@@Z": "?Get@BSLightingShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
-"?BSLightingShaderMacros_GetBaseID@f4m_1428bdae0@@YAII@Z": "?GetBaseID@BSLightingShaderMacros@@YAII@Z",
 "?BSLightingShaderMacros_GetBaseIDName@f4m_1428bdaf0@@YAPEADIPEADI@Z": "?GetBaseIDName@BSLightingShaderMacros@@YAPEADIPEADI@Z",
-"?BSLightingShaderMacros_GetDomainShaderID@f4m_1428bdab0@@YAHH@Z": "?GetDomainShaderID@BSLightingShaderMacros@@YAII@Z",
-"?BSLightingShaderMacros_GetHullShaderID@f4m_1428bdaa0@@YAII@Z": "?GetHullShaderID@BSLightingShaderMacros@@YAII@Z",
-"?BSLightingShaderMacros_GetPixelShaderID@f4m_1428bdac0@@YAII@Z": "?GetPixelShaderID@BSLightingShaderMacros@@YAII@Z",
-"?BSLightingShaderMacros_GetVertexShaderID@f4m_1428bda90@@YAII@Z": "?GetVertexShaderID@BSLightingShaderMacros@@YAII@Z",
 "?BSLightingShaderVertexConstants_GetPerGeometryRegisterCount@f4m_1428bd530@@YAHI@Z": "?GetPerGeometryRegisterCount@BSLightingShaderVertexConstants@@YAII@Z",
 "?DAT_143095968@f4m_1428bd5a0@@3QBDB": "??_C@_0BC@PBHHLLMA@DirLightDirection?$AA@",
 "?DAT_143095980@f4m_1428bd5a0@@3QBDB": "??_C@_0O@FIBBHBEK@DirLightColor?$AA@",

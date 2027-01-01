@@ -13,62 +13,6 @@
 #include <cstdint>
 #include <intrin.h>
 
-// @f4 0x1400376e0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1400376e0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1400376e0
-
-// @f4 0x140037700
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140037700 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140037700
-
-// @f4 0x140037740
-// IForEachDynamicIdleInDir::IForEachDynamicIdleInDir   dynamicidledatasingleton.cpp:47
-namespace f4m_140037740 {
-struct Obj {
-    void* m_value;
-};
-
-extern "C" char DAT_142c4bb90;
-Obj* IForEachDynamicIdleInDir_ctor(Obj* self) { self->m_value = &DAT_142c4bb90; return self; }
-}   // namespace f4m_140037740
-
 // @f4 0x140037760
 // DynamicIdleDataSingleton::InitSDM   dynamicidledatasingleton.cpp:364
 namespace f4m_140037760 {
@@ -100,31 +44,6 @@ void DynamicIdleDataSingleton_KillSDM()
     }
 }
 }   // namespace f4m_140037790
-
-// @f4 0x1400377f0
-// DynamicIdleDataSingleton::GetFilePath   dynamicidledatasingleton.cpp:349
-namespace f4m_1400377f0 {
-extern void* DAT_1458cede0;
-
-void DynamicIdleDataSingletonHelper_GetFilePath(void*, void*, void*, void*);
-
-void DynamicIdleDataSingleton_GetFilePath(void* object, void* object2, void* object3)
-{
-    DynamicIdleDataSingletonHelper_GetFilePath(DAT_1458cede0, object, object2, object3);
-}
-}   // namespace f4m_1400377f0
-
-// @f4 0x140037810
-// DynamicIdleDataSingleton::GetWildcardFilePath   dynamicidledatasingleton.cpp:359
-namespace f4m_140037810 {
-extern void* DAT_1458cede0;
-extern void DynamicIdleDataSingletonHelper_GetWildcardFilePath(void*, void*, void*, void*, void*);
-
-void DynamicIdleDataSingleton_GetWildcardFilePath(void* a, void* b, void* c, void* d)
-{
-    DynamicIdleDataSingletonHelper_GetWildcardFilePath(DAT_1458cede0, a, b, c, d);
-}
-}   // namespace f4m_140037810
 
 // @f4 0x140037840
 // DynamicIdleDataSingleton::GetRandomFileName   dynamicidledatasingleton.cpp:307
@@ -249,133 +168,6 @@ bool DynamicIdleDataSingleton::GetRandomFileName(TESObjectREFR& arActor, BSScrap
     return found;
 }
 }   // namespace f4m_140037840
-
-// @f4 0x140037970
-// DynamicIdleDataSingleton::QReplaceSymbol   dynamicidledatasingleton.cpp:248
-namespace f4m_140037970 {
-// Returns the character code 0x24 ('$').
-char DynamicIdleDataSingleton_QReplaceSymbol()
-{
-    return 0x24;
-}
-}   // namespace f4m_140037970
-
-// @f4 0x140037980
-// DynamicIdleDataSingleton::QWildcardSymbol   dynamicidledatasingleton.cpp:254
-namespace f4m_140037980 {
-// Returns the character code 0x2a ('*').
-char DynamicIdleDataSingleton_QWildcardSymbol()
-{
-    return 0x2a;
-}
-}   // namespace f4m_140037980
-
-// @f4 0x140037990
-// DynamicIdleDataSingleton::QVersionString   dynamicidledatasingleton.cpp:259
-namespace f4m_140037990 {
-// Global object at 0x1458cedd8.
-extern uint8_t VersionStringSC_f[];
-
-// Returns the address of that global object.
-void* DynamicIdleDataSingleton_QVersionString()
-{
-    return VersionStringSC_f;
-}
-}   // namespace f4m_140037990
-
-// @f4 0x1400379a0
-// DynamicIdleDataSingleton::QArchetypeString   dynamicidledatasingleton.cpp:263
-namespace f4m_1400379a0 {
-extern void* ArchetypeSymbolSC_f;
-
-// Returns the address of the global slot ArchetypeSymbolSC_f.
-void** DynamicIdleDataSingleton_QArchetypeString()
-{
-    return &ArchetypeSymbolSC_f;
-}
-}   // namespace f4m_1400379a0
-
-// @f4 0x1400379b0
-// DynamicIdleDataSingleton::QSubgraphString   dynamicidledatasingleton.cpp:267
-namespace f4m_1400379b0 {
-extern void* SubgraphSymbolSC_f;
-
-// Returns the address of the global slot SubgraphSymbolSC_f.
-void** DynamicIdleDataSingleton_QSubgraphString()
-{
-    return &SubgraphSymbolSC_f;
-}
-}   // namespace f4m_1400379b0
-
-// @f4 0x1400379c0
-// DynamicIdleDataSingleton::QFlavorString   dynamicidledatasingleton.cpp:271
-namespace f4m_1400379c0 {
-extern void* FlavorArchetypeSymbolSC_f;
-
-// Returns the address of the global slot FlavorArchetypeSymbolSC_f.
-void** DynamicIdleDataSingleton_QFlavorString()
-{
-    return &FlavorArchetypeSymbolSC_f;
-}
-}   // namespace f4m_1400379c0
-
-// @f4 0x1400379d0
-// DynamicIdleDataSingleton::QDefaultArchetype   dynamicidledatasingleton.cpp:275
-namespace f4m_1400379d0 {
-extern void* DefaultArchetypeNameSC_f;
-
-// Returns the address of the global slot DefaultArchetypeNameSC_f.
-void** DynamicIdleDataSingleton_QDefaultArchetype()
-{
-    return &DefaultArchetypeNameSC_f;
-}
-}   // namespace f4m_1400379d0
-
-// @f4 0x1400379e0
-// DynamicIdleDataSingleton::QArchetypePrefix   dynamicidledatasingleton.cpp:279
-namespace f4m_1400379e0 {
-extern unsigned char DefaultArchetypePrefixSC_f[];
-
-unsigned char* DynamicIdleDataSingleton_QArchetypePrefix()
-{
-    return DefaultArchetypePrefixSC_f;
-}
-}   // namespace f4m_1400379e0
-
-// @f4 0x1400379f0
-// DynamicIdleDataSingleton::QFaceArchetypePrefix   dynamicidledatasingleton.cpp:283
-namespace f4m_1400379f0 {
-extern void* DefaultArchetypeFacePrefixSC_f;
-
-// Returns the address of the global slot DefaultArchetypeFacePrefixSC_f.
-void** DynamicIdleDataSingleton_QFaceArchetypePrefix()
-{
-    return &DefaultArchetypeFacePrefixSC_f;
-}
-}   // namespace f4m_1400379f0
-
-// @f4 0x140037a00
-// DynamicIdleDataSingleton::QFlavorPrefix   dynamicidledatasingleton.cpp:287
-namespace f4m_140037a00 {
-extern void* DefaultArchetypeFlavorPrefixSC_f;
-
-// Returns the address of the global slot DefaultArchetypeFlavorPrefixSC_f.
-void** DynamicIdleDataSingleton_QFlavorPrefix()
-{
-    return &DefaultArchetypeFlavorPrefixSC_f;
-}
-}   // namespace f4m_140037a00
-
-// @f4 0x140037a10
-// DynamicIdleDataSingleton::QDefaultFlavorArchetypeName   dynamicidledatasingleton.cpp:291
-namespace f4m_140037a10 {
-extern unsigned char DefaultFlavorArchetypeNameSC_f[];
-
-void* DynamicIdleDataSingleton_QDefaultFlavorArchetypeName()
-{
-    return DefaultFlavorArchetypeNameSC_f;
-}
-}   // namespace f4m_140037a10
 
 // @f4 0x140037a20
 // DynamicIdleDataSingleton::GetDefaultFlavor   dynamicidledatasingleton.cpp:296
@@ -580,23 +372,6 @@ int CompareIndexedValue(const IndexedValueComparison* self, void* input, bool* e
 }
 }   // namespace f4m_140037d30
 
-// @f4 0x140037dc0
-// <lambda_658c3d814fb0ee30765902aa72fafbc6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140037dc0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_658c3d81_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140037dc0
-
 // @f4 0x140037e40
 // <lambda_66f6e440106c27eec9df1ccdb971a19d>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140037e40 {
@@ -613,62 +388,6 @@ bool lambda_66f6e440_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_140037e40
-
-// @f4 0x140037ed0
-// <lambda_a9638997d82bab7f0ca68b052c50af65>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140037ed0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a9638997_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140037ed0
-
-// @f4 0x140037f20
-// <lambda_a9638997d82bab7f0ca68b052c50af65>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140037f20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a9638997(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140037f20
 
 // @f4 0x140037fa0
 // <lambda_1ce9707e2e916e42a841dfd7fefad406>::operator()   bsqueuedresourcecollection.h:251
@@ -978,19 +697,6 @@ uint32_t BSTArray_ForEach(const RecordArray* source, const AppendVisitor* visito
     return 1;
 }
 }   // namespace f4m_140038510
-
-// @f4 0x140038ec0
-// DynamicIdleDataSingletonHelper::FileInfo::FileInfo   dynamicidledatasingleton.cpp:176
-namespace f4m_140038ec0 {
-extern "C" void BSFixedString_ctor_2(void* a, void* b, void* c);
-extern "C" void BSFixedString_ctor(void* a, void* b);
-void* DynamicIdleDataSingletonHelper_FileInfo_ctor_2(void* a, void* b, void* c)
-{
-    BSFixedString_ctor_2(a, b, c);
-    BSFixedString_ctor((char*)a + 8, c);
-    return a;
-}
-}   // namespace f4m_140038ec0
 
 // @f4 0x140038ef0
 // BSScrapArray<BSFixedString>::~BSScrapArray<BSFixedString>
@@ -1474,32 +1180,6 @@ unsigned int DynamicIdleDataSingletonHelper_ProcessEvent(unsigned __int64 auiArg
 }
 }   // namespace f4m_14003ab30
 
-// @f4 0x1429a2310
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429a2320 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429a2320
-
-// @f4 0x1429a2320
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429a2330 {
-void destroy_MaxKeyValue_2();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_2()
-{
-    return atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429a2330
-
 // @f4 0x1429a2330
 // `anonymous namespace'::`dynamic initializer for 'ArchetypeSymbolSC''   dynamicidledatasingleton.cpp:34
 namespace f4m_1429a2340 {
@@ -1619,18 +1299,6 @@ int init_DefaultFlavorArchetypeNameSC()
 }
 }   // namespace f4m_1429a2460
 
-// @f4 0x1429a2480
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429a2490 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429a2490
-
 // @f4 0x1429a2490
 // `anonymous namespace'::`dynamic initializer for 'FlavorArchetypeSymbolSC''   dynamicidledatasingleton.cpp:35
 namespace f4m_1429a24a0 {
@@ -1681,26 +1349,6 @@ int init_VersionStringSC()
     return atexit_f(destroy_VersionStringSC);
 }
 }   // namespace f4m_1429a2500
-
-// @f4 0x142b52590
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b525a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b525a0
-
-// @f4 0x142b525a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b525b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b525b0
 
 // @f4 0x142b525b0
 // `anonymous namespace'::`dynamic atexit destructor for 'ArchetypeSymbolSC''

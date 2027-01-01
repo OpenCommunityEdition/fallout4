@@ -1,35 +1,6 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1428735c0
-// ImageSpaceEffectTemporalAA::ImageSpaceEffectTemporalAA   imagespaceeffecttemporalaa.cpp:33
-namespace f4m_1428735d0 {
-struct Object
-{
-	void** pVtable;
-	unsigned char u8;
-	char pad09[0xa7];
-	unsigned int ub0;
-	unsigned int ub4;
-	unsigned int ub8;
-	unsigned int ubc;
-};
-extern void* DAT_143098b88[];
-void ImageSpaceEffect_ctor(Object* apThis);
-
-Object* ImageSpaceEffectTemporalAA_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor(apThis);
-	apThis->pVtable = DAT_143098b88;
-	apThis->ub0 = 0x3dcccccd;
-	apThis->ub4 = 0x3dcccccd;
-	apThis->ub8 = 0x3f800000;
-	apThis->ubc = 0x3f800000;
-	apThis->u8 = 1;
-	return apThis;
-}
-}   // namespace f4m_1428735d0
-
 // @f4 0x142873620
 // ImageSpaceEffectTemporalAA::~ImageSpaceEffectTemporalAA   imagespaceeffecttemporalaa.cpp:39
 namespace f4m_142873630 {
@@ -528,27 +499,3 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
     ImageSpaceEffectTemporalAA_HandleSceneChangeS = false;
 }
 }   // namespace f4m_142874940
-
-// @f4 0x142874c10
-// ImageSpaceEffectTemporalAA::`scalar deleting destructor'
-namespace f4m_142874c20 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectTemporalAA_dtor(void*, int);
-
-void* ImageSpaceEffectTemporalAA_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectTemporalAA_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142874c20

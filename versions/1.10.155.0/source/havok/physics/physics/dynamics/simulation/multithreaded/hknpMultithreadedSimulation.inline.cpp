@@ -9,14 +9,26 @@ class __declspec(dllexport) hknpSolverTask;
 struct __declspec(dllexport) hkTaskGraph;
 class __declspec(dllexport) hknpGridSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
+class __declspec(dllexport) hknpBodyManager;
+class __declspec(dllexport) hknpWorld;
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/blockstream/hkblockstream.h"
+#include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/thread/task/hktaskgraph.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/internal/dynamics/solver/scheduler/hknpsolverscheduler.h"
+#include "havok/physics/physics/collide/hknpcollideshareddata.h"
+#include "havok/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/simulation/hknpsimulationcontext.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpconstraintsetuptask.h"
@@ -27,6 +39,7 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
+#include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
@@ -43,16 +56,19 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #ifdef BETAVERSION
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
 #endif
 
+int (*phkMath_min2_int_unsigned_int)(int, unsigned int) = &hkMath::min2<int, unsigned int>;
 template void hkArrayUtil::construct<hkTaskGraph::Dependency>(hkTaskGraph::Dependency *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkBlockStreamBase::Range const *>(hkBlockStreamBase::Range const **, int, hkBlockStreamBase::Range const *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hknpCsContactJacRange const *>(hknpCsContactJacRange const **, int, hknpCsContactJacRange const *const &, hkTrait::TraitBool<1>);
@@ -183,6 +199,5 @@ template hkBool hkLocalArray<hkBlockStreamBase::Range const *>::wasReallocated()
 template hkBool hkLocalArray<hknpCsContactJacRange const *>::wasReallocated() const;
 
 #ifdef BETAVERSION
-int (*phkMath_min2_int_unsigned_int)(int, unsigned int) = &hkMath::min2<int, unsigned int>;
 template int hkArrayBase<hkBlockStreamBase::Block *>::getSize() const;
 #endif

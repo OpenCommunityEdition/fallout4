@@ -16,3 +16,11 @@ class __declspec(dllexport) NiQuatTransform;
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<void (NiBlendAccumTransformInterpolator::AccumArrayItem::*)(), &NiBlendAccumTransformInterpolator::AccumArrayItem::ClearValues>;

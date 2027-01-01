@@ -1,7 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkaTwoJointsIkSolver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) hkaPose;
+#endif
+
+#ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/source/animation/animation/rig/hkapose.h"
 #endif
 
 #ifdef BETAVERSION

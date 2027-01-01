@@ -46,34 +46,6 @@ void* hclGatherSomeVerticesOperator_ctor(Object* apArg1)
 }
 }   // namespace f4m_141e267b0
 
-// @f4 0x141e26820
-// hclGatherSomeVerticesOperator::spuElfsSupported   hclgathersomeverticesoperatorcpu.cpp:248
-namespace f4m_141e26830 {
-class hclGatherSomeVerticesOperator;
-
-unsigned int hclGatherSomeVerticesOperator_spuElfsSupported(const hclGatherSomeVerticesOperator*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141e26830
-
-// @f4 0x141e26830
-// hclGatherSomeVerticesOperator::spuSupported   hclgathersomeverticesoperatorcpu.cpp:56
-namespace f4m_141e26840 {
-// A small object whose first byte is a flag.
-struct FlagByte
-{
-    unsigned char flag;
-};
-
-// src: reasoned name (sets the flag on the second argument and returns it).
-FlagByte* hclGatherSomeVerticesOperator_spuSupported(void* unused, FlagByte* target)
-{
-    target->flag = 1;
-    return target;
-}
-}   // namespace f4m_141e26840
-
 // @f4 0x141e26840
 // hclGatherSomeVerticesOperator::getBufferUsage   hclgathersomeverticesoperatorcpu.cpp:224
 namespace f4m_141e26850 {
@@ -119,17 +91,6 @@ void hclGatherSomeVerticesOperator::hclGatherSomeVerticesOperator_getBufferUsage
     }
 }
 }   // namespace f4m_141e26850
-
-// @f4 0x141e26900
-// hclGatherSomeVerticesOperator::getTransformSetUsage   hclgathersomeverticesoperatorcpu.cpp:243
-namespace f4m_141e26910 {
-class hclGatherSomeVerticesOperator;
-
-// src: RTTI (slot 8 of hclGatherSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclGatherSomeVerticesOperator_getTransformSetUsage(hclGatherSomeVerticesOperator* object)
-{
-}
-}   // namespace f4m_141e26910
 
 // @f4 0x141e26910
 // hclGatherSomeVerticesOperator::executeCpu   hclgathersomeverticesoperatorcpu.cpp:26

@@ -16,6 +16,7 @@ class __declspec(dllexport) NiPoint3;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/niparticle/nipsysmeshemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoadEnum<NiPSysMeshEmitter::InitialVelocityType>(NiBinaryStream &, NiPSysMeshEmitter::InitialVelocityType *);

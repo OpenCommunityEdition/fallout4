@@ -23,6 +23,7 @@ class __declspec(dllexport) hclSimClothViewerBase;
 #include "havok/cloth/cloth/constraint/standardlink/hclstandardlinkconstraintsetmx.h"
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintset.h"
 #include "havok/cloth/cloth/constraint/stretchlink/hclstretchlinkconstraintsetmx.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/simclothviewer/hclsimclothviewer.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #endif

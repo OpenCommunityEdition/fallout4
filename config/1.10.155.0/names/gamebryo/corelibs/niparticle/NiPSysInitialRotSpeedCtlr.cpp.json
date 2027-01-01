@@ -1,13 +1,4 @@
 {
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af3960@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af3980@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
 "3": {
 "??0ContextSave_NiPSysInitialRotSpeedCtlr_CreateClone@f4m_141c746a0@@QEAA@I@Z": "?CreateClone@NiPSysInitialRotSpeedCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "??_7NiPSysInitialRotSpeedCtlr@f4m_141c747d0@@6B@": "??_7NiPSysInitialRotSpeedCtlr@@6B@",
@@ -22,9 +13,7 @@
 "?MemoryManager_UpdateInitState@f4m_141c747d0@@YAXPEAUMemoryManager@1@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPSysInitialRotSpeedCtlr_CreateClone@f4m_141c746a0@@YAPEAUNiObject@1@PEAUNiPSysInitialRotSpeedCtlr@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysInitialRotSpeedCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysInitialRotSpeedCtlr_CreateObject@f4m_141c747d0@@YAPEAUNiPSysInitialRotSpeedCtlr@1@XZ": "?CreateObject@NiPSysInitialRotSpeedCtlr@@SAPEAVNiObject@@XZ",
-"?NiPSysInitialRotSpeedCtlr_GetTargetFloatValue@Object_141c74980@f4m_141c74980@@QEBAXPEAI@Z": "?GetTargetFloatValue@NiPSysInitialRotSpeedCtlr@@MEAAXAEAM@Z",
 "?NiPSysInitialRotSpeedCtlr_InterpTargetIsCorrectType@f4m_141c748e0@@YA_NPEAUHost@1@PEAUArg2@1@@Z": "?InterpTargetIsCorrectType@NiPSysInitialRotSpeedCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
-"?NiPSysInitialRotSpeedCtlr_SetTargetFloatValue@Object_141c74990@f4m_141c74990@@QEAAXM@Z": "?SetTargetFloatValue@NiPSysInitialRotSpeedCtlr@@MEAAXM@Z",
 "?NiPSysInitialRotSpeedCtlr_ms_RTTI@f4m_142af3940@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysInitialRotSpeedCtlr@@2VNiRTTI@@B",
 "?NiPSysModifierFloatCtlr_CopyMembers@f4m_141c746a0@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifierFloatCtlr@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiPSysModifierFloatCtlr_ctor@f4m_141c746a0@@YAXPEAX@Z": "??0NiPSysModifierFloatCtlr@@IEAA@XZ",

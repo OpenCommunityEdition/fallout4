@@ -3,6 +3,7 @@
 class __declspec(dllexport) hknpWorldSnapshot;
 
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/physics/physics/extensions/worldsnapshot/hknpworldsnapshot.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintcinfo.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"

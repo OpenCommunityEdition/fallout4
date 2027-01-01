@@ -116,18 +116,6 @@ void BShkbHkxDB_init_TxtID()
 }
 }   // namespace f4m_142adf870
 
-// @f4 0x142adf890
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142adf8a0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142adf8a0
-
 // @f4 0x142adf8b0
 // `anonymous namespace'::`dynamic initializer for 'hkxDBDataName''   bshkbhkxdb.cpp:43
 namespace f4m_142adf8c0 {

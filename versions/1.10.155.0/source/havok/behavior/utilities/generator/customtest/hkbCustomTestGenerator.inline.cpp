@@ -11,10 +11,12 @@ struct __declspec(dllexport) hkbCustomTestGeneratorNestedTypes;
 
 #include "havok/behavior/behavior/utils/hkbcustomidselector.h"
 #include "havok/behavior/utilities/generator/customtest/hkbcustomtestgenerator.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"

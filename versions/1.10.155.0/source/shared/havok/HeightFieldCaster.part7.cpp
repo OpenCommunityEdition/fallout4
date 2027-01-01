@@ -11,20 +11,6 @@
 #include <stdint.h>
 #include "TESForm.h"
 
-// @f4 0x140060f10
-// HeightField::QHighResEdgeSize   heightfieldcaster.cpp:539
-namespace f4m_140060f10 {
-class HeightField {
-public:
-    unsigned int QHighResEdgeSize();
-};
-
-unsigned int HeightField::QHighResEdgeSize() // src: PC_PDB_2019 0x140060f10
-{
-    return 0x21;
-}
-}   // namespace f4m_140060f10
-
 // @f4 0x140060f20
 // `anonymous namespace'::notImplementedClosestPoints   hknpcollisionquerydispatcher.inl:151
 namespace f4m_140060f20 {
@@ -3606,22 +3592,6 @@ void CellSetKernel::BSTScatterTableKernel_NoOpFunctor(const TESObjectCELL* const
 {
 }
 }   // namespace f4m_140066dc0
-
-// @f4 0x140066dd0
-// HeightFieldCaster::QCastLen   heightfieldcaster.cpp:89
-namespace f4m_140066dd0 {
-struct Obj_140066dd0
-{
-    char pad[64];
-    float f;
-    float HeightFieldCaster_QCastLen();
-};
-
-float Obj_140066dd0::HeightFieldCaster_QCastLen()
-{
-    return f;
-}
-}   // namespace f4m_140066dd0
 
 // @f4 0x140066de0
 // BSTHashMapBase<BSTHashMapTraits<TESObjectREFR *,TESObjectREFR *,BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0> > >::QContainsKey   bsthashmap.h:216

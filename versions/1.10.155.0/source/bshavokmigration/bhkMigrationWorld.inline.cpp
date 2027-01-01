@@ -5,7 +5,9 @@ class __declspec(dllexport) hkFixedBlockStreamAllocator;
 #endif
 
 #ifdef BETAVERSION
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bshavok/bhkiworldsteplistener.h"
 #include "havok/common/base/container/blockstream/allocator/fixed/hkfixedblockstreamallocator.h"
 #include "havok/source/common/base/memory/system/hkmemorysystem.h"

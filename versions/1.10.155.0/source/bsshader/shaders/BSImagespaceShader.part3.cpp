@@ -4,30 +4,6 @@
 #include <d3d11.h>
 #include <type_traits>
 
-// @f4 0x1428c8af0
-// BSImagespaceShader::ReloadShaders   bsimagespaceshader.cpp:221
-namespace f4m_1428c8b00 {
-void BSShader_ReloadShaders();
-
-void BSImagespaceShader_ReloadShaders(void)
-{
-    BSShader_ReloadShaders();
-    return;
-}
-}   // namespace f4m_1428c8b00
-
-// @f4 0x1428c8b00
-// BSImagespaceShader::GetTechniqueName   bsimagespaceshader.cpp:235
-namespace f4m_1428c8b10 {
-void BSsprintf(void* buffer, uint32_t size, const char* text);
-
-// Writes "Imagespace" into the buffer.
-void BSImagespaceShader_GetTechniqueName(void* unused1, void* unused2, void* buffer, uint32_t size)
-{
-    BSsprintf(buffer, size, "Imagespace");
-}
-}   // namespace f4m_1428c8b10
-
 // @f4 0x1428c8d80
 // BSImagespaceShader::Dispatch   bsimagespaceshader.cpp:533
 namespace f4m_1428c8d90 {

@@ -1,14 +1,29 @@
 #include <float.h>
+#include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bsportalgraph.h"
 #include "bsmain/xinisetting.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/bgsmusictype.h"
 #include "shared/tesforms/world/bgslargerefdata.h"
+#include "shared/tesforms/world/tesclimate.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/teswaterform.h"
 #include "shared/tesforms/world/tesworldspace.h"
 #include "shared/tesforms/world/tesworldspace.local.h"
+
+extern MEM_CONTEXT etMemContextS;
+extern FORM_ENUM_STRING formEnumString[159];
 
 SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
 
@@ -24,7 +39,16 @@ SettingT<INISettingCollection> bCheckCellOffsetsOnInit("bCheckCellOffsetsOnInit:
 
 namespace {
 
-FlightAvoidAreaCheckFunctor::FlightAvoidAreaCheckFunctor(const NiPoint3 &arPos, float aRadius, float &arMaxHeight) : rPos(arPos), Radius(aRadius), rMaxHeight(arMaxHeight) {}
+FlightAvoidAreaCheckFunctor::FlightAvoidAreaCheckFunctor(const NiPoint3 &arPos, float aRadius, float &arMaxHeight) : rPos(arPos),
+                                                         Radius(aRadius), rMaxHeight(arMaxHeight) {}
+
+}  // namespace
+
+BSPortalGraph *TESWorldSpace::GetPortalGraph() {
+    return spPortalGraph;
+}
+
+namespace {
 
 WorldSkyCellSaveData::WorldSkyCellSaveData() : pWorld(0), uiSkyCellID(0) {}
 
@@ -34,15 +58,222 @@ AddSkyCellDataToArrayFunctor::AddSkyCellDataToArrayFunctor(BSScrapArray<WorldSky
 
 LargeRefDataUpdateFunc::LargeRefDataUpdateFunc(BGSLargeRefData *apData) : pData(apData) {}
 
-FindClosestLandingZoneFunctor::FindClosestLandingZoneFunctor(const NiPoint3 &arStartLocation) : StartLocation(arStartLocation), fClosestLandMarkerDistanceSquared(FLT_MAX), pClosestLandMarker(0), fClosestCrashMarkerDistanceSquared(FLT_MAX), pClosestCrashMarker(0) {}
+BSContainer::ForEachResult LargeRefDataUpdateFunc::operator()(TESObjectREFR *apRef) const {
+    if (apRef)
+        pData->AddOverlapDataForRef(apRef);
+    return BSContainer::Continue;
+}
 
-FindClosestPerchFunctor::FindClosestPerchFunctor(const NiPoint3 &arStartLocation) : StartLocation(arStartLocation), fClosestPerchDistanceSquared(FLT_MAX), pClosestPerch(0) {}
+bool TESWorldSpace::SetFormEditorID(const char *apString) {
+    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    cEditorID.Set(apString, 0);
+    return true;
+}
+
+bool TESWorldSpace::FindInFileFast(TESFile *apFile) {
+    TESWorldSpace::OFFSET_DATA *pOffsetData = GetOffsetData(apFile);
+    return apFile && apFile->GetMaster() && pOffsetData && pOffsetData->iFileOffset != 0 && apFile->SetOffset(pOffsetData->iFileOffset) &&
+        apFile->GetTESForm() == formEnumString[74].cFormID && apFile->GetFormData()->iFormID == GetFormID();
+}
+
+void TESWorldSpace::SetClimate(TESClimate *apClimate) {
+    pClimate = apClimate;
+}
+
+void TESWorldSpace::SetWaterType(TESWaterForm *apWater) {
+    pWorldWater = apWater;
+}
+
+void TESWorldSpace::SetLODWaterType(TESWaterForm *apWater) {
+    pLODWater = apWater;
+}
+
+void TESWorldSpace::SetDefaultLandHeight(float afVal) {
+    fDefaultLandHeight = afVal;
+}
+
+void TESWorldSpace::SetDefaultWaterHeight(float afVal) {
+    fDefaultWaterHeight = afVal;
+}
+
+BGSMusicType *TESWorldSpace::GetMusicType() {
+    return pMusicType;
+}
+
+void TESWorldSpace::SetMusicType(BGSMusicType *apType) {
+    pMusicType = apType;
+}
+
+bool TESWorldSpace::GetSmallWorld() const {
+    return ((cFlags & 1)) ? true : false;
+}
+
+void TESWorldSpace::SetSmallWorld(bool abVal) {
+    if (abVal)
+        cFlags |= 1;
+    else
+        cFlags &= ~0x1;
+}
+
+bool TESWorldSpace::CantTravelFrom() const {
+    return (cFlags & 2) ? true : false;
+}
+
+void TESWorldSpace::SetCantTravelFrom(bool abVal) {
+    if (abVal)
+        cFlags |= 2;
+    else
+        cFlags &= ~0x2;
+}
+
+void TESWorldSpace::SetPlayerFollowersCantWarpHere(bool abVal) {
+    if (abVal)
+        cWorldFlags |= 1;
+    else
+        cWorldFlags &= ~0x1;
+}
+
+bool TESWorldSpace::GetCantWaitHere() const {
+    return (GetFormFlags() & 0x80000) ? true : false;
+}
+
+bool TESWorldSpace::GetHasBorderRegion() const {
+    return (cFlags & 4) ? true : false;
+}
+
+void TESWorldSpace::SetHasBorderRegion(bool abVal) {
+    if (abVal)
+        cFlags |= 4;
+    else
+        cFlags &= ~0x4;
+}
+
+bool TESWorldSpace::GetNoLODWater() const {
+    return (cFlags & 8) ? true : false;
+}
+
+void TESWorldSpace::SetNoLODWater(bool abVal) {
+    if (abVal)
+        cFlags |= 8;
+    else
+        cFlags &= ~0x8;
+}
+
+void TESWorldSpace::SetNoLand(bool abVal) {
+    if (abVal)
+        cFlags |= 0x10;
+    else
+        cFlags &= ~0x10;
+}
+
+void TESWorldSpace::SetNoSky(bool abVal) {
+    if (abVal)
+        cFlags |= 0x20;
+    else
+        cFlags &= ~0x20;
+}
+
+bool TESWorldSpace::GetNoGrass() const {
+    return cFlags >> 7 != 0;
+}
+
+void TESWorldSpace::SetNoGrass(bool abVal) {
+    if (abVal)
+        cFlags |= 0x80;
+    else
+        cFlags &= ~0x80;
+}
+
+TESWorldSpace *TESWorldSpace::GetParentWorldSimple() const {
+    return pParentWorld;
+}
+
+void TESWorldSpace::SetParentWorld(TESWorldSpace *apWorld) {
+    pParentWorld = apWorld;
+    if (!apWorld)
+        sParentUseFlags = 0;
+}
+
+bool TESWorldSpace::GetHideMapMarkers() {
+    return 0.0f == WorldMapOffsetData.fMapOffsetX && 0.0f == WorldMapOffsetData.fMapOffsetY && 0.0f == WorldMapOffsetData.fMapOffsetZ &&
+        -1.0f == WorldMapOffsetData.fMapScale;
+}
+
+FindClosestLandingZoneFunctor::FindClosestLandingZoneFunctor(const NiPoint3 &arStartLocation) : StartLocation(arStartLocation),
+                                                             fClosestLandMarkerDistanceSquared(FLT_MAX), pClosestLandMarker(0),
+                                                             fClosestCrashMarkerDistanceSquared(FLT_MAX), pClosestCrashMarker(0) {}
+
+TESObjectREFR *FindClosestLandingZoneFunctor::QClosestLandMarker() const {
+    return pClosestLandMarker;
+}
+
+TESObjectREFR *FindClosestLandingZoneFunctor::QClosestCrashMarker() const {
+    return pClosestCrashMarker;
+}
+
+float FindClosestLandingZoneFunctor::QClosestLandMarkerDistanceSquared() const {
+    return fClosestLandMarkerDistanceSquared;
+}
+
+float FindClosestLandingZoneFunctor::QClosestCrashMarkerDistanceSquared() const {
+    return fClosestCrashMarkerDistanceSquared;
+}
+
+FindClosestPerchFunctor::FindClosestPerchFunctor(const NiPoint3 &arStartLocation) : StartLocation(arStartLocation),
+                                                 fClosestPerchDistanceSquared(FLT_MAX), pClosestPerch(0) {}
+
+TESObjectREFR *FindClosestPerchFunctor::QClosestPerch() const {
+    return pClosestPerch;
+}
+
+void TESWorldSpace::AssignPersistentRefsToCells() {
+    if (pPersistentCell)
+        pPersistentCell->AssignPersistentRefsToCellsInWorld(this);
+}
 
 namespace {
 
-AddMapMarkersFunctor::AddMapMarkersFunctor(TESWorldSpace *apParent, BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &arBuiltList) : pParent(apParent), rBuiltList(arBuiltList) {}
+AddMapMarkersFunctor::AddMapMarkersFunctor(TESWorldSpace *apParent,
+                                           BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >,
+                                           BSTArrayHeapAllocator> &arBuiltList) : pParent(apParent), rBuiltList(arBuiltList) {}
 
-AddMapMarkersScrapFunctor::AddMapMarkersScrapFunctor(TESWorldSpace *apParent, BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arBuiltList) : pParent(apParent), rBuiltList(arBuiltList) {}
+AddMapMarkersScrapFunctor::AddMapMarkersScrapFunctor(TESWorldSpace *apParent,
+                                                     BSScrapArray<BSPointerHandle<TESObjectREFR,
+                                                     BSUntypedPointerHandle<21, 5> > > &arBuiltList) : pParent(apParent),
+                                                     rBuiltList(arBuiltList) {}
+
+}  // namespace
+
+void TESWorldSpace::AddMapMarkersToList(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >,
+                                        BSTArrayHeapAllocator> &arOutArray) {
+    if (pPersistentCell)
+        pPersistentCell->AddMapMarkersToList(arOutArray);
+}
+
+void TESWorldSpace::AddMapMarkersToList(BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arOutArray) {
+    if (pPersistentCell)
+        pPersistentCell->AddMapMarkersToList(arOutArray);
+}
+
+bool TESWorldSpace::IsParentForm() {
+    return true;
+}
+
+void TESWorldSpace::GetMinimumCellCoord(int &arOutCellX, int &arOutCellY) {
+    arOutCellX = static_cast<int>(MinimumCoords.x - static_cast<float>(static_cast<int>(MinimumCoords.x)) < 0.0f ?
+        static_cast<float>(static_cast<int>(MinimumCoords.x)) - 1.0f : static_cast<float>(static_cast<int>(MinimumCoords.x))) >> 12;
+    arOutCellY = static_cast<int>(MinimumCoords.y - static_cast<float>(static_cast<int>(MinimumCoords.y)) < 0.0f ?
+        static_cast<float>(static_cast<int>(MinimumCoords.y)) - 1.0f : static_cast<float>(static_cast<int>(MinimumCoords.y))) >> 12;
+}
+
+void TESWorldSpace::GetMaximumCellCoord(int &arOutCellX, int &arOutCellY) {
+    arOutCellX = static_cast<int>(MaximumCoords.x - static_cast<float>(static_cast<int>(MaximumCoords.x)) < 0.0f ?
+        static_cast<float>(static_cast<int>(MaximumCoords.x)) - 1.0f : static_cast<float>(static_cast<int>(MaximumCoords.x))) >> 12;
+    arOutCellY = static_cast<int>(MaximumCoords.y - static_cast<float>(static_cast<int>(MaximumCoords.y)) < 0.0f ?
+        static_cast<float>(static_cast<int>(MaximumCoords.y)) - 1.0f : static_cast<float>(static_cast<int>(MaximumCoords.y))) >> 12;
+}
+
+namespace {
 
 SettingT<GameSettingCollection> uDefaultLevelZone01min("uDefaultLevelZone01min", 1u);
 SettingT<GameSettingCollection> uDefaultLevelZone01max("uDefaultLevelZone01max", 9u);

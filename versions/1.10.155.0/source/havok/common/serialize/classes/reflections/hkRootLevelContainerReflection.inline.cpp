@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkRootLevelContainer;
 
+#include "havok/common/serialize/util/hkrootlevelcontainer.h"
 #include "havok/source/common/serialize/util/hkrootlevelcontainer.h"
 

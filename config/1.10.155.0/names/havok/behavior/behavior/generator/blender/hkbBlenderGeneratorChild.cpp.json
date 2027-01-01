@@ -9,11 +9,5 @@
 "??_7hkbBoneWeightArray@f4m_1419b9d60@@6B@": "??_7hkbBoneWeightArray@@6B@",
 "?hkContainerHeapAllocator_s_alloc@f4m_1419b9d60@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_1419b9a60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"3": {
-"?DAT_142dd0338@f4m_1419b9c60@@3PAEA": "??_7hkbBlenderGeneratorChild@@6B@",
-"?hkbBindable_dtor@f4m_1419b9c60@@YAXPEAX@Z": "??1hkbBindable@@UEAA@XZ",
-"?hkbBlenderGeneratorChild_collectBindables@f4m_1419b9cd0@@YAXPEAUObject2@1@PEAUObject@1@@Z": "?collectBindables@hkbBlenderGeneratorChild@@UEAAXAEAVhkbBindableCollector@@@Z",
-"?hkbBlenderGeneratorChild_dtor@f4m_1419b9c60@@YAXPEAUObject@1@@Z": "??1hkbBlenderGeneratorChild@@UEAA@XZ"
 }
 }

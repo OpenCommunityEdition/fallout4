@@ -1,7 +1,11 @@
 #include "bsmain/xinisetting.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/interface/menus/creationclubmenu.h"
 #include "game/interface/menus/creationclubmenu.local.h"
 #include "game/interface/uimessagedata.h"
+
+namespace CreationClub { void ProcessPendingImageLoads(); }
+namespace CreationClub { void TryCleanUpTextureData(); }
 
 SettingT<INISettingCollection> sCreationsDownloadDirectory("sCreationsDownloadDirectory:Bethesda.net", "Creations");
 SettingT<INISettingCollection> sCreationsInstallDirectory("sCreationsInstallDirectory:Bethesda.net", "");
@@ -58,3 +62,13 @@ GetIntRequest::~GetIntRequest() {}
 CreationChanged_ConfirmResetCallback::CreationChanged_ConfirmResetCallback() {}
 
 }  // namespace CreationClub
+
+void CreationClubMenu::UpdateCreationClub_RenderLock() {
+    CreationClub::ProcessPendingImageLoads();
+    CreationClub::TryCleanUpTextureData();
+}
+
+void CreationClubMenu::PreDisplay() {
+    CreationClub::ProcessPendingImageLoads();
+    CreationClub::TryCleanUpTextureData();
+}

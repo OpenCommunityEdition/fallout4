@@ -4,23 +4,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141dfb0b0
-// hclConvexHeightFieldShape::staticClass   hclconvexheightfieldshapereflection.cpp:69
-namespace f4m_141dfb0c0 {
-extern char hclConvexHeightFieldShapeClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclConvexHeightFieldShape_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclConvexHeightFieldShape_staticClass() const
-{
-    return &hclConvexHeightFieldShapeClass_f;
-}
-}   // namespace f4m_141dfb0c0
-
 // @f4 0x141dfb0c0
 // finishLoadedObjecthclConvexHeightFieldShape   hclconvexheightfieldshapereflection.cpp:76
 namespace f4m_141dfb0d0 {
@@ -100,18 +83,6 @@ hclConvexHeightFieldShape::hclConvexHeightFieldShape() : hclShape(5)
 {
 }
 }   // namespace f4m_141dfb110
-
-// @f4 0x141dfb1e0
-// hclConvexHeightFieldShape::createTransformedShapeVirtual   hclconvexheightfieldshape.h:85
-namespace f4m_141dfb1f0 {
-void hclConvexHeightFieldShape_createTransformedShape();
-
-void hclConvexHeightFieldShape_createTransformedShapeVirtual(void)
-{
-    hclConvexHeightFieldShape_createTransformedShape();
-    return;
-}
-}   // namespace f4m_141dfb1f0
 
 // @f4 0x141dfb1f0
 // hclConvexHeightFieldShape::getClosestPoint4Virtual   hclconvexheightfieldshape.h:85

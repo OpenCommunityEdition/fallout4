@@ -8,73 +8,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x1409c1020
-// FaceEmotionalIdles::InstanceData::InstanceData   faceemotionalidles.cpp:628
-namespace f4m_1409c1030 {
-struct Object_1409c1030
-{
-    Object_1409c1030* FaceEmotionalIdles_InstanceData_ctor();
-
-    uint32_t value; // 0x00
-};
-
-// Constructor: sets the field at 0x0 to 0xffffffff.
-Object_1409c1030* Object_1409c1030::FaceEmotionalIdles_InstanceData_ctor()
-{
-    value = 0xffffffff;
-    return this;
-}
-}   // namespace f4m_1409c1030
-
-// @f4 0x1409c1030
-// FaceEmotionalIdles::InstanceData::~InstanceData   faceemotionalidles.cpp:630
-namespace f4m_1409c1040 {
-void ReleaseInternalHandle_f(int index);
-
-void FaceEmotionalIdles_InstanceData_dtor(unsigned* value)
-{
-    ReleaseInternalHandle_f(*value);
-}
-}   // namespace f4m_1409c1040
-
-// @f4 0x1409c1040
-// FaceEmotionalIdles::InstanceData::InstanceData   faceemotionalidles.cpp:636
-namespace f4m_1409c1050 {
-// src: reasoned name. The fields this function touches.
-struct Record_1409c1050 {
-    uint32_t value;  // 0
-};
-
-// src: reasoned name. Takes the other's value and leaves -1 behind (a move constructor, written out).
-Record_1409c1050* FaceEmotionalIdles_InstanceData_ctor_2(Record_1409c1050* record, Record_1409c1050* other)
-{
-    record->value = other->value;
-    other->value = 0xFFFFFFFF;
-    return record;
-}
-}   // namespace f4m_1409c1050
-
-// @f4 0x1409c1060
-// FaceEmotionalIdles::InstanceData::operator=   faceemotionalidles.cpp:642
-namespace f4m_1409c1070 {
-void ReleaseInternalHandle_f(uint32_t handle);  // releases a handle
-
-// src: reasoned name. A held handle (-1 when none).
-struct HeldHandle {
-    uint32_t handle;
-};
-
-// src: reasoned name (a move assignment, written out). Releases the current handle, takes the other's and leaves
-// -1 behind; returns this one.
-HeldHandle* FaceEmotionalIdles_InstanceData_op_assign(HeldHandle* held, HeldHandle* other)
-{
-    ReleaseInternalHandle_f(held->handle);
-    held->handle = other->handle;
-    other->handle = 0xFFFFFFFF;
-    return held;
-}
-}   // namespace f4m_1409c1070
-
 // @f4 0x1409c10a0
 // FaceEmotionalIdles::RequestInstanceHandle   faceemotionalidles.cpp:657
 namespace f4m_1409c10b0 {
@@ -384,18 +317,6 @@ void FaceEmotionalIdles_InitSDM()
     DAT_145a5e340 = 0;
 }
 }   // namespace f4m_1409c1640
-
-// @f4 0x1409c1670
-// FaceEmotionalIdles::KillSDM   faceemotionalidles.cpp:859
-namespace f4m_1409c1680 {
-void FreeRawData_f();
-
-void FaceEmotionalIdles_KillSDM(void)
-{
-    FreeRawData_f();
-    return;
-}
-}   // namespace f4m_1409c1680
 
 // @f4 0x1409c1680
 // FaceEmotionalIdles::GetCurrentExpression   faceemotionalidles.cpp:885

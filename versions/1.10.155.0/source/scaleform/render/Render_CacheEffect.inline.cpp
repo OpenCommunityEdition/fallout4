@@ -9,11 +9,16 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) MaskEffect;
 namespace Scaleform { namespace Render { class __declspec(dllexport) ProjectionMatrix3DEffect; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) UserDataEffect; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ViewMatrix3DEffect; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntryRange; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) StateBag; } }
+namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) HMatrix; } } }
 
+#include "scaleform/kernel/sf_alg.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/render/render_bundle.h"
 #include "scaleform/render/render_cacheeffect.h"
 #include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/render_matrixpool.h"
 #include "scaleform/render/render_statebag.h"
 
 template bool Scaleform::Alg::ToleranceEqual<float>(float, float, float);

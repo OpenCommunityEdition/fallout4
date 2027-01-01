@@ -3,17 +3,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a5e730
-// hknpShapeInstance::staticClass   hknpshapeinstancereflection.cpp:84
-namespace f4m_141a5e740 {
-extern unsigned char hknpShapeInstanceClass_f[];
-
-void* hknpShapeInstance_staticClass()
-{
-    return hknpShapeInstanceClass_f;
-}
-}   // namespace f4m_141a5e740
-
 // @f4 0x141a5e740
 // finishLoadedObjecthknpShapeInstance   hknpshapeinstancereflection.cpp:91
 namespace f4m_141a5e750 {

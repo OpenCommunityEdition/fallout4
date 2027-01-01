@@ -3,12 +3,18 @@
 class __declspec(dllexport) hclSimClothInstance;
 class __declspec(dllexport) hclConvexHeightFieldShape;
 class __declspec(dllexport) hclCollidable;
+class __declspec(dllexport) hclClothData;
 
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/collide/shape/convexheightfield/hclconvexheightfieldshape.h"
 #include "havok/cloth/cloth/collide/shape/hclshape.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/action/hclaction.h"
+#include "havok/source/cloth/cloth/cloth/hclclothdata.h"
 #include "havok/source/cloth/cloth/collide/collisiontriangles/hclcollisionconvexes.h"
 #include "havok/source/cloth/cloth/collide/collisiontriangles/hclcollisiontriangles.h"
 #include "havok/source/cloth/cloth/collide/hclcollidable.h"
@@ -16,11 +22,11 @@ class __declspec(dllexport) hclCollidable;
 #include "havok/source/cloth/cloth/simcloth/hclsimclothinstance.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#include "havok/common/base/math/functions/hkmathfuncs.h"
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_pow)(const float, const float) = &hkMath::pow;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+__int64 (*phkMath_abs___int64)(__int64) = &hkMath::abs<__int64>;
 template hclCollidable * hkAllocate<hclCollidable>(int, int);
 template hclSimulateOperator::ParticleInterpolation * hkAllocateStack<hclSimulateOperator::ParticleInterpolation>(int, char const *);
 template void hkDeallocateStack<hclSimulateOperator::ParticleInterpolation>(hclSimulateOperator::ParticleInterpolation *, int);
@@ -38,10 +44,3 @@ template hclCollisionTriangles::Triangle const * hkArrayBase<hclCollisionTriangl
 template hclCollisionConvexes::Convex const * hkArrayBase<hclCollisionConvexes::Convex>::end() const;
 template int hkArrayBase<hclCollisionTriangles::Triangle>::getSize() const;
 template hclSimulateOperator::ParticleInterpolation * hkPadSpu<hclSimulateOperator::ParticleInterpolation *>::val() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-float (*phkMath_pow)(const float, const float) = &hkMath::pow;
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-__int64 (*phkMath_abs___int64)(__int64) = &hkMath::abs<__int64>;
-#endif

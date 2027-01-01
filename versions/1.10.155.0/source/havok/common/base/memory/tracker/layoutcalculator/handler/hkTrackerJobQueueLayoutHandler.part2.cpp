@@ -54,26 +54,6 @@ void hkTrackerJobQueueLayoutHandler_getReferences(uint64_t argument1,uint64_t ar
 }
 }   // namespace f4m_141ac5ef0
 
-// @f4 0x141ac6020
-// hkTrackerJobQueueLayoutHandler::getSize   hktrackerjobqueuelayouthandler.cpp:53
-namespace f4m_141ac6030 {
-// src: PC_PDB_2019 0x141ac6030
-
-class hkTrackerTypeTreeNode;
-class hkTrackerLayoutCalculator;
-
-class hkTrackerJobQueueLayoutHandler
-{
-public:
-    virtual unsigned __int64 getSize(hkTrackerTypeTreeNode const* type, hkTrackerLayoutCalculator* calculator);
-};
-
-unsigned __int64 hkTrackerJobQueueLayoutHandler::getSize(hkTrackerTypeTreeNode const* type, hkTrackerLayoutCalculator* calculator)
-{
-    return 0x350;
-}
-}   // namespace f4m_141ac6030
-
 // @f4 0x141ac6030
 // hkTrackerJobQueueDynamicDataLayoutHandler::getReferences   hktrackerjobqueuelayouthandler.cpp:63
 namespace f4m_141ac6040 {
@@ -120,16 +100,6 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_getReferences(uint64_t argument1,
   return;
 }
 }   // namespace f4m_141ac6040
-
-// @f4 0x141ac6150
-// hkTrackerJobQueueDynamicDataLayoutHandler::getSize   hktrackerjobqueuelayouthandler.cpp:93
-namespace f4m_141ac6160 {
-// hkTrackerJobQueueDynamicDataLayoutHandler::getSize - reports the fixed layout size.
-unsigned __int64 hkTrackerJobQueueDynamicDataLayoutHandler_getSize()
-{
-    return 0x220;
-}
-}   // namespace f4m_141ac6160
 
 // @f4 0x141ac6160
 // hkTrackerTypeTreeNode::operator=

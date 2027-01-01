@@ -3,54 +3,6 @@
 #include <limits.h>
 #include <stdint.h>
 
-// @f4 0x141ac7980
-// hkVertexFormat::Element::getText   hkmeshvertexbuffer.cpp:18
-namespace f4m_141ac7990 {
-uint64_t hkStringBuf_printf(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
-
-extern unsigned char DAT_140000000[];
-extern unsigned char DAT_142e090b8[];
-
-void hkVertexFormat_Element_getText(uint64_t arg1, uint64_t arg2)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1);
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x2);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DAT_140000000) + (static_cast<uint64_t>(static_cast<uint32_t>(value3)) * 8) + 0x2e08f60);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DAT_140000000) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 8) + 0x2e08f00);
-    hkStringBuf_printf(arg2, reinterpret_cast<uintptr_t>(DAT_142e090b8), value5, static_cast<uint32_t>(value4), value6, static_cast<uint32_t>(value1));
-}
-}   // namespace f4m_141ac7990
-
-// @f4 0x141ac79e0
-// hkVertexFormat::hkVertexFormat   hkmeshvertexbuffer.cpp:76
-namespace f4m_141ac79f0 {
-struct Object_141ac79f0 {
-    char unk000[0x100];
-    unsigned int count;  // 100
-};
-
-// src: reasoned; clears the +0x100 counter and returns the object. Name unknown.
-Object_141ac79f0* hkVertexFormat_ctor(Object_141ac79f0* object)
-{
-    object->count = 0;
-    return object;
-}
-}   // namespace f4m_141ac79f0
-
-// @f4 0x141ac7a00
-// hkVertexFormat::hkVertexFormat   hkmeshvertexbuffer.cpp:80
-namespace f4m_141ac7a10 {
-void hkVertexFormat_set(void* apThis);
-
-void* hkVertexFormat_ctor_2(void* apThis)
-{
-	hkVertexFormat_set(apThis);
-	return apThis;
-}
-}   // namespace f4m_141ac7a10
-
 // @f4 0x141ac7a20
 // hkVertexFormat::operator==   hkmeshvertexbuffer.cpp:90
 namespace f4m_141ac7a30 {
@@ -137,18 +89,6 @@ extern "C" void hkVertexFormat_set(void* dst, void* src)
     }
 }
 }   // namespace f4m_141ac7aa0
-
-// @f4 0x141ac7ad0
-// hkVertexFormat::operator=   hkmeshvertexbuffer.cpp:85
-namespace f4m_141ac7ae0 {
-void hkVertexFormat_set();
-
-void hkVertexFormat_op_assign(void)
-{
-    hkVertexFormat_set();
-    return;
-}
-}   // namespace f4m_141ac7ae0
 
 // @f4 0x141ac7ae0
 // hkVertexFormat::makeCanonicalOrder   hkmeshvertexbuffer.cpp:190

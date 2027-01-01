@@ -55,53 +55,6 @@ GFx_LoadBinaryTask_ctor::GFx_LoadBinaryTask_ctor(void* pls, void* level0Path, vo
 }
 }   // namespace f4m_142272120
 
-// @f4 0x1422721d0
-// Scaleform::GFx::LoadQueueEntryMT::LoadQueueEntryMT   gfx_playertasks.cpp:84
-namespace f4m_1422721e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-};
-
-extern unsigned char DAT_142edf9f0[];
-
-Object* GFx_LoadQueueEntryMT_ctor(Object* apArg1, void* apArg2, void* apArg3)
-{
-    apArg1->m18 = apArg3;
-    apArg1->m20 = apArg2;
-    apArg1->m0 = DAT_142edf9f0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1422721e0
-
-// @f4 0x142272800
-// Scaleform::GFx::LoadQueueEntryMT::~LoadQueueEntryMT   gfx_playertasks.cpp:88
-namespace f4m_142272810 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint8_t DAT_142edf9f0[];
-
-void GFx_LoadQueueEntryMT_dtor(uint64_t *argument1)
-{
-  uint64_t *value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142edf9f0);
-  value1 = (uint64_t *)argument1[4];
-  if (value1 == (uint64_t *)0x0) {
-    return;
-  }
-                     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
-  return;
-}
-}   // namespace f4m_142272810
-
 // @f4 0x142272820
 // Scaleform::GFx::LoadQueueEntryMT_LoadBinary::~LoadQueueEntryMT_LoadBinary   gfx_playertasks.cpp:257
 namespace f4m_142272830 {
@@ -403,60 +356,6 @@ void* GFx_LoadBinaryTask_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_142272ae0
 
-// @f4 0x142272b10
-// Scaleform::GFx::LoadQueueEntryMT::`scalar deleting destructor'
-namespace f4m_142272b20 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    virtual void vf0(int);
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object3* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142edf9f0[];
-
-void* GFx_LoadQueueEntryMT_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142edf9f0;
-    if (apArg1->m20 != 0)
-    {
-        apArg1->m20->vf0(1);
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142272b20
-
 // @f4 0x142272b60
 // Scaleform::GFx::LoadQueueEntryMT_LoadBinary::`scalar deleting destructor'
 namespace f4m_142272b70 {
@@ -637,33 +536,6 @@ void* GFx_MoviePreloadTask_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_142272cb0
 
-// @f4 0x142272ce0
-// Scaleform::GFx::LoadQueueEntryMT::Cancel   gfx_playertasks.cpp:93
-namespace f4m_142272cf0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x25];
-    unsigned char m25; // +0x25
-};
-
-
-void* GFx_LoadQueueEntryMT_Cancel(Object* apArg1)
-{
-    void* value = apArg1->m20;
-    apArg1->m20->m25 = 1;
-    return value;
-}
-}   // namespace f4m_142272cf0
-
 // @f4 0x1422730a0
 // Scaleform::GFx::LoadBinaryTask::GetData   gfx_playertasks.cpp:231
 namespace f4m_1422730b0 {
@@ -742,78 +614,6 @@ bool LoadBinaryTask::GetData(Scaleform::ArrayPOD<unsigned char, 2, Scaleform::Ar
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1422730b0
-
-// @f4 0x142273110
-// Scaleform::GFx::LoadVarsTask::GetData   gfx_playertasks.cpp:140
-namespace f4m_142273120 {
-namespace Scaleform {
-
-class String
-{
-public:
-    void operator=(const String& src) throw();
-    void* pData;
-};
-
-namespace GFx {
-
-class Task
-{
-public:
-    virtual ~Task();
-    virtual void v1();
-    char pad08[0x10];
-};
-
-class LoadVarsTask : public Task
-{
-public:
-    bool GetData(String* data, int* fileLen, bool* succeeded) const;
-
-    void* pLoadStates;              // 0x18
-    String Level0Path;              // 0x20
-    String Url;                     // 0x28
-    String Data;                    // 0x30
-    int FileLen;                    // 0x38
-    volatile unsigned int Done;     // 0x3c
-    bool Succeeded;                 // 0x40
-};
-
-// src: PC_PDB_2019 0x142273120
-bool LoadVarsTask::GetData(String* data, int* fileLen, bool* succeeded) const
-{
-    if (Done != 1)
-        return false;
-    *data = Data;
-    *fileLen = FileLen;
-    *succeeded = Succeeded;
-    return true;
-}
-
-}
-}
-}   // namespace f4m_142273120
-
-// @f4 0x142273170
-// Scaleform::GFx::MoviePreloadTask::GetMoiveDefImpl   gfx_playertasks.cpp:76
-namespace f4m_142273180 {
-struct Record_142273180
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 value;
-};
-unsigned __int64 GFx_MoviePreloadTask_GetMoiveDefImpl(const Record_142273180* record)
-{
-    return record->value;
-}
-}   // namespace f4m_142273180
 
 // @f4 0x142273180
 // Scaleform::GFx::GetUrlStrGfx   gfx_playertasks.cpp:25

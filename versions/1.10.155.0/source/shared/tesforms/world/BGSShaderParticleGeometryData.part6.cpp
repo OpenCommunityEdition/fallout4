@@ -63,84 +63,6 @@ Obj_14038e7e0::Obj_14038e7e0() {
 }
 }   // namespace f4m_14038e7e0
 
-// @f4 0x14038e830
-// BGSShaderParticleGeometryData::~BGSShaderParticleGeometryData   bgsshaderparticlegeometrydata.cpp:41
-namespace f4m_14038e840 {
-struct ParticleProperties;
-struct ParticleTexture;
-struct ParticleTextureName
-{
-    const char* pooledString;
-};
-struct BGSShaderParticleGeometryData;
-
-struct ParticlePropertyStorage
-{
-    ParticleProperties* entries;
-    uint32_t capacity;
-};
-
-struct ParticlePropertyCount
-{
-    uint32_t count;
-};
-
-void BSTArrayHeapAllocator_Deallocate(ParticlePropertyStorage* storage);
-void BSTArrayBase_dtor(ParticlePropertyCount* count);
-void BSTArrayHeapAllocator_dtor(ParticlePropertyStorage* storage);
-void TESTexture_dtor(ParticleTexture* texture);
-void BSFixedString_dtor(ParticleTextureName* name);
-void TESForm_dtor(BGSShaderParticleGeometryData* form);
-extern void* const DAT_142c84378[];
-
-struct ParticleTexture
-{
-    void* vtable;
-    const char* path;
-};
-
-struct ParticlePropertyArray
-{
-    ParticlePropertyStorage storage;
-    ParticlePropertyCount size;
-
-    void Destroy()
-    {
-        if (storage.entries)
-        {
-            BSTArrayHeapAllocator_Deallocate(&storage);
-            size.count = 0;
-        }
-        BSTArrayBase_dtor(&size);
-        BSTArrayHeapAllocator_dtor(&storage);
-    }
-};
-
-struct BGSShaderParticleGeometryData
-{
-    void* const* vtable;
-    void* file;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadState;
-    uint8_t formType;
-    ParticlePropertyArray properties;
-    ParticleTexture texture;
-    ParticleTextureName textureName;
-
-    void BGSShaderParticleGeometryData_dtor();
-};
-
-void BGSShaderParticleGeometryData::BGSShaderParticleGeometryData_dtor()
-{
-    vtable = DAT_142c84378;
-    BSFixedString_dtor(&textureName);
-    TESTexture_dtor(&texture);
-    properties.Destroy();
-    return TESForm_dtor(this);
-}
-}   // namespace f4m_14038e840
-
 // @f4 0x14038e8a0
 // BGSShaderParticleGeometryData::Load   bgsshaderparticlegeometrydata.cpp:50
 namespace f4m_14038e8b0 {
@@ -581,34 +503,6 @@ void BGSShaderParticleGeometryData::BGSShaderParticleGeometryData_ClearData()
 }
 }   // namespace f4m_14038ecf0
 
-// @f4 0x14038fc50
-// BGSShaderParticleGeometryData::GetWindVector   bgsshaderparticlegeometrydata.cpp:403
-namespace f4m_14038fc60 {
-float cosf(float, float, float, float);
-float sinf(float);
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-float BGSShaderParticleGeometryData_GetWindVector(float arg1, float arg2, uint64_t arg3)
-{
-    const float value61 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arg3) = value61;
-    const float value291 = DAT_145c08da4;
-    *reinterpret_cast<float*>(arg3 + 0x4) = value291;
-    const float value551 = DAT_145c08da8;
-    *reinterpret_cast<float*>(arg3 + 0x8) = value551;
-    const float callResult691 = cosf(arg2, arg2, value551, value291);
-    *reinterpret_cast<float*>(arg3) = (callResult691 * arg1);
-    const float callResult851 = sinf(arg2);
-    const float value991 = *reinterpret_cast<const float*>(arg3 + 0x8);
-    *reinterpret_cast<float*>(arg3 + 0x4) = (callResult851 * arg1);
-    *reinterpret_cast<float*>(arg3 + 0x8) = (arg1 * value991);
-    return (callResult851 * arg1);
-}
-}   // namespace f4m_14038fc60
-
 // @f4 0x14038fd70
 // BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter   bsparticleshaderemitter.h:294
 namespace f4m_14038fd80 {
@@ -815,31 +709,6 @@ void BSShaderData_dtor(BSShaderData* apThis)
 }
 }   // namespace f4m_1403901f0
 
-// @f4 0x1403904a0
-// BGSShaderParticleGeometryData::`scalar deleting destructor'
-namespace f4m_1403904b0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSShaderParticleGeometryData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSShaderParticleGeometryData_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSShaderParticleGeometryData_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1403904b0
-
 // @f4 0x1403907c0
 // ConcreteFormFactory<BGSShaderParticleGeometryData,59>::Create   tesform.h:210
 namespace f4m_1403907d0 {
@@ -940,91 +809,6 @@ TESForm_FUN_140151e30* ConcreteFormFactory<BGSShaderParticleGeometryData, 0x3b>:
 }
 }   // namespace f4m_1403907d0
 
-// @f4 0x140390930
-// BGSShaderParticleGeometryData::IsUIntData   bgsshaderparticlegeometrydata.h:176
-namespace f4m_140390940 {
-// Reasoned: whether a value is in 7..10.
-bool BGSShaderParticleGeometryData_IsUIntData(int32_t value)
-{
-    bool result = false;
-    if (value >= 7 && value <= 10)
-        result = true;
-    return result;
-}
-}   // namespace f4m_140390940
-
-// @f4 0x140390950
-// BGSShaderParticleGeometryData::QDataF   bgsshaderparticlegeometrydata.h:81
-namespace f4m_140390960 {
-struct FUN_140390960_Entry
-{
-    float    value;
-    uint32_t unk04;
-};
-
-// Reasoned: the value of entry i.
-struct FUN_140390960_Table
-{
-    float BGSShaderParticleGeometryData_QDataF(uint32_t index) const;
-
-    uint8_t              unk00[0x20];
-    FUN_140390960_Entry* entries; // 0x20
-};
-
-float FUN_140390960_Table::BGSShaderParticleGeometryData_QDataF(uint32_t index) const
-{
-    return entries[index].value;
-}
-}   // namespace f4m_140390960
-
-// @f4 0x140390960
-// BGSShaderParticleGeometryData::QDataU   bgsshaderparticlegeometrydata.h:82
-namespace f4m_140390970 {
-// src: REASONED reads the indexed field from the referenced array.
-uint32_t ReadDwordInIndexedArrayAt20Stride8(const uint32_t* const* fields, uint32_t index) {
-    return fields[4][static_cast<size_t>(index) * 2];
-}
-}   // namespace f4m_140390970
-
-// @f4 0x140390a30
-// BGSShaderParticleGeometryData::SetData   bgsshaderparticlegeometrydata.h:85
-namespace f4m_140390a40 {
-struct Entry {
-  uint32_t value;
-  uint32_t unk04;
-};
-
-void BGSShaderParticleGeometryData_SetData(void *object, uint32_t index, uint32_t value) {
-  char *bytes = static_cast<char *>(object);
-  Entry *entries = *reinterpret_cast<Entry **>(bytes + 0x20);
-  entries[index].value = value;
-}
-}   // namespace f4m_140390a40
-
-// @f4 0x140390a40
-// BGSShaderParticleGeometryData::SetData   bgsshaderparticlegeometrydata.h:84
-namespace f4m_140390a50 {
-struct FUN_140390a50_Entry
-{
-    float    value;
-    uint32_t unk04;
-};
-
-// Reasoned: sets the value of entry i.
-struct FUN_140390a50_Table
-{
-    void BGSShaderParticleGeometryData_SetData_2(uint32_t index, float value);
-
-    uint8_t              unk00[0x20];
-    FUN_140390a50_Entry* entries; // 0x20
-};
-
-void FUN_140390a50_Table::BGSShaderParticleGeometryData_SetData_2(uint32_t index, float value)
-{
-    entries[index].value = value;
-}
-}   // namespace f4m_140390a50
-
 // @f4 0x140390a80
 // BSParticleShaderCubeEmitter::SetEnvCubeSize   bsparticleshaderemitter.h:274
 namespace f4m_140390a90 {
@@ -1033,30 +817,6 @@ void BSParticleShaderCubeEmitter_SetEnvCubeSize(void* self, float value)
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf64) = value;
 }
 }   // namespace f4m_140390a90
-
-// @f4 0x140390ad0
-// BSParticleShaderCubeEmitter::SetInstanceOffset   bsparticleshaderemitter.h:272
-namespace f4m_140390ae0 {
-// src: reasoned name
-struct Triple {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
-};
-
-struct Object {
-    char unknown000[0xf68];
-    Triple slots[1];
-
-    void BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const Triple* value);
-};
-
-// Stores the value in the slot.
-void Object::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const Triple* value)
-{
-    slots[index] = *value;
-}
-}   // namespace f4m_140390ae0
 
 // @f4 0x1429cb0c0
 // `anonymous namespace'::`dynamic initializer for 'sShaderPGFactory''   bgsshaderparticlegeometrydata.cpp:26

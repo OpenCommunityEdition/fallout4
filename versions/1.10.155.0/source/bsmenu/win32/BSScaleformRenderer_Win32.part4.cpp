@@ -62,39 +62,6 @@ void __fastcall BSScaleformRenderer_dtor(BSScaleformRenderer* thisptr) {
 }
 }   // namespace f4m_14204d5b0
 
-// @f4 0x14204d8d0
-// BSScaleformRenderer::EndFrame   bsscaleformrenderer_win32.cpp:106
-namespace f4m_14204d8e0 {
-// Engine helpers, named by their entry-point addresses.
-extern "C" void* Render_Renderer2D_GetContextNotify(void* arg);
-extern "C" void* ContextImpl_RenderNotify_EndFrameContextNotify(void* arg);
-
-// An object whose vtable is dispatched through here. The invoked slot is the
-// seventh entry (byte offset 0x30).  src: vtable layout at the call site
-struct SubObject {
-    virtual void slot0() {}
-    virtual void slot1() {}
-    virtual void slot2() {}
-    virtual void slot3() {}
-    virtual void slot4() {}
-    virtual void slot5() {}
-    virtual void slot6() {}
-};
-
-// Owner object: the two interesting members sit at 0x58 and 0x60.
-struct Owner {
-    char pad[0x58];
-    void* helperArg;
-    SubObject* sub;
-};
-
-// Runs the two helpers in sequence, then dispatches the sub-object's vtable slot.
-void BSScaleformRenderer_EndFrame(Owner* self) {
-    ContextImpl_RenderNotify_EndFrameContextNotify(Render_Renderer2D_GetContextNotify(self->helperArg));
-    self->sub->slot6();
-}
-}   // namespace f4m_14204d8e0
-
 // @f4 0x14204d900
 // BSScaleformRenderer::BeginScene   bsscaleformrenderer_win32.cpp:114
 namespace f4m_14204d910 {
@@ -174,47 +141,6 @@ void BSScaleformRenderer::BeginScene()
     spRenderConfig.ptr->BeginFrame();
 }
 }   // namespace f4m_14204d910
-
-// @f4 0x14204d980
-// BSScaleformRenderer::EndScene   bsscaleformrenderer_win32.cpp:123
-namespace f4m_14204d990 {
-struct Object;
-class Type1_60;
-
-struct Object
-{
-	char pad00[0x60];
-	Type1_60* p60;
-};
-
-class Type1_60
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-};
-
-extern char BSGraphics_gRenderer[];
-void BSGraphics_CheckCurrentThread();
-void BSGraphics_Renderer_ResetState(void*);
-
-void BSScaleformRenderer_EndScene(Object* apThis)
-{
-	BSGraphics_CheckCurrentThread();
-	apThis->p60->V10();
-	BSGraphics_Renderer_ResetState(BSGraphics_gRenderer);
-}
-}   // namespace f4m_14204d990
 
 // @f4 0x14204da60
 // BSScaleformRenderer::SetCurrentRenderTarget   bsscaleformrenderer_win32.cpp:158
@@ -632,31 +558,6 @@ void BSScaleformRenderer_LostDevice(Owner* self) {
     self->completed = false;
 }
 }   // namespace f4m_14204dc70
-
-// @f4 0x14204e020
-// `anonymous namespace'::BSScaleformTextureManager::BSScaleformTextureManager   bsscaleformrenderer_win32.cpp:25
-namespace f4m_14204e030 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-};
-
-extern void* DAT_142eaed78[];
-extern void* DAT_142eaee58[];
-void D3D1x_TextureManager_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-Object* BSScaleformTextureManager_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	D3D1x_TextureManager_ctor(apThis, auiArg1, auiArg2, auiArg3, auiArg4, 0);
-	apThis->pVtable = DAT_142eaed78;
-	apThis->pVtable10 = DAT_142eaee58;
-	return apThis;
-}
-}   // namespace f4m_14204e030
 
 // @f4 0x14204e100
 // Scaleform::Render::D3D1x::MappedTexture::MappedTexture   d3d1x_texture.h:143
@@ -1272,42 +1173,6 @@ Scaleform::D3D1x::RenderTargetData::~RenderTargetData()
 }
 }   // namespace f4m_14204e670
 
-// @f4 0x14204e9f0
-// `anonymous namespace'::BSScaleformTextureManager::`scalar deleting destructor'
-namespace f4m_14204ea00 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void D3D1x_TextureManager_dtor(void*, int);
-
-void* BSScaleformTextureManager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    D3D1x_TextureManager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14204ea00
-
 // @f4 0x14204ea30
 // Scaleform::Render::D3D1x::MappedTexture::`scalar deleting destructor'
 namespace f4m_14204ea40 {
@@ -1592,36 +1457,6 @@ void Render_Renderer2D_Display_2(uint64_t argument1,uint64_t argument2)
 }
 }   // namespace f4m_14204ed30
 
-// @f4 0x14204ed50
-// Scaleform::Render::TextureManager::EndScene   render_image.h:1170
-namespace f4m_14204ed60 {
-// Empty stub: returns immediately without touching any state.
-void Render_TextureManager_EndScene() {
-}
-}   // namespace f4m_14204ed60
-
-// @f4 0x14204ed80
-// Scaleform::Render::TextureManager::GetDrawableImageFormat   render_image.h:1179
-namespace f4m_14204ed90 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int Render_TextureManager_GetDrawableImageFormat()
-{
-    return 1;
-}
-}   // namespace f4m_14204ed90
-
-// @f4 0x14204edb0
-// Scaleform::Render::ContextImpl::DisplayHandle<Scaleform::Render::TreeRoot>::GetRenderEntry   render_context.h:207
-namespace f4m_14204edc0 {
-void ContextImpl_RTHandle_GetRenderEntry();
-
-void ContextImpl_DisplayHandle_GetRenderEntry(void)
-{
-    ContextImpl_RTHandle_GetRenderEntry();
-    return;
-}
-}   // namespace f4m_14204edc0
-
 // @f4 0x14204f130
 // Scaleform::Render::Matrix2x4<float>::Prepend   render_matrix2x4.h:764
 namespace f4m_14204f140 {
@@ -1690,90 +1525,6 @@ void D3D1x_HALInitParams_SetTextureManager(Object* apArg1, void* apArg2)
     apArg1->m18 = apArg2;
 }
 }   // namespace f4m_14204f2c0
-
-// @f4 0x14204f4a0
-// `anonymous namespace'::BSScaleformTextureManager::mapTexture   bsscaleformrenderer_win32.cpp:32
-namespace f4m_14204f4b0 {
-extern uint8_t BSGraphics_gRenderer[];
-extern void BSGraphics_Renderer_Lock(uint64_t);
-extern void BSGraphics_Renderer_Unlock(uint64_t);
-extern uint64_t Render_TextureManager_mapTexture(uint64_t, uint64_t, uint64_t, uint64_t);
-
-uint64_t BSScaleformTextureManager_mapTexture(uint64_t argument1,uint64_t argument2,uint32_t argument3,uint32_t argument4)
-{
-  uint64_t value1;
-
-  BSGraphics_Renderer_Lock((uint64_t)(BSGraphics_gRenderer));
-  value1 = Render_TextureManager_mapTexture((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
-  BSGraphics_Renderer_Unlock((uint64_t)(BSGraphics_gRenderer));
-  return value1;
-}
-}   // namespace f4m_14204f4b0
-
-// @f4 0x14204f510
-// Scaleform::Render::TextureManager::mapTexture   render_image.h:1223
-namespace f4m_14204f520 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21(Object2*, int, int);
-};
-
-struct Object2
-{
-    uint8_t pad0[0x3c];
-    unsigned char m3c; // +0x3c
-};
-
-
-void Render_TextureManager_mapTexture_2(Object* apArg1, Object2* apArg2)
-{
-    apArg1->vf21(apArg2, 0, apArg2->m3c);
-}
-}   // namespace f4m_14204f520
-
-// @f4 0x14204f530
-// `anonymous namespace'::BSScaleformTextureManager::unmapTexture   bsscaleformrenderer_win32.cpp:40
-namespace f4m_14204f540 {
-extern void* BSGraphics_gRenderer;
-
-void BSGraphics_Renderer_Lock(void* state);
-void Render_TextureManager_unmapTexture(void* self, void* arg, uint8_t flag);
-void BSGraphics_Renderer_Unlock(void* state);
-
-void BSScaleformTextureManager_unmapTexture(void* self, void* arg, uint8_t flag)
-{
-    uint8_t savedFlag = flag;
-    void* savedArg = arg;
-
-    BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
-    Render_TextureManager_unmapTexture(self, savedArg, savedFlag);
-    BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
-}
-}   // namespace f4m_14204f540
 
 // @f4 0x142b14f50
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:100

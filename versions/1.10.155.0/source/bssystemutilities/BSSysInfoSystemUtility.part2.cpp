@@ -9,57 +9,6 @@
 #include <sstream>
 #include <stdlib.h>
 
-// @f4 0x14292cf60
-// BSSysInfoSystemUtility::~BSSysInfoSystemUtility   bssysinfosystemutility.cpp:54
-namespace f4m_14292cf70 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_1430a2100[];
-}
-
-void BSSysInfoSystemUtility_dtor(void* self)
-{
-    *(void**)self = DAT_1430a2100;
-}
-}   // namespace f4m_14292cf70
-
-// @f4 0x14292cf80
-// BSSysInfoSystemUtility::Initialize   bssysinfosystemutility.cpp:94
-namespace f4m_14292cf90 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-};
-
-
-void BSSysInfoSystemUtility_Initialize(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
-    return;
-}
-}   // namespace f4m_14292cf90
-
-// @f4 0x14292cf90
-// BSSysInfoSystemUtility::Destroy   bssysinfosystemutility.cpp:102
-namespace f4m_14292cfa0 {
-class Object_14292cfa0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Notify();  // slot 2
-    uint32_t state;  // 08
-};
-
-// Sets the state to 20 and calls slot 2.
-void BSSysInfoSystemUtility_Destroy(Object_14292cfa0* object)
-{
-    object->state = 20;
-    object->Notify();
-}
-}   // namespace f4m_14292cfa0
-
 // @f4 0x14292cfb0
 // BSSysInfoSystemUtility::GetLanguage   bssysinfosystemutility.cpp:62
 namespace f4m_14292cfc0 {
@@ -93,24 +42,6 @@ int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t value)
     return value;
 }
 }   // namespace f4m_14292d030
-
-// @f4 0x14292d040
-// BSSysInfoSystemUtility::BSSysInfoSystemUtility   bssysinfosystemutility.cpp:47
-namespace f4m_14292d050 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-};
-extern void* DAT_1430a2100[];
-
-Object* BSSysInfoSystemUtility_ctor(Object* apThis)
-{
-	apThis->u8 = 0x14;
-	apThis->pVtable = DAT_1430a2100;
-	return apThis;
-}
-}   // namespace f4m_14292d050
 
 // @f4 0x14292d060
 // BSSysInfoSystemUtility::`scalar deleting destructor'

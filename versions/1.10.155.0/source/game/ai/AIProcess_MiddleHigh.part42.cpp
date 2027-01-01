@@ -20075,65 +20075,6 @@ void BipedAnim_ForEachBipedObject(F4BlkOwner* self, const unsigned __int64* valu
 }
 }   // namespace f4m_140e8a210
 
-// @f4 0x140e8a250
-// TESContainer::ForEachContainerObject<<lambda_07aa5aece90c7540d21061e9ed3d0a12> >   tescontainer.h:183
-namespace f4m_140e8a260 {
-struct Inner {
-    uint8_t field_00[0x20];
-    uint32_t limit;
-};
-
-struct Target {
-    void* field_00;
-    Inner* inner;
-};
-
-struct Record {
-    uint32_t count;
-    uint32_t field_04;
-    void* source;
-};
-
-struct RecordList {
-    uint64_t field_00;
-    Record** data;
-    uint32_t size;
-};
-
-struct Holder {
-    Target* target;
-    void* owner;
-};
-
-uint32_t BGSInventoryList_CanUnequipObjectFunctor_op_call(void* owner, Target* target);
-
-// Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
-{
-    uint32_t result = 1;
-    if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
-        result = BGSInventoryList_CanUnequipObjectFunctor_op_call(holder->owner, holder->target);
-    }
-    return result;
-}
-// Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject(RecordList* list, Holder* holder)
-{
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
-        if (result != 1)
-            index = list->size;
-    }
-    return result;
-}
-}   // namespace f4m_140e8a260
-
 // @f4 0x140e8a2e0
 // TESContainer::ForEachContainerObject<<lambda_b0ccfa3fc6b75fb6191ae534292a3eac> >   tescontainer.h:183
 namespace f4m_140e8a2f0 {
@@ -21178,18 +21119,6 @@ void SitSleepUtilData_dtor(TargetObject* self) {
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
 }
 }   // namespace f4m_140e8c170
-
-// @f4 0x140e8c390
-// HitData::operator=   hitdata.h:59
-namespace f4m_140e8c3a0 {
-void HitData_Copy(void* apThis);
-
-void* HitData_op_assign(void* apThis)
-{
-	HitData_Copy(apThis);
-	return apThis;
-}
-}   // namespace f4m_140e8c3a0
 
 // @f4 0x140e8c800
 // `anonymous namespace'::DamageRootNodeSetter::operator()   aiprocess_middlehigh.cpp:5891

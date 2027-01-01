@@ -1,3 +1,4 @@
+#include "bsanimation/bsbehaviorgraphswapsingleton.h"
 #include "bsanimation/bsbehaviorgraphswapsingleton.local.h"
 
 namespace {
@@ -11,3 +12,5 @@ bool BehaviorGraphSwapData::QInUse() const {
 }
 
 }  // namespace
+
+BSBehaviorGraphSwapSingleton::~BSBehaviorGraphSwapSingleton() {}

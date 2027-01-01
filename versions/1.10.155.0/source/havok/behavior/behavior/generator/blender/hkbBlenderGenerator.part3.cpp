@@ -170,18 +170,6 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
 }
 }   // namespace f4m_1418cbdc0
 
-// @f4 0x1418cbf30
-// hkbBlenderGenerator::canRecycleOutput   hkbblendergenerator.cpp:447
-namespace f4m_1418cbf40 {
-uint8_t hkbBlenderGenerator_canRecycleOutput(int64_t argument1)
-{
-  if ((*(int *)(argument1 + 0xd4) == 1) && (*(float *)(argument1 + 0x88) == 0.0)) {
-    return 1;
-  }
-  return 0;
-}
-}   // namespace f4m_1418cbf40
-
 // @f4 0x1418cce50
 // hkbBlenderGenerator::setBoneWeight   hkbblendergenerator.cpp:495
 namespace f4m_1418cce60 {

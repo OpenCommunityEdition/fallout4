@@ -3,39 +3,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141e07160
-// hknpTyremarkPoint::staticClass   hknptyremarksinforeflection.cpp:62
-namespace f4m_141e07170 {
-extern unsigned char hknpTyremarkPointClass_f[];
-
-void* hknpTyremarkPoint_staticClass()
-{
-    return hknpTyremarkPointClass_f;
-}
-}   // namespace f4m_141e07170
-
-// @f4 0x141e07170
-// hknpTyremarksWheel::staticClass   hknptyremarksinforeflection.cpp:187
-namespace f4m_141e07180 {
-extern unsigned char hknpTyremarksWheelClass_f[];
-
-void* hknpTyremarksWheel_staticClass()
-{
-    return hknpTyremarksWheelClass_f;
-}
-}   // namespace f4m_141e07180
-
-// @f4 0x141e07180
-// hknpTyremarksInfo::staticClass   hknptyremarksinforeflection.cpp:118
-namespace f4m_141e07190 {
-extern unsigned char hknpTyremarksInfoClass_f[];
-
-void* hknpTyremarksInfo_staticClass()
-{
-    return hknpTyremarksInfoClass_f;
-}
-}   // namespace f4m_141e07190
-
 // @f4 0x141e07190
 // finishLoadedObjecthknpTyremarkPoint   hknptyremarksinforeflection.cpp:69
 namespace f4m_141e071a0 {

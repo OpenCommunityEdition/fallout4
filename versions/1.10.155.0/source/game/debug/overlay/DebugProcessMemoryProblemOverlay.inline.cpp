@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include "bscore/bstevent.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/memorymanager.h"
 #endif
 

@@ -189,41 +189,6 @@ void MovementAgentPathFollowerFlight_RegisterWithController(MovementAgentPathFol
 }
 }   // namespace f4m_14253fe60
 
-// @f4 0x14253fed0
-// MovementAgentPathFollowerFlight::UnregisterWithController   movementagentpathfollowerflight.cpp:150
-namespace f4m_14253fee0 {
-// src: reasoned layout from this function: the blackboard the agent's values are bound to (slot 4 unbinds a key)
-class FlightAgentBindings {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void Unbind(const void* key);
-};
-
-// src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
-struct MovementAgentPathFollowerFlightUnbindView {
-    uint8_t unk00[0xb0];
-    FlightAgentBindings* blackboard;   // B0
-};
-
-extern uint8_t IMovementQueryPathFollowing_TypeString;   // the key bound to +0x40
-extern uint8_t IMovementQueryFlight_TypeString;   // the key bound to +0x48
-extern uint8_t IMovementSetState_TypeString;   // the key bound to +0x18
-extern uint8_t IMovementQueryState_TypeString;   // the key bound to +0x20
-
-// src: RTTI (slot 10 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Unbinds the
-// agent's four keys from its blackboard and forgets the blackboard.
-void MovementAgentPathFollowerFlight_UnregisterWithController(MovementAgentPathFollowerFlightUnbindView* agent)
-{
-    if (agent->blackboard) {
-        agent->blackboard->Unbind(&IMovementQueryPathFollowing_TypeString);
-        agent->blackboard->Unbind(&IMovementQueryFlight_TypeString);
-        agent->blackboard->Unbind(&IMovementSetState_TypeString);
-        agent->blackboard->Unbind(&IMovementQueryState_TypeString);
-        agent->blackboard = 0;
-    }
-}
-}   // namespace f4m_14253fee0
-
 // @f4 0x14253ff50
 // MovementAgentPathFollowerFlight::Activate   movementagentpathfollowerflight.cpp:184
 namespace f4m_14253ff60 {
@@ -242,64 +207,6 @@ void MovementAgentPathFollowerFlight_Activate(MovementAgentPathFollowerFlight* o
     *reinterpret_cast<uint32_t*>(bytes + 0xA8) = (*reinterpret_cast<Source_14253ff60**>(bytes + 0x10))->GetValue();
 }
 }   // namespace f4m_14253ff60
-
-// @f4 0x14253ff80
-// MovementAgentPathFollowerFlight::GetAgentType   movementagentpathfollowerflight.cpp:198
-namespace f4m_14253ff90 {
-extern int DAT_146594cf0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementAgentPathFollowerFlight_GetAgentType()
-{
-    if ((DAT_146594cf0 & 1) == 0)
-    {
-        DAT_146594cf0 = DAT_146594cf0 | 1;
-        BSFixedString_ctor(typeString_f, "Path Follower Flight");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_14253ff90
-
-// @f4 0x14253ffe0
-// MovementAgentPathFollowerFlight::QClassAgentType   movementagentpathfollowerflight.cpp:205
-namespace f4m_14253fff0 {
-extern int DAT_146594cf0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementAgentPathFollowerFlight_QClassAgentType()
-{
-    if ((DAT_146594cf0 & 1) == 0)
-    {
-        DAT_146594cf0 = DAT_146594cf0 | 1;
-        BSFixedString_ctor(typeString_f, "Path Follower Flight");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_14253fff0
-
-// @f4 0x142540040
-// MovementAgentPathFollowerFlight::GetAgentSaveType   movementagentpathfollowerflight.cpp:213
-namespace f4m_142540050 {
-unsigned char MovementAgentPathFollowerFlight_GetAgentSaveType()
-{
-    return 12;
-}
-}   // namespace f4m_142540050
-
-// @f4 0x142540050
-// MovementAgentPathFollowerFlight::QClassAgentSaveType   movementagentpathfollowerflight.cpp:220
-namespace f4m_142540060 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementAgentPathFollowerFlight_QClassAgentSaveType() { return 12; }
-}   // namespace f4m_142540060
 
 // @f4 0x142540060
 // MovementAgentPathFollowerFlight::GetPlannerAgentType   movementagentpathfollowerflight.cpp:228
@@ -462,17 +369,6 @@ char* MovementAgentPathFollowerFlight_QFaceTarget(MovementAgentPathFollowerFligh
 }
 }   // namespace f4m_142540160
 
-// @f4 0x1425401a0
-// MovementAgentPathFollowerFlight::CanIgnoreFaceTarget   movementagentpathfollowerflight.cpp:775
-namespace f4m_1425401b0 {
-class MovementAgentPathFollowerFlight;
-
-bool MovementAgentPathFollowerFlight_CanIgnoreFaceTarget(const MovementAgentPathFollowerFlight*)
-{
-    return false;
-}
-}   // namespace f4m_1425401b0
-
 // @f4 0x1425401b0
 // MovementAgentPathFollowerFlight::UpdateSmallDelta   movementagentpathfollowerflight.cpp:245
 namespace f4m_1425401c0 {
@@ -537,16 +433,6 @@ void MovementAgentPathFollowerFlight_UpdateLargeDelta(Object* obj, void* arg)
 }
 }   // namespace f4m_142540230
 
-// @f4 0x142540430
-// MovementAgentPathFollowerFlight::PathManagerUpdate   movementagentpathfollowerflight.cpp:334
-namespace f4m_142540440 {
-// MovementAgentPathFollowerFlight virtual slot 3 (src: RTTI): clears the output value.
-void MovementAgentPathFollowerFlight_PathManagerUpdate(void*, void*, uint32_t* result)
-{
-    *result = 0;
-}
-}   // namespace f4m_142540440
-
 // @f4 0x142540520
 // MovementAgentPathFollowerFlight::GetHandlerAgentType   movementagentpathfollowerflight.cpp:784
 namespace f4m_142540530 {
@@ -561,16 +447,6 @@ void MovementAgentPathFollowerFlight_GetHandlerAgentType(Object* object)
     object[-7].unknown008();
 }
 }   // namespace f4m_142540530
-
-// @f4 0x1425407d0
-// MovementAgentPathFollowerFlight::UpdateLargeDelta   movementagentpathfollowerflight.cpp:866
-namespace f4m_1425407e0 {
-class MovementAgentPathFollowerFlight;
-
-void MovementAgentPathFollowerFlight_UpdateLargeDelta_2(MovementAgentPathFollowerFlight*)
-{
-}
-}   // namespace f4m_1425407e0
 
 // @f4 0x1425407e0
 // MovementAgentPathFollowerFlight::QLastGoalReached   movementagentpathfollowerflight.cpp:373
@@ -609,27 +485,6 @@ bool MovementAgentPathFollowerFlight_QLastGoalReached(MovementAgentPathFollowerF
     return state == 0 || state == 3;
 }
 }   // namespace f4m_1425407f0
-
-// @f4 0x142540830
-// MovementAgentPathFollowerFlight::QLastPathInterrupted   movementagentpathfollowerflight.cpp:388
-namespace f4m_142540840 {
-class MovementAgentPathFollowerFlight;
-
-bool MovementAgentPathFollowerFlight_QLastPathInterrupted(const MovementAgentPathFollowerFlight*)
-{
-    return false;
-}
-}   // namespace f4m_142540840
-
-// @f4 0x142540840
-// MovementAgentPathFollowerFlight::QCurrentPathParameter   movementagentpathfollowerflight.cpp:396
-namespace f4m_142540850 {
-// Always returns zero.
-float MovementAgentPathFollowerFlight_QCurrentPathParameter()
-{
-    return 0.0f;
-}
-}   // namespace f4m_142540850
 
 // @f4 0x142540850
 // MovementAgentPathFollowerFlight::IsPathing   movementagentpathfollowerflight.cpp:407
@@ -828,17 +683,6 @@ bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_GetCurrent
     return result;
 }
 }   // namespace f4m_142540990
-
-// @f4 0x1425409e0
-// MovementAgentPathFollowerFlight::GetCurrentGoalAndRadius   movementagentpathfollowerflight.cpp:533
-namespace f4m_1425409f0 {
-class MovementAgentPathFollowerFlight;
-
-bool MovementAgentPathFollowerFlight_GetCurrentGoalAndRadius(const MovementAgentPathFollowerFlight*)
-{
-    return false;
-}
-}   // namespace f4m_1425409f0
 
 // @f4 0x142540c20
 // MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal   movementagentpathfollowerflight.cpp:543
@@ -1047,30 +891,6 @@ void* MovementAgentPathFollowerFlight_scalar_deleting_destructor(void* apArg1, i
 }
 }   // namespace f4m_142542580
 
-// @f4 0x142542670
-// BSBezierCurve::QPoint   bsbeziercurve.h:109
-namespace f4m_142542680 {
-// One 0x0c-byte entry of the array.
-struct ArrayEntry
-{
-    unsigned int m_a;  // 0x00
-    unsigned int m_b;  // 0x04
-    unsigned int m_c;  // 0x08
-};
-
-// The array header: the entry block lives behind the first pointer.
-struct EntryArray
-{
-    ArrayEntry* m_entries;  // 0x00
-};
-
-// Returns the entry at the given index.
-ArrayEntry* BSBezierCurve_QPoint(EntryArray* self, unsigned int index)
-{
-    return &self->m_entries[index];
-}
-}   // namespace f4m_142542680
-
 // @f4 0x142b3d0f0
 // `dynamic initializer for 'IMovementQueryFlight::TypeString''   movementagentpathfollowerflight.cpp:37
 namespace f4m_142b3d100 {
@@ -1101,42 +921,6 @@ void init_AtGoalAngleDeltaC()
 }
 }   // namespace f4m_142b3d130
 
-// @f4 0x142b3d5d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3d5e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3d5e0
-
-// @f4 0x142b3d5f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3d600 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3d600
-
-// @f4 0x142b3d610
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3d620 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3d620
-
 // @f4 0x142c03430
 // `dynamic atexit destructor for 'IMovementQueryFlight::TypeString''
 namespace f4m_142c03440 {
@@ -1161,14 +945,3 @@ void destroy_autoRegisterMovementAgentPathFollowerFlight()
     DAT_146594cd8 = &DAT_142c69048;
 }
 }   // namespace f4m_142c03450
-
-// @f4 0x142c03610
-// `MovementAgentPathFollowerFlight::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03620 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03620

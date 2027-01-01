@@ -4,6 +4,7 @@ namespace BSScript { class __declspec(dllexport) IFunction; }
 namespace BSScript { namespace Internal { class __declspec(dllexport) VDescTable; } }
 namespace BSScript { class __declspec(dllexport) Stack; }
 
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptinternalvdesctable.h"
 #include "bsscript/bsscriptstack.h"

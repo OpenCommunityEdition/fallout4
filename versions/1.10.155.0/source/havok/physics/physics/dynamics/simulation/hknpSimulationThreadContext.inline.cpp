@@ -2,15 +2,23 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkBlockStreamCommandWriter;
 class __declspec(dllexport) hkThreadLocalBlockStreamAllocator;
+class __declspec(dllexport) hknpBodyQualityLibrary;
+class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkCommand;
 #ifdef BETAVERSION
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #endif
 
 #include "havok/common/base/container/blockstream/allocator/hkthreadlocalblockstreamallocator.h"
+#include "havok/common/base/container/blockstream/hkblockstream.h"
+#include "havok/common/base/container/commandstream/hkcommandstream.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
+#include "havok/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverstepinfo.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
+#include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
@@ -20,7 +28,6 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
@@ -31,6 +38,7 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #ifdef BETAVERSION
+#include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
 #endif
 

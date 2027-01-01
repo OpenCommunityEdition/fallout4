@@ -52,29 +52,6 @@ extern "C" void* hknpBackfaceCollisionModifier_GetDotProductAgainstShape(void* o
 }
 }   // namespace f4m_141dd7180
 
-// @f4 0x141dd75e0
-// hknpBackfaceCollisionModifier::getEnabledFunctions   hknpbackfacecollisionmodifier.cpp:50
-namespace f4m_141dd75f0 {
-// src: PC_PDB_2019 0x141dd75f0
-
-class hknpModifier
-{
-public:
-    virtual ~hknpModifier() {}
-};
-
-class hknpBackfaceCollisionModifier : public hknpModifier
-{
-public:
-    virtual int getEnabledFunctions();
-};
-
-int hknpBackfaceCollisionModifier::getEnabledFunctions()
-{
-    return 2;
-}
-}   // namespace f4m_141dd75f0
-
 // @f4 0x141dd75f0
 // hknpBackfaceCollisionModifier::manifoldProcessCallback   hknpbackfacecollisionmodifier.cpp:24
 namespace f4m_141dd7600 {

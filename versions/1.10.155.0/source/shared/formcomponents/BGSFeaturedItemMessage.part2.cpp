@@ -4,21 +4,6 @@
 #include "TESForm.h"
 #include <typeinfo>
 
-// @f4 0x140049b70
-// BGSFeaturedItemMessage::CopyComponent   bgsfeatureditemmessage.cpp:51
-namespace f4m_140049b70 {
-struct BSTArrayBase_140049b70 {
-    uint32_t size;
-    uint64_t unk08;
-};
-
-void BGSFeaturedItemMessage_CopyComponent(BSTArrayBase_140049b70* dest, BSTArrayBase_140049b70* src)
-{
-    if (src != 0)
-        dest->unk08 = src->unk08;
-}
-}   // namespace f4m_140049b70
-
 // @f4 0x140049b90
 // BGSFeaturedItemMessage::InitComponent   bgsfeatureditemmessage.cpp:60
 namespace f4m_140049b90 {
@@ -62,36 +47,3 @@ void* BGSFeaturedItemMessage_GetFeaturedItemMessage(void* p)
     return nullptr;
 }
 }   // namespace f4m_140049c00
-
-// @f4 0x140049d10
-// BGSFeaturedItemMessage::`scalar deleting destructor'
-namespace f4m_140049d10 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c4bf38[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSFeaturedItemMessage_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m8 = 0;
-    apArg1->m0 = DAT_142c4bf38;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140049d10

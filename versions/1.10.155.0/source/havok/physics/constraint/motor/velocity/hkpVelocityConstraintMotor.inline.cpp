@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpVelocityConstraintMotor;
 
+#include "havok/physics/constraint/motor/velocity/hkpvelocityconstraintmotor.h"
 #include "havok/source/physics/constraint/motor/velocity/hkpvelocityconstraintmotor.h"
 

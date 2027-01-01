@@ -4,6 +4,7 @@ class __declspec(dllexport) NiMatrix3;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "game/gameenums.h"
 #include "game/interface/ui3dscenemanager.h"

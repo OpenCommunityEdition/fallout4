@@ -166,25 +166,6 @@ void PathFollowerStateFollowPathToParameter_Init_2(S* self, A* a2, R** a3, float
 }
 }   // namespace f4m_142568230
 
-// @f4 0x1425682c0
-// PathFollowerStateFollowPathToParameter::Init   pathfollowerstatefollowtoparameter.cpp:117
-namespace f4m_1425682d0 {
-struct Self1425682d0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    bool value38;
-};
-
-void PathFollowerStateFollowPathToParameter_Init_3(Self1425682d0* self) {
-    self->value38 = false;
-}
-}   // namespace f4m_1425682d0
-
 // @f4 0x142568840
 // PathFollowerStateFollowPathToParameter::SaveGame   pathfollowerstatefollowtoparameter.cpp:403
 namespace f4m_142568850 {
@@ -545,32 +526,6 @@ bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(Movement
 }
 }   // namespace f4m_142568aa0
 
-// @f4 0x142568cc0
-// PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection   pathfollowerstatefollowtoparameter.cpp:209
-namespace f4m_142568cd0 {
-void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection(void* object, bool* result, void* argument);
-
-// Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection with a result flag that starts false; the flag is not used afterwards.
-void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_2(void* object, void* argument)
-{
-    bool result = false;
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection(object, &result, argument);
-}
-}   // namespace f4m_142568cd0
-
-// @f4 0x142568cf0
-// PathFollowerStateFollowPathToParameter::ComputePotentialMovementDirection   pathfollowerstatefollowtoparameter.cpp:219
-namespace f4m_142568d00 {
-void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection(void* object, bool* result, void* argument);
-
-// Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection on the target with a copy of the object's flag at +0x38.
-void PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection(const char* object, void* target, void* argument)
-{
-    bool flag = *reinterpret_cast<const bool*>(object + 0x38);
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection(target, &flag, argument);
-}
-}   // namespace f4m_142568d00
-
 // @f4 0x142568f70
 // PathFollowerStateFollowPathToParameter::`scalar deleting destructor'
 namespace f4m_142568f80 {
@@ -612,39 +567,3 @@ void init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC()
     MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC_f = DEG_15_f;
 }
 }   // namespace f4m_142b40790
-
-// @f4 0x142b40870
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b40880 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b40880
-
-// @f4 0x142b40890
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b408a0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b408a0
-
-// @f4 0x142b408b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b408c0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b408c0

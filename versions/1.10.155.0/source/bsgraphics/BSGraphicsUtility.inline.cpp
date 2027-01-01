@@ -1,12 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSGraphicsUtility.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiBinaryExtraData;
 namespace DirectX { struct __declspec(dllexport) XMFLOAT2; }
 namespace DirectX { struct __declspec(dllexport) XMFLOAT3; }
+class __declspec(dllexport) BSDynPosData;
 class __declspec(dllexport) NiPick;
 namespace BSSkin { class __declspec(dllexport) Instance; }
-class __declspec(dllexport) NiBinaryExtraData;
+class __declspec(dllexport) NiPSysMeshEmitter;
 class __declspec(dllexport) NiParticlesData;
-class __declspec(dllexport) BSDynPosData;
 namespace BSSkin { class __declspec(dllexport) BoneData; }
 
 #include <directxmath.h>
@@ -17,8 +18,10 @@ namespace BSSkin { class __declspec(dllexport) BoneData; }
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bseyecenterextradata.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #include "gamebryo/corelibs/nimain/bsdynposdata.h"
@@ -32,7 +35,11 @@ namespace BSSkin { class __declspec(dllexport) BoneData; }
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/niparticle/nipsysmeshemitter.h"
 #ifdef BETAVERSION
+#include "bscore/bscoreutils.h"
+#include "gamebryo/corelibs/nimain/niavobjectpalette.h"
+#include "gamebryo/corelibs/nimain/nidefaultavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #endif
 
@@ -70,6 +77,7 @@ template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterat
 template bool NiPointer<BSEyeCenterExtraData>::operator!=(BSEyeCenterExtraData *) const;
 template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSSkin::BoundTransform & BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
+template NiPointer<NiGeometry>::operator NiGeometry *() const;
 template BSTriShape *& BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSStaticStringT<128> & BSStaticStringT<128>::operator+=(char const *);
@@ -110,6 +118,7 @@ template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BS
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 #ifdef BETAVERSION
+template NiDefaultAVObjectPalette * BSBetaDyncast<NiDefaultAVObjectPalette *, NiAVObjectPalette *>(NiAVObjectPalette *);
 template void BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template NiGeometryData * NiPointer<NiGeometryData>::getPtr() const;
 #endif

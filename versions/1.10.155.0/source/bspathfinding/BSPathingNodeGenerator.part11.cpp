@@ -71,41 +71,6 @@ bool GroundPathRayValidator::ValidateZDelta(const BSPathSmootherPOV& arParentPOV
 }
 }   // namespace f4m_142557b70
 
-// @f4 0x142557c00
-// WaterPathRayValidator::WaterPathRayValidator   bspathingnodegenerator.cpp:551
-namespace f4m_142557c10 {
-struct DispatchObject142557c10 { const void* dispatch; };
-extern const char DAT_143036218[];
-
-DispatchObject142557c10* WaterPathRayValidator_ctor(DispatchObject142557c10* self)
-{
-    self->dispatch = DAT_143036218;
-    return self;
-}
-}   // namespace f4m_142557c10
-
-// @f4 0x142557c20
-// WaterPathRayValidator::ValidateZDelta   bspathingnodegenerator.cpp:563
-namespace f4m_142557c30 {
-class WaterPathRayValidator;
-
-bool WaterPathRayValidator_ValidateZDelta(const WaterPathRayValidator*)
-{
-    return true;
-}
-}   // namespace f4m_142557c30
-
-// @f4 0x142557c30
-// WaterPathRayValidator::ValidateCastResult   bspathingnodegenerator.cpp:574
-namespace f4m_142557c40 {
-class WaterPathRayValidator;
-
-bool WaterPathRayValidator_ValidateCastResult(const WaterPathRayValidator*)
-{
-    return true;
-}
-}   // namespace f4m_142557c40
-
 // @f4 0x142557c40
 // PathSmootherAddNodeForLargeZDeltaFunctor::PathSmootherAddNodeForLargeZDeltaFunctor   bspathingnodegenerator.cpp:254
 namespace f4m_142557c50 {
@@ -1781,73 +1746,6 @@ void* IPathingNodeGenerator::WaterPathPathingNodeGenerator_scalar_deleting_destr
 	return this;
 }
 }   // namespace f4m_14255a900
-
-// @f4 0x14255a940
-// WaterPathRayValidator::`scalar deleting destructor'
-namespace f4m_14255a950 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (ISmoothingRayValidator, vtable slot 0 is its scalar deleting destructor)
-class ISmoothingRayValidator
-{
-public:
-	virtual ~ISmoothingRayValidator() {}
-
-	void* WaterPathRayValidator_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* ISmoothingRayValidator::WaterPathRayValidator_scalar_deleting_destructor(unsigned int flags)
-{
-	this->ISmoothingRayValidator::~ISmoothingRayValidator();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14255a950
-
-// @f4 0x142b40020
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b40030 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b40030
-
-// @f4 0x142b400b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b400c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b400c0
-
-// @f4 0x142b400d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b400e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b400e0
 
 // @f4 0x142b40160
 // `anonymous namespace'::`dynamic initializer for 'fmaxThresholdAngleC''   bspathingnodegenerator.cpp:37

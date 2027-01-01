@@ -7,6 +7,7 @@ class __declspec(dllexport) hkbRealVariableSequencedData;
 class __declspec(dllexport) hkbSequencedData;
 
 #include "havok/behavior/behavior/sequence/hkbsequenceddata.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

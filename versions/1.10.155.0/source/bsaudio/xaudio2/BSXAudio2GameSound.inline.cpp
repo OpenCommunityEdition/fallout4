@@ -134,3 +134,7 @@ template BSTArrayIterator<BSXAudio2DataSrc::StreamPacket *> BSTArray<BSXAudio2Da
 template BSTArrayIterator<BSAudioMonitor::Request> BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::end();
 template BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

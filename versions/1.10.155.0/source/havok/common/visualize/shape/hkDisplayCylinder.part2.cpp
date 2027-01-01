@@ -148,11 +148,3 @@ void hkDisplayCylinder_buildGeometry(Object4* apArg1)
     hkGeometryUtils_createCylinderGeometry(&apArg1->m70, &apArg1->m80, value5, value4, apArg1->m98, value3);
 }
 }   // namespace f4m_141aabd90
-
-// @f4 0x141aabe20
-// hkDisplayCylinder::getWireframeGeometry   hkdisplaycylinder.cpp:39
-namespace f4m_141aabe30 {
-// Empty stub: returns immediately without touching any state.
-void hkDisplayCylinder_getWireframeGeometry() {
-}
-}   // namespace f4m_141aabe30

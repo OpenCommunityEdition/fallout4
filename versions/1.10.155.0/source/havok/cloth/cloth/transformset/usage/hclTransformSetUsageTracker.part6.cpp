@@ -133,15 +133,6 @@ void hclTransformSetUsageTracker_flagTransformWritten(int64_t argument1,int argu
 }
 }   // namespace f4m_141fb1680
 
-// @f4 0x141fb16b0
-// hclTransformSetUsageTracker::getClothData   hcltransformsetusagetracker.cpp:61
-namespace f4m_141fb16c0 {
-__int64 hclTransformSetUsageTracker_getClothData(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141fb16c0
-
 // @f4 0x141fb18c0
 // hclTransformSetUsageTracker::getTransformSetUsageResult   hcltransformsetusagetracker.cpp:163
 namespace f4m_141fb18d0 {

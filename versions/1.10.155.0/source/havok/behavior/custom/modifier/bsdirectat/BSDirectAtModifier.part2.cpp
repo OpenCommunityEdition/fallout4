@@ -281,38 +281,6 @@ float BSDirectAtModifier_activate(uint64_t arg1)
 }
 }   // namespace f4m_141f65ad0
 
-// @f4 0x141f65b10
-// BSDirectAtModifier::deactivate   bsdirectatmodifier.cpp:169
-namespace f4m_141f65b20 {
-struct Cls_141f65b20 {
-    uint8_t unk00[0xb1];
-    uint8_t unk_b1;
-    uint8_t unk_b2[2];
-    uint32_t unk_b4;
-    uint64_t unk_b8;
-    uint8_t unk_c0;
-    uint8_t unk_c1[3];
-    uint32_t unk_c4;
-    uint32_t unk_c8;
-    uint8_t unk_cc[0x88];
-    uint32_t unk_154;
-};
-
-extern "C" void BSDirectAtModifier_deactivate(Cls_141f65b20* self)
-{
-    uint32_t zero = 0;
-    self->unk_b1 = 0;
-    std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk_154 = zero;
-    self->unk_b8 = 0;
-    std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk_c0 = 1;
-    self->unk_c4 = zero;
-    self->unk_c8 = zero;
-    self->unk_b4 = zero;
-}
-}   // namespace f4m_141f65b20
-
 // @f4 0x141f65b50
 // BSDirectAtModifier::cloneNode   bsdirectatmodifier.cpp:188
 namespace f4m_141f65b60 {

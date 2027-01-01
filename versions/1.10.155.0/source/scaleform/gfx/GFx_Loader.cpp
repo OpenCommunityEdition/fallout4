@@ -8,6 +8,10 @@ void Loader::UnpinAll() {
         pStrongResourceLib->GetWeakLib()->UnpinAll();
 }
 
+void ImagePackParamsBase::SetTextureConfig(const ImagePackParamsBase::TextureConfig &arTextureConfig) {
+    PackTextureConfig = arTextureConfig;
+}
+
 System::~System() {}
 
 }}  // namespace Scaleform::GFx

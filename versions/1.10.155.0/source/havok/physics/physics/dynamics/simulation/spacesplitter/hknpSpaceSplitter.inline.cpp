@@ -4,21 +4,25 @@ class __declspec(dllexport) hknpSpaceSplitter;
 class __declspec(dllexport) hknpDynamicSpaceSplitter;
 class __declspec(dllexport) hknpGridSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
+class __declspec(dllexport) hknpMotionManager;
+class __declspec(dllexport) hkIntSpaceUtil;
 
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
+#include "havok/source/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -27,6 +31,10 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::constructWithCopy<hknpSpaceSplitter::Link>(hknpSpaceSplitter::Link *, int, hknpSpaceSplitter::Link const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpSpaceSplitter::Link>(hknpSpaceSplitter::Link *, int, hkTrait::TraitBool<0>);
 template hkIntVector const & hkIntVector::getConstant<4>();
@@ -52,10 +60,3 @@ template int hkArrayBase<hknpSpaceSplitter::Link>::getSize() const;
 template void hkArray<unsigned char, hkContainerHeapAllocator>::pushBack(unsigned char const &);
 template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::pushBack(hknpSpaceSplitter::Link const &);
 template struct Emit<void (hknpSpaceSplitterData::Int64Vector4::*)(), &hknpSpaceSplitterData::Int64Vector4::setZero>;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-#endif

@@ -3,28 +3,6 @@
 #include <cstdint>
 #include <intrin.h>
 
-// @f4 0x141de64e0
-// hkBitField::staticClass   hkbitfieldreflection.cpp:56
-namespace f4m_141de64f0 {
-extern unsigned char hkBitFieldClass_f[];
-
-void* hkBitField_staticClass()
-{
-    return hkBitFieldClass_f;
-}
-}   // namespace f4m_141de64f0
-
-// @f4 0x141de64f0
-// hkOffsetBitField::staticClass   hkbitfieldreflection.cpp:267
-namespace f4m_141de6500 {
-extern unsigned char hkOffsetBitFieldClass_f[];
-
-void* hkOffsetBitField_staticClass()
-{
-    return hkOffsetBitFieldClass_f;
-}
-}   // namespace f4m_141de6500
-
 // @f4 0x141de6500
 // finishLoadedObjecthkBitField   hkbitfieldreflection.cpp:63
 namespace f4m_141de6510 {

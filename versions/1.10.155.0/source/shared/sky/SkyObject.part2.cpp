@@ -3,24 +3,6 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x140658b70
-// SkyObject::SkyObject   skyobject.cpp:27
-namespace f4m_140658b80 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned __int64 u8;
-};
-extern void* DAT_142cc0228[];
-
-Object* SkyObject_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142cc0228;
-	apThis->u8 = 0;
-	return apThis;
-}
-}   // namespace f4m_140658b80
-
 // @f4 0x140658b90
 // SkyObject::~SkyObject   skyobject.cpp:34
 namespace f4m_140658ba0 {
@@ -63,19 +45,6 @@ void SkyObject_dtor(uint64_t arg1)
     }
 }
 }   // namespace f4m_140658ba0
-
-// @f4 0x140658bf0
-// SkyObject::GetRoot   skyobject.cpp:43
-namespace f4m_140658c00 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* SkyObject_GetRoot(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_140658c00
 
 // @f4 0x140658c00
 // SkyObject::InitSkyObj   skyobject.cpp:52
@@ -216,22 +185,6 @@ void SkyObject_InitSkyObj(Object* apArg1, Object4* apArg2)
     }
 }
 }   // namespace f4m_140658c10
-
-// @f4 0x140658cc0
-// SkyObject::Update   skyobject.cpp:68
-namespace f4m_140658cd0 {
-// src: RTTI .?AVSkyObject@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class SkyObject {
-public:
-    virtual void SkyObject_Update();  // vtable slot 2
-};
-
-// Does nothing in this class.
-void SkyObject::SkyObject_Update()
-{
-}
-}   // namespace f4m_140658cd0
 
 // @f4 0x140658cd0
 // SkyObject::SetDisplayObject   skyobject.cpp:73

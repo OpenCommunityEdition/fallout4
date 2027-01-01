@@ -3,16 +3,28 @@
 class __declspec(dllexport) hkBufferedStreamReader;
 class __declspec(dllexport) hkBufferedStreamWriter;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/system/io/filesystem/hkfilesystem.h"
+#include "havok/common/base/system/io/reader/buffered/hkbufferedstreamreader.h"
 #include "havok/common/base/system/io/writer/buffered/hkbufferedstreamwriter.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/system/io/filesystem/hkfilesystem.h"
 #include "havok/source/common/base/system/io/reader/buffered/hkbufferedstreamreader.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void hkArrayUtil::constructWithCopy<hkFileSystem::Entry>(hkFileSystem::Entry *, int, hkFileSystem::Entry const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkStringPtr>(hkStringPtr *, int, hkStringPtr const &, hkTrait::TraitBool<0>);
@@ -28,10 +40,13 @@ template hkFileSystem::Iterator::Impl * hkRefPtr<hkFileSystem::Iterator::Impl>::
 template hkFileSystem * hkRefPtr<hkFileSystem>::operator->() const;
 template void hkArrayBase<hkFileSystem::Entry>::_pushBack(hkMemoryAllocator &, hkFileSystem::Entry const &);
 template void hkArrayBase<hkStringPtr>::_pushBack(hkMemoryAllocator &, hkStringPtr const &);
+template struct Emit<void (hkFileSystem::DirectoryListing::*)(const hkFileSystem::Entry &), &hkFileSystem::DirectoryListing::addEntry>;
 template hkStringPtr & hkArrayBase<hkStringPtr>::back();
+template struct Emit<const hkFileSystem::Entry & (hkFileSystem::Iterator::*)() const, &hkFileSystem::Iterator::current>;
 template int hkArrayBase<hkFileSystem::Entry>::getCapacity() const;
 template void hkArrayBase<hkStringPtr>::popBack(int);
 template void hkArray<hkFileSystem::Entry, hkContainerHeapAllocator>::pushBack(hkFileSystem::Entry const &);
 template void hkArray<hkStringPtr, hkContainerHeapAllocator>::pushBack(hkStringPtr const &);
+template struct Emit<void (hkFileSystem::DirectoryListing::*)(hkFileSystem *), &hkFileSystem::DirectoryListing::setFs>;
 template hkFileSystem::Iterator::Impl * hkRefNew<hkFileSystem::Iterator::Impl>::stealOwnership();
 template hkFileSystem::Iterator::Impl * hkRefPtr<hkFileSystem::Iterator::Impl>::val() const;

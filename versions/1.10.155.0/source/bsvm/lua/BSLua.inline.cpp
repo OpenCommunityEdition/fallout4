@@ -19,6 +19,7 @@ template BSStringT<char, 260, ::FixedLengthMemoryManagementPol> & BSStringT<char
 template char const *const & BSTArrayConstIterator<char const *>::operator*() const;
 template BSTArrayConstIterator<char const *> & BSTArrayConstIterator<char const *>::operator++();
 template BSStaticStringT<2048> & BSStaticStringT<2048>::operator+=(char const *);
+template BSStringT<char, 2048, ::FixedLengthMemoryManagementPol> & BSStringT<char, 2048, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 2048>::Allocate(unsigned __int64, char *&);
 template void BSStringT<char, 2048, ::FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
 template void FixedLengthMemoryManagementPol<char, 2048>::Deallocate(char *&);
@@ -27,6 +28,7 @@ template bool BSTArray<unsigned char, BSTArrayHeapAllocator>::InitialReserve(uns
 template unsigned __int64 BSStringT<char, 2048, ::FixedLengthMemoryManagementPol>::QLength() const;
 template unsigned __int64 BSStringT<char, 2048, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template char const * BSStringT<char, 2048, ::FixedLengthMemoryManagementPol>::QString() const;
+template bool BSStringT<char, 2048, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
 template void BSStringT<char, 2048, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 2048, ::FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
 template BSTArrayConstIterator<char const *> BSTArray<char const *, BSScrapArrayAllocator>::begin() const;

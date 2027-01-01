@@ -83,47 +83,6 @@ void * getVtablehkbTestIdSelector_f()
 }
 }   // namespace f4m_141def550
 
-// @f4 0x141def6a0
-// hkbTestIdSelector::canSelect   hkbtestidselector.h:25
-namespace f4m_141def6b0 {
-// src: PC_PDB_2019 0x141def6b0
-// hkbTestIdSelector::canSelect
-
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_Const = 8,
-    HKB_NODE_TYPE_First = 0x30,
-    HKB_NODE_TYPE_Last = 0x3F
-};
-
-class hkbCustomIdSelector
-{
-public:
-    virtual ~hkbCustomIdSelector();
-
-private:
-    unsigned char m_state[8];       // 0x08, state of the base selector
-};
-
-class hkbTestIdSelector : public hkbCustomIdSelector
-{
-public:
-    virtual void reservedSlot();
-    virtual bool canSelect(hkbNodeType nodeType);
-
-private:
-    int m_int;                      // 0x10
-    float m_real;                   // 0x14
-    void* m_string;                 // 0x18
-};
-
-bool hkbTestIdSelector::canSelect(hkbNodeType nodeType)
-{
-    return nodeType == HKB_NODE_TYPE_Const ||
-           (nodeType >= HKB_NODE_TYPE_First && nodeType <= HKB_NODE_TYPE_Last);
-}
-}   // namespace f4m_141def6b0
-
 // @f4 0x142b05370
 // `dynamic initializer for 'hkbTestIdSelectorClass''   hkbtestidselectorreflection.cpp:58
 namespace f4m_142b05380 {

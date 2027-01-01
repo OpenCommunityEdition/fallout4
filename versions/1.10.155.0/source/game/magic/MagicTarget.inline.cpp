@@ -9,18 +9,30 @@ class __declspec(dllexport) AlchemyItem;
 class __declspec(dllexport) ActiveEffect;
 class __declspec(dllexport) Actor;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magictarget.h"
 #include "game/magic/magictarget.local.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/tesenchantableform.h"
 #include "shared/magic/alchemyitem.h"
 #include "shared/magic/effectsetting.h"
@@ -42,6 +54,10 @@ template unsigned int Find<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrus
 template unsigned int Find<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, ActiveEffect *>(BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, ActiveEffect *const &);
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<MagicTarget::DispelFromBoundObject>(MagicTarget::DispelFromBoundObject &);
 template void ActiveEffectList::ForEach<MagicTarget::DispelFromBoundObject>(MagicTarget::DispelFromBoundObject &);
+template void ActiveEffectList::ForEach<HasSameUsageEffect>(HasSameUsageEffect &);
+template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<ResetElapsedTimeMatchingEffects>(ResetElapsedTimeMatchingEffects &);
+template void ActiveEffectList::ForEach<ResetElapsedTimeMatchingEffects>(ResetElapsedTimeMatchingEffects &);
+template void ActiveEffectList::ForEach<DispelEffectFunctor>(DispelEffectFunctor &);
 template void ActiveEffectList::ForEach<StartSpellHelpers::DoneEffectGatherFunctor>(StartSpellHelpers::DoneEffectGatherFunctor &);
 template void ActiveEffectList::ForEach<FindActiveEffectByIDFunctor>(FindActiveEffectByIDFunctor &);
 template void ActiveEffectList::ForEach<FindEffectKeywordOnTargetFunctor>(FindEffectKeywordOnTargetFunctor &);
@@ -50,6 +66,9 @@ template void ActiveEffectList::ForEach<IsSpellTypeTargetFunctor>(IsSpellTypeTar
 template void ActiveEffectList::ForEach<KeywordDispelFunctor>(KeywordDispelFunctor &);
 template void ActiveEffectList::ForEach<StartSpellHelpers::SpellEffectGatherFunctor>(StartSpellHelpers::SpellEffectGatherFunctor &);
 template void MagicTarget::ForEachActiveEffect<MagicTarget::DispelFromBoundObject>(MagicTarget::DispelFromBoundObject &);
+template void MagicTarget::ForEachActiveEffect<HasSameUsageEffect>(HasSameUsageEffect &);
+template void MagicTarget::ForEachActiveEffect<ResetElapsedTimeMatchingEffects>(ResetElapsedTimeMatchingEffects &);
+template void MagicTarget::ForEachActiveEffect<DispelEffectFunctor>(DispelEffectFunctor &);
 template void MagicTarget::ForEachActiveEffect<StartSpellHelpers::DoneEffectGatherFunctor>(StartSpellHelpers::DoneEffectGatherFunctor &);
 template void MagicTarget::ForEachActiveEffect<FindActiveEffectByIDFunctor>(FindActiveEffectByIDFunctor &);
 template void MagicTarget::ForEachActiveEffect<FindEffectKeywordOnTargetFunctor>(FindEffectKeywordOnTargetFunctor &);

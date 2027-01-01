@@ -59,15 +59,6 @@ BoundsState* DoorTeleportData_ctor(BoundsState* bounds)
 }
 }   // namespace f4m_1400dfe90
 
-// @f4 0x1400dfee0
-// DoorTeleportData::~DoorTeleportData   teleportdata.cpp:58
-namespace f4m_1400dfee0 {
-// Does nothing (an empty override or callback).
-void DoorTeleportData_dtor()
-{
-}
-}   // namespace f4m_1400dfee0
-
 // @f4 0x1400dfef0
 // DoorTeleportData::GetLinkedDoorPtr   teleportdata.cpp:74
 namespace f4m_1400dfef0 {
@@ -147,35 +138,6 @@ void DoorTeleportData_GetLinkedDoorPtr(const HandleRecord* record, ReferencePtr*
     reference.Release();
 }
 }   // namespace f4m_1400dfef0
-
-// @f4 0x1400dff90
-// DoorTeleportData::GetTeleportPosition   teleportdata.cpp:107
-namespace f4m_1400dff90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0C;
-};
-
-void* DoorTeleportData_GetTeleportPosition(UnkObject* self) {
-    return &self->unk0C;
-}
-}   // namespace f4m_1400dff90
-
-// @f4 0x1400dffa0
-// DoorTeleportData::GetTeleportRotation   teleportdata.cpp:119
-namespace f4m_1400dffa0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void* DoorTeleportData_GetTeleportRotation(UnkObject* self) {
-    return &self->unk18;
-}
-}   // namespace f4m_1400dffa0
 
 // @f4 0x1400dffb0
 // DoorTeleportData::GetTeleportCell   teleportdata.cpp:157
@@ -648,88 +610,6 @@ TESForm* DoorTeleportData::GetTeleportSpace()
     return 0;
 }
 }   // namespace f4m_1400e01a0
-
-// @f4 0x1400e0220
-// DoorTeleportData::SetTeleportPosition   teleportdata.cpp:130
-namespace f4m_1400e0220 {
-// DoorTeleportData_SetTeleportPosition: copies the given three floats (a point) into +0x0C.
-// src: reasoned (name unknown)
-struct Point3_1400e0220 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct Object_1400e0220 {
-    uint64_t unk00;  // 00
-    uint32_t unk08;  // 08
-    Point3_1400e0220 point;  // 0C
-
-    void DoorTeleportData_SetTeleportPosition(const Point3_1400e0220& a_point);
-};
-
-void Object_1400e0220::DoorTeleportData_SetTeleportPosition(const Point3_1400e0220& a_point)
-{
-    point = a_point;
-}
-}   // namespace f4m_1400e0220
-
-// @f4 0x1400e0240
-// DoorTeleportData::SetTeleportRotation   teleportdata.cpp:144
-namespace f4m_1400e0240 {
-// DoorTeleportData_SetTeleportRotation: copies the given three floats (a point) into +0x18.
-// src: reasoned (name unknown)
-struct Point3_1400e0240 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct Object_1400e0240 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    Point3_1400e0240 point;  // 18
-
-    void DoorTeleportData_SetTeleportRotation(const Point3_1400e0240& a_point);
-};
-
-void Object_1400e0240::DoorTeleportData_SetTeleportRotation(const Point3_1400e0240& a_point)
-{
-    point = a_point;
-}
-}   // namespace f4m_1400e0240
-
-// @f4 0x1400e0260
-// DoorTeleportData::SetConnectedCellsPublic   teleportdata.cpp:82
-namespace f4m_1400e0260 {
-uint64_t DoorTeleportData_GetTeleportCell();
-uint64_t TESObjectCELL_GetOwner(uint64_t);
-uint64_t TESObjectCELL_SetTempPublic(uint64_t, uint32_t);
-uint64_t TESObjectCELL_SetWarnToLeave(uint64_t, uint32_t);
-
-void DoorTeleportData_SetConnectedCellsPublic(uint64_t arg1, uint64_t arg2, uint8_t arg3)
-{
-    if (!(arg2 == 0)) {
-        const uint64_t callResult311 = DoorTeleportData_GetTeleportCell();
-        if (!(callResult311 == 0)) {
-            const uint64_t callResult471 = TESObjectCELL_GetOwner(callResult311);
-            if (!(callResult471 == 0)) {
-                TESObjectCELL_SetTempPublic(callResult311, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg3))));
-                TESObjectCELL_SetWarnToLeave(callResult311, 0);
-            }
-        }
-        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(arg2 + 0xb8);
-        if (!(value791 == 0)) {
-            const uint64_t callResult941 = TESObjectCELL_GetOwner(value791);
-            if (!(callResult941 == 0)) {
-                TESObjectCELL_SetTempPublic(value791, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg3))));
-                TESObjectCELL_SetWarnToLeave(value791, 0);
-            }
-        }
-    }
-}
-}   // namespace f4m_1400e0260
 
 // @f4 0x1400e0300
 // DoorTeleportData::Load   teleportdata.cpp:376
@@ -1246,109 +1126,6 @@ void DoorTeleportData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace f4m_1400e06d0
 
-// @f4 0x1400e0840
-// DoorTeleportData::LoadGame   teleportdata.cpp:556
-namespace f4m_1400e0840 {
-extern void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, unsigned int size, unsigned int alignment);
-extern void BGSLoadGameBuffer_LoadFormID(void* stream, void* reference);
-// src: reasoned name; streams two three-component vectors, a flag, and a reference.
-void SerializeVectorPairRecord(void* record, void* stream)
-{
-    char* state = static_cast<char*>(record);
-    BGSLoadGameBuffer_LoadDataEndian(stream, state + 0xc, 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, state + 0x18, 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, state + 0x24, 1, 1);
-    BGSLoadGameBuffer_LoadFormID(stream, state + 8);
-}
-}   // namespace f4m_1400e0840
-
-// @f4 0x1400e0940
-// <lambda_6736db251ac4b723078322adcf22e117>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1400e0940 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_6736db25_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1400e0940
-
-// @f4 0x1400e0aa0
-// <lambda_71303cf9277c59a98c808e19719475f9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1400e0aa0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_71303cf9_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1400e0aa0
-
-// @f4 0x1400e0ac0
-// <lambda_71303cf9277c59a98c808e19719475f9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1400e0ac0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_71303cf9(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1400e0ac0
-
-// @f4 0x1429a7760
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429a7770 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429a7770
-
-// @f4 0x1429a7790
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429a77a0 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429a77a0
-
-// @f4 0x1429a77c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429a77d0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429a77d0
-
 // @f4 0x1429a77d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_1429a77e0 {
@@ -1370,50 +1147,6 @@ void* init_MaxKeyValue_5(void) {
     return atexit_f(&destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_1429a77f0
-
-// @f4 0x142b55220
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b55230 {
-class BSHandleRefObject142b55230 {
-public:
-    virtual ~BSHandleRefObject142b55230();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b55230 {
-    BSHandleRefObject142b55230* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b55230 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b55230()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b55230* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b55230* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b55230
-
-// @f4 0x142b552a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b552b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b552b0
 
 // @f4 0x142b552b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

@@ -17,7 +17,6 @@
 "5": {
 "?BSPathingFaceTarget_ComputeTargetAngle@f4m_1425346d0@@YAXPEAX00000_N@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBVNiPoint3A@@000AEAVNiPoint3@@_N@Z",
 "?BSPathingFaceTarget_ComputeTargetAngle_2@f4m_1425346d0@@YAXPEAXPEAUSource_1425346d0@1@0@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z",
-"?BSPathingFaceTarget_HasFaceTarget@Object_1425346c0@f4m_1425346c0@@QEBA_NXZ": "?HasFaceTarget@BSPathingFaceTarget@@QEBA_NXZ",
 "?BSPathingFaceTarget_Write@f4m_1425345b0@@YA_K_K0@Z": "?Write@BSPathingFaceTarget@@QEBAXAEAVBSPathingStreamWrite@@@Z",
 "?DEG_15_f@f4m_142b3c2f0@@3MA": "DEG_15",
 "?DEG_1_f@f4m_142b3c380@@3MA": "DEG_1",

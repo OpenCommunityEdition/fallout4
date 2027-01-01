@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) file_ptr;
 
+#include "bscore/bscoremath.h"
 #include "facegen/file_ptr.hpp"
 

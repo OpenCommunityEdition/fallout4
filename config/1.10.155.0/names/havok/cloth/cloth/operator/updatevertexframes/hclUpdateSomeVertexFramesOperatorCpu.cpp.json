@@ -47,8 +47,6 @@
 "?hclUpdateSomeVertexFramesOperator_execute_T_3@f4m_141e2fbd0@@YAXPEAUOperator_141e2fbd0@1@PEAUObject_141e2fbd0@1@@Z": "??$_execute_T@VSimdVertexFrameUpdateInput@@V1@VFloatVertexFrameUpdateOutput@@@hclUpdateSomeVertexFramesOperator@@IEBAXAEAVhclBuffer@@@Z",
 "?hclUpdateSomeVertexFramesOperator_execute_T_4@f4m_141e2fbd0@@YAXPEAUOperator_141e2fbd0@1@PEAUObject_141e2fbd0@1@@Z": "??$_execute_T@VSimdVertexFrameUpdateInput@@V1@VSimdVertexFrameUpdateOutput@@@hclUpdateSomeVertexFramesOperator@@IEBAXAEAVhclBuffer@@@Z",
 "?hclUpdateSomeVertexFramesOperator_getBufferUsage@f4m_141e2fa30@@YAXPEAUObject@1@PEAX@Z": "?getBufferUsage@hclUpdateSomeVertexFramesOperator@@UEBAXAEAVhclBufferUsageTracker@@@Z",
-"?hclUpdateSomeVertexFramesOperator_getTransformSetUsage@f4m_141e2fbc0@@YAXPEAVhclUpdateSomeVertexFramesOperator@1@@Z": "?getTransformSetUsage@hclUpdateSomeVertexFramesOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
-"?hclUpdateSomeVertexFramesOperator_spuElfsSupported@f4m_141e2f940@@YAIPEBVhclUpdateSomeVertexFramesOperator@1@@Z": "?spuElfsSupported@hclUpdateSomeVertexFramesOperator@@UEBAIXZ",
 "?hkMonitorStream_m_instance@f4m_141e32530@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkMonitorStream_m_instance@f4m_141e32cc0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkMonitorStream_m_instance@f4m_141e333f0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",

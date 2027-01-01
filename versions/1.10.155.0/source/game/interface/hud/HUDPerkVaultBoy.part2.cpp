@@ -5,50 +5,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x140a765f0
-// HUDPerkVaultBoy::~HUDPerkVaultBoy   hudperkvaultboy.cpp:37
-namespace f4m_140a76600 {
-class BSFixedString {const char* data;public:~BSFixedString();};
-class BGSSoundDescriptorForm;
-struct HUDPerkVaultBoyData {
-    BSFixedString SwfName;
-    const BGSSoundDescriptorForm* pSoundForm;
-    bool VATSCritAppliedAnim,VATSCritFilledAnim,DialogueSpeechChallengeAnim;
-};
-template<class T>class BSTOptional {
-    typename std::aligned_storage<sizeof(T),__alignof(T)>::type storage;
-    bool initialized;
-public:
-    ~BSTOptional() {if(initialized){reinterpret_cast<T*>(&storage)->~T();initialized=false;}}
-};
-template<class T>class BSTValueEvent {BSTOptional<T> OptionalValue;};
-class HUDPerkVaultBoySwfDisplayEvent:public BSTValueEvent<HUDPerkVaultBoyData> {};
-class ShowingPerkVaultBoyState:public BSTValueEvent<bool> {};
-template<class T>class BSTEventSink {public:virtual ~BSTEventSink() {}};
-template<class T>class BSTEventSource {public:void UnregisterSink(BSTEventSink<T>*);};
-namespace BSTGlobalEvent {template<class T>class EventSource {unsigned char base[16];public:BSTEventSource<T> source;};}
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* DAT_145a65198;
-template<class T>class BSTValueEventSink:public BSTEventSink<T> {
-public:
-    struct BSTEventValueData {BSTOptional<HUDPerkVaultBoyData> OptionalValue;bool EventReceived;} EventDataStruct;
-    BSSpinLock DataLock;
-    virtual ~BSTValueEventSink() {if(DAT_145a65198)DAT_145a65198->source.UnregisterSink(this);}
-};
-template<class T>class BSTValueEventSource {unsigned char storage[16];public:virtual ~BSTValueEventSource();};
-struct ApplyColorUpdateEvent;
-class BSGFxDisplayObject {unsigned char storage[72];public:virtual ~BSGFxDisplayObject();};
-class BSGFxShaderFXTarget:public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char storage[88];public:virtual ~BSGFxShaderFXTarget();};
-class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
-class HUDPerkVaultBoy:public HUDComponentBase {
-    BSTValueEventSource<ShowingPerkVaultBoyState> HUDShowingVaultBoy;
-    BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent> CurrentPerkVB;
-    bool QueueUnloadSwfAfterFadeOut;
-public:virtual ~HUDPerkVaultBoy();
-};
-// src: PC_PDB_2019 0x140a76600
-HUDPerkVaultBoy::~HUDPerkVaultBoy() {}
-}   // namespace f4m_140a76600
-
 // @f4 0x140a76690
 // HUDPerkVaultBoy::UpdateDisplayObject   hudperkvaultboy.cpp:44
 namespace f4m_140a766a0 {

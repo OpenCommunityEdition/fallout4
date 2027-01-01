@@ -95,25 +95,6 @@ void BSUserContent_ReleaseNote_SetReleaseNote(ReleaseNote* note, const UgcReleas
 }
 }   // namespace f4m_14256cc50
 
-// @f4 0x14256cd10
-// BSPlatform::BSUserContent::ReleaseNote::Clear   bsusercontent.cpp:699
-namespace f4m_14256cd20 {
-uint64_t BSStringT_Set(uint64_t, uint64_t, uint32_t);
-
-extern unsigned char DAT_142c4bb83[];
-
-uint64_t BSUserContent_ReleaseNote_Clear(uint64_t arg1)
-{
-    BSStringT_Set(arg1, reinterpret_cast<uintptr_t>(DAT_142c4bb83), 0);
-    BSStringT_Set(arg1 + 0x10, reinterpret_cast<uintptr_t>(DAT_142c4bb83), 0);
-    BSStringT_Set(arg1 + 0x20, reinterpret_cast<uintptr_t>(DAT_142c4bb83), 0);
-    BSStringT_Set(arg1 + 0x30, reinterpret_cast<uintptr_t>(DAT_142c4bb83), 0);
-    const uint64_t callResult5 = BSStringT_Set(arg1 + 0x40, reinterpret_cast<uintptr_t>(DAT_142c4bb83), 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = 0;
-    return callResult5;
-}
-}   // namespace f4m_14256cd20
-
 // @f4 0x14256cd90
 // BSPlatform::BSUserContent::BSUserContent   bsusercontent.cpp:54
 namespace f4m_14256cda0 {
@@ -297,33 +278,6 @@ BSPlatform_BSUserContent_ctor::BSPlatform_BSUserContent_ctor(const Content& cont
 }
 }   // namespace f4m_14256cfa0
 
-// @f4 0x14256d1a0
-// BSPlatform::BSUserContent::IsDownloadable   bsusercontent.cpp:94
-namespace f4m_14256d1b0 {
-// A user-content record: two identifiers and the size of the file behind it.
-struct ContentInfo
-{
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070;
-    int32_t projectId;   // 0x78
-    int32_t branchId;    // 0x7c
-    uint64_t unk080;     // 0x80
-    uint64_t fileSize;   // 0x88
-};
-
-// True when both identifiers are set and the content has a file behind it.
-bool BSPlatform_BSUserContent_IsDownloadable(ContentInfo* info)
-{
-    bool valid = false;
-    if (info->projectId != -1 && info->branchId != -1)
-    {
-        if (info->fileSize > 0)
-            valid = true;
-    }
-    return valid;
-}
-}   // namespace f4m_14256d1b0
-
 // @f4 0x14256d1d0
 // BSPlatform::BSUserContent::SetContentIdString   bsusercontent.cpp:110
 namespace f4m_14256d1e0 {
@@ -486,25 +440,6 @@ void BSPlatform_BSUserContent_RemovePlatform(Object* apArg1, int apArg2)
     }
 }
 }   // namespace f4m_14256d320
-
-// @f4 0x14256d3a0
-// BSPlatform::BSUserContent::GetPlatforms   bsusercontent.cpp:269
-namespace f4m_14256d3b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xe0];
-    unsigned char me0; // +0xe0
-};
-
-void BSTArray_CopyTo(void*);
-
-void BSPlatform_BSUserContent_GetPlatforms(Object* apArg1)
-{
-    BSTArray_CopyTo(&apArg1->me0);
-}
-}   // namespace f4m_14256d3b0
 
 // @f4 0x14256d3c0
 // BSPlatform::BSUserContent::ClearPlatforms   bsusercontent.cpp:277
@@ -685,25 +620,6 @@ void BSPlatform::BSUserContent::RemoveCategory(char const* apCategory)
 }
 }   // namespace f4m_14256d4b0
 
-// @f4 0x14256d560
-// BSPlatform::BSUserContent::GetCategories   bsusercontent.cpp:331
-namespace f4m_14256d570 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xf8];
-    unsigned char mf8; // +0xf8
-};
-
-void BSTArray_CopyTo_2(void*);
-
-void BSPlatform_BSUserContent_GetCategories(Object* apArg1)
-{
-    BSTArray_CopyTo_2(&apArg1->mf8);
-}
-}   // namespace f4m_14256d570
-
 // @f4 0x14256d580
 // BSPlatform::BSUserContent::ClearCategories   bsusercontent.cpp:339
 namespace f4m_14256d590 {
@@ -876,25 +792,6 @@ void BSPlatform_BSUserContent_RemoveRequiredMod(NameOwner* self, const char* nam
 }
 }   // namespace f4m_14256d6b0
 
-// @f4 0x14256d760
-// BSPlatform::BSUserContent::GetRequiredMods   bsusercontent.cpp:393
-namespace f4m_14256d770 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x110];
-    unsigned char m110; // +0x110
-};
-
-void BSTArray_CopyTo_2(void*);
-
-void BSPlatform_BSUserContent_GetRequiredMods(Object* apArg1)
-{
-    BSTArray_CopyTo_2(&apArg1->m110);
-}
-}   // namespace f4m_14256d770
-
 // @f4 0x14256d780
 // BSPlatform::BSUserContent::ClearRequiredMods   bsusercontent.cpp:401
 namespace f4m_14256d790 {
@@ -985,25 +882,6 @@ void Owner14256d8d0::BSPlatform_BSUserContent_RemoveRequiredDLC(uint32_t id)
     } while (item != BSTArray_end_3(list, &end)->item);
 }
 }   // namespace f4m_14256d8d0
-
-// @f4 0x14256d960
-// BSPlatform::BSUserContent::GetRequiredDLC   bsusercontent.cpp:455
-namespace f4m_14256d970 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x128];
-    unsigned char m128; // +0x128
-};
-
-void BSTArray_CopyTo_3(void*);
-
-void BSPlatform_BSUserContent_GetRequiredDLC(Object* apArg1)
-{
-    BSTArray_CopyTo_3(&apArg1->m128);
-}
-}   // namespace f4m_14256d970
 
 // @f4 0x14256d980
 // BSPlatform::BSUserContent::ClearRequiredDLC   bsusercontent.cpp:463
@@ -1863,25 +1741,6 @@ void BSPlatform_BSCreation_RemoveCategory(Creation_14256ed00* creation, const ch
 }
 }   // namespace f4m_14256ed00
 
-// @f4 0x14256edb0
-// BSPlatform::BSCreation::GetCategories   bsusercontent.cpp:895
-namespace f4m_14256edc0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-void BSTArray_CopyTo_2(void*);
-
-void BSPlatform_BSCreation_GetCategories(Object* apArg1)
-{
-    BSTArray_CopyTo_2(&apArg1->m80);
-}
-}   // namespace f4m_14256edc0
-
 // @f4 0x14256edc0
 // BSPlatform::BSCreation::ClearCategories   bsusercontent.cpp:903
 namespace f4m_14256edd0 {
@@ -1966,27 +1825,6 @@ void IntSetting::BSPlatform_BSCreation_SetContentIdString(const char* text) {
     }
 }
 }   // namespace f4m_14256ee40
-
-// @f4 0x14256eeb0
-// BSPlatform::BSCreation::IsDownloadable   bsusercontent.cpp:930
-namespace f4m_14256eec0 {
-struct Unknown
-{
-    uint8_t unknown000[0xd8];
-    uint32_t unknown0d8;
-    uint32_t unknown0dc;
-    uint8_t unknown0e0[8];
-    uint64_t unknown0e8;
-};
-
-bool BSPlatform_BSCreation_IsDownloadable(Unknown* object)
-{
-    bool result = false;
-    if (object->unknown0d8 != -1 && object->unknown0dc != -1 && object->unknown0e8 > 0)
-        result = true;
-    return result;
-}
-}   // namespace f4m_14256eec0
 
 // @f4 0x14256f2d0
 // BSPlatform::BSCreation::Clear   bsusercontent.cpp:1036
@@ -2283,25 +2121,6 @@ void Registry_14256f6c0::BSPlatform_BSSearchParams_AddCategory(const char* name)
 }
 }   // namespace f4m_14256f6c0
 
-// @f4 0x14256f760
-// BSPlatform::BSSearchParams::GetCategories   bsusercontent.cpp:1154
-namespace f4m_14256f770 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
-};
-
-void BSTArray_CopyTo_2(void*);
-
-void BSPlatform_BSSearchParams_GetCategories(Object* apArg1)
-{
-    BSTArray_CopyTo_2(&apArg1->m30);
-}
-}   // namespace f4m_14256f770
-
 // @f4 0x14256f770
 // BSPlatform::BSSearchParams::ClearCategories   bsusercontent.cpp:1162
 namespace f4m_14256f780 {
@@ -2362,24 +2181,6 @@ void BSPlatform_BSSearchParams_ClearCategories(Object* apArg1)
     }
 }
 }   // namespace f4m_14256f780
-
-// @f4 0x14256f7e0
-// BSPlatform::BSSearchParams::Clear   bsusercontent.cpp:1170
-namespace f4m_14256f7f0 {
-extern "C" void BSStringT_Set(void* self, const char* name, uint32_t flags);
-extern "C" void BSPlatform_BSSearchParams_ClearCategories(void* self);
-extern "C" const char DAT_142c4bb83;
-
-extern "C" void BSPlatform_BSSearchParams_Clear(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<uint64_t*>(p) = 0;
-    *reinterpret_cast<uint32_t*>(p + 8) = 0;
-    BSStringT_Set(p + 0x10, &DAT_142c4bb83, 0);
-    BSStringT_Set(p + 0x20, &DAT_142c4bb83, 0);
-    BSPlatform_BSSearchParams_ClearCategories(p);
-}
-}   // namespace f4m_14256f7f0
 
 // @f4 0x142570280
 // BSPlatform::BNetImage::BNetImage   bsusercontent.h:61

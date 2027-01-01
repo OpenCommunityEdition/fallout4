@@ -3,12 +3,8 @@
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkQTransformf;
 
+#include <xmmintrin.h>
 #include "havok/common/base/math/qtransform/hkqtransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

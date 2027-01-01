@@ -7,7 +7,6 @@
 "3": {
 "?DAT_142dc2708@f4m_141720fd0@@3PAEA": "??_7hknpCharacterStateManager@@6B@",
 "?SetHavokReferenceSlot_1417210c0@f4m_1417210c0@@YAXPEAUHavokReferenceSlots_1417210c0@1@AEAVhkReferencedObject@1@H@Z": "?registerState@hknpCharacterStateManager@@QEAAXPEAVhknpCharacterState@@W4hknpCharacterStateType@2@@Z",
-"?hknpCharacterStateManager_ctor@f4m_141720fd0@@YA_K_K@Z": "??0hknpCharacterStateManager@@QEAA@XZ",
-"?hknpCharacterStateManager_getState@f4m_141721160@@YA_KPEB_KH@Z": "?getState@hknpCharacterStateManager@@QEBAPEAVhknpCharacterState@@W4hknpCharacterStateType@2@@Z"
+"?hknpCharacterStateManager_ctor@f4m_141720fd0@@YA_K_K@Z": "??0hknpCharacterStateManager@@QEAA@XZ"
 }
 }

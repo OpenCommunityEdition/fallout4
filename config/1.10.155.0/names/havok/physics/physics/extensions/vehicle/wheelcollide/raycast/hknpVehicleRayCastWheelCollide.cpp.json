@@ -10,21 +10,14 @@
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f9d5a0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 },
 "4": {
-"?DAT_142c4a7c0@f4m_141f9d2e0@@3PAEA": "??_7hkBaseObject@@6B@",
 "?_getMotion@f4m_141f9daa0@@YAPEBUhknpMotion@1@PEBVhknpWorld@1@UhknpBodyId@1@@Z": "_getMotion",
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f9d710@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f9daa0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?calcWheelsAABB@hknpVehicleRayCastWheelCollide@f4m_141f9d500@@UEBAXPEBVhknpVehicleInstance@2@AEAVhkAabb@2@@Z": "?calcWheelsAABB@hknpVehicleRayCastWheelCollide@@UEBAXPEBVhknpVehicleInstance@@AEAVhkAabb@@@Z",
 "?getCollisionOutputFromCastResult@hknpVehicleRayCastWheelCollide@f4m_141f9d710@@UEBAXPEBVhknpVehicleInstance@2@EAEBVhknpClosestHitCollector@2@AEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@2@PEAUhknpWorld@2@@Z": "?getCollisionOutputFromCastResult@hknpVehicleRayCastWheelCollide@@UEBAXPEBVhknpVehicleInstance@@EAEBVhknpClosestHitCollector@@AEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@@PEAVhknpWorld@@@Z",
 "?getPointVelocity@hknpMotion@f4m_141f9d710@@QEBAXAEBVhkVector4f@@AEAV3@@Z": "?getPointVelocity@hknpMotion@@QEBAXAEBVhkVector4f@@AEAV2@@Z",
-"?hknpVehicleRayCastWheelCollide_addToWorld@f4m_141f9d320@@YAXXZ": "?addToWorld@hknpVehicleRayCastWheelCollide@@UEAAXPEAVhknpWorld@@@Z",
-"?hknpVehicleRayCastWheelCollide_dtor@f4m_141f9d2e0@@YAPEAXPEAUObject@1@@Z": "??1hknpVehicleRayCastWheelCollide@@UEAA@XZ",
 "?hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit@f4m_141f9da10@@YAXPEAXPEAUInput_141f9da10@1@EPEAUOutput_141f9da10@1@@Z": "?getCollisionOutputWithoutHit@hknpVehicleRayCastWheelCollide@@UEBAXPEBVhknpVehicleInstance@@EAEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@@@Z",
-"?hknpVehicleRayCastWheelCollide_init@f4m_141f9d300@@YAXXZ": "?init@hknpVehicleRayCastWheelCollide@@UEAAXPEBVhknpVehicleInstance@@@Z",
-"?hknpVehicleRayCastWheelCollide_removeFromWorld@f4m_141f9d330@@YAXXZ": "?removeFromWorld@hknpVehicleRayCastWheelCollide@@UEAAXXZ",
-"?hknpVehicleRayCastWheelCollide_updateBeforeCollisionDetection@f4m_141f9d310@@YAXXZ": "?updateBeforeCollisionDetection@hknpVehicleRayCastWheelCollide@@UEAAXPEBVhknpVehicleInstance@@@Z",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f9d710@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f9daa0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?setCollisionFilterInfo@hknpVehicleRayCastWheelCollide@f4m_141f9d340@@UEAAXI@Z": "?setCollisionFilterInfo@hknpVehicleRayCastWheelCollide@@UEAAXI@Z"
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f9daa0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 }
 }

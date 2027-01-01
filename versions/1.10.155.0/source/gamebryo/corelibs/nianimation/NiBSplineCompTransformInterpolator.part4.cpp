@@ -7,34 +7,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141c37dc0
-// NiBSplineCompTransformInterpolator::CopyMembers   nibsplinecomptransforminterpolator.cpp:190
-namespace f4m_141c37dd0 {
-extern "C" void NiBSplineTransformInterpolator_CopyMembers(void* self, void* other);
-
-struct FUN_141c37dd0_Struct
-{
-    uint8_t unk00[0x60];
-    uint32_t unk60;
-    uint32_t unk64;
-    uint32_t unk68;
-    uint32_t unk6c;
-    uint32_t unk70;
-    uint32_t unk74;
-};
-
-extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(FUN_141c37dd0_Struct* self, FUN_141c37dd0_Struct* other)
-{
-    NiBSplineTransformInterpolator_CopyMembers(self, other);
-    other->unk60 = self->unk60;
-    other->unk64 = self->unk64;
-    other->unk68 = self->unk68;
-    other->unk6c = self->unk6c;
-    other->unk70 = self->unk70;
-    other->unk74 = self->unk74;
-}
-}   // namespace f4m_141c37dd0
-
 // @f4 0x141c38020
 // NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator   nibsplinecomptransforminterpolator.cpp:30
 namespace f4m_141c38030 {

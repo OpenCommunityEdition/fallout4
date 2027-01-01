@@ -24,8 +24,6 @@
 "?hkbPoweredRagdollControlsModifier_ctor@f4m_141ef1f90@@YAX_K0@Z": "??0hkbPoweredRagdollControlsModifier@@IEAA@AEBV0@@Z",
 "?hkbPoweredRagdollControlsModifier_dtor@f4m_141ef1c90@@YAXPEAUObject@1@@Z": "??1hkbPoweredRagdollControlsModifier@@UEAA@XZ",
 "?hkbPoweredRagdollControlsModifier_isValid@f4m_141ef1dc0@@YAEPEAUObject@1@PEAX1@Z": "?isValid@hkbPoweredRagdollControlsModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
-"?hkbPoweredRagdollControlsModifier_modify@f4m_141ef1fe0@@YAXPEAX00@Z": "?modify@hkbPoweredRagdollControlsModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z",
-"?hkbRagdollModifierUtils_poweredRagdollControlsModifierModify@f4m_141ef1fe0@@YAXPEAX00@Z": "?poweredRagdollControlsModifierModify@hkbRagdollModifierUtils@@SAXAEBVhkbPoweredRagdollControlsModifier@@AEAVhkbGeneratorOutput@@@Z",
 "?hkbVariableBindingSet_findBindingByMemberPath@f4m_141ef1dc0@@YAPEAXPEAXPEBD@Z": "?findBindingByMemberPath@hkbVariableBindingSet@@QEBAPEBUBinding@1@PEBD@Z",
 "?target_141ef20e0@f4m_141ef20e0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbPoweredRagdollControlsModifier@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

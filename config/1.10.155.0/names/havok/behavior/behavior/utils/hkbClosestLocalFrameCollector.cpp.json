@@ -5,8 +5,6 @@
 "?addFrame@hkbClosestLocalFrameCollector@f4m_1419f7340@@UEAAXPEBVhkLocalFrame@2@M@Z": "?addFrame@hkbClosestLocalFrameCollector@@UEAAXPEBVhkLocalFrame@@M@Z",
 "?hkbClosestLocalFrameCollector_ctor@f4m_1419f7220@@YAPEAUCollector@1@PEAU21@PEBD@Z": "??0hkbClosestLocalFrameCollector@@QEAA@PEBD@Z",
 "?hkbClosestLocalFrameCollector_setCharacterAndBone@f4m_1419f75f0@@YAXPEAUObject@1@PEAXG@Z": "?setCharacterAndBone@hkbClosestLocalFrameCollector@@QEAAXPEAVhkbCharacter@@F@Z",
-"?hkbClosestLocalFrameCollector_setGroup@f4m_1419f76a0@@YAXPEAUObject@1@PEAX@Z": "?setGroup@hkbClosestLocalFrameCollector@@QEAAXPEBVhkLocalFrameGroup@@@Z",
-"?hkbClosestLocalFrameCollector_setMinimumDistance@f4m_1419f7690@@YAXPEAUhkbClosestLocalFrameCollector@1@M@Z": "?setMinimumDistance@hkbClosestLocalFrameCollector@@QEAAXM@Z",
 "?hkbClosestLocalFrameCollector_setRigidBody@f4m_1419f7500@@YAXPEAUObject@1@PEIAX@Z": "?setRigidBody@hkbClosestLocalFrameCollector@@QEAAXPEAVhkReferencedObject@@@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

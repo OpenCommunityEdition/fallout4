@@ -241,51 +241,6 @@ bool BGSSaveLoadGlobalData_SaveGlobalData(uint32_t type, BGSSaveFormBuffer* buff
 }
 }   // namespace f4m_140ce4660
 
-// @f4 0x140ce4a70
-// BGSSaveLoadGlobalData::SaveGlobalData   bgssaveloadglobaldata.cpp:266
-namespace f4m_140ce4a80 {
-// src: string "Unknown global data type %u in SaveGlobalData()": saves global data types 9 and 1001 through a sized
-// sub-stream of the save file; returns whether the data was written.
-
-struct SaveFile;
-
-struct SaveStream {
-    char pad00[0x30];
-};
-void SaveStorageWrapper_ctor(SaveStream* stream, SaveFile* file);
-void SaveStorageWrapper_dtor(SaveStream* stream);
-
-bool BSInputEnableManager_SaveGame(void* system, SaveStream* stream);
-void GameVM_SaveGame(void* system, SaveStream* stream);
-void SaveGameWarning(const char* format, ...);
-
-extern void* DAT_1458d3308;
-extern void* DAT_1458d0780;
-extern "C" const char DAT_142d37438[];
-
-bool BGSSaveLoadGlobalData_SaveGlobalData_2(uint32_t type, SaveFile* file)
-{
-    SaveStream stream;
-    SaveStorageWrapper_ctor(&stream, file);
-    bool saved;
-    switch (type) {
-    case 9:
-        saved = BSInputEnableManager_SaveGame(DAT_1458d0780, &stream);
-        break;
-    case 1001:
-        GameVM_SaveGame(DAT_1458d3308, &stream);
-        saved = true;
-        break;
-    default:
-        SaveGameWarning(DAT_142d37438, type);
-        saved = false;
-        break;
-    }
-    SaveStorageWrapper_dtor(&stream);
-    return saved;
-}
-}   // namespace f4m_140ce4a80
-
 // @f4 0x140ce4b10
 // BGSSaveLoadGlobalData::LoadGlobalData   bgssaveloadglobaldata.cpp:183
 namespace f4m_140ce4b20 {
@@ -871,27 +826,6 @@ extern "C" void BGSSaveLoadGlobalData_RevertGlobalData_2(uint8_t flag)
     BGSLoadGameBuffer_dtor(buf);
 }
 }   // namespace f4m_140ce5810
-
-// @f4 0x140ce58c0
-// BGSSaveLoadGlobalData::RevertGlobalDataRange   bgssaveloadglobaldata.cpp:491
-namespace f4m_140ce58d0 {
-extern "C" void BGSLoadGameBuffer_ctor(void* self);
-extern "C" void BGSSaveLoadGlobalData_RevertGlobalData(uint32_t index, void* self, uint8_t flag);
-extern "C" void BGSLoadGameBuffer_dtor(void* self);
-
-extern "C" void BGSSaveLoadGlobalData_RevertGlobalDataRange(uint32_t start, uint32_t end, uint8_t flag)
-{
-    uint8_t buf[0x30];
-    BGSLoadGameBuffer_ctor(buf);
-    if (start < end) {
-        do {
-            BGSSaveLoadGlobalData_RevertGlobalData(start, buf, flag);
-            ++start;
-        } while (start < end);
-    }
-    BGSLoadGameBuffer_dtor(buf);
-}
-}   // namespace f4m_140ce58d0
 
 // @f4 0x140ce5930
 // BGSSaveLoadGlobalData::RevertGlobalData   bgssaveloadglobaldata.cpp:501
@@ -1653,34 +1587,6 @@ void BGSSaveLoadGlobalData_LoadEffects(void* apArg1)
 }
 }   // namespace f4m_140ce6a90
 
-// @f4 0x140ce6dd0
-// <lambda_0c791da354397d31ef093896614ac06c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ce6de0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_0c791da3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140ce6de0
-
-// @f4 0x140ce6e50
-// <lambda_44d266a9bfd950e17e4657674a7effcd>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ce6e60 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_44d266a9_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140ce6e60
-
 // @f4 0x140ce6ed0
 // <lambda_a500873d8f0575c6cb1c4faaa6da76bd>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140ce6ee0 {
@@ -1709,89 +1615,6 @@ bool Visitor140ce6ee0::lambda_a500873d_op_call(void* const* object)
 }
 }   // namespace f4m_140ce6ee0
 
-// @f4 0x140ce6f60
-// <lambda_e59b3065e45d331bec0ebc337f6bb87f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ce6f70 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e59b3065_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140ce6f70
-
-// @f4 0x140ce6f80
-// <lambda_e59b3065e45d331bec0ebc337f6bb87f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ce6f90 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_e59b3065(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140ce6f90
-
-// @f4 0x140ce6fd0
-// <lambda_d992606e961549799833bc40e6d28f75>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ce6fe0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d992606e_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140ce6fe0
-
-// @f4 0x140ce7020
-// <lambda_d992606e961549799833bc40e6d28f75>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ce7030 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d992606e(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140ce7030
-
 // @f4 0x140ce70c0
 // <lambda_da37b124e7e1b538101bf207d0e30704>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140ce70d0 {
@@ -1819,32 +1642,6 @@ bool lambda_da37b124_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140ce70d0
-
-// @f4 0x140ce7280
-// TESDataHandler::ForEachFormOfType<`anonymous namespace'::AddToGlobalsMapFunctor>   tesdatahandler.h:384
-namespace f4m_140ce7290 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
-};
-
-struct ListOwner {
-    uint8_t field_00[0x68];
-    PointerArray lists[1];
-};
-
-int AddToGlobalsMapFunctor_op_call(void* context, void* item);
-
-void TESDataHandler_ForEachFormOfType_2(ListOwner* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
-    for (void* item : list) {
-        if (item != nullptr && AddToGlobalsMapFunctor_op_call(context, item) == 0) {
-            break;
-        }
-    }
-}
-}   // namespace f4m_140ce7290
 
 // @f4 0x140ce72f0
 // TESDataHandler::ForEachFormOfType<`anonymous namespace'::RevertGlobalsFunctor>   tesdatahandler.h:384
@@ -2279,32 +2076,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a9c590
 
-// @f4 0x142a9c5a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a9c5b0 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a9c5b0
-
-// @f4 0x142a9c5b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a9c5c0 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a9c5c0
-
 // @f4 0x142a9c5c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a9c5d0 {
@@ -2331,21 +2102,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a9c5e0
 
-// @f4 0x142a9c5e0
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_142a9c5f0 {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void destroy_ProcedureTypeName();
-
-void init_ProcedureTypeName()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName);
-    atexit_f(destroy_ProcedureTypeName);
-}
-}   // namespace f4m_142a9c5f0
-
 // @f4 0x142a9c600
 // `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
 namespace f4m_142a9c610 {
@@ -2360,21 +2116,6 @@ void init_ProcedureTypeName_2()
     atexit_f(destroy_ProcedureTypeName_2);
 }
 }   // namespace f4m_142a9c610
-
-// @f4 0x142a9c620
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_142a9c630 {
-extern unsigned char BGSTypedItem_TypeName[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void destroy_TypeName();
-
-void init_TypeName()
-{
-    BSFixedString_ctor(BGSTypedItem_TypeName);
-    atexit_f(destroy_TypeName);
-}
-}   // namespace f4m_142a9c630
 
 // @f4 0x142a9c640
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
@@ -2531,182 +2272,6 @@ void init_TypeName_11()
 }
 }   // namespace f4m_142a9c770
 
-// @f4 0x142a9c7c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a9c7d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a9c7d0
-
-// @f4 0x142a9c7d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a9c7e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9c7e0
-
-// @f4 0x142a9c7f0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a9c800 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a9c800
-
-// @f4 0x142a9c810
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a9c820 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a9c820
-
-// @f4 0x142a9c830
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a9c840 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a9c840
-
-// @f4 0x142a9c850
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142a9c860 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor_2(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142a9c860
-
-// @f4 0x142a9c880
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142a9c890 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor_2(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142a9c890
-
-// @f4 0x142a9c8b0
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142a9c8c0 {
-class BSFixedString;
-
-extern BSFixedString sSelfVarNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sSelfVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor_2(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142a9c8c0
-
-// @f4 0x142a9c8e0
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142a9c8f0 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor_2(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142a9c8f0
-
-// @f4 0x142a9c910
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142a9c920 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor_2(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142a9c920
-
-// @f4 0x142a9c940
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a9c950 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a73424;
-extern float DAT_145a73428;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a73424 = fBS2HkScaleSC_f;
-	DAT_145a73428 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a9c950
-
-// @f4 0x142a9c970
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a9c980 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a73414;
-extern float DAT_145a73418;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a73414 = fHk2BSScaleSC;
-	DAT_145a73418 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9c980
-
 // @f4 0x142bd7fd0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bd7fe0 {
@@ -2743,26 +2308,6 @@ void destroy_HandleEntries()
 }
 }   // namespace f4m_142bd7fe0
 
-// @f4 0x142bd8040
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bd8050 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd8050
-
-// @f4 0x142bd8050
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd8060 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd8060
-
 // @f4 0x142bd8060
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bd8070 {
@@ -2783,17 +2328,6 @@ void destroy_MaxKeyValue_5()
 }
 }   // namespace f4m_142bd8080
 
-// @f4 0x142bd8080
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''
-namespace f4m_142bd8090 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace f4m_142bd8090
-
 // @f4 0x142bd8090
 // `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName''
 namespace f4m_142bd80a0 {
@@ -2804,17 +2338,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_ProcedureTypeName_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_2); }
 }   // namespace f4m_142bd80a0
-
-// @f4 0x142bd80a0
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142bd80b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
-}   // namespace f4m_142bd80b0
 
 // @f4 0x142bd80b0
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::TypeName''
@@ -2925,58 +2448,3 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeName_11() { BSFixedString_dtor(&BGSTypedItem_TypeName_11); }
 }   // namespace f4m_142bd8150
-
-// @f4 0x142bd8150
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bd8160 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bd8160
-
-// @f4 0x142bd8160
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bd8170 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142bd8170
-
-// @f4 0x142bd8170
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bd8180 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142bd8180
-
-// @f4 0x142bd8180
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bd8190 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142bd8190
-
-// @f4 0x142bd8190
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bd81a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142bd81a0

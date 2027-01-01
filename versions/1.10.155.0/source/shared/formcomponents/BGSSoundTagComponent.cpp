@@ -18,8 +18,8 @@ void BGSSoundTagComponent::InitializeDataComponent() {}
 
 void BGSSoundTagComponent::CopyComponent(BaseFormComponent *a0) {}
 
-BGSSoundDescriptorForm * BGSSoundTagComponent::LookupTag(const BSFixedString &arTag) const {
-    BGSSoundTagSet * pTagSet = GetTagSet();
+BGSSoundDescriptorForm *BGSSoundTagComponent::LookupTag(const BSFixedString &arTag) const {
+    BGSSoundTagSet *pTagSet = GetTagSet();
     if (pTagSet)
         return pTagSet->LookupTag(arTag);
     return 0;

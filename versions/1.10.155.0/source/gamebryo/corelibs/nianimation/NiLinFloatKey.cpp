@@ -1,4 +1,6 @@
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
+#include "gamebryo/corelibs/nianimation/nifloatkey.h"
 #include "gamebryo/corelibs/nianimation/nilinfloatkey.h"
 #include "gamebryo/corelibs/nianimation/nilinfloatkey.local.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -41,4 +43,28 @@ void NiLinFloatKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eConte
 }
 
 void NiLinFloatKey::FillDerivedVals(NiAnimationKey *, unsigned int, unsigned char) {
+}
+
+bool NiLinFloatKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1) {
+    return NiFloatKey::Equal(key0, key1);
+}
+
+void NiLinFloatKey::DeleteArray(NiAnimationKey *pkKeyArray) {
+    if (pkKeyArray) {
+        NiAnimationKey *rbx = &pkKeyArray[-1];
+        MemoryManager::Instance().Deallocate(rbx);
+    }
+}
+
+void NiLinFloatKey::LoadBinary(NiStream &stream) {
+    NiFloatKey::LoadBinary(stream);
+}
+
+void NiLinFloatKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
+    for (unsigned int i = 0; i < uiNumKeys; ++i)
+        NiFloatKey::SaveBinary(stream, &static_cast<NiLinFloatKey *>(pkKeys)[i]);
+}
+
+void NiLinFloatKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
+    NiFloatKey::SaveBinary(stream, pkKey);
 }

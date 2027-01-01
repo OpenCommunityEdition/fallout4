@@ -1,16 +1,9 @@
 {
 "2": {
-"?BGSFeaturedItemMessage_CopyComponent@f4m_140049b70@@YAXPEAUBSTArrayBase_140049b70@1@0@Z": "?CopyComponent@BGSFeaturedItemMessage@@UEAAXPEAVBaseFormComponent@@PEAVTESForm@@@Z",
 "?BGSFeaturedItemMessage_GetFeaturedItemMessage@f4m_140049c00@@YAPEAXPEAX@Z": "?GetFeaturedItemMessage@BGSFeaturedItemMessage@@SAPEAVBGSMessage@@PEAVTESForm@@@Z",
 "?BGSFeaturedItemMessage_InitComponent@f4m_140049b90@@YAX_K0@Z": "?InitComponent@BGSFeaturedItemMessage@@UEAAXPEAVTESForm@@@Z",
-"?BGSFeaturedItemMessage_scalar_deleting_destructor@f4m_140049d10@@YAPEAXPEAUObject@1@E@Z": "??_EBGSFeaturedItemMessage@@UEAAPEAXI@Z",
-"?DAT_142c4bf38@f4m_140049d10@@3PAEA": "??_7BaseFormComponent@@6B@",
 "?DAT_1436cb140@f4m_140049b90@@3PAEA": "??_R0?AVTESForm@@@8",
 "?DAT_1436ce038@f4m_140049b90@@3PAEA": "??_R0?AVBGSMessage@@@8",
-"?DAT_1438cc980@f4m_140049d10@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140049d10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_140049d10@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140049d10@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?RTDynamicCast@f4m_140049b90@@YA_K_KI00I@Z": "__RTDynamicCast",
 "?TESForm_AddCompileIndex@f4m_140049b90@@YA_K_K0@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?TESForm_GetFile@f4m_140049b90@@YA_K_KI@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",

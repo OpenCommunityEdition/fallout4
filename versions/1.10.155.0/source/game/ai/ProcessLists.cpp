@@ -1,11 +1,16 @@
 #include <float.h>
+#include <windows.h>
+#include "bscore/bscoretypes.h"
+#include "bscore/bseventflags.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/imovementformidmanager.h"
 #include "game/ai/actor.h"
 #include "game/ai/combat/muzzleflash.h"
+#include "game/ai/movement/movementcontrollernpc.h"
 #include "game/ai/processlists.h"
 #include "game/ai/processlists.local.h"
+#include "game/misc/taskqueueinterface.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -37,15 +42,40 @@ namespace {
 
 PushMatchingEffectsFunctor::PushMatchingEffectsFunctor(BSTempEffect *apEffect) : pEffect(apEffect) {}
 
+BSContainer::ForEachResult PushMatchingEffectsFunctor::operator()(BSTempEffect *apEffect) {
+    if (apEffect && apEffect->GetStackable() && apEffect->GetStackableMatch(pEffect))
+        apEffect->Push();
+    return BSContainer::Continue;
+}
+
 PopMatchingEffectsFunctor::PopMatchingEffectsFunctor(BSTempEffect *apEffect) : pEffect(apEffect) {}
+
+BSContainer::ForEachResult PopMatchingEffectsFunctor::operator()(BSTempEffect *apEffect) {
+    if (apEffect && apEffect->GetStackable() && apEffect->GetStackableMatch(pEffect))
+        apEffect->Pop();
+    return BSContainer::Continue;
+}
 
 RemoveMatchingCellFunctor::RemoveMatchingCellFunctor(const TESObjectCELL *apCell) : pCell(apCell) {}
 
+bool RemoveMatchingCellFunctor::operator()(BSTempEffect *apEffect) const {
+    if (apEffect) {
+        if (apEffect->GetCell() == pCell) {
+            apEffect->SetCell(0);
+            return apEffect->GetClearWhenCellIsUnloaded();
+        }
+        return false;
+    }
+    return true;
+}
+
 UpdateAndRemoveFunctor::UpdateAndRemoveFunctor(float afDelta) : fDeltaTime(afDelta) {}
 
-FindTempEffectFunctor::FindTempEffectFunctor(unsigned int auiEffectID) : uiEffectID(auiEffectID), hActor(BSUntypedPointerHandle<21, 5>::hNull), pArtObj(0), pResult(0) {}
+FindTempEffectFunctor::FindTempEffectFunctor(unsigned int auiEffectID) : uiEffectID(auiEffectID),
+                                             hActor(BSUntypedPointerHandle<21, 5>::hNull), pArtObj(0), pResult(0) {}
 
-FindTempEffectFunctor::FindTempEffectFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, BGSArtObject *apArtObj) : uiEffectID(0), hActor(ahActor), pArtObj(apArtObj), pResult(0) {}
+FindTempEffectFunctor::FindTempEffectFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor,
+                                             BGSArtObject *apArtObj) : uiEffectID(0), hActor(ahActor), pArtObj(apArtObj), pResult(0) {}
 
 void FindTempEffectFunctor::Reset() {
     pResult = 0;
@@ -55,9 +85,21 @@ BSTempEffect *FindTempEffectFunctor::QResult() {
     return pResult;
 }
 
-SuspendReferenceTempEffectFunctor::SuspendReferenceTempEffectFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahReference) : hReference(ahReference) {}
+SuspendReferenceTempEffectFunctor::SuspendReferenceTempEffectFunctor(BSPointerHandle<TESObjectREFR,
+                                                                     BSUntypedPointerHandle<21, 5> > ahReference) :
+                                                                     hReference(ahReference) {}
 
 DetachTempEffectFunctor::DetachTempEffectFunctor(bool abImmediate) : bImmediate(abImmediate) {}
+
+BSContainer::ForEachResult DetachTempEffectFunctor::operator()(BSTempEffect *apEffect) const {
+    if (apEffect) {
+        if (bImmediate)
+            apEffect->Detach();
+        else
+            TaskQueueInterface::GetInstance()->QueueDetachTempEffect(apEffect);
+    }
+    return BSContainer::Continue;
+}
 
 }  // namespace
 
@@ -70,6 +112,10 @@ void Entry::Set(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahHandle,
 
 BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > Entry::QHandle() const {
     return BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(hHandle);
+}
+
+bool Entry::operator<(float afDist) const {
+    return afDist > fDistance;
 }
 
 bool Entry::operator>(float afDist) const {
@@ -114,6 +160,10 @@ void Start() {
 
 }  // namespace ActorRelativeToPlayer
 
+void LowListIndex::SetReady() {
+    StartEvent.Signal();
+}
+
 float LowListIndex::QHour() {
     return Hour;
 }
@@ -142,7 +192,8 @@ void ActorProcessData::SGUpdate() {
     ProcessLists::UpdateActorAnimScenegraph(spActor);
 }
 
-MFJobData::MFJobData(MuzzleFlash *apFlash, float afDeltaTime, bool abRemoved) : pFlash(apFlash), fDeltaTime(afDeltaTime), bRemoved(abRemoved) {}
+MFJobData::MFJobData(MuzzleFlash *apFlash, float afDeltaTime, bool abRemoved) : pFlash(apFlash), fDeltaTime(afDeltaTime),
+                     bRemoved(abRemoved) {}
 
 }  // namespace ProcessListJobs
 
@@ -153,20 +204,40 @@ SettingT<INISettingCollection> fClothTimingBudget("fClothTimingBudget:Cloth", 0.
 SettingT<INISettingCollection> uMaxSimulatedClothCount("uMaxClothCount:Cloth", 100u);
 SettingT<INISettingCollection> uMaxAnimatedClothCount("uMaxClothCount:Cloth", 200u);
 
+bool ChangeProcessLevelFunctor::QStartOver() const {
+    return bStartOver;
+}
+
 CountSavedTempEffectsVisitor::CountSavedTempEffectsVisitor() : uiCount(0) {}
 
 unsigned int CountSavedTempEffectsVisitor::QCount() const {
     return uiCount;
 }
 
+BSContainer::ForEachResult CountSavedTempEffectsVisitor::operator()(NiPointer<BSTempEffect> &arItem) {
+    if (arItem->GetManagerHandlesSaveLoad())
+        ++uiCount;
+    return BSContainer::Continue;
+}
+
 SaveTempEffectVisitor::SaveTempEffectVisitor(BGSSaveGameBuffer *apSaveGameBuffer) : pSaveGameBuffer(apSaveGameBuffer) {}
 
 FinishLoadTempEffectVisitor::FinishLoadTempEffectVisitor(BGSLoadGameBuffer *apLoadGameBuffer) : pLoadGameBuffer(apLoadGameBuffer) {}
+
+BSContainer::ForEachResult FinishLoadTempEffectVisitor::operator()(NiPointer<BSTempEffect> &arItem) {
+    if (arItem->GetManagerHandlesSaveLoad())
+        arItem->FinishLoadGame(pLoadGameBuffer);
+    return BSContainer::Continue;
+}
 
 }  // namespace
 
 void ProcessLists::ResetPlayerActionsCommentTimer() {
     fPlayerActionCommentTimer -= 0.5f;
+}
+
+void ProcessListMovementInterface::ForOneMovementController(unsigned int aID, IMovementControllerFunctor &arFunctor) const {
+    ProcessLists::QInstance().ForOneMovementController(aID, arFunctor);
 }
 
 namespace {
@@ -181,5 +252,9 @@ void GetClosestActorPtrFunctor::operator()(const NiPointer<Actor> &aspActor, flo
 }
 
 MovementControllerAIAdapter::MovementControllerAIAdapter(IMovementControllerFunctor &arFunctor) : rFunctor(arFunctor) {}
+
+BSContainer::ForEachResult MovementControllerAIAdapter::operator()(MovementControllerNPC &arController) {
+    return rFunctor(arController);
+}
 
 }  // namespace

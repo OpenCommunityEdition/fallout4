@@ -2,11 +2,22 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSSceneFillerData;
 class __declspec(dllexport) AITimeStamp;
+class __declspec(dllexport) Actor;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "shared/ai/bgsscenefiller.h"
 

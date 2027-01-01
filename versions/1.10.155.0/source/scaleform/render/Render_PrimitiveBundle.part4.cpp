@@ -123,68 +123,6 @@ BlendModeBundle::BlendModeBundle(BlendMode mode, bool maskPresent)
 }
 }   // namespace f4m_142397e20
 
-// @f4 0x142397eb0
-// Scaleform::Render::BlendPrimitive::BlendPrimitive   render_primitive.h:1346
-namespace f4m_142397ec0 {
-struct Object;
-
-struct Object
-{
-	char* p0;
-	char pad08[0x8];
-	char* p10;
-	char pad18[0x38];
-	unsigned int u50;
-};
-
-extern char DAT_142f007f8[];
-extern char DAT_142f00810[];
-void Render_CacheablePrimitive_ctor(Object*, unsigned int);
-
-Object* Render_BlendPrimitive_ctor(Object* apThis, unsigned int auiArg1, unsigned char auiArg2)
-{
-	Render_CacheablePrimitive_ctor(apThis, (unsigned char)auiArg2);
-	apThis->u50 = (unsigned int)auiArg1;
-	apThis->p0 = DAT_142f007f8;
-	apThis->p10 = DAT_142f00810;
-	return apThis;
-}
-}   // namespace f4m_142397ec0
-
-// @f4 0x142397ef0
-// Scaleform::Render::Bundle::Bundle   render_bundle.h:546
-namespace f4m_142397f00 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned int u8;
-	char pad0c[0x4];
-	volatile unsigned __int64 u10;
-	volatile unsigned __int64 u18;
-	volatile unsigned __int64 u20;
-	char pad28[0x8];
-	volatile unsigned char u30;
-	char pad31[0x3];
-	volatile unsigned int u34;
-};
-extern void* DAT_142f00910[];
-void Render_Bundle_UpdateChain(Object* apThis);
-
-Object* Render_Bundle_ctor(Object* apThis)
-{
-	apThis->u8 = 1;
-	apThis->pVtable = DAT_142f00910;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u30 = 1;
-	apThis->u34 = 0;
-	Render_Bundle_UpdateChain(apThis);
-	apThis->u30 = 1;
-	return apThis;
-}
-}   // namespace f4m_142397f00
-
 // @f4 0x142397f40
 // Scaleform::Render::ComplexPrimitiveBundle::ComplexPrimitiveBundle   render_primitivebundle.cpp:91
 namespace f4m_142397f50 {
@@ -422,64 +360,6 @@ FilterBundle::FilterBundle(FilterSet* filters, bool maskPresent)
 } // namespace Scaleform
 }   // namespace f4m_142398030
 
-// @f4 0x1423980d0
-// Scaleform::Render::FilterPrimitive::FilterPrimitive   render_primitive.h:1324
-namespace f4m_1423980e0 {
-struct Object;
-
-struct Object
-{
-	char* p0;
-	char pad08[0x8];
-	char* p10;
-	char pad18[0x38];
-	unsigned __int64 u50;
-};
-
-extern char DAT_142f007c8[];
-extern char DAT_142f007e0[];
-void Render_CacheablePrimitive_ctor(Object*, unsigned int);
-void Scaleform_RefCountImpl_AddRef(unsigned __int64);
-
-Object* Render_FilterPrimitive_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
-{
-	Render_CacheablePrimitive_ctor(apThis, (unsigned char)auiArg2);
-	apThis->p0 = DAT_142f007c8;
-	apThis->p10 = DAT_142f007e0;
-	if (auiArg1)
-	{
-	Scaleform_RefCountImpl_AddRef(auiArg1);
-	}
-	apThis->u50 = auiArg1;
-	return apThis;
-}
-}   // namespace f4m_1423980e0
-
-// @f4 0x142398120
-// Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry::InstanceEntry
-namespace f4m_142398130 {
-uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
-
-extern unsigned char MatrixPoolImpl_HMatrix_NullHandle[];
-
-uint64_t ComplexPrimitiveBundle_InstanceEntry_ctor(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value101;
-    if (!(value101 == reinterpret_cast<uintptr_t>(MatrixPoolImpl_HMatrix_NullHandle))) {
-        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value101);
-        *reinterpret_cast<uint32_t*>(value341 + 0x8) = (*reinterpret_cast<const uint32_t*>(value341 + 0x8) + 1);
-    }
-    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    if (!(value401 == 0)) {
-        Scaleform_RefCountImpl_AddRef(value401);
-    }
-    const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value541;
-    return arg1;
-}
-}   // namespace f4m_142398130
-
 // @f4 0x142398190
 // Scaleform::Render::MaskBundle::MaskBundle   render_primitivebundle.cpp:199
 namespace f4m_1423981a0 {
@@ -538,104 +418,6 @@ ScaleformTripleBaseObject* ScaleformTripleBaseObject::Render_MaskBundle_ctor()
 	return this;
 }
 }   // namespace f4m_1423981a0
-
-// @f4 0x142398260
-// Scaleform::Render::PrimitiveBundle::PrimitiveBundle   render_primitivebundle.cpp:36
-namespace f4m_142398270 {
-// src: PDB 1.10.155 -- Scaleform::Render::PrimitiveBundle::PrimitiveBundle
-
-extern const void *DAT_142f00950[];
-
-struct TreeCacheRoot;
-
-struct Primitive {
-    char reserved[1];
-};
-
-struct Renderer2DImpl {
-    char reserved[0x50];
-    void *pObject;
-};
-
-struct SortKey {
-    char reserved[8];
-    void *Data;
-};
-
-void Render_DrawableBundle_ctor(void *pThis, void *proot, Renderer2DImpl *pr2d);
-void Render_Primitive_ctor(Primitive *pPrim, void *pObject, void *pFill);
-
-namespace Scaleform { namespace Render {
-
-struct PrimitiveBundle {
-    const void **vftable;
-    char reserved[0x38];
-    Renderer2DImpl *pRenderer2D;
-    Primitive Prim;
-
-    PrimitiveBundle(TreeCacheRoot *proot, const SortKey *key, Renderer2DImpl *pr2d); // src: PDB 1.10.155
-};
-
-PrimitiveBundle::PrimitiveBundle(TreeCacheRoot *proot, const SortKey *key, Renderer2DImpl *pr2d)
-{
-    Render_DrawableBundle_ctor(this, proot, pr2d);
-    Renderer2DImpl *renderer = pRenderer2D;
-    vftable = DAT_142f00950;
-    void *pObject = renderer->pObject;
-    void *pFill = key->Data;
-    Render_Primitive_ctor(&Prim, pObject, pFill);
-}
-
-}}
-}   // namespace f4m_142398270
-
-// @f4 0x142398480
-// Scaleform::Render::ProjectionMatrix3DPrimitive::ProjectionMatrix3DPrimitive   render_primitive.h:1394
-namespace f4m_142398490 {
-extern void* DAT_142f00858;
-extern void* DAT_142f00860;
-
-namespace Scaleform
-{
-    // src: RTTI
-    class RefCountImplCore
-    {
-    public:
-        RefCountImplCore() : RefCount(1) {}
-        virtual ~RefCountImplCore();
-
-        volatile int RefCount;
-    };
-
-    namespace Render
-    {
-        // src: PC_PDB_2019 0x142398490
-        class ProjectionMatrix3DPrimitive : public RefCountImplCore
-        {
-        public:
-            ProjectionMatrix3DPrimitive();
-
-            void* interfaceVtbl;
-            char pad18[8];
-            float ProjectionMatrix[4][4];
-            bool bHasProjectionMatrix;
-        };
-
-        // src: PC_PDB_2019 0x142398490
-        ProjectionMatrix3DPrimitive::ProjectionMatrix3DPrimitive()
-        {
-            *reinterpret_cast<void**>(this) = &DAT_142f00858;
-            interfaceVtbl = &DAT_142f00860;
-            memset(ProjectionMatrix, 0, sizeof(ProjectionMatrix));
-            ProjectionMatrix[0][0] = 1.0f;
-            ProjectionMatrix[1][1] = 1.0f;
-            ProjectionMatrix[2][2] = 1.0f;
-            ProjectionMatrix[3][3] = 1.0f;
-            bHasProjectionMatrix = false;
-        }
-    }
-}
-}   // namespace f4m_142398490
 
 // @f4 0x142398620
 // Scaleform::Render::SortKey::SortKey   render_primitivebundle.cpp:380
@@ -983,43 +765,6 @@ SortKey::SortKey(SortKeyType blendKeyType, BlendMode mode)
 }
 }   // namespace f4m_142398880
 
-// @f4 0x1423989f0
-// Scaleform::Render::UserDataPrimitive::UserDataPrimitive   render_primitive.h:1421
-namespace f4m_142398a00 {
-extern const unsigned char DAT_142d274a0[];
-extern const unsigned char DAT_142f00880[];
-extern const unsigned char DAT_142f00888[];
-
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct RefCountImplCore
-{
-    const void* volatile vftable; // +0x00
-    volatile int refCount;        // +0x08
-};
-
-struct UserDataPrimitive : RefCountImplCore
-{
-    const void* interfaceVftable; // +0x10
-    void* pUserData;              // +0x18
-};
-
-// Scaleform::Render::UserDataPrimitive::UserDataPrimitive — src: PC_PDB_2019 0x142398a00
-UserDataPrimitive* Render_UserDataPrimitive_ctor(UserDataPrimitive* self, void* data)
-{
-    self->vftable = DAT_142d274a0;
-    self->refCount = 1;
-    self->vftable = DAT_142f00880;
-    self->interfaceVftable = DAT_142f00888;
-    if (data != nullptr)
-    {
-        Scaleform_RefCountImpl_AddRef(data);
-    }
-    self->pUserData = data;
-    return self;
-}
-}   // namespace f4m_142398a00
-
 // @f4 0x142398a60
 // Scaleform::Render::ViewMatrix3DBundle::ViewMatrix3DBundle   render_primitivebundle.cpp:269
 namespace f4m_142398a70 {
@@ -1092,46 +837,6 @@ Bundle* Render_ViewMatrix3DBundle_ctor(Bundle* self, MatRef* pvm)
 }
 }   // namespace f4m_142398a70
 
-// @f4 0x142398bc0
-// Scaleform::Render::ViewMatrix3DPrimitive::ViewMatrix3DPrimitive   render_primitive.h:1366
-namespace f4m_142398bd0 {
-// Scaleform::Render::ViewMatrix3DPrimitive  // src: PDB 1.10.155
-struct ViewMatrix3DPrimitive
-{
-    const void* coreVftable;      // +0x00
-    volatile int RefCount;        // +0x08
-    const void* interfaceVftable; // +0x10
-    char pad_0x18[8];             // +0x18
-    float ViewMatrix[3][4];       // +0x20
-    bool bHasViewMatrix;          // +0x50
-};
-
-// RefCountImplCore::`vftable'  // src: PDB 1.10.155
-extern const unsigned char DAT_142d274a0[];
-// ViewMatrix3DPrimitive::`vftable' (for RefCountBase)  // src: PDB 1.10.155
-extern const unsigned char DAT_142f00830[];
-// RenderQueueItem::Interface::`vftable'  // src: PDB 1.10.155
-extern const unsigned char DAT_142f00838[];
-
-// memset  // src: PDB 1.10.155
-void memset_f(__int64, int, int);
-
-// Scaleform::Render::ViewMatrix3DPrimitive::ViewMatrix3DPrimitive  // src: PDB 1.10.155
-ViewMatrix3DPrimitive* Render_ViewMatrix3DPrimitive_ctor(ViewMatrix3DPrimitive* this_)
-{
-    this_->coreVftable = (const void*)DAT_142d274a0;
-    this_->RefCount = 1;
-    this_->coreVftable = (const void*)DAT_142f00830;
-    this_->interfaceVftable = (const void*)DAT_142f00838;
-    memset_f((__int64)this_->ViewMatrix, 0, 0x30);
-    this_->ViewMatrix[0][0] = 1.0f;
-    this_->ViewMatrix[1][1] = 1.0f;
-    this_->ViewMatrix[2][2] = 1.0f;
-    this_->bHasViewMatrix = false;
-    return this_;
-}
-}   // namespace f4m_142398bd0
-
 // @f4 0x142398e60
 // Scaleform::Render::BlendModeBundle::~BlendModeBundle
 namespace f4m_142398e70 {
@@ -1184,23 +889,6 @@ void Render_BlendModeBundle_dtor(Self* self)
     Scaleform_RefCountNTSImplCore_dtor(self);
 }
 }   // namespace f4m_142398e70
-
-// @f4 0x142398eb0
-// Scaleform::Render::Bundle::~Bundle   render_bundle.h:553
-namespace f4m_142398ec0 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint8_t DAT_142f00910[];
-extern int64_t * Scaleform_Memory_pGlobalHeap;
-extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
-
-void Render_Bundle_dtor(uint64_t *argument1)
-{
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142f00910);
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1[2]));
-  Scaleform_RefCountNTSImplCore_dtor((uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_142398ec0
 
 // @f4 0x142398ef0
 // Scaleform::Render::ComplexPrimitiveBundle::~ComplexPrimitiveBundle   render_primitivebundle.cpp:94
@@ -1255,56 +943,6 @@ void Render_ComplexPrimitiveBundle_dtor(Object* apArg1)
 }
 }   // namespace f4m_142398f00
 
-// @f4 0x142398f50
-// Scaleform::Render::DrawableBundle::~DrawableBundle
-namespace f4m_142398f60 {
-struct Allocator_142398f60
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void Free(void* block); // slot 12
-};
-
-extern Allocator_142398f60* Scaleform_Memory_pGlobalHeap;
-extern void* DAT_142f00910[];
-
-void Scaleform_RefCountNTSImplCore_dtor(void* object); // base destructor
-
-// A block owned through the global allocator.
-struct Buffer_142398f60
-{
-    ~Buffer_142398f60() { Scaleform_Memory_pGlobalHeap->Free(data); }
-    void* data;
-};
-
-struct Object_142398f60
-{
-    void Render_DrawableBundle_dtor(); // destructor
-
-    void** vtable; // 0x00
-    void*  unk08;
-    Buffer_142398f60 buffer; // 0x10
-};
-
-// Frees the buffer, then runs the base destructor.
-void Object_142398f60::Render_DrawableBundle_dtor()
-{
-    vtable = DAT_142f00910;
-    buffer.~Buffer_142398f60();
-    Scaleform_RefCountNTSImplCore_dtor(this);
-}
-}   // namespace f4m_142398f60
-
 // @f4 0x142398f90
 // Scaleform::Render::FilterBundle::~FilterBundle
 namespace f4m_142398fa0 {
@@ -1356,31 +994,6 @@ void Render_FilterBundle_dtor(Obj* self)
     Scaleform_RefCountNTSImplCore_dtor(self);
 }
 }   // namespace f4m_142398fa0
-
-// @f4 0x142398ff0
-// Scaleform::Render::FilterPrimitive::~FilterPrimitive
-namespace f4m_142399000 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x50];
-	unsigned __int64 u50;
-};
-
-void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Render_CacheablePrimitive_dtor(Object*);
-
-void Render_FilterPrimitive_dtor(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u50;
-	if (v0)
-	{
-	Scaleform_RefCountImpl_Release(v0);
-	}
-	Render_CacheablePrimitive_dtor(apThis);
-}
-}   // namespace f4m_142399000
 
 // @f4 0x142399060
 // Scaleform::Render::MaskBundle::~MaskBundle
@@ -1434,87 +1047,6 @@ void MaskBundle::Render_MaskBundle_dtor()
     Scaleform_RefCountNTSImplCore_dtor(this);
 }
 }   // namespace f4m_142399070
-
-// @f4 0x1423990c0
-// Scaleform::Render::MaskPrimitive::~MaskPrimitive
-namespace f4m_1423990d0 {
-struct Member18
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	void** pVtable10;
-	Member18 k18;
-};
-void Scaleform_ArrayDataBase_dtor_2(void* apThis);
-extern void* DAT_142eeb0a8[];
-void Scaleform_RefCountImplCore_dtor(Object* apThis);
-
-void Render_MaskPrimitive_dtor(Object* apThis)
-{
-	Scaleform_ArrayDataBase_dtor_2(&apThis->k18);
-	apThis->pVtable10 = DAT_142eeb0a8;
-	Scaleform_RefCountImplCore_dtor(apThis);
-}
-}   // namespace f4m_1423990d0
-
-// @f4 0x1423990f0
-// Scaleform::Render::PrimitiveBundle::~PrimitiveBundle
-namespace f4m_142399100 {
-struct EntryOwner;
-void DestroyLinkedEntryOwner(EntryOwner* owner);
-
-struct Allocator_142399100
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void Free(void* block); // slot 12
-};
-
-extern Allocator_142399100* Scaleform_Memory_pGlobalHeap;
-extern void* DAT_142f00910[];
-
-void Scaleform_RefCountNTSImplCore_dtor(void* object); // base destructor
-
-// A block owned through the global allocator.
-struct Buffer_142399100
-{
-    ~Buffer_142399100() { Scaleform_Memory_pGlobalHeap->Free(data); }
-    void* data;
-};
-
-struct Object_142399100
-{
-    void Render_PrimitiveBundle_dtor(); // destructor
-
-    void**           vtable; // 0x00
-    void*            unk08;
-    Buffer_142399100 buffer; // 0x10
-    uint8_t          unk18[0x30];
-    uint8_t          owner[8]; // 0x48
-};
-
-void Object_142399100::Render_PrimitiveBundle_dtor()
-{
-    DestroyLinkedEntryOwner((EntryOwner*)owner);
-    vtable = DAT_142f00910;
-    buffer.~Buffer_142399100();
-    Scaleform_RefCountNTSImplCore_dtor(this);
-}
-}   // namespace f4m_142399100
 
 // @f4 0x142399130
 // Scaleform::Render::ProjectionMatrix3DBundle::~ProjectionMatrix3DBundle
@@ -1574,39 +1106,6 @@ void Render_ProjectionMatrix3DBundle_dtor(ProjectionMatrix3DBundle* apThis)
     Scaleform_RefCountNTSImplCore_dtor(apThis);
 }
 }   // namespace f4m_142399140
-
-// @f4 0x1423992e0
-// Scaleform::Render::UserDataPrimitive::~UserDataPrimitive   render_primitive.h:1422
-namespace f4m_1423992f0 {
-struct Object;
-
-struct Object
-{
-	char* p0;
-	char pad08[0x8];
-	char* p10;
-	unsigned __int64 u18;
-};
-
-extern char DAT_142f00880[];
-extern char DAT_142f00888[];
-extern char DAT_142eeb0a8[];
-void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_RefCountImplCore_dtor(Object*);
-
-void Render_UserDataPrimitive_dtor(Object* apThis)
-{
-	apThis->p0 = DAT_142f00880;
-	apThis->p10 = DAT_142f00888;
-	unsigned __int64 v0 = apThis->u18;
-	if (v0)
-	{
-	Scaleform_RefCountImpl_Release(v0);
-	}
-	apThis->p10 = DAT_142eeb0a8;
-	Scaleform_RefCountImplCore_dtor(apThis);
-}
-}   // namespace f4m_1423992f0
 
 // @f4 0x142399330
 // Scaleform::Render::ViewMatrix3DBundle::~ViewMatrix3DBundle
@@ -1683,59 +1182,6 @@ extern "C" Cls_142399760* Render_BlendModeBundle_scalar_deleting_destructor(Cls_
     return self;
 }
 }   // namespace f4m_142399760
-
-// @f4 0x1423997b0
-// Scaleform::Render::BlendPrimitive::`scalar deleting destructor'
-namespace f4m_1423997c0 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Render_CacheablePrimitive_dtor(void* apThis);
-
-void* Render_BlendPrimitive_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Render_CacheablePrimitive_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423997c0
-
-// @f4 0x1423997f0
-// Scaleform::Render::Bundle::`scalar deleting destructor'
-namespace f4m_142399800 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint8_t DAT_142f00910[];
-extern int64_t * Scaleform_Memory_pGlobalHeap;
-extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
-
-uint64_t * Render_Bundle_scalar_deleting_destructor(uint64_t *argument1,uint32_t argument2)
-{
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142f00910);
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1[2]));
-  Scaleform_RefCountNTSImplCore_dtor((uint64_t)(argument1));
-  if ((argument2 & 1) != 0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
-  }
-  return argument1;
-}
-}   // namespace f4m_142399800
 
 // @f4 0x142399850
 // Scaleform::Render::ComplexPrimitiveBundle::`scalar deleting destructor'
@@ -1815,63 +1261,6 @@ uint64_t * Render_DrawableBundle_scalar_deleting_destructor(uint64_t *argument1,
 }
 }   // namespace f4m_1423998e0
 
-// @f4 0x1423999b0
-// Scaleform::Render::FilterPrimitive::`scalar deleting destructor'
-namespace f4m_1423999c0 {
-class MemoryHeap
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Free(void* memory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-struct RefCountedResource
-{
-    void Scaleform_RefCountImpl_Release();
-};
-
-struct ResourceOwner
-{
-    const void* const* vtable;
-    uint64_t unk08;
-    const void* const* interfaceVtable;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    RefCountedResource* resource;
-
-    void Render_CacheablePrimitive_dtor();
-    ResourceOwner* Render_FilterPrimitive_scalar_deleting_destructor(uint32_t flags);
-};
-
-ResourceOwner* ResourceOwner::Render_FilterPrimitive_scalar_deleting_destructor(uint32_t flags)
-{
-    if (resource)
-        resource->Scaleform_RefCountImpl_Release();
-    Render_CacheablePrimitive_dtor();
-    if (flags & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-    return this;
-}
-}   // namespace f4m_1423999c0
-
 // @f4 0x142399a50
 // Scaleform::Render::MaskBundle::`scalar deleting destructor'
 namespace f4m_142399a60 {
@@ -1939,109 +1328,6 @@ void* Render_MaskBundle_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_142399a60
 
-// @f4 0x142399ad0
-// Scaleform::Render::MaskPrimitive::`scalar deleting destructor'
-namespace f4m_142399ae0 {
-struct Object;
-class Type_146577eb0;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	char* p10;
-	Member18_Object k18;
-};
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
-};
-
-extern char DAT_142eeb0a8[];
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ArrayDataBase_dtor_2(void*);
-void Scaleform_RefCountImplCore_dtor(Object*);
-
-Object* Render_MaskPrimitive_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	Scaleform_ArrayDataBase_dtor_2(&apThis->k18);
-	apThis->p10 = DAT_142eeb0a8;
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
-	}
-	return apThis;
-}
-}   // namespace f4m_142399ae0
-
-// @f4 0x142399b20
-// Scaleform::Render::PrimitiveBundle::`scalar deleting destructor'
-namespace f4m_142399b30 {
-// Scaleform::Render::PrimitiveBundle::`scalar deleting destructor'  // src: PDB 1.10.155
-
-extern const unsigned char DAT_142f00910[]; // Bundle vftable  // src: PDB 1.10.155
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;      // Scaleform::Memory::pGlobalHeap  // src: PDB 1.10.155
-
-void Render_Primitive_dtor(void* prim);  // Scaleform::Render::Primitive::~Primitive  // src: PDB 1.10.155
-void Scaleform_RefCountNTSImplCore_dtor(void* self);  // Scaleform::RefCountNTSImplCore::~RefCountNTSImplCore  // src: PDB 1.10.155
-
-struct GlobalHeap
-{
-    void* vtable;
-};
-
-struct Primitive
-{
-    void* vftable; // 0x00
-};
-
-struct PrimitiveBundle
-{
-    void* volatile vftable;      // 0x00
-    unsigned char pad08[8];      // 0x08
-    void* volatile entriesData;  // 0x10
-    unsigned char pad18[0x30];   // 0x18
-    Primitive prim;              // 0x48
-
-    PrimitiveBundle* Render_PrimitiveBundle_scalar_deleting_destructor(int flags);
-};
-
-PrimitiveBundle* PrimitiveBundle::Render_PrimitiveBundle_scalar_deleting_destructor(int flags)
-{
-    Render_Primitive_dtor(&prim);
-    vftable = (void*)DAT_142f00910;
-    GlobalHeap* heap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-    ((void (**)(void*, void*))heap->vtable)[0x0c](heap, entriesData);
-    Scaleform_RefCountNTSImplCore_dtor(this);
-    if ((flags & 1) != 0)
-    {
-        GlobalHeap* ownerHeap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-        ((void (**)(void*, void*))ownerHeap->vtable)[0x0c](ownerHeap, this);
-    }
-    return this;
-}
-}   // namespace f4m_142399b30
-
 // @f4 0x142399b80
 // Scaleform::Render::ProjectionMatrix3DBundle::`scalar deleting destructor'
 namespace f4m_142399b90 {
@@ -2105,47 +1391,6 @@ void* Render_ProjectionMatrix3DBundle_scalar_deleting_destructor(Object* apArg1,
     return apArg1;
 }
 }   // namespace f4m_142399b90
-
-// @f4 0x142399c00
-// Scaleform::Render::ProjectionMatrix3DPrimitive::`scalar deleting destructor'
-namespace f4m_142399c10 {
-// Dispatch tables installed by this function on the two levels of the object.
-extern "C" void* DAT_142f00858[];
-extern "C" void* DAT_142eeb0a8[];
-
-// The Scaleform ref-count base constructor: installs its own vtable in the object.
-void Scaleform_RefCountImplCore_dtor(void* object);
-
-// Interface called on the global service when the caller asks for registration.
-struct ServiceVtable {
-    char unk00[0x60];
-    void (*registerObject)(void* service, void* object);
-};
-
-struct Service {
-    ServiceVtable* vtable;
-};
-
-extern "C" Service* Scaleform_Memory_pGlobalHeap;
-
-// Object rebuilt in place: its own vtable, its nested table and, optionally,
-// registration with the global service.
-struct Object {
-    void* vtable;
-    uint64_t unk08;
-    void* innerVtable;
-};
-
-Object* Render_ProjectionMatrix3DPrimitive_scalar_deleting_destructor(Object* self, uint32_t flags)
-{
-    self->vtable = DAT_142f00858;
-    self->innerVtable = DAT_142eeb0a8;
-    Scaleform_RefCountImplCore_dtor(self);
-    if (flags & 1)
-        Scaleform_Memory_pGlobalHeap->vtable->registerObject(Scaleform_Memory_pGlobalHeap, self);
-    return self;
-}
-}   // namespace f4m_142399c10
 
 // @f4 0x142399c50
 // Scaleform::Render::SKI_MaskEnd::RQII_EndMask::`scalar deleting destructor'
@@ -2319,65 +1564,6 @@ void* Render_UserDataBundle_scalar_deleting_destructor(void* self, uint32_t flag
 }
 }   // namespace f4m_142399ea0
 
-// @f4 0x142399ed0
-// Scaleform::Render::UserDataPrimitive::`scalar deleting destructor'
-namespace f4m_142399ee0 {
-struct Object;
-class Type_146577eb0;
-
-struct Object
-{
-	char* p0;
-	char pad08[0x8];
-	char* p10;
-	unsigned __int64 u18;
-};
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
-};
-
-extern char DAT_142f00880[];
-extern char DAT_142f00888[];
-extern char DAT_142eeb0a8[];
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_RefCountImplCore_dtor(Object*);
-
-Object* Render_UserDataPrimitive_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->p0 = DAT_142f00880;
-	apThis->p10 = DAT_142f00888;
-	unsigned __int64 v0 = apThis->u18;
-	if (v0)
-	{
-	Scaleform_RefCountImpl_Release(v0);
-	}
-	apThis->p10 = DAT_142eeb0a8;
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
-	}
-	return apThis;
-}
-}   // namespace f4m_142399ee0
-
 // @f4 0x142399f40
 // Scaleform::Render::ViewMatrix3DBundle::`scalar deleting destructor'
 namespace f4m_142399f50 {
@@ -2464,56 +1650,6 @@ void* ViewMatrix3DBundle::Render_ViewMatrix3DBundle_scalar_deleting_destructor(u
 }
 }   // namespace f4m_142399f50
 
-// @f4 0x142399fc0
-// Scaleform::Render::ViewMatrix3DPrimitive::`scalar deleting destructor'
-namespace f4m_142399fd0 {
-struct Object;
-class Type_146577eb0;
-
-struct Object
-{
-	char* p0;
-	char pad08[0x8];
-	char* p10;
-};
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
-};
-
-extern char DAT_142f00830[];
-extern char DAT_142eeb0a8[];
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor();
-
-Object* Render_ViewMatrix3DPrimitive_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->p0 = DAT_142f00830;
-	apThis->p10 = DAT_142eeb0a8;
-	Scaleform_RefCountImplCore_dtor();
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
-	}
-	return apThis;
-}
-}   // namespace f4m_142399fd0
-
 // @f4 0x14239a010
 // Scaleform::Render::SKI_UserData::AcceptMatch   render_primitivebundle.cpp:822
 namespace f4m_14239a020 {
@@ -2564,60 +1700,6 @@ void FUN_14239a050_Owner::Render_SKI_ComplexPrimitive_AddRef(FUN_14239a050_Objec
         object->Unk01();
 }
 }   // namespace f4m_14239a050
-
-// @f4 0x14239a250
-// Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::Construct   sf_allocator.h:326
-namespace f4m_14239a260 {
-struct StringData
-{
-    void* storage;
-    uint32_t referenceCount;
-};
-
-struct StringHandle
-{
-    StringData* data;
-};
-
-struct Resource;
-
-extern StringHandle MatrixPoolImpl_HMatrix_NullHandle;
-void Scaleform_RefCountImpl_AddRef(Resource* resource) throw();
-
-struct StringReference
-{
-    StringHandle* handle;
-
-    StringReference(const StringReference& source) throw() : handle(source.handle)
-    {
-        if (handle != &MatrixPoolImpl_HMatrix_NullHandle)
-            ++handle->data->referenceCount;
-    }
-};
-
-struct ResourceReference
-{
-    Resource* resource;
-
-    ResourceReference(const ResourceReference& source) throw()
-    {
-        if (source.resource)
-            Scaleform_RefCountImpl_AddRef(source.resource);
-        resource = source.resource;
-    }
-};
-
-struct ResourceBinding
-{
-    StringReference name;
-    ResourceReference resource;
-};
-
-void Scaleform_ConstructorMov_Construct(ResourceBinding* destination, const ResourceBinding& source)
-{
-    new (destination) ResourceBinding(source);
-}
-}   // namespace f4m_14239a260
 
 // @f4 0x14239a3b0
 // Scaleform::Render::BlendModeBundle::Draw   render_primitivebundle.h:183
@@ -3453,64 +2535,6 @@ void Render_SKI_Filter_DrawBundleEntry(void* unused1, void* unused2, OwnerHolder
     }
 }
 }   // namespace f4m_14239a6a0
-
-// @f4 0x14239a6e0
-// Scaleform::Render::SKI_MaskEnd::DrawBundleEntry   render_primitivebundle.cpp:471
-namespace f4m_14239a6f0 {
-class DispatchInterface14239a6f0_21 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual void ReservedSlot15() = 0;
-    virtual void ReservedSlot16() = 0;
-    virtual void ReservedSlot17() = 0;
-    virtual void ReservedSlot18() = 0;
-    virtual void ReservedSlot19() = 0;
-    virtual void ReservedSlot20() = 0;
-    virtual void ReservedSlot21() = 0;
-    virtual void ReservedSlot22() = 0;
-    virtual void ReservedSlot23() = 0;
-    virtual void ReservedSlot24() = 0;
-    virtual void ReservedSlot25() = 0;
-    virtual void ReservedSlot26() = 0;
-    virtual void ReservedSlot27() = 0;
-    virtual void ReservedSlot28() = 0;
-    virtual void ReservedSlot29() = 0;
-    virtual void ReservedSlot30() = 0;
-    virtual void ReservedSlot31() = 0;
-    virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern unsigned char Render_SKI_MaskEnd_RQII_Instance[];
-
-uint64_t Render_SKI_MaskEnd_DrawBundleEntry(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg4 + 0x50);
-    localState1.value2 = arg2;
-    localState1.value1 = reinterpret_cast<uintptr_t>(Render_SKI_MaskEnd_RQII_Instance);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14239a6f0_21*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
-}
-}   // namespace f4m_14239a6f0
 
 // @f4 0x14239a710
 // Scaleform::Render::SKI_MaskStart::DrawBundleEntry   render_primitivebundle.cpp:421
@@ -4658,60 +3682,6 @@ void **Render_MaskEffect_GetBoundsMatrix(void *object, void **output) {
 }
 }   // namespace f4m_14239a9e0
 
-// @f4 0x14239a9f0
-// Scaleform::Render::RQCacheInterface::GetCache   render_primitive.h:798
-namespace f4m_14239aa00 {
-// src: REASONED reads a 64-bit element at a signed index.
-uint64_t ReadSignedIndexQword(const uint64_t* values, int32_t index) {
-    return values[index];
-}
-}   // namespace f4m_14239aa00
-
-// @f4 0x14239aa10
-// Scaleform::Render::DrawableBundle::GetHAL   render_primitivebundle.cpp:26
-namespace f4m_14239aa20 {
-struct Inner_14239aa20
-{
-    uint8_t unk00[0x50];
-    void* value; // 0x50
-};
-
-struct Object_14239aa20
-{
-    void* Render_DrawableBundle_GetHAL() const;
-
-    uint8_t unk00[0x40];
-    Inner_14239aa20* inner; // 0x40
-};
-
-// Returns the inner object's value.
-void* Object_14239aa20::Render_DrawableBundle_GetHAL() const
-{
-    return inner->value;
-}
-}   // namespace f4m_14239aa20
-
-// @f4 0x14239aa20
-// Scaleform::Render::Primitive::GetMatrix   render_primitive.h:952
-namespace f4m_14239aa30 {
-// A 16-byte item.
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-struct ItemList {
-    char unk00[1];
-};
-
-// Render_Primitive_GetMatrix: returns the address of the item at an index in the list stored at offset 0x40.  src: reasoned name (placeholder kept)
-Item* Render_Primitive_GetMatrix(char* self, uint32_t index)
-{
-    Item* items = *(Item**)(self + 0x40);
-    return &items[index];
-}
-}   // namespace f4m_14239aa30
-
 // @f4 0x14239aa30
 // Scaleform::Render::TreeCacheMeshBase::GetMatrixSafe   render_treecachenode.h:583
 namespace f4m_14239aa40 {
@@ -4918,70 +3888,6 @@ int32_t FUN_14239ab90_Rule::Render_SKI_ViewMatrix3D_GetRangeTransition(void* unu
     return 0;
 }
 }   // namespace f4m_14239ab90
-
-// @f4 0x14239abc0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,2>,Scaleform::ArrayDe   sf_array.h:597
-namespace f4m_14239abd0 {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct(void* self, void* a, uint64_t count);
-extern "C" void memmove_f(void* dst, const void* src, uint64_t count);
-extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
-extern "C" float MatrixPoolImpl_HMatrix_NullHandle;
-
-struct Cls_14239abd0 {
-    void* data;
-    uint64_t size;
-};
-
-struct Elem_14239abd0 {
-    void* ptr;
-    void* ref;
-};
-
-extern "C" void Scaleform_ArrayBase_InsertAt(Cls_14239abd0* self, uint64_t index, Elem_14239abd0* src)
-{
-    uint64_t oldSize = self->size;
-    uint64_t newSize = oldSize + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct(self, self, newSize);
-
-    if (newSize > oldSize) {
-        Elem_14239abd0* p = reinterpret_cast<Elem_14239abd0*>(reinterpret_cast<uint8_t*>(self->data) + (oldSize << 4));
-        uint64_t count = newSize - oldSize;
-        if (count != 0) {
-            do {
-                if (p != nullptr) {
-                    p->ptr = &MatrixPoolImpl_HMatrix_NullHandle;
-                    p->ref = nullptr;
-                }
-                ++p;
-                --count;
-            } while (count != 0);
-        }
-    }
-
-    uint64_t size = self->size;
-    if (index < size - 1) {
-        uint64_t n = size - index - 1;
-        void* dst = reinterpret_cast<uint8_t*>(self->data) + (index << 4) + 0x10;
-        void* srcp = reinterpret_cast<uint8_t*>(self->data) + (index << 4);
-        memmove_f(dst, srcp, n << 4);
-    }
-
-    Elem_14239abd0* slot = reinterpret_cast<Elem_14239abd0*>(reinterpret_cast<uint8_t*>(self->data) + (index << 4));
-    if (slot != nullptr) {
-        void* p = src->ptr;
-        slot->ptr = p;
-        if (p != &MatrixPoolImpl_HMatrix_NullHandle) {
-            void* v = *reinterpret_cast<void**>(p);
-            ++*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(v) + 8);
-        }
-        void* r = src->ref;
-        if (r != nullptr) {
-            Scaleform_RefCountImpl_AddRef(r);
-        }
-        slot->ref = src->ref;
-    }
-}
-}   // namespace f4m_14239abd0
 
 // @f4 0x14239ad40
 // Scaleform::Render::ComplexPrimitiveBundle::InsertEntry   render_primitivebundle.cpp:111
@@ -5226,89 +4132,6 @@ void FUN_14239b020_Owner::Render_SKI_ComplexPrimitive_Release(FUN_14239b020_Obje
         object->Unk02();
 }
 }   // namespace f4m_14239b020
-
-// @f4 0x14239b050
-// Scaleform::Render::BlendModeBundle::RemoveEntries   render_primitivebundle.cpp:258
-namespace f4m_14239b060 {
-struct Object
-{
-    uint8_t unknown000[0x38];
-    void* child;
-};
-
-extern "C" void Render_CacheablePrimitive_Remove(void* field, uint64_t value, uint64_t index);
-extern "C" void Render_Bundle_RemoveEntries(Object* object, uint64_t value, void* target);
-
-void Render_BlendModeBundle_RemoveEntries(Object* object, uint64_t value, void* target)
-{
-    Render_CacheablePrimitive_Remove(&object->child, (uint32_t)value, (uint32_t)(uintptr_t)target);
-    Render_Bundle_RemoveEntries(object, value, target);
-}
-}   // namespace f4m_14239b060
-
-// @f4 0x14239b0a0
-// Scaleform::Render::ComplexPrimitiveBundle::RemoveEntries   render_primitivebundle.cpp:123
-namespace f4m_14239b0b0 {
-void Scaleform_ArrayBase_RemoveMultipleAt(unsigned __int64);
-void Render_Bundle_RemoveEntries(unsigned __int64, unsigned __int64, unsigned __int64);
-
-void Render_ComplexPrimitiveBundle_RemoveEntries(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	Scaleform_ArrayBase_RemoveMultipleAt(auiArg0 + 0x40);
-	Render_Bundle_RemoveEntries(auiArg0, auiArg1, auiArg2);
-}
-}   // namespace f4m_14239b0b0
-
-// @f4 0x14239b0e0
-// Scaleform::Render::FilterBundle::RemoveEntries   render_primitivebundle.cpp:235
-namespace f4m_14239b0f0 {
-struct Object
-{
-    uint8_t unknown000[0x38];
-    void* child;
-};
-
-extern "C" void Render_CacheablePrimitive_Remove(void* field, uint64_t value, uint64_t index);
-extern "C" void Render_Bundle_RemoveEntries(Object* object, uint64_t value, void* target);
-
-void Render_FilterBundle_RemoveEntries(Object* object, uint64_t value, void* target)
-{
-    Render_CacheablePrimitive_Remove(&object->child, (uint32_t)value, (uint32_t)(uintptr_t)target);
-    Render_Bundle_RemoveEntries(object, value, target);
-}
-}   // namespace f4m_14239b0f0
-
-// @f4 0x14239b130
-// Scaleform::Render::MaskBundle::RemoveEntries   render_primitivebundle.cpp:212
-namespace f4m_14239b140 {
-struct Object
-{
-    uint8_t unknown000[0x38];
-    void* child;
-};
-
-extern "C" void Render_MaskPrimitive_Remove(void* field, uint64_t value, uint64_t index);
-extern "C" void Render_Bundle_RemoveEntries(Object* object, uint64_t value, void* target);
-
-void Render_MaskBundle_RemoveEntries(Object* object, uint64_t value, void* target)
-{
-    Render_MaskPrimitive_Remove(&object->child, (uint32_t)value, (uint32_t)(uintptr_t)target);
-    Render_Bundle_RemoveEntries(object, value, target);
-}
-}   // namespace f4m_14239b140
-
-// @f4 0x14239b180
-// Scaleform::Render::PrimitiveBundle::RemoveEntries   render_primitivebundle.cpp:71
-namespace f4m_14239b190 {
-void Render_Primitive_Remove(unsigned __int64);
-void Render_Bundle_RemoveEntries(unsigned __int64, unsigned __int64, unsigned __int64);
-
-void Render_PrimitiveBundle_RemoveEntries(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	Render_Primitive_Remove(auiArg0 + 0x48);
-	Render_Bundle_RemoveEntries(auiArg0, auiArg1, auiArg2);
-}
-}   // namespace f4m_14239b190
 
 // @f4 0x14239b410
 // Scaleform::Render::BundleEntry::SetBundle   render_bundle.h:590

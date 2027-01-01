@@ -3,7 +3,9 @@
 class __declspec(dllexport) BSMultiIndexTriShape;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

@@ -1,16 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESScript.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) SCRIPT_LOCAL;
 struct __declspec(dllexport) SCRIPT_REFERENCED_OBJECT;
 class __declspec(dllexport) BSCriticalSection;
 class __declspec(dllexport) TESQuest;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
+#include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/actor.h"
+#include "shared/ai/bgsnamedpackagedata.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/events/bgsstoryevent.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -22,6 +37,7 @@ class __declspec(dllexport) TESQuest;
 #include "shared/tesforms/gameplay/tesscriptshared.h"
 #include "shared/tesforms/gameplay/tesscriptvariable.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -53,6 +69,7 @@ template void BSSimpleList<ACTION_OBJECT *>::AddTail(ACTION_OBJECT *const &, BSS
 template void BSSimpleList<SCRIPT_LOCAL *>::AddTail(SCRIPT_LOCAL *const &, BSSimpleList<SCRIPT_LOCAL *> * (*)(SCRIPT_LOCAL *, void *), void *);
 template void BSSimpleList<SCRIPT_REFERENCED_OBJECT *>::AddTail(SCRIPT_REFERENCED_OBJECT *const &, BSSimpleList<SCRIPT_REFERENCED_OBJECT *> * (*)(SCRIPT_REFERENCED_OBJECT *, void *), void *);
 template void BSSimpleList<ScriptVariable *>::AddTail(ScriptVariable *const &, BSSimpleList<ScriptVariable *> * (*)(ScriptVariable *, void *), void *);
+template struct Emit<void (Script::*)(), &Script::ClearProfilerTimer>;
 template TESForm * ConcreteFormFactory<Script, 22>::Create();
 template struct Emit<BSSimpleList<ACTION_OBJECT *> * (ScriptLocals::*)(), &ScriptLocals::GetActionList>;
 template struct Emit<char * (Script::*)(), &Script::GetCompiledData>;
@@ -63,6 +80,7 @@ template SCRIPT_LOCAL *const & BSSimpleList<SCRIPT_LOCAL *>::GetItem() const;
 template SCRIPT_REFERENCED_OBJECT *const & BSSimpleList<SCRIPT_REFERENCED_OBJECT *>::GetItem() const;
 template ScriptVariable *const & BSSimpleList<ScriptVariable *>::GetItem() const;
 template struct Emit<BSSimpleList<SCRIPT_LOCAL *> * (ScriptLocals::*)(), &ScriptLocals::GetLocalList>;
+template struct Emit<const BSSimpleList<SCRIPT_LOCAL *> * (ScriptLocals::*)() const, &ScriptLocals::GetLocalList>;
 template BSSimpleList<ACTION_OBJECT *> * BSSimpleList<ACTION_OBJECT *>::GetNext() const;
 template BSSimpleList<SCRIPT_LOCAL *> * BSSimpleList<SCRIPT_LOCAL *>::GetNext() const;
 template BSSimpleList<SCRIPT_REFERENCED_OBJECT *> * BSSimpleList<SCRIPT_REFERENCED_OBJECT *>::GetNext() const;
@@ -88,3 +106,8 @@ template void BSSimpleList<SCRIPT_LOCAL *>::RemoveAll(void (*)(BSSimpleList<SCRI
 template void BSSimpleList<ACTION_OBJECT *>::RemoveHead(void (*)(BSSimpleList<ACTION_OBJECT *> *, void *), void *);
 template void BSSimpleList<SCRIPT_LOCAL *>::RemoveHead(void (*)(BSSimpleList<SCRIPT_LOCAL *> *, void *), void *);
 template bool BSStringT<char, -1, ::DynamicMemoryManagementPol>::Set(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);
+template struct Emit<Actor * (*)(Actor *), &Script::SetScopeActor>;
+template struct Emit<const BGSStoryEvent * (*)(const BGSStoryEvent *), &Script::SetScopeEvent>;
+template struct Emit<const BGSPackageDataList * (*)(const BGSPackageDataList *), &Script::SetScopePackageDataList>;
+template struct Emit<const TESQuest * (*)(const TESQuest *), &Script::SetScopeQuest>;
+template struct Emit<TESObjectREFR * (*)(TESObjectREFR *), &Script::SetScopeRef>;

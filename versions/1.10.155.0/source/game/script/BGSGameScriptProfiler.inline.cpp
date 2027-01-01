@@ -13,10 +13,8 @@ class __declspec(dllexport) BSTimer;
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/bslog.h"
-#include "bsscript/bsscriptinternalifunccallquery.h"
 #include "bsscript/bsscriptobject.h"
 #include "bssystem/bsfixedstring.h"
-#include "bssystem/bstsmartpointer.h"
 
 template bool operator==<BSFixedString, unsigned __int64>(BSTTuple<BSFixedString, unsigned __int64> const &, BSTTuple<BSFixedString, unsigned __int64> const &);
 template unsigned int AddUnique<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator> &, BSTTuple<BSFixedString, unsigned __int64> const &);
@@ -55,7 +53,6 @@ template BSTScatterTableDefaultKVStorage<unsigned __int64, BSLog *>::BSTScatterT
 template BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, BSLog *const &);
 template BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, BSLog *const &);
 template BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage> *, unsigned __int64 const &, BSLog *const &);
-template BSTSmartPointer<BSScript::Internal::IFuncCallQuery, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSScript::Internal::IFuncCallQuery, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTTuple<BSFixedString, unsigned __int64>::BSTTuple(BSTTuple<BSFixedString, unsigned __int64> const &);
 template BSTTuple<BSFixedString, unsigned __int64>::BSTTuple(BSFixedString const &, unsigned __int64 const &);
 template FixedLengthMemoryManagementPol<char, 36>::FixedLengthMemoryManagementPol();
@@ -93,7 +90,6 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSL
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
-template BSTSmartPointer<BSScript::Internal::IFuncCallQuery, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTTuple<BSFixedString, unsigned __int64>::~BSTTuple();
 template FixedLengthMemoryManagementPol<char, 36>::~FixedLengthMemoryManagementPol();
 template FixedLengthMemoryManagementPol<char, 37>::~FixedLengthMemoryManagementPol();
@@ -104,13 +100,11 @@ template BSTArrayIterator<BSTTuple<BSFixedString, unsigned __int64>> const & BST
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSLog *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSLog *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSLog *const &);
-template bool BSTSmartPointer<BSScript::Internal::IFuncCallQuery, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<BSTTuple<BSFixedString, unsigned __int64>>::operator!=(BSTArrayConstIterator<BSTTuple<BSFixedString, unsigned __int64>> const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template BSTTuple<BSFixedString, unsigned __int64> const & BSTArray<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSScript::Internal::IFuncCallQuery * BSTSmartPointer<BSScript::Internal::IFuncCallQuery, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSTTuple<BSFixedString, unsigned __int64> const & BSTArrayConstIterator<BSTTuple<BSFixedString, unsigned __int64>>::operator*() const;
 template BSTTuple<BSFixedString, unsigned __int64> & BSTArrayIterator<BSTTuple<BSFixedString, unsigned __int64>>::operator*() const;
 template BSTArrayConstIterator<BSTTuple<BSFixedString, unsigned __int64>> & BSTArrayConstIterator<BSTTuple<BSFixedString, unsigned __int64>>::operator++();
@@ -125,7 +119,6 @@ template BSContainer::ForEachResult BSContainer::HashMapDeleter<unsigned __int64
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned int const &, BSLog *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BSFixedString const &, BSLog *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned __int64 const &, BSLog *const &) const;
-template BSScript::Internal::IFuncCallQuery * BSTSmartPointerIntrusiveRefCount<BSScript::Internal::IFuncCallQuery>::Acquire(BSScript::Internal::IFuncCallQuery *);
 template unsigned int BSTArray<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator>::Add(BSTTuple<BSFixedString, unsigned __int64> const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
@@ -211,7 +204,6 @@ template BSLog *const & BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTSca
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
-template void BSTSmartPointerIntrusiveRefCount<BSScript::Internal::IFuncCallQuery>::Release(BSScript::Internal::IFuncCallQuery *);
 template void BSTArray<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSLog *, BSTDefaultScatterTable<unsigned int, BSLog *>>>::Remove(unsigned int const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSLog *, BSTDefaultScatterTable<BSFixedString, BSLog *>>>::Remove(BSFixedString const &);

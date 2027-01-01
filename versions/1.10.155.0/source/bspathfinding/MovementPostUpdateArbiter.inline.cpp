@@ -3,8 +3,10 @@
 class __declspec(dllexport) IMovementDeltaStore;
 class __declspec(dllexport) IMovementQueryDeltas;
 
+#include "bscore/bscoremath.h"
 #include "bspathfinding/imovementquerydeltas.h"
 #include "bspathfinding/movementarbiter.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementpostupdatearbiter.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"

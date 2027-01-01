@@ -882,22 +882,3 @@ void* AllocBitSet2::ReallocInPlace(HeapSegment* seg, void* oldPtr,
 }  // namespace HeapPT
 }  // namespace Scaleform
 }   // namespace f4m_14241f790
-
-// @f4 0x14241fab0
-// Scaleform::HeapPT::AllocBitSet2::ReleaseSegment   heappt_allocbitset2.cpp:40
-namespace f4m_14241fac0 {
-struct Arg1;
-
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 u38;
-};
-
-void HeapPT_FreeBin_Pull(unsigned __int64, unsigned __int64);
-
-void HeapPT_AllocBitSet2_ReleaseSegment(unsigned __int64 auiArg0, Arg1* apArg1)
-{
-	HeapPT_FreeBin_Pull(auiArg0 + 0x10, apArg1->u38);
-}
-}   // namespace f4m_14241fac0

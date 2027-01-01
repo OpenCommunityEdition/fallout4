@@ -655,37 +655,3 @@ void hknpCollideTimers::clear(bool enabled)
 }
 }   // namespace f4m_1419d2420
 #pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x1419d24b0
-// hknpCollideTimers::exportTimers   hknpcollidetimers.cpp:137
-namespace f4m_1419d24c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa8];
-    unsigned char ma8; // +0xa8
-    uint8_t pada9[0x2f];
-    unsigned char md8; // +0xd8
-    uint8_t padd9[0x18f];
-    unsigned char m268; // +0x268
-    uint8_t pad269[0x1a7];
-    unsigned char m410; // +0x410
-};
-
-void hknpCvxCvxDetectorTimers_exportTimers(Object*, void*);
-void hknpSdfDetectorTimers_exportTimers(void*, void*);
-void hknpCvxCompositeTimers_exportTimers(void*, void*);
-void hknpCompositeCompositeTimers_exportTimers(void*, void*);
-
-void hknpCollideTimers_exportTimers(Object* apArg1, void* apArg2)
-{
-    if (apArg1->m410 != 0)
-    {
-        hknpCvxCvxDetectorTimers_exportTimers(apArg1, apArg2);
-        hknpSdfDetectorTimers_exportTimers(&apArg1->ma8, apArg2);
-        hknpCvxCompositeTimers_exportTimers(&apArg1->md8, apArg2);
-        hknpCompositeCompositeTimers_exportTimers(&apArg1->m268, apArg2);
-    }
-}
-}   // namespace f4m_1419d24c0

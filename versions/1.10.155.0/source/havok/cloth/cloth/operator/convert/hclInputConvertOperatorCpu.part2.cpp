@@ -40,43 +40,6 @@ hclOperator_141ec07a0* hclInputConvertOperator_ctor(hclOperator_141ec07a0* self)
 }
 }   // namespace f4m_141ec07a0
 
-// @f4 0x141ec0800
-// hclInputConvertOperator::~hclInputConvertOperator   hclinputconvertoperatorcpu.cpp:22
-namespace f4m_141ec0810 {
-struct Member10
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10 k10;
-};
-extern void* DAT_142e858f8[];
-void hkStringPtr_dtor(void* apThis);
-extern void* DAT_142c4a7c0[];
-
-void hclInputConvertOperator_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e858f8;
-	hkStringPtr_dtor(&apThis->k10);
-	apThis->pVtable = DAT_142c4a7c0;
-}
-}   // namespace f4m_141ec0810
-
-// @f4 0x141ec0840
-// hclInputConvertOperator::spuElfsSupported   hclinputconvertoperatorcpu.cpp:27
-namespace f4m_141ec0850 {
-class hclInputConvertOperator;
-
-unsigned int hclInputConvertOperator_spuElfsSupported(const hclInputConvertOperator*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141ec0850
-
 // @f4 0x141ec0850
 // hclInputConvertOperator::spuSupported   hclinputconvertoperatorcpu.cpp:32
 namespace f4m_141ec0860 {
@@ -124,28 +87,6 @@ hkBool hclInputConvertOperator::hclInputConvertOperator_spuSupported() const {
     return true;
 }
 }   // namespace f4m_141ec0860
-
-// @f4 0x141ec08a0
-// hclInputConvertOperator::getBufferUsage   hclinputconvertoperatorcpu.cpp:147
-namespace f4m_141ec08b0 {
-class hclInputConvertOperator;
-
-// src: RTTI (slot 7 of hclInputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclInputConvertOperator_getBufferUsage(hclInputConvertOperator* object)
-{
-}
-}   // namespace f4m_141ec08b0
-
-// @f4 0x141ec08b0
-// hclInputConvertOperator::getTransformSetUsage   hclinputconvertoperatorcpu.cpp:152
-namespace f4m_141ec08c0 {
-class hclInputConvertOperator;
-
-// src: RTTI (slot 8 of hclInputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclInputConvertOperator_getTransformSetUsage(hclInputConvertOperator* object)
-{
-}
-}   // namespace f4m_141ec08c0
 
 // @f4 0x141ec08c0
 // hclInputConvertOperator::executeCpu   hclinputconvertoperatorcpu.cpp:97

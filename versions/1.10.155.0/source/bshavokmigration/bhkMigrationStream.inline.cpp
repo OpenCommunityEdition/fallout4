@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkMigrationStream.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+namespace hkSerializeUtil { struct __declspec(dllexport) ErrorDetails; }
+#endif
+
+#ifdef BETAVERSION
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

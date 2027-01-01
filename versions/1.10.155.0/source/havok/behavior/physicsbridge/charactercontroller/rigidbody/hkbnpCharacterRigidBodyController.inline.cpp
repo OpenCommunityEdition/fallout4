@@ -4,6 +4,9 @@ class __declspec(dllexport) hknpCharacterRigidBody;
 class __declspec(dllexport) hkbnpCharacterRigidBodyController;
 
 #include "havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpcharacterrigidbodycontroller.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"

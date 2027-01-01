@@ -8,16 +8,23 @@ class __declspec(dllexport) BGSHazard;
 #endif
 
 #ifdef BETAVERSION
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/combat/explosion.h"
 #include "game/ai/combat/hazard.h"
 #include "game/ai/combat/projectile.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/objects/bgshazard.h"
 #endif
 

@@ -71,64 +71,6 @@ extern "C" void DetectionLevels_SaveGame(uint16_t* src, Cls_140f5f4a0* dst)
 }
 }   // namespace f4m_140f5f4a0
 
-// @f4 0x140f5f510
-// DetectionLevels::LoadGame   detectiondefs.cpp:49
-namespace f4m_140f5f520 {
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, const void* src, uint32_t a, uint32_t b);
-
-extern "C" void DetectionLevels_LoadGame(void* self, void* dst)
-{
-    BGSLoadGameBuffer_LoadDataEndian(dst, self, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(dst, static_cast<uint8_t*>(self) + 2, 2, 2);
-}
-}   // namespace f4m_140f5f520
-
-// @f4 0x140f5f560
-// DetectionFormulaData::DetectionFormulaData   detectiondefs.cpp:59
-namespace f4m_140f5f570 {
-uint32_t * DetectionFormulaData_ctor(uint32_t *argument1)
-
-
-
-{
-
-  *argument1 = 0;
-
-  argument1[1] = 0xff7fffff;
-
-  *(uint64_t *)(argument1 + 2) = 0;
-
-  *(uint64_t *)(argument1 + 4) = 0;
-
-  *(uint64_t *)(argument1 + 6) = 0;
-
-  *(uint64_t *)(argument1 + 8) = 0;
-
-  *(uint64_t *)(argument1 + 10) = 0;
-
-  *(uint64_t *)(argument1 + 0xc) = 0;
-
-  *(uint64_t *)(argument1 + 0xe) = 0;
-
-  *(uint64_t *)(argument1 + 0x10) = 0;
-
-  *(uint64_t *)(argument1 + 0x12) = 0;
-
-  *(uint64_t *)(argument1 + 0x14) = 0;
-
-  *(uint64_t *)(argument1 + 0x18) = 0;
-
-  *(uint64_t *)(argument1 + 0x1a) = 0;
-
-  *(uint16_t *)(argument1 + 0x1c) = 0;
-
-  *(uint64_t *)(argument1 + 0x16) = 0x3f800000;
-
-  return argument1;
-
-}
-}   // namespace f4m_140f5f570
-
 // @f4 0x140f5f5c0
 // DetectionData::DetectionData   detectiondefs.cpp:64
 namespace f4m_140f5f5d0 {

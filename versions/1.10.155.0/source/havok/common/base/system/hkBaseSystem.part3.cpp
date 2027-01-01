@@ -254,18 +254,6 @@ hkResult* hkBaseSystem_quit(hkResult* __restrict result)  // src: PC_PDB_2019 0x
 }
 }   // namespace f4m_141893af0
 
-// @f4 0x141893bf0
-// hkBaseSystem::isInitialized   hkbasesystem.cpp:401
-namespace f4m_141893c00 {
-extern uint8_t hkBaseSystemIsInitialized;
-
-uint8_t* hkBaseSystem_isInitialized(uint8_t* dest)
-{
-    *dest = hkBaseSystemIsInitialized;
-    return dest;
-}
-}   // namespace f4m_141893c00
-
 // @f4 0x141893ef0
 // hkDummySingletoncreate   hkbasesystem.cpp:410
 namespace f4m_141893f00 {
@@ -306,19 +294,6 @@ void* hkDummySingletoncreate_f()
     return NULL;
 }
 }   // namespace f4m_141893f00
-
-// @f4 0x1418943a0
-// hkDummySingleton::forceLinkage   hkbasesystem.cpp:83
-namespace f4m_1418943b0 {
-struct Obj_1418943b0
-{
-    void hkDummySingleton_forceLinkage();
-};
-
-void Obj_1418943b0::hkDummySingleton_forceLinkage()
-{
-}
-}   // namespace f4m_1418943b0
 
 // @f4 0x142ae21a0
 // `dynamic initializer for 'hkSingletonRegisterhkDummySingleton''   hkbasesystem.cpp:410

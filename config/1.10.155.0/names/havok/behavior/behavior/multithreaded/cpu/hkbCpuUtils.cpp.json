@@ -28,11 +28,9 @@
 "?hkArrayUtil_reserveMore@f4m_142020e30@@YAXPEAXPEAUObject@1@H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_142020e30@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMonitorStream_m_instance@f4m_142020b10@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
-"?hkStringPtr_getLength@f4m_142021230@@YAHPEAX@Z": "?getLength@hkStringPtr@@QEBAHXZ",
 "?hkbCpuUtils_canModifyOnSpu@f4m_142020580@@YA_NPEAUObject@1@@Z": "?canModifyOnSpu@hkbCpuUtils@@SA_NPEAVhkbModifier@@AEAVhkbBehaviorGraph@@@Z",
 "?hkbCpuUtils_computeSpuBytesForMirroredSkeleton@f4m_142020df0@@YA_J_J@Z": "?computeSpuBytesForMirroredSkeleton@hkbCpuUtils@@SAHAEBVhkaSkeleton@@@Z",
 "?hkbCpuUtils_flattenModifiers@f4m_142020e30@@YAXPEIAUObject3@1@AEAUBehaviorGraph@1@PEAUObject@1@@Z": "?flattenModifiers@hkbCpuUtils@@SAXPEAVhkbModifier@@AEAVhkbBehaviorGraph@@AEAV?$hkArray@PEAVhkbModifier@@UhkContainerHeapAllocator@@@@@Z",
-"?hkbScriptGenerator_hasGenerateScript@f4m_142021230@@YAMPEAD@Z": "?hasGenerateScript@hkbScriptGenerator@@QEAAMXZ",
 "__ImageBase": "_sub_140000000"
 }
 }

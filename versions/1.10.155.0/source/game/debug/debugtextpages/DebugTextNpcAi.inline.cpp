@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextNpcAi.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"

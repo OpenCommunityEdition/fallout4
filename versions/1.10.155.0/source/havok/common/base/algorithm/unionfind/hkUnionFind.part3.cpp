@@ -294,37 +294,6 @@ void hkUnionFind_1418e4030::hkUnionFind_unionRoots(int r1, int r2) {
 }
 }   // namespace f4m_1418e4030
 
-// @f4 0x1418e4090
-// hkUnionFind::merge   hkunionfind.cpp:135
-namespace f4m_1418e40a0 {
-struct IntArrayHolder_1418e40a0 {
-    int* data;
-};
-
-struct IntSource_1418e40a0 {
-    IntArrayHolder_1418e40a0* holder;
-};
-
-struct IntTarget_1418e40a0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    int count;
-    int unk0c;
-};
-
-void hkUnionFind_addEdge(IntTarget_1418e40a0* target, int index, int value);
-
-void hkUnionFind_merge(IntTarget_1418e40a0* target, IntSource_1418e40a0* source)
-{
-    target->unk0c = 0;
-    for (int i = 0; i < target->count; ++i) {
-        int value = source->holder->data[i];
-        if (value >= 0)
-            hkUnionFind_addEdge(target, i, value);
-    }
-}
-}   // namespace f4m_1418e40a0
-
 // @f4 0x1418e4100
 // hkUnionFind::collapseTree   hkunionfind.cpp:175
 namespace f4m_1418e4110 {

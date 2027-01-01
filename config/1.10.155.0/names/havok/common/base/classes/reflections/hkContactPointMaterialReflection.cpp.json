@@ -2,12 +2,10 @@
 "2": {
 "?cleanupLoadedObjecthkContactPointMaterial_f@f4m_141de7190@@YAXXZ": "cleanupLoadedObjecthkContactPointMaterial",
 "?hkClass_ctor@f4m_142aff460@@YAXPEAXPEBDHI_JH0I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContactPointMaterialClass_f@f4m_141de7180@@3PAEA": "?hkContactPointMaterialClass@@3VhkClass@@B",
 "?hkContactPointMaterialClass_f@f4m_142aff460@@3PAEA": "?hkContactPointMaterialClass@@3VhkClass@@B",
 "?hkContactPointMaterialEnums@f4m_142aff460@@3PAEA": "hkContactPointMaterialEnums",
 "?hkContactPointMaterial_Default@f4m_142aff460@@3PAEA": "hkContactPointMaterial_Default",
 "?hkContactPointMaterial_Members@f4m_142aff460@@3PAEA": "?Members@hkContactPointMaterial@@2QBUhkInternalClassMember@@B",
-"?hkContactPointMaterial_staticClass@f4m_141de7180@@YAPEAXXZ": "?staticClass@hkContactPointMaterial@@SAAEBVhkClass@@XZ",
 "?init_hkContactPointMaterialClass@f4m_142aff460@@YAXXZ": "`dynamic initializer for 'hkContactPointMaterialClass''"
 }
 }

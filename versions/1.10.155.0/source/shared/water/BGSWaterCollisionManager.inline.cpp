@@ -1,21 +1,35 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSWaterCollisionManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CFilter;
+class __declspec(dllexport) PlayerCamera;
 namespace BGSWaterCollisionManager { class __declspec(dllexport) BGSWaterUpdateI; }
 namespace BSCurrent { class __declspec(dllexport) Point; }
 class __declspec(dllexport) TESWaterForm;
+class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bscurrent.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/camera/playercamera.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -32,19 +46,17 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/teswaterform.h"
 #include "shared/water/bgswatercollisionmanager.h"
 #include "shared/water/bgswatercollisionmanager.local.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -53,6 +65,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> *, unsigned int, hknpBodyId const &, BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor &);
 template void BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::ConstructItems<BGSWaterCollisionManager::RefInWater *const &>(unsigned int, unsigned int, BGSWaterCollisionManager::RefInWater *const &);
 template unsigned int Find<BGSWaterCollisionManager::RefInWater *, bool (BGSWaterCollisionManager::RefInWater const *, hknpBodyId), BSTArrayHeapAllocator, hknpBodyId>(BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator> const &, hknpBodyId const &, unsigned int, bool (&)(BGSWaterCollisionManager::RefInWater const *, hknpBodyId));
@@ -71,6 +85,7 @@ template BGSWaterCollisionManager::RefInWater *& BSTArray<BGSWaterCollisionManag
 template BGSWaterCollisionManager::RefInWater *const & BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template hkFreeListArrayElement<hknpMotionProperties> const & hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::operator[](int) const;
 template hknpMotionProperties const & hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::operator[](hknpMotionPropertiesId) const;
+template hkRefPtr<hknpMotionPropertiesLibrary>::operator hknpMotionPropertiesLibrary *() const;
 template BGSWaterCollisionManager::RefInWater *& BSTArrayIterator<BGSWaterCollisionManager::RefInWater *>::operator*() const;
 template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> & BSTArrayIterator<BGSWaterCollisionManager::RefInWater *>::operator++();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor::operator()(hknpBodyId const &, hknpBodyId const &) const;
@@ -93,8 +108,3 @@ template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> BSTArray<BGSWa
 template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::end();
 template hknpMotionPropertiesLibrary * hkRefPtr<hknpMotionPropertiesLibrary>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::value() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

@@ -28,9 +28,6 @@
 "?BSMeshCombinerUtility_QComputeShaderEnabledS@f4m_14285a780@@YA_NXZ": "?QComputeShaderEnabledS@BSMeshCombinerUtility@@SA_NXZ",
 "?BSMeshCombinerUtility_TryScrapAlloc@f4m_14285a090@@YAPEAXI@Z": "?TryScrapAlloc@BSMeshCombinerUtility@@SAPEAXI@Z",
 "?BSMeshCombinerUtility_TryScrapFree@f4m_14285a120@@YAXPEAX@Z": "?TryScrapFree@BSMeshCombinerUtility@@SAXPEAX@Z",
-"?BSResource_EntryDB_Force@f4m_14285a840@@YAXPEAXPEAPEAX@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
-"?BSResource_EntryDB_Force@f4m_14285a860@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
-"?BSResource_Streamer_RescheduleEntry@f4m_14285a7b0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?CSSetStructuredBufferSR@Renderer@BSGraphics@f4m_14285a4d0@@QEAAXIPEAVStructuredBuffer@23@@Z": "?CSSetStructuredBufferSR@Renderer@BSGraphics@@QEAAXIPEAVStructuredBuffer@2@@Z",
 "?CSSetStructuredBufferUAV@Renderer@BSGraphics@f4m_14285a1e0@@QEAAXIPEAVStructuredBuffer@23@@Z": "?CSSetStructuredBufferUAV@Renderer@BSGraphics@@QEAAXIPEAVStructuredBuffer@2@@Z",
 "?CSSetStructuredBufferUAV@Renderer@BSGraphics@f4m_14285a4d0@@QEAAXIPEAVStructuredBuffer@23@@Z": "?CSSetStructuredBufferUAV@Renderer@BSGraphics@@QEAAXIPEAVStructuredBuffer@2@@Z",
@@ -45,9 +42,6 @@
 "?DAT_1438cc980@f4m_14285a120@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14285a090@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_14285a120@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438ccfd8@f4m_14285a7b0@@3PEAUManager14285a7b0@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1438ccfd8@f4m_14285a840@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1438ccfd8@f4m_14285a860@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@XZ@4PEAV34@EA",
 "?Deallocate@MemoryManager@f4m_14285a120@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DecRef@Renderer@BSGraphics@f4m_14285a4d0@@QEAAXPEAVStructuredBuffer@23@@Z": "?DecRef@Renderer@BSGraphics@@QEAAXPEAVStructuredBuffer@2@@Z",
 "?GetThreadScrapHeap@MemoryManager@f4m_14285a120@@QEAAPEAVScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
@@ -61,14 +55,6 @@
 "?ScrapHeap_IsHeapOf@f4m_14285a120@@YA_NPEAVScrapHeap@1@PEAX@Z": "?IsHeapOf@ScrapHeap@@QEBA_NPEBX@Z",
 "?SetComputeConstants@Renderer@BSGraphics@f4m_14285a1e0@@QEAAXPEAEI@Z": "?SetComputeConstants@Renderer@BSGraphics@@QEAAXPEAEI@Z",
 "?SetComputeConstants@Renderer@BSGraphics@f4m_14285a390@@QEAAXPEAEI@Z": "?SetComputeConstants@Renderer@BSGraphics@@QEAAXPEAEI@Z",
-"?SetComputeConstants@Renderer@BSGraphics@f4m_14285a4d0@@QEAAXPEAEI@Z": "?SetComputeConstants@Renderer@BSGraphics@@QEAAXPEAEI@Z",
-"?atexit_f@f4m_142b4ca10@@YAXP6AXXZ@Z": "atexit",
-"?destroy_MaxKeyValue@f4m_142b4ca10@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
-"?destroy_MaxKeyValue@f4m_142c09d40@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
-"?init_MaxKeyValue@f4m_142b4ca10@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
-"?lambda_46394764@f4m_14285a860@@YA_NPEAX@Z": "<lambda_46394764700ea2e6e798555e616f83d1>::<helper_func_cdecl>",
-"?lambda_46394764_op_call@f4m_14285a840@@YA_NPEAXPEAPEAX@Z": "<lambda_46394764700ea2e6e798555e616f83d1>::operator()",
-"?lambda_9dda3d21_ctor@f4m_14285a7a0@@YAPEAIPEAIPEBI@Z": "<lambda_9dda3d21c31c24e33d5f7da7ad2501c4>::<lambda_9dda3d21c31c24e33d5f7da7ad2501c4>",
-"?lambda_9dda3d21_op_call@Visitor14285a7b0@f4m_14285a7b0@@QEAA_NPEBQEAX@Z": "<lambda_9dda3d21c31c24e33d5f7da7ad2501c4>::operator()"
+"?SetComputeConstants@Renderer@BSGraphics@f4m_14285a4d0@@QEAAXPEAEI@Z": "?SetComputeConstants@Renderer@BSGraphics@@QEAAXPEAEI@Z"
 }
 }

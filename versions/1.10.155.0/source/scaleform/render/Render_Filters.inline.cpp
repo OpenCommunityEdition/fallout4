@@ -1,8 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Filters.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { namespace Render { class __declspec(dllexport) Filter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) CacheAsBitmapFilter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ColorMatrixFilter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) DisplacementMapFilter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Filter; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"

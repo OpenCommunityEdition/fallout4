@@ -11,11 +11,13 @@ namespace MovementLargeDelta { struct __declspec(dllexport) DesiredState; }
 namespace MovementLargeDelta { struct __declspec(dllexport) IdleSelectionData; }
 class __declspec(dllexport) AIProcess;
 class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) SpellItem;
 class __declspec(dllexport) TESNPC;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) DialogueCameraState;
+class __declspec(dllexport) Sky;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) IAnimationGraphManagerHolder;
 class __declspec(dllexport) TESForm;
@@ -24,30 +26,35 @@ class __declspec(dllexport) BGSNote;
 class __declspec(dllexport) ProcessLists;
 class __declspec(dllexport) TESFaction;
 class __declspec(dllexport) TESWaterSystem;
+class __declspec(dllexport) ActorPackage;
+class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TrespassPackage;
 class __declspec(dllexport) GuardActorPackageData;
 class __declspec(dllexport) TESWeather;
-class __declspec(dllexport) VATS;
 class __declspec(dllexport) BGSRelationship;
 class __declspec(dllexport) ActionInput;
 class __declspec(dllexport) BGSAttackData;
-class __declspec(dllexport) HitData;
 class __declspec(dllexport) TESCameraState;
 namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 class __declspec(dllexport) BGSLocation;
 namespace BSScript { class __declspec(dllexport) ObjectTypeInfo; }
-class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) PipboyRadioController;
 class __declspec(dllexport) BGSVisitProceduresCheckGuardWarnTarget;
 class __declspec(dllexport) DetectionLevels;
+class __declspec(dllexport) DetectionState;
 class __declspec(dllexport) TESCustomPackageData;
-class __declspec(dllexport) Actor;
+class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) ActorValue;
 
 #include <functional>
 #include <xtr1common>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
@@ -57,34 +64,46 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bsdevices/xprefsettings.h"
-#include "bshavok/bhkcharactercontroller.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementlargedelta.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorpackage.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/dialoguecamerastate.h"
+#include "game/ai/camera/playercamera.h"
 #include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatmanager.h"
 #include "game/ai/combat/combatmathutilities.h"
-#include "game/ai/combat/hitdata.h"
-#include "game/ai/combat/vats.h"
 #include "game/ai/custompackages/alarmpackage.h"
 #include "game/ai/custompackages/guardpackage.h"
 #include "game/ai/custompackages/trespasspackage.h"
 #include "game/ai/detection/detectiondefs.h"
+#include "game/ai/detection/detectionstate.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
 #include "game/interface/pipboymanager.h"
 #include "game/interface/pipboyradiocontroller.h"
+#include "game/magic/referenceeffect.h"
+#include "game/script/bgsgamescriptutils.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/bgsattackdata.h"
@@ -96,22 +115,28 @@ class __declspec(dllexport) ActorValue;
 #include "shared/ai/tescondition.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/camera/tescamerastate.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/bgsmod_template.h"
+#include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/bgsactiondata.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/miscstats.h"
+#include "shared/sky/sky.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgsnote.h"
 #include "shared/tesforms/character/bgsrelationship.h"
 #include "shared/tesforms/character/tesfaction.h"
+#include "shared/tesforms/character/tesidlemanager.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
+#include "shared/tesforms/gameplay/tesconditionfunctions.local.h"
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/gameplay/tesscriptshared.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
@@ -119,6 +144,9 @@ class __declspec(dllexport) ActorValue;
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesweather.h"
 #include "shared/water/teswater.h"
+#ifdef BETAVERSION
+#include "shared/misc/bgsinventoryitem.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -127,8 +155,11 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const &);
 template IPackageDataAIWorldLocationHandle * BSBetaDyncast<IPackageDataAIWorldLocationHandle *, IPackageData *>(IPackageData *);
 template unsigned int Find<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, TESCameraState *>, BSTSmallArrayHeapAllocator<104>, TESCameraState *>(BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>> const &, TESCameraState *const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, TESCameraState *> const &);
+template void BGSInventoryList::ForEach<GetItemCountFunctor>(GetItemCountFunctor &) const;
+template void TESObjectREFR::ForEachInventoryItem<GetItemCountFunctor>(GetItemCountFunctor &, bool) const;
 template bool IsInArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, TESCameraState *>, BSTSmallArrayHeapAllocator<104>, TESCameraState *>(BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>> const &, TESCameraState *const &, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, TESCameraState *> const &);
 template bool IsInArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>, TESCameraState *>(BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>> const &, TESCameraState *const &);
 template BSScript::Object *&& std::forward<BSScript::Object *>(BSScript::Object *&);
@@ -164,9 +195,11 @@ template void BSTArray<EquippedItem, BSScrapArrayAllocator>::DestructItems(unsig
 template CombatTarget const & BSTArray<CombatTarget, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template struct Emit<SCRIPT_HEADER * (Script::*)(), &Script::GetHeader>;
 template TESCameraState * BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template struct Emit<float (Script::*)(), &Script::GetQuestScriptGetSecondsBuffer>;
 template bool BSSimpleList<Crime *>::IsEmpty() const;
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::IsInWater>;
 template void const * BSTSmallArrayHeapAllocator<104>::QBuffer() const;
+template struct Emit<const BGSActionData * (*)(), &TESIdleManager::QCurrentActionData>;
 template CombatManager & BSTSingletonSDM<CombatManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template PipboyManager & BSTSingletonSDM<PipboyManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template CombatManager & BSTSingletonSDMBase<BSTSDMTraits<CombatManager, BSTSingletonSDMOpStaticBuffer<CombatManager>>>::QInstance();
@@ -178,3 +211,7 @@ template void BSTSmartPointerIntrusiveRefCount<BSScript::ObjectTypeInfo>::Releas
 template bool std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
+
+#ifdef BETAVERSION
+template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<GetItemCountFunctor>(GetItemCountFunctor &) const;
+#endif

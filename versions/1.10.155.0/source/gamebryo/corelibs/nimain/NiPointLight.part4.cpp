@@ -9,27 +9,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x141ba84c0
-// NiPointLight::CopyMembers   nipointlight.cpp:38
-namespace f4m_141ba84d0 {
-extern "C" void NiLight_CopyMembers(void* self, void* other);
-
-struct Object_141ba84d0 {
-    uint8_t unk00[0x170];
-    uint32_t unk170;
-    uint32_t unk174;
-    uint32_t unk178;
-};
-
-extern "C" void NiPointLight_CopyMembers(Object_141ba84d0* self, Object_141ba84d0* other)
-{
-    NiLight_CopyMembers(self, other);
-    other->unk170 = self->unk170;
-    other->unk174 = self->unk174;
-    other->unk178 = self->unk178;
-}
-}   // namespace f4m_141ba84d0
-
 // @f4 0x141ba8510
 // NiPointLight::LoadBinary   nipointlight.cpp:57
 namespace f4m_141ba8520 {
@@ -242,30 +221,6 @@ void NiPointLight_AppendParameters(NiPointLight* self, LightingContext* context)
 }
 }   // namespace f4m_141ba8520
 
-// @f4 0x141ba85b0
-// NiPointLight::LinkObject   nipointlight.cpp:66
-namespace f4m_141ba85c0 {
-void NiLight_LinkObject();
-
-void NiPointLight_LinkObject(void)
-{
-    NiLight_LinkObject();
-    return;
-}
-}   // namespace f4m_141ba85c0
-
-// @f4 0x141ba85c0
-// NiPointLight::RegisterStreamables   nipointlight.cpp:74
-namespace f4m_141ba85d0 {
-void NiLight_RegisterStreamables();
-
-void NiPointLight_RegisterStreamables(void)
-{
-    NiLight_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141ba85d0
-
 // @f4 0x141ba85d0
 // NiPointLight::SaveBinary   nipointlight.cpp:82
 namespace f4m_141ba85e0 {
@@ -465,55 +420,6 @@ NiPointLight* NiPointLight_CreateObject()
     return result;
 }
 }   // namespace f4m_141ba86f0
-
-// @f4 0x141ba87b0
-// NiPointLight::NiPointLight   nipointlight.cpp:26
-namespace f4m_141ba87c0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x168];
-	unsigned int u170;
-	unsigned int u174;
-	unsigned int u178;
-};
-extern void* DAT_142e15878[];
-void NiLight_ctor(Object* apThis);
-
-Object* NiPointLight_ctor(Object* apThis)
-{
-	NiLight_ctor(apThis);
-	apThis->pVtable = DAT_142e15878;
-	apThis->u170 = 0;
-	apThis->u174 = 0x3f800000;
-	apThis->u178 = 0x40000000;
-	return apThis;
-}
-}   // namespace f4m_141ba87c0
-
-// @f4 0x141ba8820
-// NiPointLight::`scalar deleting destructor'
-namespace f4m_141ba8830 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiLight_dtor(void*, int);
-
-void* NiPointLight_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiLight_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ba8830
 
 // @f4 0x142aeee10
 // `dynamic initializer for 'NiPointLight::ms_RTTI''   nipointlight.cpp:19

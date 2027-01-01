@@ -28,32 +28,6 @@ uint64_t * LockSafe_Locker_ctor(uint64_t *argument1,uint64_t argument2)
 }
 }   // namespace f4m_142039100
 
-// @f4 0x142039110
-// Scaleform::MemoryHeapMH::MemoryHeapMH   heapmh_memoryheap.cpp:138
-namespace f4m_142039120 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0xc0];
-    void* mc8; // +0xc8
-    void* md0; // +0xd0
-};
-
-extern unsigned char DAT_142eae350[];
-void Scaleform_MemoryHeap_ctor(void*);
-
-void* Scaleform_MemoryHeapMH_ctor(Object* apArg1)
-{
-    Scaleform_MemoryHeap_ctor(apArg1);
-    apArg1->m0 = DAT_142eae350;
-    apArg1->mc8 = 0;
-    apArg1->md0 = 0;
-    return apArg1;
-}
-}   // namespace f4m_142039120
-
 // @f4 0x142039250
 // Scaleform::HeapMH::RootMH::`scalar deleting destructor'
 namespace f4m_142039260 {
@@ -91,41 +65,6 @@ void Scaleform_MemoryHeapMH_AddRef(hkDefaultImage* object)
     LeaveCriticalSection(manager + 8);
 }
 }   // namespace f4m_142039290
-
-// @f4 0x142039770
-// Scaleform::MemoryHeapMH::ArenaIsEmpty   heapmh_memoryheap.cpp:155
-namespace f4m_142039780 {
-// Always true (a trivial override).
-bool Scaleform_MemoryHeapMH_ArenaIsEmpty()
-{
-    return true;
-}
-}   // namespace f4m_142039780
-
-// @f4 0x142039780
-// Scaleform::MemoryHeap::CleanUpMH   heapmh_memoryheap.cpp:64
-namespace f4m_142039790 {
-extern void* Scaleform_HeapMH_GlobalRootMH;
-void HeapMH_RootMH_dtor(void*);
-
-void Scaleform_MemoryHeap_CleanUpMH()
-{
-    if (Scaleform_HeapMH_GlobalRootMH != 0)
-    {
-        HeapMH_RootMH_dtor(Scaleform_HeapMH_GlobalRootMH);
-        Scaleform_HeapMH_GlobalRootMH = 0;
-    }
-}
-}   // namespace f4m_142039790
-
-// @f4 0x1420397b0
-// Scaleform::MemoryHeapMH::CreateArena   heapmh_memoryheap.cpp:147
-namespace f4m_1420397c0 {
-// Does nothing (an empty override or callback).
-void Scaleform_MemoryHeapMH_CreateArena()
-{
-}
-}   // namespace f4m_1420397c0
 
 // @f4 0x142039880
 // Scaleform::MemoryHeap::CreateRootHeapMH   heapmh_memoryheap.cpp:77
@@ -200,66 +139,6 @@ ScaleformHeap* Scaleform_MemoryHeap_CreateRootHeapMH_2()
     return Scaleform_MemoryHeap_CreateRootHeapMH(settings);
 }
 }   // namespace f4m_142039940
-
-// @f4 0x142039980
-// Scaleform::MemoryHeapMH::DestroyArena   heapmh_memoryheap.cpp:151
-namespace f4m_142039990 {
-// Does nothing (an empty override or callback).
-void Scaleform_MemoryHeapMH_DestroyArena()
-{
-}
-}   // namespace f4m_142039990
-
-// @f4 0x1420399b0
-// Scaleform::RadixTree<Scaleform::HeapMH::NodeMH,Scaleform::HeapMH::TreeNodeAccessor>::FindGrEq   sf_radixtree.h:203
-namespace f4m_1420399c0 {
-struct Node_1420399c0 {
-    void* unk00;                         
-    Node_1420399c0* child[2];            
-};
-
-Node_1420399c0* Scaleform_RadixTree_FindGrEq(Node_1420399c0** root, uint64_t key)
-{
-    Node_1420399c0* best = 0;
-    uint64_t bestDist = (uint64_t)-1;
-    Node_1420399c0* node = *root;
-
-    if (node != 0) {
-        Node_1420399c0* candidate = 0;
-        uint64_t shiftedKey = key;
-
-        for (;;) {
-            uint64_t diff = (uint64_t)node - key;
-            if ((uint64_t)node >= key && diff < bestDist) {
-                best = node;
-                bestDist = diff;
-                if (diff == 0)
-                    return node;
-            }
-            Node_1420399c0* right = node->child[1];
-            uint64_t bit = shiftedKey >> 63;
-            node = node->child[bit];
-            if (right != 0 && right != node)
-                candidate = right;
-            if (node == 0)
-                break;
-            shiftedKey += shiftedKey;
-        }
-
-        while (candidate != 0) {
-            uint64_t diff = (uint64_t)candidate - key;
-            if ((uint64_t)candidate >= key && diff < bestDist) {
-                bestDist = diff;
-                best = candidate;
-            }
-            uint64_t index = (candidate->child[0] == 0);
-            candidate = candidate->child[index];
-        }
-    }
-
-    return best;
-}
-}   // namespace f4m_1420399c0
 
 // @f4 0x142039a70
 // Scaleform::MemoryHeapMH::Free   heapmh_memoryheap.cpp:701
@@ -831,112 +710,6 @@ void MemoryHeapMH::SetLimit(UPInt newLimit)
 }
 }   // namespace f4m_14203a4a0
 
-// @f4 0x14203a560
-// Scaleform::MemoryHeapMH::SetTracer   heapmh_memoryheap.cpp:1058
-namespace f4m_14203a570 {
-// Does nothing (an empty override or callback).
-void Scaleform_MemoryHeapMH_SetTracer()
-{
-}
-}   // namespace f4m_14203a570
-
-// @f4 0x14203a590
-// Scaleform::MemoryHeapMH::VisitHeapSegments   heapmh_memoryheap.cpp:1009
-namespace f4m_14203a5a0 {
-// Does nothing (an empty override or callback).
-void Scaleform_MemoryHeapMH_VisitHeapSegments()
-{
-}
-}   // namespace f4m_14203a5a0
-
-// @f4 0x14203a5a0
-// Scaleform::MemoryHeapMH::VisitMem   heapmh_memoryheap.cpp:1004
-namespace f4m_14203a5b0 {
-// Does nothing (an empty override or callback).
-void Scaleform_MemoryHeapMH_VisitMem()
-{
-}
-}   // namespace f4m_14203a5b0
-
-// @f4 0x14203a5b0
-// Scaleform::MemoryHeapMH::VisitRootSegments   heapmh_memoryheap.cpp:1014
-namespace f4m_14203a5c0 {
-// Does nothing (an empty override or callback).
-void Scaleform_MemoryHeapMH_VisitRootSegments()
-{
-}
-}   // namespace f4m_14203a5c0
-
-// @f4 0x14203a5c0
-// Scaleform::MemoryHeapMH::allocMem   heapmh_memoryheap.cpp:464
-namespace f4m_14203a5d0 {
-void HeapMH_AllocEngineMH_Alloc(void* target, void* first, void* second, void* scratch, bool flag);
-
-// Calls HeapMH_AllocEngineMH_Alloc on the object's target (+0xC8) with its fourth and fifth arguments, a scratch buffer and the flag.
-void Scaleform_MemoryHeapMH_allocMem(const char* object, void* unused1, void* unused2, void* first, void* second, void* unused3, bool flag)
-{
-    char scratch[0x20];
-    HeapMH_AllocEngineMH_Alloc(*reinterpret_cast<void* const*>(object + 0xC8), first, second, scratch, flag);
-}
-}   // namespace f4m_14203a5d0
-
-// @f4 0x14203a600
-// Scaleform::MemoryHeapMH::allocMem   heapmh_memoryheap.cpp:423
-namespace f4m_14203a610 {
-// Forwards a request to the record's handler.  src: traced callee
-extern "C" void HeapMH_AllocEngineMH_Alloc_2(void* handler, void* request, void* storage, uint8_t flag);
-
-// The object that owns the handler at +0xc8.  src: reasoned name
-struct RequestOwner {
-    char pad00[0xc8];
-    void* handler;   // +0x0c8
-};
-
-// Runs one request through the owner's handler, passing a scratch buffer.
-// src: reasoned name
-void Scaleform_MemoryHeapMH_allocMem_2(RequestOwner* self, void* arg2, void* arg3, void* request,
-                   void* unused, uint8_t flag)
-{
-    char storage[0x20];
-    HeapMH_AllocEngineMH_Alloc_2(self->handler, request, storage, flag);
-}
-}   // namespace f4m_14203a610
-
-// @f4 0x14203a630
-// Scaleform::MemoryHeapMH::allocMem   heapmh_memoryheap.cpp:392
-namespace f4m_14203a640 {
-void HeapMH_AllocEngineMH_Alloc(void* target, void* first, void* second, void* scratch, bool flag);
-
-// Calls HeapMH_AllocEngineMH_Alloc on the object's target (+0xC8) with the two arguments, a scratch buffer and the flag.
-void Scaleform_MemoryHeapMH_allocMem_3(const char* object, void* first, void* second, void* unused, bool flag)
-{
-    char scratch[0x20];
-    HeapMH_AllocEngineMH_Alloc(*reinterpret_cast<void* const*>(object + 0xC8), first, second, scratch, flag);
-}
-}   // namespace f4m_14203a640
-
-// @f4 0x14203a660
-// Scaleform::MemoryHeapMH::allocMem   heapmh_memoryheap.cpp:360
-namespace f4m_14203a670 {
-void HeapMH_AllocEngineMH_Alloc_2(void* target, void* argument, void* scratch);
-
-// Calls HeapMH_AllocEngineMH_Alloc_2 on the object's target (+0xC8) with the argument and a scratch buffer on the stack.
-void Scaleform_MemoryHeapMH_allocMem_4(const char* object, void* argument)
-{
-    char scratch[0x20];
-    HeapMH_AllocEngineMH_Alloc_2(*reinterpret_cast<void* const*>(object + 0xC8), argument, scratch);
-}
-}   // namespace f4m_14203a670
-
-// @f4 0x14203a680
-// Scaleform::MemoryHeapMH::checkIntegrity   heapmh_memoryheap.cpp:1073
-namespace f4m_14203a690 {
-// Does nothing (an empty override or callback).
-void Scaleform_MemoryHeapMH_checkIntegrity()
-{
-}
-}   // namespace f4m_14203a690
-
 // @f4 0x14203a690
 // Scaleform::MemoryHeapMH::destroyItself   heapmh_memoryheap.cpp:332
 namespace f4m_14203a6a0 {
@@ -1009,16 +782,6 @@ void NodeOwner::Scaleform_MemoryHeapMH_destroyItself() {
 }
 }   // namespace f4m_14203a6a0
 
-// @f4 0x14203a700
-// Scaleform::MemoryHeapMH::dumpMemoryLeaks   heapmh_memoryheap.cpp:303
-namespace f4m_14203a710 {
-// Always false (a trivial override).
-bool Scaleform_MemoryHeapMH_dumpMemoryLeaks()
-{
-    return false;
-}
-}   // namespace f4m_14203a710
-
 // @f4 0x14203a880
 // Scaleform::SysAlloc::initHeapEngine   heapmh_memoryheap.cpp:1086
 namespace f4m_14203a890 {
@@ -1036,79 +799,3 @@ bool Scaleform_SysAlloc_initHeapEngine(void* apArg1, void* apArg2)
     return (Scaleform_MemoryHeap_CreateRootHeapMH(apArg2) != 0);
 }
 }   // namespace f4m_14203a890
-
-// @f4 0x14203a8c0
-// Scaleform::MemoryHeapMH::reallocMem   heapmh_memoryheap.cpp:813
-namespace f4m_14203a8d0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform {
-
-namespace HeapMH {
-
-struct NodeMH;
-
-struct PageInfoMH
-{
-    uint8_t unknown000[0x20];
-};
-
-class AllocEngineMH
-{
-public:
-    void* ReallocInNode(NodeMH* node, void* oldPtr, uint64_t newSize, PageInfoMH* pageInfo, bool canMove);
-};
-
-}
-
-class MemoryHeapMH
-{
-public:
-    uint8_t unknown000[0xc8];
-    Scaleform::HeapMH::AllocEngineMH* allocator;
-};
-
-}
-
-void* Scaleform_MemoryHeapMH_reallocMem(Scaleform::MemoryHeapMH* object, Scaleform::HeapMH::NodeMH* node, void* oldPtr, uint64_t newSize, bool canMove)
-{
-    Scaleform::HeapMH::PageInfoMH pageInfo;
-    return object->allocator->ReallocInNode(node, oldPtr, newSize, &pageInfo, canMove);
-}
-}   // namespace f4m_14203a8d0
-
-// @f4 0x14203a9d0
-// Scaleform::MemoryHeapMH::releaseCachedMem   heapmh_memoryheap.cpp:1078
-namespace f4m_14203a9e0 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_MemoryHeapMH_releaseCachedMem() {
-}
-}   // namespace f4m_14203a9e0
-
-// @f4 0x14203a9e0
-// Scaleform::SysAlloc::shutdownHeapEngine   heapmh_memoryheap.cpp:1094
-namespace f4m_14203a9f0 {
-extern void* Scaleform_HeapMH_GlobalRootMH;
-
-bool Scaleform_MemoryHeap_ReleaseRootHeapMH();
-void HeapMH_RootMH_dtor(void* ptr);
-
-bool Scaleform_SysAlloc_shutdownHeapEngine()
-{
-    bool result = Scaleform_MemoryHeap_ReleaseRootHeapMH();
-    void* ptr = Scaleform_HeapMH_GlobalRootMH;
-    if (ptr != 0) {
-        HeapMH_RootMH_dtor(ptr);
-        Scaleform_HeapMH_GlobalRootMH = 0;
-    }
-    return result;
-}
-}   // namespace f4m_14203a9f0
-
-// @f4 0x14203aa20
-// Scaleform::MemoryHeapMH::ultimateCheck   heapmh_memoryheap.cpp:1068
-namespace f4m_14203aa30 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_MemoryHeapMH_ultimateCheck() {
-}
-}   // namespace f4m_14203aa30

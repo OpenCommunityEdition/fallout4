@@ -2360,62 +2360,6 @@ uint64_t CombatPathingGoalPolicyFindValidLocation_LoadGame(uint64_t arg1, uint64
 }
 }   // namespace f4m_1411701a0
 
-// @f4 0x1411701f0
-// <lambda_784802ba15f533461e2aafa91c60624b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141170200 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_784802ba_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141170200
-
-// @f4 0x141170300
-// <lambda_0bf6f1acb4272325672a14157f76dba8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141170310 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_0bf6f1ac_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_141170310
-
-// @f4 0x141170320
-// <lambda_0bf6f1acb4272325672a14157f76dba8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141170330 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_0bf6f1ac(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_141170330
-
 // @f4 0x141170430
 // <lambda_a855c8554bf3c85c5d4297fcf252f89d>::operator()   combatsharedpath.inl:260
 namespace f4m_141170440 {
@@ -3802,33 +3746,6 @@ void* CombatBehaviorReturnToCombatArea_scalar_deleting_destructor(Object* apArg1
 }
 }   // namespace f4m_141178500
 
-// @f4 0x141178580
-// CombatDisableActionController::`scalar deleting destructor'
-namespace f4m_141178590 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatDisableActionController;
-
-void CombatDisableActionController_dtor(CombatDisableActionController* object);  // CombatDisableActionController's destructor
-
-// src: RTTI (slot 0 of CombatDisableActionController's vtable, .?AVCombatDisableActionController@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CombatDisableActionController* object, unsigned int flags)
-{
-    CombatDisableActionController_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141178590
-
 // @f4 0x14117a290
 // CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindValidLocation,CombatPathingSearchPolicyStandard> >::CloneRequest   combatpath.h:295
 namespace f4m_14117a2a0 {
@@ -4180,75 +4097,6 @@ BSPathingRequest* Create(BSTDerivedCreator<CombatPathingRequestGeneric<CombatPat
     return 0;
 }
 }   // namespace f4m_14117a920
-
-// @f4 0x14117a9f0
-// BSTDerivedCreator<CombatDisableActionController,CombatObjectBase>::Create   bstcreatefactory.h:110
-namespace f4m_14117aa00 {
-// src: RTTI. BSTDerivedCreator<CombatDisableActionController, CombatObjectBase>, virtual slot 1: creates a new
-// disable-action controller (MemoryManager-allocated NiRefObject, counted in the live-object total, fields cleared).
-
-extern int DAT_1438cce00;               // MemoryManager singleton init state
-extern MemoryManager DAT_1438cc980;     // MemoryManager singleton
-extern volatile long NiRefObject_ms_uiObjects;     // NiRefObject live object count
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-// src: RTTI (NiRefObject)
-class NiRefObject
-{
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return DAT_1438cc980.Allocate(size, 0, false);
-    }
-    static void operator delete(void* block);
-
-    uint32_t m_uiRefCount;   // 08
-};
-
-// src: RTTI (CombatObjectBase)
-class __declspec(novtable) CombatObjectBase : public NiRefObject
-{
-public:
-};
-
-// src: RTTI (CombatDisableActionController)
-class CombatDisableActionController : public CombatObjectBase
-{
-public:
-    CombatDisableActionController() {}
-    virtual ~CombatDisableActionController();
-
-    struct State { State() : value(0) {} uint32_t value; } unk10;   // 10
-};
-
-class CombatObjectCreator
-{
-public:
-    virtual ~CombatObjectCreator();
-    virtual CombatObjectBase* CreateObject() = 0;
-};
-
-// src: RTTI (BSTDerivedCreator<Derived, Base>)
-template <class Derived, class Base>
-class BSTDerivedCreator : public CombatObjectCreator
-{
-public:
-    virtual Base* CreateObject();
-};
-
-template <class Derived, class Base>
-Base* BSTDerivedCreator<Derived, Base>::CreateObject()
-{
-    return new Derived;
-}
-
-template class BSTDerivedCreator<CombatDisableActionController, CombatObjectBase>;
-}   // namespace f4m_14117aa00
 
 // @f4 0x14117c2c0
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>::Exit   combatbehaviortreenode.inl:25
@@ -6785,78 +6633,6 @@ void CombatPathingRequestGeneric<Goal, Search>::LoadGame(BGSLoadGameBuffer* apLo
 template class CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>;
 }   // namespace f4m_1411817f0
 
-// @f4 0x141181a10
-// CombatState::QUnreachableTarget   combatstate.h:170
-namespace f4m_141181a20 {
-// src: reasoned layout from this function: a 40-byte array element
-struct IndexedEntry40 {
-    uint8_t unk00[0x28];
-};
-
-// src: reasoned layout from this function: an array (its data first)
-struct IndexedEntryArray {
-    IndexedEntry40* data;   // 00
-};
-
-// src: the function's name is not known. Returns the address of the element at the index.
-IndexedEntry40* CombatState_QUnreachableTarget(IndexedEntryArray* array, uint32_t index)
-{
-    return &array->data[index];
-}
-}   // namespace f4m_141181a20
-
-// @f4 0x141181a20
-// CombatState::QUnreachableTargetCount   combatstate.h:169
-namespace f4m_141181a30 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-};
-int CombatState_QUnreachableTargetCount(const UnknownRecord* record)
-{
-    return record->unk10;
-}
-}   // namespace f4m_141181a30
-
-// @f4 0x141181f40
-// CombatState::RemoveUnreachableTarget   combatstate.h:171
-namespace f4m_141181f50 {
-// A 40-byte array element.
-struct ArrayEntry40
-{
-	void* m_unk00;
-	void* m_unk08;
-	void* m_unk10;
-	void* m_unk18;
-	void* m_unk20;
-};
-
-// A BSTArray of 40-byte elements: the heap block, then the count.
-struct ArrayEntry40Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	void CombatState_RemoveUnreachableTarget(uint32_t a_index);
-};
-
-// Removes the element at a_index, moving the ones after it down.
-void ArrayEntry40Array::CombatState_RemoveUnreachableTarget(uint32_t a_index)
-{
-	if (base.size == 1) {
-		if (allocator.data)
-			base.size = 0;
-	} else {
-		base.MoveItems(allocator.data, a_index, a_index + 1, base.size - a_index - 1, sizeof(ArrayEntry40));
-		--base.size;
-	}
-}
-}   // namespace f4m_141181f50
-
 // @f4 0x141181fd0
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>::SaveGame   combatbehaviortreenode.inl:59
 namespace f4m_141181fe0 {
@@ -8138,22 +7914,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSea
 }
 }   // namespace f4m_1411831a0
 
-// @f4 0x141183bb0
-// CombatState::SetUnreachableTarget   combatstate.h:174
-namespace f4m_141183bc0 {
-struct CombatPath;
-struct PathQuery;
-struct PathResult;
-
-bool CombatState_ModifyUnreachableTargetDistance(CombatPath* path, const PathQuery* query, PathResult* result,
-                  uint32_t options, bool allowPartial);
-
-bool CombatState_SetUnreachableTarget(CombatPath* path, const PathQuery* query, PathResult* result, uint32_t options)
-{
-    return CombatState_ModifyUnreachableTargetDistance(path, query, result, options, false);
-}
-}   // namespace f4m_141183bc0
-
 // @f4 0x141183bf0
 // CombatPathingGoalPolicyReturnToCombatArea::Setup   combatbehaviormisc.cpp:605
 namespace f4m_141183c00 {
@@ -8171,18 +7931,6 @@ uint64_t CombatPathingGoalPolicyReturnToCombatArea_Setup(uint64_t arg1, uint64_t
     return value6;
 }
 }   // namespace f4m_141183c00
-
-// @f4 0x142abe810
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142abe820 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142abe820
 
 // @f4 0x142abe860
 // `dynamic initializer for 'CheckUnreachableTargetTree''   combatbehaviormisc.cpp:288
@@ -8352,19 +8100,6 @@ void init_autoRegisterCombatPathingRequestReturnToCombatArea() {
 }
 }   // namespace f4m_142abea20
 
-// @f4 0x142abeab0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142abeac0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142abeac0
-
 // @f4 0x142abeb30
 // `dynamic initializer for 'registerCombatDisableActionController''   combatbehaviormisc.cpp:951
 namespace f4m_142abeb40 {
@@ -8381,48 +8116,6 @@ int init_registerCombatDisableActionController()
     return atexit_f(destroy_registerCombatDisableActionController);
 }
 }   // namespace f4m_142abeb40
-
-// @f4 0x142abeb50
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142abeb60 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad9b84;
-extern float DAT_145ad9b88;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad9b84 = fBS2HkScaleSC_f;
-	DAT_145ad9b88 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142abeb60
-
-// @f4 0x142abeb80
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142abeb90 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad9b74;
-extern float DAT_145ad9b78;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad9b74 = fHk2BSScaleSC;
-	DAT_145ad9b78 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142abeb90
-
-// @f4 0x142becbe0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142becbf0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142becbf0
 
 // @f4 0x142becbf0
 // `dynamic atexit destructor for 'CheckUnreachableTargetTree''

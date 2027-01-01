@@ -26868,30 +26868,6 @@ void* CombatNavmeshSearchTunnel_scalar_deleting_destructor_2(void* object, uint3
 }
 }   // namespace f4m_1408675c0
 
-// @f4 0x140867610
-// CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::`scalar deleting destructor'
-namespace f4m_140867620 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatObjectBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatObjectT_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatObjectBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140867620
-
 // @f4 0x140867670
 // CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::`scalar deleting destructor'
 namespace f4m_140867680 {
@@ -27922,54 +27898,6 @@ void* CombatBehaviorWithdraw_scalar_deleting_destructor(void* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_140868490
-
-// @f4 0x1408684e0
-// CombatChargingSearchData::`scalar deleting destructor'
-namespace f4m_1408684f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatObjectBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatChargingSearchData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatObjectBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1408684f0
-
-// @f4 0x140868540
-// CombatObject::`scalar deleting destructor'
-namespace f4m_140868550 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatObjectBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatObject_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatObjectBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140868550
 
 // @f4 0x140868600
 // CombatPath::`scalar deleting destructor'

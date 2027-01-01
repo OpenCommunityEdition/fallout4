@@ -136,37 +136,6 @@ void ArchiveManager_SetInvalidation(bool a_flag, const char* a_string)
 }
 }   // namespace f4m_141b5a250
 
-// @f4 0x141b5a2d0
-// ArchiveManager::Shutdown   archive.cpp:379
-namespace f4m_141b5a2e0 {
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
-
-extern void* ArchiveManager_sArchiveInvalidationFile;
-extern void* ArchiveManager_sMasterArchiveList;
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-// Releases the two global buffers through the pool allocator.
-void ArchiveManager_Shutdown()
-{
-    void* first = ArchiveManager_sArchiveInvalidationFile;
-    if (first) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, first, 0);
-    }
-    void* second = ArchiveManager_sMasterArchiveList;
-    if (second) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, second, 0);
-    }
-}
-}   // namespace f4m_141b5a2e0
-
 // @f4 0x141b5a7e0
 // ArchiveManager::OpenArchive   archive.cpp:538
 namespace f4m_141b5a7f0 {
@@ -494,18 +463,6 @@ void ArchiveManager::CloseAll() {
 }
 }   // namespace f4m_141b5ac70
 
-// @f4 0x141b5b370
-// ArchiveManager::FindFile   archive.cpp:917
-namespace f4m_141b5b380 {
-void* ArchiveManager_GetArchiveForFile(void* object, void* key);
-
-// src: reasoned; true when ArchiveManager_GetArchiveForFile finds something. Name unknown.
-bool ArchiveManager_FindFile(void* object, void* key)
-{
-    return ArchiveManager_GetArchiveForFile(object, key) != 0;
-}
-}   // namespace f4m_141b5b380
-
 // @f4 0x141b5b390
 // ArchiveManager::GetFileByFileEntry   archive.cpp:929
 namespace f4m_141b5b3a0 {
@@ -587,57 +544,6 @@ ArchiveFile* ArchiveManager::GetFileByFileEntry(ARCHIVE_TYPE_INDEX aeArchiveType
 }
 }   // namespace f4m_141b5b3a0
 
-// @f4 0x141b5b410
-// ArchiveManager::GetFileEntryForFile   archive.cpp:949
-namespace f4m_141b5b420 {
-// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
-inline long AtomicDecrement(volatile long* value)
-{
-    long count = _InterlockedDecrement(value);
-    return count;
-}
-
-
-class RefCounted_141b5b420
-{
-public:
-    virtual void v0();
-    virtual void Destroy();
-
-    volatile long refCount;     // 0x08
-};
-
-struct Slot_141b5b420
-{
-    char pad00[0x1b0];
-    RefCounted_141b5b420 counter;   // 0x1b0
-};
-
-extern Slot_141b5b420* ArchiveManager_spMasterArchives[];     // two tables of 9 slots; the second is the fallback
-
-void* Archive_GetFileEntryForFile(Slot_141b5b420* slot) throw();
-
-void* ArchiveManager_GetFileEntryForFile(int index)
-{
-    int64_t i = index;
-    Slot_141b5b420** table = ArchiveManager_spMasterArchives;
-    Slot_141b5b420** entry = &table[i];
-    if (*entry == 0)
-        entry = &table[9 + i];
-    Slot_141b5b420* slot = *entry;
-    void* result = 0;
-    if (slot)
-    {
-        _InterlockedIncrement(&slot->counter.refCount);
-        result = Archive_GetFileEntryForFile(slot);
-        RefCounted_141b5b420* counter = &slot->counter;
-        if (AtomicDecrement(&counter->refCount) == 0)
-            counter->Destroy();
-    }
-    return result;
-}
-}   // namespace f4m_141b5b420
-
 // @f4 0x141b5b490
 // ArchiveManager::GetFileNameForFileEntry   archive.cpp:965
 namespace f4m_141b5b4a0 {
@@ -714,59 +620,6 @@ bool ArchiveManager::GetFileNameForFileEntry(ARCHIVE_TYPE_INDEX aeArchiveTypeInd
     return result;
 }
 }   // namespace f4m_141b5b4a0
-
-// @f4 0x141b5c9d0
-// ArchiveManager::GetArchiveTypeFromFileExtension   archive.cpp:1430
-namespace f4m_141b5c9e0 {
-enum ARCHIVE_TYPE {
-};
-
-// One entry of the extension -> archive type table searched below: the extension without its dot, then its type.
-struct ArchiveExtensionType {
-    char acExtension[4];
-    ARCHIVE_TYPE eType;
-};
-
-// The extension table (29 entries: "kf", "nif", "egm", ...).
-extern ArchiveExtensionType ArchiveManager_ArchiveTypeExtensionsMap[];
-
-class ArchiveManager {
-public:
-    static ARCHIVE_TYPE GetArchiveTypeFromFileExtension(const char* apExtension);
-};
-
-// src: PC_PDB_2019 0x141b5c9e0
-ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExtension) {
-    unsigned int uiLow = 0;
-    unsigned int uiHigh = 29;
-    if (*apExtension == '.') {
-        ++apExtension;
-    } else if (apExtension[1] == '.') {
-        apExtension += 2;
-    }
-
-    unsigned int uiHalf;
-    unsigned int uiMid;
-    int iResult;
-    do {
-        uiHalf = (uiHigh - uiLow) >> 1;
-        uiMid = uiHalf + uiLow;
-        iResult = _stricmp(apExtension, ArchiveManager_ArchiveTypeExtensionsMap[uiMid].acExtension);
-        if (iResult > 0) {
-            uiLow = uiMid;
-        } else if (iResult < 0) {
-            uiHigh = uiMid;
-        } else {
-            break;
-        }
-    } while (uiHalf != 0);
-
-    if (iResult == 0) {
-        return ArchiveManager_ArchiveTypeExtensionsMap[uiMid].eType;
-    }
-    return static_cast<ARCHIVE_TYPE>(0x100);
-}
-}   // namespace f4m_141b5c9e0
 
 // @f4 0x141b5ca80
 // ArchiveManager::CleanupArchiveStringsAfterStartup   archive.cpp:714
@@ -851,33 +704,6 @@ void ArchiveManager::CleanupArchiveStringsAfterStartup() throw()
     }
 }
 }   // namespace f4m_141b5ca90
-
-// @f4 0x141b5d210
-// Archive::~Archive   archive.cpp:1872
-namespace f4m_141b5d220 {
-uint64_t Archive_DeleteDirectoryStringArray();
-uint64_t Archive_DeleteFilenameStringArray(uint64_t, uint32_t);
-uint64_t Archive_DeleteFileData(uint64_t);
-uint64_t BSFile_dtor(uint64_t);
-
-extern unsigned char DAT_142e10268[];
-extern unsigned char DAT_142e10300[];
-extern unsigned char DAT_142c4cc38[];
-extern volatile long NiRefObject_ms_uiObjects;
-
-uint64_t Archive_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e10268);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1b0) = reinterpret_cast<uintptr_t>(DAT_142e10300);
-    Archive_DeleteDirectoryStringArray();
-    Archive_DeleteFilenameStringArray(arg1, 0);
-    Archive_DeleteFileData(arg1);
-    DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(arg1 + 0x210));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1b0) = reinterpret_cast<uintptr_t>(DAT_142c4cc38);
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    return BSFile_dtor(arg1);
-}
-}   // namespace f4m_141b5d220
 
 // @f4 0x141b5d280
 // Archive::DoesFileCollide   archive.cpp:2425
@@ -1912,13 +1738,6 @@ void Archive_DeleteDirectoryStringArray(ResourceBufferOwner* owner)
 }
 }   // namespace f4m_141b5e5c0
 
-// @f4 0x141b5e680
-// Archive::DeleteFilenameStringArray   archive.cpp:1898
-namespace f4m_141b5e690 {
-extern int DAT_1438cce00;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator DAT_1438cc980;static void Free(void* p){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.MemoryManager_Deallocate(p,false);}struct Archive{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;void* p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;void* p1c8;unsigned count,f1d4;void* p1d8;void* p1e0;void* p1e8;void* p1f0;void* p1f8;void* p200;void* p208;void* p210;void* p218;void* p220;void* p228;void* p230;unsigned char flags;void* p240;void* p248;void* memory;void** entries;void Archive_DeleteFilenameStringArray(bool);};
-void Archive::Archive_DeleteFilenameStringArray(bool keep){if(!(flags&4)){if(memory)Free(memory);memory=0;if(entries&&!keep){for(unsigned i=0;i<count;++i)Free(entries[i]);Free(entries);entries=0;}}flags&=~32;}
-}   // namespace f4m_141b5e690
-
 // @f4 0x141b5e7d0
 // Archive::DeleteFileData   archive.cpp:1921
 namespace f4m_141b5e7e0 {
@@ -2123,28 +1942,6 @@ void Seek(ArchiveFile* file, int64_t offset, uint32_t mode)
     }
 }
 }   // namespace f4m_141b5e9d0
-
-// @f4 0x141b5ea80
-// ArchiveFile::RdNoSwap   archive.cpp:3280
-namespace f4m_141b5ea90 {
-extern "C" {
-    struct VTable_140135ec0 {
-        void* unk_0x00;
-        void* unk_0x08;
-        void* unk_0x10;
-        void* unk_0x18;
-        void* unk_0x20;
-        uint64_t (*func_0x28)(void*);
-    };
-}
-
-void ArchiveFile_RdNoSwap(void* self) {
-    VTable_140135ec0* vtable = *(VTable_140135ec0**)self;
-    uint64_t result = vtable->func_0x28(self);
-    uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
-    *field_ptr += result;
-}
-}   // namespace f4m_141b5ea90
 
 // @f4 0x141b5eaa0
 // ArchiveFile::ArchiveFile   archive.cpp:2705
@@ -2611,28 +2408,6 @@ extern "C" uint8_t CompressedArchiveFile_Open(FUN_141b5e960_Struct* self)
     return 1;
 }
 }   // namespace f4m_141b5f100
-
-// @f4 0x141b5f1d0
-// CompressedArchiveFile::RdNoSwap   archive.cpp:3650
-namespace f4m_141b5f1e0 {
-extern "C" {
-    struct VTable_140135ec0 {
-        void* unk_0x00;
-        void* unk_0x08;
-        void* unk_0x10;
-        void* unk_0x18;
-        void* unk_0x20;
-        uint64_t (*func_0x28)(void*);
-    };
-}
-
-void CompressedArchiveFile_RdNoSwap(void* self) {
-    VTable_140135ec0* vtable = *(VTable_140135ec0**)self;
-    uint64_t result = vtable->func_0x28(self);
-    uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
-    *field_ptr += result;
-}
-}   // namespace f4m_141b5f1e0
 
 // @f4 0x141b5f3e0
 // CompressedArchiveFile::StandardReadF   archive.cpp:3405

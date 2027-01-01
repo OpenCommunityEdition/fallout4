@@ -1,8 +1,6 @@
 {
 "2": {
 "??0BSHash@f4m_141b69580@@QEAA@PEBDW4HASHPROCESS@01@@Z": "??0BSHash@@QEAA@PEBDW4HASHPROCESS@0@@Z",
-"?BSArchiveHeader_ArchiveFlag_ctor@f4m_141b69ad0@@YAPEAUInteger@1@PEAU21@@Z": "??0ArchiveFlag@BSArchiveHeader@@QEAA@XZ",
-"?BSArchiveHeader_ctor@f4m_141b69a30@@YAPEAUObject@1@PEAU21@@Z": "??0BSArchiveHeader@@QEAA@XZ",
 "?BSHash_Create@f4m_141b696a0@@YAXPEBE0PEAUFileNameHash@1@@Z": "?Create@BSHash@@SAXPEBD0AEAV1@@Z",
 "?Create@BSHash@f4m_141b69580@@SAXPEBD0AEAV12@@Z": "?Create@BSHash@@SAXPEBD0AEAV1@@Z",
 "?Create@BSHash@f4m_141b69800@@SAXPEBD0AEAV12@@Z": "?Create@BSHash@@SAXPEBD0AEAV1@@Z",

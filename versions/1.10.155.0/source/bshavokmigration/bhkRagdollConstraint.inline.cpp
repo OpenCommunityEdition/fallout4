@@ -7,6 +7,7 @@ class __declspec(dllexport) hkpRagdollConstraintData;
 #ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/source/physics/constraint/data/ragdoll/hkpragdollconstraintdata.h"

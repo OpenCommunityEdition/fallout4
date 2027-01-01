@@ -8,12 +8,12 @@ NiInitOptions::NiInitOptions(NiAllocator *pkAllocator) {
 
 NiInitOptions::~NiInitOptions() {
     if (m_bAllocatedInternally) {
-        NiAllocator * object = m_pkAllocator;
+        NiAllocator *object = m_pkAllocator;
         if (object)
             delete object;
     }
 }
 
-NiAllocator * NiInitOptions::GetAllocator() const {
+NiAllocator *NiInitOptions::GetAllocator() const {
     return m_pkAllocator;
 }

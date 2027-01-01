@@ -9,7 +9,6 @@
 "3": {
 "??0hkbAlignBoneModifier@f4m_141f42d80@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbAlignBoneModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hkbNode@f4m_141f42d80@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbAlignBoneModifier_activate@f4m_141f42c30@@YAXPEAUUnkHolder_141f42c30@1@@Z": "?activate@hkbAlignBoneModifier@@UEAAXAEBVhkbContext@@@Z",
 "?hkbAlignBoneModifier_ctor@f4m_141f42bb0@@YAPEAUBoneModifier_141f42bb0@1@PEAU21@@Z": "??0hkbAlignBoneModifier@@QEAA@XZ",
 "?target_141f42e70@f4m_141f42e70@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbAlignBoneModifier@@UEAAPEAXI@Z",
 "?update@hkbAlignBoneModifier@f4m_141f42c40@@UEAAXAEBVhkbContext@2@M@Z": "?update@hkbAlignBoneModifier@@UEAAXAEBVhkbContext@@M@Z",

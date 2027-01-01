@@ -441,27 +441,6 @@ void hkbEvaluateHandleModifier::activate(const hkbContext &context) {
 }
 }   // namespace f4m_141ed2cf0
 
-// @f4 0x141ed2d90
-// hkbEvaluateHandleModifier::update   hkbevaluatehandlemodifier.cpp:198
-namespace f4m_141ed2da0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkbContext;
-
-class hkbEvaluateHandleModifier
-{
-public:
-    uint8_t unknown008[0xd8];
-    float unknown0e0;
-    virtual void update(const hkbContext& context, float seconds);
-};
-
-void hkbEvaluateHandleModifier_update(hkbEvaluateHandleModifier* object, const hkbContext& context, float seconds)
-{
-    object->unknown0e0 += seconds;
-}
-}   // namespace f4m_141ed2da0
-
 // @f4 0x141ed2db0
 // hkbEvaluateHandleModifier::deactivate   hkbevaluatehandlemodifier.cpp:63
 namespace f4m_141ed2dc0 {

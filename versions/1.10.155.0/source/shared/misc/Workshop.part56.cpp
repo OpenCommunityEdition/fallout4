@@ -345,20 +345,6 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
 }
 }   // namespace f4m_14020a3a0
 
-// @f4 0x14020a7a0
-// Workshop::RequestExitWorkshop   workshop.cpp:12201
-namespace f4m_14020a7b0 {
-
-extern bool Workshop_ExitSignaled;
-extern uint8_t Workshop_AllowReentryOnExit;
-
-void Workshop_RequestExitWorkshop(uint8_t value)
-{
-    Workshop_ExitSignaled = true;
-    Workshop_AllowReentryOnExit = value;
-}
-}   // namespace f4m_14020a7b0
-
 // @f4 0x1402100e0
 // Workshop::IsMovingItem   workshop.cpp:6300
 namespace f4m_1402100f0 {

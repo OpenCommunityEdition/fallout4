@@ -1,34 +1,15 @@
 {
 "2": {
-"?Allocate@MemoryManager@f4m_141c4e620@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreateArray@NiLinColorKey@f4m_141c4e620@@SAPEAUNiAnimationKey@2@I@Z": "?CreateArray@NiLinColorKey@@KAPEAVNiAnimationKey@@I@Z",
-"?DAT_1438cc980@f4m_141c4e620@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c4e620@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GenInterpDefault@NiColorKey@f4m_141c4e740@@KA?AVNiColorA@2@MPEAV12@W4KeyType@NiAnimationKey@2@IE@Z": "?GenInterpDefault@NiColorKey@@KA?AVNiColorA@@MPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
 "?Insert@NiLinColorKey@f4m_141c4e740@@KA_NMAEAPEAVNiAnimationKey@2@AEAI@Z": "?Insert@NiLinColorKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_141c4e620@@YAXPEAVMemoryManager@1@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiColorKey_LoadBinary@f4m_141c4e480@@YAXPEAUWeightSlot@1@PEAUOwner@1@@Z": "?LoadBinary@NiColorKey@@IEAAXAEAVNiStream@@@Z",
 "?NiLinColorKey_CreateFromStream@f4m_141c4e480@@YAPEAUWeightSlot@1@PEAUOwner@1@I@Z": "?CreateFromStream@NiLinColorKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
 "?OkayToInsert@NiAnimationKey@f4m_141c4e740@@SA_NMPEBV12@IAEAIE@Z": "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z"
 },
 "3": {
-"?Interpolate@NiLinColorKey@f4m_141c4e920@@SAXMPEBVNiAnimationKey@2@0PEAX@Z": "?Interpolate@NiLinColorKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z",
-"?NiAnimationKey_ms_curves@f4m_141c4e410@@3PA_KA": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA",
-"?NiAnimationKey_ms_equals@f4m_141c4e410@@3PAPEAXA": "?ms_equals@NiAnimationKey@@1PAP6A_NAEBV1@0@ZA",
-"?NiAnimationKey_ms_fillderived@f4m_141c4e410@@3PA_KA": "?ms_fillderived@NiAnimationKey@@1PAP6AXPEAV1@IE@ZA",
-"?NiAnimationKey_ms_inserts@f4m_141c4e410@@3PAPEAXA": "?ms_inserts@NiAnimationKey@@1PAP6A_NMAEAPEAV1@AEAI@ZA",
-"?NiAnimationKey_ms_interpd1s@f4m_141c4e410@@3PA_KA": "?ms_interpd1s@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA",
-"?NiAnimationKey_ms_interpd2s@f4m_141c4e410@@3PA_KA": "?ms_interpd2s@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA",
-"?NiAnimationKey_ms_interps@f4m_141c4e410@@3PAPEAXA": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA",
-"?NiColorKey_SaveBinary@f4m_141c4e590@@YAXPEAXPEAUElement20_141c4e590@1@@Z": "?SaveBinary@NiColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z",
 "?NiLinColorKey_Copy@f4m_141c4e5f0@@YAXPEAI0@Z": "?Copy@NiLinColorKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
-"?NiLinColorKey_Equal@f4m_141c4e410@@3PADA": "?Equal@NiLinColorKey@@KA_NAEBVNiAnimationKey@@0@Z",
-"?NiLinColorKey_Insert@f4m_141c4e410@@YAXXZ": "?Insert@NiLinColorKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
-"?NiLinColorKey_Interpolate@f4m_141c4e410@@YAXXZ": "?Interpolate@NiLinColorKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z",
 "?NiLinColorKey_RegisterLoader@f4m_142af2060@@YAIXZ": "?RegisterLoader@NiLinColorKey@@SAHXZ",
-"?NiLinColorKey_RegisterSupportedFunctions@f4m_141c4e410@@YAXII@Z": "?RegisterSupportedFunctions@NiLinColorKey@@SAXW4KeyContent@NiAnimationKey@@W4KeyType@3@@Z",
 "?NiLinColorKeyautoloaderresult@f4m_142af2060@@3IA": "?NiLinColorKeyautoloaderresult@@3HA",
-"?ProcessElements_141c4e590@f4m_141c4e590@@YAXPEAXPEAUElement20_141c4e590@1@I@Z": "?SaveToStream@NiLinColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
 "?init_theNiLinColorKeyautoloader@f4m_142af2060@@YAXXZ": "`dynamic initializer for 'theNiLinColorKeyautoloader''",
 "__ImageBase": "_sub_140000000"
 }

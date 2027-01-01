@@ -4,12 +4,18 @@
 class __declspec(dllexport) DialogueResponse;
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/dialogue/dialogueresponse.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"

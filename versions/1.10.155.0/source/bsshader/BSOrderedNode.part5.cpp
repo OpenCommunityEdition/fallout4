@@ -2,59 +2,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1428be6c0
-// BSOrderedNode::CopyMembers   bsorderednode.cpp:133
-namespace f4m_1428be6d0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x140];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
-	float f14c;
-	unsigned char u150;
-};
-
-struct Arg1
-{
-	char pad00[0x140];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
-	float f14c;
-	unsigned char u150;
-};
-
-void BSNiNode_CopyMembers();
-
-void BSOrderedNode_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	BSNiNode_CopyMembers();
-	float v0 = apThis->f14c;
-	apArg1->u140 = apThis->u140;
-	apArg1->u144 = apThis->u144;
-	apArg1->u148 = apThis->u148;
-	apArg1->f14c = v0;
-	unsigned char v1 = apThis->u150;
-	apArg1->u150 = (unsigned char)v1;
-}
-}   // namespace f4m_1428be6d0
-
-// @f4 0x1428be7e0
-// BSOrderedNode::LinkObject   bsorderednode.cpp:165
-namespace f4m_1428be7f0 {
-void NiNode_LinkObject();
-
-void BSOrderedNode_LinkObject(void)
-{
-    NiNode_LinkObject();
-    return;
-}
-}   // namespace f4m_1428be7f0
-
 // @f4 0x1428be7f0
 // BSOrderedNode::RegisterStreamables   bsorderednode.cpp:171
 namespace f4m_1428be800 {
@@ -202,45 +149,6 @@ void BSOrderedNode::OnVisible(NiCullingProcess& arCuller)
         arCuller.ucFlagB = 0;
 }
 }   // namespace f4m_1428beb80
-
-// @f4 0x1428bec20
-// BSOrderedNode::UpdateDownwardPass   bsorderednode.cpp:111
-namespace f4m_1428bec30 {
-void NiNode_UpdateDownwardPass(void*);
-void BSOrderedNode_UpdateOrderedBound(void*);
-
-void BSOrderedNode_UpdateDownwardPass(void* apArg1)
-{
-    NiNode_UpdateDownwardPass(apArg1);
-    BSOrderedNode_UpdateOrderedBound(apArg1);
-}
-}   // namespace f4m_1428bec30
-
-// @f4 0x1428bec50
-// BSOrderedNode::UpdateSelectedDownwardPass   bsorderednode.cpp:121
-namespace f4m_1428bec60 {
-void NiNode_UpdateSelectedDownwardPass(void*);
-void BSOrderedNode_UpdateOrderedBound(void*);
-
-void BSOrderedNode_UpdateSelectedDownwardPass(void* apArg1)
-{
-    NiNode_UpdateSelectedDownwardPass(apArg1);
-    BSOrderedNode_UpdateOrderedBound(apArg1);
-}
-}   // namespace f4m_1428bec60
-
-// @f4 0x1428bedd0
-// CreateNS_BSOrderedNode::Create   bsorderednode.cpp:143
-namespace f4m_1428bede0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSOrderedNode_CreateObject();
-
-void CreateNS_BSOrderedNode_Create(void)
-{
-    BSOrderedNode_CreateObject();
-    return;
-}
-}   // namespace f4m_1428bede0
 
 // @f4 0x1428bee50
 // BSGeometryListCullingProcess::StartGroupingAlphas   bsgeometrylistcullingprocess.h:94

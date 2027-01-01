@@ -1687,49 +1687,6 @@ void WorkbenchMenuBase::SendAlchemyTutorialEvent(bool abEntering)
 }
 }   // namespace f4m_140beb310
 
-// @f4 0x140beba90
-// WorkbenchMenuBase::ModChoiceData::ModChoiceData   workbenchmenubase.cpp:864
-namespace f4m_140bebaa0 {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-void BGSConstructibleObject_CalcRequiredItemListForTier(void*, void*, uint32_t) throw();
-void WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo(void*);
-
-struct RequiredPerksArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    RequiredPerksArray()
-    {
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor((uint8_t*)this + 0x10);
-    }
-    ~RequiredPerksArray();
-};
-
-struct ModChoiceData
-{
-    ModChoiceData(void* recipe, void* mod, uint8_t rank, uint8_t index);
-
-    void* pMod; // +0x0
-    void* pRecipe; // +0x8
-    void* pRequiredItems; // +0x10
-    RequiredPerksArray requiredPerksA; // +0x18
-    uint8_t cRank; // +0x30
-    uint8_t index; // +0x31
-};
-
-ModChoiceData::ModChoiceData(void* recipe, void* mod, uint8_t rank, uint8_t aIndex)
-    : pMod(mod), pRecipe(recipe), pRequiredItems(nullptr)
-{
-    cRank = rank;
-    index = aIndex;
-    if (pRecipe != nullptr)
-    {
-        BGSConstructibleObject_CalcRequiredItemListForTier(pRecipe, &pRequiredItems, cRank);
-    }
-    WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo(this);
-}
-}   // namespace f4m_140bebaa0
-
 // @f4 0x140bebc40
 // WorkbenchMenuBase::ModChoiceData::~ModChoiceData   workbenchmenubase.cpp:887
 namespace f4m_140bebc50 {

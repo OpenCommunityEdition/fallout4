@@ -4117,25 +4117,6 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchP
 }
 }   // namespace f4m_14101fc70
 
-// @f4 0x1410208c0
-// CombatPathingTweener::QFinished   combatpathutilities.h:249
-namespace f4m_1410208d0 {
-// Reasoned: whether the value at 0x28 has not passed the limit at 0x2c.
-struct FUN_1410208d0_Object
-{
-    bool CombatPathingTweener_QFinished() const;
-
-    uint8_t unk00[0x28];
-    float   value; // 0x28
-    float   limit; // 0x2c
-};
-
-bool FUN_1410208d0_Object::CombatPathingTweener_QFinished() const
-{
-    return value <= limit;
-}
-}   // namespace f4m_1410208d0
-
 // @f4 0x141020920
 // CombatCoverLocation::QHasAttackLocation   combatcoverutilities.h:507
 namespace f4m_141020930 {

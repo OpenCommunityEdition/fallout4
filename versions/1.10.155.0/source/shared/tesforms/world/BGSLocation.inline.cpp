@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLocation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-struct __declspec(dllexport) BGSLocationLoadedEvent;
 struct __declspec(dllexport) BSMusicEvent;
 namespace LocationCleared { struct __declspec(dllexport) Event; }
 namespace LocationLinked { struct __declspec(dllexport) Event; }
@@ -11,6 +10,9 @@ class __declspec(dllexport) BGSLocationLoadedStoryEvent;
 class __declspec(dllexport) BGSEncounterZone;
 class __declspec(dllexport) BGSLocation;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -22,12 +24,19 @@ class __declspec(dllexport) BGSLocation;
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmusic/bsmusicevent.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/extradata/extradatalist.h"
@@ -37,6 +46,7 @@ class __declspec(dllexport) BGSLocation;
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/misc/handletypes.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesnpc.h"
@@ -48,7 +58,6 @@ class __declspec(dllexport) BGSLocation;
 #include "shared/tesforms/world/bgslocation.local.h"
 #include "shared/tesforms/world/bgslocationreftype.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -86,6 +95,7 @@ template unsigned int Find<BSTEventSink<LocationLinked::Event> *, BSTArrayHeapAl
 template unsigned int Find<BSTTuple<unsigned int, unsigned int>, TupleUtils::BothObjectsComparisonFunctor<unsigned int, unsigned int>, BSTArrayHeapAllocator, BSTTuple<unsigned int, unsigned int>>(BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> const &, BSTTuple<unsigned int, unsigned int> const &, unsigned int, TupleUtils::BothObjectsComparisonFunctor<unsigned int, unsigned int> const &);
 template unsigned int Find<BSTTuple<BGSLocationRefType *, unsigned int>, ArrayEqualFunctor<BSTTuple<BGSLocationRefType *, unsigned int>, BSTTuple<BGSLocationRefType *, unsigned int>>, BSTArrayHeapAllocator, BSTTuple<BGSLocationRefType *, unsigned int>>(BSTArray<BSTTuple<BGSLocationRefType *, unsigned int>, BSTArrayHeapAllocator> const &, BSTTuple<BGSLocationRefType *, unsigned int> const &, unsigned int, ArrayEqualFunctor<BSTTuple<BGSLocationRefType *, unsigned int>, BSTTuple<BGSLocationRefType *, unsigned int>> const &);
 template unsigned int Find<BSTTuple<BGSLocationRefType *, unsigned int>, BSTArrayHeapAllocator, BSTTuple<BGSLocationRefType *, unsigned int>>(BSTArray<BSTTuple<BGSLocationRefType *, unsigned int>, BSTArrayHeapAllocator> const &, BSTTuple<BGSLocationRefType *, unsigned int> const &);
+template BSContainer::ForEachResult BGSLocation::ForEachSpecialRef<RefTypeFlagCheckCounter>(RefTypeFlagCheckCounter &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, unsigned int &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSLocation::EnableParentData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation::EnableParentData, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSLocation::EnableParentData>(BSTScatterTableEntry<unsigned int, BGSLocation::EnableParentData, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BGSLocation::EnableParentData &) const;
@@ -545,6 +555,7 @@ template BSTArrayConstIterator<BGSLocation::KEYWORD_DATA> BSTArray<BGSLocation::
 template BSTArrayIterator<SpecialRefData> BSTArray<SpecialRefData, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template void BGSLocation::ForEachKeywordDataPair<KeywordDataFinder>(KeywordDataFinder &) const;
 template bool TESFile::GetChunkDataStructArrayStream<SpecialRefData>(SpecialRefData *, unsigned int);
 template bool TESFile::GetChunkDataStructArrayStream<UniqueNPCData>(UniqueNPCData *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);

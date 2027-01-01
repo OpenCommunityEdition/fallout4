@@ -4,9 +4,7 @@
 "?cleanupLoadedObjecthkbDefaultMessageLog_f@f4m_141de8c70@@YAXXZ": "cleanupLoadedObjecthkbDefaultMessageLog",
 "?finishLoadedObjecthkbDefaultMessageLog_f@f4m_141de8c60@@YAXXZ": "finishLoadedObjecthkbDefaultMessageLog",
 "?hkClass_ctor@f4m_142b00aa0@@YAXPEAUhkClass@1@PEBDPEBU21@HPEAPEBU21@HPEBUhkClassEnum@1@HPEBUhkClassMember@1@HPEBXPEBUhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkbDefaultMessageLogClass_f@f4m_141de8c50@@3PAEA": "?hkbDefaultMessageLogClass@@3VhkClass@@B",
 "?hkbDefaultMessageLogClass_f@f4m_142b00aa0@@3UhkClass@1@A": "?hkbDefaultMessageLogClass@@3VhkClass@@B",
-"?hkbDefaultMessageLog_staticClass@f4m_141de8c50@@YAPEAXXZ": "?staticClass@hkbDefaultMessageLog@@SAAEBVhkClass@@XZ",
 "?init_hkbDefaultMessageLogClass@f4m_142b00aa0@@YAXXZ": "`dynamic initializer for 'hkbDefaultMessageLogClass''"
 }
 }

@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiParticles;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) BSGeometry;
 
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niparticles.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"

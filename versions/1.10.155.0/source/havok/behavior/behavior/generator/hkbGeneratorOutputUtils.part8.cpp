@@ -263,17 +263,6 @@ void hkbGeneratorOutputUtils::scaleTracksOnFraction(float fraction, hkbGenerator
 }
 }   // namespace f4m_14188ace0
 
-// @f4 0x14188b1f0
-// hkbGeneratorOutputUtils::copyGeneratorOutput   hkbgeneratoroutpututils.cpp:706
-namespace f4m_14188b200 {
-void hkbGeneratorOutputUtils_copyTrackData(void*, void*, unsigned char);
-
-void hkbGeneratorOutputUtils_copyGeneratorOutput(void* apArg1, void* apArg2)
-{
-    hkbGeneratorOutputUtils_copyTrackData(apArg1, apArg2, 1);
-}
-}   // namespace f4m_14188b200
-
 // @f4 0x14188b370
 // hkbGeneratorOutputUtils::initTrackInfos   hkbgeneratoroutpututils.cpp:914
 namespace f4m_14188b380 {
@@ -906,15 +895,6 @@ uint64_t hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(uint32_t count)
     return (n * 4 + 0xf) & 0xfffffffffffffff0ull;
 }
 }   // namespace f4m_14188d020
-
-// @f4 0x14188d030
-// hkbGeneratorOutputUtils::getSizeOfPartitionInfoBuffer   hkbgeneratoroutpututils.cpp:1601
-namespace f4m_14188d040 {
-int hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer()
-{
-    return 0x30;
-}
-}   // namespace f4m_14188d040
 
 // @f4 0x14188d040
 // hkbGeneratorOutputUtils::isBoneWithinRange   hkbgeneratoroutpututils.cpp:1680

@@ -151,23 +151,6 @@ void hkbTransformVectorModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141ef64f0
 
-// @f4 0x141ef6530
-// hkbTransformVectorModifier::modify   hkbtransformvectormodifier.cpp:62
-namespace f4m_141ef6540 {
-struct Object_141ef6540 {
-    char pad00[0xa3];
-    uint8_t flag;
-};
-
-void hkbTransformVectorModifierUtils_modifyInternal(Object_141ef6540* object);
-
-void hkbTransformVectorModifier_modify(Object_141ef6540* object)
-{
-    if (object->flag != 0)
-        hkbTransformVectorModifierUtils_modifyInternal(object);
-}
-}   // namespace f4m_141ef6540
-
 // @f4 0x141ef6550
 // hkbTransformVectorModifier::hkbTransformVectorModifier   hkbtransformvectormodifier.cpp:37
 namespace f4m_141ef6560 {

@@ -3,6 +3,7 @@
 class __declspec(dllexport) bhkCharProxyController;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -10,6 +11,7 @@ class __declspec(dllexport) bhkCharProxyController;
 #include "bscore/bstscattertable.h"
 #include "bshavok/bhkcharproxycontroller.h"
 #include "bshavok/bhkcharproxymanager.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/container/array/hkarrayutil.h"

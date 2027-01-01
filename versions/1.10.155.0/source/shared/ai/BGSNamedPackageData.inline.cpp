@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSNamedPackageData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
@@ -14,6 +16,13 @@
 #ifdef BETAVERSION
 #include "bssystem/bstsmartpointer.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSSwap<unsigned char>(unsigned char &, unsigned char &);
 template void BSTArray<IPackageData *, BSScrapArrayAllocator>::ConstructItems<IPackageData *const &>(unsigned int, unsigned int, IPackageData *const &);
@@ -56,6 +65,7 @@ template BGSPackageDataNameMap::NameMapData const & BSTArrayConstIterator<BGSPac
 template BGSPackageDataNameMap::NameMapData & BSTArrayIterator<BGSPackageDataNameMap::NameMapData>::operator*() const;
 template BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData> & BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData>::operator++();
 template BSTArrayIterator<BGSPackageDataNameMap::NameMapData> & BSTArrayIterator<BGSPackageDataNameMap::NameMapData>::operator++();
+template struct Emit<bool (BGSPackageDataNameMap::NameMapData::FindUIDFunctor::*)(const BGSPackageDataNameMap::NameMapData &, unsigned char) const, &BGSPackageDataNameMap::NameMapData::FindUIDFunctor::operator()>;
 template unsigned int BSTArray<IPackageData *, BSScrapArrayAllocator>::Add(IPackageData *const &);
 template unsigned int BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Add(BGSPackageDataNameMap::NameMapData const &);
 template unsigned int BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Add();

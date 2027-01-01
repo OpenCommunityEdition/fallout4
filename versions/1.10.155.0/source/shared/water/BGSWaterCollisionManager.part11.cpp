@@ -165,18 +165,6 @@ void BGSWaterCollisionManager_SetAllEnabled(bool enable)
 }
 }   // namespace f4m_1407d6c80
 
-// @f4 0x1407d77e0
-// BGSWaterCollisionManager::Update   bgswatercollisionmanager.cpp:106
-namespace f4m_1407d77f0 {
-void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll();
-
-void BGSWaterCollisionManager_Update(void)
-{
-    BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll();
-    return;
-}
-}   // namespace f4m_1407d77f0
-
 // @f4 0x1407d77f0
 // BGSWaterCollisionManager::BGSWaterUpdateI::BGSWaterUpdateI   bgswatercollisionmanager.cpp:784
 namespace f4m_1407d7800 {
@@ -1616,56 +1604,6 @@ int lambda_88d50a50_op_call(const Capture* capture, Item* item)
     return 1;
 }
 }   // namespace f4m_1407d94c0
-
-// @f4 0x1407d9570
-// <lambda_4cca1c7edd788a00a15922d94bfc0518>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407d9580 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4cca1c7e_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407d9580
-
-// @f4 0x1407d96d0
-// <lambda_32451c1fd8868307f9eba5770277f828>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407d96e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_32451c1f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407d96e0
-
-// @f4 0x1407d96f0
-// <lambda_32451c1fd8868307f9eba5770277f828>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407d9700 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_32451c1f(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407d9700
 
 // @f4 0x1407d9a20
 // BSTArray<BGSWaterCollisionManager::RefInWater *,BSTArrayHeapAllocator>::ForEach<<lambda_7caa45bbede2d6866a8b192258b6a05f> >   bstarray.h:700
@@ -3337,60 +3275,6 @@ void RefInWater_1407db0e0::BGSWaterCollisionManager_RefInWater_UpdateCurrents(fl
 }
 }   // namespace f4m_1407db0e0
 
-// @f4 0x1407db190
-// hknpWorld::accessMotionPropertiesLibrary   hknpworld.inl:392
-namespace f4m_1407db1a0 {
-// The first sub-object reset.  src: traced callee
-extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* sub);
-
-// The second sub-object reset.  src: traced callee
-extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* sub);
-
-// The third sub-object reset.  src: traced callee
-extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* sub);
-
-// The fourth sub-object reset.  src: traced callee
-extern "C" void hknpThreadSafetyCheck_releaseWriteAccess(void* sub);
-
-// The sub-object reset four times in turn.  src: reasoned name
-struct Sub
-{
-    uint8_t m_pad000[0x30];
-};
-
-// The owner.  src: reasoned name
-struct Self
-{
-    uint8_t m_pad000[0x5d0];
-    void* m_pField5d0;   // +0x5d0
-    uint8_t m_pad5d8[0xb8];
-    Sub m_sub690;        // +0x690
-};
-
-// A handle to the sub-object; the struct wrapper pins the register colouring.
-// src: reasoned name
-struct SubHandle
-{
-    Sub* m_pSub;
-};
-
-// Resets the four sub-systems and returns the saved field.  src: reasoned name
-void* hknpWorld_accessMotionPropertiesLibrary(Self* self)
-{
-    SubHandle handle;
-    handle.m_pSub = &self->m_sub690;
-
-    hknpThreadSafetyCheck_acquireWriteAccess(handle.m_pSub);
-    hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
-    hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
-
-    void* r = self->m_pField5d0;
-
-    hknpThreadSafetyCheck_releaseWriteAccess(handle.m_pSub);
-    return r;
-}
-}   // namespace f4m_1407db1a0
-
 // @f4 0x1407db200
 // hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<BGSWaterCollisionManager::AutoWater,void (__cdecl BGSWaterCollisionManager::BGSWaterUpdateI::*)(hknpEventHandlerInput const &,hkn   hksignalslots.hxx:58
 namespace f4m_1407db210 {
@@ -3452,55 +3336,6 @@ FUN_1407db270_Entry* FUN_1407db270_Table::hknpMotionPropertiesLibrary_getEntry(u
     return &entries[index];
 }
 }   // namespace f4m_1407db270
-
-// @f4 0x1407db270
-// hknpWorld::getGravity   hknpworld.inl:10
-namespace f4m_1407db280 {
-extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* self);
-extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* self);
-
-extern "C" void* hknpWorld_getGravity(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    hknpThreadSafetyCheck_acquireReadAccess(p + 0x690);
-    hknpThreadSafetyCheck_releaseReadAccess(p + 0x690);
-    return p + 0x5B0;
-}
-}   // namespace f4m_1407db280
-
-// @f4 0x1407db2b0
-// hknpWorld::getMotionPropertiesLibrary   hknpworld.inl:383
-namespace f4m_1407db2c0 {
-struct Lock_1407db2c0
-{
-    void hknpThreadSafetyCheck_acquireReadAccess() throw();     // Lock
-    void hknpThreadSafetyCheck_releaseReadAccess() throw();     // Unlock
-};
-
-struct AutoLock_1407db2c0
-{
-    explicit AutoLock_1407db2c0(Lock_1407db2c0* l) throw() : lock(l) { lock->hknpThreadSafetyCheck_acquireReadAccess(); }
-    ~AutoLock_1407db2c0() throw() { lock->hknpThreadSafetyCheck_releaseReadAccess(); }
-
-    Lock_1407db2c0* lock;
-};
-
-struct Owner_1407db2c0
-{
-    char pad00[0x5d0];
-    void* value;                      // 0x5d0
-    char pad5d8[0x690 - 0x5d8];
-    Lock_1407db2c0 lock;              // 0x690
-
-    void* hknpWorld_getMotionPropertiesLibrary();
-};
-
-void* Owner_1407db2c0::hknpWorld_getMotionPropertiesLibrary()
-{
-    AutoLock_1407db2c0 guard(&lock);
-    return value;
-}
-}   // namespace f4m_1407db2c0
 
 // @f4 0x1407db320
 // hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<BGSWaterCollisionManager::AutoWater,void (__cdecl BGSWaterCollisionManager::BGSWaterUpdateI::*)(hknpEventHandlerInput const &,hkn   hksignalslots.hxx:61
@@ -3625,89 +3460,6 @@ void* BGSWaterCollisionManager_init_UnderwaterBodySet(void) {
     return atexit_f(&BGSWaterCollisionManager_destroy_UnderwaterBodySet);
 }
 }   // namespace f4m_142a682c0
-
-// @f4 0x142a682c0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a682d0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a682d0
-
-// @f4 0x142a684a0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a684b0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a684b0
-
-// @f4 0x142a684c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a684d0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a684d0
-
-// @f4 0x142a684e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a684f0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a684f0
-
-// @f4 0x142a68570
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a68580 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a57a84;
-extern float DAT_145a57a88;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a57a84 = fBS2HkScaleSC_f;
-    DAT_145a57a88 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a68580
-
-// @f4 0x142a685a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a685b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a57a74;
-extern float DAT_145a57a78;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a57a74 = fHk2BSScaleSC;
-    DAT_145a57a78 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a685b0
 
 // @f4 0x142bbf4d0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

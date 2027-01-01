@@ -64,123 +64,6 @@ double NVFlex_getTimeDouble()
 }
 }   // namespace f4m_140271510
 
-// @f4 0x1402715d0
-// <lambda_b2b9f7d5d4fd6da7da96844ea68a3696>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402715e0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b2b9f7d5_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402715e0
-
-// @f4 0x140271650
-// <lambda_77986f5c6ad66c50d7cb0566190d4ad2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140271660 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_77986f5c_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140271660
-
-// @f4 0x1402716e0
-// <lambda_6a5ec10bcdb4ff8524df8100c9421995>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402716f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6a5ec10b_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402716f0
-
-// @f4 0x140271730
-// <lambda_6a5ec10bcdb4ff8524df8100c9421995>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140271740 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6a5ec10b(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140271740
-
-// @f4 0x1402717b0
-// <lambda_e6da2d7ad0273cdacd5f1d917af22aa8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402717c0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_e6da2d7a_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1402717c0
-
-// @f4 0x1402717d0
-// <lambda_e6da2d7ad0273cdacd5f1d917af22aa8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402717e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e6da2d7a(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1402717e0
-
 // @f4 0x140271840
 // std::_Adjust_heap<char const * *,__int64,char const *,`NVFlex::printTimerInfo'::`6'::compCharStar>   algorithm:2571
 namespace f4m_140271850 {
@@ -938,29 +821,6 @@ extern "C" void std_vector_Tidy(Container_140273800* self)
 }
 }   // namespace f4m_140273800
 
-// @f4 0x1429be370
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429be380 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429be380
-
-// @f4 0x1429be380
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429be390 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429be390
-
 // @f4 0x1429be390
 // NVFlex::`dynamic initializer for 'timeStack''   timer.cpp:30
 namespace f4m_1429be3a0 {
@@ -1192,16 +1052,6 @@ namespace NVFlex {
     }
 }
 }   // namespace f4m_1429be4e0
-
-// @f4 0x142b613c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b613d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b613d0
 
 // @f4 0x142b613d0
 // NVFlex::`dynamic atexit destructor for 'timeStack''

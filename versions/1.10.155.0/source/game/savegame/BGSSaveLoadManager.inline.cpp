@@ -1,8 +1,28 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSaveLoadManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSSaveLoadThread;
+class __declspec(dllexport) BSSaveDataSystemUtilityImage;
+class __declspec(dllexport) SaveLoadMessageTypeEvent;
+class __declspec(dllexport) hkCommand;
+namespace BSScript { class __declspec(dllexport) BoundScript; }
+class __declspec(dllexport) TESTrapListener;
+namespace BSScript { class __declspec(dllexport) ObjectBindPolicy; }
+class __declspec(dllexport) BGSSaveLoadFileEntry;
+class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) BGSSaveLoadFile;
+class __declspec(dllexport) BSSaveDataSystemUtility;
+class __declspec(dllexport) BGSSaveLoadManager;
+class __declspec(dllexport) BSSaveDataSystemUtilityFile;
+class __declspec(dllexport) LoadingMenu;
+
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
+#include "bscore/bsstringutilities.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -15,26 +35,55 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bshavok/bhkcharproxycontroller.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsscript/bsscriptboundscript.h"
+#include "bsscript/bsscriptconstants.h"
+#include "bsscript/bsscriptobjectbindpolicy.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
+#include "bssystemutilities/bssavedatasystemutility.h"
+#include "bssystemutilities/bssavedatasystemutilityfile.h"
+#include "bssystemutilities/bssavedatasystemutilityimage.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/playercharacter.h"
 #include "game/gameenums.h"
 #include "game/interface/hud/hudevents.h"
+#include "game/interface/menus/loadingmenu.h"
 #include "game/interface/uiblurmanager.h"
 #include "game/savegame/bgssaveloadfile.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/bgssaveloadhistory.h"
 #include "game/savegame/bgssaveloadmanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/fileio/tes.h"
+#include "shared/formcomponents/tescontainer.h"
+#include "shared/havok/testraplistener.h"
+#include "shared/misc/gridcell.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/radiant_story/bgsstoryteller.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -73,6 +122,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedStr
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor>(BGSLocation *const &, BGSLocation *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(unsigned __int64 const &, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template unsigned int SortedInsert<BGSSaveLoadFileEntry *, int (BGSSaveLoadFileEntry *, BGSSaveLoadFileEntry *), BSTArrayHeapAllocator>(BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> &, BGSSaveLoadFileEntry *const &, int (&)(BGSSaveLoadFileEntry *, BGSSaveLoadFileEntry *));
+template void BSStringUtilities::Split<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>(char const *, char const *, BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator> &, bool);
 template BSContainer::ArrayElementDeleter<BGSSaveLoadFileEntry>::ArrayElementDeleter();
 template BSScrapArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::BSScrapArray(unsigned int);
 template BSScrapArray<NiPointer<bhkCharProxyController>>::BSScrapArray();
@@ -297,7 +347,9 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPo
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned __int64 const &, BSFixedString const &);
 template void BSTEventSource<EndLoadGameEvent>::Notify(EndLoadGameEvent const &);
 template void BSTEventSource<SaveLoadMessageTypeEvent>::Notify(SaveLoadMessageTypeEvent const &);
+template bool BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest, 8>::Pop(BGSSaveLoadThread::AsyncRequest &);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest, 16, 0>, BGSSaveLoadThread::AsyncRequest, 8, 0>::Produce(BGSSaveLoadThread::AsyncRequest *);
+template bool BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest, 8>::Push(BGSSaveLoadThread::AsyncRequest const &);
 template void * BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager>::QBuffer();
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSFixedString, BSTDefaultScatterTable<unsigned __int64, BSFixedString>>>::QContainsKey(unsigned __int64 const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &) const;
@@ -369,6 +421,7 @@ template BSTArrayIterator<BSTEventSink<SaveLoadMessageTypeEvent> *> BSTArray<BST
 template BSTArrayIterator<BGSSaveLoadFileEntry *> BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NiPointer<bhkCharProxyController>> BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::end();
 template hknpBodyId const * hkArrayBase<hknpBodyId>::end() const;
+template struct Emit<const hkArray<hknpBodyId, hkContainerHeapAllocator> & (hknpWorld::*)(), &hknpWorld::getActiveBodies>;
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> const *, unsigned int);

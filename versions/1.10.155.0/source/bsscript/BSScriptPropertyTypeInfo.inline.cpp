@@ -3,5 +3,6 @@
 namespace BSScript { namespace Internal { class __declspec(dllexport) AutoPropGetFunction; } }
 namespace BSScript { namespace Internal { class __declspec(dllexport) AutoPropSetFunction; } }
 
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptpropertytypeinfo.h"
 

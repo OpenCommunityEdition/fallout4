@@ -5236,13 +5236,3 @@ void BSFaceGenDB_init_TriID()
     BSResource_ID_ctor(DAT_1459de808, ".tri");
 }
 }   // namespace f4m_142a532a0
-
-// @f4 0x142bb6f50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bb6f60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bb6f60

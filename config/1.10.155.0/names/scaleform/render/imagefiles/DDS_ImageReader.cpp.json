@@ -22,7 +22,6 @@
 "?DAT_142f1a740@f4m_142c01ba0@@3DA": "??_7ImageFileHandler@Render@Scaleform@@6B@",
 "?DAT_142f1a8f0@f4m_142420550@@3EA": "??_7DDSFileImageSource@DDS@Render@Scaleform@@6B@",
 "?DDS_DDSDescr_CalcShifts@f4m_142420750@@YAXPEAUBitWidths_142420750@1@@Z": "?CalcShifts@DDSDescr@DDS@Render@Scaleform@@QEAAXXZ",
-"?DDS_DDSFileImageSource_GetMipmapCount@f4m_142420af0@@YAHPEBURecord_142420af0@1@@Z": "?GetMipmapCount@DDSFileImageSource@DDS@Render@Scaleform@@UEBAIXZ",
 "?DDS_DDSFileImageSource_ctor@f4m_142420550@@YAPEAUState_142420550@1@PEAU21@PEAX1@Z": "??0DDSFileImageSource@DDS@Render@Scaleform@@QEAA@PEAVFile@3@W4ImageFormat@23@@Z",
 "?DDS_DDSFileImageSource_ctor@f4m_142420f90@@YAPEAVDDSFileImageSource@DDS@Render@Scaleform@1@PEAXPEAVFile@51@W4ImageFormat@451@@Z": "??0DDSFileImageSource@DDS@Render@Scaleform@@QEAA@PEAVFile@3@W4ImageFormat@23@@Z",
 "?DDS_FileReader_Instance@f4m_142c01ba0@@3PEAXEA": "?Instance@FileReader@DDS@Render@Scaleform@@2V1234@A",

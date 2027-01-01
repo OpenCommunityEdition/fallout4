@@ -79,36 +79,6 @@ bool CheckLineOfSightFilterMisc::CanCrossEdge(const BSFastNavmeshEdgeHandle&, co
 }
 }   // namespace f4m_1425203f0
 
-// @f4 0x142520430
-// IPathBuilder::~IPathBuilder   bspathbuilder.cpp:91
-namespace f4m_142520440 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142d79dc0[];
-}
-
-void IPathBuilder_dtor(void* self)
-{
-    *(void**)self = DAT_142d79dc0;
-}
-}   // namespace f4m_142520440
-
-// @f4 0x142520450
-// IPathBuilderTracker::~IPathBuilderTracker   bspathbuilder.cpp:96
-namespace f4m_142520460 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_14302e610[];
-}
-
-void IPathBuilderTracker_dtor(void* self)
-{
-    *(void**)self = DAT_14302e610;
-}
-}   // namespace f4m_142520460
-
 // @f4 0x142520470
 // IPathBuilderTracker::Message   bspathbuilder.cpp:102
 namespace f4m_142520480 {
@@ -194,36 +164,6 @@ void NullPathBuilderTracker_dtor(void* self)
     *(void**)self = DAT_14302e610;
 }
 }   // namespace f4m_142520570
-
-// @f4 0x142520580
-// NullPathBuilderTracker::TrackMessageWithPathingLocation   bspathbuilder.cpp:163
-namespace f4m_142520590 {
-class NullPathBuilderTracker;
-
-void NullPathBuilderTracker_TrackMessageWithPathingLocation(NullPathBuilderTracker*)
-{
-}
-}   // namespace f4m_142520590
-
-// @f4 0x142520590
-// NullPathBuilderTracker::TrackMessage   bspathbuilder.cpp:155
-namespace f4m_1425205a0 {
-class NullPathBuilderTracker;
-
-void NullPathBuilderTracker_TrackMessage(NullPathBuilderTracker*)
-{
-}
-}   // namespace f4m_1425205a0
-
-// @f4 0x1425205a0
-// NullPathBuilderTracker::TrackNavmeshSearchResult   bspathbuilder.cpp:170
-namespace f4m_1425205b0 {
-class NullPathBuilderTracker;
-
-void NullPathBuilderTracker_TrackNavmeshSearchResult(NullPathBuilderTracker*)
-{
-}
-}   // namespace f4m_1425205b0
 
 // @f4 0x1425205b0
 // BSPathBuilder::BSPathBuilder   bspathbuilder.cpp:198
@@ -371,17 +311,6 @@ extern "C" void BSPathBuilder_dtor(Cls_1425206a0* self)
 }
 }   // namespace f4m_1425206a0
 
-// @f4 0x142520be0
-// BSPathBuilder::CheckSearchFinished   bspathbuilder.cpp:343
-namespace f4m_142520bf0 {
-class BSPathBuilder;
-
-bool BSPathBuilder_CheckSearchFinished(const BSPathBuilder*)
-{
-    return true;
-}
-}   // namespace f4m_142520bf0
-
 // @f4 0x142520bf0
 // BSPathBuilder::UpdateDetailedPath   bspathbuilder.cpp:407
 namespace f4m_142520c00 {
@@ -499,19 +428,6 @@ BSPathing::UPDATE_DETAILED_PATH_RESULT BSPathBuilder::UpdateDetailedPath(unsigne
     return BSPathing::UDPR_BUILT;
 }
 }   // namespace f4m_142520c00
-
-// @f4 0x142520dc0
-// BSPathBuilder::UpdatePathMoveToLow   bspathbuilder.cpp:495
-namespace f4m_142520dd0 {
-void BSPathingSolution_ClearCurrentDetailedPath(void* target);
-
-// Calls BSPathingSolution_ClearCurrentDetailedPath on the object's pointer at offset 0x40 and returns 1.
-uint32_t BSPathBuilder_UpdatePathMoveToLow(char* object)
-{
-    BSPathingSolution_ClearCurrentDetailedPath(*reinterpret_cast<void**>(object + 0x40));
-    return 1;
-}
-}   // namespace f4m_142520dd0
 
 // @f4 0x142520de0
 // BSPathBuilder::UpdatePathMoveToHigh   bspathbuilder.cpp:502
@@ -1972,50 +1888,6 @@ void BSTArray_ConstructItems(int64_t argument1,uint64_t argument2,uint32_t argum
 }
 }   // namespace f4m_1425281a0
 
-// @f4 0x1425283b0
-// AutoRegisterPathBuilderFactory<BSPathingRequest,`anonymous namespace'::PathBuilderBSPathingRequest>::AutoRegisterPathBuilderFactory<BSPathingRequest,`anonymous namespace'::PathBuilderBSPathingRequest>   bspathfind.h:553
-namespace f4m_1425283c0 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint32_t key, uint32_t seed);
-extern "C" void* BSTSingletonImplicit_QInstance_2();
-extern "C" bool BSTScatterTableKernel_SetAt(void* table, void* buckets, uint32_t hash, const uint32_t* key, void** subject, uint8_t* result);
-extern "C" void BSTScatterTableBase_Rehash(void* table);
-
-// The class virtual table installed by the factory.  src: RTTI (class key)
-extern "C" uint8_t DAT_143031360[];
-
-// The path builder registry: a header, then the counted table whose bucket block sits at 0x618.  src: reasoned name
-struct PathRegistry {
-    char pad00[0x618];
-    void* buckets;  // 0x618
-};
-
-// The factory object registered by this constructor.  src: reasoned name
-struct PathBuilderFactory {
-    void* vtable;  // 0x00
-};
-
-// Registers the factory for the given class id, growing the table until it accepts it.  src: reasoned name
-PathBuilderFactory* PathBuilderFactory_Init(PathBuilderFactory* self, uint32_t classId)
-{
-    *(void**)self = DAT_143031360;
-    void* subject = self;
-    __declspec(align(8)) uint32_t hash;
-    // one-byte out flag of the table insert; only its address is passed
-    uint8_t result;
-    uint32_t key = classId;
-
-    PathRegistry* registry = (PathRegistry*)((char*)BSTSingletonImplicit_QInstance_2() + 8);
-
-    BSCRC32_GenerateCRC(&hash, key, 0);
-    uint32_t h = hash;
-
-    while (!BSTScatterTableKernel_SetAt(registry, registry->buckets, h, &classId, &subject, &result))
-        BSTScatterTableBase_Rehash(registry);
-
-    return self;
-}
-}   // namespace f4m_1425283c0
-
 // @f4 0x142528490
 // BSScrapArray<`BSPathBuilder::ApplyMeanderSettings'::`5'::NodeData>::BSScrapArray<`BSPathBuilder::ApplyMeanderSettings'::`5'::NodeData>   bsscraparray.inl:23
 namespace f4m_1425284a0 {
@@ -2347,37 +2219,6 @@ void AllocatorArray::BSTArray_dtor_4()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_142528bd0
-
-// @f4 0x142528df0
-// AutoRegisterPathBuilderFactory<BSPathingRequest,`anonymous namespace'::PathBuilderBSPathingRequest>::`scalar deleting destructor'
-namespace f4m_142528e00 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IPathBuilderFactoryBase, vtable slot 0 is its scalar deleting destructor)
-class IPathBuilderFactoryBase
-{
-public:
-	virtual ~IPathBuilderFactoryBase() {}
-
-	void* AutoRegisterPathBuilderFactory_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IPathBuilderFactoryBase::~IPathBuilderFactoryBase();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_142528e00
 
 // @f4 0x142528ec0
 // BSPathBuilder::`scalar deleting destructor'

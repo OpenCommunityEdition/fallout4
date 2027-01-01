@@ -58,17 +58,6 @@ hkJobQueueHwSetup::hkJobQueueHwSetup() throw()
 }
 }   // namespace f4m_1418eef20
 
-// @f4 0x1418f0000
-// hkJobQueue::getNextJob   hkjobqueue.cpp:718
-namespace f4m_1418f0010 {
-void hkJobQueue_finishJobAndGetNextJob(void*, int, void*, int);
-
-void hkJobQueue_getNextJob(void* apArg1, void* apArg2, int apArg3)
-{
-    hkJobQueue_finishJobAndGetNextJob(apArg1, 0, apArg2, apArg3);
-}
-}   // namespace f4m_1418f0010
-
 // @f4 0x1418f0180
 // hkJobQueue::finishJobAndGetNextJob   hkjobqueue.cpp:1309
 namespace f4m_1418f0190 {
@@ -474,31 +463,6 @@ release:
 }
 }   // namespace f4m_1418f0470
 
-// @f4 0x1418f0570
-// hkJobQueue::checkQueueAndReleaseOneWaitingThread   hkjobqueue.cpp:802
-namespace f4m_1418f0580 {
-extern void hkSemaphore_release(uint64_t, uint64_t);
-extern void hkJobQueue_releaseOneWaitingThread(uint64_t, uint64_t);
-
-void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t argument1,int argument2,int64_t argument3)
-{
-  int64_t value1;
-  short value2;
-
-  if (argument2 < *(int *)(argument1 + 200)) {
-    value1 = argument3 + (int64_t)argument2 * 2;
-    value2 = *(short *)(value1 + 0x2a);
-    if (value2 != 0) {
-      *(short *)(value1 + 0x2a) = value2 + -1;
-      hkSemaphore_release((uint64_t)(*(uint64_t *)(argument1 + 0xa0 + (int64_t)argument2 * 8)), (uint64_t)(1));
-      return;
-    }
-  }
-  hkJobQueue_releaseOneWaitingThread((uint64_t)(argument1), (uint64_t)(argument3));
-  return;
-}
-}   // namespace f4m_1418f0580
-
 // @f4 0x1418f05b0
 // hkJobQueue::releaseWaitingThreads   hkjobqueue.cpp:1467
 namespace f4m_1418f05c0 {
@@ -580,29 +544,6 @@ int32_t hkJobQueue_getQueueIndexForJob(LookupTable_1418f0660* table, const uint8
     return key[1] + table->base;
 }
 }   // namespace f4m_1418f0660
-
-// @f4 0x1418f06b0
-// hkJobQueue::lockQueue   hkjobqueue.cpp:682
-namespace f4m_1418f06c0 {
-// src: PC_PDB_2019 0x1418f06c0
-extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
-void* hkJobQueue_lockQueue(void* self) {
-    EnterCriticalSection(self);
-    return *(void**)((char*)self + 0x28);
-}
-}   // namespace f4m_1418f06c0
-
-// @f4 0x1418f06d0
-// hkJobQueue::unlockQueue   hkjobqueue.cpp:702
-namespace f4m_1418f06e0 {
-extern void (*imp_LeaveCriticalSection)(void);
-
-void hkJobQueue_unlockQueue(void)
-{
-    imp_LeaveCriticalSection();
-    return;
-}
-}   // namespace f4m_1418f06e0
 
 // @f4 0x1418f06e0
 // defaultPopDispatchFunc   hkjobqueue.cpp:84

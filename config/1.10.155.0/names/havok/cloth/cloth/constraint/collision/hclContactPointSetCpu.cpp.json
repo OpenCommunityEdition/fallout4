@@ -1,6 +1,5 @@
 {
 "2": {
-"?InitializeFields0And8And28@f4m_141ec30e0@@YAPEAEPEAE@Z": "??0hclContactPointSet@@QEAA@XZ",
 "?apply@hclContactPointSet@f4m_141ec3100@@QEBAXPEAVhclSimClothInstance@2@M@Z": "?apply@hclContactPointSet@@QEBAXPEAVhclSimClothInstance@@M@Z",
 "?hkMonitorStream_m_instance@f4m_141ec3100@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141ec3100@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
 }

@@ -660,146 +660,6 @@ void Holder_140bc63d0::StreamingInstallMenu_InitializeMovieSources()
 }
 }   // namespace f4m_140bc63d0
 
-// @f4 0x140bc6490
-// <lambda_57a8c7e31d49107b8d971bf3feb30d24>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bc64a0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_57a8c7e3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bc64a0
-
-// @f4 0x140bc6510
-// <lambda_b0f77f72debed0c2eeb8b0e8f27ea88b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bc6520 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_b0f77f72_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bc6520
-
-// @f4 0x140bc65a0
-// <lambda_798da265c3ebf868d81be130d3d87e68>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bc65b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_798da265_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140bc65b0
-
-// @f4 0x140bc65c0
-// <lambda_798da265c3ebf868d81be130d3d87e68>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bc65d0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_798da265(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140bc65d0
-
-// @f4 0x140bc6610
-// <lambda_71253a6e00b85ebccba39a02b7d8e5c8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bc6620 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_71253a6e_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bc6620
-
-// @f4 0x140bc6660
-// <lambda_71253a6e00b85ebccba39a02b7d8e5c8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bc6670 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_71253a6e(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bc6670
-
-// @f4 0x140bc6a40
-// TMenuFactory<StreamingInstallMenu,&g_pStreamingInstallMenuNameA>::TMenuFactory<StreamingInstallMenu,&g_pStreamingInstallMenuNameA>   tmenufactory.h:39
-namespace f4m_140bc6a50 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the StreamingInstallMenu creator with the UI, creating the UI on first use.  src: STRING "StreamingInstallMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "StreamingInstallMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140bc6a50
-
 // @f4 0x140bc6ab0
 // StreamingInstallMenu::`scalar deleting destructor'
 namespace f4m_140bc6ac0 {
@@ -891,18 +751,6 @@ void InitIdentityMatrix_142a8be40()
 }
 }   // namespace f4m_142a8be40
 
-// @f4 0x142a8be90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a8bea0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a8bea0
-
 // @f4 0x142a8bea0
 // `dynamic initializer for 'StreamingInstallMenu::MsgThreadHasFinishedPreLoadingVideo''   streaminginstallmenu.cpp:69
 namespace f4m_142a8beb0 {
@@ -953,18 +801,6 @@ void init_VideoToPlaySuffixToTry()
 }
 }   // namespace f4m_142a8bf10
 
-// @f4 0x142a8bf30
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a8bf40 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a8bf40
-
 // @f4 0x142a8bfa0
 // `dynamic initializer for 'g_StreamingInstallMenuFactory''   streaminginstallmenu.cpp:41
 namespace f4m_142a8bfb0 {
@@ -1014,16 +850,6 @@ void DestroyNiPtrArray_142bd0b50() {
     }
 }
 }   // namespace f4m_142bd0b50
-
-// @f4 0x142bd0bb0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd0bc0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd0bc0
 
 // @f4 0x142bd0bc0
 // `dynamic atexit destructor for 'StreamingInstallMenu::MsgThreadHasFinishedPreLoadingVideo''

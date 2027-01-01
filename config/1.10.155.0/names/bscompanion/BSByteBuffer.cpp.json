@@ -10,7 +10,6 @@
 "4": {
 "??1BSByteBuffer@f4m_141b0a5e0@@QEAA@XZ": "??1BSByteBuffer@@UEAA@XZ",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSByteBuffer_Clear@f4m_141b0a790@@YAXPEAX@Z": "?Clear@BSByteBuffer@@QEAAXXZ",
 "?BSByteBuffer_CopyDataTo@f4m_141b0a7a0@@YAI_K00@Z": "?CopyDataTo@BSByteBuffer@@QEBAXPEAE_K@Z",
 "?BSByteBuffer_DEFAULT_NAME@f4m_142aec7d0@@3VBSFixedString@1@A": "?DEFAULT_NAME@BSByteBuffer@@0VBSFixedString@@B",
 "?BSByteBuffer_DEFAULT_NAME@f4m_142bfd150@@3DA": "?DEFAULT_NAME@BSByteBuffer@@0VBSFixedString@@B",

@@ -1,12 +1,24 @@
+#include <intrin.h>
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nilightcolorcontroller.h"
 #include "gamebryo/corelibs/nianimation/nipoint3interpcontroller.h"
+#include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+NiLightColorController::NiLightColorController() {}
+
+NiLightColorController::~NiLightColorController() {
+}
 
 bool NiLightColorController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
     if (pkTarget) {
@@ -20,6 +32,17 @@ bool NiLightColorController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) co
         }
     }
     return false;
+}
+
+const char *NiLightColorController::GetCtlrID() {
+    if (static_cast<unsigned char>(m_uFlags.QFlags()) & 1)
+        return "Ambient";
+    return "Diffuse";
+}
+
+void NiLightColorController::CopyMembers(NiLightColorController *pkDest, NiCloningProcess &kCloning) {
+    NiPoint3InterpController::CopyMembers(pkDest, kCloning);
+    pkDest->m_uFlags = m_uFlags;
 }
 
 namespace CreateNS_NiLightColorController {

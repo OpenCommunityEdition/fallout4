@@ -15,12 +15,6 @@
 "?DAT_142e858f8@f4m_141eb0060@@3PAEA": "??_7hclOperator@@6B@",
 "?DAT_142e85968@f4m_141eb0060@@3PAEA": "??_7hclBlendSomeVerticesOperator@@6B@",
 "?hclBlendSomeVerticesOperator_ctor@f4m_141eb0060@@YAPEAXPEAUObject@1@@Z": "??0hclBlendSomeVerticesOperator@@QEAA@XZ",
-"?hclBlendSomeVerticesOperator_getBufferUsage@f4m_141eb00f0@@YAXPEAUOwner_141eb00f0@1@PEAX@Z": "?getBufferUsage@hclBlendSomeVerticesOperator@@UEBAXAEAVhclBufferUsageTracker@@@Z",
-"?hclBlendSomeVerticesOperator_getTransformSetUsage@f4m_141eb0190@@YAXPEAVhclBlendSomeVerticesOperator@1@@Z": "?getTransformSetUsage@hclBlendSomeVerticesOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
-"?hclBlendSomeVerticesOperator_spuElfsSupported@f4m_141eb00d0@@YAIPEBVhclBlendSomeVerticesOperator@1@@Z": "?spuElfsSupported@hclBlendSomeVerticesOperator@@UEBAIXZ",
-"?hclBlendSomeVerticesOperator_spuSupported@f4m_141eb00e0@@YAPEAEPEBXPEAE@Z": "?spuSupported@hclBlendSomeVerticesOperator@@UEBA?AVhkBool@@PEBVhclClothInstance@@@Z",
-"?hclBufferUsageTracker_flagVertexRead@f4m_141eb00f0@@YAXPEAXIIE@Z": "?flagVertexRead@hclBufferUsageTracker@@QEAAXIIW4Component@hclBufferUsage@@@Z",
-"?hclBufferUsageTracker_flagVertexWritten@f4m_141eb00f0@@YAXPEAUContext_141eb2190@1@HIH@Z": "?flagVertexWritten@hclBufferUsageTracker@@QEAAXIIW4Component@hclBufferUsage@@@Z",
 "?hkStringPtr_ctor@f4m_141eb0060@@YAXPEAXH@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
 "?hkStringPtr_op_assign@f4m_141eb0060@@YAXPEAXPEBD@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z"
 }

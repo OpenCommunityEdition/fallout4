@@ -394,29 +394,6 @@ void ImageSpaceEffectNoise::InitializeUtilityBuffers()
 }
 }   // namespace f4m_1428d5870
 
-// @f4 0x1428d59a0
-// ImageSpaceEffectNoise::UpdateParams   imagespaceeffectnoise.cpp:181
-namespace f4m_1428d59b0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x370];
-	unsigned char u370;
-};
-
-void ImageSpaceEffectNoise_InitializeUtilityBuffers();
-
-unsigned char ImageSpaceEffectNoise_UpdateParams(Object* apThis)
-{
-	if (!apThis->u370)
-	{
-	ImageSpaceEffectNoise_InitializeUtilityBuffers();
-	}
-	return 1;
-}
-}   // namespace f4m_1428d59b0
-
 // @f4 0x1428d59c0
 // ImageSpaceEffectNoise::ImprovedNoise2   imagespaceeffectnoise.cpp:284
 namespace f4m_1428d59d0 {
@@ -643,18 +620,6 @@ float ImageSpaceEffectNoise::ImageSpaceEffectNoise_ImprovedNoise3(float x, float
 }
 }   // namespace f4m_1428d5d30
 
-// @f4 0x1428d6310
-// ImageSpaceEffectNoise::Bias   imagespaceeffectnoise.cpp:261
-namespace f4m_1428d6320 {
-extern float DAT_14309e188;
-
-// base raised to log(x) times the constant at 0x14309e188.
-float ImageSpaceEffectNoise_Bias(void* unused, float base, float x)
-{
-    return powf(base, logf(x) * DAT_14309e188);
-}
-}   // namespace f4m_1428d6320
-
 // @f4 0x1428d6420
 // ImageSpaceEffectNoise::`scalar deleting destructor'
 namespace f4m_1428d6430 {
@@ -678,16 +643,6 @@ void* ImageSpaceEffectNoise_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1428d6430
-
-// @f4 0x1428d64b0
-// fade   imagespaceeffectnoise.cpp:215
-namespace f4m_1428d64c0 {
-float fade(float afArg0)
-{
-
-	return ((((afArg0 * 6.0f) - 15.0f) * afArg0) + 10.0f) * ((afArg0 * afArg0) * afArg0);
-}
-}   // namespace f4m_1428d64c0
 
 // @f4 0x1428d64f0
 // grad   imagespaceeffectnoise.cpp:227
@@ -729,13 +684,3 @@ float grad_2(int aiHash, float afX, float afY, float afZ)
     return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v);
 }
 }   // namespace f4m_1428d6570
-
-// @f4 0x1428d65b0
-// lerp   imagespaceeffectnoise.cpp:216
-namespace f4m_1428d65c0 {
-// Linear interpolation from a to b by t.
-float lerp(float t, float a, float b)
-{
-    return (b - a) * t + a;
-}
-}   // namespace f4m_1428d65c0

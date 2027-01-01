@@ -3,9 +3,12 @@
 class __declspec(dllexport) hkBlockStreamAllocator;
 class __declspec(dllexport) hkFixedBlockStreamAllocator;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/blockstream/allocator/fixed/hkfixedblockstreamallocator.h"
+#include "havok/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"

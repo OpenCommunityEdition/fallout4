@@ -4,32 +4,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1413a8270
-// GameScript::BindBGSImpactDataSetTypeToScript   bgsbgsimpactdatasetbindings.cpp:18
-namespace f4m_1413a8280 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 104 as "ImpactDataSet".  src: STRING "ImpactDataSet"
-void GameScript_BindBGSImpactDataSetTypeToScript(Holder* holder)
-{
-    holder->sink->Report(104, "ImpactDataSet");
-}
-}   // namespace f4m_1413a8280
-
 // @f4 0x142ad6be0
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad6bf0 {

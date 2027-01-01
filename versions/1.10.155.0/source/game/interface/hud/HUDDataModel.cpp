@@ -12,9 +12,16 @@ bool GameUIModel::UICountdownTimer::operator==(const GameUIModel::UICountdownTim
     return IsActive == arRHS.IsActive && StartTime == arRHS.StartTime && EndTime == arRHS.EndTime;
 }
 
-GameUIModel::UICountdownTimer::UICountdownTimer(unsigned int arMilliSeconds) : StartTime(UI::QInstance().QUITimer().QTimeMS()), EndTime(arMilliSeconds + UI::QInstance().QUITimer().QTimeMS()), IsActive(true) {}
+GameUIModel::UICountdownTimer::UICountdownTimer(unsigned int arMilliSeconds) : StartTime(UI::QInstance().QUITimer().QTimeMS()),
+                                                EndTime(arMilliSeconds + UI::QInstance().QUITimer().QTimeMS()), IsActive(true) {}
 
 GameUIModel::UICountdownTimer::UICountdownTimer() : StartTime(0), EndTime(0), IsActive(false) {}
+
+void GameUIModel::UICountdownTimer::CompleteCountdown() {
+    unsigned __int64 uiTimeMS = UI::QInstance().QUITimer().QTimeMS();
+    IsActive = true;
+    EndTime = uiTimeMS;
+}
 
 void GameUIModel::UICountdownTimer::DeactivateTimer() {
     IsActive = false;

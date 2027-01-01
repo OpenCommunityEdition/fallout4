@@ -6,90 +6,6 @@
 #include <float.h>
 #include <new>
 
-// @f4 0x141c5c760
-// BSPSysInheritVelocityModifier::CopyMembers   bspsysinheritvelocitymodifier.cpp:102
-namespace f4m_141c5c770 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x54];
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-};
-
-struct Arg1
-{
-	char pad00[0x54];
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-};
-
-void NiPSysModifier_CopyMembers();
-
-void BSPSysInheritVelocityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_CopyMembers();
-	apArg1->u54 = apThis->u54;
-	apArg1->u58 = apThis->u58;
-	unsigned int v0 = apThis->u5c;
-	apArg1->u5c = v0;
-}
-}   // namespace f4m_141c5c770
-
-// @f4 0x141c5c7a0
-// BSPSysInheritVelocityModifier::LoadBinary   bspsysinheritvelocitymodifier.cpp:145
-namespace f4m_141c5c7b0 {
-uint64_t NiPSysModifier_LoadBinary();
-uint64_t NiStream_ReadLinkID(uint64_t);
-class DispatchInterface141c5c7b0_39 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c5c7b0_57 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c5c7b0_75 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint64_t BSPSysInheritVelocityModifier_LoadBinary(uint64_t arg1, uint64_t arg2)
-{
-    NiPSysModifier_LoadBinary();
-    NiStream_ReadLinkID(arg2);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c5c7b0_39*>(value3)->Invoke(arg1 + 0x54, 4);
-    *reinterpret_cast<uint64_t*>(value3 + 0x8) = (*reinterpret_cast<const uint64_t*>(value3 + 0x8) + callResult3);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141c5c7b0_57*>(value7)->Invoke(arg1 + 0x58, 4);
-    *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult4);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface141c5c7b0_75*>(value11)->Invoke(arg1 + 0x5c, 4);
-    *reinterpret_cast<uint64_t*>(value11 + 0x8) = (*reinterpret_cast<const uint64_t*>(value11 + 0x8) + callResult5);
-    return callResult5;
-}
-}   // namespace f4m_141c5c7b0
-
 // @f4 0x141c5c840
 // BSPSysInheritVelocityModifier::LinkObject   bspsysinheritvelocitymodifier.cpp:157
 namespace f4m_141c5c850 {
@@ -330,34 +246,6 @@ void Initialize(BSPSysInheritVelocityModifier* modifier, InheritVelocityParticle
     }
 }
 }   // namespace f4m_141c5cc70
-
-// @f4 0x141c5cd20
-// BSPSysInheritVelocityModifier::HandleReset   bspsysinheritvelocitymodifier.cpp:77
-namespace f4m_141c5cd30 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x44];
-	float f44;
-	float f48;
-	float f4c;
-	unsigned int u50;
-};
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-void BSPSysInheritVelocityModifier_HandleReset(Object* apThis)
-{
-	apThis->u50 = 0x7f7fffff;
-	apThis->f44 = NiPoint3_ZERO;
-	apThis->f48 = DAT_145c08da4;
-	float v0 = DAT_145c08da8;
-	apThis->f4c = v0;
-}
-}   // namespace f4m_141c5cd30
 
 // @f4 0x141c5cd60
 // BSPSysInheritVelocityModifier::ProcessClone   bspsysinheritvelocitymodifier.cpp:113

@@ -4,17 +4,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a4d0
-// hkbEventInfo::staticClass   hkbeventinforeflection.cpp:73
-namespace f4m_141a6a4e0 {
-extern unsigned char hkbEventInfoClass_f[];
-
-void* hkbEventInfo_staticClass()
-{
-    return hkbEventInfoClass_f;
-}
-}   // namespace f4m_141a6a4e0
-
 // @f4 0x141a6a4e0
 // cleanupLoadedObjecthkbEventInfo   hkbeventinforeflection.cpp:80
 namespace f4m_141a6a4f0 {

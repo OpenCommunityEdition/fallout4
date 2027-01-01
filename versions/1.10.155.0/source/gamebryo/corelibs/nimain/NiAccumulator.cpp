@@ -1,5 +1,6 @@
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
@@ -17,6 +18,10 @@ void NiAccumulator::FinishAccumulating() {
 
 bool NiAccumulator::IsAccumulating() const {
     return m_pkCamera ? true : false;
+}
+
+void NiAccumulator::CopyMembers(NiAccumulator *pkDest, NiCloningProcess &kCloning) {
+    NiObject::CopyMembers(pkDest, kCloning);
 }
 
 void NiAccumulator::LoadBinary(NiStream &kStream) {

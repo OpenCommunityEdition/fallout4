@@ -5,17 +5,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141ddf570
-// hkpPositionConstraintMotor::staticClass   hkppositionconstraintmotorreflection.cpp:63
-namespace f4m_141ddf580 {
-extern unsigned char hkpPositionConstraintMotorClass_f[];
-
-void* hkpPositionConstraintMotor_staticClass()
-{
-    return hkpPositionConstraintMotorClass_f;
-}
-}   // namespace f4m_141ddf580
-
 // @f4 0x141ddf580
 // finishLoadedObjecthkpPositionConstraintMotor   hkppositionconstraintmotorreflection.cpp:70
 namespace f4m_141ddf590 {

@@ -5356,52 +5356,6 @@ void TESQuest::ForEachAliasedRef<lambda_70f841fb9da9444230baebd0b11ce1ca>(
 }
 }   // namespace f4m_1405e8d10
 
-// @f4 0x1405ea7b0
-// TESObjectCELL::ForEachReference<`anonymous namespace'::CheckRefAgainstConditionsFunc>   tesobjectcell.h:780
-namespace f4m_1405ea7c0 {
-void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
-int CheckRefAgainstConditionsFunc_op_call(void* context, void* item);
-
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct LockedContainer {
-    char field_00[0x70];
-    ItemArray items;
-    char field_88[0x38];
-    BSSpinLock lock;
-};
-
-struct SpinLockGuard {
-    BSSpinLock* lock;
-
-    SpinLockGuard(BSSpinLock* target) : lock(target)
-    {
-        BSSpinLock_Lock(lock, 0);
-    }
-    ~SpinLockGuard()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-};
-
-// Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference(LockedContainer* container, void* context)
-{
-    SpinLockGuard guard(&container->lock);
-    int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
-        result = CheckRefAgainstConditionsFunc_op_call(context, item);
-    }
-    return result;
-}
-}   // namespace f4m_1405ea7c0
-
 // @f4 0x1405ee380
 // `anonymous namespace'::GetAllGoodLocationsFunctor::GetAllGoodLocationsFunctor   tesquest.cpp:3854
 namespace f4m_1405ee390 {
@@ -5565,42 +5519,6 @@ QueuedPromoteQuestTask::QueuedPromoteQuestTask(TESQuest* apQuest)
 {
 }
 }   // namespace f4m_1405ee570
-
-// @f4 0x1405ef5b0
-// `anonymous namespace'::SharedConditionCache::~SharedConditionCache
-namespace f4m_1405ef5c0 {
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-struct HeapArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ~HeapArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-};
-
-struct ArrayPair_1405ef5c0 {
-    uint64_t unk00;
-    HeapArray first;
-    HeapArray second;
-
-    ~ArrayPair_1405ef5c0();
-};
-
-// src: reasoned name (destructor of an unidentified class that holds two heap arrays)
-ArrayPair_1405ef5c0::~ArrayPair_1405ef5c0()
-{
-}
-}   // namespace f4m_1405ef5c0
 
 // @f4 0x1405f03b0
 // `anonymous namespace'::CheckRefAgainstConditionsFunc::operator()   tesquest.cpp:2432

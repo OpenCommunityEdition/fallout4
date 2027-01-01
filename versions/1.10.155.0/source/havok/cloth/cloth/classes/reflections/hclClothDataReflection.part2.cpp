@@ -5,23 +5,6 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141df8ea0
-// hclClothData::staticClass   hclclothdatareflection.cpp:104
-namespace f4m_141df8eb0 {
-extern char hclClothDataClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclClothData_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclClothData_staticClass() const
-{
-    return &hclClothDataClass_f;
-}
-}   // namespace f4m_141df8eb0
-
 // @f4 0x141df8eb0
 // finishLoadedObjecthclClothData   hclclothdatareflection.cpp:111
 namespace f4m_141df8ec0 {

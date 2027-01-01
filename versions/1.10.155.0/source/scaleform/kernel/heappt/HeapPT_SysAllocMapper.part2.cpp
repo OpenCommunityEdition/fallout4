@@ -2,72 +2,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1422eef50
-// Scaleform::SysAllocMapper::SysAllocMapper   heappt_sysallocmapper.cpp:39
-namespace f4m_1422eef60 {
-typedef uint64_t (*Callback1R)(uint64_t);
-extern uint8_t DAT_142ee8b90[];
-extern uint64_t Scaleform_Alg_UpperBit(uint64_t);
-
-uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *argument1,uint64_t *argument2,uint64_t argument3,int64_t argument4, uint8_t argument5)
-{
-  uint8_t value1;
-  int64_t value2;
-
-  argument1[1] = (uint64_t)argument2;
-  argument1[4] = argument3;
-  argument1[0x68] = 0xffffffffffffffff;
-  argument1[2] = 0;
-  argument1[6] = 0;
-  argument1[0x67] = 0;
-  argument1[0x6a] = 0;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142ee8b90);
-  value2 = 1;
-  if (argument4 != 0) {
-    value2 = argument4;
-  }
-  argument1[5] = value2;
-  *(uint8_t *)(argument1 + 0x69) = argument5;
-  value2 = ((Callback1R)(*(uint64_t *)*argument2))((uint64_t)(argument2));
-  argument1[2] = value2;
-  value1 = (uint8_t)Scaleform_Alg_UpperBit((uint64_t)(value2));
-  argument1[6] = 0;
-  argument1[0x67] = 0;
-  argument1[3] = (uint64_t)value1;
-  argument1[0x68] = 0xffffffffffffffff;
-  argument1[5] = ~(value2 - 1U) & argument1[5] + -1 + value2;
-  return argument1;
-}
-}   // namespace f4m_1422eef60
-
-// @f4 0x1422ef060
-// Scaleform::SysAllocMapper::Alloc   heappt_sysallocmapper.cpp:360
-namespace f4m_1422ef070 {
-extern uint64_t Scaleform_SysAllocMapper_allocMem(uint64_t, uint64_t, uint64_t);
-extern uint64_t Scaleform_SysAllocMapper_reserveSegment(uint64_t, uint64_t);
-
-int64_t Scaleform_SysAllocMapper_Alloc(int64_t argument1,int64_t argument2,uint64_t argument3)
-{
-  char value1;
-  int64_t value2;
-  uint64_t value3;
-
-  if (argument3 < *(uint64_t *)(argument1 + 0x10)) {
-    argument3 = *(uint64_t *)(argument1 + 0x10);
-  }
-  value3 = argument2 + -1 + argument3 & ~(argument3 - 1);
-  value2 = Scaleform_SysAllocMapper_allocMem((uint64_t)(argument1), (uint64_t)(value3), (uint64_t)(argument3));
-  if (value2 == 0) {
-    value1 = (char)Scaleform_SysAllocMapper_reserveSegment((uint64_t)(argument1), (uint64_t)(value3));
-    if (value1 == '\0') {
-      return 0;
-    }
-    value2 = Scaleform_SysAllocMapper_allocMem((uint64_t)(argument1), (uint64_t)(value3), (uint64_t)(argument3));
-  }
-  return value2;
-}
-}   // namespace f4m_1422ef070
-
 // @f4 0x1422ef0f0
 // Scaleform::HeapPT::BitSet1::FindFreeSize   heappt_bitset1.h:149
 namespace f4m_1422ef100 {
@@ -233,43 +167,6 @@ unsigned __int64 BitSet1::FindUsedSize(unsigned long const* buf, unsigned __int6
 }
 }   // namespace f4m_1422ef310
 
-// @f4 0x1422ef380
-// Scaleform::SysAllocMapper::Free   heappt_sysallocmapper.cpp:422
-namespace f4m_1422ef390 {
-struct Object_1422ef390
-{
-    void* unk00;                     
-    uint64_t unk08;                  
-    uint64_t unk10;                  
-};
-
-struct Table_1422ef390
-{
-    uint64_t unk00;                  
-    uint64_t unk08;                  
-    uint64_t minAlignment;           
-    uint8_t unk18[0x30];             
-    Object_1422ef390 entries[1];      
-};
-
-uint64_t Scaleform_SysAllocMapper_freeMem(Table_1422ef390* table, void* arg, uint64_t size, uint64_t alignment);
-void Scaleform_SysAllocMapper_releaseSegment(Table_1422ef390* table, uint64_t index);
-
-bool Scaleform_SysAllocMapper_Free(Table_1422ef390* table, void* arg, uint64_t size, uint64_t alignment)
-{
-    if (alignment < table->minAlignment)
-        alignment = table->minAlignment;
-
-    uint64_t rounded = (size - 1 + alignment) & ~(alignment - 1);
-    uint64_t index = Scaleform_SysAllocMapper_freeMem(table, arg, rounded, alignment);
-
-    if (table->entries[index].unk00 == 0)
-        Scaleform_SysAllocMapper_releaseSegment(table, index);
-
-    return true;
-}
-}   // namespace f4m_1422ef390
-
 // @f4 0x1422ef3d0
 // Scaleform::SysAllocMapper::GetBase   heappt_sysallocmapper.cpp:439
 namespace f4m_1422ef3e0 {
@@ -293,41 +190,6 @@ void* Scaleform_SysAllocMapper_GetBase(Object* apArg1)
     return 0;
 }
 }   // namespace f4m_1422ef3e0
-
-// @f4 0x1422ef400
-// Scaleform::SysAllocMapper::GetInfo   heappt_sysallocmapper.cpp:64
-namespace f4m_1422ef410 {
-struct Source_1422ef410
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t value10;   
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t value28;   
-};
-
-struct Dest_1422ef410
-{
-    uint64_t value00;   
-    uint64_t zero08;    
-    uint64_t value10;   
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t flag28;     
-};
-
-void Scaleform_SysAllocMapper_GetInfo(Source_1422ef410* source, Dest_1422ef410* dest)
-{
-    dest->value00 = source->value10;
-    dest->zero08 = 0;
-    uint64_t value = source->value28;
-    if (value <= 0x1000)
-        value = 0;
-    dest->flag28 = 1;
-    dest->value10 = value;
-}
-}   // namespace f4m_1422ef410
 
 // @f4 0x1422ef440
 // Scaleform::HeapPT::BitSet1::GetValue   heappt_bitset1.h:42

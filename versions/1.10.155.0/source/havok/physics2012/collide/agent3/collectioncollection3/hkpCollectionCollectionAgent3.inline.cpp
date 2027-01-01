@@ -4,6 +4,9 @@
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/collide/1axissweep/hk1axissweep.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/string/hkstring.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #endif
 
 #ifdef BETAVERSION

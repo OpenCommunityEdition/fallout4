@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkxVertexDescription;
 
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/scenedata/mesh/hkxvertexdescription.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexdescription.h"
 

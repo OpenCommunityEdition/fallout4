@@ -127,7 +127,6 @@
 "?NiPSysVolumeEmitter_ms_RTTI@f4m_141cd6950@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysVolumeEmitter@@2VNiRTTI@@B",
 "?NiParticleSystem_ms_RTTI@f4m_141cd6830@@3QBEB": "?ms_RTTI@NiParticleSystem@@2VNiRTTI@@B",
 "?NiParticleSystem_ms_RTTI@f4m_141cd6950@@3UNiRTTI@1@B": "?ms_RTTI@NiParticleSystem@@2VNiRTTI@@B",
-"?NiParticles_GetActiveVertexCount@f4m_141cd7470@@YAIPEBUObject_141cd7470@1@@Z": "?GetActiveVertexCount@NiParticles@@QEBAIXZ",
 "?NiRTTI_ctor@f4m_142af4d30@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiTArray_SetAt@f4m_141cd5b30@@YAXPEAXI0@Z": "?SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z",
 "?NiTArray_SetAt@f4m_141cd60a0@@YAXPEAUArray_141cd60a0@1@IPEAPEAVItem_141cd60a0@1@@Z": "?SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z",

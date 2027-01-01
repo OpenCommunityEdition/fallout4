@@ -69,27 +69,6 @@ Target* Render_ShapeDataFloatMP_scalar_deleting_destructor(Target* self, int fla
 }
 }   // namespace f4m_1423ffb40
 
-// @f4 0x1423ffb80
-// Scaleform::Render::ShapeDataFloatMP::CountLayers   render_shapedatafloatmp.cpp:28
-namespace f4m_1423ffb90 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x88];
-	unsigned __int64 u88;
-};
-
-void Render_ShapeDataFloatTempl_EndShape(unsigned __int64);
-void Render_ShapeMeshProvider_AttachShape(Object*, unsigned __int64, unsigned int);
-
-void Render_ShapeDataFloatMP_CountLayers(Object* apThis)
-{
-	Render_ShapeDataFloatTempl_EndShape(apThis->u88);
-	Render_ShapeMeshProvider_AttachShape(apThis, apThis->u88, 0);
-}
-}   // namespace f4m_1423ffb90
-
 // @f4 0x142b365e0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:100
 namespace f4m_142b365f0 {

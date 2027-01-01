@@ -7,12 +7,16 @@ class __declspec(dllexport) BSLightingShaderMaterialParallax;
 class __declspec(dllexport) BSMultiIndexTriShape;
 class __declspec(dllexport) BSShadowLight;
 class __declspec(dllexport) BSShadowDirectionalLight;
+class __declspec(dllexport) ShadowSceneNode;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsshadowdirectionallight.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/shaders/bslightingshadermaterial.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
+#include "bsshader/shadowscenenode.h"
 

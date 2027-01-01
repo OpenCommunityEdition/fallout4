@@ -3,33 +3,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x1421cb710
-// Scaleform::Render::StateData::Interface::Interface   render_statebag.cpp:44
-namespace f4m_1421cb720 {
-extern uint8_t DAT_142ec9510[];
-extern uint8_t StateType_Interfaces[];
-
-uint64_t * StateData_Interface_ctor(uint64_t *argument1,int argument2)
-{
-  *(int *)(argument1 + 1) = argument2;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142ec9510);
-  *(uint64_t **)(StateType_Interfaces + (int64_t)argument2 * 8) = argument1;
-  return argument1;
-}
-}   // namespace f4m_1421cb720
-
-// @f4 0x1421cb730
-// Scaleform::Render::Render_States_ForceLinkClass::Render_States_ForceLinkClass   render_statebag.cpp:27
-namespace f4m_1421cb740 {
-void Render_StateData_InitDefaultStates_ForceLink(void*);
-
-void* Render_Render_States_ForceLinkClass_ctor(void* apArg1)
-{
-    Render_StateData_InitDefaultStates_ForceLink(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_1421cb740
-
 // @f4 0x1421cb750
 // Scaleform::Render::StateBag::StateBag   render_statebag.cpp:313
 namespace f4m_1421cb760 {
@@ -57,27 +30,6 @@ uint64_t * Render_StateBag_ctor(uint64_t *argument1,uint64_t *argument2)
   return argument1;
 }
 }   // namespace f4m_1421cb760
-
-// @f4 0x1421cb7f0
-// Scaleform::Render::StateData::Interface::`scalar deleting destructor'
-namespace f4m_1421cb800 {
-void op_delete(void *object);
-
-extern void *DAT_142ec9510;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *StateData_Interface_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142ec9510;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_1421cb800
 
 // @f4 0x1421cb840
 // Scaleform::Render::StateBag::GetAt   render_statebag.cpp:243

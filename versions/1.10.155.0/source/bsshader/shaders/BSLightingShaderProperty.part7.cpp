@@ -687,35 +687,6 @@ void BSLightingShaderProperty::SaveBinary(NiStream& stream)
 }
 }   // namespace f4m_1427cc6d0
 
-// @f4 0x1427cc810
-// BSLightingShaderProperty::IsEqual   bslightingshaderproperty.cpp:305
-namespace f4m_1427cc820 {
-class BSLightingShaderProperty;
-
-bool BSLightingShaderProperty_IsEqual(const BSLightingShaderProperty*)
-{
-    return false;
-}
-}   // namespace f4m_1427cc820
-
-// @f4 0x1427cc820
-// BSLightingShaderProperty::PostLinkObject   bslightingshaderproperty.cpp:310
-namespace f4m_1427cc830 {
-struct BSLightingShaderProperty;
-struct NiStream;
-
-extern __declspec(thread) unsigned int etMemContextS;
-void BSShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* stream) throw();
-
-void BSLightingShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* stream) {
-    const unsigned int kShaderPropertyContext = 0x1C;
-    const unsigned int previousContext = etMemContextS;
-    etMemContextS = kShaderPropertyContext;
-    BSShaderProperty_PostLinkObject(property, stream);
-    etMemContextS = previousContext;
-}
-}   // namespace f4m_1427cc830
-
 // @f4 0x1427cc870
 // BSLightingShaderProperty::BSLightingShaderProperty   bslightingshaderproperty.cpp:327
 namespace f4m_1427cc880 {
@@ -817,17 +788,6 @@ void* BSLightingShaderProperty_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1427cc880
-
-// @f4 0x1427ccab0
-// BSLightingShaderProperty::QShader   bslightingshaderproperty.cpp:543
-namespace f4m_1427ccac0 {
-class BSLightingShaderProperty;
-
-unsigned int BSLightingShaderProperty_QShader(const BSLightingShaderProperty*)
-{
-    return 8u;
-}
-}   // namespace f4m_1427ccac0
 
 // @f4 0x1427ccac0
 // BSLightingShaderProperty::InitINISettings   bslightingshaderproperty.cpp:551
@@ -1257,13 +1217,6 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
     return pResult;
 }
 }   // namespace f4m_1427cd300
-
-// @f4 0x1427cd3d0
-// BSLightingShaderProperty::GetRootName   bslightingshaderproperty.cpp:564
-namespace f4m_1427cd3e0 {
-struct Obj { char m_pad[1]; };
-Obj* BSLightingShaderProperty_GetRootName(Obj* self) { return (Obj*)((char*)self + 0xc0); }
-}   // namespace f4m_1427cd3e0
 
 // @f4 0x1427cd3e0
 // BSLightingShaderProperty::SetRefractionRecurse   bslightingshaderproperty.cpp:2697
@@ -1785,47 +1738,6 @@ uint64_t BSLightingShaderProperty_DoClearRenderPasses(uint64_t arg1)
 }
 }   // namespace f4m_1427cfb40
 
-// @f4 0x1427cfbc0
-// <lambda_f7a9a51fa56ad48107c9d3eba840bf39>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1427cfbd0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f7a9a51f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1427cfbd0
-
-// @f4 0x1427cfc50
-// <lambda_a8c9704881a290d1b5934f0960663082>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1427cfc60 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_a8c97048_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1427cfc60
-
-// @f4 0x1427cfc70
-// <lambda_a8c9704881a290d1b5934f0960663082>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1427cfc80 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_a8c97048(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1427cfc80
-
 // @f4 0x1427cfca0
 // BSCRC32::CRC<`BSLightingShaderProperty::ComputeCRC32'::`2'::Databuffer>   bscrc32.h:107
 namespace f4m_1427cfcb0 {
@@ -1907,17 +1819,6 @@ void* Object_1427d0100::BSLightingShaderProperty_GetBaseTexture() const
     return inner->value;
 }
 }   // namespace f4m_1427d0100
-
-// @f4 0x1427d0110
-// BSShaderManager::GetInterior   bsshadermanager.h:500
-namespace f4m_1427d0120 {
-extern uint8_t DAT_146721bc4;
-
-uint32_t BSShaderManager_GetInterior()
-{
-    return DAT_146721bc4;
-}
-}   // namespace f4m_1427d0120
 
 // @f4 0x1427d0140
 // BSLightingShaderProperty::GetSpecularColor   bslightingshaderproperty.h:404

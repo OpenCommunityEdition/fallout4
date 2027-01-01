@@ -48,52 +48,6 @@ WeightSlot* NiLinColorKey_CreateFromStream(Owner* owner, uint32_t count) {
 }
 }   // namespace f4m_141c4e480
 
-// @f4 0x141c4e610
-// NiLinColorKey::CreateArray   nilincolorkey.cpp:46
-namespace f4m_141c4e620 {
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-    static void UpdateInitState(char* cbuffer, unsigned int* uiinitFence) throw();
-};
-
-extern MemoryManager DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*) throw();
-
-struct NiColorA_141c4e620
-{
-    float r, g, b, a;
-    NiColorA_141c4e620() throw() : r(0.0f), g(0.0f), b(0.0f), a(0.0f) {}
-};
-
-struct NiAnimationKey { float m_fTime; NiAnimationKey() throw() : m_fTime(-1.0f) {} };
-
-class NiLinColorKey : public NiAnimationKey
-{
-public:
-    NiColorA_141c4e620 m_kColor;
-    NiLinColorKey() throw() {}
-    ~NiLinColorKey() throw() {}
-
-    static void* operator new[](size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return DAT_1438cc980.Allocate(size, 0, false);
-    }
-
-    static NiAnimationKey* CreateArray(unsigned int uiNumKeys) throw();
-};
-
-// src: PC_PDB_2019 0x141c4e620
-NiAnimationKey* NiLinColorKey::CreateArray(unsigned int uiNumKeys) throw()
-{
-    return new NiLinColorKey[uiNumKeys];
-}
-}   // namespace f4m_141c4e620
-
 // @f4 0x141c4e730
 // NiLinColorKey::Insert   nilincolorkey.cpp:68
 namespace f4m_141c4e740 {

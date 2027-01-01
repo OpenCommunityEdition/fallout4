@@ -51,72 +51,6 @@ void NiObject_CopyMembers(void* apArg1, void* apArg2, Object* apArg3)
 }
 }   // namespace f4m_141b949a0
 
-// @f4 0x141b94a50
-// NiObject::RegisterStreamables   niobject.cpp:263
-namespace f4m_141b94a60 {
-// Registers an object with a stream for saving.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class NiObject;
-
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
-
-// Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
-// declared in reverse, the order Visual C++ gives their slots).
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(const char* fileName);
-    virtual bool Load(char* buffer, uint64_t bufferSize);
-    virtual bool Load(NiBinaryStream* input);
-    virtual bool Save(const char* fileName);
-    virtual bool Save(char*& buffer, uint64_t& bufferSize);
-    virtual bool Save(NiBinaryStream* output);
-    virtual bool RegisterFixedString(const BSFixedString& string);
-    virtual bool RegisterSaveObject(NiObject* object);
-    virtual void ChangeObject(NiObject* newObject);
-    virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
-    virtual void SaveLinkID(const NiObject* object);
-
-    unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
-
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    bool NiObject_RegisterStreamables(NiStream& stream);   // NiObject::RegisterStreamables (src: CommonLibF4 NiObject.h, slot 1D)
-};
-
-bool NiObject::NiObject_RegisterStreamables(NiStream& stream)
-{
-    return stream.RegisterSaveObject(this);
-}
-}   // namespace f4m_141b94a60
-
 // @f4 0x141b94a80
 // NiObject::IsEqual   niobject.cpp:285
 namespace f4m_141b94a90 {
@@ -210,34 +144,6 @@ bool NiObject::NiObject_IsEqual(NiObject* object)
     return true;
 }
 }   // namespace f4m_141b94a90
-
-// @f4 0x141b94bd0
-// NiObject::Clone   niobject.cpp:140
-namespace f4m_141b94be0 {
-struct FUN_141b94be0_Object;
-
-typedef void* (FUN_141b94be0_Method)(FUN_141b94be0_Object*, void*);
-
-struct FUN_141b94be0_Vtable {
-    uint8_t unk00[0xd0];
-    FUN_141b94be0_Method* method_d0;
-    uint8_t unk_d8[0x100 - 0xd8];
-    FUN_141b94be0_Method* method_100;
-};
-
-struct FUN_141b94be0_Object {
-    FUN_141b94be0_Vtable* vtable;
-};
-
-extern "C" void* NiObject_Clone(FUN_141b94be0_Object* self, void* arg)
-{
-    FUN_141b94be0_Vtable* vtable = self->vtable;
-    void* result = vtable->method_d0(self, arg);
-    FUN_141b94be0_Vtable* vtable2 = self->vtable;
-    vtable2->method_100(self, arg);
-    return result;
-}
-}   // namespace f4m_141b94be0
 
 // @f4 0x141b94c20
 // NiObject::CreateSharedClone   niobject.cpp:156
@@ -478,23 +384,6 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
 }
 }   // namespace f4m_141b94d80
 
-// @f4 0x141b94ed0
-// NiObject::NiObject   niobject.cpp:97
-namespace f4m_141b94ee0 {
-extern unsigned char DAT_142c4cc38[];
-extern volatile long NiRefObject_ms_uiObjects;
-extern unsigned char DAT_142e142c8[];
-
-uint64_t NiObject_ctor(uint64_t arg1)
-{
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4cc38);
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e142c8);
-    return arg1;
-}
-}   // namespace f4m_141b94ee0
-
 // @f4 0x141b95460
 // `anonymous namespace'::DeepCopyStream::DeepCopyStream
 namespace f4m_141b95470 {
@@ -544,38 +433,6 @@ void* ScalarDeletingDestructor(DeepCopyStream* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_141b95610
-
-// @f4 0x141b95660
-// NiObject::`scalar deleting destructor'
-namespace f4m_141b95670 {
-extern char DAT_142c4cc38;
-extern long NiRefObject_ms_uiObjects;
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls141b95670 {
-public:
-    void* vtbl;         // +0x00
-
-    Cls141b95670* NiObject_scalar_deleting_destructor(int flags);
-};
-
-Cls141b95670* Cls141b95670::NiObject_scalar_deleting_destructor(int flags)
-{
-    vtbl = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_141b95670
 
 // @f4 0x141b95b90
 // `anonymous namespace'::DeepCopyStream::LoadHeader   niobject.cpp:194

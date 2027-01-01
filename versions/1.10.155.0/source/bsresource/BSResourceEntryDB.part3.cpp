@@ -52,119 +52,6 @@ EntryBase* BSResource_EntryBase_ctor(EntryBase* apThis, Object* arID)
 }
 }   // namespace f4m_141b6cfb0
 
-// @f4 0x141b6cfe0
-// BSResource::EntryBase::EntryBase   bsresourceentrydb.cpp:47
-namespace f4m_141b6cff0 {
-struct AtomicValue_141b6cff0 {
-    volatile uint32_t value;
-
-    AtomicValue_141b6cff0(uint32_t v) : value(v) {}
-
-    uint32_t operator=(const AtomicValue_141b6cff0& other)
-    {
-        value = other.value;
-        return value;
-    }
-};
-
-struct Record_141b6cff0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    AtomicValue_141b6cff0 index;
-    uint64_t data;
-};
-
-Record_141b6cff0* BSResource_EntryBase_ctor_2(Record_141b6cff0* dest, const Record_141b6cff0* src, uint32_t index)
-{
-    dest->unk00 = src->unk00;
-    dest->unk04 = src->unk04;
-    dest->unk08 = src->unk08;
-    dest->index = AtomicValue_141b6cff0(index + 1);
-    dest->data = 0;
-    return dest;
-}
-}   // namespace f4m_141b6cff0
-
-// @f4 0x141b6d020
-// BSResource::EntryBase::~EntryBase   bsresourceentrydb.cpp:50
-namespace f4m_141b6d030 {
-extern "C" long _InterlockedCompareExchange(long* destination, long exchange, long comparand);
-
-struct RefCounted
-{
-    virtual void unknown000(int value);
-    uint8_t unknown008[4];
-    long refCount;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x10];
-    RefCounted* refCounted;
-};
-
-void BSResource_EntryBase_dtor(Object* object)
-{
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL)
-    {
-        long value = refCounted->refCount;
-        long newRef;
-        long previous;
-        do
-        {
-            previous = value;
-            newRef = previous - 0x1000;
-            value = _InterlockedCompareExchange(&refCounted->refCount, newRef, previous);
-        } while (value != previous);
-        if ((newRef & 0xfffff000) == 0)
-            refCounted->unknown000(1);
-    }
-}
-}   // namespace f4m_141b6d030
-
-// @f4 0x141b6d060
-// BSResource::IEntryDB::PostFlushNotify::PostFlushNotify   bsresourceentrydb.cpp:254
-namespace f4m_141b6d070 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned __int64 u10;
-};
-extern void* DAT_142e13460[];
-
-Object* IEntryDB_PostFlushNotify_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e13460;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_141b6d070
-
-// @f4 0x141b6d080
-// BSResource::IEntryDB::PostFlushNotify::~PostFlushNotify   bsresourceentrydb.cpp:258
-namespace f4m_141b6d090 {
-// The destructor of BSResource::IEntryDB::PostFlushNotify: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace BSResource {
-namespace IEntryDB {
-// src: RTTI
-class PostFlushNotify {
-public:
-    virtual ~PostFlushNotify();
-};
-}
-}
-
-BSResource::IEntryDB::PostFlushNotify::~PostFlushNotify()
-{
-}
-}   // namespace f4m_141b6d090
-
 // @f4 0x141b6d0a0
 // BSResource::IEntryDB::PostFlushNotify::TryAbort   bsresourceentrydb.cpp:264
 namespace f4m_141b6d0b0 {
@@ -235,24 +122,6 @@ uint64_t * BSResource_IEntryDB_ctor(uint64_t *argument1)
 }
 }   // namespace f4m_141b6d0f0
 
-// @f4 0x141b6d190
-// BSResource::IEntryDB::~IEntryDB   bsresourceentrydb.cpp:105
-namespace f4m_141b6d1a0 {
-// The destructor of BSResource::IEntryDB: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace BSResource {
-// src: RTTI
-class IEntryDB {
-public:
-    virtual ~IEntryDB();
-};
-}
-
-BSResource::IEntryDB::~IEntryDB()
-{
-}
-}   // namespace f4m_141b6d1a0
-
 // @f4 0x141b6d1b0
 // BSResource::IEntryDB::RegisterPostFlushNotify   bsresourceentrydb.cpp:245
 namespace f4m_141b6d1c0 {
@@ -312,37 +181,6 @@ bool Object_141b6d300::BSResource_IEntryDB_ExistsIn(void* key)
     return result;
 }
 }   // namespace f4m_141b6d300
-
-// @f4 0x141b6d330
-// BSResource::IEntryDB::MergePrioritiesFromTo   bsresourceentrydb.cpp:237
-namespace f4m_141b6d340 {
-class Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	Member8_Object k8;
-};
-
-void BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(void*, unsigned int, unsigned int);
-
-void BSResource_IEntryDB_MergePrioritiesFromTo(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
-{
-	apThis->V4();
-	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&apThis->k8, (unsigned int)auiArg1, (unsigned int)auiArg2);
-}
-}   // namespace f4m_141b6d340
 
 // @f4 0x141b6d370
 // BSResource::IEntryDB::FlushPostFlushNotify   bsresourceentrydb.cpp:155
@@ -635,50 +473,6 @@ void* BSResource_IEntryDB_SetThreadOnWaitHandleCB(void* value)
     return previous;
 }
 }   // namespace f4m_141b6d690
-
-// @f4 0x141b6d6b0
-// BSResource::IEntryDB::QIsPrimaryLoadingThread   bsresourceentrydb.cpp:59
-namespace f4m_141b6d6c0 {
-extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-bool BSResource_IEntryDB_QIsPrimaryLoadingThread()
-{
-    return GetCurrentThreadId() == BSResource_IEntryDB_PrimaryLoadingThreadID;
-}
-}   // namespace f4m_141b6d6c0
-
-// @f4 0x141b6d6d0
-// BSResource::IEntryDB::SetPrimaryLoadingThreadID   bsresourceentrydb.cpp:64
-namespace f4m_141b6d6e0 {
-extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
-
-// Sets the global value.
-void BSResource_IEntryDB_SetPrimaryLoadingThreadID(uint32_t value)
-{
-    BSResource_IEntryDB_PrimaryLoadingThreadID = value;
-}
-}   // namespace f4m_141b6d6e0
-
-// @f4 0x141b6d6e0
-// BSResource::IEntryDB::QCanRequestWait   bsresourceentrydb.cpp:69
-namespace f4m_141b6d6f0 {
-extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
-extern uint8_t BSResource_IEntryDB_bPrimaryLoadingThreadActive;
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-bool BSResource_IEntryDB_QCanRequestWait()
-{
-    if (BSResource_IEntryDB_bPrimaryLoadingThreadActive != 0) {
-        if (GetCurrentThreadId() != BSResource_IEntryDB_PrimaryLoadingThreadID) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_141b6d6f0
 
 // @f4 0x141b6da00
 // BSResource::EntryDBBaseUtil::DemandEntryAction   bsresourceentrydb.cpp:313
@@ -1699,16 +1493,6 @@ namespace BSResource
 }
 }   // namespace f4m_141b6e600
 
-// @f4 0x141b6e770
-// IEntryDBThreadData::DefaultWaitHandleCB   bsresourceentrydb.cpp:19
-namespace f4m_141b6e780 {
-// Always false (a trivial override).
-bool IEntryDBThreadData_DefaultWaitHandleCB()
-{
-    return false;
-}
-}   // namespace f4m_141b6e780
-
 // @f4 0x141b6e780
 // <lambda_11bd763883869173b9cce76eb0d1af57>::<lambda_11bd763883869173b9cce76eb0d1af57>   bsresourceentrydb.cpp:188
 namespace f4m_141b6e790 {
@@ -1866,71 +1650,6 @@ void BSResource_EntryBucketQueue_LooseProcessAbsolute(TaskQueue* queues, uint32_
     }
 }
 }   // namespace f4m_141b6e850
-
-// @f4 0x141b6ea20
-// BSResource::IEntryDB::`scalar deleting destructor'
-namespace f4m_141b6ea30 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVIEntryDB@BSResource@@)
-namespace BSResource {
-    class IEntryDB {
-    public:
-        virtual ~IEntryDB() {}
-    };
-}
-
-// src: RTTI (slot 0 of BSResource::IEntryDB's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSResource::IEntryDB* object, unsigned int flags)
-{
-    object->BSResource::IEntryDB::~IEntryDB();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b6ea30
-
-// @f4 0x141b6ea70
-// BSResource::IEntryDB::PostFlushNotify::`scalar deleting destructor'
-namespace f4m_141b6ea80 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVPostFlushNotify@IEntryDB@BSResource@@)
-namespace BSResource {
-    class IEntryDB {
-    public:
-        class PostFlushNotify {
-        public:
-            virtual ~PostFlushNotify() {}
-        };
-    };
-}
-
-// src: RTTI (slot 0 of BSResource::IEntryDB::PostFlushNotify's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSResource::IEntryDB::PostFlushNotify* object, unsigned int flags)
-{
-    object->BSResource::IEntryDB::PostFlushNotify::~PostFlushNotify();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b6ea80
 
 // @f4 0x141b6eac0
 // BSResource::Location::CreateStream   bsresourcelocation.h:137

@@ -6,18 +6,31 @@ class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) BGSSceneActionPlayerDialogue;
 class __declspec(dllexport) TESTopicInfo;
 class __declspec(dllexport) BGSScene;
+class __declspec(dllexport) Actor;
+class __declspec(dllexport) PlayerCharacter;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/playercharacter.h"
 #include "game/ai/viewcaster.h"
 #include "game/dialogue/menutopic.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/bgssceneactionplayerdialogue.h"

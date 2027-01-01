@@ -46,24 +46,6 @@ BSSystemUtilitiesStrings& BSSystemUtilitiesStrings::QInstance()
 }
 }   // namespace f4m_14292d4c0
 
-// @f4 0x14292d530
-// BSSystemUtilitiesStrings::Initialize   bssystemutilitiesstrings.cpp:42
-namespace f4m_14292d540 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-};
-
-
-void BSSystemUtilitiesStrings_Initialize(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
-    return;
-}
-}   // namespace f4m_14292d540
-
 // @f4 0x14292d540
 // BSSystemUtilitiesStrings::Destroy   bssystemutilitiesstrings.cpp:51
 namespace f4m_14292d550 {

@@ -352,39 +352,3 @@ void hkbClosestLocalFrameCollector_setCharacterAndBone(Object* apArg1, void* apA
     apArg1->m68 = apArg2;
 }
 }   // namespace f4m_1419f75f0
-
-// @f4 0x1419f7680
-// hkbClosestLocalFrameCollector::setMinimumDistance   hkbclosestlocalframecollector.cpp:115
-namespace f4m_1419f7690 {
-// The collector stores its minimum-distance setting at offset 0x78.
-struct hkbClosestLocalFrameCollector
-{
-    char reserved[120];
-    float m_minDistance;
-};
-
-// src: PC_PDB_2019 0x1419f7690
-// hkbClosestLocalFrameCollector::setMinimumDistance(float)
-void hkbClosestLocalFrameCollector_setMinimumDistance(hkbClosestLocalFrameCollector* self, float minDistance)
-{
-    self->m_minDistance = minDistance;
-}
-}   // namespace f4m_1419f7690
-
-// @f4 0x1419f7690
-// hkbClosestLocalFrameCollector::setGroup   hkbclosestlocalframecollector.cpp:120
-namespace f4m_1419f76a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x88];
-    void* m88; // +0x88
-};
-
-
-void hkbClosestLocalFrameCollector_setGroup(Object* apArg1, void* apArg2)
-{
-    apArg1->m88 = apArg2;
-}
-}   // namespace f4m_1419f76a0

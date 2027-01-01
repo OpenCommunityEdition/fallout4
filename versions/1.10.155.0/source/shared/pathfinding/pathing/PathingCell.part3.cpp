@@ -6,56 +6,6 @@
 #include <stdlib.h>
 #include <cstdint>
 
-// @f4 0x140776150
-// PathingCell::PathingCell   pathingcell.cpp:38
-namespace f4m_140776160 {
-struct Position {
-    uint32_t x;
-    uint32_t y;
-};
-
-class CellBase {
-public:
-    CellBase()
-    {
-        zero = 0;
-    }
-    uint32_t zero;
-    uint32_t spare;
-};
-
-class PathingCell : public CellBase {
-public:
-    PathingCell(const Position* pos);
-    virtual ~PathingCell();
-    uint32_t left;
-    uint32_t top;
-};
-
-PathingCell::PathingCell(const Position* pos)
-    : CellBase()
-{
-    left = pos->x;
-    top = pos->y;
-}
-}   // namespace f4m_140776160
-
-// @f4 0x140776180
-// PathingCell::~PathingCell   pathingcell.cpp:44
-namespace f4m_140776190 {
-// The destructor of BSPathingCell: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class BSPathingCell {
-public:
-    virtual ~BSPathingCell();
-};
-
-BSPathingCell::~BSPathingCell()
-{
-}
-}   // namespace f4m_140776190
-
 // @f4 0x1407761a0
 // PathingCell::GetClassType   pathingcell.cpp:50
 namespace f4m_1407761b0 {
@@ -482,25 +432,6 @@ void PathingCell_GetBhkWorld(void)
 }
 }   // namespace f4m_1407766e0
 
-// @f4 0x140776700
-// PathingCell::QValid   pathingcell.cpp:100
-namespace f4m_140776710 {
-// src: reasoned name
-struct Object {
-    char unknown000[0x10];
-    uint32_t first;
-    uint32_t second;
-
-    bool PathingCell_QValid() const;
-};
-
-// True when either count is non-zero.
-bool Object::PathingCell_QValid() const
-{
-    return first != 0 || second != 0;
-}
-}   // namespace f4m_140776710
-
 // @f4 0x140776720
 // PathingCell::QAttached   pathingcell.cpp:111
 namespace f4m_140776730 {
@@ -638,90 +569,6 @@ bool PathingCell::IsInSameSpace(const BSTSmartPointer<BSPathingCell>& aspOtherCe
 }
 }   // namespace f4m_140776790
 
-// @f4 0x140776840
-// <lambda_c8697ea45a7a00ebdc951024df84091c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140776850 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c8697ea4_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140776850
-
-// @f4 0x1407768d0
-// <lambda_8f4dbfb695ca641bc20fd0806e43a0e9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407768e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8f4dbfb6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407768e0
-
-// @f4 0x1407768f0
-// <lambda_8f4dbfb695ca641bc20fd0806e43a0e9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140776900 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_8f4dbfb6(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140776900
-
-// @f4 0x140777220
-// PathingCell::`scalar deleting destructor'
-namespace f4m_140777230 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cff7d8;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* PathingCell_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142cff7d8;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140777230
-
 // @f4 0x1407772a0
 // BSTDerivedCreator<PathingCell,BSPathingCell>::Create   bstcreatefactory.h:110
 namespace f4m_1407772b0 {
@@ -770,19 +617,6 @@ BSPathingCell* BSTDerivedCreator<PathingCell, BSPathingCell>::Create() const
     return new PathingCell;
 }
 }   // namespace f4m_1407772b0
-
-// @f4 0x142a65480
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a65490 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a65490
 
 // @f4 0x142a65490
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -868,16 +702,6 @@ int init_registerPathingCell() {
     return atexit_f(&destroy_registerPathingCell);
 }
 }   // namespace f4m_142a654c0
-
-// @f4 0x142bbe010
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bbe020 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bbe020
 
 // @f4 0x142bbe020
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

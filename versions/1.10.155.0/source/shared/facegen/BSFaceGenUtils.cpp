@@ -1,7 +1,6 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include "bsmain/bsmasterparticlesystem.local.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/actor.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
@@ -10,13 +9,6 @@
 #include "shared/facegen/bsfacegenutils.local.h"
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/tesnpc.h"
-#include "shared/tesforms/objects/tesobjecttree_defs.h"
-
-namespace {
-
-CacheBoneNamesFunctor::CacheBoneNamesFunctor() {}
-
-}  // namespace
 
 namespace BSFaceGenUtils {
 
@@ -24,15 +16,23 @@ CopyToBackBufferFunctor::CopyToBackBufferFunctor(bool abCopyBaseVerts) : bCopyBa
 
 DoUpdateBodyTint::DoUpdateBodyTint(const NiColorA &arTintColor) : rTintColor(arTintColor) {}
 
-UpdateFaceCustomizationTexturesFunctor::UpdateFaceCustomizationTexturesFunctor(TESNPC *apNPC, bool abForceNewTextures, bool abUpdateTextureFilenamesOnly) : pNPC(apNPC), bForceNewTextures(abForceNewTextures), bUpdateTextureFilenamesOnly(abUpdateTextureFilenamesOnly) {}
+UpdateFaceCustomizationTexturesFunctor::UpdateFaceCustomizationTexturesFunctor(TESNPC *apNPC, bool abForceNewTextures,
+                                                                               bool abUpdateTextureFilenamesOnly) : pNPC(apNPC),
+                                                                               bForceNewTextures(abForceNewTextures),
+                                                                               bUpdateTextureFilenamesOnly(abUpdateTextureFilenamesOnly) {}
 
 UpdateHairColorFunctor::UpdateHairColorFunctor(const NiColor &arTintColor) : rTintColor(arTintColor) {}
 
-RemoveHeadPartFromNodeFunctor::RemoveHeadPartFromNodeFunctor(TESNPC *apNPC, NiNode *apNode, BGSHeadPart *apHeadPart) : pNPC(apNPC), pNode(apNode), pHeadPartToRemove(apHeadPart) {}
+RemoveHeadPartFromNodeFunctor::RemoveHeadPartFromNodeFunctor(TESNPC *apNPC, NiNode *apNode, BGSHeadPart *apHeadPart) : pNPC(apNPC),
+                                                             pNode(apNode), pHeadPartToRemove(apHeadPart) {}
 
 AddHeadPartOnActorFunctor::AddHeadPartOnActorFunctor(Actor *apActor) : pActor(apActor) {}
 
 RemoveHeadPartOnActorFunctor::RemoveHeadPartOnActorFunctor(Actor *apActor) : pActor(apActor) {}
+
+unsigned int QCustomizationBufferSize() {
+    return 0x1400;
+}
 
 unsigned int QBlendOpShaderFlag(unsigned int auiBlendOp) {
     switch (auiBlendOp) {
@@ -47,18 +47,6 @@ unsigned int QBlendOpShaderFlag(unsigned int auiBlendOp) {
     }
     return 128;
 }
-
-}  // namespace BSFaceGenUtils
-
-namespace BSFaceGenUtils { namespace {
-
-BoneData::BoneData() : uiindex(0), ftotalweight(0.0f), pname(0) {}
-
-SortFunctor::SortFunctor() {}
-
-}}  // namespace BSFaceGenUtils
-
-namespace BSFaceGenUtils {
 
 SettingT<INISettingCollection> fGeneticBlendFactorSkinTone("fGeneticBlendFactorSkinTone:Facegen", 0.5f);
 SettingT<INISettingCollection> fGeneticBlendFactorWeight("fGeneticBlendFactorWeight:Facegen", 0.5f);

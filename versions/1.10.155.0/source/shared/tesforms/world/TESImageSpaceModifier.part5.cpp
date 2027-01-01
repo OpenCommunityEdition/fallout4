@@ -384,65 +384,6 @@ void TESImageSpaceModifier_SetupDefaultInterpolators(ObjectSlots* object)
 }
 }   // namespace f4m_14039b510
 
-// @f4 0x14039b5a0
-// TESImageSpaceModifier::MakeDefaultGetHit   tesimagespacemodifier.cpp:762
-namespace f4m_14039b5b0 {
-// src: reasoned — invokes the virtual initialization hook and marks the object
-// ready.
-void InitializeAndMarkObjectReady(void *object) {
-  typedef void (*Initialize)(void *);
-  Initialize *methods = *static_cast<Initialize **>(object);
-  methods[7](object);
-  *(static_cast<uint8_t *>(object) + 0x20) = 1;
-}
-}   // namespace f4m_14039b5b0
-
-// @f4 0x14039b5c0
-// TESImageSpaceModifier::GetConcussion   tesimagespacemodifier.cpp:62
-namespace f4m_14039b5d0 {
-extern bool TESImageSpaceModifier_bAllowGetHit;
-extern void* TESImageSpaceModifier_pConcussion;
-extern void* DAT_1459d6738;
-
-void* TESImageSpaceModifier_GetConcussion()
-{
-    if (TESImageSpaceModifier_bAllowGetHit)
-    {
-        void* value = TESImageSpaceModifier_pConcussion;
-        if (value == 0)
-        {
-            value = DAT_1459d6738;
-            TESImageSpaceModifier_pConcussion = value;
-        }
-        return value;
-    }
-
-    TESImageSpaceModifier_pConcussion = 0;
-    return 0;
-}
-}   // namespace f4m_14039b5d0
-
-// @f4 0x14039b600
-// TESImageSpaceModifier::GetPowerArmorHudRain   tesimagespacemodifier.cpp:83
-namespace f4m_14039b610 {
-extern "C" {
-    extern void* TESImageSpaceModifier_pPowerArmorHudRain;
-    extern void* DAT_1459d6770;
-}
-
-void TESImageSpaceModifier_GetPowerArmorHudRain()
-{
-    void* result = TESImageSpaceModifier_pPowerArmorHudRain;
-
-    if (result == nullptr)
-    {
-        result = DAT_1459d6770;
-    }
-
-    TESImageSpaceModifier_pPowerArmorHudRain = result;
-}
-}   // namespace f4m_14039b610
-
 // @f4 0x14039b620
 // TESImageSpaceModifier::GetDialogueIMod   tesimagespacemodifier.cpp:768
 namespace f4m_14039b630 {
@@ -471,26 +412,6 @@ uint64_t TESImageSpaceModifier_GetDialogueIMod()
     return callResult2;
 }
 }   // namespace f4m_14039b630
-
-// @f4 0x14039b680
-// TESImageSpaceModifier::GetInspectIMod   tesimagespacemodifier.cpp:790
-namespace f4m_14039b690 {
-extern "C" void* InterfaceStrings_QPowerArmorModMenu(void* self);
-extern "C" bool op_equals(void* self, void* arg);
-extern "C" void* DAT_1459d67a8;
-extern "C" void* DAT_1459d6ad8;
-
-extern "C" void* TESImageSpaceModifier_GetInspectIMod(void* self)
-{
-    void* r = InterfaceStrings_QPowerArmorModMenu(self);
-    bool b = op_equals(self, r);
-    void* result = DAT_1459d67a8;
-    if (b) {
-        result = DAT_1459d6ad8;
-    }
-    return result;
-}
-}   // namespace f4m_14039b690
 
 // @f4 0x14039be40
 // NiPointer<NiColorInterpolator>::operator NiColorInterpolator *   nismartpointer.h:125
@@ -613,67 +534,6 @@ void* TESImageSpaceModifier_scalar_deleting_destructor(void* object, uint32_t fl
     return object;
 }
 }   // namespace f4m_14039c150
-
-// @f4 0x14039c220
-// TESImageSpaceModifier::GetFormEditorID   tesimagespacemodifier.h:355
-namespace f4m_14039c230 {
-extern "C" {
-    extern uint64_t DAT_142c4bb83;
-}
-
-struct TargetStruct {
-    uint8_t unk00[0x2e8];
-    uint64_t unk2e8;
-};
-
-uint64_t TESImageSpaceModifier_GetFormEditorID(TargetStruct* self) {
-    uint64_t rdx = self->unk2e8;
-    uint64_t rax = (uint64_t)&DAT_142c4bb83;
-
-    if (rdx >= 1) {
-        rax = rdx;
-    }
-
-    return rax;
-}
-}   // namespace f4m_14039c230
-
-// @f4 0x14039c310
-// TESImageSpaceModifier::SetFormEditorID   tesimagespacemodifier.h:352
-namespace f4m_14039c320 {
-// Sets an image space modifier's editor ID: the string takes a copy of the text (its length measured).
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h and BSStringT.h.
-template <class CharT>
-class BSStringT
-{
-public:
-    void BSStringT_Set(const CharT* string, uint32_t length);   // copies the text; a length of 0 measures it
-
-    CharT* _data;
-    uint16_t _size;
-    uint16_t _capacity;
-};
-
-// src: RTTI (TESImageSpaceModifier)
-class TESImageSpaceModifier
-{
-public:
-    virtual ~TESImageSpaceModifier();
-    bool TESImageSpaceModifier_SetFormEditorID(const char* editorID);   // SetFormEditorID (src: CommonLibF4 TESForms.h, slot 0x3B)
-
-    unsigned char unknown008[0x2E0];
-    BSStringT<char> formEditorID;
-};
-
-bool TESImageSpaceModifier::TESImageSpaceModifier_SetFormEditorID(const char* editorID)
-{
-    formEditorID.BSStringT_Set(editorID, 0);
-    return true;
-}
-}   // namespace f4m_14039c320
 
 // @f4 0x1429cb370
 // `dynamic initializer for 'TESImageSpaceModifier::sDefault''   tesimagespacemodifier.cpp:104

@@ -11,45 +11,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x1429268c0
-// BSSystemMonitor::Destroy   bssystemmonitor.cpp:179
-namespace f4m_1429268d0 {
-uint64_t BSThread_Close(uint64_t);
-uint64_t BSSocket_Disconnect(uint64_t);
-
-uint64_t BSSystemMonitor_Destroy(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value1)));
-    BSThread_Close(arg1 + 0x98);
-    BSThread_Close(arg1 + 0x18);
-    return BSSocket_Disconnect(arg1 + 0x70);
-}
-}   // namespace f4m_1429268d0
-
-// @f4 0x142926ae0
-// BSSystemMonitor::SetVersionString   bssystemmonitor.cpp:276
-namespace f4m_142926af0 {
-struct Object_142926af0 {
-    char pad00[0x90];
-    char name[1];  // 90
-};
-struct Name_142926af0 {
-    void* data;
-};
-void* BSFixedString_ctor(Name_142926af0* name);
-void BSFixedString_op_assign(void* to, void* from);
-void BSFixedString_dtor(Name_142926af0* name);
-
-// Assigns a freshly built name to the member at +0x90.
-void BSSystemMonitor_SetVersionString(Object_142926af0* object)
-{
-    Name_142926af0 name;
-    BSFixedString_op_assign(object->name, BSFixedString_ctor(&name));
-    BSFixedString_dtor(&name);
-}
-}   // namespace f4m_142926af0
-
 // @f4 0x142926ba0
 // BSSystemMonitor::SendClientMemOpMessage   bssystemmonitor.cpp:298
 namespace f4m_142926bb0 {
@@ -256,50 +217,6 @@ void StartIndexedPerformanceTimer(int index)
 }
 }   // namespace f4m_142926eb0
 
-// @f4 0x142926f60
-// BSSystemMonitor::CreateThreads   bssystemmonitor.cpp:243
-namespace f4m_142926f70 {
-extern uint8_t SocketThreadNameC_f[];
-extern uint8_t MemOpsThreadNameC_f[];
-extern void BSThread_Initialize(uint64_t, uint64_t, uint64_t);
-extern void BSThread_SetThreadPriority(uint64_t, uint32_t);
-extern uint64_t BSFixedString_QString(uint64_t);
-
-void BSSystemMonitor_CreateThreads(int64_t argument1)
-{
-  uint64_t value1;
-
-  value1 = BSFixedString_QString((uint64_t)(SocketThreadNameC_f));
-  BSThread_Initialize((uint64_t)(argument1 + 0x18), (uint64_t)(0x10000), (uint64_t)(value1));
-  BSThread_SetThreadPriority((uint64_t)(argument1 + 0x18), (uint32_t)(0xffffffff));
-  value1 = BSFixedString_QString((uint64_t)(MemOpsThreadNameC_f));
-  BSThread_Initialize((uint64_t)(argument1 + 0x98), (uint64_t)(0x10000), (uint64_t)(value1));
-  BSThread_SetThreadPriority((uint64_t)(argument1 + 0x98), (uint32_t)(0xffffffff));
-  return;
-}
-}   // namespace f4m_142926f70
-
-// @f4 0x142926fe0
-// BSSystemMonitor::TerminateThreads   bssystemmonitor.cpp:264
-namespace f4m_142926ff0 {
-struct Worker_142926ff0 {
-    char pad00[8];
-    HANDLE event;          // 08
-    char pad10[8];
-    char first[0x80];      // 18
-    char second[1];        // 98
-};
-void BSThread_Close(void* member);
-
-// Signals the worker's event, then runs BSThread_Close on its members at +0x98 and +0x18.
-void BSSystemMonitor_TerminateThreads(Worker_142926ff0* worker)
-{
-    SetEvent(worker->event);
-    BSThread_Close(worker->second);
-    BSThread_Close(worker->first);
-}
-}   // namespace f4m_142926ff0
-
 // @f4 0x142927020
 // BSSystemMonitor::ProcessSocketBuffer   bssystemmonitor.cpp:576
 namespace f4m_142927030 {
@@ -468,52 +385,6 @@ void BSSystemMonitor_DoMemOpsThreadProc(BSSystemMonitor *worker) {
 }
 }   // namespace f4m_142927840
 
-// @f4 0x142927c00
-// BSSystemMonitor::SocketThread::ThreadProc   bssystemmonitor.cpp:819
-namespace f4m_142927c10 {
-struct Object_142927c10 {
-    char pad00[0x50];
-    void* worker;  // 50
-};
-void ScrapHeap_SetMaxMemory(uint32_t size);
-void BSSystemMonitor_DoSocketThreadProc(void* worker);
-
-// Reserves 1 MB through ScrapHeap_SetMaxMemory, then runs BSSystemMonitor_DoSocketThreadProc on the worker at +0x50; answers 0.
-uint32_t BSSystemMonitor_SocketThread_ThreadProc(Object_142927c10* object)
-{
-    ScrapHeap_SetMaxMemory(0x100000);
-    BSSystemMonitor_DoSocketThreadProc(object->worker);
-    return 0;
-}
-}   // namespace f4m_142927c10
-
-// @f4 0x142927c30
-// BSSystemMonitor::MemOpsThread::ThreadProc   bssystemmonitor.cpp:831
-namespace f4m_142927c40 {
-void ScrapHeap_SetMaxMemory(uint32_t size);
-void BSSystemMonitor_DoMemOpsThreadProc(void* arg);
-
-// src: RTTI (BSSystemMonitor::MemOpsThread)
-namespace BSSystemMonitor {
-class MemOpsThread
-{
-public:
-    virtual void v0();
-    virtual int BSSystemMonitor_MemOpsThread_ThreadProc();
-
-    char pad08[0x50 - 0x8];
-    void* data;
-};
-
-int MemOpsThread::BSSystemMonitor_MemOpsThread_ThreadProc()
-{
-    ScrapHeap_SetMaxMemory(0x100000);
-    BSSystemMonitor_DoMemOpsThreadProc(data);
-    return 0;
-}
-}
-}   // namespace f4m_142927c40
-
 // @f4 0x142927cd0
 // <lambda_1e10ab1c486d553ebe418553290a9352>::operator()   bssystemmonitor.cpp:121
 namespace f4m_142927ce0 {
@@ -549,62 +420,6 @@ uint32_t lambda_1e10ab1c_op_call(uint64_t arg1, uint64_t arg2)
     return 0;
 }
 }   // namespace f4m_142927ce0
-
-// @f4 0x142927d30
-// <lambda_ca053472d85a5856f641e4250d6a97a0>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142927d40 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_ca053472_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_142927d40
-
-// @f4 0x142927e40
-// <lambda_3829320275eb596b85d4ead5f5aee3a2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142927e50 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_38293202_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142927e50
-
-// @f4 0x142927e60
-// <lambda_3829320275eb596b85d4ead5f5aee3a2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142927e70 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_38293202(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142927e70
 
 // @f4 0x142927f80
 // <lambda_363cf12c8f5d1e3dc6c592d2bc259c77>::operator()   bsresourceentrydb.h:1160
@@ -1780,18 +1595,6 @@ void BSCaptureStackBackTrace_f(Trace_142929450* trace, uint32_t skip)
 }
 }   // namespace f4m_142929450
 
-// @f4 0x142b50430
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b50440 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_2;
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142b50440
-
 // @f4 0x142b50440
 // `anonymous namespace'::`dynamic initializer for 'DefaultVersionStringC''   bssystemmonitor.cpp:33
 namespace f4m_142b50450 {
@@ -1912,16 +1715,6 @@ void init_TimerAS()
     TimerAS_f.value40 = 0;
 }
 }   // namespace f4m_142b505b0
-
-// @f4 0x142c0bc50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c0bc60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142c0bc60
 
 // @f4 0x142c0bc60
 // `anonymous namespace'::`dynamic atexit destructor for 'DefaultVersionStringC''

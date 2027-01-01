@@ -24,7 +24,6 @@
 "?DAT_143873038@f4m_142b24b90@@3PAEA": "?HMatrix_DefaultMatrixData@MatrixPoolImpl@Render@Scaleform@@3UDefaultMatrixData@123@A+0x10",
 "?MatrixPoolImpl_EntryHandleTable_AllocEntry@f4m_14233f4a0@@YAPEAUMatrixPoolEntryHandle@1@PEAUMatrixPoolEntryHandleTable@1@PEAX@Z": "?AllocEntry@EntryHandleTable@MatrixPoolImpl@Render@Scaleform@@QEAAPEAUEntryHandle@234@PEAVDataHeader@234@@Z",
 "?MatrixPoolImpl_EntryHandleTable_AllocEntry@f4m_1423400b0@@YAPEAUPoolBlock@1@PEAUBlockList@1@PEAX@Z": "?AllocEntry@EntryHandleTable@MatrixPoolImpl@Render@Scaleform@@QEAAPEAUEntryHandle@234@PEAVDataHeader@234@@Z",
-"?MatrixPoolImpl_EntryHandleTable_dtor@f4m_14233f1e0@@YAXXZ": "??1EntryHandleTable@MatrixPoolImpl@Render@Scaleform@@QEAA@XZ",
 "?MatrixPoolImpl_EntryHandle_ReleaseHandle@f4m_14233f2d0@@YAXPEAX@Z": "?ReleaseHandle@EntryHandle@MatrixPoolImpl@Render@Scaleform@@QEAAXXZ",
 "?MatrixPoolImpl_EntryHandle_ReleaseHandle@f4m_1423400b0@@YAXPEAUPoolBlock@1@@Z": "?ReleaseHandle@EntryHandle@MatrixPoolImpl@Render@Scaleform@@QEAAXXZ",
 "?MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@f4m_14233fd50@@2PAUElementsInfo@12345@A": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A",

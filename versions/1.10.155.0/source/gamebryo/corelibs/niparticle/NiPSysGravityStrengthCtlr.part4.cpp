@@ -110,40 +110,6 @@ bool NiPSysGravityStrengthCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2)
 }
 }   // namespace f4m_141c73750
 
-// @f4 0x141c737e0
-// NiPSysGravityStrengthCtlr::GetTargetFloatValue   nipsysgravitystrengthctlr.cpp:48
-namespace f4m_141c737f0 {
-struct Inner_141c737f0
-{
-    uint8_t unk00[0x48];
-    uint32_t value; // 0x48
-};
-
-struct Object_141c737f0
-{
-    void NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* value) const;
-
-    uint8_t unk00[0x58];
-    Inner_141c737f0* inner; // 0x58
-};
-
-// Copies the inner object's value out.
-void Object_141c737f0::NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* value) const
-{
-    *value = inner->value;
-}
-}   // namespace f4m_141c737f0
-
-// @f4 0x141c737f0
-// NiPSysGravityStrengthCtlr::SetTargetFloatValue   nipsysgravitystrengthctlr.cpp:53
-namespace f4m_141c73800 {
-void NiPSysGravityStrengthCtlr_SetTargetFloatValue(void *object, float value) {
-  char *bytes = static_cast<char *>(object);
-  void *nested = *reinterpret_cast<void **>(bytes + 0x58);
-  *reinterpret_cast<float *>(static_cast<char *>(nested) + 0x48) = value;
-}
-}   // namespace f4m_141c73800
-
 // @f4 0x142af3770
 // `dynamic initializer for 'NiPSysGravityStrengthCtlr::ms_RTTI''   nipsysgravitystrengthctlr.cpp:20
 namespace f4m_142af3780 {

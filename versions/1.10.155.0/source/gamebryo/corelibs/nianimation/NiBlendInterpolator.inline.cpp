@@ -9,6 +9,7 @@ class __declspec(dllexport) NiInterpolator;
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"

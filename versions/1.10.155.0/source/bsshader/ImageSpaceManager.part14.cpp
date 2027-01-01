@@ -20,32 +20,6 @@ void ImageSpaceManager_RestoreEOFData(char* object)
 }
 }   // namespace f4m_1427dac90
 
-// @f4 0x1427dacd0
-// ImageSpaceManager::ApplyModifier   imagespacemanager.cpp:1473
-namespace f4m_1427dace0 {
-struct Settings_1427dace0 {
-    char pad00[0x34];
-    float strength;  // 34
-};
-struct Object_1427dace0 {
-    char pad00[0x80];
-    char block[0x136];  // 80
-    bool active;        // 1B6
-};
-void ImageSpaceData_ApplyBaseModifier(void* block, void* a, void* b, float d);
-void ImageSpaceData_ApplyModifierData(void* block, Settings_1427dace0* settings);
-
-// Fills the block at +0x80 (ImageSpaceData_ApplyBaseModifier, ImageSpaceData_ApplyModifierData), flagging the object when the settings' strength is positive.
-void ImageSpaceManager_ApplyModifier(Object_1427dace0* object, void* a, void* b, Settings_1427dace0* settings, float d)
-{
-    ImageSpaceData_ApplyBaseModifier(object->block, a, b, d);
-    ImageSpaceData_ApplyModifierData(object->block, settings);
-    if (settings->strength > 0.0f) {
-        object->active = true;
-    }
-}
-}   // namespace f4m_1427dace0
-
 // @f4 0x1427daf60
 // ImageSpaceManager::GetDepthOfFieldParamsFromPoint   imagespacemanager.cpp:1525
 namespace f4m_1427daf70 {

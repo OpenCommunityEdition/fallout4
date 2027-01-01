@@ -958,31 +958,6 @@ void SpectatorPackage::Copy(TESForm* apCopy)
 }
 }   // namespace f4m_140f59360
 
-// @f4 0x140f59460
-// SpectatorPackage::IsComplete   spectatorpackage.cpp:537
-namespace f4m_140f59470 {
-struct FUN_140f59470_Struct
-{
-    uint8_t unk00[0xdc];
-    uint8_t flag;
-    uint8_t unkdd[0x23];
-    uint32_t unk100;
-};
-
-extern "C" bool SpectatorPackage_IsComplete(FUN_140f59470_Struct* self)
-{
-    if (self->unk100 != 0)
-    {
-        if (self->flag == 0)
-        {
-            return false;
-        }
-    }
-
-    return true;
-}
-}   // namespace f4m_140f59470
-
 // @f4 0x140f59d50
 // SpectatorPackage::IsActorWithinThreatArea   spectatorpackage.cpp:528
 namespace f4m_140f59d60 {
@@ -1395,33 +1370,6 @@ void SpectatorPackage::CreateThreatArray(BSScrapArray<Actor*>& aArray) {
 }
 }   // namespace f4m_140f5a460
 
-// @f4 0x140f5a560
-// SpectatorPackage::GetEventCenter   spectatorpackage.cpp:706
-namespace f4m_140f5a570 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDwordE0To0AndE4To4AndE8To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[56];
-    dest[1] = src[57];
-    dest[2] = src[58];
-    return dest;
-}
-}   // namespace f4m_140f5a570
-
-// @f4 0x140f5a590
-// SpectatorPackage::GetEventRadius   spectatorpackage.cpp:713
-namespace f4m_140f5a5a0 {
-struct Self140f5a5a0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0xd8
-float SpectatorPackage_GetEventRadius(Self140f5a5a0* self)
-{
-    return self->value;
-}
-}   // namespace f4m_140f5a5a0
-
 // @f4 0x140f5a5a0
 // SpectatorPackage::SaveGame   spectatorpackage.cpp:844
 namespace f4m_140f5a5b0 {
@@ -1683,63 +1631,6 @@ void SpectatorPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_140f5a770
 
-// @f4 0x140f5af30
-// <lambda_8d400b936eb1128ae5f46b92a4dd2095>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f5af40 {
-struct ReferenceRegistry {};
-struct ObjectReference;
-
-struct ReferenceManager
-{
-    uintptr_t managerState[64];
-    ReferenceRegistry registry;
-};
-
-extern ReferenceManager* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(ReferenceRegistry* registry, ObjectReference* reference, uint32_t group);
-
-struct ReferenceVisitor
-{
-    uint32_t group;
-
-    bool lambda_8d400b93_op_call(ObjectReference* const& entry) const;
-};
-
-bool ReferenceVisitor::lambda_8d400b93_op_call(ObjectReference* const& entry) const
-{
-    if (entry)
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->registry, entry, group);
-    return false;
-}
-}   // namespace f4m_140f5af40
-
-// @f4 0x140f5b040
-// <lambda_77a797ea2ab82d3e26d844c5b722fd5d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f5b050 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_77a797ea_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140f5b050
-
-// @f4 0x140f5b060
-// <lambda_77a797ea2ab82d3e26d844c5b722fd5d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f5b070 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_77a797ea(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140f5b070
-
 // @f4 0x140f5b390
 // BSTArray<SpectatorThreatInfo,BSTArrayHeapAllocator>::~BSTArray<SpectatorThreatInfo,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_140f5b3a0 {
@@ -1896,72 +1787,6 @@ void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::Clear(bool abFreeMemo
     }
 }
 }   // namespace f4m_140f5b550
-
-// @f4 0x140f5b5f0
-// BSTArray<SpectatorThreatInfo,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_140f5b600 {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
-extern NiPoint3 NiPoint3_ZERO;
-class NiAVObject;
-class SpectatorThreatInfo {
-    unsigned hSource, hTarget, eThreatLevel;
-    unsigned __int64 iLastPerceivedTime;
-    float fRadius;
-    NiPoint3 LastKnownPosSource, LastKnownPosTarget;
-    bool bHasSource, bHasTarget;
-    NiAVObject* spDebugGeometry;
-public:
-    SpectatorThreatInfo()
-        : hSource(0), hTarget(0), eThreatLevel(0), iLastPerceivedTime(0), fRadius(1.0f),
-          LastKnownPosSource(NiPoint3_ZERO), LastKnownPosTarget(NiPoint3_ZERO),
-          bHasSource(false), bHasTarget(false), spDebugGeometry(0) {}
-};
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned, unsigned);
-};
-
-template<>
-// src: PC_PDB_2019 0x140f5b600
-void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    SpectatorThreatInfo* next = static_cast<SpectatorThreatInfo*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) SpectatorThreatInfo;
-}
-}   // namespace f4m_140f5b600
-
-// @f4 0x140f5b7e0
-// BSTArray<SpectatorThreatInfo,BSTArrayHeapAllocator>::InitialSetup   bstarray.inl:1495
-namespace f4m_140f5b7f0 {
-extern "C" void* DAT_142c4a948;
-extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-extern "C" void BSTArray_ConstructDefaultItems(void* self, uint32_t index, uint32_t count);
-
-struct Array_140f5b7f0 {
-    void* data;
-    uint32_t capacity;
-    uint32_t pad0c;
-    uint32_t size;
-};
-
-extern "C" bool BSTArray_InitialSetup(Array_140f5b7f0* self, uint32_t newSize, uint32_t fillCount)
-{
-    uint32_t maxCount = (newSize > fillCount) ? newSize : fillCount;
-    self->size = 0;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
-    bool ok = BSTArrayBase_InitialReserve(&self->size, &functor, maxCount, 0x40);
-    if (ok && fillCount != 0) {
-        BSTArray_ConstructDefaultItems(self, 0, fillCount);
-        self->size = fillCount;
-    }
-    return ok;
-}
-}   // namespace f4m_140f5b7f0
 
 // @f4 0x140f5b8b0
 // BSTArray<SpectatorThreatInfo,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
@@ -2197,18 +2022,6 @@ bool SlotArray_140f5b9a0::BSTArray_SetSize(uint32_t newSize)
 }
 }   // namespace f4m_140f5b9a0
 
-// @f4 0x142ab22c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142ab22d0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142ab22d0
-
 // @f4 0x142ab22d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142ab22e0 {
@@ -2232,75 +2045,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142ab22f0
-
-// @f4 0x142ab23a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab23b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab23b0
-
-// @f4 0x142ab23e0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ab23f0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab23f0
-
-// @f4 0x142ab2440
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab2450 {
-// Static initializer: fills the global point at vBS2HkScaleSC_f with the scalar at fBS2HkScaleSC_f in all three components.
-
-extern float fBS2HkScaleSC_f;
-extern NiPoint3 vBS2HkScaleSC_f;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	float value = fBS2HkScaleSC_f;
-	vBS2HkScaleSC_f.x = value;
-	vBS2HkScaleSC_f.y = value;
-	vBS2HkScaleSC_f.z = value;
-}
-}   // namespace f4m_142ab2450
-
-// @f4 0x142ab2470
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab2480 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad47f4;
-extern float DAT_145ad47f8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145ad47f4 = fHk2BSScaleSC;
-    DAT_145ad47f8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab2480
-
-// @f4 0x142be6a10
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142be6a20 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142be6a20
 
 // @f4 0x142be6a20
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

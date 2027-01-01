@@ -61,16 +61,6 @@ void hkpHingeConstraintData::setInWorldSpace(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192ec80
-// hkpHingeConstraintData::getType   hkphingeconstraintdata.cpp:128
-namespace f4m_14192ec90 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int hkpHingeConstraintData_getType()
-{
-    return 1;
-}
-}   // namespace f4m_14192ec90
-
 // @f4 0x14192ec90
 // hkpHingeConstraintData::isValid   hkphingeconstraintdata.cpp:115
 namespace f4m_14192eca0 {
@@ -131,113 +121,6 @@ bool* hkpHingeConstraintData_isValid(Object_14192eca0* object, bool* result)
     return result;
 }
 }   // namespace f4m_14192eca0
-
-// @f4 0x14192ed20
-// hkpHingeConstraintData::getConstraintInfo   hkphingeconstraintdata.cpp:108
-namespace f4m_14192ed30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpHingeConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xc0, apArg2);
-}
-}   // namespace f4m_14192ed30
-
-// @f4 0x14192ed40
-// hkpHingeConstraintData::setBreachImpulse   hkphingeconstraintdata.cpp:69
-namespace f4m_14192ed50 {
-// src: REASONED 0x14192ed50 - the neighbouring vtable slot (0x14192ed60) returns the float stored
-// here from the same offset, so this slot is the setter that pairs with it.
-
-class hkpConstraintData
-{
-public:
-    virtual ~hkpConstraintData();
-
-private:
-    unsigned __int64 m_state[3];
-};
-
-class hkpHingeConstraintData : public hkpConstraintData
-{
-public:
-    virtual void setBreachImpulse(float value);
-
-    struct Atoms
-    {
-        unsigned __int64 m_state[0x17];
-        float m_breachImpulse;
-    };
-
-    Atoms m_atoms;
-};
-
-void hkpHingeConstraintData::setBreachImpulse(float value)
-{
-    m_atoms.m_breachImpulse = value;
-}
-}   // namespace f4m_14192ed50
-
-// @f4 0x14192ed50
-// hkpHingeConstraintData::getBreachImpulse   hkphingeconstraintdata.cpp:74
-namespace f4m_14192ed60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd8];
-    float md8; // +0xd8
-};
-
-
-float hkpHingeConstraintData_getBreachImpulse(Object* apArg1)
-{
-    return apArg1->md8;
-}
-}   // namespace f4m_14192ed60
-
-// @f4 0x14192ed60
-// hkpHingeConstraintData::setBodyToNotify   hkphingeconstraintdata.cpp:79
-namespace f4m_14192ed70 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkpHingeConstraintData
-{
-public:
-    uint8_t unknown008[0xcb];
-    uint8_t notifiedBodyIndex;
-
-    virtual void setBodyToNotify(int bodyIdx);
-};
-
-void hkpHingeConstraintData_setBodyToNotify(hkpHingeConstraintData* object, int bodyIdx)
-{
-    object->notifiedBodyIndex = (uint8_t)(1 << bodyIdx);
-}
-}   // namespace f4m_14192ed70
-
-// @f4 0x14192ed80
-// hkpHingeConstraintData::getNotifiedBodyIndex   hkphingeconstraintdata.cpp:87
-namespace f4m_14192ed90 {
-struct Object_14192ed90
-{
-    uint8_t unk00[0xd3];   
-    uint8_t flags;         
-};
-
-uint32_t hkpHingeConstraintData_getNotifiedBodyIndex(Object_14192ed90* obj)
-{
-    return obj->flags >> 1;
-}
-}   // namespace f4m_14192ed90
 
 // @f4 0x14192ed90
 // hkpHingeConstraintData::setSolvingMethod   hkphingeconstraintdata.cpp:136

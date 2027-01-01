@@ -245,16 +245,6 @@ void hkpPointToPathConstraintData_setPath(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_141931440
 
-// @f4 0x1419314e0
-// hkpPointToPathConstraintData::getType   hkppointtopathconstraintdata.cpp:216
-namespace f4m_1419314f0 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int hkpPointToPathConstraintData_getType()
-{
-    return 3;
-}
-}   // namespace f4m_1419314f0
-
 // @f4 0x1419314f0
 // hkpPointToPathConstraintData::isValid   hkppointtopathconstraintdata.cpp:209
 namespace f4m_141931500 {
@@ -324,22 +314,3 @@ void* hkpPointToPathConstraintData_getConstraintInfo(Object* apArg1, Object2* ap
     return &apArg1->m20;
 }
 }   // namespace f4m_141931530
-
-// @f4 0x141931560
-// hkpPointToPathConstraintData::getRuntimeInfo   hkppointtopathconstraintdata.cpp:72
-namespace f4m_141931570 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-void hkpPointToPathConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
-{
-    apArg3->m4 = 8;
-    apArg3->m0 = 0x44;
-}
-}   // namespace f4m_141931570

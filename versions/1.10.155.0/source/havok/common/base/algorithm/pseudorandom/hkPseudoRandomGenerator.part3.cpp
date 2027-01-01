@@ -7,21 +7,6 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x141891cb0
-// hkPseudoRandomGenerator::getRandReal01   hkpseudorandomgenerator.cpp:16
-namespace f4m_141891cc0 {
-extern float DAT_142dcb030;
-
-float hkPseudoRandomGenerator_getRandReal01(int64_t argument1)
-{
-  uint32_t value1;
-
-  value1 = *(int *)(argument1 + 4) * 0x19660d + 0x3c6ef35f;
-  *(uint32_t *)(argument1 + 4) = value1;
-  return (float)value1 * DAT_142dcb030;
-}
-}   // namespace f4m_141891cc0
-
 // @f4 0x141891de0
 // hkPseudoRandomGenerator::getRandomRotation   hkpseudorandomgenerator.cpp:35
 #pragma push_macro("hkSse_floatHalf")
@@ -53,112 +38,6 @@ void hkPseudoRandomGenerator::getRandomRotation(hkQuaternionf& rotOut)
 }   // namespace f4m_141891df0
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x141891ed0
-// hkPseudoRandomGenerator::getRandomVector11   hkpseudorandomgenerator.cpp:47
-namespace f4m_141891ee0 {
-class hkPseudoRandomGenerator;
-
-class hkVector4f;
-
-class hkVector4f
-{
-public:
-    float unknown000;
-    float unknown004;
-    float unknown008;
-    float unknown00c;
-};
-
-class hkPseudoRandomGenerator
-{
-public:
-    // src: PC_PDB_2019 0x141891cc0
-    float getRandReal01();
-    // src: PC_PDB_2019 0x141891ee0
-    void getRandomVector11(hkVector4f&);
-};
-
-// src: PC_PDB_2019 0x141891ee0 (function name)
-// src: PDB 1.10.155 (parameter names)
-void hkPseudoRandomGenerator::getRandomVector11(hkVector4f& out)
-{
-    float amount;
-
-    amount = getRandReal01();
-    out.unknown000 = amount * 2.0f - 1.0f;
-    amount = getRandReal01();
-    out.unknown004 = amount * 2.0f - 1.0f;
-    amount = getRandReal01();
-    out.unknown008 = amount * 2.0f - 1.0f;
-    amount = getRandReal01();
-    out.unknown00c = amount * 2.0f - 1.0f;
-}
-}   // namespace f4m_141891ee0
-
-// @f4 0x141891f70
-// hkPseudoRandomGenerator::getRandomVectorRange   hkpseudorandomgenerator.cpp:56
-namespace f4m_141891f80 {
-class hkPseudoRandomGenerator;
-
-class hkVector4f;
-
-class hkVector4f
-{
-public:
-    float unknown000;
-    float unknown004;
-    float unknown008;
-    float unknown00c;
-};
-
-class hkPseudoRandomGenerator
-{
-public:
-    // src: PC_PDB_2019 0x141891cc0
-    float getRandReal01();
-    // src: PC_PDB_2019 0x141891f80
-    void getRandomVectorRange(float, hkVector4f&);
-};
-
-// src: PC_PDB_2019 0x141891f80 (function name)
-// src: PDB 1.10.155 (parameter names)
-void hkPseudoRandomGenerator::getRandomVectorRange(float value, hkVector4f& out)
-{
-    float scale;
-
-    scale = getRandReal01();
-    out.unknown000 = (scale * 2.0f - 1.0f) * value;
-    scale = getRandReal01();
-    out.unknown004 = (scale * 2.0f - 1.0f) * value;
-    scale = getRandReal01();
-    out.unknown008 = (scale * 2.0f - 1.0f) * value;
-    scale = getRandReal01();
-    out.unknown00c = (scale * 2.0f - 1.0f) * value;
-}
-}   // namespace f4m_141891f80
-
-// @f4 0x141892030
-// hkPseudoRandomGenerator::getRandomVector01   hkpseudorandomgenerator.cpp:66
-namespace f4m_141892040 {
-float hkPseudoRandomGenerator_getRandReal01(void* generator);
-
-struct Vector4_141892040
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-void hkPseudoRandomGenerator_getRandomVector01(void* generator, Vector4_141892040* out)
-{
-    out->x = hkPseudoRandomGenerator_getRandReal01(generator);
-    out->y = hkPseudoRandomGenerator_getRandReal01(generator);
-    out->z = hkPseudoRandomGenerator_getRandReal01(generator);
-    out->w = hkPseudoRandomGenerator_getRandReal01(generator);
-}
-}   // namespace f4m_141892040
 
 // @f4 0x141892090
 // hkPseudoRandomGenerator::getRandomVectorRange   hkpseudorandomgenerator.cpp:74

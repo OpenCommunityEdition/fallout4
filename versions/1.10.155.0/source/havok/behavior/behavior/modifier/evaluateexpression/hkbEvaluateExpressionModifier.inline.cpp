@@ -3,10 +3,12 @@
 class __declspec(dllexport) hkbExpressionDataArray;
 class __declspec(dllexport) hkbEvaluateExpressionModifier;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/modifier/evaluateexpression/hkbevaluateexpressionmodifier.h"
 #include "havok/source/behavior/behavior/utils/hkbcompiledexpressionset.h"

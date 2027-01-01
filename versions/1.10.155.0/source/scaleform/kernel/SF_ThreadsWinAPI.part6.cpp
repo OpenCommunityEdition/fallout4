@@ -544,59 +544,6 @@ void Scaleform__Mutex__dtor(Scaleform__Mutex *pThis) // src: PC_PDB_2019 0x14203
 }
 }   // namespace f4m_14203ee80
 
-// @f4 0x14203eee0
-// Scaleform::MutexImpl::~MutexImpl   sf_threadswinapi.cpp:126
-namespace f4m_14203eef0 {
-extern uint8_t DAT_142c54d40[];
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-
-void Scaleform_MutexImpl_dtor(uint64_t *argument1)
-{
-  CloseHandle((void *)(*argument1));
-  argument1[2] = reinterpret_cast<uint64_t>(DAT_142c54d40);
-  return;
-}
-}   // namespace f4m_14203eef0
-
-// @f4 0x14203ef20
-// Scaleform::Thread::~Thread   sf_threadswinapi.cpp:656
-namespace f4m_14203ef30 {
-extern void* DAT_142eae640;
-extern void* DAT_142eae680;
-extern void* DAT_142c54d40;
-extern void* imp_CloseHandle;
-void Scaleform_Waitable_dtor(void* object);
-
-struct UnkObject_14203ef30 {
-    void* vftable;        
-    uint64_t unk08;       
-    uint64_t unk10;       
-    void* vftable18;      
-    uint64_t unk20;       
-    uint64_t unk28;       
-    uint64_t unk30;       
-    uint64_t unk38;       
-    uint64_t unk40;       
-    HANDLE handle;        
-};
-
-void Scaleform_Thread_dtor(UnkObject_14203ef30* object)
-{
-    object->vftable = &DAT_142eae640;
-    object->vftable18 = &DAT_142eae680;
-
-    HANDLE handle = object->handle;
-    if (handle != 0) {
-        ((void (__stdcall*)(HANDLE))imp_CloseHandle)(handle);
-        object->handle = 0;
-    }
-
-    object->handle = 0;
-    object->vftable18 = &DAT_142c54d40;
-    Scaleform_Waitable_dtor(object);
-}
-}   // namespace f4m_14203ef30
-
 // @f4 0x14203f020
 // Scaleform::WaitCondition::~WaitCondition   sf_threadswinapi.cpp:577
 namespace f4m_14203f030 {
@@ -775,65 +722,6 @@ HandleOwner_14203f1e0* Scaleform_MutexImpl_scalar_deleting_destructor(HandleOwne
 }
 }   // namespace f4m_14203f1e0
 
-// @f4 0x14203f250
-// Scaleform::Thread::`scalar deleting destructor'
-namespace f4m_14203f260 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-    uint8_t pad20[0x28];
-    void* m48; // +0x48
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142c54d40[];
-extern unsigned char DAT_142eae640[];
-extern unsigned char DAT_142eae680[];
-extern "C" __declspec(dllimport) void __stdcall CloseHandle(void*, int);
-void Scaleform_Waitable_dtor(void*);
-
-void* Scaleform_Thread_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142eae640;
-    apArg1->m18 = DAT_142eae680;
-    if (apArg1->m48 != 0)
-    {
-        CloseHandle(apArg1->m48, apArg2);
-        apArg1->m48 = 0;
-    }
-    apArg1->m48 = 0;
-    apArg1->m18 = DAT_142c54d40;
-    Scaleform_Waitable_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14203f260
-
 // @f4 0x14203f2d0
 // Scaleform::ThreadList::`scalar deleting destructor'
 namespace f4m_14203f2e0 {
@@ -906,64 +794,6 @@ void* Scaleform_WaitConditionImpl_scalar_deleting_destructor(void* apArg1, int a
 }
 }   // namespace f4m_14203f320
 
-// @f4 0x14203f350
-// Scaleform::Mutex_AreadyLockedAcquireInterface::AddRef   sf_threadswinapi.cpp:58
-namespace f4m_14203f360 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_Mutex_AreadyLockedAcquireInterface_AddRef() {
-}
-}   // namespace f4m_14203f360
-
-// @f4 0x14203f450
-// Scaleform::Mutex_AreadyLockedAcquireInterface::CanAcquire   sf_threadswinapi.cpp:64
-namespace f4m_14203f460 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_Mutex_AreadyLockedAcquireInterface_CanAcquire()
-{
-    return true;
-}
-}   // namespace f4m_14203f460
-
-// @f4 0x14203f460
-// Scaleform::Thread::CanAcquire   sf_threads.h:871
-namespace f4m_14203f470 {
-typedef void (*Callback1V)(uint64_t);
-
-void Scaleform_Thread_CanAcquire(int64_t argument1)
-{
-                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(argument1 + -0x18) + 8)))((uint64_t)(argument1 + -0x18));
-  return;
-}
-}   // namespace f4m_14203f470
-
-// @f4 0x14203f4c0
-// Scaleform::Thread::CleanupSystemThread   sf_threadswinapi.cpp:1021
-namespace f4m_14203f4d0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform
-{
-class Thread
-{
-public:
-    uint8_t unknown000[0x48];
-    void* ThreadHandle;
-
-    void Scaleform_Thread_CleanupSystemThread();
-};
-}
-
-void Scaleform::Thread::Scaleform_Thread_CleanupSystemThread()
-{
-    void* handle = this->ThreadHandle;
-    if (handle)
-    {
-        CloseHandle(handle);
-        this->ThreadHandle = 0;
-    }
-}
-}   // namespace f4m_14203f4d0
-
 // @f4 0x14203f5a0
 // Scaleform::Mutex::DoLock   sf_threadswinapi.cpp:220
 namespace f4m_14203f5b0 {
@@ -984,23 +814,6 @@ void Scaleform_Mutex_DoLock(int64_t argument1)
   return;
 }
 }   // namespace f4m_14203f5b0
-
-// @f4 0x14203f5d0
-// Scaleform::MutexImpl::DoLock   sf_threadswinapi.cpp:133
-namespace f4m_14203f5e0 {
-extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
-
-void Scaleform_MutexImpl_DoLock(uint64_t *argument1)
-{
-  int value1;
-
-  value1 = WaitForSingleObject((void *)(*argument1), (uint32_t)(0xffffffff));
-  if (value1 == 0) {
-    *(int *)((int64_t)argument1 + 0xc) = *(int *)((int64_t)argument1 + 0xc) + 1;
-  }
-  return;
-}
-}   // namespace f4m_14203f5e0
 
 // @f4 0x14203f640
 // Scaleform::Thread::Exit   sf_threadswinapi.cpp:999
@@ -1029,18 +842,6 @@ void Scaleform_Thread_Exit(Object* apArg1, int apArg2)
     endthreadex(apArg2);
 }
 }   // namespace f4m_14203f650
-
-// @f4 0x14203f680
-// Scaleform::Thread::FinishAllThreads   sf_threadswinapi.cpp:789
-namespace f4m_14203f690 {
-void Scaleform_ThreadList_FinishAllThreads();
-
-void Scaleform_Thread_FinishAllThreads(void)
-{
-    Scaleform_ThreadList_FinishAllThreads();
-    return;
-}
-}   // namespace f4m_14203f690
 
 // @f4 0x14203f690
 // Scaleform::ThreadList::FinishAllThreads   sf_threadswinapi.cpp:772
@@ -1383,46 +1184,6 @@ bool Scaleform::Mutex::IsLockedByAnotherThread() {
 }
 }   // namespace f4m_14203fa80
 
-// @f4 0x14203fac0
-// Scaleform::MutexImpl::IsLockedByAnotherThread   sf_threadswinapi.cpp:175
-namespace f4m_14203fad0 {
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* a_handle, unsigned long a_timeout);
-
-struct MutexImplFad0
-{
-	void* m_handle;                       // 00
-	bool m_recursive;                     // 08
-	volatile unsigned int m_lockCount;    // 0c
-};
-
-struct MutexFad0
-{
-	void* m_base00;              // 00
-	void* m_base08;              // 08
-	void* m_base10;              // 10
-	void* m_base18;              // 18
-	MutexImplFad0* m_pImpl;      // 20
-};
-
-void Scaleform_MutexImpl_Unlock(MutexImplFad0* a_this, MutexFad0* a_mutex);
-
-// src: PC_PDB_2019 0x14203fad0
-bool IsLockedByAnotherThread(MutexImplFad0* a_this, MutexFad0* pmutex)
-{
-	if (a_this->m_lockCount != 0)
-	{
-		if (WaitForSingleObject(a_this->m_handle, 0) == 0)
-		{
-			++a_this->m_lockCount;
-			Scaleform_MutexImpl_Unlock(a_this, pmutex);
-		}
-		else
-			return true;
-	}
-	return false;
-}
-}   // namespace f4m_14203fad0
-
 // @f4 0x14203fb10
 // Scaleform::Mutex::IsSignaled   sf_threadswinapi.cpp:236
 namespace f4m_14203fb20 {
@@ -1471,99 +1232,6 @@ bool Scaleform::Mutex::IsSignaled() const
     return pImpl->Count == 0;
 }
 }   // namespace f4m_14203fb20
-
-// @f4 0x14203fb20
-// Scaleform::MutexImpl::IsSignaled   sf_threadswinapi.cpp:186
-namespace f4m_14203fb30 {
-namespace Scaleform
-{
-// Word the engine updates from several threads.
-template <class T>
-class AtomicInt
-{
-public:
-    T Get() const
-    {
-        return Value;
-    }
-
-private:
-    volatile T Value;
-};
-
-// A thread of the task manager: suspended means it is not running.
-class Thread
-{
-public:
-    bool Scaleform_MutexImpl_IsSignaled() const;
-};
-}
-
-// src: PC_PDB_2019 0x14203fb30
-bool Scaleform::Thread::Scaleform_MutexImpl_IsSignaled() const
-{
-    // The suspension word is the atom at 0x0c of the thread object; its layout
-    // is not part of this unit.
-    return ((const Scaleform::AtomicInt<long>*)((const char*)this + 0xc))->Get() == 0;
-}
-}   // namespace f4m_14203fb30
-
-// @f4 0x14203fb40
-// Scaleform::Thread::IsSuspended   sf_threadswinapi.cpp:852
-namespace f4m_14203fb50 {
-// src: PC_PDB_2019 0x14203fb50
-
-namespace Scaleform
-{
-class Waitable
-{
-public:
-    virtual ~Waitable();
-
-private:
-    void* m_handle;
-    unsigned __int64 m_state;
-};
-
-class AcquireInterface
-{
-public:
-    virtual ~AcquireInterface();
-};
-
-template <typename T>
-class AtomicInt
-{
-public:
-    operator T() const { return m_value; }
-
-    volatile T m_value;
-};
-
-class Thread : public Waitable, public AcquireInterface
-{
-public:
-    bool IsSuspended() const;
-
-private:
-    void* ThreadFunction;
-    void* UserHandle;
-    AtomicInt<unsigned long> ThreadFlags;
-    AtomicInt<long> SuspendCount;
-    unsigned __int64 StackSize;
-    int Processor;
-    int Priority;
-    void* ThreadHandle;
-    void* IdValue;
-    int ExitCode;
-};
-
-bool Thread::IsSuspended() const
-{
-    return SuspendCount > 0;
-}
-}
-}   // namespace f4m_14203fb50
 
 // @f4 0x14203fb50
 // Scaleform::Thread::MSleep   sf_threadswinapi.cpp:1038
@@ -1775,24 +1443,6 @@ void Object::Scaleform_WaitConditionImpl_Notify()
 }
 }   // namespace f4m_14203fbe0
 
-// @f4 0x14203fc20
-// Scaleform::WaitCondition::NotifyAll   sf_threadswinapi.cpp:592
-namespace f4m_14203fc30 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void Scaleform_WaitConditionImpl_NotifyAll(void*);
-
-void Scaleform_WaitCondition_NotifyAll(Object* apArg1)
-{
-    Scaleform_WaitConditionImpl_NotifyAll(apArg1->m0);
-}
-}   // namespace f4m_14203fc30
-
 // @f4 0x14203fc30
 // Scaleform::WaitConditionImpl::NotifyAll   sf_threadswinapi.cpp:555
 namespace f4m_14203fc40 {
@@ -1962,14 +1612,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14203fc40
 
-// @f4 0x14203fcc0
-// Scaleform::Thread::OnExit   sf_threadswinapi.cpp:676
-namespace f4m_14203fcd0 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_Thread_OnExit() {
-}
-}   // namespace f4m_14203fcd0
-
 // @f4 0x14203fcd0
 // Scaleform::Thread::PRun   sf_threadswinapi.cpp:797
 namespace f4m_14203fce0 {
@@ -2034,32 +1676,6 @@ int Thread::PRun()
 
 }
 }   // namespace f4m_14203fce0
-
-// @f4 0x14203fe00
-// Scaleform::Mutex_AreadyLockedAcquireInterface::Release   sf_threadswinapi.cpp:59
-namespace f4m_14203fe10 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_Mutex_AreadyLockedAcquireInterface_Release() {
-}
-}   // namespace f4m_14203fe10
-
-// @f4 0x14203fe10
-// Scaleform::WaitConditionImpl::ReleaseEvent   sf_threadswinapi.cpp:372
-namespace f4m_14203fe20 {
-extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *);
-
-void Scaleform_WaitConditionImpl_ReleaseEvent(int64_t argument1,uint64_t *argument2)
-{
-  uint64_t value1;
-
-  ResetEvent((void *)(*argument2));
-  value1 = *(uint64_t *)(argument1 + 0x28);
-  argument2[2] = 0;
-  argument2[1] = value1;
-  *(uint64_t **)(argument1 + 0x28) = argument2;
-  return;
-}
-}   // namespace f4m_14203fe20
 
 // @f4 0x14203fe60
 // Scaleform::Thread::Resume   sf_threadswinapi.cpp:972
@@ -2133,25 +1749,6 @@ bool Thread::Resume() {
 
 } // namespace Scaleform
 }   // namespace f4m_14203fe70
-
-// @f4 0x14203fea0
-// Scaleform::Thread::Run   sf_threadswinapi.cpp:671
-namespace f4m_14203feb0 {
-struct CallbackHolder_14203feb0
-{
-    uint8_t unk00[0x20];
-    void (*callback)(void* self, void* context);
-    void* context;
-};
-
-void Scaleform_Thread_Run(CallbackHolder_14203feb0* holder)
-{
-    void (*callback)(void*, void*) = holder->callback;
-    if (callback == 0)
-        return;
-    callback(holder, holder->context);
-}
-}   // namespace f4m_14203feb0
 
 // @f4 0x14203fed0
 // Scaleform::Thread::SetExitFlag   sf_threadswinapi.cpp:836
@@ -2267,14 +1864,6 @@ void Thread::SetExitFlag(bool exitFlag)
 
 }
 }   // namespace f4m_14203fee0
-
-// @f4 0x14203ff10
-// Scaleform::Thread::SetThreadName   sf_threadswinapi.cpp:1048
-namespace f4m_14203ff20 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_Thread_SetThreadName() {
-}
-}   // namespace f4m_14203ff20
 
 // @f4 0x14203ff20
 // Scaleform::Thread::Sleep   sf_threadswinapi.cpp:1032
@@ -2466,75 +2055,6 @@ bool Thread::Suspend() {
 } // namespace Scaleform
 }   // namespace f4m_142040090
 
-// @f4 0x142040220
-// Scaleform::Mutex_AreadyLockedAcquireInterface::TryAcquire   sf_threadswinapi.cpp:65
-namespace f4m_142040230 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform {
-
-class AcquireInterface
-{
-public:
-    virtual void* unknown000(unsigned int) { return 0; }
-    virtual bool unknown008() { return false; }
-    virtual bool unknown010() { return false; }
-    virtual bool unknown018() { return false; }
-    virtual bool unknown020() { return false; }
-    virtual void unknown028() { }
-    virtual void unknown030(unsigned int) { }
-};
-
-class Mutex
-{
-public:
-    uint8_t unknown000[0x18];
-    AcquireInterface unknown018;
-};
-
-class Mutex_AreadyLockedAcquireInterface
-{
-public:
-    uint8_t unknown000[8];
-    Mutex* pMutex;
-};
-
-}
-
-bool Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquire(Scaleform::Mutex_AreadyLockedAcquireInterface* object)
-{
-    return object->pMutex->unknown018.unknown010();
-}
-}   // namespace f4m_142040230
-
-// @f4 0x142040230
-// Scaleform::Thread::TryAcquire   sf_threads.h:872
-namespace f4m_142040240 {
-// addr: 0x142040240
-// src: reasoned
-
-namespace Scaleform_142040240 {
-
-struct VTable_142040240 {
-    void* m_slots[2];
-};
-
-struct Base_142040240 {
-    VTable_142040240* m_vptr;
-    unsigned char m_pad[0x10];
-};
-
-}  // namespace Scaleform_142040240
-
-using Scaleform_142040240::Base_142040240;
-
-bool Scaleform_Thread_TryAcquire(Base_142040240* self)
-{
-    Base_142040240* base = (Base_142040240*)((char*)self - 0x18);
-    return ((bool (*)(Base_142040240*))base->m_vptr->m_slots[1])(base);
-}
-}   // namespace f4m_142040240
-
 // @f4 0x142040240
 // Scaleform::Mutex::TryAcquireCancel   sf_threadswinapi.cpp:260
 namespace f4m_142040250 {
@@ -2546,85 +2066,6 @@ uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t argument1)
   return 1;
 }
 }   // namespace f4m_142040250
-
-// @f4 0x142040260
-// Scaleform::Mutex_AreadyLockedAcquireInterface::TryAcquireCancel   sf_threadswinapi.cpp:67
-namespace f4m_142040270 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform
-{
-
-struct Mutex;
-
-class Mutex_AreadyLockedAcquireInterface
-{
-public:
-    virtual void unknown000();
-    virtual bool unknown008();
-    virtual bool unknown010();
-    virtual bool unknown018();
-    virtual bool unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    Mutex* pMutex;
-};
-
-struct Mutex
-{
-    uint8_t unknown000[0x18];
-    Mutex_AreadyLockedAcquireInterface acquireInterface;
-};
-
-}
-
-bool Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel(Scaleform::Mutex_AreadyLockedAcquireInterface* object)
-{
-    Scaleform::Mutex* mutex = object->pMutex;
-    return mutex->acquireInterface.unknown020();
-}
-}   // namespace f4m_142040270
-
-// @f4 0x142040270
-// Scaleform::Mutex::TryAcquireCommit   sf_threadswinapi.cpp:255
-namespace f4m_142040280 {
-// Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_Mutex_TryAcquireCommit()
-{
-    return true;
-}
-}   // namespace f4m_142040280
-
-// @f4 0x142040280
-// Scaleform::Mutex_AreadyLockedAcquireInterface::TryAcquireCommit   sf_threadswinapi.cpp:66
-namespace f4m_142040290 {
-struct VTable_142040290 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-};
-
-struct Inner_142040290 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    VTable_142040290* vtable;   
-};
-
-struct Outer_142040290 {
-    void* unk00;
-    Inner_142040290* inner;   
-};
-
-void Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit(Outer_142040290* self)
-{
-    Inner_142040290* inner = self->inner;
-    VTable_142040290* vtable = inner->vtable;
-    typedef void (*VirtualMethod_142040290)(VTable_142040290**);
-    reinterpret_cast<VirtualMethod_142040290>(vtable->unk18)(&inner->vtable);
-}
-}   // namespace f4m_142040290
 
 // @f4 0x142040290
 // Scaleform::Mutex::TryLock   sf_threadswinapi.cpp:224
@@ -2654,66 +2095,6 @@ bool Scaleform_Mutex_TryLock(Owner_1420402a0* owner)
     return true;
 }
 }   // namespace f4m_1420402a0
-
-// @f4 0x1420402c0
-// Scaleform::MutexImpl::TryLock   sf_threadswinapi.cpp:140
-namespace f4m_1420402d0 {
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
-namespace Scaleform {
-class MutexImpl {
-public:
-    bool TryLock();
-    void* hMutexOrSemaphore;   // 00
-    bool Recursive;            // 08
-    unsigned LockCount;        // 0c
-};
-}
-
-// src: PC_PDB_2019 0x1420402d0
-bool Scaleform::MutexImpl::TryLock() {
-    if (WaitForSingleObject(hMutexOrSemaphore, 0) != 0)
-        return false;
-    LockCount++;
-    return true;
-}
-}   // namespace f4m_1420402d0
-
-// @f4 0x1420402f0
-// Scaleform::Mutex::Unlock   sf_threadswinapi.cpp:228
-namespace f4m_142040300 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-void Scaleform_MutexImpl_Unlock(void*, void*);
-
-void Scaleform_Mutex_Unlock(Object* apArg1)
-{
-    Scaleform_MutexImpl_Unlock(apArg1->m20, apArg1);
-}
-}   // namespace f4m_142040300
-
-// @f4 0x142040460
-// Scaleform::WaitCondition::Wait   sf_threadswinapi.cpp:583
-namespace f4m_142040470 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void Scaleform_WaitConditionImpl_Wait(void*);
-
-void Scaleform_WaitCondition_Wait(Object* apArg1)
-{
-    Scaleform_WaitConditionImpl_Wait(apArg1->m0);
-}
-}   // namespace f4m_142040470
 
 // @f4 0x142040470
 // Scaleform::WaitConditionImpl::Wait   sf_threadswinapi.cpp:458

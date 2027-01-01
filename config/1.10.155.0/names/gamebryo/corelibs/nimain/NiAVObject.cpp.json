@@ -27,7 +27,6 @@
 "?NiAVObject_CopyMembers@f4m_141ba3730@@YAXPEAE00@Z": "?CopyMembers@NiAVObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiAVObject_Cull@FUN_141ba4740_Object@f4m_141ba4740@@QEAAXPEAVFUN_141ba4740_Listener@2@@Z": "?Cull@NiAVObject@@QEAAXAEAVNiCullingProcess@@@Z",
 "?NiAVObject_DetachFromScenegraph@f4m_141ba4720@@YAXPEAUObject_141ba4720@1@@Z": "?DetachFromScenegraph@NiAVObject@@QEAAXXZ",
-"?NiAVObject_GetObjectByName@FUN_141ba3da0_Node@f4m_141ba3da0@@QEAAPEAU12@PEBQEAX@Z": "?GetObjectByName@NiAVObject@@UEAAPEAV1@AEBVBSFixedString@@@Z",
 "?NiAVObject_LinkObject@Obj_141ba3950@f4m_141ba3950@@QEAAXPEAUNode_141ba3950@2@@Z": "?LinkObject@NiAVObject@@UEAAXAEAVNiStream@@@Z",
 "?NiAVObject_NullBoundS@f4m_142aeec20@@3MA": "?NullBoundS@NiAVObject@@0VNiBound@@A",
 "?NiAVObject_PostAttachUpdate@f4m_141ba4680@@YAXPEAUBGSDecalNode@1@@Z": "?PostAttachUpdate@NiAVObject@@UEAAXXZ",

@@ -28,40 +28,6 @@ hkBool hkStreamWriter::isBuffered() const
 }
 }   // namespace f4m_1416dc4c0
 
-// @f4 0x1416dc4c0
-// hkStreamWriter::seek   hkstreamwriter.cpp:17
-namespace f4m_1416dc4d0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkStreamWriter_seek(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 1;
-    return apArg2;
-}
-}   // namespace f4m_1416dc4d0
-
-// @f4 0x1416dc4d0
-// hkStreamWriter::tell   hkstreamwriter.cpp:23
-namespace f4m_1416dc4e0 {
-// src: PC_PDB_2019 0x1416dc4e0  hkStreamWriter::tell
-struct hkStreamWriter
-{
-    void** vtbl;              // 0x00
-    int tell() const;
-};
-
-int hkStreamWriter::tell() const
-{
-    return -1;
-}
-}   // namespace f4m_1416dc4e0
-
 // @f4 0x1416dc4e0
 // hkStreamWriter::isBuffered   hkstreamwriter.cpp:29
 namespace f4m_1416dc4f0 {

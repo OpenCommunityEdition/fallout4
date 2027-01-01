@@ -6,32 +6,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x1413fab40
-// GameScript::BindTESObjectCONTTypeToScript   bgstesobjectcontbindings.cpp:20
-namespace f4m_1413fab50 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 31 as "Container".  src: STRING "Container"
-void GameScript_BindTESObjectCONTTypeToScript(Holder* holder)
-{
-    holder->sink->Report(31, "Container");
-}
-}   // namespace f4m_1413fab50
-
 // @f4 0x142adb810
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142adb820 {

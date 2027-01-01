@@ -57,42 +57,6 @@ void GFx_InteractiveObject_ModifyOptimizedPlayListLocal(Object* apArg1)
 }
 }   // namespace f4m_142273400
 
-// @f4 0x142273830
-// Scaleform::GFx::Button::`scalar deleting destructor'
-namespace f4m_142273840 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void GFx_Button_dtor(void*, int);
-
-void* GFx_Button_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GFx_Button_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142273840
-
 // @f4 0x142273870
 // Scaleform::GFx::Button::AdvanceFrame   gfx_button.cpp:778
 namespace f4m_142273880 {

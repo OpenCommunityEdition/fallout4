@@ -4,25 +4,6 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141941f00
-// hkXmlStreamParser::advance   hkxmlstreamparser.cpp:231
-namespace f4m_141941f10 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb0];
-    int mb0; // +0xb0
-};
-
-int hkXmlStreamParser_advance(void*);
-
-void hkXmlStreamParser_advance_2(Object* apArg1)
-{
-    apArg1->mb0 = hkXmlStreamParser_advance(apArg1);
-}
-}   // namespace f4m_141941f10
-
 // @f4 0x141941fc0
 // hkXmlStreamParser::getBlockName   hkxmlstreamparser.cpp:250
 namespace f4m_141941fd0 {

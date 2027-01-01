@@ -19,6 +19,7 @@ template NiFrustumPlanes & BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::ope
 template void BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::SetSize(unsigned int);

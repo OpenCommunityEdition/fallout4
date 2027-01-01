@@ -8,9 +8,13 @@
 #include <xstddef>
 #include <xtree>
 #include <xutility>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 
 template std::pair<char const **, char const **>::pair(char const **&, char const **&, void **);
 template std::pair<char const **, char const **>::pair(std::pair<char const **, char const **> &&, void **);

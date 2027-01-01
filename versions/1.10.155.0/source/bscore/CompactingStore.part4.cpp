@@ -57,41 +57,6 @@ namespace CompactingStore
 }
 }   // namespace f4m_141b16bb0
 
-// @f4 0x141b16c10
-// CompactingStore::Accessor::Accessor   compactingstore.cpp:168
-namespace f4m_141b16c20 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* CompactingStore_Accessor_ctor(TwoPointers* ptr)
-{
-    ptr->first = nullptr;
-    ptr->second = nullptr;
-    return ptr;
-}
-}   // namespace f4m_141b16c20
-
-// @f4 0x141b16c30
-// CompactingStore::Accessor::Accessor   compactingstore.cpp:176
-namespace f4m_141b16c40 {
-extern "C" {
-    void* CompactingStore_Accessor_BeginStoreBlockAccess(void* param);
-}
-
-struct TargetObject {
-    void* member_0;
-    void* member_8;
-};
-
-TargetObject* CompactingStore_Accessor_ctor_2(TargetObject* self, void* value) {
-    self->member_0 = value;
-    self->member_8 = CompactingStore_Accessor_BeginStoreBlockAccess(value);
-    return self;
-}
-}   // namespace f4m_141b16c40
-
 // @f4 0x141b16c90
 // CompactingStore::Accessor::Accessor   compactingstore.cpp:193
 namespace f4m_141b16ca0 {
@@ -1687,26 +1652,6 @@ void __fastcall fn_141b18410(FreeBins* self, FreeNode* node, unsigned long long 
 }
 }   // namespace f4m_141b18410
 
-// @f4 0x141b18610
-// CompactingStore::Store::EndBatchDeallocate   compactingstore.cpp:1439
-namespace f4m_141b18620 {
-extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
-
-void CompactingStore_Store_ProcessBatchDeallocate(void* store);
-
-struct Store_141b18620 {
-    char unk000[0x298];
-    unsigned long tlsIndex;  // 298
-};
-
-// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot. Name unknown.
-int CompactingStore_Store_EndBatchDeallocate(Store_141b18620* store)
-{
-    CompactingStore_Store_ProcessBatchDeallocate(store);
-    return TlsSetValue(store->tlsIndex, 0);
-}
-}   // namespace f4m_141b18620
-
 // @f4 0x141b18660
 // CompactingStore::Store::GetBestScoredBlockFromList   compactingstore.cpp:1103
 namespace f4m_141b18670 {
@@ -2767,15 +2712,6 @@ void CompactingStore::ExecuteMove(void* apDest, void* apSrc, unsigned __int64 au
     }
 }
 }   // namespace f4m_141b19660
-
-// @f4 0x141b19960
-// CompactingStore::NoopMoveCallback::operator()   compactingstore.cpp:119
-namespace f4m_141b19970 {
-// Does nothing (an empty override or callback).
-void CompactingStore_NoopMoveCallback_op_call()
-{
-}
-}   // namespace f4m_141b19970
 
 // @f4 0x141b19a10
 // CompactingStore::NoopMoveCallback::`scalar deleting destructor'

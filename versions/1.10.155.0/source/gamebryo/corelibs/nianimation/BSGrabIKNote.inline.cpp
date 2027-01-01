@@ -6,6 +6,7 @@ class __declspec(dllexport) BSGrabIKNote;
 #include "gamebryo/corelibs/nianimation/bsanimnote.h"
 #include "gamebryo/corelibs/nianimation/bsgrabiknote.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<BSGrabIKNote::GRABIK_ARM>(NiBinaryStream &, BSGrabIKNote::GRABIK_ARM *, unsigned int);

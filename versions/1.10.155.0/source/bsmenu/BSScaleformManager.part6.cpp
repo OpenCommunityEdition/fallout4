@@ -819,42 +819,6 @@ void* BSScaleformTranslator_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_142112c90
 
-// @f4 0x142112d20
-// Scaleform::Log::`scalar deleting destructor'
-namespace f4m_142112d30 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_Log_dtor(void*, int);
-
-void* Scaleform_Log_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_Log_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142112d30
-
 // @f4 0x142112d60
 // `anonymous namespace'::LoggingDisabler::`scalar deleting destructor'
 namespace f4m_142112d70 {
@@ -984,34 +948,6 @@ void* GFx_ZlibSupportBase_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_142112ea0
 
-// @f4 0x142112ee0
-// `anonymous namespace'::BSScaleformAllocatorPaged::Alloc   bsscaleformmanager.cpp:184
-namespace f4m_142112ef0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-};
-
-
-void BSScaleformAllocatorPaged_Alloc(Object* apArg1)
-{
-    apArg1->m18->vf4();
-}
-}   // namespace f4m_142112ef0
-
 // @f4 0x142112f10
 // BSStreamParser<char>::BufferStream   bsstreamparser.inl:47
 namespace f4m_142112f20 {
@@ -1137,35 +1073,6 @@ void GFx_MovieDef_CreateInstance(Object_142113000* __restrict self, uint8_t flag
 }
 }   // namespace f4m_142113000
 
-// @f4 0x142113130
-// `anonymous namespace'::BSScaleformAllocatorPaged::Free   bsscaleformmanager.cpp:205
-namespace f4m_142113140 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-
-void BSScaleformAllocatorPaged_Free(Object* apArg1)
-{
-    apArg1->m18->vf5();
-}
-}   // namespace f4m_142113140
-
 // @f4 0x142113150
 // BSStreamParser<char>::GetDelimiterBit   bsstreamparser.inl:72
 namespace f4m_142113160 {
@@ -1218,106 +1125,6 @@ void* GFx_StateBag_GetFontLib(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_1421131a0
-
-// @f4 0x1421131b0
-// Scaleform::GFx::StateBag::GetFontMap   gfx_loader.h:1393
-namespace f4m_1421131c0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3(int);
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-
-void* GFx_StateBag_GetFontMap(Object* apArg1, Object2* apArg2)
-{
-    apArg2->m0 = apArg1->vf3(0x17);
-    return apArg2;
-}
-}   // namespace f4m_1421131c0
-
-// @f4 0x1421131d0
-// `anonymous namespace'::BSScaleformAllocatorPaged::GetFootprint   bsscaleformmanager.cpp:212
-namespace f4m_1421131e0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-};
-
-
-void BSScaleformAllocatorPaged_GetFootprint(Object* apArg1)
-{
-    apArg1->m18->vf11();
-}
-}   // namespace f4m_1421131e0
-
-// @f4 0x1421131e0
-// `anonymous namespace'::BSScaleformAllocatorPaged::GetInfo   bsscaleformmanager.cpp:175
-namespace f4m_1421131f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-
-
-void BSScaleformAllocatorPaged_GetInfo(Object* apArg1)
-{
-    apArg1->m18->vf3();
-}
-}   // namespace f4m_1421131f0
-
-// @f4 0x1421131f0
-// `anonymous namespace'::BSScaleformSysMemMapper::GetPageSize   bsscaleformmanager.cpp:100
-namespace f4m_142113200 {
-// src: PC_PDB_2019 0x142113200
-// `anonymous namespace'::BSScaleformSysMemMapper::GetPageSize() const
-unsigned __int64 BSScaleformSysMemMapper_GetPageSize()
-{
-    return 0x10000;
-}
-}   // namespace f4m_142113200
 
 // @f4 0x142113200
 // BSStreamParser<char>::GetToken   bsstreamparser.inl:100
@@ -1466,137 +1273,6 @@ template bool BSStreamParser<char>::GetToken(BSStringT<char, -1, DynamicMemoryMa
                                              const char* apDelimiters);
 }   // namespace f4m_142113210
 
-// @f4 0x142113460
-// `anonymous namespace'::BSScaleformAllocatorPaged::GetUsedSpace   bsscaleformmanager.cpp:219
-namespace f4m_142113470 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-};
-
-
-void BSScaleformAllocatorPaged_GetUsedSpace(Object* apArg1)
-{
-    apArg1->m18->vf12();
-}
-}   // namespace f4m_142113470
-
-// @f4 0x1421134b0
-// BSTSingletonSDM<`anonymous namespace'::BSScaleformAllocatorPaged,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_1421134c0 {
-extern unsigned char DAT_146577f20[];
-extern void* DAT_146577f10;
-void* BSScaleformAllocatorPaged_ctor(void*);
-
-void BSTSingletonSDM_InitSDM()
-{
-    if (DAT_146577f10 == 0)
-    {
-        DAT_146577f10 = BSScaleformAllocatorPaged_ctor(DAT_146577f20);
-    }
-}
-}   // namespace f4m_1421134c0
-
-// @f4 0x1421134e0
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::BSScaleformAllocatorPaged,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::BSScaleformAllocatorPaged> > >::InitSDM   bstsingleton.h:101
-namespace f4m_1421134f0 {
-extern unsigned char DAT_146577f20[];
-extern void* DAT_146577f10;
-void* BSScaleformAllocatorPaged_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (DAT_146577f10 == 0)
-    {
-        DAT_146577f10 = BSScaleformAllocatorPaged_ctor(DAT_146577f20);
-    }
-}
-}   // namespace f4m_1421134f0
-
-// @f4 0x142113510
-// BSTSingletonSDM<`anonymous namespace'::BSScaleformAllocatorPaged,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_142113520 {
-// `anonymous_namespace'::BSScaleformAllocatorPaged: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_BSScaleformAllocatorPaged {
-public:
-    virtual ~Anonymous_namespace_BSScaleformAllocatorPaged();
-};
-
-extern Anonymous_namespace_BSScaleformAllocatorPaged* g_146577f10;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<`anonymous_namespace'::BSScaleformAllocatorPaged,BSTSingletonSDMOpStaticBuffer>
-struct Anonymous_namespace_BSScaleformAllocatorPagedSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_BSScaleformAllocatorPagedSDM::KillSDM()
-{
-    if (g_146577f10) {
-        g_146577f10->~Anonymous_namespace_BSScaleformAllocatorPaged();
-        g_146577f10 = nullptr;
-    }
-}
-}   // namespace f4m_142113520
-
-// @f4 0x142113540
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::BSScaleformAllocatorPaged,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::BSScaleformAllocatorPaged> > >::KillSDM   bstsingleton.h:128
-namespace f4m_142113550 {
-// `anonymous_namespace'::BSScaleformAllocatorPaged: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_BSScaleformAllocatorPaged {
-public:
-    virtual ~Anonymous_namespace_BSScaleformAllocatorPaged();
-};
-
-extern Anonymous_namespace_BSScaleformAllocatorPaged* g_146577f10;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::BSScaleformAllocatorPaged,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::BSScaleformAllocatorPaged>>>
-struct Anonymous_namespace_BSScaleformAllocatorPagedSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_BSScaleformAllocatorPagedSDMBase::KillSDM()
-{
-    if (g_146577f10) {
-        g_146577f10->~Anonymous_namespace_BSScaleformAllocatorPaged();
-        g_146577f10 = nullptr;
-    }
-}
-}   // namespace f4m_142113550
-
-// @f4 0x142113570
-// `anonymous namespace'::LoggingDisabler::LogMessageVarg   bsscaleformmanager.cpp:230
-namespace f4m_142113580 {
-// Does nothing (an empty override or callback).
-void LoggingDisabler_LogMessageVarg()
-{
-}
-}   // namespace f4m_142113580
-
 // @f4 0x142113580
 // `anonymous namespace'::BSScaleformSysMemMapper::MapPages   bsscaleformmanager.cpp:126
 namespace f4m_142113590 {
@@ -1608,35 +1284,6 @@ void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
     return (result != 0) ? address : 0;
 }
 }   // namespace f4m_142113590
-
-// @f4 0x142113660
-// `anonymous namespace'::BSScaleformAllocatorPaged::ReallocInPlace   bsscaleformmanager.cpp:195
-namespace f4m_142113670 {
-struct Impl
-{
-    virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual bool ReallocInPlace(void*, unsigned __int64, unsigned __int64, unsigned __int64) = 0;
-};
-
-struct Owner
-{
-    void* m_vtable;
-    __int64 m_f1;
-    __int64 m_f2;
-    Impl* m_impl;
-};
-
-// src: PC_PDB_2019 0x142113670
-bool BSScaleformAllocatorPaged_ReallocInPlace(Owner* self, void* p, unsigned __int64 a, unsigned __int64 b, unsigned __int64 c)
-{
-    return self->m_impl->ReallocInPlace(p, a, b, c);
-}
-}   // namespace f4m_142113670
 
 // @f4 0x142113820
 // `anonymous namespace'::BSScaleformSysMemMapper::ReleaseAddrSpace   bsscaleformmanager.cpp:116

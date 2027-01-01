@@ -6,6 +6,9 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
 #include "game/interface/menus/specialmenu.h"
 #include "shared/ai/actorvalue.h"
 
@@ -18,6 +21,7 @@ template BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHe
 template BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::BSTArrayConstIterator(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const *);
 template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::BSTArrayIterator(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> **);
 template BSTEventSource<SPECIALMenuEvent::NameChangedEvent>::BSTEventSource();
+template TMenuFactory<SPECIALMenu, g_pSPECIALMenuNameA>::TMenuFactory(void (*)());
 template BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *>::~BSTArrayIterator();
@@ -29,6 +33,7 @@ template bool ArrayEqualFunctor<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
 template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template IMenu * TMenuFactory<SPECIALMenu, g_pSPECIALMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<SPECIALMenuEvent::NameChangedEvent>::Notify(SPECIALMenuEvent::NameChangedEvent const &);

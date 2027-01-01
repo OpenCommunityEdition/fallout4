@@ -4,15 +4,23 @@ struct __declspec(dllexport) AutoLoadDoorRolloverData;
 struct __declspec(dllexport) AutoLoadDoorRolloverEvent;
 namespace DoorLockpick { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) IFadeDoneCallback;
+struct __declspec(dllexport) PLAYER_TARGET_LOC;
 class __declspec(dllexport) DoorLock;
 class __declspec(dllexport) DoorTeleportData;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) ProcessLists;
 class __declspec(dllexport) TESObjectDOOR;
 class __declspec(dllexport) TESRace;
+class __declspec(dllexport) BSXFlags;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSEncounterZone;
+class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) Actor;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -20,11 +28,20 @@ class __declspec(dllexport) BGSEncounterZone;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bsxflags.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
@@ -35,13 +52,17 @@ class __declspec(dllexport) BGSEncounterZone;
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/teleportdata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/objects/doorlock.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectdoor.h"
+#include "shared/tesforms/objects/tesobjectdoor.local.h"
+#include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"

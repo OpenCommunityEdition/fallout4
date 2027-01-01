@@ -8,20 +8,52 @@ class __declspec(dllexport) ActorValue;
 #endif
 
 #ifdef BETAVERSION
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/animationstancedata.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstpoint2.h"
+#include "bscore/bstpointbase.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/magic/modelreferenceeffect.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinteractionutils.h"
+#include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/bgsbodypartdata.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgsheadpart.h"
+#include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 
 #ifdef BETAVERSION
@@ -56,6 +88,9 @@ template void BSTArray<BGSHeadPart const *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BGSHeadPart const *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const & BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template BSTPoint2<float, BSTPointDefaultOps<float>> const & AnimationStanceFireLocationData<NiPoint3>::QGridSize() const;
+template BSTPoint2<float, BSTPointDefaultOps<float>> const & AnimationStanceFireLocationData<NiPoint3>::QGridStart() const;
 template void BSTArray<BGSHeadPart const *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, unsigned int>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<BGSHeadPart const *> BSTArray<BGSHeadPart const *, BSScrapArrayAllocator>::begin();

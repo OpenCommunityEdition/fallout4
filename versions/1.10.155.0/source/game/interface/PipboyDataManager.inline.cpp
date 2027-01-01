@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyDataManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -7,10 +10,15 @@
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
@@ -41,7 +49,6 @@
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template PipboyArray & PipboyObject::CreateMember<PipboyArray>(BSFixedString const &);
 template PipboyObject & PipboyObject::CreateMember<PipboyObject>(BSFixedString const &);
@@ -100,8 +107,6 @@ template BSTEventSink<PerkValueEvents::PerkValueChangedEvent>::~BSTEventSink();
 template BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>::~BSTEventSink();
 template BSTEventSink<RadioManager::PipboyRadioTuningEvent>::~BSTEventSink();
 template BSTEventSink<PlayerUpdateEvent>::~BSTEventSink();
-template BSTEventSink<TESLocationClearedEvent>::~BSTEventSink();
-template BSTEventSink<TESTrackedStatsEvent>::~BSTEventSink();
 template BSTEventSink<Workshop::WorkshopModeEvent>::~BSTEventSink();
 template BSTHashMap<int, PipboyInventoryData::ItemEntry *, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMap<unsigned int, PipboyObject *, ::BSTDefaultScatterTable>::~BSTHashMap();

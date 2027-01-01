@@ -146,17 +146,6 @@ void* AllocAndConstruct_141f75f00(void* arg) {
 }
 }   // namespace f4m_141f75f00
 
-// @f4 0x141f75f40
-// BSTimerModifier::activate   bstimermodifier.cpp:65
-namespace f4m_141f75f50 {
-struct Obj {
-    char m_pad_0x0[0x74];
-    int m_value;
-};
-
-void BSTimerModifier_activate(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_141f75f50
-
 // @f4 0x141f75f50
 // BSTimerModifier::update   bstimermodifier.cpp:74
 namespace f4m_141f75f60 {

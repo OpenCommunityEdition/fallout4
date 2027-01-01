@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSMusicSingleTrack;
 
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmusic/bsimusictrack.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -11,6 +13,7 @@ class __declspec(dllexport) BGSMusicSingleTrack;
 #include "shared/tesforms/gameplay/bgssoundcategory.h"
 
 template BGSSoundCategory * BSBetaDyncast<BGSSoundCategory *, TESForm *>(TESForm *);
+template void QuickSort<float, BSTArrayHeapAllocator>(BSTArray<float, BSTArrayHeapAllocator> &);
 template AutoRegisterCreator<BGSMusicSingleTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::AutoRegisterFactory(unsigned int const &);
 template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);

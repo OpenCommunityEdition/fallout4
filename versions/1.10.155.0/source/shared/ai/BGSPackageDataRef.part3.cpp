@@ -154,26 +154,6 @@ unsigned __int64 BGSPackageDataRef_GetRefOrContainer(Object* apThis, unsigned __
 }
 }   // namespace f4m_1406b1380
 
-// @f4 0x1406b1420
-// BGSPackageDataRef::GetAcquireType   bgspackagedataref.cpp:185
-namespace f4m_1406b1430 {
-// src: RTTI .?AVBGSPackageDataRef@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataRef {
-public:
-    virtual uint32_t BGSPackageDataRef_GetAcquireType();  // vtable slot 6
-    virtual bool BGSPackageDataRef_GetHasFurtherTargets();  // vtable slot 8
-    virtual void BGSPackageDataRef_AdvanceToNextTarget();  // vtable slot 9
-    virtual uint32_t BGSPackageDataRef_GetCount();  // vtable slot 10
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSPackageDataRef::BGSPackageDataRef_GetAcquireType()
-{
-    return 1;
-}
-}   // namespace f4m_1406b1430
-
 // @f4 0x1406b1430
 // BGSPackageDataRef::IsValidTarget   bgspackagedataref.cpp:196
 namespace f4m_1406b1440 {
@@ -234,65 +214,6 @@ bool BGSPackageDataRef_IsValidTarget(const AliasCondition* condition, const Alia
     return matches;
 }
 }   // namespace f4m_1406b1440
-
-// @f4 0x1406b14b0
-// BGSPackageDataRef::GetHasFurtherTargets   bgspackagedataref.cpp:208
-namespace f4m_1406b14c0 {
-// src: RTTI .?AVBGSPackageDataRef@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataRef {
-public:
-    virtual uint32_t BGSPackageDataRef_GetAcquireType();  // vtable slot 6
-    virtual bool BGSPackageDataRef_GetHasFurtherTargets();  // vtable slot 8
-    virtual void BGSPackageDataRef_AdvanceToNextTarget();  // vtable slot 9
-    virtual uint32_t BGSPackageDataRef_GetCount();  // vtable slot 10
-};
-
-// Always answers false for this class.
-bool BGSPackageDataRef::BGSPackageDataRef_GetHasFurtherTargets()
-{
-    return false;
-}
-}   // namespace f4m_1406b14c0
-
-// @f4 0x1406b14c0
-// BGSPackageDataRef::AdvanceToNextTarget   bgspackagedataref.cpp:219
-namespace f4m_1406b14d0 {
-// src: RTTI .?AVBGSPackageDataRef@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataRef {
-public:
-    virtual uint32_t BGSPackageDataRef_GetAcquireType();  // vtable slot 6
-    virtual bool BGSPackageDataRef_GetHasFurtherTargets();  // vtable slot 8
-    virtual void BGSPackageDataRef_AdvanceToNextTarget();  // vtable slot 9
-    virtual uint32_t BGSPackageDataRef_GetCount();  // vtable slot 10
-};
-
-// Does nothing in this class.
-void BGSPackageDataRef::BGSPackageDataRef_AdvanceToNextTarget()
-{
-}
-}   // namespace f4m_1406b14d0
-
-// @f4 0x1406b14d0
-// BGSPackageDataRef::GetCount   bgspackagedataref.cpp:245
-namespace f4m_1406b14e0 {
-// src: RTTI .?AVBGSPackageDataRef@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSPackageDataRef {
-public:
-    virtual uint32_t BGSPackageDataRef_GetAcquireType();  // vtable slot 6
-    virtual bool BGSPackageDataRef_GetHasFurtherTargets();  // vtable slot 8
-    virtual void BGSPackageDataRef_AdvanceToNextTarget();  // vtable slot 9
-    virtual uint32_t BGSPackageDataRef_GetCount();  // vtable slot 10
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSPackageDataRef::BGSPackageDataRef_GetCount()
-{
-    return 1;
-}
-}   // namespace f4m_1406b14e0
 
 // @f4 0x1406b14e0
 // BGSPackageDataRef::Validate   bgspackagedataref.cpp:227
@@ -441,103 +362,6 @@ void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int auiArg1, 
 }
 }   // namespace f4m_1406b1570
 
-// @f4 0x1406b1710
-// BGSPackageDataRef::GetDescription   bgspackagedataref.cpp:272
-namespace f4m_1406b1720 {
-struct Part;
-void PackageTarget_GetDescription(Part* part);
-
-// An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
-    char unknown000[0x10];
-    Part* part;
-
-    void BGSPackageDataRef_GetDescription();
-};
-
-// Hands the part on when there is one.
-void Owner::BGSPackageDataRef_GetDescription()
-{
-    if (part)
-        PackageTarget_GetDescription(part);
-}
-}   // namespace f4m_1406b1720
-
-// @f4 0x1406b1730
-// BGSPackageDataRef::SaveGame   bgspackagedataref.cpp:283
-namespace f4m_1406b1740 {
-// BGSPackageDataRef_SaveGame: passes the call on to the object held at +0x10.
-// src: reasoned (name unknown)
-struct Inner_1406b1740 {
-    uint64_t unk00;  // 00
-
-    void PackageTarget_SaveGame();
-};
-
-struct Object_1406b1740 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_1406b1740* inner;  // 10
-
-    void BGSPackageDataRef_SaveGame();
-};
-
-void Object_1406b1740::BGSPackageDataRef_SaveGame()
-{
-    inner->PackageTarget_SaveGame();
-}
-}   // namespace f4m_1406b1740
-
-// @f4 0x1406b1740
-// BGSPackageDataRef::LoadGame   bgspackagedataref.cpp:290
-namespace f4m_1406b1750 {
-// BGSPackageDataRef_LoadGame: passes the call on to the object held at +0x10.
-// src: reasoned (name unknown)
-struct Inner_1406b1750 {
-    uint64_t unk00;  // 00
-
-    void PackageTarget_LoadGame();
-};
-
-struct Object_1406b1750 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_1406b1750* inner;  // 10
-
-    void BGSPackageDataRef_LoadGame();
-};
-
-void Object_1406b1750::BGSPackageDataRef_LoadGame()
-{
-    inner->PackageTarget_LoadGame();
-}
-}   // namespace f4m_1406b1750
-
-// @f4 0x1406b1750
-// BGSPackageDataRef::InitLoadGame   bgspackagedataref.cpp:297
-namespace f4m_1406b1760 {
-// BGSPackageDataRef_InitLoadGame: passes the call on to the object held at +0x10.
-// src: reasoned (name unknown)
-struct Inner_1406b1760 {
-    uint64_t unk00;  // 00
-
-    void PackageTarget_LoadGame();
-};
-
-struct Object_1406b1760 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_1406b1760* inner;  // 10
-
-    void BGSPackageDataRef_InitLoadGame();
-};
-
-void Object_1406b1760::BGSPackageDataRef_InitLoadGame()
-{
-    inner->PackageTarget_LoadGame();
-}
-}   // namespace f4m_1406b1760
-
 // @f4 0x1406b1760
 // BGSPackageDataRef::InternalLoad   bgspackagedataref.cpp:58
 namespace f4m_1406b1770 {
@@ -607,143 +431,6 @@ void BGSPackageDataRef_InternalLoad(ValueReader* reader, SaveRecord* record)
     PackageTarget_dtor(&temporary);
 }
 }   // namespace f4m_1406b1770
-
-// @f4 0x1406b1910
-// <lambda_b2dd4ca36f767581ebde4548e98fe8cb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406b1920 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_b2dd4ca3_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406b1920
-
-// @f4 0x1406b1990
-// <lambda_a5b171e1d088765d6dec2a15d370c67e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406b19a0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_a5b171e1_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406b19a0
-
-// @f4 0x1406b1a40
-// <lambda_7c816417b7eb8a483071923bbd801fb6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406b1a50 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_7c816417_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1406b1a50
-
-// @f4 0x1406b1a90
-// <lambda_7c816417b7eb8a483071923bbd801fb6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406b1aa0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7c816417(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1406b1aa0
-
-// @f4 0x1406b1b10
-// <lambda_fc05bb69ddd4b71f2535938205d5979d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406b1b20 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_fc05bb69_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1406b1b20
-
-// @f4 0x1406b1b30
-// <lambda_fc05bb69ddd4b71f2535938205d5979d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406b1b40 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_fc05bb69(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406b1b40
 
 // @f4 0x1406b2070
 // BGSPackageDataPointerTemplate<IAITarget,PackageTarget,kPackageDataRef2TypeName>::Compare   bgsnamedpackagedata.h:488
@@ -854,18 +541,6 @@ void init_TypeName_2() {
 }
 }   // namespace f4m_142a56c10
 
-// @f4 0x142a56c60
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a56c70 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a56c70
-
 // @f4 0x142a56c70
 // `dynamic initializer for 'autoRegBGSPackageDataRef''   bgspackagedataref.cpp:305
 namespace f4m_142a56c80 {
@@ -918,18 +593,6 @@ int InitCreator_142a56c80() {
 }
 }   // namespace f4m_142a56c80
 
-// @f4 0x142a56d40
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a56d50 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a56d50
-
 // @f4 0x142a56d60
 // `dynamic initializer for 'kPackageDataRef2TypeName''   bgspackagedataref.cpp:45
 namespace f4m_142a56d70 {
@@ -946,42 +609,6 @@ void init_kPackageDataRef2TypeName()
     atexit_f(destroy_kPackageDataRef2TypeName);
 }
 }   // namespace f4m_142a56d70
-
-// @f4 0x142bb86c0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bb86d0 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bb86d0
 
 // @f4 0x142bb8760
 // `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName''

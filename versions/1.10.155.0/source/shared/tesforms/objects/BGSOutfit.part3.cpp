@@ -54,34 +54,6 @@ BGSOutfit::BGSOutfit()
 }
 }   // namespace f4m_1402f83c0
 
-// @f4 0x1402f89b0
-// AllocateSufficient<TESForm *,BSTArrayHeapAllocator>   bstarrayalg.h:162
-namespace f4m_1402f89c0 {
-struct EightByteArrayStorage {
-    uint64_t* data;
-    uint32_t capacity;
-};
-struct EightByteArray : EightByteArrayStorage {
-    uint32_t size;
-};
-struct HeapAllocatorView {
-    const void* dispatch;
-    EightByteArray* array;
-};
-extern "C" const void* const DAT_142c4a948[];
-extern "C" bool BSTArrayBase_SetAllocSize(uint32_t* size, HeapAllocatorView* allocator,
-                              uint32_t capacity, uint32_t requested, uint32_t elementSize);
-
-extern "C" void AllocateSufficient_f(EightByteArray* array, uint32_t additional)
-{
-    const uint32_t requested = array->size + additional;
-    if (requested > array->capacity) {
-        HeapAllocatorView allocator = { DAT_142c4a948, array };
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(uint64_t));
-    }
-}
-}   // namespace f4m_1402f89c0
-
 // @f4 0x1402f8bb0
 // BGSOutfit::`scalar deleting destructor'
 namespace f4m_1402f8bc0 {

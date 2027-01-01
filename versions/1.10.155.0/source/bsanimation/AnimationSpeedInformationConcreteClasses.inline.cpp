@@ -7,6 +7,7 @@ namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) Requeste
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/animationspeedinformationconcreteclasses.h"
 #include "bsanimation/bsspeedsampledata.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -144,13 +145,20 @@ template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmart
 #ifdef BETAVERSION
 template void BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<float, float> const &>(unsigned int, unsigned int, BSTTuple<float, float> const &);
 template bool BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::CopyTo<BSTTuple<float, float>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator> &) const;
+template bool BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::CopyTo<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &) const;
 template void NiStreamSaveBinary<float>(NiBinaryStream &, float &);
 template BSTTuple<float, float> & BSTTuple<float, float>::operator=(BSTTuple<float, float> const &);
+template BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::Add(BSTTuple<float, float> const &);
 template unsigned int BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template unsigned int BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::QAllocSize() const;
+template unsigned int BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::QAllocSize() const;
 template void BSTTuple<float, float>::Set(BSTTuple<float, float> const &);
 template bool BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayConstIterator<BSTTuple<float, float>> BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::begin() const;
+template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<BSTTuple<float, float>> BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::end() const;
+template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::end() const;
 #endif

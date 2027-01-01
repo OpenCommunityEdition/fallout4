@@ -63,36 +63,6 @@ Object* Abc_ConstPool_ctor(Object* apArg1)
 }
 }   // namespace f4m_1421afe90
 
-// @f4 0x1421aff00
-// Scaleform::GFx::AS3::Abc::NamespaceInfo::NamespaceInfo   as3_abc_constpool.h:92
-namespace f4m_1421aff10 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-
-Object* Abc_NamespaceInfo_ctor(Object* apArg1, int apArg2, Object2* apArg3)
-{
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3->m0;
-    apArg1->m10 = apArg3->m8;
-    return apArg1;
-}
-}   // namespace f4m_1421aff10
-
 // @f4 0x1421aff20
 // Scaleform::GFx::AS3::Abc::ConstPool::GetDouble   as3_abc_constpool.cpp:179
 namespace f4m_1421aff30 {

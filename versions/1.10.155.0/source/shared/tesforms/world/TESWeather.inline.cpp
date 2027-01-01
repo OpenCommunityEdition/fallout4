@@ -7,16 +7,19 @@ class __declspec(dllexport) TESWeather;
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
-#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/testexture1024.h"
 #include "shared/misc/bgsdirectionalambientlightingcolors.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
+#include "shared/tesforms/objects/bgslensflare.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
 #include "shared/tesforms/world/tesweather.h"
@@ -36,6 +39,7 @@ template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><TESWeather::SpellContext>(TESWeather::SpellContext &) const;
 template bool TESFile::GetChunkDataStructArrayStream<TESWeather::SpellData>(TESWeather::SpellData *, unsigned int);
 template bool TESFile::GetChunkDataStructStream<TESWeather::SpellData>(TESWeather::SpellData &);
+template bool TESForm::InitItemT<BGSLensFlare>(BGSLensFlare *&, unsigned int &);
 template bool TESForm::InitItemT<BGSSoundDescriptorForm>(BGSSoundDescriptorForm *&, unsigned int &);
 template unsigned int RemoveAllEqual<TESObjectSTAT *, ArrayEqualFunctor<TESObjectSTAT *, TESObjectSTAT const *>, BSTArrayHeapAllocator, TESObjectSTAT const *>(BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator> &, TESObjectSTAT const *const &, ArrayEqualFunctor<TESObjectSTAT *, TESObjectSTAT const *> const &);
 template unsigned int RemoveAllEqual<TESObjectSTAT *, BSTArrayHeapAllocator, TESObjectSTAT const *>(BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator> &, TESObjectSTAT const *const &);

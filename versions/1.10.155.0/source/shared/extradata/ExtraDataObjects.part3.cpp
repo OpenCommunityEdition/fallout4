@@ -6,30 +6,6 @@
 #include "BSExtraData.h"
 #include "BSTArray.h"
 
-// @f4 0x1400b7e30
-// REFR_LOCK::IsBroken   extradataobjects.cpp:523
-namespace f4m_1400b7e30 {
-struct ObjectReference;
-
-struct Form
-{
-    const void* methods;
-    const void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-};
-
-extern ObjectReference* pPlayer;
-bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject, float* result, ...);
-
-bool REFR_LOCK_IsBroken(const Form* form)
-{
-    float conditionResult = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x10, pPlayer, &conditionResult);
-    return form->formId >= (conditionResult != 0.0f ? 2u : 1u);
-}
-}   // namespace f4m_1400b7e30
-
 // @f4 0x1400b8810
 // ExtraHealth::CompareImpl   extradataobjects.cpp:1148
 namespace f4m_1400b8810 {
@@ -681,39 +657,6 @@ bool ExtraBendableSplineParams1400c4c50::ExtraBendableSplineParams_CompareImpl(c
            slack != other->slack || thickness != other->thickness || detached != other->detached;
 }
 }   // namespace f4m_1400c4c50
-
-// @f4 0x1400c4eb0
-// ExtraBendableSplineParams::IsDefault   extradataobjects.cpp:5619
-namespace f4m_1400c4eb0 {
-extern float DAT_142c4caf0;
-extern float DAT_142c52e94;
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-struct Object
-{
-    uint8_t unknown000[0x18];
-    float unknown018;
-    float unknown01c;
-    float unknown020;
-    float unknown024;
-    float unknown028;
-    uint8_t unknown02c;
-};
-
-bool ExtraBendableSplineParams_IsDefault(Object* object)
-{
-    if (fabsf(object->unknown018) <= DAT_142c4caf0 &&
-        fabsf(object->unknown01c - DAT_142c52e94) <= DAT_142c4caf0 &&
-        NiPoint3_ZERO == object->unknown020 &&
-        DAT_145c08da4 == object->unknown024 &&
-        DAT_145c08da8 == object->unknown028 &&
-        object->unknown02c == 0)
-        return true;
-    return false;
-}
-}   // namespace f4m_1400c4eb0
 
 // @f4 0x1400c6170
 // ExtraRangedDistOverride::CompareImpl   extradataobjects.cpp:5942

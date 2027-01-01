@@ -4,6 +4,7 @@ class __declspec(dllexport) hkbAttributeModifier;
 class __declspec(dllexport) hkbBehaviorGraph;
 
 #include "havok/behavior/behavior/modifier/attribute/hkbattributemodifier.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

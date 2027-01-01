@@ -1,31 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x142871580
-// ImageSpaceEffectMotionBlur::ImageSpaceEffectMotionBlur   imagespaceeffectmotionblur.cpp:17
-namespace f4m_142871590 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	unsigned char u8;
-};
-
-extern float ImageSpaceEffectMotionBlur_fThreshold;
-extern void* DAT_143098a28[];
-void ImageSpaceEffect_ctor();
-
-Object* ImageSpaceEffectMotionBlur_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor();
-	apThis->u8 = 1;
-	apThis->pVtable = DAT_143098a28;
-	ImageSpaceEffectMotionBlur_fThreshold = 70.0f;
-	return apThis;
-}
-}   // namespace f4m_142871590
-
 // @f4 0x1428715c0
 // ImageSpaceEffectMotionBlur::~ImageSpaceEffectMotionBlur   imagespaceeffectmotionblur.cpp:24
 namespace f4m_1428715d0 {
@@ -125,59 +100,3 @@ bool ImageSpaceEffectMotionBlur_UpdateParams(Object* apArg1)
     return true;
 }
 }   // namespace f4m_142871820
-
-// @f4 0x142871900
-// ImageSpaceEffectMotionBlur::IsActive   imagespaceeffectmotionblur.cpp:86
-namespace f4m_142871910 {
-extern bool DAT_1438c9ad8;
-struct Object_142871910 {
-    char pad00[8];
-    bool enabled;  // 08
-};
-
-// True when both the global flag at 0x1438c9ad8 and the object's flag are set.
-bool ImageSpaceEffectMotionBlur_IsActive(Object_142871910* object)
-{
-    return DAT_1438c9ad8 && object->enabled;
-}
-}   // namespace f4m_142871910
-
-// @f4 0x142871920
-// ImageSpaceEffectMotionBlur::`scalar deleting destructor'
-namespace f4m_142871930 {
-class ImageSpaceEffectMotionBlur;
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00; // 2 once the memory manager is initialised
-
-void ImageSpaceEffectMotionBlur_dtor(ImageSpaceEffectMotionBlur* effect);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
-inline void ReleaseMemory(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, 0);
-}
-
-class ImageSpaceEffectMotionBlur
-{
-public:
-    // Releases the base-class state and, when the delete flag is set, the object's memory. Returns this.
-    ImageSpaceEffectMotionBlur* ImageSpaceEffectMotionBlur_scalar_deleting_destructor(uint32_t deleteFlags);
-};
-
-ImageSpaceEffectMotionBlur* ImageSpaceEffectMotionBlur::ImageSpaceEffectMotionBlur_scalar_deleting_destructor(uint32_t deleteFlags)
-{
-    ImageSpaceEffectMotionBlur_dtor(this);
-    if (deleteFlags & 1)
-    {
-        ReleaseMemory(this);
-    }
-    return this;
-}
-}   // namespace f4m_142871930

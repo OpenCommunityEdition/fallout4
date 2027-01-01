@@ -1010,17 +1010,6 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution(ImageEff
 }
 }   // namespace f4m_14286d3b0
 
-// @f4 0x14286d890
-// ImageSpaceEffectScalableAmbientObscuranceCS::Init   imagespaceeffectscalableambientobscurancecs.cpp:50
-namespace f4m_14286d8a0 {
-extern uint8_t ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
-
-void ImageSpaceEffectScalableAmbientObscuranceCS_Init()
-{
-    ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = 0;
-}
-}   // namespace f4m_14286d8a0
-
 // @f4 0x14286d8a0
 // ImageSpaceEffect::EffectDesc::EffectDesc   imagespaceeffect.h:51
 namespace f4m_14286d8b0 {

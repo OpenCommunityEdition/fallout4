@@ -3,6 +3,8 @@
 class __declspec(dllexport) BSLightingShaderPropertyColorController;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bslightingshaderpropertycolorcontroller.h"
 

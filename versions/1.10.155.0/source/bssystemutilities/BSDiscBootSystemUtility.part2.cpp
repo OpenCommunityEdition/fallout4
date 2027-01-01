@@ -7,21 +7,6 @@
 #include <sstream>
 #include <stdlib.h>
 
-// @f4 0x14292d8b0
-// BSDiscBootSystemUtility::~BSDiscBootSystemUtility   bsdiscbootsystemutility.cpp:28
-namespace f4m_14292d8c0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_1430a2238[];
-}
-
-void BSDiscBootSystemUtility_dtor(void* self)
-{
-    *(void**)self = DAT_1430a2238;
-}
-}   // namespace f4m_14292d8c0
-
 // @f4 0x14292d8d0
 // BSDiscBootSystemUtility::Initialize   bsdiscbootsystemutility.cpp:38
 namespace f4m_14292d8e0 {
@@ -60,53 +45,6 @@ void BSDiscBootSystemUtility::BSDiscBootSystemUtility_Initialize(const char* apc
     bAllowDiscEjectChange = abAllowDiscEjectChange;
 }
 }   // namespace f4m_14292d8e0
-
-// @f4 0x14292d960
-// BSDiscBootSystemUtility::Destroy   bsdiscbootsystemutility.cpp:63
-namespace f4m_14292d970 {
-class BSDiscBootSystemUtility;
-
-void BSDiscBootSystemUtility_Destroy(BSDiscBootSystemUtility*)
-{
-}
-}   // namespace f4m_14292d970
-
-// @f4 0x14292d970
-// BSDiscBootSystemUtility::BSDiscBootSystemUtility   bsdiscbootsystemutility.cpp:20
-namespace f4m_14292d980 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Tells whether the game started from a disc.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSDiscBootSystemUtility {
-public:
-    BSDiscBootSystemUtility();
-
-    virtual ~BSDiscBootSystemUtility();
-    char path[0x80];
-    bool booted;
-    int32_t discIndex;
-    bool checked;
-    void* handle;
-    bool ready;
-};
-
-// src: modding community (Buffout 4 PDB)
-BSDiscBootSystemUtility::BSDiscBootSystemUtility() : booted(false), discIndex(-1), checked(false), handle(0), ready(false)
-{
-    path[0] = 0;
-}
-}   // namespace f4m_14292d980
 
 // @f4 0x14292d9b0
 // BSDiscBootSystemUtility::`scalar deleting destructor'

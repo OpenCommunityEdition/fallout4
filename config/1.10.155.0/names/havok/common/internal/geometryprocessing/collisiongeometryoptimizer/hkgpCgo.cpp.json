@@ -1,28 +1,13 @@
 {
 "2": {
 "??0hkgpCgoInternal@f4m_14197de40@@QEAA@XZ": "??0hkgpCgoInternal@@QEAA@XZ",
-"??1VertexInfo@hkgpCgoInternal@f4m_14197e8c0@@QEAA@XZ": "??1VertexInfo@hkgpCgoInternal@@QEAA@XZ",
 "??1hkgpCgoInternal@f4m_14197de40@@QEAA@XZ": "??1hkgpCgoInternal@@QEAA@XZ",
-"??1hkgpCgoInternal@f4m_14197e8c0@@QEAA@XZ": "??1hkgpCgoInternal@@QEAA@XZ",
-"??1hkgpIndexedMesh@f4m_14197e8c0@@UEAA@XZ": "??1hkgpIndexedMesh@@UEAA@XZ",
-"??1hkgpJobQueue@f4m_14197e8c0@@QEAA@XZ": "??1hkgpJobQueue@@QEAA@XZ",
 "?analyze@hkgpCgoInternal@f4m_14197de40@@QEBAXAEAV?$hkArray@UClusterData@hkgpCgo@f4m_14197de40@@UhkContainerHeapAllocator@@@@@Z": "?analyze@hkgpCgoInternal@@QEBAXAEAV?$hkArray@UClusterData@hkgpCgo@@UhkContainerHeapAllocator@@@@@Z",
 "?bake@hkgpCgoInternal@f4m_14197de40@@QEAAXXZ": "?bake@hkgpCgoInternal@@QEAAXXZ",
 "?collapseEdge@hkgpCgoInternal@f4m_14197de40@@QEAA_NPEAUEdgeInfo@12@@Z": "?collapseEdge@hkgpCgoInternal@@QEAA_NPEAUEdgeInfo@1@@Z",
 "?getBestEdge@hkgpCgoInternal@f4m_14197de40@@QEAAPEAUEdgeInfo@12@XZ": "?getBestEdge@hkgpCgoInternal@@QEAAPEAUEdgeInfo@1@XZ",
 "?load@hkgpCgoInternal@f4m_14197de40@@QEAAXPEAUhkGeometry@2@@Z": "?load@hkgpCgoInternal@@QEAAXPEAUhkGeometry@@@Z",
 "?optimize@hkgpCgo@f4m_14197de40@@SAXAEBUConfig@12@AEAUhkGeometry@2@PEAUIProgress@12@PEAV?$hkArray@UClusterData@hkgpCgo@f4m_14197de40@@UhkContainerHeapAllocator@@@@@Z": "?optimize@hkgpCgo@@SAXAEBUConfig@1@AEAUhkGeometry@@PEAUIProgress@1@PEAV?$hkArray@UClusterData@hkgpCgo@@UhkContainerHeapAllocator@@@@@Z",
-"?reset@hkgpCgoInternal@f4m_14197e8c0@@QEAAXXZ": "?reset@hkgpCgoInternal@@QEAAXXZ",
 "?update@hkgpCgoInternal@f4m_14197de40@@QEAA_NXZ": "?update@hkgpCgoInternal@@QEAA_NXZ"
-},
-"3": {
-"??1hkSortedTree_EdgeInfo@f4m_14197e7a0@@QEAA@XZ": "??1?$hkSortedTree@PEAUEdgeInfo@hkgpCgoInternal@@U12@H$0BA@@@QEAA@XZ",
-"?hkContainerHeapAllocator_s_alloc@f4m_14197e7a0@@3VhkContainerAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkCriticalSection_ctor@f4m_14197e320@@YAXPEAXH@Z": "??0hkCriticalSection@@QEAA@H@Z",
-"?hkSortedTree_clear@f4m_14197e320@@YAXPEAXH@Z": "?clear@?$hkSortedTree@PEAUEdgeInfo@hkgpCgoInternal@@U12@H$0BA@@@QEAAXH@Z",
-"?hkgpCgoInternal_ctor@f4m_14197e320@@YAPEAXPEAX@Z": "??0hkgpCgoInternal@@QEAA@XZ",
-"?hkgpIndexedMesh_ctor@f4m_14197e320@@YAXPEAX@Z": "??0hkgpIndexedMesh@@QEAA@XZ",
-"?hkgpJobQueue_ctor@f4m_14197e320@@YAXPEAXH@Z": "??0hkgpJobQueue@@QEAA@H@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

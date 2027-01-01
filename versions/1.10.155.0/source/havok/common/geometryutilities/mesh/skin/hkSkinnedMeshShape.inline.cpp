@@ -3,10 +3,14 @@
 class __declspec(dllexport) hkSkinnedMeshShape;
 class __declspec(dllexport) hkStorageSkinnedMeshShape;
 
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
 #include "havok/common/geometryutilities/mesh/skin/hkskinnedmeshshape.h"
@@ -15,6 +19,8 @@ class __declspec(dllexport) hkStorageSkinnedMeshShape;
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+short (*phkMath_min2_short_short)(short, short) = &hkMath::min2<short, short>;
+short (*phkMath_max2_short_short)(short, short) = &hkMath::max2<short, short>;
 template void hkArrayUtil::construct<hkMeshShape const *>(hkMeshShape const **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkSkinnedMeshShape::BoneSection>(hkSkinnedMeshShape::BoneSection *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkSkinnedMeshShape::BoneSet>(hkSkinnedMeshShape::BoneSet *, int, hkTrait::TraitBool<0>);
@@ -94,8 +100,3 @@ template void hkArray<hkSkinnedMeshShape::Part, hkContainerHeapAllocator>::pushB
 template void hkArray<hkMeshShape const *, hkContainerHeapAllocator>::setSize(int);
 template hkMeshShape * hkRefPtr<hkMeshShape>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant>::value() const;
-
-#ifdef BETAVERSION
-short (*phkMath_min2_short_short)(short, short) = &hkMath::min2<short, short>;
-short (*phkMath_max2_short_short)(short, short) = &hkMath::max2<short, short>;
-#endif

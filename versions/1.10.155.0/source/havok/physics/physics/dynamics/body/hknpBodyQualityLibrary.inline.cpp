@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpBodyQualityLibrary;
 
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"

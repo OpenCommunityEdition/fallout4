@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSStaticTriShapeDB.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSSHA1 { class __declspec(dllexport) Value; }
+
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bssha1.h"
@@ -26,6 +28,7 @@
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsresource/bsresourceutil.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
@@ -39,6 +42,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSStaticTriShapeDB::CsgStream *);
 template void BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::ClearEachImpl<BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::NoOpFunctor>(BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::NoOpFunctor &, bool);
+template void BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::ClearNode<BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::NoOpFunctor>(BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::Node **, BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::NoOpFunctor &, bool);
 template void BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *const &);
 template unsigned int Find<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *, ArrayEqualFunctor<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *, BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *>(BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *, BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *> const &);
 template unsigned int Find<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *>(BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *const &);
@@ -83,7 +87,10 @@ template BSResource::REntryCache<BSResource::EntryCacheTraits<BSStaticTriShapeDB
 template BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::RHandleType(BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>> &&);
 template BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::RHandleType();
 template BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>, 16384>::Streamer();
+template BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs::CArgs(BSFixedString &&, BSStaticTriShapeDB::DBTraits::ArgsType const &);
+template BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs::CArgs(BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs const &);
 template BSBTreeFile::BPTree<BSStaticTriShapeDB::Index::Pager, BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>, 3>::Cursor::Cursor();
+template BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::EntryAccum::EntryAccum();
 template BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::ExtractValueFunctor::ExtractValueFunctor(BSStaticTriShapeDB::Builder::DataList &);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>::HandleEntry::HandleEntry(BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>::HandleEntry &&);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>::HandleEntry::HandleEntry(BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>> &&, BSFixedString &&);
@@ -101,6 +108,7 @@ template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShap
 template BSTArrayConstIterator<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *>::~BSTArrayIterator();
 template BSTBTree<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::~BSTBTree();
+template BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::~BSTBTreePolicy();
 template BSTHashMapBase<BSTHashMapTraits<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>>>::~BSTHashMapBase();
 template BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::~BSTObjectArena();
 template BSTObjectArena<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::~BSTObjectArena();
@@ -253,6 +261,7 @@ template bool BSTObjectArena<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, 
 template BSStaticTriShapeDB::Manager & BSTSingletonSDM<BSStaticTriShapeDB::Manager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSStaticTriShapeDB::Manager & BSTSingletonSDMBase<BSTSDMTraits<BSStaticTriShapeDB::Manager, BSTSingletonSDMOpStaticBuffer<BSStaticTriShapeDB::Manager>>>::QInstance();
 template BSStaticTriShapeDB::Manager *& BSTSingletonSDMBase<BSTSDMTraits<BSStaticTriShapeDB::Manager, BSTSingletonSDMOpStaticBuffer<BSStaticTriShapeDB::Manager>>>::QInstancePtr();
+template struct Emit<const BSSHA1::Value & (BSStaticTriShapeDB::Builder::BTEntry::*)() const, &BSStaticTriShapeDB::Builder::BTEntry::QKey>;
 template BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::Node * BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, BSStaticTriShapeDB::Builder::BTEntry, BSTObjectArenaHeapAlloc, 1024, 0>::Node::QLeftEntryNode(unsigned int) const;
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>::HandleEntry, 2> const & BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>::QRequestedHandles() const;
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>, 16384>::StreamRequestKey BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>, 16384>::QRescheduleKeyAtPriority(unsigned int);
@@ -261,6 +270,7 @@ template unsigned int BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *
 template unsigned int BSTObjectArena<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::QSize() const;
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>, 16384>::StreamRequest * BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>, 16384>::QTombstone();
 template struct Emit<const BSStaticTriShapeDB::Builder::DataList & (BSStaticTriShapeDB::Builder::BTEntry::*)() const, &BSStaticTriShapeDB::Builder::BTEntry::QValue>;
+template BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>>::QueueToStreamer(char const *, BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs> *, unsigned int, BSStaticTriShapeDB::DBTraits::ArgsType const &);
 template void BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::RegisterSink(BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *);
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::ReleaseReadCtrl();
 template void BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
@@ -296,6 +306,8 @@ template BSTArrayIterator<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> *
 #ifdef BETAVERSION
 template BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs> const &));
 template bool BSBTreeFile::BPTree<BSStaticTriShapeDB::Index::Pager, BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>, 3>::PagePtr::operator!() const;
+template void BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::ClearFront(bool);
+template void BSTObjectArena<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>::DoGetBusyHandleCount();
 template void BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
 template BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::LeafNode const * BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::QLeafNode(void const *);

@@ -4,17 +4,28 @@ class __declspec(dllexport) MovementAvoidancePriority;
 class __declspec(dllexport) IMovementAvoidanceManager;
 struct __declspec(dllexport) IMovementState;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/imovementavoidancemanager.h"
 #include "bspathfinding/imovementstate.h"
 #include "bspathfinding/movementavoidancepriority.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/movement/movementavoidancemanager.h"
+#include "game/ai/movement/movementavoidancemanager.local.h"
+#include "game/ai/processlists.h"
 
 template unsigned int BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::Add<IMovementAvoidanceManager::AvoidanceData, float>(IMovementAvoidanceManager::AvoidanceData, float);
 template unsigned int ArrayPartitionRecursive<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator> &, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float> const &, unsigned int, unsigned int);
@@ -22,6 +33,7 @@ template void ArrayQuickSortRecursive<BSTTuple<IMovementAvoidanceManager::Avoida
 template void BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::ConstructItems<IMovementAvoidanceManager::AvoidanceData const &>(unsigned int, unsigned int, IMovementAvoidanceManager::AvoidanceData const &);
 template void BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::ConstructItems<IMovementAvoidanceManager::AvoidanceData, float>(unsigned int, unsigned int, IMovementAvoidanceManager::AvoidanceData, float);
 template bool BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::CopyTo<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>(BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator> &) const;
+template void ProcessLists::ForHighProcessArray<CollectHighActorsAvoidanceData>(CollectHighActorsAvoidanceData &) const;
 template void QuickSort<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator> &, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float> const &);
 template BSScrapArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>>::BSScrapArray();
 template BSScrapArray<IMovementAvoidanceManager::AvoidanceData>::BSScrapArray(unsigned int);

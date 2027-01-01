@@ -1,14 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMonitorStreamAnalyzer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkMonitorStreamFrameInfo;
+class __declspec(dllexport) hkColor;
 
+#include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.h"
 #include "havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.local.h"
+#include "havok/common/base/types/color/hkcolor.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -22,6 +28,7 @@ template unsigned __int64 hkPointerMap<char const *, unsigned int, hkContainerHe
 template unsigned __int64 hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::StoreCast<char const *>(char const *);
 template double * hkMemoryAllocator::_bufAlloc<double>(int &);
 template hkMonitorStreamAnalyzer::Node ** hkMemoryAllocator::_bufAlloc<hkMonitorStreamAnalyzer::Node *>(int &);
+template hkMonitorStreamAnalyzer_TimerCollector * hkMemoryAllocator::_bufAlloc<hkMonitorStreamAnalyzer_TimerCollector>(int &);
 template void hkMemoryAllocator::_bufFree<hkMonitorStreamAnalyzer::Node *>(void *, int);
 template void hkArrayUtil::construct<hkMonitorStreamAnalyzer::Node *>(hkMonitorStreamAnalyzer::Node **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkMonitorStream::TimerCommand>(hkMonitorStream::TimerCommand *, int, hkTrait::TraitBool<0>);
@@ -38,6 +45,7 @@ template void hkArrayUtil::destruct<hkMonitorStreamAnalyzer::Node *>(hkMonitorSt
 template void hkArrayUtil::destruct<hkMonitorStreamAnalyzerPrintByTypeInfo *>(hkMonitorStreamAnalyzerPrintByTypeInfo **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkMonitorStreamAnalyzer::Node>(hkMonitorStreamAnalyzer::Node *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMonitorStream::TimerCommand>(hkMonitorStream::TimerCommand *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkMonitorStreamAnalyzer_TimerCollector>(hkMonitorStreamAnalyzer_TimerCollector *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMonitorStreamFrameInfo>(hkMonitorStreamFrameInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>(hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template hkMonitorStreamColorTable::ColorPair const * hkAddByteOffsetConst<hkMonitorStreamColorTable::ColorPair>(hkMonitorStreamColorTable::ColorPair const *, __int64);
@@ -67,6 +75,7 @@ template hkArrayBase<hkMonitorStreamAnalyzer::Node>::hkArrayBase();
 template hkArrayBase<hkMonitorStreamStringMap::StringMap>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkMonitorStreamStringMap::StringMap>::hkArrayBase();
 template hkArrayBase<hkMonitorStream::TimerCommand>::hkArrayBase(hkMonitorStream::TimerCommand *, int, int);
+template hkArrayBase<hkMonitorStreamAnalyzer_TimerCollector>::hkArrayBase();
 template hkArrayBase<hkMonitorStreamFrameInfo>::hkArrayBase();
 template hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::hkArrayBase();
 template hkEnum<hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::hkEnum(hkMonitorStreamFrameInfo::AbsoluteTimeCounter);
@@ -84,6 +93,7 @@ template hkArray<hkMonitorStreamAnalyzer::Node *, hkContainerHeapAllocator>::~hk
 template hkArray<hkMonitorStreamAnalyzerPrintByTypeInfo *, hkContainerTempAllocator>::~hkArray();
 template hkArray<hkMonitorStreamAnalyzer::Node, hkContainerDebugAllocator>::~hkArray();
 template hkArray<hkMonitorStream::TimerCommand, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkMonitorStreamAnalyzer_TimerCollector, hkContainerTempAllocator>::~hkArray();
 template hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<double>::~hkArrayBase();
@@ -91,6 +101,7 @@ template hkArrayBase<hkMonitorStreamAnalyzer::Node *>::~hkArrayBase();
 template hkArrayBase<hkMonitorStreamAnalyzerPrintByTypeInfo *>::~hkArrayBase();
 template hkArrayBase<hkMonitorStreamAnalyzer::Node>::~hkArrayBase();
 template hkArrayBase<hkMonitorStream::TimerCommand>::~hkArrayBase();
+template hkArrayBase<hkMonitorStreamAnalyzer_TimerCollector>::~hkArrayBase();
 template hkArrayBase<hkMonitorStreamFrameInfo>::~hkArrayBase();
 template hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::~hkArrayBase();
 template hkInplaceArray<hkMonitorStreamAnalyzer::Node *, 6, hkContainerHeapAllocator>::~hkInplaceArray();
@@ -112,6 +123,7 @@ template hkMonitorStreamColorTable::ColorPair & hkArrayBase<hkMonitorStreamColor
 template hkMonitorStreamAnalyzer::Node & hkArrayBase<hkMonitorStreamAnalyzer::Node>::operator[](int);
 template hkMonitorStreamAnalyzer::Node const & hkArrayBase<hkMonitorStreamAnalyzer::Node>::operator[](int) const;
 template hkMonitorStream::TimerCommand & hkArrayBase<hkMonitorStream::TimerCommand>::operator[](int);
+template hkMonitorStreamAnalyzer_TimerCollector & hkArrayBase<hkMonitorStreamAnalyzer_TimerCollector>::operator[](int);
 template hkMonitorStreamFrameInfo & hkArrayBase<hkMonitorStreamFrameInfo>::operator[](int);
 template hkMonitorStreamFrameInfo const & hkArrayBase<hkMonitorStreamFrameInfo>::operator[](int) const;
 template hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::operator[](int);
@@ -121,6 +133,7 @@ template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::_clearAndDeallocate(
 template void hkArrayBase<hkMonitorStreamAnalyzerPrintByTypeInfo *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMonitorStreamAnalyzer::Node>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMonitorStream::TimerCommand>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkMonitorStreamAnalyzer_TimerCollector>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMonitorStreamFrameInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkMonitorStreamFrameInfo & hkArrayBase<hkMonitorStreamFrameInfo>::_expandOne(hkMemoryAllocator &);
@@ -136,6 +149,7 @@ template hkResult hkArrayBase<hkMonitorStream::TimerCommand>::_reserve(hkMemoryA
 template hkResult hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkMonitorStreamAnalyzer::Node *>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkArrayBase<double>::_setDataUnchecked(double *, int, int);
+template void hkArrayBase<hkMonitorStreamAnalyzer_TimerCollector>::_setDataUnchecked(hkMonitorStreamAnalyzer_TimerCollector *, int, int);
 template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkMonitorStream::TimerCommand>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::_setSize(hkMemoryAllocator &, int);
@@ -149,6 +163,7 @@ template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::clear();
 template void hkArrayBase<hkMonitorStreamAnalyzerPrintByTypeInfo *>::clear();
 template void hkArrayBase<hkMonitorStreamAnalyzer::Node>::clear();
 template void hkArrayBase<hkMonitorStream::TimerCommand>::clear();
+template void hkArrayBase<hkMonitorStreamAnalyzer_TimerCollector>::clear();
 template void hkArrayBase<hkMonitorStreamFrameInfo>::clear();
 template void hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::clear();
 template void hkFlags<hkMonitorStreamAnalyzer::Node::NodeFlags, unsigned short>::clear();
@@ -157,6 +172,7 @@ template void hkArray<hkMonitorStreamAnalyzer::Node *, hkContainerHeapAllocator>
 template void hkArray<hkMonitorStreamAnalyzerPrintByTypeInfo *, hkContainerTempAllocator>::clearAndDeallocate();
 template void hkArray<hkMonitorStreamAnalyzer::Node, hkContainerDebugAllocator>::clearAndDeallocate();
 template void hkArray<hkMonitorStream::TimerCommand, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkMonitorStreamAnalyzer_TimerCollector, hkContainerTempAllocator>::clearAndDeallocate();
 template void hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::copy(hkMonitorStreamAnalyzer::Node **, hkMonitorStreamAnalyzer::Node *const *, int);
@@ -170,6 +186,7 @@ template int hkArrayBase<hkMonitorStreamAnalyzerPrintByTypeInfo *>::getCapacity(
 template int hkArrayBase<hkMonitorStreamColorTable::ColorPair>::getCapacity() const;
 template int hkArrayBase<hkMonitorStreamAnalyzer::Node>::getCapacity() const;
 template int hkArrayBase<hkMonitorStream::TimerCommand>::getCapacity() const;
+template int hkArrayBase<hkMonitorStreamAnalyzer_TimerCollector>::getCapacity() const;
 template int hkArrayBase<hkMonitorStreamFrameInfo>::getCapacity() const;
 template int hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::getCapacity() const;
 template Dummy * hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::getIterator() const;

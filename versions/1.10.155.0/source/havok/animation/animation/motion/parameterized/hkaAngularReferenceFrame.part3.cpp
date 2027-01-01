@@ -225,24 +225,3 @@ void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame
 }   // namespace f4m_141f9de00
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x141f9df90
-// hkaParameterizedReferenceFrame::hkaParameterizedReferenceFrame   hkaparameterizedreferenceframe.h:26
-namespace f4m_141f9dfa0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ea9cb8[];
-void hkaDefaultAnimatedReferenceFrame_ctor(void*, void*, int);
-
-void* hkaParameterizedReferenceFrame_ctor(Object* apArg1, void* apArg2)
-{
-    hkaDefaultAnimatedReferenceFrame_ctor(apArg1, apArg2, 2);
-    apArg1->m0 = DAT_142ea9cb8;
-    return apArg1;
-}
-}   // namespace f4m_141f9dfa0

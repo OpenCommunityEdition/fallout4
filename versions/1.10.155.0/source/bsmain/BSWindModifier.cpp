@@ -1,0 +1,30 @@
+#include "bsmain/bswindmodifier.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+
+BSWindModifier::BSWindModifier() : fStrength(1.0f) {
+    m_uiOrder = 4000;
+}
+
+void BSWindModifier::CopyMembers(BSWindModifier *apDest, NiCloningProcess &arCloneData) {
+    NiPSysModifier::CopyMembers(apDest, arCloneData);
+    apDest->fStrength = fStrength;
+}
+
+namespace CreateNS_BSWindModifier {
+
+NiObject *Create() {
+    return BSWindModifier::CreateObject();
+}
+
+}  // namespace CreateNS_BSWindModifier
+
+void BSWindModifier::LinkObject(NiStream &arStream) {
+    NiPSysModifier::LinkObject(arStream);
+}
+
+bool BSWindModifier::RegisterStreamables(NiStream &arStream) {
+    return NiPSysModifier::RegisterStreamables(arStream);
+}

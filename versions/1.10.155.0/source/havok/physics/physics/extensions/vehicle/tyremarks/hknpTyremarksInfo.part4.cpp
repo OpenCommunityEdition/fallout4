@@ -37,28 +37,6 @@ hknpTyremarkPoint::hknpTyremarkPoint()
 }
 }   // namespace f4m_141f94670
 
-// @f4 0x141f94680
-// hknpTyremarkPoint::getTyremarkStrength   hknptyremarksinfo.cpp:49
-namespace f4m_141f94690 {
-// Pathing movement parameter block (RTTI: MovementParameters).
-class MovementParameters {
-public:
-    virtual float hknpTyremarkPoint_getTyremarkStrength();
-
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    float unk1C;
-};
-
-// Read-only accessor for the float stored at +0x1c.
-float MovementParameters::hknpTyremarkPoint_getTyremarkStrength() {
-    return unk1C;
-}
-}   // namespace f4m_141f94690
-
 // @f4 0x141f94690
 // hknpTyremarksWheel::hknpTyremarksWheel   hknptyremarksinfo.cpp:15
 namespace f4m_141f946a0 {
@@ -193,31 +171,6 @@ void hknpTyremarksWheel_addTyremarkPoint(hknpTyremarksWheel* object, hknpTyremar
     object->currentEntry = (object->currentEntry + 1) % object->numEntries;
 }
 }   // namespace f4m_141f94760
-
-// @f4 0x141f947c0
-// hknpTyremarksWheel::getTyremarkPoint   hknptyremarksinfo.cpp:41
-namespace f4m_141f947d0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hknpTyremarkPoint
-{
-    uint8_t unknown000[0x20];
-};
-
-struct hknpTyremarksWheel
-{
-    uint8_t unknown000[0x10];
-    int32_t m_currentPosition;
-    int32_t m_numPoints;
-    hknpTyremarkPoint* m_tyremarkPoints;
-};
-
-const hknpTyremarkPoint& hknpTyremarksWheel_getTyremarkPoint(const hknpTyremarksWheel* wheel, int point)
-{
-    int32_t index = (wheel->m_currentPosition + point) % wheel->m_numPoints;
-    return wheel->m_tyremarkPoints[index];
-}
-}   // namespace f4m_141f947d0
 
 // @f4 0x141f94ca0
 // hknpTyremarksInfo::getWheelTyremarksStrips   hknptyremarksinfo.cpp:170

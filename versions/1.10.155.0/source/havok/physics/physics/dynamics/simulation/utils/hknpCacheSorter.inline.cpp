@@ -4,16 +4,56 @@ struct __declspec(dllexport) hknpBodyIdPair;
 namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
 namespace hkBlockStreamBase { class __declspec(dllexport) Range; }
 
-#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/blockstream/hkblockstreambaseiterators.h"
+#include "havok/common/base/container/blockstream/hkblockstreambaserange.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/physics/physics/dynamics/body/hknpbodymanager.h"
+#include "havok/physics/physics/dynamics/simulation/utils/hknpcachesorter.h"
+#include "havok/physics/physics/dynamics/simulation/utils/hknpcachesorter.local.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseiterators.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
-#include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#ifdef BETAVERSION
-#include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#endif
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+
+template void hkArrayUtil::construct<CacheInfo>(CacheInfo *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<CacheInfo>(CacheInfo *, int, hkTrait::TraitBool<0>);
+template CacheInfo * hkAllocateStack<CacheInfo>(int, char const *);
+template void hkDeallocateStack<CacheInfo>(CacheInfo *, int);
+template hkArray<CacheInfo, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<CacheInfo>::hkArrayBase();
+template hkFixedArray<CacheInfo>::hkFixedArray();
+template hkLocalArray<CacheInfo>::hkLocalArray(int);
+template hkLocalBuffer<CacheInfo>::hkLocalBuffer(int, char const *);
+template hkPadSpu<CacheInfo *>::hkPadSpu();
+template hkArray<CacheInfo, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<CacheInfo>::~hkArrayBase();
+template hkLocalArray<CacheInfo>::~hkLocalArray();
+template hkLocalBuffer<CacheInfo>::~hkLocalBuffer();
+template void hkPadSpu<CacheInfo *>::operator=(CacheInfo *);
+template CacheInfo & hkArrayBase<CacheInfo>::operator[](int);
+template CacheInfo & hkFixedArray<CacheInfo>::operator[](int);
+template hkPadSpu<CacheInfo *>::operator CacheInfo *() const;
+template void hkArrayBase<CacheInfo>::_clearAndDeallocate(hkMemoryAllocator &);
+template CacheInfo * hkArrayBase<CacheInfo>::begin();
+template void hkArrayBase<CacheInfo>::clear();
+template void hkArray<CacheInfo, hkContainerHeapAllocator>::clearAndDeallocate();
+template CacheInfo * hkArrayBase<CacheInfo>::expandByUnchecked(int);
+template int hkArrayBase<CacheInfo>::getCapacity() const;
+template int hkArrayBase<CacheInfo>::getSize() const;
+template CacheInfo * hkPadSpu<CacheInfo *>::val() const;
+template hkBool hkLocalArray<CacheInfo>::wasReallocated() const;
 
 #ifdef BETAVERSION
 template hkFixedArray<int>::hkFixedArray();

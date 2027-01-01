@@ -71,7 +71,6 @@
 "9": {
 "??0Edge@Node@hkGeometryUtils@f4m_141834940@@QEAA@IAEBUTriangle@123@I@Z": "??0Edge@Node@hkGeometryUtils@@QEAA@IAEBUTriangle@12@I@Z",
 "??0Edge@Node@hkGeometryUtils@f4m_141834c30@@QEAA@AEBU0123@@Z": "??0Edge@Node@hkGeometryUtils@@QEAA@AEBU012@@Z",
-"??0Node@hkGeometryUtils@f4m_141834560@@QEAA@I@Z": "??0Node@hkGeometryUtils@@QEAA@I@Z",
 "??4Edge@Node@hkGeometryUtils@f4m_141834a50@@QEAAAEAU0123@AEBU0123@@Z": "??4Edge@Node@hkGeometryUtils@@QEAAAEAU012@AEBU012@@Z",
 "?DAT_142c4bb84@f4m_1418351b0@@3PAEA": "??_C@_01LFCBOECM@?4?$AA@",
 "?DAT_142c5aa80@f4m_1418351b0@@3PAEA": "??_C@_01IHBHIGKO@?0?$AA@",
@@ -104,7 +103,6 @@
 "?hkGeometryUtils_getGeometryInsideAabb_2@f4m_141833fb0@@YAPEAXPEAX000I@Z": "?getGeometryInsideAabb@hkGeometryUtils@@SA?AUhkResult@@AEBUhkGeometry@@AEAU3@AEBVhkAabb@@W4GetGeometryInsideAabbMode@1@@Z",
 "?hkOstream_op_shift_left@f4m_1418351b0@@YA_K_K0@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
 "?hkOstream_op_shift_left_2@f4m_1418351b0@@YA_K_K0@Z": "??6hkOstream@@QEAAAEAV0@I@Z",
-"?hkTriangle_isDegenerate@?A0x@f4m_141835570@@YA_NAEBUTriangle@hkGeometry@2@@Z": "?hkTriangle_isDegenerate@?A0x3eb6d6ee@@YA_NAEBUTriangle@hkGeometry@@@Z",
 "?quantize@hkGeometryUtils@f4m_141831810@@SAXAEAUhkGeometry@2@H@Z": "?quantize@hkGeometryUtils@@SAXAEAUhkGeometry@@H@Z",
 "?quickSortRecursive_141835b90@f4m_141835b90@@YAXPEAUVertexRef_141835b90@1@HHULessVRef_141835b90@1@@Z": "??$quickSortRecursive@UVertexRef@weldVerticesVirtualNs@@V?$less@UVertexRef@weldVerticesVirtualNs@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAUVertexRef@weldVerticesVirtualNs@@HHV?$less@UVertexRef@weldVerticesVirtualNs@@@0@@Z",
 "?quickSortRecursive_141835cc0@f4m_141835cc0@@YAXPEAUTriInfo_141835cc0@1@HHUSortByIndex_141835cc0@1@@Z": "??$quickSortRecursive@UtriInfo@@UsortByIndex@@@hkAlgorithm@@YAXPEAUtriInfo@@HHUsortByIndex@@@Z",

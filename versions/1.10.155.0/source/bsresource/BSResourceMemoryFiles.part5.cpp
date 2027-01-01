@@ -204,64 +204,6 @@ ErrorCode BSResource_MemoryFileLocation_DoTraversePrefix(MemoryFileLocation*, co
 }
 }   // namespace f4m_141b8d490
 
-// @f4 0x141b8d490
-// BSResource::MemoryFileLocation::DoGetInfo   bsresourcememoryfiles.cpp:309
-namespace f4m_141b8d4a0 {
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-class MemoryFileLocation;
-class Info;
-class LocationTraverser;
-
-// DoGetInfo is unsupported for this stream or location.
-ErrorCode BSResource_MemoryFileLocation_DoGetInfo(MemoryFileLocation*, const char*, Info&, LocationTraverser*)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}   // namespace f4m_141b8d4a0
-
-// @f4 0x141b8d4a0
-// BSResource::MemoryFileLocation::DoGetInfo   bsresourcememoryfiles.cpp:311
-namespace f4m_141b8d4b0 {
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-class MemoryFileLocation;
-class Info;
-class Location;
-
-// DoGetInfo is unsupported for this stream or location.
-ErrorCode BSResource_MemoryFileLocation_DoGetInfo_2(MemoryFileLocation*, const char*, Info&, Location*&)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}   // namespace f4m_141b8d4b0
-
-// @f4 0x141b8d4b0
-// BSResource::MemoryFileLocation::DoDelete   bsresourcememoryfiles.cpp:314
-namespace f4m_141b8d4c0 {
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-class MemoryFileLocation;
-
-// DoDelete is unsupported for this stream or location.
-ErrorCode BSResource_MemoryFileLocation_DoDelete(MemoryFileLocation*, const char*)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}   // namespace f4m_141b8d4c0
-
-// @f4 0x141b8d4c0
-// BSResource::MemoryFileLocation::DoGetName   bsresourcememoryfiles.cpp:317
-namespace f4m_141b8d4d0 {
-int BSResource_MemoryFileLocation_DoGetName()
-{
-    return 0;
-}
-}   // namespace f4m_141b8d4d0
-
 // @f4 0x141b8d4d0
 // BSResource::MkBuffer   bsresourcememoryfiles.cpp:45
 namespace f4m_141b8d4e0 {
@@ -618,37 +560,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
 }
 }   // namespace f4m_141b8d840
 
-// @f4 0x141b8dd90
-// BSResource::MemoryFileBuffer::MemoryFileBuffer   bsresourcememoryfiles.cpp:26
-namespace f4m_141b8dda0 {
-// src: reasoned name (builds a form-attribute entry bound to a name).
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& source) throw();
-
-    uint8_t m_auData[0x08];
-};
-
-struct AttributeEntry
-{
-    int32_t m_iType;         // 0x00
-    uint8_t m_auGap04[0x04];
-    void* m_pOwner;          // 0x08
-    BSFixedString m_kName;   // 0x10
-
-    AttributeEntry(void* owner, const BSFixedString& name);
-};
-
-AttributeEntry::AttributeEntry(void* owner, const BSFixedString& name)
-    : m_iType(0)
-    , m_pOwner(owner)
-    , m_kName(name)
-{
-}
-}   // namespace f4m_141b8dda0
-
 // @f4 0x141b8dec0
 // BSTScatterTableDefaultKVStorage<BSResource::ID,BSTSmartPointer<BSResource::MemoryFileBuffer,BSTSmartPointerIntrusiveRefCount> >::~BSTScatterTableDefaultKVStorage<BSResource::ID,BSTSmartPointer<BSResou
 namespace f4m_141b8ded0 {
@@ -989,55 +900,6 @@ void* ScalarDeletingDestructor(BSResource::MemoryFileStream* object, unsigned in
 }
 }   // namespace f4m_141b8e320
 
-// @f4 0x141b8e530
-// BSResource::MemoryFileStream::DoClose   bsresourcememoryfiles.cpp:215
-namespace f4m_141b8e540 {
-namespace BSResource {
-    class MemoryFileStream;
-}
-
-// src: RTTI (slot 2 of BSResource::MemoryFileStream's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void BSResource_MemoryFileStream_DoClose(BSResource::MemoryFileStream* object)
-{
-}
-}   // namespace f4m_141b8e540
-
-// @f4 0x141b8e540
-// BSResource::MemoryFileStream::DoCreateAsync   bsresourcememoryfiles.cpp:94
-namespace f4m_141b8e550 {
-template <class T> class BSTSmartPointerIntrusiveRefCount;
-template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer;
-
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-class MemoryFileStream;
-class AsyncStream;
-
-// DoCreateAsync is unsupported for this stream or location.
-ErrorCode BSResource_MemoryFileStream_DoCreateAsync(const MemoryFileStream*, BSTSmartPointer<AsyncStream>&)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}   // namespace f4m_141b8e550
-
-// @f4 0x141b8e550
-// BSResource::MemoryFileStream::DoGetInfo   bsresourcememoryfiles.cpp:226
-namespace f4m_141b8e560 {
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-class MemoryFileStream;
-class Info;
-
-// DoGetInfo is unsupported for this stream or location.
-ErrorCode BSResource_MemoryFileStream_DoGetInfo(MemoryFileStream*, Info&)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}   // namespace f4m_141b8e560
-
 // @f4 0x141b8e560
 // BSResource::MemoryFileStream::DoGetName   bsresourcememoryfiles.cpp:218
 namespace f4m_141b8e570 {
@@ -1061,30 +923,6 @@ bool BSResource_MemoryFileStream_DoGetName(const Object_141b8e570* object, void*
     return true;
 }
 }   // namespace f4m_141b8e570
-
-// @f4 0x141b8e580
-// BSResource::MemoryFileStream::DoOpen   bsresourcememoryfiles.cpp:105
-namespace f4m_141b8e590 {
-namespace BSResource
-{
-// src: RTTI
-class MemoryFileStream
-{
-public:
-    int32_t BSResource_MemoryFileStream_DoOpen();
-
-    uint8_t unk00[0x18];
-    void*   data; // 0x18
-};
-}
-
-// Virtual slot 1: detaches the data. Always succeeds (0).
-int32_t BSResource::MemoryFileStream::BSResource_MemoryFileStream_DoOpen()
-{
-    data = NULL;
-    return 0;
-}
-}   // namespace f4m_141b8e590
 
 // @f4 0x141b8e590
 // BSResource::MemoryFileStream::DoRead   bsresourcememoryfiles.cpp:115
@@ -1212,21 +1050,6 @@ uint32_t MemoryFileStream::DoSeek(int64_t offset, uint32_t origin, uint64_t* new
 }   // BSResource
 }   // namespace f4m_141b8e660
 
-// @f4 0x141b8e6a0
-// BSResource::MemoryFileStream::DoWrite   bsresourcememoryfiles.cpp:207
-namespace f4m_141b8e6b0 {
-namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-class MemoryFileStream;
-
-// DoWrite is unsupported for this stream or location.
-ErrorCode BSResource_MemoryFileStream_DoWrite(const MemoryFileStream*, const void*, uint64_t, uint64_t&)
-{
-    return ErrorCode::kUnsupported;
-}
-}
-}   // namespace f4m_141b8e6b0
-
 // @f4 0x141b8e8e0
 // BSResource::MemoryFileBuffer::QData   bsresourcememoryfiles.cpp:30
 namespace f4m_141b8e8f0 {
@@ -1241,33 +1064,6 @@ void* BSResource_MemoryFileBuffer_QData(UnkObject* self) {
     return &self->unk18;
 }
 }   // namespace f4m_141b8e8f0
-
-// @f4 0x141b8e910
-// BSResource::MemoryFileBuffer::QName   bsresourcememoryfiles.cpp:34
-namespace f4m_141b8e920 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* BSResource_MemoryFileBuffer_QName(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_141b8e920
-
-// @f4 0x141b8e920
-// BSResource::MemoryFileBuffer::QSize   bsresourcememoryfiles.cpp:32
-namespace f4m_141b8e930 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BSResource_MemoryFileBuffer_QSize(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_141b8e930
 
 // @f4 0x141b8ea80
 // BSTSmartPointerIntrusiveRefCount<BSResource::MemoryFileBuffer>::Release   bstsmartpointer.h:428

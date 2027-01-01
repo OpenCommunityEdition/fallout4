@@ -4,7 +4,10 @@ class __declspec(dllexport) BGSTerrainManager;
 class __declspec(dllexport) BGSDistantTreeBlock;
 class __declspec(dllexport) BSMultiStreamInstanceTriShape;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -17,6 +20,7 @@ class __declspec(dllexport) BSMultiStreamInstanceTriShape;
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultistreaminstancetrishape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
@@ -26,13 +30,18 @@ class __declspec(dllexport) BSMultiStreamInstanceTriShape;
 #include "bsresource/bsresourcelocation.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
+#include "shared/distantterrain/bgsterrainchunk.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/distantterrain/bgsterrainnode.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -337,4 +346,6 @@ template unsigned int BSResource::EntryDB<BGSBttDB::DBTraits>::UserFlush(BSResou
 template BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> const &));
 template BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::Streamer();
 template void BSTObjectArena<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
+template BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> * BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::PopBestRequest(BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs &);
+template BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> * BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBttDB::DBTraits>>, 1024>::PopRequestIfSameOrBetter(unsigned int, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs &);
 #endif

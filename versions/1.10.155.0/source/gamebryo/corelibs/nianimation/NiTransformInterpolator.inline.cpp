@@ -2,10 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiQuatTransform;
 class __declspec(dllexport) NiQuaternion;
-class __declspec(dllexport) NiTransformData;
 class __declspec(dllexport) NiPosKey;
-class __declspec(dllexport) NiTransformInterpolator;
 class __declspec(dllexport) NiRotKey;
+class __declspec(dllexport) NiTransformData;
+class __declspec(dllexport) NiTransformInterpolator;
 
 #include "gamebryo/corelibs/nianimation/niposkey.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"

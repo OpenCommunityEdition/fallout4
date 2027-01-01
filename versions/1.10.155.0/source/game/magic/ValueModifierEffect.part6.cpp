@@ -576,38 +576,6 @@ bool Effect_140c8abe0::ValueModifierEffect_IsZeroDurationException() const {
 }
 }   // namespace f4m_140c8abe0
 
-// @f4 0x140c8ac30
-// ValueModifierEffect::GetAllowMultipleCastingSourceStacking   valuemodifiereffect.cpp:447
-namespace f4m_140c8ac40 {
-class AbsorbEffect;
-
-bool ValueModifierEffect_GetAllowMultipleCastingSourceStacking(const AbsorbEffect*)
-{
-    return true;
-}
-}   // namespace f4m_140c8ac40
-
-// @f4 0x140c8ac40
-// ValueModifierEffect::GetTarget   valuemodifiereffect.cpp:440
-namespace f4m_140c8ac50 {
-struct FUN_140c8ac50_Object;
-uint32_t MagicTarget_GetTargetAsActor(FUN_140c8ac50_Object* object);
-
-// Reasoned: MagicTarget_GetTargetAsActor of the object at 0x58, or 0.
-struct FUN_140c8ac50_Owner
-{
-    uint32_t ValueModifierEffect_GetTarget() const;
-
-    uint8_t               unk00[0x58];
-    FUN_140c8ac50_Object* object; // 0x58
-};
-
-uint32_t FUN_140c8ac50_Owner::ValueModifierEffect_GetTarget() const
-{
-    return object ? MagicTarget_GetTargetAsActor(object) : 0;
-}
-}   // namespace f4m_140c8ac50
-
 // @f4 0x140c8acc0
 // ValueModifierEffect::ModifyOnStart   valuemodifiereffect.cpp:152
 namespace f4m_140c8acd0 {
@@ -718,64 +686,6 @@ void AccumulatingValueModifierEffect::ApplyAccumulatedValue()
 }
 }   // namespace f4m_140c8acd0
 
-// @f4 0x140c8add0
-// ValueModifierEffect::Start   valuemodifiereffect.cpp:164
-namespace f4m_140c8ade0 {
-// Starts the effect: runs the virtual at +0xE0 when the virtual at +0xD8 says so.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActiveEffect); virtual slots by their vtable offset
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual bool unknown0D8();
-    virtual void unknown0E0();
-};
-
-// src: RTTI (ValueModifierEffect)
-class ValueModifierEffect : public ActiveEffect
-{
-public:
-    void ValueModifierEffect_Start();
-};
-
-void ValueModifierEffect::ValueModifierEffect_Start()
-{
-    if (unknown0D8())
-        unknown0E0();
-}
-}   // namespace f4m_140c8ade0
-
 // @f4 0x140c8ae60
 // ValueModifierEffect::ModifyOnUpdate   valuemodifiereffect.cpp:181
 namespace f4m_140c8ae70 {
@@ -802,68 +712,6 @@ extern "C" void ValueModifierEffect_ModifyOnUpdate(Cls_140c8ae70* self, float sc
     fn(self, rsi, v, 0);
 }
 }   // namespace f4m_140c8ae70
-
-// @f4 0x140c8aed0
-// ValueModifierEffect::Update   valuemodifiereffect.cpp:189
-namespace f4m_140c8aee0 {
-// Updates the effect: when it modifies on update, it does so for the elapsed seconds; then the effect's skill
-// use is counted for them.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-// Private stand-ins until include/ has the types; virtual slots no allowed source names by their offset.
-// src: RTTI (ActiveEffect)
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual bool unknown0E8();                // whether the effect modifies its value on update
-    virtual void unknown0F0(float seconds);   // modifies the value on update
-
-    void ActiveEffect_DoStandardCustomSkillUsage(float seconds);   // counts the effect's skill use
-};
-
-// src: RTTI (ValueModifierEffect)
-class ValueModifierEffect : public ActiveEffect
-{
-public:
-    void ValueModifierEffect_Update(float seconds);
-};
-
-void ValueModifierEffect::ValueModifierEffect_Update(float seconds)
-{
-    if (unknown0E8())
-        unknown0F0(seconds);
-    ActiveEffect_DoStandardCustomSkillUsage(seconds);
-}
-}   // namespace f4m_140c8aee0
 
 // @f4 0x140c8af20
 // ValueModifierEffect::ShouldModifyOnFinish   valuemodifiereffect.cpp:249
@@ -984,20 +832,6 @@ bool ValueModifierEffect::CheckCustomSkillUseConditions() const
 }
 }   // namespace f4m_140c8b5e0
 
-// @f4 0x140c8b850
-// <lambda_db67f4662924e811021a3e25eb71b953>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c8b860 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_db67f466_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c8b860
-
 // @f4 0x140c8b950
 // <lambda_7887cee1ce4d03d2bd6553ddf23666e9>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c8b960 {
@@ -1011,33 +845,6 @@ bool lambda_7887cee1_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c8b960
-
-// @f4 0x140c8b9e0
-// <lambda_d53f41c65ff7fc20622a90257edb81e0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c8b9f0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d53f41c6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c8b9f0
-
-// @f4 0x140c8ba00
-// <lambda_d53f41c65ff7fc20622a90257edb81e0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c8ba10 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_d53f41c6(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140c8ba10
 
 // @f4 0x140c8bb20
 // <lambda_d6b9f9fcc8d9e4bed699bf1e79cef201>::operator()   bsqueuedresourcecollection.h:251
@@ -1094,76 +901,6 @@ void* ScalarDeletingDestructor(ValueModifierEffect* object, unsigned int flags)
 }
 }   // namespace f4m_140c8bd00
 
-// @f4 0x142a99460
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a99470 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a99470
-
-// @f4 0x142a994c0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a994d0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a994d0
-
-// @f4 0x142a99500
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a99510 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a99510
-
-// @f4 0x142a99560
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a99570 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a6b054;
-extern float DAT_145a6b058;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a6b054 = fBS2HkScaleSC_f;
-	DAT_145a6b058 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a99570
-
-// @f4 0x142a99590
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a995a0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a6b044;
-extern float DAT_145a6b048;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a6b044 = fHk2BSScaleSC;
-	DAT_145a6b048 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a995a0
-
 // @f4 0x142a995c0
 // `anonymous namespace'::`dynamic initializer for 'valueModifierRegistrar''   valuemodifiereffect.cpp:36
 namespace f4m_142a995d0 {
@@ -1181,13 +918,3 @@ void RegisterHandlerTable()
     ActiveEffectFactory_AutoAERegistrar_ctor(&DAT_145a6b034, 0, (void*)&ValueModifierEffect_Instantiate, 0, (void*)&ValueModifierEffect_CheckTarget);
 }
 }   // namespace f4m_142a995d0
-
-// @f4 0x142bd6500
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bd6510 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bd6510

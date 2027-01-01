@@ -2,12 +2,20 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) bhkCharacterCollisionHandler;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkcharactercollisionhandler.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/charactercollisionhandler.h"
 #include "game/ai/movement/movementmessageactorcollision.h"

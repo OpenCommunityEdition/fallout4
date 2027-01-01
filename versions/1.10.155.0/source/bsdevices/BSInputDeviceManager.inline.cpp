@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSInputDeviceManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CharacterEvent;
 class __declspec(dllexport) CursorMoveEvent;
+class __declspec(dllexport) DeviceConnectEvent;
 class __declspec(dllexport) KinectEvent;
 class __declspec(dllexport) MouseMoveEvent;
 class __declspec(dllexport) ThumbstickEvent;

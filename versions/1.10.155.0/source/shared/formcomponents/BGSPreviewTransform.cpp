@@ -15,9 +15,14 @@ void BGSPreviewTransform::InitializeDataComponent() {
 
 void BGSPreviewTransform::ClearDataComponent() {}
 
-BGSTransform * BGSPreviewTransform::GetPreviewTransform(TESForm *apForm) {
+void BGSPreviewTransform::CopyComponent(BaseFormComponent *apCopyFC, TESForm *apOwner) {
+    if (apCopyFC && apCopyFC->GetFormComponentType() == GetFormComponentType())
+        pTransform = static_cast<BGSPreviewTransform *>(apCopyFC)->pTransform;
+}
+
+BGSTransform *BGSPreviewTransform::GetPreviewTransform(TESForm *apForm) {
     if (apForm) {
-        BGSPreviewTransform * pPreviewTransform = apForm->GetPreviewTransform();
+        BGSPreviewTransform *pPreviewTransform = apForm->GetPreviewTransform();
         if (pPreviewTransform && pPreviewTransform->pTransform)
             return pPreviewTransform->pTransform;
         return static_cast<BGSTransform *>(DefaultPreviewTransform.QForm());
@@ -28,7 +33,7 @@ BGSTransform * BGSPreviewTransform::GetPreviewTransform(TESForm *apForm) {
 void BGSPreviewTransform::ApplyPreviewTransform(TESForm *apForm, NiAVObject *ap3D) {
     if (apForm) {
         if (ap3D) {
-            BGSPreviewTransform * pPreviewTransform = apForm->GetPreviewTransform();
+            BGSPreviewTransform *pPreviewTransform = apForm->GetPreviewTransform();
             if (pPreviewTransform) {
                 if (!pPreviewTransform->pTransform) {
                     if (DefaultPreviewTransform.QForm())

@@ -1,9 +1,18 @@
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/nibacktofrontaccumulator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitlistbase.h"
+
+NiBackToFrontAccumulator::NiBackToFrontAccumulator() : m_iNumItems(0), m_iMaxItems(0), m_ppkItems(0), m_pfDepths(0), m_iCurrItem(0) {
+}
 
 void NiBackToFrontAccumulator::FinishAccumulating() {
+}
+
+void NiBackToFrontAccumulator::CopyMembers(NiBackToFrontAccumulator *pkDest, NiCloningProcess &kCloning) {
+    NiAccumulator::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiBackToFrontAccumulator {

@@ -223,37 +223,6 @@ UI_MESSAGE_RESULTS LoadingMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace f4m_141296f60
 
-// @f4 0x141297740
-// LoadingMenu::ShouldHandleEvent   loadingmenu.cpp:739
-namespace f4m_141297750 {
-extern "C" {
-    extern uint8_t LoadingMenu_bInitForegroundModel;
-    extern uint8_t LoadingMenu_bTestingLoadingMenu_S;
-}
-
-extern "C" uint8_t LoadingMenu_ShouldHandleEvent()
-{
-    if (LoadingMenu_bInitForegroundModel != 0 || LoadingMenu_bTestingLoadingMenu_S != 0)
-    {
-        return 1;
-    }
-
-    return 0;
-}
-}   // namespace f4m_141297750
-
-// @f4 0x141297ad0
-// LoadingMenu::MapCodeObjectFunctions   loadingmenu.cpp:311
-namespace f4m_141297ae0 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
-
-// Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "requestLoadingText" and 0.  src: STRING "requestLoadingText"
-void CallRequestLoadingText(void* target)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "requestLoadingText", 0);
-}
-}   // namespace f4m_141297ae0
-
 // @f4 0x141297af0
 // LoadingMenu::Call   loadingmenu.cpp:319
 namespace f4m_141297b00 {
@@ -276,82 +245,6 @@ void FUN_141297b00_Owner::LoadingMenu_Call(FUN_141297b00_Item* item)
         LoadingMenu_SendLoadingText(item);
 }
 }   // namespace f4m_141297b00
-
-// @f4 0x141297b10
-// LoadingMenu::IsValidLoadScreen   loadingmenu.cpp:688
-namespace f4m_141297b20 {
-struct FUN_141297b20_Settings
-{
-    uint8_t unk00[0x25];
-    bool    enabled; // 0x25
-};
-
-extern FUN_141297b20_Settings* appMain;
-
-struct FUN_141297b20_Form
-{
-    bool IsFlag() const { return flag ? true : false; }
-    uint8_t  unk00[0x10];
-    uint32_t unkLow : 10;
-    uint32_t flag   : 1;
-    uint32_t unkHigh : 21;
-};
-
-bool TESLoadScreen_CanDisplay(FUN_141297b20_Form* form);
-
-// Reasoned: the form's flag (bit 10 at 0x10) when enabled, else the general check.
-struct FUN_141297b20_Object
-{
-    bool LoadingMenu_IsValidLoadScreen(FUN_141297b20_Form* form) const;
-};
-
-bool FUN_141297b20_Object::LoadingMenu_IsValidLoadScreen(FUN_141297b20_Form* form) const
-{
-    if (appMain->enabled)
-        return form->IsFlag();
-    return TESLoadScreen_CanDisplay(form);
-}
-}   // namespace f4m_141297b20
-
-// @f4 0x141297b40
-// LoadingMenu::StartTestingLoadingMenu   loadingmenu.cpp:895
-namespace f4m_141297b50 {
-void TES_ShowLoadingMenu(char*, char*, uint32_t, uint32_t);
-void Main_Run_WindowsMessageLoop(char*);
-void TES_HideLoadingMenu(char*, uint32_t, uint32_t, float, uint8_t);
-extern char* appMain;
-extern char* tes_f;
-extern char* pPlayer;
-extern float DAT_142c4b1f0;
-extern uint8_t LoadingMenu_bTestingLoadingMenu_S;
-extern void* imp_Sleep;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LoadingMenu_StartTestingLoadingMenu()
-{
-    char* value1 = pPlayer;
-    char* value2 = tes_f;
-    LoadingMenu_bTestingLoadingMenu_S = 1;
-    char* value3 = *reinterpret_cast<char**>((value1 + 0xCC8));
-    TES_ShowLoadingMenu(value2, value3, 0, 0);
-    uint8_t value5 = LoadingMenu_bTestingLoadingMenu_S;
-    if (value5 != 0) {
-        for (;;) {
-            char* value6 = appMain;
-            Main_Run_WindowsMessageLoop(value6);
-            reinterpret_cast<void (*)(uint32_t)>(imp_Sleep)(0x32);
-            uint8_t value9 = LoadingMenu_bTestingLoadingMenu_S;
-            if (value9 == 0) {
-                break;
-            }
-            continue;
-        }
-    }
-    char* value10 = tes_f;
-    float value11 = DAT_142c4b1f0;
-    TES_HideLoadingMenu(value10, 0, 0, value11, 0x0);
-}
-}   // namespace f4m_141297b50
 
 // @f4 0x141297bd0
 // LoadingMenu::Render   loadingmenu.cpp:918
@@ -652,41 +545,6 @@ void ConfigureLoadingMenuLights()
 }
 }   // namespace f4m_141298030
 
-// @f4 0x1412982c0
-// LoadingMenu::InitializeSounds   loadingmenu.cpp:1125
-namespace f4m_1412982d0 {
-class BSSoundHandle {
-public:
-    uint64_t handle;
-};
-
-class BSISoundDescriptor {
-public:
-    struct ExtraResolutionData;
-};
-
-class BSAudioManager {
-public:
-    void GetSoundHandleByName(BSSoundHandle& handle, const char* name, float volume, unsigned int flags,
-                              BSISoundDescriptor::ExtraResolutionData* extra);
-};
-
-extern "C" BSAudioManager* BSAudioManager_QInstance();
-
-class LoadingMenu {
-protected:
-    void InitializeSounds();
-};
-
-// src: PC_PDB_2019 0x1412982d0
-void LoadingMenu::InitializeSounds() {
-    BSSoundHandle* rotationLoop = reinterpret_cast<BSSoundHandle*>(reinterpret_cast<char*>(this) + 0x238);
-    BSSoundHandle* zoomLoop = reinterpret_cast<BSSoundHandle*>(reinterpret_cast<char*>(this) + 0x240);
-    BSAudioManager_QInstance()->GetSoundHandleByName(*rotationLoop, "UILoadScreenRotateHorizontalLP", 0.0f, 0, nullptr);
-    BSAudioManager_QInstance()->GetSoundHandleByName(*zoomLoop, "UILoadScreenZoomLP", 0.0f, 0, nullptr);
-}
-}   // namespace f4m_1412982d0
-
 // @f4 0x141298340
 // LoadingMenu::UpdateSounds   loadingmenu.cpp:1149
 namespace f4m_141298350 {
@@ -724,49 +582,6 @@ void LoadingMenu_UpdateSounds(int64_t argument1,int64_t argument2,char argument3
   return;
 }
 }   // namespace f4m_141298350
-
-// @f4 0x141298420
-// LoadingMenu::ReleaseSounds   loadingmenu.cpp:1132
-namespace f4m_141298430 {
-struct Object;
-
-struct Member238_Object
-{
-	char data[0x8];
-};
-
-struct Member240_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x238];
-	Member238_Object k238;
-	Member240_Object k240;
-};
-
-unsigned char BSSoundHandle_IsValid(void*);
-void BSSoundHandle_Stop(void*);
-void BSSoundHandle_Release(void*, unsigned char);
-
-void LoadingMenu_ReleaseSounds(Object* apThis)
-{
-	unsigned char r0 = BSSoundHandle_IsValid(&apThis->k238);
-	if ((unsigned char)r0)
-	{
-	BSSoundHandle_Stop(&apThis->k238);
-	BSSoundHandle_Release(&apThis->k238, 1);
-	}
-	unsigned char r3 = BSSoundHandle_IsValid(&apThis->k240);
-	if ((unsigned char)r3)
-	{
-	BSSoundHandle_Stop(&apThis->k240);
-	BSSoundHandle_Release(&apThis->k240, 1);
-	}
-}
-}   // namespace f4m_141298430
 
 // @f4 0x1412984a0
 // LoadingMenu::SetForegroundModel   loadingmenu.cpp:696
@@ -959,20 +774,6 @@ int LoadingProbe::lambda_bb8dd456_op_call(float a2)
 }
 }   // namespace f4m_14129a140
 
-// @f4 0x14129a390
-// <lambda_8039c3bcdf9e07b3c2237fca55ec0b56>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14129a3a0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_8039c3bc_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14129a3a0
-
 // @f4 0x14129a410
 // <lambda_2ba19e671a93e2e52e3511ec01272eb1>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14129a420 {
@@ -986,63 +787,6 @@ bool lambda_2ba19e67_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_14129a420
-
-// @f4 0x14129a490
-// <lambda_dcf53a69482979d96ddb672c58f69d61>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14129a4a0 {
-extern void* DAT_1458d0800;
-extern void BSResource_Streamer_RescheduleEntry_3(void*, void*, int);
-
-bool lambda_dcf53a69_op_call(int* p1, void** p2)
-{
-    void* v = *p2;
-    if (v) {
-        BSResource_Streamer_RescheduleEntry_3((char*)DAT_1458d0800 + 0x200, v, *p1);
-    }
-    return false;
-}
-}   // namespace f4m_14129a4a0
-
-// @f4 0x14129a510
-// <lambda_45f6a9a236c2234602b62e8f644e9db7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14129a520 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_45f6a9a2_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14129a520
-
-// @f4 0x14129a620
-// <lambda_fb00cc7db1c8054b720e5ed24b5745ac>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14129a630 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_fb00cc7d_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14129a630
-
-// @f4 0x14129a640
-// <lambda_fb00cc7db1c8054b720e5ed24b5745ac>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14129a650 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_fb00cc7d(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14129a650
 
 // @f4 0x14129a670
 // <lambda_3b5c02a52be7694fc2d4ed094cf2b047>::operator()   bsqueuedresourcecollection.h:251
@@ -1076,60 +820,6 @@ bool lambda_3b5c02a5_op_call(void* context, Entry14129a680** item)
     return true;
 }
 }   // namespace f4m_14129a680
-
-// @f4 0x14129a720
-// <lambda_33ab9c549e7b42b78b3427ce0ba1e213>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14129a730 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_33ab9c54_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14129a730
-
-// @f4 0x14129a740
-// <lambda_33ab9c549e7b42b78b3427ce0ba1e213>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14129a750 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* owner, void* entry);
-
-bool lambda_33ab9c54(void* entry)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, entry);
-    return true;
-}
-}   // namespace f4m_14129a750
-
-// @f4 0x14129a770
-// <lambda_90fcb259ddd19f571368cee7ed50e29c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14129a780 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_90fcb259_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_14129a780
-
-// @f4 0x14129a790
-// <lambda_90fcb259ddd19f571368cee7ed50e29c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14129a7a0 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* owner, void* entry);
-
-bool lambda_90fcb259(void* entry)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, entry);
-    return true;
-}
-}   // namespace f4m_14129a7a0
 
 // @f4 0x14129a890
 // ArrayPartitionRecursive<TESLoadScreen *,`anonymous namespace'::LoadScreenSortFunc,BSScrapArrayAllocator>   bstarrayalg.inl:49
@@ -1256,149 +946,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, LoadScreenSortFunc, BSTArrayHeapAlloca
 }
 }   // namespace f4m_14129a9d0
 
-// @f4 0x14129aaf0
-// ArrayQuickSortRecursive<TESLoadScreen *,`anonymous namespace'::LoadScreenSortFunc,BSScrapArrayAllocator>   bstarrayalg.inl:75
-namespace f4m_14129ab00 {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_t high);
-
-// Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_t high)
-{
-    if (low < high) {
-        do {
-            uint32_t pivot = ArrayPartitionRecursive_f(sorter, data, low, high);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_f(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
-                break;
-            low = pivot + 1;
-        } while (low < high);
-    }
-}
-}   // namespace f4m_14129ab00
-
-// @f4 0x14129ab80
-// ArrayQuickSortRecursive<TESLoadScreen *,`anonymous namespace'::LoadScreenSortFunc,BSTArrayHeapAllocator>   bstarrayalg.inl:75
-namespace f4m_14129ab90 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
-unsigned int ArrayPartitionRecursive_2(SortedRange* range, void* items, unsigned int low, unsigned int high);
-
-void ArrayQuickSortRecursive_2(SortedRange* range, void* items, unsigned int low, unsigned int high)
-{
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_2(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_2(range, items, low, split - 1);
-        }
-        if (split >= range->count - 1) {
-            break;
-        }
-        low = split + 1;
-    }
-}
-}   // namespace f4m_14129ab90
-
-// @f4 0x14129b260
-// TESDataHandler::ForEachFormOfType<`anonymous namespace'::CollectGoodLoadingScreensFunctor>   tesdatahandler.h:384
-namespace f4m_14129b270 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
-};
-
-struct ListOwner {
-    uint8_t field_00[0x68];
-    PointerArray lists[1];
-};
-
-int CollectGoodLoadingScreensFunctor_op_call(void* context, void* item);
-
-void TESDataHandler_ForEachFormOfType(ListOwner* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
-    for (void* item : list) {
-        if (item != nullptr && CollectGoodLoadingScreensFunctor_op_call(context, item) == 0) {
-            break;
-        }
-    }
-}
-}   // namespace f4m_14129b270
-
-// @f4 0x14129b2d0
-// QuickSort<TESLoadScreen *,`anonymous namespace'::LoadScreenSortFunc,BSScrapArrayAllocator>   bstarrayalg.inl:99
-namespace f4m_14129b2e0 {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive_f(SortList* list, void* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_f(SortList* list, void* context, uint32_t low, uint32_t high);
-
-// Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_f(SortList* list, void* context)
-{
-    uint32_t count = list->count;
-    if (count > 1)
-    {
-        uint32_t last = count - 1;
-        if (last != 0)
-        {
-            uint32_t pivot = ArrayPartitionRecursive_f(list, context, 0, last);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_f(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_f(list, context, pivot + 1, last);
-        }
-    }
-}
-}   // namespace f4m_14129b2e0
-
-// @f4 0x14129b350
-// QuickSort<TESLoadScreen *,`anonymous namespace'::LoadScreenSortFunc,BSTArrayHeapAllocator>   bstarrayalg.inl:99
-namespace f4m_14129b360 {
-struct SortContext;
-
-// Array sorted in place by index range.
-struct SortArray
-{
-    uint8_t pad00[0x10];
-    uint32_t size;  // 0x10
-};
-
-uint32_t ArrayPartitionRecursive_2(SortArray* array, SortContext* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_2(SortArray* array, SortContext* context, uint32_t low, uint32_t high);
-
-// Sorts the whole array: one quick sort step, then the halves through the recursive routine.
-void QuickSort_2(SortArray* array, SortContext* context)
-{
-    uint32_t size = array->size;
-    if (size > 1)
-    {
-        uint32_t low = 0;
-        uint32_t high = size - 1;
-        if (low < high)
-        {
-            uint32_t pivot = ArrayPartitionRecursive_2(array, context, low, high);
-            if (pivot)
-                ArrayQuickSortRecursive_2(array, context, low, pivot - 1);
-            if (pivot < array->size - 1)
-                ArrayQuickSortRecursive_2(array, context, pivot + 1, high);
-        }
-    }
-}
-}   // namespace f4m_14129b360
-
 // @f4 0x14129b510
 // BSVisit::TraverseScenegraphGeometries<<lambda_b09249c7945b48cf74419cd051b556d6> >   bsnodevisitation.h:165
 namespace f4m_14129b520 {
@@ -1449,31 +996,6 @@ int BSVisit_TraverseScenegraphGeometries(Object_14129b520* object, void* visitor
     return result;
 }
 }   // namespace f4m_14129b520
-
-// @f4 0x14129b650
-// TMenuFactory<LoadingMenu,&g_pLoadingMenuNameA>::TMenuFactory<LoadingMenu,&g_pLoadingMenuNameA>   tmenufactory.h:39
-namespace f4m_14129b660 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the LoadingMenu creator with the UI, creating the UI on first use.  src: STRING "LoadingMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "LoadingMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_14129b660
 
 // @f4 0x14129b6d0
 // BSScrapArray<TESLoadScreen *>::~BSScrapArray<TESLoadScreen *>
@@ -1761,45 +1283,6 @@ void InitIdentityMatrix_142acb6a0()
 }
 }   // namespace f4m_142acb6a0
 
-// @f4 0x142acb700
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142acb710 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142acb710
-
-// @f4 0x142acb710
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142acb720 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142acb720
-
-// @f4 0x142acb720
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142acb730 {
-void destroy_MaxKeyValue_5();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142acb730
-
 // @f4 0x142acb730
 // `dynamic initializer for 'LoadingMenu::spModel''   loadingmenu.cpp:71
 namespace f4m_142acb740 {
@@ -1829,19 +1312,6 @@ void init_LoadingMenuZoomTargetName()
     atexit_f(destroy_LoadingMenuZoomTargetName);
 }
 }   // namespace f4m_142acb7a0
-
-// @f4 0x142acb8e0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142acb8f0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142acb8f0
 
 // @f4 0x142accbc0
 // `dynamic initializer for 'g_LoadingMenuFactory''   loadingmenu.cpp:145
@@ -1940,68 +1410,6 @@ void nsLoadingMenu_init_strVATSPCKey()
     atexit_f(nsLoadingMenu_destroy_strVATSPCKey);
 }
 }   // namespace f4m_142accd50
-
-// @f4 0x142acce20
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142acce30 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adbe84;
-extern float DAT_145adbe88;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adbe84 = fBS2HkScaleSC_f;
-	DAT_145adbe88 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142acce30
-
-// @f4 0x142acce50
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142acce60 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adbe74;
-extern float DAT_145adbe78;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adbe74 = fHk2BSScaleSC;
-	DAT_145adbe78 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142acce60
-
-// @f4 0x142bf3380
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142bf3390 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bf3390
-
-// @f4 0x142bf3390
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bf33a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bf33a0
-
-// @f4 0x142bf33a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bf33b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bf33b0
 
 // @f4 0x142bf33b0
 // `dynamic atexit destructor for 'LoadingMenu::spModel''

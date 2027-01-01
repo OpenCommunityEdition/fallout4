@@ -202,38 +202,6 @@ BGSConstructibleObject::~BGSConstructibleObject()
 }
 }   // namespace f4m_1402e7720
 
-// @f4 0x1402e77c0
-// BGSConstructibleObject::InitializeData   bgsconstructibleobject.cpp:107
-namespace f4m_1402e77d0 {
-// Sets a constructible object form's data to its defaults: no created item, no bench keyword, no required items.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-class TESForm;
-class BGSKeyword;
-
-// src: RTTI (BGSConstructibleObject)
-class BGSConstructibleObject
-{
-public:
-    void BGSConstructibleObject_InitializeData();
-
-    unsigned char unknown000[0x50];
-    void* requiredItems;
-    unsigned char unknown058[0x8];
-    TESForm* createdItem;
-    BGSKeyword* benchKeyword;
-};
-
-void BGSConstructibleObject::BGSConstructibleObject_InitializeData()
-{
-    createdItem = 0;
-    benchKeyword = 0;
-    requiredItems = 0;
-}
-}   // namespace f4m_1402e77d0
-
 // @f4 0x1402e77e0
 // BGSConstructibleObject::ClearData   bgsconstructibleobject.cpp:115
 namespace f4m_1402e77f0 {
@@ -1039,107 +1007,6 @@ void BGSConstructibleObject::SetMenuArt(BGSArtObject* apObj)
 }
 }   // namespace f4m_1402e7eb0
 
-// @f4 0x1402e8010
-// BGSConstructibleObject::CanBeCreatedOnWorkbench   bgsconstructibleobject.cpp:299
-namespace f4m_1402e8020 {
-struct Source_FUN_1402e8020 {
-    virtual void Slot0();
-    virtual bool Query(void* key, void* extra);
-};
-
-struct Target_FUN_1402e8020 {
-        void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* slot58;
-        void* unk60;
-    void* key68;
-};
-
-struct Holder_FUN_1402e8020 {
-        void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unka0;
-    void* unka8;
-    void* unkb0;
-    void* unkb8;
-    void* unkc0;
-    void* unkc8;
-    void* unkd0;
-    Source_FUN_1402e8020 source;
-};
-
-extern void* pPlayer;
-
-bool TESCondition_IsTrue(void** slot, void* a, void* b);
-
-bool BGSConstructibleObject_CanBeCreatedOnWorkbench(Target_FUN_1402e8020* self, Holder_FUN_1402e8020* holder, bool enable) {
-    bool found;
-    if (holder) {
-        found = holder->source.Query(self->key68, 0);
-        if (found && self->slot58 && enable) {
-            return TESCondition_IsTrue(&self->slot58, pPlayer, pPlayer);
-        }
-    } else {
-        found = false;
-    }
-    return found;
-}
-}   // namespace f4m_1402e8020
-
-// @f4 0x1402e8080
-// BGSConstructibleObject::PlayerPassesConditions   bgsconstructibleobject.cpp:315
-namespace f4m_1402e8090 {
-extern "C" void* pPlayer;
-extern "C" bool  TESCondition_IsTrue(void* field, void* a, void* b);
-
-// src: reasoned name
-struct Self
-{
-    uint8_t m_auGap00[0x58];
-    void*   m_pField58;  // 0x58
-};
-
-// src: reasoned name
-bool BGSConstructibleObject_PlayerPassesConditions(Self* self)
-{
-    if (self->m_pField58)
-    {
-        void* global = pPlayer;
-        if (!TESCondition_IsTrue(&self->m_pField58, global, global))
-            return false;
-    }
-
-    return true;
-}
-}   // namespace f4m_1402e8090
-
 // @f4 0x1402e80d0
 // BGSConstructibleObject::CalcRequiredItemListForTier   bgsconstructibleobject.cpp:380
 namespace f4m_1402e80e0 {
@@ -1201,28 +1068,6 @@ void FormCollection::BGSConstructibleObject_CalcRequiredItemListForTier(Collecte
     }
 }
 }   // namespace f4m_1402e80e0
-
-// @f4 0x1402e8160
-// BGSConstructibleObject::RefHasRequiredItems   bgsconstructibleobject.cpp:585
-namespace f4m_1402e8170 {
-extern "C" bool TESObjectREFR_MakeInventoryChanges(void* self);
-extern "C" bool BGSConstructibleObject_ListHasRequiredItems(void* self, void* a, void* b, uint8_t c);
-
-struct Cls_1402e8170 {
-    uint8_t unk00[0xf8];
-    void* unk_f8;
-};
-
-extern "C" bool BGSConstructibleObject_RefHasRequiredItems(void* self, Cls_1402e8170* obj, void* a, uint8_t b)
-{
-    if (TESObjectREFR_MakeInventoryChanges(obj)) {
-        if (BGSConstructibleObject_ListHasRequiredItems(self, obj->unk_f8, a, b)) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1402e8170
 
 // @f4 0x1402e81d0
 // BGSConstructibleObject::ListHasRequiredItems   bgsconstructibleobject.cpp:603
@@ -1354,34 +1199,6 @@ bool BGSConstructibleObject::RequiredItemArrayHasItem(BSTArray<RequiredItem, BST
     return bhasit;
 }
 }   // namespace f4m_1402e8280
-
-// @f4 0x1402e83f0
-// BGSConstructibleObject::RefHasRequiredItems   bgsconstructibleobject.cpp:572
-namespace f4m_1402e8400 {
-extern "C" bool TESObjectREFR_MakeInventoryChanges(void* self);
-extern "C" bool BGSConstructibleObject_ListHasRequiredItems(void* self, void* a, void* b, uint8_t c);
-
-struct Cls_1402e8400 {
-    uint8_t unk00[0x50];
-    void* unk50;
-};
-
-struct Cls_1402e8400_arg {
-    uint8_t unk00[0xf8];
-    void* unk_f8;
-};
-
-extern "C" bool BGSConstructibleObject_RefHasRequiredItems_2(Cls_1402e8400* self, Cls_1402e8400_arg* arg, void* r8, uint8_t r9)
-{
-    void* rbp = self->unk50;
-    if (TESObjectREFR_MakeInventoryChanges(arg)) {
-        if (BGSConstructibleObject_ListHasRequiredItems(rbp, arg->unk_f8, r8, r9)) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1402e8400
 
 // @f4 0x1402e8470
 // BGSConstructibleObject::FindRecipe   bgsconstructibleobject.cpp:368
@@ -1790,209 +1607,6 @@ int lambda_aa5ef523_op_call(uint64_t *a1,int64_t *a2)
 }
 }   // namespace f4m_1402e8b00
 
-// @f4 0x1402e8c20
-// <lambda_de81b13b6a20e0b52e5a5303fce9f7d0>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402e8c30 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_de81b13b_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402e8c30
-
-// @f4 0x1402e8ca0
-// <lambda_5f6ad810946397c1345167bd536d4b64>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402e8cb0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_5f6ad810_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402e8cb0
-
-// @f4 0x1402e8de0
-// <lambda_db1d7b134487e4eab6089ae27ff24a74>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402e8df0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_db1d7b13_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1402e8df0
-
-// @f4 0x1402e8e00
-// <lambda_db1d7b134487e4eab6089ae27ff24a74>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402e8e10 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_db1d7b13(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1402e8e10
-
-// @f4 0x1402e8e70
-// <lambda_c1c634d16456525d45f0215a40f9d602>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402e8e80 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c1c634d1_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402e8e80
-
-// @f4 0x1402e8ec0
-// <lambda_c1c634d16456525d45f0215a40f9d602>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402e8ed0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c1c634d1(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402e8ed0
-
-// @f4 0x1402e9150
-// BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::ComponentFinder>   bstarray.h:688
-namespace f4m_1402e9160 {
-struct ItemVisitor;
-struct Item;
-struct ItemEntry
-{
-    Item* item;
-    void* metadata;
-};
-
-enum VisitResult
-{
-    StopVisit,
-    ContinueVisit
-};
-
-VisitResult ComponentFinder_op_call(ItemVisitor* visitor, const ItemEntry& entry);
-
-struct ItemArray
-{
-    ItemEntry* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-
-    ItemEntry* GetIterator(uint32_t index) const
-    {
-        ItemEntry* iterator = 0;
-        if (count)
-            iterator = entries + index;
-        return iterator;
-    }
-};
-
-VisitResult BSTArray_ForEach_2(const ItemArray* array, ItemVisitor* visitor)
-{
-    ItemEntry* iterator = array->GetIterator(0);
-    ItemEntry* end = array->GetIterator(array->count);
-    VisitResult result = ContinueVisit;
-    for (; iterator != end; ++iterator)
-    {
-        result = ComponentFinder_op_call(visitor, *iterator);
-        if (result != ContinueVisit)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_1402e9160
-
-// @f4 0x1402e91c0
-// BGSInventoryList::ForEach<`anonymous namespace'::ComponentFinder>   bgsinventorylist.h:147
-namespace f4m_1402e91d0 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock1402e91d0 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock1402e91d0* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock1402e91d0* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard1402e91d0 {
-    explicit ReadLockGuard1402e91d0(ReadWriteLock1402e91d0* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard1402e91d0() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock1402e91d0* lock;
-};
-
-struct Collection1402e91d0 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock1402e91d0 lock;  // 78
-
-    void BGSInventoryList_ForEach(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach_2(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach_2 on the items under the read lock.
-void Collection1402e91d0::BGSInventoryList_ForEach(void* argument)
-{
-    ReadLockGuard1402e91d0 guard(&lock);
-    BSTArray_ForEach_2(items, argument);
-}
-}   // namespace f4m_1402e91d0
-
 // @f4 0x1402e9210
 // TESDataHandler::ForEachFormOfType<`anonymous namespace'::RecipeFinder>   tesdatahandler.h:384
 namespace f4m_1402e9220 {
@@ -2354,43 +1968,6 @@ void* BGSConstructibleObject_scalar_deleting_destructor(void* object, uint32_t f
 }
 }   // namespace f4m_1402ea020
 
-// @f4 0x1402ea690
-// `anonymous namespace'::RecipeFinder::QFound   bgsconstructibleobject.cpp:356
-namespace f4m_1402ea6a0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* RecipeFinder_QFound(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1402ea6a0
-
-// @f4 0x1402ea6a0
-// `anonymous namespace'::ComponentFinder::QHasRequired   bgsconstructibleobject.cpp:479
-namespace f4m_1402ea6b0 {
-struct Obj {
-    char m_pad_0x0[0x1c];
-    int m_value;
-};
-
-bool ComponentFinder_QHasRequired(Obj* self) { return self->m_value == 0; }
-}   // namespace f4m_1402ea6b0
-
-// @f4 0x1402ea6d0
-// `anonymous namespace'::ComponentFinder::QStillNeeded   bgsconstructibleobject.cpp:478
-namespace f4m_1402ea6e0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402ea6e0 {
-    uint8_t unknown0[28];
-    int value;
-};
-
-// Reads the value through argument 1.
-int ComponentFinder_QStillNeeded(Owner_1402ea6e0* p) { return p->value; }
-}   // namespace f4m_1402ea6e0
-
 // @f4 0x1429c1250
 // `dynamic initializer for 'CraftedItemDLC03_DO''   bgsconstructibleobject.cpp:56
 namespace f4m_1429c1260 {
@@ -2405,18 +1982,6 @@ void init_CraftedItemDLC03_DO()
     atexit_f(destroy_CraftedItemDLC03_DO);
 }
 }   // namespace f4m_1429c1260
-
-// @f4 0x1429c12d0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c12e0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c12e0
 
 // @f4 0x1429c12e0
 // `dynamic initializer for 'NukaColaRecipe_DO''   bgsconstructibleobject.cpp:57
@@ -2444,55 +2009,6 @@ void* init_RecipeMenuArtMap(void) {
 }
 }   // namespace f4m_1429c1330
 
-// @f4 0x1429c1330
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429c1340 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429c1340
-
-// @f4 0x1429c1350
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429c1360 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c1360
-
-// @f4 0x1429c1370
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429c1380 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c1380
-
-// @f4 0x1429c1390
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429c13a0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c13a0
-
 // @f4 0x1429c14d0
 // `anonymous namespace'::`dynamic initializer for 'sConstructibleFactory''   bgsconstructibleobject.cpp:44
 namespace f4m_1429c14e0 {
@@ -2509,78 +2025,6 @@ void init_sConstructibleFactory()
 	atexit_f(destroy_sConstructibleFactory);
 }
 }   // namespace f4m_1429c14e0
-
-// @f4 0x1429c1500
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429c1510 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e2f54;
-extern "C" float DAT_1458e2f58;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e2f54 = v;
-    DAT_1458e2f58 = v;
-}
-}   // namespace f4m_1429c1510
-
-// @f4 0x1429c1530
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429c1540 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e2f44;
-extern "C" float DAT_1458e2f48;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e2f44 = v;
-    DAT_1458e2f48 = v;
-}
-}   // namespace f4m_1429c1540
-
-// @f4 0x142b62990
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b629a0 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b629a0
 
 // @f4 0x142b62a30
 // `dynamic atexit destructor for 'CraftedItemDLC03_DO''

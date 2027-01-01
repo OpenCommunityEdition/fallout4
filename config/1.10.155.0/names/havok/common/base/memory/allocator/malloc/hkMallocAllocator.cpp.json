@@ -1,19 +1,10 @@
 {
 "2": {
-"??_7hkMallocAllocator@f4m_1417fb190@@6B@": "??_7hkMallocAllocator@@6B@",
 "?atexit_f@f4m_142ae1ea0@@YAXP6AXXZ@Z": "atexit",
 "?blockFree@hkMallocAllocator@f4m_1417fb130@@UEAAXPEAXH@Z": "?blockFree@hkMallocAllocator@@UEAAXPEAXH@Z",
 "?destroy_s_defaultMallocAllocator@f4m_142ae1ea0@@YAXXZ": "`dynamic atexit destructor for 's_defaultMallocAllocator''",
 "?destroy_s_defaultMallocAllocator@f4m_142bfcab0@@YAXXZ": "`dynamic atexit destructor for 's_defaultMallocAllocator''",
-"?getAllocatedSize@hkMallocAllocator@f4m_1417fb170@@UEBAHPEBXH@Z": "?getAllocatedSize@hkMallocAllocator@@UEBAHPEBXH@Z",
-"?getMemoryStatistics@hkMallocAllocator@f4m_1417fb150@@UEBAXAEAUMemoryStatistics@hkMemoryAllocator@2@@Z": "?getMemoryStatistics@hkMallocAllocator@@UEBAXAEAUMemoryStatistics@hkMemoryAllocator@@@Z",
 "?hkMallocAllocator_blockAlloc@f4m_1417fb100@@YAPEAXPEAUObject_1417fb100@1@H@Z": "?blockAlloc@hkMallocAllocator@@UEAAPEAXH@Z",
-"?hkMallocAllocator_ctor@f4m_1417fb190@@YA?AVhkMallocAllocator@1@H@Z": "??0hkMallocAllocator@@QEAA@H@Z",
-"?hkMallocAllocator_dtor@f4m_1417fb1b0@@YAXXZ": "??1hkMallocAllocator@@UEAA@XZ",
-"?hkMallocAllocator_resetPeakMemoryStatistics@f4m_1417fb180@@YAXPEAURecord_1417fb180@1@@Z": "?resetPeakMemoryStatistics@hkMallocAllocator@@UEAAXXZ",
-"?hkMallocAllocator_scalar_deleting_destructor@f4m_1417fb1c0@@YAPEAXPEAX@Z": "??_EhkMallocAllocator@@UEAAPEAXI@Z",
-"?hkMemoryAllocator_dtor@f4m_1417fb1b0@@YAXXZ": "??1hkMemoryAllocator@@UEAA@XZ",
-"?hkMemoryAllocator_dtor@f4m_1417fb1c0@@YAXPEAX@Z": "??1hkMemoryAllocator@@UEAA@XZ",
 "?hkMemoryAllocator_dtor@f4m_142bfcab0@@YAXPEAX@Z": "??1hkMemoryAllocator@@UEAA@XZ",
 "?init_s_defaultMallocAllocator@f4m_142ae1ea0@@YAXXZ": "`dynamic initializer for 's_defaultMallocAllocator''",
 "?s_defaultMallocAllocator_f@f4m_142bfcab0@@3DA": "s_defaultMallocAllocator"

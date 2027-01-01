@@ -70,19 +70,3 @@ bool Obj::IngredientItem_GetSkillUsageData(OutInfo* out) {
     return false;
 }
 }   // namespace f4m_140075ba0
-
-// @f4 0x140075c40
-// IngredientItem::GetSkillUseModifier   ingredientitem.cpp:393
-namespace f4m_140075c40 {
-extern float IngredientItem_fSkillUseModifier;
-extern float DAT_1436cfe60;
-
-// src: the fallback setting is named fDefaultIngredientSkillUseModifier.
-float GetIngredientSkillUseModifier()
-{
-    float modifier = IngredientItem_fSkillUseModifier;
-    if (modifier == -1.0f)
-        modifier = DAT_1436cfe60;
-    return modifier;
-}
-}   // namespace f4m_140075c40

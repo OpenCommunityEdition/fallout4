@@ -5,11 +5,14 @@ class __declspec(dllexport) hknpPairCollisionFilter;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/collide/filter/hknpcollisionfilter.h"
 #include "havok/physics/physics/collide/filter/pair/hknppaircollisionfilter.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hkEnum<hknpCollisionFilter::Type, unsigned char>::hkEnum();
 template hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations, hkContainerHeapAllocator>::hkMap(int);
 template hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::hkMapBase(hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::InternalInitializer);
@@ -36,7 +39,3 @@ template void hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisio
 template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::setValue(Dummy *, unsigned int);
 template hknpCollisionFilter const * hkRefPtr<hknpCollisionFilter const>::val() const;
 template hkBool hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::wasReallocated() const;
-
-#ifdef BETAVERSION
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
-#endif

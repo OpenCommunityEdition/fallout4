@@ -4,9 +4,11 @@ class __declspec(dllexport) NiSkinInstance;
 class __declspec(dllexport) NiSkinData;
 class __declspec(dllexport) NiBound;
 
+#include "bsmain/bsnodevisitation.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/niskindata.h"
 #include "gamebryo/corelibs/nimain/niskininstance.h"
+#include "gamebryo/corelibs/nimain/niskininstance.local.h"
 #include "gamebryo/corelibs/nimain/niskinpartition.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 

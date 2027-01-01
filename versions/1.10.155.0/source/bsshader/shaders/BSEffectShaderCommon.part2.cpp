@@ -399,15 +399,6 @@ ShaderMacro* BSEffectShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 }
 }   // namespace f4m_1428df5b0
 
-// @f4 0x1428df980
-// BSEffectShaderMacros::GetVertexShaderID   bseffectshadercommon.cpp:306
-namespace f4m_1428df990 {
-uint32_t BSEffectShaderMacros_GetVertexShaderID(uint32_t value)
-{
-    return value & 0xb7ff1fff;
-}
-}   // namespace f4m_1428df990
-
 // @f4 0x1428df990
 // BSEffectShaderMacros::GetPixelShaderID   bseffectshadercommon.cpp:320
 namespace f4m_1428df9a0 {
@@ -418,9 +409,3 @@ uint32_t BSEffectShaderMacros_GetPixelShaderID(uint32_t flags)
     return flags & 0xdffbffff;
 }
 }   // namespace f4m_1428df9a0
-
-// @f4 0x1428df9b0
-// BSEffectShaderMacros::GetShaderVersion   bseffectshadercommon.cpp:351
-namespace f4m_1428df9c0 {
-int BSEffectShaderMacros_GetShaderVersion(void* self) { return 27; }
-}   // namespace f4m_1428df9c0

@@ -4,60 +4,6 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x141ecfa10
-// hkbDockingGenerator::activate   hkbdockinggenerator.cpp:76
-namespace f4m_141ecfa20 {
-extern float DAT_143863e80;     // HK_INTERVAL_UNINITALIZED
-
-class hkbContext;
-
-class hkbGenerator_Base
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    char pad08[0xc0 - 0x8];
-};
-
-// src: RTTI
-class hkbDockingGenerator : public hkbGenerator_Base
-{
-public:
-    virtual void activate(const hkbContext& context);
-
-    int m_intervalStart;                // 0xc0
-    int m_intervalEnd;                  // 0xc4
-    float m_localTime;                  // 0xc8
-    float m_previousLocalTime;          // 0xcc
-    float m_intervalStartLocalTime;     // 0xd0
-    float m_intervalEndLocalTime;       // 0xd4
-};
-
-// src: PC_PDB_2019 0x141ecfa20
-void hkbDockingGenerator::activate(const hkbContext& context)
-{
-    m_localTime = 0.0f;
-    m_previousLocalTime = 0.0f;
-    m_intervalStartLocalTime = DAT_143863e80;
-    m_intervalEndLocalTime = DAT_143863e80;
-}
-}   // namespace f4m_141ecfa20
-
-// @f4 0x141ecfab0
-// hkbDockingGenerator::getMaxNumChildren   hkbdockinggenerator.cpp:97
-namespace f4m_141ecfac0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int hkbDockingGenerator_getMaxNumChildren()
-{
-    return 1;
-}
-}   // namespace f4m_141ecfac0
-
 // @f4 0x141ecfac0
 // hkbDockingGenerator::getChildren   hkbdockinggenerator.cpp:102
 namespace f4m_141ecfad0 {
@@ -320,16 +266,6 @@ void hkbDockingGenerator::updateSync(const hkbContext& context)
     dest->m_isSyncing = false;
 }
 }   // namespace f4m_141ed00b0
-
-// @f4 0x141ed0130
-// hkbDockingGenerator::canRecycleOutput   hkbdockinggenerator.cpp:154
-namespace f4m_141ed0140 {
-// Constant affirmative answer for the interior-cell world location query.
-bool hkbDockingGenerator_canRecycleOutput()
-{
-    return true;
-}
-}   // namespace f4m_141ed0140
 
 // @f4 0x141ed0530
 // hkbDockingGenerator::hkbDockingGenerator   hkbdockinggenerator.cpp:68

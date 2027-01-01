@@ -54,41 +54,6 @@ MessageMenuManager::MessageMenuManager()
 }
 }   // namespace f4m_1412ad040
 
-// @f4 0x1412ada00
-// MessageMenuManager::CreateOKMessage   messageboxmenu.cpp:187
-namespace f4m_1412ada10 {
-// src: PDB 1.10.155
-enum WARNING_TYPES
-{
-	WARNING_TYPE_NONE = 0
-};
-
-class IMessageBoxCallback;
-
-// src: PDB 1.10.155
-class MessageMenuManager
-{
-public:
-	void CreateOKMessage(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback,
-						 WARNING_TYPES aWarningContext, bool aEnsureUnique);
-};
-
-extern const char DAT_142d1aa70[];
-
-void MessageMenuManager_Create(MessageMenuManager *apManager, const char *apHeaderText, const char *apBodyText,
-				   IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext, const char *apButton1,
-				   const char *apButton2, const char *apButton3, const char *apButton4, bool aEnsureUnique);
-
-// src: PDB 1.10.155
-void MessageMenuManager::CreateOKMessage(const char *apHeaderText, const char *apBodyText,
-										 IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext,
-										 bool aEnsureUnique)
-{
-	MessageMenuManager_Create(this, apHeaderText, apBodyText, apCallback, aWarningContext, DAT_142d1aa70, nullptr, nullptr,
-				  nullptr, aEnsureUnique);
-}
-}   // namespace f4m_1412ada10
-
 // @f4 0x1412ada50
 // MessageMenuManager::CreateYesNoMessage   messageboxmenu.cpp:200
 namespace f4m_1412ada60 {
@@ -173,57 +138,6 @@ bool Table_1412adad0::MessageMenuManager_CanShowMessage(int index)
     return false;
 }
 }   // namespace f4m_1412adad0
-
-// @f4 0x1412adba0
-// MessageMenuManager::DisableCurrentWarningContext   messageboxmenu.cpp:255
-namespace f4m_1412adbb0 {
-struct SelectionState {
-    uint8_t selectionContext[0x28];
-    int32_t activeIndex;
-};
-
-extern SelectionState* DAT_1458d0ae8;
-
-struct SelectionFlags {
-    uint8_t selectionContext[0x2c];
-    bool marked[34];
-
-    void MessageMenuManager_DisableCurrentWarningContext();
-};
-
-void SelectionFlags::MessageMenuManager_DisableCurrentWarningContext() {
-    const int32_t index = DAT_1458d0ae8->activeIndex;
-    if (index != 34) {
-        marked[index] = true;
-    }
-}
-}   // namespace f4m_1412adbb0
-
-// @f4 0x1412adbc0
-// MessageMenuManager::ShowMessages   messageboxmenu.cpp:230
-namespace f4m_1412adbd0 {
-extern "C" void* DAT_1458d0898;
-extern "C" void* DAT_1458d0ac8;
-extern "C" void* InterfaceStrings_QLoadingMenu();
-extern "C" bool UI_GetMenuOpen(void* a, void* b);
-extern "C" void* InterfaceStrings_QMessageBoxMenu();
-extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
-
-extern "C" void MessageMenuManager_ShowMessages(void* self)
-{
-    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x20) == 0) {
-        return;
-    }
-    void* rbx = DAT_1458d0898;
-    void* rax = InterfaceStrings_QLoadingMenu();
-    if (UI_GetMenuOpen(rbx, rax)) {
-        return;
-    }
-    void* rbx2 = DAT_1458d0ac8;
-    void* rax2 = InterfaceStrings_QMessageBoxMenu();
-    UIMessageQueue_AddMessage(rbx2, rax2, 1);
-}
-}   // namespace f4m_1412adbd0
 
 // @f4 0x1412adc20
 // MessageMenuManager::GetNextMessage   messageboxmenu.cpp:210
@@ -321,18 +235,6 @@ void MessageBoxMenu_dtor(char* p0)
     GameMenuBase_dtor(p0);
 }
 }   // namespace f4m_1412addd0
-
-// @f4 0x1412ade30
-// MessageBoxMenu::MapCodeObjectFunctions   messageboxmenu.cpp:336
-namespace f4m_1412ade40 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void MessageBoxMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onButtonPress", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlayFocusSound", 1);
-}
-}   // namespace f4m_1412ade40
 
 // @f4 0x1412ade70
 // MessageBoxMenu::Call   messageboxmenu.cpp:345
@@ -554,24 +456,6 @@ uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuInvalidatio
 }
 }   // namespace f4m_1412adf70
 
-// @f4 0x1412ae710
-// nsMessageBoxMenu::MessageDataCompare   messageboxmenu.cpp:38
-namespace f4m_1412ae720 {
-struct FUN_1412ae720_Item
-{
-    uint8_t unk00[0x60];
-    int32_t order; // 0x60
-};
-
-// Reasoned: three-way comparison by order (0x60).
-int32_t nsMessageBoxMenu_MessageDataCompare(const FUN_1412ae720_Item* a, const FUN_1412ae720_Item* b)
-{
-    if (a->order > b->order)
-        return 1;
-    return b->order > a->order ? -1 : 0;
-}
-}   // namespace f4m_1412ae720
-
 // @f4 0x1412ae740
 // `anonymous namespace'::GetMenuModeMenuNames   messageboxmenu.cpp:393
 namespace f4m_1412ae750 {
@@ -722,156 +606,6 @@ void* GetMenuModeMenuNames_f()
     return &UseMenuModeIfOpenA_S_f;
 }
 }   // namespace f4m_1412ae750
-
-// @f4 0x1412aeb40
-// <lambda_3330387d58c7890a287dfbf1a4aa1090>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412aeb50 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3330387d_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412aeb50
-
-// @f4 0x1412aebc0
-// <lambda_2d7773e03b738bb82f449fe4d727e3c1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412aebd0 {
-struct Entry;
-struct EntryTable;
-
-struct Registry
-{
-    uint8_t registryState[0x200];
-    EntryTable* GetTable()
-    {
-        return reinterpret_cast<EntryTable*>(this + 1);
-    }
-};
-
-extern Registry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(EntryTable* table, Entry* entry, uint32_t key);
-
-bool lambda_2d7773e0_op_call(const uint32_t* key, Entry* const* entry)
-{
-    Entry* value = *entry;
-    if (value)
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->GetTable(), value, *key);
-    return false;
-}
-}   // namespace f4m_1412aebd0
-
-// @f4 0x1412aec50
-// <lambda_5d3e0a15dfd133cff16f46168b944bcf>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412aec60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5d3e0a15_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412aec60
-
-// @f4 0x1412aeca0
-// <lambda_5d3e0a15dfd133cff16f46168b944bcf>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412aecb0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5d3e0a15(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412aecb0
-
-// @f4 0x1412aed20
-// <lambda_148d110e9074cd1b0ed1232c73e701b6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412aed30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_148d110e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1412aed30
-
-// @f4 0x1412aed40
-// <lambda_148d110e9074cd1b0ed1232c73e701b6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412aed50 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_148d110e(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1412aed50
-
-// @f4 0x1412af2b0
-// TMenuFactory<MessageBoxMenu,&g_pMessageBoxMenuNameA>::TMenuFactory<MessageBoxMenu,&g_pMessageBoxMenuNameA>   tmenufactory.h:39
-namespace f4m_1412af2c0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the MessageBoxMenu creator with the UI, creating the UI on first use.  src: STRING "MessageBoxMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "MessageBoxMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_1412af2c0
 
 // @f4 0x1412af480
 // MessageBoxMenu::FXMessageBoxMenu::~FXMessageBoxMenu
@@ -1033,31 +767,6 @@ void InitIdentityMatrix_142ace8c0()
 }
 }   // namespace f4m_142ace8c0
 
-// @f4 0x142ace910
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ace920 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ace920
-
-// @f4 0x142ace920
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ace930 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ace930
-
 // @f4 0x142ace930
 // `dynamic initializer for 'g_MessageBoxMenuFactory''   messageboxmenu.cpp:27
 namespace f4m_142ace940 {
@@ -1108,16 +817,6 @@ void DestroyNiPtrArray_142bf51d0() {
     }
 }
 }   // namespace f4m_142bf51d0
-
-// @f4 0x142bf5230
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bf5240 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bf5240
 
 // @f4 0x142bf5240
 // ``anonymous namespace'::GetMenuModeMenuNames'::`2'::`dynamic atexit destructor for 'UseMenuModeIfOpenA_S''

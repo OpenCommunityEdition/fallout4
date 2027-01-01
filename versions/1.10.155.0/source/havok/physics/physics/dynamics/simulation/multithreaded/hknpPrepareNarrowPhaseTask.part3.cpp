@@ -5,43 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418f9620
-// hknpPrepareNarrowPhaseTask::hknpPrepareNarrowPhaseTask   hknppreparenarrowphasetask.cpp:22
-namespace f4m_1418f9630 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-};
-
-extern unsigned char DAT_142dd4628[];
-
-Object* hknpPrepareNarrowPhaseTask_ctor(Object* apArg1, void* apArg2, void* apArg3)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
-    apArg1->m0 = DAT_142dd4628;
-    apArg1->m18 = apArg3;
-    return apArg1;
-}
-}   // namespace f4m_1418f9630
-
-// @f4 0x1418f9a50
-// hknpPrepareNarrowPhaseTask::getName   hknppreparenarrowphasetask.cpp:26
-namespace f4m_1418f9a60 {
-void hkStringBuf_op_assign(void*, const char*);
-
-void hknpPrepareNarrowPhaseTask_getName(void* apArg1, void* apArg2)
-{
-    hkStringBuf_op_assign(apArg2, "Prepare Narrow Phase 1");
-}
-}   // namespace f4m_1418f9a60
-
 // @f4 0x1418f9a60
 // hknpCollideTaskContext::hknpCollideTaskContext   hknpsimulationtaskcontext.h:26
 namespace f4m_1418f9a70 {

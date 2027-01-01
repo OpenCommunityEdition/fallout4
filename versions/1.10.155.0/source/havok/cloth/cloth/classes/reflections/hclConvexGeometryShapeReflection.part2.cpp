@@ -81,18 +81,6 @@ Object* hclConvexGeometryShape_ctor(Object* apThis)
 }
 }   // namespace f4m_141dface0
 
-// @f4 0x141dfadb0
-// hclConvexGeometryShape::createTransformedShapeVirtual   hclconvexgeometryshape.h:79
-namespace f4m_141dfadc0 {
-void hclConvexGeometryShape_createTransformedShape();
-
-void hclConvexGeometryShape_createTransformedShapeVirtual(void)
-{
-    hclConvexGeometryShape_createTransformedShape();
-    return;
-}
-}   // namespace f4m_141dfadc0
-
 // @f4 0x141dfadc0
 // hclConvexGeometryShape::getClosestPoint4   hclconvexgeometryshape.inl:12
 namespace f4m_141dfadd0 {

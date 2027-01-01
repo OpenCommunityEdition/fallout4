@@ -1,9 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTESFormBindings.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscripttypetraits.h"

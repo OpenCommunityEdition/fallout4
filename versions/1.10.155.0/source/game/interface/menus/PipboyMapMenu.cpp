@@ -1,4 +1,9 @@
 #include "bsmain/xinisetting.h"
+#include "game/interface/menus/pipboymapmenu.h"
+#include "game/interface/menus/pipboysubmenu.h"
+#include "scaleform/gfx/gfx_player.h"
+
+namespace nsPipboy_LocalMap { void CreateRenderer(); }
 
 SettingT<INISettingCollection> fLocalMapLoadedAreaRadius("fLocalMapLoadedAreaRadius:MapMenu", 4096.0f);
 SettingT<INISettingCollection> fLocalMapLoadedAreaRadius_Interior("fLocalMapLoadedAreaRadius_Interior:MapMenu", 4096.0f);
@@ -11,3 +16,9 @@ SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_G("fLocalCompan
 SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_Interior_G("fLocalCompanionMapMinFrustumWidth_Interior:MapMenu", 4096.0f);
 SettingT<INISettingCollection> fMapMoveSpeedMult_G("fMapMoveSpeedMult_G:MapMenu", 65.0f);
 SettingT<INISettingCollection> uiLocalMapRenderDelay("uiLocalMapRenderDelay:MapMenu", 4u);
+
+PipboyMapMenu::PipboyMapMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj) : PipboySubMenu(arDataObj, arMenuObj),
+                             CenteredQuestMarkerID(0), CenteredMapMarkerID(0), uiQueuedFastTravelId(0xFFFFFFFF),
+                             bMapTexturesSentToMenu(false), bRequestedDelayedLocalMapRender(false) {
+    nsPipboy_LocalMap::CreateRenderer();
+}

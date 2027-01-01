@@ -1,10 +1,7 @@
 {
 "2": {
 "??0hkIArchive@f4m_141941160@@QEAA@PEBDVhkBool@@@Z": "??0hkIArchive@@QEAA@PEBDVhkBool@@@Z",
-"??1hkIArchive@f4m_1419412e0@@UEAA@XZ": "??1hkIArchive@@UEAA@XZ",
-"??_7hkBaseObject@f4m_1419412e0@@6B@": "??_7hkBaseObject@@6B@",
 "??_7hkIArchive@f4m_141941160@@6B@": "??_7hkIArchive@@6B@",
-"??_7hkIArchive@f4m_1419412e0@@6B@": "??_7hkIArchive@@6B@",
 "?hkSingleton_s_instance@f4m_141941160@@3PEAVhkFileSystem@1@EA": "?s_instance@?$hkSingleton@VhkFileSystem@@@@2PEAVhkFileSystem@@EA"
 },
 "3": {
@@ -12,9 +9,7 @@
 "?DAT_142dd8640@f4m_141941100@@3PEAXEA": "??_7hkIArchive@@6B@",
 "?DAT_142dd8640@f4m_141941200@@3PAEA": "??_7hkIArchive@@6B@",
 "?hkIArchive_ctor@f4m_141941200@@YAPEAUObject@1@PEAU21@PEAXHE@Z": "??0hkIArchive@@QEAA@PEBXHVhkBool@@@Z",
-"?hkIArchive_getStreamReader@f4m_141941560@@YA_KPEAUFUN_14231e9c0_Object@1@@Z": "?getStreamReader@hkIArchive@@QEAAPEAVhkStreamReader@@XZ",
 "?hkIArchive_isOk@f4m_141941520@@YAPEAXPEAUObject@1@PEAUObject4@1@@Z": "?isOk@hkIArchive@@QEBA?AVhkBool@@XZ",
-"?hkIArchive_readRaw@f4m_141941500@@YAXPEAUObject@1@@Z": "?readRaw@hkIArchive@@QEAAHPEAXH@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141941200@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryStreamReader_ctor@f4m_141941200@@YAPEAXPEAX0HH@Z": "??0hkMemoryStreamReader@@QEAA@PEBXHW4MemoryType@0@@Z",
 "?readArrayFloat32@hkIArchive@f4m_141941360@@QEAAXPEANH@Z": "?readArrayFloat32@hkIArchive@@QEAAXPEANH@Z",

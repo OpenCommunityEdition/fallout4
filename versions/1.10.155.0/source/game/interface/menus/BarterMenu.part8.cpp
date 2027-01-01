@@ -827,17 +827,6 @@ void BarterMenu::CompleteInvestment(unsigned aNumCaps) throw() {
 }
 }   // namespace f4m_140afa6e0
 
-// @f4 0x140afbb70
-// BarterMenu::GetDisplayBarterValues   bartermenu.cpp:1041
-namespace f4m_140afbb80 {
-class BarterMenu;
-
-bool BarterMenu_GetDisplayBarterValues(const BarterMenu*)
-{
-    return true;
-}
-}   // namespace f4m_140afbb80
-
 // @f4 0x140afbb80
 // BarterMenu::GetInventoryItemByListIndex   bartermenu.cpp:949
 namespace f4m_140afbb90 {
@@ -1006,25 +995,6 @@ unsigned int InventoryQuery::BarterMenu_GetItemValue(unsigned int itemId, bool f
     return 0;
 }
 }   // namespace f4m_140afbc70
-
-// @f4 0x140afbe80
-// BarterMenu::SetMenuSuppressed   bartermenu.cpp:1251
-namespace f4m_140afbe90 {
-struct BarterMenuMovie;
-struct BarterMenuView {
-    char base[0x468];
-    BarterMenuMovie* movie;
-};
-
-extern void ContainerMenuBase_SetMenuSuppressed(BarterMenuView*, bool);
-extern void BSGFxShaderFXTarget_SetBackgroundEnabled(BarterMenuMovie*, bool);
-
-void BarterMenu_SetMenuSuppressed(BarterMenuView* menu, bool suppressInput)
-{
-    ContainerMenuBase_SetMenuSuppressed(menu, suppressInput);
-    BSGFxShaderFXTarget_SetBackgroundEnabled(menu->movie, !suppressInput);
-}
-}   // namespace f4m_140afbe90
 
 // @f4 0x140afc040
 // BarterMenu::UpdateList   bartermenu.cpp:1072
@@ -5184,31 +5154,6 @@ void BSGFxObject_make_unique_ptr_2(Object** slot, char* source, void* argument)
 }
 }   // namespace f4m_140b02140
 
-// @f4 0x140b02470
-// TMenuFactory<BarterMenu,&g_pBarterMenuNameA>::TMenuFactory<BarterMenu,&g_pBarterMenuNameA>   tmenufactory.h:39
-namespace f4m_140b02480 {
-struct MenuManager;
-
-extern MenuManager* DAT_1458d0898;
-extern unsigned char DAT_145a66dd0[];
-
-MenuManager* UI_ctor(unsigned char* source);
-void TMenuFactory_CreateMenu();
-void UI_RegisterMenu(MenuManager* manager, const char* name, void (*create)(), void* context);
-
-void* TMenuFactory_ctor(void* object, void* context)
-{
-    MenuManager* manager = DAT_1458d0898;
-    if (manager == NULL)
-    {
-        manager = UI_ctor(DAT_145a66dd0);
-        DAT_1458d0898 = manager;
-    }
-    UI_RegisterMenu(manager, "BarterMenu", TMenuFactory_CreateMenu, context);
-    return object;
-}
-}   // namespace f4m_140b02480
-
 // @f4 0x140b02540
 // BarterMenuTentativeInventoryUIInterface::BarterMenuTentativeInventoryUIInterface
 namespace f4m_140b02550 {
@@ -5244,86 +5189,6 @@ void BarterMenuTentativeInventoryUIInterface_dtor(Owner* self)
     BSTEventSource_dtor(self);
 }
 }   // namespace f4m_140b029d0
-
-// @f4 0x140b02cd0
-// nsBarterMenu::CancelTradeInProgressCallback::operator()   bartermenu.cpp:129
-namespace f4m_140b02ce0 {
-void BarterMenu_ClearTradingData(char*);
-void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_CancelTradeInProgressCallback_op_call(char* arg0, uint8_t arg1)
-{
-    if (arg1 == 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-        BarterMenu_ClearTradingData(value1);
-    }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
-}
-}   // namespace f4m_140b02ce0
-
-// @f4 0x140b02d00
-// nsBarterMenu::ConfirmInvestmentCallback::operator()   bartermenu.cpp:195
-namespace f4m_140b02d10 {
-void BarterMenu_CompleteInvestment(char*, uint32_t);
-void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_ConfirmInvestmentCallback_op_call(char* arg0, uint8_t arg1)
-{
-    if (arg1 == 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x18));
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-        BarterMenu_CompleteInvestment(value2, value1);
-    }
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value4, 0);
-}
-}   // namespace f4m_140b02d10
-
-// @f4 0x140b02d30
-// nsBarterMenu::ConfirmTradeCallback::operator()   bartermenu.cpp:151
-namespace f4m_140b02d40 {
-void BarterMenu_CompleteTrade(char*);
-void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_ConfirmTradeCallback_op_call(char* arg0, uint8_t arg1)
-{
-    if (arg1 == 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-        BarterMenu_CompleteTrade(value1);
-    }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *reinterpret_cast<uint8_t*>((value5 + 0x578)) = 0;
-}
-}   // namespace f4m_140b02d40
-
-// @f4 0x140b02d70
-// nsBarterMenu::HideMenuCallback::operator()   bartermenu.cpp:174
-namespace f4m_140b02d80 {
-char* InterfaceStrings_QBarterMenu();
-void UIMessageQueue_AddMessage_2(char*, char*, uint32_t);
-void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
-extern char* DAT_1458d0ac8;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_HideMenuCallback_op_call(char* arg0, uint8_t arg1)
-{
-    if (arg1 == 0) {
-        char* value1 = DAT_1458d0ac8;
-        char* result2 = InterfaceStrings_QBarterMenu();
-        UIMessageQueue_AddMessage_2(value1, result2, 3);
-    }
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value4, 0);
-    char* value6 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *reinterpret_cast<uint8_t*>((value6 + 0x578)) = 0;
-}
-}   // namespace f4m_140b02d80
 
 // @f4 0x140b02dc0
 // nsBarterMenu::ValidFunc::operator()   bartermenu.cpp:67
@@ -5461,26 +5326,6 @@ bool ValidFunc::operator()(const BGSInventoryItem &arItem, unsigned int aStackID
 } // namespace nsBarterMenu
 }   // namespace f4m_140b02dd0
 
-// @f4 0x140b02f60
-// nsBarterMenu::VendorCapsTooLowCallback::operator()   bartermenu.cpp:106
-namespace f4m_140b02f70 {
-void BarterMenu_CompleteTrade(char*);
-void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_VendorCapsTooLowCallback_op_call(char* arg0, uint8_t arg1)
-{
-    if (arg1 == 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-        BarterMenu_CompleteTrade(value1);
-    }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *reinterpret_cast<uint8_t*>((value5 + 0x578)) = 0;
-}
-}   // namespace f4m_140b02f70
-
 // @f4 0x140b03070
 // BarterMenu::`scalar deleting destructor'
 namespace f4m_140b03080 {
@@ -5522,135 +5367,6 @@ void *ObjectStub::BarterMenu_scalar_deleting_destructor(unsigned int flag)
 }
 }   // namespace f4m_140b03080
 
-// @f4 0x140b030b0
-// nsBarterMenu::CancelTradeInProgressCallback::`scalar deleting destructor'
-namespace f4m_140b030c0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AVCancelTradeInProgressCallback@nsBarterMenu@@)
-namespace nsBarterMenu {
-    class CancelTradeInProgressCallback : public IMessageBoxCallback {
-    public:
-        virtual ~CancelTradeInProgressCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of nsBarterMenu::CancelTradeInProgressCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsBarterMenu::CancelTradeInProgressCallback* object, unsigned int flags)
-{
-    object->nsBarterMenu::CancelTradeInProgressCallback::~CancelTradeInProgressCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b030c0
-
-// @f4 0x140b03150
-// nsBarterMenu::ConfirmTradeCallback::`scalar deleting destructor'
-namespace f4m_140b03160 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AVConfirmTradeCallback@nsBarterMenu@@)
-namespace nsBarterMenu {
-    class ConfirmTradeCallback : public IMessageBoxCallback {
-    public:
-        virtual ~ConfirmTradeCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of nsBarterMenu::ConfirmTradeCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsBarterMenu::ConfirmTradeCallback* object, unsigned int flags)
-{
-    object->nsBarterMenu::ConfirmTradeCallback::~ConfirmTradeCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b03160
-
-// @f4 0x140b031a0
-// nsBarterMenu::HideMenuCallback::`scalar deleting destructor'
-namespace f4m_140b031b0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AVHideMenuCallback@nsBarterMenu@@)
-namespace nsBarterMenu {
-    class HideMenuCallback : public IMessageBoxCallback {
-    public:
-        virtual ~HideMenuCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of nsBarterMenu::HideMenuCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsBarterMenu::HideMenuCallback* object, unsigned int flags)
-{
-    object->nsBarterMenu::HideMenuCallback::~HideMenuCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b031b0
-
 // @f4 0x140b032b0
 // OpenBarterMenuMessage::`scalar deleting destructor'
 namespace f4m_140b032c0 {
@@ -5682,49 +5398,6 @@ IUIMessageData* IUIMessageData::OpenBarterMenuMessage_scalar_deleting_destructor
     return this;
 }
 }   // namespace f4m_140b032c0
-
-// @f4 0x140b03310
-// nsBarterMenu::VendorCapsTooLowCallback::`scalar deleting destructor'
-namespace f4m_140b03320 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIMessageBoxCallback@@)
-class IMessageBoxCallback : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMessageBoxCallback() {}
-};
-
-// src: RTTI (.?AVVendorCapsTooLowCallback@nsBarterMenu@@)
-namespace nsBarterMenu {
-    class VendorCapsTooLowCallback : public IMessageBoxCallback {
-    public:
-        virtual ~VendorCapsTooLowCallback() {}
-    };
-}
-
-// src: RTTI (slot 0 of nsBarterMenu::VendorCapsTooLowCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsBarterMenu::VendorCapsTooLowCallback* object, unsigned int flags)
-{
-    object->nsBarterMenu::VendorCapsTooLowCallback::~VendorCapsTooLowCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b03320
 
 // @f4 0x140b03db0
 // UserEvents::QCancel   usereventdefines.h:107

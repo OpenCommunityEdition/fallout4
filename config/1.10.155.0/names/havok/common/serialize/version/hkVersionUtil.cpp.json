@@ -21,7 +21,6 @@
 "?hkClassMemberAccessor_isOk@f4m_1417f9e40@@YAPEAEPEAURange_1417f9e40@1@PEAE@Z": "?isOk@hkClassMemberAccessor@@QEBA?AVhkBool@@XZ",
 "?hkClassMember_getSizeInBytes@f4m_1417f9e40@@YAHPEAX@Z": "?getSizeInBytes@hkClassMember@@QEBAHXZ",
 "?hkString_memCpy@f4m_1417f9e40@@YAXPEAX0H@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
-"?hkVersionUtil_getCurrentVersion@f4m_1417f9e30@@YAPEBDXZ": "?getCurrentVersion@hkVersionUtil@@YAPEBDXZ",
 "?hkVersionUtil_renameMember@f4m_1417f9e40@@YAX_K000@Z": "?renameMember@hkVersionUtil@@YAXAEAUhkVariant@@PEBD01@Z"
 }
 }

@@ -45,7 +45,6 @@
 "?NiBinaryStream_ctor@f4m_141b93740@@YAXPEAX@Z": "??0NiBinaryStream@@QEAA@XZ",
 "?ReadAt@?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@f4m_141b94510@@@BSResource@f4m_141b94510@@QEAA?AW4ErrorCode@23@PEAX_K1AEA_K@Z": "?ReadAt@?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@@@BSResource@@QEAA?AW4ErrorCode@2@PEAX_K1AEA_K@Z",
 "?ScalarDeletingDestructor@f4m_141b93f20@@YAPEAXPEAVBSResourceNiBinaryStream@1@I@Z": "??_EBSResourceNiBinaryStream@@UEAAPEAXI@Z",
-"?Seek@BSResourceNiBinaryStream@f4m_141b93b30@@QEAAX_J@Z": "?Seek@BSResourceNiBinaryStream@@UEAAX_J@Z",
 "?WriteAt@?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@f4m_141b947b0@@@BSResource@f4m_141b947b0@@QEAA?AW4ErrorCode@23@PEBX_K1AEA_K@Z": "?WriteAt@?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@@@BSResource@@QEAA?AW4ErrorCode@2@PEBX_K1AEA_K@Z",
 "BSResourceNiBinaryStream_BufferType_dtor": "??1BufferType@BSResourceNiBinaryStream@@QEAA@XZ",
 "BSResourceNiBinaryStream_GetLine": "?GetLine@BSResourceNiBinaryStream@@QEAAIPEADIH@Z",

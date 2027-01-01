@@ -4,17 +4,26 @@ class __declspec(dllexport) TES;
 class __declspec(dllexport) BGSLoadedReferenceCollection;
 class __declspec(dllexport) IOTask;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/iomanager.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tes.h"
+#include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #include "shared/tesforms/world/exteriorcellloader.h"
 

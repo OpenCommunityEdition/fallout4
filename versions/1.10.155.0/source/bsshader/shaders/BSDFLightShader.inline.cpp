@@ -4,19 +4,23 @@ namespace DirectX { struct __declspec(dllexport) XMFLOAT4; }
 class __declspec(dllexport) NiColorA;
 namespace DirectX { struct __declspec(dllexport) XMMATRIX; }
 class __declspec(dllexport) BSLight;
+class __declspec(dllexport) BSShaderManager;
+class __declspec(dllexport) BSShadowLight;
 #ifdef BETAVERSION
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
-class __declspec(dllexport) BSShadowLight;
 #endif
 
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bslight.h"
+#include "bsshader/bsshadermanager.h"
+#include "bsshader/bsshadowlight.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #ifdef BETAVERSION
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
-#include "bsshader/bsshadowlight.h"
 #endif
 

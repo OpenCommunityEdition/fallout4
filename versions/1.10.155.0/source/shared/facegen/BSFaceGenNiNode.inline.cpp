@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSFaceGenNiNode.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiGeometryDataIteratorNiPoint3;
 class __declspec(dllexport) BSFaceGenNiNode;
 class __declspec(dllexport) BSFaceGenAnimationData;
 class __declspec(dllexport) BSFaceGenManager;
@@ -8,15 +9,25 @@ class __declspec(dllexport) BSFaceGenManager;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nigeometrydataiterators.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitconvertingstrideiterator.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
+#include "shared/facegen/bsfacegendb.h"
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/facegen/bsfacegenninode.h"
+#include "shared/facegen/bsfacegenutils.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiAVObject *>(BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, NiAVObject *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, NiAVObject *const &)>(void (&)(BSFixedString const &, NiAVObject *const &), bool);
@@ -31,6 +42,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<BSFixedString, NiAVObject *>::BSTScrapHashMap(unsigned int);
 template NiPointer<BSFaceGenAnimationData>::NiPointer(BSFaceGenAnimationData *);
+template NiTConvertingStrideIterator<NiPoint3>::NiTConvertingStrideIterator();
 template BSTDefaultScrapScatterTable<BSFixedString, NiAVObject *>::~BSTDefaultScrapScatterTable();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiAVObject *, BSTDefaultScrapScatterTable<BSFixedString, NiAVObject *>>>::~BSTHashMapBase();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();

@@ -47,59 +47,6 @@ WeightSlot* NiStepColorKey_CreateFromStream(Owner* owner, uint32_t count) {
 }
 }   // namespace f4m_141c506a0
 
-// @f4 0x141c50830
-// NiStepColorKey::CreateArray   nistepcolorkey.cpp:46
-namespace f4m_141c50840 {
-extern "C" {
-    extern char DAT_1438cc980[];
-    extern unsigned int DAT_1438cce00;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
-}
-
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-    NiAnimationKey() : m_fTime(-1.0f) {}
-    ~NiAnimationKey() throw() {}
-};
-
-class NiColorA
-{
-public:
-    float m_fR; float m_fG; float m_fB; float m_fAlpha;
-    NiColorA() : m_fR(0.0f), m_fG(0.0f), m_fB(0.0f), m_fAlpha(0.0f) {}
-};
-
-class NiColorKey : public NiAnimationKey
-{
-public:
-    NiColorA m_Color;
-    NiColorKey() : NiAnimationKey(), m_Color() {}
-};
-
-class NiStepColorKey : public NiColorKey
-{
-public:
-    // no user-provided ctor: implicit default ctor calls base
-    static void* operator new[](size_t uiSize)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return ((MemoryManager*)DAT_1438cc980)->Allocate(uiSize, 0, false);
-    }
-
-protected:
-    // src: PC_PDB_2019 0x141c50840
-    static NiAnimationKey* CreateArray(unsigned int uiNumKeys);
-};
-
-NiAnimationKey* NiStepColorKey::CreateArray(unsigned int uiNumKeys)
-{
-    return new NiStepColorKey[uiNumKeys];
-}
-}   // namespace f4m_141c50840
-
 // @f4 0x141c50950
 // NiStepColorKey::Insert   nistepcolorkey.cpp:69
 namespace f4m_141c50960 {

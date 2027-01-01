@@ -35,12 +35,3 @@ int hkStreamReader_skip(Stream_1416dcf50* stream, int total)
     return total - remaining;
 }
 }   // namespace f4m_1416dcf50
-
-// @f4 0x1416dcfc0
-// hkStreamReader::peek   hkstreamreader.cpp:29
-namespace f4m_1416dcfd0 {
-int hkStreamReader_peek()
-{
-    return 0;
-}
-}   // namespace f4m_1416dcfd0

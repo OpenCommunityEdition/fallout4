@@ -1,6 +1,7 @@
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/idleselectionmovementdata.h"
 #include "bspathfinding/imovementquerypathfollowing.h"
+#include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/imovementstate.h"
 #include "bspathfinding/movementselectidleutils.local.h"
 
@@ -18,10 +19,32 @@ SettingT<INISettingCollection> fWrongRotationalDirectionAdditiveToTiesS("fWrongR
 
 }  // namespace
 
+IMovementPlayIdleResult::~IMovementPlayIdleResult() {}
+
+void IMovementPlayIdleResult::SelectIdleResultIncRef() {}
+
+unsigned int IMovementPlayIdleResult::SelectIdleResultDecRef() {
+    return 1;
+}
+
+ISelectIdleFilter::~ISelectIdleFilter() {}
+
 namespace MovementSelectIdleUtils {
 
-SelectClosestIdleToPath::SelectClosestIdleToPath(const IMovementState &arState, const IMovementQueryPathFollowing &arPathFollowingInterface, float afDeceleration, float afDistanceToGoal, float afSpeedAtGoal, bool abIdleRequired, bool abTweenabilityRequired) : rState(arState), rPathFollowingInterface(arPathFollowingInterface), fDeceleration(afDeceleration), fDistanceToGoal(afDistanceToGoal), fSpeedAtGoal(afSpeedAtGoal), bIdleRequired(abIdleRequired), bTweenabilityRequired(abTweenabilityRequired) {}
+SelectClosestIdleToPath::SelectClosestIdleToPath(const IMovementState &arState,
+                                                 const IMovementQueryPathFollowing &arPathFollowingInterface, float afDeceleration,
+                                                 float afDistanceToGoal, float afSpeedAtGoal, bool abIdleRequired,
+                                                 bool abTweenabilityRequired) : rState(arState),
+                                                 rPathFollowingInterface(arPathFollowingInterface), fDeceleration(afDeceleration),
+                                                 fDistanceToGoal(afDistanceToGoal), fSpeedAtGoal(afSpeedAtGoal),
+                                                 bIdleRequired(abIdleRequired), bTweenabilityRequired(abTweenabilityRequired) {}
 
-SelectClosestIdleToMovementSelectionData::SelectClosestIdleToMovementSelectionData(const IdleSelectionMovementData &arMovementDataC, const IMovementState &arStateC, const IMovementQueryPathFollowing *apPathFollowingInterfaceC, float afDistanceToGoalC, bool abCheckFinalHeadingC, bool abCheckFinalMovementRotationC) : rIdleSelectionMovementDataC(arMovementDataC), rStateC(arStateC), pPathFollowingInterfaceC(apPathFollowingInterfaceC), fDistanceToGoalC(afDistanceToGoalC), bCheckFinalHeadingC(abCheckFinalHeadingC), bCheckFinalMovementRotationC(abCheckFinalMovementRotationC) {}
+bool SelectClosestIdleToPath::QTweenabilityRequired() const {
+    return bTweenabilityRequired;
+}
+
+SelectClosestIdleToMovementSelectionData::SelectClosestIdleToMovementSelectionData(const IdleSelectionMovementData &arMovementDataC,
+                                                                                   const IMovementState &arStateC,
+                                                                                   const IMovementQueryPathFollowing *apPathFollowingInterfaceC, float afDistanceToGoalC, bool abCheckFinalHeadingC, bool abCheckFinalMovementRotationC) : rIdleSelectionMovementDataC(arMovementDataC), rStateC(arStateC), pPathFollowingInterfaceC(apPathFollowingInterfaceC), fDistanceToGoalC(afDistanceToGoalC), bCheckFinalHeadingC(abCheckFinalHeadingC), bCheckFinalMovementRotationC(abCheckFinalMovementRotationC) {}
 
 }  // namespace MovementSelectIdleUtils

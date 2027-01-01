@@ -2,7 +2,6 @@
 "2": {
 "?DAT_142ea96b8@f4m_141f927b0@@3QBDB": "??_7hknpDestructionShapeProperties@@6B@",
 "?hknpDestructionShapeProperties_ctor@f4m_141f927b0@@YAPEAUDispatchObject141f927b0@1@PEAU21@@Z": "??0hknpDestructionShapeProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpDestructionShapeProperties_dtor@f4m_141f927d0@@YAXPEAX@Z": "??1hknpDestructionShapeProperties@@UEAA@XZ",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpDestructionShapeProperties_dtor": "??1hknpDestructionShapeProperties@@UEAA@XZ"

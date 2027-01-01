@@ -4858,43 +4858,6 @@ void DICommand_ColorTransform::ExecuteHWCopyAction(DICommandContext& context, Te
 }}
 }   // namespace f4m_1423fa940
 
-// @f4 0x1423faa50
-// Scaleform::Render::DICommand_Compare::ExecuteHWCopyAction   render_drawableimage_hw.cpp:306
-namespace f4m_1423faa60 {
-struct Cls_1423faa60 {
-    uint8_t unk00[0x10];
-    void* unk10;
-    uint8_t unk18[0x18];
-    void* unk30;
-};
-
-struct Cls_1423faa60_arg2 {
-    uint8_t unk00[8];
-    void* unk08;
-};
-
-extern "C" void* Render_DICommand_Compare_ExecuteHWCopyAction(Cls_1423faa60* self, Cls_1423faa60_arg2* arg2, void** out, void* r9)
-{
-    void* v1 = self->unk10;
-    void** vtbl1 = *reinterpret_cast<void***>(v1);
-    void* r = reinterpret_cast<void*(*)(void*)>(vtbl1[0x1a])(v1);
-    void** vtbl2 = *reinterpret_cast<void***>(r);
-    void* res1 = reinterpret_cast<void*(*)(void*)>(vtbl2[3])(r);
-    *out = res1;
-
-    void* v2 = self->unk30;
-    void** vtbl3 = *reinterpret_cast<void***>(v2);
-    void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x1a])(v2);
-    void** vtbl4 = *reinterpret_cast<void***>(r2);
-    void* res2 = reinterpret_cast<void*(*)(void*)>(vtbl4[3])(r2);
-    out[1] = res2;
-
-    void* v3 = arg2->unk08;
-    void** vtbl5 = *reinterpret_cast<void***>(v3);
-    return reinterpret_cast<void*(*)(void*, void**, void*)>(vtbl5[0x35])(v3, out, r9);
-}
-}   // namespace f4m_1423faa60
-
 // @f4 0x1423faad0
 // Scaleform::Render::DICommand_CopyChannel::ExecuteHWCopyAction   render_drawableimage_hw.cpp:238
 namespace f4m_1423faae0 {
@@ -5805,15 +5768,6 @@ void DICommand_Scroll::ExecuteHWCopyAction(DICommandContext& context, Texture** 
 
 }}
 }   // namespace f4m_1423fb1a0
-
-// @f4 0x1423fb2f0
-// Scaleform::Render::DICommand_Threshold::ExecuteHWCopyAction   render_drawableimage_hw.cpp:366
-namespace f4m_1423fb300 {
-// Does nothing (an empty override or callback).
-void Render_DICommand_Threshold_ExecuteHWCopyAction()
-{
-}
-}   // namespace f4m_1423fb300
 
 // @f4 0x1423fb300
 // Scaleform::Render::DICommand_ApplyFilter::ExecuteHWGetImages   render_drawableimage_hw.cpp:43

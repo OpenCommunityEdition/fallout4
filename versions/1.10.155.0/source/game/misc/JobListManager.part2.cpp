@@ -240,25 +240,6 @@ void JobListManager_ResetDynamicJobLists()
 }
 }   // namespace f4m_140cbe530
 
-// @f4 0x140cbe590
-// JobListManager::AllRenderEndJob   joblistmanager.cpp:1538
-namespace f4m_140cbe5a0 {
-void Main_StartOfFrameUpdate(char*);
-void JobListManager_ActorAndCellUpdates(uint32_t);
-void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
-extern char* appMain;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void JobListManager_AllRenderEndJob()
-{
-    char* value1 = appMain;
-    Main_StartOfFrameUpdate(value1);
-    JobListManager_ActorAndCellUpdates(0);
-    uint32_t value4 = 6 - 5;
-    BSThreadStagesManager_WaitOnThreadStage(value4, 6);
-}
-}   // namespace f4m_140cbe5a0
-
 // @f4 0x140cbe5c0
 // JobListManager::FillDynamicJobList   joblistmanager.cpp:1550
 namespace f4m_140cbe5d0 {
@@ -294,21 +275,6 @@ void JobListManager_FillDynamicJobList(void*) {
     JobListManager_BuildClothJobs(job);
 }
 }   // namespace f4m_140cbe5d0
-
-// @f4 0x140cbe640
-// JobListManager::SerializePipboyChanges   joblistmanager.cpp:1581
-namespace f4m_140cbe650 {
-struct FUN_140cbe650_Object;
-extern FUN_140cbe650_Object* DAT_145a5fe10; // a global singleton
-void PipboyCompanionService_SendDataUpdate(FUN_140cbe650_Object* object);
-
-// Reasoned: calls PipboyCompanionService_SendDataUpdate on the singleton when it exists.
-void JobListManager_SerializePipboyChanges()
-{
-    if (DAT_145a5fe10)
-        PipboyCompanionService_SendDataUpdate(DAT_145a5fe10);
-}
-}   // namespace f4m_140cbe650
 
 // @f4 0x140cbe660
 // <lambda_edb63c29c91c7529cb0f6df6ea9a212b>::operator()   joblistmanager.cpp:1753
@@ -466,20 +432,6 @@ void InvokeWithDefaultMode(void* aFirst, void* aSecond, uint8_t aFlag, uint32_t 
 }
 }   // namespace f4m_140cbe850
 
-// @f4 0x140cbe910
-// <lambda_f00490970f2cc2442c2c6027a460df0b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140cbe920 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f0049097_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140cbe920
-
 // @f4 0x140cbe990
 // <lambda_cdb1f2f4d02f7effcf4db8f0b0b81ebb>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140cbe9a0 {
@@ -493,75 +445,6 @@ bool lambda_cdb1f2f4_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140cbe9a0
-
-// @f4 0x140cbea10
-// <lambda_ad93d846fd9d97428a072b0b56293827>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140cbea20 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_ad93d846_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140cbea20
-
-// @f4 0x140cbeb10
-// <lambda_1d1cdcb257793d0dc070ed10130ecffc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140cbeb20 {
-extern unsigned char* DAT_1458d08a8;
-void BSResource_Streamer_RescheduleEntry_6(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_1d1cdcb2_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_6(DAT_1458d08a8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140cbeb20
-
-// @f4 0x140cbeb90
-// <lambda_9a0bb38aa7a133e35bc83aa45fc46f15>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140cbeba0 {
-extern unsigned char* DAT_1458d08a0;
-void BSResource_Streamer_RescheduleEntry_7(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_9a0bb38a_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_7(DAT_1458d08a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140cbeba0
-
-// @f4 0x140cbecf0
-// <lambda_9e74b186da6ed6a041f12ca7f4df234d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140cbed00 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_9e74b186_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140cbed00
-
-// @f4 0x140cbed10
-// <lambda_9e74b186da6ed6a041f12ca7f4df234d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140cbed20 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_9e74b186(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140cbed20
 
 // @f4 0x140cbed40
 // <lambda_e1059a6a438b14135ec79f510dc109c5>::operator()   bsqueuedresourcecollection.h:251
@@ -590,91 +473,3 @@ bool lambda_e1059a6a_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140cbed50
-
-// @f4 0x140cbedf0
-// <lambda_ad7a689b6258602c827efddc848e8fc5>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140cbee00 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_ad7a689b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140cbee00
-
-// @f4 0x140cbee10
-// <lambda_ad7a689b6258602c827efddc848e8fc5>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140cbee20 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* apManager, void* apArg);
-
-bool lambda_ad7a689b(void* apArg)
-{
-	BSResource_EntryDB_Force_2(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_140cbee20
-
-// @f4 0x140cbef70
-// <lambda_442e236275db14ec2f8f36f527e361fb>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140cbef80 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140cbef80 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140cbef80 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140cbef80* DAT_1458d08a8;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_3(void* list, Entry140cbef80* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_442e2362_op_call(void* context, Entry140cbef80** item)
-{
-    EntryManager140cbef80* manager = DAT_1458d08a8;
-    Entry140cbef80* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_3(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140cbef80
-
-// @f4 0x140cbefc0
-// <lambda_442e236275db14ec2f8f36f527e361fb>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140cbefd0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458d08a8;
-
-void BSResource_EntryDBBase_ForceLoadEntry_3(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_442e2362(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458d08a8);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_3(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140cbefd0

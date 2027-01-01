@@ -1,6 +1,37 @@
+#include "bscore/bsthashmap.h"
+#include "bsmain/bscompoundfrustum.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bscullingprocess.local.h"
+#include "bsmain/bsmultibound.h"
+#include "bsmain/bsmultiboundshape.h"
+#include "bsmain/bsocclusionplane.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsshaderaccumulator.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/niaccumulator.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicullingprocess.h"
+#include "gamebryo/corelibs/nimain/nifrustumplanes.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
+#include "gamebryo/corelibs/nimain/nivisiblearray.h"
+
+namespace CullingJob { namespace INI { extern SettingT<INISettingCollection> bBatchEnabled; } }
+namespace BSPreCulledObjects { bool QEnabled(); }
+namespace CullingJob { void InitSDM(); }
+namespace CullingJob { void KillSDM(); }
+
+BSCuller::~BSCuller() {}
+
+void BSCuller::Process(bool abUsePreviousResults) {
+    if (uiSize > 0 && (!BSPreCulledObjects::QEnabled() || bIgnorePrecull)) {
+        if (pCompoundFrustum && pCompoundFrustum->QOpCount() != 0)
+            ProcessCompoundFrustum(abUsePreviousResults);
+        else
+            ProcessVectorFrustum(abUsePreviousResults);
+    }
+}
 
 namespace CullingJob {
 
@@ -18,6 +49,8 @@ SettingT<INISettingCollection> bBatchEnabled("bCullingBatch:General", false);
 
 namespace CullingJob {
 
+SubGroupScrapHeap::~SubGroupScrapHeap() {}
+
 void *SubGroupAlloc::Allocate(unsigned int auiSize) {
     return SubGroupScrapHeap::QInstance().Allocate(auiSize);
 }
@@ -26,4 +59,94 @@ void SubGroupAlloc::Deallocate(void *apBlock) {
     SubGroupScrapHeap::QInstance().Deallocate(apBlock);
 }
 
+bool QBatchEnabled() {
+    return INI::bBatchEnabled.Bool();
+}
+
+void AddGroupToBatch(BSCullingGroup *apGroup, bool abFirstStageOnly, bool abUseExistingVis, BSShaderAccumulator *apAccumulator,
+                     const NiCamera *apCustomCamera, const NiFrustumPlanes *apCustomPlanes) {
+    BatchCull::QInstance().AddGroupToBatch(apGroup, abFirstStageOnly, abUseExistingVis, apAccumulator, apCustomCamera, apCustomPlanes);
+}
+
+void EndBatch() {
+    BatchCull::QInstance().EndBatch();
+}
+
+void WaitBatch() {
+    BatchCull::QInstance().WaitBatch();
+}
+
 }  // namespace CullingJob
+
+void BSCullingGroup::InitSDM() {
+    CullingJob::InitSDM();
+}
+
+void BSCullingGroup::KillSDM() {
+    CullingJob::KillSDM();
+}
+
+void *BSCullingGroup::CullerArenaAlloc::Allocate(unsigned int aSize) {
+    return CullerArenaScrapHeap::QInstance().Allocate(aSize);
+}
+
+void BSCullingGroup::CullerArenaAlloc::Deallocate(void *apBlock) {
+    CullerArenaScrapHeap::QInstance().Deallocate(apBlock);
+}
+
+BSCullingProcess::BSCullingProcess(NiVisibleArray *apVisibleSet) : NiCullingProcess(apVisibleSet), pPortalGraphEntry(0),
+                                   kCullMode(BSCP_CULL_NORMAL), iCTStackIndex(0), pCompoundFrustum(0) {
+    spAccumulator = 0;
+    bRecurseToGeometry = true;
+}
+
+void BSCullingProcess::SetAccumulator(NiAccumulator *apAccumulator) {
+    spAccumulator = apAccumulator;
+}
+
+void BSCullingProcess::ProcessNonRecurse(const NiCamera *apCamera, NiAVObject *apScene) {
+    if (apCamera && apScene) {
+        m_pkCamera = apCamera;
+        SetFrustum(apCamera->GetViewFrustum());
+        if (bCustomCullPlanes)
+            m_kPlanes = kCustomCullPlanes;
+        NiAccumulator *pAccumulator = spAccumulator;
+        if (pAccumulator) {
+            pAccumulator->IncRefCount();
+            pAccumulator->StartAccumulating(apCamera);
+        }
+        ProcessNonRecurse(apScene);
+        if (pAccumulator)
+            pAccumulator->DecRefCount();
+    }
+}
+
+void BSCullingProcess::AppendVirtual(BSGeometry &kVisible) {
+    if (spAccumulator)
+        spAccumulator->RegisterObject(&kVisible);
+}
+
+void BSCullingProcess::AppendNonAccum(NiAVObject &arAVObject) {}
+
+void BSCullingProcess::PushCullMode(BSCullingProcess::BSCPCullingType aeType) {
+    eTypeStackA[iCTStackIndex] = kCullMode;
+    ++iCTStackIndex;
+    kCullMode = aeType;
+}
+
+void BSCullingProcess::PopCullMode() {
+    --iCTStackIndex;
+    kCullMode = eTypeStackA[iCTStackIndex];
+}
+
+bool BSCullingProcess::TestBaseVisibility(BSOcclusionPlane &aBound) {
+    return aBound.WithinFrustumDistFirst(m_kPlanes, m_pkCamera->GetWorldTransform().m_Translate);
+}
+
+bool BSCullingProcess::TestBaseVisibility(BSMultiBound &aBound) {
+    return aBound.QShape()->WithinFrustum(m_kPlanes);
+}
+
+bool BSCullingProcess::TestBaseVisibility(BSMultiBoundShape &aBound) {
+    return aBound.WithinFrustum(m_kPlanes);
+}

@@ -151,22 +151,6 @@ hkDisplayMesh::hkDisplayMesh(hkMeshBody* mesh)
 }
 }   // namespace f4m_141aaabd0
 
-// @f4 0x141aaace0
-// hkDisplayMesh::buildGeometry   hkdisplaymesh.cpp:37
-namespace f4m_141aaacf0 {
-// Empty stub: returns immediately without touching any state.
-void hkDisplayMesh_buildGeometry() {
-}
-}   // namespace f4m_141aaacf0
-
-// @f4 0x141aaacf0
-// hkDisplayMesh::getWireframeGeometry   hkdisplaymesh.cpp:41
-namespace f4m_141aaad00 {
-// Empty stub: returns immediately without touching any state.
-void hkDisplayMesh_getWireframeGeometry() {
-}
-}   // namespace f4m_141aaad00
-
 // @f4 0x141aaae60
 // hkDisplayMesh::freeSerializedMeshData   hkdisplaymesh.cpp:63
 namespace f4m_141aaae70 {
@@ -202,69 +186,6 @@ void hkDisplayMesh_freeSerializedMeshData(ByteBuffer_141aaae70* buffer)
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace f4m_141aaae70
-
-// @f4 0x141aaaee0
-// hkDisplayMesh::getSeriaizedMeshDataSize   hkdisplaymesh.cpp:68
-namespace f4m_141aaaef0 {
-struct Record_141aaaef0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    int value;
-};
-int hkDisplayMesh_getSeriaizedMeshDataSize(const Record_141aaaef0* record)
-{
-    return record->value;
-}
-}   // namespace f4m_141aaaef0
-
-// @f4 0x141aaaef0
-// hkDisplayMesh::getSeriaizedMeshData   hkdisplaymesh.cpp:73
-namespace f4m_141aaaf00 {
-// Stand-in for the class that owns hkDisplayMesh_getSeriaizedMeshData; its layout is not yet in the
-// shared headers. Only the slot this getter reads is meaningful here.
-class Unk142325120 {
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-
-    void* hkDisplayMesh_getSeriaizedMeshData();
-};
-
-// Returns the pointer stored at offset 0x78.
-void* Unk142325120::hkDisplayMesh_getSeriaizedMeshData()
-{
-    return unk78;
-}
-}   // namespace f4m_141aaaf00
 
 // @f4 0x141aaaf00
 // hkForwardingDisplayGeometryBuilder::buildDisplayGeometries   hkdisplaymesh.cpp:78

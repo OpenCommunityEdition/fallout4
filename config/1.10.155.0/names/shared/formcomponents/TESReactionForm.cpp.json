@@ -14,7 +14,6 @@
 "?op_delete@f4m_140165850@@YAXPEAX@Z": "??3@YAXPEAX@Z"
 },
 "3": {
-"??_7TESReactionForm@f4m_140165250@@6B@": "??_7TESReactionForm@@6B@",
 "??_R0?AVBaseFormComponent@f4m_1401652e0@@@8": "??_R0?AVBaseFormComponent@@@8",
 "??_R0?AVTESReactionForm@f4m_1401652e0@@@8": "??_R0?AVTESReactionForm@@@8",
 "?Allocate@MemoryManager@f4m_140165e20@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
@@ -59,13 +58,10 @@
 "?TESReactionForm_CopyComponent@TESReactionForm@f4m_1401652e0@@QEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESReactionForm@@UEAAXPEAVBaseFormComponent@@@Z",
 "?TESReactionForm_FreeReactionList@ItemList_140165e20@f4m_140165e20@@QEAAXXZ": "?FreeReactionList@TESReactionForm@@QEAAXXZ",
 "?TESReactionForm_FreeReactionList@TESReactionForm@f4m_1401652e0@@QEAAXXZ": "?FreeReactionList@TESReactionForm@@QEAAXXZ",
-"?TESReactionForm_GetFactionCombatRelation@f4m_140165ba0@@YAIPEAUObject@1@PEAX@Z": "?GetFactionCombatRelation@TESReactionForm@@QEAA?AW4FIGHT_REACTION@@PEAVTESForm@@@Z",
 "?TESReactionForm_GetHighestReaction@PriorityList@f4m_1401657b0@@QEAAHPEAPEAXP6A_NPEAX1@Z1@Z": "?GetHighestReaction@TESReactionForm@@QEAAHPEAPEAVTESForm@@P6A_NPEAV2@_J@Z2@Z",
 "?TESReactionForm_GetLowestReaction@RankedItemOwner@f4m_140165710@@QEAAHPEAPEAXP6A_NPEAX1@Z1@Z": "?GetLowestReaction@TESReactionForm@@QEAAHPEAPEAVTESForm@@P6A_NPEAV2@_J@Z2@Z",
-"?TESReactionForm_GetReaction@f4m_1401659e0@@YAIPEAUObject@1@PEAX@Z": "?GetReaction@TESReactionForm@@QEAAHPEAVTESForm@@@Z",
 "?TESReactionForm_LoadGame@ItemList_140165e20@f4m_140165e20@@QEAAXPEAUTESFile_140165e20@2@@Z": "?LoadGame@TESReactionForm@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESReactionForm_RemoveReactionItem@List_140165fd0@f4m_140165fd0@@QEAAXPEAX@Z": "?RemoveReactionItem@TESReactionForm@@IEAAXPEAUGROUP_REACTION@@@Z",
-"?TESReactionForm_ctor@f4m_140165250@@YAPEAVTESReactionForm@1@PEAV21@@Z": "??0TESReactionForm@@QEAA@XZ",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_1401652e0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_140165e20@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",

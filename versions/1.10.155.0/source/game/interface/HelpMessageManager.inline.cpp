@@ -4,6 +4,7 @@ class __declspec(dllexport) BGSMessage;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/helpmessagemanager.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -40,6 +41,7 @@ template bool ArrayEqualFunctor<HelpMessageManager::Data, BGSMessage const *>::o
 template bool ArrayEqualFunctor<HelpMessageManager::Data, BSFixedString>::operator()(HelpMessageManager::Data const &, BSFixedString const &) const;
 template unsigned int BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::Add(HelpMessageManager::Data const &);
 template unsigned int BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template struct Emit<unsigned int (HelpMessageManager::Data::*)() const, &HelpMessageManager::Data::QMessageConversionFailures>;
 template void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

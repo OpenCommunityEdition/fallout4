@@ -29,43 +29,6 @@ uint64_t hclOutputConvertOperator_ctor(uint8_t* a0)
 }
 }   // namespace f4m_141ec0f70
 
-// @f4 0x141ec0fd0
-// hclOutputConvertOperator::~hclOutputConvertOperator   hcloutputconvertoperatorcpu.cpp:21
-namespace f4m_141ec0fe0 {
-struct Member10
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10 k10;
-};
-extern void* DAT_142e858f8[];
-void hkStringPtr_dtor(void* apThis);
-extern void* DAT_142c4a7c0[];
-
-void hclOutputConvertOperator_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e858f8;
-	hkStringPtr_dtor(&apThis->k10);
-	apThis->pVtable = DAT_142c4a7c0;
-}
-}   // namespace f4m_141ec0fe0
-
-// @f4 0x141ec1010
-// hclOutputConvertOperator::spuElfsSupported   hcloutputconvertoperatorcpu.cpp:26
-namespace f4m_141ec1020 {
-class hclOutputConvertOperator;
-
-unsigned int hclOutputConvertOperator_spuElfsSupported(const hclOutputConvertOperator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141ec1020
-
 // @f4 0x141ec1020
 // hclOutputConvertOperator::spuSupported   hcloutputconvertoperatorcpu.cpp:31
 namespace f4m_141ec1030 {
@@ -107,28 +70,6 @@ hkBool hclInputConvertOperator::hclOutputConvertOperator_spuSupported() const {
     return true;
 }
 }   // namespace f4m_141ec1030
-
-// @f4 0x141ec1070
-// hclOutputConvertOperator::getBufferUsage   hcloutputconvertoperatorcpu.cpp:145
-namespace f4m_141ec1080 {
-class hclOutputConvertOperator;
-
-// src: RTTI (slot 7 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclOutputConvertOperator_getBufferUsage(hclOutputConvertOperator* object)
-{
-}
-}   // namespace f4m_141ec1080
-
-// @f4 0x141ec1080
-// hclOutputConvertOperator::getTransformSetUsage   hcloutputconvertoperatorcpu.cpp:150
-namespace f4m_141ec1090 {
-class hclOutputConvertOperator;
-
-// src: RTTI (slot 8 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclOutputConvertOperator_getTransformSetUsage(hclOutputConvertOperator* object)
-{
-}
-}   // namespace f4m_141ec1090
 
 // @f4 0x141ec1090
 // hclOutputConvertOperator::executeCpu   hcloutputconvertoperatorcpu.cpp:96

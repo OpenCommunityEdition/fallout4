@@ -1,25 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpWorldOperationUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
-class __declspec(dllexport) hkSimdFloat32;
-class __declspec(dllexport) hkReferencedObject;
+#include <xmmintrin.h>
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
+#include "havok/common/base/math/swepttransform/hkswepttransformf.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraint/data/hkpconstraintinfo.h"
 #endif
 
 #ifdef BETAVERSION
-#include "havok/common/base/container/localarray/hklocalbuffer.h"
-#include "havok/common/base/math/vector/hksimdfloat32.h"
-#include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
-#endif
-
-#ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkDeallocateStack<signed char>(signed char *, int);
-template hkFixedArray<signed char>::hkFixedArray();
-template hkPadSpu<signed char *>::hkPadSpu();
-template hkLocalBuffer<signed char>::~hkLocalBuffer();
-template void hkPadSpu<signed char *>::operator=(signed char *);
-template signed char & hkFixedArray<signed char>::operator[](int);
-template hkPadSpu<signed char *>::operator signed char *() const;
-template signed char * hkFixedArray<signed char>::begin();
-template signed char * hkPadSpu<signed char *>::val() const;
 #endif

@@ -14,8 +14,11 @@ class __declspec(dllexport) BGSModelMaterialSwap;
 class __declspec(dllexport) BGSPickupPutdownSounds;
 
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesfile.h"

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) State; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) StateData; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) StateBag; } }
 
 #include "scaleform/render/render_statebag.h"
 

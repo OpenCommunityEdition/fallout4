@@ -1054,20 +1054,6 @@ void lambda_6706071d_op_call(const char** a_prefix, BSFixedString* a_out)
 }
 }   // namespace f4m_14147c3e0
 
-// @f4 0x14147c4c0
-// <lambda_0c70862c6623060bf07c7a48bc3bf626>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14147c4d0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_0c70862c_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14147c4d0
-
 // @f4 0x14147c530
 // BSScript::Internal::CreateVarFromValue<TESObjectREFR>   bsscripttypetraitsobject.inl:44
 namespace f4m_14147c540 {
@@ -1310,33 +1296,6 @@ Variable BSScript_Internal_CreateVarFromValue(const void* form, IVirtualMachine*
     return result;
 }
 }   // namespace f4m_14147c540
-
-// @f4 0x14147c850
-// <lambda_8bdc900fae3982fda4d859ef60c115cb>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14147c860 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8bdc900f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14147c860
-
-// @f4 0x14147c870
-// <lambda_8bdc900fae3982fda4d859ef60c115cb>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14147c880 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_8bdc900f(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_14147c880
 
 // @f4 0x14147c8a0
 // BSScript::Internal::BindCObject<TESObjectREFR>   bsscripttypetraitsobject.inl:21
@@ -3222,32 +3181,6 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_a3690e09_Move(const ScriptArrayCal
 }
 }   // namespace f4m_14147f420
 
-// @f4 0x14147f4b0
-// std::_Func_impl<std::_Callable_obj<<lambda_80a2a17f893f4b761fa7dc30420eeb9f>,0>,BSTThreadScrapSTLAllocator<void>,void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,TESObje   functional:239
-namespace f4m_14147f4c0 {
-// src: reasoned name
-
-extern unsigned char DAT_143826a40[];
-
-void* std_Func_impl_Target_type()
-{
-    return DAT_143826a40;
-}
-}   // namespace f4m_14147f4c0
-
-// @f4 0x14147f4c0
-// std::_Func_impl<std::_Callable_obj<<lambda_a3690e0998d05cccf6e570d26a24dd84>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
-namespace f4m_14147f4d0 {
-// src: reasoned name
-
-extern unsigned char DAT_143826a80[];
-
-void* std_Func_impl_Target_type_2()
-{
-    return DAT_143826a80;
-}
-}   // namespace f4m_14147f4d0
-
 // @f4 0x14147f500
 // BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<<lambda_80a2a17f893f4b761fa7dc30420eeb9f>,0>,BSTThreadScrapSTLAllocator<void>,void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusi   bstscrapstlallocator.h:105
 namespace f4m_14147f510 {
@@ -3407,23 +3340,6 @@ void InitializeOnDistanceLessThanFixedString()
 }
 }   // namespace f4m_142adf060
 
-// @f4 0x142adf110
-// ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
-namespace f4m_142adf120 {
-class BSFixedString;
-
-extern BSFixedString sUserFlagConditional_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void ScriptShared_destroy_sUserFlagConditional();
-extern int atexit_f(void (*cleanup)());
-
-void ScriptShared_init_sUserFlagConditional()
-{
-    BSFixedString_ctor_2(&sUserFlagConditional_f, "conditional");
-    atexit_f(ScriptShared_destroy_sUserFlagConditional);
-}
-}   // namespace f4m_142adf120
-
 // @f4 0x142bfbbe0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bfbbf0 {
@@ -3481,14 +3397,3 @@ void BSFixedString_dtor(void *object);
 
 void destroy_sOnDistanceLessThanEvent() { BSFixedString_dtor(&sOnDistanceLessThanEvent_f); }
 }   // namespace f4m_142bfbca0
-
-// @f4 0x142bfbcd0
-// ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''
-namespace f4m_142bfbce0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUserFlagConditional_f;
-void BSFixedString_dtor(void *object);
-
-void ScriptShared_destroy_sUserFlagConditional() { BSFixedString_dtor(&sUserFlagConditional_f); }
-}   // namespace f4m_142bfbce0

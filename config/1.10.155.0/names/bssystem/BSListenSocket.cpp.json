@@ -1,24 +1,10 @@
 {
 "2": {
 "?Accept@BSListenSocket@f4m_141b678d0@@QEBA?AVBSSocketError@2@AEA_K@Z": "?Accept@BSListenSocket@@QEBA?AVBSSocketError@@AEA_K@Z",
-"?BSFixedString_ctor@f4m_141b677a0@@YAXPEAX@Z": "??0BSFixedString@@QEAA@XZ",
-"?BSFixedString_ctor_2@f4m_141b67820@@YA_K_K0@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSListenSocket_Bind@ListenSocket141b67b30@f4m_141b67b30@@QEAAXXZ": "?Bind@BSListenSocket@@IEBAXXZ",
 "?BSListenSocket_Bind@f4m_141b679a0@@YAXPEAUObject@1@@Z": "?Bind@BSListenSocket@@IEBAXXZ",
-"?BSListenSocket_Initialize@f4m_141b677a0@@YAXPEAUObject@1@@Z": "?Initialize@BSListenSocket@@IEAAXXZ",
-"?BSListenSocket_Initialize@f4m_141b67820@@YA_K_K@Z": "?Initialize@BSListenSocket@@IEAAXXZ",
-"?BSListenSocket_Initialize@f4m_141b678a0@@YAXPEAX@Z": "?Initialize@BSListenSocket@@IEAAXXZ",
 "?BSListenSocket_Initialize@f4m_141b679a0@@YAXPEAUObject@1@@Z": "?Initialize@BSListenSocket@@IEAAXXZ",
-"?BSListenSocket_Renew@f4m_141b678a0@@YAXPEAX@Z": "?Renew@BSListenSocket@@QEAAXXZ",
-"?BSListenSocket_ctor@f4m_141b677a0@@YAPEAUObject@1@PEAU21@GIII@Z": "??0BSListenSocket@@QEAA@GHHH@Z",
-"?BSListenSocket_ctor_2@f4m_141b67820@@YA_K_K0GIII@Z": "??0BSListenSocket@@QEAA@AEBVBSFixedString@@GHHH@Z",
 "?BSSocketError_NONE@f4m_141b678d0@@3VBSSocketError@1@A": "?NONE@BSSocketError@@2V1@B",
-"?BSSocket_Close@f4m_141b678a0@@YAXPEAX@Z": "?Close@BSSocket@@QEAAXXZ",
-"?BSSocket_Disconnect@f4m_141b678a0@@YAXPEAX@Z": "?Disconnect@BSSocket@@QEAAXXZ",
-"?BSSocket_ctor@f4m_141b677a0@@YAXXZ": "??0BSSocket@@IEAA@XZ",
-"?BSSocket_ctor@f4m_141b67820@@YA_KXZ": "??0BSSocket@@IEAA@XZ",
-"?DAT_142e10608@f4m_141b677a0@@3PAPEAXA": "??_7BSListenSocket@@6B@",
-"?DAT_142e10608@f4m_141b67820@@3PAEA": "??_7BSListenSocket@@6B@",
 "?FromPlatformCode@BSSocketError@f4m_141b678d0@@SA?AV12@H@Z": "?FromPlatformCode@BSSocketError@@SA?AV1@H@Z",
 "BSListenSocket_SetOptions": "?SetOptions@BSListenSocket@@IEBAXXZ"
 }

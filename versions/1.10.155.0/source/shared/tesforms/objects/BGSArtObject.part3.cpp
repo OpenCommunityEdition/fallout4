@@ -31,111 +31,6 @@ uint64_t BGSArtObject_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1402e52b0
 
-// @f4 0x1402e5330
-// BGSArtObject::~BGSArtObject   bgsartobject.cpp:49
-namespace f4m_1402e5340 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x60];
-	void** pVtable68;
-	void** pVtable70;
-	char pad78[0x10];
-	void** pVtable88;
-};
-extern void* DAT_142c6ec28[];
-extern void* DAT_142c6ef68[];
-extern void* DAT_142c6efb0[];
-extern void* DAT_142c6efd8[];
-void TESForm_ClearData(Object* apThis);
-void BGSModelMaterialSwap_dtor(void* apThis);
-void BGSKeywordForm_dtor(void* apThis);
-void TESBoundObject_dtor(Object* apThis);
-
-void BGSArtObject_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c6ec28;
-	apThis->pVtable68 = DAT_142c6ef68;
-	apThis->pVtable70 = DAT_142c6efb0;
-	apThis->pVtable88 = DAT_142c6efd8;
-	TESForm_ClearData(apThis);
-	BGSModelMaterialSwap_dtor(&apThis->pVtable88);
-	BGSKeywordForm_dtor(&apThis->pVtable68);
-	TESBoundObject_dtor(apThis);
-}
-}   // namespace f4m_1402e5340
-
-// @f4 0x1402e57c0
-// BGSArtObjectCloneTask::PollAvailableState   bgsartobject.cpp:154
-namespace f4m_1402e57d0 {
-// src: reasoned name
-struct Object {
-    char unknown000[0x34];
-    uint32_t state;
-    char unknown038[0x88];
-    void* owner;
-
-    bool BGSArtObjectCloneTask_PollAvailableState() const;
-};
-
-// True when the object has an owner and is in state 5.
-bool Object::BGSArtObjectCloneTask_PollAvailableState() const
-{
-    return owner && state == 5;
-}
-}   // namespace f4m_1402e57d0
-
-// @f4 0x1402e57e0
-// BGSArtObjectCloneTask::Create   bgsartobject.cpp:106
-namespace f4m_1402e57f0 {
-// The clone task created here is a reference-counted engine object whose first virtual
-// slot disposes of it when the last reference goes away.
-struct CloneTask {
-    virtual void dispose(int) = 0;
-
-    unsigned char reserved[0x28];
-    volatile long refCount;  // +0x30
-};
-
-struct CloneTaskSlot {
-    CloneTask* task;
-};
-
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern unsigned char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* object, uint32_t* state);
-void* MemoryManager_Allocate(void* allocator, uint32_t size, uint32_t alignment, bool aligned);
-void* BGSArtObjectCloneTask_ctor(void* object, void* source);
-void* QueuedFile_QueueMe(void* object);
-}
-
-// Creates a fresh clone task for source and installs it in the slot, releasing the
-// previous task when its last reference is dropped.  // src: RTTI (BGSArtObjectCloneTask)
-void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, void* source)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    void* created = MemoryManager_Allocate(&DAT_1438cc980, 0xd0, 0, false);
-    if (created)
-        created = BGSArtObjectCloneTask_ctor(created, source);
-
-    CloneTask* previous = slot->task;
-    if (previous != created) {
-        if (created)
-            _InterlockedIncrement(&reinterpret_cast<CloneTask*>(created)->refCount);
-        slot->task = static_cast<CloneTask*>(created);
-        if (previous) {
-            long remaining = _InterlockedDecrement(&previous->refCount);
-            if (remaining == 0)
-                previous->dispose(1);
-        }
-    }
-    return QueuedFile_QueueMe(slot->task);
-}
-}   // namespace f4m_1402e57f0
-
 // @f4 0x1402e5880
 // BGSArtObjectCloneTask::DoRequestHandles   bgsartobject.cpp:113
 namespace f4m_1402e5890 {
@@ -392,79 +287,6 @@ bool BGSArtObjectCloneTask::Process() throw()
 }
 }   // namespace f4m_1402e59c0
 
-// @f4 0x1402e5b70
-// <lambda_949c7b0e9a41811e6105e2fea11bd777>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402e5b80 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_949c7b0e_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402e5b80
-
-// @f4 0x1402e5cb0
-// <lambda_1be21d53dd2103241d643857121faae0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402e5cc0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1be21d53_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402e5cc0
-
-// @f4 0x1402e5d00
-// <lambda_1be21d53dd2103241d643857121faae0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402e5d10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1be21d53(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402e5d10
-
 // @f4 0x1402e5e10
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::ProcessBusyHandles<<lambda_52f0f12f19f67beb28c4d7062f4c51a5> >   bsqueuedresourcecollection.h:192
 namespace f4m_1402e5e20 {
@@ -710,31 +532,6 @@ uint32_t BSQueuedResourceCollection::BSQueuedResourceCollection_ProcessBusyHandl
 }
 }   // namespace f4m_1402e5f40
 
-// @f4 0x1402e65d0
-// BGSArtObject::`scalar deleting destructor'
-namespace f4m_1402e65e0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSArtObject_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSArtObject_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSArtObject_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1402e65e0
-
 // @f4 0x1402e6630
 // BGSArtObjectCloneTask::`scalar deleting destructor'
 namespace f4m_1402e6640 {
@@ -822,18 +619,6 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount(BSQueuedResourceCol
     return self->uiBusyCount;
 }
 }   // namespace f4m_1402e6b20
-
-// @f4 0x1429c0f30
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c0f40 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c0f40
 
 // @f4 0x1429c0f40
 // `anonymous namespace'::`dynamic initializer for 'sArtObjectFactory''   bgsartobject.cpp:36

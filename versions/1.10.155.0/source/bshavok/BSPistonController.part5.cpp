@@ -215,36 +215,6 @@ void BSPistonController::CopyMembers(BSPistonController* pDest, NiCloningProcess
 }
 }   // namespace f4m_141dce410
 
-// @f4 0x141dce500
-// BSPistonController::BSPistonController   bspistoncontroller.cpp:37
-namespace f4m_141dce510 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned char u30;
-};
-
-extern void* DAT_142e44978[];
-void NiCollisionObject_ctor(Object*, unsigned int);
-
-Object* BSPistonController_ctor(Object* apThis)
-{
-	NiCollisionObject_ctor(apThis, 0);
-	apThis->u30 = 1;
-	apThis->pVtable = DAT_142e44978;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	return apThis;
-}
-}   // namespace f4m_141dce510
-
 // @f4 0x141dceca0
 // BSPistonController::`scalar deleting destructor'
 namespace f4m_141dcecb0 {

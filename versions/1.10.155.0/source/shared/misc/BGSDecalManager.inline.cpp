@@ -21,6 +21,7 @@ class __declspec(dllexport) BGSDecalNode;
 class __declspec(dllexport) BSTempEffectGeometryDecal;
 namespace BSResource { struct __declspec(dllexport) FileID; }
 class __declspec(dllexport) BSShaderProperty;
+class __declspec(dllexport) NiTexture;
 class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) BSLightingShaderProperty;
 class __declspec(dllexport) BSGeometrySegmentData;
@@ -30,28 +31,37 @@ class __declspec(dllexport) NiTransform;
 struct __declspec(dllexport) hknpRayCastQueryResult;
 
 #include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/xprefsettings.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundaabb.h"
 #include "bsmain/bsmultiboundobb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "bsshader/shadowscenenode.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstmessagequeue.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
@@ -68,8 +78,11 @@ struct __declspec(dllexport) hknpRayCastQueryResult;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "gamebryo/gamebryoenums.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/bgsdecalmanager.h"
+#include "shared/misc/bgsdecalmanager.local.h"
 #include "shared/misc/bgsdecalnode.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tempeffects/bstempeffect.h"
@@ -86,7 +99,11 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Add<BSTempEffectScreenSpaceDecal *>(BSTempEffectScreenSpaceDecal *);
 template void BSTArray<BGSDecalEmitter *, BSTArrayHeapAllocator>::ConstructItems<BGSDecalEmitter *const &>(unsigned int, unsigned int, BGSDecalEmitter *const &);
+template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConstructItems<BSTempEffectScreenSpaceDecal *>(unsigned int, unsigned int, BSTempEffectScreenSpaceDecal *);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<DoAddDecal>(NiAVObject *, DoAddDecal &);
 template __m128 DirectX::XMVectorSwizzle<1, 0, 0, 0>(__m128 const &);
 template __m128 DirectX::XMVectorSwizzle<2, 2, 1, 1>(__m128 const &);
 template __m128 DirectX::XMVectorSwizzle<3, 3, 3, 2>(__m128 const &);
@@ -112,6 +129,7 @@ template BSTMessageQueue<BGSDecalManager::PendingSkinnedDecal>::BSTMessageQueue(
 template BSTSingletonSDM<BGSDecalManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSDecalManager, BSTSingletonSDMOpStaticBuffer<BGSDecalManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSDecalManager>::BSTSingletonSDMOpStaticBuffer();
+template ConcreteTempEffectFactory<BSTempEffectScreenSpaceDecal, 2>::ConcreteTempEffectFactory();
 template NiPointer<BGSDecalNode>::NiPointer(NiPointer<BGSDecalNode> const &);
 template NiPointer<BGSDecalNode>::NiPointer(BGSDecalNode *);
 template NiPointer<BSDeferredDecal::BSDFDecal>::NiPointer(BSDeferredDecal::BSDFDecal *);
@@ -142,6 +160,7 @@ template BSTMessageQueue<BGSDecalManager::PendingSkinnedDecal>::~BSTMessageQueue
 template BSTSingletonSDM<BGSDecalManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSDecalManager, BSTSingletonSDMOpStaticBuffer<BGSDecalManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSDecalManager>::~BSTSingletonSDMOpStaticBuffer();
+template ConcreteTempEffectFactory<BSTempEffectScreenSpaceDecal, 2>::~ConcreteTempEffectFactory();
 template NiPointer<BGSDecalNode>::~NiPointer();
 template NiPointer<BSDeferredDecal::BSDFDecal>::~NiPointer();
 template NiPointer<BSTempEffect>::~NiPointer();
@@ -216,7 +235,9 @@ template void BSTArray<BGSDecalEmitter *, BSTArrayHeapAllocator>::MoveItems(unsi
 template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template BGSDecalManager::PendingSkinnedDecal * BSTLocklessQueue::PtrMultiProdCons<BGSDecalManager::PendingSkinnedDecal, 256, 0>::Next();
+template bool BSTCommonStaticMessageQueue<BGSDecalManager::PendingSkinnedDecal, 128>::Pop(BGSDecalManager::PendingSkinnedDecal &);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSDecalManager::PendingSkinnedDecal, 256, 0>, BGSDecalManager::PendingSkinnedDecal, 128, 0>::Produce(BGSDecalManager::PendingSkinnedDecal *);
+template bool BSTCommonStaticMessageQueue<BGSDecalManager::PendingSkinnedDecal, 128>::Push(BGSDecalManager::PendingSkinnedDecal const &);
 template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::QAllocSize() const;
 template NiPointer<NiTexture> const & BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>::QData() const;
 template struct Emit<const BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> & (BGSDecalNode::*)() const, &BGSDecalNode::QDecalA>;
@@ -258,6 +279,5 @@ template BSTArrayConstIterator<NiPointer<BSTempEffect>> BSTArray<NiPointer<BSTem
 template BSTempEffect * NiPointer<BSTempEffect>::getPtr() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void ClearArray<BGSDecalEmitter, BSTArrayHeapAllocator>(BSTArray<BGSDecalEmitter *, BSTArrayHeapAllocator> &, bool);
 #endif

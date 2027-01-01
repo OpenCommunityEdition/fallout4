@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpBallAndSocketConstraintData;
 
+#include "havok/physics/constraint/data/ballandsocket/hkpballandsocketconstraintdata.h"
 #include "havok/source/physics/constraint/data/ballandsocket/hkpballandsocketconstraintdata.h"
 

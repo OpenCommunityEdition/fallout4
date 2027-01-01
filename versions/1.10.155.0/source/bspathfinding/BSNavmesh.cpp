@@ -19,6 +19,7 @@ bool BSNavmesh::RemoveTriangleFromGrid(unsigned short ausTriangleIndex) {
     return RemoveTrianglesFromGrid(ausTriangleIndex, ausTriangleIndex);
 }
 
-void BSNavmesh::GetTrianglesForAABB(const NiPoint3 &arLocStart, const NiPoint3 &arLocEnd, BSTArray<unsigned short, BSTArrayHeapAllocator> &arReturnArray) const {
+void BSNavmesh::GetTrianglesForAABB(const NiPoint3 &arLocStart, const NiPoint3 &arLocEnd,
+                                    BSTArray<unsigned short, BSTArrayHeapAllocator> &arReturnArray) const {
     MeshGrid.GetTriangleDataForAABB(arLocStart, arLocEnd, arReturnArray);
 }

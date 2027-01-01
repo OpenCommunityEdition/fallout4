@@ -56,32 +56,6 @@ bool hkbAttributeModifier_isValid(IndexList_141ecbe80* list, void* unused, void*
 }
 }   // namespace f4m_141ecbe80
 
-// @f4 0x141ecbec0
-// hkbAttributeModifier::modify   hkbattributemodifier.cpp:55
-namespace f4m_141ecbed0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x198];
-    void* m198; // +0x198
-};
-
-void hkbAttributeModifierUtils_modifyInternal(void*, void*);
-
-void hkbAttributeModifier_modify(void* apArg1, Object* apArg2)
-{
-    hkbAttributeModifierUtils_modifyInternal(apArg1, apArg2->m10->m198);
-}
-}   // namespace f4m_141ecbed0
-
 // @f4 0x141ecbee0
 // hkbAttributeModifier::hkbAttributeModifier   hkbattributemodifier.cpp:24
 namespace f4m_141ecbef0 {

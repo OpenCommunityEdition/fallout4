@@ -4,6 +4,9 @@ class __declspec(dllexport) DirectionalHitIndicatorResultEvent;
 struct __declspec(dllexport) HUDDirectionalHitIndicatorData;
 class __declspec(dllexport) HUDDirectionalHitIndicatorDataArray;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -12,11 +15,16 @@ class __declspec(dllexport) HUDDirectionalHitIndicatorDataArray;
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"

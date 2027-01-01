@@ -13,6 +13,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 #include "scaleform/gfx/as3/obj/media/as3_obj_media_soundloadercontext.h"
 #include "scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.h"
 #include "scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_media::ID3Info>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_media::ID3Info>);

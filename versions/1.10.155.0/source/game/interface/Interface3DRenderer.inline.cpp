@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Interface3DRenderer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
+class __declspec(dllexport) BSRenderPass;
 struct __declspec(dllexport) UIShaderColors;
 class __declspec(dllexport) ImageSpaceEffectScalableAmbientObscuranceCS;
 class __declspec(dllexport) BSDistantObjectInstanceRenderer;
@@ -8,8 +10,10 @@ class __declspec(dllexport) ImageSpaceManager;
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 class __declspec(dllexport) OldScreenEffectControl;
 class __declspec(dllexport) VatsEffectControl;
+class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) NiPick;
 class __declspec(dllexport) NiCamera;
+class __declspec(dllexport) BSShaderManager;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 
@@ -18,12 +22,15 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstscattertable.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsshader/bsdistantobjectinstancerenderer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsrenderpass.h"
+#include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/debrisinstancegroup.h"
 #include "bsshader/imagespaceeffecthudglass.h"
@@ -39,8 +46,13 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "scaleform/gfx/gfx_asmovierootbase.h"
+#include "scaleform/render/render_viewport.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
 #include "shared/misc/vatseffectcontrol.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#include "bsshader/shaders/bsimagespaceshaderhudglass.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -108,3 +120,8 @@ template BSTArrayIterator<UIShaderFXInfo> BSTArray<UIShaderFXInfo, BSTAlignedHea
 template BSTArrayConstIterator<UIShaderFXInfo> BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::begin() const;
 template BSTArrayIterator<NiPointer<BSGeometry>> BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<NiPointer<BSGeometry>> BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template BSImagespaceShaderHUDGlassCopy & mustDerefHelper::mustDerefT<BSImagespaceShaderHUDGlassCopy>(BSImagespaceShaderHUDGlassCopy *, char const *);
+template ImageSpaceEffectHUDGlass & mustDerefHelper::mustDerefT<ImageSpaceEffectHUDGlass>(ImageSpaceEffectHUDGlass *, char const *);
+#endif

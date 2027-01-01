@@ -133,6 +133,15 @@ def flags_of(config, name):
     return (flags_of(config, entry["base"]) if "base" in entry else []) + entry["flags"]
 
 
+def defines_of(config, source):
+    """Macros that only this source needs, as flags: config.json has them by the source's name, and they hold for its FILE.inline.cpp, too."""
+    if is_part(source):
+        return []
+    path = re.sub(r"\.inline(\.\w+)$", "", source)
+    entry = config.get("source_defines", {})
+    return ["/D" + x for x in entry.get(source) or entry.get(path) or next((entry[path + e] for e in (".cpp", ".cxx", ".c") if path + e in entry), [])]
+
+
 def flags_name(config, library, source):
     """The name of the flags of a file: its own, or those of its library. The parts are older code, with flags of their own."""
     if source in config["source_cflags"]:
@@ -262,7 +271,7 @@ def generate(chosen):
                     if obj not in made:
                         raw = []
                         for part in found:
-                            cl = command(config, build, flags_of(config, cflags[part]))
+                            cl = command(config, build, flags_of(config, cflags[part]) + defines_of(config, part))
                             out = part_path(version, part)
                             raw.append(out)
                             if out in made:

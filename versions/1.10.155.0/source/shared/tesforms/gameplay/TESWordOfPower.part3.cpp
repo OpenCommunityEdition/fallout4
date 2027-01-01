@@ -45,44 +45,6 @@ Object* TESWordOfPower_ctor(Object* apThis)
 }
 }   // namespace f4m_14055a6c0
 
-// @f4 0x14055a710
-// TESWordOfPower::~TESWordOfPower   teswordofpower.cpp:40
-namespace f4m_14055a720 {
-struct Member28
-{
-	char data[0x8];
-};
-
-struct Member30
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	void** pVtable20;
-	Member28 k28;
-	Member30 k30;
-};
-extern void* DAT_142cb1a48[];
-extern void* DAT_142cb1ca8[];
-void BSFixedStringCS_dtor(void* apThis);
-extern void* DAT_142c4bf38[];
-void TESForm_dtor(Object* apThis);
-
-void TESWordOfPower_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142cb1a48;
-	apThis->pVtable20 = DAT_142cb1ca8;
-	BSFixedStringCS_dtor(&apThis->k30);
-	BSFixedStringCS_dtor(&apThis->k28);
-	apThis->pVtable20 = DAT_142c4bf38;
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_14055a720
-
 // @f4 0x14055a760
 // TESWordOfPower::Load   teswordofpower.cpp:50
 namespace f4m_14055a770 {
@@ -321,50 +283,6 @@ bool TESWordOfPower::Load(TESFile* file)
     return true;
 }
 }   // namespace f4m_14055a770
-
-// @f4 0x14055ab20
-// TESWordOfPower::`scalar deleting destructor'
-namespace f4m_14055ab30 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// TESWordOfPower (src: RTTI)
-struct TESWordOfPower {
-    const void* const* vtable;
-    char unknown08[0x18];
-    const void* const* vtableTESFullName;
-    char member28[8];
-    char member30[8];
-};
-
-// src: RTTI vtable ??_7BaseFormComponent@@6B@
-extern const void* const DAT_142c4bf38[];
-// src: RTTI vtable ??_7TESWordOfPower@@6B@
-extern const void* const DAT_142cb1a48[];
-// src: RTTI vtable ??_7TESWordOfPower@@6BTESFullName@@@
-extern const void* const DAT_142cb1ca8[];
-void BSFixedStringCS_dtor(void* object);
-void TESForm_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the TESWordOfPower vtable)
-TESWordOfPower* TESWordOfPower_ScalarDeletingDestructor(TESWordOfPower* object, uint32_t flags)
-{
-    object->vtable = DAT_142cb1a48;
-    object->vtableTESFullName = DAT_142cb1ca8;
-    BSFixedStringCS_dtor(object->member30);
-    BSFixedStringCS_dtor(object->member28);
-    object->vtableTESFullName = DAT_142c4bf38;
-    TESForm_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14055ab30
 
 // @f4 0x14055abb0
 // ConcreteFormFactory<TESWordOfPower,122>::Create   tesform.h:210

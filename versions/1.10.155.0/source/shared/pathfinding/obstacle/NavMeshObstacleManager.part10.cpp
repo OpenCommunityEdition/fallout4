@@ -883,19 +883,6 @@ void NavMeshObstacleManager::OnDoorRemove(TESObjectREFR *apDoorRef) {
 }
 }   // namespace f4m_140757710
 
-// @f4 0x1407578c0
-// NavMeshObstacleManager::QueueUpdateAllObstacle   navmeshobstaclemanager.cpp:563
-namespace f4m_1407578d0 {
-struct UnkObject {
-    uint8_t unk00;
-    uint8_t unk01;
-};
-
-void NavMeshObstacleManager_QueueUpdateAllObstacle(UnkObject* self) {
-    self->unk01 = 1;
-}
-}   // namespace f4m_1407578d0
-
 // @f4 0x1407578d0
 // NavMeshObstacleManager::RemoveTasksForNavmesh   navmeshobstaclemanager.cpp:2479
 namespace f4m_1407578e0 {
@@ -2762,19 +2749,6 @@ bool ObstacleJobber_14075b1b0::QueueTask(ObstacleTaskData* task) {
 }
 }   // namespace f4m_14075b1b0
 
-// @f4 0x14075bc90
-// NavMeshObstacleManager::RemoveColObjHelper   navmeshobstaclemanager.cpp:333
-namespace f4m_14075bca0 {
-extern void* DAT_1458d0af8;
-void NavMeshObstacleManager_RemoveActivationListener(void*, void*);
-
-int NavMeshObstacleManager_RemoveColObjHelper(void* apArg1)
-{
-    NavMeshObstacleManager_RemoveActivationListener(DAT_1458d0af8, apArg1);
-    return 1;
-}
-}   // namespace f4m_14075bca0
-
 // @f4 0x14075bcc0
 // NavMeshObstacleManager::RemoveActivationListener   navmeshobstaclemanager.cpp:881
 namespace f4m_14075bcd0 {
@@ -3344,30 +3318,6 @@ void NavMeshObstacleManager_CheckNavMeshesVersusObstacle(void* unused, Holder** 
     }
 }
 }   // namespace f4m_14075d160
-
-// @f4 0x14075d1c0
-// NavMeshObstacleManagerAutoLock::NavMeshObstacleManagerAutoLock   navmeshobstaclemanager.cpp:2414
-namespace f4m_14075d1d0 {
-extern unsigned char DAT_145a06010[];
-void BSReadWriteLock_LockForRead(void*);
-
-void* NavMeshObstacleManagerAutoLock_ctor(void* apArg1)
-{
-    BSReadWriteLock_LockForRead(DAT_145a06010);
-    return apArg1;
-}
-}   // namespace f4m_14075d1d0
-
-// @f4 0x14075d1f0
-// NavMeshObstacleManagerAutoLock::~NavMeshObstacleManagerAutoLock   navmeshobstaclemanager.cpp:2420
-namespace f4m_14075d200 {
-extern uint8_t DAT_145a06010;
-void* BSReadWriteLock_UnlockRead(void*);
-
-void* NavMeshObstacleManagerAutoLock_dtor(void) {
-    return BSReadWriteLock_UnlockRead(&DAT_145a06010);
-}
-}   // namespace f4m_14075d200
 
 // @f4 0x14075d210
 // `anonymous namespace'::GetCurrentOrPendingNavmeshAndTask   navmeshobstaclemanager.cpp:125
@@ -4541,63 +4491,6 @@ __int64 __fastcall CheckObstacles3DFunctor_f(
 }
 }   // namespace f4m_14075e030
 
-// @f4 0x14075e4d0
-// `anonymous namespace'::ValidateTask   navmeshobstaclemanager.cpp:2218
-namespace f4m_14075e4e0 {
-// Same code as 0x142302720 (matched). Original name unknown.
-int ValidateTask_2(void* self) { return 1; }
-}   // namespace f4m_14075e4e0
-
-// @f4 0x14075e570
-// <lambda_396b34f18795962309827f2649cd5042>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14075e580 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_396b34f1_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14075e580
-
-// @f4 0x14075e790
-// <lambda_c214d74f8f759df8501cf17a367b75bc>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14075e7a0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c214d74f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14075e7a0
-
-// @f4 0x14075e7b0
-// <lambda_c214d74f8f759df8501cf17a367b75bc>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14075e7c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_c214d74f(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14075e7c0
-
 // @f4 0x14075e8b0
 // <lambda_7346a7c802300db5a6c197162b11d292>::operator()   navmeshobstaclemanager.inl:36
 namespace f4m_14075e8c0 {
@@ -5718,75 +5611,6 @@ void NavMeshObstacleManager_GatherObstaclesForReference(__int64 obj, unsigned ch
 }
 }   // namespace f4m_14075ffc0
 
-// @f4 0x1407608f0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,NiPointer<BSNavmeshReferenceObstacleArray>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllo   bstscattertable.h:962
-namespace f4m_140760900 {
-class MemoryManager;
-void BSTScatterTableBase_KillTable_5(int64_t a1,uint64_t a2,char a3);
-class MemoryManager {
-    friend void BSTScatterTableBase_KillTable_5(int64_t a1,uint64_t a2,char a3);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
-
-extern uint8_t DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-uint8_t ClearObstaclesFtor_op_call(uint64_t, uint32_t, uint32_t *);
-
-inline uint32_t decref_17(int64_t * v1, int64_t * v2)
-{
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
-    if (count == 0) {
-        (*(void (**)(int64_t *))(*v2 + 8))(v2);
-    }
-    return count;
-}
-
-void BSTScatterTableBase_KillTable_5(int64_t a1,uint64_t a2,char a3)
-{
-    int64_t *v1;
-    int64_t *v2;
-    uint8_t *v3;
-    int v4;
-    uint32_t *v5;
-
-    v5 = *(uint32_t **)(a1 + 0x20);
-    if (v5 != (uint32_t *)0x0) {
-        v4 = *(int *)(a1 + 4);
-        while (v4 != 0) {
-            v4 = v4 + -1;
-            if (*(int64_t *)(v5 + 4) != 0) {
-                ClearObstaclesFtor_op_call(a2,*v5,v5 + 2);
-                v2 = *(int64_t **)(v5 + 2);
-                *(uint64_t *)(v5 + 4) = 0;
-                if (v2 != (int64_t *)0x0) {
-                    v1 = v2 + 1;
-                    decref_17(v1, v2);
-                }
-            }
-            v5 = v5 + 6;
-        }
-        if (a3 != '\0') {
-            v3 = *(uint8_t **)(a1 + 0x20);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager::UpdateInitState((char *)(&DAT_1438cc980), (uint32_t *)&DAT_1438cce00);
-            }
-            ((MemoryManager *)((uint8_t *)&DAT_1438cc980))->Deallocate((void *)(v3), false);
-            *(uint32_t *)(a1 + 4) = 0;
-            *(uint64_t *)(a1 + 0x20) = 0;
-        }
-    }
-    else {
-        *(uint32_t *)(a1 + 4) = 0;
-    }
-    *(uint32_t *)(a1 + 8) = *(uint32_t *)(a1 + 4);
-    *(uint32_t *)(a1 + 0xc) = *(uint32_t *)(a1 + 4);
-    return;
-}
-}   // namespace f4m_140760900
-
 // @f4 0x1407615b0
 // BSVisit::TraverseScenegraphNPCollision<<lambda_ba8eb63499612935aea6af78ca4414e6> >   bsnodevisitation.h:241
 namespace f4m_1407615c0 {
@@ -6508,25 +6332,6 @@ uint32_t ClearObstaclesFtor_op_call(void* unused1, void* unused2, GroupList** li
 }
 }   // namespace f4m_140762cb0
 
-// @f4 0x140762d80
-// `anonymous namespace'::DebugTextPrinterFunctor::operator()   navmeshobstaclemanager.cpp:2304
-namespace f4m_140762d90 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-void ObstacleTaskData_PrintDebugText(unsigned __int64, unsigned int, unsigned __int64);
-
-unsigned int DebugTextPrinterFunctor_op_call_2(Object* apThis, void*, unsigned __int64 auiArg2)
-{
-	ObstacleTaskData_PrintDebugText(auiArg2, 0, apThis->u0);
-	return 1;
-}
-}   // namespace f4m_140762d90
-
 // @f4 0x140763040
 // hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<NavMeshObstacleManager,void (__cdecl NavMeshObstacleManager::*)(hknpEventHandlerInput const &,hknpEvent const &)>::`scalar deleti
 namespace f4m_140763050 {
@@ -7007,19 +6812,6 @@ extern "C" int hkSignal2_MemberSlot_matchMethod_2(FUN_1403df2a0_Self* self, FUN_
 }
 }   // namespace f4m_1407664d0
 
-// @f4 0x142a64d50
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a64d60 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a64d60
-
 // @f4 0x142a64d60
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a64d70 {
@@ -7095,99 +6887,6 @@ void init_UpdateLock()
     BSReadWriteLock_ctor(&DAT_145a06010);
 }
 }   // namespace f4m_142a64e30
-
-// @f4 0x142a64ef0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a64f00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a64f00
-
-// @f4 0x142a64f10
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a64f20 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a64f20
-
-// @f4 0x142a650f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a65100 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a65100
-
-// @f4 0x142a65110
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a65120 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a65120
-
-// @f4 0x142a65130
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a65140 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a06064;
-extern float DAT_145a06068;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a06064 = fBS2HkScaleSC_f;
-    DAT_145a06068 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a65140
-
-// @f4 0x142a65160
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a65170 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a06054;
-extern float DAT_145a06058;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a06054 = fHk2BSScaleSC;
-    DAT_145a06058 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a65170
-
-// @f4 0x142bbdce0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bbdcf0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bbdcf0
 
 // @f4 0x142bbdcf0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

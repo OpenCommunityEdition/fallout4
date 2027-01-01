@@ -1,22 +1,32 @@
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 
 NiPSysModifierCtlr::NiPSysModifierCtlr(const BSFixedString &kModifierName) {
     m_pkModifier = 0;
-    m_kModifierName = kModifierName;
+    SetModifierName(kModifierName);
 }
 
 NiPSysModifierCtlr::NiPSysModifierCtlr() {
     m_pkModifier = 0;
 }
 
+NiPSysModifierCtlr::~NiPSysModifierCtlr() {}
+
 void NiPSysModifierCtlr::HandleReset() {
 }
 
-const char * NiPSysModifierCtlr::GetCtlrID() {
+const char *NiPSysModifierCtlr::GetCtlrID() {
     return m_kModifierName.QString();
+}
+
+void NiPSysModifierCtlr::CopyMembers(NiPSysModifierCtlr *pkDest, NiCloningProcess &kCloning) {
+    NiSingleInterpController::CopyMembers(pkDest, kCloning);
+    pkDest->SetModifierName(m_kModifierName);
 }
 
 void NiPSysModifierCtlr::LoadBinary(NiStream &kStream) {
@@ -38,4 +48,18 @@ bool NiPSysModifierCtlr::RegisterStreamables(NiStream &kStream) {
 void NiPSysModifierCtlr::SaveBinary(NiStream &kStream) {
     NiSingleInterpController::SaveBinary(kStream);
     kStream.SaveFixedString(m_kModifierName);
+}
+
+bool NiPSysModifierCtlr::IsEqual(NiObject *pkObject) {
+    if (!NiSingleInterpController::IsEqual(pkObject))
+        return false;
+    if ((m_pkModifier && !static_cast<NiPSysModifierCtlr *>(pkObject)->m_pkModifier) || (!m_pkModifier
+        && static_cast<NiPSysModifierCtlr *>(pkObject)->m_pkModifier))
+        return false;
+    if (m_pkModifier && static_cast<NiPSysModifierCtlr *>(pkObject)->m_pkModifier
+        && !m_pkModifier->IsEqual(static_cast<NiPSysModifierCtlr *>(pkObject)->m_pkModifier))
+        return false;
+    if (operator!=(m_kModifierName, static_cast<NiPSysModifierCtlr *>(pkObject)->m_kModifierName))
+        return false;
+    return true;
 }

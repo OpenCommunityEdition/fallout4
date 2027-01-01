@@ -2,17 +2,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7680
-// hkFloat16::staticClass   hkbasetypesreflection.cpp:88
-namespace f4m_141de7690 {
-extern unsigned char hkFloat16Class_f[];
-
-void* hkFloat16_staticClass()
-{
-    return hkFloat16Class_f;
-}
-}   // namespace f4m_141de7690
-
 // @f4 0x141de7690
 // cleanupLoadedObjecthkFloat16   hkbasetypesreflection.cpp:95
 namespace f4m_141de76a0 {

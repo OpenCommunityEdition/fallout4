@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8dd0
-// hkpVelocityConstraintMotor::staticClass   hkpvelocityconstraintmotorreflection.cpp:62
-namespace f4m_141de8de0 {
-extern unsigned char hkpVelocityConstraintMotorClass_f[];
-
-void* hkpVelocityConstraintMotor_staticClass()
-{
-    return hkpVelocityConstraintMotorClass_f;
-}
-}   // namespace f4m_141de8de0
-
 // @f4 0x141de8de0
 // finishLoadedObjecthkpVelocityConstraintMotor   hkpvelocityconstraintmotorreflection.cpp:69
 namespace f4m_141de8df0 {

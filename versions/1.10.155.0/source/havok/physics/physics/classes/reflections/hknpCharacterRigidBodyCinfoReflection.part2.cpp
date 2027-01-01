@@ -3,17 +3,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x1419c81e0
-// hknpCharacterRigidBodyCinfo::staticClass   hknpcharacterrigidbodycinforeflection.cpp:265
-namespace f4m_1419c81f0 {
-extern unsigned char hknpCharacterRigidBodyCinfoClass_f[];
-
-void* hknpCharacterRigidBodyCinfo_staticClass()
-{
-    return hknpCharacterRigidBodyCinfoClass_f;
-}
-}   // namespace f4m_1419c81f0
-
 // @f4 0x1419c81f0
 // finishLoadedObjecthknpCharacterRigidBodyCinfo   hknpcharacterrigidbodycinforeflection.cpp:272
 namespace f4m_1419c8200 {

@@ -5,6 +5,7 @@ class __declspec(dllexport) hkbExpressionCondition;
 
 #include "havok/behavior/behavior/condition/expression/hkbexpressioncondition.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/condition/hkbcondition.h"
 #include "havok/source/behavior/behavior/utils/hkbcompiledexpressionset.h"
 #include "havok/source/common/base/types/hkrefptr.h"

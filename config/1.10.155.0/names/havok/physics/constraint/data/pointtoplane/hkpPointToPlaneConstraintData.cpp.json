@@ -15,12 +15,9 @@
 "?DAT_143828630@f4m_141930810@@3PAMA": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
 "?DAT_143828640@f4m_141930810@@3PAMA": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
 "?getRuntimeInfo@hkpPointToPlaneConstraintData@f4m_141930cb0@@QEBAXUhkBool@2@AEAURuntimeInfo@2@@Z": "?getRuntimeInfo@hkpPointToPlaneConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
-"?getType@hkpPointToPlaneConstraintData@f4m_141930c10@@UEBAHXZ": "?getType@hkpPointToPlaneConstraintData@@UEBAHXZ",
 "?hkRotationf_isOrthonormal@f4m_141930c20@@YAEPEAXM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
-"?hkpConstraintData_getConstraintInfoUtil@f4m_141930c90@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
 "?hkpPointToPlaneConstraintData_Atoms_ctor@f4m_141930cd0@@YAPEAUObject@1@PEAU21@@Z": "??0Atoms@hkpPointToPlaneConstraintData@@QEAA@XZ",
 "?hkpPointToPlaneConstraintData_ctor@f4m_141930810@@YAPEAXPEAX@Z": "??0hkpPointToPlaneConstraintData@@QEAA@XZ",
-"?hkpPointToPlaneConstraintData_getConstraintInfo@f4m_141930c90@@YAXPEAUObject@1@PEAX@Z": "?getConstraintInfo@hkpPointToPlaneConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
 "?hkpPointToPlaneConstraintData_isValid@f4m_141930c20@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "?isValid@hkpPointToPlaneConstraintData@@UEBA?AVhkBool@@XZ",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

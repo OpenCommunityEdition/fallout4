@@ -31,8 +31,7 @@ About a thousand functions of libpng, PCRE, expat, nvapi and DirectX were built 
 
 ## Large classes on Linux
 
-wibo 1.3.0 ends without a message when a class has more than about 1,000 methods, as `Actor` does. The compiler reserves a buffer and makes more of it usable in an exception
-handler, and wibo does not deliver such faults. [`tools/wibo/commit-on-fault.patch`](../tools/wibo/commit-on-fault.patch) solves this in wibo's `src/heap.cpp`. Apply it to the
-source of version 1.3.0, build it as its README says (`docker build --platform linux/386 --target export --output out .`), and set `WIBO` to the
-full path of `out/wibo` before you run `bootstrap.py`.
-The compiled code is the same as on Windows, where none of this is needed.
+wibo 1.3.0 ends without a message for some files: those with a class of more than about 1,000 methods, such as `Actor`, and those for which the compiler throws and catches an
+exception of its own, as it does for `d3d11.h`. [`tools/wibo/exceptions.patch`](../tools/wibo/exceptions.patch) adds both to wibo: memory that is committed when it is touched, and
+structured exception handling. Apply it to the source of version 1.3.0, build it with `docker build --platform linux/386 --target export --output out .`, and set `WIBO` to the full
+path of `out/wibo` before you run `bootstrap.py`. The compiled code is the same as on Windows, where none of this is needed.

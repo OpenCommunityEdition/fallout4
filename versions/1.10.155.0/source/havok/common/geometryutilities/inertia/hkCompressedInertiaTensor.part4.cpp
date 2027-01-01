@@ -206,31 +206,6 @@ void hkCompressedMassProperties::unpack(hkMassProperties& props) const // src: P
 }
 }   // namespace f4m_14174e640
 
-// @f4 0x14174e830
-// hkMatrix3UtilImpl<float>::_getDiagonal   hkmatrix3util.inl:154
-namespace f4m_14174e840 {
-extern __declspec(align(16)) const float DAT_142dc3ea0[4];
-extern __declspec(align(16)) const float DAT_142dc3ec0[4];
-
-void hkMatrix3UtilImpl_getDiagonal(const __m128* src, __m128* dst)
-{
-    __m128 v0 = src[0];
-    dst[0] = v0;
-
-    __m128 mask0 = _mm_load_ps(DAT_142dc3ea0);
-    __m128 v1 = _mm_and_ps(src[1], mask0);
-    mask0 = _mm_andnot_ps(mask0, v0);
-    v1 = _mm_or_ps(v1, mask0);
-    dst[0] = v1;
-
-    __m128 mask1 = _mm_load_ps(DAT_142dc3ec0);
-    __m128 v2 = _mm_and_ps(src[2], mask1);
-    mask1 = _mm_andnot_ps(mask1, v1);
-    v2 = _mm_or_ps(v2, mask1);
-    dst[0] = v2;
-}
-}   // namespace f4m_14174e840
-
 // @f4 0x14174e880
 // hkPackedVector3::unpack   hkpackedvector3.h:39
 namespace f4m_14174e890 {

@@ -6,13 +6,25 @@ class __declspec(dllexport) HUDMarkerData;
 
 #include <memory>
 #include <xmemory0>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsstring.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxdisplayobject.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudcompassmarker.h"
 #include "game/interface/hud/hudmarkerdata.h"
+#include "game/interface/uiutils.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template BSGFxDisplayObject * std::addressof<BSGFxDisplayObject>(BSGFxDisplayObject &);
 template std::default_delete<BSGFxDisplayObject> && std::forward<std::default_delete<BSGFxDisplayObject>>(std::default_delete<BSGFxDisplayObject> &);
@@ -49,5 +61,6 @@ template BSGFxDisplayObject * std::unique_ptr<BSGFxDisplayObject, std::default_d
 template void std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::reset(BSGFxDisplayObject *);
 
 #ifdef BETAVERSION
+template BSGFxDisplayObject & mustDerefHelper::mustDerefT<BSGFxDisplayObject>(BSGFxDisplayObject *, char const *);
 template BSGFxDisplayObject * std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::get() const;
 #endif

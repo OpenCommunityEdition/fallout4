@@ -2,10 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bscore/bstarray.h"
-#include "bsmain/bsqueuedresourcecollection.h"
-#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstpointerandflags.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/nonmorphfacemanagement.local.h"
 
 template BSTArrayConstIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::BSTArrayConstIterator(BSAnimationGraphManager::DependentManagerSmartPtr const *);
 template BSTArrayIterator<BSAnimationGraphManager::DependentManagerSmartPtr>::BSTArrayIterator(BSAnimationGraphManager::DependentManagerSmartPtr *);

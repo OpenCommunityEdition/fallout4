@@ -57,54 +57,6 @@ extern "C" void BGSAudioMonitors_InitSDM()
 }
 }   // namespace f4m_140832260
 
-// @f4 0x140832330
-// BGSAudioMonitors::KillSDM   bgsaudiomonitors.cpp:76
-namespace f4m_140832340 {
-struct RegistrationContext;
-struct ResourceRegistry;
-
-struct RegistryDispatch
-{
-    void (*otherOperations[10])();
-    void (*update)(ResourceRegistry* registry, uint32_t id);
-};
-
-struct ResourceRegistry
-{
-    const RegistryDispatch* dispatch;
-
-    void Update(uint32_t id)
-    {
-        dispatch->update(this, id);
-    }
-};
-
-extern bool DAT_145a58fa0;
-extern bool DAT_14374c9f0;
-extern uint32_t DAT_14374c9a8;
-extern uint32_t DAT_14374c9ac;
-extern uint32_t DAT_14374c9b0;
-
-RegistrationContext* BSAudioManager_QInstance();
-ResourceRegistry* BSAudioManager_QPlatformInstance();
-
-void BGSAudioMonitors_KillSDM()
-{
-    if (DAT_145a58fa0)
-    {
-        BSAudioManager_QInstance();
-        ResourceRegistry* registry = BSAudioManager_QPlatformInstance();
-        if (DAT_14374c9f0)
-        {
-            registry->Update(DAT_14374c9a8);
-            registry->Update(DAT_14374c9ac);
-        }
-        registry->Update(DAT_14374c9b0);
-        DAT_145a58fa0 = false;
-    }
-}
-}   // namespace f4m_140832340
-
 // @f4 0x1408323a0
 // BGSAudioMonitors::Update   bgsaudiomonitors.cpp:93
 namespace f4m_1408323b0 {
@@ -141,53 +93,6 @@ void BGSAudioMonitors_Update(float fade) {
     }
 }
 }   // namespace f4m_1408323b0
-
-// @f4 0x140832460
-// BGSAudioMonitors::QAudioRumbleEnabled   bgsaudiomonitors.cpp:111
-namespace f4m_140832470 {
-extern uint8_t DAT_14374c9f0;
-
-uint32_t BGSAudioMonitors_QAudioRumbleEnabled()
-{
-    return DAT_14374c9f0;
-}
-}   // namespace f4m_140832470
-
-// @f4 0x140832470
-// BGSAudioMonitors::QSmallRumbleMonitor   bgsaudiomonitors.cpp:115
-namespace f4m_140832480 {
-extern uint32_t DAT_14374c9a8;  // a 32-bit setting or counter
-
-// src: reasoned name (one instance of a value getter). Returns the value.
-uint32_t BGSAudioMonitors_QSmallRumbleMonitor()
-{
-    return DAT_14374c9a8;
-}
-}   // namespace f4m_140832480
-
-// @f4 0x140832480
-// BGSAudioMonitors::QBigRumbleMonitor   bgsaudiomonitors.cpp:119
-namespace f4m_140832490 {
-extern uint32_t DAT_14374c9ac;  // a 32-bit setting or counter
-
-// src: reasoned name (one instance of a value getter). Returns the value.
-uint32_t BGSAudioMonitors_QBigRumbleMonitor()
-{
-    return DAT_14374c9ac;
-}
-}   // namespace f4m_140832490
-
-// @f4 0x140832490
-// BGSAudioMonitors::QSidechainMonitor   bgsaudiomonitors.cpp:123
-namespace f4m_1408324a0 {
-extern uint32_t DAT_14374c9b0;  // a 32-bit setting or counter
-
-// src: reasoned name (one instance of a value getter). Returns the value.
-uint32_t BGSAudioMonitors_QSidechainMonitor()
-{
-    return DAT_14374c9b0;
-}
-}   // namespace f4m_1408324a0
 
 // @f4 0x1408324a0
 // BGSAudioMonitors::QSmallRumbleLevel   bgsaudiomonitors.cpp:131

@@ -852,51 +852,6 @@ uint8_t* GFx_StaticTextCharacter_CreateTextHighlighter(StaticTextCharacter1422ff
 }
 }   // namespace f4m_1422ff400
 
-// @f4 0x1422ff480
-// Scaleform::GFx::StaticTextDef::DefPointTestLocal   gfx_statictext.cpp:232
-namespace f4m_1422ff490 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	float f0;
-	float f4;
-};
-
-struct Object
-{
-	char pad00[0x20];
-	float f20;
-	float f24;
-	float f28;
-	float f2c;
-};
-
-
-
-unsigned char GFx_StaticTextDef_DefPointTestLocal(Object* apThis, Arg1* apArg1)
-{
-	float v0 = apArg1->f0;
-	if (apThis->f28 >= v0)
-	{
-	if (v0 >= apThis->f20)
-	{
-	float v1 = apThis->f2c;
-	float v2 = apArg1->f4;
-	if (v1 >= v2)
-	{
-	if (v2 >= apThis->f24)
-	{
-	return 1;
-	}
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_1422ff490
-
 // @f4 0x1422ff4c0
 // Scaleform::ConstructorMov<Scaleform::GFx::StaticTextSnapshotData::CharRef>::Destruct   sf_allocator.h:359
 namespace f4m_1422ff4d0 {
@@ -1477,13 +1432,6 @@ extern "C" float GFx_StaticTextRecord_GetCumulativeAdvance(FUN_1422ff980_Struct*
     return sum;
 }
 }   // namespace f4m_1422ff980
-
-// @f4 0x1422ff9b0
-// Scaleform::GFx::StaticTextCharacter::GetMatrix   gfx_statictext.cpp:433
-namespace f4m_1422ff9c0 {
-struct Obj { char m_pad[1]; };
-Obj* GFx_StaticTextCharacter_GetMatrix(Obj* self) { return (Obj*)((char*)self + 0xa0); }
-}   // namespace f4m_1422ff9c0
 
 // @f4 0x1422ffa40
 // Scaleform::GFx::StaticTextSnapshotData::GetSelectedText   gfx_statictext.cpp:614
@@ -2397,37 +2345,6 @@ void GFxArrayData1423010c0::ResizeNoConstruct(const void* heapAddr, uint64_t new
     size = newSize;
 }
 }   // namespace f4m_1423010c0
-
-// @f4 0x1423013f0
-// Scaleform::GFx::StaticTextSnapshotData::SetSelectColor   gfx_statictext.cpp:806
-namespace f4m_142301400 {
-// permuter: matched under flags: /O2 /GS /MD /GR
-
-extern void Text_Highlighter_SetSelectColor(uint64_t, uint64_t);
-
-void GFx_StaticTextSnapshotData_SetSelectColor(int64_t *argument1,uint32_t *argument2)
-{
-  int64_t value1;
-  int64_t value3;
-  uint64_t value2;
-
-  value2 = 0;
-  *(uint32_t *)(argument1 + 4) = *argument2;
-  if ((uint64_t)argument1[1] > 0) {
-    value3 = 0;
-    do {
-      int64_t * __restrict ptr = (int64_t *)(*argument1 + value3);
-      value1 = *(int64_t *)(*ptr + 0x170);
-      if (value1 != 0) {
-        Text_Highlighter_SetSelectColor((uint64_t)(value1), (uint64_t)(argument1 + 4));
-      }
-      value2 = value2 + 1;
-      value3 = 0x10 + value3;
-    } while (value2 < (uint64_t)argument1[1]);
-  }
-  return;
-}
-}   // namespace f4m_142301400
 
 // @f4 0x142301460
 // Scaleform::GFx::StaticTextSnapshotData::SetSelected   gfx_statictext.cpp:763

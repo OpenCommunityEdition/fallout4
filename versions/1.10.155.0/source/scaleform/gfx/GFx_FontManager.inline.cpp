@@ -1,11 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_FontManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) FontHandle; } } }
+namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) FontManagerBase; } } }
+
 #include "scaleform/gfx/gfx_fontlib.h"
 #include "scaleform/gfx/gfx_fontmanager.h"
 #include "scaleform/gfx/gfx_fontresource.h"
 #include "scaleform/gfx/gfx_loader.h"
+#include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_msgformat.h"
@@ -23,6 +28,10 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 template unsigned __int64 Scaleform::Format<char const *, char const *>(Scaleform::MsgFormat::Sink const &, char const *, char const *const &, char const *const &);
 template unsigned __int64 Scaleform::Format<char const *, char const *, Scaleform::String>(Scaleform::MsgFormat::Sink const &, char const *, char const *const &, char const *const &, Scaleform::String const &);
 template void Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Remove<Scaleform::GFx::FontHandle *>(Scaleform::GFx::FontHandle *const &);
+template Scaleform::Array<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2, Scaleform::ArrayDefaultPolicy>::Array();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
 template Scaleform::HashSet<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::HashSet();
 template Scaleform::HashSet<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::HashSet();
 template Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::HashSetBase();
@@ -34,6 +43,9 @@ template Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform:
 template Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::ConstIterator::ConstIterator(Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>> const *, __int64);
 template Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Iterator::Iterator(Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>> const *, __int64);
 template Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::Iterator::Iterator(Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>> const *, __int64);
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::HashSet<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::~HashSet();
 template Scaleform::HashSet<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::~HashSet();
 template Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::~HashSetBase();
@@ -63,6 +75,7 @@ template Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHash
 template void Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::CheckExpand(void *);
 template void Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Clear();
 template void Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::Clear();
+template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>>::DestructArray(Scaleform::Ptr<Scaleform::GFx::MovieDataDef> *, unsigned __int64);
 template Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp> & Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::E(unsigned __int64);
 template Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp> const & Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::E(unsigned __int64) const;
 template Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Iterator Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::End();
@@ -72,6 +85,7 @@ template void Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr
 template unsigned __int64 Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::GetCachedHash(unsigned __int64) const;
 template struct Emit<Scaleform::GFx::FontResource * (Scaleform::GFx::FontLib::FontResult::*)() const, &Scaleform::GFx::FontLib::FontResult::GetFontResource>;
 template struct Emit<Scaleform::GFx::MovieDef * (Scaleform::GFx::FontLib::FontResult::*)() const, &Scaleform::GFx::FontLib::FontResult::GetMovieDef>;
+template struct Emit<unsigned int (Scaleform::GFx::FontMap::MapEntry::*)() const, &Scaleform::GFx::FontMap::MapEntry::GetOverridenFlags>;
 template Scaleform::GFx::FontLib * Scaleform::Ptr<Scaleform::GFx::FontLib>::GetPtr() const;
 template Scaleform::GFx::FontMap * Scaleform::Ptr<Scaleform::GFx::FontMap>::GetPtr() const;
 template Scaleform::GFx::FontProvider * Scaleform::Ptr<Scaleform::GFx::FontProvider>::GetPtr() const;
@@ -84,3 +98,4 @@ template bool Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCas
 template bool Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::IsEndOfChain() const;
 template void Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Iterator::Remove();
 template void Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::SetCachedHash(unsigned __int64);
+template struct Emit<unsigned int (Scaleform::GFx::FontMap::MapEntry::*)(unsigned int), &Scaleform::GFx::FontMap::MapEntry::UpdateFontFlags>;

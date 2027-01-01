@@ -5,14 +5,18 @@ class __declspec(dllexport) hkAabb;
 class __declspec(dllexport) hkMatrix4f;
 #endif
 
+#include <xmmintrin.h>
 #include "havok/common/base/algorithm/collide/1axissweep/hk1axissweep.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -22,7 +26,6 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #endif
 
@@ -33,6 +36,11 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
 template hk1AxisSweep::AabbInt * hkMemoryAllocator::_bufAlloc<hk1AxisSweep::AabbInt>(int &);
 template hkRadixSort::SortData32 * hkMemoryAllocator::_bufAlloc<hkRadixSort::SortData32>(int &);
 template weldVerticesVirtualNs::VertexRef * hkMemoryAllocator::_bufAlloc<weldVerticesVirtualNs::VertexRef>(int &);
@@ -152,11 +160,6 @@ template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::swap(hkAr
 template void hkArray<hkVector4f, hkContainerHeapAllocator>::swap(hkArray<hkVector4f, hkContainerHeapAllocator> &);
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-float (*phkMath_fabs)(const float) = &hkMath::fabs;
-__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
 template hkSimdFloat32 const hkSimdFloat32::getConstant<22>();
 template hkVector4f & hkArray<hkVector4f, hkContainerTempAllocator>::expandOne();
 #endif

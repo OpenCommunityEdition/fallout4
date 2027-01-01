@@ -20,5 +20,6 @@ bool TESModel::IsModelChunk(CHUNK_ID aChunk) {
 
 void TESModel::LoadModelChildDataChunk(TESModel *apModel, TESFile *apFile) {
     if (apModel)
-        LoadModelChildDataChunkIntoArrays(apModel->pTexturesA, apModel->uiNumTextures, apModel->uiNumTexturesSRGB, apModel->pAddonsA, apModel->uiNumAddons, apModel->pMaterialsA, apModel->NumMaterials, apFile);
+        LoadModelChildDataChunkIntoArrays(apModel->pTexturesA, apModel->uiNumTextures, apModel->uiNumTexturesSRGB, apModel->pAddonsA,
+            apModel->uiNumAddons, apModel->pMaterialsA, apModel->NumMaterials, apFile);
 }

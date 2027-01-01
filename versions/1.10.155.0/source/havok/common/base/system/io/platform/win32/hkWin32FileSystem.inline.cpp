@@ -1,15 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkWin32FileSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkStringBuf;
 namespace hkUtf8 { class __declspec(dllexport) Utf8FromWide; }
 namespace hkUtf8 { class __declspec(dllexport) WideFromUtf8; }
-class __declspec(dllexport) hkStringBuf;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringbuf.h"
 #include "havok/common/base/container/string/hkutf8.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/system/io/platform/win32/hkwin32filesystem.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/system/io/filesystem/hkfilesystem.h"

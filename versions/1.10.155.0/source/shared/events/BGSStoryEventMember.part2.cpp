@@ -45,23 +45,3 @@ CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t entryId, SourceBuffer* 
     return this;
 }
 }   // namespace f4m_1407ee2a0
-
-// @f4 0x1407ee2e0
-// BGSStoryEventMember::QName   bgsstoryeventmember.cpp:30
-namespace f4m_1407ee2f0 {
-extern const char DAT_142c4bb83[]; // ""
-
-// Reasoned: the name at 0x8, or "".
-struct FUN_1407ee2f0_Object
-{
-    const char* BGSStoryEventMember_QName() const;
-
-    uint8_t     unk00[0x8];
-    const char* name; // 0x8
-};
-
-const char* FUN_1407ee2f0_Object::BGSStoryEventMember_QName() const
-{
-    return name ? name : DAT_142c4bb83;
-}
-}   // namespace f4m_1407ee2f0

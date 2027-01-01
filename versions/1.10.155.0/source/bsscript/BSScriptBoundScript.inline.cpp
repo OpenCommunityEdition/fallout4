@@ -3,6 +3,7 @@
 namespace BSScript { class __declspec(dllexport) BoundScript; }
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstbtree.h"
@@ -12,7 +13,11 @@ namespace BSScript { class __declspec(dllexport) BoundScript; }
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstscrapset.h"
 #include "bsscript/bsscriptboundscript.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bssystem/bsfixedstring.h"
+#ifdef BETAVERSION
+#include "bssystem/bstsmartpointer.h"
+#endif
 
 template void BSSwap<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> *>(BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> *&, BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> *&);
 template void BSSwap<BSFixedString>(BSFixedString &, BSFixedString &);
@@ -84,6 +89,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScrip
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>>::SwapImpl(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>> &);
 
 #ifdef BETAVERSION
+template void BSScript::BoundScript::Create<BSScrapArrayAllocator>(BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount> &, BSFixedString const &, BSScript::BoundScript::DiffType, BSTArray<BSScript::BoundScript::PropertySetting, BSScrapArrayAllocator> &);
 template BSTArray<BSScript::BoundScript::PropertySetting, BSScrapArrayAllocator>::~BSTArray();
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSScript::BoundScript::SimpleValue, BSTDefaultScrapScatterTable<BSFixedString, BSScript::BoundScript::SimpleValue>>>::GetAt(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSFixedString &, BSScript::BoundScript::SimpleValue &) const;
 #endif

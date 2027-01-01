@@ -140,32 +140,6 @@ void* ScalarDeletingDestructor(BGSGameWarningsHandler::GameWarningsSink* object,
 }
 }   // namespace f4m_140caada0
 
-// @f4 0x140caadf0
-// BGSGameWarningsHandler::GameWarningsSink::ProcessEvent   bgsmessagebox.cpp:137
-namespace f4m_140caae00 {
-void BGSMessageBox_ctor(uint32_t, char*, const char*);
-extern uint8_t DAT_14378f248;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* arg0, char* arg1)
-{
-    uint8_t value1 = DAT_14378f248;
-    if (value1 == 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>(arg1);
-        if (value2 != 0) {
-            if (value2 == 8) {
-                char* value3 = *reinterpret_cast<char**>((arg1 + 0x8));
-                BGSMessageBox_ctor(4, value3, "ERROR");
-            }
-            return 0;
-        }
-        char* value6 = *reinterpret_cast<char**>((arg1 + 0x8));
-        BGSMessageBox_ctor(4, value6, "ASSERT");
-    }
-    return 0;
-}
-}   // namespace f4m_140caae00
-
 // @f4 0x142a9b030
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:61
 namespace f4m_142a9b040 {

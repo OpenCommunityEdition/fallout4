@@ -2,12 +2,16 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) AngleSinCos;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bspathfinding/anglesincos.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bspathinglockdata.h"
+#include "bspathfinding/bspathsmootherraycast.h"
+#include "bspathfinding/bspathsmootherraycast.local.h"
 
 template unsigned int BSCRC32::CRC<BSNavmeshTriangle const *>(BSNavmeshTriangle const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSNavmeshTriangle const *>(BSNavmeshTriangle const *const &, unsigned int, BSIntToType<8>);

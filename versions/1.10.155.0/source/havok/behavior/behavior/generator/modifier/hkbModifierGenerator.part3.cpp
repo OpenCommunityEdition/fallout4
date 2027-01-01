@@ -165,67 +165,6 @@ hkbModifierGenerator::hkbModifierGenerator(const hkbModifierGenerator& modGen) t
 }
 }   // namespace f4m_141eef790
 
-// @f4 0x141eef860
-// hkbModifierGenerator::~hkbModifierGenerator   hkbmodifiergenerator.cpp:64
-namespace f4m_141eef870 {
-struct Object;
-
-struct Object
-{
-    void* m0;
-    uint8_t pad8[0x80];
-    void* m88;
-    void* m90;
-};
-
-extern unsigned char DAT_142e9ff28[];
-void hkbGenerator_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void hkbModifierGenerator_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e9ff28;
-    if ((&apArg1->m90)[0] != 0)
-    {
-        HkRemoveReference((&apArg1->m90)[0]);
-    }
-    apArg1->m90 = 0;
-    if ((&apArg1->m88)[0] != 0)
-    {
-        HkRemoveReference((&apArg1->m88)[0]);
-    }
-    apArg1->m88 = 0;
-    hkbGenerator_dtor(apArg1);
-}
-}   // namespace f4m_141eef870
-
 // @f4 0x141eef930
 // hkbModifierGenerator::getChildren   hkbmodifiergenerator.cpp:68
 namespace f4m_141eef940 {
@@ -274,25 +213,6 @@ void hkbModifierGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
   }
 }
 }   // namespace f4m_141eef940
-
-// @f4 0x141eefaf0
-// hkbModifierGenerator::isValid   hkbmodifiergenerator.cpp:99
-namespace f4m_141eefb00 {
-extern void hkStringPtr_op_assign(uint64_t, uint64_t);
-
-uint8_t hkbModifierGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  if (*(int64_t *)(argument1 + 0x90) == 0) {
-    hkStringPtr_op_assign((uint64_t)(argument3), (uint64_t)("You must specify a child generator."));
-    return 0;
-  }
-  if (*(int64_t *)(argument1 + 0x88) == 0) {
-    hkStringPtr_op_assign((uint64_t)(argument3), (uint64_t)("You must specify a child modifier."));
-    return 0;
-  }
-  return 1;
-}
-}   // namespace f4m_141eefb00
 
 // @f4 0x141eefb50
 // hkbModifierGenerator::cloneNode   hkbmodifiergenerator.cpp:116
@@ -770,16 +690,6 @@ void hkbModifierGenerator_computePartitionInfo(Object2* apArg1, Object* apArg2, 
 }
 }   // namespace f4m_141eefea0
 
-// @f4 0x141eeff80
-// hkbModifierGenerator::canRecycleOutput   hkbmodifiergenerator.cpp:121
-namespace f4m_141eeff90 {
-// Constant affirmative answer for the interior-cell world location query.
-bool hkbModifierGenerator_canRecycleOutput()
-{
-    return true;
-}
-}   // namespace f4m_141eeff90
-
 // @f4 0x141eeff90
 // hkbModifierGenerator::setModifier   hkbmodifiergenerator.cpp:206
 namespace f4m_141eeffa0 {
@@ -1037,39 +947,3 @@ hkbModifierGenerator::hkbModifierGenerator(hkFinishLoadedObjectFlag flag)
     m_flags |= 1;
 }
 }   // namespace f4m_141ef00c0
-
-// @f4 0x141ef02b0
-// hkbModifierGenerator::`scalar deleting destructor'
-namespace f4m_141ef02c0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbModifierGenerator_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141ef02c0(hkObj* self, uint32_t flags) {
-    hkbModifierGenerator_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x98 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141ef02c0

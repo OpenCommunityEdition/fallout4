@@ -386,65 +386,6 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifie
 }   // namespace f4m_141ef16f0
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ef1740
-// hkbMoveCharacterModifier::activate   hkbmovecharactermodifier.cpp:37
-namespace f4m_141ef1750 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x70];
-    int m70; // +0x70
-};
-
-
-void hkbMoveCharacterModifier_activate(Object* apArg1)
-{
-    apArg1->m70 = 0;
-}
-}   // namespace f4m_141ef1750
-
-// @f4 0x141ef1750
-// hkbMoveCharacterModifier::update   hkbmovecharactermodifier.cpp:57
-namespace f4m_141ef1760 {
-struct Record_141ef1760
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
-    unsigned int unk40;
-    unsigned int unk44;
-    unsigned int unk48;
-    unsigned int unk4c;
-    unsigned int unk50;
-    unsigned int unk54;
-    unsigned int unk58;
-    unsigned int unk5c;
-    unsigned int unk60;
-    unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
-    float value;
-};
-void hkbMoveCharacterModifier_update(Record_141ef1760* record, unsigned int context, float value)
-{
-    record->value = value;
-}
-}   // namespace f4m_141ef1760
-
 // @f4 0x141ef1760
 // hkbMoveCharacterModifier::cloneNode   hkbmovecharactermodifier.cpp:42
 namespace f4m_141ef1770 {
@@ -466,65 +407,6 @@ void hkbMoveCharacterModifier_cloneNode(uint64_t argument1)
   return;
 }
 }   // namespace f4m_141ef1770
-
-// @f4 0x141ef17b0
-// hkbMoveCharacterModifier::modify   hkbmovecharactermodifier.cpp:52
-namespace f4m_141ef17c0 {
-class hkbContext;
-class hkbGeneratorOutput;
-
-// A modifier that moves the character by an offset that integrates over time.
-class hkbMoveCharacterModifier {
-public:
-    virtual void predictiveModify(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset);
-};
-
-// The shared implementation the move-character modifiers delegate to.
-class hkbMoveCharacterModifierUtils {
-public:
-    static void modifyInternal(hkbMoveCharacterModifier& modifier, hkbGeneratorOutput& inOut, float timeStep);
-};
-
-// src: PC_PDB_2019 0x141ef17c0
-void hkbMoveCharacterModifier::predictiveModify(const hkbContext& context, hkbGeneratorOutput& inOut,
-                                                float timeOffset)
-{
-    hkbMoveCharacterModifierUtils::modifyInternal(*this, inOut, 0.0f);
-}
-}   // namespace f4m_141ef17c0
-
-// @f4 0x141ef17d0
-// hkbMoveCharacterModifier::predictiveModify   hkbmovecharactermodifier.cpp:47
-namespace f4m_141ef17e0 {
-// src: PC_PDB_2019 0x141ef17e0
-
-class hkbContext
-{
-};
-
-class hkbGeneratorOutput
-{
-};
-
-class hkbMoveCharacterModifier;
-
-class hkbMoveCharacterModifierUtils
-{
-public:
-    static void modifyInternal(hkbMoveCharacterModifier& modifier, hkbGeneratorOutput& inOut, float timeOffset);
-};
-
-class hkbMoveCharacterModifier
-{
-public:
-    virtual void hkbMoveCharacterModifier_predictiveModify(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset);
-};
-
-void hkbMoveCharacterModifier::hkbMoveCharacterModifier_predictiveModify(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset)
-{
-    hkbMoveCharacterModifierUtils::modifyInternal(*this, inOut, timeOffset);
-}
-}   // namespace f4m_141ef17e0
 
 // @f4 0x141ef17f0
 // hkbMoveCharacterModifier::hkbMoveCharacterModifier   hkbmovecharactermodifier.cpp:29

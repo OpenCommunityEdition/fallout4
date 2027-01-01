@@ -32,40 +32,6 @@ ResultFlag_141ac3410* hkMemoryTracker_isBasicType(void* a1, ResultFlag_141ac3410
 }
 }   // namespace f4m_141ac3410
 
-// @f4 0x141ac3440
-// hkMemoryTracker::findClassDefinition   hkmemorytracker.cpp:79
-namespace f4m_141ac3450 {
-extern uint64_t hkMemoryTracker_findTypeDefinition(void);
-
-int64_t hkMemoryTracker_findClassDefinition(void)
-{
-  int64_t value1;
-
-  value1 = hkMemoryTracker_findTypeDefinition();
-  if ((value1 == 0) || (*(char *)(value1 + 0x13) != '\x01')) {
-    value1 = 0;
-  }
-  return value1;
-}
-}   // namespace f4m_141ac3450
-
-// @f4 0x141ac3470
-// hkMemoryTracker::findClassDefinition   hkmemorytracker.cpp:89
-namespace f4m_141ac3480 {
-typedef uint64_t (*Callback0R)(void);
-
-int64_t hkMemoryTracker_findClassDefinition_2(int64_t *argument1)
-{
-  int64_t value1;
-
-  value1 = ((Callback0R)(*(uint64_t *)(*argument1 + 0x40)))();
-  if ((value1 == 0) || (*(char *)(value1 + 0x13) != '\x01')) {
-    value1 = 0;
-  }
-  return value1;
-}
-}   // namespace f4m_141ac3480
-
 // @f4 0x141ac34a0
 // hkMemoryTracker::getInstance   hkmemorytracker.cpp:33
 namespace f4m_141ac34b0 {
@@ -112,98 +78,6 @@ Object* hkDummyMemoryTrackerImpl_scalar_deleting_destructor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_141ac3560
-
-// @f4 0x141ac3570
-// hkDummyMemoryTrackerImpl::addTypeDefinition   hkmemorytracker.cpp:24
-namespace f4m_141ac3580 {
-// Empty stub: returns immediately without touching any state.
-void hkDummyMemoryTrackerImpl_addTypeDefinition() {
-}
-}   // namespace f4m_141ac3580
-
-// @f4 0x141ac3580
-// hkDummyMemoryTrackerImpl::clearTypeDefinitions   hkmemorytracker.cpp:27
-namespace f4m_141ac3590 {
-// Empty stub: returns immediately without touching any state.
-void hkDummyMemoryTrackerImpl_clearTypeDefinitions() {
-}
-}   // namespace f4m_141ac3590
-
-// @f4 0x141ac3590
-// hkDummyMemoryTrackerImpl::findTypeDefinition   hkmemorytracker.cpp:25
-namespace f4m_141ac35a0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkDummyMemoryTrackerImpl_findTypeDefinition();
-};
-
-int BGSActionData::hkDummyMemoryTrackerImpl_findTypeDefinition() {
-    return 0;
-}
-}   // namespace f4m_141ac35a0
-
-// @f4 0x141ac35b0
-// hkDummyMemoryTrackerImpl::getTypeDefinitions   hkmemorytracker.cpp:26
-namespace f4m_141ac35c0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkDummyMemoryTrackerImpl_getTypeDefinitions();
-};
-
-int BGSActionData::hkDummyMemoryTrackerImpl_getTypeDefinitions() {
-    return 0;
-}
-}   // namespace f4m_141ac35c0
-
-// @f4 0x141ac35c0
-// hkDummyMemoryTrackerImpl::onDeleteObject   hkmemorytracker.cpp:21
-namespace f4m_141ac35d0 {
-// Empty stub: returns immediately without touching any state.
-void hkDummyMemoryTrackerImpl_onDeleteObject() {
-}
-}   // namespace f4m_141ac35d0
-
-// @f4 0x141ac35d0
-// hkDummyMemoryTrackerImpl::onDeleteRaw   hkmemorytracker.cpp:23
-namespace f4m_141ac35e0 {
-// Empty stub: returns immediately without touching any state.
-void hkDummyMemoryTrackerImpl_onDeleteRaw() {
-}
-}   // namespace f4m_141ac35e0
-
-// @f4 0x141ac35e0
-// hkDummyMemoryTrackerImpl::onDeleteReferencedObject   hkmemorytracker.cpp:19
-namespace f4m_141ac35f0 {
-// Empty stub: returns immediately without touching any state.
-void hkDummyMemoryTrackerImpl_onDeleteReferencedObject() {
-}
-}   // namespace f4m_141ac35f0
-
-// @f4 0x141ac35f0
-// hkDummyMemoryTrackerImpl::onNewObject   hkmemorytracker.cpp:20
-namespace f4m_141ac3600 {
-// Empty stub: returns immediately without touching any state.
-void hkDummyMemoryTrackerImpl_onNewObject() {
-}
-}   // namespace f4m_141ac3600
-
-// @f4 0x141ac3600
-// hkDummyMemoryTrackerImpl::onNewRaw   hkmemorytracker.cpp:22
-namespace f4m_141ac3610 {
-// Empty stub: returns immediately without touching any state.
-void hkDummyMemoryTrackerImpl_onNewRaw() {
-}
-}   // namespace f4m_141ac3610
-
-// @f4 0x141ac3610
-// hkDummyMemoryTrackerImpl::onNewReferencedObject   hkmemorytracker.cpp:18
-namespace f4m_141ac3620 {
-// Empty stub: returns immediately without touching any state.
-void hkDummyMemoryTrackerImpl_onNewReferencedObject() {
-}
-}   // namespace f4m_141ac3620
 
 // @f4 0x142bfcb30
 // `hkMemoryTracker::getInstance'::`5'::`dynamic atexit destructor for 'dummy''

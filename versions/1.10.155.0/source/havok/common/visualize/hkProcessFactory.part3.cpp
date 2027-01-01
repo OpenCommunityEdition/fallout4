@@ -109,54 +109,6 @@ int hkProcessFactory::getProcessId(char const* name)
 }
 }   // namespace f4m_1419d1070
 
-// @f4 0x1419d1100
-// hkProcessFactory::createProcess   hkprocessfactory.cpp:95
-namespace f4m_1419d1110 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
-extern uint64_t hkProcessFactory_getProcessId(uint64_t, uint64_t);
-extern uint64_t hkProcessFactory_createProcess(uint64_t, uint32_t, uint64_t);
-
-uint64_t hkProcessFactory_createProcess_2(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  uint64_t value1;
-  int value2;
-  uint64_t value3;
-
-  value1 = *(uint64_t *)(argument1 + 0x28);
-  EnterCriticalSection((void *)(value1));
-  value2 = (int)hkProcessFactory_getProcessId((uint64_t)(argument1), (uint64_t)(argument2));
-  if (value2 < 0) {
-    value3 = 0;
-  }
-  else {
-    value3 = hkProcessFactory_createProcess((uint64_t)(argument1), (uint32_t)(value2), (uint64_t)(argument3));
-  }
-  LeaveCriticalSection((void *)(value1));
-  return value3;
-}
-}   // namespace f4m_1419d1110
-
-// @f4 0x1419d1180
-// hkProcessFactory::createProcess   hkprocessfactory.cpp:83
-namespace f4m_1419d1190 {
-typedef uint64_t (*Callback1R)(uint64_t);
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
-
-uint64_t hkProcessFactory_createProcess(int64_t argument1,int argument2,uint64_t argument3)
-{
-  uint64_t value1;
-  uint64_t value2;
-
-  value1 = *(uint64_t *)(argument1 + 0x28);
-  EnterCriticalSection((void *)(value1));
-  value2 = ((Callback1R)(*(uint64_t *)(*(int64_t *)(argument1 + 0x18) + 8 + (int64_t)argument2 * 0x18)))((uint64_t)(argument3));
-  LeaveCriticalSection((void *)(value1));
-  return value2;
-}
-}   // namespace f4m_1419d1190
-
 // @f4 0x1419d11f0
 // hkProcessFactorycreate   hkprocessfactory.cpp:105
 namespace f4m_1419d1200 {

@@ -266,17 +266,6 @@ void BSiStateTaggingGenerator_generate(void*, void*, void** slot, void* value)
 }
 }   // namespace f4m_14171c720
 
-// @f4 0x14171c7c0
-// BSiStateTaggingGenerator::canRecycleOutput   bsistatetagginggenerator.cpp:125
-namespace f4m_14171c7d0 {
-class BSiStateTaggingGenerator;
-
-bool BSiStateTaggingGenerator_canRecycleOutput(const BSiStateTaggingGenerator*)
-{
-    return true;
-}
-}   // namespace f4m_14171c7d0
-
 // @f4 0x14171c7d0
 // BSiStateTaggingGenerator::updateSync   bsistatetagginggenerator.cpp:132
 namespace f4m_14171c7e0 {
@@ -400,32 +389,6 @@ Object* BSiStateTaggingGenerator_ctor(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_14171c890
 
-// @f4 0x14171c900
-// BSiStateTaggingStateListener::BSiStateTaggingStateListener   bsistatetagginggenerator.cpp:142
-namespace f4m_14171c910 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned int u10;
-	unsigned int u14;
-};
-
-extern void* DAT_142dc2468[];
-
-Object* BSiStateTaggingStateListener_ctor(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
-{
-	apThis->u8 = 0xffff0001;
-	apThis->u10 = (unsigned int)auiArg1;
-	apThis->pVtable = DAT_142dc2468;
-	apThis->u14 = (unsigned int)auiArg2;
-	return apThis;
-}
-}   // namespace f4m_14171c910
-
 // @f4 0x14171c930
 // BSiStateTaggingStateListener::BSiStateTaggingStateListener   bsistatetagginggenerator.cpp:147
 namespace f4m_14171c940 {
@@ -438,74 +401,6 @@ DispatchObject14171c940* BSiStateTaggingStateListener_ctor_2(DispatchObject14171
     return self;
 }
 }   // namespace f4m_14171c940
-
-// @f4 0x14171c950
-// BSiStateTaggingStateListener::BSiStateTaggingStateListener   bsistatetagginggenerator.cpp:155
-namespace f4m_14171c960 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned int u10;
-	unsigned int u14;
-};
-
-struct Arg1
-{
-	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
-};
-
-extern void* DAT_142dc2468[];
-
-Object* BSiStateTaggingStateListener_ctor_3(Object* apThis, Arg1* apArg1)
-{
-	apThis->u8 = 0xffff0001;
-	apThis->pVtable = DAT_142dc2468;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
-	return apThis;
-}
-}   // namespace f4m_14171c960
-
-// @f4 0x14171c980
-// BSiStateTaggingStateListener::operator=   bsistatetagginggenerator.cpp:159
-namespace f4m_14171c990 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword10To10And14To14(uint32_t* dest, const uint32_t* src) {
-    dest[4] = src[4];
-    dest[5] = src[5];
-    return dest;
-}
-}   // namespace f4m_14171c990
-
-// @f4 0x14171c9a0
-// BSiStateTaggingStateListener::getClassType   bsistatetagginggenerator.cpp:168
-namespace f4m_14171c9b0 {
-void BSiStateTaggingStateListener_staticClass();
-
-void BSiStateTaggingStateListener_getClassType(void)
-{
-    BSiStateTaggingStateListener_staticClass();
-    return;
-}
-}   // namespace f4m_14171c9b0
-
-// @f4 0x14171c9b0
-// BSiStateTaggingStateListener::clone   bsistatetagginggenerator.cpp:174
-namespace f4m_14171c9c0 {
-class BSiStateTaggingStateListener;
-
-int BSiStateTaggingStateListener_clone(const BSiStateTaggingStateListener*)
-{
-    return 0;
-}
-}   // namespace f4m_14171c9c0
 
 // @f4 0x14171c9c0
 // BSiStateTaggingStateListener::onEnterImplementation   bsistatetagginggenerator.cpp:181
@@ -555,142 +450,6 @@ void BSiStateTaggingStateListener_onExitImplementation(uint64_t arg1, uint64_t a
     return;
 }
 }   // namespace f4m_14171ca10
-
-// @f4 0x14171ca40
-// IiStateTaggingListenerSingleton::~IiStateTaggingListenerSingleton   bsistatetagginggenerator.cpp:26
-namespace f4m_14171ca50 {
-struct C14171ca50 {
-    char* vptr;               // 0x00
-};
-
-// src: reasoned - constructor/destructor step that installs a vtable
-extern "C" char DAT_142dc1a40;
-
-void IiStateTaggingListenerSingleton_dtor(C14171ca50* self)
-{
-    self->vptr = &DAT_142dc1a40;
-}
-}   // namespace f4m_14171ca50
-
-// @f4 0x14171ca50
-// hkbBehaviorGraph::accessSyncInfo<1>   hkbbehaviorgraph.inl:246
-namespace f4m_14171ca60 {
-// src: PC_PDB_2019 0x14171ca60
-
-struct hkbGeneratorSyncInfo;
-
-struct IThreadAllocator {
-    virtual void* Reserved() = 0;
-    virtual void* Allocate(unsigned int size) = 0;
-};
-
-struct hkbThreadContext {
-    char pad_00[0x58];
-    IThreadAllocator* allocator;
-};
-
-struct hkbGenerator {
-    char pad_00[0x78];
-    hkbGeneratorSyncInfo* m_syncInfo;
-};
-
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-extern hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
-
-hkbGeneratorSyncInfo& hkbBehaviorGraph_accessSyncInfo(void* self, hkbGenerator* gen)
-{
-    (void)self;
-    if (gen->m_syncInfo == nullptr) {
-        hkbThreadContext* ctx = (hkbThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* mem = ctx->allocator->Allocate(0xa8);
-        gen->m_syncInfo = (mem != nullptr) ? hkbGeneratorSyncInfo_ctor(mem) : nullptr;
-    }
-    return *gen->m_syncInfo;
-}
-}   // namespace f4m_14171ca60
-
-// @f4 0x14171cae0
-// hkbBehaviorGraph::copySyncInfo<0,1>   hkbbehaviorgraph.inl:290
-namespace f4m_14171caf0 {
-extern "C" void* hkbBehaviorGraph_getNodeClone(void* self);
-extern "C" void* hkbGeneratorSyncInfo_ctor(void* self);
-extern "C" void hkString_memCpy(void* dst, void* src, uint32_t size);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct Cls_14171caf0 {
-    uint8_t unk00[0x78];
-    void* unk78;
-};
-
-struct Tls_14171caf0 {
-    uint8_t unk00[0x58];
-    void* unk58;
-};
-
-extern "C" void hkbBehaviorGraph_copySyncInfo(Cls_14171caf0* self, void* arg2, Cls_14171caf0* arg3)
-{
-    void* rax = hkbBehaviorGraph_getNodeClone(self);
-    void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x78);
-    if (arg3->unk78 == nullptr) {
-        void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        void* mem = reinterpret_cast<void*(*)(void*, uint32_t)>(vtbl[1])(obj, 0xa8);
-        if (mem != nullptr) {
-            mem = hkbGeneratorSyncInfo_ctor(mem);
-        }
-        arg3->unk78 = mem;
-    }
-    void* dst = arg3->unk78;
-    hkString_memCpy(dst, rdi, 0xa8);
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(dst) + 0x8e) = 0;
-}
-}   // namespace f4m_14171caf0
-
-// @f4 0x14171cb50
-// hkbBehaviorGraph::getSyncInfo<0>   hkbbehaviorgraph.inl:262
-namespace f4m_14171cb60 {
-struct Ret {
-    char m_pad_0x0[0x78];
-    void* m_value;
-};
-
-extern "C" void* hkbBehaviorGraph_getNodeClone();
-void* hkbBehaviorGraph_getSyncInfo() { return *(void**)((char*)hkbBehaviorGraph_getNodeClone() + 0x78); }
-}   // namespace f4m_14171cb60
-
-// @f4 0x14171cb70
-// hkbGenerator::hkbGenerator   hkbgenerator.h:37
-namespace f4m_14171cb80 {
-struct Member50
-{
-	char data[0x28];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x48];
-	Member50 k50;
-	unsigned __int64 u78;
-};
-void hkbNode_ctor_2(Object* apThis);
-extern void* DAT_142dc2218[];
-void hkbGeneratorPartitionInfo_ctor(void* apThis);
-
-Object* hkbGenerator_ctor(Object* apThis)
-{
-	hkbNode_ctor_2(apThis);
-	apThis->pVtable = DAT_142dc2218;
-	hkbGeneratorPartitionInfo_ctor(&apThis->k50);
-	apThis->u78 = 0;
-	return apThis;
-}
-}   // namespace f4m_14171cb80
 
 // @f4 0x14171cbb0
 // hkbGenerator::hkbGenerator   hkbgenerator.h:115
@@ -769,27 +528,6 @@ extern "C" void hkbNode_dtor(Cls_14171ccb0* self)
 }
 }   // namespace f4m_14171ccb0
 
-// @f4 0x14171d010
-// hkbGeneratorSyncInfo::operator=   hkbgeneratorsyncinfo.inl:17
-namespace f4m_14171d020 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x8e];
-	unsigned char u8e;
-};
-
-unsigned __int64 hkString_memCpy(Object*, unsigned __int64, unsigned int);
-
-void hkbGeneratorSyncInfo_op_assign(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 r0 = hkString_memCpy(apThis, auiArg1, 0xa8);
-	unsigned __int64 v0 = r0;
-	apThis->u8e = 0;
-}
-}   // namespace f4m_14171d020
-
 // @f4 0x14171d050
 // BSiStateTaggingGenerator::`scalar deleting destructor'
 namespace f4m_14171d060 {
@@ -812,29 +550,6 @@ void* DeleteBSiStateTaggingGenerator(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_14171d060
-
-// @f4 0x14171d0b0
-// BSiStateTaggingStateListener::`scalar deleting destructor'
-namespace f4m_14171d0c0 {
-extern const void* const DAT_142c4a7c0[];
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI BSiStateTaggingStateListener; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBSiStateTaggingStateListener(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 24 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_14171d0c0
 
 // @f4 0x14171d170
 // hkbNode::`scalar deleting destructor'
@@ -941,62 +656,6 @@ BufferObject_14171d1e0* hkbNodeInfo_scalar_deleting_destructor(BufferObject_1417
     return buffer;
 }
 }   // namespace f4m_14171d1e0
-
-// @f4 0x14171d400
-// hkbGenerator::accessSyncInfo   hkbgenerator.inl:13
-namespace f4m_14171d410 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
-
-class hkbGeneratorSyncInfo
-{
-public:
-    hkbGeneratorSyncInfo() throw();
-
-    void* operator new(size_t nbytes)
-    {
-        return hkMemoryRouter::getInstance().heap().blockAlloc(0xa8);
-    }
-
-    char pad00[0xa8];
-};
-
-class hkbGenerator
-{
-public:
-    hkbGeneratorSyncInfo& accessSyncInfo();
-
-    char pad00[0x78];
-    hkbGeneratorSyncInfo* m_syncInfo;   // 0x78
-};
-
-// src: PC_PDB_2019 0x14171d410
-hkbGeneratorSyncInfo& hkbGenerator::accessSyncInfo()
-{
-    if (!m_syncInfo)
-        m_syncInfo = new hkbGeneratorSyncInfo();
-    return *m_syncInfo;
-}
-}   // namespace f4m_14171d410
 
 // @f4 0x14171d480
 // hkbNode::discardNodeInfo   hkbnode.inl:102

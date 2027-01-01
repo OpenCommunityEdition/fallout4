@@ -77,39 +77,3 @@ void AITimer::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->SaveData(&fTargetTime, sizeof(fTargetTime), 0);
 }
 }   // namespace f4m_140e8f060
-
-// @f4 0x140e8f100
-// AITimer::LoadGame   aitimer.cpp:34
-namespace f4m_140e8f110 {
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dst, uint32_t a, uint32_t b);
-extern "C" float DAT_142c48d68;
-extern "C" float DAT_142c4b1f4;
-extern "C" float AITimer_fTimer;
-
-extern "C" void AITimer_LoadGame(void* self, void* arg)
-{
-    BGSLoadGameBuffer_LoadDataEndian(arg, self, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg, static_cast<uint8_t*>(self) + 4, 4, 4);
-    float* p = reinterpret_cast<float*>(self);
-    if (*p < DAT_142c48d68 && *p > DAT_142c4b1f4) {
-        *p = *p + AITimer_fTimer;
-    }
-}
-}   // namespace f4m_140e8f110
-
-// @f4 0x140e8f1f0
-// AITimeStamp::LoadGame   aitimer.cpp:57
-namespace f4m_140e8f200 {
-struct SaveStream_140e8f200;
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream_140e8f200* stream, void* buffer, uint32_t size, uint32_t elementSize);
-extern const float DAT_142c48d68;
-extern const float DAT_142c4b1f4;
-extern const float AITimer_fTimer;
-
-void AITimeStamp_LoadGame(float* value, SaveStream_140e8f200* stream)
-{
-    BGSLoadGameBuffer_LoadDataEndian(stream, value, 4, 4);
-    if (*value < DAT_142c48d68 && *value > DAT_142c4b1f4)
-        *value += AITimer_fTimer;
-}
-}   // namespace f4m_140e8f200

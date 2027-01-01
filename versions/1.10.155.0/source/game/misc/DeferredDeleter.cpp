@@ -1,4 +1,6 @@
+#include "bscore/bstevent.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/bgsplayerevents.h"
 #include "game/misc/deferreddeleter.local.h"
 
 SettingT<INISettingCollection> fDDUpdateBudgetMS("fUpdateBudgetMS:DeferredDeleter", 1.0f);
@@ -47,6 +49,13 @@ const char *MovieResourceQueuePolicy::QName() {
 
 void DDQueueCollection::EnableDeferredDelete(bool abEnable) {
     bDefferedDeleteEnabled = abEnable;
+}
+
+BSEventNotifyControl DDQueueCollection::ProcessEvent(const PositionPlayerEvent &arPositionPlayerEvent,
+                                                     BSTEventSource<PositionPlayerEvent> *apTEventSource) {
+    if (arPositionPlayerEvent.QType() == PositionPlayerEvent::POST_POSITION_PLAYER)
+        DeleteAll();
+    return Continue;
 }
 
 }  // namespace

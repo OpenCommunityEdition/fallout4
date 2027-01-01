@@ -34,8 +34,6 @@
 "?hkMatrixfNm_op_assign@f4m_1418c9540@@YAXPEAX00@Z": "??4hkMatrixfNm@@QEAAXAEBV0@@Z",
 "?hkMatrixfNm_s_zeroMask@f4m_1418ca960@@3QBHB": "?s_zeroMask@hkMatrixfNm@@1QBW4Mask@hkVector4ComparisonMask@@B",
 "?hkMatrixfNm_setAdd@f4m_1418c94c0@@YAXPEAX00@Z": "?setAdd@hkMatrixfNm@@QEAAXAEBV1@0@Z",
-"?hkMatrixfNm_setSize@f4m_1418c9110@@YAXXZ": "?_setSize@hkMatrixfNm@@IEAAXHH@Z",
-"?hkMatrixfNm_setSize_2@f4m_1418c9110@@YAX_JHH@Z": "?setSize@hkMatrixfNm@@QEAAXHH@Z",
 "?hkMatrixfNm_setSub@f4m_1418c9540@@YAXPEAX00@Z": "?setSub@hkMatrixfNm@@QEAAXAEBV1@0@Z",
 "?hkMatrixfNm_sub@f4m_1418c9540@@YAXPEAX0@Z": "?sub@hkMatrixfNm@@QEAAXAEBV1@@Z",
 "?hkString_memCpy@f4m_1418ca960@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",

@@ -24,14 +24,23 @@ class __declspec(dllexport) IAITarget;
 class __declspec(dllexport) NiColorA;
 #endif
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -60,6 +69,7 @@ class __declspec(dllexport) NiColorA;
 #include "shared/ai/ipackagedata.h"
 #include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
+#include "shared/ai/packagetarget.h"
 #include "shared/misc/lipsynchanim.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
@@ -86,6 +96,7 @@ template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure
 template BGSPackageDataTypeCheck<BGSPackageDataBool, BGSPackageDataBool>::BGSPackageDataTypeCheck();
 template BGSPackageDataTypeCheck<BGSPackageDataFloat, BGSPackageDataFloat>::BGSPackageDataTypeCheck();
 template BGSPackageDataTypeCheck<IAITarget, BGSPackageDataRef>::BGSPackageDataTypeCheck();
+template BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>::BGSProcedureTyped();
 template BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::BSTArrayAllocatorFunctor(BSScrapArrayAllocator *);
 template BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure>::BSTDerivedCreator();
@@ -108,6 +119,7 @@ template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure
 template BGSPackageDataTypeCheck<BGSPackageDataBool, BGSPackageDataBool>::~BGSPackageDataTypeCheck();
 template BGSPackageDataTypeCheck<BGSPackageDataFloat, BGSPackageDataFloat>::~BGSPackageDataTypeCheck();
 template BGSPackageDataTypeCheck<IAITarget, BGSPackageDataRef>::~BGSPackageDataTypeCheck();
+template BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>::~BGSProcedureTyped();
 template BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::~BSTArrayAllocatorFunctor();
 template BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure>::~BSTDerivedCreator();
@@ -153,6 +165,7 @@ template BSFixedString const & BGSPackageDataTypeCheck<BGSPackageDataFloat, BGSP
 template BSFixedString const & BGSPackageDataTypeCheck<IAITarget, BGSPackageDataRef>::GetDefaultTypeName() const;
 template IBSTCreator<IProcedure> const * BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, ::BSTSingletonImplicit>::GetFactory(BSFixedString const &);
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage> *);
+template bool BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>::GetParamRequired(unsigned int) const;
 template BSFixedString const & BGSPackageDataTypeCheck<BGSPackageDataBool, BGSPackageDataBool>::GetTypeName() const;
 template BSFixedString const & BGSPackageDataTypeCheck<BGSPackageDataFloat, BGSPackageDataFloat>::GetTypeName() const;
 template BSFixedString const & BGSPackageDataTypeCheck<IAITarget, BGSPackageDataRef>::GetTypeName() const;
@@ -163,6 +176,10 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCre
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::NoOpFunctor(BSFixedString const &, IBSTCreator<IProcedure> const *const &);
 template void BSResource::EntryQueue<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>>::Push(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *);
 template void BSResource::EntryBucketQueue<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, 2>::PushAbsolute(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, unsigned int);
+template float BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault>::QData() const;
+template char const * BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>::QExpectedParamName(unsigned int) const;
+template IPackageDataTypeCheck const & BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>::QExpectedParamType(unsigned int) const;
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>::QExpectedParamTypeName(unsigned int) const;
 template BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, ::BSTSingletonImplicit> & BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, ::BSTSingletonImplicit>>::QInstance();
 template BGSPackageDataTypeCheck<BGSPackageDataBool, BGSPackageDataBool> const * BGSPackageDataTypeCheck<BGSPackageDataBool, BGSPackageDataBool>::QInstanceS();
 template BGSPackageDataTypeCheck<BGSPackageDataFloat, BGSPackageDataFloat> const * BGSPackageDataTypeCheck<BGSPackageDataFloat, BGSPackageDataFloat>::QInstanceS();
@@ -171,10 +188,15 @@ template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, IB
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::QTerminatorAddr();
 template BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>::QType() const;
 template BSFixedString const & BGSTypedItem<BGSProcedureHeadtrackExecState, IProcedureTreeExecState>::QType() const;
+template BSFixedString const & BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault>::QTypeS();
+template BSFixedString const & BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName>::QTypeS();
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>::QTypeS();
 template bool BGSNamedPackageData<IPackageData>::QUserFlag() const;
 template IBSTCreator<IProcedure> const *const & BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedure> const *>::QValue() const;
 template IBSTCreator<IProcedure> const *const & BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template bool BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, ::BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<IProcedure> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::Rehash();
 template void BSTSmartPointerIntrusiveRefCount<TBO_InstanceData>::Release(TBO_InstanceData *);
@@ -182,6 +204,7 @@ template void NiPointer<EquippedItemData>::Release(EquippedItemData *);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>::ReleaseEntry(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, unsigned int);
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::ReleaseWriteCtrl();
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<IProcedure> const *>>>::SetAt(BSFixedString const &, IBSTCreator<IProcedure> const *const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::SetAt(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::SetAtImpl(BSFixedString const &, IBSTCreator<IProcedure> const *const &);
 template void NiTFlags<unsigned int, Actor>::SetBit(bool, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::SetTableCounters(unsigned int);

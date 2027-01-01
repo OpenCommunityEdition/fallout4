@@ -3,26 +3,37 @@
 class __declspec(dllexport) hknpCharacterProxy;
 struct __declspec(dllexport) hknpShapeCastQueryResult;
 
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasedefs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/internal/simplexsolver/hksimplexsolver.h"
+#include "havok/physics/physics/collide/query/hknpcollisionresult.h"
+#include "havok/physics/physics/dynamics/body/hknpbodymanager.h"
+#include "havok/physics/physics/dynamics/world/hknpworld.h"
+#include "havok/physics/physics/dynamics/world/hknpworldsignals.h"
+#include "havok/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasedefs.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxyinternals.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxylistener.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::construct<hknpCharacterProxy::ObjectInteraction>(hknpCharacterProxy::ObjectInteraction *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkSurfaceConstraintInfo>(hkSurfaceConstraintInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkSurfaceConstraintInteraction>(hkSurfaceConstraintInteraction *, int, hkTrait::TraitBool<0>);
@@ -42,6 +53,7 @@ template hkSurfaceConstraintInteraction * hkAllocateStack<hkSurfaceConstraintInt
 template void hkDeallocateStack<hknpCharacterProxy::TriggerShape>(hknpCharacterProxy::TriggerShape *, int);
 template void hkDeallocateStack<hkSurfaceConstraintInfo>(hkSurfaceConstraintInfo *, int);
 template void hkDeallocateStack<hkSurfaceConstraintInteraction>(hkSurfaceConstraintInteraction *, int);
+template void hknpWorld::setBodyProperty<hknpCharacterProxyProperty>(hknpBodyId, unsigned short, hknpCharacterProxyProperty const &);
 template hkArray<hknpCharacterProxyListener *, hkContainerHeapAllocator>::hkArray();
 template hkArray<hknpCharacterProxy::Contact, hkContainerHeapAllocator>::hkArray();
 template hkArray<hknpCharacterProxyInternals::TriggerHit, hkContainerHeapAllocator>::hkArray(hknpCharacterProxyInternals::TriggerHit *, int, int);
@@ -136,9 +148,3 @@ template void hkArrayBase<hkSurfaceConstraintInteraction>::setSizeUnchecked(int)
 template hkBool hkLocalArray<hknpCharacterProxy::TriggerShape>::wasReallocated() const;
 template hkBool hkLocalArray<hkSurfaceConstraintInfo>::wasReallocated() const;
 template hkBool hkLocalArray<hkSurfaceConstraintInteraction>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

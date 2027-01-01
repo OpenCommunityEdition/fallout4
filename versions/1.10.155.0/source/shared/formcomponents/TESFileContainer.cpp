@@ -1,6 +1,15 @@
 #include "bscore/bsstaticarray.h"
+#include "bscore/bstarray.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesfilecontainer.h"
+
+namespace { extern BSTArray<const TESFileArray *, BSTArrayHeapAllocator> ArrayA; }
+
+const TESFileArray *TESFileArray::GetFileArrayByIndex(unsigned char aucIndex) {
+    if (aucIndex < ArrayA.QSize())
+        return ArrayA[aucIndex];
+    return 0;
+}
 
 bool TESFileArray::WouldEqualMinusEnd(const TESFileArray &arArray) const {
     bool bResult = uiNumElements == arArray.uiNumElements - 1;

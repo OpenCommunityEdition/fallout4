@@ -196,16 +196,3 @@ uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(
   return 0;
 }
 }   // namespace f4m_141ed6c60
-
-// @f4 0x141ed6c80
-// hkbExtrapolatingTransitionEffect::useFromGeneratorToSyncOnly   hkbextrapolatingtransitioneffect.cpp:309
-namespace f4m_141ed6c90 {
-uint8_t hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly(int64_t argument1)
-{
-  if (((*(char *)(argument1 + 0x2a4) == '\0') && (*(float *)(argument1 + 0x134) != 0.0)) &&
-     (*(int *)(argument1 + 0x288) != 0)) {
-    return 0;
-  }
-  return 1;
-}
-}   // namespace f4m_141ed6c90

@@ -4,6 +4,7 @@ class __declspec(dllexport) hkaDefaultAnimatedReferenceFrame;
 class __declspec(dllexport) hkaAnimatedReferenceFrame;
 
 #include "havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/motion/hkaanimatedreferenceframe.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

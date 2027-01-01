@@ -10,17 +10,6 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 
-// @f4 0x141e168b0
-// bhkQuadOrientationController::SetSizeImpl   bhkquadorientationcontroller.cpp:633
-namespace f4m_141e168c0 {
-class bhkQuadOrientationController;
-
-// src: RTTI (slot 1 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkQuadOrientationController_SetSizeImpl(bhkQuadOrientationController* object)
-{
-}
-}   // namespace f4m_141e168c0
-
 // @f4 0x141e168c0
 // bhkQuadOrientationController::UpdateSupportQueryLocationsImpl   bhkquadorientationcontroller.cpp:170
 namespace f4m_141e168d0 {
@@ -133,17 +122,6 @@ int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterContr
 }
 }   // namespace f4m_141e16a50
 
-// @f4 0x141e16b50
-// bhkQuadOrientationController::AdjustMovingBumpedObjectImpl   bhkquadorientationcontroller.cpp:642
-namespace f4m_141e16b60 {
-class bhkQuadOrientationController;
-
-// src: RTTI (slot 5 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkQuadOrientationController_AdjustMovingBumpedObjectImpl(bhkQuadOrientationController* object)
-{
-}
-}   // namespace f4m_141e16b60
-
 // @f4 0x141e16e60
 // bhkQuadOrientationController::IsContactPointTooHighImpl   bhkquadorientationcontroller.cpp:328
 namespace f4m_141e16e70 {
@@ -214,17 +192,6 @@ void bhkQuadOrientationController::ResetSupportImpl()
     }
 }
 }   // namespace f4m_141e16ff0
-
-// @f4 0x141e17020
-// bhkQuadOrientationController::IsReleasableImpl   bhkquadorientationcontroller.cpp:626
-namespace f4m_141e17030 {
-class bhkQuadOrientationController;
-
-bool bhkQuadOrientationController_IsReleasableImpl(const bhkQuadOrientationController*)
-{
-    return true;
-}
-}   // namespace f4m_141e17030
 
 // @f4 0x141e17030
 // bhkQuadOrientationController::ClearSupportHeight   bhkquadorientationcontroller.cpp:372

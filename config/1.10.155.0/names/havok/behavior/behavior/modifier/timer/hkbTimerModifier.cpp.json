@@ -18,7 +18,6 @@
 "?hkQueue_enqueue@f4m_141ef60f0@@YAXPEAXAEBVhkbEvent@1@@Z": "?enqueue@?$hkQueue@VhkbEvent@@@@QEAAXAEBVhkbEvent@@@Z",
 "?hkbNode_ctor@f4m_141ef5fb0@@YAXPEAXH@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
 "?hkbNode_dtor@f4m_141ef6340@@YAXPEAVhkbTimerModifier@1@@Z": "??1hkbNode@@UEAA@XZ",
-"?hkbTimerModifier_activate@f4m_141ef60e0@@YAXPEAUObject@1@@Z": "?activate@hkbTimerModifier@@UEAAXAEBVhkbContext@@@Z",
 "?hkbTimerModifier_cloneNode@f4m_141ef61e0@@YAX_K@Z": "?cloneNode@hkbTimerModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?hkbTimerModifier_ctor@f4m_141ef5fb0@@YAPEAXPEAUObject@1@@Z": "??0hkbTimerModifier@@QEAA@XZ",
 "?hkbTimerModifier_ctor_2@f4m_141ef61e0@@YAX_K0@Z": "??0hkbTimerModifier@@QEAA@AEBV0@@Z",

@@ -1,15 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkxMaterial.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <xmmintrin.h>
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/scenedata/material/hkxmaterial.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkBool hkEnum<hkxMaterial::TextureType, int>::operator==(hkxMaterial::TextureType) const;
 template hkBool hkEnum<hkxMaterial::TextureType, int>::operator!=(hkxMaterial::TextureType) const;
 template hkBool hkEnum<hkxMaterial::Transparency, unsigned char>::operator!=(hkxMaterial::Transparency) const;
@@ -23,7 +25,3 @@ template hkxMaterial::TextureStage * hkArrayBase<hkxMaterial::TextureStage>::beg
 template int hkArrayBase<hkxMaterial::Property>::getSize() const;
 template int hkArrayBase<hkxMaterial::TextureStage>::getSize() const;
 template int hkArrayBase<hkRefPtr<hkxMaterial>>::getSize() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

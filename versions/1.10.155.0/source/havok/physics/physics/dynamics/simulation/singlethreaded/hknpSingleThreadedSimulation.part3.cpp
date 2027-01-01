@@ -188,53 +188,6 @@ void hknpGrid<hknpCsAtomJacRange>::addRange<hknpCsAtomJacWriter, hknpCsAtomJacRa
 }   // namespace f4m_141776bf0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141776e80
-// hknpDeactivationStepInfo::operator new   hknpdeactivationmanager.h:374
-namespace f4m_141776e90 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hknpDeactivationStepInfo_op_new(void)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x1a0));
-  return;
-}
-}   // namespace f4m_141776e90
-
-// @f4 0x141776ee0
-// hknpDeactivationStepInfo::operator delete   hknpdeactivationmanager.h:374
-namespace f4m_141776ef0 {
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct Object_141776ef0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
-};
-
-struct ThreadState_141776ef0
-{
-    uint8_t unk00[0x58];
-    Object_141776ef0* allocator;
-};
-
-void hknpDeactivationStepInfo_op_delete(void* ptr)
-{
-    if (ptr == 0)
-        return;
-
-    void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ThreadState_141776ef0* state = (ThreadState_141776ef0*)tls;
-    Object_141776ef0* allocator = state->allocator;
-    allocator->unk10(ptr, 0x1a0);
-}
-}   // namespace f4m_141776ef0
-
 // @f4 0x141776f50
 // hknpDeactivationStepInfo::`scalar deleting destructor'
 namespace f4m_141776f60 {
@@ -278,55 +231,3 @@ void* hknpDeactivationStepInfo_scalar_deleting_destructor(void* object, uint32_t
     return object;
 }
 }   // namespace f4m_141776f60
-
-// @f4 0x141777010
-// hknpWorld::getNumConstraints   hknpworld.inl:308
-namespace f4m_141777020 {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    unsigned char m_pad_0000[8];
-};
-
-class hknpConstraintManager
-{
-public:
-    unsigned char m_pad_0000[0x20];         // +0x00
-    unsigned int m_numConstraints;          // +0x20
-};
-
-class hknpWorld
-{
-public:
-    unsigned int getNumConstraints() const;
-
-    unsigned char m_pad_0000[0x120];                        // +0x000
-    hknpConstraintManager m_constraintManager;              // +0x120
-    unsigned char m_pad_0150[0x690 - 0x144];                // +0x144
-    mutable hknpThreadSafetyCheck m_threadSafetyCheck;      // +0x690
-};
-
-// src: PC_PDB_2019 0x141777020
-namespace
-{
-class ReadAccess
-{
-public:
-    ReadAccess(hknpThreadSafetyCheck& rCheck) : m_rCheck(rCheck) { m_rCheck.acquireReadAccess(); }
-    ~ReadAccess() { m_rCheck.releaseReadAccess(); }
-
-private:
-    hknpThreadSafetyCheck& m_rCheck;
-};
-}
-
-unsigned int hknpWorld::getNumConstraints() const
-{
-    ReadAccess kAccess(m_threadSafetyCheck);
-
-    return m_constraintManager.m_numConstraints;
-}
-}   // namespace f4m_141777020

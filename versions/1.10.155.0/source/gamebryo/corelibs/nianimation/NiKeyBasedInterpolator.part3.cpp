@@ -1,18 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141c2c960
-// NiKeyBasedInterpolator::CopyMembers   nikeybasedinterpolator.cpp:100
-namespace f4m_141c2c970 {
-void NiInterpolator_CopyMembers();
-
-void NiKeyBasedInterpolator_CopyMembers(void)
-{
-    NiInterpolator_CopyMembers();
-    return;
-}
-}   // namespace f4m_141c2c970
-
 // @f4 0x141c2c9e0
 // NiKeyBasedInterpolator::GetAllocatedSize   nikeybasedinterpolator.cpp:35
 namespace f4m_141c2c9f0 {

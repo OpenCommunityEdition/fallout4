@@ -5,61 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 
-// @f4 0x141a789d0
-// hkbEventSequencedData::hkbEventSequencedData   hkbsequenceddata.cpp:18
-namespace f4m_141a789e0 {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-struct hkContainerHeapAllocator;
-
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkbSequencedData : public hkReferencedObject
-{
-public:
-    hkbSequencedData() {}
-    virtual ~hkbSequencedData();
-};
-
-class hkbEventSequencedData : public hkbSequencedData
-{
-public:
-    struct SequencedEvent;
-
-    hkbEventSequencedData();
-    virtual ~hkbEventSequencedData();
-
-    hkArray<SequencedEvent, hkContainerHeapAllocator> m_events;
-};
-
-// src: PC_PDB_2019 0x141a789e0
-hkbEventSequencedData::hkbEventSequencedData()
-{
-}
-}   // namespace f4m_141a789e0
-
 // @f4 0x141a78c20
 // hkbEventSequencedData::update   hkbsequenceddata.cpp:28
 namespace f4m_141a78c30 {

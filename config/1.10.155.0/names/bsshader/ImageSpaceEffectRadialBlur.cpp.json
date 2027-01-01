@@ -1,22 +1,12 @@
 {
 "2": {
-"?DAT_14309a5e8@f4m_142899dc0@@3PAPEAXA": "??_7ImageSpaceEffectRadialBlur@@6B@",
 "?DAT_14309a5e8@f4m_142899e00@@3QBQEBXB": "??_7ImageSpaceEffectRadialBlur@@6B@",
 "?DAT_143850cb8@f4m_142899ff0@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf88",
-"?DAT_1438cc980@f4m_14289a420@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14289a420@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DestroyImageSpaceEffectRadialBlur@f4m_142899e00@@YAXPEAUImageSpaceEffectRadialBlur_Object@1@@Z": "??1ImageSpaceEffectRadialBlur@@UEAA@XZ",
 "?ImageSpaceEffectRadialBlur_UpdateParams@f4m_142899ff0@@YA_NPEAUImageSpaceEffectRadialBlurView@1@PEAX@Z": "?UpdateParams@ImageSpaceEffectRadialBlur@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
-"?ImageSpaceEffectRadialBlur_ctor@f4m_142899dc0@@YAPEAUObject@1@PEAU21@@Z": "??0ImageSpaceEffectRadialBlur@@QEAA@XZ",
-"?ImageSpaceEffectRadialBlur_dtor@f4m_14289a420@@YAXPEAUImageSpaceEffectRadialBlur@1@@Z": "??1ImageSpaceEffectRadialBlur@@UEAA@XZ",
-"?ImageSpaceEffectRadialBlur_scalar_deleting_destructor@ImageSpaceEffectRadialBlur@f4m_14289a420@@QEAAPEAU12@I@Z": "??_EImageSpaceEffectRadialBlur@@UEAAPEAXI@Z",
-"?ImageSpaceEffect_ctor@f4m_142899dc0@@YAXXZ": "??0ImageSpaceEffect@@QEAA@XZ",
 "?ImageSpaceEffect_dtor@f4m_142899e00@@YAXPEAX@Z": "??1ImageSpaceEffect@@UEAA@XZ",
 "?ImageSpaceManager_pInstance@f4m_142899ff0@@3PEAURadialBlurParameters@1@EA": "?pInstance@ImageSpaceManager@@2PEAV1@EA",
-"?ImageSpaceShaderParam_SetPixelConstant@f4m_142899ff0@@YAXPEAXHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
-"?MemoryManager_Deallocate@f4m_14289a420@@YAXPEAVMemoryManager@@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14289a420@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiTArray_SetSize@f4m_142899dc0@@YAXPEAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z"
+"?ImageSpaceShaderParam_SetPixelConstant@f4m_142899ff0@@YAXPEAXHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z"
 },
 "3": {
 "?DAT_1438cacc0@f4m_142899fb0@@3EA": "?bDoRadialBlur@@3V?$SettingT@VINISettingCollection@@@@A+0x8",

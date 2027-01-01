@@ -6,8 +6,11 @@ SettingT<INISettingCollection> bCombatPathSmoothing("bCombatPathSmoothing:Combat
 
 namespace {
 
-void CreatePreviousPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arspOldPath, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arspNewPath, unsigned int auiOldPathLocation) {}
+void CreatePreviousPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arspOldPath,
+                        const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arspNewPath,
+                        unsigned int auiOldPathLocation) {}
 
-void CreatePreviousPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arspOldPath, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arspNewPath) {}
+void CreatePreviousPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arspOldPath,
+                        const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arspNewPath) {}
 
 }  // namespace

@@ -40,12 +40,7 @@
 "?UpdatePoints@BSStripPSysData@f4m_141c7d930@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@2@@Z": "?UpdatePoints@BSStripPSysData@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@@@Z"
 },
 "5": {
-"?BSStripPSysData_CreatePointData@f4m_141c7e940@@YAXPEAUParticles_141c7e940@1@G@Z": "?CreatePointData@BSStripPSysData@@IEAAXG@Z",
 "?BSStripPSysData_GetPointSize@f4m_141c7e000@@YAMPEAUObject@1@GG@Z": "?GetPointSize@BSStripPSysData@@QEBAMGG@Z",
-"?BSStripPSysData_RemoveParticle@f4m_141c7d7d0@@YAXPEAVBSStripPSysData@1@G@Z": "?RemoveParticle@BSStripPSysData@@UEAAXG@Z",
-"?BSStripPSysData_StripData_IncFirstIndex@FUN_141c7ea50_Ring@f4m_141c7ea50@@QEAAXXZ": "?IncFirstIndex@StripData@BSStripPSysData@@QEAAXXZ",
-"?BSStripPSysData_StripData_IncLastIndex@f4m_141c7ea70@@YAXPEAURing_141c7ea70@1@@Z": "?IncLastIndex@StripData@BSStripPSysData@@QEAAXXZ",
-"?BSStripPSysData_StripData_PrevIndex@f4m_141c7ea90@@YAHPEBURing_141c7ea90@1@H@Z": "?PrevIndex@StripData@BSStripPSysData@@QEAAHH@Z",
 "?CopyMembers@BSStripPSysData@f4m_141c7d160@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSStripPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?CopyMembers@NiPSysData@f4m_141c7d160@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?CreatePointData@BSStripPSysData@f4m_141c7d2c0@@IEAAXG@Z": "?CreatePointData@BSStripPSysData@@IEAAXG@Z",
@@ -53,8 +48,6 @@
 "?LoadBinary@NiPSysData@f4m_141c7d2c0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
 "?NiMalloc@f4m_141c7d160@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?NiMalloc@f4m_141c7d2c0@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?NiMalloc_f@f4m_141c7e940@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?NiPSysData_RemoveParticle@f4m_141c7d7d0@@YAXPEAVBSStripPSysData@1@G@Z": "?RemoveParticle@NiPSysData@@UEAAXG@Z",
 "?NiPSysData_SaveBinary@f4m_141c7d3f0@@YAXPEAUBSStripPSysDataStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
 "?RegisterType_BSStripPSysData@f4m_142af3ef0@@YAXXZ": "`dynamic initializer for 'BSStripPSysData::ms_RTTI''",
 "?SaveBinary@f4m_141c7d3f0@@YAXPEAUBSStripPSysDataStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@BSStripPSysData@@UEAAXAEAVNiStream@@@Z",

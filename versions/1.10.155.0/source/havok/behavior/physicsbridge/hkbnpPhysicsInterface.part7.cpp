@@ -11,18 +11,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x1418d41d0
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_1418d41e0 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_1418d41e0
-
 // @f4 0x1418d41f0
 // hkbnpPhysicsInterface::hkbnpPhysicsInterface   hkbnpphysicsinterface.cpp:168
 namespace f4m_1418d4200 {
@@ -3497,92 +3485,6 @@ LocalFrame_1418d89d0* hkSerializeUtil_loadObject(StreamReader_1418d89d0* reader,
 }
 }   // namespace f4m_1418d89d0
 
-// @f4 0x1418d8b10
-// hknpWorld::setBodyProperty<hkSimplePropertyValue>   hknpworld.inl:431
-namespace f4m_1418d8b20 {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
-
-struct BodyId_14063fbd0 {
-    unsigned int value;
-    BodyId_14063fbd0() {}
-};
-
-struct ThreadSafetyCheck_14063fbd0 {
-    uint8_t unk00[8];
-};
-
-struct BodyManager_14063fbd0 {
-    uint8_t unk00[0x680];
-};
-
-void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck_14063fbd0* check) throw();
-void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck_14063fbd0* check) throw();
-void hknpBodyManager_setProperty(BodyManager_14063fbd0* manager, BodyId_14063fbd0 id, unsigned short key, const float& value) throw();
-
-struct World_14063fbd0 {
-    uint8_t unk00[0x10];
-    BodyManager_14063fbd0 bodyManager;
-    ThreadSafetyCheck_14063fbd0 threadSafety;
-    void hknpWorld_setBodyProperty(BodyId_14063fbd0 bodyId, unsigned short key, const float& value);
-};
-
-struct WriteGuard_14063fbd0 {
-    ThreadSafetyCheck_14063fbd0& check;
-    WriteGuard_14063fbd0(ThreadSafetyCheck_14063fbd0& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
-    ~WriteGuard_14063fbd0() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
-};
-
-void World_14063fbd0::hknpWorld_setBodyProperty(BodyId_14063fbd0 bodyId, unsigned short key, const float& value)
-{
-    WriteGuard_14063fbd0 guard(threadSafety);
-    hknpBodyManager_setProperty(&bodyManager, bodyId, key, value);
-}
-}   // namespace f4m_1418d8b20
-
-// @f4 0x1418d8b80
-// hknpWorld::setBodyProperty<`anonymous namespace'::hkbnpStoredMotionInfo>   hknpworld.inl:431
-namespace f4m_1418d8b90 {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
-
-struct BodyId_14063fbd0 {
-    unsigned int value;
-    BodyId_14063fbd0() {}
-};
-
-struct ThreadSafetyCheck_14063fbd0 {
-    uint8_t unk00[8];
-};
-
-struct BodyManager_14063fbd0 {
-    uint8_t unk00[0x680];
-};
-
-void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck_14063fbd0* check) throw();
-void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck_14063fbd0* check) throw();
-void hknpBodyManager_setProperty_2(BodyManager_14063fbd0* manager, BodyId_14063fbd0 id, unsigned short key, const float& value) throw();
-
-struct World_14063fbd0 {
-    uint8_t unk00[0x10];
-    BodyManager_14063fbd0 bodyManager;
-    ThreadSafetyCheck_14063fbd0 threadSafety;
-    void hknpWorld_setBodyProperty_2(BodyId_14063fbd0 bodyId, unsigned short key, const float& value);
-};
-
-struct WriteGuard_14063fbd0 {
-    ThreadSafetyCheck_14063fbd0& check;
-    WriteGuard_14063fbd0(ThreadSafetyCheck_14063fbd0& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
-    ~WriteGuard_14063fbd0() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
-};
-
-void World_14063fbd0::hknpWorld_setBodyProperty_2(BodyId_14063fbd0 bodyId, unsigned short key, const float& value)
-{
-    WriteGuard_14063fbd0 guard(threadSafety);
-    hknpBodyManager_setProperty_2(&bodyManager, bodyId, key, value);
-}
-}   // namespace f4m_1418d8b90
-
 // @f4 0x1418d8bf0
 // hknpBodyManager::setProperty<hkLocalFrame *>   hknpbodymanager.inl:244
 namespace f4m_1418d8c00 {
@@ -4723,42 +4625,6 @@ Object* hkbnpRefCountedId_scalar_deleting_destructor_2(Object* apArg1, unsigned 
 }
 }   // namespace f4m_1418da250
 
-// @f4 0x1418da2b0
-// hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5,5,5,16> >::`scalar deleting destructor'
-namespace f4m_1418da2c0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1418da2c0(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xb0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1418da2c0
-
 // @f4 0x1418da310
 // hkSignal3<hknpWorld *,hknpBodyCinfo const *,hknpBodyId>::Slot::`scalar deleting destructor'
 namespace f4m_1418da320 {
@@ -4816,42 +4682,6 @@ hkObj* target_1418da3d0(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_1418da3d0
-
-// @f4 0x1418da4e0
-// hknpGroupCollisionFilter::`scalar deleting destructor'
-namespace f4m_1418da4f0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1418da4f0(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xb0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1418da4f0
 
 // @f4 0x1418da720
 // hknpStepInput::calcNumberOfThreads   hknpstepinput.inl:19
@@ -5210,37 +5040,6 @@ int hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 
 }
 }   // namespace f4m_1418da920
 
-// @f4 0x1418daaf0
-// hkbPhysicsInterface::getRigidBodyFutureTransformImpl   hkbphysicsinterface.h:237
-namespace f4m_1418dab00 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14(void*, void*, void*);
-};
-
-
-void hkbPhysicsInterface_getRigidBodyFutureTransformImpl(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    apArg1->vf14(apArg2, apArg4, apArg4);
-}
-}   // namespace f4m_1418dab00
-
 // @f4 0x1418dab30
 // hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5,5,5,16> >::getSystemGroupFromFilterInfo   hknpgroupcollisionfilter.inl:135
 namespace f4m_1418dab40 {
@@ -5402,73 +5201,6 @@ bool hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5,
     return _isCollisionEnabled(shapeInputA.m_collisionFilterInfo, shapeInputB.m_collisionFilterInfo) ? true : false;
 }
 }   // namespace f4m_1418dace0
-
-// @f4 0x1418dad40
-// hknpMotionManager::isMotionValid   hknpmotionmanager.inl:73
-namespace f4m_1418dad50 {
-struct hknpMotionId {
-    uint32_t m_value;
-
-    uint32_t value() const { return m_value; }
-};
-
-struct hknpMotion {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
-    uint16_t unk3C;
-    uint8_t unk3E;
-    uint8_t m_isAllocated;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-};
-
-template <class T>
-struct hkArray {
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    const T& operator[](int32_t index) const { return m_data[index]; }
-};
-
-class hknpMotionManager {
-public:
-    void* m_bodyManager;
-    hkArray<hknpMotion> m_motions;
-    uint8_t m_motionBufferIsUserOwned;
-    uint8_t pad19;
-    uint16_t pad1A;
-    hknpMotionId m_firstFreeMotionId;
-    hknpMotionId m_firstMarkedMotionId;
-    uint32_t m_numAllocatedMotions;
-    uint32_t m_numMarkedMotions;
-    uint32_t m_peakMotionIndex;
-
-    unsigned int isMotionValid(hknpMotionId id) const;
-};
-
-// src: PC_PDB_2019 0x1418dad50
-unsigned int hknpMotionManager::isMotionValid(hknpMotionId id) const {
-    if (id.value() <= m_peakMotionIndex) {
-        if (m_motions[static_cast<int32_t>(id.value())].m_isAllocated != 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_1418dad50
 
 // @f4 0x1418dad70
 // hkSignal3<hknpWorld *,hknpBodyCinfo const *,hknpBodyId>::MemberSlot<hkbnpPhysicsInterface,void (__cdecl hkbnpPhysicsInterface::*)(hknpWorld *,hknpBodyCinfo const *,hknpBodyId)>::matchMethod   hksignalslots.hxx:61

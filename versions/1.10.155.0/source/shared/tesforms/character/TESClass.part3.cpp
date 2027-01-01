@@ -89,56 +89,6 @@ TESClass::TESClass() throw()
 }
 }   // namespace f4m_1405a30e0
 
-// @f4 0x1405a3170
-// TESClass::~TESClass   tesclass.cpp:81
-namespace f4m_1405a3180 {
-// TESClass (src: RTTI)
-struct TESClass {
-    const void* const* vtable;
-    char unknown08[0x18];
-    const void* const* vtableTESFullName;
-    char member28[8];
-    const void* const* vtableTESDescription;
-    char unknown38[0x10];
-    const void* const* vtableTESTexture;
-    char unknown50[0x08];
-    const void* const* vtableBGSPropertySheet;
-};
-
-// src: RTTI vtable ??_7BaseFormComponent@@6B@
-extern const void* const DAT_142c4bf38[];
-// src: RTTI vtable ??_7TESClass@@6B@
-extern const void* const DAT_142cb82f8[];
-// src: RTTI vtable ??_7TESClass@@6BTESFullName@@@
-extern const void* const DAT_142cb8558[];
-// src: RTTI vtable ??_7TESClass@@6BTESDescription@@@
-extern const void* const DAT_142cb85a8[];
-// src: RTTI vtable ??_7TESClass@@6BTESTexture@@@
-extern const void* const DAT_142cb85e8[];
-// src: RTTI vtable ??_7TESClass@@6BBGSPropertySheet@@@
-extern const void* const DAT_142cb8648[];
-void BGSPropertySheet_dtor(void* object);
-void TESForm_dtor(void* object);
-void TESTexture_dtor(void* object);
-void BSFixedStringCS_dtor(void* object);
-
-// src: RTTI (destructor of TESClass; the scalar deleting destructor in vtable slot 0 calls it)
-void TESClass_Destructor(TESClass* object)
-{
-    object->vtable = DAT_142cb82f8;
-    object->vtableTESFullName = DAT_142cb8558;
-    object->vtableTESDescription = DAT_142cb85a8;
-    object->vtableTESTexture = DAT_142cb85e8;
-    object->vtableBGSPropertySheet = DAT_142cb8648;
-    BGSPropertySheet_dtor(&object->vtableBGSPropertySheet);
-    TESTexture_dtor(&object->vtableTESTexture);
-    object->vtableTESDescription = DAT_142c4bf38;
-    BSFixedStringCS_dtor(object->member28);
-    object->vtableTESFullName = DAT_142c4bf38;
-    TESForm_dtor(object);
-}
-}   // namespace f4m_1405a3180
-
 // @f4 0x1405a3200
 // TESClass::InitializeData   tesclass.cpp:88
 namespace f4m_1405a3210 {
@@ -529,42 +479,6 @@ bool TESClass::Load(TESFile* file)
 }
 }   // namespace f4m_1405a32b0
 
-// @f4 0x1405a3570
-// TESClass::SaveGame   tesclass.cpp:202
-namespace f4m_1405a3580 {
-void TESForm_SaveGame();
-
-void TESClass_SaveGame(void)
-{
-    TESForm_SaveGame();
-    return;
-}
-}   // namespace f4m_1405a3580
-
-// @f4 0x1405a3580
-// TESClass::LoadGame   tesclass.cpp:209
-namespace f4m_1405a3590 {
-void TESForm_LoadGame();
-
-void TESClass_LoadGame(void)
-{
-    TESForm_LoadGame();
-    return;
-}
-}   // namespace f4m_1405a3590
-
-// @f4 0x1405a3590
-// TESClass::Revert   tesclass.cpp:216
-namespace f4m_1405a35a0 {
-void TESForm_Revert();
-
-void TESClass_Revert(void)
-{
-    TESForm_Revert();
-    return;
-}
-}   // namespace f4m_1405a35a0
-
 // @f4 0x1405a35a0
 // GetComponentsTESClass   tesclass.cpp:48
 namespace f4m_1405a35b0 {
@@ -592,12 +506,6 @@ extern "C" void* GetComponentsTESClass_f(void* self, uint32_t type)
 }
 }   // namespace f4m_1405a35b0
 
-// @f4 0x1405a35e0
-// <lambda_3a4ecca32320eeba6412246a19ac5d84>::<lambda_3a4ecca32320eeba6412246a19ac5d84>   tesclass.cpp:98
-namespace f4m_1405a35f0 {
-void* lambda_3a4ecca3_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1405a35f0
-
 // @f4 0x1405a35f0
 // <lambda_3a4ecca32320eeba6412246a19ac5d84>::operator()   tesclass.cpp:95
 namespace f4m_1405a3600 {
@@ -616,51 +524,6 @@ unsigned int lambda_3a4ecca3_op_call(Object* apThis, unsigned __int64 auiArg1)
 	return 1;
 }
 }   // namespace f4m_1405a3600
-
-// @f4 0x1405a3630
-// <lambda_11c109eae4cace2c9aa3e4c733b69644>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405a3640 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_11c109ea_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1405a3640
-
-// @f4 0x1405a36c0
-// <lambda_2395e9a5696570c0f13f12105fb39de6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405a36d0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_2395e9a5_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1405a36d0
-
-// @f4 0x1405a36e0
-// <lambda_2395e9a5696570c0f13f12105fb39de6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405a36f0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_2395e9a5(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1405a36f0
 
 // @f4 0x1405a3730
 // <lambda_9f8e891ca4196f95e93dd2e5931279b4>::operator()   actorvalue.h:345
@@ -861,46 +724,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType(int aeType, Lambda& arFunc
 }
 }   // namespace f4m_1405a3880
 
-// @f4 0x1405a3af0
-// TESClass::`scalar deleting destructor'
-namespace f4m_1405a3b00 {
-struct MemoryManager;
-struct GameObject;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void TESClass_dtor(GameObject* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline void FreeObject(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-GameObject* TESClass_scalar_deleting_destructor(GameObject* object, uint32_t flags)
-{
-    TESClass_dtor(object);
-    if (flags & 1)
-        FreeObject(object);
-    return object;
-}
-}   // namespace f4m_1405a3b00
-
-// @f4 0x1429d5920
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d5930 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d5930
-
 // @f4 0x1429d5930
 // `anonymous namespace'::`dynamic initializer for 'TESClassregister''   tesclass.cpp:66
 namespace f4m_1429d5940 {
@@ -930,13 +753,3 @@ void init_sClassFactory()
 	atexit_f(destroy_sClassFactory);
 }
 }   // namespace f4m_1429d5960
-
-// @f4 0x142b6e200
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6e210 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b6e210

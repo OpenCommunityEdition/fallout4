@@ -10,19 +10,13 @@
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
 "3": {
-"?DAT_142c4a7c0@f4m_141e16510@@3QBQEBXB": "??_7hkBaseObject@@6B@",
-"?DAT_142e9a748@f4m_141e16170@@3PAPEAXA": "??_7bhkCharacterStateSwimming@@6B@",
 "?DAT_1465772a4@f4m_142b149b0@@3MA": "vBS2HkScaleSC+0x4",
 "?DAT_1465772a8@f4m_142b149b0@@3MA": "vBS2HkScaleSC+0x8",
-"?DeletebhkCharacterStateSwimming@f4m_141e16510@@YAPEAXPEAXI@Z": "??_EbhkCharacterStateSwimming@@UEAAPEAXI@Z",
-"?bhkCharacterStateSwimming_ctor@f4m_141e16170@@YAPEAUObject@1@PEAU21@@Z": "??0bhkCharacterStateSwimming@@QEAA@XZ",
-"?bhkCharacterStateSwimming_getType@f4m_141e16190@@YAIPEBVbhkCharacterStateSwimming@1@@Z": "?getType@bhkCharacterStateSwimming@@UEBA?AW4hknpCharacterStateType@hknpCharacterState@@XZ",
 "?bhkConvert_init_fBS2HkScaleSC@f4m_142b14990@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
 "?bhkConvert_init_vBS2HkScaleSC@f4m_142b149b0@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
 "?fBS2HkScaleSC_f@f4m_142b14990@@3MA": "fBS2HkScaleSC",
 "?fBS2HkScaleSC_f@f4m_142b149b0@@3MA": "fBS2HkScaleSC",
 "?fHk2BSScaleSC@f4m_142b14990@@3MA": "fHk2BSScaleSC",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e16510@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?vBS2HkScaleSC_f@f4m_142b149b0@@3MA": "vBS2HkScaleSC"
 }
 }

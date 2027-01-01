@@ -9,14 +9,10 @@
 "?truncatePartitionMaskToNumBones@hkbGeneratorPartitionInfo@f4m_141872c90@@AEAAXAEBVhkaSkeleton@2@H@Z": "?truncatePartitionMaskToNumBones@hkbGeneratorPartitionInfo@@AEAAXAEBVhkaSkeleton@@H@Z"
 },
 "3": {
-"??0hkbGeneratorPartitionInfo@f4m_141872490@@QEAA@XZ": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
 "?assignRange@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkLocalArray@I@f4m_141873190@@@f4m_141873190@@@f4m_141873190@@QEAAXHHH@Z": "?assignRange@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkLocalArray@I@@@@@@QEAAXHHH@Z",
 "?getBoneIndexFromTrackIdx@hkbGeneratorPartitionInfo@f4m_141872a00@@QEBAFAEBVhkaSkeleton@2@F@Z": "?getBoneIndexFromTrackIdx@hkbGeneratorPartitionInfo@@QEBAFAEBVhkaSkeleton@@F@Z",
 "?getPartitionPair@hkaMirroredSkeleton@f4m_141872770@@QEBAFF@Z": "?getPartitionPair@hkaMirroredSkeleton@@QEBAFF@Z",
 "?hkBitFieldBase_countOnes@f4m_1418728c0@@YA_K_KI@Z": "?countOnes@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@SAHPEBIH@Z",
-"?hkString_memCpy@f4m_1418724d0@@YAX_K00@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
-"?hkString_memSet@f4m_141872490@@YAXPEAXHH@Z": "?memSet@hkString@@YAXPEAXHH@Z",
-"?hkbGeneratorPartitionInfo_ctor@f4m_1418724d0@@YA_J_J0@Z": "??0hkbGeneratorPartitionInfo@@AEAA@AEBV0@@Z",
 "?hkbGeneratorPartitionInfo_setNumLodBones@f4m_1418728c0@@YAX_J_KF@Z": "?setNumLodBones@hkbGeneratorPartitionInfo@@QEAAXAEBVhkaSkeleton@@F@Z",
 "?hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones@f4m_1418728c0@@YAX_KI@Z": "?truncateBoneMaskToNumBones@hkbGeneratorPartitionInfo@@AEAAXH@Z",
 "?hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones@f4m_1418728c0@@YAX_K0I@Z": "?truncatePartitionMaskToNumBones@hkbGeneratorPartitionInfo@@AEAAXAEBVhkaSkeleton@@H@Z",

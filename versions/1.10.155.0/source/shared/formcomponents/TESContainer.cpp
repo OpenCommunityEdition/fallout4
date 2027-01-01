@@ -14,7 +14,7 @@ void TESContainer::ClearDataComponent() {
     FreeObjectList();
 }
 
-ContainerObject * TESContainer::GetFirstContainerObject() {
+ContainerObject *TESContainer::GetFirstContainerObject() {
     if (uiNumContainerObjects != 0)
         return *pContainerObjectsA;
     return 0;

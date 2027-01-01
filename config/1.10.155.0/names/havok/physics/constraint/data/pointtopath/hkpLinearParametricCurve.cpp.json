@@ -23,10 +23,7 @@
 "?getLengthFromStart@hkpLinearParametricCurve@f4m_141f74d80@@UEBAMM@Z": "?getLengthFromStart@hkpLinearParametricCurve@@UEBAMM@Z",
 "?getPoint@hkpLinearParametricCurve@f4m_141f745f0@@UEBAXMAEAVhkVector4f@@@Z": "?getPoint@hkpLinearParametricCurve@@UEBAXMAEAVhkVector4f@@@Z",
 "?getPointsToDraw@hkpLinearParametricCurve@f4m_141f750d0@@UEBAXAEAUhkArrayVector4f@2@@Z": "?getPointsToDraw@hkpLinearParametricCurve@@UEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
-"?getStart@hkpLinearParametricCurve@f4m_141f74d50@@UEBAMXZ": "?getStart@hkpLinearParametricCurve@@UEBAMXZ",
 "?getTangent@hkpLinearParametricCurve@f4m_141f74a20@@UEBAXMAEAVhkVector4f@@@Z": "?getTangent@hkpLinearParametricCurve@@UEBAXMAEAVhkVector4f@@@Z",
-"?hkpLinearParametricCurve_getEnd@f4m_141f74d60@@YAMPEAUCountHolder_141f74d60@1@@Z": "?getEnd@hkpLinearParametricCurve@@UEBAMXZ",
-"?hkpLinearParametricCurve_isClosedLoop@f4m_141f74f40@@YAPEAUObject2@1@PEAUObject@1@PEAU21@@Z": "?isClosedLoop@hkpLinearParametricCurve@@UEBA?AVhkBool@@XZ",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

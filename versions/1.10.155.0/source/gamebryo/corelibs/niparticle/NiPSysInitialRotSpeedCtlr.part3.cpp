@@ -173,68 +173,6 @@ bool NiPSysInitialRotSpeedCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2)
 }
 }   // namespace f4m_141c748e0
 
-// @f4 0x141c74970
-// NiPSysInitialRotSpeedCtlr::GetTargetFloatValue   nipsysinitialrotspeedctlr.cpp:48
-namespace f4m_141c74980 {
-struct Inner_141c74980
-{
-    uint8_t unk00[0x30];
-    uint32_t value; // 0x30
-};
-
-struct Object_141c74980
-{
-    void NiPSysInitialRotSpeedCtlr_GetTargetFloatValue(uint32_t* value) const;
-
-    uint8_t unk00[0x58];
-    Inner_141c74980* inner; // 0x58
-};
-
-// Copies the inner object's value out.
-void Object_141c74980::NiPSysInitialRotSpeedCtlr_GetTargetFloatValue(uint32_t* value) const
-{
-    *value = inner->value;
-}
-}   // namespace f4m_141c74980
-
-// @f4 0x141c74980
-// NiPSysInitialRotSpeedCtlr::SetTargetFloatValue   nipsysinitialrotspeedctlr.cpp:53
-namespace f4m_141c74990 {
-// NiPSysInitialRotSpeedCtlr_SetTargetFloatValue: sets the float at +0x30 of the object held at +0x58.
-// src: reasoned (name unknown)
-struct Inner_141c74990 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    float    value;  // 30
-};
-
-struct Object_141c74990 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    Inner_141c74990* inner;  // 58
-
-    void NiPSysInitialRotSpeedCtlr_SetTargetFloatValue(float a_value);
-};
-
-void Object_141c74990::NiPSysInitialRotSpeedCtlr_SetTargetFloatValue(float a_value)
-{
-    inner->value = a_value;
-}
-}   // namespace f4m_141c74990
-
 // @f4 0x142af3930
 // `dynamic initializer for 'NiPSysInitialRotSpeedCtlr::ms_RTTI''   nipsysinitialrotspeedctlr.cpp:20
 namespace f4m_142af3940 {

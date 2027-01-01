@@ -17,4 +17,8 @@ bool WaitingOnSoundScripts::Load(const BSStorage &akStorage) {
 
 SaveSoundCallbacksFunctor::SaveSoundCallbacksFunctor(BSStorage &arkStorage) : bSuccess(true), rkStorage(arkStorage) {}
 
+bool SaveSoundCallbacksFunctor::QSuccess() const {
+    return bSuccess;
+}
+
 }}  // namespace GameScript::SoundMgrInternal

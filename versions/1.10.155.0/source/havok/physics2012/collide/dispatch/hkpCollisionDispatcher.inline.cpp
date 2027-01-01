@@ -5,8 +5,10 @@ class __declspec(dllexport) hkMemoryRouter;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/memory/util/hkmemutil.h"
 #endif
 
 #ifdef BETAVERSION

@@ -11,22 +11,20 @@ struct __declspec(dllexport) hkpSetupStabilizationAtom;
 class __declspec(dllexport) hkpConstraintData;
 class __declspec(dllexport) hkpLimitedHingeConstraintData;
 
+#include <xmmintrin.h>
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/hkpconstraintdata.h"
+#include "havok/physics/constraint/data/limitedhinge/hkplimitedhingeconstraintdata.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/constraint/data/limitedhinge/hkplimitedhingeconstraintdata.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hkEnum<hkpConstraintAtom::AtomType, unsigned short>::hkEnum(hkpConstraintAtom::AtomType);
 template hkEnum<hkpConstraintAtom::AtomType, unsigned short>::hkEnum();
 template hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::hkEnum(hkpConstraintAtom::SolvingMethod);
 template hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::hkEnum();
 template void hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::operator=(hkpConstraintAtom::SolvingMethod);
 template hkBool hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::operator==(hkpConstraintAtom::SolvingMethod) const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

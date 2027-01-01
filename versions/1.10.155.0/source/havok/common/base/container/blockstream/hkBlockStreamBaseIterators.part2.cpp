@@ -602,15 +602,6 @@ void* hkBlockStreamBase_Modifier_advanceToNewBlock(hkBlockStreamBase::Modifier* 
 }
 }   // namespace f4m_14175e990
 
-// @f4 0x14175e9e0
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_14175e9f0 {
-int hkMath_min2(int apArg1, int apArg2)
-{
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_14175e9f0
-
 // @f4 0x14175ea70
 // hkBlockStreamBase::Block::setBytesUsed   hkblockstreambaseblock.inl:76
 namespace f4m_14175ea80 {

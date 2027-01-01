@@ -4,6 +4,8 @@ struct __declspec(dllexport) hkpSetLocalTranslationsConstraintAtom;
 struct __declspec(dllexport) hkpStiffSpringConstraintAtom;
 class __declspec(dllexport) hkpStiffSpringConstraintData;
 
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/stiffspring/hkpstiffspringconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/stiffspring/hkpstiffspringconstraintdata.h"
 

@@ -188,66 +188,6 @@ int hkBufferedStreamWriter_write(Object_141897310* buffer, const uint8_t* source
 }
 }   // namespace f4m_141897310
 
-// @f4 0x1418973b0
-// hkBufferedStreamWriter::flush   hkbufferedstreamwriter.cpp:122
-namespace f4m_1418973c0 {
-class hkClass;
-
-struct hkBool
-{
-    char m_bool;
-};
-
-class hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-class hkStreamWriter : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int write(const void* buf, int nbytes) = 0;
-    virtual void flush() {}
-};
-
-class hkBufferedStreamWriter : public hkStreamWriter
-{
-public:
-    virtual void flush();
-
-protected:
-    int flushBuffer();
-
-    hkStreamWriter* m_stream;
-    char*           m_buf;
-    int             m_bufSize;
-    int             m_bufCapacity;
-    hkBool          m_ownBuffer;
-};
-
-// src: PC_PDB_2019 0x1418973c0
-void hkBufferedStreamWriter::flush()
-{
-    flushBuffer();
-    if (m_stream)
-    {
-        m_stream->flush();
-    }
-}
-}   // namespace f4m_1418973c0
-
 // @f4 0x1418973e0
 // hkBufferedStreamWriter::isOk   hkbufferedstreamwriter.cpp:131
 namespace f4m_1418973f0 {
@@ -499,16 +439,6 @@ int32_t hkBufferedStreamWriter_tell(Owner_141897550* owner)
     return owner->value + delta;
 }
 }   // namespace f4m_141897550
-
-// @f4 0x141897580
-// hkBufferedStreamWriter::isBuffered   hkbufferedstreamwriter.cpp:195
-namespace f4m_141897590 {
-unsigned char* hkBufferedStreamWriter_isBuffered(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_141897590
 
 // @f4 0x141897590
 // hkBufferedStreamWriter::flushBuffer   hkbufferedstreamwriter.cpp:70

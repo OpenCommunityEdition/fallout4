@@ -149,64 +149,6 @@ class hknpVehicleLinearCastWheelCollide {public:struct WheelState {unsigned __in
 void hknpVehicleLinearCastWheelCollide::setWheelShapes(hknpVehicleInstance const* vehicle,hkArray<hknpShape*,hkContainerHeapAllocator> const& shapes){int numWheels=vehicle->m_data->m_numWheels;m_wheelStates.setSize(numWheels);for(hkUint8 i=0;i<numWheels;++i){m_wheelStates[i].m_shape=shapes[i];shapes[i]->addReference();}}
 }   // namespace f4m_141f9bf80
 
-// @f4 0x141f9c040
-// hknpVehicleLinearCastWheelCollide::updateBeforeCollisionDetection   hknpvehiclelinearcastwheelcollide.cpp:182
-namespace f4m_141f9c050 {
-extern void hknpVehicleLinearCastWheelCollide_updateWheelState(uint64_t, uint64_t, uint64_t);
-
-void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t argument1,uint64_t argument2)
-{
-  int value1;
-  uint8_t value2;
-
-  value1 = *(int *)(argument1 + 0x20);
-  value2 = 0;
-  if (0 < value1) {
-    do {
-      hknpVehicleLinearCastWheelCollide_updateWheelState((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value2));
-      value2 = value2 + 1;
-    } while ((int)(uint32_t)value2 < value1);
-  }
-  return;
-}
-}   // namespace f4m_141f9c050
-
-// @f4 0x141f9c0b0
-// hknpVehicleLinearCastWheelCollide::addToWorld   hknpvehiclelinearcastwheelcollide.cpp:341
-namespace f4m_141f9c0c0 {
-// Empty stub: returns immediately without touching any state.
-void hknpVehicleLinearCastWheelCollide_addToWorld() {
-}
-}   // namespace f4m_141f9c0c0
-
-// @f4 0x141f9c0c0
-// hknpVehicleLinearCastWheelCollide::removeFromWorld   hknpvehiclelinearcastwheelcollide.cpp:347
-namespace f4m_141f9c0d0 {
-// Empty stub: returns immediately without touching any state.
-void hknpVehicleLinearCastWheelCollide_removeFromWorld() {
-}
-}   // namespace f4m_141f9c0d0
-
-// @f4 0x141f9c0d0
-// hknpVehicleLinearCastWheelCollide::setCollisionFilterInfo   hknpvehiclelinearcastwheelcollide.cpp:353
-namespace f4m_141f9c0e0 {
-// Empty stub: returns immediately without touching any state.
-void hknpVehicleLinearCastWheelCollide_setCollisionFilterInfo() {
-}
-}   // namespace f4m_141f9c0e0
-
-// @f4 0x141f9c0e0
-// hknpVehicleLinearCastWheelCollide::wheelCollideCallback   hknpvehiclelinearcastwheelcollide.cpp:359
-namespace f4m_141f9c0f0 {
-void hknpVehicleLinearCastWheelCollide_centerWheelContactPoint();
-
-void hknpVehicleLinearCastWheelCollide_wheelCollideCallback(void)
-{
-    hknpVehicleLinearCastWheelCollide_centerWheelContactPoint();
-    return;
-}
-}   // namespace f4m_141f9c0f0
-
 // @f4 0x141f9c0f0
 // hknpVehicleLinearCastWheelCollide::centerWheelContactPoint   hknpvehiclelinearcastwheelcollide.cpp:365
 namespace f4m_141f9c100 {

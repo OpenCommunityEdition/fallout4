@@ -3,8 +3,11 @@
 class __declspec(dllexport) hknpArrayAction;
 class __declspec(dllexport) hknpEaseConstraintsAction;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/physics/physics/extensions/actions/easeconstraints/hknpeaseconstraintsaction.h"
+#include "havok/physics/physics/extensions/actions/hknpaction.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/extensions/actions/easeconstraints/hknpeaseconstraintsaction.h"
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"

@@ -1,0 +1,59 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "bsmain/bslagbonecontroller.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+BSLagBoneController::BSLagBoneController() : LocalRotation(NiQuaternion::IDENTITY), LocalPosition(NiPoint3::ZERO), fLinVelocity(10.0f),
+                                         fRotVelocity(1.57f), fMaxDistance(-1.0f) {}
+
+void BSLagBoneController::LinkObject(NiStream &arStream) {
+    NiTimeController::LinkObject(arStream);
+    SetTargetLocalData();
+}
+
+bool BSLagBoneController::RegisterStreamables(NiStream &arStream) {
+    return NiTimeController::RegisterStreamables(arStream);
+}
+
+NiObject *BSLagBoneController::CreateObject() {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    return new BSLagBoneController;
+}
+
+namespace CreateNS_BSLagBoneController {
+
+NiObject *Create() {
+    return BSLagBoneController::CreateObject();
+}
+
+}  // namespace CreateNS_BSLagBoneController
+
+void BSLagBoneController::SetRotVelocity(float afVelocity) {
+    fRotVelocity = afVelocity < 1.57f ? afVelocity : 1.57f;
+}
+
+bool BSLagBoneController::TargetIsRequiredType() const {
+    if (m_pkTarget) {
+        const NiRTTI *pRTTI = m_pkTarget->GetRTTI();
+        for (const NiRTTI *pRTTI2 = pRTTI; pRTTI2; pRTTI2 = pRTTI2->GetBaseRTTI()) {
+            if (pRTTI2 == &NiAVObject::ms_RTTI)
+                return true;
+        }
+    }
+    return false;
+}
+
+void BSLagBoneController::SetTarget(NiObjectNET *apTarget) {
+    NiTimeController::SetTarget(apTarget);
+    SetTargetLocalData();
+}

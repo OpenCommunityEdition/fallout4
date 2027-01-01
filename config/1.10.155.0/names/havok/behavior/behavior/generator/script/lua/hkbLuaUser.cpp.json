@@ -13,9 +13,6 @@
 "?hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose@@YAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV3@AEAVhkVector4f@@@Z": "?computeRagdollCenterOfMassFromModelPose@hkbRagdollUtils@@SAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z"
 },
 "3": {
-"?hkMath_quadReciprocal@f4m_141a7eb90@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
-"?hkbLuaBase_registerFunction@f4m_141a7ebb0@@YAXPEAXPEBDP6AXXZ@Z": "?registerFunction@hkbLuaBase@@SAXPEAUlua_State@hkbInternal@@PEBDP6AH0@Z@Z",
-"?hkbLuaUser_hklua_hkbGetRagdollBalanceErrorModelSpace@f4m_141a7ebb0@@YAXXZ": "?hklua_hkbGetRagdollBalanceErrorModelSpace@hkbLuaUser@@CAHPEAUlua_State@hkbInternal@@@Z",
-"?hkbLuaUser_openLuaUser@f4m_141a7ebb0@@YAXPEAX@Z": "?openLuaUser@hkbLuaUser@@SAXPEAUlua_State@hkbInternal@@@Z"
+"?hkMath_quadReciprocal@f4m_141a7eb90@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal"
 }
 }

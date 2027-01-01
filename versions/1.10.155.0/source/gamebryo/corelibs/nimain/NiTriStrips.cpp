@@ -9,7 +9,11 @@
 #include "gamebryo/corelibs/nimain/nitristrips.h"
 #include "gamebryo/corelibs/nimain/nitristripsdata.h"
 
-NiTriStrips::NiTriStrips(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists) : NiTriBasedGeom(new NiTriStripsData(usVertices, pkVertex, pkTexture, usTriangles, usStrips, pusStripLengths, pusStripLists)) {}
+NiTriStrips::NiTriStrips(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+                         NiGeometryData::TPtrAllocation<NiColorA> pkTexture, unsigned short usTriangles, unsigned short usStrips,
+                         unsigned short *pusStripLengths, unsigned short *pusStripLists) :
+                         NiTriBasedGeom(new NiTriStripsData(usVertices, pkVertex, pkTexture, usTriangles, usStrips, pusStripLengths,
+                         pusStripLists)) {}
 
 NiTriStrips::NiTriStrips(NiTriStripsData *pkModelData) : NiTriBasedGeom(pkModelData) {
 }

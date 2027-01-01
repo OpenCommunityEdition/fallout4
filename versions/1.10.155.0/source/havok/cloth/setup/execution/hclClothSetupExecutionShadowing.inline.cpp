@@ -12,6 +12,7 @@ class __declspec(dllexport) hclStaticShadowBufferDefinition;
 #include "havok/cloth/cloth/buffer/staticshadow/hclstaticshadowbufferdefinition.h"
 #include "havok/cloth/cloth/operator/convert/hclinputconvertoperator.h"
 #include "havok/cloth/cloth/operator/convert/hcloutputconvertoperator.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"

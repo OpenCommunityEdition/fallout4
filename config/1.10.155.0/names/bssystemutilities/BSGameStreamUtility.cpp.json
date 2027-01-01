@@ -1,12 +1,6 @@
 {
 "2": {
-"?BSGameStreamUtility_IsChunkInstalled@f4m_14292d750@@YA_NPEBVBSGameStreamUtility@1@@Z": "?IsChunkInstalled@BSGameStreamUtility@@UEAA_NI@Z",
-"?BSGameStreamUtility_doDestroy@f4m_14292d790@@YAXPEAVBSGameStreamUtility@1@@Z": "?doDestroy@BSGameStreamUtility@@MEAAXXZ",
 "?BSGameStreamUtility_doGetAllGameDataAvailable@f4m_14292d7b0@@YAEPEAUObject@1@@Z": "?doGetAllGameDataAvailable@BSGameStreamUtility@@MEAA_NXZ",
-"?BSGameStreamUtility_doGetInstallProgress@f4m_14292d7a0@@YAMXZ": "?doGetInstallProgress@BSGameStreamUtility@@MEAAMXZ",
-"?BSGameStreamUtility_doInitialize@f4m_14292d760@@YAXPEAUObject@1@EPEAX1IIEE@Z": "?doInitialize@BSGameStreamUtility@@MEAAX_N0III00@Z",
-"?BSGameStreamUtility_dtor@f4m_14292d730@@YAXPEAX@Z": "??1BSGameStreamUtility@@UEAA@XZ",
-"?DAT_142c48d60@f4m_14292d7a0@@3MA": "__real@3f800000",
 "?DAT_142c48d60@f4m_14292d7b0@@3MA": "__real@3f800000",
 "DAT_1430a2120": "??_7BSGameStreamUtility@@6B@"
 }

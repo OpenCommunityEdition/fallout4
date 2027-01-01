@@ -1,3 +1,42 @@
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/movementmessage.h"
+#include "game/ai/combat/combatcoveredpath.h"
+#include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combatpathingpolicy.h"
+#include "game/ai/combat/combatpathingrequestgeneric.h"
+#include "game/ai/combat/combatpathutilities.h"
+#include "game/ai/combat/combatpathutilities.local.h"
+#include "game/ai/combat/combatsharedpath.h"
 
 SettingT<INISettingCollection> bCombatPathSprinting("bCombatPathSprinting:Combat", true);
+
+namespace {
+
+AutoRegisterCombatPath<CombatPathRequestStandard, CombatPathDestinationLocation> registerCombatPath_Standard_Location;
+AutoRegisterCombatPath<CombatPathRequestStandard, CombatPathDestinationRef> registerCombatPath_Standard_Ref;
+AutoRegisterCombatPath<CombatPathRequestStandard, CombatPathDestinationActor> registerCombatPath_Standard_Actor;
+AutoRegisterCombatPath<CombatPathRequestMultiGoal, CombatPathDestinationLocations> registerCombatPath_Multi_Locations;
+AutoRegisterCombatPath<CombatPathRequestMultiGoal, CombatPathDestinationRefs> registerCombatPath_Multi_Refs;
+AutoRegisterCombatPath<CombatPathRequestWeightedMultiGoal, CombatPathDestinationLocations> registerCombatPath_WeightedMulti_Locations;
+AutoRegisterCombatPath<CombatPathRequestWeightedMultiGoal, CombatPathDestinationRefs> registerCombatPath_WeightedMulti_Refs;
+AutoRegisterCombatPath<CombatPathRequestStraightPath, CombatPathDestinationLocation> registerCombatPath_Straight_Location;
+AutoRegisterCombatPath<CombatPathRequestRotatePath, CombatPathDestinationLocation> registerCombatPath_Rotate_Location;
+AutoRegisterCombatPath<CombatPathRequestFlight, CombatPathDestinationLocation> registerCombatPath_Flight_Location;
+AutoRegisterCombatPath<CombatPathRequestFlight, CombatPathDestinationRef> registerCombatPath_Flight_Ref;
+AutoRegisterCombatPath<CombatPathRequestFlight, CombatPathDestinationActor> registerCombatPath_Flight_Actor;
+AutoRegisterCombatPath<CombatPathRequestOrbit, CombatPathDestinationLocation> registerCombatPath_Orbit_Location;
+AutoRegisterCombatPath<CombatPathRequestLanding, CombatPathDestinationLocation> registerCombatPath_Landing_Location;
+AutoRegisterCombatPath<CombatPathRequestHover, CombatPathDestinationNone> registerCombatPath_Hover_None;
+AutoRegisterCombatPath<CombatPathRequestFlyingAttack, CombatPathDestinationNone> registerCombatPath_FlyingAttack_None;
+AutoRegisterCombatObject<CombatApproachTargetPathController> registerCombatApproachTargetPathController;
+AutoRegisterCombatObject<CombatFollowTargetPathController> registerCombatFollowTargetPathController;
+AutoRegisterCombatObject<CombatPathingTweener> registerCombatPathingTweener;
+AutoRegisterPathing<CombatPathMovementMessageEvent<CombatPathTeleportEvent>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64> > autoRegisterCombatPathMovementMessageTeleportEvent(CombatPathMovementMessageEvent<CombatPathTeleportEvent>::GetClassType());
+
+}  // namespace
+
+AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard, CombatPathDestinationNone> autoRegisterCombatPathingRequestRetreat;
+AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard, CombatPathDestinationFollowActor> autoRegisterCombatPathingRequestFollowActor;

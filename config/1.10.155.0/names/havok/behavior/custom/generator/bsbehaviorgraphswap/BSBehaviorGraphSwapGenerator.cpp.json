@@ -1,13 +1,10 @@
 {
 "2": {
 "??0BSBehaviorGraphSwapGenerator@f4m_1418a47b0@@QEAA@XZ": "??0BSBehaviorGraphSwapGenerator@@QEAA@XZ",
-"??1IBehaviorGraphSwapSingleton@f4m_1418a4790@@UEAA@XZ": "??1IBehaviorGraphSwapSingleton@@MEAA@XZ",
 "??_7BSBehaviorGraphSwapGenerator@f4m_1418a47b0@@6B@": "??_7BSBehaviorGraphSwapGenerator@@6B@",
-"??_7IBehaviorGraphSwapSingleton@f4m_1418a4790@@6B@": "??_7IBehaviorGraphSwapSingleton@@6B@",
 "??_7hkbGenerator@f4m_1418a47b0@@6B@": "??_7hkbGenerator@@6B@",
 "?AllocAndConstruct_1418a48a0@f4m_1418a48a0@@YAPEAXPEAX@Z": "?cloneNode@BSBehaviorGraphSwapGenerator@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSBehaviorGraphSwapGenerator_activate@f4m_1418a4860@@YAXPEAX0@Z": "?activate@BSBehaviorGraphSwapGenerator@@UEAAXAEBVhkbContext@@@Z",
-"?BSBehaviorGraphSwapGenerator_canRecycleOutput@f4m_1418a4b30@@YA_NPEBVBSBehaviorGraphSwapGenerator@1@@Z": "?canRecycleOutput@BSBehaviorGraphSwapGenerator@@UEBA_NXZ",
 "?BSBehaviorGraphSwapGenerator_ctor@BehaviorGraphSwapGenerator@f4m_1418a4810@@QEAAPEAU12@UFinishLoadedObjectFlag@2@@Z": "??0BSBehaviorGraphSwapGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSBehaviorGraphSwapGenerator_ctor_2@BehaviorGraphSwapGenerator@f4m_1418a4bf0@@QEAAPEAU12@AEBU12@@Z": "??0BSBehaviorGraphSwapGenerator@@AEAA@AEBV0@@Z",
 "?BSBehaviorGraphSwapGenerator_deactivate@f4m_1418a4880@@YAXPEAX0@Z": "?deactivate@BSBehaviorGraphSwapGenerator@@UEAAXAEBVhkbContext@@@Z",

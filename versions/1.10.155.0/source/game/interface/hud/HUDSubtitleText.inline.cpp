@@ -3,6 +3,8 @@
 class __declspec(dllexport) ShowingLongSubtitleEvent;
 class __declspec(dllexport) ShowingWideSubtitleEvent;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -11,8 +13,11 @@ class __declspec(dllexport) ShowingWideSubtitleEvent;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/subtitlemanager.h"
 

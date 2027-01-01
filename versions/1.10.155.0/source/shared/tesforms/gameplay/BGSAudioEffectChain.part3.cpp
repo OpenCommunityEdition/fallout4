@@ -78,99 +78,6 @@ BGSAudioEffectChain::BGSAudioEffectChain()
 }
 }   // namespace f4m_1402c9b20
 
-// @f4 0x1402c9bf0
-// BGSAudioEffectChain::QEffectCount   bgsaudioeffectchain.cpp:40
-namespace f4m_1402c9c00 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402c9c00 {
-    uint8_t unknown0[24];
-    int value;
-};
-
-// Reads the value through argument 1.
-int BGSAudioEffectChain_QEffectCount(Owner_1402c9c00* p) { return p->value; }
-}   // namespace f4m_1402c9c00
-
-// @f4 0x1402c9c00
-// BGSAudioEffectChain::GetDebugID   bgsaudioeffectchain.cpp:127
-namespace f4m_1402c9c10 {
-struct VirtualTable_1402c9c10 {
-    void* unk00;   
-    void* unk08;   
-    void* unk10;   
-    void* unk18;   
-    void* unk20;   
-    void* unk28;   
-    void* unk30;   
-    void* unk38;   
-    void* unk40;   
-    void* unk48;   
-    void* unk50;   
-    void* unk58;   
-    void* unk60;   
-    void* unk68;   
-    void* unk70;   
-    void* unk78;   
-    void* unk80;   
-    void* unk88;   
-    void* unk90;   
-    void* unk98;   
-    void* unkA0;   
-    void* unkA8;   
-    void* unkB0;   
-    void* unkB8;   
-    void* unkC0;   
-    void* unkC8;   
-    void* unkD0;   
-    void* unkD8;   
-    void* unkE0;   
-    void* unkE8;   
-    void* unkF0;   
-    void* unkF8;   
-    void* unk100;  
-    void* unk108;  
-    void* unk110;  
-    void* unk118;  
-    void* unk120;  
-    void* unk128;  
-    void* unk130;  
-    void* unk138;  
-    void* unk140;  
-    void* unk148;  
-    void* unk150;  
-    void* unk158;  
-    void* unk160;  
-    void* unk168;  
-    void* unk170;  
-    void* unk178;  
-    void* unk180;  
-    void* unk188;  
-    void* unk190;  
-    void* unk198;  
-    void* unk1A0;  
-    void* unk1A8;  
-    void* unk1B0;  
-    void* unk1B8;  
-    void* unk1C0;  
-    void* unk1C8;  
-    void* unk1D0;  
-};
-
-struct VirtualObject_1402c9c10 {
-    VirtualTable_1402c9c10* vtable;   
-    void* unk08;   
-    void* unk10;   
-    void* unk18;   
-};
-
-void BGSAudioEffectChain_GetDebugID(VirtualObject_1402c9c10* self)
-{
-    VirtualObject_1402c9c10* base = reinterpret_cast<VirtualObject_1402c9c10*>(reinterpret_cast<char*>(self) - 0x20);
-    typedef void (*VirtualMethod)(VirtualObject_1402c9c10*);
-    reinterpret_cast<VirtualMethod>(base->vtable->unk1D0)(base);
-}
-}   // namespace f4m_1402c9c10
-
 // @f4 0x1402c9c20
 // BGSAudioEffectChain::ClearData   bgsaudioeffectchain.cpp:52
 namespace f4m_1402c9c30 {
@@ -304,25 +211,6 @@ void BGSAudioEffectChain_1402c9c30::BGSAudioEffectChain_ClearData()
     }
 }
 }   // namespace f4m_1402c9c30
-
-// @f4 0x1402ca190
-// BGSAudioEffectChain::ForEachEffectImpl   bgsaudioeffectchain.cpp:46
-namespace f4m_1402ca1a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTArray_ForEach(void*);
-
-void BGSAudioEffectChain_ForEachEffectImpl(Object* apArg1)
-{
-    BSTArray_ForEach(&apArg1->m8);
-}
-}   // namespace f4m_1402ca1a0
 
 // @f4 0x1402ca1a0
 // <lambda_9ca40b5cf082949fca1fe4ce76529231>::operator()   bgsaudioeffectchain.cpp:54

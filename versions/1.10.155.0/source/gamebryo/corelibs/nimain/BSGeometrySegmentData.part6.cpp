@@ -458,19 +458,6 @@ void* BSGeometrySegmentData_CreateClone(void* self, void* arg)
 }
 }   // namespace f4m_141b9bbb0
 
-// @f4 0x141b9bca0
-// BSGeometrySegmentData::CopyMembers   bsgeometrysegmentdata.cpp:758
-namespace f4m_141b9bcb0 {
-void NiObject_CopyMembers(void*, void*);
-void BSGeometrySegmentData_CopyFrom(void*, void*);
-
-void BSGeometrySegmentData_CopyMembers(void* apArg1, void* apArg2)
-{
-    NiObject_CopyMembers(apArg1, apArg2);
-    BSGeometrySegmentData_CopyFrom(apArg2, apArg1);
-}
-}   // namespace f4m_141b9bcb0
-
 // @f4 0x141b9c250
 // BSGeometrySegmentData::SaveBinary   bsgeometrysegmentdata.cpp:604
 namespace f4m_141b9c260 {
@@ -579,46 +566,6 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 }
 }   // namespace f4m_141b9c260
 
-// @f4 0x141b9c4a0
-// BSGeometrySegmentData::BSGeometrySegmentData   bsgeometrysegmentdata.cpp:55
-namespace f4m_141b9c4b0 {
-// BSGeometrySegmentData vtable.  src: RTTI (??_7BSGeometrySegmentData@@6B@)
-extern "C" char DAT_142e14af8[];
-
-// The base constructor.  src: traced callee
-extern "C" void NiObject_ctor(void* p);
-
-// The segment initialiser.  src: traced callee
-extern "C" void BSGeometrySegmentData_Init(void* p, int a2, int a3);
-
-// The geometry segment data.  src: RTTI (BSGeometrySegmentData)
-struct BSGeometrySegmentData {
-    void* m_pVTable;       // +0x00
-    uint8_t m_pad008[8];
-    uint64_t m_uField10;   // +0x10
-    uint64_t m_uField18;   // +0x18
-    uint64_t m_uField20;   // +0x20
-    uint8_t m_pad028[0x10];
-    uint32_t m_uField38;   // +0x38
-};
-
-// Constructs the geometry segment data.  src: RTTI (BSGeometrySegmentData)
-BSGeometrySegmentData* BSGeometrySegmentData_ctor(BSGeometrySegmentData* self)
-{
-    NiObject_ctor(self);
-    self->m_pVTable = DAT_142e14af8;
-
-    uint64_t* pField10 = &self->m_uField10;
-    *pField10 = 0;
-    self->m_uField18 = 0;
-    self->m_uField20 = 0;
-    self->m_uField38 = 0;
-
-    BSGeometrySegmentData_Init(self, 0, 0);
-    return self;
-}
-}   // namespace f4m_141b9c4b0
-
 // @f4 0x141b9c4f0
 // BSGeometrySegmentData::BSGeometrySegmentData   bsgeometrysegmentdata.cpp:35
 namespace f4m_141b9c500 {
@@ -672,39 +619,6 @@ extern "C" Cls_141b9c500* BSGeometrySegmentData_ctor_2(Cls_141b9c500* self, uint
     return self;
 }
 }   // namespace f4m_141b9c500
-
-// @f4 0x141b9c5b0
-// BSGeometrySegmentData::BSGeometrySegmentData   bsgeometrysegmentdata.cpp:46
-namespace f4m_141b9c5c0 {
-extern "C" {
-void NiObject_ctor(void* obj);
-void BSGeometrySegmentData_Init(void* obj, uint32_t a, uint32_t b);
-extern char DAT_142e14af8;
-}
-
-struct BSGeometrySegmentData {
-    void* vptr;
-    char pad08[8];
-    void* field10;
-    void* field18;
-    void* field20;
-    char pad28[0x10];
-    uint32_t field38;
-};
-
-// Constructs a geometry segment record and registers it with the segment table.
-BSGeometrySegmentData* BSGeometrySegmentData_ctor_3(BSGeometrySegmentData* self, uint32_t a, uint32_t b)
-{
-    NiObject_ctor(self);
-    self->vptr = &DAT_142e14af8;
-    memset(&self->field10, 0, sizeof(self->field10));
-    self->field18 = nullptr;
-    self->field20 = nullptr;
-    self->field38 = 0;
-    BSGeometrySegmentData_Init(self, a, b);
-    return self;
-}
-}   // namespace f4m_141b9c5c0
 
 // @f4 0x141b9c610
 // BSGeometrySegmentData::~BSGeometrySegmentData   bsgeometrysegmentdata.cpp:144
@@ -2660,50 +2574,6 @@ void BSGeometrySegmentData_UpdateDrawData(BSGeometrySegmentData* thisPtr)
 }
 }   // namespace f4m_141b9ddb0
 
-// @f4 0x141b9dec0
-// BSGeometrySegmentData::AddSegmentToDrawDataIfEnabled   bsgeometrysegmentdata.cpp:1051
-namespace f4m_141b9ded0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class BSGeometrySegmentData
-{
-public:
-    void BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(unsigned int auiArrayIndex);
-    void AddRangeToDrawData(unsigned int start, unsigned int count);
-
-    struct Segment
-    {
-        uint32_t first;
-        uint32_t count;
-        uint8_t unknown008[0x4];
-        uint32_t numPrimitives;
-        uint8_t enabled;
-        uint8_t unknown011[0x3];
-    };
-
-    uint8_t unknown000[0x18];
-    Segment* pSegments;
-};
-
-void BSGeometrySegmentData::BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(unsigned int auiArrayIndex)
-{
-    if (!pSegments[auiArrayIndex].enabled && pSegments[auiArrayIndex].count != 0)
-    {
-        AddRangeToDrawData(pSegments[auiArrayIndex].first, pSegments[auiArrayIndex].count);
-        return;
-    }
-    unsigned int numPrimitives = pSegments[auiArrayIndex].numPrimitives;
-    if (numPrimitives != 0)
-    {
-        unsigned int start = auiArrayIndex + 1;
-        unsigned int end = start + numPrimitives;
-        for (unsigned int index = start; index < end; ++index)
-            BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(index);
-    }
-}
-}   // namespace f4m_141b9ded0
-
 // @f4 0x141b9df40
 // BSGeometrySegmentData::AddRangeToDrawData   bsgeometrysegmentdata.cpp:996
 namespace f4m_141b9df50 {
@@ -4271,33 +4141,6 @@ BSGeometrySegmentSharedData::BSGeometrySegmentSharedData(unsigned auiNumSegments
   }
 }
 }   // namespace f4m_141b9fa30
-
-// @f4 0x141b9ffc0
-// BSGeometrySegmentData::`scalar deleting destructor'
-namespace f4m_141b9ffd0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class BSGeometrySegmentData;
-
-void BSGeometrySegmentData_dtor(BSGeometrySegmentData* object);  // BSGeometrySegmentData's destructor
-
-// src: RTTI (slot 0 of BSGeometrySegmentData's vtable, .?AVBSGeometrySegmentData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSGeometrySegmentData* object, unsigned int flags)
-{
-    BSGeometrySegmentData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b9ffd0
 
 // @f4 0x142aeea70
 // `dynamic initializer for 'BSGeometrySegmentFlagData::SegmentBoneDefaultC''   bsgeometrysegmentdata.cpp:23

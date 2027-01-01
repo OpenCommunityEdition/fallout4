@@ -287,20 +287,6 @@ void UISaveLoadManager::ResetSaveList()
 }
 }   // namespace f4m_1412bc190
 
-// @f4 0x1412bc1f0
-// UISaveLoadManager::PerformSaveValidityChecks   uisaveloadmanager.cpp:191
-namespace f4m_1412bc200 {
-typedef void (*CallbackFunc)();
-
-// src: reasoned name; calls the given callback if there is one and always reports success
-bool InvokeOptionalCallback(void* a_context, CallbackFunc a_callback)
-{
-    if (a_callback)
-        a_callback();
-    return true;
-}
-}   // namespace f4m_1412bc200
-
 // @f4 0x1412bc210
 // UISaveLoadManager::IsSaveValid   uisaveloadmanager.cpp:461
 namespace f4m_1412bc220 {
@@ -356,15 +342,6 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 auiArg1)
 	return 0;
 }
 }   // namespace f4m_1412bc220
-
-// @f4 0x1412bc270
-// UISaveLoadManager::CanSaveOnCurrentDevice   uisaveloadmanager.cpp:226
-namespace f4m_1412bc280 {
-int UISaveLoadManager_CanSaveOnCurrentDevice()
-{
-    return 0;
-}
-}   // namespace f4m_1412bc280
 
 // @f4 0x1412bc280
 // UISaveLoadManager::SetSaveLoadListParams   uisaveloadmanager.cpp:236
@@ -678,19 +655,6 @@ void* UISaveLoadManager_GetContinueCharacter()
     return nullptr;
 }
 }   // namespace f4m_1412bca50
-
-// @f4 0x1412bca70
-// UISaveLoadManager::SaveNewGame   uisaveloadmanager.cpp:345
-namespace f4m_1412bca80 {
-extern void* pSaveLoadManager;
-
-void BGSSaveLoadManager_SaveGame(void*, int, uint32_t, int, bool);
-
-void UISaveLoadManager_SaveNewGame(void*, void*, uint32_t value3)
-{
-    BGSSaveLoadManager_SaveGame(pSaveLoadManager, 0, value3 | 0xffffffff, 0, true);
-}
-}   // namespace f4m_1412bca80
 
 // @f4 0x1412bcaa0
 // UISaveLoadManager::OverwriteSave   uisaveloadmanager.cpp:352
@@ -1157,132 +1121,6 @@ void SetLocationName_f(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* 
 }
 }   // namespace f4m_1412bd150
 
-// @f4 0x1412bd6f0
-// <lambda_0bc98640ea0a5bcdbc3037d1c7bedf5b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412bd700 {
-struct FUN_1412bd700_Target;
-
-struct FUN_1412bd700_Registry {
-    uint8_t base[0x200];
-    uint8_t table[1];
-};
-
-void BSResource_Streamer_RescheduleEntry(void* table, FUN_1412bd700_Target* target, uint32_t id);
-
-extern FUN_1412bd700_Registry* DAT_1438ccfd0;
-
-// Registers the target under the given id when one is supplied; always reports false.
-bool lambda_0bc98640_op_call(const uint32_t* id, FUN_1412bd700_Target** target)
-{
-    if (*target) {
-        BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0->table, *target, *id);
-    }
-    return false;
-}
-}   // namespace f4m_1412bd700
-
-// @f4 0x1412bd770
-// <lambda_e421da7c43fd20e94045391b2d1d84f8>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412bd780 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_e421da7c_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412bd780
-
-// @f4 0x1412bd800
-// <lambda_2899106d20868059a98f28b9b846d8a6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412bd810 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1412bd810 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1412bd810 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1412bd810* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry1412bd810* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_2899106d_op_call(void* context, Entry1412bd810** item)
-{
-    EntryManager1412bd810* manager = DAT_1438ccfd0;
-    Entry1412bd810* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1412bd810
-
-// @f4 0x1412bd850
-// <lambda_2899106d20868059a98f28b9b846d8a6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412bd860 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2899106d(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412bd860
-
-// @f4 0x1412bd8d0
-// <lambda_3c50c1a09281a001c3b6377c86b0271a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412bd8e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_3c50c1a0_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1412bd8e0
-
-// @f4 0x1412bd8f0
-// <lambda_3c50c1a09281a001c3b6377c86b0271a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412bd900 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_3c50c1a0(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1412bd900
-
 // @f4 0x1412bd930
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTable   bstscattertable.h:1505
 namespace f4m_1412bd940 {
@@ -1446,30 +1284,6 @@ void InitIdentityMatrix_142ad13a0()
 }
 }   // namespace f4m_142ad13a0
 
-// @f4 0x142ad13f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ad1400 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ad1400
-
-// @f4 0x142ad1400
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ad1410 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ad1410
-
 // @f4 0x142bf6860
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bf6870 {
@@ -1505,13 +1319,3 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bf6870
-
-// @f4 0x142bf68d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bf68e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bf68e0

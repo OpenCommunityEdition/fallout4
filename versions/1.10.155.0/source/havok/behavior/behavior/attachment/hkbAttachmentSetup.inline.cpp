@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbAttachmentSetup.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "havok/behavior/behavior/attachment/hkbattachmentsetup.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkEnum<hkbAttachmentSetup::AttachmentType, signed char>::hkEnum(hkbAttachmentSetup::AttachmentType);

@@ -119,24 +119,6 @@ ClothBuffers* hclSimClothInstance_createCurrentPositionsPlug(ClothSource* src)
 }
 }   // namespace f4m_141dda810
 
-// @f4 0x141dda960
-// hclSimClothInstance::createPreviousPositionsPlug   hclsimclothinstance.cpp:200
-namespace f4m_141dda970 {
-char* hclSimClothInstance_createCurrentPositionsPlug(void* object);
-
-// Creates the object's entry with hclSimClothInstance_createCurrentPositionsPlug and initialises it: the owner pointer (from +0x28) and cleared state;
-// returns the entry.
-char* hclSimClothInstance_createPreviousPositionsPlug(char* object)
-{
-    char* entry = hclSimClothInstance_createCurrentPositionsPlug(object);
-    *reinterpret_cast<void**>(entry + 0x10) = *reinterpret_cast<void**>(object + 0x28);
-    *reinterpret_cast<void**>(entry + 0x38) = 0;
-    *reinterpret_cast<uint32_t*>(entry + 0x40) = 0;
-    entry[0x44] = 0;
-    return entry;
-}
-}   // namespace f4m_141dda970
-
 // @f4 0x141dda990
 // hclSimClothInstance::addAction   hclsimclothinstance.cpp:216
 namespace f4m_141dda9a0 {
@@ -282,31 +264,6 @@ void hclSimClothInstance::updateParticlesAabb()
     rStream.mark(DAT_142c630d0);
 }
 }   // namespace f4m_141ddaad0
-
-// @f4 0x141ddaf20
-// hclSimClothInstance::getSimulationInfo   hclsimclothinstance.cpp:541
-namespace f4m_141ddaf30 {
-// Returns the object's override at +0x1D8, or else the part at +0x10 of the object its +0x10 points to.
-char* hclSimClothInstance_getSimulationInfo(const char* object)
-{
-    char* found = *reinterpret_cast<char* const*>(object + 0x1D8);
-    if (!found) {
-        found = *reinterpret_cast<char* const*>(object + 0x10) + 0x10;
-    }
-    return found;
-}
-}   // namespace f4m_141ddaf30
-
-// @f4 0x141ddb030
-// hclSimClothInstance::enableCollisionAabbsUpdate   hclsimclothinstance.cpp:231
-namespace f4m_141ddb040 {
-struct Obj {
-    char m_pad[0x1c8];
-    unsigned char m_value;
-};
-
-void hclSimClothInstance_enableCollisionAabbsUpdate(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_141ddb040
 
 // @f4 0x141ddb040
 // hclSimClothInstance::getRuntimeCollidable   hclsimclothinstance.cpp:236

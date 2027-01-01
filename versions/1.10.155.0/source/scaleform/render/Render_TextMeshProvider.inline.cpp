@@ -1,11 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_TextMeshProvider.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { struct __declspec(dllexport) RasterGlyphVertex; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Fence; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextMeshProvider; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphCache; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) GlyphParam; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TextLayout; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) StrokerAA; } }
 
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_arraystaticbuff.h"
@@ -16,9 +20,12 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
 #include "scaleform/render/render_glyphcache.h"
 #include "scaleform/render/render_glyphparam.h"
 #include "scaleform/render/render_glyphqueue.h"
+#include "scaleform/render/render_math2d.h"
 #include "scaleform/render/render_meshkey.h"
 #include "scaleform/render/render_primitive.h"
+#include "scaleform/render/render_strokeraa.h"
 #include "scaleform/render/render_sync.h"
+#include "scaleform/render/render_textlayout.h"
 #include "scaleform/render/render_textmeshprovider.h"
 
 template void Scaleform::Alg::QuickSort<Scaleform::Render::ArrayPaged<Scaleform::Render::TmpTextMeshEntry, 6, 4>, Scaleform::Render::TextMeshProvider::CmpEntries>(Scaleform::Render::ArrayPaged<Scaleform::Render::TmpTextMeshEntry, 6, 4> &, Scaleform::Render::TextMeshProvider::CmpEntries);

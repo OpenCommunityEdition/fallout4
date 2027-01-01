@@ -23,24 +23,6 @@
 #include "Setting.h"
 #include <windows.h>
 
-// @f4 0x141d666f0
-// BSConnectPoint::Children::CreateClone   bsconnectpoint.cpp:215
-namespace f4m_141d66700 {
-void* BSConnectPoint_Children_CreateClone(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141d66700
-
-// @f4 0x141d66700
-// BSConnectPoint::Children::CopyMembers   bsconnectpoint.cpp:224
-namespace f4m_141d66710 {
-// Does nothing (an empty override or callback).
-void BSConnectPoint_Children_CopyMembers()
-{
-}
-}   // namespace f4m_141d66710
-
 // @f4 0x141d66830
 // BSConnectPoint::Children::LinkObject   bsconnectpoint.cpp:281
 namespace f4m_141d66840 {
@@ -68,18 +50,6 @@ extern "C" void BSConnectPoint_Children_LinkObject(Cls_141d66840* self, Arg_141d
     }
 }
 }   // namespace f4m_141d66840
-
-// @f4 0x141d66890
-// BSConnectPoint::Children::RegisterStreamables   bsconnectpoint.cpp:302
-namespace f4m_141d668a0 {
-void NiExtraData_RegisterStreamables();
-
-void BSConnectPoint_Children_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141d668a0
 
 // @f4 0x141d668a0
 // BSConnectPoint::Children::SaveBinary   bsconnectpoint.cpp:311
@@ -298,18 +268,6 @@ void Children::SaveBinary(NiStream& stream)
 }  // namespace BSConnectPoint
 }   // namespace f4m_141d668b0
 
-// @f4 0x141d66950
-// BSConnectPoint::Children::IsEqual   bsconnectpoint.cpp:333
-namespace f4m_141d66960 {
-void NiExtraData_IsEqual();
-
-void BSConnectPoint_Children_IsEqual(void)
-{
-    NiExtraData_IsEqual();
-    return;
-}
-}   // namespace f4m_141d66960
-
 // @f4 0x141d66960
 // BSConnectPoint::Children::CreateObject   bsconnectpoint.cpp:342
 namespace f4m_141d66970 {
@@ -471,85 +429,6 @@ extern "C" Children* BSConnectPoint_Children_ctor(Children* self, uint32_t count
     return self;
 }
 }   // namespace f4m_141d66a40
-
-// @f4 0x141d66bc0
-// BSConnectPoint::Parent::Parent   bsconnectpoint.cpp:692
-namespace f4m_141d66bd0 {
-struct Object;
-struct Arg1;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned int u0;
-	char pad04[0x4];
-	Member8_Object k8;
-	Member10_Object k10;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-};
-
-struct Member8_Arg1
-{
-	char data[0x8];
-};
-
-struct Member10_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x8];
-	Member8_Arg1 k8;
-	Member10_Arg1 k10;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-};
-
-void BSFixedString_ctor_3(void*);
-void BSFixedString_op_assign(void*, void*);
-
-Object* BSConnectPoint_Parent_ctor(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = 0;
-	BSFixedString_ctor_3(&apThis->k8);
-	BSFixedString_ctor_3(&apThis->k10);
-	BSFixedString_op_assign(&apThis->k8, &apArg1->k8);
-	BSFixedString_op_assign(&apThis->k10, &apArg1->k10);
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
-	apThis->u24 = apArg1->u24;
-	apThis->u28 = apArg1->u28;
-	apThis->u2c = apArg1->u2c;
-	apThis->u30 = apArg1->u30;
-	apThis->u34 = apArg1->u34;
-	return apThis;
-}
-}   // namespace f4m_141d66bd0
 
 // @f4 0x141d66c70
 // BSConnectPoint::Parent::SaveBinary   bsconnectpoint.cpp:704
@@ -771,24 +650,6 @@ void BSConnectPoint_Parent_ConnectChild(MarkerTransform *marker, AttachRecord &r
 }
 }   // namespace f4m_141d67180
 
-// @f4 0x141d67410
-// BSConnectPoint::Parents::CreateClone   bsconnectpoint.cpp:972
-namespace f4m_141d67420 {
-void* BSConnectPoint_Parents_CreateClone(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141d67420
-
-// @f4 0x141d67420
-// BSConnectPoint::Parents::CopyMembers   bsconnectpoint.cpp:981
-namespace f4m_141d67430 {
-// Does nothing (an empty override or callback).
-void BSConnectPoint_Parents_CopyMembers()
-{
-}
-}   // namespace f4m_141d67430
-
 // @f4 0x141d67600
 // BSConnectPoint::Parents::LinkObject   bsconnectpoint.cpp:1016
 namespace f4m_141d67610 {
@@ -834,18 +695,6 @@ void Object::BSConnectPoint_Parents_LinkObject(Object2* apArg2)
     }
 }
 }   // namespace f4m_141d67610
-
-// @f4 0x141d67680
-// BSConnectPoint::Parents::RegisterStreamables   bsconnectpoint.cpp:1034
-namespace f4m_141d67690 {
-void NiExtraData_RegisterStreamables();
-
-void BSConnectPoint_Parents_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141d67690
 
 // @f4 0x141d67690
 // BSConnectPoint::Parents::SaveBinary   bsconnectpoint.cpp:1043
@@ -932,18 +781,6 @@ void NamedEntryData::BSConnectPoint_Parents_SaveBinary(NiStream& stream) {
 }
 }   // namespace f4m_141d676a0
 
-// @f4 0x141d67780
-// BSConnectPoint::Parents::IsEqual   bsconnectpoint.cpp:1063
-namespace f4m_141d67790 {
-void NiExtraData_IsEqual();
-
-void BSConnectPoint_Parents_IsEqual(void)
-{
-    NiExtraData_IsEqual();
-    return;
-}
-}   // namespace f4m_141d67790
-
 // @f4 0x141d67860
 // BSConnectPoint::Parents::Parents   bsconnectpoint.cpp:945
 namespace f4m_141d67870 {
@@ -1003,24 +840,6 @@ BSConnectPoint::Parents::Parents() : NiExtraData(BSConnectPoint_Parents_TagS)
 {
 }
 }   // namespace f4m_141d67870
-
-// @f4 0x141d67d00
-// BSConnectPoint::ChildOrigin::CreateClone   bsconnectpoint.cpp:1155
-namespace f4m_141d67d10 {
-void* BSConnectPoint_ChildOrigin_CreateClone(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141d67d10
-
-// @f4 0x141d67d10
-// BSConnectPoint::ChildOrigin::CopyMembers   bsconnectpoint.cpp:1163
-namespace f4m_141d67d20 {
-// Does nothing (an empty override or callback).
-void BSConnectPoint_ChildOrigin_CopyMembers()
-{
-}
-}   // namespace f4m_141d67d20
 
 // @f4 0x141d67d20
 // BSConnectPoint::ChildOrigin::ClearAllOriginData   bsconnectpoint.cpp:1172

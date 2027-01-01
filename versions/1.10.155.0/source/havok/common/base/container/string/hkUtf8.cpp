@@ -1,10 +1,10 @@
 
 bool s_isUtf8ContinuationByte(int aiValue) {
-    return (aiValue &0xC0) == 128;
+    return (aiValue & 0xC0) == 128;
 }
 
 bool s_isUtf8LeadByte(int aiValue) {
-    return (aiValue &0xC0) == 192;
+    return (aiValue & 0xC0) == 192;
 }
 
 bool s_isPlainAscii(int aiValue) {

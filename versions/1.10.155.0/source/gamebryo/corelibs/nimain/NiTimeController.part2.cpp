@@ -4,62 +4,6 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141ba6830
-// NiTimeController::IsEqual   nitimecontroller.cpp:528
-namespace f4m_141ba6840 {
-// Engine object-model types, declared with only what this translation unit needs.
-class NiObjectNET;
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
-
-class NiTimeController : public NiObject
-{
-public:
-    unsigned short m_uFlags;            // NiTFlags<unsigned short, NiTimeController>
-    float m_fFrequency;
-    float m_fPhase;
-    float m_fLoKeyTime;
-    float m_fHiKeyTime;
-    float m_fStartTime;
-    float m_fLastTime;
-    float m_fWeightedLastTime;
-    float m_fScaledTime;
-    NiObjectNET* m_pkTarget;
-    NiTimeController* m_spNext;         // NiPointer<NiTimeController>
-
-    virtual bool IsEqual(NiObject* pkObject);
-};
-
-// Compares the object identity, the flags and the key timing range of two
-// controllers; the target slot only has to agree on being set or not.
-// src: PC_PDB_2019 0x141ba6840
-bool NiTimeController::IsEqual(NiObject* pkObject)
-{
-    NiTimeController* pkOther = (NiTimeController*)pkObject;
-
-    if (!NiObject::IsEqual(pkObject)
-        || m_uFlags != pkOther->m_uFlags
-        || m_fFrequency != pkOther->m_fFrequency
-        || m_fPhase != pkOther->m_fPhase
-        || m_fLoKeyTime != pkOther->m_fLoKeyTime
-        || m_fHiKeyTime != pkOther->m_fHiKeyTime)
-    {
-        return false;
-    }
-
-    if (m_pkTarget && !pkOther->m_pkTarget)
-        return false;
-    if (!m_pkTarget && pkOther->m_pkTarget)
-        return false;
-
-    return true;
-}
-}   // namespace f4m_141ba6840
-
 // @f4 0x141ba6d30
 // NiTimeController::ComputeScaledTime   nitimecontroller.cpp:89
 namespace f4m_141ba6d40 {

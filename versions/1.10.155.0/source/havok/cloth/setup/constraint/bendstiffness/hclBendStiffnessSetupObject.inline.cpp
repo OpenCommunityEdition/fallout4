@@ -9,6 +9,8 @@ class __declspec(dllexport) hclBendStiffnessConstraintSetMx;
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendstiffness/hclbendstiffnessconstraintset.h"
 #include "havok/cloth/cloth/constraint/bendstiffness/hclbendstiffnessconstraintsetmx.h"
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

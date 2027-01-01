@@ -1551,35 +1551,6 @@ ActorValueInfo::~ActorValueInfo()
 }
 }   // namespace f4m_14069f4b0
 
-// @f4 0x14069f5d0
-// ActorValueInfo::ClearData   actorvalue.cpp:899
-namespace f4m_14069f5e0 {
-// src: RTTI .?AVActorValueInfo@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class ActorValueInfo {
-public:
-    virtual void ActorValueInfo_ClearData();  // vtable slot 8
-};
-
-// Does nothing in this class.
-void ActorValueInfo::ActorValueInfo_ClearData()
-{
-}
-}   // namespace f4m_14069f5e0
-
-// @f4 0x14069f5e0
-// ActorValueInfo::AddEnumeration   actorvalue.cpp:976
-namespace f4m_14069f5f0 {
-void ActorValueInfo_AddEnumeration(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x178);
-    if (!(static_cast<uint32_t>(static_cast<uint64_t>(value1) + 0x1) >= 10)) {
-        *reinterpret_cast<uint64_t*>(arg1 + (static_cast<uint64_t>(value1) * 8) + 0x110) = arg2;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x178) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x178) + 1);
-    }
-}
-}   // namespace f4m_14069f5f0
-
 // @f4 0x14069f610
 // ActorValueInfo::GetActorValueName   actorvalue.cpp:1096
 namespace f4m_14069f620 {
@@ -1673,47 +1644,6 @@ const char* NamedObject::ActorValueInfo_GetActorValueName() {
 }
 }   // namespace f4m_14069f620
 
-// @f4 0x14069f710
-// ActorValueInfo::HasImplicitBaseValue   actorvalue.cpp:353
-namespace f4m_14069f720 {
-struct ActorFlags_14069f720
-{
-    uint8_t unk000[0x16C];
-    uint32_t flags16C;
-    uint8_t unk170[0x184 - 0x170];
-    uint32_t value184;
-};
-
-bool ActorValueInfo_HasImplicitBaseValue(ActorFlags_14069f720* actor, float* out)
-{
-    *out = 0.0f;
-
-    uint32_t flags = actor->flags16C;
-
-    if ((uint8_t)(flags >> 10) & 1)
-    {
-        *out = 0.0f;
-        return true;
-    }
-    if ((uint8_t)(flags >> 11) & 1)
-    {
-        *out = 1.0f;
-        return true;
-    }
-    if ((uint8_t)(flags >> 12) & 1)
-    {
-        *out = 100.0f;
-        return true;
-    }
-    if ((uint8_t)(flags >> 13) & 1)
-    {
-        *(uint32_t*)out = actor->value184;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14069f720
-
 // @f4 0x14069f780
 // ActorValueInfo::GetDerivedActorValue   actorvalue.cpp:387
 namespace f4m_14069f790 {
@@ -1737,25 +1667,6 @@ bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryA
     return evaluated;
 }
 }   // namespace f4m_14069f790
-
-// @f4 0x14069f7e0
-// ActorValueInfo::QAbbreviation   actorvalue.cpp:1103
-namespace f4m_14069f7f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x160];
-    unsigned char m8; // +0x8
-};
-
-void BGSLocalizedString_QString(void*);
-
-void ActorValueInfo_QAbbreviation(Object* apArg1)
-{
-    BGSLocalizedString_QString(&apArg1->m8);
-}
-}   // namespace f4m_14069f7f0
 
 // @f4 0x14069f800
 // ActorValueInfo::Load   actorvalue.cpp:985
@@ -2038,55 +1949,6 @@ int lambda_a71f1a11(void* apArg1)
     return 1;
 }
 }   // namespace f4m_1406a0030
-
-// @f4 0x1406a0070
-// <lambda_fca0a2ee5cb3f890e66d6046713b4c8c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406a0080 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_fca0a2ee_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406a0080
-
-// @f4 0x1406a0180
-// <lambda_864dc7560e0f5be547e97cd1c64d2925>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406a0190 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_864dc756_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1406a0190
-
-// @f4 0x1406a01a0
-// <lambda_864dc7560e0f5be547e97cd1c64d2925>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406a01b0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_864dc756(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406a01b0
 
 // @f4 0x1406a0690
 // BSTArray<ActorValueInfo *,BSTArrayHeapAllocator>::ForEach<<lambda_a71f1a116298ff1446f52e5a1d9a9625> >   bstarray.h:700
@@ -2511,31 +2373,6 @@ void ActorValue_ForEachActorValue_2(const lambda_d6fbed786a58c8691e84ae8a74d831b
 }
 }   // namespace f4m_1406a0970
 
-// @f4 0x1406a1670
-// ActorValueInfo::`scalar deleting destructor'
-namespace f4m_1406a1680 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void ActorValueInfo_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* ActorValueInfo_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    ActorValueInfo_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1406a1680
-
 // @f4 0x1406a1800
 // ActorValueInfo::GetFormEditorID   actorvalue.h:447
 namespace f4m_1406a1810 {
@@ -2556,19 +2393,6 @@ const char* FUN_1406a1810_Object::ActorValueInfo_GetFormEditorID() const
 }
 }   // namespace f4m_1406a1810
 
-// @f4 0x142a55940
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a55950 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a55950
-
 // @f4 0x142a559c0
 // `anonymous namespace'::`dynamic initializer for 'sActorValueFormFactory''   actorvalue.cpp:279
 namespace f4m_142a559d0 {
@@ -2585,35 +2409,3 @@ void init_sActorValueFormFactory()
 	atexit_f(destroy_sActorValueFormFactory);
 }
 }   // namespace f4m_142a559d0
-
-// @f4 0x142a559f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a55a00 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a01674;
-extern float DAT_145a01678;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a01674 = fBS2HkScaleSC_f;
-	DAT_145a01678 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a55a00
-
-// @f4 0x142a55a20
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a55a30 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a01664;
-extern float DAT_145a01668;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a01664 = fHk2BSScaleSC;
-	DAT_145a01668 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a55a30

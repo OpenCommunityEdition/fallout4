@@ -1,16 +1,17 @@
+#include <windows.h>
+#include "bscore/bscriticalsection.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 #include "gamebryo/corelibs/nisystem/nismallobjectallocator.h"
 
-void * _NiExternalAlignedMalloc(unsigned __int64 stSizeInBytes, unsigned __int64 stAlignment);
-void * _NiExternalRealloc(void * pvMem, unsigned __int64 stSizeInBytes);
 void _NiExternalAlignedFree(void *);
 
 void NiFixedAllocator::Chunk::Init(unsigned __int64 stBlockSize, unsigned char ucBlocks) {
-    unsigned char * p = static_cast<unsigned char *>(_NiExternalAlignedMalloc(ucBlocks *stBlockSize, 8));
+    unsigned char *p = static_cast<unsigned char *>(_NiExternalAlignedMalloc(ucBlocks * stBlockSize, 8));
     m_ucFirstAvailableBlock = 0;
     m_ucBlocksAvailable = ucBlocks;
     m_pucData = p;
     unsigned char i = 0;
-    unsigned char * slot = p;
+    unsigned char *slot = p;
     while (i != ucBlocks) {
         ++i;
         *slot = i;
@@ -58,14 +59,27 @@ void NiFixedAllocator::Init(unsigned __int64 stBlockSize) {
         m_ucNumBlocks = 25600 / stBlockSize == 0 ? stBlockSize * 8 : 25600 / stBlockSize;
 }
 
+NiFixedAllocator::~NiFixedAllocator() {
+    for (unsigned __int64 i = 0; i < m_stNumChunks; ++i)
+        _NiExternalAlignedFree(m_pkChunks[i].m_pucData);
+    _NiExternalFree(m_pkChunks);
+}
+
 void NiFixedAllocator::Pop_Back() {
     --m_stNumChunks;
 }
 
 void NiFixedAllocator::Reserve(unsigned __int64 stNewSize) {
     if (stNewSize > m_stMaxNumChunks) {
-        NiFixedAllocator::Chunk * pChunk = static_cast<NiFixedAllocator::Chunk *>(_NiExternalRealloc(m_pkChunks, stNewSize << 4));
+        NiFixedAllocator::Chunk *pChunk = static_cast<NiFixedAllocator::Chunk *>(_NiExternalRealloc(m_pkChunks, stNewSize << 4));
         m_stMaxNumChunks = stNewSize;
         m_pkChunks = pChunk;
     }
+}
+
+void NiFixedAllocator::Deallocate(void *p) {
+    m_kCriticalSection.Lock();
+    m_pkDeallocChunk = VicinityFind(p);
+    DoDeallocate(p);
+    m_kCriticalSection.Unlock();
 }

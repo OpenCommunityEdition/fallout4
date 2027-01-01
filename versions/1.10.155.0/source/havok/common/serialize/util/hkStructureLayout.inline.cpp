@@ -2,8 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkClassMember;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassmember.h"
@@ -12,6 +14,13 @@ class __declspec(dllexport) hkClassMember;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned __int64 hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::StoreCast<hkClass const *>(hkClass const *);
@@ -35,3 +44,7 @@ template int hkArrayBase<hkClass *>::getSize() const;
 template hkBool hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::hasKey(hkClass const *) const;
 template unsigned int hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::insert(hkClass const *, int);
 template hkResult hkArray<hkClass *, hkContainerTempAllocator>::reserve(int);
+
+#ifdef BETAVERSION
+template struct Emit<const hkFlags<hkClassMember::FlagValues, unsigned short> & (hkClassMember::*)() const, &hkClassMember::getFlags>;
+#endif

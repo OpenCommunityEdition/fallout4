@@ -4,21 +4,6 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 
-// @f4 0x142519da0
-// INavmeshSearchFilterSet::~INavmeshSearchFilterSet   bsnavmeshsearchfilters.cpp:40
-namespace f4m_142519db0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_143030f80[];
-}
-
-void INavmeshSearchFilterSet_dtor(void* self)
-{
-    *(void**)self = DAT_143030f80;
-}
-}   // namespace f4m_142519db0
-
 // @f4 0x142519fd0
 // BSNavmeshSearchFilters::CanCrossEdge   bsnavmeshsearchfilters.cpp:80
 namespace f4m_142519fe0 {
@@ -266,37 +251,6 @@ void* BSNavmeshSearchFilters_scalar_deleting_destructor(void* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_14251a1c0
-
-// @f4 0x14251a210
-// INavmeshSearchFilterSet::`scalar deleting destructor'
-namespace f4m_14251a220 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (INavmeshSearchFilterSet, vtable slot 0 is its scalar deleting destructor)
-class INavmeshSearchFilterSet
-{
-public:
-	virtual ~INavmeshSearchFilterSet() {}
-
-	void* INavmeshSearchFilterSet_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* INavmeshSearchFilterSet::INavmeshSearchFilterSet_scalar_deleting_destructor(unsigned int flags)
-{
-	this->INavmeshSearchFilterSet::~INavmeshSearchFilterSet();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14251a220
 
 // @f4 0x14251a260
 // NavmeshSearchAvoidNodeFilter::CanCrossEdge   bsnavmeshsearchfilters.h:319

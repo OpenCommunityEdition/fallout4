@@ -8,18 +8,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x14108a520
-// CombatObjectBase::~CombatObjectBase   combatobject.cpp:19
-namespace f4m_14108a530 {
-struct Obj {
-    void* m_vt;
-};
-extern "C" char DAT_142c4cc38;
-extern "C" long NiRefObject_ms_uiObjects;
-extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void CombatObjectBase_dtor(Obj* self) { self->m_vt = &DAT_142c4cc38; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
-}   // namespace f4m_14108a530
-
 // @f4 0x14108a540
 // CombatObjectBase::GenerateClassType   combatobject.cpp:30
 namespace f4m_14108a550 {

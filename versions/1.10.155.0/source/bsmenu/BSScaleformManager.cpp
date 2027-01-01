@@ -1,9 +1,13 @@
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/bsscaleformmanager.h"
+#include "bsmenu/bsscaleformmanager.local.h"
 #include "bsmenu/bsscaleformtranslator.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_player.h"
+#include "scaleform/kernel/sf_log.h"
+#include "scaleform/kernel/sf_sysalloc.h"
+#include "scaleform/src/kernel/heappt/heappt_sysallocmapper.h"
 
 namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
 
@@ -21,10 +25,42 @@ SettingT<INISettingCollection> fSafeZoneYWide("fSafeZoneYWide:Interface", 36.0f)
 SettingT<INISettingCollection> fSafeZoneXWide16x10("fSafeZoneXWide16x10:Interface", 64.0f);
 SettingT<INISettingCollection> fSafeZoneYWide16x10("fSafeZoneYWide16x10:Interface", 36.0f);
 
+unsigned __int64 BSScaleformSysMemMapper::GetPageSize() const {
+    return 0x10000;
+}
+
+void BSScaleformAllocatorPaged::GetInfo(Scaleform::SysAllocPaged::Info *apInfo) const {
+    pAllocator->GetInfo(apInfo);
+}
+
+void *BSScaleformAllocatorPaged::Alloc(unsigned __int64 auiSize, unsigned __int64 auiAlign) {
+    return pAllocator->Alloc(auiSize, auiAlign);
+}
+
+bool BSScaleformAllocatorPaged::ReallocInPlace(void *apOldPtr, unsigned __int64 auiOldSize, unsigned __int64 auiNewSize,
+                                               unsigned __int64 auiAlign) {
+    return pAllocator->ReallocInPlace(apOldPtr, auiOldSize, auiNewSize, auiAlign);
+}
+
+bool BSScaleformAllocatorPaged::Free(void *apPtr, unsigned __int64 auiSize, unsigned __int64 auiAlign) {
+    return pAllocator->Free(apPtr, auiSize, auiAlign);
+}
+
+unsigned __int64 BSScaleformAllocatorPaged::GetFootprint() const {
+    return pAllocator->GetFootprint();
+}
+
+unsigned __int64 BSScaleformAllocatorPaged::GetUsedSpace() const {
+    return pAllocator->GetUsedSpace();
+}
+
+void LoggingDisabler::LogMessageVarg(Scaleform::LogMessageId aLogMessageId, const char *apString, char *apString2) {}
+
 }  // namespace
 
 void BSScaleformManager::ChangeMovieToDynamicViewport(Scaleform::GFx::Movie &arMovie) {
-    InitMovieViewport(arMovie, BSGraphics::gRenderTargetManager.QGetDynamicWidthRatio(), BSGraphics::gRenderTargetManager.QGetDynamicHeightRatio());
+    InitMovieViewport(arMovie, BSGraphics::gRenderTargetManager.QGetDynamicWidthRatio(),
+        BSGraphics::gRenderTargetManager.QGetDynamicHeightRatio());
 }
 
 void BSScaleformManager::SetTranslator(BSScaleformTranslator *apTranslator) {

@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraint/atom/bridge/hkpbridgeconstraintatom.h"
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"

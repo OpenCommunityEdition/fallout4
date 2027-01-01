@@ -1,8 +1,142 @@
+#include "bscore/memorymanager.h"
+#include "game/ai/custompackages/custompackage.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/ai/bgsnamedpackagedata.h"
+#include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgsproceduretree.h"
+#include "shared/ai/bgsprocesscontext.h"
+#include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
+#include "shared/ai/tescondition.h"
+#include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/tesform.h"
+
+void BGSProcedureTreeConditionalItem::Copy(const IProcedureTreeItem *apSource, TESForm *apOwner) {
+    Condition.Copy(&static_cast<const BGSProcedureTreeConditionalItem *>(apSource)->Condition, apOwner);
+}
+
+void BGSProcedureTreeConditionalItem::InitItem(TESForm *apOwner) {
+    Condition.InitItem(apOwner);
+}
+
+void BGSProcedureTreeConditionalItem::Load(TESFile *apFile) {
+    Condition.LoadCompact(apFile);
+    apFile->NextChunk();
+}
+
+BGSProcedureTreeProcedure::BGSProcedureTreeProcedure() {
+    pProcedure = 0;
+}
+
+BGSProcedureTreeProcedure::~BGSProcedureTreeProcedure() {
+    IProcedure *pIProcedure = pProcedure;
+    if (pIProcedure)
+        delete pIProcedure;
+}
+
+void BGSProcedureTreeProcedure::InitItem(TESForm *apForm) {
+    QCondition().InitItem(apForm);
+    IProcedure *pIProcedure = pProcedure;
+    if (pIProcedure)
+        pIProcedure->InitItem(apForm);
+}
+
+bool BGSProcedureTreeProcedure::Validate(BGSProcessContext &arContext) const {
+    return pProcedure->Validate(arContext);
+}
+
+bool BGSProcedureTreeProcedure::ValidateExecState(const IProcedureTreeExecState &arState) const {
+    return pProcedure->ValidateExecState(arState);
+}
+
+void BGSProcedureTreeProcedure::SetParameterListToPointerMode(const BGSPackageDataList &aPackageDataList, bool bmode) {
+    if (pProcedure)
+        pProcedure->SetParameterListToPointerMode(aPackageDataList, bmode);
+}
+
+IProcedureTreeExecState *BGSProcedureTreeProcedure::CreateExecState() const {
+    return pProcedure->CreateExecState();
+}
+
+const BGSPackageFlagOverrides *BGSProcedureTreeProcedure::GetFlagOverrides() const {
+    return pProcedure->GetFlagOverrides();
+}
+
+void BGSProcedureTreeProcedure::SetFlagOverrides(BGSPackageFlagOverrides *apOverrides) {
+    pProcedure->SetFlagOverrides(apOverrides);
+}
+
+bool BGSProcedureTreeProcedure::GetSuccessCompletesPackage() const {
+    return pProcedure && pProcedure->GetSuccessCompletesPackage();
+}
+
+bool BGSProcedureTreeProcedure::GetCombatProcedure() const {
+    return pProcedure && pProcedure->GetCombatProcedure();
+}
+
+void BGSProcedureTreeProcedure::SetProcedure(IProcedure *apProcedure) {
+    delete pProcedure;
+    pProcedure = apProcedure;
+}
+
+bool BGSProcedureTreeProcedure::GetCanSucceed() const {
+    return pProcedure && pProcedure->GetCanSucceed();
+}
+
+bool BGSProcedureTreeProcedure::GetAllowPreferredSpeed() const {
+    return pProcedure && pProcedure->GetAllowPreferredSpeed();
+}
+
+void BGSProcedureTreeProcedure::ReceiveVisitor(IProcedureTreeVisitor &arVisitor) const {
+    arVisitor.VisitTreeNode(this);
+    IProcedure *pIProcedure = pProcedure;
+    if (pIProcedure)
+        arVisitor.VisitProcedure(pIProcedure);
+    arVisitor.EndVisitTreeNode(this);
+}
+
+void BGSProcedureTreeOneChildExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    if (pChildState)
+        pChildState->InitLoadGame(apLoadGameBuffer);
+}
+
+void BGSProcedureTreeSequenceExecState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer, CustomActorPackageData *apCustomData) {
+    BGSProcedureTreeOneChildExecState::LoadGame(apLoadGameBuffer, apCustomData);
+    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&iNodeIndex), 4);
+}
+
+void BGSProcedureTreeSequenceExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    IProcedureTreeExecState *obj = QChildState();
+    if (obj)
+        obj->InitLoadGame(apLoadGameBuffer);
+}
+
+void BGSProcedureTreeStackedExecState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer, CustomActorPackageData *apCustomData) {
+    BGSProcedureTreeOneChildExecState::LoadGame(apLoadGameBuffer, apCustomData);
+    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&iNodeIndex), 4);
+}
+
+void BGSProcedureTreeStackedExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    IProcedureTreeExecState *obj = QChildState();
+    if (obj)
+        obj->InitLoadGame(apLoadGameBuffer);
+}
+
+void BGSProcedureTreeSimultaneous::SetFlagOverrides(BGSPackageFlagOverrides *apOverrides) {
+    BGSPackageFlagOverrides *oldPtr = pFlagOverrides;
+    if (oldPtr)
+        MemoryManager::Instance().Deallocate(oldPtr);
+    pFlagOverrides = apOverrides;
+}
 
 void BGSProcedureTreeSimultaneousExecState::ChildInfo::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     if (pExecState)
         pExecState->InitLoadGame(apLoadGameBuffer);
+}
+
+void BGSProcedureTreeRandomExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    IProcedureTreeExecState *obj = QChildState();
+    if (obj)
+        obj->InitLoadGame(apLoadGameBuffer);
 }

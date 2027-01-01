@@ -5,39 +5,6 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x1428d3780
-// ImageSpaceEffectHDRCS::ImageSpaceEffectHDRCS   imagespaceeffecthdrcs.cpp:39
-namespace f4m_1428d3790 {
-struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	unsigned char u8;
-	char pad09[0x37];
-	Member40_Object k40;
-};
-
-extern unsigned char DAT_1438c9868;
-extern void* DAT_14309e048[];
-void ImageSpaceEffect_ctor();
-void NiTArray_SetSize(void*, unsigned int);
-
-Object* ImageSpaceEffectHDRCS_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor();
-	apThis->pVtable = DAT_14309e048;
-	NiTArray_SetSize(&apThis->k40, 3);
-	apThis->u8 = (unsigned char)DAT_1438c9868;
-	return apThis;
-}
-}   // namespace f4m_1428d3790
-
 // @f4 0x1428d37c0
 // ImageSpaceEffectHDRCS::~ImageSpaceEffectHDRCS   imagespaceeffecthdrcs.cpp:45
 namespace f4m_1428d37d0 {
@@ -376,30 +343,6 @@ bool ImageSpaceEffectHDRCS::UpdateParams(ImageSpaceEffectParam*)
     return true;
 }
 }   // namespace f4m_1428d4ab0
-
-// @f4 0x1428d4d60
-// ImageSpaceEffectHDRCS::`scalar deleting destructor'
-namespace f4m_1428d4d70 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectHDRCS_dtor(void*, int);
-
-void* ImageSpaceEffectHDRCS_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectHDRCS_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428d4d70
 
 // @f4 0x1428d4dc0
 // ImageSpaceEffectHDRCS::Shutdown   imagespaceeffecthdrcs.h:57

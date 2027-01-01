@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Actor_Magic.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) ActorCPMEvent;
 namespace SoulsTrapped { struct __declspec(dllexport) Event; }
 namespace SpellsLearned { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) TESSpellList;
@@ -13,20 +14,33 @@ class __declspec(dllexport) IngredientItem;
 class __declspec(dllexport) ActiveEffect;
 class __declspec(dllexport) CastPermanentMagicFunctor;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actor_magic.local.h"
 #include "game/ai/aiprocess.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magiccaster.h"
+#include "game/magic/magictarget.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
@@ -39,7 +53,7 @@ class __declspec(dllexport) CastPermanentMagicFunctor;
 #include "shared/magic/magicitem.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/bgsinventorylist.h"
-#include "shared/misc/xgamesetting.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgsrefalias.h"
@@ -67,9 +81,14 @@ template unsigned int Find<BSTEventSink<SpellsLearned::Event> *, ArrayEqualFunct
 template unsigned int Find<BSTEventSink<SpellsLearned::Event> *, BSTArrayHeapAllocator, BSTEventSink<SpellsLearned::Event> *>(BSTArray<BSTEventSink<SpellsLearned::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<SpellsLearned::Event> *const &);
 template unsigned int Find<SpellItem *, ArrayEqualFunctor<SpellItem *, SpellItem *>, BSTSmallArrayHeapAllocator<8>, SpellItem *>(BSTArray<SpellItem *, BSTSmallArrayHeapAllocator<8>> const &, SpellItem *const &, unsigned int, ArrayEqualFunctor<SpellItem *, SpellItem *> const &);
 template unsigned int Find<SpellItem *, BSTSmallArrayHeapAllocator<8>, SpellItem *>(BSTArray<SpellItem *, BSTSmallArrayHeapAllocator<8>> const &, SpellItem *const &);
+template void ActiveEffectList::ForEach<CanCastWornEnchantmentVisitor>(CanCastWornEnchantmentVisitor &);
+template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<CheckSummonedActorEffect>(CheckSummonedActorEffect &);
+template void ActiveEffectList::ForEach<CheckSummonedActorEffect>(CheckSummonedActorEffect &);
 template BSContainer::ForEachResult BSTArray<SpellItem *, BSTSmallArrayHeapAllocator<8>>::ForEach<CastPermanentMagicFunctor>(CastPermanentMagicFunctor &);
 template BSContainer::ForEachResult BSTArray<SpellItem *, BSTArrayHeapAllocator>::ForEach<CastPermanentMagicFunctor>(CastPermanentMagicFunctor &) const;
 template void BGSInventoryList::ForEach<FindEquippedExtraFunctor>(FindEquippedExtraFunctor &) const;
+template void MagicTarget::ForEachActiveEffect<CanCastWornEnchantmentVisitor>(CanCastWornEnchantmentVisitor &);
+template void MagicTarget::ForEachActiveEffect<CheckSummonedActorEffect>(CheckSummonedActorEffect &);
 template void TESObjectREFR::ForEachInventoryItem<FindEquippedExtraFunctor>(FindEquippedExtraFunctor &, bool) const;
 template void TESSpellList::ForEachSpellItem<CastPermanentMagicFunctor>(CastPermanentMagicFunctor &);
 template bool IsInArray<BSTEventSink<SoulsTrapped::Event> *, ArrayEqualFunctor<BSTEventSink<SoulsTrapped::Event> *, BSTEventSink<SoulsTrapped::Event> *>, BSTArrayHeapAllocator, BSTEventSink<SoulsTrapped::Event> *>(BSTArray<BSTEventSink<SoulsTrapped::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<SoulsTrapped::Event> *const &, ArrayEqualFunctor<BSTEventSink<SoulsTrapped::Event> *, BSTEventSink<SoulsTrapped::Event> *> const &);
@@ -151,3 +170,10 @@ template BSTArrayIterator<BSTEventSink<SoulsTrapped::Event> *> BSTArray<BSTEvent
 template BSTArrayIterator<BSTEventSink<SpellsLearned::Event> *> BSTArray<BSTEventSink<SpellsLearned::Event> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<SpellItem *> BSTArray<SpellItem *, BSTSmallArrayHeapAllocator<8>>::end();
 template BSTArrayConstIterator<SpellItem *> BSTArray<SpellItem *, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template void TESObjectREFR::ForEachEquippedItem<DispelWornItemEnchantsVisitor>(DispelWornItemEnchantsVisitor &) const;
+template void TESObjectREFR::ForEachEquippedItem<FindEquippedWeaponMagicItemFunctor>(FindEquippedWeaponMagicItemFunctor &) const;
+template void TESObjectREFR::ForEachEquippedItem<PreloadWornItemEnchantsVisitor>(PreloadWornItemEnchantsVisitor &) const;
+template void TESObjectREFR::ForEachEquippedItem<UnloadWornItemEnchantsVisitor>(UnloadWornItemEnchantsVisitor &) const;
+#endif

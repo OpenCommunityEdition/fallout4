@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2D; } }
 
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_types2d.h"

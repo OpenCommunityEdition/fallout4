@@ -4,11 +4,43 @@
 #include "gamebryo/corelibs/nianimation/nistepposkey.h"
 #include "gamebryo/corelibs/nianimation/nistepposkey.local.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
 
 extern int NiStepPosKeyautoloaderresult;
 
 NiStepPosKeyautoloader::NiStepPosKeyautoloader() {
     NiStepPosKeyautoloaderresult = NiStepPosKey::RegisterLoader();
+}
+
+int NiStepPosKey::RegisterLoader() {
+    static bool bRegistered = false;
+    if (bRegistered)
+        return 0;
+    bRegistered = true;
+    ms_keysizes[11] = 16;
+    ms_loaders[11] = CreateFromStream;
+    ms_saves[11] = SaveToStream;
+    ms_copies[11] = Copy;
+    ms_arrays[11] = CreateArray;
+    ms_deletes[11] = DeleteArray;
+    ms_curves[11] = ComputeMaxCurvature;
+    ms_interps[11] = Interpolate;
+    ms_interpd1s[11] = InterpolateD1;
+    ms_interpd2s[11] = InterpolateD2;
+    ms_equals[11] = Equal;
+    ms_fillderived[11] = FillDerivedVals;
+    ms_inserts[11] = Insert;
+    return 1;
+}
+
+void NiStepPosKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, NiAnimationKey::KeyType eType) {
+    NiAnimationKey::ms_curves[eType + eContent * 3 * 2] = ComputeMaxCurvature;
+    NiAnimationKey::ms_interps[eType + eContent * 3 * 2] = Interpolate;
+    NiAnimationKey::ms_interpd1s[eType + eContent * 3 * 2] = InterpolateD1;
+    NiAnimationKey::ms_interpd2s[eType + eContent * 3 * 2] = InterpolateD2;
+    NiAnimationKey::ms_equals[eType + eContent * 3 * 2] = Equal;
+    NiAnimationKey::ms_fillderived[eType + eContent * 3 * 2] = FillDerivedVals;
+    NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = Insert;
 }
 
 float NiStepPosKey::ComputeMaxCurvature(NiAnimationKey *, unsigned int) {
@@ -27,4 +59,12 @@ void NiStepPosKey::Interpolate(float fTime, const NiAnimationKey *pkKey0, const 
         *static_cast<NiPoint3 *>(pvResult) = static_cast<const NiStepPosKey *>(pkKey0)->m_Pos;
     else
         *static_cast<NiPoint3 *>(pvResult) = static_cast<const NiStepPosKey *>(pkKey1)->m_Pos;
+}
+
+void NiStepPosKey::LoadBinary(NiStream &stream) {
+    NiPosKey::LoadBinary(stream);
+}
+
+void NiStepPosKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
+    NiPosKey::SaveBinary(stream, pkKey);
 }

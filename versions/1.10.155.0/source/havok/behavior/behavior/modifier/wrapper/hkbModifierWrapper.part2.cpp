@@ -199,35 +199,6 @@ void hkbModifierWrapper_dtor(Object* apArg1)
 }
 }   // namespace f4m_141ef1050
 
-// @f4 0x141ef10b0
-// hkbModifierWrapper::isValid   hkbmodifierwrapper.cpp:31
-namespace f4m_141ef10c0 {
-extern void hkStringPtr_op_assign(uint64_t, uint64_t);
-
-uint8_t hkbModifierWrapper_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  if (*(int64_t *)(argument1 + 0x58) == 0) {
-    hkStringPtr_op_assign((uint64_t)(argument3), (uint64_t)("You must provide a child modifier."));
-    return 0;
-  }
-  return 1;
-}
-}   // namespace f4m_141ef10c0
-
-// @f4 0x141ef10e0
-// hkbModifierWrapper::cloneNode   hkbmodifierwrapper.cpp:42
-namespace f4m_141ef10f0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkbModifierWrapper_cloneNode();
-};
-
-int BGSActionData::hkbModifierWrapper_cloneNode() {
-    return 0;
-}
-}   // namespace f4m_141ef10f0
-
 // @f4 0x141ef10f0
 // hkbModifierWrapper::setModifier   hkbmodifierwrapper.cpp:49
 namespace f4m_141ef1100 {

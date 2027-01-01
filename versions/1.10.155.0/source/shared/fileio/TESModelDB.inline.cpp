@@ -3,13 +3,17 @@
 namespace BSResource { class __declspec(dllexport) NameContext; }
 class __declspec(dllexport) NiControllerManager;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsresource/bsresourceutil.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"

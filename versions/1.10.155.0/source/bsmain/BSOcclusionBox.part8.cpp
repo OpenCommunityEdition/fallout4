@@ -59,43 +59,6 @@ OcclusionBox* OcclusionBox::BSOcclusionBox_CreateClone(CloneContext& context) co
 }
 }   // namespace f4m_141cc7af0
 
-// @f4 0x141cc7b80
-// BSOcclusionBox::CopyMembers   bsocclusionbox.cpp:112
-namespace f4m_141cc7b90 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x60];
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
-};
-
-struct Arg1
-{
-	char pad00[0x54];
-	unsigned char u54;
-	char pad55[0xb];
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
-};
-
-void BSOcclusionShape_CopyMembers();
-
-void BSOcclusionBox_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	BSOcclusionShape_CopyMembers();
-	apArg1->u60 = apThis->u60;
-	apArg1->u64 = apThis->u64;
-	unsigned int v0 = apThis->u68;
-	apArg1->u68 = v0;
-	apArg1->u54 = 1;
-}
-}   // namespace f4m_141cc7b90
-
 // @f4 0x141cc8180
 // BSOcclusionBox::GetVertices   bsocclusionbox.cpp:188
 namespace f4m_141cc8190 {
@@ -166,28 +129,6 @@ bool BSOcclusionBox_GetFrustumPlanes(Source_141cc8820* self, void* argument, Val
 }
 }   // namespace f4m_141cc8820
 
-// @f4 0x141cc9850
-// BSOcclusionBox::GetIsPlane   bsocclusionbox.cpp:83
-namespace f4m_141cc9860 {
-class BSOcclusionBox;
-
-bool BSOcclusionBox_GetIsPlane(const BSOcclusionBox*)
-{
-    return false;
-}
-}   // namespace f4m_141cc9860
-
-// @f4 0x141cc9860
-// BSOcclusionBox::GetIsBox   bsocclusionbox.cpp:88
-namespace f4m_141cc9870 {
-class BSOcclusionBox;
-
-bool BSOcclusionBox_GetIsBox(const BSOcclusionBox*)
-{
-    return true;
-}
-}   // namespace f4m_141cc9870
-
 // @f4 0x141cc9870
 // BSOcclusionShape::BSOcclusionShape   bsocclusionshape.h:59
 namespace f4m_141cc9880 {
@@ -247,37 +188,6 @@ BSOcclusionShape* BSOcclusionShape_ctor(  // src: PDB 1.10.155 BSOcclusionShape:
     return pThis;
 }
 }   // namespace f4m_141cc9880
-
-// @f4 0x141cc98e0
-// BSOcclusionBox::~BSOcclusionBox   bsocclusionbox.h:45
-namespace f4m_141cc98f0 {
-struct OcclusionGeometry
-{
-    virtual ~OcclusionGeometry();
-};
-
-extern const void* DAT_142e30a18[];
-extern const void* DAT_142c4cc38[];
-extern volatile long NiRefObject_ms_uiObjects;
-
-struct OcclusionBox
-{
-    const void* const* dispatch;
-    uint32_t references;
-    uint8_t occlusionState[0x1c0];
-    OcclusionGeometry* geometry;
-
-    void BSOcclusionBox_dtor();
-};
-
-void OcclusionBox::BSOcclusionBox_dtor()
-{
-    dispatch = DAT_142e30a18;
-    delete geometry;
-    dispatch = DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-}
-}   // namespace f4m_141cc98f0
 
 // @f4 0x141cc9920
 // BSOcclusionBox::`scalar deleting destructor'

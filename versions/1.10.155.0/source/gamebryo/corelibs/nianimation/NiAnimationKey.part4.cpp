@@ -3,69 +3,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141c2c660
-// NiEulerRotKey::NiEulerRotKey   nieulerrotkey.inl:17
-namespace f4m_141c2c670 {
-struct NiFloatKey;
-struct NiQuaternion
-{
-    float m_fW, m_fX, m_fY, m_fZ;
-    NiQuaternion(float fW, float fX, float fY, float fZ);
-};
-
-class NiEulerRotKey
-{
-    float m_fPad;
-    NiQuaternion m_kRot;
-    unsigned int m_uiNumKeys[3];
-    unsigned int m_eType[3];
-    unsigned char m_ucSizes[3];
-    NiFloatKey* m_apkKeys[3];
-    unsigned int m_uiLastIdx[3];
-public:
-    NiEulerRotKey();
-};
-
-// src: PC_PDB_2019 0x141c2c670
-NiEulerRotKey::NiEulerRotKey() : m_fPad(-1.0f), m_kRot(0.0f, 0.0f, 0.0f, 0.0f)
-{
-    m_uiNumKeys[0] = 0;
-    m_uiNumKeys[1] = 0;
-    m_uiNumKeys[2] = 0;
-    m_eType[0] = 0;
-    m_apkKeys[0] = 0;
-    m_apkKeys[1] = 0;
-    m_apkKeys[2] = 0;
-    m_eType[1] = 0;
-    m_eType[2] = 0;
-    m_uiLastIdx[0] = 0;
-    m_uiLastIdx[1] = 0;
-    m_uiLastIdx[2] = 0;
-    m_ucSizes[0] = 0;
-    m_ucSizes[1] = 0;
-    m_ucSizes[2] = 0;
-}
-}   // namespace f4m_141c2c670
-
-// @f4 0x141c2c6c0
-// NiRotKey::NiRotKey   nirotkey.inl:21
-namespace f4m_141c2c6d0 {
-void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
-
-struct Object
-{
-    float unknown000;
-    float unknown004;
-};
-
-Object* NiRotKey_ctor(Object* object)
-{
-    object->unknown000 = -1.0f;
-    NiQuaternion_ctor(&object->unknown004, 0.0f, 0.0f, 0.0f, 0.0f);
-    return object;
-}
-}   // namespace f4m_141c2c6d0
-
 // @f4 0x141c2c710
 // NiEulerRotKey::`vector deleting destructor'
 namespace f4m_141c2c720 {

@@ -306,33 +306,6 @@ namespace BSDFCompositeShaderEnvmapAccumulator
 }
 }   // namespace f4m_14289cb60
 
-// @f4 0x14289cc70
-// BSDFCompositeShaderEnvmapAccumulator::GetTextureArray   bsdfcompositeshaderenvmapaccumulator.cpp:258
-namespace f4m_14289cc80 {
-extern void* BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
-
-void* BSDFCompositeShaderEnvmapAccumulator_GetTextureArray()
-{
-    return BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
-}
-}   // namespace f4m_14289cc80
-
-// @f4 0x14289cc80
-// BSDFCompositeShaderEnvmapAccumulator::BSCubeMapSliceInfo::BSCubeMapSliceInfo   bsdfcompositeshaderenvmapaccumulator.cpp:35
-namespace f4m_14289cc90 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor(TwoPointers* ptr)
-{
-    ptr->first = nullptr;
-    ptr->second = nullptr;
-    return ptr;
-}
-}   // namespace f4m_14289cc90
-
 // @f4 0x14289cc90
 // BSTAtomicValue<unsigned int>::`default constructor closure'
 namespace f4m_14289cca0 {

@@ -1,7 +1,49 @@
+#include "bscore/abstractheap.h"
+#include "bscore/heapblocks.h"
 #include "bscore/memoryheap.h"
+#include "bscore/memoryreportingstructs.h"
+
+MemoryHeap::MemoryHeap(unsigned __int64 aiSize, unsigned __int64 aiInitialSize, const char *apName, bool abSupportsSwapping,
+                       bool abAllowDecommits) : AbstractHeap(aiSize, aiInitialSize, apName, 0x10000, abSupportsSwapping, abAllowDecommits),
+                       bDeletingHeap(false) {
+    InitHeap();
+}
+
+MemoryHeap::MemoryHeap(unsigned __int64 aiSize, unsigned __int64 aiInitialSize, const char *apName, unsigned int aJunk) :
+                       AbstractHeap(aiSize, aiInitialSize, apName, 0x10000, false, true), bDeletingHeap(false) {}
+
+MemoryHeap::~MemoryHeap() {
+    DeleteHeap();
+    bDeletingHeap = true;
+}
+
+void *MemoryHeap::Allocate(unsigned __int64 auiSize, unsigned int auiAlignment) {
+    return BaseAllocate(auiSize, auiAlignment, true);
+}
+
+void MemoryHeap::Deallocate(void *apBuffer, unsigned int auiValue) {
+    if (apBuffer)
+        BaseFree(apBuffer);
+}
+
+int MemoryHeap::GetCalculatedMemoryUsed() {
+    return 0;
+}
+
+int MemoryHeap::GetReportedMemoryUsed() {
+    return 0;
+}
+
+void MemoryHeap::GetHeapStats(HeapStats *apStats, bool abFullBlockInfo) {
+    AbstractHeap::GetHeapStats(apStats, abFullBlockInfo);
+}
 
 const unsigned int UnitTestMemoryHeap::QLargeBlockSize() {
     return 528;
+}
+
+const HeapBlockFreeHead *UnitTestMemoryHeap::QLargeBlockTree(unsigned int auiSize) {
+    return LargeFreeTreeA[AbstractHeap::GetLargeFreeTreeForSize(auiSize)];
 }
 
 const unsigned int UnitTestMemoryHeap::QAlignSize() {

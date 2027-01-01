@@ -11,65 +11,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @f4 0x141d66b30
-// BSConnectPoint::Parent::Parent   bsconnectpoint.cpp:685
-namespace f4m_141d66b40 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pString;
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-
-    uint32_t uiRefCount;            // 0x00
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-
-    float x, y, z;
-};
-
-extern const NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
-
-class NiQuaternion
-{
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
-
-extern const NiQuaternion NiQuaternion_IDENTITY;  // NiQuaternion::IDENTITY
-
-namespace BSConnectPoint
-{
-    class Parent : public BSIntrusiveRefCounted
-    {
-    public:
-        Parent();
-
-        BSFixedString ParentName;   // 0x08
-        BSFixedString Name;         // 0x10
-        NiQuaternion Rot;           // 0x18
-        NiPoint3 Pos;               // 0x28
-        float fScale;               // 0x34
-    };
-}
-
-// src: PC_PDB_2019 0x141d66b40
-BSConnectPoint::Parent::Parent() : Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO), fScale(1.0f)
-{
-}
-}   // namespace f4m_141d66b40
-
 // @f4 0x141d66e00
 // BSConnectPoint::Parent::FindOrCreateNode   bsconnectpoint.cpp:789
 namespace f4m_141d66e10 {

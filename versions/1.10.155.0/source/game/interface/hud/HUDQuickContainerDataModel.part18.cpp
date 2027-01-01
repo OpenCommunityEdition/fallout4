@@ -5376,54 +5376,6 @@ int Collector140a95a50::operator()(void* source, uint32_t value) const
 }
 }   // namespace f4m_140a95a50
 
-// @f4 0x140a95b80
-// <lambda_aa23153962d2a728f1f11bbe47e48116>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a95b90 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_aa231539_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140a95b90
-
-// @f4 0x140a95e60
-// <lambda_4cbd9047a35b62bc549d0c02d3108da2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a95e70 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_4cbd9047_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140a95e70
-
-// @f4 0x140a95e80
-// <lambda_4cbd9047a35b62bc549d0c02d3108da2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a95e90 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_4cbd9047(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140a95e90
-
 // @f4 0x140a96040
 // <lambda_9e6bff8b1a74fabc665ec2088b6c2eac>::operator()   inventoryuseruiinterface.h:105
 namespace f4m_140a96050 {
@@ -5641,23 +5593,6 @@ bool UIUtils_ArraysEqual(const SmallElementArray78* array, const SmallElementArr
     return equal;
 }
 }   // namespace f4m_140a96a70
-
-// @f4 0x140a96ae0
-// ConditionalClearValue<BSTValueEventSource<QuickContainerStateEvent> >   bstoptional.h:106
-namespace f4m_140a96af0 {
-// The object whose state is refreshed; its type is not in the shared headers.
-struct TrackedObject;
-
-void BSTValueEventSource_ClearValue(TrackedObject* object);
-bool BSTValueEventSource_QHasValue(TrackedObject* object);
-
-bool ConditionalClearValue_f(TrackedObject* object, int force) {
-    if (force && !BSTValueEventSource_QHasValue(object))
-        return false;
-    BSTValueEventSource_ClearValue(object);
-    return true;
-}
-}   // namespace f4m_140a96af0
 
 // @f4 0x140a97470
 // BSTArray<unsigned short,BSTSmallArrayHeapAllocator<8> >::CopyTo<unsigned short,BSTSmallArrayHeapAllocator<8> >   bstarray.inl:166
@@ -6034,116 +5969,6 @@ BSContainer::ForEachResult BSTArray_ForEach_2(const BSTArray<BGSInventoryItem>& 
     return eResult;
 }
 }   // namespace f4m_140a98250
-
-// @f4 0x140a982c0
-// BGSInventoryList::ForEach<`anonymous namespace'::HealthiestBatteryCollector>   bgsinventorylist.h:147
-namespace f4m_140a982d0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void BSReadWriteLock_LockForRead();  // LockForRead
-    void BSReadWriteLock_UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->BSReadWriteLock_UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
-
-class LockedVisitor;
-
-struct LockedContainer;
-
-// Walks the guarded container with the visitor. The game keeps no unwind state across this call, so it is
-// declared as not throwing.
-void BSTArray_ForEach_2(LockedContainer* container, LockedVisitor& visitor) throw();
-
-// src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
-    char unk00[0x58];
-    char container[0x20];  // 58
-    BSReadWriteLock lock;  // 78
-};
-
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
-// read lock.
-void BGSInventoryList_ForEach_2(LockedContainerOwner* owner, LockedVisitor& visitor)
-{
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_ForEach_2(reinterpret_cast<LockedContainer*>(owner->container), visitor);
-}
-}   // namespace f4m_140a982d0
-
-// @f4 0x140a98310
-// TESContainer::ForEachContainerObject<<lambda_8fb24c643efb6ef93430a5855b653bf9> >   tescontainer.h:183
-namespace f4m_140a98320 {
-struct Inner {
-    uint8_t field_00[0x20];
-    uint32_t limit;
-};
-
-struct Target {
-    void* field_00;
-    Inner* inner;
-};
-
-struct Record {
-    uint32_t count;
-    uint32_t field_04;
-    void* source;
-};
-
-struct RecordList {
-    uint64_t field_00;
-    Record** data;
-    uint32_t size;
-};
-
-struct Holder {
-    Target* target;
-    void* owner;
-};
-
-uint32_t lambda_6e1e0665_op_call(void* owner, Target* target);
-
-// Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
-{
-    uint32_t result = 1;
-    if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
-        result = lambda_6e1e0665_op_call(holder->owner, holder->target);
-    }
-    return result;
-}
-// Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject(RecordList* list, Holder* holder)
-{
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
-        if (result != 1)
-            index = list->size;
-    }
-    return result;
-}
-}   // namespace f4m_140a98320
 
 // @f4 0x140a983a0
 // TESContainer::ForEachContainerObject<<lambda_c6d5208141a8f8e131c7d218662d2f99> >   tescontainer.h:183
@@ -9813,18 +9638,6 @@ void InitIdentityMatrix_142a80ac0()
 }
 }   // namespace f4m_142a80ac0
 
-// @f4 0x142a80b40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a80b50 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_5;
-
-void init_MaxKeyValue_5()
-{
-    atexit_f(&destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a80b50
-
 // @f4 0x142a80b50
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a80b60 {
@@ -9870,19 +9683,6 @@ int init_enter_SC()
     return atexit_f(destroy_enter_SC);
 }
 }   // namespace f4m_142a80bf0
-
-// @f4 0x142a80c10
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a80c20 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a80c20
 
 // @f4 0x142a80c90
 // `anonymous namespace'::`dynamic initializer for 'steal_SC''   hudquickcontainerdatamodel.cpp:210
@@ -9935,40 +9735,6 @@ int init_talk_SC()
 }
 }   // namespace f4m_142a80d00
 
-// @f4 0x142a80d80
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a80d90 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a65aa4;
-extern float DAT_145a65aa8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a65aa4 = fBS2HkScaleSC_f;
-    DAT_145a65aa8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a80d90
-
-// @f4 0x142a80db0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a80dc0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a65a94;
-extern float DAT_145a65a98;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a65a94 = fHk2BSScaleSC;
-    DAT_145a65a98 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a80dc0
-
 // @f4 0x142a80de0
 // `anonymous namespace'::`dynamic initializer for 'workshop_SC''   hudquickcontainerdatamodel.cpp:208
 namespace f4m_142a80df0 {
@@ -9985,16 +9751,6 @@ int init_workshop_SC()
     return atexit_f(destroy_workshop_SC);
 }
 }   // namespace f4m_142a80df0
-
-// @f4 0x142bcab20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bcab30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_11()
-{
-}
-}   // namespace f4m_142bcab30
 
 // @f4 0x142bcab30
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

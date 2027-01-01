@@ -7,7 +7,8 @@ namespace PathBuilderHide { bool BuildHidePath(const BSTSmartPointer<PathingRequ
 
 namespace PathBuilderHide {
 
-bool PathBuilderHidePath::BuildPath(const BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderHidePath::BuildPath(const BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildHidePath(aspRequest, aspRetSolution);
 }
 

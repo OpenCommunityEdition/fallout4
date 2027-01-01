@@ -10,3 +10,4 @@ class __declspec(dllexport) NiBoolInterpolator;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template NiPointer<NiBoolData> & NiPointer<NiBoolData>::operator=(NiBoolData *);
+template NiPointer<NiBoolData>::operator NiBoolData *() const;

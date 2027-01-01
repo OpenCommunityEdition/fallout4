@@ -32,26 +32,13 @@
 "?IsGoalNode@NavMeshSearchSLPoint@f4m_14078e040@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@f4m_14078e040@@UBSFastNavmeshEdgeHandle@2@@2@@Z": "?IsGoalNode@NavMeshSearchSLPoint@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z"
 },
 "5": {
-"??_7NavMeshSearchSLPoint@f4m_14078e500@@6B@": "??_7NavMeshSearchSLPoint@@6B@",
 "?BSNavmeshSearchFilters_ctor@f4m_14078d860@@YAXPEAXPEBX11@Z": "??0BSNavmeshSearchFilters@@QEAA@AEBVBSPathingRequest@@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
 "?BSNavmeshSearch_BuildNodePath@f4m_14078d860@@YA_NPEAXPEBX10001@Z": "?BuildNodePath@BSNavmeshSearch@@QEAA_NAEBUBSFastNavmeshTriLocation@@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@AEAUINavmeshSearchFilterSet@@PEBV3@@Z",
-"?BSNavmeshSearch_ctor@f4m_14078d3c0@@YA_KXZ": "??0BSNavmeshSearch@@QEAA@XZ",
-"?BSNavmeshSearch_dtor@f4m_14078d460@@YAXPEAUDispatchObject14078d460@1@@Z": "??1BSNavmeshSearch@@UEAA@XZ",
-"?BSNavmeshSearch_dtor@f4m_14078e500@@YAXPEAX@Z": "??1BSNavmeshSearch@@UEAA@XZ",
 "?BSTArrayBase_dtor@f4m_14078d860@@YAXPEAX@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayRefCounted_DecRefCount@f4m_14078d860@@YAXPEAX@Z": "?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXXZ",
 "?BSTArray_dtor@f4m_14078d860@@YAXPEAX@Z": "??1?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@V?$BSTSmallArrayHeapAllocator@$0BAA@@@@@QEAA@XZ",
 "?BSTSmallArrayHeapAllocatorCore_Deallocate@f4m_14078d860@@YAXPEAX@Z": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
 "?BuildPathToSafeStraightLine@NavMeshSearchSLPoint@f4m_14078d860@@QEAA_NAEAUBSFastNavmeshTriLocation@2@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@f4m_14078d860@@@2@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@f4m_14078d860@@@2@@Z": "?BuildPathToSafeStraightLine@NavMeshSearchSLPoint@@QEAA_NAEAUBSFastNavmeshTriLocation@@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
-"?DAT_142d00418@f4m_14078d3c0@@3PAEA": "??_7NavMeshSearchSLPoint@@6B@",
-"?DAT_142d00418@f4m_14078d460@@3QBDB": "??_7NavMeshSearchSLPoint@@6B@",
-"?DAT_1438cc980@f4m_14078e500@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14078e500@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?INavmeshSearchFilterSet_dtor@f4m_14078d860@@YAXPEAX@Z": "??1INavmeshSearchFilterSet@@UEAA@XZ",
-"?MemoryManager_Deallocate@f4m_14078e500@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14078e500@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NavMeshSearchSLPoint_ctor@f4m_14078d3c0@@YA_K_K000@Z": "??0NavMeshSearchSLPoint@@QEAA@AEBVPathingRequestSafeStraightLine@@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
-"?NavMeshSearchSLPoint_dtor@f4m_14078d460@@YAXPEAUDispatchObject14078d460@1@@Z": "??1NavMeshSearchSLPoint@@UEAA@XZ",
-"?NavMeshSearchSLPoint_scalar_deleting_destructor@NavMeshSearchSLPoint@f4m_14078e500@@QEAAPEAXI@Z": "??_ENavMeshSearchSLPoint@@UEAAPEAXI@Z"
+"?INavmeshSearchFilterSet_dtor@f4m_14078d860@@YAXPEAX@Z": "??1INavmeshSearchFilterSet@@UEAA@XZ"
 }
 }

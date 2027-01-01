@@ -6,16 +6,12 @@
 "?hkString_memSet@f4m_141761b30@@YAXPEAXHH@Z": "?memSet@hkString@@YAXPEAXHH@Z"
 },
 "3": {
-"??$max2@U?$hkHandle@I$0HPPPPPPP@UhknpConstraintIdDiscriminant@f4m_141761d20@@@f4m_141761d20@@I@hkMath@f4m_141761d20@@YA?AU?$hkHandle@I$0HPPPPPPP@UhknpConstraintIdDiscriminant@f4m_141761d20@@@1@U21@I@Z": "hkMath::min2<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>,unsigned int>",
 "??0Iterator@hknpConstraintManager@f4m_141761710@@QEAA@AEBV12@@Z": "??0Iterator@hknpConstraintManager@@QEAA@AEBV1@@Z",
 "??0Iterator@hknpConstraintManager@f4m_1417617e0@@QEAA@AEBV12@@Z": "??0Iterator@hknpConstraintManager@@QEAA@AEBV1@@Z",
 "??0Iterator@hknpConstraintManager@f4m_1417618b0@@QEAA@AEBV12@@Z": "??0Iterator@hknpConstraintManager@@QEAA@AEBV1@@Z",
 "??1hknpConstraintManager@f4m_1417617e0@@QEAA@XZ": "??1hknpConstraintManager@@QEAA@XZ",
-"?checkConsistency@hknpConstraintManager@f4m_141761d00@@QEBAXXZ": "?checkConsistency@hknpConstraintManager@@QEBAXXZ",
 "?fire@?$hkSignal2@PEAVhknpWorld@f4m_1417618b0@@PEAVhknpConstraintManager@2@@f4m_1417618b0@@QEAAXPEAVhknpWorld@2@PEAVhknpConstraintManager@2@@Z": "?fire@?$hkSignal2@PEAVhknpWorld@@PEAVhknpConstraintManager@@@@QEAAXPEAVhknpWorld@@PEAVhknpConstraintManager@@@Z",
 "?freeDestroyedConstraintIds@hknpConstraintManager@f4m_1417618b0@@QEAAHXZ": "?freeDestroyedConstraintIds@hknpConstraintManager@@QEAAHXZ",
-"?hkMath_max2@f4m_141761d50@@YA?AUHandle@1@U21@I@Z": "hkMath::max2<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>,unsigned int>",
-"?hkMath_min2@f4m_141761d10@@YAHHH@Z": "hkMath::min2<unsigned int,unsigned int>",
 "?hknpConstraintManager_ctor@f4m_141761790@@YAPEAUObject@1@PEAU21@PEAX@Z": "??0hknpConstraintManager@@QEAA@PEAVhknpWorld@@PEAVhknpConstraint@@I@Z",
 "?hknpConstraintManager_freeDestroyedConstraintIds@f4m_141761c10@@YAIPEAUList_141761c10@1@@Z": "?freeDestroyedConstraintIds@hknpConstraintManager@@QEAAHXZ",
 "?hknpConstraintManager_relocateConstraintBuffer@f4m_141761790@@YAXPEAUObject@1@PEAX@Z": "?relocateConstraintBuffer@hknpConstraintManager@@QEAA?AVhkBool@@PEAVhknpConstraint@@I@Z",

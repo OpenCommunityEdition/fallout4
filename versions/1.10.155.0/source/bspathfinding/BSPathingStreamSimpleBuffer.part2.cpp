@@ -1,72 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x1424f92f0
-// BSPathingStreamRead::DoReadPathingRequest   bspathingstreamsimplebuffer.cpp:25
-namespace f4m_1424f9300 {
-class BSPathingStreamRead;
-
-bool BSPathingStreamRead_DoReadPathingRequest(const BSPathingStreamRead*)
-{
-    return false;
-}
-}   // namespace f4m_1424f9300
-
-// @f4 0x1424f9300
-// BSPathingStreamRead::DoReadPathingSolution   bspathingstreamsimplebuffer.cpp:30
-namespace f4m_1424f9310 {
-class BSPathingStreamRead;
-
-bool BSPathingStreamRead_DoReadPathingSolution(const BSPathingStreamRead*)
-{
-    return false;
-}
-}   // namespace f4m_1424f9310
-
-// @f4 0x1424f9310
-// BSPathingStreamRead::DoReadPlayIdleResult   bspathingstreamsimplebuffer.cpp:35
-namespace f4m_1424f9320 {
-class BSPathingStreamRead;
-
-bool BSPathingStreamRead_DoReadPlayIdleResult(const BSPathingStreamRead*)
-{
-    return false;
-}
-}   // namespace f4m_1424f9320
-
-// @f4 0x1424f9320
-// BSPathingStreamWrite::DoWritePathingRequest   bspathingstreamsimplebuffer.cpp:40
-namespace f4m_1424f9330 {
-class BSPathingStreamWrite;
-
-bool BSPathingStreamWrite_DoWritePathingRequest(const BSPathingStreamWrite*)
-{
-    return false;
-}
-}   // namespace f4m_1424f9330
-
-// @f4 0x1424f9330
-// BSPathingStreamWrite::DoWritePathingSolution   bspathingstreamsimplebuffer.cpp:45
-namespace f4m_1424f9340 {
-class BSPathingStreamWrite;
-
-bool BSPathingStreamWrite_DoWritePathingSolution(const BSPathingStreamWrite*)
-{
-    return false;
-}
-}   // namespace f4m_1424f9340
-
-// @f4 0x1424f9340
-// BSPathingStreamWrite::DoWritePlayIdleResult   bspathingstreamsimplebuffer.cpp:50
-namespace f4m_1424f9350 {
-class BSPathingStreamWrite;
-
-bool BSPathingStreamWrite_DoWritePlayIdleResult(const BSPathingStreamWrite*)
-{
-    return false;
-}
-}   // namespace f4m_1424f9350
-
 // @f4 0x1424f9350
 // BSPathingStreamSimpleBufferRead::GetType   bspathingstreamsimplebuffer.cpp:58
 namespace f4m_1424f9360 {
@@ -402,34 +336,6 @@ bool BSPathingStreamSimpleBufferRead_DoReadNumericID(Buffer_1424f95a0* stream, u
 }
 }   // namespace f4m_1424f95a0
 
-// @f4 0x1424f95c0
-// BSPathingStreamSimpleBufferRead::DoReadNumericID   bspathingstreamsimplebuffer.cpp:205
-namespace f4m_1424f95d0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-};
-
-
-void BSPathingStreamSimpleBufferRead_DoReadNumericID_2(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
-    return;
-}
-}   // namespace f4m_1424f95d0
-
 // @f4 0x1424f95d0
 // BSPathingStreamSimpleBufferRead::DoRead   bspathingstreamsimplebuffer.cpp:214
 namespace f4m_1424f95e0 {
@@ -474,28 +380,6 @@ bool BSPathingStreamSimpleBufferRead_DoRead_11(PathingStreamSimpleBufferReadView
     return ok;
 }
 }   // namespace f4m_1424f95e0
-
-// @f4 0x1424f9660
-// BSPathingStreamSimpleBufferRead::GetStaticDataVersionNumber   bspathingstreamsimplebuffer.cpp:238
-namespace f4m_1424f9670 {
-class BSPathingStreamSimpleBufferRead;
-
-int BSPathingStreamSimpleBufferRead_GetStaticDataVersionNumber(const BSPathingStreamSimpleBufferRead*)
-{
-    return 0;
-}
-}   // namespace f4m_1424f9670
-
-// @f4 0x1424f9670
-// BSPathingStreamSimpleBufferRead::GetDynamicDataVersionNumber   bspathingstreamsimplebuffer.cpp:247
-namespace f4m_1424f9680 {
-class BSPathingStreamSimpleBufferRead;
-
-int BSPathingStreamSimpleBufferRead_GetDynamicDataVersionNumber(const BSPathingStreamSimpleBufferRead*)
-{
-    return 0;
-}
-}   // namespace f4m_1424f9680
 
 // @f4 0x1424f9680
 // BSPathingStreamSimpleBufferWrite::GetType   bspathingstreamsimplebuffer.cpp:257

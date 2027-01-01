@@ -3,14 +3,20 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) NiPSysData;
+class __declspec(dllexport) NiParticleSystem;
 #endif
 
 #ifdef BETAVERSION
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -18,8 +24,9 @@ class __declspec(dllexport) NiPSysData;
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
-#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/bgssceneinfo.h"
 #endif
 
@@ -38,6 +45,7 @@ template NiTMap<NiTexture *, bool>::~NiTMap();
 template NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture *, bool>::~NiTMapBase();
 template SCENE_INFO_DATA_STRUCT & BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>::operator[](unsigned int);
 template void BSSimpleList<BGSSceneInfo *>::AddHead(BGSSceneInfo *const &, BSSimpleList<BGSSceneInfo *> * (*)(BGSSceneInfo *, void *), void *);
+template void BSSimpleList<unsigned int>::AddTail(unsigned int const &, BSSimpleList<unsigned int> * (*)(unsigned int, void *), void *);
 template void * DFALL<NiTMapItem<NiTexture *, bool>>::Allocate();
 template void BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>::Clear(bool);
 template void NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture *, bool>::ClearValue(NiTMapItem<NiTexture *, bool> *);

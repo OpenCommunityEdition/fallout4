@@ -4,37 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x140b9e5e0
-// PipboyStatsMenu::PipboyStatsMenu   pipboystatsmenu.cpp:42
-namespace f4m_140b9e5f0 {
-struct PipboyStatsMenuVTable;
-
-// src: RTTI for the menu name. The inherited state is opaque here.
-struct PipboyStatsMenu
-{
-    const PipboyStatsMenuVTable* vtable;
-    uintptr_t submenuState;
-    uintptr_t submenuContext;
-    int32_t selectedEntry;  // src: reasoned name for the signed selection sentinel.
-    bool selectionChanged;  // src: reasoned name for the cleared selection state.
-    bool refreshPending;    // src: reasoned name for the cleared refresh state.
-};
-
-extern const PipboyStatsMenuVTable DAT_142d23b88;
-void PipboySubMenu_ctor(PipboyStatsMenu* menu);
-
-// src: RTTI for the menu name and the initialization of a new instance.
-PipboyStatsMenu* ConstructPipboyStatsMenu(PipboyStatsMenu* menu)
-{
-    PipboySubMenu_ctor(menu);
-    menu->vtable = &DAT_142d23b88;
-    menu->selectedEntry = -1;
-    menu->selectionChanged = false;
-    menu->refreshPending = false;
-    return menu;
-}
-}   // namespace f4m_140b9e5f0
-
 // @f4 0x140b9e620
 // PipboyStatsMenu::UpdateData   pipboystatsmenu.cpp:47
 namespace f4m_140b9e630 {
@@ -543,39 +512,6 @@ void SoundEmitter::PipboyStatsMenu_PlayPerkSound(uint32_t formID)
 }
 }   // namespace f4m_140b9fa00
 
-// @f4 0x140b9fa70
-// PipboyStatsMenu::StopPerkSound   pipboystatsmenu.cpp:175
-namespace f4m_140b9fa80 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void BSSoundHandle_Stop(void*);
-
-void PipboyStatsMenu_StopPerkSound(Object* apArg1)
-{
-    BSSoundHandle_Stop(&apArg1->m18);
-}
-}   // namespace f4m_140b9fa80
-
-// @f4 0x140b9fa90
-// <lambda_4fde7147c806d377eb78af70c7c5cb04>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b9faa0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_4fde7147_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b9faa0
-
 // @f4 0x140b9fb90
 // <lambda_23f0b50025960c8998d8263b83ba1a7e>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140b9fba0 {
@@ -589,37 +525,6 @@ bool lambda_23f0b500_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140b9fba0
-
-// @f4 0x140b9fc20
-// <lambda_86e93fdf09783e7313751604c73c3ad2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b9fc30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_86e93fdf_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b9fc30
-
-// @f4 0x140b9fc40
-// <lambda_86e93fdf09783e7313751604c73c3ad2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b9fc50 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_86e93fdf(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b9fc50
 
 // @f4 0x140b9fd40
 // <lambda_e94d7415985497147e48c7c18116a0aa>::operator()   bsqueuedresourcecollection.h:251
@@ -649,52 +554,6 @@ bool lambda_e94d7415_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140b9fd50
 
-// @f4 0x140b9fdf0
-// PipboyStatsMenu::`scalar deleting destructor'
-namespace f4m_140b9fe00 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct PipboyValueChangedEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UPipboyValueChangedEvent@@@@)
-template <>
-class BSTEventSink<PipboyValueChangedEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (.?AVPipboySubMenu@@)
-class PipboySubMenu : public BSTEventSink<PipboyValueChangedEvent> {
-public:
-    virtual ~PipboySubMenu() {}
-};
-
-// src: RTTI (.?AVPipboyStatsMenu@@)
-class PipboyStatsMenu : public PipboySubMenu {
-public:
-    virtual ~PipboyStatsMenu() {}
-};
-
-// src: RTTI (slot 0 of PipboyStatsMenu's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PipboyStatsMenu* object, unsigned int flags)
-{
-    object->PipboyStatsMenu::~PipboyStatsMenu();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b9fe00
-
 // @f4 0x142a89620
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_142a89630 {
@@ -711,96 +570,3 @@ void InitIdentityMatrix_142a89630()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a89630
-
-// @f4 0x142a896f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a89700 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a89700
-
-// @f4 0x142a89710
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a89720 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a89720
-
-// @f4 0x142a89730
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a89740 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a89740
-
-// @f4 0x142a89750
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a89760 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a89760
-
-// @f4 0x142a89770
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a89780 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a68574;
-extern float DAT_145a68578;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a68574 = fBS2HkScaleSC_f;
-    DAT_145a68578 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a89780
-
-// @f4 0x142a897a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a897b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a68564;
-extern float DAT_145a68568;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a68564 = fHk2BSScaleSC;
-    DAT_145a68568 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a897b0
-
-// @f4 0x142bcf8a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bcf8b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bcf8b0

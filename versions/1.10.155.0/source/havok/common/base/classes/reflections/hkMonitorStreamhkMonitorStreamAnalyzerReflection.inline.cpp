@@ -1,9 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-struct __declspec(dllexport) hkMonitorStreamColorTable;
 struct __declspec(dllexport) hkMonitorStreamFrameInfo;
+struct __declspec(dllexport) hkMonitorStreamColorTable;
 struct __declspec(dllexport) hkMonitorStreamStringMap;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

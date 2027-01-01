@@ -1,5 +1,6 @@
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsstorage.h"
+#include "game/savegame/bgssaveloadstructs.h"
 #include "game/script/bgsgamescriptutils.local.h"
 
 SettingT<INISettingCollection> sVMTraceStatusOfQuest("sTraceStatusOfQuest:Papyrus", "");
@@ -23,3 +24,13 @@ bool StoryEventArgConverterBase::QExists() const {
 }
 
 }}  // namespace GameScript
+
+namespace GameScript {
+
+bool WriteFormIDToSave(BSStorage &arkStorage, unsigned int auiFormID) {
+    BGSNumericIDIndex kNumericIDIndex;
+    kNumericIDIndex.SetNumericID(auiFormID);
+    return arkStorage.Write(3, &kNumericIDIndex.cData1) == BSStorageDefs::NONE;
+}
+
+}  // namespace GameScript

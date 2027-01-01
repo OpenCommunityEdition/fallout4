@@ -5,5 +5,6 @@
 namespace hknpRagdollKeyFrameHierarchyUtility { void initialize(const RagdollControl &, WorkElem *); }
 
 void hknpRagdollKeyFrameHierarchyController::reinitialize() {
-    hknpRagdollKeyFrameHierarchyUtility::initialize(m_ragdollControl, const_cast<hknpRagdollKeyFrameHierarchyUtility::WorkElem *>(&m_buffer[0]));
+    hknpRagdollKeyFrameHierarchyUtility::initialize(m_ragdollControl,
+        const_cast<hknpRagdollKeyFrameHierarchyUtility::WorkElem *>(&m_buffer[0]));
 }

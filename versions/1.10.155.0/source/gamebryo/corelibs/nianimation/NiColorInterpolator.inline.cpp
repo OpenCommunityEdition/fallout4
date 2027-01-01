@@ -8,3 +8,4 @@ class __declspec(dllexport) NiColorInterpolator;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template NiPointer<NiColorData> & NiPointer<NiColorData>::operator=(NiColorData *);
+template NiPointer<NiColorData>::operator NiColorData *() const;

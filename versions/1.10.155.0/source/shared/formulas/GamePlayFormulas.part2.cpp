@@ -62,20 +62,6 @@ float GamePlayFormulas::GetActorWalkSpeed(ActorValueOwner* apActor, float afEqui
 }
 }   // namespace f4m_140663c30
 
-// @f4 0x140663ef0
-// GamePlayFormulas::CalculateEnchantmentCost   gameplayformulas.cpp:1029
-namespace f4m_140663f00 {
-extern float DAT_14372b3b8;
-extern float DAT_14372b3d0;
-
-float GamePlayFormulas_CalculateEnchantmentCost(float first, float second, float third)
-{
-    if (first == 0.0f)
-        return 0.0f;
-    return DAT_14372b3b8 * second + first + DAT_14372b3d0 * third;
-}
-}   // namespace f4m_140663f00
-
 // @f4 0x140664830
 // GamePlayFormulas::GetHackingWordCount   gameplayformulas.cpp:1330
 namespace f4m_140664840 {

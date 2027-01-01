@@ -3,28 +3,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x1419b4470
-// hkbCharacterStringData::staticClass   hkbcharacterstringdatareflection.cpp:131
-namespace f4m_1419b4480 {
-extern unsigned char hkbCharacterStringDataClass_f[];
-
-void* hkbCharacterStringData_staticClass()
-{
-    return hkbCharacterStringDataClass_f;
-}
-}   // namespace f4m_1419b4480
-
-// @f4 0x1419b4480
-// hkbCharacterStringData::FileNameMeshNamePair::staticClass   hkbcharacterstringdatareflection.cpp:62
-namespace f4m_1419b4490 {
-extern unsigned char hkbCharacterStringDataFileNameMeshNamePairClass_f[];
-
-void* hkbCharacterStringData_FileNameMeshNamePair_staticClass()
-{
-    return hkbCharacterStringDataFileNameMeshNamePairClass_f;
-}
-}   // namespace f4m_1419b4490
-
 // @f4 0x1419b4490
 // finishLoadedObjecthkbCharacterStringDataFileNameMeshNamePair   hkbcharacterstringdatareflection.cpp:69
 namespace f4m_1419b44a0 {

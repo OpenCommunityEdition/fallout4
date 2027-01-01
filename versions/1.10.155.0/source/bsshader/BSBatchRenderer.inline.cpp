@@ -1,27 +1,36 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSBatchRenderer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) PersistentPassList;
+struct __declspec(dllexport) SkinRenderData;
 class __declspec(dllexport) BSMultiIndexTriShape;
+class __declspec(dllexport) BSRenderPass;
+class __declspec(dllexport) BSShader;
 class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) BSCombinedTriShape;
 class __declspec(dllexport) BSDynamicLines;
 class __declspec(dllexport) BSDynamicTriShape;
+class __declspec(dllexport) BSMultiStreamInstanceTriShape;
 class __declspec(dllexport) BSLines;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallindexscattertable.h"
 #include "bsmain/bscombinedtrishape.h"
+#include "bsmain/bsmultistreaminstancetrishape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsrenderpass.h"
+#include "bsshader/bsshader.h"
 #include "bsshader/debrisinstancegroup.h"
 #include "gamebryo/corelibs/nimain/bsdynamiclines.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bslines.h"
+#include "gamebryo/corelibs/nimain/niskinpartition.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -38,6 +47,7 @@ template BSTArrayIterator<BSBatchRenderer::CommandBufferPassesDataEntry>::BSTArr
 template BSTArrayIterator<BSBatchRenderer::PassGroup>::BSTArrayIterator(BSBatchRenderer::PassGroup *);
 template BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, BSBatchRenderer::CommandBufferPassesMapAccess>>::BSTSmallIndexScatterTable();
 template BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::BSTSmallIndexScatterTable();
+template BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSBatchRenderer::CommandBufferPassesDataEntry>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSBatchRenderer::PassGroup>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSBatchRenderer::CommandBufferPassesDataEntry>::~BSTArrayIterator();
@@ -54,9 +64,13 @@ template BSBatchRenderer::CommandBufferPassesDataEntry & BSTArrayIterator<BSBatc
 template BSBatchRenderer::PassGroup & BSTArrayIterator<BSBatchRenderer::PassGroup>::operator*() const;
 template BSTArrayIterator<BSBatchRenderer::CommandBufferPassesDataEntry> & BSTArrayIterator<BSBatchRenderer::CommandBufferPassesDataEntry>::operator++();
 template BSTArrayIterator<BSBatchRenderer::PassGroup> & BSTArrayIterator<BSBatchRenderer::PassGroup>::operator++();
+template unsigned int BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::Clear(bool);
+template void BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, BSBatchRenderer::CommandBufferPassesMapAccess>>::GetFirst(unsigned int) const;
 template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::GetFirst(unsigned int) const;
 template struct Emit<BSRenderPass * (BSBatchRenderer::PassGroup::*)() const, &BSBatchRenderer::PassGroup::GetHead>;

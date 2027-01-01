@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclBoneSpaceDeformer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformer.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template hclBoneSpaceDeformer::FourBlendEntryBlock const & hkArrayBase<hclBoneSpaceDeformer::FourBlendEntryBlock>::operator[](int) const;

@@ -248,19 +248,6 @@ hkResult hkMeshVertexBufferUtil::getIndexedElementVectorArray(
 }
 }   // namespace f4m_1420002c0
 
-// @f4 0x142000810
-// hkMeshVertexBufferUtil::getElementVectorArray   hkmeshvertexbufferutil.cpp:17
-namespace f4m_142000820 {
-extern void hkMeshVertexBufferUtil_getElementVectorArray(uint64_t, uint64_t, uint64_t, uint32_t);
-
-uint64_t hkMeshVertexBufferUtil_getElementVectorArray_2(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
-{
-  hkMeshVertexBufferUtil_getElementVectorArray((uint64_t)(argument1), (uint64_t)(argument2 + (int64_t)argument3 * 0x18), (uint64_t)(argument4), (uint32_t)(*(uint32_t *)(argument2 + 0x304)))
-  ;
-  return argument1;
-}
-}   // namespace f4m_142000820
-
 // @f4 0x142000850
 // hkMeshVertexBufferUtil::getElementVectorArray   hkmeshvertexbufferutil.cpp:23
 namespace f4m_142000860 {
@@ -407,19 +394,6 @@ __int64 hkMeshVertexBufferUtil_setElementVectorArray(__int64 obj, __int64 obj2, 
     return obj;
 }
 }   // namespace f4m_142000950
-
-// @f4 0x142000a90
-// hkMeshVertexBufferUtil::setElementVectorArray   hkmeshvertexbufferutil.cpp:205
-namespace f4m_142000aa0 {
-extern void hkMeshVertexBufferUtil_setElementVectorArray(uint64_t, uint64_t, uint64_t, uint32_t);
-
-uint64_t hkMeshVertexBufferUtil_setElementVectorArray_2(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
-{
-  hkMeshVertexBufferUtil_setElementVectorArray((uint64_t)(argument1), (uint64_t)(argument2 + (int64_t)argument3 * 0x18), (uint64_t)(argument4), (uint32_t)(*(uint32_t *)(argument2 + 0x304)))
-  ;
-  return argument1;
-}
-}   // namespace f4m_142000aa0
 
 // @f4 0x142000ad0
 // hkMeshVertexBufferUtil::setElementVectorArray   hkmeshvertexbufferutil.cpp:211
@@ -1647,29 +1621,6 @@ hkBool32 hkMeshVertexBufferUtil::isBufferDataEqual(const Buffer* buffersA, const
     return true;
 }
 }   // namespace f4m_142003020
-
-// @f4 0x1420031e0
-// hkMeshVertexBufferUtil::bufferIsSkinnable   hkmeshvertexbufferutil.cpp:2608
-namespace f4m_1420031f0 {
-// src: PC_PDB_2019 0x1420031f0
-extern "C" void hkVertexFormat_ctor(void* self);
-extern "C" int hkVertexFormat_findElementIndex(void* self, int usage, int start);
-struct Buffer { void* vtable; };
-bool hkMeshVertexBufferUtil_bufferIsSkinnable(Buffer* self)
-{
-    uint8_t fmt[0x110];
-    hkVertexFormat_ctor(fmt);
-    void** vt = *(void***)(void*)self;
-    ((void(__cdecl*)(void*, void*))vt[6])(self, fmt);
-    if (hkVertexFormat_findElementIndex(fmt, 1, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(fmt, 2, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(fmt, 4, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(fmt, 5, 0) >= 0) goto yes;
-    return false;
-yes:
-    return true;
-}
-}   // namespace f4m_1420031f0
 
 // @f4 0x142003280
 // hkMeshVertexBufferUtil::bufferHasWeights   hkmeshvertexbufferutil.cpp:2622
@@ -2983,23 +2934,3 @@ void hkMeshVertexBufferUtil_interpolateNormalize(
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x142005140
-// hkVertexFormat::operator!=   hkmeshvertexbuffer.inl:50
-namespace f4m_142005150 {
-unsigned char hkVertexFormat_op_equals();
-
-bool hkVertexFormat_op_differs()
-{
-    return (hkVertexFormat_op_equals() == 0);
-}
-}   // namespace f4m_142005150
-
-// @f4 0x1420052a0
-// hkMeshVertexBufferUtil_orderBuffers   hkmeshvertexbufferutil.cpp:1799
-namespace f4m_1420052b0 {
-bool hkMeshVertexBufferUtil_orderBuffers_f(const uint64_t* left, const uint64_t* right)
-{
-    return *left < *right;
-}
-}   // namespace f4m_1420052b0

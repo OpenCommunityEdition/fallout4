@@ -138,43 +138,6 @@ void hkbStateMachine::activate(const hkbContext &context) {
 }
 }   // namespace f4m_141898b30
 
-// @f4 0x1418990c0
-// hkbStateMachine::handleEvent   hkbstatemachine.cpp:1875
-namespace f4m_1418990d0 {
-class hkbNode;
-class hkbContext;
-class hkbEventPayload;
-
-// src: PC_PDB_2019 (hkbEventBase: event id and payload)
-class hkbEventBase {
-public:
-    int m_id;
-    hkbEventPayload* m_payload;
-};
-
-// src: PC_PDB_2019 (hkbEvent, 0x18 bytes)
-class hkbEvent : public hkbEventBase {
-public:
-    hkbNode* m_sender;
-};
-
-// src: PC_PDB_2019 (hkbStateMachine)
-class hkbStateMachine {
-public:
-    virtual void handleEvent(const hkbContext& context, hkbEvent e);
-
-    // Reacts to the event with the given id.
-    void hkbStateMachine_processEvent(const hkbContext& context, int eventId);
-};
-
-// Passes the event's id on to the state machine's event handling.
-// src: PC_PDB_2019 0x1418990d0
-void hkbStateMachine::handleEvent(const hkbContext& context, hkbEvent e)
-{
-    hkbStateMachine_processEvent(context, e.m_id);
-}
-}   // namespace f4m_1418990d0
-
 // @f4 0x1418990d0
 // hkbStateMachine::deactivate   hkbstatemachine.cpp:1466
 namespace f4m_1418990e0 {
@@ -1146,84 +1109,6 @@ void hkbStateMachine::getActiveVariablesSpecial(hkPointerMap<int, bool, hkContai
 }
 }   // namespace f4m_14189a100
 
-// @f4 0x14189a120
-// hkbStateMachine::generate   hkbstatemachine.cpp:1390
-namespace f4m_14189a130 {
-// src: PC_PDB_2019 0x14189a130
-
-class hkbContext
-{
-};
-
-class hkbGeneratorOutput
-{
-public:
-    void* m_tracks;    // 0x00
-    bool m_deleteTracks;  // 0x08
-};
-
-class hkbGeneratorOutputUtils
-{
-public:
-    static void copyGeneratorOutput(const hkbGeneratorOutput& src, hkbGeneratorOutput& dst);
-};
-
-class hkbStateMachine
-{
-public:
-    virtual void generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput,
-                          hkbGeneratorOutput& output, float timeOffset) const;
-
-    unsigned char m_unk000[0xc0];  // 0x008
-    bool m_hasStateToGenerate;     // 0x0c8
-};
-
-void hkbStateMachine::generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput,
-                               hkbGeneratorOutput& output, float timeOffset) const
-{
-    if (!m_hasStateToGenerate)
-        return;
-
-    const hkbGeneratorOutput* childrenOutput = *activeChildrenOutput;
-    if (&output == childrenOutput)
-        return;
-
-    hkbGeneratorOutputUtils::copyGeneratorOutput(*childrenOutput, output);
-}
-}   // namespace f4m_14189a130
-
-// @f4 0x14189a150
-// hkbStateMachine::canRecycleOutput   hkbstatemachine.cpp:598
-namespace f4m_14189a160 {
-struct Obj_14189a160
-{
-    bool hkbStateMachine_canRecycleOutput();
-};
-
-bool Obj_14189a160::hkbStateMachine_canRecycleOutput()
-{
-    return true;
-}
-}   // namespace f4m_14189a160
-
-// @f4 0x14189a210
-// hkbStateMachine::startEcho   hkbstatemachine.cpp:1500
-namespace f4m_14189a220 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x141];
-    unsigned char m141; // +0x141
-};
-
-
-void hkbStateMachine_startEcho(Object* apArg1)
-{
-    apArg1->m141 = 1;
-}
-}   // namespace f4m_14189a220
-
 // @f4 0x14189a220
 // hkbStateMachine::ActiveTransitionInfo::~ActiveTransitionInfo   hkbstatemachine.cpp:2854
 namespace f4m_14189a230 {
@@ -1552,38 +1437,6 @@ void hkbStateMachine_StateInfo_addListener(hkbStateMachine_StateInfo* self, hkbS
     a->data[a->size++] = listener;
 }
 }   // namespace f4m_14189aa70
-
-// @f4 0x14189af70
-// hkbStateMachine::StateInfo::onUpdate   hkbstatemachine.cpp:2059
-namespace f4m_14189af80 {
-struct ListenerBase_14189af80 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28(void* arg2, float value, void* arg4);
-};
-
-struct Container_14189af80 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    ListenerBase_14189af80** listeners;
-    int32_t listenerCount;
-};
-
-void hkbStateMachine_StateInfo_onUpdate(Container_14189af80* container, void* arg2, float value, void* arg4)
-{
-    for (int32_t i = 0; i < container->listenerCount; ++i) {
-        ListenerBase_14189af80* listener = container->listeners[i];
-        listener->unk28(arg2, value, arg4);
-    }
-}
-}   // namespace f4m_14189af80
 
 // @f4 0x14189b000
 // hkbStateMachine::StateInfo::onEnter   hkbstatemachine.cpp:2067
@@ -3378,20 +3231,6 @@ void hkbStateMachine::removeState(int stateId)
 }
 }   // namespace f4m_14189b610
 
-// @f4 0x14189b910
-// hkbStateMachine::getUnusedStateId   hkbstatemachine.cpp:793
-namespace f4m_14189b920 {
-int hkbStateMachine_getStateIndex(void* collection, int index);
-
-int hkbStateMachine_getUnusedStateId(void* collection)
-{
-    int index = 0;
-    while (hkbStateMachine_getStateIndex(collection, index) != -1)
-        ++index;
-    return index;
-}
-}   // namespace f4m_14189b920
-
 // @f4 0x14189b960
 // hkbStateMachine::changeStateId   hkbstatemachine.cpp:811
 namespace f4m_14189b970 {
@@ -4733,22 +4572,6 @@ void hkbStateMachine::endTransition(int transitionIndex, const hkbContext& conte
 }
 }   // namespace f4m_14189e970
 
-// @f4 0x14189ecf0
-// hkbStateMachine::processEvent   hkbstatemachine.cpp:1637
-namespace f4m_14189ed00 {
-void hkbStateMachine_updateTransitions(void*, void*, int, int);
-void hkbStateMachine_updateTransitionIntervalsForEvent(void*, int, int);
-
-void hkbStateMachine_processEvent(void* apArg1, void* apArg2, int apArg3)
-{
-    if (apArg3 != -1)
-    {
-        hkbStateMachine_updateTransitionIntervalsForEvent(apArg1, apArg3, apArg3);
-    }
-    hkbStateMachine_updateTransitions(apArg1, apArg2, apArg3, 0);
-}
-}   // namespace f4m_14189ed00
-
 // @f4 0x14189ed40
 // hkbStateMachine::updateTransitions   hkbstatemachine.cpp:1795
 namespace f4m_14189ed50 {
@@ -4875,70 +4698,6 @@ void hkbStateMachine::updateTransitions(const hkbContext &context, int eventId, 
 }
 }   // namespace f4m_14189ed50
 
-// @f4 0x14189efb0
-// hkbStateMachine::removeTransitionsToState   hkbstatemachine.cpp:1999
-namespace f4m_14189efc0 {
-struct Object_14189efc0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* target;
-};
-
-struct Owner_14189efc0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    Object_14189efc0** entries;
-    int32_t count;
-    uint32_t unkdc;
-    void* fallback;
-};
-
-void hkbStateMachine_removeTransitionsToState(uint32_t mode, void* target);
-
-void hkbStateMachine_removeTransitionsToState_2(Owner_14189efc0* owner, uint32_t mode)
-{
-    for (int32_t i = 0; i < owner->count; ++i) {
-        Object_14189efc0* entry = owner->entries[i];
-        hkbStateMachine_removeTransitionsToState(mode, entry->target);
-    }
-
-    if (owner->fallback != 0)
-        hkbStateMachine_removeTransitionsToState(mode, owner->fallback);
-}
-}   // namespace f4m_14189efc0
-
 // @f4 0x14189f040
 // hkbStateMachine::removeTransitionsToState   hkbstatemachine.cpp:1969
 namespace f4m_14189f050 {
@@ -4994,70 +4753,6 @@ void hkbStateMachine::removeTransitionsToState(int stateId, TransitionInfoArray*
     }
 }
 }   // namespace f4m_14189f050
-
-// @f4 0x14189f1a0
-// hkbStateMachine::setStateInternal   hkbstatemachine.cpp:2160
-namespace f4m_14189f1b0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0xc0];
-    int mc0;
-    uint8_t padc4[0x4];
-    unsigned char mc8;
-    uint8_t padc9[0x7];
-    Object2** md0;
-    uint8_t padd8[0x8];
-    void* me0;
-    uint8_t pade8[0x18];
-    unsigned char m100;
-    uint8_t pad101[0xf];
-    unsigned char m110;
-    uint8_t pad111[0x1f];
-    int m130;
-    uint8_t pad134[0x4];
-    int m138;
-};
-
-struct Object2
-{
-    uint8_t pad0[0x50];
-    void* m50;
-};
-
-int hkbStateMachine_getStateIndex(void*, int);
-void hkbStateMachine_initTransitionIntervals(void*, void*, void*);
-void hkbStateMachine_sendCurrentStateOnEnter(void*, void*);
-void hkbStateMachine_sendCurrentStateOnExit(void*, void*);
-void hkbStateMachine_setCurrentStateID(void*, int);
-
-void hkbStateMachine_setStateInternal(Object* apArg1, int apArg2, unsigned char apArg3, void* apArg4)
-{
-    int idx = hkbStateMachine_getStateIndex(apArg1, apArg2);
-    hkbStateMachine_initTransitionIntervals(apArg1, apArg1->md0[idx]->m50, &apArg1->m100);
-    if (apArg1->me0 != 0)
-    {
-        hkbStateMachine_initTransitionIntervals(apArg1, apArg1->me0, &apArg1->m110);
-    }
-    if (apArg1->mc8 != 0)
-    {
-        hkbStateMachine_sendCurrentStateOnExit(apArg1, apArg4);
-    }
-    if (apArg3 != 0)
-    {
-        apArg1->m138 = apArg2;
-    }
-    else
-    {
-        apArg1->m138 = apArg1->mc0;
-    }
-    hkbStateMachine_setCurrentStateID(apArg1, apArg2);
-    apArg1->m130 = 0;
-    hkbStateMachine_sendCurrentStateOnEnter(apArg1, apArg4);
-}
-}   // namespace f4m_14189f1b0
 
 // @f4 0x14189f270
 // hkbStateMachine::addTransitionInternal   hkbstatemachine.cpp:738
@@ -5517,39 +5212,6 @@ void hkbStateMachine::setSyncVariable(const hkbContext& context, int stateId)
     root->m_variableValueSet->m_wordVariableValues[rootId].m_value = stateId;
 }
 }   // namespace f4m_14189fcc0
-
-// @f4 0x14189fd00
-// hkbStateMachine::getNestedStateMachineTemplate   hkbstatemachine.cpp:2366
-namespace f4m_14189fd10 {
-// src: PC_PDB_2019 0x14189fd10
-// hkbStateMachine::getNestedStateMachineTemplate
-
-class hkbStateMachine;
-
-class hkbBehaviorGraph
-{
-public:
-    struct StateMachineInfo
-    {
-        hkbStateMachine* m_stateMachine;    // 0x00
-    };
-};
-
-class hkbStateMachine
-{
-private:
-    hkbStateMachine* getNestedStateMachineTemplate(const hkbBehaviorGraph& behaviorGraph, int stateIndex);
-    const hkbBehaviorGraph::StateMachineInfo* getNestedStateMachineInfo(const hkbBehaviorGraph& behaviorGraph, int stateIndex);
-};
-
-hkbStateMachine* hkbStateMachine::getNestedStateMachineTemplate(const hkbBehaviorGraph& behaviorGraph, int stateIndex)
-{
-    const hkbBehaviorGraph::StateMachineInfo* info = getNestedStateMachineInfo(behaviorGraph, stateIndex);
-    if (info)
-        return info->m_stateMachine;
-    return 0;
-}
-}   // namespace f4m_14189fd10
 
 // @f4 0x14189fd30
 // hkbStateMachine::getNestedStateMachineInfo   hkbstatemachine.cpp:2373
@@ -6012,77 +5674,6 @@ void hkbStateMachine_setCurrentStateID(int64_t argument1,uint32_t argument2)
   return;
 }
 }   // namespace f4m_1418a0a00
-
-// @f4 0x1418a0dd0
-// hkbBehaviorGraph::copySyncInfo<1,1>   hkbbehaviorgraph.inl:290
-namespace f4m_1418a0de0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
-
-class hkbGeneratorSyncInfo
-{
-public:
-    hkbGeneratorSyncInfo() throw();
-    static void* operator new(size_t nbytes) throw()
-    {
-        return hkMemoryRouter::getInstance().heap().blockAlloc((int)nbytes);
-    }
-    static void operator delete(void*, size_t) {}
-
-    char pad00[0x8e];
-    bool m_isSyncing;       // 0x8e
-    char pad8f[0x19];
-};
-
-void hkString_memCpy(void* dst, const void* src, int size) throw();
-
-class hkbGenerator
-{
-public:
-    char pad00[0x78];
-    hkbGeneratorSyncInfo* m_syncInfo;   // 0x78
-    char pad80[8];
-};
-
-class hkbBehaviorGraph : public hkbGenerator
-{
-public:
-    template <int A, int B>
-    void copySyncInfo(const hkbGenerator* from, const hkbGenerator* to);
-    char pad88[0x1b0 - 0x88];
-};
-
-// src: PC_PDB_2019 0x1418a0de0
-template <>
-void hkbBehaviorGraph::copySyncInfo<1, 1>(const hkbGenerator* from, const hkbGenerator* to)
-{
-    hkbGeneratorSyncInfo* source = from->m_syncInfo;
-    hkbGenerator* dst = const_cast<hkbGenerator*>(to);
-    if (!dst->m_syncInfo)
-        dst->m_syncInfo = new hkbGeneratorSyncInfo();
-    hkbGeneratorSyncInfo* dest = dst->m_syncInfo;
-    hkString_memCpy(dest, source, 0xa8);
-    dest->m_isSyncing = false;
-}
-}   // namespace f4m_1418a0de0
 
 // @f4 0x1418a1bd0
 // hkbStateMachine::EventPropertyArray::~EventPropertyArray
@@ -6855,22 +6446,6 @@ extern "C" void hkbEventQueue_enqueueWithInternalId(void* self, FUN_1418a3770_Va
     hkQueue_enqueue(self, local);
 }
 }   // namespace f4m_1418a3770
-
-// @f4 0x1418a3890
-// hkbBehaviorGraph::getBehaviorTemplateFromStateMachineTemplate   hkbbehaviorgraph.inl:327
-namespace f4m_1418a38a0 {
-uint64_t hkMapBase_getWithDefault(uint64_t, uint64_t, uint64_t);
-
-uint64_t hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate(int64_t argument1,uint64_t argument2)
-
-{
-  int value1;
-  
-  value1 = (int)(hkMapBase_getWithDefault((uint64_t)(*(int64_t *)(argument1 + 0xe8) + 0x30),(uint64_t)(argument2),(uint64_t)(0xffffffffffffffff)));
-  return *(uint64_t *)
-          (*(int64_t *)(*(int64_t *)(argument1 + 0xe8) + 0x10) + 8 + (int64_t)value1 * 0x30);
-}
-}   // namespace f4m_1418a38a0
 
 // @f4 0x1418a3d70
 // hkArray<hkbEventProperty,hkContainerHeapAllocator>::pushBack   hkarray.h:345

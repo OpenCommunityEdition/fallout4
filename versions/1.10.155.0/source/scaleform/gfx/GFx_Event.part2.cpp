@@ -283,25 +283,6 @@ KeyModifiers_1421ad1d0 KeyboardState_1421ad1d0::GetKeyModifiers() const
 }
 }   // namespace f4m_1421ad1d0
 
-// @f4 0x1421ad230
-// Scaleform::GFx::KeyboardState::GetQueueEntry   gfx_event.cpp:185
-namespace f4m_1421ad240 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void KeyboardState_KeyQueue_Get(void*);
-
-void GFx_KeyboardState_GetQueueEntry(Object* apArg1)
-{
-    KeyboardState_KeyQueue_Get(&apArg1->m18);
-}
-}   // namespace f4m_1421ad240
-
 // @f4 0x1421ad240
 // Scaleform::GFx::KeyboardState::IsKeyDown   gfx_event.cpp:85
 namespace f4m_1421ad250 {
@@ -558,73 +539,6 @@ uint8_t GFx_KeyboardState_IsKeyToggled(SettingsObject_1421ad290* object, int id)
 }
 }   // namespace f4m_1421ad290
 
-// @f4 0x1421ad2b0
-// Scaleform::GFx::KeyboardState::NotifyListeners   gfx_event.cpp:191
-namespace f4m_1421ad2c0 {
-namespace Scaleform
-{
-    class RefCountImplCore
-    {
-    public:
-        virtual ~RefCountImplCore();
-
-        volatile int RefCount;
-    };
-
-    namespace GFx
-    {
-        class InteractiveObject;
-
-        class EventId
-        {
-        public:
-            enum IdCode
-            {
-                Event_KeyDown = 0x40,
-                Event_KeyUp = 0x80
-            };
-
-            uint32_t Id;
-            uint32_t WcharCode;
-            uint32_t KeyCode;
-            uint32_t TouchID;
-            uint8_t  RollOverCnt;
-            char     KeyboardIndex;
-            uint8_t  KeysState;
-            char     MouseWheelDelta;
-        };
-
-        class KeyboardState : public RefCountImplCore
-        {
-        public:
-            class IListener
-            {
-            public:
-                virtual ~IListener() {}
-                virtual void OnKeyDown(InteractiveObject* pmovie, const EventId& evt, int keyMask) = 0;
-                virtual void OnKeyUp(InteractiveObject* pmovie, const EventId& evt, int keyMask) = 0;
-            };
-
-            void NotifyListeners(InteractiveObject* pmovie, const EventId& evt, int keyMask) const;
-
-            IListener* pListener;
-        };
-
-        // src: PC_PDB_2019 0x1421ad2c0
-        void KeyboardState::NotifyListeners(InteractiveObject* pmovie, const EventId& evt, int keyMask) const
-        {
-            if (pListener)
-            {
-                if (evt.Id == EventId::Event_KeyDown)
-                    pListener->OnKeyDown(pmovie, evt, keyMask);
-                else if (evt.Id == EventId::Event_KeyUp)
-                    pListener->OnKeyUp(pmovie, evt, keyMask);
-            }
-        }
-    }
-}
-}   // namespace f4m_1421ad2c0
-
 // @f4 0x1421ad2e0
 // Scaleform::GFx::KeyboardState::KeyQueue::Put   gfx_event.cpp:38
 namespace f4m_1421ad2f0 {
@@ -655,28 +569,6 @@ void KeyboardState_KeyQueue_Put(Object* apArg1, unsigned short apArg2, unsigned 
     }
 }
 }   // namespace f4m_1421ad2f0
-
-// @f4 0x1421ad370
-// Scaleform::GFx::KeyboardState::KeyQueue::ResetState   gfx_event.cpp:30
-namespace f4m_1421ad380 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x640];
-    void* m640; // +0x640
-    int m648; // +0x648
-};
-
-void memset_f(Object*, int, int);
-
-void KeyboardState_KeyQueue_ResetState(Object* apArg1)
-{
-    apArg1->m640 = 0;
-    apArg1->m648 = 0;
-    memset_f(apArg1, 0, 0x640);
-}
-}   // namespace f4m_1421ad380
 
 // @f4 0x1421ad390
 // Scaleform::GFx::KeyboardState::ResetState   gfx_event.cpp:78
@@ -823,34 +715,6 @@ void Scaleform::GFx::KeyboardState::GFx_KeyboardState_SetKeyDown(int key, unsign
 }
 }   // namespace f4m_1421ad4b0
 
-// @f4 0x1421ad500
-// Scaleform::GFx::KeyboardState::SetKeyToggled   gfx_event.cpp:131
-namespace f4m_1421ad510 {
-struct Object_1421ad510
-{
-    uint8_t unk000[0x682];   
-    uint8_t field682;        
-    uint8_t field683;        
-    uint8_t field684;        
-};
-
-void GFx_KeyboardState_SetKeyToggled(Object_1421ad510* object, int type, uint8_t value)
-{
-    switch (type)
-    {
-    case 0x14:
-        object->field683 = value;
-        break;
-    case 0x90:
-        object->field682 = value;
-        break;
-    case 0x91:
-        object->field684 = value;
-        break;
-    }
-}
-}   // namespace f4m_1421ad510
-
 // @f4 0x1421ad530
 // Scaleform::GFx::KeyboardState::SetKeyUp   gfx_event.cpp:163
 namespace f4m_1421ad540 {
@@ -905,121 +769,6 @@ void Scaleform::GFx::KeyboardState::GFx_KeyboardState_SetKeyUp(int key, unsigned
     }
 }
 }   // namespace f4m_1421ad540
-
-// @f4 0x1421ad590
-// Scaleform::GFx::KeyboardState::SetListener   gfx_event.cpp:220
-namespace f4m_1421ad5a0 {
-struct Obj_1421ad5a0
-{
-    char pad[16];
-    __int64 f;
-    void GFx_KeyboardState_SetListener(__int64 v);
-};
-
-void Obj_1421ad5a0::GFx_KeyboardState_SetListener(__int64 v)
-{
-    f = v;
-}
-}   // namespace f4m_1421ad5a0
-
-// @f4 0x1421ad5a0
-// Scaleform::KeyModifiers::SetNumToggled   sf_keycodes.h:210
-namespace f4m_1421ad5b0 {
-struct FlagsByte_1421ad5b0
-{
-    uint8_t flags; 
-};
-
-void Scaleform_KeyModifiers_SetNumToggled(FlagsByte_1421ad5b0* obj, uint8_t set)
-{
-    if (set)
-        obj->flags |= 0x10;
-    else
-        obj->flags &= 0xef;
-}
-}   // namespace f4m_1421ad5b0
-
-// @f4 0x1421ad5b0
-// Scaleform::KeyModifiers::SetScrollToggled   sf_keycodes.h:211
-namespace f4m_1421ad5c0 {
-// src: PC_PDB_2019 0x1421ad5c0
-
-namespace Scaleform
-{
-    // The keyboard modifier state: one byte of toggled and held keys.
-    class KeyModifiers
-    {
-    public:
-        void SetScrollToggled(bool v);
-
-        unsigned char States;
-    };
-
-    // src: PC_PDB_2019 0x1421ad5c0
-    void KeyModifiers::SetScrollToggled(bool v)
-    {
-        if (v)
-            States |= 0x20;
-        else
-            States &= (unsigned char)~0x20;
-    }
-}
-}   // namespace f4m_1421ad5c0
-
-// @f4 0x1421ad5c0
-// Scaleform::KeyModifiers::SetShiftPressed   sf_keycodes.h:206
-namespace f4m_1421ad5d0 {
-struct FlagByte_1421ad5d0
-{
-    uint8_t flags; 
-};
-
-void Scaleform_KeyModifiers_SetShiftPressed(FlagByte_1421ad5d0* object, bool set)
-{
-    if (set)
-        object->flags |= 1;
-    else
-        object->flags &= 0xfe;
-}
-}   // namespace f4m_1421ad5d0
-
-// @f4 0x1421ad5d0
-// Scaleform::GFx::KeyboardState::UpdateListeners   gfx_event.cpp:204
-namespace f4m_1421ad5e0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform { namespace GFx {
-
-class EventId
-{
-};
-
-class ListenerNode
-{
-public:
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-};
-
-class KeyboardState
-{
-public:
-    void GFx_KeyboardState_UpdateListeners(const EventId& event);
-    uint8_t unknown000[0x10];
-    ListenerNode* listener;
-};
-
-void KeyboardState::GFx_KeyboardState_UpdateListeners(const EventId& event)
-{
-    ListenerNode* node = listener;
-    if (node != NULL)
-        node->unknown018();
-}
-
-} }
-}   // namespace f4m_1421ad5e0
 
 // @f4 0x142b19a60
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_hash.h:518

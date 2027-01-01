@@ -7,6 +7,7 @@ class __declspec(dllexport) hkServerDebugDisplayHandler;
 class __declspec(dllexport) hkCommandRouter;
 class __declspec(dllexport) hkServerProcessHandler;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermultimap/hkpointermultimap.h"

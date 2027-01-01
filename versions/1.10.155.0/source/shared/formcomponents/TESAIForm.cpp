@@ -7,7 +7,7 @@
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<INISettingCollection> bFixAIPackagesOnLoad;
-extern SettingT<GameSettingCollection> * pConfidenceLevelsA[5];
+extern SettingT<GameSettingCollection> *pConfidenceLevelsA[5];
 
 SettingT<INISettingCollection> bFixAIPackagesOnLoad("bFixAIPackagesOnLoad:General", false);
 
@@ -19,8 +19,32 @@ void TESAIForm::ClearDataComponent() {
     AIPackList.FreePackageList();
 }
 
+unsigned char TESAIForm::GetAggression() const {
+    return static_cast<unsigned char>(AIData.cAggression);
+}
+
+unsigned char TESAIForm::GetAssistance() const {
+    return static_cast<unsigned char>(AIData.cAssistance);
+}
+
+bool TESAIForm::HasAnAggroRadius() const {
+    return static_cast<unsigned char>(AIData.bAggroRadius) != 0;
+}
+
+void TESAIForm::SetNoSlowApproachAggroRadius(bool abSlow) {
+    AIData.bNoSlowApproach = abSlow;
+}
+
 unsigned int TESAIForm::GetAggroRadius(unsigned int auiType) const {
     return AIData.uiAggroRadius[auiType];
+}
+
+unsigned char TESAIForm::GetConfidence() const {
+    return static_cast<unsigned char>(AIData.cConfidence);
+}
+
+float TESAIForm::GetConfidenceLevel() const {
+    return pConfidenceLevelsA[AIData.cConfidence]->Float();
 }
 
 float TESAIForm::GetConfidenceLevel(unsigned char acConfidence) {
@@ -29,7 +53,11 @@ float TESAIForm::GetConfidenceLevel(unsigned char acConfidence) {
     return pConfidenceLevelsA[acConfidence]->uValue.f;
 }
 
-PackageList * TESAIForm::GetPackageList() {
+unsigned char TESAIForm::GetEnergy() const {
+    return AIData.cEnergy;
+}
+
+PackageList *TESAIForm::GetPackageList() {
     return &AIPackList;
 }
 

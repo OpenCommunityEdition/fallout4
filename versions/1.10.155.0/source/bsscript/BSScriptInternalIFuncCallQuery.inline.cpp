@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptvariable.h"
 
 template BSScrapArray<BSScript::Variable>::BSScrapArray(unsigned int);

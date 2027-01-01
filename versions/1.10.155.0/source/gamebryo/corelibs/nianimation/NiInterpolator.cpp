@@ -1,12 +1,22 @@
+#include <float.h>
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+NiInterpolator::NiInterpolator() : m_fLastTime(-FLT_MAX) {
+}
+
+NiInterpolator::~NiInterpolator() {
+}
 
 bool NiInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, bool &bValue) {
     return false;
@@ -59,6 +69,14 @@ bool NiInterpolator::IsTransformValueSupported() const {
 void NiInterpolator::Collapse() {
 }
 
+void NiInterpolator::GetActiveTimeRange(float &arBeginTime, float &arEndTime, bool aZeroRangeOnError) const {
+    GetActiveTimeRangeImpl(arBeginTime, arEndTime);
+    if (aZeroRangeOnError && (arBeginTime < 0.0f || arBeginTime > arEndTime)) {
+        arBeginTime = 0.0f;
+        arEndTime = 0.0f;
+    }
+}
+
 void NiInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) {
 }
 
@@ -72,6 +90,10 @@ bool NiInterpolator::SetUpDependencies() {
 
 bool NiInterpolator::AlwaysUpdate() const {
     return false;
+}
+
+void NiInterpolator::CopyMembers(NiInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiObject::CopyMembers(pkDest, kCloning);
 }
 
 void NiInterpolator::LoadBinary(NiStream &kStream) {

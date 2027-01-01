@@ -7,36 +7,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x1406fecf0
-// BGSProcedureSit::GetNumParamsExpected   bgsproceduresleep.cpp:67
-namespace f4m_1406fed00 {
-// src: RTTI .?AVBGSProcedureSit@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureSit {
-public:
-    virtual uint32_t BGSProcedureSit_GetNumParamsExpected();  // vtable slot 17
-    virtual bool BGSProcedureSit_GetCanSucceed();  // vtable slot 21
-    virtual bool BGSProcedureSit_GetContinueWhenDone();  // vtable slot 23
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSProcedureSit::BGSProcedureSit_GetNumParamsExpected()
-{
-    return 1;
-}
-}   // namespace f4m_1406fed00
-
-// @f4 0x1406fed00
-// BGSProcedureSit::GetCanSucceed   bgsproceduresleep.cpp:74
-namespace f4m_1406fed10 {
-class BGSProcedureSit;
-
-bool BGSProcedureSit_GetCanSucceed(const BGSProcedureSit*)
-{
-    return true;
-}
-}   // namespace f4m_1406fed10
-
 // @f4 0x1406fed10
 // BGSProcedureSit::CreateExecState   bgsproceduresleep.cpp:95
 namespace f4m_1406fed20 {
@@ -155,33 +125,6 @@ IProcedureTreeExecState_1406e8500* BGSProcedureLock_1406e8500::BGSProcedureSit_C
 }
 }   // namespace f4m_1406fed20
 
-// @f4 0x1406fedb0
-// BGSProcedureSit::ValidateExecState   bgsproceduresleep.cpp:104
-namespace f4m_1406fedc0 {
-struct Result
-{
-    void* unknown000;
-};
-
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
-};
-
-extern void* BGSTypedItem_TypeName;
-
-bool BGSProcedureSit_ValidateExecState(void* context, Object* object)
-{
-    Result* result = object->unknown028();
-    return result->unknown000 == BGSTypedItem_TypeName;
-}
-}   // namespace f4m_1406fedc0
-
 // @f4 0x1406ff1f0
 // BGSProcedureSit::InitExecState   bgsproceduresleep.cpp:115
 namespace f4m_1406ff200 {
@@ -278,17 +221,6 @@ void BGSProcedureSit::InitExecState(BGSProcessContext& context) const
     }
 }
 }   // namespace f4m_1406ff200
-
-// @f4 0x1406ff440
-// BGSProcedureSit::GetContinueWhenDone   bgsproceduresleep.cpp:207
-namespace f4m_1406ff450 {
-class BGSProcedureSit;
-
-bool BGSProcedureSit_GetContinueWhenDone(const BGSProcedureSit*)
-{
-    return true;
-}
-}   // namespace f4m_1406ff450
 
 // @f4 0x1406ff450
 // BGSProcedureSit::Process   bgsproceduresleep.cpp:356
@@ -523,36 +455,6 @@ void RegisterProcedureSitFactory() // src: RTTI
 }
 }   // namespace f4m_1406ff4f0
 
-// @f4 0x1406ff610
-// BGSProcedureSleep::GetNumParamsExpected   bgsproceduresleep.cpp:401
-namespace f4m_1406ff620 {
-// src: RTTI .?AVBGSProcedureSleep@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureSleep {
-public:
-    virtual uint32_t BGSProcedureSleep_GetNumParamsExpected();  // vtable slot 17
-    virtual bool BGSProcedureSleep_GetCanSucceed();  // vtable slot 21
-    virtual bool BGSProcedureSleep_GetContinueWhenDone();  // vtable slot 23
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSProcedureSleep::BGSProcedureSleep_GetNumParamsExpected()
-{
-    return 1;
-}
-}   // namespace f4m_1406ff620
-
-// @f4 0x1406ff620
-// BGSProcedureSleep::GetCanSucceed   bgsproceduresleep.cpp:408
-namespace f4m_1406ff630 {
-class BGSProcedureSleep;
-
-bool BGSProcedureSleep_GetCanSucceed(const BGSProcedureSleep*)
-{
-    return true;
-}
-}   // namespace f4m_1406ff630
-
 // @f4 0x1406ff630
 // BGSProcedureSleep::CreateExecState   bgsproceduresleep.cpp:429
 namespace f4m_1406ff640 {
@@ -671,33 +573,6 @@ IProcedureTreeExecState_1406e8500* BGSProcedureLock_1406e8500::BGSProcedureSleep
 }
 }   // namespace f4m_1406ff640
 
-// @f4 0x1406ff6d0
-// BGSProcedureSleep::ValidateExecState   bgsproceduresleep.cpp:438
-namespace f4m_1406ff6e0 {
-struct Result
-{
-    void* unknown000;
-};
-
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
-};
-
-extern void* BGSTypedItem_TypeName;
-
-bool BGSProcedureSleep_ValidateExecState(void* context, Object* object)
-{
-    Result* result = object->unknown028();
-    return result->unknown000 == BGSTypedItem_TypeName;
-}
-}   // namespace f4m_1406ff6e0
-
 // @f4 0x1406ffb20
 // BGSProcedureSleep::InitExecState   bgsproceduresleep.cpp:449
 namespace f4m_1406ffb30 {
@@ -769,17 +644,6 @@ extern "C" void BGSProcedureSleep_InitActorLocation(void* self, void* keyPtr, vo
     }
 }
 }   // namespace f4m_1406ffb80
-
-// @f4 0x1406ffbc0
-// BGSProcedureSleep::GetContinueWhenDone   bgsproceduresleep.cpp:496
-namespace f4m_1406ffbd0 {
-class BGSProcedureSleep;
-
-bool BGSProcedureSleep_GetContinueWhenDone(const BGSProcedureSleep*)
-{
-    return true;
-}
-}   // namespace f4m_1406ffbd0
 
 // @f4 0x1406ffbd0
 // BGSProcedureSleep::Process   bgsproceduresleep.cpp:644
@@ -938,16 +802,6 @@ void RegisterProcedureSleepFactory() // src: RTTI
     }
 }
 }   // namespace f4m_1406ffc70
-
-// @f4 0x1406ffd90
-// BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState   bgsproceduresleep.cpp:1117
-namespace f4m_1406ffda0 {
-template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
-// src: RTTI
-struct BGSProcedureSitSleepExecState { virtual ~BGSProcedureSitSleepExecState(); W<unsigned __int64> m8; W<unsigned __int64> m10; W<unsigned __int64> m18; W<unsigned char> m20; W<unsigned char> m21; BGSProcedureSitSleepExecState(); };
-// src: RTTI
-BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState() : m8(0), m10(0), m18(0), m20(1), m21(0) {}
-}   // namespace f4m_1406ffda0
 
 // @f4 0x1406ffdc0
 // BGSProcedureSitSleepExecState::InitSit   bgsproceduresleep.cpp:1122
@@ -1139,110 +993,6 @@ extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(Cls_1406fff20* s
     }
 }
 }   // namespace f4m_1406fff20
-
-// @f4 0x1406fff90
-// BGSProcedureSitSleepExecState::SetPathRequest   bgsproceduresleep.cpp:1176
-namespace f4m_1406fffa0 {
-class RefCounted {
-public:
-    virtual ~RefCounted();
-
-    volatile long refCount;
-};
-
-template <class T>
-struct SmartPointer {
-    SmartPointer& operator=(const SmartPointer& other) {
-        T* incoming = other.object;
-        T* old = object;
-        if (incoming != old) {
-            if (incoming) {
-                _InterlockedIncrement(&incoming->refCount);
-            }
-            object = incoming;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                delete old;
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
-
-struct Listener;
-void BGSProcedureActivateExecState_SetPathRequest(Listener* listener, const SmartPointer<RefCounted>* value);
-
-struct Binding {
-    void BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* value);
-
-    uint8_t unk00[0x10];
-    Listener* listener;
-    SmartPointer<RefCounted> value;
-};
-
-// Stores value and notifies the listener.
-void Binding::BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* incoming) {
-    value = *incoming;
-    if (listener) {
-        BGSProcedureActivateExecState_SetPathRequest(listener, incoming);
-    }
-}
-}   // namespace f4m_1406fffa0
-
-// @f4 0x1406ffff0
-// BGSProcedureSitSleepExecState::~BGSProcedureSitSleepExecState   bgsproceduresleep.cpp:1188
-namespace f4m_140700000 {
-// BGSProcedureSitSleepExecState_dtor: BGSProcedureSitSleepExecState destructor body. Stops the sit/sleep state,
-// releases the furniture reference and unwinds to IProcedureTreeExecState.
-
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject() throw();
-
-    volatile long refCount;
-};
-
-struct ObjectRef
-{
-    ~ObjectRef() throw()
-    {
-        RefCountedObject* counted = object;
-        if (counted && _InterlockedDecrement(&counted->refCount) == 0) {
-            delete counted;
-        }
-    }
-
-    RefCountedObject* object;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState() throw() {}
-};
-
-class BGSProcedureSitSleepExecState : public IProcedureTreeExecState
-{
-public:
-    virtual ~BGSProcedureSitSleepExecState() throw()
-    {
-        BGSProcedureSitSleepExecState_RecycleChildren();
-    }
-
-    void BGSProcedureSitSleepExecState_RecycleChildren() throw();
-    void BGSProcedureSitSleepExecState_dtor();
-
-    unsigned char pad08[0x10];
-    ObjectRef furniture;
-};
-
-void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_dtor()
-{
-    this->BGSProcedureSitSleepExecState::~BGSProcedureSitSleepExecState();
-}
-}   // namespace f4m_140700000
 
 // @f4 0x140700040
 // BGSProcedureSitSleepExecState::RecycleChildren   bgsproceduresleep.cpp:1198
@@ -1935,27 +1685,6 @@ void BGSProcedureSitSleepExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }
 }   // namespace f4m_140700260
 
-// @f4 0x1407003b0
-// BGSProcedureSitSleepExecState::InitLoadGame   bgsproceduresleep.cpp:1105
-namespace f4m_1407003c0 {
-// src: RTTI
-__int64 BGSProcedureSitSleepExecState_SetExternalTarget(void*, void*);
-
-// src: RTTI
-class BGSProcedureSitSleepExecState
-{
-public:
-    void* unk08;
-
-    virtual __int64 BGSProcedureSitSleepExecState_InitLoadGame();
-};
-
-__int64 BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitLoadGame()
-{
-    return BGSProcedureSitSleepExecState_SetExternalTarget(this, unk08);
-}
-}   // namespace f4m_1407003c0
-
 // @f4 0x140701040
 // UnitTestBGSProcedureSitSleep   bgsproceduresleep.cpp:1210
 namespace f4m_140701050 {
@@ -2037,232 +1766,6 @@ void UnitTestBGSProcedureSitSleep()
 }
 }   // namespace f4m_140701050
 
-// @f4 0x140701180
-// <lambda_2fcc54d8baf5ed55815bf7c7be4df24b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140701190 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2fcc54d8_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140701190
-
-// @f4 0x140701200
-// <lambda_43f7606719a14cd2713b850be9f336de>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140701210 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_43f76067_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140701210
-
-// @f4 0x1407012b0
-// <lambda_a4c30ab0411ee7dfb954a2b92b7abe58>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407012c0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_a4c30ab0_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407012c0
-
-// @f4 0x1407012d0
-// <lambda_a4c30ab0411ee7dfb954a2b92b7abe58>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407012e0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_a4c30ab0(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407012e0
-
-// @f4 0x140701320
-// <lambda_c44ef9a03af87479aaba6d3f4ed070be>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140701330 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c44ef9a0_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140701330
-
-// @f4 0x140701370
-// <lambda_c44ef9a03af87479aaba6d3f4ed070be>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140701380 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c44ef9a0(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140701380
-
-// @f4 0x140701ad0
-// BGSTypedItem<BGSProcedureSitSleepExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_140701ae0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140701ae0
-
-// @f4 0x140701c20
-// BGSProcedureSitSleepExecState::`scalar deleting destructor'
-namespace f4m_140701c30 {
-extern "C" void BGSProcedureSitSleepExecState_RecycleChildren(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* DAT_142cf8fd8;
-extern "C" void* DAT_142c49808;
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct RefCounted_140701c30 {
-    void (__fastcall **vtable)(RefCounted_140701c30*, uint32_t);
-    volatile long refCount;
-};
-
-struct BGSProcedureSitSleepExecState_140701c30 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    RefCounted_140701c30* ref18;
-};
-
-extern "C" BGSProcedureSitSleepExecState_140701c30* BGSProcedureSitSleepExecState_scalar_deleting_destructor(BGSProcedureSitSleepExecState_140701c30* self, uint32_t flags)
-{
-    self->vtable = &DAT_142cf8fd8;
-    BGSProcedureSitSleepExecState_RecycleChildren(self);
-    RefCounted_140701c30* ref = self->ref18;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            ref->vtable[0](ref, 1);
-        }
-    }
-    self->vtable = &DAT_142c49808;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140701c30
-
-// @f4 0x142a5f990
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a5f9a0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a5f9a0
-
 // @f4 0x142a5f9c0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
 namespace f4m_142a5f9d0 {
@@ -2274,32 +1777,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a5f9d0
-
-// @f4 0x142a5f9f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a5fa00 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a5fa00
-
-// @f4 0x142a5fa00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a5fa10 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a5fa10
 
 // @f4 0x142a5fa10
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -2327,21 +1804,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142a5fa30
 
-// @f4 0x142a5fa30
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureActivateParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_142a5fa40 {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_3[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void destroy_ProcedureTypeName();
-
-void init_ProcedureTypeName()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_3);
-    atexit_f(destroy_ProcedureTypeName);
-}
-}   // namespace f4m_142a5fa40
-
 // @f4 0x142a5fab0
 // `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationPointRadius,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57
 namespace f4m_142a5fac0 {
@@ -2356,21 +1818,6 @@ void init_TypeName()
     atexit_f(destroy_TypeName);
 }
 }   // namespace f4m_142a5fac0
-
-// @f4 0x142a5fad0
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureActivateExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_142a5fae0 {
-extern unsigned char BGSTypedItem_TypeName_2[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void destroy_TypeName_2();
-
-void init_TypeName_2()
-{
-    BSFixedString_ctor(BGSTypedItem_TypeName_2);
-    atexit_f(destroy_TypeName_2);
-}
-}   // namespace f4m_142a5fae0
 
 // @f4 0x142a5fb30
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''   bgstypeditem.h:57
@@ -2507,79 +1954,6 @@ void init_TypeName_13()
 }
 }   // namespace f4m_142a5fc40
 
-// @f4 0x142a5fc90
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a5fca0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a5fca0
-
-// @f4 0x142a5fca0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a5fcb0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a5fcb0
-
-// @f4 0x142a5fcc0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a5fcd0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a5fcd0
-
-// @f4 0x142a5fce0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a5fcf0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a5fcf0
-
-// @f4 0x142a5fd00
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a5fd10 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a5fd10
-
-// @f4 0x142a5fd20
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a5fd30 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a5fd30
-
 // @f4 0x142a5fd40
 // `dynamic initializer for 'kProcedureSitParamTypes''   bgsproceduresleep.cpp:59
 namespace f4m_142a5fd50 {
@@ -2630,94 +2004,6 @@ void* init_kProcedureSleepParamTypes()
 }
 }   // namespace f4m_142a5fda0
 
-// @f4 0x142a5fde0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a5fdf0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a05894;
-extern float DAT_145a05898;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a05894 = fBS2HkScaleSC_f;
-	DAT_145a05898 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a5fdf0
-
-// @f4 0x142a5fe10
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a5fe20 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a05884;
-extern float DAT_145a05888;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a05884 = fHk2BSScaleSC;
-	DAT_145a05888 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a5fe20
-
-// @f4 0x142bbba00
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bbba10 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bbba10
-
-// @f4 0x142bbba80
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bbba90 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bbba90
-
-// @f4 0x142bbba90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bbbaa0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bbbaa0
-
 // @f4 0x142bbbaa0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bbbab0 {
@@ -2738,17 +2024,6 @@ void destroy_MaxKeyValue_6()
 }
 }   // namespace f4m_142bbbac0
 
-// @f4 0x142bbbac0
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureActivateParamTypes>::ProcedureTypeName''
-namespace f4m_142bbbad0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName_3;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_3); }
-}   // namespace f4m_142bbbad0
-
 // @f4 0x142bbbb00
 // `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPointRadius,BGSAIWorldLocation>::TypeName''
 namespace f4m_142bbbb10 {
@@ -2759,17 +2034,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeName() { BSFixedString_dtor(&BGSTypedItem_TypeName_3); }
 }   // namespace f4m_142bbbb10
-
-// @f4 0x142bbbb10
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureActivateExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142bbbb20 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName_2;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName_2() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
-}   // namespace f4m_142bbbb20
 
 // @f4 0x142bbbb40
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''

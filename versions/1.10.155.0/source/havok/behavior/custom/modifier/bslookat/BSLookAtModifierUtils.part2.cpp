@@ -66,40 +66,6 @@ void BSLookAtModifierUtils::GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData
 }
 }   // namespace f4m_14200a250
 
-// @f4 0x14200a310
-// BSLookAtModifierUtils::GetBoneAngleOffsetVert   bslookatmodifierutils.cpp:1099
-namespace f4m_14200a320 {
-struct Node_14200a320;
-
-struct WorkData_14200a320 {
-    uint64_t unk00;      
-    float value;         
-    uint32_t unk0c;      
-};
-
-void BSLookAtModifierBoneData_GetFwdAxisMS(Node_14200a320* obj, Node_14200a320* other, WorkData_14200a320* out);
-void BSLookAtModifierBoneData_GetUpAxisMS(Node_14200a320* obj, Node_14200a320* other, WorkData_14200a320* out);
-float GetVerticalPlaneAngleToTarget_f(WorkData_14200a320* a, WorkData_14200a320* b);
-
-void BSLookAtModifierUtils_GetBoneAngleOffsetVert(Node_14200a320* obj1, Node_14200a320* obj2, Node_14200a320* obj3, Node_14200a320* obj4, float* out)
-{
-    WorkData_14200a320 a;
-    WorkData_14200a320 b;
-    WorkData_14200a320 c;
-    WorkData_14200a320 d;
-
-    BSLookAtModifierBoneData_GetFwdAxisMS(obj3, obj4, &d);
-    BSLookAtModifierBoneData_GetUpAxisMS(obj3, obj4, &b);
-    BSLookAtModifierBoneData_GetFwdAxisMS(obj1, obj2, &a);
-    BSLookAtModifierBoneData_GetUpAxisMS(obj1, obj2, &c);
-
-    float result = GetVerticalPlaneAngleToTarget_f(&b, &a);
-    *out = result;
-    if (c.value < 0.0f)
-        *out = -result;
-}
-}   // namespace f4m_14200a320
-
 // @f4 0x14200a3d0
 // BSLookAtModifierUtils::ApplyLookToBone   bslookatmodifierutils.cpp:860
 namespace f4m_14200a3e0 {

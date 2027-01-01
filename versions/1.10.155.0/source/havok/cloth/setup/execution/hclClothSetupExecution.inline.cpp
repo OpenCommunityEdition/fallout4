@@ -5,7 +5,9 @@ class __declspec(dllexport) hclClothData;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"

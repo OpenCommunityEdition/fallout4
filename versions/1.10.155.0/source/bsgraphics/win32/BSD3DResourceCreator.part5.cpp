@@ -216,12 +216,3 @@ void RotateTreeRightWithParentTagAt38_141d4c980(uintptr_t* root, uintptr_t* node
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
 }   // namespace f4m_141d4c980
-
-// @f4 0x141d4c9e0
-// std::move<`anonymous namespace'::StoreBlock * &>   type_traits:1790
-namespace f4m_141d4c9f0 {
-void* std_move(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141d4c9f0

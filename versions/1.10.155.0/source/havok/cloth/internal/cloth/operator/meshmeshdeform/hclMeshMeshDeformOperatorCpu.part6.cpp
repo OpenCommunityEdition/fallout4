@@ -73,17 +73,6 @@ hclMeshMeshDeformOperator::hclMeshMeshDeformOperator(int copyTag) : hclOperator(
 }
 }   // namespace f4m_141eb20a0
 
-// @f4 0x141eb2120
-// hclMeshMeshDeformOperator::spuElfsSupported   hclmeshmeshdeformoperatorcpu.cpp:30
-namespace f4m_141eb2130 {
-class hclMeshMeshDeformOperator;
-
-unsigned int hclMeshMeshDeformOperator_spuElfsSupported(const hclMeshMeshDeformOperator*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141eb2130
-
 // @f4 0x141eb2130
 // hclMeshMeshDeformOperator::spuSupported   hclmeshmeshdeformoperatorcpu.cpp:35
 namespace f4m_141eb2140 {
@@ -177,17 +166,6 @@ void hclMeshMeshDeformOperator::hclMeshMeshDeformOperator_getBufferUsage(Context
     }
 }
 }   // namespace f4m_141eb2190
-
-// @f4 0x141eb2250
-// hclMeshMeshDeformOperator::getTransformSetUsage   hclmeshmeshdeformoperatorcpu.cpp:318
-namespace f4m_141eb2260 {
-class hclMeshMeshDeformOperator;
-
-// src: RTTI (slot 8 of hclMeshMeshDeformOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclMeshMeshDeformOperator_getTransformSetUsage(hclMeshMeshDeformOperator* object)
-{
-}
-}   // namespace f4m_141eb2260
 
 // @f4 0x141eb2830
 // hclMeshMeshDeformOperator::_calculateTriangleTransform   hclmeshmeshdeformoperatorcpu.cpp:106

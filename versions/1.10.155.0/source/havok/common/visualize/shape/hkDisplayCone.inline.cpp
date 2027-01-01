@@ -2,11 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkDisplayCone;
 
-#include "havok/common/visualize/shape/hkdisplaycone.h"
-#ifdef BETAVERSION
 #include <xmmintrin.h>
-#endif
+#include "havok/common/visualize/shape/hkdisplaycone.h"
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

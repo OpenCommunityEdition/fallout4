@@ -23,7 +23,6 @@
 "?hknpDefaultExternMeshShapeGeometry_ctor@f4m_141e05b20@@YAPEAUDispatchObject141e05b20@1@PEAU21@@Z": "??0hknpDefaultExternMeshShapeGeometry@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpDefaultExternMeshShapeGeometry_getNumTriangles@f4m_141e05de0@@YAHPEAUObject@1@@Z": "?getNumTriangles@hknpDefaultExternMeshShapeGeometry@@UEBAHXZ",
 "?hknpDefaultExternMeshShapeGeometry_getTriangleVertices@f4m_141e05e10@@YAXPEBUhknpDefaultExternMeshShapeGeometry@1@HPEAT__m128@@@Z": "?getTriangleVertices@hknpDefaultExternMeshShapeGeometry@@UEBAXHPEAVhkVector4f@@@Z",
-"?hknpDefaultExternMeshShapeGeometry_scalar_deleting_destructor@Wrapper_141e05cd0@f4m_141e05cd0@@QEAAPEAXI@Z": "??_EhknpDefaultExternMeshShapeGeometry@@UEAAPEAXI@Z",
 "?hknpExternMeshShapeGeometryClass@f4m_142b10500@@3PAEA": "?hknpExternMeshShapeGeometryClass@@3VhkClass@@B",
 "?hknpExternMeshShapeGeometry_ctor@f4m_141e05b30@@YAPEAUDispatchObject141e05b30@1@PEAU21@@Z": "??0hknpExternMeshShapeGeometry@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hknpDefaultExternMeshShapeGeometryClass@f4m_142b10500@@YAXXZ": "`dynamic initializer for 'hknpDefaultExternMeshShapeGeometryClass''",

@@ -3,19 +3,35 @@
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSSaveGameBuffer;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgsloadgamesubbuffer.h"
+#include "game/savegame/buffers/bgsloadgamesubbuffer.local.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/lipsynchanimdb.h"
 
+template void BSTHashMapBase<BSTHashMapTraits<TESForm *, BGSLoadGameSubBuffer, BSTDefaultScatterTable<TESForm *, BGSLoadGameSubBuffer>>>::ClearEach<QueuedSubBufferClearFunctor>(QueuedSubBufferClearFunctor const &, bool);
+template void BSTHashMapBase<BSTHashMapTraits<TESForm *, BGSLoadGameSubBuffer, BSTDefaultScatterTable<TESForm *, BGSLoadGameSubBuffer>>>::ClearEach<QueuedSubBufferLoadFunctor>(QueuedSubBufferLoadFunctor const &, bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<QueuedSubBufferClearFunctor>(QueuedSubBufferClearFunctor const &, bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<QueuedSubBufferLoadFunctor>(QueuedSubBufferLoadFunctor const &, bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESForm *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template void BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (TESForm *const &, BGSLoadGameSubBuffer const &)>(void (&)(TESForm *const &, BGSLoadGameSubBuffer const &), bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<QueuedSubBufferLoadFunctor>(QueuedSubBufferLoadFunctor &, bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESForm *const &, BGSLoadGameSubBuffer const &, BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(TESForm *const &, BGSLoadGameSubBuffer const &, BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template BSTDefaultScatterTable<TESForm *, BGSLoadGameSubBuffer>::BSTDefaultScatterTable();

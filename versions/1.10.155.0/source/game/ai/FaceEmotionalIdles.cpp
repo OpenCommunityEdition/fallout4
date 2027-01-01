@@ -1,7 +1,10 @@
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/faceemotionalidles.h"
 #include "game/ai/faceemotionalidles.local.h"
 
 namespace { extern EmotionalStateMachine state; }
+namespace { void FreeRawData(); }
+namespace { void ReleaseInternalHandle(unsigned int); }
 
 namespace {
 
@@ -16,6 +19,27 @@ void ClearCurrentStateMachineData() {
 }  // namespace
 
 namespace FaceEmotionalIdles {
+
+InstanceData::InstanceData() : uiInstanceHandle(0xFFFFFFFF) {}
+
+InstanceData::~InstanceData() {
+    ReleaseInternalHandle(uiInstanceHandle);
+}
+
+InstanceData::InstanceData(InstanceData &arData) : uiInstanceHandle(arData.uiInstanceHandle) {
+    arData.uiInstanceHandle = 0xFFFFFFFF;
+}
+
+InstanceData &InstanceData::operator=(InstanceData &arData) {
+    ReleaseInternalHandle(uiInstanceHandle);
+    uiInstanceHandle = arData.uiInstanceHandle;
+    arData.uiInstanceHandle = 0xFFFFFFFF;
+    return *this;
+}
+
+void KillSDM() {
+    FreeRawData();
+}
 
 unsigned int GetStateNames(const BSFixedString *&arpNames) {
     arpNames = state.pStateNamesA;

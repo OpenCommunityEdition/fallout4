@@ -2,34 +2,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141a82260
-// hkLoadUtil::hkLoadUtil   hkloadutil.cpp:16
-namespace f4m_141a82270 {
-// src: PC_PDB_2019 0x141a82270 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-struct hkRefPtr_hkStreamReader
-{
-    hkRefPtr_hkStreamReader() : unk00(0) {}
-
-    uint64_t unk00;   // 00
-};
-
-class hkLoadUtil
-{
-public:
-    hkLoadUtil(char const*);
-
-    void* m_fileName;   // 00 const char*
-    hkRefPtr_hkStreamReader m_reader;   // 08 hkRefPtr<hkStreamReader>
-};
-
-hkLoadUtil::hkLoadUtil(char const* fname)
-    : m_fileName((void*)fname), m_reader()
-{
-}
-}   // namespace f4m_141a82270
-
 // @f4 0x141a82280
 // hkLoadUtil::hkLoadUtil   hkloadutil.cpp:21
 namespace f4m_141a82290 {
@@ -119,53 +91,6 @@ void* hkLoadUtil_ctor(Holder* self, void* source)
     return result;
 }
 }   // namespace f4m_141a822e0
-
-// @f4 0x141a82320
-// hkLoadUtil::~hkLoadUtil   hkloadutil.cpp:30
-namespace f4m_141a82330 {
-// src: PC_PDB_2019 0x141a82330
-
-struct hkRefObj_141a82330 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
-
-struct hkbClipTrigger_141a82330 {
-    uint8_t unk00[0x8];
-    hkRefObj_141a82330* m_pntr;
-};
-
-void target_141a82330(hkbClipTrigger_141a82330* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
-    }
-    self->m_pntr = nullptr;
-}
-}   // namespace f4m_141a82330
 
 // @f4 0x141a82390
 // hkLoadUtil::toArray   hkloadutil.cpp:128

@@ -5,27 +5,6 @@
 #include <DirectXMath.h>
 #include <string.h>
 
-// @f4 0x1428ba050
-// BSUtilityShader::BSUtilityShader   bsutilityshader.cpp:71
-namespace f4m_1428ba060 {
-uint64_t BSShader_ctor(uint64_t, uint64_t);
-
-extern unsigned char DAT_142db3410[];
-extern unsigned char DAT_14309ba48[];
-extern unsigned char DAT_14309bab8[];
-extern uint64_t BSUtilityShader_pInstance;
-
-uint64_t BSUtilityShader_ctor(uint64_t arg1)
-{
-    BSShader_ctor(arg1, reinterpret_cast<uintptr_t>(DAT_142db3410));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 1;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_14309ba48);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(DAT_14309bab8);
-    BSUtilityShader_pInstance = arg1;
-    return arg1;
-}
-}   // namespace f4m_1428ba060
-
 // @f4 0x1428ba0d0
 // BSUtilityShader::RestoreTechnique   bsutilityshader.cpp:276
 namespace f4m_1428ba0e0 {
@@ -335,22 +314,6 @@ void BSUtilityShader::BSUtilityShader_SetupMaterial(UtilityMaterial* material)
     }
 }
 }   // namespace f4m_1428ba800
-
-// @f4 0x1428bab30
-// BSUtilityShader::RestoreMaterial   bsutilityshader.cpp:434
-namespace f4m_1428bab40 {
-class BSShaderMaterial;
-
-class BSUtilityShader {
-public:
-    virtual void RestoreMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSUtilityShader::RestoreMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_1428bab40
 
 // @f4 0x1428bc250
 // BSUtilityShader::GeometrySetupShadowMapTexture   bsutilityshader.cpp:1131
@@ -780,88 +743,3 @@ void BSUtilityShader_GetTechniqueName(const void* shader, unsigned flags, char* 
         strcat_s(name, capacity, "Tess");
 }
 }   // namespace f4m_1428bc8d0
-
-// @f4 0x1428bcb90
-// BSUtilityShader::GetBonesVertexConstant   bsutilityshader.cpp:1315
-namespace f4m_1428bcba0 {
-class BSUtilityShader;
-
-unsigned int BSUtilityShader_GetBonesVertexConstant(const BSUtilityShader*)
-{
-    return 10u;
-}
-}   // namespace f4m_1428bcba0
-
-// @f4 0x1428bcba0
-// <lambda_5147d0bebf53b8f29d2a5e1a67f9d2d9>::<lambda_5147d0bebf53b8f29d2a5e1a67f9d2d9>   bsqueuedresourcecollection.h:216
-namespace f4m_1428bcbb0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_5147d0be_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1428bcbb0
-
-// @f4 0x1428bcbb0
-// <lambda_5147d0bebf53b8f29d2a5e1a67f9d2d9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428bcbc0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_5147d0be_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1428bcbc0
-
-// @f4 0x1428bcc40
-// <lambda_2579286306c3a78c91fbf5653810f7bc>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428bcc50 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_25792863_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428bcc50
-
-// @f4 0x1428bcc60
-// <lambda_2579286306c3a78c91fbf5653810f7bc>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428bcc70 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_25792863(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428bcc70
-
-// @f4 0x142b4f930
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4f940 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4f940
-
-// @f4 0x142c0b710
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c0b720 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142c0b720

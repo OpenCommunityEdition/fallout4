@@ -7,40 +7,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14175daa0
-// hkBlockStreamBase::Stream::initBlockStream   hkblockstreambasestream.cpp:23
-namespace f4m_14175dab0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8;
-};
-
-struct Object2
-{
-    void* m0;
-    int m8;
-    uint8_t padc[0xc];
-    unsigned char m18;
-    unsigned char m19;
-};
-
-void hkBlockStreamBase_Stream_blockAlloc(Object2*, Object*, unsigned char);
-
-void hkBlockStreamBase_Stream_initBlockStream(Object2* apArg1, Object* apArg2, unsigned char apArg3)
-{
-    void* value = apArg2->m8;
-    apArg1->m8 = 0;
-    apArg1->m0 = value;
-    (&apArg1->m18)[0] = 0;
-    apArg1->m19 = apArg3;
-    hkBlockStreamBase_Stream_blockAlloc(apArg1, apArg2, apArg3);
-}
-}   // namespace f4m_14175dab0
-
 // @f4 0x14175dad0
 // hkBlockStreamBase::Stream::reset   hkblockstreambasestream.cpp:38
 namespace f4m_14175dae0 {
@@ -390,19 +356,3 @@ void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t argument1,uint64_t argu
   return;
 }
 }   // namespace f4m_14175e090
-
-// @f4 0x14175e140
-// hkPadSpu<hkBlockStreamAllocator *>::operator hkBlockStreamAllocator *   hkbasetypes.h:883
-namespace f4m_14175e150 {
-// src: PC_PDB_2019 0x14175e150  hkPadSpu<hkBlockStreamAllocator*>::operator hkBlockStreamAllocator*
-struct hkPadSpu
-{
-    void* ptr;                // 0x00
-    void* hkPadSpu_op_convert() const;
-};
-
-void* hkPadSpu::hkPadSpu_op_convert() const
-{
-    return ptr;
-}
-}   // namespace f4m_14175e150

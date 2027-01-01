@@ -4,10 +4,15 @@ class __declspec(dllexport) BGSAssualtActorEvent;
 class __declspec(dllexport) BGSKillActorEvent;
 class __declspec(dllexport) BGSTriggerMineExplosionEvent;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/events/bgscombatevents.h"
 #include "shared/events/bgsstoryeventautoregister.h"
 #include "shared/events/bgsstoryeventmember.h"

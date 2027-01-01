@@ -81,30 +81,6 @@ void bhkPhysicsSystem_LoadBinary(bhkPhysicsSystem* apThis, NiStream& arStream)
 }
 }   // namespace f4m_141d83730
 
-// @f4 0x141d837b0
-// bhkPhysicsSystem::LinkObject   bhkphysicssystem.cpp:316
-namespace f4m_141d837c0 {
-void NiObject_LinkObject();
-
-void bhkPhysicsSystem_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141d837c0
-
-// @f4 0x141d837c0
-// bhkPhysicsSystem::RegisterStreamables   bhkphysicssystem.cpp:323
-namespace f4m_141d837d0 {
-void NiObject_RegisterStreamables();
-
-void bhkPhysicsSystem_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141d837d0
-
 // @f4 0x141d837d0
 // bhkPhysicsSystem::SaveBinary   bhkphysicssystem.cpp:338
 namespace f4m_141d837e0 {
@@ -126,18 +102,6 @@ void bhkPhysicsSystem_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 	bhkStream_SaveBinary(auiArg1, v0, r0);
 }
 }   // namespace f4m_141d837e0
-
-// @f4 0x141d83810
-// bhkPhysicsSystem::IsEqual   bhkphysicssystem.cpp:353
-namespace f4m_141d83820 {
-void NiObject_IsEqual();
-
-void bhkPhysicsSystem_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141d83820
 
 // @f4 0x141d83b50
 // bhkPhysicsSystem::bhkPhysicsSystem   bhkphysicssystem.cpp:202
@@ -729,30 +693,6 @@ void bhkRagdollSystem::LoadBinary(NiStream& arStream)
 }
 }   // namespace f4m_141d84f20
 
-// @f4 0x141d84fa0
-// bhkRagdollSystem::LinkObject   bhkphysicssystem.cpp:686
-namespace f4m_141d84fb0 {
-void NiObject_LinkObject();
-
-void bhkRagdollSystem_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141d84fb0
-
-// @f4 0x141d84fb0
-// bhkRagdollSystem::RegisterStreamables   bhkphysicssystem.cpp:693
-namespace f4m_141d84fc0 {
-void NiObject_RegisterStreamables();
-
-void bhkRagdollSystem_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141d84fc0
-
 // @f4 0x141d84fc0
 // bhkRagdollSystem::SaveBinary   bhkphysicssystem.cpp:672
 namespace f4m_141d84fd0 {
@@ -774,18 +714,6 @@ void bhkRagdollSystem_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 	bhkStream_SaveBinary(auiArg1, v0, r0);
 }
 }   // namespace f4m_141d84fd0
-
-// @f4 0x141d85000
-// bhkRagdollSystem::IsEqual   bhkphysicssystem.cpp:700
-namespace f4m_141d85010 {
-void NiObject_IsEqual();
-
-void bhkRagdollSystem_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141d85010
 
 // @f4 0x141d85010
 // bhkRagdollSystem::CreateObject   bhkphysicssystem.cpp:679
@@ -980,30 +908,6 @@ bool bhkRagdollSystem_GetPoseWorldSpace(const char* object, void* source)
 }
 }   // namespace f4m_141d85dd0
 
-// @f4 0x141d85e00
-// bhkRagdollSystem::CreateUniqueSystem   bhkphysicssystem.cpp:764
-namespace f4m_141d85e10 {
-void bhkPhysicsSystem_CreateUniqueSystem();
-
-void bhkRagdollSystem_CreateUniqueSystem(void)
-{
-    bhkPhysicsSystem_CreateUniqueSystem();
-    return;
-}
-}   // namespace f4m_141d85e10
-
-// @f4 0x141d85e10
-// bhkRagdollSystem::RemoveSubSystemFromWorld   bhkphysicssystem.cpp:772
-namespace f4m_141d85e20 {
-void bhkPhysicsSystem_RemoveSubSystemFromWorld();
-
-void bhkRagdollSystem_RemoveSubSystemFromWorld(void)
-{
-    bhkPhysicsSystem_RemoveSubSystemFromWorld();
-    return;
-}
-}   // namespace f4m_141d85e20
-
 // @f4 0x141d85e20
 // bhkRagdollSystem::CreateInstanceImpl   bhkphysicssystem.cpp:756
 namespace f4m_141d85e30 {
@@ -1015,32 +919,6 @@ struct Obj {
 extern "C" void bhkWorld_CreateRagdollInstance(unsigned __int64, void*);
 void bhkRagdollSystem_CreateInstanceImpl(Obj* self, unsigned __int64 a) { bhkWorld_CreateRagdollInstance(a, self->m_v); }
 }   // namespace f4m_141d85e30
-
-// @f4 0x141d87250
-// CreateNS_bhkPhysicsSystem::Create   bhkphysicssystem.cpp:348
-namespace f4m_141d87260 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void bhkPhysicsSystem_CreateObject();
-
-void CreateNS_bhkPhysicsSystem_Create(void)
-{
-    bhkPhysicsSystem_CreateObject();
-    return;
-}
-}   // namespace f4m_141d87260
-
-// @f4 0x141d87260
-// CreateNS_bhkRagdollSystem::Create   bhkphysicssystem.cpp:682
-namespace f4m_141d87270 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void bhkRagdollSystem_CreateObject();
-
-void CreateNS_bhkRagdollSystem_Create(void)
-{
-    bhkRagdollSystem_CreateObject();
-    return;
-}
-}   // namespace f4m_141d87270
 
 // @f4 0x141d87ab0
 // bhkPhysicsSystem::bhkPhysicsSystem   bhkphysicssystem.h:62
@@ -1280,32 +1158,3 @@ void init_ms_RTTI_2()
     NiRTTI_ctor(&bhkRagdollSystem_ms_RTTI, "bhkRagdollSystem", &bhkPhysicsSystem_ms_RTTI);
 }
 }   // namespace f4m_142af7a30
-
-// @f4 0x142af7a40
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af7a50 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af7a50
-
-// @f4 0x142af7a60
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af7a70 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146543da4;
-extern float DAT_146543da8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_146543da4 = fBS2HkScaleSC_f;
-	DAT_146543da8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af7a70

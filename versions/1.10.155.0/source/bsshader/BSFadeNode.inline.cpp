@@ -2,25 +2,38 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSShaderPropertyLightData;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) NiUpdateData;
 class __declspec(dllexport) BSShaderProperty;
 
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bscullingprocess.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshaderpropertylightdata.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #ifdef BETAVERSION
-#include "gamebryo/corelibs/nimain/niaccumulator.h"
+#include "bsmain/bsnodevisitation.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::ConstructItems<BSFadeNode::FlattenedGeometryData const &>(unsigned int, unsigned int, BSFadeNode::FlattenedGeometryData const &);
 template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::BSTArray();
@@ -38,8 +51,11 @@ template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
 template void BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::Clear(bool);
 template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<const NiPointer<NiAccumulator> & (BSCullingProcess::*)() const, &BSCullingProcess::GetAccumulator>;
 template BSFadeNode::FlattenedGeometryData const & BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template BSFadeNode::FlattenedGeometryData & BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::GetLast();
+template struct Emit<void (BSFadeNode::FlattenedGeometryData::*)(const NiBound &), &BSFadeNode::FlattenedGeometryData::SetBound>;
+template struct Emit<void (BSFadeNode::FlattenedGeometryData::*)(unsigned int, bool), &BSFadeNode::FlattenedGeometryData::SetFlags>;
 template bool BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<BSFadeNode::FlattenedGeometryData> BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSFadeNode::FlattenedGeometryData> BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::end();

@@ -6,6 +6,7 @@ class __declspec(dllexport) NiCollisionObject;
 
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
@@ -13,6 +14,7 @@ class __declspec(dllexport) NiCollisionObject;
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #endif
 
@@ -27,6 +29,7 @@ template void NiStreamSaveBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>
 template NiTFlags<unsigned short, bhkNiCollisionObject>::NiTFlags();
 template NiTFlags<unsigned short, bhkNiCollisionObject> & NiTFlags<unsigned short, bhkNiCollisionObject>::operator=(unsigned short const &);
 template bool BSTHashMapBase<BSTHashMapTraits<NiObject *, NiObject *, NiCloningProcess::TableType<NiObject *, NiObject *>>>::GetAt(NiObject *const &, NiObject *&) const;
+template BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAt(BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiObject *const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAtImpl(NiObject *const &, NiObject *&) const;
 template bool NiTFlags<unsigned short, bhkNiCollisionObject>::GetBit(unsigned short) const;
 template unsigned int BSTScatterTableDefaultHashPolicy<NiObject *>::Hash(NiObject *const &) const;

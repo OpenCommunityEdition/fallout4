@@ -4,20 +4,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418bab50
-// hkbBindable::collectBindables   hkbbindable.cpp:19
-namespace f4m_1418bab60 {
-struct TargetObject_1418bab60
-{
-    void** vtable;  
-};
-
-void hkbBindable_collectBindables(void* arg, TargetObject_1418bab60* target)
-{
-    ((void (*)(TargetObject_1418bab60*, void*))target->vtable[0])(target, arg);
-}
-}   // namespace f4m_1418bab60
-
 // @f4 0x1418bab70
 // hkbBindable::copyVariablesToMembers   hkbbindable.cpp:35
 namespace f4m_1418bab80 {

@@ -1,5 +1,8 @@
+#include <float.h>
+#include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehaviormisc.h"
 #include "game/ai/combat/combatbehaviormisc.local.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
@@ -10,6 +13,11 @@ CombatBehaviorDisableAim::~CombatBehaviorDisableAim() {}
 
 void CombatBehaviorDisableAim::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController);
+}
+
+void CombatBehaviorCheckUnreachableTarget::ProcessEvent(const CombatAreaChangedEvent &arEvent) {
+    if (-FLT_MAX < WaitTimer.QTargetTime())
+        WaitTimer.SetTargetTime(-1.0f);
 }
 
 bool CombatPathingGoalPolicyReturnToCombatArea::GetGoalLocation(NiPoint3 &arLocation) {

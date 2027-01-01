@@ -2,11 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IMovementSetState;
 
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/imovementsetstate.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentactorstate.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmodifiers.h"
 #include "bspathfinding/movementparameters.h"
 #include "bssystem/bsfixedstring.h"

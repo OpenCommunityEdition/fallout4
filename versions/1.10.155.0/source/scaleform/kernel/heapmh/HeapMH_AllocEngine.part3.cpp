@@ -395,15 +395,6 @@ extern "C" void HeapMH_AllocEngineMH_Free_3(void* self, void* a, uint8_t b)
 }
 }   // namespace f4m_14211f0c0
 
-// @f4 0x14211f190
-// Scaleform::HeapMH::AllocEngineMH::FreeAll   heapmh_allocengine.cpp:47
-namespace f4m_14211f1a0 {
-// Does nothing (an empty override or callback).
-void HeapMH_AllocEngineMH_FreeAll()
-{
-}
-}   // namespace f4m_14211f1a0
-
 // @f4 0x14211f1a0
 // Scaleform::HeapMH::NodeMH::GetAlign   heapmh_root.h:121
 namespace f4m_14211f1b0 {
@@ -427,47 +418,6 @@ uint64_t Obj_14211f1b0::HeapMH_NodeMH_GetAlign()
     return size;
 }
 }   // namespace f4m_14211f1b0
-
-// @f4 0x14211f1d0
-// Scaleform::HeapMH::TreeNodeAccessor::GetChild   heapmh_root.h:154
-namespace f4m_14211f1e0 {
-unsigned __int64 HeapMH_TreeNodeAccessor_GetChild(const unsigned __int64* values, unsigned __int64 index)
-{
-    return values[index + 1];
-}
-}   // namespace f4m_14211f1e0
-
-// @f4 0x14211f1e0
-// Scaleform::HeapMH::TreeNodeAccessor::GetChildPtr   heapmh_root.h:156
-namespace f4m_14211f1f0 {
-struct Object_14211f1f0
-{
-    uint64_t* HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t index);
-
-    uint8_t unk00[0x8];
-    uint64_t items[1]; // 0x08
-};
-
-// The address of the item at the index.
-uint64_t* Object_14211f1f0::HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t index)
-{
-    return &items[index];
-}
-}   // namespace f4m_14211f1f0
-
-// @f4 0x14211f1f0
-// Scaleform::HeapMH::NodeMH::GetNodeSize   heapmh_root.h:107
-namespace f4m_14211f200 {
-extern "C" uint32_t HeapMH_NodeMH_GetNodeSize(uint64_t unk_rcx)
-{
-    uint32_t result = 0x28;
-    if (unk_rcx <= 0x10U)
-    {
-        result = 0x20;
-    }
-    return result;
-}
-}   // namespace f4m_14211f200
 
 // @f4 0x14211f210
 // Scaleform::HeapMH::AllocEngineMH::GetPageInfo   heapmh_allocengine.cpp:284
@@ -536,44 +486,6 @@ void Owner::HeapMH_AllocEngineMH_GetPageInfoWithSize(uint8_t* end, uint8_t* begi
     range->end = end;
 }
 }   // namespace f4m_14211f240
-
-// @f4 0x14211f250
-// Scaleform::HeapMH::AllocEngineMH::GetPageInfoWithSize   heapmh_allocengine.cpp:295
-namespace f4m_14211f260 {
-struct Object;
-struct Arg3;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-};
-
-struct Arg3
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-};
-
-unsigned __int64 HeapMH_AllocBitSet2MH_GetUsableSize(void*);
-
-void HeapMH_AllocEngineMH_GetPageInfoWithSize_2(Object* apThis, unsigned __int64 auiArg1, void*, Arg3* apArg3)
-{
-	apArg3->u0 = 0;
-	apArg3->u8 = 0;
-	apArg3->u10 = 0;
-	unsigned __int64 r0 = HeapMH_AllocBitSet2MH_GetUsableSize(&apThis->k18);
-	unsigned __int64 v0 = r0;
-	apArg3->u0 = auiArg1;
-	apArg3->u10 = v0;
-}
-}   // namespace f4m_14211f260
 
 // @f4 0x14211f500
 // Scaleform::HeapMH::AllocEngineMH::ReallocGeneral   heapmh_allocengine.cpp:549
@@ -694,74 +606,6 @@ void* AllocEngineMH_11f650::ReallocInPage(PageMH* page, void* oldPtr, unsigned _
 }
 }
 }   // namespace f4m_14211f650
-
-// @f4 0x14211f730
-// Scaleform::RadixTree<Scaleform::HeapMH::NodeMH,Scaleform::HeapMH::TreeNodeAccessor>::Remove   sf_radixtree.h:157
-namespace f4m_14211f740 {
-struct Node_14211f740 {
-    Node_14211f740* parent;
-    Node_14211f740* left;
-    Node_14211f740* right;
-};
-
-struct Tree_14211f740 {
-    Node_14211f740* root;
-};
-
-extern "C" void Scaleform_RadixTree_Remove(Tree_14211f740* self, Node_14211f740* node)
-{
-    Node_14211f740* r8 = node->right;
-    Node_14211f740** r9 = &node->right;
-    if (r8 == nullptr) {
-        r8 = node->left;
-        r9 = &node->left;
-        if (r8 == nullptr) {
-            goto done;
-        }
-    }
-    for (;;) {
-        Node_14211f740** rax = &r8->right;
-        Node_14211f740* rcx = r8->right;
-        if (rcx == nullptr) {
-            rax = &r8->left;
-            rcx = r8->left;
-            if (rcx == nullptr) {
-                break;
-            }
-        }
-        r9 = rax;
-        r8 = rcx;
-    }
-    *r9 = nullptr;
-
-done:
-    Node_14211f740* rcx = node->parent;
-    if (rcx != nullptr) {
-        if (node == self->root) {
-            self->root = r8;
-        } else {
-            uint64_t al = (rcx->left != node) ? 1 : 0;
-            *reinterpret_cast<Node_14211f740**>(reinterpret_cast<uint8_t*>(rcx) + al * 8 + 8) = r8;
-        }
-        if (r8 != nullptr) {
-            r8->parent = rcx;
-            Node_14211f740* rax = node->left;
-            if (rax != nullptr) {
-                r8->left = rax;
-                rax->parent = r8;
-            }
-            rax = node->right;
-            if (rax != nullptr) {
-                r8->right = rax;
-                rax->parent = r8;
-            }
-        }
-    }
-    node->right = nullptr;
-    node->left = nullptr;
-    node->parent = nullptr;
-}
-}   // namespace f4m_14211f740
 
 // @f4 0x14211f990
 // Scaleform::HeapMH::AllocEngineMH::allocFromPage   heapmh_allocengine.cpp:169

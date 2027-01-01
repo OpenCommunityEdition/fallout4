@@ -1400,68 +1400,6 @@ CreatorObject* AutoRegisterMovementArbiterCreator_ctor(CreatorObject* object, vo
 }
 }   // namespace f4m_14253d6e0
 
-// @f4 0x14253d760
-// BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >::BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >   bstarray.inl:56
-namespace f4m_14253d770 {
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-extern "C" void* DAT_142d18d38;
-
-struct BSTSmallArray_14253d770 {
-    uint32_t capacity;
-    uint32_t pad04;
-    uint8_t unk08[0x78];
-    uint32_t size;
-    uint32_t pad84;
-    void* allocator;
-};
-
-extern "C" BSTSmallArray_14253d770* BSTArray_ctor_2(BSTSmallArray_14253d770* self, uint32_t count)
-{
-    self->capacity = 0x80000000U;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(self) + 0x80);
-    struct {
-        void* vtable;
-        void* allocator;
-    } functor;
-    functor.vtable = &DAT_142d18d38;
-    functor.allocator = self;
-    BSTArrayBase_InitialReserve(reinterpret_cast<uint8_t*>(self) + 0x80, &functor, count, 0xC);
-    return self;
-}
-}   // namespace f4m_14253d770
-
-// @f4 0x14253d870
-// BSTSmallArray<`anonymous namespace'::VelocitySample,10>::BSTSmallArray<`anonymous namespace'::VelocitySample,10>   bstsmallarray.inl:141
-namespace f4m_14253d880 {
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-extern "C" void* DAT_142d18d38;
-
-struct BSTSmallArray_14253d770 {
-    uint32_t capacity;
-    uint32_t pad04;
-    uint8_t unk08[0x78];
-    uint32_t size;
-    uint32_t pad84;
-    void* allocator;
-};
-
-extern "C" BSTSmallArray_14253d770* BSTSmallArray_ctor(BSTSmallArray_14253d770* self, uint32_t count)
-{
-    self->capacity = 0x80000000U;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(self) + 0x80);
-    struct {
-        void* vtable;
-        void* allocator;
-    } functor;
-    functor.vtable = &DAT_142d18d38;
-    functor.allocator = self;
-    BSTArrayBase_InitialReserve(reinterpret_cast<uint8_t*>(self) + 0x80, &functor, count, 0xC);
-    return self;
-}
-}   // namespace f4m_14253d880
-
 // @f4 0x14253dad0
 // VelocityObstacle::ObstaclePolygon::ObstaclePolygon
 namespace f4m_14253dae0 {
@@ -1475,58 +1413,6 @@ char* VelocityObstacle_ObstaclePolygon_ctor(char* object, const char* source)
     return object;
 }
 }   // namespace f4m_14253dae0
-
-// @f4 0x14253dbc0
-// BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >::~BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >   bstarray.inl:155
-namespace f4m_14253dbd0 {
-// BSTArray_dtor_2: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_14253dbd0 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_14253dbd0 {
-    void BSTArray_dtor_2();
-
-    SmallArrayAllocator_14253dbd0 allocator;  // 00
-    BSTArrayBase              base;       // 80
-};
-
-void SmallArray_14253dbd0::BSTArray_dtor_2()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_14253dbd0
 
 // @f4 0x14253dc00
 // BSTArray<MovementPlannerAgentReturnDataSmallDelta,BSTAlignedScrapArrayAllocator<16>::Allocator>::~BSTArray<MovementPlannerAgentReturnDataSmallDelta,BSTAlignedScrapArrayAllocator<16>::Allocator>   bstarray.inl:155
@@ -1877,86 +1763,6 @@ void* MovementPlannerArbiter_scalar_deleting_destructor(void* apArg1, int apArg2
 }
 }   // namespace f4m_14253e5c0
 
-// @f4 0x14253e6e0
-// BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >::AddUninitialized   bstarray.inl:731
-namespace f4m_14253e6f0 {
-// The storage of a small array: elements live in place until they outgrow the in-place buffer.  src: RTTI (functor's
-// template argument)
-template <uint32_t InlineBytes>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-    union {
-        void* heap;
-        char inlineData[InlineBytes];
-    };
-};
-
-// A small array of 12-byte elements with room for ten in place, laid out as the engine's dynamic array.
-struct SmallRecordArray : BSTSmallArrayHeapAllocator<120>, BSTArrayBase {
-    uint32_t BSTArray_AddUninitialized();
-};
-
-// Appends room for one element and returns its index, or -1 when the array could not grow.
-uint32_t SmallRecordArray::BSTArray_AddUninitialized()
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120> > functor(this);
-    return AddUninitialized(functor, capacity, 12);
-}
-}   // namespace f4m_14253e6f0
-
-// @f4 0x14253e870
-// BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >::Clear   bstarray.inl:1188
-namespace f4m_14253e880 {
-// BSTArray_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_14253e880 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-};
-
-struct SmallArray_14253e880 {
-    void BSTArray_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator_14253e880 allocator;  // 00
-    BSTArrayBase              base;       // 80
-};
-
-void SmallArray_14253e880::BSTArray_Clear(bool a_freeMemory)
-{
-    if (allocator.Data()) {
-        if (a_freeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace f4m_14253e880
-
 // @f4 0x14253e8b0
 // BSTArray<MovementPlannerAgentReturnDataSmallDelta,BSTAlignedScrapArrayAllocator<16>::Allocator>::Clear   bstarray.inl:1188
 namespace f4m_14253e8c0 {
@@ -2015,15 +1821,6 @@ void Container::Clear(bool abFreeMemory)
     }
 }
 }   // namespace f4m_14253e8c0
-
-// @f4 0x14253e9b0
-// BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >::DestructItems   bstarray.inl:1452
-namespace f4m_14253e9c0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_2()
-{
-}
-}   // namespace f4m_14253e9c0
 
 // @f4 0x14253e9c0
 // BSTArray<MovementPlannerAgentReturnDataSmallDelta,BSTAlignedScrapArrayAllocator<16>::Allocator>::DestructItems   bstarray.inl:1452
@@ -2449,19 +2246,6 @@ extern "C" bool VisitReturnData_GetNext_3(FUN_14253ec40_Outer* self, uint32_t* o
 }
 }   // namespace f4m_14253ec40
 
-// @f4 0x14253ec80
-// BSTArray<`anonymous namespace'::VelocitySample,BSTSmallArrayHeapAllocator<120> >::InitialReserve   bstarray.inl:1486
-namespace f4m_14253ec90 {
-extern const void* const DAT_142d18d38[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayForCByteEntries(uint8_t* fields, uint32_t count) {
-    const void* callback[] = {DAT_142d18d38, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x80), callback, count, 0xc);
-}
-}   // namespace f4m_14253ec90
-
 // @f4 0x142b3cb00
 // `dynamic initializer for 'IMovementPlannerAgent::StageString''   movementplannerarbiter.cpp:75
 namespace f4m_142b3cb10 {
@@ -2496,42 +2280,6 @@ void InitializeIMovementPlannerSetArbitrationFixedString()
     atexit_f(destroy_TypeString);
 }
 }   // namespace f4m_142b3cb40
-
-// @f4 0x142b3cd80
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3cd90 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3cd90
-
-// @f4 0x142b3cef0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3cf00 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3cf00
-
-// @f4 0x142b3cf10
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3cf20 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3cf20
 
 // @f4 0x142c032c0
 // `dynamic atexit destructor for 'IMovementPlannerAgent::StageString''

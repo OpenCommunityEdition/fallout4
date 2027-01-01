@@ -1,5 +1,10 @@
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsshaderaccumulator.h"
+#include "bsshader/bsshaderproperty.h"
+#include "bsshader/shaders/bsparticleshaderproperty.h"
+#include "bsshader/shaders/bsskyshaderproperty.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sky/sun.h"
 
@@ -22,4 +27,15 @@ void Sun::StartSunOcclusion() {
 
 void Sun::StopSunOcclusion() {
     bDoOcclusionTests = false;
+}
+
+float Sun::GetIntensity() {
+    if (spSunGlare->QShaderProperty() && spSunGlare->QShaderProperty()->GetRTTI() == &BSSkyShaderProperty::ms_RTTI &&
+        spSunGlare->QShaderProperty())
+        return static_cast<BSParticleShaderProperty *>(spSunGlare->QShaderProperty())->GetNormalSpeed();
+    return 0.0f;
+}
+
+void Sun::SetAccumulator(BSShaderAccumulator *apAccum) {
+    spSunAccumulator = apAccum;
 }

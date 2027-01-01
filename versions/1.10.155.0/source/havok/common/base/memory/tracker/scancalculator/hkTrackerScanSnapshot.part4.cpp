@@ -406,29 +406,6 @@ void hkTrackerScanSnapshot::setTraceText( hkUlong addr, const char* text )
 }
 }   // namespace f4m_141aba3c0
 
-// @f4 0x141aba490
-// hkTrackerScanSnapshot::getMemorySystemStatistics   hktrackerscansnapshot.cpp:117
-namespace f4m_141aba4a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x148];
-    void* m148; // +0x148
-    int m150; // +0x150
-};
-
-
-void* hkTrackerScanSnapshot_getMemorySystemStatistics(Object* apArg1)
-{
-    if (apArg1->m150 == 0)
-    {
-        return 0;
-    }
-    return apArg1->m148;
-}
-}   // namespace f4m_141aba4a0
-
 // @f4 0x141aba4b0
 // hkTrackerScanSnapshot::hkTrackerScanSnapshot   hktrackerscansnapshot.cpp:30
 namespace f4m_141aba4c0 {

@@ -11,7 +11,6 @@
 "?hkError_messageReport@f4m_1416a5430@@YAX_K000@Z": "?messageReport@hkError@@SAHHPEBD0H@Z",
 "?hkOstream_op_shift_left@f4m_1416a5430@@YA_K_K0@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
 "?hkOstream_op_shift_left_2@f4m_1416a5430@@YA_K_K0@Z": "??6hkOstream@@QEAAAEAV0@PEBX@Z",
-"?hkSignal_destroy@f4m_1416a5580@@YAXPEAX@Z": "?destroy@hkSignal@@QEAAXXZ",
 "?hkSignal_find@f4m_1416a53b0@@YAPEAUTaggedNode_1416a53b0@1@PEAUTaggedList_1416a53b0@1@PEAX1I@Z": "?find@hkSignal@@QEAAPEAUhkSlot@@PEAXPEBXH@Z",
 "?hkSignal_printReport@f4m_1416a5430@@YAXPEA_K@Z": "?printReport@hkSignal@@QEBAXXZ",
 "?hkSignal_unsubscribeAll@f4m_1416a5250@@YAXPEAUContainer_1416a5250@1@_K@Z": "?unsubscribeAll@hkSignal@@QEAAXPEAX@Z",

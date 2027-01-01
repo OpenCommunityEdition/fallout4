@@ -338,29 +338,6 @@ int bhkCollisionFilter::filterBodyPairs(const hknpWorld& world, hknpBodyIdPair* 
 }
 }   // namespace f4m_141d890b0
 
-// @f4 0x141d89190
-// bhkCollisionFilter::isCollisionEnabled   bhkcollisionfilter.cpp:1021
-namespace f4m_141d891a0 {
-class bhkCollisionFilter;
-
-bool bhkCollisionFilter_isCollisionEnabled(const bhkCollisionFilter*)
-{
-    return true;
-}
-}   // namespace f4m_141d891a0
-
-// @f4 0x141d891a0
-// bhkCollisionFilter::isCollisionEnabled   bhkcollisionfilter.cpp:1027
-namespace f4m_141d891b0 {
-class bhkCollisionFilter;
-
-// src: RTTI (slot 6 of bhkCollisionFilter's vtable); the function's name is not known. It returns true.
-bool bhkCollisionFilter_isCollisionEnabled_2(bhkCollisionFilter* object)
-{
-    return true;
-}
-}   // namespace f4m_141d891b0
-
 // @f4 0x141d891b0
 // bhkCollisionFilter::isCollisionEnabled   bhkcollisionfilter.cpp:1033
 namespace f4m_141d891c0 {
@@ -1060,32 +1037,6 @@ void bhkCollisionFilter_InitFlags(CollisionFilter* filter)
 }
 }   // namespace f4m_141d89200
 
-// @f4 0x141d8b5a0
-// bhkCollisionFilter::SetPartCollision   bhkcollisionfilter.cpp:799
-namespace f4m_141d8b5b0 {
-// Field subset of bhkCollisionFilter used here. // src: PDB 1.10.155
-struct CollisionFilter
-{
-	unsigned char reserved[0x20];
-	unsigned int uiPartFlagA[32]; // src: PDB 1.10.155
-};
-
-// bhkCollisionFilter::SetPartCollision // src: PDB 1.10.155
-void bhkCollisionFilter_SetPartCollision(CollisionFilter* filter, int partA, int partB, bool abSet)
-{
-	if ( abSet )
-	{
-		filter->uiPartFlagA[partA] |= 1u << partB;
-		filter->uiPartFlagA[partB] |= 1u << partA;
-	}
-	else
-	{
-		filter->uiPartFlagA[partA] &= ~(1u << partB);
-		filter->uiPartFlagA[partB] &= ~(1u << partA);
-	}
-}
-}   // namespace f4m_141d8b5b0
-
 // @f4 0x141d8b610
 // bhkCollisionFilter::SetLayerCollision   bhkcollisionfilter.cpp:820
 namespace f4m_141d8b620 {
@@ -1132,26 +1083,6 @@ void bhkCollisionFilter_SetMultiLayerCollision(Object* object, int index, uint64
     } while (count != 0);
 }
 }   // namespace f4m_141d8b6a0
-
-// @f4 0x141d8b830
-// hknpBSCustomCollisionFilter::isCollisionEnabled   bhkcollisionfilter.cpp:1111
-namespace f4m_141d8b840 {
-// Constant affirmative answer for the interior-cell world location query.
-bool hknpBSCustomCollisionFilter_isCollisionEnabled()
-{
-    return true;
-}
-}   // namespace f4m_141d8b840
-
-// @f4 0x141d8b840
-// hknpBSCustomCollisionFilter::isCollisionEnabled   bhkcollisionfilter.cpp:1119
-namespace f4m_141d8b850 {
-// Constant affirmative answer for the interior-cell world location query.
-bool hknpBSCustomCollisionFilter_isCollisionEnabled_2()
-{
-    return true;
-}
-}   // namespace f4m_141d8b850
 
 // @f4 0x141d8b850
 // hknpBSCustomCollisionFilter::isCollisionEnabled   bhkcollisionfilter.cpp:1127

@@ -3,6 +3,7 @@
 namespace NVFlex { struct __declspec(dllexport) CreatureTemplate; }
 namespace NVFlex { struct __declspec(dllexport) DebrisTemplate; }
 namespace NVFlex { struct __declspec(dllexport) ExplosionTemplate; }
+class __declspec(dllexport) BSGeometry;
 
 #include <fstream>
 #include <iosfwd>
@@ -12,13 +13,23 @@ namespace NVFlex { struct __declspec(dllexport) ExplosionTemplate; }
 #include <xmemory0>
 #include <xstring>
 #include <xutility>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/gamebryoenums.h"
 #include "shared/nvflex/debris.h"
+#include "shared/nvflex/debris.local.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -31,6 +42,7 @@ template void BSTArray<NVFlex::CreatureTemplate *, BSTArrayHeapAllocator>::Const
 template void BSTArray<NVFlex::DebrisTemplate *, BSTArrayHeapAllocator>::ConstructItems<NVFlex::DebrisTemplate *const &>(unsigned int, unsigned int, NVFlex::DebrisTemplate *const &);
 template void BSTArray<NVFlex::ExplosionTemplate *, BSTArrayHeapAllocator>::ConstructItems<NVFlex::ExplosionTemplate *const &>(unsigned int, unsigned int, NVFlex::ExplosionTemplate *const &);
 template void BSTArray<BSTriShape *, BSTArrayHeapAllocator>::ConstructItems<BSTriShape *const &>(unsigned int, unsigned int, BSTriShape *const &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<NVFlex::CollectMeshes>(NiAVObject *, NVFlex::CollectMeshes &);
 template char * std::_Allocate<char>(unsigned __int64, char *);
 template struct Emit<bool (*)(char &, _iobuf *), &std::_Fgetc<char>>;
 template struct Emit<bool (*)(char, _iobuf *), &std::_Fputc<char>>;

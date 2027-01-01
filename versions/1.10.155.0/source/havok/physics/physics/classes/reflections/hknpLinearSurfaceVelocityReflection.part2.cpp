@@ -4,17 +4,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141e063a0
-// hknpLinearSurfaceVelocity::staticClass   hknplinearsurfacevelocityreflection.cpp:81
-namespace f4m_141e063b0 {
-extern unsigned char hknpLinearSurfaceVelocityClass_f[];
-
-void* hknpLinearSurfaceVelocity_staticClass()
-{
-    return hknpLinearSurfaceVelocityClass_f;
-}
-}   // namespace f4m_141e063b0
-
 // @f4 0x141e063b0
 // finishLoadedObjecthknpLinearSurfaceVelocity   hknplinearsurfacevelocityreflection.cpp:88
 namespace f4m_141e063c0 {

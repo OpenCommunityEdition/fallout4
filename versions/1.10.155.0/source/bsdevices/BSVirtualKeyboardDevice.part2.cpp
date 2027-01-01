@@ -1,21 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141b32450
-// BSVirtualKeyboardDevice::BSVirtualKeyboardDevice   bsvirtualkeyboarddevice.cpp:14
-namespace f4m_141b32460 {
-struct DispatchObject141b32460 { const void* dispatch; };
-extern const char DAT_142e0e7b8[];
-void BSKeyboardDevice_ctor(DispatchObject141b32460* self);
-
-DispatchObject141b32460* BSVirtualKeyboardDevice_ctor(DispatchObject141b32460* self)
-{
-    BSKeyboardDevice_ctor(self);
-    self->dispatch = DAT_142e0e7b8;
-    return self;
-}
-}   // namespace f4m_141b32460
-
 // @f4 0x141b32480
 // BSVirtualKeyboardDevice::`scalar deleting destructor'
 namespace f4m_141b32490 {

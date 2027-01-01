@@ -1,12 +1,23 @@
+#include <windows.h>
+#include "bscore/bsautolock.h"
+#include "bscore/bscriticalsection.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/visibility/bsprecomputedvisibility.h"
 #include "bsshader/visibility/bsprecomputedvisibility.local.h"
+#include "bssystem/bsjobs.h"
+#include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "sdk/umbra/interface/runtime/umbraquery.hpp"
+#include "sdk/umbra/interface/runtime/umbratome.hpp"
 #include "sdk/umbra/interface/umbradefs.hpp"
 
 namespace BSPrecomputedVisibility { namespace DoorStateData { extern bool bDoorStateChanged; } }
+namespace BSPrecomputedVisibility { extern bool bUseCameraBufferZone; }
+namespace BSPrecomputedVisibility { extern bool bUseCameraZShift; }
+namespace BSPrecomputedVisibility { extern SettingT<INISettingCollection> fAccurateOcclusionThresholdDefault; }
+namespace BSPrecomputedVisibility { extern float fAccurateOcclusionThreshold; }
 
 namespace {
 
@@ -30,6 +41,26 @@ SettingT<INISettingCollection> fPreVisCameraZShift("fPreVisCameraZShift:General"
 SettingT<INISettingCollection> DoMultithreadedVisQuery("bDoMultithreadedVisQuery:General", true);
 SettingT<INISettingCollection> fAccurateOcclusionThresholdDefault("fAccurateOcclusionThreshold:General", 768.0f);
 
+void EnableCameraBufferZone(bool abEnable) {
+    bUseCameraBufferZone = abEnable;
+}
+
+void EnableCameraZShift(bool abEnable) {
+    bUseCameraZShift = abEnable;
+}
+
+float QDefaultAccurateOcclusionThreshold() {
+    return fAccurateOcclusionThresholdDefault.Float();
+}
+
+void SetAccurateOcclusionThreshold(float aVal) {
+    fAccurateOcclusionThreshold = aVal;
+}
+
+CellVisibilityData::CellVisibilityData() : pUmbraTome(0) {}
+
+CellVisibilityData::CellVisibilityData(const Umbra::Tome *apUmbraTome) : pUmbraTome(apUmbraTome) {}
+
 }  // namespace BSPrecomputedVisibility
 
 namespace BSPrecomputedVisibility { namespace DoorStateData {
@@ -50,8 +81,14 @@ void ClearDoorStateChanged() {
 
 namespace BSPrecomputedVisibility {
 
+BackgroundShadowQuery::BackgroundShadowQuery() : pShadowCuller(0), pStaticCasterBuffer(0), ObjectCount(0), JobIndex(-1) {}
+
 void BackgroundShadowQuery::SetJobIndex(int aJobIndex) {
     JobIndex = aJobIndex;
+}
+
+void BackgroundShadowQuery::Query() {
+    QueryObject.queryStaticShadowCasters(*pShadowCuller, StaticCasters, 0, JobIndex, 5, 0);
 }
 
 void BackgroundQuery::SetJobIndex(int aJobIndex) {
@@ -67,6 +104,27 @@ Umbra::OcclusionBuffer *BackgroundQuery::SwapOcclusionBuffer(Umbra::OcclusionBuf
 Umbra::Query::ErrorCode BackgroundQuery::GetLastError() {
     return LastError;
 }
+
+void MultiCellVisibilityData::LaunchQueryFn(void *apData) {
+    static_cast<BackgroundQuery *>(apData)->Query();
+}
+
+bool MultiCellVisibilityData::GetQueryLaunched() const {
+    if (pQueryJobList)
+        return pQueryJobList->IsSubmitted();
+    return false;
+}
+
+void MultiCellVisibilityData::Pause() {
+    BSAutoLock<BSCriticalSection> autoLock(kUpdateAllLock);
+    bIsPaused = true;
+}
+
+void MultiCellVisibilityData::Resume() {
+    bIsPaused = false;
+}
+
+void MultiCellVisibilityData::TomeCollectionBuildTask::Finish() {}
 
 bool TomeCollection::IsValid() const {
     return eBuildResult == 0;

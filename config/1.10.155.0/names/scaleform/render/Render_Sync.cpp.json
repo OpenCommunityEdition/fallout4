@@ -14,7 +14,6 @@
 "?Render_FenceFrame_dtor@f4m_142327250@@YAXPEAUListNode_142327250@1@@Z": "??1FenceFrame@Render@Scaleform@@QEAA@XZ",
 "?Render_FenceImpl_IsPending@FUN_1423270f0_Owner@f4m_1423270f0@@QEAA_NPEAX@Z": "?IsPending@FenceImpl@Render@Scaleform@@QEBA_NW4FenceType@23@@Z",
 "?Render_FenceImpl_WaitFence@FUN_1423274e0_Owner@f4m_1423274e0@@QEAAXPEAX@Z": "?WaitFence@FenceImpl@Render@Scaleform@@QEBAXW4FenceType@23@@Z",
-"?Render_FenceImpl_op_greater@FUN_142326a20_Entry@f4m_142326a20@@QEBA_NPEBU12@@Z": "??OFenceImpl@Render@Scaleform@@QEBA_NAEBV012@@Z",
 "?Render_RenderSync_ReleaseOutstandingFrames@f4m_142326900@@YAXPEAUObject_142326900@1@@Z": "?ReleaseOutstandingFrames@RenderSync@Render@Scaleform@@IEAAXXZ",
 "?Render_RenderSync_ReleaseOutstandingFrames@f4m_142327250@@YAXPEAUListOwner_142327250@1@@Z": "?ReleaseOutstandingFrames@RenderSync@Render@Scaleform@@IEAAXXZ",
 "?Render_RenderSync_dtor@f4m_142326900@@YAXPEAUObject_142326900@1@@Z": "??1RenderSync@Render@Scaleform@@UEAA@XZ",

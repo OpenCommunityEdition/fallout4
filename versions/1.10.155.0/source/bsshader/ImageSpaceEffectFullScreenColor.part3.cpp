@@ -9,26 +9,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1428a0dd0
-// ImageSpaceEffectFullScreenColor::ImageSpaceEffectFullScreenColor   imagespaceeffectfullscreencolor.cpp:24
-namespace f4m_1428a0de0 {
-struct Object
-{
-	void** pVtable;
-	unsigned char uiValue;
-};
-extern void* DAT_14309abe8[];
-void ImageSpaceEffect_ctor(Object* apThis);
-
-Object* ImageSpaceEffectFullScreenColor_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor(apThis);
-	apThis->pVtable = DAT_14309abe8;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_1428a0de0
-
 // @f4 0x1428a0e00
 // ImageSpaceEffectFullScreenColor::~ImageSpaceEffectFullScreenColor   imagespaceeffectfullscreencolor.cpp:30
 namespace f4m_1428a0e10 {
@@ -125,27 +105,3 @@ void ImageSpaceEffectFullScreenColor::ReturnTextures()
 {
 }
 }   // namespace f4m_1428a1060
-
-// @f4 0x1428a1060
-// ImageSpaceEffectFullScreenColor::`scalar deleting destructor'
-namespace f4m_1428a1070 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectFullScreenColor_dtor(void*, int);
-
-void* ImageSpaceEffectFullScreenColor_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectFullScreenColor_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428a1070

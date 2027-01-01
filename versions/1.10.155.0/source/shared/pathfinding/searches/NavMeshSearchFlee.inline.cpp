@@ -4,6 +4,7 @@ class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) PathingRequestFlee;
 class __declspec(dllexport) BSPathingSearchParameters;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/astarnode.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) BSPathingSearchParameters;
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsearchparameters.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestflee.h"
 #ifdef BETAVERSION

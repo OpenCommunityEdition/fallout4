@@ -3,64 +3,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141c67530
-// NiPSysUpdateCtlr::CreateClone   nipsysupdatectlr.cpp:109
-namespace f4m_141c67540 {
-extern "C" char DAT_1438cc980[];
-extern "C" unsigned int DAT_1438cce00;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-
-extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
-class MemoryContext {
-public:
-    explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }
-    ~MemoryContext() { etMemContextS = previous; }
-private:
-    unsigned int previous;
-};
-
-class NiTimeController : public NiObject {
-public:
-    NiTimeController();
-public:
-    void CopyMembers(NiTimeController* clone, NiCloningProcess& process);
-    unsigned char beforeTime[12];
-    float lowKeyTime, highKeyTime;
-    unsigned char rest[36];
-};
-class NiPSysUpdateCtlr : public NiTimeController {
-public:
-    NiPSysUpdateCtlr() { lowKeyTime = 0.0f; highKeyTime = 0.0f; }
-    virtual ~NiPSysUpdateCtlr();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::GetSingleton()->Allocate(n,0,false); }
-    
-};
-static_assert(sizeof(NiPSysUpdateCtlr) == 72, "class layout");
-// src: PC_PDB_2019 0x141c67540
-NiObject* NiPSysUpdateCtlr::CreateClone(NiCloningProcess& kCloning)
-{
-    MemoryContext context(62);
-    NiPSysUpdateCtlr* clone = new NiPSysUpdateCtlr;
-    CopyMembers(clone,kCloning);
-    return clone;
-}
-}   // namespace f4m_141c67540
-
 // @f4 0x141c67660
 // NiPSysUpdateCtlr::CreateObject   nipsysupdatectlr.cpp:121
 namespace f4m_141c67670 {

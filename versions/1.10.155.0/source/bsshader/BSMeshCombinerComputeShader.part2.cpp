@@ -89,30 +89,6 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 }
 }   // namespace f4m_14286df30
 
-// @f4 0x14286e0e0
-// BSMeshCombinerComputeShader::ReloadShaders   bsmeshcombinercomputeshader.cpp:143
-namespace f4m_14286e0f0 {
-void BSMeshCombinerComputeShader_ClearShaders();
-
-void BSMeshCombinerComputeShader_ReloadShaders(void)
-{
-    BSMeshCombinerComputeShader_ClearShaders();
-    return;
-}
-}   // namespace f4m_14286e0f0
-
-// @f4 0x14286e0f0
-// BSMeshCombinerComputeShader::KillSDM   bsmeshcombinercomputeshader.cpp:184
-namespace f4m_14286e100 {
-void BSMeshCombinerComputeShader_ClearShaders();
-
-void BSMeshCombinerComputeShader_KillSDM(void)
-{
-    BSMeshCombinerComputeShader_ClearShaders();
-    return;
-}
-}   // namespace f4m_14286e100
-
 // @f4 0x14286e100
 // BSMeshCombinerComputeShader::ClearShaders   bsmeshcombinercomputeshader.cpp:123
 namespace f4m_14286e110 {
@@ -155,20 +131,6 @@ void BSMeshCombinerComputeShader::ClearShaders()
         shader->FreeComputeShaders();
 }
 }   // namespace f4m_14286e110
-
-// @f4 0x14286e180
-// BSMeshCombinerComputeShader::SetThreadsPerGroup   bsmeshcombinercomputeshader.cpp:111
-namespace f4m_14286e190 {
-extern uint32_t BSMeshCombinerComputeShader_Threads2ExponentS;
-void BSMeshCombinerComputeShader_ClearShaders();
-
-// Stores the value in the global at 0x1438c99b8, then runs BSMeshCombinerComputeShader_ClearShaders.
-void BSMeshCombinerComputeShader_SetThreadsPerGroup(uint32_t value)
-{
-    BSMeshCombinerComputeShader_Threads2ExponentS = value;
-    BSMeshCombinerComputeShader_ClearShaders();
-}
-}   // namespace f4m_14286e190
 
 // @f4 0x14286e1a0
 // BSMeshCombinerComputeShader::PrepareMeshCombinerMacros   bsmeshcombinercomputeshader.cpp:196

@@ -1,27 +1,38 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSStoryManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSStoryManagerQuestFinder;
 class __declspec(dllexport) BGSStoryManagerTreeVisitor;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) BGSStoryEvent;
 class __declspec(dllexport) BGSStoryManagerNodeBase;
 class __declspec(dllexport) BGSStoryManagerEventNode;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/xprefsettings.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/events/bgsstoryevent.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/radiant_story/bgsstorymanager.h"
 #include "shared/radiant_story/bgsstorymanagereventnode.h"
 #include "shared/radiant_story/bgsstorymanagernodebase.h"
+#include "shared/radiant_story/bgsstorymanagerquestfinder.h"
 #include "shared/radiant_story/bgsstorymanagerquestnode.h"
 #include "shared/radiant_story/bgsstorymanagertreeform.h"
 #include "shared/radiant_story/bgsstorymanagertreevisitor.h"

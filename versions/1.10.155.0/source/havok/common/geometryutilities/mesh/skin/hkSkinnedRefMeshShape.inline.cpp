@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkSkinnedRefMeshShape;
 
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/geometryutilities/mesh/skin/hkskinnedmeshshape.h"
 #include "havok/common/geometryutilities/mesh/skin/hkskinnedrefmeshshape.h"
 #include "havok/source/common/base/types/hkrefptr.h"

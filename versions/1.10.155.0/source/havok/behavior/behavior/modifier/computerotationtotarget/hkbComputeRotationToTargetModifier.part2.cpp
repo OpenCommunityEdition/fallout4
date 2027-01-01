@@ -424,18 +424,6 @@ void hkbComputeRotationToTargetModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141ece850
 
-// @f4 0x141ece890
-// hkbComputeRotationToTargetModifier::modify   hkbcomputerotationtotargetmodifier.cpp:58
-namespace f4m_141ece8a0 {
-void hkbComputeRotationToTargetModifierUtils_modifyInternal();
-
-void hkbComputeRotationToTargetModifier_modify(void)
-{
-    hkbComputeRotationToTargetModifierUtils_modifyInternal();
-    return;
-}
-}   // namespace f4m_141ece8a0
-
 // @f4 0x141ece8a0
 // hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier   hkbcomputerotationtotargetmodifier.cpp:39
 namespace f4m_141ece8b0 {

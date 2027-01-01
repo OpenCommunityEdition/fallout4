@@ -6,6 +6,7 @@ class __declspec(dllexport) hkbFootIkViewer;
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/visualdebugger/viewer/hkbfootikviewer.h"
 #include "havok/source/common/base/container/array/hkarray.h"

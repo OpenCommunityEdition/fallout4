@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/math/swepttransform/hkswepttransformf.h"
 #endif
 
 #ifdef BETAVERSION

@@ -2,6 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkBlockStreamCommandWriter;
 
+#include "havok/common/base/container/blockstream/hkblockstream.h"
+#include "havok/common/base/container/commandstream/hkcommandstream.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/types/hkrefptr.h"

@@ -7,27 +7,6 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 
-// @f4 0x1417e2b10
-// hkBinaryTagfileReader::hkBinaryTagfileReader   hkbinarytagfilereader.cpp:962
-namespace f4m_1417e2b20 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142dc9c30[];
-
-Object* hkBinaryTagfileReader_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142dc9c30;
-    return apArg1;
-}
-}   // namespace f4m_1417e2b20
-
 // @f4 0x1417e2b30
 // hkBinaryTagfileReader::load   hkbinarytagfilereader.cpp:966
 namespace f4m_1417e2b40 {
@@ -64,24 +43,6 @@ void* hkBinaryTagfileReader_load(void* unused, void* value, void* a, void* b)
     return value;
 }
 }   // namespace f4m_1417e2b40
-
-// @f4 0x1417e2b80
-// hkBinaryTagfileReader::readHeader   hkbinarytagfilereader.cpp:972
-namespace f4m_1417e2b90 {
-extern void Reader_ctor(uint64_t, uint64_t, uint64_t);
-extern void Reader_dtor(uint64_t);
-extern void Reader_readHeader(uint64_t, uint64_t, uint64_t);
-
-uint64_t hkBinaryTagfileReader_readHeader(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
-{
-  uint8_t buffer88 [128];
-
-  Reader_ctor((uint64_t)(buffer88), (uint64_t)(argument3), (uint64_t)(0));
-  Reader_readHeader((uint64_t)(buffer88), (uint64_t)(argument2), (uint64_t)(argument4));
-  Reader_dtor((uint64_t)(buffer88));
-  return argument2;
-}
-}   // namespace f4m_1417e2b90
 
 // @f4 0x1417e2e90
 // `anonymous namespace'::Reader::readInt<int>   hkbinarytagfilereader.cpp:240

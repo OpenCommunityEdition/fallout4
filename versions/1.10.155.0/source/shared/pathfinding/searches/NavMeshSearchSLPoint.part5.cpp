@@ -3,44 +3,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14078d3b0
-// NavMeshSearchSLPoint::NavMeshSearchSLPoint   navmeshsearchslpoint.cpp:36
-namespace f4m_14078d3c0 {
-uint64_t BSNavmeshSearch_ctor();
-
-extern unsigned char DAT_142d00418[];
-
-uint64_t NavMeshSearchSLPoint_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    BSNavmeshSearch_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1e0) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1e8) = arg4;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1f0) = arg3;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d00418);
-    const float value6 = *reinterpret_cast<const float*>(arg2 + 0x178);
-    const float value7 = *reinterpret_cast<const float*>(arg2 + 0x8c);
-    *reinterpret_cast<float*>(arg1 + 0x1f8) = (value6 + value7);
-    const float value9 = *reinterpret_cast<const float*>(arg2 + 0x17c);
-    const float value10 = *reinterpret_cast<const float*>(arg2 + 0x8c);
-    *reinterpret_cast<float*>(arg1 + 0x1fc) = (value9 + value10);
-    return arg1;
-}
-}   // namespace f4m_14078d3c0
-
-// @f4 0x14078d450
-// NavMeshSearchSLPoint::~NavMeshSearchSLPoint   navmeshsearchslpoint.cpp:42
-namespace f4m_14078d460 {
-struct DispatchObject14078d460 { const void* dispatch; };
-extern const char DAT_142d00418[];
-void BSNavmeshSearch_dtor(DispatchObject14078d460* self);
-
-void NavMeshSearchSLPoint_dtor(DispatchObject14078d460* self)
-{
-    self->dispatch = DAT_142d00418;
-    BSNavmeshSearch_dtor(self);
-}
-}   // namespace f4m_14078d460
-
 // @f4 0x14078d850
 // NavMeshSearchSLPoint::BuildPathToSafeStraightLine   navmeshsearchslpoint.cpp:100
 namespace f4m_14078d860 {
@@ -125,37 +87,3 @@ bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation&
     return result;
 }
 }   // namespace f4m_14078d860
-
-// @f4 0x14078e4f0
-// NavMeshSearchSLPoint::`scalar deleting destructor'
-namespace f4m_14078e500 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BSNavmeshSearch_dtor(void* object);
-
-// src: RTTI (NavMeshSearchSLPoint, vtable slot 0 is its scalar deleting destructor)
-class NavMeshSearchSLPoint
-{
-public:
-	virtual ~NavMeshSearchSLPoint() { BSNavmeshSearch_dtor(this); }
-
-	void* NavMeshSearchSLPoint_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* NavMeshSearchSLPoint::NavMeshSearchSLPoint_scalar_deleting_destructor(unsigned int flags)
-{
-	this->NavMeshSearchSLPoint::~NavMeshSearchSLPoint();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14078e500

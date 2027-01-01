@@ -546,16 +546,6 @@ void hkpLinearClearanceConstraintData_setMotor(Holder_141f73750* self, Shared_14
 }
 }   // namespace f4m_141f73750
 
-// @f4 0x141f73810
-// hkpLinearClearanceConstraintData::getType   hkplinearclearanceconstraintdata.cpp:159
-namespace f4m_141f73820 {
-// Returns the constraint-data type identifier for this constraint.
-int hkpLinearClearanceConstraintData_getType()
-{
-    return 0x19;
-}
-}   // namespace f4m_141f73820
-
 // @f4 0x141f73820
 // hkpLinearClearanceConstraintData::isValid   hkplinearclearanceconstraintdata.cpp:150
 namespace f4m_141f73830 {
@@ -615,36 +605,6 @@ hkBool hkpLinearClearanceConstraintData::isValid() const
            m_type <= 3;
 }
 }   // namespace f4m_141f73830
-
-// @f4 0x141f738c0
-// hkpLinearClearanceConstraintData::getConstraintInfo   hkplinearclearanceconstraintdata.cpp:137
-namespace f4m_141f738d0 {
-void hkpConstraintData_getConstraintInfoUtil(void* dest, uint32_t size, const void* src);
-
-void hkpLinearClearanceConstraintData_getConstraintInfo(void* object, const void* src)
-{
-    hkpConstraintData_getConstraintInfoUtil(static_cast<char*>(object) + 0x20, 0x118, src);
-}
-}   // namespace f4m_141f738d0
-
-// @f4 0x141f738e0
-// hkpLinearClearanceConstraintData::getRuntimeInfo   hkplinearclearanceconstraintdata.cpp:142
-namespace f4m_141f738f0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
-{
-    apArg3->m4 = 0xe;
-    apArg3->m0 = 0x78;
-}
-}   // namespace f4m_141f738f0
 
 // @f4 0x141f738f0
 // hkpLinearClearanceConstraintData::Atoms::Atoms   hkplinearclearanceconstraintdata.h:70

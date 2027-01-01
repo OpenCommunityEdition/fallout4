@@ -10,9 +10,6 @@
 "?postContactSolve@hknpTriggerModifier@f4m_14177ed10@@UEAAXAEBVhknpSimulationThreadContext@2@AEBUContactSolverCallbackInput@hknpModifier@2@AEBVhkVector4f@@M@Z": "?postContactSolve@hknpTriggerModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBUContactSolverCallbackInput@hknpModifier@@AEBVhkVector4f@@M@Z"
 },
 "4": {
-"?hkMath_quadFabs@hkMath@f4m_14177e8e0@@YA?AT__m128@@AEBT3@@Z": "hkMath::quadFabs",
-"?hknpContactJacobianUtil_accessPointEffectiveMass@f4m_14177eca0@@YA_KI_KI@Z": "?accessPointEffectiveMass@hknpContactJacobianUtil@@YAPEAMW4Enum@hknpContactSolverType@@PEBUhknpContactJacobian@@H@Z",
-"?hknpTriggerModifier_postContactJacobianSetup@f4m_14177eca0@@YAX_K_J0000PEAH0@Z": "?postContactJacobianSetup@hknpTriggerModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBUhknpSolverInfo@@AEBUhknpCdBodyBase@@2PEBUhknpManifoldCollisionCache@@PEBUhknpManifold@@PEAUhknpContactJacobian@@H@Z",
 "?manifoldCreatedCallback@hknpTriggerModifier@f4m_14177e900@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBody@2@2PEIAUManifoldCreatedCallbackInput@hknpModifier@2@@Z": "?manifoldCreatedCallback@hknpTriggerModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBody@@2PEIAUManifoldCreatedCallbackInput@hknpModifier@@@Z",
 "?manifoldDestroyedCallback@hknpTriggerModifier@f4m_14177ec00@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2PEAUhknpManifoldCollisionCache@2@W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?manifoldDestroyedCallback@hknpTriggerModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBodyBase@@2PEIAUhknpManifoldCollisionCache@@W4Enum@hknpCollisionCacheDestructReason@@@Z"
 }

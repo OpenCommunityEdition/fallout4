@@ -10,12 +10,19 @@ namespace BSResource { struct __declspec(dllexport) ID; }
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "facegen/trifileio.hpp"
 #include "facegen/vect3.hpp"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/gamebryoenums.h"
 #include "shared/facegen/bsfacegenmorphdata.h"
+#include "shared/facegen/bsfacegenmorphdata.local.h"
 
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<ExtractWrinkleDataFunctor>(NiAVObject *, ExtractWrinkleDataFunctor &);
 template unsigned char && std::move<unsigned char &>(unsigned char &);
 template BSTArray<unsigned char, BSTSmallArrayHeapAllocator<4>>::BSTArray();
 template BSTSmallArray<unsigned char, 4>::BSTSmallArray();

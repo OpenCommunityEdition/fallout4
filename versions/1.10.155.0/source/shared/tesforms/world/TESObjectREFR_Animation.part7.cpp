@@ -1987,51 +1987,6 @@ void GetAnimationSaveDetails(const TESObjectREFR& arRefr, bool& arbHasGraph, boo
 }
 }   // namespace f4m_140432270
 
-// @f4 0x140432440
-// <lambda_c5b81a7ea2c9a556836ea7bd88e11395>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140432450 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c5b81a7e_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140432450
-
-// @f4 0x140432620
-// <lambda_3a9116633612ddba9b593d8ea88af2cf>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140432630 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_3a911663_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140432630
-
-// @f4 0x140432640
-// <lambda_3a9116633612ddba9b593d8ea88af2cf>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140432650 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_3a911663(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140432650
-
 // @f4 0x1404328f0
 // BSTArray<NiAVObject const *,BSTArrayHeapAllocator>::ForEach<<lambda_12e39f4b8650320813cd3f74668cb5c4> >   bstarray.h:712
 namespace f4m_140432900 {
@@ -2260,36 +2215,6 @@ void BSAnimationGraphManager_ForEachAnimationGraph_2(Owner_FUN_140432990* owner,
     save.Restore();
 }
 }   // namespace f4m_140432990
-
-// @f4 0x140432cf0
-// BipedAnim::ForEachBipedObject<UpdateAnimationBIPObjectVisitor>   bipedanim.h:189
-namespace f4m_140432d00 {
-// BipedAnim_ForEachBipedObject
-struct Item_140432d00 {
-    char data[0x58];
-};
-
-struct Container_140432d00 {
-    char pad[0x10];
-    Item_140432d00 items[0x2c];
-};
-
-bool UpdateAnimationBIPObjectVisitor_op_call(void* dest, uint32_t* index, Item_140432d00* item);
-
-bool BipedAnim_ForEachBipedObject(Container_140432d00* self, void* dest)
-{
-    bool ok = true;
-    uint32_t i = 0;
-    do {
-        if (!ok)
-            break;
-        uint32_t index = i;
-        ok = UpdateAnimationBIPObjectVisitor_op_call(dest, &index, &self->items[i]);
-        ++i;
-    } while (i < 0x2c);
-    return ok;
-}
-}   // namespace f4m_140432d00
 
 // @f4 0x140432f90
 // BGSAnimSoundEvent::BGSAnimSoundEvent   bgsanimsoundevent.h:29
@@ -2532,19 +2457,6 @@ BSAnimGraphVisit::BSVisitControl InactiveGraphCheckVisitor_Visit(InactiveGraphCh
 }
 }   // namespace f4m_140433ed0
 
-// @f4 0x1429ce0b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429ce0c0 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429ce0c0
-
 // @f4 0x1429ce0c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_1429ce0d0 {
@@ -2583,65 +2495,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_1429ce0f0
-
-// @f4 0x1429ce160
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429ce170 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429ce170
-
-// @f4 0x1429ce180
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429ce190 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1459d75f4;
-extern "C" float DAT_1459d75f8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1459d75f4 = v;
-    DAT_1459d75f8 = v;
-}
-}   // namespace f4m_1429ce190
-
-// @f4 0x1429ce1b0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429ce1c0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1459d75e4;
-extern "C" float DAT_1459d75e8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1459d75e4 = v;
-    DAT_1459d75e8 = v;
-}
-}   // namespace f4m_1429ce1c0
-
-// @f4 0x142b6a3b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6a3c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b6a3c0
 
 // @f4 0x142b6a3c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

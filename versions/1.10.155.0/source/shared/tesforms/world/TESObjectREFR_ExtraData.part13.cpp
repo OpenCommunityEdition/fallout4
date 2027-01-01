@@ -7069,51 +7069,6 @@ uint64_t lambda_62b214dc_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140484550
 
-// @f4 0x140484630
-// <lambda_829baad3650d0dae9f4dec3eb16de741>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140484640 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_829baad3_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140484640
-
-// @f4 0x1404847d0
-// <lambda_91d32187f21276969e36f4eadcf2f6ef>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404847e0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_91d32187_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1404847e0
-
-// @f4 0x1404847f0
-// <lambda_91d32187f21276969e36f4eadcf2f6ef>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140484800 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_91d32187(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140484800
-
 // @f4 0x1404848c0
 // <lambda_24564d09d67e9bc3fe776a9bcb06be9f>::operator()   niobjectnet.h:127
 namespace f4m_1404848d0 {
@@ -7923,52 +7878,6 @@ bool Object_140486970::TESObjectREFR_IsSkyMarker()
 }
 }   // namespace f4m_140486970
 
-// @f4 0x1404869c0
-// `anonymous namespace'::CheckFurnitureInteractingStateFunctor::QAllActorsReadyAndMarkersFull   tesobjectrefr_extradata.cpp:482
-namespace f4m_1404869d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-unsigned int CheckFurnitureInteractingStateFunctor_QAllActorsReadyAndMarkersFull(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1404869d0
-
-// @f4 0x1404869e0
-// `anonymous namespace'::CalculateFirstFreeMarkerFunctor::QFoundMarker   tesobjectrefr_extradata.cpp:395
-namespace f4m_1404869f0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1404869f0 {
-    uint8_t unknown0[16];
-    int value;
-};
-
-// Reads the value through argument 1.
-int CalculateFirstFreeMarkerFunctor_QFoundMarker(Owner_1404869f0* p) { return p->value; }
-}   // namespace f4m_1404869f0
-
-// @f4 0x140486a90
-// BGSEncounterZone::QZoneLevel   bgsencounterzone.h:126
-namespace f4m_140486aa0 {
-// Reasoned: runs the setup only while the 16-bit count at 0x44 is 0.
-struct FUN_140486aa0_Object
-{
-    void BGSEncounterZone_GetCalcedZoneLevel();
-    void BGSEncounterZone_QZoneLevel();
-
-    uint8_t  unk00[0x44];
-    volatile uint16_t count; // 0x44, updated by other threads
-};
-
-void FUN_140486aa0_Object::BGSEncounterZone_QZoneLevel()
-{
-    if (count == 0)
-        BGSEncounterZone_GetCalcedZoneLevel();
-}
-}   // namespace f4m_140486aa0
-
 // @f4 0x140486cd0
 // BSSimpleList<TESObjectREFR *>::RemoveHead   bssimplelist.inl:190
 namespace f4m_140486ce0 {
@@ -8006,19 +7915,6 @@ void BSSimpleList_RemoveHead(ListNode* head, NodeDisposer dispose, void* context
     head->value = 0;
 }
 }   // namespace f4m_140486ce0
-
-// @f4 0x1429ce3f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429ce400 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429ce400
 
 // @f4 0x1429ce400
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -8062,77 +7958,6 @@ void init_WaterCurrentGeometryNodeName()
     atexit_f(destroy_WaterCurrentGeometryNodeName);
 }
 }   // namespace f4m_1429ce480
-
-// @f4 0x1429ce4a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429ce4b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429ce4b0
-
-// @f4 0x1429ce4e0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429ce4f0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429ce4f0
-
-// @f4 0x1429ce600
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429ce610 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1459d9624;
-extern "C" float DAT_1459d9628;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1459d9624 = v;
-    DAT_1459d9628 = v;
-}
-}   // namespace f4m_1429ce610
-
-// @f4 0x1429ce630
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429ce640 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1459d9614;
-extern "C" float DAT_1459d9618;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1459d9614 = v;
-    DAT_1459d9618 = v;
-}
-}   // namespace f4m_1429ce640
-
-// @f4 0x142b6aa90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b6aaa0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b6aaa0
 
 // @f4 0x142b6aaa0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

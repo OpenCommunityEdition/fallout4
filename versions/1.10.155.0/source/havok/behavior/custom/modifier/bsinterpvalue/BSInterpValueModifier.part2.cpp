@@ -75,17 +75,6 @@ BSInterpValueModifier::BSInterpValueModifier(InterpOptions_141f68850 options)
 }
 }   // namespace f4m_141f68850
 
-// @f4 0x141f68880
-// BSInterpValueModifier::isValid   bsinterpvaluemodifier.cpp:87
-namespace f4m_141f68890 {
-class BSInterpValueModifier;
-
-bool BSInterpValueModifier_isValid(const BSInterpValueModifier*)
-{
-    return true;
-}
-}   // namespace f4m_141f68890
-
 // @f4 0x141f68890
 // BSInterpValueModifier::cloneNode   bsinterpvaluemodifier.cpp:58
 namespace f4m_141f688a0 {
@@ -111,95 +100,6 @@ void* AllocAndConstruct_141f688a0(void* arg) {
     return mem ? BSInterpValueModifier_ctor_2(mem, arg) : 0;
 }
 }   // namespace f4m_141f688a0
-
-// @f4 0x141f688e0
-// BSInterpValueModifier::activate   bsinterpvaluemodifier.cpp:65
-namespace f4m_141f688f0 {
-// Modifier that interpolates a value over time.
-struct BSInterpValueModifier
-{
-    uint8_t pad00[0x68];
-    uint32_t state;  // 0x68
-
-    void BSInterpValueModifier_activate();
-};
-
-// Resets the interpolation state.
-void BSInterpValueModifier::BSInterpValueModifier_activate()
-{
-    state = 0;
-}
-}   // namespace f4m_141f688f0
-
-// @f4 0x141f688f0
-// BSInterpValueModifier::update   bsinterpvaluemodifier.cpp:74
-namespace f4m_141f68900 {
-class hkbBehaviorGraph;
-class hkbBindableCollector;
-class hkbContext;
-class hkbVariableBindingSet;
-struct hkbNodeInfo;
-struct hkbSyncVariableSetup;
-
-class hkbBindable : public hkReferencedObject {
-public:
-    virtual void collectBindables(hkbBindableCollector&);
-    virtual unsigned int copyVariablesToMembers(hkbSyncVariableSetup&, hkbBehaviorGraph&, bool);
-    virtual void copyVariableToEnable(hkbSyncVariableSetup&, hkbBehaviorGraph&);
-
-private:
-    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;
-    hkArray<hkbBindable*> m_cachedBindables;
-    hkBool m_areBindablesCached;
-    hkBool m_hasEnableChanged;
-};
-
-class hkbNode : public hkbBindable {
-public:
-    virtual void activate(const hkbContext&);
-    virtual void update(const hkbContext&, hkReal timestep);
-
-private:
-    hkUlong m_userData;
-    hkStringPtr m_name;
-    hkUint16 m_id;
-    hkInt8 m_cloneState;
-    hkUint8 m_type;
-    hkbNodeInfo* m_nodeInfo;
-};
-
-class hkbModifier : public hkbNode {
-    hkBool m_enable;
-    hkBool m_padModifier[3];
-};
-
-namespace BSCustomUtils {
-float CalcTimeDeltaAdjustedGain(float gain, float timeDelta);
-}
-
-class BSInterpValueModifier : public hkbModifier {
-public:
-    void update(const hkbContext& context, hkReal timestep) override;
-
-private:
-    hkReal m_source;
-    hkReal m_target;
-    hkReal m_result;
-    hkReal m_gain;
-    hkReal m_timeStep;
-};
-
-static_assert(sizeof(hkbModifier) == 0x58, "Modifier base layout");
-static_assert(sizeof(BSInterpValueModifier) == 0x70, "Interpolation modifier layout");
-
-// src: PC_PDB_2019 0x141f68900
-void BSInterpValueModifier::update(const hkbContext&, hkReal timestep)
-{
-    const hkReal source = m_source;
-    m_timeStep = timestep;
-    m_result = BSCustomUtils::CalcTimeDeltaAdjustedGain(m_gain, timestep) * (m_target - source) + source;
-}
-}   // namespace f4m_141f68900
 
 // @f4 0x141f68940
 // BSInterpValueModifier::BSInterpValueModifier   bsinterpvaluemodifier.cpp:50

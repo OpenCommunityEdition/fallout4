@@ -2,21 +2,31 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) HUDEnemyHealthDisplayData;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstcachedcalculation.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
 #include "bsmenu/uidebug.h"
 #endif
 
@@ -120,3 +130,7 @@ template void BSTOptional<EnemyHealthTargetType>::SetValue(EnemyHealthTargetType
 template bool BSTOptional<HUDEnemyHealthDisplayData>::SetValueIfDifferent(HUDEnemyHealthDisplayData const &);
 template bool BSTOptional<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::SetValueIfDifferent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &&);
 template bool BSTValueEventSource<HUDEnemyHealthDisplayEvent>::SetValueIfDifferent(HUDEnemyHealthDisplayData const &);
+
+#ifdef BETAVERSION
+template Actor & mustDerefHelper::mustDerefT<Actor>(Actor *, char const *);
+#endif

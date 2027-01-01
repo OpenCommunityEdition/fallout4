@@ -3,57 +3,6 @@
 #include <stdint.h>
 #include <float.h>
 
-// @f4 0x141c78de0
-// NiPSysSpawnModifier::CopyMembers   nipsysspawnmodifier.cpp:253
-namespace f4m_141c78df0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned short u30;
-	char pad32[0x2];
-	unsigned int u34;
-	unsigned short u38;
-	unsigned short u3a;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-};
-
-struct Arg1
-{
-	char pad00[0x30];
-	unsigned short u30;
-	char pad32[0x2];
-	unsigned int u34;
-	unsigned short u38;
-	unsigned short u3a;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-};
-
-void NiPSysModifier_CopyMembers();
-
-void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_CopyMembers();
-	apArg1->u30 = (unsigned short)apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = (unsigned short)apThis->u38;
-	apArg1->u3a = (unsigned short)apThis->u3a;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	unsigned int v0 = apThis->u48;
-	apArg1->u48 = v0;
-}
-}   // namespace f4m_141c78df0
-
 // @f4 0x141c78e40
 // NiPSysSpawnModifier::LoadBinary   nipsysspawnmodifier.cpp:273
 namespace f4m_141c78e50 {
@@ -346,66 +295,6 @@ NiPSysSpawnModifier::NiPSysSpawnModifier(const char* pcName, unsigned short usNu
 {
 }
 }   // namespace f4m_141c79210
-
-// @f4 0x141c79320
-// NiPSysSpawnModifier::NiPSysSpawnModifier   nipsysspawnmodifier.cpp:40
-namespace f4m_141c79330 {
-extern "C" void NiPSysModifier_ctor(void* self);
-extern "C" void* DAT_142e2c568;
-
-struct NiPSysSpawnModifier_141c79330 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-    uint16_t unk32;
-    float unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
-    uint64_t unk40;
-    uint32_t unk48;
-};
-
-extern "C" NiPSysSpawnModifier_141c79330* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier_141c79330* self)
-{
-    NiPSysModifier_ctor(self);
-    self->vtable = &DAT_142e2c568;
-    self->unk30 = 1;
-    self->unk34 = 1.0f;
-    self->unk38 = 0x00010001;
-    self->unk3c = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    return self;
-}
-}   // namespace f4m_141c79330
-
-// @f4 0x141c79390
-// NiPSysSpawnModifier::`scalar deleting destructor'
-namespace f4m_141c793a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysSpawnModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c793a0
 
 // @f4 0x142af3cb0
 // `dynamic initializer for 'NiPSysSpawnModifier::ms_RTTI''   nipsysspawnmodifier.cpp:20

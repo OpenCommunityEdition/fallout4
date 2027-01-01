@@ -4,6 +4,7 @@ struct __declspec(dllexport) BSNavmeshEdgeHandle;
 struct __declspec(dllexport) BSNavmeshEdgeLocation;
 struct __declspec(dllexport) BSNavmeshTriHandle;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bsnavmeshhandles.h"
@@ -11,10 +12,14 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 #include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/pathfinding/builders/pathbuilderflee.local.h"
 #include "shared/pathfinding/searches/pathingrequestflee.h"
 

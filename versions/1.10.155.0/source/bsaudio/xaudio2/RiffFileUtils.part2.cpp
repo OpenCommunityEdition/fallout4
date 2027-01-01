@@ -79,15 +79,6 @@ void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned 
 }
 }   // namespace f4m_141b031a0
 
-// @f4 0x141b032e0
-// RiffFile::QRiffChunkHeaderSize   rifffileutils.cpp:528
-namespace f4m_141b032f0 {
-uint32_t RiffFile_QRiffChunkHeaderSize()
-{
-    return 8;
-}
-}   // namespace f4m_141b032f0
-
 // @f4 0x141b032f0
 // RiffFile::WAVView::WAVView   rifffileutils.cpp:556
 namespace f4m_141b03300 {

@@ -6,43 +6,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x142537e20
-// MovementMessagePlayIdle::MovementMessagePlayIdle   movementmessageplayidle.cpp:31
-namespace f4m_142537e30 {
-struct Member10
-{
-	char data[0x90];
-};
-
-struct Membera0
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	volatile unsigned int u8;
-	char pad0c[0x4];
-	Member10 k10;
-	Membera0 ka0;
-	volatile unsigned __int64 ua8;
-};
-extern void* DAT_143033038[];
-void MovementCorrection_ctor(void* apThis);
-void BSFixedString_ctor(void* apThis);
-
-Object* MovementMessagePlayIdle_ctor(Object* apThis)
-{
-	apThis->u8 = 0;
-	apThis->pVtable = DAT_143033038;
-	MovementCorrection_ctor(&apThis->k10);
-	BSFixedString_ctor(&apThis->ka0);
-	apThis->ua8 = 0;
-	return apThis;
-}
-}   // namespace f4m_142537e30
-
 // @f4 0x142537e70
 // MovementMessagePlayIdle::MovementMessagePlayIdle   movementmessageplayidle.cpp:46
 namespace f4m_142537e80 {
@@ -110,38 +73,6 @@ MovementMessagePlayIdle::MovementMessagePlayIdle(uint32_t id_, const BSFixedStri
 {
 }
 }   // namespace f4m_142537e80
-
-// @f4 0x142537ef0
-// MovementMessagePlayIdle::~MovementMessagePlayIdle   movementmessageplayidle.cpp:52
-namespace f4m_142537f00 {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MovementCorrection_dtor(void* self);
-extern "C" void MovementMessage_dtor(void* self);
-extern "C" void* DAT_143033038;
-
-struct Cls_142537f00 {
-    void* vtable;
-    uint8_t unk08[0x98];
-    uint8_t unk_a0[0x8];
-    void* unk_a8;
-};
-
-extern "C" void MovementMessagePlayIdle_dtor(Cls_142537f00* self)
-{
-    void* rdi = self->unk_a8;
-    self->vtable = &DAT_143033038;
-    if (rdi != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(rdi);
-        if (reinterpret_cast<int(*)(void*)>(vtbl[3])(rdi) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rdi);
-            reinterpret_cast<void(*)(void*, int)>(vtbl2[0])(rdi, 1);
-        }
-    }
-    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0xa0);
-    MovementCorrection_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
-    MovementMessage_dtor(self);
-}
-}   // namespace f4m_142537f00
 
 // @f4 0x142537f60
 // MovementMessagePlayIdle::GetType   movementmessageplayidle.cpp:59
@@ -260,67 +191,6 @@ void MovementMessagePlayIdle::Load(Stream_142538050* stream)
     stream->ReadPointer(&idle);
 }
 }   // namespace f4m_142538050
-
-// @f4 0x142538390
-// MovementMessagePlayIdle::`scalar deleting destructor'
-namespace f4m_1425383a0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x8f];
-    unsigned char ma0; // +0xa0
-    uint8_t pada1[0x7];
-    Object2* ma8; // +0xa8
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    virtual void vf1();
-    virtual void vf2();
-    virtual int vf3(int);
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_143033038[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, Object*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*);
-void* MovementCorrection_dtor(void*);
-void* MovementMessage_dtor(Object*);
-
-Object* MovementMessagePlayIdle_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    Object2* value = apArg1->ma8;
-    apArg1->m0 = DAT_143033038;
-    if (value != 0)
-    {
-        int result = value->vf3(apArg2);
-        if (result == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    BSFixedString_dtor(&apArg1->ma0);
-    MovementCorrection_dtor(&apArg1->m10);
-    MovementMessage_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1425383a0
 
 // @f4 0x142538440
 // BSTDerivedCreator<MovementMessagePlayIdle,MovementMessage>::Create   bstcreatefactory.h:110

@@ -53,44 +53,6 @@ void* hkXmlParser_StartElement_getAttribute(SlotArray_141943cb0* array, void* co
 }
 }   // namespace f4m_141943cb0
 
-// @f4 0x141943e30
-// hkXmlParser::hkXmlParser   hkxmlparser.cpp:246
-namespace f4m_141943e40 {
-extern const char DAT_142de0a18;
-
-struct XmlParserSubObject_141943e40 {
-    uint8_t unk00;                            
-};
-
-struct XmlParserObject_141943e40 {
-    const void* vtable;                       
-    uint32_t flags;                           
-    uint8_t unk0c[4];                         
-    uint64_t* pointer10;                      
-    uint32_t words[2];                        
-    XmlParserSubObject_141943e40 subObject;   
-};
-
-void hkStringPtr_ctor(XmlParserSubObject_141943e40* subObject);
-
-static inline void ClearWord_141943e40(uint32_t* word, uint32_t value)
-{
-    *word = value;
-}
-
-XmlParserObject_141943e40* hkXmlParser_ctor(XmlParserObject_141943e40* object)
-{
-    object->flags = 0xffff0001u;
-    const void** vtableSlot = &object->vtable;
-    *vtableSlot = (const void*)&DAT_142de0a18;
-    ClearWord_141943e40(&object->words[1], 0x80000000u);
-    object->pointer10 = 0;
-    ClearWord_141943e40(&object->words[0], 0);
-    hkStringPtr_ctor(&object->subObject);
-    return object;
-}
-}   // namespace f4m_141943e40
-
 // @f4 0x1419445a0
 // hkXmlParser::putBack   hkxmlparser.cpp:500
 namespace f4m_1419445b0 {
@@ -1087,42 +1049,6 @@ hkObj* target_141945d60(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141945d60
-
-// @f4 0x141945db0
-// hkXmlParser::`scalar deleting destructor'
-namespace f4m_141945dc0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkXmlParser_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141945dc0(hkObj* self, uint32_t flags) {
-    hkXmlParser_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141945dc0
 
 // @f4 0x141945fc0
 // hkTree<hkRefPtr<hkXmlParser::Node> >::appendChild   hktree.inl:33

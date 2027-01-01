@@ -4,19 +4,28 @@ class __declspec(dllexport) BGSPackageDataObjectList;
 class __declspec(dllexport) ObjectListItem;
 class __declspec(dllexport) AIWorldLocationContext;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/aiprocess.h"
 #include "shared/ai/bgspackagedataobjectlist.h"
+#include "shared/ai/bgstypeditem.h"
 #include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/misc/lipsynchanimdb.h"
 #ifdef BETAVERSION
 #include "shared/ai/bgspackagedataobjectlist.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"

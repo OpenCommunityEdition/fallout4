@@ -1,12 +1,5 @@
 {
 "2": {
-"?hkStopwatch_divide64@f4m_141a77310@@YAX_K0@Z": "?divide64@hkStopwatch@@KAM_K0@Z",
-"?hkStopwatch_divide64@f4m_141a77340@@YAM_J0@Z": "?divide64@hkStopwatch@@KAM_K0@Z",
-"?hkStopwatch_getTickCounter@f4m_141a772f0@@YAXXZ": "?getTickCounter@hkStopwatch@@SA_KXZ",
-"?hkStopwatch_getTicksPerSecond@f4m_141a77300@@YAXXZ": "?getTicksPerSecond@hkStopwatch@@SA_KXZ",
-"?hkStopwatch_secondsFromTicks@f4m_141a77310@@YAX_K@Z": "?secondsFromTicks@hkStopwatch@@SAM_K@Z",
-"?hkSystemClock_getTickCounter@f4m_141a772f0@@YAXXZ": "?getTickCounter@hkSystemClock@@YA_KXZ",
-"?hkSystemClock_getTicksPerSecond@f4m_141a77300@@YAXXZ": "?getTicksPerSecond@hkSystemClock@@YA_KXZ",
-"?hkSystemClock_getTicksPerSecond@f4m_141a77310@@YA_KXZ": "?getTicksPerSecond@hkSystemClock@@YA_KXZ"
+"?hkStopwatch_divide64@f4m_141a77340@@YAM_J0@Z": "?divide64@hkStopwatch@@KAM_K0@Z"
 }
 }

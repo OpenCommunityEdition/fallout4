@@ -4,32 +4,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1413a8250
-// GameScript::BindBGSHazardTypeToScript   bgsbgshazardbindings.cpp:18
-namespace f4m_1413a8260 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 52 as "Hazard".  src: STRING "Hazard"
-void GameScript_BindBGSHazardTypeToScript(Holder* holder)
-{
-    holder->sink->Report(52, "Hazard");
-}
-}   // namespace f4m_1413a8260
-
 // @f4 0x142ad6af0
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad6b00 {

@@ -1,18 +1,27 @@
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nilightdimmercontroller.h"
+#include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
 NiLightDimmerController::NiLightDimmerController() {
 }
 
+NiLightDimmerController::~NiLightDimmerController() {
+}
+
 bool NiLightDimmerController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
     if (pkTarget) {
-        const NiRTTI * pkTmp = pkTarget->GetRTTI();
+        const NiRTTI *pkTmp = pkTarget->GetRTTI();
         if (pkTmp) {
             do {
                 if (pkTmp == &NiLight::ms_RTTI)
@@ -24,13 +33,18 @@ bool NiLightDimmerController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) c
     return false;
 }
 
+void NiLightDimmerController::GetTargetFloatValue(float &fValue) {
+    if (m_pkTarget)
+        fValue = static_cast<NiLight *>(m_pkTarget)->GetDimmer();
+}
+
 void NiLightDimmerController::CopyMembers(NiLightDimmerController *pkDest, NiCloningProcess &kCloning) {
     NiFloatInterpController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiLightDimmerController {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiLightDimmerController::CreateObject();
 }
 

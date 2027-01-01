@@ -1,13 +1,4 @@
 {
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af13e0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af1400@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
 "3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?DAT_142e1f7e8@@3EA": "??_7NiTransformData@@6B@",
@@ -21,7 +12,6 @@
 "?DAT_145c0b3c0@f4m_141c2f480@@3PAP6AXPEAX@ZA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA+0x60",
 "?DAT_145c0b3c0@f4m_141c2fa20@@3PAEA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA+0x60",
 "?DAT_145c0b5d0@f4m_141c2fb80@@3PAPEAXA": "?ms_saves@NiAnimationKey@@1PAP6AXAEAVNiStream@@PEAV1@I@ZA+0x30",
-"?DAT_145c0b600@f4m_141c2fb90@@3PAPEAXA": "?ms_saves@NiAnimationKey@@1PAP6AXAEAVNiStream@@PEAV1@I@ZA+0x60",
 "?DAT_145c0b7e6@f4m_141c2f560@@3QBEB": "?ms_keysizes@NiAnimationKey@@1PAEA+0x6",
 "?DAT_145c0b7e6@f4m_141c2f600@@3PAEA": "?ms_keysizes@NiAnimationKey@@1PAEA+0x6",
 "?DAT_145c0b7ec@f4m_141c2f480@@3PAEA": "?ms_keysizes@NiAnimationKey@@1PAEA+0xc",
@@ -42,7 +32,6 @@
 "?NiObject_ms_RTTI@f4m_142af13c0@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiPosKey_GetSaveFunction@f4m_141c2fb80@@YAPEAXH@Z": "?GetSaveFunction@NiPosKey@@SAP6AXAEAVNiStream@@PEAVNiAnimationKey@@I@ZW4KeyType@3@@Z",
 "?NiRTTI_ctor@f4m_142af13c0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiRotKey_GetSaveFunction@f4m_141c2fb90@@YAPEAXH@Z": "?GetSaveFunction@NiRotKey@@SAP6AXAEAVNiStream@@PEAVNiAnimationKey@@I@ZW4KeyType@3@@Z",
 "?NiTransformData_CleanRotAnim@f4m_141c2fa20@@YAX_J0_KH@Z": "?CleanRotAnim@NiTransformData@@IEAAXPEAVNiRotKey@@IW4KeyType@NiAnimationKey@@@Z",
 "?NiTransformData_GetSequenceData@f4m_141c2f840@@YAXPEAEMM0@Z": "?GetSequenceData@NiTransformData@@QEAAXMMAEAV?$NiPointer@VNiTransformData@@@@@Z",
 "?NiTransformData_ReplacePosAnim@TypedStorage@f4m_141c2f560@@QEAAXPEAXIH@Z": "?ReplacePosAnim@NiTransformData@@QEAAXPEAVNiPosKey@@IW4KeyType@NiAnimationKey@@@Z",

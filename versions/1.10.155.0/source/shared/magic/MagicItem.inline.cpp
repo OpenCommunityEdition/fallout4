@@ -11,17 +11,22 @@ class __declspec(dllexport) MagicItem;
 class __declspec(dllexport) EffectItem;
 class __declspec(dllexport) EffectSetting;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsresource/bsresourceutil.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
@@ -32,6 +37,7 @@ class __declspec(dllexport) EffectSetting;
 #include "shared/magic/effectitem.h"
 #include "shared/magic/effectsetting.h"
 #include "shared/magic/magicitem.h"
+#include "shared/magic/magicitem.local.h"
 #include "shared/magic/magicitemfindfunctor.h"
 #include "shared/magic/magicitemfindkeywordfunctor.h"
 #include "shared/magic/magicitemtraversalfunctor.h"
@@ -43,6 +49,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::BSAutoQueuedResourceCollection(QueuedMagicItem *);
+template BSTSmartPointer<AnimationSystemUtils::TESModelAndAnimationHandles, ::BSTSmartPointerGamebryoRefCount>::BSTSmartPointer(QueuedMagicItem *);
 template void BSTArray<EffectItem *, BSTArrayHeapAllocator>::ConstructItems<EffectItem *const &>(unsigned int, unsigned int, EffectItem *const &);
 template BSContainer::ForEachResult BSTArray<EffectItem *, BSTArrayHeapAllocator>::ForEach<MagicItemTraversalFunctor>(MagicItemTraversalFunctor &) const;
 template bool BSResource::QBusy<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> const &);

@@ -168,67 +168,6 @@ void Object_14250e300::BSNavmeshInfo_dtor()
 }
 }   // namespace f4m_14250e300
 
-// @f4 0x14250ed00
-// BSNavmeshInfo::FixupNumericIDs   bsnavmeshinfo.cpp:250
-namespace f4m_14250ed10 {
-class Visitor_14250ed10
-{
-public:
-    virtual void unk00();
-    virtual void unk08(void* value);
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* context);
-    virtual void unk28(void* context);
-};
-
-class Item_14250ed10
-{
-public:
-    virtual void unk00();
-    virtual void unk08(void* context);
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28(void* context);
-};
-
-struct Owner_14250ed10
-{
-    uint8_t unk00[0x10];
-    Item_14250ed10** items;      
-    uint32_t* values;            
-    uint8_t unk20[0x18];
-    uint16_t itemCount;          
-    uint16_t valueCount;         
-    uint8_t unk3e[0x12];
-    Visitor_14250ed10* tail;     
-};
-
-void BSNavmeshInfo_FixupNumericIDs(Owner_14250ed10* owner, Visitor_14250ed10* visitor)
-{
-    visitor->unk08(owner);
-
-    uint32_t valueCount = owner->valueCount;
-    uint32_t* value = owner->values;
-    for (uint32_t i = 0; i < valueCount; ++i)
-    {
-        visitor->unk08(value);
-        ++value;
-    }
-
-    uint32_t itemCount = owner->itemCount;
-    Item_14250ed10** item = owner->items;
-    for (uint32_t i = 0; i < itemCount; ++i)
-    {
-        (*item)->unk28(visitor);
-        ++item;
-    }
-
-    owner->tail->unk20(visitor);
-}
-}   // namespace f4m_14250ed10
-
 // @f4 0x14250eda0
 // BSNavmeshInfo::GetNavMesh   bsnavmeshinfo.cpp:97
 namespace f4m_14250edb0 {
@@ -256,37 +195,6 @@ bool BSNavmeshInfo_GetNavMesh(const char* object, Counted_14250edb0** out)
     return *out != 0;
 }
 }   // namespace f4m_14250edb0
-
-// @f4 0x14250edf0
-// BSNavmeshInfo::GetNavMesh   bsnavmeshinfo.cpp:109
-namespace f4m_14250ee00 {
-// Copies the object's pointer at offset 0x40 into *out and answers whether it is set.
-bool BSNavmeshInfo_GetNavMesh_2(char* object, void** out)
-{
-    *out = *reinterpret_cast<void**>(object + 0x40);
-    return *reinterpret_cast<void**>(object + 0x40) != 0;
-}
-}   // namespace f4m_14250ee00
-
-// @f4 0x14250ee10
-// BSNavmeshInfo::SetNavMesh   bsnavmeshinfo.cpp:120
-namespace f4m_14250ee20 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void BSNavmeshInfo_SetNavMesh(UnkObject* self, void* value) {
-    self->unk40 = value;
-}
-}   // namespace f4m_14250ee20
 
 // @f4 0x14250ee20
 // BSNavmeshInfo::GetBounds   bsnavmeshinfo.cpp:65

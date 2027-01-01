@@ -44,53 +44,6 @@ void AnimationSpeedInformationSingleton_KillSDM()
 }
 }   // namespace f4m_14164aec0
 
-// @f4 0x14164aee0
-// AnimationSpeedInformationSingleton::GetAnimationSpeedInformationDataRelativePath   animationspeedinformationsingleton.cpp:172
-namespace f4m_14164aef0 {
-// src: reasoned name
-
-extern unsigned char AnimationSpeedInformationRelativePathSC[];
-
-void* AnimationSpeedInformationSingleton_GetAnimationSpeedInformationDataRelativePath()
-{
-    return AnimationSpeedInformationRelativePathSC;
-}
-}   // namespace f4m_14164aef0
-
-// @f4 0x14164aef0
-// AnimationSpeedInformationSingleton::AnimationSpeedInformationDBDataType   animationspeedinformationsingleton.cpp:179
-namespace f4m_14164af00 {
-extern char AnimationSpeedInformationDBDataNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType() const;
-};
-
-const void* BGSProcedureRangeExecState::AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType() const
-{
-    return &AnimationSpeedInformationDBDataNameSC_f;
-}
-}   // namespace f4m_14164af00
-
-// @f4 0x14164af00
-// AnimationSpeedInformationSingleton::GetSpeedInformationForSubgraph   animationspeedinformationsingleton.cpp:186
-namespace f4m_14164af10 {
-extern void* DAT_145b02ec0;
-void* AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(void* manager, void* argument);
-
-void* AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(void* argument)
-{
-    void* manager = DAT_145b02ec0;
-    if (manager != NULL)
-    {
-        return AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(manager, argument);
-    }
-    return NULL;
-}
-}   // namespace f4m_14164af10
-
 // @f4 0x14164af20
 // AnimationSpeedInformationSingleton::QueueSpeedInformationForSubgraph   animationspeedinformationsingleton.cpp:194
 namespace f4m_14164af30 {
@@ -129,91 +82,6 @@ void AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph(const u
     BShkbHkxDB_QueuedHandles_AddRequest(object, path.c_str(), 0, &AnimationSpeedInformationDBDataNameSC_f);
 }
 }   // namespace f4m_14164af30
-
-// @f4 0x14164afe0
-// <lambda_b83431ba2a7e7e4dcb89964fac124dc7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14164aff0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_b83431ba_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_14164aff0
-
-// @f4 0x14164b070
-// <lambda_319ea9fa89333d332d012e157c6a3efa>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14164b080 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_319ea9fa_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14164b080
-
-// @f4 0x14164b0c0
-// <lambda_319ea9fa89333d332d012e157c6a3efa>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14164b0d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_319ea9fa(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14164b0d0
 
 // @f4 0x14164b6e0
 // AnimationSpeedInformationHelperSingleton::AnimationSpeedInformationHelperSingleton   animationspeedinformationsingleton.cpp:34
@@ -386,104 +254,6 @@ AnimationSpeedInformationHelperSingleton::AnimationSpeedInformationHelperSinglet
 }
 }   // namespace f4m_14164b6f0
 
-// @f4 0x14164ba70
-// AnimationSpeedInformationDBData::~AnimationSpeedInformationDBData   animationspeedinformationsingleton.cpp:114
-namespace f4m_14164ba80 {
-struct Object2_14164ba80;
-
-extern void* DAT_145b02ec0;
-extern void* DAT_142dbf2f0[];
-void AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(void* registry, void* key);
-void BSAnimationDBData_dtor(Object2_14164ba80* self);
-void* AnimationSpeedInformation_dtor(void* member);
-
-struct Object2_14164ba80 {
-    void* vtable;
-    uint8_t unk08[0x30];
-    void* registryKey;
-};
-
-void* AnimationSpeedInformationDBData_dtor(Object2_14164ba80* self)
-{
-    self->vtable = DAT_142dbf2f0;
-    if (DAT_145b02ec0 != 0 && self->registryKey != 0)
-        AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(DAT_145b02ec0, &self->registryKey);
-    BSAnimationDBData_dtor(self);
-    return AnimationSpeedInformation_dtor(&self->unk08);
-}
-}   // namespace f4m_14164ba80
-
-// @f4 0x14164bac0
-// AnimationSpeedInformationHelperSingleton::~AnimationSpeedInformationHelperSingleton   animationspeedinformationsingleton.cpp:44
-namespace f4m_14164bad0 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-};
-
-extern unsigned __int64 DAT_145b02ec0;
-unsigned __int64 BSTScatterTableBase_dtor(void*);
-
-void AnimationSpeedInformationHelperSingleton_dtor(Object* apThis)
-{
-	unsigned __int64 r0 = BSTScatterTableBase_dtor(&apThis->k10);
-	unsigned __int64 v0 = r0;
-	DAT_145b02ec0 = 0;
-}
-}   // namespace f4m_14164bad0
-
-// @f4 0x14164bc30
-// AnimationSpeedInformationDBData::`scalar deleting destructor'
-namespace f4m_14164bc40 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x2f];
-    void* m38; // +0x38
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142dbf2f0[];
-extern unsigned char DAT_1438cc980[];
-extern void* DAT_145b02ec0;
-void* BSAnimationDBData_dtor(void*);
-void* AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(void*, void*);
-void* AnimationSpeedInformation_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* AnimationSpeedInformationDBData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142dbf2f0;
-    if (DAT_145b02ec0 != 0 && apArg1->m38 != 0)
-    {
-        AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(DAT_145b02ec0, &apArg1->m38);
-    }
-    BSAnimationDBData_dtor(apArg1);
-    AnimationSpeedInformation_dtor(&apArg1->m8);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14164bc40
-
 // @f4 0x14164bcc0
 // AnimationSpeedInformationHelperSingleton::`scalar deleting destructor'
 namespace f4m_14164bcd0 {
@@ -549,23 +319,6 @@ void BSTSingletonSDMOpStaticBuffer_Destroy(Object* apThis)
 	DAT_145b02ec0 = 0;
 }
 }   // namespace f4m_14164c030
-
-// @f4 0x14164c160
-// AnimationSpeedInformationDBData::GetDBDataTypeImpl   animationspeedinformationsingleton.cpp:123
-namespace f4m_14164c170 {
-extern char AnimationSpeedInformationDBDataNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* AnimationSpeedInformationDBData_GetDBDataTypeImpl() const;
-};
-
-const void* BGSProcedureRangeExecState::AnimationSpeedInformationDBData_GetDBDataTypeImpl() const
-{
-    return &AnimationSpeedInformationDBDataNameSC_f;
-}
-}   // namespace f4m_14164c170
 
 // @f4 0x14164c1d0
 // AnimationSpeedInformationHelperSingleton::GetSpeedInformationForSubgraph   animationspeedinformationsingleton.cpp:49
@@ -698,19 +451,6 @@ void BSTSingletonSDMBase_KillSDM()
 }
 }   // namespace f4m_14164c390
 
-// @f4 0x142ae07b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ae07c0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ae07c0
-
 // @f4 0x142ae07c0
 // `anonymous namespace'::`dynamic initializer for 'AnimationSpeedInformationDBDataNameSC''   animationspeedinformationsingleton.cpp:28
 namespace f4m_142ae07d0 {
@@ -805,16 +545,6 @@ void init_registerAnimationSpeedInformationDBData(void)
     atexit((void (*)())v1088);
 }
 }   // namespace f4m_142ae0870
-
-// @f4 0x142bfc460
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bfc470 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfc470
 
 // @f4 0x142bfc470
 // `anonymous namespace'::`dynamic atexit destructor for 'AnimationSpeedInformationDBDataNameSC''

@@ -16,6 +16,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/havok/havokstream.h"
+#include "shared/misc/handletypes.h"
 #include "shared/tempeffects/bsdismember.h"
 #include "shared/tempeffects/bsdismember.local.h"
 
@@ -30,4 +31,3 @@ template void BSTArray<NiNode *, BSScrapArrayAllocator>::ConstructItems<NiNode *
 template void BSTArray<BSDismember::SeveredLimbData, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<BSDismember::SeveredLimbData const &>(unsigned int, unsigned int, BSDismember::SeveredLimbData const &);
 template void BSTArray<NiPointer<BSSubIndexTriShape>, BSTArrayHeapAllocator>::ConstructItems<BSSubIndexTriShape *>(unsigned int, unsigned int, BSSubIndexTriShape *);
 template void BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::CopyTo<BSTObjectArenaHeapAlloc, 16>(BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaHeapAlloc, 16> &) const;
-template bool BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, NiPointer<bhkNPCollisionObject> const &, NiPointer<bhkNPCollisionObject> const &, BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);

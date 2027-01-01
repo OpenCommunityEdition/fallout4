@@ -1,7 +1,52 @@
+#include <intrin.h>
 #include <math.h>
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/irendererresourcemanager.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niparticles.h"
+#include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+NiParticles::NiParticles(NiParticlesData *pModelData) {
+    m_spModelData = 0;
+    sFarFadeBegin = 0;
+    sFarFadeEnd = 0;
+    sNearFadeBegin = 0;
+    sNearFadeEnd = 0;
+    m_spModelData = pModelData;
+    m_uFlags.SetBit(true, 0x400000000);
+    ucType = 1;
+    SetVertexDesc(0x840200002000031);
+}
+
+NiParticles::NiParticles() {
+    m_spModelData = 0;
+    sFarFadeBegin = 0;
+    sFarFadeEnd = 0;
+    sNearFadeBegin = 0;
+    sNearFadeEnd = 0;
+    m_uFlags.SetBit(true, 0x400000000);
+    ucType = 1;
+    SetVertexDesc(0x840200002000031);
+}
+
+void NiParticles::CopyMembers(NiParticles *pDest, NiCloningProcess &kCloning) {
+    BSGeometry::CopyMembers(pDest, kCloning);
+    pDest->sFarFadeBegin = sFarFadeBegin;
+    pDest->sFarFadeEnd = sFarFadeEnd;
+    pDest->sNearFadeBegin = sNearFadeBegin;
+    pDest->sNearFadeEnd = sNearFadeEnd;
+    if (pDest->QRendererData())
+        IRendererResourceManager::pInstance->DecRefParticleShape(pDest->QRendererData());
+    if (QRendererData()) {
+        IRendererResourceManager::pInstance->IncRefParticleShape(QRendererData());
+        pDest->SetRendererData(QRendererData());
+    }
+}
 
 namespace CreateNS_NiParticles {
 
@@ -11,7 +56,36 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiParticles
 
-NiParticles * NiParticles::IsParticlesGeom() {
+bool NiParticles::RegisterStreamables(NiStream &stream) {
+    m_spModelData->RegisterStreamables(stream);
+    return BSGeometry::RegisterStreamables(stream);
+}
+
+bool NiParticles::IsEqual(NiObject *pObject) {
+    return BSGeometry::IsEqual(pObject);
+}
+
+void NiParticles::RecordParticleUpdate(unsigned int auiUpdateCount) {
+    if (auiUpdateCount) {
+        unsigned int uiPrevCount;
+        do {
+            uiPrevCount = uiParticlesUpdatedThisFrameS;
+        } while (BSAtomicCompareExchange(reinterpret_cast<int *>(&uiParticlesUpdatedThisFrameS), uiPrevCount,
+            uiPrevCount + auiUpdateCount) != uiPrevCount);
+    }
+}
+
+void NiParticles::UpdateGlobalEmissionScale(unsigned int uiMaxDesiredParticles) {
+    long accumulatedCount = BSAtomicAssign(uiParticlesUpdatedThisFrameS, 0);
+    if (accumulatedCount > uiMaxDesiredParticles) {
+        float ratio = static_cast<float>(uiMaxDesiredParticles) / static_cast<unsigned int>(accumulatedCount);
+        fGlobalEmissionScaleS = ratio * ratio;
+    } else {
+        fGlobalEmissionScaleS = 1.0f;
+    }
+}
+
+NiParticles *NiParticles::IsParticlesGeom() {
     return this;
 }
 

@@ -258,21 +258,6 @@ hkBool hkMatrixfNm::isIdentity(hkReal threshold) const
 }
 }   // namespace f4m_1418c8fd0
 
-// @f4 0x1418c9100
-// hkMatrixfNm::setSize   hkmatrixfnm.cpp:52
-namespace f4m_1418c9110 {
-extern void hkMatrixfNm_setSize(void);
-
-void hkMatrixfNm_setSize_2(int64_t argument1,int argument2,int argument3)
-{
-  if ((argument3 == *(int *)(argument1 + 0x14)) && (argument2 == *(int *)(argument1 + 0x10))) {
-    return;
-  }
-  hkMatrixfNm_setSize();
-  return;
-}
-}   // namespace f4m_1418c9110
-
 // @f4 0x1418c9220
 // hkMatrixfNm::isSymmetric   hkmatrixfnm.cpp:817
 namespace f4m_1418c9230 {
@@ -1446,10 +1431,3 @@ void hkMatrixfNm::_setValues(int numRows, int numCols, const hkReal* v, hkVector
     }
 }
 }   // namespace f4m_1418ca960
-
-// @f4 0x1418cac60
-// hkMatrixfNm::operator=   hkmatrixfnm.h:42
-namespace f4m_1418cac70 {
-// src: PC_PDB_2019 0x1418cac70
-void (hkMatrixfNm::*g_target)(hkMatrixfNm const&)=&hkMatrixfNm::operator=;
-}   // namespace f4m_1418cac70

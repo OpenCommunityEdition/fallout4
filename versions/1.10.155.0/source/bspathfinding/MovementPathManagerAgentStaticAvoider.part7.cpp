@@ -66,67 +66,6 @@ Object* MovementPathManagerAgentStaticAvoider_ctor(Object* apThis)
 }
 }   // namespace f4m_14252e1a0
 
-// @f4 0x14252e340
-// MovementPathManagerAgentStaticAvoider::GetAgentType   movementpathmanageragentstaticavoider.cpp:102
-namespace f4m_14252e350 {
-extern int DAT_1465949a0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementPathManagerAgentStaticAvoider_GetAgentType()
-{
-    if ((DAT_1465949a0 & 1) == 0)
-    {
-        DAT_1465949a0 = DAT_1465949a0 | 1;
-        BSFixedString_ctor(typeString_f, "Static Avoider");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_14252e350
-
-// @f4 0x14252e3a0
-// MovementPathManagerAgentStaticAvoider::QClassAgentType   movementpathmanageragentstaticavoider.cpp:110
-namespace f4m_14252e3b0 {
-extern int DAT_1465949a0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementPathManagerAgentStaticAvoider_QClassAgentType()
-{
-    if ((DAT_1465949a0 & 1) == 0)
-    {
-        DAT_1465949a0 = DAT_1465949a0 | 1;
-        BSFixedString_ctor(typeString_f, "Static Avoider");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_14252e3b0
-
-// @f4 0x14252e400
-// MovementPathManagerAgentStaticAvoider::GetAgentSaveType   movementpathmanageragentstaticavoider.cpp:119
-namespace f4m_14252e410 {
-unsigned char MovementPathManagerAgentStaticAvoider_GetAgentSaveType()
-{
-    return 18;
-}
-}   // namespace f4m_14252e410
-
-// @f4 0x14252e410
-// MovementPathManagerAgentStaticAvoider::QClassAgentSaveType   movementpathmanageragentstaticavoider.cpp:127
-namespace f4m_14252e420 {
-// Returns a small constant tag.
-unsigned char MovementPathManagerAgentStaticAvoider_QClassAgentSaveType()
-{
-    return 0x12;
-}
-}   // namespace f4m_14252e420
-
 // @f4 0x14252e420
 // MovementPathManagerAgentStaticAvoider::Activate   movementpathmanageragentstaticavoider.cpp:173
 namespace f4m_14252e430 {
@@ -145,31 +84,6 @@ void MovementPathManagerAgentStaticAvoider_Activate(MovementPathManagerAgentStat
     *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<Source_14252e430**>(bytes + 0x10))->GetValue();
 }
 }   // namespace f4m_14252e430
-
-// @f4 0x14252e450
-// MovementPathManagerAgentStaticAvoider::Init   movementpathmanageragentstaticavoider.cpp:183
-namespace f4m_14252e460 {
-class FUN_14252e460_Interface
-{
-public:
-    virtual void Unk00();
-    virtual void Run(); // 0x08
-};
-
-// Reasoned: forwards to the interface member at 0x28.
-struct FUN_14252e460_Owner
-{
-    void MovementPathManagerAgentStaticAvoider_Init();
-
-    uint8_t           unk00[0x28];
-    FUN_14252e460_Interface part; // 0x28
-};
-
-void FUN_14252e460_Owner::MovementPathManagerAgentStaticAvoider_Init()
-{
-    part.Run();
-}
-}   // namespace f4m_14252e460
 
 // @f4 0x14252e470
 // MovementPathManagerAgentStaticAvoider::RegisterWithController   movementpathmanageragentstaticavoider.cpp:135
@@ -194,35 +108,6 @@ void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathMa
     (*reinterpret_cast<Registry_14252e480**>(bytes + 0x38))->Find(&IMovementSetStaticAvoider_TypeString, bytes + 0x28);
 }
 }   // namespace f4m_14252e480
-
-// @f4 0x14252e4c0
-// MovementPathManagerAgentStaticAvoider::UnregisterWithController   movementpathmanageragentstaticavoider.cpp:148
-namespace f4m_14252e4d0 {
-class MovementPathManagerAgentStaticAvoider;
-
-extern const void* IMovementQueryStaticAvoider_TypeString;  // an interface id
-extern const void* IMovementSetStaticAvoider_TypeString;  // an interface id
-
-struct Registry_14252e4d0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Remove(const void* const* id);
-};
-
-// src: RTTI (slot 10 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Withdraws
-// its two interfaces from the registry kept at +0x38 and forgets the registry.
-void MovementPathManagerAgentStaticAvoider_UnregisterWithController(MovementPathManagerAgentStaticAvoider* object)
-{
-    Registry_14252e4d0*& registry = *reinterpret_cast<Registry_14252e4d0**>(reinterpret_cast<char*>(object) + 0x38);
-    if (registry) {
-        registry->Remove(&IMovementQueryStaticAvoider_TypeString);
-        registry->Remove(&IMovementSetStaticAvoider_TypeString);
-        registry = 0;
-    }
-}
-}   // namespace f4m_14252e4d0
 
 // @f4 0x14252e510
 // MovementPathManagerAgentStaticAvoider::SetNewPath   movementpathmanageragentstaticavoider.cpp:196
@@ -748,42 +633,6 @@ void init_TypeString()
 }
 }   // namespace f4m_142b3bc20
 
-// @f4 0x142b3bf70
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3bf80 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3bf80
-
-// @f4 0x142b3bf90
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3bfa0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3bfa0
-
-// @f4 0x142b3bfb0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3bfc0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3bfc0
-
 // @f4 0x142c02e30
 // `dynamic atexit destructor for 'IMovementQueryStaticAvoider::TypeString''
 namespace f4m_142c02e40 {
@@ -819,14 +668,3 @@ void destroy_autoRegisterMovementPathManagerAgentStaticAvoider()
     DAT_146594980 = &DAT_142c69048;
 }
 }   // namespace f4m_142c02e60
-
-// @f4 0x142c03020
-// `MovementPathManagerAgentStaticAvoider::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03030 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03030

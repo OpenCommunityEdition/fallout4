@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSSystemFileStreamer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSSystemFileStreamer { struct __declspec(dllexport) AsyncParams; }
+namespace BSSystemFileStreamer { struct __declspec(dllexport) ID; }
 class __declspec(dllexport) BSSystemFile;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstintrusiverbtree.h"

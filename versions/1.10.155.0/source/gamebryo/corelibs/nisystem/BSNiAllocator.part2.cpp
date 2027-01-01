@@ -4,51 +4,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141b3f460
-// BSNiAllocator::Allocate   bsniallocator.cpp:33
-namespace f4m_141b3f470 {
-// The global heap and its singleton state (2 = initialised).
-extern char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
-// The CRT memset linked into the game.
-void memset_f(void* destination, int value, size_t size);
-
-inline void EnsureHeap141b3f470()
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-}
-
-// Stand-in for BSNiAllocator.
-struct NiAllocator141b3f470 {
-    void* BSNiAllocator_Allocate(size_t& size, uint32_t& alignment, uint32_t eventType);
-};
-
-// src: RTTI - BSNiAllocator, virtual function slot 1 (Allocate): zeroed memory from the game heap, aligned for
-// aligned-allocation events (7).
-void* NiAllocator141b3f470::BSNiAllocator_Allocate(size_t& size, uint32_t& alignment, uint32_t eventType)
-{
-    void* memory;
-    if (eventType == 7)
-    {
-        EnsureHeap141b3f470();
-        memory = MemoryManager_Allocate(DAT_1438cc980, size, alignment, true);
-    }
-    else
-    {
-        EnsureHeap141b3f470();
-        memory = MemoryManager_Allocate(DAT_1438cc980, size, 0, false);
-    }
-    memset_f(memory, 0, size);
-    return memory;
-}
-}   // namespace f4m_141b3f470
-
 // @f4 0x141b3f4f0
 // BSNiAllocator::Deallocate   bsniallocator.cpp:60
 namespace f4m_141b3f500 {
@@ -176,43 +131,6 @@ void* BSNiAllocator::Reallocate(void* pvMemory, unsigned __int64& stSizeInBytes,
     return MemoryManager::Instance().Reallocate(pvMemory, stSizeInBytes, 0, false);
 }
 }   // namespace f4m_141b3f570
-
-// @f4 0x141b3f600
-// BSNiAllocator::AllocateExternal   bsniallocator.cpp:102
-namespace f4m_141b3f610 {
-// The engine memory manager and its one-time-init state.  src: reasoned name
-extern "C" uint8_t DAT_1438cc980[];
-extern "C" uint32_t DAT_1438cce00;
-
-// Brings the memory manager up the first time it is used.  src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-
-// Allocates a block from the memory manager.  src: reasoned name
-extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-// src: reasoned name — allocates a zeroed block for the caller, aligned for the
-// aligned-allocation request type.
-void* BSNiAllocator_AllocateExternal(void* unused, size_t* pSize, uint32_t* pAlignment, uint32_t type)
-{
-    void* memory;
-
-    if (type == 0xd)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        memory = MemoryManager_Allocate(DAT_1438cc980, *pSize, *pAlignment, true);
-    }
-    else
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        memory = MemoryManager_Allocate(DAT_1438cc980, *pSize, 0, false);
-    }
-
-    memset(memory, 0, *pSize);
-    return memory;
-}
-}   // namespace f4m_141b3f610
 
 // @f4 0x141b3f690
 // BSNiAllocator::DeallocateExternal   bsniallocator.cpp:129

@@ -7,164 +7,6 @@
 #include <intrin.h>
 #include <type_traits>
 
-// @f4 0x1425389e0
-// MovementMessageJump::MovementMessageJump   movementmessagejump.cpp:36
-namespace f4m_1425389f0 {
-// src: RTTI (MovementMessage subclasses; the word at +08 is a reference count)
-struct BSIntrusiveRefCounted
-{
-    uint32_t refCount;   // 08
-
-    BSIntrusiveRefCounted() : refCount(0) {}
-};
-
-// src: RTTI
-class MovementMessage : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~MovementMessage();
-};
-
-// src: RTTI
-class IPathFollowerAction
-{
-public:
-    virtual ~IPathFollowerAction();
-};
-
-// src: RTTI
-class MovementMessageJump : public MovementMessage, public IPathFollowerAction
-{
-public:
-    MovementMessageJump();
-    explicit MovementMessageJump(float height);
-
-    float height;   // 18
-};
-
-MovementMessageJump::MovementMessageJump() : height(0)
-{
-}
-}   // namespace f4m_1425389f0
-
-// @f4 0x142538a10
-// MovementMessageJump::MovementMessageJump   movementmessagejump.cpp:43
-namespace f4m_142538a20 {
-// src: RTTI (MovementMessage subclasses; the word at +08 is a reference count)
-struct BSIntrusiveRefCounted
-{
-    uint32_t refCount;   // 08
-
-    BSIntrusiveRefCounted() : refCount(0) {}
-};
-
-// src: RTTI
-class MovementMessage : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~MovementMessage();
-};
-
-// src: RTTI
-class IPathFollowerAction
-{
-public:
-    virtual ~IPathFollowerAction();
-};
-
-// src: RTTI
-class MovementMessageJump : public MovementMessage, public IPathFollowerAction
-{
-public:
-    MovementMessageJump();
-    explicit MovementMessageJump(float height);
-
-    float height;   // 18
-};
-
-MovementMessageJump::MovementMessageJump(float height) : height(height)
-{
-}
-}   // namespace f4m_142538a20
-
-// @f4 0x142538a40
-// MovementMessageJump::MovementMessageJump   movementmessagejump.cpp:49
-namespace f4m_142538a50 {
-// src: RTTI. MovementMessageJump is a MovementMessage with an IPathFollowerAction
-// base; the constructor stores the movement message vftables and the jump's float
-// and byte parameters. The plain-data Base sets the shared field8 first; the
-// vtable class (MovementMessage) then gets its vptr, and the derived constructor
-// layers the second base and the jump fields on top.
-//   ??_7MovementMessageJump@@6BMovementMessage@@@  (MovementMessage base vftable)
-//   ??_7MovementMessageJump@@6BIPathFollowerAction@@@  (IPathFollowerAction base vftable)
-class Base
-{
-public:
-    int field8;  // 0x08
-    Base()
-    {
-        field8 = 0;
-    }
-};
-
-class MovementMessage : public Base
-{
-public:
-    int pad0C;  // 0x0C
-    virtual void Placeholder();
-    MovementMessage();
-};
-
-MovementMessage::MovementMessage() : Base()
-{
-}
-
-class IPathFollowerAction
-{
-public:
-    virtual void Placeholder();
-};
-
-class MovementMessageJump : public MovementMessage, public IPathFollowerAction
-{
-public:
-    float jumpHeight;      // 0x18
-    unsigned char flags;   // 0x1C
-
-    MovementMessageJump(float jumpHeight, unsigned char flags);
-};
-
-MovementMessageJump::MovementMessageJump(float jumpHeight, unsigned char flags)
-    : MovementMessage()
-{
-    this->jumpHeight = jumpHeight;
-    this->flags = flags;
-}
-}   // namespace f4m_142538a50
-
-// @f4 0x142538a70
-// MovementMessageJump::~MovementMessageJump   movementmessagejump.cpp:55
-namespace f4m_142538a80 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-};
-extern void* DAT_143033218[];
-extern void* DAT_143033258[];
-void IPathFollowerAction_dtor(void* apThis);
-void MovementMessage_dtor(Object* apThis);
-
-void MovementMessageJump_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_143033218;
-	apThis->pVtable10 = DAT_143033258;
-	IPathFollowerAction_dtor(&apThis->pVtable10);
-	MovementMessage_dtor(apThis);
-}
-}   // namespace f4m_142538a80
-
 // @f4 0x142538ab0
 // MovementMessageJump::GetType   movementmessagejump.cpp:62
 namespace f4m_142538ac0 {
@@ -287,15 +129,6 @@ void MovementMessageJump_Read(Owner* self, Target* target)
 }
 }   // namespace f4m_142538ba0
 
-// @f4 0x142538be0
-// MovementMessageJump::GetPathFollowerActionInterface   movementmessagejump.cpp:97
-namespace f4m_142538bf0 {
-struct Obj {
-    char m_pad[1];
-};
-Obj* MovementMessageJump_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)((char*)self + 0x10) : 0; }
-}   // namespace f4m_142538bf0
-
 // @f4 0x142538c00
 // MovementMessageJump::Prepare   movementmessagejump.cpp:107
 namespace f4m_142538c10 {
@@ -335,44 +168,6 @@ bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float
     return true;
 }
 }   // namespace f4m_142538c10
-
-// @f4 0x1425390b0
-// MovementMessageJump::`scalar deleting destructor'
-namespace f4m_1425390c0 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// MovementMessageJump (src: RTTI)
-struct MovementMessageJump {
-    const void* const* vtable;
-    char unknown08[0x08];
-    const void* const* vtableIPathFollowerAction;
-};
-
-// src: RTTI vtable ??_7MovementMessageJump@@6B@
-extern const void* const DAT_143033218[];
-// src: RTTI vtable ??_7MovementMessageJump@@6BIPathFollowerAction@@@
-extern const void* const DAT_143033258[];
-void IPathFollowerAction_dtor(void* object);
-void MovementMessage_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the MovementMessageJump vtable)
-MovementMessageJump* MovementMessageJump_ScalarDeletingDestructor(MovementMessageJump* object, uint32_t flags)
-{
-    object->vtable = DAT_143033218;
-    object->vtableIPathFollowerAction = DAT_143033258;
-    IPathFollowerAction_dtor(&object->vtableIPathFollowerAction);
-    MovementMessage_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1425390c0
 
 // @f4 0x142539130
 // BSTDerivedCreator<MovementMessageJump,MovementMessage>::Create   bstcreatefactory.h:110
@@ -452,42 +247,6 @@ void init_autoRegisterMovementMessageJump()
     atexit_f(destroy_autoRegisterMovementMessageJump);
 }
 }   // namespace f4m_142b3c790
-
-// @f4 0x142b3c850
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3c860 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3c860
-
-// @f4 0x142b3c870
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3c880 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3c880
-
-// @f4 0x142b3c890
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3c8a0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3c8a0
 
 // @f4 0x142c031f0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementMessageJump''

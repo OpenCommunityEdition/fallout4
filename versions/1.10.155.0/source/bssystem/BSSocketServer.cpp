@@ -2,6 +2,10 @@
 #include "bssystem/bssocket.h"
 #include "bssystem/bssocketserver.h"
 
+BSSocketServer::BSSocketServer() {
+    ServerSocket = 0xffffffffffffffff;
+}
+
 void BSSocketServer::DoDisconnect() {
     shutdown(ServerSocket, 2);
 }

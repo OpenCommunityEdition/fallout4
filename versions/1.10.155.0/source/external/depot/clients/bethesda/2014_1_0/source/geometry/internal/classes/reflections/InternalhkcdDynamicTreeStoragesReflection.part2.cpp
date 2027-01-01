@@ -3,50 +3,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a82ae0
-// hkcdDynamicTree::DynamicStoragePtr::staticClass   internalhkcddynamictreestoragesreflection.cpp:632
-namespace f4m_141a82af0 {
-extern unsigned char hkcdDynamicTreeDynamicStoragePtrClass_f[];
-
-void* hkcdDynamicTree_DynamicStoragePtr_staticClass()
-{
-    return hkcdDynamicTreeDynamicStoragePtrClass_f;
-}
-}   // namespace f4m_141a82af0
-
-// @f4 0x141a82af0
-// hkcdDynamicTree::DynamicStorage32::staticClass   internalhkcddynamictreestoragesreflection.cpp:534
-namespace f4m_141a82b00 {
-extern unsigned char hkcdDynamicTreeDynamicStorage32Class_f[];
-
-void* hkcdDynamicTree_DynamicStorage32_staticClass()
-{
-    return hkcdDynamicTreeDynamicStorage32Class_f;
-}
-}   // namespace f4m_141a82b00
-
-// @f4 0x141a82b00
-// hkcdDynamicTree::DynamicStorage16::staticClass   internalhkcddynamictreestoragesreflection.cpp:485
-namespace f4m_141a82b10 {
-extern unsigned char hkcdDynamicTreeDynamicStorage16Class_f[];
-
-void* hkcdDynamicTree_DynamicStorage16_staticClass()
-{
-    return hkcdDynamicTreeDynamicStorage16Class_f;
-}
-}   // namespace f4m_141a82b10
-
-// @f4 0x141a82b10
-// hkcdDynamicTree::DynamicStorageInt16::staticClass   internalhkcddynamictreestoragesreflection.cpp:583
-namespace f4m_141a82b20 {
-extern unsigned char hkcdDynamicTreeDynamicStorageInt16Class_f[];
-
-void* hkcdDynamicTree_DynamicStorageInt16_staticClass()
-{
-    return hkcdDynamicTreeDynamicStorageInt16Class_f;
-}
-}   // namespace f4m_141a82b20
-
 // @f4 0x141a82b20
 // finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32   internalhkcddynamictreestoragesreflection.cpp:80
 namespace f4m_141a82b30 {

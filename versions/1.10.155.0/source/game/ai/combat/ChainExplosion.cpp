@@ -1,14 +1,30 @@
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/actor.h"
+#include "game/ai/combat/chainexplosion.h"
 #include "game/ai/combat/chainexplosion.local.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/misc/xgamesetting.h"
+
+extern SettingT<GameSettingCollection> fMagicChainExplosionEffectivenessDelta;
+
+namespace {
+
+void ReduceEffectiveness(ChainExplosion &arExplosion) {
+    arExplosion.SetEffectiveness(arExplosion.QEffectiveness() - fMagicChainExplosionEffectivenessDelta.Float());
+}
+
+}  // namespace
 
 SettingT<INISettingCollection> bChainExplosionDebug("bChainExplosionDebug:Combat", false);
 
 namespace {
 
-ActorTargetCheck::ActorTargetCheck(const NiPoint3 &arOrigin, Actor *apCaster, BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> *aphPastTargetsA) : rOrigin(arOrigin), pCaster(apCaster), phPastTargetsA(aphPastTargetsA) {}
+ActorTargetCheck::ActorTargetCheck(const NiPoint3 &arOrigin, Actor *apCaster,
+                                   BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >,
+                                   BSTArrayHeapAllocator> *aphPastTargetsA) : rOrigin(arOrigin), pCaster(apCaster),
+                                   phPastTargetsA(aphPastTargetsA) {}
 
 }  // namespace

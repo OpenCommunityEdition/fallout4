@@ -1,10 +1,8 @@
 {
 "2": {
-"?BSDirectAtCapturePoseModifierClass_f@f4m_141df1080@@3DA": "?BSDirectAtCapturePoseModifierClass@@3VhkClass@@B",
 "?BSDirectAtCapturePoseModifierTypeInfo_f@f4m_142b06c60@@3UhkTypeInfo@1@A": "?BSDirectAtCapturePoseModifierTypeInfo@@3VhkTypeInfo@@B",
 "?BSDirectAtCapturePoseModifier_ctor@f4m_141df1090@@YAXPEAX@Z": "??0BSDirectAtCapturePoseModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSDirectAtCapturePoseModifier_ctor@f4m_141df10c0@@YAXPEAUResult@1@H@Z": "??0BSDirectAtCapturePoseModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?BSDirectAtCapturePoseModifier_staticClass@BGSProcedureRangeExecState@f4m_141df1080@@QEBAPEBXXZ": "?staticClass@BSDirectAtCapturePoseModifier@@SAAEBVhkClass@@XZ",
 "?cleanupLoadedObjectBSDirectAtCapturePoseModifier_f@Object_141df10b0@f4m_141df10b0@@QEAAXXZ": "cleanupLoadedObjectBSDirectAtCapturePoseModifier",
 "?cleanupLoadedObjectBSDirectAtCapturePoseModifier_f@f4m_142b06c60@@YAXPEAX@Z": "cleanupLoadedObjectBSDirectAtCapturePoseModifier",
 "?finishLoadedObjectBSDirectAtCapturePoseModifier_f@f4m_141df1090@@YAXPEAX@Z": "finishLoadedObjectBSDirectAtCapturePoseModifier",

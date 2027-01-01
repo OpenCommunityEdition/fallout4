@@ -1,9 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScaleformManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSResourceStreamParser;
+namespace Scaleform { class __declspec(dllexport) Log; }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) MemoryParams; } }
-namespace Scaleform { class __declspec(dllexport) SysMemMapper; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Translator; } }
+namespace Scaleform { class __declspec(dllexport) SysMemMapper; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBag; } }
 #ifdef BETAVERSION
 namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
@@ -17,6 +18,7 @@ namespace Scaleform { class __declspec(dllexport) RefCountNTSImpl; }
 #include "bsmain/bsresourcestreamparser.h"
 #include "bsmenu/bsscaleformimageloader.h"
 #include "bsmenu/bsscaleformmanager.h"
+#include "bsmenu/bsscaleformmanager.local.h"
 #include "bsmenu/bsscaleformrenderer.h"
 #include "bsmenu/bsscaleformtranslator.h"
 #include "bssystem/bsfixedstring.h"
@@ -28,11 +30,18 @@ namespace Scaleform { class __declspec(dllexport) RefCountNTSImpl; }
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_sysalloc.h"
 #include "scaleform/render/render_matrix2x4.h"
-#include "scaleform/src/gfx/gfx_drawtext.h"
+#include "scaleform/src/kernel/sf_sysalloc.h"
 #ifdef BETAVERSION
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_types2d.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedStringWCS const &, BSFixedStringWCS const &)>(void (&)(BSFixedStringWCS const &, BSFixedStringWCS const &), bool);
 template BSTDefaultScatterTable<BSFixedStringWCS, BSFixedStringWCS>::BSTDefaultScatterTable();
@@ -43,13 +52,16 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStri
 template BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>::BSTScatterTableDefaultHashPolicy();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template BSTSingletonSDM<BSScaleformAllocatorPaged, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<BSScaleformManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSScaleformAllocatorPaged, BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSScaleformManager, BSTSingletonSDMOpStaticBuffer<BSScaleformManager>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSScaleformManager>::BSTSingletonSDMOpStaticBuffer();
 template Scaleform::Ptr<Scaleform::GFx::ASSupport>::Ptr(Scaleform::GFx::ASSupport &);
 template Scaleform::Ptr<BSScaleformImageLoader>::Ptr();
 template Scaleform::Ptr<BSScaleformTranslator>::Ptr(BSScaleformTranslator &);
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::Ptr();
+template Scaleform::Ptr<LoggingDisabler>::Ptr(LoggingDisabler &);
 template Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>::Ptr(Scaleform::GFx::ZlibSupportBase &);
 template Scaleform::RefCountBase<Scaleform::Log, 2>::RefCountBase();
 template BSTDefaultScatterTable<BSFixedStringWCS, BSFixedStringWCS>::~BSTDefaultScatterTable();
@@ -63,37 +75,46 @@ template BSTScatterTableDefaultKVStorage<BSFixedStringWCS, BSFixedStringWCS>::~B
 template BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template BSTSingletonSDM<BSScaleformAllocatorPaged, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDM<BSScaleformManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSScaleformAllocatorPaged, BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMBase<BSTSDMTraits<BSScaleformManager, BSTSingletonSDMOpStaticBuffer<BSScaleformManager>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSScaleformManager>::~BSTSingletonSDMOpStaticBuffer();
 template Scaleform::Ptr<BSScaleformImageLoader>::~Ptr();
 template Scaleform::Ptr<BSScaleformTranslator>::~Ptr();
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::~Ptr();
+template Scaleform::Ptr<LoggingDisabler>::~Ptr();
 template Scaleform::RefCountBase<Scaleform::Log, 2>::~RefCountBase();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 2>::operator new(unsigned __int64);
 template Scaleform::Ptr<BSScaleformImageLoader> const & Scaleform::Ptr<BSScaleformImageLoader>::operator=(BSScaleformImageLoader &);
 template Scaleform::Ptr<BSScaleformImageLoader> const & Scaleform::Ptr<BSScaleformImageLoader>::operator=(BSScaleformImageLoader *);
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager> const & Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator=(Scaleform::GFx::DrawTextManager &);
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager> const & Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator=(Scaleform::Ptr<Scaleform::GFx::DrawTextManager> const &);
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager> const & Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator=(Scaleform::GFx::DrawTextManager *);
 template Scaleform::Ptr<Scaleform::GFx::Movie> const & Scaleform::Ptr<Scaleform::GFx::Movie>::operator=(Scaleform::GFx::Movie &);
 template Scaleform::Ptr<Scaleform::GFx::Movie> const & Scaleform::Ptr<Scaleform::GFx::Movie>::operator=(Scaleform::Ptr<Scaleform::GFx::Movie> const &);
 template Scaleform::Ptr<Scaleform::GFx::MovieDef> const & Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator=(Scaleform::GFx::MovieDef &);
 template Scaleform::Ptr<Scaleform::GFx::MovieDef> const & Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator=(Scaleform::Ptr<Scaleform::GFx::MovieDef> const &);
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator Scaleform::GFx::DrawTextManager *() const;
 template Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator Scaleform::GFx::MovieDef *() const;
 template BSScaleformTranslator * Scaleform::Ptr<BSScaleformTranslator>::operator->() const;
-template Scaleform::GFx::DrawTextManager * Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator->() const;
 template Scaleform::GFx::FontLib * Scaleform::Ptr<Scaleform::GFx::FontLib>::operator->() const;
 template Scaleform::GFx::FontMap * Scaleform::Ptr<Scaleform::GFx::FontMap>::operator->() const;
 template Scaleform::GFx::MovieDef * Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator->() const;
 template bool BSStreamParser<char>::BeginParse();
+template BSScaleformAllocatorPaged * BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>::Create();
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage> *) const;
+template void BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>::Destroy(BSScaleformAllocatorPaged *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage> *);
 template void BSStreamParser<char>::EndParse();
+template struct Emit<Scaleform::Ptr<Scaleform::GFx::FontMap> (Scaleform::GFx::StateBag::*)() const, &Scaleform::GFx::StateBag::GetFontMap>;
 template float Scaleform::Render::Matrix2x4<float>::GetXScale() const;
 template float Scaleform::Render::Matrix2x4<float>::GetYScale() const;
+template void BSTSingletonSDM<BSScaleformAllocatorPaged, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<BSScaleformAllocatorPaged, BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>>>::InitSDM();
+template void BSTSingletonSDM<BSScaleformAllocatorPaged, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<BSScaleformAllocatorPaged, BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>>>::KillSDM();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedStringWCS const &, BSFixedStringWCS const &);
+template void * BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>::QBuffer();
+template BSScaleformAllocatorPaged & BSTSingletonSDM<BSScaleformAllocatorPaged, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSScaleformAllocatorPaged & BSTSingletonSDMBase<BSTSDMTraits<BSScaleformAllocatorPaged, BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>>>::QInstance();
+template BSScaleformAllocatorPaged *& BSTSingletonSDMBase<BSTSDMTraits<BSScaleformAllocatorPaged, BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>>>::QInstancePtr();
 template BSFixedStringWCS const & BSTScatterTableDefaultKVStorage<BSFixedStringWCS, BSFixedStringWCS>::QKey() const;
 template BSFixedStringWCS const & BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();

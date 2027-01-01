@@ -1,11 +1,20 @@
 #include "bscore/bssimplelist.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/camera/dialoguecamerastate.h"
+#include "game/ai/camera/thirdpersonstate.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+namespace { extern bool bDelayClearData; }
+extern SettingT<INISettingCollection> bDialgoueCameraPlayShootCameras;
+namespace { extern unsigned int iInputLayerID; }
 
 SettingT<INISettingCollection> fDialogueCameraNextSceneDelay("fDialogueCameraNextSceneDelay:Dialogue", 0.75f);
 SettingT<INISettingCollection> fDialogueCameraCutVoiceLength("fDialogueCameraCutVoiceLength:Dialogue", 1.2f);
@@ -39,14 +48,78 @@ void DialogueCameraState::UpdateNumCameraShootActions() {
     }
 }
 
-void DialogueCameraState::SetSpeaker(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &arpSpeaker) {
+void DialogueCameraState::ClearCurrentCamera(bool abAlsoClearPath) {
+    if (pCamera)
+        pCamera->FreeCamera();
+    pCamera = 0;
+    fCameraTimer = 0.0f;
+    fCameraMinTimer = 0.0f;
+    if (abAlsoClearPath) {
+        pCameraPath = 0;
+        pCameraList = 0;
+    }
+}
+
+void DialogueCameraState::CheckClearData() {
+    if (bDelayClearData) {
+        ClearData();
+        bDelayClearData = false;
+    }
+}
+
+void DialogueCameraState::GetTranslation(NiPoint3 &arTranslation) const {
+    arTranslation = CamTranslation;
+}
+
+void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float afZRot) {
+    CamRotation.x = afXRot;
+    CamRotation.y = afYRot;
+    CamRotation.z = afZRot;
+}
+
+void DialogueCameraState::SetCameraTranslation(const NiPoint3 &arTranslation) {
+    CamTranslation = arTranslation;
+}
+
+void DialogueCameraState::SetCameraTarget(const NiPointer<TESObjectREFR> &arpTarget) {
+    spDialogueTarget = arpTarget;
+}
+
+void DialogueCameraState::SetSpeaker(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,
+                                     HandleManager> > &arpSpeaker) {
     spDialogueSpeaker = &*arpSpeaker;
 }
 
-void DialogueCameraState::SetListener(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &arpListener) {
+void DialogueCameraState::SetListener(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,
+                                      HandleManager> > &arpListener) {
     spDialogueListener = &*arpListener;
 }
 
-void DialogueCameraState::SetPrimary(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &arpPrimary) {
+void DialogueCameraState::SetPrimary(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,
+                                     HandleManager> > &arpPrimary) {
     spDialoguePrimary = &*arpPrimary;
+}
+
+void DialogueCameraState::SetPlayOpening(bool abPlayOpening) {
+    if (bDialgoueCameraPlayShootCameras.Bool())
+        bPlayOpening = abPlayOpening;
+}
+
+void DialogueCameraState::SetEnteredFrom1stP(bool abEnteredFrom1stP) {
+    bEnteredFrom1stP = abEnteredFrom1stP;
+}
+
+void DialogueCameraState::SetAllow1stP(bool abAllow1stP) {
+    bAllow1stP = abAllow1stP;
+}
+
+void DialogueCameraState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    ThirdPersonState::LoadGame(apLoadGameBuffer);
+    if (apLoadGameBuffer->GetVersion() >= 38)
+        apLoadGameBuffer->LoadDataEndian(&iInputLayerID, 4, 4);
+}
+
+void DialogueCameraState::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
+    ThirdPersonState::Revert(apLoadGameBuffer);
+    ClearData();
 }

@@ -4,6 +4,7 @@ class __declspec(dllexport) hclBoneSpaceMeshMeshDeformPOperator;
 
 #include "havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclbonespacemeshmeshdeformpoperator.h"
 #include "havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformer.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

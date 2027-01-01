@@ -51,37 +51,6 @@ Object* hknpSafeEaseConstraintsAction_ctor(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_141dcdef0
 
-// @f4 0x141dcdf40
-// hknpSafeEaseConstraintsAction::~hknpSafeEaseConstraintsAction   hknpsafeeaseconstraintsaction.cpp:32
-namespace f4m_141dcdf50 {
-struct World_141dcdf50
-{
-    char pad[0x558];
-    char constraintList[8];     // 0x558
-};
-
-class hknpAction_FUN_141884f10
-{
-public:
-    virtual ~hknpAction_FUN_141884f10() throw();
-    char pad[0x48];
-    World_141dcdf50* world;        // 0x50
-};
-
-void hkSignal_unsubscribeAll(void* list, void* action) throw();
-
-class hknpSafeEaseConstraintsAction : public hknpAction_FUN_141884f10
-{
-public:
-    virtual ~hknpSafeEaseConstraintsAction() throw();
-};
-
-hknpSafeEaseConstraintsAction::~hknpSafeEaseConstraintsAction() throw()
-{
-    hkSignal_unsubscribeAll(world->constraintList, this);
-}
-}   // namespace f4m_141dcdf50
-
 // @f4 0x141dcdf80
 // hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal   hknpsafeeaseconstraintsaction.cpp:40
 namespace f4m_141dcdf90 {
@@ -489,57 +458,6 @@ void* DeleteMemberSlotOfhknpSafeEaseConstraintsAction(void* object, uint32_t fla
 }
 }   // namespace f4m_141dce1f0
 
-// @f4 0x141dce220
-// hknpSafeEaseConstraintsAction::`scalar deleting destructor'
-namespace f4m_141dce230 {
-extern uint8_t DAT_142e44748[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern void* __imp_TlsGetValue;
-
-struct Object_141dce230 {
-    void* vtable;                 
-    uint16_t unk08;               
-    uint16_t unk0a;               
-    uint8_t unk0c[0x44];          
-    void* unk50;                  
-};
-
-struct TlsBlock_141dce230 {
-    uint8_t unk00[0x58];          
-    void* unk58;                  
-};
-
-struct Allocator_141dce230 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);  
-};
-
-void hkSignal_unsubscribeAll(void* target, void* object);
-void hknpEaseConstraintsAction_dtor(void* object);
-
-Object_141dce230* hknpSafeEaseConstraintsAction_scalar_deleting_destructor(Object_141dce230* object, int flags)
-{
-    object->vtable = DAT_142e44748;
-    hkSignal_unsubscribeAll((char*)object->unk50 + 0x558, object);
-    hknpEaseConstraintsAction_dtor(object);
-
-    if (flags & 1)
-    {
-        uint32_t size = 0x58;
-        uint16_t stored = object->unk0a;
-        if (stored != 0xffff)
-            size = stored;
-
-        TlsBlock_141dce230* tls = (TlsBlock_141dce230*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator_141dce230* allocator = (Allocator_141dce230*)tls->unk58;
-        allocator->unk10(object, size);
-    }
-
-    return object;
-}
-}   // namespace f4m_141dce230
-
 // @f4 0x141dce2a0
 // hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::MemberSlot<hknpSafeEaseConstraintsAction,void (__cdecl hknpSafeEaseConstraintsAction::*)(hknpWorld *,hkHandle<un   hksignalslots.hxx:58
 namespace f4m_141dce2b0 {
@@ -629,32 +547,3 @@ int hkSignal2_MemberSlot_matchMethod(void* a, void* b, int c)
     return 0;
 }
 }   // namespace f4m_141dce310
-
-// @f4 0x142af8f10
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af8f20 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af8f20
-
-// @f4 0x142af8f30
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af8f40 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1465654b4;
-extern float DAT_1465654b8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1465654b4 = fBS2HkScaleSC_f;
-	DAT_1465654b8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af8f40

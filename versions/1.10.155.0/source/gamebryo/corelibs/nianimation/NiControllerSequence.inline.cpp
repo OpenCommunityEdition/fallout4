@@ -2,14 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiMultiTargetTransformController;
 class __declspec(dllexport) NiTextKeyMatch;
+class __declspec(dllexport) NiBlendInterpolator;
 class __declspec(dllexport) NiStringPalette;
+class __declspec(dllexport) NiSequence;
 class __declspec(dllexport) NiControllerSequence;
 class __declspec(dllexport) NiTimeController;
-class __declspec(dllexport) NiSequence;
 class __declspec(dllexport) NiControllerManager;
 class __declspec(dllexport) BSTreadTransfInterpolator;
 class __declspec(dllexport) BSAnimNote;
-class __declspec(dllexport) NiBlendInterpolator;
 class __declspec(dllexport) NiInterpController;
 
 #include "bssystem/bsfixedstring.h"
@@ -34,6 +34,7 @@ class __declspec(dllexport) NiInterpController;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitset.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template <class Function, Function pFunction>
@@ -86,6 +87,7 @@ template bool NiPointer<NiInterpolator>::operator==(NiInterpolator *) const;
 template bool NiPointer<NiMultiTargetTransformController>::operator==(NiMultiTargetTransformController *) const;
 template bool NiPointer<NiInterpController>::operator!=(NiInterpController *) const;
 template bool NiPointer<NiInterpolator>::operator!=(NiInterpolator *) const;
+template NiPointer<NiTransformController>::operator NiTransformController *() const;
 template BSAnimNote * NiPointer<BSAnimNote>::operator->() const;
 template BSMultiTargetTreadTransfController * NiPointer<BSMultiTargetTreadTransfController>::operator->() const;
 template NiInterpController * NiPointer<NiInterpController>::operator->() const;
@@ -118,6 +120,8 @@ template struct Emit<const BSFixedString & (NiControllerSequence::IDTag::*)() co
 template struct Emit<const BSFixedString & (NiControllerSequence::IDTag::*)() const, &NiControllerSequence::IDTag::GetPropertyType>;
 template unsigned int NiTArray<char *, NiTMallocInterface<char *>>::GetSize() const;
 template unsigned int NiTSet<unsigned int, NiTMallocInterface<unsigned int>>::GetSize() const;
+template struct Emit<bool (NiControllerSequence::IDTag::*)(), &NiControllerSequence::IDTag::IsTransformController>;
+template struct Emit<bool (NiControllerSequence::IDTag::*)(), &NiControllerSequence::IDTag::IsTreadController>;
 template void NiTSet<unsigned int, NiTMallocInterface<unsigned int>>::Realloc(unsigned int);
 template void NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequence *>>::Realloc(unsigned int);
 template void NiPointer<BSAnimNote>::Release(BSAnimNote *);

@@ -2,12 +2,15 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) ISmoothingRayValidator;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingnodegenerator.h"
+#include "bspathfinding/bspathingnodegenerator.local.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 

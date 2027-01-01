@@ -72,19 +72,3 @@ Dest* ScriptVariable_ctor_2(Dest* dest, const Src* src) {
     return dest;
 }
 }   // namespace f4m_140558170
-
-// @f4 0x140558210
-// ScriptVariable::Load   tesscriptvariable.cpp:75
-namespace f4m_140558220 {
-uint32_t TESFile_GetTESChunk(void*);
-void TESFile_GetChunkData(void*, void*, uint32_t);
-
-void ScriptVariable_Load(void* object, void* object2)
-{
-    if (object2 != 0) {
-        if (TESFile_GetTESChunk(object2) == 0x44534c53) {
-            TESFile_GetChunkData(object2, object, 12);
-        }
-    }
-}
-}   // namespace f4m_140558220

@@ -1,13 +1,11 @@
 {
 "2": {
 "?BSBehaviorGraphSwapGeneratorClass_Members@f4m_142b06220@@3EA": "BSBehaviorGraphSwapGeneratorClass_Members",
-"?BSBehaviorGraphSwapGeneratorClass_f@f4m_141df09b0@@3DA": "?BSBehaviorGraphSwapGeneratorClass@@3VhkClass@@B",
 "?BSBehaviorGraphSwapGeneratorClass_f@f4m_142b06220@@3UHavokClass142b06220@1@A": "?BSBehaviorGraphSwapGeneratorClass@@3VhkClass@@B",
 "?BSBehaviorGraphSwapGeneratorTypeInfo_f@f4m_142b06290@@3PEBXEB": "?BSBehaviorGraphSwapGeneratorTypeInfo@@3VhkTypeInfo@@B",
 "?BSBehaviorGraphSwapGenerator_Default@f4m_142b06220@@3EA": "BSBehaviorGraphSwapGenerator_Default",
 "?BSBehaviorGraphSwapGenerator_ctor@f4m_141df09c0@@YAPEAXPEAXH@Z": "??0BSBehaviorGraphSwapGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSBehaviorGraphSwapGenerator_ctor@f4m_141df09f0@@YAXPEAUResult@1@H@Z": "??0BSBehaviorGraphSwapGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?BSBehaviorGraphSwapGenerator_staticClass@BGSProcedureRangeExecState@f4m_141df09b0@@QEBAPEBXXZ": "?staticClass@BSBehaviorGraphSwapGenerator@@SAAEBVhkClass@@XZ",
 "?DAT_142e73c60@f4m_142b06290@@3PADA": "??_C@_0BN@INGCBNE@BSBehaviorGraphSwapGenerator?$AA@",
 "?DAT_142e73c80@f4m_142b06290@@3PADA": "??_C@_0BO@NODOEBEL@?$CBBSBehaviorGraphSwapGenerator?$AA@",
 "?DAT_14656dad8@f4m_142b06290@@3PEBXEB": "?BSBehaviorGraphSwapGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",

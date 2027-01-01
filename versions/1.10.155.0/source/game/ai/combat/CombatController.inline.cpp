@@ -9,20 +9,21 @@ class __declspec(dllexport) CombatProjectileFiredEvent;
 class __declspec(dllexport) CombatPtr;
 class __declspec(dllexport) BSPathingStart;
 class __declspec(dllexport) CombatArea;
+class __declspec(dllexport) CombatViewController;
 class __declspec(dllexport) AITimer;
-class __declspec(dllexport) CombatAreaHoldPosition;
-class __declspec(dllexport) CombatGroup;
 class __declspec(dllexport) CombatAimController;
+class __declspec(dllexport) CombatInventory;
+class __declspec(dllexport) CombatAreaHoldPosition;
+class __declspec(dllexport) ActorPackage;
+class __declspec(dllexport) CombatGroup;
 class __declspec(dllexport) CombatState;
 class __declspec(dllexport) CombatTargetSelector;
-class __declspec(dllexport) CombatViewController;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) CombatPathStateChangeEvent;
 class __declspec(dllexport) CombatCluster;
 class __declspec(dllexport) Projectile;
 namespace CombatMathUtilities { class __declspec(dllexport) Box; }
-class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) CombatBehaviorTree;
 class __declspec(dllexport) Actor;
 #ifdef BETAVERSION
@@ -34,6 +35,10 @@ class __declspec(dllexport) CombatBlackboard;
 class __declspec(dllexport) ActorValue;
 #endif
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -43,17 +48,24 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/istaticavoidnodemanager.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorpackage.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combataimcontroller.h"
@@ -83,6 +95,8 @@ class __declspec(dllexport) ActorValue;
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -128,6 +142,8 @@ template unsigned int Find<NiPointer<CombatArea>, BSTArrayHeapAllocator, CombatA
 template unsigned int Find<NiPointer<CombatObject>, ArrayEqualFunctor<NiPointer<CombatObject>, CombatObject *>, BSTArrayHeapAllocator, CombatObject *>(BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator> const &, CombatObject *const &, unsigned int, ArrayEqualFunctor<NiPointer<CombatObject>, CombatObject *> const &);
 template unsigned int Find<CombatDelegateBase, ArrayEqualFunctor<CombatDelegateBase, CombatDelegateBase>, BSTSmallArrayHeapAllocator<48>, CombatDelegateBase>(BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>> const &, CombatDelegateBase const &, unsigned int, ArrayEqualFunctor<CombatDelegateBase, CombatDelegateBase> const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<CombatBehaviorTree const *>(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, CombatBehaviorTree const *&) const;
+template CombatDelegateUtilities::CombatDelegateFactory1<CombatController, void, CombatPathStartedEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatController, void, CombatPathStartedEvent const &>(void (CombatController::*)(CombatPathStartedEvent const &));
+template CombatDelegateUtilities::CombatDelegateFactory1<CombatController, void, CombatPathStateChangeEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatController, void, CombatPathStateChangeEvent const &>(void (CombatController::*)(CombatPathStateChangeEvent const &));
 template unsigned int CombatEventUtilities::GetEventID<CombatAreaChangedEvent const>();
 template unsigned int CombatEventUtilities::GetEventID<CombatPathStartedEvent const>();
 template unsigned int CombatEventUtilities::GetEventID<CombatPathStateChangeEvent const>();
@@ -138,6 +154,10 @@ template bool CombatEventSource::IsEventRegistered<CombatMeleeAttackEvent const>
 template bool CombatEventSource::IsEventRegistered<CombatProjectileFiredEvent const>() const;
 template bool IsInArray<CombatDelegateBase, ArrayEqualFunctor<CombatDelegateBase, CombatDelegateBase>, BSTSmallArrayHeapAllocator<48>, CombatDelegateBase>(BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>> const &, CombatDelegateBase const &, ArrayEqualFunctor<CombatDelegateBase, CombatDelegateBase> const &);
 template bool IsInArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>, CombatDelegateBase>(BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>> const &, CombatDelegateBase const &);
+template bool CombatEventSource::IsRegistered<CombatActorHitEvent const>(CombatDelegateBase const &) const;
+template bool CombatEventSource::IsRegistered<CombatAreaChangedEvent const>(CombatDelegateBase const &) const;
+template bool CombatEventSource::IsRegistered<CombatMeleeAttackEvent const>(CombatDelegateBase const &) const;
+template bool CombatEventSource::IsRegistered<CombatProjectileFiredEvent const>(CombatDelegateBase const &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSTSmallArray<CombatDelegateBase, 2> *const &)>(void (&)(unsigned int const &, BSTSmallArray<CombatDelegateBase, 2> *const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, CombatBehaviorTree *const &)>(void (&)(BSFixedString const &, CombatBehaviorTree *const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, CombatBehaviorTree const *const &)>(void (&)(BSFixedString const &, CombatBehaviorTree const *const &), bool);

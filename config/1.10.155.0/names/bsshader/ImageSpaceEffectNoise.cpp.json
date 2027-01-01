@@ -12,23 +12,16 @@
 "?Setup@ImageSpaceEffectNoise@f4m_1428d5360@@UEAAXPEAVImageSpaceManager@2@PEAVImageSpaceEffectParam@2@@Z": "?Setup@ImageSpaceEffectNoise@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
 "?UpdateInitState@MemoryManager@f4m_1428d5360@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 },
-"3": {
-"?ImageSpaceEffectNoise_Gain@f4m_1428d6360@@YAMPEAXMM@Z": "?Gain@ImageSpaceEffectNoise@@AEAAMMM@Z"
-},
 "4": {
 "??0ImageSpaceEffect@f4m_1428d50c0@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
 "??0ImageSpaceEffectNoise@f4m_1428d50c0@@QEAA@XZ": "??0ImageSpaceEffectNoise@@QEAA@XZ",
 "??_7ImageSpaceEffectNoise@f4m_1428d50c0@@6B@": "??_7ImageSpaceEffectNoise@@6B@",
 "?DAT_14309e128@f4m_1428d5270@@3PAPEAXA": "??_7ImageSpaceEffectNoise@@6B@",
-"?DAT_14309e188@f4m_1428d6320@@3MA": "__real@bfb8aa3b",
 "?DAT_1438cc980@f4m_1428d6430@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1428d6430@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_146721b9c@f4m_1428d5870@@3MA": "?St@BSShaderManager@@0UState@1@A+0x2c",
-"?ImageSpaceEffectNoise_Bias@f4m_1428d6320@@YAMPEAXMM@Z": "?Bias@ImageSpaceEffectNoise@@AEAAMMM@Z",
 "?ImageSpaceEffectNoise_ImprovedNoise2@ImageSpaceEffectNoise@f4m_1428d59d0@@QEBAMMMII_N0@Z": "?ImprovedNoise2@ImageSpaceEffectNoise@@AEAAMMMII_N0@Z",
 "?ImageSpaceEffectNoise_ImprovedNoise3@ImageSpaceEffectNoise@f4m_1428d5d30@@QEBAMMMMIII_N00@Z": "?ImprovedNoise3@ImageSpaceEffectNoise@@AEAAMMMMIII_N00@Z",
-"?ImageSpaceEffectNoise_InitializeUtilityBuffers@f4m_1428d59b0@@YAXXZ": "?InitializeUtilityBuffers@ImageSpaceEffectNoise@@QEAAXXZ",
-"?ImageSpaceEffectNoise_UpdateParams@f4m_1428d59b0@@YAEPEAUObject@1@@Z": "?UpdateParams@ImageSpaceEffectNoise@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
 "?ImageSpaceEffectNoise_dtor@f4m_1428d5270@@YAXPEAUObject@1@@Z": "??1ImageSpaceEffectNoise@@UEAA@XZ",
 "?ImageSpaceEffectNoise_dtor@f4m_1428d6430@@YAXPEAXH@Z": "??1ImageSpaceEffectNoise@@UEAA@XZ",
 "?ImageSpaceEffectNoise_fAmplitude@f4m_1428d50c0@@3VNiPoint3@@A": "?fAmplitude@ImageSpaceEffectNoise@@2VNiColorA@@A",
@@ -53,10 +46,8 @@
 "?MemoryManager_Deallocate@f4m_1428d6430@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1428d6430@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?Render@ImageSpaceEffectNoise@f4m_1428d5590@@UEAAXPEAVBSTriShape@2@PEAVImageSpaceEffectParam@2@@Z": "?Render@ImageSpaceEffectNoise@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z",
-"?fade@f4m_1428d64c0@@YAMM@Z": "?fade@@YAMM@Z",
 "?grad_2@f4m_1428d6570@@YAMHMMM@Z": "?grad@@YAMHMMM@Z",
 "?grad_f@f4m_1428d6500@@YAMHMM@Z": "?grad@@YAMHMM@Z",
-"?lerp@f4m_1428d65c0@@YAMMMM@Z": "?lerp@@YAMMMM@Z",
 "?permutation_f@f4m_1428d50c0@@3QBEB": "permutation",
 "?permutation_f@f4m_1428d5870@@3QBEB": "permutation",
 "__ImageBase": "_sub_140000000"

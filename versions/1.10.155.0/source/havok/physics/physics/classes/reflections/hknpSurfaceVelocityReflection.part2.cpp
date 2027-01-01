@@ -3,17 +3,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a82ad0
-// hknpSurfaceVelocity::staticClass   hknpsurfacevelocityreflection.cpp:69
-namespace f4m_141a82ae0 {
-extern unsigned char hknpSurfaceVelocityClass_f[];
-
-void* hknpSurfaceVelocity_staticClass()
-{
-    return hknpSurfaceVelocityClass_f;
-}
-}   // namespace f4m_141a82ae0
-
 // @f4 0x142ae8760
 // `dynamic initializer for 'hknpSurfaceVelocityClass''   hknpsurfacevelocityreflection.cpp:66
 namespace f4m_142ae8770 {

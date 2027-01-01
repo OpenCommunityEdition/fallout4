@@ -1,12 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSSystemMonitor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSSysMonFrameCaptured;
+class __declspec(dllexport) BSSystemMonitorMessage;
 namespace BSCoreUtils { struct __declspec(dllexport) StackTrace; }
 class __declspec(dllexport) BSSystemMonitorMessageModelInfoSendPacket;
 class __declspec(dllexport) BSSystemMonitorMessageTextureInfoSendPacket;
+class __declspec(dllexport) NiTexture;
 class __declspec(dllexport) BSSystemMonitorMessageToggleCellInfo;
 class __declspec(dllexport) BSSystemMonitorMessageToggleMemOps;
-class __declspec(dllexport) BSSystemMonitorMessage;
 class __declspec(dllexport) BSSystemMonitorMessageMemOps;
 
 #include "bscore/bscoretypes.h"
@@ -17,11 +18,16 @@ class __declspec(dllexport) BSSystemMonitorMessageMemOps;
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystemmonitor/bssystemmonitor.h"
+#include "bssystemmonitor/bssystemmonitor.local.h"
 #include "bssystemmonitor/bssystemmonitormessage.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #ifdef BETAVERSION
 #include "bscore/bscorememory.h"
 #include "bscore/bsscraparray.h"
@@ -76,6 +82,7 @@ template BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *> BSTArray<BSTEve
 template BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *> BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<SendModelInfoFunctor>(SendModelInfoFunctor &);
 template BSScrapArray<AddressSpaceInfo::PAGE_STATE>::BSScrapArray();
 template BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::BSTArray();
 template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();

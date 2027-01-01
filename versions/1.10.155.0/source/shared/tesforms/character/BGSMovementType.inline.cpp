@@ -4,6 +4,7 @@ namespace Movement { struct __declspec(dllexport) TypeData; }
 namespace Movement { struct __declspec(dllexport) MaxSpeeds; }
 class __declspec(dllexport) BGSMovementType;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bspathfinding/movementdefines.h"

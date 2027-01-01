@@ -4,11 +4,18 @@ struct __declspec(dllexport) hkSignal;
 class __declspec(dllexport) hknpMaterialLibrary;
 struct __declspec(dllexport) hkSlot;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
+#include "havok/common/base/types/hkptrandint.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/common/base/types/hksignalslots.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -19,6 +26,7 @@ struct __declspec(dllexport) hkSlot;
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::construct<hkFreeListArrayElement<hknpMaterial>>(hkFreeListArrayElement<hknpMaterial> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkFreeListArrayElement<hknpMaterial>>(hkFreeListArrayElement<hknpMaterial> *, int, hkTrait::TraitBool<1>);
 template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::hkArray();
@@ -27,24 +35,26 @@ template hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeList
 template hkPtrAndInt<hkSlot, unsigned int, 3>::hkPtrAndInt();
 template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::~hkArrayBase();
+template hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::~hkFreeListArray();
 template hkFreeListArrayElement<hknpMaterial> & hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::operator[](int);
 template hknpMaterial & hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::operator[](hknpMaterialId);
 template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::operator->() const;
+template void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::_clear(hkTrait::TraitBool<1>);
 template void hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::_clearAndDeallocate(hkMemoryAllocator &);
+template unsigned int hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::_isAllocated(hknpMaterialId, hkTrait::TraitBool<1>) const;
 template hkResult hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::_reserveExactly(hkMemoryAllocator &, int);
 template hknpMaterialId hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::allocate(hknpMaterial const &);
 template void hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::clear();
+template void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::clear();
 template void hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::clearAndDeallocate();
 template hkFreeListArrayElement<hknpMaterial> * hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::expandByUnchecked(int);
 template int hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::getCapacity() const;
 template int hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::getCapacity() const;
 template int hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::getSize() const;
 template hkArray<hknpMaterial, hkContainerHeapAllocator> const & hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::getStorage() const;
+template unsigned int hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::isAllocated(hknpMaterialId) const;
 template bool hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::isValid() const;
+template void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::release(hknpMaterialId);
 template hkResult hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkPtrAndInt<hkSlot, unsigned int, 3>::setInt(unsigned int);
 template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::val() const;
-
-#ifdef BETAVERSION
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
-#endif

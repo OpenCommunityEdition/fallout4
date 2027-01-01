@@ -1,7 +1,0 @@
-{
-"2": {
-"?BSBinarySerializer_Serialize@f4m_141b0cae0@@YA_KPEBUHolder_141b0cae0@1@PEAX_K@Z": "?Serialize@BSBinarySerializer@@QEAA_KPEBD_K@Z",
-"?BSBinarySerializer_ctor@f4m_141b0cad0@@YAPEAXPEAPEAXPEAX@Z": "??0BSBinarySerializer@@QEAA@AEAVBSByteBuffer@@@Z",
-"?BSByteBuffer_Write@f4m_141b0cae0@@YAXPEAX0_K@Z": "?Write@BSByteBuffer@@QEAAXPEBX_K@Z"
-}
-}

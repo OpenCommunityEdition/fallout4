@@ -6,10 +6,13 @@ class __declspec(dllexport) hclBlendSomeVerticesOperator;
 
 #ifdef BETAVERSION
 #include "havok/cloth/cloth/operator/blend/hclblendsomeverticesoperator.h"
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"

@@ -11,6 +11,7 @@ namespace BSScript { namespace UnlinkedTypes { class __declspec(dllexport) Instr
 namespace BSScript { class __declspec(dllexport) CompiledScriptLoader; }
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstbtree.h"
@@ -22,6 +23,7 @@ namespace BSScript { class __declspec(dllexport) CompiledScriptLoader; }
 #include "bscore/bstscrapset.h"
 #include "bsscript/bsscriptbytecode.h"
 #include "bsscript/bsscriptcompiledscriptloader.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptistore.h"
@@ -54,6 +56,30 @@ template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript:
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::UnlinkedTypes::ObjVariable, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::ObjVariable, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BSScript::UnlinkedTypes::ObjVariable const &)>(void (&)(BSFixedString const &, BSScript::UnlinkedTypes::ObjVariable const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ByteCode::Argument, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ByteCode::Argument, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BSScript::ByteCode::Argument const &)>(void (&)(BSFixedString const &, BSScript::ByteCode::Argument const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::UnlinkedTypes::Function *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::Function *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<BSContainer::HashMapDeleter<BSFixedString, BSScript::UnlinkedTypes::Function *>>(BSContainer::HashMapDeleter<BSFixedString, BSScript::UnlinkedTypes::Function *> &, bool);
+template void BSScript::ErrorLogger::PostError<char const[28]>(char const (&)[28], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[34]>(char const (&)[34], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[35]>(char const (&)[35], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[37]>(char const (&)[37], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[38]>(char const (&)[38], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[39]>(char const (&)[39], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[40]>(char const (&)[40], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[41]>(char const (&)[41], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[42]>(char const (&)[42], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[43]>(char const (&)[43], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[44]>(char const (&)[44], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[45]>(char const (&)[45], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[46]>(char const (&)[46], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[47]>(char const (&)[47], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[48]>(char const (&)[48], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[49]>(char const (&)[49], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[51]>(char const (&)[51], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[52]>(char const (&)[52], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[53]>(char const (&)[53], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[55]>(char const (&)[55], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[56]>(char const (&)[56], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[57]>(char const (&)[57], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[59]>(char const (&)[59], char const *, BSScript::ErrorLogger::Severity);
+template void BSScript::ErrorLogger::PostError<char const[71]>(char const (&)[71], char const *, BSScript::ErrorLogger::Severity);
 template BSStorageDefs::ErrorCode BSStorage::Read<__int64>(__int64 &) const;
 template bool BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Search<BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node const *, BSFixedString const &, BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template bool BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SearchAtRoot<BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSFixedString const &, BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &) const;

@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Explosion.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESImageSpaceModifier;
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) Explosion;
 class __declspec(dllexport) NiControllerSequence;
 struct __declspec(dllexport) hknpClosestPointsQueryResult;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssimplelist.h"
@@ -20,18 +22,19 @@ class __declspec(dllexport) hkVector4f;
 #include "bsmain/bspointerhandlemanager.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/combat/explosion.h"
+#include "game/ai/combat/explosion.local.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "shared/ai/actorcause.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
+#include "shared/tesforms/world/tesimagespacemodifier.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -40,6 +43,10 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+template unsigned int BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::Add<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float);
 template ActorCause * BSAtomicCompareExchange<ActorCause *>(ActorCause *volatile *, ActorCause *, ActorCause *);
 template ActorCause * BSAtomicCompareExchange<ActorCause *>(ActorCause *volatile *, ActorCause *, ActorCause *, BSIntToType<8>);
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
@@ -47,6 +54,7 @@ template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::En
 template void BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>::ConstructItems<Explosion::ExplodedLimb const &>(unsigned int, unsigned int, Explosion::ExplodedLimb const &);
 template void BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> const &>(unsigned int, unsigned int, BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::ConstructItems<BSSoundHandle const &>(unsigned int, unsigned int, BSSoundHandle const &);
+template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float>(unsigned int, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, float);
 template unsigned int Find<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, ArrayEqualFunctor<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator, BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> const &, unsigned int, ArrayEqualFunctor<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>> const &);
 template unsigned int FindFirstGreaterEqualSorted<Explosion::ExplodedLimb, int (Explosion::ExplodedLimb const &, Explosion::ExplodedLimb const &), BSTArrayHeapAllocator, Explosion::ExplodedLimb>(BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> const &, Explosion::ExplodedLimb const &, int (&)(Explosion::ExplodedLimb const &, Explosion::ExplodedLimb const &));
 template unsigned int FindFirstGreaterEqualSorted<Explosion::ExplodedLimb, int (Explosion::ExplodedLimb const &, Explosion::ExplodedLimb const &), BSTArrayHeapAllocator, Explosion::ExplodedLimb>(BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> const &, Explosion::ExplodedLimb const &, int (&)(Explosion::ExplodedLimb const &, Explosion::ExplodedLimb const &), bool &);
@@ -119,6 +127,7 @@ template ActorCause * BSTSmartPointerGamebryoRefCount<ActorCause>::CAS(ActorCaus
 template void BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::Clear(bool);
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearImpl(bool);
+template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<Explosion, HandleManager>::CreateHandle(Explosion *);
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::DeleteNode(BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, bool);
 template void BSPointerHandleManagerInterface<Explosion, HandleManager>::Destroy(BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> &);
@@ -150,6 +159,7 @@ template struct Emit<bool (Explosion::ExplosionTarget::*)() const, &Explosion::E
 template BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
 template hknpBodyId const & BSTScrapSet<hknpBodyId>::Entry::QValue() const;
 template void BSTSmartPointerGamebryoRefCount<ActorCause>::Release(ActorCause *);
+template struct Emit<void (Explosion::Manager::*)(unsigned int), &Explosion::Manager::RemoveAt>;
 template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>::RemoveLast();
@@ -157,7 +167,12 @@ template void BSTScrapSet<hknpBodyId>::Entry::Set(hknpBodyId const &, hknpBodyId
 template bool BSTHashMapBase<BSTHashMapTraits<hknpBodyId, hknpBodyId, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(hknpBodyId const &, hknpBodyId const &);
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template struct Emit<void (Explosion::ExplosionTarget::*)(float), &Explosion::ExplosionTarget::SetHitFromExplosionSqrLen>;
+template struct Emit<void (Explosion::ExplosionTarget::*)(bool), &Explosion::ExplosionTarget::SetHitWeakPoint>;
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
+template struct Emit<void (Explosion::ExplosionTarget::*)(bool), &Explosion::ExplosionTarget::SetMobile>;
+template struct Emit<void (Explosion::ExplosionTarget::*)(bool), &Explosion::ExplosionTarget::SetProcessed>;
+template struct Emit<void (Explosion::ExplosionTarget::*)(bool), &Explosion::ExplosionTarget::SetProcessedLimbs>;
+template struct Emit<void (Explosion::ExplosionTarget::*)(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >), &Explosion::ExplosionTarget::SetReference>;
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template bool BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTScrapSet<hknpBodyId>::Entry::SetValue(hknpBodyId const &);
@@ -166,8 +181,5 @@ template BSTArrayIterator<BSSoundHandle> BSTArray<BSSoundHandle, BSTSmallArrayHe
 template BSTArrayIterator<BSSoundHandle> BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::end();
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template bool BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(hknpBodyId const &, hknpBodyId const &);
 #endif

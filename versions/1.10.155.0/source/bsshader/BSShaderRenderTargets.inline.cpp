@@ -6,5 +6,7 @@ namespace BSGraphics { struct __declspec(dllexport) RenderTargetProperties; }
 
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 

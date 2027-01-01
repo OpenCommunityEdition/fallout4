@@ -6,17 +6,6 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
-// @f4 0x141cbee30
-// BSOcclusionShape::CreateClone   bsocclusionshape.cpp:50
-namespace f4m_141cbee40 {
-class BSOcclusionShape;
-
-int BSOcclusionShape_CreateClone(const BSOcclusionShape*)
-{
-    return 0;
-}
-}   // namespace f4m_141cbee40
-
 // @f4 0x141cbee40
 // BSOcclusionShape::CopyMembers   bsocclusionshape.cpp:60
 namespace f4m_141cbee50 {
@@ -145,18 +134,6 @@ BSOcclusionShape::BSOcclusionShape()
     : kCenter(NiPoint3_ZERO),kRotation(NiMatrix3_IDENTITY),kCullResult(0),bDirtyVertices(true) {}
 }   // namespace f4m_141cbeef0
 
-// @f4 0x141cbfaf0
-// BSOcclusionShape::SetAdjustedViewPlanes   bsocclusionshape.cpp:517
-namespace f4m_141cbfb00 {
-extern unsigned char BSOcclusionShape_kAdjustedViewPlanes[];
-void NiFrustumPlanes_CopyToViewOffset(void*, void*, void*);
-
-void BSOcclusionShape_SetAdjustedViewPlanes(void* apArg1, void* apArg2)
-{
-    NiFrustumPlanes_CopyToViewOffset(apArg1, BSOcclusionShape_kAdjustedViewPlanes, apArg2);
-}
-}   // namespace f4m_141cbfb00
-
 // @f4 0x141cbfb00
 // BSOcclusionShape::`scalar deleting destructor'
 namespace f4m_141cbfb10 {
@@ -180,51 +157,6 @@ extern "C" void* BSOcclusionShape_scalar_deleting_destructor(void* self, uint8_t
     return self;
 }
 }   // namespace f4m_141cbfb10
-
-// @f4 0x141cbfb60
-// NiFrustumPlanes::CopyToViewOffset   nifrustumplanes.inl:122
-namespace f4m_141cbfb70 {
-// src: PC_PDB_2019 0x141cbfb70
-
-struct NiPlane {
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-    NiPlane& operator=(const NiPlane& o) {
-        m_kNormal.x = o.m_kNormal.x;
-        m_kNormal.y = o.m_kNormal.y;
-        m_kNormal.z = o.m_kNormal.z;
-        m_fConstant = o.m_fConstant;
-        return *this;
-    }
-};
-
-class NiFrustumPlanes {
-public:
-    NiPlane m_akPlanes[6];          // 0x00..0x5f
-    unsigned int m_uiActivePlanes;  // 0x60
-    unsigned int f64;               // 0x64
-    unsigned int f68;               // 0x68
-    unsigned int f6c;               // 0x6c
-
-    void CopyToViewOffset(NiFrustumPlanes& dst, const NiPoint3& offset) const;
-};
-
-void NiFrustumPlanes::CopyToViewOffset(NiFrustumPlanes& dst, const NiPoint3& offset) const {
-    dst = *this;
-    if (m_uiActivePlanes & 1) {
-        dst.m_akPlanes[0].m_fConstant = m_akPlanes[0].m_fConstant -
-            (offset.x * m_akPlanes[0].m_kNormal.x + offset.y * m_akPlanes[0].m_kNormal.y + offset.z * m_akPlanes[0].m_kNormal.z);
-    }
-    if (m_uiActivePlanes & 2) {
-        dst.m_akPlanes[1].m_fConstant = m_akPlanes[1].m_fConstant -
-            (m_akPlanes[1].m_kNormal.x * offset.x + m_akPlanes[1].m_kNormal.y * offset.y + m_akPlanes[1].m_kNormal.z * offset.z);
-    }
-    dst.m_akPlanes[2].m_fConstant = 0.0f;
-    dst.m_akPlanes[3].m_fConstant = 0.0f;
-    dst.m_akPlanes[4].m_fConstant = 0.0f;
-    dst.m_akPlanes[5].m_fConstant = 0.0f;
-}
-}   // namespace f4m_141cbfb70
 
 // @f4 0x142af47e0
 // `dynamic initializer for 'BSOcclusionShape::kAdjustedViewPlanes''   bsocclusionshape.cpp:25

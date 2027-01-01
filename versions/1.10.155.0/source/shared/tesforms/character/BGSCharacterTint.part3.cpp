@@ -195,30 +195,6 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
 }
 }   // namespace f4m_1402a4980
 
-// @f4 0x1402a56f0
-// BGSCharacterTint::Entry::GetMatchesTemplateDefault   bgscharactertint.cpp:195
-namespace f4m_1402a5700 {
-struct TintValue
-{
-    virtual void Destroy();
-    virtual float GetOpacity() const;
-};
-
-struct TintEntry
-{
-    std::aligned_storage<0x12, 2>::type entryState;
-    uint8_t opacityPercent;
-};
-
-bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, const TintValue* value)
-{
-    const float opacity = static_cast<float>(entry->opacityPercent);
-    if (opacity == value->GetOpacity() * 100.0f)
-        return true;
-    return false;
-}
-}   // namespace f4m_1402a5700
-
 // @f4 0x1402a5a70
 // BGSCharacterTint::PaletteEntry::GetMatchesTemplateDefault   bgscharactertint.cpp:274
 namespace f4m_1402a5a80 {

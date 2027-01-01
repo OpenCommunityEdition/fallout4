@@ -9,118 +9,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cff580
-// BSNonUniformScaleExtraData::CreateClone   bsnonuniformscaleextradata.cpp:34
-namespace f4m_141cff590 {
-class BSNonUniformScaleExtraData;
-
-BSNonUniformScaleExtraData* BSNonUniformScaleExtraData_CreateClone(BSNonUniformScaleExtraData* self)
-{
-    return self;
-}
-}   // namespace f4m_141cff590
-
-// @f4 0x141cff590
-// BSNonUniformScaleExtraData::CopyMembers   bsnonuniformscaleextradata.cpp:42
-namespace f4m_141cff5a0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-};
-
-struct Arg1
-{
-	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-};
-
-void NiExtraData_CopyMembers();
-
-void BSNonUniformScaleExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiExtraData_CopyMembers();
-	apArg1->u18 = apThis->u18;
-	apArg1->u1c = apThis->u1c;
-	unsigned int v0 = apThis->u20;
-	apArg1->u20 = v0;
-}
-}   // namespace f4m_141cff5a0
-
-// @f4 0x141cff5d0
-// BSNonUniformScaleExtraData::LoadBinary   bsnonuniformscaleextradata.cpp:57
-namespace f4m_141cff5e0 {
-extern "C" {
-    void NiExtraData_LoadBinary(void* self, void* stream);
-    void NiPoint3_LoadBinary(void* param1, void* param2);
-}
-
-void BSNonUniformScaleExtraData_LoadBinary(NiExtraData* self, void* stream) {
-    NiExtraData_LoadBinary(self, stream);
-    NiPoint3_LoadBinary((uint8_t*)self + 0x18, stream);
-}
-}   // namespace f4m_141cff5e0
-
-// @f4 0x141cff610
-// BSNonUniformScaleExtraData::LinkObject   bsnonuniformscaleextradata.cpp:67
-namespace f4m_141cff620 {
-void NiExtraData_LinkObject();
-
-void BSNonUniformScaleExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141cff620
-
-// @f4 0x141cff620
-// BSNonUniformScaleExtraData::RegisterStreamables   bsnonuniformscaleextradata.cpp:77
-namespace f4m_141cff630 {
-void NiExtraData_RegisterStreamables();
-
-void BSNonUniformScaleExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cff630
-
-// @f4 0x141cff630
-// BSNonUniformScaleExtraData::SaveBinary   bsnonuniformscaleextradata.cpp:84
-namespace f4m_141cff640 {
-struct Arg;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// An object with a member at +0x18.  src: reasoned name
-struct Owner {
-    char unknown000[0x18];
-    Member member;
-
-    void BSNonUniformScaleExtraData_SaveBinary(Arg* arg);
-};
-
-void NiExtraData_SaveBinary(Owner* owner, Arg* arg);
-void NiPoint3_SaveBinary(Member* member, Arg* arg);
-
-// Lets the object and then its member handle the argument.
-void Owner::BSNonUniformScaleExtraData_SaveBinary(Arg* arg)
-{
-    NiExtraData_SaveBinary(this, arg);
-    NiPoint3_SaveBinary(&member, arg);
-}
-}   // namespace f4m_141cff640
-
 // @f4 0x141cff700
 // BSNonUniformScaleExtraData::CreateObject   bsnonuniformscaleextradata.cpp:108
 namespace f4m_141cff710 {
@@ -191,19 +79,6 @@ ScaleExtraData* BSNonUniformScaleExtraData_CreateObject()
     return extra;
 }
 }   // namespace f4m_141cff710
-
-// @f4 0x141cff800
-// CreateNS_BSNonUniformScaleExtraData::Create   bsnonuniformscaleextradata.cpp:116
-namespace f4m_141cff810 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSNonUniformScaleExtraData_CreateObject();
-
-void CreateNS_BSNonUniformScaleExtraData_Create(void)
-{
-    BSNonUniformScaleExtraData_CreateObject();
-    return;
-}
-}   // namespace f4m_141cff810
 
 // @f4 0x142af59f0
 // `dynamic initializer for 'BSNonUniformScaleExtraData::TagS''   bsnonuniformscaleextradata.cpp:27

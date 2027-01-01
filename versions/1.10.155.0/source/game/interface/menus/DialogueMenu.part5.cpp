@@ -556,33 +556,6 @@ UI_MESSAGE_RESULTS DialogueMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace f4m_14126b510
 
-// @f4 0x14126b770
-// DialogueMenu::ShouldHandleEvent   dialoguemenu.cpp:382
-namespace f4m_14126b780 {
-struct Object_14126b780;
-bool IMenu_ShouldHandleEvent(Object_14126b780* object, void* item); // base check
-bool BSInputDeviceManager_QUsingGamepad(void* manager);
-
-extern void* DAT_145a5f668;
-
-// An entry whose kind sits at 0x10.
-struct Item_14126b780
-{
-    uint8_t  unk00[0x10];
-    uint32_t kind; // 0x10
-};
-
-struct Object_14126b780
-{
-    bool DialogueMenu_ShouldHandleEvent(Item_14126b780* item);
-};
-
-bool Object_14126b780::DialogueMenu_ShouldHandleEvent(Item_14126b780* item)
-{
-    return IMenu_ShouldHandleEvent(this, item) || (item->kind == 2 && !BSInputDeviceManager_QUsingGamepad(DAT_145a5f668));
-}
-}   // namespace f4m_14126b780
-
 // @f4 0x14126b8b0
 // DialogueMenu::HandleEvent   dialoguemenu.cpp:412
 namespace f4m_14126b8c0 {
@@ -734,19 +707,6 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* event) {
     event->handled = CursorMoveEvent::kHandled;
 }
 }   // namespace f4m_14126b8c0
-
-// @f4 0x14126ba70
-// DialogueMenu::MapCodeObjectFunctions   dialoguemenu.cpp:278
-namespace f4m_14126ba80 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void DialogueMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "registerObjects", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onButtonRelease", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "OnSpeechChallengeAnimComplete", 2);
-}
-}   // namespace f4m_14126ba80
 
 // @f4 0x14126bac0
 // DialogueMenu::Call   dialoguemenu.cpp:288
@@ -1410,147 +1370,6 @@ void DialogueMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace f4m_14126bf80
 
-// @f4 0x14126c850
-// TMenuFactory<DialogueMenu,&g_pDialogueMenuNameA>::CreateMenu   tmenufactory.h:49
-namespace f4m_14126c860 {
-namespace Scaleform {
-
-class SysAllocPaged;
-class AllocInfo;
-
-// A Scaleform memory heap.  src: modding community (CommonLibF4)
-class MemoryHeap {
-public:
-    struct HeapDesc;
-    class LimitHandler;
-
-    virtual ~MemoryHeap();
-    virtual void CreateArena(uint64_t arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(uint64_t arena) = 0;
-    virtual bool ArenaIsEmpty(uint64_t arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(uint64_t newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(uint64_t size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(uint64_t size, uint64_t align, const AllocInfo* info = 0) = 0;
-};
-
-}
-
-// Scaleform::Memory::pGlobalHeap, the heap Scaleform objects are allocated from (set by
-// Scaleform::MemoryHeap::CreateRootHeapMH).  src: modding community (Buffout 4 PDB)
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS;
-
-// Sets the thread's memory context for its lifetime.  src: reasoned
-struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-    uint32_t saved;
-};
-
-// src: RTTI (class key)
-class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
-
-// src: RTTI (class key)
-class DialogueMenu : public IMenu {
-public:
-    // DialogueMenu::DialogueMenu(UIMessage&)  // src: modding community (Buffout 4 PDB)
-    DialogueMenu* DialogueMenu_ctor(UIMessage& message);
-};
-
-// src: reasoned (the other menus' factories use g_p<Menu>Name)
-extern char* g_pDialogueMenuName;
-
-// Makes the menu named MenuName.  src: modding community (Buffout 4 PDB)
-template <class T, char** MenuName>
-class TMenuFactory {
-public:
-    static IMenu* CreateMenu(UIMessage& message);
-};
-
-// Allocates and constructs a DialogueMenu.  src: reasoned (the TMenuFactory shape; it constructs a DialogueMenu)
-template <>
-IMenu* TMenuFactory<DialogueMenu, &g_pDialogueMenuName>::CreateMenu(UIMessage& message)
-{
-    MemoryContextScope context(66);
-    void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x168);  // sizeof(DialogueMenu)
-    if (memory) {
-        return static_cast<DialogueMenu*>(memory)->DialogueMenu_ctor(message);
-    }
-    return 0;
-}
-}   // namespace f4m_14126c860
-
-// @f4 0x142ac7eb0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ac7ec0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ac7ec0
-
-// @f4 0x142ac7f20
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ac7f30 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac7f30
-
-// @f4 0x142ac8090
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ac80a0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac80a0
-
-// @f4 0x142ac80b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ac80c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac80c0
-
-// @f4 0x142ac80d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ac80e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac80e0
-
 // @f4 0x142ac80f0
 // `dynamic initializer for 'g_DialogueMenuFactory''   dialoguemenu.cpp:37
 namespace f4m_142ac8100 {
@@ -1570,38 +1389,6 @@ uint64_t init_g_DialogueMenuFactory()
     return UI_RegisterMenu(DAT_1458d0898, "DialogueMenu", (void*)&TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142ac8100
-
-// @f4 0x142ac87f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ac8800 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adb604;
-extern float DAT_145adb608;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adb604 = fBS2HkScaleSC_f;
-	DAT_145adb608 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ac8800
-
-// @f4 0x142ac8820
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ac8830 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adb5f4;
-extern float DAT_145adb5f8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adb5f4 = fHk2BSScaleSC;
-	DAT_145adb5f8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac8830
 
 // @f4 0x142bf1130
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

@@ -10,29 +10,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x141b10900
-// BSReadWriteLock::BSReadWriteLock   bsreadwritelock.cpp:16
-namespace f4m_141b10910 {
-// The game's reader/writer lock: the writing thread's id and the lock count, both read and written across threads.
-class BSReadWriteLock
-{
-public:
-	BSReadWriteLock* BSReadWriteLock_ctor();
-
-	volatile long writerThread;  // 00
-	volatile long lockCount;     // 04
-};
-
-// Sets the lock up free (no writer, count 0) and returns it; it sits with the lock's other functions
-// (TryLockWrite at 0x141b10ba0, UnlockWrite at 0x141b10c00) and does what its constructor does.
-BSReadWriteLock* BSReadWriteLock::BSReadWriteLock_ctor()
-{
-	writerThread = 0;
-	lockCount = 0;
-	return this;
-}
-}   // namespace f4m_141b10910
-
 // @f4 0x141b10920
 // BSReadWriteLock::LockForRead   bsreadwritelock.cpp:27
 namespace f4m_141b10930 {
@@ -295,23 +272,6 @@ void BSReadWriteLock::UnlockWrite()
     }
 }
 }   // namespace f4m_141b10c00
-
-// @f4 0x141b10c20
-// BSReadWriteLock::IsWritingThread   bsreadwritelock.cpp:267
-namespace f4m_141b10c30 {
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-// src: reasoned; a lock whose first 32 bits are the owning thread id
-struct Lock_141b10c30 {
-    unsigned long owningThread;  // 00
-};
-
-// src: Windows import (GetCurrentThreadId); true when the calling thread owns the lock. Name unknown.
-bool BSReadWriteLock_IsWritingThread(const Lock_141b10c30* lock)
-{
-    return GetCurrentThreadId() == lock->owningThread;
-}
-}   // namespace f4m_141b10c30
 
 // @f4 0x141b10c40
 // BSAutoReadAndWriteLock::BSAutoReadAndWriteLock   bsreadwritelock.cpp:279

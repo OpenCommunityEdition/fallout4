@@ -11,11 +11,13 @@ struct __declspec(dllexport) hkbNodeInfo;
 class __declspec(dllexport) IiStateTaggingListenerSingleton;
 
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -25,7 +27,10 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+template hkbGeneratorSyncInfo & hkbBehaviorGraph::accessSyncInfo<1>(hkbGenerator const *);
 template void hkArrayUtil::construct<hkbNodeChildInfo>(hkbNodeChildInfo *, int, hkTrait::TraitBool<0>);
+template void hkbBehaviorGraph::copySyncInfo<0, 1>(hkbGenerator const *, hkbGenerator const *);
+template hkbGeneratorSyncInfo const & hkbBehaviorGraph::getSyncInfo<0>(hkbGenerator const *) const;
 template void hkEnum<hkbNodeType, unsigned char>::operator=(hkbNodeType);
 template hkResult hkArrayBase<hkbNodeChildInfo>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkbNodeChildInfo>::_setSize(hkMemoryAllocator &, int);

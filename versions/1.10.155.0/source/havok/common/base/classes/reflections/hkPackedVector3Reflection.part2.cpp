@@ -1,28 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8b40
-// hkPackedVector3::staticClass   hkpackedvector3reflection.cpp:58
-namespace f4m_141de8b50 {
-extern unsigned char hkPackedVector3Class_f[];
-
-void* hkPackedVector3_staticClass()
-{
-    return hkPackedVector3Class_f;
-}
-}   // namespace f4m_141de8b50
-
-// @f4 0x141de8b50
-// hkPackedVector8_3::staticClass   hkpackedvector3reflection.cpp:106
-namespace f4m_141de8b60 {
-extern unsigned char hkPackedVector8_3Class_f[];
-
-void* hkPackedVector8_3_staticClass()
-{
-    return hkPackedVector8_3Class_f;
-}
-}   // namespace f4m_141de8b60
-
 // @f4 0x141de8b60
 // cleanupLoadedObjecthkPackedVector3   hkpackedvector3reflection.cpp:65
 namespace f4m_141de8b70 {

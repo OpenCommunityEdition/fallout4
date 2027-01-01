@@ -2,10 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbVariableValueSet;
 class __declspec(dllexport) hkbBehaviorGraph;
+class __declspec(dllexport) hkbBindable;
 
 #include "havok/behavior/behavior/variables/hkbvariablebindingsetutils.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
+#include "havok/source/behavior/behavior/node/hkbbindable.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
@@ -13,10 +17,14 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #ifdef BETAVERSION
-#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkrefvariant.h"
 #endif
 
+bool (*phkMath_isFinite)(const float) = &hkMath::isFinite;
+bool (*phkMath_clamp_bool_bool_bool)(bool, bool, bool) = &hkMath::clamp<bool, bool, bool>;
+signed char (*phkMath_clamp_signed_char_signed_char_signed_char)(signed char, signed char, signed char) = &hkMath::clamp<signed char, signed char, signed char>;
+short (*phkMath_clamp_short_short_short)(short, short, short) = &hkMath::clamp<short, short, short>;
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template bool hkbVariableBindingSetUtils::checkIsFinite<signed char>(signed char);
 template bool hkbVariableBindingSetUtils::checkIsFinite<short>(short);
 template bool hkbVariableBindingSetUtils::checkIsFinite<int>(int);
@@ -66,10 +74,5 @@ template bool hkbVariableBindingSetUtils::VariableToMemberCopier<int, hkBool>::c
 template bool hkbVariableBindingSetUtils::VariableToMemberCopier<bool, hkBool>::copy(hkbVariableValue &, int, hkBool *, bool);
 
 #ifdef BETAVERSION
-bool (*phkMath_isFinite)(const float) = &hkMath::isFinite;
-bool (*phkMath_clamp_bool_bool_bool)(bool, bool, bool) = &hkMath::clamp<bool, bool, bool>;
-signed char (*phkMath_clamp_signed_char_signed_char_signed_char)(signed char, signed char, signed char) = &hkMath::clamp<signed char, signed char, signed char>;
-short (*phkMath_clamp_short_short_short)(short, short, short) = &hkMath::clamp<short, short, short>;
-int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template hkRefVariant const & hkArrayBase<hkRefVariant>::operator[](int) const;
 #endif

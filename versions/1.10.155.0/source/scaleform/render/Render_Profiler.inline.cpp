@@ -5,6 +5,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileModi
 #endif
 
 #ifdef BETAVERSION
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/render/render_profiler.h"
 #include "scaleform/render/render_types2d.h"
 #endif

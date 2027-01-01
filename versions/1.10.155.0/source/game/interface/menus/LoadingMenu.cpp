@@ -1,9 +1,21 @@
+#include <windows.h>
+#include "bsaudio/bsaudiomanager.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/menus/loadingmenu.h"
 #include "game/interface/menus/loadingmenu.local.h"
+#include "game/misc/main.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/fileio/tes.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/gameplay/tesloadscreen.h"
+
+extern Main *appMain;
+extern NiPointer<PlayerCharacter> pPlayer;
+extern TES *tes;
 
 SettingT<INISettingCollection> bUseAllNonDefaultLoadScreensFirst("bUseAllNonDefaultLoadScreensFirst:Interface", false);
 SettingT<INISettingCollection> sForcedLoadScreenEditorID("sForcedLoadScreenEditorID:Interface", "");
@@ -55,12 +67,57 @@ SettingT<INISettingCollection> fLoadingMenuSceneLight3SpotFOV("fLoadingMenuScene
 SettingT<INISettingCollection> bDefRenderLoadingMenu("bDefRenderLoadingMenu:Interface", true);
 SettingT<INISettingCollection> sLoadScreenLUT("sLoadScreenLUT:Display", "Textures\\Effects\\LUTs\\LoadingMenuColorLUT.dds");
 
+void LoadingMenu::MapCodeObjectFunctions() {
+    MapCodeMethodToASFunction("requestLoadingText", 0);
+}
+
 namespace {
 
-CollectGoodLoadingScreensFunctor::CollectGoodLoadingScreensFunctor(LoadingMenu *apLoad, unsigned int &arNumNonDefaultScreens, BSScrapArray<TESLoadScreen *> &arArtScreensA, BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &arValidScreensA) : pLoad(apLoad), rNumNonDefaultScreens(arNumNonDefaultScreens), rArtScreensA(arArtScreensA), rValidScreensA(arValidScreensA), uiArtNonDefault(0) {}
+CollectGoodLoadingScreensFunctor::CollectGoodLoadingScreensFunctor(LoadingMenu *apLoad, unsigned int &arNumNonDefaultScreens,
+                                                                   BSScrapArray<TESLoadScreen *> &arArtScreensA,
+                                                                   BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &arValidScreensA) :
+                                                                   pLoad(apLoad), rNumNonDefaultScreens(arNumNonDefaultScreens),
+                                                                   rArtScreensA(arArtScreensA), rValidScreensA(arValidScreensA),
+                                                                   uiArtNonDefault(0) {}
 
 }  // namespace
 
+bool LoadingMenu::IsValidLoadScreen(TESLoadScreen *apScreen) const {
+    if (appMain->GameReset())
+        return (apScreen->GetFormFlags() & 0x400) ? true : false;
+    return apScreen->CanDisplay();
+}
+
+bool LoadingMenu::ShouldHandleEvent(const InputEvent *apInputEvent) {
+    return bInitForegroundModel || bTestingLoadingMenu_S;
+}
+
+void LoadingMenu::StartTestingLoadingMenu() {
+    bTestingLoadingMenu_S = true;
+    tes->ShowLoadingMenu(pPlayer->QCurrentLocation(), false, false);
+    while (bTestingLoadingMenu_S) {
+        appMain->Run_WindowsMessageLoop();
+        Sleep(50);
+    }
+    tes->HideLoadingMenu(0, false, -1.0f, false);
+}
+
 void LoadingMenu::StopTestingLoadingMenu() {
     bTestingLoadingMenu_S = false;
+}
+
+void LoadingMenu::InitializeSounds() {
+    BSAudioManager::QInstance().GetSoundHandleByName(hRotationSoundLoop, "UILoadScreenRotateHorizontalLP", 0.0f, 0, 0);
+    BSAudioManager::QInstance().GetSoundHandleByName(hZoomSoundLoop, "UILoadScreenZoomLP", 0.0f, 0, 0);
+}
+
+void LoadingMenu::ReleaseSounds() {
+    if (hRotationSoundLoop.IsValid()) {
+        hRotationSoundLoop.Stop();
+        hRotationSoundLoop.Release(true);
+    }
+    if (hZoomSoundLoop.IsValid()) {
+        hZoomSoundLoop.Stop();
+        hZoomSoundLoop.Release(true);
+    }
 }

@@ -27,8 +27,6 @@
 "?BSPCOrbisGamepadDevice_ResetDeviceLight@HandleOwner@f4m_141b33d50@@QEAAHXZ": "?ResetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXXZ",
 "?BSPCOrbisGamepadDevice_SetDeviceLight@BSPCOrbisGamepadDevice@f4m_141b33d10@@QEAAXPEBUColorInput@2@@Z": "?SetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXAEAY02$$CBI@Z",
 "?BSPCOrbisGamepadDevice_Shutdown@f4m_141b33c40@@YAXPEBUObject_141b33c40@1@@Z": "?Shutdown@BSPCOrbisGamepadDevice@@UEAAXXZ",
-"?ClearInputState@BSPCOrbisGamepadDevice@f4m_141b33c60@@QEAAXXZ": "?ClearInputState@BSPCOrbisGamepadDevice@@UEAAXXZ",
-"?memset@f4m_141b33c60@@YA_J_JHH@Z": "memset",
 "?scePadClose@f4m_141b33c40@@YAXH@Z": "scePadClose",
 "?scePadResetLightBar@f4m_141b33d50@@YAHI@Z": "scePadResetLightBar",
 "?scePadSetLightBar@f4m_141b33d10@@YAXHPEAUPadColor@1@@Z": "scePadSetLightBar",

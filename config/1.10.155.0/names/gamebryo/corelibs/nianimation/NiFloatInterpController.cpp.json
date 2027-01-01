@@ -3,24 +3,10 @@
 "?NiFloatInterpolator_ms_RTTI@@3EA": "?ms_RTTI@NiFloatInterpolator@@2VNiRTTI@@B"
 },
 "3": {
-"??0FloatInterpolator_FUN_141c1df30@f4m_141c56470@@QEAA@M@Z": "??0NiFloatInterpolator@@QEAA@M@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_141c56470@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_141c56570@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c56470@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_141c56570@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_Allocate@f4m_141c56570@@YAPEAXPEAUMemoryManager@1@HHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c56470@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_141c56570@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiBlendFloatInterpolator_ctor@f4m_141c56570@@YAXPEAXEME@Z": "??0NiBlendFloatInterpolator@@QEAA@_NME@Z",
-"?NiFloatInterpController_CopyMembers@f4m_141c56410@@YAXXZ": "?CopyMembers@NiFloatInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiFloatInterpController_CreateBlendInterpolator@f4m_141c56570@@YAXPEAXIE0ME@Z": "?CreateBlendInterpolator@NiFloatInterpController@@UEBAPEAVNiBlendInterpolator@@G_N0ME@Z",
-"?NiFloatInterpController_CreatePoseInterpolator@f4m_141c56470@@YAPEAVFloatInterpolator_FUN_141c1df30@1@PEAVLightDimmerController@1@@Z": "?CreatePoseInterpolator@NiFloatInterpController@@UEAAPEAVNiInterpolator@@G@Z",
-"?NiFloatInterpController_InterpolatorIsCorrectType@Object_141c56610@f4m_141c56610@@QEAAXPEAVInner_141c56610@2@@Z": "?InterpolatorIsCorrectType@NiFloatInterpController@@MEBA_NPEAVNiInterpolator@@G@Z",
 "?NiFloatInterpController_ms_RTTI@f4m_142af2350@@3UTypeRegistration@1@A": "?ms_RTTI@NiFloatInterpController@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af2350@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiSingleInterpController_CopyMembers@f4m_141c56410@@YAXXZ": "?CopyMembers@NiSingleInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiSingleInterpController_ms_RTTI@f4m_142af2350@@3UTypeInfo@1@A": "?ms_RTTI@NiSingleInterpController@@2VNiRTTI@@B",
 "?init_ms_RTTI@f4m_142af2350@@YAXXZ": "`dynamic initializer for 'NiFloatInterpController::ms_RTTI''"
 }

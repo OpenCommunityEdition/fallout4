@@ -1,14 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BipedAnim.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSCloningProcess;
 namespace BSModelDB { class __declspec(dllexport) HandleListHead; }
 class __declspec(dllexport) OwnedController;
 class __declspec(dllexport) BGSObjectInstance;
+namespace InventoryInterface { class __declspec(dllexport) Handle; }
 class __declspec(dllexport) NiNode;
 class __declspec(dllexport) BSFlattenedBoneRef;
 class __declspec(dllexport) WeaponAnimationGraphManagerHolder;
 class __declspec(dllexport) NiObject;
+namespace BSConnectPoint { class __declspec(dllexport) Parents; }
 class __declspec(dllexport) TESObjectARMO;
 class __declspec(dllexport) BipedAnim;
+class __declspec(dllexport) TESBipedModelForm;
 class __declspec(dllexport) TESObjectARMA;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) TESModel;
@@ -23,26 +27,41 @@ class __declspec(dllexport) BSClothExtraData;
 class __declspec(dllexport) BGSTextureSet;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSEquipIndex;
-namespace BSConnectPoint { class __declspec(dllexport) Parents; }
+class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) NiAVObject;
 namespace BSSkin { class __declspec(dllexport) Instance; }
 class __declspec(dllexport) NiCloningProcess;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bsclothextradata.h"
 #include "bshavok/bsconnectpoint.h"
+#include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsbehaviorgraphextradata.h"
+#include "bsmain/bscloningprocess.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actorstate.h"
@@ -64,13 +83,20 @@ class __declspec(dllexport) NiCloningProcess;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#include "gamebryo/gamebryoenums.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "shared/animation/weaponanimationgraphmanagerholder.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/bgsobjectinstanceextra.h"
+#include "shared/facegen/bsfacegendb.h"
 #include "shared/facegen/bsfacegenninode.h"
+#include "shared/formcomponents/tesbipedmodelform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesmodel.h"
+#include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bipedanim.h"
+#include "shared/misc/bipedanim.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tempeffects/bsdismember.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/character/bgskeyword.h"
@@ -85,6 +111,10 @@ class __declspec(dllexport) NiCloningProcess;
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#endif
 
 template bool BGSObjectInstance::operator==<TESForm const>(TESForm const *) const;
 template bool BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::operator==<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &) const;
@@ -105,10 +135,12 @@ template unsigned int Find<BGSObjectInstance, ArrayEqualFunctor<BGSObjectInstanc
 template ModelReferenceEffect * ReferenceEffect::InstantiateBipedAnimHitEffect<BGSArtObject, ModelReferenceEffect>(TESObjectREFR *, BGSArtObject *);
 template bool IsInArray<BGSObjectInstance, ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance>, BSTArrayHeapAllocator, BGSObjectInstance>(BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &, BGSObjectInstance const &, ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance> const &);
 template bool IsInArray<BGSObjectInstance, BSTArrayHeapAllocator, BGSObjectInstance>(BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &, BGSObjectInstance const &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<DoAdjustSkinComplexion>(NiAVObject *, DoAdjustSkinComplexion &);
 template BSModelDB::HandleListHead::HandleList *&& std::move<BSModelDB::HandleListHead::HandleList *&>(BSModelDB::HandleListHead::HandleList *&);
 template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const && std::move<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &>(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> const && std::move<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> const &>(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> const &);
 template BGSObjectInstanceT<TESObjectARMO>::BGSObjectInstanceT(TESObjectARMO *, TBO_InstanceData *);
+template BGSObjectInstanceT<TESObjectWEAP>::BGSObjectInstanceT(BGSObjectInstance const &);
 template BSScrapArray<NiPointer<NiAVObject>>::BSScrapArray(unsigned int);
 template BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<NiAVObject const *>::BSTArrayConstIterator(NiAVObject const *const *);
@@ -188,3 +220,8 @@ template void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObje
 template BSTArrayConstIterator<NiAVObject const *> BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<NiAVObject const *> BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::end() const;
 template hclBSWorld * hkRefPtr<hclBSWorld>::val() const;
+
+#ifdef BETAVERSION
+template BSBehaviorGraphExtraData * NiAssertCastHelper<BSBehaviorGraphExtraData, NiExtraData>(NiExtraData *);
+template BSClothExtraData * NiAssertCastHelper<BSClothExtraData, NiExtraData>(NiExtraData *);
+#endif

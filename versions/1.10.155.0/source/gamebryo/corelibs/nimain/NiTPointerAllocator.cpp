@@ -1,7 +1,11 @@
+#include "bscore/bsnonreentrantspinlock.h"
+#include "bscore/bssmallblockallocator.h"
+#include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.local.h"
 
 void *_NiMalloc(unsigned __int64);
 void _NiFree(void *);
+namespace { extern BSSmallBlockAllocatorUtil::TLockingUserPool<24, BSPointerAllocatorPageAllocator, BSNonReentrantSpinLock> *pAlloc; }
 
 namespace {
 
@@ -15,3 +19,7 @@ void BSPointerAllocatorPageAllocator::Deallocate(void *apPagePtr) {
 }
 
 }  // namespace
+
+void BSPointerAllocator::Deallocate(void *p) {
+    pAlloc->Deallocate(p);
+}

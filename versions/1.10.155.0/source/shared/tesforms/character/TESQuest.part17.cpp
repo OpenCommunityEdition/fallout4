@@ -35,36 +35,6 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 
-// @f4 0x1405d40f0
-// QuestStatus::RegisterSink   tesquest.cpp:134
-namespace f4m_1405d4100 {
-struct Object;
-struct Owner;
-Owner* QuestStatus_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void QuestStatus_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(QuestStatus_QEventSource(object), object);
-}
-}   // namespace f4m_1405d4100
-
-// @f4 0x1405d4120
-// QuestStatus::UnregisterSink   tesquest.cpp:139
-namespace f4m_1405d4130 {
-struct Object;
-struct Owner;
-Owner* QuestStatus_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void QuestStatus_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(QuestStatus_QEventSource(object), object);
-}
-}   // namespace f4m_1405d4130
-
 // @f4 0x1405d4150
 // QuestStatus::NotifyOfQuestStatus   tesquest.cpp:144
 namespace f4m_1405d4160 {
@@ -91,36 +61,6 @@ void QuestStatus_NotifyOfQuestStatus(void* aObject, int aValue)
     BSTEventSource_Notify(QuestStatus_QEventSource(aObject), &params);
 }
 }   // namespace f4m_1405d4160
-
-// @f4 0x1405d4180
-// TESQuestEvent::RegisterSink   tesquest.cpp:161
-namespace f4m_1405d4190 {
-struct Object;
-struct Owner;
-Owner* TESQuestEvent_QEventSource(Object* object);
-void BSTEventSource_RegisterSink_2(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void TESQuestEvent_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink_2(TESQuestEvent_QEventSource(object), object);
-}
-}   // namespace f4m_1405d4190
-
-// @f4 0x1405d41b0
-// TESQuestEvent::UnregisterSink   tesquest.cpp:166
-namespace f4m_1405d41c0 {
-struct Object;
-struct Owner;
-Owner* TESQuestEvent_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink_2(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void TESQuestEvent_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink_2(TESQuestEvent_QEventSource(object), object);
-}
-}   // namespace f4m_1405d41c0
 
 // @f4 0x1405d41e0
 // TESQuestEvent::Notify   tesquest.cpp:171
@@ -649,14 +589,6 @@ void TESQuest_InitSDM()
 }
 }   // namespace f4m_1405d4a70
 
-// @f4 0x1405d4b20
-// TESQuest::KillSDM   tesquest.cpp:300
-namespace f4m_1405d4b30 {
-// Reference: saved FNV singleton material teardown. Target singleton independently bound; concrete type unknown.
-struct Child {virtual ~Child();};extern Child* TESQuest_pPlayerDefaultAlias;
-void TESQuest_KillSDM(){delete TESQuest_pPlayerDefaultAlias;TESQuest_pPlayerDefaultAlias=0;}
-}   // namespace f4m_1405d4b30
-
 // @f4 0x1405d5550
 // TESQuest::LoadPartial   tesquest.cpp:4989
 namespace f4m_1405d5560 {
@@ -830,18 +762,6 @@ bool TESQuest::LoadPartial(TESFile* apFile)
 }
 }   // namespace f4m_1405d5560
 
-// @f4 0x1405d5750
-// TESQuest::GetRevertFile   tesquest.cpp:6242
-namespace f4m_1405d5760 {
-void TESQuest_GetQuestDataFile();
-
-void TESQuest_GetRevertFile(void)
-{
-    TESQuest_GetQuestDataFile();
-    return;
-}
-}   // namespace f4m_1405d5760
-
 // @f4 0x1405d5760
 // TESQuest::GetQuestDataFile   tesquest.cpp:5007
 namespace f4m_1405d5770 {
@@ -899,17 +819,6 @@ void* TESQuest_GetQuestDataFile(void* key)
 	return TESForm_GetFile(key, -1);
 }
 }   // namespace f4m_1405d5770
-
-// @f4 0x1405d5cb0
-// TESQuest::IsParentForm   tesquest.cpp:7969
-namespace f4m_1405d5cc0 {
-class TESQuest;
-
-bool TESQuest_IsParentForm(const TESQuest*)
-{
-    return true;
-}
-}   // namespace f4m_1405d5cc0
 
 // @f4 0x1405d5cc0
 // TESQuest::IsFormTypeChild   tesquest.cpp:7978
@@ -2032,27 +1941,6 @@ void TESQuest_RemoveScene(AttachmentOwner* owner, Attachment* attachment) {
 }
 }   // namespace f4m_1405d6510
 
-// @f4 0x1405d65b0
-// TESQuest::SetEnabled   tesquest.cpp:4466
-namespace f4m_1405d65c0 {
-struct Widget_1405d65c0
-{
-    void** vtable;
-    uint8_t unk08[236];
-    uint16_t flag;
-};
-
-void TESQuest_SetEnabled(Widget_1405d65c0* widget, bool enabled)
-{
-    if (enabled)
-        widget->flag |= 1;
-    else
-        widget->flag &= 0xfffe;
-
-    ((void (*)(Widget_1405d65c0*, int))widget->vtable[13])(widget, 2);
-}
-}   // namespace f4m_1405d65c0
-
 // @f4 0x1405d65f0
 // TESQuest::SetWantDormant   tesquest.cpp:4576
 namespace f4m_1405d6600 {
@@ -3056,110 +2944,6 @@ void TESQuest::GetQuestLog(List*out,TESQuest*quest,bool completed,bool newest,bo
 }
 }   // namespace f4m_1405d7420
 
-// @f4 0x1405d76c0
-// TESQuest::GetCurrentStage   tesquest.cpp:5659
-namespace f4m_1405d76d0 {
-// TESQuest_GetCurrentStage: returns the 16-bit value at +0x2B4.
-// src: reasoned (name unknown)
-struct Object_1405d76d0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint32_t unk2B0;  // 2B0
-    uint16_t value;  // 2B4
-
-    uint16_t TESQuest_GetCurrentStage();
-};
-
-uint16_t Object_1405d76d0::TESQuest_GetCurrentStage()
-{
-    return value;
-}
-}   // namespace f4m_1405d76d0
-
 // @f4 0x1405d7a10
 // TESQuest::StartEnabledScenes   tesquest.cpp:7512
 namespace f4m_1405d7a20 {
@@ -3246,31 +3030,6 @@ void TESQuest::StopAllScenes()
 }
 }   // namespace f4m_1405d7a90
 
-// @f4 0x1405d7ae0
-// TESQuest::UpdateQuest   tesquest.cpp:5487
-namespace f4m_1405d7af0 {
-void TESQuest_StartOrEndScenes(void*);
-void TESQuest_RunActiveScenes(void*);
-
-void TESQuest_UpdateQuest(void* apArg1)
-{
-    TESQuest_StartOrEndScenes(apArg1);
-    TESQuest_RunActiveScenes(apArg1);
-}
-}   // namespace f4m_1405d7af0
-
-// @f4 0x1405d7b10
-// TESQuest::AddQuestUpdateJob   tesquest.cpp:5480
-namespace f4m_1405d7b20 {
-void UpdateQuestJob_f();
-void BSJobs_JobList_AddJob(void*, void (*)(), void*, int);
-
-void TESQuest_AddQuestUpdateJob(void* apArg1, void* apArg2)
-{
-    BSJobs_JobList_AddJob(apArg2, UpdateQuestJob_f, apArg1, 0);
-}
-}   // namespace f4m_1405d7b20
-
 // @f4 0x1405d7b30
 // TESQuest::HasHellos   tesquest.cpp:7844
 namespace f4m_1405d7b40 {
@@ -3324,30 +3083,6 @@ extern "C" int32_t TESQuest_ResetAllSpeechChallengesFunctor_op_call(void* self, 
 }
 }   // namespace f4m_1405d7be0
 
-// @f4 0x1405d7c20
-// TESQuest::OnStartUpShutDownFunctor::operator()   tesquest.cpp:7583
-namespace f4m_1405d7c30 {
-// Applies the update to the object.  src: reasoned name
-extern "C" void BGSScene_SetSceneActive(void* aObject, unsigned char aFlag);
-
-// The object being updated.  src: reasoned name
-struct Target
-{
-    char pad000[0xb8];
-    unsigned char m_b8;  // 0xb8
-};
-
-// Updates the object when the flag allows it.
-// src: reasoned name
-int TESQuest_OnStartUpShutDownFunctor_op_call(unsigned char* a1, Target* a2)
-{
-    if (a2 != NULL && (*a1 == 0 || (a2->m_b8 & 1) != 0))
-        BGSScene_SetSceneActive(a2, *a1);
-
-    return 1;
-}
-}   // namespace f4m_1405d7c30
-
 // @f4 0x1405d7c60
 // TESQuest::RunActiveSceneFunctor::operator()   tesquest.cpp:7597
 namespace f4m_1405d7c70 {
@@ -3384,46 +3119,6 @@ int TESQuest_RunActiveSceneFunctor_op_call(Owner_1405d7c70* self, Form_1405d7c70
     return 1;
 }
 }   // namespace f4m_1405d7c70
-
-// @f4 0x1405d7cc0
-// TESQuest::CompleteREFSceneActionFunctor::operator()   tesquest.cpp:7611
-namespace f4m_1405d7cd0 {
-uint64_t BGSScene_CompleteActionforRef(uint64_t, uint64_t);
-
-uint32_t TESQuest_CompleteREFSceneActionFunctor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (arg2 == 0) {
-        return 1;
-    }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x28);
-    if ((value1 & 1) == 0) {
-        return 1;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    BGSScene_CompleteActionforRef(arg2, value2);
-    return 1;
-}
-}   // namespace f4m_1405d7cd0
-
-// @f4 0x1405d7cf0
-// TESQuest::RestartSceneActionsOnForcedAliasRefFunctor::operator()   tesquest.cpp:7623
-namespace f4m_1405d7d00 {
-uint64_t BGSScene_RestartActiveActionForAlias(uint64_t, uint32_t);
-
-uint32_t TESQuest_RestartSceneActionsOnForcedAliasRefFunctor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (arg2 == 0) {
-        return 1;
-    }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x28);
-    if ((value1 & 1) == 0) {
-        return 1;
-    }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
-    BGSScene_RestartActiveActionForAlias(arg2, value2);
-    return 1;
-}
-}   // namespace f4m_1405d7d00
 
 // @f4 0x1405d7d20
 // TESQuest::StartOrEndScenes   tesquest.cpp:7536
@@ -3549,43 +3244,6 @@ void TESQuest::RunActiveScenes()
     }
 }
 }   // namespace f4m_1405d7db0
-
-// @f4 0x1405d7e30
-// TESQuest::AcceptVisitor   tesquest.cpp:7126
-namespace f4m_1405d7e40 {
-// Accepts a story manager visitor: the visitor visits this quest.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-class BGSStoryManagerBranchNode;
-class BGSStoryManagerQuestNode;
-class TESQuest;
-
-// src: RTTI (BGSStoryManagerTreeVisitor); slots 00-03 after CommonLibF4 BGSStoryManagerTreeForm.h
-class BGSStoryManagerTreeVisitor
-{
-public:
-    virtual ~BGSStoryManagerTreeVisitor();
-    virtual int32_t VisitBranchNode(BGSStoryManagerBranchNode& node) = 0;          // VisitControl
-    virtual int32_t VisitQuestNode(BGSStoryManagerQuestNode& node, bool canReset) = 0;
-    virtual int32_t VisitQuest(TESQuest& quest) = 0;
-};
-
-// src: RTTI (TESQuest)
-class TESQuest
-{
-public:
-    virtual ~TESQuest();
-    int32_t TESQuest_AcceptVisitor(BGSStoryManagerTreeVisitor& visitor);
-};
-
-int32_t TESQuest::TESQuest_AcceptVisitor(BGSStoryManagerTreeVisitor& visitor)
-{
-    return visitor.VisitQuest(*this);
-}
-}   // namespace f4m_1405d7e40
 
 // @f4 0x1405d7e50
 // TESQuest::UpdateCurrentTargets   tesquest.cpp:6407
@@ -3937,18 +3595,6 @@ void TESQuest::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_1405d8f80
 
-// @f4 0x1405d9410
-// TESQuest::PostLoadGame   tesquest.cpp:6221
-namespace f4m_1405d9420 {
-void TESQuest_ClearUnneededChildData();
-
-void TESQuest_PostLoadGame(void)
-{
-    TESQuest_ClearUnneededChildData();
-    return;
-}
-}   // namespace f4m_1405d9420
-
 // @f4 0x1405d9420
 // TESQuest::ClearUnneededChildData   tesquest.cpp:6227
 namespace f4m_1405d9430 {
@@ -4182,21 +3828,6 @@ void TESQuest::LoadGameStaticData(BGSLoadGameBuffer* apLoadGameBuffer)
     BGSScene::LoadGameStaticData(apLoadGameBuffer);
 }
 }   // namespace f4m_1405d9520
-
-// @f4 0x1405d9610
-// TESQuest::RevertStaticData   tesquest.cpp:5834
-namespace f4m_1405d9620 {
-void BGSScene_RevertStaticData(void*);
-void TESQuest_ClearPartialQuestData(void*);
-void TESQuest_ReleaseAllReservedForms();
-
-void TESQuest_RevertStaticData(void* apArg1)
-{
-    TESQuest_ClearPartialQuestData(apArg1);
-    TESQuest_ReleaseAllReservedForms();
-    BGSScene_RevertStaticData(apArg1);
-}
-}   // namespace f4m_1405d9620
 
 // @f4 0x1405d9640
 // TESQuest::ClearPartialQuestData   tesquest.cpp:5819
@@ -8395,19 +8026,6 @@ FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, void* k
 }
 }   // namespace f4m_1405dff60
 
-// @f4 0x1405dff90
-// TESQuest::QCompletionXP   tesquest.cpp:7825
-namespace f4m_1405dffa0 {
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAtE0Offset30(const float* const* pointers) {
-    const float* values = pointers[28];
-    if (values) {
-        return values[12];
-    }
-    return 0.0f;
-}
-}   // namespace f4m_1405dffa0
-
 // @f4 0x1405dffb0
 // TESQuest::ClearAliasFromRef   tesquest.cpp:1550
 namespace f4m_1405dffc0 {
@@ -9761,18 +9379,6 @@ unsigned int TESQuest::GetAliasIndex(const BGSBaseAlias& arAlias) const
     return index;
 }
 }   // namespace f4m_1405e2c50
-
-// @f4 0x1405e2d00
-// TESQuest::ClearAllSaidOnceInfosFunctor::operator()   tesquest.cpp:7490
-namespace f4m_1405e2d10 {
-void TESTopic_ClearSaidOnceInfos(void*, void*);
-
-int TESQuest_ClearAllSaidOnceInfosFunctor_op_call(void* apArg1, void* apArg2)
-{
-    TESTopic_ClearSaidOnceInfos(apArg2, apArg2);
-    return 1;
-}
-}   // namespace f4m_1405e2d10
 
 // @f4 0x1405e2d20
 // TESQuest::ClearArraysFunctor::operator()   tesquest.cpp:7671
@@ -11320,51 +10926,6 @@ uint64_t lambda_fc6c46d6(TESForm *form)
 }
 }   // namespace f4m_1405e4930
 
-// @f4 0x1405e4990
-// <lambda_aeacf5cd01f8cf3be97d2cc632c01efc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405e49a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_aeacf5cd_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1405e49a0
-
-// @f4 0x1405e4aa0
-// <lambda_a43c9fcf9fcdff8fffb947c68b48fada>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405e4ab0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_a43c9fcf_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1405e4ab0
-
-// @f4 0x1405e4ac0
-// <lambda_a43c9fcf9fcdff8fffb947c68b48fada>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405e4ad0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_a43c9fcf(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1405e4ad0
-
 // @f4 0x1405e4d40
 // <lambda_2b5bf754f1aac2003c8fe0510ae5ab09>::operator()   bgslocation.h:376
 namespace f4m_1405e4d50 {
@@ -11775,28 +11336,6 @@ int Owner_1405e5220::lambda_32645187_op_call(Source_1405e5220* source)
 }
 }   // namespace f4m_1405e5220
 
-// @f4 0x1405e52f0
-// <lambda_662347f50b0d2ac87b23623ee2afca83>::operator()   extradataobjects.h:1304
-namespace f4m_1405e5300 {
-uint64_t ExtraLinkedRef_GetReferenceFromData(uint64_t, uint64_t, uint32_t);
-typedef uint64_t (*HelperCallback1405e5300_48)(uint64_t, uint64_t, uint64_t);
-
-void lambda_662347f5_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value3);
-    const uint64_t callResult1 = ExtraLinkedRef_GetReferenceFromData(value4, arg2, static_cast<uint32_t>(value5));
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    reinterpret_cast<HelperCallback1405e5300_48>(value9)(value8, value7, callResult1);
-    return;
-}
-}   // namespace f4m_1405e5300
-
 // @f4 0x1405e57d0
 // ArrayPartitionRecursive<BGSLocation *,<lambda_650bd8fc7b32e307cfc118e0a7c78de9>,BSScrapArrayAllocator>   bstarrayalg.inl:49
 namespace f4m_1405e57e0 {
@@ -12018,32 +11557,6 @@ void ArrayQuickSortRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_
 }
 }   // namespace f4m_1405e5aa0
 
-// @f4 0x1405e5b20
-// ArrayQuickSortRecursive<TESQuest *,`anonymous namespace'::QuestSorter,BSScrapArrayAllocator>   bstarrayalg.inl:75
-namespace f4m_1405e5b30 {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive_3(Sorter* sorter, void* data, uint32_t low, uint32_t high);
-
-// Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_2(Sorter* sorter, void* data, uint32_t low, uint32_t high)
-{
-    if (low < high) {
-        do {
-            uint32_t pivot = ArrayPartitionRecursive_3(sorter, data, low, high);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_2(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
-                break;
-            low = pivot + 1;
-        } while (low < high);
-    }
-}
-}   // namespace f4m_1405e5b30
-
 // @f4 0x1405e5bb0
 // ArrayQuickSortRecursive<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,<lambda_f1dca0982ef383869c212adeb9bd1aea>,BSTArrayHeapAllocator>   bstarrayalg.inl:75
 namespace f4m_1405e5bc0 {
@@ -12068,43 +11581,6 @@ void ArrayQuickSortRecursive_3(SortedRange* range, void* items, unsigned int low
     }
 }
 }   // namespace f4m_1405e5bc0
-
-// @f4 0x1405e5c80
-// ClearArray<`anonymous namespace'::SharedConditionCache,BSTArrayHeapAllocator>   bstarrayalg.h:137
-namespace f4m_1405e5c90 {
-// BSTArray<T, Allocator>: the allocator's block members come first, the
-// element-count base second.  src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
-
-namespace BSContainer {
-// src: PDB 1.10.155
-template <class T>
-class ArrayElementDeleter {
-};
-}  // namespace BSContainer
-
-// src: PDB 1.10.155 (anonymous namespace in TESQuest.obj)
-struct SharedConditionCache;
-
-// BSTArray<SharedConditionCache *,BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<SharedConditionCache>>  // src: PDB 1.10.155
-void BSTArray_ForEach(BSTArray<SharedConditionCache*, BSTArrayHeapAllocator>* arArray,
-                   BSContainer::ArrayElementDeleter<SharedConditionCache>* deleter);
-
-// ClearArray<SharedConditionCache,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-void ClearArray_4(BSTArray<SharedConditionCache*, BSTArrayHeapAllocator>* arArray, bool abFreeMemory)
-{
-    BSContainer::ArrayElementDeleter<SharedConditionCache> deleter;
-    BSTArray_ForEach(arArray, &deleter);
-    if (arArray->data != nullptr) {
-        if (abFreeMemory) {
-            arArray->Deallocate();
-        }
-        arArray->size = 0;
-    }
-}
-}   // namespace f4m_1405e5c90
 
 // @f4 0x1405e6070
 // BSTArray<BGSScene *,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_d90fba811f1c37d739d2bbabb21152e7> >   bstarray.h:614
@@ -12450,148 +11926,6 @@ template unsigned int FindFirstGreaterEqualSorted<BGSQuestObjective*, QuestObjec
     BGSQuestObjective* const& arValue, const QuestObjectiveIndexCompare& arFunctor, bool& arbFoundExact);
 }   // namespace f4m_1405e70a0
 
-// @f4 0x1405e7270
-// BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<`anonymous namespace'::SharedConditionCache> >   bstarray.h:676
-namespace f4m_1405e7280 {
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* manager, uint32_t* state);
-
-    template <class T>
-    friend struct HeapObject;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-void BSTArrayBase_dtor(BSTArrayBase* array);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Class operator delete through the game's memory manager.
-template <class T>
-struct HeapObject {
-    static void operator delete(void* memory)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
-        DAT_1438cc980.Deallocate(memory, false);
-    }
-};
-
-namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
-
-    template <class T>
-    struct ArrayElementDeleter {
-        ForEachResult operator()(T*& element) const
-        {
-            delete element;
-            return kContinue;
-        }
-    };
-}
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin()
-    {
-        T* first = 0;
-        if (size)
-            first = static_cast<T*>(this->data);
-        return first;
-    }
-    T* end() { return size == 0 ? 0 : static_cast<T*>(this->data) + size; }
-
-    void Destroy()
-    {
-        if (this->data) {
-            this->Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-namespace {
-    class SharedConditionCache : public HeapObject<SharedConditionCache> {
-    public:
-        ~SharedConditionCache()
-        {
-            conditions.Destroy();
-            forms.Destroy();
-        }
-
-        void* owner;
-        BSTArray<void*, BSTArrayHeapAllocator> forms;
-        BSTArray<void*, BSTArrayHeapAllocator> conditions;
-    };
-}
-
-// src: PC_PDB_2019 0x1405e7280
-template <>
-template <>
-BSContainer::ForEachResult BSTArray<SharedConditionCache*, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<SharedConditionCache> >(BSContainer::ArrayElementDeleter<SharedConditionCache>& functor)
-{
-    for (SharedConditionCache*& element : *this) {
-        if (functor(element) != BSContainer::kContinue)
-            return BSContainer::kStop;
-    }
-    return BSContainer::kContinue;
-}
-}   // namespace f4m_1405e7280
-
-// @f4 0x1405e7520
-// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::ActorDialogueChecker>   bstarray.h:688
-namespace f4m_1405e7530 {
-// A 32-bit object handle (copied by value).
-class Handle_1405e7530
-{
-public:
-    Handle_1405e7530(const Handle_1405e7530& other) : value(other.value) {}
-
-    uint32_t value;
-};
-
-int ActorDialogueChecker_op_call(void* visitor, Handle_1405e7530 handle);
-
-struct HandleArray_1405e7530
-{
-    Handle_1405e7530* data;     // 0x00
-    uint32_t capacity;          // 0x08
-    uint32_t pad0C;
-    uint32_t size;              // 0x10
-
-    Handle_1405e7530* begin() { return size == 0 ? 0 : data; }
-    Handle_1405e7530* end() { return size == 0 ? 0 : data + size; }
-};
-
-// Visits every handle; stops at the first result other than 1 and returns it.
-int BSTArray_ForEach_9(HandleArray_1405e7530* handles, void* visitor)
-{
-    Handle_1405e7530* it = handles->begin();
-    Handle_1405e7530* last = handles->end();
-    int result = 1;
-    for (; it != last; ++it)
-    {
-        result = ActorDialogueChecker_op_call(visitor, *it);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_1405e7530
-
 // @f4 0x1405e75a0
 // BSTArray<BGSBaseAlias *,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::FindForceIntoFunc>   bstarray.h:688
 namespace f4m_1405e75b0 {
@@ -12804,39 +12138,6 @@ BSContainer::ForEachResult_1405e76a0 AliasArrayOwner_1405e76a0::BSTArray_ForEach
     return BSContainer::kContinue;
 }
 }   // namespace f4m_1405e76a0
-
-// @f4 0x1405e7730
-// BSTArray<BGSBaseAlias *,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::TextDataClearFunc>   bstarray.h:676
-namespace f4m_1405e7740 {
-struct Item;
-struct Context;
-
-uint32_t TextDataClearFunc_op_call(Context* context, Item* item);
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    Item** begin() const { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() const { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
-};
-
-// Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_11(ItemArray* items, Context* context)
-{
-    Item** it = items->begin();
-    Item** end = items->end();
-    uint32_t result = 1;
-    while (it != end) {
-        result = TextDataClearFunc_op_call(context, *it);
-        if (result != 1)
-            break;
-        ++it;
-    }
-    return result;
-}
-}   // namespace f4m_1405e7740
 
 // @f4 0x1405e7890
 // BSTArray<TESTopic *,BSTArrayHeapAllocator>::ForEach<<lambda_2c8a76c0508413733b2b83d458e91fdf> >   bstarray.h:700
@@ -13671,39 +12972,6 @@ ForEachResult_1405e77c0 TopicArray_1405e77c0::BSTArray_ForEach_20(ReloadInfosLam
     return eResult;
 }
 }   // namespace f4m_1405e8470
-
-// @f4 0x1405e8660
-// BSTArray<NiPointer<TESObjectREFR>,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::CheckRefAgainstConditionsFunc>   bstarray.h:676
-namespace f4m_1405e8670 {
-struct Item;
-struct Context;
-
-uint32_t CheckRefAgainstConditionsFunc_op_call(Context* context, Item* item);
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    Item** begin() const { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() const { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
-};
-
-// Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_21(ItemArray* items, Context* context)
-{
-    Item** it = items->begin();
-    Item** end = items->end();
-    uint32_t result = 1;
-    while (it != end) {
-        result = CheckRefAgainstConditionsFunc_op_call(context, *it);
-        if (result != 1)
-            break;
-        ++it;
-    }
-    return result;
-}
-}   // namespace f4m_1405e8670
 
 // @f4 0x1405e86d0
 // BSTArray<TESTopic *,BSTArrayHeapAllocator>::ForEach<TESQuest::ClearAllSaidOnceInfosFunctor>   bstarray.h:676
@@ -14780,57 +14048,6 @@ void TESQuest::ForEachAliasedRef(const F& arFunc) const
 template void TESQuest::ForEachAliasedRef<lambda_cd9b20f196e5f2c63879ee1fb0f985d7>(const lambda_cd9b20f196e5f2c63879ee1fb0f985d7&) const;
 }   // namespace f4m_1405e8fc0
 
-// @f4 0x1405e9060
-// GridCellArray::ForEachAttachedCell<ForEachReferenceFunc<`anonymous namespace'::CheckRefAgainstConditionsFunc> >   gridcell.h:118
-namespace f4m_1405e9070 {
-struct GridEntry_1405e9070
-{
-    void* vtable_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    unsigned int field_40;
-    unsigned char kind_44;
-};
-
-struct Grid
-{
-    void* field_00;
-    void* field_08;
-    unsigned int size_10;
-};
-
-GridEntry_1405e9070** GridCellArray_Get(Grid* grid, unsigned int x, unsigned int y);
-int TESObjectCELL_ForEachReference(GridEntry_1405e9070* entry, void* target);
-
-int GridCellArray_ForEachAttachedCell(Grid* grid, void** target, GridEntry_1405e9070* only)
-{
-    int ok = 1;
-    for (unsigned int x = 0; x < grid->size_10 && ok == 1; ++x)
-    {
-        for (unsigned int y = 0; y < grid->size_10 && ok == 1; ++y)
-        {
-            GridEntry_1405e9070* entry = *GridCellArray_Get(grid, x, y);
-            if (entry && entry->kind_44 == 8)
-            {
-                if (only)
-                {
-                    if (only != entry)
-                        continue;
-                    only = 0;
-                }
-                ok = TESObjectCELL_ForEachReference(entry, *target);
-            }
-        }
-    }
-    return ok;
-}
-}   // namespace f4m_1405e9070
-
 // @f4 0x1405e9110
 // TESDataHandler::ForEachCompiledFileInLoadOrder<<lambda_f9d9086a29b20642b30d85012146fa8d> >   tesdatahandler.h:570
 namespace f4m_1405e9120 {
@@ -15112,100 +14329,6 @@ template<>void TESDataHandler::ForEachFormOfType<ForEachWorldSpaceFunctor<CheckR
  }
 }
 }   // namespace f4m_1405e9440
-
-// @f4 0x1405e94f0
-// TESDataHandler::ForEachFormOfType<`anonymous namespace'::CheckUnloadedRefsFunctor>   tesdatahandler.h:384
-namespace f4m_1405e9500 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
-};
-
-struct ListOwner {
-    uint8_t field_00[0x68];
-    PointerArray lists[1];
-};
-
-int CheckUnloadedRefsFunctor_op_call(void* context, void* item);
-
-void TESDataHandler_ForEachFormOfType(ListOwner* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
-    for (void* item : list) {
-        if (item != nullptr && CheckUnloadedRefsFunctor_op_call(context, item) == 0) {
-            break;
-        }
-    }
-}
-}   // namespace f4m_1405e9500
-
-// @f4 0x1405e9560
-// TESDataHandler::ForEachFormOfType<`anonymous namespace'::GetAllGoodLocationsFunctor>   tesdatahandler.h:384
-namespace f4m_1405e9570 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
-};
-
-struct ListOwner {
-    uint8_t field_00[0x68];
-    PointerArray lists[1];
-};
-
-int GetAllGoodLocationsFunctor_op_call(void* context, void* item);
-
-void TESDataHandler_ForEachFormOfType_2(ListOwner* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
-    for (void* item : list) {
-        if (item != nullptr && GetAllGoodLocationsFunctor_op_call(context, item) == 0) {
-            break;
-        }
-    }
-}
-}   // namespace f4m_1405e9570
-
-// @f4 0x1405e95d0
-// TESDataHandler::ForEachFormOfType<`anonymous namespace'::LocationUnloadedUniqueActorFunctor>   tesdatahandler.h:384
-namespace f4m_1405e95e0 {
-struct FormRecord;
-struct FormVisitor;
-int32_t LocationUnloadedUniqueActorFunctor_op_call(FormVisitor* visitor, FormRecord* record);
-
-struct FormArray
-{
-    FormRecord** entries;
-    uint32_t capacity;
-    uint32_t allocatorFlags;
-    uint32_t count;
-
-};
-
-struct FormRegistry
-{
-    unsigned char registryState[0x68];
-    FormArray groups[1];
-
-    void TESDataHandler_ForEachFormOfType_3(int32_t group, FormVisitor* visitor);
-};
-
-void FormRegistry::TESDataHandler_ForEachFormOfType_3(int32_t group, FormVisitor* visitor)
-{
-    const FormArray& forms = groups[group];
-    FormRecord** cursor = 0;
-    if (forms.count)
-        cursor = forms.entries;
-    FormRecord** end = 0;
-    if (forms.count)
-        end = forms.entries + forms.count;
-    for (; cursor != end; ++cursor)
-    {
-        FormRecord* record = *cursor;
-        if (record && LocationUnloadedUniqueActorFunctor_op_call(visitor, record) == 0)
-            break;
-    }
-}
-}   // namespace f4m_1405e95e0
 
 // @f4 0x1405e9640
 // TESDataHandler::ForEachFormOfType<<lambda_2c04837f51d7f4466d1e8aeddc1a2de5> >   tesdatahandler.h:413
@@ -16344,171 +15467,6 @@ template void BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch*, BSTA
     const TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>& aFunctor) const;
 }   // namespace f4m_1405e9ee0
 
-// @f4 0x1405e9fd0
-// BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *,BSTArray<TESTopic *,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>,BSTScat   bstscattertable.h:1505
-namespace f4m_1405e9fe0 {
-// BSTScatterTableBase<..BGSDialogueBranch*, BSTArray<TESTopic*>*..>::ForEachImpl<TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>>
-// src: PC_PDB_2019 0x1405e9fe0
-
-namespace BSContainer
-{
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
-}
-
-template <class T, class Allocator>
-class BSTArray;
-
-namespace BSContainer
-{
-	template <class Container, class Functor>
-	ForEachResult ForEach(Container& arContainer, Functor& arFunctor)
-	{
-		ForEachResult eResult = kContinue;
-		for (typename Container::iterator it = arContainer.begin(), itEnd = arContainer.end(); it != itEnd; ++it)
-		{
-			eResult = arFunctor(*it);
-			if (eResult != kContinue)
-				break;
-		}
-		return eResult;
-	}
-}
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	class iterator
-	{
-	public:
-		iterator(T* apItem) : pItem(apItem) {}
-		T& operator*() const { return *pItem; }
-		iterator& operator++() { ++pItem; return *this; }
-		bool operator!=(const iterator& aRHS) const { return pItem != aRHS.pItem; }
-		T* pItem;
-	};
-	bool empty() const { return size == 0; }
-	iterator begin() const { return iterator(empty() ? 0 : static_cast<T*>(Allocator::data)); }
-	iterator end() const { return iterator(empty() ? 0 : static_cast<T*>(Allocator::data) + size); }
-};
-
-class BGSDialogueBranch;
-class TESTopic;
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-template <class Key>
-struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-	Key key;
-	Value value;
-	BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-	unsigned __int64 uiPad;
-	Entry* pEntries;
-};
-
-template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
-struct BSTScatterTableTraits
-{
-	typedef Key KeyType;
-	typedef Value ValueType;
-	typedef BSTScatterTableEntry<Key, Value, Storage> EntryType;
-	typedef Allocator AllocatorType;
-};
-
-template <class Traits>
-class BSTScatterTableBase
-{
-public:
-	typedef typename Traits::EntryType Entry;
-
-	static bool IsEndOrValid(const Entry* p, const Entry* e) { return p >= e || p->pNext != 0; }
-
-protected:
-	template <class Functor>
-	void ForEachImpl(const Functor& aFunctor) const;
-
-public:
-	unsigned int uiPad08;
-	unsigned int uiCapacity;
-	unsigned int uiFree;
-	unsigned int uiGood;
-	const Entry* pSentinel;
-	typename Traits::AllocatorType kAllocator;
-};
-
-class TESQuest
-{
-public:
-	class GetAllMatchingInfosFunctor
-	{
-	public:
-		BSContainer::ForEachResult operator()(TESTopic* apTopic);
-	};
-
-	template <class F>
-	class ForEachTopicFunctor
-	{
-	public:
-		template <class Entry>
-		BSContainer::ForEachResult operator()(const Entry& arEntry) const
-		{
-			if (arEntry.value)
-				BSContainer::ForEach(*arEntry.value, rFunctor);
-			return BSContainer::kContinue;
-		}
-
-		F& rFunctor;
-	};
-};
-
-typedef BSTScatterTableEntry<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage> TopicEntry;
-typedef BSTScatterTableTraits<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage,
-	BSTScatterTableDefaultHashPolicy<BGSDialogueBranch*>, BSTScatterTableHeapAllocator<TopicEntry>, 8> TopicTraits;
-
-template <>
-template <>
-void BSTScatterTableBase<TopicTraits>::ForEachImpl<TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor> >(
-	const TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>& aFunctor) const
-{
-	const Entry* pCurrent = 0;
-	const Entry* pEnd = 0;
-	if (kAllocator.pEntries)
-	{
-		pCurrent = kAllocator.pEntries;
-		pEnd = kAllocator.pEntries + uiCapacity;
-		while (!IsEndOrValid(pCurrent, pEnd))
-			++pCurrent;
-	}
-	const Entry* pStop = kAllocator.pEntries ? kAllocator.pEntries + uiCapacity : 0;
-	while (pCurrent != pStop)
-	{
-		if (aFunctor(*pCurrent) != BSContainer::kContinue)
-			break;
-		do
-		{
-			++pCurrent;
-		} while (pCurrent < pEnd && !pCurrent->pNext);
-	}
-}
-}   // namespace f4m_1405e9fe0
-
 // @f4 0x1405ea0d0
 // BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *,BSTArray<TESTopic *,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>,BSTScat   bstscattertable.h:1505
 namespace f4m_1405ea0e0 {
@@ -16872,239 +15830,6 @@ template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCel
 
 template BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<CheckRefAgainstConditionsFunc> >(const ForEachReferenceFunc<CheckRefAgainstConditionsFunc>&, TESObjectCELL*);
 }   // namespace f4m_1405ea310
-
-// @f4 0x1405ea3b0
-// ExtraDataList::ForEachLinkedRef<`anonymous namespace'::CheckRefAgainstConditionsFunc>   extradatalist.h:1178
-namespace f4m_1405ea3c0 {
-struct Pool_FUN_1405ea3c0 { void* a; void* b; void* c; };
-struct Lock_FUN_1405ea3c0 { void* a; };
-struct Inner_FUN_1405ea3c0 { void* a; };
-struct Node_FUN_1405ea3c0 { void* f00; void* f08; void* f10; Inner_FUN_1405ea3c0 inner; };
-struct Args_FUN_1405ea3c0 { void* value; Node_FUN_1405ea3c0* node; uint8_t* flag; };
-
-void BSReadWriteLock_LockForRead(Lock_FUN_1405ea3c0* lock) throw();
-void BSReadWriteLock_UnlockRead(Lock_FUN_1405ea3c0* lock) throw();
-Node_FUN_1405ea3c0* BaseExtraList_GetExtraData(Pool_FUN_1405ea3c0* pool, uint8_t size) throw();
-void BSTArray_ForEach_28(Inner_FUN_1405ea3c0* inner, Args_FUN_1405ea3c0* args) throw();
-
-struct Guard_FUN_1405ea3c0 {
-    explicit Guard_FUN_1405ea3c0(Lock_FUN_1405ea3c0* l) throw() : lock(l) { BSReadWriteLock_LockForRead(l); }
-    void Release() throw() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    Lock_FUN_1405ea3c0* lock;
-};
-
-class Owner_FUN_1405ea3c0 {
-public:
-    void ExtraDataList_ForEachLinkedRef(void* value) throw();
-
-    void* f00;
-    Pool_FUN_1405ea3c0 pool;
-    Lock_FUN_1405ea3c0 lock;
-};
-
-void Owner_FUN_1405ea3c0::ExtraDataList_ForEachLinkedRef(void* value) throw()
-{
-    Guard_FUN_1405ea3c0 guard(&lock);
-    Node_FUN_1405ea3c0* node = BaseExtraList_GetExtraData(&pool, 0x50);
-    guard.Release();
-    if (node) {
-        uint8_t flag = 1;
-        Args_FUN_1405ea3c0 args = { value, node, &flag };
-        BSTArray_ForEach_28(&node->inner, &args);
-    }
-}
-}   // namespace f4m_1405ea3c0
-
-// @f4 0x1405ea430
-// TES::ForEachLoadedCell<ForEachReferenceFunc<`anonymous namespace'::CheckRefAgainstConditionsFunc> >   tes.h:522
-namespace f4m_1405ea440 {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
-
-struct TESObjectCELL_14053fd70 {
-    char pad[0x44];
-    unsigned char cCellState;
-};
-
-struct ForEachReferenceFunc_14053fd70 {
-    void* pLambda;
-};
-
-struct TES_14053fd70 {
-    char pad[0x18];
-    void* pGridCells;
-};
-
-extern "C" void* tes_f;
-extern "C" int GridCellArray_ForEachAttachedCell(void* apGrid, ForEachReferenceFunc_14053fd70& arFunc);
-extern "C" TESObjectCELL_14053fd70* TES_GetSkyCell(const TES_14053fd70* apTES);
-extern "C" int TESObjectCELL_ForEachReference(TESObjectCELL_14053fd70* apCell, ForEachReferenceFunc_14053fd70 aFunc);
-
-int TES_ForEachLoadedCell(TES_14053fd70* self, ForEachReferenceFunc_14053fd70& arFunc) {
-    int iResult;
-    TESObjectCELL_14053fd70* pInterior = *(TESObjectCELL_14053fd70**)((char*)tes_f + 0x58);
-    if (pInterior) {
-        iResult = TESObjectCELL_ForEachReference(pInterior, arFunc);
-    } else {
-        iResult = GridCellArray_ForEachAttachedCell(self->pGridCells, arFunc);
-        if (iResult == 1) {
-            TESObjectCELL_14053fd70* pSky = TES_GetSkyCell(self);
-            if (pSky && pSky->cCellState == 8)
-                iResult = TESObjectCELL_ForEachReference(pSky, arFunc);
-        }
-    }
-    return iResult;
-}
-}   // namespace f4m_1405ea440
-
-// @f4 0x1405ea4c0
-// TES::ForEachLoadedReference<`anonymous namespace'::CheckRefAgainstConditionsFunc>   tes.h:728
-namespace f4m_1405ea4d0 {
-struct GridDistantArray;
-struct NiNode;
-struct NiDirectionalLight;
-struct NiFogProperty;
-class CheckRefAgainstConditionsFunc;
-typedef CheckRefAgainstConditionsFunc LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
-using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference(const CheckRefAgainstConditionsFunc& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes_f;
-
-// src: PC_PDB_2019 0x1405ea4d0
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes_f->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell(func);
-    }
-    if (result == BSContainer::kContinue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
-            result = sky->TESObjectCELL_ForEachReference(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference(arFunc);
-done:
-    return result;
-}
-}   // namespace f4m_1405ea4d0
-
-// @f4 0x1405ea550
-// TESWorldSpace::ForEachMobilePersistentRef<`anonymous namespace'::CheckRefAgainstConditionsFunc>   tesworldspace.h:462
-namespace f4m_1405ea560 {
-extern BSSpinLock TESWorldSpace_PersistentDataLock;
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);
-
-struct Part_1405ea560 {};
-uint32_t BSTArray_ForEach_21(Part_1405ea560* part, void* argument);
-
-struct Owner_1405ea560
-{
-    char pad000[0xc8];
-    Part_1405ea560 part;    // 0xc8
-};
-
-// Calls the part at +0xc8 while holding the global lock, and returns its result.
-uint32_t TESWorldSpace_ForEachMobilePersistentRef(Owner_1405ea560* owner, void* argument)
-{
-    BSSpinLock_Lock(&TESWorldSpace_PersistentDataLock, 0);
-    uint32_t result = BSTArray_ForEach_21(&owner->part, argument);
-    uint32_t lockCount = TESWorldSpace_PersistentDataLock.lockCount;
-    if (lockCount - 1 == 0)
-    {
-        TESWorldSpace_PersistentDataLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&TESWorldSpace_PersistentDataLock.lockCount, 0, lockCount);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&TESWorldSpace_PersistentDataLock.lockCount);
-    }
-    return result;
-}
-}   // namespace f4m_1405ea560
-
-// @f4 0x1405ea5e0
-// ExtraLinkedRef::ForEachPair<`anonymous namespace'::CheckRefAgainstConditionsFunc>   extradataobjects.h:1302
-namespace f4m_1405ea5f0 {
-struct Object
-{
-    uint8_t unknown000[0x18];
-    uint8_t unknown018;
-};
-
-struct CallArgs
-{
-    void* unknown000;
-    void* unknown008;
-    uint8_t* flagPtr;
-};
-
-void BSTArray_ForEach_28(void* object, CallArgs* args);
-
-void ExtraLinkedRef_ForEachPair(Object* object, void* source, uint8_t flag)
-{
-    CallArgs args;
-    args.unknown000 = source;
-    args.unknown008 = object;
-    args.flagPtr = &flag;
-    BSTArray_ForEach_28(&object->unknown018, &args);
-}
-}   // namespace f4m_1405ea5f0
 
 // @f4 0x1405ea610
 // `anonymous namespace'::ForEachPersistentCellReference<`anonymous namespace'::CheckRefAgainstConditionsFunc>   tesquest.cpp:2718
@@ -18987,66 +17712,6 @@ BSContainer::ForEachResult TESQuest::ForEachTopicInfo<QuestTopicInfoUnloader>(co
 }
 }   // namespace f4m_1405eb320
 
-// @f4 0x1405eb420
-// BGSLocation::ForEachUniqueNPC<`anonymous namespace'::FindUnloadedUniqueActorForAliasVisitor>   bgslocation.h:348
-namespace f4m_1405eb430 {
-struct Entry
-{
-    uint8_t unknown000[0x18];
-};
-
-struct Object
-{
-    uint8_t unknown000[0x98];
-    Entry* entries;
-    uint8_t unknown0a0[0x8];
-    uint32_t count;
-};
-
-uint32_t FindUnloadedUniqueActorForAliasVisitor_op_call(void* context, Entry* entry);
-
-void BGSLocation_ForEachUniqueNPC(Object* object, void* context)
-{
-    uint32_t count = object->count;
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < count && result == 1; ++index)
-    {
-        Entry* entries = object->entries;
-        result = FindUnloadedUniqueActorForAliasVisitor_op_call(context, &entries[index]);
-    }
-}
-}   // namespace f4m_1405eb430
-
-// @f4 0x1405eb490
-// BGSLocation::ForEachUniqueNPC<`anonymous namespace'::FindUnloadedUniqueNPCRefsForAliasVisitor>   bgslocation.h:348
-namespace f4m_1405eb4a0 {
-struct Entry
-{
-    uint8_t unknown000[0x18];
-};
-
-struct Object
-{
-    uint8_t unknown000[0x98];
-    Entry* entries;
-    uint8_t unknown0a0[0x8];
-    uint32_t count;
-};
-
-uint32_t FindUnloadedUniqueNPCRefsForAliasVisitor_op_call(void* context, Entry* entry);
-
-void BGSLocation_ForEachUniqueNPC_2(Object* object, void* context)
-{
-    uint32_t count = object->count;
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < count && result == 1; ++index)
-    {
-        Entry* entries = object->entries;
-        result = FindUnloadedUniqueNPCRefsForAliasVisitor_op_call(context, &entries[index]);
-    }
-}
-}   // namespace f4m_1405eb4a0
-
 // @f4 0x1405eb6e0
 // BSTBTreePolicy<TESQuest const *,TESQuest const *,BSTScrapSet<TESQuest const *>::Entry,BSTObjectArenaScrapAlloc,128,0>::InsertEntry<BSTBTreePolicy<TESQuest const *,TESQuest const *,BSTScrapSet<TESQuest   bstbtree.h:531
 namespace f4m_1405eb6f0 {
@@ -19194,37 +17859,6 @@ void Sorter_1405ec190::QuickSort_f(void* compare)
     }
 }
 }   // namespace f4m_1405ec190
-
-// @f4 0x1405ec200
-// QuickSort<TESQuest *,`anonymous namespace'::QuestSorter,BSScrapArrayAllocator>   bstarrayalg.inl:99
-namespace f4m_1405ec210 {
-unsigned int ArrayPartitionRecursive_3(void* array, const void* functor, unsigned int low, unsigned int high);
-void ArrayQuickSortRecursive_2(void* array, const void* functor, unsigned int low, unsigned int high);
-
-struct QuestArray
-{
-    char padding[0x18];
-    unsigned int iSize;
-};
-
-// QuickSort<TESQuest *, QuestSorter, BSScrapArrayAllocator>  // src: PDB 1.10.155
-void QuickSort_2(QuestArray* arArray, const void* arFunctor)
-{
-    unsigned int iSize = arArray->iSize;
-    if (iSize > 1)
-    {
-        unsigned int last = iSize - 1;
-        if (last != 0)
-        {
-            unsigned int pivot = ArrayPartitionRecursive_3(arArray, arFunctor, 0, last);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_2(arArray, arFunctor, 0, pivot - 1);
-            if (pivot < arArray->iSize - 1)
-                ArrayQuickSortRecursive_2(arArray, arFunctor, pivot + 1, last);
-        }
-    }
-}
-}   // namespace f4m_1405ec210
 
 // @f4 0x1405ec280
 // QuickSort<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,<lambda_f1dca0982ef383869c212adeb9bd1aea>,BSTArrayHeapAllocator>   bstarrayalg.inl:99
@@ -19808,36 +18442,6 @@ BSContainer::ForEachResult TESTopic_VisitTopicInfos_3(const TESTopic* self, cons
 
 }   // namespace f4m_1405ed180
 
-// @f4 0x1405ed2f0
-// BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1405ed300 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_1405ed300
-
-// @f4 0x1405ed540
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1405ed550 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_17(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_1405ed550
-
 // @f4 0x1405ee030
 // BGSLocationReferenceIDArray::BGSLocationReferenceIDArray
 namespace f4m_1405ee040 {
@@ -19868,51 +18472,6 @@ BGSLocationReferenceIDArray::BGSLocationReferenceIDArray()
 {
 }
 }   // namespace f4m_1405ee040
-
-// @f4 0x1405ee060
-// `anonymous namespace'::CheckRefAgainstConditionsFunc::CheckRefAgainstConditionsFunc   tesquest.cpp:2401
-namespace f4m_1405ee070 {
-extern const unsigned char DAT_142cbba78[];
-
-extern "C" void ConditionCheckParams_ctor(void* paramData);
-
-struct ConditionCheckParams {
-    unsigned char data[0x68];
-};
-
-struct CheckRefAgainstConditionsFunc {
-    const void* vtable;                 // 0x00
-    ConditionCheckParams ParamData;     // 0x08
-    void* pGoodDataArray;               // 0x70
-    void* pTimer;                       // 0x78
-    void* pConditions;                  // 0x80
-    void* pTimeOutRef;                  // 0x88
-    unsigned int uiTimeOutID;           // 0x90
-    bool bAllowDead;                    // 0x94
-    bool bAllowDisabled;                // 0x95
-    bool bAllowReserved;                // 0x96
-    bool bAllowDestroyed;               // 0x97
-    bool bContinued;                    // 0x98
-};
-
-// src: PDB 1.10.155 -- CheckRefAgainstConditionsFunc constructor
-CheckRefAgainstConditionsFunc* CheckRefAgainstConditionsFunc_ctor(CheckRefAgainstConditionsFunc* self)
-{
-    self->vtable = DAT_142cbba78;
-    ConditionCheckParams_ctor(&self->ParamData);
-    self->pGoodDataArray = nullptr;
-    self->pTimer = nullptr;
-    self->pConditions = nullptr;
-    self->pTimeOutRef = nullptr;
-    self->uiTimeOutID = 0;
-    self->bAllowDead = false;
-    self->bAllowDisabled = false;
-    self->bAllowReserved = false;
-    self->bAllowDestroyed = false;
-    self->bContinued = false;
-    return self;
-}
-}   // namespace f4m_1405ee070
 
 // @f4 0x1405ee1b0
 // `anonymous namespace'::FindRefConditionalStateData::FindRefConditionalStateData   tesquest.cpp:2542
@@ -20129,58 +18688,6 @@ void TESConditionPtrArrayScrap::BSScrapArray_dtor_2()
 }
 }   // namespace f4m_1405ee700
 
-// @f4 0x1405ee720
-// BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1405ee730 {
-struct Anonymous_namespace_SharedConditionCache;  // `anonymous_namespace'::SharedConditionCache
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<`anonymous_namespace'::SharedConditionCache*, BSTArrayHeapAllocator>
-struct Anonymous_namespace_SharedConditionCachePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void Anonymous_namespace_SharedConditionCachePtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1405ee730
-
-// @f4 0x1405eea90
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1405eeaa0 {
-struct Anonymous_namespace_UNLOADED_NPC_DATA;  // `anonymous_namespace'::UNLOADED_NPC_DATA
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<`anonymous_namespace'::UNLOADED_NPC_DATA, BSTArrayHeapAllocator>
-struct Anonymous_namespace_UNLOADED_NPC_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_14();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void Anonymous_namespace_UNLOADED_NPC_DATAArray::BSTArray_dtor_14()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1405eeaa0
-
 // @f4 0x1405eee20
 // BSTEventSource<QuestStatus::Event>::~BSTEventSource<QuestStatus::Event>
 namespace f4m_1405eee30 {
@@ -20333,30 +18840,6 @@ void QueuedPromoteQuestTask_dtor(Object* object)
 }
 }   // namespace f4m_1405ef5a0
 
-// @f4 0x1405efc30
-// BSContainer::ArrayElementDeleter<`anonymous namespace'::SharedConditionCache>::operator()   bstarrayalg.h:114
-namespace f4m_1405efc40 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void SharedConditionCache_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-int BSContainer_ArrayElementDeleter_op_call(void* apArg1, void* apArg2)
-{
-    if (apArg2 != 0)
-    {
-        SharedConditionCache_dtor(apArg2, apArg2);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg2, 0);
-    }
-    return 1;
-}
-}   // namespace f4m_1405efc40
-
 // @f4 0x1405efdd0
 // TESQuest::ForEachTopicFunctor<TESQuest::ClearAllSaidOnceInfosFunctor>::operator()   tesquest.h:1047
 namespace f4m_1405efde0 {
@@ -20386,62 +18869,6 @@ int TESQuest_ForEachTopicFunctor_op_call(void* unused0, void* unused1, ItemList_
     return 1;
 }
 }   // namespace f4m_1405efde0
-
-// @f4 0x1405efe30
-// TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor>::operator()   tesquest.h:1047
-namespace f4m_1405efe40 {
-uint64_t BSTArray_ForEach_30(uint64_t, uint64_t);
-
-uint32_t TESQuest_ForEachTopicFunctor_op_call_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    if (arg3 == 0) {
-        return 1;
-    }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSTArray_ForEach_30(arg3, value1);
-    return 1;
-}
-}   // namespace f4m_1405efe40
-
-// @f4 0x1405efe50
-// TESQuest::ForEachTopicFunctor<`anonymous namespace'::ContainsKeywordDialogueFunctor>::operator()   tesquest.h:1047
-namespace f4m_1405efe60 {
-extern "C" {
-    void BSTArray_ForEach_24(void* param_rcx, void* param_rdx);
-}
-
-struct TargetObject {
-    void* unk_field_0;
-};
-
-int32_t TESQuest_ForEachTopicFunctor_op_call_3(TargetObject* self, void* param_rdx, void* param_r8) {
-    if (param_r8 != nullptr) {
-        BSTArray_ForEach_24(param_r8, self->unk_field_0);
-    }
-
-    return 1;
-}
-}   // namespace f4m_1405efe60
-
-// @f4 0x1405efe70
-// TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>::operator()   tesquest.h:1047
-namespace f4m_1405efe80 {
-extern "C" {
-    void BSTArray_ForEach_25(void* param_rcx, void* param_rdx);
-}
-
-struct TargetObject {
-    void* unk_field_0;
-};
-
-int32_t TESQuest_ForEachTopicFunctor_op_call_4(TargetObject* self, void* param_rdx, void* param_r8) {
-    if (param_r8 != nullptr) {
-        BSTArray_ForEach_25(param_r8, self->unk_field_0);
-    }
-
-    return 1;
-}
-}   // namespace f4m_1405efe80
 
 // @f4 0x1405eff30
 // `anonymous namespace'::ForEachWorldSpaceFunctor<`anonymous namespace'::CheckRefAgainstConditionsFunc>::operator()   tesquest.cpp:2632
@@ -21078,52 +19505,6 @@ namespace
 
 BSContainer::ForEachResult (CheckUnloadedRefsFunctor::*const pUse)(TESForm*) = &CheckUnloadedRefsFunctor::operator();
 }   // namespace f4m_1405f0450
-
-// @f4 0x1405f05b0
-// `anonymous namespace'::FindForceIntoFunc::operator()   tesquest.cpp:7865
-namespace f4m_1405f05c0 {
-uint64_t BGSBaseAlias_QForceToAlias(uint64_t);
-
-bool FindForceIntoFunc_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(arg2);
-        const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
-        if (!(static_cast<uint32_t>(callResult171) != value221)) {
-            *reinterpret_cast<uint8_t*>(arg1) = 1;
-        }
-    }
-    const uint8_t value321 = *reinterpret_cast<const uint8_t*>(arg1);
-    return value321 == static_cast<uint8_t>(0);
-}
-}   // namespace f4m_1405f05c0
-
-// @f4 0x1405f0610
-// `anonymous namespace'::FindUnloadedSpecialRefsForRefTypeVisitor::operator()   tesquest.cpp:2359
-namespace f4m_1405f0620 {
-uint64_t TESQuest_CanRefBeAlias(uint64_t, uint32_t, uint32_t, uint32_t, uint8_t);
-uint64_t BSTArray_Add_4(uint64_t, uint64_t);
-
-uint32_t FindUnloadedSpecialRefsForRefTypeVisitor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (value2 != value1) {
-        return 1;
-    }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1b);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(arg1 + 0x19);
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-    const uint64_t callResult1 = TESQuest_CanRefBeAlias(arg2, static_cast<uint32_t>(value6), static_cast<uint32_t>(value5), static_cast<uint32_t>(value4), static_cast<uint8_t>(static_cast<uint32_t>(value3)));
-    if (static_cast<uint8_t>(callResult1) == 0) {
-        return 1;
-    }
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSTArray_Add_4(value8, arg2);
-    return 1;
-}
-}   // namespace f4m_1405f0620
 
 // @f4 0x1405f0670
 // `anonymous namespace'::FindUnloadedUniqueActorForAliasVisitor::operator()   tesquest.cpp:2684
@@ -21784,40 +20165,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
 }
 }   // namespace f4m_1405f0db0
 
-// @f4 0x1405f11c0
-// `anonymous namespace'::CheckRefAgainstConditionsFunc::`scalar deleting destructor'
-namespace f4m_1405f11d0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c51f90;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* CheckRefAgainstConditionsFunc_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c51f90;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1405f11d0
-
 // @f4 0x1405f1260
 // QueuedPromoteQuestTask::`scalar deleting destructor'
 namespace f4m_1405f1270 {
@@ -21841,31 +20188,6 @@ void* DeleteQueuedPromoteQuestTask(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_1405f1270
-
-// @f4 0x1405f12d0
-// `anonymous namespace'::SharedConditionCache::`scalar deleting destructor'
-namespace f4m_1405f12e0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void SharedConditionCache_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* SharedConditionCache_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    SharedConditionCache_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1405f12e0
 
 // @f4 0x1405f1330
 // TESQuest::`scalar deleting destructor'
@@ -21908,59 +20230,6 @@ void* TESQuest::TESQuest_scalar_deleting_destructor(uint32_t flags)
 }
 }   // namespace f4m_1405f1340
 
-// @f4 0x1405f1400
-// BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1405f1410 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_13(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_1405f1410
-
-// @f4 0x1405f18b0
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1405f18c0 {
-// `anonymous_namespace'::UNLOADED_NPC_DATA
-struct Anonymous_namespace_UNLOADED_NPC_DATA {
-    uint64_t value0;
-    uint64_t value1;
-    uint64_t value2;
-    uint64_t value3;
-};
-
-// BSTArray<`anonymous_namespace'::UNLOADED_NPC_DATA, BSTArrayHeapAllocator>
-struct Anonymous_namespace_UNLOADED_NPC_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const Anonymous_namespace_UNLOADED_NPC_DATA& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::Add(const Anonymous_namespace_UNLOADED_NPC_DATA& item)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Anonymous_namespace_UNLOADED_NPC_DATA));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<Anonymous_namespace_UNLOADED_NPC_DATA*>(data)[index]) Anonymous_namespace_UNLOADED_NPC_DATA(item);
-    }
-    return index;
-}
-}   // namespace f4m_1405f18c0
-
 // @f4 0x1405f1a10
 // TESQuest::AddAliasedRefAt   tesquest.cpp:623
 namespace f4m_1405f1a20 {
@@ -21982,46 +20251,6 @@ void TESQuest_AddAliasedRefAt(Object* apThis, unsigned int auiArg1, unsigned __i
 	++apThis->u2b0;
 }
 }   // namespace f4m_1405f1a20
-
-// @f4 0x1405f1d60
-// BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1405f1d70 {
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
-}   // namespace f4m_1405f1d70
-
-// @f4 0x1405f20a0
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1405f20b0 {
-struct Anonymous_namespace_UNLOADED_NPC_DATA;  // `anonymous_namespace'::UNLOADED_NPC_DATA
-
-// BSTArray<`anonymous_namespace'::UNLOADED_NPC_DATA, BSTArrayHeapAllocator>
-struct Anonymous_namespace_UNLOADED_NPC_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(`anonymous_namespace'::UNLOADED_NPC_DATA) */);
-}
-}   // namespace f4m_1405f20b0
 
 // @f4 0x1405f2120
 // TESQuest::AddUniqueAliasedRefAt   tesquest.cpp:638
@@ -22153,79 +20382,6 @@ bool TESQuest_AddUniqueAliasedRefAt(Object_1405f2130* object, uint32_t index, ui
     return notFound;
 }
 }   // namespace f4m_1405f2130
-
-// @f4 0x1405f28d0
-// BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1405f28e0 {
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the element pointers need no destructor, so only the
-// block is released, and only when freeMemory is set.
-void BSTArray_Clear(BGSKeywordPtrArray* array, bool freeMemory)
-{
-    if (array->data) {
-        if (freeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace f4m_1405f28e0
-
-// @f4 0x1405f2bd0
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1405f2be0 {
-struct Anonymous_namespace_UNLOADED_NPC_DATA;  // `anonymous_namespace'::UNLOADED_NPC_DATA
-
-// BSTArray<`anonymous_namespace'::UNLOADED_NPC_DATA, BSTArrayHeapAllocator>
-struct Anonymous_namespace_UNLOADED_NPC_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_UNLOADED_NPC_DATAArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1405f2be0
-
-// @f4 0x1405f2fc0
-// `anonymous namespace'::CheckRefAgainstConditionsFunc::Clear   tesquest.cpp:2499
-namespace f4m_1405f2fd0 {
-struct Member8
-{
-	char data[0x70];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8 k8;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
-	unsigned __int64 u90;
-	unsigned char u98;
-};
-void ConditionCheckParams_Clear(void* apThis);
-
-void CheckRefAgainstConditionsFunc_Clear(Object* apThis)
-{
-	ConditionCheckParams_Clear(&apThis->k8);
-	apThis->u80 = 0;
-	apThis->u78 = 0;
-	apThis->u90 = 0;
-	apThis->u88 = 0;
-	apThis->u98 = 0;
-}
-}   // namespace f4m_1405f2fd0
 
 // @f4 0x1405f3000
 // `anonymous namespace'::FindRefConditionalStateData::Clear   tesquest.cpp:2558
@@ -22504,15 +20660,6 @@ void BSTArray_ConstructDefaultItems(Container_1405f3330* container, uint32_t ind
 }
 }   // namespace f4m_1405f3330
 
-// @f4 0x1405f3660
-// BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1405f3670 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_1405f3670
-
 // @f4 0x1405f3830
 // TESQuest::DoGetAliasedRef   tesquest.cpp:516
 namespace f4m_1405f3840 {
@@ -22561,86 +20708,6 @@ extern "C" uint32_t* TESQuest_DoGetAliasedRef(const TESQuest* self, uint32_t* ou
     return out;
 }
 }   // namespace f4m_1405f3840
-
-// @f4 0x1405f39b0
-// QueuedPromoteQuestTask::Finish   tesquest.cpp:909
-namespace f4m_1405f39c0 {
-extern void* pIOManager;
-void QueuedPromoteReferencesTask_Finish(void*);
-void IOManager_AddPostProcessTask(void*, void*);
-
-void QueuedPromoteQuestTask_Finish(void* apArg1)
-{
-    QueuedPromoteReferencesTask_Finish(apArg1);
-    IOManager_AddPostProcessTask(pIOManager, apArg1);
-}
-}   // namespace f4m_1405f39c0
-
-// @f4 0x1405f3dc0
-// QueuedPromoteQuestTask::GetDescription   tesquest.cpp:824
-namespace f4m_1405f3dd0 {
-extern "C" int BSsprintf(char* buffer, size_t size, const char* format, ...);
-extern "C" char DAT_142cbba48;
-
-struct Cls_1405f3dd0 {
-    uint8_t unk00[0x78];
-    void* ptr78;
-};
-
-extern "C" bool QueuedPromoteQuestTask_GetDescription(Cls_1405f3dd0* self, char* buffer, uint32_t size, uint32_t id)
-{
-    void* obj = self->ptr78;
-    void** vtable = *reinterpret_cast<void***>(obj);
-    uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x14);
-    typedef const char* (__fastcall *GetNameFn)(void*);
-    const char* name = reinterpret_cast<GetNameFn>(vtable[0x1d0 / 8])(obj);
-    BSsprintf(buffer, size, &DAT_142cbba48, name, value);
-    return true;
-}
-}   // namespace f4m_1405f3dd0
-
-// @f4 0x1405f3e90
-// TESQuest::GetFormEditorID   tesquest.h:728
-namespace f4m_1405f3ea0 {
-extern "C" {
-    extern uint64_t DAT_142c4bb83;
-}
-
-struct TargetStruct {
-    uint8_t unk00[0x2b8];
-    uint64_t unk2b8;
-};
-
-uint64_t TESQuest_GetFormEditorID(TargetStruct* self) {
-    uint64_t rdx = self->unk2b8;
-    uint64_t rax = (uint64_t)&DAT_142c4bb83;
-
-    if (rdx >= 1) {
-        rax = rdx;
-    }
-
-    return rax;
-}
-}   // namespace f4m_1405f3ea0
-
-// @f4 0x1405f3eb0
-// TESQuest::GetFormEditorIDLength   tesquest.h:726
-namespace f4m_1405f3ec0 {
-struct Object
-{
-    uint8_t unknown000[0x2b8];
-    const char* text;
-    uint16_t wideChar;
-};
-
-uint64_t TESQuest_GetFormEditorIDLength(Object* object)
-{
-    uint16_t character = object->wideChar;
-    if (character == 0xffff)
-        return strlen(object->text);
-    return character;
-}
-}   // namespace f4m_1405f3ec0
 
 // @f4 0x1405f4100
 // TESQuest::GetRefAliasAt   tesquest.cpp:542
@@ -22706,52 +20773,6 @@ BGSRefAlias* TESQuest::GetRefAliasAt(unsigned int auiAliasIndex) const
     return result;
 }
 }   // namespace f4m_1405f4110
-
-// @f4 0x1405f4940
-// BGSLocAlias::IsLocAlias   bgslocalias.h:52
-namespace f4m_1405f4950 {
-extern "C" void* BGSLocAlias_Type;
-
-struct VTable_1402ac990 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* (*getType)(void*);
-};
-
-struct Object_1402ac990 {
-    VTable_1402ac990* vtable;
-};
-
-extern "C" void* BGSLocAlias_IsLocAlias(Object_1402ac990* obj)
-{
-    void* result = nullptr;
-    if (obj != nullptr) {
-        void* type = obj->vtable->getType(obj);
-        if (*reinterpret_cast<void**>(type) == BGSLocAlias_Type) {
-            result = obj;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1405f4950
-
-// @f4 0x1405f4ca0
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_1405f4cb0 {
-struct Anonymous_namespace_UNLOADED_NPC_DATA;  // `anonymous_namespace'::UNLOADED_NPC_DATA
-
-// BSTArray<`anonymous_namespace'::UNLOADED_NPC_DATA, BSTArrayHeapAllocator>
-struct Anonymous_namespace_UNLOADED_NPC_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_UNLOADED_NPC_DATAArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 32  /* sizeof(`anonymous_namespace'::UNLOADED_NPC_DATA) */);
-}
-}   // namespace f4m_1405f4cb0
 
 // @f4 0x1405f5400
 // TESQuest::OnLocAliasRemoved   tesquest.cpp:690
@@ -22903,58 +20924,6 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* location,
     BGSBaseAlias_UpdateLinkedAliases(const_cast<BGSLocAlias*>(&alias));
 }
 }   // namespace f4m_1405f5410
-
-// @f4 0x1405f5620
-// QueuedPromoteQuestTask::PostProcess   tesquest.cpp:917
-namespace f4m_1405f5630 {
-class TESQuest;
-
-void TESQuest_FinishedLoadingQuestReferences(TESQuest* quest);  // promotes the quest's queued data
-
-// src: RTTI .?AVQueuedPromoteQuestTask@@; slot 6 of its vtable runs the task. Its real name is not known yet.
-class QueuedPromoteQuestTask {
-public:
-    virtual void QueuedPromoteQuestTask_PostProcess();  // vtable slot 6
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint32_t state;  // 34
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    TESQuest* quest;  // 78
-};
-
-// Promotes the quest unless the task is in state 6.
-void QueuedPromoteQuestTask::QueuedPromoteQuestTask_PostProcess()
-{
-    if (state != 6) {
-        TESQuest_FinishedLoadingQuestReferences(quest);
-    }
-}
-}   // namespace f4m_1405f5630
-
-// @f4 0x1405f5670
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::QAllocSize   bstarray.inl:367
-namespace f4m_1405f5680 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1405f5680 {
-    uint8_t unknown0[8];
-    int value;
-};
-
-// Reads the value through argument 1.
-int BSTArray_QAllocSize(Owner_1405f5680* p) { return p->value; }
-}   // namespace f4m_1405f5680
 
 // @f4 0x1405f58f0
 // TESTopic::QDialogueType   testopic.h:225
@@ -23145,24 +21114,6 @@ bool TESQuest_RemoveAliasedRefAtIfExist(Self* self, uint32_t uIndex, void* pArgu
 }
 }   // namespace f4m_1405f68b0
 
-// @f4 0x1405f6dd0
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_1405f6de0 {
-void BSTArray_RemoveFast_9(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 32);
-    array->elements.size -= count;
-}
-}   // namespace f4m_1405f6de0
-
 // @f4 0x1405f7150
 // `anonymous namespace'::FindRefConditionalStateData::Reset   tesquest.cpp:2547
 namespace f4m_1405f7160 {
@@ -23209,26 +21160,6 @@ void FindRefConditionalStateData::Reset()
     refsB.Clear();
 }
 }   // namespace f4m_1405f7160
-
-// @f4 0x1405f7440
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_1405f7450 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 32);
-}
-}   // namespace f4m_1405f7450
 
 // @f4 0x1405f7900
 // BSTBTreePolicy<TESQuest const *,TESQuest const *,BSTScrapSet<TESQuest const *>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtIfNotPresentImpl   bstbtree.h:291
@@ -23302,46 +21233,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl(Tree_1405f7910* tree, const uint64_t& 
 }
 }   // namespace f4m_1405f7910
 
-// @f4 0x1405f7c00
-// `anonymous namespace'::CheckRefAgainstConditionsFunc::SetEvalData   tesquest.cpp:2414
-namespace f4m_1405f7c10 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x78];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
-	unsigned int u90;
-	unsigned char u94;
-	unsigned char u95;
-	unsigned char u96;
-	unsigned char u97;
-	unsigned char u98;
-};
-
-void ConditionCheckParams_InitFromForm(void*, unsigned __int64);
-
-void CheckRefAgainstConditionsFunc_SetEvalData(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned char auiArg4, unsigned char auiArg5, unsigned char auiArg6)
-{
-	apThis->u80 = auiArg1;
-	apThis->u94 = (unsigned char)auiArg3;
-	apThis->u95 = (unsigned char)((unsigned char)auiArg4);
-	apThis->u96 = (unsigned char)((unsigned char)auiArg5);
-	apThis->u97 = (unsigned char)((unsigned char)auiArg6);
-	apThis->u90 = 0;
-	apThis->u88 = 0;
-	apThis->u98 = 0;
-	ConditionCheckParams_InitFromForm(&apThis->k8, auiArg2);
-}
-}   // namespace f4m_1405f7c10
-
 // @f4 0x1405f7cf0
 // TESObjectREFR::SetLocationOnReferenceSimple   tesobjectrefr.h:1866
 namespace f4m_1405f7d00 {
@@ -23380,52 +21271,6 @@ void CheckRefAgainstConditionsFunc_SetOutputArray(UnkObject* self, void* value) 
     self->unk70 = value;
 }
 }   // namespace f4m_1405f7d20
-
-// @f4 0x1405f7e10
-// BSTArray<`anonymous namespace'::UNLOADED_NPC_DATA,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_1405f7e20 {
-struct Anonymous_namespace_UNLOADED_NPC_DATA;  // `anonymous_namespace'::UNLOADED_NPC_DATA
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<`anonymous_namespace'::UNLOADED_NPC_DATA, BSTArrayHeapAllocator>
-struct Anonymous_namespace_UNLOADED_NPC_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-    // BSTArray::ConstructItems  // src: modding community (Buffout 4 PDB)
-    void BSTArray_ConstructDefaultItems(uint32_t start, uint32_t count);
-};
-
-// Sets the item count, growing the block when needed and constructing the new items (the items need no
-// destructor); false when the block could not grow.
-bool Anonymous_namespace_UNLOADED_NPC_DATAArray::SetSize(uint32_t newSize)
-{
-    bool result = true;
-    if (newSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (newSize == size) {
-        result = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 32  /* sizeof(`anonymous_namespace'::UNLOADED_NPC_DATA) */);
-        } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 32  /* sizeof(`anonymous_namespace'::UNLOADED_NPC_DATA) */);
-        }
-        if (result) {
-            BSTArray_ConstructDefaultItems(size, newSize - size);
-        }
-    } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems(size, newSize - size);
-    }
-    if (result) {
-        size = newSize;
-    }
-    return result;
-}
-}   // namespace f4m_1405f7e20
 
 // @f4 0x1405f8190
 // TESQuest::SwapAliasedRefsAt   tesquest.cpp:730
@@ -23492,17 +21337,6 @@ void InitIdentityMatrix_1429d7070()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429d7070
-
-// @f4 0x1429d70e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429d70f0 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429d70f0
 
 // @f4 0x1429d70f0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -23722,31 +21556,6 @@ void init_TimedStateData()
 }
 }   // namespace f4m_1429d7310
 
-// @f4 0x1429d73a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d73b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d73b0
-
-// @f4 0x1429d73e0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429d73f0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d73f0
-
 // @f4 0x1429d74a0
 // `anonymous namespace'::`dynamic initializer for 'sQuestFactory''   tesquest.cpp:189
 namespace f4m_1429d74b0 {
@@ -23763,52 +21572,6 @@ void init_sQuestFactory()
 	atexit_f(destroy_sQuestFactory);
 }
 }   // namespace f4m_1429d74b0
-
-// @f4 0x1429d74d0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d74e0 {
-// Fills a three-float global (x, y, z) with one value from another global.
-// src: reasoned name unknown; kept as the placeholder.
-
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db094;
-extern float DAT_1459db098;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float value = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = value;
-    DAT_1459db094 = value;
-    DAT_1459db098 = value;
-}
-}   // namespace f4m_1429d74e0
-
-// @f4 0x1429d7500
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d7510 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db084;
-extern float DAT_1459db088;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db084 = fHk2BSScaleSC;
-	DAT_1459db088 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d7510
-
-// @f4 0x142b6eec0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b6eed0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142b6eed0
 
 // @f4 0x142b6eed0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

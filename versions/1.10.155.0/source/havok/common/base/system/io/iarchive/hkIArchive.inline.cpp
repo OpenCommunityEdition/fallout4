@@ -8,6 +8,8 @@ class __declspec(dllexport) hkMemoryStreamReader;
 #include "havok/common/base/system/io/iarchive/hkiarchive.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 #ifdef BETAVERSION
+#include "havok/common/base/system/io/reader/memory/hkmemorystreamreader.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/system/io/reader/memory/hkmemorystreamreader.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #endif

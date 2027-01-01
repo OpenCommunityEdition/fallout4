@@ -2,14 +2,12 @@
 "2": {
 "??0BSEntitlement@BSPlatform@f4m_142606630@@QEAA@XZ": "??0BSEntitlement@BSPlatform@@QEAA@XZ",
 "??0BSEntitlement@BSPlatform@f4m_1426066a0@@QEAA@AEBVItem@Entitlements@bnet@2@@Z": "??0BSEntitlement@BSPlatform@@QEAA@AEBVItem@Entitlements@bnet@@@Z",
-"?BSPlatform_BSEntitlement_Clear@f4m_142606820@@YA_NPEAUTargetObject@1@@Z": "?Clear@BSEntitlement@BSPlatform@@QEAAXXZ",
 "?BSPlatform_BSEntitlement_SetEntitlement@f4m_142606730@@YAXPEAUDest_142606730@1@PEBUSource_142606730@1@@Z": "?SetEntitlement@BSEntitlement@BSPlatform@@QEAAXAEBVItem@Entitlements@bnet@@@Z",
 "?BSStringT_Set@f4m_142606730@@YAXPEAXPEBDH@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?DAT_142c4bb83@f4m_1426066a0@@3DB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c4bb83@f4m_142606730@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_142606630@@@f4m_142606630@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_1426066a0@@@f4m_1426066a0@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_142606820@@@f4m_142606820@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?SetEntitlement@BSEntitlement@BSPlatform@f4m_1426066a0@@QEAAXAEBVItem@Entitlements@bnet@3@@Z": "?SetEntitlement@BSEntitlement@BSPlatform@@QEAAXAEBVItem@Entitlements@bnet@@@Z",
 "DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@"
 }

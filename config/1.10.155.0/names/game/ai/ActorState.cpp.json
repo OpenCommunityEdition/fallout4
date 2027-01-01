@@ -1,17 +1,14 @@
 {
 "2": {
 "?ActorState_DoClearMoveModeBits@ActorState@f4m_140e23020@@QEAA_NG@Z": "?DoClearMoveModeBits@ActorState@@IEAA_NG@Z",
-"?ActorState_DoGetMoveMode@f4m_140e23040@@YAIPEAUSelf140e23040@1@@Z": "?DoGetMoveMode@ActorState@@IEBAGXZ",
 "?ActorState_DoGetMoveModeBits@ActorState@f4m_140e23070@@QEBA_NG@Z": "?DoGetMoveModeBits@ActorState@@IEBA_NG@Z",
 "?ActorState_DoGetMoveMode_2@f4m_140e23050@@YA_NPEAUFlaggedObject@1@G@Z": "?DoGetMoveMode@ActorState@@IEBA_NG@Z",
 "?ActorState_DoGetSprinting@f4m_140e230a0@@YA_NPEAUSelf140e230a0@1@@Z": "?DoGetSprinting@ActorState@@MEBA_NXZ",
-"?ActorState_DoSetMoveMode@ActorState@f4m_140e22fe0@@QEAA_NG@Z": "?DoSetMoveMode@ActorState@@IEAA_NG@Z",
 "?ActorState_DoSetMoveModeBits@ActorState@f4m_140e23000@@QEAA_NG@Z": "?DoSetMoveModeBits@ActorState@@IEAA_NG@Z",
 "?ActorState_GetMoveModeForMaxSpeed@f4m_140e22e60@@YAGPEAUFlagsHolder_140e22e60@1@E@Z": "?GetMoveModeForMaxSpeed@ActorState@@QEAAGE@Z",
 "?ActorState_LoadGame@f4m_140e234d0@@YAXPEAUPackedState_140e234d0@1@PEAVReader_140e234d0@1@@Z": "?LoadGame@ActorState@@IEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?ActorState_Revert@f4m_140e23850@@YAHPEAUPendingState@1@@Z": "?Revert@ActorState@@IEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?ActorState_SetGunState@Object@f4m_140e22eb0@@QEAAXHE@Z": "?SetGunState@ActorState@@QEAAXW4GUN_STATE@@_N@Z",
-"?ActorState_SetReloadingImpl@f4m_140e23090@@YAXPEAVActor@1@@Z": "?SetReloadingImpl@ActorState@@MEAAX_N@Z",
 "?ActorState_SetWeaponState@FUN_140e22e40_Object@f4m_140e22e40@@QEAA_NI@Z": "?SetWeaponState@ActorState@@UEAA_NW4WEAPON_STATE@@@Z",
 "?ActorState_ctor@f4m_140e22fb0@@YAPEAUObject@1@PEAU21@@Z": "??0ActorState@@IEAA@XZ",
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_140e234d0@@YAXPEAVReader_140e234d0@1@PEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",

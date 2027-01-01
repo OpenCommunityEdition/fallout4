@@ -562,42 +562,6 @@ void MainMenu_UpdateDLCList(CallTarget* self, bool flag)
 }
 }   // namespace f4m_1412a1ea0
 
-// @f4 0x1412a2270
-// MainMenu::DoLoadGame   mainmenu.cpp:2343
-namespace f4m_1412a2280 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x230];
-	unsigned int u230;
-};
-
-extern unsigned __int64 DAT_1459da208;
-void AppResourceCaching_Pause();
-void Main_DoBeforeNewOrLoad();
-void UISaveLoadManager_LoadSavedGame(unsigned __int64, unsigned int);
-
-void MainMenu_DoLoadGame(Object* apThis, unsigned int auiArg1)
-{
-	AppResourceCaching_Pause();
-	apThis->u230 = 3;
-	Main_DoBeforeNewOrLoad();
-	UISaveLoadManager_LoadSavedGame(DAT_1459da208, (unsigned int)auiArg1);
-}
-}   // namespace f4m_1412a2280
-
-// @f4 0x1412a22c0
-// MainMenu::GetIsMenuReady   mainmenu.cpp:2455
-namespace f4m_1412a22d0 {
-extern uint8_t nsMainMenu_MenuReadyForInput;
-
-uint32_t MainMenu_GetIsMenuReady()
-{
-    return nsMainMenu_MenuReadyForInput;
-}
-}   // namespace f4m_1412a22d0
-
 // @f4 0x1412a22d0
 // MainMenu::CreateContinueConfirmation   mainmenu.cpp:2313
 namespace f4m_1412a22e0 {
@@ -879,36 +843,6 @@ void MainMenu::ShowGamerTagAndIcon(bool abShow)
                       GamerTagParams.mValue.data);
 }
 }   // namespace f4m_1412a24d0
-
-// @f4 0x1412a26e0
-// MainMenu::UserValidatedCB   mainmenu.cpp:1491
-namespace f4m_1412a26f0 {
-char* InterfaceStrings_QMainMenu();
-void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
-extern char MainMenu_ValidateUserFinishedFS[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_UserValidatedCB(uint8_t arg0)
-{
-    char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_ValidateUserFinishedFS, arg0);
-}
-}   // namespace f4m_1412a26f0
-
-// @f4 0x1412a2720
-// MainMenu::LoadSavesCB   mainmenu.cpp:1498
-namespace f4m_1412a2730 {
-char* InterfaceStrings_QMainMenu();
-void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
-extern char MainMenu_LoadSaveListFinishedFS[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_LoadSavesCB(uint8_t arg0)
-{
-    char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_LoadSaveListFinishedFS, arg0);
-}
-}   // namespace f4m_1412a2730
 
 // @f4 0x1412a2760
 // MainMenu::SaveSettings_Derived   mainmenu.cpp:2527
@@ -1289,22 +1223,6 @@ void LoginFunctions_BeginLogin()
 	}
 }
 }   // namespace f4m_1412a2dd0
-
-// @f4 0x1412a2ea0
-// LoginFunctions::PopulateEmailCallback   mainmenu.cpp:455
-namespace f4m_1412a2eb0 {
-void LoginFunctions_PopulateEmail(void*, void*, void*);
-void LoginFunctions_RequestEulaDocs();
-
-void LoginFunctions_PopulateEmailCallback(int apArg1, void* apArg2, void* apArg3)
-{
-    if (apArg1 == 0)
-    {
-        LoginFunctions_PopulateEmail(apArg3, apArg2, apArg3);
-    }
-    LoginFunctions_RequestEulaDocs();
-}
-}   // namespace f4m_1412a2eb0
 
 // @f4 0x1412a2ec0
 // LoginFunctions::PopulateEmail   mainmenu.cpp:466
@@ -1727,34 +1645,6 @@ void LoginFunctions_BasicAuthCallback(uint32_t arg0)
     BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(value3, &out1);
 }
 }   // namespace f4m_1412a35b0
-
-// @f4 0x1412a3640
-// LoginFunctions::FirstPartyLinkCallback   mainmenu.cpp:794
-namespace f4m_1412a3650 {
-namespace BSPlatform {
-enum BNetResult : int;
-}
-namespace LoginFunctions {
-void PopulateEULA();
-}
-extern bool LoginFunctions_bNeedEula;      // the license text has to be shown
-extern bool LoginFunctions_bAutoAcceptEula;      // the login has to be repeated
-extern bool LoginFunctions_bIsAccountLinked;      // the Steam account is linked
-void LoginFunctions_DoLinkedLogin();           // logs out and in again
-
-// Called when linking the Steam account ends; result 0 is success.
-void LoginFunctions_FirstPartyLinkCallback_2(BSPlatform::BNetResult result)
-{
-    if (result == 0)
-    {
-        LoginFunctions_bIsAccountLinked = true;
-        if (LoginFunctions_bNeedEula)
-            LoginFunctions::PopulateEULA();
-        else if (LoginFunctions_bAutoAcceptEula)
-            LoginFunctions_DoLinkedLogin();
-    }
-}
-}   // namespace f4m_1412a3650
 
 // @f4 0x1412a3670
 // LoginFunctions::RequestEulaDocs   mainmenu.cpp:810
@@ -2349,20 +2239,6 @@ void LoginFunctions_ReturnToLoginAfterFailure(int menuId)
 }
 }   // namespace f4m_1412a4320
 
-// @f4 0x1412a4410
-// LoginFunctions::VirtualKeyboardDone   mainmenu.cpp:1139
-namespace f4m_1412a4420 {
-extern unsigned char LoginFunctions_bUsingVirtualKeyboard;
-extern unsigned char LoginFunctions_strEnteredText[];
-void BSStringT_Set_2(void*, void*, int);
-
-void LoginFunctions_VirtualKeyboardDone(void* apArg1, void* apArg2)
-{
-    BSStringT_Set_2(LoginFunctions_strEnteredText, apArg2, 0);
-    LoginFunctions_bUsingVirtualKeyboard = 1;
-}
-}   // namespace f4m_1412a4420
-
 // @f4 0x1412a4440
 // LoginFunctions::Update   mainmenu.cpp:1146
 namespace f4m_1412a4450 {
@@ -2637,158 +2513,6 @@ void lambda_2018f1bf(uint8_t value)
     }
 }
 }   // namespace f4m_1412a4f00
-
-// @f4 0x1412a4f50
-// <lambda_f8de4c7a422493d80fd53aed9e972967>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412a4f60 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_f8de4c7a_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1412a4f60
-
-// @f4 0x1412a4fd0
-// <lambda_d0b6555d26d0e8e94b85ae49951c22d2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412a4fe0 {
-struct Resource;
-struct ResourceRegistry;
-
-struct ResourceManager
-{
-    uint8_t managerState[0x200];
-    uint8_t registryStorage;
-};
-
-struct ResourceVisitor
-{
-    uint32_t category;
-};
-
-extern ResourceManager* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(ResourceRegistry* registry, Resource* resource, uint32_t category);
-
-bool lambda_d0b6555d_op_call(const ResourceVisitor* visitor, Resource* const* entry)
-{
-    Resource* resource = *entry;
-    if (resource)
-    {
-        ResourceRegistry* registry = reinterpret_cast<ResourceRegistry*>(&DAT_1438ccfd0->registryStorage);
-        BSResource_Streamer_RescheduleEntry_3(registry, resource, visitor->category);
-    }
-    return false;
-}
-}   // namespace f4m_1412a4fe0
-
-// @f4 0x1412a5060
-// <lambda_66327069a23ffd1a357952989b44591e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412a5070 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_66327069_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1412a5070
-
-// @f4 0x1412a5080
-// <lambda_66327069a23ffd1a357952989b44591e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412a5090 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_66327069(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1412a5090
-
-// @f4 0x1412a50d0
-// <lambda_5e6c7bce8395bbd3161bd06eac43779e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412a50e0 {
-struct Object_1412a50e0
-{
-    char pad00[0xC];
-    volatile uint32_t flags;        // 0x0C
-};
-
-struct Manager_1412a50e0
-{
-    char pad00[0x100];
-    char queue[1];                  // 0x100
-};
-
-extern Manager_1412a50e0* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* queue, Object_1412a50e0* object);
-
-bool lambda_5e6c7bce_op_call(void* unused, Object_1412a50e0** object)
-{
-    Object_1412a50e0* obj = *object;
-    Manager_1412a50e0* manager = DAT_1438ccfd0;
-uint32_t s = obj->flags & 0x70000000; if (s == 0x10000000 || s == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->queue, obj);
-        obj->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1412a50e0
-
-// @f4 0x1412a5120
-// <lambda_5e6c7bce8395bbd3161bd06eac43779e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412a5130 {
-struct QueuedEntryState
-{
-    char pad00[0xc];
-    volatile unsigned int flags;
-};
-
-struct EntryQueueOwner
-{
-    char pad000[0x100];
-    char queue[8];
-};
-
-extern EntryQueueOwner* DAT_1438ccfd0;
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* queue, QueuedEntryState* entry);
-
-// Queues the entry when it is in state 1 or 2.
-bool lambda_5e6c7bce(QueuedEntryState** entryRef)
-{
-    EntryQueueOwner* owner = DAT_1438ccfd0;
-    QueuedEntryState* entry = *entryRef;
-    unsigned int state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(owner->queue, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1412a5130
 
 // @f4 0x1412a51d0
 // std::_Func_impl<std::_Callable_obj<<lambda_6d4359260f667c5c02878b9918893e31>,0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Ni   functional:239
@@ -3258,31 +2982,6 @@ _1412a61b0_Obj::_1412a61b0_Obj(const _1412a61b0_Obj& o) {
 }
 }   // namespace f4m_1412a61b0
 
-// @f4 0x1412a61f0
-// TMenuFactory<MainMenu,&g_pMainMenuNameA>::TMenuFactory<MainMenu,&g_pMainMenuNameA>   tmenufactory.h:39
-namespace f4m_1412a6200 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the MainMenu creator with the UI, creating the UI on first use.  src: STRING "MainMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "MainMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_1412a6200
-
 // @f4 0x1412a6270
 // std::_Callable_obj<<lambda_6d4359260f667c5c02878b9918893e31>,0>::_Callable_obj<<lambda_6d4359260f667c5c02878b9918893e31>,0>   xrefwrap:409
 namespace f4m_1412a6280 {
@@ -3526,15 +3225,6 @@ void FUN_1412a6800_Object::nsMainMenu_DLCChanged_ConfirmResetCallback_op_call(bo
     }
 }
 }   // namespace f4m_1412a6800
-
-// @f4 0x1412a6820
-// nsMainMenu::DeviceSelectCallback::operator()   mainmenu.cpp:287
-namespace f4m_1412a6830 {
-// Does nothing (an empty override or callback).
-void nsMainMenu_DeviceSelectCallback_op_call()
-{
-}
-}   // namespace f4m_1412a6830
 
 // @f4 0x1412a6830
 // nsMainMenu::NoDurangoUserSignedInCallback::operator()   mainmenu.cpp:308
@@ -4946,18 +4636,6 @@ void init_ValidateUserFinishedFS()
 }
 }   // namespace f4m_142acdc60
 
-// @f4 0x142acdcc0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142acdcd0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142acdcd0
-
 // @f4 0x142acdcd0
 // LoginFunctions::`dynamic initializer for 'LoginObj''   mainmenu.cpp:368
 namespace f4m_142acdce0 {
@@ -5019,55 +4697,6 @@ void LoginFunctions_init_LegalDocsA()
     atexit_f(LoginFunctions_destroy_LegalDocsA);
 }
 }   // namespace f4m_142acdd30
-
-// @f4 0x142acded0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142acdee0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142acdee0
-
-// @f4 0x142acdef0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142acdf00 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142acdf00
-
-// @f4 0x142acdf10
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142acdf20 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142acdf20
-
-// @f4 0x142acdf30
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142acdf40 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142acdf40
 
 // @f4 0x142acdf50
 // `dynamic initializer for 'g_MainMenuFactory''   mainmenu.cpp:85
@@ -5153,38 +4782,6 @@ void nsMainMenu_init_strMainMenuMusicFilename()
     atexit_f(nsMainMenu_destroy_strMainMenuMusicFilename);
 }
 }   // namespace f4m_142ace220
-
-// @f4 0x142ace3a0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ace3b0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adc1d4;
-extern float DAT_145adc1d8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adc1d4 = fBS2HkScaleSC_f;
-	DAT_145adc1d8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ace3b0
-
-// @f4 0x142ace3d0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ace3e0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adc1c4;
-extern float DAT_145adc1c8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adc1c4 = fHk2BSScaleSC;
-	DAT_145adc1c8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ace3e0
 
 // @f4 0x142bf47b0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

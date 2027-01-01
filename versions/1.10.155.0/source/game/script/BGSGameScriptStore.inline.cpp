@@ -3,6 +3,7 @@
 namespace BSScript { class __declspec(dllexport) IStore; }
 namespace GameScript { class __declspec(dllexport) Store; }
 
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptistore.h"
 #include "bsscript/bsscriptivirtualmachine.h"

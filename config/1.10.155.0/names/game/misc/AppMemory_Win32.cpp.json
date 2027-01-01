@@ -7,8 +7,5 @@
 "?MemoryManager_SpecifyMemoryLayout@@YAXPEAUHeapManager@@@Z": "?SpecifyMemoryLayout@MemoryManager@@IEAAXXZ",
 "?MemoryManager_UpdateInitState@@YAXPEAUHeapManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ZeroOverheadHeap_ctor@@YAPEAUMemoryHeap@@PEAX_KPEBD_N@Z": "??0ZeroOverheadHeap@@QEAA@_KPEBDI@Z"
-},
-"3": {
-"?ScrapHeap_QMaxMemory@f4m_140d0c4f0@@YAHXZ": "?QMaxMemory@ScrapHeap@@SAIXZ"
 }
 }

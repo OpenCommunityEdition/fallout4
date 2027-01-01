@@ -1,39 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8a50
-// hkbAiControlControlDataBlendable::staticClass   hkbaicontrolcontroldatareflection.cpp:136
-namespace f4m_141de8a60 {
-extern unsigned char hkbAiControlControlDataBlendableClass_f[];
-
-void* hkbAiControlControlDataBlendable_staticClass()
-{
-    return hkbAiControlControlDataBlendableClass_f;
-}
-}   // namespace f4m_141de8a60
-
-// @f4 0x141de8a60
-// hkbAiControlControlDataNonBlendable::staticClass   hkbaicontrolcontroldatareflection.cpp:209
-namespace f4m_141de8a70 {
-extern unsigned char hkbAiControlControlDataNonBlendableClass_f[];
-
-void* hkbAiControlControlDataNonBlendable_staticClass()
-{
-    return hkbAiControlControlDataNonBlendableClass_f;
-}
-}   // namespace f4m_141de8a70
-
-// @f4 0x141de8a70
-// hkbAiControlControlData::staticClass   hkbaicontrolcontroldatareflection.cpp:62
-namespace f4m_141de8a80 {
-extern unsigned char hkbAiControlControlDataClass_f[];
-
-void* hkbAiControlControlData_staticClass()
-{
-    return hkbAiControlControlDataClass_f;
-}
-}   // namespace f4m_141de8a80
-
 // @f4 0x141de8a80
 // finishLoadedObjecthkbAiControlControlData   hkbaicontrolcontroldatareflection.cpp:69
 namespace f4m_141de8a90 {

@@ -5,9 +5,5 @@
 "?BSRandom_Float@f4m_1401e2570@@YAMMM@Z": "?Float@BSRandom@@YAMMM@Z",
 "?DAT_145b5b6d4@f4m_1401e2570@@3MA": "?appTimer@@3VBSTimer@@A+0x14",
 "?OldScreenEffectControl_Update@f4m_1401e2570@@YAXPEAUAnimatedOffsets@1@@Z": "?Update@OldScreenEffectControl@@QEAAXXZ"
-},
-"3": {
-"?NiPoint2_ZERO@f4m_1401e24d0@@3_KA": "?ZERO@NiPoint2@@2V1@B",
-"?OldScreenEffectControl_ctor@f4m_1401e24d0@@YAPEAUObject@1@PEAU21@@Z": "??0OldScreenEffectControl@@QEAA@XZ"
 }
 }

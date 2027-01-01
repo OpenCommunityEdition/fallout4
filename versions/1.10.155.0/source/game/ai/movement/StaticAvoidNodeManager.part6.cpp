@@ -72,51 +72,6 @@ StaticAvoidNodeManager::StaticAvoidNodeManager() : AvoidNodeMap(&DAT_14379ae80)
 }
 }   // namespace f4m_140f4d2e0
 
-// @f4 0x140f4d370
-// StaticAvoidNodeManager::~StaticAvoidNodeManager   staticavoidnodemanager.cpp:49
-namespace f4m_140f4d380 {
-// src: RTTI - StaticAvoidNodeManager / BSTEventSink<CellAttachDetachEvent>
-struct CellAttachDetachEvent {};
-
-template <class T>
-struct BSTEventSink {
-    virtual void OnEvent(T*) {}
-};
-
-struct SubObject {};
-
-struct StaticAvoidNodeManager {
-    virtual void vf0() {}
-    virtual void vf1() {}
-    virtual void vf2() {}
-    virtual void vf3() {}
-    virtual void vf4() {}
-    virtual void vf5() {}
-
-    void* field8;
-    char pad[0x10];
-    SubObject sub;
-
-    StaticAvoidNodeManager(int) {}
-};
-
-extern "C" void BSTScatterTableBase_dtor(SubObject* p);
-extern "C" void IStaticAvoidNodeManager_dtor(void* p);
-extern void* DAT_142d49fa0;
-extern void* DAT_145a5cd60;
-
-void StaticAvoidNodeManager_dtor(StaticAvoidNodeManager* self) {
-    StaticAvoidNodeManager tmp(0);
-    *(void**)self = *(void**)&tmp;
-    self->field8 = &DAT_142d49fa0;
-    BSTScatterTableBase_dtor(&self->sub);
-    DAT_145a5cd60 = 0;
-    BSTEventSink<CellAttachDetachEvent> sink;
-    self->field8 = *(void**)&sink;
-    IStaticAvoidNodeManager_dtor(self);
-}
-}   // namespace f4m_140f4d380
-
 // @f4 0x140f4d3d0
 // StaticAvoidNodeManager::ProcessEvent   staticavoidnodemanager.cpp:58
 namespace f4m_140f4d3e0 {
@@ -679,50 +634,6 @@ void* StaticAvoidNodeArray_scalar_deleting_destructor(ArrayObject* object, uint3
     return object;
 }
 }   // namespace f4m_140f4f0b0
-
-// @f4 0x140f4f120
-// StaticAvoidNodeManager::`scalar deleting destructor'
-namespace f4m_140f4f130 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// StaticAvoidNodeManager (src: RTTI)
-struct StaticAvoidNodeManager {
-    const void* const* vtable;
-    const void* const* vtable08;
-    char unknown10[0x10];
-    char member20[8];
-};
-
-// src: RTTI vtable ??_7?$BSTEventSink@UCellAttachDetachEvent@@@@6B@
-extern const void* const DAT_142cff5b8[];
-// src: RTTI vtable ??_7StaticAvoidNodeManager@@6B@
-extern const void* const DAT_142d49f78[];
-// src: RTTI vtable ??_7StaticAvoidNodeManager@@6B?$BSTSingletonExplicit@VIStaticAvoidNodeManager@@@@@
-extern const void* const DAT_142d49fa0[];
-extern void* DAT_145a5cd60;
-void BSTScatterTableBase_dtor(void* object);
-void IStaticAvoidNodeManager_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the StaticAvoidNodeManager vtable)
-StaticAvoidNodeManager* StaticAvoidNodeManager_ScalarDeletingDestructor(StaticAvoidNodeManager* object, uint32_t flags)
-{
-    object->vtable = DAT_142d49f78;
-    object->vtable08 = DAT_142d49fa0;
-    BSTScatterTableBase_dtor(object->member20);
-    DAT_145a5cd60 = 0;
-    object->vtable08 = DAT_142cff5b8;
-    IStaticAvoidNodeManager_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140f4f130
 
 // @f4 0x142ab16b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162

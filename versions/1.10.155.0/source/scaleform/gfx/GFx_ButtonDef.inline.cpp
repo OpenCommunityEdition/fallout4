@@ -1,13 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_ButtonDef.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ButtonDef; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 
 #include "scaleform/gfx/gfx_buttondef.h"
+#include "scaleform/gfx/gfx_loadprocess.h"
+#include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_file.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/render_filters.h"
 
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -24,14 +28,18 @@ template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::ButtonRecord,
 template Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayData<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::ArrayLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::ArrayLH<Scaleform::GFx::ButtonRecord, 258, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>::~Ptr();
+template Scaleform::GFx::ButtonRecord & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>>::Construct(void *, Scaleform::Ptr<Scaleform::GFx::ButtonActionBase> const &);
 template void Scaleform::ConstructorMov<Scaleform::GFx::ButtonRecord>::Construct(void *, Scaleform::GFx::ButtonRecord const &);
+template void Scaleform::ConstructorMov<Scaleform::GFx::ButtonRecord>::CopyArrayBackward(Scaleform::GFx::ButtonRecord *, Scaleform::GFx::ButtonRecord const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>>::Destruct(Scaleform::Ptr<Scaleform::GFx::ButtonActionBase> *);
 template void Scaleform::ConstructorMov<Scaleform::GFx::ButtonRecord>::Destruct(Scaleform::GFx::ButtonRecord *);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>>::DestructArray(Scaleform::Ptr<Scaleform::GFx::ButtonActionBase> *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::GFx::ButtonRecord>::DestructArray(Scaleform::GFx::ButtonRecord *, unsigned __int64);
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template bool Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>>::IsMovable();
@@ -39,4 +47,6 @@ template bool Scaleform::ConstructorMov<Scaleform::GFx::ButtonRecord>::IsMovable
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Ptr<Scaleform::GFx::ButtonActionBase> const &);
 template void Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Ptr<Scaleform::GFx::ButtonActionBase> const &);
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
+template void Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+template void Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);

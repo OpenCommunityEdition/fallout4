@@ -1,447 +1,122 @@
 #include "f4_common.h"
-#include <string.h>
-#include <xmmintrin.h>
-#include <emmintrin.h>
-#include <new>
-#include <stdlib.h>
-#include <stdio.h>
-#include <wchar.h>
-#include <math.h>
-#include <cstring>
-#include <intrin.h>
-#include <stdarg.h>
-#include <atomic>
-#include <windows.h>
-#include <cmath>
 #include <stdint.h>
+#include <new>
+#include <intrin.h>
+#include <string.h>
+#include <stdlib.h>
+#include <windows.h>
+#include <stddef.h>
 
-// @f4 0x142169c50
-// Scaleform::GFx::AS3::UnboxArgV1<double,Scaleform::GFx::AS3::Value const &>::~UnboxArgV1<double,Scaleform::GFx::AS3::Value const &>
-namespace f4m_142169c60 {
-namespace Scaleform { namespace GFx { namespace AS3 {
-
-struct VMState_142169c60
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
+// @f4 0x142169c00
+// Scaleform::GFx::AS3::UnboxArgV1<double,Scaleform::GFx::ASString const &>::~UnboxArgV1<double,Scaleform::GFx::ASString const &>
+namespace f4m_142169c10 {
+namespace Scaleform { namespace GFx {
+class ASStringNode { public: void Release() { if (--RefCount == 0) ReleaseNode(); } void ReleaseNode(); uint64_t unk00; uint64_t unk08; uint64_t unk10; int RefCount; };
+class ASString { public: ~ASString() { pNode->Release(); } ASStringNode* pNode; };
+namespace AS3 {
+class VM {
+public:
+    bool IsException() const { return HandleException; }
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    bool HandleException;   // a8
 };
-
-union ValueData_142169c60
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
+struct ThunkInfo;
+class Value {
+public:
+    enum { kKindMask = 0x1f, kBoolean = 1, kUInt = 3, kNumber = 4 };
+    union V {
+        V() {}
+        V(bool v) { VB = v; }
+        V(double v) { VNumber = v; }
+        double VNumber;
+        bool VB;
+        uint32_t VU;
+        struct { void* p1; void* p2; } VS;
     };
-};
-
-struct Value_142169c60
-{
-    uint32_t flags;
-    uint32_t unk04;
-    void* bonus;
-    ValueData_142169c60 data;
-
-    void SetNumber(double value)
-    {
-        ValueData_142169c60 temp;
-        temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
-        data = temp;
+    void SetBool(bool v) {
+        Flags = (Flags & ~kKindMask) | kBoolean;
+        value = V(v);
     }
+    void SetNumber(double v) {
+        Flags = (Flags & ~kKindMask) | kNumber;
+        value = V(v);
+    }
+    void* GetObject() const { return value.VS.p1; }
+    uint32_t Flags;   // 00
+    void* Bonus;      // 08
+    V value;          // 10
 };
-
-template<class T>
-class UnboxArgV0_169c60
-{
+double GFx_NumberUtil_NaN();   // NumberUtil::POSITIVE_INFINITY (folded)
+namespace Instances { namespace fl {
+class Date { public: virtual ~Date(); };
+}}
+namespace Instances { namespace fl_events {
+class ObjectBase { public: virtual ~ObjectBase(); };
+class ArrayBase { public: virtual ~ArrayBase(); };
+class KeyboardEvent : public ObjectBase, public ArrayBase {
+};
+}}
+template <class T, int N, class R>
+class ThunkFunc0 {
 public:
-    VMState_142169c60* vm;
-    Value_142169c60* result;
+    static void Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv);
 };
-
-template<class T0, class T1>
-class UnboxArgV1_169c60 : public UnboxArgV0_169c60<T0>
-{
+template <class T>
+class UnboxArgV0 {
 public:
-    T1 a0;
-    ~UnboxArgV1_169c60();
+    UnboxArgV0(VM& _vm, Value& _result) : vm(_vm), result(_result), r() {}
+    __forceinline ~UnboxArgV0() {
+        if (!vm.IsException())
+            result.SetBool(r);
+    }
+    VM& vm;
+    Value& result;
+    T r;
 };
-
-// src: PC_PDB_2019 0x142169c60
-template<>
-UnboxArgV1_169c60<double, double>::~UnboxArgV1_169c60()
-{
-    if (!this->vm->exceptionRaised)
-        this->result->SetNumber(a0);
-}
-
 }}}
-}   // namespace f4m_142169c60
 
-// @f4 0x14216a1a0
-// Scaleform::GFx::AS3::UnboxArgV1<bool,Scaleform::GFx::ASString const &>::~UnboxArgV1<bool,Scaleform::GFx::ASString const &>
-namespace f4m_14216a1b0 {
-struct RefCounted_142161530;
-
-struct RefCounted_14216a1b0 {
-    uint8_t unk00[0x18];          
-    uint32_t refCount;            
-};
-void GFx_ASStringNode_ReleaseNode(RefCounted_142161530*);
-
-struct Observed_14216a1b0 {
-    uint8_t unk00[0xa8];          
-    uint8_t flagA8;               
-};
-
-struct Payload_14216a1b0 {
-    uint8_t first;                
-    uint8_t unk01[0xf];           
-};
-
-struct Target_14216a1b0 {
-    uint32_t flags;               
-    uint8_t unk04[0xc];           
-    Payload_14216a1b0 payload;    
-};
-
-struct Context_14216a1b0 {
-    Observed_14216a1b0* observed; 
-    Target_14216a1b0* target;     
-    uint8_t byte10;               
-    uint8_t unk11[7];             
-    RefCounted_14216a1b0* refObj; 
-};
-
-void AS3_UnboxArgV1_dtor_7(Context_14216a1b0* context)
-{
-    RefCounted_14216a1b0* ref = context->refObj;
-    if (--ref->refCount == 0)
-        GFx_ASStringNode_ReleaseNode((RefCounted_142161530*)ref);
-
-    if (context->observed->flagA8 == 0)
-    {
-        Target_14216a1b0* target = context->target;
-        uint8_t first = context->byte10;
-        target->flags = (target->flags & 0xffffffe1u) | 1u;
-        Payload_14216a1b0 payload;
-        payload.first = first;
-        target->payload = payload;
-    }
-}
-}   // namespace f4m_14216a1b0
-
-// @f4 0x14216a240
-// Scaleform::GFx::AS3::UnboxArgV1<bool,double>::~UnboxArgV1<bool,double>
-namespace f4m_14216a250 {
-// src: PC_PDB_2019 0x14216a250 (AS3 UnboxArgV1/V2/V3<bool, ...>::~UnboxArg)
-// Destructor: unless the VM is in exception state, store the converted boolean into the result Value.
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(bool v) { VBool = v; }
-    union { bool VBool; unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetBool(bool b)
-    {
-        Flags = (Flags & ~0x1eu) | 1;
-        value = ValueUnion(b);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct UnboxArgV1Bool {
-    VM *vm;
-    Value *result;
-    bool r;
-};
-} } }
+using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
-
-void AS3_UnboxArgV1_dtor_9(UnboxArgV1Bool *self)
-{
-    if (!self->vm->HandleException) {
-        Value *out = self->result;
-        bool converted = self->r;
-        out->SetBool(converted);
-    }
-}
-}   // namespace f4m_14216a250
-
-// @f4 0x14216a2b0
-// Scaleform::GFx::AS3::UnboxArgV2<long,Scaleform::GFx::AS3::Value const &,long>::~UnboxArgV2<long,Scaleform::GFx::AS3::Value const &,long>
-namespace f4m_14216a2c0 {
-// src: PC_PDB_2019 0x14216a2c0
-// Scaleform AS3 UnboxArgV2<long, Scaleform::GFx::AS3::Value const&, long>'s destructor: unless the VM is handling an exception, stores the returned long into
-// the result value (kind set, the value union copied whole from a temporary).
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class VM
-{
+template <>
+class UnboxArgV0<double> {
 public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-class Value
-{
-public:
-    enum
-    {
-        kThisKind = 2,
-        kKindMask = 0x1f
-    };
-
-    struct VU
-    {
-        long V1;
-        void* V2;
-    };
-
-    void SetKind(unsigned k) { Flags = (Flags & ~kKindMask) | k; }
-    void AssignUnsafe(long v)
-    {
-        SetKind(kThisKind);
-        VU u;
-        u.V1 = v;
-        value = u;
-    }
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    VU value;
-};
-
-template <class T>
-inline void BoxArgV(Value& arResult, const T& arValue)
-{
-    Value& rResult = arResult;
-    rResult.AssignUnsafe(arValue);
-}
-
-template <class R>
-struct UnboxArgV0
-{
-    __forceinline ~UnboxArgV0()
-    {
+    __forceinline ~UnboxArgV0() {
         if (!vm.IsException())
-            BoxArgV(result, r);
+            result.SetNumber(r);
     }
-
     VM& vm;
     Value& result;
-    R r;
+    double r;
 };
-
-template <class R, class A0, class A1>
-struct UnboxArgV2 : public UnboxArgV0<R>
-{
-    ~UnboxArgV2();
-
-    A0 a0;
-    A1 a1;
-};
-
+template <class T, class A0> class UnboxArgV1;
 template <>
-UnboxArgV2<long, Scaleform::GFx::AS3::Value const&, long>::~UnboxArgV2()
-{
-}
-}
-}
-}
-}   // namespace f4m_14216a2c0
-
-// @f4 0x14216a2f0
-// Scaleform::GFx::AS3::UnboxArgV2<double,double,double>::~UnboxArgV2<double,double,double>
-namespace f4m_14216a300 {
-// src: PC_PDB_2019 0x14216a300
-// Scaleform AS3 UnboxArgV2<double, double, double>'s destructor: unless the VM is handling an exception, stores the returned double into
-// the result value (kind set, the value union copied whole from a temporary).
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class VM
-{
+class UnboxArgV1<double, const ASString&> : public UnboxArgV0<double> {
 public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
+    ~UnboxArgV1();
+    ASString a0;   // 18
 };
 
-class Value
-{
-public:
-    enum
-    {
-        kThisKind = 4,
-        kKindMask = 0x1f
-    };
-
-    struct VU
-    {
-        double V1;
-        void* V2;
-    };
-
-    void SetKind(unsigned k) { Flags = (Flags & ~kKindMask) | k; }
-    void AssignUnsafe(double v)
-    {
-        SetKind(kThisKind);
-        VU u;
-        u.V1 = v;
-        value = u;
-    }
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    VU value;
-};
-
-template <class T>
-inline void BoxArgV(Value& arResult, const T& arValue)
-{
-    Value& rResult = arResult;
-    rResult.AssignUnsafe(arValue);
+// src: PC_PDB_2019 0x142169c10
+UnboxArgV1<double, const ASString&>::~UnboxArgV1() {
 }
-
-template <class R>
-struct UnboxArgV0
-{
-    __forceinline ~UnboxArgV0()
-    {
-        if (!vm.IsException())
-            BoxArgV(result, r);
-    }
-
-    VM& vm;
-    Value& result;
-    R r;
-};
-
-template <class R, class A0, class A1>
-struct UnboxArgV2 : public UnboxArgV0<R>
-{
-    ~UnboxArgV2();
-
-    A0 a0;
-    A1 a1;
-};
-
-template <>
-UnboxArgV2<double, double, double>::~UnboxArgV2()
-{
-}
-}
-}
-}
-}   // namespace f4m_14216a300
-
-// @f4 0x14216a370
-// Scaleform::GFx::AS3::UnboxArgV2<bool,Scaleform::GFx::AS3::Value const &,Scaleform::GFx::AS3::Value const &>::~UnboxArgV2<bool,Scaleform::GFx::AS3::Value const &,Scaleform::GFx::AS3::Value const &>
-namespace f4m_14216a380 {
-// src: PC_PDB_2019 0x14216a380
-// Scaleform AS3 UnboxArgV2<bool, Scaleform::GFx::AS3::Value const&, Scaleform::GFx::AS3::Value const&>'s destructor: unless the VM is handling an exception, stores the returned bool into
-// the result value (kind set, the value union copied whole from a temporary).
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-class Value
-{
-public:
-    enum
-    {
-        kThisKind = 1,
-        kKindMask = 0x1f
-    };
-
-    struct VU
-    {
-        bool V1;
-        void* V2;
-    };
-
-    void SetKind(unsigned k) { Flags = (Flags & ~kKindMask) | k; }
-    void AssignUnsafe(bool v)
-    {
-        SetKind(kThisKind);
-        VU u;
-        u.V1 = v;
-        value = u;
-    }
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    VU value;
-};
-
-template <class T>
-inline void BoxArgV(Value& arResult, const T& arValue)
-{
-    Value& rResult = arResult;
-    rResult.AssignUnsafe(arValue);
-}
-
-template <class R>
-struct UnboxArgV0
-{
-    __forceinline ~UnboxArgV0()
-    {
-        if (!vm.IsException())
-            BoxArgV(result, r);
-    }
-
-    VM& vm;
-    Value& result;
-    R r;
-};
-
-template <class R, class A0, class A1>
-struct UnboxArgV2 : public UnboxArgV0<R>
-{
-    ~UnboxArgV2();
-
-    A0 a0;
-    A1 a1;
-};
-
-template <>
-UnboxArgV2<bool, Scaleform::GFx::AS3::Value const&, Scaleform::GFx::AS3::Value const&>::~UnboxArgV2()
-{
-}
-}
-}
-}
-}   // namespace f4m_14216a380
+}   // namespace f4m_142169c10

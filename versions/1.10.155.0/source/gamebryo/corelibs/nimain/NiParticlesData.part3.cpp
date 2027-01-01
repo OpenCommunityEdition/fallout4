@@ -129,46 +129,6 @@ void NiParticlesData::SaveBinary(NiStream& stream)
 }
 }   // namespace f4m_141bd2b50
 
-// @f4 0x141bd2ea0
-// NiParticlesData::CreateObject   niparticlesdata.cpp:235
-namespace f4m_141bd2eb0 {
-struct HeapManager;
-extern HeapManager DAT_1438cc980;
-extern int DAT_1438cce00;
-extern __declspec(thread) int etMemContextS;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void* MemoryManager_Allocate(HeapManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-// The thread's memory context, saved for restoring.
-struct SavedContext {
-    int context;
-};
-
-class NiParticlesData {
-public:
-    NiParticlesData* NiParticlesData_ctor();
-    virtual ~NiParticlesData();
-};
-
-// Allocates and constructs a NiParticlesData under memory context 0x3b.
-NiParticlesData* NiParticlesData_CreateObject()
-{
-    SavedContext saved = {etMemContextS};
-    etMemContextS = 0x3b;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0x90, 0, false);
-    if (memory) {
-        NiParticlesData* object = static_cast<NiParticlesData*>(memory)->NiParticlesData_ctor();
-        etMemContextS = saved.context;
-        return object;
-    }
-    etMemContextS = saved.context;
-    return 0;
-}
-}   // namespace f4m_141bd2eb0
-
 // @f4 0x141bd2f30
 // NiParticlesData::NiParticlesData   niparticlesdata.cpp:44
 namespace f4m_141bd2f40 {
@@ -331,65 +291,6 @@ NiParticlesData* NiParticlesData_ctor(NiParticlesData* self)
 }
 }   // namespace f4m_141bd3000
 
-// @f4 0x141bd30a0
-// NiParticlesData::~NiParticlesData   niparticlesdata.cpp:91
-namespace f4m_141bd30b0 {
-extern "C" void NiFree_f(void* ptr);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* DAT_142e1a2f8;
-extern "C" void* DAT_142c4cc38;
-extern "C" int DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-extern "C" volatile long NiRefObject_ms_uiObjects;
-
-struct Cls_141bd30b0 {
-    void* vtable;
-    uint8_t unk08[0x28];
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-};
-
-extern "C" void NiParticlesData_dtor(Cls_141bd30b0* self)
-{
-    self->vtable = &DAT_142e1a2f8;
-    NiFree_f(self->unk38);
-    NiFree_f(self->unk40);
-    NiFree_f(self->unk48);
-    NiFree_f(self->unk50);
-    NiFree_f(self->unk58);
-
-    void* p30 = self->unk30;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, p30, false);
-
-    void* p60 = self->unk60;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, p60, false);
-
-    if (self->unk70 != nullptr) {
-        NiFree_f(self->unk70);
-    }
-    if (self->unk68 != nullptr) {
-        NiFree_f(self->unk68);
-    }
-
-    self->vtable = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-}
-}   // namespace f4m_141bd30b0
-
 // @f4 0x141bd3190
 // NiParticlesData::SortData::SortData   niparticlesdata.cpp:613
 namespace f4m_141bd31a0 {
@@ -506,57 +407,6 @@ void NiParticlesData::SortData::Sort(unsigned int auiActive, const NiPoint3* apV
     }
 }
 }   // namespace f4m_141bd3270
-
-// @f4 0x141bd35d0
-// NiParticlesData::ReplaceRotations   niparticlesdata.cpp:146
-namespace f4m_141bd35e0 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct Cls_141bd35e0 {
-    uint8_t unk00[0x30];
-    void* ptr30;
-};
-
-extern "C" void NiParticlesData_ReplaceRotations(Cls_141bd35e0* self, void* value)
-{
-    void* old = self->ptr30;
-    if (DAT_1438cce00 != 2U) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, old, false);
-    self->ptr30 = value;
-}
-}   // namespace f4m_141bd35e0
-
-// @f4 0x141bd3670
-// NiParticlesData::ReplaceRotationAxes   niparticlesdata.cpp:162
-namespace f4m_141bd3680 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x60];
-	unsigned __int64 u60;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiParticlesData_ReplaceRotationAxes(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 v0 = apThis->u60;
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v0, false);
-	apThis->u60 = auiArg1;
-}
-}   // namespace f4m_141bd3680
 
 // @f4 0x141bd3760
 // NiParticlesData::RemoveParticle   niparticlesdata.cpp:189
@@ -681,49 +531,6 @@ Object_141bd38f0* NiParticlesData_CreateOldRotatingParticlesObject()
     return object;
 }
 }   // namespace f4m_141bd38f0
-
-// @f4 0x141bd3970
-// NiParticlesData::`scalar deleting destructor'
-namespace f4m_141bd3980 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class NiParticlesData;
-
-void NiParticlesData_dtor(NiParticlesData* object);  // NiParticlesData's destructor
-
-// src: RTTI (slot 0 of NiParticlesData's vtable, .?AVNiParticlesData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiParticlesData* object, unsigned int flags)
-{
-    NiParticlesData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141bd3980
-
-// @f4 0x141bd3a10
-// NiParticlesData::SetActiveVertexCount   niparticlesdata.inl:93
-namespace f4m_141bd3a20 {
-struct Object_141bd3a20 {
-    char unk00[0x12];
-    unsigned short limit;    // 12
-    unsigned short current;  // 14
-};
-
-// src: reasoned; sets the current value, capped at the limit. Name unknown.
-void NiParticlesData_SetActiveVertexCount(Object_141bd3a20* object, unsigned short value)
-{
-    object->current = value <= object->limit ? value : object->limit;
-}
-}   // namespace f4m_141bd3a20
 
 // @f4 0x142aeff60
 // `dynamic initializer for 'NiParticlesData::ms_RTTI''   niparticlesdata.cpp:21

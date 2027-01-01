@@ -8,47 +8,6 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x140d551b0
-// MemoryManagerFile::MemoryManagerFile   memorymanagerfile.cpp:23
-namespace f4m_140d551c0 {
-void BSSystemFile_ctor(char*, char*, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
-extern char DAT_142d3d9f0[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* MemoryManagerFile_ctor(char* arg0, char* arg1)
-{
-    *reinterpret_cast<char**>(arg0) = DAT_142d3d9f0;
-    uint32_t value1 = 2 - 1;
-    BSSystemFile_ctor((arg0 + 0x8), arg1, value1, 2, 0x0, 0x0, 0x0);
-    return arg0;
-}
-}   // namespace f4m_140d551c0
-
-// @f4 0x140d55200
-// MemoryManagerFile::~MemoryManagerFile   memorymanagerfile.cpp:27
-namespace f4m_140d55210 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-};
-extern void* DAT_142d3d9f0[];
-void BSSystemFile_dtor(void* apThis);
-void IMemoryManagerFile_dtor(Object* apThis);
-
-void MemoryManagerFile_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d3d9f0;
-	BSSystemFile_dtor(&apThis->k8);
-	IMemoryManagerFile_dtor(apThis);
-}
-}   // namespace f4m_140d55210
-
 // @f4 0x140d55230
 // MemoryManagerFile::Read   memorymanagerfile.cpp:38
 namespace f4m_140d55240 {
@@ -121,30 +80,6 @@ void MemoryManagerFile_Seek(Self* self, int32_t offset)
 }
 }   // namespace f4m_140d552d0
 
-// @f4 0x140d553d0
-// IMemoryManagerFile::`scalar deleting destructor'
-namespace f4m_140d553e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void IMemoryManagerFile_dtor(void*, int);
-
-void* IMemoryManagerFile_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    IMemoryManagerFile_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d553e0
-
 // @f4 0x140d55430
 // IMemoryManagerFileFactory::`scalar deleting destructor'
 namespace f4m_140d55440 {
@@ -168,70 +103,6 @@ void* IMemoryManagerFileFactory_scalar_deleting_destructor(void* apArg1, int apA
     return apArg1;
 }
 }   // namespace f4m_140d55440
-
-// @f4 0x140d55490
-// MemoryManagerFile::`scalar deleting destructor'
-namespace f4m_140d554a0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-};
-extern void* DAT_142d3d9f0[];
-void BSSystemFile_dtor(void* apThis);
-void IMemoryManagerFile_dtor(Object* apThis);
-
-Object* MemoryManagerFile_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142d3d9f0;
-	BSSystemFile_dtor(&apThis->k8);
-	IMemoryManagerFile_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140d554a0
-
-// @f4 0x140d55500
-// `anonymous namespace'::MemoryManagerFileFactory::`scalar deleting destructor'
-namespace f4m_140d55510 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Object
-{
-	void** pVtable;
-};
-extern void* DAT_142d3da20[];
-void IMemoryManagerFileFactory_dtor(Object* apThis);
-
-Object* MemoryManagerFileFactory_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142d3da20;
-	IMemoryManagerFileFactory_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140d55510
 
 // @f4 0x140d55560
 // `anonymous namespace'::MemoryManagerFileFactory::CloseSingletonFile   memorymanagerfile.cpp:224

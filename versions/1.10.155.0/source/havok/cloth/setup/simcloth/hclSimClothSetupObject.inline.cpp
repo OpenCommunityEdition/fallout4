@@ -9,9 +9,13 @@ class __declspec(dllexport) hclSimClothPose;
 #ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/antipinch/hclantipinchconstraintset.h"
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/cloth/cloth/simcloth/hclsimclothdata.h"

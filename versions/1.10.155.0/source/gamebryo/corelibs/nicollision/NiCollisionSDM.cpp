@@ -4,6 +4,6 @@
 extern int siCounter;
 
 NiCollisionSDM::NiCollisionSDM() {
-    if (siCounter++ == 0)
+    if (!siCounter++)
         NiStaticDataManager::AddLibrary(Init, Shutdown);
 }

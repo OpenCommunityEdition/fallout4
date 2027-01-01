@@ -72,22 +72,3 @@ void StyledStreamWriter::writeWithIndent(const std::string& value)
     indented_ = false;
 }
 }   // namespace f4m_1414a5940
-
-// @f4 0x1414a5990
-// Json::StyledWriter::writeWithIndent   jsoncpp.cpp:4461
-namespace f4m_1414a59a0 {
-struct Owner_1414a59a0
-{
-    char pad00[0x20];
-    char text[0x20];    // 0x20
-};
-
-void Json_StyledWriter_writeIndent(Owner_1414a59a0* owner, const char* value);
-void std_basic_string_append(void* text, const char* value, size_t pos, size_t count);
-
-void Json_StyledWriter_writeWithIndent(Owner_1414a59a0* owner, const char* value)
-{
-    Json_StyledWriter_writeIndent(owner, value);
-    std_basic_string_append(owner->text, value, 0, (size_t)-1);
-}
-}   // namespace f4m_1414a59a0

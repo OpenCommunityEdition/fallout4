@@ -18,6 +18,10 @@ bool NiBlendTransformInterpolator::IsTransformValueSupported() const {
     return true;
 }
 
+bool NiBlendTransformInterpolator::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator) const {
+    return pkInterpolator->IsTransformValueSupported();
+}
+
 bool NiBlendTransformInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue) {
     bool bReturnValue = false;
     if (m_ucInterpCount == 1) {
@@ -28,6 +32,10 @@ bool NiBlendTransformInterpolator::Update(float fTime, NiObjectNET *pkInterpTarg
     }
     m_fLastTime = fTime;
     return bReturnValue;
+}
+
+void NiBlendTransformInterpolator::CreateCloneInPlace(NiBlendTransformInterpolator *pkClone, NiCloningProcess &kCloning) {
+    NiBlendInterpolator::CopyMembers(pkClone, kCloning);
 }
 
 void NiBlendTransformInterpolator::CopyMembers(NiBlendTransformInterpolator *pkDest, NiCloningProcess &kCloning) {

@@ -1,23 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorMelee.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatMeleeDebugData;
 class __declspec(dllexport) CombatStaticBlackboardMemberBase;
 class __declspec(dllexport) CombatBehaviorContextMelee;
-class __declspec(dllexport) AITimer;
-class __declspec(dllexport) CombatMeleeDebugData;
-class __declspec(dllexport) CombatBehaviorAccessors;
 class __declspec(dllexport) CombatAttackData;
+class __declspec(dllexport) AITimer;
+class __declspec(dllexport) CombatBehaviorAccessors;
 class __declspec(dllexport) CombatMotionStateChangeEvent;
 class __declspec(dllexport) BGSAttackData;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -50,6 +58,9 @@ class __declspec(dllexport) BGSAttackData;
 #include "shared/ai/bgsattackdata.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/tesforms/character/bgsequipslot.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugmanager.h"
+#endif
 
 template CombatPtr::operator CombatBehaviorAttack *() const;
 template unsigned int BSTArray<CombatStaticBlackboardMemberBase const *, BSTArrayHeapAllocator>::Add<CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *>(CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *);
@@ -158,6 +169,8 @@ template unsigned int BSTArray<CombatAttackData, BSTArrayHeapAllocator>::AddUnin
 template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>::AllocateBuffer(unsigned int);
 template void BSTArray<BSTTuple<CombatAttackData *, float>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template CombatObjectBase * BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>::Create() const;
 template void CombatBlackboardMember<CombatStaticBlackboardMemberBase, AITimer>::CreateObject(void *, void *) const;
 template void CombatBlackboardMember<CombatStaticBlackboardMemberBase, AITimer>::CreateObject(void *) const;
 template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>::DeallocateBuffer(unsigned int);
@@ -219,12 +232,14 @@ template BSTArrayIterator<CombatAttackData> BSTArray<CombatAttackData, BSTArrayH
 
 #ifdef BETAVERSION
 template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::Add<float, NiPointer<CombatMeleeDebugData>>(float, NiPointer<CombatMeleeDebugData>);
+template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>::AddMember<AITimer>(CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *);
 template void BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::ConstructItems<NiPointer<CombatMeleeDebugData> const &>(unsigned int, unsigned int, NiPointer<CombatMeleeDebugData> const &);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::ConstructItems<float, NiPointer<CombatMeleeDebugData>>(unsigned int, unsigned int, float, NiPointer<CombatMeleeDebugData>);
 template CombatMeleeDebugData::AttackData && std::move<CombatMeleeDebugData::AttackData &>(CombatMeleeDebugData::AttackData &);
 template BSScrapArray<NiPointer<CombatMeleeDebugData>>::BSScrapArray();
 template BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::BSTArray();
 template BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>::BSTTuple(AITimeStamp const &, NiPointer<CombatMeleeDebugData> const &);
+template CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer>::CombatStaticBlackboardMember(char const *);
 template NiPointer<CombatMeleeDebugData>::NiPointer(NiPointer<CombatMeleeDebugData> const &);
 template BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::~BSTArray();
 template unsigned int BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::Add(CombatMeleeDebugData::AttackData &&);
@@ -232,8 +247,8 @@ template unsigned int BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllo
 template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::Clear(bool);
-template CombatObjectBase * BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>::Create() const;
 template void BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void CombatBlackboardMember<CombatStaticBlackboardMemberBase, AITimer>::DisplayDebugText(CombatDebugText const &, void *) const;
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 #endif

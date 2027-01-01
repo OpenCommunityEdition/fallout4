@@ -1418,26 +1418,6 @@ void* NiGeometry_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141bc9100
 
-// @f4 0x141bc9570
-// NiGeometry::GetVertexCount   nigeometry.inl:24
-namespace f4m_141bc9580 {
-struct Inner_141bc9580 {
-    char unk00[0x10];
-    unsigned short value;  // 10
-};
-
-struct Object_141bc9580 {
-    char unk000[0x130];
-    Inner_141bc9580* inner;  // 130
-};
-
-// src: reasoned; the inner 16-bit value. Name unknown.
-unsigned short NiGeometry_GetVertexCount(const Object_141bc9580* object)
-{
-    return object->inner->value;
-}
-}   // namespace f4m_141bc9580
-
 // @f4 0x141bc9580
 // NiGeometry::GetVertices   nigeometry.inl:29
 namespace f4m_141bc9590 {
@@ -1506,26 +1486,6 @@ Part_141bc9590* Object_141bc9590::NiGeometry_GetVertices()
     return &inner->part;
 }
 }   // namespace f4m_141bc9590
-
-// @f4 0x141bc9620
-// NiGeometry::QAlphaProperty   nigeometry.h:141
-namespace f4m_141bc9630 {
-void *NiGeometry_QAlphaProperty(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<void *const *>(bytes + 0x120);
-}
-}   // namespace f4m_141bc9630
-
-// @f4 0x141bc9650
-// NiGeometry::QNiShadeProperty   nigeometry.h:139
-namespace f4m_141bc9660 {
-struct Obj {
-    char m_pad_0x0[0x128];
-    void* m_value;
-};
-
-void* NiGeometry_QNiShadeProperty(Obj* self) { return self->m_value; }
-}   // namespace f4m_141bc9660
 
 // @f4 0x142aefa50
 // `dynamic initializer for 'NiGeometry::ms_RTTI''   nigeometry.cpp:40

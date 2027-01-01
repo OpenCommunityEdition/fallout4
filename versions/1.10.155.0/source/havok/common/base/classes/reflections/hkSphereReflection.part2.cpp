@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8d10
-// hkSphere::staticClass   hkspherereflection.cpp:58
-namespace f4m_141de8d20 {
-extern unsigned char hkSphereClass_f[];
-
-void* hkSphere_staticClass()
-{
-    return hkSphereClass_f;
-}
-}   // namespace f4m_141de8d20
-
 // @f4 0x141de8d20
 // cleanupLoadedObjecthkSphere   hkspherereflection.cpp:65
 namespace f4m_141de8d30 {

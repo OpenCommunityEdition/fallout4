@@ -27,46 +27,6 @@ void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value
 }
 }   // namespace f4m_1407fde70
 
-// @f4 0x1407fde90
-// BGSLOSUtilities::TestBit   bgslosutilities.cpp:37
-namespace f4m_1407fdea0 {
-// name: bit test in byte array
-
-// src: reasoned name (tests bit `index` of a byte array)
-bool IsBitSet_1407fdea0(const uint8_t* bits, uint32_t index)
-{
-    return (bits[index >> 3] & (1 << (index & 7))) != 0;
-}
-}   // namespace f4m_1407fdea0
-
-// @f4 0x1407fdec0
-// BGSLOSUtilities::CalculateCellIndex   bgslosutilities.cpp:49
-namespace f4m_1407fded0 {
-struct Object;
-
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
-};
-
-
-
-unsigned short BGSLOSUtilities_CalculateCellIndex(Object* apThis)
-{
-	unsigned int v0 = apThis->u0;
-	if ((v0 + 2) <= 4)
-	{
-	unsigned int v1 = apThis->u4;
-	if ((v1 + 2) <= 4)
-	{
-	return ((v0 + (v1 * 4)) + 0xc) + v1;
-	}
-	}
-	return 0xffff;
-}
-}   // namespace f4m_1407fded0
-
 // @f4 0x1407fdef0
 // BGSLOSUtilities::GetFullLOSData   bgslosutilities.cpp:64
 namespace f4m_1407fdf00 {

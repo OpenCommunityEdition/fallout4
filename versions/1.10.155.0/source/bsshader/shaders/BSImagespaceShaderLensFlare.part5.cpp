@@ -7,24 +7,6 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 
-// @f4 0x142818500
-// BSLensFlareSpriteRenderData::StartTextureLoad   bsimagespaceshaderlensflare.cpp:75
-namespace f4m_142818510 {
-struct Object_142818510 {
-    char pad00[0x38];
-    char name[8];     // 38
-    char target[8];   // 40
-};
-const char* BSFixedString_QString(void* name);
-void BSTextureDB_Request(const char* name, void* target, bool a, void* b, uint32_t c, uint32_t d, bool e, bool f, bool g);
-
-// Runs BSTextureDB_Request for the object's name and target.
-void BSLensFlareSpriteRenderData_StartTextureLoad(Object_142818510* object)
-{
-    BSTextureDB_Request(BSFixedString_QString(object->name), object->target, true, 0, 0, 0, false, true, false);
-}
-}   // namespace f4m_142818510
-
 // @f4 0x142818550
 // BSLensFlareSpriteRenderData::FinishTextureLoad   bsimagespaceshaderlensflare.cpp:81
 namespace f4m_142818560 {
@@ -176,19 +158,6 @@ void BSImagespaceShaderLensFlare_ShutdownLensFlare()
     }
 }
 }   // namespace f4m_142819450
-
-// @f4 0x142819500
-// BSImagespaceShaderLensFlare::SetupStaticParameters   bsimagespaceshaderlensflare.cpp:189
-namespace f4m_142819510 {
-extern "C" void ImageSpaceEffect_SetTexture(void* self, int a, void* b, int c);
-
-extern "C" void BSImagespaceShaderLensFlare_SetupStaticParameters(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    ImageSpaceEffect_SetTexture(p + 0x118, 0, p + 0x2D0, 0);
-    ImageSpaceEffect_SetTexture(p + 0x118, 2, p + 0x320, 0);
-}
-}   // namespace f4m_142819510
 
 // @f4 0x142819dd0
 // BSImagespaceShaderLensFlare::RenderLensFlareSprite   bsimagespaceshaderlensflare.cpp:386
@@ -499,47 +468,6 @@ void BSImagespaceShaderLensFlare::RestoreRenderState()
 }
 }   // namespace f4m_14281a010
 
-// @f4 0x14281a0f0
-// BSImagespaceShaderLensFlareVisibility::BSImagespaceShaderLensFlareVisibility   bsimagespaceshaderlensflare.cpp:581
-namespace f4m_14281a100 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0x100];
-	void** pVtable118;
-	char pad120[0xa8];
-	char* p1c8;
-	char* p1d0;
-	unsigned int u1d8;
-};
-
-extern char DAT_1430956e8[];
-extern char DAT_142c70ec8[];
-extern char DAT_1430956d8[];
-extern void* DAT_1430954f8[];
-extern void* DAT_143095590[];
-extern void* DAT_1430955a8[];
-void BSImagespaceShader_ctor(Object*, void*);
-void BSImagespaceShader_Initialize(Object*);
-
-Object* BSImagespaceShaderLensFlareVisibility_ctor(Object* apThis)
-{
-	BSImagespaceShader_ctor(apThis, DAT_1430956d8);
-	apThis->pVtable = DAT_1430954f8;
-	apThis->u1d8 = 1;
-	apThis->pVtable10 = DAT_143095590;
-	apThis->pVtable118 = DAT_1430955a8;
-	apThis->p1c8 = DAT_1430956e8;
-	apThis->p1d0 = DAT_142c70ec8;
-	BSImagespaceShader_Initialize(apThis);
-	return apThis;
-}
-}   // namespace f4m_14281a100
-
 // @f4 0x14281a170
 // BSImagespaceShaderLensFlareVisibility::Render   bsimagespaceshaderlensflare.cpp:594
 namespace f4m_14281a180 {
@@ -748,89 +676,6 @@ void BSImagespaceShaderLensFlareVisibility::Render(BSTriShape *apGeometry,
 }
 }   // namespace f4m_14281a180
 
-// @f4 0x14281a480
-// BSImagespaceShaderLensFlareVisibility::SetupGeometry   bsimagespaceshaderlensflare.cpp:656
-namespace f4m_14281a490 {
-class BSImagespaceShaderLensFlareVisibility;
-
-void BSImagespaceShaderLensFlareVisibility_SetupGeometry(BSImagespaceShaderLensFlareVisibility*)
-{
-}
-}   // namespace f4m_14281a490
-
-// @f4 0x14281a490
-// BSImagespaceShaderLensFlareVisibility::RestoreGeometry   bsimagespaceshaderlensflare.cpp:661
-namespace f4m_14281a4a0 {
-class BSRenderPass;
-
-class BSImagespaceShaderLensFlareVisibility {
-public:
-    virtual void RestoreGeometry(BSRenderPass* currentPass);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSImagespaceShaderLensFlareVisibility::RestoreGeometry(BSRenderPass* currentPass)
-{
-}
-}   // namespace f4m_14281a4a0
-
-// @f4 0x14281a4a0
-// <lambda_350172397d96f18c2ed4025254eb3e78>::<lambda_350172397d96f18c2ed4025254eb3e78>   bsqueuedresourcecollection.h:216
-namespace f4m_14281a4b0 {
-uint32_t *lambda_35017239_ctor(uint32_t *destination, const uint32_t *source) {
-  *destination = *source;
-  return destination;
-}
-}   // namespace f4m_14281a4b0
-
-// @f4 0x14281a4b0
-// <lambda_350172397d96f18c2ed4025254eb3e78>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14281a4c0 {
-extern unsigned __int64 DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(__int64 aStreamer, __int64 aEntry, int aEntryId);  // src: PDB 1.10.155 (BSResource::Streamer<...>::RescheduleEntry)
-
-// src: PDB 1.10.155 (<lambda_350172397d96f18c2ed4025254eb3e78>::operator())
-bool lambda_35017239_op_call(void* aHandle, void** aEntryOut)
-{
-    void* entry = *aEntryOut;
-    if (entry != nullptr) {
-        BSResource_Streamer_RescheduleEntry(
-            (__int64)DAT_1458d0800 + 0x200,
-            (__int64)entry,
-            *(int*)aHandle);
-    }
-    return false;
-}
-}   // namespace f4m_14281a4c0
-
-// @f4 0x14281a540
-// <lambda_5e9e5dc81fa8ee99ac409eac24c895c6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14281a550 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5e9e5dc8_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14281a550
-
-// @f4 0x14281a560
-// <lambda_5e9e5dc81fa8ee99ac409eac24c895c6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14281a570 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_5e9e5dc8(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_14281a570
-
 // @f4 0x14281a590
 // BSImagespaceShaderLensFlare::~BSImagespaceShaderLensFlare
 namespace f4m_14281a5a0 {
@@ -936,57 +781,6 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::BSImagespaceShaderLens
     return this;
 }
 }   // namespace f4m_14281a650
-
-// @f4 0x14281a6d0
-// BSImagespaceShaderLensFlareVisibility::`scalar deleting destructor'
-namespace f4m_14281a6e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSImagespaceShader_dtor(void*, int);
-
-void* BSImagespaceShaderLensFlareVisibility_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSImagespaceShader_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14281a6e0
-
-// @f4 0x14281a730
-// BSImagespaceShaderLensFlareVisibility::GetImagespaceFXMacros   bsimagespaceshaderlensflare.h:263
-namespace f4m_14281a740 {
-struct Table;
-extern const Table DAT_142c4bb83;
-
-// What a describer fills in: a name, a table and two empty slots.  src: reasoned name
-struct Descriptor {
-    const char* name;
-    const Table* table;
-    void* first;
-    void* second;
-};
-
-struct Describer;
-
-// Describes the "VISIBILITY" entry.  src: STRING "VISIBILITY"
-Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
-{
-    out->name = "VISIBILITY";
-    out->table = &DAT_142c4bb83;
-    out->first = 0;
-    out->second = 0;
-    return out;
-}
-}   // namespace f4m_14281a740
 
 // @f4 0x14281a760
 // BSLensFlareSpriteRenderData::GetLoadedTexture   bsimagespaceshaderlensflare.h:83

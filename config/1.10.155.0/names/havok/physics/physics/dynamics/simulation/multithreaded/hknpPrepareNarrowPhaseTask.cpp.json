@@ -14,12 +14,8 @@
 },
 "3": {
 "??0hknpSolveTaskContext_1418f9a70@f4m_1418f9a70@@QEAA@XZ": "??0hknpCollideTaskContext@@QEAA@XZ",
-"?DAT_142dd4628@f4m_1418f9630@@3PAEA": "??_7hknpPrepareNarrowPhaseTask@@6B@",
 "?hkMonitorStream_m_instance@f4m_1418f9a70@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
-"?hkStringBuf_op_assign@f4m_1418f9a60@@YAXPEAXPEBD@Z": "??4hkStringBuf@@QEAAAEAV0@PEBD@Z",
 "?hkThreadNumber@f4m_1418f9a70@@3KA": "?hkThreadNumber@@3V?$hkThreadLocalData@H@@A",
-"?hknpPrepareNarrowPhaseTask_ctor@f4m_1418f9630@@YAPEAUObject@1@PEAU21@PEAX1@Z": "??0hknpPrepareNarrowPhaseTask@@QEAA@AEAVhknpSimulationContext@@PEAVhknpMultithreadedSimulation@@@Z",
-"?hknpPrepareNarrowPhaseTask_getName@f4m_1418f9a60@@YAXPEAX0@Z": "?getName@hknpPrepareNarrowPhaseTask@@UEBAXAEAVhkStringBuf@@PEAV2@@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "imp_TlsGetValue": "__imp_TlsGetValue"

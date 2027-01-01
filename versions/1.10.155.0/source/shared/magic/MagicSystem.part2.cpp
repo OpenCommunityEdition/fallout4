@@ -7,29 +7,6 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x14007b8a0
-// MagicSystem::SetShowMagicStats   magicsystem.cpp:239
-namespace f4m_14007b8a0 {
-extern "C" char DAT_1458d04e0;
-
-// src: reasoned - stores a byte into a global
-void MagicSystem_SetShowMagicStats(char value)
-{
-    DAT_1458d04e0 = value;
-}
-}   // namespace f4m_14007b8a0
-
-// @f4 0x14007b8b0
-// MagicSystem::GetShowMagicStats   magicsystem.cpp:246
-namespace f4m_14007b8b0 {
-extern uint8_t DAT_1458d04e0;
-
-uint32_t MagicSystem_GetShowMagicStats()
-{
-    return DAT_1458d04e0;
-}
-}   // namespace f4m_14007b8b0
-
 // @f4 0x14007b8c0
 // MagicSystem::GetMagicFailureSound   magicsystem.cpp:292
 namespace f4m_14007b8c0 {
@@ -48,97 +25,6 @@ TESForm* SelectDefaultMagicForm(uint32_t category)
 }
 }   // namespace f4m_14007b8c0
 
-// @f4 0x14007b900
-// MagicSystem::GetInvisibilityMaxRefraction   magicsystem.cpp:302
-namespace f4m_14007b900 {
-extern float DAT_1436d09d0;
-
-float MagicSystem_GetInvisibilityMaxRefraction()
-{
-    return DAT_1436d09d0;
-}
-}   // namespace f4m_14007b900
-
-// @f4 0x14007b910
-// MagicSystem::GetInvisibilityMinRefraction   magicsystem.cpp:307
-namespace f4m_14007b910 {
-extern float DAT_1436d09e8;
-
-float MagicSystem_GetInvisibilityMinRefraction()
-{
-    return DAT_1436d09e8;
-}
-}   // namespace f4m_14007b910
-
-// @f4 0x14007b920
-// MagicSystem::GetProjectileDistance   magicsystem.cpp:316
-namespace f4m_14007b920 {
-extern "C" float DAT_1436d0898, DAT_1436d08b0, DAT_1436d08c8, DAT_1436d08e0;
-extern "C" float DAT_1436d08f8, DAT_1436d0910, DAT_1436d0928, DAT_1436d0940;
-
-void MagicSystem_GetProjectileDistance(int mode, float* a, float* b)
-{
-    *a = 1000.0f;
-    *b = 2000.0f;
-    switch (mode) {
-    case 1: *a = DAT_1436d08c8; *b = DAT_1436d08e0; break;
-    case 2: *a = DAT_1436d08f8; *b = DAT_1436d0910; break;
-    case 3: *a = DAT_1436d0928; *b = DAT_1436d0940; break;
-    default: *a = DAT_1436d0898; *b = DAT_1436d08b0; break;
-    }
-}
-}   // namespace f4m_14007b920
-
-// @f4 0x14007b9b0
-// MagicSystem::GetMagicNodeName   magicsystem.cpp:440
-namespace f4m_14007b9b0 {
-class BSFixedString;
-extern BSFixedString FixedStrings_strHeadMagicNode;
-extern BSFixedString FixedStrings_strLeftMagicNode;
-extern BSFixedString FixedStrings_strRightMagicNode;
-
-// src: the string initializers identify the left and right magic nodes and the head.
-const BSFixedString& GetMagicCastingNodeName(unsigned int castingSource)
-{
-    switch (castingSource) {
-    case 0:
-        return FixedStrings_strLeftMagicNode;
-    case 1:
-        return FixedStrings_strRightMagicNode;
-    default:
-        return FixedStrings_strHeadMagicNode;
-    }
-}
-}   // namespace f4m_14007b9b0
-
-// @f4 0x14007b9e0
-// MagicSystem::GetCastingSourceName   magicsystem.cpp:257
-namespace f4m_14007b9e0 {
-extern const char* const DAT_1436d0538[];
-
-// src: the table contains the names Left, Right, Voice, Instant.
-const char* GetCastingSourceName(int source)
-{
-    if (source < 4)
-        return DAT_1436d0538[source];
-    return "unknown";
-}
-}   // namespace f4m_14007b9e0
-
-// @f4 0x14007ba10
-// MagicSystem::GetWardStateName   magicsystem.cpp:265
-namespace f4m_14007ba10 {
-extern const char* const DAT_1436d0558[];
-
-// src: the table contains the names None, Absorb, Break.
-const char* GetWardStateName(int state)
-{
-    if (state < 3)
-        return DAT_1436d0558[state];
-    return "unknown";
-}
-}   // namespace f4m_14007ba10
-
 // @f4 0x14007ba40
 // MagicSystem::CheckBoundItemEffects   magicsystem.cpp:419
 namespace f4m_14007ba40 {
@@ -150,17 +36,6 @@ bool MagicSystem_CheckBoundItemEffects(Obj7040* a, Obj7040* b)
     return a && b && bit18(a->inner->flags) && bit18(b->inner->flags);
 }
 }   // namespace f4m_14007ba40
-
-// @f4 0x14007ba80
-// MagicSystem::GetMagicCasterTargetUpdateInterval   magicsystem.cpp:502
-namespace f4m_14007ba80 {
-extern float DAT_1436d0a00;
-
-float MagicSystem_GetMagicCasterTargetUpdateInterval()
-{
-    return DAT_1436d0a00;
-}
-}   // namespace f4m_14007ba80
 
 // @f4 0x14007ba90
 // MagicSystem::GetCannotCastString   magicsystem.cpp:529
@@ -217,17 +92,6 @@ uint32_t AppendPointerAndGetId(void* value)
 }
 }   // namespace f4m_14007bb40
 
-// @f4 0x14007bd40
-// MagicSystem::MagicSkillToSchool   magicsystem.cpp:283
-namespace f4m_14007bd40 {
-// mov eax, 5. // src: reasoned name
-
-int MagicSystem_MagicSkillToSchool(void)
-{
-    return 5;
-}
-}   // namespace f4m_14007bd40
-
 // @f4 0x14007bd50
 // MagicSystem::GetMagicItemDescription   magicsystem.cpp:495
 namespace f4m_14007bd50 {
@@ -268,66 +132,6 @@ extern "C" void MagicSystem_GetMagicItemDescription(DescriptionBuffer* descripti
 }
 }   // namespace f4m_14007bd50
 
-// @f4 0x14007bdb0
-// MagicSystem::CheckEffectFlares   magicsystem.cpp:369
-namespace f4m_14007bdb0 {
-// Returns zero.
-int MagicSystem_CheckEffectFlares()
-{
-    return 0;
-}
-}   // namespace f4m_14007bdb0
-
-// @f4 0x14007bdc0
-// MagicSystem::CheckEffectTriggersFlare   magicsystem.cpp:395
-namespace f4m_14007bdc0 {
-uint32_t MagicSystem_CheckEffectTriggersFlare()
-{
-    return 0;
-}
-}   // namespace f4m_14007bdc0
-
-// @f4 0x14007bde0
-// <lambda_37dac662bb45a72ba2489df78107c162>::operator()   bgsequipslot.h:67
-namespace f4m_14007bde0 {
-// Compares a doubly-dereferenced pointer with a field of another object. // src: reasoned name
-
-int CompareNested(void* self, void* other)
-{
-    void* p = *(void**)self;
-    p = *(void**)p;
-    return *(void**)((char*)other + 0x40) != p;
-}
-}   // namespace f4m_14007bde0
-
-// @f4 0x14007be00
-// <lambda_ad1cfdba0b6eb9cd8749ec3fcb0e2afc>::<lambda_ad1cfdba0b6eb9cd8749ec3fcb0e2afc>   bsqueuedresourcecollection.h:216
-namespace f4m_14007be00 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_ad1cfdba_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14007be00
-
-// @f4 0x14007be10
-// <lambda_ad1cfdba0b6eb9cd8749ec3fcb0e2afc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14007be10 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ad1cfdba_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14007be10
-
 // @f4 0x14007be90
 // <lambda_ef215d61ccb8a58cef12ce5a804320c8>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14007be90 {
@@ -344,50 +148,6 @@ bool lambda_ef215d61_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_14007be90
-
-// @f4 0x14007bf10
-// <lambda_39ad0faf449c32fdc95729ff28c4255c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14007bf10 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_39ad0faf_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14007bf10
-
-// @f4 0x14007bfa0
-// <lambda_aa5dea73572e3e115ef82eac9521e139>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14007bfa0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_aa5dea73_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14007bfa0
-
-// @f4 0x14007bfc0
-// <lambda_aa5dea73572e3e115ef82eac9521e139>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14007bfc0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_aa5dea73(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14007bfc0
 
 // @f4 0x14007bff0
 // <lambda_a16b2b78da832b569179f4452d6fbc53>::operator()   bsqueuedresourcecollection.h:251
@@ -416,94 +176,6 @@ bool lambda_a16b2b78_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14007bff0
-
-// @f4 0x14007c0c0
-// <lambda_bdfd0690983580e60f216121ae8b9d95>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14007c0c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bdfd0690_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14007c0c0
-
-// @f4 0x14007c110
-// <lambda_bdfd0690983580e60f216121ae8b9d95>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14007c110 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bdfd0690(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14007c110
-
-// @f4 0x14007c230
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_c92b0049a38c91eb0d516ec4218fe10c> >   bstarray.h:712
-namespace f4m_14007c230 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_14007c230
 
 // @f4 0x14007c2b0
 // BGSEquipSlot::ForEachBaseSlot<<lambda_15c2dda6139ee87d6761ea95acd555e3>,<lambda_37dac662bb45a72ba2489df78107c162> >   bgsequipslot.h:126
@@ -709,32 +381,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429a4430
 
-// @f4 0x1429a4440
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429a4450 {
-void destroy_MaxKeyValue_2();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_2()
-{
-    return atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429a4450
-
-// @f4 0x1429a4450
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429a4460 {
-void destroy_MaxKeyValue_3();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_3()
-{
-    return atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429a4460
-
 // @f4 0x1429a44a0
 // `dynamic initializer for 'EffectNoCastReasonsA''   magicsystem.cpp:506
 namespace f4m_1429a44b0 {
@@ -756,31 +402,6 @@ void init_EffectNoCastReasonsA()
     atexit_f(destroy_EffectNoCastReasonsA);
 }
 }   // namespace f4m_1429a44b0
-
-// @f4 0x1429a44d0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429a44e0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429a44e0
-
-// @f4 0x1429a44e0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a44f0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a44f0
 
 // @f4 0x1429a4500
 // `dynamic initializer for 'fInvisibilityMaxRefraction''   magicsystem.cpp:103
@@ -869,42 +490,6 @@ namespace f4m_1429a49e0 {
 // destructor 0x142b536a0.
 SettingT<GameSettingCollection> fMagicSprayOptimalDistance("fMagicSprayOptimalDistance", 500.0f);
 }   // namespace f4m_1429a49e0
-
-// @f4 0x1429a4a40
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429a4a50 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a4a50
-
-// @f4 0x1429a4a60
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429a4a70 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a4a70
-
-// @f4 0x1429a4a80
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429a4a90 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a4a90
 
 // @f4 0x1429a4aa0
 // `dynamic initializer for 'iWortcraftMaxEffectsApprentice''   magicsystem.cpp:98
@@ -1258,42 +843,6 @@ namespace f4m_1429a5ad0 {
 SettingT<GameSettingCollection> sMagicTypeWortcraft("sMagicTypeWortcraft", "Wortcraft");
 }   // namespace f4m_1429a5ad0
 
-// @f4 0x1429a5b20
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a5b30 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d0534;
-extern "C" float DAT_1458d0538;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d0534 = v;
-    DAT_1458d0538 = v;
-}
-}   // namespace f4m_1429a5b30
-
-// @f4 0x1429a5b50
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a5b60 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d0524;
-extern "C" float DAT_1458d0528;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d0524 = v;
-    DAT_1458d0528 = v;
-}
-}   // namespace f4m_1429a5b60
-
 // @f4 0x142b532e0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b532f0 {
@@ -1327,26 +876,6 @@ void ReleaseObjectHandleTable_142b532f0()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b532f0
-
-// @f4 0x142b53350
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b53360 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b53360
-
-// @f4 0x142b53360
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b53370 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b53370
 
 // @f4 0x142b53370
 // `dynamic atexit destructor for 'EffectNoCastReasonsA''

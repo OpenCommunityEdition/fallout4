@@ -879,32 +879,6 @@ UInt32 Scaleform_UTF8Util_GetCharAt(SPInt index, const char* putf8str, SPInt len
 }
 }   // namespace f4m_14211dba0
 
-// @f4 0x14211dfa0
-// Scaleform::UTF8Util::GetEncodeCharSize   sf_utf8util.cpp:110
-namespace f4m_14211dfb0 {
-// Returns how many bytes a code point takes in UTF-8, using the original 1-6 byte form of the encoding;
-// 0 for values above 0x7FFFFFFF.  src: reasoned name
-int GetUtf8SequenceLength(unsigned int codePoint)
-{
-    if (codePoint <= 0x7F) {
-        return 1;
-    }
-    if (codePoint <= 0x7FF) {
-        return 2;
-    }
-    if (codePoint <= 0xFFFF) {
-        return 3;
-    }
-    if (codePoint <= 0x1FFFFF) {
-        return 4;
-    }
-    if (codePoint <= 0x3FFFFFF) {
-        return 5;
-    }
-    return codePoint <= 0x7FFFFFFF ? 6 : 0;
-}
-}   // namespace f4m_14211dfb0
-
 // @f4 0x14211e000
 // Scaleform::UTF8Util::GetEncodeStringSize   sf_utf8util.cpp:285
 namespace f4m_14211e010 {

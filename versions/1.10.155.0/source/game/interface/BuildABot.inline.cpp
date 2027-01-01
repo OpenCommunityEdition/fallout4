@@ -4,20 +4,25 @@ struct __declspec(dllexport) BSAnimationUpdateData;
 namespace BuildABot { class __declspec(dllexport) ModTreeNode; }
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSSaveGameBuffer;
+class __declspec(dllexport) BSInputEventUser;
 class __declspec(dllexport) ButtonEvent;
 namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) EquippedItem;
 class __declspec(dllexport) InputEvent;
 class __declspec(dllexport) NiAVObject;
-class __declspec(dllexport) BSInputEventUser;
 class __declspec(dllexport) IDEvent;
 class __declspec(dllexport) ControlMap;
 class __declspec(dllexport) BGSLoadFormData;
 
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bsanimationupdatedata.h"
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -29,10 +34,16 @@ class __declspec(dllexport) BGSLoadFormData;
 #include "bscore/bsttuple.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsdevices/controlmap.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
@@ -49,6 +60,7 @@ class __declspec(dllexport) BGSLoadFormData;
 #include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesleveledlist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesnpc.h"
@@ -513,6 +525,7 @@ template bool BSStringT<char, 1600, ::FixedLengthMemoryManagementPol>::IsEmpty()
 template unsigned __int64 BSStringT<char, 1600, ::FixedLengthMemoryManagementPol>::QLength() const;
 template unsigned __int64 BSStringT<char, 1600, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template char const * BSStringT<char, 1600, ::FixedLengthMemoryManagementPol>::QString() const;
+template bool BSStringT<char, 1600, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
 template void BSStringT<char, 1600, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 1600, ::FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
 template BSTArrayIterator<BuildABot::ModTreeNode *> BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::begin();

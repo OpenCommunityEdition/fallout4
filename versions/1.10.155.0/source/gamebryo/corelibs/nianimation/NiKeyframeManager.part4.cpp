@@ -135,35 +135,6 @@ void* NiKeyframeManager_scalar_deleting_destructor(uint8_t* self, uint32_t flags
 }
 }   // namespace f4m_141c3bc00
 
-// @f4 0x141c3bf70
-// NiSequence::SetName   nisequence.inl:42
-namespace f4m_141c3bf80 {
-// src: PC_PDB_2019 0x141c3bf80 (NiSequence::SetName, NiKeyframeManager.cpp)
-
-void* NiMalloc(size_t stSizeInBytes);
-void NiFree(void* pvMem);
-
-class NiSequence : public NiObject
-{
-protected:
-    void SetName(const char* apcName);
-
-    char* m_pcName;
-};
-
-void NiSequence::SetName(const char* apcName)
-{
-    NiFree(m_pcName);
-    m_pcName = 0;
-    if (apcName)
-    {
-        size_t stLen = strlen(apcName) + 1;
-        m_pcName = (char*)NiMalloc(stLen);
-        strcpy_s(m_pcName, stLen, apcName);
-    }
-}
-}   // namespace f4m_141c3bf80
-
 // @f4 0x142af1800
 // `dynamic initializer for 'NiKeyframeManager::ms_RTTI''   nikeyframemanager.cpp:23
 namespace f4m_142af1810 {

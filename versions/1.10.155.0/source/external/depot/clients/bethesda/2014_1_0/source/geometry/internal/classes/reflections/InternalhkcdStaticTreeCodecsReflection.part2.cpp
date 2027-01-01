@@ -4,61 +4,6 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x141a97690
-// hkcdStaticTree::Codec3Axis::staticClass   internalhkcdstatictreecodecsreflection.cpp:72
-namespace f4m_141a976a0 {
-extern unsigned char hkcdStaticTreeCodec3AxisClass_f[];
-
-void* hkcdStaticTree_Codec3Axis_staticClass()
-{
-    return hkcdStaticTreeCodec3AxisClass_f;
-}
-}   // namespace f4m_141a976a0
-
-// @f4 0x141a976a0
-// hkcdStaticTree::Codec3Axis4::staticClass   internalhkcdstatictreecodecsreflection.cpp:119
-namespace f4m_141a976b0 {
-extern unsigned char hkcdStaticTreeCodec3Axis4Class_f[];
-
-void* hkcdStaticTree_Codec3Axis4_staticClass()
-{
-    return hkcdStaticTreeCodec3Axis4Class_f;
-}
-}   // namespace f4m_141a976b0
-
-// @f4 0x141a976b0
-// hkcdStaticTree::Codec3Axis5::staticClass   internalhkcdstatictreecodecsreflection.cpp:167
-namespace f4m_141a976c0 {
-extern unsigned char hkcdStaticTreeCodec3Axis5Class_f[];
-
-void* hkcdStaticTree_Codec3Axis5_staticClass()
-{
-    return hkcdStaticTreeCodec3Axis5Class_f;
-}
-}   // namespace f4m_141a976c0
-
-// @f4 0x141a976c0
-// hkcdStaticTree::Codec3Axis6::staticClass   internalhkcdstatictreecodecsreflection.cpp:215
-namespace f4m_141a976d0 {
-extern unsigned char hkcdStaticTreeCodec3Axis6Class_f[];
-
-void* hkcdStaticTree_Codec3Axis6_staticClass()
-{
-    return hkcdStaticTreeCodec3Axis6Class_f;
-}
-}   // namespace f4m_141a976d0
-
-// @f4 0x141a976d0
-// hkcdStaticTree::CodecRaw::staticClass   internalhkcdstatictreecodecsreflection.cpp:261
-namespace f4m_141a976e0 {
-extern unsigned char hkcdStaticTreeCodecRawClass_f[];
-
-void* hkcdStaticTree_CodecRaw_staticClass()
-{
-    return hkcdStaticTreeCodecRawClass_f;
-}
-}   // namespace f4m_141a976e0
-
 // @f4 0x141a976e0
 // cleanupLoadedObjecthkcdStaticTreeCodec3Axis   internalhkcdstatictreecodecsreflection.cpp:79
 namespace f4m_141a976f0 {

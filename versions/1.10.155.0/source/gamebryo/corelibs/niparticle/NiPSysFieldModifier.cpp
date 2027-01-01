@@ -1,8 +1,34 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+
+NiPSysFieldModifier::NiPSysFieldModifier() {
+    m_pkFieldObj = 0;
+    m_fMagnitude = 0.0f;
+    m_fAttenuation = 0.0f;
+    m_bUseMaxDistance = false;
+    m_fMaxDistance = 0.0f;
+    m_fMaxDistanceSqr = 0.0f;
+}
+
+void NiPSysFieldModifier::CopyMembers(NiPSysFieldModifier *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifier::CopyMembers(pkDest, kCloning);
+    pkDest->m_pkFieldObj = m_pkFieldObj;
+    pkDest->m_fMagnitude = m_fMagnitude;
+    pkDest->m_fAttenuation = m_fAttenuation;
+    pkDest->m_bUseMaxDistance = m_bUseMaxDistance;
+    pkDest->m_fMaxDistance = m_fMaxDistance;
+    float fValue = m_fMaxDistanceSqr;
+    pkDest->m_fMaxDistanceSqr = fValue;
+}
+
+void NiPSysFieldModifier::LinkObject(NiStream &kStream) {
+    NiPSysModifier::LinkObject(kStream);
+    m_pkFieldObj = static_cast<NiAVObject *>(kStream.GetObjectFromLinkID());
+}
 
 bool NiPSysFieldModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysModifier::RegisterStreamables(kStream);
@@ -11,10 +37,10 @@ bool NiPSysFieldModifier::RegisterStreamables(NiStream &kStream) {
 bool NiPSysFieldModifier::IsEqual(NiObject *pkObject) {
     return NiPSysModifier::IsEqual(pkObject) && !((m_pkFieldObj && !static_cast<NiPSysFieldModifier *>(pkObject)->m_pkFieldObj)
         || (!m_pkFieldObj && static_cast<NiPSysFieldModifier *>(pkObject)->m_pkFieldObj)) && (!m_pkFieldObj
-            || !static_cast<NiPSysFieldModifier *>(pkObject)->m_pkFieldObj
-                || m_pkFieldObj->IsEqual(static_cast<NiPSysFieldModifier *>(pkObject)->m_pkFieldObj))
-                    && static_cast<NiPSysFieldModifier *>(pkObject)->m_fMagnitude == m_fMagnitude
-                        && static_cast<NiPSysFieldModifier *>(pkObject)->m_fAttenuation == m_fAttenuation
-                            && static_cast<NiPSysFieldModifier *>(pkObject)->m_bUseMaxDistance == m_bUseMaxDistance
-                                && static_cast<NiPSysFieldModifier *>(pkObject)->m_fMaxDistance == m_fMaxDistance;
+        || !static_cast<NiPSysFieldModifier *>(pkObject)->m_pkFieldObj
+        || m_pkFieldObj->IsEqual(static_cast<NiPSysFieldModifier *>(pkObject)->m_pkFieldObj))
+        && static_cast<NiPSysFieldModifier *>(pkObject)->m_fMagnitude == m_fMagnitude
+        && static_cast<NiPSysFieldModifier *>(pkObject)->m_fAttenuation == m_fAttenuation
+        && static_cast<NiPSysFieldModifier *>(pkObject)->m_bUseMaxDistance == m_bUseMaxDistance
+        && static_cast<NiPSysFieldModifier *>(pkObject)->m_fMaxDistance == m_fMaxDistance;
 }

@@ -6,30 +6,6 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 
-// @f4 0x141cc2ba0
-// BSMultiBoundShape::LoadBinary   bsmultiboundshape.cpp:88
-namespace f4m_141cc2bb0 {
-void NiObject_LoadBinary();
-
-void BSMultiBoundShape_LoadBinary(void)
-{
-    NiObject_LoadBinary();
-    return;
-}
-}   // namespace f4m_141cc2bb0
-
-// @f4 0x141cc2bb0
-// BSMultiBoundShape::LinkObject   bsmultiboundshape.cpp:97
-namespace f4m_141cc2bc0 {
-void NiObject_LinkObject();
-
-void BSMultiBoundShape_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141cc2bc0
-
 // @f4 0x141cc2bc0
 // BSMultiBoundShape::RegisterStreamables   bsmultiboundshape.cpp:109
 namespace f4m_141cc2bd0 {
@@ -45,133 +21,6 @@ bool Object_141cc2bd0::BSMultiBoundShape_RegisterStreamables()
     return NiObject_RegisterStreamables() != false;
 }
 }   // namespace f4m_141cc2bd0
-
-// @f4 0x141cc2be0
-// BSMultiBoundShape::SaveBinary   bsmultiboundshape.cpp:123
-namespace f4m_141cc2bf0 {
-void NiObject_SaveBinary();
-
-void BSMultiBoundShape_SaveBinary(void)
-{
-    NiObject_SaveBinary();
-    return;
-}
-}   // namespace f4m_141cc2bf0
-
-// @f4 0x141cc2bf0
-// BSMultiBoundShape::IsEqual   bsmultiboundshape.cpp:133
-namespace f4m_141cc2c00 {
-void NiObject_IsEqual();
-
-void BSMultiBoundShape_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141cc2c00
-
-// @f4 0x141cc2c00
-// BSMultiBoundShape::CreateClone   bsmultiboundshape.cpp:63
-namespace f4m_141cc2c10 {
-class BSMultiBoundShape;
-
-BSMultiBoundShape* BSMultiBoundShape_CreateClone(BSMultiBoundShape* self)
-{
-    return self;
-}
-}   // namespace f4m_141cc2c10
-
-// @f4 0x141cc2c10
-// BSMultiBoundShape::CopyMembers   bsmultiboundshape.cpp:73
-namespace f4m_141cc2c20 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned int u10;
-};
-
-struct Arg1
-{
-	char pad00[0x10];
-	unsigned int u10;
-};
-
-void NiObject_CopyMembers();
-
-void BSMultiBoundShape_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiObject_CopyMembers();
-	unsigned int v0 = apThis->u10;
-	apArg1->u10 = v0;
-}
-}   // namespace f4m_141cc2c20
-
-// @f4 0x141cc2c40
-// BSMultiBoundShape::BSMultiBoundShape   bsmultiboundshape.cpp:44
-namespace f4m_141cc2c50 {
-// The constructor of BSMultiBoundShape: builds the base part, sets its own vtable and clears the 32-bit value at +0x10.
-// src: RTTI (the vtable it stores)
-
-// The base part. Its out-of-line constructor (0x141b94ee0, which also sets the base's vtable) has no bound name yet, so
-// this stand-in only forwards to it.
-class __declspec(novtable) Base_141cc2c50 {
-public:
-    Base_141cc2c50() { NiObject_ctor(); }
-    virtual ~Base_141cc2c50();
-
-    void NiObject_ctor();  // the base part's constructor body
-
-    uint64_t unk08;  // 08
-};
-
-// src: RTTI
-class BSMultiBoundShape : public Base_141cc2c50 {
-public:
-    BSMultiBoundShape();
-    virtual ~BSMultiBoundShape();
-
-    uint32_t value;  // 10
-};
-
-BSMultiBoundShape::BSMultiBoundShape() : value(0)
-{
-}
-}   // namespace f4m_141cc2c50
-
-// @f4 0x141cc2c70
-// BSMultiBoundShape::GetPointWithin   bsmultiboundshape.cpp:49
-namespace f4m_141cc2c80 {
-class BSMultiBoundShape;
-
-bool BSMultiBoundShape_GetPointWithin(const BSMultiBoundShape*)
-{
-    return false;
-}
-}   // namespace f4m_141cc2c80
-
-// @f4 0x141cc2c80
-// BSMultiBoundShape::SetCenter   bsmultiboundshape.cpp:51
-namespace f4m_141cc2c90 {
-class BSMultiBoundShape;
-
-void BSMultiBoundShape_SetCenter(BSMultiBoundShape*)
-{
-}
-}   // namespace f4m_141cc2c90
-
-// @f4 0x141cc2c90
-// BSMultiBoundShape::MoveToWorld   bsmultiboundshape.cpp:53
-namespace f4m_141cc2ca0 {
-class BSMultiBoundShape;
-
-bool BSMultiBoundShape_MoveToWorld(const BSMultiBoundShape*)
-{
-    return true;
-}
-}   // namespace f4m_141cc2ca0
 
 // @f4 0x141cc2ca0
 // BSMultiBoundShape::VisibleAgainstActiveOccluders   bsmultiboundshape.cpp:166
@@ -347,39 +196,6 @@ bool BSMultiBoundShape::VisibleAgainstActiveOccluders(const NiPoint3& akViewPoin
     return true;
 }
 }   // namespace f4m_141cc2cb0
-
-// @f4 0x141cc2de0
-// BSMultiBoundShape::`scalar deleting destructor'
-namespace f4m_141cc2df0 {
-extern volatile long NiRefObject_ms_uiObjects;
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long referenceCount;
-};
-
-inline NiRefObject::~NiRefObject() {
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-}
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-NiRefObject* BSMultiBoundShape_scalar_deleting_destructor(NiRefObject* object,
-                                           uint32_t deletionFlags) {
-    object->NiRefObject::~NiRefObject();
-    if (deletionFlags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141cc2df0
 
 // @f4 0x142af4950
 // `dynamic initializer for 'BSMultiBoundShape::ms_RTTI''   bsmultiboundshape.cpp:29

@@ -3,13 +3,11 @@
 "?computeSurfaceVelocity@f4m_14177fa30@@YAXAEBVhknpSimulationThreadContext@1@AEBUhknpSolverInfo@1@AEBUhknpCdBodyBase@1@2AEBUhkcdManifold4@1@AEAVhkVector4f@@4@Z": "computeSurfaceVelocity"
 },
 "3": {
-"?DAT_142dc5928@f4m_14177f8d0@@3PAEA": "??_7hknpSurfaceVelocityModifier@@6B@",
 "?computeSurfaceVelocity@f4m_14177f8f0@@YAX_K000000@Z": "computeSurfaceVelocity",
 "?computeSurfaceVelocity@f4m_14177f970@@YAX_K000000@Z": "computeSurfaceVelocity",
 "?hknpContactJacobianUtil_setSurfaceVelocity@f4m_14177f8f0@@YAXI_K000@Z": "?setSurfaceVelocity@hknpContactJacobianUtil@@YAXW4Enum@hknpContactSolverType@@PEAUhknpContactJacobian@@AEBUhknpSolverInfo@@AEBVhkVector4f@@3@Z",
 "?hknpStreamContactJacobianUtil_calculateContactPointsPosition@f4m_14177f970@@YAX_K0000@Z": "?calculateContactPointsPosition@hknpStreamContactJacobianUtil@@SAXAEBUhknpSolverInfo@@PEBUhknpStreamContactJacobian@@AEBVhknpMotion@@2PEIAUhkcdManifold4@@@Z",
 "?hknpStreamContactJacobianUtil_setSurfaceVelocity@f4m_14177f970@@YAX_K000@Z": "?setSurfaceVelocity@hknpStreamContactJacobianUtil@@SAXAEBUhknpSolverInfo@@PEAUhknpStreamContactJacobian@@AEBVhkVector4f@@2@Z",
-"?hknpSurfaceVelocityModifier_ctor@f4m_14177f8d0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpSurfaceVelocityModifier@@QEAA@XZ",
 "?hknpSurfaceVelocityModifier_postContactJacobianReused@f4m_14177f970@@YAX_K00_J100@Z": "?postContactJacobianReused@hknpSurfaceVelocityModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBUhknpSolverInfo@@AEBUhknpCdBodyBase@@2PEAUhknpManifoldCollisionCache@@PEAUhknpStreamContactJacobian@@@Z",
 "?hknpSurfaceVelocityModifier_postContactJacobianSetup@f4m_14177f8f0@@YAX_K_J000000@Z": "?postContactJacobianSetup@hknpSurfaceVelocityModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBUhknpSolverInfo@@AEBUhknpCdBodyBase@@2PEBUhknpManifoldCollisionCache@@PEBUhknpManifold@@PEAUhknpContactJacobian@@H@Z"
 }

@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nianimation/nibsplinefloatinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nibsplineinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -54,6 +55,12 @@ unsigned int NiBSplineFloatInterpolator::GetControlHandle(unsigned short usChann
 void NiBSplineFloatInterpolator::SetControlHandle(unsigned int kControlHandle, unsigned short usChannel) {
     if (!usChannel)
         m_kFloatCPHandle = kControlHandle;
+}
+
+void NiBSplineFloatInterpolator::CopyMembers(NiBSplineFloatInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBSplineInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_fFloatValue = m_fFloatValue;
+    pkDest->m_kFloatCPHandle = m_kFloatCPHandle;
 }
 
 namespace CreateNS_NiBSplineFloatInterpolator {

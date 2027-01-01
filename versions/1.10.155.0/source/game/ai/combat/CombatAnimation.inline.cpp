@@ -1,12 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatAnimation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ActionInput;
+class __declspec(dllexport) CombatAnimation;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "game/ai/combat/combatanimation.h"
 #include "shared/animation/animationsystemutils.h"
 #include "shared/misc/bgsactiondata.h"
 #include "shared/tesforms/character/tesidleform.h"

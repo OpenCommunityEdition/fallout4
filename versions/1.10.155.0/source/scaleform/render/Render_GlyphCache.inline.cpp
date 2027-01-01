@@ -1,16 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_GlyphCache.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { namespace Render { class __declspec(dllexport) FontCacheHandleManager; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphCacheConfig; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) VectorGlyphKey; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphRaster; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) StrokeScaler; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureUpdatePacker; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) VectorGlyphKey; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) CacheBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) FontCacheHandleManager; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphCacheConfig; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphEvictNotifier; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextMeshProvider; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphScanlineFilter; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) GlyphParam; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphTextureMapper; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Rasterizer; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphShape; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphFitter; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) GlyphParam; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GlyphCache; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySet; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) RQCacheInterface; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -31,10 +39,19 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) GlyphParam
 #include "scaleform/render/render_glyphqueue.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/render_meshkey.h"
+#include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_rasterizer.h"
 #include "scaleform/render/render_shapedatapacked.h"
 #include "scaleform/render/render_stroker.h"
 #include "scaleform/render/render_textmeshprovider.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void Scaleform::HashSet<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>>::Add<Scaleform::Render::VectorGlyphShape *>(Scaleform::Render::VectorGlyphShape *const &);
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>>::Add<Scaleform::Render::VectorGlyphShape *>(void *, Scaleform::Render::VectorGlyphShape *const &);
@@ -134,6 +151,8 @@ template Scaleform::Render::FontCacheHandleManager * Scaleform::Ptr<Scaleform::R
 template Scaleform::Render::GlyphRaster * Scaleform::Ptr<Scaleform::Render::GlyphRaster>::operator->() const;
 template Scaleform::Render::GlyphShape * Scaleform::Ptr<Scaleform::Render::GlyphShape>::operator->() const;
 template Scaleform::Render::GlyphTextureImage * Scaleform::Ptr<Scaleform::Render::GlyphTextureImage>::operator->() const;
+template struct Emit<unsigned __int64 (Scaleform::Render::VectorGlyphShape::PtrHashFunctor::*)(const Scaleform::Render::VectorGlyphKey &) const, &Scaleform::Render::VectorGlyphShape::PtrHashFunctor::operator()>;
+template struct Emit<unsigned __int64 (Scaleform::Render::VectorGlyphShape::PtrHashFunctor::*)(const Scaleform::Render::VectorGlyphShape *) const, &Scaleform::Render::VectorGlyphShape::PtrHashFunctor::operator()>;
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::AppendShearing(float, float);
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>>::CheckExpand(void *);
 template void Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCache::UpdateRect, 6, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::GlyphCache::UpdateRect, 2>>::Clear();

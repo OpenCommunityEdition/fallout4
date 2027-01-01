@@ -1,8 +1,28 @@
+#include "bscore/bstevent.h"
+#include "bsresource/bsresourcecachedrive.h"
+#include "bsresource/bsresourcelocation.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/misc/appresourcecaching.local.h"
+#include "shared/fileio/tesdatahandler.h"
+
+namespace BSResource { void GetCacheDrive(CacheDrive *&); }
 
 namespace AppResourceCaching { namespace {
 
+CacheESMOp::CacheESMOp(const BSFixedString &arPath, BSResource::Location &arSource) : BSResource::CacheDrive::Op(arPath, arSource) {}
+
 CacheESMOp::~CacheESMOp() {}
+
+void CacheESMOp::OnValid(BSResource::CacheDrive &arCacheDrive) {}
+
+void CacheESMOp::OnComplete(BSResource::CacheDrive &arCacheDrive) {}
+
+BSEventNotifyControl Manager::ProcessEvent(const TESDataHandlerPostBuildFileListEvent &arDataHandlerPostBuildFileListEvent,
+                                           BSTEventSource<TESDataHandlerPostBuildFileListEvent> *apTEventSource) {
+    return Continue;
+}
+
+void CacheESMOp::NotifyCached() const {}
 
 }}  // namespace AppResourceCaching
 
@@ -14,6 +34,24 @@ void Flush() {
 
 void FlushAndWaitPriority(unsigned int auiPriority) {
     Manager::QInstance().FlushTask(auiPriority);
+}
+
+void Pause() {
+    BSResource::CacheDrive *pCacheDrive;
+    BSResource::GetCacheDrive(pCacheDrive);
+    pCacheDrive->Pause(false);
+}
+
+void Resume() {
+    BSResource::CacheDrive *pCacheDrive;
+    BSResource::GetCacheDrive(pCacheDrive);
+    pCacheDrive->Resume();
+}
+
+void Exit() {
+    BSResource::CacheDrive *pCacheDrive;
+    BSResource::GetCacheDrive(pCacheDrive);
+    pCacheDrive->Exit();
 }
 
 }  // namespace AppResourceCaching

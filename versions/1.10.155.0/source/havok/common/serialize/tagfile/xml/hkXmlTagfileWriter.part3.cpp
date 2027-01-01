@@ -271,53 +271,6 @@ void HandleMap::hkMapBase_reserve(hkMemoryAllocator& alloc, int numElements) {
 }
 }   // namespace f4m_1417f3540
 
-// @f4 0x1417f3c70
-// hkMap<hkDataObject_Handle,int,`anonymous namespace'::HandleOps,hkContainerHeapAllocator>::tryInsert   hkmap.h:243
-namespace f4m_1417f3c80 {
-// The key a map stores: 16 bytes, always taken by value.
-class MapKey
-{
-public:
-    unsigned char Data[16];
-};
-
-// The shared object the map operations go through (the shared symbols do not name it).
-class MapGlobal
-{
-public:
-    unsigned char Data[8];
-};
-
-// What a failed insert reports.
-class HkResult
-{
-public:
-    int Value;          // 0x00
-};
-
-extern MapGlobal hkContainerHeapAllocator_s_alloc;
-
-// The storage every map type shares; the insert does the actual work.
-class MapBase
-{
-public:
-    unsigned int hkMapBase_tryInsert(MapGlobal& global, MapKey key, int value, HkResult& result);
-};
-
-// A map of one key type.
-class Map : public MapBase
-{
-public:
-    unsigned int hkMap_tryInsert(MapKey key, int value, HkResult& result);
-};
-
-// src: PC_PDB_2019 0x1417f3c80
-unsigned int Map::hkMap_tryInsert(MapKey key, int value, HkResult& result)
-{
-    return hkMapBase_tryInsert(hkContainerHeapAllocator_s_alloc, key, value, result);
-}
-}   // namespace f4m_1417f3c80
-
 // @f4 0x1417f3ca0
 // hkMapBase<hkDataObject_Handle,int,`anonymous namespace'::HandleOps>::tryInsert   hkmap.cxx:124
 namespace f4m_1417f3cb0 {

@@ -10,62 +10,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141659f70
-// hknpCompoundShapeCinfo::hknpCompoundShapeCinfo   hknpcompoundshape.cpp:25
-namespace f4m_141659f80 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x7];
-    void* m18; // +0x18
-    void* m20; // +0x20
-};
-
-
-Object* hknpCompoundShapeCinfo_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141659f80
-
-// @f4 0x141659f90
-// hknpCompoundShapeCinfo::hknpCompoundShapeCinfo   hknpcompoundshape.cpp:36
-namespace f4m_141659fa0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x7];
-    void* m18; // +0x18
-    void* m20; // +0x20
-};
-
-
-Object* hknpCompoundShapeCinfo_ctor_2(Object* apArg1, void* apArg2, int apArg3, void* apArg4)
-{
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->mc = 0;
-    apArg1->m10 = 0;
-    apArg1->m20 = 0;
-    apArg1->m18 = apArg4;
-    return apArg1;
-}
-}   // namespace f4m_141659fa0
-
 // @f4 0x141659fc0
 // hknpCompoundShape::setInstanceEnabled   hknpcompoundshape.cpp:696
 namespace f4m_141659fd0 {
@@ -234,49 +178,6 @@ void hknpCompoundShape_postFinish(Object* apArg1)
 }
 }   // namespace f4m_14165a300
 
-// @f4 0x14165a300
-// hknpCompoundShape::calcAabb   hknpcompoundshape.cpp:119
-namespace f4m_14165a310 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-void hkAabbUtil_calcAabb(void*, void*);
-
-void hknpCompoundShape_calcAabb(Object* apArg1, void* apArg2)
-{
-    hkAabbUtil_calcAabb(apArg2, &apArg1->m80);
-}
-}   // namespace f4m_14165a310
-
-// @f4 0x14165a6b0
-// hknpCompoundShape::getMutationSignals   hknpcompoundshape.cpp:127
-namespace f4m_14165a6c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
-    uint8_t pada1[0x7];
-    unsigned char ma8; // +0xa8
-};
-
-
-void* hknpCompoundShape_getMutationSignals(Object* apArg1)
-{
-    if (apArg1->ma0 != 0)
-    {
-        return &apArg1->ma8;
-    }
-    return 0;
-}
-}   // namespace f4m_14165a6c0
-
 // @f4 0x14165a6d0
 // hknpCompoundShape::getShapeKeys   hknpcompoundshape.cpp:189
 #pragma push_macro("g_vectorfConstants")
@@ -395,32 +296,6 @@ int hknpCompoundShape::getShapeKeys(unsigned *keys, int maxKeys, unsigned previo
 }
 }   // namespace f4m_14165a6e0
 #pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x14165ae60
-// hknpCompoundShape::checkConsistency   hknpcompoundshape.cpp:734
-namespace f4m_14165ae70 {
-// src: PC_PDB_2019 (hknpCompoundShape), 192 bytes
-class hknpCompoundShape {
-public:
-    virtual void checkConsistency() const;
-};
-
-// src: PC_PDB_2019 0x14165ae70
-void hknpCompoundShape::checkConsistency() const
-{
-}
-}   // namespace f4m_14165ae70
-
-// @f4 0x14165ae70
-// hknpCompoundShape::getClassType   hknpcompoundshape.cpp:136
-namespace f4m_14165ae80 {
-extern unsigned char hknpCompoundShapeClass[];
-
-void* hknpCompoundShape_getClassType()
-{
-    return hknpCompoundShapeClass;
-}
-}   // namespace f4m_14165ae80
 
 // @f4 0x14165b080
 // hknpCompoundShape::hknpCompoundShape   hknpcompoundshape.cpp:98
@@ -563,91 +438,6 @@ Object* hknpShapeSignals_ctor(Object* apArg1)
 }
 }   // namespace f4m_14165b5e0
 
-// @f4 0x14165b650
-// hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::~hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8   hkfreelistarray.inl:24
-namespace f4m_14165b660 {
-struct HkAllocator_14165b660
-{
-    void** m_vtbl;
-};
-
-extern HkAllocator_14165b660 hkContainerHeapAllocator_s_alloc;
-
-struct hkReferencedObject_14165b660
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void Release();
-    uint32_t m_memSizeAndRefCount;
-};
-
-struct hkFreeListArray_14165b660
-{
-    uint8_t* m_data;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-    int m_firstFree;
-};
-
-static inline void HkRemoveReference_14165b660(hkReferencedObject_14165b660* object)
-{
-    if (((object->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&object->m_memSizeAndRefCount;
-        long oldValue;
-        long newValue;
-        do
-        {
-            oldValue = *word;
-            uint32_t oldBits = (uint32_t)oldValue;
-            uint32_t newBits = (oldBits & 0xffff0000) | (((oldBits - 1) & 0xffff));
-            newValue = (long)newBits;
-        } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
-        if ((newValue & 0xffff) == 0)
-        {
-            object->Release();
-        }
-    }
-}
-
-// src: PC_PDB_2019 0x14165b660
-void hkFreeListArray_dtor(hkFreeListArray_14165b660* array)
-{
-    int index = 0;
-    if (array->m_size > 0)
-    {
-        uint64_t offset = 0;
-        do
-        {
-            uint8_t* element = array->m_data + offset;
-            if (element[0x60] == 0)
-            {
-                hkReferencedObject_14165b660* object = *(hkReferencedObject_14165b660**)(element + 0x50);
-                if (object != 0)
-                {
-                    HkRemoveReference_14165b660(object);
-                }
-                *(void**)(element + 0x50) = 0;
-            }
-            ++index;
-            offset += 0x80;
-        } while (index < array->m_size);
-    }
-    array->m_size = 0;
-    uint32_t& capacity = array->m_capacityAndFlags;
-    if ((int)capacity >= 0)
-    {
-        uint32_t byteCount = (capacity & 0x3fffffffu) * 128u;
-        void** vtbl = hkContainerHeapAllocator_s_alloc.m_vtbl;
-        ((void (__fastcall*)(HkAllocator_14165b660*, void*, uint32_t))vtbl[4])(
-            &hkContainerHeapAllocator_s_alloc, array->m_data, byteCount);
-    }
-    (&array->m_capacityAndFlags)[0] = 0x80000000;
-    array->m_data = 0;
-}
-}   // namespace f4m_14165b660
-
 // @f4 0x14165b830
 // hknpShapeSignals::~hknpShapeSignals
 namespace f4m_14165b840 {
@@ -744,82 +534,6 @@ void* hknpCompoundShape_scalar_deleting_destructor(hknpCompoundShape* self, unsi
     return self;
 }
 }   // namespace f4m_14165b8e0
-
-// @f4 0x14165b930
-// hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::_clear   hkfreelistarray.inl:71
-namespace f4m_14165b940 {
-// src: PC_PDB_2019 0x14165b940
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
-
-struct ShapeEntry
-{
-	char m_pad0[0x50];
-	hkReferencedObject* m_pShape;
-	char m_pad1[8];
-	bool m_bOwnedShape;
-	char m_pad2[0x1f];
-};
-
-class ShapeList_14165b940
-{
-public:
-	ShapeEntry* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clear();
-};
-
-// src: PC_PDB_2019 0x14165b940
-void ShapeList_14165b940::_clear()
-{
-	for (int i = 0; i < m_size; ++i)
-	{
-		ShapeEntry& entry = m_data[i];
-		if (!entry.m_bOwnedShape)
-		{
-			if (entry.m_pShape != 0)
-				entry.m_pShape->removeReference();
-			entry.m_pShape = 0;
-		}
-	}
-	m_size = 0;
-}
-}   // namespace f4m_14165b940
 
 // @f4 0x14165ba50
 // hkSignal1<unsigned char>::_fire   hksignalslots.hxx:124
@@ -923,50 +637,6 @@ void hkSignal0_fire(uint64_t* head)
 }
 }   // namespace f4m_14165bb30
 
-// @f4 0x14165bc40
-// hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::allocate   hkfreelistarray.inl:121
-namespace f4m_14165bc50 {
-struct Node_14165bc50
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint32_t unk58;
-    int32_t nextFree;          
-};
-
-struct Pool_14165bc50
-{
-    Node_14165bc50* nodes;     
-    uint64_t unk08;
-    int32_t freeHead;          
-};
-
-void hkFreeListArray_grow(Pool_14165bc50* pool, int32_t size);
-void hknpShapeInstance_ctor(Node_14165bc50* node, void* arg);
-
-uint16_t* hkFreeListArray_allocate(Pool_14165bc50* pool, uint16_t* outIndex, void* arg)
-{
-    if (pool->freeHead < 0)
-        hkFreeListArray_grow(pool, 8);
-
-    int32_t index = pool->freeHead;
-    Node_14165bc50* node = (Node_14165bc50*)((char*)pool->nodes + ((int64_t)(int16_t)index << 7));
-    pool->freeHead = node->nextFree;
-    hknpShapeInstance_ctor(node, arg);
-    *outIndex = (uint16_t)index;
-    return outIndex;
-}
-}   // namespace f4m_14165bc50
-
 // @f4 0x14165bcb0
 // hkGeometry::appendGeometry   hkgeometry.inl:19
 namespace f4m_14165bcc0 {
@@ -983,82 +653,6 @@ hkResult hkGeometry::appendGeometry(const hkGeometry& geometry, const hkTransfor
     return appendGeometry(geometry, &transformMatrix);
 }
 }   // namespace f4m_14165bcc0
-
-// @f4 0x14165bd60
-// hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::clear   hkfreelistarray.inl:41
-namespace f4m_14165bd70 {
-// src: PC_PDB_2019 0x14165bd70
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
-
-struct ShapeEntry
-{
-	char m_pad0[0x50];
-	hkReferencedObject* m_pShape;
-	char m_pad1[8];
-	bool m_bOwnedShape;
-	char m_pad2[0x1f];
-};
-
-class ShapeList_14165bd70
-{
-public:
-	ShapeEntry* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clear();
-};
-
-// src: PC_PDB_2019 0x14165bd70
-void ShapeList_14165bd70::clear()
-{
-	for (int i = 0; i < m_size; ++i)
-	{
-		ShapeEntry& entry = m_data[i];
-		if (!entry.m_bOwnedShape)
-		{
-			if (entry.m_pShape != 0)
-				entry.m_pShape->removeReference();
-			entry.m_pShape = 0;
-		}
-	}
-	m_size = 0;
-}
-}   // namespace f4m_14165bd70
 
 // @f4 0x14165be80
 // hknpScaledConvexShapeBase::createInPlace   hknpscaledconvexshape.inl:62

@@ -105,63 +105,6 @@ NiAnimationKey* NiTCBRotKey::CreateFromStream(NiStream& stream, unsigned int uiN
 }
 }   // namespace f4m_141c54100
 
-// @f4 0x141c544a0
-// NiTCBRotKey::CreateArray   nitcbrotkey.cpp:67
-namespace f4m_141c544b0 {
-// src: PC_PDB_2019 0x141c544b0
-
-extern uint32_t DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(char* manager, uint32_t* initFence);
-void* MemoryManager_Allocate(char* manager, size_t size, uint32_t alignment, bool aligned);
-
-class NiMemObject {
-public:
-    static void* operator new[](size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-    }
-};
-
-class NiQuaternion {
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-    NiQuaternion() {}
-    NiQuaternion(float w, float x, float y, float z);
-};
-
-class NiAnimationKey : public NiMemObject {
-public:
-    float m_fTime;
-    NiAnimationKey() : m_fTime(-1.0f) {}
-    ~NiAnimationKey() {}
-};
-
-class NiRotKey : public NiAnimationKey {
-public:
-    NiQuaternion m_quat;
-    NiRotKey() : m_quat(0.0f, 0.0f, 0.0f, 0.0f) {}
-};
-
-class NiTCBRotKey : public NiRotKey {
-public:
-    float m_fTension;
-    float m_fContinuity;
-    float m_fBias;
-    NiQuaternion m_A;
-    NiQuaternion m_B;
-    NiTCBRotKey() {}
-    static NiAnimationKey* CreateArray(unsigned int uiNumKeys);
-};
-
-NiAnimationKey* NiTCBRotKey::CreateArray(unsigned int uiNumKeys)
-{
-    return new NiTCBRotKey[uiNumKeys];
-}
-}   // namespace f4m_141c544b0
-
 // @f4 0x141c545d0
 // NiTCBRotKey::Insert   nitcbrotkey.cpp:151
 namespace f4m_141c545e0 {

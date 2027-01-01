@@ -11,6 +11,7 @@ class __declspec(dllexport) BSPathingSpline;
 class __declspec(dllexport) ExtraPatrolRefInUseData;
 class __declspec(dllexport) ExtraRoomRefData;
 class __declspec(dllexport) BGSObjectInstance;
+namespace TESObjectACTIDefs { struct __declspec(dllexport) RadioReceiverData; }
 class __declspec(dllexport) BSFixedStringCS;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BGSBaseAlias;
@@ -18,34 +19,41 @@ class __declspec(dllexport) BGSLoadGameSubBuffer;
 class __declspec(dllexport) BGSSaveLoadBuffer;
 class __declspec(dllexport) ExtraDismemberedLimbs;
 class __declspec(dllexport) MagicCaster;
+class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) IAnimationGraphManagerHolder;
 class __declspec(dllexport) BGSPrimitive;
 class __declspec(dllexport) TaskQueueInterface;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) NiAVObject;
-class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSRefAlias;
+class __declspec(dllexport) Actor;
+class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) TESRace;
-class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) ExtraTextDisplayData;
 class __declspec(dllexport) BSFixedString;
 class __declspec(dllexport) BGSOverridePackCollection;
+class __declspec(dllexport) BSInputEnableLayer;
 class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) BGSSaveGameBuffer;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) NiPoint4;
 class __declspec(dllexport) Setting;
+class __declspec(dllexport) hknpWorld;
+class __declspec(dllexport) hknpBody;
 #ifdef BETAVERSION
 class __declspec(dllexport) NiBound;
 #endif
 
 #include "bsanimation/animationclipdatasingleton.h"
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
@@ -59,24 +67,30 @@ class __declspec(dllexport) NiBound;
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundroom.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsocclusionshape.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsportal.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/bspathingspline.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
@@ -114,8 +128,10 @@ class __declspec(dllexport) NiBound;
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
@@ -124,10 +140,12 @@ class __declspec(dllexport) NiBound;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "sdk/directx/include/d3dx9math.h"
 #include "shared/ai/package.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/extradata/extradataobjects.local.h"
 #include "shared/fileio/tes.h"
@@ -143,6 +161,7 @@ class __declspec(dllexport) NiBound;
 #include "shared/misc/bgsprimitive.h"
 #include "shared/misc/bipedanim.h"
 #include "shared/misc/bsmagicshaderparticles.h"
+#include "shared/misc/globalfunc.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/misc/lipsynchanim.h"
 #include "shared/misc/lipsynchanimdb.h"
@@ -159,6 +178,7 @@ class __declspec(dllexport) NiBound;
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectacti.h"
 #include "shared/tesforms/world/bgslocationreftype.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/water/bgswatercollisionmanager.h"
@@ -180,6 +200,8 @@ template bool BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCou
 template bool BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::operator!=<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::Add<BSFixedString const &>(BSFixedString const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::Add<BSFixedString const &, BSFixedString const &>(BSFixedString const &, BSFixedString const &);
+template unsigned int BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>::Add<unsigned int, int>(unsigned int, int);
+template unsigned int BSTArray<ExtraLinkedRef::LinkedRef, BSTSmallArrayHeapAllocator<16>>::Add<BGSKeyword *, TESObjectREFR *>(BGSKeyword *, TESObjectREFR *);
 template unsigned int BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::Add<TESFaction *, char>(TESFaction *, char);
 template unsigned int BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::Add<char const *>(char const *);
 template unsigned int BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>::Add<BGSKeyword const *, bool>(BGSKeyword const *, bool);
@@ -212,6 +234,8 @@ template void BSTArray<AITimeStamp, BSTArrayHeapAllocator>::ConstructItems<AITim
 template void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::ConstructItems<BSFixedString const &, BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &, BSFixedString const &);
 template void BSTArray<bool, BSScrapArrayAllocator>::ConstructItems<bool const &>(unsigned int, unsigned int, bool const &);
+template void BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>::ConstructItems<unsigned int, int>(unsigned int, unsigned int, unsigned int, int);
+template void BSTArray<ExtraLinkedRef::LinkedRef, BSTSmallArrayHeapAllocator<16>>::ConstructItems<BGSKeyword *, TESObjectREFR *>(unsigned int, unsigned int, BGSKeyword *, TESObjectREFR *);
 template void BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::ConstructItems<TESFaction *, char>(unsigned int, unsigned int, TESFaction *, char);
 template void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<char const *>(unsigned int, unsigned int, char const *);
 template void BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>::ConstructItems<BGSKeyword const *, bool>(unsigned int, unsigned int, BGSKeyword const *, bool);
@@ -238,6 +262,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, B
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSMaterialType const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>>(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount> &) const;
 template bool TESFile::GetChunkDataStruct<ExtraPowerLinks::Element>(ExtraPowerLinks::Element &);
+template bool TESFile::GetChunkDataStruct<OWNERSHIP_SAVE_DATA>(OWNERSHIP_SAVE_DATA &);
 template TESRace * GetFormAsTypeChecked<TESRace>(TESForm *);
 template bool IsInArray<TESForm *, ArrayEqualFunctor<TESForm *, TESForm *>, BSTArrayHeapAllocator, TESForm *>(BSTArray<TESForm *, BSTArrayHeapAllocator> const &, TESForm *const &, ArrayEqualFunctor<TESForm *, TESForm *> const &);
 template bool IsInArray<TESForm *, BSTArrayHeapAllocator, TESForm *>(BSTArray<TESForm *, BSTArrayHeapAllocator> const &, TESForm *const &);
@@ -254,6 +279,7 @@ template void QuickSort<ExtraLinkedRef::LinkedRef, BSTSmallArrayHeapAllocator<16
 template bool RemoveFirstEqual<BSTTuple<BSFixedString, BSFixedString>, TupleUtils::FirstObjectComparisonFunctor<BSFixedString, BSFixedString>, BSTArrayHeapAllocator, BSFixedString>(BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator> &, BSFixedString const &, TupleUtils::FirstObjectComparisonFunctor<BSFixedString, BSFixedString> const &);
 template bool RemoveFirstEqualFast<BGSKeyword const *, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *>, BSScrapArrayAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword const *const &, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *> const &);
 template bool RemoveFirstEqualFast<BGSKeyword const *, BSScrapArrayAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword const *const &);
+template void ReplaceTagsWithText<TextPairParserFunc>(BSStringT<char, -1, ::DynamicMemoryManagementPol> &, TextPairParserFunc &);
 template void BGSSaveGameBuffer::SaveSimpleData<NiColorA>(NiColorA);
 template void BGSSaveGameBuffer::SaveSimpleData<__int64>(__int64);
 template void BGSSaveGameBuffer::SaveSimpleData<unsigned __int64>(unsigned __int64);
@@ -712,6 +738,8 @@ template void BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::ConstructDefa
 template void BSTArray<BGSKeyword const *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<ExtraLinkedRef::LinkedRef, BSTSmallArrayHeapAllocator<16>>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
@@ -934,6 +962,7 @@ template bool BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::SetSize(unsig
 template bool BSTArray<BGSKeyword const *, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<ExtraLinkedRef::LinkedRef, BSTSmallArrayHeapAllocator<16>>::SetSize(unsigned int);
 template bool BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::SetSize(unsigned int);
 template bool BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>::SetSize(unsigned int);
@@ -1013,6 +1042,7 @@ template bool CompareArrays<BGSObjectInstance, ArrayEqualFunctor<BGSObjectInstan
 template bool CompareArrays<BGSObjectInstance, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &, BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &);
 template bool CompareArrays<ExtraAttachedArrows3D::DataItem, ArrayEqualFunctor<ExtraAttachedArrows3D::DataItem, ExtraAttachedArrows3D::DataItem>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> const &, BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<ExtraAttachedArrows3D::DataItem, ExtraAttachedArrows3D::DataItem> const &);
 template bool CompareArrays<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> const &, BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> const &);
+template bool BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::CopyTo<BSTArrayHeapAllocator>(BSTArray<BSFixedString, BSTArrayHeapAllocator> &) const;
 template BSTScatterTableBase<BSTScatterTableTraits<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSMaterialType const *, BSTSmallArray<BSMagicShaderParticles *, 5> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template bool BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::operator!=(RefrInteraction const *) const;

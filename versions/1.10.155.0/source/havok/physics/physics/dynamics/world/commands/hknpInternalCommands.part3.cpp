@@ -71,24 +71,6 @@ void hknpMotionWeldTOICommand::printCommand(hknpWorld* world, hkOstream& out) co
 }
 }   // namespace f4m_141772910
 
-// @f4 0x141772a10
-// hknpAddContactConstraintRangeCommand::printCommand   hknpinternalcommands.cpp:189
-namespace f4m_141772a20 {
-extern uint64_t hkOstream_op_shift_left(uint64_t, uint64_t);
-extern void hkOstream_op_shift_left_2(uint64_t, uint64_t);
-
-void hknpAddContactConstraintRangeCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_op_shift_left((uint64_t)(argument3), (uint64_t)("hknpAddContactConstraintRangeCommand idA="));
-  hkOstream_op_shift_left_2((uint64_t)(value2), (uint64_t)(value1));
-  return;
-}
-}   // namespace f4m_141772a20
-
 // @f4 0x141773030
 // hknpInternalCommandProcessor::print   hknpinternalcommands.cpp:195
 namespace f4m_141773040 {
@@ -440,26 +422,6 @@ void hknpInternalCommandProcessor::print(const hkCommand& command, hkOstream& st
 }
 }   // namespace f4m_141773040
 
-// @f4 0x1417732a0
-// hknpAtomSolverForceClippedCommand::printCommand   hknpinternalcommands.cpp:165
-namespace f4m_1417732b0 {
-void* hkOstream_op_shift_left(void* stream, const char* text);
-void hkOstream_op_shift_left_4(void* stream, float value);
-
-struct Object_1417732b0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    float factor;   
-};
-
-void hknpAtomSolverForceClippedCommand_printCommand(Object_1417732b0* self, void* unused, void* stream)
-{
-    void* result = hkOstream_op_shift_left(stream, "hknpAtomSolverForceClippedCommand factor=");
-    hkOstream_op_shift_left_4(result, self->factor);
-}
-}   // namespace f4m_1417732b0
-
 // @f4 0x1417732d0
 // hknpCellIndexModifiedCommand::printCommand   hknpinternalcommands.cpp:159
 namespace f4m_1417732e0 {
@@ -486,31 +448,3 @@ void hknpCellIndexModifiedCommand_printCommand(int64_t argument1,uint64_t argume
   return;
 }
 }   // namespace f4m_1417732e0
-
-// @f4 0x141773360
-// hknpValidateTriggerEventCommand::printCommand   hknpinternalcommands.cpp:170
-namespace f4m_141773370 {
-extern char DAT_142dc5060[];
-extern char DAT_142dc5088[];
-
-struct TriggerEvent_141773370
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t id0;       
-    uint32_t id1;       
-};
-
-void* hkOstream_op_shift_left(void* stream, const char* text);
-void* hkOstream_op_shift_left_2(void* stream, uint32_t value);
-
-void hknpValidateTriggerEventCommand_printCommand(const TriggerEvent_141773370* event, void* unused, void* stream)
-{
-    uint32_t id1 = event->id1;
-    uint32_t id0 = event->id0;
-    void* result = hkOstream_op_shift_left(stream, DAT_142dc5060);
-    result = hkOstream_op_shift_left_2(result, id0);
-    result = hkOstream_op_shift_left(result, DAT_142dc5088);
-    hkOstream_op_shift_left_2(result, id1);
-}
-}   // namespace f4m_141773370

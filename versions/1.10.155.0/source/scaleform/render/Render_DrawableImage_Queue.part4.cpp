@@ -417,33 +417,6 @@ Target* DICommandQueue_ExecuteCommand_scalar_deleting_destructor(Target* object,
 }
 }   // namespace f4m_1423f4bb0
 
-// @f4 0x1423f4c30
-// Scaleform::Render::ExecuteCommandsRTSceneManagement::CloseScene   render_drawableimage_queue.cpp:528
-namespace f4m_1423f4c40 {
-struct FUN_1423f4c40_Struct {
-    void* unk00;
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0a;
-};
-
-extern "C" void Render_ExecuteCommandsRTSceneManagement_CloseScene(FUN_1423f4c40_Struct* self)
-{
-    if (self->unk08 != 0) {
-        if (self->unk09 == 0) {
-            void* obj = self->unk00;
-            void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[6])(obj);
-        }
-        if (self->unk0a != 0) {
-            void* obj = self->unk00;
-            void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[9])(obj);
-        }
-    }
-}
-}   // namespace f4m_1423f4c40
-
 // @f4 0x1423f4c70
 // Scaleform::Render::DICommandQueue::DiscardCommands   render_drawableimage_queue.cpp:455
 namespace f4m_1423f4c80 {
@@ -1691,23 +1664,6 @@ void DICommandQueue::OnCapture()
 }
 }   // namespace f4m_1423f5cd0
 
-// @f4 0x1423f5d70
-// Scaleform::Render::DICommandQueue::OnNextCapture   render_drawableimage_queue.cpp:387
-namespace f4m_1423f5d80 {
-void Scaleform_RefCountImpl_AddRef(void*, void*);
-void Scaleform_RefCountImpl_Release(void*);
-void Render_DICommandQueue_ExecuteNextCapture(void*, void*);
-void Render_DICommandQueue_updateCPUModifiedImagesRT(void*);
-
-void Render_DICommandQueue_OnNextCapture(void* apArg1, void* apArg2)
-{
-    Scaleform_RefCountImpl_AddRef(apArg1, apArg2);
-    Render_DICommandQueue_updateCPUModifiedImagesRT(apArg1);
-    Render_DICommandQueue_ExecuteNextCapture(apArg1, apArg2);
-    Scaleform_RefCountImpl_Release(apArg1);
-}
-}   // namespace f4m_1423f5d80
-
 // @f4 0x1423f5dc0
 // Scaleform::Render::ExecuteCommandsRTSceneManagement::OpenScene   render_drawableimage_queue.cpp:510
 namespace f4m_1423f5dd0 {
@@ -1738,29 +1694,6 @@ extern "C" void Render_ExecuteCommandsRTSceneManagement_OpenScene(Cls_1423f5dd0*
     self->unk08 = 1;
 }
 }   // namespace f4m_1423f5dd0
-
-// @f4 0x1423f5e80
-// Scaleform::Render::DICommandQueue::ExecuteCommand::WaitDoneAndReset   render_drawableimage_queue.h:347
-namespace f4m_1423f5e90 {
-// Scaleform::Event::Wait // src: PDB 1.10.155
-void __fastcall Scaleform_Event_Wait(void* pEvent, int timeout);
-
-// Scaleform::Event::ResetEvent // src: PDB 1.10.155
-void __fastcall Scaleform_Event_ResetEvent(void* pEvent);
-
-// ExecuteDone at offset 0x18 (GEvent) // src: PDB 1.10.155
-struct ExecuteCommand {
-    char pad[0x18];
-    char ExecuteDone; // offset 0x18, GEvent object starts here
-};
-
-// Scaleform::Render::DICommandQueue::ExecuteCommand::WaitDoneAndReset // src: PDB 1.10.155
-void __fastcall DICommandQueue_ExecuteCommand_WaitDoneAndReset(ExecuteCommand* pCmd) {
-    void* pExecuteDone = &pCmd->ExecuteDone;
-    Scaleform_Event_Wait(pExecuteDone, -1);
-    Scaleform_Event_ResetEvent(pExecuteDone);
-}
-}   // namespace f4m_1423f5e90
 
 // @f4 0x1423f5eb0
 // Scaleform::Render::DICommandQueue::allocCommandFromPage   render_drawableimage_queue.cpp:256
@@ -2115,27 +2048,6 @@ fail:
     return false;
 }
 }   // namespace f4m_1423f6360
-
-// @f4 0x1423f6380
-// Scaleform::Render::DICommandQueue::lockCommandSetAndWait   render_drawableimage_queue.cpp:311
-namespace f4m_1423f6390 {
-extern "C" void Scaleform_Mutex_DoLock(void* self);
-extern "C" void Scaleform_WaitCondition_Wait(void* self, void* src, int32_t count);
-
-struct Cls_1423f6390 {
-    uint8_t unk00[0x20];
-    uint8_t unk20[0x28];
-    uint8_t unk48[0x08];
-};
-
-extern "C" void Render_DICommandQueue_lockCommandSetAndWait(Cls_1423f6390* self, void** src)
-{
-    Scaleform_Mutex_DoLock(self->unk20);
-    while (*src != nullptr) {
-        Scaleform_WaitCondition_Wait(self->unk48, self->unk20, -1);
-    }
-}
-}   // namespace f4m_1423f6390
 
 // @f4 0x1423f6420
 // Scaleform::Render::DICommandQueue::popCommandSet   render_drawableimage_queue.cpp:243

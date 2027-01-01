@@ -3,6 +3,8 @@
 namespace BSScript { class __declspec(dllexport) ObjectTypeInfo; }
 namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 
+#include "bscore/bscoreutils.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptstructtypeinfo.h"
 #include "bsscript/bsscripttypeinfo.h"

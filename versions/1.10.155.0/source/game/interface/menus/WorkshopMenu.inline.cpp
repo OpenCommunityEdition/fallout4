@@ -6,24 +6,39 @@ namespace nsInventory3DManager { class __declspec(dllexport) WorkshopMenuItemLoa
 class __declspec(dllexport) WorkshopMenuGeometry;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) IMenu;
+class __declspec(dllexport) UserEventEnabledEvent;
 class __declspec(dllexport) BGSPerk;
 class __declspec(dllexport) Inventory3DManager;
 
 #include <memory>
 #include <xmemory0>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsttuple.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmenu/bstinterpolator.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/interface3drenderer.h"
 #include "game/interface/inventory3dmanager.h"
@@ -36,12 +51,16 @@ class __declspec(dllexport) Inventory3DManager;
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/workshop.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template void GetCurrentPositionFunctor<float>::operator()<float>(float &, float, float, float) const;
 template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> BSGFxObject::AcquireMember<BSGFxShaderFXTarget, char const[16]>(char const (&)[16]);
@@ -96,6 +115,7 @@ template NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>::NiPointe
 template NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>::NiPointer(nsInventory3DManager::NewInventoryMenuItemLoadTask *);
 template NiPointer<nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask>::NiPointer();
 template NiPointer<nsInventory3DManager::NewInventoryMenuItemMaterialSwapTextureLoadTask>::NiPointer();
+template TMenuFactory<WorkshopMenu, g_pWorkshopMenuNameA>::TMenuFactory(void (*)());
 template std::_Unique_ptr_base<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>, 1>::_Unique_ptr_base(WorkshopMenu::FXWorkshopMenu *);
 template std::default_delete<WorkshopMenu::FXWorkshopMenu>::default_delete();
 template std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::unique_ptr(WorkshopMenu::FXWorkshopMenu *);
@@ -148,10 +168,13 @@ template unsigned int BSTArray<BGSPerk *, BSScrapArrayAllocator>::AddUninitializ
 template unsigned int BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BGSPerk *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::Clear(bool);
+template IMenu * TMenuFactory<WorkshopMenu, g_pWorkshopMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<BGSPerk *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTInterpolator<float, EaseOutInterpolator, ::GetCurrentPositionFunctor>::GetCurrent(float &);
 template unsigned int BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>);
+template bool BSTInterpolator<float, EaseOutInterpolator, ::GetCurrentPositionFunctor>::GetInitialized() const;
+template float BSTInterpolator<float, EaseOutInterpolator, ::GetCurrentPositionFunctor>::GetInterpolationValue();
 template float BSTInterpolator<float, EaseOutInterpolator, ::GetCurrentPositionFunctor>::GetPercent();
 template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template float BSTInterpolator<float, EaseOutInterpolator, ::GetCurrentPositionFunctor>::QFinishValue() const;
@@ -164,6 +187,8 @@ template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenu
 template BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>);
 template BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>>);
 template void BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTInterpolator<float, EaseOutInterpolator, ::GetCurrentPositionFunctor>::StartInterpolation(EaseOutInterpolator &, GetCurrentPositionFunctor<float> &, float, float, float, float);
+template void BSTInterpolator<float, EaseOutInterpolator, ::GetCurrentPositionFunctor>::StartInterpolation(float, float, float, float);
 template void std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::_Delete();
 template BSTArrayIterator<BGSPerk *> BSTArray<BGSPerk *, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<Workshop::WorkshopMenuNode *> BSTArray<Workshop::WorkshopMenuNode *, BSTArrayHeapAllocator>::begin() const;
@@ -177,3 +202,20 @@ template std::default_delete<WorkshopMenu::FXWorkshopMenu> & std::_Unique_ptr_ba
 template WorkshopMenu::FXWorkshopMenu * std::pointer_traits<WorkshopMenu::FXWorkshopMenu *>::pointer_to(WorkshopMenu::FXWorkshopMenu &);
 template WorkshopMenu::FXWorkshopMenu * std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::release();
 template void std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::reset(WorkshopMenu::FXWorkshopMenu *);
+
+#ifdef BETAVERSION
+template WorkshopMenu::FXWorkshopMenu & mustDerefHelper::mustDerefT<WorkshopMenu::FXWorkshopMenu>(WorkshopMenu::FXWorkshopMenu *, char const *);
+template BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTTuple<DisplayItemModel, TESObjectREFR *> & BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSTTuple<DisplayItemModel, TESObjectREFR *> const & BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTArrayIterator<BSTTuple<DisplayItemModel, TESObjectREFR *>> & BSTArrayIterator<BSTTuple<DisplayItemModel, TESObjectREFR *>>::operator++();
+template unsigned int BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::Add(BSTTuple<DisplayItemModel, TESObjectREFR *> const &);
+template unsigned int BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template void BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template BSTArrayIterator<BSTTuple<DisplayItemModel, TESObjectREFR *>> BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::end();
+#endif

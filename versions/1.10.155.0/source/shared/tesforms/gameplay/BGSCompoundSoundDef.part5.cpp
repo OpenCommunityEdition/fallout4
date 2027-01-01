@@ -11,69 +11,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1402cdfe0
-// BGSCompoundSoundDef::BGSCompoundSoundDef   bgscompoundsounddef.cpp:189
-namespace f4m_1402cdff0 {
-// src: PC_PDB_2019 0x1402cdff0 (class layout from the same build)
-extern char DAT_1436e0a20[];   // the scatter table's empty-sentinel ("deadbeef")
-
-class BGSSoundDescriptorForm;
-struct BSTScatterTableDefaultHashPolicy {};
-
-class BGSSoundDescriptor
-{
-public:
-    BGSSoundDescriptor() : unk08(0), unk10(0) {}
-    virtual ~BGSSoundDescriptor();
-
-    uint64_t unk08;   // 08
-    uint32_t unk10;   // 10
-};
-
-template <class T, class HashPolicy>
-class BSTSet
-{
-public:
-    BSTSet() : unk0C(0), unk10(0), unk14(0), unk18((void*)DAT_1436e0a20), unk28(0) {}
-
-    uint64_t unk00;        // 00
-    uint32_t unk08;        // 08
-    uint32_t unk0C;   // 0C
-    uint32_t unk10;       // 10
-    uint32_t unk14;   // 14
-    void* unk18;       // 18
-    uint64_t unk20;        // 20
-    void* unk28;        // 28
-};
-
-class BGSCompoundSoundDef : public BGSSoundDescriptor
-{
-public:
-    BGSCompoundSoundDef();
-
-    BSTSet<BGSSoundDescriptorForm*, BSTScatterTableDefaultHashPolicy> kChildDescriptors;   // 18
-};
-
-BGSCompoundSoundDef::BGSCompoundSoundDef()
-{
-}
-}   // namespace f4m_1402cdff0
-
-// @f4 0x1402ce020
-// BGSCompoundSoundDef::~BGSCompoundSoundDef   bgscompoundsounddef.cpp:193
-namespace f4m_1402ce030 {
-extern const void* const DAT_142c6c998[];
-extern void BSTScatterTableBase_dtor(void*);
-extern void BGSSoundDescriptor_dtor(void*);
-
-// src: REASONED uses the class dispatch identified by RTTI, then destroys the member and base in order.
-void DestroyBGSCompoundSoundDef(uint8_t* object) {
-    *reinterpret_cast<const void* const**>(object) = DAT_142c6c998;
-    BSTScatterTableBase_dtor(object + 0x20);
-    BGSSoundDescriptor_dtor(object);
-}
-}   // namespace f4m_1402ce030
-
 // @f4 0x1402ce180
 // BGSCompoundSoundDef::Load   bgscompoundsounddef.cpp:218
 namespace f4m_1402ce190 {
@@ -658,16 +595,6 @@ bool BGSCompoundSoundDef::DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolu
     return bresult;
 }
 }   // namespace f4m_1402ce5c0
-
-// @f4 0x1402ce690
-// BGSCompoundSoundDef::DoGetMultiResolves   bgscompoundsounddef.cpp:305
-namespace f4m_1402ce6a0 {
-// Always true (a trivial override).
-bool BGSCompoundSoundDef_DoGetMultiResolves()
-{
-    return true;
-}
-}   // namespace f4m_1402ce6a0
 
 // @f4 0x1402ce6a0
 // BGSCompoundSoundDef::DoHasChildForm   bgscompoundsounddef.cpp:370
@@ -1285,70 +1212,6 @@ void BSTSetBase_ForEach_4(void* self, void* value)
     BSTScatterTableBase_ForEachImpl((uint8_t*)self + 8, &saved);
 }
 }   // namespace f4m_1402cf0e0
-
-// @f4 0x1402cf0f0
-// BSTSetBase<BSTSetTraits<BGSSoundDescriptorForm *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::ForEach<`anonymous namespace'::ResolveDescriptorFormsFunctor>   bstset.h:95
-namespace f4m_1402cf100 {
-extern "C" uint32_t ResolveDescriptorFormsFunctor_op_call(void* visitor, uint64_t key);
-
-struct _1402cf100_Entry {
-    uint64_t key;
-    _1402cf100_Entry* next;
-};
-
-struct _1402cf100_Iter {
-    _1402cf100_Entry* cur;
-    _1402cf100_Entry* end;
-
-    _1402cf100_Iter(_1402cf100_Entry* entries, uint32_t cap) : cur(0), end(0) {
-        if (entries) {
-            cur = entries;
-            end = entries + cap;
-            bool go = true;
-            while (go) {
-                if (cur >= end || cur->next) {
-                    go = false;
-                } else {
-                    ++cur;
-                }
-            }
-        }
-    }
-
-    void Advance() {
-        do {
-            ++cur;
-        } while (cur < end && !cur->next);
-    }
-};
-
-struct _1402cf100_Table {
-    uint8_t pad0[0xC];
-    uint32_t cap;
-    uint8_t pad1[0x18];
-    _1402cf100_Entry* entries;
-
-    _1402cf100_Iter Begin() const {
-        return _1402cf100_Iter(entries, cap);
-    }
-
-    _1402cf100_Entry* End() const {
-        return entries ? entries + cap : 0;
-    }
-};
-
-// Iterates occupied hash-table entries until visitor returns 0.
-// src: reasoned name
-void _1402cf100_TraverseEntries(_1402cf100_Table* table, void* visitor) {
-    _1402cf100_Iter it = table->Begin();
-    _1402cf100_Entry* end = table->End();
-    uint32_t cont = 1;
-    while (it.cur != end && cont == 1) {
-        cont = ResolveDescriptorFormsFunctor_op_call(visitor, it.cur->key);
-        it.Advance();
-    }
-}
-}   // namespace f4m_1402cf100
 
 // @f4 0x1402cf190
 // BSTScatterTableBase<BSTScatterTableTraits<BGSSoundDescriptorForm *,BGSSoundDescriptorForm *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>,BSTScatterTableHeapAllocator   bstscattertable.h:1505
@@ -2184,70 +2047,6 @@ void SoundSet::BSTScatterTableBase_ForEachImpl<SetForEachShimFunctor<MaxAudibleD
 }
 }   // namespace f4m_1402cf540
 
-// @f4 0x1402cf5e0
-// BSTScatterTableBase<BSTScatterTableTraits<BGSSoundDescriptorForm *,BGSSoundDescriptorForm *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm *>,BSTScatterTableHeapAllocator   bstscattertable.h:1520
-namespace f4m_1402cf5f0 {
-extern "C" uint32_t ResolveDescriptorFormsFunctor_op_call(void* visitor, uint64_t key);
-
-struct _1402cf5f0_Entry {
-    uint64_t key;
-    _1402cf5f0_Entry* next;
-};
-
-struct _1402cf5f0_Iter {
-    _1402cf5f0_Entry* cur;
-    _1402cf5f0_Entry* end;
-
-    _1402cf5f0_Iter(_1402cf5f0_Entry* entries, uint32_t cap) : cur(0), end(0) {
-        if (entries) {
-            cur = entries;
-            end = entries + cap;
-            bool go = true;
-            while (go) {
-                if (cur >= end || cur->next) {
-                    go = false;
-                } else {
-                    ++cur;
-                }
-            }
-        }
-    }
-
-    void Advance() {
-        do {
-            ++cur;
-        } while (cur < end && !cur->next);
-    }
-};
-
-struct _1402cf5f0_Table {
-    uint32_t pad0;
-    uint32_t cap;
-    uint8_t pad1[0x18];
-    _1402cf5f0_Entry* entries;
-
-    _1402cf5f0_Iter Begin() const {
-        return _1402cf5f0_Iter(entries, cap);
-    }
-
-    _1402cf5f0_Entry* End() const {
-        return entries ? entries + cap : 0;
-    }
-};
-
-// Iterates occupied hash-table entries until indirect visitor returns 0.
-// src: reasoned name
-void _1402cf5f0_TraverseEntries(_1402cf5f0_Table* table, void** visitorPtr) {
-    _1402cf5f0_Iter it = table->Begin();
-    _1402cf5f0_Entry* end = table->End();
-    uint32_t cont = 1;
-    while (it.cur != end && cont == 1) {
-        cont = ResolveDescriptorFormsFunctor_op_call(*visitorPtr, it.cur->key);
-        it.Advance();
-    }
-}
-}   // namespace f4m_1402cf5f0
-
 // @f4 0x1402cfdf0
 // BSTSetBase<BSTSetTraits<BGSSoundDescriptorForm *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_39952a638f5aad8679a3ff26b493cdcc> >::operator()   bstset.h:155
 namespace f4m_1402cfe00 {
@@ -2469,37 +2268,6 @@ extern "C" int MaxAudibleDistanceFunctor_op_call(float* self, void* param)
 }
 }   // namespace f4m_1402cfff0
 
-// @f4 0x1402d01b0
-// BGSCompoundSoundDef::`scalar deleting destructor'
-namespace f4m_1402d01c0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142c6c998[];
-void BSTScatterTableBase_dtor(void* ptr);
-void BGSSoundDescriptor_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BGSCompoundSoundDef_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142c6c998;
-    BSTScatterTableBase_dtor(reinterpret_cast<uint8_t*>(self) + 32);
-    BGSSoundDescriptor_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1402d01c0
-
 // @f4 0x1402d0220
 // BSTArray<BSISoundDescriptor::Resolution,BSScrapArrayAllocator>::Add   bstarray.inl:616
 namespace f4m_1402d0230 {
@@ -2656,47 +2424,6 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const
 
 template BGSSoundDescriptor* BSTDerivedCreator<BGSCompoundSoundDef, BGSSoundDescriptor>::Create() const;
 }   // namespace f4m_1402d0510
-
-// @f4 0x1402d0750
-// `anonymous namespace'::AudibilityTestFunctor::QAudible   bgscompoundsounddef.cpp:94
-namespace f4m_1402d0760 {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-};
-
-unsigned int AudibilityTestFunctor_QAudible(UnkObject* self) {
-    return self->unk04;
-}
-}   // namespace f4m_1402d0760
-
-// @f4 0x1402d0780
-// `anonymous namespace'::HasChildFormFunctor::QHasChildForm   bgscompoundsounddef.cpp:146
-namespace f4m_1402d0790 {
-struct Object_1402d0790
-{
-    uint8_t unk00[0xC];
-    uint8_t value; // 0x0C
-};
-
-// Returns the 8-bit field at offset 0xC.
-uint32_t HasChildFormFunctor_QHasChildForm(const Object_1402d0790* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1402d0790
-
-// @f4 0x1402d07b0
-// `anonymous namespace'::MaxAudibleDistanceFunctor::QMaxDistance   bgscompoundsounddef.cpp:119
-namespace f4m_1402d07c0 {
-struct UnkObject {
-    float unk00;
-};
-
-float MaxAudibleDistanceFunctor_QMaxDistance(UnkObject* self) {
-    return self->unk00;
-}
-}   // namespace f4m_1402d07c0
 
 // @f4 0x1429c0ae0
 // `anonymous namespace'::`dynamic initializer for 'registerBGSSoundDescriptorCompound''   bgscompoundsounddef.cpp:24

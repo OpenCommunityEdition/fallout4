@@ -148,44 +148,6 @@ hkbPinBonesGenerator::~hkbPinBonesGenerator() throw()
 }
 }   // namespace f4m_141f51de0
 
-// @f4 0x141f51ef0
-// hkbPinBonesGenerator::collectBindables   hkbpinbonesgenerator.cpp:61
-namespace f4m_141f51f00 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    virtual void vf0(void*);
-};
-
-struct Object2
-{
-    uint8_t pad0[0x98];
-    Object3* m98; // +0x98
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(Object*);
-};
-
-
-void hkbPinBonesGenerator_collectBindables(Object2* apArg1, Object* apArg2)
-{
-    apArg2->vf0(apArg1);
-    if (apArg1->m98 != 0)
-    {
-        apArg1->m98->vf4(apArg2);
-    }
-}
-}   // namespace f4m_141f51f00
-
 // @f4 0x141f51f40
 // hkbPinBonesGenerator::getChildren   hkbpinbonesgenerator.cpp:73
 namespace f4m_141f51f50 {
@@ -253,25 +215,6 @@ void Node_141f51f50::getChildren(int flags, ChildrenInfo_141f51f50& childrenInfo
     }
 }
 }   // namespace f4m_141f51f50
-
-// @f4 0x141f52050
-// hkbPinBonesGenerator::isValid   hkbpinbonesgenerator.cpp:91
-namespace f4m_141f52060 {
-extern void hkStringPtr_op_assign(uint64_t, uint64_t);
-
-uint8_t hkbPinBonesGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  if (*(int64_t *)(argument1 + 0x88) == 0) {
-    hkStringPtr_op_assign((uint64_t)(argument3), (uint64_t)("You must specify a reference frame generator."));
-    return 0;
-  }
-  if (*(int64_t *)(argument1 + 0x90) == 0) {
-    hkStringPtr_op_assign((uint64_t)(argument3), (uint64_t)("You must specify a pinnedGenerator."));
-    return 0;
-  }
-  return 1;
-}
-}   // namespace f4m_141f52060
 
 // @f4 0x141f520b0
 // hkbPinBonesGenerator::cloneNode   hkbpinbonesgenerator.cpp:108

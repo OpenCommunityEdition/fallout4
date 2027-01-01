@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nimultitargettransformcontroller.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -46,6 +47,10 @@ NiBlendInterpolator *NiMultiTargetTransformController::CreateBlendInterpolator(u
     return &m_pkBlendInterps[usIndex];
 }
 
+bool NiMultiTargetTransformController::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator, unsigned short usIndex) const {
+    return pkInterpolator->IsTransformValueSupported();
+}
+
 bool NiMultiTargetTransformController::TargetIsRequiredType() const {
     NiObjectNET *child = m_pkTarget;
     if (!child)
@@ -59,6 +64,13 @@ bool NiMultiTargetTransformController::TargetIsRequiredType() const {
         pkTmp = const_cast<NiRTTI *>(pkTmp->GetBaseRTTI());
     } while (pkTmp);
     return false;
+}
+
+void NiMultiTargetTransformController::CopyMembers(NiMultiTargetTransformController *pkDest, NiCloningProcess &kCloning) {
+    NiInterpController::CopyMembers(pkDest, kCloning);
+    pkDest->AllocateStorage(m_usNumInterps);
+    for (unsigned short us = 0; us < m_usNumInterps; ++us)
+        m_pkBlendInterps[us].CreateCloneInPlace(&pkDest->m_pkBlendInterps[us], kCloning);
 }
 
 namespace CreateNS_NiMultiTargetTransformController {

@@ -99,69 +99,6 @@ void TESRegionObject::ConvertOldToNew(TESRegionObject::REGION_OBJECT_DATA_OLD& a
 
 }   // namespace f4m_1402944a0
 
-// @f4 0x140294cf0
-// TESRegionObject::SetDensity   tesregionobject.cpp:261
-namespace f4m_140294d00 {
-extern "C" float DAT_142c4b7a8;
-extern "C" void TESRegionObject_ConstrainData(void* self);
-
-extern "C" bool TESRegionObject_SetDensity(void* self, float value)
-{
-    if (!(value < 0.0f) && !(value > DAT_142c4b7a8) && value != *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10)) {
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10) = value;
-        TESRegionObject_ConstrainData(self);
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140294d00
-
-// @f4 0x140294f00
-// TESRegionObject::SetMinimumZ   tesregionobject.cpp:363
-namespace f4m_140294f10 {
-uint64_t TESRegionObject_ConstrainData();
-
-uint8_t TESRegionObject_SetMinimumZ(uint64_t arg1, float arg2)
-{
-    const float value41 = *reinterpret_cast<const float*>(arg1 + 0x1c);
-    if (!(arg2 == value41)) {
-        const float value101 = *reinterpret_cast<const float*>(arg1 + 0x20);
-        if (!(arg2 > value101)) {
-            *reinterpret_cast<float*>(arg1 + 0x1c) = arg2;
-            TESRegionObject_ConstrainData();
-            return 1;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-}   // namespace f4m_140294f10
-
-// @f4 0x140294f30
-// TESRegionObject::SetMaximumZ   tesregionobject.cpp:378
-namespace f4m_140294f40 {
-uint64_t TESRegionObject_ConstrainData();
-
-uint8_t TESRegionObject_SetMaximumZ(uint64_t arg1, float arg2)
-{
-    const float value41 = *reinterpret_cast<const float*>(arg1 + 0x20);
-    if (!(arg2 == value41)) {
-        const float value101 = *reinterpret_cast<const float*>(arg1 + 0x1c);
-        if (!(arg2 < value101)) {
-            *reinterpret_cast<float*>(arg1 + 0x20) = arg2;
-            TESRegionObject_ConstrainData();
-            return 1;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-}   // namespace f4m_140294f40
-
 // @f4 0x140295060
 // TESRegionObject::GetDimension   tesregionobject.cpp:442
 namespace f4m_140295070 {

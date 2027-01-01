@@ -803,19 +803,6 @@ int ResourceRegistrar::lambda_85e82267_op_call(SharedResource* resource) {
 }
 }   // namespace f4m_141da7b10
 
-// @f4 0x141da7eb0
-// CreateNS_BSClothExtraData::Create   bsclothextradata.cpp:105
-namespace f4m_141da7ec0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSClothExtraData_CreateObject();
-
-void CreateNS_BSClothExtraData_Create(void)
-{
-    BSClothExtraData_CreateObject();
-    return;
-}
-}   // namespace f4m_141da7ec0
-
 // @f4 0x141da8220
 // BSTArray<hkRefPtr<hclClothData>,BSTArrayHeapAllocator>::CopyTo<hkRefPtr<hclClothData>,BSTArrayHeapAllocator>   bstarray.inl:166
 namespace f4m_141da8230 {
@@ -1338,35 +1325,6 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSClothExtraData_ms_RTTI, "BSClothExtraData", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af7f00
-
-// @f4 0x142af7f10
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af7f20 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af7f20
-
-// @f4 0x142af7f30
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af7f40 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146544224;
-extern float DAT_146544228;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_146544224 = fBS2HkScaleSC_f;
-	DAT_146544228 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af7f40
 
 // @f4 0x142c00100
 // `dynamic atexit destructor for 'BSClothExtraData::ExtraDataStr''

@@ -18,12 +18,7 @@
 "??_7NiCullingProcess@f4m_141bc4be0@@6B@": "??_7NiCullingProcess@@6B@",
 "?NiCullingProcess_DoCulling@f4m_141bc4e00@@YAXPEAUNiCullingProcess@1@PEAUNiAVObject@1@@Z": "?DoCulling@NiCullingProcess@@IEAAXPEAVNiAVObject@@@Z",
 "?NiCullingProcess_Process_2@f4m_141bc4e00@@YAXPEAUNiCullingProcess@1@PEAUNiAVObject@1@@Z": "?Process@NiCullingProcess@@MEAAXPEAVNiAVObject@@@Z",
-"?NiCullingProcess_SetAccumulated@f4m_141bc4f50@@YAXPEAUFlagSource_141bc4f50@1@PEAUFlagTarget_141bc4f50@1@_N@Z": "?SetAccumulated@NiCullingProcess@@QEAAXAEAVNiAVObject@@_N@Z",
-"?NiCullingProcess_SetFrustum@f4m_141bc4b70@@YAXPEAUOwner@1@AEBUBlock7@1@@Z": "?SetFrustum@NiCullingProcess@@QEAAXAEBVNiFrustum@@@Z",
 "?NiCullingProcess_ms_RTTI@f4m_142aef610@@3EA": "?ms_RTTI@NiCullingProcess@@2VNiRTTI@@B",
-"?NiFrustumPlanes_IsAnyPlaneActive@Object_141bc4ef0@f4m_141bc4ef0@@QEBA_NXZ": "?IsAnyPlaneActive@NiFrustumPlanes@@QEBA_NXZ",
-"?NiFrustumPlanes_IsPlaneActive@f4m_141bc4f00@@YAEPEBUFlagWordObject@1@I@Z": "?IsPlaneActive@NiFrustumPlanes@@QEBA_NI@Z",
-"?NiFrustumPlanes_Set@f4m_141bc4b70@@YAXPEAXPEBUBlock7@1@PEBI@Z": "?Set@NiFrustumPlanes@@QEAAXAEBVNiFrustum@@AEBVNiTransform@@@Z",
 "?NiRTTI_ctor@f4m_142aef610@@YAXPEAXPEBD0@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?RegisterNiCullingProcessType@f4m_142aef610@@YAXXZ": "`dynamic initializer for 'NiCullingProcess::ms_RTTI''"
 }

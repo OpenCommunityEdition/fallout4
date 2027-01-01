@@ -208,91 +208,6 @@ bool NiMorphData::IsEqual(NiObject* pkObject)
 }
 }   // namespace f4m_141c3f990
 
-// @f4 0x141c3fa40
-// NiMorphData::CreateObject   nimorphdata.cpp:166
-namespace f4m_141c3fa50 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
-struct ScopedMemoryContext_141c3fa50
-{
-    explicit ScopedMemoryContext_141c3fa50(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_141c3fa50() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class NiObject_FUN_141b94ee0
-{
-public:
-    NiObject_FUN_141b94ee0() throw();
-    virtual void Slot0();
-    long references;
-    char unknown0c[4];
-};
-
-class MorphTarget;
-
-class NiObject : public NiObject_FUN_141b94ee0 {};
-
-class NiMorphData : public NiObject
-{
-public:
-    NiMorphData() throw() : m_uiNumTargets(0), m_uiNumVertsPerTarget(0), m_aMorphTargets(0), m_bRelativeTargets(false) {}
-    virtual void Slot0();
-
-    static NiObject* CreateObject();
-
-    static void* operator new(size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-    }
-
-    uint32_t m_uiNumTargets;            // 0x10
-    uint32_t m_uiNumVertsPerTarget;     // 0x14
-    MorphTarget* m_aMorphTargets;       // 0x18
-    bool m_bRelativeTargets;            // 0x20
-};
-
-// src: PC_PDB_2019 0x141c3fa50
-NiObject* NiMorphData::CreateObject()
-{
-    ScopedMemoryContext_141c3fa50 context(0x74);
-    return new NiMorphData;
-}
-}   // namespace f4m_141c3fa50
-
-// @f4 0x141c3fb00
-// NiMorphData::NiMorphData   nimorphdata.cpp:105
-namespace f4m_141c3fb10 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned char u20;
-};
-extern void* DAT_142e22fa8[];
-void NiObject_ctor(Object* apThis);
-
-Object* NiMorphData_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e22fa8;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c3fb10
-
 // @f4 0x141c3fb40
 // NiMorphData::~NiMorphData   nimorphdata.cpp:113
 namespace f4m_141c3fb50 {
@@ -319,34 +234,6 @@ extern "C" void NiMorphData_dtor(NiMorphData_141c3fb50* self)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 }   // namespace f4m_141c3fb50
-
-// @f4 0x141c3fb90
-// NiMorphData::MorphTarget::MorphTarget   nimorphdata.cpp:30
-namespace f4m_141c3fba0 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	Member8 k8;
-	unsigned int u10;
-	char pad14[0x4];
-	unsigned __int64 u18;
-};
-void BSFixedString_ctor(void* apThis);
-
-Object* NiMorphData_MorphTarget_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	BSFixedString_ctor(&apThis->k8);
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c3fba0
 
 // @f4 0x141c3fbd0
 // NiMorphData::MorphTarget::~MorphTarget   nimorphdata.cpp:34
@@ -391,33 +278,6 @@ void NiMorphData_MorphTarget_dtor(MorphTarget* self) // src: PDB 1.10.155 NiMorp
     BSFixedString_dtor(&self->m_kName);
 }
 }   // namespace f4m_141c3fbe0
-
-// @f4 0x141c3fc40
-// NiMorphData::MorphTarget::ReplaceTargetVerts   nimorphdata.cpp:39
-namespace f4m_141c3fc50 {
-// The engine's allocator state and its manager singleton state.  src: reasoned name
-extern "C" uint8_t DAT_1438cc980[];
-extern "C" int32_t DAT_1438cce00;
-
-// Prepares the allocator for the current thread.  src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-// Returns the old pointer to the allocator.  src: reasoned name
-extern "C" void MemoryManager_Deallocate(void* manager, void* pointer, bool noFree);
-
-// Replaces the pointer held in the slot, releasing the previous one.
-// src: reasoned name
-void AssignPointer(void** slot, void* value)
-{
-    void* old = *slot;
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(DAT_1438cc980, old, false);
-
-    *slot = value;
-}
-}   // namespace f4m_141c3fc50
 
 // @f4 0x141c3fcc0
 // NiMorphData::MorphTarget::LoadBinary   nimorphdata.cpp:56
@@ -493,55 +353,6 @@ void FUN_141c3fcd0_Points::NiMorphData_MorphTarget_LoadBinary(FUN_141c3fcd0_Stre
     stream->ReadBytes(points, (count * 3) * sizeof(float));
 }
 }   // namespace f4m_141c3fcd0
-
-// @f4 0x141c3fd70
-// NiMorphData::MorphTarget::SaveBinary   nimorphdata.cpp:65
-namespace f4m_141c3fd80 {
-// Binary input stream; Read returns the number of bytes read.
-class InputStream_141c3fd80
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual size_t Read(void* buffer, size_t size);   // 0x30
-
-    uint64_t position;                                // 0x08
-};
-
-struct LoadStream_141c3fd80
-{
-    char pad000[0x3A0];
-    InputStream_141c3fd80* input;                     // 0x3A0
-
-    void ReadArray(void* buffer, uint32_t size)
-    {
-        InputStream_141c3fd80* stream = input;
-        stream->position += stream->Read(buffer, size);
-    }
-};
-
-void NiStream_SaveFixedString(LoadStream_141c3fd80* stream, void* value);
-
-struct PointBlock_141c3fd80
-{
-    void NiMorphData_MorphTarget_SaveBinary(LoadStream_141c3fd80* stream, uint32_t count);
-
-    NiPoint3* points;       // 0x00
-    char value08[0x8];      // 0x08
-};
-
-// Loads the 0x08 value, then count points into the buffer.
-void PointBlock_141c3fd80::NiMorphData_MorphTarget_SaveBinary(LoadStream_141c3fd80* stream, uint32_t count)
-{
-    NiStream_SaveFixedString(stream, value08);
-    if (count)
-        stream->ReadArray(points, count * sizeof(NiPoint3));
-}
-}   // namespace f4m_141c3fd80
 
 // @f4 0x141c3feb0
 // NiMorphData::ReplaceTargets   nimorphdata.cpp:119
@@ -726,57 +537,6 @@ void* NiMorphData_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141c401a0
-
-// @f4 0x141c40220
-// NiMorphData::GetTarget   nimorphdata.inl:45
-namespace f4m_141c40230 {
-struct Record
-{
-    uint8_t storage[32];
-};
-
-struct RecordArray
-{
-    const void* dispatch;
-    void* allocator;
-    uint32_t count;
-    uint32_t capacity;
-    Record* records;
-
-    Record* NiMorphData_GetTarget(uint32_t index) const;
-};
-
-Record* RecordArray::NiMorphData_GetTarget(uint32_t index) const
-{
-    if (index < count)
-        return records + index;
-    return 0;
-}
-}   // namespace f4m_141c40230
-
-// @f4 0x141c40240
-// NiMorphData::MorphTarget::GetTargetVert   nimorphdata.inl:23
-namespace f4m_141c40250 {
-struct Triple_141c40250
-{
-    uint32_t a, b, c;
-};
-
-struct TripleArray_141c40250
-{
-    uint32_t* data;
-};
-
-Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* array, Triple_141c40250* out, uint32_t index)
-{
-    uint64_t i = (uint64_t)index * 3;
-    uint32_t* d = array->data;
-    out->a = d[i];
-    out->b = d[i + 1];
-    out->c = d[i + 2];
-    return out;
-}
-}   // namespace f4m_141c40250
 
 // @f4 0x142af1aa0
 // `dynamic initializer for 'NiMorphData::ms_RTTI''   nimorphdata.cpp:23

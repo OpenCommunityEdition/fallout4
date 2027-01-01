@@ -750,33 +750,6 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_ctor_2(ArrayStorage<BSScrapArr
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140233c50
-// BSScrapArray<TESObjectREFR *>::BSScrapArray<TESObjectREFR *>   bsscraparray.inl:23
-namespace f4m_140233c60 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140233c60 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls140233c60* BSScrapArray_ctor_3();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-Cls140233c60* Cls140233c60::BSScrapArray_ctor_3()
-{
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_140233c60
-
 // @f4 0x140233c80
 // BSScrapArray<BSTTuple<TESBoundObject *,unsigned int> >::BSScrapArray<BSTTuple<TESBoundObject *,unsigned int> >   bsscraparray.inl:23
 namespace f4m_140233c90 {
@@ -870,33 +843,6 @@ Cls140233d30* Cls140233d30::BSScrapArray_ctor_6()
     return this;
 }
 }   // namespace f4m_140233d30
-
-// @f4 0x140233d50
-// BSScrapArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::BSScrapArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bsscraparray.inl:23
-namespace f4m_140233d60 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140233d60 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls140233d60* BSScrapArray_ctor_7();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-Cls140233d60* Cls140233d60::BSScrapArray_ctor_7()
-{
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_140233d60
 
 // @f4 0x140233d80
 // BSScrapArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> > >::BSScrapArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,Handle   bsscraparray.inl:23

@@ -36,7 +36,6 @@
 "?BGSKeywordFunc_destroy_Process3DFunctionsM@f4m_1429af290@@3EA": "BGSKeywordFunc::`dynamic atexit destructor for 'Process3DFunctionsM''",
 "?BGSKeywordFunc_destroy_Process3DFunctionsM_2@f4m_142b59800@@YAXXZ": "BGSKeywordFunc::`dynamic atexit destructor for 'Process3DFunctionsM''",
 "?BGSKeywordFunc_init_Process3DFunctionsM@f4m_1429af290@@YAPEAXXZ": "BGSKeywordFunc::`dynamic initializer for 'Process3DFunctionsM''",
-"?BSConnectPoint_ChildOrigin_IncOrigin@FUN_1401b2830_Owner@f4m_1401b2830@@QEAAXPEAUFUN_1401b2830_Object@2@_N@Z": "?IncOrigin@ChildOrigin@BSConnectPoint@@IEAAXPEAVNiNode@@_N@Z",
 "?BSConnectPoint_ChildOrigin_SetOrigin@f4m_1401b2c50@@YAX_K0E@Z": "?SetOrigin@ChildOrigin@BSConnectPoint@@QEAAXPEAVNiNode@@_N@Z",
 "?BSConnectPoint_ChildOrigin_ctor@f4m_1401b15e0@@YAPEAVChildOrigin@BSConnectPoint@1@PEAX@Z": "??0ChildOrigin@BSConnectPoint@@QEAA@XZ",
 "?BSConnectPoint_ChildOrigin_ctor@f4m_1401b1c00@@YAPEAVChildOrigin@BSConnectPoint@1@PEAX@Z": "??0ChildOrigin@BSConnectPoint@@QEAA@XZ",

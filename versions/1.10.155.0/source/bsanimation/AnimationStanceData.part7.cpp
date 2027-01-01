@@ -93,30 +93,6 @@ void AnimationStanceDataUtils_InitSDM()
 }
 }   // namespace f4m_1416adcf0
 
-// @f4 0x1416ae0c0
-// AnimationStanceDataUtils::ConvertTransformData   animationstancedata.cpp:56
-namespace f4m_1416ae0d0 {
-extern "C" void AnimationStanceDataUtils_ConvertTransformData(void* self, void* out);
-
-struct Vec3_1416ae0d0 {
-    float x;
-    float y;
-    float z;
-};
-
-extern "C" void AnimationStanceDataUtils_ConvertTransformData_2(void* self, Vec3_1416ae0d0* out)
-{
-    uint8_t buffer[0x20];
-    AnimationStanceDataUtils_ConvertTransformData(self, buffer);
-    float x = *reinterpret_cast<float*>(buffer + 0x10);
-    float y = *reinterpret_cast<float*>(buffer + 0x14);
-    float z = *reinterpret_cast<float*>(buffer + 0x18);
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-}   // namespace f4m_1416ae0d0
-
 // @f4 0x1416ae340
 // BSTArray<BSTTuple<unsigned int,AnimationStanceFireLocationData<AnimationBoneTransform> >,BSTArrayHeapAllocator>::Add<unsigned int,AnimationStanceFireLocationData<AnimationBoneTransform> >   bstarray.inl:641
 namespace f4m_1416ae350 {
@@ -665,72 +641,6 @@ void EntryArray::BSTArray_ConstructItems_3(uint32_t start, uint32_t count, uint3
     }
 }
 }   // namespace f4m_1416af090
-
-// @f4 0x1416af280
-// IsInArray<BSTTuple<unsigned int,AnimationStanceFireLocationData<AnimationBoneTransform> >,TupleUtils::FirstObjectComparisonFunctor<unsigned int,AnimationStanceFireLocationData<AnimationBoneTransform>    bstarrayalg.h:305
-namespace f4m_1416af290 {
-struct Container_1416af290 {
-    uint8_t* data;
-    uint64_t unk08;
-    uint32_t count;
-};
-
-extern "C" bool IsInArray_f(Container_1416af290* self, uint32_t* key)
-{
-    uint32_t count = self->count;
-    uint32_t idx = 0xFFFFFFFF;
-    uint32_t i = 0;
-    if (count != 0) {
-        uint64_t offset = 0;
-        do {
-            if (idx != 0xFFFFFFFF) {
-                break;
-            }
-            uint8_t* base = self->data;
-            uint32_t value = *reinterpret_cast<uint32_t*>(base + offset);
-            if (*key == value) {
-                idx = i;
-            }
-            ++i;
-            offset += 0x40;
-        } while (i < count);
-    }
-    return idx != 0xFFFFFFFF;
-}
-}   // namespace f4m_1416af290
-
-// @f4 0x1416af2e0
-// IsInArray<BSTTuple<unsigned int,AnimationStanceFireLocationData<NiPoint3> >,TupleUtils::FirstObjectComparisonFunctor<unsigned int,AnimationStanceFireLocationData<NiPoint3> >,BSTArrayHeapAllocator,unsi   bstarrayalg.h:305
-namespace f4m_1416af2f0 {
-struct Cls_1416af2f0 {
-    void* data;
-    uint8_t unk08[8];
-    uint32_t count;
-};
-
-extern "C" bool IsInArray_2(Cls_1416af2f0* self, const uint32_t* key)
-{
-    uint32_t count = self->count;
-    uint32_t idx = 0xFFFFFFFF;
-    uint32_t i = 0;
-    if (count != 0) {
-        uintptr_t offset = 0;
-        do {
-            if (idx != 0xFFFFFFFF) {
-                break;
-            }
-            uint8_t* base = static_cast<uint8_t*>(self->data);
-            uint32_t value = *reinterpret_cast<uint32_t*>(base + offset);
-            if (*key == value) {
-                idx = i;
-            }
-            ++i;
-            offset += 0x30;
-        } while (i < count);
-    }
-    return idx != 0xFFFFFFFF;
-}
-}   // namespace f4m_1416af2f0
 
 // @f4 0x1416af620
 // AnimationStanceData<AnimationBoneTransform>::AnimationStanceData<AnimationBoneTransform>   animationstancedata.cpp:335

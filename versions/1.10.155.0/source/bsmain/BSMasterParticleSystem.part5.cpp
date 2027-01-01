@@ -11,34 +11,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cf9d70
-// BSMasterParticleSystem::CopyMembers   bsmasterparticlesystem.cpp:437
-namespace f4m_141cf9d80 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x17a];
-	unsigned short u17a;
-};
-
-struct Arg1
-{
-	char pad00[0x17a];
-	unsigned short u17a;
-};
-
-void NiNode_CopyMembers();
-
-void BSMasterParticleSystem_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiNode_CopyMembers();
-	unsigned short v0 = apThis->u17a;
-	apArg1->u17a = (unsigned short)v0;
-}
-}   // namespace f4m_141cf9d80
-
 // @f4 0x141cf9db0
 // BSMasterParticleSystem::LoadBinary   bsmasterparticlesystem.cpp:454
 namespace f4m_141cf9dc0 {
@@ -128,132 +100,11 @@ void BSMasterParticleSystem::BSMasterParticleSystem_LinkObject(NiStream& stream)
 }
 }   // namespace f4m_141cf9e20
 
-// @f4 0x141cf9e90
-// BSMasterParticleSystem::RegisterStreamables   bsmasterparticlesystem.cpp:489
-namespace f4m_141cf9ea0 {
-class NiStream;
-
-// src: modding community (Gamebryo NiObject: RegisterStreamables is vtable slot 29)
-class NiParticleSystem {
-public:
-    virtual ~NiParticleSystem();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual bool RegisterStreamables(NiStream& stream);
-};
-
-// src: RTTI (.?AVBSMasterParticleSystem@@); fields from this function
-class BSMasterParticleSystem {
-public:
-    virtual ~BSMasterParticleSystem();
-
-    void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
-    void* unk030;
-    void* unk038;
-    void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
-    void* unk070;
-    void* unk078;
-    void* unk080;
-    void* unk088;
-    void* unk090;
-    void* unk098;
-    void* unk0A0;
-    void* unk0A8;
-    void* unk0B0;
-    void* unk0B8;
-    void* unk0C0;
-    void* unk0C8;
-    void* unk0D0;
-    void* unk0D8;
-    void* unk0E0;
-    void* unk0E8;
-    void* unk0F0;
-    void* unk0F8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
-    void* unk118;
-    void* unk120;
-    void* unk128;
-    void* unk130;
-    void* unk138;
-    void* unk140;
-    void* unk148;
-    void* unk150;
-    NiParticleSystem** systems;  // 158 (array storage)
-    void* unk160;
-    uint32_t systemCount;        // 168
-};
-
-bool NiNode_RegisterStreamables(BSMasterParticleSystem* system, NiStream& stream);  // NiNode::RegisterStreamables
-
-// src: modding community (NiObject::RegisterStreamables, slot 29, overridden by BSMasterParticleSystem) and RTTI.
-// Registers the node, then each particle system it drives.
-bool RegisterStreamables(BSMasterParticleSystem* master, NiStream& stream)
-{
-    if (!NiNode_RegisterStreamables(master, stream)) {
-        return false;
-    }
-    for (uint32_t i = 0; i < master->systemCount; ++i) {
-        if (master->systems[i]) {
-            master->systems[i]->RegisterStreamables(stream);
-        }
-    }
-    return true;
-}
-}   // namespace f4m_141cf9ea0
-
 // @f4 0x141cf9f10
 // BSMasterParticleSystem::SaveBinary   bsmasterparticlesystem.cpp:507
 namespace f4m_141cf9f20 {
 struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual size_t Write(const void*,unsigned);size_t written;};struct Stream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void SaveLink(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;Writer* writer;};struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void** objects;void* field160;unsigned count,field16c;void* field170;unsigned short field178,value;void NiNode_SaveBinary(Stream*);void BSMasterParticleSystem_SaveBinary(Stream*);};void Object::BSMasterParticleSystem_SaveBinary(Stream* stream){NiNode_SaveBinary(stream);Writer* writer=stream->writer;writer->written+=writer->Write(&value,2);unsigned n=count;writer=stream->writer;writer->written+=writer->Write(&n,4);for(unsigned i=0;i<n;++i)stream->SaveLink(objects[i]);}
 }   // namespace f4m_141cf9f20
-
-// @f4 0x141cf9fc0
-// BSMasterParticleSystem::IsEqual   bsmasterparticlesystem.cpp:524
-namespace f4m_141cf9fd0 {
-class BSMasterParticleSystem;
-
-bool BSMasterParticleSystem_IsEqual(const BSMasterParticleSystem*)
-{
-    return false;
-}
-}   // namespace f4m_141cf9fd0
 
 // @f4 0x141cfa0f0
 // BSMasterParticleSystem::~BSMasterParticleSystem   bsmasterparticlesystem.cpp:47
@@ -407,27 +258,6 @@ void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, u
     }
 }
 }   // namespace f4m_141cfa320
-
-// @f4 0x141cfa3c0
-// BSMasterParticleSystem::PostLinkObject   bsmasterparticlesystem.cpp:484
-namespace f4m_141cfa3d0 {
-void NiObjectNET_PostLinkObject();
-
-void BSMasterParticleSystem_PostLinkObject(void)
-{
-    NiObjectNET_PostLinkObject();
-    return;
-}
-}   // namespace f4m_141cfa3d0
-
-// @f4 0x141cfa3d0
-// BSMasterParticleSystem::SetMaxEmitterObj   bsmasterparticlesystem.cpp:61
-namespace f4m_141cfa3e0 {
-void BSMasterParticleSystem_SetMaxEmitterObj(void* self, uint16_t value)
-{
-    *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0x17a) = value;
-}
-}   // namespace f4m_141cfa3e0
 
 // @f4 0x141cfa3e0
 // BSMasterParticleSystem::AddEmitterObj   bsmasterparticlesystem.cpp:76
@@ -1111,19 +941,6 @@ bool Object::BSMasterParticleSystem_ChildHasActiveParticles()
 }
 }   // namespace f4m_141cfaa20
 
-// @f4 0x141cfab00
-// CreateNS_BSMasterParticleSystem::Create   bsmasterparticlesystem.cpp:451
-namespace f4m_141cfab10 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSMasterParticleSystem_CreateObject();
-
-void CreateNS_BSMasterParticleSystem_Create(void)
-{
-    BSMasterParticleSystem_CreateObject();
-    return;
-}
-}   // namespace f4m_141cfab10
-
 // @f4 0x141cfab10
 // ArrayPartitionRecursive<NiPointer<NiAVObject>,`anonymous namespace'::SortFunctor,BSTArrayHeapAllocator>   bstarrayalg.inl:49
 namespace f4m_141cfab20 {
@@ -1187,31 +1004,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
     return last;
 }
 }   // namespace f4m_141cfab20
-
-// @f4 0x141cfac20
-// ArrayQuickSortRecursive<NiPointer<NiAVObject>,`anonymous namespace'::SortFunctor,BSTArrayHeapAllocator>   bstarrayalg.inl:75
-namespace f4m_141cfac30 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
-unsigned int ArrayPartitionRecursive_f(SortedRange* range, void* items, unsigned int low, unsigned int high);
-
-void ArrayQuickSortRecursive_f(SortedRange* range, void* items, unsigned int low, unsigned int high)
-{
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_f(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_f(range, items, low, split - 1);
-        }
-        if (split >= range->count - 1) {
-            break;
-        }
-        low = split + 1;
-    }
-}
-}   // namespace f4m_141cfac30
 
 // @f4 0x141cfacb0
 // BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_48f64aaa8886ad596a48d9470fb6450f> >   bstarray.h:648
@@ -1351,82 +1143,6 @@ void BSTArray_ConditionalRemove(NiAVObjectArray* apArray, const UnusedObjectPred
 }
 }   // namespace f4m_141cfacc0
 
-// @f4 0x141cfae10
-// QuickSort<NiPointer<NiAVObject>,`anonymous namespace'::SortFunctor,BSTArrayHeapAllocator>   bstarrayalg.inl:99
-namespace f4m_141cfae20 {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive_f(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_f(CountedList* list, void* key, uint32_t first, uint32_t last);
-
-void QuickSort_f(CountedList* list, void* key) {
-    uint32_t count = list->count;
-    if (count > 1) {
-        uint32_t last = count - 1;
-        if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_f(list, key, 0, last);
-            if (found != 0) {
-                ArrayQuickSortRecursive_f(list, key, 0, found - 1);
-            }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_f(list, key, found + 1, last);
-            }
-        }
-    }
-}
-}   // namespace f4m_141cfae20
-
-// @f4 0x141cfae90
-// BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::FindNiParticlesFunctor>   bsnodevisitation.h:394
-namespace f4m_141cfaea0 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int FindNiParticlesFunctor_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = FindNiParticlesFunctor_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141cfaea0
-
 // @f4 0x141cfb090
 // `anonymous namespace'::FindNiParticlesFunctor::operator()   bsmasterparticlesystem.cpp:108
 namespace f4m_141cfb0a0 {
@@ -1510,24 +1226,6 @@ void* BSMasterParticleSystem_scalar_deleting_destructor(void* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_141cfb200
-
-// @f4 0x141cfb370
-// BSValueNode::GetUsePlayerAdjust   bsvaluenode.h:65
-namespace f4m_141cfb380 {
-// An object with packed flags at +0x140.  src: reasoned name
-struct Flags {
-    char unknown000[0x140];
-    uint8_t bits;
-
-    uint32_t BSValueNode_GetUsePlayerAdjust() const;
-};
-
-// The 1-bit field at bit 1.
-uint32_t Flags::BSValueNode_GetUsePlayerAdjust() const
-{
-    return (bits >> 1) & 1;
-}
-}   // namespace f4m_141cfb380
 
 // @f4 0x142af5830
 // `dynamic initializer for 'BSMasterParticleSystem::ms_RTTI''   bsmasterparticlesystem.cpp:21

@@ -341,69 +341,6 @@ void HUDAmmoCounter::UpdateDisplayObject() {
 }
 }   // namespace f4m_140a0e6a0
 
-// @f4 0x140a0ec20
-// HUDExplosiveAmmoCounter::~HUDExplosiveAmmoCounter   hudammocounter.cpp:153
-namespace f4m_140a0ec30 {
-struct HudEventSource {};
-struct HudEventSink
-{
-    const void* dispatch;
-};
-
-struct HudEventRegistry
-{
-    void* dispatch;
-    void* eventQueue;
-    HudEventSource source;
-};
-
-extern HudEventRegistry* DAT_145a60558;
-extern const void* const DAT_142d14038[];
-extern const void* const DAT_142d14088[];
-extern const void* const DAT_142d140a0[];
-extern const void* const DAT_142d14020[];
-
-struct HudFlashValue
-{
-    uint8_t valueState[0x50];
-};
-
-struct HUDExplosiveAmmoCounter
-{
-    const void* dispatch;
-    uint8_t menuState[0x48];
-    HudEventSink menuEvents;
-    uint8_t counterState[0xa0];
-    HudEventSink dataEvents;
-    void* dataModel;
-    void* hudBinding;
-    HudFlashValue countDisplay;
-    HudFlashValue ammoDisplay;
-
-    void HUDExplosiveAmmoCounter_dtor();
-};
-
-void BSTEventSource_UnregisterSink(HudEventSource* source, HudEventSink* sink);
-void BSGFxDisplayObject_dtor(HudFlashValue* value);
-void HUDComponentBase_dtor(HUDExplosiveAmmoCounter* counter);
-
-void HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter_dtor()
-{
-    dispatch = DAT_142d14038;
-    menuEvents.dispatch = DAT_142d14088;
-    dataEvents.dispatch = DAT_142d140a0;
-
-    HudEventRegistry* registry = DAT_145a60558;
-    if (registry)
-        BSTEventSource_UnregisterSink(&registry->source, &dataEvents);
-
-    BSGFxDisplayObject_dtor(&ammoDisplay);
-    BSGFxDisplayObject_dtor(&countDisplay);
-    dataEvents.dispatch = DAT_142d14020;
-    return HUDComponentBase_dtor(this);
-}
-}   // namespace f4m_140a0ec30
-
 // @f4 0x140a0ecb0
 // HUDExplosiveAmmoCounter::UpdateDisplayObject   hudammocounter.cpp:158
 namespace f4m_140a0ecc0 {
@@ -457,38 +394,6 @@ void CountWidget::HUDExplosiveAmmoCounter_UpdateDisplayObject() {
     HUDComponentBase_UpdateDisplayObject();
 }
 }   // namespace f4m_140a0ecc0
-
-// @f4 0x140a0ed50
-// HUDExplosiveAmmoCounter::ProcessEvent   hudammocounter.cpp:178
-namespace f4m_140a0ed60 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-};
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
-	unsigned char u10;
-};
-
-
-
-unsigned int HUDExplosiveAmmoCounter_ProcessEvent(Object* apThis, Arg1* apArg1)
-{
-	apThis->u8 = apArg1->u4;
-	unsigned int v0 = apArg1->u0;
-	apThis->u10 = 1;
-	apThis->uc = v0;
-	return 0;
-}
-}   // namespace f4m_140a0ed60
 
 // @f4 0x140a0ed80
 // <lambda_31be82fb1fd5889771efb5dfd72fa91e>::operator()   hudammocounter.cpp:61
@@ -2183,158 +2088,6 @@ bool Check_140a0fbf0::lambda_a675ec88_op_call()
 }
 }   // namespace f4m_140a0fbf0
 
-// @f4 0x140a0fc50
-// <lambda_83e1562e935908aa99585e58198f9702>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a0fc60 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_83e1562e_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a0fc60
-
-// @f4 0x140a0fcd0
-// <lambda_eb9a17ac4216866d80d651d3ebb2b9c5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a0fce0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_eb9a17ac_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a0fce0
-
-// @f4 0x140a0fd60
-// <lambda_94639596310c4f1e820cee6be77c1f4a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a0fd70 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140a0fd70 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140a0fd70 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140a0fd70* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140a0fd70* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_94639596_op_call(void* context, Entry140a0fd70** item)
-{
-    EntryManager140a0fd70* manager = DAT_1438ccfd0;
-    Entry140a0fd70* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140a0fd70
-
-// @f4 0x140a0fdb0
-// <lambda_94639596310c4f1e820cee6be77c1f4a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a0fdc0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_94639596(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140a0fdc0
-
-// @f4 0x140a0fe30
-// <lambda_80f602515e23ea73b13b1b327700ed0d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a0fe40 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_80f60251_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140a0fe40
-
-// @f4 0x140a0fe50
-// <lambda_80f602515e23ea73b13b1b327700ed0d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a0fe60 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_80f60251(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140a0fe60
-
 // @f4 0x140a13e50
 // HUDAmmoCounter::~HUDAmmoCounter
 namespace f4m_140a13e60 {
@@ -3441,30 +3194,6 @@ void* HUDAmmoCounter_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140a155a0
 
-// @f4 0x140a155f0
-// HUDExplosiveAmmoCounter::`scalar deleting destructor'
-namespace f4m_140a15600 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDExplosiveAmmoCounter_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDExplosiveAmmoCounter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDExplosiveAmmoCounter_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a15600
-
 // @f4 0x140a15e50
 // BSTValueEventSink<PlayerAmmoCountEvent>::CopyEventData   bstvalueevent.h:238
 namespace f4m_140a15e60 {
@@ -3836,30 +3565,6 @@ void InitIdentityMatrix_142a784e0()
 }
 }   // namespace f4m_142a784e0
 
-// @f4 0x142a78530
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a78540 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_2;
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a78540
-
-// @f4 0x142a78540
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a78550 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a78550
-
 // @f4 0x142bc8020
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bc8030 {
@@ -3889,13 +3594,3 @@ void DestroyNiPtrArray_142bc8030() {
     }
 }
 }   // namespace f4m_142bc8030
-
-// @f4 0x142bc8090
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bc80a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc80a0

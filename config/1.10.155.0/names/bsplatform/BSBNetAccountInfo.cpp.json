@@ -6,9 +6,7 @@
 "3": {
 "?AcceptLegalDocument@BSBNetAccountInfo@BSPlatform@f4m_14256be00@@QEAAXH@Z": "?AcceptLegalDocument@BSBNetAccountInfo@BSPlatform@@QEAAXH@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSPlatform_BSBNetAccountInfo_GetAcceptedLegalDocuments@f4m_14256be90@@YAXPEAUObject@1@@Z": "?GetAcceptedLegalDocuments@BSBNetAccountInfo@BSPlatform@@QEBAXAEAV?$BSTArray@HVBSTArrayHeapAllocator@@@@@Z",
 "?BSPlatform_BSBNetAccountInfo_ValidForQuickCreate@f4m_14256bf00@@YA_NPEBD@Z": "?ValidForQuickCreate@BSBNetAccountInfo@BSPlatform@@QEBA_NXZ",
-"?BSTArray_CopyTo@f4m_14256be90@@YAXPEAX@Z": "??$CopyTo@HVBSTArrayHeapAllocator@@@?$BSTArray@HVBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
 "?Clear@BSBNetAccountInfo@BSPlatform@f4m_14256bea0@@QEAAXXZ": "?Clear@BSBNetAccountInfo@BSPlatform@@QEAAXXZ",
 "?DAT_142c4bb83@f4m_14256bea0@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_14256bea0@@@f4m_14256bea0@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",

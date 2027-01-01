@@ -3,19 +3,32 @@
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) TESClass;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/actor.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/actorvalueowner.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formulas/aiformulas.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesclass.h"
 
 template Actor const * BSBetaDyncast<Actor const *, ActorValueOwner const *>(ActorValueOwner const *);

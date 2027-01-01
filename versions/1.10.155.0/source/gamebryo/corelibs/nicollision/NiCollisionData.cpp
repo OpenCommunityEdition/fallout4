@@ -1,6 +1,10 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nicollision/niboundingvolume.h"
 #include "gamebryo/corelibs/nicollision/nicollisiondata.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -12,7 +16,7 @@ void NiCollisionData::SetSceneGraphObject(NiAVObject *pkSceneObject) {
     NiCollisionObject::SetSceneGraphObject(pkSceneObject);
 }
 
-NiNode * NiCollisionData::FindAncestorWithCollisionData(NiAVObject *pkObj) {
+NiNode *NiCollisionData::FindAncestorWithCollisionData(NiAVObject *pkObj) {
     if (!pkObj)
         return 0;
     do {
@@ -23,7 +27,7 @@ NiNode * NiCollisionData::FindAncestorWithCollisionData(NiAVObject *pkObj) {
     return static_cast<NiNode *>(pkObj);
 }
 
-void NiCollisionData::CreateOBB(int __formal) {
+void NiCollisionData::CreateOBB(int) {
 }
 
 void NiCollisionData::DestroyOBB() {
@@ -58,23 +62,75 @@ void NiCollisionData::CreateWorldVertices() {
 void NiCollisionData::UpdateWorldVertices() {
 }
 
+void NiCollisionData::DestroyWorldVertices() {
+    NiPoint3 *pPoint3 = m_pkWorldVertex;
+    MemoryManager::Instance().Deallocate(pPoint3);
+    m_pkWorldVertex = 0;
+    m_bWorldVerticesNeedUpdate = false;
+}
+
 void NiCollisionData::CreateWorldNormals() {
 }
 
 void NiCollisionData::UpdateWorldNormals() {
 }
 
-bool NiCollisionData::GetWorldTriangle(unsigned short __formal, NiPoint3 *&__formal_, NiPoint3 *&__formal__, NiPoint3 *&__formal___) {
+void NiCollisionData::DestroyWorldNormals() {
+    NiPoint3 *worldNormal = m_pkWorldNormal;
+    MemoryManager::Instance().Deallocate(worldNormal);
+    m_pkWorldNormal = 0;
+    m_bWorldNormalsNeedUpdate = false;
+}
+
+void NiCollisionData::Convert(unsigned int uiVersion, void *pkData) {
+    if (uiVersion < 0xA000106) {
+        switch (m_ePropagationMode) {
+        case PROPAGATIONMODE_POS:
+            m_ePropagationMode = PROPAGATE_ALWAYS;
+            break;
+        case PROPAGATE_NEVER:
+            m_ePropagationMode = PROPAGATE_ALWAYS;
+            m_eCollisionMode = m_pkModelABV ? USE_ABV : USE_OBB;
+            break;
+        case PROPAGATE_ALWAYS:
+            m_ePropagationMode = PROPAGATE_ON_SUCCESS;
+            m_eCollisionMode = m_pkModelABV ? USE_ABV : USE_OBB;
+            break;
+        case PROPAGATE_ON_FAILURE:
+            m_ePropagationMode = PROPAGATE_NEVER;
+            break;
+        case PROPAGATE_ON_SUCCESS:
+            m_ePropagationMode = PROPAGATE_NEVER;
+            m_eCollisionMode = m_pkModelABV ? USE_ABV : USE_OBB;
+            break;
+        }
+    }
+}
+
+bool NiCollisionData::GetWorldTriangle(unsigned short, NiPoint3 *&, NiPoint3 *&, NiPoint3 *&) {
     return false;
+}
+
+void NiCollisionData::CopyMembers(NiCollisionData *pkDest, NiCloningProcess &kCloning) {
+    NiCollisionObject::CopyMembers(pkDest, kCloning);
+    pkDest->m_ePropagationMode = m_ePropagationMode;
+    pkDest->m_eCollisionMode = m_eCollisionMode;
+    if (m_pkModelABV)
+        pkDest->SetModelSpaceABV(m_pkModelABV->Clone());
 }
 
 namespace CreateNS_NiCollisionData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiCollisionData::CreateObject();
 }
 
 }  // namespace CreateNS_NiCollisionData
+
+NiObject *NiCollisionData::CreateObject() {
+    AutoMemContext tempMemContext7(MC_GB_SYSTEM, false, __FILE__, __LINE__);
+    return new NiCollisionData;
+}
 
 void NiCollisionData::LinkObject(NiStream &kStream) {
     NiCollisionObject::LinkObject(kStream);
@@ -85,5 +141,5 @@ bool NiCollisionData::RegisterStreamables(NiStream &kStream) {
     return bResult != false;
 }
 
-void NiCollisionData::SetPrecacheAttributes(NiAVObject *__formal, NiCollisionData::CollisionMode __formal_) {
+void NiCollisionData::SetPrecacheAttributes(NiAVObject *, NiCollisionData::CollisionMode) {
 }

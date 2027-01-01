@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbManualSelectorGenerator;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -10,6 +11,7 @@ class __declspec(dllexport) hkbManualSelectorGenerator;
 #include "havok/source/behavior/behavior/generator/manualselector/hkbmanualselectorgenerator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+short (*phkMath_clamp_short_short_short)(short, short, short) = &hkMath::clamp<short, short, short>;
 template hkbGenerator ** hkMemoryAllocator::_bufAlloc<hkbGenerator *>(int &);
 template void hkMemoryAllocator::_bufFree<hkbGenerator *>(void *, int);
 template hkArray<hkbGenerator *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);

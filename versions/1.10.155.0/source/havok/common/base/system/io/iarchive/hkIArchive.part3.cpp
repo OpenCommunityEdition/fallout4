@@ -254,35 +254,6 @@ void hkIArchive::readArrayGeneric(void* array, int elemSize, int numElem) {
 }
 }   // namespace f4m_1419413e0
 
-// @f4 0x1419414f0
-// hkIArchive::readRaw   hkiarchive.cpp:119
-namespace f4m_141941500 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-
-void hkIArchive_readRaw(Object* apArg1)
-{
-    apArg1->m10->vf5();
-}
-}   // namespace f4m_141941500
-
 // @f4 0x141941510
 // hkIArchive::isOk   hkiarchive.cpp:124
 namespace f4m_141941520 {
@@ -332,25 +303,6 @@ void* hkIArchive_isOk(Object* apArg1, Object4* apArg2)
     return apArg2;
 }
 }   // namespace f4m_141941520
-
-// @f4 0x141941550
-// hkIArchive::getStreamReader   hkiarchive.cpp:129
-namespace f4m_141941560 {
-// hkIArchive_getStreamReader: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t hkIArchive_getStreamReader(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_141941560
 
 // @f4 0x141941560
 // hkIArchive::setStreamReader   hkiarchive.cpp:134

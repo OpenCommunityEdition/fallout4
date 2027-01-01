@@ -2,15 +2,21 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbWorld;
 class __declspec(dllexport) hkbCharacter;
+struct __declspec(dllexport) hkbNodeInfo;
+class __declspec(dllexport) hkbBehaviorGraph;
 class __declspec(dllexport) hkbPhysicsInterface;
 class __declspec(dllexport) hkbEventBase;
 
 #include "havok/behavior/behavior/event/hkbsharedeventqueue.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -22,6 +28,8 @@ class __declspec(dllexport) hkbEventBase;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
+#include "havok/common/base/container/queue/hkqueue.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/container/queue/hkqueue.h"
 #endif
 

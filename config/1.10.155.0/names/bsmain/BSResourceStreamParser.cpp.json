@@ -1,13 +1,7 @@
 {
 "2": {
-"?BSResourceNiBinaryStream_dtor@f4m_142977150@@YAXPEAUObject@1@@Z": "??1BSResourceNiBinaryStream@@UEAA@XZ",
-"?BSResourceStreamParser_End@f4m_1429771a0@@YAXPEAVBSResourceStreamParser@1@@Z": "?End@BSResourceStreamParser@@UEAAXXZ",
 "?BSResourceStreamParser_GetStream@f4m_1429771b0@@YAPEAXPEAX@Z": "?GetStream@BSResourceStreamParser@@UEBAPEAVNiBinaryStream@@XZ",
-"?BSResourceStreamParser_dtor@f4m_142977150@@YAXPEAUObject@1@@Z": "??1BSResourceStreamParser@@UEAA@XZ",
-"?BSStreamParserData_dtor@f4m_142977150@@YAXPEAX@Z": "??1BSStreamParserData@@UEAA@XZ",
 "?Begin@BSResourceStreamParser@f4m_142977190@@UEAA_NXZ": "?Begin@BSResourceStreamParser@@UEAA_NXZ",
-"?DAT_142eb9108@f4m_142977150@@3PAPEAXA": "??_7BSResourceStreamParser@@6BBSResourceNiBinaryStream@@@",
-"?DAT_142eb9148@f4m_142977150@@3PAPEAXA": "??_7BSResourceStreamParser@@6BBSStreamParserData@@@",
 "?IsValid@BSResourceNiBinaryStream@f4m_142977190@@QEAA_NXZ": "??BBSResourceNiBinaryStream@@UEBA_NXZ"
 }
 }

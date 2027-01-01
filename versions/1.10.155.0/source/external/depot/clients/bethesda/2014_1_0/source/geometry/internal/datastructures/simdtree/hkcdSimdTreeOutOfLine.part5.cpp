@@ -6170,38 +6170,6 @@ int hkcdSimdTreeUtils::CompactAndCount_GenericSimd::compactAndCount(
 }
 }   // namespace f4m_14186ed10
 
-// @f4 0x14186ef60
-// hkcdSimdTreeUtils::BufferedQuery::flush   hkcdsimdtreeoutofline.cpp:99
-namespace f4m_14186ef70 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x400];
-    unsigned char m400; // +0x400
-    uint8_t pad401[0x3ff];
-    Object2* m800; // +0x800
-    int m808; // +0x808
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1(Object*, void*, int);
-};
-
-
-void hkcdSimdTreeUtils_BufferedQuery_flush(Object* apArg1)
-{
-    if (apArg1->m808 > 0)
-    {
-        apArg1->m800->vf1(apArg1, &apArg1->m400, apArg1->m808);
-        apArg1->m808 = 0;
-    }
-}
-}   // namespace f4m_14186ef70
-
 // @f4 0x14186efd0
 // hkcdSimdTreeUtils::PairwiseQueryWrapper<1,hkcdSimdTreeUtils::BufferedQuery>::flushIfNeeded   hkcdsimdtreeoutofline.cpp:145
 namespace f4m_14186efe0 {
@@ -6285,32 +6253,3 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_2(Object* apArg1)
     }
 }
 }   // namespace f4m_14186f030
-
-// @f4 0x14186f070
-// hkcdSimdTreeUtils::BufferedQuery::flushIfNeeded   hkcdsimdtreeoutofline.cpp:90
-namespace f4m_14186f080 {
-struct BufferOwner_14186f080
-{
-    uint8_t unk00[0x400];
-    uint8_t buffer[0x400];
-    void* iface;
-    int32_t count;
-};
-
-struct BufferInterface_14186f080
-{
-    virtual void unk00();
-    virtual void unk08(BufferOwner_14186f080* owner, uint8_t* buffer, int32_t count);
-};
-
-void hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded(BufferOwner_14186f080* owner)
-{
-    int32_t count = owner->count;
-    if (count >= 0xc0)
-    {
-        BufferInterface_14186f080* iface = (BufferInterface_14186f080*)owner->iface;
-        iface->unk08(owner, owner->buffer, count);
-        owner->count = 0;
-    }
-}
-}   // namespace f4m_14186f080

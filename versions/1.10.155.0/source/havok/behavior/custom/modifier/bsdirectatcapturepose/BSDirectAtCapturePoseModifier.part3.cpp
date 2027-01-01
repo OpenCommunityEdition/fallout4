@@ -98,55 +98,6 @@ void* AllocAndConstruct_141f65280(void* arg) {
 }
 }   // namespace f4m_141f65280
 
-// @f4 0x141f652c0
-// BSDirectAtCapturePoseModifier::activate   bsdirectatcaptureposemodifier.cpp:66
-namespace f4m_141f652d0 {
-// src: RTTI
-// BSDirectAtCapturePoseModifier, virtual function slot 7.
-// Layout: vtable pointer at 0x00, state bytes at 0x5C/0x5D.
-
-class BSDirectAtCapturePoseModifier
-{
-public:
-    virtual int BSDirectAtCapturePoseModifier_activate();
-
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3C;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4C;
-    int unk50;
-    int unk54;
-    int unk58;
-    unsigned char unk5C;
-    unsigned char unk5D;
-};
-
-static_assert(offsetof(BSDirectAtCapturePoseModifier, unk5C) == 0x5C, "");
-static_assert(offsetof(BSDirectAtCapturePoseModifier, unk5D) == 0x5D, "");
-
-// Reads one byte of state and copies it to the adjacent byte, returning the value.
-int BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier_activate()
-{
-    int result = unk5C;
-    unk5D = result;
-    return result;
-}
-}   // namespace f4m_141f652d0
-
 // @f4 0x141f652d0
 // BSDirectAtCapturePoseModifier::getActiveEvents   bsdirectatcaptureposemodifier.cpp:75
 namespace f4m_141f652e0 {

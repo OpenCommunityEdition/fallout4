@@ -153,22 +153,6 @@ void NavMeshArray_RemoveNavMeshByID(Owner* self, int32_t id)
 }
 }   // namespace f4m_14074b600
 
-// @f4 0x14074b6a0
-// NavMeshArray::RemoveNavMeshByIndex   navmesharray.cpp:36
-namespace f4m_14074b6b0 {
-extern unsigned char NavMeshArray_ArrayAccessLock[];
-void NavMeshArray_RemoveNavMeshByIndexInternal(void*, int);
-void BSReadWriteLock_LockForWrite(void*, int);
-void BSReadWriteLock_UnlockWrite(void*);
-
-void NavMeshArray_RemoveNavMeshByIndex(void* apArg1, int apArg2)
-{
-    BSReadWriteLock_LockForWrite(NavMeshArray_ArrayAccessLock, apArg2);
-    NavMeshArray_RemoveNavMeshByIndexInternal(apArg1, apArg2);
-    BSReadWriteLock_UnlockWrite(NavMeshArray_ArrayAccessLock);
-}
-}   // namespace f4m_14074b6b0
-
 // @f4 0x14074b6f0
 // NavMeshArray::ClearAllMeshes   navmesharray.cpp:230
 namespace f4m_14074b700 {
@@ -484,18 +468,6 @@ bool NavMeshArray_FindNavmeshAndTriangleForPoint(EntryArray_14074b9a0* list, voi
     return found;
 }
 }   // namespace f4m_14074b9a0
-
-// @f4 0x14074ba70
-// NavMeshArray::FindClosestNavmeshForPoint   navmesharray.cpp:165
-namespace f4m_14074ba80 {
-void NavMeshArray_FindClosestNavmeshAndTriangleForPoint(void* apA, void* apB, void* apC, void* apOut);
-
-void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* apB, void* apC)
-{
-	char acBuffer[8];
-	NavMeshArray_FindClosestNavmeshAndTriangleForPoint(apA, apB, apC, acBuffer);
-}
-}   // namespace f4m_14074ba80
 
 // @f4 0x14074bcc0
 // NavMeshArray::RemoveNavMeshByIndexInternal   navmesharray.cpp:78

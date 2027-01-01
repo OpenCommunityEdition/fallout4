@@ -2,34 +2,6 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141fee990
-// hkcdPlanarGeometrySimplifier::execute   hkcdplanargeometrysimplifier.cpp:792
-namespace f4m_141fee9a0 {
-class hkcdPlanarGeometry;
-class hkcdVertexGeometry;
-
-namespace hkndPlanarSimplificationImpl {
-    struct Simplifier {
-        std::uint8_t pad[0xE0];
-
-        Simplifier(hkcdPlanarGeometry* planarGeometry, hkcdVertexGeometry const* vertexGeometry);
-        ~Simplifier();
-        void execute();
-    };
-}
-
-class hkcdPlanarGeometrySimplifier {
-public:
-    static void execute(hkcdPlanarGeometry* planarGeometry, hkcdVertexGeometry const* vertexGeometry);
-};
-
-// src: PC_PDB_2019 0x141fee9a0
-void hkcdPlanarGeometrySimplifier::execute(hkcdPlanarGeometry* planarGeometry, hkcdVertexGeometry const* vertexGeometry) {
-    hkndPlanarSimplificationImpl::Simplifier s(planarGeometry, vertexGeometry);
-    s.execute();
-}
-}   // namespace f4m_141fee9a0
-
 // @f4 0x141fee9d0
 // hkcdPlanarGeometrySimplifier::buildSimplifyingSolidForPolygonGroup   hkcdplanargeometrysimplifier.cpp:802
 namespace f4m_141fee9e0 {

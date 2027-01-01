@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_Abc_ConstPool.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) NamespaceInfo; } } } }
+
 #include "scaleform/gfx/as3/abc/as3_abc_constpool.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"

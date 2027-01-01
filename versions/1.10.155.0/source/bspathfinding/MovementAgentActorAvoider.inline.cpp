@@ -3,8 +3,10 @@
 class __declspec(dllexport) IMovementQueryActorAvoidance;
 class __declspec(dllexport) MovementActorAvoidanceParameters;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
@@ -15,6 +17,7 @@ class __declspec(dllexport) MovementActorAvoidanceParameters;
 #include "bspathfinding/movementagentactoravoider.h"
 #include "bspathfinding/movementagentactoravoider.local.h"
 #include "bspathfinding/movementavoidancepriority.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
@@ -22,6 +25,7 @@ class __declspec(dllexport) MovementActorAvoidanceParameters;
 
 template void BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::ConstructItems<AvoidActorInfo const &>(unsigned int, unsigned int, AvoidActorInfo const &);
 template void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::ConstructItems<AvoidActorInfo const &>(unsigned int, unsigned int, AvoidActorInfo const &);
+template unsigned int Find<AvoidActorInfo, bool (AvoidActorInfo const &, unsigned int), BSScrapArrayAllocator, unsigned int>(BSTArray<AvoidActorInfo, BSScrapArrayAllocator> const &, unsigned int const &, unsigned int, bool (&)(AvoidActorInfo const &, unsigned int));
 template IMovementQueryPathingState const * IMovementControllerRegisterInterface::GetInterface<IMovementQueryPathingState const>();
 template bool BSPathingStreamRead::Read<BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>>(BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> &);
 template bool BSPathingStreamRead::Read<MovementAvoidancePriority>(MovementAvoidancePriority &);
@@ -53,6 +57,7 @@ template AvoidActorInfo const & BSTArrayConstIterator<AvoidActorInfo>::operator*
 template BSTArrayConstIterator<AvoidActorInfo> & BSTArrayConstIterator<AvoidActorInfo>::operator++();
 template unsigned int BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::Add(AvoidActorInfo const &);
 template unsigned int BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::Add(AvoidActorInfo const &);
+template unsigned int BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Add(VelocityObstacle::ObstacleMovingSphere const &);
 template unsigned int BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::Clear(bool);

@@ -15,6 +15,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 #include "scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.h"
 #include "scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.h"
 #include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu>);

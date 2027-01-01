@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkSimdFloat32;
 
 #include "havok/cloth/cloth/constraint/boneplanes/hclboneplanesconstraintset.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"

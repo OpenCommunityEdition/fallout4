@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathEventManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"

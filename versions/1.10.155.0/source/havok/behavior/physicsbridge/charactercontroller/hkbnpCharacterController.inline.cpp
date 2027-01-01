@@ -4,24 +4,21 @@ class __declspec(dllexport) hkbCharacterController;
 class __declspec(dllexport) hkbnpCharacterController;
 class __declspec(dllexport) hkbDockingDriver;
 
+#include <xmmintrin.h>
 #include "havok/behavior/physicsbridge/charactercontroller/hkbnpcharactercontroller.h"
 #include "havok/behavior/utilities/physics/interface/hkbcharactercontroller.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"
 #include "havok/physics/physics/extensions/charactercontrol/statemachine/utils/hknpcharactermovementutil.h"
 #include "havok/source/behavior/behavior/driver/docking/hkbdockingdriver.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#include "havok/common/base/math/functions/hkmathfuncs.h"
-#endif
 
-template hkEnum<hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace, unsigned char>::hkEnum(hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace);
-template hkEnum<hknpCharacterSurfaceInfo::SupportedState, unsigned char>::hkEnum(hknpCharacterSurfaceInfo::SupportedState);
-template void hkEnum<hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace, unsigned char>::operator=(hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace);
-
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 bool (*phkMath_isFinite)(const float) = &hkMath::isFinite;
-#endif
+template hkEnum<hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace, unsigned char>::hkEnum(hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace);
+template hkEnum<hknpCharacterSurfaceInfo::SupportedState, unsigned char>::hkEnum(hknpCharacterSurfaceInfo::SupportedState);
+template void hkEnum<hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace, unsigned char>::operator=(hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace);

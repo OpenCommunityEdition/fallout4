@@ -56,24 +56,6 @@ void BSSystemFileStreamer_Signal()
 }
 }   // namespace f4m_141b48050
 
-// @f4 0x141b480b0
-// BSSystemFileStreamer::GetIDForPath   bssystemfilestreamer.cpp:2708
-namespace f4m_141b480c0 {
-extern "C" {
-    void* BSTSingletonImplicit_QInstance(void* param_rcx);
-    void BSSystemFileStreamer_Streamer_RegisterPath(void* param_rcx, void* param_rdx, void* param_r8);
-}
-
-void BSSystemFileStreamer_GetIDForPath(void* param_rcx, void* param_rdx) {
-    void* result_rax = BSTSingletonImplicit_QInstance(param_rcx);
-    void* arg_r8 = param_rdx;
-    void* arg_rdx = param_rcx;
-    void* arg_rcx = result_rax;
-
-    BSSystemFileStreamer_Streamer_RegisterPath(arg_rcx, arg_rdx, arg_r8);
-}
-}   // namespace f4m_141b480c0
-
 // @f4 0x141b480f0
 // BSSystemFileStreamer::GetIDForPath   bssystemfilestreamer.cpp:2717
 namespace f4m_141b48100 {
@@ -444,19 +426,6 @@ namespace BSSystemFileStreamer
 }
 }   // namespace f4m_141b483f0
 
-// @f4 0x141b484c0
-// BSSystemFileStreamer::WaitOnSignalCount   bssystemfilestreamer.cpp:2828
-namespace f4m_141b484d0 {
-extern "C" void* BSTSingletonImplicit_QInstance();
-extern "C" void BSSystemFileStreamer_Streamer_WaitOnSignalCount(void* self, void* a, uint32_t b, uint8_t c, void* d);
-
-extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* a, uint32_t b, uint8_t c, void* d)
-{
-    void* p = BSTSingletonImplicit_QInstance();
-    BSSystemFileStreamer_Streamer_WaitOnSignalCount(p, a, b, c, d);
-}
-}   // namespace f4m_141b484d0
-
 // @f4 0x141b48520
 // BSSystemFileStreamer::WaitInactive   bssystemfilestreamer.cpp:2839
 namespace f4m_141b48530 {
@@ -751,36 +720,6 @@ void BSSystemFileStreamer::AsyncParams::BSSystemFileStreamer_AsyncParams_Wait() 
     BSTSingletonImplicit<Streamer>::QInstance().WaitOnSignalCount(&uiSignal, uiSignalsToWait, bCache, pEventFlag);
 }
 }   // namespace f4m_141b48760
-
-// @f4 0x141b48790
-// BSSystemFileStreamer::AsyncParams::Reset   bssystemfilestreamer.cpp:2669
-namespace f4m_141b487a0 {
-extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
-extern "C" void* imp_ResetEvent;
-
-struct Cls_141b487a0 {
-    void* unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint8_t unk1c;
-};
-
-extern "C" Cls_141b487a0* BSSystemFileStreamer_AsyncParams_Reset(Cls_141b487a0* self, uint32_t a2, uint8_t a3)
-{
-    void* p = self->unk00;
-    if (p != nullptr) {
-        ResetEvent(*reinterpret_cast<void**>(p));
-    }
-    self->unk14 = a2;
-    self->unk08 = 0;
-    self->unk18 = 0;
-    self->unk10 = 0;
-    self->unk1c = a3;
-    return self;
-}
-}   // namespace f4m_141b487a0
 
 // @f4 0x141b488f0
 // <lambda_1892d44c4934bf64940081a8d05a126c>::operator()   bssystemfilestreamer.cpp:1995
@@ -2516,50 +2455,6 @@ Entry *Streamer::GetEntry(unsigned aID, unsigned __int64 aPageNo,
 } // namespace BSSystemFileStreamer
 }   // namespace f4m_141b4b710
 
-// @f4 0x141b4ba40
-// BSSystemFileStreamer::Streamer::GetFileVersion   bssystemfilestreamer.cpp:623
-namespace f4m_141b4ba50 {
-void BSReadWriteLock_LockForRead(void* lock);
-void BSReadWriteLock_UnlockRead(void* lock);
-
-struct ScopedReadLock_141b4ba50
-{
-    ScopedReadLock_141b4ba50(void* lock) : held(lock)
-    {
-        BSReadWriteLock_LockForRead(lock);
-    }
-
-    ~ScopedReadLock_141b4ba50()
-    {
-        if (held != 0)
-            BSReadWriteLock_UnlockRead(held);
-    }
-
-    void* held;
-};
-
-struct LookupTable_141b4ba50
-{
-    char pad00[0x38];
-    void** entries;
-};
-
-struct Owner_141b4ba50
-{
-    char pad00[0x38];
-    void** entries;
-    char pad40[0x10];
-    void* lock;
-};
-
-void* BSSystemFileStreamer_Streamer_GetFileVersion(Owner_141b4ba50* self, uint32_t index)
-{
-    ScopedReadLock_141b4ba50 guard(&self->lock);
-
-    return self->entries[index];
-}
-}   // namespace f4m_141b4ba50
-
 // @f4 0x141b4bb00
 // BSTIntrusiveRBTree<BSSystemFileStreamer::ControlRequest,unsigned __int64,BSSystemFileStreamer::ControlRequestTree::PrioAccess>::GetSuccessor   bstintrusiverbtree.h:381
 namespace f4m_141b4bb10 {
@@ -2900,72 +2795,6 @@ void BSTIntrusiveRBTree_Insert(BSSystemFileStreamer::ControlRequest*& arpTreeRoo
 }
 }   // namespace f4m_141b4bd50
 
-// @f4 0x141b4bf50
-// BSSystemFileStreamer::Streamer::MakeHot   bssystemfilestreamer.cpp:1828
-namespace f4m_141b4bf60 {
-// BSSystemFileStreamer::Entry layout.
-struct StreamEntry
-{
-	StreamEntry* pLeft;
-	StreamEntry* pRight;
-	char gap10[8];
-	uint64_t uiTotalBytes;
-	char gap20[0x38];
-	int IsHot;
-};
-
-// BSSystemFileStreamer::Streamer layout.
-struct FileStreamer
-{
-	char gap0[0x228];
-	StreamEntry* pOldestHot;
-	char gap230[0x40];
-	int HotEntryCount;
-};
-
-// src: PDB 1.10.155 BSSystemFileStreamer::Streamer::MakeHot
-void BSSystemFileStreamer_Streamer_MakeHot(FileStreamer* self, StreamEntry* apEntry)
-{
-	StreamEntry* pOldestHot = self->pOldestHot;
-	++self->HotEntryCount;
-	if (pOldestHot != nullptr)
-	{
-		apEntry->pRight = pOldestHot;
-		apEntry->pLeft = self->pOldestHot->pLeft;
-		self->pOldestHot->pLeft->pRight = apEntry;
-		self->pOldestHot->pLeft = apEntry;
-		if (apEntry->uiTotalBytes == 0)
-			self->pOldestHot = apEntry;
-		apEntry->IsHot = 1;
-	}
-	else
-	{
-		apEntry->pRight = apEntry;
-		apEntry->pLeft = apEntry;
-		self->pOldestHot = apEntry;
-		apEntry->IsHot = 1;
-	}
-}
-}   // namespace f4m_141b4bf60
-
-// @f4 0x141b4c140
-// BSSystemFileStreamer::AsyncParams::QCompleted   bssystemfilestreamer.h:96
-namespace f4m_141b4c150 {
-// src: reasoned layout: two 32-bit positions
-struct Queue_141b4c150 {
-    char unk00[0x10];
-    volatile unsigned int head;   // 10
-    unsigned int unk14;  // 14
-    volatile unsigned int tail;   // 18
-};
-
-// src: reasoned; true when the two positions are equal (empty). Name unknown.
-bool BSSystemFileStreamer_AsyncParams_QCompleted(const Queue_141b4c150* queue)
-{
-    return queue->head == queue->tail;
-}
-}   // namespace f4m_141b4c150
-
 // @f4 0x141b4c150
 // BSSystemFileStreamer::Streamer::QEnabled   bssystemfilestreamer.cpp:689
 namespace f4m_141b4c160 {
@@ -3068,19 +2897,6 @@ namespace BSSystemFileStreamer {
 
 }  // namespace BSSystemFileStreamer
 }   // namespace f4m_141b4c540
-
-// @f4 0x141b4c5e0
-// BSSystemFileStreamer::Streamer::ReadAtAsync   bssystemfilestreamer.cpp:1174
-namespace f4m_141b4c5f0 {
-class BSSystemFile;
-class BSEventFlag {public:HANDLE hEvent;void Set(){SetEvent(hEvent);}};
-namespace BSSystemFileStreamer {
-struct ID {unsigned uiID;};
-class Streamer { unsigned __int64 field000; unsigned __int64 field008; unsigned __int64 field010; unsigned __int64 field018; unsigned __int64 field020; unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; public:BSEventFlag ControlHasWork;bool Request(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag);bool ReadAtAsync(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag);};
-// src: PC_PDB_2019 0x141b4c5f0
-bool Streamer::ReadAtAsync(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag){bool result=Request(apFile,arID,apBuffer,aSize,aOffset,aPriority,apSignal,arSignalsToWait,apRead,abCache,apEventFlag);if(result&&*apSignal!=arSignalsToWait)ControlHasWork.Set();return result;}
-}
-}   // namespace f4m_141b4c5f0
 
 // @f4 0x141b4c8e0
 // BSSystemFileStreamer::Streamer::ReleaseRequest   bssystemfilestreamer.cpp:1631
@@ -4007,66 +3823,6 @@ bool BSSystemFileStreamer::Streamer::RequestAt(const BSSystemFile* apFile, const
     return uiLeft < uiTotal;
 }
 }   // namespace f4m_141b4d1c0
-
-// @f4 0x141b4d320
-// BSSystemFileStreamer::Streamer::RequestUncache   bssystemfilestreamer.cpp:1204
-namespace f4m_141b4d330 {
-// src: PC_PDB_2019 0x141b4d330
-
-// Private stand-in until include/ has the system file streamer's types (Q5).
-class BSEventFlag
-{
-public:
-    HANDLE m_Handle;    // 0x00
-};
-
-class BSSystemFileStreamer
-{
-public:
-    class Streamer
-    {
-    public:
-        void RequestUncache(bool abBlock);
-
-        uint8_t m_Prefix[0x118];                    // 0x000: vtable, registered paths, file versions, threads
-        BSEventFlag ControlHasWork;                 // 0x118
-        uint8_t m_StreamState[0x1c8 - 0x120];       // 0x120: the remaining thread state up to the request ids
-        volatile __int64 uiUncacheRequestID;        // 0x1c8
-        volatile uint64_t uiUncachedHandledID;      // 0x1d0
-        uint8_t m_CacheState[0x274 - 0x1d8];        // 0x1d8: queue pointers and cache bookkeeping
-        volatile bool bRun;                         // 0x274
-        volatile bool bEnabled;                     // 0x275
-        volatile bool bSignaledForWait;             // 0x276
-    };
-};
-
-void BSSystemFileStreamer::Streamer::RequestUncache(bool abBlock)
-{
-    if (!bEnabled)
-        return;
-
-    uint32_t uiSpin = 0;
-    uint64_t uiRequestID = (uint64_t)_InterlockedIncrement64(&uiUncacheRequestID);
-
-    SetEvent(ControlHasWork.m_Handle);
-
-    if (abBlock)
-    {
-        while (uiRequestID > uiUncachedHandledID)
-        {
-            if (uiSpin < 10000)
-            {
-                ++uiSpin;
-                Sleep(0);
-            }
-            else
-            {
-                Sleep(1);
-            }
-        }
-    }
-}
-}   // namespace f4m_141b4d330
 
 // @f4 0x141b4d3b0
 // BSSystemFileStreamer::Streamer::RunControl   bssystemfilestreamer.cpp:1896

@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hknpEmptyInternalCommand;
 
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/physics/collide/event/hknpcollideevents.h"
+#include "havok/physics/physics/dynamics/solver/event/hknpsolverevents.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/event/hknpcollideevents.h"

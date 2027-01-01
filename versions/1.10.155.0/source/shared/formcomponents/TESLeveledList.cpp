@@ -1,9 +1,14 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmain/xinisetting.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
+
+extern MEM_CONTEXT etMemContextS;
 
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelBase("fEpicLootMinPCLevelBase", 0.0f);
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelMult("fEpicLootMinPCLevelMult", 0.5f);
@@ -27,6 +32,18 @@ TESLeveledList::~TESLeveledList() {
     TESLeveledList::ClearDataComponent();
 }
 
+void TESLeveledList::InitializeDataComponent() {
+    pLeveledListA = 0;
+    ucScriptListCount = 0;
+    ucBaseListCount = 0;
+    cChanceNone = 0;
+    cLLFlags = 0;
+    cMaxUseAllCount = 0;
+    pScriptAddedListA = 0;
+    pChanceGlobal = 0;
+    pKeywordChanceA = 0;
+}
+
 unsigned char TESLeveledList::GetChanceNone() {
     if (pChanceGlobal)
         return static_cast<__int64>(pChanceGlobal->GetValue());
@@ -44,6 +61,10 @@ void TESLeveledList::SetCalcAllBelow(bool abAllBelow) {
         cLLFlags &= 254;
 }
 
+bool TESLeveledList::GetMultCalc() {
+    return (cLLFlags & 2) ? true : false;
+}
+
 void TESLeveledList::SetMultCalc(bool abVal) {
     if (abVal)
         cLLFlags |= 2;
@@ -51,11 +72,24 @@ void TESLeveledList::SetMultCalc(bool abVal) {
         cLLFlags &= 253;
 }
 
+bool TESLeveledList::GetUseAll() {
+    return (cLLFlags & 4) ? true : false;
+}
+
 void TESLeveledList::SetUseAll(bool abVal) {
     if (abVal)
         cLLFlags |= 4;
     else
         cLLFlags &= 251;
+}
+
+void TESLeveledList::AddScriptAddedLeveledObject(TESForm *apOwner, unsigned short asLevel, unsigned short asCount, TESForm *apForm) {
+    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    LEVELED_OBJECT *pAddLeveledObject = AddLeveledObject(asLevel, asCount, 0, apForm, 0);
+    if (pAddLeveledObject) {
+        AppendPointerToScriptAddedList(pAddLeveledObject);
+        apOwner->AddChange(-2147483648);
+    }
 }
 
 void TESLeveledList::MultiplyCounts(BSScrapArray<CALCED_OBJECT> &arCont, int aiCount) {

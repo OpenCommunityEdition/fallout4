@@ -2,51 +2,6 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x14007ea90
-// ContainerItemExtra::Compare   containeritemextra.cpp:155
-namespace f4m_14007ea90 {
-struct SEA90 { void* a; void* b; float c; };
-
-bool ContainerItemExtra_Compare(SEA90* x, SEA90* y)
-{
-    if (!y) return true;
-    if (x->a != y->a) return true;
-    if (x->b != y->b) return true;
-    if (x->c != y->c) return true;
-    return false;
-}
-}   // namespace f4m_14007ea90
-
-// @f4 0x14007eaf0
-// ContainerItemExtra::IsDefault   containeritemextra.cpp:192
-namespace f4m_14007eaf0 {
-extern "C" float DAT_142c48d60;
-struct SEAF0 { void* p; char pad[8]; float f; };
-
-bool ContainerItemExtra_IsDefault(SEAF0* s)
-{
-    return s->p == 0 && s->f == DAT_142c48d60;
-}
-}   // namespace f4m_14007eaf0
-
-// @f4 0x14007eb10
-// ContainerItemExtra::IsEmpty   containeritemextra.cpp:199
-namespace f4m_14007eb10 {
-struct Entry14007eb10 {
-    void* owner;
-    uint8_t unk08[8];
-    float value;
-};
-
-extern const float DAT_142c48d60;
-
-// True when the entry has no owner and its value equals the default.
-bool ContainerItemExtra_IsEmpty(const Entry14007eb10* entry)
-{
-    return !entry->owner && entry->value == DAT_142c48d60;
-}
-}   // namespace f4m_14007eb10
-
 // @f4 0x14007ec90
 // ContainerItemExtra::AddToExtraDataList   containeritemextra.cpp:301
 namespace f4m_14007ec90 {

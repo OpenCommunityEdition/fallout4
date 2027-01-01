@@ -288,24 +288,6 @@ BSPathingRequest::~BSPathingRequest()
 }
 }   // namespace f4m_1424c2110
 
-// @f4 0x1424c2200
-// BSPathingRequest::InitSDM   bspathingrequest.cpp:126
-namespace f4m_1424c2210 {
-// Does nothing (an empty override or callback).
-void BSPathingRequest_InitSDM()
-{
-}
-}   // namespace f4m_1424c2210
-
-// @f4 0x1424c2210
-// BSPathingRequest::KillSDM   bspathingrequest.cpp:129
-namespace f4m_1424c2220 {
-// Does nothing (an empty override or callback).
-void BSPathingRequest_KillSDM()
-{
-}
-}   // namespace f4m_1424c2220
-
 // @f4 0x1424c2220
 // BSPathingRequest::GetType   bspathingrequest.cpp:205
 namespace f4m_1424c2230 {
@@ -816,17 +798,6 @@ void BSPathingRequest_Read(BSPathingRequest* pThis, BSPathingStreamRead& arStrea
 }
 }   // namespace f4m_1424c25b0
 
-// @f4 0x1424c26b0
-// BSPathingRequest::CheckValid   bspathingrequest.cpp:324
-namespace f4m_1424c26c0 {
-class QuestPathingRequest;
-
-// src: RTTI (slot 5 of QuestPathingRequest's vtable, shared with 45 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void BSPathingRequest_CheckValid(QuestPathingRequest* object)
-{
-}
-}   // namespace f4m_1424c26c0
-
 // @f4 0x1424c26c0
 // BSPathingRequest::SetActorLockData   bspathingrequest.cpp:273
 namespace f4m_1424c26d0 {
@@ -896,52 +867,6 @@ void Owner1424c26d0::BSPathingRequest_SetActorLockData(const NiPointer<NiRefObje
     }
 }
 }   // namespace f4m_1424c26d0
-
-// @f4 0x1424c2890
-// BSPathingRequest::QActorAvoidanceParameters   bspathingrequest.cpp:294
-namespace f4m_1424c28a0 {
-struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)((char*)self + 0xe0); }
-}   // namespace f4m_1424c28a0
-
-// @f4 0x1424c28a0
-// BSPathingRequest::SetActorAvoidanceParametersAllActors   bspathingrequest.cpp:301
-namespace f4m_1424c28b0 {
-int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);
-
-// src: reasoned - advances self by 0xe0 and tail-calls MovementActorAvoidanceParameters_SetActorAvoidanceType with 0
-int BSPathingRequest_SetActorAvoidanceParametersAllActors(void* self)
-{
-    return MovementActorAvoidanceParameters_SetActorAvoidanceType((char*)self + 0xe0, 0);
-}
-}   // namespace f4m_1424c28b0
-
-// @f4 0x1424c28c0
-// BSPathingRequest::SetActorAvoidanceParametersNoActor   bspathingrequest.cpp:308
-namespace f4m_1424c28d0 {
-void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* member, int mode);
-
-// Calls MovementActorAvoidanceParameters_SetActorAvoidanceType on the object's member at offset 0xE0 with mode 1.
-void BSPathingRequest_SetActorAvoidanceParametersNoActor(char* object)
-{
-    MovementActorAvoidanceParameters_SetActorAvoidanceType(object + 0xE0, 1);
-}
-}   // namespace f4m_1424c28d0
-
-// @f4 0x1424c28e0
-// BSPathingRequest::SetActorAvoidanceParametersIgnoreOneActor   bspathingrequest.cpp:316
-namespace f4m_1424c28f0 {
-void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* member, int mode);
-void MovementActorAvoidanceParameters_AddActor(void* member, uint32_t value);
-
-// Switches the object's member at +0xE0 to mode 3 (MovementActorAvoidanceParameters_SetActorAvoidanceType), then hands it the value (MovementActorAvoidanceParameters_AddActor).
-void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* object, uint32_t value)
-{
-    char* member = object + 0xE0;
-    MovementActorAvoidanceParameters_SetActorAvoidanceType(member, 3);
-    MovementActorAvoidanceParameters_AddActor(member, value);
-}
-}   // namespace f4m_1424c28f0
 
 // @f4 0x1424c2920
 // BSPathingRequest::PrintDebugText   bspathingrequest.cpp:330
@@ -1028,34 +953,6 @@ void BSPathingRequest_GetSmoothingParameters(StateSource* source, SourceState* s
 }
 }   // namespace f4m_1424c29d0
 
-// @f4 0x1424c2a50
-// BSPathingRequest::GetPathBuilderTracker   bspathingrequest.cpp:380
-namespace f4m_1424c2a60 {
-// src: PC_PDB_2019 0x1424c2a60
-class IPathBuilderTracker
-{
-public:
-    virtual ~IPathBuilderTracker();
-};
-
-class NullPathBuilderTracker : public IPathBuilderTracker, public BSTSingletonImplicit<NullPathBuilderTracker>
-{
-};
-
-class BSPathingRequest : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingRequest();
-    IPathBuilderTracker& GetPathBuilderTracker() const;
-};
-
-// src: PC_PDB_2019 0x1424c2a60
-IPathBuilderTracker& BSPathingRequest::GetPathBuilderTracker() const
-{
-    return NullPathBuilderTracker::QInstance();
-}
-}   // namespace f4m_1424c2a60
-
 // @f4 0x1424c2a60
 // BSPathingRequest::IsValid   bspathingrequest.cpp:393
 namespace f4m_1424c2a70 {
@@ -1124,21 +1021,6 @@ bool BSPathingRequest::IsValid() const
 }
 }   // namespace f4m_1424c2a70
 
-// @f4 0x1424c2ac0
-// BSPathingRequest::GetLargeCreature   bspathingrequest.cpp:421
-namespace f4m_1424c2ad0 {
-extern const float DAT_1438a6a28;  // a float setting
-
-// Answers true when flag 0x10 of the byte at +0xDC is set, or when the value at +0xC0 reaches DAT_1438a6a28.
-bool BSPathingRequest_GetLargeCreature(const char* object)
-{
-    if ((object[0xDC] & 0x10) || !(DAT_1438a6a28 > *reinterpret_cast<const float*>(object + 0xC0))) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1424c2ad0
-
 // @f4 0x1424c2af0
 // BSPathingRequest::AddOptionalStart   bspathingrequest.cpp:346
 namespace f4m_1424c2b00 {
@@ -1197,18 +1079,6 @@ void BSPathingRequest_AddOptionalStart(Owner* self, const void* source, bool act
     }
 }
 }   // namespace f4m_1424c2b00
-
-// @f4 0x1424c2bd0
-// BSPathingRequest::UpdateRequest   bspathingrequest.cpp:447
-namespace f4m_1424c2be0 {
-class QuestPathingRequest;
-
-// src: RTTI (slot 7 of QuestPathingRequest's vtable, shared with 22 other vtables); the function's name is not known. It returns true.
-bool BSPathingRequest_UpdateRequest(QuestPathingRequest* object)
-{
-    return true;
-}
-}   // namespace f4m_1424c2be0
 
 // @f4 0x1424c2be0
 // <lambda_6dea40ebe2a50bbfd9f32aa12563b9ac>::<lambda_6dea40ebe2a50bbfd9f32aa12563b9ac>   bspathingrequest.cpp:436
@@ -1575,54 +1445,6 @@ void* BSPathingRequest_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1424c3760
 
-// @f4 0x1424c37b0
-// IPathBuilderTracker::`scalar deleting destructor'
-namespace f4m_1424c37c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void IPathBuilderTracker_dtor(void*, int);
-
-void* IPathBuilderTracker_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    IPathBuilderTracker_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1424c37c0
-
-// @f4 0x1424c3810
-// NullPathBuilderTracker::`scalar deleting destructor'
-namespace f4m_1424c3820 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NullPathBuilderTracker_dtor(void*, int);
-
-void* NullPathBuilderTracker_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NullPathBuilderTracker_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1424c3820
-
 // @f4 0x1424c3870
 // BSTArray<BSPathingStart,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_1424c3880 {
@@ -1962,63 +1784,6 @@ void BSPathingAvoidNodeArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, u
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 36  /* sizeof(BSPathingAvoidNode) */);
 }
 }   // namespace f4m_1424c3cf0
-
-// @f4 0x1424c3d30
-// BSTSingletonImplicit<NullPathBuilderTracker>::QInstance   bstsingleton.h:412
-namespace f4m_1424c3d40 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
-
-extern int DAT_146593ea4;
-extern uint32_t DAT_146593eb0;
-extern StaticObject DAT_146593ea8;
-extern char DAT_14302e638;
-extern void QInstance_10_destroy_instance();
-
-void atexit_f(void (*function)());
-
-static inline int BeginInit(int* flag)
-{
-    int state = *flag;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(reinterpret_cast<long*>(flag), 1, 0);
-        if (state == 1) {
-            unsigned int tries = 0;
-            do {
-                unsigned long delay;
-                if (tries < 10000) {
-                    ++tries;
-                    delay = 0;
-                } else {
-                    delay = 1;
-                }
-                Sleep(delay);
-                state = *flag;
-            } while (state == 1);
-        }
-    }
-    return state;
-}
-
-// Returns a lazily constructed static object, guarded by a spin-wait initialisation flag.
-StaticObject* BSTSingletonImplicit_QInstance_3()
-{
-    int state = BeginInit(&DAT_146593ea4);
-    if ((DAT_146593eb0 & 1) == 0) {
-        DAT_146593eb0 |= 1;
-        DAT_146593ea8.vtable = &DAT_14302e638;
-        atexit_f(QInstance_10_destroy_instance);
-    }
-    if (state == 0) {
-        _mm_mfence();
-        DAT_146593ea4 = 2;
-    }
-    return &DAT_146593ea8;
-}
-}   // namespace f4m_1424c3d40
 
 // @f4 0x1424c3df0
 // BSTPathingFactoryManager<IMovementParameters,BSTSmartPointerIntrusiveRefCount,64>::Read   bstpathingfactory.h:42
@@ -2477,14 +2242,3 @@ void destroy_autoRegisterBSPathingRequest()
     DAT_146593e98 = &DAT_142c69d18;
 }
 }   // namespace f4m_142c021a0
-
-// @f4 0x142c021a0
-// `BSTSingletonImplicit<NullPathBuilderTracker>::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142c021b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146593ea8;
-void NullPathBuilderTracker_dtor(void *object);
-
-void QInstance_10_destroy_instance_2() { NullPathBuilderTracker_dtor(&DAT_146593ea8); }
-}   // namespace f4m_142c021b0

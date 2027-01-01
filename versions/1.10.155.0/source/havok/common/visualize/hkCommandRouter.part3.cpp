@@ -277,35 +277,6 @@ hkObj* target_141a91d80(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141a91d80
 
-// @f4 0x141a91ee0
-// hkReplayStreamReader::isOk   hkcommandrouter.cpp:67
-namespace f4m_141a91ef0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
-};
-
-
-void* hkReplayStreamReader_isOk(Object* apArg1, void* apArg2)
-{
-    apArg1->m10->vf4(apArg2);
-    return apArg2;
-}
-}   // namespace f4m_141a91ef0
-
 // @f4 0x141a91f10
 // hkReplayStreamReader::read   hkcommandrouter.cpp:36
 namespace f4m_141a91f20 {

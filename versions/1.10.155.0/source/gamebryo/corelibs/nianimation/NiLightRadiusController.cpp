@@ -1,11 +1,16 @@
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nilightradiuscontroller.h"
+#include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
@@ -18,6 +23,9 @@ NiObject *Create() {
 }  // namespace CreateNS_NiLightRadiusController
 
 NiLightRadiusController::NiLightRadiusController() {
+}
+
+NiLightRadiusController::~NiLightRadiusController() {
 }
 
 void NiLightRadiusController::GetTargetFloatValue(float &arfValue) {

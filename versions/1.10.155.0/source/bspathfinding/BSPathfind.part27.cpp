@@ -470,32 +470,6 @@ bool BSPathing::FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSm
 }
 }   // namespace f4m_14248cf80
 
-// @f4 0x14248dda0
-// BSPathing::CanCreatePath   bspathfind.cpp:896
-namespace f4m_14248ddb0 {
-void BSPathing_ComputeApproximatePathingDistance(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void BSPathing_CanCreatePath(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
-{
-	BSPathing_ComputeApproximatePathingDistance(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0);
-}
-}   // namespace f4m_14248ddb0
-
-// @f4 0x14248ddc0
-// BSPathing::CheckLineOfSight   bspathfind.cpp:956
-namespace f4m_14248ddd0 {
-extern __declspec(thread) unsigned int etMemContextS;
-void BSPathing_CheckLineOfSight(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void BSPathing_CheckLineOfSight_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	unsigned int v0 = etMemContextS;
-	etMemContextS = 0x47;
-	BSPathing_CheckLineOfSight(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4);
-	etMemContextS = v0;
-}
-}   // namespace f4m_14248ddd0
-
 // @f4 0x14248e600
 // BSPathing::CheckLineOfSightRadius   bspathfind.cpp:1114
 namespace f4m_14248e610 {
@@ -726,21 +700,6 @@ bool BSPathing::CheckSphereNoWater(const NiPoint3& arLocation, float afRadius, u
 }
 }   // namespace f4m_142491170
 
-// @f4 0x142491990
-// BSPathing::EdgeFoundVisitor::~EdgeFoundVisitor   bspathfind.cpp:2025
-namespace f4m_1424919a0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_14302def0[];
-}
-
-void BSPathing_EdgeFoundVisitor_dtor(void* self)
-{
-    *(void**)self = DAT_14302def0;
-}
-}   // namespace f4m_1424919a0
-
 // @f4 0x1424919b0
 // BSPathing::ForEachOpenEdgeWithinRadius   bspathfind.cpp:2245
 namespace f4m_1424919c0 {
@@ -852,63 +811,6 @@ bool BSPathing_PiecewiseSmoothPath(
     return result;
 }
 }   // namespace f4m_1424928e0
-
-// @f4 0x1424941a0
-// BSPathing::TryLockExpiredNavMeshesForWrite   bspathfind.cpp:3797
-namespace f4m_1424941b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
-};
-
-unsigned char BSReadWriteLock_TryLockForWrite(void*);
-
-void BSPathing_TryLockExpiredNavMeshesForWrite(Object* apArg1)
-{
-    BSReadWriteLock_TryLockForWrite(&apArg1->m30);
-}
-}   // namespace f4m_1424941b0
-
-// @f4 0x1424941b0
-// BSPathing::UnlockExpiredNavMeshesForWrite   bspathfind.cpp:3803
-namespace f4m_1424941c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
-};
-
-void BSReadWriteLock_UnlockWrite(void*);
-
-void BSPathing_UnlockExpiredNavMeshesForWrite(Object* apArg1)
-{
-    BSReadWriteLock_UnlockWrite(&apArg1->m30);
-}
-}   // namespace f4m_1424941c0
-
-// @f4 0x1424941c0
-// BSPathing::LockExpiredNavMeshesForRead   bspathfind.cpp:3809
-namespace f4m_1424941d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
-};
-
-void BSReadWriteLock_LockForRead(void*);
-
-void BSPathing_LockExpiredNavMeshesForRead(Object* apArg1)
-{
-    BSReadWriteLock_LockForRead(&apArg1->m30);
-}
-}   // namespace f4m_1424941d0
 
 // @f4 0x1424941d0
 // BSPathing::UnlockExpiredNavMeshesForRead   bspathfind.cpp:3815
@@ -1153,26 +1055,6 @@ void ExpiredNavmeshesReadLock_Unlock(uint64_t arg1)
 }
 }   // namespace f4m_142494d20
 
-// @f4 0x142494de0
-// `anonymous namespace'::TangentScalerEdgeTraversalFunctor   bspathfind.cpp:2515
-namespace f4m_142494df0 {
-struct BSFastNavmeshEdgeLocation;
-struct BSFastNavmeshEdgeHandle;
-
-// extra information of a navmesh edge
-enum EDGE_EXTRA_INFO_TYPE
-{
-    EDGE_EXTRA_INFO_UNKNOWN_M1 = -1,
-    EDGE_EXTRA_INFO_UNKNOWN_0 = 0
-};
-
-// tells the ray cast of BSPathing::CheckTangents whether it may cross an edge: only edges of type -1 or 0
-bool TangentScalerEdgeTraversalFunctor_f(BSFastNavmeshEdgeLocation& location, BSFastNavmeshEdgeHandle& handle, EDGE_EXTRA_INFO_TYPE type)
-{
-    return type == EDGE_EXTRA_INFO_UNKNOWN_M1 || type == EDGE_EXTRA_INFO_UNKNOWN_0;
-}
-}   // namespace f4m_142494df0
-
 // @f4 0x142495420
 // `anonymous namespace'::TripleCheckRayFromEdge   bspathfind.cpp:3314
 namespace f4m_142495430 {
@@ -1346,31 +1228,6 @@ unsigned int BSPathingSolution_AddPathingNodes(Object* apThis, unsigned __int64 
 	return apThis->ua0 - 1;
 }
 }   // namespace f4m_142495970
-
-// @f4 0x142495990
-// AllocateSufficient<BSFastNavmeshEdgeLocation,BSScrapArrayAllocator>   bstarrayalg.h:162
-namespace f4m_1424959a0 {
-struct BSFastNavmeshEdgeLocation;  // BSFastNavmeshEdgeLocation
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>
-struct BSFastNavmeshEdgeLocationArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    
-};
-
-// Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(BSFastNavmeshEdgeLocationArrayScrap& array, uint32_t count)
-{
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, 40  /* sizeof(BSFastNavmeshEdgeLocation) */);
-    }
-}
-}   // namespace f4m_1424959a0
 
 // @f4 0x142495ad0
 // BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorKeepSmartPointers,bool __cdecl(BSFastNavmeshEdgeLocation const &,BSFastNavmeshEdgeHandle const &,enum EDGE_EXTRA_INFO_TYPE)>   bsnavmeshraycast.h:78
@@ -1765,139 +1622,6 @@ void BSNavmeshInfoPathBase_CopyTo(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_1424975d0
 
-// @f4 0x142498350
-// FindFirstGreaterEqualSorted<float,ArrayQuickSortFunctor<float>,BSScrapArrayAllocator,float>   bstarrayalg.inl:210
-namespace f4m_142498360 {
-// The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
-
-// Three-way comparison used by the array sort and sorted-search helpers: 1 when a > b, -1 when a < b, else 0.
-// src: PC_PDB_2019 (name)
-template <class T>
-struct ArrayQuickSortFunctor {
-    int operator()(const T& a, const T& b) const {
-        if (a > b) return 1;
-        if (a < b) return -1;
-        return 0;
-    }
-};
-
-template <class T, class Functor, class Allocator, class Key>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const Key& arValue, const Functor& arFunctor, bool& arbFoundExact);
-
-// Binary search of a sorted array: the index of an element equal to arValue (arbFoundExact set), otherwise the index
-// of the first element greater than arValue (the array's size when there is none).
-// src: PC_PDB_2019 0x142498360
-template <>
-unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BSScrapArrayAllocator, float>(
-    const BSTArray<float, BSScrapArrayAllocator>& arArray, const float& arValue, const ArrayQuickSortFunctor<float>& arFunctor,
-    bool& arbFoundExact)
-{
-    arbFoundExact = false;
-    unsigned int uiFound = (unsigned int)-1;
-    int iLow = 0;
-    unsigned int uiResult = 0;
-    if (arArray.GetSize() != 0) {
-        int iHigh = arArray.GetSize() - 1;
-        while (iLow <= iHigh && uiFound == (unsigned int)-1) {
-            unsigned int uiMid = iLow + ((iHigh - iLow) >> 1);
-            int iCmp = arFunctor(arValue, arArray[uiMid]);
-            if (iCmp < 0) {
-                iHigh = uiMid - 1;
-            } else if (iCmp == 0) {
-                uiFound = uiMid;
-                arbFoundExact = true;
-            } else {
-                iLow = uiMid + 1;
-            }
-        }
-        if (uiFound != (unsigned int)-1) {
-            uiResult = uiFound;
-        } else {
-            uiResult = iLow;
-        }
-    }
-    return uiResult;
-}
-}   // namespace f4m_142498360
-
-// @f4 0x1424983f0
-// FindFirstGreaterEqualSorted<float,BSScrapArrayAllocator>   bstarrayalg.inl:274
-namespace f4m_142498400 {
-class ScrapHeap;
-
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.  src: RTTI
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
-
-template <class T, class Allocator>
-class BSTArray;
-
-// BSTArray<float, BSScrapArrayAllocator>
-template <>
-class BSTArray<float, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// Orders two items for a sort or a sorted search: 1 when a comes after b, -1 when before, else 0.
-// src: modding community (Buffout 4 PDB)
-template <class T>
-struct ArrayQuickSortFunctor {
-    int32_t operator()(const T& a, const T& b) const
-    {
-        if (a > b) {
-            return 1;
-        }
-        if (b > a) {
-            return -1;
-        }
-        return 0;
-    }
-};
-
-// FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
-template <class T, class Allocator>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, T& key);
-
-// Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
-// src: modding community (Buffout 4 PDB)
-template <>
-uint32_t FindFirstGreaterEqualSorted<float, BSScrapArrayAllocator>(BSTArray<float, BSScrapArrayAllocator>& array, float& key)
-{
-    ArrayQuickSortFunctor<float> compare;
-    int32_t found = -1;
-    int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
-        while (low <= high && found == -1) {
-            uint32_t mid = low + ((high - low) >> 1);
-            float& item = static_cast<float*>(array.data)[mid];
-            int32_t order = compare(key, item);
-            if (order < 0) {
-                high = mid - 1;
-            } else if (order > 0) {
-                low = mid + 1;
-            } else {
-                found = mid;
-            }
-        }
-    }
-    if (found == -1) {
-        found = low;
-    }
-    return found;
-}
-}   // namespace f4m_142498400
-
 // @f4 0x142498b80
 // BSScrapArray<CrossedTriangle>::BSScrapArray<CrossedTriangle>   bsscraparray.inl:48
 namespace f4m_142498b90 {
@@ -1938,92 +1662,6 @@ ScrapPointerArray* ScrapPointerArray::BSTArray_ctor(uint32_t capacity, uint32_t 
     return this;
 }
 }   // namespace f4m_142498de0
-
-// @f4 0x142498e90
-// BSTArray<`anonymous namespace'::SegmentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::BSTArray<`anonymous namespace'::SegmentData,BSTAlignedScrapArrayAllocator<16>::Allocator>   bstarray.inl:56
-namespace f4m_142498ea0 {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern const void* const DAT_14302e0d8[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-extern void BSTAlignedScrapArrayAllocatorBase_ctor(void*);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeAlignedScrapArrayFor40ByteEntries(uint8_t* fields, uint32_t count) {
-    BSTAlignedScrapArrayAllocatorBase_ctor(fields);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    BSTArrayBase_ctor(entries);
-    const void* callback[] = {DAT_14302e0d8, fields};
-    BSTArrayBase_InitialReserve(entries, callback, count, 0x40);
-    return fields;
-}
-}   // namespace f4m_142498ea0
-
-// @f4 0x142498ef0
-// BSTArray<`anonymous namespace'::TangentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::BSTArray<`anonymous namespace'::TangentData,BSTAlignedScrapArrayAllocator<16>::Allocator>   bstarray.inl:56
-namespace f4m_142498f00 {
-template <int Alignment>
-class BSTAlignedScrapArrayAllocator
-{
-public:
-    void* scrapHeap;
-    void* entries;
-    uint32_t capacity;
-
-    BSTAlignedScrapArrayAllocator();
-
-    struct AllocatorFunctor
-    {
-        virtual bool Reserve(uint32_t capacity, uint32_t elementSize);
-        BSTAlignedScrapArrayAllocator* allocator;
-
-        explicit AllocatorFunctor(BSTAlignedScrapArrayAllocator* source) : allocator(source) {}
-    };
-};
-
-typedef BSTAlignedScrapArrayAllocator<16> AlignedAllocator;
-
-struct ArrayCount
-{
-    uint32_t size;
-
-    ArrayCount();
-};
-
-AlignedAllocator* BSTAlignedScrapArrayAllocatorBase_ctor(AlignedAllocator* allocator);
-ArrayCount* BSTArrayBase_ctor(ArrayCount* count);
-bool BSTArrayBase_InitialReserve(ArrayCount* count, AlignedAllocator::AllocatorFunctor* allocator,
-    uint32_t capacity, uint32_t elementSize);
-
-template <int Alignment>
-inline BSTAlignedScrapArrayAllocator<Alignment>::BSTAlignedScrapArrayAllocator()
-{
-    BSTAlignedScrapArrayAllocatorBase_ctor(this);
-}
-
-inline ArrayCount::ArrayCount()
-{
-    BSTArrayBase_ctor(this);
-}
-
-struct AlignedScrapArray : AlignedAllocator
-{
-    ArrayCount count;
-
-    AlignedScrapArray(uint32_t capacity)
-    {
-        AllocatorFunctor reserve(this);
-        BSTArrayBase_InitialReserve(&count, &reserve, capacity, 32);
-    }
-
-    AlignedScrapArray* BSTArray_ctor_5(uint32_t capacity);
-};
-
-AlignedScrapArray* AlignedScrapArray::BSTArray_ctor_5(uint32_t capacity)
-{
-    this->AlignedScrapArray::AlignedScrapArray(capacity);
-    return this;
-}
-}   // namespace f4m_142498f00
 
 // @f4 0x1424993c0
 // `anonymous namespace'::PathSmootherRayCastBuildNodesForLargeZDelta::PathSmootherRayCastBuildNodesForLargeZDelta   bspathfind.cpp:3022
@@ -2344,44 +1982,6 @@ void BSScrapArray_dtor_6(void* self)
     BSTArrayBase_dtor(base + 0x18);
 }
 }   // namespace f4m_142499710
-
-// @f4 0x142499850
-// BSTArray<`anonymous namespace'::SegmentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::~BSTArray<`anonymous namespace'::SegmentData,BSTAlignedScrapArrayAllocator<16>::Allocator>   bstarray.inl:155
-namespace f4m_142499860 {
-extern "C" void BSTAlignedScrapArrayAllocatorBase_Deallocate(void* self);
-extern "C" void BSTArrayBase_dtor(void* self);
-extern "C" void BSTAlignedScrapArrayAllocatorBase_dtor(void* self);
-
-extern "C" void BSTArray_dtor_7(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (*reinterpret_cast<uint64_t*>(p + 8) != 0) {
-        BSTAlignedScrapArrayAllocatorBase_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(p + 0x18) = 0;
-    }
-    BSTArrayBase_dtor(p + 0x18);
-    BSTAlignedScrapArrayAllocatorBase_dtor(self);
-}
-}   // namespace f4m_142499860
-
-// @f4 0x142499890
-// BSTArray<`anonymous namespace'::TangentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::~BSTArray<`anonymous namespace'::TangentData,BSTAlignedScrapArrayAllocator<16>::Allocator>   bstarray.inl:155
-namespace f4m_1424998a0 {
-extern "C" void BSTAlignedScrapArrayAllocatorBase_Deallocate(void* self);
-extern "C" void BSTArrayBase_dtor(void* self);
-extern "C" void BSTAlignedScrapArrayAllocatorBase_dtor(void* self);
-
-extern "C" void BSTArray_dtor_8(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (*reinterpret_cast<uint64_t*>(p + 8) != 0) {
-        BSTAlignedScrapArrayAllocatorBase_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(p + 0x18) = 0;
-    }
-    BSTArrayBase_dtor(p + 0x18);
-    BSTAlignedScrapArrayAllocatorBase_dtor(self);
-}
-}   // namespace f4m_1424998a0
 
 // @f4 0x1424999c0
 // PathSmootherAddNodeForLargeZDeltaFunctor::~PathSmootherAddNodeForLargeZDeltaFunctor
@@ -2918,33 +2518,6 @@ void* ScalarDeletingDestructor(CheckSphereVisitor* object, unsigned int flags)
 }
 }   // namespace f4m_14249a5c0
 
-// @f4 0x14249a600
-// BSPathing::EdgeFoundVisitor::`scalar deleting destructor'
-namespace f4m_14249a610 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_14302def0[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSPathing_EdgeFoundVisitor_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_14302def0;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_14249a610
-
 // @f4 0x14249a650
 // `anonymous namespace'::FindClosestOpenEdgeFunctor::`scalar deleting destructor'
 namespace f4m_14249a660 {
@@ -3033,37 +2606,6 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationWaterFilter_scalar_d
 	return this;
 }
 }   // namespace f4m_14249a700
-
-// @f4 0x14249a7a0
-// ITrianglePathSplitter::`scalar deleting destructor'
-namespace f4m_14249a7b0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (ITrianglePathSplitter, vtable slot 0 is its scalar deleting destructor)
-class ITrianglePathSplitter
-{
-public:
-	virtual ~ITrianglePathSplitter() {}
-
-	void* ITrianglePathSplitter_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* ITrianglePathSplitter::ITrianglePathSplitter_scalar_deleting_destructor(unsigned int flags)
-{
-	this->ITrianglePathSplitter::~ITrianglePathSplitter();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14249a7b0
 
 // @f4 0x14249a7f0
 // `anonymous namespace'::PathSmootherRayCastBuildNodesForLargeZDelta::`scalar deleting destructor'
@@ -3253,78 +2795,6 @@ void BSNavmeshInfoPathBase_Clear(Holder_14249af40* self, bool freeMemory)
 }
 }   // namespace f4m_14249af40
 
-// @f4 0x14249b0c0
-// BSTArray<`anonymous namespace'::SegmentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::Clear   bstarray.inl:1188
-namespace f4m_14249b0d0 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSTAlignedScrapArrayAllocatorBase_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_6(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_6(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSTAlignedScrapArrayAllocatorBase_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_14249b0d0
-
-// @f4 0x14249b0f0
-// BSTArray<`anonymous namespace'::TangentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::Clear   bstarray.inl:1188
-namespace f4m_14249b100 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSTAlignedScrapArrayAllocatorBase_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_7(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_7(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSTAlignedScrapArrayAllocatorBase_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_14249b100
-
-// @f4 0x14249b320
-// BSTArray<`anonymous namespace'::SegmentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::DestructItems   bstarray.inl:1452
-namespace f4m_14249b330 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_6()
-{
-}
-}   // namespace f4m_14249b330
-
-// @f4 0x14249b330
-// BSTArray<`anonymous namespace'::TangentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::DestructItems   bstarray.inl:1452
-namespace f4m_14249b340 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_7()
-{
-}
-}   // namespace f4m_14249b340
-
 // @f4 0x14249b380
 // BSNavmeshMath::Find2DIntersection   bsnavmeshmath.h:351
 namespace f4m_14249b390 {
@@ -3445,32 +2915,6 @@ namespace
 }
 }   // namespace f4m_14249b4c0
 
-// @f4 0x14249b950
-// BSTArray<`anonymous namespace'::SegmentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_14249b960 {
-extern const void* const DAT_14302e0d8[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveAlignedScrapArrayFor40ByteEntries(uint8_t* fields, uint32_t count) {
-    const void* callback[] = {DAT_14302e0d8, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x18), callback, count, 0x40);
-}
-}   // namespace f4m_14249b960
-
-// @f4 0x14249b990
-// BSTArray<`anonymous namespace'::TangentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_14249b9a0 {
-extern const void* const DAT_14302e0d8[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveAlignedScrapArrayFor20ByteEntries(uint8_t* fields, uint32_t count) {
-    const void* callback[] = {DAT_14302e0d8, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x18), callback, count, 0x20);
-}
-}   // namespace f4m_14249b9a0
-
 // @f4 0x14249ba90
 // BSTArray<CrossedTriangle,BSScrapArrayAllocator>::InitialSetup   bstarray.inl:1495
 namespace f4m_14249baa0 {
@@ -3488,148 +2932,3 @@ void ResetAndReserveScrapArrayFor8ByteEntries_14249baa0(uint8_t* fields, uint32_
     }
 }
 }   // namespace f4m_14249baa0
-
-// @f4 0x14249bf00
-// BSTArray<`anonymous namespace'::SegmentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::SetSize   bstarray.inl:380
-namespace f4m_14249bf10 {
-class BSTAlignedScrapArrayAllocatorBase {
-public:
-    bool Allocate(uint8_t alignment, uint32_t count, uint32_t itemSize);
-    bool Reallocate(uint8_t alignment, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
-
-struct AlignedScrapArray16 : public BSTAlignedScrapArrayAllocatorBase, public BSTArrayBase {
-    void Clear() {
-        if (this->data != 0) {
-            this->size = 0;
-        }
-    }
-};
-
-// src: PC_PDB_2019 0x14249bf10
-extern "C" bool BSTArray_SetSize_3(AlignedScrapArray16* self, unsigned int aiNewSize) {
-    bool result = true;
-    if (aiNewSize == 0) {
-        self->Clear();
-    } else if (aiNewSize == self->size) {
-        result = true;
-    } else {
-        if (aiNewSize > self->capacity) {
-            if (self->capacity == 0) {
-                result = self->Allocate(16, aiNewSize, 0x40);
-            } else {
-                result = self->Reallocate(16, aiNewSize, self->size, 0, 0, 0x40);
-            }
-        }
-    }
-    if (result) {
-        self->size = aiNewSize;
-    }
-    return result;
-}
-}   // namespace f4m_14249bf10
-
-// @f4 0x14249bfa0
-// BSTArray<`anonymous namespace'::TangentData,BSTAlignedScrapArrayAllocator<16>::Allocator>::SetSize   bstarray.inl:380
-namespace f4m_14249bfb0 {
-class ScrapHeap;
-
-class BSTAlignedScrapArrayAllocatorBase
-{
-public:
-    bool Allocate(unsigned char alignment, unsigned int count, unsigned int elementSize);
-    bool Reallocate(unsigned char alignment, unsigned int count, unsigned int frontCount,
-                    unsigned int shiftCount, unsigned int backCount, unsigned int elementSize);
-
-    ScrapHeap* heap;
-    void* data;
-    unsigned int capacity;
-};
-
-class TangentDataArray : public BSTAlignedScrapArrayAllocatorBase, public BSTArrayBase
-{
-public:
-    bool BSTArray_SetSize_4(unsigned int aiNewSize);
-
-private:
-    void Clear()
-    {
-        size = 0;
-    }
-};
-
-// src: PC_PDB_2019 0x14249bfb0
-bool TangentDataArray::BSTArray_SetSize_4(unsigned int aiNewSize)
-{
-    bool success = true;
-    if (aiNewSize == 0)
-    {
-        if (data)
-            Clear();
-    }
-    else
-    {
-        const unsigned int oldSize = size;
-        if (aiNewSize == oldSize)
-        {
-            success = true;
-            goto commitSize;
-        }
-
-        const unsigned int oldCapacity = capacity;
-        if (aiNewSize > oldCapacity)
-        {
-            if (oldCapacity == 0)
-                success = Allocate(16, aiNewSize, oldCapacity + 32);
-            else
-                success = Reallocate(16, aiNewSize, oldSize, 0, 0, 32);
-        }
-    }
-    if (success)
-    {
-    commitSize:
-        size = aiNewSize;
-    }
-    return success;
-}
-}   // namespace f4m_14249bfb0
-
-// @f4 0x142b389c0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b389d0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b389d0
-
-// @f4 0x142b38a50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b38a60 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b38a60
-
-// @f4 0x142b38a70
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b38a80 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b38a80

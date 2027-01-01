@@ -6,27 +6,6 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 
-// @f4 0x1428a24a0
-// BSCombinedNode::BSCombinedNode   bscombinednode.cpp:25
-namespace f4m_1428a24b0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern void* DAT_14309ae98[];
-void NiNode_ctor(Object*, unsigned int);
-
-Object* BSCombinedNode_ctor(Object* apThis)
-{
-	NiNode_ctor(apThis, 0);
-	apThis->pVtable = DAT_14309ae98;
-	return apThis;
-}
-}   // namespace f4m_1428a24b0
-
 // @f4 0x1428a24f0
 // BSCombinedNode::UpdateDownwardPass   bscombinednode.cpp:35
 namespace f4m_1428a2500 {

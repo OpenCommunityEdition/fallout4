@@ -543,24 +543,6 @@ void AllocEngine::FreeAll() {
 } } // namespace Scaleform::HeapPT
 }   // namespace f4m_1422f4d80
 
-// @f4 0x1422f4f60
-// Scaleform::HeapPT::AllocEngine::GetFootprint   heappt_allocengine.cpp:964
-namespace f4m_1422f4f70 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x718];
-    void* m718; // +0x718
-};
-
-
-void* HeapPT_AllocEngine_GetFootprint(Object* apArg1)
-{
-    return apArg1->m718;
-}
-}   // namespace f4m_1422f4f70
-
 // @f4 0x1422f4f70
 // Scaleform::HeapPT::AllocEngine::GetHeapOtherStats   heappt_allocengine.cpp:1091
 namespace f4m_1422f4f80 {
@@ -790,76 +772,6 @@ void* AllocEngine::Realloc(void* oldPtr, unsigned __int64 newSize)
 
 } }
 }   // namespace f4m_1422f52a0
-
-// @f4 0x1422f5310
-// Scaleform::HeapPT::AllocEngine::ReleaseCachedMem   heappt_allocengine.cpp:976
-namespace f4m_1422f5320 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-    uint8_t pad29[0x707];
-    Object2* m730; // +0x730
-    Object3* m738; // +0x738
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-struct Object3
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-void HeapPT_AllocEngine_freeSegment(Object*, void*);
-void HeapPT_AllocEngine_freeSegmentTiny(Object*, void*);
-void HeapPT_AllocBitSet2_ReleaseSegment(void*, void*);
-
-int HeapPT_AllocEngine_ReleaseCachedMem(Object* apArg1)
-{
-    if (apArg1->m730 != 0)
-    {
-        if (apArg1->m730->m20 == 0)
-        {
-            HeapPT_AllocBitSet2_ReleaseSegment(&apArg1->m28, apArg1->m730);
-            HeapPT_AllocEngine_freeSegment(apArg1, apArg1->m730);
-        }
-    }
-    if (apArg1->m738 != 0)
-    {
-        if (apArg1->m738->m20 == 0)
-        {
-            HeapPT_AllocEngine_freeSegmentTiny(apArg1, apArg1->m738);
-        }
-    }
-    apArg1->m730 = 0;
-    apArg1->m738 = 0;
-    return 0;
-}
-}   // namespace f4m_1422f5320
-
-// @f4 0x1422f53d0
-// Scaleform::HeapPT::AllocEngine::SetLimit   heappt_allocengine.cpp:168
-namespace f4m_1422f53e0 {
-extern uint64_t HeapPT_AllocEngine_calcDynaSize(void);
-
-void HeapPT_AllocEngine_SetLimit(int64_t argument1,int64_t argument2)
-{
-  uint64_t value1;
-
-  value1 = HeapPT_AllocEngine_calcDynaSize();
-  *(uint64_t *)(argument1 + 0x740) = ((argument2 + -1 + value1) / value1) * value1;
-  return;
-}
-}   // namespace f4m_1422f53e0
 
 // @f4 0x1422f5420
 // Scaleform::HeapPT::AllocEngine::VisitMem   heappt_allocengine.cpp:995

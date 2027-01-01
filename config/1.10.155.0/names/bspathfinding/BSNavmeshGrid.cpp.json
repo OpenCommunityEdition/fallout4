@@ -43,7 +43,6 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSNavmeshGrid_DoGetTriangleDataForAABB@f4m_14250c510@@YAXXZ": "??$DoGetTriangleDataForAABB@VBSTArrayHeapAllocator@@@BSNavmeshGrid@@AEBAXAEBVNiPoint3@@0AEAV?$BSTArray@GVBSTArrayHeapAllocator@@@@@Z",
 "?BSNavmeshGrid_DoGetTriangleDataForAABB_2@f4m_14250c520@@YAXXZ": "??$DoGetTriangleDataForAABB@VBSScrapArrayAllocator@@@BSNavmeshGrid@@AEBAXAEBVNiPoint3@@0AEAV?$BSTArray@GVBSScrapArrayAllocator@@@@@Z",
-"?BSNavmeshGrid_GetGridPosition@GridMap_14250c920@f4m_14250c920@@QEBA?AUVec3_14250c920@2@II@Z": "?GetGridPosition@BSNavmeshGrid@@QEAA?AVNiPoint3@@II@Z",
 "?BSNavmeshGrid_GetTriangleDataForAABB@f4m_14250c510@@YAXXZ": "?GetTriangleDataForAABB@BSNavmeshGrid@@QEBAXAEBVNiPoint3@@0AEAV?$BSTArray@GVBSTArrayHeapAllocator@@@@@Z",
 "?BSNavmeshGrid_GetTriangleDataForAABB_2@f4m_14250c520@@YAXXZ": "?GetTriangleDataForAABB@BSNavmeshGrid@@QEBAXAEBVNiPoint3@@0AEAV?$BSScrapArray@G@@@Z",
 "?BSNavmeshGrid_IsTriangleInGridCell@f4m_14250c8c0@@YA_NPEAVBSNavmeshGrid@1@GI@Z": "?IsTriangleInGridCell@BSNavmeshGrid@@QEBA_NGI@Z",

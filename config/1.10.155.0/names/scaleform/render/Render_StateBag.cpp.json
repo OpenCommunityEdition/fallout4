@@ -1,7 +1,5 @@
 {
 "2": {
-"?DAT_142ec9510@f4m_1421cb720@@3PAEA": "??_7Interface@StateData@Render@Scaleform@@6B@",
-"?DAT_142ec9510@f4m_1421cb800@@3PEAXEA": "??_7Interface@StateData@Render@Scaleform@@6B@",
 "?GetAt@StateBag@Render@Scaleform@f4m_1421cb850@@QEBAAEBVState@234@_K@Z": "?GetAt@StateBag@Render@Scaleform@@QEBAAEBVState@23@_K@Z",
 "?GetState@StateBag@Render@Scaleform@f4m_1421cb880@@QEBAPEBVState@234@W4StateType@234@@Z": "?GetState@StateBag@Render@Scaleform@@QEBAPEBVState@23@W4StateType@23@@Z",
 "?Release@ArrayData@StateData@Render@Scaleform@f4m_1421cb9e0@@QEAAX_K@Z": "?Release@ArrayData@StateData@Render@Scaleform@@QEAAX_K@Z",
@@ -9,11 +7,9 @@
 "?Release@ArrayData@StateData@Render@Scaleform@f4m_1421cc050@@QEAAX_K@Z": "?Release@ArrayData@StateData@Render@Scaleform@@QEAAX_K@Z",
 "?ReleaseNodes@StateBag@Render@Scaleform@f4m_1421cb960@@QEBAXXZ": "?ReleaseNodes@StateBag@Render@Scaleform@@QEBAXXZ",
 "?RemoveState@StateBag@Render@Scaleform@f4m_1421cb9e0@@QEAA_NW4StateType@234@@Z": "?RemoveState@StateBag@Render@Scaleform@@QEAA_NW4StateType@23@@Z",
-"?Render_Render_States_ForceLinkClass_ctor@f4m_1421cb740@@YAPEAXPEAX@Z": "??0Render_States_ForceLinkClass@Render@Scaleform@@QEAA@XZ",
 "?Render_StateBag_allocData@f4m_1421cb760@@YA_K_K000@Z": "?allocData@StateBag@Render@Scaleform@@IEAAPEAUArrayData@StateData@23@PEAVState@23@_K1@Z",
 "?Render_StateBag_copyArrayAddRef@f4m_1421cbff0@@YAXPEAUDestPair_1421cbff0@1@PEAUSrcPair_1421cbff0@1@_K@Z": "?copyArrayAddRef@StateBag@Render@Scaleform@@KAXPEAVState@23@0_K@Z",
 "?Render_StateBag_ctor@f4m_1421cb760@@YAPEA_KPEA_K0@Z": "??0StateBag@Render@Scaleform@@QEAA@AEBV012@@Z",
-"?Render_StateData_InitDefaultStates_ForceLink@f4m_1421cb740@@YAXPEAX@Z": "?InitDefaultStates_ForceLink@StateData@Render@Scaleform@@SAXXZ",
 "?Render_StateData_InitDefaultStates_ForceLink@f4m_142b1ae40@@YAXXZ": "?InitDefaultStates_ForceLink@StateData@Render@Scaleform@@SAXXZ",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cb8f0@@3PEAUAllocator@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421cbb90@@3PEAVIMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
@@ -22,10 +18,7 @@
 "?StateData_ArrayData_GetStates@Obj_1421cb8e0@f4m_1421cb8e0@@QEAAPEAXXZ": "?GetStates@ArrayData@StateData@Render@Scaleform@@QEAAPEAVState@34@XZ",
 "?StateData_ArrayData_Release@ArrayData@StateData@Render@Scaleform@f4m_1421cbb90@@QEAAX_K@Z": "?Release@ArrayData@StateData@Render@Scaleform@@QEAAX_K@Z",
 "?StateData_ArrayData_Release@f4m_1421cb8f0@@YAXPEAUStateData@1@_K@Z": "?Release@ArrayData@StateData@Render@Scaleform@@QEAAX_K@Z",
-"?StateData_Interface_ctor@f4m_1421cb720@@YAPEA_KPEA_KH@Z": "??0Interface@StateData@Render@Scaleform@@QEAA@W4StateType@23@@Z",
-"?StateData_Interface_scalar_deleting_destructor@f4m_1421cb800@@YAPEAUUnkObject@1@PEAU21@E@Z": "??_EInterface@StateData@Render@Scaleform@@UEAAPEAXI@Z",
 "?StateType_Interfaces@Render@Scaleform@f4m_1421cb9e0@@3PAPEAVInterface@StateData@123@A": "StateType_Interfaces",
-"?StateType_Interfaces@f4m_1421cb720@@3PAEA": "StateType_Interfaces",
 "?StateType_Interfaces@f4m_1421cb880@@3PA_KA": "StateType_Interfaces",
 "?allocData2@StateBag@Render@Scaleform@f4m_1421cbdf0@@IEAAPEAUArrayData@StateData@234@PEAVState@234@_K01@Z": "?allocData2@StateBag@Render@Scaleform@@IEAAPEAUArrayData@StateData@23@PEAVState@23@_K01@Z",
 "?allocData@StateBag@Render@Scaleform@f4m_1421cb9e0@@IEAAPEAUArrayData@StateData@234@PEAVState@234@_K1@Z": "?allocData@StateBag@Render@Scaleform@@IEAAPEAUArrayData@StateData@23@PEAVState@23@_K1@Z",
@@ -33,7 +26,6 @@
 "?allocData@StateBag@Render@Scaleform@f4m_1421cbe90@@IEAAPEAUArrayData@StateData@234@PEAVState@234@_K1@Z": "?allocData@StateBag@Render@Scaleform@@IEAAPEAUArrayData@StateData@23@PEAVState@23@_K1@Z",
 "?assignBag@StateData@Render@Scaleform@f4m_1421cbf50@@IEAAXAEBU1234@@Z": "?assignBag@StateData@Render@Scaleform@@IEAAXAEBV123@@Z",
 "?destroyBag_NotEmpty@StateData@Render@Scaleform@f4m_1421cc050@@IEAAXXZ": "?destroyBag_NotEmpty@StateData@Render@Scaleform@@IEAAXXZ",
-"?op_delete@f4m_1421cb800@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 }
 }

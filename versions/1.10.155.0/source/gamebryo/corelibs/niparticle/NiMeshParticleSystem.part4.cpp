@@ -77,97 +77,6 @@ NiObject* NiMeshParticleSystem::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace f4m_141c61230
 
-// @f4 0x141c61320
-// NiMeshParticleSystem::CopyMembers   nimeshparticlesystem.cpp:211
-namespace f4m_141c61330 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x1a0];
-	unsigned int u1a0;
-	unsigned char u1a4;
-};
-
-struct Arg1
-{
-	char pad00[0x1a0];
-	unsigned int u1a0;
-	unsigned char u1a4;
-};
-
-void NiParticleSystem_CopyMembers();
-
-void NiMeshParticleSystem_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiParticleSystem_CopyMembers();
-	apArg1->u1a0 = apThis->u1a0;
-	unsigned char v0 = apThis->u1a4;
-	apArg1->u1a4 = (unsigned char)v0;
-}
-}   // namespace f4m_141c61330
-
-// @f4 0x141c61360
-// NiMeshParticleSystem::LoadBinary   nimeshparticlesystem.cpp:225
-namespace f4m_141c61370 {
-void NiParticleSystem_LoadBinary();
-
-void NiMeshParticleSystem_LoadBinary(void)
-{
-    NiParticleSystem_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c61370
-
-// @f4 0x141c61370
-// NiMeshParticleSystem::LinkObject   nimeshparticlesystem.cpp:230
-namespace f4m_141c61380 {
-void NiParticleSystem_LinkObject();
-
-void NiMeshParticleSystem_LinkObject(void)
-{
-    NiParticleSystem_LinkObject();
-    return;
-}
-}   // namespace f4m_141c61380
-
-// @f4 0x141c61380
-// NiMeshParticleSystem::RegisterStreamables   nimeshparticlesystem.cpp:235
-namespace f4m_141c61390 {
-void NiParticleSystem_RegisterStreamables();
-
-void NiMeshParticleSystem_RegisterStreamables(void)
-{
-    NiParticleSystem_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c61390
-
-// @f4 0x141c61390
-// NiMeshParticleSystem::SaveBinary   nimeshparticlesystem.cpp:240
-namespace f4m_141c613a0 {
-void NiParticleSystem_SaveBinary();
-
-void NiMeshParticleSystem_SaveBinary(void)
-{
-    NiParticleSystem_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c613a0
-
-// @f4 0x141c613a0
-// NiMeshParticleSystem::IsEqual   nimeshparticlesystem.cpp:245
-namespace f4m_141c613b0 {
-void NiParticleSystem_IsEqual();
-
-void NiMeshParticleSystem_IsEqual(void)
-{
-    NiParticleSystem_IsEqual();
-    return;
-}
-}   // namespace f4m_141c613b0
-
 // @f4 0x141c61470
 // NiMeshParticleSystem::NiMeshParticleSystem   nimeshparticlesystem.cpp:37
 namespace f4m_141c61480 {
@@ -495,29 +404,6 @@ uint64_t NiMeshParticleSystem_SetSelectiveUpdateFlags(uint64_t arg1, uint64_t ar
 }
 }   // namespace f4m_141c61760
 
-// @f4 0x141c617c0
-// NiMeshParticleSystem::NiMeshParticleSystem   nimeshparticlesystem.cpp:43
-namespace f4m_141c617d0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x198];
-	unsigned int u1a0;
-	unsigned char u1a4;
-};
-extern void* DAT_142e26768[];
-void NiParticleSystem_ctor_2(Object* apThis);
-
-Object* NiMeshParticleSystem_ctor_2(Object* apThis)
-{
-	NiParticleSystem_ctor_2(apThis);
-	apThis->pVtable = DAT_142e26768;
-	apThis->u1a0 = 0;
-	apThis->u1a4 = 1;
-	return apThis;
-}
-}   // namespace f4m_141c617d0
-
 // @f4 0x141c61800
 // NiMeshParticleSystem::UpdateWorldData   nimeshparticlesystem.cpp:169
 namespace f4m_141c61810 {
@@ -679,53 +565,6 @@ float NiMeshParticleSystem_UpdateWorldBound(uint64_t arg1)
     return value5;
 }
 }   // namespace f4m_141c61920
-
-// @f4 0x141c61970
-// CreateNS_NiMeshParticleSystem::Create   nimeshparticlesystem.cpp:222
-namespace f4m_141c61980 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiMeshParticleSystem_CreateObject();
-
-void CreateNS_NiMeshParticleSystem_Create(void)
-{
-    NiMeshParticleSystem_CreateObject();
-    return;
-}
-}   // namespace f4m_141c61980
-
-// @f4 0x141c619b0
-// NiMeshParticleSystem::`scalar deleting destructor'
-namespace f4m_141c619c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x170];
-    unsigned char m170; // +0x170
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* NiParticles_dtor(void*);
-void* NiTPointerListBase_RemoveAll(void*, int);
-
-void* NiMeshParticleSystem_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    NiTPointerListBase_RemoveAll(&apArg1->m170, apArg2);
-    NiParticles_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c619c0
 
 // @f4 0x142af2650
 // `dynamic initializer for 'NiMeshParticleSystem::ms_RTTI''   nimeshparticlesystem.cpp:28

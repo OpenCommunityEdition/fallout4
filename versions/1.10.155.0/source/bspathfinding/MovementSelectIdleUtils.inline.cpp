@@ -3,11 +3,13 @@
 class __declspec(dllexport) IMovementQueryPathFollowing;
 struct __declspec(dllexport) ISelectIdleFilter;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstobjectarena.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/idleselectionmovementdata.h"
 #include "bspathfinding/imovementquerypathfollowing.h"
 #include "bspathfinding/imovementselectidle.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bsfixedstring.h"
 
 template bool BSPathingStreamRead::Read<BSFixedString>(BSFixedString &);

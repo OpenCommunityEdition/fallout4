@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IStateMachineCallbackSingleton;
 
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bsstatemachinecallbacksingleton.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "havok/source/behavior/behavior/statemachine/istatemachinecallbacksingleton.h"
 
 template BSTSingletonSDM<BSStateMachineCallbackSingleton, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();

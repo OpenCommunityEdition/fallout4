@@ -1683,18 +1683,6 @@ BSTextureArray::MasterTexture::MasterTexture(const Info &arInfo)
 }
 }   // namespace f4m_141ce7cb0
 
-// @f4 0x141ce8390
-// BSTextureArray::PagerType::PagerType   bstexturearray.cpp:61
-namespace f4m_141ce83a0 {
-void BSBTreeFile_MemoryPager_ctor(void*, int, int);
-
-void* BSTextureArray_PagerType_ctor(void* apArg1)
-{
-    BSBTreeFile_MemoryPager_ctor(apArg1, 0, 0x800);
-    return apArg1;
-}
-}   // namespace f4m_141ce83a0
-
 // @f4 0x141ce8430
 // BSScrapArray<BSTextureArray::MasterTexture *>::~BSScrapArray<BSTextureArray::MasterTexture *>
 namespace f4m_141ce8440 {

@@ -5,6 +5,7 @@ class __declspec(dllexport) hkbHandIkControlsModifier;
 
 #include "havok/behavior/behavior/modifier/handik/hkbhandikcontroldata.h"
 #include "havok/behavior/behavior/modifier/handik/hkbhandikcontrolsmodifier.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkEnum<hkbHandIkControlData::HandleChangeMode, signed char>::hkEnum();

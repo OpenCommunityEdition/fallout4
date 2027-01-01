@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMeshSearchLOS.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) PathingRequestLOS;
 class __declspec(dllexport) BSPathingLOSGridMap;
+class __declspec(dllexport) PathingRequestLOS;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/astarsearch.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
@@ -11,6 +13,7 @@ class __declspec(dllexport) BSPathingLOSGridMap;
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bspathinglosgridmap.h"
 #include "bspathfinding/bspathinglosmap.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/pathfinding/searches/pathingrequestlos.h"

@@ -9,18 +9,6 @@
 #include "BSSpinLock.h"
 #include <string.h>
 
-// @f4 0x140630af0
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_140630b00 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_140630b00
-
 // @f4 0x140630bc0
 // FOCollisionListener::FOCollisionListener   focollisionlistener.cpp:57
 namespace f4m_140630bd0 {
@@ -637,40 +625,6 @@ void Owner_1406313c0::FOCollisionListener_ReportProjectileImpact(Actor_1406313c0
 }
 }   // namespace f4m_1406313c0
 
-// @f4 0x140631420
-// FOCollisionListener::StoreObjectDamage   focollisionlistener.cpp:98
-namespace f4m_140631430 {
-// src: PC_PDB_2019 0x140631430
-// FOCollisionListener::StoreObjectDamage: a collision fast enough to do damage records it for both sides (each
-// body/reference as the one hit by the other).
-
-extern float DAT_143727fc8;  // minimum projected speed for collision damage (500)
-
-class bhkNPCollisionObject;
-class TESObjectREFR;
-
-class FOCollisionListener
-{
-protected:
-    void StoreObjectDamage(float afProjectedVelocity, bhkNPCollisionObject* apBodyA, bhkNPCollisionObject* apBodyB,
-                           TESObjectREFR* apRefA, TESObjectREFR* apRefB);
-    void StoreObjectDamageHelper(float afProjectedVelocity, bhkNPCollisionObject* apBodyA,
-                                 bhkNPCollisionObject* apBodyB, TESObjectREFR* apRefA, TESObjectREFR* apRefB);
-};
-
-void FOCollisionListener::StoreObjectDamage(float afProjectedVelocity, bhkNPCollisionObject* apBodyA,
-                                            bhkNPCollisionObject* apBodyB, TESObjectREFR* apRefA,
-                                            TESObjectREFR* apRefB)
-{
-    const float fSpeed = afProjectedVelocity < 0 ? -afProjectedVelocity : afProjectedVelocity;
-    if (fSpeed >= DAT_143727fc8)
-    {
-        StoreObjectDamageHelper(fSpeed, apBodyA, apBodyB, apRefA, apRefB);
-        StoreObjectDamageHelper(fSpeed, apBodyB, apBodyA, apRefB, apRefA);
-    }
-}
-}   // namespace f4m_140631430
-
 // @f4 0x140631610
 // FOCollisionListener::ObjectDamageImpactData::~ObjectDamageImpactData   focollisionlistener.cpp:52
 namespace f4m_140631620 {
@@ -710,51 +664,6 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t arg1)
     return;
 }
 }   // namespace f4m_140631620
-
-// @f4 0x140631660
-// <lambda_744f803c034d411d3a332a112eb3ab3f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140631670 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_744f803c_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140631670
-
-// @f4 0x140631770
-// <lambda_0c4ab59ecbca5bf4905c0ac1e8ca377e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140631780 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_0c4ab59e_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140631780
-
-// @f4 0x140631790
-// <lambda_0c4ab59ecbca5bf4905c0ac1e8ca377e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406317a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_0c4ab59e(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406317a0
 
 // @f4 0x1406319c0
 // BSTArray<FOCollisionListener::ObjectDamageImpactData,BSTArrayHeapAllocator>::~BSTArray<FOCollisionListener::ObjectDamageImpactData,BSTArrayHeapAllocator>   bstarray.inl:155
@@ -1090,69 +999,3 @@ uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t arg1)
     return value5;
 }
 }   // namespace f4m_140631e30
-
-// @f4 0x1429d9040
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d9050 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d9050
-
-// @f4 0x1429d90a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d90b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d90b0
-
-// @f4 0x1429d9190
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d91a0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db604;
-extern float DAT_1459db608;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db604 = fBS2HkScaleSC_f;
-	DAT_1459db608 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d91a0
-
-// @f4 0x1429d91c0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d91d0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db5f4;
-extern float DAT_1459db5f8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db5f4 = fHk2BSScaleSC;
-	DAT_1459db5f8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d91d0
-
-// @f4 0x142b70130
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b70140 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b70140

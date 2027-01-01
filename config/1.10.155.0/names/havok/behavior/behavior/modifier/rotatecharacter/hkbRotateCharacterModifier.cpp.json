@@ -11,7 +11,6 @@
 "?DAT_142ea06e8@f4m_141ef26b0@@3PAEA": "??_7hkbRotateCharacterModifier@@6B@",
 "?hkMemoryRouter_s_memoryRouter@f4m_141ef27a0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbNode_ctor@f4m_141ef26b0@@YAXPEAXH@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
-"?hkbRotateCharacterModifier_activate@f4m_141ef2760@@YAXPEAUObject@1@@Z": "?activate@hkbRotateCharacterModifier@@UEAAXAEBVhkbContext@@@Z",
 "?hkbRotateCharacterModifier_cloneNode@f4m_141ef27a0@@YAX_K@Z": "?cloneNode@hkbRotateCharacterModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?hkbRotateCharacterModifier_ctor@f4m_141ef26b0@@YAPEAXPEIAUObject@1@@Z": "??0hkbRotateCharacterModifier@@QEAA@XZ",
 "?hkbRotateCharacterModifier_ctor_2@f4m_141ef27a0@@YAX_K0@Z": "??0hkbRotateCharacterModifier@@QEAA@AEBV0@@Z",
@@ -19,7 +18,6 @@
 "?modifyInternal@hkbRotateCharacterModifierUtils@f4m_141ef27f0@@SAXAEAVhkbRotateCharacterModifier@2@AEBVhkQsTransformf@2@AEBVhkVector4f@2@AEAV42@M@Z": "?modifyInternal@hkbRotateCharacterModifierUtils@@SAXAEAVhkbRotateCharacterModifier@@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV3@M@Z",
 "?predictiveModify@Mod@f4m_141ef2840@@QEAAXAEBUCtx@2@AEAUOut@2@M@Z": "?predictiveModify@hkbRotateCharacterModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@M@Z",
 "?target_141ef2950@f4m_141ef2950@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbRotateCharacterModifier@@UEAAPEAXI@Z",
-"?update@hkbRotateCharacterModifier@f4m_141ef2770@@UEAAXAEBVhkbContext@2@M@Z": "?update@hkbRotateCharacterModifier@@UEAAXAEBVhkbContext@@M@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbNode_dtor": "??1hkbNode@@UEAA@XZ",
 "hkbRotateCharacterModifierUtils_modifyInternal": "?modifyInternal@hkbRotateCharacterModifierUtils@@SAXAEAVhkbRotateCharacterModifier@@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV3@M@Z"

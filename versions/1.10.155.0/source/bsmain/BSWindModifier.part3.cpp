@@ -72,34 +72,6 @@ BSWindModifier* BSWindModifier::CreateClone(NiCloningProcess& process)
 }
 }   // namespace f4m_141cbb870
 
-// @f4 0x141cbb900
-// BSWindModifier::CopyMembers   bswindmodifier.cpp:97
-namespace f4m_141cbb910 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned int u30;
-};
-
-struct Arg1
-{
-	char pad00[0x30];
-	unsigned int u30;
-};
-
-void NiPSysModifier_CopyMembers();
-
-void BSWindModifier_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_CopyMembers();
-	unsigned int v0 = apThis->u30;
-	apArg1->u30 = v0;
-}
-}   // namespace f4m_141cbb910
-
 // @f4 0x141cbb930
 // BSWindModifier::LoadBinary   bswindmodifier.cpp:126
 namespace f4m_141cbb940 {
@@ -138,30 +110,6 @@ void Record::BSWindModifier_LoadBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 }   // namespace f4m_141cbb940
-
-// @f4 0x141cbb980
-// BSWindModifier::LinkObject   bswindmodifier.cpp:137
-namespace f4m_141cbb990 {
-void NiPSysModifier_LinkObject();
-
-void BSWindModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141cbb990
-
-// @f4 0x141cbb990
-// BSWindModifier::RegisterStreamables   bswindmodifier.cpp:147
-namespace f4m_141cbb9a0 {
-void NiPSysModifier_RegisterStreamables();
-
-void BSWindModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cbb9a0
 
 // @f4 0x141cbb9a0
 // BSWindModifier::SaveBinary   bswindmodifier.cpp:156
@@ -241,30 +189,6 @@ Result1* BSWindModifier_CreateObject()
 	return r1;
 }
 }   // namespace f4m_141cbba50
-
-// @f4 0x141cbbac0
-// BSWindModifier::BSWindModifier   bswindmodifier.cpp:37
-namespace f4m_141cbbad0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned int u18;
-	char pad1c[0x14];
-	unsigned int u30;
-};
-extern void* DAT_142e2f118[];
-void NiPSysModifier_ctor(Object* apThis);
-
-Object* BSWindModifier_ctor(Object* apThis)
-{
-	NiPSysModifier_ctor(apThis);
-	apThis->pVtable = DAT_142e2f118;
-	apThis->u30 = 0x3f800000;
-	apThis->u18 = 0xfa0;
-	return apThis;
-}
-}   // namespace f4m_141cbbad0
 
 // @f4 0x141cbbb00
 // BSWindModifier::SetWind   bswindmodifier.cpp:190
@@ -377,42 +301,6 @@ bool Update(BSWindModifier* modifier, float time, ParticleData* data)
     return true;
 }
 }   // namespace f4m_141cbbba0
-
-// @f4 0x141cbbc20
-// CreateNS_BSWindModifier::Create   bswindmodifier.cpp:119
-namespace f4m_141cbbc30 {
-void BSWindModifier_CreateObject();
-
-void CreateNS_BSWindModifier_Create(void)
-{
-    BSWindModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141cbbc30
-
-// @f4 0x141cbbc40
-// BSWindModifier::`scalar deleting destructor'
-namespace f4m_141cbbc50 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* BSWindModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cbbc50
 
 // @f4 0x142af4760
 // `dynamic initializer for 'BSWindModifier::WindDir''   bswindmodifier.cpp:30

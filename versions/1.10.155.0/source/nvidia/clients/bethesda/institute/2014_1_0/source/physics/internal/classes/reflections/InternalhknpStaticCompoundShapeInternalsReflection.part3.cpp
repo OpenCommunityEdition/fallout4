@@ -1075,65 +1075,6 @@ void hknpClosestPointFuncs_getClosestPointsFlipped(
 }
 }   // namespace f4m_141e10360
 
-// @f4 0x141e104d0
-// hknpStaticCompoundShapeInternals::hknpStaticCompoundShapeInternals   hknpstaticcompoundshapeinternals.h:33
-namespace f4m_141e104e0 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void hknpStaticCompoundShape_ctor(ConstructedObject* object);
-
-extern const char DAT_142e97908;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* hknpStaticCompoundShapeInternals_ctor(ConstructedObject* object)
-{
-    hknpStaticCompoundShape_ctor(object);
-    object->vtable = &DAT_142e97908;
-    return object;
-}
-}   // namespace f4m_141e104e0
-
-// @f4 0x141e10590
-// hknpStaticCompoundShapeInternals::`scalar deleting destructor'
-namespace f4m_141e105a0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpStaticCompoundShape_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141e105a0(hkObj* self, uint32_t flags) {
-    hknpStaticCompoundShape_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xd0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141e105a0
-
 // @f4 0x142b13770
 // `dynamic initializer for 'hknpStaticCompoundShapeInternalsClass''   internalhknpstaticcompoundshapeinternalsreflection.cpp:57
 namespace f4m_142b13780 {

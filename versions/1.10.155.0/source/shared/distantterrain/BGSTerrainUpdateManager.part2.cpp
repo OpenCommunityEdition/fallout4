@@ -1,54 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x1407c8ed0
-// BGSQueuedObjectDowngrade::BGSQueuedObjectDowngrade   bgsterrainupdatemanager.cpp:566
-namespace f4m_1407c8ee0 {
-class BGSTerrainNode
-{
-public:
-    char pad00[0x40];
-    uint32_t uiNodeState;   // 0x40
-    uint32_t uiNodeNumber;  // 0x44
-    short sBaseCellX;       // 0x48
-    short sBaseCellY;       // 0x4a
-    char pad4c[4];
-};
-
-struct BlockHandle { BlockHandle() : p(0) {} void* p; };
-int BGSBtoDB_Request(BlockHandle& h, BGSTerrainNode* n, int level, short x, short y);
-
-class BGSQueuedTerrainUpdate
-{
-public:
-    BGSQueuedTerrainUpdate() : bDone(false) {}
-    virtual ~BGSQueuedTerrainUpdate();
-    virtual void Run();
-
-    BGSTerrainNode* pNode;  // 0x08
-    uint32_t eState;        // 0x10
-    bool bDone;             // 0x14
-};
-
-class BGSQueuedObjectDowngrade : public BGSQueuedTerrainUpdate
-{
-public:
-    BGSQueuedObjectDowngrade(BGSTerrainNode* apNode);
-    virtual ~BGSQueuedObjectDowngrade();
-    virtual void Run();
-
-    BlockHandle NewBlock;   // 0x18
-};
-
-// src: PC_PDB_2019 0x1407c8ee0
-BGSQueuedObjectDowngrade::BGSQueuedObjectDowngrade(BGSTerrainNode* apNode)
-{
-    eState = 2;
-    pNode = apNode;
-    BGSBtoDB_Request(NewBlock, apNode, (apNode->uiNodeState >> 21) & 0x3fc, apNode->sBaseCellX, apNode->sBaseCellY);
-}
-}   // namespace f4m_1407c8ee0
-
 // @f4 0x1407c96a0
 // BGSTerrainUpdateManager::RequestObjectExistence   bgsterrainupdatemanager.cpp:131
 namespace f4m_1407c96b0 {

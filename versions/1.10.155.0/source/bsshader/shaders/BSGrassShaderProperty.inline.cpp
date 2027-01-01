@@ -3,6 +3,8 @@
 class __declspec(dllexport) BSGrassShaderProperty;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/shaders/bsgrassshaderproperty.h"
 

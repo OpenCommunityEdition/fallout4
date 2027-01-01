@@ -5,6 +5,7 @@ class __declspec(dllexport) IDebugText;
 class __declspec(dllexport) DebugText;
 
 #include "bscore/bstarray.h"
+#include "bsmain/setting.h"
 #include "bsmenu/debugtext.h"
 #include "bsmenu/debugtext.local.h"
 #include "bsmenu/idebugtext.h"
@@ -16,7 +17,6 @@ class __declspec(dllexport) DebugText;
 #ifdef BETAVERSION
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_context.h"
-#include "scaleform/src/gfx/gfx_drawtext.h"
 #endif
 
 template void BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::ConstructItems<DebugText::sPrintData *const &>(unsigned int, unsigned int, DebugText::sPrintData *const &);
@@ -56,10 +56,8 @@ template BSTArrayIterator<DebugText::sPrintData *> BSTArray<DebugText::sPrintDat
 #ifdef BETAVERSION
 template Scaleform::Render::Point<float>::Point(float, float);
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::Ptr(Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData> const &);
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::Ptr();
+template Scaleform::Render::Rect<float>::Rect();
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::~Ptr();
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::~Ptr();
-template Scaleform::GFx::DrawTextManager * Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator->() const;
 template void Scaleform::Render::Point<float>::SetPoint(float, float);
 template void Scaleform::Render::Rect<float>::SetRect(float, float, float, float);
 template Scaleform::Render::Point<float> Scaleform::Render::Rect<float>::TopLeft() const;

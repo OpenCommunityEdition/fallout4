@@ -621,155 +621,6 @@ void BarrierProjectile::BarrierProjectile_SaveGame(SaveBuffer* buffer)
 }
 }   // namespace f4m_140fa3430
 
-// @f4 0x140fa3480
-// BarrierProjectile::LoadGame   barrierprojectile.cpp:113
-namespace f4m_140fa3490 {
-// Loads a barrier projectile from a save: the projectile's own state, then its width.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class BGSLoadFormBuffer
-{
-public:
-    void BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-};
-
-// src: RTTI (Projectile)
-class Projectile
-{
-public:
-    void Projectile_LoadGame(BGSLoadFormBuffer* buffer);   // Projectile::LoadGame, the base class's own
-
-    unsigned char unknown000[0x270];
-};
-
-// src: RTTI (BarrierProjectile); width after CommonLibF4 Projectiles.h.
-class BarrierProjectile : public Projectile
-{
-public:
-    void BarrierProjectile_LoadGame(BGSLoadFormBuffer* buffer);
-
-    float width;
-};
-
-void BarrierProjectile::BarrierProjectile_LoadGame(BGSLoadFormBuffer* buffer)
-{
-    Projectile::Projectile_LoadGame(buffer);
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&width, sizeof(width), sizeof(width));
-}
-}   // namespace f4m_140fa3490
-
-// @f4 0x140fa34c0
-// BarrierProjectile::InitLoadGame   barrierprojectile.cpp:122
-namespace f4m_140fa34d0 {
-void Projectile_InitLoadGame();
-
-void BarrierProjectile_InitLoadGame(void)
-{
-    Projectile_InitLoadGame();
-    return;
-}
-}   // namespace f4m_140fa34d0
-
-// @f4 0x140fa34d0
-// BarrierProjectile::FinishLoadGame   barrierprojectile.cpp:129
-namespace f4m_140fa34e0 {
-void Projectile_FinishLoadGame();
-
-void BarrierProjectile_FinishLoadGame(void)
-{
-    Projectile_FinishLoadGame();
-    return;
-}
-}   // namespace f4m_140fa34e0
-
-// @f4 0x140fa34e0
-// BarrierProjectile::Revert   barrierprojectile.cpp:136
-namespace f4m_140fa34f0 {
-// Reverts a barrier projectile: the projectile's own revert, then its width goes back to zero.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-class BGSLoadFormBuffer;
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (Projectile)
-class Projectile
-{
-public:
-    void Projectile_Revert(BGSLoadFormBuffer* buffer);   // Projectile::Revert, the base class's own
-
-    unsigned char unknown000[0x270];
-};
-
-// src: RTTI (BarrierProjectile); width after CommonLibF4 Projectiles.h.
-class BarrierProjectile : public Projectile
-{
-public:
-    void BarrierProjectile_Revert(BGSLoadFormBuffer* buffer);
-
-    float width;
-};
-
-void BarrierProjectile::BarrierProjectile_Revert(BGSLoadFormBuffer* buffer)
-{
-    Projectile::Projectile_Revert(buffer);
-    width = 0.0f;
-}
-}   // namespace f4m_140fa34f0
-
-// @f4 0x140fa3690
-// BarrierProjectile::GetKillOnCollision   barrierprojectile.cpp:88
-namespace f4m_140fa36a0 {
-class BarrierProjectile;
-
-bool BarrierProjectile_GetKillOnCollision(const BarrierProjectile*)
-{
-    return false;
-}
-}   // namespace f4m_140fa36a0
-
-// @f4 0x140fa3730
-// <lambda_2d5b3189d2bd4de79efe450e51cbd405>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140fa3740 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_2d5b3189_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140fa3740
-
-// @f4 0x140fa3910
-// <lambda_5fdb248f6a147f0bf25f534e65244b47>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140fa3920 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5fdb248f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140fa3920
-
-// @f4 0x140fa3930
-// <lambda_5fdb248f6a147f0bf25f534e65244b47>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140fa3940 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_5fdb248f(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140fa3940
-
 // @f4 0x140fa3a50
 // <lambda_5aabf553b789304a273083c7bfa01275>::operator()   niobjectnet.h:127
 namespace f4m_140fa3a60 {
@@ -926,65 +777,6 @@ void* ScalarDeletingDestructor(BarrierProjectile* object, unsigned int flags)
 }
 }   // namespace f4m_140fa3df0
 
-// @f4 0x140fa3fa0
-// BarrierProjectile::IsBarrierProjectile   barrierprojectile.cpp:82
-namespace f4m_140fa3fb0 {
-class BarrierProjectile;
-
-bool BarrierProjectile_IsBarrierProjectile(const BarrierProjectile*)
-{
-    return true;
-}
-}   // namespace f4m_140fa3fb0
-
-// @f4 0x140fa4050
-// Projectile::RemoveImpacts   projectile.h:640
-namespace f4m_140fa4060 {
-void Projectile_ImpactData_dtor(uint64_t);
-
-void Projectile_RemoveImpacts(int64_t argument1)
-
-
-
-{
-
-  int64_t value1;
-
-  uint64_t value2;
-
-  
-
-  value1 = *(int64_t *)(argument1 + 0x110);
-
-  if (value1 != 0) {
-
-    if (*(uint32_t *)(argument1 + 0x120) != 0) {
-
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x120);
-
-      do {
-
-        Projectile_ImpactData_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x60;
-
-        value2 = value2 - 1;
-
-      } while (value2 != 0);
-
-    }
-
-    *(uint32_t *)(argument1 + 0x120) = 0;
-
-  }
-
-  *(uint64_t *)(argument1 + 0x260) = *(uint64_t *)(argument1 + 0x260) & 0xffffff7fffbfffff;
-
-  return;
-
-}
-}   // namespace f4m_140fa4060
-
 // @f4 0x142ab4740
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142ab4750 {
@@ -1018,18 +810,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ab4780
 
-// @f4 0x142ab47a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ab47b0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ab47b0
-
 // @f4 0x142ab47b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142ab47c0 {
@@ -1053,53 +833,6 @@ void init_MaxKeyValue_5()
     atexit_f(destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142ab47d0
-
-// @f4 0x142ab47e0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab47f0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab47f0
-
-// @f4 0x142ab4800
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab4810 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad6bf4;
-extern float DAT_145ad6bf8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145ad6bf4 = fBS2HkScaleSC_f;
-    DAT_145ad6bf8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ab4810
-
-// @f4 0x142ab4830
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab4840 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad6be4;
-extern float DAT_145ad6be8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145ad6be4 = fHk2BSScaleSC;
-    DAT_145ad6be8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab4840
 
 // @f4 0x142be82f0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1136,16 +869,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142be8300
-
-// @f4 0x142be8370
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be8380 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be8380
 
 // @f4 0x142be8380
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

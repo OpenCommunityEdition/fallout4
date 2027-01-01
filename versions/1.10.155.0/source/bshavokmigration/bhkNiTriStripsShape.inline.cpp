@@ -10,6 +10,7 @@ class __declspec(dllexport) NiGeometryData;
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitristripsdata.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #endif
 
 template <class Function, Function pFunction>

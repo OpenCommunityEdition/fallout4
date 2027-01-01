@@ -1,6 +1,8 @@
 #include "gamebryo/corelibs/nianimation/niblendfloatinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -18,6 +20,23 @@ bool NiBlendFloatInterpolator::IsFloatValueSupported() const {
     return true;
 }
 
+bool NiBlendFloatInterpolator::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator) const {
+    return pkInterpolator->IsFloatValueSupported();
+}
+
+bool NiBlendFloatInterpolator::StoreSingleValue(float fTime, NiObjectNET *pkInterpTarget, float &fValue) {
+    float fValue2 = (m_uFlags.QFlags() & 1) != 0 ? m_fSingleTime : fTime;
+    if (fValue2 == NiBlendInterpolator::INVALID_TIME)
+        return false;
+    if (m_pkSingleInterpolator->Update(fValue2, pkInterpTarget, m_fFloatValue)) {
+        fValue = m_fFloatValue;
+        return true;
+    }
+    m_fFloatValue = NiInterpolator::INVALID_FLOAT;
+    fValue = NiInterpolator::INVALID_FLOAT;
+    return false;
+}
+
 bool NiBlendFloatInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, float &fValue) {
     bool bReturnValue = false;
     if (m_ucInterpCount == 1) {
@@ -28,6 +47,11 @@ bool NiBlendFloatInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, 
     }
     m_fLastTime = fTime;
     return bReturnValue;
+}
+
+void NiBlendFloatInterpolator::CopyMembers(NiBlendFloatInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBlendInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_fFloatValue = m_fFloatValue;
 }
 
 namespace CreateNS_NiBlendFloatInterpolator {

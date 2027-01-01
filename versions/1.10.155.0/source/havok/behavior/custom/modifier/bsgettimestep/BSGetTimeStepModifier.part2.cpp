@@ -110,48 +110,6 @@ void* AllocAndConstruct_141f67b50(void* arg) {
 }
 }   // namespace f4m_141f67b50
 
-// @f4 0x141f67b90
-// BSGetTimeStepModifier::update   bsgettimestepmodifier.cpp:56
-namespace f4m_141f67ba0 {
-// BSGetTimeStepModifier: 6 bytes, virtual function slot 8.
-// src: RTTI (type descriptor and vtable for this class)
-
-class BSGetTimeStepModifier
-{
-public:
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    float unk58;
-
-    void BSGetTimeStepModifier_update(float a, float b);
-};
-
-void BSGetTimeStepModifier::BSGetTimeStepModifier_update(float a, float b)
-{
-    unk58 = b;
-}
-}   // namespace f4m_141f67ba0
-
 // @f4 0x141f67ba0
 // BSGetTimeStepModifier::BSGetTimeStepModifier   bsgettimestepmodifier.cpp:40
 namespace f4m_141f67bb0 {

@@ -1,16 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CreationClubMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSPlatform { class __declspec(dllexport) BSSearchParams; }
 class __declspec(dllexport) FileFinder;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) CreationClubMenu;
 namespace BSPlatform { class __declspec(dllexport) BSCreation; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
-class __declspec(dllexport) BSSystemDir;
 namespace BSPlatform { class __declspec(dllexport) BSLegalDocument; }
+class __declspec(dllexport) BSSystemDir;
 class __declspec(dllexport) BSReadWriteLock;
 namespace BSPlatform { class __declspec(dllexport) BNetImage; }
 namespace BSPlatform { class __declspec(dllexport) BSBNetAccountInfo; }
-namespace BSPlatform { class __declspec(dllexport) BSSearchParams; }
 class __declspec(dllexport) BSSystemUtility;
 
 #include <functional>
@@ -19,22 +19,31 @@ class __declspec(dllexport) BSSystemUtility;
 #include <xmemory0>
 #include <xrefwrap>
 #include <xtr1common>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
 #include "bsplatform/bsbethesdaplatform.h"
 #include "bsplatform/bsbnetaccountinfo.h"
 #include "bsplatform/bslegaldocument.h"
 #include "bsplatform/bsusercontent.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bssystemdir.h"
 #include "bssystem/filefinder.h"
 #include "bssystemutilities/bssystemutility.h"
@@ -196,6 +205,7 @@ template BSTArrayIterator<CreationClub::DownloadCreationData *>::BSTArrayIterato
 template BSTArrayIterator<CreationClub::DownloadImageRequest *>::BSTArrayIterator(CreationClub::DownloadImageRequest **);
 template BSTArrayIterator<BSPlatform::BSCreation>::BSTArrayIterator(BSPlatform::BSCreation *);
 template BSTArrayIterator<BSPlatform::BSLegalDocument>::BSTArrayIterator(BSPlatform::BSLegalDocument *);
+template TMenuFactory<CreationClubMenu, g_pCreationClubMenuNameA>::TMenuFactory(void (*)());
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0>::_Callable_fun(void (*const &)(BSPlatform::BNetResult, unsigned __int64));
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0>::_Callable_fun(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0> const &);
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &), 0>::_Callable_fun(void (*const &)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &));
@@ -354,6 +364,7 @@ template void BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::Clear(boo
 template void BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template IMenu * TMenuFactory<CreationClubMenu, g_pCreationClubMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

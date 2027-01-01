@@ -647,17 +647,6 @@ void hkbPoweredRagdollControlsModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141ef1f90
 
-// @f4 0x141ef1fd0
-// hkbPoweredRagdollControlsModifier::modify   hkbpoweredragdollcontrolsmodifier.cpp:164
-namespace f4m_141ef1fe0 {
-void hkbRagdollModifierUtils_poweredRagdollControlsModifierModify(void*, void*, void*);
-
-void hkbPoweredRagdollControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
-{
-    hkbRagdollModifierUtils_poweredRagdollControlsModifierModify(apArg1, apArg3, apArg3);
-}
-}   // namespace f4m_141ef1fe0
-
 // @f4 0x141ef1fe0
 // hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier   hkbpoweredragdollcontrolsmodifier.cpp:71
 namespace f4m_141ef1ff0 {

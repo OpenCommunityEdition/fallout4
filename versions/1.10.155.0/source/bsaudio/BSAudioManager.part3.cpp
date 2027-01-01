@@ -309,30 +309,6 @@ int lambda_0d8edc28_op_call(AudioUpdate *update, unsigned index, AudioFade *&fad
 }
 }   // namespace f4m_141ad4580
 
-// @f4 0x141ae1e90
-// `anonymous namespace'::CategoryFadeDesc::CalcCurrentAtten   bsaudiomanager.cpp:487
-namespace f4m_141ae1ea0 {
-struct Range_141ae1ea0
-{
-    float unk00;
-    float low;
-    float high;
-    float current;
-    float max;
-};
-
-int64_t CategoryFadeDesc_CalcCurrentAtten(Range_141ae1ea0* range)
-{
-    if (range->current < range->max)
-    {
-        float t = range->current / range->max;
-        float v = (range->high - range->low) * t + range->low;
-        return (int64_t)v;
-    }
-    return (int64_t)range->high;
-}
-}   // namespace f4m_141ae1ea0
-
 // @f4 0x141ae41c0
 // `anonymous namespace'::FadeMessageInterface::GetAttenuationAt   bsaudiomanager.cpp:643
 namespace f4m_141ae41d0 {

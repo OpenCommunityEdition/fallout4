@@ -2,130 +2,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1401fc220
-// PowerUtils::CheckLogicGate   workshop.cpp:4047
-namespace f4m_1401fc230 {
-// Compares two values according to a comparison mode (1..6).
-int PowerUtils_CheckLogicGate(int aMode, unsigned int aValue, unsigned int aTest)
-{
-	int result = 0;
-	switch (aMode) {
-	case 1: result = aValue == aTest; break;
-	case 2: result = aTest >= 1; break;
-	case 4: result = aValue != aTest; break;
-	case 5: result = aTest == 0; break;
-	case 3: result = aTest == 1; break;
-	case 6: if (aTest == 0 || aTest == aValue) result = 1; break;
-	}
-	return result;
-}
-}   // namespace f4m_1401fc230
-
-// @f4 0x1401fc2b0
-// PowerUtils::CheckConnectionType   workshop.cpp:4084
-namespace f4m_1401fc2c0 {
-// True unless the id is set and equals the other.
-bool PowerUtils_CheckConnectionType(int id, int other)
-{
-    if (id && id == other)
-        return false;
-    return true;
-}
-}   // namespace f4m_1401fc2c0
-
-// @f4 0x1401fc2d0
-// PowerUtils::GetLogicOperation   workshop.cpp:2039
-namespace f4m_1401fc2e0 {
-struct ActorValueOwner;
-struct ActorValueOwnerTable {
-  const void *unknown00;
-  float (*GetValue)(ActorValueOwner *owner, const void *value);
-};
-struct ActorValueOwner {
-  const ActorValueOwnerTable *vtable;
-};
-extern const void *BSTSingletonImplicit_QInstance();
-// src: reasoned integer value query through the embedded actor-value owner.
-int32_t QueryEmbeddedActorValue(void *actor) {
-  if (actor) {
-    const uint8_t *definitions = static_cast<const uint8_t *>(BSTSingletonImplicit_QInstance());
-    const void *value = *reinterpret_cast<void *const *>(definitions + 0x408);
-    ActorValueOwner *owner = reinterpret_cast<ActorValueOwner *>(
-        static_cast<uint8_t *>(actor) + 0x58);
-    return static_cast<int32_t>(owner->vtable->GetValue(owner, value));
-  }
-  return 0;
-}
-}   // namespace f4m_1401fc2e0
-
-// @f4 0x1401fc350
-// PowerUtils::ItemInterruptsPower   workshop.cpp:2022
-namespace f4m_1401fc360 {
-class TESForm;
-class ActorValueInfo;
-
-class ActorValue
-{
-public:
-    char pad00[0x408];
-    ActorValueInfo* pAV1;       // 0x408
-    ActorValueInfo* pAV2;       // 0x410
-};
-
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetValue(const ActorValueInfo* apInfo);
-};
-
-class TESObjectREFR
-{
-public:
-    char pad00[0x58];
-    ActorValueOwner actorValueOwner;    // 0x58
-    char pad60[0xe0 - 0x60];
-    TESForm* pBaseForm;                 // 0xe0
-};
-
-class TESObjectACTI
-{
-public:
-    static bool IsSwitch(const TESForm* apForm);
-};
-
-class BGSOpenCloseForm
-{
-public:
-    enum OPEN_STATE { OPEN_STATE_NONE = 0, OPEN_STATE_OPEN = 1 };
-    static OPEN_STATE GetOpenState(const TESObjectREFR* apRef);
-};
-
-namespace Workshop { bool ItemNeedsRepair(const TESObjectREFR* apRef); }
-
-namespace PowerUtils {
-bool ItemIsPowerReceiver(const TESObjectREFR& arRefr);
-bool ItemInterruptsPower(TESObjectREFR& arRefr);
-}
-
-static float getPowerValue(TESObjectREFR& ref, bool first) {
-    ActorValue& values = BSTSingletonImplicit<ActorValue>::QInstance();
-    ActorValueInfo* info = first ? values.pAV1 : values.pAV2;
-    return ref.actorValueOwner.GetValue(info);
-}
-// src: PC_PDB_2019 0x1401fc360
-bool PowerUtils::ItemInterruptsPower(TESObjectREFR& arRefr) {
-    return !ItemIsPowerReceiver(arRefr) && ((TESObjectACTI::IsSwitch(arRefr.pBaseForm) && BGSOpenCloseForm::GetOpenState(&arRefr) == BGSOpenCloseForm::OPEN_STATE_OPEN) || Workshop::ItemNeedsRepair(&arRefr) || (static_cast<int>(getPowerValue(arRefr, true)) && !(getPowerValue(arRefr, false) > 0.0f)));
-}
-}   // namespace f4m_1401fc360
-
 // @f4 0x1401fc4a0
 // `anonymous namespace'::RemoveHavok   workshop.cpp:472
 namespace f4m_1401fc4b0 {
@@ -286,52 +162,6 @@ void FUN_1401fc4b0_Object::RemoveHavok_f(bool flag)
 }
 }   // namespace f4m_1401fc4b0
 
-// @f4 0x1401fc4d0
-// `anonymous namespace'::IsValidSnapPoint   workshop.cpp:485
-namespace f4m_1401fc4e0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-extern int DAT_1458e0a88;
-extern void* FixedStrings_strAttachLight;
-extern void* FixedStrings_strOriginPointString;
-extern void* FixedStrings_strRotationPointString;
-extern void* FixedStrings_strSinkMaxPointString;
-extern void* FixedStrings_strForwardCastPointString;
-extern void* FixedStrings_strWorkshopSnapPointString;
-extern void* parentNameStr;
-void* BSFixedString_ctor(void*, const char*);
-void* atexit_f(void (*)());
-void IsValidSnapPoint_2_destroy_parentNameStr();
-
-bool IsValidSnapPoint_f(Object* apArg1)
-{
-    if ((DAT_1458e0a88 & 1) == 0)
-    {
-        DAT_1458e0a88 = DAT_1458e0a88 | 1;
-        BSFixedString_ctor(&parentNameStr, "WorkshopConnectPoints");
-        atexit_f(IsValidSnapPoint_2_destroy_parentNameStr);
-    }
-    if (((((((apArg1->m0 != 0 && (void*)apArg1->m0->m10 != (void*)FixedStrings_strOriginPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strRotationPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strSinkMaxPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strForwardCastPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strWorkshopSnapPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strAttachLight) && (void*)apArg1->m0->m8 == (void*)parentNameStr)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1401fc4e0
-
 // @f4 0x1401fc570
 // `anonymous namespace'::SetVATShaderColor   workshop.cpp:560
 namespace f4m_1401fc580 {
@@ -410,16 +240,6 @@ void SetVATShaderColor_f(int aeColor)
     }
 }
 }   // namespace f4m_1401fc580
-
-// @f4 0x1401fc6d0
-// `anonymous namespace'::ClearHighlightedItem   workshop.cpp:601
-namespace f4m_1401fc6e0 {
-extern void VatsEffectControl_Disable(bool flag);
-void ClearHighlightedItem_f()
-{
-    VatsEffectControl_Disable(true);
-}
-}   // namespace f4m_1401fc6e0
 
 // @f4 0x1401fc6e0
 // `anonymous namespace'::SetHightlightedItem   workshop.cpp:607

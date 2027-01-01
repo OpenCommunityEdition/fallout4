@@ -4,19 +4,34 @@ struct __declspec(dllexport) HUDExplosiveAmmoCounterData;
 class __declspec(dllexport) PlayerAmmoCountEvent;
 struct __declspec(dllexport) PlayerAmmoCounts;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/hud/hudevents.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#include "game/ai/playercharacter.h"
+#endif
 
 template bool ConditionalSetValue<BSTValueEventSource<PlayerAmmoCountEvent>>(BSTValueEventSource<PlayerAmmoCountEvent> &, PlayerAmmoCounts const &, SetValueCondition);
 template void BSTGlobalEvent::Notify<HUDExplosiveAmmoCounterData>(HUDExplosiveAmmoCounterData const &);
@@ -52,3 +67,8 @@ template BSTArrayIterator<BSTEventSink<HUDExplosiveAmmoCounterData> *> BSTArray<
 template BSTArrayIterator<BSTEventSink<PlayerAmmoCountEvent> *> BSTArray<BSTEventSink<PlayerAmmoCountEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<HUDExplosiveAmmoCounterData> *> BSTArray<BSTEventSink<HUDExplosiveAmmoCounterData> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<PlayerAmmoCountEvent> *> BSTArray<BSTEventSink<PlayerAmmoCountEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool ConditionalClearValue<BSTValueEventSource<PlayerAmmoCountEvent>>(BSTValueEventSource<PlayerAmmoCountEvent> &, ClearValueCondition);
+template PlayerCharacter & mustDerefHelper::mustDerefT<PlayerCharacter>(PlayerCharacter *, char const *);
+#endif

@@ -1,10 +1,28 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bsstring.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgsquestinstancetext.h"
 #include "shared/tesforms/character/bgsquestinstancetext.local.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
-QuestInstanceDataCollectFunc::QuestInstanceDataCollectFunc(const TESQuest *apQuest, unsigned int auiID) : pQuest(apQuest), uiInstanceID(auiID), pData(0) {}
+extern MEM_CONTEXT etMemContextS;
+
+QuestInstanceDataCollectFunc::QuestInstanceDataCollectFunc(const TESQuest *apQuest, unsigned int auiID) : pQuest(apQuest),
+                                                           uiInstanceID(auiID), pData(0) {}
+
+BSContainer::ForEachResult QuestInstanceDataCollectFunc::operator()(const TESGlobal *apAlias) {
+    if (apAlias) {
+        AutoMemContext memContext(MC_GAME_QUESTS, true, __FILE__, __LINE__);
+        if (!pData)
+            pData = new BGSQuestInstanceText(uiInstanceID);
+        pData->AddGlobal(apAlias);
+    }
+    return BSContainer::Continue;
+}
 
 QuestInstanceTextItemFindFunc::QuestInstanceTextItemFindFunc(unsigned int auiAliasID) : uiAliasID(auiAliasID), pFound(0) {}
 
@@ -18,4 +36,25 @@ BSContainer::ForEachResult QuestInstanceTextItemFindFunc::operator()(BGSQuestIns
 
 QuestInstanceTextFindFunc::QuestInstanceTextFindFunc(unsigned int auiAliasID) : uiAliasID(auiAliasID), pForm(0) {}
 
-QuestInstanceValueFindFunc::QuestInstanceValueFindFunc(const TESGlobal *apGlobal, bool abGetValue) : pGlobal(apGlobal), fValue(0.0f), bGetValue(abGetValue), bFound(false) {}
+BSContainer::ForEachResult QuestInstanceTextFindFunc::operator()(const BGSQuestInstanceText::StringData &arData) {
+    if (arData.uiAliasID == uiAliasID) {
+        pForm = TESForm::GetFormByNumericID(arData.uiFullNameFormID);
+        return BSContainer::Stop;
+    }
+    return BSContainer::Continue;
+}
+
+QuestInstanceValueFindFunc::QuestInstanceValueFindFunc(const TESGlobal *apGlobal, bool abGetValue) : pGlobal(apGlobal), fValue(0.0f),
+                                                       bGetValue(abGetValue), bFound(false) {}
+
+void BGSQuestInstanceText::SetJournalText(unsigned short ausStage, unsigned char aucStageItem) {
+    usJournalStage = ausStage;
+    ucJournalStageItem = aucStageItem;
+}
+
+void BGSQuestInstanceText::GetJournalText(const TESQuest *apQuest, BSStringT<char, -1, DynamicMemoryManagementPol> &arOutText) const {
+    if (apQuest) {
+        apQuest->GetJournalTextForStageItem(arOutText, usJournalStage, ucJournalStageItem);
+        ParseString(arOutText, apQuest, uiID);
+    }
+}

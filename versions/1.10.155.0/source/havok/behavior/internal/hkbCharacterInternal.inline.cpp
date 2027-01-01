@@ -6,6 +6,7 @@ class __declspec(dllexport) hkbWorld;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/project/hkbprojectdata.h"
 #include "havok/source/behavior/behavior/project/hkbprojectstringdata.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"

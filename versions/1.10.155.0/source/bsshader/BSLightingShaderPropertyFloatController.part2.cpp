@@ -68,65 +68,6 @@ BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController
 }
 }   // namespace f4m_1428c4710
 
-// @f4 0x1428c47e0
-// BSLightingShaderPropertyFloatController::CopyMembers   bslightingshaderpropertyfloatcontroller.cpp:31
-namespace f4m_1428c47f0 {
-extern "C" {
-    void NiFloatInterpController_CopyMembers(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint32_t unk_field_50;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint64_t unk_field_17;
-    uint64_t unk_field_18;
-    uint64_t unk_field_19;
-    uint64_t unk_field_20;
-    uint64_t unk_field_21;
-    uint64_t unk_field_22;
-    uint64_t unk_field_23;
-    uint64_t unk_field_24;
-    uint64_t unk_field_25;
-    uint64_t unk_field_26;
-    uint64_t unk_field_27;
-    uint64_t unk_field_28;
-    uint64_t unk_field_29;
-    uint64_t unk_field_30;
-    uint64_t unk_field_31;
-    uint64_t unk_field_32;
-    uint64_t unk_field_33;
-    uint64_t unk_field_34;
-    uint64_t unk_field_35;
-    uint64_t unk_field_36;
-    uint64_t unk_field_37;
-    uint64_t unk_field_38;
-    uint64_t unk_field_39;
-    uint64_t unk_field_40;
-    uint64_t unk_field_41;
-    uint64_t unk_field_42; 
-};
-
-void BSLightingShaderPropertyFloatController_CopyMembers(TargetObject* self, TargetObject* target) {
-    NiFloatInterpController_CopyMembers(self);
-    target->unk_field_50 = self->unk_field_50;
-}
-}   // namespace f4m_1428c47f0
-
 // @f4 0x1428c4810
 // BSLightingShaderPropertyFloatController::LoadBinary   bslightingshaderpropertyfloatcontroller.cpp:44
 namespace f4m_1428c4820 {
@@ -162,36 +103,6 @@ void BSLightingShaderPropertyFloatController_LoadBinary(Source* source, Containe
     object->unknown008 += object->unknown028(&source->unknown050, 4);
 }
 }   // namespace f4m_1428c4820
-
-// @f4 0x1428c4860
-// BSLightingShaderPropertyFloatController::LinkObject   bslightingshaderpropertyfloatcontroller.cpp:56
-namespace f4m_1428c4870 {
-struct BSLightingShaderPropertyFloatController;
-struct NiStream;
-
-extern __declspec(thread) unsigned int etMemContextS;
-void NiFloatInterpController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream* stream) throw();
-
-void BSLightingShaderPropertyFloatController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream* stream) {
-    const unsigned int kShaderControllerContext = 0x1C;
-    const unsigned int previousContext = etMemContextS;
-    etMemContextS = kShaderControllerContext;
-    NiFloatInterpController_LinkObject(controller, stream);
-    etMemContextS = previousContext;
-}
-}   // namespace f4m_1428c4870
-
-// @f4 0x1428c48b0
-// BSLightingShaderPropertyFloatController::RegisterStreamables   bslightingshaderpropertyfloatcontroller.cpp:67
-namespace f4m_1428c48c0 {
-void NiFloatInterpController_RegisterStreamables();
-
-void BSLightingShaderPropertyFloatController_RegisterStreamables(void)
-{
-    NiFloatInterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_1428c48c0
 
 // @f4 0x1428c48c0
 // BSLightingShaderPropertyFloatController::SaveBinary   bslightingshaderpropertyfloatcontroller.cpp:78
@@ -231,18 +142,6 @@ void BSLightingShaderPropertyFloatController_SaveBinary(Source* object, Holder* 
     accumulator->unknown008 += amount;
 }
 }   // namespace f4m_1428c48d0
-
-// @f4 0x1428c4910
-// BSLightingShaderPropertyFloatController::IsEqual   bslightingshaderpropertyfloatcontroller.cpp:90
-namespace f4m_1428c4920 {
-void NiFloatInterpController_IsEqual();
-
-void BSLightingShaderPropertyFloatController_IsEqual(void)
-{
-    NiFloatInterpController_IsEqual();
-    return;
-}
-}   // namespace f4m_1428c4920
 
 // @f4 0x1428c4920
 // BSLightingShaderPropertyFloatController::CreateObject   bslightingshaderpropertyfloatcontroller.cpp:24
@@ -298,46 +197,6 @@ BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController
     return nullptr;
 }
 }   // namespace f4m_1428c4930
-
-// @f4 0x1428c49e0
-// BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController   bslightingshaderpropertyfloatcontroller.cpp:112
-namespace f4m_1428c49f0 {
-// The constructor of BSLightingShaderPropertyFloatController: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
-// src: RTTI (the vtable it stores)
-
-// The base part. Its out-of-line constructor (0x141c565e0, which also sets the base's vtable) has no bound name yet, so
-// this stand-in only forwards to it.
-class __declspec(novtable) Base_1428c49f0 {
-public:
-    Base_1428c49f0() { NiFloatInterpController_ctor(); }
-    virtual ~Base_1428c49f0();
-
-    void NiFloatInterpController_ctor();  // the base part's constructor body
-
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-};
-
-// src: RTTI
-class BSLightingShaderPropertyFloatController : public Base_1428c49f0 {
-public:
-    BSLightingShaderPropertyFloatController();
-    virtual ~BSLightingShaderPropertyFloatController();
-
-    uint32_t value;  // 50
-};
-
-BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController() : value(0)
-{
-}
-}   // namespace f4m_1428c49f0
 
 // @f4 0x1428c4a10
 // BSLightingShaderPropertyFloatController::Update   bslightingshaderpropertyfloatcontroller.cpp:141
@@ -494,40 +353,6 @@ void BSLightingShaderPropertyFloatController_InitSDM()
 }
 }   // namespace f4m_1428c4b50
 
-// @f4 0x1428c4c50
-// BSLightingShaderPropertyFloatController::InterpTargetIsCorrectType   bslightingshaderpropertyfloatcontroller.cpp:122
-namespace f4m_1428c4c60 {
-struct TypeInfo { const char* name; const TypeInfo* base; };
-extern TypeInfo BSLightingShaderProperty_ms_RTTI;
-struct Object
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual TypeInfo* GetType();
-};
-struct Controller
-{
-    bool BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(Object* target) const;
-};
-bool Controller::BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(Object* target) const
-{
-    if (target)
-    {
-        const TypeInfo* type = target->GetType();
-        if (type)
-        {
-            do
-            {
-                if (type == &BSLightingShaderProperty_ms_RTTI)
-                    return true;
-                type = type->base;
-            } while (type);
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1428c4c60
-
 // @f4 0x1428c4ca0
 // BSLightingShaderPropertyFloatController::GetTargetFloatValue   bslightingshaderpropertyfloatcontroller.cpp:132
 namespace f4m_1428c4cb0 {
@@ -572,105 +397,6 @@ void BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatContr
     value = floats[index];
 }
 }   // namespace f4m_1428c4cb0
-
-// @f4 0x1428c4cd0
-// CreateNS_BSLightingShaderPropertyFloatController::Create   bslightingshaderpropertyfloatcontroller.cpp:24
-namespace f4m_1428c4ce0 {
-void BSLightingShaderPropertyFloatController_CreateObject();
-
-void CreateNS_BSLightingShaderPropertyFloatController_Create(void)
-{
-    BSLightingShaderPropertyFloatController_CreateObject();
-    return;
-}
-}   // namespace f4m_1428c4ce0
-
-// @f4 0x1428c4ce0
-// <lambda_fb905be0d0a571ac414180d9f4367a87>::<lambda_fb905be0d0a571ac414180d9f4367a87>   bsqueuedresourcecollection.h:216
-namespace f4m_1428c4cf0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_fb905be0_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1428c4cf0
-
-// @f4 0x1428c4cf0
-// <lambda_fb905be0d0a571ac414180d9f4367a87>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428c4d00 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_fb905be0_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1428c4d00
-
-// @f4 0x1428c4d80
-// <lambda_63340f6ca5dab02e0f10cf0a92b63a2b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428c4d90 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_63340f6c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428c4d90
-
-// @f4 0x1428c4da0
-// <lambda_63340f6ca5dab02e0f10cf0a92b63a2b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428c4db0 {
-struct ResourceRegistry;
-struct ResourceEntry;
-
-extern ResourceRegistry* DAT_1458d0800;
-void BSResource_EntryDB_Force(ResourceRegistry*, ResourceEntry* const&);
-
-bool lambda_63340f6c(ResourceEntry* const& entry)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, entry);
-    return true;
-}
-}   // namespace f4m_1428c4db0
-
-// @f4 0x1428c4e00
-// BSLightingShaderPropertyFloatController::`scalar deleting destructor'
-namespace f4m_1428c4e10 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void NiTimeController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSLightingShaderPropertyFloatController_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[9]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    NiTimeController_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1428c4e10
 
 // @f4 0x1428c4e70
 // BSLightingShaderPropertyFloatController::GetCtlrID   bslightingshaderpropertyfloatcontroller.h:88
@@ -741,19 +467,6 @@ float* BSLightingShaderPropertyFloatController_QTarget(FloatController* self)
     return self->target->values + BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[self->type];
 }
 }   // namespace f4m_1428c4ea0
-
-// @f4 0x1428c4eb0
-// BSShaderManager::QTextureTransformFlipMode   bsshadermanager.h:584
-namespace f4m_1428c4ec0 {
-// mov eax, dword ptr [rip -> DAT_146721cc8]. // src: reasoned name
-
-extern "C" { extern int DAT_146721cc8; }
-
-int BSShaderManager_QTextureTransformFlipMode(void)
-{
-    return DAT_146721cc8;
-}
-}   // namespace f4m_1428c4ec0
 
 // @f4 0x142b4fb50
 // `dynamic initializer for 'BSLightingShaderPropertyFloatController::ms_RTTI''   bslightingshaderpropertyfloatcontroller.cpp:22

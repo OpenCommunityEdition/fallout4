@@ -1,16 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GlobalFunc.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiAlphaProperty;
+class __declspec(dllexport) NiFrustumPlanes;
 class __declspec(dllexport) NiProperty;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) NiPlane;
+class __declspec(dllexport) NiMultiTargetTransformController;
 class __declspec(dllexport) NiBlendInterpolator;
 class __declspec(dllexport) NiTextKeyExtraData;
 class __declspec(dllexport) BSFadeNode;
-class __declspec(dllexport) NiFrustumPlanes;
-class __declspec(dllexport) NiAlphaProperty;
 class __declspec(dllexport) NiBound;
 class __declspec(dllexport) NiTextKey;
 class __declspec(dllexport) NiControllerSequence;
+class __declspec(dllexport) BSXFlags;
 class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSSystemFile;
 class __declspec(dllexport) NiParticleSystem;
@@ -22,17 +24,28 @@ class __declspec(dllexport) NiTimeController;
 #include <xmemory0>
 #include <xstring>
 #include <xutility>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bsxflags.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsshaderproperty.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bssystemfile.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
+#include "gamebryo/corelibs/nianimation/nimultitargettransformcontroller.h"
 #include "gamebryo/corelibs/nianimation/nitextkey.h"
 #include "gamebryo/corelibs/nianimation/nitextkeyextradata.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
@@ -45,8 +58,10 @@ class __declspec(dllexport) NiTimeController;
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
-#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/gamebryoenums.h"
 #include "sdk/jsoncpp/include/json/json.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/globalfunc.local.h"
 #ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -65,6 +80,9 @@ template std::allocator<Json::Value **>::allocator(std::allocator<Json::Value *>
 template std::_Wrap_alloc<std::allocator<Json::Value **>>::_Wrap_alloc(std::_Wrap_alloc<std::allocator<Json::Value *>> const &);
 template std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo *>>::_Wrap_alloc(std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo>> const &);
 template std::allocator<Json::Reader::ErrorInfo *>::allocator(std::allocator<Json::Reader::ErrorInfo> const &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<CullChildMarkersFunctor>(NiAVObject *, CullChildMarkersFunctor &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<EditorMarkerRemover>(NiAVObject *, EditorMarkerRemover &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<BSVisit::BSVisitControl (BSGeometry *)>(NiAVObject *, BSVisit::BSVisitControl (&)(BSGeometry *));
 template char * std::addressof<char>(char &);
 template void std::_Wrap_alloc<std::allocator<char>>::destroy<char *>(char **);
 template void std::allocator<char>::destroy<char *>(char **);

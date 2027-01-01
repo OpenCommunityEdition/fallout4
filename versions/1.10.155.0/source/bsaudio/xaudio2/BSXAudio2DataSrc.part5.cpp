@@ -47,17 +47,6 @@ void BSXAudio2DataSrc_KillSDM()
 }
 }   // namespace f4m_141af5ab0
 
-// @f4 0x141af5d90
-// BSXAudio2DataSrc::GetStorageSize   bsxaudio2datasrc.cpp:783
-namespace f4m_141af5da0 {
-struct Obj {
-    char m_pad[0xc8];
-    int m_value;
-};
-
-int BSXAudio2DataSrc_GetStorageSize(Obj* self) { return self->m_value; }
-}   // namespace f4m_141af5da0
-
 // @f4 0x141af5da0
 // BSXAudio2DataSrc::GetDurationMS   bsxaudio2datasrc.cpp:786
 namespace f4m_141af5db0 {
@@ -749,47 +738,6 @@ unsigned int BSXAudio2DataSrc::GetSampleIndexForDataOffset(unsigned int auiDataO
 }
 }   // namespace f4m_141af6e40
 
-// @f4 0x141af6ea0
-// BSXAudio2DataSrc::SamplesToMilliseconds   bsxaudio2datasrc.cpp:604
-namespace f4m_141af6eb0 {
-struct Format_141af6eb0 {
-    char unk00[0x24];
-    unsigned int rate;  // 24
-};
-
-// src: reasoned; converts a sample count to milliseconds at the format rate. Name unknown.
-unsigned int BSXAudio2DataSrc_SamplesToMilliseconds(void* format, unsigned int samples)
-{
-    return (unsigned int)(1000.0f / (float)static_cast<Format_141af6eb0*>(format)->rate * (float)samples);
-}
-}   // namespace f4m_141af6eb0
-
-// @f4 0x141af6ee0
-// BSXAudio2DataSrc::MillisecondsToSamples   bsxaudio2datasrc.cpp:615
-namespace f4m_141af6ef0 {
-extern float fSecondsPerMillisecondC;
-
-// Stand-in for the owning object: the value used as scale is at offset 0x24.
-struct ScaleOwner {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint32_t unk20;
-    uint32_t unk24;
-
-    int64_t BSXAudio2DataSrc_MillisecondsToSamples(uint32_t a2);
-};
-
-int64_t ScaleOwner::BSXAudio2DataSrc_MillisecondsToSamples(uint32_t a2) {
-    return (int64_t)(unk24 * fSecondsPerMillisecondC * a2);
-}
-}   // namespace f4m_141af6ef0
-
 // @f4 0x141af6f10
 // BSXAudio2DataSrc::AlignForFormat   bsxaudio2datasrc.cpp:625
 namespace f4m_141af6f20 {
@@ -1010,30 +958,6 @@ unsigned char BSXAudio2DataSrc_TestReadFromStream(Object* apThis)
 	return !(unsigned int)r0;
 }
 }   // namespace f4m_141af7050
-
-// @f4 0x141af70a0
-// BSXAudio2DataSrc::IsLastStreamPacket   bsxaudio2datasrc.cpp:689
-namespace f4m_141af70b0 {
-// src: reasoned; a range (count at +4, start at +8)
-struct Range_141af70b0 {
-    unsigned int unk00;  // 00
-    unsigned int count;  // 04
-    unsigned int start;  // 08
-};
-
-struct Buffer_141af70b0 {
-    char unk00[0x10];
-    void* data;          // 10
-    char unk18[0x64];
-    unsigned int limit;  // 7c
-};
-
-// src: reasoned; true when the buffer has data and the range ends at or past the limit. Name unknown.
-bool BSXAudio2DataSrc_IsLastStreamPacket(const Buffer_141af70b0* buffer, const Range_141af70b0* range)
-{
-    return buffer->data && range->start + range->count >= buffer->limit;
-}
-}   // namespace f4m_141af70b0
 
 // @f4 0x141af70c0
 // BSXAudio2StreamState::OnPacketReady   bsxaudio2datasrc.cpp:943
@@ -1344,44 +1268,6 @@ extern "C" uint32_t BSXAudio2StreamState_GetActivePacketCount(Cls_141af7460* sel
 }
 }   // namespace f4m_141af7460
 
-// @f4 0x141af7610
-// BSXAudio2StreamState::RegisterForStreamEvents   bsxaudio2datasrc.cpp:997
-namespace f4m_141af7620 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTEventSource_RegisterSink(void*);
-
-void BSXAudio2StreamState_RegisterForStreamEvents(Object* apArg1)
-{
-    BSTEventSource_RegisterSink(&apArg1->m8);
-}
-}   // namespace f4m_141af7620
-
-// @f4 0x141af7620
-// BSXAudio2StreamState::UnregisterForStreamEvents   bsxaudio2datasrc.cpp:1004
-namespace f4m_141af7630 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTEventSource_UnregisterSink(void*);
-
-void BSXAudio2StreamState_UnregisterForStreamEvents(Object* apArg1)
-{
-    BSTEventSource_UnregisterSink(&apArg1->m8);
-}
-}   // namespace f4m_141af7630
-
 // @f4 0x141af7630
 // BSXAudio2StreamState::Update   bsxaudio2datasrc.cpp:852
 namespace f4m_141af7640 {
@@ -1509,25 +1395,6 @@ void UpdateAudioStreamBuffers(BufferPump *pump) {
 }
 }   // namespace f4m_141af7640
 
-// @f4 0x141af78e0
-// BSXAudio2StreamState::ResetStream   bsxaudio2datasrc.cpp:969
-namespace f4m_141af78f0 {
-// src: reasoned layout from this function
-struct Voice_141af78f0 {
-    char unk00[0x84];
-    int index;        // 84
-    char unk88[0xe];
-    bool pending;     // 96
-};
-
-// src: reasoned; marks the voice pending with no index. Name unknown.
-void BSXAudio2StreamState_ResetStream(Voice_141af78f0* voice)
-{
-    voice->pending = true;
-    voice->index = -1;
-}
-}   // namespace f4m_141af78f0
-
 // @f4 0x141af7900
 // BSXAudio2StreamState::Seek   bsxaudio2datasrc.cpp:977
 namespace f4m_141af7910 {
@@ -1569,15 +1436,6 @@ void Container::BSXAudio2StreamState_Seek(uint32_t index)
         (*begin)->flags &= ~1u;
 }
 }   // namespace f4m_141af7910
-
-// @f4 0x141af7950
-// `anonymous namespace'::TrackInstance   bsxaudio2datasrc.cpp:49
-namespace f4m_141af7960 {
-// Does nothing (an empty override or callback).
-void TrackInstance_f()
-{
-}
-}   // namespace f4m_141af7960
 
 // @f4 0x141af7960
 // <lambda_7e3a8f9ce4d72acc75b6f236fac9b3b1>::operator()   bsxaudio2datasrc.cpp:82

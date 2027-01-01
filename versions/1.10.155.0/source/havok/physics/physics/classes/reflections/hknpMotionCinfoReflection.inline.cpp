@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hknpMotionCinfo;
 
+#include "havok/physics/physics/dynamics/motion/hknpmotioncinfo.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotioncinfo.h"
 

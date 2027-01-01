@@ -42,8 +42,6 @@
 "?hclNormalsFlipper_flip_8_normals@hclNormalsFlipper@f4m_141e282b0@@SAXEAEAVhkVector4f@@0000000@Z": "hclNormalsFlipper::flip_8_normals",
 "?hclUpdateAllVertexFramesOperator_ctor@f4m_141e27de0@@YAPEAXPEAUObject@1@@Z": "??0hclUpdateAllVertexFramesOperator@@QEAA@XZ",
 "?hclUpdateAllVertexFramesOperator_executeCpu@f4m_141e28070@@YAXPEBUOperator_141e28070@1@PEAUBuffer_141e28070@1@@Z": "?executeCpu@hclUpdateAllVertexFramesOperator@@QEBAXAEAVhclBuffer@@@Z",
-"?hclUpdateAllVertexFramesOperator_getTransformSetUsage@f4m_141e28060@@YAXPEAVhclUpdateAllVertexFramesOperator@1@@Z": "?getTransformSetUsage@hclUpdateAllVertexFramesOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
-"?hclUpdateAllVertexFramesOperator_spuElfsSupported@f4m_141e27eb0@@YAIPEBVhclUpdateAllVertexFramesOperator@1@@Z": "?spuElfsSupported@hclUpdateAllVertexFramesOperator@@UEBAIXZ",
 "?hkStringPtr_ctor@f4m_141e27de0@@YAXPEAXH@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
 "?hkStringPtr_op_assign@f4m_141e27de0@@YAXPEAXPEBD@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
 "?registerBufferUsage@hclUpdateAllVertexFramesOperator@f4m_141e27f70@@QEBAXPEAUhclBufferUsage@2@@Z": "?getBufferUsage@hclUpdateAllVertexFramesOperator@@UEBAXAEAVhclBufferUsageTracker@@@Z",

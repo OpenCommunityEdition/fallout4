@@ -2,16 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiPosData;
 class __declspec(dllexport) NiPathInterpolator;
+class __declspec(dllexport) NiPosKey;
 class __declspec(dllexport) NiAnimationKey;
 class __declspec(dllexport) NiQuatTransform;
 
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nipathinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niposdata.h"
+#include "gamebryo/corelibs/nianimation/niposkey.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<short>(NiBinaryStream &, short *, unsigned int);
@@ -31,6 +34,7 @@ template NiTFlags<unsigned short, NiPathInterpolator>::NiTFlags();
 template NiPointer<NiPosData>::~NiPointer();
 template NiPointer<NiPosData> & NiPointer<NiPosData>::operator=(NiPosData *);
 template NiTFlags<unsigned short, NiPathInterpolator> & NiTFlags<unsigned short, NiPathInterpolator>::operator=(unsigned short const &);
+template NiPointer<NiPosData>::operator NiPosData *() const;
 template NiPosData * NiPointer<NiPosData>::operator->() const;
 template NiPosData * NiPointer<NiPosData>::Acquire(NiPosData *);
 template bool NiTFlags<unsigned short, NiPathInterpolator>::GetBit(unsigned short) const;

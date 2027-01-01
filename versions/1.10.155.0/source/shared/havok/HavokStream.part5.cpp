@@ -51,24 +51,6 @@ void HavokSystem_Kill()
 }
 }   // namespace f4m_1406333f0
 
-// @f4 0x140633420
-// HavokSystem::SetupEventSinks   havokstream.cpp:546
-namespace f4m_140633430 {
-// Does nothing (an empty override or callback).
-void HavokSystem_SetupEventSinks()
-{
-}
-}   // namespace f4m_140633430
-
-// @f4 0x140633430
-// HavokSystem::ApplyINISettings   havokstream.cpp:591
-namespace f4m_140633440 {
-// Does nothing (an empty override or callback).
-void HavokSystem_ApplyINISettings()
-{
-}
-}   // namespace f4m_140633440
-
 // @f4 0x140633440
 // HavokSystem::ApplyEditorData   havokstream.cpp:631
 namespace f4m_140633450 {
@@ -154,26 +136,6 @@ namespace HavokSystem
     }
 }
 }   // namespace f4m_140633450
-
-// @f4 0x140633580
-// HavokSystem::HavokStackFunc   havokstream.cpp:668
-namespace f4m_140633590 {
-uint64_t bhkMultithreadedSystem_QMaxNumHavokJobThreads(uint64_t);
-uint64_t BSHavok_SetHavokStackSize(uint64_t, uint32_t, uint32_t);
-
-extern uint64_t DAT_1459db6b0;
-
-void HavokSystem_HavokStackFunc(uint64_t arg1, uint32_t arg2)
-{
-    const uint64_t value1 = DAT_1459db6b0;
-    const uint64_t callResult1 = bhkMultithreadedSystem_QMaxNumHavokJobThreads(value1);
-    if (!(arg2 >= static_cast<uint32_t>(callResult1))) {
-        BSHavok_SetHavokStackSize(arg1, 0x32000, static_cast<uint32_t>(static_cast<uint64_t>(arg2) + 0x1));
-        return;
-    }
-    return;
-}
-}   // namespace f4m_140633590
 
 // @f4 0x1406335d0
 // HavokStream::ConvertFileForTargetPlatform   havokstream.cpp:855
@@ -293,37 +255,6 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* source, const char* de
 }
 }   // namespace f4m_1406335e0
 
-// @f4 0x140633850
-// HavokFileStreambufReader::~HavokFileStreambufReader   havokstream.cpp:700
-namespace f4m_140633860 {
-class DispatchInterface140633860_2a {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_142cbe958[];
-extern unsigned char DAT_142c4a7c0[];
-
-uint64_t HavokFileStreambufReader_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cbe958);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (value2 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-        return reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-    }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-    if (value3 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-        return reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-    }
-    reinterpret_cast<DispatchInterface140633860_2a*>(value2)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-    return reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-}
-}   // namespace f4m_140633860
-
 // @f4 0x1406338a0
 // HavokFileStreambufReader::read   havokstream.cpp:714
 namespace f4m_1406338b0 {
@@ -425,40 +356,6 @@ uint8_t* HavokFileStreambufReader_isOk(const ObjectState_140633950* object, uint
 }
 }   // namespace f4m_140633950
 
-// @f4 0x140633960
-// HavokFileStreambufReader::sysGetFileSize   havokstream.cpp:753
-namespace f4m_140633970 {
-struct VirtualInterface
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual int unknown058();
-};
-
-struct Object
-{
-    uint8_t unknown000[0x10];
-    VirtualInterface* object;
-};
-
-int HavokFileStreambufReader_sysGetFileSize(Object* outer)
-{
-    VirtualInterface* object = outer->object;
-    if (object != nullptr)
-        return object->unknown058();
-    return -1;
-}
-}   // namespace f4m_140633970
-
 // @f4 0x140633980
 // HavokFileStreambufWriter::HavokFileStreambufWriter   havokstream.cpp:773
 namespace f4m_140633990 {
@@ -500,38 +397,6 @@ Object* HavokFileStreambufWriter_ctor(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_140633990
 
-// @f4 0x140633a30
-// HavokFileStreambufWriter::~HavokFileStreambufWriter   havokstream.cpp:782
-namespace f4m_140633a40 {
-class DispatchInterface140633a40_2a {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_142cbe9c8[];
-extern unsigned char DAT_142c4a7c0[];
-
-uint64_t HavokFileStreambufWriter_dtor(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cbe9c8);
-    if (!(value1 == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        if (!(value3 == 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<DispatchInterface140633a40_2a*>(value3)->Invoke(1);
-            *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-            return reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-        }
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-        return reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-    }
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-    return reinterpret_cast<uintptr_t>(DAT_142c4a7c0);
-}
-}   // namespace f4m_140633a40
-
 // @f4 0x140633a90
 // HavokFileStreambufWriter::write   havokstream.cpp:796
 namespace f4m_140633aa0 {
@@ -554,22 +419,6 @@ uint64_t HavokFileStreambufWriter_write(uint64_t arg1, uint64_t arg2, uint64_t a
     return callResult1;
 }
 }   // namespace f4m_140633aa0
-
-// @f4 0x140633ac0
-// HavokFileStreambufWriter::flush   havokstream.cpp:843
-namespace f4m_140633ad0 {
-// src: RTTI .?AVHavokFileStreambufWriter@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class HavokFileStreambufWriter {
-public:
-    virtual void HavokFileStreambufWriter_flush();  // vtable slot 6
-};
-
-// Does nothing in this class.
-void HavokFileStreambufWriter::HavokFileStreambufWriter_flush()
-{
-}
-}   // namespace f4m_140633ad0
 
 // @f4 0x140633ad0
 // HavokFileStreambufWriter::seek   havokstream.cpp:808
@@ -660,77 +509,6 @@ uint8_t* HavokFileStreambufWriter_isOk(const ObjectState_140633b50* object, uint
 }
 }   // namespace f4m_140633b50
 
-// @f4 0x140633ef0
-// <lambda_f5dbc928bcf67579d8c8105c5a039264>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140633f00 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f5dbc928_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140633f00
-
-// @f4 0x140634020
-// <lambda_f8f481d6b73b3cc40f8c6d9acbbdfa53>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140634030 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_f8f481d6_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140634030
-
-// @f4 0x140634040
-// <lambda_f8f481d6b73b3cc40f8c6d9acbbdfa53>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140634050 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_f8f481d6(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140634050
-
-// @f4 0x140634250
-// TESDataHandler::ForEachFormOfType<HavokSystem::`anonymous namespace'::ApplyEditorDataFunctor>   tesdatahandler.h:384
-namespace f4m_140634260 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
-};
-
-struct ListOwner {
-    uint8_t field_00[0x68];
-    PointerArray lists[1];
-};
-
-int HavokSystem_ApplyEditorDataFunctor_op_call(void* context, void* item);
-
-void TESDataHandler_ForEachFormOfType(ListOwner* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
-    for (void* item : list) {
-        if (item != nullptr && HavokSystem_ApplyEditorDataFunctor_op_call(context, item) == 0) {
-            break;
-        }
-    }
-}
-}   // namespace f4m_140634260
-
 // @f4 0x140634ad0
 // HavokSystem::`anonymous namespace'::ApplyEditorDataFunctor::operator()   havokstream.cpp:610
 namespace f4m_140634ae0 {
@@ -809,147 +587,6 @@ BSContainer::ForEachResult ApplyEditorDataFunctor_140634ae0::HavokSystem_ApplyEd
     return BSContainer::kContinue;
 }
 }   // namespace f4m_140634ae0
-
-// @f4 0x140634c00
-// HavokFileStreambufReader::`scalar deleting destructor'
-namespace f4m_140634c10 {
-// HavokFileStreambufReader_scalar_deleting_destructor: HavokFileStreambufReader, virtual function slot 0 (deleting destructor):
-// deletes the owned stream when it owns it, becomes an hkBaseObject, then returns its memory
-// to the thread's Havok allocator when bit 0 of a_flags asks for it.
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct HavokThreadAllocator
-{
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void BlockFree(void* a_block, unsigned int a_size);
-};
-
-struct HavokMemoryRouter
-{
-    unsigned char pad00[0x58];
-    HavokThreadAllocator* allocator;
-};
-
-struct OwnedStream
-{
-    virtual void DeleteThis(unsigned int a_flags);
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class HavokFileStreambufReader
-{
-public:
-    virtual ~HavokFileStreambufReader() {}
-
-    HavokFileStreambufReader* HavokFileStreambufReader_scalar_deleting_destructor(unsigned int a_flags);
-
-    unsigned char pad08[0x2];
-    unsigned short memSize;
-    unsigned char pad0c[0x4];
-    OwnedStream* stream;
-    bool ownsStream;
-};
-
-HavokFileStreambufReader* HavokFileStreambufReader::HavokFileStreambufReader_scalar_deleting_destructor(unsigned int a_flags)
-{
-    this->HavokFileStreambufReader::~HavokFileStreambufReader();
-    if (stream && ownsStream) {
-        stream->DeleteThis(1);
-    }
-    reinterpret_cast<hkBaseObject*>(this)->hkBaseObject::~hkBaseObject();
-    if (a_flags & 1) {
-        unsigned int size = 0x20;
-        if (memSize != 0xffff) {
-            size = memSize;
-        }
-        HavokMemoryRouter* router = static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->allocator->BlockFree(this, size);
-    }
-    return this;
-}
-}   // namespace f4m_140634c10
-
-// @f4 0x140634c90
-// HavokFileStreambufWriter::`scalar deleting destructor'
-namespace f4m_140634ca0 {
-struct Object;
-class Type1_10;
-struct Result1;
-class Type3_58;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x2];
-	unsigned short ua;
-	char pad0c[0x4];
-	Type1_10* p10;
-	unsigned char u18;
-};
-
-class Type1_10
-{
-
-public:
-	virtual void V0(unsigned int);
-};
-
-struct Result1
-{
-	char pad00[0x58];
-	Type3_58* p58;
-};
-
-class Type3_58
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2(Object*, unsigned int);
-};
-
-extern unsigned int hkMemoryRouter_s_memoryRouter;
-extern void* DAT_142cbe9c8[];
-extern void* DAT_142c4a7c0[];
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-
-Object* HavokFileStreambufWriter_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->pVtable = DAT_142cbe9c8;
-	if (apThis->u18)
-	{
-	Type1_10* v0 = apThis->p10;
-	if (v0)
-	{
-	v0->V0(1);
-	}
-	}
-	apThis->pVtable = DAT_142c4a7c0;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	unsigned short v1 = apThis->ua;
-	unsigned int v2;
-	v2 = 0x20;
-	if ((unsigned short)v1 != 0xffff)
-	{
-	v2 = (unsigned short)v1;
-	}
-	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(apThis, v2);
-	}
-	return apThis;
-}
-}   // namespace f4m_140634ca0
 
 // @f4 0x140634d20
 // HavokStreambufFactory::`scalar deleting destructor'
@@ -1492,27 +1129,6 @@ int HavokError::message(Message aMessage, int aiId, const char* apDescription,
 }
 }   // namespace f4m_1406359b0
 
-// @f4 0x140635a90
-// hkFileSystem::mkdir   hkfilesystem.h:145
-namespace f4m_140635aa0 {
-enum hkFileSystemResult {
-    HKFS_OK = 0,
-    HKFS_FAIL = 1,
-    HKFS_UNSUPPORTED = 2
-};
-
-class hkFileSystem {
-public:
-    virtual ~hkFileSystem();
-    virtual hkFileSystemResult mkdir(char const* path);
-};
-
-// src: PC_PDB_2019 0x140635aa0
-hkFileSystemResult hkFileSystem::mkdir(char const* path) {
-    return HKFS_UNSUPPORTED;
-}
-}   // namespace f4m_140635aa0
-
 // @f4 0x140635aa0
 // hknpModifier::modifyMotionGravity   hknpmodifier.h:234
 namespace f4m_140635ab0 {
@@ -1669,20 +1285,6 @@ public:
 void HavokError::programFlowMessage(char const* apWhat, int, char const* apDescription, char const* apFile, int aiLine) {}
 }   // namespace f4m_140635b50
 
-// @f4 0x140635be0
-// hkFileSystem::remove   hkfilesystem.h:142
-namespace f4m_140635bf0 {
-struct Obj_140635bf0
-{
-    int hkFileSystem_remove();
-};
-
-int Obj_140635bf0::hkFileSystem_remove()
-{
-    return 2;
-}
-}   // namespace f4m_140635bf0
-
 // @f4 0x140635d30
 // HavokError::setEnabled   havokerror.h:81
 namespace f4m_140635d40 {
@@ -1739,34 +1341,6 @@ void HavokError::warningMessage(const char* apWhat, int, const char* apDescripti
 }
 }   // namespace f4m_140635d80
 
-// @f4 0x1429d93e0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429d93f0 {
-struct HandleTarget;
-
-struct HandleEntry
-{
-    HandleTarget* target;
-    uint32_t generation;
-};
-
-extern HandleEntry DAT_1438cd038[0x200000];
-void destroy_HandleEntries();
-int atexit_f(void (*cleanup)());
-
-void init_HandleEntries()
-{
-    int remaining = 0x1fffff;
-    HandleEntry* entry = DAT_1438cd038;
-    do
-    {
-        entry->target = 0;
-        ++entry;
-    } while (--remaining >= 0);
-    atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429d93f0
-
 // @f4 0x1429d9410
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
 namespace f4m_1429d9420 {
@@ -1777,17 +1351,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429d9420
-
-// @f4 0x1429d9450
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429d9460 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429d9460
 
 // @f4 0x1429d9460
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -1810,103 +1373,6 @@ void* init_MaxKeyValue_6(void) {
     return atexit_f(&destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_1429d9480
-
-// @f4 0x1429d9530
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d9540 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d9540
-
-// @f4 0x1429d9550
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429d9560 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d9560
-
-// @f4 0x1429d9570
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d9580 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db694;
-extern float DAT_1459db698;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db694 = fBS2HkScaleSC_f;
-	DAT_1459db698 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d9580
-
-// @f4 0x1429d95a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d95b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db684;
-extern float DAT_1459db688;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db684 = fHk2BSScaleSC;
-	DAT_1459db688 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d95b0
-
-// @f4 0x142b70240
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b70250 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142b70250() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b70250
-
-// @f4 0x142b702d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b702e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142b702e0
 
 // @f4 0x142b702e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

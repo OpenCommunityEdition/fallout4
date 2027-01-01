@@ -831,48 +831,6 @@ void getImportsExportsInPlace_f(Container_14174b3f0* container, void* arg2, void
 }
 }   // namespace f4m_14174b3f0
 
-// @f4 0x14174b7d0
-// LOCALNAMESPACE::hkNativeResource::hkNativeResource   hknativepackfileutils.cpp:67
-namespace f4m_14174b7e0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0xf];
-    void* m20; // +0x20
-    void* m28; // +0x28
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
-};
-
-extern unsigned char DAT_142dc3438[];
-void hkArray_swap(Object2*, void*, void*, void*);
-
-Object* LOCALNAMESPACE_hkNativeResource_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142dc3438;
-    Object2* sub = (Object2*)&apArg1->m10;
-    sub->mc = 0x80000000;
-    sub->m0 = 0;
-    sub->m8 = 0;
-    apArg1->m20 = apArg3;
-    apArg1->m28 = apArg4;
-    hkArray_swap(sub, apArg2, apArg3, apArg4);
-    return apArg1;
-}
-}   // namespace f4m_14174b7e0
-
 // @f4 0x14174bac0
 // LOCALNAMESPACE::InplaceDataHeader::~InplaceDataHeader
 namespace f4m_14174bad0 {
@@ -1045,42 +1003,6 @@ void* LOCALNAMESPACE_InplaceDataHeader_scalar_deleting_destructor(void* apArg1, 
 }
 }   // namespace f4m_14174bce0
 
-// @f4 0x14174bd00
-// LOCALNAMESPACE::hkNativeResource::`scalar deleting destructor'
-namespace f4m_14174bd10 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void LOCALNAMESPACE_hkNativeResource_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_14174bd10(hkObj* self, uint32_t flags) {
-    LOCALNAMESPACE_hkNativeResource_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_14174bd10
-
 // @f4 0x14174bd60
 // hkResource::`scalar deleting destructor'
 namespace f4m_14174bd70 {
@@ -1116,34 +1038,6 @@ hkObj* target_14174bd70(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_14174bd70
-
-// @f4 0x14174c060
-// LOCALNAMESPACE::hkNativeResource::callDestructors   hknativepackfileutils.cpp:72
-namespace f4m_14174c070 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-    int m18; // +0x18
-    uint8_t pad1c[0x4];
-    void* m20; // +0x20
-    void* m28; // +0x28
-};
-
-void hkNativePackfileUtils_unload(void*, int);
-
-void LOCALNAMESPACE_hkNativeResource_callDestructors(Object* apArg1)
-{
-    if (apArg1->m20 != 0)
-    {
-        hkNativePackfileUtils_unload(apArg1->m10, apArg1->m18);
-        apArg1->m20 = 0;
-        apArg1->m28 = 0;
-    }
-}
-}   // namespace f4m_14174c070
 
 // @f4 0x14174c090
 // hkResource::callDestructors   hkresource.h:58
@@ -1217,51 +1111,3 @@ void* LOCALNAMESPACE_hkNativeResource_getContentsPointer(Source_14174c2c0* sourc
     return source->location;
 }
 }   // namespace f4m_14174c2c0
-
-// @f4 0x14174c350
-// LOCALNAMESPACE::hkNativeResource::getContentsTypeName   hknativepackfileutils.cpp:115
-namespace f4m_14174c360 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
-};
-
-uint64_t LOCALNAMESPACE_hkNativeResource_getContentsTypeName(Word28Holder* object)
-{
-    return object->unk28;
-}
-}   // namespace f4m_14174c360
-
-// @f4 0x14174c390
-// LOCALNAMESPACE::hkNativeResource::getImportsExports   hknativepackfileutils.cpp:111
-namespace f4m_14174c3a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void hkNativePackfileUtils_getImportsExports(void*, void*, void*);
-
-void LOCALNAMESPACE_hkNativeResource_getImportsExports(Object* apArg1, void* apArg2, void* apArg3)
-{
-    hkNativePackfileUtils_getImportsExports(apArg1->m10, apArg3, apArg2);
-}
-}   // namespace f4m_14174c3a0
-
-// @f4 0x14174c3d0
-// LOCALNAMESPACE::hkNativeResource::getName   hknativepackfileutils.cpp:87
-namespace f4m_14174c3e0 {
-const char* LOCALNAMESPACE_hkNativeResource_getName()
-{
-    return "hkNativeResource";
-}
-}   // namespace f4m_14174c3e0

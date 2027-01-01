@@ -8,7 +8,9 @@
 
 namespace {
 
-AgentSearchFunctor::AgentSearchFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTargetRef, unsigned int auiTargetIndex) : hTargetRef(ahTargetRef), uiTargetIndex(auiTargetIndex), uiHandleID(0xFFFFFFFF) {}
+AgentSearchFunctor::AgentSearchFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTargetRef,
+                                       unsigned int auiTargetIndex) : hTargetRef(ahTargetRef), uiTargetIndex(auiTargetIndex),
+                                       uiHandleID(0xFFFFFFFF) {}
 
 BSContainer::ForEachResult AgentSearchFunctor::operator()(BGSInventoryInterface::Agent &arAgent) {
     if (arAgent.hItemOwner == hTargetRef && arAgent.usListIndex == uiTargetIndex) {

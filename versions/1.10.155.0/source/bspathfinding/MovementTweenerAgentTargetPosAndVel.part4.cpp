@@ -77,58 +77,6 @@ MovementTweenerAgentTargetPosAndVel::MovementTweenerAgentTargetPosAndVel()
     : u48(0), u7c(0), u80(0), u84(0), u90(0), b94(0), q98(0) {}
 }   // namespace f4m_14254f480
 
-// @f4 0x14254f5d0
-// MovementTweenerAgentTargetPosAndVel::~MovementTweenerAgentTargetPosAndVel   movementtweeneragenttargetposandvel.cpp:72
-namespace f4m_14254f5e0 {
-uint64_t IMovementQueryTweenerState_dtor(uint64_t);
-uint64_t IMovementSetCorrectionData_dtor(uint64_t);
-uint64_t MovementTweenerAgent_dtor(uint64_t);
-class DispatchInterface14254f5e0_53 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface14254f5e0_67 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern unsigned char DAT_143035688[];
-extern unsigned char DAT_143035700[];
-extern unsigned char DAT_143035720[];
-extern unsigned char DAT_143035738[];
-extern unsigned char IMovementSetCorrectionData_TypeString[];
-extern unsigned char IMovementQueryTweenerState_TypeString[];
-
-uint64_t MovementTweenerAgentTargetPosAndVel_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_143035688);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(DAT_143035700);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_143035720);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(DAT_143035738);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
-    if (value5 == 0) {
-        const uint64_t callResult1 = IMovementQueryTweenerState_dtor(arg1 + 0x28);
-        const uint64_t callResult2 = IMovementSetCorrectionData_dtor(arg1 + 0x20);
-        return MovementTweenerAgent_dtor(arg1);
-    }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14254f5e0_53*>(value5)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_TypeString));
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface14254f5e0_67*>(value8)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = 0;
-    IMovementQueryTweenerState_dtor(arg1 + 0x28);
-    IMovementSetCorrectionData_dtor(arg1 + 0x20);
-    return MovementTweenerAgent_dtor(arg1);
-}
-}   // namespace f4m_14254f5e0
-
 // @f4 0x14254f680
 // MovementTweenerAgentTargetPosAndVel::Activate   movementtweeneragenttargetposandvel.cpp:79
 namespace f4m_14254f690 {
@@ -257,106 +205,6 @@ void MovementTweenerAgentTargetPosAndVel_RegisterWithController(MovementTweenerA
     (*reinterpret_cast<Registry_14254f7e0**>(bytes + 0x98))->Find(&IMovementQueryTweenerState_TypeString, bytes + 0x28);
 }
 }   // namespace f4m_14254f7e0
-
-// @f4 0x14254f820
-// MovementTweenerAgentTargetPosAndVel::UnregisterWithController   movementtweeneragenttargetposandvel.cpp:127
-namespace f4m_14254f830 {
-// MovementTweenerAgentTargetPosAndVel_UnregisterWithController: MovementTweenerAgentTargetPosAndVel, virtual function slot 10: removes the
-// agent's two interfaces from the movement controller and detaches from it.
-
-struct InterfaceID
-{
-    unsigned char data[0x8];
-};
-
-extern InterfaceID IMovementSetCorrectionData_TypeString;
-extern InterfaceID IMovementQueryTweenerState_TypeString;
-
-class MovementControllerHost
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void UnregisterInterface(InterfaceID* a_id);
-};
-
-class MovementTweenerAgentTargetPosAndVel
-{
-public:
-    void MovementTweenerAgentTargetPosAndVel_UnregisterWithController();
-
-    unsigned char pad00[0x98];
-    MovementControllerHost* controller;
-};
-
-void MovementTweenerAgentTargetPosAndVel::MovementTweenerAgentTargetPosAndVel_UnregisterWithController()
-{
-    if (controller) {
-        controller->UnregisterInterface(&IMovementSetCorrectionData_TypeString);
-        controller->UnregisterInterface(&IMovementQueryTweenerState_TypeString);
-        controller = 0;
-    }
-}
-}   // namespace f4m_14254f830
-
-// @f4 0x14254f870
-// MovementTweenerAgentTargetPosAndVel::GetAgentType   movementtweeneragenttargetposandvel.cpp:146
-namespace f4m_14254f880 {
-extern uint32_t DAT_146594f38;  // initialization guard bits
-extern BSFixedString typeString_f;
-
-void BSFixedString_ctor(BSFixedString* str, const char* text);
-void QClassAgentType_2_destroy_typeString();
-int atexit_f(void (*function)());
-
-// src: STRING "Target Pos and Vel" (returns the shared name string, interning it on first use)
-BSFixedString* GetTargetPosAndVelName()
-{
-    if (!(DAT_146594f38 & 1)) {
-        DAT_146594f38 |= 1;
-        BSFixedString_ctor(&typeString_f, "Target Pos and Vel");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return &typeString_f;
-}
-}   // namespace f4m_14254f880
-
-// @f4 0x14254f8d0
-// MovementTweenerAgentTargetPosAndVel::QClassAgentType   movementtweeneragenttargetposandvel.cpp:154
-namespace f4m_14254f8e0 {
-extern int DAT_146594f38;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString_2();
-
-void* MovementTweenerAgentTargetPosAndVel_QClassAgentType()
-{
-    if ((DAT_146594f38 & 1) == 0)
-    {
-        DAT_146594f38 = DAT_146594f38 | 1;
-        BSFixedString_ctor(typeString_f, "Target Pos and Vel");
-        atexit_f(QClassAgentType_2_destroy_typeString_2);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_14254f8e0
-
-// @f4 0x14254f930
-// MovementTweenerAgentTargetPosAndVel::GetAgentSaveType   movementtweeneragenttargetposandvel.cpp:163
-namespace f4m_14254f940 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementTweenerAgentTargetPosAndVel_GetAgentSaveType() { return 20; }
-}   // namespace f4m_14254f940
-
-// @f4 0x14254f940
-// MovementTweenerAgentTargetPosAndVel::QClassAgentSaveType   movementtweeneragenttargetposandvel.cpp:171
-namespace f4m_14254f950 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementTweenerAgentTargetPosAndVel_QClassAgentSaveType() { return 20; }
-}   // namespace f4m_14254f950
 
 // @f4 0x14254ffa0
 // MovementTweenerAgentTargetPosAndVel::SaveGame   movementtweeneragenttargetposandvel.cpp:414
@@ -852,42 +700,6 @@ void MovementTweenerAgentTargetPosAndVel::GetCorrectionLocations(
 }
 }   // namespace f4m_142550440
 
-// @f4 0x142550870
-// MovementTweenerAgentTargetPosAndVel::`scalar deleting destructor'
-namespace f4m_142550880 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementTweenerAgentTargetPosAndVel_dtor(void*, int);
-
-void* MovementTweenerAgentTargetPosAndVel_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementTweenerAgentTargetPosAndVel_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142550880
-
-// @f4 0x142b3f3f0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3f400 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3f400
-
 // @f4 0x142b3f410
 // `anonymous namespace'::`dynamic initializer for 'fMaxTweeningRotSpeedSC''   movementtweeneragenttargetposandvel.cpp:47
 namespace f4m_142b3f420 {
@@ -899,30 +711,6 @@ void init_fMaxTweeningRotSpeedSC()
     fMaxTweeningRotSpeedSC_f = TWOPI;
 }
 }   // namespace f4m_142b3f420
-
-// @f4 0x142b3f430
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3f440 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3f440
-
-// @f4 0x142b3f450
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3f460 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3f460
 
 // @f4 0x142c03c50
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementTweenerAgentTargetPosAndVel''
@@ -937,14 +725,3 @@ void destroy_autoRegisterMovementTweenerAgentTargetPosAndVel()
     DAT_146594f28 = &DAT_142c69048;
 }
 }   // namespace f4m_142c03c60
-
-// @f4 0x142c03ca0
-// `MovementTweenerAgentTargetPosAndVel::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03cb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString_2() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03cb0

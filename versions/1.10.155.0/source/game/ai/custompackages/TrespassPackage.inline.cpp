@@ -3,14 +3,24 @@
 namespace Trespass { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) TrespassPackage;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/custompackages/trespasspackage.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template void BSTArray<BSTEventSink<Trespass::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Trespass::Event> *const &>(unsigned int, unsigned int, BSTEventSink<Trespass::Event> *const &);
 template unsigned int Find<BSTEventSink<Trespass::Event> *, ArrayEqualFunctor<BSTEventSink<Trespass::Event> *, BSTEventSink<Trespass::Event> *>, BSTArrayHeapAllocator, BSTEventSink<Trespass::Event> *>(BSTArray<BSTEventSink<Trespass::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<Trespass::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Trespass::Event> *, BSTEventSink<Trespass::Event> *> const &);

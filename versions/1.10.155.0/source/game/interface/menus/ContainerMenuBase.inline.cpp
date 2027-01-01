@@ -4,11 +4,13 @@ class __declspec(dllexport) Inventory3DManager;
 class __declspec(dllexport) InventoryUserUIInterface;
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) IMenu;
+class __declspec(dllexport) InputEvent;
 
 #include <memory>
 #include <xmemory0>
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
@@ -19,8 +21,10 @@ class __declspec(dllexport) IMenu;
 #include "shared/tesforms/objects/tesobject.h"
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<ContainerMenuBase::FXQuantityMenu *>(ContainerMenuBase::FXQuantityMenu *);
+template void InventoryUserUIInterface::AddEntries<ContainerMenuBase::IValidFunc, ContainerMenuBase::ItemSorter>(ContainerMenuBase::IValidFunc const &, ContainerMenuBase::ItemSorter const &);
 template int BSCompare<float>(float, float);
 template void BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::ConstructItems<ContainerMenuBase::FXQuantityMenu *>(unsigned int, unsigned int, ContainerMenuBase::FXQuantityMenu *);
+template void InventoryUserUIInterface::UpdateInventory_Full<ContainerMenuBase::IValidFunc, ContainerMenuBase::ItemSorter>(ContainerMenuBase::IValidFunc const &, ContainerMenuBase::ItemSorter const &);
 template ContainerMenuBase::FXQuantityMenu * std::addressof<ContainerMenuBase::FXQuantityMenu>(ContainerMenuBase::FXQuantityMenu &);
 template std::default_delete<ContainerMenuBase::FXQuantityMenu> && std::forward<std::default_delete<ContainerMenuBase::FXQuantityMenu>>(std::default_delete<ContainerMenuBase::FXQuantityMenu> &);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Movie, char const[22]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Movie &, char const (&)[22]);
@@ -47,3 +51,7 @@ template std::default_delete<ContainerMenuBase::FXQuantityMenu> & std::_Unique_p
 template ContainerMenuBase::FXQuantityMenu * std::pointer_traits<ContainerMenuBase::FXQuantityMenu *>::pointer_to(ContainerMenuBase::FXQuantityMenu &);
 template ContainerMenuBase::FXQuantityMenu * std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::release();
 template void std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::reset(ContainerMenuBase::FXQuantityMenu *);
+
+#ifdef BETAVERSION
+template void InventoryUserUIInterface::UpdateInventory_Partial<ContainerMenuBase::IValidFunc, ContainerMenuBase::ItemSorter>(BSTArray<TESBoundObject const *, BSTArrayHeapAllocator> const &, ContainerMenuBase::IValidFunc const &, ContainerMenuBase::ItemSorter const &);
+#endif

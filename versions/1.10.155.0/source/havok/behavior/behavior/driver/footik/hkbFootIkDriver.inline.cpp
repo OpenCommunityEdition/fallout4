@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbFootIkDriver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkBinaryReal;
+class __declspec(dllexport) hkMatrixfNm;
 class __declspec(dllexport) hkQsTransformf;
+class __declspec(dllexport) hkaPose;
 struct __declspec(dllexport) hkbFootIkGains;
 class __declspec(dllexport) hkaFootPlacementIkSolver;
 class __declspec(dllexport) hkbFootIkDriver;
@@ -11,18 +13,25 @@ class __declspec(dllexport) hkbCharacter;
 class __declspec(dllexport) hkbGeneratorOutput;
 class __declspec(dllexport) hkbSpatialQueryInterface;
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/modifier/footik/bsifootikraycastinterfacedb.h"
 #include "havok/behavior/behavior/modifier/footik/hkbfootikgains.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/matrix/hkmatrixfnm.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/ik/footplacement/hkafootplacementiksolver.h"
+#include "havok/source/animation/animation/rig/hkapose.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/driver/footik/hkbfootikdriver.h"
 #include "havok/source/behavior/behavior/driver/footik/hkbfootikdriverinfo.h"
@@ -32,10 +41,11 @@ class __declspec(dllexport) hkbSpatialQueryInterface;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkArrayUtil::construct<hkQuaternionf>(hkQuaternionf *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbFootIkDriver::InternalLegData>(hkbFootIkDriver::InternalLegData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkQuaternionf>(hkQuaternionf *, int, hkTrait::TraitBool<1>);
@@ -81,10 +91,3 @@ template int hkArrayBase<hkQuaternionf>::getCapacity() const;
 template int hkArrayBase<hkbFootIkDriver::InternalLegData>::getSize() const;
 template void hkArray<hkQuaternionf, hkContainerHeapAllocator>::setSize(int);
 template bool * hkPadSpu<bool *>::val() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-float (*phkMath_fabs)(const float) = &hkMath::fabs;
-#endif

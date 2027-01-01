@@ -94,47 +94,6 @@ MovementHandlerAgentStandard::MovementHandlerAgentStandard()
 }
 }   // namespace f4m_1425512a0
 
-// @f4 0x142551360
-// MovementHandlerAgentStandard::~MovementHandlerAgentStandard   movementhandleragentstandard.cpp:80
-namespace f4m_142551370 {
-extern const void* const DAT_1430359c8[];
-extern const void* const DAT_143035a40[];
-extern const void* const DAT_143035a68[];
-
-struct PipelineStage
-{
-    const void* const* dispatch;
-};
-
-struct MovementHandlerCore
-{
-    const void* const* dispatch;
-    void* owner;
-    uint64_t state;
-};
-
-void IPipelineStageInterface_dtor(PipelineStage* stage) throw();
-void MovementAgent_dtor(MovementHandlerCore* core) throw();
-
-struct MovementHandlerAgentStandard : MovementHandlerCore
-{
-    PipelineStage updateStage;
-    PipelineStage outputStage;
-
-    void MovementHandlerAgentStandard_dtor();
-};
-
-void MovementHandlerAgentStandard::MovementHandlerAgentStandard_dtor()
-{
-    dispatch = DAT_1430359c8;
-    updateStage.dispatch = DAT_143035a40;
-    outputStage.dispatch = DAT_143035a68;
-    IPipelineStageInterface_dtor(&outputStage);
-    IPipelineStageInterface_dtor(&updateStage);
-    MovementAgent_dtor(this);
-}
-}   // namespace f4m_142551370
-
 // @f4 0x1425513c0
 // MovementHandlerAgentStandard::GetPipelineStageInterface   movementhandleragentstandard.cpp:88
 namespace f4m_1425513d0 {
@@ -157,62 +116,6 @@ void* MovementHandlerAgentStandard_GetPipelineStageInterface(MovementHandlerAgen
     return 0;
 }
 }   // namespace f4m_1425513d0
-
-// @f4 0x142551400
-// MovementHandlerAgentStandard::GetAgentType   movementhandleragentstandard.cpp:100
-namespace f4m_142551410 {
-extern int DAT_146594fa0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentStandard_GetAgentType()
-{
-    if ((DAT_146594fa0 & 1) == 0)
-    {
-        DAT_146594fa0 = DAT_146594fa0 | 1;
-        BSFixedString_ctor(typeString_f, "Standard Handler Agent");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142551410
-
-// @f4 0x142551460
-// MovementHandlerAgentStandard::QClassAgentType   movementhandleragentstandard.cpp:108
-namespace f4m_142551470 {
-extern int DAT_146594fa0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentStandard_QClassAgentType()
-{
-    if ((DAT_146594fa0 & 1) == 0)
-    {
-        DAT_146594fa0 = DAT_146594fa0 | 1;
-        BSFixedString_ctor(typeString_f, "Standard Handler Agent");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142551470
-
-// @f4 0x1425514c0
-// MovementHandlerAgentStandard::GetAgentSaveType   movementhandleragentstandard.cpp:117
-namespace f4m_1425514d0 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementHandlerAgentStandard_GetAgentSaveType() { return 22; }
-}   // namespace f4m_1425514d0
-
-// @f4 0x1425514d0
-// MovementHandlerAgentStandard::QClassAgentSaveType   movementhandleragentstandard.cpp:125
-namespace f4m_1425514e0 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementHandlerAgentStandard_QClassAgentSaveType() { return 22; }
-}   // namespace f4m_1425514e0
 
 // @f4 0x1425514e0
 // MovementHandlerAgentStandard::GetHandlerAgentType   movementhandleragentstandard.cpp:134
@@ -262,50 +165,6 @@ void MovementHandlerAgentStandard_GetTweenerAgentType(BSTArray_142551510* self)
     ((void (**)(BSTArray_142551510*))other->vftable)[1](other);
 }
 }   // namespace f4m_142551510
-
-// @f4 0x142551520
-// MovementHandlerAgentStandard::RegisterWithController   movementhandleragentstandard.cpp:152
-namespace f4m_142551530 {
-struct Obj {
-    char m_pad_0x0[0x80];
-    void* m_value;
-};
-
-void MovementHandlerAgentStandard_RegisterWithController(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_142551530
-
-// @f4 0x142551530
-// MovementHandlerAgentStandard::UnregisterWithController   movementhandleragentstandard.cpp:159
-namespace f4m_142551540 {
-struct FUN_140c97d00_Target
-{
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint64_t unk80;
-};
-
-extern "C" void MovementHandlerAgentStandard_UnregisterWithController(FUN_140c97d00_Target* self)
-{
-    if (self->unk80 != 0)
-    {
-        self->unk80 = 0;
-    }
-}
-}   // namespace f4m_142551540
 
 // @f4 0x142551550
 // MovementHandlerAgentStandard::Init   movementhandleragentstandard.cpp:266
@@ -412,17 +271,6 @@ void MovementHandlerAgentStandard::MovementHandlerAgentStandard_Init(MovementUpd
         controller->Apply(&unk60);
 }
 }   // namespace f4m_142551560
-
-// @f4 0x1425526a0
-// MovementHandlerAgentStandard::UpdateLargeDelta   movementhandleragentstandard.cpp:597
-namespace f4m_1425526b0 {
-class MovementHandlerAgentStandard;
-
-// src: RTTI (slot 3 of MovementHandlerAgentStandard's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void MovementHandlerAgentStandard_UpdateLargeDelta(MovementHandlerAgentStandard* object)
-{
-}
-}   // namespace f4m_1425526b0
 
 // @f4 0x1425526b0
 // MovementHandlerAgentStandard::Update   movementhandleragentstandard.cpp:606
@@ -640,56 +488,6 @@ void MovementHandlerAgentStandard::UpdateLastFrameMovementDataBasedOnRequestedAn
 }
 }   // namespace f4m_142552ee0
 
-// @f4 0x142553e60
-// MovementHandlerAgentStandard::`scalar deleting destructor'
-namespace f4m_142553e70 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1430359c8[];
-extern unsigned char DAT_143035a40[];
-extern unsigned char DAT_143035a68[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* MovementAgent_dtor(void*);
-void* IPipelineStageInterface_dtor(void*);
-
-void* MovementHandlerAgentStandard_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_1430359c8;
-    apArg1->m18 = DAT_143035a40;
-    Object2* sub = (Object2*)&apArg1->m20;
-    sub->m0 = DAT_143035a68;
-    IPipelineStageInterface_dtor(sub);
-    IPipelineStageInterface_dtor(&apArg1->m18);
-    MovementAgent_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142553e70
-
 // @f4 0x142554070
 // MovementHandlerUpdateDataSmallDelta::GetDataForActionOrGoal   movementhandlerupdatedata.h:160
 namespace f4m_142554080 {
@@ -729,42 +527,6 @@ bool MovementHandlerUpdateDataSmallDelta_GetDataForActionOrGoal(Object* object, 
 }
 }   // namespace f4m_142554080
 
-// @f4 0x142b3f9d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3f9e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3f9e0
-
-// @f4 0x142b3fa60
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3fa70 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3fa70
-
-// @f4 0x142b3fa80
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3fa90 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3fa90
-
 // @f4 0x142c03cd0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentStandard''
 namespace f4m_142c03ce0 {
@@ -778,14 +540,3 @@ void destroy_autoRegisterMovementHandlerAgentStandard()
     DAT_146594f88 = &DAT_142c69048;
 }
 }   // namespace f4m_142c03ce0
-
-// @f4 0x142c03e60
-// `MovementHandlerAgentStandard::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03e70 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03e70

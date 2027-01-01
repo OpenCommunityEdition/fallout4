@@ -4,22 +4,28 @@ namespace BooksRead { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) TESObjectBOOK;
 struct __declspec(dllexport) OBJ_BOOK;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsmessage.h"
 #include "shared/tesforms/objects/tesobjectbook.h"
+#include "shared/tesforms/objects/tesobjectbook.local.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
-#ifdef BETAVERSION
-#include "shared/tesforms/objects/tesobjectbook.local.h"
-#endif
 
 template void BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BooksRead::Event> *const &>(unsigned int, unsigned int, BSTEventSink<BooksRead::Event> *const &);
 template unsigned int Find<BSTEventSink<BooksRead::Event> *, ArrayEqualFunctor<BSTEventSink<BooksRead::Event> *, BSTEventSink<BooksRead::Event> *>, BSTArrayHeapAllocator, BSTEventSink<BooksRead::Event> *>(BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BooksRead::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BooksRead::Event> *, BSTEventSink<BooksRead::Event> *> const &);

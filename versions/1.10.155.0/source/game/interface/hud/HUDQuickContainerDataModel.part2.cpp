@@ -2390,69 +2390,6 @@ void TESObjectREFR_ForEachInventoryItem(Holder* holder, void* value, bool skip) 
 }
 }   // namespace f4m_140a98770
 
-// @f4 0x140a987f0
-// TESObjectREFR::ForEachInventoryItem<`anonymous namespace'::HealthiestBatteryCollector>   tesobjectrefr.h:1004
-namespace f4m_140a98800 {
-
-struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-struct Inner {
-    char pad_00[0x20];
-};
-struct Owner {
-    char pad_00[0x58];
-    Inner inner;
-    Lock lock;
-};
-struct Pair {
-    void* first;
-    void* second;
-};
-struct Holder {
-    char pad_00[0xf8];
-    Owner* owner;
-};
-
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
-void BSTArray_ForEach_2(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
-void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_2(Manager* manager, Pair* pair);
-
-// Scoped hold of a lock for the duration of a block.
-struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
-        lock = target;
-        BSReadWriteLock_LockForRead(lock);
-    }
-    ~LockHold() {
-        if (lock) BSReadWriteLock_UnlockRead(lock);
-    }
-};
-
-// Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_2(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
-    if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_2(&owner->inner, value);
-    } else if (!skip) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
-            Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
-            TESContainer_ForEachContainerObject_2(manager, &pair);
-        }
-    }
-}
-}   // namespace f4m_140a98800
-
 // @f4 0x140a9e190
 // BSTCachedCalculation<<lambda_02b2de47ee87a9e4f40fbd9985f7b425> >::operator()   bstcachedcalculation.h:54
 namespace f4m_140a9e1a0 {

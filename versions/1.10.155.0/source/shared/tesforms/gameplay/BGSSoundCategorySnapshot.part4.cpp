@@ -147,21 +147,6 @@ Snap* BGSSoundCategorySnapshot_ctor(Snap* obj, unsigned char value) {
 }
 }   // namespace f4m_1402d8e40
 
-// @f4 0x1402d8e90
-// BGSSoundCategorySnapshot::~BGSSoundCategorySnapshot   bgssoundcategorysnapshot.cpp:49
-namespace f4m_1402d8ea0 {
-extern const void* const DAT_142c6d6d8[];
-extern void BSTScatterTableBase_dtor(void*);
-extern void TESForm_dtor(void*);
-
-// src: REASONED uses the class dispatch identified by RTTI, then destroys the member and base in order.
-void DestroyBGSSoundCategorySnapshot(uint8_t* object) {
-    *reinterpret_cast<const void* const**>(object) = DAT_142c6d6d8;
-    BSTScatterTableBase_dtor(object + 0x28);
-    TESForm_dtor(object);
-}
-}   // namespace f4m_1402d8ea0
-
 // @f4 0x1402d8ec0
 // BGSSoundCategorySnapshot::GetCategoryMult   bgssoundcategorysnapshot.cpp:141
 namespace f4m_1402d8ed0 {
@@ -671,37 +656,6 @@ bool TESFile::GetChunkDataStructStream_1402d98d0(T& aStruct)
 template bool TESFile::GetChunkDataStructStream_1402d98d0<BGSSoundKeywordMapping::ReverbMapTESFileHelper>(BGSSoundKeywordMapping::ReverbMapTESFileHelper&);
 }   // namespace f4m_1402d98d0
 
-// @f4 0x1402da3b0
-// BGSSoundCategorySnapshot::`scalar deleting destructor'
-namespace f4m_1402da3c0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142c6d6d8[];
-void BSTScatterTableBase_dtor(void* ptr);
-void TESForm_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BGSSoundCategorySnapshot_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142c6d6d8;
-    BSTScatterTableBase_dtor(reinterpret_cast<uint8_t*>(self) + 40);
-    TESForm_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1402da3c0
-
 // @f4 0x1402da500
 // ConcreteFormFactory<BGSSoundCategorySnapshot,152>::Create   tesform.h:210
 namespace f4m_1402da510 {
@@ -778,15 +732,6 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 
 template TESForm* ConcreteFormFactory<BGSSoundCategorySnapshot, 152>::Create();
 }   // namespace f4m_1402da510
-
-// @f4 0x1402da890
-// BGSSoundCategorySnapshot::CategoryMapTESFileHelper::QCategoryAsForm   bgssoundcategorysnapshot.h:88
-namespace f4m_1402da8a0 {
-// Reads the 32-bit value the argument points to.
-int BGSSoundCategorySnapshot_CategoryMapTESFileHelper_QCategoryAsForm(int* value) {
-    return *value;
-}
-}   // namespace f4m_1402da8a0
 
 // @f4 0x1429c0d20
 // `anonymous namespace'::`dynamic initializer for 'sSoundCategorySnapshotFactory''   bgssoundcategorysnapshot.cpp:22

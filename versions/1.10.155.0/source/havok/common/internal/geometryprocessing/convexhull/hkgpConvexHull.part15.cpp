@@ -134,33 +134,6 @@ Object* hkgpConvexHull_SimplifyConfig_ctor(Object* apArg1)
 }
 }   // namespace f4m_141811880
 
-// @f4 0x141811890
-// hkgpConvexHull::AbsoluteScaleConfig::AbsoluteScaleConfig   hkgpconvexhull.cpp:55
-namespace f4m_1418118a0 {
-// src: PC_PDB_2019 0x1418118a0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-namespace hkgpConvexHull {
-class AbsoluteScaleConfig
-{
-public:
-    AbsoluteScaleConfig();
-
-    struct { uint32_t unk00; } m_method;   // 00 hkgpConvexHull::AbsoluteScaleConfig::Method
-    float m_minComDistance;   // 04
-    float m_featurePreservationFactor;   // 08
-};
-}
-
-
-hkgpConvexHull::AbsoluteScaleConfig::AbsoluteScaleConfig()
-{
-    m_method.unk00 = (uint32_t)0x1;
-    m_minComDistance = 9.99999975e-06f;
-    m_featurePreservationFactor = 0.0f;
-}
-}   // namespace f4m_1418118a0
-
 // @f4 0x1418118b0
 // hkgpConvexHull::hkgpConvexHull   hkgpconvexhull.cpp:63
 namespace f4m_1418118c0 {
@@ -352,24 +325,6 @@ Object3_141811a10* hkgpConvexHull::clone() const
     return value5;
 }
 }   // namespace f4m_141811a10
-
-// @f4 0x141811b00
-// hkgpConvexHull::deleteUserObject   hkgpconvexhull.cpp:105
-namespace f4m_141811b10 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-
-void hkgpConvexHull_deleteUserObject(int64_t argument1)
-{
-  uint64_t *value1;
-
-  value1 = *(uint64_t **)(argument1 + 0x20);
-  if (value1 != (uint64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
-  }
-  *(uint64_t *)(argument1 + 0x20) = 0;
-  return;
-}
-}   // namespace f4m_141811b10
 
 // @f4 0x141811b30
 // hkgpConvexHull::build   hkgpconvexhull.cpp:126
@@ -748,25 +703,6 @@ hkSimdFloat32 hkgpConvexHull::maximumDistanceToPlanes(const hkVector4f& point, i
 	return maxDistance;
 }
 }   // namespace f4m_141818e20
-
-// @f4 0x141818f40
-// hkgpConvexHull::getConfiguration   hkgpconvexhull.cpp:1967
-namespace f4m_141818f50 {
-// hkgpConvexHull_getConfiguration: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t hkgpConvexHull_getConfiguration(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_141818f50
 
 // @f4 0x141818f50
 // hkgpConvexHull::getDimensions   hkgpconvexhull.cpp:1972
@@ -3515,25 +3451,6 @@ template void _calcSideInfo<2, 4>(const hkgpConvexHull *__restrict, hkgpConvexHu
 }
 }   // namespace f4m_14181cd60
 
-// @f4 0x14181d190
-// hkMemoryAllocator::_bufAlloc<`anonymous namespace'::EdgeCollapseData>   hkmemoryallocator.h:187
-namespace f4m_14181d1a0 {
-struct Object {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
-};
-
-void* hkMemoryAllocator_bufAlloc(Object* object, uint32_t& value)
-{
-    int scaled = value << 5;
-    void* result = object->unknown018(&scaled);
-    value = scaled / 32;
-    return result;
-}
-}   // namespace f4m_14181d1a0
-
 // @f4 0x14181d250
 // hkAlgorithm::_explicitStackQuickSort<unsigned int,hkAlgorithm::less<unsigned int> >   hksort.inl:155
 namespace f4m_14181d260 {
@@ -3804,104 +3721,6 @@ template <> template <> bool HullEdge::applyFan<HullFanVolume>(HullFanVolume &ac
 }
 }   // namespace f4m_14181d650
 
-// @f4 0x14181da70
-// hkgpTopology::Edge<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkgpConvexHullImpl::Vertex *>::applyFan<hkgpConvexHullImpl::FanIncrementAndCheck>   hkgptopology.inl:103
-namespace f4m_14181da80 {
-// src: Havok 2014.1.0 SDK
-class hkgpTopology {
-public:
-    typedef uintptr_t Uid;
-    template<class T> static void unpackUid(Uid id, T*& triangle, unsigned& index) {
-        index = unsigned(id & 3);
-        triangle = reinterpret_cast<T*>(id & ~Uid(3));
-    }
-    template<class EDGE, class VERTEX, class TRIANGLE, class VERTEX_MEMBER>
-    struct Edge {
-        TRIANGLE* m_triangle;
-        unsigned m_index;
-
-        Edge(TRIANGLE* t, unsigned i) : m_triangle(t), m_index(i) {}
-        Edge(const Uid& id) { unpackUid(id, m_triangle, m_index); }
-
-        static unsigned ip1mod3(unsigned i) { return (9 >> (i << 1)) & 3; }
-        static unsigned ip2mod3(unsigned i) { return (18 >> (i << 1)) & 3; }
-        EDGE self() const { return EDGE(m_triangle, m_index); }
-        EDGE next() const { return EDGE(m_triangle, ip1mod3(m_index)); }
-        EDGE prev() const { return EDGE(m_triangle, ip2mod3(m_index)); }
-        EDGE link() const { return EDGE(m_triangle->link(m_index)); }
-        EDGE turnCw() const { return prev().link(); }
-        EDGE turnCcw() const { return link().next(); }
-        VERTEX_MEMBER& end() const { return m_triangle->vertex(ip1mod3(m_index)); }
-        Uid uid() const { return reinterpret_cast<Uid>(m_triangle) + m_index; }
-        bool isValid() const { return m_triangle != 0; }
-        bool operator!=(const EDGE& e) const { return uid() != e.uid(); }
-        template<class FNC> bool applyFan(FNC& fnc) const;
-    };
-};
-
-
-
-class hkgpConvexHullImpl {
-public:
-    struct Vertex {
-        Vertex* m_next;
-        Vertex* m_prev;
-        float m_source[4];
-        float m_position[4];
-    };
-
-    // src: Havok 2014.1.0 SDK
-    struct Triangle {
-        Triangle* m_next;
-        Triangle* m_prev;
-        Vertex* m_vertices[3];
-        hkgpTopology::Uid m_links[3];
-        Vertex*& vertex(int i) { return m_vertices[i]; }
-        hkgpTopology::Uid& link(int i) { return m_links[i]; }
-    };
-
-    struct Edge;
-    typedef hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex*> EdgeBase;
-    struct Edge : EdgeBase {
-        Edge(Triangle* t, unsigned i) : EdgeBase(t, i) {}
-        Edge(const hkgpTopology::Uid& id) : EdgeBase(id) {}
-    };
-
-    struct FanIncrementAndCheck {
-        bool m_visited;
-        bool operator()(const Edge& edge) {
-            float& count = edge.end()->m_position[3];
-            count += 1.0f;
-            if (count > 1.0f)
-                m_visited = true;
-            return true;
-        }
-    };
-};
-
-// src: PC_PDB_2019 0x14181da80
-// src: Havok 2014.1.0 SDK
-template<> template<>
-bool hkgpConvexHullImpl::EdgeBase::applyFan(hkgpConvexHullImpl::FanIncrementAndCheck& fnc) const {
-    hkgpConvexHullImpl::Edge base(self());
-    hkgpConvexHullImpl::Edge curr(base);
-    do {
-        if (!fnc(curr))
-            return false;
-        curr = curr.turnCw();
-    } while (curr.isValid() && curr != base);
-    if (!curr.isValid()) {
-        curr = base.turnCcw();
-        while (curr.isValid()) {
-            if (!fnc(curr))
-                return false;
-            curr = curr.turnCcw();
-        }
-    }
-    return true;
-}
-}   // namespace f4m_14181da80
-
 // @f4 0x14181fad0
 // hkgpConvexHullImpl::classify<hkgpConvexHullImpl::PositionAsSource>   hkgpconvexhullinternals.h:2257
 namespace f4m_14181fae0 {
@@ -4129,107 +3948,6 @@ void __cdecl f4_14181ffc0(uint32_t* arr, int count) {
 }
 }   // namespace f4m_14181ffc0
 
-// @f4 0x1418200e0
-// hkgpConvexHullImpl::fetchWorldPositions<hkgpConvexHullImpl::PositionAsSource>   hkgpconvexhullinternals.h:1021
-namespace f4m_1418200f0 {
-class hkgpConvexHullImpl // src: PC_PDB_2019 0x1418200f0
-{
-public:
-    struct PositionAsSource {}; // src: PC_PDB_2019 0x1418200f0
-
-    struct HullVertex // src: PDB 1.10.155
-    {
-        HullVertex* m_next; // src: PDB 1.10.155
-        void* m_pad08;
-        hkVector4f m_source; // src: PDB 1.10.155
-    };
-
-    struct VertexList
-    {
-        void* m_allocator;
-        HullVertex* m_used; // src: PDB 1.10.155
-        int m_numUsed; // src: PDB 1.10.155
-        unsigned int m_uid;
-    };
-
-    struct AbstractMesh
-    {
-        char m_pad00[0x10];
-        VertexList m_vertices; // src: PDB 1.10.155
-    };
-
-    char m_pad00[0x18];
-    AbstractMesh m_mesh; // src: PDB 1.10.155
-
-    template <typename T>
-    void fetchWorldPositions(hkArray<hkVector4f, hkContainerHeapAllocator>& positions) const;
-};
-
-// src: PC_PDB_2019 0x1418200f0
-template <>
-void hkgpConvexHullImpl::fetchWorldPositions<hkgpConvexHullImpl::PositionAsSource>(
-    hkArray<hkVector4f, hkContainerHeapAllocator>& positions) const
-{
-    int count = m_mesh.m_vertices.m_numUsed;
-    hkVector4f* dest = positions.expandBy(count);
-    for (const HullVertex* vertex = m_mesh.m_vertices.m_used; vertex != 0; vertex = vertex->m_next)
-    {
-        *dest++ = vertex->m_source;
-    }
-}
-}   // namespace f4m_1418200f0
-
-// @f4 0x141820180
-// hkgpConvexHullImpl::fetchWorldPositions<hkgpConvexHullImpl::PositionAsTransform>   hkgpconvexhullinternals.h:1021
-namespace f4m_141820190 {
-// hkgpConvexHullImpl::fetchWorldPositions<PositionAsTransform>: appends every hull vertex, transformed back to world space.
-// src: PC_PDB_2019 0x141820190
-
-struct hkgpConvexHullImpl
-{
-    struct HullVertex
-    {
-        HullVertex* m_next;                 // 00
-        char m_pad08[0x18];
-        int m_pos[3];                   // 20
-    };
-    struct PositionAsTransform {};
-
-    template <typename T> __forceinline void fetchWorldPositions(hkArray<hkVector4f, hkContainerHeapAllocator>& positions) const;
-
-    char m_pad00[0x18];
-    char m_pad18[0x18];
-    HullVertex* m_vertexList;               // 30 (mesh vertex list)
-    int m_numVertices;                  // 38
-    char m_pad3c[0xd4];
-    hkVector4f m_origin;                // 110
-    hkVector4f m_scale;                 // 120
-    hkVector4f m_scaleInv;              // 130
-};
-
-template <>
-__forceinline void hkgpConvexHullImpl::fetchWorldPositions<hkgpConvexHullImpl::PositionAsTransform>(hkArray<hkVector4f, hkContainerHeapAllocator>& positions) const
-{
-    hkVector4f* out = positions.expandBy(m_numVertices);
-    for (const HullVertex* v = m_vertexList; v; v = v->m_next)
-    {
-        hkIntVector iv;
-        iv.set(v->m_pos[0], v->m_pos[1], v->m_pos[2], 0);
-        hkVector4f p;
-        iv.convertS32ToF32(p);
-        p.zeroComponent<3>();
-        p.mul(m_scaleInv);
-        p.add(m_origin);
-        *out++ = p;
-    }
-}
-
-void hkgpConvexHullImpl_fetchWorldPositions(const hkgpConvexHullImpl* self, hkArray<hkVector4f, hkContainerHeapAllocator>& positions)
-{
-    self->fetchWorldPositions<hkgpConvexHullImpl::PositionAsTransform>(positions);
-}
-}   // namespace f4m_141820190
-
 // @f4 0x1418213e0
 // hkgpConvexHullImpl::getCentroid<hkgpConvexHullImpl::PositionAsSource>   hkgpconvexhullinternals.h:1837
 namespace f4m_1418213f0 {
@@ -4442,46 +4160,6 @@ const hkVector4f& hkgpConvexHullImpl::getCentroid<hkgpConvexHullImpl::PositionAs
 }
 }   // namespace f4m_141821470
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x141821520
-// hkgpConvexHullImpl::getFarthestVertex<hkgpConvexHullImpl::PositionAsSource>   hkgpconvexhullinternals.h:893
-namespace f4m_141821530 {
-struct Node_141821530
-{
-    Node_141821530* next;          
-    uint64_t unk08;
-    __declspec(align(16)) float position[4];  
-};
-
-struct List_141821530
-{
-    uint8_t unk00[0x30];
-    Node_141821530* head;          
-};
-
-void hkgpConvexHullImpl_getFarthestVertex(List_141821530* list, const float* target, float* out)
-{
-    __m128 targetVec = _mm_load_ps(target);
-    _mm_store_ps(out, targetVec);
-
-    __m128 best = _mm_setzero_ps();
-    Node_141821530* node = list->head;
-    while (node != 0)
-    {
-        __m128 nodePos = _mm_load_ps(node->position);
-        __m128 diff = _mm_sub_ps(_mm_load_ps(target), nodePos);
-        __m128 sq = _mm_mul_ps(diff, diff);
-        __m128 sumYX = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x55), _mm_shuffle_ps(sq, sq, 0));
-        __m128 total = _mm_add_ps(sumYX, _mm_shuffle_ps(sq, sq, 0xaa));
-        if (_mm_ucomigt_ss(total, best))
-        {
-            best = total;
-            _mm_store_ps(out, nodePos);
-        }
-        node = node->next;
-    }
-}
-}   // namespace f4m_141821530
 
 // @f4 0x141821580
 // hkgpConvexHullImpl::getFarthestVertex<hkgpConvexHullImpl::PositionAsTransform>   hkgpconvexhullinternals.h:893

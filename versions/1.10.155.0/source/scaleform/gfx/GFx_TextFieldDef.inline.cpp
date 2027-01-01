@@ -2,11 +2,15 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Clipboard; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) TextFieldDef; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextDef; } }
 
 #include "scaleform/gfx/gfx_fontresource.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_resourcehandle.h"
+#include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/gfx/gfx_textfielddef.h"
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_file.h"

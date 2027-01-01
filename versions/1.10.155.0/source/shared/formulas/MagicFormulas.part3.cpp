@@ -98,23 +98,6 @@ float MagicFormulas_AdjustMagicSpellCost(Node_140665d50* node, float value, int 
 }
 }   // namespace f4m_140665d50
 
-// @f4 0x140665de0
-// MagicFormulas::GetEnchantmentCharge   magicformulas.cpp:313
-namespace f4m_140665df0 {
-extern "C" float DAT_14372d400;
-extern "C" float DAT_14372d3e8;
-
-float MagicFormulas_GetEnchantmentCharge(float scalar)
-{
-    float multiplier = DAT_14372d400;
-    float offset = DAT_14372d3e8;
-    
-    float result = (scalar * multiplier) + offset;
-    
-    return result;
-}
-}   // namespace f4m_140665df0
-
 // @f4 0x140665e00
 // MagicFormulas::CheckExplosionStrength   magicformulas.cpp:326
 namespace f4m_140665e10 {
@@ -137,94 +120,6 @@ float MagicFormulas_CheckExplosionStrength(int a, int b, float c, int d)
     return result;
 }
 }   // namespace f4m_140665e10
-
-// @f4 0x140665e60
-// MagicFormulas::CalcMagickaReturn   magicformulas.cpp:358
-namespace f4m_140665e70 {
-extern volatile float DAT_142c4b198;
-extern float DAT_14372d718;
-extern float DAT_14372d700;
-// src: PC_PDB_2019 0x140665e70
-float MagicFormulas_CalcMagickaReturn(int aiWillpower, int aiStuntedMagicka, float afMaxMagicka)
-{
-    if (aiStuntedMagicka > 0) return 0.0f;
-    float scaled = afMaxMagicka * DAT_142c4b198;
-    return (static_cast<float>(aiWillpower) * DAT_14372d718 + DAT_14372d700) * scaled;
-
-}
-}   // namespace f4m_140665e70
-
-// @f4 0x140665ea0
-// MagicFormulas::GetWortcraftChance   magicformulas.cpp:368
-namespace f4m_140665eb0 {
-extern float DAT_14372d730;
-extern float DAT_14372d748;
-
-float MagicFormulas_GetWortcraftChance(int first, int second, int third)
-{
-    float firstValue = (float)first;
-    float secondValue = (float)second;
-    float thirdValue = (float)third;
-    return thirdValue * DAT_14372d730 + firstValue + secondValue * DAT_14372d748;
-}
-}   // namespace f4m_140665eb0
-
-// @f4 0x140665ee0
-// MagicFormulas::GetWortcraftEffectStrength   magicformulas.cpp:383
-namespace f4m_140665ef0 {
-extern "C" float DAT_14372d790;
-extern "C" float DAT_14372d7a8;
-
-extern "C" float MagicFormulas_GetWortcraftEffectStrength(float scalar)
-{
-    float multiplier = DAT_14372d790;
-    float scale = DAT_14372d7a8;
-    
-    float result = (scalar * multiplier) * scale;
-    
-    return result;
-}
-}   // namespace f4m_140665ef0
-
-// @f4 0x140665f00
-// MagicFormulas::CalcWortcraftDuration   magicformulas.cpp:396
-namespace f4m_140665f10 {
-// truncates a float toward zero
-int MagicFormulas_CalcWortcraftDuration(float value)
-{
-    return (int)value;
-}
-}   // namespace f4m_140665f10
-
-// @f4 0x140665f50
-// MagicFormulas::CalcConstantEffectEnchantmentDrain   magicformulas.cpp:416
-namespace f4m_140665f60 {
-extern "C" float DAT_14372d430;
-extern "C" float DAT_14372d418;
-
-float MagicFormulas_CalcConstantEffectEnchantmentDrain(float scalar)
-{
-    float multiplier = DAT_14372d430;
-    float offset = DAT_14372d418;
-    
-    float result = (scalar * multiplier) + offset;
-    
-    return result;
-}
-}   // namespace f4m_140665f60
-
-// @f4 0x140665fb0
-// MagicFormulas::CalcDiseaseTransferChance   magicformulas.cpp:436
-namespace f4m_140665fc0 {
-extern const float DAT_14372db08;
-extern const float DAT_14372daf0;
-
-// Maps a 0-100 rating (clamped at 100) linearly: the lower the rating, the larger the result.
-float MagicFormulas_CalcDiseaseTransferChance(int32_t rating) {
-    int32_t clamped = rating < 100 ? rating : 100;
-    return static_cast<float>(100 - clamped) * DAT_14372db08 + DAT_14372daf0;
-}
-}   // namespace f4m_140665fc0
 
 // @f4 0x140665fe0
 // MagicFormulas::CalcAccumulatingModifierEffectRate   magicformulas.cpp:490
@@ -274,103 +169,6 @@ float MagicFormulas_CalcActiveEffectMagnitude(float a_value, float a_distance, f
 }
 }   // namespace f4m_140666060
 
-// @f4 0x1406660f0
-// MagicFormulas::CalcDualCastingTime   magicformulas.cpp:510
-namespace f4m_140666100 {
-extern float DAT_14372e210;
-extern float DAT_14372e1f8;
-
-float MagicFormulas_CalcDualCastingTime(float input, float value)
-{
-    return DAT_14372e210 * value + DAT_14372e1f8;
-}
-}   // namespace f4m_140666100
-
-// @f4 0x140666110
-// MagicFormulas::CalcDualCastingEffectivenessMult   magicformulas.cpp:521
-namespace f4m_140666120 {
-extern float DAT_14372e240;
-extern float DAT_14372e228;
-
-float MagicFormulas_CalcDualCastingEffectivenessMult(float input, float value)
-{
-    return DAT_14372e240 * value + DAT_14372e228;
-}
-}   // namespace f4m_140666120
-
-// @f4 0x140666130
-// MagicFormulas::CalcDualCastCost   magicformulas.cpp:532
-namespace f4m_140666140 {
-extern const float DAT_14372e270;  // scale (1.5)
-extern const float DAT_14372e258;  // offset (0.0)
-
-// Linear curve using the shared scale and offset constants.
-struct LinearCurve
-{
-    float MagicFormulas_CalcDualCastCost(float input) const;
-};
-
-// Evaluates the curve at the input.
-float LinearCurve::MagicFormulas_CalcDualCastCost(float input) const
-{
-    return DAT_14372e270 * input + DAT_14372e258;
-}
-}   // namespace f4m_140666140
-
-// @f4 0x140666150
-// MagicFormulas::GetActorSoulLevel   magicformulas.cpp:542
-namespace f4m_140666160 {
-// The soul level for an actor level against the four threshold settings: 5 for a grand soul (or when asked for
-// one), then 4, 3, 2 and 1 down to the lowest threshold.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: CommonLibF4 Settings.h (SETTING_VALUE)
-union SETTING_VALUE
-{
-    int8_t c;
-    bool b;
-    float f;
-    uint8_t h;
-    int32_t i;
-    char* s;
-    uint32_t u;
-    uint32_t r;
-    uint32_t a;
-};
-
-// src: RTTI (Setting), members and getters after CommonLibF4 Settings.h
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    float GetFloat() const { return _value.f; }
-    uint32_t GetUInt() const { return _value.u; }
-
-    SETTING_VALUE _value;   // 08
-    const char* _key;       // 10
-};
-
-extern Setting iGrandSoulActorLevel_f;
-extern Setting iGreaterSoulActorLevel_f;
-extern Setting iCommonSoulActorLevel_f;
-extern Setting iLesserSoulActorLevel_f;
-
-int32_t MagicFormulas_GetActorSoulLevel(uint32_t actorLevel, bool grandSoul)
-{
-    if (grandSoul || actorLevel >= iGrandSoulActorLevel_f.GetUInt())
-        return 5;
-    if (actorLevel >= iGreaterSoulActorLevel_f.GetUInt())
-        return 4;
-    if (actorLevel >= iCommonSoulActorLevel_f.GetUInt())
-        return 3;
-    return actorLevel < iLesserSoulActorLevel_f.GetUInt() ? 1 : 2;
-}
-}   // namespace f4m_140666160
-
 // @f4 0x140666190
 // MagicFormulas::CalcMaxPlayerRunes   magicformulas.cpp:563
 namespace f4m_1406661a0 {
@@ -390,142 +188,6 @@ uint32_t MagicFormulas_CalcMaxPlayerRunes()
     return value5;
 }
 }   // namespace f4m_1406661a0
-
-// @f4 0x1406661e0
-// <lambda_8b73b357d6748effa961b460a3fbd634>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406661f0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_8b73b357_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406661f0
-
-// @f4 0x140666260
-// <lambda_6599fd09851f4c71e18c32fca40a84c1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140666270 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_6599fd09_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140666270
-
-// @f4 0x1406662f0
-// <lambda_702474e99c86368d4203085b422c074a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140666300 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_702474e9_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140666300
-
-// @f4 0x140666310
-// <lambda_702474e99c86368d4203085b422c074a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140666320 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_702474e9(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140666320
-
-// @f4 0x140666380
-// <lambda_a2b0195433fad2073771ae90f0b6a663>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140666390 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_a2b01954_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140666390
-
-// @f4 0x1406663d0
-// <lambda_a2b0195433fad2073771ae90f0b6a663>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406663e0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a2b01954(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1406663e0
 
 // @f4 0x142a37c10
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -559,28 +221,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_142a37c50
 
-// @f4 0x142a37c60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a37c70 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a37c70
-
-// @f4 0x142a37c70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a37c80 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a37c80
-
 // @f4 0x142a37c80
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142a37c90 {
@@ -591,18 +231,6 @@ void* init_MaxKeyValue_4(void) {
     return atexit_f(&destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_142a37c90
-
-// @f4 0x142a37cd0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a37ce0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a37ce0
 
 // @f4 0x142a37ce0
 // `dynamic initializer for 'VANSpellObject''   magicformulas.cpp:248
@@ -618,87 +246,6 @@ void init_VANSpellObject()
     atexit_f(destroy_VANSpellObject);
 }
 }   // namespace f4m_142a37cf0
-
-// @f4 0x142a37e70
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a37e80 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a37e80
-
-// @f4 0x142a3ae40
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a3ae50 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a3ae50
-
-// @f4 0x142a3ba30
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a3ba40 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a3ba40
-
-// @f4 0x142a3ba50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a3ba60 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a3ba60
-
-// @f4 0x142a3c670
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a3c680 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459dc3a4;
-extern float DAT_1459dc3a8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459dc3a4 = fBS2HkScaleSC_f;
-	DAT_1459dc3a8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a3c680
-
-// @f4 0x142a3c6a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a3c6b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459dc394;
-extern float DAT_1459dc398;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459dc394 = fHk2BSScaleSC;
-	DAT_1459dc398 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a3c6b0
 
 // @f4 0x142ba66e0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -729,26 +276,6 @@ void DestroyNiPtrArray_142ba66f0() {
     }
 }
 }   // namespace f4m_142ba66f0
-
-// @f4 0x142ba6750
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142ba6760 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142ba6760
-
-// @f4 0x142ba6760
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142ba6770 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142ba6770
 
 // @f4 0x142ba6770
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

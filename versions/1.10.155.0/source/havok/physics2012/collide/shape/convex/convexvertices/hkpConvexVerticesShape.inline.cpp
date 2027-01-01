@@ -1,16 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpConvexVerticesShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) hkFourTransposedPointsf;
 class __declspec(dllexport) hkIntVector;
+class __declspec(dllexport) hkSphere;
 #endif
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/vector/hkfourtransposedpointsf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/memory/util/hkmemutil.h"
+#include "havok/common/base/types/geometry/sphere/hksphere.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"

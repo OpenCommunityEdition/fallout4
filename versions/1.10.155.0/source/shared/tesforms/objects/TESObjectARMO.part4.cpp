@@ -17,51 +17,6 @@
 #include "Setting.h"
 #include <atomic>
 
-// @f4 0x140330b50
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140330b60 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140330b60
-
-// @f4 0x140330ba0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140330bb0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140330bb0
-
 // @f4 0x140330cb0
 // GetComponentsARMO   tesobjectarmo.cpp:56
 namespace f4m_140330cc0 {
@@ -2618,18 +2573,6 @@ float GetArmorDesirability(const void *armor, void *instance,
 }
 }   // namespace f4m_140332f70
 
-// @f4 0x140332fa0
-// `anonymous namespace'::ModKeywords   tesobjectarmobridge.cxx:44
-namespace f4m_140332fb0 {
-void BGSKeywordForm_ModKeywords();
-
-void ModKeywords_f(void)
-{
-    BGSKeywordForm_ModKeywords();
-    return;
-}
-}   // namespace f4m_140332fb0
-
 // @f4 0x140332fb0
 // `anonymous namespace'::ModDamageTypes   tesobjectarmobridge.cxx:54
 namespace f4m_140332fc0 {
@@ -2648,34 +2591,6 @@ extern "C" void ModDamageTypes_f(Cls_140332fc0* self, void* a, void* b, uint8_t 
     BGSTypedFormValuePair_ModValues(reinterpret_cast<uint8_t*>(self) + 0x30, a, b, r9, c);
 }
 }   // namespace f4m_140332fc0
-
-// @f4 0x140333010
-// `anonymous namespace'::GetDamageTypes   tesobjectarmobridge.cxx:60
-namespace f4m_140333020 {
-struct FUN_140333020_Result
-{
-    uint32_t kind;  // 0x00
-    uint32_t unk04;
-    void*    value; // 0x08
-};
-
-// Reasoned: reports the object at 0x30 as a kind-3 result.
-struct FUN_140333020_Object
-{
-    bool GetDamageTypes_f(FUN_140333020_Result* result) const;
-
-    uint8_t unk00[0x30];
-    void*   value; // 0x30
-};
-
-bool FUN_140333020_Object::GetDamageTypes_f(FUN_140333020_Result* result) const
-{
-    void* v = value;
-    result->kind = 3;
-    result->value = v;
-    return true;
-}
-}   // namespace f4m_140333020
 
 // @f4 0x140333030
 // `anonymous namespace'::ModActorValues   tesobjectarmobridge.cxx:71
@@ -2803,82 +2718,6 @@ void ModActorValues_f(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, un
 	BGSTypedFormValuePair_ModValues(&apThis->k38, auiArg1, apArg2, r0->u38, (unsigned char)((unsigned char)auiArg3));
 }
 }   // namespace f4m_140333040
-
-// @f4 0x140333090
-// `anonymous namespace'::GetActorValues   tesobjectarmobridge.cxx:80
-namespace f4m_1403330a0 {
-struct FUN_1403330a0_Result
-{
-    uint32_t kind;  // 0x00
-    uint32_t unk04;
-    void*    value; // 0x08
-};
-
-// Reasoned: reports the object at 0x38 as a kind-3 result.
-struct FUN_1403330a0_Object
-{
-    bool GetActorValues_f(FUN_1403330a0_Result* result) const;
-
-    uint8_t unk00[0x38];
-    void*   value; // 0x38
-};
-
-bool FUN_1403330a0_Object::GetActorValues_f(FUN_1403330a0_Result* result) const
-{
-    void* v = value;
-    result->kind = 3;
-    result->value = v;
-    return true;
-}
-}   // namespace f4m_1403330a0
-
-// @f4 0x1403330b0
-// `anonymous namespace'::ModEnchantments   tesobjectarmobridge.cxx:91
-namespace f4m_1403330c0 {
-void EnchantmentItem_ModEnchantments();
-
-void ModEnchantments_f(void)
-{
-    EnchantmentItem_ModEnchantments();
-    return;
-}
-}   // namespace f4m_1403330c0
-
-// @f4 0x1403330c0
-// `anonymous namespace'::ModMaterialSwaps   tesobjectarmobridge.cxx:101
-namespace f4m_1403330d0 {
-void BGSMaterialSwap_ModMaterialSwaps();
-
-void ModMaterialSwaps_f(void)
-{
-    BGSMaterialSwap_ModMaterialSwaps();
-    return;
-}
-}   // namespace f4m_1403330d0
-
-// @f4 0x1403330d0
-// `anonymous namespace'::ModBlockBashImpactData   tesobjectarmobridge.cxx:111
-namespace f4m_1403330e0 {
-void BGSBlockBashData_ModBlockBashImpactData();
-
-void ModBlockBashImpactData_f(void)
-{
-    BGSBlockBashData_ModBlockBashImpactData();
-    return;
-}
-}   // namespace f4m_1403330e0
-
-// @f4 0x1403330e0
-// `anonymous namespace'::ModBlockBashMaterial   tesobjectarmobridge.cxx:121
-namespace f4m_1403330f0 {
-void BGSBlockBashData_ModBlockBashMaterial();
-
-void ModBlockBashMaterial_f(void)
-{
-    BGSBlockBashData_ModBlockBashMaterial();
-    return;
-}
-}   // namespace f4m_1403330f0
 
 // @f4 0x1403330f0
 // ModfWeight   tesobjectarmobridge.cxx:136
@@ -3051,34 +2890,6 @@ void UpdateLinkedHandle(LinkedHandleOwner* owner, void* table, LinkedHandleSourc
 }
 }   // namespace f4m_1403331a0
 
-// @f4 0x140333210
-// GetuiValue   tesobjectarmobridge.cxx:137
-namespace f4m_140333220 {
-struct FUN_140333220_Result
-{
-    uint32_t kind;  // 0x00
-    uint32_t unk04;
-    uint32_t value; // 0x08
-};
-
-// Reasoned: reports the value at 0x48 as a kind-1 result.
-struct FUN_140333220_Object
-{
-    bool GetuiValue_f(FUN_140333220_Result* result) const;
-
-    uint8_t  unk00[0x48];
-    uint32_t value; // 0x48
-};
-
-bool FUN_140333220_Object::GetuiValue_f(FUN_140333220_Result* result) const
-{
-    uint32_t v = value;
-    result->kind = 1;
-    result->value = v;
-    return true;
-}
-}   // namespace f4m_140333220
-
 // @f4 0x140333230
 // ModuiHealth   tesobjectarmobridge.cxx:138
 namespace f4m_140333240 {
@@ -3116,34 +2927,6 @@ void ModuiHealth_f(ValueData* target, const ValueModifier* modifier, ValueSource
     target->value = Property_Mod_StepValue_2(modifier, target->value, sourceValue, rank);
 }
 }   // namespace f4m_140333240
-
-// @f4 0x1403332b0
-// GetuiHealth   tesobjectarmobridge.cxx:138
-namespace f4m_1403332c0 {
-struct FUN_1403332c0_Result
-{
-    uint32_t kind;  // 0x00
-    uint32_t unk04;
-    uint32_t value; // 0x08
-};
-
-// Reasoned: reports the value at 0x4c as a kind-1 result.
-struct FUN_1403332c0_Object
-{
-    bool GetuiHealth_f(FUN_1403332c0_Result* result) const;
-
-    uint8_t  unk00[0x4c];
-    uint32_t value; // 0x4c
-};
-
-bool FUN_1403332c0_Object::GetuiHealth_f(FUN_1403332c0_Result* result) const
-{
-    uint32_t v = value;
-    result->kind = 1;
-    result->value = v;
-    return true;
-}
-}   // namespace f4m_1403332c0
 
 // @f4 0x1403332d0
 // ModusRating   tesobjectarmobridge.cxx:139
@@ -3268,33 +3051,6 @@ void Holder_1403332e0::ModusRating_f(void* a, Source_1403332e0* source, uint8_t 
 }
 }   // namespace f4m_1403332e0
 
-// @f4 0x140333350
-// GetusRating   tesobjectarmobridge.cxx:139
-namespace f4m_140333360 {
-struct TargetStruct
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
-
-struct SourceStruct
-{
-    uint8_t unk00[0x54];
-    uint16_t unk54;
-};
-
-extern "C" uint8_t GetusRating_f(SourceStruct* self, TargetStruct* out)
-{
-    uint16_t val = self->unk54;
-
-    out->unk00 = 1;
-    out->unk08 = val;
-
-    return 1;
-}
-}   // namespace f4m_140333360
-
 // @f4 0x140333370
 // ModusIndex   tesobjectarmobridge.cxx:140
 namespace f4m_140333380 {
@@ -3323,33 +3079,6 @@ finish:
   return;
 }
 }   // namespace f4m_140333380
-
-// @f4 0x1403333f0
-// GetusIndex   tesobjectarmobridge.cxx:140
-namespace f4m_140333400 {
-struct TargetData
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
-
-struct SourceData
-{
-    uint8_t unk00[0x56];
-    uint16_t unk56;
-};
-
-extern "C" uint8_t GetusIndex_f(SourceData* self, TargetData* out)
-{
-    uint16_t val = self->unk56;
-
-    out->unk00 = 1;
-    out->unk08 = val;
-
-    return 1;
-}
-}   // namespace f4m_140333400
 
 // @f4 0x140333410
 // ModfColorRemappingIndex   tesobjectarmobridge.cxx:141
@@ -3497,51 +3226,6 @@ bool FUN_1403334a0_Object::GetfColorRemappingIndex_f(FUN_1403334a0_Result* resul
 }
 }   // namespace f4m_1403334a0
 
-// @f4 0x1403334b0
-// <lambda_34395131cc1e3f21200cfd457b607910>::<lambda_34395131cc1e3f21200cfd457b607910>   bsqueuedresourcecollection.h:216
-namespace f4m_1403334c0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_34395131_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1403334c0
-
-// @f4 0x1403334c0
-// <lambda_34395131cc1e3f21200cfd457b607910>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403334d0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_34395131_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403334d0
-
-// @f4 0x140333540
-// <lambda_c08968f6719be8b7e3e000efeb785346>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140333550 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c08968f6_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140333550
-
 // @f4 0x1403335c0
 // <lambda_c7627856a033fe9f338ca21047a055ca>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1403335d0 {
@@ -3613,89 +3297,6 @@ int lambda_cf880af0_op_call(Object* object, Source* source, Indexed* indexed, vo
 }
 }   // namespace f4m_140333660
 
-// @f4 0x1403336e0
-// <lambda_ba64cfdf97ce954f6ab0d2969892edd4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403336f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ba64cfdf_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1403336f0
-
-// @f4 0x140333730
-// <lambda_ba64cfdf97ce954f6ab0d2969892edd4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140333740 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ba64cfdf(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140333740
-
-// @f4 0x1403337b0
-// <lambda_8a4aac9bf1f6b00d897b671c446a1049>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403337c0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_8a4aac9b_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1403337c0
-
-// @f4 0x1403337d0
-// <lambda_8a4aac9bf1f6b00d897b671c446a1049>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1403337e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8a4aac9b(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1403337e0
-
 // @f4 0x140333820
 // <lambda_174d3e1428f5b5ce7ceb1a215478a52a>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140333830 {
@@ -3723,34 +3324,6 @@ bool lambda_174d3e14_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140333830
-
-// @f4 0x140333870
-// <lambda_174d3e1428f5b5ce7ceb1a215478a52a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140333880 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_174d3e14(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140333880
 
 // @f4 0x140333900
 // <lambda_f58185c54a5fd6d63b1c3ed375cbd035>::operator()   bgsobjectinstanceextra.h:212
@@ -3865,113 +3438,6 @@ BSContainer::ForEachResult ArmorModPriorityCollector::operator()(const BGSMod::A
 }
 }   // namespace f4m_1403339e0
 
-// @f4 0x140333aa0
-// <lambda_f59740d4440f79f1a9ac80d8c65fc323>::operator()   bgsobjectinstanceextra.h:289
-namespace f4m_140333ab0 {
-extern "C" void BGSMod_Container_ForEachPropertyMod(void* self, void* param);
-
-struct FUN_140333ab0_Struct
-{
-    uint8_t* unk00;
-    uint8_t* unk08;
-    void** unk10;
-    uint8_t* unk18;
-    void* unk20;
-};
-
-extern "C" int32_t lambda_f59740d4_op_call(FUN_140333ab0_Struct* self, uint8_t* param_rdx, void* param_r8, uint8_t param_r9b)
-{
-    if (*self->unk00 != 0)
-    {
-        uint8_t val = *self->unk08;
-        if (param_rdx[0xc5] != val)
-        {
-            return 1;
-        }
-    }
-
-    *self->unk10 = param_rdx;
-    *self->unk18 = param_r9b;
-    BGSMod_Container_ForEachPropertyMod(param_rdx + 0x88, self->unk20);
-    *self->unk10 = nullptr;
-    *self->unk18 = 1;
-    return 1;
-}
-}   // namespace f4m_140333ab0
-
-// @f4 0x140333b90
-// <lambda_42a667ecb4625883dc48531ed4bb6aef>::operator()   bgsobjectinstanceextra.h:190
-namespace f4m_140333ba0 {
-struct WorkItem;
-
-// Pointers to the fields a worker writes its progress into.
-struct WorkState
-{
-    bool* inUse;            // 0x00
-    uint8_t* ownerId;       // 0x08
-    WorkItem** current;     // 0x10
-    uint8_t* state;         // 0x18
-    void* context;          // 0x20
-};
-
-// The caller's view of the worker that owns the state.
-struct WorkerContext
-{
-    bool* active;           // 0x00
-    WorkState* state;       // 0x08
-};
-
-// The part of a work item that is handed to the worker.
-struct WorkSection
-{
-    uint8_t unknown[0x3D];
-};
-
-struct WorkItem
-{
-    uint8_t unknown00[0x10];
-    uint32_t flags;         // 0x10
-    uint8_t unknown14[0x74];
-    WorkSection section;    // 0x88
-    uint8_t ownerId;        // 0xC5
-};
-
-// The request that describes the work to perform.
-struct WorkRequest
-{
-    uint8_t unknown0[5];
-    uint8_t priority;       // 0x05
-    bool skip;              // 0x06
-};
-
-extern void BGSMod_Container_ForEachPropertyMod(WorkSection* section, void* context);
-
-int lambda_42a667ec_op_call(WorkerContext* context, WorkItem* item, WorkRequest* request)
-{
-    if (request->skip)
-        return 1;
-
-    if (*context->active)
-    {
-        const bool selected = ((item->flags >> 7) & 1) != 0;
-        if (selected)
-            return 1;
-    }
-
-    uint8_t priority = request->priority;
-    WorkState* state = context->state;
-    if (*state->inUse && item->ownerId != *state->ownerId)
-        return 1;
-
-    *state->current = item;
-    *state->state = priority;
-    BGSMod_Container_ForEachPropertyMod(&item->section, state->context);
-    *state->current = 0;
-    *state->state = 1;
-    return 1;
-}
-}   // namespace f4m_140333ba0
-
 // @f4 0x140333c30
 // <lambda_aed367fd64e06bf9b0d49122b8315e87>::operator()   bgsobjectinstanceextra.h:164
 namespace f4m_140333c40 {
@@ -4033,142 +3499,6 @@ int EntryVisitor_140333c40::lambda_aed367fd_op_call(const Entry_140333c40* entry
     return result;
 }
 }   // namespace f4m_140333c40
-
-// @f4 0x140333cb0
-// <lambda_714ba34b24674ea7f8bc55fd0d4f9c5b>::operator()   bgsobjectinstanceextra.h:164
-namespace f4m_140333cc0 {
-void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
-int lambda_42a667ec_op_call(void* object, void* found, uint32_t* source);
-
-int lambda_714ba34b_op_call(void** object, uint32_t* source)
-{
-    void* found = BGSObjectInstanceExtra_GetModFromID(*source);
-    if (found != NULL)
-        return lambda_42a667ec_op_call(*object, found, source);
-    return 1;
-}
-}   // namespace f4m_140333cc0
-
-// @f4 0x140333d80
-// BGSMod::Property::Mod::Apply<unsigned short>   bgsmod_property.h:176
-namespace f4m_140333d90 {
-extern "C" int Property_Mod_StepValue_2(void* object, uint32_t value, uint32_t other, bool flag);
-
-// src: reasoned name — recomputes a 16-bit coordinate from the object grid state.
-void Property_Mod_Apply(void* object, uint16_t* value, uint16_t* other, bool flag)
-{
-    *value = (uint16_t)Property_Mod_StepValue_2(object, *value, *other, flag);
-}
-}   // namespace f4m_140333d90
-
-// @f4 0x140333da0
-// BGSMod::Property::Mod::Apply<int>   bgsmod_property.h:176
-namespace f4m_140333db0 {
-struct Arg2;
-struct Arg1;
-
-struct Arg2
-{
-	unsigned int u0;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-unsigned int Property_Mod_StepValue_2(unsigned __int64, unsigned int, unsigned int);
-
-void Property_Mod_Apply_2(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2)
-{
-	unsigned int r0 = Property_Mod_StepValue_2(auiArg0, apArg1->u0, apArg2->u0);
-	unsigned __int64 v0 = r0;
-	apArg1->u0 = (unsigned int)v0;
-}
-}   // namespace f4m_140333db0
-
-// @f4 0x140333dc0
-// BGSMod::Property::Mod::Apply<float>   bgsmod_property.h:176
-namespace f4m_140333dd0 {
-float Property_Mod_StepValue(uint64_t, float, float);
-
-float Property_Mod_Apply_3(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const float value1 = *reinterpret_cast<const float*>(arg3);
-    const float value2 = *reinterpret_cast<const float*>(arg2);
-    const float callResult1 = Property_Mod_StepValue(arg1, value2, value1);
-    *reinterpret_cast<float*>(arg2) = callResult1;
-    return callResult1;
-}
-}   // namespace f4m_140333dd0
-
-// @f4 0x140334160
-// BGSObjectInstanceExtra::ForEachAttachmentAndIndex<<lambda_60d6435bcf2788754c0729abed6e77b1> >   bgsobjectinstanceextra.h:175
-namespace f4m_140334170 {
-struct Holder
-{
-    uint8_t* flagPtr;
-    void* unknown008;
-};
-
-void BGSObjectInstanceExtra_ForEachModIndexData(void* object, Holder** holder);
-
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex(void* object, void* value, uint8_t flag)
-{
-    Holder holder;
-    holder.flagPtr = &flag;
-    holder.unknown008 = value;
-    Holder* holderPtr = &holder;
-    BGSObjectInstanceExtra_ForEachModIndexData(object, &holderPtr);
-}
-}   // namespace f4m_140334170
-
-// @f4 0x140334190
-// BGSObjectInstanceExtra::ForEachAttachmentIndexAndRank<<lambda_f59740d4440f79f1a9ac80d8c65fc323> >   bgsobjectinstanceextra.h:188
-namespace f4m_1403341a0 {
-struct Holder
-{
-    uint8_t* flagPtr;
-    void* unknown008;
-};
-
-void BGSObjectInstanceExtra_ForEachModIndexData_2(void* object, Holder** holder);
-
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank(void* object, void* value, uint8_t flag)
-{
-    Holder holder;
-    holder.flagPtr = &flag;
-    holder.unknown008 = value;
-    Holder* holderPtr = &holder;
-    BGSObjectInstanceExtra_ForEachModIndexData_2(object, &holderPtr);
-}
-}   // namespace f4m_1403341a0
-
-// @f4 0x1403341c0
-// BGSObjectInstanceExtra::ForEachMod<<lambda_42a667ecb4625883dc48531ed4bb6aef> >   bgsobjectinstanceextra.h:162
-namespace f4m_1403341d0 {
-// Second argument points at an 8-byte value the callee reads.
-void BGSObjectInstanceExtra_ForEachModIndexData_2(void* owner, void* value);
-
-void BGSObjectInstanceExtra_ForEachMod(void* owner, void* value)
-{
-    void* saved = value;
-    BGSObjectInstanceExtra_ForEachModIndexData_2(owner, &saved);
-}
-}   // namespace f4m_1403341d0
-
-// @f4 0x1403341e0
-// BGSObjectInstanceExtra::ForEachMod<<lambda_818ab99c6afedbf2f120f4e91501ff4b> >   bgsobjectinstanceextra.h:162
-namespace f4m_1403341f0 {
-// Second argument points at an 8-byte value the callee reads.
-void BGSObjectInstanceExtra_ForEachModIndexData(void* owner, void* value);
-
-void BGSObjectInstanceExtra_ForEachMod_2(void* owner, void* value)
-{
-    void* saved = value;
-    BGSObjectInstanceExtra_ForEachModIndexData(owner, &saved);
-}
-}   // namespace f4m_1403341f0
 
 // @f4 0x140334200
 // BGSObjectInstanceExtra::ForEachModIndexData<<lambda_714ba34b24674ea7f8bc55fd0d4f9c5b> >   bgsobjectinstanceextra.h:144
@@ -4415,55 +3745,6 @@ scanLoop:
 }
 }   // namespace f4m_140334880
 
-// @f4 0x140334a80
-// ConcreteBoundObjectFormFactory<TESObjectARMO,29,1,1>::ConcreteBoundObjectFormFactory<TESObjectARMO,29,1,1>   tesobject.h:147
-namespace f4m_140334a90 {
-uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
-
-extern unsigned char DAT_142c7c1e8[];
-extern unsigned char DAT_142c7c288[];
-
-uint64_t ConcreteBoundObjectFormFactory_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c7c1e8);
-    IFormFactory_RegisterFormFactory(0x1d, arg1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c7c288);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg3;
-    return arg1;
-}
-}   // namespace f4m_140334a90
-
-// @f4 0x140334d10
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::Entry::operator==   bgsmod_bridge.h:326
-namespace f4m_140334d20 {
-// addr: 0x140334d20
-// src: reasoned name — compares a stored name with an optional name, ignoring case.
-
-bool Bridge_Entry_op_equals(const void *object, const char *name) {
-  const char *stored = *reinterpret_cast<const char *const *>(
-      static_cast<const uint8_t *>(object) + 0x10);
-  return (stored && name) ? (_stricmp(stored, name) == 0) : false;
-}
-}   // namespace f4m_140334d20
-
-// @f4 0x140334de0
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::Entry::operator()   bgsmod_bridge.h:298
-namespace f4m_140334df0 {
-typedef void (*Callback_140334df0)(void* a, void* b, void* c, bool d);
-
-struct Holder_140334df0 {
-    Callback_140334df0 callback;
-    void Bridge_Entry_op_call(void* a, void* b, void* c, bool d);
-};
-
-void Holder_140334df0::Bridge_Entry_op_call(void* a, void* b, void* c, bool d)
-{
-    if (callback)
-        callback(a, b, c, d);
-}
-}   // namespace f4m_140334df0
-
 // @f4 0x140334ee0
 // BSTArray<BGSMaterialSwap *,BSTArrayHeapAllocator>::`scalar deleting destructor'
 namespace f4m_140334ef0 {
@@ -4535,46 +3816,6 @@ void* BSTArray_scalar_deleting_destructor_2(ArrayObject* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_140334f70
-
-// @f4 0x140334fe0
-// ConcreteBoundObjectFormFactory<TESObjectARMO,29,1,1>::`scalar deleting destructor'
-namespace f4m_140334ff0 {
-class TESObjectARMO;
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void IFormFactory_UnregisterFormFactory(uint8_t formType);
-void IFormFactory_dtor(void* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-template <class Form, uint8_t FormType>
-class ConcreteFormFactory
-{
-public:
-    virtual ~ConcreteFormFactory()
-    {
-        IFormFactory_UnregisterFormFactory(FormType);
-        IFormFactory_dtor(this);
-    }
-};
-
-typedef ConcreteFormFactory<TESObjectARMO, 0x1d> ArmorFormFactory;
-
-ArmorFormFactory* ConcreteBoundObjectFormFactory_scalar_deleting_destructor(ArmorFormFactory* factory, unsigned int flags)
-{
-    factory->ArmorFormFactory::~ArmorFormFactory();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, factory, false);
-    }
-    return factory;
-}
-}   // namespace f4m_140334ff0
 
 // @f4 0x140335130
 // TESObjectARMO::InstanceData::`scalar deleting destructor'
@@ -4660,51 +3901,6 @@ void* TESObjectARMO_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_1403351e0
-
-// @f4 0x140335340
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::ApplyMods   bgsmod_bridge.h:105
-namespace f4m_140335350 {
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090(void* value);
-};
-
-struct ArgList
-{
-    void* unknown000;
-    void* unknown008;
-};
-
-extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank(void* context, ArgList* args, void* value, bool flag);
-
-void Property_Bridge_ApplyMods(void* owner, Object* object, void* context, void* value)
-{
-    ArgList args;
-    args.unknown000 = &object;
-    args.unknown008 = &value;
-    BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank(context, &args, value, true);
-    if (object != 0)
-        object->unknown090(value);
-}
-}   // namespace f4m_140335350
 
 // @f4 0x1403353a0
 // BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::ApplyMods   bgsmod_bridge.h:127
@@ -4802,84 +3998,6 @@ void BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::ApplyMods(
 }
 }   // namespace f4m_1403353b0
 
-// @f4 0x140335570
-// TESObjectARMO::GetCalculatedArmorRating   tesobjectarmo.h:278
-namespace f4m_140335580 {
-struct FUN_140335580_Item
-{
-    uint8_t unk00[0x54];
-    uint16_t    value; // 0x54
-};
-
-// Reasoned: the item's value, or this object's default (0x2a4) without an item.
-struct FUN_140335580_Owner
-{
-    uint16_t TESObjectARMO_GetCalculatedArmorRating(const FUN_140335580_Item* item) const;
-
-    uint8_t unk000[0x2a4];
-    uint16_t    defaultValue; // 0x2a4
-};
-
-uint16_t FUN_140335580_Owner::TESObjectARMO_GetCalculatedArmorRating(const FUN_140335580_Item* item) const
-{
-    if (item)
-        return item->value;
-    return defaultValue;
-}
-}   // namespace f4m_140335580
-
-// @f4 0x140335590
-// TESObjectARMO::GetDescriptionOwnerFile   tesobjectarmo.h:257
-namespace f4m_1403355a0 {
-// The file that owns an armor's description: the file of its template armor when it has one, else its own
-// (the last file that changed it).
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-class TESFile;
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESBoundObjects.h.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFile* GetFile(int index);   // src: the shared symbol map; -1 is the last file
-
-    unsigned char unknown008[0x18];
-};
-
-// src: RTTI (TESObjectARMO)
-class TESObjectARMO : public TESForm
-{
-public:
-    TESFile* TESObjectARMO_GetDescriptionOwnerFile();   // GetDescriptionOwnerFile (src: CommonLibF4 TESForms.h, slot 0x18)
-
-    unsigned char unknown020[0x2A0];
-    TESObjectARMO* armorTemplate;
-};
-
-TESFile* TESObjectARMO::TESObjectARMO_GetDescriptionOwnerFile()
-{
-    if (armorTemplate)
-        return armorTemplate->GetFile(-1);
-    return GetFile(-1);
-}
-}   // namespace f4m_1403355a0
-
-// @f4 0x140335610
-// ConcreteBoundObjectFormFactory<TESObjectARMO,29,1,1>::GetPropertyBridge   tesobject.h:149
-namespace f4m_140335620 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* ConcreteBoundObjectFormFactory_GetPropertyBridge(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_140335620
-
 // @f4 0x140335620
 // BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetPropertyCount   bgsmod_bridge.h:139
 namespace f4m_140335630 {
@@ -4889,129 +4007,6 @@ int Property_Bridge_GetPropertyCount(void* self)
     return 0xe;
 }
 }   // namespace f4m_140335630
-
-// @f4 0x140335630
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetPropertyDisplayName   bgsmod_bridge.h:178
-namespace f4m_140335640 {
-// solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
-
-class TESBoundObject;
-class TBO_InstanceData;
-class TESFurniture {
-public:
-    class InstanceData;
-};
-
-namespace BGSMod {
-namespace Filter {
-class Value;
-}
-namespace Property {
-class Mod;
-
-struct PropertyEntry {
-    void (*apply)(TBO_InstanceData*, const Mod*, TESBoundObject*, unsigned char);
-    bool (*get)(const TBO_InstanceData&, Filter::Value&);
-    const char* name;
-    const Setting* displayName;
-    const Setting* displayScale;
-    bool propertyFlag;
-};
-
-extern "C" const PropertyEntry Property_Bridge_PropertyA[];
-
-template <class T>
-class Bridge {
-public:
-    virtual const char* GetPropertyDisplayName_140335640(unsigned int auiIndex) const;
-    virtual bool GetPropertyValue(unsigned int auiIndex, const TBO_InstanceData& instance, Filter::Value& value) const;
-};
-
-// src: PC_PDB_2019 0x140335640
-template <>
-const char* Bridge<TESFurniture::InstanceData>::GetPropertyDisplayName_140335640(unsigned int auiIndex) const
-{
-    const PropertyEntry& property = Property_Bridge_PropertyA[auiIndex];
-    const char* text = property.displayName ? property.displayName->uValue.str : nullptr;
-    const char* result = text;
-    if (text) {
-        if (!text[0])
-            result = nullptr;
-    }
-    return result;
-}
-}
-}
-}   // namespace f4m_140335640
-
-// @f4 0x140335670
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetPropertyDisplayNameGS   bgsmod_bridge.h:194
-namespace f4m_140335680 {
-extern "C" {
-    extern const void* DAT_1436e42d8[];
-}
-
-void* Property_Bridge_GetPropertyDisplayNameGS(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
-    offset <<= 1;
-    return (void*)DAT_1436e42d8[offset];
-}
-}   // namespace f4m_140335680
-
-// @f4 0x140335690
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetPropertyDisplayScale   bgsmod_bridge.h:206
-namespace f4m_1403356a0 {
-// What a table entry points to at +0x20: a value with a float at +8.
-struct FloatValue_1403356a0
-{
-	void* unk00;    // 00
-	float m_value;  // 08
-};
-
-// One entry of the global table (0x30 bytes); GetFloat reads the float value, 1.0 when there is none.
-struct TableEntry_1403356a0
-{
-	void*                 unk00;     // 00
-	void*                 unk08;     // 08
-	void*                 unk10;     // 10
-	void*                 unk18;     // 18
-	FloatValue_1403356a0* m_float;   // 20
-	void*                 unk28;     // 28
-
-	float GetFloat() const { return m_float ? m_float->m_value : 1.0f; }
-};
-
-extern TableEntry_1403356a0 Property_Bridge_PropertyA[];
-
-// The owner of the lookup (its members are not used here).
-struct TableReader_1403356a0
-{
-	float Property_Bridge_GetPropertyDisplayScale(uint32_t a_index) const;
-};
-
-// The float of the given table entry, or 1.0 when the entry has none.
-float TableReader_1403356a0::Property_Bridge_GetPropertyDisplayScale(uint32_t a_index) const
-{
-	return Property_Bridge_PropertyA[a_index].GetFloat();
-}
-}   // namespace f4m_1403356a0
-
-// @f4 0x1403356c0
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetPropertyHigherIsBad   bgsmod_bridge.h:218
-namespace f4m_1403356d0 {
-struct Entry
-{
-    uint8_t unknown000;
-    uint8_t unknown001[0x2F];
-};
-
-extern Entry DAT_1436e42e8[];
-
-uint8_t Property_Bridge_GetPropertyHigherIsBad(void* object, uint32_t index)
-{
-    return DAT_1436e42e8[index].unknown000;
-}
-}   // namespace f4m_1403356d0
 
 // @f4 0x1403356e0
 // BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetPropertyIndex   bgsmod_bridge.h:148
@@ -5061,102 +4056,6 @@ uint32_t Property_Bridge_GetPropertyIndex(uint64_t argument1,int64_t argument2)
 }
 }   // namespace f4m_1403356f0
 
-// @f4 0x140335750
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetPropertyName   bgsmod_bridge.h:167
-namespace f4m_140335760 {
-extern "C" {
-    extern const void* DAT_1436e42d0[];
-}
-
-void* Property_Bridge_GetPropertyName(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
-    offset <<= 1;
-    return (void*)DAT_1436e42d0[offset];
-}
-}   // namespace f4m_140335760
-
-// @f4 0x140335770
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetPropertyValue   bgsmod_bridge.h:259
-namespace f4m_140335780 {
-class TESBoundObject;
-class TBO_InstanceData;
-class TESObjectARMO {
-public:
-    struct InstanceData;
-};
-
-namespace BGSMod {
-namespace Filter {
-class Value;
-}
-namespace Property {
-class Mod;
-
-struct PropertyEntry {
-    void (*apply)(TBO_InstanceData&, const Mod&, const TESBoundObject*, unsigned char);
-    typedef bool (*Getter)(const TBO_InstanceData&, Filter::Value&);
-    Getter get;
-    const char* name;
-    const Setting* displayName;
-    const Setting* displayScale;
-    bool propertyFlag;
-};
-
-extern "C" PropertyEntry Property_Bridge_PropertyA[];
-
-template <PropertyEntry::Getter PropertyEntry::*member>
-bool ReadProperty(const PropertyEntry& property, const TBO_InstanceData& instance, Filter::Value& value)
-{
-    bool success = property.*member != nullptr;
-    if (success)
-        success = (property.*member)(instance, value);
-    return success;
-}
-
-template <class T>
-class Bridge {
-public:
-    virtual const char* GetPropertyDisplayName(unsigned int auiIndex) const;
-    virtual bool GetPropertyValue(unsigned int auiIndex, const TBO_InstanceData& instance, Filter::Value& value) const;
-};
-
-// src: PC_PDB_2019 0x140335780
-template <>
-bool Bridge<TESObjectARMO::InstanceData>::GetPropertyValue(
-    unsigned int auiIndex, const TBO_InstanceData& instance, Filter::Value& value) const
-{
-    return ReadProperty<&PropertyEntry::get>(Property_Bridge_PropertyA[auiIndex], instance, value);
-}
-}
-}
-}   // namespace f4m_140335780
-
-// @f4 0x1403357a0
-// BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::GetViewablePropertyName   bgsmod_bridge.h:229
-namespace f4m_1403357b0 {
-struct FUN_140319dc0_Result
-{
-    uint8_t unknown000;
-};
-
-class FUN_140319dc0_Object
-{
-public:
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual FUN_140319dc0_Result* unknown010() = 0;
-};
-
-FUN_140319dc0_Result* Property_Bridge_GetViewablePropertyName(FUN_140319dc0_Object* object)
-{
-    FUN_140319dc0_Result* result = object->unknown010();
-    uint8_t code = result->unknown000;
-    if (code == 0x65 || code == 0x70 || code == 0x76)
-        return result + 2;
-    return result + 1;
-}
-}   // namespace f4m_1403357b0
-
 // @f4 0x1429c5110
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429c5120 {
@@ -5189,39 +4088,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429c5150
 
-// @f4 0x1429c5150
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429c5160 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429c5160
-
-// @f4 0x1429c5160
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429c5170 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429c5170
-
-// @f4 0x1429c5170
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429c5180 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429c5180
-
 // @f4 0x1429c5180
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429c5190 {
@@ -5245,54 +4111,6 @@ void init_ARMOregister()
     RegisterComponentAccessFunction_ctor(DAT_1458e3934, 0x1d, GetComponentsARMO_f);
 }
 }   // namespace f4m_1429c51a0
-
-// @f4 0x1429c51f0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c5200 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c5200
-
-// @f4 0x1429c5200
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429c5210 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c5210
-
-// @f4 0x1429c54c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429c54d0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c54d0
-
-// @f4 0x1429c54e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429c54f0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c54f0
 
 // @f4 0x1429c5500
 // `anonymous namespace'::`dynamic initializer for 'sArmorFactory''   tesobjectarmo.cpp:73
@@ -5353,36 +4171,6 @@ void destroy_HandleEntries()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b64a80
-
-// @f4 0x142b64ad0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b64ae0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b64ae0
-
-// @f4 0x142b64ae0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b64af0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b64af0
-
-// @f4 0x142b64af0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b64b00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b64b00
 
 // @f4 0x142b64b00
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

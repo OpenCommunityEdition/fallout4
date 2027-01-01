@@ -6497,45 +6497,6 @@ BSImagespaceShaderVLSSpotLight* BSImagespaceShaderVLSSpotLight_ctor(BSImagespace
 }
 }   // namespace f4m_1427fae80
 
-// @f4 0x1427fbc40
-// BSImagespaceShaderWaterDisplacementClearSimulation::BSImagespaceShaderWaterDisplacementClearSimulation   bsimagespaceshaderwaterdisplacement.h:47
-namespace f4m_1427fbc50 {
-extern "C" void BSImagespaceShader_ctor(void* self, const char* name);
-extern "C" void NiTArray_SetSize(void* self, int value);
-extern "C" void BSImagespaceShader_Initialize(void* self);
-
-extern "C" void* DAT_14308faf8;
-extern "C" void* DAT_14308fb90;
-extern "C" void* DAT_14308fba8;
-
-struct BSImagespaceShaderWaterDisplacementClearSimulation_1427fbc50
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18[0x100];
-    uint64_t unk118;
-    uint8_t unk120[0x38];
-    uint64_t unk158;
-    uint8_t unk160[0x68];
-    const char* unk1c8;
-    const char* unk1d0;
-};
-
-extern "C" void* BSImagespaceShaderWaterDisplacementClearSimulation_ctor(BSImagespaceShaderWaterDisplacementClearSimulation_1427fbc50* self)
-{
-    BSImagespaceShader_ctor(self, "ISWaterDisplacementClearSimulation");
-    self->unk00 = (uint64_t)&DAT_14308faf8;
-    self->unk10 = (uint64_t)&DAT_14308fb90;
-    self->unk118 = (uint64_t)&DAT_14308fba8;
-    NiTArray_SetSize(&self->unk158, 1);
-    self->unk1c8 = "BSISWaterDisplacementClearSimulation";
-    self->unk1d0 = "ISWaterDisplacement";
-    BSImagespaceShader_Initialize(self);
-    return self;
-}
-}   // namespace f4m_1427fbc50
-
 // @f4 0x1427fbcc0
 // BSImagespaceShaderWaterDisplacementNormals::BSImagespaceShaderWaterDisplacementNormals   bsimagespaceshaderwaterdisplacement.h:267
 namespace f4m_1427fbcd0 {
@@ -6730,53 +6691,6 @@ BSImagespaceShaderWaterDisplacementNormals::BSImagespaceShaderWaterDisplacementN
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace f4m_1427fbcd0
-
-// @f4 0x1427fbf60
-// BSImagespaceShaderWaterDisplacementRainRipple::BSImagespaceShaderWaterDisplacementRainRipple   bsimagespaceshaderwaterdisplacement.h:124
-namespace f4m_1427fbf70 {
-struct Object;
-
-struct Member158_Object
-{
-	char data[0x70];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0x100];
-	void** pVtable118;
-	char pad120[0x38];
-	Member158_Object k158;
-	char* p1c8;
-	char* p1d0;
-};
-
-extern char DAT_143090148[];
-extern char DAT_14308fc58[];
-extern char DAT_143090128[];
-extern void* DAT_143090018[];
-extern void* DAT_1430900b0[];
-extern void* DAT_1430900c8[];
-void BSImagespaceShader_ctor(Object*, void*);
-void NiTArray_SetSize(void*, unsigned int);
-void BSImagespaceShader_Initialize(Object*);
-
-Object* BSImagespaceShaderWaterDisplacementRainRipple_ctor(Object* apThis)
-{
-	BSImagespaceShader_ctor(apThis, DAT_143090128);
-	apThis->pVtable = DAT_143090018;
-	apThis->pVtable10 = DAT_1430900b0;
-	apThis->pVtable118 = DAT_1430900c8;
-	NiTArray_SetSize(&apThis->k158, 1);
-	apThis->p1c8 = DAT_143090148;
-	apThis->p1d0 = DAT_14308fc58;
-	BSImagespaceShader_Initialize(apThis);
-	return apThis;
-}
-}   // namespace f4m_1427fbf70
 
 // @f4 0x1427fbfe0
 // BSImagespaceShaderWaterDisplacementTexOffset::BSImagespaceShaderWaterDisplacementTexOffset   bsimagespaceshaderwaterdisplacement.h:69

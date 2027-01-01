@@ -18,7 +18,6 @@
 "?hknpShapeUtil_buildSphereMassProperties@f4m_1415783b0@@YAXPEAX00M0@Z": "?buildSphereMassProperties@hknpShapeUtil@@SA?AUhkResult@@AEBUMassConfig@hknpShape@@AEBVhkVector4f@@MAEAUhkDiagonalizedMassProperties@@@Z",
 "?hknpShape_buildMassProperties@f4m_1415783b0@@YAXPEAUObject_1415783b0@1@PEAX1@Z": "?buildMassProperties@hknpShape@@UEBAXAEBUMassConfig@1@AEAUhkDiagonalizedMassProperties@@@Z",
 "?hknpSphereShape_buildMassProperties@f4m_1415783b0@@YAXPEAUObject_1415783b0@1@PEAX1@Z": "?buildMassProperties@hknpSphereShape@@UEBAXAEBUMassConfig@hknpShape@@AEAUhkDiagonalizedMassProperties@@@Z",
-"?hknpSphereShape_calcMinAngleBetweenFaces@f4m_1415783a0@@YAMXZ": "?calcMinAngleBetweenFaces@hknpSphereShape@@UEBAMXZ",
 "?hknpSphereShape_ctor@f4m_141578360@@YA?AVhknpSphereShape@1@VhkFinishLoadedObjectFlag@1@@Z": "??0hknpSphereShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
 }
 }

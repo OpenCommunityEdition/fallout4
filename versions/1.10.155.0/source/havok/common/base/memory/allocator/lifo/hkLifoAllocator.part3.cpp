@@ -7,29 +7,6 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141506b60
-// hkLifoAllocator::hkLifoAllocator   hklifoallocator.cpp:40
-namespace f4m_141506b70 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-};
-
-extern unsigned char DAT_142dbd288[];
-
-Object* hkLifoAllocator_ctor(Object* apArg1, int apArg2)
-{
-    apArg1->m8 = 0;
-    apArg1->m10 = apArg2;
-    apArg1->m0 = DAT_142dbd288;
-    return apArg1;
-}
-}   // namespace f4m_141506b70
-
 // @f4 0x141506b80
 // hkLifoAllocator::init   hklifoallocator.cpp:46
 namespace f4m_141506b90 {

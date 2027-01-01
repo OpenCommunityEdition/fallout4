@@ -3426,62 +3426,6 @@ uint32_t lambda_08ce4627_op_call(char* p0, void* p1, void* p2)
 }
 }   // namespace f4m_14128fe70
 
-// @f4 0x141290020
-// <lambda_ece5f08e6e15ed2c796bbb882f85132a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141290030 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_4(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_ece5f08e_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_4((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141290030
-
-// @f4 0x141290280
-// <lambda_6f19b897713a509ecedffb263dc2b1ee>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141290290 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_6f19b897_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_141290290
-
-// @f4 0x1412902a0
-// <lambda_6f19b897713a509ecedffb263dc2b1ee>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412902b0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(void* owner, void* entry);
-
-bool lambda_6f19b897(void* entry)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1412902b0
-
 // @f4 0x141290510
 // <lambda_4a3d82799bb36c0ce28a813d5a64d09f>::operator()   bgsobjectinstanceextra.h:164
 namespace f4m_141290520 {
@@ -5523,93 +5467,6 @@ void DestroyAndEraseRangeOfItemSizeA0(uint8_t* fields, uint32_t first, uint32_t 
 }
 }   // namespace f4m_141295b30
 
-// @f4 0x141296280
-// BSTInterpolator<RotationPositionInfo,EaseInEaseOutInterpolator,GetCurrentRotationPositionFunctor>::StartInterpolation   bstinterpolator.inl:39
-namespace f4m_141296290 {
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x141296290 (function name, parameter names)
-// src: PDB 1.10.155 (class, struct, member, method and parameter names, bases and layouts of the stand-in types)
-
-// appTimer.uiLastTime (src: PDB 1.10.155: the member uiLastTime, at +0x18, of the global BSTimer appTimer); the shared map names neither
-extern unsigned __int64 DAT_145b5b6d8;
-
-// src: PDB 1.10.155 (class, the constructor, the size, 0x1)
-class EaseInEaseOutInterpolator
-{
-public:
-    EaseInEaseOutInterpolator();
-};
-
-// src: PDB 1.10.155 (class template, the constructor, the size, 0x1)
-template <class T>
-class GetCurrentRotationPositionFunctor
-{
-public:
-    GetCurrentRotationPositionFunctor();
-};
-
-// src: PDB 1.10.155 (class, the constructors, static members and members, the size, 0x10)
-class NiQuaternion
-{
-public:
-    NiQuaternion(float fAngle, const NiPoint3& axis);
-    NiQuaternion(float w, float x, float y, float z);
-    NiQuaternion();
-
-    static const NiQuaternion IDENTITY;
-    static const NiQuaternion ZERO;
-    static const float ms_fEpsilon;
-
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
-
-// src: PDB 1.10.155 (struct, members, the size, 0x1c)
-struct RotationPositionInfo
-{
-    NiPoint3 Position;
-    NiQuaternion Rotation;
-};
-
-// src: PDB 1.10.155 (class template and its instantiation, members, the size, 0x48)
-template <class TValue, class TInterpolator, template <class> class TFunctor>
-class BSTInterpolator
-{
-public:
-    void StartInterpolation(TValue aStart, TValue aFinish, float afMilliseconds, float afStartPercent);
-    void StartInterpolation(TInterpolator& aInterpFunc, TFunctor<TValue>& aCurrFunc, TValue aStart, TValue aFinish,
-                            float afMilliseconds, float afStartPercent)
-    {
-        Interpolate = aInterpFunc;
-        GetCurr = aCurrFunc;
-        Start = aStart;
-        Finish = aFinish;
-        fStartTime = static_cast<float>(DAT_145b5b6d8) - afMilliseconds * afStartPercent;
-        fDuration = afMilliseconds;
-        bFinished = false;
-    }
-
-    TInterpolator Interpolate;  // 00
-    TFunctor<TValue> GetCurr;   // 01
-    TValue Start;               // 04
-    TValue Finish;              // 20
-    float fDuration;            // 3c
-    float fStartTime;           // 40
-    bool bFinished;             // 44
-};
-
-// src: PC_PDB_2019 0x141296290
-template <>
-void BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurrentRotationPositionFunctor>::StartInterpolation(
-    RotationPositionInfo aStart, RotationPositionInfo aFinish, float afMilliseconds, float afStartPercent)
-{
-    StartInterpolation(Interpolate, GetCurr, aStart, aFinish, afMilliseconds, afStartPercent);
-}
-}   // namespace f4m_141296290
-
 // @f4 0x142ac9df0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142ac9e00 {
@@ -5660,87 +5517,6 @@ void InitIdentityMatrix_142ac9e40()
 }
 }   // namespace f4m_142ac9e40
 
-// @f4 0x142ac9f90
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ac9fa0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac9fa0
-
-// @f4 0x142acb4b0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142acb4c0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142acb4c0
-
-// @f4 0x142acb5b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142acb5c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142acb5c0
-
-// @f4 0x142acb5d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142acb5e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142acb5e0
-
-// @f4 0x142acb5f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142acb600 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adbdf4;
-extern float DAT_145adbdf8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adbdf4 = fBS2HkScaleSC_f;
-	DAT_145adbdf8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142acb600
-
-// @f4 0x142acb620
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142acb630 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adbde4;
-extern float DAT_145adbde8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adbde4 = fHk2BSScaleSC;
-	DAT_145adbde8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142acb630
-
 // @f4 0x142bf2580
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bf2590 {
@@ -5770,16 +5546,6 @@ void DestroyNiPtrArray_142bf2590() {
     }
 }
 }   // namespace f4m_142bf2590
-
-// @f4 0x142bf2620
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bf2630 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bf2630
 
 // @f4 0x142bf2630
 // nsInventory3DManager::`dynamic atexit destructor for 'Active3DManagers''

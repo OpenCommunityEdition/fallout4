@@ -14,17 +14,6 @@
 #include "NiTransform.h"
 #include "Setting.h"
 
-// @f4 0x141ccb840
-// CullingJob::QBatchEnabled   bscullingprocess.cpp:1119
-namespace f4m_141ccb850 {
-extern uint8_t DAT_14384e778;
-
-uint32_t CullingJob_QBatchEnabled()
-{
-    return DAT_14384e778;
-}
-}   // namespace f4m_141ccb850
-
 // @f4 0x141ccb850
 // CullingJob::BeginBatch   bscullingprocess.cpp:1123
 namespace f4m_141ccb860 {
@@ -39,51 +28,6 @@ void CullingJob_BeginBatch()
     BSJobs_JobList_Wait(DAT_146098e30->sub);
 }
 }   // namespace f4m_141ccb860
-
-// @f4 0x141ccb870
-// CullingJob::EndBatch   bscullingprocess.cpp:1134
-namespace f4m_141ccb880 {
-extern void* DAT_146098e30;
-void CullingJob_BatchCull_EndBatch(void*);
-
-void CullingJob_EndBatch()
-{
-    CullingJob_BatchCull_EndBatch(DAT_146098e30);
-}
-}   // namespace f4m_141ccb880
-
-// @f4 0x141ccb890
-// CullingJob::WaitBatch   bscullingprocess.cpp:1138
-namespace f4m_141ccb8a0 {
-extern void* DAT_146098e30;
-void CullingJob_BatchCull_WaitBatch(void*);
-
-void CullingJob_WaitBatch()
-{
-    CullingJob_BatchCull_WaitBatch(DAT_146098e30);
-}
-}   // namespace f4m_141ccb8a0
-
-// @f4 0x141ccb8b0
-// CullingJob::AddGroupToBatch   bscullingprocess.cpp:1130
-namespace f4m_141ccb8c0 {
-extern "C" void* DAT_146098e30;
-extern "C" void CullingJob_BatchCull_AddGroupToBatch(void* self, void* a2, uint8_t a3, uint8_t a4, void* a5, void* a6, void* a7);
-
-extern "C" void CullingJob_AddGroupToBatch(void* a1, uint8_t a2, uint8_t a3, void* a4, void* a5, void* a6)
-{
-    CullingJob_BatchCull_AddGroupToBatch(DAT_146098e30, a1, a2, a3, a4, a5, a6);
-}
-}   // namespace f4m_141ccb8c0
-
-// @f4 0x141ccb8f0
-// BSCuller::~BSCuller   bscullingprocess.cpp:114
-namespace f4m_141ccb900 {
-// Does nothing (an empty override or callback).
-void BSCuller_dtor()
-{
-}
-}   // namespace f4m_141ccb900
 
 // @f4 0x141ccb900
 // BSCuller::SetClipPlanes   bscullingprocess.cpp:132
@@ -198,53 +142,6 @@ int BSCuller_Add(CullingWork *work, NiAVObject *object, const NiBound &bound,
   return next;
 }
 }   // namespace f4m_141ccb940
-
-// @f4 0x141ccbbe0
-// BSCuller::Process   bscullingprocess.cpp:248
-namespace f4m_141ccbbf0 {
-struct Object;
-struct Type1_3a60;
-
-struct Object
-{
-	char pad00[0x3a60];
-	Type1_3a60* p3a60;
-	unsigned int u3a68;
-	char pad3a6c[0x3];
-	unsigned char u3a6f;
-};
-
-struct Type1_3a60
-{
-	char pad00[0xc4];
-	unsigned int uc4;
-};
-
-unsigned char BSPreCulledObjects_QEnabled();
-void BSCuller_ProcessCompoundFrustum(Object*, unsigned int);
-void BSCuller_ProcessVectorFrustum(Object*, unsigned int);
-
-void BSCuller_Process(Object* apThis, unsigned char auiArg1)
-{
-	if (apThis->u3a68 > 0)
-	{
-	unsigned char r0 = BSPreCulledObjects_QEnabled();
-	if (!(unsigned char)r0 || apThis->u3a6f)
-	{
-	Type1_3a60* v0 = apThis->p3a60;
-	if (v0)
-	{
-	if (v0->uc4)
-	{
-	BSCuller_ProcessCompoundFrustum(apThis, (unsigned char)((unsigned char)auiArg1));
-	return;
-	}
-	}
-	BSCuller_ProcessVectorFrustum(apThis, (unsigned char)((unsigned char)auiArg1));
-	}
-	}
-}
-}   // namespace f4m_141ccbbf0
 
 // @f4 0x141ccbc60
 // BSCuller::TestSingle   bscullingprocess.cpp:267
@@ -1430,54 +1327,6 @@ void BSCullingGroup_Reset(CullingQueues* queues) {
 }
 }   // namespace f4m_141ccd740
 
-// @f4 0x141ccda50
-// BSCullingGroup::InitSDM   bscullingprocess.cpp:1634
-namespace f4m_141ccda60 {
-void CullingJob_InitSDM();
-
-void BSCullingGroup_InitSDM(void)
-{
-    CullingJob_InitSDM();
-    return;
-}
-}   // namespace f4m_141ccda60
-
-// @f4 0x141ccda60
-// BSCullingGroup::KillSDM   bscullingprocess.cpp:1644
-namespace f4m_141ccda70 {
-void CullingJob_KillSDM();
-
-void BSCullingGroup_KillSDM(void)
-{
-    CullingJob_KillSDM();
-    return;
-}
-}   // namespace f4m_141ccda70
-
-// @f4 0x141ccda70
-// BSCullingGroup::CullerArenaAlloc::Allocate   bscullingprocess.cpp:1656
-namespace f4m_141ccda80 {
-extern void* DAT_146098e28;
-void CullerArenaScrapHeap_Allocate(void*, int);
-
-void BSCullingGroup_CullerArenaAlloc_Allocate(int apArg1)
-{
-    CullerArenaScrapHeap_Allocate(DAT_146098e28, apArg1);
-}
-}   // namespace f4m_141ccda80
-
-// @f4 0x141ccda90
-// BSCullingGroup::CullerArenaAlloc::Deallocate   bscullingprocess.cpp:1665
-namespace f4m_141ccdaa0 {
-extern void* DAT_146098e28;
-void CullerArenaScrapHeap_Deallocate(void*, void*);
-
-void BSCullingGroup_CullerArenaAlloc_Deallocate(void* apArg1)
-{
-    CullerArenaScrapHeap_Deallocate(DAT_146098e28, apArg1);
-}
-}   // namespace f4m_141ccdaa0
-
 // @f4 0x141ccdcb0
 // BSCullingGroup::AddP1   bscullingprocess.cpp:521
 namespace f4m_141ccdcc0 {
@@ -1609,74 +1458,6 @@ void BSCullingGroup::AddP1(BSGeometry *apGeom, const NiBound &aBound, bool abSta
 }
 }   // namespace f4m_141ccdcc0
 
-// @f4 0x141ccde80
-// BSCullingProcess::BSCullingProcess   bscullingprocess.cpp:1674
-namespace f4m_141ccde90 {
-// src: PC_PDB_2019 0x141ccde90 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class BSCompoundFrustum;
-class BSPortalGraphEntry;
-class NiVisibleArray;
-
-extern char DAT_14384e788[];
-
-class NiCullingProcess
-{
-public:
-    NiCullingProcess(NiVisibleArray*);
-    virtual ~NiCullingProcess();
-    uint8_t pad08[0x118];
-};
-
-struct BSTHashMap_NiAVObject_bool_BSTDefaultScatterTabl_8c41
-{
-    BSTHashMap_NiAVObject_bool_BSTDefaultScatterTabl_8c41(void* aunk18) : unk0C(0), unk10(0), unk14(0), unk18(aunk18), unk28(0) {}
-
-    uint8_t pad00[0xc];
-    uint32_t unk0C;   // 0C
-    uint32_t unk10;   // 10
-    uint32_t unk14;   // 14
-    void* unk18;   // 18
-    uint8_t pad20[0x8];
-    uint64_t unk28;   // 28
-};
-
-struct BSCullingProcess_BSCPCullingType
-{
-    BSCullingProcess_BSCPCullingType() : unk00(0) {}
-
-    uint32_t unk00;   // 00
-};
-
-struct NiPointer_NiAccumulator
-{
-    NiPointer_NiAccumulator() : unk00(0) {}
-
-    uint64_t unk00;   // 00
-};
-
-class BSCullingProcess : public NiCullingProcess
-{
-public:
-    BSCullingProcess(NiVisibleArray*);
-
-    BSTHashMap_NiAVObject_bool_BSTDefaultScatterTabl_8c41 kRoomSharedMap;   // 120 BSTHashMap<NiAVObject *,bool,BSTDefaultScatterTable>
-    BSPortalGraphEntry* pPortalGraphEntry;   // 150
-    BSCullingProcess_BSCPCullingType kCullMode;   // 158 BSCullingProcess::BSCPCullingType
-    uint8_t eTypeStackA[0x28];   // 15C BSCullingProcess::BSCPCullingType[40B]
-    unsigned int iCTStackIndex;   // 184
-    BSCompoundFrustum* pCompoundFrustum;   // 188
-    NiPointer_NiAccumulator spAccumulator;   // 190 NiPointer<NiAccumulator>
-    bool bRecurseToGeometry;   // 198
-};
-
-BSCullingProcess::BSCullingProcess(NiVisibleArray* apVisibleSet)
-    : NiCullingProcess(apVisibleSet), kRoomSharedMap((void*)DAT_14384e788), pPortalGraphEntry(0), kCullMode(), iCTStackIndex(0), pCompoundFrustum(0), spAccumulator(), bRecurseToGeometry(true)
-{
-}
-}   // namespace f4m_141ccde90
-
 // @f4 0x141ccdf00
 // BSCullingProcess::~BSCullingProcess   bscullingprocess.cpp:1680
 namespace f4m_141ccdf10 {
@@ -1725,38 +1506,6 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
     return NiCullingProcess_dtor(self);
 }
 }   // namespace f4m_141ccdf10
-
-// @f4 0x141ccdf60
-// BSCullingProcess::SetAccumulator   bscullingprocess.cpp:1686
-namespace f4m_141ccdf70 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x190.  src: reasoned name
-struct Holder {
-    char unknown000[0x190];
-    RefObject* object;
-
-    void BSCullingProcess_SetAccumulator(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::BSCullingProcess_SetAccumulator(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_141ccdf70
 
 // @f4 0x141ccdfa0
 // BSCullingProcess::Process   bscullingprocess.cpp:1693
@@ -2001,240 +1750,6 @@ void Handler_141cce2e0::BSCullingProcess_ProcessNonRecurse(Event_141cce2e0* evt)
 }
 }   // namespace f4m_141cce2e0
 
-// @f4 0x141cce480
-// BSCullingProcess::ProcessNonRecurse   bscullingprocess.cpp:1932
-namespace f4m_141cce490 {
-inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
-
-struct NiCamera_141cce490 {
-    unsigned char pad[0x160];
-    unsigned char bounds[0x20];     // 0x160
-};
-
-class Accumulator_141cce490 {
-public:
-    virtual void slot0();
-    virtual void DeleteThis();
-    volatile long refCount;         // 0x08
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void s13();
-    virtual void s14();
-    virtual void s15();
-    virtual void s16();
-    virtual void s17();
-    virtual void s18();
-    virtual void s19();
-    virtual void s20();
-    virtual void s21();
-    virtual void s22();
-    virtual void s23();
-    virtual void s24();
-    virtual void s25();
-    virtual void s26();
-    virtual void s27();
-    virtual void s28();
-    virtual void s29();
-    virtual void s30();
-    virtual void s31();
-    virtual void s32();
-    virtual void s33();
-    virtual void s34();
-    virtual void s35();
-    virtual void s36();
-    virtual void s37();
-    virtual void s38();
-    virtual void s39();
-    virtual void slot40(NiCamera_141cce490* node);
-};
-
-void NiCullingProcess_SetFrustum(void* self, void* bounds);
-void NiFrustumPlanes_op_assign(void* dest, void* src);
-class NiAVObject;
-
-class BSCullingProcess {
-public:
-    virtual void c0();
-    virtual void c1();
-    virtual void c2();
-    virtual void c3();
-    virtual void c4();
-    virtual void c5();
-    virtual void c6();
-    virtual void c7();
-    virtual void c8();
-    virtual void c9();
-    virtual void c10();
-    virtual void c11();
-    virtual void c12();
-    virtual void c13();
-    virtual void c14();
-    virtual void c15();
-    virtual void c16();
-    virtual void c17();
-    virtual void c18();
-    virtual void c19();
-    virtual void c20();
-    virtual void c21();
-    virtual void c22();
-    virtual void c23();
-    virtual void c24();
-    virtual void c25();
-    void ProcessNonRecurse(const NiCamera_141cce490* apCamera, NiAVObject* apScene);
-    void ProcessNonRecurse(NiAVObject* apScene);
-
-    unsigned char pad08[8];
-    void* current;                  // 0x10
-    NiCamera_141cce490* node;       // 0x18
-    unsigned char pad20[0x3c - 0x20];
-    unsigned char block3c[0x70];    // 0x3c
-    unsigned char blockac[0x11f - 0xac];
-    unsigned char flag11f;          // 0x11f
-    unsigned char pad120[0x190 - 0x120];
-    Accumulator_141cce490* notified;   // 0x190
-};
-
-// src: PC_PDB_2019 0x141cce490
-void BSCullingProcess::ProcessNonRecurse(const NiCamera_141cce490* apCamera, NiAVObject* apScene)
-{
-    if (apCamera && apScene) {
-        node = const_cast<NiCamera_141cce490*>(apCamera);
-        NiCullingProcess_SetFrustum(this, const_cast<unsigned char*>(apCamera->bounds));
-        if (flag11f)
-            NiFrustumPlanes_op_assign(block3c, blockac);
-        Accumulator_141cce490* ref = notified;
-        if (ref) {
-            _InterlockedIncrement(&ref->refCount);
-            ref->slot40(const_cast<NiCamera_141cce490*>(apCamera));
-        }
-        ProcessNonRecurse(apScene);
-        if (ref && AtomicDecrement(&ref->refCount) == 0)
-            ref->DeleteThis();
-    }
-}
-}   // namespace f4m_141cce490
-
-// @f4 0x141cce530
-// BSCullingProcess::AppendVirtual   bscullingprocess.cpp:1965
-namespace f4m_141cce540 {
-struct Arg;
-// Takes the forwarded argument.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
-    virtual void Unknown25();
-    virtual void Unknown26();
-    virtual void Unknown27();
-    virtual void Unknown28();
-    virtual void Unknown29();
-    virtual void Unknown30();
-    virtual void Unknown31();
-    virtual void Unknown32();
-    virtual void Unknown33();
-    virtual void Unknown34();
-    virtual void Unknown35();
-    virtual void Unknown36();
-    virtual void Unknown37();
-    virtual void Unknown38();
-    virtual void Unknown39();
-    virtual void Unknown40();
-    virtual void Unknown41();
-    virtual void Unknown42();
-    virtual void Unknown43();
-    virtual void Unknown44();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x168
-};
-
-// An object with an optional part at +0x190.  src: reasoned name
-struct Owner {
-    char unknown000[0x190];
-    Part* part;
-
-    void BSCullingProcess_AppendVirtual(Arg* arg);
-};
-
-// Forwards the argument to the part, if there is one.
-void Owner::BSCullingProcess_AppendVirtual(Arg* arg)
-{
-    if (part)
-        part->Handle(arg);
-}
-}   // namespace f4m_141cce540
-
-// @f4 0x141cce550
-// BSCullingProcess::AppendNonAccum   bscullingprocess.cpp:1983
-namespace f4m_141cce560 {
-class BSCullingProcess;
-
-void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
-{
-}
-}   // namespace f4m_141cce560
-
-// @f4 0x141cce560
-// BSCullingProcess::PushCullMode   bscullingprocess.cpp:1992
-namespace f4m_141cce570 {
-uint32_t BSCullingProcess_PushCullMode(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x184);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x158);
-    *reinterpret_cast<uint32_t*>(arg1 + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x184) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x184) + 1);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x158) = static_cast<uint32_t>(arg2);
-    return value2;
-}
-}   // namespace f4m_141cce570
-
-// @f4 0x141cce590
-// BSCullingProcess::PopCullMode   bscullingprocess.cpp:2006
-namespace f4m_141cce5a0 {
-struct Stack_141cce5a0 {
-    char unk000[0x158];
-    unsigned int current;     // 158
-    unsigned int saved[10];   // 15c
-    unsigned int depth;       // 184
-};
-
-// src: reasoned; pops one level and restores the saved value of the level below. Name unknown.
-void BSCullingProcess_PopCullMode(Stack_141cce5a0* stack)
-{
-    --stack->depth;
-    stack->current = stack->saved[stack->depth];
-}
-}   // namespace f4m_141cce5a0
-
 // @f4 0x141cce700
 // BSCullingProcess::ClearSharedMap   bscullingprocess.cpp:2038
 namespace f4m_141cce710 {
@@ -2279,179 +1794,6 @@ void BSCullingProcess_ClearSharedMap(ClearableTable_141cce710* table)
     table->unk134 = table->count;
 }
 }   // namespace f4m_141cce710
-
-// @f4 0x141cce840
-// BSCullingProcess::TestBaseVisibility   bscullingprocess.cpp:2136
-namespace f4m_141cce850 {
-struct Object;
-
-struct Member3c_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned __int64 u18;
-	char pad20[0x1c];
-	Member3c_Object k3c;
-};
-
-void BSOcclusionPlane_WithinFrustumDistFirst(unsigned __int64, void*, unsigned __int64);
-
-void BSCullingProcess_TestBaseVisibility(Object* apThis, unsigned __int64 auiArg1)
-{
-	BSOcclusionPlane_WithinFrustumDistFirst(auiArg1, &apThis->k3c, apThis->u18 + 0xa0);
-}
-}   // namespace f4m_141cce850
-
-// @f4 0x141cce860
-// BSCullingProcess::TestBaseVisibility   bscullingprocess.cpp:2147
-namespace f4m_141cce870 {
-struct Arg1;
-class Type1_18;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0x18];
-	Type1_18* p18;
-};
-
-class Type1_18
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44(void*, Object*);
-};
-
-struct Member3c_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x3c];
-	Member3c_Object k3c;
-};
-
-
-
-void BSCullingProcess_TestBaseVisibility_2(Object* apThis, Arg1* apArg1)
-{
-	apArg1->p18->V44(&apThis->k3c, apThis);
-}
-}   // namespace f4m_141cce870
-
-// @f4 0x141cce880
-// BSCullingProcess::TestBaseVisibility   bscullingprocess.cpp:2157
-namespace f4m_141cce890 {
-struct Object_141cce890 {
-    char unk00[0x3c];
-    char part[4];  // 3c
-};
-
-class Target_141cce890 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void* Slot44(void* part);
-};
-
-// src: reasoned; slot 44 of the target with this object +0x3c part. Name unknown.
-void* BSCullingProcess_TestBaseVisibility_3(Object_141cce890* object, Target_141cce890* target)
-{
-    return target->Slot44(object->part);
-}
-}   // namespace f4m_141cce890
 
 // @f4 0x141cce8a0
 // <lambda_b7c0f22df79f2318d68299ee1cf6aa3d>::<lambda_b7c0f22df79f2318d68299ee1cf6aa3d>   bscullingprocess.cpp:659
@@ -3177,48 +2519,6 @@ Service_141cd0180::~Service_141cd0180()
 }
 }   // namespace f4m_141cd0180
 
-// @f4 0x141cd0200
-// `anonymous namespace'::CullerArenaScrapHeap::~CullerArenaScrapHeap
-namespace f4m_141cd0210 {
-extern "C" void ScrapHeap_dtor(void* arg1);
-
-extern "C" {
-    extern uint64_t DAT_146098e28;
-}
-
-extern "C" void CullerArenaScrapHeap_dtor(void* self)
-{
-    
-    
-    
-    
-    
-    ScrapHeap_dtor((uint8_t*)self + 8);
-    DAT_146098e28 = 0;
-}
-}   // namespace f4m_141cd0210
-
-// @f4 0x141cd0220
-// CullingJob::SubGroupScrapHeap::~SubGroupScrapHeap   bscullingprocess.cpp:1054
-namespace f4m_141cd0230 {
-extern "C" void ScrapHeap_dtor(void* arg1);
-
-extern "C" {
-    extern uint64_t DAT_146098e38;
-}
-
-extern "C" void CullingJob_SubGroupScrapHeap_dtor(void* self)
-{
-    
-    
-    
-    
-    
-    ScrapHeap_dtor((uint8_t*)self + 8);
-    DAT_146098e38 = 0;
-}
-}   // namespace f4m_141cd0230
-
 // @f4 0x141cd0540
 // BSCullingProcess::`scalar deleting destructor'
 namespace f4m_141cd0550 {
@@ -3332,49 +2632,6 @@ void* BSCullingProcess_scalar_deleting_destructor(BSCullingProcess* object, uint
     return object;
 }
 }   // namespace f4m_141cd0550
-
-// @f4 0x141cd06b0
-// `anonymous namespace'::CullerArenaScrapHeap::`scalar deleting destructor'
-namespace f4m_141cd06c0 {
-// Deleting destructor of a singleton: destroys the member at +0x08, clears the singleton pointer and, when bit 0 of
-// the flags is set, frees the object to the game heap; returns the object.
-
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-struct Member08
-{
-	void ScrapHeap_dtor();
-};
-
-struct Singleton141cd06c0
-{
-	Singleton141cd06c0* CullerArenaScrapHeap_scalar_deleting_destructor(uint32_t a_flags);
-
-	uint64_t unk00;   // 00
-	Member08 unk08;   // 08
-};
-
-extern Singleton141cd06c0* DAT_146098e28;
-
-Singleton141cd06c0* Singleton141cd06c0::CullerArenaScrapHeap_scalar_deleting_destructor(uint32_t a_flags)
-{
-	unk08.ScrapHeap_dtor();
-	DAT_146098e28 = 0;
-	if (a_flags & 1) {
-		if (DAT_1438cce00 != 2)
-			DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);
-		DAT_1438cc980.MemoryManager_Deallocate(this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141cd06c0
 
 // @f4 0x141cd0720
 // CullingJob::SubGroupScrapHeap::`scalar deleting destructor'
@@ -3595,52 +2852,6 @@ extern "C" Node_141cd0a90* BSTObjectArena_Allocate_2()
     return node;
 }
 }   // namespace f4m_141cd0a90
-
-// @f4 0x141cd0ac0
-// BSTObjectArena<BSCuller,CullingJob::SubGroupAlloc,1>::Allocate   bstobjectarena.h:160
-namespace f4m_141cd0ad0 {
-class CullingJob {
-public:
-    struct SubGroupAlloc;
-};
-
-struct CullState {
-    bool planes[5];
-
-    CullState()
-    {
-        planes[0] = false;
-        planes[1] = false;
-        planes[2] = false;
-        planes[3] = false;
-        planes[4] = false;
-    }
-};
-
-class BSCuller {
-    unsigned char frustumState[0x3060];
-    CullState states[512];
-    void* visibleSet;
-    void* cullingGroup;
-
-public:
-    BSCuller() : visibleSet(nullptr), cullingGroup(nullptr) {}
-};
-
-template <class T, class Allocator, unsigned PageSize> class BSTObjectArena {
-    void* Reserve();
-
-public:
-    T* Allocate();
-};
-
-// src: PC_PDB_2019 0x141cd0ad0
-template <> BSCuller* BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Allocate()
-{
-    void* storage = Reserve();
-    return storage ? new (storage) BSCuller : nullptr;
-}
-}   // namespace f4m_141cd0ad0
 
 // @f4 0x141cd0b70
 // `anonymous namespace'::CullerArenaScrapHeap::Allocate   bscullingprocess.cpp:92
@@ -4609,27 +3820,6 @@ void Processor::CullingJob_SubGroupScrapHeap_Deallocate(void* value)
 }
 }   // namespace f4m_141cd1b70
 
-// @f4 0x141cd1c00
-// BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap>::Destroy   bstsingleton.h:225
-namespace f4m_141cd1c10 {
-extern "C" void ScrapHeap_dtor(void* arg1);
-
-extern "C" {
-    extern uint64_t DAT_146098e28;
-}
-
-extern "C" void BSTSingletonSDMOpStaticBuffer_Destroy(void* self)
-{
-    
-    
-    
-    
-    
-    ScrapHeap_dtor((uint8_t*)self + 8);
-    DAT_146098e28 = 0;
-}
-}   // namespace f4m_141cd1c10
-
 // @f4 0x141cd1c20
 // BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>::Destroy   bstsingleton.h:225
 namespace f4m_141cd1c30 {
@@ -4756,29 +3946,6 @@ void BSTSingletonSDMBase_InitSDM_3()
 }
 }   // namespace f4m_141cd28a0
 
-// @f4 0x141cd29f0
-// BSTSingletonSDM<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141cd2a00 {
-extern "C" {
-    void ScrapHeap_dtor(void* arg1);
-}
-
-extern "C" {
-    extern uint64_t DAT_146098e28;
-}
-
-void BSTSingletonSDM_KillSDM_2()
-{
-    uint64_t val = DAT_146098e28;
-
-    if (val != 0)
-    {
-        ScrapHeap_dtor((void*)((uint8_t*)val + 8));
-        DAT_146098e28 = 0;
-    }
-}
-}   // namespace f4m_141cd2a00
-
 // @f4 0x141cd2a20
 // BSTSingletonSDM<CullingJob::SubGroupScrapHeap,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_141cd2a30 {
@@ -4801,29 +3968,6 @@ void BSTSingletonSDM_KillSDM_3()
     }
 }
 }   // namespace f4m_141cd2a30
-
-// @f4 0x141cd2a80
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141cd2a90 {
-extern "C" {
-    void ScrapHeap_dtor(void* arg1);
-}
-
-extern "C" {
-    extern uint64_t DAT_146098e28;
-}
-
-void BSTSingletonSDMBase_KillSDM_2()
-{
-    uint64_t val = DAT_146098e28;
-
-    if (val != 0)
-    {
-        ScrapHeap_dtor((void*)((uint8_t*)val + 8));
-        DAT_146098e28 = 0;
-    }
-}
-}   // namespace f4m_141cd2a90
 
 // @f4 0x141cd2ab0
 // BSTSingletonSDMBase<BSTSDMTraits<CullingJob::SubGroupScrapHeap,BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap> > >::KillSDM   bstsingleton.h:128
@@ -4871,33 +4015,6 @@ unsigned char BSCuller_QBeginGroupingAlphas(const Table_141cd2b60* table, unsign
     return table->entries[i].a;
 }
 }   // namespace f4m_141cd2b60
-
-// @f4 0x141cd2b60
-// BSFadeNode::FlattenedGeometryData::QBound   bsfadenode.h:109
-namespace f4m_141cd2b70 {
-// Returns the pointer it was given unchanged.
-void* BSFadeNode_FlattenedGeometryData_QBound(void* p)
-{
-    return p;
-}
-}   // namespace f4m_141cd2b70
-
-// @f4 0x141cd2b80
-// BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap>::QBuffer   bstsingleton.h:212
-namespace f4m_141cd2b90 {
-extern char DAT_146098e40;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer_2() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_2() const
-{
-    return &DAT_146098e40;
-}
-}   // namespace f4m_141cd2b90
 
 // @f4 0x141cd2ba0
 // BSCullingGroup::QCallFadeNodeOnVisible   bscullingprocess.h:308
@@ -4951,45 +4068,6 @@ unsigned int GetObjectByteStateFlag(void* object)
     return *(static_cast<unsigned char*>(object) + 0x3a6f);
 }
 }   // namespace f4m_141cd2c10
-
-// @f4 0x141cd2c20
-// BSTSingletonSDM<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_141cd2c30 {
-extern void* DAT_146098e28;
-
-void* BSTSingletonSDM_QInstance_2()
-{
-    return DAT_146098e28;
-}
-}   // namespace f4m_141cd2c30
-
-// @f4 0x141cd2c50
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap> > >::QInstance   bstsingleton.h:138
-namespace f4m_141cd2c60 {
-extern void* DAT_146098e28;
-
-void* BSTSingletonSDMBase_QInstance_2()
-{
-    return DAT_146098e28;
-}
-}   // namespace f4m_141cd2c60
-
-// @f4 0x141cd2c80
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_141cd2c90 {
-extern char DAT_146098e28;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr_2() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_2() const
-{
-    return &DAT_146098e28;
-}
-}   // namespace f4m_141cd2c90
 
 // @f4 0x141cd2cc0
 // BSCuller::QObj   bscullingprocess.h:125

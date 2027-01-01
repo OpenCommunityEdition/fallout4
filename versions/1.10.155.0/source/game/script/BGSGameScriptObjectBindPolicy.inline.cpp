@@ -5,6 +5,10 @@ namespace BSScript { class __declspec(dllexport) Struct; }
 namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 namespace BSScript { class __declspec(dllexport) BoundScript; }
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -13,10 +17,15 @@ namespace BSScript { class __declspec(dllexport) BoundScript; }
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsmallsharedarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsscript/bsscriptboundscript.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
@@ -27,7 +36,10 @@ namespace BSScript { class __declspec(dllexport) BoundScript; }
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/bgsgamescriptobjectbindpolicy.h"
+#include "game/script/bgsgamescriptobjectbindpolicy.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/tesquest.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -44,8 +56,12 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTS
 template void BSTArray<unsigned __int64, BSTArrayHeapAllocator>::ConstructItems<unsigned __int64 const &>(unsigned int, unsigned int, unsigned __int64 const &);
 template unsigned int Find<unsigned __int64, ArrayEqualFunctor<unsigned __int64, unsigned __int64>, BSTArrayHeapAllocator, unsigned __int64>(BSTArray<unsigned __int64, BSTArrayHeapAllocator> const &, unsigned __int64 const &, unsigned int, ArrayEqualFunctor<unsigned __int64, unsigned __int64> const &);
 template unsigned int Find<unsigned __int64, BSTArrayHeapAllocator, unsigned __int64>(BSTArray<unsigned __int64, BSTArrayHeapAllocator> const &, unsigned __int64 const &);
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSScript::BoundScript::SimpleValue, BSTDefaultScrapScatterTable<BSFixedString, BSScript::BoundScript::SimpleValue>>>::ForEach<GameScript::ConvertPropertyFunctor>(GameScript::ConvertPropertyFunctor &) const;
 template void BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, BSTDefaultScatterTable<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>>>>::ForEach<GameScript::ObjectBindPolicy::ResolveObjectListFunctor>(GameScript::ObjectBindPolicy::ResolveObjectListFunctor &) const;
+template void TESQuest::ForEachAlias<GameScript::RemoveDiskLoadedAliasFunctor>(GameScript::RemoveDiskLoadedAliasFunctor &);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<GameScript::ConvertPropertyFunctor>(GameScript::ConvertPropertyFunctor &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<GameScript::ObjectBindPolicy::ResolveObjectListFunctor>(GameScript::ObjectBindPolicy::ResolveObjectListFunctor &) const;
+template BSContainer::ForEachResult BSScript::BoundScript::ForEachProperty<GameScript::ConvertPropertyFunctor>(GameScript::ConvertPropertyFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, unsigned int &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>>(BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject> &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BSScript::BoundScript::SimpleValue const &)>(void (&)(BSFixedString const &, BSScript::BoundScript::SimpleValue const &), bool);

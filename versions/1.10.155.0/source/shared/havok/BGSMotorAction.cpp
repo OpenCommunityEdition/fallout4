@@ -33,4 +33,8 @@ bool FanMotor::QOn() const {
     return bOn;
 }
 
+unsigned int FanMotor::GetType() const {
+    return 1;
+}
+
 }  // namespace BGSMotorAction

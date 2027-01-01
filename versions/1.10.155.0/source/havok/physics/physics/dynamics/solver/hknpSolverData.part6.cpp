@@ -1227,26 +1227,6 @@ void hknpSolverData::addImmediateContactConstraintUsingJacobian(const hknpContac
 }
 }   // namespace f4m_1418f4990
 
-// @f4 0x1418f5120
-// hknpSingleThreadedSolverData::hknpSingleThreadedSolverData   hknpsolverdata.cpp:68
-namespace f4m_1418f5130 {
-struct SolverData_1418f5130
-{
-    const void* vtable;   
-};
-
-extern const char DAT_142dd45e0;
-
-void hknpSolverData_ctor(SolverData_1418f5130* self, void* arg2, void* arg3, void* arg4, int arg5, int arg6, int arg7);
-
-SolverData_1418f5130* hknpSingleThreadedSolverData_ctor(SolverData_1418f5130* self, void* arg2, void* arg3, void* arg4)
-{
-    hknpSolverData_ctor(self, arg2, arg3, arg4, 1, 1, 1);
-    self->vtable = &DAT_142dd45e0;
-    return self;
-}
-}   // namespace f4m_1418f5130
-
 // @f4 0x1418f52a0
 // hknpMxContactJacobianBase<1>::copyFrom<1>   hknpmxcontactjacobian.inl:195
 namespace f4m_1418f52b0 {
@@ -1382,34 +1362,6 @@ void hknpMxContactJacobianBase<1>::copyFrom<1>(const hknpMxContactJacobianBase<1
     }
 }
 }   // namespace f4m_1418f52b0
-
-// @f4 0x1418f60d0
-// hknpSingleThreadedSolverData::`scalar deleting destructor'
-namespace f4m_1418f60e0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpSolverData_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-void* target_1418f60e0(void* self, uint32_t flags) {
-    hknpSolverData_dtor(self);
-    if ((flags & 1) && self) {
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x160);
-    }
-    return self;
-}
-}   // namespace f4m_1418f60e0
 
 // @f4 0x1418f62b0
 // hkSignal2<hknpWorld *,hknpConstraint *>::_fire   hksignalslots.hxx:124

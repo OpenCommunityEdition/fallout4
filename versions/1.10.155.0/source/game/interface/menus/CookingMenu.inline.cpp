@@ -6,14 +6,29 @@ class __declspec(dllexport) WorkbenchMenuBase;
 class __declspec(dllexport) BGSConstructibleObject;
 class __declspec(dllexport) BGSInventoryItem;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
 #include "bsmenu/ui.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "game/interface/menus/cookingmenu.h"
 #include "game/interface/menus/examinemenu.h"
 #include "game/interface/menus/workbenchmenubase.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -53,6 +68,7 @@ template BSTArrayIterator<BSTTuple<NiAVObject *, BGSKeyword const *>>::BSTArrayI
 template BSTArrayIterator<WorkbenchMenuBase::ModChoiceData>::BSTArrayIterator(WorkbenchMenuBase::ModChoiceData *);
 template BSTTuple<NiAVObject *, BGSKeyword const *>::BSTTuple(NiAVObject *const &, BGSKeyword const *const &);
 template BSTTuple<NiAVObject *, BGSKeyword const *>::BSTTuple(BSTTuple<NiAVObject *, BGSKeyword const *> const &);
+template TMenuFactory<CookingMenu, g_pCookingMenuNameA>::TMenuFactory(void (*)());
 template BSTArray<BGSConstructibleObject *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<TutorialEvent> *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BGSConstructibleObject *>::~BSTArrayConstIterator();
@@ -98,6 +114,7 @@ template void BSTArray<BSTEventSink<TutorialEvent> *, BSTArrayHeapAllocator>::Cl
 template void BSTArray<BGSConstructibleObject *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::Clear(bool);
+template IMenu * TMenuFactory<CookingMenu, g_pCookingMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<BSTEventSink<TutorialEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSConstructibleObject *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

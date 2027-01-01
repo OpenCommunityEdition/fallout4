@@ -51,7 +51,8 @@ SettingT<INISettingCollection> fPipboyMouseAdjust("fPipboyMouseAdjust:Pipboy", 0
 
 namespace {
 
-PipboyListeningFunctor::PipboyListeningFunctor(BSTEventSink<BSAnimationGraphEvent> &arPipboySink, bool abListen) : rPipboySink(arPipboySink), bListen(abListen), bThird(true) {}
+PipboyListeningFunctor::PipboyListeningFunctor(BSTEventSink<BSAnimationGraphEvent> &arPipboySink, bool abListen) :
+                                               rPipboySink(arPipboySink), bListen(abListen), bThird(true) {}
 
 }  // namespace
 

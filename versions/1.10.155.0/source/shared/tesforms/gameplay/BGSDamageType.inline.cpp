@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSDamageType.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/magicitem.h"

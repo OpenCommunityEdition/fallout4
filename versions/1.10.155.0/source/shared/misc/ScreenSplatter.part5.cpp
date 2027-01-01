@@ -205,25 +205,6 @@ ScreenSplatterTextureManager::ScreenSplatterTextureManager()
 }
 }   // namespace f4m_1401e62a0
 
-// @f4 0x1401e6490
-// NiPoint2::operator+   nipoint2.inl:52
-namespace f4m_1401e64a0 {
-struct Vector2
-{
-    float x;
-    float y;
-};
-
-Vector2* NiPoint2_op_plus(const Vector2* object, Vector2* output, const Vector2* source)
-{
-    float sourceY = source->y;
-    *output = *object;
-    output->x += source->x;
-    output->y = sourceY + output->y;
-    return output;
-}
-}   // namespace f4m_1401e64a0
-
 // @f4 0x1401e6530
 // ScreenSplatterTextureManager::Begin   screensplatter.cpp:101
 namespace f4m_1401e6540 {

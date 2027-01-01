@@ -5,6 +5,7 @@ class __declspec(dllexport) hkbEventRangeDataArray;
 class __declspec(dllexport) hkbEventsFromRangeModifier;
 
 #include "havok/behavior/behavior/modifier/eventsfromrange/hkbeventsfromrangemodifier.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

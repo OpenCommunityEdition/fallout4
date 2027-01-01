@@ -3,13 +3,10 @@
 "??0String@Scaleform@f4m_1422f01d0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
 "??0String@Scaleform@f4m_1422f0250@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
 "??0SysFile@Scaleform@f4m_1422f0250@@QEAA@AEBVString@12@HH@Z": "??0SysFile@Scaleform@@QEAA@AEBVString@1@HH@Z",
-"?GFx_FileOpener_OpenFileEx@f4m_1422f0310@@YAPEA_JPEA_J_K_JII@Z": "?OpenFileEx@FileOpener@GFx@Scaleform@@UEAAPEAVFile@3@PEBDPEAVLog@3@HH@Z",
 "?GetFileModifyTime@FileOpener@GFx@Scaleform@f4m_1422f01d0@@UEAA_JPEBD@Z": "?GetFileModifyTime@FileOpener@GFx@Scaleform@@UEAA_JPEBD@Z",
 "?GetFileStat@SysFile@Scaleform@f4m_1422f01d0@@SA_NPEAUFileStat@23@AEBVString@23@@Z": "?GetFileStat@SysFile@Scaleform@@SA_NPEAUFileStat@2@AEBVString@2@@Z",
 "?OpenFile@FileOpener_1422f0250@Scaleform@f4m_1422f0250@@QEAAPEAVSysFile@23@PEBDHH@Z": "?OpenFile@FileOpener@GFx@Scaleform@@UEAAPEAVFile@3@PEBDHH@Z",
-"?Scaleform_Log_LogError@f4m_1422f0310@@YAX_K00@Z": "?LogError@Log@Scaleform@@QEAAXPEBDZZ",
 "?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1422f01d0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_1422f0250@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_RefCountImpl_Release@f4m_1422f0310@@YAX_K@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
+"?Scaleform_Memory_pGlobalHeap@f4m_1422f0250@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 }
 }

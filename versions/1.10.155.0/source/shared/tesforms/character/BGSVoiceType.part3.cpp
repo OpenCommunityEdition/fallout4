@@ -120,27 +120,6 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
 }
 }   // namespace f4m_1405a1330
 
-// @f4 0x1405a1530
-// BGSVoiceType::QDefaultVoiceType   bgsvoicetype.cpp:37
-namespace f4m_1405a1540 {
-extern "C" {
-    extern void* DAT_1459dab90;
-    extern void* DAT_1459dabc8;
-}
-
-extern "C" void* BGSVoiceType_QDefaultVoiceType(uint32_t input)
-{
-    void* result = DAT_1459dab90;
-
-    if (input == 0)
-    {
-        result = DAT_1459dabc8;
-    }
-
-    return result;
-}
-}   // namespace f4m_1405a1540
-
 // @f4 0x1405a1700
 // BGSVoiceType::`scalar deleting destructor'
 namespace f4m_1405a1710 {
@@ -231,63 +210,6 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 
 template TESForm* ConcreteFormFactory<BGSVoiceType, 101>::Create();
 }   // namespace f4m_1405a1770
-
-// @f4 0x1405a17e0
-// BGSVoiceType::GetFormEditorID   bgsvoicetype.h:68
-namespace f4m_1405a17f0 {
-extern const char DAT_142c4bb83[]; // ""
-
-// Reasoned: the name at 0x28, or "" when there is none.
-struct FUN_1405a17f0_Object
-{
-    const char* BGSVoiceType_GetFormEditorID() const;
-
-    uint8_t     unk00[0x28];
-    const char* name; // 0x28
-};
-
-const char* FUN_1405a17f0_Object::BGSVoiceType_GetFormEditorID() const
-{
-    return (uintptr_t)name >= 1 ? name : DAT_142c4bb83;
-}
-}   // namespace f4m_1405a17f0
-
-// @f4 0x1405a1850
-// BGSVoiceType::SetFormEditorID   bgsvoicetype.h:65
-namespace f4m_1405a1860 {
-// Sets a voice type's editor ID: the string takes a copy of the text (its length measured).
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h and BSStringT.h.
-template <class CharT>
-class BSStringT
-{
-public:
-    void BSStringT_Set(const CharT* string, uint32_t length);   // copies the text; a length of 0 measures it
-
-    CharT* _data;
-    uint16_t _size;
-    uint16_t _capacity;
-};
-
-// src: RTTI (BGSVoiceType)
-class BGSVoiceType
-{
-public:
-    virtual ~BGSVoiceType();
-    bool BGSVoiceType_SetFormEditorID(const char* editorID);   // SetFormEditorID (src: CommonLibF4 TESForms.h, slot 0x3B)
-
-    unsigned char unknown008[0x20];
-    BSStringT<char> formEditorID;
-};
-
-bool BGSVoiceType::BGSVoiceType_SetFormEditorID(const char* editorID)
-{
-    formEditorID.BSStringT_Set(editorID, 0);
-    return true;
-}
-}   // namespace f4m_1405a1860
 
 // @f4 0x1429d5660
 // `dynamic initializer for 'DefaultFemaleVoice''   bgsvoicetype.cpp:32

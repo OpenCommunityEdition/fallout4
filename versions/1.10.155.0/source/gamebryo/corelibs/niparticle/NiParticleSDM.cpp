@@ -4,6 +4,6 @@
 extern int siCounter;
 
 NiParticleSDM::NiParticleSDM() {
-    if (siCounter++ == 0)
+    if (!siCounter++)
         NiStaticDataManager::AddLibrary(Init, Shutdown);
 }

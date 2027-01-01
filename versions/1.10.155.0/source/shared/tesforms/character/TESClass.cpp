@@ -1,0 +1,18 @@
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/tesclass.h"
+
+TESClass::~TESClass() {}
+
+void TESClass::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    TESForm::SaveGame(apSaveGameBuffer);
+}
+
+void TESClass::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    TESForm::LoadGame(apLoadGameBuffer);
+}
+
+void TESClass::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
+    TESForm::Revert(apLoadGameBuffer);
+}

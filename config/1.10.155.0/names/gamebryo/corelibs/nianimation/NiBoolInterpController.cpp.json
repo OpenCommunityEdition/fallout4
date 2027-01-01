@@ -1,23 +1,6 @@
 {
-"2": {
-"??0NiBoolInterpolator@f4m_141c556c0@@QEAA@_N@Z": "??0NiBoolInterpolator@@QEAA@_N@Z",
-"?Allocate@MemoryManager@f4m_141c556c0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreatePoseInterpolator@NiBoolInterpController@f4m_141c556c0@@UEAAPEAVNiInterpolator@2@G@Z": "?CreatePoseInterpolator@NiBoolInterpController@@UEAAPEAVNiInterpolator@@G@Z",
-"?DAT_1438cc980@f4m_141c556c0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c556c0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UpdateInitState@MemoryManager@f4m_141c556c0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
 "3": {
-"?CopyMembers@NiBoolInterpController@f4m_141c55660@@QEAAXPEAV12@AEAVNiCloningProcess@@@Z": "?CopyMembers@NiBoolInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CopyMembers@NiSingleInterpController@f4m_141c55660@@QEAAXPEAV12@AEAVNiCloningProcess@@@Z": "?CopyMembers@NiSingleInterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_141c557c0@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c557c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_Allocate@f4m_141c557c0@@YAPEAXPEAUMemoryManager@1@HHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c557c0@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiBlendBoolInterpolator_ctor@f4m_141c557c0@@YAXPEAXEME@Z": "??0NiBlendBoolInterpolator@@QEAA@_NME@Z",
-"?NiBoolInterpController_CreateBlendInterpolator@f4m_141c557c0@@YAXPEAXIE0ME@Z": "?CreateBlendInterpolator@NiBoolInterpController@@UEBAPEAVNiBlendInterpolator@@G_N0ME@Z",
-"?NiBoolInterpController_InterpolatorIsCorrectType@Object_141c55860@f4m_141c55860@@QEAAXPEAVInner_141c55860@2@@Z": "?InterpolatorIsCorrectType@NiBoolInterpController@@MEBA_NPEAVNiInterpolator@@G@Z",
 "?NiBoolInterpController_ms_RTTI@f4m_142af22f0@@3UTypeRegistration@1@A": "?ms_RTTI@NiBoolInterpController@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af22f0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiSingleInterpController_ms_RTTI@f4m_142af22f0@@3UTypeInfo@1@A": "?ms_RTTI@NiSingleInterpController@@2VNiRTTI@@B",

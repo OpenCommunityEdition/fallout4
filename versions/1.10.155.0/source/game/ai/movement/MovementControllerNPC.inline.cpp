@@ -6,6 +6,8 @@ class __declspec(dllexport) IMovementMotionDrivenControl;
 class __declspec(dllexport) IMovementPlannerDirectControl;
 class __declspec(dllexport) IMovementQueryAnimDeltas;
 class __declspec(dllexport) IMovementSelectIdle;
+class __declspec(dllexport) MovementControllerAI;
+class __declspec(dllexport) IMovementSetSprinting;
 class __declspec(dllexport) MovementCorrection;
 
 #include "bscore/bsscraparray.h"
@@ -32,12 +34,14 @@ class __declspec(dllexport) MovementCorrection;
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "bssystem/bstpointerandflags.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/imovementdirectcontrol.h"
 #include "game/ai/movement/imovementplannerdirectcontrol.h"
 #include "game/ai/movement/movementcontrollernpc.h"
 #include "game/ai/movement/movementcontrollernpc.local.h"
 #include "game/ai/movement/movementcontrollernpcsetdescriptions.h"
+#include "game/ai/movement/movementhandleragentsprintactiontrigger.h"
 
 template BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::BSTArray(BSTArray<OptWarpToMessage, BSTArrayHeapAllocator> const &);
 template BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::BSTArray(BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &);
@@ -140,6 +144,8 @@ template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> & 
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTPointerAndFlags<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, 1>::operator MovementAgent *() const;
+template BSTPointerAndFlags<BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>, 1>::operator MovementArbiter *() const;
 template MovementAgent * BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template MovementArbiter * BSTSmartPointer<MovementArbiter, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template MovementMessagePlayIdle * BSTSmartPointer<MovementMessagePlayIdle, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;

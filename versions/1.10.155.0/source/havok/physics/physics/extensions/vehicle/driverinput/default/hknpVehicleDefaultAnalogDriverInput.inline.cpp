@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpVehicleDefaultAnalogDriverInput.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpVehicleDriverInput;
-class __declspec(dllexport) hknpVehicleDriverInputStatus;
 class __declspec(dllexport) hknpVehicleDriverInputAnalogStatus;
+class __declspec(dllexport) hknpVehicleDriverInputStatus;
 
 #include "havok/physics/physics/extensions/vehicle/driverinput/default/hknpvehicledefaultanalogdriverinput.h"
 #include "havok/physics/physics/extensions/vehicle/driverinput/hknpvehicledriverinput.h"

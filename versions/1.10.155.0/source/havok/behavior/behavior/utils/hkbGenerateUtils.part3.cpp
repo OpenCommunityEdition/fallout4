@@ -6,46 +6,6 @@
 #include <windows.h>
 #include <Windows.h>
 
-// @f4 0x1419b7690
-// hkbSceneCharacters::hkbSceneCharacters   hkbgenerateutils.cpp:19
-namespace f4m_1419b76a0 {
-// src: PC_PDB_2019 0x1419b76a0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-struct hkPointerMap_hkbCharacter_hkbGeneratorOutput_hkC_e742
-{
-    hkPointerMap_hkbCharacter_hkbGeneratorOutput_hkC_e742() : unk00(0), unk08(0), unk0C((uint32_t)0xffffffff) {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-struct hkArray_hkbSceneCharacters_SceneCharacterInfo_hk_7391
-{
-    hkArray_hkbSceneCharacters_SceneCharacterInfo_hk_7391() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-class hkbSceneCharacters
-{
-public:
-    hkbSceneCharacters();
-
-    hkPointerMap_hkbCharacter_hkbGeneratorOutput_hkC_e742 m_characterOutputs;   // 00 hkPointerMap<hkbCharacter *,hkbGeneratorOutput *,hkContainerHeapAllocator>
-    hkArray_hkbSceneCharacters_SceneCharacterInfo_hk_7391 m_characterInfos;   // 10 hkArray<hkbSceneCharacters::SceneCharacterInfo *,hkContainerHeapAllocator>
-    bool m_isPhysicsUpdated;   // 20
-};
-
-hkbSceneCharacters::hkbSceneCharacters()
-    : m_characterOutputs(), m_characterInfos(), m_isPhysicsUpdated(false)
-{
-}
-}   // namespace f4m_1419b76a0
-
 // @f4 0x1419b7a80
 // hkbGenerateUtils::generateWithSceneModifiers   hkbgenerateutils.cpp:129
 namespace f4m_1419b7a90 {

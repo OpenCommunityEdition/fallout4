@@ -5,9 +5,12 @@ class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESShout;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/bgsequipslot.h"

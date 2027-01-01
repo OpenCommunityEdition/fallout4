@@ -1,5 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Scale9Grid.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) Image9GridVertex; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) Scale9GridTess; } }
+
+#include "scaleform/kernel/sf_alg.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_arraystaticbuff.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"

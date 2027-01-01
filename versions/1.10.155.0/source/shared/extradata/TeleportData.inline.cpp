@@ -2,14 +2,23 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) DoorTeleportData;
 class __declspec(dllexport) BGSWorldLocation;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/teleportdata.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"

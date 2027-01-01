@@ -3,9 +3,13 @@
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) Explosion;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "game/ai/combat/explosion.h"
 #include "shared/fileio/tesfile.h"

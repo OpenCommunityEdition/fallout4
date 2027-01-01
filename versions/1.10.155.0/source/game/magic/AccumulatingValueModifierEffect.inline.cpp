@@ -4,9 +4,17 @@ class __declspec(dllexport) ValueModifierEffect;
 class __declspec(dllexport) AccumulatingValueModifierEffect;
 class __declspec(dllexport) ActiveEffect;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/magic/accumulatingvaluemodifiereffect.h"
 #include "game/magic/accumulatingvaluemodifiereffect.local.h"

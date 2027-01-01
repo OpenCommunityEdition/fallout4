@@ -3,7 +3,9 @@
 #include "sdk/nvidia/include/flex.h"
 #include "shared/nvflex/callbacks.h"
 #include "shared/nvflex/collisiongeometrycache.h"
+#include "shared/nvflex/debrisrenderer.h"
 #include "shared/nvflex/simulation.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
 namespace NVFlex {
 
@@ -18,8 +20,20 @@ SettingT<INIPrefSettingCollection> iMaxNeighbors0("iMaxNeighbors0:NVFlex", 32);
 SettingT<INIPrefSettingCollection> iMaxNeighbors1("iMaxNeighbors1:NVFlex", 48);
 SettingT<INIPrefSettingCollection> iMaxNeighbors2("iMaxNeighbors2:NVFlex", 64);
 
+void Simulation::beginAddDebris(TESObjectCELL *cell) {
+    renderer->BeginUpdateDebris(cell);
+}
+
+void Simulation::endAddDebris(TESObjectCELL *cell) {
+    renderer->EndUpdateDebris(cell);
+}
+
 int Simulation::numCollisionShapes() const {
     return collisionGeometry.shapeFlags.QSize();
+}
+
+void Simulation::finalize(float dt) {
+    updateInstances(dt);
 }
 
 void Simulation::prepareCallbackParameters() {

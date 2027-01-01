@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbAttachmentSetup;
 
 #include "havok/behavior/behavior/attachment/hkbattachmentsetup.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkEnum<hkbAttachmentSetup::AttachmentType, signed char>::hkEnum();

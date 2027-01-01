@@ -1,4 +1,9 @@
+#include "bsanimation/animationspeedinformation.h"
+#include "bscore/bstobjectarena.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
+#include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 
 namespace {
 
@@ -21,5 +26,22 @@ SettingT<INISettingCollection> fControllerYSpeedSC("fControllerYSpeed:Animation"
 SettingT<INISettingCollection> fControllerIronSightMultSC("fControllerIronSightMult:Animation", 0.45f);
 SettingT<INISettingCollection> fControllerXOffsetSC("fControllerXOffset:Animation", 0.5f);
 SettingT<INISettingCollection> fControllerYOffsetSC("fControllerYOffset:Animation", 0.5f);
+
+void QueueActorAction(const Actor &arActorC, const DEFAULT_OBJECT &arAction) {
+    if (arActorC.GetCurrentAIProcess())
+        arActorC.GetCurrentAIProcess()->QueueAnimationAction(arAction);
+}
+
+void QueueActorAdjustments(const Actor &arActorC, const BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,
+                           BSTObjectArenaScrapAlloc, 16> &arAdjustmentAC) {
+    if (arActorC.GetCurrentAIProcess())
+        arActorC.GetCurrentAIProcess()->QueueAnimationGraphAdjustments(arAdjustmentAC);
+}
+
+void GetLastActorAdjustments(const Actor &arActorC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,
+                             BSTObjectArenaScrapAlloc, 16> &arLastAdjustmentA) {
+    if (arActorC.GetCurrentAIProcess())
+        arActorC.GetCurrentAIProcess()->GetLastQueuedAnimationGraphAdjustments(arLastAdjustmentA);
+}
 
 }  // namespace

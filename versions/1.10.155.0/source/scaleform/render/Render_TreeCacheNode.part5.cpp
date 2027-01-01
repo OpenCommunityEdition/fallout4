@@ -154,26 +154,6 @@ Task_14235f020* Render_BundleEntry_ctor(Task_14235f020* self, void* owner, const
 }
 }   // namespace f4m_14235f020
 
-// @f4 0x14235f0f0
-// Scaleform::Render::SortKey::SortKey   render_bundle.h:225
-namespace f4m_14235f100 {
-class DispatchInterface14235f100_1a {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-uint64_t Render_SortKey_ctor(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value3;
-    reinterpret_cast<DispatchInterface14235f100_1a*>(value1)->Invoke(value3);
-    return arg1;
-}
-}   // namespace f4m_14235f100
-
 // @f4 0x14235f1e0
 // Scaleform::Render::TransformArgs::TransformArgs   render_treecachenode.h:146
 namespace f4m_14235f1f0 {
@@ -458,53 +438,6 @@ Object* Render_TreeCacheMeshBase_ctor(Object* apArg1, void* apArg2, Object2* apA
 }
 }   // namespace f4m_14235f4c0
 
-// @f4 0x14235f570
-// Scaleform::Render::TreeCacheNode::TreeCacheNode   render_treecachenode.cpp:46
-namespace f4m_14235f580 {
-// src: PC_PDB_2019 0x14235f580
-extern uint8_t DAT_142f00110[];
-
-struct TreeCacheNode
-{
-    uint64_t volatile vptr;          // 0x00
-    uint64_t volatile list0;         // 0x08
-    uint64_t volatile list1;         // 0x10
-    uint64_t volatile pRoot;         // 0x18
-    uint64_t volatile pNode;         // 0x20
-    uint64_t volatile pRenderer2D;   // 0x28
-    uint64_t volatile pParent;       // 0x30
-    uint64_t volatile Effects;       // 0x38
-    uint64_t volatile pMask;         // 0x40
-    uint16_t volatile Depth;         // 0x48
-    uint16_t volatile Flags;         // 0x4a
-    uint32_t volatile UpdateFlags;   // 0x4c
-    uint64_t volatile pNextUpdate;   // 0x50
-    uint8_t pad58[8];                // 0x58
-    uint64_t volatile bounds0;       // 0x60
-    uint64_t volatile bounds1;       // 0x68
-    TreeCacheNode(void* pnode, void* prenderer2D, unsigned int flags);
-};
-
-TreeCacheNode::TreeCacheNode(void* pnode, void* prenderer2D, unsigned int flags)
-{
-    this->pNode = (uint64_t)pnode;
-    this->pRenderer2D = (uint64_t)prenderer2D;
-    this->vptr = (uint64_t)DAT_142f00110;
-    this->pRoot = 0;
-    this->pParent = 0;
-    this->Effects = 0;
-    this->pMask = 0;
-    this->Depth = 0;
-    this->pNextUpdate = 0;
-    this->Flags = (uint16_t)flags;
-    this->UpdateFlags = 0x7e0000;
-    this->bounds0 = 0;
-    this->bounds1 = 0;
-    this->list1 = 0;
-    this->list0 = 0;
-}
-}   // namespace f4m_14235f580
-
 // @f4 0x14235f5c0
 // Scaleform::Render::FixedSizeArray<Scaleform::Render::Rect2F>::~FixedSizeArray<Scaleform::Render::Rect2F>   render_treecachenode.h:641
 namespace f4m_14235f5d0 {
@@ -762,25 +695,6 @@ extern "C" void Render_BundleEntryRange_Append(List_14235f9d0* self, List_14235f
     }
 }
 }   // namespace f4m_14235f9d0
-
-// @f4 0x14235fa00
-// Scaleform::Render::TransformArgs::AppendMatrix3D   render_treecachenode.h:156
-namespace f4m_14235fa10 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void Render_Matrix3x4_Append(void*);
-
-void Render_TransformArgs_AppendMatrix3D(Object* apArg1)
-{
-    Render_Matrix3x4_Append(&apArg1->m10);
-}
-}   // namespace f4m_14235fa10
 
 // @f4 0x1423601a0
 // Scaleform::Render::TreeCacheNode::CalcCxform   render_treecachenode.cpp:832
@@ -1072,41 +986,6 @@ void Render_TreeCacheRoot_Draw(__int64 obj)
 }
 }   // namespace f4m_142360c50
 
-// @f4 0x142360dd0
-// Scaleform::Render::TreeCacheNode::GetHAL   render_treecachenode.cpp:76
-namespace f4m_142360de0 {
-struct Inner_142360de0
-{
-    uint8_t unk00[0x50];
-    void* value; // 0x50
-};
-
-struct Object_142360de0
-{
-    void* Render_TreeCacheNode_GetHAL() const;
-
-    uint8_t unk00[0x28];
-    Inner_142360de0* inner; // 0x28
-};
-
-// Returns the inner object's value.
-void* Object_142360de0::Render_TreeCacheNode_GetHAL() const
-{
-    return inner->value;
-}
-}   // namespace f4m_142360de0
-
-// @f4 0x142360de0
-// Scaleform::Render::BundleEntryRange::GetIterator   render_bundle.h:435
-namespace f4m_142360df0 {
-// src: REASONED copies the observed fields in order.
-uint64_t* CopyQword0To0And8To8(const uint64_t* src, uint64_t* dest) {
-    dest[0] = src[0];
-    dest[1] = src[1];
-    return dest;
-}
-}   // namespace f4m_142360df0
-
 // @f4 0x142360e10
 // Scaleform::Render::BundleEntryRange::GetLength   render_bundle.h:454
 namespace f4m_142360e20 {
@@ -1176,20 +1055,6 @@ void MatrixState_142360e40::GetMatrix3D_142360e40(unsigned char flags, Matrix3x4
 }
 }
 }   // namespace f4m_142360e40
-
-// @f4 0x142360f90
-// Scaleform::Render::TreeCacheNode::GetMatrixPool   render_treecachenode.cpp:84
-namespace f4m_142360fa0 {
-struct Owner_142360fa0 {
-    char pad[0x28];
-    char* block;     // 0x28
-};
-
-void* Render_TreeCacheNode_GetMatrixPool(Owner_142360fa0* self)
-{
-    return self->block + 0xd48;
-}
-}   // namespace f4m_142360fa0
 
 // @f4 0x142360fb0
 // Scaleform::Render::TreeCacheContainer::GetNodeData   render_treecachenode.h:448
@@ -1500,481 +1365,6 @@ void Render_TreeCacheNode_GetPatternChain(void* a_unused, PairAndCount_142361240
 }
 }   // namespace f4m_142361240
 
-// @f4 0x142361240
-// Scaleform::Render::TreeCacheNode::GetPrimitiveFillManager   render_treecachenode.cpp:80
-namespace f4m_142361250 {
-// Render_TreeCacheNode_GetPrimitiveFillManager: returns the address of the part at +0xD20 of the object held at +0x28.
-// src: reasoned (name unknown)
-struct Part_142361250 {
-    uint64_t unk00;  // 00
-};
-
-struct Inner_142361250 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
-    uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
-    uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
-    uint64_t unk378;  // 378
-    uint64_t unk380;  // 380
-    uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
-    uint64_t unk398;  // 398
-    uint64_t unk3A0;  // 3A0
-    uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
-    uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
-    uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
-    uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
-    uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
-    uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
-    uint64_t unk470;  // 470
-    uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
-    uint64_t unk488;  // 488
-    uint64_t unk490;  // 490
-    uint64_t unk498;  // 498
-    uint64_t unk4A0;  // 4A0
-    uint64_t unk4A8;  // 4A8
-    uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
-    uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
-    uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
-    uint64_t unk4F8;  // 4F8
-    uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
-    uint64_t unk510;  // 510
-    uint64_t unk518;  // 518
-    uint64_t unk520;  // 520
-    uint64_t unk528;  // 528
-    uint64_t unk530;  // 530
-    uint64_t unk538;  // 538
-    uint64_t unk540;  // 540
-    uint64_t unk548;  // 548
-    uint64_t unk550;  // 550
-    uint64_t unk558;  // 558
-    uint64_t unk560;  // 560
-    uint64_t unk568;  // 568
-    uint64_t unk570;  // 570
-    uint64_t unk578;  // 578
-    uint64_t unk580;  // 580
-    uint64_t unk588;  // 588
-    uint64_t unk590;  // 590
-    uint64_t unk598;  // 598
-    uint64_t unk5A0;  // 5A0
-    uint64_t unk5A8;  // 5A8
-    uint64_t unk5B0;  // 5B0
-    uint64_t unk5B8;  // 5B8
-    uint64_t unk5C0;  // 5C0
-    uint64_t unk5C8;  // 5C8
-    uint64_t unk5D0;  // 5D0
-    uint64_t unk5D8;  // 5D8
-    uint64_t unk5E0;  // 5E0
-    uint64_t unk5E8;  // 5E8
-    uint64_t unk5F0;  // 5F0
-    uint64_t unk5F8;  // 5F8
-    uint64_t unk600;  // 600
-    uint64_t unk608;  // 608
-    uint64_t unk610;  // 610
-    uint64_t unk618;  // 618
-    uint64_t unk620;  // 620
-    uint64_t unk628;  // 628
-    uint64_t unk630;  // 630
-    uint64_t unk638;  // 638
-    uint64_t unk640;  // 640
-    uint64_t unk648;  // 648
-    uint64_t unk650;  // 650
-    uint64_t unk658;  // 658
-    uint64_t unk660;  // 660
-    uint64_t unk668;  // 668
-    uint64_t unk670;  // 670
-    uint64_t unk678;  // 678
-    uint64_t unk680;  // 680
-    uint64_t unk688;  // 688
-    uint64_t unk690;  // 690
-    uint64_t unk698;  // 698
-    uint64_t unk6A0;  // 6A0
-    uint64_t unk6A8;  // 6A8
-    uint64_t unk6B0;  // 6B0
-    uint64_t unk6B8;  // 6B8
-    uint64_t unk6C0;  // 6C0
-    uint64_t unk6C8;  // 6C8
-    uint64_t unk6D0;  // 6D0
-    uint64_t unk6D8;  // 6D8
-    uint64_t unk6E0;  // 6E0
-    uint64_t unk6E8;  // 6E8
-    uint64_t unk6F0;  // 6F0
-    uint64_t unk6F8;  // 6F8
-    uint64_t unk700;  // 700
-    uint64_t unk708;  // 708
-    uint64_t unk710;  // 710
-    uint64_t unk718;  // 718
-    uint64_t unk720;  // 720
-    uint64_t unk728;  // 728
-    uint64_t unk730;  // 730
-    uint64_t unk738;  // 738
-    uint64_t unk740;  // 740
-    uint64_t unk748;  // 748
-    uint64_t unk750;  // 750
-    uint64_t unk758;  // 758
-    uint64_t unk760;  // 760
-    uint64_t unk768;  // 768
-    uint64_t unk770;  // 770
-    uint64_t unk778;  // 778
-    uint64_t unk780;  // 780
-    uint64_t unk788;  // 788
-    uint64_t unk790;  // 790
-    uint64_t unk798;  // 798
-    uint64_t unk7A0;  // 7A0
-    uint64_t unk7A8;  // 7A8
-    uint64_t unk7B0;  // 7B0
-    uint64_t unk7B8;  // 7B8
-    uint64_t unk7C0;  // 7C0
-    uint64_t unk7C8;  // 7C8
-    uint64_t unk7D0;  // 7D0
-    uint64_t unk7D8;  // 7D8
-    uint64_t unk7E0;  // 7E0
-    uint64_t unk7E8;  // 7E8
-    uint64_t unk7F0;  // 7F0
-    uint64_t unk7F8;  // 7F8
-    uint64_t unk800;  // 800
-    uint64_t unk808;  // 808
-    uint64_t unk810;  // 810
-    uint64_t unk818;  // 818
-    uint64_t unk820;  // 820
-    uint64_t unk828;  // 828
-    uint64_t unk830;  // 830
-    uint64_t unk838;  // 838
-    uint64_t unk840;  // 840
-    uint64_t unk848;  // 848
-    uint64_t unk850;  // 850
-    uint64_t unk858;  // 858
-    uint64_t unk860;  // 860
-    uint64_t unk868;  // 868
-    uint64_t unk870;  // 870
-    uint64_t unk878;  // 878
-    uint64_t unk880;  // 880
-    uint64_t unk888;  // 888
-    uint64_t unk890;  // 890
-    uint64_t unk898;  // 898
-    uint64_t unk8A0;  // 8A0
-    uint64_t unk8A8;  // 8A8
-    uint64_t unk8B0;  // 8B0
-    uint64_t unk8B8;  // 8B8
-    uint64_t unk8C0;  // 8C0
-    uint64_t unk8C8;  // 8C8
-    uint64_t unk8D0;  // 8D0
-    uint64_t unk8D8;  // 8D8
-    uint64_t unk8E0;  // 8E0
-    uint64_t unk8E8;  // 8E8
-    uint64_t unk8F0;  // 8F0
-    uint64_t unk8F8;  // 8F8
-    uint64_t unk900;  // 900
-    uint64_t unk908;  // 908
-    uint64_t unk910;  // 910
-    uint64_t unk918;  // 918
-    uint64_t unk920;  // 920
-    uint64_t unk928;  // 928
-    uint64_t unk930;  // 930
-    uint64_t unk938;  // 938
-    uint64_t unk940;  // 940
-    uint64_t unk948;  // 948
-    uint64_t unk950;  // 950
-    uint64_t unk958;  // 958
-    uint64_t unk960;  // 960
-    uint64_t unk968;  // 968
-    uint64_t unk970;  // 970
-    uint64_t unk978;  // 978
-    uint64_t unk980;  // 980
-    uint64_t unk988;  // 988
-    uint64_t unk990;  // 990
-    uint64_t unk998;  // 998
-    uint64_t unk9A0;  // 9A0
-    uint64_t unk9A8;  // 9A8
-    uint64_t unk9B0;  // 9B0
-    uint64_t unk9B8;  // 9B8
-    uint64_t unk9C0;  // 9C0
-    uint64_t unk9C8;  // 9C8
-    uint64_t unk9D0;  // 9D0
-    uint64_t unk9D8;  // 9D8
-    uint64_t unk9E0;  // 9E0
-    uint64_t unk9E8;  // 9E8
-    uint64_t unk9F0;  // 9F0
-    uint64_t unk9F8;  // 9F8
-    uint64_t unkA00;  // A00
-    uint64_t unkA08;  // A08
-    uint64_t unkA10;  // A10
-    uint64_t unkA18;  // A18
-    uint64_t unkA20;  // A20
-    uint64_t unkA28;  // A28
-    uint64_t unkA30;  // A30
-    uint64_t unkA38;  // A38
-    uint64_t unkA40;  // A40
-    uint64_t unkA48;  // A48
-    uint64_t unkA50;  // A50
-    uint64_t unkA58;  // A58
-    uint64_t unkA60;  // A60
-    uint64_t unkA68;  // A68
-    uint64_t unkA70;  // A70
-    uint64_t unkA78;  // A78
-    uint64_t unkA80;  // A80
-    uint64_t unkA88;  // A88
-    uint64_t unkA90;  // A90
-    uint64_t unkA98;  // A98
-    uint64_t unkAA0;  // AA0
-    uint64_t unkAA8;  // AA8
-    uint64_t unkAB0;  // AB0
-    uint64_t unkAB8;  // AB8
-    uint64_t unkAC0;  // AC0
-    uint64_t unkAC8;  // AC8
-    uint64_t unkAD0;  // AD0
-    uint64_t unkAD8;  // AD8
-    uint64_t unkAE0;  // AE0
-    uint64_t unkAE8;  // AE8
-    uint64_t unkAF0;  // AF0
-    uint64_t unkAF8;  // AF8
-    uint64_t unkB00;  // B00
-    uint64_t unkB08;  // B08
-    uint64_t unkB10;  // B10
-    uint64_t unkB18;  // B18
-    uint64_t unkB20;  // B20
-    uint64_t unkB28;  // B28
-    uint64_t unkB30;  // B30
-    uint64_t unkB38;  // B38
-    uint64_t unkB40;  // B40
-    uint64_t unkB48;  // B48
-    uint64_t unkB50;  // B50
-    uint64_t unkB58;  // B58
-    uint64_t unkB60;  // B60
-    uint64_t unkB68;  // B68
-    uint64_t unkB70;  // B70
-    uint64_t unkB78;  // B78
-    uint64_t unkB80;  // B80
-    uint64_t unkB88;  // B88
-    uint64_t unkB90;  // B90
-    uint64_t unkB98;  // B98
-    uint64_t unkBA0;  // BA0
-    uint64_t unkBA8;  // BA8
-    uint64_t unkBB0;  // BB0
-    uint64_t unkBB8;  // BB8
-    uint64_t unkBC0;  // BC0
-    uint64_t unkBC8;  // BC8
-    uint64_t unkBD0;  // BD0
-    uint64_t unkBD8;  // BD8
-    uint64_t unkBE0;  // BE0
-    uint64_t unkBE8;  // BE8
-    uint64_t unkBF0;  // BF0
-    uint64_t unkBF8;  // BF8
-    uint64_t unkC00;  // C00
-    uint64_t unkC08;  // C08
-    uint64_t unkC10;  // C10
-    uint64_t unkC18;  // C18
-    uint64_t unkC20;  // C20
-    uint64_t unkC28;  // C28
-    uint64_t unkC30;  // C30
-    uint64_t unkC38;  // C38
-    uint64_t unkC40;  // C40
-    uint64_t unkC48;  // C48
-    uint64_t unkC50;  // C50
-    uint64_t unkC58;  // C58
-    uint64_t unkC60;  // C60
-    uint64_t unkC68;  // C68
-    uint64_t unkC70;  // C70
-    uint64_t unkC78;  // C78
-    uint64_t unkC80;  // C80
-    uint64_t unkC88;  // C88
-    uint64_t unkC90;  // C90
-    uint64_t unkC98;  // C98
-    uint64_t unkCA0;  // CA0
-    uint64_t unkCA8;  // CA8
-    uint64_t unkCB0;  // CB0
-    uint64_t unkCB8;  // CB8
-    uint64_t unkCC0;  // CC0
-    uint64_t unkCC8;  // CC8
-    uint64_t unkCD0;  // CD0
-    uint64_t unkCD8;  // CD8
-    uint64_t unkCE0;  // CE0
-    uint64_t unkCE8;  // CE8
-    uint64_t unkCF0;  // CF0
-    uint64_t unkCF8;  // CF8
-    uint64_t unkD00;  // D00
-    uint64_t unkD08;  // D08
-    uint64_t unkD10;  // D10
-    uint64_t unkD18;  // D18
-    Part_142361250 part;  // D20
-};
-
-struct Object_142361250 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    Inner_142361250* inner;  // 28
-
-    Part_142361250* Render_TreeCacheNode_GetPrimitiveFillManager();
-};
-
-Part_142361250* Object_142361250::Render_TreeCacheNode_GetPrimitiveFillManager()
-{
-    return &inner->part;
-}
-}   // namespace f4m_142361250
-
-// @f4 0x142361250
-// Scaleform::Render::CacheEffectChain::GetRange   render_cacheeffect.h:114
-namespace f4m_142361260 {
-class DispatchInterface142361260_f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint8_t Render_CacheEffectChain_GetRange(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface142361260_f*>(value1)->Invoke();
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_142361260
-
 // @f4 0x142361660
 // Scaleform::Render::TreeCacheContainer::HandleChanges   render_treecachenode.cpp:1060
 namespace f4m_142361670 {
@@ -2276,15 +1666,6 @@ void TreeCacheContainer::HandleChanges(unsigned changeBits)
 }}
 }   // namespace f4m_142361670
 
-// @f4 0x1423619d0
-// Scaleform::Render::TreeCacheMeshBase::HandleChanges   render_treecachenode.cpp:2071
-namespace f4m_1423619e0 {
-// Does nothing (an empty override or callback).
-void Render_TreeCacheMeshBase_HandleChanges()
-{
-}
-}   // namespace f4m_1423619e0
-
 // @f4 0x1423619e0
 // Scaleform::Render::TreeCacheRoot::HandleChanges   render_treecachenode.cpp:1741
 namespace f4m_1423619f0 {
@@ -2387,67 +1768,6 @@ void Render_TreeCacheContainer_HandleRemoveNode(Owner* self)
     }
 }
 }   // namespace f4m_142361ac0
-
-// @f4 0x142361b30
-// Scaleform::Render::TreeCacheNode::HandleRemoveNode   render_treecachenode.cpp:184
-namespace f4m_142361b40 {
-class DispatchInterface142361b40_14 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void Render_TreeCacheNode_HandleRemoveNode(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = 0;
-    const uint64_t value81 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    if (!(value81 == 0)) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value81);
-        reinterpret_cast<DispatchInterface142361b40_14*>(value81)->Invoke();
-    }
-}
-}   // namespace f4m_142361b40
-
-// @f4 0x142361ba0
-// Scaleform::Render::Rect<float>::IntersectRect   render_types2d.h:754
-namespace f4m_142361bb0 {
-namespace Scaleform
-{
-namespace Render
-{
-
-template<typename T>
-class Rect
-{
-public:
-    // Stores the overlap of this rectangle and r in result; false (result untouched) when they do not overlap.
-    // src: PC_PDB_2019 0x142361bb0
-    bool IntersectRect(Rect* result, const Rect& r) const
-    {
-        if (y2 >= r.y1 && r.y2 >= y1 && r.x2 >= x1 && x2 >= r.x1)
-        {
-            result->x1 = (x1 > r.x1) ? x1 : r.x1;
-            result->x2 = (x2 > r.x2) ? r.x2 : x2;
-            result->y1 = (y1 > r.y1) ? y1 : r.y1;
-            result->y2 = (y2 > r.y2) ? r.y2 : y2;
-            return true;
-        }
-        return false;
-    }
-
-    T x1;
-    T y1;
-    T x2;
-    T y2;
-};
-
-template bool Rect<float>::IntersectRect(Rect<float>* result, const Rect<float>& r) const;
-
-}
-}
-}   // namespace f4m_142361bb0
 
 // @f4 0x142361c40
 // Scaleform::Render::FixedSizeArrayRect2F::Intersects   render_treecachenode.cpp:1312
@@ -2885,34 +2205,6 @@ void Render_TransformArgs_SetViewProj(uint8_t* self, uint8_t* a1, uint8_t* a2)
 }
 }   // namespace f4m_142362130
 
-// @f4 0x1423622a0
-// Scaleform::Render::SnapRectToPixels   render_treecachenode.cpp:580
-namespace f4m_1423622b0 {
-extern "C" float floorf(float x);
-extern "C" float ceilf(float x);
-
-
-struct Rect_1423622b0
-{
-    void Scaleform_Render_SnapRectToPixels(float amount);
-
-    float minX;     // 0x00
-    float minY;     // 0x04
-    float maxX;     // 0x08
-    float maxY;     // 0x0c
-};
-
-// Grows the rectangle outward by amount scaled by a constant, snapping to whole units.
-void Rect_1423622b0::Scaleform_Render_SnapRectToPixels(float amount)
-{
-    float grow = amount * 20.0f;
-    minX = floorf(minX - grow);
-    minY = floorf(minY - grow);
-    maxX = ceilf(grow + maxX);
-    maxY = ceilf(grow + maxY);
-}
-}   // namespace f4m_1423622b0
-
 // @f4 0x142362440
 // Scaleform::Render::TreeCacheContainer::UpdateBundlePattern   render_treecachenode.cpp:1573
 namespace f4m_142362450 {
@@ -3105,15 +2397,6 @@ void Owner_1423625f0::Render_TreeCacheMeshBase_UpdateBundlePattern()
     }
 }
 }   // namespace f4m_1423625f0
-
-// @f4 0x142362660
-// Scaleform::Render::TreeCacheNode::UpdateBundlePattern   render_treecachenode.cpp:760
-namespace f4m_142362670 {
-// Does nothing (an empty override or callback).
-void Render_TreeCacheNode_UpdateBundlePattern()
-{
-}
-}   // namespace f4m_142362670
 
 // @f4 0x142362670
 // Scaleform::Render::TreeCacheContainer::UpdateChildSubtree   render_treecachenode.cpp:1184
@@ -3753,15 +3036,6 @@ void Owner_142364ad0::Render_TreeCacheContainer_propagate3DFlag(uint32_t mask)
         n->Notify(mask);
 }
 }   // namespace f4m_142364ad0
-
-// @f4 0x142364b30
-// Scaleform::Render::TreeCacheNode::propagate3DFlag   render_treecachenode.cpp:298
-namespace f4m_142364b40 {
-// Does nothing (an empty override or callback).
-void Render_TreeCacheNode_propagate3DFlag()
-{
-}
-}   // namespace f4m_142364b40
 
 // @f4 0x142364b40
 // Scaleform::Render::TreeCacheContainer::propagateEdgeAA   render_treecachenode.cpp:1232
@@ -4661,22 +3935,6 @@ void TreeCacheContainer::propagateMaskFlag(unsigned int partOfMask) // src: PC_P
 } // namespace Render
 } // namespace Scaleform
 }   // namespace f4m_142364ca0
-
-// @f4 0x142364d00
-// Scaleform::Render::TreeCacheNode::propagateMaskFlag   render_treecachenode.cpp:283
-namespace f4m_142364d10 {
-// The object holding the flags word at +0x4a.  src: reasoned name
-struct FlagsObject {
-    char pad00[0x4a];
-    uint16_t flags;   // +0x4a
-};
-
-// Replaces the low flag bits while keeping the rest.
-void Render_TreeCacheNode_propagateMaskFlag(FlagsObject* self, uint16_t value)
-{
-    self->flags = (self->flags & 0xffbf) | value;
-}
-}   // namespace f4m_142364d10
 
 // @f4 0x142364d10
 // Scaleform::Render::TreeCacheContainer::propagateScale9Flag   render_treecachenode.cpp:1214

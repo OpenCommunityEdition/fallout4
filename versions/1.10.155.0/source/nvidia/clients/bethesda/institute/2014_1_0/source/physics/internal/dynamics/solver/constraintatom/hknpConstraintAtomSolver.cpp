@@ -7,4 +7,8 @@ const hkVector4f &hknpVelocityAccumulator::getSumLinearVel() const {
     return m_sumLinearVel;
 }
 
+const hkVector4f &hknpVelocityAccumulator::getSumAngularVel() const {
+    return m_sumAngularVel;
+}
+
 }  // namespace

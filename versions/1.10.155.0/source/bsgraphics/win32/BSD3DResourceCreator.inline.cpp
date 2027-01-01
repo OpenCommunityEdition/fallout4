@@ -1,13 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSD3DResourceCreator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) CD3D11_BUFFER_DESC;
+namespace BSGraphics { struct __declspec(dllexport) ImmutableConstantBuffer; }
+namespace BSGraphics { class __declspec(dllexport) StructuredBuffer; }
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bscore/bssmallblockallocator.h"
 #include "bscore/bstlocklessqueue.h"
 #include "bsgraphics/bsgraphicsresourcecache.h"
 #include "bsgraphics/win32/bsd3dresourcecreator.h"
+#include "bsgraphics/win32/bsd3dresourcecreator.local.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 
 template <class Function, Function pFunction>
@@ -17,6 +21,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template void BSSwap<StoreBlock *>(StoreBlock *&, StoreBlock *&);
 template BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request, 8192, 1>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority, 64, 1>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrSingleProdCons<BSGraphics::DeferredTextureCopyInfo, 32768>::PtrSingleProdCons();
@@ -54,6 +59,9 @@ template void BSGraphics::ResourceCache<BSGraphics::Texture>::Free(BSGraphics::T
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request, 8192, 1>, BSD3DResourceCreator::Request, 4096, 1>::FreeObject(BSD3DResourceCreator::Request *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority, 64, 1>, BSD3DResourceCreator::ResourceToEscalatePriority, 32, 1>::FreeObject(BSD3DResourceCreator::ResourceToEscalatePriority *);
 template BSGraphics::DeferredTextureCopyInfo * BSGraphics::ResourceCache<BSGraphics::DeferredTextureCopyInfo>::Get() const;
+template BSGraphics::ImmutableConstantBuffer * BSGraphics::ResourceCache<BSGraphics::ImmutableConstantBuffer>::Get() const;
+template BSGraphics::Buffer * BSGraphics::ResourceCache<BSGraphics::Buffer>::Get() const;
+template BSGraphics::StructuredBuffer * BSGraphics::ResourceCache<BSGraphics::StructuredBuffer>::Get() const;
 template void BSGraphics::ResourceCache<BSGraphics::DeferredTextureCopyInfo>::Init(unsigned int);
 template void BSGraphics::ResourceCache<BSGraphics::ImmutableConstantBuffer>::Init(unsigned int);
 template void BSGraphics::ResourceCache<BSGraphics::Buffer>::Init(unsigned int);

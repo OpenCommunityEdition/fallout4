@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDPlayerHealthMeter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -7,9 +10,14 @@
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudradiationmodel.h"
 
 template void BSTArray<BSTEventSink<CurrentRadsPercentOfLethal> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<CurrentRadsPercentOfLethal> *const &>(unsigned int, unsigned int, BSTEventSink<CurrentRadsPercentOfLethal> *const &);

@@ -6,11 +6,16 @@ class __declspec(dllexport) hkxVertexBuffer;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/scenedata/mesh/hkxindexbuffer.h"
+#include "havok/common/scenedata/mesh/hkxvertexbuffer.h"
+#include "havok/common/scenedata/mesh/hkxvertexdescription.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"

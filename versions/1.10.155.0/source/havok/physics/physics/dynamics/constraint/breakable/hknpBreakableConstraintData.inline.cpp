@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkpConstraintData;
 class __declspec(dllexport) hknpBreakableConstraintData;
 
+#include "havok/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/physics/physics/dynamics/constraint/breakable/hknpbreakableconstraintdata.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 

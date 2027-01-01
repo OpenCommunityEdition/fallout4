@@ -1402,30 +1402,6 @@ TESFile* BGSConstructFormsInAllFilesMap::GetFileForFormID(uint32_t aiFormID) con
 }
 }   // namespace f4m_140179780
 
-// @f4 0x140179880
-// IsReferencePersistent   bgsconstructformsinallfilesmap.cpp:44
-namespace f4m_140179890 {
-// Stand-in for the reference object; only the flag byte at +0x18 is observed.
-class TESObjectREFR {
-public:
-    unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    volatile unsigned char flags18;
-
-    // True when bit 1 of the flag byte is set.
-    bool isBlendBit() const { unsigned char c = (unsigned char)(flags18 >> 1); return (c & 1) != 0; }
-};
-
-extern bool TESObjectREFR_GetPermanentlyPersistent(TESObjectREFR* apRef);
-
-// src: PC_PDB_2019 0x140179890
-bool IsReferencePersistent(TESObjectREFR* apRef)
-{
-    return TESObjectREFR_GetPermanentlyPersistent(apRef) && !apRef->isBlendBit();
-}
-}   // namespace f4m_140179890
-
 // @f4 0x1401798e0
 // FindFormID   bgsconstructformsinallfilesmap.cpp:1135
 namespace f4m_1401798f0 {
@@ -2799,41 +2775,6 @@ int BSContainer_HashMapDeleter_op_call_2(void* a1, void* a2, unsigned char* a3)
     return 1;
 }
 }   // namespace f4m_14017d120
-
-// @f4 0x14017d220
-// `anonymous namespace'::ConstructFormsFunctor::operator()   bgsconstructformsinallfilesmap.cpp:1313
-namespace f4m_14017d230 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-unsigned __int64 TESFile_GetThreadSafeFile(unsigned __int64, unsigned int);
-void BGSConstructFormsInFileMap_ConstructForms(unsigned __int64, unsigned __int64, unsigned __int64);
-
-unsigned int ConstructFormsFunctor_op_call(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	unsigned __int64 r0 = TESFile_GetThreadSafeFile(auiArg1, 0x4000);
-	BGSConstructFormsInFileMap_ConstructForms(auiArg2, r0, apThis->u0);
-	return 1;
-}
-}   // namespace f4m_14017d230
-
-// @f4 0x14017d280
-// `anonymous namespace'::InitReconstructedFormFunctor::operator()   bgsconstructformsinallfilesmap.cpp:1340
-namespace f4m_14017d290 {
-struct Arg;
-void BGSConstructFormsInAllFilesMap_InitConstructedForm(Arg* arg, uint8_t key);
-
-// Hands the argument the captured key; always continues.
-int InitReconstructedFormFunctor_op_call(const uint8_t* key, Arg* arg)
-{
-    BGSConstructFormsInAllFilesMap_InitConstructedForm(arg, *key);
-    return 1;
-}
-}   // namespace f4m_14017d290
 
 // @f4 0x14017d480
 // AIProcess::`scalar deleting destructor'

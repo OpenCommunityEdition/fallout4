@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/facegen/bsfacegendb.h"
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/facegen/bsfacegenmodel.h"
 

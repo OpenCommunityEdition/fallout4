@@ -1,20 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclBendLinkConstraintSetMxCpu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/bendlink/hclbendlinkconstraintsetmx.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/mx/hkmxrealf.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
 template void hkArrayUtil::construct<hkMxVectorf<4>>(hkMxVectorf<4> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMxVectorf<4>>(hkMxVectorf<4> *, int, hkTrait::TraitBool<0>);
 template void hkMxVectorf<4>::dot<3>(hkMxVectorf<4> const &, hkMxRealf<4> &) const;
@@ -45,8 +48,3 @@ template int hkArrayBase<hclBendLinkConstraintSetMx::Batch>::getSize() const;
 template void hkArrayBase<hkMxVectorf<4>>::setSizeUnchecked(int);
 template void hkMxVectorf<4>::setSqrtInverse(hkMxVectorf<4> const &);
 template hkBool hkLocalArray<hkMxVectorf<4>>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
-#endif

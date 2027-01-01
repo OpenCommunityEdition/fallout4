@@ -94,31 +94,6 @@ IngredientItem::IngredientItem()
 }   // namespace f4m_140075080
 #pragma pop_macro("INGREDIENT_BASES")
 
-// @f4 0x140075330
-// IngredientItem::InitializeData   ingredientitem.cpp:76
-namespace f4m_140075330 {
-extern "C" void MagicItem_InitializeData(void* self);
-
-void IngredientItem_InitializeData(void* self) {
-    *(int*)((char*)self + 0x178) = -1;
-    *(int*)((char*)self + 0x17c) = 0;
-    MagicItem_InitializeData(self);
-}
-}   // namespace f4m_140075330
-
-// @f4 0x140075350
-// IngredientItem::ClearData   ingredientitem.cpp:89
-namespace f4m_140075350 {
-void MagicItem_RemoveAllEffects(void*);
-void TESForm_ClearData(void*);
-
-void IngredientItem_ClearData(void* apArg1)
-{
-    MagicItem_RemoveAllEffects(apArg1);
-    TESForm_ClearData(apArg1);
-}
-}   // namespace f4m_140075350
-
 // @f4 0x140075380
 // IngredientItem::InitItemImpl   ingredientitem.cpp:99
 namespace f4m_140075380 {
@@ -150,103 +125,6 @@ void* IngredientItem::IngredientItem_GetDefaultKeyword()
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(data) + 0x768);
 }
 }   // namespace f4m_1400753a0
-
-// @f4 0x1400753c0
-// IngredientItem::SetIngredientEffectLearned   ingredientitem.cpp:202
-namespace f4m_1400753c0 {
-typedef void (*Fn)(void*, int);
-
-void IngredientItem_SetIngredientEffectLearned(void* self, int shift) {
-    *(uint16_t*)((char*)self + 0x180) |= (uint16_t)(1u << (shift & 0xff));
-    Fn fn = ((Fn*)*(void***)self)[13];
-    fn(self, (int)0x80000000);
-}
-}   // namespace f4m_1400753c0
-
-// @f4 0x1400753f0
-// IngredientItem::LearnAllIngredientEffects   ingredientitem.cpp:212
-namespace f4m_1400753f0 {
-// A game object whose virtual entry at +0x68 takes a flag mask and whose 16-bit
-// mask at +0x180 collects one bit per step.
-class UnkFlagOwner
-{
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68(uint32_t mask);
-
-    uint64_t unk008; // 008
-    uint64_t unk010; // 010
-    uint64_t unk018; // 018
-    uint64_t unk020; // 020
-    uint64_t unk028; // 028
-    uint64_t unk030; // 030
-    uint64_t unk038; // 038
-    uint64_t unk040; // 040
-    uint64_t unk048; // 048
-    uint64_t unk050; // 050
-    uint64_t unk058; // 058
-    uint64_t unk060; // 060
-    uint64_t unk068; // 068
-    uint64_t unk070; // 070
-    uint64_t unk078; // 078
-    uint64_t unk080; // 080
-    uint64_t unk088; // 088
-    uint64_t unk090; // 090
-    uint64_t unk098; // 098
-    uint64_t unk0A0; // 0A0
-    uint64_t unk0A8; // 0A8
-    uint64_t unk0B0; // 0B0
-    uint64_t unk0B8; // 0B8
-    uint64_t unk0C0; // 0C0
-    uint64_t unk0C8; // 0C8
-    uint64_t unk0D0; // 0D0
-    uint64_t unk0D8; // 0D8
-    uint64_t unk0E0; // 0E0
-    uint64_t unk0E8; // 0E8
-    uint64_t unk0F0; // 0F0
-    uint64_t unk0F8; // 0F8
-    uint64_t unk100; // 100
-    uint64_t unk108; // 108
-    uint64_t unk110; // 110
-    uint64_t unk118; // 118
-    uint64_t unk120; // 120
-    uint64_t unk128; // 128
-    uint64_t unk130; // 130
-    uint64_t unk138; // 138
-    uint64_t unk140; // 140
-    uint64_t unk148; // 148
-    uint64_t unk150; // 150
-    uint64_t unk158; // 158
-    uint64_t unk160; // 160
-    uint64_t unk168; // 168
-    uint64_t unk170; // 170
-    uint64_t unk178; // 178
-
-    uint16_t unk180; // 180
-};
-
-// Marks the owner's four steps one after another.
-void IngredientItem_LearnAllIngredientEffects(UnkFlagOwner* owner)
-{
-    for (uint32_t index = 0; index < 4; ++index)
-    {
-        owner->unk180 |= (uint16_t)(1 << index);
-        owner->unk68(0x80000000);
-    }
-}
-}   // namespace f4m_1400753f0
 
 // @f4 0x140075440
 // IngredientItem::LearnNextIngredientEffect   ingredientitem.cpp:219
@@ -1072,25 +950,6 @@ extern "C" void* BSTSingletonImplicit_QInstance_2();
 void* IngredientItem_GetAssociatedSkill() { void* p = BSTSingletonImplicit_QInstance_2(); return *(void**)((char*)p + 0x28); }
 }   // namespace f4m_140075c20
 
-// @f4 0x140075c70
-// IngredientItem::InitFromChunk   ingredientitem.cpp:401
-namespace f4m_140075c70 {
-extern "C" void TESFile_GetChunkData(void* destination, const void* data, uint32_t count);
-
-// src: reasoned name
-void CopyReportedData(void* source, void* destination)
-{
-    typedef uint64_t (*GetCount)(void*);
-    typedef const void* (*GetData)(void*);
-
-    const uint64_t count = reinterpret_cast<GetCount>(
-        (*static_cast<void***>(source))[0x410 / sizeof(void*)])(source);
-    const void* data = reinterpret_cast<GetData>(
-        (*static_cast<void***>(source))[0x408 / sizeof(void*)])(source);
-    TESFile_GetChunkData(destination, data, static_cast<uint32_t>(count));
-}
-}   // namespace f4m_140075c70
-
 // @f4 0x140075cd0
 // IngredientItem::LoadMagicItemChunk   ingredientitem.cpp:113
 namespace f4m_140075cd0 {
@@ -1199,145 +1058,6 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *file, int type) {
   }
 }
 }   // namespace f4m_140075cd0
-
-// @f4 0x140075fd0
-// IngredientItem::CopyMagicItemData   ingredientitem.cpp:155
-namespace f4m_140075fd0 {
-void IngredientItem_CopyMagicItemData(void* self, void* other) {
-    if (!other) return;
-    if (*(uint8_t*)((char*)other + 0x1a) != *(uint8_t*)((char*)self + 0x1a)) return;
-    *(int*)((char*)self + 0x178) = *(int*)((char*)other + 0x178);
-    *(int*)((char*)self + 0x17c) = *(int*)((char*)other + 0x17c);
-}
-}   // namespace f4m_140075fd0
-
-// @f4 0x140076000
-// <lambda_6d84c717ccb703e92bd0fd66bac2c537>::<lambda_6d84c717ccb703e92bd0fd66bac2c537>   bsqueuedresourcecollection.h:216
-namespace f4m_140076000 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_6d84c717_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140076000
-
-// @f4 0x140076010
-// <lambda_6d84c717ccb703e92bd0fd66bac2c537>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140076010 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_6d84c717_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140076010
-
-// @f4 0x140076090
-// <lambda_715864e0944684ab382305b9b45375f6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140076090 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_715864e0_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140076090
-
-// @f4 0x140076120
-// <lambda_b2e6bb4fd518777620d5761177a8964f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140076120 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_b2e6bb4f_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140076120
-
-// @f4 0x140076140
-// <lambda_b2e6bb4fd518777620d5761177a8964f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140076140 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_b2e6bb4f(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140076140
-
-// @f4 0x140076170
-// <lambda_e72fb014959fcf6b6f592fc032b32f45>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140076170 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e72fb014_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140076170
-
-// @f4 0x1400761c0
-// <lambda_e72fb014959fcf6b6f592fc032b32f45>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1400761c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e72fb014(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1400761c0
 
 // @f4 0x140076260
 // BSTSetBase<BSTSetTraits<unsigned __int64,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::ForEach<`anonymous namespace'::ItemPairSaver>   bstset.h:95
@@ -1516,26 +1236,6 @@ int32_t BSTSetBase_SetForEachShimFunctor_op_call(IdHalfSource* source, uint64_t*
     return 1;
 }
 }   // namespace f4m_1400769c0
-
-// @f4 0x140076a00
-// `anonymous namespace'::ItemPairSaver::operator()   ingredientitem.cpp:299
-namespace f4m_140076a00 {
-// Holder whose first field points at the object that receives the id halves.
-struct IdCarrier
-{
-    void* target;   // 0x00
-};
-
-void BGSSaveGameBuffer_SaveFormID(void* target, uint32_t value, uint32_t reserved);
-
-// Splits the id into its two halves and hands each to the target.
-int32_t ItemPairSaver_op_call(IdCarrier* carrier, uint64_t id)
-{
-    BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)(id >> 32), 0);
-    BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)id, 0);
-    return 1;
-}
-}   // namespace f4m_140076a00
 
 // @f4 0x140076bf0
 // IngredientItem::`scalar deleting destructor'

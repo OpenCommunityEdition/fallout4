@@ -530,19 +530,6 @@ bool ReceiverData::ActivelyReceives(TransmitterData& arTransData)
 }
 }   // namespace f4m_140cc3a70
 
-// @f4 0x140cc44c0
-// `anonymous namespace'::CanPipboyDetect   radiomanager.cpp:769
-namespace f4m_140cc44d0 {
-float BGSAudio_QPipboyRadioMinFrequency(); // minimum
-float BGSAudio_QPipboyRadioMaxFrequency(); // maximum
-
-// True when the value lies within [minimum, maximum].
-bool CanPipboyDetect_f(float value)
-{
-    return value >= BGSAudio_QPipboyRadioMinFrequency() && value <= BGSAudio_QPipboyRadioMaxFrequency();
-}
-}   // namespace f4m_140cc44d0
-
 // @f4 0x140cc5dc0
 // `anonymous namespace'::CalcSignalLevel   radiomanager.cpp:755
 namespace f4m_140cc5dd0 {

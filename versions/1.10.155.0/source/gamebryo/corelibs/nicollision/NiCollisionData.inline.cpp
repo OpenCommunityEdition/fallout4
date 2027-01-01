@@ -6,6 +6,7 @@ class __declspec(dllexport) NiOBBRoot;
 #include "gamebryo/corelibs/nicollision/nicollisiondata.h"
 #include "gamebryo/corelibs/nicollision/niobbroot.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoadEnum<NiCollisionData::CollisionMode>(NiBinaryStream &, NiCollisionData::CollisionMode *);

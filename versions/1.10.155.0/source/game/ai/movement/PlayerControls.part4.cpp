@@ -3468,52 +3468,6 @@ void AttackBlockHandler::HandleRightAttackEvent(
 }
 }   // namespace f4m_140f4b080
 
-// @f4 0x140f4bc70
-// LookHandler::PerFrameUpdate   playercontrols.cpp:983
-namespace f4m_140f4bc80 {
-// LookHandler::PerFrameUpdate: while a gamepad is the input device (BSInputDeviceManager_IsGamepadConnected on DAT_145a5f668), counts how long
-// the look stick has been held all the way over (its length within 0.0001 of 1), adding this frame's time
-// (DAT_145b5b6d4); otherwise the count starts again from zero.
-// src: modding community (CommonLibF4: PlayerInputHandler::PerFrameUpdate is vtable slot 9)
-
-// The player controls' shared input state.  src: modding community (PlayerControlsData)
-struct PlayerControlsData_140f4bc80 {
-    uint64_t unk00;  // 00
-    float    lookX;  // 08
-    float    lookY;  // 0C
-};
-
-struct InputDeviceManager_140f4bc80 {
-    bool BSInputDeviceManager_IsGamepadConnected();  // (reasoned) whether the gamepad is the active device
-};
-
-extern InputDeviceManager_140f4bc80* DAT_145a5f668;
-extern float                         DAT_145b5b6d4;  // this frame's time in seconds (reasoned)
-
-// Handles the look controls.  src: RTTI
-class LookHandler {
-public:
-    virtual void PerFrameUpdate();
-
-    uint64_t                      unk08;          // 08
-    PlayerControlsData_140f4bc80* data;           // 10
-    uint64_t                      unk18;          // 18
-    float                         fullTiltTime;   // 20 (reasoned)
-};
-
-void LookHandler::PerFrameUpdate()
-{
-    if (DAT_145a5f668->BSInputDeviceManager_IsGamepadConnected()) {
-        PlayerControlsData_140f4bc80* d = data;
-        if (fabsf(d->lookX * d->lookX + d->lookY * d->lookY - 1.0f) <= 0.0001f) {
-            fullTiltTime += DAT_145b5b6d4;
-            return;
-        }
-    }
-    fullTiltTime = 0.0f;
-}
-}   // namespace f4m_140f4bc80
-
 // @f4 0x140f4cba0
 // SprintHandler::ShouldHandleEvent   playercontrols.cpp:1001
 namespace f4m_140f4cbb0 {

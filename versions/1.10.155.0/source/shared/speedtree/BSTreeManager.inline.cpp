@@ -1,29 +1,38 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSTreeManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSFadeNodeCuller;
+struct __declspec(dllexport) BaseTreeData;
 namespace DirectX { struct __declspec(dllexport) XMVECTORF32; }
 namespace DirectX { struct __declspec(dllexport) XMVECTORI32; }
 class __declspec(dllexport) BSLeafAnimNode;
-class __declspec(dllexport) BSPrecisionTimer;
 class __declspec(dllexport) NiCullingProcess;
+class __declspec(dllexport) BSPrecisionTimer;
 class __declspec(dllexport) TESObjectTREE;
+class __declspec(dllexport) BSCullingProcess;
 class __declspec(dllexport) BSMultiBoundShape;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) BSTreeManager;
 class __declspec(dllexport) NiUpdateData;
+class __declspec(dllexport) ShadowSceneNode;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundshape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsfadenodeculler.h"
 #include "bsshader/bsleafanimnode.h"
 #include "bsshader/bstreenode.h"
+#include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
@@ -73,6 +82,7 @@ template NiPointer<BSLeafAnimNode> & BSTArray<NiPointer<BSLeafAnimNode>, BSTArra
 template NiPointer<BSLeafAnimNode> const & BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<BSTreeNode> & BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiMatrix3 const & BSTArray<NiMatrix3, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template NiPointer<BSTreeNode>::operator BSTreeNode *() const;
 template bool ArrayEqualFunctor<NiMatrix3, NiMatrix3>::operator()(NiMatrix3 const &, NiMatrix3 const &) const;
 template BSTreeNode * NiPointer<BSTreeNode>::Acquire(BSTreeNode *);
 template unsigned int BSTArray<BSTreeNode *, BSTArrayHeapAllocator>::Add(BSTreeNode *const &);

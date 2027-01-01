@@ -2,11 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) bhkWorldM;
 
-#include "bshavok/bhkworldm.h"
-#ifdef BETAVERSION
 #include <xmmintrin.h>
-#endif
+#include "bshavok/bhkconvert.h"
+#include "bshavok/bhkworldm.h"
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

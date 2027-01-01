@@ -179,189 +179,6 @@ void MultiInterpController::BSProceduralLightningController_CopyMembers(MultiInt
 }
 }   // namespace f4m_141cf51d0
 
-// @f4 0x141cf52c0
-// BSProceduralLightningController::LoadBinary   bsprocedurallightningcontroller.cpp:565
-namespace f4m_141cf52d0 {
-// Loads a procedural lightning controller: its base controller's data, nine links, the two parts at +0x170 and
-// +0x178, then one more link.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (NiStream)
-class NiStream
-{
-public:
-    void NiStream_ReadLinkID();   // reads one link of the object being loaded
-};
-
-// The part at +0x170 of the controller (its type is not named by an allowed source)
-struct ProceduralLightningPart170
-{
-    void Lightning_GenerationParams_LoadBinary(NiStream& stream);
-
-    unsigned char unknown000[0x8];
-};
-
-// The part at +0x178 of the controller (its type is not named by an allowed source)
-struct ProceduralLightningPart178
-{
-    void Lightning_ProcessParams_LoadBinary(NiStream& stream);
-
-    unsigned char unknown000[0x8];
-};
-
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
-// src: RTTI (NiTimeController; NiObject first)
-class NiTimeController : public NiObject
-{
-public:
-    void NiTimeController_LoadBinary(NiStream& stream);   // NiTimeController::LoadBinary (src: CommonLibF4 NiObject.h, slot 1B)
-
-    unsigned char unknown010[0x38];
-};
-
-// src: RTTI (BSProceduralLightningController; NiTimeController first); its parts are named by their offset
-class BSProceduralLightningController : public NiTimeController
-{
-public:
-    void LoadBinary(NiStream& stream);   // src: CommonLibF4 NiObject.h (NiObject slot 1B; vtable from the f4decomp symbol map)
-
-    unsigned char unknown048[0x128];
-    ProceduralLightningPart170 unknown170;   // 170
-    ProceduralLightningPart178 unknown178;   // 178
-};
-
-void BSProceduralLightningController::LoadBinary(NiStream& stream)
-{
-    NiTimeController_LoadBinary(stream);
-    for (int32_t i = 0; i < 9; ++i)
-        stream.NiStream_ReadLinkID();
-    unknown170.Lightning_GenerationParams_LoadBinary(stream);
-    unknown178.Lightning_ProcessParams_LoadBinary(stream);
-    stream.NiStream_ReadLinkID();
-}
-}   // namespace f4m_141cf52d0
-
-// @f4 0x141cf5330
-// BSProceduralLightningController::LinkObject   bsprocedurallightningcontroller.cpp:600
-namespace f4m_141cf5340 {
-inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
-
-class NiObject
-{
-public:
-    virtual void Slot0();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;     // 0x08
-};
-
-class NiStream
-{
-public:
-    NiObject* GetObjectFromLinkID();
-};
-
-class NiTimeController
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void LinkObject(NiStream& arStream);
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void SetInterpolator(NiObject* apInterpolator, unsigned short ausIndex);
-
-    char pad08[0x120 - 0x08];
-};
-
-// src: RTTI (class name)
-// src: PC_PDB_2019 0x141cf5340
-class BSProceduralLightningController : public NiTimeController
-{
-public:
-    NiObject* spShaderProperty;     // 0x120
-
-    virtual void LinkObject(NiStream& arStream);
-};
-
-void BSProceduralLightningController::LinkObject(NiStream& arStream)
-{
-    NiTimeController::LinkObject(arStream);
-    for (unsigned short i = 0; i < 9; ++i)
-        SetInterpolator(arStream.GetObjectFromLinkID(), i);
-    NiObject* spNew = arStream.GetObjectFromLinkID();
-    NiObject* old = spShaderProperty;
-    if (old != spNew)
-    {
-        if (spNew)
-            _InterlockedIncrement(&spNew->m_uiRefCount);
-        spShaderProperty = spNew;
-        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_141cf5340
-
 // @f4 0x141cf53d0
 // BSProceduralLightningController::RegisterStreamables   bsprocedurallightningcontroller.cpp:636
 namespace f4m_141cf53e0 {
@@ -475,73 +292,6 @@ bool BSProceduralLightningController::BSProceduralLightningController_RegisterSt
     return result;
 }
 }   // namespace f4m_141cf53e0
-
-// @f4 0x141cf5470
-// BSProceduralLightningController::SaveBinary   bsprocedurallightningcontroller.cpp:549
-namespace f4m_141cf5480 {
-// Types not in shared headers (flagged: Q5)
-
-struct NiStream;
-
-struct NiStreamVtable
-{
-    void* m_slots[11];
-    void (*SaveLinkID)(NiStream* arStream, void* pObject);
-};
-
-struct NiStream
-{
-    NiStreamVtable* m_vtable;
-};
-
-struct NiPointer_NiInterpolator
-{
-    void* m_pObject;
-};
-
-struct NiPointer_NiShadeProperty
-{
-    void* m_pObject;
-};
-
-struct GenerationParams
-{
-    int m_pad0;
-    int m_pad1;
-};
-
-struct ProcessParams
-{
-    int m_pad;
-};
-
-struct BSProceduralLightningController
-{
-    char pad_0[0x120];
-    NiPointer_NiShadeProperty spShaderProperty;   // +0x120
-    NiPointer_NiInterpolator InterpolatorA[9];    // +0x128
-    GenerationParams GenParams;                    // +0x170
-    ProcessParams ProcParams;                      // +0x178
-};
-
-void NiTimeController_SaveBinary(BSProceduralLightningController* thisPtr, NiStream* arStream);
-void Lightning_GenerationParams_SaveBinary(GenerationParams* params, NiStream* arStream);
-void Lightning_ProcessParams_SaveBinary(ProcessParams* params, NiStream* arStream);
-
-void BSProceduralLightningController_SaveBinary(BSProceduralLightningController* thisPtr, NiStream* arStream) // BSProceduralLightningController::SaveBinary  src: PDB 1.10.155
-{
-    NiTimeController_SaveBinary(thisPtr, arStream);
-    NiPointer_NiInterpolator* InterpolatorA = thisPtr->InterpolatorA;
-    for (__int64 i = 9; i != 0; --i)
-    {
-        arStream->m_vtable->SaveLinkID(arStream, InterpolatorA->m_pObject);
-        ++InterpolatorA;
-    }
-    Lightning_GenerationParams_SaveBinary(&thisPtr->GenParams, arStream);
-    Lightning_ProcessParams_SaveBinary(&thisPtr->ProcParams, arStream);
-    arStream->m_vtable->SaveLinkID(arStream, thisPtr->spShaderProperty.m_pObject);
-}
-}   // namespace f4m_141cf5480
 
 // @f4 0x141cf5500
 // BSProceduralLightningController::IsEqual   bsprocedurallightningcontroller.cpp:658
@@ -736,78 +486,6 @@ void* AllocWithTag_141cf5670()
 }
 }   // namespace f4m_141cf5670
 
-// @f4 0x141cf5db0
-// BSProceduralLightningController::GetCtlrID   bsprocedurallightningcontroller.cpp:210
-namespace f4m_141cf5dc0 {
-// Returns the string "ProcLightningController".  src: STRING "ProcLightningController"
-const char* GetProcLightningControllerName()
-{
-    return "ProcLightningController";
-}
-}   // namespace f4m_141cf5dc0
-
-// @f4 0x141cf5dc0
-// BSProceduralLightningController::TargetIsRequiredType   bsprocedurallightningcontroller.cpp:398
-namespace f4m_141cf5dd0 {
-struct Object;
-class Type1_38;
-
-struct Object
-{
-	char pad00[0x38];
-	Type1_38* p38;
-};
-
-class Type1_38
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual unsigned __int64 V4();
-};
-
-
-
-unsigned char BSProceduralLightningController_TargetIsRequiredType(Object* apThis)
-{
-	Type1_38* v0 = apThis->p38;
-	if (v0)
-	{
-	unsigned __int64 r0 = v0->V4();
-	unsigned __int64 v1 = r0;
-	if (v1)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_141cf5dd0
-
-// @f4 0x141cf5df0
-// BSProceduralLightningController::GetInterpolatorCount   bsprocedurallightningcontroller.cpp:215
-namespace f4m_141cf5e00 {
-class BSProceduralLightningController;
-
-unsigned int BSProceduralLightningController_GetInterpolatorCount(const BSProceduralLightningController*)
-{
-    return 0x9u;
-}
-}   // namespace f4m_141cf5e00
-
-// @f4 0x141cf5e00
-// BSProceduralLightningController::GetInterpolatorID   bsprocedurallightningcontroller.cpp:677
-namespace f4m_141cf5e10 {
-extern void *BSProceduralLightningController_InterpolatorTypesA[];
-
-void *BSProceduralLightningController_GetInterpolatorID(void *, uint16_t index) {
-  return index < 9 ? BSProceduralLightningController_InterpolatorTypesA[index] : nullptr;
-}
-}   // namespace f4m_141cf5e10
-
 // @f4 0x141cf5e20
 // BSProceduralLightningController::GetInterpolatorIndex   bsprocedurallightningcontroller.cpp:690
 namespace f4m_141cf5e30 {
@@ -894,102 +572,6 @@ void BSProceduralLightningController_GetInterpolatorIndexFx(Controller* self, vo
 }
 }   // namespace f4m_141cf5ea0
 
-// @f4 0x141cf5ec0
-// BSProceduralLightningController::GetInterpolator   bsprocedurallightningcontroller.cpp:220
-namespace f4m_141cf5ed0 {
-// The controller's interpolator at an index.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
-// src: RTTI (NiInterpolator)
-class NiInterpolator : public NiObject
-{
-};
-
-// src: RTTI (BSProceduralLightningController); its nine interpolators as the NIF format lists them (src: nif.xml
-// (NifTools), Interpolator 1 to 9), held as one array named in our own words.
-class BSProceduralLightningController : public NiObject
-{
-public:
-    NiInterpolator* BSProceduralLightningController_GetInterpolator(uint16_t index) const;
-
-    unsigned char unknown010[0x118];
-    NiInterpolator* interpolators[9];   // 128
-};
-
-NiInterpolator* BSProceduralLightningController::BSProceduralLightningController_GetInterpolator(uint16_t index) const
-{
-    return interpolators[index];
-}
-}   // namespace f4m_141cf5ed0
-
-// @f4 0x141cf5ee0
-// BSProceduralLightningController::SetInterpolator   bsprocedurallightningcontroller.cpp:223
-namespace f4m_141cf5ef0 {
-extern "C" long _InterlockedIncrement(long* addend);
-extern "C" long _InterlockedDecrement(long* addend);
-
-struct RefCounted
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
-};
-
-struct Table
-{
-    uint8_t unknown000[0x128];
-    RefCounted* objects[1];
-};
-
-void BSProceduralLightningController_SetInterpolator(Table* table, RefCounted* object, uint16_t index)
-{
-    RefCounted*& slot = table->objects[index];
-    RefCounted* previous = slot;
-    if (previous != object)
-    {
-        if (object != NULL)
-            _InterlockedIncrement(&object->refCount);
-        slot = object;
-        if (previous != NULL)
-        {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
-                previous->unknown008();
-        }
-    }
-}
-}   // namespace f4m_141cf5ef0
-
-// @f4 0x141cf5f20
-// BSProceduralLightningController::CreatePoseInterpolator   bsprocedurallightningcontroller.cpp:226
-namespace f4m_141cf5f30 {
-class BSProceduralLightningController;
-
-int BSProceduralLightningController_CreatePoseInterpolator(const BSProceduralLightningController*)
-{
-    return 0;
-}
-}   // namespace f4m_141cf5f30
-
-// @f4 0x141cf5f30
-// BSProceduralLightningController::SynchronizePoseInterpolator   bsprocedurallightningcontroller.cpp:229
-namespace f4m_141cf5f40 {
-class BSProceduralLightningController;
-
-void BSProceduralLightningController_SynchronizePoseInterpolator(BSProceduralLightningController*)
-{
-}
-}   // namespace f4m_141cf5f40
-
 // @f4 0x141cf5f40
 // BSProceduralLightningController::CreateBlendInterpolator   bsprocedurallightningcontroller.cpp:744
 namespace f4m_141cf5f50 {
@@ -1024,16 +606,6 @@ void* BSProceduralLightningController_CreateBlendInterpolator(void* context, uin
     return 0;
 }
 }   // namespace f4m_141cf5f50
-
-// @f4 0x141cf5ff0
-// BSProceduralLightningController::GuaranteeTimeRange   bsprocedurallightningcontroller.cpp:232
-namespace f4m_141cf6000 {
-class BSProceduralLightningController;
-
-void BSProceduralLightningController_GuaranteeTimeRange(BSProceduralLightningController*)
-{
-}
-}   // namespace f4m_141cf6000
 
 // @f4 0x141cf6000
 // BSProceduralLightningController::ProcessClone   bsprocedurallightningcontroller.cpp:520
@@ -1239,18 +811,6 @@ void BSProceduralLightningController_ProcessClone(__int64 a0, __int64 a1)
 }
 }   // namespace f4m_141cf6010
 
-// @f4 0x141cf6170
-// BSProceduralLightningController::PostLinkObject   bsprocedurallightningcontroller.cpp:617
-namespace f4m_141cf6180 {
-void NiObject_PostLinkObject();
-
-void BSProceduralLightningController_PostLinkObject(void)
-{
-    NiObject_PostLinkObject();
-    return;
-}
-}   // namespace f4m_141cf6180
-
 // @f4 0x141cf6180
 // BSProceduralLightningController::InitSDM   bsprocedurallightningcontroller.cpp:171
 namespace f4m_141cf6190 {
@@ -1354,18 +914,6 @@ extern "C" void BSProceduralLightningController_KillSDM()
     }
 }
 }   // namespace f4m_141cf6280
-
-// @f4 0x141cf62b0
-// BSProceduralLightningController::Flush   bsprocedurallightningcontroller.cpp:187
-namespace f4m_141cf62c0 {
-extern void* DAT_14609bd58;
-void BSTaskJobber_Flush(void*);
-
-void BSProceduralLightningController_Flush()
-{
-    BSTaskJobber_Flush(DAT_14609bd58);
-}
-}   // namespace f4m_141cf62c0
 
 // @f4 0x141cf62d0
 // BSProceduralLightningController::UpdateGenerationParams   bsprocedurallightningcontroller.cpp:363
@@ -1713,75 +1261,6 @@ void BSProceduralLightningController::SetTasklet(BSTasklet* apTasklet)
 }
 }   // namespace f4m_141cf65f0
 
-// @f4 0x141cf6650
-// CreateNS_BSProceduralLightningController::Create   bsprocedurallightningcontroller.cpp:544
-namespace f4m_141cf6660 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSProceduralLightningController_CreateObject();
-
-void CreateNS_BSProceduralLightningController_Create(void)
-{
-    BSProceduralLightningController_CreateObject();
-    return;
-}
-}   // namespace f4m_141cf6660
-
-// @f4 0x141cf6670
-// <lambda_97a38d9a636292754943ec22ba17364e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141cf6680 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_97a38d9a_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141cf6680
-
-// @f4 0x141cf6700
-// <lambda_c31ab85c1eda1962ce6f1ebc4f1075ac>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141cf6710 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c31ab85c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141cf6710
-
-// @f4 0x141cf6720
-// <lambda_c31ab85c1eda1962ce6f1ebc4f1075ac>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141cf6730 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_c31ab85c(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_141cf6730
-
 // @f4 0x141cf68d0
 // BSProceduralLightningTasklet::BSProceduralLightningTasklet   bsprocedurallightningcontroller.cpp:70
 namespace f4m_141cf68e0 {
@@ -2044,40 +1523,6 @@ void* Jobber_Init()
 }
 }   // namespace f4m_141cf6fc0
 
-// @f4 0x141cf7030
-// BSProceduralLightningTasklet::GetShape   bsprocedurallightningcontroller.cpp:137
-namespace f4m_141cf7040 {
-struct RefCounted_141cf7040
-{
-    virtual void Unk00();
-    virtual void Release();
-    long refCount;              
-};
-
-struct Holder_141cf7040
-{
-    uint8_t unk00[0x90];
-    RefCounted_141cf7040* object;   
-};
-
-void BSProceduralLightningTasklet_GetShape(Holder_141cf7040* holder, RefCounted_141cf7040** slot)
-{
-    RefCounted_141cf7040* previous = *slot;
-    RefCounted_141cf7040* incoming = holder->object;
-
-    if (previous != incoming)
-    {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-
-        *slot = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->Release();
-    }
-}
-}   // namespace f4m_141cf7040
-
 // @f4 0x141cf7070
 // BSProceduralLightningTasklet::IncRef   bsprocedurallightningcontroller.cpp:76
 namespace f4m_141cf7080 {
@@ -2205,67 +1650,6 @@ bool InterpolatorIsCorrectType(BSProceduralLightningController* controller, Ligh
 }
 }   // namespace f4m_141cf7130
 
-// @f4 0x141cf7190
-// BSTSingletonSDM<`anonymous namespace'::Jobber,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141cf71a0 {
-class SingletonObject141cf71a0
-{
-public:
-    virtual ~SingletonObject141cf71a0();
-};
-
-extern SingletonObject141cf71a0* DAT_14609bd58;
-
-// src: reasoned name (destroys the singleton in place and clears its pointer)
-void BSTSingletonSDM_KillSDM()
-{
-    if (DAT_14609bd58) {
-        DAT_14609bd58->~SingletonObject141cf71a0();
-        DAT_14609bd58 = 0;
-    }
-}
-}   // namespace f4m_141cf71a0
-
-// @f4 0x141cf71c0
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::Jobber,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::Jobber> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141cf71d0 {
-// `anonymous_namespace'::Jobber: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_Jobber {
-public:
-    virtual ~Anonymous_namespace_Jobber();
-};
-
-extern Anonymous_namespace_Jobber* g_14609bd58;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::Jobber,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::Jobber>>>
-struct Anonymous_namespace_JobberSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_JobberSDMBase::KillSDM()
-{
-    if (g_14609bd58) {
-        g_14609bd58->~Anonymous_namespace_Jobber();
-        g_14609bd58 = nullptr;
-    }
-}
-}   // namespace f4m_141cf71d0
-
-// @f4 0x142af54c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142af54d0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142af54d0
-
 // @f4 0x142af54d0
 // `dynamic initializer for 'BSProceduralLightningController::ms_RTTI''   bsprocedurallightningcontroller.cpp:152
 namespace f4m_142af54e0 {
@@ -2279,13 +1663,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSProceduralLightningController_ms_RTTI, "BSProceduralLightningController", &NiInterpController_ms_RTTI);
 }
 }   // namespace f4m_142af54e0
-
-// @f4 0x142bfebc0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bfebd0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfebd0

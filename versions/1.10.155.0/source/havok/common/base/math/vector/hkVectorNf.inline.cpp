@@ -2,5 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkVectorNf;
 
+#include <xmmintrin.h>
 #include "havok/common/base/math/vector/hkvectornf.h"
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;

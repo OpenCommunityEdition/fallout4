@@ -7,45 +7,6 @@
 #include <errno.h>
 #include <stdio.h>
 
-// @f4 0x14241bfb0
-// Scaleform::FILEFile::FILEFile   sf_filefile.cpp:207
-namespace f4m_14241bfc0 {
-// rewrite: vol (insights L0646)
-
-// src: PC_PDB_2019 0x14241bfc0 (declaration types; members are read and written at byte offsets)
-
-extern uint8_t DAT_142d274a0[];
-extern uint8_t DAT_142f1a690[];
-uint8_t* Scaleform_String_ctor(uint8_t*);
-void Scaleform_String_op_assign(uint8_t*, uint8_t*);
-
-struct Vol14241bfc0_0_uint32_t
-{
-    uint32_t volatile f;
-};
-
-uint64_t Scaleform_FILEFile_ctor(uint64_t a0, uint64_t a1, uint64_t a2, uint32_t a3)
-{
-    uint32_t v0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x10) = (uint64_t)DAT_142d274a0;
-    ((Vol14241bfc0_0_uint32_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x8))->f = 1;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x10) = (uint64_t)DAT_142f1a690;
-    Scaleform_String_ctor((uint8_t*)(a0 + (uint64_t)0x10));
-    Scaleform_String_op_assign((uint8_t*)(a0 + (uint64_t)0x10), (uint8_t*)a2);
-    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x18) = (uint8_t)0x1;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x28) = 3;
-    if ((a3 != 0)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x28) = 0x1003;
-        v0 = a3;
-    } else {
-        v0 = 0;
-    }
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20) = a1;
-    *(uint32_t*)((uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x2c) + 4) = (uint32_t)0x0; *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x2c) = (uint32_t)0x0;
-    return a0;
-}
-}   // namespace f4m_14241bfc0
-
 // @f4 0x14241c0a0
 // Scaleform::SysErrorModeDisabler::SysErrorModeDisabler   sf_filefile.cpp:70
 namespace f4m_14241c0b0 {
@@ -243,24 +204,6 @@ int64_t FileStream_14241c1e0::Scaleform_FILEFile_BytesAvailable()
 }
 }   // namespace f4m_14241c1e0
 
-// @f4 0x14241c280
-// Scaleform::FILEFile::ChangeSize   sf_filefile.cpp:490
-namespace f4m_14241c290 {
-struct Record_14241c290
-{
-    unsigned __int64 field00, field08, field10, field18, field20;
-    unsigned int field28;
-    unsigned int state;
-};
-
-// src: reasoned - assigns state 0x1003 and returns false.
-bool SetRecordState1003(Record_14241c290* record)
-{
-    record->state = 0x1003;
-    return false;
-}
-}   // namespace f4m_14241c290
-
 // @f4 0x14241c290
 // Scaleform::FILEFile::Close   sf_filefile.cpp:522
 namespace f4m_14241c2a0 {
@@ -382,43 +325,6 @@ namespace Scaleform {
 }
 }   // namespace f4m_14241c490
 
-// @f4 0x14241c4f0
-// Scaleform::FILEFile::Flush   sf_filefile.cpp:445
-namespace f4m_14241c500 {
-uint64_t fflush(uint64_t);
-
-bool Scaleform_FILEFile_Flush(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    const uint64_t callResult1 = fflush(value1);
-    return static_cast<uint32_t>(callResult1) == 0;
-}
-}   // namespace f4m_14241c500
-
-// @f4 0x14241c510
-// Scaleform::FILEFile::GetErrorCode   sf_filefile.cpp:359
-namespace f4m_14241c520 {
-struct Record_14241c520
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-};
-int Scaleform_FILEFile_GetErrorCode(const Record_14241c520* record)
-{
-    return record->unk2c;
-}
-}   // namespace f4m_14241c520
-
 // @f4 0x14241c520
 // Scaleform::FILEFile::GetFilePath   sf_filefile.cpp:303
 namespace f4m_14241c530 {
@@ -438,139 +344,6 @@ unsigned __int64 Scaleform_FILEFile_GetFilePath(Object* apThis)
 	return (apThis->u10 & 0xfffffffffffffffc) + 0xc;
 }
 }   // namespace f4m_14241c530
-
-// @f4 0x14241c600
-// Scaleform::FILEFile::GetLength   sf_filefile.cpp:342
-namespace f4m_14241c610 {
-struct Interface_14241c610 {
-    virtual int unk00() = 0;
-    virtual int unk08() = 0;
-    virtual int unk10() = 0;
-    virtual int unk18() = 0;
-    virtual int unk20() = 0;
-    virtual int unk28() = 0;
-    virtual int unk30() = 0;
-    virtual int unk38() = 0;
-    virtual int unk40() = 0;
-    virtual int unk48() = 0;
-    virtual int unk50() = 0;
-    virtual int unk58() = 0;
-    virtual int unk60() = 0;
-    virtual int unk68() = 0;
-    virtual int unk70(int a, int b) = 0;
-};
-
-int Scaleform_FILEFile_GetLength(Interface_14241c610* self)
-{
-    int first = self->unk20();
-    if (first >= 0)
-    {
-        self->unk70(0, 2);
-        int second = self->unk20();
-        self->unk70(first, 0);
-        return second;
-    }
-    return -1;
-}
-}   // namespace f4m_14241c610
-
-// @f4 0x14241c670
-// Scaleform::FILEFile::IsValid   sf_filefile.cpp:310
-namespace f4m_14241c680 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-unsigned int Scaleform_FILEFile_IsValid(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_14241c680
-
-// @f4 0x14241c680
-// Scaleform::FILEFile::IsWritable   sf_filefile.cpp:314
-namespace f4m_14241c690 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual unsigned char V2();
-	char pad08[0x20];
-	unsigned char u28;
-};
-
-
-
-unsigned char Scaleform_FILEFile_IsWritable(Object* apThis)
-{
-	unsigned char r0 = apThis->V2();
-	unsigned __int64 v0 = r0;
-	if ((unsigned char)v0)
-	{
-	if ((apThis->u28 & 2))
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_14241c690
-
-// @f4 0x14241c6b0
-// Scaleform::FILEFile::LGetLength   sf_filefile.cpp:354
-namespace f4m_14241c6c0 {
-class DispatchInterface14241c6c0_7 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-int64_t Scaleform_FILEFile_LGetLength(uint64_t arg1)
-{
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14241c6c0_7*>(arg1)->Invoke();
-    return static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)));
-}
-}   // namespace f4m_14241c6c0
-
-// @f4 0x14241c6d0
-// Scaleform::FILEFile::LSeek   sf_filefile.cpp:485
-namespace f4m_14241c6e0 {
-class DispatchInterface14241c6e0_7 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-int64_t Scaleform_FILEFile_LSeek(uint64_t arg1)
-{
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14241c6e0_7*>(arg1)->Invoke();
-    return static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)));
-}
-}   // namespace f4m_14241c6e0
 
 // @f4 0x14241c6f0
 // Scaleform::FILEFile::LTell   sf_filefile.cpp:334
@@ -765,35 +538,6 @@ Seek:
     return Tell();
 }
 }   // namespace f4m_14241c880
-
-// @f4 0x14241c8f0
-// Scaleform::FILEFile::SkipBytes   sf_filefile.cpp:411
-namespace f4m_14241c900 {
-// The object's vtable, addressed by the two slots the game calls.  src: reasoned name
-struct ObjectVtable {
-    void* pad00[5];
-    int64_t (*getFirst)(void* self);                              // +0x28
-    void* pad30[9];
-    int64_t (*getSecond)(void* self, int64_t arg, int64_t flag);  // +0x78
-};
-
-// The object whose two positions are compared.  src: reasoned name
-struct PositionObject {
-    ObjectVtable* vtable;   // +0x00
-};
-
-// Returns the distance between the two positions, or -1 when either is unknown.
-int Scaleform_FILEFile_SkipBytes(PositionObject* self, int32_t arg)
-{
-    int64_t first = self->vtable->getFirst(self);
-    int64_t second = self->vtable->getSecond(self, arg, 1);
-
-    if (first == -1 || second == -1)
-        return -1;
-
-    return (int)(second - first);
-}
-}   // namespace f4m_14241c900
 
 // @f4 0x14241c960
 // Scaleform::FILEFile::Tell   sf_filefile.cpp:326

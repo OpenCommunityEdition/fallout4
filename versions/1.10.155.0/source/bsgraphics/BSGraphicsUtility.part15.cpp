@@ -828,42 +828,6 @@ namespace Utility {
 }
 }   // namespace f4m_141d27610
 
-// @f4 0x141d27920
-// BSGraphics::Utility::ConvertHALFToNiPoint3Stream   bsgraphicsutility.cpp:1008
-namespace f4m_141d27930 {
-void DirectX_PackedVector_XMConvertHalfToFloatStream(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t argument1,int64_t argument2,uint32_t argument3,uint32_t argument4)
-
-
-
-{
-
-  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(argument2),(uint64_t)(0xc),(uint64_t)(argument1),(uint64_t)(argument4),(uint64_t)(argument3));
-
-  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(argument2 + 4),(uint64_t)(0xc),(uint64_t)(argument1 + 2),(uint64_t)(argument4),(uint64_t)(argument3));
-
-  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(argument2 + 8),(uint64_t)(0xc),(uint64_t)(argument1 + 4),(uint64_t)(argument4),(uint64_t)(argument3));
-
-  return;
-
-}
-}   // namespace f4m_141d27930
-
-// @f4 0x141d279b0
-// BSGraphics::Utility::ConvertNiPoint3ToHALFStream   bsgraphicsutility.cpp:1015
-namespace f4m_141d279c0 {
-uint64_t DirectX_PackedVector_XMConvertFloatToHalfStream(uint64_t, uint32_t, uint64_t, uint32_t, uint64_t);
-
-uint64_t BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    DirectX_PackedVector_XMConvertFloatToHalfStream(arg2, static_cast<uint32_t>(static_cast<uint64_t>(12) - 0x4), arg1, 12, static_cast<uint64_t>(static_cast<uint32_t>(arg3)));
-    DirectX_PackedVector_XMConvertFloatToHalfStream(arg2 + 0x2, 8, arg1 + 0x4, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(arg3)));
-    const uint64_t callResult3 = DirectX_PackedVector_XMConvertFloatToHalfStream(arg2 + 0x4, 8, arg1 + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(arg3)));
-    return callResult3;
-}
-}   // namespace f4m_141d279c0
-
 // @f4 0x141d27a30
 // BSGraphics::Utility::ConvertFloatToHalfStream   bsgraphicsutility.cpp:307
 namespace f4m_141d27a40 {
@@ -975,40 +939,6 @@ void ConvertUByteToFloatStream(float* apDestBuffer, unsigned int auiDestStride,
 
 }}
 }   // namespace f4m_141d27f50
-
-// @f4 0x141d28100
-// BSGraphics::Utility::CopyNiColorAToFloat   bsgraphicsutility.cpp:1022
-namespace f4m_141d28110 {
-// A 16-byte record of four 32-bit values.
-struct FourU32 {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint32_t d;
-};
-
-// BSGraphics_Utility_CopyNiColorAToFloat: copies the four fields of src into dst.
-void BSGraphics_Utility_CopyNiColorAToFloat(FourU32* dst, const FourU32* src) {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->d = src->d;
-}
-}   // namespace f4m_141d28110
-
-// @f4 0x141d28120
-// BSGraphics::Utility::CopyNiColorToFloat   bsgraphicsutility.cpp:1030
-namespace f4m_141d28130 {
-struct Value
-{
-    uint32_t elements[3];
-};
-
-void BSGraphics_Utility_CopyNiColorToFloat(Value* destination, const Value* source)
-{
-    *destination = *source;
-}
-}   // namespace f4m_141d28130
 
 // @f4 0x141d28140
 // BSGraphics::Utility::ConvertBSTriShapeToBSDynamicTriShape   bsgraphicsutility.cpp:1399
@@ -1545,32 +1475,6 @@ uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t coun
     return outIndex;
 }
 }   // namespace f4m_141d28760
-
-// @f4 0x141d29f90
-// BSGraphics::Utility::SetClearColor   bsgraphicsutility.cpp:2134
-namespace f4m_141d29fa0 {
-// Logs the point.  src: reasoned name
-extern "C" void BSGraphics_Renderer_SetClearColor(void* aLog, float aX, float aY, float aZ, float aW);
-
-// The log channel.  src: reasoned name
-extern "C" char BSGraphics_gRenderer[];
-
-// The four-float point.  src: reasoned name
-struct Point4
-{
-    float m_x;  // 0x00
-    float m_y;  // 0x04
-    float m_z;  // 0x08
-    float m_w;  // 0x0c
-};
-
-// Logs the point.
-// src: reasoned name
-void BSGraphics_Utility_SetClearColor(Point4* point)
-{
-    BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, point->m_x, point->m_y, point->m_z, point->m_w);
-}
-}   // namespace f4m_141d29fa0
 
 // @f4 0x141d2a010
 // BSGraphics::Utility::GetSSFMetadataFilename   bsgraphicsutility.cpp:2154
@@ -2929,96 +2833,6 @@ void BSGraphics::Utility::FindSpecialGeometry(NiAVObject* apObject, EmitTarget* 
 }
 }   // namespace f4m_141d2d3b0
 
-// @f4 0x141d2d4e0
-// BSGraphics::Utility::ConvertSegments   bsgraphicsutility.cpp:1092
-namespace f4m_141d2d4f0 {
-struct Result_141d2d4f0;
-
-class Source_141d2d4f0
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual Result_141d2d4f0* Slot59();
-};
-
-void BSGeometrySegmentData_CopyFrom(Result_141d2d4f0* result, void* dest);
-void BSGeometrySegmentData_EnableAllSegments(Result_141d2d4f0* result);
-
-class Owner_141d2d4f0
-{
-public:
-    void BSGraphics_Utility_ConvertSegments(Source_141d2d4f0* source);
-
-    char pad00[0x150];
-    char field150[0x10];        // 0x150
-};
-
-void Owner_141d2d4f0::BSGraphics_Utility_ConvertSegments(Source_141d2d4f0* source)
-{
-    Result_141d2d4f0* result = source->Slot59();
-    BSGeometrySegmentData_CopyFrom(result, field150);
-    BSGeometrySegmentData_EnableAllSegments(result);
-}
-}   // namespace f4m_141d2d4f0
-
 // @f4 0x141d2d540
 // <lambda_4d91f0afcf11f68f31bc4787581a7bfc>::operator()   bsgraphicsutility.cpp:1464
 namespace f4m_141d2d550 {
@@ -3285,54 +3099,6 @@ void BSGraphics::Utility::SkinVertex(__m128& avOut, const __m128& avIn, unsigned
     avOut = XMVectorPermute<0, 5, 6, 3>(x, yz);
 }
 }   // namespace f4m_141d2e120
-
-// @f4 0x141d2e350
-// BSGraphics::Utility::ReleaseSkinningData   bsgraphicsutility.cpp:2676
-namespace f4m_141d2e360 {
-extern "C" {
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-extern uint8_t BSGraphics_gRenderer;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void* MemoryManager_GetThreadScrapHeap(void* memoryManager);
-void ScrapHeap_Deallocate(void* heap, void* data);
-void BSDynamicTriShape_UnlockDynamicData(void* ptr);
-void BSGraphics_Renderer_ReleaseTriShapeDataAccess(void* dest, void* src);
-}
-
-struct Object_141d2e360
-{
-    void* unk00;         
-    void* unk08;         
-    void* unk10;         
-    void* unk18;         
-    void* unk20;         
-    uint32_t unk28;      
-    uint32_t unk2c;      
-    void* unk30;         
-    void* unk38;         
-    void* unk40;         
-    void* unk48;         
-    void* unk50;         
-    void* unk58;         
-};
-
-void BSGraphics_Utility_ReleaseSkinningData(Object_141d2e360* object)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    void* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    ScrapHeap_Deallocate(heap, object->unk58);
-
-    if (object->unk28 != 0)
-        BSDynamicTriShape_UnlockDynamicData(object->unk10);
-
-    if (object->unk08 != 0)
-        BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, object->unk08);
-}
-}   // namespace f4m_141d2e360
 
 // @f4 0x141d2e3e0
 // <lambda_fc0c40fcc841f02e0949ff3c9fa39fc0>::operator()   bsgraphicsutility.cpp:3210
@@ -4349,32 +4115,6 @@ uint32_t Traverse_141d2ee90(NiAVObject_141d2ee90* obj, Functor_141d2ee90& fn) {
 }
 }   // namespace f4m_141d2ee90
 
-// @f4 0x141d2f1d0
-// NiBinaryExtraData::NiBinaryExtraData   nibinaryextradata.inl:25
-namespace f4m_141d2f1e0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned int u20;
-};
-
-extern void* DAT_142e19808[];
-void NiExtraData_ctor();
-
-Object* NiBinaryExtraData_ctor(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	NiExtraData_ctor();
-	apThis->u20 = (unsigned int)auiArg1;
-	apThis->pVtable = DAT_142e19808;
-	apThis->u18 = auiArg2;
-	return apThis;
-}
-}   // namespace f4m_141d2f1e0
-
 // @f4 0x141d2f3d0
 // NiParticlesData::SortData::~SortData
 namespace f4m_141d2f3e0 {
@@ -4876,17 +4616,6 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& origin, const __m128& di
     return true;
 }
 }   // namespace f4m_141d2fec0
-
-// @f4 0x141d30710
-// NiBinaryExtraData::SetValue   nibinaryextradata.inl:44
-namespace f4m_141d30720 {
-// Stores a 32-bit value at offset 0x20 and a 64-bit value at offset 0x18 of the object.
-void NiBinaryExtraData_SetValue(char *obj, int a, void *b)
-{
-    *(int *)(obj + 0x20) = a;
-    *(void **)(obj + 0x18) = b;
-}
-}   // namespace f4m_141d30720
 
 // @f4 0x141d30720
 // DirectX::XMLoadFloat3A   directxmathconvert.inl:548

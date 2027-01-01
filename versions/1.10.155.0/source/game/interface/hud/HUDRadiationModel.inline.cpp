@@ -5,6 +5,9 @@ struct __declspec(dllexport) CurrentRadsDisplayMagnitude;
 struct __declspec(dllexport) CurrentRadsPercentOfLethal;
 class __declspec(dllexport) ActiveEffect;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -15,15 +18,26 @@ class __declspec(dllexport) ActiveEffect;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/hud/hudradiationmodel.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magictarget.h"
+#include "shared/misc/lipsynchanimdb.h"
 #ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#include "bscore/bstobjectarena.h"
 #include "bsmenu/uidebug.h"
+#include "shared/magic/effectsetting.h"
 #endif
 
 template bool ConditionalSetValue<BSTValueEventSource<CurrentRadiationSourceCount>>(BSTValueEventSource<CurrentRadiationSourceCount> &, unsigned int const &, SetValueCondition);
@@ -266,5 +280,24 @@ template BSTArrayIterator<BSTEventSink<CurrentRadsPercentOfLethal> *> BSTArray<B
 template BSTArrayIterator<PlayerRadiationDamageData> BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>>::end();
 
 #ifdef BETAVERSION
+template bool ConditionalClearValue<BSTValueEventSource<CurrentRadsDisplayMagnitude>>(BSTValueEventSource<CurrentRadsDisplayMagnitude> &, ClearValueCondition);
 template unsigned int Find<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>, PlayerRadiationDamageData>(BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>> const &, PlayerRadiationDamageData const &);
+template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>(nsUIDebug::OverlayEventT<HUDRadiationOverlay> const &);
+template ActiveEffect & mustDerefHelper::mustDerefT<ActiveEffect>(ActiveEffect *, char const *);
+template EffectSetting & mustDerefHelper::mustDerefT<EffectSetting>(EffectSetting *, char const *);
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *const *);
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> **);
+template nsUIDebug::OverlayEventT<HUDRadiationOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>::UIDebugLoggerT();
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>::~UIDebugLoggerT();
+template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *> const &) const;
+template BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::operator++();
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>::ClearLogStrings();
+template void BSTEventSource<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>::Notify(nsUIDebug::OverlayEventT<HUDRadiationOverlay> const &);
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>::SendDebugLogEvent();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *, BSTArrayHeapAllocator>::end();
 #endif

@@ -111,24 +111,6 @@ uint32_t BSTArray_Add_4(ScrapArray* array, void** element)
 }
 }   // namespace f4m_1424d4610
 
-// @f4 0x1424d4660
-// BSTArray<BSPathSmootherPOVLink,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_1424d4670 {
-class BSScrapArrayAllocator;
-uint64_t BSTArray_ConstructItems(uint64_t, uint32_t, uint32_t, uint64_t);
-
-uint32_t BSTArray_Add_5(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(arg1));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((arg1 + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x60));
-    if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems(arg1, callResult571, 1, arg2);
-    }
-    return callResult571;
-}
-}   // namespace f4m_1424d4670
-
 // @f4 0x1424d4740
 // AStarQueue<BSPathSmootherPOVNode,BSPathSmootherPOVLink>::AddNode   astarqueue.h:101
 namespace f4m_1424d4750 {
@@ -262,46 +244,6 @@ uint32_t BSNavmeshPtrArrayScrap::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSNavmesh*));
 }
 }   // namespace f4m_1424d4990
-
-// @f4 0x1424d4a00
-// BSTArray<BSPathSmootherPOVLink,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1424d4a10 {
-struct BSPathSmootherPOVLink;  // BSPathSmootherPOVLink
-class ScrapHeap;
-
-// BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>
-struct BSPathSmootherPOVLinkArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathSmootherPOVLinkArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 96  /* sizeof(BSPathSmootherPOVLink) */);
-}
-}   // namespace f4m_1424d4a10
-
-// @f4 0x1424d4a40
-// BSTArray<BSPathSmootherPOVNode,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1424d4a50 {
-struct BSPathSmootherPOVNode;  // BSPathSmootherPOVNode
-class ScrapHeap;
-
-// BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>
-struct BSPathSmootherPOVNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathSmootherPOVNodeArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSPathSmootherPOVNode) */);
-}
-}   // namespace f4m_1424d4a50
 
 // @f4 0x1424d4a80
 // BSTArray<PathEdgeVert,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
@@ -439,63 +381,6 @@ bool AStarSearch_CheckSearchTimer(char* object)
 }
 }   // namespace f4m_1424d4e20
 
-// @f4 0x1424d53e0
-// BSTBTreePolicy<unsigned __int64,AStarNode<BSPathSmootherPOVNode,BSPathSmootherPOVLink> *,AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>::MapEntry,BSTObjectArenaHeapAlloc,2048,0>::GetAtImp   bstbtree.h:338
-namespace f4m_1424d53f0 {
-struct BTreeEntry_1424d53f0
-{
-    uint64_t key;    // 00
-    uint64_t value;  // 08
-};
-
-struct BTreeNode_1424d53f0
-{
-    BTreeEntry_1424d53f0 entries[84];   // 000
-    BTreeNode_1424d53f0* children[85];  // 540
-    uint32_t count;           // 7E8
-};
-
-struct BTreeMap_1424d53f0
-{
-    uint64_t unk00;   // 00
-    BTreeNode_1424d53f0* root;  // 08
-};
-
-// Looks up key in a B-tree map (84 sorted entries and 85 children per node).
-// On a hit, stores the entry's value and returns true.
-bool BSTBTreePolicy_GetAtImpl(const BTreeMap_1424d53f0* map, const uint64_t& key, uint64_t& value)
-{
-    if (map->root)
-    {
-        BTreeNode_1424d53f0* node = map->root;
-        bool found = false;
-        do
-        {
-            uint32_t count = node->count;
-            uint32_t lo = 0;
-            uint32_t hi = count;
-            while (lo < hi)
-            {
-                uint32_t mid = (lo + hi) >> 1;
-                if (key <= node->entries[mid].key)
-                    hi = mid;
-                else
-                    lo = mid + 1;
-            }
-            if (hi < count && node->entries[hi].key == key)
-            {
-                value = node->entries[hi].value;
-                found = true;
-                break;
-            }
-            node = node->children[hi];
-        } while (node);
-        return found;
-    }
-    return false;
-}
-}   // namespace f4m_1424d53f0
-
 // @f4 0x1424d56a0
 // AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>::GetOrCreateAStarNode   astarsearch.h:733
 namespace f4m_1424d56b0 {
@@ -600,18 +485,6 @@ bool BSPathSmootherPOV_QAvoidActor(const unsigned int* value)
 }
 }   // namespace f4m_1424d5a20
 
-// @f4 0x1424d5a20
-// AStarNode<BSPathSmootherPOVNode,BSPathSmootherPOVLink>::QCost   astarnode.h:192
-namespace f4m_1424d5a30 {
-struct UnkObject {
-    float unk00;
-};
-
-float AStarNode_QCost(UnkObject* self) {
-    return self->unk00;
-}
-}   // namespace f4m_1424d5a30
-
 // @f4 0x1424d5a40
 // AStarNode<BSPathSmootherPOVNode,BSPathSmootherPOVLink>::QFitness   astarnode.h:221
 namespace f4m_1424d5a50 {
@@ -677,19 +550,6 @@ struct Obj {
 bool BSPathSmootherPOV_QLeftVert(Obj* self) { return self->m_value == 0; }
 }   // namespace f4m_1424d5ad0
 
-// @f4 0x1424d5ad0
-// AStarNode<BSPathSmootherPOVNode,BSPathSmootherPOVLink>::QNodeData   astarnode.h:154
-namespace f4m_1424d5ae0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* AStarNode_QNodeData(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1424d5ae0
-
 // @f4 0x1424d5ae0
 // AStarNode<BSPathSmootherPOVNode,BSPathSmootherPOVLink>::QParentLink   astarnode.h:179
 namespace f4m_1424d5af0 {
@@ -704,21 +564,6 @@ void* AStarNode_QParentLink(UnkObject* self) {
     return &self->unk18;
 }
 }   // namespace f4m_1424d5af0
-
-// @f4 0x1424d5af0
-// AStarNode<BSPathSmootherPOVNode,BSPathSmootherPOVLink>::QParentLink   astarnode.h:173
-namespace f4m_1424d5b00 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void* AStarNode_QParentLink_2(UnkObject* self) {
-    return &self->unk18;
-}
-}   // namespace f4m_1424d5b00
 
 // @f4 0x1424d5b10
 // BSPathSmootherPOV::QRightVert   bspathsmootherpovdata.h:61
@@ -802,70 +647,6 @@ void Container_1424d5ba0::BSTArray_RemoveFast(uint32_t index, uint32_t count)
 	base.size -= count;
 }
 }   // namespace f4m_1424d5ba0
-
-// @f4 0x1424d5cc0
-// BSTObjectArena<AStarNode<BSPathSmootherPOVNode,BSPathSmootherPOVLink>,BSTObjectArenaHeapAlloc,512>::Reserve   bstobjectarena.h:72
-namespace f4m_1424d5cd0 {
-struct ArenaEntry
-{
-    std::aligned_storage<0x98, 8>::type entryState;
-};
-
-struct ArenaBlock
-{
-    ArenaEntry entries[512];
-    ArenaBlock* next;
-};
-
-struct EntryArena
-{
-    ArenaBlock* blocks;
-    ArenaBlock** tailLink;
-    ArenaBlock* active;
-    ArenaBlock* recycled;
-    ArenaEntry* cursor;
-    ArenaEntry* firstEntry;
-    uint32_t count;
-};
-
-ArenaBlock* BSTObjectArenaHeapAlloc_Allocate(EntryArena* arena, uint32_t size);
-
-ArenaEntry* BSTObjectArena_Reserve(EntryArena* arena)
-{
-    ArenaBlock* active = arena->active;
-    if (!active || arena->cursor == active->entries + 512)
-    {
-        ArenaBlock* block = arena->recycled;
-        if (block)
-        {
-            arena->recycled = block->next;
-        }
-        else
-        {
-            block = BSTObjectArenaHeapAlloc_Allocate(arena, sizeof(ArenaBlock));
-        }
-
-        if (block)
-        {
-            block->next = 0;
-            *arena->tailLink = block;
-            arena->tailLink = &block->next;
-        }
-
-        arena->active = block;
-        arena->cursor = block ? block->entries : 0;
-        if (!arena->firstEntry)
-        {
-            arena->firstEntry = arena->cursor;
-        }
-    }
-
-    ArenaEntry* entry = arena->cursor;
-    ++arena->count;
-    arena->cursor = entry + 1;
-    return entry;
-}
-}   // namespace f4m_1424d5cd0
 
 // @f4 0x1424d5d70
 // BSTArray<BSPathSmootherPOV *,BSScrapArrayAllocator>::SetAllocSize   bstarray.inl:451

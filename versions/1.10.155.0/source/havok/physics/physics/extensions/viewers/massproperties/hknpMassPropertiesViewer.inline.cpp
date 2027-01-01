@@ -7,6 +7,8 @@ class __declspec(dllexport) hkDisplayBox;
 #ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/visualize/shape/hkdisplaybox.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"

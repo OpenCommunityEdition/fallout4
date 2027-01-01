@@ -12,59 +12,6 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 
-// @f4 0x140c35090
-// PipboyQuestData::PipboyQuestData   pipboyquestdata.cpp:126
-namespace f4m_140c350a0 {
-// addr: 0x140c350a0
-// src: reasoned constructor of the pipboy quest data group (class layout and vtables from the symbol map)
-
-extern void PipboyDataGroup_ctor(void* self, void* arThrottleManager, void* arValue);
-extern void* DAT_142d2bec8[];
-extern void* DAT_142d2bef0[];
-extern void* DAT_142d2bf08[];
-extern char DAT_143785ae0[];
-
-struct PipboyDataGroup_140c350a0
-{
-    PipboyDataGroup_140c350a0(void* arThrottleManager, void* arValue, void** apVtable)
-    {
-        PipboyDataGroup_ctor(this, arThrottleManager, arValue);
-        vftable = apVtable;
-    }
-    void* vftable;
-    uint8_t pad08[0x90];
-};
-
-struct ObjectiveMap_140c350a0
-{
-    ObjectiveMap_140c350a0() : uiSize(0), uiFree(0), uiAvail(0), pSentinel(DAT_143785ae0), pEntries(0) {}
-
-    uint8_t pad00[0xc];
-    uint32_t uiSize;     // 0C
-    uint32_t uiFree;     // 10
-    uint32_t uiAvail;    // 14
-    void* pSentinel;     // 18
-    uint8_t pad20[0x8];
-    void* pEntries;      // 28
-};
-
-struct PipboyQuestData_140c350a0 : public PipboyDataGroup_140c350a0
-{
-    PipboyQuestData_140c350a0(void* arThrottleManager, void* arQuestArray);
-
-    void* vftablePlayerQuestEventSink;        // 98
-    void* vftableQuestEventSink;              // A0
-    unsigned int uiSortIndex;                 // A8
-    void* pQuestArray;                        // B0
-    ObjectiveMap_140c350a0 ObjectivesByQuest; // B8
-};
-
-PipboyQuestData_140c350a0::PipboyQuestData_140c350a0(void* arThrottleManager, void* arQuestArray)
-    : PipboyDataGroup_140c350a0(arThrottleManager, arQuestArray, DAT_142d2bec8), vftablePlayerQuestEventSink(DAT_142d2bef0), vftableQuestEventSink(DAT_142d2bf08), uiSortIndex(0), pQuestArray(arQuestArray)
-{
-}
-}   // namespace f4m_140c350a0
-
 // @f4 0x140c352f0
 // PipboyQuestData::DoClearData   pipboyquestdata.cpp:133
 namespace f4m_140c35300 {
@@ -126,43 +73,6 @@ extern "C" void PipboyQuestData_DoClearData(Cls_140c35300* self)
     sub->unk0c = n;
 }
 }   // namespace f4m_140c35300
-
-// @f4 0x140c35390
-// PipboyQuestData::DoClearSink   pipboyquestdata.cpp:150
-namespace f4m_140c353a0 {
-extern "C" void PlayerCharacterQuestEvent_UnregisterSink(void* self);
-extern "C" void TESQuestEvent_UnregisterSink(void* self);
-
-extern "C" void PipboyQuestData_DoClearSink(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* first = (p != nullptr) ? p + 0x98 : (uint8_t*)nullptr;
-    PlayerCharacterQuestEvent_UnregisterSink(first);
-    void* second = (p != nullptr) ? p + 0xA0 : (uint8_t*)nullptr;
-    TESQuestEvent_UnregisterSink(second);
-}
-}   // namespace f4m_140c353a0
-
-// @f4 0x140c353e0
-// PipboyQuestData::GetQuestFromInfo   pipboyquestdata.cpp:581
-namespace f4m_140c353f0 {
-struct FUN_140c353f0_Form
-{
-    uint8_t unk00[0x1a];
-    uint8_t formType; // 0x1a
-};
-
-FUN_140c353f0_Form* TESForm_GetFormByNumericID(uint32_t id); // looks a form up by id
-
-// Reasoned: the form with the id when it is of type 0x50, else NULL.
-FUN_140c353f0_Form* PipboyQuestData_GetQuestFromInfo(uint32_t id)
-{
-    FUN_140c353f0_Form* form = TESForm_GetFormByNumericID(id);
-    if (form && form->formType == 0x50)
-        return form;
-    return NULL;
-}
-}   // namespace f4m_140c353f0
 
 // @f4 0x140c35410
 // PipboyQuestData::ProcessEvent   pipboyquestdata.cpp:733
@@ -1120,126 +1030,6 @@ uint32_t lambda_4a972eba(char* arg0, char* arg1)
 }
 }   // namespace f4m_140c382d0
 
-// @f4 0x140c384e0
-// <lambda_8e574ebf95b43ab256796d867434c40a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c384f0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_8e574ebf_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c384f0
-
-// @f4 0x140c38560
-// <lambda_6b2b20524445dbf778d12e3541117edb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c38570 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_6b2b2052_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c38570
-
-// @f4 0x140c385f0
-// <lambda_5520b1041b6b97a50b32073bf620bee0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c38600 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5520b104_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c38600
-
-// @f4 0x140c38610
-// <lambda_5520b1041b6b97a50b32073bf620bee0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c38620 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_5520b104(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c38620
-
-// @f4 0x140c38660
-// <lambda_f4960b5008413e9d72ccca150c9452b3>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c38670 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140c38670 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140c38670 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140c38670* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140c38670* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_f4960b50_op_call(void* context, Entry140c38670** item)
-{
-    EntryManager140c38670* manager = DAT_1438ccfd0;
-    Entry140c38670* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140c38670
-
-// @f4 0x140c386b0
-// <lambda_f4960b5008413e9d72ccca150c9452b3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c386c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f4960b50(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c386c0
-
 // @f4 0x140c38e30
 // BSTScatterTableBase<BSTScatterTableTraits<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashP   bstscattertable.h:1505
 namespace f4m_140c38e40 {
@@ -1457,55 +1247,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
 }
 }   // namespace f4m_140c39c00
 
-// @f4 0x140c39d30
-// PipboyQuestData::`scalar deleting destructor'
-namespace f4m_140c39d40 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x57];
-    unsigned char m60; // +0x60
-    uint8_t pad61[0x37];
-    void* m98; // +0x98
-    void* ma0; // +0xa0
-    uint8_t pada8[0x18];
-    unsigned char mc0; // +0xc0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d2a038[];
-extern unsigned char DAT_142d2a2c0[];
-extern unsigned char DAT_142d2a2d8[];
-extern unsigned char DAT_1438cc980[];
-extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
-void* BSTEventSource_dtor(void*);
-void* BSTScatterTableBase_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* PipboyQuestData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    BSTScatterTableBase_dtor(&apArg1->mc0, apArg2);
-    apArg1->ma0 = DAT_142d2a2c0;
-    apArg1->m98 = DAT_142d2a2d8;
-    apArg1->m0 = DAT_142d2a038;
-    DeleteCriticalSection(&apArg1->m60);
-    BSTEventSource_dtor(&apArg1->m8);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c39d40
-
 // @f4 0x140c3a110
 // BSTObjectArena<PipboyObject *,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
 namespace f4m_140c3a120 {
@@ -1566,19 +1307,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_140c3a120
-
-// @f4 0x140c3a3b0
-// nsQuestMenuUtils::GetQuestTargetInfoFunctor::HasFoundFormId   pipboyquestdata.cpp:100
-namespace f4m_140c3a3c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-unsigned int nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_140c3a3c0
 
 // @f4 0x142a920a0
 // `dynamic initializer for 'PipboyQuestData::ActiveKeySC''   pipboyquestdata.cpp:41
@@ -1826,99 +1554,6 @@ void init_TypeKeySC()
     atexit_f(destroy_TypeKeySC);
 }
 }   // namespace f4m_142a92390
-
-// @f4 0x142a923f0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a92400 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a92400
-
-// @f4 0x142a92400
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a92410 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a92410
-
-// @f4 0x142a92420
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a92430 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a92430
-
-// @f4 0x142a92440
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a92450 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a92450
-
-// @f4 0x142a92460
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a92470 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a92470
-
-// @f4 0x142a92480
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a92490 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69964;
-extern float DAT_145a69968;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a69964 = fBS2HkScaleSC_f;
-	DAT_145a69968 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a92490
-
-// @f4 0x142a924b0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a924c0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69954;
-extern float DAT_145a69958;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a69954 = fHk2BSScaleSC;
-	DAT_145a69958 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a924c0
 
 // @f4 0x142bd3c20
 // `dynamic atexit destructor for 'PipboyQuestData::ActiveKeySC''

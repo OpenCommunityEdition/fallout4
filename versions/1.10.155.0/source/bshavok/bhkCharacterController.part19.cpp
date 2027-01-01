@@ -4698,58 +4698,6 @@ bool GetCharacterBumperLayer_f(Object* apArg1)
 }
 }   // namespace f4m_141d9fa60
 
-// @f4 0x141da0c30
-// BSVisit::TraverseScenegraphNPCollision<`anonymous namespace'::FindCharacterWorldObjFunctor>   bsnodevisitation.h:284
-namespace f4m_141da0c40 {
-struct Node;
-struct Context;
-
-struct NodeVtable {
-    void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
-    void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
-};
-
-struct Node {
-    NodeVtable* vtable;
-    char pad_08[0xf8];
-    Node* child;
-    char pad_108[0x20];
-    Node** items;
-    char pad_130[2];
-    unsigned short itemCount;
-};
-
-int FindCharacterWorldObjFunctor_op_call(Context* context, Node* node);
-
-// Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = FindCharacterWorldObjFunctor_op_call(context, child);
-        }
-        if (result == 2) {
-            result = 0;
-        } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision(item, context);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141da0c40
-
 // @f4 0x141da0df0
 // `anonymous namespace'::hknpClosestPointFuncs::getClosestPointsFlipped<&`anonymous namespace'::hknpClosestPointFuncs::compoundVsShape>   hknpcollisionquerydispatcher.inl:426
 namespace f4m_141da0e00 {
@@ -4926,49 +4874,6 @@ T* hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) const
 
 template void** hknpBodyManager::getProperty<void*>(hknpBodyId, unsigned short) const;
 }   // namespace f4m_141da0f80
-
-// @f4 0x141da0fe0
-// hknpWorld::setBodyProperty<void *>   hknpworld.inl:431
-namespace f4m_141da0ff0 {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
-
-struct BodyId_14063fbd0 {
-    unsigned int value;
-    BodyId_14063fbd0() {}
-};
-
-struct ThreadSafetyCheck_14063fbd0 {
-    uint8_t unk00[8];
-};
-
-struct BodyManager_14063fbd0 {
-    uint8_t unk00[0x680];
-};
-
-void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck_14063fbd0* check) throw();
-void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck_14063fbd0* check) throw();
-void hknpBodyManager_setProperty(BodyManager_14063fbd0* manager, BodyId_14063fbd0 id, unsigned short key, const float& value) throw();
-
-struct World_14063fbd0 {
-    uint8_t unk00[0x10];
-    BodyManager_14063fbd0 bodyManager;
-    ThreadSafetyCheck_14063fbd0 threadSafety;
-    void hknpWorld_setBodyProperty(BodyId_14063fbd0 bodyId, unsigned short key, const float& value);
-};
-
-struct WriteGuard_14063fbd0 {
-    ThreadSafetyCheck_14063fbd0& check;
-    WriteGuard_14063fbd0(ThreadSafetyCheck_14063fbd0& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
-    ~WriteGuard_14063fbd0() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
-};
-
-void World_14063fbd0::hknpWorld_setBodyProperty(BodyId_14063fbd0 bodyId, unsigned short key, const float& value)
-{
-    WriteGuard_14063fbd0 guard(threadSafety);
-    hknpBodyManager_setProperty(&bodyManager, bodyId, key, value);
-}
-}   // namespace f4m_141da0ff0
 
 // @f4 0x141da1050
 // hknpBodyManager::setProperty<void *>   hknpbodymanager.inl:244
@@ -5462,76 +5367,6 @@ void* bhkCharacterController_scalar_deleting_destructor(void* apArg1, int apArg2
 }
 }   // namespace f4m_141da2ab0
 
-// @f4 0x141da2c20
-// bhkCharacterStateClimbing::`scalar deleting destructor'
-namespace f4m_141da2c30 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter; // hkMemoryRouter thread-local index
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    char m_stackState[0x58];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
-// recorded size)
-hkReferencedObject* hkReferencedObject141da2c30_ScalarDeletingDestructor(hkReferencedObject* object, unsigned int flags)
-{
-    object->hkBaseObject::~hkBaseObject();
-    if (flags & 1) {
-        int numBytes = object->m_memSizeAndFlags == 0xffff ? sizeof(hkReferencedObject) : object->m_memSizeAndFlags;
-        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->m_heap->blockFree(object, numBytes);
-    }
-    return object;
-}
-}   // namespace f4m_141da2c30
-
-// @f4 0x141da2c80
-// bhkCharacterStateFlying::`scalar deleting destructor'
-namespace f4m_141da2c90 {
-extern const void* const DAT_142c4a7c0[];
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI bhkCharacterStateFlying; REASONED destroys the object and conditionally releases its storage.
-void* DeletebhkCharacterStateFlying(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 16 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141da2c90
-
 // @f4 0x141da2ce0
 // bhkICharOrientationController::`scalar deleting destructor'
 namespace f4m_141da2cf0 {
@@ -5586,58 +5421,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::bhkCharacterControllerCinfo_QAVO
     return form;
 }
 }   // namespace f4m_141da4ac0
-
-// @f4 0x141da4b20
-// `anonymous namespace'::FindCharacterWorldObjFunctor::QBumper   bhkcharactercontroller.cpp:673
-namespace f4m_141da4b30 {
-// Stand-in for the object whose layout is not yet in the shared headers:
-// the only known member is a pointer at offset 0x20.
-class Object20
-{
-public:
-    char unk00;
-    char unk01;
-    char unk02;
-    char unk03;
-    char unk04;
-    char unk05;
-    char unk06;
-    char unk07;
-    char unk08;
-    char unk09;
-    char unk0A;
-    char unk0B;
-    char unk0C;
-    char unk0D;
-    char unk0E;
-    char unk0F;
-    char unk10;
-    char unk11;
-    char unk12;
-    char unk13;
-    char unk14;
-    char unk15;
-    char unk16;
-    char unk17;
-    char unk18;
-    char unk19;
-    char unk1A;
-    char unk1B;
-    char unk1C;
-    char unk1D;
-    char unk1E;
-    char unk1F;
-    void * unk20;
-
-    void * FindCharacterWorldObjFunctor_QBumper();
-};
-
-// FindCharacterWorldObjFunctor_QBumper: returns the pointer stored at offset 0x20 of the object.
-void * Object20::FindCharacterWorldObjFunctor_QBumper()
-{
-    return this->unk20;
-}
-}   // namespace f4m_141da4b30
 
 // @f4 0x141da4e00
 // bhkCharacterController::QUseZ   bhkcharactercontroller.h:620
@@ -5853,19 +5636,6 @@ void init_CharNonVertSC() {
 }
 }   // namespace f4m_142af7c20
 
-// @f4 0x142af7c80
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af7c90 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af7c90
-
 // @f4 0x142af7ca0
 // `anonymous namespace'::`dynamic initializer for 'fCheckDistanceSC''   bhkcharactercontroller.cpp:446
 namespace f4m_142af7cb0 {
@@ -5878,38 +5648,6 @@ void init_fCheckDistanceSC()
     fCheckDistanceSC_f = fBS2HkScaleSC_f * 32.0f;
 }
 }   // namespace f4m_142af7cb0
-
-// @f4 0x142af7e10
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af7e20 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146543e54;
-extern float DAT_146543e58;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_146543e54 = fBS2HkScaleSC_f;
-	DAT_146543e58 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af7e20
-
-// @f4 0x142af7e40
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142af7e50 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_146543e44;
-extern float DAT_146543e48;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_146543e44 = fHk2BSScaleSC;
-	DAT_146543e48 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142af7e50
 
 // @f4 0x142bfff90
 // `dynamic atexit destructor for 'bhkCharacterControllerCinfo::spDefaultConvexShape''

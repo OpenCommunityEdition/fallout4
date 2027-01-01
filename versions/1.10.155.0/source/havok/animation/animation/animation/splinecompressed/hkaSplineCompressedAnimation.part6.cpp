@@ -7,77 +7,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ec3cd0
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_141ec3ce0 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_141ec3ce0
-
-// @f4 0x141ec3cf0
-// hkMath::quadFloor   hkssemathfuncs.inl:948
-namespace f4m_141ec3d00 {
-extern "C" __m128 two23_f;
-
-extern "C" __m128 hkMath_quadFloor(__m128* self)
-{
-    __m128 xmm3 = two23_f;
-    __m128 xmm4 = *self;
-    __m128 xmm2 = _mm_sub_ps(xmm4, xmm3);
-    __m128i xmm0i = _mm_slli_epi32(_mm_castps_si128(xmm4), 1);
-    xmm0i = _mm_srli_epi32(xmm0i, 1);
-    xmm2 = _mm_add_ps(xmm2, xmm3);
-    xmm2 = _mm_add_ps(xmm2, xmm3);
-    xmm2 = _mm_sub_ps(xmm2, xmm3);
-    __m128 xmm0 = _mm_castsi128_ps(xmm0i);
-    xmm3 = _mm_cmplt_ps(xmm3, xmm0);
-    xmm0 = xmm4;
-    xmm4 = _mm_and_ps(xmm4, xmm3);
-    xmm0 = _mm_cmplt_ps(xmm0, xmm2);
-    __m128 xmm1 = _mm_cvtepi32_ps(_mm_castps_si128(xmm0));
-    xmm0 = xmm3;
-    xmm1 = _mm_add_ps(xmm1, xmm2);
-    xmm0 = _mm_andnot_ps(xmm0, xmm1);
-    xmm0 = _mm_or_ps(xmm0, xmm4);
-    return xmm0;
-}
-}   // namespace f4m_141ec3d00
-
-// @f4 0x141ec3d40
-// hkaSplineCompressedAnimation::TrackCompressionParams::validQuantization   hkasplinecompressedanimation.cpp:111
-namespace f4m_141ec3d50 {
-struct Bool_141ec3d50 {
-    char value;
-    Bool_141ec3d50(bool b) : value(b) {}
-};
-
-// Answers (as a one-byte boolean returned by value) whether the kind is at most 5.
-Bool_141ec3d50 hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization(uint32_t kind)
-{
-    return Bool_141ec3d50(kind <= 5);
-}
-}   // namespace f4m_141ec3d50
-
-// @f4 0x141ec3d60
-// hkaSplineCompressedAnimation::TrackCompressionParams::validQuantization   hkasplinecompressedanimation.cpp:124
-namespace f4m_141ec3d70 {
-struct Bool_141ec3d70 {
-    char value;
-    Bool_141ec3d70(bool b) : value(b) {}
-};
-
-// Answers (as a one-byte boolean returned by value) whether the kind is 0 or 1.
-Bool_141ec3d70 hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_2(uint32_t kind)
-{
-    return Bool_141ec3d70(kind <= 1);
-}
-}   // namespace f4m_141ec3d70
-
 // @f4 0x141ec4000
 // hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizationAccuracy   hkasplinecompressedanimation.cpp:130
 namespace f4m_141ec4010 {
@@ -127,25 +56,6 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 }
 }   // namespace f4m_141ec4010
 
-// @f4 0x141ec4060
-// hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizationAccuracy   hkasplinecompressedanimation.cpp:152
-namespace f4m_141ec4070 {
-extern const float DAT_142c865c4;  // the value for kind 0
-extern const float DAT_142e0a4e8;  // the value for kind 1
-
-// Returns the constant for kind 0 or 1, and 0 for every other kind.
-float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy(int kind)
-{
-    switch (kind) {
-    case 0:
-        return DAT_142c865c4;
-    case 1:
-        return DAT_142e0a4e8;
-    }
-    return 0.0f;
-}
-}   // namespace f4m_141ec4070
-
 // @f4 0x141ec4090
 // hkaSplineCompressedAnimation::PerTrackCompressionParams::isOk   hkasplinecompressedanimation.cpp:31
 namespace f4m_141ec40a0 {
@@ -175,39 +85,6 @@ bool* hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk(ValidationArra
     return out;
 }
 }   // namespace f4m_141ec40a0
-
-// @f4 0x141ec4110
-// hkaSplineCompressedAnimation::sampleTracks   hkasplinecompressedanimation.cpp:243
-namespace f4m_141ec4120 {
-class hkQsTransformf;
-
-class hkaAnimation
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void sampleTracks(float time, int numTransformTracks, hkQsTransformf* transformTracksOut, int numFloatTracks, float* floatTracksOut) const;
-    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const;
-    char pad08[0x10];
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-};
-
-class hkaSplineCompressedAnimation : public hkaAnimation
-{
-public:
-    using hkaAnimation::sampleTracks;
-    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const;
-};
-
-// src: PC_PDB_2019 0x141ec4120
-void hkaSplineCompressedAnimation::sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const
-{
-    sampleTracks(time, m_numberOfTransformTracks, transformTracksOut, m_numberOfFloatTracks, floatTracksOut);
-}
-}   // namespace f4m_141ec4120
 
 // @f4 0x141ec4140
 // hkaSplineCompressedAnimation::samplePartialTracks   hkasplinecompressedanimation.cpp:258
@@ -735,31 +612,6 @@ void hkaSplineCompressedAnimation::sampleIndividualFloatTracks(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
-
-// @f4 0x141ec4ea0
-// hkaSplineCompressedAnimation::getNumOriginalFrames   hkasplinecompressedanimation.cpp:166
-namespace f4m_141ec4eb0 {
-// src: PC_PDB_2019 0x141ec4eb0
-class hkaSplineCompressedAnimation {
-public:
-    virtual int getNumOriginalFrames() const;
-};
-
-int hkaSplineCompressedAnimation::getNumOriginalFrames() const
-{
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x38);
-}
-}   // namespace f4m_141ec4eb0
-
-// @f4 0x141ec4eb0
-// hkaSplineCompressedAnimation::getNumDataChunks   hkasplinecompressedanimation.cpp:179
-namespace f4m_141ec4ec0 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int hkaSplineCompressedAnimation_getNumDataChunks()
-{
-    return 3;
-}
-}   // namespace f4m_141ec4ec0
 
 // @f4 0x141ec4ec0
 // hkaSplineCompressedAnimation::getDataChunks   hkasplinecompressedanimation.cpp:186

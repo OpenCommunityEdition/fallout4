@@ -792,37 +792,6 @@ uint8_t Render_BundleEntry_UpdateBundleEntry(uint64_t arg1, uint64_t arg2, uint6
 }
 }   // namespace f4m_14239c560
 
-// @f4 0x14239c5c0
-// Scaleform::Render::SortKey::UpdateBundleEntry   render_bundle.h:307
-namespace f4m_14239c5d0 {
-struct Object;
-class Type1_0;
-
-struct Object
-{
-	Type1_0* p0;
-	unsigned __int64 u8;
-};
-
-class Type1_0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-};
-
-
-
-void Render_SortKey_UpdateBundleEntry(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	apThis->p0->V4(apThis->u8, auiArg1, auiArg2, auiArg3, auiArg4);
-}
-}   // namespace f4m_14239c5d0
-
 // @f4 0x14239c5f0
 // Scaleform::Render::Bundle::UpdateChain   render_bundle.cpp:279
 namespace f4m_14239c600 {
@@ -906,15 +875,6 @@ void Bundle::UpdateChain(BundleEntry* pnewTop)
 }
 }   // namespace f4m_14239c600
 
-// @f4 0x14239c6f0
-// Scaleform::Render::Bundle::UpdateMesh   render_bundle.cpp:345
-namespace f4m_14239c700 {
-// Does nothing (an empty override or callback).
-void Render_Bundle_UpdateMesh()
-{
-}
-}   // namespace f4m_14239c700
-
 // @f4 0x14239c700
 // Scaleform::Render::BundleEntryRange::VerifyValidChildDepth   render_bundle.cpp:46
 namespace f4m_14239c710 {
@@ -979,27 +939,6 @@ bool FindCachedDisplayEntry(const void *collection, uint64_t *index,
   return false;
 }
 }   // namespace f4m_14239c740
-
-// @f4 0x14239c780
-// Scaleform::Render::BundleEntryRangeMatcher::getLastEntry   render_bundle.cpp:146
-namespace f4m_14239c790 {
-// Reasoned: item i of the inline array at 0x18 (count at 0x58), or NULL.
-struct FUN_14239c790_List
-{
-    void* Render_BundleEntryRangeMatcher_getLastEntry(uint64_t index) const;
-
-    uint8_t  unk00[0x18];
-    void*    items[8]; // 0x18
-    uint64_t count;    // 0x58
-};
-
-void* FUN_14239c790_List::Render_BundleEntryRangeMatcher_getLastEntry(uint64_t index) const
-{
-    if (index < count)
-        return items[index];
-    return NULL;
-}
-}   // namespace f4m_14239c790
 
 // @f4 0x14239c790
 // Scaleform::Render::BundleEntryRangeMatcher::setLastEntry   render_bundle.cpp:150

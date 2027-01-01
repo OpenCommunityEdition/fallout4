@@ -46,42 +46,6 @@ Result2* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
 }
 }   // namespace f4m_141bee4c0
 
-// @f4 0x141bee530
-// NiHalfSpaceBV::LoadBinary   nihalfspacebv.cpp:898
-namespace f4m_141bee540 {
-struct Stream;
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
-struct Plane {
-    Point3 normal;
-    float constant;
-};
-struct BoundingVolume {
-    const void* methods;
-};
-struct HalfSpaceVolume {
-    BoundingVolume base;
-    Plane plane;
-    Point3 center;
-
-    void NiHalfSpaceBV_LoadBinary(Stream& stream);
-};
-
-void NiBoundingVolume_LoadBinary(BoundingVolume*, Stream&);
-void NiPlane_LoadBinary(Plane*, Stream&);
-void NiPoint3_LoadBinary(Point3*, Stream&);
-
-void HalfSpaceVolume::NiHalfSpaceBV_LoadBinary(Stream& stream)
-{
-    NiBoundingVolume_LoadBinary(&base, stream);
-    NiPlane_LoadBinary(&plane, stream);
-    return NiPoint3_LoadBinary(&center, stream);
-}
-}   // namespace f4m_141bee540
-
 // @f4 0x141bee650
 // NiHalfSpaceBV::UpdateWorldData   nihalfspacebv.cpp:60
 namespace f4m_141bee660 {
@@ -125,30 +89,6 @@ bool NiHalfSpaceBV::NiHalfSpaceBV_Copy(const NiHalfSpaceBV& other) const
     return NiHalfSpaceBV_SetPlane(other.plane);
 }
 }   // namespace f4m_141bee730
-
-// @f4 0x141bee840
-// NiHalfSpaceBV::operator!=   nihalfspacebv.cpp:54
-namespace f4m_141bee850 {
-class Object_141bee850 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual bool Slot09();
-};
-
-// src: reasoned; the negation of vtable slot 9 (a second class). Name unknown.
-bool NiHalfSpaceBV_op_differs(Object_141bee850* object)
-{
-    return !object->Slot09();
-}
-}   // namespace f4m_141bee850
 
 // @f4 0x141beec40
 // NiHalfSpaceBV::HalfSpaceHalfSpaceTestIntersect   nihalfspacebv.cpp:205
@@ -387,56 +327,6 @@ bool FindHalfSpaceSphereContact(float duration, const CollisionHalfSpace& halfSp
 }
 }   // namespace f4m_141beeed0
 
-// @f4 0x141bf04f0
-// NiHalfSpaceBV::NiHalfSpaceBV   nihalfspacebv.inl:18
-namespace f4m_141bf0500 {
-struct Object;
-struct Arg1;
-
-struct Member8_Object
-{
-	char data[0x10];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8_Object k8;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-};
-
-struct Member8_Arg1
-{
-	char data[0x10];
-};
-
-struct Arg1
-{
-	char pad00[0x8];
-	Member8_Arg1 k8;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-};
-
-extern void* DAT_142e1c038[];
-void NiPlane_ctor(void*);
-void NiHalfSpaceBV_SetPlane(Object*, void*);
-
-Object* NiHalfSpaceBV_ctor_2(Object* apThis, Arg1* apArg1)
-{
-	apThis->pVtable = DAT_142e1c038;
-	NiPlane_ctor(&apThis->k8);
-	NiHalfSpaceBV_SetPlane(apThis, &apArg1->k8);
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
-	return apThis;
-}
-}   // namespace f4m_141bf0500
-
 // @f4 0x141bf0540
 // NiHalfSpaceBV::NiHalfSpaceBV   nihalfspacebv.inl:25
 namespace f4m_141bf0550 {
@@ -520,58 +410,3 @@ NiHalfSpaceBV::NiHalfSpaceBV(const NiPoint3& kPoint, const NiPoint3& kNormal)
     m_kPlane = kPlane;
 }
 }   // namespace f4m_141bf0550
-
-// @f4 0x141bf0670
-// NiHalfSpaceBV::`scalar deleting destructor'
-namespace f4m_141bf0680 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
-class NiBoundingVolume
-{
-public:
-	virtual ~NiBoundingVolume() {}
-
-	void* NiHalfSpaceBV_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* NiBoundingVolume::NiHalfSpaceBV_scalar_deleting_destructor(unsigned int flags)
-{
-	this->NiBoundingVolume::~NiBoundingVolume();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141bf0680
-
-// @f4 0x141bf06c0
-// NiHalfSpaceBV::Create   nihalfspacebv.inl:65
-namespace f4m_141bf06d0 {
-extern unsigned char NiPoint3_UNIT_Y[];
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern unsigned char NiPoint3_ZERO[];
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiHalfSpaceBV_ctor(void*, void*, void*);
-
-void NiHalfSpaceBV_Create()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_Allocate(DAT_1438cc980, 40, 0, 0);
-    if (result != 0) {
-        NiHalfSpaceBV_ctor(result, NiPoint3_ZERO, NiPoint3_UNIT_Y);
-    }
-}
-}   // namespace f4m_141bf06d0

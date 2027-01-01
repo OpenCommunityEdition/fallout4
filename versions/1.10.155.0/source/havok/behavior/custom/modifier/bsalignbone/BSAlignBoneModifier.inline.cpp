@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSAlignBoneModifier;
 class __declspec(dllexport) BSIAlignBoneModifierSingleton;
 
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/custom/modifier/bsalignbone/bsalignbonemodifier.h"
 #include "havok/source/behavior/custom/modifier/bsalignbone/bsialignbonemodifiersingleton.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

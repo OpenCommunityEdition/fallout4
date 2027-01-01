@@ -52,15 +52,3 @@ bool BSParabolicCullingProcess::BSParabolicCullingProcess_TestBaseVisibility(con
     return false;
 }
 }   // namespace f4m_1429777b0
-
-// @f4 0x142977ae0
-// NiPlane::WhichSideDistance   niplane.h:49
-namespace f4m_142977af0 {
-// Classifies a value: 0 for zero, 1 for positive, 2 for negative.
-int NiPlane_WhichSideDistance(float value)
-{
-    if (value < 0.0f)
-        return 2;
-    return value > 0.0f ? 1 : 0;
-}
-}   // namespace f4m_142977af0

@@ -7,17 +7,22 @@ class __declspec(dllexport) BGSSaveFormBuffer;
 class __declspec(dllexport) Setting;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/savegame/bgschangeflags.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/ingredientitem.h"
+#include "shared/magic/ingredientitem.local.h"
 #include "shared/magic/magicitem.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
@@ -46,6 +51,7 @@ template BSTSetBase<BSTSetTraits<unsigned __int64, ::BSTScatterTableDefaultHashP
 template BSTSetKeyValuePolicy<unsigned __int64, unsigned __int64>::BSTSetKeyValuePolicy(unsigned __int64 const &, unsigned __int64 const &);
 template ConcreteFormFactory<IngredientItem, 33>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::ConcreteObjectFormFactory(char const *);
+template BSTSetBase<BSTSetTraits<unsigned __int64, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachShimFunctor<ItemPairSaver>::SetForEachShimFunctor(ItemPairSaver &);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy> const *);
 template BSTScatterTable<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase();

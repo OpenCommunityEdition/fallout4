@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSDirectAtModifier;
 class __declspec(dllexport) BSIDirectAtModifierSingleton;
 
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/custom/modifier/bsdirectat/bsdirectatmodifier.h"
 #include "havok/source/behavior/custom/modifier/bsdirectat/bsidirectatmodifiersingleton.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

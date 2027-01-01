@@ -2,31 +2,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x140d06990
-// BGSLoadGameBuffer::BGSLoadGameBuffer   bgsloadgamebuffer.cpp:21
-namespace f4m_140d069a0 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
-	char pad1c[0x4];
-	unsigned __int64 u20;
-};
-extern void* DAT_142d38b38[];
-
-Object* BGSLoadGameBuffer_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d38b38;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_140d069a0
-
 // @f4 0x140d069c0
 // BGSLoadGameBuffer::~BGSLoadGameBuffer   bgsloadgamebuffer.cpp:25
 namespace f4m_140d069d0 {
@@ -44,56 +19,6 @@ void BGSLoadGameBuffer_dtor(uint64_t *argument1)
   return;
 }
 }   // namespace f4m_140d069d0
-
-// @f4 0x140d06a00
-// BGSLoadGameBuffer::Load   bgsloadgamebuffer.cpp:37
-namespace f4m_140d06a10 {
-extern "C" void LoadGameDataFromFileFunction(void* self, void* src, uint32_t size);
-extern "C" void BGSLoadGameBuffer_Load(void* self, void* dst, uint32_t size);
-
-extern "C" void BGSLoadGameBuffer_Load_2(void* self, void* dst)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    LoadGameDataFromFileFunction(dst, p + 0x20, 4);
-    uint32_t size = *reinterpret_cast<uint32_t*>(p + 0x20);
-    BGSLoadGameBuffer_Load(self, dst, size);
-}
-}   // namespace f4m_140d06a10
-
-// @f4 0x140d06a50
-// BGSLoadGameBuffer::Load   bgsloadgamebuffer.cpp:47
-namespace f4m_140d06a60 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-struct Scope_140d06a60
-{
-    uint32_t saved;
-    Scope_140d06a60(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
-    ~Scope_140d06a60() throw() { etMemContextS = saved; }
-};
-
-void BGSSaveLoadScrapBuffer_AllocateBuffer(void* buffer, uint32_t count) throw();
-void BGSSaveLoadFile_Read(void* dst, void* src, uint32_t count) throw();
-
-struct Obj_140d06a60
-{
-    uint64_t pad0;
-    void* data;
-    uint64_t pad10;
-    uint64_t pad18;
-    uint32_t count;
-
-    void BGSLoadGameBuffer_Load(void* dst, uint32_t n);
-};
-
-void Obj_140d06a60::BGSLoadGameBuffer_Load(void* dst, uint32_t n)
-{
-    Scope_140d06a60 scope(0x58);
-    count = n;
-    BGSSaveLoadScrapBuffer_AllocateBuffer(&data, n);
-    BGSSaveLoadFile_Read(dst, data, count);
-}
-}   // namespace f4m_140d06a60
 
 // @f4 0x140d06ae0
 // BGSLoadGameBuffer::SetBuffer   bgsloadgamebuffer.cpp:62
@@ -159,18 +84,6 @@ void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
     iBufferPosition = 0;
 }
 }   // namespace f4m_140d06b20
-
-// @f4 0x140d06b90
-// BGSLoadGameBuffer::GetVersion   bgsloadgamebuffer.cpp:30
-namespace f4m_140d06ba0 {
-extern void* pSaveLoadGame;
-void BGSSaveLoadGame_GetCurrentMinorVersion(void*);
-
-void BGSLoadGameBuffer_GetVersion()
-{
-    BGSSaveLoadGame_GetCurrentMinorVersion(pSaveLoadGame);
-}
-}   // namespace f4m_140d06ba0
 
 // @f4 0x140d06bb0
 // BGSLoadGameBuffer::LoadFormID   bgsloadgamebuffer.cpp:98

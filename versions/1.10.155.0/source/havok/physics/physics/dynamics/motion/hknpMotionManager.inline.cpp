@@ -4,13 +4,19 @@ class __declspec(dllexport) hknpMotionManager;
 class __declspec(dllexport) hknpSpaceSplitter;
 
 #include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotion.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
+#include "havok/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -19,6 +25,15 @@ class __declspec(dllexport) hknpSpaceSplitter;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/source/physics/physics/hknptypes.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
+unsigned int (*phkMath_max2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::max2<unsigned int, unsigned int>;
 template void hkArrayUtil::destruct<hknpMotionManager::CellData>(hknpMotionManager::CellData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpMotion>(hknpMotion *, int, hkTrait::TraitBool<1>);
 template hknpMotion * hkAlignedAllocate<hknpMotion>(int, int, int);
@@ -62,6 +77,7 @@ template void hkArray<hknpMotionId, hkContainerHeapAllocator>::clearAndDeallocat
 template void hkArray<hknpMotion, hkContainerHeapAllocator>::clearAndDeallocate();
 template hknpMotionId * hkArrayBase<hknpMotionId>::expandByUnchecked(int);
 template int hkArrayBase<hknpMotionManager::CellData>::getCapacity() const;
+template struct Emit<hknpMotionId (hknpMotionManager::MotionIterator::*)() const, &hknpMotionManager::MotionIterator::getMotionId>;
 template int hkArrayBase<hknpMotionManager::CellData>::getSize() const;
 template int hkArrayBase<hknpMotion>::getSize() const;
 template hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant>::invalid();
@@ -71,8 +87,3 @@ template hkResult hkArray<hknpMotionId, hkContainerHeapAllocator>::reserve(int);
 template void hkArrayBase<hknpMotion>::setDataUserFree(hknpMotion *, int, int);
 template void hkArray<hknpMotionManager::CellData, hkContainerHeapAllocator>::swap(hkArray<hknpMotionManager::CellData, hkContainerHeapAllocator> &);
 template hknpMotionId * hkPadSpu<hknpMotionId *>::val() const;
-
-#ifdef BETAVERSION
-unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
-unsigned int (*phkMath_max2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::max2<unsigned int, unsigned int>;
-#endif

@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hknpTriggerCollisionCache;
 
+#include "havok/physics/physics/collide/event/hknpcollideevents.h"
 #include "havok/physics/physics/collide/narrowphase/detector/trigger/hknptriggercollisioncache.h"
 

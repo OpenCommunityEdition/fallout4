@@ -27,21 +27,6 @@ void* hkpPointToPlaneConstraintData_ctor(void* self) {
 }
 }   // namespace f4m_141930810
 
-// @f4 0x141930c00
-// hkpPointToPlaneConstraintData::getType   hkppointtoplaneconstraintdata.cpp:89
-namespace f4m_141930c10 {
-class hkpPointToPlaneConstraintData {
-public:
-    virtual int getType() const;
-};
-
-// src: PC_PDB_2019 0x141930c10
-int hkpPointToPlaneConstraintData::getType() const
-{
-    return 14;
-}
-}   // namespace f4m_141930c10
-
 // @f4 0x141930c10
 // hkpPointToPlaneConstraintData::isValid   hkppointtoplaneconstraintdata.cpp:83
 namespace f4m_141930c20 {
@@ -77,25 +62,6 @@ void* hkpPointToPlaneConstraintData_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_141930c20
-
-// @f4 0x141930c80
-// hkpPointToPlaneConstraintData::getConstraintInfo   hkppointtoplaneconstraintdata.cpp:62
-namespace f4m_141930c90 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpPointToPlaneConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
-}
-}   // namespace f4m_141930c90
 
 // @f4 0x141930ca0
 // hkpPointToPlaneConstraintData::getRuntimeInfo   hkppointtoplaneconstraintdata.cpp:67

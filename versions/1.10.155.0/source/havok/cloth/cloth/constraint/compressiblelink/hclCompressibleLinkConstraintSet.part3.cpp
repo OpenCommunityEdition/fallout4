@@ -3,57 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 
-// @f4 0x141f81460
-// hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet   hclcompressiblelinkconstraintset.cpp:26
-namespace f4m_141f81470 {
-// The class vtable.  src: RTTI (??_7hclCompressibleLinkConstraintSet@@6B@)
-extern "C" void* DAT_142e87628[];
-
-// The base constraint-set constructor.  src: traced callee
-extern "C" void hclConstraintSet_ctor(void* self, uint32_t uSize);
-
-// The compressible link constraint set.  src: RTTI (hclCompressibleLinkConstraintSet)
-struct hclCompressibleLinkConstraintSet {
-    void* m_pVTable;              // +0x00
-    uint8_t m_pad08[0x18];
-    void* m_pField20;             // +0x20
-    uint32_t m_uField28;          // +0x28
-    volatile uint32_t m_uField2c; // +0x2c
-};
-
-// Initialises the constraint set.  src: RTTI (hclCompressibleLinkConstraintSet)
-hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_ctor(hclCompressibleLinkConstraintSet* self)
-{
-    hclConstraintSet_ctor(self, 0x14);
-    self->m_pVTable = DAT_142e87628;
-    self->m_uField2c = 0x80000000;
-    self->m_pField20 = 0;
-    self->m_uField28 = 0;
-    return self;
-}
-}   // namespace f4m_141f81470
-
-// @f4 0x141f814a0
-// hclCompressibleLinkConstraintSet::spuSupported   hclcompressiblelinkconstraintset.cpp:30
-namespace f4m_141f814b0 {
-unsigned char* hclCompressibleLinkConstraintSet_spuSupported(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_141f814b0
-
-// @f4 0x141f814b0
-// hclCompressibleLinkConstraintSet::spuElfsSupported   hclcompressiblelinkconstraintset.cpp:35
-namespace f4m_141f814c0 {
-class hclCompressibleLinkConstraintSet;
-
-unsigned int hclCompressibleLinkConstraintSet_spuElfsSupported(const hclCompressibleLinkConstraintSet*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141f814c0
-
 // @f4 0x141f815b0
 // solveCompressibleLinkBatch   hclcompressiblelinkconstraintset.cpp:43
 namespace f4m_141f815c0 {

@@ -7,7 +7,6 @@
 "?getClasses@hkStaticClassNameRegistry@f4m_1417fb4d0@@UEBAXAEAV?$hkArray@PEBVhkClass@f4m_1417fb4d0@@UhkContainerHeapAllocator@2@@2@@Z": "?getClasses@hkStaticClassNameRegistry@@UEBAXAEAV?$hkArray@PEBVhkClass@@UhkContainerHeapAllocator@@@@@Z",
 "?hkStaticClassNameRegistry_checkIfReady@f4m_1417fb5a0@@YAXPEAUObject@1@@Z": "?checkIfReady@hkStaticClassNameRegistry@@AEBAXXZ",
 "?hkStaticClassNameRegistry_ctor@f4m_1417fb400@@YAPEAUObject@1@PEAU21@PEAXH1@Z": "??0hkStaticClassNameRegistry@@QEAA@PEBQEBVhkClass@@HPEBD@Z",
-"?hkStaticClassNameRegistry_getName@f4m_1417fb430@@YA_KPEAUFUN_14231e9c0_Object@1@@Z": "?getName@hkStaticClassNameRegistry@@UEBAPEBDXZ",
 "?hkVersionUtil_recomputeClassMemberOffsets@f4m_1417fb5a0@@YAXPEAXH@Z": "?recomputeClassMemberOffsets@hkVersionUtil@@YAXPEBQEAVhkClass@@H@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkArrayUtil_reserve": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",

@@ -16,6 +16,7 @@ namespace BSResource { class __declspec(dllexport) StreamBase; }
 #ifdef BETAVERSION
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourcestreambase.h"
+#include "bsresource/bsresourcestreamer.h"
 #endif
 
 template bool BSResource::SDirectory2::Retrieve<BSResource::SDirectory2::ReaderHandlePolicy>(BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> const &, BSResource::ID const &, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> &);

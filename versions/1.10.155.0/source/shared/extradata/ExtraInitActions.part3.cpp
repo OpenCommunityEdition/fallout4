@@ -75,15 +75,6 @@ void InitActionI_140044900::InitActionI_SaveGame(BGSSaveGameBuffer* apSaveGameBu
 }
 }   // namespace f4m_140044900
 
-// @f4 0x140044960
-// InitActionI::OnFinishLoadGame   extrainitactions.cpp:122
-namespace f4m_140044960 {
-// Does nothing (an empty override or callback).
-void InitActionI_OnFinishLoadGame()
-{
-}
-}   // namespace f4m_140044960
-
 // @f4 0x140044a40
 // InitActionI::Prepend   extrainitactions.cpp:77
 namespace f4m_140044a40 {
@@ -838,53 +829,6 @@ bool lambda_6acc13bd_op_call(Holder* a, I* b)
     return true;
 }
 }   // namespace f4m_1400452e0
-
-// @f4 0x1400453a0
-// <lambda_bb11393c216e809a9d41aaaa96fa24a9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1400453a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_bb11393c_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1400453a0
-
-// @f4 0x140045500
-// <lambda_17289d9e3de81e59d7efb1b4d562d68d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140045500 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_17289d9e_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140045500
-
-// @f4 0x140045520
-// <lambda_17289d9e3de81e59d7efb1b4d562d68d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140045520 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_17289d9e(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140045520
 
 // @f4 0x1400455e0
 // InitActionI::ForEach<<lambda_363e0d7d48d3762d3d24b1239ed6a38f> >   extrainitactions.h:77

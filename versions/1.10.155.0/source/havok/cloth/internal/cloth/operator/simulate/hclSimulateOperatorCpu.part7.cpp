@@ -52,17 +52,6 @@ void* hclSimulateOperator_ctor(Object* apArg1)
 }
 }   // namespace f4m_141ebcdc0
 
-// @f4 0x141ebd4f0
-// hclSimulateOperator::spuElfsSupported   hclsimulateoperatorcpu.cpp:677
-namespace f4m_141ebd500 {
-class hclSimulateOperator;
-
-unsigned int hclSimulateOperator_spuElfsSupported(const hclSimulateOperator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141ebd500
-
 // @f4 0x141ebd500
 // hclSimulateOperator::spuSupported   hclsimulateoperatorcpu.cpp:683
 namespace f4m_141ebd510 {
@@ -407,28 +396,6 @@ void hclSimulateOperator_getTransformSetUsage(Selector* self, void* target)
         hclTransformSetUsageTracker_flagTransformRead(target, entry->finalKey, entry->finalValue, 0);
 }
 }   // namespace f4m_141ebd790
-
-// @f4 0x141ebd8c0
-// hclSimulateOperator::_getStepTempMemorySize   hclsimulateoperatorcpu.cpp:855
-namespace f4m_141ebd8d0 {
-class hclSimulateOperator;
-
-int hclSimulateOperator_getStepTempMemorySize(const hclSimulateOperator*)
-{
-    return 0;
-}
-}   // namespace f4m_141ebd8d0
-
-// @f4 0x141ebd8d0
-// hclSimulateOperator::_prepareStepTempMemory   hclsimulateoperatorcpu.cpp:886
-namespace f4m_141ebd8e0 {
-class hclSimulateOperator;
-
-int hclSimulateOperator_prepareStepTempMemory(const hclSimulateOperator*)
-{
-    return 0;
-}
-}   // namespace f4m_141ebd8e0
 
 // @f4 0x141ebd8e0
 // hclSimulateOperator::_getOperatorTempMemorySize   hclsimulateoperatorcpu.cpp:922
@@ -926,16 +893,6 @@ void hclCheckKeycode_f()
 {
 }
 }   // namespace f4m_141ebffe0
-
-// @f4 0x141ebffe0
-// hkMath::abs<__int64>   hkmathfuncs.h:89
-namespace f4m_141ebfff0 {
-// Returns the absolute value of a 64-bit integer.
-int64_t hkMath_abs(int64_t value)
-{
-    return value < 0 ? -value : value;
-}
-}   // namespace f4m_141ebfff0
 
 // @f4 0x141ec0240
 // hclCollidable::_stepForward   hclcollidable.inl:48

@@ -3,8 +3,12 @@
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/blockstream/hkblockstreambaseblock.h"
+#include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"

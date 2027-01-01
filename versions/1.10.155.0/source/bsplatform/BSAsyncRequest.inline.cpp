@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include <functional>
 #include <memory>
+#include "bscore/bscoremath.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bssystem/bsstorage.h"
 #include "game/gameenums.h"

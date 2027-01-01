@@ -3,19 +3,6 @@
 #include <atomic>
 #include <intrin.h>
 
-// @f4 0x1421b1cd0
-// Scaleform::GFx::AS3::Abc::Reader::Read16   as3_abc.h:1867
-namespace f4m_1421b1ce0 {
-uint16_t AS3_Abc_Read16(void* self);
-
-bool Abc_Reader_Read16(void* self, uint16_t* out)
-{
-    uint16_t result = AS3_Abc_Read16((char*)self + 8);
-    *out = result;
-    return true;
-}
-}   // namespace f4m_1421b1ce0
-
 // @f4 0x1421b1d30
 // Scaleform::GFx::AS3::Abc::Read   as3_abc_read.cpp:355
 namespace f4m_1421b1d40 {
@@ -463,32 +450,6 @@ bool AS3_Abc_Read_f(Object2* apArg1, Object* apArg2)
     return result;
 }
 }   // namespace f4m_1421b1f80
-
-// @f4 0x1421b1fb0
-// Scaleform::GFx::AS3::Abc::Reader::Read   as3_abc.h:1882
-namespace f4m_1421b1fc0 {
-struct State_1421b2c80;
-uint32_t AS3_Abc_ReadU30(State_1421b2c80*);
-
-bool Abc_Reader_Read(void* self, uint32_t* result)
-{
-    *result = AS3_Abc_ReadU30((State_1421b2c80*)((char*)self + 8));
-    return true;
-}
-}   // namespace f4m_1421b1fc0
-
-// @f4 0x1421b1fd0
-// Scaleform::GFx::AS3::Abc::Reader::Read   as3_abc.h:1881
-namespace f4m_1421b1fe0 {
-struct State_1421b2c80;
-uint32_t AS3_Abc_ReadU30(State_1421b2c80*);
-
-bool Abc_Reader_Read_2(void* self, uint32_t* result)
-{
-    *result = AS3_Abc_ReadU30((State_1421b2c80*)((char*)self + 8));
-    return true;
-}
-}   // namespace f4m_1421b1fe0
 
 // @f4 0x1421b1ff0
 // Scaleform::GFx::AS3::Abc::Reader::Read   as3_abc_read.cpp:831

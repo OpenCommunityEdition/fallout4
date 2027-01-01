@@ -721,76 +721,6 @@ void ScopeMenu::PlayIronSightsSound(const TESObjectWEAP& arWeapon, ScopeReason a
 }
 }   // namespace f4m_140bb7aa0
 
-// @f4 0x140bb7be0
-// <lambda_ec016271203a0c7d11b98baef3a8d1af>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bb7bf0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_ec016271_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bb7bf0
-
-// @f4 0x140bb7d40
-// <lambda_7082840ba1c20e81c88813b025d6f76d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bb7d50 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_7082840b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140bb7d50
-
-// @f4 0x140bb7d60
-// <lambda_7082840ba1c20e81c88813b025d6f76d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bb7d70 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_7082840b(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140bb7d70
-
-// @f4 0x140bb7df0
-// TMenuFactory<ScopeMenu,&g_pScopeMenuNameA>::TMenuFactory<ScopeMenu,&g_pScopeMenuNameA>   tmenufactory.h:39
-namespace f4m_140bb7e00 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the ScopeMenu creator with the UI, creating the UI on first use.  src: STRING "ScopeMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "ScopeMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140bb7e00
-
 // @f4 0x140bb7e50
 // ScopeMenuUtil::FadeCallback::FadeCallback   scopemenu.cpp:78
 namespace f4m_140bb7e60 {
@@ -948,59 +878,6 @@ void ScopeMenuUtil_FadeCallback_Disable(Self* self)
     self->m_u10 = 6;
 }
 }   // namespace f4m_140bb8130
-
-// @f4 0x140bb8180
-// ScopeMenuUtil::FadeCallback::OnFadeComplete   scopemenu.cpp:145
-namespace f4m_140bb8190 {
-struct FadeTarget_140bb78a0;
-void ScopeMenu_OnEnteringFade(void* p);
-void SendUIMessage_ShowFaderMenu(void* a, bool b, float c, int d, float e, void* cb, bool f, int g);
-void* HUDMode_QScopeMenu();
-void SendHUDMessage_PushHudMode(void* p);
-void* InterfaceStrings_QScopeMenu();
-void UIMessageQueue_AddMessage(void* a, void* b, int c);
-extern void* DAT_1458d0ac8;
-extern float DAT_143732bc0;
-
-namespace ScopeMenuUtil {
-class FadeCallback {
-public:
-    virtual void Dummy0();
-    virtual void ScopeMenuUtil_FadeCallback_OnFadeComplete();
-    void* pad08;
-    int state;
-    void* target;
-    bool skip;
-};
-
-void FadeCallback::Dummy0() {}
-
-void FadeCallback::ScopeMenuUtil_FadeCallback_OnFadeComplete()
-{
-    if (skip) {
-        skip = false;
-        return;
-    }
-    switch (state) {
-    case 1:
-        state = 2;
-        if (target)
-            f4m_140bb8190::ScopeMenu_OnEnteringFade(target);
-        f4m_140bb8190::SendUIMessage_ShowFaderMenu(0, true, DAT_143732bc0, 0, 0.0f, this, false, 1);
-        f4m_140bb8190::SendHUDMessage_PushHudMode(f4m_140bb8190::HUDMode_QScopeMenu());
-        break;
-    case 2:
-        state = 3;
-        break;
-    case 4:
-        state = 5;
-        void* d = DAT_1458d0ac8;
-        f4m_140bb8190::UIMessageQueue_AddMessage(d, f4m_140bb8190::InterfaceStrings_QScopeMenu(), 3);
-        break;
-    }
-}
-}
-}   // namespace f4m_140bb8190
 
 // @f4 0x140bb8250
 // UserEvents::QSteady   usereventdefines.h:206
@@ -1185,31 +1062,6 @@ void InitIdentityMatrix_142a8a5b0()
 }
 }   // namespace f4m_142a8a5b0
 
-// @f4 0x142a8a610
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a8a620 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a8a620
-
-// @f4 0x142a8a670
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a8a680 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8a680
-
 // @f4 0x142a8a6f0
 // `dynamic initializer for 'g_ScopeMenuFactory''   scopemenu.cpp:59
 namespace f4m_142a8a700 {
@@ -1229,50 +1081,6 @@ uint64_t init_g_ScopeMenuFactory()
     return UI_RegisterMenu(DAT_1458d0898, "ScopeMenu", (void*)&TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a8a700
-
-// @f4 0x142a8a730
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a8a740 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a68824;
-extern float DAT_145a68828;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a68824 = fBS2HkScaleSC_f;
-    DAT_145a68828 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a8a740
-
-// @f4 0x142a8a760
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a8a770 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a68814;
-extern float DAT_145a68818;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a68814 = fHk2BSScaleSC;
-    DAT_145a68818 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8a770
-
-// @f4 0x142bcfe80
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bcfe90 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bcfe90
 
 // @f4 0x142bcfe90
 // `UserEvents::QSteady'::`2'::`dynamic atexit destructor for 'SteadyStr''

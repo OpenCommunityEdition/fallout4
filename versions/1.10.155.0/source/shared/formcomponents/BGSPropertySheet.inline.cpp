@@ -3,6 +3,8 @@
 class __declspec(dllexport) BGSPropertySheet;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/formcomponents/bgspropertysheet.h"
 

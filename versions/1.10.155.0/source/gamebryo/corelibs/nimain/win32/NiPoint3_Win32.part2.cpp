@@ -1,31 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141bc5520
-// NiPoint3::_SDMInit   nipoint3_win32.cpp:23
-namespace f4m_141bc5530 {
-extern void* NiPoint3_ms_pSqrtTable;
-void* NiPoint3_InitSqrtTable();
-
-void NiPoint3_SDMInit()
-{
-    NiPoint3_ms_pSqrtTable = NiPoint3_InitSqrtTable();
-}
-}   // namespace f4m_141bc5530
-
-// @f4 0x141bc5540
-// NiPoint3::_SDMShutdown   nipoint3_win32.cpp:28
-namespace f4m_141bc5550 {
-extern void* NiPoint3_ms_pSqrtTable;
-void NiFree(void*);
-
-void NiPoint3_SDMShutdown()
-{
-    NiFree(NiPoint3_ms_pSqrtTable);
-    NiPoint3_ms_pSqrtTable = 0;
-}
-}   // namespace f4m_141bc5550
-
 // @f4 0x141bc5570
 // NiPoint3::UnitizeVectors   nipoint3_win32.cpp:44
 namespace f4m_141bc5580 {

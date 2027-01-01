@@ -477,20 +477,6 @@ void hkpPrismaticConstraintData_setMotor(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_14192f670
 
-// @f4 0x14192f730
-// hkpPrismaticConstraintData::getType   hkpprismaticconstraintdata.cpp:152
-namespace f4m_14192f740 {
-struct Obj_14192f740
-{
-    int hkpPrismaticConstraintData_getType();
-};
-
-int Obj_14192f740::hkpPrismaticConstraintData_getType()
-{
-    return 6;
-}
-}   // namespace f4m_14192f740
-
 // @f4 0x14192f740
 // hkpPrismaticConstraintData::isValid   hkpprismaticconstraintdata.cpp:147
 namespace f4m_14192f750 {
@@ -539,44 +525,6 @@ hkBool hkpPrismaticConstraintData::isValid() const
                && m_maxLimit >= m_minLimit);
 }
 }   // namespace f4m_14192f750
-
-// @f4 0x14192f7c0
-// hkpPrismaticConstraintData::getConstraintInfo   hkpprismaticconstraintdata.cpp:134
-namespace f4m_14192f7d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpPrismaticConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xf8, apArg2);
-}
-}   // namespace f4m_14192f7d0
-
-// @f4 0x14192f7e0
-// hkpPrismaticConstraintData::getRuntimeInfo   hkpprismaticconstraintdata.cpp:139
-namespace f4m_14192f7f0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-void hkpPrismaticConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
-{
-    apArg3->m4 = 0xa;
-    apArg3->m0 = 0x58;
-}
-}   // namespace f4m_14192f7f0
 
 // @f4 0x14192f7f0
 // hkpPrismaticConstraintData::Atoms::Atoms   hkpprismaticconstraintdata.h:60

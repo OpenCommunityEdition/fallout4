@@ -8,29 +8,6 @@
 #include <emmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x14165c600
-// hknpDynamicCompoundShape::hknpDynamicCompoundShape   hknpdynamiccompoundshape.cpp:37
-namespace f4m_14165c610 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void hknpCompoundShape_ctor(ConstructedObject* object);
-
-extern const char DAT_142dbfbb8;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* hknpDynamicCompoundShape_ctor(ConstructedObject* object)
-{
-    hknpCompoundShape_ctor(object);
-    object->vtable = &DAT_142dbfbb8;
-    return object;
-}
-}   // namespace f4m_14165c610
-
 // @f4 0x14165c630
 // hknpDynamicCompoundShape::~hknpDynamicCompoundShape   hknpdynamiccompoundshape.cpp:42
 namespace f4m_14165c640 {
@@ -86,17 +63,6 @@ void hknpDynamicCompoundShape_dtor(Object* apArg1)
     hknpCompoundShape_dtor(apArg1);
 }
 }   // namespace f4m_14165c640
-
-// @f4 0x14165c6b0
-// hknpDynamicCompoundShape::getClassType   hknpdynamiccompoundshape.cpp:51
-namespace f4m_14165c6c0 {
-extern unsigned char hknpDynamicCompoundShapeClass[];
-
-void* hknpDynamicCompoundShape_getClassType()
-{
-    return hknpDynamicCompoundShapeClass;
-}
-}   // namespace f4m_14165c6c0
 
 // @f4 0x14165c8d0
 // hknpDynamicCompoundShape::removeInstances   hknpdynamiccompoundshape.cpp:117
@@ -561,50 +527,6 @@ void hknpDynamicCompoundShape::setInstanceTransforms(const hknpShapeInstanceId* 
     m_mutationSignal.fire(mutationFlags);
 }
 }   // namespace f4m_14165cbd0
-
-// @f4 0x14165ccc0
-// hknpDynamicCompoundShape::calcSize   hknpdynamiccompoundshape.cpp:199
-namespace f4m_14165ccd0 {
-class hknpDynamicCompoundShape { public: virtual int calcSize() const; };
-// src: PC_PDB_2019 0x14165ccd0
-int hknpDynamicCompoundShape::calcSize() const { return 208; }
-}   // namespace f4m_14165ccd0
-
-// @f4 0x14165cec0
-// hknpDynamicCompoundShape::`scalar deleting destructor'
-namespace f4m_14165ced0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpDynamicCompoundShape_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_14165ced0(hkObj* self, uint32_t flags) {
-    hknpDynamicCompoundShape_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xd0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_14165ced0
 
 // @f4 0x14165d010
 // hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::release   hkfreelistarray.inl:138

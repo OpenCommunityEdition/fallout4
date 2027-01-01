@@ -51,71 +51,6 @@ void Scaleform_Render_calcMiter(CornerVertex v0, CornerVertex v1, CornerVertex v
 }
 }   // namespace f4m_142469040
 
-// @f4 0x1424695b0
-// Scaleform::Render::TextMeshLayer::TextMeshLayer
-namespace f4m_1424695c0 {
-extern char MatrixPoolImpl_HMatrix_NullHandle[];
-void Scaleform_RefCountImpl_AddRef(void* p);
-
-namespace Scaleform {
-namespace Render {
-
-struct TextMeshLayer {
-    int Type;
-    unsigned int Start;
-    unsigned int Count;
-    void* pMesh;
-    void* pMeshKey;
-    void* pShape;
-    void* M;
-    void* pFill;
-    float SizeScale;
-
-    TextMeshLayer(TextMeshLayer const& __that);
-};
-
-// src: PC_PDB_2019 0x1424695c0
-TextMeshLayer::TextMeshLayer(TextMeshLayer const& __that)
-{
-    Type = __that.Type;
-    Start = __that.Start;
-    Count = __that.Count;
-
-    if (__that.pMesh != 0)
-        Scaleform_RefCountImpl_AddRef(__that.pMesh);
-    pMesh = __that.pMesh;
-
-    if (__that.pMeshKey != 0)
-        ++*(int*)((uint8_t*)__that.pMeshKey + 0x24);
-    pMeshKey = __that.pMeshKey;
-
-    if (__that.pShape != 0) {
-        void* shape = __that.pShape;
-        void* base = (uint8_t*)shape + 0x10;
-        void** vtable = *(void***)base;
-        typedef void (*AddRefFn)(void*);
-        ((AddRefFn)vtable[1])(base);
-    }
-    pShape = __that.pShape;
-
-    M = __that.M;
-    if (M != MatrixPoolImpl_HMatrix_NullHandle) {
-        void* ref = *(void**)M;
-        ++*(int*)((uint8_t*)ref + 8);
-    }
-
-    void* fill = __that.pFill;
-    if (fill != 0)
-        ++*(int*)((uint8_t*)fill + 8);
-    pFill = __that.pFill;
-
-    SizeScale = __that.SizeScale;
-}
-
-}
-}
-}   // namespace f4m_1424695c0
-
 // @f4 0x142469690
 // Scaleform::Render::TextMeshProvider::TextMeshProvider   render_textmeshprovider.cpp:313
 namespace f4m_1424696a0 {
@@ -741,70 +676,6 @@ void TextMeshProvider::ClearEntries()
 }}
 }   // namespace f4m_14246a6c0
 
-// @f4 0x14246b710
-// Scaleform::Render::VectorGlyphShape::GetBounds   render_textmeshprovider.cpp:64
-namespace f4m_14246b720 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword50To0And54To4And58To8And5CToC(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[20];
-    dest[1] = src[21];
-    dest[2] = src[22];
-    dest[3] = src[23];
-    return dest;
-}
-}   // namespace f4m_14246b720
-
-// @f4 0x14246b760
-// Scaleform::Render::TextLayout::GetClipBox   render_textlayout.h:285
-namespace f4m_14246b770 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
-};
-
-void* Render_TextLayout_GetClipBox(UnkObject* self) {
-    return &self->unk60;
-}
-}   // namespace f4m_14246b770
-
-// @f4 0x14246b770
-// Scaleform::Render::VectorGlyphShape::GetCorrectBounds   render_textmeshprovider.cpp:72
-namespace f4m_14246b780 {
-struct Rect_14246b780
-{
-    int32_t left;
-    int32_t top;
-    int32_t right;
-    int32_t bottom;
-};
-
-class Owner_14246b780
-{
-public:
-    Rect_14246b780 Render_VectorGlyphShape_GetCorrectBounds() const;
-
-    char pad00[0x50];
-    Rect_14246b780 rect;    // 0x50
-};
-
-// Returns a copy of the rectangle.
-Rect_14246b780 Owner_14246b780::Render_VectorGlyphShape_GetCorrectBounds() const
-{
-    return rect;
-}
-}   // namespace f4m_14246b780
-
 // @f4 0x14246b790
 // Scaleform::Render::TextMeshProvider::GetData   render_textmeshprovider.cpp:1205
 namespace f4m_14246b7a0 {
@@ -1011,16 +882,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14246b7a0
-
-// @f4 0x14246c1c0
-// Scaleform::Render::VectorGlyphShape::GetFillCount   render_textmeshprovider.cpp:92
-namespace f4m_14246c1d0 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int Render_VectorGlyphShape_GetFillCount()
-{
-    return 0x1;
-}
-}   // namespace f4m_14246c1d0
 
 // @f4 0x14246c1d0
 // Scaleform::Render::TextMeshProvider::GetFillData   render_textmeshprovider.cpp:1263
@@ -1273,70 +1134,6 @@ void Render_VectorGlyphShape_GetFillData(void* unused, GFxValue* out) {
 }
 }   // namespace f4m_14246c4d0
 
-// @f4 0x14246c520
-// Scaleform::Render::TextMeshProvider::GetFillMatrix   render_textmeshprovider.h:418
-namespace f4m_14246c530 {
-struct Arg2;
-
-#pragma pack(push, 1)
-struct Arg2
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned __int64 u14;
-	unsigned int u1c;
-};
-#pragma pack(pop)
-
-
-
-void Render_TextMeshProvider_GetFillMatrix(void*, void*, Arg2* apArg2)
-{
-	apArg2->u0 = 0x3f800000;
-	apArg2->u14 = 0x3f800000;
-	apArg2->u8 = 0;
-	apArg2->u10 = 0;
-	apArg2->u1c = 0;
-}
-}   // namespace f4m_14246c530
-
-// @f4 0x14246c540
-// Scaleform::Render::VectorGlyphShape::GetFillMatrix   render_textmeshprovider.cpp:283
-namespace f4m_14246c550 {
-// src: reasoned (two rows of four floats)
-struct Rows2x4_14246c550
-{
-    float m[8];
-};
-
-// Writes the identity rows (1,0,0,0) and (0,1,0,0); the first two arguments are unused.
-void Render_VectorGlyphShape_GetFillMatrix(void* unused1, void* unused2, Rows2x4_14246c550* out)
-{
-    out->m[0] = 1.0f;
-    out->m[1] = 0.0f;
-    out->m[2] = 0.0f;
-    out->m[3] = 0.0f;
-    out->m[4] = 0.0f;
-    out->m[5] = 1.0f;
-    out->m[6] = 0.0f;
-    out->m[7] = 0.0f;
-}
-}   // namespace f4m_14246c550
-
-// @f4 0x14246c570
-// Scaleform::Render::VectorGlyphShape::GetIdentityBounds   render_textmeshprovider.cpp:59
-namespace f4m_14246c580 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword50To0And54To4And58To8And5CToC_14246c580(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[20];
-    dest[1] = src[21];
-    dest[2] = src[22];
-    dest[3] = src[23];
-    return dest;
-}
-}   // namespace f4m_14246c580
-
 // @f4 0x14246c6f0
 // Scaleform::Render::TextMeshProvider::GetLayerCount   render_textmeshprovider.h:407
 namespace f4m_14246c700 {
@@ -1367,16 +1164,6 @@ uint32_t FieldHolder::Render_TextMeshProvider_GetLayerCount() const
     return unk70;
 }
 }   // namespace f4m_14246c700
-
-// @f4 0x14246c700
-// Scaleform::Render::VectorGlyphShape::GetLayerCount   render_textmeshprovider.cpp:87
-namespace f4m_14246c710 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int Render_VectorGlyphShape_GetLayerCount()
-{
-    return 0x1;
-}
-}   // namespace f4m_14246c710
 
 // @f4 0x14246c710
 // Scaleform::Render::TextMeshProvider::GetMaskClearBounds   render_textmeshprovider.cpp:1138
@@ -1513,25 +1300,6 @@ int Render_TextMeshProvider_GetMeshUseStatus(Container_14246c7b0* container)
 }
 }   // namespace f4m_14246c7b0
 
-// @f4 0x14246c900
-// Scaleform::Render::VectorGlyphShape::HitTestShape   render_textmeshprovider.cpp:80
-namespace f4m_14246c910 {
-// Always false (a trivial override).
-bool Render_VectorGlyphShape_HitTestShape()
-{
-    return false;
-}
-}   // namespace f4m_14246c910
-
-// @f4 0x14246c940
-// Scaleform::Render::TextMeshProvider::IsInList   render_textmeshprovider.h:377
-namespace f4m_14246c950 {
-bool Render_TextMeshProvider_IsInList(const void* self)
-{
-    return (*reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x20) & 0x6u) != 0;
-}
-}   // namespace f4m_14246c950
-
 // @f4 0x14246c950
 // Scaleform::Render::TextMeshProvider::IsInPinList   render_textmeshprovider.h:376
 namespace f4m_14246c960 {
@@ -1553,25 +1321,6 @@ bool Flags_14246c960::Render_TextMeshProvider_IsInPinList() const
 	return (m_flags & 6) == 4;
 }
 }   // namespace f4m_14246c960
-
-// @f4 0x14246c990
-// Scaleform::Render::Font::IsRasterOnly   render_font.h:308
-namespace f4m_14246c9a0 {
-struct Object_14246c9a0
-{
-    uint32_t Render_Font_IsRasterOnly() const;
-
-    uint8_t unk00[0x1C];
-    uint32_t unkBits : 7; // 0x1C
-    uint32_t flag : 1;    // bit 7
-};
-
-// Returns flag bit 7.
-uint32_t Object_14246c9a0::Render_Font_IsRasterOnly() const
-{
-    return flag;
-}
-}   // namespace f4m_14246c9a0
 
 // @f4 0x14246c9a0
 // Scaleform::Render::TextMeshProvider::NeedsUpdate   render_textmeshprovider.cpp:1637
@@ -1609,68 +1358,6 @@ bool Obj_14246c9b0::Render_TextMeshProvider_NeedsUpdate(void* a, void* b, void* 
     return result;
 }
 }   // namespace f4m_14246c9b0
-
-// @f4 0x14246ca10
-// Scaleform::Render::VectorGlyphShape::OnEvict   render_textmeshprovider.cpp:54
-namespace f4m_14246ca20 {
-// Does nothing (an empty override or callback).
-void Render_VectorGlyphShape_OnEvict()
-{
-}
-}   // namespace f4m_14246ca20
-
-// @f4 0x14246ca20
-// Scaleform::Render::TextMeshProvider::OnEvictSlots   render_textmeshprovider.cpp:415
-namespace f4m_14246ca30 {
-void Render_TextMeshProvider_Clear();
-
-void Render_TextMeshProvider_OnEvictSlots(void)
-{
-    Render_TextMeshProvider_Clear();
-    return;
-}
-}   // namespace f4m_14246ca30
-
-// @f4 0x14246ca30
-// Scaleform::Render::GlyphCache::PinSlot   render_glyphcache.h:317
-namespace f4m_14246ca40 {
-extern void Render_GlyphQueue_PinSlot(void* value);
-
-void Render_GlyphCache_PinSlot(void*, void* value)
-{
-    Render_GlyphQueue_PinSlot(value);
-}
-}   // namespace f4m_14246ca40
-
-// @f4 0x14246ca40
-// Scaleform::Render::TextMeshProvider::PinSlots   render_textmeshprovider.cpp:446
-namespace f4m_14246ca50 {
-struct ListItem_14246ca50 {
-    uint8_t unk00[0x18];
-    void* target;
-};
-
-struct ItemArray_14246ca50 {
-    uint8_t unk00[0x28];
-    ListItem_14246ca50** items;
-    uint64_t count;
-};
-
-struct Container_14246ca50 {
-    uint8_t unk00[0x28];
-    ListItem_14246ca50** items;
-    uint64_t count;
-};
-
-void Render_GlyphQueue_PinSlot(void* target);
-
-void Render_TextMeshProvider_PinSlots(Container_14246ca50* container)
-{
-    for (uint64_t i = 0; i < container->count; ++i) {
-        Render_GlyphQueue_PinSlot(container->items[i]->target);
-    }
-}
-}   // namespace f4m_14246ca50
 
 // @f4 0x14246cc70
 // Scaleform::ArrayStaticBuffPOD<unsigned long,16,2>::PushBack   sf_arraystaticbuff.h:51
@@ -1726,24 +1413,6 @@ void ArrayStaticBuffPOD_1421d8ac0::PushBack_14246cc80(const uint32_t& val) {
     Data[Size++] = val;
 }
 }   // namespace f4m_14246cc80
-
-// @f4 0x14246d340
-// Scaleform::Render::GlyphParam::SetFontSize   render_glyphparam.h:130
-namespace f4m_14246d350 {
-extern const double DAT_14302b490;
-
-struct ScaledValue
-{
-    char pad00[0x0a];
-    unsigned short value;  // 0a: stored as a whole number of scale units
-};
-
-// Stores the float argument scaled by a constant factor, rounded down.
-void Render_GlyphParam_SetFontSize(ScaledValue* self, float amount)
-{
-    self->value = (unsigned short)floor(amount * DAT_14302b490);
-}
-}   // namespace f4m_14246d350
 
 // @f4 0x14246d3d0
 // Scaleform::Render::TextMeshProvider::UnpinSlots   render_textmeshprovider.cpp:456

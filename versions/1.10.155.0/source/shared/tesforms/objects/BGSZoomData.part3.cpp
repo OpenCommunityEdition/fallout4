@@ -90,30 +90,6 @@ Object* BGSZoomData_ctor_2(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_140309b00
 
-// @f4 0x140309b60
-// BGSZoomData::InitializeData   bgszoomdata.cpp:90
-namespace f4m_140309b70 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-};
-
-
-void BGSZoomData_InitializeData(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
-    return;
-}
-}   // namespace f4m_140309b70
-
 // @f4 0x140309b70
 // BGSZoomData::InitItemImpl   bgszoomdata.cpp:77
 namespace f4m_140309b80 {
@@ -443,67 +419,6 @@ ScaleBlock140309e40::ScaleBlock140309e40() : scale(1.0f), unk04(0), unk08(0), un
 {
 }
 }   // namespace f4m_140309e40
-
-// @f4 0x140309e50
-// BGSZoomData::Data::Data   bgszoomdata.cpp:32
-namespace f4m_140309e60 {
-struct DataBlock
-{
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint32_t field14;
-};
-
-extern "C" DataBlock* BGSZoomData_Data_ctor(DataBlock* dest, DataBlock* src)
-{
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
-
-    return dest;
-}
-}   // namespace f4m_140309e60
-
-// @f4 0x140309e80
-// BGSZoomData::Data::operator=   bgszoomdata.cpp:37
-namespace f4m_140309e90 {
-struct DataBlock
-{
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint32_t field14;
-};
-
-extern "C" DataBlock* BGSZoomData_Data_op_assign(DataBlock* dest, DataBlock* src)
-{
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
-
-    return dest;
-}
-}   // namespace f4m_140309e90
-
-// @f4 0x140309eb0
-// BGSZoomData::Data::~Data   bgszoomdata.cpp:61
-namespace f4m_140309ec0 {
-// Does nothing (an empty override or callback).
-void BGSZoomData_Data_dtor()
-{
-}
-}   // namespace f4m_140309ec0
 
 // @f4 0x14030a090
 // BGSZoomData::`scalar deleting destructor'

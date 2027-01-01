@@ -6,23 +6,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1406cd3f0
-// BGSProcedureEscort::GetNumParamsExpected   bgsprocedureescort.cpp:110
-namespace f4m_1406cd400 {
-// src: RTTI .?AVBGSProcedureEscort@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureEscort {
-public:
-    virtual uint32_t BGSProcedureEscort_GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 17 for this class.
-uint32_t BGSProcedureEscort::BGSProcedureEscort_GetNumParamsExpected()
-{
-    return 17;
-}
-}   // namespace f4m_1406cd400
-
 // @f4 0x1406cd400
 // BGSProcedureEscort::InitExecState   bgsprocedureescort.cpp:128
 namespace f4m_1406cd410 {
@@ -1787,56 +1770,6 @@ void DestroyNamedEntry_1406d0b60() {
 }
 }   // namespace f4m_1406d0b60
 
-// @f4 0x1406d0c90
-// <lambda_1644cde46a708e24d8e038dcaa47d43d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406d0ca0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1644cde4_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406d0ca0
-
-// @f4 0x1406d0e10
-// <lambda_8c8f41a7e7d2518216217e5340e4b9db>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406d0e20 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8c8f41a7_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1406d0e20
-
-// @f4 0x1406d0e30
-// <lambda_8c8f41a7e7d2518216217e5340e4b9db>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406d0e40 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_8c8f41a7(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406d0e40
-
 // @f4 0x1406d1540
 // BGSTypedItem<BGSProcedureEscortExecState,IProcedureTreeExecState>::`scalar deleting destructor'
 namespace f4m_1406d1550 {
@@ -1994,17 +1927,6 @@ void SetDwordBitAtD8Mask80(uint32_t* fields, bool enabled) {
     }
 }
 }   // namespace f4m_1406d1a30
-
-// @f4 0x142a59530
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a59540 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a59540
 
 // @f4 0x142a59540
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -2179,31 +2101,6 @@ void init_ActionEscortWaitDO_SC()
     atexit_f(destroy_ActionEscortWaitDO_SC);
 }
 }   // namespace f4m_142a59710
-
-// @f4 0x142a59790
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a597a0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a597a0
-
-// @f4 0x142a597d0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a597e0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a597e0
 
 // @f4 0x142a59830
 // `dynamic initializer for 'kProcedureEscortParamTypes''   bgsprocedureescort.cpp:88
@@ -2406,48 +2303,6 @@ void init_kProcedureEscortParamTypes()
     kProcedureEscortParamTypes_f[16].unk10 = false;
 }
 }   // namespace f4m_142a59840
-
-// @f4 0x142a59d10
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a59d20 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a05214;
-extern float DAT_145a05218;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a05214 = fBS2HkScaleSC_f;
-	DAT_145a05218 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a59d20
-
-// @f4 0x142a59d40
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a59d50 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a05204;
-extern float DAT_145a05208;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a05204 = fHk2BSScaleSC;
-	DAT_145a05208 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a59d50
-
-// @f4 0x142bb9ac0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bb9ad0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142bb9ad0
 
 // @f4 0x142bb9ad0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

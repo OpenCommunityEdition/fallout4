@@ -1,12 +1,8 @@
 {
 "2": {
-"?getType@hkpWheelFrictionConstraintData@f4m_141f77f80@@UEBAHXZ": "?getType@hkpWheelFrictionConstraintData@@UEBAHXZ",
 "?hkVector4f_setRotatedInverseDir@f4m_141f77fd0@@YAXPEAX0PEBUObject_141f77fd0@1@@Z": "?setRotatedInverseDir@hkVector4f@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
 "?hkVector4f_setTransformedInversePos@f4m_141f77fd0@@YAXPEAX00@Z": "?setTransformedInversePos@hkVector4f@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
-"?hkpConstraintData_getConstraintInfoUtil@f4m_141f77fb0@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
-"?hkpWheelFrictionConstraintData_getConstraintInfo@f4m_141f77fb0@@YAXPEAUObject@1@PEAX@Z": "?getConstraintInfo@hkpWheelFrictionConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
 "?hkpWheelFrictionConstraintData_getRuntimeInfo@f4m_141f77f90@@YAXPEBUhkpWheelFrictionConstraintData@1@EAEAURuntimeInfo@hkpConstraintData@1@@Z": "?getRuntimeInfo@hkpWheelFrictionConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
-"?hkpWheelFrictionConstraintData_isValid@f4m_141f77f60@@YAPEA_NPEAUObject_141f77f60@1@PEA_N@Z": "?isValid@hkpWheelFrictionConstraintData@@UEBA?AVhkBool@@XZ",
 "?hkpWheelFrictionConstraintData_setInWorldSpace@f4m_141f77fd0@@YAXPEAUResult_141f77fd0@1@PEAX11PEBUObject_141f77fd0@1@2@Z": "?setInWorldSpace@hkpWheelFrictionConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@11@Z"
 }
 }

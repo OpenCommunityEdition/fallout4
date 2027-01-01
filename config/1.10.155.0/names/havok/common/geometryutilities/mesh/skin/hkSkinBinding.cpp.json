@@ -11,15 +11,8 @@
 "?DAT_142ea4148@f4m_141f625e0@@3QBDB": "??_7hkSkinBinding@@6B@",
 "?findBone@hkSkinBinding@f4m_141f626b0@@QEBAHPEBD@Z": "?findBone@hkSkinBinding@@QEBAHPEBD@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141f628e0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkSkinBindingClass@f4m_141f626a0@@3PAEA": "?hkSkinBindingClass@@3VhkClass@@B",
 "?hkSkinBinding_ctor@f4m_141f625e0@@YAPEAUDispatchObject141f625e0@1@PEAU21@@Z": "??0hkSkinBinding@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkSkinBinding_getClassType@f4m_141f626a0@@YAPEAXXZ": "?getClassType@hkSkinBinding@@UEBAPEBVhkClass@@XZ",
-"?hkSkinBinding_getName@f4m_141f62660@@YAXPEAUObject@1@@Z": "?getName@hkSkinBinding@@UEBAPEBDXZ",
-"?hkSkinBinding_getNumSections@f4m_141f62600@@YAXPEAUObject@1@@Z": "?getNumSections@hkSkinBinding@@UEBAHXZ",
-"?hkSkinBinding_lockSection@f4m_141f62620@@YAXPEAUObject@1@@Z": "?lockSection@hkSkinBinding@@UEBAXHEAEAUhkMeshSection@@@Z",
 "?hkSkinBinding_scalar_deleting_destructor@f4m_141f628e0@@YAPEAXPEAVhkSkinBinding@1@I@Z": "??_EhkSkinBinding@@UEAAPEAXI@Z",
-"?hkSkinBinding_setName@f4m_141f62680@@YAXPEAUObject@1@@Z": "?setName@hkSkinBinding@@UEAAXPEBD@Z",
-"?hkSkinBinding_unlockSection@f4m_141f62640@@YAXPEAUObject@1@@Z": "?unlockSection@hkSkinBinding@@UEBAXAEBUhkMeshSection@@@Z",
 "?strCmp@hkString@f4m_141f626b0@@YAHPEBD0@Z": "?strCmp@hkString@@YAHPEBD0@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@"
 }

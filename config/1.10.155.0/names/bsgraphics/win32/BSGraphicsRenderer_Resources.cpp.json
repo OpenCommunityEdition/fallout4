@@ -2,10 +2,8 @@
 "2": {
 "?Allocate@MemoryManager@f4m_141d35af0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSGraphics_GetSurfaceInfo@f4m_141d35c00@@YAXIIHPEAI0@Z": "?GetSurfaceInfo@BSGraphics@@YAXIIW4DXGI_FORMAT@@PEAI1@Z",
-"?BSGraphics_Renderer_SetTextureLoadLevel@f4m_141d35ac0@@YAXPEAXI@Z": "?SetTextureLoadLevel@Renderer@BSGraphics@@QEAAXI@Z",
 "?BSGraphics_ResourceCache_Get@f4m_141d35c00@@YAPEAXPEAX@Z": "?Get@?$ResourceCache@VTexture@BSGraphics@@@BSGraphics@@QEBAPEAVTexture@2@XZ",
 "?BSGraphics_pDevice@f4m_141d35c00@@3_KA": "?pDevice@BSGraphics@@3PEAUID3D11Device@@EA",
-"?BSGraphics_uiLODLevel@f4m_141d35ac0@@3IA": "?uiLODLevel@BSGraphics@@3IA",
 "?Create3DTextureFrom2D@Renderer@BSGraphics@f4m_141d35c00@@QEAAPEAVTexture@23@AEAUBSResourceNiBinaryStream@3@@Z": "?Create3DTextureFrom2D@Renderer@BSGraphics@@QEAAPEAVTexture@2@AEAVBSResourceNiBinaryStream@@@Z",
 "?DAT_1438cc980@f4m_141d35c00@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141d35c00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
@@ -59,17 +57,6 @@
 "?UnregisterD3DTexture@BSGraphics@f4m_141d370b0@@YAXPEAUID3D11Texture2D@2@@Z": "?UnregisterD3DTexture@BSGraphics@@YAXPEAUID3D11Texture2D@@@Z",
 "__ImageBase": "_sub_140000000"
 },
-"4": {
-"?BSResource_EntryDBBase_ForceLoadEntry@f4m_141d37dd0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@@Z",
-"?BSResource_EntryDBBase_ForceLoadEntry@f4m_141d37e20@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@@Z",
-"?BSResource_Streamer_RescheduleEntry@f4m_141d37d40@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?DAT_1458d0800@f4m_141d37d40@@3PEAUHandleEntry@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458d0800@f4m_141d37dd0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458d0800@f4m_141d37e20@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?lambda_1191c119@f4m_141d37e20@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_1191c1196c97cd878c200c932789fd58>::<helper_func_cdecl>",
-"?lambda_1191c119_op_call@f4m_141d37dd0@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_1191c1196c97cd878c200c932789fd58>::operator()",
-"?lambda_bc2b3904_op_call@f4m_141d37d40@@YA_NPEAUHandleOwner@1@PEAPEAX@Z": "<lambda_bc2b390457527ba646bb7666732f506f>::operator()"
-},
 "5": {
 "??0AutoScrapBuffer@MemoryManager@f4m_141d37990@@QEAA@_K0@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
 "??1AutoScrapBuffer@MemoryManager@f4m_141d37990@@QEAA@XZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
@@ -92,7 +79,6 @@
 "DAT_146542018": "?gState@BSGraphics@@3VState@1@A+0x128"
 },
 "6": {
-"?BSGraphics_State_QImmediateTextureLoads@f4m_141d37f60@@YAEPEAX0@Z": "?QImmediateTextureLoads@State@BSGraphics@@QEBA_NXZ",
 "?DirectX_IsSRGB@f4m_141d37ee0@@YA_NH@Z": "?IsSRGB@DirectX@@YA_NW4DXGI_FORMAT@@@Z",
 "__ImageBase": "_sub_140000000"
 },
@@ -103,20 +89,15 @@
 "?BSGraphics_CanDegrade@f4m_141d36830@@YA_NIIII@Z": "?CanDegrade@BSGraphics@@YA_NIIII@Z",
 "?BSGraphics_CreateTexture@f4m_141d36f10@@YAPEAUNode@1@PEBUNodeKey@1@_N@Z": "?CreateTexture@BSGraphics@@YAPEAVTexture@1@AEBUTextureHeader@1@_N@Z",
 "?BSGraphics_FillInitData@f4m_141d36d00@@YAXPEBUBSTextureHeader@1@IPEBEIPEAUBSTextureSubresource@1@@Z": "?FillInitData@BSGraphics@@YAXAEBUTextureHeader@1@IPEBDIPEAUD3D11_SUBRESOURCE_DATA@@@Z",
-"?BSGraphics_GetChunkSizes@f4m_141d36800@@YAXPEAIPEBUFUN_141d36800_Entry@1@I@Z": "?GetChunkSizes@BSGraphics@@YAXPEAIPEBUChunkDesc@BSTextureStreamer@@I@Z",
 "?BSGraphics_GetDXGIFormat@f4m_141d36190@@YAEPEBUDDSPixelFormat@1@@Z": "?GetDXGIFormat@BSGraphics@@YA?AW4DXGI_FORMAT@@AEBUDDS_PIXELFORMAT@1@@Z",
 "?BSGraphics_LoadTextureDataToArraySlice@f4m_141d36060@@YAXPEAUTarget_141d36060@1@PEAXII@Z": "?LoadTextureDataToArraySlice@BSGraphics@@YA_NPEAVTexture@1@PEBDII@Z",
 "?BSGraphics_LoadTextureDataToArraySlice@f4m_141d36190@@YA_NPEAUTextureTarget@1@PEBEII@Z": "?LoadTextureDataToArraySlice@BSGraphics@@YA_NPEAVTexture@1@PEBDII@Z",
 "?BSGraphics_MakeSRGB@f4m_141d36f10@@YAEE@Z": "?MakeSRGB@BSGraphics@@YA?AW4DXGI_FORMAT@@W42@@Z",
 "?BSGraphics_Renderer_CanTextureDegrade@f4m_141d363a0@@YA_NPEBX0@Z": "?CanTextureDegrade@Renderer@BSGraphics@@QEBA_NPEAVTexture@2@@Z",
-"?BSGraphics_Renderer_FinishStreamingTextureUpgrade@f4m_141d36580@@YAXXZ": "?FinishStreamingTextureUpgrade@Renderer@BSGraphics@@QEAAXPEAVTexture@2@@Z",
 "?BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice@Loader_141d36060@f4m_141d36060@@QEAA_NPEAUTarget_141d36060@2@PEAUSource_141d36060@2@I@Z": "?ReadStreamingTextureDataToArraySlice@Renderer@BSGraphics@@QEAA_NPEAVTexture@2@AEAUStream@BSTextureStreamer@@I@Z",
 "?BSGraphics_Renderer_ReadTextureDataToAraySlice@f4m_141d36190@@YA_NPEAXPEAUStream@1@PEAUTextureTarget@1@IPEAUTextureDesc@1@@Z": "?ReadTextureDataToAraySlice@Renderer@BSGraphics@@QEAA_NPEAVBSResourceNiBinaryStream@@PEAVTexture@2@IPEAUTextureHeader@2@@Z",
-"?BSGraphics_Renderer_SetDegradesEnabled@Object_141d363e0@f4m_141d363e0@@QEAAXE@Z": "?SetDegradesEnabled@Renderer@BSGraphics@@QEAAX_N@Z",
 "?BSGraphics_Renderer_SetSRGB@f4m_141d36190@@YAXPEAUTextureDesc@1@E@Z": "?SetSRGB@Renderer@BSGraphics@@SAXAEAUTextureHeader@2@_N@Z",
-"?BSGraphics_Renderer_TextureUpgrade@f4m_141d363f0@@YA_NPEAXPEAUFlaggedObject_141d363f0@1@_N0PEAPEAU21@@Z": "?TextureUpgrade@Renderer@BSGraphics@@QEAA_NPEAVTexture@2@I_NAEAPEAV32@@Z",
 "?BSGraphics_bEnableDegrades@f4m_141d363a0@@3EA": "?bEnableDegrades@BSGraphics@@3_NA",
-"?BSGraphics_bEnableDegrades@f4m_141d363e0@@3EA": "?bEnableDegrades@BSGraphics@@3_NA",
 "?BSGraphics_bEnableDegrades@f4m_141d36830@@3_NA": "?bEnableDegrades@BSGraphics@@3_NA",
 "?BSGraphics_pData@f4m_141d36f10@@3PEAUSystemState@1@EA": "?pData@BSGraphics@@3PEAURendererData@1@EA",
 "?BSGraphics_uiTextureMemoryUpgradeLimit@f4m_141d36410@@3_KA": "?uiTextureMemoryUpgradeLimit@BSGraphics@@3_KA",

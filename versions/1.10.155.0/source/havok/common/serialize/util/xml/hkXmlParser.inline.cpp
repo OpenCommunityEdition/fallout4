@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkXmlParser;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/tree/hktree.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/util/xml/hkxmlparser.h"
 #include "havok/source/common/base/container/array/hkarray.h"

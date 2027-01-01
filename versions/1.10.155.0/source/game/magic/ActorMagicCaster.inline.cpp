@@ -4,6 +4,7 @@ namespace BSAttachTechniques { struct __declspec(dllexport) AttachTechniqueInput
 class __declspec(dllexport) BSAnimationGraphChannel;
 struct __declspec(dllexport) RefAttachTechniqueInput;
 class __declspec(dllexport) MagicItemDataCollector;
+class __declspec(dllexport) BSLight;
 class __declspec(dllexport) ActorMagicCaster;
 class __declspec(dllexport) BSTempEffect;
 class __declspec(dllexport) MagicCaster;
@@ -11,32 +12,47 @@ class __declspec(dllexport) ReferenceEffect;
 class __declspec(dllexport) EffectSetting;
 class __declspec(dllexport) MagicItem;
 
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationgraphchannel.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bslight.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/animation/actoranimationchannels.h"
+#include "game/ai/processlists.h"
 #include "game/magic/actormagiccaster.h"
+#include "game/magic/actormagiccaster.local.h"
 #include "game/magic/magiccaster.h"
 #include "game/magic/magicutilities.h"
 #include "game/magic/referenceeffect.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/magic/effectsetting.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/misc/bgsattachtechniques.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tesforms/objects/bgsartobject.h"
 
@@ -53,6 +69,7 @@ template void BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::ConstructItems<BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> *>(unsigned int, unsigned int, BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel> *);
 template unsigned int Find<MagicSystem::CastingSource, ArrayEqualFunctor<MagicSystem::CastingSource, MagicSystem::CastingSource>, BSTSmallArrayHeapAllocator<4>, MagicSystem::CastingSource>(BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>> const &, MagicSystem::CastingSource const &, unsigned int, ArrayEqualFunctor<MagicSystem::CastingSource, MagicSystem::CastingSource> const &);
 template unsigned int Find<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>, MagicSystem::CastingSource>(BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>> const &, MagicSystem::CastingSource const &);
+template void ProcessLists::ForEachMagicTempEffect<ClearControllerEnchantmentEffectsVisitor>(ClearControllerEnchantmentEffectsVisitor &) const;
 template bool BGSLoadGameBuffer::LoadFormID<BGSArtObject>(BGSArtObject *&);
 template void BSAnimationGraphChannel::SetValue<float>(float const &);
 template BSTAnimationGraphDataChannel<Actor, float, ::ActorWardHealthChannel>::BSTAnimationGraphDataChannel(BSFixedString const &, Actor const &, float const &);

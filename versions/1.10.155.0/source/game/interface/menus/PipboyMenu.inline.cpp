@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
 class __declspec(dllexport) Inventory3DManager;
 class __declspec(dllexport) UI;
 class __declspec(dllexport) PipboyMenu;
@@ -8,14 +9,27 @@ class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) PipboyRadioMenu;
 class __declspec(dllexport) PipboyMapMenu;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
 #include "bsmenu/ui.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/bsidleinputwatcher.h"
 #include "game/interface/interface3drenderer.h"
@@ -24,6 +38,7 @@ class __declspec(dllexport) PipboyMapMenu;
 #include "game/interface/menus/pipboymenu.h"
 #include "game/interface/menus/pipboyradiomenu.h"
 #include "game/interface/pipboymanager.h"
+#include "scaleform/render/render_viewport.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<char const *>(BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned short const &, char const *&) const;
@@ -40,6 +55,7 @@ template BSTScatterTableDefaultKVStorage<unsigned short, char const *>::BSTScatt
 template BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage> *, unsigned short const &, char const *const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template TMenuFactory<PipboyMenu, g_pPipboyMenuNameA>::TMenuFactory(void (*)());
 template BSTDefaultScatterTable<unsigned short, char const *>::~BSTDefaultScatterTable();
 template BSTEventSink<IdleInputEvent>::~BSTEventSink();
 template BSTHashMap<unsigned short, char const *, ::BSTDefaultScatterTable>::~BSTHashMap();
@@ -52,6 +68,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const 
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(char const *const &);
 template BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage> *, unsigned short const &, char const *const &);
+template IMenu * TMenuFactory<PipboyMenu, g_pPipboyMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<unsigned short, char const *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned short, char const *, BSTDefaultScatterTable<unsigned short, char const *>>>::GetAt(unsigned short const &, char const *&) const;

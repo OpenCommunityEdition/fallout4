@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraintsolver/solve/hkpsolverinfo.h"
 #endif
 
 #ifdef BETAVERSION

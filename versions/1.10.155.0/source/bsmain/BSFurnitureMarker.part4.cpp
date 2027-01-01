@@ -7,26 +7,6 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 
-// @f4 0x141cc6610
-// BSFurnitureMarkerUtils::InitSDM   bsfurnituremarker.cpp:31
-namespace f4m_141cc6620 {
-extern unsigned char BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[];
-extern unsigned char DAT_146098d58[];
-extern unsigned char DAT_146098d60[];
-extern unsigned char DAT_146098d68[];
-extern unsigned char DAT_146098d70[];
-void BSFixedString_op_shift_left(void*, const char*);
-
-void BSFurnitureMarkerUtils_InitSDM()
-{
-    BSFixedString_op_shift_left(BSFurnitureMarkerUtils_FurnitureAnimationFilterNames, "Front");
-    BSFixedString_op_shift_left(DAT_146098d58, "Rear");
-    BSFixedString_op_shift_left(DAT_146098d60, "Right");
-    BSFixedString_op_shift_left(DAT_146098d68, "Left");
-    BSFixedString_op_shift_left(DAT_146098d70, "Other");
-}
-}   // namespace f4m_141cc6620
-
 // @f4 0x141cc6680
 // BSFurnitureMarkerUtils::GetFurnitureAnimationFilterTypeFromString   bsfurnituremarker.cpp:42
 namespace f4m_141cc6690 {
@@ -123,17 +103,6 @@ uint64_t BSFurnitureMarker_SaveBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141cc67d0
 
-// @f4 0x141cc6840
-// BSFurnitureMarkerNode::CreateClone   bsfurnituremarker.cpp:94
-namespace f4m_141cc6850 {
-class BSFurnitureMarkerNode;
-
-BSFurnitureMarkerNode* BSFurnitureMarkerNode_CreateClone(BSFurnitureMarkerNode* self)
-{
-    return self;
-}
-}   // namespace f4m_141cc6850
-
 // @f4 0x141cc6970
 // BSFurnitureMarkerNode::LoadBinary   bsfurnituremarker.cpp:124
 namespace f4m_141cc6980 {
@@ -220,30 +189,6 @@ void BSFurnitureMarkerNode_LoadBinary(ExtraData_141cc6980* self, Stream_141cc698
     }
 }
 }   // namespace f4m_141cc6980
-
-// @f4 0x141cc6ae0
-// BSFurnitureMarkerNode::LinkObject   bsfurnituremarker.cpp:150
-namespace f4m_141cc6af0 {
-void NiExtraData_LinkObject();
-
-void BSFurnitureMarkerNode_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141cc6af0
-
-// @f4 0x141cc6af0
-// BSFurnitureMarkerNode::RegisterStreamables   bsfurnituremarker.cpp:163
-namespace f4m_141cc6b00 {
-void NiExtraData_RegisterStreamables();
-
-void BSFurnitureMarkerNode_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cc6b00
 
 // @f4 0x141cc6b00
 // BSFurnitureMarkerNode::SaveBinary   bsfurnituremarker.cpp:172
@@ -347,18 +292,6 @@ void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream* stream)
 }
 }   // namespace f4m_141cc6b10
 
-// @f4 0x141cc6bd0
-// BSFurnitureMarkerNode::IsEqual   bsfurnituremarker.cpp:192
-namespace f4m_141cc6be0 {
-void NiExtraData_IsEqual();
-
-void BSFurnitureMarkerNode_IsEqual(void)
-{
-    NiExtraData_IsEqual();
-    return;
-}
-}   // namespace f4m_141cc6be0
-
 // @f4 0x141cc6cf0
 // BSFurnitureMarkerNode::FindBSFurnitureMarkerNode   bsfurnituremarker.cpp:252
 namespace f4m_141cc6d00 {
@@ -416,23 +349,6 @@ ListOwner* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectNET* object)
     return result;
 }
 }   // namespace f4m_141cc6d00
-
-// @f4 0x141cc6d70
-// AllocateSufficient<BSFurnitureMarker,BSTArrayHeapAllocator>   bstarrayalg.h:162
-namespace f4m_141cc6d80 {
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& functor,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-struct Arr { BSTArrayHeapAllocator allocator; BSTArrayBase base; };
-
-void AllocateSufficient_f(Arr* self, uint32_t count) {
-    uint32_t need = self->base.size + count;
-    uint32_t cap = self->allocator.capacity;
-    if (need <= cap) return;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
-    BSTArrayBase_SetAllocSize(&self->base, functor, cap, need, 0x20);
-}
-}   // namespace f4m_141cc6d80
 
 // @f4 0x141cc7030
 // BSFurnitureMarkerNode::`scalar deleting destructor'

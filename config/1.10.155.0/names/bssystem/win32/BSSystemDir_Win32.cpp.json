@@ -2,8 +2,6 @@
 "2": {
 "?BSSystemDir_DoClose@f4m_141b56ce0@@YAHPEAUFinder_141b56ce0@1@@Z": "?DoClose@BSSystemDir@@AEAA?AW4ErrorCode@BSSystemFile@@XZ",
 "?BSSystemDir_DoOpen@FindContext_141b56c00@f4m_141b56c00@@QEAAIPEBD@Z": "?DoOpen@BSSystemDir@@AEAA?AW4ErrorCode@BSSystemFile@@PEBD@Z",
-"?BSSystemDir_MakeDir@f4m_141b56bd0@@YAHPEBD@Z": "?MakeDir@BSSystemDir@@SA?AW4ErrorCode@BSSystemFile@@PEBD@Z",
-"?BSTranslateFileError@f4m_141b56bd0@@YAHK@Z": "?BSTranslateFileError@@YA?AW4ErrorCode@BSSystemFile@@K@Z",
 "?BSTranslateFileError@f4m_141b56c00@@YAII@Z": "?BSTranslateFileError@@YA?AW4ErrorCode@BSSystemFile@@K@Z",
 "?DAT_142c4bb83@f4m_141b56c00@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c4be78@f4m_141b56c00@@3QBDB": "??_C@_01NBENCBCI@?$CK?$AA@",

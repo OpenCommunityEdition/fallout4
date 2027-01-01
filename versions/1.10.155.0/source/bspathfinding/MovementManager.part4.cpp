@@ -477,16 +477,6 @@ bool Iter_142519260::MovementArbitrationMaxWeight_DoArbitrate_2(Vec3_142519260* 
 }
 }   // namespace f4m_142519260
 
-// @f4 0x142519330
-// NullMovementSelectIdleResult::OnPlayIdleResult   movementmanager.cpp:38
-namespace f4m_142519340 {
-class NullMovementSelectIdleResult;
-
-void NullMovementSelectIdleResult_OnPlayIdleResult(NullMovementSelectIdleResult*)
-{
-}
-}   // namespace f4m_142519340
-
 // @f4 0x142b3b370
 // `dynamic initializer for 'MovementManager::CurrentMovementStateInterfaceName''   movementmanager.cpp:31
 namespace f4m_142b3b380 {
@@ -504,42 +494,6 @@ void InitializeCurrentMovementStateFixedString()
     atexit_f(destroy_CurrentMovementStateInterfaceName);
 }
 }   // namespace f4m_142b3b380
-
-// @f4 0x142b3b3e0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3b3f0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3b3f0
-
-// @f4 0x142b3b400
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3b410 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3b410
-
-// @f4 0x142b3b420
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3b430 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3b430
 
 // @f4 0x142c02a90
 // `dynamic atexit destructor for 'MovementManager::CurrentMovementStateInterfaceName''

@@ -1,48 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x14192b740
-// hkpFixedConstraintData::setMaximumLinearImpulse   hkpfixedconstraintdata.cpp:36
-namespace f4m_14192b750 {
-// addr: 0x14192b750
-// src: reasoned
-// hkpFixedConstraintData::setMaximumLinearImpulse
-
-extern "C" float DAT_142cbf224;
-
-class hkpConstraintData_14192b750
-{
-public:
-    virtual ~hkpConstraintData_14192b750();
-
-private:
-    unsigned char m_state[0x18];    // 0x08, state of the base constraint data
-};
-
-class hkpFixedConstraintData_14192b750 : public hkpConstraintData_14192b750
-{
-public:
-    struct Atoms_14192b750
-    {
-        unsigned char m_state[0x94];        // 0x00
-        float m_maximumLinearImpulse;       // 0x94
-        unsigned char m_gap[0x0D];          // 0x98
-        bool m_limitValid;                  // 0xA5
-    };
-
-    virtual void reservedSlot();
-    virtual void setMaximumLinearImpulse(float maxLinearImpulse);
-
-    Atoms_14192b750 m_atoms;                // 0x20
-};
-
-void hkpFixedConstraintData_setMaximumLinearImpulse(hkpFixedConstraintData_14192b750* self, float maxLinearImpulse)
-{
-    self->m_atoms.m_maximumLinearImpulse = maxLinearImpulse;
-    self->m_atoms.m_limitValid = 3.40282e38f > maxLinearImpulse;
-}
-}   // namespace f4m_14192b750
-
 // @f4 0x14192b860
 // hkpFixedConstraintData::getRuntimeInfo   hkpfixedconstraintdata.cpp:76
 namespace f4m_14192b870 {

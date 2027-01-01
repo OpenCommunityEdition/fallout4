@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #endif
 
 #ifdef BETAVERSION

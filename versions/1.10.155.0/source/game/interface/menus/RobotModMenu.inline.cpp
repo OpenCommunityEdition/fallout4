@@ -5,6 +5,11 @@ class __declspec(dllexport) RobotModMenu;
 class __declspec(dllexport) ActorState;
 namespace BuildABot { class __declspec(dllexport) ModTreeNode; }
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -13,11 +18,21 @@ namespace BuildABot { class __declspec(dllexport) ModTreeNode; }
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmenu/bsuimessagedata.h"
+#include "bsmenu/imenu.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
@@ -34,6 +49,7 @@ namespace BuildABot { class __declspec(dllexport) ModTreeNode; }
 #include "shared/magic/magicitem.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdamagetype.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
@@ -106,6 +122,7 @@ template BSTTuple<NiAVObject *, BGSKeyword const *>::BSTTuple(BSTTuple<NiAVObjec
 template BSTTuple<TESObjectWEAP *, unsigned int>::BSTTuple(TESObjectWEAP *const &, unsigned int const &);
 template TupleUtils::FirstObjectComparisonFunctor<unsigned int, float>::FirstObjectComparisonFunctor();
 template TupleUtils::FirstObjectSortingFunctor<unsigned int, float>::FirstObjectSortingFunctor();
+template TMenuFactory<RobotModMenu, g_pRobotModMenuNameA>::TMenuFactory(void (*)());
 template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BuildABot::ModTreeNode **, BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Page **&);
@@ -160,6 +177,7 @@ template void BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc,
 template void BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage> *, NiAVObject *const &, BuildABot::ModTreeNode *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSKeyword const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSKeyword const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BGSKeyword const *const &, unsigned int const &);
+template IMenu * TMenuFactory<RobotModMenu, g_pRobotModMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSKeyword const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<NiAVObject *, BuildABot::ModTreeNode *, ::BSTScatterTableDefaultKVStorage> *);

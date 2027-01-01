@@ -1835,42 +1835,6 @@ uint32_t BSTArray_ForEach(EntryArray* entries, void* context)
 }
 }   // namespace f4m_140b0ec90
 
-// @f4 0x140b0ecf0
-// BGSInventoryList::ForEach<<lambda_3a6dacf16d4e6e26b3aa18f10f00ac65> >   bgsinventorylist.h:151
-namespace f4m_140b0ed00 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock140b0ed00 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock140b0ed00* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock140b0ed00* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard140b0ed00 {
-    explicit ReadLockGuard140b0ed00(ReadWriteLock140b0ed00* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard140b0ed00() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock140b0ed00* lock;
-};
-
-struct Collection140b0ed00 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock140b0ed00 lock;  // 78
-
-    void BGSInventoryList_ForEach(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach on the items under the read lock.
-void Collection140b0ed00::BGSInventoryList_ForEach(void* argument)
-{
-    ReadLockGuard140b0ed00 guard(&lock);
-    BSTArray_ForEach(items, argument);
-}
-}   // namespace f4m_140b0ed00
-
 // @f4 0x140b0ed40
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_3dafc9562918b247d90c56c317a96471> >   bstarray.h:712
 namespace f4m_140b0ed50 {
@@ -1940,39 +1904,6 @@ void Collection140b0edc0::BGSInventoryList_ForEach_2(void* argument)
 }
 }   // namespace f4m_140b0edc0
 
-// @f4 0x140b0ee00
-// BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_dfe16f1f34cd310db60cc908a919e8a2> >   bstarray.h:712
-namespace f4m_140b0ee10 {
-// A 16-byte element; its fields are not used by this function.
-struct Entry {
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct EntryArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    Entry* begin() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data); }
-    Entry* end() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data) + base.size; }
-};
-
-uint32_t lambda_dfe16f1f_op_call(void* context, Entry* entry);
-
-// Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_ForEach_3(EntryArray* entries, void* context)
-{
-    uint32_t result = 1;
-    for (Entry& entry : *entries) {
-        result = lambda_dfe16f1f_op_call(context, &entry);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140b0ee10
-
 // @f4 0x140b0ee70
 // BGSInventoryList::ForEach<<lambda_dfe16f1f34cd310db60cc908a919e8a2> >   bgsinventorylist.h:151
 namespace f4m_140b0ee80 {
@@ -2008,65 +1939,6 @@ void Collection140b0ee80::BGSInventoryList_ForEach_3(void* argument)
     BSTArray_ForEach_3(items, argument);
 }
 }   // namespace f4m_140b0ee80
-
-// @f4 0x140b0eec0
-// TESContainer::ForEachContainerObject<<lambda_26f6d9d00014b2d3e72e1f0ddb1e83a6> >   tescontainer.h:183
-namespace f4m_140b0eed0 {
-struct Inner {
-    uint8_t field_00[0x20];
-    uint32_t limit;
-};
-
-struct Target {
-    void* field_00;
-    Inner* inner;
-};
-
-struct Record {
-    uint32_t count;
-    uint32_t field_04;
-    void* source;
-};
-
-struct RecordList {
-    uint64_t field_00;
-    Record** data;
-    uint32_t size;
-};
-
-struct Holder {
-    Target* target;
-    void* owner;
-};
-
-uint32_t lambda_dfe16f1f_op_call(void* owner, Target* target);
-
-// Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
-{
-    uint32_t result = 1;
-    if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
-        result = lambda_dfe16f1f_op_call(holder->owner, holder->target);
-    }
-    return result;
-}
-// Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_2(RecordList* list, Holder* holder)
-{
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
-        if (result != 1)
-            index = list->size;
-    }
-    return result;
-}
-}   // namespace f4m_140b0eed0
 
 // @f4 0x140b0ef50
 // TESContainer::ForEachContainerObject<<lambda_3e64961ef0b3cc92bcfddeb5b640db01> >   tescontainer.h:183
@@ -2614,21 +2486,6 @@ void InventoryUserUIInterface::InventoryUserUIInterface_RemoveEntries(const Remo
     }
 }
 }   // namespace f4m_140b0f990
-
-// @f4 0x140b0fa60
-// InventoryUserUIInterface::UpdateInventory_Full<ContainerMenuBase::IValidFunc,ContainerMenuBase::ItemSorter>   inventoryuseruiinterface.h:179
-namespace f4m_140b0fa70 {
-void InventoryUserUIInterface_ClearEntries(char*);
-void InventoryUserUIInterface_AddEntries(char*, void*, void*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void InventoryUserUIInterface_UpdateInventory_Full(char* p0, void* p1, void* p2)
-{
-    InventoryUserUIInterface_ClearEntries(p0);
-    InventoryUserUIInterface_AddEntries(p0, p1, p2);
-    *reinterpret_cast<uint8_t*>((p0 + 0x78)) = 0x0;
-}
-}   // namespace f4m_140b0fa70
 
 // @f4 0x140b0fbd0
 // BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget,BSGFxShaderFXTarget,char const [20]>   bsgfxobject.h:91
@@ -3213,36 +3070,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_145a67108 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a83330
-
-// @f4 0x142bcbab0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bcbac0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bcbac0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bcbac0
 
 // @f4 0x142bcbb70
 // `UserEvents::QRightStick'::`2'::`dynamic atexit destructor for 'RightStickStr''

@@ -11,6 +11,7 @@ class __declspec(dllexport) hkDisplayTaperedCapsule;
 class __declspec(dllexport) hkDisplaySerializeIStream;
 
 #include "havok/common/geometryutilities/mesh/hkmeshbody.h"
+#include "havok/common/serialize/resource/hkresource.h"
 #include "havok/common/visualize/serialize/hkdisplayserializeistream.h"
 #include "havok/common/visualize/shape/hkdisplayaabb.h"
 #include "havok/common/visualize/shape/hkdisplaybox.h"

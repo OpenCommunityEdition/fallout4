@@ -10,6 +10,8 @@
 #include "scaleform/gfx/as3/obj/external/as3_obj_external_externalinterface.h"
 #include "scaleform/gfx/gfx_asstring.h"
 #include "scaleform/gfx/gfx_player.h"
+#include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext>);

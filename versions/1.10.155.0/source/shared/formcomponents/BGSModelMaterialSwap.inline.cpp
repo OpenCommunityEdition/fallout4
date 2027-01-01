@@ -8,19 +8,26 @@ class __declspec(dllexport) TESModel;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) NiObject;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) BSGeometry;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderdata.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshadertextureset.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"

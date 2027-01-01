@@ -10,7 +10,6 @@
 "?DAT_142dc2218@f4m_141f77460@@3QBEB": "??_7hkbGenerator@@6B@",
 "?DAT_142ea6f38@f4m_141f77460@@3QBEB": "??_7DynamicAnimationTaggingGenerator@@6B@",
 "?DeleteDynamicAnimationTaggingGenerator@f4m_141f77550@@YAPEAXPEAXI@Z": "??_EDynamicAnimationTaggingGenerator@@UEAAPEAXI@Z",
-"?DynamicAnimationTaggingGenerator_canRecycleOutput@f4m_141f773a0@@YA_NPEBVDynamicAnimationTaggingGenerator@1@@Z": "?canRecycleOutput@DynamicAnimationTaggingGenerator@@UEBA_NXZ",
 "?DynamicAnimationTaggingGenerator_ctor@f4m_141f770b0@@YAPEAUGeneratorStandIn@1@PEAU21@@Z": "??0DynamicAnimationTaggingGenerator@@QEAA@XZ",
 "?DynamicAnimationTaggingGenerator_ctor_2@f4m_141f77460@@YAPEAUDynamicAnimationTaggingGenerator@1@PEAU21@PEBU21@@Z": "??0DynamicAnimationTaggingGenerator@@AEAA@AEBV0@@Z",
 "?DynamicAnimationTaggingGenerator_getMaxNumChildren@f4m_141f771b0@@YA_NPEAUObj@1@@Z": "?getMaxNumChildren@DynamicAnimationTaggingGenerator@@UEAAHH@Z",

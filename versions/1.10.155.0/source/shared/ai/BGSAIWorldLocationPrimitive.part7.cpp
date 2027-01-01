@@ -159,28 +159,6 @@ float BGSAIWorldLocationPrimitive_GetOrientation(void* self)
 }
 }   // namespace f4m_140008e70
 
-// @f4 0x140008ee0
-// BGSAIWorldLocationPrimitive::GetLocationCoord   bgsaiworldlocationprimitive.cpp:217
-namespace f4m_140008ee0 {
-extern "C" {
-    void BGSAIWorldLocationPrimitive_Resolve(void*);
-}
-
-struct Self {
-    char pad0[0x18];
-    float value;      // 0x18
-    char pad1[0x70 - 0x1c];
-    uint8_t flag;     // 0x70
-};
-
-float* BGSAIWorldLocationPrimitive_GetLocationCoord(Self* self)
-{
-    if (self->flag == 0)
-        BGSAIWorldLocationPrimitive_Resolve(self);
-    return &self->value;
-}
-}   // namespace f4m_140008ee0
-
 // @f4 0x140008f10
 // BGSAIWorldLocationPrimitive::GetParentCell   bgsaiworldlocationprimitive.cpp:228
 namespace f4m_140008f10 {
@@ -240,18 +218,6 @@ Handle_140009230 Object_140009230::BGSAIWorldLocationPrimitive_GetAsRef()
     return Handle_140009230(handle);
 }
 }   // namespace f4m_140009230
-
-// @f4 0x140009240
-// BGSAIWorldLocationPrimitive::GetPathingOrientAtEndTolerance   bgsaiworldlocationprimitive.cpp:315
-namespace f4m_140009240 {
-extern float DAT_14371c308, DEG_TO_RAD;
-
-// Angle tolerance in radians, from a base value the base class stores in degrees.
-float BGSAIWorldLocationPrimitive_GetPathingOrientAtEndTolerance()
-{
-    return (DEG_TO_RAD * DAT_14371c308);
-}
-}   // namespace f4m_140009240
 
 // @f4 0x140009260
 // BGSAIWorldLocationPrimitive::GetWorldLocation   bgsaiworldlocationprimitive.cpp:326
@@ -434,189 +400,6 @@ bool BGSAIWorldLocationPrimitive::IsValid() const
 }
 }   // namespace f4m_140009330
 
-// @f4 0x1400093c0
-// BGSAIWorldLocationPrimitive::IsSpherical   bgsaiworldlocationprimitive.cpp:340
-namespace f4m_1400093c0 {
-// Always false (a trivial override).
-bool BGSAIWorldLocationPrimitive_IsSpherical()
-{
-    return false;
-}
-}   // namespace f4m_1400093c0
-
-// @f4 0x1400093d0
-// BGSAIWorldLocationPrimitive::GetPreferSoftPathing   bgsaiworldlocationprimitive.cpp:346
-namespace f4m_1400093d0 {
-// Always reports true; BGSAIWorldLocationPrimitive virtual slot 14.
-bool BGSAIWorldLocationPrimitive_GetPreferSoftPathing()
-{
-	return true;
-}
-}   // namespace f4m_1400093d0
-
-// @f4 0x140009510
-// BGSAIWorldLocationPrimitive::LoadGame   bgsaiworldlocationprimitive.cpp:377
-namespace f4m_140009510 {
-extern "C" {
-void BGSLoadGameBuffer_LoadFormID(void* context, void* member);
-void BGSLoadGameBuffer_LoadDataEndian(void* context, void* member, uint32_t first, uint32_t second);
-}
-
-void FUN_140009f10_wrapper(uint8_t* self, void* context)
-{
-    BGSLoadGameBuffer_LoadFormID(context, self + 0x08);
-    BGSLoadGameBuffer_LoadDataEndian(context, self + 0x70, 1, 1);
-}
-}   // namespace f4m_140009510
-
-// @f4 0x140009560
-// BGSAIWorldLocationPrimitive::InitLoadGame   bgsaiworldlocationprimitive.cpp:385
-namespace f4m_140009560 {
-extern "C" void BGSAIWorldLocationPrimitive_Setup(void* self);
-
-// src: PC_PDB_2019 0x140009560
-void BGSAIWorldLocationPrimitive_InitLoadGame(void* self, void* aBuffer)
-{
-    BGSAIWorldLocationPrimitive_Setup(self);
-}
-}   // namespace f4m_140009560
-
-// @f4 0x140009570
-// BGSAIWorldLocationPrimitive::Allocate   bgsaiworldlocationprimitive.cpp:65
-namespace f4m_140009570 {
-struct ObjectRefHandle
-{
-	uint32_t handle;  // 00
-};
-
-class TESObjectREFR
-{
-public:
-	ObjectRefHandle* TESObjectREFR_GetHandle(ObjectRefHandle* a_out) throw();  // the reference's handle
-};
-
-struct HandleTask
-{
-	void BGSAIWorldLocationPrimitive_Setup() throw();  // queue
-
-	uint64_t        unk00;   // 00
-	ObjectRefHandle target;  // 08
-};
-
-class ITaskFactory
-{
-public:
-	virtual void Unk00();
-	virtual HandleTask* Create();  // 08
-};
-
-extern ITaskFactory* BGSAIWorldLocationPrimitive_LocFactory;
-
-// src: reasoned - creates a task aimed at the reference and queues it.
-struct TaskRequest
-{
-	HandleTask* BGSAIWorldLocationPrimitive_Allocate();
-
-	TESObjectREFR* ref;  // 00
-};
-
-HandleTask* TaskRequest::BGSAIWorldLocationPrimitive_Allocate()
-{
-	HandleTask* task = BGSAIWorldLocationPrimitive_LocFactory->Create();
-	ObjectRefHandle handle;
-	task->target = *ref->TESObjectREFR_GetHandle(&handle);
-	task->BGSAIWorldLocationPrimitive_Setup();
-	return task;
-}
-}   // namespace f4m_140009570
-
-// @f4 0x140009cc0
-// <lambda_79b9f86e4cc283d4403a566193a3eb3e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140009cc0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_79b9f86e_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140009cc0
-
-// @f4 0x140009e60
-// <lambda_4634837b9eceb41208e74eb6e46218e6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140009e60 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_4634837b_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140009e60
-
-// @f4 0x140009e80
-// <lambda_4634837b9eceb41208e74eb6e46218e6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140009e80 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_4634837b(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140009e80
-
-// @f4 0x140009f10
-// BGSLoadGameBuffer::LoadFormID<TESObjectREFR,BSUntypedPointerHandle<21,5> >   bgsloadgamebuffer.h:136
-namespace f4m_140009f10 {
-struct TESForm;
-
-// The reference the cast produces; only the flag word at +0x28 is looked at.
-struct TESObjectREFR_140009f10
-{
-    char unk00[0x28];
-    unsigned int flags28;
-};
-
-// The game's own type descriptors: TESForm (the source type) and the target type.
-extern "C" const unsigned char DAT_1436cb140[];
-extern "C" const unsigned char DAT_1436cb328[];
-// __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
-extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* srctype,
-                               const void* targettype, int flags);
-// Value written when the object carries none of the flags below.
-extern "C" int BSUntypedPointerHandle_hNull;
-extern "C" bool BGSLoadGameBuffer_LoadFormID_3(void* a_object, int* a_id);
-extern "C" TESForm* TESForm_GetFormByNumericID(int a_id);
-extern "C" void BSPointerHandleManagerInterface_CreateHandle(int* a_out, void* a_ref);
-
-// Writes the value that goes with this object into a_out; a_id comes back from the object.
-bool BGSLoadGameBuffer_LoadFormID(void* a_object, int* a_out)
-{
-    int* dst = a_out;
-    int id = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID_3(a_object, &id);
-    TESObjectREFR_140009f10* ref = (TESObjectREFR_140009f10*)RTDynamicCast(
-        TESForm_GetFormByNumericID(id), 0, (const void*)DAT_1436cb140, (const void*)DAT_1436cb328, 0);
-    if (ref && (ref->flags28 & 0x3ff) == 0) {
-        *dst = BSUntypedPointerHandle_hNull;
-        return ok;
-    }
-    int value;
-    BSPointerHandleManagerInterface_CreateHandle(&value, ref);
-    *dst = value;
-    return ok;
-}
-}   // namespace f4m_140009f10
-
 // @f4 0x14000a2f0
 // BGSAIWorldLocationPrimitive::~BGSAIWorldLocationPrimitive
 namespace f4m_14000a2f0 {
@@ -628,40 +411,6 @@ void BGSAIWorldLocationPrimitive_dtor(void* self)
     BGSAIWorldLocation_dtor(self);
 }
 }   // namespace f4m_14000a2f0
-
-// @f4 0x14000a330
-// FindTriangleForLocationFilter::~FindTriangleForLocationFilter   bspathfind.h:124
-namespace f4m_14000a330 {
-// The destructor of FindTriangleForLocationFilter: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class FindTriangleForLocationFilter {
-public:
-    virtual ~FindTriangleForLocationFilter();
-};
-
-FindTriangleForLocationFilter::~FindTriangleForLocationFilter()
-{
-}
-}   // namespace f4m_14000a330
-
-// @f4 0x14000a340
-// FindTriangleForLocationFilterCheckDeltaZ::~FindTriangleForLocationFilterCheckDeltaZ
-namespace f4m_14000a340 {
-// Object whose vtable is installed here (src: RTTI FindTriangleForLocationFilter).
-struct FindTriangleForLocationFilter {
-    const void* const* vtable;
-};
-
-// vtable of FindTriangleForLocationFilter (src: RTTI .?AUFindTriangleForLocationFilter@@)
-extern const void* const DAT_142c49158[];
-
-// src: RTTI (constructor of FindTriangleForLocationFilter with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructFindTriangleForLocationFilter_14000a340(FindTriangleForLocationFilter* object)
-{
-    object->vtable = DAT_142c49158;
-}
-}   // namespace f4m_14000a340
 
 // @f4 0x14000a6a0
 // BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::`scalar deleting destructor'
@@ -713,74 +462,6 @@ void* BGSAIWorldLocationPrimitive_scalar_deleting_destructor(void* object, uint3
 }
 }   // namespace f4m_14000a700
 
-// @f4 0x14000a760
-// FindTriangleForLocationFilter::`scalar deleting destructor'
-namespace f4m_14000a760 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49158;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* FindTriangleForLocationFilter_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49158;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_14000a760
-
-// @f4 0x14000a7b0
-// FindTriangleForLocationFilterCheckDeltaZ::`scalar deleting destructor'
-namespace f4m_14000a7b0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49158;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* FindTriangleForLocationFilterCheckDeltaZ_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49158;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_14000a7b0
-
 // @f4 0x14000b1b0
 // DirectX::XMLoadFloat4A   directxmathconvert.inl:728
 namespace f4m_14000b1b0 {
@@ -800,19 +481,6 @@ void DirectX_XMStoreFloat4A(__m128* destination, const __m128* source)
 }
 }   // namespace f4m_14000b1c0
 
-// @f4 0x14299ff20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_14299ff30 {
-void destroy_MaxKeyValue_3();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_3()
-{
-    return atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_14299ff30
-
 // @f4 0x14299ff30
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_14299ff40 {
@@ -825,16 +493,6 @@ int init_MaxKeyValue_4()
     return atexit_f(destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_14299ff40
-
-// @f4 0x142b516f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b51700 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b51700
 
 // @f4 0x142b51700
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

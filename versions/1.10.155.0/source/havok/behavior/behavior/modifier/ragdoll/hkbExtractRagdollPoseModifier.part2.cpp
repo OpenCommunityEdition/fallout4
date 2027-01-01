@@ -348,28 +348,3 @@ hkObj* target_141ed5240(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141ed5240
-
-// @f4 0x141ed5290
-// hkbRagdollDriver::extractRagdollPose   hkbragdolldriver.inl:55
-namespace f4m_141ed52a0 {
-class hkbContext;
-class hkbGeneratorOutput;
-class hkbRagdollDriver;
-
-class hkbRagdollDriver
-{
-public:
-    // src: PC_PDB_2019 0x141ed52a0
-    void extractRagdollPose(const hkbContext&, hkbGeneratorOutput&, bool, int, int, int);
-private:
-    // src: PC_PDB_2019 0x141700e70
-    void extractRagdollPoseInternal(const hkbContext&, hkbGeneratorOutput&, float, float, bool, bool, int, int, int);
-};
-
-// src: PC_PDB_2019 0x141ed52a0 (function name)
-// src: PDB 1.10.155 (parameter names)
-void hkbRagdollDriver::extractRagdollPose(const hkbContext& context, hkbGeneratorOutput& out, bool computeWorldFromModel, int poseMatchingBone0, int poseMatchingBone1, int poseMatchingBone2)
-{
-    extractRagdollPoseInternal(context, out, 0.0, 0.0, false, computeWorldFromModel, poseMatchingBone0, poseMatchingBone1, poseMatchingBone2);
-}
-}   // namespace f4m_141ed52a0

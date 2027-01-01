@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSNavmeshInfoMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bsscraparray.h"
 #include "bscore/bsscraplist.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstlist.h"
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/bsnavmeshinfo.h"
@@ -8,6 +11,7 @@
 #include "bspathfinding/bspathingdoor.h"
 #include "bssystem/bstsmartpointer.h"
 
+template unsigned int AddUnique<BSNavmeshInfo const *, BSScrapArrayAllocator>(BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator> &, BSNavmeshInfo const *const &);
 template BSScrapList<BSNavmeshInfo const *>::BSScrapList();
 template BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::BSTList();
 template BSTListScrapAllocator<BSNavmeshInfo const *>::BSTListScrapAllocator();

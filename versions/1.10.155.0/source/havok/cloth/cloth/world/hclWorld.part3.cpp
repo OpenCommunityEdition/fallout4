@@ -832,40 +832,6 @@ void hclWorld_startStepMultiThreaded(void)
 }
 }   // namespace f4m_141dcfd70
 
-// @f4 0x141dcfd70
-// hclWorld::finishStepMultiThreaded   hclworld.cpp:511
-namespace f4m_141dcfd80 {
-void hclWorld_firePostSimulateCallback();
-
-void hclWorld_finishStepMultiThreaded(void)
-{
-    hclWorld_firePostSimulateCallback();
-    return;
-}
-}   // namespace f4m_141dcfd80
-
-// @f4 0x141dcfd80
-// hclWorld::calcStepBufferSize   hclworld.cpp:221
-namespace f4m_141dcfd90 {
-// The cloth world.  src: Havok (hclWorld)
-class hclWorld {
-public:
-    int calcStepBufferSize(int numThreads);
-
-    // hclWorld::_calcBufferStrategy  // src: modding community (Buffout 4 PDB)
-    void hclWorld_calcBufferStrategy(int numThreads, bool& singleBuffer, uint32_t& bufferSize);
-};
-
-// The buffer size a step needs.  src: modding community (Buffout 4 PDB, name); body src: reasoned
-int hclWorld::calcStepBufferSize(int numThreads)
-{
-    bool singleBuffer;
-    uint32_t bufferSize;
-    hclWorld_calcBufferStrategy(numThreads, singleBuffer, bufferSize);
-    return bufferSize;
-}
-}   // namespace f4m_141dcfd90
-
 // @f4 0x141dcfdb0
 // hclWorld::addWorldListener   hclworld.cpp:669
 namespace f4m_141dcfdc0 {
@@ -1130,41 +1096,6 @@ void hclWorld::triggerPostStepNotifications() const
 }
 }   // namespace f4m_141dd0120
 
-// @f4 0x141dd0230
-// hclWorld::firePostSimulateCallback   hclworld.cpp:345
-namespace f4m_141dd0240 {
-struct ListenerBase_141dd0240 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30(void* sender, float value);
-};
-
-struct Dispatcher_141dd0240 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t field30;
-    uint64_t unk38;
-    ListenerBase_141dd0240** listeners;
-    int32_t listenerCount;
-};
-
-void hclWorld_firePostSimulateCallback(Dispatcher_141dd0240* dispatcher, float value)
-{
-    for (int32_t i = 0; i < dispatcher->listenerCount; ++i) {
-        ListenerBase_141dd0240* listener = dispatcher->listeners[i];
-        listener->unk30(dispatcher, value);
-    }
-}
-}   // namespace f4m_141dd0240
-
 // @f4 0x141dd02b0
 // hclWorld::_getNextAvailableBuffer   hclworld.cpp:264
 namespace f4m_141dd02c0 {
@@ -1259,16 +1190,6 @@ unsigned int hclWorld_reusingBuffers(const Record_141dd03d0* record)
     return record->value > 0;
 }
 }   // namespace f4m_141dd03d0
-
-// @f4 0x141dd03d0
-// hclWorld::_useLockedCache   hclworld.cpp:888
-namespace f4m_141dd03e0 {
-// Answers whether the flag at offset 0x98 is set.
-bool hclWorld_useLockedCache(const char* object)
-{
-    return object[0x98] != 0;
-}
-}   // namespace f4m_141dd03e0
 
 // @f4 0x141dd03f0
 // hclWorld::allocateBuffers   hclworld.cpp:230
@@ -1669,26 +1590,6 @@ void hclWorld_calcBufferStrategy(const World_141dd0940* world, int factor, bool&
 }
 }   // namespace f4m_141dd0940
 
-// @f4 0x141dd0b10
-// hclWorldListener::~hclWorldListener   hclworld.cpp:49
-namespace f4m_141dd0b20 {
-// src: RTTI
-class hclWorldListener
-{
-public:
-    hclWorldListener() {}
-    virtual ~hclWorldListener();
-
-    void hclWorldListener_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void hclWorldListener::hclWorldListener_dtor()
-{
-    this->hclWorldListener::hclWorldListener();
-}
-}   // namespace f4m_141dd0b20
-
 // @f4 0x141dd0b30
 // _popClothJob   hclworld.cpp:38
 namespace f4m_141dd0b40 {
@@ -1698,13 +1599,6 @@ int popClothJob(void* unused1, void* unused2, const void* source, void* destinat
     return 0;
 }
 }   // namespace f4m_141dd0b40
-
-// @f4 0x141dd0bd0
-// _finishClothJob   hclworld.cpp:44
-namespace f4m_141dd0be0 {
-// Same code as 0x142302720 (matched). Original name unknown.
-int finishClothJob_2(void* self) { return 1; }
-}   // namespace f4m_141dd0be0
 
 // @f4 0x141dd1300
 // hclWorld::`scalar deleting destructor'

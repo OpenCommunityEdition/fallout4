@@ -1,27 +1,40 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DrawWorld.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSImagespaceShaderCopyParam;
 struct __declspec(dllexport) GFSDK_SSAO_InputViewport;
+class __declspec(dllexport) BSCullingGroup;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) BSShadowLight;
+class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) BSShaderManager;
+class __declspec(dllexport) BSPortalGraphEntry;
 class __declspec(dllexport) BSShadowFrustumLight;
 class __declspec(dllexport) BSLight;
+class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) NiCullingProcess;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bsportalgraph.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsshaderaccumulator.h"
+#include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshadowfrustumlight.h"
 #include "bsshader/bsshadowlight.h"
+#include "bsshader/shaders/bsimagespaceshadercopy.h"
 #include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
@@ -59,10 +72,12 @@ template BSTArrayConstIterator<NiPointer<NiAVObject>> & BSTArrayConstIterator<Ni
 template BSTArrayIterator<BSCullingGroup> & BSTArrayIterator<BSCullingGroup>::operator++();
 template BSShadowFrustumLight * NiPointer<BSShadowFrustumLight>::Acquire(BSShadowFrustumLight *);
 template unsigned int BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::Add(BSDeferredDecal::BSDFDecal *const &);
+template unsigned int BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add();
 template unsigned int BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::AddUninitialized();
 template void BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<NiBound const *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiBound const *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::InitialReserve(unsigned int);

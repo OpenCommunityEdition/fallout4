@@ -209,20 +209,6 @@ void __cdecl hkVariantDataUtil::setInt( hkClassMember::Type type, void* data, hk
 }
 }   // namespace f4m_1419327c0
 
-// @f4 0x141932830
-// hkVariantDataUtil::setInt   hkvariantdatautil.cpp:185
-namespace f4m_141932840 {
-void hkVariantDataUtil_setInt(int code, void* arg, void* arg2);
-
-void hkVariantDataUtil_setInt_2(int code, int value, void* arg, void* arg2)
-{
-    if (code == 0x18 || code == 0x1f)
-        hkVariantDataUtil_setInt(value, arg, arg2);
-    else
-        hkVariantDataUtil_setInt(code, arg, arg2);
-}
-}   // namespace f4m_141932840
-
 // @f4 0x141932860
 // hkVariantDataUtil::getString   hkvariantdatautil.cpp:203
 namespace f4m_141932870 {
@@ -946,26 +932,6 @@ void* hkVariantDataUtil_reserveArray(void* array, int type, const void* klass, i
 }
 }   // namespace f4m_141932fb0
 
-// @f4 0x141932ff0
-// hkVariantDataUtil::calcElementSize   hkvariantdatautil.cpp:23
-namespace f4m_141933000 {
-extern uint64_t hkClass_getObjectSize(uint64_t);
-extern uint64_t hkClassMember_getClassMemberTypeProperties(void);
-
-uint64_t hkVariantDataUtil_calcElementSize(int argument1,uint64_t argument2)
-{
-  uint64_t value1;
-  int64_t value2;
-
-  if (argument1 == 0x19) {
-    value1 = hkClass_getObjectSize((uint64_t)(argument2));
-    return value1;
-  }
-  value2 = hkClassMember_getClassMemberTypeProperties();
-  return (uint64_t)(uint32_t)(int)*(short *)(value2 + 0x10);
-}
-}   // namespace f4m_141933000
-
 // @f4 0x141933020
 // hkVariantDataUtil::calcNumReals   hkvariantdatautil.cpp:507
 namespace f4m_141933030 {
@@ -1377,28 +1343,6 @@ void hkVariantDataUtil::setPointer(const hkClass& cls, void* obj, void** dst, hk
     *dst = obj;
 }
 }   // namespace f4m_1419335d0
-
-// @f4 0x141933670
-// hkVariantDataUtil::calcBasicElementSize   hkvariantdatautil.cpp:712
-namespace f4m_141933680 {
-struct Form_141933680 {
-    uint64_t unk00;
-    uint64_t unk08;
-    int16_t unk10;
-};
-
-void* hkClassMember_getClassMemberTypeProperties(int type);
-int hkClass_getObjectSize(void* arg);
-
-int64_t hkVariantDataUtil_calcBasicElementSize(int type, void* arg)
-{
-    if (type != 0x19) {
-        Form_141933680* form = (Form_141933680*)hkClassMember_getClassMemberTypeProperties(type);
-        return form->unk10;
-    }
-    return hkClass_getObjectSize(arg);
-}
-}   // namespace f4m_141933680
 
 // @f4 0x1419336a0
 // hkVariantDataUtil::calcElementSize   hkvariantdatautil.cpp:729

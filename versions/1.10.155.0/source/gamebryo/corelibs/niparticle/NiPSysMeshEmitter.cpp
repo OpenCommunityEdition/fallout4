@@ -1,4 +1,5 @@
 #include <math.h>
+#include "bscore/bsrandom.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -7,28 +8,22 @@
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysmeshemitter.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 namespace DirectX { namespace PackedVector { float XMConvertHalfToFloat(unsigned short Value); } }
-namespace BSRandom { float Float0To1(); }
 
 namespace {
 
 void ConvertHALFToNiPoint3(NiPoint3 &aPoint, const unsigned short *apHalfs) {
-    unsigned short uiValue = *apHalfs;
-    float callResult1 = DirectX::PackedVector::XMConvertHalfToFloat(uiValue);
-    aPoint.x = callResult1;
-    unsigned short uiValue2 = apHalfs[1];
-    float callResult2 = DirectX::PackedVector::XMConvertHalfToFloat(uiValue2);
-    aPoint.y = callResult2;
-    unsigned short uiValue3 = apHalfs[2];
-    float callResult3 = DirectX::PackedVector::XMConvertHalfToFloat(uiValue3);
-    aPoint.z = callResult3;
+    aPoint.x = DirectX::PackedVector::XMConvertHalfToFloat(*apHalfs);
+    aPoint.y = DirectX::PackedVector::XMConvertHalfToFloat(apHalfs[1]);
+    aPoint.z = DirectX::PackedVector::XMConvertHalfToFloat(apHalfs[2]);
 }
 
 unsigned int WeightedRandom_BinarySearch(const float *apCDF, unsigned int auiCount) {
     if (auiCount == 1)
         return 0;
-    float fr = BSRandom::Float0To1();
+    float fr = RandomFloat0To1();
     int low = 0;
     unsigned int high = auiCount - 1;
     if (static_cast<int>(high) < 0)
@@ -36,7 +31,7 @@ unsigned int WeightedRandom_BinarySearch(const float *apCDF, unsigned int auiCou
     while (low <= static_cast<int>(high)) {
         int mid = low + static_cast<int>(high - low) / 2;
         float midVal = apCDF[mid];
-        if (midVal > fr && (mid == 0 || fr > apCDF[mid - 1]))
+        if (midVal > fr && (!mid || fr > apCDF[mid - 1]))
             return mid;
         if (!(midVal >= fr)) {
             low = mid + 1;
@@ -86,11 +81,21 @@ bool NiPSysMeshEmitter::EmitFromSkinnedEdge(BSTriShape *apTriShape, NiPoint3 &ar
 
 namespace CreateNS_NiPSysMeshEmitter {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysMeshEmitter::CreateObject();
 }
 
 }  // namespace CreateNS_NiPSysMeshEmitter
+
+void NiPSysMeshEmitter::LoadBinary(NiStream &kStream) {
+    NiPSysEmitter::LoadBinary(kStream);
+    kStream.ReadMultipleLinkIDs();
+    NiBinaryStream *s = &kStream.Istr();
+    s->Read(&m_eInitVelocityType, 4);
+    NiBinaryStream *s2 = &kStream.Istr();
+    s2->Read(&m_eEmissionType, 4);
+    m_kEmitAxis.LoadBinary(kStream);
+}
 
 bool NiPSysMeshEmitter::RegisterStreamables(NiStream &kStream) {
     return NiPSysEmitter::RegisterStreamables(kStream);
@@ -103,8 +108,8 @@ bool NiPSysMeshEmitter::IsEqual(NiObject *pkObject) {
     if (uiCount0 != static_cast<NiPSysMeshEmitter *>(pkObject)->m_kGeomEmitterArray.GetSize())
         return false;
     for (unsigned int i = 0; i < uiCount0; ++i) {
-        BSTriShape * mine = m_kGeomEmitterArray.QBase()[i];
-        BSTriShape * theirs = static_cast<NiPSysMeshEmitter *>(pkObject)->m_kGeomEmitterArray.QBase()[i];
+        BSTriShape *mine = m_kGeomEmitterArray.QBase()[i];
+        BSTriShape *theirs = static_cast<NiPSysMeshEmitter *>(pkObject)->m_kGeomEmitterArray.QBase()[i];
         if (mine) {
             if (!theirs || !mine->IsEqual(theirs))
                 return false;
@@ -117,7 +122,7 @@ bool NiPSysMeshEmitter::IsEqual(NiObject *pkObject) {
         return false;
     if (m_kEmitAxis.x != static_cast<NiPSysMeshEmitter *>(pkObject)->m_kEmitAxis.x
         || m_kEmitAxis.y != static_cast<NiPSysMeshEmitter *>(pkObject)->m_kEmitAxis.y
-            || m_kEmitAxis.z != static_cast<NiPSysMeshEmitter *>(pkObject)->m_kEmitAxis.z)
+        || m_kEmitAxis.z != static_cast<NiPSysMeshEmitter *>(pkObject)->m_kEmitAxis.z)
         return false;
     return true;
 }

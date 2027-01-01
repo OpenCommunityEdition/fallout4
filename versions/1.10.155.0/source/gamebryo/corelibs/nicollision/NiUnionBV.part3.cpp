@@ -295,39 +295,6 @@ void NiUnionBV::Copy(NiBoundingVolume* kABV)
 }
 }   // namespace f4m_141bf24c0
 
-// @f4 0x141bf2590
-// NiUnionBV::Clone   niunionbv.cpp:337
-namespace f4m_141bf25a0 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-// Stand-in for NiUnionBV (src: RTTI); its copy constructor is NiUnionBV_ctor.
-class NiUnionBV_FUN_141bf2ca0
-{
-public:
-    NiUnionBV_FUN_141bf2ca0(const NiUnionBV_FUN_141bf2ca0& other) throw();
-    virtual ~NiUnionBV_FUN_141bf2ca0();
-
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-    }
-    static void operator delete(void* memory);
-
-    char pad08[0x28 - 0x8];
-};
-
-NiUnionBV_FUN_141bf2ca0* NiUnionBV_Clone(const NiUnionBV_FUN_141bf2ca0* source)
-{
-    return new NiUnionBV_FUN_141bf2ca0(*source);
-}
-}   // namespace f4m_141bf25a0
-
 // @f4 0x141bf25f0
 // NiUnionBV::operator==   niunionbv.cpp:127
 namespace f4m_141bf2600 {
@@ -392,30 +359,6 @@ bool UnionBoundingVolume::Equals(UnionBoundingVolume* pkOther)
     return true;
 }
 }   // namespace f4m_141bf2600
-
-// @f4 0x141bf26a0
-// NiUnionBV::operator!=   niunionbv.cpp:149
-namespace f4m_141bf26b0 {
-class Object_141bf26b0 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual bool Slot09();
-};
-
-// src: reasoned; the negation of vtable slot 9 (a third class). Name unknown.
-bool NiUnionBV_op_differs(Object_141bf26b0* object)
-{
-    return !object->Slot09();
-}
-}   // namespace f4m_141bf26b0
 
 // @f4 0x141bf26c0
 // NiUnionBV::UnionOtherTestIntersect   niunionbv.cpp:177

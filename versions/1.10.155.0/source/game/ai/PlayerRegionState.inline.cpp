@@ -3,13 +3,24 @@
 class __declspec(dllexport) TESRegion;
 class __declspec(dllexport) BSIMusicType;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmusic/bsimusictype.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/playerregionstate.h"
+#include "game/ai/playerregionstate.local.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/regions/tesregion.h"
 #include "shared/regions/tesregiondatasound.h"
 

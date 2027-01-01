@@ -2,13 +2,22 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BGSCollisionSoundEvent;
 
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/misc/bgsimpactmanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -17,9 +26,6 @@ struct __declspec(dllexport) BGSCollisionSoundEvent;
 #include "havok/source/physics/physics/hknptypes.h"
 #include "shared/ai/actorcause.h"
 #include "shared/havok/focollisionlistener.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -28,6 +34,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template struct Emit<float (*)(float, float), &hkMath::max2<float, float>>;
 template BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<FOCollisionListener::ObjectDamageImpactData>::BSTArrayConstIterator(FOCollisionListener::ObjectDamageImpactData const *);
@@ -49,7 +56,3 @@ template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> & BSTArra
 template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (ActorCause::*)(), &ActorCause::QActor>;
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::end();
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

@@ -575,15 +575,6 @@ void TESObjectLIGH_StopParticlesRecursive(NiNode* node)
 }
 }   // namespace f4m_1403215c0
 
-// @f4 0x140321680
-// TESObjectLIGH::FixGravity   teslight.cpp:751
-namespace f4m_140321690 {
-// Does nothing (an empty override or callback).
-void TESObjectLIGH_FixGravity()
-{
-}
-}   // namespace f4m_140321690
-
 // @f4 0x140321690
 // TESObjectLIGH::Update   teslight.cpp:1199
 namespace f4m_1403216a0 {
@@ -624,87 +615,6 @@ bool CombatController::TESObjectLIGH_Activate(Actor* actor, Target* target, Cont
     return TESBoundObject_Activate(actor, target, context, flags);
 }
 }   // namespace f4m_140321b70
-
-// @f4 0x140321d40
-// TESObjectLIGH::SaveGame   teslight.cpp:1340
-namespace f4m_140321d50 {
-struct Object;
-
-struct Membere0_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0xe0];
-	Membere0_Object ke0;
-};
-
-void TESForm_SaveGame();
-void TESValueForm_SaveGame(void*, unsigned __int64);
-
-void TESObjectLIGH_SaveGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	TESForm_SaveGame();
-	TESValueForm_SaveGame(&apThis->ke0, auiArg1);
-}
-}   // namespace f4m_140321d50
-
-// @f4 0x140321d80
-// TESObjectLIGH::LoadGame   teslight.cpp:1348
-namespace f4m_140321d90 {
-struct Object;
-
-struct Membere0_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0xe0];
-	Membere0_Object ke0;
-};
-
-void TESForm_LoadGame();
-void TESValueForm_LoadGame(void*, unsigned __int64);
-
-void TESObjectLIGH_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	TESForm_LoadGame();
-	TESValueForm_LoadGame(&apThis->ke0, auiArg1);
-}
-}   // namespace f4m_140321d90
-
-// @f4 0x140321dc0
-// TESObjectLIGH::GetEquipSlot   teslight.cpp:1357
-namespace f4m_140321dd0 {
-extern void* DAT_1458e37c0;
-
-void* TESObjectLIGH_GetEquipSlot()
-{
-    return DAT_1458e37c0;
-}
-}   // namespace f4m_140321dd0
-
-// @f4 0x140321dd0
-// TESObjectLIGH::SetEquipSlot   teslight.cpp:1364
-namespace f4m_140321de0 {
-// Does nothing (an empty override or callback).
-void TESObjectLIGH_SetEquipSlot()
-{
-}
-}   // namespace f4m_140321de0
-
-// @f4 0x140321de0
-// TESObjectLIGH::GetDesirability   teslight.cpp:1371
-namespace f4m_140321df0 {
-float TESObjectLIGH_GetDesirability()
-{
-    return 1e+02f;
-}
-}   // namespace f4m_140321df0
 
 // @f4 0x140321df0
 // TESObjectLIGH::FixGravityRecursive   teslight.cpp:761
@@ -900,23 +810,6 @@ uint32_t lambda_94a5d1d5_op_call(NodeVisitor* visitor, SceneObject* object)
 }
 }   // namespace f4m_140322460
 
-// @f4 0x140322560
-// <lambda_415731f3816184821c2743be0c963f21>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140322570 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_415731f3_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140322570
-
 // @f4 0x1403225e0
 // <lambda_34742e90ffa260633924de39732e58c0>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1403225f0 {
@@ -933,33 +826,6 @@ bool lambda_34742e90_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1403225f0
-
-// @f4 0x140322780
-// <lambda_b668765978668584d692f532256595ff>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140322790 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_b6687659_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140322790
-
-// @f4 0x1403227a0
-// <lambda_b668765978668584d692f532256595ff>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1403227b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_b6687659(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1403227b0
 
 // @f4 0x1403227f0
 // <lambda_36399d6bf0662686e70f6323dd5d9de2>::operator()   bsqueuedresourcecollection.h:251
@@ -988,38 +854,6 @@ bool lambda_36399d6b_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140322800
-
-// @f4 0x140322930
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_fb7ea5622fa1ec45112c3c1e693ce4eb> >   bstarray.h:712
-namespace f4m_140322940 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140322940
 
 // @f4 0x1403229b0
 // BGSEquipSlot::ForEachBaseSlot<<lambda_e4f676e7e584d927c5954a567ea61d95>,<lambda_63e4732932c93c538799cacd5b24fb45> >   bgsequipslot.h:126
@@ -1064,46 +898,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
     return list->key != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace f4m_1403229c0
-
-// @f4 0x140322a90
-// TESForm::InitItemTT<BGSLensFlare,TESForm::DefaultFormIDResolver<BGSLensFlare> >   tesform.h:1165
-#pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
-#pragma push_macro("F4_FORM_REFERENCE_BGSLensFlare_DEFINED")
-namespace f4m_140322aa0 {
-class TESFile;
-#ifndef F4_FORM_REFERENCE_BASE_DEFINED
-#define F4_FORM_REFERENCE_BASE_DEFINED
-template <class T>
-union FormReference {
-    uint32_t id;
-    T* form;
-};
-#endif
-
-#ifndef F4_FORM_REFERENCE_BGSLensFlare_DEFINED
-#define F4_FORM_REFERENCE_BGSLensFlare_DEFINED
-class BGSLensFlare : public TESForm {};
-#endif
-
-extern TESFile* TESForm_GetFile(TESForm* owner, int index);
-extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
-extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
-
-bool TESForm_InitItemTT(FormReference<BGSLensFlare>& reference, uint32_t& id, TESForm* owner)
-{
-    bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSLensFlare*>(form);
-        resolved = reference.form != 0;
-    }
-    return resolved;
-}
-}   // namespace f4m_140322aa0
-#pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
-#pragma pop_macro("F4_FORM_REFERENCE_BGSLensFlare_DEFINED")
 
 // @f4 0x140322b10
 // BSVisit::TraverseScenegraphNodes<<lambda_94a5d1d568350b67de3b257c5c1ceacb> >   bsnodevisitation.h:92
@@ -1177,24 +971,6 @@ uint32_t BSVisit_TraverseScenegraphNodes(NiAVObject* object, Visitor* visitor)
     return result;
 }
 }   // namespace f4m_140322b20
-
-// @f4 0x140322e60
-// TESForm::DefaultFormIDResolver<BGSLensFlare>::operator()   tesform.h:1147
-namespace f4m_140322e70 {
-uint64_t TESForm_GetFormByNumericID(uint32_t);
-uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-
-extern unsigned char DAT_1436e1bc0[];
-extern unsigned char DAT_1436cb140[];
-
-uint64_t TESForm_DefaultFormIDResolver_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
-    const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(DAT_1436cb140), reinterpret_cast<uintptr_t>(DAT_1436e1bc0), 0);
-    return callResult2;
-}
-}   // namespace f4m_140322e70
 
 // @f4 0x140323050
 // TESObjectLIGH::`scalar deleting destructor'
@@ -1282,61 +1058,6 @@ void* FixedStrings_QTorchFire()
     return FixedStrings_strTorchFire;
 }
 }   // namespace f4m_1403233c0
-
-// @f4 0x1403233e0
-// NiPointLight::SetAnimOffsets   nipointlight.h:51
-namespace f4m_1403233f0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x17c];
-	float f17c;
-	float f180;
-	float f184;
-};
-
-
-
-void NiPointLight_SetAnimOffsets(Object* apThis, float afArg1, float afArg2, float afArg3)
-{
-	apThis->f17c = afArg1;
-	apThis->f180 = afArg2;
-	apThis->f184 = afArg3;
-}
-}   // namespace f4m_1403233f0
-
-// @f4 0x140323460
-// NiTexture::SetFlag   nitexture.h:118
-namespace f4m_140323470 {
-struct FlagHolder_140323470
-{
-    char pad00[0x18];
-    uint32_t flags;     // 0x18
-
-    void NiTexture_SetFlag(uint32_t mask, bool set);
-};
-
-// Sets or clears the given flag bits.
-void FlagHolder_140323470::NiTexture_SetFlag(uint32_t mask, bool set)
-{
-    if (set)
-        flags |= mask;
-    else
-        flags &= ~mask;
-}
-}   // namespace f4m_140323470
-
-// @f4 0x1429c4280
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429c4290 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429c4290
 
 // @f4 0x1429c4290
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -1429,19 +1150,6 @@ void init_bAttenuationInitialized()
 }
 }   // namespace f4m_1429c4710
 
-// @f4 0x1429c4840
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429c4850 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429c4850
-
 // @f4 0x1429c48c0
 // `anonymous namespace'::`dynamic initializer for 'sLightFactory''   teslight.cpp:523
 namespace f4m_1429c48d0 {
@@ -1458,52 +1166,6 @@ void init_sLightFactory()
 	atexit_f(destroy_sLightFactory);
 }
 }   // namespace f4m_1429c48d0
-
-// @f4 0x1429c48f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429c4900 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e37f4;
-extern "C" float DAT_1458e37f8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e37f4 = v;
-    DAT_1458e37f8 = v;
-}
-}   // namespace f4m_1429c4900
-
-// @f4 0x1429c4920
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429c4930 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e37e4;
-extern "C" float DAT_1458e37e8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e37e4 = v;
-    DAT_1458e37e8 = v;
-}
-}   // namespace f4m_1429c4930
-
-// @f4 0x142b64380
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b64390 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_9()
-{
-}
-}   // namespace f4m_142b64390
 
 // @f4 0x142b64390
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

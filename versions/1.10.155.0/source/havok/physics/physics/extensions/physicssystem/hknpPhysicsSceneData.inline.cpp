@@ -3,11 +3,13 @@
 class __declspec(dllexport) hknpRefWorldCinfo;
 class __declspec(dllexport) hknpPhysicsSceneData;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/extensions/physicssystem/hknpphysicsscenedata.h"
 #include "havok/source/common/base/container/array/hkarray.h"

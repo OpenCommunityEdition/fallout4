@@ -12,16 +12,21 @@ struct __declspec(dllexport) hkpSetLocalTransformsConstraintAtom;
 class __declspec(dllexport) hkpConstraintData;
 #endif
 
+#include <xmmintrin.h>
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/prismatic/hkpprismaticconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/prismatic/hkpprismaticconstraintdata.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+
+#ifdef BETAVERSION
 template hkEnum<hkpConstraintAtom::AtomType, unsigned short>::hkEnum(hkpConstraintAtom::AtomType);
 template hkEnum<hkpConstraintAtom::AtomType, unsigned short>::hkEnum();
 #endif

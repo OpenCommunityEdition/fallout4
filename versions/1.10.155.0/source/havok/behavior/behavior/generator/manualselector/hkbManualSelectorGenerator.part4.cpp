@@ -5,37 +5,6 @@
 #include <cstdint>
 #include <windows.h>
 
-// @f4 0x141eed0d0
-// hkbManualSelectorGenerator::activate   hkbmanualselectorgenerator.cpp:83
-namespace f4m_141eed0e0 {
-class hkbContext
-{
-public:
-    char m_state[0x60];
-};
-
-class hkbManualSelectorGenerator
-{
-public:
-    virtual void activate(hkbContext const& context);
-
-private:
-    short getSelectedGeneratorIndex(hkbContext const& context);
-
-    char  m_pad08[0xb0];               // 0x08: base class and array/reference fields
-    short m_currentGeneratorIndex;     // 0xb8
-    short m_generatorIndexAtActivate;  // 0xba
-    char  m_padBC[4];
-};
-
-// src: PC_PDB_2019 0x141eed0e0
-void hkbManualSelectorGenerator::activate(hkbContext const& context)
-{
-    m_currentGeneratorIndex = getSelectedGeneratorIndex(context);
-    m_generatorIndexAtActivate = m_currentGeneratorIndex;
-}
-}   // namespace f4m_141eed0e0
-
 // @f4 0x141eed430
 // hkbManualSelectorGenerator::getMaxNumChildren   hkbmanualselectorgenerator.cpp:177
 namespace f4m_141eed440 {
@@ -469,29 +438,6 @@ void hkbManualSelectorGenerator::setInternalStateUser(
   }
 }
 }   // namespace f4m_141eedbb0
-
-// @f4 0x141eedce0
-// hkbManualSelectorGenerator::generate   hkbmanualselectorgenerator.cpp:374
-namespace f4m_141eedcf0 {
-void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
-
-void hkbManualSelectorGenerator_generate(void* unused1, void* unused2, void** slot, void* value)
-{
-    void* current = *slot;
-    if (value != current)
-        hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
-}
-}   // namespace f4m_141eedcf0
-
-// @f4 0x141eedd00
-// hkbManualSelectorGenerator::canRecycleOutput   hkbmanualselectorgenerator.cpp:382
-namespace f4m_141eedd10 {
-// Constant affirmative answer for the interior-cell world location query.
-bool hkbManualSelectorGenerator_canRecycleOutput()
-{
-    return true;
-}
-}   // namespace f4m_141eedd10
 
 // @f4 0x141eedd10
 // hkbManualSelectorGenerator::updateSync   hkbmanualselectorgenerator.cpp:387

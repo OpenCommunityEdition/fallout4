@@ -167,53 +167,6 @@ Object* ViewCasterBase_ctor(Object* self)
 }
 }   // namespace f4m_1409ddd50
 
-// @f4 0x1409ddd70
-// ViewCasterBase::~ViewCasterBase   viewcaster.cpp:147
-namespace f4m_1409ddd80 {
-extern const unsigned char DAT_142d115a8[];
-extern const unsigned char DAT_142d115c0[];
-extern unsigned __int64 DAT_145a5f750;
-
-extern void BSTValueEventSource_ClearValue(void* a1);
-extern void BSTEventSource_UnregisterSink(void* a1, void* a2);
-
-// ViewCasterBase // src: PDB 1.10.155
-struct ViewCasterBase
-{
-  const void* vftable;                 // +0x00  ViewCasterEvent.__vftable
-  char gap0[0x30];                     // +0x08
-  unsigned char optionalData;          // +0x38  OptionalValue.AlignedBuffer byte
-  char gap1[0x07];                     // +0x39
-  bool optionalHasValue;               // +0x40  OptionalValue.hasValue
-  char gap2[0x1b];                     // +0x41
-  bool pickContactPointHasValue;       // +0x5c  PickContactPoint.hasValue
-  char gap3[0x20];                     // +0x5d
-};
-
-// ViewCasterBase::~ViewCasterBase // src: PDB 1.10.155
-void ViewCasterBase_dtor(ViewCasterBase* this_ptr)
-{
-  if (this_ptr->pickContactPointHasValue)
-    this_ptr->pickContactPointHasValue = false;
-
-  this_ptr->vftable = DAT_142d115c0;
-
-  if (DAT_145a5f750 != 0)
-    BSTEventSource_UnregisterSink((void*)(DAT_145a5f750 + 0x10), this_ptr);
-
-  BSTValueEventSource_ClearValue(this_ptr);
-
-  if (this_ptr->optionalHasValue)
-  {
-    if (this_ptr->optionalData != 0)
-      this_ptr->optionalData = 0;
-    this_ptr->optionalHasValue = false;
-  }
-
-  this_ptr->vftable = DAT_142d115a8;
-}
-}   // namespace f4m_1409ddd80
-
 // @f4 0x1409ddde0
 // ViewCasterBase::QActivatePickRef   viewcaster.cpp:192
 namespace f4m_1409dddf0 {
@@ -1383,53 +1336,6 @@ void hknpClosestPointFuncs_compoundVsCompound(void* object, DispatchSource* sour
 }
 }   // namespace f4m_1409e1640
 
-// @f4 0x1409e2320
-// `anonymous namespace'::IsPreferrablePickTarget   viewcaster.cpp:231
-namespace f4m_1409e2330 {
-bool TESContainer_ContainerCanHoldForm(void* object);  // the test
-
-// src: reasoned name. True when the first object passes 0x14014f2a0 and the second does not.
-bool IsPreferrablePickTarget_f(void* first, void* second)
-{
-    if (TESContainer_ContainerCanHoldForm(first) && !TESContainer_ContainerCanHoldForm(second)) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1409e2330
-
-// @f4 0x1409e23f0
-// <lambda_eb40c8840bb5ea05d6cae06c9a05ffb9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409e2400 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_eb40c884_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409e2400
-
 // @f4 0x1409e2470
 // <lambda_c2f13101f5d10ee76e8b789113c48de7>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1409e2480 {
@@ -1462,33 +1368,6 @@ bool lambda_c2f13101_op_call(const RegistryKey* key, RegistryItem* const& item)
 }
 }   // namespace f4m_1409e2480
 
-// @f4 0x1409e25d0
-// <lambda_add2af96ed75527ff94d3cd76353bf51>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409e25e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_add2af96_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1409e25e0
-
-// @f4 0x1409e25f0
-// <lambda_add2af96ed75527ff94d3cd76353bf51>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409e2600 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_add2af96(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_1409e2600
-
 // @f4 0x1409e2660
 // <lambda_afd38710e60dc6f657ea84b838e87fe6>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1409e2670 {
@@ -1516,62 +1395,6 @@ bool lambda_afd38710_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1409e2670
-
-// @f4 0x1409e2800
-// ConditionalClearValue<BSTValueEventSource<ViewCasterUpdateEvent> >   bstoptional.h:106
-namespace f4m_1409e2810 {
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
-
-// Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
-class BSAutoSpinLock {
-public:
-    explicit BSAutoSpinLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoSpinLock()
-    {
-        if (lock) {
-            uint32_t count = lock->lockCount;
-            uint32_t remaining = count - 1;
-            if (remaining == 0) {
-                lock->owningThread = 0;
-                _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
-            } else {
-                _InterlockedDecrement((long*)&lock->lockCount);
-            }
-        }
-    }
-
-    BSSpinLock* lock;
-};
-
-// src: reasoned name. An object with a ready flag at +0x40 under its spin lock at +0x48.
-struct LockedReadyOwner_48_40 {
-    char unk000[0x40];
-    bool ready;  // 40
-    char unk041[0x7];
-    BSSpinLock lock;  // 48
-};
-
-void BSTValueEventSource_ClearValue(LockedReadyOwner_48_40* owner) throw();  // does the work
-
-// src: reasoned name (one instance of a template). Unless checking is asked for and the ready flag (read under the
-// lock) is clear, does the work and returns true; otherwise returns false.
-bool ConditionalClearValue_f(LockedReadyOwner_48_40* owner, int32_t check)
-{
-    if (check) {
-        bool ready;
-        {
-            BSAutoSpinLock locker(&owner->lock);
-            ready = owner->ready;
-        }
-        if (!ready) {
-            return false;
-        }
-    }
-    BSTValueEventSource_ClearValue(owner);
-    return true;
-}
-}   // namespace f4m_1409e2810
 
 // @f4 0x1409e2d30
 // `anonymous namespace'::hknpClosestPointFuncs::getClosestPointsFlipped<&`anonymous namespace'::hknpClosestPointFuncs::compoundVsShape>   hknpcollisionquerydispatcher.inl:426
@@ -1940,18 +1763,6 @@ void InitIdentityMatrix_142a74b20()
 }
 }   // namespace f4m_142a74b20
 
-// @f4 0x142a74b90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a74ba0 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_4;
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a74ba0
-
 // @f4 0x142a74ba0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a74bb0 {
@@ -1975,19 +1786,6 @@ void init_MaxKeyValue_6()
     atexit_f(&destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a74bc0
-
-// @f4 0x142a74e50
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a74e60 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a74e60
 
 // @f4 0x142a74f50
 // `dynamic initializer for 'fMaxActivateHeadingDiff_G''   viewcaster.cpp:74
@@ -2021,18 +1819,6 @@ void init_fMaxActivateHeadingDiff_G()
 }
 }   // namespace f4m_142a74f60
 
-// @f4 0x142a74ff0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a75000 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a75000
-
 // @f4 0x142a75010
 // `dynamic initializer for 'fMinTerminalActivateDotProduct''   viewcaster.cpp:77
 namespace f4m_142a75020 {
@@ -2065,48 +1851,6 @@ void init_fMinTerminalActivateDotProduct()
     atexit_f(destroy_fMinTerminalActivateDotProduct);
 }
 }   // namespace f4m_142a75020
-
-// @f4 0x142a75270
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a75280 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a5f714;
-extern float DAT_145a5f718;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a5f714 = fBS2HkScaleSC_f;
-	DAT_145a5f718 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a75280
-
-// @f4 0x142a752a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a752b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a5f704;
-extern float DAT_145a5f708;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a5f704 = fHk2BSScaleSC;
-	DAT_145a5f708 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a752b0
-
-// @f4 0x142bc68b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bc68c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142bc68c0
 
 // @f4 0x142bc68c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

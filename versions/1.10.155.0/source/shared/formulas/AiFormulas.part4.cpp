@@ -627,51 +627,6 @@ extern "C" float AiFormulas_GetFollowRadiusStop(float scalar)
 }
 }   // namespace f4m_14065cfb0
 
-// @f4 0x14065cfd0
-// AiFormulas::GetFollowRadiusSlow   aiformulas.cpp:1446
-namespace f4m_14065cfe0 {
-// Does nothing (an empty override or callback).
-void AiFormulas_GetFollowRadiusSlow()
-{
-}
-}   // namespace f4m_14065cfe0
-
-// @f4 0x14065cfe0
-// AiFormulas::GetFollowRadiusStartMoving   aiformulas.cpp:1453
-namespace f4m_14065cff0 {
-extern const float DAT_14371c1a0;
-extern const float DAT_142c4b1a0;
-
-float AiFormulas_GetFollowRadiusStartMoving(float value)
-{
-    return (DAT_142c4b1a0 * DAT_14371c1a0) + value;
-}
-}   // namespace f4m_14065cff0
-
-// @f4 0x14065d000
-// AiFormulas::GetFollowRadiusMatchSpeed   aiformulas.cpp:1460
-namespace f4m_14065d010 {
-extern "C" float DAT_14371c1a0;
-
-float AiFormulas_GetFollowRadiusMatchSpeed(float scalar)
-{
-    float val = DAT_14371c1a0;
-    return val + scalar;
-}
-}   // namespace f4m_14065d010
-
-// @f4 0x14065d020
-// AiFormulas::GetFollowRadiusWalk   aiformulas.cpp:1440
-namespace f4m_14065d030 {
-extern "C" float DAT_14371c188;
-
-float AiFormulas_GetFollowRadiusWalk(float scalar)
-{
-    float factor = DAT_14371c188;
-    return scalar * factor;
-}
-}   // namespace f4m_14065d030
-
 // @f4 0x14065d350
 // AiFormulas::ComputePickpocketSuccess   aiformulas.cpp:1288
 namespace f4m_14065d360 {
@@ -743,24 +698,6 @@ int AiFormulas_ComputePickpocketSuccess(float first, float second, uint32_t inde
     return result;
 }
 }   // namespace f4m_14065d360
-
-// @f4 0x14065d500
-// AiFormulas::ComputeTimeTillNextWander   aiformulas.cpp:1326
-namespace f4m_14065d510 {
-extern "C" float DAT_14371aca0;
-extern "C" float DAT_14371ac88;
-extern "C" float DAT_14371ac70;
-extern "C" float DAT_142c4b1a0;
-extern "C" float BSRandom_Float(float a, float b);
-
-float AiFormulas_ComputeTimeTillNextWander(int x)
-{
-    float xf = (float)x;
-    float v = DAT_14371aca0 - (xf * DAT_14371ac88 + DAT_14371ac70);
-    v *= DAT_142c4b1a0;
-    return BSRandom_Float(0.0f, v);
-}
-}   // namespace f4m_14065d510
 
 // @f4 0x14065d5b0
 // AiFormulas::ComputeRandomSandboxActivityStartAndDuration   aiformulas.cpp:1349
@@ -923,32 +860,6 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
     return result;
 }
 }   // namespace f4m_14065d770
-
-// @f4 0x14065d7d0
-// AiFormulas::AVDeriveVoiceRate   aiformulas.cpp:1411
-namespace f4m_14065d7e0 {
-// Same code as 0x14007b910 (matched). Original name unknown.
-
-extern float DAT_14371c850;
-
-float AiFormulas_AVDeriveVoiceRate()
-{
-    return DAT_14371c850;
-}
-}   // namespace f4m_14065d7e0
-
-// @f4 0x14065d7e0
-// AiFormulas::AVDeriveBowSpeedBonus   aiformulas.cpp:1668
-namespace f4m_14065d7f0 {
-// Same code as 0x14007b910 (matched). Original name unknown.
-
-extern float DAT_14371ca00;
-
-float AiFormulas_AVDeriveBowSpeedBonus()
-{
-    return DAT_14371ca00;
-}
-}   // namespace f4m_14065d7f0
 
 // @f4 0x14065da20
 // AiFormulas::AVDeriveActionPoints   aiformulas.cpp:1734
@@ -1256,51 +1167,6 @@ bool AVDeriveRegenRate_CheckException(const Actor& arActor, const ActorValueInfo
 }
 }   // namespace f4m_14065df90
 
-// @f4 0x14065e080
-// <lambda_3f39df3ea30df20110c8f65b36bd4deb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14065e090 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3f39df3e_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14065e090
-
-// @f4 0x14065e190
-// <lambda_87fd7ffc9b09f7b2476d10630e27e850>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14065e1a0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_87fd7ffc_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14065e1a0
-
-// @f4 0x14065e1b0
-// <lambda_87fd7ffc9b09f7b2476d10630e27e850>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14065e1c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_87fd7ffc(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14065e1c0
-
 // @f4 0x14065e730
 // TESDataHandler::ForEachFormOfType<<lambda_cebdbe9067da53288dd4147a5f462769> >   tesdatahandler.h:413
 namespace f4m_14065e740 {
@@ -1489,19 +1355,6 @@ void init_LinkedRefBroadcastSpeaker_DO()
 }
 }   // namespace f4m_1429dc220
 
-// @f4 0x1429e0c30
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429e0c40 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429e0c40
-
 // @f4 0x1429e41b0
 // `dynamic initializer for 'fFlyingActorDefaultTurningSpeed''   aiformulas.cpp:485
 namespace f4m_1429e41c0 {
@@ -1533,38 +1386,6 @@ void init_fFlyingActorDefaultTurningSpeed()
     atexit_f(destroy_fFlyingActorDefaultTurningSpeed);
 }
 }   // namespace f4m_1429e41c0
-
-// @f4 0x1429ec250
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429ec260 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459dbb74;
-extern float DAT_1459dbb78;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459dbb74 = fBS2HkScaleSC_f;
-	DAT_1459dbb78 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429ec260
-
-// @f4 0x1429ec280
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429ec290 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459dbb64;
-extern float DAT_1459dbb68;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459dbb64 = fHk2BSScaleSC;
-	DAT_1459dbb68 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429ec290
 
 // @f4 0x142b71b40
 // `dynamic atexit destructor for 'CommandModeActivatePackageDO_SC''

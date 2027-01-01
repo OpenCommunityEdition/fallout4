@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbRadialSelectorGenerator;
 
 #include "havok/behavior/utilities/generator/radialselector/hkbradialselectorgenerator.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"

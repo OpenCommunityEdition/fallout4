@@ -4,7 +4,9 @@ struct __declspec(dllexport) BGSDualCastDataDEF;
 class __declspec(dllexport) TESObject;
 class __declspec(dllexport) TESForm;
 
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

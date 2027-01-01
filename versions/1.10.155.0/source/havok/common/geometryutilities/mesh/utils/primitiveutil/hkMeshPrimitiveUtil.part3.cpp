@@ -2,27 +2,6 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ffe7b0
-// hkMeshPrimitiveUtil::calculateNumIndices   hkmeshprimitiveutil.cpp:32
-namespace f4m_141ffe7c0 {
-int hkMeshPrimitiveUtil_calculateNumIndices(int kind, int value)
-{
-    switch (kind)
-    {
-    case 1:
-        return value;
-    case 2:
-        return value + value;
-    case 3:
-        return value + value * 2;
-    case 4:
-        return value + 2;
-    default:
-        return 0;
-    }
-}
-}   // namespace f4m_141ffe7c0
-
 // @f4 0x141ffe7e0
 // hkMeshPrimitiveUtil::calculateNumPrimitives   hkmeshprimitiveutil.cpp:47
 namespace f4m_141ffe7f0 {
@@ -510,33 +489,6 @@ void hkMeshPrimitiveUtil::appendTriangleIndices32(hkMeshSection::PrimitiveType t
     }
 }
 }   // namespace f4m_141ffec70
-
-// @f4 0x141fff2f0
-// hkMeshPrimitiveUtil::appendTriangleIndices   hkmeshprimitiveutil.cpp:355
-namespace f4m_141fff300 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*, unsigned char, void*);
-    virtual void vf6(void*);
-};
-
-void hkMeshPrimitiveUtil_appendTriangleIndices(void*, void*);
-
-void hkMeshPrimitiveUtil_appendTriangleIndices_2(Object* apArg1, void* apArg2, void* apArg3)
-{
-    unsigned char tmp[64];
-    apArg1->vf5(apArg2, 1, tmp);
-    hkMeshPrimitiveUtil_appendTriangleIndices(tmp, apArg3);
-    apArg1->vf6(tmp);
-}
-}   // namespace f4m_141fff300
 
 // @f4 0x141fff380
 // hkMeshPrimitiveUtil::copyPrimitives   hkmeshprimitiveutil.cpp:432

@@ -19715,79 +19715,6 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorFindCover>::Enter(CombatBehavior
 }
 }   // namespace f4m_1411d0b00
 
-// @f4 0x1411d0b60
-// CombatBehaviorTreeNodeObject<CombatBehaviorIgnoreFailure>::Enter   combatbehaviortreenode.inl:95
-namespace f4m_1411d0b70 {
-// The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    // CombatBehaviorStack::CheckBuffer(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorStack_CheckBuffer(uint32_t needed);
-
-    // Makes room for bytes (rounded up to 4) on top of the stack; returns where they start.  src: reasoned
-    void* Allocate(uint32_t bytes)
-    {
-        uint32_t newSize = size + ((bytes + 3) & ~3u);
-        CombatBehaviorStack_CheckBuffer(newSize);
-        uint32_t offset = size;
-        size = newSize;
-        return buffer + offset;
-    }
-
-    char* buffer;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
-
-// The behavior thread this game thread is running.  src: reasoned (thread-local)
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-// A behavior that runs its child and ignores its failure.  src: RTTI (name); layout src: reasoned
-class CombatBehaviorIgnoreFailure {
-public:
-    // Starts the behavior.  src: reasoned
-    void Enter()
-    {
-        CombatBehaviorController_pCurrentThread->CombatBehaviorThread_Descend(0);
-    }
-};
-
-// A tree node that keeps a behavior object on the thread's stack.  src: RTTI
-template <class Behavior>
-class CombatBehaviorTreeNodeObject {
-public:
-    void Enter(CombatBehaviorThread* thread);
-};
-
-// Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
-// (Buffout 4 PDB)
-template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorIgnoreFailure>::Enter(CombatBehaviorThread* thread)
-{
-    new (thread->stack.Allocate(sizeof(CombatBehaviorIgnoreFailure))) CombatBehaviorIgnoreFailure;
-    thread->GetObject<CombatBehaviorIgnoreFailure>()->Enter();
-}
-}   // namespace f4m_1411d0b70
-
 // @f4 0x1411d0ca0
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>::EnterContext   combatbehaviortreenode.inl:332
 namespace f4m_1411d0cb0 {
@@ -22385,20 +22312,6 @@ float CombatBehaviorTreeValueNodeT<float, CombatBehaviorExpression<CombatBehavio
 }
 }   // namespace f4m_1411d3c70
 
-// @f4 0x1411d3fd0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector> >::LoadGame   combatbehaviortreenode.inl:70
-namespace f4m_1411d3fe0 {
-void CombatBehaviorStack_CheckBuffer(void*, int);
-
-void CombatBehaviorTreeNodeObjectBase_LoadGame(void* apArg1, void* apArg2)
-{
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
-    offset += 4;
-    CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
-}
-}   // namespace f4m_1411d3fe0
-
 // @f4 0x1411d4000
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector> >::LoadGame   combatbehaviortreenode.inl:70
 namespace f4m_1411d4010 {
@@ -24821,15 +24734,6 @@ void CombatBehaviorTreeCreateContextNode_SaveGame(void* unused, LookupSource* so
 }
 }   // namespace f4m_1411d5480
 
-// @f4 0x1411d5490
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector> >::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_1411d54a0 {
-// Does nothing (an empty override or callback).
-void CombatBehaviorTreeNodeObjectBase_SaveGame()
-{
-}
-}   // namespace f4m_1411d54a0
-
 // @f4 0x1411d5500
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>::SaveGame   combatbehaviortreenode.inl:59
 namespace f4m_1411d5510 {
@@ -26625,38 +26529,6 @@ void BSTArrayInternal_SwapItems_Swap(Arg* a, Arg* b)
 }
 }   // namespace f4m_1411d6950
 
-// @f4 0x1411d6960
-// CombatBehaviorFallbackSelector<RandomChanceChildSelector>::Update   combatbehaviorflowcontrol.inl:97
-namespace f4m_1411d6970 {
-// src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
-struct ThreadState;
-
-extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
-
-// src: reasoned name. The part of the state object this test reads (+0x148).
-struct ThreadStateMode {
-    char unk000[0x148];
-    uint32_t mode;  // 148
-};
-
-void CombatBehaviorThread_SetFailed(ThreadState* state, bool flag);  // the first step
-void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
-void CombatBehaviorFallbackSelector_Enter(void* object);  // the follow-up in mode 1
-
-// src: reasoned name (one instance of a template). In mode 1 runs the first step (false) and hands the object to
-// 0x14086ed10; otherwise runs the second step on the state.
-void CombatBehaviorFallbackSelector_Update(void* object)
-{
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
-    if (reinterpret_cast<ThreadStateMode*>(state)->mode != 1) {
-        CombatBehaviorThread_Ascend(state);
-    } else {
-        CombatBehaviorThread_SetFailed(state, false);
-        CombatBehaviorFallbackSelector_Enter(object);
-    }
-}
-}   // namespace f4m_1411d6970
-
 // @f4 0x1411d69b0
 // CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover,bool (__cdecl CombatBehaviorContextCover::*)(void)> > >::Update   combatbehaviortreenode.inl:181
 namespace f4m_1411d69c0 {
@@ -26766,54 +26638,6 @@ void CombatBehaviorTreeNodeEvaluateFunction<TExpression>::Update_1411d69c0(Comba
 template class CombatBehaviorTreeNodeEvaluateFunction<
     CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee, bool (CombatBehaviorContextFlee::*)() const> > >;
 }   // namespace f4m_1411d69c0
-
-// @f4 0x1411d6a70
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector> >::Update   combatbehaviortreenode.inl:38
-namespace f4m_1411d6a80 {
-// CombatBehaviorTreeNodeObjectBase_Update_2: looks at the record at a byte buffer's current offset: when the thread's current context is in state
-// 1 it runs CombatBehaviorThread_SetFailed on the context and hands the record to CombatBehaviorFallbackSelector_Enter, otherwise it runs CombatBehaviorThread_Ascend on
-// the context. The context is a thread-local placeholder global; the buffer, the context and the caller are private
-// stand-ins in own words.
-
-struct ThreadContext
-{
-    uint8_t unknown000[0x148];
-    int32_t state;
-};
-
-extern __declspec(thread) ThreadContext* CombatBehaviorController_pCurrentThread;
-
-struct RecordBuffer
-{
-    uint8_t* data;
-    uint8_t unknown008[0x118];
-    uint32_t offset;
-};
-
-void CombatBehaviorThread_SetFailed(ThreadContext* context, bool flag);
-void CombatBehaviorThread_Ascend(ThreadContext* context);
-void CombatBehaviorFallbackSelector_Enter(void* record);
-
-struct RecordVisitor
-{
-    void CombatBehaviorTreeNodeObjectBase_Update_2(RecordBuffer* buffer);
-};
-
-void RecordVisitor::CombatBehaviorTreeNodeObjectBase_Update_2(RecordBuffer* buffer)
-{
-    void* record = buffer->data + buffer->offset;
-    ThreadContext* context = CombatBehaviorController_pCurrentThread;
-    if (context->state != 1)
-    {
-        CombatBehaviorThread_Ascend(context);
-    }
-    else
-    {
-        CombatBehaviorThread_SetFailed(context, false);
-        CombatBehaviorFallbackSelector_Enter(record);
-    }
-}
-}   // namespace f4m_1411d6a80
 
 // @f4 0x1411d6ad0
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>::Update   combatbehaviortreenode.inl:38
@@ -27065,22 +26889,6 @@ void BehaviorTreeNode1411d6b70::CombatBehaviorTreeNodeObjectBase_Update_12(Behav
 }
 }   // namespace f4m_1411d6b70
 
-// @f4 0x1411d6b70
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>::Update   combatbehaviortreenode.inl:38
-namespace f4m_1411d6b80 {
-uint64_t CombatBehaviorThread_SetFailed(uint64_t, uint32_t);
-uint64_t CombatBehaviorThread_Ascend(uint64_t);
-
-extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
-
-uint64_t CombatBehaviorTreeNodeObjectBase_Update_13()
-{
-    const uint64_t value321 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(value321, 0);
-    return CombatBehaviorThread_Ascend(value321);
-}
-}   // namespace f4m_1411d6b80
-
 // @f4 0x1411d6bc0
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>::Update   combatbehaviortreenode.inl:38
 namespace f4m_1411d6bd0 {
@@ -27105,22 +26913,6 @@ void BehaviorTreeNode1411d6bd0::CombatBehaviorTreeNodeObjectBase_Update_15(Behav
     CombatBehaviorWaitBehindCover_Update(thread->stack + thread->frameOffset);
 }
 }   // namespace f4m_1411d6bd0
-
-// @f4 0x1411d6bd0
-// CombatBehaviorIgnoreFailure::Update   combatbehaviorflowcontrol.h:435
-namespace f4m_1411d6be0 {
-uint64_t CombatBehaviorThread_SetFailed(uint64_t, uint32_t);
-uint64_t CombatBehaviorThread_Ascend(uint64_t);
-
-extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
-
-uint64_t CombatBehaviorIgnoreFailure_Update()
-{
-    const uint64_t value321 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(value321, 0);
-    return CombatBehaviorThread_Ascend(value321);
-}
-}   // namespace f4m_1411d6be0
 
 // @f4 0x1411d6e10
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>::UpdateContext   combatbehaviortreenode.inl:271
@@ -27297,36 +27089,6 @@ void CombatPathT_UpdateDestination_4(Obj* obj)
 }
 }   // namespace f4m_1411d6f00
 
-// @f4 0x1411d6f20
-// CombatBehaviorChildSelector<RandomChoiceChildSelector>::Validate   combatbehaviorflowcontrol.inl:65
-namespace f4m_1411d6f30 {
-bool CombatBehaviorNode_Validate(void* apThis);
-bool RandomChoiceChildSelector_Validate(void* apThis);
-
-bool CombatBehaviorChildSelector_Validate(void* apThis)
-{
-	bool bA = CombatBehaviorNode_Validate(apThis);
-	if (!RandomChoiceChildSelector_Validate(apThis))
-		bA = false;
-	return bA;
-}
-}   // namespace f4m_1411d6f30
-
-// @f4 0x1411d6f60
-// CombatBehaviorFallbackSelector<RandomChanceChildSelector>::Validate   combatbehaviorflowcontrol.h:73
-namespace f4m_1411d6f70 {
-bool CombatBehaviorNode_Validate(void* apThis);
-bool RandomChanceChildSelector_Validate(void* apThis);
-
-bool CombatBehaviorFallbackSelector_Validate(void* apThis)
-{
-	bool bA = CombatBehaviorNode_Validate(apThis);
-	if (!RandomChanceChildSelector_Validate(apThis))
-		bA = false;
-	return bA;
-}
-}   // namespace f4m_1411d6f70
-
 // @f4 0x1411d6fa0
 // CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover,float (__cdecl CombatBehaviorContextCover::*)(void)const>,   combatbehaviortreenode.inl:231
 namespace f4m_1411d6fb0 {
@@ -27426,51 +27188,6 @@ bool Object_1411d6fe0::CombatBehaviorTreeCreateContextNode_Validate(const Other_
     return a_other->value == 1;
 }
 }   // namespace f4m_1411d6fe0
-
-// @f4 0x1411d6fe0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector> >::Validate   combatbehaviortreenode.h:89
-namespace f4m_1411d6ff0 {
-// src: PDB 1.10.155
-extern "C" bool CombatBehaviorNode_Validate(const void* apNode);
-// src: PDB 1.10.155
-extern "C" bool RandomChoiceChildSelector_Validate(const void* apNode);
-
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector> >::Validate  // src: PDB 1.10.155
-bool CombatBehaviorTreeNodeObjectBase_Validate(const void* unusedThis, const void* apNode)
-{
-    bool nodeValid = CombatBehaviorNode_Validate(apNode);
-    bool childValid = RandomChoiceChildSelector_Validate(apNode);
-    bool result = nodeValid;
-    if (!childValid)
-        return false;
-    return result;
-}
-}   // namespace f4m_1411d6ff0
-
-// @f4 0x1411d7020
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector> >::Validate   combatbehaviortreenode.h:89
-namespace f4m_1411d7030 {
-// CombatBehaviorTreeNodeObjectBase_Validate_2: a filter's test of an object: true when both CombatBehaviorNode_Validate and RandomChanceChildSelector_Validate accept it (both are
-// always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
-
-struct TestedObject;
-
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool RandomChanceChildSelector_Validate(TestedObject* object);
-
-struct ObjectFilter
-{
-    bool CombatBehaviorTreeNodeObjectBase_Validate_2(TestedObject* object);
-};
-
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_2(TestedObject* object)
-{
-    bool accepted = CombatBehaviorNode_Validate(object);
-    if (!RandomChanceChildSelector_Validate(object))
-        accepted = false;
-    return accepted;
-}
-}   // namespace f4m_1411d7030
 
 // @f4 0x1411d7060
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>::Validate   combatbehaviortreenode.h:89

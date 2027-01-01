@@ -1,14 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Context.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) ContextLock; } } }
+namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) EntryTable; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap; } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Entry; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) RenderNotify; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) EntryRef; } } }
+namespace Scaleform { namespace Render { namespace ContextImpl { struct __declspec(dllexport) SnapshotPage; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { struct __declspec(dllexport) EntryListAccessor; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) EntryChange; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) ContextCaptureNotify; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Context; } } }
 
+#include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"

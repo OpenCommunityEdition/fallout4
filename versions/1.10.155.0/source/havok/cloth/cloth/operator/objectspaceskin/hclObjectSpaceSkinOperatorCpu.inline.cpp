@@ -6,6 +6,7 @@ class __declspec(dllexport) hclObjectSpaceDeformer;
 
 #ifdef BETAVERSION
 #include "havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformer.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #endif

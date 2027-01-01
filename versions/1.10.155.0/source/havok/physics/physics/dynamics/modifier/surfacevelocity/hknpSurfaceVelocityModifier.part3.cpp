@@ -3,25 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 
-// @f4 0x14177f8c0
-// hknpSurfaceVelocityModifier::hknpSurfaceVelocityModifier   hknpsurfacevelocitymodifier.cpp:67
-namespace f4m_14177f8d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dc5928[];
-
-Object* hknpSurfaceVelocityModifier_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dc5928;
-    return apArg1;
-}
-}   // namespace f4m_14177f8d0
-
 // @f4 0x14177f8e0
 // hknpSurfaceVelocityModifier::postContactJacobianSetup   hknpsurfacevelocitymodifier.cpp:113
 namespace f4m_14177f8f0 {

@@ -3,7 +3,9 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bslight.h"
 
 template bool RemoveFirstEqual<BSLight *, ArrayEqualFunctor<BSLight *, BSLight *>, BSTArrayHeapAllocator, BSLight *>(BSTArray<BSLight *, BSTArrayHeapAllocator> &, BSLight *const &, ArrayEqualFunctor<BSLight *, BSLight *> const &);

@@ -188,24 +188,6 @@ void hkbGeneratorOutputUtils::normalizeTracks(hkReal *trackWeightSums, hkReal *s
 }
 }   // namespace f4m_14188ad30
 
-// @f4 0x14188b1c0
-// hkbGeneratorOutputUtils::normalizeTracksOnFraction   hkbgeneratoroutpututils.cpp:696
-namespace f4m_14188b1d0 {
-extern const float DAT_142c48d60;   // 1.0f
-class hkbGeneratorOutput;
-class hkbGeneratorOutputUtils {
-public:
-    static void scaleTracksOnFraction(float scale, hkbGeneratorOutput& output);
-    static void normalizeTracksOnFraction(float weightSum, hkbGeneratorOutput& output);
-};
-
-// src: PC_PDB_2019 0x14188b1d0
-void hkbGeneratorOutputUtils::normalizeTracksOnFraction(float weightSum, hkbGeneratorOutput& output) {
-    if (weightSum != 0.0f)
-        scaleTracksOnFraction(DAT_142c48d60 / weightSum, output);
-}
-}   // namespace f4m_14188b1d0
-
 // @f4 0x14188b7f0
 // hkbGeneratorOutputUtils::isOutputPoseDense   hkbgeneratoroutpututils.cpp:1089
 namespace f4m_14188b800 {

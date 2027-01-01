@@ -50,32 +50,6 @@ BGSGodRays* BGSGodRays::BGSGodRays_ctor()
 }
 }   // namespace f4m_140373960
 
-// @f4 0x1403739f0
-// BGSGodRays::~BGSGodRays   bgsgodrays.cpp:41
-namespace f4m_140373a00 {
-struct Member20
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	Member20 k20;
-};
-extern void* DAT_142c82c98[];
-void BGSGodRays_GodRaysData_Clear(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-void BGSGodRays_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c82c98;
-	BGSGodRays_GodRaysData_Clear(&apThis->k20);
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_140373a00
-
 // @f4 0x140373a20
 // BGSGodRays::Load   bgsgodrays.cpp:54
 namespace f4m_140373a30 {
@@ -298,25 +272,6 @@ bool BGSGodRays::Load(TESFile* file)
 }
 }   // namespace f4m_140373a30
 
-// @f4 0x140373c00
-// BGSGodRays::ClearData   bgsgodrays.cpp:47
-namespace f4m_140373c10 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void BGSGodRays_GodRaysData_Clear(void*);
-
-void BGSGodRays_ClearData(Object* apArg1)
-{
-    BGSGodRays_GodRaysData_Clear(&apArg1->m20);
-}
-}   // namespace f4m_140373c10
-
 // @f4 0x140373c10
 // BGSGodRays::GodRaysData::LoadFrom   bgsgodrays.cpp:89
 namespace f4m_140373c20 {
@@ -367,89 +322,6 @@ void ReadGodRaysData(GodRaysData* data, FormDataReader* reader)
         reader->Read(data->phaseFwd);
 }
 }   // namespace f4m_140373c20
-
-// @f4 0x140374250
-// BGSGodRays::`scalar deleting destructor'
-namespace f4m_140374260 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142c82c98[];
-void BGSGodRays_GodRaysData_Clear(void* ptr);
-void TESForm_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BGSGodRays_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142c82c98;
-    BGSGodRays_GodRaysData_Clear(reinterpret_cast<uint8_t*>(self) + 32);
-    TESForm_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140374260
-
-// @f4 0x1403742c0
-// BGSGodRays::GodRaysData::Clear   bgsgodrays.h:100
-namespace f4m_1403742d0 {
-extern "C" __declspec(dllimport) int memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
-
-struct NiColor
-{
-    float r, g, b;
-};
-
-class BGSGodRays
-{
-public:
-    struct GodRaysData
-    {
-        NiColor ColorAir;       // 0x00
-        NiColor ColorBack;      // 0x0c
-        NiColor ColorFwd;       // 0x18
-        float Intensity;        // 0x24
-        float ScatterAir;       // 0x28
-        float ScatterBack;      // 0x2c
-        float ScatterFwd;       // 0x30
-        float PhaseBack;        // 0x34
-        float PhaseFwd;         // 0x38
-
-        void Clear();
-    };
-};
-
-// src: PC_PDB_2019 0x1403742d0
-void BGSGodRays::GodRaysData::Clear()
-{
-    GodRaysData defaults;
-    defaults.ColorAir.r = 0.18f;
-    defaults.ColorAir.g = 0.46f;
-    defaults.ColorAir.b = 1.0f;
-    defaults.ColorBack.r = 1.0f;
-    defaults.ColorBack.g = 1.0f;
-    defaults.ColorBack.b = 1.0f;
-    defaults.ColorFwd.r = 1.0f;
-    defaults.ColorFwd.g = 0.5f;
-    defaults.ColorFwd.b = 0.25f;
-    defaults.Intensity = 1.0f;
-    defaults.ScatterAir = 3.0f;
-    defaults.ScatterBack = 2.0f;
-    defaults.ScatterFwd = 4.0f;
-    defaults.PhaseBack = 0.0f;
-    defaults.PhaseFwd = 0.75f;
-    memcpy_s(this, sizeof(GodRaysData), &defaults, sizeof(GodRaysData));
-}
-}   // namespace f4m_1403742d0
 
 // @f4 0x1429cab00
 // `anonymous namespace'::`dynamic initializer for 'sGodRaysFactory''   bgsgodrays.cpp:27

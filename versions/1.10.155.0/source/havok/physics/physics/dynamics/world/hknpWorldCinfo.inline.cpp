@@ -3,7 +3,9 @@
 struct __declspec(dllexport) hknpWorldCinfo;
 
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
+#include "havok/physics/physics/dynamics/world/hknpworldcinfo.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphaseconfig.h"

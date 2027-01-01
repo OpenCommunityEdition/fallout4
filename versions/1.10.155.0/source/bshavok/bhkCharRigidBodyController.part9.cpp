@@ -46,95 +46,6 @@ extern "C" void* bhkCharRigidBodyControllerCinfo_ctor(void* self)
 }
 }   // namespace f4m_141dc98f0
 
-// @f4 0x141dc9940
-// bhkCharRigidBodyControllerCinfo::~bhkCharRigidBodyControllerCinfo   bhkcharrigidbodycontroller.cpp:51
-namespace f4m_141dc9950 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x98];
-	void** pVtablea0;
-};
-extern void* DAT_142e44358[];
-extern void* DAT_142c4a7c0[];
-void bhkCharacterControllerCinfo_dtor(Object* apThis);
-
-void bhkCharRigidBodyControllerCinfo_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e44358;
-	apThis->pVtablea0 = DAT_142c4a7c0;
-	bhkCharacterControllerCinfo_dtor(apThis);
-}
-}   // namespace f4m_141dc9950
-
-// @f4 0x141dc9970
-// bhkCharRigidBodyControllerCinfo::GetKeepDistanceImpl   bhkcharrigidbodycontroller.cpp:54
-namespace f4m_141dc9980 {
-// Always returns zero.
-float bhkCharRigidBodyControllerCinfo_GetKeepDistanceImpl()
-{
-    return 0.0f;
-}
-}   // namespace f4m_141dc9980
-
-// @f4 0x141dc9980
-// bhkCharRigidBodyControllerCinfo::GetContactAngleSensitivityImpl   bhkcharrigidbodycontroller.cpp:57
-namespace f4m_141dc9990 {
-// Always returns zero.
-float bhkCharRigidBodyControllerCinfo_GetContactAngleSensitivityImpl()
-{
-    return 0.0f;
-}
-}   // namespace f4m_141dc9990
-
-// @f4 0x141dc9990
-// bhkCharRigidBodyControllerCinfo::SetContactAngleSensitivityImpl   bhkcharrigidbodycontroller.cpp:60
-namespace f4m_141dc99a0 {
-class bhkCharRigidBodyControllerCinfo;
-
-// src: RTTI (slot 5 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl(bhkCharRigidBodyControllerCinfo* object)
-{
-}
-}   // namespace f4m_141dc99a0
-
-// @f4 0x141dc99a0
-// bhkCharRigidBodyControllerCinfo::SetPositionImpl   bhkcharrigidbodycontroller.cpp:63
-namespace f4m_141dc99b0 {
-class bhkCharRigidBodyControllerCinfo;
-
-// src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
-// vector it is given at +0xD0.
-void bhkCharRigidBodyControllerCinfo_SetPositionImpl(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
-{
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *value;
-}
-}   // namespace f4m_141dc99b0
-
-// @f4 0x141dc99c0
-// bhkCharRigidBodyControllerCinfo::SetOrientationImpl   bhkcharrigidbodycontroller.cpp:66
-namespace f4m_141dc99d0 {
-class bhkCharRigidBodyControllerCinfo;
-
-// src: RTTI (slot 2 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
-// vector it is given at +0xE0.
-void bhkCharRigidBodyControllerCinfo_SetOrientationImpl(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
-{
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xE0) = *value;
-}
-}   // namespace f4m_141dc99d0
-
-// @f4 0x141dc99e0
-// bhkCharRigidBodyControllerCinfo::GetStepHeightMultiplier   bhkcharrigidbodycontroller.cpp:70
-namespace f4m_141dc99f0 {
-extern float DAT_142c48d60;
-
-float bhkCharRigidBodyControllerCinfo_GetStepHeightMultiplier()
-{
-    return DAT_142c48d60;
-}
-}   // namespace f4m_141dc99f0
-
 // @f4 0x141dc99f0
 // bhkCharRigidBodyController::bhkCharRigidBodyController   bhkcharrigidbodycontroller.cpp:75
 namespace f4m_141dc9a00 {
@@ -758,17 +669,6 @@ void bhkCharRigidBodyController_AddDynamicBodyContact(Object_141dca470* object, 
     ++array->count;
 }
 }   // namespace f4m_141dca470
-
-// @f4 0x141dca550
-// bhkCharRigidBodyController::UpdateWorldData   bhkcharrigidbodycontroller.cpp:621
-namespace f4m_141dca560 {
-class bhkCharRigidBodyController;
-
-// src: RTTI (slot 41 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkCharRigidBodyController_UpdateWorldData(bhkCharRigidBodyController* object)
-{
-}
-}   // namespace f4m_141dca560
 
 // @f4 0x141dca560
 // bhkCharRigidBodyController::CreateInstance   bhkcharrigidbodycontroller.cpp:625
@@ -1497,30 +1397,6 @@ void bhkCharRigidBodyController_SyncCharRB(Object* apThis)
 }
 }   // namespace f4m_141dca900
 
-// @f4 0x141dcadc0
-// bhkCharRigidBodyController::GetBodyIdImpl   bhkcharrigidbodycontroller.cpp:325
-namespace f4m_141dcadd0 {
-void bhkNPCollisionObject_GetBodyId(void*, void*);
-
-void* bhkCharRigidBodyController_GetBodyIdImpl(void* apArg1, void* apArg2)
-{
-    bhkNPCollisionObject_GetBodyId(apArg1, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_141dcadd0
-
-// @f4 0x141dcade0
-// bhkCharRigidBodyController::GetBodyImpl   bhkcharrigidbodycontroller.cpp:331
-namespace f4m_141dcadf0 {
-void bhkNPCollisionObject_GetBody();
-
-void bhkCharRigidBodyController_GetBodyImpl(void)
-{
-    bhkNPCollisionObject_GetBody();
-    return;
-}
-}   // namespace f4m_141dcadf0
-
 // @f4 0x141dcadf0
 // bhkCharRigidBodyController::SetShapeImpl   bhkcharrigidbodycontroller.cpp:342
 namespace f4m_141dcae00 {
@@ -1853,27 +1729,6 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t arg1)
     }
 }
 }   // namespace f4m_141dcaf70
-
-// @f4 0x141dcafd0
-// bhkCharRigidBodyController::GetVDBAlpha   bhkcharrigidbodycontroller.cpp:384
-namespace f4m_141dcafe0 {
-extern float DAT_142c67568;
-
-float bhkCharRigidBodyController_GetVDBAlpha()
-{
-    return DAT_142c67568;
-}
-}   // namespace f4m_141dcafe0
-
-// @f4 0x141dcafe0
-// bhkCharRigidBodyController::GetKeepDistanceImpl   bhkcharrigidbodycontroller.cpp:145
-namespace f4m_141dcaff0 {
-// Always returns zero.
-float bhkCharRigidBodyController_GetKeepDistanceImpl()
-{
-    return 0.0f;
-}
-}   // namespace f4m_141dcaff0
 
 // @f4 0x141dcaff0
 // bhkCharRigidBodyController::SetPositionImpl   bhkcharrigidbodycontroller.cpp:151
@@ -2544,164 +2399,6 @@ void bhkCharRigidBodyController_SetLinearVelocityImpl(GameObject* object, void* 
 }
 }   // namespace f4m_141dcb580
 
-// @f4 0x141dcb5d0
-// bhkCharRigidBodyController::IntegrateStepImpl   bhkcharrigidbodycontroller.cpp:254
-namespace f4m_141dcb5e0 {
-struct bhkCharRigidBodyController_141dcb5e0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual void Unused22();
-    virtual void Unused23();
-    virtual void Unused24();
-    virtual void Unused25();
-    virtual void Unused26();
-    virtual void Unused27();
-    virtual void Unused28();
-    virtual void Unused29();
-    virtual void Unused30();
-    virtual void Unused31();
-    virtual void Unused32();
-    virtual void Unused33();
-    virtual void Unused34();
-    virtual void Unused35();
-    virtual void Unused36();
-    virtual void Unused37();
-    virtual void Unused38();
-    virtual void Unused39();
-    virtual void Unused40();
-    virtual void Unused41();
-    virtual void Unused42();
-    virtual void Unused43();
-    virtual void Unused44();
-    virtual void Unused45();
-    virtual void Unused46();
-    virtual void Unused47();
-    virtual void Unused48();
-    virtual void Unused49();
-    virtual void Unused50();
-    virtual void Unused51();
-    virtual void Unused52();
-    virtual void Unused53();
-    virtual void Unused54();
-    virtual void Unused55();
-    virtual void Unused56();
-    virtual void Unused57();
-    virtual void Apply(void* member);
-};
-
-// src: RTTI (slot 60 of bhkCharRigidBodyController's vtable); the function's name is not known. Applies the member at
-// +0x160 through the controller's virtual function 58 and answers false.
-bool bhkCharRigidBodyController_IntegrateStepImpl(bhkCharRigidBodyController_141dcb5e0* object)
-{
-    object->Apply(reinterpret_cast<char*>(object) + 0x160);
-    return false;
-}
-}   // namespace f4m_141dcb5e0
-
-// @f4 0x141dcb600
-// bhkCharRigidBodyController::FinishMoveImpl   bhkcharrigidbodycontroller.cpp:266
-namespace f4m_141dcb610 {
-struct bhkCharRigidBodyController_141dcb610 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual void Unused22();
-    virtual void Unused23();
-    virtual void Unused24();
-    virtual void Unused25();
-    virtual void Unused26();
-    virtual void Unused27();
-    virtual void Unused28();
-    virtual void Unused29();
-    virtual void Unused30();
-    virtual void Unused31();
-    virtual void Unused32();
-    virtual void Unused33();
-    virtual void Unused34();
-    virtual void Unused35();
-    virtual void Unused36();
-    virtual void Unused37();
-    virtual void Unused38();
-    virtual void Unused39();
-    virtual void Unused40();
-    virtual void Unused41();
-    virtual void Unused42();
-    virtual void Unused43();
-    virtual void Unused44();
-    virtual void Unused45();
-    virtual void Unused46();
-    virtual void Unused47();
-    virtual void Unused48();
-    virtual void Unused49();
-    virtual void Unused50();
-    virtual void Unused51();
-    virtual void Unused52();
-    virtual void Unused53();
-    virtual void Unused54();
-    virtual void Unused55();
-    virtual void Unused56();
-    virtual void Unused57();
-    virtual void Unused58();
-    virtual void Unused59();
-    virtual void Unused60();
-    virtual void Unused61();
-    virtual void Unused62();
-    virtual void Unused63();
-    virtual void* GetWorld();
-};
-
-void bhkWorld_RegisterCharacterForNextUpdate(void* world, void* controller);
-
-// src: RTTI (slot 61 of bhkCharRigidBodyController's vtable); the function's name is not known. Hands the controller
-// to bhkWorld_RegisterCharacterForNextUpdate for the world its virtual function 64 returns, when there is one.
-void bhkCharRigidBodyController_FinishMoveImpl(bhkCharRigidBodyController_141dcb610* object)
-{
-    void* world = object->GetWorld();
-    if (world) {
-        bhkWorld_RegisterCharacterForNextUpdate(world, object);
-    }
-}
-}   // namespace f4m_141dcb610
-
 // @f4 0x141dcb640
 // bhkCharRigidBodyController::CheckSupportImpl   bhkcharrigidbodycontroller.cpp:355
 namespace f4m_141dcb650 {
@@ -3053,17 +2750,6 @@ void bhkCharRigidBodyController::SendEventOnNonSupportContactsImpl(BSTEventSink<
 }
 }   // namespace f4m_141dcbe20
 
-// @f4 0x141dcbfd0
-// bhkCharRigidBodyController::ClearPreviousStepCachedDataImpl   bhkcharrigidbodycontroller.cpp:1103
-namespace f4m_141dcbfe0 {
-class bhkCharRigidBodyController;
-
-// src: RTTI (slot 54 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkCharRigidBodyController_ClearPreviousStepCachedDataImpl(bhkCharRigidBodyController* object)
-{
-}
-}   // namespace f4m_141dcbfe0
-
 // @f4 0x141dcbfe0
 // bhkCharRigidBodyController::HasPhysicsStepSubscriptionsImpl   bhkcharrigidbodycontroller.cpp:1109
 namespace f4m_141dcbff0 {
@@ -3195,36 +2881,6 @@ bool bhkCharRigidBodyController_RemovePhysicsStepSubscriptionsImpl(bhkCharRigidB
     return false;
 }
 }   // namespace f4m_141dcc040
-
-// @f4 0x141dcc060
-// bhkCharRigidBodyController::ApplyMoveImmediately   bhkcharrigidbodycontroller.cpp:1141
-namespace f4m_141dcc070 {
-class bhkCharRigidBodyController;
-
-// src: RTTI (slot 75 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkCharRigidBodyController_ApplyMoveImmediately(bhkCharRigidBodyController* object)
-{
-}
-}   // namespace f4m_141dcc070
-
-// @f4 0x141dcc070
-// bhkCharRigidBodyController::ClearCollectorDataImpl   bhkcharrigidbodycontroller.cpp:1176
-namespace f4m_141dcc080 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x480];
-    unsigned char m480; // +0x480
-};
-
-void bhkCharacterPointCollector_ClearCollisionData(void*);
-
-void bhkCharRigidBodyController_ClearCollectorDataImpl(Object* apArg1)
-{
-    bhkCharacterPointCollector_ClearCollisionData(&apArg1->m480);
-}
-}   // namespace f4m_141dcc080
 
 // @f4 0x141dcc090
 // bhkCharRigidBodyController::CheckStickyCollisions   bhkcharrigidbodycontroller.cpp:391
@@ -3546,66 +3202,6 @@ void* hkSignal2_unsubscribe(void* a, void* b, void* c, void* d) {
 }
 }   // namespace f4m_141dccf20
 
-// @f4 0x141dcd120
-// bhkCharacterRigidBody::bhkCharacterRigidBody   bhkcharacterrigidbody.h:109
-namespace f4m_141dcd130 {
-class NiObject;
-void NiObject_ctor(NiObject* object);
-
-// The base of the scene objects.  src: modding community (base class name)
-// Its own constructor is out of line in the game; here it is the one call.
-class __declspec(novtable) NiObject {
-public:
-    NiObject() { NiObject_ctor(this); }
-
-    virtual void Unknown0();
-
-    uint64_t unk08;
-};
-
-// How many character rigid bodies have been created.
-extern uint32_t bhkCharacterRigidBody_uiCountS;
-
-// The rigid body of a character controller.  src: RTTI
-class bhkCharacterRigidBody : public NiObject {
-public:
-    bhkCharacterRigidBody();
-
-    virtual void Unknown0();
-
-    void* unk10;
-};
-
-// src: RTTI (the vtable this constructor installs)
-bhkCharacterRigidBody::bhkCharacterRigidBody() : unk10(0)
-{
-    ++bhkCharacterRigidBody_uiCountS;
-}
-}   // namespace f4m_141dcd130
-
-// @f4 0x141dcd150
-// bhkCharacterRigidBodyCinfo::bhkCharacterRigidBodyCinfo   bhkcharacterrigidbody.h:36
-namespace f4m_141dcd160 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void hknpCharacterRigidBodyCinfo_ctor(ConstructedObject* object);
-
-extern const char DAT_142e441d8;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* bhkCharacterRigidBodyCinfo_ctor(ConstructedObject* object)
-{
-    hknpCharacterRigidBodyCinfo_ctor(object);
-    object->vtable = &DAT_142e441d8;
-    return object;
-}
-}   // namespace f4m_141dcd160
-
 // @f4 0x141dcd290
 // hkSignal2<hknpEventHandlerInput const &,hknpEvent const &>::MemberSlot<bhkCharRigidBodyController,void (__cdecl bhkCharRigidBodyController::*)(hknpEventHandlerInput const &,hknpEvent const &)>::operat   hksignalslots.hxx:51
 namespace f4m_141dcd2a0 {
@@ -3828,63 +3424,6 @@ void* bhkCharRigidBodyController_scalar_deleting_destructor(void* apArg1, int ap
     return apArg1;
 }
 }   // namespace f4m_141dcd410
-
-// @f4 0x141dcd460
-// bhkCharRigidBodyControllerCinfo::`scalar deleting destructor'
-namespace f4m_141dcd470 {
-// A rigid body controller setup with two vtables.  src: RTTI
-struct RigidBodyControllerCinfo {
-    void* vtbl;             // 0x000
-    unsigned char pad008[0x98];  // 0x008
-    void* vtblA0;           // 0x0a0
-};
-
-extern "C" void* DAT_142e44358;  // ??_7bhkCharRigidBodyControllerCinfo@@6B@
-extern "C" void* DAT_142c4a7c0;  // ??_7hkBaseObject@@6B@
-extern "C" void bhkCharacterControllerCinfo_dtor(RigidBodyControllerCinfo* self);
-extern "C" int DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool zero);
-
-// Scalar deleting destructor of the controller setup.  src: RTTI
-void* bhkCharRigidBodyControllerCinfo_scalar_deleting_destructor(RigidBodyControllerCinfo* self, unsigned int flags)
-{
-    self->vtbl = &DAT_142e44358;
-    self->vtblA0 = &DAT_142c4a7c0;
-    bhkCharacterControllerCinfo_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, self, true);
-    }
-    return self;
-}
-}   // namespace f4m_141dcd470
-
-// @f4 0x141dcd4d0
-// bhkCharacterRigidBody::`scalar deleting destructor'
-namespace f4m_141dcd4e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void bhkCharacterRigidBody_dtor(void*, int);
-
-void* bhkCharacterRigidBody_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    bhkCharacterRigidBody_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141dcd4e0
 
 // @f4 0x141dcd720
 // bhkCharacterRigidBody::GetSimulatedBody   bhkcharacterrigidbody.h:176
@@ -4559,30 +4098,6 @@ void bhkCharacterPointCollector_setCharBody(Record_141dcdab0* record, int value)
 }
 }   // namespace f4m_141dcdab0
 
-// @f4 0x141dcdab0
-// hkContactPoint::setNormalOnly   hkcontactpoint.inl:105
-namespace f4m_141dcdac0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkVector4f;
-
-class hkContactPoint
-{
-public:
-    void hkContactPoint_setNormalOnly(const hkVector4f& normal);
-    uint8_t unknown000[0x10];
-    __m128 normal;
-};
-
-void hkContactPoint::hkContactPoint_setNormalOnly(const hkVector4f& normal)
-{
-    __m128 value = _mm_load_ps((const float*)&normal);
-    __m128 mixed = _mm_unpackhi_ps(value, *(__m128*)((const float*)this + 4));
-    value = _mm_shuffle_ps(value, mixed, 0xc4);
-    _mm_store_ps((float*)this + 4, value);
-}
-}   // namespace f4m_141dcdac0
-
 // @f4 0x142af8e50
 // `anonymous namespace'::`dynamic initializer for 'NonVertSC''   bhkcharrigidbodycontroller.cpp:34
 namespace f4m_142af8e60 {
@@ -4594,32 +4109,3 @@ void init_NonVertSC() {
     NonVertSC_f = DAT_142dd1ef0;
 }
 }   // namespace f4m_142af8e60
-
-// @f4 0x142af8ec0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af8ed0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af8ed0
-
-// @f4 0x142af8ee0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af8ef0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146565494;
-extern float DAT_146565498;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_146565494 = fBS2HkScaleSC_f;
-	DAT_146565498 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af8ef0

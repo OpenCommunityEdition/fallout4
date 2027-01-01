@@ -305,22 +305,6 @@ int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t argument1,uint64_
 }
 }   // namespace f4m_141879540
 
-// @f4 0x1418795c0
-// hkbCharacterSetup::getCharacterPropertyIdMap   hkbcharactersetup.cpp:97
-namespace f4m_1418795d0 {
-struct Obj_1418795d0
-{
-    char pad[88];
-    void* f;
-    void* hkbCharacterSetup_getCharacterPropertyIdMap();
-};
-
-void* Obj_1418795d0::hkbCharacterSetup_getCharacterPropertyIdMap()
-{
-    return f;
-}
-}   // namespace f4m_1418795d0
-
 // @f4 0x1418795d0
 // hkbCharacterSetup::setCharacterPropertyIdMap   hkbcharactersetup.cpp:102
 namespace f4m_1418795e0 {

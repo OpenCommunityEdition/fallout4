@@ -1080,62 +1080,6 @@ void CombatBehaviorAdjustRange_LoadGame(ObjectHolder* holder, void* source)
 }
 }   // namespace f4m_14118eea0
 
-// @f4 0x141190160
-// <lambda_9990e42730212ec05e8be4b4fea9c77f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141190170 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_9990e427_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141190170
-
-// @f4 0x141190270
-// <lambda_0625b9c9c5cc16e8b2c76c961255316f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141190280 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_0625b9c9_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_141190280
-
-// @f4 0x141190290
-// <lambda_0625b9c9c5cc16e8b2c76c961255316f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1411902a0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_0625b9c9(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1411902a0
-
 // @f4 0x1411903d0
 // <lambda_07bf5ba0794bde6196870bfcf34f90d1>::operator()   combatsharedpath.inl:260
 namespace f4m_1411903e0 {
@@ -1868,29 +1812,6 @@ Object* CombatStaticBlackboardMember_ctor(Object* apThis)
 }
 }   // namespace f4m_141192ac0
 
-// @f4 0x141192bf0
-// CombatBehaviorTreeRangedMovement::CombatBehaviorTreeRangedMovement   combatbehaviorrangedmovement.cpp:104
-namespace f4m_141192c00 {
-// The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
-struct CombatBehaviorTreeRangedMovement {
-    const void* const* vtable;
-};
-
-// vtable of CombatBehaviorTreeRangedMovement (src: RTTI)
-extern const void* const DAT_142d74320[];
-
-// CombatBehaviorTree base constructor (tree name).
-void CombatBehaviorTree_ctor(void* tree, const char* name);
-
-// src: RTTI + STRING "RangedMovement": constructor of CombatBehaviorTreeRangedMovement
-CombatBehaviorTreeRangedMovement* ConstructCombatBehaviorTreeRangedMovement(CombatBehaviorTreeRangedMovement* tree)
-{
-    CombatBehaviorTree_ctor(tree, "RangedMovement");
-    tree->vtable = DAT_142d74320;
-    return tree;
-}
-}   // namespace f4m_141192c00
-
 // @f4 0x141192cc0
 // BSTSmallArray<BSTTuple<NiPoint3,float>,5>::~BSTSmallArray<BSTTuple<NiPoint3,float>,5>
 namespace f4m_141192cd0 {
@@ -2196,218 +2117,6 @@ void Node141194380::Enter(ByteBuffer141194380* buffer)
     }
 }
 }   // namespace f4m_141194380
-
-// @f4 0x141194640
-// CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::Exit   combatbehaviortreenode.inl:297
-namespace f4m_141194650 {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
-class CombatBehaviorStack
-{
-public:
-    class ObjectPtr
-    {
-    public:
-        template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
-
-        CombatBehaviorStack* pStack;
-        uint32_t uiIndex;
-    };
-
-    CombatBehaviorStackFrame* GetFrames() { return bLocal ? kLocal : pHeap; }
-    template <class T> T* GetData(uint32_t uiFrame) { return (T*)(pDataBuffer + GetFrames()[uiFrame].uiDataOffset); }
-
-    template <class T> T Pop()
-    {
-        uint32_t uiNewSize = uiSize - sizeof(T);
-        T* pTop = (T*)(pDataBuffer + uiNewSize);
-        T kResult = *pTop;
-        uiSize -= sizeof(T);
-        return kResult;
-    }
-
-    template <class T> void Deallocate()
-    {
-        uint32_t uiObjectSize = T::GetStackSize();
-        T* pObject = (T*)(pDataBuffer + (uiSize - uiObjectSize));
-        pObject->~T();
-        uiSize -= (uiObjectSize + 3) & ~3u;
-    }
-
-    char* pDataBuffer;
-    uint32_t uiCapacity;
-    uint32_t uiSize;
-    uint32_t uiFrameCapacity : 31;
-    uint32_t bLocal : 1;
-    uint32_t unk14;
-    union
-    {
-        CombatBehaviorStackFrame* pHeap;
-        CombatBehaviorStackFrame kLocal[1];
-    };
-};
-
-class CombatState
-{
-public:
-    uint8_t pad00[0x6d];
-    bool bFleeing;
-};
-
-class CombatController
-{
-public:
-    void CombatController_ClearStance(); // CombatController::ClearStance (pack callee_names)
-
-    uint8_t pad00[0x48];
-    CombatState* pState;
-};
-
-class CombatBehaviorController
-{
-public:
-    uint8_t pad00[0x68];
-    CombatController* pCombatController;
-};
-
-class CombatBehaviorThread
-{
-public:
-    CombatBehaviorStack::ObjectPtr GetCurrentObject() const { return ContextPtr; }
-
-    CombatBehaviorStack Stack;
-    uint8_t pad28[0x100];
-    CombatBehaviorStack::ObjectPtr ContextPtr;
-    uint8_t pad138[0x20];
-    CombatBehaviorController* pController;
-};
-
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-struct SingletonArray_141195790
-{
-    uint8_t pad00[0x18];
-    uint32_t uiSize;
-};
-
-SingletonArray_141195790* GetSingletonArray_141195790();
-
-class CombatBehaviorContextRangedMovement
-{
-public:
-    ~CombatBehaviorContextRangedMovement();
-
-    static uint32_t GetStackSize() { return ((GetSingletonArray_141195790()->uiSize + 3) & ~3u) + sizeof(CombatBehaviorContextRangedMovement); }
-
-    void Exit()
-    {
-        CombatBehaviorController_pCurrentThread->pController->pCombatController->CombatController_ClearStance();
-    }
-
-    uint8_t pad00[0x8];
-};
-
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void Exit(CombatBehaviorThread* apThread) const;
-};
-
-template <class T>
-class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeNode
-{
-public:
-    virtual void Exit(CombatBehaviorThread* apThread) const;
-};
-
-template <class T>
-void CombatBehaviorTreeCreateContextNode<T>::Exit(CombatBehaviorThread* apThread) const
-{
-    CombatBehaviorStack::ObjectPtr kPrevious = apThread->Stack.Pop<CombatBehaviorStack::ObjectPtr>();
-    apThread->GetCurrentObject().Get<T>()->Exit();
-    apThread->Stack.Deallocate<T>();
-    apThread->ContextPtr = kPrevious;
-}
-
-// src: PC_PDB_2019 0x141194650
-template class CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>;
-}   // namespace f4m_141194650
-
-// @f4 0x141195120
-// CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget>::LoadGame   combatbehavior.inl:68
-namespace f4m_141195130 {
-void AITimer_LoadGame(NiObject* object, void* arg);
-
-void CombatBehaviorComposite_LoadGame(NiObject* object, void* arg)
-{
-    AITimer_LoadGame(object, arg);
-    AITimer_LoadGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), arg);
-}
-}   // namespace f4m_141195130
-
-// @f4 0x141195150
-// CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorCheckRangedTarget>::LoadGame   combatbehavior.inl:68
-namespace f4m_141195160 {
-extern "C" {
-    void CombatBehaviorIdle_LoadGame(void* param);
-    void AITimer_LoadGame(void* param1, void* param2);
-}
-
-void CombatBehaviorComposite_LoadGame_2(void* param, void* param2) {
-    CombatBehaviorIdle_LoadGame(param);
-    AITimer_LoadGame((uint8_t*)param + 8, param2);
-}
-}   // namespace f4m_141195160
-
-// @f4 0x141195290
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget> >::LoadGame   combatbehaviortreenode.inl:70
-namespace f4m_1411952a0 {
-void CombatBehaviorStack_CheckBuffer(void* object, int value);
-void AITimer_LoadGame(uint8_t* destination, void* source);
-
-struct Element
-{
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
-    uint32_t unknown00c;
-};
-
-struct Object
-{
-    uint8_t* base;
-    uint8_t unknown008[4];
-    uint32_t unknown00c;
-    uint8_t unknown010[0x110];
-    uint32_t unknown120;
-};
-
-void CombatBehaviorTreeNodeObjectBase_LoadGame(void* context, Object* object, void* source)
-{
-    uint32_t nextOffset = object->unknown00c + 0x10;
-    CombatBehaviorStack_CheckBuffer(object, nextOffset);
-    uint32_t currentOffset = object->unknown00c;
-    object->unknown00c = nextOffset;
-    Element* element = (Element*)(object->base + currentOffset);
-    if (element != nullptr)
-    {
-        element->unknown000 = 0xff7fffff;
-        element->unknown004 = 0xff7fffff;
-        element->unknown008 = 0xff7fffff;
-        element->unknown00c = 0xff7fffff;
-    }
-    uint32_t finalOffset = object->unknown120;
-    uint8_t* destination = object->base + finalOffset;
-    AITimer_LoadGame(destination, source);
-    AITimer_LoadGame(destination + 8, source);
-}
-}   // namespace f4m_1411952a0
 
 // @f4 0x141195390
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>::LoadGame   combatbehaviortreenode.inl:70
@@ -2741,49 +2450,6 @@ void Context140886780::CombatStaticBlackboard_LoadGame(void* arg2)
 }
 }   // namespace f4m_141195650
 
-// @f4 0x1411958e0
-// CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget>::SaveGame   combatbehavior.inl:59
-namespace f4m_1411958f0 {
-struct BGSSaveFormBuffer;
-
-// src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
-
-// The two timers a combat behavior composite saves.  // src: PDB 1.10.155
-struct CombatBehaviorTimers
-{
-    AITimer CrouchTimer;
-    AITimer UpdateTimer;
-};
-
-void AITimer_SaveGame(AITimer* apTimer, BGSSaveFormBuffer* apSaveGameBuffer);
-
-// SaveGame of CombatBehaviorComposite<CombatBehaviorCrouch, CombatBehaviorCheckRangedTarget>.  // src: PDB 1.10.155
-void CombatBehaviorComposite_SaveGame(CombatBehaviorTimers* apThis, BGSSaveFormBuffer* apSaveGameBuffer)
-{
-    AITimer_SaveGame(&apThis->CrouchTimer, apSaveGameBuffer);
-    AITimer_SaveGame(&apThis->UpdateTimer, apSaveGameBuffer);
-}
-}   // namespace f4m_1411958f0
-
-// @f4 0x141195910
-// CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorCheckRangedTarget>::SaveGame   combatbehavior.inl:59
-namespace f4m_141195920 {
-extern "C" {
-    void CombatBehaviorIdle_SaveGame(void* param);
-    void AITimer_SaveGame(void* param1, void* param2);
-}
-
-void CombatBehaviorComposite_SaveGame_2(void* param, void* param2) {
-    CombatBehaviorIdle_SaveGame(param);
-    AITimer_SaveGame((uint8_t*)param + 8, param2);
-}
-}   // namespace f4m_141195920
-
 // @f4 0x141195950
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::SaveGame   combatbehaviortreenode.inl:357
 namespace f4m_141195960 {
@@ -2813,34 +2479,6 @@ void CombatBehaviorTreeCreateContextNode_SaveGame(ObjectSerializer*, const Seria
     return CombatObjectT_Save(archive, entry->object);
 }
 }   // namespace f4m_141195960
-
-// @f4 0x141195990
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget> >::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_1411959a0 {
-void AITimer_SaveGame(void* apThis, void* apArg);
-
-void CombatBehaviorTreeNodeObjectBase_SaveGame(void* apThis, char* apStack, void* apArg)
-{
-	char* pValue = *reinterpret_cast<char**>(apStack) + *reinterpret_cast<unsigned int*>(apStack + 0x120);
-	AITimer_SaveGame(pValue, apArg);
-	AITimer_SaveGame(pValue + 8, apArg);
-}
-}   // namespace f4m_1411959a0
-
-// @f4 0x1411959d0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorCheckRangedTarget> >::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_1411959e0 {
-uint64_t CombatBehaviorIdle_SaveGame(uint64_t, uint64_t);
-uint64_t AITimer_SaveGame(uint64_t, uint64_t);
-
-uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x120);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    CombatBehaviorIdle_SaveGame((static_cast<uint64_t>(value1) + value2), arg3);
-    return AITimer_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, arg3);
-}
-}   // namespace f4m_1411959e0
 
 // @f4 0x141195a10
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>::SaveGame   combatbehaviortreenode.inl:59
@@ -2924,85 +2562,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>::SaveGa
     object->aiTimer08.AITimer_SaveGame(buffer);
 }
 }   // namespace f4m_141195a20
-
-// @f4 0x141195a50
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_141195a60 {
-void CombatObjectT_Save(void* apA, void* apB);
-
-void CombatBehaviorTreeNodeObjectBase_SaveGame_3(void* apUnused, char* apThis, void* apArg)
-{
-	CombatObjectT_Save(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
-}
-}   // namespace f4m_141195a60
-
-// @f4 0x141195ab0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_141195ac0 {
-void CombatObjectT_Save(void* apA, void* apB);
-
-void CombatBehaviorTreeNodeObjectBase_SaveGame_6(void* apUnused, char* apThis, void* apArg)
-{
-	CombatObjectT_Save(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
-}
-}   // namespace f4m_141195ac0
-
-// @f4 0x141195c00
-// CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget>::Update   combatbehavior.inl:28
-namespace f4m_141195c10 {
-extern "C" float AITimer_fTimer; // AITimer::fTimer // src: PDB 1.10.155
-
-struct CombatBehaviorCheckRangedTarget // src: PDB 1.10.155
-{
-    char _data; // incomplete type, at least 1 byte
-};
-
-// src: PDB 1.10.155
-struct CombatBehaviorThread
-{
-    char pad0[0x14C];
-    unsigned int stateFlag; // offset 0x14C
-};
-
-// The per-thread combat behavior thread pointer.  // src: PDB 1.10.155
-extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-extern "C" void __fastcall CombatBehaviorThread_Ascend(CombatBehaviorThread* pThread); // Ascend // src: PDB 1.10.155
-extern "C" void __fastcall CombatBehaviorCheckRangedTarget_Update(CombatBehaviorCheckRangedTarget* pCheckRangedTarget); // Update // src: PDB 1.10.155
-
-// CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget> // src: PDB 1.10.155
-struct CombatBehaviorComposite_Crouch_CheckRangedTarget
-{
-    float fStartTime; // offset 0x0 // src: PDB 1.10.155 (CrouchTimer.fStartTime)
-    float fTargetTime; // offset 0x4 // src: PDB 1.10.155 (CrouchTimer.fTargetTime)
-    CombatBehaviorCheckRangedTarget CombatBehaviorCheckRangedTarget; // offset 0x8 // src: PDB 1.10.155
-};
-
-void __fastcall CombatBehaviorComposite_Update(CombatBehaviorComposite_Crouch_CheckRangedTarget* pComposite) // src: PDB 1.10.155
-{
-    if ((AITimer_fTimer - pComposite->fStartTime) >= pComposite->fTargetTime)
-    {
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
-    }
-    if (CombatBehaviorController_pCurrentThread->stateFlag == 1)
-    {
-        CombatBehaviorCheckRangedTarget_Update(&pComposite->CombatBehaviorCheckRangedTarget);
-    }
-}
-}   // namespace f4m_141195c10
-
-// @f4 0x141195ce0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget> >::Update   combatbehaviortreenode.inl:38
-namespace f4m_141195cf0 {
-struct Ptr {
-    unsigned __int64 m_base;
-    char m_pad_0x8[0x118];
-    unsigned m_off;
-};
-
-extern "C" void CombatBehaviorComposite_Update(unsigned __int64, Ptr*);
-void CombatBehaviorTreeNodeObjectBase_Update(int, Ptr* p) { CombatBehaviorComposite_Update(p->m_off + p->m_base, p); }
-}   // namespace f4m_141195cf0
 
 // @f4 0x141195d50
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::Update   combatbehaviortreenode.inl:38
@@ -3205,18 +2764,6 @@ void CombatBehaviorTreeNodeObjectBase<T>::Update(CombatBehaviorThread* apThread)
 template class CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>;
 }   // namespace f4m_141195e00
 
-// @f4 0x142abf0b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142abf0c0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142abf0c0
-
 // @f4 0x142abf0c0
 // `dynamic initializer for 'CrouchRestrictionTimer''   combatbehaviorrangedmovement.cpp:352
 namespace f4m_142abf0d0 {
@@ -3321,34 +2868,6 @@ void InitMaintainOptimalRangeRestrictionTimer()
 }
 }   // namespace f4m_142abf270
 
-// @f4 0x142abf330
-// `dynamic initializer for 'RangedMovementTree''   combatbehaviorrangedmovement.cpp:155
-namespace f4m_142abf340 {
-// The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
-struct CombatBehaviorTreeRangedMovement {
-    const void* const* vtable;
-};
-
-// the global tree instance
-extern CombatBehaviorTreeRangedMovement RangedMovementTree_f;
-// vtable of CombatBehaviorTreeRangedMovement (src: RTTI)
-extern const void* const DAT_142d74320[];
-
-// CombatBehaviorTree base constructor (tree name).
-void CombatBehaviorTree_ctor(void* tree, const char* name);
-// destroys the global tree at exit
-extern void destroy_RangedMovementTree();
-int atexit_f(void (*func)());
-
-// src: RTTI + STRING "RangedMovement": dynamic initializer of the global CombatBehaviorTreeRangedMovement
-void InitCombatBehaviorTreeRangedMovement()
-{
-    CombatBehaviorTree_ctor(&RangedMovementTree_f, "RangedMovement");
-    RangedMovementTree_f.vtable = DAT_142d74320;
-    atexit_f(destroy_RangedMovementTree);
-}
-}   // namespace f4m_142abf340
-
 // @f4 0x142abf370
 // `dynamic initializer for 'StrafeRestrictionTimer''   combatbehaviorrangedmovement.cpp:226
 namespace f4m_142abf380 {
@@ -3401,67 +2920,6 @@ void InitStrafeRestrictionTimer()
 }
 }   // namespace f4m_142abf380
 
-// @f4 0x142abf440
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142abf450 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142abf450
-
-// @f4 0x142abf4c0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142abf4d0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad9e84;
-extern float DAT_145ad9e88;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad9e84 = fBS2HkScaleSC_f;
-	DAT_145ad9e88 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142abf4d0
-
-// @f4 0x142abf4f0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142abf500 {
-struct AxisValues
-{
-    float x;
-    float y;
-    float z;
-};
-
-extern float fHk2BSScaleSC;
-extern AxisValues vHk2BSScaleSC_f;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    const float value = fHk2BSScaleSC;
-    vHk2BSScaleSC_f.x = value;
-    vHk2BSScaleSC_f.y = value;
-    vHk2BSScaleSC_f.z = value;
-}
-}   // namespace f4m_142abf500
-
-// @f4 0x142becfe0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142becff0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142becff0
-
 // @f4 0x142becff0
 // `dynamic atexit destructor for 'CrouchRestrictionTimer''
 namespace f4m_142bed000 {
@@ -3483,17 +2941,6 @@ void CombatBlackboardMemberBase_dtor(void *object);
 
 void destroy_MaintainOptimalRangeRestrictionTimer() { CombatBlackboardMemberBase_dtor(&MaintainOptimalRangeRestrictionTimer_f); }
 }   // namespace f4m_142bed010
-
-// @f4 0x142bed010
-// `dynamic atexit destructor for 'RangedMovementTree''
-namespace f4m_142bed020 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char RangedMovementTree_f;
-void CombatBehaviorTree_dtor(void *object);
-
-void destroy_RangedMovementTree_2() { CombatBehaviorTree_dtor(&RangedMovementTree_f); }
-}   // namespace f4m_142bed020
 
 // @f4 0x142bed020
 // `dynamic atexit destructor for 'StrafeRestrictionTimer''

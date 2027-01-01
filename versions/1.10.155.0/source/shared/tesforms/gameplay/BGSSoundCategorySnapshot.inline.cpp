@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSoundCategorySnapshot.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "shared/formcomponents/tesform.h"
@@ -8,6 +11,13 @@
 #include "shared/tesforms/gameplay/bgssoundcategory.h"
 #include "shared/tesforms/gameplay/bgssoundcategorysnapshot.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned char BSLimit<unsigned char>(unsigned char, unsigned char, unsigned char);
 template void BSSwap<BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage> *>(BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage> *&, BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage> *&);
@@ -79,6 +89,7 @@ template BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaul
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSoundCategory *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSoundCategory *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSoundCategory *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSSoundCategory *const &, float const &);
+template struct Emit<BGSSoundCategory * (BGSSoundCategorySnapshot::CategoryMapTESFileHelper::*)(), &BGSSoundCategorySnapshot::CategoryMapTESFileHelper::QCategoryAsForm>;
 template BGSSoundCategory *const & BSTScatterTableDefaultKVStorage<BGSSoundCategory *, float>::QKey() const;
 template BGSSoundCategory *const & BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BGSSoundCategory *, float, BSTDefaultScatterTable<BGSSoundCategory *, float>>>::QSize() const;

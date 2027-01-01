@@ -29,26 +29,6 @@ extern "C" BGSGamebryoSequenceGeneratorHolderSingleton_14080ae50* BGSGamebryoSeq
 }
 }   // namespace f4m_14080ae50
 
-// @f4 0x14080ae90
-// BGSGamebryoSequenceGeneratorHolderSingleton::~BGSGamebryoSequenceGeneratorHolderSingleton   bgsgamebryosequencegeneratorholdersingleton.cpp:33
-namespace f4m_14080aea0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern unsigned __int64 DAT_145a58618;
-extern void* DAT_142d05838[];
-
-void BGSGamebryoSequenceGeneratorHolderSingleton_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d05838;
-	DAT_145a58618 = 0;
-}
-}   // namespace f4m_14080aea0
-
 // @f4 0x14080aeb0
 // BGSGamebryoSequenceGeneratorHolderSingleton::ActivateSequenceImpl   bgsgamebryosequencegeneratorholdersingleton.cpp:42
 namespace f4m_14080aec0 {

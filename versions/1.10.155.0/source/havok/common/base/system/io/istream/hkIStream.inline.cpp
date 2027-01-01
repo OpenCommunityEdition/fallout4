@@ -5,7 +5,9 @@ class __declspec(dllexport) hkMemoryTrackStreamReader;
 class __declspec(dllexport) hkIstream;
 
 #include "havok/common/base/system/io/istream/hkistream.h"
+#include "havok/common/base/system/io/reader/memory/hkmemorystreamreader.h"
 #include "havok/common/base/system/io/writer/array/hkarraystreamwriter.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 #include "havok/source/common/base/system/io/reader/memory/hkmemorystreamreader.h"
 #include "havok/source/common/base/types/hkrefptr.h"

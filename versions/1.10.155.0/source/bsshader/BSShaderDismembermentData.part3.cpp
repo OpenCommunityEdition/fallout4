@@ -191,58 +191,6 @@ void BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(Object_14283a5c0* 
 }
 }   // namespace f4m_14283a5c0
 
-// @f4 0x14283a5d0
-// <lambda_add382bf29c4d1925a29d0e50b8aa114>::<lambda_add382bf29c4d1925a29d0e50b8aa114>   bsqueuedresourcecollection.h:216
-namespace f4m_14283a5e0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_add382bf_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14283a5e0
-
-// @f4 0x14283a5e0
-// <lambda_add382bf29c4d1925a29d0e50b8aa114>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14283a5f0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_add382bf_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14283a5f0
-
-// @f4 0x14283a670
-// <lambda_b4b30a1e1b88833644f7016e46c74544>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14283a680 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_b4b30a1e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14283a680
-
-// @f4 0x14283a690
-// <lambda_b4b30a1e1b88833644f7016e46c74544>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14283a6a0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_b4b30a1e(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_14283a6a0
-
 // @f4 0x14283a9e0
 // BSDismember::BSShaderDismembermentExtraData::`scalar deleting destructor'
 namespace f4m_14283a9f0 {
@@ -266,18 +214,6 @@ void* BSDismember_BSShaderDismembermentExtraData_scalar_deleting_destructor(void
     return apArg1;
 }
 }   // namespace f4m_14283a9f0
-
-// @f4 0x142b4bdb0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4bdc0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4bdc0
 
 // @f4 0x142b4bdc0
 // `dynamic initializer for 'BSDismember::BSShaderDismembermentExtraData::ms_RTTI''   bsshaderdismembermentdata.cpp:20
@@ -312,16 +248,6 @@ void InitializeDISFixedString()
     atexit_f(destroy_sTag);
 }
 }   // namespace f4m_142b4bdf0
-
-// @f4 0x142c09480
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c09490 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c09490
 
 // @f4 0x142c09490
 // `dynamic atexit destructor for 'BSDismember::BSShaderDismembermentExtraData::sTag''

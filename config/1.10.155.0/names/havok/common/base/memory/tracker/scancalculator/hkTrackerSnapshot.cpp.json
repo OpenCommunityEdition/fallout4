@@ -15,11 +15,6 @@
 "hkMemoryTracker_s_singleton": "?s_singleton@hkMemoryTracker@@1PEAV1@EA"
 },
 "3": {
-"??0hkMemorySnapshot@f4m_141abbcd0@@QEAA@PEAVhkMemoryAllocator@1@@Z": "??0hkMemorySnapshot@@QEAA@PEAVhkMemoryAllocator@@@Z",
-"??0hkMemorySnapshot@f4m_141abbd30@@QEAA@AEBV01@@Z": "??0hkMemorySnapshot@@QEAA@AEBV0@@Z",
-"??0hkTrackerSnapshot@f4m_141abbcd0@@QEAA@PEAVhkMemoryAllocator@1@@Z": "??0hkTrackerSnapshot@@QEAA@PEAVhkMemoryAllocator@@@Z",
-"??0hkTrackerSnapshot@f4m_141abbd30@@QEAA@AEBV01@@Z": "??0hkTrackerSnapshot@@QEAA@AEBV0@@Z",
-"?_append@?$hkArrayBase@UClassAlloc@hkDefaultMemoryTracker@f4m_141abbd30@@@f4m_141abbd30@@QEAAXAEAVhkMemoryAllocator@2@PEBUClassAlloc@hkDefaultMemoryTracker@2@H@Z": "?_append@?$hkArrayBase@UClassAlloc@hkDefaultMemoryTracker@@@@QEAAXAEAVhkMemoryAllocator@@PEBUClassAlloc@hkDefaultMemoryTracker@@H@Z",
 "?arrayBaseSwap_f@f4m_141abbe70@@YAXPEAUSwapItem_141abbe70@1@0@Z": "arrayBaseSwap<hkDefaultMemoryTracker::ClassAlloc>",
 "?atexit_f@f4m_142aeaed0@@YAXP6AXXZ@Z": "atexit",
 "?checkConsistent@hkTrackerSnapshot@f4m_141abba10@@QEBA?AUhkResult@2@XZ": "?checkConsistent@hkTrackerSnapshot@@QEBA?AUhkResult@@XZ",
@@ -28,12 +23,9 @@
 "?destroy_s_malloc@f4m_142bfcb30@@YAXXZ": "`dynamic atexit destructor for 's_malloc''",
 "?findAllocationForClassAllocation@hkTrackerSnapshot@f4m_141abbb80@@QEAAPEBUAllocation@hkMemorySnapshot@2@AEBUClassAlloc@hkDefaultMemoryTracker@2@@Z": "?findAllocationForClassAllocation@hkTrackerSnapshot@@QEAAPEBUAllocation@hkMemorySnapshot@@AEBUClassAlloc@hkDefaultMemoryTracker@@@Z",
 "?hkMemoryAllocator_dtor@f4m_142bfcb30@@YAXPEAX@Z": "??1hkMemoryAllocator@@UEAA@XZ",
-"?hkMemorySnapshot_ctor@f4m_141abbc70@@YAX_K0@Z": "??0hkMemorySnapshot@@QEAA@PEAVhkMemoryAllocator@@@Z",
 "?hkMemorySnapshot_dtor@f4m_141abbdc0@@YAXPEAX@Z": "??1hkMemorySnapshot@@QEAA@XZ",
-"?hkTrackerSnapshot_ctor@f4m_141abbc70@@YAPEA_KPEA_K@Z": "??0hkTrackerSnapshot@@QEAA@XZ",
 "?hkTrackerSnapshot_dtor@f4m_141abbdc0@@YAXPEAUDualBuffer_141abbdc0@1@@Z": "??1hkTrackerSnapshot@@QEAA@XZ",
 "?init_s_malloc@f4m_142aeaed0@@YAXXZ": "`dynamic initializer for 's_malloc''",
-"?s_malloc_f@f4m_141abbc70@@3PAEA": "s_malloc",
 "?s_malloc_f@f4m_142bfcb30@@3DA": "s_malloc",
 "hkArrayUtil_reserve": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z"
 }

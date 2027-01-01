@@ -5,21 +5,32 @@ class __declspec(dllexport) BSPathingAvoidNode;
 class __declspec(dllexport) TESPackage;
 class __declspec(dllexport) BGSPackageDataObjectList;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstarrayptr.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
 #include "shared/ai/bgspackagedataobjectlist.h"
+#include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgsprocedurestayaway.h"
 #include "shared/ai/bgstypeditem.h"
 #include "shared/ai/iaitarget.h"
@@ -27,6 +38,8 @@ class __declspec(dllexport) BGSPackageDataObjectList;
 #include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/package.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &>(unsigned int, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
@@ -37,6 +50,7 @@ template bool IsInArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21
 template AutoRegisterCreator<BGSProcedureStayAway, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
 template BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>::BGSPackageDataTypeCheck();
+template BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::BGSProcedureTyped();
 template BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::BSTArrayConstIterator(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const *);
@@ -47,6 +61,7 @@ template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::
 template AutoRegisterCreator<BGSProcedureStayAway, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>::~BGSPackageDataTypeCheck();
+template BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::~BGSProcedureTyped();
 template BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::~BSTArrayConstIterator();
@@ -74,10 +89,17 @@ template void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(IProc
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSFixedString const & BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>::GetDefaultTypeName() const;
+template bool BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::GetParamRequired(unsigned int) const;
 template BSFixedString const & BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>::GetTypeName() const;
 template bool BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template char const * BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::QExpectedParamName(unsigned int) const;
+template IPackageDataTypeCheck const & BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::QExpectedParamType(unsigned int) const;
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::QExpectedParamTypeName(unsigned int) const;
 template BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList> const * BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>::QInstanceS();
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::QType() const;
 template BSFixedString const & BGSTypedItem<BGSProcedureStayAwayExecState, IProcedureTreeExecState>::QType() const;
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::QTypeS();
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

@@ -400,17 +400,6 @@ uint32_t TypedValue::Setting_DataSize() const
 }
 }   // namespace f4m_141c920e0
 
-// @f4 0x141c92240
-// Setting::IsPrefSetting   setting.cpp:36
-namespace f4m_141c92250 {
-class Setting;
-
-bool Setting_IsPrefSetting(const Setting*)
-{
-    return false;
-}
-}   // namespace f4m_141c92250
-
 // @f4 0x141c92250
 // SettingHandlerMap::`anonymous namespace'::QSettingEventHandlers   setting.cpp:45
 namespace f4m_141c92260 {
@@ -452,40 +441,6 @@ ResourceCache* SettingHandlerMap_QSettingEventHandlers()
     return &mHandlers_f;
 }
 }   // namespace f4m_141c92260
-
-// @f4 0x141c92380
-// BSTHashMapBase<BSTHashMapTraits<Setting const *,void (__cdecl*)(Setting const &),BSTDefaultScatterTable<Setting const *,void (__cdecl*)(Setting const &)> > >::ConditionalRemoveAt<SettingHandlerMap::`a   bsthashmap.h:244
-namespace f4m_141c92390 {
-struct HashTable;
-
-void BSCRC32_GenerateCRC(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_ConditionalRemoveAt(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(hash, key, 0);
-        return BSTScatterTableKernel_ConditionalRemoveAt(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_ConditionalRemoveAt(TableOwner* owner, void* const& key, void*& value)
-{
-    return owner->table.Lookup(key, value);
-}
-}   // namespace f4m_141c92390
 
 // @f4 0x141c923e0
 // BSTScatterTableKernel<BSTScatterTableTraits<Setting const *,void (__cdecl*)(Setting const &),BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<Setting const *>,BSTScatterTableHeapAlloca   bstscattertable.h:606
@@ -548,29 +503,6 @@ bool RmTable_141c923f0::ConditionalRemoveAt(RmEntry_141c923f0* entries, uint32_t
     return removed;
 }
 }   // namespace f4m_141c923f0
-
-// @f4 0x141c924c0
-// BSTScatterTableBase<BSTScatterTableTraits<Setting const *,void (__cdecl*)(Setting const &),BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<Setting const *>,BSTScatterTableHeapAllocato   bstscattertable.h:1167
-namespace f4m_141c924d0 {
-struct Table141c924d0;
-struct Value141c924d0;
-
-struct Map141c924d0 {
-    uint8_t unk00[0x20];
-    Table141c924d0* table;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, const char* key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt(Map141c924d0* map, Table141c924d0* table, uint32_t hash, const char** key, Value141c924d0* value);
-
-// Hashes the key and looks it up in the map's table.
-bool BSTScatterTableBase_ConditionalRemoveAtImpl(Map141c924d0* map, const char** key, Value141c924d0* value)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt(map, map->table, hash, key, value);
-}
-}   // namespace f4m_141c924d0
 
 // @f4 0x142bfe340
 // `SettingHandlerMap::`anonymous namespace'::QSettingEventHandlers'::`2'::`dynamic atexit destructor for 'mHandlers''

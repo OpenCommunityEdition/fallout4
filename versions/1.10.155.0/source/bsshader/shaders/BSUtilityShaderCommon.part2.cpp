@@ -290,15 +290,6 @@ ShaderDefine* BSUtilityShaderMacros_Get(unsigned flags, ShaderDefine* defines)
 }
 }   // namespace f4m_14291b550
 
-// @f4 0x14291b980
-// BSUtilityShaderMacros::GetVertexShaderID   bsutilityshadercommon.cpp:261
-namespace f4m_14291b990 {
-uint32_t BSUtilityShaderMacros_GetVertexShaderID(uint32_t value)
-{
-    return value & 0xf7a5ffdf;
-}
-}   // namespace f4m_14291b990
-
 // @f4 0x14291b990
 // BSUtilityShaderMacros::GetPixelShaderID   bsutilityshadercommon.cpp:315
 namespace f4m_14291b9a0 {
@@ -317,16 +308,6 @@ uint32_t BSUtilityShaderMacros_GetPixelShaderID(uint32_t flags)
     return flags;
 }
 }   // namespace f4m_14291b9a0
-
-// @f4 0x14291b9d0
-// BSUtilityShaderMacros::GetShaderVersion   bsutilityshadercommon.cpp:348
-namespace f4m_14291b9e0 {
-// src: reasoned - constant getter
-int BSUtilityShaderMacros_GetShaderVersion()
-{
-    return 0x25;
-}
-}   // namespace f4m_14291b9e0
 
 // @f4 0x14291b9e0
 // <lambda_e5e578d48b21fe6cc66d561f43c9daed>::operator()   bsutilityshadercommon.cpp:230

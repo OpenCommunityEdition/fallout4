@@ -6,38 +6,6 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e253c0
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_141e253d0 {
-int hkMath_min2(int apArg1, int apArg2)
-{
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141e253d0
-
-// @f4 0x141e25470
-// hknpExternMeshShape::hknpExternMeshShape   hknpexternmeshshape.cpp:50
-namespace f4m_141e25480 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e9bb38[];
-void hknpCompositeShape_ctor(void*, void*, void*);
-void hknpExternMeshShape_init(void*, void*, void*);
-
-void* hknpExternMeshShape_ctor(Object* apArg1, void* apArg2, void* apArg3)
-{
-    hknpCompositeShape_ctor(apArg1, apArg2, apArg3);
-    apArg1->m0 = DAT_142e9bb38;
-    hknpExternMeshShape_init(apArg1, apArg2, apArg3);
-    return apArg1;
-}
-}   // namespace f4m_141e25480
-
 // @f4 0x141e254c0
 // hknpExternMeshShape::hknpExternMeshShape   hknpexternmeshshape.cpp:79
 namespace f4m_141e254d0 {
@@ -210,22 +178,6 @@ void hknpExternMeshShape_calcAabb(uint64_t argument1,uint64_t argument2,uint64_t
   return;
 }
 }   // namespace f4m_141e25630
-
-// @f4 0x141e25660
-// hknpExternMeshShape::calcSize   hknpexternmeshshape.cpp:116
-namespace f4m_141e25670 {
-// hknpExternMeshShape::calcSize returns the size of the shape object.  Only the
-// target's declaration is needed here; the shared include/ has no definition.
-class hknpExternMeshShape {
-public:
-    virtual int calcSize() const;
-};
-
-// src: PC_PDB_2019 0x141e25670
-int hknpExternMeshShape::calcSize() const {
-    return 0x70; // sizeof(hknpExternMeshShape) in the original build
-}
-}   // namespace f4m_141e25670
 
 // @f4 0x141e25820
 // hknpExternMeshShape::buildSurfaceGeometry   hknpexternmeshshape.cpp:200
@@ -404,79 +356,3 @@ void hknpExternMeshShape::init(const hknpExternMeshShapeGeometry* geometry, cons
     m_flags |= FLAGS_EXTERN_MESH_DEFAULTS;
 }
 }   // namespace f4m_141e25980
-
-// @f4 0x141e25a60
-// hknpExternMeshShape::`scalar deleting destructor'
-namespace f4m_141e25a70 {
-// src: PC_PDB_2019 0x141e25a70
-// hknpExternMeshShape's scalar deleting destructor: runs the destructor, then (when asked) returns the object to the thread's
-// Havok heap using its recorded allocation size (or the class size when none was recorded).
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance();
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    uint8_t unk00[0x58];
-    hkMemoryAllocator* m_heap;
-};
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS index)
-
-inline hkMemoryRouter& hkMemoryRouter::getInstance()
-{
-    return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-}
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;
-};
-
-class __declspec(novtable) hknpExternMeshShape : public hkReferencedObject
-{
-public:
-    virtual ~hknpExternMeshShape();
-
-    void operator delete(void* p)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        int size = (b->m_memSizeAndFlags == 0xffff) ? (int)sizeof(hknpExternMeshShape) : b->m_memSizeAndFlags;
-        hkMemoryRouter::getInstance().heap().blockFree(p, size);
-    }
-
-    void* hknpExternMeshShape_scalar_deleting_destructor(unsigned int auiFlags);
-
-    uint8_t unk10[0x70 - 0x10];
-};
-
-// The compiler-generated scalar deleting destructor, written out under the placeholder name.
-void* hknpExternMeshShape::hknpExternMeshShape_scalar_deleting_destructor(unsigned int auiFlags)
-{
-    this->hknpExternMeshShape::~hknpExternMeshShape();
-    if (auiFlags & 1)
-        operator delete(this);
-    return this;
-}
-}   // namespace f4m_141e25a70

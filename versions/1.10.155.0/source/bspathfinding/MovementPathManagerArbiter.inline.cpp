@@ -4,18 +4,22 @@ class __declspec(dllexport) IMovementPathManagerDataTracker;
 class __declspec(dllexport) IMovementQueryPathingState;
 class __declspec(dllexport) IMovementSetGoal;
 class __declspec(dllexport) MovementPathManagerNullTracker;
+class __declspec(dllexport) MovementMessageUpdateRequestImmediate;
 class __declspec(dllexport) IMovementPlannerSetArbitration;
 class __declspec(dllexport) IMovementSetPathFollowing;
 class __declspec(dllexport) BSPathingActorAttributes;
+class __declspec(dllexport) BSPathingRequest;
 struct __declspec(dllexport) MovementUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementUpdateDataSmallDelta;
 struct __declspec(dllexport) IMovementPathManagerAgent;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/bspathingactorattributes.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/imovementplannersetarbitration.h"
@@ -25,6 +29,7 @@ struct __declspec(dllexport) IMovementPathManagerAgent;
 #include "bspathfinding/imovementsetpathfollowing.h"
 #include "bspathfinding/movementagentdatatracker.h"
 #include "bspathfinding/movementarbiter.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessagenewpath.h"
 #include "bspathfinding/movementmessagesetstaticpath.h"

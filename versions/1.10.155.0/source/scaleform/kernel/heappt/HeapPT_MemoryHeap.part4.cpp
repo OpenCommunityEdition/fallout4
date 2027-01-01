@@ -2,29 +2,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x14211fff0
-// Scaleform::MemoryHeapPT::MemoryHeapPT   heappt_memoryheap.cpp:168
-namespace f4m_142120000 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xc0];
-	unsigned __int64 uc8;
-	unsigned __int64 ud0;
-};
-extern void* DAT_142eb9a40[];
-void Scaleform_MemoryHeap_ctor(Object* apThis);
-
-Object* Scaleform_MemoryHeapPT_ctor(Object* apThis)
-{
-	Scaleform_MemoryHeap_ctor(apThis);
-	apThis->pVtable = DAT_142eb9a40;
-	apThis->uc8 = 0;
-	apThis->ud0 = 0;
-	return apThis;
-}
-}   // namespace f4m_142120000
-
 // @f4 0x142120050
 // Scaleform::HeapPT::HeapRoot::`scalar deleting destructor'
 namespace f4m_142120060 {
@@ -116,94 +93,6 @@ void* LookupAndDispatchGlobal(void* /*context*/, uint64_t key, void* arg3, void*
 }
 }   // namespace f4m_142120230
 
-// @f4 0x1421203f0
-// Scaleform::MemoryHeapPT::AllocSysDirect   heappt_memoryheap.cpp:852
-namespace f4m_142120400 {
-extern void* Scaleform_HeapPT_GlobalRoot;
-void HeapPT_HeapRoot_AllocSysDirect(void*);
-
-void Scaleform_MemoryHeapPT_AllocSysDirect()
-{
-    HeapPT_HeapRoot_AllocSysDirect(Scaleform_HeapPT_GlobalRoot);
-}
-}   // namespace f4m_142120400
-
-// @f4 0x142120400
-// Scaleform::MemoryHeapPT::ArenaIsEmpty   heappt_memoryheap.cpp:189
-namespace f4m_142120410 {
-extern void* Scaleform_HeapPT_GlobalRoot;
-void HeapPT_HeapRoot_ArenaIsEmpty(void*);
-
-void Scaleform_MemoryHeapPT_ArenaIsEmpty()
-{
-    HeapPT_HeapRoot_ArenaIsEmpty(Scaleform_HeapPT_GlobalRoot);
-}
-}   // namespace f4m_142120410
-
-// @f4 0x142120420
-// Scaleform::HeapPT::AllocEngine::CheckIntegrity   heappt_allocengine.h:107
-namespace f4m_142120430 {
-struct Item;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// An object with a member at +0x38 and an item pointer at +0x28.  src: reasoned name
-struct Owner {
-    char unknown000[0x28];
-    Item* item;
-    char unknown030[0x8];
-    Member member;
-
-    void HeapPT_AllocEngine_CheckIntegrity();
-};
-
-void HeapPT_FreeBin_CheckIntegrity(Member* member, Item* item);
-
-// Hands the item to the member.
-void Owner::HeapPT_AllocEngine_CheckIntegrity()
-{
-    HeapPT_FreeBin_CheckIntegrity(&member, item);
-}
-}   // namespace f4m_142120430
-
-// @f4 0x142120430
-// Scaleform::MemoryHeap::CleanUpPT   heappt_memoryheap.cpp:86
-namespace f4m_142120440 {
-extern void* Scaleform_HeapPT_GlobalPageTable;
-extern void* Scaleform_HeapPT_GlobalRoot;
-void HeapPT_HeapRoot_dtor(void*);
-void HeapPT_HeapRoot_DestroyAllArenas(void*);
-
-void Scaleform_MemoryHeap_CleanUpPT()
-{
-    if (Scaleform_HeapPT_GlobalPageTable != 0)
-    {
-        if (Scaleform_HeapPT_GlobalRoot != 0)
-        {
-            HeapPT_HeapRoot_DestroyAllArenas(Scaleform_HeapPT_GlobalRoot);
-            Scaleform_HeapPT_GlobalPageTable = 0;
-            HeapPT_HeapRoot_dtor(Scaleform_HeapPT_GlobalRoot);
-            Scaleform_HeapPT_GlobalRoot = 0;
-        }
-    }
-}
-}   // namespace f4m_142120440
-
-// @f4 0x142120480
-// Scaleform::MemoryHeapPT::CreateArena   heappt_memoryheap.cpp:177
-namespace f4m_142120490 {
-extern void* Scaleform_HeapPT_GlobalRoot;
-void HeapPT_HeapRoot_CreateArena(void*);
-
-void Scaleform_MemoryHeapPT_CreateArena()
-{
-    HeapPT_HeapRoot_CreateArena(Scaleform_HeapPT_GlobalRoot);
-}
-}   // namespace f4m_142120490
-
 // @f4 0x142120550
 // Scaleform::MemoryHeap::CreateRootHeapPT   heappt_memoryheap.cpp:105
 namespace f4m_142120560 {
@@ -282,30 +171,6 @@ void *CreateDefaultDisplayHeap() {
   return Scaleform_MemoryHeap_CreateRootHeapPT(&descriptor);
 }
 }   // namespace f4m_142120620
-
-// @f4 0x142120660
-// Scaleform::MemoryHeapPT::DestroyArena   heappt_memoryheap.cpp:183
-namespace f4m_142120670 {
-extern void* Scaleform_HeapPT_GlobalRoot;
-void HeapPT_HeapRoot_DestroyArena(void*);
-
-void Scaleform_MemoryHeapPT_DestroyArena()
-{
-    HeapPT_HeapRoot_DestroyArena(Scaleform_HeapPT_GlobalRoot);
-}
-}   // namespace f4m_142120670
-
-// @f4 0x142120760
-// Scaleform::MemoryHeapPT::FreeSysDirect   heappt_memoryheap.cpp:856
-namespace f4m_142120770 {
-extern void* Scaleform_HeapPT_GlobalRoot;
-void HeapPT_HeapRoot_FreeSysDirect(void*);
-
-void Scaleform_MemoryHeapPT_FreeSysDirect()
-{
-    HeapPT_HeapRoot_FreeSysDirect(Scaleform_HeapPT_GlobalRoot);
-}
-}   // namespace f4m_142120770
 
 // @f4 0x142120770
 // Scaleform::MemoryHeapPT::GetAllocHeap   heappt_memoryheap.cpp:798
@@ -550,17 +415,6 @@ void Scaleform_MemoryHeapPT_SetLimitHandler(void* heap, void* handler)
 }
 }   // namespace f4m_142120fd0
 
-// @f4 0x142121010
-// Scaleform::MemoryHeapPT::SetTracer   heappt_memoryheap.cpp:1006
-namespace f4m_142121020 {
-class DebugText;
-
-// src: RTTI (slot 67 of DebugText's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void Scaleform_MemoryHeapPT_SetTracer(DebugText* object)
-{
-}
-}   // namespace f4m_142121020
-
 // @f4 0x142121020
 // Scaleform::MemoryHeapPT::VisitHeapSegments   heappt_memoryheap.cpp:950
 namespace f4m_142121030 {
@@ -634,149 +488,6 @@ void Owner_142121080::Scaleform_MemoryHeapPT_VisitMem(void* a, uint32_t b)
 }
 }   // namespace f4m_142121080
 
-// @f4 0x1421210d0
-// Scaleform::MemoryHeapPT::VisitRootSegments   heappt_memoryheap.cpp:957
-namespace f4m_1421210e0 {
-extern void* Scaleform_HeapPT_GlobalRoot;
-void HeapPT_HeapRoot_VisitSegments(void*);
-
-void Scaleform_MemoryHeapPT_VisitRootSegments()
-{
-    HeapPT_HeapRoot_VisitSegments(Scaleform_HeapPT_GlobalRoot);
-}
-}   // namespace f4m_1421210e0
-
-// @f4 0x1421210e0
-// Scaleform::MemoryHeapPT::allocMem   heappt_memoryheap.cpp:501
-namespace f4m_1421210f0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xc8];
-	unsigned __int64 uc8;
-};
-
-void HeapPT_AllocEngine_Alloc(unsigned __int64, unsigned __int64, unsigned __int64);
-
-void Scaleform_MemoryHeapPT_allocMem(Object* apThis, void*, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
-{
-	HeapPT_AllocEngine_Alloc(apThis->uc8, auiArg2, auiArg3);
-}
-}   // namespace f4m_1421210f0
-
-// @f4 0x142121100
-// Scaleform::MemoryHeapPT::allocMem   heappt_memoryheap.cpp:460
-namespace f4m_142121110 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xc8];
-	unsigned __int64 uc8;
-};
-
-void HeapPT_AllocEngine_Alloc_2(unsigned __int64, unsigned __int64);
-
-void Scaleform_MemoryHeapPT_allocMem_2(Object* apThis, void*, unsigned __int64 auiArg2)
-{
-	HeapPT_AllocEngine_Alloc_2(apThis->uc8, auiArg2);
-}
-}   // namespace f4m_142121110
-
-// @f4 0x142121110
-// Scaleform::MemoryHeapPT::allocMem   heappt_memoryheap.cpp:427
-namespace f4m_142121120 {
-struct Allocator;
-void* HeapPT_AllocEngine_Alloc(Allocator* a_allocator, size_t a_size, size_t a_alignment);
-
-struct AllocatorOwner
-{
-	void* Scaleform_MemoryHeapPT_allocMem_3(size_t a_size, size_t a_alignment);
-
-	void* unk000;  // 00
-	void* unk008;  // 08
-	void* unk010;  // 10
-	void* unk018;  // 18
-	void* unk020;  // 20
-	void* unk028;  // 28
-	void* unk030;  // 30
-	void* unk038;  // 38
-	void* unk040;  // 40
-	void* unk048;  // 48
-	void* unk050;  // 50
-	void* unk058;  // 58
-	void* unk060;  // 60
-	void* unk068;  // 68
-	void* unk070;  // 70
-	void* unk078;  // 78
-	void* unk080;  // 80
-	void* unk088;  // 88
-	void* unk090;  // 90
-	void* unk098;  // 98
-	void* unk0A0;  // A0
-	void* unk0A8;  // A8
-	void* unk0B0;  // B0
-	void* unk0B8;  // B8
-	void* unk0C0;  // C0
-	Allocator* m_allocator;  // C8
-};
-
-// Allocates through the allocator held at +0xC8 (size and alignment passed on).
-void* AllocatorOwner::Scaleform_MemoryHeapPT_allocMem_3(size_t a_size, size_t a_alignment)
-{
-	return HeapPT_AllocEngine_Alloc(m_allocator, a_size, a_alignment);
-}
-}   // namespace f4m_142121120
-
-// @f4 0x142121120
-// Scaleform::MemoryHeapPT::allocMem   heappt_memoryheap.cpp:392
-namespace f4m_142121130 {
-// Scaleform_MemoryHeapPT_allocMem_4: passes the call on to the object held at +0xC8.
-// src: reasoned (name unknown)
-struct Inner_142121130 {
-    uint64_t unk00;  // 00
-
-    void HeapPT_AllocEngine_Alloc_2();
-};
-
-struct Object_142121130 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    Inner_142121130* inner;  // C8
-
-    void Scaleform_MemoryHeapPT_allocMem_4();
-};
-
-void Object_142121130::Scaleform_MemoryHeapPT_allocMem_4()
-{
-    inner->HeapPT_AllocEngine_Alloc_2();
-}
-}   // namespace f4m_142121130
-
 // @f4 0x1421211c0
 // Scaleform::MemoryHeapPT::destroyItself   heappt_memoryheap.cpp:378
 namespace f4m_1421211d0 {
@@ -812,18 +523,6 @@ extern "C" void Scaleform_MemoryHeapPT_destroyItself(Cls_1421211d0* self)
 }
 }   // namespace f4m_1421211d0
 
-// @f4 0x142121230
-// Scaleform::MemoryHeapPT::dumpMemoryLeaks   heappt_memoryheap.cpp:349
-namespace f4m_142121240 {
-class DebugText;
-
-// src: RTTI (slot 71 of DebugText's vtable); the function's name is not known. It returns false.
-bool Scaleform_MemoryHeapPT_dumpMemoryLeaks(DebugText* object)
-{
-    return false;
-}
-}   // namespace f4m_142121240
-
 // @f4 0x1421212f0
 // Scaleform::SysAllocPaged::initHeapEngine   heappt_memoryheap.cpp:1019
 namespace f4m_142121300 {
@@ -846,37 +545,3 @@ bool Scaleform_SysAllocPaged_initHeapEngine(uint64_t argument1,uint64_t argument
   return value1 != 0;
 }
 }   // namespace f4m_142121300
-
-// @f4 0x1421213f0
-// Scaleform::SysAllocPaged::shutdownHeapEngine   heappt_memoryheap.cpp:1027
-namespace f4m_142121400 {
-extern void* Scaleform_HeapPT_GlobalPageTable;
-extern void* Scaleform_HeapPT_GlobalRoot;
-
-bool Scaleform_MemoryHeap_ReleaseRootHeapPT();
-void HeapPT_HeapRoot_DestroyAllArenas(void* ptr);
-void HeapPT_HeapRoot_dtor(void* ptr);
-
-bool Scaleform_SysAllocPaged_shutdownHeapEngine()
-{
-    bool result = Scaleform_MemoryHeap_ReleaseRootHeapPT();
-    if (Scaleform_HeapPT_GlobalPageTable != 0) {
-        void* ptr = Scaleform_HeapPT_GlobalRoot;
-        if (ptr != 0) {
-            HeapPT_HeapRoot_DestroyAllArenas(ptr);
-            Scaleform_HeapPT_GlobalPageTable = 0;
-            HeapPT_HeapRoot_dtor(Scaleform_HeapPT_GlobalRoot);
-            Scaleform_HeapPT_GlobalRoot = 0;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_142121400
-
-// @f4 0x142121450
-// Scaleform::MemoryHeapPT::ultimateCheck   heappt_memoryheap.cpp:923
-namespace f4m_142121460 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_MemoryHeapPT_ultimateCheck() {
-}
-}   // namespace f4m_142121460

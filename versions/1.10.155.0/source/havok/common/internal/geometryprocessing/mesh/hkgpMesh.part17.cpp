@@ -111,107 +111,6 @@ void quadSinCos_141947120(__m128 inX, __m128& s, __m128& c) {
 }  // namespace hkMath
 }   // namespace f4m_141947120
 
-// @f4 0x141947290
-// hkMath::quadAsin   hkssemathfuncs.inl:1831
-namespace f4m_1419472a0 {
-extern const __m128 hkMath_hkSse_signMask;
-extern const __m128 hkMath_hkSse_piOver2;
-extern const __m128 hkMath_hkSse_floatOne;
-extern const __m128 hkMath_hkSse_floatHalf;
-extern const __m128 linearLimit_f;
-extern const __m128 coeff4_f;
-extern const __m128 coeff3_f;
-extern const __m128 coeff2_f;
-extern const __m128 coeff1_f;
-extern const __m128 coeff0_f;
-
-// src: PC_PDB_2019 0x1419472a0
-__m128 hkMath_quadAsin(const __m128& xx)
-{
-    __m128 signMask = hkMath_hkSse_signMask;
-    __m128 value = xx;
-    __m128 absValue = _mm_andnot_ps(signMask, value);
-    __m128 sign = _mm_and_ps(value, signMask);
-
-    __m128 clamped = _mm_min_ps(hkMath_hkSse_floatOne, absValue);
-    __m128 smallMask = _mm_cmplt_ps(clamped, linearLimit_f);
-    __m128 halfOneMinus = _mm_mul_ps(_mm_sub_ps(hkMath_hkSse_floatOne, clamped), hkMath_hkSse_floatHalf);
-    __m128 root = _mm_sqrt_ps(halfOneMinus);
-    __m128 highMask = _mm_cmplt_ps(hkMath_hkSse_floatHalf, clamped);
-
-    __m128 selX = _mm_or_ps(_mm_and_ps(root, highMask), _mm_andnot_ps(highMask, clamped));
-    __m128 sq = _mm_mul_ps(clamped, clamped);
-    __m128 selX2 = _mm_or_ps(_mm_and_ps(highMask, halfOneMinus), _mm_andnot_ps(highMask, sq));
-
-    __m128 poly = coeff4_f;
-    poly = _mm_add_ps(_mm_mul_ps(poly, selX2), coeff3_f);
-    poly = _mm_add_ps(_mm_mul_ps(poly, selX2), coeff2_f);
-    poly = _mm_add_ps(_mm_mul_ps(poly, selX2), coeff1_f);
-    poly = _mm_add_ps(_mm_mul_ps(poly, selX2), coeff0_f);
-    poly = _mm_mul_ps(poly, selX2);
-    poly = _mm_add_ps(_mm_mul_ps(poly, selX), selX);
-
-    __m128 highResult = _mm_sub_ps(hkMath_hkSse_piOver2, _mm_add_ps(poly, poly));
-    __m128 selected = _mm_or_ps(_mm_and_ps(highResult, highMask), _mm_andnot_ps(highMask, poly));
-    __m128 result = _mm_or_ps(_mm_andnot_ps(smallMask, selected), _mm_and_ps(smallMask, clamped));
-    return _mm_xor_ps(result, sign);
-}
-}   // namespace f4m_1419472a0
-
-// @f4 0x141947390
-// hkMath::quadAcos   hkssemathfuncs.inl:2043
-namespace f4m_1419473a0 {
-extern "C" const __m128 hkMath_hkSse_signMask;
-extern "C" const __m128 hkMath_hkSse_piOver2;
-extern "C" const __m128 hkMath_hkSse_floatOne;
-extern "C" const __m128 hkMath_hkSse_floatHalf;
-extern "C" const __m128 linearLimit_f;
-extern "C" const __m128 coeff4_f;
-extern "C" const __m128 coeff3_f;
-extern "C" const __m128 coeff2_f;
-extern "C" const __m128 coeff1_f;
-extern "C" const __m128 coeff0_f;
-
-namespace hkMath {
-
-// src: PC_PDB_2019 0x1419473a0
-__m128 quadAcos_1419473a0(__m128 xx) {
-    __m128 absx = _mm_andnot_ps(hkMath_hkSse_signMask, xx);
-    __m128 sign = _mm_and_ps(xx, hkMath_hkSse_signMask);
-    __m128 one = hkMath_hkSse_floatOne;
-    absx = _mm_min_ps(one, absx);
-
-    __m128 smallMask = _mm_cmplt_ps(absx, linearLimit_f);
-    __m128 half = hkMath_hkSse_floatHalf;
-    __m128 t = _mm_mul_ps(_mm_sub_ps(one, absx), half);
-    __m128 largeMask = _mm_cmplt_ps(half, absx);
-    __m128 s = _mm_sqrt_ps(t);
-
-    __m128 u = _mm_or_ps(_mm_and_ps(s, largeMask), _mm_andnot_ps(largeMask, absx));
-    __m128 z = _mm_or_ps(_mm_andnot_ps(largeMask, _mm_mul_ps(absx, absx)), _mm_and_ps(largeMask, t));
-
-    __m128 p = _mm_mul_ps(z, coeff4_f);
-    p = _mm_add_ps(p, coeff3_f);
-    p = _mm_mul_ps(p, z);
-    p = _mm_add_ps(p, coeff2_f);
-    p = _mm_mul_ps(p, z);
-    p = _mm_add_ps(p, coeff1_f);
-    p = _mm_mul_ps(p, z);
-    p = _mm_add_ps(p, coeff0_f);
-    p = _mm_mul_ps(p, z);
-    p = _mm_add_ps(_mm_mul_ps(p, u), u);
-
-    __m128 halfPi = hkMath_hkSse_piOver2;
-    __m128 resLarge = _mm_sub_ps(halfPi, _mm_add_ps(p, p));
-    __m128 asinAbs = _mm_or_ps(_mm_and_ps(resLarge, largeMask), _mm_andnot_ps(largeMask, p));
-    asinAbs = _mm_or_ps(_mm_andnot_ps(smallMask, asinAbs), _mm_and_ps(smallMask, absx));
-    __m128 asinVal = _mm_xor_ps(asinAbs, sign);
-    return _mm_sub_ps(halfPi, asinVal);
-}
-
-}  // namespace hkMath
-}   // namespace f4m_1419473a0
-
 // @f4 0x141947940
 // hkgpMesh::~hkgpMesh   hkgpmesh.cpp:495
 namespace f4m_141947950 {
@@ -3988,223 +3887,6 @@ void aabbOverlapsWithEarlyExit_141957870(const void* tree, const hkAabb_14195787
 }
 }   // namespace f4m_141957870
 
-// @f4 0x141957b00
-// hkgpJobQueue::appendJob<hkgpMeshInternals::ConcaveEdgeJob::Handle>   hkgpjobqueue.h:78
-namespace f4m_141957b10 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint8_t DAT_142de1300[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkgpJobQueue_push(uint64_t, uint64_t);
-
-void hkgpJobQueue_appendJob(uint64_t argument1,uint64_t *argument2,uint32_t argument3)
-{
-  int64_t value1;
-  uint64_t *value2;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value2 = (uint64_t *)
-           ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x48));
-  if (value2 != (uint64_t *)0x0) {
-    *(uint32_t *)(value2 + 1) = 0xffffffff;
-    *(uint32_t *)((int64_t)value2 + 0xc) = argument3;
-    *(uint32_t *)(value2 + 3) = 0;
-    *(uint32_t *)((int64_t)value2 + 0x1c) = 0x80000008;
-    value2[2] = (uint64_t)(value2 + 4);
-    *value2 = reinterpret_cast<uint64_t>(DAT_142de1300);
-    value2[8] = *argument2;
-  }
-  hkgpJobQueue_push((uint64_t)(argument1), (uint64_t)(value2));
-  return;
-}
-}   // namespace f4m_141957b10
-
-// @f4 0x141957b90
-// hkgpTopology::Edge<hkgpMeshBase::Edge,hkgpMeshBase::Vertex,hkgpMeshBase::Triangle,hkgpMeshBase::Vertex *>::applyFan<hkgpMesh::CollapseEdgePolicy>   hkgptopology.inl:103
-namespace f4m_141957ba0 {
-// hkgpTopology::Edge<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkgpMeshBase::Vertex*>::applyFan<hkgpMesh::CollapseEdgePolicy>(hkgpMesh::CollapseEdgePolicy&) const
-// src: PC_PDB_2019 0x141957ba0 (function and parameter names)
-// src: PDB 1.10.155 (hkgpMeshBase::Edge, Vertex, Triangle and hkgpMesh::CollapseEdgePolicy: members and layouts; reduced stand-ins, no header of hkgpMesh ships)
-// src: Havok 2013.2.0 SDK, Common/Internal/GeometryProcessing/Topology/hkgpTopology.h, hkgpTopology.inl (hkgpTopology, Edge, applyFan)
-// src: Havok 2013.2.0 SDK, Common/Internal/GeometryProcessing/AbstractMesh/hkgpAbstractMesh.h (hkgpAbstractMeshDefinitions)
-// src: Havok 2014.1.0 SDK, the same files (every line used here reads the same in both SDKs)
-
-class hkgpTopology
-{
-public:
-    static __forceinline hkUlong uid2ulong(void* t, hkUint32 i) { return (*(const hkUlong*)&t) + (hkUlong)i; }
-    template <typename T>
-    static __forceinline void ulong2uid(hkUlong uid, T*& t, hkUint32& i)
-    {
-        i = (hkUint32)(uid & 3);
-        uid = hkClearBits(uid, 3);
-        t = *(T**)&uid;
-    }
-
-    typedef hkUlong Uid;
-
-    static __forceinline Uid packUid(void* t, hkUint32 i) { return uid2ulong(t, i); }
-    template <typename T>
-    static __forceinline void unpackUid(Uid uid, T*& t, hkUint32& i) { ulong2uid(uid, t, i); }
-
-    template <typename EDGE, typename VERTEX, typename TRIANGLE, typename VERTEX_MEMBER = VERTEX*>
-    struct Edge
-    {
-    public:
-        typedef VERTEX tVertex;
-        typedef VERTEX_MEMBER tMVertex;
-        typedef TRIANGLE tTriangle;
-
-    protected:
-        static __forceinline unsigned ip1mod3(unsigned i) { return ((0x09 >> (i << 1)) & 3); }
-        static __forceinline unsigned ip2mod3(unsigned i) { return ((0x12 >> (i << 1)) & 3); }
-
-    public:
-        __forceinline Edge() {}
-        __forceinline Edge(tTriangle* t, unsigned i) : m_triangle(t), m_index(i) {}
-        __forceinline Edge(const Uid& id) { unpackUid(id, m_triangle, m_index); }
-
-        __forceinline EDGE next() const { return (EDGE(m_triangle, ip1mod3(m_index))); }
-        __forceinline EDGE prev() const { return (EDGE(m_triangle, ip2mod3(m_index))); }
-        __forceinline EDGE link() const { return (EDGE(m_triangle->link(m_index))); }
-        __forceinline EDGE turnCcw() const { return (link().next()); }
-        __forceinline EDGE turnCw() const { return (prev().link()); }
-        __forceinline TRIANGLE* triangle() const { return (m_triangle); }
-        __forceinline int index() const { return ((int)m_index); }
-        __forceinline tMVertex& start() const { return (m_triangle->vertex(m_index)); }
-        __forceinline tMVertex& end() const { return (m_triangle->vertex(ip1mod3(m_index))); }
-        __forceinline tMVertex& apex() const { return (m_triangle->vertex(ip2mod3(m_index))); }
-        __forceinline bool isValid() const { return (triangle() != 0); }
-        __forceinline Uid uid() const { return packUid(m_triangle, m_index); }
-        __forceinline EDGE self() const { return (EDGE(m_triangle, m_index)); }
-        __forceinline bool operator==(const EDGE& e) const { return (uid() == e.uid()); }
-        __forceinline bool operator!=(const EDGE& e) const { return (uid() != e.uid()); }
-
-        template <typename FNC>
-        bool applyFan(FNC& fnc) const;
-
-    protected:
-        tTriangle* m_triangle;
-        hkUint32 m_index;
-    };
-};
-
-struct hkgpAbstractMeshDefinitions
-{
-    typedef hkgpTopology::Uid Uid;
-
-    template <typename T, typename BASE>
-    struct List
-    {
-        struct Item : public BASE
-        {
-            __forceinline T* next() const { return (m_next); }
-            __forceinline T* prev() const { return (m_prev); }
-
-        private:
-            T* m_next;
-            T* m_prev;
-        };
-    };
-
-    template <typename VERTEX, typename BASE>
-    struct Vertex : public List<VERTEX, BASE>::Item
-    {
-        typedef typename List<VERTEX, BASE>::Item tBase;
-    };
-
-    template <typename TRIANGLE, typename BASE, typename VERTEX>
-    struct Triangle : public List<TRIANGLE, BASE>::Item
-    {
-        typedef typename List<TRIANGLE, BASE>::Item tBase;
-
-        __forceinline VERTEX vertex(int i) const { return (m_vertices[i]); }
-        __forceinline VERTEX& vertex(int i) { return (m_vertices[i]); }
-        __forceinline Uid link(int i) const { return (m_links[i]); }
-        __forceinline Uid& link(int i) { return (m_links[i]); }
-
-    private:
-        VERTEX m_vertices[3];
-        Uid m_links[3];
-    };};
-
-struct hkgpMeshBase
-{
-    struct Vertex
-    {
-    };
-
-    struct Triangle;
-    struct Edge;
-
-    struct EmptyBase
-    {
-    };
-
-    struct Triangle : public hkgpAbstractMeshDefinitions::Triangle<Triangle, EmptyBase, Vertex*>
-    {
-    };
-
-    struct Edge : public hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex*>
-    {
-        Edge() {}
-        Edge(Triangle* t, unsigned i) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex*>(t, i) {}
-        Edge(const hkgpTopology::Uid& id) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex*>(id) {}
-    };
-};
-
-class hkgpMesh
-{
-public:
-    bool updatePlane(hkgpMeshBase::Triangle* t);
-
-    struct CollapseEdgePolicy
-    {
-        bool operator()(const hkgpMeshBase::Edge& e)
-        {
-            e.start() = m_vertex;
-            if (m_updatePlanes)
-            {
-                m_mesh->updatePlane(e.triangle());
-            }
-            return true;
-        }
-
-        hkgpMesh* m_mesh;
-        hkgpMeshBase::Vertex* m_vertex;
-        bool m_updatePlanes;
-    };
-};
-
-// The SDK's applyFan, the library-template body, for this instance.
-template <>
-template <>
-bool hkgpTopology::Edge<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkgpMeshBase::Vertex*>::applyFan<hkgpMesh::CollapseEdgePolicy>(hkgpMesh::CollapseEdgePolicy& fnc) const
-{
-    hkgpMeshBase::Edge base(self());
-    hkgpMeshBase::Edge curr(base);
-    do
-    {
-        if (fnc(curr))
-            curr = curr.turnCw();
-        else
-            return false;
-    } while (curr.isValid() && (curr != base));
-    if (!curr.isValid())
-    {
-        curr = base.turnCcw();
-        while (curr.isValid())
-        {
-            if (fnc(curr))
-                curr = curr.turnCcw();
-            else
-                return false;
-        }
-    }
-    return true;
-}
-}   // namespace f4m_141957ba0
-
 // @f4 0x141957cf0
 // hkgpTopology::Edge<hkgpMeshBase::Edge,hkgpMeshBase::Vertex,hkgpMeshBase::Triangle,hkgpMeshBase::Vertex *>::applyFan<hkgpMesh::CollapseMetric>   hkgptopology.inl:103
 #pragma push_macro("hkSse_floatHalf")
@@ -4368,98 +4050,6 @@ template bool hkgpMeshBase::Edge::Base::applyFan<hkgpMesh::CollapseMetric>(hkgpM
 }   // namespace f4m_141957d00
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x141958140
-// hkgpTopology::Edge<hkgpMeshBase::Edge,hkgpMeshBase::Vertex,hkgpMeshBase::Triangle,hkgpMeshBase::Vertex *>::applyFan<hkgpMesh::FanEdgeCollector>   hkgptopology.inl:103
-namespace f4m_141958150 {
-namespace hkgpTopology
-{
-    template <typename EDGE, typename VERTEX, typename TRIANGLE, typename VERTEXREF>
-    struct Edge
-    {
-        TRIANGLE* m_triangle;
-        int m_index;
-
-        Edge() {}
-        Edge(TRIANGLE* t, int i) : m_triangle(t), m_index(i) {}
-
-        static int next(int i) { return (9 >> (i << 1)) & 3; }
-        static int prev(int i) { return (18 >> (i << 1)) & 3; }
-
-        hkUlong uid() const { return (hkUlong)m_triangle + (hkUlong)(unsigned)m_index; }
-        bool operator!=(const Edge& o) const { return uid() != o.uid(); }
-        bool isValid() const { return m_triangle != 0; }
-
-        EDGE link() const
-        {
-            EDGE e;
-            const hkUlong l = m_triangle->m_links[m_index];
-            e.m_index = (int)(l & 3);
-            e.m_triangle = (TRIANGLE*)(l & ~(hkUlong)3);
-            return e;
-        }
-        EDGE next() const { return EDGE(m_triangle, next(m_index)); }
-        EDGE prev() const { return EDGE(m_triangle, prev(m_index)); }
-        EDGE turnCw() const { EDGE l = link(); l.m_index = next(l.m_index); return l; }
-        EDGE turnCcw() const { return prev().link(); }
-
-        template <typename FNC>
-        bool applyFan(FNC& fnc) const;
-    };
-}
-
-namespace hkgpMeshBase
-{
-    struct Vertex;
-    struct Triangle;
-    struct Edge : public hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex*>
-    {
-        Edge() {}
-        Edge(Triangle* t, int i) : hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex*>(t, i) {}
-    };
-    struct Triangle
-    {
-        void* pUnknown00;
-        void* pUnknown08;
-        void* pUnknown10;
-        void* pUnknown18;
-        void* pUnknown20;
-        hkUlong m_links[3];
-    };
-}
-
-namespace hkgpMesh
-{
-    struct FanEdgeCollector
-    {
-        hkInplaceArray<hkgpMeshBase::Edge, 16, hkContainerHeapAllocator> m_edges;
-        void operator()(const hkgpMeshBase::Edge& e) { m_edges.pushBack(e); }
-    };
-}
-
-// src: PC_PDB_2019 0x141958150
-template <>
-template <>
-bool hkgpTopology::Edge<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkgpMeshBase::Vertex*>::applyFan<hkgpMesh::FanEdgeCollector>(hkgpMesh::FanEdgeCollector& fnc) const
-{
-    const hkgpMeshBase::Edge base(m_triangle, m_index);
-    hkgpMeshBase::Edge curr = base;
-    do
-    {
-        fnc(curr);
-        curr = curr.turnCcw();
-        if (!curr.isValid())
-        {
-            for (curr = base.turnCw(); curr.isValid(); curr = curr.turnCw())
-            {
-                fnc(curr);
-            }
-            return true;
-        }
-    } while (curr != base);
-    return true;
-}
-}   // namespace f4m_141958150
 
 // @f4 0x1419582c0
 // hkgpTriangulatorBase::EdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator> >::backupBothEdgeData<hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBas   hkgptriangulator.inl:2296
@@ -10594,45 +10184,6 @@ struct hkArray_1419615e0 {
 template struct hkArray_1419615e0<Elem_1419615e0>;
 }   // namespace f4m_1419615e0
 
-// @f4 0x141961630
-// hkArray<hkgpMeshInternals::Segment,hkContainerHeapAllocator>::~hkArray<hkgpMeshInternals::Segment,hkContainerHeapAllocator>   hkarray.inl:533
-namespace f4m_141961640 {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x141961640)
-
-struct hkMemoryAllocator_141961640 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem_141961640 {
-    uint64_t f[18];
-};
-
-template <typename T>
-struct hkArray_141961640 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray_141961640() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator_141961640*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray_141961640<Elem_141961640>;
-}   // namespace f4m_141961640
-
 // @f4 0x141961690
 // hkArray<hkgpMesh::SingleEdge,hkContainerHeapAllocator>::~hkArray<hkgpMesh::SingleEdge,hkContainerHeapAllocator>   hkarray.inl:533
 namespace f4m_1419616a0 {
@@ -11330,89 +10881,6 @@ struct hkArray_1419622d0 {
 template struct hkArray_1419622d0<Elem_1419622d0>;
 }   // namespace f4m_1419622d0
 
-// @f4 0x141962350
-// hkgpJobQueue::IJob::~IJob   hkgpjobqueue.h:25
-namespace f4m_141962360 {
-// src: Havok (hkMemoryAllocator)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-// src: Havok (hkContainerHeapAllocator::s_alloc)
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-// src: Havok (hkArray<T, Allocator>)
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    ~hkArray() { releaseMemory(); }
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-
-    void releaseMemory()
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, getCapacity() * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
-
-// src: Havok (hkInplaceArray<T, N, Allocator>)
-template <class T, unsigned int N, class Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
-
-// src: PC_PDB_2019 (hkgpJobQueue)
-class hkgpJobQueue
-{
-public:
-    // src: PC_PDB_2019 (hkgpJobQueue::IJob)
-    class IJob
-    {
-    public:
-        virtual ~IJob();
-
-        int m_id;                                                               // 08
-        int m_multiplicity;                                                     // 0c
-        hkInplaceArray<int, 8, hkContainerHeapAllocator> m_dependencies;        // 10
-    };
-};
-
-// src: PC_PDB_2019 0x141962360
-hkgpJobQueue::IJob::~IJob()
-{
-}
-}   // namespace f4m_141962360
-
 // @f4 0x1419623c0
 // hkgpMeshInternals::Ring::~Ring
 namespace f4m_1419623d0 {
@@ -11490,23 +10958,6 @@ struct hkArray_141962440 {
 
 template struct hkArray_141962440<Elem_141962440>;
 }   // namespace f4m_141962440
-
-// @f4 0x1419624b0
-// hkgpJobQueue::Box<hkgpMeshInternals::ConcaveEdgeJob::Handle>::operator new   hkgpjobqueue.h:55
-namespace f4m_1419624c0 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkgpJobQueue_Box_op_new(void)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x48));
-  return;
-}
-}   // namespace f4m_1419624c0
 
 // @f4 0x141962530
 // hkArrayBase<hkgpMeshBase::Edge>::operator new   hkarray.h:74
@@ -11804,25 +11255,6 @@ void hkgpMesh_op_new(unsigned long long value)
     data->handler->Handle(static_cast<uint32_t>(value));
 }
 }   // namespace f4m_141962690
-
-// @f4 0x1419626b0
-// hkgpJobQueue::Box<hkgpMeshInternals::ConcaveEdgeJob::Handle>::operator delete   hkgpjobqueue.h:55
-namespace f4m_1419626c0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkgpJobQueue_Box_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x48));
-  }
-  return;
-}
-}   // namespace f4m_1419626c0
 
 // @f4 0x1419626f0
 // hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>::operator delete   hkgptriangulator.h:56
@@ -12712,35 +12144,6 @@ Object* hkgpAbstractMesh_EdgeIterator_op_increment(Object* apArg1)
 }
 }   // namespace f4m_141962f80
 
-// @f4 0x141962fb0
-// hkgpMesh::CollapseEdgePolicy::operator()   hkgpmesh.inl:39
-namespace f4m_141962fc0 {
-void hkgpMesh_updatePlane(void* target, void* source);
-
-struct Source_141962fc0 {
-    void* unk00;        
-    void* value;        
-    uint8_t flag;       
-};
-
-struct Target_141962fc0 {
-    void* array;        
-    int32_t index;      
-};
-
-bool hkgpMesh_CollapseEdgePolicy_op_call(Source_141962fc0* source, Target_141962fc0* target)
-{
-    int64_t index = target->index;
-    void** array = (void**)target->array;
-    array[index + 2] = source->value;
-
-    if (source->flag != 0)
-        hkgpMesh_updatePlane(source->unk00, target->array);
-
-    return true;
-}
-}   // namespace f4m_141962fc0
-
 // @f4 0x141962fe0
 // hkgpMesh::CollapseMetric::operator()   hkgpmesh.inl:134
 namespace f4m_141962ff0 {
@@ -12847,63 +12250,6 @@ bool hkgpMesh::CollapseMetric::operator()(hkgpMeshBase::Edge edge)
 }
 }   // namespace f4m_141962ff0
 
-// @f4 0x1419631f0
-// hkgpMesh::FanEdgeCollector::operator()   hkgpmesh.inl:47
-namespace f4m_141963200 {
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-struct hkContainerHeapAllocator;
-
-namespace hkgpMeshBase
-{
-    struct Edge
-    {
-        uint64_t unk00;
-        uint64_t unk08;
-    };
-}
-
-template <class T, class Allocator>
-class hkInplaceArray
-{
-public:
-    void pushBack(const T& e);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkContainerHeapAllocator& alloc, void* array, int elementSize);
-
-namespace hkgpMesh
-{
-    struct FanEdgeCollector
-    {
-        hkInplaceArray<hkgpMeshBase::Edge, hkContainerHeapAllocator> m_edges;
-
-        bool operator()(const hkgpMeshBase::Edge& e);
-    };
-}
-
-// src: PC_PDB_2019 0x141963200
-bool hkgpMesh::FanEdgeCollector::operator()(const hkgpMeshBase::Edge& e)
-{
-    if (m_edges.m_size == (m_edges.m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil_reserveMore(*(hkContainerHeapAllocator*)hkContainerHeapAllocator_s_alloc, &m_edges, sizeof(hkgpMeshBase::Edge));
-    }
-
-    hkgpMeshBase::Edge* slot = m_edges.m_data + m_edges.m_size;
-    if (slot != 0)
-    {
-        *slot = e;
-    }
-    ++m_edges.m_size;
-    return true;
-}
-}   // namespace f4m_141963200
-
 // @f4 0x141963250
 // hkgpMesh::SortByArea::operator()   hkgpmesh.h:373
 namespace f4m_141963260 {
@@ -12952,34 +12298,6 @@ bool hkgpMesh::SortByArea::operator()(const hkgpMeshBase::Triangle* a, const hkg
     return aa.isGreater(ab);
 }
 }   // namespace f4m_141963260
-
-// @f4 0x141963380
-// hkgpJobQueue::Box<hkgpMeshInternals::ConcaveEdgeJob::Handle>::`scalar deleting destructor'
-namespace f4m_141963390 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkgpJobQueue_IJob_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-void* target_141963390(void* self, uint32_t flags) {
-    hkgpJobQueue_IJob_dtor(self);
-    if ((flags & 1) && self) {
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x48);
-    }
-    return self;
-}
-}   // namespace f4m_141963390
 
 // @f4 0x1419633d0
 // hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>::`scalar deleting destructor'
@@ -13643,43 +12961,6 @@ uint64_t * hkgpMesh_ExternShape_scalar_deleting_destructor(uint64_t *argument1,u
 }
 }   // namespace f4m_141963ad0
 
-// @f4 0x141963b00
-// hkgpMesh::IConvexOverlap::`scalar deleting destructor'
-namespace f4m_141963b10 {
-void op_delete(void *object);
-
-extern void *DAT_142de0eb0;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *hkgpMesh_IConvexOverlap_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142de0eb0;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_141963b10
-
-// @f4 0x141963b30
-// IConvexOverlapImpl::`scalar deleting destructor'
-namespace f4m_141963b40 {
-extern const void* const DAT_142de0eb0[];
-void op_delete(void* storage);
-
-// src: RTTI IConvexOverlapImpl; REASONED destroys the object and conditionally releases its storage.
-void* DeleteIConvexOverlapImpl(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142de0eb0;
-    if (flags & 1) {
-        op_delete(object);
-    }
-    return object;
-}
-}   // namespace f4m_141963b40
-
 // @f4 0x141963b60
 // hkgpMesh::IConvexOverlap::IConvexShape::`scalar deleting destructor'
 namespace f4m_141963b70 {
@@ -13703,23 +12984,6 @@ void* IConvexOverlap_IConvexShape_scalar_deleting_destructor(Object* apArg1, uns
     return apArg1;
 }
 }   // namespace f4m_141963b70
-
-// @f4 0x141963b90
-// hkgpJobQueue::IJob::`scalar deleting destructor'
-namespace f4m_141963ba0 {
-void op_delete(void*);
-void hkgpJobQueue_IJob_dtor(void*, int);
-
-void* hkgpJobQueue_IJob_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    hkgpJobQueue_IJob_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141963ba0
 
 // @f4 0x141963bc0
 // hkgpMeshInternals::Ring::`scalar deleting destructor'
@@ -14338,25 +13602,6 @@ void Array::hkArrayBase_clearAndDeallocate_11(Allocator& allocator) {
     capacity = 0x80000000;
 }
 }   // namespace f4m_1419642d0
-
-// @f4 0x141964320
-// hkArrayBase<hkgpMeshInternals::Segment>::_clearAndDeallocate   hkarray.inl:169
-namespace f4m_141964330 {
-// Clears the count and returns owned storage through the allocator.
-struct MemoryInterface {
- virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
- virtual void returnStorage(void*, int);
-};
-struct Buffer {
- void* storage; int used; int capacityFlags;
- void hkArrayBase_clearAndDeallocate_12(MemoryInterface& memory);
-};
-void Buffer::hkArrayBase_clearAndDeallocate_12(MemoryInterface& memory) {
- used=0;
- if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*144);
- storage=0; capacityFlags=0x80000000;
-}
-}   // namespace f4m_141964330
 
 // @f4 0x141964370
 // hkArrayBase<hkgpMesh::SingleEdge>::_clearAndDeallocate   hkarray.inl:169
@@ -15144,35 +14389,6 @@ extern "C" void hkArrayBase_pushBack_5(FUN_141883ae0_Struct* self, void* param_r
     ++self->size;
 }
 }   // namespace f4m_141964c80
-
-// @f4 0x141964cd0
-// hkArrayBase<hkgpMeshBase::Edge>::_pushBack   hkarray.inl:274
-namespace f4m_141964ce0 {
-extern "C" void hkArrayUtil_reserveMore(void* self, void* param_rdx, uint32_t param_r8);
-
-struct FUN_141883ae0_Struct
-{
-    uint64_t* data;
-    uint32_t size;
-    uint32_t unk0c;
-};
-
-extern "C" void hkArrayBase_pushBack_6(FUN_141883ae0_Struct* self, void* param_rdx, uint64_t* param_r8)
-{
-    uint32_t capacity = self->unk0c & 0x3FFFFFFF;
-    if (self->size == capacity) {
-        hkArrayUtil_reserveMore(param_rdx, self, 0x10);
-    }
-    int64_t index = static_cast<int64_t>(static_cast<int32_t>(self->size));
-    uint64_t* slot = reinterpret_cast<uint64_t*>(
-        reinterpret_cast<uint8_t*>(self->data) + index * 16);
-    if (slot != nullptr) {
-        slot[0] = param_r8[0];
-        slot[1] = param_r8[1];
-    }
-    ++self->size;
-}
-}   // namespace f4m_141964ce0
 
 // @f4 0x141964d30
 // hkArrayBase<hkgpMeshInternals::Segment>::_pushBack   hkarray.inl:274
@@ -18853,39 +18069,6 @@ void hkArray_clearAndDeallocate_11(PhysicsArrayStorage* array) {
     array->capacityAndFlags = INT32_MIN;
 }
 }   // namespace f4m_141967690
-
-// @f4 0x1419676e0
-// hkArray<hkgpMeshInternals::Segment,hkContainerHeapAllocator>::clearAndDeallocate   hkarray.h:343
-namespace f4m_1419676f0 {
-struct _1419676f0_Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void __fastcall Free(void* p, uint32_t bytes) = 0;
-};
-
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct _1419676f0_Arr {
-    void* data;
-    uint32_t size;
-    int32_t capAndFlags;
-
-    // src: reasoned name
-    void Clear();
-};
-
-void _1419676f0_Arr::Clear() {
-    int32_t cap = capAndFlags;
-    size = 0;
-    if (cap >= 0) {
-        ((_1419676f0_Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (uint32_t)(cap & 0x3fffffff) * 0x90);
-    }
-    data = 0;
-    capAndFlags = (int32_t)0x80000000u;
-}
-}   // namespace f4m_1419676f0
 
 // @f4 0x141967740
 // hkArray<hkgpMesh::SingleEdge,hkContainerHeapAllocator>::clearAndDeallocate   hkarray.h:343
@@ -24880,36 +24063,6 @@ void hkArray_141974a10::hkArray_pushBack_5(const Elem_141974a10* value)
     ++size;
 }
 }   // namespace f4m_141974a10
-
-// @f4 0x141974a60
-// hkArray<hkgpMeshBase::Edge,hkContainerHeapAllocator>::pushBack   hkarray.h:345
-namespace f4m_141974a70 {
-struct PairEntry
-{
-    void* object;
-    void* associatedObject;
-};
-
-struct EntryArray
-{
-    PairEntry* entries;
-    int32_t size;
-    uint32_t capacityAndFlags;
-};
-
-struct HeapAllocator;
-extern HeapAllocator hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(HeapAllocator* allocator, EntryArray* array, uint32_t elementSize);
-
-void hkArray_pushBack_6(EntryArray* array, const PairEntry& entry)
-{
-    if (array->size == static_cast<int32_t>(array->capacityAndFlags & 0x3fffffffu))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(PairEntry));
-    new (array->entries + array->size) PairEntry(entry);
-    ++array->size;
-}
-}   // namespace f4m_141974a70
 
 // @f4 0x141974ac0
 // hkArray<hkgpMeshInternals::Segment,hkContainerHeapAllocator>::pushBack   hkarray.h:345

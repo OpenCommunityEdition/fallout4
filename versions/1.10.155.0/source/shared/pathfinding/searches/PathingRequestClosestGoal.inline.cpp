@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathingRequestClosestGoal.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSPathingGoal;
 class __declspec(dllexport) BSPathingStart;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
@@ -16,6 +18,7 @@ class __declspec(dllexport) BSPathingStart;
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -89,4 +92,5 @@ template BSTArrayConstIterator<BSPathingLocation> BSTArray<BSPathingLocation, BS
 template bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::CopyTo<BSPathingLocation, BSTArrayHeapAllocator>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &) const;
 template bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocation, BSTArrayHeapAllocator>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &) const;
 template bool BSTSmartPointer<PathingRequestClosestGoal, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template BSPathingRequest * BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>::Create() const;
 #endif

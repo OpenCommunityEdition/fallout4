@@ -10,6 +10,27 @@ NiRotKeyautoloader::NiRotKeyautoloader() {
     NiRotKeyautoloaderresult = NiRotKey::RegisterLoader();
 }
 
+int NiRotKey::RegisterLoader() {
+    static bool bRegistered = false;
+    if (bRegistered)
+        return 0;
+    bRegistered = true;
+    ms_loaders[12] = CreateFromStream;
+    ms_keysizes[12] = 20;
+    ms_saves[12] = SaveToStream;
+    ms_curves[12] = 0;
+    ms_copies[12] = Copy;
+    ms_interpd1s[12] = 0;
+    ms_arrays[12] = CreateArray;
+    ms_interpd2s[12] = 0;
+    ms_deletes[12] = DeleteArray;
+    ms_inserts[12] = 0;
+    ms_interps[12] = Interpolate;
+    ms_equals[12] = Equal;
+    ms_fillderived[12] = FillDerivedVals;
+    return 1;
+}
+
 void NiRotKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, NiAnimationKey::KeyType eType) {
     ms_interps[eType + eContent * 3 * 2] = Interpolate;
     ms_curves[eType + eContent * 3 * 2] = 0;
@@ -29,4 +50,9 @@ NiAnimationKey *NiRotKey::CreateFromStream(NiStream &, unsigned int) {
 }
 
 void NiRotKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
+}
+
+void NiRotKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
+    NiAnimationKey::SaveBinary(stream, pkKey);
+    static_cast<NiRotKey *>(pkKey)->m_quat.SaveBinary(stream);
 }

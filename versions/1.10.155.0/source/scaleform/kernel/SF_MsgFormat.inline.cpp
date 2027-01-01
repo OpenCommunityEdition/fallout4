@@ -5,7 +5,11 @@ namespace Scaleform { struct __declspec(dllexport) MemPoolImmediateFree; }
 namespace Scaleform { class __declspec(dllexport) FmtResource; }
 namespace Scaleform { class __declspec(dllexport) MsgFormat; }
 namespace Scaleform { class __declspec(dllexport) Locale; }
+namespace Scaleform { class __declspec(dllexport) NumericBase; }
+namespace Scaleform { class __declspec(dllexport) DoubleFormatter; }
+namespace Scaleform { class __declspec(dllexport) LongFormatter; }
 
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"

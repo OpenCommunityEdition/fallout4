@@ -25,31 +25,6 @@ bool Render_D3D1x_IsD3DFormatMipGenCompatible(int a_code)
 }
 }   // namespace f4m_1421442b0
 
-// @f4 0x142144320
-// Scaleform::Render::D3D1x::IsD3DFormatRescaleCompatible   d3d1x_texture.cpp:99
-namespace f4m_142144330 {
-// addr: 0x142144330
-// src: reasoned from disassembly
-
-bool Render_D3D1x_IsD3DFormatRescaleCompatible(int key, int* first, int* second)
-{
-    switch (key)
-    {
-    case 0x1c:
-    case 0x57:
-        *first = 1;
-        *second = 2;
-        return true;
-    case 0x41:
-        *first = 9;
-        *second = 4;
-        return true;
-    default:
-        return false;
-    }
-}
-}   // namespace f4m_142144330
-
 // @f4 0x142144970
 // Scaleform::Render::D3D1x::Texture::ReleaseHWTextures   d3d1x_texture.cpp:350
 namespace f4m_142144980 {

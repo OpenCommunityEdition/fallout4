@@ -2,7 +2,6 @@
 "2": {
 "?BSCRC32_GenerateCRC@f4m_14108a550@@YAPEAIPEAIPEBDPEAX2@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?CombatObjectBase_GenerateClassType@f4m_14108a550@@YAIPEBD@Z": "?GenerateClassType@CombatObjectBase@@SAIPEBD@Z",
-"?CombatObjectBase_dtor@f4m_14108a530@@YAXPEAUObj@1@@Z": "??1CombatObjectBase@@UEAA@XZ",
 "?CombatObjectSaveLoadManager_pInstance@f4m_14108b010@@3PEAVCombatObjectSaveLoadManager@1@EA": "?pInstance@CombatObjectSaveLoadManager@@1PEAV1@EA",
 "?CombatObjectSaveLoadManager_pInstance@f4m_14108b190@@3PEAVCombatObjectSaveLoadManager@1@EA": "?pInstance@CombatObjectSaveLoadManager@@1PEAV1@EA",
 "?CombatObjectSaveLoadManager_pInstance@f4m_14108b4e0@@3PEAVCombatObjectSaveLoadManager@1@EA": "?pInstance@CombatObjectSaveLoadManager@@1PEAV1@EA",

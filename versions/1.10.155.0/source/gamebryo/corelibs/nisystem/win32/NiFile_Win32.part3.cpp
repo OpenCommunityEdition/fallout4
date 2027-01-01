@@ -241,50 +241,6 @@ extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
 }
 }   // namespace f4m_141b3ec60
 
-// @f4 0x141b3ec90
-// NiFile::NiFile   nifile_win32.cpp:44
-namespace f4m_141b3eca0 {
-struct Object;
-
-struct Member38_Object
-{
-	char data[0x10];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	Member38_Object k38;
-	unsigned int u48;
-	unsigned char u4c;
-};
-
-extern void* DAT_142e0f0c8[];
-void NiBinaryStream_ctor();
-void BSSystemFile_ctor(void*);
-
-Object* NiFile_ctor(Object* apThis)
-{
-	NiBinaryStream_ctor();
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->pVtable = DAT_142e0f0c8;
-	apThis->u30 = 0;
-	BSSystemFile_ctor(&apThis->k38);
-	apThis->u48 = 0;
-	apThis->u4c = 0;
-	return apThis;
-}
-}   // namespace f4m_141b3eca0
-
 // @f4 0x141b3ecf0
 // NiFile::Flush   nifile_win32.cpp:337
 namespace f4m_141b3ed00 {
@@ -350,27 +306,3 @@ uint64_t NiFile_DiskWrite(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     return value5;
 }
 }   // namespace f4m_141b3ed80
-
-// @f4 0x141b3edd0
-// NiFile::DefaultDirectoryExistsFunc   nifile_win32.cpp:422
-namespace f4m_141b3ede0 {
-void BSSystemDir_ctor(void* info, void* path);
-void BSSystemDir_dtor(void* info);
-
-// src: reasoned; a file information block with its error code at +0x254
-struct FileInfo_141b3ede0 {
-    char data[0x254];
-    int error;          // 254
-    char rest[4];
-};
-
-// src: reasoned; true when the file information for the path loads without an error. Name unknown.
-bool NiFile_DefaultDirectoryExistsFunc(void* path)
-{
-    FileInfo_141b3ede0 info;
-    BSSystemDir_ctor(&info, path);
-    int error = info.error;
-    BSSystemDir_dtor(&info);
-    return error == 0;
-}
-}   // namespace f4m_141b3ede0

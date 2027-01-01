@@ -3,18 +3,30 @@
 namespace BGSCharacterTint { class __declspec(dllexport) Entry; }
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Entry; } }
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Group; } }
+namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Mask; } }
+namespace BGSCharacterTint { class __declspec(dllexport) MaskEntry; }
+namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Palette; } }
+namespace BGSCharacterTint { class __declspec(dllexport) PaletteEntry; }
+namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) TextureSet; } }
+namespace BGSCharacterTint { class __declspec(dllexport) TextureSetEntry; }
 namespace BGSCharacterTint { class __declspec(dllexport) Entries; }
 class __declspec(dllexport) BGSColorForm;
-namespace BGSCharacterTint { class __declspec(dllexport) PaletteEntry; }
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"

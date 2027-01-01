@@ -5,24 +5,6 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x14192a680
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_14192a690 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_14192a690
-
 // @f4 0x14192a6b0
 // hkpLimitedHingeConstraintData::Atoms::Atoms   hkplimitedhingeconstraintdata.cpp:59
 namespace f4m_14192a6c0 {
@@ -280,20 +262,6 @@ void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t argument1,uint64_t *a
 }
 }   // namespace f4m_14192ad30
 
-// @f4 0x14192ad60
-// hkpLimitedHingeConstraintData::getType   hkplimitedhingeconstraintdata.cpp:214
-namespace f4m_14192ad70 {
-struct Obj_14192ad70
-{
-    int hkpLimitedHingeConstraintData_getType();
-};
-
-int Obj_14192ad70::hkpLimitedHingeConstraintData_getType()
-{
-    return 2;
-}
-}   // namespace f4m_14192ad70
-
 // @f4 0x14192ad70
 // hkpLimitedHingeConstraintData::isValid   hkplimitedhingeconstraintdata.cpp:197
 #pragma push_macro("HK_FORCE_INLINE")
@@ -493,91 +461,6 @@ hkBool hkpLimitedHingeConstraintData::isValid() const
 #pragma pop_macro("HK_FORCE_INLINE")
 #pragma pop_macro("HK_OFFSET_OF")
 
-// @f4 0x14192ae10
-// hkpLimitedHingeConstraintData::getConstraintInfo   hkplimitedhingeconstraintdata.cpp:184
-namespace f4m_14192ae20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpLimitedHingeConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x108, apArg2);
-}
-}   // namespace f4m_14192ae20
-
-// @f4 0x14192ae30
-// hkpLimitedHingeConstraintData::setBreachImpulse   hkplimitedhingeconstraintdata.cpp:130
-namespace f4m_14192ae40 {
-// src: PC_PDB_2019 0x14192ae40
-// hkpLimitedHingeConstraintData: layout from the PDB (size 0x130), base hkpConstraintData at 0,
-// m_atoms at +0x20. The stored field lives at +0x120.
-struct hkpLimitedHingeConstraintData {
-    char pad00[0x120];
-    float m_breachImpulse;   // +0x120
-};
-
-void hkpLimitedHingeConstraintData_setBreachImpulse(hkpLimitedHingeConstraintData* self, float value) {
-    self->m_breachImpulse = value;
-}
-}   // namespace f4m_14192ae40
-
-// @f4 0x14192ae40
-// hkpLimitedHingeConstraintData::getBreachImpulse   hkplimitedhingeconstraintdata.cpp:135
-namespace f4m_14192ae50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x120];
-    float m120; // +0x120
-};
-
-
-float hkpLimitedHingeConstraintData_getBreachImpulse(Object* apArg1)
-{
-    return apArg1->m120;
-}
-}   // namespace f4m_14192ae50
-
-// @f4 0x14192ae50
-// hkpLimitedHingeConstraintData::setBodyToNotify   hkplimitedhingeconstraintdata.cpp:140
-namespace f4m_14192ae60 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct hkpLimitedHingeConstraintData
-{
-    uint8_t unknown000[0x11b];
-    uint8_t bodyToNotify;
-};
-
-void hkpLimitedHingeConstraintData_setBodyToNotify(hkpLimitedHingeConstraintData* object, int bodyIndex)
-{
-    object->bodyToNotify = (uint8_t)(1 << bodyIndex);
-}
-}   // namespace f4m_14192ae60
-
-// @f4 0x14192ae70
-// hkpLimitedHingeConstraintData::getNotifiedBodyIndex   hkplimitedhingeconstraintdata.cpp:148
-namespace f4m_14192ae80 {
-struct Object_14192ae80
-{
-    uint8_t unk00[0x11b];   
-    uint8_t flags;          
-};
-
-uint32_t hkpLimitedHingeConstraintData_getNotifiedBodyIndex(Object_14192ae80* object)
-{
-    return object->flags >> 1;
-}
-}   // namespace f4m_14192ae80
-
 // @f4 0x14192ae80
 // hkpLimitedHingeConstraintData::setSolvingMethod   hkplimitedhingeconstraintdata.cpp:222
 namespace f4m_14192ae90 {
@@ -684,25 +567,6 @@ hkResult hkpLimitedHingeConstraintData::setInertiaStabilizationFactor(float iner
     return result;
 }
 }   // namespace f4m_14192aee0
-
-// @f4 0x14192af20
-// hkpLimitedHingeConstraintData::getRuntimeInfo   hkplimitedhingeconstraintdata.cpp:189
-namespace f4m_14192af30 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-void hkpLimitedHingeConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
-{
-    apArg3->m4 = 0xa;
-    apArg3->m0 = 0x60;
-}
-}   // namespace f4m_14192af30
 
 // @f4 0x14192af70
 // hkpLimitedHingeConstraintData::Atoms::Atoms   hkplimitedhingeconstraintdata.h:66

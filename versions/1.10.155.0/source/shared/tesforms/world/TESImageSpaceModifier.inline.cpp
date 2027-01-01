@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiAnimationKey;
 class __declspec(dllexport) NiColorData;
-class __declspec(dllexport) NiFloatData;
 class __declspec(dllexport) NiColorKey;
+class __declspec(dllexport) NiFloatData;
 class __declspec(dllexport) NiFloatKey;
+class __declspec(dllexport) NiLinColorKey;
+class __declspec(dllexport) NiLinFloatKey;
 class __declspec(dllexport) NiColorA;
+class __declspec(dllexport) TESImageSpaceModifier;
 class __declspec(dllexport) ImageSpaceManager;
 
 #include "bsshader/imagespacemanager.h"
@@ -16,6 +19,8 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "gamebryo/corelibs/nianimation/nifloatdata.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nifloatkey.h"
+#include "gamebryo/corelibs/nianimation/nilincolorkey.h"
+#include "gamebryo/corelibs/nianimation/nilinfloatkey.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesform.h"

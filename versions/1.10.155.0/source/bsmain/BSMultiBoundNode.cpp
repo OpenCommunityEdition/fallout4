@@ -1,10 +1,88 @@
+#include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundnode.h"
+#include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsmultiboundshape.h"
+#include "bsmain/bsninode.h"
 #include "bsmain/bsocclusionshape.h"
+#include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+BSMultiBoundNode::BSMultiBoundNode() {
+    spMultiBound = 0;
+    CullingMode = BSCullingProcess::BSCP_CULL_NORMAL;
+    fLastAccumTime = 0.0f;
+}
+
+BSMultiBoundNode *BSMultiBoundNode::IsMultiBoundNode() {
+    return this;
+}
+
+void BSMultiBoundNode::UpdateUpwardPass(NiUpdateData &arData) {
+    NiNode::UpdateUpwardPass(arData);
+    UpdateWorldBound();
+}
+
+BSMultiBoundRoom *BSMultiBoundNode::GetMultiBoundRoom() {
+    return 0;
+}
+
+BSMultiBoundNode::BSMultiBoundNode(NiNode *apNode) : BSNiNode(apNode, true) {
+    spMultiBound = 0;
+    CullingMode = BSCullingProcess::BSCP_CULL_NORMAL;
+    fLastAccumTime = 0.0f;
+}
+
+void BSMultiBoundNode::CopyMembers(BSMultiBoundNode *pDest, NiCloningProcess &arCloneData) {
+    BSNiNode::CopyMembers(pDest, arCloneData);
+    NiObject *pCreateClone = spMultiBound->CreateClone(arCloneData);
+    pDest->spMultiBound = static_cast<BSMultiBound *>(pCreateClone);
+    pDest->CullingMode = CullingMode;
+}
+
+void BSMultiBoundNode::LinkObject(NiStream &arStream) {
+    NiNode::LinkObject(arStream);
+    NiObject *pObjectFromLinkID = arStream.GetObjectFromLinkID();
+    spMultiBound = static_cast<BSMultiBound *>(pObjectFromLinkID);
+}
+
+bool BSMultiBoundNode::RegisterStreamables(NiStream &arStream) {
+    if (!NiNode::RegisterStreamables(arStream))
+        return false;
+    spMultiBound->RegisterStreamables(arStream);
+    return true;
+}
+
+bool BSMultiBoundNode::IsEqual(NiObject *apObject) {
+    NiNode::IsEqual(apObject);
+    return (spMultiBound == static_cast<BSMultiBoundNode *>(apObject)->spMultiBound) ? true : false;
+}
+
+namespace CreateNS_BSMultiBoundNode {
+
+NiObject *Create() {
+    return BSMultiBoundNode::CreateObject();
+}
+
+}  // namespace CreateNS_BSMultiBoundNode
 
 bool BSMultiBoundNode::VisibleAgainstActiveOccluders(NiPoint3 &akViewPoint, NiCullingProcess &akCuller, BSOcclusionShape *apOccluder) {
     return spMultiBound->QShape()->VisibleAgainstActiveOccluders(akViewPoint, akCuller, apOccluder);
+}
+
+bool BSMultiBoundNode::QPointWithin(const NiPoint3 &aPoint) {
+    return spMultiBound->GetPointWithin(aPoint);
+}
+
+BSMultiBoundShape::BSMBIntersectResult BSMultiBoundNode::CheckBound(const NiBound &aTargetBound) {
+    return spMultiBound->QShape()->CheckBound(aTargetBound);
+}
+
+BSMultiBoundShape::BSMBIntersectResult BSMultiBoundNode::CheckBound(const BSMultiBound &aTargetBound) {
+    return spMultiBound->QShape()->CheckBound(aTargetBound);
 }

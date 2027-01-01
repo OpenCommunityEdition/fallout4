@@ -466,64 +466,6 @@ bool CanTunnel_f(void* key)
 }
 }   // namespace f4m_1409bab60
 
-// @f4 0x1409baba0
-// <lambda_8f3d73ded68c4f137128d1836facf3ba>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409babb0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_8f3d73de_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409babb0
-
-// @f4 0x1409bacb0
-// <lambda_1c5463366a572c3342dee93fa74a9f9d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409bacc0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_1c546336_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1409bacc0
-
-// @f4 0x1409bacd0
-// <lambda_1c5463366a572c3342dee93fa74a9f9d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409bace0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_1c546336(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_1409bace0
-
 // @f4 0x1409baf20
 // CombatBlackboard::GetValue<AITimer>   combatblackboard.inl:89
 namespace f4m_1409baf30 {
@@ -1322,18 +1264,6 @@ uint32_t Object_1409bbbb0::BSPathingNode_IsWaypointNode() const
 }
 }   // namespace f4m_1409bbbb0
 
-// @f4 0x142a73580
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a73590 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_3;
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a73590
-
 // @f4 0x142a735d0
 // `dynamic initializer for 'CombatTunnelPathRestrictTimerKey''   combattunnelpath.cpp:45
 namespace f4m_142a735e0 {
@@ -1366,19 +1296,6 @@ int init_CombatTunnelPathRestrictTimerKey() {
 }
 }   // namespace f4m_142a735e0
 
-// @f4 0x142a736a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a736b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a736b0
-
 // @f4 0x142a73720
 // `anonymous namespace'::`dynamic initializer for 'registerCombatTunnelPathController''   combattunnelpath.cpp:50
 namespace f4m_142a73730 {
@@ -1393,48 +1310,6 @@ void init_registerCombatTunnelPathController()
     atexit_f(destroy_registerCombatTunnelPathController);
 }
 }   // namespace f4m_142a73730
-
-// @f4 0x142a73740
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a73750 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a5d164;
-extern float DAT_145a5d168;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a5d164 = fBS2HkScaleSC_f;
-	DAT_145a5d168 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a73750
-
-// @f4 0x142a73770
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a73780 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a5d154;
-extern float DAT_145a5d158;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a5d154 = fHk2BSScaleSC;
-	DAT_145a5d158 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a73780
-
-// @f4 0x142bc5ee0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bc5ef0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bc5ef0
 
 // @f4 0x142bc5ef0
 // `dynamic atexit destructor for 'CombatTunnelPathRestrictTimerKey''

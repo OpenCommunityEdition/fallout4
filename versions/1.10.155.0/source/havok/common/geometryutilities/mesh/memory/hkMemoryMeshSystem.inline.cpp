@@ -9,7 +9,9 @@ class __declspec(dllexport) hkMeshSystem;
 
 #ifdef BETAVERSION
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/geometryutilities/mesh/hkmeshbody.h"
 #include "havok/common/geometryutilities/mesh/hkmeshsystem.h"
 #include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"

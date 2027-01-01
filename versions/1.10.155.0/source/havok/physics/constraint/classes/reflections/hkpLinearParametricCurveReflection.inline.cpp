@@ -4,5 +4,6 @@ class __declspec(dllexport) hkpLinearParametricCurve;
 class __declspec(dllexport) hkpParametricCurve;
 
 #include "havok/physics/constraint/data/pointtopath/hkplinearparametriccurve.h"
+#include "havok/physics/constraint/data/pointtopath/hkpparametriccurve.h"
 #include "havok/source/physics/constraint/data/pointtopath/hkpparametriccurve.h"
 

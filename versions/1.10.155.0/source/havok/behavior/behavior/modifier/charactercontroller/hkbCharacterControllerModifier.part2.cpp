@@ -121,63 +121,6 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier(const hkbCharacte
 }
 }   // namespace f4m_141ecdae0
 
-// @f4 0x141ecdb50
-// hkbCharacterControllerModifier::activate   hkbcharactercontrollermodifier.cpp:57
-namespace f4m_141ecdb60 {
-typedef void (*Callback1V)(uint64_t);
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint64_t hkbContext_getPhysicsInterface(uint64_t);
-
-void hkbCharacterControllerModifier_activate(int64_t argument1,uint64_t argument2)
-{
-  int64_t *value1;
-
-  value1 = (int64_t *)hkbContext_getPhysicsInterface((uint64_t)(argument2));
-  if (value1 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(value1[2] + 0x20)))((uint64_t)(value1 + 2));
-    ((Callback2V)(*(uint64_t *)(*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(argument1 + 0x90));
-    ((Callback1V)(*(uint64_t *)(value1[2] + 0x28)))((uint64_t)(value1 + 2));
-  }
-  *(uint8_t *)(argument1 + 0xa0) = 0;
-  return;
-}
-}   // namespace f4m_141ecdb60
-
-// @f4 0x141ecdbc0
-// hkbCharacterControllerModifier::update   hkbcharactercontrollermodifier.cpp:75
-namespace f4m_141ecdbd0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x50];
-    void* m50; // +0x50
-};
-
-struct Object3
-{
-    uint8_t pad0[0x85];
-    unsigned char m85; // +0x85
-};
-
-unsigned char hkbCharacterControllerDriver_isSupported(void*, Object*);
-
-void hkbCharacterControllerModifier_update(Object3* apArg1, Object* apArg2)
-{
-    if (apArg2->m0->m50 != 0)
-    {
-        apArg1->m85 = hkbCharacterControllerDriver_isSupported(apArg2->m0->m50, apArg2);
-    }
-}
-}   // namespace f4m_141ecdbd0
-
 // @f4 0x141ecdbf0
 // hkbCharacterControllerModifier::cloneNode   hkbcharactercontrollermodifier.cpp:52
 namespace f4m_141ecdc00 {

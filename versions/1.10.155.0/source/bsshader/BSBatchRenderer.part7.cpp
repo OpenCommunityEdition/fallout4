@@ -1139,22 +1139,6 @@ void BSBatchRenderer_RenderPassInstanceGroup(Object* self, uint32_t arg2)
 }
 }   // namespace f4m_14287f9f0
 
-// @f4 0x14287fad0
-// BSBatchRenderer::InitSDM   bsbatchrenderer.cpp:102
-namespace f4m_14287fae0 {
-extern int BSBatchRenderer_uiLastPass;
-extern void* BSBatchRenderer_pLastShader;
-extern void* BSBatchRenderer_pLastMaterial;
-
-int BSBatchRenderer_InitSDM()
-{
-    BSBatchRenderer_pLastShader = 0;
-    BSBatchRenderer_uiLastPass = 0;
-    BSBatchRenderer_pLastMaterial = 0;
-    return 0;
-}
-}   // namespace f4m_14287fae0
-
 // @f4 0x14287faf0
 // BSBatchRenderer::BeginPass   bsbatchrenderer.cpp:925
 namespace f4m_14287fb00 {
@@ -1189,43 +1173,6 @@ void BSBatchRenderer_BeginPass(uint32_t id, Target_14287fb00* target) {
     }
 }
 }   // namespace f4m_14287fb00
-
-// @f4 0x14287fba0
-// BSBatchRenderer::EndPass   bsbatchrenderer.cpp:957
-namespace f4m_14287fbb0 {
-uint64_t BSGraphics_Renderer_PopDebugMarker(uint64_t);
-class DispatchInterface14287fbb0_19 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern uint64_t BSBatchRenderer_pLastShader;
-extern uint8_t BSBatchRenderer_bPIXEventStarted;
-extern uint32_t BSBatchRenderer_uiLastPass;
-extern uint64_t BSBatchRenderer_pLastMaterial;
-extern unsigned char BSGraphics_gRenderer[];
-
-uint32_t BSBatchRenderer_EndPass()
-{
-    const uint64_t value41 = BSBatchRenderer_pLastShader;
-    if (!(value41 == 0)) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value41);
-        const uint32_t value191 = BSBatchRenderer_uiLastPass;
-        reinterpret_cast<DispatchInterface14287fbb0_19*>(value41)->Invoke(value191);
-    }
-    const uint8_t value281 = BSBatchRenderer_bPIXEventStarted;
-    if (!(value281 == 0)) {
-        BSGraphics_Renderer_PopDebugMarker(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
-    }
-    BSBatchRenderer_pLastShader = static_cast<uint64_t>(0);
-    BSBatchRenderer_uiLastPass = 0;
-    BSBatchRenderer_pLastMaterial = static_cast<uint64_t>(0);
-    return 0;
-}
-}   // namespace f4m_14287fbb0
 
 // @f4 0x14287fc00
 // BSBatchRenderer::QPassesWithinRange   bsbatchrenderer.cpp:985
@@ -1274,100 +1221,6 @@ bool Table_14287fc10::BSBatchRenderer_QPassesWithinRange(int index, uint32_t lo,
     return found;
 }
 }   // namespace f4m_14287fc10
-
-// @f4 0x14287fd10
-// BSBatchRenderer::RenderPassImmediately_Skinned   bsbatchrenderer.cpp:897
-namespace f4m_14287fd20 {
-// Stand-in for the engine object the class forwards its work to.
-class SceneObject {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38(void* owner);
-    virtual void Unk40(void* owner);
-};
-
-// The object that owns the scene object and the two context pointers.
-class SceneObjectOwner {
-public:
-    void BSBatchRenderer_RenderPassImmediately_Skinned(bool flag);
-
-    void* unk00;           // 0x00
-    SceneObject* object;   // 0x08
-    void* context;         // 0x10
-    void* state;           // 0x18
-};
-
-extern SceneObject* BSSkyShader_pInstance;
-
-void BSShader_InvalidateSkinInstance();
-void* BSRenderPass_GetAlphaProperty(void* owner);
-void BSShader_SetupGeometryAlphaBlending(void* object, void* key, void* value);
-void BSShader_FlushBoneMatrices(void* object, void* state);
-void BSBatchRenderer_Draw(void* owner);
-
-void SceneObjectOwner::BSBatchRenderer_RenderPassImmediately_Skinned(bool flag)
-{
-    void* state = this->state;
-    SceneObject* object = this->object;
-
-    BSShader_InvalidateSkinInstance();
-    if (object != BSSkyShader_pInstance && flag) {
-        BSShader_SetupGeometryAlphaBlending(object, BSRenderPass_GetAlphaProperty(this), this->context);
-    }
-    object->Unk38(this);
-    BSShader_FlushBoneMatrices(object, state);
-    BSBatchRenderer_Draw(this);
-    object->Unk40(this);
-}
-}   // namespace f4m_14287fd20
-
-// @f4 0x14287fdb0
-// BSBatchRenderer::RenderPassImmediately_Custom   bsbatchrenderer.cpp:884
-namespace f4m_14287fdc0 {
-class DispatchInterface14287fdc0_1a {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-uint64_t BSRenderPass_GetAlphaProperty(uint64_t);
-uint64_t BSShader_SetupGeometryAlphaBlending(uint64_t, uint64_t, uint64_t);
-uint64_t BSBatchRenderer_Draw(uint64_t);
-class DispatchInterface14287fdc0_4f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-uint64_t BSBatchRenderer_RenderPassImmediately_Custom(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    reinterpret_cast<DispatchInterface14287fdc0_1a*>(value1)->Invoke(arg1);
-    const uint64_t callResult2 = BSRenderPass_GetAlphaProperty(arg1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    BSShader_SetupGeometryAlphaBlending(value1, callResult2, value5);
-    BSBatchRenderer_Draw(arg1);
-    return reinterpret_cast<DispatchInterface14287fdc0_4f*>(value1)->Invoke(arg1);
-}
-}   // namespace f4m_14287fdc0
 
 // @f4 0x14287fe10
 // BSBatchRenderer::AddToPassMap   bsbatchrenderer.cpp:326
@@ -1493,52 +1346,6 @@ found:
     aruiGroupIndex = uiIndex;
 }
 }   // namespace f4m_14287fe20
-
-// @f4 0x142880020
-// BSBatchRenderer::RenderPassImpl   bsbatchrenderer.cpp:1926
-namespace f4m_142880030 {
-struct AnimNode {
-    uint8_t unk00[0x40];
-    AnimNode* next;
-};
-
-bool BSBatchRenderer_RenderPassImmediately(AnimNode* node, uint32_t mode, bool force);
-void BSBatchRenderer_RenderPassImmediatelySameTechnique(AnimNode* node, bool force);
-
-class PendingTask {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Finish(uint32_t result);
-};
-
-extern PendingTask* BSBatchRenderer_pLastShader;
-extern uint32_t BSBatchRenderer_uiLastPass;
-extern bool BSBatchRenderer_bPIXEventStarted;
-extern void* BSBatchRenderer_pLastMaterial;
-extern uint8_t BSGraphics_gRenderer;
-void BSGraphics_Renderer_PopDebugMarker(uint8_t* event);
-
-// Applies the update to the node and its siblings, then finishes the pending task.
-uint32_t BSBatchRenderer_RenderPassImpl(void* unused, AnimNode* node, uint32_t mode, bool force) {
-    if (BSBatchRenderer_RenderPassImmediately(node, mode, force)) {
-        for (AnimNode* sibling = node->next; sibling; sibling = sibling->next) {
-            BSBatchRenderer_RenderPassImmediatelySameTechnique(sibling, force);
-        }
-    }
-    if (BSBatchRenderer_pLastShader) {
-        BSBatchRenderer_pLastShader->Finish(BSBatchRenderer_uiLastPass);
-    }
-    if (BSBatchRenderer_bPIXEventStarted) {
-        BSGraphics_Renderer_PopDebugMarker(&BSGraphics_gRenderer);
-    }
-    BSBatchRenderer_pLastShader = 0;
-    BSBatchRenderer_uiLastPass = 0;
-    BSBatchRenderer_pLastMaterial = 0;
-    return 0;
-}
-}   // namespace f4m_142880030
 
 // @f4 0x1428800c0
 // BSBatchRenderer::RenderCommandBufferPassesImpl   bsbatchrenderer.cpp:1955
@@ -1817,31 +1624,6 @@ extern "C" void BSBatchRenderer_KillSDM()
     list->count = 0;
 }
 }   // namespace f4m_1428804e0
-
-// @f4 0x142880580
-// BSBatchRenderer::GeometryGroup::~GeometryGroup   bsbatchrenderer.cpp:1466
-namespace f4m_142880590 {
-// A reference-counted object: its first virtual slot releases one reference.
-// src: reasoned name (vtable call with a single count argument).
-struct CountedObject {
-    virtual void Release(uint32_t refCount) = 0;
-};
-
-// A owning handle holding one pointer at offset 0.
-// src: reasoned name.
-struct ObjectHandle {
-    CountedObject* object;
-};
-
-// Drops the handle's reference and clears it.
-void BSBatchRenderer_GeometryGroup_dtor(ObjectHandle* handle) {
-    CountedObject* object = handle->object;
-    if (object != nullptr) {
-        object->Release(1);
-        handle->object = nullptr;
-    }
-}
-}   // namespace f4m_142880590
 
 // @f4 0x1428806e0
 // BSBatchRenderer::GeometryGroup::ClearPasses   bsbatchrenderer.cpp:1512
@@ -2126,15 +1908,6 @@ void BSBatchRenderer_RegisterAlphaPass(Handler* handler, Argument* argument)
 }
 }   // namespace f4m_1428810c0
 
-// @f4 0x142881330
-// BSBatchRenderer::ResetGroupingAlphaGroups   bsbatchrenderer.cpp:1630
-namespace f4m_142881340 {
-void BSBatchRenderer_ResetGroupingAlphaGroups(void* self)
-{
-    *reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(self) + 0x418) = 0;
-}
-}   // namespace f4m_142881340
-
 // @f4 0x142881350
 // BSBatchRenderer::SortGroupingAlphaGroups   bsbatchrenderer.cpp:1624
 namespace f4m_142881360 {
@@ -2187,21 +1960,6 @@ Entry_142881390* BSBatchRenderer_GetNextGroupingAlphasGroup(Container_142881390*
     return &self->entries[index - 1];
 }
 }   // namespace f4m_142881390
-
-// @f4 0x1428813c0
-// BSBatchRenderer::SortAlphaPasses   bsbatchrenderer.cpp:1810
-namespace f4m_1428813d0 {
-struct Arr {
-    char m_arr[0x9];
-};
-struct Obj {
-    char m_pad_0[0x410];
-    Arr* m_p;
-};
-
-extern "C" void PersistentPassList_AlphaSort(void*);
-void BSBatchRenderer_SortAlphaPasses(Obj* self) { PersistentPassList_AlphaSort(&self->m_p->m_arr[0x8]); }
-}   // namespace f4m_1428813d0
 
 // @f4 0x1428813e0
 // BSBatchRenderer::GetNextAlphaDepth   bsbatchrenderer.cpp:1815
@@ -2553,24 +2311,6 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const Point3& positi
 }
 }   // namespace f4m_1428814a0
 
-// @f4 0x1428818d0
-// BSBatchRenderer::RegisterPass   bsbatchrenderer.cpp:2061
-namespace f4m_1428818e0 {
-bool BSMTAManager_QEnabled();
-bool BSMTAManager_QIsExecuting();
-void BSMTAManager_DeferRegisterBatchRendererPass(void* first, void* second);
-void BSBatchRenderer_RegisterPassImpl(void* first, void* second);
-
-// Queues a pair when the dispatcher is enabled and idle; otherwise handles it directly.
-void BSBatchRenderer_RegisterPass(void* first, void* second)
-{
-    if (BSMTAManager_QEnabled() && BSMTAManager_QIsExecuting())
-        BSMTAManager_DeferRegisterBatchRendererPass(first, second);
-    else
-        BSBatchRenderer_RegisterPassImpl(first, second);
-}
-}   // namespace f4m_1428818e0
-
 // @f4 0x142881930
 // BSBatchRenderer::RegisterGeometryGroupPass   bsbatchrenderer.cpp:2098
 namespace f4m_142881940 {
@@ -2681,45 +2421,6 @@ void HashTableSet::BSBatchRenderer_RegisterPassImpl(HashItem* item)
     bucket->head = item;
 }
 }   // namespace f4m_142881a00
-
-// @f4 0x142881a90
-// BSBatchRenderer::RegisterGeometryGroupPassImpl   bsbatchrenderer.cpp:2119
-namespace f4m_142881aa0 {
-extern uint8_t BSBatchRenderer_bRegisterCommandBuffers;
-
-struct Holder_142881aa0
-{
-    void* target;
-};
-
-struct Item_142881aa0
-{
-    void* first;            // 0x00
-    char pad08[0x48 - 0x8];
-    uint32_t value;         // 0x48
-};
-
-struct Owner_142881aa0
-{
-    char pad000[0x358];
-    Holder_142881aa0* holders[1];   // 0x358
-
-    void BSBatchRenderer_RegisterGeometryGroupPassImpl(Item_142881aa0* item, int slot, void* extra, uint8_t flag);
-};
-
-void BSBatchRenderer_UpdateCommandBufferPasses(void* target, int slot, uint32_t value, void* first, void* unused);
-void BSBatchRenderer_GeometryGroup_RegisterPass(void* extra, Item_142881aa0* item, uint8_t flag, bool enable);
-
-void Owner_142881aa0::BSBatchRenderer_RegisterGeometryGroupPassImpl(Item_142881aa0* item, int slot, void* extra, uint8_t flag)
-{
-    void* first = item->first;
-    if (first && BSBatchRenderer_bRegisterCommandBuffers) {
-        void* target = holders[slot]->target;
-        BSBatchRenderer_UpdateCommandBufferPasses(target ? target : this, slot, item->value, first, 0);
-    }
-    BSBatchRenderer_GeometryGroup_RegisterPass(extra, item, flag, true);
-}
-}   // namespace f4m_142881aa0
 
 // @f4 0x142881d80
 // BSBatchRenderer::GetCommandBufferPasses   bsbatchrenderer.cpp:435
@@ -3182,62 +2883,6 @@ int GroupingAlphaCompare_f(const void* left, const void* right)
 }
 }   // namespace f4m_142882280
 
-// @f4 0x1428822a0
-// <lambda_252f7754bb2821dd6acd85c50f118b2b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428822b0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_252f7754_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1428822b0
-
-// @f4 0x142882330
-// <lambda_c45c5823a3265f954036ada67968dfcb>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142882340 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c45c5823_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142882340
-
-// @f4 0x142882350
-// <lambda_c45c5823a3265f954036ada67968dfcb>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142882360 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_c45c5823(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142882360
-
 // @f4 0x142882530
 // BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>::~BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_142882540 {
@@ -3263,32 +2908,6 @@ void BSBatchRenderer_CommandBufferPassesDataEntryArray::BSTArray_dtor()
     BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace f4m_142882540
-
-// @f4 0x142882570
-// BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>::~BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_142882580 {
-struct BSBatchRenderer_PassGroup;  // BSBatchRenderer::PassGroup
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
-struct BSBatchRenderer_PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSBatchRenderer_PassGroupArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_142882580
 
 // @f4 0x142882760
 // BSBatchRenderer::GeometryGroup::`vector deleting destructor'
@@ -3466,28 +3085,6 @@ void* BSBatchRenderer_GeometryGroup_scalar_deleting_destructor(Object* apArg1, i
 }
 }   // namespace f4m_142882a00
 
-// @f4 0x142882a60
-// BSBatchRenderer::PassGroup::`scalar deleting destructor'
-namespace f4m_142882a70 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSBatchRenderer_PassGroup_scalar_deleting_destructor(void* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142882a70
-
 // @f4 0x142882ab0
 // BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>::Add   bstarray.inl:616
 namespace f4m_142882ac0 {
@@ -3516,36 +3113,6 @@ uint32_t CommandBufferPassesDataEntryArray::Add()
     return index;
 }
 }   // namespace f4m_142882ac0
-
-// @f4 0x142882b10
-// BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_142882b20 {
-// BSBatchRenderer::PassGroup  src: modding community (Buffout 4 PDB, name); layout src: reasoned (from the default constructor)
-struct PassGroup {
-    PassGroup() : passes(0), count(0), index(0xFFFFFFFF) {}
-
-    void* passes;  // src: reasoned (cleared by the constructor)
-    uint32_t count;  // src: reasoned (0)
-    uint32_t index;  // src: reasoned (-1: none)
-};
-
-// BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
-struct PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add();  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a default item at the end; returns its index, or -1 when the block could not grow.
-uint32_t PassGroupArray::Add()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PassGroup));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<PassGroup*>(data)[index]) PassGroup;
-    }
-    return index;
-}
-}   // namespace f4m_142882b20
 
 // @f4 0x142882c50
 // BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>,BSBatchRenderer::CommandBufferPassesMapAccess> >::BaseInsert   bstsmallindexscattertable.h:115
@@ -3790,28 +3357,6 @@ void BSBatchRenderer_CommandBufferPassesDataEntryArray::Clear(bool freeMemory)
     }
 }
 }   // namespace f4m_142882f20
-
-// @f4 0x142882f40
-// BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_142882f50 {
-struct BSBatchRenderer_PassGroup;  // BSBatchRenderer::PassGroup
-
-// BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
-struct BSBatchRenderer_PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSBatchRenderer_PassGroupArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_142882f50
 
 // @f4 0x142882fe0
 // BSBatchRenderer::PassGroup::Clear   bsbatchrenderer.h:204
@@ -4090,83 +3635,3 @@ void BSTSmallIndexScatterTable<
     DeleteTable(pOldTable);
 }
 }   // namespace f4m_142883680
-
-// @f4 0x142883880
-// BSBatchRenderer::ShaderSetup   bsbatchrenderer.cpp:614
-namespace f4m_142883890 {
-class Arg1;
-struct Object;
-
-class Arg1
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual unsigned __int64 V7(Object*);
-};
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-unsigned __int64 BSRenderPass_GetAlphaProperty(Object*);
-void BSShader_SetupGeometryAlphaBlending(Arg1*, unsigned __int64, unsigned __int64);
-
-void BSBatchRenderer_ShaderSetup(Object* apThis, Arg1* apArg1)
-{
-	unsigned __int64 r0 = apArg1->V7(apThis);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSRenderPass_GetAlphaProperty(apThis);
-	BSShader_SetupGeometryAlphaBlending(apArg1, r1, apThis->u10);
-}
-}   // namespace f4m_142883890
-
-// @f4 0x1428838c0
-// BSBatchRenderer::ShaderSetup   bsbatchrenderer.cpp:597
-namespace f4m_1428838d0 {
-struct VisitState;
-struct VisitInfo;
-struct VisitOwner;
-
-// Node visited by the owner; only the virtual this function calls is named.
-class VisitedNode
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Accept(VisitOwner* owner);  // slot 7
-};
-
-struct VisitOwner
-{
-    void* vtable;
-    uint64_t ownerData;
-    VisitState* state;  // 0x10
-};
-
-extern VisitedNode* BSSkyShader_pInstance;
-
-VisitInfo* BSRenderPass_GetAlphaProperty(VisitOwner* owner);
-void BSShader_SetupGeometryAlphaBlending(VisitedNode* node, VisitInfo* info, VisitState* state);
-
-// Records the visit (unless node is the shared placeholder or recording is off), then lets node accept the owner.
-void BSBatchRenderer_ShaderSetup_2(VisitOwner* owner, VisitedNode* node, bool record)
-{
-    if (node != BSSkyShader_pInstance && record)
-        BSShader_SetupGeometryAlphaBlending(node, BSRenderPass_GetAlphaProperty(owner), owner->state);
-    node->Accept(owner);
-}
-}   // namespace f4m_1428838d0

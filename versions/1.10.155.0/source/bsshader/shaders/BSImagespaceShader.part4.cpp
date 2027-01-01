@@ -245,29 +245,6 @@ void BSImagespaceShader::BSImagespaceShader_SetupGeometry(uint32_t)
 }
 }   // namespace f4m_1428c8520
 
-// @f4 0x1428c8910
-// BSImagespaceShader::RestoreGeometry   bsimagespaceshader.cpp:369
-namespace f4m_1428c8920 {
-struct Object_1428c8920 {
-    char pad00[0x160];
-    void** passes;       // 160
-    char pad168[0xb8];
-    uint32_t count;      // 220
-};
-void ImageSpaceTexture_ClearFromDevice(void* pass, uint32_t index);
-
-// Runs ImageSpaceTexture_ClearFromDevice on each pass (they start at index 1) that exists.
-void BSImagespaceShader_RestoreGeometry(Object_1428c8920* object)
-{
-    for (uint32_t i = 0; i < object->count; ++i) {
-        void* pass = object->passes[i + 1];
-        if (pass) {
-            ImageSpaceTexture_ClearFromDevice(pass, i);
-        }
-    }
-}
-}   // namespace f4m_1428c8920
-
 // @f4 0x1428c8970
 // BSImagespaceShader::SetupComputeShaderResources   bsimagespaceshader.cpp:477
 namespace f4m_1428c8980 {

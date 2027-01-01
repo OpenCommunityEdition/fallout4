@@ -3,13 +3,28 @@
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
-NiObject * BSPositionData::CreateClone(NiCloningProcess &__formal) {
+NiObject *BSPositionData::CreateClone(NiCloningProcess &) {
     return this;
+}
+
+void BSPositionData::LinkObject(NiStream &arStream) {
+    NiExtraData::LinkObject(arStream);
 }
 
 bool BSPositionData::RegisterStreamables(NiStream &arStream) {
     return NiExtraData::RegisterStreamables(arStream);
+}
+
+void BSPositionData::SaveBinary(NiStream &arStream) {
+    NiExtraData::SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, uiSize);
+    unsigned int n = uiSize;
+    if (n) {
+        unsigned int bytes = static_cast<unsigned __int64>(n) * 2;
+        arStream.Ostr().Write(pData, bytes);
+    }
 }
 
 bool BSPositionData::IsEqual(NiObject *apObject) {

@@ -4,27 +4,6 @@
 #include <intrin.h>
 #include <math.h>
 
-// @f4 0x14065c070
-// AiFormulas::RandomHour   aiformulas.cpp:806
-namespace f4m_14065c080 {
-extern "C" float BSRandom_Float(float, float);
-extern "C" float DAT_142cb8f90;
-
-extern "C" float AiFormulas_RandomHour(float a, float b)
-{
-    if (a > b) {
-        b += DAT_142cb8f90;
-    }
-    float r = BSRandom_Float(a, b);
-    float orig = r;
-    float t = r - DAT_142cb8f90;
-    if (t < 0.0f) {
-        t = orig;
-    }
-    return t;
-}
-}   // namespace f4m_14065c080
-
 // @f4 0x14065c2f0
 // AiFormulas::CalculateDetectionEventFormula   aiformulas.cpp:1094
 namespace f4m_14065c300 {
@@ -491,30 +470,6 @@ float AiFormulas::CalculateSoundDetectionRange(DetectionFormulaData const& arDet
     return DAT_142c4b1f4;
 }
 }   // namespace f4m_14065cac0
-
-// @f4 0x14065d540
-// AiFormulas::ComputeTimeTillNextIdle   aiformulas.cpp:1334
-namespace f4m_14065d550 {
-// Maps an integer level to a 0..60 factor: scales and offsets it with three runtime settings, measures its
-// distance from 100 in hundredths, and returns 60 - 40 * distance (0 when the distance is zero or the result is
-// negative). Real name unknown.
-
-extern float DAT_14371ac88;   // scale
-extern float DAT_14371ac70;   // offset
-extern float DAT_14371acd0;   // extra offset
-
-float AiFormulas_ComputeTimeTillNextIdle(int level)
-{
-    float value = (float)level * DAT_14371ac88 + DAT_14371ac70 + DAT_14371acd0;
-    float distance = fabsf((100.0f - value) * 0.01f);
-    if (distance > 0.0f) {
-        float result = 60.0f - distance * 40.0f;
-        if (result >= 0.0f)
-            return result;
-    }
-    return 0.0f;
-}
-}   // namespace f4m_14065d550
 
 // @f4 0x14065d7f0
 // AiFormulas::CalcBleedoutHealth   aiformulas.cpp:1627

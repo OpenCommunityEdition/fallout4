@@ -6,37 +6,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141c38630
-// NiBSplineFloatInterpolator::CopyMembers   nibsplinefloatinterpolator.cpp:144
-namespace f4m_141c38640 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-};
-
-struct Arg1
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-};
-
-void NiBSplineInterpolator_CopyMembers();
-
-void NiBSplineFloatInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiBSplineInterpolator_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	unsigned int v0 = apThis->u34;
-	apArg1->u34 = v0;
-}
-}   // namespace f4m_141c38640
-
 // @f4 0x141c38670
 // NiBSplineFloatInterpolator::LoadBinary   nibsplinefloatinterpolator.cpp:160
 namespace f4m_141c38680 {

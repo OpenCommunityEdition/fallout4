@@ -3,3 +3,5 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 
 hkaAnimationPreviewColorContainer::hkaAnimationPreviewColorContainer() {}
+
+hkaAnimationPreviewColorContainer::~hkaAnimationPreviewColorContainer() {}

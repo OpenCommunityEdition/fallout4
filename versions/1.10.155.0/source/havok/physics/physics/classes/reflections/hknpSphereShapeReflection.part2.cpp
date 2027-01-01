@@ -5,17 +5,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9260
-// hknpSphereShape::staticClass   hknpsphereshapereflection.cpp:56
-namespace f4m_141de9270 {
-extern unsigned char hknpSphereShapeClass_f[];
-
-void* hknpSphereShape_staticClass()
-{
-    return hknpSphereShapeClass_f;
-}
-}   // namespace f4m_141de9270
-
 // @f4 0x141de9270
 // finishLoadedObjecthknpSphereShape   hknpsphereshapereflection.cpp:63
 namespace f4m_141de9280 {

@@ -3,10 +3,13 @@
 class __declspec(dllexport) hkVersionPatchManager;
 class __declspec(dllexport) hkDefaultClassWrapper;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
@@ -30,17 +33,20 @@ template void hkArrayUtil::constructWithArray<UidItem>(UidItem *, int, UidItem c
 template void hkArrayUtil::constructWithCopy<hkVersionPatchManager::PatchInfo const *>(hkVersionPatchManager::PatchInfo const **, int, hkVersionPatchManager::PatchInfo const *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<UidItem>(UidItem *, int, UidItem const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkVersionPatchManager::PatchInfo const *>(hkVersionPatchManager::PatchInfo const **, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<ClassVersion>(ClassVersion *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<UidItem>(UidItem *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value>(hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value>(hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value>(hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value *, int, hkTrait::TraitBool<1>);
 template UidItem const * hkAddByteOffsetConst<UidItem>(UidItem const *, __int64);
 template hkArray<hkVersionPatchManager::PatchInfo const *, hkContainerHeapAllocator>::hkArray();
+template hkArray<ClassVersion, hkContainerHeapAllocator>::hkArray();
 template hkArray<UidItem, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkVersionPatchManager::PatchInfo const *>::hkArrayBase();
+template hkArrayBase<ClassVersion>::hkArrayBase();
 template hkArrayBase<UidItem>::hkArrayBase();
 template hkArrayBase<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value>::hkArrayBase();
 template hkArrayBase<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value>::hkArrayBase();
@@ -52,11 +58,13 @@ template hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int6
 template hkSingleton<hkVersionPatchManager>::hkSingleton();
 template hkStringMap<hkDataClassImpl *, hkContainerHeapAllocator>::hkStringMap();
 template hkArray<hkVersionPatchManager::PatchInfo const *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<ClassVersion, hkContainerHeapAllocator>::~hkArray();
 template hkArray<UidItem, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkVersionPatchManager::PatchInfo const *>::~hkArrayBase();
+template hkArrayBase<ClassVersion>::~hkArrayBase();
 template hkArrayBase<UidItem>::~hkArrayBase();
 template hkArrayBase<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value>::~hkArrayBase();
 template hkArrayBase<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value>::~hkArrayBase();
@@ -64,6 +72,7 @@ template hkArrayBase<hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<uns
 template hkPointerMap<char const *, int, hkContainerHeapAllocator>::~hkPointerMap();
 template hkVersionPatchManager::PatchInfo const *& hkArrayBase<hkVersionPatchManager::PatchInfo const *>::operator[](int);
 template hkVersionPatchManager::PatchInfo const *const & hkArrayBase<hkVersionPatchManager::PatchInfo const *>::operator[](int) const;
+template ClassVersion & hkArrayBase<ClassVersion>::operator[](int);
 template UidItem & hkArrayBase<UidItem>::operator[](int);
 template UidItem const & hkArrayBase<UidItem>::operator[](int) const;
 template hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value & hkArrayBase<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value>::operator[](int);
@@ -73,6 +82,7 @@ template hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, 
 template hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value & hkArrayBase<hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value>::operator[](int);
 template hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value const & hkArrayBase<hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value>::operator[](int) const;
 template void hkArrayBase<hkVersionPatchManager::PatchInfo const *>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<ClassVersion>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<UidItem>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -86,15 +96,18 @@ template void hkArrayBase<hkVersionPatchManager::PatchInfo const *>::_pushBack(h
 template void hkArrayBase<UidItem>::_pushBack(hkMemoryAllocator &, UidItem const &);
 template hkResult hkArrayBase<hkVersionPatchManager::PatchInfo const *>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<UidItem>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<ClassVersion>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkArrayBase<hkVersionPatchManager::PatchInfo const *>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<UidItem>::_spliceInto(hkMemoryAllocator &, int, int, UidItem const *, int);
 template void hkArrayBase<hkVersionPatchManager::PatchInfo const *>::clear();
+template void hkArrayBase<ClassVersion>::clear();
 template void hkArrayBase<UidItem>::clear();
 template void hkArrayBase<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value>::clear();
 template void hkArrayBase<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value>::clear();
 template void hkArrayBase<hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value>::clear();
 template void hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::clear();
 template void hkArray<hkVersionPatchManager::PatchInfo const *, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<ClassVersion, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<UidItem, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::clearAndDeallocate();
@@ -103,6 +116,7 @@ template hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAll
 template hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value & hkArray<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::expandOne();
 template hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value & hkArray<hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::Value, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkVersionPatchManager::PatchInfo const *>::getCapacity() const;
+template int hkArrayBase<ClassVersion>::getCapacity() const;
 template int hkArrayBase<UidItem>::getCapacity() const;
 template int hkArrayBase<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value>::getCapacity() const;
 template int hkArrayBase<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value>::getCapacity() const;
@@ -123,6 +137,7 @@ template int hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, i
 template int hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>>::getNextIndex(int) const;
 template int hkStringMap<int, hkContainerHeapAllocator>::getOrInsert(char const *, int);
 template int hkArrayBase<hkVersionPatchManager::PatchInfo const *>::getSize() const;
+template int hkArrayBase<ClassVersion>::getSize() const;
 template int hkArrayBase<UidItem>::getSize() const;
 template int hkArrayBase<hkSerializeMultiMap<int, int, hkPointerMap<int, int, hkContainerHeapAllocator>>::Value>::getSize() const;
 template int hkArrayBase<hkSerializeMultiMap<char const *, int, hkPointerMap<char const *, int, hkContainerHeapAllocator>>::Value>::getSize() const;
@@ -143,9 +158,11 @@ template hkBool hkPointerMap<int, int, hkContainerHeapAllocator>::isValid(Dummy 
 template hkBool hkStringMap<hkDataClassImpl *, hkContainerHeapAllocator>::isValid(Dummy *) const;
 template void hkArray<hkVersionPatchManager::PatchInfo const *, hkContainerHeapAllocator>::pushBack(hkVersionPatchManager::PatchInfo const *const &);
 template void hkArray<UidItem, hkContainerHeapAllocator>::pushBack(UidItem const &);
+template void hkArrayBase<ClassVersion>::pushBackUnchecked(ClassVersion const &);
 template hkResult hkStringMap<hkDataClassImpl *, hkContainerHeapAllocator>::remove(char const *);
 template void hkArrayBase<hkVersionPatchManager::PatchInfo const *>::removeAt(int);
 template void hkArrayBase<UidItem>::removeAtAndCopy(int);
+template hkResult hkArray<ClassVersion, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkArray<int, hkContainerHeapAllocator>::setSize(int, int const &);
 template void hkArray<hkVersionPatchManager::PatchInfo const *, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>::setSize(int);

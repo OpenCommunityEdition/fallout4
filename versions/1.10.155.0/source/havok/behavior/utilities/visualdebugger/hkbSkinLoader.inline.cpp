@@ -5,10 +5,12 @@ class __declspec(dllexport) hkMemoryMeshMaterial;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshmaterial.h"
 #include "havok/source/animation/animation/deform/skinning/hkameshbinding.h"

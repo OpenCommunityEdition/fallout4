@@ -4,18 +4,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1401d4be0
-// HandleManager::KillSDM   handlemanager.cpp:30
-namespace f4m_1401d4bf0 {
-void BSPointerHandleManager_KillSDM();
-
-void HandleManager_KillSDM(void)
-{
-    BSPointerHandleManager_KillSDM();
-    return;
-}
-}   // namespace f4m_1401d4bf0
-
 // @f4 0x1401d4bf0
 // HandleManager::WarnForUndestroyedHandles   handlemanager.cpp:43
 namespace f4m_1401d4c00 {
@@ -133,47 +121,3 @@ void HandleManager_WarnForUndestroyedHandles()
     BSPointerHandleManager_HandleManagerLock.BSReadWriteLock_UnlockRead();
 }
 }   // namespace f4m_1401d4c00
-
-// @f4 0x1401d4cf0
-// <lambda_e741fc29d3e9a9e400852e57aefc4889>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401d4d00 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e741fc29_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401d4d00
-
-// @f4 0x1401d4e50
-// <lambda_a06b38bfa99496107920c479b587b591>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401d4e60 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_a06b38bf_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1401d4e60
-
-// @f4 0x1401d4e70
-// <lambda_a06b38bfa99496107920c479b587b591>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401d4e80 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_a06b38bf(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1401d4e80

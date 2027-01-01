@@ -1,5 +1,13 @@
+#include "bsaudio/bsaudiomanager.h"
+#include "bsaudio/bssoundhandle.h"
+#include "bshavok/bhkcollisionfilterdefs.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/combat/projectile.h"
+#include "game/ai/combat/projectile.local.h"
+#include "shared/magic/magicitemtraversalfunctor.h"
+#include "shared/tesforms/gameplay/bgsmaterialtype.h"
+#include "shared/tesforms/gameplay/bgssounddescriptorform.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 SettingT<INISettingCollection> bProjectileDebug("bProjectileDebug:Combat", false);
 SettingT<INISettingCollection> fProjectileDebugDuration("fProjectileDebugDuration:Combat", 5.0f);
@@ -13,7 +21,14 @@ SettingT<INISettingCollection> fProjectileDefaultWaterSplashSize("fProjectileDef
 
 namespace {
 
+void SetupActiveSound(BSSoundHandle &arHandle, const BGSSoundDescriptorForm &arSound, float afDistance) {
+    if (!arHandle.IsValid())
+        BSAudioManager::QInstance().GetSoundHandle(arHandle, arSound, afDistance, 16, 0);
+}
+
 SettingT<INISettingCollection> cImpactDecalMaxResults("cImpactDecalMaxResults:Combat", static_cast<char>(10));
+
+ApplyTypedDamageFunctor::ApplyTypedDamageFunctor(TESObjectREFR *apTarget) : pTarget(apTarget) {}
 
 }  // namespace
 
@@ -21,6 +36,19 @@ void Projectile::StopCountdownSound() {
     hSndCountdown.Stop();
 }
 
+unsigned int Projectile::ImpactData::GetMaterialID() const {
+    if (pMaterialType)
+        return pMaterialType->QMaterialID();
+    return 0;
+}
+
 void Projectile::StopMainSound() {
     hSndHandle.Stop();
+}
+
+bool Projectile::IsTriggerBoxCollisionLayer(COL_LAYER aeCollisionLayer) {
+    bool bResult = false;
+    if (aeCollisionLayer == L_TRIGGER || static_cast<unsigned int>(aeCollisionLayer - 23) <= 1)
+        bResult = true;
+    return bResult;
 }

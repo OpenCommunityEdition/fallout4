@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstbtreefile.h"
 
@@ -13,7 +16,7 @@ unsigned int BSBTreeFile::PageInfoTable::QRequiredTableSize(unsigned int auiPage
     unsigned int uitabSize = auiPageCount * 3 >> 1;
     unsigned int ui = 1;
     unsigned int uiactualPageCount = 31;
-    while (ui < uitabSize && uiactualPageCount-- != 0)
+    while (ui < uitabSize && uiactualPageCount--)
         ui += ui;
     return ui;
 }
@@ -41,8 +44,8 @@ void PageInfoTable::RemoveFromLRU(PageInfo *apPage) {
 
 }  // namespace BSBTreeFile
 
-BSBTreeFile::PageInfo * BSBTreeFile::PageInfoTable::AllocatePage(unsigned __int64 &aruiDirtyIndex) {
-    BSBTreeFile::PageInfo * presult = pAvail;
+BSBTreeFile::PageInfo *BSBTreeFile::PageInfoTable::AllocatePage(unsigned __int64 &aruiDirtyIndex) {
+    BSBTreeFile::PageInfo *presult = pAvail;
     if (presult) {
         pAvail = presult->pLeft;
         presult->pLeft = 0;
@@ -65,4 +68,18 @@ BSBTreeFile::MemoryPager::~MemoryPager() {
 bool BSBTreeFile::MemoryPager::AcquireRoot(void *&arpPage, unsigned __int64 &aruiRootPageIndex, unsigned int &aruiFresh) {
     aruiFresh = 1;
     return AllocatePage(arpPage, aruiRootPageIndex);
+}
+
+bool BSBTreeFile::MemoryPager::AllocatePage(void *&arpPage, unsigned __int64 &aruiPageIndex) {
+    AutoMemContext tempMemContext5(MC_FILE_SYSTEM, false, __FILE__, __LINE__);
+    MemoryManager *pManager = &MemoryManager::Instance();
+    void *ppage = pManager->AllocateAligned(uiPageSize, 128);
+    arpPage = ppage;
+    aruiPageIndex = reinterpret_cast<unsigned __int64>(ppage);
+    return ppage != 0;
+}
+
+void BSBTreeFile::MemoryPager::DeallocatePage(void *apPage) {
+    AutoMemContext tempMemContext6(MC_FILE_SYSTEM, false, __FILE__, __LINE__);
+    MemoryManager::Instance().DeallocateAligned(apPage);
 }

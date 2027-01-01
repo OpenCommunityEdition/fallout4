@@ -5,15 +5,18 @@ class __declspec(dllexport) hkProcessFactory;
 class __declspec(dllexport) hkCriticalSectionLock;
 #endif
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/visualize/hkprocessfactory.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/object/hksingleton.h"
 #ifdef BETAVERSION
+#include "havok/common/base/thread/criticalsection/hkcriticalsection.h"
 #include "havok/source/common/base/thread/criticalsection/hkcriticalsection.h"
 #endif
 

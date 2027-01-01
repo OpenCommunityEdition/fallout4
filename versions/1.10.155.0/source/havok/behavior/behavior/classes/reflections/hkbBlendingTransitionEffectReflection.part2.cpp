@@ -5,17 +5,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141de0540
-// hkbBlendingTransitionEffect::staticClass   hkbblendingtransitioneffectreflection.cpp:212
-namespace f4m_141de0550 {
-extern unsigned char hkbBlendingTransitionEffectClass_f[];
-
-void* hkbBlendingTransitionEffect_staticClass()
-{
-    return hkbBlendingTransitionEffectClass_f;
-}
-}   // namespace f4m_141de0550
-
 // @f4 0x141de0550
 // finishLoadedObjecthkbBlendingTransitionEffect   hkbblendingtransitioneffectreflection.cpp:219
 namespace f4m_141de0560 {

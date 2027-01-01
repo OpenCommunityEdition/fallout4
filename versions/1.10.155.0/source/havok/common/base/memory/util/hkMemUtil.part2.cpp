@@ -3,20 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 
-// @f4 0x1417c6060
-// hkMemUtil::memCpy   hkmemutil.cpp:64
-namespace f4m_1417c6070 {
-namespace hkMemUtil
-{
-    // Copies nbytes bytes from src to dst.
-    // src: PC_PDB_2019 0x1417c6070
-    void memCpy(void* dst, void const* src, int nbytes)
-    {
-        memcpy(dst, src, nbytes);
-    }
-}
-}   // namespace f4m_1417c6070
-
 // @f4 0x1417c6070
 // hkMemUtil::memCpyBackwards   hkmemutil.cpp:74
 namespace f4m_1417c6080 {
@@ -87,20 +73,6 @@ void hkMemUtil::memCpyBackwards(void* dst, const void* src, int nbytes)
     }
 }
 }   // namespace f4m_1417c6080
-
-// @f4 0x1417c61d0
-// hkMemUtil::memMove   hkmemutil.cpp:107
-namespace f4m_1417c61e0 {
-void hkMemUtil_memCpyBackwards(void* dest, void* src, int size);
-
-void hkMemUtil_memMove(void* dest, void* src, int size)
-{
-    if (dest > src)
-        return hkMemUtil_memCpyBackwards(dest, src, size);
-    if (dest < src)
-        memmove(dest, src, size);
-}
-}   // namespace f4m_1417c61e0
 
 // @f4 0x1417c61f0
 // hkMemUtil::memSet   hkmemutil.cpp:69

@@ -239,66 +239,6 @@ void hkpDeformableFixedConstraintData::setInWorldSpace(const hkTransformf& bodyA
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192c010
-// hkpDeformableFixedConstraintData::getType   hkpdeformablefixedconstraintdata.cpp:75
-namespace f4m_14192c020 {
-struct Obj_14192c020
-{
-    int hkpDeformableFixedConstraintData_getType();
-};
-
-int Obj_14192c020::hkpDeformableFixedConstraintData_getType()
-{
-    return 0x18;
-}
-}   // namespace f4m_14192c020
-
-// @f4 0x14192c020
-// hkpDeformableFixedConstraintData::isValid   hkpdeformablefixedconstraintdata.cpp:70
-namespace f4m_14192c030 {
-class hkBool
-{
-public:
-    hkBool() : m_bool(0) {}
-    hkBool(char b) : m_bool(b) {}
-    hkBool(const hkBool& other) : m_bool(other.m_bool) {}
-    hkBool& operator=(const hkBool& other) { m_bool = other.m_bool; return *this; }
-
-    char m_bool;
-};
-
-class hkpDeformableFixedConstraintData
-{
-public:
-    virtual hkBool isValid() const;
-};
-
-// src: PC_PDB_2019 0x14192c030
-hkBool hkpDeformableFixedConstraintData::isValid() const
-{
-    return hkBool(1);
-}
-}   // namespace f4m_14192c030
-
-// @f4 0x14192c030
-// hkpDeformableFixedConstraintData::getConstraintInfo   hkpdeformablefixedconstraintdata.cpp:51
-namespace f4m_14192c040 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpDeformableFixedConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x150, apArg2);
-}
-}   // namespace f4m_14192c040
-
 // @f4 0x14192c050
 // hkpDeformableFixedConstraintData::getRuntimeInfo   hkpdeformablefixedconstraintdata.cpp:56
 namespace f4m_14192c060 {

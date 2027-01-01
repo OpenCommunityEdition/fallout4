@@ -33,20 +33,23 @@ unsigned __int64 NiBinaryStream::GetLine(char *pBuffer, unsigned __int64 uiMaxBy
 }
 
 unsigned __int64 NiBinaryStream::PutS(const char *pBuffer) {
-    __int64 iValue = 0;
-    char iValue2 = *pBuffer;
+    char iValue;
+    unsigned __int64 i;
+    __int64 iValue2;
+    iValue2 = 0;
+    iValue = *pBuffer;
     while (true) {
-        if (iValue2 == '\0')
-            return iValue;
-        unsigned __int64 i = DoWrite(pBuffer, 1);
+        if (!iValue)
+            return iValue2;
+        i = DoWrite(pBuffer, 1);
         pBuffer = &pBuffer[1];
-        m_uiAbsoluteCurrentPos = m_uiAbsoluteCurrentPos + i;
+        m_uiAbsoluteCurrentPos += i;
         if (i != 1)
             break;
-        iValue = iValue + 1;
-        iValue2 = *pBuffer;
+        iValue2 += 1;
+        iValue = *pBuffer;
     }
-    return iValue;
+    return iValue2;
 }
 
 unsigned __int64 NiBinaryStream::GetPosition() const {

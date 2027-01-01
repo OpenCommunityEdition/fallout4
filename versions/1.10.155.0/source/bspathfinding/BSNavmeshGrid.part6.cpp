@@ -151,33 +151,6 @@ done:
 }
 }   // namespace f4m_14250c8c0
 
-// @f4 0x14250c910
-// BSNavmeshGrid::GetGridPosition   bsnavmeshgrid.cpp:247
-namespace f4m_14250c920 {
-struct Vec3_14250c920
-{
-    float x, y, z;
-    Vec3_14250c920(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
-
-struct GridMap_14250c920
-{
-    float pad0;
-    float scaleX;
-    float scaleY;
-    float offsetX;
-    float offsetY;
-    float height;
-
-    Vec3_14250c920 BSNavmeshGrid_GetGridPosition(uint32_t x, uint32_t y) const;
-};
-
-Vec3_14250c920 GridMap_14250c920::BSNavmeshGrid_GetGridPosition(uint32_t x, uint32_t y) const
-{
-    return Vec3_14250c920((float)x * scaleX + offsetX, (float)y * scaleY + offsetY, height);
-}
-}   // namespace f4m_14250c920
-
 // @f4 0x14250cae0
 // BSNavmeshGrid::Write   bsnavmeshgrid.cpp:302
 namespace f4m_14250caf0 {

@@ -5,10 +5,21 @@ class __declspec(dllexport) PipboyInventoryData;
 class __declspec(dllexport) FavoritesManager;
 class __declspec(dllexport) PipboyDataManager;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/menus/favoritesmenu.h"
@@ -18,6 +29,7 @@ class __declspec(dllexport) PipboyDataManager;
 #include "game/interface/pipboymanager.h"
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template void PipboyArray::CopyPrimitivesTo<unsigned int>(BSTArray<unsigned int, BSTArrayHeapAllocator> &) const;
 template PipboyPrimitiveValue<bool> const * PipboyArray::GetElement<PipboyPrimitiveValue<bool>>(unsigned int) const;

@@ -1,5 +1,29 @@
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/data/wheelfriction/hkpwheelfrictionconstraintdata.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/source/physics/constraint/data/hkpconstraintdata.h"
+
+void hkpWheelFrictionConstraintData::init(hkpWheelFrictionConstraintAtom::Axle *apAxle, float afValue) {
+    m_atoms.m_friction.m_radius = afValue;
+    m_atoms.m_friction.m_axle = apAxle;
+    m_atoms.m_friction.m_forwardAxis = 1;
+    m_atoms.m_friction.m_sideAxis = 2;
+    m_atoms.m_friction.m_maxFrictionForce = 3.40282e+38f;
+    m_atoms.m_friction.m_isEnabled = 1;
+}
+
+hkBool hkpWheelFrictionConstraintData::isValid() const {
+    return hkBool(m_atoms.m_friction.m_axle != 0);
+}
+
+int hkpWheelFrictionConstraintData::getType() const {
+    return 20;
+}
+
+void hkpWheelFrictionConstraintData::getConstraintInfo(hkpConstraintData::ConstraintInfo &arConstraintInfo) const {
+    hkpConstraintData::getConstraintInfoUtil(&m_atoms.m_transforms, 192, arConstraintInfo);
+}
 
 void hkpWheelFrictionConstraintData::setMaxFrictionForce(float afValue) {
     m_atoms.m_friction.m_maxFrictionForce = afValue;

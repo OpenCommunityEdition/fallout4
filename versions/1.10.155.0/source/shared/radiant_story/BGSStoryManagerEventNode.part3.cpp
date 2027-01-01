@@ -5,51 +5,6 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 
-// @f4 0x1407f1880
-// BGSStoryManagerEventNode::InitializeData   bgsstorymanagereventnode.cpp:22
-namespace f4m_1407f1890 {
-// Sets a story manager event node's data to its defaults: the node's own defaults, then no event.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 BGSStoryManagerTreeForm.h.
-class BGSRegisteredStoryEvent;
-
-class BGSStoryManagerNodeBase
-{
-public:
-    void BGSStoryManagerNodeBase_InitializeData();                // BGSStoryManagerNodeBase::InitializeData
-};
-
-// src: RTTI (BGSStoryManagerEventNode)
-class BGSStoryManagerEventNode : public BGSStoryManagerNodeBase
-{
-public:
-    void BGSStoryManagerEventNode_InitializeData();
-
-    unsigned char unknown000[0x60];
-    const BGSRegisteredStoryEvent* event;
-};
-
-void BGSStoryManagerEventNode::BGSStoryManagerEventNode_InitializeData()
-{
-    BGSStoryManagerNodeBase::BGSStoryManagerNodeBase_InitializeData();
-    event = 0;
-}
-}   // namespace f4m_1407f1890
-
-// @f4 0x1407f18b0
-// BGSStoryManagerEventNode::ClearData   bgsstorymanagereventnode.cpp:29
-namespace f4m_1407f18c0 {
-void BGSStoryManagerNodeBase_ClearData();
-
-void BGSStoryManagerEventNode_ClearData(void)
-{
-    BGSStoryManagerNodeBase_ClearData();
-    return;
-}
-}   // namespace f4m_1407f18c0
-
 // @f4 0x1407f18c0
 // BGSStoryManagerEventNode::Load   bgsstorymanagereventnode.cpp:35
 namespace f4m_1407f18d0 {

@@ -3,17 +3,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141dea420
-// hkbWorldFromModelModeData::staticClass   hkbworldfrommodelmodedatareflection.cpp:159
-namespace f4m_141dea430 {
-extern unsigned char hkbWorldFromModelModeDataClass_f[];
-
-void* hkbWorldFromModelModeData_staticClass()
-{
-    return hkbWorldFromModelModeDataClass_f;
-}
-}   // namespace f4m_141dea430
-
 // @f4 0x141dea430
 // cleanupLoadedObjecthkbWorldFromModelModeData   hkbworldfrommodelmodedatareflection.cpp:166
 namespace f4m_141dea440 {

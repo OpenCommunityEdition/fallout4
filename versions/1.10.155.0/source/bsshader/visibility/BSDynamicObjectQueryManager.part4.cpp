@@ -9,41 +9,6 @@
 #include <stddef.h>
 #include <utility>
 
-// @f4 0x14286e540
-// BSDynamicObjectQueryManager::SetEnabled   bsdynamicobjectquerymanager.cpp:215
-namespace f4m_14286e550 {
-// mov byte ptr [rip -> BSDynamicObjectQueryManager_Enabled], cl. // src: reasoned name
-
-extern "C" { extern unsigned char BSDynamicObjectQueryManager_Enabled; }
-
-void BSDynamicObjectQueryManager_SetEnabled(char v)
-{
-    BSDynamicObjectQueryManager_Enabled = v;
-}
-}   // namespace f4m_14286e550
-
-// @f4 0x14286e550
-// BSDynamicObjectQueryManager::QEnabled   bsdynamicobjectquerymanager.cpp:224
-namespace f4m_14286e560 {
-extern uint8_t BSDynamicObjectQueryManager_Enabled;
-
-uint32_t BSDynamicObjectQueryManager_QEnabled()
-{
-    return BSDynamicObjectQueryManager_Enabled;
-}
-}   // namespace f4m_14286e560
-
-// @f4 0x14286e560
-// BSDynamicObjectQueryManager::QActive   bsdynamicobjectquerymanager.cpp:242
-namespace f4m_14286e570 {
-extern uint8_t BSDynamicObjectQueryManager_Active;
-
-uint32_t BSDynamicObjectQueryManager_QActive()
-{
-    return BSDynamicObjectQueryManager_Active;
-}
-}   // namespace f4m_14286e570
-
 // @f4 0x14286e770
 // BSDynamicObjectQueryManager::KillSDM   bsdynamicobjectquerymanager.cpp:361
 namespace f4m_14286e780 {
@@ -1999,22 +1964,6 @@ void PopFrontPage_1428705d0(ChunkQueue_1428705d0* q, bool freePages)
     q->count -= 1;
 }
 }   // namespace f4m_1428705d0
-
-// @f4 0x142870680
-// BSDynamicObjectQueryManager::AddFadeNodeToLightTask::Execute   bsdynamicobjectquerymanager.cpp:46
-namespace f4m_142870690 {
-struct Object_142870690 {
-    void* first;   // 00
-    void* second;  // 08
-};
-void BSLight_AddFadeNode(void* first, void* second);
-
-// Calls BSLight_AddFadeNode with the object's two pointers.
-void BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute(Object_142870690* object)
-{
-    BSLight_AddFadeNode(object->first, object->second);
-}
-}   // namespace f4m_142870690
 
 // @f4 0x142870690
 // BSDynamicObjectQueryManager::RemoveFencedLightsTask::Execute   bsdynamicobjectquerymanager.cpp:70

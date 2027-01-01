@@ -1,3 +1,4 @@
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
@@ -11,10 +12,10 @@ void NiAVObject::DetachParent() {
     m_pkParent = 0;
 }
 
-void NiAVObject::SetMaterialNeedsUpdate(bool __formal) {
+void NiAVObject::SetMaterialNeedsUpdate(bool) {
 }
 
-void NiAVObject::SetDefaultMaterialNeedsUpdateFlag(bool __formal) {
+void NiAVObject::SetDefaultMaterialNeedsUpdateFlag(bool) {
 }
 
 void NiAVObject::PerformOp(PerformOpFunc &arOperation) {
@@ -22,14 +23,14 @@ void NiAVObject::PerformOp(PerformOpFunc &arOperation) {
 }
 
 void NiAVObject::UpdateControllers(NiUpdateData &arData) {
-    if (static_cast<unsigned char>(arData.QFlags()) & 1) {
-        for (NiTimeController * pkControl = m_spControllers; pkControl; pkControl = pkControl->GetNext())
+    if (arData.GetFlag(1)) {
+        for (NiTimeController *pkControl = m_spControllers; pkControl; pkControl = pkControl->GetNext())
             pkControl->Update(arData);
     }
 }
 
 bool NiAVObject::HasTransformController() const {
-    NiTimeController * pkCtrl = m_spControllers;
+    NiTimeController *pkCtrl = m_spControllers;
     if (pkCtrl) {
         do {
             if (pkCtrl->IsTransformController())
@@ -40,7 +41,11 @@ bool NiAVObject::HasTransformController() const {
     return false;
 }
 
-void NiAVObject::OnVisible(NiCullingProcess &__formal) {
+void NiAVObject::OnVisible(NiCullingProcess &) {
+}
+
+NiAVObject *NiAVObject::GetObjectByName(const BSFixedString &kName) {
+    return operator==(m_kName, kName) ? this : 0;
 }
 
 void NiAVObject::ProcessClone(NiCloningProcess &kCloning) {

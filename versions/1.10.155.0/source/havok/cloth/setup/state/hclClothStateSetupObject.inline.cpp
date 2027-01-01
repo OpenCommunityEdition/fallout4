@@ -5,6 +5,7 @@ class __declspec(dllexport) hclClothState;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/source/cloth/cloth/state/hclclothstate.h"

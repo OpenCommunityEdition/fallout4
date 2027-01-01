@@ -5,69 +5,6 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f79c20
-// hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx   hclbendlinkconstraintsetmxcpu.cpp:30
-namespace f4m_141f79c30 {
-template <class T>
-struct hkArray {
-    __forceinline hkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-
-    T* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-};
-
-class __declspec(novtable) hclConstraintSet {
-public:
-    __forceinline explicit hclConstraintSet(uint32_t type) {
-        hclConstraintSet_ctor(type);
-    }
-    virtual ~hclConstraintSet();
-
-    void hclConstraintSet_ctor(uint32_t type);
-
-    uint8_t unk08[0x18];
-};
-
-class hclBendLinkConstraintSetMx : public hclConstraintSet {
-public:
-    __forceinline hclBendLinkConstraintSetMx() : hclConstraintSet(0xe) {}
-    virtual ~hclBendLinkConstraintSetMx();
-
-    hclBendLinkConstraintSetMx* hclBendLinkConstraintSetMx_ctor();
-
-    hkArray<void*> batches;
-    hkArray<void*> singles;
-};
-
-// Constructs the constraint set in place.
-hclBendLinkConstraintSetMx* hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx_ctor() {
-    this->hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx();
-    return this;
-}
-}   // namespace f4m_141f79c30
-
-// @f4 0x141f79c70
-// hclBendLinkConstraintSetMx::spuSupported   hclbendlinkconstraintsetmxcpu.cpp:34
-namespace f4m_141f79c80 {
-unsigned char* hclBendLinkConstraintSetMx_spuSupported(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_141f79c80
-
-// @f4 0x141f79c80
-// hclBendLinkConstraintSetMx::spuElfsSupported   hclbendlinkconstraintsetmxcpu.cpp:39
-namespace f4m_141f79c90 {
-class hclBendLinkConstraintSetMx;
-
-unsigned int hclBendLinkConstraintSetMx_spuElfsSupported(const hclBendLinkConstraintSetMx*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141f79c90
-
 // @f4 0x141f79c90
 // hclBendLinkConstraintSetMx::apply   hclbendlinkconstraintsetmxcpu.cpp:45
 namespace f4m_141f79ca0 {

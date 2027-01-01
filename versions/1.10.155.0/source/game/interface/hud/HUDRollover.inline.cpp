@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDRollover.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -8,10 +10,18 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/gameenums.h"
 #include "game/interface/hud/hudevents.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
+#include "bspathfinding/movementdefines.h"
+#endif
 
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>> *const &);

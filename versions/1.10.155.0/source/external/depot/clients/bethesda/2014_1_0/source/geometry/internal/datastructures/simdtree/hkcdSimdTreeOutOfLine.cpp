@@ -5,9 +5,18 @@ namespace hkcdSimdTreeUtils {
 
 LeafCollectorQuery::LeafCollectorQuery() : m_numLeaves(0) {}
 
-BufferedQuery::BufferedQuery(hkcdSimdTree::PairCollector *collector) : m_collector(collector), m_size(0) {
-    m_lanes[0][255] = 0xCF213844;
-    m_lanes[1][255] = 0xCF213844;
+void BufferedQuery::flushIfNeeded() {
+    if (m_size >= 192) {
+        m_collector->addPairs(&m_lanes[0][0], &m_lanes[1][0], m_size);
+        m_size = 0;
+    }
+}
+
+void BufferedQuery::flush() {
+    if (m_size > 0) {
+        m_collector->addPairs(&m_lanes[0][0], &m_lanes[1][0], m_size);
+        m_size = 0;
+    }
 }
 
 }  // namespace hkcdSimdTreeUtils

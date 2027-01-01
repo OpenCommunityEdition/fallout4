@@ -1,6 +1,10 @@
 #include "bsmain/xinisetting.h"
+#include "game/ai/actor.h"
 #include "game/ai/playercharacter_combat.local.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+namespace { float CalculatePickHitFraction(const NiPoint3 &, const NiPoint3 &, bool); }
 
 SettingT<INISettingCollection> bIronSightsZoomEnable("bIronSightsZoomEnable:Combat", true);
 SettingT<INISettingCollection> fIronSightsZoomDefault("fIronSightsZoomDefault:Combat", 50.0f);
@@ -9,6 +13,14 @@ SettingT<INISettingCollection> fPlayerBulletAutoAimControllerOffset("fPlayerBull
 SettingT<INISettingCollection> fTeammateAutoAimScreenMult("fTeammateAutoAimScreenMult:Combat", 4.0f);
 
 PlayerEvaluateCombatFunctor::PlayerEvaluateCombatFunctor() : uiActiveCombatantCount(0), uiTotalCombatantCount(0) {}
+
+namespace {
+
+bool CheckLineOfFire(const NiPoint3 &arLocation, const NiPoint3 &arVector) {
+    return CalculatePickHitFraction(arLocation, arVector, true) >= 1.0f;
+}
+
+}  // namespace
 
 SettingT<INISettingCollection> fMagnetismZeroInputFalloffSec("fMagnetismZeroInputFalloffSec:Combat", 0.33f);
 SettingT<INISettingCollection> fMagnetismMinActorWidth("fMagnetismMinActorWidth:Combat", 60.0f);
@@ -46,6 +58,10 @@ namespace PlayerMagnetismUtil {
 
 bool ActorTargetFinder::QIsValid() const {
     return bIsValid;
+}
+
+NiPointer<Actor> &ActorTargetFinder::QActorTarget() {
+    return spActorTarget;
 }
 
 const NiPoint3 &ActorTargetFinder::QAimingPos() const {

@@ -5,6 +5,9 @@ class __declspec(dllexport) hkbnpCharacterProxyController;
 
 #include "havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpcharacterproxycontroller.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/common/base/types/physics/hkstepinfo.h"
+#include "havok/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"

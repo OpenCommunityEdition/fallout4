@@ -11,39 +11,6 @@
 #include "NiRefObject.h"
 #include <string.h>
 
-// @f4 0x140730630
-// SkinnedDecalCSData::DeleteBuffers   bstempeffectgeometrydecal.cpp:229
-namespace f4m_140730640 {
-struct Pool_140730640 { char data[8]; };
-extern Pool_140730640 BSGraphics_gRenderer;
-
-void BSGraphics_Renderer_DecRef(Pool_140730640* pool, void* item);
-void NiAlignedFree(void* item);
-
-struct Owner_140730640
-{
-    char pad[0x18];
-    void* a;
-    void* b;
-    void* c;
-    void* d;
-    void* e;
-    void* f;
-
-    void SkinnedDecalCSData_DeleteBuffers();
-};
-
-void Owner_140730640::SkinnedDecalCSData_DeleteBuffers()
-{
-    BSGraphics_Renderer_DecRef(&BSGraphics_gRenderer, d);
-    NiAlignedFree(a);
-    BSGraphics_Renderer_DecRef(&BSGraphics_gRenderer, e);
-    NiAlignedFree(b);
-    BSGraphics_Renderer_DecRef(&BSGraphics_gRenderer, f);
-    NiAlignedFree(c);
-}
-}   // namespace f4m_140730640
-
 // @f4 0x140730690
 // BSTempEffectGeometryDecal::BSTempEffectGeometryDecal   bstempeffectgeometrydecal.cpp:103
 namespace f4m_1407306a0 {
@@ -93,32 +60,6 @@ void* BSTempEffectGeometryDecal_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1407306a0
-
-// @f4 0x140731ce0
-// BSTempEffectGeometryDecal::GetWaitingOnCSWrite   bstempeffectgeometrydecal.cpp:872
-namespace f4m_140731cf0 {
-extern uint8_t BSGraphics_gRenderer[];
-extern uint32_t BSGraphics_Renderer_IsBufferWritePending(uint64_t, uint64_t);
-
-uint8_t BSTempEffectGeometryDecal_GetWaitingOnCSWrite(int64_t argument1)
-{
-  char value1;
-
-  if (*(int64_t *)(argument1 + 0x30) != 0) {
-    value1 = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)(argument1 + 0x30) + 0x30)));
-    if (value1 != '\0') {
-      value1 = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)(argument1 + 0x30) + 0x38)));
-      if (value1 != '\0') {
-        value1 = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)(argument1 + 0x30) + 0x40)));
-        if (value1 != '\0') {
-          return 1;
-        }
-      }
-    }
-  }
-  return 0;
-}
-}   // namespace f4m_140731cf0
 
 // @f4 0x140731d60
 // BSTempEffectGeometryDecal::FillConstantBuffer   bstempeffectgeometrydecal.cpp:887
@@ -186,48 +127,6 @@ void BSTempEffectGeometryDecal::FillConstantBuffer(const SkinnedDecalCSData& arD
     XMStoreFloat4A(&cb->projVecNeg, xmprojvecneg);
 }
 }   // namespace f4m_140731d70
-
-// @f4 0x140731f80
-// BSTempEffectGeometryDecal::Get3D   bstempeffectgeometrydecal.cpp:1151
-namespace f4m_140731f90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void* BSTempEffectGeometryDecal_Get3D(UnkObject* self) {
-    return self->unk40;
-}
-}   // namespace f4m_140731f90
-
-// @f4 0x140731f90
-// BSTempEffectGeometryDecal::StartFading   bstempeffectgeometrydecal.cpp:1112
-namespace f4m_140731fa0 {
-struct Object
-{
-	char pad00[0x10];
-	unsigned int u10;
-	char pad14[0xc];
-	unsigned int u20;
-	char pad24[0xa6];
-	unsigned char uca;
-};
-
-
-void BSTempEffectGeometryDecal_StartFading(Object* apThis)
-{
-	apThis->u20 = 0;
-	apThis->u10 = 0x3f800000;
-	apThis->uca = 1;
-}
-}   // namespace f4m_140731fa0
 
 // @f4 0x1407321f0
 // BSTempEffectGeometryDecal::DetachFromWorld   bstempeffectgeometrydecal.cpp:1119
@@ -1068,133 +967,6 @@ void GeometryDecalLambda_1407334a0::operator()(uint32_t aSegment, uint32_t aSubS
 }
 }   // namespace f4m_1407334a0
 
-// @f4 0x140733640
-// <lambda_b2683a3f45f62f964497ef8a6a26c731>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140733650 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_b2683a3f_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140733650
-
-// @f4 0x1407336c0
-// <lambda_9af16878eee4e1d130da4514c0bed04b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407336d0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_9af16878_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407336d0
-
-// @f4 0x140733750
-// <lambda_34b05dac7aabff8b2f4aa0d0b878cd43>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140733760 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_34b05dac_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140733760
-
-// @f4 0x1407337a0
-// <lambda_34b05dac7aabff8b2f4aa0d0b878cd43>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407337b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_34b05dac(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407337b0
-
-// @f4 0x140733820
-// <lambda_b932c5681b70b04849c85b5f9c4a0eef>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140733830 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_b932c568_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140733830
-
-// @f4 0x140733840
-// <lambda_b932c5681b70b04849c85b5f9c4a0eef>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140733850 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_b932c568(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140733850
-
 // @f4 0x1407338b0
 // BSLoadGameAVObject<BSTriShape>   bgssaveloadglobalfunc.h:40
 namespace f4m_1407338c0 {
@@ -1807,32 +1579,6 @@ void DirectX_PackedVector_XMStoreHalf2(uint16_t* out, Vec* v)
 }
 }   // namespace f4m_140734220
 
-// @f4 0x142a63f20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a63f30 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a63f30
-
-// @f4 0x142a63f30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_142a63f40 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a63f40
-
 // @f4 0x142a63f40
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142a63f50 {
@@ -1862,18 +1608,6 @@ void init_ms_RTTI()
 }
 }   // namespace f4m_142a63f60
 
-// @f4 0x142a63f70
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a63f80 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a63f80
-
 // @f4 0x142a63fe0
 // `dynamic initializer for 'sSkinnedDecalTempEffectFactory''   bstempeffectgeometrydecal.cpp:58
 namespace f4m_142a63ff0 {
@@ -1888,26 +1622,6 @@ void init_sSkinnedDecalTempEffectFactory()
     atexit_f(destroy_sSkinnedDecalTempEffectFactory);
 }
 }   // namespace f4m_142a63ff0
-
-// @f4 0x142bbd3f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bbd400 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bbd400
-
-// @f4 0x142bbd400
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142bbd410 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bbd410
 
 // @f4 0x142bbd410
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

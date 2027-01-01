@@ -7,135 +7,6 @@
 #include <new>
 #include <atomic>
 
-// @f4 0x141fc0440
-// hkaCompression::approximateNURBSCurve   hkanurbs.cpp:2083
-namespace f4m_141fc0450 {
-void hkaNURBS_ApproximateCurve();
-
-void hkaCompression_approximateNURBSCurve(void)
-{
-    hkaNURBS_ApproximateCurve();
-    return;
-}
-}   // namespace f4m_141fc0450
-
-// @f4 0x141fc0820
-// hkaNURBS::Point::Point   hkanurbs.cpp:1776
-namespace f4m_141fc0830 {
-struct Type_141fc0830 { float x,y,z,w; Type_141fc0830(float a,float b,float c,float d); }; Type_141fc0830::Type_141fc0830(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
-}   // namespace f4m_141fc0830
-
-// @f4 0x141fc0850
-// hkaNURBS::Point::operator=   hkanurbs.cpp:1784
-namespace f4m_141fc0860 {
-struct FourDwordValue {
-    FourDwordValue& operator=(const FourDwordValue& other);
-
-    uint32_t part0;
-    uint32_t part1;
-    uint32_t part2;
-    uint32_t part3;
-};
-
-// src: reasoned name (field-by-field assignment)
-FourDwordValue& FourDwordValue::operator=(const FourDwordValue& other)
-{
-    part0 = other.part0;
-    part1 = other.part1;
-    part2 = other.part2;
-    part3 = other.part3;
-    return *this;
-}
-}   // namespace f4m_141fc0860
-
-// @f4 0x141fc0870
-// hkaNURBS::Point::operator+=   hkanurbs.cpp:1794
-namespace f4m_141fc0880 {
-struct Components
-{
-    float w, x, y, z;
-    Components& hkaNURBS_Point_op_add(const Components& other);
-};
-
-Components& Components::hkaNURBS_Point_op_add(const Components& other)
-{
-    w = other.w + w;
-    x += other.x;
-    y += other.y;
-    z += other.z;
-    return *this;
-}
-}   // namespace f4m_141fc0880
-
-// @f4 0x141fc08c0
-// hkaNURBS::Point::operator-=   hkanurbs.cpp:1804
-namespace f4m_141fc08d0 {
-// A 4-component float vector.
-struct Vector4141fc08d0 {
-    float x, y, z, w;
-
-    Vector4141fc08d0& hkaNURBS_Point_op_subtract(const Vector4141fc08d0& other);
-};
-
-// operator-=: component-wise subtraction.
-Vector4141fc08d0& Vector4141fc08d0::hkaNURBS_Point_op_subtract(const Vector4141fc08d0& other)
-{
-    x -= other.x;
-    y -= other.y;
-    z -= other.z;
-    w -= other.w;
-    return *this;
-}
-}   // namespace f4m_141fc08d0
-
-// @f4 0x141fc0910
-// hkaNURBS::Point::operator*=   hkanurbs.cpp:1814
-namespace f4m_141fc0920 {
-struct Vector4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-
-    Vector4& hkaNURBS_Point_op_multiply(float factor);
-};
-
-Vector4& Vector4::hkaNURBS_Point_op_multiply(float factor)
-{
-    x *= factor;
-    y *= factor;
-    z *= factor;
-    w *= factor;
-    return *this;
-}
-}   // namespace f4m_141fc0920
-
-// @f4 0x141fc0950
-// hkaNURBS::Point::operator/=   hkanurbs.cpp:1824
-namespace f4m_141fc0960 {
-// src: reasoned - four-component vector divided in place by a scalar (via one reciprocal).
-struct Vector4
-{
-	Vector4& hkaNURBS_Point_op_divide(float a_scalar);
-
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-	float w;  // 0C
-};
-
-Vector4& Vector4::hkaNURBS_Point_op_divide(float a_scalar)
-{
-	float inv = 1.0f / a_scalar;
-	x *= inv;
-	y *= inv;
-	z *= inv;
-	w *= inv;
-	return *this;
-}
-}   // namespace f4m_141fc0960
-
 // @f4 0x141fc09a0
 // hkaNURBS::Point::operator+   hkanurbs.cpp:1834
 namespace f4m_141fc09b0 {
@@ -228,36 +99,6 @@ Vec4f Vec4f::hkaNURBS_Point_op_over(float f) const
     return result.hkaNURBS_Point_op_divide(f);
 }
 }   // namespace f4m_141fc0ad0
-
-// @f4 0x141fc0b20
-// hkaNURBS::Point::operator[]   hkanurbs.cpp:1902
-namespace f4m_141fc0b30 {
-// src: reasoned - reads a float using a signed array index.
-float GetIndexedFloat(const float* values, int index)
-{
-    return values[index];
-}
-}   // namespace f4m_141fc0b30
-
-// @f4 0x141fc0b30
-// hkaNURBS::Point::operator[]   hkanurbs.cpp:1909
-namespace f4m_141fc0b40 {
-// src: REASONED returns the address of a 32-bit element at a signed index.
-const uint32_t* AddressOfSignedIndexDword(const uint32_t* values, int32_t index) {
-    return values + index;
-}
-}   // namespace f4m_141fc0b40
-
-// @f4 0x141fc0b40
-// hkaNURBS::Point::mag2   hkanurbs.cpp:1872
-namespace f4m_141fc0b50 {
-void hkaNURBS_Point_Dot(void*, void*);
-
-void hkaNURBS_Point_mag2(void* apArg1)
-{
-    hkaNURBS_Point_Dot(apArg1, apArg1);
-}
-}   // namespace f4m_141fc0b50
 
 // @f4 0x141fc0b50
 // hkaNURBS::Point::mag   hkanurbs.cpp:1877
@@ -430,76 +271,6 @@ hkaNURBS::Point hkaNURBS::Point::ceil() const
     return R;
 }
 }   // namespace f4m_141fc0e10
-
-// @f4 0x141fc1000
-// hkaNURBS::Point::normalize   hkanurbs.cpp:1897
-namespace f4m_141fc1010 {
-float hkaNURBS_Point_mag(const void* vector);
-void hkaNURBS_Point_op_over(const void* vector, void* out, float length);
-
-// Stores the vector divided by its length (hkaNURBS_Point_mag, then hkaNURBS_Point_op_over) into the output; returns the output.
-void* hkaNURBS_Point_normalize(const void* vector, void* out)
-{
-    float length = hkaNURBS_Point_mag(vector);
-    hkaNURBS_Point_op_over(vector, out, length);
-    return out;
-}
-}   // namespace f4m_141fc1010
-
-// @f4 0x141fc1040
-// hkaNURBS::Point::Dist   hkanurbs.cpp:1916
-namespace f4m_141fc1050 {
-__m128* hkaNURBS_Point_op_minus(void* object, __m128* out, const void* other);
-float hkaNURBS_Point_mag(const void* vector);
-
-// Returns the length (hkaNURBS_Point_mag) of the vector hkaNURBS_Point_op_minus builds from the two arguments.
-float hkaNURBS_Point_Dist(void* object, const void* other)
-{
-    __m128 difference;
-    return hkaNURBS_Point_mag(hkaNURBS_Point_op_minus(object, &difference, other));
-}
-}   // namespace f4m_141fc1050
-
-// @f4 0x141fc1070
-// hkaNURBS::Point::Dot   hkanurbs.cpp:1921
-namespace f4m_141fc1080 {
-extern "C" float hkaNURBS_Point_op_at(const float*, int);
-
-float hkaNURBS_Point_Dot(const float* P, const float* Q)
-{
-    float sum = hkaNURBS_Point_op_at(P, 1) * hkaNURBS_Point_op_at(Q, 1);
-    sum += hkaNURBS_Point_op_at(P, 0) * hkaNURBS_Point_op_at(Q, 0);
-    sum += hkaNURBS_Point_op_at(P, 2) * hkaNURBS_Point_op_at(Q, 2);
-    sum = sum + hkaNURBS_Point_op_at(P, 3) * hkaNURBS_Point_op_at(Q, 3);
-    return (&sum)[0];
-}
-}   // namespace f4m_141fc1080
-
-// @f4 0x141fc1130
-// hkaNURBS::Point::Cos   hkanurbs.cpp:1926
-namespace f4m_141fc1140 {
-namespace hkaNURBS {
-struct Point;
-}
-
-float hkaNURBS_Point_Dot(hkaNURBS::Point const& P, hkaNURBS::Point const& Q);
-float hkaNURBS_Point_mag(hkaNURBS::Point const& P);
-
-namespace hkaNURBS {
-
-struct Point {
-    float point[4];
-
-    // src: PC_PDB_2019 0x141fc1140
-    static float Cos(Point const& P, Point const& Q);
-};
-
-float Point::Cos(Point const& P, Point const& Q) {
-    return hkaNURBS_Point_Dot(P, Q) / (hkaNURBS_Point_mag(P) * hkaNURBS_Point_mag(Q));
-}
-
-} // namespace hkaNURBS
-}   // namespace f4m_141fc1140
 
 // @f4 0x141fc1190
 // hkaNURBS::Point::Max   hkanurbs.cpp:1931
@@ -710,20 +481,6 @@ void hkaNURBS_BasisFuns(int span, float parameter, int degree,
     }
 }
 }   // namespace f4m_141fc3090
-
-// @f4 0x141fc4340
-// hkaNURBS::Distance3D   hkanurbs.cpp:1080
-namespace f4m_141fc4350 {
-__m128* hkaNURBS_Point_op_minus(void* object, __m128* out, const void* other);
-float hkaNURBS_Point_mag(const void* vector);
-
-// Returns the length (hkaNURBS_Point_mag) of the vector hkaNURBS_Point_op_minus builds from the second and the first argument.
-float hkaNURBS_Distance3D(const void* first, void* second)
-{
-    __m128 difference;
-    return hkaNURBS_Point_mag(hkaNURBS_Point_op_minus(second, &difference, first));
-}
-}   // namespace f4m_141fc4350
 
 // @f4 0x141fc5400
 // hkaNURBS::ComputeBounds   hkanurbs.cpp:1112
@@ -962,43 +719,6 @@ uint32_t hkaNURBS_Factorial(int32_t n)
 }
 }   // namespace f4m_141fc6650
 
-// @f4 0x141fc66e0
-// hkaNURBS::UniqueKnot   hkanurbs.cpp:1152
-namespace f4m_141fc66f0 {
-class hkBool
-{
-public:
-    hkBool() {}
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
-
-struct hkContainerHeapAllocator;
-
-template <class T, class A> class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkaNURBS
-{
-private:
-    static hkBool IsUnique(int i, const hkArray<float, hkContainerHeapAllocator>& U, int m);
-    static int UniqueKnot(int i, const hkArray<float, hkContainerHeapAllocator>& U, int m);
-};
-
-// src: PC_PDB_2019 0x141fc66f0
-int hkaNURBS::UniqueKnot(int i, const hkArray<float, hkContainerHeapAllocator>& U, int m)
-{
-    while (!IsUnique(i, U, m))
-        i++;
-    return i;
-}
-}   // namespace f4m_141fc66f0
-
 // @f4 0x141fc6750
 // hkaNURBS::Remove   hkanurbs.cpp:1166
 namespace f4m_141fc6760 {
@@ -1153,30 +873,6 @@ int32_t hkaNURBS_MaxIndex(FloatArrayHolder_141fc6fa0* holder, int32_t count)
     return bestIndex;
 }
 }   // namespace f4m_141fc6fa0
-
-// @f4 0x141fc7080
-// operator*   hkanurbs.cpp:1862
-namespace f4m_141fc7090 {
-void hkaNURBS_Point_op_times(unsigned __int64, unsigned __int64, float);
-
-unsigned __int64 op_times(unsigned __int64 auiArg0, float afArg1, unsigned __int64 auiArg2)
-{
-	hkaNURBS_Point_op_times(auiArg2, auiArg0, afArg1);
-	return auiArg0;
-}
-}   // namespace f4m_141fc7090
-
-// @f4 0x141fc70b0
-// operator/   hkanurbs.cpp:1867
-namespace f4m_141fc70c0 {
-void hkaNURBS_Point_op_over(unsigned __int64, unsigned __int64, float);
-
-unsigned __int64 op_over(unsigned __int64 auiArg0, float afArg1, unsigned __int64 auiArg2)
-{
-	hkaNURBS_Point_op_over(auiArg2, auiArg0, afArg1);
-	return auiArg0;
-}
-}   // namespace f4m_141fc70c0
 
 // @f4 0x141fc7100
 // hkMemoryAllocator::_bufAlloc<hkaNURBS::Point>   hkmemoryallocator.h:187

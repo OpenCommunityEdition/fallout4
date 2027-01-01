@@ -343,60 +343,6 @@ void BShkbHkxDB::QueuedHandles::GenerateKey() {
 }
 }   // namespace f4m_1414a7b30
 
-// @f4 0x1414a7b70
-// BShkbHkxDB::QueuedHandles::SetCallback   bshkbhkxdb.cpp:686
-namespace f4m_1414a7b80 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xd0];
-	unsigned __int64 ud0;
-	unsigned __int64 ud8;
-};
-
-
-
-void BShkbHkxDB_QueuedHandles_SetCallback(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	apThis->ud0 = auiArg1;
-	apThis->ud8 = auiArg2;
-}
-}   // namespace f4m_1414a7b80
-
-// @f4 0x1414a7b90
-// BShkbHkxDB::QueuedHandles::OnErrorImpl   bshkbhkxdb.cpp:783
-namespace f4m_1414a7ba0 {
-class IAnimationGraphManagerLoadingTask;
-
-void BShkbHkxDB_QueuedHandles_OnErrorImpl(IAnimationGraphManagerLoadingTask*)
-{
-}
-}   // namespace f4m_1414a7ba0
-
-// @f4 0x1414a7ba0
-// BShkbHkxDB::QueuedHandles::DoOnCollectionFinished   bshkbhkxdb.cpp:790
-namespace f4m_1414a7bb0 {
-struct Callable
-{
-    virtual void unknown000();
-};
-
-struct Owner
-{
-    uint8_t unknown000[0xd0];
-    Callable* target;
-    void (*callback)(Callable*);
-};
-
-void BShkbHkxDB_QueuedHandles_DoOnCollectionFinished(Owner* owner)
-{
-    void (*callback)(Callable*) = owner->callback;
-    if (callback != NULL)
-        callback(owner->target);
-}
-}   // namespace f4m_1414a7bb0
-
 // @f4 0x1414a7bc0
 // BShkbHkxDB::QueuedHandles::TryCompleteTask   bshkbhkxdb.cpp:796
 namespace f4m_1414a7bd0 {

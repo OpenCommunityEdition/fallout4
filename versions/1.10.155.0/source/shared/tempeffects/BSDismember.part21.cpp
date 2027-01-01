@@ -9539,30 +9539,6 @@ extern "C" BSShaderMaterialExtraData* BSShaderMaterialExtraData_ctor(BSShaderMat
 }
 }   // namespace f4m_1402bbf30
 
-// @f4 0x1402bbf80
-// BSDismember::BoneMapEntry::BoneMapEntry   bsdismember.cpp:198
-namespace f4m_1402bbf90 {
-void BSFixedString_ctor_2(void* apThis);
-
-void* BSDismember_BoneMapEntry_ctor(void* apThis)
-{
-	BSFixedString_ctor_2(apThis);
-	return apThis;
-}
-}   // namespace f4m_1402bbf90
-
-// @f4 0x1402bbfa0
-// BSDismember::BoneMapEntry::BoneMapEntry   bsdismember.cpp:196
-namespace f4m_1402bbfb0 {
-void BSFixedString_ctor(void*, int);
-
-void* BSDismember_BoneMapEntry_ctor_2(void* apArg1)
-{
-    BSFixedString_ctor(apArg1, 0);
-    return apArg1;
-}
-}   // namespace f4m_1402bbfb0
-
 // @f4 0x1402bc090
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::EntryAccum::EntryAccum   bstbtree.h:135
 namespace f4m_1402bc0a0 {
@@ -10080,18 +10056,6 @@ OwnedRef** NiPointer_op_assign(OwnedRef** destination, OwnedRef* const* source) 
     return destination;
 }
 }   // namespace f4m_1402bd150
-
-// @f4 0x1402bd260
-// BSDismember::BoneMapEntry::operator=   bsdismember.cpp:202
-namespace f4m_1402bd270 {
-void BSFixedString_op_assign(void* apThis);
-
-void* BSDismember_BoneMapEntry_op_assign(void* apThis)
-{
-	BSFixedString_op_assign(apThis);
-	return apThis;
-}
-}   // namespace f4m_1402bd270
 
 // @f4 0x1402bd310
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::EntryAccum::operator=   bstbtree.h:144
@@ -11235,23 +11199,6 @@ bool BSDismember::FindRootFunctor::DoFind(NiNode* apNode)
     return found;
 }
 }   // namespace f4m_1402bee90
-
-// @f4 0x1402beff0
-// BSDismember::FindRootFunctor::Find   bsdismember.cpp:385
-namespace f4m_1402bf000 {
-uint64_t BSDismember_FindRootFunctor_DoFind();
-
-uint64_t BSDismember_FindRootFunctor_Find(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        BSDismember_FindRootFunctor_DoFind();
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        return value2;
-    }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    return value1;
-}
-}   // namespace f4m_1402bf000
 
 // @f4 0x1402bf050
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,FinalizeDismembermentData *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BS   bstscattertable.h:301

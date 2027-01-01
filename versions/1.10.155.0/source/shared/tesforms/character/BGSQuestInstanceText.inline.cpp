@@ -1,17 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSQuestInstanceText.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSRefAlias;
 class __declspec(dllexport) BGSQuestInstanceText;
 class __declspec(dllexport) BGSBaseAlias;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/misc/globalfunc.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsquestinstancetext.h"
 #include "shared/tesforms/character/bgsquestinstancetext.local.h"
+#include "shared/tesforms/character/bgsrefalias.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
@@ -22,6 +35,7 @@ template BSContainer::ForEachResult BSTArray<TESGlobal *, BSTArrayHeapAllocator>
 template void TESQuest::ForEachAlias<QuestInstanceDataCollectFunc>(QuestInstanceDataCollectFunc &) const;
 template void TESQuest::ForEachTextGlobal<QuestInstanceDataCollectFunc>(QuestInstanceDataCollectFunc &) const;
 template bool BGSLoadGameBuffer::LoadFormID<TESGlobal const>(TESGlobal const *&);
+template void ReplaceTagsWithText<InstanceDataParserFunc>(BSStringT<char, -1, ::DynamicMemoryManagementPol> &, InstanceDataParserFunc &);
 template BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BGSBaseAlias *>::BSTArrayConstIterator(BGSBaseAlias *const *);

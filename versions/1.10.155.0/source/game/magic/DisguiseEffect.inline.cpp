@@ -3,9 +3,17 @@
 class __declspec(dllexport) DetectionListener;
 class __declspec(dllexport) DetectionCollector;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectionlistener.h"
 #include "game/magic/disguiseeffect.local.h"

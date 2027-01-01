@@ -3398,63 +3398,6 @@ void KeyCollector::lambda_2eb45f00_op_call(unsigned int group)
 }
 }   // namespace f4m_142822e70
 
-// @f4 0x142822fd0
-// <lambda_eb0abfbb8339cf35bc66933baf6e6621>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142822fe0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_eb0abfbb_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_142822fe0
-
-// @f4 0x1428230e0
-// <lambda_96d4c346030f9448ed66d9aff1a8f7d8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428230f0 {
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_96d4c346_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_1428230f0
-
-// @f4 0x142823100
-// <lambda_96d4c346030f9448ed66d9aff1a8f7d8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142823110 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_96d4c346(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142823110
-
 // @f4 0x142823200
 // BSTObjectArena<`BSShaderUtil::CombineObjects'::`2'::Bucket,BSTObjectArenaScrapAlloc,32>::ForEach<<lambda_bebcec85c1839cf4c3c02cc4f02054c2> >   bstobjectarena.h:401
 namespace f4m_142823210 {
@@ -3894,52 +3837,6 @@ void BSResource_EntryBucketQueue_Process_2(BucketPool* pool, PoolOwner* owner) {
 }
 }   // namespace f4m_1428234e0
 
-// @f4 0x1428235c0
-// BSVisit::TraverseScenegraphAVObjects<DoEnableWeaponBlood>   bsnodevisitation.h:394
-namespace f4m_1428235d0 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int DoEnableWeaponBlood_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = DoEnableWeaponBlood_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1428235d0
-
 // @f4 0x142823690
 // BSVisit::TraverseScenegraphAVObjects<DoSetAlphaTestRef>   bsnodevisitation.h:394
 namespace f4m_1428236a0 {
@@ -4154,106 +4051,6 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* object, NiAVObject*& found)
     return result;
 }
 }   // namespace f4m_142823770
-
-// @f4 0x142823840
-// BSVisit::TraverseScenegraphGeometries<enum BSVisit::BSVisitControl __cdecl(NiAVObject *)>   bsnodevisitation.h:165
-namespace f4m_142823850 {
-struct SceneNode;
-struct SceneGeometry;
-
-// A scene-graph object with the type-cast virtuals at slots 4 (node) and 8 (geometry).
-struct SceneObject
-{
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual SceneNode* AsNode();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual SceneGeometry* AsGeometry();
-};
-
-struct SceneObjectArray
-{
-	SceneObject** m_data;
-	unsigned short m_capacity;
-	unsigned short m_size;
-};
-
-struct SceneNode
-{
-	void* m_vtable;
-	unsigned long long m_unk008;
-	unsigned long long m_unk010;
-	unsigned long long m_unk018;
-	unsigned long long m_unk020;
-	unsigned long long m_unk028;
-	unsigned long long m_unk030;
-	unsigned long long m_unk038;
-	unsigned long long m_unk040;
-	unsigned long long m_unk048;
-	unsigned long long m_unk050;
-	unsigned long long m_unk058;
-	unsigned long long m_unk060;
-	unsigned long long m_unk068;
-	unsigned long long m_unk070;
-	unsigned long long m_unk078;
-	unsigned long long m_unk080;
-	unsigned long long m_unk088;
-	unsigned long long m_unk090;
-	unsigned long long m_unk098;
-	unsigned long long m_unk0A0;
-	unsigned long long m_unk0A8;
-	unsigned long long m_unk0B0;
-	unsigned long long m_unk0B8;
-	unsigned long long m_unk0C0;
-	unsigned long long m_unk0C8;
-	unsigned long long m_unk0D0;
-	unsigned long long m_unk0D8;
-	unsigned long long m_unk0E0;
-	unsigned long long m_unk0E8;
-	unsigned long long m_unk0F0;
-	unsigned long long m_unk0F8;
-	unsigned long long m_unk100;
-	unsigned long long m_unk108;
-	unsigned long long m_unk110;
-	unsigned long long m_unk118;
-	unsigned long long m_unk120;
-	SceneObjectArray m_children;
-};
-
-typedef int (*GeometryVisitor)(SceneGeometry* a_geometry);
-
-// Visits every geometry under an object until the visitor returns 1.
-int BSVisit_TraverseScenegraphGeometries_8(SceneObject* a_object, GeometryVisitor a_visitor)
-{
-	int result = 0;
-	if (a_object)
-	{
-		SceneGeometry* geometry = a_object->AsGeometry();
-		if (geometry)
-		{
-			result = a_visitor(geometry);
-		}
-		else
-		{
-			SceneNode* node = a_object->AsNode();
-			if (node)
-			{
-				unsigned int count = node->m_children.m_size;
-				for (unsigned int i = 0; i < count && result != 1; ++i)
-				{
-					SceneObject* child = node->m_children.m_data[i];
-					result = BSVisit_TraverseScenegraphGeometries_8(child, a_visitor);
-				}
-			}
-		}
-	}
-	return result;
-}
-}   // namespace f4m_142823850
 
 // @f4 0x1428238f0
 // BSVisit::TraverseScenegraphGeometries<<lambda_053cdb09b547cab9fd5e6f9dc8e35001> >   bsnodevisitation.h:130
@@ -4592,159 +4389,6 @@ namespace BSVisit
     template BSVisitControl TraverseScenegraphGeometries<DoGetEditorAlphaTestRef>(NiAVObject*, DoGetEditorAlphaTestRef&);
 }
 }   // namespace f4m_142823a80
-
-// @f4 0x142823b40
-// BSVisit::TraverseScenegraphGeometries<DoSetProjectedUVColor>   bsnodevisitation.h:130
-namespace f4m_142823b50 {
-struct Node_142823b50;
-struct Leaf_142823b50;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_142823b50 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_142823b50* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_142823b50* AsLeaf();
-};
-
-struct Node_142823b50 {
-    uint8_t unk00[0x128];
-    Object_142823b50** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int DoSetProjectedUVColor_op_call(void* visitor, Leaf_142823b50* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_7(Object_142823b50* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_142823b50* leaf = object->AsLeaf()) {
-            result = DoSetProjectedUVColor_op_call(visitor, leaf);
-        } else if (Node_142823b50* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_142823b50* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_7(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_142823b50
-
-// @f4 0x142823c00
-// BSVisit::TraverseScenegraphGeometries<DoSetProjectedUVData>   bsnodevisitation.h:130
-namespace f4m_142823c10 {
-struct Node_142823c10;
-struct Leaf_142823c10;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_142823c10 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_142823c10* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_142823c10* AsLeaf();
-};
-
-struct Node_142823c10 {
-    uint8_t unk00[0x128];
-    Object_142823c10** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int DoSetProjectedUVData_op_call(void* visitor, Leaf_142823c10* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_5(Object_142823c10* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_142823c10* leaf = object->AsLeaf()) {
-            result = DoSetProjectedUVData_op_call(visitor, leaf);
-        } else if (Node_142823c10* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_142823c10* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_5(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_142823c10
-
-// @f4 0x142823cc0
-// BSVisit::TraverseScenegraphGeometries<DoSetProjectedUVParams>   bsnodevisitation.h:130
-namespace f4m_142823cd0 {
-struct Node_142823cd0;
-struct Leaf_142823cd0;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_142823cd0 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_142823cd0* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_142823cd0* AsLeaf();
-};
-
-struct Node_142823cd0 {
-    uint8_t unk00[0x128];
-    Object_142823cd0** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int DoSetProjectedUVParams_op_call(void* visitor, Leaf_142823cd0* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_6(Object_142823cd0* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_142823cd0* leaf = object->AsLeaf()) {
-            result = DoSetProjectedUVParams_op_call(visitor, leaf);
-        } else if (Node_142823cd0* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_142823cd0* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_6(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_142823cd0
 
 // @f4 0x142823d80
 // BSVisit::TraverseScenegraphGeometries<`anonymous namespace'::RetrieveShadowFlagFunctor>   bsnodevisitation.h:130
@@ -5722,16 +5366,6 @@ ResultPair_142824ad0* BSTObjectArena_End(SourceObject_142824ad0* source, ResultP
 }
 }   // namespace f4m_142824ad0
 
-// @f4 0x142824b00
-// BSShaderManager::GetDebugMode   bsshadermanager.h:654
-namespace f4m_142824b10 {
-extern unsigned int DAT_146721c1c;
-unsigned int BSShaderManager_GetDebugMode()
-{
-    return DAT_146721c1c;
-}
-}   // namespace f4m_142824b10
-
 // @f4 0x142824b10
 // BSLightingShaderProperty::GetEmitColor   bslightingshaderproperty.h:561
 namespace f4m_142824b20 {
@@ -5761,27 +5395,6 @@ Vec3_142824b20* Object_142824b20::BSLightingShaderProperty_GetEmitColor(Vec3_142
     return out;
 }
 }   // namespace f4m_142824b20
-
-// @f4 0x142824b60
-// NiAlphaProperty::GetEnableEditorAlphaRef   nialphaproperty.inl:122
-namespace f4m_142824b70 {
-// Stand-in for the object this getter reads; only the flag word at 0x28 is known.
-struct Unk142824B70 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint16_t unk28;
-};
-
-static_assert(offsetof(Unk142824B70, unk28) == 0x28, "flag word offset");
-
-// Returns bit 15 of the flag word.
-unsigned int NiAlphaProperty_GetEnableEditorAlphaRef(const Unk142824B70* obj) {
-    return obj->unk28 >> 15;
-}
-}   // namespace f4m_142824b70
 
 // @f4 0x142824cc0
 // BSTObjectArena<`BSShaderUtil::CombineObjects'::`2'::Bucket,BSTObjectArenaScrapAlloc,32>::QEmpty   bstobjectarena.h:157
@@ -5902,125 +5515,6 @@ struct Obj {
 void* BSDFCompositeShader_QScreenTriShape(Obj* self) { return self->m_value; }
 }   // namespace f4m_142824d40
 
-// @f4 0x142824d40
-// BSShadowLight::QShadowMap   bsshadowlight.h:158
-namespace f4m_142824d50 {
-// One element stored in the indexed table; the field read by this accessor sits at 0x50.
-struct Record {
-    __int64 unk00;
-    __int64 unk08;
-    __int64 unk10;
-    __int64 unk18;
-    __int64 unk20;
-    __int64 unk28;
-    __int64 unk30;
-    __int64 unk38;
-    __int64 unk40;
-    __int64 unk48;
-    int value;  // 0x50
-    int unk54;
-    int unk58;
-    int unk5C;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6C;
-    int unk70;
-    int unk74;
-    int unk78;
-    int unk7C;
-    int unk80;
-    int unk84;
-    int unk88;
-    int unk8C;
-    int unk90;
-    int unk94;
-    int unk98;
-    int unk9C;
-    int unkA0;
-    int unkA4;
-    int unkA8;
-    int unkAC;
-    int unkB0;
-    int unkB4;
-    int unkB8;
-    int unkBC;
-    int unkC0;
-    int unkC4;
-    int unkC8;
-    int unkCC;
-    int unkD0;
-    int unkD4;
-    int unkD8;
-    int unkDC;
-    int unkE0;
-    int unkE4;
-    int unkE8;
-    int unkEC;
-};
-
-// The owner object; the pointer to the table of Records lives at 0x198.
-struct Owner {
-    __int64 unk000;
-    __int64 unk008;
-    __int64 unk010;
-    __int64 unk018;
-    __int64 unk020;
-    __int64 unk028;
-    __int64 unk030;
-    __int64 unk038;
-    __int64 unk040;
-    __int64 unk048;
-    __int64 unk050;
-    __int64 unk058;
-    __int64 unk060;
-    __int64 unk068;
-    __int64 unk070;
-    __int64 unk078;
-    __int64 unk080;
-    __int64 unk088;
-    __int64 unk090;
-    __int64 unk098;
-    __int64 unk0A0;
-    __int64 unk0A8;
-    __int64 unk0B0;
-    __int64 unk0B8;
-    __int64 unk0C0;
-    __int64 unk0C8;
-    __int64 unk0D0;
-    __int64 unk0D8;
-    __int64 unk0E0;
-    __int64 unk0E8;
-    __int64 unk0F0;
-    __int64 unk0F8;
-    __int64 unk100;
-    __int64 unk108;
-    __int64 unk110;
-    __int64 unk118;
-    __int64 unk120;
-    __int64 unk128;
-    __int64 unk130;
-    __int64 unk138;
-    __int64 unk140;
-    __int64 unk148;
-    __int64 unk150;
-    __int64 unk158;
-    __int64 unk160;
-    __int64 unk168;
-    __int64 unk170;
-    __int64 unk178;
-    __int64 unk180;
-    __int64 unk188;
-    __int64 unk190;
-    Record* records;  // 0x198
-};
-
-// Returns the value field of the indexed record.  src: indexed table, stride 0xf0.
-int BSShadowLight_QShadowMap(Owner* self, uint32_t index) {
-    return self->records[index].value;
-}
-}   // namespace f4m_142824d50
-
 // @f4 0x142824d60
 // BSDFLightShader::QSphereShape   bsdflightshader.h:63
 namespace f4m_142824d70 {
@@ -6136,18 +5630,6 @@ void* PoolAlloc_142824e00(Pool_142824e00* pool)
 }
 }   // namespace f4m_142824e00
 
-// @f4 0x142b4b790
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4b7a0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142b4b7a0
-
 // @f4 0x142b4b7a0
 // `anonymous namespace'::`dynamic initializer for 'UndoTintExtraTag''   bsshaderutil.cpp:3840
 namespace f4m_142b4b7b0 {
@@ -6165,16 +5647,6 @@ void InitializeUTNTFixedString()
     atexit_f(destroy_UndoTintExtraTag);
 }
 }   // namespace f4m_142b4b7b0
-
-// @f4 0x142c09130
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c09140 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142c09140
 
 // @f4 0x142c09140
 // `anonymous namespace'::`dynamic atexit destructor for 'UndoTintExtraTag''

@@ -50,36 +50,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140bb8600
 
-// @f4 0x140bb8640
-// SPECIALMenuEvent::RegisterSink   specialmenu.cpp:587
-namespace f4m_140bb8650 {
-struct Object;
-struct Owner;
-Owner* SPECIALMenuEvent_QSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void SPECIALMenuEvent_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(SPECIALMenuEvent_QSource(object), object);
-}
-}   // namespace f4m_140bb8650
-
-// @f4 0x140bb8670
-// SPECIALMenuEvent::UnregisterSink   specialmenu.cpp:592
-namespace f4m_140bb8680 {
-struct Object;
-struct Owner;
-Owner* SPECIALMenuEvent_QSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void SPECIALMenuEvent_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(SPECIALMenuEvent_QSource(object), object);
-}
-}   // namespace f4m_140bb8680
-
 // @f4 0x140bb86a0
 // SPECIALMenuEvent::Notify   specialmenu.cpp:597
 namespace f4m_140bb86b0 {
@@ -239,25 +209,6 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu_140bb8c10* menu, const BSFixed
     return handled;
 }
 }   // namespace f4m_140bb8c10
-
-// @f4 0x140bb8db0
-// SPECIALMenu::MapCodeObjectFunctions   specialmenu.cpp:164
-namespace f4m_140bb8dc0 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void SPECIALMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "initMenu", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "modValue", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "startEditText", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "endEditText", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "tryCloseMenu", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "playSound", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlayPerkSound", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "StopPerkSound", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "confirmResetPoints", 8);
-}
-}   // namespace f4m_140bb8dc0
 
 // @f4 0x140bb8e80
 // SPECIALMenu::Call   specialmenu.cpp:241
@@ -734,20 +685,6 @@ void SPECIALMenu_VirtualKeyboardDone(SPECIALMenu* menu, const char* enteredName)
 }
 }   // namespace f4m_140bb9220
 
-// @f4 0x140bb9230
-// SPECIALMenu::VirtualKeyboardUserCancelled   specialmenu.cpp:200
-namespace f4m_140bb9240 {
-// Same code as 0x1414d8440 (matched). Original name unknown.
-
-void SPECIALMenu_OnVirtualKeyboardCancel(void* apThis);
-
-void SPECIALMenu_VirtualKeyboardUserCancelled(void* apThis)
-{
-	if (apThis)
-		SPECIALMenu_OnVirtualKeyboardCancel(apThis);
-}
-}   // namespace f4m_140bb9240
-
 // @f4 0x140bb9c30
 // SPECIALMenu::UpdateMenu   specialmenu.cpp:454
 namespace f4m_140bb9c40 {
@@ -955,42 +892,6 @@ void SPECIALMenu_UpdateMenu(SpecialMenu* menu) {
 }
 }   // namespace f4m_140bb9c40
 
-// @f4 0x140bba160
-// SPECIALMenu::PlayPerkSound   specialmenu.cpp:568
-namespace f4m_140bba170 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x108];
-    unsigned char m108; // +0x108
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-Object2* BGSAudio_GetSoundDescriptor(void*, void*);
-void BSSoundHandle_Play(void*);
-void BSSoundHandle_Stop(void*);
-void* BSAudioManager_QInstance();
-void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
-
-void SPECIALMenu_PlayPerkSound(Object* __restrict apArg1, void* apArg2)
-{
-    Object2* result = (Object2*)(BGSAudio_GetSoundDescriptor(apArg2, apArg2));
-    BSSoundHandle_Stop(&apArg1->m108);
-    if (result != 0)
-    {
-        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &apArg1->m108, &result->m20, 0.0f, 0x10u, 0);
-        BSSoundHandle_Play(&apArg1->m108);
-    }
-}
-}   // namespace f4m_140bba170
-
 // @f4 0x140bba5f0
 // `anonymous namespace'::LoadValidChars   specialmenu.cpp:55
 namespace f4m_140bba600 {
@@ -1050,21 +951,6 @@ void LoadValidChars_f() {
     }
 }
 }   // namespace f4m_140bba600
-
-// @f4 0x140bba840
-// nsSPECIALMenu::ShowMenu   specialmenu.cpp:100
-namespace f4m_140bba850 {
-extern void* DAT_1458d0ac8;
-
-void* InterfaceStrings_QSPECIALMenu();
-void UIMessageQueue_AddMessage(void*, void*, int);
-
-void nsSPECIALMenu_ShowMenu()
-{
-    void* value = DAT_1458d0ac8;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QSPECIALMenu(), 1);
-}
-}   // namespace f4m_140bba850
 
 // @f4 0x140bba880
 // <lambda_eda7781f55d3f87ee1380ed0acc270ca>::operator()   bsqueuedresourcecollection.h:216
@@ -1220,31 +1106,6 @@ void BSGFxObject_make_unique_ptr(Object** slot, char* source, void* argument)
     }
 }
 }   // namespace f4m_140bbac50
-
-// @f4 0x140bbadc0
-// TMenuFactory<SPECIALMenu,&g_pSPECIALMenuNameA>::TMenuFactory<SPECIALMenu,&g_pSPECIALMenuNameA>   tmenufactory.h:39
-namespace f4m_140bbadd0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the SPECIALMenu creator with the UI, creating the UI on first use.  src: STRING "SPECIALMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "SPECIALMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140bbadd0
 
 // @f4 0x140bbaeb0
 // BSTEventSource<SPECIALMenuEvent::NameChangedEvent>::~BSTEventSource<SPECIALMenuEvent::NameChangedEvent>

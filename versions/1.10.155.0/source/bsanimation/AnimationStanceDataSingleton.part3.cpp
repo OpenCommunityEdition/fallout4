@@ -49,49 +49,6 @@ void AnimationStanceDataSingleton_KillSDM()
 }
 }   // namespace f4m_1416ab570
 
-// @f4 0x1416ab5a0
-// AnimationStanceDataSingleton::GetStanceDataTypeName   animationstancedatasingleton.cpp:203
-namespace f4m_1416ab5b0 {
-extern char AnimationStanceDBDataNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* AnimationStanceDataSingleton_GetStanceDataTypeName() const;
-};
-
-const void* BGSProcedureRangeExecState::AnimationStanceDataSingleton_GetStanceDataTypeName() const
-{
-    return &AnimationStanceDBDataNameSC_f;
-}
-}   // namespace f4m_1416ab5b0
-
-// @f4 0x1416ab5b0
-// AnimationStanceDataSingleton::GetAnimationStanceDataRelativePath   animationstancedatasingleton.cpp:211
-namespace f4m_1416ab5c0 {
-// Returns the string "Meshes\\AnimTextData\\AnimationStanceData".  src: STRING "Meshes\\AnimTextData\\AnimationStanceData"
-const char* GetMeshesAnimTextDataAnimationStanceDataPath()
-{
-    return "Meshes\\AnimTextData\\AnimationStanceData";
-}
-}   // namespace f4m_1416ab5c0
-
-// @f4 0x1416ab5c0
-// AnimationStanceDataSingleton::GetStanceDataForSubgraph   animationstancedatasingleton.cpp:222
-namespace f4m_1416ab5d0 {
-struct Manager;
-
-extern Manager* DAT_145b02fb8;
-
-void AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(Manager* manager, void* first, void* second);
-
-// Forwards both arguments to the global manager.
-void AnimationStanceDataSingleton_GetStanceDataForSubgraph(void* first, void* second)
-{
-    AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(DAT_145b02fb8, first, second);
-}
-}   // namespace f4m_1416ab5d0
-
 // @f4 0x1416ab5e0
 // AnimationStanceDataSingleton::QueueStanceDataForSubgraph   animationstancedatasingleton.cpp:231
 namespace f4m_1416ab5f0 {
@@ -372,53 +329,6 @@ AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton() throw()
 }
 }   // namespace f4m_1416ac220
 
-// @f4 0x1416ac6c0
-// AnimationStanceDataHelperSingleton::~AnimationStanceDataHelperSingleton   animationstancedatasingleton.cpp:43
-namespace f4m_1416ac6d0 {
-extern uint8_t BSTScatterTableKernel_NoOpFunctor;
-extern void* DAT_145b02fb8;
-
-void BSTScatterTableBase_KillTable(void* arg0, void* arg1, bool arg2);
-
-void AnimationStanceDataHelperSingleton_dtor(uint8_t* object)
-{
-    BSTScatterTableBase_KillTable(object + 0x10, &BSTScatterTableKernel_NoOpFunctor, true);
-    DAT_145b02fb8 = 0;
-}
-}   // namespace f4m_1416ac6d0
-
-// @f4 0x1416ac6f0
-// AnimationStanceDataSingletonDBData::~AnimationStanceDataSingletonDBData   animationstancedatasingleton.cpp:135
-namespace f4m_1416ac700 {
-// The base animation database object.  src: RTTI (base of the class, placeholder name binds the destructor)
-class _FUN_1414a5c20
-{
-public:
-    virtual ~_FUN_1414a5c20();
-};
-
-// The singleton stance database.  src: RTTI (class key)
-class AnimationStanceDataSingletonDBData : public _FUN_1414a5c20
-{
-public:
-    virtual ~AnimationStanceDataSingletonDBData();
-
-    void* m_pUnk008;  // 0x08
-};
-
-// The global stance database registry.  src: reasoned name
-extern "C" uint8_t* DAT_145b02fb8;
-
-// Removes a registered stance database entry.  src: reasoned name
-extern "C" void AnimationStanceDataHelperSingleton_RemoveStanceDataForSubgraph(void* pRegistry, void** ppEntry);
-
-AnimationStanceDataSingletonDBData::~AnimationStanceDataSingletonDBData()
-{
-    if (DAT_145b02fb8 != NULL && m_pUnk008 != NULL)
-        AnimationStanceDataHelperSingleton_RemoveStanceDataForSubgraph(DAT_145b02fb8, &m_pUnk008);
-}
-}   // namespace f4m_1416ac700
-
 // @f4 0x1416ac950
 // AnimationStanceDataHelperSingleton::`scalar deleting destructor'
 namespace f4m_1416ac960 {
@@ -453,46 +363,6 @@ void* AnimationStanceDataHelperSingleton_scalar_deleting_destructor(Object* apAr
     return apArg1;
 }
 }   // namespace f4m_1416ac960
-
-// @f4 0x1416ac9c0
-// AnimationStanceDataSingletonDBData::`scalar deleting destructor'
-namespace f4m_1416ac9d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142dc08c0[];
-extern unsigned char DAT_1438cc980[];
-extern void* DAT_145b02fb8;
-void* BSAnimationDBData_dtor(void*);
-void* AnimationStanceDataHelperSingleton_RemoveStanceDataForSubgraph(void*, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* AnimationStanceDataSingletonDBData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142dc08c0;
-    if (DAT_145b02fb8 != 0 && apArg1->m8 != 0)
-    {
-        AnimationStanceDataHelperSingleton_RemoveStanceDataForSubgraph(DAT_145b02fb8, &apArg1->m8);
-    }
-    BSAnimationDBData_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1416ac9d0
 
 // @f4 0x1416acd20
 // BSTSingletonSDMOpStaticBuffer<AnimationStanceDataHelperSingleton>::Destroy   bstsingleton.h:225
@@ -542,23 +412,6 @@ bool BSTHashMapBase_GetAt(TableOwner* owner, void* const& key, void*& value)
     return owner->table.Lookup(key, value);
 }
 }   // namespace f4m_1416acda0
-
-// @f4 0x1416acfc0
-// AnimationStanceDataSingletonDBData::GetDBDataTypeImpl   animationstancedatasingleton.cpp:144
-namespace f4m_1416acfd0 {
-extern char AnimationStanceDBDataNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* AnimationStanceDataSingletonDBData_GetDBDataTypeImpl() const;
-};
-
-const void* BGSProcedureRangeExecState::AnimationStanceDataSingletonDBData_GetDBDataTypeImpl() const
-{
-    return &AnimationStanceDBDataNameSC_f;
-}
-}   // namespace f4m_1416acfd0
 
 // @f4 0x1416ad250
 // BSTSingletonSDM<AnimationStanceDataHelperSingleton,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197

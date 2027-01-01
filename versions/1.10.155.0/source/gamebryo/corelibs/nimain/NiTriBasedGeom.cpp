@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nigeometry.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -16,6 +17,10 @@ NiTriBasedGeom::~NiTriBasedGeom() {
 
 void NiTriBasedGeom::SetModelData(NiGeometryData *pkModelData) {
     NiGeometry::SetModelData(pkModelData);
+}
+
+void NiTriBasedGeom::CopyMembers(NiTriBasedGeom *pkDest, NiCloningProcess &kCloning) {
+    NiGeometry::CopyMembers(pkDest, kCloning);
 }
 
 void NiTriBasedGeom::LoadBinary(NiStream &kStream) {

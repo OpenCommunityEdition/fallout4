@@ -58,30 +58,6 @@ void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor)
 }
 }   // namespace f4m_1416a5670
 
-// @f4 0x1416a56b0
-// BSAnimGraphVisit::BShkbVisitor::GetRootBehaviorGraph   bsanimationgraphvisitation.cpp:59
-namespace f4m_1416a56c0 {
-// The part's value at +0x80.  src: reasoned name
-struct Part {
-    char unknown000[0x80];
-    void* value;
-};
-
-// An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
-    char unknown000[0x8];
-    Part* part;
-
-    void* BSAnimGraphVisit_BShkbVisitor_GetRootBehaviorGraph() const;
-};
-
-// The part's value, or null when there is no part.
-void* Owner::BSAnimGraphVisit_BShkbVisitor_GetRootBehaviorGraph() const
-{
-    return part ? part->value : 0;
-}
-}   // namespace f4m_1416a56c0
-
 // @f4 0x1416a56d0
 // BSAnimGraphVisit::BShkbVisitor::SetCharacter   bsanimationgraphvisitation.cpp:66
 namespace f4m_1416a56e0 {

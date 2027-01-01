@@ -146,30 +146,6 @@ void LoadBinary(BSSkyShaderPropertyView* property, SkyShaderStream& stream)
 }
 }   // namespace f4m_14287bfe0
 
-// @f4 0x14287c080
-// BSSkyShaderProperty::LinkObject   bsskyshaderproperty.cpp:39
-namespace f4m_14287c090 {
-void BSShaderProperty_LinkObject();
-
-void BSSkyShaderProperty_LinkObject(void)
-{
-    BSShaderProperty_LinkObject();
-    return;
-}
-}   // namespace f4m_14287c090
-
-// @f4 0x14287c090
-// BSSkyShaderProperty::RegisterStreamables   bsskyshaderproperty.cpp:44
-namespace f4m_14287c0a0 {
-void BSShaderProperty_RegisterStreamables();
-
-void BSSkyShaderProperty_RegisterStreamables(void)
-{
-    BSShaderProperty_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_14287c0a0
-
 // @f4 0x14287c0a0
 // BSSkyShaderProperty::SaveBinary   bsskyshaderproperty.cpp:49
 namespace f4m_14287c0b0 {
@@ -211,64 +187,6 @@ void BSSkyShaderProperty::BSSkyShaderProperty_SaveBinary(SkyPropertyStream_14287
     output->position += output->Write(&propertyValue, sizeof(propertyValue));
 }
 }   // namespace f4m_14287c0b0
-
-// @f4 0x14287c100
-// BSSkyShaderProperty::IsEqual   bsskyshaderproperty.cpp:56
-namespace f4m_14287c110 {
-void BSShaderProperty_IsEqual();
-
-void BSSkyShaderProperty_IsEqual(void)
-{
-    BSShaderProperty_IsEqual();
-    return;
-}
-}   // namespace f4m_14287c110
-
-// @f4 0x14287c110
-// BSSkyShaderProperty::CreateObject   bsskyshaderproperty.cpp:19
-namespace f4m_14287c120 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* BSSkyShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-
-struct AutoTag_14287c120 {
-    uint32_t prev;
-
-    AutoTag_14287c120(uint32_t v)
-    {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-
-    ~AutoTag_14287c120()
-    {
-        etMemContextS = prev;
-    }
-};
-
-static inline void* GetMemMgr_14287c120()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and constructs a 0xb0-byte object under TLS tag 0x3b.
-// src: reasoned name
-void* AllocWithTag_14287c120()
-{
-    AutoTag_14287c120 guard(0x3b);
-    void* obj = MemoryManager_Allocate(GetMemMgr_14287c120(), 0xb0, 0, false);
-    if (obj) {
-        return BSSkyShaderProperty_ctor(obj);
-    }
-    return 0;
-}
-}   // namespace f4m_14287c120
 
 // @f4 0x14287c250
 // BSSkyShaderProperty::BSSkyShaderProperty   bsskyshaderproperty.cpp:77
@@ -451,17 +369,6 @@ void BSSkyShaderProperty_dtor(Object* apArg1)
 }
 }   // namespace f4m_14287c330
 
-// @f4 0x14287c3e0
-// BSSkyShaderProperty::QShader   bsskyshaderproperty.cpp:104
-namespace f4m_14287c3f0 {
-class BSSkyShaderProperty;
-
-unsigned int BSSkyShaderProperty_QShader(const BSSkyShaderProperty*)
-{
-    return 7u;
-}
-}   // namespace f4m_14287c3f0
-
 // @f4 0x14287c610
 // BSSkyShaderProperty::ForEachTexture   bsskyshaderproperty.cpp:258
 namespace f4m_14287c620 {
@@ -489,19 +396,6 @@ int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVi
 }
 }   // namespace f4m_14287c620
 
-// @f4 0x14287c670
-// CreateNS_BSSkyShaderProperty::Create   bsskyshaderproperty.cpp:19
-namespace f4m_14287c680 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSSkyShaderProperty_CreateObject();
-
-void CreateNS_BSSkyShaderProperty_Create(void)
-{
-    BSSkyShaderProperty_CreateObject();
-    return;
-}
-}   // namespace f4m_14287c680
-
 // @f4 0x14287c680
 // BSSkyShaderProperty::`scalar deleting destructor'
 namespace f4m_14287c690 {
@@ -525,20 +419,6 @@ void* BSSkyShaderProperty_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14287c690
-
-// @f4 0x14287c6e0
-// BSSkyShaderProperty::GetBaseTexture   bsskyshaderproperty.h:65
-namespace f4m_14287c6f0 {
-struct Object {
-    uint8_t pad0[0x80];
-    void* field;
-};
-
-void* BSSkyShaderProperty_GetBaseTexture(Object* obj)
-{
-    return obj->field;
-}
-}   // namespace f4m_14287c6f0
 
 // @f4 0x142b4def0
 // `dynamic initializer for 'BSSkyShaderProperty::ms_RTTI''   bsskyshaderproperty.cpp:71

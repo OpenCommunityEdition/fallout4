@@ -367,68 +367,6 @@ void MovementTweenerAgentNodeFollower::Update(const MovementHandlerOutputDataSma
 }
 }   // namespace f4m_140f3f1a0
 
-// @f4 0x140f3f2e0
-// MovementTweenerAgentNodeFollower::SetFollowNode   movementtweeneragentnodefollower.cpp:133
-namespace f4m_140f3f2f0 {
-struct BSReadWriteLock
-{
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();     // LockForWrite
-
-struct BSAutoWriteLock_140f3f2f0
-{
-    explicit BSAutoWriteLock_140f3f2f0(BSReadWriteLock* l) throw() : lock(l) { BSReadWriteLock_LockForWrite(l); }
-    ~BSAutoWriteLock_140f3f2f0() throw()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
-
-struct RefObj_140f3f2f0
-{
-    virtual void v0();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-
-extern "C" long _InterlockedDecrement(volatile long*);
-extern "C" long _InterlockedIncrement(volatile long*);
-inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
-
-struct MovementTweenerAgentNodeFollower
-{
-    virtual void v0();
-    virtual void MovementTweenerAgentNodeFollower_SetFollowNode(RefObj_140f3f2f0** pNew);
-
-    uint8_t pad08[0x10];
-    RefObj_140f3f2f0* target;       // 0x18
-    BSReadWriteLock lock;           // 0x20
-};
-
-void MovementTweenerAgentNodeFollower::MovementTweenerAgentNodeFollower_SetFollowNode(RefObj_140f3f2f0** pNew)
-{
-    BSAutoWriteLock_140f3f2f0 guard(&lock);
-    RefObj_140f3f2f0* old = target;
-    RefObj_140f3f2f0* neu = *pNew;
-    if (old != neu)
-    {
-        if (neu)
-            _InterlockedIncrement(&neu->refCount);
-        target = neu;
-        if (old && AtomicDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_140f3f2f0
-
 // @f4 0x142aafed0
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterMovementTweenerAgentNodeFollower''   movementtweeneragentnodefollower.cpp:32
 namespace f4m_142aafee0 {

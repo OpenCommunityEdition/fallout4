@@ -7,6 +7,7 @@ SettingT<INISettingCollection> fActorAvoidanceDialogRadiusMult("fActorAvoidanceD
 
 namespace {
 
-CollectHighActorsAvoidanceData::CollectHighActorsAvoidanceData(BSScrapArray<IMovementAvoidanceManager::AvoidanceData> &arOutArray) : rOutArray(arOutArray) {}
+CollectHighActorsAvoidanceData::CollectHighActorsAvoidanceData(BSScrapArray<IMovementAvoidanceManager::AvoidanceData> &arOutArray) :
+                                                               rOutArray(arOutArray) {}
 
 }  // namespace

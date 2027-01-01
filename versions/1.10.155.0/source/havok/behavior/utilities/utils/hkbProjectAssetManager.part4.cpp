@@ -90,45 +90,6 @@ void hkbProjectAssetManager_linkCharacter(int64_t argument1,uint64_t argument2,i
 }
 }   // namespace f4m_141991450
 
-// @f4 0x141991490
-// hkbProjectAssetManager::linkBehavior   hkbprojectassetmanager.cpp:427
-namespace f4m_1419914a0 {
-struct Object_1419914a0 {
-    uint8_t unk00[0x1ab];
-    uint8_t flag1ab;
-};
-
-struct Source_1419914a0 {
-    uint8_t unk00[0x40];
-    uint8_t field40[0x28];
-    uint8_t field68[0x28];
-    uint8_t field90[0x28];
-    uint8_t fieldb8[8];
-};
-
-void* hkbProjectAssetManager_findBehavior(void* a, void* b);
-void hkbProjectAssetManager_unlinkBehavior(void* obj, void* other);
-void hkbBehaviorLinkingUtils_linkBehavior(Object_1419914a0* obj, void* rdx, void* r8, void* r9, void* stack);
-void hkbBehaviorGraph_computeUniqueNodeIds(Object_1419914a0* obj, int* out);
-void hkbBehaviorGraph_initializeGlobalTransitionData(Object_1419914a0* obj);
-
-void hkbProjectAssetManager_linkBehavior(void* a, void* b, Source_1419914a0* source)
-{
-    void* result = hkbProjectAssetManager_findBehavior(a, b);
-    Object_1419914a0* obj = (Object_1419914a0*)result;
-    hkbProjectAssetManager_unlinkBehavior(a, result);
-
-    if (obj->flag1ab == 0)
-    {
-        hkbBehaviorLinkingUtils_linkBehavior(obj, &source->field90, &source->field68, &source->field40, &source->fieldb8);
-        int local = 0;
-        hkbBehaviorGraph_computeUniqueNodeIds(obj, &local);
-    }
-
-    hkbBehaviorGraph_initializeGlobalTransitionData(obj);
-}
-}   // namespace f4m_1419914a0
-
 // @f4 0x141991520
 // hkbProjectAssetManager::linkAll   hkbprojectassetmanager.cpp:452
 namespace f4m_141991530 {
@@ -216,18 +177,6 @@ void hkbProjectAssetManager::linkAll(hkbSymbolLinker *eventLinker, hkbSymbolLink
   }
 }
 }   // namespace f4m_141991530
-
-// @f4 0x141991720
-// hkbProjectAssetManager::linkAll   hkbprojectassetmanager.cpp:510
-namespace f4m_141991730 {
-extern void hkbProjectAssetManager_linkAll(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-void hkbProjectAssetManager_linkAll_2(uint64_t argument1,int64_t argument2)
-{
-  hkbProjectAssetManager_linkAll((uint64_t)(argument1), (uint64_t)(argument2 + 0x40), (uint64_t)(argument2 + 0x68), (uint64_t)(argument2 + 0x90), (uint64_t)(argument2 + 0xb8));
-  return;
-}
-}   // namespace f4m_141991730
 
 // @f4 0x141991c10
 // hkbProjectAssetManager::createCharacter   hkbprojectassetmanager.cpp:675
@@ -633,24 +582,6 @@ void hkbProjectAssetManager::setAssetLoader(hkbAssetLoader* assetLoader)
     m_behaviorAssetLoader = assetLoader;
 }
 }   // namespace f4m_141991ea0
-
-// @f4 0x141991f20
-// hkbProjectAssetManager::accessScriptAssetLoader   hkbprojectassetmanager.cpp:1077
-namespace f4m_141991f30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa8];
-    void* ma8; // +0xa8
-};
-
-
-void* hkbProjectAssetManager_accessScriptAssetLoader(Object* apArg1)
-{
-    return apArg1->ma8;
-}
-}   // namespace f4m_141991f30
 
 // @f4 0x141991f30
 // hkbProjectAssetManager::setScriptAssetLoader   hkbprojectassetmanager.cpp:1082
@@ -1518,30 +1449,6 @@ void hkbProjectAssetManager_getAnimationBindingSetInfo(Object* apArg1, void* apA
     hkMapBase_getWithDefault(&apArg1->m58, apArg2, 0);
 }
 }   // namespace f4m_1419930e0
-
-// @f4 0x141993200
-// hkbProjectAssetManager::unlinkBehavior   hkbprojectassetmanager.cpp:1024
-namespace f4m_141993210 {
-extern void hkbBehaviorLinkingUtils_unlinkBehavior(uint64_t);
-
-void hkbProjectAssetManager_unlinkBehavior(uint64_t argument1,int64_t argument2)
-{
-  if ((argument2 == 0) || (*(char *)(argument2 + 0x1ab) == '\0')) {
-    return;
-  }
-  hkbBehaviorLinkingUtils_unlinkBehavior((uint64_t)(argument2));
-  return;
-}
-}   // namespace f4m_141993210
-
-// @f4 0x141993220
-// hkMath::max2<int,int>   hkssemathfuncs.inl:823
-namespace f4m_141993230 {
-int hkMath_max2(int apArg1, int apArg2)
-{
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_141993230
 
 // @f4 0x141993360
 // hkStorageStringMap<hkbProjectAssetManager::CharacterInfo *,hkContainerHeapAllocator>::hkStorageStringMap<hkbProjectAssetManager::CharacterInfo *,hkContainerHeapAllocator>

@@ -117,35 +117,6 @@ NiPick::NiPick(unsigned int uiResultsInitialSize, unsigned int uiResultsGrowBy)
 }
 }   // namespace f4m_141bdb810
 
-// @f4 0x141bdb8b0
-// NiPick::~NiPick   nipick.cpp:48
-namespace f4m_141bdb8c0 {
-extern "C" void NiPick_Results_dtor(void* self);
-
-struct RefCounted_141bdb8c0 {
-    void** vtable;
-    volatile long refCount;
-};
-
-struct Cls_141bdb8c0 {
-    uint8_t unk00[0x18];
-    RefCounted_141bdb8c0* refObj;
-};
-
-extern "C" void NiPick_dtor(Cls_141bdb8c0* self)
-{
-    NiPick_Results_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
-    RefCounted_141bdb8c0* p = self->refObj;
-    if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            typedef void (*ReleaseFn)(RefCounted_141bdb8c0*);
-            ReleaseFn fn = reinterpret_cast<ReleaseFn>(p->vtable[1]);
-            fn(p);
-        }
-    }
-}
-}   // namespace f4m_141bdb8c0
-
 // @f4 0x141bdb8f0
 // NiPick::PickObjects   nipick.cpp:59
 namespace f4m_141bdb900 {
@@ -415,83 +386,6 @@ NiPick::Results* NiPick::Results::NiPick_Results_ctor(uint32_t maxSize, uint32_t
     return this;
 }
 }   // namespace f4m_141bdbc50
-
-// @f4 0x141bdbd30
-// NiPick::Results::~Results   nipick.inl:305
-namespace f4m_141bdbd40 {
-namespace NiBSScrapAdapter { void DeallocateFromScrap(void *); }
-void NiPick_Results_dtor(uint8_t *self);
-
-extern uint8_t DAT_142e1bd08;
-extern uint8_t DAT_142e1bd28;
-
-inline uint32_t decref_11(int64_t * v1, int64_t * v3)
-{
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
-    if (count == 0) {
-        (*(void (**)(int64_t *))(*v3 + 8))(v3);
-    }
-    return count;
-}
-
-void NiPick_Results_dtor(uint8_t *self)
-{
-    int64_t *v1;
-    int64_t *v2;
-    int64_t *v3;
-    uint32_t v4;
-
-    *(uint8_t ***)self = (uint8_t **)(&DAT_142e1bd28);
-    for (v4 = 0; v4 < *(uint16_t *)(self + 0x12); v4 = v4 + 1) {
-        v2 = *(int64_t **)((uint64_t)v4 * 8 + *(int64_t *)(self + 8));
-        v3 = (int64_t *)v2[6];
-        if (v3 != (int64_t *)0x0) {
-            v1 = v3 + 1;
-            decref_11(v1, v3);
-        }
-        v2 = (int64_t *)*v2;
-        if (v2 != (int64_t *)0x0) {
-            v3 = v2 + 1;
-            if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
-                (*(void (**)(int64_t *))(*v2 + 8))(v2);
-            }
-        }
-        NiBSScrapAdapter::DeallocateFromScrap((void *)(*(uint8_t **)((uint64_t)v4 * 8 + *(int64_t *)(self + 8))));
-    }
-    *(uint8_t ***)self = (uint8_t **)(&DAT_142e1bd08);
-    NiBSScrapAdapter::DeallocateFromScrap((void *)(*(uint8_t **)(self + 8)));
-    return;
-}
-}   // namespace f4m_141bdbd40
-
-// @f4 0x141bdbf50
-// NiPick::Results::`scalar deleting destructor'
-namespace f4m_141bdbf60 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace NiPick {
-    class Results;
-}
-
-void NiPick_Results_dtor(NiPick::Results* object);  // NiPick::Results's destructor
-
-// src: RTTI (slot 0 of NiPick::Results's vtable, .?AVResults@NiPick@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiPick::Results* object, unsigned int flags)
-{
-    NiPick_Results_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141bdbf60
 
 // @f4 0x141bdbfc0
 // NiPick::Results::ClearArray   nipick.inl:360

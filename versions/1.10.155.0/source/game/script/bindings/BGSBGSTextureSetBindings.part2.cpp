@@ -6,19 +6,6 @@
 #include <utility>
 #include <intrin.h>
 
-// @f4 0x1413b8f10
-// GameScript::BindBGSTextureSetTypeToScript   bgsbgstexturesetbindings.cpp:18
-namespace f4m_1413b8f20 {
-// src: STRING "TextureSet" (the script object type name it passes); reasoned name. It forwards the type id 0x9 and
-// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSTextureSetTypeToScript(void** owner)
-{
-    void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x9, "TextureSet");
-}
-}   // namespace f4m_1413b8f20
-
 // @f4 0x142ad8520
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad8530 {

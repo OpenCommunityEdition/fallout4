@@ -4,18 +4,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141c1b5e0
-// NiInterpController::CopyMembers   niinterpcontroller.cpp:126
-namespace f4m_141c1b5f0 {
-void NiTimeController_CopyMembers();
-
-void NiInterpController_CopyMembers(void)
-{
-    NiTimeController_CopyMembers();
-    return;
-}
-}   // namespace f4m_141c1b5f0
-
 // @f4 0x141c1b640
 // NiInterpController::ResetTimeExtrema   niinterpcontroller.cpp:41
 namespace f4m_141c1b650 {
@@ -360,63 +348,6 @@ void NiInterpController::GuaranteeTimeRange(NiAVObject* pkObject, float fStartTi
     }
 }
 }   // namespace f4m_141c1b680
-
-// @f4 0x141c1b810
-// NiInterpController::NiInterpController   niinterpcontroller.cpp:31
-namespace f4m_141c1b820 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned short u10;
-};
-
-extern void* DAT_142e1cc38[];
-void NiTimeController_ctor();
-
-Object* NiInterpController_ctor(Object* apThis)
-{
-	NiTimeController_ctor();
-	apThis->pVtable = DAT_142e1cc38;
-	apThis->u10 = apThis->u10 & 0xffdf;
-	return apThis;
-}
-}   // namespace f4m_141c1b820
-
-// @f4 0x141c1b840
-// NiInterpController::`scalar deleting destructor'
-namespace f4m_141c1b850 {
-// NiInterpController::`scalar deleting destructor'  // src: RTTI (NiInterpController vtable slot 0)
-// Destroys the controller and, when the low flag bit is set, returns its
-// memory to the shared memory manager pool.
-
-struct NiInterpController;
-
-void NiTimeController_dtor(NiInterpController* self);
-void MemoryManager_UpdateInitState(void* manager, unsigned int* initFence);
-void MemoryManager_Deallocate(void* manager, void* block, bool freeMemory);
-
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-void* NiInterpController_scalar_deleting_destructor(NiInterpController* self, unsigned int flags)
-{
-    NiTimeController_dtor(self);
-
-    if ((flags & 1) != 0)
-    {
-        // The pool must be fully initialized before it can take a block back.
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-
-        MemoryManager_Deallocate(DAT_1438cc980, self, false);
-    }
-
-    return self;
-}
-}   // namespace f4m_141c1b850
 
 // @f4 0x142af08b0
 // `dynamic initializer for 'NiInterpController::ms_RTTI''   niinterpcontroller.cpp:24

@@ -3,31 +3,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x1409f9990
-// PipboyCommandResult::PipboyCommandResult   pipboycommandresult.cpp:32
-namespace f4m_1409f99a0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	unsigned char uc;
-	unsigned char ud;
-};
-
-extern void* DAT_142d12208[];
-
-Object* PipboyCommandResult_ctor(Object* apThis, unsigned int auiArg1, unsigned char auiArg2, unsigned char auiArg3)
-{
-	apThis->u8 = (unsigned int)auiArg1;
-	apThis->uc = (unsigned char)auiArg2;
-	apThis->pVtable = DAT_142d12208;
-	apThis->ud = (unsigned char)auiArg3;
-	return apThis;
-}
-}   // namespace f4m_1409f99a0
-
 // @f4 0x1409f99b0
 // PipboyCommandResult::Serialize   pipboycommandresult.cpp:39
 namespace f4m_1409f99c0 {

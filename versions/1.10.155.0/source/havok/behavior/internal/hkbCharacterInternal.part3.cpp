@@ -4,29 +4,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x14198c8f0
-// hkbCharacter::clearLuaState   hkbcharacterinternal.cpp:57
-namespace f4m_14198c900 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xc0];
-    void* mc0; // +0xc0
-};
-
-void hkbLuaBase_closeLua(void*);
-
-void hkbCharacter_clearLuaState(Object* apArg1)
-{
-    if (apArg1->mc0 != 0)
-    {
-        hkbLuaBase_closeLua(apArg1->mc0);
-    }
-    apArg1->mc0 = 0;
-}
-}   // namespace f4m_14198c900
-
 // @f4 0x14198cb90
 // hkbCharacter::rebuildLuaScripts   hkbcharacterinternal.cpp:190
 namespace f4m_14198cba0 {
@@ -154,43 +131,6 @@ bool hkbCharacter_connectLuaDebugger(Outer_14198cca0* obj)
     return false;
 }
 }   // namespace f4m_14198cca0
-
-// @f4 0x14198ccd0
-// hkbCharacter::disconnectLuaDebugger   hkbcharacterinternal.cpp:172
-namespace f4m_14198cce0 {
-struct Object_14198cce0 {
-    char pad00[0xc0];
-    void* pTarget;
-};
-
-void hkbLuaBase_closeLuaDebugger(Object_14198cce0* object);
-
-void hkbCharacter_disconnectLuaDebugger(Object_14198cce0* object)
-{
-    Object_14198cce0* target = (Object_14198cce0*)object->pTarget;
-    if (target != 0)
-        hkbLuaBase_closeLuaDebugger(target);
-}
-}   // namespace f4m_14198cce0
-
-// @f4 0x14198ccf0
-// hkbCharacter::isLuaDebuggerConnected   hkbcharacterinternal.cpp:180
-namespace f4m_14198cd00 {
-struct Object_14198cd00 {
-    char pad00[0xc0];
-    void* pTarget;
-};
-
-bool hkbLuaBase_isLuaDebuggerConnected(void* target);
-
-bool hkbCharacter_isLuaDebuggerConnected(Object_14198cd00* object)
-{
-    void* target = object->pTarget;
-    if (target != 0)
-        return hkbLuaBase_isLuaDebuggerConnected(target);
-    return false;
-}
-}   // namespace f4m_14198cd00
 
 // @f4 0x14198cd10
 // hkbCharacter::getFilenameFromFunction   hkbcharacterinternal.cpp:291

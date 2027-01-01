@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpSafeEaseConstraintsAction;
 
+#include "bshavok/bhkconvert.h"
 #include "bshavok/hknpsafeeaseconstraintsaction.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkhandle.h"

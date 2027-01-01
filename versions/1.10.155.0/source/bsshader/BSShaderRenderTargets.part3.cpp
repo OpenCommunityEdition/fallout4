@@ -1,19 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x142896660
-// BSShaderRenderTargets::GetSAOZMipCount   bsshaderrendertargets.cpp:767
-namespace f4m_142896670 {
-// mov eax, dword ptr [rip -> BSShaderRenderTargets_saoZMipCount]. // src: reasoned name
-
-extern "C" { extern int BSShaderRenderTargets_saoZMipCount; }
-
-int BSShaderRenderTargets_GetSAOZMipCount(void)
-{
-    return BSShaderRenderTargets_saoZMipCount;
-}
-}   // namespace f4m_142896670
-
 // @f4 0x142896670
 // BSShaderRenderTargets::Create   bsshaderrendertargets.cpp:219
 namespace f4m_142896680 {
@@ -354,44 +341,3 @@ void BSShaderRenderTargets_Create() {
     }
 }
 }   // namespace f4m_142896680
-
-// @f4 0x1428975b0
-// <lambda_c92cf1b4420fa7137b4bbce5faa387b0>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428975c0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_c92cf1b4_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1428975c0
-
-// @f4 0x142897640
-// <lambda_d5f144a11538e16dc9e4bb3b0365a709>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142897650 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d5f144a1_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142897650
-
-// @f4 0x142897660
-// <lambda_d5f144a11538e16dc9e4bb3b0365a709>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142897670 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_d5f144a1(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142897670

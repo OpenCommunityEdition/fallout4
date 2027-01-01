@@ -1,14 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMesh.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) BSNavmeshTriangleEdgePortal;
 struct __declspec(dllexport) NAVMESH_PORTAL;
 struct __declspec(dllexport) NavMeshWarningData;
 struct __declspec(dllexport) BSNavmeshEdgeExtraInfo;
-struct __declspec(dllexport) BSNavmeshTriangleEdgePortal;
 struct __declspec(dllexport) BSNavmeshTriangle;
 class __declspec(dllexport) BSNavmesh;
+class __declspec(dllexport) BSNavmeshInfo;
 class __declspec(dllexport) NavMeshInfo;
 
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -17,8 +22,11 @@ class __declspec(dllexport) NavMeshInfo;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bspathfinding/bsnavmeshedgeextrainfo.h"
@@ -31,19 +39,22 @@ class __declspec(dllexport) NavMeshInfo;
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
+#include "shared/pathfinding/navmesh/navmesh.local.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfo.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
 #include "shared/tesforms/world/tesobjectcell.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void BSSwap<unsigned short>(unsigned short &, unsigned short &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned short const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template void BSTArray<unsigned short, BSScrapArrayAllocator>::ConstructItems<unsigned short const &>(unsigned int, unsigned int, unsigned short const &);
@@ -394,7 +405,6 @@ template BSTArrayConstIterator<BSNavmeshCoverEdge> BSTArray<BSNavmeshCoverEdge, 
 template BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template bool BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::CopyTo<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>(BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> &) const;
 template bool BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>::CopyTo<BSNavmeshTriangle, BSTArrayHeapAllocator>(BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> &) const;
 template bool BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::CopyTo<BSNavmeshVertex, BSTArrayHeapAllocator>(BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> &) const;

@@ -8,33 +8,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-// @f4 0x142303ba0
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::FontData::KerningPair,float,Scaleform::FixedSizeHash<Scaleform::GFx::FontData::KerningPair> >,Scaleform::HashNode<Scaleform::GFx::FontData::K   sf_hash.h:374
-namespace f4m_142303bb0 {
-struct Entry_142303bb0
-{
-    char pad00[0x20];
-    char value[0x8];            // 0x20
-};
-static_assert(sizeof(Entry_142303bb0) == 0x28, "");
-
-struct Table_142303bb0
-{
-    char* data;                 // 0x00 (24-byte records)
-    void* Scaleform_HashSetBase_GetAlt_2();
-};
-
-int64_t Scaleform_HashSetBase_findIndexAlt(Table_142303bb0* table);
-
-void* Table_142303bb0::Scaleform_HashSetBase_GetAlt_2()
-{
-    int64_t index = Scaleform_HashSetBase_findIndexAlt(this);
-    if (index >= 0)
-        return data + index * 24 + 0x20;
-    return 0;
-}
-}   // namespace f4m_142303bb0
-
 // @f4 0x142303bd0
 // Scaleform::GFx::GetCharRanges<Scaleform::GFx::FontDataCompactedGfx>   gfx_fontresource.cpp:1027
 namespace f4m_142303be0 {
@@ -2369,90 +2342,6 @@ bool Scaleform_GFx_GetGlyphShape_2(const FontDataCompactedSwf& font, unsigned in
 }
 }   // namespace f4m_1423047f0
 
-// @f4 0x142304da0
-// Scaleform::Alg::QuickSort<Scaleform::Array<Scaleform::GFx::`anonymous namespace'::Range,2,Scaleform::ArrayDefaultPolicy>,Scaleform::GFx::`anonymous namespace'::RangeLess>   sf_alg.h:401
-namespace f4m_142304db0 {
-// The caller's mode, passed as a small value type.  src: reasoned name
-struct Mode {
-    uint8_t m_uMode;   // +0x00
-};
-
-// Runs the operation on the object's payload.  src: traced callee
-extern "C" void Scaleform_Alg_QuickSortSliced(void* self, uint32_t uFlags, void* pPayload,
-                              uint32_t uMode);
-
-// The object holding the payload.  src: reasoned name
-struct Self {
-    uint8_t m_pad00[0x08];
-    void* m_pPayload8;   // +0x08
-};
-
-// Runs the operation with the default flags and the caller's mode.
-// src: reasoned name
-void Scaleform_Alg_QuickSort(Self* self, Mode mode)
-{
-    Scaleform_Alg_QuickSortSliced(self, 0, self->m_pPayload8, mode.m_uMode);
-}
-}   // namespace f4m_142304db0
-
-// @f4 0x142305020
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ResourceId,Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>,Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId> >,Scaleform::HashN   sf_hash.h:263
-namespace f4m_142305030 {
-struct Resource;
-extern void GFx_Resource_AddRef(Resource*);
-extern void GFx_Resource_Release(Resource*);
-struct ResourcePtr {
-    int kind;
-    Resource* resource;
-    void Assign(const ResourcePtr& other) {
-        if (!other.kind && other.resource) GFx_Resource_AddRef(other.resource);
-        if (!kind && resource) GFx_Resource_Release(resource);
-        kind = other.kind;
-        resource = other.resource;
-    }
-};
-struct NodeRef { const unsigned* id; const ResourcePtr* value; };
-struct Entry { intptr_t next; size_t bucket; unsigned id; ResourcePtr value; };
-struct Table { size_t count, mask; Entry entries[1]; };
-struct HashSet {
-    Table* table;
-    intptr_t Find(const NodeRef& key, size_t hash) const {
-        if (table) {
-            size_t bucket = table->mask & hash;
-            intptr_t index = bucket;
-            const Entry* entry = &table->entries[index];
-            if (entry->next != -2 && entry->bucket == bucket) {
-                for (;;) {
-                    if (entry->bucket == bucket && entry->id == *key.id) return index;
-                    index = entry->next;
-                    if (index == -1) break;
-                    entry = &table->entries[index];
-                }
-            }
-        }
-        return -1;
-    }
-};
-extern void Scaleform_HashSetBase_add(HashSet*, void*, const NodeRef&, size_t);
-// src: PC_PDB_2019 0x142305030
-void Scaleform_HashSetBase_Set(HashSet* set, void* memory, const NodeRef& key) {
-    
-    size_t size = sizeof(*key.id);
-    size_t hash = 5381;
-    do {
-        hash = hash * 65599 + reinterpret_cast<const unsigned char*>(key.id)[--size];
-    } while (size);
-    intptr_t index = set->Find(key, hash);
-    if (index >= 0) {
-        Entry& entry = set->table->entries[index];
-        entry.id = *key.id;
-        entry.value.Assign(*key.value);
-    } else {
-        Scaleform_HashSetBase_add(set, memory, key, hash);
-    }
-}
-}   // namespace f4m_142305030
-
 // @f4 0x142305160
 // Scaleform::HashSetBase<Scaleform::HashNode<unsigned short,unsigned short,Scaleform::IdentityHash<unsigned short> >,Scaleform::HashNode<unsigned short,unsigned short,Scaleform::IdentityHash<unsigned sh   sf_hash.h:741
 namespace f4m_142305170 {
@@ -2543,94 +2432,6 @@ void FontHashSet::add<FontNode>(void* pmemAddr, const FontNode& key, unsigned __
     }
 }
 }   // namespace f4m_142305170
-
-// @f4 0x142305b20
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::FontData::KerningPair,float,Scaleform::FixedSizeHash<Scaleform::GFx::FontData::KerningPair> >,Scaleform::HashNode<Scaleform::GFx::FontData::K   sf_hash.h:690
-namespace f4m_142305b30 {
-namespace Scaleform {
-inline size_t SDBM_Hash(const void* data_in, size_t size, size_t seed = 5381) {
-    const uint8_t* data = (const uint8_t*)data_in;
-    size_t h = seed;
-    while (size > 0) {
-        size--;
-        h = (h << 16) + (h << 6) - h + (size_t)data[size];
-    }
-    return h;
-}
-template <class C> class FixedSizeHash {
-public:
-    size_t operator()(const C& data) const { return SDBM_Hash(&data, sizeof(C)); }
-};
-template <class C, class U, class HashF>
-struct HashNode {
-    C First;
-    U Second;
-    struct NodeHashF {};
-    struct NodeAltHashF {
-        template <class K> size_t operator()(const K& key) const { return HashF()(key); }
-    };
-    template <class K> bool operator==(const K& key) const { return First == key; }
-};
-template <class C, int SID> struct AllocatorLH {};
-template <class C, class HashF>
-class HashsetCachedNodeEntry {
-public:
-    bool IsEmpty() const { return NextInChain == -2; }
-    size_t GetCachedHash(size_t) const { return HashValue; }
-    intptr_t NextInChain;
-    size_t HashValue;
-    C Value;
-};
-template <class C, class HashF, class AltHashF, class Allocator, class Entry>
-class HashSetBase {
-public:
-    struct TableType { size_t EntryCount; size_t SizeMask; };
-private:
-    template <class K> intptr_t findIndexAlt(const K& key) const;
-    template <class K> intptr_t findIndexCore(const K& key, size_t hashValue) const {
-        size_t index = hashValue;
-        const Entry* e = &E(index);
-        if (e->IsEmpty() || e->GetCachedHash(pTable->SizeMask) != index)
-            return -1;
-        for (;;) {
-            if (e->GetCachedHash(pTable->SizeMask) == hashValue && e->Value == key)
-                return index;
-            index = e->NextInChain;
-            if (index == (size_t)-1)
-                break;
-            e = &E(index);
-        }
-        return -1;
-    }
-    const Entry& E(size_t index) const { return reinterpret_cast<const Entry*>(pTable + 1)[index]; }
-    TableType* pTable;
-};
-namespace GFx {
-class FontData {
-public:
-    struct KerningPair {
-        uint16_t Char0, Char1;
-        bool operator==(const KerningPair& k) const { return Char0 == k.Char0 && Char1 == k.Char1; }
-    };
-};
-}
-}
-
-using namespace Scaleform;
-typedef GFx::FontData::KerningPair KPair;
-typedef HashNode<KPair, float, FixedSizeHash<KPair> > KNode;
-typedef HashSetBase<KNode, KNode::NodeHashF, KNode::NodeAltHashF, AllocatorLH<KPair, 261>, HashsetCachedNodeEntry<KNode, KNode::NodeHashF> > KHash;
-
-// src: PC_PDB_2019 0x142305b30
-template <>
-template <>
-intptr_t KHash::findIndexAlt<KPair>(const KPair& key) const {
-    if (pTable == 0)
-        return -1;
-    size_t hashValue = KNode::NodeAltHashF()(key) & pTable->SizeMask;
-    return findIndexCore(key, hashValue);
-}
-}   // namespace f4m_142305b30
 
 // @f4 0x142306180
 // Scaleform::HashNode<Scaleform::GFx::ResourceId,Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>,Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId> >::HashNode<Scaleform::GFx::ResourceId,Sc   sf_hash.h:1147
@@ -3898,49 +3699,6 @@ void GFx_FontData_dtor(Object* apArg1)
 }
 }   // namespace f4m_1423077e0
 
-// @f4 0x142307950
-// Scaleform::GFx::FontDataBound::~FontDataBound
-namespace f4m_142307960 {
-struct Object;
-
-struct Member28_Object
-{
-	char data[0x10];
-};
-
-struct Object
-{
-	char* p0;
-	char pad08[0x20];
-	Member28_Object k28;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-};
-
-extern char DAT_142ee9950[];
-void Scaleform_RefCountNTSImpl_Release(unsigned __int64);
-void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Render_FontCacheHandleRef_releaseFont(void*);
-void Scaleform_RefCountImplCore_dtor(Object*);
-
-void GFx_FontDataBound_dtor(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u40;
-	if (v0)
-	{
-	Scaleform_RefCountNTSImpl_Release(v0);
-	}
-	unsigned __int64 v1 = apThis->u38;
-	if (v1)
-	{
-	Scaleform_RefCountImpl_Release(v1);
-	}
-	apThis->p0 = DAT_142ee9950;
-	Render_FontCacheHandleRef_releaseFont(&apThis->k28);
-	Scaleform_RefCountImplCore_dtor(apThis);
-}
-}   // namespace f4m_142307960
-
 // @f4 0x1423079a0
 // Scaleform::GFx::FontDataCompactedGfx::~FontDataCompactedGfx   gfx_fontresource.cpp:1442
 namespace f4m_1423079b0 {
@@ -4153,354 +3911,6 @@ void ScaleformNode::GFx_GFxSystemFontResourceKey_dtor() {
     Scaleform_RefCountImplCore_dtor();
 }
 }   // namespace f4m_142307ae0
-
-// @f4 0x142307c10
-// Scaleform::HashNode<Scaleform::GFx::ResourceId,Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>,Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId> >::operator=
-namespace f4m_142307c20 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned int u0;
-	char pad04[0x4];
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned __int64 u10;
-};
-
-struct Object
-{
-	unsigned int u0;
-	char pad04[0x4];
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned __int64 u10;
-};
-
-void GFx_Resource_AddRef(unsigned __int64);
-void GFx_Resource_Release(unsigned __int64);
-
-Object* Scaleform_HashNode_op_assign(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = apArg1->u0;
-	if (!apArg1->u8)
-	{
-	unsigned __int64 v0 = apArg1->u10;
-	if (v0)
-	{
-	GFx_Resource_AddRef(v0);
-	}
-	}
-	if (!apThis->u8)
-	{
-	unsigned __int64 v1 = apThis->u10;
-	if (v1)
-	{
-	GFx_Resource_Release(v1);
-	}
-	}
-	apThis->u8 = apArg1->u8;
-	apThis->u10 = apArg1->u10;
-	return apThis;
-}
-}   // namespace f4m_142307c20
-
-// @f4 0x142307c70
-// Scaleform::HashNode<Scaleform::GFx::ResourceId,Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>,Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId> >::operator=   sf_hash.h:1149
-namespace f4m_142307c80 {
-struct SharedResource;
-extern "C" void GFx_Resource_AddRef(SharedResource*);
-extern "C" void GFx_Resource_Release(SharedResource*);
-
-struct ResourceHandle {
-    uint32_t storageKind;
-    SharedResource* resource;
-
-    ResourceHandle& operator=(const ResourceHandle& source)
-    {
-        if (source.storageKind == 0 && source.resource)
-            GFx_Resource_AddRef(source.resource);
-        if (storageKind == 0 && resource)
-            GFx_Resource_Release(resource);
-        storageKind = source.storageKind;
-        resource = source.resource;
-        return *this;
-    }
-};
-
-struct ResourceEntry {
-    uint32_t id;
-    ResourceHandle handle;
-};
-
-struct ResourceEntryView {
-    const uint32_t* id;
-    const ResourceHandle* handle;
-};
-
-void Scaleform_HashNode_op_assign_2(ResourceEntry* entry, const ResourceEntryView* source)
-{
-    entry->id = *source->id;
-    entry->handle = *source->handle;
-}
-}   // namespace f4m_142307c80
-
-// @f4 0x142307dc0
-// Scaleform::Render::TextureGlyph::operator=
-#pragma push_macro("SF_NOVTABLE")
-namespace f4m_142307dd0 {
-// Scaleform::Render::TextureGlyph vftable (no symbol-map name)
-extern const void* const DAT_142eba348[];
-
-#define SF_NOVTABLE __declspec(novtable)
-
-namespace Scaleform
-{
-    typedef unsigned __int64 UPInt;
-
-    class RefCountImplCore
-    {
-    public:
-        RefCountImplCore() : RefCount(1) {}
-        virtual ~RefCountImplCore();
-
-        void operator=(const RefCountImplCore&) {}
-
-        volatile int RefCount;
-    };
-
-    class SF_NOVTABLE RefCountImpl : public RefCountImplCore
-    {
-    public:
-        RefCountImpl() {}
-    };
-
-    template <class Base, int StatType>
-    class SF_NOVTABLE RefCountBaseStatImpl : public Base
-    {
-    public:
-        RefCountBaseStatImpl() {}
-    };
-
-    template <class C, int StatType>
-    class SF_NOVTABLE RefCountBase : public RefCountBaseStatImpl<RefCountImpl, StatType>
-    {
-    public:
-        RefCountBase() {}
-    };
-
-    template <class C>
-    class Ptr
-    {
-    public:
-        Ptr() : pObject(0) {}
-        ~Ptr() { if (pObject) pObject->Release(); }
-        const Ptr& operator=(const Ptr& src)
-        {
-            if (src.pObject)
-                src.pObject->AddRef();
-            if (pObject)
-                pObject->Release();
-            pObject = src.pObject;
-            return *this;
-        }
-
-        C* pObject;
-    };
-
-    template <class T, int SID>
-    class AllocatorLH
-    {
-    };
-
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
-
-    template <class T, class Allocator, class SizePolicy>
-    struct ArrayDataBase
-    {
-        T* Data;
-        UPInt Size;
-        SizePolicy Policy;
-    };
-
-    template <class T, class Allocator, class SizePolicy>
-    struct ArrayData : ArrayDataBase<T, Allocator, SizePolicy>
-    {
-    };
-
-    template <class T, class Allocator, class SizePolicy>
-    class ArrayBase
-    {
-    public:
-        UPInt GetSize() const { return Data.Size; }
-        T& operator[](UPInt index) { return Data.Data[index]; }
-
-        ArrayData<T, Allocator, SizePolicy> Data;
-    };
-
-    template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
-    class ArrayLH : public ArrayBase<T, AllocatorLH<T, SID>, SizePolicy>
-    {
-    };
-
-    namespace Render
-    {
-        class Image
-        {
-        public:
-            virtual void vf00();
-            virtual void AddRef();
-            virtual void Release();
-        };
-
-        template <class T>
-        class __declspec(align(16)) RectData
-        {
-        public:
-            T x1, y1, x2, y2;
-        };
-
-        template <class T>
-        class Rect : public RectData<T>
-        {
-        public:
-            Rect(T v) { SetRect(v, v, v, v); }
-            void SetRect(T l, T t, T r, T b) { this->x1 = l; this->y1 = t; this->x2 = r; this->y2 = b; }
-            const Rect& operator=(const Rect& r) { this->SetRect(r.x1, r.y1, r.x2, r.y2); return *this; }
-        };
-
-        template <class T>
-        class Point
-        {
-        public:
-            Point() {}
-            const Point& operator=(const Point& p) { SetPoint(p.x, p.y); return *this; }
-            void SetPoint(T x0, T y0) { x = x0; y = y0; }
-
-            T x, y;
-        };
-
-        // The game's TextureGlyph vftable (DAT_142eba348) has no symbol-map name, so the ctor stores it by hand.
-        struct SF_NOVTABLE TextureGlyph : public RefCountBase<TextureGlyph, 2>
-        {
-        public:
-            TextureGlyph() : UvBounds(0.0f), BindIndex(~0u) { *reinterpret_cast<const void* const**>(this) = DAT_142eba348; }
-
-            Ptr<Image> pImage;
-            Rect<float> UvBounds;
-            Point<float> UvOrigin;
-            unsigned BindIndex;
-            TextureGlyph& operator=(const TextureGlyph& __that);
-        };
-    }
-
-    // src: PC_PDB_2019 0x142307dd0
-    Render::TextureGlyph& Render::TextureGlyph::operator=(const TextureGlyph& __that)
-    {
-        RefCountBase<TextureGlyph, 2>::operator=(__that);
-        pImage = __that.pImage;
-        UvBounds = __that.UvBounds;
-        UvOrigin = __that.UvOrigin;
-        BindIndex = __that.BindIndex;
-        return *this;
-    }
-}
-}   // namespace f4m_142307dd0
-#pragma pop_macro("SF_NOVTABLE")
-
-// @f4 0x142308570
-// Scaleform::GFx::FontData::`scalar deleting destructor'
-namespace f4m_142308580 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void GFx_FontData_dtor(void* apThis);
-
-void* GFx_FontData_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	GFx_FontData_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_142308580
-
-// @f4 0x1423085b0
-// Scaleform::GFx::FontDataBound::`scalar deleting destructor'
-namespace f4m_1423085c0 {
-// The class's vtable as it stands while its own members are torn down.
-// src: reasoned name
-extern "C" unsigned char DAT_142ee9950[];
-
-// Refcount releases of the two handle members, the destructor of the sub-object
-// at +0x28, and the base-class destructor.  src: reasoned name
-extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
-extern "C" void Scaleform_RefCountImpl_Release(void* p);
-extern "C" void Render_FontCacheHandleRef_releaseFont(void* p);
-extern "C" void Scaleform_RefCountImplCore_dtor(void* p);
-
-// The engine heap that frees the object.  src: reasoned name
-typedef struct
-{
-    void* slot[0x60 / 8];
-    void (*Free)(void* self, void* p);
-} HeapVtbl;
-
-typedef struct
-{
-    HeapVtbl* vtbl;   // 0x00
-} Heap;
-
-extern "C" Heap* Scaleform_Memory_pGlobalHeap;
-
-// The object being destroyed: a vtable, three handle members and a sub-object.
-// src: reasoned name
-typedef struct
-{
-    void* vtbl;        // 0x00
-    char pad08[0x20];  // 0x08
-    void* sub28;       // 0x28
-    char pad30[8];     // 0x30
-    void* handle38;    // 0x38
-    void* handle40;    // 0x40
-} DestroyedObject;
-
-// Tears the object down, returns it and frees it through the heap when the low
-// flag bit is set.  src: reasoned name
-void* Destroy(DestroyedObject* self, unsigned int flags)
-{
-    if (self->handle40)
-        Scaleform_RefCountNTSImpl_Release(self->handle40);
-    if (self->handle38)
-        Scaleform_RefCountImpl_Release(self->handle38);
-    self->vtbl = DAT_142ee9950;
-    Render_FontCacheHandleRef_releaseFont(&self->sub28);
-    Scaleform_RefCountImplCore_dtor(self);
-    if (flags & 1)
-        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, self);
-    return self;
-}
-}   // namespace f4m_1423085c0
 
 // @f4 0x142308620
 // Scaleform::GFx::FontDataCompactedGfx::`scalar deleting destructor'
@@ -4723,36 +4133,6 @@ UnkObject *GFx_GFxSystemFontResourceKeyInterface_scalar_deleting_destructor(UnkO
     return object;
 }
 }   // namespace f4m_142308790
-
-// @f4 0x1423087b0
-// Scaleform::GFx::TextureGlyphBinder::`scalar deleting destructor'
-namespace f4m_1423087c0 {
-extern void* DAT_142ee9a18[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** GFx_TextureGlyphBinder_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142ee9a18;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423087c0
-
-// @f4 0x1423087e0
-// Scaleform::GFx::TextureGlyphData::TextureGlyphVisitor::`scalar deleting destructor'
-namespace f4m_1423087f0 {
-extern void* DAT_142ee9a18[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** TextureGlyphData_TextureGlyphVisitor_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142ee9a18;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423087f0
 
 // @f4 0x142308810
 // Scaleform::GFx::CompactedFont<Scaleform::ArrayPagedLH_POD<unsigned char,12,256,261> >::AcquireFont   gfx_fontcompactor.h:423
@@ -5137,17 +4517,6 @@ template unsigned CompactedFont<ArrayUnsafeLH_POD<unsigned char, 261> >::Acquire
 }}
 }   // namespace f4m_142308bc0
 
-// @f4 0x142308f10
-// Scaleform::GFx::GFxSystemFontResourceKeyInterface::AddRef   gfx_fontresource.cpp:1756
-namespace f4m_142308f20 {
-extern void Scaleform_RefCountImpl_AddRef(void* value);
-
-void GFx_GFxSystemFontResourceKeyInterface_AddRef(void*, void* value)
-{
-    Scaleform_RefCountImpl_AddRef(value);
-}
-}   // namespace f4m_142308f20
-
 // @f4 0x142308f20
 // Scaleform::GFx::TextureGlyphData::AddTexture   gfx_fontresource.cpp:113
 namespace f4m_142308f30 {
@@ -5350,35 +4719,6 @@ void TextureGlyphData::AddTextureGlyph(unsigned glyphIndex, const Render::Textur
 } // GFx
 } // Scaleform
 }   // namespace f4m_142309050
-
-// @f4 0x142309870
-// Scaleform::Render::GlyphShape::Clear   render_font.h:71
-namespace f4m_142309880 {
-struct ArrayData;
-void Scaleform_ArrayDataBase_Reserve_2(ArrayData* array, ArrayData* allocator, uint64_t size);
-
-struct ArrayData {
-    void* data;
-    uint64_t size;
-    uint64_t capacity;
-};
-
-struct ArrayOwner {
-    void Render_GlyphShape_Clear();
-
-    uint8_t unk00[0x60];
-    ArrayData items;
-};
-
-// Empties the array, releasing its storage when it owns more than one slot.
-void ArrayOwner::Render_GlyphShape_Clear() {
-    ArrayData* array = &items;
-    if (array->size > 0 && (array->capacity & ~static_cast<uint64_t>(1)) > 0) {
-        Scaleform_ArrayDataBase_Reserve_2(array, array, 0);
-    }
-    array->size = 0;
-}
-}   // namespace f4m_142309880
 
 // @f4 0x142309940
 // Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::ClosePath   render_shapedatapacked.h:410
@@ -5742,54 +5082,6 @@ void ShapeDataPackedEncoder<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> >:
 }
 }   // namespace f4m_142309fe0
 
-// @f4 0x14230a0b0
-// Scaleform::Hash<Scaleform::GFx::FontData::KerningPair,float,Scaleform::FixedSizeHash<Scaleform::GFx::FontData::KerningPair>,Scaleform::AllocatorLH<Scaleform::GFx::FontData::KerningPair,261>,Scaleform:   sf_hash.h:1321
-namespace f4m_14230a0c0 {
-struct Arg2;
-struct Object;
-struct Type2_0;
-
-struct Arg2
-{
-	unsigned int u0;
-};
-
-struct Object
-{
-	Type2_0* p0;
-};
-
-struct Type2_0
-{
-	char pad00[0x4];
-	unsigned int u4;
-};
-
-unsigned __int64 Scaleform_HashSetBase_findIndexAlt();
-
-unsigned char Scaleform_Hash_Get(Object* apThis, void*, Arg2* apArg2)
-{
-	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexAlt();
-	Type2_0* v2;
-	v2 = (Type2_0*)r0;
-	if ((__int64)r0 >= 0)
-	{
-	Type2_0* v0 = (Type2_0*)&apThis->p0[(r0 * 3) + 4];
-	if (v0)
-	{
-	if (apArg2)
-	{
-	unsigned int v1 = v0->u4;
-	apArg2->u0 = v1;
-	}
-	return 1;
-	}
-	v2 = (Type2_0*)apThis->p0;
-	}
-	return 0;
-}
-}   // namespace f4m_14230a0c0
-
 // @f4 0x14230a1b0
 // Scaleform::GFx::FontData::GetAdvance   gfx_fontresource.cpp:693
 namespace f4m_14230a1c0 {
@@ -5889,38 +5181,6 @@ float FontData::GetAdvance(unsigned glyphIndex) const
 }
 } // Scaleform
 }   // namespace f4m_14230a1c0
-
-// @f4 0x14230a210
-// Scaleform::GFx::FontDataBound::GetAdvance   gfx_fontresource.h:469
-namespace f4m_14230a220 {
-// GFx_FontDataBound_GetAdvance: calls virtual function 3 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230a220 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();  // 18
-};
-
-struct Object_14230a220 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230a220* inner;  // 38
-
-    void GFx_FontDataBound_GetAdvance();
-};
-
-void Object_14230a220::GFx_FontDataBound_GetAdvance()
-{
-    inner->Unk03();
-}
-}   // namespace f4m_14230a220
 
 // @f4 0x14230a220
 // Scaleform::GFx::FontDataCompactedGfx::GetAdvance   gfx_fontresource.cpp:1513
@@ -6207,70 +5467,6 @@ float* GFx_GlyphPathIterator_GetBounds_2(Src* src, float* out)
 }
 }   // namespace f4m_14230a400
 
-// @f4 0x14230a490
-// Scaleform::ArrayDataBase<Scaleform::GFx::`anonymous namespace'::Range,Scaleform::AllocatorGH<Scaleform::GFx::`anonymous namespace'::Range,2>,Scaleform::ArrayDefaultPolicy>::GetCapacity   sf_array.h:100
-namespace f4m_14230a4a0 {
-// Scaleform_ArrayDataBase_GetCapacity_3: returns the pointer field at offset 0x10.
-// src: reasoned name from the field access shape.
-struct Unk14230a4a0 {
-    void* f00;
-    void* f08;
-    void* value10;
-};
-
-void* Scaleform_ArrayDataBase_GetCapacity_3(Unk14230a4a0* self) {
-    return self->value10;
-}
-}   // namespace f4m_14230a4a0
-
-// @f4 0x14230a6f0
-// Scaleform::GFx::FontDataBound::GetCharRanges   gfx_fontresource.h:547
-namespace f4m_14230a700 {
-struct Object;
-class Type1_38;
-
-struct Object
-{
-	char pad00[0x38];
-	Type1_38* p38;
-};
-
-class Type1_38
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-};
-
-
-
-unsigned __int64 GFx_FontDataBound_GetCharRanges(Object* apThis, unsigned __int64 auiArg1)
-{
-	apThis->p38->V20();
-	return auiArg1;
-}
-}   // namespace f4m_14230a700
-
 // @f4 0x14230a710
 // Scaleform::GFx::FontDataCompactedGfx::GetCharRanges   gfx_fontresource.cpp:1557
 namespace f4m_14230a720 {
@@ -6350,37 +5546,6 @@ int FontData::GetCharValue(unsigned int glyphIndex) const {
 }
 } } // namespaces
 }   // namespace f4m_14230a770
-
-// @f4 0x14230a820
-// Scaleform::GFx::FontDataBound::GetCharValue   gfx_fontresource.h:536
-namespace f4m_14230a830 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void a16();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x38];
-    Base* m_obj;
-};
-
-void GFx_FontDataBound_GetCharValue(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_14230a830
 
 // @f4 0x14230a830
 // Scaleform::GFx::FontDataCompactedGfx::GetCharValue   gfx_fontresource.cpp:1500
@@ -6490,26 +5655,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14230a870
-
-// @f4 0x14230a930
-// Scaleform::GFx::Stream::GetFileName   gfx_stream.h:150
-namespace f4m_14230a940 {
-// GFx_Stream_GetFileName: returns the address of the sub-object at offset 0x30.
-// src: reasoned name from the field access shape.
-struct Unk14230a940 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    char  value30;
-};
-
-void* GFx_Stream_GetFileName(Unk14230a940* self) {
-    return &self->value30;
-}
-}   // namespace f4m_14230a940
 
 // @f4 0x14230a950
 // Scaleform::GFx::CompactedFont<Scaleform::ArrayPagedLH_POD<unsigned char,12,256,261> >::GetGlyphBounds   gfx_fontcompactor.h:396
@@ -6884,42 +6029,6 @@ Render::Rect<float>& CompactedFont<FontBytes>::GetGlyphBounds(unsigned int glyph
 } // namespace Scaleform
 }   // namespace f4m_14230aad0
 
-// @f4 0x14230ad50
-// Scaleform::GFx::FontDataBound::GetGlyphBounds   gfx_fontresource.h:477
-namespace f4m_14230ad60 {
-// GFx_FontDataBound_GetGlyphBounds: calls virtual function 7 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230ad60 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();  // 38
-};
-
-struct Object_14230ad60 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230ad60* inner;  // 38
-
-    void GFx_FontDataBound_GetGlyphBounds();
-};
-
-void Object_14230ad60::GFx_FontDataBound_GetGlyphBounds()
-{
-    inner->Unk07();
-}
-}   // namespace f4m_14230ad60
-
 // @f4 0x14230ad60
 // Scaleform::GFx::FontDataCompactedGfx::GetGlyphBounds   gfx_fontresource.cpp:1546
 namespace f4m_14230ad70 {
@@ -7279,41 +6388,6 @@ fallback:
 } }
 }   // namespace f4m_14230af70
 
-// @f4 0x14230afb0
-// Scaleform::GFx::FontDataBound::GetGlyphHeight   gfx_fontresource.h:475
-namespace f4m_14230afc0 {
-// GFx_FontDataBound_GetGlyphHeight: calls virtual function 6 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230afc0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();  // 30
-};
-
-struct Object_14230afc0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230afc0* inner;  // 38
-
-    void GFx_FontDataBound_GetGlyphHeight();
-};
-
-void Object_14230afc0::GFx_FontDataBound_GetGlyphHeight()
-{
-    inner->Unk06();
-}
-}   // namespace f4m_14230afc0
-
 // @f4 0x14230afc0
 // Scaleform::GFx::FontDataCompactedGfx::GetGlyphHeight   gfx_fontresource.cpp:1539
 namespace f4m_14230afd0 {
@@ -7636,37 +6710,6 @@ int FontData::GetGlyphIndex(unsigned short code)
 }
 }   // namespace f4m_14230b1b0
 
-// @f4 0x14230b230
-// Scaleform::GFx::FontDataBound::GetGlyphIndex   gfx_fontresource.h:467
-namespace f4m_14230b240 {
-// GFx_FontDataBound_GetGlyphIndex: calls virtual function 2 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230b240 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();  // 10
-};
-
-struct Object_14230b240 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230b240* inner;  // 38
-
-    void GFx_FontDataBound_GetGlyphIndex();
-};
-
-void Object_14230b240::GFx_FontDataBound_GetGlyphIndex()
-{
-    inner->Unk02();
-}
-}   // namespace f4m_14230b240
-
 // @f4 0x14230b240
 // Scaleform::GFx::FontDataCompactedGfx::GetGlyphIndex   gfx_fontresource.cpp:1495
 namespace f4m_14230b250 {
@@ -7704,36 +6747,6 @@ void GFx_FontDataCompactedSwf_GetGlyphIndex(Object* apArg1)
     GFx_CompactedFont_GetGlyphIndex(&apArg1->m60);
 }
 }   // namespace f4m_14230b260
-
-// @f4 0x14230b270
-// Scaleform::GFx::FontDataBound::GetGlyphRaster   gfx_fontresource.h:524
-namespace f4m_14230b280 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x38];
-    Base* m_obj;
-};
-
-void GFx_FontDataBound_GetGlyphRaster(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_14230b280
 
 // @f4 0x14230b330
 // Scaleform::GFx::CompactedFont<Scaleform::ArrayUnsafeLH_POD<unsigned char,261> >::GetGlyphShape   gfx_fontcompactor.h:408
@@ -7816,54 +6829,6 @@ namespace Scaleform
 
 template void Scaleform::GFx::CompactedFont<Scaleform::ArrayUnsafeLH_POD<unsigned char, 261> >::GetGlyphShape(unsigned int, Scaleform::GFx::GlyphPathIterator<Scaleform::ArrayUnsafeLH_POD<unsigned char, 261> >*) const;
 }   // namespace f4m_14230b340
-
-// @f4 0x14230b3f0
-// Scaleform::GFx::FontData::GetGlyphShapeCount   gfx_fontresource.h:261
-namespace f4m_14230b400 {
-struct Object_14230b400
-{
-    uint8_t unk00[0x50];
-    uint32_t value; // 0x50
-};
-
-// Returns the 32-bit field at offset 0x50.
-uint32_t GFx_FontData_GetGlyphShapeCount(const Object_14230b400* object)
-{
-    return object->value;
-}
-}   // namespace f4m_14230b400
-
-// @f4 0x14230b400
-// Scaleform::GFx::FontDataBound::GetGlyphShapeCount   gfx_fontresource.h:542
-namespace f4m_14230b410 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void a16();
-    virtual void a17();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x38];
-    Base* m_obj;
-};
-
-void GFx_FontDataBound_GetGlyphShapeCount(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_14230b410
 
 // @f4 0x14230b410
 // Scaleform::GFx::FontDataCompactedGfx::GetGlyphShapeCount   gfx_fontresource.cpp:1527
@@ -8362,40 +7327,6 @@ float GFx_FontData_GetGlyphWidth(ValueObject* self, unsigned int aIndex)
 }
 }   // namespace f4m_14230b610
 
-// @f4 0x14230b650
-// Scaleform::GFx::FontDataBound::GetGlyphWidth   gfx_fontresource.h:474
-namespace f4m_14230b660 {
-// GFx_FontDataBound_GetGlyphWidth: calls virtual function 5 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230b660 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();  // 28
-};
-
-struct Object_14230b660 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230b660* inner;  // 38
-
-    void GFx_FontDataBound_GetGlyphWidth();
-};
-
-void Object_14230b660::GFx_FontDataBound_GetGlyphWidth()
-{
-    inner->Unk05();
-}
-}   // namespace f4m_14230b660
-
 // @f4 0x14230b660
 // Scaleform::GFx::FontDataCompactedGfx::GetGlyphWidth   gfx_fontresource.cpp:1532
 namespace f4m_14230b670 {
@@ -8871,39 +7802,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14230baf0
 
-// @f4 0x14230bbb0
-// Scaleform::GFx::FontDataBound::GetKerningAdjustment   gfx_fontresource.h:471
-namespace f4m_14230bbc0 {
-// GFx_FontDataBound_GetKerningAdjustment: calls virtual function 4 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230bbc0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();  // 20
-};
-
-struct Object_14230bbc0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230bbc0* inner;  // 38
-
-    void GFx_FontDataBound_GetKerningAdjustment();
-};
-
-void Object_14230bbc0::GFx_FontDataBound_GetKerningAdjustment()
-{
-    inner->Unk04();
-}
-}   // namespace f4m_14230bbc0
-
 // @f4 0x14230bbc0
 // Scaleform::GFx::FontDataCompactedGfx::GetKerningAdjustment   gfx_fontresource.cpp:1521
 namespace f4m_14230bbd0 {
@@ -8936,88 +7834,6 @@ float GFx_FontDataCompactedSwf_GetKerningAdjustment(uint64_t arg1)
     return ((callResult131 * value271) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value181))));
 }
 }   // namespace f4m_14230bc10
-
-// @f4 0x14230bc40
-// Scaleform::GFx::FontResource::GetKey   gfx_fontresource.h:673
-namespace f4m_14230bc50 {
-struct Object;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x28];
-	Member28_Object k28;
-};
-
-void GFx_ResourceKey_ctor_2(unsigned __int64, void*);
-
-unsigned __int64 GFx_FontResource_GetKey(Object* apThis, unsigned __int64 auiArg1)
-{
-	GFx_ResourceKey_ctor_2(auiArg1, &apThis->k28);
-	return auiArg1;
-}
-}   // namespace f4m_14230bc50
-
-// @f4 0x14230bc60
-// Scaleform::GFx::GFxSystemFontResourceKeyInterface::GetKeyType   gfx_fontresource.cpp:1760
-namespace f4m_14230bc70 {
-// Returns zero.
-int GFx_GFxSystemFontResourceKeyInterface_GetKeyType() { return 0; }
-}   // namespace f4m_14230bc70
-
-// @f4 0x14230bce0
-// Scaleform::GFx::FontData::GetName   gfx_fontresource.h:268
-namespace f4m_14230bcf0 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    void* unk38;
-};
-
-void* GFx_FontData_GetName(C* self)
-{
-    return self->unk38;
-}
-}   // namespace f4m_14230bcf0
-
-// @f4 0x14230bcf0
-// Scaleform::GFx::FontDataBound::GetName   gfx_fontresource.h:461
-namespace f4m_14230bd00 {
-// GFx_FontDataBound_GetName: calls virtual function 1 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230bd00 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();  // 08
-};
-
-struct Object_14230bd00 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230bd00* inner;  // 38
-
-    void GFx_FontDataBound_GetName();
-};
-
-void Object_14230bd00::GFx_FontDataBound_GetName()
-{
-    inner->Unk01();
-}
-}   // namespace f4m_14230bd00
 
 // @f4 0x14230bd00
 // Scaleform::GFx::FontDataCompactedGfx::GetName   gfx_fontresource.cpp:1552
@@ -9058,77 +7874,6 @@ struct Obj {
 void* GFx_FontDataCompactedSwf_GetName(Obj* self) { return self->m_value; }
 }   // namespace f4m_14230bd20
 
-// @f4 0x14230bd30
-// Scaleform::GFx::FontDataBound::GetNominalGlyphHeight   gfx_fontresource.h:551
-namespace f4m_14230bd40 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void a16();
-    virtual void a17();
-    virtual void a18();
-    virtual void a19();
-    virtual void a20();
-    virtual void a21();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x38];
-    Base* m_obj;
-};
-
-void GFx_FontDataBound_GetNominalGlyphHeight(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_14230bd40
-
-// @f4 0x14230bd50
-// Scaleform::GFx::FontDataBound::GetNominalGlyphWidth   gfx_fontresource.h:550
-namespace f4m_14230bd60 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void a16();
-    virtual void a17();
-    virtual void a18();
-    virtual void a19();
-    virtual void a20();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x38];
-    Base* m_obj;
-};
-
-void GFx_FontDataBound_GetNominalGlyphWidth(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_14230bd60
-
 // @f4 0x14230bdc0
 // Scaleform::GFx::FontData::GetPermanentGlyphShape   gfx_fontresource.cpp:685
 namespace f4m_14230bdd0 {
@@ -9151,107 +7896,6 @@ void* IndexedEntries::GFx_FontData_GetPermanentGlyphShape(unsigned int a_index) 
     return 0;
 }
 }   // namespace f4m_14230bdd0
-
-// @f4 0x14230bde0
-// Scaleform::GFx::FontDataBound::GetPermanentGlyphShape   gfx_fontresource.h:507
-namespace f4m_14230bdf0 {
-// GFx_FontDataBound_GetPermanentGlyphShape: calls virtual function 14 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230bdf0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();  // 70
-};
-
-struct Object_14230bdf0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230bdf0* inner;  // 38
-
-    void GFx_FontDataBound_GetPermanentGlyphShape();
-};
-
-void Object_14230bdf0::GFx_FontDataBound_GetPermanentGlyphShape()
-{
-    inner->Unk0E();
-}
-}   // namespace f4m_14230bdf0
-
-// @f4 0x14230be60
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::`anonymous namespace'::Range,Scaleform::AllocatorGH<Scaleform::GFx::`anonymous namespace'::Range,2>,Scaleform::ArrayDefaultPolicy> >::GetSize   sf_array.h:451
-namespace f4m_14230be70 {
-struct C {
-    long long unk00;
-    void* unk08;
-};
-
-void* Scaleform_ArrayBase_GetSize_2(C* self)
-{
-    return self->unk08;
-}
-}   // namespace f4m_14230be70
-
-// @f4 0x14230bf10
-// Scaleform::GFx::FontDataBound::GetTemporaryGlyphShape   gfx_fontresource.h:516
-namespace f4m_14230bf20 {
-// GFx_FontDataBound_GetTemporaryGlyphShape: calls virtual function 15 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230bf20 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();  // 78
-};
-
-struct Object_14230bf20 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230bf20* inner;  // 38
-
-    void GFx_FontDataBound_GetTemporaryGlyphShape();
-};
-
-void Object_14230bf20::GFx_FontDataBound_GetTemporaryGlyphShape()
-{
-    inner->Unk0F();
-}
-}   // namespace f4m_14230bf20
 
 // @f4 0x14230bf20
 // Scaleform::GFx::FontDataCompactedGfx::GetTemporaryGlyphShape   gfx_fontresource.cpp:1507
@@ -9488,50 +8132,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14230bfa0
 
-// @f4 0x14230c040
-// Scaleform::GFx::FontData::GetTextureGlyphData   gfx_fontresource.h:276
-namespace f4m_14230c050 {
-// GFx_FontData_GetTextureGlyphData: getter at offset 0x40 (src: reasoned from mov rax,[rcx+0x40]; ret).
-struct Self14230c050 {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long value;
-};
-
-long long GFx_FontData_GetTextureGlyphData(Self14230c050* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14230c050
-
-// @f4 0x14230c050
-// Scaleform::GFx::FontDataBound::GetTextureGlyphData   gfx_fontresource.h:498
-namespace f4m_14230c060 {
-// GFx_FontDataBound_GetTextureGlyphData: getter at offset 0x40 (src: reasoned from mov rax,[rcx+0x40]; ret).
-struct Self14230c060 {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long value;
-};
-
-long long GFx_FontDataBound_GetTextureGlyphData(Self14230c060* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14230c060
-
 // @f4 0x14230c070
 // Scaleform::GFx::FontData::GetTextureGlyphHeight   gfx_fontresource.cpp:193
 namespace f4m_14230c080 {
@@ -9564,48 +8164,6 @@ float GFx_FontData_GetTextureGlyphHeight(Target* object)
 }
 }   // namespace f4m_14230c080
 
-// @f4 0x14230c0a0
-// Scaleform::GFx::FontDataBound::GetTextureGlyphHeight   gfx_fontresource.h:501
-namespace f4m_14230c0b0 {
-// GFx_FontDataBound_GetTextureGlyphHeight: calls virtual function 13 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230c0b0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();  // 68
-};
-
-struct Object_14230c0b0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230c0b0* inner;  // 38
-
-    void GFx_FontDataBound_GetTextureGlyphHeight();
-};
-
-void Object_14230c0b0::GFx_FontDataBound_GetTextureGlyphHeight()
-{
-    inner->Unk0D();
-}
-}   // namespace f4m_14230c0b0
-
 // @f4 0x14230c0b0
 // Scaleform::GFx::TextureGlyphData::GetTextureGlyphScale   gfx_fontresource.cpp:103
 namespace f4m_14230c0c0 {
@@ -9622,91 +8180,6 @@ float GFx_TextureGlyphData_GetTextureGlyphScale(const Object* object)
     return GFx_FontPackParams_GlyphBoundBox / (float)object->value010;
 }
 }   // namespace f4m_14230c0c0
-
-// @f4 0x14230c120
-// Scaleform::GFx::FontData::HasVectorOrRasterGlyphs   gfx_fontresource.h:289
-namespace f4m_14230c130 {
-namespace Scaleform
-{
-namespace GFx
-{
-
-struct CodeTableData
-{
-    size_t EntryCount;
-};
-
-struct CodeTableHash
-{
-    CodeTableData* pTable;
-
-    size_t GetSize() const
-    {
-        return pTable == 0 ? 0 : pTable->EntryCount;
-    }
-};
-
-class FontData
-{
-public:
-    virtual ~FontData();
-    virtual bool HasVectorOrRasterGlyphs() const;
-
-    uint64_t f08;
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint64_t f30;
-    uint64_t f38;
-    uint64_t f40;
-    uint64_t f48;
-    uint64_t f50;
-    uint64_t f58;
-    CodeTableHash CodeTable;
-};
-
-bool FontData::HasVectorOrRasterGlyphs() const
-{
-    return CodeTable.GetSize() != 0;
-}
-
-}
-}
-}   // namespace f4m_14230c130
-
-// @f4 0x14230c140
-// Scaleform::GFx::FontDataBound::HasVectorOrRasterGlyphs   gfx_fontresource.h:544
-namespace f4m_14230c150 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void a16();
-    virtual void a17();
-    virtual void a18();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x38];
-    Base* m_obj;
-};
-
-void GFx_FontDataBound_HasVectorOrRasterGlyphs(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_14230c150
 
 // @f4 0x14230c150
 // Scaleform::GFx::FontDataCompactedGfx::HasVectorOrRasterGlyphs   gfx_fontresource.cpp:1561
@@ -9777,91 +8250,6 @@ bool Object_14230c170::GFx_FontDataCompactedSwf_HasVectorOrRasterGlyphs()
     return value != 0;
 }
 }   // namespace f4m_14230c170
-
-// @f4 0x14230c200
-// Scaleform::GFx::FontDataBound::IsHintedRasterGlyph   gfx_fontresource.h:489
-namespace f4m_14230c210 {
-// GFx_FontDataBound_IsHintedRasterGlyph: calls virtual function 9 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230c210 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();  // 48
-};
-
-struct Object_14230c210 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230c210* inner;  // 38
-
-    void GFx_FontDataBound_IsHintedRasterGlyph();
-};
-
-void Object_14230c210::GFx_FontDataBound_IsHintedRasterGlyph()
-{
-    inner->Unk09();
-}
-}   // namespace f4m_14230c210
-
-// @f4 0x14230c220
-// Scaleform::GFx::FontDataBound::IsHintedVectorGlyph   gfx_fontresource.h:483
-namespace f4m_14230c230 {
-// GFx_FontDataBound_IsHintedVectorGlyph: calls virtual function 8 of the object held at +0x38.
-// src: reasoned (name unknown)
-class Inner_14230c230 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();  // 40
-};
-
-struct Object_14230c230 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    Inner_14230c230* inner;  // 38
-
-    void GFx_FontDataBound_IsHintedVectorGlyph();
-};
-
-void Object_14230c230::GFx_FontDataBound_IsHintedVectorGlyph()
-{
-    inner->Unk08();
-}
-}   // namespace f4m_14230c230
-
-// @f4 0x14230c260
-// Scaleform::ConstructorMov<Scaleform::GFx::`anonymous namespace'::Range>::IsMovable   sf_allocator.h:381
-namespace f4m_14230c270 {
-// Always true (a trivial override).
-bool Scaleform_ConstructorMov_IsMovable_3()
-{
-    return true;
-}
-}   // namespace f4m_14230c270
 
 // @f4 0x14230c2a0
 // Scaleform::GFx::GFxSystemFontResourceKeyInterface::KeyEquals   gfx_fontresource.cpp:1775
@@ -10030,85 +8418,6 @@ void Render_ShapeDataPackedEncoder_LineTo(Object* object, Entry* entry, float am
     entry->unknown010 = entry->unknown010 + value;
 }
 }   // namespace f4m_14230c3a0
-
-// @f4 0x14230c4b0
-// Scaleform::ArrayData<Scaleform::GFx::`anonymous namespace'::Range,Scaleform::AllocatorGH<Scaleform::GFx::`anonymous namespace'::Range,2>,Scaleform::ArrayDefaultPolicy>::PushBack   sf_array.h:242
-namespace f4m_14230c4c0 {
-namespace Scaleform
-{
-    typedef size_t UPInt;
-
-    class MemoryHeap;
-    extern "C++" void Scaleform_ArrayDataBase_Reserve(void *self, void const * pheapAddr, unsigned __int64 newCapacity);
-    namespace GFx { namespace { struct Range { unsigned short a; unsigned short b; }; } }
-
-
-    template<class T, int SID>
-    struct AllocatorGH
-    {
-        static void Construct(void* p, const T& source)
-        {
-            ::new (p) T(source);
-        }
-
-        static void ConstructArray(void* p, UPInt count)
-        {
-            T* pdata = static_cast<T*>(p);
-            for (UPInt i = 0; i < count; ++i)
-                ::new (pdata + i) T;
-        }
-    };
-
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
-
-    template<class T, class Allocator, class SizePolicy>
-    struct ArrayDataBase
-    {
-        void Reserve(const void* pheapAddr, UPInt newCapacity) { Scaleform_ArrayDataBase_Reserve(this, pheapAddr, newCapacity); }
-
-        void ResizeNoConstruct(const void* pheapAddr, UPInt newSize)
-        {
-            UPInt oldSize = Size;
-            if (newSize < oldSize)
-            {
-                if (newSize < (Policy.GetCapacity() >> 1))
-                {
-                    Reserve(pheapAddr, newSize);
-                }
-            }
-            else if (newSize > Policy.GetCapacity())
-            {
-                Reserve(pheapAddr, newSize + (newSize >> 2));
-            }
-            Size = newSize;
-        }
-
-        T*         Data;
-        UPInt      Size;
-        SizePolicy Policy;
-    };
-
-    template<class T, class Allocator, class SizePolicy>
-    struct ArrayData : ArrayDataBase<T, Allocator, SizePolicy>
-    {
-        typedef ArrayDataBase<T, Allocator, SizePolicy> BaseType;
-
-        // src: PC_PDB_2019 0x14230c4c0
-        void PushBack(const T& val)
-        {
-            BaseType::ResizeNoConstruct(this, this->Size + 1);
-            Allocator::Construct(this->Data + this->Size - 1, val);
-        }
-    };
-
-    template void ArrayData<GFx::Range, AllocatorGH<GFx::Range, 2>, ArrayDefaultPolicy>::PushBack(GFx::Range const& val);
-}
-}   // namespace f4m_14230c4c0
 
 // @f4 0x14230c550
 // Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::QuadTo   render_shapedatapacked.h:404
@@ -10985,100 +9294,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14230fc20
 
-// @f4 0x1423103d0
-// Scaleform::GFx::GFxSystemFontResourceKeyInterface::Release   gfx_fontresource.cpp:1757
-namespace f4m_1423103e0 {
-extern void Scaleform_RefCountImpl_Release(void* value);
-
-void GFx_GFxSystemFontResourceKeyInterface_Release(void*, void* value)
-{
-    Scaleform_RefCountImpl_Release(value);
-}
-}   // namespace f4m_1423103e0
-
-// @f4 0x142310520
-// Scaleform::ArrayDataBase<Scaleform::GFx::`anonymous namespace'::Range,Scaleform::AllocatorGH<Scaleform::GFx::`anonymous namespace'::Range,2>,Scaleform::ArrayDefaultPolicy>::Reserve   sf_array.h:114
-namespace f4m_142310530 {
-extern "C" { extern void* const Scaleform_Memory_pGlobalHeap; }
-
-namespace Scaleform {
-namespace GFx {
-namespace { struct Range { unsigned int value; }; }
-}}
-
-typedef unsigned __int64 UPInt;
-
-namespace Scaleform {
-
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt c) { Capacity = c; }
-};
-
-class Heap {
-public:
-    virtual void v00()=0; virtual void v01()=0; virtual void v02()=0;
-    virtual void v03()=0; virtual void v04()=0; virtual void v05()=0;
-    virtual void v06()=0; virtual void v07()=0; virtual void v08()=0;
-    virtual void v09()=0;
-    virtual void* Alloc(UPInt, unsigned*)=0;
-    virtual void* Realloc(void*, UPInt)=0;
-    virtual void Free(void*)=0;
-};
-
-template<class T, int SID> struct AllocatorGH
-{
-    static void* Alloc(void const*, UPInt size)
-    {
-        unsigned flags = 2;
-        return ((Heap*)Scaleform_Memory_pGlobalHeap)->Alloc(size, &flags);
-    }
-    static void* Realloc(void const*, void* p, UPInt size)
-    {
-        return ((Heap*)Scaleform_Memory_pGlobalHeap)->Realloc(p, size);
-    }
-    static void Free(void* p) { if (p) ((Heap*)Scaleform_Memory_pGlobalHeap)->Free(p); }
-};
-
-template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
-{
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-
-    // src: PC_PDB_2019 0x142310530
-    void Reserve(void const* pheapAddr, UPInt newCapacity)
-    {
-        if (Policy.NeverShrinking() && newCapacity < GetCapacity()) return;
-        if (newCapacity < Policy.GetMinCapacity()) newCapacity = Policy.GetMinCapacity();
-        if (newCapacity == 0) {
-            if (Data) { Allocator::Free(Data); Data = 0; }
-            Policy.SetCapacity(0);
-        } else {
-            UPInt gran = Policy.GetGranularity();
-            newCapacity = (newCapacity + gran - 1) / gran * gran;
-            if (Data) {
-                Data = (T*)Allocator::Realloc(pheapAddr, Data, sizeof(T) * newCapacity);
-            } else {
-                Data = (T*)Allocator::Alloc(pheapAddr, sizeof(T) * newCapacity);
-            }
-            Policy.SetCapacity(newCapacity);
-        }
-    }
-    UPInt GetCapacity() const { return Policy.GetCapacity(); }
-};
-
-} // namespace Scaleform
-
-// src: PC_PDB_2019 0x142310530
-template void Scaleform::ArrayDataBase<Scaleform::GFx::Range, Scaleform::AllocatorGH<Scaleform::GFx::Range,2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const*, UPInt);
-}   // namespace f4m_142310530
-
 // @f4 0x1423107c0
 // Scaleform::ArrayUnsafeBase<unsigned char,Scaleform::AllocatorLH_POD<unsigned char,261> >::Reserve   sf_arrayunsafe.h:98
 namespace f4m_1423107d0 {
@@ -11154,32 +9369,6 @@ void ArrayUnsafeBase<unsigned char, AllocatorLH_POD<unsigned char, 261> >::Reser
 
 }
 }   // namespace f4m_1423107d0
-
-// @f4 0x142310ae0
-// Scaleform::ArrayDataBase<Scaleform::GFx::`anonymous namespace'::Range,Scaleform::AllocatorGH<Scaleform::GFx::`anonymous namespace'::Range,2>,Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct   sf_array.h:176
-namespace f4m_142310af0 {
-// Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
-struct GrowBuffer_142310af0
-{
-    void* data;
-    unsigned long long size;
-    unsigned long long capacity;
-};
-
-void Scaleform_ArrayDataBase_Reserve(GrowBuffer_142310af0* buffer, void* context, unsigned long long newCapacity);
-
-void Scaleform_ArrayDataBase_ResizeNoConstruct_4(GrowBuffer_142310af0* buffer, void* context, unsigned long long count)
-{
-    if (count < buffer->size) {
-        if (count < (buffer->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve(buffer, context, count);
-        }
-    } else if (count > buffer->capacity) {
-        Scaleform_ArrayDataBase_Reserve(buffer, context, count + (count >> 2));
-    }
-    buffer->size = count;
-}
-}   // namespace f4m_142310af0
 
 // @f4 0x142310bf0
 // Scaleform::GFx::FontResource::ResolveTextureGlyphs   gfx_fontresource.cpp:1838
@@ -11273,50 +9462,6 @@ void GFx_FontResource_ResolveTextureGlyphs(Object* apThis)
 	}
 }
 }   // namespace f4m_142310c00
-
-// @f4 0x142310e90
-// Scaleform::GFx::FontData::SetTextureGlyphData   gfx_fontresource.h:280
-namespace f4m_142310ea0 {
-class RefCountImpl;
-void Scaleform_RefCountNTSImpl_Release(RefCountImpl* object);
-
-class RefCountImpl {
-public:
-    void AddRef() { ++refCount; }
-    void Release() { Scaleform_RefCountNTSImpl_Release(this); }
-
-    uint64_t vtable;
-    int32_t refCount;
-};
-
-// A counted pointer.  src: modding community (Scaleform Ptr)
-template <class T>
-class Ptr {
-public:
-    Ptr& operator=(T* incoming) {
-        if (incoming) {
-            incoming->AddRef();
-        }
-        if (object) {
-            object->Release();
-        }
-        object = incoming;
-        return *this;
-    }
-
-    T* object;
-};
-
-struct ResourceOwner {
-    uint8_t unk00[0x40];
-    Ptr<RefCountImpl> resource;
-};
-
-// Replaces the owner's resource.
-void GFx_FontData_SetTextureGlyphData(ResourceOwner* owner, RefCountImpl* resource) {
-    owner->resource = resource;
-}
-}   // namespace f4m_142310ea0
 
 // @f4 0x142310f00
 // Scaleform::GFx::GlyphPathIterator<Scaleform::ArrayPagedLH_POD<unsigned char,12,256,261> >::StartGlyph   gfx_fontcompactor.h:136

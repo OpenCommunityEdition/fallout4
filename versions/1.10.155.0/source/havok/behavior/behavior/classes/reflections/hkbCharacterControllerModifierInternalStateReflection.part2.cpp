@@ -3,17 +3,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de0a90
-// hkbCharacterControllerModifierInternalState::staticClass   hkbcharactercontrollermodifierinternalstatereflection.cpp:61
-namespace f4m_141de0aa0 {
-extern unsigned char hkbCharacterControllerModifierInternalStateClass_f[];
-
-void* hkbCharacterControllerModifierInternalState_staticClass()
-{
-    return hkbCharacterControllerModifierInternalStateClass_f;
-}
-}   // namespace f4m_141de0aa0
-
 // @f4 0x141de0aa0
 // finishLoadedObjecthkbCharacterControllerModifierInternalState   hkbcharactercontrollermodifierinternalstatereflection.cpp:68
 namespace f4m_141de0ab0 {

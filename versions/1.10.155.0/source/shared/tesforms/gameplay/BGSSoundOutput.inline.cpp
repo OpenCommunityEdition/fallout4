@@ -9,6 +9,7 @@ class __declspec(dllexport) BGSSoundOutput;
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsaudioeffectchain.h"
 #include "shared/tesforms/gameplay/bgssoundoutput.h"
+#include "shared/tesforms/gameplay/bgssoundoutput.local.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
 template <class Function, Function pFunction>
@@ -18,7 +19,9 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template unsigned int BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Add<float, float>(float, float);
 template bool TESFile::GetChunkDataStruct<BGSSoundOutput::DynamicAttenuationCharacteristics::DataType>(BGSSoundOutput::DynamicAttenuationCharacteristics::DataType &);
+template bool TESFile::GetChunkDataStruct<OLD_ATTN_DATA>(OLD_ATTN_DATA &);
 template bool TESFile::GetChunkFormID<BGSAudioEffectChain>(BGSAudioEffectChain *&);
 template bool TESForm::InitItemT<BGSAudioEffectChain>(BGSAudioEffectChain *&, unsigned int &);
 template bool TESForm::InitItemT<BGSAudioEffectChain>(BGSAudioEffectChain *&, unsigned int &, TESForm *);

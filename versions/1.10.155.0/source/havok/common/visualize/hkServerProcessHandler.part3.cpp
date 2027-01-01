@@ -76,32 +76,6 @@ hkServerProcessHandler::~hkServerProcessHandler() throw()
 }
 }   // namespace f4m_141a775e0
 
-// @f4 0x141a77740
-// hkServerProcessHandler::getConsumableCommands   hkserverprocesshandler.cpp:48
-namespace f4m_141a77750 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-extern unsigned char cmds[];
-
-void* hkServerProcessHandler_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
-{
-    apArg2->m0 = cmds;
-    apArg3->m0 = 2;
-    return cmds;
-}
-}   // namespace f4m_141a77750
-
 // @f4 0x141a77760
 // hkServerProcessHandler::consumeCommand   hkserverprocesshandler.cpp:54
 namespace f4m_141a77770 {
@@ -191,71 +165,6 @@ void hkServerProcessHandler::consumeCommand(unsigned char command)
     }
 }
 }   // namespace f4m_141a77770
-
-// @f4 0x141a77810
-// hkServerProcessHandler::registerProcess   hkserverprocesshandler.cpp:164
-namespace f4m_141a77820 {
-struct hkResult
-{
-    int m_enum;
-};
-
-namespace hkString
-{
-    int strLen(const char* s);
-}
-
-class hkOArchive
-{
-public:
-    int writeRaw(const void* buf, int nbytes);
-};
-void hkOArchive_write8u(hkOArchive* a, unsigned char v);
-void hkOArchive_write16u(hkOArchive* a, unsigned short v);
-void hkOArchive_write32(hkOArchive* a, unsigned int v);
-
-class hkServerProcessHandler
-{
-public:
-    virtual void slot0();
-    virtual hkResult registerProcess(const char* name, int id);
-
-    char pad08[0x18];
-    hkOArchive* m_outStream;    // 0x20
-};
-
-// src: PC_PDB_2019 0x141a77820
-hkResult hkServerProcessHandler::registerProcess(const char* name, int id)
-{
-    int len = hkString::strLen(name);
-    if (len > 0xffff)
-        len = 0xffff;
-    hkOArchive_write32(m_outStream, len + 7);
-    hkOArchive_write8u(m_outStream, 0xc0);
-    hkOArchive_write32(m_outStream, id);
-    hkOArchive_write16u(m_outStream, (unsigned short)len);
-    m_outStream->writeRaw(name, len);
-    hkResult r;
-    r.m_enum = 0;
-    return r;
-}
-}   // namespace f4m_141a77820
-
-// @f4 0x141a778c0
-// hkServerProcessHandler::selectProcess   hkserverprocesshandler.cpp:198
-namespace f4m_141a778d0 {
-extern void hkOArchive_write8u(uint64_t, uint8_t);
-extern void hkOArchive_write32(uint64_t, uint64_t);
-
-uint32_t * hkServerProcessHandler_selectProcess(int64_t argument1,uint32_t *argument2,uint32_t argument3)
-{
-  hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(5));
-  hkOArchive_write8u((uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint8_t)(0xc1));
-  hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(argument3));
-  *argument2 = 0;
-  return argument2;
-}
-}   // namespace f4m_141a778d0
 
 // @f4 0x141a77920
 // hkServerProcessHandler::createProcess   hkserverprocesshandler.cpp:80
@@ -494,27 +403,6 @@ hkResult hkServerProcessHandler::deleteProcess(int id) {
 }
 }   // namespace f4m_141a77a40
 #pragma pop_macro("HK_FORCE_INLINE")
-
-// @f4 0x141a77ae0
-// hkServerProcessHandler::getProcessByName   hkserverprocesshandler.cpp:136
-namespace f4m_141a77af0 {
-typedef uint64_t (*Callback0R)(void);
-extern uint64_t hkServerProcessHandler_findProcessByTag(uint64_t, uint32_t);
-
-uint64_t hkServerProcessHandler_getProcessByName(int64_t *argument1)
-{
-  int value1;
-
-  value1 = (int32_t)(((Callback0R)(*(uint64_t *)(*argument1 + 0x10)))());
-  if (value1 != -1) {
-    value1 = (int)hkServerProcessHandler_findProcessByTag((uint64_t)(argument1 + -2), (uint32_t)(value1));
-    if (value1 != -1) {
-      return *(uint64_t *)(argument1[0xc] + (int64_t)value1 * 8);
-    }
-  }
-  return 0;
-}
-}   // namespace f4m_141a77af0
 
 // @f4 0x141a77b30
 // hkServerProcessHandler::getProcessesByType   hkserverprocesshandler.cpp:151
@@ -844,27 +732,3 @@ void* hkServerProcessHandler_scalar_deleting_destructor(hkServerProcessHandler* 
     return self;
 }
 }   // namespace f4m_141a78160
-
-// @f4 0x141a782f0
-// hkServerProcessHandler::getProcessId   hkserverprocesshandler.h:50
-namespace f4m_141a78300 {
-extern void* hkSingleton_s_instance;
-void hkProcessFactory_getProcessId(void*);
-
-void hkServerProcessHandler_getProcessId()
-{
-    hkProcessFactory_getProcessId(hkSingleton_s_instance);
-}
-}   // namespace f4m_141a78300
-
-// @f4 0x141a78300
-// hkServerProcessHandler::getProcessName   hkserverprocesshandler.h:51
-namespace f4m_141a78310 {
-extern void* hkSingleton_s_instance;
-void hkProcessFactory_getProcessName(void*);
-
-void hkServerProcessHandler_getProcessName()
-{
-    hkProcessFactory_getProcessName(hkSingleton_s_instance);
-}
-}   // namespace f4m_141a78310

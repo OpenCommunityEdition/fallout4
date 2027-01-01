@@ -73,7 +73,6 @@
 "?hknpSpaceSplitter_s_cellPairToLinkIdlookup@f4m_141777140@@3PAY0BB@EA": "?s_cellPairToLinkIdlookup@hknpSpaceSplitter@@2PAEA",
 "?islandActivatedImpl@hknpDynamicSpaceSplitter@f4m_141777b90@@QEAAXHAEBVhkAabb@@@Z": "?islandActivatedImpl@hknpDynamicSpaceSplitter@@QEAAXHAEBVhkAabb@@@Z",
 "?onShiftWorld@hknpGridSpaceSplitter@f4m_141777890@@UEAAXAEBVhkVector4f@2@@Z": "?onShiftWorld@hknpGridSpaceSplitter@@UEAAXAEBVhkVector4f@@@Z",
-"?setNumCells@hknpSpaceSplitter@f4m_141777240@@QEAAXH@Z": "?setNumCells@hknpSpaceSplitter@@QEAAXH@Z",
 "?setSize@?$hkArray@UElem_141778e60@f4m_141778e60@@UAlloc_141778e60@2@@f4m_141778e60@@QEAAXH@Z": "?setSize@?$hkArray@ULink@hknpSpaceSplitter@@UhkContainerHeapAllocator@@@@QEAAXH@Z",
 "DAT_143828520": "?g_vectorfConstants@@3QBT__m128@@B+0xd0",
 "DAT_143828530": "?g_vectorfConstants@@3QBT__m128@@B+0xe0",

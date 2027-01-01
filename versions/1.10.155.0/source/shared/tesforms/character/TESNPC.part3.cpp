@@ -1190,37 +1190,3 @@ void lambda_ded00be0_op_call(VertexBlend& blend, Shape* shape, const Point3* ver
     }
 }
 }   // namespace f4m_1405c24f0
-
-// @f4 0x1405cfe80
-// BGSCharacterMorph::Transform::GetIsIdentity   bgscharactermorph.h:135
-namespace f4m_1405cfe90 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& other) const
-    {
-        return x == other.x && y == other.y && z == other.z;
-    }
-};
-
-extern "C" const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
-
-namespace BGSCharacterMorph {
-struct Transform {
-    bool GetIsIdentity() const;
-
-    NiPoint3 translation;
-    NiPoint3 rotation;
-    NiPoint3 scale;
-};
-
-// src: PC_PDB_2019 0x1405cfe90
-bool Transform::GetIsIdentity() const
-{
-    return NiPoint3_ZERO == translation && NiPoint3_ZERO == rotation && NiPoint3_ZERO == scale;
-}
-}
-}   // namespace f4m_1405cfe90

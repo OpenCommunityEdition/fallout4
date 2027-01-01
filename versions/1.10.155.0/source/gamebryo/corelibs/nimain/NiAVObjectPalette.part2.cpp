@@ -4,18 +4,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bc9a60
-// NiAVObjectPalette::CopyMembers   niavobjectpalette.cpp:31
-namespace f4m_141bc9a70 {
-void NiObject_CopyMembers();
-
-void NiAVObjectPalette_CopyMembers(void)
-{
-    NiObject_CopyMembers();
-    return;
-}
-}   // namespace f4m_141bc9a70
-
 // @f4 0x142aefac0
 // `dynamic initializer for 'NiAVObjectPalette::ms_RTTI''   niavobjectpalette.cpp:21
 namespace f4m_142aefad0 {

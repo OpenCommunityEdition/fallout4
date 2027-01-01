@@ -166,60 +166,6 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
 }
 }   // namespace f4m_140fa20c0
 
-// @f4 0x140fa21c0
-// ArrowProjectile::~ArrowProjectile   arrowprojectile.cpp:82
-namespace f4m_140fa21d0 {
-uint64_t MissileProjectile_dtor(uint64_t);
-uint64_t TESForm_IsCreated(uint64_t);
-uint64_t BGSCreatedObjectManager_DecrementRef(uint64_t, uint64_t);
-
-extern unsigned char DAT_142d51fb8[];
-extern unsigned char DAT_142d52718[];
-extern unsigned char DAT_142d52730[];
-extern unsigned char DAT_142d52748[];
-extern unsigned char DAT_142d52760[];
-extern unsigned char DAT_142d52778[];
-extern unsigned char DAT_142d52850[];
-extern unsigned char DAT_142d52878[];
-extern uint64_t pSaveLoadGame;
-extern uint64_t DAT_1458d0788;
-
-uint64_t ArrowProjectile_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d51fb8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_142d52718);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(DAT_142d52730);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = reinterpret_cast<uintptr_t>(DAT_142d52748);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = reinterpret_cast<uintptr_t>(DAT_142d52760);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = reinterpret_cast<uintptr_t>(DAT_142d52778);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(DAT_142d52850);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = reinterpret_cast<uintptr_t>(DAT_142d52878);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
-    if (value9 == 0) {
-        return MissileProjectile_dtor(arg1);
-    }
-    const uint64_t callResult1 = TESForm_IsCreated(value9);
-    if (static_cast<uint8_t>(callResult1) == 0) {
-        return MissileProjectile_dtor(arg1);
-    }
-    const uint64_t value11 = pSaveLoadGame;
-    if (value11 == 0) {
-        const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
-        const uint64_t value13 = DAT_1458d0788;
-        const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value13, value12);
-        return MissileProjectile_dtor(arg1);
-    }
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(value11 + 0x360);
-    if ((static_cast<uint8_t>((value12 >> 1)) & 1) != 0) {
-        return MissileProjectile_dtor(arg1);
-    }
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
-    const uint64_t value14 = DAT_1458d0788;
-    const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, value13);
-    return MissileProjectile_dtor(arg1);
-}
-}   // namespace f4m_140fa21d0
-
 // @f4 0x140fa2280
 // ArrowProjectile::ProcessImpacts   arrowprojectile.cpp:181
 namespace f4m_140fa2290 {
@@ -295,21 +241,6 @@ float ArrowProjectile::ArrowProjectile_GetGravity()
 }
 }   // namespace f4m_140fa2300
 
-// @f4 0x140fa2330
-// ArrowProjectile::GetPowerSpeedMult   arrowprojectile.cpp:218
-namespace f4m_140fa2340 {
-// src: reasoned name
-
-void Projectile_GetPowerSpeedMult();
-void* CombatFormulas_GetArrowPowerSpeedMult();
-
-void* ArrowProjectile_GetPowerSpeedMult()
-{
-    Projectile_GetPowerSpeedMult();
-    return CombatFormulas_GetArrowPowerSpeedMult();
-}
-}   // namespace f4m_140fa2340
-
 // @f4 0x140fa2350
 // ArrowProjectile::GetWeaponSpeedMult   arrowprojectile.cpp:226
 namespace f4m_140fa2360 {
@@ -347,17 +278,6 @@ float ArrowProjectile::ArrowProjectile_GetWeaponSpeedMult()
     return 1.0f;
 }
 }   // namespace f4m_140fa2360
-
-// @f4 0x140fa23a0
-// ArrowProjectile::ShouldReorient   arrowprojectile.cpp:89
-namespace f4m_140fa23b0 {
-class ArrowProjectile;
-
-bool ArrowProjectile_ShouldReorient(const ArrowProjectile*)
-{
-    return true;
-}
-}   // namespace f4m_140fa23b0
 
 // @f4 0x140fa23b0
 // ArrowProjectile::ShouldBeLimited   arrowprojectile.cpp:94
@@ -484,17 +404,6 @@ void ArrowProjectile::ArrowProjectile_UpdateImpl()
 }
 }   // namespace f4m_140fa2460
 #pragma pop_macro("V8")
-
-// @f4 0x140fa24c0
-// ArrowProjectile::GetStopMainSoundAfterImpact   arrowprojectile.cpp:269
-namespace f4m_140fa24d0 {
-class ArrowProjectile;
-
-bool ArrowProjectile_GetStopMainSoundAfterImpact(const ArrowProjectile*)
-{
-    return true;
-}
-}   // namespace f4m_140fa24d0
 
 // @f4 0x140fa24d0
 // ArrowProjectile::SaveGame   arrowprojectile.cpp:274
@@ -787,20 +696,6 @@ void ArrowProjectile::Handle3DLoaded()
 }
 }   // namespace f4m_140fa25c0
 
-// @f4 0x140fa2960
-// <lambda_999347d02e4293fac938bab88c1d8755>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140fa2970 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_999347d0_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140fa2970
-
 // @f4 0x140fa29e0
 // <lambda_7c7036442a19f041b651f6cca3b7d870>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140fa29f0 {
@@ -814,33 +709,6 @@ bool lambda_7c703644_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140fa29f0
-
-// @f4 0x140fa2b40
-// <lambda_57e6d097a4ee8dee3787d01792a68354>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140fa2b50 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_57e6d097_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140fa2b50
-
-// @f4 0x140fa2b60
-// <lambda_57e6d097a4ee8dee3787d01792a68354>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140fa2b70 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_57e6d097(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140fa2b70
 
 // @f4 0x140fa2b90
 // <lambda_787385b6a4a0d9a4e04c51e98c53b3b8>::operator()   bsqueuedresourcecollection.h:251
@@ -940,101 +808,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ab45e0
 
-// @f4 0x142ab4600
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142ab4610 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ab4610
-
-// @f4 0x142ab4660
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab4670 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab4670
-
-// @f4 0x142ab4680
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ab4690 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab4690
-
-// @f4 0x142ab46a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ab46b0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab46b0
-
-// @f4 0x142ab46c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ab46d0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab46d0
-
-// @f4 0x142ab46e0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab46f0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad6bc4;
-extern float DAT_145ad6bc8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145ad6bc4 = fBS2HkScaleSC_f;
-    DAT_145ad6bc8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ab46f0
-
-// @f4 0x142ab4710
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab4720 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad6bb4;
-extern float DAT_145ad6bb8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145ad6bb4 = fHk2BSScaleSC;
-    DAT_145ad6bb8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab4720
-
 // @f4 0x142be8260
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142be8270 {
@@ -1064,13 +837,3 @@ void DestroyNiPtrArray_142be8270() {
     }
 }
 }   // namespace f4m_142be8270
-
-// @f4 0x142be82e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142be82f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be82f0

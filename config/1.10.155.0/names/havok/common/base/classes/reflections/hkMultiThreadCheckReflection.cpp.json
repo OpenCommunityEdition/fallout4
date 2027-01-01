@@ -2,11 +2,9 @@
 "2": {
 "?cleanupLoadedObjecthkMultiThreadCheck_f@f4m_141de8a50@@YAXXZ": "cleanupLoadedObjecthkMultiThreadCheck",
 "?hkClass_ctor@f4m_142b00700@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMultiThreadCheckClass_f@f4m_141de8a40@@3PAEA": "?hkMultiThreadCheckClass@@3VhkClass@@B",
 "?hkMultiThreadCheckClass_f@f4m_142b00700@@3PAEA": "?hkMultiThreadCheckClass@@3VhkClass@@B",
 "?hkMultiThreadCheckEnums@f4m_142b00700@@3PAEA": "hkMultiThreadCheckEnums",
 "?hkMultiThreadCheck_Members@f4m_142b00700@@3PAEA": "?Members@hkMultiThreadCheck@@2QBUhkInternalClassMember@@B",
-"?hkMultiThreadCheck_staticClass@f4m_141de8a40@@YAPEAXXZ": "?staticClass@hkMultiThreadCheck@@SAAEBVhkClass@@XZ",
 "?init_hkMultiThreadCheckClass@f4m_142b00700@@YAXXZ": "`dynamic initializer for 'hkMultiThreadCheckClass''"
 }
 }

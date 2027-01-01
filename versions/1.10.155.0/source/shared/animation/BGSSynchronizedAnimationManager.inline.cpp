@@ -3,9 +3,7 @@
 class __declspec(dllexport) ISynchronizedAnimationSingleton;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) TESRace;
-class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BoundAnimationData;
-class __declspec(dllexport) VATS;
 class __declspec(dllexport) BGSSynchronizedAnimationInstance;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) Actor;
@@ -14,12 +12,17 @@ class __declspec(dllexport) hkaAnimationControl;
 class __declspec(dllexport) hkbNode;
 class __declspec(dllexport) BSTransformDeltaEvent;
 
+#include <xmmintrin.h>
 #include "bsanimation/animationclipdatasingleton.h"
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationgraphevent.h"
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
@@ -32,17 +35,21 @@ class __declspec(dllexport) BSTransformDeltaEvent;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
-#include "bshavok/bhkcharactercontroller.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
-#include "game/ai/combat/vats.h"
 #include "game/ai/playercharacter.h"
 #include "havok/source/animation/animation/playback/control/default/hkadefaultanimationcontrol.h"
 #include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
@@ -55,12 +62,12 @@ class __declspec(dllexport) BSTransformDeltaEvent;
 #include "shared/animation/bgssynchronizedanimationmanager.h"
 #include "shared/animation/bgssynchronizedanimationmanager.local.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int AddUnique<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<8>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<8>> &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int BSCRC32::CRC<SubgraphIdentifier>(SubgraphIdentifier const &, unsigned int);
 template unsigned int BSCRC32::CRC<SubgraphIdentifier>(SubgraphIdentifier const &, unsigned int, BSIntToType<8>);
@@ -97,6 +104,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSync
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(unsigned int const &, SyncData *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(SubgraphIdentifier const &, SyncData *const &, BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData &, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData &, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData &, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData &, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSFixedString const &, BGSSynchronizedAnimationManager::SceneEventData &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData &, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData &, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template void BSAnimationGraphManager::VisitActiveGraph<AnimationSystemUtils::VisithkbGraphFunctor<GetAnimTimeFunctor>>(AnimationSystemUtils::VisithkbGraphFunctor<GetAnimTimeFunctor> const &) const;
 template BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData> && std::move<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData> &>(BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData> &);
 template BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData> && std::move<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData> &>(BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData> &);
 template BGSSynchronizedAnimationManager::SceneEventData && std::move<BGSSynchronizedAnimationManager::SceneEventData &>(BGSSynchronizedAnimationManager::SceneEventData &);
@@ -162,6 +170,7 @@ template BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData
 template BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>::BSTTuple(BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData> const &);
 template BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>::BSTTuple(BSFixedString const &, BGSSynchronizedAnimationManager::SceneEventData const &);
 template AnimationSystemUtils::VisithkbGraphFunctor<ChangeRegistrationForTransformDelta>::VisithkbGraphFunctor(ChangeRegistrationForTransformDelta &);
+template AnimationSystemUtils::VisithkbGraphFunctor<GetAnimTimeFunctor>::VisithkbGraphFunctor(GetAnimTimeFunctor &);
 template BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator::Iterator(BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData> *, BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page *);
 template BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator::Iterator(BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator const &);
 template BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaHeapAlignAlloc<16>, 32>::Iterator::Iterator(BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData> *, BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaHeapAlignAlloc<16>, 32>::Page *);
@@ -266,6 +275,7 @@ template BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::I
 template bool ArrayEqualFunctor<BSTEventSink<BSTransformDeltaEvent> *, BSTEventSink<BSTransformDeltaEvent> *>::operator()(BSTEventSink<BSTransformDeltaEvent> *const &, BSTEventSink<BSTransformDeltaEvent> *const &) const;
 template BSContainer::ForEachResult BSContainer::HashMapDeleter<unsigned int, SyncData *>::operator()(unsigned int const &, SyncData *);
 template BSContainer::ForEachResult AnimationSystemUtils::VisithkbGraphFunctor<ChangeRegistrationForTransformDelta>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> &);
+template BSContainer::ForEachResult AnimationSystemUtils::VisithkbGraphFunctor<GetAnimTimeFunctor>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template BGSSynchronizedAnimationInstance * BSTSmartPointerIntrusiveRefCount<BGSSynchronizedAnimationInstance>::Acquire(BGSSynchronizedAnimationInstance *);
 template unsigned int BSTArray<BSTEventSink<BSTransformDeltaEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTransformDeltaEvent> *const &);
 template unsigned int BSTArray<BSTEventSource<BSTransformDeltaEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSource<BSTransformDeltaEvent> *const &);
@@ -376,7 +386,6 @@ template bool BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimati
 template bool BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaHeapAlignAlloc<16>, 32>::QEmpty() const;
 template bool BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::QEmpty() const;
 template bool BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::QEmpty() const;
-template bool BSTSingletonSDMBase<BSTSDMTraits<VATS, BSTSingletonSDMOpStaticBuffer<VATS>>>::QInitialized();
 template SynchronizedAnimationSingleton *& BSTSingletonSDMBase<BSTSDMTraits<SynchronizedAnimationSingleton, BSTSingletonSDMOpStaticBuffer<SynchronizedAnimationSingleton>>>::QInstancePtr();
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, SyncData *>::QKey() const;
 template SubgraphIdentifier const & BSTScatterTableDefaultKVStorage<SubgraphIdentifier, SyncData *>::QKey() const;
@@ -450,7 +459,6 @@ template BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::I
 template hkaDefaultAnimationControl * hkRefPtr<hkaDefaultAnimationControl>::val() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<SubgraphIdentifier, SyncData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SyncData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();

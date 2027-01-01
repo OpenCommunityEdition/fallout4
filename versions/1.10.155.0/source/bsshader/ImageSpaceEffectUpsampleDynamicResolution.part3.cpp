@@ -6,29 +6,6 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 
-// @f4 0x1428d8d90
-// ImageSpaceEffectUpsampleDynamicResolution::ImageSpaceEffectUpsampleDynamicResolution   imagespaceeffectupsampledynamicresolution.cpp:12
-namespace f4m_1428d8da0 {
-struct Object
-{
-	void** pVtable;
-	unsigned char u8;
-	char pad09[0x9f];
-	unsigned char ua8;
-};
-extern void* DAT_14309e3a8[];
-void ImageSpaceEffect_ctor(Object* apThis);
-
-Object* ImageSpaceEffectUpsampleDynamicResolution_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor(apThis);
-	apThis->pVtable = DAT_14309e3a8;
-	apThis->ua8 = 0;
-	apThis->u8 = 1;
-	return apThis;
-}
-}   // namespace f4m_1428d8da0
-
 // @f4 0x1428d8dd0
 // ImageSpaceEffectUpsampleDynamicResolution::~ImageSpaceEffectUpsampleDynamicResolution   imagespaceeffectupsampledynamicresolution.cpp:20
 namespace f4m_1428d8de0 {
@@ -102,38 +79,3 @@ bool ImageSpaceEffectUpsampleDynamicResolution_UpdateParams(uint8_t* self, uint8
     return true;
 }
 }   // namespace f4m_1428d8fa0
-
-// @f4 0x1428d9020
-// ImageSpaceEffectUpsampleDynamicResolution::IsActive   imagespaceeffectupsampledynamicresolution.cpp:98
-namespace f4m_1428d9030 {
-class ImageSpaceEffectUpsampleDynamicResolution;
-
-bool ImageSpaceEffectUpsampleDynamicResolution_IsActive(const ImageSpaceEffectUpsampleDynamicResolution*)
-{
-    return false;
-}
-}   // namespace f4m_1428d9030
-
-// @f4 0x1428d9100
-// ImageSpaceEffectUpsampleDynamicResolution::`scalar deleting destructor'
-namespace f4m_1428d9110 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectUpsampleDynamicResolution_dtor(void*, int);
-
-void* ImageSpaceEffectUpsampleDynamicResolution_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectUpsampleDynamicResolution_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428d9110

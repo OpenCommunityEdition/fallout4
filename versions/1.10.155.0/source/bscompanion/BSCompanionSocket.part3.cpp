@@ -40,44 +40,6 @@ void BSCompanionSocket_dtor(BSCompanionSocket* self)
 }
 }   // namespace f4m_141b0d020
 
-// @f4 0x141b0d050
-// BSCompanionSocket::RegisterOnDisconnect   bscompanionsocket.cpp:36
-namespace f4m_141b0d060 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void BSTEventSource_RegisterSink(void*);
-
-void BSCompanionSocket_RegisterOnDisconnect(Object* apArg1)
-{
-    BSTEventSource_RegisterSink(&apArg1->m10);
-}
-}   // namespace f4m_141b0d060
-
-// @f4 0x141b0d060
-// BSCompanionSocket::UnregisterOnDisconnect   bscompanionsocket.cpp:43
-namespace f4m_141b0d070 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void BSTEventSource_UnregisterSink(void*);
-
-void BSCompanionSocket_UnregisterOnDisconnect(Object* apArg1)
-{
-    BSTEventSource_UnregisterSink(&apArg1->m10);
-}
-}   // namespace f4m_141b0d070
-
 // @f4 0x141b0d070
 // BSCompanionSocket::IsDisconnectionError   bscompanionsocket.cpp:95
 namespace f4m_141b0d080 {
@@ -204,76 +166,6 @@ CompanionSocketResult CompanionSocketView::BSCompanionSocket_Receive(void* buffe
     return result;
 }
 }   // namespace f4m_141b0d110
-
-// @f4 0x141b0d180
-// BSCompanionSocket::DoDisconnect   bscompanionsocket.cpp:55
-namespace f4m_141b0d190 {
-struct OnCompanionDisconnected
-{
-    struct Event
-    {
-        uint8_t dummy;
-    };
-};
-
-struct BSTEventSourceOnCompanionDisconnected
-{
-    void* listener0;
-    void* listener8;
-    void* listener10;
-    void* listener18;
-    void* listener20;
-    void* listener28;
-    void* listener30;
-    void* listener38;
-    void* listener40;
-    void* listener48;
-    void* listener50;
-};
-
-void BSTEventSource_Notify(BSTEventSourceOnCompanionDisconnected*, const OnCompanionDisconnected::Event&);
-
-struct BSSocket
-{
-    void* vtable;
-    void* socketData;
-};
-
-struct BSCompanionSocket : BSSocket
-{
-    BSTEventSourceOnCompanionDisconnected onDisconnectedEventSource;
-    volatile bool bisConnected;
-
-    void BSCompanionSocket_DoDisconnect();
-};
-
-void BSCompanionSocket::BSCompanionSocket_DoDisconnect()
-{
-    bisConnected = false;
-    BSTEventSource_Notify(&onDisconnectedEventSource, OnCompanionDisconnected::Event());
-}
-}   // namespace f4m_141b0d190
-
-// @f4 0x141b0d1b0
-// BSCompanionSocket::NotifyOnDisconnect   bscompanionsocket.cpp:49
-namespace f4m_141b0d1c0 {
-// An empty tag object.
-struct Tag141b0d1c0 {
-};
-struct Member141b0d1c0 {
-    uint64_t value;
-};
-struct Owner141b0d1c0 {
-    uint8_t pad00[0x10];
-    Member141b0d1c0 member;   // 10
-};
-void BSTEventSource_Notify(Member141b0d1c0* member, const Tag141b0d1c0& tag);
-
-void BSCompanionSocket_NotifyOnDisconnect(Owner141b0d1c0* owner)
-{
-    BSTEventSource_Notify(&owner->member, Tag141b0d1c0());
-}
-}   // namespace f4m_141b0d1c0
 
 // @f4 0x141b0d470
 // BSTEventSource<OnCompanionDisconnected::Event>::~BSTEventSource<OnCompanionDisconnected::Event>

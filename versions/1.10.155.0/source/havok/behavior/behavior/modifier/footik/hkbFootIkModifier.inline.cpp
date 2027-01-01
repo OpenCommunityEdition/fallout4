@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbFootIkModifier;
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/modifier/footik/hkbfootikmodifier.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -10,10 +12,10 @@ class __declspec(dllexport) hkbFootIkModifier;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkArrayUtil::destruct<hkbFootIkModifier::InternalLegData>(hkbFootIkModifier::InternalLegData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbFootIkModifier::Leg>(hkbFootIkModifier::Leg *, int, hkTrait::TraitBool<0>);
 template hkArray<hkbFootIkModifier::InternalLegData, hkContainerHeapAllocator>::hkArray();
@@ -46,9 +48,3 @@ template int hkArrayBase<hkbFootIkModifier::InternalLegData>::getCapacity() cons
 template int hkArrayBase<hkbFootIkModifier::Leg>::getCapacity() const;
 template int hkArrayBase<hkbFootIkModifier::InternalLegData>::getSize() const;
 template int hkArrayBase<hkbFootIkModifier::Leg>::getSize() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-float (*phkMath_fabs)(const float) = &hkMath::fabs;
-#endif

@@ -3,24 +3,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141f71620
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141f71630 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_141f71630
-
 // @f4 0x141f71650
 // BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier   bspassbytargettriggermodifier.cpp:30
 namespace f4m_141f71660 {
@@ -102,17 +84,6 @@ Self* BSPassByTargetTriggerModifier_ctor_2(Self* self, IntRef a2)
 }
 }   // namespace f4m_141f716c0
 
-// @f4 0x141f716f0
-// BSPassByTargetTriggerModifier::isValid   bspassbytargettriggermodifier.cpp:139
-namespace f4m_141f71700 {
-class BSPassByTargetTriggerModifier;
-
-bool BSPassByTargetTriggerModifier_isValid(const BSPassByTargetTriggerModifier*)
-{
-    return true;
-}
-}   // namespace f4m_141f71700
-
 // @f4 0x141f71700
 // BSPassByTargetTriggerModifier::cloneNode   bspassbytargettriggermodifier.cpp:65
 namespace f4m_141f71710 {
@@ -138,15 +109,6 @@ void* AllocAndConstruct_141f71710(void* arg) {
     return mem ? BSPassByTargetTriggerModifier_ctor_3(mem, arg) : 0;
 }
 }   // namespace f4m_141f71710
-
-// @f4 0x141f71750
-// BSPassByTargetTriggerModifier::activate   bspassbytargettriggermodifier.cpp:72
-namespace f4m_141f71760 {
-// src: REASONED sets the field to the observed constant.
-void SetByteAtA0To1(uint8_t* fields) {
-    fields[160] = 0x1;
-}
-}   // namespace f4m_141f71760
 
 // @f4 0x141f71a10
 // BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier   bspassbytargettriggermodifier.cpp:57

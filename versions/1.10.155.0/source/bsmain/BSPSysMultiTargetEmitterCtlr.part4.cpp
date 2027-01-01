@@ -6,34 +6,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141ce51d0
-// BSPSysMultiTargetEmitterCtlr::CopyMembers   bspsysmultitargetemitterctlr.cpp:313
-namespace f4m_141ce51e0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x88];
-	unsigned short u88;
-};
-
-struct Arg1
-{
-	char pad00[0x88];
-	unsigned short u88;
-};
-
-void NiPSysEmitterCtlr_CopyMembers();
-
-void BSPSysMultiTargetEmitterCtlr_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysEmitterCtlr_CopyMembers();
-	unsigned short v0 = apThis->u88;
-	apArg1->u88 = (unsigned short)v0;
-}
-}   // namespace f4m_141ce51e0
-
 // @f4 0x141ce5210
 // BSPSysMultiTargetEmitterCtlr::LoadBinary   bspsysmultitargetemitterctlr.cpp:341
 namespace f4m_141ce5220 {
@@ -112,18 +84,6 @@ void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream)
 }
 }   // namespace f4m_141ce5220
 
-// @f4 0x141ce5290
-// BSPSysMultiTargetEmitterCtlr::LinkObject   bspsysmultitargetemitterctlr.cpp:355
-namespace f4m_141ce52a0 {
-void NiPSysEmitterCtlr_LinkObject();
-
-void BSPSysMultiTargetEmitterCtlr_LinkObject(void)
-{
-    NiPSysEmitterCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141ce52a0
-
 // @f4 0x141ce52a0
 // BSPSysMultiTargetEmitterCtlr::RegisterStreamables   bspsysmultitargetemitterctlr.cpp:361
 namespace f4m_141ce52b0 {
@@ -187,66 +147,6 @@ void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* a1, MultiTargetCtlr* a2
     a2->w11(a1->field_80);
 }
 }   // namespace f4m_141ce52d0
-
-// @f4 0x141ce5330
-// BSPSysMultiTargetEmitterCtlr::IsEqual   bspsysmultitargetemitterctlr.cpp:380
-namespace f4m_141ce5340 {
-// BSPSysMultiTargetEmitterCtlr_IsEqual: BSPSysMultiTargetEmitterCtlr, virtual function slot 31 (equality test). Equal
-// when the base controller parts are equal and the target list and target count match.
-
-class NiPSysEmitterCtlr
-{
-public:
-    virtual void Unk_00();
-
-    bool NiPSysEmitterCtlr_IsEqual(NiPSysEmitterCtlr* a_other);
-
-    unsigned char pad08[0x78];
-};
-
-class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
-{
-public:
-    bool BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMultiTargetEmitterCtlr* a_other);
-
-    void* targets;
-    unsigned short targetCount;
-};
-
-bool BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMultiTargetEmitterCtlr* a_other)
-{
-    if (NiPSysEmitterCtlr_IsEqual(a_other) && targets == a_other->targets && targetCount == a_other->targetCount) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141ce5340
-
-// @f4 0x141ce5450
-// BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr   bspsysmultitargetemitterctlr.cpp:34
-namespace f4m_141ce5460 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x78];
-	unsigned __int64 u80;
-	unsigned short u88;
-};
-
-extern void* DAT_142e32e58[];
-void NiPSysEmitterCtlr_ctor();
-
-Object* BSPSysMultiTargetEmitterCtlr_ctor(Object* apThis, void*, unsigned __int64 auiArg2, unsigned short auiArg3)
-{
-	NiPSysEmitterCtlr_ctor();
-	apThis->u80 = auiArg2;
-	apThis->pVtable = DAT_142e32e58;
-	apThis->u88 = (unsigned short)((unsigned short)auiArg3);
-	return apThis;
-}
-}   // namespace f4m_141ce5460
 
 // @f4 0x141ce54a0
 // BSPSysMultiTargetEmitterCtlr::~BSPSysMultiTargetEmitterCtlr   bspsysmultitargetemitterctlr.cpp:54
@@ -486,42 +386,6 @@ void BSPSysMultiTargetEmitterCtlr::ProcessClone(NiCloningProcess& kCloning)
     pkDest->pMasterParticleSystem = reinterpret_cast<BSMasterParticleSystem*>(pkClone);
 }
 }   // namespace f4m_141ce5500
-
-// @f4 0x141ce57f0
-// BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr   bspsysmultitargetemitterctlr.cpp:44
-namespace f4m_141ce5800 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x78];
-	unsigned __int64 u80;
-	unsigned short u88;
-};
-extern void* DAT_142e32e58[];
-void NiPSysEmitterCtlr_ctor_2(Object* apThis);
-
-Object* BSPSysMultiTargetEmitterCtlr_ctor_2(Object* apThis)
-{
-	NiPSysEmitterCtlr_ctor_2(apThis);
-	apThis->pVtable = DAT_142e32e58;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	return apThis;
-}
-}   // namespace f4m_141ce5800
-
-// @f4 0x141ce5ae0
-// CreateNS_BSPSysMultiTargetEmitterCtlr::Create   bspsysmultitargetemitterctlr.cpp:338
-namespace f4m_141ce5af0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPSysMultiTargetEmitterCtlr_CreateObject();
-
-void CreateNS_BSPSysMultiTargetEmitterCtlr_Create(void)
-{
-    BSPSysMultiTargetEmitterCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141ce5af0
 
 // @f4 0x141ce5af0
 // BSPSysMultiTargetEmitterCtlr::`scalar deleting destructor'

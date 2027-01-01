@@ -7,50 +7,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x1418e43f0
-// hkStackTracer::CallTree::CallTree   hkstacktracer.cpp:114
-namespace f4m_1418e4400 {
-struct Output_1418e4400
-{
-    uint64_t unk00;      
-    uint32_t unk08;      
-    uint32_t flags;      
-    uint64_t unk10;      
-    uint32_t unk18;      
-    uint32_t unk1c;      
-};
-
-struct Source_1418e4400
-{
-    uint64_t unk00;      
-    uint32_t unk08;      
-    uint32_t unk0c;      
-    uint64_t unk10;      
-    uint32_t unk18;      
-    uint32_t unk1c;      
-};
-
-void hkArrayBase_insertAt(Output_1418e4400* output, uint64_t value, uint32_t zero, uint64_t first, uint32_t count);
-
-Output_1418e4400* hkStackTracer_CallTree_ctor(Output_1418e4400* output, Source_1418e4400* source)
-{
-    output->flags = 0x80000000;
-    memset(output, 0, 8);
-    output->unk08 = 0;
-
-    uint64_t value = source->unk10;
-    output->unk10 = value;
-
-    uint32_t count = source->unk08;
-    uint64_t first = source->unk00;
-    hkArrayBase_insertAt(output, value, 0, first, count);
-
-    output->unk18 = source->unk18;
-    output->unk1c = source->unk1c;
-    return output;
-}
-}   // namespace f4m_1418e4400
-
 // @f4 0x1418e4450
 // hkStackTracer::CallTree::operator=   hkstacktracer.cpp:121
 namespace f4m_1418e4460 {
@@ -102,18 +58,6 @@ void hkStackTracer::CallTree::operator=(CallTree const& rhs)
     m_firstFreeNode = rhs.m_firstFreeNode;
 }
 }   // namespace f4m_1418e4460
-
-// @f4 0x1418e44e0
-// hkStackTracer::CallTree::~CallTree   hkstacktracer.cpp:13
-namespace f4m_1418e44f0 {
-void hkStackTracer_CallTree_quit();
-
-void hkStackTracer_CallTree_dtor(void)
-{
-    hkStackTracer_CallTree_quit();
-    return;
-}
-}   // namespace f4m_1418e44f0
 
 // @f4 0x1418e44f0
 // hkStackTracer::CallTree::quit   hkstacktracer.cpp:18
@@ -299,24 +243,6 @@ int CallTree::getCallStack(int id, unsigned __int64* addrs, int maxAddrs) const
 }
 }   // namespace f4m_1418e46e0
 
-// @f4 0x1418e4730
-// hkStackTracer::CallTree::getCallStackSize   hkstacktracer.cpp:144
-namespace f4m_1418e4740 {
-int hkStackTracer_CallTree_getCallStackSize(int64_t *argument1,int argument2)
-{
-  int value1;
-
-  value1 = 0;
-  if (0 < argument2) {
-    do {
-      value1 = value1 + 1;
-      argument2 = *(int *)(*argument1 + 8 + (int64_t)argument2 * 0x18);
-    } while (0 < argument2);
-  }
-  return value1;
-}
-}   // namespace f4m_1418e4740
-
 // @f4 0x1418e4760
 // hkStackTracer::CallTree::getTraces   hkstacktracer.cpp:66
 namespace f4m_1418e4770 {
@@ -428,31 +354,6 @@ void hkStackTracer::CallTree::hkStackTracer_CallTree_dumpTrace(int id, hkOstream
     }
 }
 }   // namespace f4m_1418e4880
-
-// @f4 0x1418e4970
-// hkStackTracer::CallTree::isEmpty   hkstacktracer.cpp:259
-namespace f4m_1418e4980 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    int m18; // +0x18
-};
-
-struct Object2
-{
-    unsigned char m0; // +0x0
-};
-
-
-Object2* hkStackTracer_CallTree_isEmpty(Object* apArg1, Object2* apArg2)
-{
-    apArg2->m0 = (apArg1->m18 == -1);
-    return apArg2;
-}
-}   // namespace f4m_1418e4980
 
 // @f4 0x1418e4990
 // hkStackTracer::CallTree::getFreeNode   hkstacktracer.cpp:232
@@ -614,44 +515,6 @@ void hkStackTracer::CallTree::removeNodeIfUnused(int id)
 }
 }   // namespace f4m_1418e4a80
 
-// @f4 0x1418e4b10
-// hkStackTracer::hkStackTracer   hkstacktracerwin32.cxx:172
-namespace f4m_1418e4b20 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dd37a8[];
-
-Object* hkStackTracer_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd37a8;
-    return apArg1;
-}
-}   // namespace f4m_1418e4b20
-
-// @f4 0x1418e4b30
-// hkStackTracer::~hkStackTracer   hkstacktracerwin32.cxx:176
-namespace f4m_1418e4b40 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dd37a8[];
-
-void* hkStackTracer_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd37a8;
-    return DAT_142dd37a8;
-}
-}   // namespace f4m_1418e4b40
-
 // @f4 0x1418e4b50
 // hkStackTracer::dumpStackTrace   hkstacktracerwin32.cxx:180
 namespace f4m_1418e4b60 {
@@ -767,61 +630,6 @@ void hkStackTracer::dumpStackTrace(const unsigned __int64* trace, int maxtrace,
 }
 }   // namespace f4m_1418e4b60
 
-// @f4 0x1418e4d40
-// hkStackTracer::getStackTrace   hkstacktracerwin32.cxx:237
-namespace f4m_1418e4d50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x90];
-    void* m90; // +0x90
-};
-
-extern Object* s_impl_f;
-void hkStackTracerImpl_ensureInitialized(void*, void*, int, int);
-
-int hkStackTracer_getStackTrace(void* apArg1, void* apArg2, int apArg3, int apArg4)
-{
-    hkStackTracerImpl_ensureInitialized(s_impl_f, apArg2, apArg3, apArg4);
-    if (s_impl_f->m90 != 0)
-    {
-        return ((unsigned short (*)(int, int, void*, int))s_impl_f->m90)(apArg4, apArg3, apArg2, 0);
-    }
-    return 0;
-}
-}   // namespace f4m_1418e4d50
-
-// @f4 0x1418e4db0
-// hkStackTracer::refreshSymbols   hkstacktracerwin32.cxx:253
-namespace f4m_1418e4dc0 {
-struct Manager_1418e4dc0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void (*callback)(void* handle);
-};
-
-extern Manager_1418e4dc0* s_impl_f;
-
-void hkStackTracerImpl_ensureInitialized(Manager_1418e4dc0* manager);
-
-void hkStackTracer_refreshSymbols()
-{
-    hkStackTracerImpl_ensureInitialized(s_impl_f);
-    Manager_1418e4dc0* manager = s_impl_f;
-    if (manager->callback != 0)
-        manager->callback(GetCurrentProcess());
-}
-}   // namespace f4m_1418e4dc0
-
 // @f4 0x1418e4e00
 // hkStackTracer::getModuleInfo   hkstacktracerwin32.cxx:263
 namespace f4m_1418e4e10 {
@@ -862,60 +670,6 @@ void dumpStackTrace_f(void* apArg1, void* apArg2)
     hkOstream_op_shift_left(apArg2, apArg1);
 }
 }   // namespace f4m_1418e4ef0
-
-// @f4 0x1418e4f50
-// hkMath::swap<hkMemoryAllocator *>   hkmathfuncs.h:1255
-namespace f4m_1418e4f60 {
-class hkMemoryAllocator;
-
-namespace hkMath {
-template <typename T>
-void swap(T& x, T& y);
-}
-
-// src: PC_PDB_2019 0x1418e4f60
-template <>
-void hkMath::swap<hkMemoryAllocator*>(hkMemoryAllocator*& x, hkMemoryAllocator*& y) {
-    hkMemoryAllocator* a = y;
-    hkMemoryAllocator* b = x;
-    x = a;
-    y = b;
-}
-}   // namespace f4m_1418e4f60
-
-// @f4 0x1418e4f60
-// hkStackTracerImpl::hkStackTracerImpl   hkstacktracerwin32.cxx:77
-namespace f4m_1418e4f70 {
-// src: PC_PDB_2019 0x1418e4f70
-// hkStackTracerImpl::hkStackTracerImpl
-
-struct RTL_CRITICAL_SECTION
-{
-    unsigned char m_data[0x28];
-};
-
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(RTL_CRITICAL_SECTION* criticalSection);
-
-class hkStackTracerImpl
-{
-public:
-    hkStackTracerImpl();
-
-private:
-    RTL_CRITICAL_SECTION m_lock;    // 0x00
-    bool m_lockInitialized;         // 0x28
-    bool m_needsSymInitialize;      // 0x29
-    bool m_initialized;             // 0x2A
-};
-
-hkStackTracerImpl::hkStackTracerImpl()
-{
-    m_needsSymInitialize = true;
-    m_initialized = false;
-    InitializeCriticalSection(&m_lock);
-    m_lockInitialized = true;
-}
-}   // namespace f4m_1418e4f70
 
 // @f4 0x1418e5290
 // hkStackTracerImpl::ensureInitialized   hkstacktracerwin32.cxx:89

@@ -81,30 +81,6 @@ uint64_t BSPSysStripUpdateModifier_LoadBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141cfd670
 
-// @f4 0x141cfd6b0
-// BSPSysStripUpdateModifier::LinkObject   bspsysstripupdatemodifier.cpp:116
-namespace f4m_141cfd6c0 {
-void NiPSysModifier_LinkObject();
-
-void BSPSysStripUpdateModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141cfd6c0
-
-// @f4 0x141cfd6c0
-// BSPSysStripUpdateModifier::RegisterStreamables   bspsysstripupdatemodifier.cpp:121
-namespace f4m_141cfd6d0 {
-void NiPSysModifier_RegisterStreamables();
-
-void BSPSysStripUpdateModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cfd6d0
-
 // @f4 0x141cfd6d0
 // BSPSysStripUpdateModifier::SaveBinary   bspsysstripupdatemodifier.cpp:126
 namespace f4m_141cfd6e0 {
@@ -234,77 +210,6 @@ bool Update(BSPSysStripUpdateModifier* modifier, float time, StripParticleData* 
     return true;
 }
 }   // namespace f4m_141cfd8b0
-
-// @f4 0x141cfd940
-// BSPSysStripUpdateModifier::Initialize   bspsysstripupdatemodifier.cpp:58
-namespace f4m_141cfd950 {
-// Initializes a particle of strip particle data: the data's own initialization of that point.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class NiPoint3;
-
-// src: RTTI (NiPSysData)
-class NiPSysData : public NiObject
-{
-};
-
-// src: RTTI (BSStripPSysData)
-class BSStripPSysData : public NiPSysData
-{
-public:
-    void BSStripPSysData_InitializePoint(uint16_t particle);   // initializes a point of the strip
-};
-
-// src: RTTI (BSPSysStripUpdateModifier)
-class BSPSysStripUpdateModifier : public NiObject
-{
-public:
-    void BSPSysStripUpdateModifier_Initialize(NiPSysData* data, uint16_t particle, NiPoint3*);
-};
-
-void BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_Initialize(NiPSysData* data, uint16_t particle, NiPoint3*)
-{
-    static_cast<BSStripPSysData*>(data)->BSStripPSysData_InitializePoint(particle);
-}
-}   // namespace f4m_141cfd950
-
-// @f4 0x141cfd960
-// BSPSysStripUpdateModifier::BSPSysStripUpdateModifier   bspsysstripupdatemodifier.cpp:36
-namespace f4m_141cfd970 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e34508[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* BSPSysStripUpdateModifier_ctor();
-};
-// Base class constructor.
-void NiPSysModifier_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSPSysStripUpdateModifier_ctor()
-{
-    NiPSysModifier_ctor(this);
-    vftable = DAT_142e34508;
-    return this;
-}
-}   // namespace f4m_141cfd970
-
-// @f4 0x141cfd990
-// CreateNS_BSPSysStripUpdateModifier::Create   bspsysstripupdatemodifier.cpp:104
-namespace f4m_141cfd9a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPSysStripUpdateModifier_CreateObject();
-
-void CreateNS_BSPSysStripUpdateModifier_Create(void)
-{
-    BSPSysStripUpdateModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141cfd9a0
 
 // @f4 0x142af5970
 // `dynamic initializer for 'BSPSysStripUpdateModifier::ms_RTTI''   bspsysstripupdatemodifier.cpp:14

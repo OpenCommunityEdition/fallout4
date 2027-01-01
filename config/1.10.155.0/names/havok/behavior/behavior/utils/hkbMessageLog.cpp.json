@@ -19,7 +19,6 @@
 "?hkbMessageLog_clearMessages@f4m_141f2b180@@YAXPEAUOwner_141f2b180@1@@Z": "?clearMessages@hkbMessageLog@@QEAAXXZ",
 "?hkbMessageLog_ctor@f4m_141f2b040@@YAPEAUResult_141f2b040@1@PEAU21@@Z": "??0hkbMessageLog@@QEAA@XZ",
 "?hkbMessageLog_dtor@f4m_141f2b0a0@@YAXPEA_J@Z": "??1hkbMessageLog@@QEAA@XZ",
-"?hkbMessageLog_getMessage@f4m_141f2b0d0@@YA_KPEA_KH@Z": "?getMessage@hkbMessageLog@@QEAAPEBDH@Z",
-"?hkbMessageLog_getNumMessages@f4m_141f2b0c0@@YAIPEBURecord_141f2b0c0@1@@Z": "?getNumMessages@hkbMessageLog@@QEAAHXZ"
+"?hkbMessageLog_getMessage@f4m_141f2b0d0@@YA_KPEA_KH@Z": "?getMessage@hkbMessageLog@@QEAAPEBDH@Z"
 }
 }

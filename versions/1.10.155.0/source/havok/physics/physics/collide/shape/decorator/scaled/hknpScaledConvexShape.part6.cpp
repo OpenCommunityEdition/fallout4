@@ -1200,93 +1200,6 @@ void hkAabbUtil::calcAabb(const hkTransformf& localToWorld, const hkVector4f& ha
 }
 }   // namespace f4m_1416e3290
 
-// @f4 0x1416e33b0
-// `anonymous namespace'::hknpScaledConvexShapeScaleAndTransformCollector::getHits   hknpscaledconvexshape.cpp:68
-namespace f4m_1416e33c0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x58];
-    Object2* m58; // +0x58
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-
-void hknpScaledConvexShapeScaleAndTransformCollector_getHits(Object* apArg1)
-{
-    apArg1->m58->vf6();
-}
-}   // namespace f4m_1416e33c0
-
-// @f4 0x1416e33c0
-// `anonymous namespace'::hknpScaledConvexShapeScaleAndTransformCollector::getNumHits   hknpscaledconvexshape.cpp:63
-namespace f4m_1416e33d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x58];
-    Object2* m58; // +0x58
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-
-void hknpScaledConvexShapeScaleAndTransformCollector_getNumHits(Object* apArg1)
-{
-    apArg1->m58->vf5();
-}
-}   // namespace f4m_1416e33d0
-
-// @f4 0x1416e33e0
-// `anonymous namespace'::hknpScaledConvexShapeScaleAndTransformCollector::hasHit   hknpscaledconvexshape.cpp:58
-namespace f4m_1416e33f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x58];
-    Object2* m58; // +0x58
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-};
-
-
-void hknpScaledConvexShapeScaleAndTransformCollector_hasHit(Object* apArg1)
-{
-    apArg1->m58->vf4();
-}
-}   // namespace f4m_1416e33f0
-
 // @f4 0x1416e33f0
 // hknpScaledConvexShapeBase::init   hknpscaledconvexshape.inl:14
 namespace f4m_1416e3400 {
@@ -1403,32 +1316,6 @@ void hknpScaledConvexShapeBase::init(hknpConvexShape const* childShape, hkVector
     }
 }
 }   // namespace f4m_1416e3400
-
-// @f4 0x1416e3500
-// `anonymous namespace'::hknpScaledConvexShapeScaleAndTransformCollector::reset   hknpscaledconvexshape.cpp:53
-namespace f4m_1416e3510 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x58];
-    Object2* m58; // +0x58
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-
-void hknpScaledConvexShapeScaleAndTransformCollector_reset(Object* apArg1)
-{
-    apArg1->m58->vf2();
-}
-}   // namespace f4m_1416e3510
 
 // @f4 0x1416e3510
 // hkVector4UtilImpl<float>::scalePlane   hkvector4util.inl:768

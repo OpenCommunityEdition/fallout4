@@ -1,14 +1,75 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESWater.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) CubeMapSide;
+class __declspec(dllexport) WadingWaterData;
+class __declspec(dllexport) NiColorA;
+class __declspec(dllexport) NiGeometry;
+class __declspec(dllexport) NiFrustumPlanes;
+class __declspec(dllexport) TESWaterDisplacement;
+class __declspec(dllexport) TESWaterObject;
+class __declspec(dllexport) TESWaterReflections;
+class __declspec(dllexport) NiFogProperty;
+class __declspec(dllexport) ShadowSceneNode;
+class __declspec(dllexport) BSPortalGraphEntry;
+class __declspec(dllexport) TESObjectCELL;
+class __declspec(dllexport) BSWaterShaderProperty;
+class __declspec(dllexport) Sky;
+class __declspec(dllexport) TESWaterNormals;
+class __declspec(dllexport) NiCamera;
+class __declspec(dllexport) TESWaterSystem;
+class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) Main;
+class __declspec(dllexport) ImageSpaceManager;
+class __declspec(dllexport) BSPortal;
+class __declspec(dllexport) TESWaterForm;
+class __declspec(dllexport) BSPortalSharedNode;
+class __declspec(dllexport) BSCompoundFrustum;
+class __declspec(dllexport) BSWaterShaderMaterial;
+class __declspec(dllexport) NiPlane;
+class __declspec(dllexport) BSCubeMapCamera;
+class __declspec(dllexport) BSSpinLock;
+
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/xprefsettings.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bscompoundfrustum.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundaabb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsportal.h"
+#include "bsmain/bsportalgraph.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bscubemapcamera.h"
+#include "bsshader/bsshaderaccumulator.h"
+#include "bsshader/imagespacemanager.h"
 #include "bsshader/shaders/bswatershadermaterial.h"
+#include "bsshader/shaders/bswatershaderproperty.h"
+#include "bsshader/shadowscenenode.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/magic/referenceeffect.h"
+#include "game/misc/main.h"
+#include "gamebryo/corelibs/nianimation/nianimation.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nifogproperty.h"
+#include "gamebryo/corelibs/nimain/nifrustumplanes.h"
+#include "gamebryo/corelibs/nimain/nigeometry.h"
+#include "gamebryo/corelibs/nimain/niplane.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
@@ -18,12 +79,24 @@
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointermap.h"
+#include "gamebryo/gamebryoenums.h"
+#include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/sky/sky.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/teswaterform.h"
 #include "shared/water/bgswateraudio.h"
 #include "shared/water/teswater.h"
+#include "shared/water/teswater.local.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
+#include "bscore/bstarrayalg.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template unsigned int BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::Add<TESWaterObject *>(TESWaterObject *);
 template void BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<BSMultiBoundAABB> const &>(unsigned int, unsigned int, NiPointer<BSMultiBoundAABB> const &);
 template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<TESWaterDisplacement> const &>(unsigned int, unsigned int, NiPointer<TESWaterDisplacement> const &);
@@ -31,6 +104,8 @@ template void BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::Const
 template void BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<TESWaterReflections> const &>(unsigned int, unsigned int, NiPointer<TESWaterReflections> const &);
 template void BSTArray<NiPoint2, BSTArrayHeapAllocator>::ConstructItems<NiPoint2 const &>(unsigned int, unsigned int, NiPoint2 const &);
 template void BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::ConstructItems<TESWaterObject *>(unsigned int, unsigned int, TESWaterObject *);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<DoAddWater>(NiAVObject *, DoAddWater &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<DoRemoveWater>(NiAVObject *, DoRemoveWater &);
 template BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::BSTArray();
@@ -177,9 +252,8 @@ template TESWaterObject * NiPointer<TESWaterObject>::getPtr() const;
 template TESWaterReflections * NiPointer<TESWaterReflections>::getPtr() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template bool BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::AppendTo<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>(BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator> &) const;
+template BSGeometry * NiAssertCastHelper<BSGeometry, NiAVObject>(NiAVObject *);
+template NiGeometry * NiAssertCastHelper<NiGeometry, NiAVObject>(NiAVObject *);
 template NiPointer<TESWaterObject> const & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 #endif

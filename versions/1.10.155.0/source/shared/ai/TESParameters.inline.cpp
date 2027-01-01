@@ -4,9 +4,17 @@
 namespace BSScript { class __declspec(dllexport) BoundScript; }
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsscript/bsscriptconstants.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/script/bgsgamescriptutils.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #ifdef BETAVERSION
 #include "bsscript/bsscriptboundscript.h"
 #include "bssystem/bstsmartpointer.h"

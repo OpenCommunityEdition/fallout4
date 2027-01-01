@@ -108,16 +108,6 @@ BSMaterialObject::~BSMaterialObject() throw()
 }
 }   // namespace f4m_142841930
 
-// @f4 0x1428419a0
-// BSMaterialObject::EnsureLoaded   bsmultiindextrishapeutils.cpp:36
-namespace f4m_1428419b0 {
-class BSMaterialObject;
-
-void BSMaterialObject_EnsureLoaded(BSMaterialObject*)
-{
-}
-}   // namespace f4m_1428419b0
-
 // @f4 0x1428419b0
 // BSMultiIndexTriShapeUtils::VectorToHash   bsmultiindextrishapeutils.cpp:242
 namespace f4m_1428419c0 {
@@ -148,62 +138,6 @@ unsigned int VectorToHash(const NiPoint3& arVector, float afThreshold)
 
 } // namespace BSMultiIndexTriShapeUtils
 }   // namespace f4m_1428419c0
-
-// @f4 0x142841b50
-// <lambda_f81ffd9b24e3b0db56ec48963c4a5215>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142841b60 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_f81ffd9b_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_142841b60
-
-// @f4 0x142841be0
-// <lambda_5b9874948982019c2d814e2238f109f4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142841bf0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5b987494_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142841bf0
-
-// @f4 0x142841c00
-// <lambda_5b9874948982019c2d814e2238f109f4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142841c10 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_5b987494(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142841c10
 
 // @f4 0x142841c30
 // BSTArray<NiPointer<NiProperty>,BSTArrayHeapAllocator>::ForEach<BSMultiIndexTriShapeUtils::DoSetShaderProperty>   bstarray.h:676
@@ -528,108 +462,6 @@ uint32_t Traverse_142841f30(NiAVObject_142841f30* obj, Functor_142841f30& fn) {
     return res;
 }
 }   // namespace f4m_142841f30
-
-// @f4 0x142841ff0
-// BSVisit::TraverseScenegraphGeometries<BSMultiIndexTriShapeUtils::DoProcessMultiIndexProjection>   bsnodevisitation.h:130
-namespace f4m_142842000 {
-struct Node_142842000;
-struct Leaf_142842000;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_142842000 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_142842000* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_142842000* AsLeaf();
-};
-
-struct Node_142842000 {
-    uint8_t unk00[0x128];
-    Object_142842000** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_op_call(void* visitor, Leaf_142842000* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_3(Object_142842000* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_142842000* leaf = object->AsLeaf()) {
-            result = BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_op_call(visitor, leaf);
-        } else if (Node_142842000* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_142842000* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_3(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_142842000
-
-// @f4 0x1428420b0
-// BSVisit::TraverseScenegraphGeometries<BSMultiIndexTriShapeUtils::DoProcessShaderProperty>   bsnodevisitation.h:130
-namespace f4m_1428420c0 {
-struct Node_1428420c0;
-struct Leaf_1428420c0;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_1428420c0 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_1428420c0* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_1428420c0* AsLeaf();
-};
-
-struct Node_1428420c0 {
-    uint8_t unk00[0x128];
-    Object_1428420c0** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int BSMultiIndexTriShapeUtils_DoProcessShaderProperty_op_call(void* visitor, Leaf_1428420c0* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries(Object_1428420c0* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_1428420c0* leaf = object->AsLeaf()) {
-            result = BSMultiIndexTriShapeUtils_DoProcessShaderProperty_op_call(visitor, leaf);
-        } else if (Node_1428420c0* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_1428420c0* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1428420c0
 
 // @f4 0x142842360
 // BSMultiIndexTriShapeUtils::DoClearMultiIndexData::operator()   bsmultiindextrishapeutils.cpp:477

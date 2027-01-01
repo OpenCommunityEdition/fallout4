@@ -1149,66 +1149,6 @@ void hkArrayBase<hknpBodyId>::_append_14063aa90(hkMemoryAllocator& alloc, const 
 }
 }   // namespace f4m_14063aa90
 
-// @f4 0x14063ab80
-// hknpWorld::accessBody   hknpworld.inl:137
-namespace f4m_14063ab90 {
-// addr: 0x14005b500
-// src: PC_PDB_2019 0x14005b500
-// src: public symbol name, PC_PDB_2019 0x14005b500
-// hknpWorld::getBodyUnchecked(bodyId): read-locked body lookup by body id
-
-struct hknpBody_14005b500 {
-    char pad[0x90];
-};
-
-struct hknpBodyId_14005b500 {
-    int32_t value;
-};
-
-struct hknpThreadSafetyCheck_14005b500 {
-    char pad[1];
-};
-
-extern "C" {
-// acquireReadAccess
-void hknpThreadSafetyCheck_acquireWriteAccess(hknpThreadSafetyCheck_14005b500* check) throw();
-// releaseReadAccess
-void hknpThreadSafetyCheck_releaseWriteAccess(hknpThreadSafetyCheck_14005b500* check) throw();
-}
-
-struct ReadAccessGuard_14005b500 {
-    hknpThreadSafetyCheck_14005b500& check;
-
-    ReadAccessGuard_14005b500(hknpThreadSafetyCheck_14005b500& c) : check(c)
-    {
-        hknpThreadSafetyCheck_acquireWriteAccess(&check);
-    }
-
-    ~ReadAccessGuard_14005b500()
-    {
-        hknpThreadSafetyCheck_releaseWriteAccess(&check);
-    }
-
-private:
-    ReadAccessGuard_14005b500& operator=(const ReadAccessGuard_14005b500&);
-};
-
-struct hknpWorld_14005b500 {
-    char pad000[0x20];
-    hknpBody_14005b500* bodies;
-    char pad028[0x690 - 0x28];
-    mutable hknpThreadSafetyCheck_14005b500 safetyCheck;
-
-    const hknpBody_14005b500& hknpWorld_accessBody(hknpBodyId_14005b500 bodyId) const;
-};
-
-const hknpBody_14005b500& hknpWorld_14005b500::hknpWorld_accessBody(hknpBodyId_14005b500 bodyId) const
-{
-    ReadAccessGuard_14005b500 guard(safetyCheck);
-    return bodies[bodyId.value];
-}
-}   // namespace f4m_14063ab90
-
 // @f4 0x1429d97b0
 // `dynamic initializer for 'LoadedAreaBound::HitListS''   loadedareabound.cpp:77
 namespace f4m_1429d97c0 {

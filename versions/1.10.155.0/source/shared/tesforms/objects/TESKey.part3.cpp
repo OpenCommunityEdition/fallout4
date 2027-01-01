@@ -42,84 +42,6 @@ uint64_t TESKey_ctor(uint64_t arg1)
 }
 }   // namespace f4m_14031b1a0
 
-// @f4 0x14031b260
-// TESKey::~TESKey   teskey.cpp:29
-namespace f4m_14031b270 {
-// src: RTTI and vtables from the target identify TESKey.
-// Reference: FNV teskey.cpp lifecycle ordering. Explicit ABI storage view; complete polymorphic headers remain pending.
-extern const unsigned char DAT_142c779a8[];
-extern const unsigned char DAT_142c77cf8[];
-extern const unsigned char DAT_142c77d48[];
-extern const unsigned char DAT_142c77da8[];
-extern const unsigned char DAT_142c77e08[];
-extern const unsigned char DAT_142c77e48[];
-extern const unsigned char DAT_142c77e88[];
-extern const unsigned char DAT_142c77ec8[];
-extern const unsigned char DAT_142c77f08[];
-extern const unsigned char DAT_142c77f48[];
-extern const unsigned char DAT_142c77f90[];
-extern const unsigned char DAT_142c77fb8[];
-struct TESKey;void TESObjectMISC_dtor(TESKey*);
-struct TESKey {
-const void* vtable0;
-unsigned __int64 field8;
-unsigned __int64 field10;
-unsigned __int64 field18;
-unsigned __int64 field20;
-unsigned __int64 field28;
-unsigned __int64 field30;
-unsigned __int64 field38;
-unsigned __int64 field40;
-unsigned __int64 field48;
-unsigned __int64 field50;
-unsigned __int64 field58;
-unsigned __int64 field60;
-const void* vtable68;
-unsigned __int64 field70;
-const void* vtable78;
-unsigned __int64 field80;
-unsigned __int64 field88;
-unsigned __int64 field90;
-unsigned __int64 field98;
-unsigned __int64 fielda0;
-unsigned __int64 fielda8;
-unsigned __int64 fieldb0;
-const void* vtableb8;
-unsigned __int64 fieldc0;
-const void* vtablec8;
-unsigned __int64 fieldd0;
-const void* vtabled8;
-unsigned __int64 fielde0;
-const void* vtablee8;
-unsigned __int64 fieldf0;
-const void* vtablef8;
-unsigned __int64 field100;
-unsigned __int64 field108;
-const void* vtable110;
-unsigned __int64 field118;
-unsigned __int64 field120;
-const void* vtable128;
-const void* vtable130;
-unsigned __int64 field138;
-unsigned __int64 field140;
-const void* vtable148;
-void TESObjectMISC_ClearData();~TESKey();};
-TESKey::~TESKey(){
-vtable0=DAT_142c779a8;
-vtable68=DAT_142c77cf8;
-vtable78=DAT_142c77d48;
-vtableb8=DAT_142c77da8;
-vtablec8=DAT_142c77e08;
-vtabled8=DAT_142c77e48;
-vtablee8=DAT_142c77e88;
-vtablef8=DAT_142c77ec8;
-vtable110=DAT_142c77f08;
-vtable128=DAT_142c77f48;
-vtable130=DAT_142c77f90;
-vtable148=DAT_142c77fb8;
-TESObjectMISC_ClearData();TESObjectMISC_dtor(this);}
-}   // namespace f4m_14031b270
-
 // @f4 0x14031b320
 // TESKey::GetDefaultKeyword   teskey.cpp:37
 namespace f4m_14031b330 {
@@ -374,31 +296,6 @@ void* TESKey_GetDefaultKeyword()
     return BSTSingletonImplicit_QInstance()->value;
 }
 }   // namespace f4m_14031b330
-
-// @f4 0x14031b570
-// TESKey::`scalar deleting destructor'
-namespace f4m_14031b580 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESKey_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESKey_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESKey_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14031b580
 
 // @f4 0x1429c3df0
 // `anonymous namespace'::`dynamic initializer for 'sKeyFactory''   teskey.cpp:17

@@ -20,11 +20,9 @@
 "?hkClass_ctor@f4m_142aff330@@YAXPEAXPEBD0I_JH2H0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkbModifierClass@f4m_142aff330@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
 "?hkbSetWorldFromModelModifierClass_Members@f4m_142aff330@@3PAEA": "hkbSetWorldFromModelModifierClass_Members",
-"?hkbSetWorldFromModelModifierClass_f@f4m_141de70f0@@3PAEA": "?hkbSetWorldFromModelModifierClass@@3VhkClass@@B",
 "?hkbSetWorldFromModelModifierClass_f@f4m_142aff330@@3PAEA": "?hkbSetWorldFromModelModifierClass@@3VhkClass@@B",
 "?hkbSetWorldFromModelModifierTypeInfo_f@f4m_142aff3a0@@3PEBXEB": "?hkbSetWorldFromModelModifierTypeInfo@@3VhkTypeInfo@@B",
 "?hkbSetWorldFromModelModifier_Default@f4m_142aff330@@3PAEA": "hkbSetWorldFromModelModifier_Default",
-"?hkbSetWorldFromModelModifier_staticClass@f4m_141de70f0@@YAPEAXXZ": "?staticClass@hkbSetWorldFromModelModifier@@SAAEBVhkClass@@XZ",
 "?init_hkbSetWorldFromModelModifierClass@f4m_142aff330@@YAXXZ": "`dynamic initializer for 'hkbSetWorldFromModelModifierClass''",
 "?init_hkbSetWorldFromModelModifierTypeInfo@f4m_142aff3a0@@YAXXZ": "`dynamic initializer for 'hkbSetWorldFromModelModifierTypeInfo''"
 }

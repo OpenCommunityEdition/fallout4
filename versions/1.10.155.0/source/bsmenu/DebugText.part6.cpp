@@ -54,84 +54,6 @@ unsigned __int64 DebugText_Instance(bool abCreate)
 }
 }   // namespace f4m_14211a970
 
-// @f4 0x14211aa20
-// DebugText::Free   debugtext.cpp:108
-namespace f4m_14211aa30 {
-class DispatchInterface14211aa30_18 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern uint64_t DebugText_pInstance;
-
-void DebugText_Free()
-{
-    const uint64_t value1 = DebugText_pInstance;
-    if (value1 == 0) {
-        return;
-    }
-    reinterpret_cast<DispatchInterface14211aa30_18*>(value1)->Invoke(1);
-    DebugText_pInstance = 0;
-    return;
-}
-}   // namespace f4m_14211aa30
-
-// @f4 0x14211aa90
-// DebugText::ResetDebugMenu   debugtext.cpp:183
-namespace f4m_14211aaa0 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-struct ScopedMemoryContext_14211aaa0
-{
-    explicit ScopedMemoryContext_14211aaa0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_14211aaa0() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class BSFixedString;
-
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_SHOW = 1, UI_MESSAGE_TYPE_HIDE = 3 };
-
-class UIMessageQueue
-{
-public:
-    void AddMessage(const BSFixedString& aMenuName, UI_MESSAGE_TYPE aType) throw();
-};
-
-namespace InterfaceStrings
-{
-    const BSFixedString& QDebugTextMenu() throw();
-}
-
-extern bool DebugText_bFullHelp;
-extern bool DebugText_bDebugPages;
-extern UIMessageQueue* DAT_1458d0ac8;
-
-class DebugText
-{
-public:
-    static DebugText* Instance(bool abCreate) throw();
-    void DeleteAllDebugText() throw();
-    static void ResetDebugMenu();
-};
-
-// src: PC_PDB_2019 0x14211aaa0
-void DebugText::ResetDebugMenu()
-{
-    ScopedMemoryContext_14211aaa0 context(7);
-    Instance(true)->DeleteAllDebugText();
-    UI_MESSAGE_TYPE type;
-    if (DebugText_bFullHelp || DebugText_bDebugPages)
-        type = UI_MESSAGE_TYPE_SHOW;
-    else
-        type = UI_MESSAGE_TYPE_HIDE;
-    UIMessageQueue* queue = DAT_1458d0ac8;
-    queue->AddMessage(InterfaceStrings::QDebugTextMenu(), type);
-}
-}   // namespace f4m_14211aaa0
-
 // @f4 0x14211ab30
 // DebugText::GetDebugTextFontHeight   debugtext.cpp:194
 namespace f4m_14211ab40 {
@@ -206,25 +128,6 @@ void DebugText::DebugText_Reset()
     field58 = ((height - DAT_143867c28) >> 1) + DAT_143867c28;
 }
 }   // namespace f4m_14211abc0
-
-// @f4 0x14211ac60
-// DebugText::SkipLine   debugtext.cpp:373
-namespace f4m_14211ac70 {
-// Reasoned: adds count times the unit (0x40) to total i (0x44).
-struct FUN_14211ac70_Object
-{
-    void DebugText_SkipLine(int32_t index, int32_t count);
-
-    uint8_t unk00[0x40];
-    int32_t unit;      // 0x40
-    int32_t totals[1]; // 0x44
-};
-
-void FUN_14211ac70_Object::DebugText_SkipLine(int32_t index, int32_t count)
-{
-    totals[index] += unit * count;
-}
-}   // namespace f4m_14211ac70
 
 // @f4 0x14211ac80
 // DebugText::PrintX   debugtext.cpp:386
@@ -426,40 +329,6 @@ void DebugText_PrintLineC(DebugText* self, int64_t iExtra, int iX, int iY,
     va_end(kArguments);
 }
 }   // namespace f4m_14211af20
-
-// @f4 0x14211af50
-// DebugText::GetCurrentLine   debugtext.cpp:510
-namespace f4m_14211af60 {
-struct Object_14211af60
-{
-    uint32_t DebugText_GetCurrentLine(int32_t index) const;
-
-    uint8_t unk00[0x44];
-    uint32_t values[1]; // 0x44
-};
-
-// Returns the value at the index.
-uint32_t Object_14211af60::DebugText_GetCurrentLine(int32_t index) const
-{
-    return values[index];
-}
-}   // namespace f4m_14211af60
-
-// @f4 0x14211af60
-// DebugText::GetLineHeight   debugtext.cpp:517
-namespace f4m_14211af70 {
-struct Object_14211af70
-{
-    uint8_t unk00[0x40];
-    uint32_t value; // 0x40
-};
-
-// Returns the 32-bit field at offset 0x40.
-uint32_t DebugText_GetLineHeight(const Object_14211af70* object)
-{
-    return object->value;
-}
-}   // namespace f4m_14211af70
 
 // @f4 0x14211af70
 // DebugText::GetText   debugtext.cpp:527
@@ -731,27 +600,6 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
     }
 }
 }   // namespace f4m_14211bc70
-
-// @f4 0x14211bd80
-// DebugText::AddFloatingText   debugtext.cpp:805
-namespace f4m_14211bd90 {
-class FUN_14211bd90_Object
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();    virtual void Stop(); // 0x20
-};
-
-// Reasoned: stops the object, if any; always returns false.
-bool DebugText_AddFloatingText(FUN_14211bd90_Object* object)
-{
-    if (object)
-        object->Stop();
-    return false;
-}
-}   // namespace f4m_14211bd90
 
 // @f4 0x14211bdb0
 // DebugText::GetFloatingText   debugtext.cpp:882

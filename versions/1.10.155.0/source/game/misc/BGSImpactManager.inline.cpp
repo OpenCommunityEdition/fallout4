@@ -7,25 +7,34 @@ class __declspec(dllexport) TESObjectARMA;
 class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) BGSFootstep;
 
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstlist.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/playercharacter.h"
 #include "game/misc/bgsimpactmanager.h"
+#include "game/misc/bgsimpactmanager.local.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/bipedanim.h"
 #include "shared/tesforms/gameplay/bgsfootstep.h"
 #include "shared/tesforms/gameplay/bgsfootstepset.h"
 #include "shared/tesforms/gameplay/bgsimpactdata.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/tesobjectarma.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -34,6 +43,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int AddUnique<BGSFootstepSet *, BSScrapArrayAllocator>(BSTArray<BGSFootstepSet *, BSScrapArrayAllocator> &, BGSFootstepSet *const &);
 template void BSTArray<BGSFootstepSet *, BSScrapArrayAllocator>::ConstructItems<BGSFootstepSet *const &>(unsigned int, unsigned int, BGSFootstepSet *const &);
 template unsigned int Find<BGSFootstepSet *, ArrayEqualFunctor<BGSFootstepSet *, BGSFootstepSet *>, BSScrapArrayAllocator, BGSFootstepSet *>(BSTArray<BGSFootstepSet *, BSScrapArrayAllocator> const &, BGSFootstepSet *const &, unsigned int, ArrayEqualFunctor<BGSFootstepSet *, BGSFootstepSet *> const &);
@@ -105,7 +115,3 @@ template BSTArrayIterator<BGSFootstepSet *> BSTArray<BGSFootstepSet *, BSScrapAr
 template BSTArrayIterator<BGSImpactManagerDebugDatum> BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSFootstepSet *> BSTArray<BGSFootstepSet *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BGSImpactManagerDebugDatum> BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::end();
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

@@ -510,26 +510,6 @@ hknpSpaceSplitter::hknpSpaceSplitter(SpaceSplitterType type)
 }   // namespace f4m_141777140
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141777230
-// hknpSpaceSplitter::setNumCells   hknpspacesplitter.cpp:141
-namespace f4m_141777240 {
-class hknpSpaceSplitter
-{
-public:
-    void setNumCells(int numCells);
-
-    char pad_0[0x1c];
-    int m_numGridCells;    // 0x1C
-    int m_numLinks;        // 0x20
-};
-
-void hknpSpaceSplitter::setNumCells(int numCells) // src: PC_PDB_2019 0x141777240
-{
-    m_numGridCells = numCells;
-    m_numLinks = (numCells * (numCells + 1)) >> 1;
-}
-}   // namespace f4m_141777240
-
 // @f4 0x141777800
 // hknpGridSpaceSplitter::getCellIdxImpl   hknpspacesplitter.cpp:214
 namespace f4m_141777810 {

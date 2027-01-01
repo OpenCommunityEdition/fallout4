@@ -1,11 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_Loader.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { class __declspec(dllexport) LogMessageId; }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ParseControl; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) State; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBag; } }
 namespace Scaleform { class __declspec(dllexport) String; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceLib; } }
+namespace Scaleform { class __declspec(dllexport) Log; }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) LoaderImpl; } }
 
 #include "scaleform/gfx/gfx_loader.h"
+#include "scaleform/gfx/gfx_loaderimpl.h"
 #include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_refcount.h"

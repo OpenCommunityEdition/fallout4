@@ -348,17 +348,6 @@ void BGSPrimitiveLine::SetRadii(const NiPoint3& aRadii)
 }
 }   // namespace f4m_1401bcad0
 
-// @f4 0x1401bcb60
-// BGSPrimitiveSphere::SetRadius   bgsprimitive.cpp:668
-namespace f4m_1401bcb70 {
-// src: reasoned — stores an absolute radius into all three primitive extents.
-void SetUniformPrimitiveRadius(void *primitive, float radius) {
-  float *extents =
-      reinterpret_cast<float *>(static_cast<uint8_t *>(primitive) + 0xC);
-  extents[0] = extents[1] = extents[2] = fabsf(radius);
-}
-}   // namespace f4m_1401bcb70
-
 // @f4 0x1401bccd0
 // BGSPrimitiveEllipsoid::SetRadii   bgsprimitive.cpp:687
 namespace f4m_1401bcce0 {

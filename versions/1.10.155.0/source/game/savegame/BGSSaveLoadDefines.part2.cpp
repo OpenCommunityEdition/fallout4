@@ -28,55 +28,6 @@ void SaveGameWarning(const char* format, ...)
 }
 }   // namespace f4m_140cd9da0
 
-// @f4 0x140cd9df0
-// SaveGameDataToFileFunction   bgssaveloaddefines.cpp:41
-namespace f4m_140cd9e00 {
-void BGSSaveLoadFile_Write();
-
-void SaveGameDataToFileFunction_f(void)
-{
-    BGSSaveLoadFile_Write();
-    return;
-}
-}   // namespace f4m_140cd9e00
-
-// @f4 0x140cd9e00
-// LoadGameDataFromFileFunction   bgssaveloaddefines.cpp:69
-namespace f4m_140cd9e10 {
-void BGSSaveLoadFile_Read();
-
-void LoadGameDataFromFileFunction_f(void)
-{
-    BGSSaveLoadFile_Read();
-    return;
-}
-}   // namespace f4m_140cd9e10
-
-// @f4 0x140cd9e10
-// GetSizeTypeForSize   bgssaveloaddefines.cpp:87
-namespace f4m_140cd9e20 {
-// Returns 0 when the value fits in 8 bits, 1 when it fits in 16 bits, and 2 otherwise.  src: reasoned name
-int GetUnsignedWidthClass(unsigned int value)
-{
-    if (value <= 0xFF) {
-        return 0;
-    }
-    return value > 0xFFFF ? 2 : 1;
-}
-}   // namespace f4m_140cd9e20
-
-// @f4 0x140cd9e30
-// GetSizeTypeSize   bgssaveloaddefines.cpp:97
-namespace f4m_140cd9e40 {
-extern const uint32_t iSizeTypeSize[]; // a global table
-
-// Reasoned: entry i of the global table.
-uint32_t GetSizeTypeSize_f(int32_t index)
-{
-    return iSizeTypeSize[index];
-}
-}   // namespace f4m_140cd9e40
-
 // @f4 0x140cd9e50
 // SaveGameSizeToFile   bgssaveloaddefines.cpp:102
 namespace f4m_140cd9e60 {
@@ -328,60 +279,6 @@ bool LoadGameStringFromFile_f(Reader_140cda100* reader, BSFixedString* out)
 }
 }   // namespace f4m_140cda100
 
-// @f4 0x140cda1c0
-// <lambda_25cde21e773ecd8d47d22a304acb792e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140cda1d0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_25cde21e_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140cda1d0
-
-// @f4 0x140cda290
-// <lambda_4888e1e8196af2789b2d32bb4fd89a39>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140cda2a0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_4888e1e8_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140cda2a0
-
-// @f4 0x140cda2b0
-// <lambda_4888e1e8196af2789b2d32bb4fd89a39>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140cda2c0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_4888e1e8(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140cda2c0
-
-// @f4 0x142a9c310
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a9c320 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a9c320
-
 // @f4 0x142a9c320
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a9c330 {
@@ -407,16 +304,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142a9c340
-
-// @f4 0x142bd7ec0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd7ed0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd7ed0
 
 // @f4 0x142bd7ed0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

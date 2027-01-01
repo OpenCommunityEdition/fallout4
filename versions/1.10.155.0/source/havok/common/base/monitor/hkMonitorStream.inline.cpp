@@ -3,8 +3,13 @@
 class __declspec(dllexport) hkMonitorStream;
 
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/monitor/hkmonitorstream.h"
+#include "havok/common/base/thread/thread/hkthreadlocaldata.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/monitor/hkmonitorstream.h"
 #include "havok/source/common/base/thread/thread/hkthreadlocaldata.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkMonitorStream * hkMemoryAllocator::_blockAlloc<hkMonitorStream>(int);
 template char * hkMemoryAllocator::_bufAlloc<char>(int &);
@@ -15,4 +20,5 @@ template char * hkMemDebugBufAlloc<char>(int &);
 template void hkMemDebugBufFree<char>(char *, int);
 template hkThreadLocalData<hkMonitorStream *>::hkThreadLocalData();
 template hkThreadLocalData<hkMonitorStream *>::~hkThreadLocalData();
+template hkPadSpu<char *>::operator char *() const;
 template void hkThreadLocalData<hkMonitorStream *>::setData(hkMonitorStream *);

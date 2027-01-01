@@ -652,15 +652,3 @@ bool canRecycleOutput(const hkbNodeInfo& nodeInfo, const void* workingData, shor
     return false;
 }
 }   // namespace f4m_142021170
-
-// @f4 0x142021220
-// hkbScriptGenerator::hasGenerateScript   hkbscriptgenerator.h:70
-namespace f4m_142021230 {
-int hkStringPtr_getLength(void* obj);
-
-float hkbScriptGenerator_hasGenerateScript(char* obj)
-{
-    int result = hkStringPtr_getLength(obj + 0xa0);
-    return (float)(result != 0);
-}
-}   // namespace f4m_142021230

@@ -5,6 +5,11 @@
 #include "bscore/bstpoint3.h"
 #include "bscore/bstpointbase.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/los/bgslosgenparalleltaskmanager.h"
+#include "shared/los/bgslosgenquadgrid.h"
 #endif
 
 #ifdef BETAVERSION

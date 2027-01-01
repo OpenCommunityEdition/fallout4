@@ -14,13 +14,11 @@
 "?getVtablehkbAttachmentModifier@f4m_141ddfb60@@YAPEAXXZ": "getVtablehkbAttachmentModifier",
 "?getVtablehkbAttachmentModifier_f@f4m_142af9960@@YAPEAXXZ": "getVtablehkbAttachmentModifier",
 "?hkClass_ctor@f4m_142af98f0@@YAPEAXPEAXPEBDPEBXH2H2H2H22II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkbAttachmentModifierClass_f@f4m_141ddfb20@@3PAEA": "?hkbAttachmentModifierClass@@3VhkClass@@B",
 "?hkbAttachmentModifierClass_f@f4m_142af98f0@@3PAEA": "?hkbAttachmentModifierClass@@3VhkClass@@B",
 "?hkbAttachmentModifierTypeInfo_f@f4m_142af9960@@3PEBDEB": "?hkbAttachmentModifierTypeInfo@@3VhkTypeInfo@@B",
 "?hkbAttachmentModifier_Default@f4m_142af98f0@@3QBEB": "hkbAttachmentModifier_Default",
 "?hkbAttachmentModifier_Members@f4m_142af98f0@@3QBEB": "?Members@hkbAttachmentModifier@@2QBUhkInternalClassMember@@B",
 "?hkbAttachmentModifier_ctor@f4m_141ddfb30@@YAXPEAX@Z": "??0hkbAttachmentModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbAttachmentModifier_staticClass@f4m_141ddfb20@@YAPEAXXZ": "?staticClass@hkbAttachmentModifier@@SAAEBVhkClass@@XZ",
 "?hkbModifierClass_f@f4m_142af98f0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
 "?init_hkbAttachmentModifierClass@f4m_142af98f0@@YAPEAXXZ": "`dynamic initializer for 'hkbAttachmentModifierClass''",
 "?init_hkbAttachmentModifierTypeInfo@f4m_142af9960@@YAXXZ": "`dynamic initializer for 'hkbAttachmentModifierTypeInfo''"

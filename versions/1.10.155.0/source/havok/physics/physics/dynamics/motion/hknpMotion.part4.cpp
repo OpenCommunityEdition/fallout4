@@ -6,24 +6,6 @@
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
 
-// @f4 0x14174e8c0
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_14174e8d0 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_14174e8d0
-
 // @f4 0x14174eb10
 // hknpMotion::getInverseInertiaWorld   hknpmotion.cpp:31
 namespace f4m_14174eb20 {
@@ -732,60 +714,3 @@ void hknpMotion::reduceKineticEnergy(const hkSimdFloat32& energyToRemove)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
-
-// @f4 0x14174f870
-// hknpMotion::_getPointVelocity   hknpmotion.inl:42
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_14174f880 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-struct hknpBodyId
-{
-    unsigned int m_serialAndIndex;
-};
-
-struct hknpSolverIdDiscriminant
-{
-};
-
-struct hknpMotionPropertiesId
-{
-    unsigned short m_value;
-};
-
-class hknpMotion
-{
-public:
-    void _getPointVelocity(hkVector4f const& position, hkVector4f& velOut) const;
-
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    unsigned char m_cellIndex;
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
-
-// src: PC_PDB_2019 0x14174f880
-void hknpMotion::_getPointVelocity(hkVector4f const& position, hkVector4f& velOut) const
-{
-    hkVector4f relPos;
-    relPos.setSub(position, m_centerOfMassAndMassFactor);
-    hkVector4f worldAngVel;
-    worldAngVel._setRotatedDir(m_orientation, m_angularVelocity);
-    hkVector4f vel;
-    vel.setCross(worldAngVel, relPos);
-    velOut.setAdd(vel, m_linearVelocity);
-}
-}   // namespace f4m_14174f880
-#pragma pop_macro("g_vectorfConstants")

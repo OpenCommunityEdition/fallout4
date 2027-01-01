@@ -334,51 +334,6 @@ bool PointerKeyMap::BSTScatterTableBase_RemoveImpl_2(void** a_key)
 }
 }   // namespace f4m_14024b420
 
-// @f4 0x14024b4f0
-// BSTObjectArena<PowerUtils::GridSaveLoadData,BSTObjectArenaScrapAlloc,32>::Reserve   bstobjectarena.h:72
-namespace f4m_14024b500 {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0x180];
-    Block* next;
-};
-struct Queue {
-    uint64_t u0;
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
-};
-void* BSTObjectArena_Reserve_2(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0x180) {
-        Block* blk = q->freeList;
-        if (blk) {
-            q->freeList = blk->next;
-        } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x188);
-        }
-        if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
-        }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
-        }
-    }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0xc;
-    return slot;
-}
-}   // namespace f4m_14024b500
-
 // @f4 0x1429bc350
 // Workshop::`dynamic initializer for 'hCurrentPowerConnection''   workshop.cpp:4506
 namespace f4m_1429bc360 {

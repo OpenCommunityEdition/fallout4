@@ -91,48 +91,6 @@ bool NiBlendBoolInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, b
 }
 }   // namespace f4m_141c315a0
 
-// @f4 0x141c316b0
-// NiBlendBoolInterpolator::StoreSingleValue   niblendboolinterpolator.cpp:49
-namespace f4m_141c316c0 {
-// The state object that is asked whether the operation may proceed.
-struct Self
-{
-    unsigned char pad18[0x18];
-    uint8_t flags;            // 0x18
-    unsigned char pad19[0x0f];// 0x19
-    void* object;             // 0x28
-    unsigned char pad30[4];   // 0x30
-    float field34;            // 0x34
-    unsigned char pad38[0x10];// 0x38
-    uint8_t result;           // 0x48
-};
-
-extern "C" float NiBlendInterpolator_INVALID_TIME;
-extern "C" uint8_t NiInterpolator_INVALID_BOOL;
-
-// Checks the state's flag and object, then records the result.
-extern "C" bool NiBlendBoolInterpolator_StoreSingleValue(Self* self, float value, void* unused, uint8_t* out)
-{
-    if ((self->flags & 1) != 0)
-        value = self->field34;
-
-    if (value == NiBlendInterpolator_INVALID_TIME)
-        return false;
-
-    void** vtable = *(void***)self->object;
-    typedef bool (*Check)(void* object);
-    if (reinterpret_cast<Check>(vtable[0x168 / 8])(self->object))
-    {
-        self->result = *out;
-        return true;
-    }
-
-    *out = 0;
-    self->result = NiInterpolator_INVALID_BOOL;
-    return false;
-}
-}   // namespace f4m_141c316c0
-
 // @f4 0x141c31720
 // NiBlendBoolInterpolator::BlendValues   niblendboolinterpolator.cpp:71
 namespace f4m_141c31730 {

@@ -5,29 +5,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x140c4c880
-// AbsorbEffect::AbsorbEffect   absorbeffect.cpp:47
-namespace f4m_140c4c890 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void ValueModifierEffect_ctor(ConstructedObject* object);
-
-extern const char DAT_142d2cd88;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* AbsorbEffect_ctor(ConstructedObject* object)
-{
-    ValueModifierEffect_ctor(object);
-    object->vtable = &DAT_142d2cd88;
-    return object;
-}
-}   // namespace f4m_140c4c890
-
 // @f4 0x140c4c8b0
 // AbsorbEffect::Instantiate   absorbeffect.cpp:56
 namespace f4m_140c4c8c0 {
@@ -124,34 +101,6 @@ void AbsorbEffect::ModifyOnStart()
 }
 }   // namespace f4m_140c4c980
 
-// @f4 0x140c4cac0
-// AbsorbEffect::ModifyOnFinish   absorbeffect.cpp:83
-namespace f4m_140c4cad0 {
-extern const uint32_t DAT_142c49190[4];
-
-void ValueModifierEffect_ModifyOnFinish(void* self, void* a, void* b, float c);
-
-void AbsorbEffect_ModifyOnFinish(void* self, void* a, void* b, float c)
-{
-    ValueModifierEffect_ModifyOnFinish(self, a, b, c);
-    ValueModifierEffect_ModifyOnFinish(self, b, a, -c);
-}
-}   // namespace f4m_140c4cad0
-
-// @f4 0x140c4cbb0
-// <lambda_db35ed891be2112cb89df827c190b7cc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c4cbc0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_db35ed89_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c4cbc0
-
 // @f4 0x140c4cc30
 // <lambda_8630411dede7109be70e9b59df28a4d7>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c4cc40 {
@@ -165,37 +114,6 @@ bool lambda_8630411d_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c4cc40
-
-// @f4 0x140c4cd90
-// <lambda_0f10c3a0b11216a8527b328d46109f9f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c4cda0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_0f10c3a0_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c4cda0
-
-// @f4 0x140c4cdb0
-// <lambda_0f10c3a0b11216a8527b328d46109f9f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c4cdc0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_0f10c3a0(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c4cdc0
 
 // @f4 0x140c4cde0
 // <lambda_5bf39951dae4a53c650d48bb6a35356c>::operator()   bsqueuedresourcecollection.h:251
@@ -224,33 +142,6 @@ bool lambda_5bf39951_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140c4cdf0
-
-// @f4 0x140c4cef0
-// AbsorbEffect::`scalar deleting destructor'
-namespace f4m_140c4cf00 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class AbsorbEffect;
-
-void ActiveEffect_dtor(AbsorbEffect* object);  // AbsorbEffect's destructor
-
-// src: RTTI (slot 0 of AbsorbEffect's vtable, .?AVAbsorbEffect@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(AbsorbEffect* object, unsigned int flags)
-{
-    ActiveEffect_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c4cf00
 
 // @f4 0x140c4cf80
 // ActiveEffect::QCaster   activeeffect.h:131
@@ -308,84 +199,3 @@ void* init_absorbRegistrar()
                          ValueModifierEffect_CheckTarget);
 }
 }   // namespace f4m_142a93fd0
-
-// @f4 0x142a93ff0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a94000 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a94000
-
-// @f4 0x142a94010
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a94020 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a94020
-
-// @f4 0x142a94030
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a94040 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a94040
-
-// @f4 0x142a94050
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a94060 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a94060
-
-// @f4 0x142a94070
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a94080 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69e64;
-extern float DAT_145a69e68;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a69e64 = fBS2HkScaleSC_f;
-	DAT_145a69e68 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a94080
-
-// @f4 0x142a940a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a940b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69e54;
-extern float DAT_145a69e58;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a69e54 = fHk2BSScaleSC;
-	DAT_145a69e58 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a940b0

@@ -7,17 +7,6 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 
-// @f4 0x1427bb710
-// BSShaderProperty::CreateClone   bsshaderproperty.cpp:462
-namespace f4m_1427bb720 {
-class BSShaderProperty;
-
-int BSShaderProperty_CreateClone(const BSShaderProperty*)
-{
-    return 0;
-}
-}   // namespace f4m_1427bb720
-
 // @f4 0x1427bb720
 // BSShaderProperty::CopyMembers   bsshaderproperty.cpp:472
 namespace f4m_1427bb730 {
@@ -63,52 +52,6 @@ extern "C" void BSShaderProperty_CopyMembers(Cls_1427bb730* self, Cls_1427bb730_
     dst->unk28 = eax;
 }
 }   // namespace f4m_1427bb730
-
-// @f4 0x1427bb7a0
-// BSShaderProperty::LoadBinary   bsshaderproperty.cpp:49
-namespace f4m_1427bb7b0 {
-struct Object_1427bb7b0;
-
-void BSShaderProperty_LoadBinary(Object_1427bb7b0* object, void* argument, void* member);
-
-struct Object_1427bb7b0
-{
-    void BSShaderProperty_LoadBinary_2(void* argument);
-
-    uint8_t unk00[0x58];
-    void* member; // 0x58
-};
-
-// Forwards with the member.
-void Object_1427bb7b0::BSShaderProperty_LoadBinary_2(void* argument)
-{
-    BSShaderProperty_LoadBinary(this, argument, member);
-}
-}   // namespace f4m_1427bb7b0
-
-// @f4 0x1427bb7b0
-// BSShaderProperty::LinkObject   bsshaderproperty.cpp:118
-namespace f4m_1427bb7c0 {
-void NiShadeProperty_LinkObject();
-
-void BSShaderProperty_LinkObject(void)
-{
-    NiShadeProperty_LinkObject();
-    return;
-}
-}   // namespace f4m_1427bb7c0
-
-// @f4 0x1427bb7c0
-// BSShaderProperty::RegisterStreamables   bsshaderproperty.cpp:123
-namespace f4m_1427bb7d0 {
-void NiShadeProperty_RegisterStreamables();
-
-void BSShaderProperty_RegisterStreamables(void)
-{
-    NiShadeProperty_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_1427bb7d0
 
 // @f4 0x1427bb7d0
 // BSShaderProperty::SaveBinary   bsshaderproperty.cpp:128
@@ -218,17 +161,6 @@ void BSShaderProperty::BSShaderProperty_SaveBinary(NiStream& stream)
 }
 }   // namespace f4m_1427bb7e0
 
-// @f4 0x1427bb840
-// BSShaderProperty::IsEqual   bsshaderproperty.cpp:137
-namespace f4m_1427bb850 {
-class BSShaderProperty;
-
-bool BSShaderProperty_IsEqual(const BSShaderProperty*)
-{
-    return false;
-}
-}   // namespace f4m_1427bb850
-
 // @f4 0x1427bb850
 // BSShaderProperty::LoadBinary   bsshaderproperty.cpp:54
 namespace f4m_1427bb860 {
@@ -309,18 +241,6 @@ void ShaderProperty::BSShaderProperty_LoadBinary(NiStream& stream, ShaderTexture
 }
 }   // namespace f4m_1427bb860
 
-// @f4 0x1427bb930
-// BSShaderProperty::PostLinkObject   bsshaderproperty.cpp:143
-namespace f4m_1427bb940 {
-void NiObjectNET_PostLinkObject();
-
-void BSShaderProperty_PostLinkObject(void)
-{
-    NiObjectNET_PostLinkObject();
-    return;
-}
-}   // namespace f4m_1427bb940
-
 // @f4 0x1427bb9c0
 // BSShaderProperty::~BSShaderProperty   bsshaderproperty.cpp:169
 namespace f4m_1427bb9d0 {
@@ -368,17 +288,6 @@ extern "C" void BSShaderProperty_dtor(Cls_1427bb9d0* self)
     NiObjectNET_dtor(self);
 }
 }   // namespace f4m_1427bb9d0
-
-// @f4 0x1427bba40
-// BSShaderProperty::SetupGeometry   bsshaderproperty.cpp:837
-namespace f4m_1427bba50 {
-class BSShaderProperty;
-
-bool BSShaderProperty_SetupGeometry(const BSShaderProperty*)
-{
-    return true;
-}
-}   // namespace f4m_1427bba50
 
 // @f4 0x1427bba50
 // BSShaderProperty::RenderPassArray::Clear   bsshaderproperty.cpp:922
@@ -455,22 +364,6 @@ void BSShaderProperty_RenderPassArray_ClearAfter(void* owner, BSRenderPass* pass
 }
 }   // namespace f4m_1427bbad0
 
-// @f4 0x1427bbb30
-// BSShaderProperty::RenderPassArray::AddHead   bsshaderproperty.cpp:638
-namespace f4m_1427bbb40 {
-struct List_1427bbb40 {
-    void* head;
-};
-void BSRenderPass_SetNext(void* node, void* head);
-
-// Links the node in front of the head and makes it the head.
-void BSShaderProperty_RenderPassArray_AddHead(List_1427bbb40* list, void* node)
-{
-    BSRenderPass_SetNext(node, list->head);
-    list->head = node;
-}
-}   // namespace f4m_1427bbb40
-
 // @f4 0x1427bbc70
 // BSShaderProperty::RenderPassArray::Replace   bsshaderproperty.cpp:695
 namespace f4m_1427bbc80 {
@@ -520,48 +413,6 @@ BSRenderPass* BSShaderProperty_RenderPassArray_Replace(BSShaderProperty::RenderP
     return result;
 }
 }   // namespace f4m_1427bbc80
-
-// @f4 0x1427bbcf0
-// BSShaderProperty::RenderPassArray::MoveHeadToOtherArray   bsshaderproperty.cpp:723
-namespace f4m_1427bbd00 {
-struct Node_1427bbd00 {
-    char pad00[0x38];
-    Node_1427bbd00* next;  // 38
-};
-void BSRenderPass_SetNext(void* node, void* head);
-
-// Takes the first free node, links it in front of the list in the slot (BSRenderPass_SetNext) and makes it the slot's head.
-Node_1427bbd00* BSShaderProperty_RenderPassArray_MoveHeadToOtherArray(Node_1427bbd00** head, void** slot)
-{
-    Node_1427bbd00* node = *head;
-    *head = node->next;
-    BSRenderPass_SetNext(node, *slot);
-    *slot = node;
-    return node;
-}
-}   // namespace f4m_1427bbd00
-
-// @f4 0x1427bbd60
-// BSShaderProperty::GetRenderPasses_ShadowMapOrMask   bsshaderproperty.cpp:422
-namespace f4m_1427bbd70 {
-class BSShaderProperty;
-
-int BSShaderProperty_GetRenderPasses_ShadowMapOrMask(const BSShaderProperty*)
-{
-    return 0;
-}
-}   // namespace f4m_1427bbd70
-
-// @f4 0x1427bbd70
-// BSShaderProperty::GetRenderPasses_LocalMap   bsshaderproperty.cpp:427
-namespace f4m_1427bbd80 {
-class BSShaderProperty;
-
-int BSShaderProperty_GetRenderPasses_LocalMap(const BSShaderProperty*)
-{
-    return 0;
-}
-}   // namespace f4m_1427bbd80
 
 // @f4 0x1427bc2b0
 // BSShaderProperty::GetSilhouetteRenderPass   bsshaderproperty.cpp:388
@@ -688,29 +539,6 @@ CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_
 }
 }   // namespace f4m_1427bc2c0
 
-// @f4 0x1427bc390
-// BSShaderProperty::CanMerge   bsshaderproperty.cpp:843
-namespace f4m_1427bc3a0 {
-struct Object_1427bc3a0 {
-    char pad00[0x10];
-    uint64_t b;  // 10
-    char pad18[0x18];
-    uint64_t a;  // 30
-    char pad38[0x20];
-    void* c;     // 58
-};
-bool BSShaderMaterial_IsCopy(void* a, void* b);
-
-// True when both objects agree on +0x30 and +0x10 and BSShaderMaterial_IsCopy accepts their +0x58 members.
-bool BSShaderProperty_CanMerge(const Object_1427bc3a0* first, const Object_1427bc3a0* second)
-{
-    if (first->a == second->a && first->b == second->b && BSShaderMaterial_IsCopy(first->c, second->c)) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1427bc3a0
-
 // @f4 0x1427bc3d0
 // BSShaderProperty::SetFlag   bsshaderproperty.cpp:899
 namespace f4m_1427bc3e0 {
@@ -741,27 +569,6 @@ void BSShaderProperty::SetFlag(uint32_t flag, bool enable)
     }
 }
 }   // namespace f4m_1427bc3e0
-
-// @f4 0x1427bc460
-// BSShaderProperty::GetRootName   bsshaderproperty.cpp:1153
-namespace f4m_1427bc470 {
-extern int DAT_1467218a8;
-extern unsigned char sNullRootName_f[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void GetRootName_2_destroy_sNullRootName();
-
-void* BSShaderProperty_GetRootName()
-{
-    if ((DAT_1467218a8 & 1) == 0)
-    {
-        DAT_1467218a8 = DAT_1467218a8 | 1;
-        BSFixedString_ctor(sNullRootName_f);
-        atexit_f(GetRootName_2_destroy_sNullRootName);
-    }
-    return sNullRootName_f;
-}
-}   // namespace f4m_1427bc470
 
 // @f4 0x1427bc4b0
 // BSShaderProperty::ClearRenderPasses   bsshaderproperty.cpp:450
@@ -969,33 +776,6 @@ void BSShaderProperty_SetMaterial(BSShaderProperty* apThis, BSShaderMaterial* ap
 		BSMaterialManager_UnregisterMaterial(DAT_1459d96a0, pOldMaterial);
 }
 }   // namespace f4m_1427bc560
-
-// @f4 0x1427bc610
-// BSShaderProperty::SetPreRegisteredMaterial   bsshaderproperty.cpp:883
-namespace f4m_1427bc620 {
-extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
-extern "C" void* DAT_1459d96a0;
-
-struct RefCounted_1427bc620 {
-    uint64_t unk00;
-    volatile long refCount;
-};
-
-struct Target_1427bc620 {
-    uint64_t unk00[11];
-    void* unk58;
-};
-
-extern "C" void BSShaderProperty_SetPreRegisteredMaterial(Target_1427bc620* self, RefCounted_1427bc620* ptr)
-{
-    void* old = self->unk58;
-    _InterlockedIncrement(&ptr->refCount);
-    if (old != nullptr) {
-        BSMaterialManager_UnregisterMaterial(DAT_1459d96a0, old);
-    }
-    self->unk58 = ptr;
-}
-}   // namespace f4m_1427bc620
 
 // @f4 0x1427bc660
 // BSShaderProperty::ToggleMotionBlurRecurse   bsshaderproperty.cpp:487
@@ -1307,83 +1087,6 @@ bool BSShaderProperty::ProcessLODFeature(float afCurrentLod, float afPreviousLOD
 }
 }   // namespace f4m_1427bc9c0
 
-// @f4 0x1427bc9f0
-// BSShaderProperty::DoClearRenderPasses   bsshaderproperty.cpp:446
-namespace f4m_1427bca00 {
-class BSShaderProperty;
-
-void BSShaderProperty_DoClearRenderPasses(BSShaderProperty*)
-{
-}
-}   // namespace f4m_1427bca00
-
-// @f4 0x1427bca00
-// <lambda_dd3b4e01aec8ef07139bfac4fa57068d>::<lambda_dd3b4e01aec8ef07139bfac4fa57068d>   bsqueuedresourcecollection.h:216
-namespace f4m_1427bca10 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_dd3b4e01_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1427bca10
-
-// @f4 0x1427bca10
-// <lambda_dd3b4e01aec8ef07139bfac4fa57068d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1427bca20 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_dd3b4e01_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1427bca20
-
-// @f4 0x1427bcaa0
-// <lambda_c204591f975f0afcf3f37cecb4720e0f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1427bcab0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c204591f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1427bcab0
-
-// @f4 0x1427bcac0
-// <lambda_c204591f975f0afcf3f37cecb4720e0f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1427bcad0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_c204591f(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1427bcad0
-
 // @f4 0x1427bcb10
 // BSRenderPass::`scalar deleting destructor'
 namespace f4m_1427bcb20 {
@@ -1468,18 +1171,6 @@ Member* Owner::BSShaderProperty_QLightData() const
 }
 }   // namespace f4m_1427bccd0
 
-// @f4 0x142b49b60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b49b70 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b49b70
-
 // @f4 0x142b49b70
 // `dynamic initializer for 'BSShaderProperty::ms_RTTI''   bsshaderproperty.cpp:147
 namespace f4m_142b49b80 {
@@ -1495,24 +1186,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSShaderProperty_ms_RTTI, "BSShaderProperty", &NiShadeProperty_ms_RTTI);
 }
 }   // namespace f4m_142b49b80
-
-// @f4 0x142c07fa0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c07fb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c07fb0
-
-// @f4 0x142c07fb0
-// `BSShaderProperty::GetRootName'::`2'::`dynamic atexit destructor for 'sNullRootName''
-namespace f4m_142c07fc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sNullRootName_f;
-void BSFixedString_dtor(void *object);
-
-void GetRootName_2_destroy_sNullRootName() { BSFixedString_dtor(&sNullRootName_f); }
-}   // namespace f4m_142c07fc0

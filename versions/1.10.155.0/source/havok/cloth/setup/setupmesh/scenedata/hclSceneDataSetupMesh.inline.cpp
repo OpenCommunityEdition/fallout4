@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/scenedata/mesh/hkxmesh.h"

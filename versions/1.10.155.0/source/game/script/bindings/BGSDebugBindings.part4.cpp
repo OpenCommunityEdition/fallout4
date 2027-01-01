@@ -156,58 +156,6 @@ extern "C" bool GameScript_latentST_Debug_PlayerMoveToAndWait(void* apVM, unsign
 }
 }   // namespace f4m_1413b92a0
 
-// @f4 0x1413b9340
-// GameScript::`anonymous namespace'::st_Debug_CloseUserLog   bgsdebugbindings.cpp:214
-namespace f4m_1413b9350 {
-namespace BSScript {
-class IVirtualMachine;
-struct StaticFunctionTag;
-}
-
-class GameVM
-{
-public:
-    void CloseUserLog(const BSFixedString& arLogName);
-};
-extern GameVM* DAT_1458d3308;   // the script virtual machine of the game
-
-namespace GameScript {
-
-// src: STRING "CloseUserLog" (native function of the script class Debug)
-void CloseUserLog(BSScript::IVirtualMachine*, unsigned int, BSScript::StaticFunctionTag*, const BSFixedString& arLogName)
-{
-    DAT_1458d3308->CloseUserLog(arLogName);
-}
-
-}
-}   // namespace f4m_1413b9350
-
-// @f4 0x1413b9640
-// GameScript::`anonymous namespace'::st_Debug_EnableAI   bgsdebugbindings.cpp:336
-namespace f4m_1413b9650 {
-namespace BSScript {
-class IVirtualMachine;
-struct StaticFunctionTag;
-}
-
-class ProcessLists
-{
-public:
-    void ProcessLists_EnableAI(bool abEnable);   // stores the switch and stops high-process movement when it is off
-};
-extern ProcessLists* DAT_1458cee98;   // the actor process lists
-
-namespace GameScript {
-
-// src: STRING "EnableAI" (native function of the script class Debug)
-void EnableAI(BSScript::IVirtualMachine*, unsigned int, BSScript::StaticFunctionTag*, bool abEnable)
-{
-    DAT_1458cee98->ProcessLists_EnableAI(abEnable);
-}
-
-}
-}   // namespace f4m_1413b9650
-
 // @f4 0x1413b9660
 // GameScript::`anonymous namespace'::st_Debug_EnableCollisions   bgsdebugbindings.cpp:350
 namespace f4m_1413b9670 {
@@ -310,181 +258,6 @@ bool Visitor_1413b97b0::lambda_92bab009_op_call(const uint32_t* id)
     return true;
 }
 }   // namespace f4m_1413b97b0
-
-// @f4 0x1413b9820
-// GameScript::`anonymous namespace'::st_Debug_EnableMenus   bgsdebugbindings.cpp:407
-namespace f4m_1413b9830 {
-namespace BSScript {
-class IVirtualMachine;
-struct StaticFunctionTag;
-}
-
-class UI
-{
-public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8;
-    uint64_t unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8;
-    uint64_t unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
-    uint64_t unk240;
-    bool bMenusEnabled;   // 0x248
-};
-extern UI* DAT_1458d0898;   // the menu system
-
-namespace GameScript {
-
-// src: STRING "EnableMenus" (native function of the script class Debug)
-void EnableMenus(BSScript::IVirtualMachine*, unsigned int, BSScript::StaticFunctionTag*, bool abEnable)
-{
-    DAT_1458d0898->bMenusEnabled = abEnable;
-}
-
-}
-}   // namespace f4m_1413b9830
-
-// @f4 0x1413b9840
-// GameScript::`anonymous namespace'::st_Debug_GetConfigName   bgsdebugbindings.cpp:421
-namespace f4m_1413b9850 {
-char* BGSVersion_GetConfigName();
-void BSFixedString_ctor(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_st_Debug_GetConfigName(char* arg0)
-{
-    char* result1 = BGSVersion_GetConfigName();
-    BSFixedString_ctor(arg0, result1);
-    return arg0;
-}
-}   // namespace f4m_1413b9850
-
-// @f4 0x1413b9870
-// GameScript::`anonymous namespace'::st_Debug_GetPlatformName   bgsdebugbindings.cpp:437
-namespace f4m_1413b9880 {
-char* BGSVersion_GetTargetFileName();
-void BSFixedString_ctor(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_st_Debug_GetPlatformName(char* arg0)
-{
-    char* result1 = BGSVersion_GetTargetFileName();
-    BSFixedString_ctor(arg0, result1);
-    return arg0;
-}
-}   // namespace f4m_1413b9880
-
-// @f4 0x1413b98a0
-// GameScript::`anonymous namespace'::st_Debug_GetVersionNumber   bgsdebugbindings.cpp:453
-namespace f4m_1413b98b0 {
-char* BGSVersion_GetVersionNumber();
-void BSFixedString_ctor(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_st_Debug_GetVersionNumber(char* arg0)
-{
-    char* result1 = BGSVersion_GetVersionNumber();
-    BSFixedString_ctor(arg0, result1);
-    return arg0;
-}
-}   // namespace f4m_1413b98b0
-
-// @f4 0x1413b98d0
-// GameScript::`anonymous namespace'::st_Debug_MessageBox   bgsdebugbindings.cpp:469
-namespace f4m_1413b98e0 {
-extern void* DAT_1458d0ae8;
-
-void MessageMenuManager_CreateOKMessage(void*, const char*, void*, int, uint32_t, uint8_t);
-void* BSFixedString_QString(void*);
-
-void GameScript_st_Debug_MessageBox(void*, void*, void*, void* object)
-{
-    MessageMenuManager_CreateOKMessage(DAT_1458d0ae8, "DEBUG", BSFixedString_QString(object), 0, 5, 0);
-}
-}   // namespace f4m_1413b98e0
-
-// @f4 0x1413b9910
-// GameScript::`anonymous namespace'::st_Debug_Notification   bgsdebugbindings.cpp:491
-namespace f4m_1413b9920 {
-void SendHUDMessage_ShowHUDMessage(void*, int, bool, bool);
-void* BSFixedString_QString(void*);
-uint32_t BSFixedString_QLength(void*);
-
-void GameScript_st_Debug_Notification(void*, void*, void*, void* object)
-{
-    if (BSFixedString_QLength(object) != 0) {
-        SendHUDMessage_ShowHUDMessage(BSFixedString_QString(object), 0, true, true);
-    }
-}
-}   // namespace f4m_1413b9920
-
-// @f4 0x1413b9950
-// GameScript::`anonymous namespace'::st_Debug_OpenUserLog   bgsdebugbindings.cpp:508
-namespace f4m_1413b9960 {
-namespace BSScript {
-class IVirtualMachine;
-struct StaticFunctionTag;
-}
-
-class GameVM
-{
-public:
-    bool OpenUserLog(const BSFixedString& arLogName);
-};
-extern GameVM* DAT_1458d3308;   // the script virtual machine of the game
-
-namespace GameScript {
-
-// src: STRING "OpenUserLog" (native function of the script class Debug)
-bool OpenUserLog(BSScript::IVirtualMachine*, unsigned int, BSScript::StaticFunctionTag*, const BSFixedString& arLogName)
-{
-    return DAT_1458d3308->OpenUserLog(arLogName);
-}
-
-}
-}   // namespace f4m_1413b9960
-
-// @f4 0x1413b9970
-// GameScript::`anonymous namespace'::st_Debug_QuitGame   bgsdebugbindings.cpp:523
-namespace f4m_1413b9980 {
-namespace BSScript {
-class IVirtualMachine;
-struct StaticFunctionTag;
-}
-
-class Main
-{
-public:
-    uint64_t unk00, unk08, unk10, unk18;
-    unsigned int unk20;
-    bool bQuitGame;   // 0x24
-};
-extern Main* appMain;   // the main program object
-
-namespace GameScript {
-
-// src: STRING "QuitGame" (native function of the script class Debug)
-void QuitGame(BSScript::IVirtualMachine*, unsigned int, BSScript::StaticFunctionTag*)
-{
-    appMain->bQuitGame = true;
-}
-
-}
-}   // namespace f4m_1413b9980
-
-// @f4 0x1413b9990
-// GameScript::`anonymous namespace'::st_Debug_SetGodMode   bgsdebugbindings.cpp:536
-namespace f4m_1413b99a0 {
-class PlayerCharacter { public: static void SetGodMode(bool); };
-
-void GameScript_st_Debug_SetGodMode(void*, void*, void*, bool enabled)
-{
-    PlayerCharacter::SetGodMode(enabled);
-}
-}   // namespace f4m_1413b99a0
 
 // @f4 0x1413b9b70
 // GameScript::`anonymous namespace'::st_Debug_StartStackProfiling   bgsdebugbindings.cpp:588
@@ -1676,47 +1449,6 @@ namespace GameScript
 }
 }   // namespace f4m_1413bbaf0
 
-// @f4 0x1413bbbd0
-// <lambda_af6afab6cb18df3dbd412b625de86b94>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1413bbbe0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_af6afab6_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1413bbbe0
-
-// @f4 0x1413bbd00
-// <lambda_06c0e42b760b948f2f79c90b9df1d0c7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1413bbd10 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_06c0e42b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1413bbd10
-
-// @f4 0x1413bbd20
-// <lambda_06c0e42b760b948f2f79c90b9df1d0c7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1413bbd30 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_06c0e42b(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_1413bbd30
-
 // @f4 0x1413bbef0
 // <lambda_e4ed656403a6b32e16490af7f1fc8b1a>::operator()   aiprocess.h:1724
 namespace f4m_1413bbf00 {
@@ -1768,39 +1500,6 @@ uint32_t MenuEntryArray::BSTArray_ForEach() const
     return 1;
 }
 }   // namespace f4m_1413bbf70
-
-// @f4 0x1413bbfb0
-// BSTArray<BGSBaseAlias *,BSTArrayHeapAllocator>::ForEach<GameScript::`anonymous namespace'::AliasDumpFunctor>   bstarray.h:676
-namespace f4m_1413bbfc0 {
-struct Item_1413bbfc0;
-int GameScript_AliasDumpFunctor_op_call(void* visitor, Item_1413bbfc0* item);
-
-struct ItemList_1413bbfc0
-{
-    Item_1413bbfc0** data;      // 0x00
-    uint32_t capacity;          // 0x08
-    uint32_t pad0c;
-    uint32_t size;              // 0x10
-
-    Item_1413bbfc0** begin() { return size == 0 ? 0 : data; }
-    Item_1413bbfc0** end() { return size == 0 ? 0 : data + size; }
-};
-
-// Visits every item; stops at the first result other than 1 and returns it.
-int BSTArray_ForEach_2(ItemList_1413bbfc0* list, void* visitor)
-{
-    Item_1413bbfc0** it = list->begin();
-    Item_1413bbfc0** last = list->end();
-    int result = 1;
-    for (; it != last; ++it)
-    {
-        result = GameScript_AliasDumpFunctor_op_call(visitor, *it);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_1413bbfc0
 
 // @f4 0x1413bc440
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_7e91d12d711383fc0174610f7bf22454> >::CachedErrorMessageImpl<<lambda_7e91d12d711383fc0174610f7bf22454> >   bsscripterrorlogger.h:159
@@ -2170,34 +1869,6 @@ StaticFunctionTagLatentNativeFunction1_1413bcc30::StaticFunctionTagLatentNativeF
 }
 }   // namespace f4m_1413bcc30
 
-// @f4 0x1413bcc80
-// GameScript::`anonymous namespace'::LatentPlayerMover::LatentPlayerMover   bgsdebugbindings.cpp:75
-namespace f4m_1413bcc90 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
-};
-extern void* DAT_142d9be88[];
-void BSPrecisionTimer_Initialize(Object* apThis);
-
-Object* GameScript_LatentPlayerMover_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d9be88;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
-	BSPrecisionTimer_Initialize(apThis);
-	return apThis;
-}
-}   // namespace f4m_1413bcc90
-
 // @f4 0x1413bccd0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_7e91d12d711383fc0174610f7bf22454> >::~CachedErrorMessageImpl<<lambda_7e91d12d711383fc0174610f7bf22454> >
 namespace f4m_1413bcce0 {
@@ -2250,28 +1921,6 @@ void Internal_CachedErrorMessageImpl_dtor_2(NamedEntry* entry)
     BSScript_ICachedErrorMessage_dtor(entry);
 }
 }   // namespace f4m_1413bcd00
-
-// @f4 0x1413bcdb0
-// GameScript::`anonymous namespace'::LatentPlayerMover::~LatentPlayerMover   bgsdebugbindings.cpp:76
-namespace f4m_1413bcdc0 {
-extern char DAT_142d2a2a8[];
-extern char DAT_142d9be88[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_LatentPlayerMover_dtor(char* arg0)
-{
-    *reinterpret_cast<char**>(arg0) = DAT_142d9be88;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
-        }
-    }
-    *reinterpret_cast<char**>(arg0) = DAT_142d2a2a8;
-}
-}   // namespace f4m_1413bcdc0
 
 // @f4 0x1413bcfc0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_7e91d12d711383fc0174610f7bf22454> >::`scalar deleting destructor'
@@ -2594,57 +2243,6 @@ void* BSScript_NativeLatentFunction1_scalar_deleting_destructor(void* apArg1, in
     return apArg1;
 }
 }   // namespace f4m_1413bd410
-
-// @f4 0x1413bd460
-// GameScript::`anonymous namespace'::LatentPlayerMover::`scalar deleting destructor'
-namespace f4m_1413bd470 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d2a2a8[];
-extern unsigned char DAT_142d9be88[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* GameScript_LatentPlayerMover_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d9be88;
-    if (apArg1->m18 != 0)
-    {
-        Object2* value = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    apArg1->m0 = DAT_142d2a2a8;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1413bd470
 
 // @f4 0x1413bd4e0
 // BSScript::NativeFunction0<BSScript::StaticFunctionTag,BSFixedString>::StubHandler<BSFixedString,1,BSScript::NativeFunction0<BSScript::StaticFunctionTag,BSFixedString>::DummyStruct>::CallStub   bsscriptnativefunctionimpl.inl:100
@@ -3588,89 +3186,6 @@ bool BSScript_NativeFunction3_HasStub(Attached12ed* self)
 }
 }   // namespace f4m_1413bde70
 
-// @f4 0x1413bde70
-// BGSLocAlias::IsLocAlias   bgslocalias.h:61
-namespace f4m_1413bde80 {
-// Returns its argument when the object reached through the third virtual slot
-// refers to the shared target, and null otherwise.
-// src: no string or fourcc is loaded here and the pack gives no class/owner;
-// the body only makes one vtable-slot call and compares one global, so the
-// class name is unknown and the placeholder is kept.
-
-struct Ref
-{
-    uint64_t field0;
-};
-
-extern uint64_t BGSLocAlias_Type;
-
-struct Node
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual Ref* query();
-};
-
-Node* BGSLocAlias_IsLocAlias(Node* node)
-{
-    Node* result = 0;
-    if (node != 0)
-    {
-        Ref* ref = node->query();
-        if (ref->field0 == BGSLocAlias_Type)
-            result = node;
-    }
-    return result;
-}
-}   // namespace f4m_1413bde80
-
-// @f4 0x1413bdeb0
-// GameVM::LogMessage   bgsgamevm.h:194
-namespace f4m_1413bdec0 {
-struct ErrorLogger
-{
-    const void* dispatch;
-};
-struct StringReference
-{
-    const void* entry;
-};
-
-struct CachedMessage
-{
-    const void* dispatch;
-    const char* text;
-    StringReference cachedText;
-};
-
-struct ScriptContext
-{
-    uint8_t executionState[0x130];
-    ErrorLogger logger;
-};
-
-extern const void* DAT_142d8dce0[];
-
-void BSScript_ICachedErrorMessage_ctor(CachedMessage* message);
-void BSScript_ICachedErrorMessage_dtor(CachedMessage* message);
-void BSFixedString_ctor_2(StringReference* string);
-void BSFixedString_dtor(StringReference* string);
-void BSScript_ErrorLogger_PostCachedError(ErrorLogger* logger, CachedMessage* message, uint32_t severity);
-
-void GameVM_LogMessage(ScriptContext* context, const char* text, uint32_t severity)
-{
-    CachedMessage message;
-    BSScript_ICachedErrorMessage_ctor(&message);
-    message.text = text;
-    message.dispatch = DAT_142d8dce0;
-    BSFixedString_ctor_2(&message.cachedText);
-    BSScript_ErrorLogger_PostCachedError(&context->logger, &message, severity);
-    BSFixedString_dtor(&message.cachedText);
-    BSScript_ICachedErrorMessage_dtor(&message);
-}
-}   // namespace f4m_1413bdec0
-
 // @f4 0x1413bdf30
 // BSScript::NativeFunction0<BSScript::StaticFunctionTag,BSFixedString>::MarshallAndDispatch   bsscriptnativefunctionimpl.inl:149
 namespace f4m_1413bdf40 {
@@ -4501,67 +4016,6 @@ bool __fastcall CheckSlot_1413bec80(void* obj) {
 }
 }   // namespace f4m_1413bec80
 
-// @f4 0x142ad88a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ad88b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad88b0
-
-// @f4 0x142ad88c0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ad88d0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ad88d0
-
-// @f4 0x142ad88e0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ad88f0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ad88f0
-
-// @f4 0x142ad8900
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ad8910 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ad8910
-
-// @f4 0x142ad8920
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ad8930 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ad8930
-
 // @f4 0x142ad8940
 // GameScript::`anonymous namespace'::`dynamic initializer for 'kAliasDumpLogLock''   bgsdebugbindings.cpp:225
 namespace f4m_142ad8950 {
@@ -4572,68 +4026,6 @@ void GameScript_init_kAliasDumpLogLock()
     DAT_145ade51c = 0;
 }
 }   // namespace f4m_142ad8950
-
-// @f4 0x142ad8a40
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ad8a50 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ade534;
-extern float DAT_145ade538;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ade534 = fBS2HkScaleSC_f;
-	DAT_145ade538 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ad8a50
-
-// @f4 0x142ad8a70
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ad8a80 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ade524;
-extern float DAT_145ade528;
-
-void bhkConvert_init_vHk2BSScaleSC() {
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_145ade524 = v;
-    DAT_145ade528 = v;
-}
-}   // namespace f4m_142ad8a80
-
-// @f4 0x142bf9370
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bf9380 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bf9380() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bf9380
 
 // @f4 0x142bf9470
 // `BSTSingletonImplicit<GameScript::`anonymous namespace'::LatentPlayerMover>::QInstance'::`10'::`dynamic atexit destructor for 'instance''

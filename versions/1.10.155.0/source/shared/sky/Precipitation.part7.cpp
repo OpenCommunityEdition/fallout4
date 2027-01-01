@@ -1068,138 +1068,6 @@ void UpdateParticles_f(BSGeometry* apGeom, float afDensity, float afDelta, float
 }
 }   // namespace f4m_14064a720
 
-// @f4 0x14064a820
-// <lambda_cd9b7838a85eb8011814309a2399e090>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14064a830 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_cd9b7838_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14064a830
-
-// @f4 0x14064a8a0
-// <lambda_6acb26fa7807579ddfe577e391fb2cf6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14064a8b0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_6acb26fa_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14064a8b0
-
-// @f4 0x14064a930
-// <lambda_60883165090b504b388d7d6c6882ca85>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14064a940 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_60883165_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14064a940
-
-// @f4 0x14064a980
-// <lambda_60883165090b504b388d7d6c6882ca85>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14064a990 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_60883165(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14064a990
-
-// @f4 0x14064aa00
-// <lambda_54240f4c24f9324b556146097053a3ac>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14064aa10 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_54240f4c_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14064aa10
-
-// @f4 0x14064aa20
-// <lambda_54240f4c24f9324b556146097053a3ac>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14064aa30 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_54240f4c(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14064aa30
-
 // @f4 0x14064ae50
 // BSCullingGroup::~BSCullingGroup   bscullingprocess.h:205
 namespace f4m_14064ae60 {
@@ -1267,82 +1135,6 @@ CompositeObject::~CompositeObject() throw()
 }
 }   // namespace f4m_14064ae60
 
-// @f4 0x14064aee0
-// NiFrustumPlanes::operator=
-namespace f4m_14064aef0 {
-struct Value
-{
-    float element1;
-    float element2;
-    float element3;
-    float element4;
-    float element5;
-    float element6;
-    float element7;
-    float element8;
-    float element9;
-    float element10;
-    float element11;
-    float element12;
-    float element13;
-    float element14;
-    float element15;
-    float element16;
-    float element17;
-    float element18;
-    float element19;
-    float element20;
-    float element21;
-    float element22;
-    float element23;
-    float element24;
-    float element25;
-    float element26;
-    float element27;
-    float element28;
-};
-
-Value* NiFrustumPlanes_op_assign(Value* destination, const Value* source)
-{
-    destination->element1 = source->element1;
-    destination->element2 = source->element2;
-    destination->element3 = source->element3;
-    destination->element4 = source->element4;
-    destination->element5 = source->element5;
-    destination->element6 = source->element6;
-    destination->element7 = source->element7;
-    destination->element8 = source->element8;
-    destination->element9 = source->element9;
-    destination->element10 = source->element10;
-    destination->element11 = source->element11;
-    destination->element12 = source->element12;
-    destination->element13 = source->element13;
-    destination->element14 = source->element14;
-    destination->element15 = source->element15;
-    destination->element16 = source->element16;
-    destination->element17 = source->element17;
-    destination->element18 = source->element18;
-    destination->element19 = source->element19;
-    destination->element20 = source->element20;
-    destination->element21 = source->element21;
-    destination->element22 = source->element22;
-    destination->element23 = source->element23;
-    destination->element24 = source->element24;
-    destination->element25 = source->element25;
-    destination->element26 = source->element26;
-    destination->element27 = source->element27;
-    destination->element28 = source->element28;
-    return destination;
-}
-}   // namespace f4m_14064aef0
-
-// @f4 0x14064af90
-// NiPlane::operator=
-namespace f4m_14064afa0 {
-struct Vector4 { float x,y,z,w; Vector4(const Vector4& other); };
-Vector4::Vector4(const Vector4& other):x(other.x),y(other.y),z(other.z),w(other.w) {}
-}   // namespace f4m_14064afa0
-
 // @f4 0x14064b030
 // Precipitation::`scalar deleting destructor'
 namespace f4m_14064b040 {
@@ -1367,52 +1159,6 @@ void* Precipitation_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_14064b040
-
-// @f4 0x14064b0f0
-// BSTObjectArena<BSCuller,BSCullingGroup::CullerArenaAlloc,1>::Allocate   bstobjectarena.h:160
-namespace f4m_14064b100 {
-class BSCullingGroup {
-public:
-    struct CullerArenaAlloc;
-};
-
-struct CullState {
-    bool planes[5];
-
-    CullState()
-    {
-        planes[0] = false;
-        planes[1] = false;
-        planes[2] = false;
-        planes[3] = false;
-        planes[4] = false;
-    }
-};
-
-class BSCuller {
-    unsigned char frustumState[0x3060];
-    CullState states[512];
-    void* visibleSet;
-    BSCullingGroup* cullingGroup;
-
-public:
-    BSCuller() : visibleSet(nullptr), cullingGroup(nullptr) {}
-};
-
-template <class T, class Allocator, unsigned PageSize> class BSTObjectArena {
-    void* Reserve();
-
-public:
-    T* Allocate();
-};
-
-// src: PC_PDB_2019 0x14064b100
-template <> BSCuller* BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Allocate()
-{
-    void* storage = Reserve();
-    return storage ? new (storage) BSCuller : nullptr;
-}
-}   // namespace f4m_14064b100
 
 // @f4 0x14064b700
 // BSCullingGroup::SetCamera   bscullingprocess.h:207
@@ -1457,58 +1203,6 @@ void BSCullingGroup_SetCamera(Owner* owner, Camera* camera) throw()
 }
 }   // namespace f4m_14064b710
 
-// @f4 0x14064b7c0
-// NiCullingProcess::SetCustomCullPlanes   nicullingprocess.h:137
-namespace f4m_14064b7d0 {
-struct RecordState
-{
-    uint32_t values[28];
-};
-
-struct StateOwner
-{
-    void NiCullingProcess_SetCustomCullPlanes(const RecordState& source);
-
-    RecordState& GetState()
-    {
-        return *reinterpret_cast<RecordState*>(reinterpret_cast<char*>(this) + 0xac);
-    }
-};
-
-void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& source)
-{
-    RecordState& destination = GetState();
-    destination.values[0] = source.values[0];
-    destination.values[1] = source.values[1];
-    destination.values[2] = source.values[2];
-    destination.values[3] = source.values[3];
-    destination.values[4] = source.values[4];
-    destination.values[5] = source.values[5];
-    destination.values[6] = source.values[6];
-    destination.values[7] = source.values[7];
-    destination.values[8] = source.values[8];
-    destination.values[9] = source.values[9];
-    destination.values[10] = source.values[10];
-    destination.values[11] = source.values[11];
-    destination.values[12] = source.values[12];
-    destination.values[13] = source.values[13];
-    destination.values[14] = source.values[14];
-    destination.values[15] = source.values[15];
-    destination.values[16] = source.values[16];
-    destination.values[17] = source.values[17];
-    destination.values[18] = source.values[18];
-    destination.values[19] = source.values[19];
-    destination.values[20] = source.values[20];
-    destination.values[21] = source.values[21];
-    destination.values[22] = source.values[22];
-    destination.values[23] = source.values[23];
-    destination.values[24] = source.values[24];
-    destination.values[25] = source.values[25];
-    destination.values[26] = source.values[26];
-    destination.values[27] = source.values[27];
-}
-}   // namespace f4m_14064b7d0
-
 // @f4 0x14064b8c0
 // BSParticleShaderCubeEmitter::SetOcclusionWorldViewProj   bsparticleshaderemitter.h:278
 namespace f4m_14064b8d0 {
@@ -1537,35 +1231,6 @@ void BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj(TargetData* object, c
     object->data3 = source->data3;
 }
 }   // namespace f4m_14064b8d0
-
-// @f4 0x14064b8f0
-// NiFrustumPlanes::SetPlane   nifrustumplanes.inl:47
-namespace f4m_14064b900 {
-// A plane: its normal and its distance.  src: modding community (Buffout 4 PDB)
-struct NiPlane {
-    float normalX;
-    float normalY;
-    float normalZ;
-    float constant;
-};
-
-// The planes of a view frustum.  src: modding community (Buffout 4 PDB)
-class NiFrustumPlanes {
-public:
-    void SetPlane(uint32_t index, const NiPlane& plane);
-
-    NiPlane planes[6];
-};
-
-// src: modding community (Buffout 4 PDB)
-void NiFrustumPlanes::SetPlane(uint32_t index, const NiPlane& plane)
-{
-    planes[index].normalX = plane.normalX;
-    planes[index].normalY = plane.normalY;
-    planes[index].normalZ = plane.normalZ;
-    planes[index].constant = plane.constant;
-}
-}   // namespace f4m_14064b900
 
 // @f4 0x14064b930
 // ShadowSceneNode::SetWetnessEnvMap   shadowscenenode.h:293
@@ -1774,60 +1439,6 @@ Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& a, const Matrix4& b)
 }
 }   // namespace f4m_14064bb00
 
-// @f4 0x1429da370
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429da380 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429da380
-
-// @f4 0x1429da3a0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429da3b0 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429da3b0
-
-// @f4 0x1429da3d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429da3e0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429da3e0
-
-// @f4 0x1429da3e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_1429da3f0 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429da3f0
-
 // @f4 0x1429da3f0
 // `dynamic initializer for 'Precipitation::kRainDirection''   precipitation.cpp:162
 namespace f4m_1429da400 {
@@ -1848,18 +1459,6 @@ void init_kRainDirection()
 }
 }   // namespace f4m_1429da400
 
-// @f4 0x1429da440
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429da450 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429da450
-
 // @f4 0x1429da450
 // `anonymous namespace'::`dynamic initializer for 'PrecipLoadArgs''   precipitation.cpp:79
 namespace f4m_1429da460 {
@@ -1873,101 +1472,6 @@ void init_PrecipLoadArgs()
     atexit_f(destroy_PrecipLoadArgs);
 }
 }   // namespace f4m_1429da460
-
-// @f4 0x1429da470
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429da480 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429da480
-
-// @f4 0x1429da500
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429da510 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db974;
-extern float DAT_1459db978;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db974 = fBS2HkScaleSC_f;
-	DAT_1459db978 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429da510
-
-// @f4 0x1429da530
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429da540 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db964;
-extern float DAT_1459db968;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db964 = fHk2BSScaleSC;
-	DAT_1459db968 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429da540
-
-// @f4 0x142b709c0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b709d0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142b709d0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b709d0
-
-// @f4 0x142b70a40
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b70a50 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b70a50
-
-// @f4 0x142b70a50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142b70a60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b70a60
 
 // @f4 0x142b70a60
 // `anonymous namespace'::`dynamic atexit destructor for 'PrecipLoadArgs''

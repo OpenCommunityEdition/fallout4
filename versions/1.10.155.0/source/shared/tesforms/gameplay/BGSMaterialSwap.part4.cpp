@@ -96,23 +96,6 @@ BGSMaterialSwap::BGSMaterialSwap() : materialSwaps(&DAT_1436e0eb0)
 }
 }   // namespace f4m_1402d62f0
 
-// @f4 0x1402d6330
-// BGSMaterialSwap::~BGSMaterialSwap   bgsmaterialswap.cpp:31
-namespace f4m_1402d6340 {
-extern "C" void* DAT_142c6d3c8;
-extern "C" void BSTScatterTableKernel_NoOpFunctor(void);
-extern "C" void BSTScatterTableBase_KillTable(void* self, void* fn, uint8_t flag);
-extern "C" void TESForm_dtor(void* self);
-
-extern "C" void BGSMaterialSwap_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142c6d3c8;
-    BSTScatterTableBase_KillTable(p + 0x28, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor), 1);
-    TESForm_dtor(self);
-}
-}   // namespace f4m_1402d6340
-
 // @f4 0x1402d6370
 // BGSMaterialSwap::ClearData   bgsmaterialswap.cpp:36
 namespace f4m_1402d6380 {
@@ -1112,65 +1095,6 @@ void CharPtrArrayScrap::BSScrapArray_dtor()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_1402d7e20
-
-// @f4 0x1402d81c0
-// BGSMaterialSwap::`scalar deleting destructor'
-namespace f4m_1402d81d0 {
-struct MaterialPath;
-struct MaterialReplacement;
-struct MemoryManager;
-
-typedef void (*ScrubMaterialSwap)(MaterialPath* path, MaterialReplacement* replacement);
-
-struct MaterialSwapTable
-{
-    uint32_t count;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    void* chainEnd;
-    void* allocator;
-    void* entries;
-};
-
-struct BGSMaterialSwap
-{
-    const void* const* vtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t formType;
-    void* formData;
-    MaterialSwapTable swaps;
-};
-
-extern const void* DAT_142c6d3c8;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSTScatterTableKernel_NoOpFunctor(MaterialPath* path, MaterialReplacement* replacement);
-void BSTScatterTableBase_KillTable(MaterialSwapTable* table, ScrubMaterialSwap scrub, bool freeStorage);
-void TESForm_dtor(BGSMaterialSwap* materialSwap);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-BGSMaterialSwap* BGSMaterialSwap_scalar_deleting_destructor(BGSMaterialSwap* materialSwap, uint32_t deleteFlags)
-{
-    materialSwap->vtable = &DAT_142c6d3c8;
-    BSTScatterTableBase_KillTable(&materialSwap->swaps, BSTScatterTableKernel_NoOpFunctor, true);
-    TESForm_dtor(materialSwap);
-    if (deleteFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, materialSwap, false);
-    }
-    return materialSwap;
-}
-}   // namespace f4m_1402d81d0
 
 // @f4 0x1402d8500
 // ConcreteFormFactory<BGSMaterialSwap,145>::Create   tesform.h:210

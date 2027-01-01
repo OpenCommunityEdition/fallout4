@@ -3,4 +3,5 @@
 class __declspec(dllexport) hkVector4f;
 
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/types/hkbasetypes.h"
 

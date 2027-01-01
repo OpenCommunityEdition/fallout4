@@ -159,18 +159,6 @@ extern "C" Cls_142452170* Render_Rasterizer_scalar_deleting_destructor(Cls_14245
 }
 }   // namespace f4m_142452170
 
-// @f4 0x1424521a0
-// Scaleform::Render::Rasterizer::AddVertex   render_rasterizer.h:91
-namespace f4m_1424521b0 {
-void Render_Rasterizer_LineTo();
-
-void Render_Rasterizer_AddVertex(void)
-{
-    Render_Rasterizer_LineTo();
-    return;
-}
-}   // namespace f4m_1424521b0
-
 // @f4 0x1424521b0
 // Scaleform::Render::Rasterizer::Clear   render_rasterizer.cpp:59
 namespace f4m_1424521c0 {
@@ -236,33 +224,6 @@ void Render_Rasterizer_Clear(Object* apThis)
 }
 }   // namespace f4m_1424521c0
 
-// @f4 0x1424522b0
-// Scaleform::Render::Rasterizer::ClosePath   render_rasterizer.cpp:127
-namespace f4m_1424522c0 {
-extern "C" void Render_Rasterizer_line(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-
-struct Cls_1424522c0 {
-    uint8_t unk00[0x2b8];
-    uint32_t f2b8;
-    uint32_t f2bc;
-    uint32_t f2c0;
-    uint32_t f2c4;
-};
-
-extern "C" void Render_Rasterizer_ClosePath(Cls_1424522c0* self)
-{
-    uint32_t edx = self->f2c0;
-    uint32_t r9d = self->f2b8;
-    if (edx != r9d || self->f2c4 != self->f2bc) {
-        uint32_t eax = self->f2bc;
-        uint32_t r8d = self->f2c4;
-        Render_Rasterizer_line(self, edx, r8d, r9d, eax);
-        self->f2c0 = self->f2b8;
-        self->f2c4 = self->f2bc;
-    }
-}
-}   // namespace f4m_1424522c0
-
 // @f4 0x1424523d0
 // Scaleform::Render::Rasterizer::LineTo   render_rasterizer.cpp:115
 namespace f4m_1424523e0 {
@@ -297,79 +258,6 @@ void PositionedObject::Render_Rasterizer_LineTo(float x, float y)
     position->fixedX = newX;
 }
 }   // namespace f4m_1424523e0
-
-// @f4 0x142452440
-// Scaleform::Render::Rasterizer::MoveTo   render_rasterizer.cpp:106
-namespace f4m_142452450 {
-extern "C" float DAT_142c4b1d0;
-
-struct FUN_142452450_Struct
-{
-    uint8_t unk000[0x2b8];
-    int32_t unk2b8;
-    int32_t unk2bc;
-    int32_t unk2c0;
-    int32_t unk2c4;
-    float unk2c8;
-    float unk2cc;
-};
-
-extern "C" void Render_Rasterizer_MoveTo(FUN_142452450_Struct* self, float x, float y)
-{
-    self->unk2c8 = x;
-    x *= DAT_142c4b1d0;
-    self->unk2cc = y;
-    y *= DAT_142c4b1d0;
-    int32_t ix = static_cast<int32_t>(x);
-    self->unk2c0 = ix;
-    self->unk2b8 = ix;
-    int32_t iy = static_cast<int32_t>(y);
-    self->unk2c4 = iy;
-    self->unk2bc = iy;
-}
-}   // namespace f4m_142452450
-
-// @f4 0x142452640
-// Scaleform::Render::Rasterizer::SetGamma1   render_rasterizer.cpp:92
-namespace f4m_142452650 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x34];
-	float f34;
-};
-
-unsigned __int64 Render_Rasterizer_setGamma(Object*, unsigned int, float);
-
-void Render_Rasterizer_SetGamma1(Object* apThis, float afArg1)
-{
-	unsigned __int64 r0 = Render_Rasterizer_setGamma(apThis, 0, afArg1);
-	unsigned __int64 v0 = r0;
-	apThis->f34 = afArg1;
-}
-}   // namespace f4m_142452650
-
-// @f4 0x142452670
-// Scaleform::Render::Rasterizer::SetGamma2   render_rasterizer.cpp:99
-namespace f4m_142452680 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x38];
-	float f38;
-};
-
-unsigned __int64 Render_Rasterizer_setGamma(Object*, unsigned int, float);
-
-void Render_Rasterizer_SetGamma2(Object* apThis, float afArg1)
-{
-	unsigned __int64 r0 = Render_Rasterizer_setGamma(apThis, 1, afArg1);
-	unsigned __int64 v0 = r0;
-	apThis->f38 = afArg1;
-}
-}   // namespace f4m_142452680
 
 // @f4 0x1424526a0
 // Scaleform::Render::Rasterizer::SortCells   render_rasterizer.cpp:369
@@ -883,15 +771,6 @@ void Rasterizer::SweepScanlineThreshold(unsigned int scanline, unsigned char* pR
 }
 }   // namespace f4m_142452a90
 
-// @f4 0x142452d80
-// Scaleform::Render::Rasterizer::cellXLess   render_rasterizer.h:175
-namespace f4m_142452d90 {
-bool Render_Rasterizer_cellXLess(const int* left, const int* right)
-{
-    return *left < *right;
-}
-}   // namespace f4m_142452d90
-
 // @f4 0x142452dd0
 // Scaleform::Render::Rasterizer::horLine   render_rasterizer.cpp:138
 namespace f4m_142452de0 {
@@ -1215,69 +1094,3 @@ void CellRasterizer::Render_Rasterizer_line(int32_t x1, int32_t y1, int32_t x2, 
     Render_Rasterizer_horLine(ey1, x_from, 0x100 - first, x2, fy2);
 }
 }   // namespace f4m_1424530b0
-
-// @f4 0x142453570
-// Scaleform::Render::Rasterizer::setCurrCell   render_rasterizer.h:160
-namespace f4m_142453580 {
-struct Sub_142453580 { char pad[1]; };
-
-struct Obj_142453580
-{
-    char pad0[0x240];
-    Sub_142453580 sub;      // 0x240
-    char pad1[0x298 - 0x241];
-    uint32_t a;             // 0x298
-    uint32_t b;             // 0x29c
-    uint32_t c0;            // 0x2a0
-    uint32_t c1;            // 0x2a4
-
-    void Render_Rasterizer_setCurrCell(uint32_t newA, uint32_t newB);
-};
-
-void Render_ArrayPaged_PushBack(Sub_142453580* sub, uint32_t* key);
-
-void Obj_142453580::Render_Rasterizer_setCurrCell(uint32_t newA, uint32_t newB)
-{
-    if ((a - newA) | (b - newB))
-    {
-        if (c0 | c1)
-            Render_ArrayPaged_PushBack(&sub, &a);
-        a = newA;
-        b = newB;
-        c0 = 0;
-        c1 = 0;
-    }
-}
-}   // namespace f4m_142453580
-
-// @f4 0x1424535f0
-// Scaleform::Render::Rasterizer::setGamma   render_rasterizer.cpp:82
-namespace f4m_142453600 {
-// src: PC_PDB_2019 0x142453600
-
-namespace Scaleform
-{
-namespace Render
-{
-
-class Rasterizer
-{
-public:
-    unsigned char m_unk00[0x3c];      // 0x00
-
-private:
-    void setGamma(int idx, float g);
-
-public:
-    unsigned char GammaLut[2][256];   // 0x3c
-};
-
-void Rasterizer::setGamma(int idx, float g)
-{
-    for (int i = 0; i < 256; ++i)
-        GammaLut[idx][i] = (unsigned char)(powf(i / 255.0f, g) * 255.0f + 0.5f);
-}
-
-}
-}
-}   // namespace f4m_142453600

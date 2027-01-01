@@ -65,35 +65,6 @@ void hkVdbCommandWriter_dtor(CommandWriter_141a9e020* writer)
 }
 }   // namespace f4m_141a9e020
 
-// @f4 0x141a9e080
-// hkVdbCommandWriter::isOk   hkvdbcommandwriter.cpp:37
-namespace f4m_141a9e090 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
-};
-
-
-void* hkVdbCommandWriter_isOk(Object* apArg1, void* apArg2)
-{
-    apArg1->m20->vf4(apArg2);
-    return apArg2;
-}
-}   // namespace f4m_141a9e090
-
 // @f4 0x141a9e0b0
 // hkVdbCommandWriter::write   hkvdbcommandwriter.cpp:45
 namespace f4m_141a9e0c0 {

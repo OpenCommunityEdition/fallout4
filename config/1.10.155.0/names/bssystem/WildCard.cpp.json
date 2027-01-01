@@ -13,5 +13,12 @@
 "MemoryManager_AutoScrapBuffer_dtor": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "WildCard_MakeString": "?MakeString@WildCard@@YAXPEADPEBD_KI@Z",
 "WildCard_RecMatch": "?RecMatch@WildCard@@YAHPEBD0I@Z"
+},
+"4": {
+"??0AutoScrapBuffer@MemoryManager@f4m_141b46ab0@@QEAA@_K0@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
+"??1AutoScrapBuffer@MemoryManager@f4m_141b46ab0@@QEAA@XZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
+"?MakeString@WildCard@f4m_141b46ab0@@YAXPEADPEBD_KI@Z": "?MakeString@WildCard@@YAXPEADPEBD_KI@Z",
+"?Match@WildCard@f4m_141b46ab0@@YA_NPEBD0I@Z": "?Match@WildCard@@YA_NPEBD0I@Z",
+"?RecMatch@WildCard@f4m_141b46ab0@@YAHPEBD0I@Z": "?RecMatch@WildCard@@YAHPEBD0I@Z"
 }
 }

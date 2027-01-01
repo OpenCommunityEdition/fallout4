@@ -608,69 +608,6 @@ namespace BSResource
 }
 }   // namespace f4m_141b85830
 
-// @f4 0x141b858a0
-// BSResource::`anonymous namespace'::LooseFileStreamBase::~LooseFileStreamBase   bsresourceloosefiles.cpp:248
-namespace f4m_141b858b0 {
-// src: PC_PDB_2019 0x141b858b0
-// BSResource::(anonymous namespace)::LooseFileStreamBase::~LooseFileStreamBase() (BSResource/BSResourceLooseFiles.cpp):
-// closes the file by moving an empty BSSystemFile into it, then destroys the members.
-
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
-
-// src: PC_PDB_2019 (BSSystemFile)
-class BSSystemFile
-{
-public:
-    BSSystemFile();
-    ~BSSystemFile();
-    BSSystemFile& operator=(BSSystemFile&& arFile);
-
-    uint32_t uiError;      // +00
-    uint32_t uiMode;       // +04
-    void* hFile;           // +08
-};
-
-namespace BSSystemFileStreamer
-{
-    // src: PC_PDB_2019 (BSSystemFileStreamer::ID)
-    struct ID
-    {
-        ~ID();
-        uint8_t ucID;
-    };
-}
-
-namespace BSResource
-{
-    namespace
-    {
-        // src: PC_PDB_2019 (BSResource::LooseFileStreamBase)
-        class LooseFileStreamBase
-        {
-        public:
-            ~LooseFileStreamBase();
-
-            BSFixedString strPrefix;            // +00
-            BSFixedString strDirName;           // +08
-            BSFixedString strFileName;          // +10
-            BSSystemFile File;                  // +18
-            BSSystemFileStreamer::ID PathID;    // +28
-        };
-
-        LooseFileStreamBase::~LooseFileStreamBase()
-        {
-            File = BSSystemFile();
-        }
-    }
-}
-}   // namespace f4m_141b858b0
-
 // @f4 0x141b85ba0
 // BSResource::`anonymous namespace'::LooseFileStream::CreateBuffer   bsresourceloosefiles.cpp:837
 namespace f4m_141b85bb0 {

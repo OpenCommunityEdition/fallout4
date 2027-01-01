@@ -3,21 +3,6 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x1428844d0
-// BSFadeNodeCuller::Process   bsfadenodeculler.cpp:33
-namespace f4m_1428844e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void BSFadeNodeCuller_Process(UnkObject* self, void* value) {
-    self->unk18 = value;
-}
-}   // namespace f4m_1428844e0
-
 // @f4 0x142b4e200
 // `dynamic initializer for 'BSFadeNodeCuller::ms_RTTI''   bsfadenodeculler.cpp:26
 namespace f4m_142b4e210 {

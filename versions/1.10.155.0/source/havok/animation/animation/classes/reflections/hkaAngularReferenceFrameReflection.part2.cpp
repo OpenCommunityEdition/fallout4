@@ -5,17 +5,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141e12680
-// hkaAngularReferenceFrame::staticClass   hkaangularreferenceframereflection.cpp:60
-namespace f4m_141e12690 {
-extern unsigned char hkaAngularReferenceFrameClass_f[];
-
-void* hkaAngularReferenceFrame_staticClass()
-{
-    return hkaAngularReferenceFrameClass_f;
-}
-}   // namespace f4m_141e12690
-
 // @f4 0x141e12690
 // finishLoadedObjecthkaAngularReferenceFrame   hkaangularreferenceframereflection.cpp:67
 namespace f4m_141e126a0 {

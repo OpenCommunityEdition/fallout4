@@ -19,13 +19,13 @@ BSSystemFile::ErrorCode BSTranslateFileError(unsigned long adwError) {
 
 void BSAddTrailingSlash(char *apPath, unsigned int auiBufferLen) {
     int c = *apPath;
-    if (c != 0) {
+    if (c) {
         int cp;
         do {
             ++apPath;
             cp = c;
             c = *apPath;
-        } while (c != 0);
+        } while (c);
         if (cp == 92)
             return;
     }

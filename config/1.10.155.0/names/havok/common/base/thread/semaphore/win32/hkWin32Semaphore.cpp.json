@@ -1,12 +1,5 @@
 {
 "2": {
-"??0hkSemaphore@f4m_1418e7290@@QEAA@HHH@Z": "??0hkSemaphore@@QEAA@HHH@Z",
-"??1hkSemaphore@f4m_1418e72c0@@QEAA@XZ": "??1hkSemaphore@@QEAA@XZ",
-"?hkSemaphore_acquire@f4m_1418e72d0@@YAXPEAPEAX@Z": "?acquire@hkSemaphore@@QEAAXXZ",
-"?hkSemaphore_acquire@f4m_1418e7310@@YAXXZ": "?acquire@hkSemaphore@@QEAAXXZ",
-"?hkSemaphore_acquire_2@f4m_1418e7310@@YAXXZ": "?acquire@hkSemaphore@@SAXPEAV1@@Z",
-"?hkSemaphore_release@f4m_1418e7320@@YAXXZ": "?release@hkSemaphore@@QEAAXH@Z",
-"?hkSemaphore_release_2@f4m_1418e7320@@YAXXZ": "?release@hkSemaphore@@SAXPEAV1@H@Z",
-"?release@hkSemaphore@f4m_1418e72f0@@QEAAXH@Z": "?release@hkSemaphore@@QEAAXH@Z"
+"??0hkSemaphore@f4m_1418e7290@@QEAA@HHH@Z": "??0hkSemaphore@@QEAA@HHH@Z"
 }
 }

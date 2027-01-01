@@ -27,59 +27,6 @@ uint64_t * Scaleform_WStringBuffer_ctor(uint64_t *argument1,int64_t *argument2)
 }
 }   // namespace f4m_1422f6960
 
-// @f4 0x1422f69b0
-// Scaleform::WStringBuffer::~WStringBuffer   sf_wstring.cpp:32
-namespace f4m_1422f69c0 {
-extern void* Scaleform_Memory_pGlobalHeap;
-
-struct Vtable_1422f69c0 {
-    void* pad0[12];
-    void (*unk60)(void* self, void* arg);
-};
-
-struct Object_1422f69c0 {
-    void* field00;   
-    uint64_t unk08;
-    void* field10;   
-};
-
-void Scaleform_WStringBuffer_dtor(Object_1422f69c0* self)
-{
-    void* value = self->field00;
-    if (value == self->field10 || value == 0)
-        return;
-
-    void* global = Scaleform_Memory_pGlobalHeap;
-    Vtable_1422f69c0* vtable = *(Vtable_1422f69c0**)global;
-    vtable->unk60(global, value);
-}
-}   // namespace f4m_1422f69c0
-
-// @f4 0x1422f69d0
-// Scaleform::WStringBuffer::operator=   sf_wstring.cpp:66
-namespace f4m_1422f69e0 {
-extern uint64_t Scaleform_SFwcslen(uint64_t);
-extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
-
-uint64_t * Scaleform_WStringBuffer_op_assign(uint64_t *argument1,uint64_t *argument2)
-{
-  uint64_t value1;
-  char value2;
-  int64_t value3;
-
-  value3 = argument2[1];
-  value1 = *argument2;
-  if (value3 == -1) {
-    value3 = Scaleform_SFwcslen((uint64_t)(value1));
-  }
-  value2 = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(value3));
-  if ((value2 != '\0') && (value3 != 0)) {
-    memcpy((void *)(*argument1), (const void *)(value1), (size_t)(value3 * 2 + 2));
-  }
-  return argument1;
-}
-}   // namespace f4m_1422f69e0
-
 // @f4 0x1422f6a40
 // Scaleform::WStringBuffer::operator=   sf_wstring.cpp:72
 namespace f4m_1422f6a50 {
@@ -100,35 +47,6 @@ uint64_t * Scaleform_WStringBuffer_op_assign_2(uint64_t *argument1,uint64_t *arg
   return argument1;
 }
 }   // namespace f4m_1422f6a50
-
-// @f4 0x1422f6ab0
-// Scaleform::WStringBuffer::operator=   sf_wstring.cpp:80
-namespace f4m_1422f6ac0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void Scaleform_UTF8Util_DecodeString(void*, void*, __int64);
-void* Scaleform_UTF8Util_GetLength(void*, __int64);
-unsigned char Scaleform_WStringBuffer_Resize(void*, void*);
-
-void* Scaleform_WStringBuffer_op_assign_3(Object* apArg1, void* apArg2)
-{
-    void* result = Scaleform_UTF8Util_GetLength(apArg2, -1);
-    unsigned char result2 = Scaleform_WStringBuffer_Resize(apArg1, result);
-    if (result2 != 0)
-    {
-        if (result != 0)
-        {
-            Scaleform_UTF8Util_DecodeString(apArg1->m0, apArg2, -1);
-        }
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422f6ac0
 
 // @f4 0x1422f6b10
 // Scaleform::WStringBuffer::operator=   sf_wstring.cpp:88
@@ -239,27 +157,6 @@ void Scaleform_WStringBuffer_SetString(uint64_t *argument1,int64_t argument2,int
   return;
 }
 }   // namespace f4m_1422f6c70
-
-// @f4 0x1422f6cd0
-// Scaleform::WStringBuffer::SetString   sf_wstring.cpp:106
-namespace f4m_1422f6ce0 {
-extern uint64_t Scaleform_SFwcslen(uint64_t);
-extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
-
-void Scaleform_WStringBuffer_SetString_2(uint64_t *argument1,uint64_t argument2,int64_t argument3)
-{
-  char value1;
-
-  if (argument3 == -1) {
-    argument3 = Scaleform_SFwcslen((uint64_t)(argument2));
-  }
-  value1 = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(argument3));
-  if ((value1 != '\0') && (argument3 != 0)) {
-    memcpy((void *)(*argument1), (const void *)(argument2), (size_t)(argument3 * 2 + 2));
-  }
-  return;
-}
-}   // namespace f4m_1422f6ce0
 
 // @f4 0x1422f6d30
 // Scaleform::WStringBuffer::StripTrailingNewLines   sf_wstring.cpp:114

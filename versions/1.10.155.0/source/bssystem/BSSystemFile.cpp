@@ -3,7 +3,7 @@
 BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor() {
 }
 
-void BSSystemFileAsyncFunctor::operator()(BSSystemFile::ErrorCode __formal, unsigned __int64 __formal_) {
+void BSSystemFileAsyncFunctor::operator()(BSSystemFile::ErrorCode, unsigned __int64) {
 }
 
 BSSystemFile::BSSystemFile(const char *apName, BSSystemFile::AccessMode aeAccessMode, BSSystemFile::OpenMode aeOpenMode,
@@ -20,9 +20,13 @@ BSSystemFile::~BSSystemFile() {
 BSSystemFile::ErrorCode BSSystemFile::DoTruncate(unsigned __int64 auiBytes) const {
     unsigned __int64 uiPos;
     BSSystemFile::ErrorCode eResult = const_cast<BSSystemFile *>(this)->DoSeek(-auiBytes, SM_END, uiPos);
-    if (eResult == EC_NONE)
+    if (!eResult)
         eResult = const_cast<BSSystemFile *>(this)->DoSetEndOfFile();
     return eResult;
+}
+
+void BSSystemFile::SetErrorCallback(bool (*apErrorCallback)(const char *, BSSystemFile::FileOperation, int)) {
+    spErrorCallback = apErrorCallback;
 }
 
 void BSSystemFile::Invalidate() {

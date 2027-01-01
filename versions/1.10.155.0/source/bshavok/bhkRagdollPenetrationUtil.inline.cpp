@@ -4,11 +4,14 @@ class __declspec(dllexport) hkaNpRagdollRaycastInterface;
 class __declspec(dllexport) hkaNpRagdollPenetrationDetector;
 class __declspec(dllexport) bhkRagdollPenetrationUtil;
 
+#include <xmmintrin.h>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkphysicssystem.h"
 #include "bshavok/bhkragdollpenetrationutil.h"
+#include "bsmain/bsnodevisitation.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -17,9 +20,6 @@ class __declspec(dllexport) bhkRagdollPenetrationUtil;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/physicsbridge/penetration/hkanpragdollpenetrationdetector.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -28,6 +28,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTArrayHeapAllocator>::ConstructItems<bhkRagdollPenetrationUtil::ConstrainedSystem *const &>(unsigned int, unsigned int, bhkRagdollPenetrationUtil::ConstrainedSystem *const &);
 template unsigned int Find<bhkRagdollPenetrationUtil::ConstrainedSystem *, ArrayEqualFunctor<bhkRagdollPenetrationUtil::ConstrainedSystem *, bhkRagdollPenetrationUtil::ConstrainedSystem *>, BSTObjectArenaScrapAlloc, bhkRagdollPenetrationUtil::ConstrainedSystem *, 32>(BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, 32> const &, bhkRagdollPenetrationUtil::ConstrainedSystem *const &, ArrayEqualFunctor<bhkRagdollPenetrationUtil::ConstrainedSystem *, bhkRagdollPenetrationUtil::ConstrainedSystem *> const &);
 template unsigned int Find<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, bhkRagdollPenetrationUtil::ConstrainedSystem *, 32>(BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, 32> const &, bhkRagdollPenetrationUtil::ConstrainedSystem *const &);
@@ -111,6 +113,7 @@ template int hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::getC
 template int hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::getSize() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+template bool BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, 32>::CopyTo<BSTArrayHeapAllocator>(BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTArrayHeapAllocator> &) const;
+template void BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template void BSTObjectArena<bhkRagdollSystem *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 #endif

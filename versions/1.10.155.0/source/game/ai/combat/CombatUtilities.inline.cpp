@@ -13,6 +13,11 @@ struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) TESObjectWEAP;
 
+#include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -20,18 +25,25 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatpathingrequest.h"
+#include "game/ai/combat/combatutilities.h"
 #include "game/ai/combat/combatutilities.local.h"
 #include "game/ai/detection/detectionstate.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
@@ -39,15 +51,15 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/gameplay/tesshout.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template BGSObjectInstance::operator TESShout *() const;
 template unsigned int BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHandle, float>(BSFastNavmeshEdgeHandle, float);
 template unsigned int BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::Add<CombatMathUtilities::LineSegment, float>(CombatMathUtilities::LineSegment, float);
@@ -97,7 +109,3 @@ template BSTArrayIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>> BSTArray<BST
 template BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float>> BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>> BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float>> BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::end();
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

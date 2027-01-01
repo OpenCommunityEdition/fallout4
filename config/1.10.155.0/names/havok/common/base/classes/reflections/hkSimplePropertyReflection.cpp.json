@@ -6,13 +6,9 @@
 "?hkClass_ctor@f4m_142b00b00@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b00b70@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkSimplePropertyClass_Members@f4m_142b00b00@@3PAEA": "hkSimplePropertyClass_Members",
-"?hkSimplePropertyClass_f@f4m_141de8cb0@@3PAEA": "?hkSimplePropertyClass@@3VhkClass@@B",
 "?hkSimplePropertyClass_f@f4m_142b00b00@@3PAEA": "?hkSimplePropertyClass@@3VhkClass@@B",
 "?hkSimplePropertyValueClass_Members@f4m_142b00b70@@3PAEA": "hkSimplePropertyValueClass_Members",
-"?hkSimplePropertyValueClass_f@f4m_141de8ca0@@3PAEA": "?hkSimplePropertyValueClass@@3VhkClass@@B",
 "?hkSimplePropertyValueClass_f@f4m_142b00b70@@3PAEA": "?hkSimplePropertyValueClass@@3VhkClass@@B",
-"?hkSimplePropertyValue_staticClass@f4m_141de8ca0@@YAPEAXXZ": "?staticClass@hkSimplePropertyValue@@SAAEBVhkClass@@XZ",
-"?hkSimpleProperty_staticClass@f4m_141de8cb0@@YAPEAXXZ": "?staticClass@hkSimpleProperty@@SAAEBVhkClass@@XZ",
 "?init_hkSimplePropertyClass@f4m_142b00b00@@YAXXZ": "`dynamic initializer for 'hkSimplePropertyClass''",
 "?init_hkSimplePropertyValueClass@f4m_142b00b70@@YAXXZ": "`dynamic initializer for 'hkSimplePropertyValueClass''"
 }

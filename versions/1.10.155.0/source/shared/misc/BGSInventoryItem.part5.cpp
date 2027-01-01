@@ -4291,36 +4291,6 @@ Object* BGSInventoryItemEvent_Event_ctor(Object* apThis, Arg1* apArg1, unsigned 
 }
 }   // namespace f4m_1401a89c0
 
-// @f4 0x1401a89f0
-// BGSInventoryItemEvent::RegisterSink   bgsinventoryitem.cpp:1590
-namespace f4m_1401a8a00 {
-struct Object;
-struct Owner;
-Owner* BGSInventoryItemEvent_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void BGSInventoryItemEvent_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(BGSInventoryItemEvent_QEventSource(object), object);
-}
-}   // namespace f4m_1401a8a00
-
-// @f4 0x1401a8a20
-// BGSInventoryItemEvent::UnregisterSink   bgsinventoryitem.cpp:1595
-namespace f4m_1401a8a30 {
-struct Object;
-struct Owner;
-Owner* BGSInventoryItemEvent_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void BGSInventoryItemEvent_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(BGSInventoryItemEvent_QEventSource(object), object);
-}
-}   // namespace f4m_1401a8a30
-
 // @f4 0x1401a8a50
 // BGSInventoryItemEvent::NotifyOfItemStackUpdated   bgsinventoryitem.cpp:1600
 namespace f4m_1401a8a60 {
@@ -4608,40 +4578,6 @@ EventSourceState* BGSInventoryItemEvent_QEventSource()
 }   // namespace f4m_1401a8d90
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x1401a8e30
-// <lambda_fdac44e213411408e37bd8fe4c73f105>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401a8e40 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_fdac44e2_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401a8e40
-
-// @f4 0x1401a8eb0
-// <lambda_062a408e4f2758befa65a96283a32776>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401a8ec0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_062a408e_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401a8ec0
-
 // @f4 0x1401a8f30
 // <lambda_d810e93373cb33b335e9b0d4d117e3ae>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1401a8f40 {
@@ -4658,89 +4594,6 @@ bool lambda_d810e933_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1401a8f40
-
-// @f4 0x1401a8fc0
-// <lambda_b047d18e5c9bef54fd7421e5e4005844>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401a8fd0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_b047d18e_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1401a8fd0
-
-// @f4 0x1401a8fe0
-// <lambda_b047d18e5c9bef54fd7421e5e4005844>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401a8ff0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_b047d18e(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1401a8ff0
-
-// @f4 0x1401a9050
-// <lambda_508a807f5a9b5dd83ae652a509ae10c7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401a9060 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_508a807f_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401a9060
-
-// @f4 0x1401a90a0
-// <lambda_508a807f5a9b5dd83ae652a509ae10c7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401a90b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_508a807f(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401a90b0
 
 // @f4 0x1401a9100
 // <lambda_c3acce027ca7e4292814caa266616af9>::operator()   bsqueuedresourcecollection.h:251
@@ -5485,21 +5338,6 @@ void BGSInventoryItemEvent_EventSource::BSTEventSource_dtor()
 }
 }   // namespace f4m_1401a9e00
 
-// @f4 0x1401aa160
-// GetItemOwnershipFunctor::operator()   bgsinventoryitem.cpp:1180
-namespace f4m_1401aa170 {
-struct FUN_1401aa170_Key;
-void* ExtraDataList_GetOwner(FUN_1401aa170_Key* key);
-
-// Reasoned: looks the key up into the result; returns whether nothing was found.
-int32_t GetItemOwnershipFunctor_op_call(void** result, FUN_1401aa170_Key* key)
-{
-    void* found = ExtraDataList_GetOwner(key);
-    *result = found;
-    return found == NULL;
-}
-}   // namespace f4m_1401aa170
-
 // @f4 0x1401aa190
 // GetStealValueFunctor::operator()   bgsinventoryitem.cpp:1210
 namespace f4m_1401aa1a0 {
@@ -5879,103 +5717,6 @@ void init_InventoryCS()
     atexit_f((void (*)())&destroy_InventoryCS);
 }
 }   // namespace f4m_1429aef40
-
-// @f4 0x1429aefe0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429aeff0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429aeff0
-
-// @f4 0x1429aeff0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429af000 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429af000
-
-// @f4 0x1429af010
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429af020 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429af020
-
-// @f4 0x1429af030
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429af040 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429af040
-
-// @f4 0x1429af050
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429af060 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429af060
-
-// @f4 0x1429af070
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429af080 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d49f4;
-extern "C" float DAT_1458d49f8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d49f4 = v;
-    DAT_1458d49f8 = v;
-}
-}   // namespace f4m_1429af080
-
-// @f4 0x1429af0a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429af0b0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d49e4;
-extern "C" float DAT_1458d49e8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d49e4 = v;
-    DAT_1458d49e8 = v;
-}
-}   // namespace f4m_1429af0b0
 
 // @f4 0x142b595b0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

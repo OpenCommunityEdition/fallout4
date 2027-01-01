@@ -21,10 +21,6 @@
 "?optimizeForSpeed@hknpCompressedMeshShape@f4m_141e13cf0@@QEAAX_N@Z": "?optimizeForSpeed@hknpCompressedMeshShape@@QEAAX_N@Z"
 },
 "3": {
-"?calcAabb@hkAabbUtil@f4m_141e13f10@@YAXAEBVhkTransformf@2@AEBVhkAabb@2@AEAV42@@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
-"?calcAabb@hknpCompressedMeshShape@f4m_141e13f10@@UEBAXAEBVhkTransformf@2@AEAVhkAabb@2@@Z": "?calcAabb@hknpCompressedMeshShape@@UEBAXAEBVhkTransformf@@AEAVhkAabb@@@Z",
-"?calcSize@hknpCompressedMeshShape@f4m_141e13f50@@UEBAHXZ": "?calcSize@hknpCompressedMeshShape@@UEBAHXZ",
-"?getAabb@hknpCompressedMeshShape@f4m_141e13f10@@IEBAAEBVhkAabb@2@XZ": "?getAabb@hknpCompressedMeshShape@@IEBAAEBVhkAabb@@XZ",
 "?target_141e13fb0@f4m_141e13fb0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpCompressedMeshShape@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpCompressedMeshShape_dtor": "??1hknpCompressedMeshShape@@UEAA@XZ"

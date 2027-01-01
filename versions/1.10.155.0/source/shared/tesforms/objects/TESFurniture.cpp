@@ -9,6 +9,7 @@
 
 namespace { extern BGSDefaultObject IsSleepFurnitureKeyword_S; }
 extern NiPointer<PlayerCharacter> pPlayer;
+namespace { extern BGSDefaultObject IgnoreWorkbenchData_DO; }
 
 SettingT<INISettingCollection> bSkipFurnitureMarkerVisualization("bSkipFurnitureMarkerVisualization", false);
 SettingT<INISettingCollection> bShowFurnitureEntryMarker("bShowFurnitureEntryMarkers:AI", true);
@@ -26,6 +27,38 @@ const BGSKeyword *GetSleepKeyword() {
 
 OLD_WorkbenchData::OLD_WorkbenchData() : cType(0), cSkill(0) {}
 
+void TESFurniture::VerifyMarkers(bool abOnModelChanged) {}
+
+bool TESFurniture::CanSitOn() const {
+    return (iFurnFlags & 0x40000000) > 0;
+}
+
+void TESFurniture::SetCanSitOn(bool abVal) {
+    if (abVal)
+        iFurnFlags |= 0x40000000;
+    else
+        iFurnFlags &= ~0x40000000;
+}
+
+bool TESFurniture::CanSleepOn() const {
+    return (iFurnFlags & ~0x7FFFFFFF) > 0;
+}
+
+void TESFurniture::SetCanSleepOn(bool abVal) {
+    if (abVal)
+        iFurnFlags |= 0x80000000;
+    else
+        iFurnFlags &= ~0x80000000;
+}
+
+bool TESFurniture::IsSpecial() const {
+    return (iFurnFlags & 0x20000000) > 0;
+}
+
+bool TESFurniture::QMustExitToTalk() const {
+    return (iFurnFlags & 0x8000000) > 0;
+}
+
 void TESFurniture::SetMustExitToTalk(bool abVal) {
     if (abVal)
         iFurnFlags |= 0x8000000;
@@ -33,7 +66,34 @@ void TESFurniture::SetMustExitToTalk(bool abVal) {
         iFurnFlags &= ~0x8000000;
 }
 
+bool TESFurniture::GetMarkerEnabled(unsigned int aiMarkerIndex) const {
+    bool bResult = false;
+    if (aiMarkerIndex < 22 && (iFurnFlags & (1 << aiMarkerIndex)) != 0)
+        bResult = true;
+    return bResult;
+}
+
+void TESFurniture::SetMarkerEnabled(unsigned int aiMarkerIndex, bool abVal) {
+    if (aiMarkerIndex < 22) {
+        if (abVal)
+            iFurnFlags |= 1 << aiMarkerIndex;
+        else
+            iFurnFlags &= ~(1 << aiMarkerIndex);
+    }
+}
+
+BGSKeyword *TESFurniture::GetIgnoreWorkbenchDataKeyword() {
+    return static_cast<BGSKeyword *>(IgnoreWorkbenchData_DO.QForm());
+}
+
 void TESFurniture::ServeTime(char acButtonPressed) {
     if (acButtonPressed == 1)
         pPlayer->ServePrisonTime();
+}
+
+void TESFurniture::SetDropStaticAvoidNode(bool aFlagValue) {
+    if (aFlagValue)
+        iFurnFlags |= 0x10000000;
+    else
+        iFurnFlags &= ~0x10000000;
 }

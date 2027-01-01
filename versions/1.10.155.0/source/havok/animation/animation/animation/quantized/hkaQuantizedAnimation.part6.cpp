@@ -53,151 +53,6 @@ void hkaQuantizedAnimation::sampleFullPose(hkQsTransformf* bonesOut, float* floa
 }
 }   // namespace f4m_141fab890
 
-// @f4 0x141fab910
-// hkaQuantizedAnimation::sampleFullPose   hkaquantizedanimation.cpp:163
-namespace f4m_141fab920 {
-class hkQsTransformf;
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    const T* data() const { return m_data; }
-    T* data() { return m_data; }
-};
-
-class hkaSkeleton {
-public:
-    char m_pad[0x38];
-    hkArray<hkQsTransformf> m_referencePose;
-    hkArray<float> m_referenceFloats;
-};
-
-class hkaQuantizedAnimation {
-public:
-    char m_pad[0x38];
-    hkArray<unsigned char> m_data;
-    unsigned int m_endian;
-    char m_pad2[4];
-    const hkaSkeleton* m_skeleton;
-
-    static void sampleFullPose(unsigned char const* data, int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, hkQsTransformf const* referencePose, float const* referenceFloats, float time, bool useSlerp, float frameSteppingTolerance);
-
-    // src: PC_PDB_2019 0x141fab920
-    void sampleFullPose(int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, float time, bool useSlerp, float frameSteppingTolerance) const;
-};
-
-void hkaQuantizedAnimation::sampleFullPose(int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, float time, bool useSlerp, float frameSteppingTolerance) const
-{
-    sampleFullPose(m_data.data(), numBones, numFloats, bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, m_skeleton->m_referencePose.data(), m_skeleton->m_referenceFloats.data(), time, useSlerp, frameSteppingTolerance);
-}
-}   // namespace f4m_141fab920
-
-// @f4 0x141fab990
-// hkaQuantizedAnimation::sampleFullPose   hkaquantizedanimation.cpp:169
-namespace f4m_141fab9a0 {
-// src: PC_PDB_2019 0x141fab9a0 (Havok/Animation/Animation/Animation/Quantized/hkaQuantizedAnimation.cpp)
-// hkaQuantizedAnimation::sampleFullPose (member): forwards to the static sampler with this animation's data and the
-// skeleton's reference pose.
-
-typedef unsigned char hkUint8;
-typedef float hkReal;
-
-class hkQsTransformf;
-class hkaAnnotationTrack;
-class hkaAnimatedReferenceFrame;
-
-// src: Havok SDK (hkArray)
-template <class T>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok SDK (hkReferencedObject)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
-
-// src: Havok SDK (hkaSkeleton, fields up to the reference floats)
-class hkaSkeleton : public hkReferencedObject
-{
-public:
-    const char* m_name;                          // +0x10
-    hkArray<short> m_parentIndices;              // +0x18
-    hkArray<void*> m_bones;                      // +0x28
-    hkArray<hkQsTransformf> m_referencePose;     // +0x38
-    hkArray<hkReal> m_referenceFloats;           // +0x48
-};
-
-// src: Havok SDK (hkaAnimation)
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    int m_type;                                         // +0x10
-    hkReal m_duration;                                  // +0x14
-    int m_numberOfTransformTracks;                      // +0x18
-    int m_numberOfFloatTracks;                          // +0x1c
-    hkaAnimatedReferenceFrame* m_extractedMotion;       // +0x20
-    hkArray<hkaAnnotationTrack> m_annotationTracks;     // +0x28
-};
-
-// src: PC_PDB_2019 (hkaQuantizedAnimation)
-class hkaQuantizedAnimation : public hkaAnimation
-{
-public:
-    void sampleFullPose(int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut,
-                        float* floatWeightsOut, hkQsTransformf* bonesScratch0, hkQsTransformf* bonesScratch1,
-                        float* floatsScratch0, float* floatsScratch1, float time, bool useSlerp,
-                        float frameSteppingTolerance) const;
-
-    static void sampleFullPose(const hkUint8* data, int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut,
-                               float* boneWeightsOut, float* floatWeightsOut, const hkQsTransformf* referencePose,
-                               const float* referenceFloats, hkQsTransformf* bonesScratch0, hkQsTransformf* bonesScratch1,
-                               float* floatsScratch0, float* floatsScratch1, float time, bool useSlerp,
-                               float frameSteppingTolerance);
-
-    hkArray<hkUint8> m_data;            // +0x38
-    unsigned int m_endian;              // +0x48
-    const hkaSkeleton* m_skeleton;      // +0x50
-};
-
-void hkaQuantizedAnimation::sampleFullPose(int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut,
-                                           float* boneWeightsOut, float* floatWeightsOut, hkQsTransformf* bonesScratch0,
-                                           hkQsTransformf* bonesScratch1, float* floatsScratch0, float* floatsScratch1,
-                                           float time, bool useSlerp, float frameSteppingTolerance) const
-{
-    sampleFullPose(m_data.m_data, numBones, numFloats, bonesOut, floatsOut, boneWeightsOut, floatWeightsOut,
-                   m_skeleton->m_referencePose.m_data, m_skeleton->m_referenceFloats.m_data, bonesScratch0, bonesScratch1,
-                   floatsScratch0, floatsScratch1, time, useSlerp, frameSteppingTolerance);
-}
-}   // namespace f4m_141fab9a0
-
-// @f4 0x141fac3e0
-// hkaQuantizedAnimation::sampleIndividualTransformTracks   hkaquantizedanimation.cpp:24
-namespace f4m_141fac3f0 {
-// Empty stub: returns immediately without touching any state.
-void hkaQuantizedAnimation_sampleIndividualTransformTracks() {
-}
-}   // namespace f4m_141fac3f0
-
-// @f4 0x141fac3f0
-// hkaQuantizedAnimation::sampleIndividualFloatTracks   hkaquantizedanimation.cpp:29
-namespace f4m_141fac400 {
-// Empty stub: returns immediately without touching any state.
-void hkaQuantizedAnimation_sampleIndividualFloatTracks() {
-}
-}   // namespace f4m_141fac400
-
 // @f4 0x141fac400
 // hkaQuantizedAnimation::getNumOriginalFrames   hkaquantizedanimation.cpp:34
 namespace f4m_141fac410 {
@@ -222,16 +77,6 @@ int hkaQuantizedAnimation_getNumOriginalFrames(Object* apArg1)
     return apArg1->m38->m6;
 }
 }   // namespace f4m_141fac410
-
-// @f4 0x141facf60
-// hkaQuantizedAnimation::getNumDataChunks   hkaquantizedanimation.cpp:612
-namespace f4m_141facf70 {
-// Fixed result: always reports four.
-int hkaQuantizedAnimation_getNumDataChunks()
-{
-    return 4;
-}
-}   // namespace f4m_141facf70
 
 // @f4 0x141facf70
 // hkaQuantizedAnimation::getDataChunks   hkaquantizedanimation.cpp:617
@@ -433,48 +278,6 @@ int hkaQuantizedAnimation::getMaxDecompressionTempBytes() const
 }
 }   // namespace f4m_141fad010
 
-// @f4 0x141fad800
-// hkaQuantizedAnimation::requiresSkeleton   hkaquantizedanimation.cpp:716
-namespace f4m_141fad810 {
-// Constant affirmative answer for the interior-cell world location query.
-bool hkaQuantizedAnimation_requiresSkeleton()
-{
-    return true;
-}
-}   // namespace f4m_141fad810
-
-// @f4 0x141fad810
-// hkaQuantizedAnimation::getSkeleton   hkaquantizedanimation.cpp:721
-namespace f4m_141fad820 {
-struct Record_141fad820
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 value;
-};
-unsigned __int64 hkaQuantizedAnimation_getSkeleton(const Record_141fad820* record)
-{
-    return record->value;
-}
-}   // namespace f4m_141fad820
-
-// @f4 0x141fad820
-// hkaQuantizedAnimation::setSkeleton   hkaquantizedanimation.cpp:726
-namespace f4m_141fad830 {
-class hkaSkeleton;
-class hkaQuantizedAnimation { public: unsigned __int64 prefix[9]; const hkaSkeleton* m_skeleton; virtual void setSkeleton(const hkaSkeleton* skeleton); };
-// src: PC_PDB_2019 0x141fad830
-void hkaQuantizedAnimation::setSkeleton(const hkaSkeleton* skeleton) { m_skeleton = skeleton; }
-}   // namespace f4m_141fad830
-
 // @f4 0x141fad830
 // hkaQuantizedAnimation::sampleStaticScalars   hkaquantizedanimation.cpp:40
 namespace f4m_141fad840 {
@@ -502,36 +305,6 @@ void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const 
         dest[index] = values[valueIndex];
 }
 }   // namespace f4m_141fad840
-
-// @f4 0x141fad8b0
-// hkaQuantizedAnimation::sampleDynamicScalars   hkaquantizedanimation.cpp:69
-namespace f4m_141fad8c0 {
-// src: PC_PDB_2019 0x141fad8c0
-class hkaCompression
-{
-public:
-    static void sampleDynamicScalarsInternal(float* poseOut, int numPoseOut,
-        const unsigned short* elements, const float* minimums, const float* spans,
-        const unsigned short* values, int n);
-};
-
-class hkaQuantizedAnimation
-{
-private:
-    static void sampleDynamicScalars(float* poseOut, int numPoseOut,
-        const unsigned short* elements, const float* minimums, const float* spans,
-        const unsigned short* values, int n);
-};
-
-// src: PC_PDB_2019 0x141fad8c0
-void hkaQuantizedAnimation::sampleDynamicScalars(float* poseOut, int numPoseOut,
-    const unsigned short* elements, const float* minimums, const float* spans,
-    const unsigned short* values, int n)
-{
-    hkaCompression::sampleDynamicScalarsInternal(
-        poseOut, numPoseOut, elements, minimums, spans, values, n);
-}
-}   // namespace f4m_141fad8c0
 
 // @f4 0x141fad8c0
 // hkaQuantizedAnimation::sampleRotations   hkaquantizedanimation.cpp:77

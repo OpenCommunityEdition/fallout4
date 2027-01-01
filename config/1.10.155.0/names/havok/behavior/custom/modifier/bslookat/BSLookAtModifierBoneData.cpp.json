@@ -18,9 +18,6 @@
 "?DAT_143828650@f4m_141f77d50@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
 "?Init@BSLookAtModifierBoneData@f4m_141f77aa0@@QEAAXAEBVhkaSkeleton@2@@Z": "?Init@BSLookAtModifierBoneData@@QEAAXAEBVhkaSkeleton@@@Z",
 "?Reset@BSLookAtModifierBoneData@f4m_141f77aa0@@QEAAXXZ": "?Reset@BSLookAtModifierBoneData@@QEAAXXZ",
-"?Reset@BSLookAtModifierBoneData@f4m_141f77d50@@QEAAXXZ": "?Reset@BSLookAtModifierBoneData@@QEAAXXZ",
-"?hkMath_hkSse_floatHalf@f4m_141f777b0@@3T__m128@@A": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatThree@f4m_141f777b0@@3T__m128@@A": "?hkSse_floatThree@hkMath@@3QBHB",
-"?hkMath_quadReciprocalSquareRoot@f4m_141f777b0@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadReciprocalSquareRoot"
+"?Reset@BSLookAtModifierBoneData@f4m_141f77d50@@QEAAXXZ": "?Reset@BSLookAtModifierBoneData@@QEAAXXZ"
 }
 }

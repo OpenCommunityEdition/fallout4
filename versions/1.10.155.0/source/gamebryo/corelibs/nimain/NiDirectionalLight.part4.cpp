@@ -60,59 +60,6 @@ NiDirectionalLight* NiDirectionalLight_ctor(NiDirectionalLight* light)
 }
 }   // namespace f4m_141bc2d70
 
-// @f4 0x141bc2db0
-// NiDirectionalLight::UpdateWorldData   nidirectionallight.cpp:28
-namespace f4m_141bc2dc0 {
-// Updates the light's world data as any object does, then copies the first row of its world rotation to +0x170.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-class NiUpdateData;
-
-struct NiMatrix3
-{
-    float entry[3][4];
-};
-
-struct NiTransform
-{
-    NiMatrix3 rotate;     // 00
-    NiPoint3 translate;   // 30
-    float scale;          // 3C
-};
-
-// src: RTTI (NiAVObject); world after CommonLibF4 NiAVObject.h
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    void NiAVObject_UpdateWorldData(NiUpdateData* data);   // NiAVObject's UpdateWorldData (src: CommonLibF4 NiAVObject.h, slot 34)
-
-    unsigned char unknown008[0x68];
-    NiTransform world;   // 070
-};
-
-// src: RTTI (NiDirectionalLight; bases NiLight, NiAVObject); its field is named by its offset
-class NiDirectionalLight : public NiAVObject
-{
-public:
-    void NiDirectionalLight_UpdateWorldData(NiUpdateData* data);   // NiDirectionalLight's UpdateWorldData
-
-    unsigned char unknown0B0[0xC0];
-    NiPoint3 unknown170;   // 170
-};
-
-void NiDirectionalLight::NiDirectionalLight_UpdateWorldData(NiUpdateData* data)
-{
-    NiAVObject::NiAVObject_UpdateWorldData(data);
-    unknown170.x = world.rotate.entry[0][0];
-    unknown170.y = world.rotate.entry[0][1];
-    unknown170.z = world.rotate.entry[0][2];
-}
-}   // namespace f4m_141bc2dc0
-
 // @f4 0x141bc2e10
 // NiDirectionalLight::`scalar deleting destructor'
 namespace f4m_141bc2e20 {

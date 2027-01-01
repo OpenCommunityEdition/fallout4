@@ -54,29 +54,6 @@ struct Blk40 { __m128 a, b; uint32_t c; uint32_t pad[3]; __m128 d; };
 Blk40* CopyVectorBlock_140283630(Blk40* dst, const Blk40* src) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&src->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&src->b)); dst->c = src->c; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&src->d)); return dst; }
 }   // namespace f4m_140283630
 
-// @f4 0x140283650
-// PlayerControlsMovementData::operator=   movementhandleragentplayercontrols.cpp:48
-namespace f4m_140283660 {
-struct FUN_140283660_Struct {
-    __m128 unk00;
-    __m128 unk10;
-    uint32_t unk20;
-    uint8_t unk24[0x0c];
-    __m128 unk30;
-};
-
-extern "C" FUN_140283660_Struct* PlayerControlsMovementData_op_assign(FUN_140283660_Struct* self, FUN_140283660_Struct* src) {
-    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk00));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v0);
-    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk10));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v1);
-    self->unk20 = src->unk20;
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk30));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v2);
-    return self;
-}
-}   // namespace f4m_140283660
-
 // @f4 0x140283680
 // PlayerControlsMovementData::Clear   movementhandleragentplayercontrols.cpp:54
 namespace f4m_140283690 {
@@ -109,94 +86,6 @@ void Frame_140283690::PlayerControlsMovementData_Clear() {
     c = NiPoint3_ZERO;
 }
 }   // namespace f4m_140283690
-
-// @f4 0x140283710
-// MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls   movementhandleragentplayercontrols.cpp:120
-namespace f4m_140283720 {
-class __declspec(novtable) MovementAgent {
-public:
-    virtual void Update() = 0;
-private:
-    unsigned char state[0x10];
-};
-
-class __declspec(novtable) IMovementHandlerAgent {
-public:
-    virtual void Handle() = 0;
-};
-
-class __declspec(novtable) IMovementSetPlayerControls {
-public:
-    virtual void SetControls() = 0;
-};
-
-class __declspec(novtable) IMovementQueryDesiredDeltas {
-public:
-    virtual void QueryDeltas() = 0;
-};
-
-class __declspec(novtable) IMovementTweenerAgent {
-public:
-    virtual void Tween() = 0;
-};
-
-class __declspec(novtable) HandlerBase_FUN_1424e8480
-    : public MovementAgent, public IMovementHandlerAgent, public IMovementSetPlayerControls,
-      public IMovementQueryDesiredDeltas, public IMovementTweenerAgent {
-public:
-    HandlerBase_FUN_1424e8480() throw();
-};
-
-struct BSSpinLock_FUN_141b10910 : BSSpinLock {
-    BSSpinLock_FUN_141b10910() throw();
-};
-
-struct Slots_140283720 {
-    Slots_140283720() throw() : slot38(0), slot40(0), slot48(0), slot50(0), slot58(0) {}
-    void* slot38;
-    void* slot40;
-    void* slot48;
-    void* slot50;
-    void* slot58;
-};
-
-extern const float DAT_1436decb8, DAT_1436decd0;
-
-class MovementHandlerAgentPlayerControls : public HandlerBase_FUN_1424e8480 { // src: named vtables
-public:
-    MovementHandlerAgentPlayerControls();
-    virtual void Update();
-    virtual void Handle();
-    virtual void SetControls();
-    virtual void QueryDeltas();
-    virtual void Tween();
-
-private:
-    Slots_140283720 slots;
-    BSSpinLock_FUN_141b10910 lock;
-    void* pointer68;
-    uint8_t flag70;
-    float scale74;
-    float zero78;
-    float zero7c;
-    float zero80;
-    float value84;
-    float value88;
-    uint16_t word8c;
-};
-
-MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls() {
-    pointer68 = 0;
-    flag70 = 0;
-    scale74 = 1.0f;
-    zero78 = 0.0f;
-    zero7c = 0.0f;
-    zero80 = 0.0f;
-    value84 = DAT_1436decb8;
-    value88 = DAT_1436decd0;
-    word8c = 0;
-}
-}   // namespace f4m_140283720
 
 // @f4 0x1402837d0
 // MovementHandlerAgentPlayerControls::~MovementHandlerAgentPlayerControls   movementhandleragentplayercontrols.cpp:126
@@ -283,32 +172,6 @@ extern "C" void MovementHandlerAgentPlayerControls_RegisterWithController(Obj_14
     vtbl2->func08(p, &IMovementQueryDesiredDeltas_TypeString, self->unk28);
 }
 }   // namespace f4m_1402838a0
-
-// @f4 0x1402838e0
-// MovementHandlerAgentPlayerControls::UnregisterWithController   movementhandleragentplayercontrols.cpp:150
-namespace f4m_1402838f0 {
-extern "C" void* IMovementSetPlayerControls_TypeString;
-extern "C" void* IMovementQueryDesiredDeltas_TypeString;
-
-struct FUN_1402838f0_Obj {
-    uint64_t unk00[11];
-    void* unk58;
-};
-
-extern "C" void MovementHandlerAgentPlayerControls_UnregisterWithController(FUN_1402838f0_Obj* self)
-{
-    void* p = self->unk58;
-    if (p != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(p);
-        typedef void (*Fn)(void*, void*);
-        reinterpret_cast<Fn>(vtable[4])(p, &IMovementSetPlayerControls_TypeString);
-        void* q = self->unk58;
-        void** vtable2 = *reinterpret_cast<void***>(q);
-        reinterpret_cast<Fn>(vtable2[4])(q, &IMovementQueryDesiredDeltas_TypeString);
-        self->unk58 = nullptr;
-    }
-}
-}   // namespace f4m_1402838f0
 
 // @f4 0x140283930
 // MovementHandlerAgentPlayerControls::Activate   movementhandleragentplayercontrols.cpp:167
@@ -408,74 +271,6 @@ void MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls_Init
     MovementHandlerAgentPlayerControls_CheckIdleState();
 }
 }   // namespace f4m_1402839c0
-
-// @f4 0x140283a10
-// MovementHandlerAgentPlayerControls::GetAgentType   movementhandleragentplayercontrols.cpp:191
-namespace f4m_140283a20 {
-extern int DAT_1458e1b38;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentPlayerControls_GetAgentType()
-{
-    if ((DAT_1458e1b38 & 1) == 0)
-    {
-        DAT_1458e1b38 = DAT_1458e1b38 | 1;
-        BSFixedString_ctor(typeString_f, "Player Controls");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_140283a20
-
-// @f4 0x140283a70
-// MovementHandlerAgentPlayerControls::QClassAgentType   movementhandleragentplayercontrols.cpp:199
-namespace f4m_140283a80 {
-extern int DAT_1458e1b38;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentPlayerControls_QClassAgentType()
-{
-    if ((DAT_1458e1b38 & 1) == 0)
-    {
-        DAT_1458e1b38 = DAT_1458e1b38 | 1;
-        BSFixedString_ctor(typeString_f, "Player Controls");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_140283a80
-
-// @f4 0x140283ad0
-// MovementHandlerAgentPlayerControls::GetAgentSaveType   movementhandleragentplayercontrols.cpp:208
-namespace f4m_140283ae0 {
-// MovementHandlerAgentPlayerControls, virtual slot 2 (RTTI): returns a fixed flag byte.
-unsigned char MovementHandlerAgentPlayerControls_GetAgentSaveType()
-{
-    return 0x80;
-}
-}   // namespace f4m_140283ae0
-
-// @f4 0x140283ae0
-// MovementHandlerAgentPlayerControls::QClassAgentSaveType   movementhandleragentplayercontrols.cpp:216
-namespace f4m_140283af0 {
-// MovementHandlerAgentPlayerControls_QClassAgentSaveType: 3 bytes.
-unsigned char MovementHandlerAgentPlayerControls_QClassAgentSaveType() { return 0x80; }
-}   // namespace f4m_140283af0
-
-// @f4 0x1402845a0
-// MovementHandlerAgentPlayerControls::UpdateLargeDelta   movementhandleragentplayercontrols.cpp:582
-namespace f4m_1402845b0 {
-// Does nothing (an empty override or callback).
-void MovementHandlerAgentPlayerControls_UpdateLargeDelta()
-{
-}
-}   // namespace f4m_1402845b0
 
 // @f4 0x1402845b0
 // MovementHandlerAgentPlayerControls::SaveGame   movementhandleragentplayercontrols.cpp:605
@@ -754,31 +549,6 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *result) {
 }
 }   // namespace f4m_140284720
 
-// @f4 0x140284750
-// MovementHandlerAgentPlayerControls::GetDesiredAngle   movementhandleragentplayercontrols.cpp:663
-namespace f4m_140284760 {
-struct Arg1;
-
-struct Arg1
-{
-	float f0;
-	float f4;
-	float f8;
-};
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, Arg1* apArg1)
-{
-	apArg1->f0 = NiPoint3_ZERO;
-	apArg1->f4 = DAT_145c08da4;
-	float v0 = DAT_145c08da8;
-	apArg1->f8 = v0;
-}
-}   // namespace f4m_140284760
-
 // @f4 0x140284ca0
 // MovementHandlerAgentPlayerControls::CheckIdleState   movementhandleragentplayercontrols.cpp:670
 namespace f4m_140284cb0 {
@@ -976,42 +746,6 @@ IdleSelectionMovementData* __fastcall IdleSelectionMovementData_ctor(IdleSelecti
 }
 }   // namespace f4m_140285250
 
-// @f4 0x140285870
-// MovementHandlerAgentPlayerControls::`scalar deleting destructor'
-namespace f4m_140285880 {
-// src: RTTI (??_7MovementHandlerAgentPlayerControls@@6B@), virtual function slot 0:
-// the deleting destructor of MovementHandlerAgentPlayerControls. It releases the
-// controller's engine side through the agent base, then, when asked to, detaches
-// the object from the manager that owns it before reporting it as freed.
-class MovementHandlerAgentPlayerControls {
-public:
-    MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls_scalar_deleting_destructor(int flags);
-};
-
-// The manager that owns the controller, and the state word of its one-time setup.
-extern char DAT_1438cc980[];
-extern int32_t DAT_1438cce00;
-
-// Tears down the agent half of the controller (vtable and owned members).
-void MovementHandlerAgentPlayerControls_dtor(void* self);
-// Takes the manager's setup guard once before it is used.
-void MemoryManager_UpdateInitState(void* manager, int32_t* guardState);
-// Detaches an object from the manager.
-void MemoryManager_Deallocate(void* manager, void* object, bool remove);
-
-MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls_scalar_deleting_destructor(int flags)
-{
-    MovementHandlerAgentPlayerControls_dtor(this);
-    if ((flags & 1) != 0) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140285880
-
 // @f4 0x1429beb90
 // `dynamic initializer for 'IMovementPlayerControls::TypeString''   movementhandleragentplayercontrols.cpp:35
 namespace f4m_1429beba0 {
@@ -1109,14 +843,3 @@ void destroy_autoRegisterMovementHandlerAgentPlayerControls()
     DAT_1458e1b28 = &DAT_142c69048;
 }
 }   // namespace f4m_142b61960
-
-// @f4 0x142b61ae0
-// `MovementHandlerAgentPlayerControls::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142b61af0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142b61af0

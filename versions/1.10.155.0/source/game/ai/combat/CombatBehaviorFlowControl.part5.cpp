@@ -13,30 +13,6 @@
 #include "Setting.h"
 #include "NiRefObject.h"
 
-// @f4 0x1410c3670
-// CombatBehaviorSequence::Enter   combatbehaviorflowcontrol.cpp:22
-namespace f4m_1410c3680 {
-// src: PDB 1.10.155 (CombatBehaviorSequence : CombatBehaviorNode)
-struct CombatBehaviorSequence
-{
-    unsigned int uiCurrentChild;
-
-    void Enter();
-};
-
-struct CombatBehaviorThread;
-
-// Per-thread current combat behavior thread.
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-extern void __fastcall CombatBehaviorThread_Descend(CombatBehaviorThread* thread, unsigned int childIndex);
-
-void __fastcall CombatBehaviorSequence::Enter() // src: PDB 1.10.155
-{
-    CombatBehaviorThread_Descend(CombatBehaviorController_pCurrentThread, this->uiCurrentChild);
-}
-}   // namespace f4m_1410c3680
-
 // @f4 0x1410c36a0
 // CombatBehaviorSequence::Update   combatbehaviorflowcontrol.cpp:28
 namespace f4m_1410c36b0 {
@@ -87,33 +63,6 @@ void CombatBehaviorSequence::Update()
 }
 }   // namespace f4m_1410c36b0
 
-// @f4 0x1410c37a0
-// CombatBehaviorSequence::LoadGame   combatbehaviorflowcontrol.cpp:54
-namespace f4m_1410c37b0 {
-extern __declspec(thread) uint32_t CombatBehaviorController_pCurrentThread;
-extern void BGSLoadGameBuffer_LoadStringA(uint64_t, uint64_t);
-extern uint32_t CombatBehaviorTreeNode_FindChildIndex(uint64_t, uint64_t);
-extern void BSFixedString_ctor(uint64_t);
-extern void BSFixedString_dtor(uint64_t);
-
-void CombatBehaviorSequence_LoadGame(uint32_t *argument1,uint64_t argument2)
-{
-  uint64_t value1;
-  uint32_t value2;
-  uint8_t buffer8 [8];
-
-  value1 = *(uint64_t *)
-           (*(int64_t *)
-             &CombatBehaviorController_pCurrentThread + 0x138);
-  BSFixedString_ctor((uint64_t)(buffer8));
-  BGSLoadGameBuffer_LoadStringA((uint64_t)(argument2), (uint64_t)(buffer8));
-  value2 = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
-  *argument1 = value2;
-  BSFixedString_dtor((uint64_t)(buffer8));
-  return;
-}
-}   // namespace f4m_1410c37b0
-
 // @f4 0x1410c3820
 // ChildSelectorBase::ValidateChildren   combatbehaviorflowcontrol.cpp:69
 namespace f4m_1410c3830 {
@@ -154,28 +103,6 @@ bool Owner_1410c3830::ChildSelectorBase_ValidateChildren(const uint64_t* key)
     return result;
 }
 }   // namespace f4m_1410c3830
-
-// @f4 0x1410c38a0
-// NextChildSelector::SelectChild   combatbehaviorflowcontrol.cpp:89
-namespace f4m_1410c38b0 {
-struct FUN_1410c38b0_Array
-{
-    uint8_t  unk00[0x20];
-    uint32_t size; // 0x20
-};
-
-// Reasoned: the index after i, or -1 at the end (the iterator itself is not used).
-struct FUN_1410c38b0_Iterator
-{
-    uint32_t NextChildSelector_SelectChild(const FUN_1410c38b0_Array* array, uint32_t index) const;
-};
-
-uint32_t FUN_1410c38b0_Iterator::NextChildSelector_SelectChild(const FUN_1410c38b0_Array* array, uint32_t index) const
-{
-    uint32_t next = index + 1;
-    return next >= array->size ? 0xFFFFFFFF : next;
-}
-}   // namespace f4m_1410c38b0
 
 // @f4 0x1410c38c0
 // PriorityChildSelector::SelectChild   combatbehaviorflowcontrol.cpp:102
@@ -224,19 +151,6 @@ int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigne
 }
 }   // namespace f4m_1410c38d0
 
-// @f4 0x1410c3930
-// PriorityChildSelector::Validate   combatbehaviorflowcontrol.cpp:131
-namespace f4m_1410c3940 {
-extern "C" void* CombatBehaviorTreeValueNode_GetClassType(void* param);
-extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
-
-void PriorityChildSelector_Validate(void* param)
-{
-    void* result = CombatBehaviorTreeValueNode_GetClassType(param);
-    ChildSelectorBase_ValidateChildren(param, result);
-}
-}   // namespace f4m_1410c3940
-
 // @f4 0x1410c3ae0
 // RandomChanceChildSelector::SaveGame   combatbehaviorflowcontrol.cpp:172
 namespace f4m_1410c3af0 {
@@ -263,30 +177,6 @@ extern "C" void RandomChanceChildSelector_SaveGame(uint32_t* value, Buffer_1402a
 }
 }   // namespace f4m_1410c3af0
 
-// @f4 0x1410c3b30
-// RandomChanceChildSelector::LoadGame   combatbehaviorflowcontrol.cpp:179
-namespace f4m_1410c3b40 {
-void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
-
-void RandomChanceChildSelector_LoadGame(void* apArg1, void* apArg2)
-{
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, apArg1, 4, 4);
-}
-}   // namespace f4m_1410c3b40
-
-// @f4 0x1410c3b50
-// RandomChanceChildSelector::Validate   combatbehaviorflowcontrol.cpp:187
-namespace f4m_1410c3b60 {
-extern "C" void* CombatBehaviorTreeValueNode_GetClassType_2(void* param);
-extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
-
-void RandomChanceChildSelector_Validate(void* param)
-{
-    void* result = CombatBehaviorTreeValueNode_GetClassType_2(param);
-    ChildSelectorBase_ValidateChildren(param, result);
-}
-}   // namespace f4m_1410c3b60
-
 // @f4 0x1410c3d60
 // WeightedRandomChildSelector::SaveGame   combatbehaviorflowcontrol.cpp:242
 namespace f4m_1410c3d70 {
@@ -312,30 +202,6 @@ void WeightedRandomChildSelector_SaveGame(const uint32_t* value, ByteWriter_1410
     writer->size = newSize;
 }
 }   // namespace f4m_1410c3d70
-
-// @f4 0x1410c3db0
-// WeightedRandomChildSelector::LoadGame   combatbehaviorflowcontrol.cpp:249
-namespace f4m_1410c3dc0 {
-void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
-
-void WeightedRandomChildSelector_LoadGame(void* apArg1, void* apArg2)
-{
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, apArg1, 4, 4);
-}
-}   // namespace f4m_1410c3dc0
-
-// @f4 0x1410c3dd0
-// WeightedRandomChildSelector::Validate   combatbehaviorflowcontrol.cpp:257
-namespace f4m_1410c3de0 {
-extern "C" void* CombatBehaviorTreeValueNode_GetClassType_2(void* param);
-extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
-
-void WeightedRandomChildSelector_Validate(void* param)
-{
-    void* result = CombatBehaviorTreeValueNode_GetClassType_2(param);
-    ChildSelectorBase_ValidateChildren(param, result);
-}
-}   // namespace f4m_1410c3de0
 
 // @f4 0x1410c3e00
 // ValueChildSelector::SelectChild   combatbehaviorflowcontrol.cpp:267
@@ -482,21 +348,6 @@ unsigned int ConditionalChildSelector::SelectChild(CombatBehaviorTreeNode const*
 }
 }   // namespace f4m_1410c3f50
 
-// @f4 0x1410c3fa0
-// ConditionalChildSelector::Validate   combatbehaviorflowcontrol.cpp:336
-namespace f4m_1410c3fb0 {
-struct BehaviorNodeGroup;
-struct FixedString;
-
-const FixedString* CombatBehaviorTreeValueNode_GetClassType();
-bool ChildSelectorBase_ValidateChildren(const BehaviorNodeGroup* group, const FixedString* nodeType);
-
-bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* group)
-{
-    return ChildSelectorBase_ValidateChildren(group, CombatBehaviorTreeValueNode_GetClassType());
-}
-}   // namespace f4m_1410c3fb0
-
 // @f4 0x1410c3fd0
 // IndexChildSelector::SelectChild   combatbehaviorflowcontrol.cpp:345
 namespace f4m_1410c3fe0 {
@@ -635,55 +486,6 @@ bool RandomChoiceChildSelector_Validate(Object* object)
     return result;
 }
 }   // namespace f4m_1410c4080
-
-// @f4 0x1410c40d0
-// CombatBehaviorLoop::Update   combatbehaviorflowcontrol.cpp:407
-namespace f4m_1410c40e0 {
-// src: PC_PDB_2019 0x1410c40e0 (declaration types; members are read and written at byte offsets)
-
-class CombatBehaviorTreeNode1410c40e0 {
-public:
-    uint8_t unk00[0x10];
-    BSTArrayHeapAllocator childAllocator;  // 10
-    BSTArrayBase children;                 // 20: child count
-};
-
-class CombatBehaviorThread {
-public:
-    enum { kAscending = 1 };
-
-    void Ascend();
-    void Descend(uint32_t childIndex);
-
-    uint8_t unk000[0x138];
-    CombatBehaviorTreeNode1410c40e0* currentNode;  // 138
-    uint8_t unk140[0x148 - 0x140];
-    uint32_t state;  // 148
-};
-
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // the combat behavior thread running on this thread
-
-class CombatBehaviorLoop {
-public:
-    void Update();
-
-    uint32_t childIndex;  // 00
-};
-
-void CombatBehaviorLoop::Update()
-{
-    if (CombatBehaviorController_pCurrentThread->state == CombatBehaviorThread::kAscending) {
-        CombatBehaviorController_pCurrentThread->Ascend();
-        return;
-    }
-    ++childIndex;
-    uint32_t childCount = CombatBehaviorController_pCurrentThread->currentNode->children.size;
-    if (childCount && childIndex >= childCount) {
-        childIndex %= childCount;
-    }
-    CombatBehaviorController_pCurrentThread->Descend(childIndex);
-}
-}   // namespace f4m_1410c40e0
 
 // @f4 0x1410c4140
 // CombatBehaviorParallel::~CombatBehaviorParallel   combatbehaviorflowcontrol.cpp:421
@@ -970,51 +772,6 @@ void CombatBehaviorParallel::Abort() {
 }
 }   // namespace f4m_1410c4520
 
-// @f4 0x1410c46c0
-// CombatBehaviorParallel::SaveGame   combatbehaviorflowcontrol.cpp:533
-namespace f4m_1410c46d0 {
-// CombatBehaviorParallel::SaveGame — reconstructed from the target's layout.
-
-class BGSSaveFormBuffer {
-};
-
-class BGSSaveGameBuffer : public BGSSaveFormBuffer {
-public:
-    void SaveVariableSizedValue(unsigned int value);
-};
-
-template <class T>
-class CombatFlagsT {
-public:
-    void SaveGame(BGSSaveGameBuffer* buffer) const;
-};
-
-class CombatBehaviorThread {
-public:
-    static void Save(BGSSaveFormBuffer* buffer, CombatBehaviorThread* thread);
-};
-
-class CombatBehaviorParallel {
-public:
-    CombatBehaviorThread** threads;
-    unsigned __int64 field08;
-    unsigned int count;
-    unsigned int field14;
-    CombatFlagsT<int> flags;
-
-    void CombatBehaviorParallel_SaveGame(BGSSaveGameBuffer* buffer);
-};
-
-void CombatBehaviorParallel::CombatBehaviorParallel_SaveGame(BGSSaveGameBuffer* buffer) {
-    flags.SaveGame(buffer);
-    unsigned int n = this ? count : 0;
-    buffer->SaveVariableSizedValue(n);
-    for (unsigned int i = 0; i < n; ++i) {
-        CombatBehaviorThread::Save(buffer, threads[i]);
-    }
-}
-}   // namespace f4m_1410c46d0
-
 // @f4 0x1410c4740
 // CombatBehaviorParallel::LoadGame   combatbehaviorflowcontrol.cpp:546
 namespace f4m_1410c4750 {
@@ -1198,32 +955,6 @@ extern "C" void CombatBehaviorSpawnParallel_SaveGame(Cls_1410c4960* self, Buf_14
 }
 }   // namespace f4m_1410c4960
 
-// @f4 0x1410c49b0
-// CombatBehaviorSpawnParallel::LoadGame   combatbehaviorflowcontrol.cpp:592
-namespace f4m_1410c49c0 {
-struct Object;
-
-struct Member20_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x20];
-	Member20_Object k20;
-};
-
-void CombatBehaviorParallel_LoadGame();
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-
-void CombatBehaviorSpawnParallel_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	CombatBehaviorParallel_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k20, 4, 4);
-}
-}   // namespace f4m_1410c49c0
-
 // @f4 0x1410c49f0
 // CombatBehaviorDynamicConditionalNode::CombatBehaviorDynamicConditionalNode   combatbehaviorflowcontrol.cpp:602
 namespace f4m_1410c4a00 {
@@ -1247,31 +978,6 @@ Object* CombatBehaviorDynamicConditionalNode_ctor(Object* apThis, float afArg1)
 	return apThis;
 }
 }   // namespace f4m_1410c4a00
-
-// @f4 0x1410c4a20
-// CombatBehaviorDynamicConditionalNode::~CombatBehaviorDynamicConditionalNode   combatbehaviorflowcontrol.cpp:607
-namespace f4m_1410c4a30 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-
-void CombatBehaviorThread_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void CombatBehaviorDynamicConditionalNode_dtor(void* apArg1)
-{
-    void* arg1 = *(void**)apArg1;
-    if (arg1 != 0)
-    {
-        CombatBehaviorThread_dtor(arg1);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, arg1, 0);
-    }
-}
-}   // namespace f4m_1410c4a30
 
 // @f4 0x1410c4a80
 // CombatBehaviorDynamicConditionalNode::Enter   combatbehaviorflowcontrol.cpp:613
@@ -1448,25 +1154,6 @@ void CombatBehaviorDynamicConditionalNode::Abort() {
 }
 }   // namespace f4m_1410c4c10
 
-// @f4 0x1410c4c70
-// CombatBehaviorDynamicConditionalNode::SaveGame   combatbehaviorflowcontrol.cpp:672
-namespace f4m_1410c4c80 {
-extern "C" {
-    void AITimer_SaveGame(void* param);
-    void CombatBehaviorThread_Save(void* param1, void* param2);
-}
-
-void CombatBehaviorDynamicConditionalNode_SaveGame(void* param_rcx, void* param_rdx) {
-    void* param_rbx = param_rcx;
-    void* param_rdi = param_rdx;
-
-    AITimer_SaveGame((uint8_t*)param_rcx + 0x8);
-
-    void* arg_rdx = *(void**)((uint8_t*)param_rbx);
-    CombatBehaviorThread_Save(param_rdi, arg_rdx);
-}
-}   // namespace f4m_1410c4c80
-
 // @f4 0x1410c4cb0
 // CombatBehaviorDynamicConditionalNode::LoadGame   combatbehaviorflowcontrol.cpp:683
 namespace f4m_1410c4cc0 {
@@ -1599,32 +1286,6 @@ void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* buffer)
 }
 }   // namespace f4m_1410c4f10
 
-// @f4 0x1410c4f70
-// CombatBehaviorRepeat::LoadGame   combatbehaviorflowcontrol.cpp:756
-namespace f4m_1410c4f80 {
-struct Stream_1410c4f80;
-
-void CombatFlagsT_LoadGame(void* self, Stream_1410c4f80* stream);
-void BGSLoadGameBuffer_LoadDataEndian(Stream_1410c4f80* stream, void* data, uint32_t size, uint32_t count);
-void AITimer_LoadGame(void* self, Stream_1410c4f80* stream);
-
-struct Record_1410c4f80
-{
-    uint32_t pad00;
-    uint32_t value;             // 0x04
-    char sub[8];                // 0x08
-
-    void CombatBehaviorRepeat_LoadGame(Stream_1410c4f80* stream);
-};
-
-void Record_1410c4f80::CombatBehaviorRepeat_LoadGame(Stream_1410c4f80* stream)
-{
-    CombatFlagsT_LoadGame(this, stream);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &value, 4, 4);
-    AITimer_LoadGame(sub, stream);
-}
-}   // namespace f4m_1410c4f80
-
 // @f4 0x1410c4fc0
 // CombatBehaviorWaitForCondition::Update   combatbehaviorflowcontrol.cpp:777
 namespace f4m_1410c4fd0 {
@@ -1661,33 +1322,6 @@ void CombatBehaviorWaitForCondition_Update()
 }
 }   // namespace f4m_1410c4fd0
 
-// @f4 0x1410c5010
-// CombatBehaviorWaitForCondition::Validate   combatbehaviorflowcontrol.cpp:787
-namespace f4m_1410c5020 {
-extern "C" void* CombatBehaviorTreeValueNode_GetClassType(void* self);
-
-struct Self
-{
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual void V5();
-    virtual void V6();
-    virtual void V7();
-    virtual void V8();
-    virtual void* V9();
-};
-
-bool CombatBehaviorWaitForCondition_Validate(Self* self)
-{
-    void** p = (void**)CombatBehaviorTreeValueNode_GetClassType(self);
-    void** r = (void**)self->V9();
-    return *r == *p;
-}
-}   // namespace f4m_1410c5020
-
 // @f4 0x1410c5050
 // CombatBehaviorIdle::CombatBehaviorIdle   combatbehaviorflowcontrol.cpp:795
 namespace f4m_1410c5060 {
@@ -1715,54 +1349,6 @@ Range* Range::CombatBehaviorIdle_ctor(float maximumValue)
 }
 }   // namespace f4m_1410c5060
 
-// @f4 0x1410c5080
-// CombatBehaviorIdle::Update   combatbehaviorflowcontrol.cpp:801
-namespace f4m_1410c5090 {
-struct CombatBehaviorThread;
-
-extern float AITimer_fTimer;
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);
-
-struct TimerState_1410c5090
-{
-    float startTime;   
-    float duration;    
-};
-
-void CombatBehaviorIdle_Update(TimerState_1410c5090* timer)
-{
-    float remaining = AITimer_fTimer - timer->startTime;
-    if (remaining >= timer->duration)
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
-}
-}   // namespace f4m_1410c5090
-
-// @f4 0x1410c50c0
-// CombatBehaviorIdle::SaveGame   combatbehaviorflowcontrol.cpp:809
-namespace f4m_1410c50d0 {
-void AITimer_SaveGame();
-
-void CombatBehaviorIdle_SaveGame(void)
-{
-    AITimer_SaveGame();
-    return;
-}
-}   // namespace f4m_1410c50d0
-
-// @f4 0x1410c50d0
-// CombatBehaviorIdle::LoadGame   combatbehaviorflowcontrol.cpp:818
-namespace f4m_1410c50e0 {
-void AITimer_LoadGame();
-
-void CombatBehaviorIdle_LoadGame(void)
-{
-    AITimer_LoadGame();
-    return;
-}
-}   // namespace f4m_1410c50e0
-
 // @f4 0x1410c50e0
 // CombatBehaviorPause::Enter   combatbehaviorflowcontrol.cpp:837
 namespace f4m_1410c50f0 {
@@ -1778,128 +1364,6 @@ void CombatBehaviorPause_Enter(void)
   return;
 }
 }   // namespace f4m_1410c50f0
-
-// @f4 0x1410c5110
-// <lambda_dc8d0307a5191b2745deb7626e22f91e>::<lambda_dc8d0307a5191b2745deb7626e22f91e>   bsqueuedresourcecollection.h:216
-namespace f4m_1410c5120 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_dc8d0307_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1410c5120
-
-// @f4 0x1410c5120
-// <lambda_dc8d0307a5191b2745deb7626e22f91e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1410c5130 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_dc8d0307_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1410c5130
-
-// @f4 0x1410c51a0
-// <lambda_a92025805d1ce94d91e197b4fc88b5cc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1410c51b0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_a9202580_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1410c51b0
-
-// @f4 0x1410c5230
-// <lambda_1833a05d05288aa44c625302b5ff6c35>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1410c5240 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1833a05d_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1410c5240
-
-// @f4 0x1410c5250
-// <lambda_1833a05d05288aa44c625302b5ff6c35>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1410c5260 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_1833a05d(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1410c5260
-
-// @f4 0x1410c52a0
-// <lambda_502f50f1bbb8d7d1dda0dd98a3df7cc3>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1410c52b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_502f50f1_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1410c52b0
-
-// @f4 0x1410c52f0
-// <lambda_502f50f1bbb8d7d1dda0dd98a3df7cc3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1410c5300 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_502f50f1(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1410c5300
 
 // @f4 0x142abbb40
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -1933,125 +1397,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142abbb80
-
-// @f4 0x142abbb90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142abbba0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142abbba0
-
-// @f4 0x142abbba0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142abbbb0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142abbbb0
-
-// @f4 0x142abbbf0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142abbc00 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142abbc00
-
-// @f4 0x142abbc00
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142abbc10 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142abbc10
-
-// @f4 0x142abbc20
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142abbc30 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142abbc30
-
-// @f4 0x142abbc40
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142abbc50 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142abbc50
-
-// @f4 0x142abbc60
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142abbc70 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-// Copies one float setting into its dependent global
-// src: reasoned name (static initializer)
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142abbc70
-
-// @f4 0x142abbc80
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142abbc90 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad88d4;
-extern float DAT_145ad88d8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad88d4 = fBS2HkScaleSC_f;
-	DAT_145ad88d8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142abbc90
-
-// @f4 0x142abbcb0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142abbcc0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad88c4;
-extern float DAT_145ad88c8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad88c4 = fHk2BSScaleSC;
-	DAT_145ad88c8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142abbcc0
 
 // @f4 0x142beb3c0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -2089,23 +1434,3 @@ void destroy_HandleEntries()
     } while (--index >= 0);
 }
 }   // namespace f4m_142beb3d0
-
-// @f4 0x142beb430
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142beb440 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142beb440
-
-// @f4 0x142beb440
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142beb450 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142beb450

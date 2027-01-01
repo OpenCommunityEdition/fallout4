@@ -175,23 +175,3 @@ void hkbHandle::getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInter
 }
 }   // namespace f4m_14198b0e0
 #pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x14198b230
-// hkbHandle::areHandlesSame   hkbhandle.cpp:151
-namespace f4m_14198b240 {
-struct CompareRecord_14198b240 {
-    uint8_t unk00[0x10];
-    uint64_t field10;   
-    uint64_t field18;   
-    uint64_t field20;   
-    uint16_t field28;   
-};
-
-bool hkbHandle_areHandlesSame(const CompareRecord_14198b240* lhs, const CompareRecord_14198b240* rhs)
-{
-    return lhs->field10 == rhs->field10
-        && lhs->field18 == rhs->field18
-        && lhs->field20 == rhs->field20
-        && lhs->field28 == rhs->field28;
-}
-}   // namespace f4m_14198b240

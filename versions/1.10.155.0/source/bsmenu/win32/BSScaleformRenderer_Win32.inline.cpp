@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScaleformRenderer_Win32.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ImagePlane; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) MeshCacheParams; } }
 struct __declspec(dllexport) SFRendererInitializedEvent;
 namespace Scaleform { class __declspec(dllexport) Memory; }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureManager; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderBuffer; } }
 namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) TextureManager; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Palette; } }
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -16,10 +18,12 @@ namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dlle
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/d3d1x/d3d1x_texture.h"
 #include "scaleform/render/render_buffer.h"
+#include "scaleform/render/render_context.h"
 #include "scaleform/render/render_hal.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_meshcacheconfig.h"
+#include "scaleform/render/render_treenode.h"
 #include "scaleform/render/renderer2d.h"
 
 template void BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<SFRendererInitializedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<SFRendererInitializedEvent> *const &);
@@ -44,6 +48,7 @@ template BSTArrayConstIterator<BSTEventSink<SFRendererInitializedEvent> *>::~BST
 template BSTArrayIterator<BSTEventSink<SFRendererInitializedEvent> *>::~BSTArrayIterator();
 template Scaleform::Ptr<Scaleform::Render::DepthStencilBuffer>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::HAL>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::Palette>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::RenderBufferManager>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::Renderer2D>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::TextureManager>::~Ptr();
@@ -75,6 +80,7 @@ template int Scaleform::AtomicInt<int>::ExchangeAdd_NoSync(int);
 template int Scaleform::AtomicOps<int>::ExchangeAdd_NoSync(int volatile *, int);
 template Scaleform::Render::HAL * Scaleform::Ptr<Scaleform::Render::HAL>::GetPtr() const;
 template Scaleform::Render::TextureManager * Scaleform::Ptr<Scaleform::Render::TextureManager>::GetPtr() const;
+template Scaleform::Render::TreeRoot * Scaleform::Render::ContextImpl::DisplayHandle<Scaleform::Render::TreeRoot>::GetRenderEntry() const;
 template void BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<SFRendererInitializedEvent>::Notify(SFRendererInitializedEvent const &);
 template void BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

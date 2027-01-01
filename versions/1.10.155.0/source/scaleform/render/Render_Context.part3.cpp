@@ -147,43 +147,6 @@ Context_14213e020* ContextImpl_Context_ctor(Context_14213e020* context, Allocato
 }
 }   // namespace f4m_14213e020
 
-// @f4 0x14213e1b0
-// Scaleform::Render::ContextImpl::ContextLock::ContextLock   render_context.h:126
-namespace f4m_14213e1c0 {
-struct Object;
-struct Base;
-
-struct Object
-{
-    void* m0;
-    int m8;
-    uint8_t padc[0x4];
-    unsigned char m10;
-    uint8_t pad11[0x27];
-    void* m38;
-};
-
-struct Base
-{
-    void* volatile m0;
-    int m8;
-};
-
-extern unsigned char DAT_142d274a0[];
-extern unsigned char DAT_142ebb5e0[];
-void Scaleform_Lock_ctor(void*, int);
-
-void* ContextImpl_ContextLock_ctor(Object* apArg1, void* apArg2)
-{
-    ((Base*)apArg1)->m0 = DAT_142d274a0;
-    apArg1->m8 = 1;
-    apArg1->m0 = DAT_142ebb5e0;
-    Scaleform_Lock_ctor(&apArg1->m10, 0);
-    apArg1->m38 = apArg2;
-    return apArg1;
-}
-}   // namespace f4m_14213e1c0
-
 // @f4 0x14213e240
 // Scaleform::Render::ContextImpl::RTHandle::HandleData::HandleData   render_context.cpp:662
 namespace f4m_14213e250 {
@@ -384,63 +347,6 @@ Object* ContextImpl_Snapshot_ctor(Object* apArg1, void* apArg2, Object6* apArg3)
 }
 }   // namespace f4m_14213e3e0
 
-// @f4 0x14213e6e0
-// Scaleform::Render::ContextImpl::ContextCaptureNotify::~ContextCaptureNotify   render_context.cpp:851
-namespace f4m_14213e6f0 {
-extern uint8_t DAT_142ebb630[];
-extern void ContextImpl_Context_RemoveCaptureNotify(uint64_t, uint64_t);
-
-void ContextImpl_ContextCaptureNotify_dtor(uint64_t *argument1)
-{
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142ebb630);
-  if (argument1[3] == 0) {
-    return;
-  }
-  ContextImpl_Context_RemoveCaptureNotify((uint64_t)(argument1[3]), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_14213e6f0
-
-// @f4 0x14213e700
-// Scaleform::Render::ContextImpl::ContextLock::~ContextLock
-namespace f4m_14213e710 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void Scaleform_RefCountImplCore_dtor(void*);
-void Scaleform_Lock_dtor(void*);
-
-void ContextImpl_ContextLock_dtor(Object* apArg1)
-{
-    Scaleform_Lock_dtor(&apArg1->m10);
-    Scaleform_RefCountImplCore_dtor(apArg1);
-}
-}   // namespace f4m_14213e710
-
-// @f4 0x14213e720
-// Scaleform::Render::ContextImpl::EntryData::~EntryData   render_context.cpp:306
-namespace f4m_14213e730 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eafc40[];
-
-void* ContextImpl_EntryData_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142eafc40;
-    return DAT_142eafc40;
-}
-}   // namespace f4m_14213e730
-
 // @f4 0x14213e730
 // Scaleform::Render::ContextImpl::RTHandle::HandleData::~HandleData   render_context.cpp:666
 #pragma push_macro("SF_NOVTABLE")
@@ -602,30 +508,6 @@ void ContextImpl_RTHandle_dtor(Holder_14213e7f0* holder)
 }
 }   // namespace f4m_14213e7f0
 
-// @f4 0x14213e7f0
-// Scaleform::Render::ContextImpl::RenderNotify::~RenderNotify   render_context.cpp:792
-namespace f4m_14213e800 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    unsigned char m20; // +0x20
-};
-
-extern unsigned char DAT_142ebb5f8[];
-void Scaleform_RefCountImplCore_dtor(void*);
-void ContextImpl_RenderNotify_ReleaseAllContextData(Object*);
-
-void ContextImpl_RenderNotify_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142ebb5f8;
-    ContextImpl_RenderNotify_ReleaseAllContextData(apArg1);
-    Scaleform_RefCountImplCore_dtor(&apArg1->m20);
-}
-}   // namespace f4m_14213e800
-
 // @f4 0x14213e830
 // Scaleform::Render::ContextImpl::Snapshot::~Snapshot   render_context.cpp:515
 namespace f4m_14213e840 {
@@ -783,82 +665,6 @@ void ContextImpl_Snapshot_dtor(Owner_14213e840* object)
 }
 }   // namespace f4m_14213e840
 
-// @f4 0x14213eb70
-// Scaleform::Render::ContextImpl::ContextCaptureNotify::`scalar deleting destructor'
-namespace f4m_14213eb80 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-};
-
-extern unsigned char DAT_142ebb630[];
-void op_delete(void*);
-void ContextImpl_Context_RemoveCaptureNotify(void*, void*);
-
-void* ContextImpl_ContextCaptureNotify_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142ebb630;
-    if (apArg1->m18 != 0)
-    {
-        ContextImpl_Context_RemoveCaptureNotify(apArg1->m18, apArg1);
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14213eb80
-
-// @f4 0x14213ebc0
-// Scaleform::Render::ContextImpl::ContextLock::`scalar deleting destructor'
-namespace f4m_14213ebd0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void*);
-void Scaleform_Lock_dtor(void*, int);
-
-void* ContextImpl_ContextLock_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    Scaleform_Lock_dtor(&apArg1->m10, apArg2);
-    Scaleform_RefCountImplCore_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14213ebd0
-
 // @f4 0x14213ec10
 // Scaleform::Render::ContextImpl::RTHandle::HandleData::`scalar deleting destructor'
 namespace f4m_14213ec20 {
@@ -937,36 +743,6 @@ void* Snapshot_HeapNode_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14213ec60
-
-// @f4 0x14213ec90
-// Scaleform::Render::ContextImpl::RenderNotify::`scalar deleting destructor'
-namespace f4m_14213eca0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    unsigned char m20; // +0x20
-};
-
-extern unsigned char DAT_142ebb5f8[];
-void op_delete(void*);
-void Scaleform_RefCountImplCore_dtor(void*);
-void ContextImpl_RenderNotify_ReleaseAllContextData(Object*, int);
-
-void* ContextImpl_RenderNotify_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142ebb5f8;
-    ContextImpl_RenderNotify_ReleaseAllContextData(apArg1, apArg2);
-    Scaleform_RefCountImplCore_dtor(&apArg1->m20);
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14213eca0
 
 // @f4 0x14213ece0
 // Scaleform::Render::ContextImpl::Snapshot::`scalar deleting destructor'
@@ -1738,123 +1514,6 @@ void ContextImpl_RenderNotify_EndFrameContextNotify(int64_t argument1)
 }
 }   // namespace f4m_14213f610
 
-// @f4 0x14213f660
-// Scaleform::Render::ContextImpl::Context::ForceUpdateImages   render_context.cpp:1428
-namespace f4m_14213f670 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct Snapshot
-{
-    uint8_t unknown000[0x88];
-    uint8_t unknown088;
-};
-
-struct Context
-{
-    uint8_t unknown000[0xc8];
-    Snapshot* pSnapshots[4];
-};
-
-void ContextImpl_Context_ForceUpdateImages(Context* context)
-{
-    Snapshot* snapshot = context->pSnapshots[0];
-    if (snapshot != nullptr)
-    {
-        snapshot->unknown088 = 1;
-    }
-}
-}   // namespace f4m_14213f670
-
-// @f4 0x14213f680
-// Scaleform::Render::ContextImpl::SnapshotPage::Free   render_context.cpp:479
-namespace f4m_14213f690 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object3* m18; // +0x18
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-struct Object3
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-struct Object4
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object4* Scaleform_Memory_pGlobalHeap;
-
-void ContextImpl_SnapshotPage_Free(Object* apArg1)
-{
-    if (apArg1->m20 != 0)
-    {
-        apArg1->m20->m18 = apArg1->m18;
-    }
-    if (apArg1->m18 != 0)
-    {
-        apArg1->m18->m20 = apArg1->m20;
-    }
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-}
-}   // namespace f4m_14213f690
-
-// @f4 0x14213f6c0
-// Scaleform::Render::ContextImpl::Snapshot::FreeChangeItem   render_context.cpp:553
-namespace f4m_14213f6d0 {
-namespace Scaleform { namespace Render {
-class ContextImpl {
-public:
-    struct EntryChange { void* pNode; EntryChange* pNext; };
-    class Snapshot {
-    public:
-        void FreeChangeItem(EntryChange* pnode);
-        uint64_t unk00;
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
-        uint64_t unk30;
-        EntryChange* pFreeChangeItems;   // 38
-    };
-};
-}}
-
-// src: PC_PDB_2019 0x14213f6d0
-void Scaleform::Render::ContextImpl::Snapshot::FreeChangeItem(EntryChange* pnode) {
-    pnode->pNode = 0;
-    pnode->pNext = pFreeChangeItems;
-    pFreeChangeItems = pnode;
-}
-}   // namespace f4m_14213f6d0
-
 // @f4 0x14213f6e0
 // Scaleform::Render::ContextImpl::EntryTable::FreeEntry   render_context.cpp:400
 namespace f4m_14213f6f0 {
@@ -1926,207 +1585,12 @@ void* ContextImpl_Entry_GetContext(void* address)
 }
 }   // namespace f4m_14213f900
 
-// @f4 0x14213f900
-// Scaleform::Render::ContextImpl::EntryRef::GetDataRef   render_context.cpp:196
-namespace f4m_14213f910 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform {
-namespace Render {
-namespace ContextImpl {
-
-class EntryData;
-
-class EntryPage
-{
-    uint8_t unknown000[0x20];
-public:
-    EntryData** unknown020;
-};
-
-class EntryRef
-{
-public:
-    EntryPage* pPage;
-    unsigned int Index;
-
-    EntryData*& ContextImpl_EntryRef_GetDataRef() const;
-};
-
-}
-}
-}
-
-Scaleform::Render::ContextImpl::EntryData*& Scaleform::Render::ContextImpl::EntryRef::ContextImpl_EntryRef_GetDataRef() const
-{
-    EntryPage* page = pPage;
-    uint64_t index = static_cast<uint64_t>(Index);
-    return page->unknown020[index + 5];
-}
-}   // namespace f4m_14213f910
-
-// @f4 0x14213f930
-// Scaleform::Render::ContextImpl::EntryRef::GetDisplaySnapshotPage   render_context.cpp:188
-namespace f4m_14213f940 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x28];
-    void* m28; // +0x28
-};
-
-
-void* ContextImpl_EntryRef_GetDisplaySnapshotPage(Object* apArg1)
-{
-    return apArg1->m0->m28;
-}
-}   // namespace f4m_14213f940
-
 // @f4 0x14213f940
 // Scaleform::Render::ContextImpl::Entry::PropagateNode::GetEntry   render_context.cpp:173
 namespace f4m_14213f950 {
 struct A_14213f950 { char pad[40]; int f; };
 A_14213f950* Entry_PropagateNode_GetEntry(int* p) { return (A_14213f950*)((char*)p - 40); }
 }   // namespace f4m_14213f950
-
-// @f4 0x14213fa30
-// Scaleform::Render::ContextImpl::Entry::GetNative   render_context.h:303
-namespace f4m_14213fa40 {
-struct UnkObject_14213fa40 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-uint64_t ContextImpl_Entry_GetNative(UnkObject_14213fa40* obj)
-{
-    return obj->unk10 & ~(uint64_t)1;
-}
-}   // namespace f4m_14213fa40
-
-// @f4 0x14213fab0
-// Scaleform::Render::ContextImpl::Entry::GetRenderDataClean   render_context.h:311
-namespace f4m_14213fac0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform {
-namespace Render {
-
-class TreeCacheNode;
-
-class ContextImpl
-{
-public:
-    class Entry
-    {
-    public:
-        TreeCacheNode* GetRenderDataClean(void) const;
-    };
-};
-
-}
-
-}
-
-Scaleform::Render::TreeCacheNode* ContextImpl_Entry_GetRenderDataClean(const Scaleform::Render::ContextImpl::Entry* object)
-{
-    struct EntryData
-    {
-        uint8_t unknown000[0x18];
-        Scaleform::Render::TreeCacheNode* renderDataClean;
-    };
-    const EntryData* data = (const EntryData*)object;
-    return data->renderDataClean != (Scaleform::Render::TreeCacheNode*)0xbad ? data->renderDataClean : nullptr;
-}
-}   // namespace f4m_14213fac0
-
-// @f4 0x14213fac0
-// Scaleform::Render::ContextImpl::RTHandle::GetRenderEntry   render_context.cpp:783
-namespace f4m_14213fad0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x28];
-    int m28; // +0x28
-    uint8_t pad2c[0x4];
-    void* m30; // +0x30
-};
-
-
-void* ContextImpl_RTHandle_GetRenderEntry(Object* apArg1)
-{
-    if (apArg1->m0 != 0)
-    {
-        if (apArg1->m0->m28 == 1)
-        {
-            return apArg1->m0->m30;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_14213fad0
-
-// @f4 0x14213faf0
-// Scaleform::Render::ContextImpl::EntryRef::GetSnapshot   render_context.cpp:180
-namespace f4m_14213fb00 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-
-void* ContextImpl_EntryRef_GetSnapshot(Object* apArg1)
-{
-    return apArg1->m0->m18;
-}
-}   // namespace f4m_14213fb00
-
-// @f4 0x14213fb00
-// Scaleform::Render::ContextImpl::EntryRef::GetSnapshotPage   render_context.cpp:184
-namespace f4m_14213fb10 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-
-void* ContextImpl_EntryRef_GetSnapshotPage(Object* apArg1)
-{
-    return apArg1->m0->m20;
-}
-}   // namespace f4m_14213fb10
 
 // @f4 0x14213fb10
 // Scaleform::Render::ContextImpl::Context::HasChanges   render_context.cpp:1031
@@ -2184,34 +1648,6 @@ isTrue:
 }
 }   // namespace f4m_14213fb20
 
-// @f4 0x14213fb40
-// Scaleform::Render::ContextImpl::Entry::Init   render_context.h:291
-namespace f4m_14213fb50 {
-struct Object;
-
-struct Object
-{
-    void* m0;
-    void* m8;
-    void* m10;
-    void* m18;
-    void* m20;
-    void* m28;
-    void* m30;
-};
-
-void ContextImpl_Entry_Init(Object* apArg1, void* apArg2, void* apArg3)
-{
-    apArg1->m8 = (void*)1;
-    apArg1->m10 = apArg2;
-    (&apArg1->m18)[0] = 0;
-    apArg1->m20 = 0;
-    apArg1->m0 = apArg3;
-    apArg1->m30 = 0;
-    apArg1->m28 = 0;
-}
-}   // namespace f4m_14213fb50
-
 // @f4 0x14213fb70
 // Scaleform::Render::ContextImpl::EntryRef::IsDestroyed   render_context.cpp:200
 namespace f4m_14213fb80 {
@@ -2265,55 +1701,6 @@ bool Scaleform::Render::ContextImpl::EntryRef::IsDestroyed() const
     return pPage->m_table->m_entries[Index].m_isDestroyed;
 }
 }   // namespace f4m_14213fb80
-
-// @f4 0x14213fb90
-// Scaleform::Render::ContextImpl::SnapshotPage::IsDestroyed   render_context.h:655
-namespace f4m_14213fba0 {
-namespace Scaleform
-{
-namespace Render
-{
-namespace ContextImpl
-{
-
-class EntryData;
-struct EntryPage;
-
-template <class T>
-class ListNode
-{
-public:
-    T* pPrev;
-    T* pNext;
-};
-
-enum
-{
-    PageEntryCount = 72
-};
-
-// SnapshotPage holds a table of EntryData pointers for its associated
-// EntryPage; the low bit of a slot marks the entry as destroyed.
-struct SnapshotPage : public ListNode<SnapshotPage>
-{
-    EntryPage* pEntryPage;
-    SnapshotPage* pOlderSnapshotPage;
-    SnapshotPage* pNewerSnapshotPage;
-    EntryData* pData[PageEntryCount];
-
-    bool IsDestroyed(unsigned index) const;
-};
-
-// src: PC_PDB_2019 0x14213fba0
-bool SnapshotPage::IsDestroyed(unsigned index) const
-{
-    return *((uintptr_t*)(void*)&pData[index]) & 1;
-}
-
-}
-}
-}
-}   // namespace f4m_14213fba0
 
 // @f4 0x14213fce0
 // Scaleform::Render::ContextImpl::Context::IsShutdownComplete   render_context.cpp:1280
@@ -2924,22 +2311,6 @@ void ContextImpl_RenderNotify_NewCapture(ListNode_142140070* node, Container_142
 }
 }   // namespace f4m_142140070
 
-// @f4 0x1421400a0
-// Scaleform::Render::ContextImpl::Context::NextCapture   render_context.cpp:1383
-namespace f4m_1421400b0 {
-bool ContextImpl_Context_nextCapture_LockScope(void* self, void** out, void* arg, int flags);
-void ContextImpl_Context_nextCapture_NotifyChanges(void* self, void* found, void* arg);
-
-bool ContextImpl_Context_NextCapture(void* self, void* arg, int flags)
-{
-    void* found = 0;
-    bool result = ContextImpl_Context_nextCapture_LockScope(self, &found, arg, flags);
-    if (found != 0)
-        ContextImpl_Context_nextCapture_NotifyChanges(self, found, arg);
-    return result;
-}
-}   // namespace f4m_1421400b0
-
 // @f4 0x142140380
 // Scaleform::Render::ContextImpl::EntryTable::NextSnapshot   render_context.cpp:428
 namespace f4m_142140390 {
@@ -3300,97 +2671,6 @@ int ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Object* apArg2)
 }
 }   // namespace f4m_142140c90
 
-// @f4 0x142140e90
-// Scaleform::Render::ContextImpl::Context::SetCaptureThreadId   render_context.cpp:1435
-namespace f4m_142140ea0 {
-// Empty stub: returns immediately without touching any state.
-void ContextImpl_Context_SetCaptureThreadId() {
-}
-}   // namespace f4m_142140ea0
-
-// @f4 0x142140ea0
-// Scaleform::Render::ContextImpl::Entry::SetChange   render_context.h:302
-namespace f4m_142140eb0 {
-namespace Scaleform {
-namespace Render {
-namespace ContextImpl {
-
-struct EntryChange;
-
-class Entry {
-public:
-    EntryChange* pChange;
-
-    void SetChange(EntryChange* p);
-};
-
-// src: PC_PDB_2019 0x142140eb0
-void Entry::SetChange(EntryChange* p) {
-    pChange = p;
-}
-
-}  // namespace ContextImpl
-}  // namespace Render
-}  // namespace Scaleform
-}   // namespace f4m_142140eb0
-
-// @f4 0x142140eb0
-// Scaleform::Render::ContextImpl::EntryRef::SetData_KeepDestroyedBit   render_context.cpp:192
-namespace f4m_142140ec0 {
-void ContextImpl_EntryRef_SetData_KeepDestroyedBit(int64_t *argument1,uint64_t argument2)
-{
-  uint64_t *value1;
-  uint32_t value2;
-  int64_t value3;
-
-  value2 = *(uint32_t *)(argument1 + 1);
-  value3 = *(int64_t *)(*argument1 + 0x20);
-  value1 = (uint64_t *)(value3 + 0x28 + (uint64_t)value2 * 8);
-  *value1 = *value1 & 1;
-  value1 = (uint64_t *)(value3 + 0x28 + (uint64_t)value2 * 8);
-  *value1 = *value1 | argument2;
-  return;
-}
-}   // namespace f4m_142140ec0
-
-// @f4 0x142140ed0
-// Scaleform::Render::ContextImpl::SnapshotPage::SetData_KeepDestroyedBit   render_context.h:657
-namespace f4m_142140ee0 {
-struct FlagsArray_142140ee0
-{
-    uint64_t unk00;   
-    uint64_t unk08;   
-    uint64_t unk10;   
-    uint64_t unk18;   
-    uint64_t unk20;   
-    uint64_t flags[1]; 
-};
-
-void ContextImpl_SnapshotPage_SetData_KeepDestroyedBit(FlagsArray_142140ee0* obj, uint32_t index, uint64_t value)
-{
-    obj->flags[index] &= 1;
-    obj->flags[index] |= value;
-}
-}   // namespace f4m_142140ee0
-
-// @f4 0x142140f20
-// Scaleform::Render::ContextImpl::Entry::SetRenderDataAsBAD   render_context.h:313
-namespace f4m_142140f30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    __int64 m18; // +0x18
-};
-
-
-void ContextImpl_Entry_SetRenderDataAsBAD(Object* apArg1)
-{
-    apArg1->m18 = 0xbad;
-}
-}   // namespace f4m_142140f30
-
 // @f4 0x142140f30
 // Scaleform::Render::ContextImpl::Context::Shutdown   render_context.cpp:1209
 #pragma push_macro("WIN32_LEAN_AND_MEAN")
@@ -3749,37 +3029,6 @@ void ContextImpl_Entry_addToPropagateImpl(void* self)
     *slot = node;
 }
 }   // namespace f4m_142141140
-
-// @f4 0x142141160
-// Scaleform::Render::ContextImpl::Entry::badRenderData   render_context.h:280
-namespace f4m_142141170 {
-unsigned int ContextImpl_Entry_badRenderData() { return 0xbad; }
-}   // namespace f4m_142141170
-
-// @f4 0x142141170
-// Scaleform::Render::ContextImpl::Entry::clearHasRTHandle   render_context.h:275
-namespace f4m_142141180 {
-// src: PC_PDB_2019 0x142141180
-namespace Scaleform { namespace Render { namespace ContextImpl {
-
-class Entry
-{
-protected:
-    void clearHasRTHandle();
-
-private:
-    unsigned char _pad0[0x10];
-    unsigned __int64 _flags;      // offset 0x10
-    unsigned char _pad1[0x20];
-};
-
-void Entry::clearHasRTHandle()
-{
-    _flags &= ~static_cast<unsigned __int64>(1);
-}
-
-}}}
-}   // namespace f4m_142141180
 
 // @f4 0x142141180
 // Scaleform::Render::ContextImpl::Context::clearRTHandle   render_context.cpp:997

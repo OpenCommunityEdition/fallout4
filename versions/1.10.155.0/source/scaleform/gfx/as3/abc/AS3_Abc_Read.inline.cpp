@@ -3,11 +3,13 @@
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) HasCode; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Instance; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MethodInfo; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) StringView; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) TraitInfo; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ValueDetail; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Multiname; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ClassInfo; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MethodBodyInfo; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Reader; } } } }
 
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_constpool.h"
@@ -21,6 +23,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template long Scaleform::GFx::AS3::Abc::ReadS32<unsigned char>(unsigned char const *&);
+template unsigned long Scaleform::GFx::AS3::Abc::ReadU32<unsigned char>(unsigned char const *&);
 template Scaleform::ArrayBase<Scaleform::ArrayData<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();

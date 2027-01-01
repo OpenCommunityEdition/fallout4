@@ -201,46 +201,6 @@ Object* ActorState_ctor(Object* apThis)
 }
 }   // namespace f4m_140e22fb0
 
-// @f4 0x140e22fd0
-// ActorState::DoSetMoveMode   actorstate.cpp:97
-namespace f4m_140e22fe0 {
-// Sets the move mode.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (IMovementState)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
-
-// src: RTTI (ActorState), members after CommonLibF4 Actor.h
-class ActorState : public IMovementState
-{
-public:
-    bool ActorState_DoSetMoveMode(uint16_t mode);
-
-    uint32_t moveMode : 14;           // 08:00
-    uint32_t flyState : 3;            // 08:14
-    uint32_t lifeState : 4;           // 08:17
-    uint32_t knockState : 4;          // 08:21
-    uint32_t meleeAttackState : 3;    // 08:25
-    uint32_t talkingToPlayer : 1;     // 08:28
-    uint32_t forceRun : 1;            // 08:29
-    uint32_t forceSneak : 1;          // 08:30
-    uint32_t headTracking : 1;        // 08:31
-};
-
-bool ActorState::ActorState_DoSetMoveMode(uint16_t mode)
-{
-    moveMode = mode;
-    return true;
-}
-}   // namespace f4m_140e22fe0
-
 // @f4 0x140e22ff0
 // ActorState::DoSetMoveModeBits   actorstate.cpp:103
 namespace f4m_140e23000 {
@@ -321,21 +281,6 @@ bool ActorState::ActorState_DoClearMoveModeBits(uint16_t bits)
 }
 }   // namespace f4m_140e23020
 
-// @f4 0x140e23030
-// ActorState::DoGetMoveMode   actorstate.cpp:115
-namespace f4m_140e23040 {
-struct Self140e23040 {
-    void* f00;
-    unsigned int value;
-};
-
-// src: reasoned — 14-bit field read
-unsigned int ActorState_DoGetMoveMode(Self140e23040* self)
-{
-    return self->value & 0x3fff;
-}
-}   // namespace f4m_140e23040
-
 // @f4 0x140e23040
 // ActorState::DoGetMoveMode   actorstate.cpp:121
 namespace f4m_140e23050 {
@@ -387,17 +332,6 @@ bool ActorState::ActorState_DoGetMoveModeBits(uint16_t bits) const
     return (moveMode & bits) == bits ? true : false;
 }
 }   // namespace f4m_140e23070
-
-// @f4 0x140e23080
-// ActorState::SetReloadingImpl   actorstate.cpp:160
-namespace f4m_140e23090 {
-class Actor;
-
-// src: RTTI (slot 38 of Actor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void ActorState_SetReloadingImpl(Actor* object)
-{
-}
-}   // namespace f4m_140e23090
 
 // @f4 0x140e23090
 // ActorState::DoGetSprinting   actorstate.cpp:251

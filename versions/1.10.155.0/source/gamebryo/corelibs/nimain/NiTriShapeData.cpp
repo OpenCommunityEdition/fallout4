@@ -3,8 +3,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitribasedgeomdata.h"
 #include "gamebryo/corelibs/nimain/nitrishapedata.h"
-
-void _NiFree(void * pvMem);
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 NiTriShapeData::NiTriShapeData() {
     m_uiTriListLength = 0;
@@ -12,7 +11,7 @@ NiTriShapeData::NiTriShapeData() {
 }
 
 NiTriShapeData::~NiTriShapeData() {
-    unsigned short * ptr = m_pusTriList;
+    unsigned short *ptr = m_pusTriList;
     if (ptr)
         _NiFree(ptr);
 }
@@ -23,8 +22,8 @@ void NiTriShapeData::SetData(unsigned int auiTriangles, unsigned short *pusTriLi
     m_uiTriListLength = auiTriangles * 3;
 }
 
-void NiTriShapeData::GetStripData(unsigned short &usStrips, const unsigned short *&pusStripLengths,
-    const unsigned short *&pusTriList, unsigned int &uiStripLengthSum) const {
+void NiTriShapeData::GetStripData(unsigned short &usStrips, const unsigned short *&pusStripLengths, const unsigned short *&pusTriList,
+    unsigned int &uiStripLengthSum) const {
     usStrips = m_usTriangles;
     pusStripLengths = 0;
     pusTriList = m_pusTriList;
@@ -33,7 +32,7 @@ void NiTriShapeData::GetStripData(unsigned short &usStrips, const unsigned short
 
 namespace CreateNS_NiTriShapeData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiTriShapeData::CreateObject();
 }
 
@@ -52,7 +51,7 @@ bool NiTriShapeData::IsEqual(NiObject *pkObject) {
         return false;
     if (m_uiTriListLength != static_cast<NiTriShapeData *>(pkObject)->m_uiTriListLength)
         return false;
-    return memcmp(m_pusTriList, static_cast<NiTriShapeData *>(pkObject)->m_pusTriList, m_uiTriListLength *2) == 0;
+    return !memcmp(m_pusTriList, static_cast<NiTriShapeData *>(pkObject)->m_pusTriList, m_uiTriListLength * 2);
 }
 
 unsigned short *NiTriShapeData::GetTriList() {

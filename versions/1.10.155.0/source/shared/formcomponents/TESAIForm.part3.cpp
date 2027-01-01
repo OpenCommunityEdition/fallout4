@@ -169,14 +169,6 @@ extern "C" void TESAIForm_CopyAIData(void* rcx, void* rdx, void* r8, uint32_t r9
 }
 }   // namespace f4m_14014ca30
 
-// @f4 0x14014ca60
-// TESAIForm::GetAggression   tesaiform.cpp:95
-namespace f4m_14014ca70 {
-unsigned TESAIForm_GetAggression(unsigned* values) {
-    return values[2] & 3u;
-}
-}   // namespace f4m_14014ca70
-
 // @f4 0x14014ca70
 // TESAIForm::SetAggression   tesaiform.cpp:106
 namespace f4m_14014ca80 {
@@ -213,24 +205,6 @@ void TESAIForm_SetAggression(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_14014ca80
 
-// @f4 0x14014caa0
-// TESAIForm::GetAssistance   tesaiform.cpp:121
-namespace f4m_14014cab0 {
-// An object with packed flags at +0x8.  src: reasoned name
-struct Flags {
-    char unknown000[0x8];
-    uint32_t bits;
-
-    uint32_t TESAIForm_GetAssistance() const;
-};
-
-// The 2-bit field at bit 18.
-uint32_t Flags::TESAIForm_GetAssistance() const
-{
-    return (bits >> 18) & 3;
-}
-}   // namespace f4m_14014cab0
-
 // @f4 0x14014cab0
 // TESAIForm::SetAssistance   tesaiform.cpp:132
 namespace f4m_14014cac0 {
@@ -262,30 +236,6 @@ uint64_t TESAIForm_SetAssistance(uint64_t arg1, uint64_t arg2)
     return reinterpret_cast<DispatchInterface14014cac0_24*>((arg1 + 0xffffffffffffff08ULL))->Invoke(8);
 }
 }   // namespace f4m_14014cac0
-
-// @f4 0x14014cae0
-// TESAIForm::GetConfidenceLevel   tesaiform.cpp:199
-namespace f4m_14014caf0 {
-extern "C" {
-    extern void* pConfidenceLevelsA[];
-}
-
-float TESAIForm_GetConfidenceLevel(void* rcx) {
-    struct Target {
-        uint64_t unk00;
-        float val;
-    };
-    struct Input {
-        uint8_t unk00[8];
-        uint32_t val08;
-    };
-    Input* input = (Input*)rcx;
-    uint32_t val = input->val08;
-    void* ptr = pConfidenceLevelsA[(val >> 2) & 7];
-    Target* target = (Target*)ptr;
-    return target->val;
-}
-}   // namespace f4m_14014caf0
 
 // @f4 0x14014cb40
 // TESAIForm::GetConfidenceLevel   tesaiform.cpp:216
@@ -329,24 +279,6 @@ float TESAIForm_GetConfidenceLevel_3(float a_time)
 }
 }   // namespace f4m_14014cb50
 
-// @f4 0x14014cbe0
-// TESAIForm::GetConfidence   tesaiform.cpp:193
-namespace f4m_14014cbf0 {
-// An object with packed flags at +0x8.  src: reasoned name
-struct Flags {
-    char unknown000[0x8];
-    uint32_t bits;
-
-    uint32_t TESAIForm_GetConfidence() const;
-};
-
-// The 3-bit field at bit 2.
-uint32_t Flags::TESAIForm_GetConfidence() const
-{
-    return (bits >> 2) & 7;
-}
-}   // namespace f4m_14014cbf0
-
 // @f4 0x14014cbf0
 // TESAIForm::SetConfidence   tesaiform.cpp:236
 namespace f4m_14014cc00 {
@@ -382,14 +314,6 @@ void TESAIForm_SetConfidence(Flagged* self, uint8_t mode, bool apply)
     }
 }
 }   // namespace f4m_14014cc00
-
-// @f4 0x14014cc30
-// TESAIForm::GetEnergy   tesaiform.cpp:253
-namespace f4m_14014cc40 {
-unsigned TESAIForm_GetEnergy(unsigned* values) {
-    return values[2] >> 5;
-}
-}   // namespace f4m_14014cc40
 
 // @f4 0x14014cc40
 // TESAIForm::SetEnergy   tesaiform.cpp:264
@@ -598,25 +522,6 @@ void TESAIForm_14014ccd0::SetAIData(const AIData_14014ccd0* data) {
 }
 }   // namespace f4m_14014ccd0
 
-// @f4 0x14014ce60
-// TESAIForm::HasAnAggroRadius   tesaiform.cpp:141
-namespace f4m_14014ce70 {
-struct Object_14014ce70
-{
-    uint32_t TESAIForm_HasAnAggroRadius() const;
-
-    uint8_t unk00[0x8];
-    uint32_t unkBits : 20; // 0x08
-    uint32_t flag : 1;    // bit 20
-};
-
-// Returns flag bit 20.
-uint32_t Object_14014ce70::TESAIForm_HasAnAggroRadius() const
-{
-    return flag;
-}
-}   // namespace f4m_14014ce70
-
 // @f4 0x14014ce70
 // TESAIForm::SetHasAggroRadius   tesaiform.cpp:147
 namespace f4m_14014ce80 {
@@ -656,26 +561,6 @@ unsigned TESAIForm_GetNoSlowApproachAggroRadius(unsigned* values) {
     return values[5] & 1u;
 }
 }   // namespace f4m_14014ceb0
-
-// @f4 0x14014ceb0
-// TESAIForm::SetNoSlowApproachAggroRadius   tesaiform.cpp:163
-namespace f4m_14014cec0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x14];
-	unsigned int u14;
-};
-
-
-
-void TESAIForm_SetNoSlowApproachAggroRadius(Object* apThis, unsigned char auiArg1)
-{
-	apThis->u14 = apThis->u14 & 0xfffffffe;
-	apThis->u14 = apThis->u14 | ((unsigned char)auiArg1 & 1);
-}
-}   // namespace f4m_14014cec0
 
 // @f4 0x14014cee0
 // TESAIForm::SetAggroRadius   tesaiform.cpp:178
@@ -879,71 +764,3 @@ void TESAIForm_LoadGame(void* target, Flaggable* source)
     }
 }
 }   // namespace f4m_14014d060
-
-// @f4 0x14014d0c0
-// <lambda_537554c4054fab46f0c4bbfabe230296>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14014d0d0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_537554c4_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14014d0d0
-
-// @f4 0x14014d150
-// <lambda_62660755a936a7f73e09aa06c0c5e125>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14014d160 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_62660755_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14014d160
-
-// @f4 0x14014d170
-// <lambda_62660755a936a7f73e09aa06c0c5e125>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14014d180 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_62660755(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14014d180
-
-// @f4 0x1429ab7a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429ab7b0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429ab7b0
-
-// @f4 0x142b57880
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57890 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b57890

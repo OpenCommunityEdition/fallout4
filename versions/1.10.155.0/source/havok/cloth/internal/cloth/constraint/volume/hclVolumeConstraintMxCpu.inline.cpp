@@ -3,15 +3,18 @@
 class __declspec(dllexport) hclVolumeConstraintMxInstanceData;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/volume/hclvolumeconstraintmx.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
 template hclVolumeConstraintMx::ApplyBatchData const * hkAddByteOffsetConst<hclVolumeConstraintMx::ApplyBatchData>(hclVolumeConstraintMx::ApplyBatchData const *, __int64);
 template hclVolumeConstraintMx::FrameBatchData const * hkAddByteOffsetConst<hclVolumeConstraintMx::FrameBatchData>(hclVolumeConstraintMx::FrameBatchData const *, __int64);
 template void hkMxVectorf<4>::setScalarBroadcast<1>(hkMxVectorf<4> const &);
@@ -33,9 +36,6 @@ template int hkArrayBase<hclVolumeConstraintMx::FrameBatchData>::getSize() const
 template int hkArrayBase<hclVolumeConstraintMx::FrameSingleData>::getSize() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
 template void hkMxVectorf_Implementation::setMulH<4>(hkVector4f *, hkVector4f const *, hkVector4f const *);
 template void hkMxVectorf<4>::setMul(hkMxVectorf<4> const &, hkMxVectorf<4> const &);
 #endif

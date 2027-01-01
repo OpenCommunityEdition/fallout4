@@ -1,3 +1,7 @@
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nidefaultavobjectpalette.h"
@@ -10,7 +14,7 @@ void NiDefaultAVObjectPalette::CopyMembers(NiDefaultAVObjectPalette *pDest, NiCl
 
 namespace CreateNS_NiDefaultAVObjectPalette {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiDefaultAVObjectPalette::CreateObject();
 }
 
@@ -18,4 +22,8 @@ NiObject * Create() {
 
 bool NiDefaultAVObjectPalette::RegisterStreamables(NiStream &stream) {
     return NiAVObjectPalette::RegisterStreamables(stream);
+}
+
+unsigned int NiDefaultAVObjectPalette::GetObjectCount() {
+    return m_kHash.QSize();
 }

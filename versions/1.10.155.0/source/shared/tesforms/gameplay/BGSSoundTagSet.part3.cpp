@@ -52,21 +52,6 @@ BGSSoundTagSet::BGSSoundTagSet() throw()
 }
 }   // namespace f4m_1402deb70
 
-// @f4 0x1402debb0
-// BGSSoundTagSet::~BGSSoundTagSet   bgssoundtagset.cpp:32
-namespace f4m_1402debc0 {
-extern const void* const DAT_142c6dd18[];
-extern void BSTScatterTableBase_dtor(void*);
-extern void TESForm_dtor(void*);
-
-// src: REASONED uses the class dispatch identified by RTTI, then destroys the member and base in order.
-void DestroyBGSSoundTagSet(uint8_t* object) {
-    *reinterpret_cast<const void* const**>(object) = DAT_142c6dd18;
-    BSTScatterTableBase_dtor(object + 0x28);
-    TESForm_dtor(object);
-}
-}   // namespace f4m_1402debc0
-
 // @f4 0x1402debe0
 // BGSSoundTagSet::LookupTag   bgssoundtagset.cpp:134
 namespace f4m_1402debf0 {
@@ -819,33 +804,6 @@ void BGSSoundTagSet_ClearData(TableOwner_1402df260* owner)
 }
 }   // namespace f4m_1402df260
 
-// @f4 0x1402df320
-// BGSSoundTagSet::TagMapTESFileHelper::TagMapTESFileHelper   bgssoundtagset.cpp:40
-namespace f4m_1402df330 {
-extern "C" void BSFixedString_ctor_2(void* self, const void* other);
-
-struct BSFixedString_1402df330 {
-    void* data;
-    uint32_t unk08;
-};
-
-struct Source_1402df330 {
-    uint8_t unk00[0x14];
-    uint32_t unk14;
-};
-
-extern "C" BSFixedString_1402df330* BGSSoundTagSet_TagMapTESFileHelper_ctor(BSFixedString_1402df330* self, const BSFixedString_1402df330* other, Source_1402df330* source)
-{
-    BSFixedString_ctor_2(self, other);
-    if (source != nullptr) {
-        self->unk08 = source->unk14;
-    } else {
-        self->unk08 = 0;
-    }
-    return self;
-}
-}   // namespace f4m_1402df330
-
 // @f4 0x1402df370
 // BGSSoundTagSet::TagMapTESFileHelper::Load   bgssoundtagset.cpp:45
 namespace f4m_1402df380 {
@@ -1057,37 +1015,6 @@ void* BGSSoundTagSet_TagMapTESFileHelper_ctor_2(void* self) {
 }
 }   // namespace f4m_1402dfc70
 
-// @f4 0x1402dffd0
-// BGSSoundTagSet::`scalar deleting destructor'
-namespace f4m_1402dffe0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142c6dd18[];
-void BSTScatterTableBase_dtor(void* ptr);
-void TESForm_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BGSSoundTagSet_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142c6dd18;
-    BSTScatterTableBase_dtor(reinterpret_cast<uint8_t*>(self) + 40);
-    TESForm_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1402dffe0
-
 // @f4 0x1402e0150
 // ConcreteFormFactory<BGSSoundTagSet,153>::Create   tesform.h:210
 namespace f4m_1402e0160 {
@@ -1161,19 +1088,6 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 
 template TESForm* ConcreteFormFactory<BGSSoundTagSet, 153>::Create();
 }   // namespace f4m_1402e0160
-
-// @f4 0x1402e04b0
-// BGSSoundTagSet::TagMapTESFileHelper::QDescriptorAsForm   bgssoundtagset.h:79
-namespace f4m_1402e04c0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402e04c0 {
-    uint8_t unknown0[8];
-    int value;
-};
-
-// Reads the value through argument 1.
-int BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm(Owner_1402e04c0* p) { return p->value; }
-}   // namespace f4m_1402e04c0
 
 // @f4 0x1429c0df0
 // `anonymous namespace'::`dynamic initializer for 'sSoundTagSetFactory''   bgssoundtagset.cpp:20

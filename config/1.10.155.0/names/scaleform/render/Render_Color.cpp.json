@@ -7,10 +7,6 @@
 "?GetHSV@Color@Render@Scaleform@f4m_1423662b0@@QEBAXPEAM00@Z": "?GetHSV@Color@Render@Scaleform@@QEBAXPEAM00@Z",
 "?Render_Color_Blend@f4m_142365b10@@YAPEAEPEAE00M@Z": "?Blend@Color@Render@Scaleform@@SA?AV123@V123@0M@Z",
 "?Render_Color_ConvertHSIToRGB@f4m_142365bf0@@YAXNNNAEAN00@Z": "?ConvertHSIToRGB@Color@Render@Scaleform@@SAXNNNPEAN00@Z",
-"?Render_Color_ConvertHSIToRGB@f4m_142366480@@YAXNNNPEAN00@Z": "?ConvertHSIToRGB@Color@Render@Scaleform@@SAXNNNPEAN00@Z",
-"?Render_Color_GetHSI@f4m_142365f40@@YAX_KPEAX11@Z": "?GetHSI@Color@Render@Scaleform@@QEBAXPEAM00@Z",
-"?Render_Color_GetHSI_2@f4m_142365f40@@YAX_KPEAUArg1@1@PEAUArg2@1@PEAUArg3@1@@Z": "?GetHSI@Color@Render@Scaleform@@QEBAXPEAH00@Z",
-"?Render_Color_SetHSI@f4m_142366480@@YAXPEAUColorByte_142366480@1@MMM@Z": "?SetHSI@Color@Render@Scaleform@@QEAAXMMM@Z",
 "?SetHSV@Color@Render@Scaleform@f4m_142366520@@QEAAXHHH@Z": "?SetHSV@Color@Render@Scaleform@@QEAAXHHH@Z",
 "?SetHSV@Color@Render@Scaleform@f4m_142366670@@QEAAXMMM@Z": "?SetHSV@Color@Render@Scaleform@@QEAAXMMM@Z"
 }

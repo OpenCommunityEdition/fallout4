@@ -3,66 +3,6 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 
-// @f4 0x141e18050
-// hclClothData::hclClothData   hclclothdata.cpp:21
-namespace f4m_141e18060 {
-// src: RTTI (hclClothData : hkReferencedObject) and Havok's class shape: default constructor with an empty name and
-// six empty arrays (hkArray default: no data, size 0, DONT_DEALLOCATE capacity flag).
-
-// src: Havok (hkReferencedObject)
-class __declspec(novtable) hkReferencedObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;   // 08
-};
-
-class hkStringPtr;
-hkStringPtr* hkStringPtr_ctor(hkStringPtr* string) throw();   // hkStringPtr()
-
-// src: Havok (hkStringPtr)
-class hkStringPtr
-{
-public:
-    hkStringPtr() { hkStringPtr_ctor(this); }
-
-    const char* m_stringAndFlag;
-};
-
-// src: Havok (hkArray<T>)
-template <class T>
-struct hkArray
-{
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: RTTI (hclClothData)
-class hclClothData : public hkReferencedObject
-{
-public:
-    hclClothData();
-    virtual ~hclClothData();
-
-    hkStringPtr m_name;                       // 10
-    hkArray<void*> m_simClothDatas;           // 18
-    hkArray<void*> m_bufferDefinitions;       // 28
-    hkArray<void*> m_transformSetDefinitions; // 38
-    hkArray<void*> m_operators;               // 48
-    hkArray<void*> m_clothStateDatas;         // 58
-    hkArray<void*> m_actions;                 // 68
-};
-
-hclClothData::hclClothData()
-{
-}
-}   // namespace f4m_141e18060
-
 // @f4 0x141e180e0
 // hclClothData::~hclClothData   hclclothdata.cpp:26
 namespace f4m_141e180f0 {

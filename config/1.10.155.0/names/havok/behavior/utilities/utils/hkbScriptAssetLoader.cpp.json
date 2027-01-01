@@ -46,7 +46,6 @@
 "?hkbScriptAssetLoader_ScriptEntry_op_delete@f4m_141a5e0e0@@YAX_J@Z": "??3ScriptEntry@hkbScriptAssetLoader@@SAXPEAX_K@Z",
 "?hkbScriptAssetLoader_ScriptEntry_op_new@f4m_141a5e0b0@@YAXXZ": "??2ScriptEntry@hkbScriptAssetLoader@@SAPEAX_K@Z",
 "?hkbScriptAssetLoader_ScriptEntry_scalar_deleting_destructor@ScriptEntry@hkbScriptAssetLoader@f4m_141a5e170@@QEAAPEAXI@Z": "??_GScriptEntry@hkbScriptAssetLoader@@QEAAPEAXI@Z",
-"?hkbScriptAssetLoader_accessScriptEntries@Obj_141a5dfd0@f4m_141a5dfd0@@QEAAPEAXXZ": "?accessScriptEntries@hkbScriptAssetLoader@@QEAAAEAV?$hkStorageStringMap@PEAUScriptEntry@hkbScriptAssetLoader@@UhkContainerHeapAllocator@@@@XZ",
 "?hkbScriptAssetLoader_clearEntries@f4m_141a5daf0@@YAXPEAUObject@1@@Z": "?clearEntries@hkbScriptAssetLoader@@UEAAXXZ",
 "?hkbScriptAssetLoader_dtor@f4m_141a5daf0@@YAPEAXPEAUObject@1@@Z": "??1hkbScriptAssetLoader@@UEAA@XZ",
 "?imp_TlsGetValue@f4m_141a5e170@@3P6APEAXK@ZEA": "__imp_TlsGetValue",

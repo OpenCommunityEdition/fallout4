@@ -2,22 +2,29 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiPointLight;
 class __declspec(dllexport) BSLight;
+class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) NiDirectionalLight;
 class __declspec(dllexport) NiCullingProcess;
+class __declspec(dllexport) BSMultiBoundNode;
 class __declspec(dllexport) BSShadowLight;
+class __declspec(dllexport) BSCullingProcess;
 class __declspec(dllexport) BSCompoundFrustum;
+class __declspec(dllexport) BSPortalGraphEntry;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bscompoundfrustum.h"
+#include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsocclusionshape.h"
 #include "bsmain/bsportal.h"
+#include "bsmain/bsportalgraph.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/shadowscenenode.h"
@@ -168,6 +175,7 @@ template struct Emit<BSTArray<BSPortal *, BSTArrayHeapAllocator> & (BSLight::*)(
 template struct Emit<BSTArray<NiNode *, BSTArrayHeapAllocator> & (BSLight::*)(), &BSLight::QProcessedNodes>;
 template struct Emit<BSTArray<BSMultiBoundNode *, BSTArrayHeapAllocator> & (BSLight::*)(), &BSLight::QRooms>;
 template struct Emit<BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> & (BSShadowLight::*)(), &BSShadowLight::QSceneAccumArray>;
+template struct Emit<BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator> & (BSPortalGraph::*)(), &BSPortalGraph::QUnboundNodes>;
 template void BSTArray<BSMultiBoundNode *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSMultiBoundRoom *, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSPortal *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

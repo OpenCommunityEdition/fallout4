@@ -191,75 +191,6 @@ int Matcher_1401ab2c0::BGSInventoryList_CanUnequipObjectFunctor_op_call(Group_14
 }
 }   // namespace f4m_1401ab2c0
 
-// @f4 0x1401ab3a0
-// BGSInventoryList::AddItem   bgsinventorylist.cpp:233
-namespace f4m_1401ab3b0 {
-struct InventoryStack;
-struct ItemForm;
-struct InventoryEventSink;
-struct InventoryEventSinkArray
-{
-    InventoryEventSink** entries;
-    uint32_t capacity;
-    uint32_t allocatorState;
-    uint32_t size;
-};
-struct InventoryEventSource
-{
-    InventoryEventSinkArray sinks;
-    InventoryEventSinkArray pendingAdds;
-    InventoryEventSinkArray pendingRemovals;
-    uint32_t lockOwner;
-    uint32_t lockDepth;
-    bool dispatching;
-};
-struct InventoryItem
-{
-    ItemForm* form;
-    InventoryStack* stack;
-};
-struct InventoryWriteLock
-{
-    uint32_t ownerThread;
-    uint32_t lockState;
-};
-struct Inventory
-{
-    InventoryEventSource events;
-    InventoryItem* items;
-    uint32_t capacity;
-    uint32_t allocatorState;
-    uint32_t size;
-    uint32_t flags;
-    float cachedWeight;
-    uint32_t ownerHandle;
-    InventoryWriteLock writeLock;
-};
-
-bool BSReadWriteLock_IsWritingThread(InventoryWriteLock* lock);
-void BSReadWriteLock_LockForWrite(InventoryWriteLock* lock);
-void BSReadWriteLock_UnlockWrite(InventoryWriteLock* lock);
-void BGSInventoryList_AddItem_PostLock(Inventory* inventory, ItemForm* form, InventoryStack* stack,
-                   uint32_t* oldCount, uint32_t* newCount);
-
-void BGSInventoryList_AddItem(Inventory* inventory, ItemForm* form, InventoryStack* stack,
-                   uint32_t* oldCount, uint32_t* newCount)
-{
-    InventoryWriteLock* lock = &inventory->writeLock;
-    if (BSReadWriteLock_IsWritingThread(lock))
-    {
-        BGSInventoryList_AddItem_PostLock(inventory, form, stack, oldCount, newCount);
-    }
-    else
-    {
-        BSReadWriteLock_LockForWrite(lock);
-        BGSInventoryList_AddItem_PostLock(inventory, form, stack, oldCount, newCount);
-        if (lock)
-            BSReadWriteLock_UnlockWrite(lock);
-    }
-}
-}   // namespace f4m_1401ab3b0
-
 // @f4 0x1401ab9f0
 // BGSInventoryList::AddItem   bgsinventorylist.cpp:206
 namespace f4m_1401aba00 {
@@ -2079,50 +2010,6 @@ int FlagQueryVisitor::lambda_367b5fb1_op_call(FlagNode* a_node)
     return *keepGoing;
 }
 }   // namespace f4m_1401ae5c0
-
-// @f4 0x1401ae6b0
-// <lambda_b76d820a610fac25b29f8415eb82d5da>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401ae6c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b76d820a_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401ae6c0
-
-// @f4 0x1401ae830
-// <lambda_4ff8476180e89390fba4095707396283>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401ae840 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_4ff84761_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1401ae840
-
-// @f4 0x1401ae850
-// <lambda_4ff8476180e89390fba4095707396283>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401ae860 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_4ff84761(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1401ae860
 
 // @f4 0x1401aec80
 // Find<BGSInventoryItem,<lambda_5334efd68637301ae64e2aad1959c4e3>,BSTArrayHeapAllocator,TESBoundObject const *>   bstarrayalg.h:197
@@ -4222,18 +4109,6 @@ void BGSInventoryItem_StackPtrArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_1401b0320
 
-// @f4 0x1401b0590
-// SaveGameFunctor::operator()   bgsinventorylist.cpp:337
-namespace f4m_1401b05a0 {
-void BGSInventoryItem_SaveGame(void*, void*);
-
-int SaveGameFunctor_op_call(void* apArg1, void* apArg2)
-{
-    BGSInventoryItem_SaveGame(apArg2, *(void**)apArg1);
-    return 1;
-}
-}   // namespace f4m_1401b05a0
-
 // @f4 0x1401b08a0
 // ProcessWeaponStrikeMagicFunctor::CompareData   bgsinventorylist.cpp:694
 namespace f4m_1401b08b0 {
@@ -4319,53 +4194,6 @@ bool RefMatchFunctor::IsMatch(MatchArgument* argument)
     return *found == this->id;
 }
 }   // namespace f4m_1401b0930
-
-// @f4 0x1401b0f10
-// ProcessWeaponStrikeMagicFunctor::QFoundEnchantment   bgsinventorylist.cpp:711
-namespace f4m_1401b0f20 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* ProcessWeaponStrikeMagicFunctor_QFoundEnchantment(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_1401b0f20
-
-// @f4 0x1401b0f20
-// ProcessWeaponStrikeMagicFunctor::QFoundPoison   bgsinventorylist.cpp:712
-namespace f4m_1401b0f30 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* ProcessWeaponStrikeMagicFunctor_QFoundPoison(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_1401b0f30
-
-// @f4 0x1401b0f50
-// SetTimeLeftFunctor::QTime   bgsinventorylist.cpp:610
-namespace f4m_1401b0f60 {
-// The object this accessor reads from; the float it returns sits at 0x10.
-struct Rec1401b0f60 {
-    uint64_t unk00;   // 0x00
-    uint64_t unk08;   // 0x08
-    float unk10;      // 0x10
-};
-
-float SetTimeLeftFunctor_QTime(Rec1401b0f60* self)
-{
-    return self->unk10;
-}
-}   // namespace f4m_1401b0f60
 
 // @f4 0x1401b10d0
 // ModTimeLeftFunctor::WriteDataImpl   bgsinventorylist.cpp:631
@@ -4582,17 +4410,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429af110
 
-// @f4 0x1429af130
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429af140 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429af140
-
 // @f4 0x1429af140
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429af150 {
@@ -4603,91 +4420,6 @@ void* init_MaxKeyValue_4(void) {
     return atexit_f(&destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_1429af150
-
-// @f4 0x1429af1a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429af1b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429af1b0
-
-// @f4 0x1429af1c0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429af1d0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429af1d0
-
-// @f4 0x1429af1e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429af1f0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429af1f0
-
-// @f4 0x1429af200
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429af210 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429af210
-
-// @f4 0x1429af220
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429af230 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d4aa4;
-extern "C" float DAT_1458d4aa8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d4aa4 = v;
-    DAT_1458d4aa8 = v;
-}
-}   // namespace f4m_1429af230
-
-// @f4 0x1429af250
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429af260 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d4a94;
-extern "C" float DAT_1458d4a98;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d4a94 = v;
-    DAT_1458d4a98 = v;
-}
-}   // namespace f4m_1429af260
 
 // @f4 0x142b59750
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -4722,16 +4454,6 @@ void ReleaseObjectHandleTable_142b59760()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b59760
-
-// @f4 0x142b597d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b597e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b597e0
 
 // @f4 0x142b597e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

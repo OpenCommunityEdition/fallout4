@@ -3,37 +3,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x14231fae0
-// Scaleform::GFx::ConstShapeWithStyles::ConstShapeWithStyles   gfx_shapeswf.h:196
-namespace f4m_14231faf0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-};
-extern void* DAT_142eba6e0[];
-void GFx_ShapeDataBase_ctor(Object* apThis);
-
-Object* GFx_ConstShapeWithStyles_ctor(Object* apThis)
-{
-	GFx_ShapeDataBase_ctor(apThis);
-	apThis->pVtable = DAT_142eba6e0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	return apThis;
-}
-}   // namespace f4m_14231faf0
-
 // @f4 0x14231fb20
 // Scaleform::GFx::MorphCharacterDef::MorphCharacterDef   gfx_morphcharacter.cpp:31
 namespace f4m_14231fb30 {
@@ -293,16 +262,6 @@ void* Unknown142320140::GFx_MorphCharacterDef_GetShape()
 }
 }   // namespace f4m_142320140
 
-// @f4 0x142320140
-// Scaleform::GFx::MorphCharacterDef::IsEqualGeometry   gfx_morphcharacter.cpp:423
-namespace f4m_142320150 {
-// Always false (a trivial override).
-bool GFx_MorphCharacterDef_IsEqualGeometry()
-{
-    return false;
-}
-}   // namespace f4m_142320150
-
 // @f4 0x142320150
 // Scaleform::GFx::MorphCharacterDef::NeedsResolving   gfx_morphcharacter.h:59
 namespace f4m_142320160 {
@@ -329,70 +288,6 @@ bool FUN_142320160_Object::GFx_MorphCharacterDef_NeedsResolving() const
     return false;
 }
 }   // namespace f4m_142320160
-
-// @f4 0x142321c10
-// Scaleform::GFx::Stream::ReadVariableCount   gfx_stream.h:330
-namespace f4m_142321c20 {
-// Buffered byte stream reader.
-struct StreamReader
-{
-    void* vtable;           // 00
-    uint64_t unk08;         // 08
-    uint64_t unk10;         // 10
-    uint64_t unk18;         // 18
-    void* file;             // 20
-    uint8_t currentByte;    // 28
-    uint8_t unusedBits;     // 29
-    uint16_t unk2A;         // 2A
-    uint32_t unk2C;         // 2C
-    uint64_t unk30;         // 30
-    uint64_t unk38;         // 38
-    uint64_t unk40;         // 40
-    uint32_t unk48;         // 48
-    uint32_t position;      // 4C
-    uint32_t dataSize;      // 50
-    uint32_t unk54;         // 54
-    uint64_t unk58;         // 58
-    uint8_t* buffer;        // 60
-
-    void Align() { unusedBits = 0; }
-    void GFx_Stream_PopulateBuffer1();
-    void GFx_Stream_PopulateBuffer(int size);
-
-    void EnsureBuffer(int size)
-    {
-        if (static_cast<int>(dataSize - position) < size)
-            GFx_Stream_PopulateBuffer(size);
-    }
-
-    uint8_t ReadU8()
-    {
-        Align();
-        if (static_cast<int>(dataSize - position) < 1)
-            GFx_Stream_PopulateBuffer1();
-        return buffer[position++];
-    }
-
-    uint16_t ReadU16()
-    {
-        Align();
-        EnsureBuffer(2);
-        uint16_t value = static_cast<uint16_t>(buffer[position]) | static_cast<uint16_t>(buffer[position + 1] << 8);
-        position += 2;
-        return value;
-    }
-
-    uint32_t GFx_Stream_ReadVariableCount();
-};
-
-uint32_t StreamReader::GFx_Stream_ReadVariableCount()
-{
-    uint32_t count = ReadU8();
-    if (count == 0xFF)
-        count = ReadU16();
-    return count;
-}
-}   // namespace f4m_142321c20
 
 // @f4 0x142b245e0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_refcount.h:402

@@ -1,6 +1,9 @@
 #include <math.h>
 
 extern const float NI_HALF_PI;
+extern const float NI_TWO_PI;
+extern float s_fCosTableA[512];
+extern float s_fSinTableA[512];
 
 float NiFastATan2(float fY, float fX) {
     if (fX == 0.0f && fY == 0.0f)
@@ -29,4 +32,14 @@ float NiFastATan2(float fY, float fX) {
     if (fY > 0.0f && fX < 0.0f)
         fValue += 3.1415927f;
     return fValue;
+}
+
+void CreateSinTable() {
+    float fangle = NI_TWO_PI / 512.0f;
+    float angle = 0.0f;
+    for (unsigned int sample = 0; sample < 512; ++sample) {
+        s_fSinTableA[sample] = sinf(angle);
+        s_fCosTableA[sample] = cosf(angle);
+        angle += fangle;
+    }
 }

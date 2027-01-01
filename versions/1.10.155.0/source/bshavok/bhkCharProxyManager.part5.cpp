@@ -412,35 +412,6 @@ void bhkCharProxyManager_UnregisterAllCharProxyControllers(Object* object)
 }
 }   // namespace f4m_141dd22b0
 
-// @f4 0x141dd2320
-// bhkCharProxyManager::DeferredHkObjectInteractionsCmd::DeferredHkObjectInteractionsCmd   bhkcharproxymanager.cpp:30
-namespace f4m_141dd2330 {
-struct hkArr_141dd2330 {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-};
-
-struct Obj_141dd2330 {
-    void* first;
-    hkArr_141dd2330 arr;
-};
-
-extern char hkContainerHeapAllocator_s_alloc;
-void hkArrayBase_append(hkArr_141dd2330* arr, void* typeInfo, void* srcData, int32_t srcSize);
-
-Obj_141dd2330* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(Obj_141dd2330* self, const Obj_141dd2330* src)
-{
-    self->first = src->first;
-    hkArr_141dd2330* a = &self->arr;
-    a->data = 0;
-    a->size = 0;
-    a->capacityAndFlags = 0x80000000;
-    hkArrayBase_append(a, &hkContainerHeapAllocator_s_alloc, src->arr.data, src->arr.size);
-    return self;
-}
-}   // namespace f4m_141dd2330
-
 // @f4 0x141dd2740
 // bhkCharProxyManager::BeforeWholePhysicsUpdate_FinishImpl   bhkcharproxymanager.cpp:219
 namespace f4m_141dd2750 {
@@ -690,51 +661,6 @@ CharProxyBeforeWholePhysicsUpdateTask* CharProxyBeforeWholePhysicsUpdateTask::Ch
 }
 }   // namespace f4m_141dd3270
 
-// @f4 0x141dd32c0
-// `anonymous namespace'::CharProxyBeforeWholePhysicsUpdateTriggerSeenTask::`scalar deleting destructor'
-namespace f4m_141dd32d0 {
-extern const void* const DAT_142c4a7c0[];
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI CharProxyBeforeWholePhysicsUpdateTriggerSeenTask; REASONED destroys the object and conditionally releases its storage.
-void* DeleteCharProxyBeforeWholePhysicsUpdateTriggerSeenTask(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 32 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141dd32d0
-
-// @f4 0x141dd3eb0
-// `anonymous namespace'::CharProxyBeforeWholePhysicsUpdateTask::getName   bhkcharproxymanager.cpp:63
-namespace f4m_141dd3ec0 {
-void hkStringBuf_op_assign(void*, const char*);
-
-void CharProxyBeforeWholePhysicsUpdateTask_getName(void* apArg1, void* apArg2)
-{
-    hkStringBuf_op_assign(apArg2, "Character Proxy BetweenCollideAndSolve");
-}
-}   // namespace f4m_141dd3ec0
-
-// @f4 0x141dd3ec0
-// `anonymous namespace'::CharProxyBeforeWholePhysicsUpdateTriggerSeenTask::getName   bhkcharproxymanager.cpp:104
-namespace f4m_141dd3ed0 {
-void hkStringBuf_op_assign(void*, const char*);
-
-void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_getName(void* apArg1, void* apArg2)
-{
-    hkStringBuf_op_assign(apArg2, "Character Proxy BetweenCollideAndSolve ( Update Triggers Seen Only )");
-}
-}   // namespace f4m_141dd3ed0
-
 // @f4 0x141dd3ed0
 // `anonymous namespace'::CharProxyBeforeWholePhysicsUpdateTask::process   bhkcharproxymanager.cpp:44
 namespace f4m_141dd3ee0 {
@@ -879,32 +805,3 @@ void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask::process()
 }
 }
 }   // namespace f4m_141dd3fd0
-
-// @f4 0x142af9280
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af9290 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af9290
-
-// @f4 0x142af92a0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af92b0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146565594;
-extern float DAT_146565598;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_146565594 = fBS2HkScaleSC_f;
-	DAT_146565598 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af92b0

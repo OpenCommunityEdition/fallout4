@@ -6,12 +6,17 @@ class __declspec(dllexport) NiFilename;
 class __declspec(dllexport) BGSAddonNode;
 class __declspec(dllexport) TESModel;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nisystem/nifilename.h"
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/tesforms/objects/bgsaddonnode.h"

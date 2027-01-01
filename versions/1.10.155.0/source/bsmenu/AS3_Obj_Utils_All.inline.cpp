@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_Obj_Utils_All.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_utils { class __declspec(dllexport) ByteArray; } } } } }
+namespace Scaleform { class __declspec(dllexport) SysFile; }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) Object; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) IntervalTimer; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namespace fl_utils { class __declspec(dllexport) ByteArray; } } } } }
 namespace Scaleform { class __declspec(dllexport) WStringBuffer; }
@@ -11,7 +13,9 @@ namespace Scaleform { class __declspec(dllexport) DelegatedFile; }
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_intervaltimer.h"
 #include "scaleform/gfx/as3/as3_marshalling.h"
+#include "scaleform/gfx/as3/as3_object.h"
 #include "scaleform/gfx/as3/as3_stringmanager.h"
+#include "scaleform/gfx/as3/as3_traits.h"
 #include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/gfx/as3/as3_vm.h"
 #include "scaleform/gfx/as3/obj/as3_obj_xmllist.h"
@@ -21,11 +25,13 @@ namespace Scaleform { class __declspec(dllexport) DelegatedFile; }
 #include "scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.h"
 #include "scaleform/gfx/as3/obj/utils/as3_obj_utils_timer.h"
 #include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_sysfile.h"
 #include "scaleform/kernel/sf_wstring.h"
 
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_utils::ByteArray>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_utils::ByteArray>);

@@ -18,7 +18,6 @@
 "?DetectionState_Copy@f4m_140f62120@@YAXPEAUParams_140f62120@1@PEBU21@@Z": "?Copy@DetectionState@@QEAAXPEBV1@@Z",
 "?DetectionState_SetDetectionData@f4m_140f61f30@@YAXPEAUEntry@1@HI_NTFlaggedFloat@1@HPEBI33@Z": "?SetDetectionData@DetectionState@@QEAAXVDetectionLevels@@W4DETECTION_TYPE@@_N2W4ACTOR_LOS_LOCATION@@AEBVNiPoint3@@44@Z",
 "?DetectionState_ctor@f4m_140f61e20@@YAPEAUObject@1@PEAU21@@Z": "??0DetectionState@@QEAA@XZ",
-"?DetectionState_dtor@f4m_140f61f10@@YAXPEAUObj@1@@Z": "??1DetectionState@@UEAA@XZ",
 "?DetectionState_scalar_deleting_destructor@Cls140f62560@f4m_140f62560@@QEAAPEAV12@H@Z": "??_EDetectionState@@UEAAPEAXI@Z",
 "?LoadDataEndian@BGSLoadGameBuffer@f4m_140f62420@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?LoadGame@AITimeStamp@f4m_140f62420@@QEAAXPEAVBGSLoadGameBuffer@2@@Z": "?LoadGame@AITimeStamp@@QEAAXPEAVBGSLoadGameBuffer@@@Z",

@@ -32,12 +32,6 @@ uint32_t * BGSChangeLocationEvent_ctor(uint32_t * __restrict argument1,int64_t a
 }
 }   // namespace f4m_1407e71d0
 
-// @f4 0x1407e7230
-// BGSClearLocationEvent::BGSClearLocationEvent   bgsmiscevents.cpp:39
-namespace f4m_1407e7240 {
-void* BGSClearLocationEvent_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1407e7240
-
 // @f4 0x1407e7240
 // BGSScriptEvent::BGSScriptEvent   bgsmiscevents.cpp:55
 namespace f4m_1407e7250 {
@@ -536,12 +530,6 @@ Object* BGSInfectionEvent_ctor(Object* object, const Source* source, void* value
 }
 }   // namespace f4m_1407e76d0
 
-// @f4 0x1407e7720
-// BGSCureEvent::BGSCureEvent   bgsmiscevents.cpp:196
-namespace f4m_1407e7730 {
-void* BGSCureEvent_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1407e7730
-
 // @f4 0x1407e7730
 // BGSNewVoicePowerEvent::BGSNewVoicePowerEvent   bgsmiscevents.cpp:207
 namespace f4m_1407e7740 {
@@ -638,21 +626,6 @@ extern "C" Result* BGSDiscoverDeadBodyEvent_ctor(Result* out, Input* first, Inpu
     return out;
 }
 }   // namespace f4m_1407e77a0
-
-// @f4 0x1407e7820
-// BGSIncreaseLevelEvent::BGSIncreaseLevelEvent   bgsmiscevents.cpp:233
-namespace f4m_1407e7830 {
-struct Self1407e7830 {
-    int value;
-};
-
-// src: reasoned — stores a dword and returns the object
-Self1407e7830* BGSIncreaseLevelEvent_ctor(Self1407e7830* self, int value)
-{
-    self->value = value;
-    return self;
-}
-}   // namespace f4m_1407e7830
 
 // @f4 0x1407e7830
 // BGSRelationshipChangeRankEvent::BGSRelationshipChangeRankEvent   bgsmiscevents.cpp:246
@@ -944,49 +917,6 @@ Entry_1407e7ad0::Entry_1407e7ad0(Reference_1407e7ad0* reference, uint32_t k, voi
 }
 }   // namespace f4m_1407e7ad0
 
-// @f4 0x1407e7b30
-// BGSServedTime::BGSServedTime   bgsmiscevents.cpp:336
-namespace f4m_1407e7b40 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned int u14;
-};
-
-
-
-Object* BGSServedTime_ctor(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
-{
-	apThis->u10 = (unsigned int)auiArg1;
-	apThis->u8 = auiArg2;
-	apThis->u14 = (unsigned int)auiArg4;
-	apThis->u0 = auiArg3;
-	return apThis;
-}
-}   // namespace f4m_1407e7b40
-
-// @f4 0x1407e7b50
-// BGSEscapeJailEvent::BGSEscapeJailEvent   bgsmiscevents.cpp:350
-namespace f4m_1407e7b60 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1407e7b60
-
 // @f4 0x1407e7b70
 // BGSTrespassEvent::BGSTrespassEvent   bgsmiscevents.cpp:364
 namespace f4m_1407e7b80 {
@@ -1193,18 +1123,6 @@ HandlePair_1407e7d60* BGSCastMagicEvent_ctor(HandlePair_1407e7d60* out, Referenc
     return out;
 }
 }   // namespace f4m_1407e7d60
-
-// @f4 0x1407e7df0
-// BGSStartQuestEvent::BGSStartQuestEvent   bgsmiscevents.cpp:453
-namespace f4m_1407e7e00 {
-void* BGSStartQuestEvent_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1407e7e00
-
-// @f4 0x1407e7e00
-// BGSLocationLoadedStoryEvent::BGSLocationLoadedStoryEvent   bgsmiscevents.cpp:443
-namespace f4m_1407e7e10 {
-void* BGSLocationLoadedStoryEvent_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1407e7e10
 
 // @f4 0x1407e7e10
 // BGSOnActorAttachEvent::BGSOnActorAttachEvent   bgsmiscevents.cpp:431
@@ -1423,133 +1341,6 @@ HandleAndValue_1407e7ff0::HandleAndValue_1407e7ff0(TESObjectREFR* ref, uint32_t 
 {
 }
 }   // namespace f4m_1407e7ff0
-
-// @f4 0x1407e8060
-// <lambda_1e95a345534cd6dbc1de6600ef0d5693>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407e8070 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1e95a345_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407e8070
-
-// @f4 0x1407e80e0
-// <lambda_8d088edbada73fa916ac69d4923b0159>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407e80f0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_8d088edb_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407e80f0
-
-// @f4 0x1407e8170
-// <lambda_a86265c2045df0e75617318e48b275e2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407e8180 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a86265c2_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407e8180
-
-// @f4 0x1407e81c0
-// <lambda_a86265c2045df0e75617318e48b275e2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407e81d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a86265c2(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407e81d0
-
-// @f4 0x1407e8240
-// <lambda_10fc3520e01bad210c488f04da96e0d7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407e8250 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_10fc3520_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407e8250
-
-// @f4 0x1407e8260
-// <lambda_10fc3520e01bad210c488f04da96e0d7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407e8270 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_10fc3520(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407e8270
 
 // @f4 0x142a698c0
 // `dynamic initializer for 'BGSAddToPlayerInventoryEvent::MemberArray''   bgsmiscevents.cpp:109
@@ -2180,18 +1971,6 @@ void init_MemberArray_35()
     atexit_f(destroy_MemberArray_35);
 }
 }   // namespace f4m_142a69f30
-
-// @f4 0x142a69f50
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a69f60 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a69f60
 
 // @f4 0x142a69f60
 // `dynamic initializer for 'RegisterBGSAddToPlayerInventoryEvent''   bgsmiscevents.cpp:109

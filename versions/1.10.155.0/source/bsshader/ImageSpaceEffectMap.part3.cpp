@@ -3,29 +3,6 @@
 #include "NiPoint3.h"
 #include <stdlib.h>
 
-// @f4 0x1428d4df0
-// ImageSpaceEffectMap::ImageSpaceEffectMap   imagespaceeffectmap.cpp:19
-namespace f4m_1428d4e00 {
-// src: RTTI vtable ??_7ImageSpaceEffectMap@@6B@ (ImageSpaceEffectMap's virtual function table)
-extern void* DAT_14309e0b8[];
-
-// src: RTTI (ImageSpaceEffect); its constructor, which sets up the effect's arrays.
-void ImageSpaceEffect_ctor(void* effect);
-
-// src: RTTI (ImageSpaceEffectMap, derived from ImageSpaceEffect)
-struct ImageSpaceEffectMap {
-    void** vtbl;
-};
-
-// Constructor of ImageSpaceEffectMap: builds the ImageSpaceEffect base, then installs the map effect's vtable.
-ImageSpaceEffectMap* ImageSpaceEffectMap_ctor(ImageSpaceEffectMap* self)
-{
-    ImageSpaceEffect_ctor(self);
-    self->vtbl = DAT_14309e0b8;
-    return self;
-}
-}   // namespace f4m_1428d4e00
-
 // @f4 0x1428d4e20
 // ImageSpaceEffectMap::~ImageSpaceEffectMap   imagespaceeffectmap.cpp:24
 namespace f4m_1428d4e30 {
@@ -121,30 +98,6 @@ bool ImageSpaceEffectMap_UpdateParams(ImageSpaceEffectMapView* effect, void* par
     return true;
 }
 }   // namespace f4m_1428d4fe0
-
-// @f4 0x1428d5040
-// ImageSpaceEffectMap::`scalar deleting destructor'
-namespace f4m_1428d5050 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectMap_dtor(void*, int);
-
-void* ImageSpaceEffectMap_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectMap_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428d5050
 
 // @f4 0x1428d50a0
 // ImageSpaceEffectMap::IsActive   imagespaceeffectmap.h:44

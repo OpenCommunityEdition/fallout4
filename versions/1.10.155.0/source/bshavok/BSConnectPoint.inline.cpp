@@ -12,6 +12,7 @@ namespace BSConnectPoint { class __declspec(dllexport) Parent; }
 #include "bscore/bststatichashmap.h"
 #include "bshavok/bhkutilfunctions.h"
 #include "bshavok/bsconnectpoint.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"

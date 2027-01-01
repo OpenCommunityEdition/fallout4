@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8c20
-// hkbContext::staticClass   hkbcontextreflection.cpp:82
-namespace f4m_141de8c30 {
-extern unsigned char hkbContextClass_f[];
-
-void* hkbContext_staticClass()
-{
-    return hkbContextClass_f;
-}
-}   // namespace f4m_141de8c30
-
 // @f4 0x141de8c30
 // cleanupLoadedObjecthkbContext   hkbcontextreflection.cpp:89
 namespace f4m_141de8c40 {

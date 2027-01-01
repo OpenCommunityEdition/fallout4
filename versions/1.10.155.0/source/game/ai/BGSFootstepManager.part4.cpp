@@ -5,58 +5,6 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x140e8f470
-// BGSFootstepManager::ProcessEvent   bgsfootstepmanager.cpp:85
-namespace f4m_140e8f480 {
-// The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
-extern "C" { extern __declspec(thread) uint32_t etMemContextS; }
-
-// The footstep reset.  src: traced callee
-extern "C" void InitCachedFormData();
-
-// The saved thread-local state.  src: reasoned name
-struct TlsState {
-    uint32_t m_uSaved;   // +0x00
-};
-
-// Runs the reset under a temporary thread-local state.  src: reasoned name
-int BGSFootstepManager_ProcessEvent(void* self, uint32_t* a2)
-{
-    TlsState state;
-    state.m_uSaved = etMemContextS;
-    etMemContextS = 0x2e;
-
-    if (*a2 == 2)
-        InitCachedFormData();
-
-    etMemContextS = state.m_uSaved;
-    return 0;
-}
-}   // namespace f4m_140e8f480
-
-// @f4 0x140e8f4c0
-// BGSFootstepManager::IsFootstepEvent   bgsfootstepmanager.cpp:99
-namespace f4m_140e8f4d0 {
-extern char DAT_143795268[];
-void BSTSetBase_GetIsElement(void*, unsigned __int64);
-
-void BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 auiArg1)
-{
-	BSTSetBase_GetIsElement(DAT_143795268, auiArg1 + 8);
-}
-}   // namespace f4m_140e8f4d0
-
-// @f4 0x140e8f4e0
-// BGSFootstepManager::IsValidMidairFootstep   bgsfootstepmanager.cpp:107
-namespace f4m_140e8f4f0 {
-extern uint8_t DAT_143795298;
-void* BSTSetBase_GetIsElement(void*);
-
-void* BGSFootstepManager_IsValidMidairFootstep(void) {
-    return BSTSetBase_GetIsElement(&DAT_143795298);
-}
-}   // namespace f4m_140e8f4f0
-
 // @f4 0x140e8f940
 // <lambda_c1bcd173dcbcd77def9afa440c2e39a4>::operator()   bgsfootstepmanager.cpp:31
 namespace f4m_140e8f950 {
@@ -98,47 +46,6 @@ uint32_t lambda_c1bcd173(uint64_t arg1)
     return 1;
 }
 }   // namespace f4m_140e8f9b0
-
-// @f4 0x140e8fa20
-// <lambda_53c48bf4ad6ee00103be9d377218b8a4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e8fa30 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_53c48bf4_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e8fa30
-
-// @f4 0x140e8fab0
-// <lambda_e3e417693981250ab0cc18f6ad563056>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e8fac0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e3e41769_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140e8fac0
-
-// @f4 0x140e8fad0
-// <lambda_e3e417693981250ab0cc18f6ad563056>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e8fae0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_e3e41769(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140e8fae0
 
 // @f4 0x140e8fb00
 // TESDataHandler::ForEachFormOfType<<lambda_c1bcd173dcbcd77def9afa440c2e39a4> >   tesdatahandler.h:413
@@ -276,31 +183,6 @@ void* ScalarDeletingDestructor(BGSFootstepManager* object, unsigned int flags)
 }
 }   // namespace f4m_140e8fdb0
 
-// @f4 0x142aa91f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa9200 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa9200
-
-// @f4 0x142aa9200
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142aa9210 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142aa9210
-
 // @f4 0x142aa9210
 // `anonymous namespace'::`dynamic initializer for 'ValidFootstepTags''   bgsfootstepmanager.cpp:20
 namespace f4m_142aa9220 {
@@ -326,16 +208,6 @@ void init_ValidMidairTags()
     atexit_f(destroy_ValidMidairTags);
 }
 }   // namespace f4m_142aa9230
-
-// @f4 0x142bdfea0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bdfeb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bdfeb0
 
 // @f4 0x142bdfeb0
 // `anonymous namespace'::`dynamic atexit destructor for 'ValidFootstepTags''

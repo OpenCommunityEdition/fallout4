@@ -249,62 +249,6 @@ void* f_2_StringReader_scalar_deleting_destructor(Object* apArg1, unsigned char 
 }
 }   // namespace f4m_1422fa090
 
-// @f4 0x1422fa0d0
-// Scaleform::GFx::Stream::CloseTag   gfx_stream.cpp:530
-namespace f4m_1422fa0e0 {
-namespace Scaleform { namespace GFx {
-class Stream {
-public:
-    void CloseTag();
-    void SetPosition(int pos);
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
-    uint8_t UnusedBits;            // 29
-    uint16_t unk2a;
-    uint32_t unk2c;
-    uint64_t unk30;
-    uint64_t unk38;
-    int TagStack[2];               // 40
-    unsigned TagStackEntryCount;   // 48
-};
-}}
-
-// src: PC_PDB_2019 0x1422fa0e0
-void Scaleform::GFx::Stream::CloseTag() {
-    --TagStackEntryCount;
-    SetPosition(TagStack[TagStackEntryCount]);
-    UnusedBits = 0;
-}
-}   // namespace f4m_1422fa0e0
-
-// @f4 0x1422fa140
-// Scaleform::GFx::Stream::GetLog   gfx_stream.cpp:738
-namespace f4m_1422fa150 {
-class EnchantmentItem;
-
-// src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
-// The factory is polymorphic, so the vtable pointer occupies offset 0 and the
-// form it hands out lives in the pointer at offset 8.
-template <class T, int FormType>
-class ConcreteFormFactory
-{
-public:
-    virtual ~ConcreteFormFactory();
-    virtual void *GFx_Stream_GetLog();
-
-    void *form;
-};
-
-void *ConcreteFormFactory<EnchantmentItem, 24>::GFx_Stream_GetLog()
-{
-    return form;
-}
-}   // namespace f4m_1422fa150
-
 // @f4 0x1422fa160
 // Scaleform::GFx::Stream::GetTagEndPosition   gfx_stream.cpp:539
 namespace f4m_1422fa170 {
@@ -514,42 +458,6 @@ void Stream::Initialize(File* pinput, Log* plog, ParseControl* pparseControl)
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1422fa220
-
-// @f4 0x1422fa2f0
-// Scaleform::GFx::Stream::IsVerboseParse   gfx_stream.cpp:740
-namespace f4m_1422fa300 {
-// src: PC_PDB_2019 0x1422fa300
-
-namespace Scaleform
-{
-
-class Log;
-
-namespace GFx
-{
-
-class ParseControl;
-
-class Stream
-{
-public:
-    bool IsVerboseParse() const;
-
-private:
-    void *unk00;                   // 0x00
-    Scaleform::Log *pLog;          // 0x08
-    ParseControl *pParseControl;   // 0x10
-    unsigned int ParseFlags;       // 0x18
-};
-
-bool Stream::IsVerboseParse() const
-{
-    return (ParseFlags & 1) != 0;
-}
-
-}   // namespace GFx
-}   // namespace Scaleform
-}   // namespace f4m_1422fa300
 
 // @f4 0x1422fa300
 // Scaleform::GFx::Stream::IsVerboseParseAction   gfx_stream.cpp:746
@@ -829,17 +737,6 @@ int Stream::OpenTag_1422fa480() {
 }
 }
 }   // namespace f4m_1422fa480
-
-// @f4 0x1422fa570
-// Scaleform::GFx::Stream::PopulateBuffer1   gfx_stream.cpp:267
-namespace f4m_1422fa580 {
-void GFx_Stream_PopulateBuffer(void*, int);
-
-void GFx_Stream_PopulateBuffer1(void* apArg1)
-{
-    GFx_Stream_PopulateBuffer(apArg1, 1);
-}
-}   // namespace f4m_1422fa580
 
 // @f4 0x1422fa720
 // Scaleform::GFx::Stream::ReadCxformRgb   gfx_stream.cpp:580
@@ -1941,63 +1838,6 @@ void Scaleform::GFx::Stream::ReadRect(Render::Rect<float>* pr)
     pr->y2 = float(ReadSInt(nbits));
 }
 }   // namespace f4m_1422fb350
-
-// @f4 0x1422fb430
-// Scaleform::GFx::Stream::ReadRgb   gfx_stream.cpp:669
-namespace f4m_1422fb440 {
-extern void GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
-
-void GFx_Stream_ReadRgb(int64_t argument1,uint8_t *argument2)
-{
-  uint8_t value1;
-
-  *(uint8_t *)(argument1 + 0x29) = 0;
-  if (*(int *)(argument1 + 0x50) - *(int *)(argument1 + 0x4c) < 1) {
-    GFx_Stream_PopulateBuffer((uint64_t)(argument1), (uint64_t)(1));
-  }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(argument1 + 0x4c) + *(int64_t *)(argument1 + 0x60));
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument1 + 0x4c) + 1;
-  argument2[2] = value1;
-  *(uint8_t *)(argument1 + 0x29) = 0;
-  if (*(int *)(argument1 + 0x50) - *(int *)(argument1 + 0x4c) < 1) {
-    GFx_Stream_PopulateBuffer((uint64_t)(argument1), (uint64_t)(1));
-  }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(argument1 + 0x4c) + *(int64_t *)(argument1 + 0x60));
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument1 + 0x4c) + 1;
-  argument2[1] = value1;
-  *(uint8_t *)(argument1 + 0x29) = 0;
-  if (*(int *)(argument1 + 0x50) - *(int *)(argument1 + 0x4c) < 1) {
-    GFx_Stream_PopulateBuffer((uint64_t)(argument1), (uint64_t)(1));
-  }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(argument1 + 0x4c) + *(int64_t *)(argument1 + 0x60));
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument1 + 0x4c) + 1;
-  *argument2 = value1;
-  argument2[3] = 0xff;
-  return;
-}
-}   // namespace f4m_1422fb440
-
-// @f4 0x1422fb4e0
-// Scaleform::GFx::Stream::ReadRgba   gfx_stream.cpp:678
-namespace f4m_1422fb4f0 {
-extern void GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
-extern void GFx_Stream_ReadRgb(void);
-
-void GFx_Stream_ReadRgba(int64_t argument1,int64_t argument2)
-{
-  uint8_t value1;
-
-  GFx_Stream_ReadRgb();
-  *(uint8_t *)(argument1 + 0x29) = 0;
-  if (*(int *)(argument1 + 0x50) - *(int *)(argument1 + 0x4c) < 1) {
-    GFx_Stream_PopulateBuffer((uint64_t)(argument1), (uint64_t)(1));
-  }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(argument1 + 0x4c) + *(int64_t *)(argument1 + 0x60));
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument1 + 0x4c) + 1;
-  *(uint8_t *)(argument2 + 3) = value1;
-  return;
-}
-}   // namespace f4m_1422fb4f0
 
 // @f4 0x1422fb530
 // Scaleform::GFx::Stream::ReadS32   gfx_stream.h:325

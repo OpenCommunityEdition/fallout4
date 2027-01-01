@@ -33,31 +33,6 @@ extern "C" BGSMenuIcon_1404b4780* BGSMenuIcon_ctor(BGSMenuIcon_1404b4780* self)
 }
 }   // namespace f4m_1404b4780
 
-// @f4 0x1404b47c0
-// BGSMenuIcon::~BGSMenuIcon   bgsmenuicon.cpp:39
-namespace f4m_1404b47d0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	void** pVtable20;
-};
-extern void* DAT_142c90528[];
-extern void* DAT_142c90788[];
-void TESForm_ClearData(Object* apThis);
-void TESTexture_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-void BGSMenuIcon_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c90528;
-	apThis->pVtable20 = DAT_142c90788;
-	TESForm_ClearData(apThis);
-	TESTexture_dtor(&apThis->pVtable20);
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_1404b47d0
-
 // @f4 0x1404b4810
 // BGSMenuIcon::Load   bgsmenuicon.cpp:47
 namespace f4m_1404b4820 {
@@ -289,47 +264,6 @@ bool BGSMenuIcon::Load(TESFile* file)
     return true;
 }
 }   // namespace f4m_1404b4820
-
-// @f4 0x1404b4bb0
-// BGSMenuIcon::`scalar deleting destructor'
-namespace f4m_1404b4bc0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    void* m20; // +0x20
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c90528[];
-extern unsigned char DAT_142c90788[];
-extern unsigned char DAT_1438cc980[];
-void* TESForm_dtor(void*);
-void* TESForm_ClearData(Object*, int);
-void* TESTexture_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSMenuIcon_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142c90528;
-    apArg1->m20 = DAT_142c90788;
-    TESForm_ClearData(apArg1, apArg2);
-    TESTexture_dtor(&apArg1->m20);
-    TESForm_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1404b4bc0
 
 // @f4 0x1404b4c40
 // ConcreteFormFactory<BGSMenuIcon,10>::Create   tesform.h:210

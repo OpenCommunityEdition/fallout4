@@ -228,12 +228,3 @@ uint64_t BGSUnloadedFormBuffer_GetOverhead(uint64_t arg1, uint64_t arg2, uint64_
     return (static_cast<uint64_t>((static_cast<uint32_t>(value3) + static_cast<uint32_t>(value3))) + 9);
 }
 }   // namespace f4m_140d0b070
-
-// @f4 0x140d0b0a0
-// BGSUnloadedFormBuffer::QBufferOffset   bgsunloadedformbuffer.cpp:312
-namespace f4m_140d0b0b0 {
-int BGSUnloadedFormBuffer_QBufferOffset()
-{
-    return -1;
-}
-}   // namespace f4m_140d0b0b0

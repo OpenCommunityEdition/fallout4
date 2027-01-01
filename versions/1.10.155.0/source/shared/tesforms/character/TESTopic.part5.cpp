@@ -902,38 +902,6 @@ EntryItem* EntryOwner::TESTopic_GetValidInfoByIndex( uint32_t targetIndex ) // s
 }
 }   // namespace f4m_1406196f0
 
-// @f4 0x140619790
-// TESTopic::ClearSaidOnceInfos   testopic.cpp:979
-namespace f4m_1406197a0 {
-struct Item_1406197a0
-{
-    char pad[0x43];
-    uint8_t flag43;
-    uint16_t pad44 : 2;
-    uint16_t bit2 : 1;
-    bool IsBit2() const { return bit2; }
-};
-
-struct Owner_1406197a0
-{
-    char pad[0x50];
-    Item_1406197a0** items;
-    uint32_t pad58;
-    uint32_t pad5c;
-    uint32_t count;
-};
-void TESTopicInfo_ResetSaidOnceFlags(Item_1406197a0* item);
-void TESTopic_ClearSaidOnceInfos(Owner_1406197a0* self)
-{
-    for (uint32_t i = 0; i < self->count; ++i)
-    {
-        Item_1406197a0* item = self->items[i];
-        if (item && item->IsBit2() && item->flag43)
-            TESTopicInfo_ResetSaidOnceFlags(item);
-    }
-}
-}   // namespace f4m_1406197a0
-
 // @f4 0x1406197f0
 // TESTopic::GetFullNameLength   testopic.cpp:2086
 namespace f4m_140619800 {
@@ -1017,30 +985,6 @@ const char* TESTopic_GetFullName(LocalizedTextOwner_140619850* owner)
     return table[index * 5]->text;
 }
 }   // namespace f4m_140619850
-
-// @f4 0x1406198b0
-// TESTopic::ResetInfoIndexes   testopic.cpp:1058
-namespace f4m_1406198c0 {
-struct SlotOwner;
-
-void TESTopicInfo_SetInfoIndex(void* item, uint16_t index);
-
-struct SlotOwner {
-    uint8_t unk00[0x50];
-    void** items;
-    uint8_t unk58[0x08];
-    uint32_t count;
-};
-
-void TESTopic_ResetInfoIndexes(SlotOwner* owner)
-{
-    for (uint16_t i = 0; i < owner->count; ++i) {
-        void* item = owner->items[i];
-        if (item != 0)
-            TESTopicInfo_SetInfoIndex(item, i);
-    }
-}
-}   // namespace f4m_1406198c0
 
 // @f4 0x140619910
 // TESTopic::InsertInfo   testopic.cpp:874
@@ -1407,43 +1351,6 @@ bool TESTopic_CompareTopics(TESTopic* apTopic1, TESTopic* apTopic2, bool abUsePr
 }
 }   // namespace f4m_140619db0
 
-// @f4 0x14061a1c0
-// TESTopic::IsParentForm   testopic.cpp:1881
-namespace f4m_14061a1d0 {
-class TESTopic;
-
-bool TESTopic_IsParentForm(const TESTopic*)
-{
-    return true;
-}
-}   // namespace f4m_14061a1d0
-
-// @f4 0x14061a1d0
-// TESTopic::IsFormTypeChild   testopic.cpp:1890
-namespace f4m_14061a1e0 {
-// TESTopic virtual slot 62 (src: RTTI). Compares the incoming character
-// against 'O' and reports whether they are equal.
-class TESTopic
-{
-public:
-    virtual bool TESTopic_IsFormTypeChild(char c);
-};
-
-bool TESTopic::TESTopic_IsFormTypeChild(char c)
-{
-    return c == 'O';
-}
-}   // namespace f4m_14061a1e0
-
-// @f4 0x14061a1e0
-// TESTopic::IsFormTypeDialogueChild   testopic.cpp:1899
-namespace f4m_14061a1f0 {
-bool TESTopic_IsFormTypeDialogueChild(unsigned char value)
-{
-    return value == 0x4fu;
-}
-}   // namespace f4m_14061a1f0
-
 // @f4 0x14061a790
 // TESTopic::GetMatchingInfo   testopic.cpp:1254
 namespace f4m_14061a7a0 {
@@ -1567,128 +1474,6 @@ unsigned int TESTopic_GetTopicChallangeSuccess(Topic_14061aa60* self) {
 }
 }   // namespace f4m_14061aa60
 
-// @f4 0x14061aae0
-// TESTopic::ResetChallengeInfos   testopic.cpp:1547
-namespace f4m_14061aaf0 {
-// Stand-in owner: the array of element pointers lives at 0x50, its count at 0x60.
-// src: REASONED - the loop shape matches the engine's pointer-array teardown pattern.
-class FUN_14061aaf0_Owner {
-public:
-    void TESTopic_ResetChallengeInfos();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void** entries;
-    uint64_t unk58;
-    uint32_t count;
-};
-
-void TESTopicInfo_SetSuccessLevel(void* element, int arg);
-void TESTopicInfo_SetHasPlayerHeardAlready(void* element, int arg);
-
-void FUN_14061aaf0_Owner::TESTopic_ResetChallengeInfos() {
-    for (uint32_t i = 0; i < count; ++i) {
-        void* element = entries[i];
-        if (element) {
-            TESTopicInfo_SetSuccessLevel(element, -1);
-            TESTopicInfo_SetHasPlayerHeardAlready(element, 0);
-        }
-    }
-}
-}   // namespace f4m_14061aaf0
-
-// @f4 0x14061ab50
-// TESTopic::ResetTopics   testopic.cpp:1869
-namespace f4m_14061ab60 {
-struct FUN_14061ab60_Sub {
-    virtual void FUN_14061ab60_vf0();
-    virtual void FUN_14061ab60_vf1();
-    virtual void FUN_14061ab60_vf2();
-    virtual void FUN_14061ab60_vf3();
-    virtual void FUN_14061ab60_vf4();
-    virtual void FUN_14061ab60_vf5();
-    virtual void FUN_14061ab60_vf6();
-    virtual void FUN_14061ab60_vf7();
-    virtual void FUN_14061ab60_vf8();
-    virtual void FUN_14061ab60_vf9();
-    virtual void FUN_14061ab60_vf10();
-    virtual void FUN_14061ab60_vf11();
-    virtual void FUN_14061ab60_vf12();
-    virtual void FUN_14061ab60_vf13();
-    virtual void FUN_14061ab60_vf14();
-    virtual void FUN_14061ab60_vf15();
-    virtual void FUN_14061ab60_vf16();
-    virtual void FUN_14061ab60_vf17();
-    virtual void FUN_14061ab60_vf18();
-    virtual void FUN_14061ab60_vf19();
-    virtual void FUN_14061ab60_vf20();
-    virtual void FUN_14061ab60_vf21();
-    virtual void FUN_14061ab60_vf22();
-    virtual void FUN_14061ab60_vf23();
-    virtual void FUN_14061ab60_vf24();
-    virtual void FUN_14061ab60_vf25();
-    virtual void FUN_14061ab60_vf26();
-    virtual void FUN_14061ab60_vf27();
-    virtual void FUN_14061ab60_vf28();
-    virtual void FUN_14061ab60_vf29();
-    virtual void FUN_14061ab60_vf30();
-    virtual void FUN_14061ab60_vf31();
-    virtual void FUN_14061ab60_vf32();
-    virtual void FUN_14061ab60_vf33();
-    virtual void FUN_14061ab60_vf34();
-    virtual void FUN_14061ab60_vf35();
-    virtual void FUN_14061ab60_vf36();
-    virtual void FUN_14061ab60_vf37();
-    virtual void FUN_14061ab60_vf38();
-    virtual void FUN_14061ab60_vf39();
-    virtual void FUN_14061ab60_vf40();
-    virtual void FUN_14061ab60_vf41(uint32_t arg);
-};
-
-struct FUN_14061ab60_Obj {
-    uint8_t unk00[0x34];
-    uint32_t flags;
-    uint8_t unk38[0x18];
-    FUN_14061ab60_Sub** items;
-    uint8_t unk58[0x08];
-    uint32_t count;
-};
-
-extern "C" void TESTopic_ResetTopics(FUN_14061ab60_Obj* self)
-{
-    self->flags &= 0xFF000000U;
-    for (uint32_t i = 0; i < self->count; ++i) {
-        FUN_14061ab60_Sub* item = self->items[i];
-        item->FUN_14061ab60_vf41(0);
-    }
-}
-}   // namespace f4m_14061ab60
-
-// @f4 0x14061aba0
-// TESTopic::GetFormEditorID   testopic.cpp:449
-namespace f4m_14061abb0 {
-extern "C" void* BSFixedString_QString(void* self);
-extern "C" void* DAT_142c4bb83;
-
-extern "C" void* TESTopic_GetFormEditorID(void* self)
-{
-    void* sub = reinterpret_cast<uint8_t*>(self) + 0x70;
-    void* result = BSFixedString_QString(sub);
-    if (result != nullptr) {
-        return BSFixedString_QString(sub);
-    }
-    return &DAT_142c4bb83;
-}
-}   // namespace f4m_14061abb0
-
 // @f4 0x14061ac60
 // TESTopic::GetHasSameOwnerQuest   testopic.cpp:2025
 namespace f4m_14061ac70 {
@@ -1744,47 +1529,6 @@ bool TESTopic_GetHasSameOwnerQuest(TESForm* pSelf, TESForm* apTopic)
     return imyQuestID == iyourQuestID;
 }
 }   // namespace f4m_14061ac70
-
-// @f4 0x14061afa0
-// TESTopic::KillSDM   testopic.cpp:2075
-namespace f4m_14061afb0 {
-extern uint8_t DAT_1438cc980[];   // the block allocator
-extern int32_t DAT_1438cce00;     // its init state, 2 once ready
-
-void MemoryManager_UpdateInitState(void* allocator, int32_t* state);
-void MemoryManager_Deallocate(void* allocator, void* block, int flags);
-void BSFixedString_dtor(void* str); // releases a fixed string
-
-// src: reasoned (a table entry: an allocated name and its data)
-struct Entry_14061afb0
-{
-    void*    name; // 0x00
-    uint64_t unk08[4];
-};
-
-extern Entry_14061afb0 DAT_143716450[125];
-
-// Frees every entry's name block in the table.
-void TESTopic_KillSDM()
-{
-    Entry_14061afb0* entry = DAT_143716450;
-    size_t count = 125;
-    do
-    {
-        void* name = entry->name;
-        if (name)
-        {
-            BSFixedString_dtor(name);
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, name, 0);
-        }
-        ++entry;
-    } while (--count);
-}
-}   // namespace f4m_14061afb0
 
 // @f4 0x14061b020
 // TESTopic::GetMatchingInfo   testopic.cpp:1518
@@ -2115,28 +1859,6 @@ void TESTopic_InitInfoTree(int64_t argument1)
 }
 }   // namespace f4m_14061c3f0
 
-// @f4 0x14061c500
-// `anonymous namespace'::QuickSortTopicCompare   testopic.cpp:1157
-namespace f4m_14061c510 {
-extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
-
-struct Vtbl_14061c510 {
-    uint8_t unk00[0x1d0];
-    const char* (__fastcall* getName)(void* self);
-};
-
-struct Obj_14061c510 {
-    Vtbl_14061c510* vtable;
-};
-
-extern "C" int QuickSortTopicCompare_f(Obj_14061c510* self, Obj_14061c510* other)
-{
-    const char* a = other->vtable->getName(other);
-    const char* b = self->vtable->getName(self);
-    return _stricmp(b, a);
-}
-}   // namespace f4m_14061c510
-
 // @f4 0x14061c550
 // `anonymous namespace'::QuickSortTopicCompareByPriority   testopic.cpp:1165
 namespace f4m_14061c560 {
@@ -2223,138 +1945,6 @@ int CompareForms14061c560(const SortedForm14061c560* lhs, const SortedForm14061c
     return rhsKind > lhsKind ? 1 : -1;
 }
 }   // namespace f4m_14061c560
-
-// @f4 0x14061c5d0
-// <lambda_054a0478ffd8f57b14347c8c31f6b38a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14061c5e0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_054a0478_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14061c5e0
-
-// @f4 0x14061c650
-// <lambda_49d89b0d945c50e3ffd4bfb80b4bca65>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14061c660 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_49d89b0d_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14061c660
-
-// @f4 0x14061c6e0
-// <lambda_81c0c0d4cf8b051aea7f315092e5517a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14061c6f0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_81c0c0d4_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14061c6f0
-
-// @f4 0x14061c730
-// <lambda_81c0c0d4cf8b051aea7f315092e5517a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14061c740 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_81c0c0d4(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14061c740
-
-// @f4 0x14061c7f0
-// <lambda_bbfb1cf447c1bb7f6e54519246136916>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14061c800 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_bbfb1cf4_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14061c800
-
-// @f4 0x14061c810
-// <lambda_bbfb1cf447c1bb7f6e54519246136916>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14061c820 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_bbfb1cf4(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14061c820
 
 // @f4 0x14061d1c0
 // TESTopic::InfoTree::InfoTree   testopic.cpp:153
@@ -2586,43 +2176,6 @@ unsigned int TESTopic_InfoTree_QFirstRoot(UnkObject* self) {
 }
 }   // namespace f4m_14061e550
 
-// @f4 0x14061e550
-// BGSDialogueBranch::QFlagIsSet   bgsdialoguebranch.h:109
-namespace f4m_14061e560 {
-// An object with a 32-bit set of flags at +0x20.
-struct FlagHolder_14061e560
-{
-	void* unk00;           // 00
-	void* unk08;           // 08
-	void* unk10;           // 10
-	void* unk18;           // 18
-	unsigned int m_flags;  // 20
-
-	bool BGSDialogueBranch_QFlagIsSet(unsigned int a_bit) const;
-};
-
-// True when flag number a_bit is set.
-bool FlagHolder_14061e560::BGSDialogueBranch_QFlagIsSet(unsigned int a_bit) const
-{
-	return (m_flags & (1u << a_bit)) ? true : false;
-}
-}   // namespace f4m_14061e560
-
-// @f4 0x14061e5b0
-// TESTopic::InfoTree::Node::QLeft   testopic.cpp:123
-namespace f4m_14061e5c0 {
-struct Object_14061e5c0
-{
-    uint16_t value; // 0x00
-};
-
-// Returns the 16-bit field at offset 0x0.
-uint32_t InfoTree_Node_QLeft(const Object_14061e5c0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_14061e5c0
-
 // @f4 0x14061e5c0
 // TESTopic::InfoTree::QNodeA   testopic.cpp:142
 namespace f4m_14061e5d0 {
@@ -2648,19 +2201,6 @@ void* TESTopic_InfoTree_QNodeA_2(UnkObject* self) {
     return &self->unk04;
 }
 }   // namespace f4m_14061e5e0
-
-// @f4 0x14061e5e0
-// TESTopic::InfoTree::Node::QRight   testopic.cpp:125
-namespace f4m_14061e5f0 {
-struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
-};
-
-unsigned int InfoTree_Node_QRight(UnkObject* self) {
-    return self->unk02;
-}
-}   // namespace f4m_14061e5f0
 
 // @f4 0x14061e5f0
 // TESTopic::InfoTree::QSibling   testopic.cpp:207
@@ -2689,71 +2229,6 @@ void RandomUnsignedInt_f(void)
     return;
 }
 }   // namespace f4m_14061e660
-
-// @f4 0x14061e770
-// BSSimpleList<TESTopic *>::Remove   bssimplelist.inl:125
-namespace f4m_14061e780 {
-struct ListNode {
-    void* item;
-    ListNode* next;
-};
-
-void BSSimpleList_dtor(ListNode* node);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-typedef void (*NodeCallback)(ListNode* node, void* context);
-
-// Removes the first node holding the given item from a singly linked list whose head node is embedded.
-void BSSimpleList_Remove(ListNode* list, void** itemPointer, NodeCallback callback, void* context)
-{
-    void* item = *itemPointer;
-    if (item == 0)
-        return;
-    ListNode* second = list->next;
-    if (second == 0 && list->item == 0)
-        return;
-    ListNode* previous = list;
-    ListNode* node = list;
-    do {
-        if (node->item == item)
-            break;
-        previous = node;
-        node = node->next;
-    } while (node);
-    if (node == 0)
-        return;
-    if (node == list) {
-        if (second) {
-            list->next = second->next;
-            list->item = second->item;
-            second->next = 0;
-            if (callback) {
-                callback(second, context);
-                return;
-            }
-            BSSimpleList_dtor(second);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, second, false);
-        } else {
-            list->item = 0;
-        }    } else {
-        previous->next = node->next;
-        node->next = 0;
-        if (callback) {
-            callback(node, context);
-            return;
-        }
-        BSSimpleList_dtor(node);
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-    }
-}
-}   // namespace f4m_14061e780
 
 // @f4 0x1429d83f0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -2787,28 +2262,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429d8430
 
-// @f4 0x1429d8430
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d8440 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d8440
-
-// @f4 0x1429d8440
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429d8450 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d8450
-
 // @f4 0x1429d8450
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429d8460 {
@@ -2841,18 +2294,6 @@ void* init_MaxKeyValue_5(void) {
     return atexit_f(&destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_1429d8480
-
-// @f4 0x1429d84c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429d84d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429d84d0
 
 // @f4 0x1429d84d0
 // `dynamic initializer for 'OldFileFormIDMap''   testopic.cpp:481
@@ -2891,55 +2332,6 @@ void init_cSoundFile()
 }
 }   // namespace f4m_1429d8560
 
-// @f4 0x1429d8560
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d8570 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d8570
-
-// @f4 0x1429d8580
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d8590 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d8590
-
-// @f4 0x1429d85a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d85b0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d85b0
-
-// @f4 0x1429d85c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d85d0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d85d0
-
 // @f4 0x1429d87c0
 // `anonymous namespace'::`dynamic initializer for 'sTopicFactory''   testopic.cpp:227
 namespace f4m_1429d87d0 {
@@ -2954,38 +2346,6 @@ void init_sTopicFactory()
     atexit_f(destroy_sTopicFactory);
 }
 }   // namespace f4m_1429d87d0
-
-// @f4 0x1429d87f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d8800 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db4e4;
-extern float DAT_1459db4e8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db4e4 = fBS2HkScaleSC_f;
-	DAT_1459db4e8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d8800
-
-// @f4 0x1429d8820
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d8830 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db4d4;
-extern float DAT_1459db4d8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db4d4 = fHk2BSScaleSC;
-	DAT_1459db4d8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d8830
 
 // @f4 0x142b6f950
 // `dynamic atexit destructor for 'TESTopic::AllTopicInSceneMap''
@@ -3027,26 +2387,6 @@ void DestroyNiPtrArray_142b6f970() {
     }
 }
 }   // namespace f4m_142b6f970
-
-// @f4 0x142b6f9d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b6f9e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b6f9e0
-
-// @f4 0x142b6f9e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6f9f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b6f9f0
 
 // @f4 0x142b6f9f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

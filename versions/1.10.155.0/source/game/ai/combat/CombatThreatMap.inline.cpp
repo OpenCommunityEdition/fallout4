@@ -1,20 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatThreatMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatThreat;
 class __declspec(dllexport) CombatThreatExplosion;
 class __declspec(dllexport) CombatThreatLOF;
 class __declspec(dllexport) CombatThreatMelee;
 class __declspec(dllexport) CombatThreatProjectile;
-class __declspec(dllexport) CombatThreat;
 class __declspec(dllexport) BGSAttackData;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/combat/combatmathutilities.h"
@@ -26,8 +36,8 @@ class __declspec(dllexport) BGSAttackData;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #ifdef BETAVERSION
-#include "bscore/bstarrayalg.h"
 #include "game/ai/combat/combatthreatmap.local.h"
 #endif
 
@@ -121,6 +131,10 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<Comba
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, NiPointer<CombatThreat>, BSTDefaultScatterTable<unsigned int, NiPointer<CombatThreat>>>>::Clear(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, NiPointer<CombatThreat> const &);
+template CombatObjectBase * BSTDerivedCreator<CombatThreatExplosion, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatThreatLOF, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatThreatMelee, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase>::Create() const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTDerivedCreator<CombatThreatExplosion, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatThreatLOF, CombatObjectBase>::Destroy(CombatObjectBase const *) const;

@@ -5,25 +5,31 @@ class __declspec(dllexport) hkaPredictiveCompressedAnimation;
 #endif
 
 #include "havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimation.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include "havok/common/base/types/hkbasetypes.h"
-#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> * hkMemoryAllocator::_bufAlloc<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>>(int &);
 template void hkArrayUtil::construct<hkArray<short, hkContainerTempAllocator>>(hkArray<short, hkContainerTempAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>>(hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> *, int, hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> const &, hkTrait::TraitBool<0>);
+
+#ifdef BETAVERSION
 template void hkArrayUtil::destruct<hkaPredictiveCompressedAnimation::TrackCompressionParams>(hkaPredictiveCompressedAnimation::TrackCompressionParams *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkArray<short, hkContainerTempAllocator>>(hkArray<short, hkContainerTempAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>>(hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> *, int, hkTrait::TraitBool<0>);
 template hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> const * hkAddByteOffsetConst<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>>(hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> const *, __int64);
-
-#ifdef BETAVERSION
 template hkArray<short, hkContainerTempAllocator>::hkArray();
 template hkArray<hkArray<short, hkContainerTempAllocator>, hkContainerTempAllocator>::hkArray();
 template hkArray<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>, hkContainerHeapAllocator>::hkArray(int, hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> const &);
@@ -59,6 +65,8 @@ template unsigned short * hkArrayBase<unsigned short>::end();
 template int hkArrayBase<hkaPredictiveCompressedAnimation::TrackCompressionParams>::getCapacity() const;
 template int hkArrayBase<hkArray<short, hkContainerTempAllocator>>::getCapacity() const;
 template int hkArrayBase<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>>::getCapacity() const;
+template struct Emit<unsigned int (hkaPredictiveCompressedAnimation::CompressionParams::*)(int) const, &hkaPredictiveCompressedAnimation::CompressionParams::getFloatTrackPaletteIndex>;
+template struct Emit<unsigned int (hkaPredictiveCompressedAnimation::CompressionParams::*)(int) const, &hkaPredictiveCompressedAnimation::CompressionParams::getTransformTrackPaletteIndex>;
 template void hkArray<float, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template void hkArray<short, hkContainerTempAllocator>::pushBack(short const &);
 template void hkArray<hkArray<short, hkContainerTempAllocator>, hkContainerTempAllocator>::setSize(int);

@@ -5,32 +5,6 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 
-// @f4 0x1413e8f50
-// GameScript::BindTESClassTypeToScript   bgstesclassbindings.cpp:18
-namespace f4m_1413e8f60 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 13 as "Class".  src: STRING "Class"
-void GameScript_BindTESClassTypeToScript(Holder* holder)
-{
-    holder->sink->Report(13, "Class");
-}
-}   // namespace f4m_1413e8f60
-
 // @f4 0x142ada080
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ada090 {

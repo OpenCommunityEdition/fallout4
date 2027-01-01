@@ -3,61 +3,6 @@
 #include <intrin.h>
 #include <windows.h>
 
-// @f4 0x141defd30
-// hkSkinnedMeshShape::staticClass   hkskinnedmeshshapereflection.cpp:215
-namespace f4m_141defd40 {
-extern unsigned char hkSkinnedMeshShapeClass_f[];
-
-void* hkSkinnedMeshShape_staticClass()
-{
-    return hkSkinnedMeshShapeClass_f;
-}
-}   // namespace f4m_141defd40
-
-// @f4 0x141defd40
-// hkSkinnedMeshShape::BoneSet::staticClass   hkskinnedmeshshapereflection.cpp:64
-namespace f4m_141defd50 {
-extern unsigned char hkSkinnedMeshShapeBoneSetClass_f[];
-
-void* hkSkinnedMeshShape_BoneSet_staticClass()
-{
-    return hkSkinnedMeshShapeBoneSetClass_f;
-}
-}   // namespace f4m_141defd50
-
-// @f4 0x141defd50
-// hkSkinnedMeshShape::BoneSection::staticClass   hkskinnedmeshshapereflection.cpp:113
-namespace f4m_141defd60 {
-extern unsigned char hkSkinnedMeshShapeBoneSectionClass_f[];
-
-void* hkSkinnedMeshShape_BoneSection_staticClass()
-{
-    return hkSkinnedMeshShapeBoneSectionClass_f;
-}
-}   // namespace f4m_141defd60
-
-// @f4 0x141defd60
-// hkSkinnedMeshShape::Part::staticClass   hkskinnedmeshshapereflection.cpp:171
-namespace f4m_141defd70 {
-extern unsigned char hkSkinnedMeshShapePartClass_f[];
-
-void* hkSkinnedMeshShape_Part_staticClass()
-{
-    return hkSkinnedMeshShapePartClass_f;
-}
-}   // namespace f4m_141defd70
-
-// @f4 0x141defd70
-// hkStorageSkinnedMeshShape::staticClass   hkskinnedmeshshapereflection.cpp:250
-namespace f4m_141defd80 {
-extern unsigned char hkStorageSkinnedMeshShapeClass_f[];
-
-void* hkStorageSkinnedMeshShape_staticClass()
-{
-    return hkStorageSkinnedMeshShapeClass_f;
-}
-}   // namespace f4m_141defd80
-
 // @f4 0x141defd80
 // cleanupLoadedObjecthkSkinnedMeshShapeBoneSet   hkskinnedmeshshapereflection.cpp:71
 namespace f4m_141defd90 {

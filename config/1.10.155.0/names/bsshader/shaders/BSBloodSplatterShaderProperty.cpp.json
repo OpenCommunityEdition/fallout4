@@ -16,10 +16,6 @@
 },
 "3": {
 "?BSBloodSplatterShaderProperty_ForEachTexture@BSBloodSplatterShaderProperty@f4m_142832910@@QEAAHPEAUTextureVisitor_142832910@2@@Z": "?ForEachTexture@BSBloodSplatterShaderProperty@@UEAAHAEAVForEachVisitor@BSShaderProperty@@@Z",
-"?BSBloodSplatterShaderProperty_GetBaseTexture@f4m_142832ae0@@YAPEAXPEAUUnkObject@1@@Z": "?GetBaseTexture@BSBloodSplatterShaderProperty@@UEBAPEAVNiTexture@@XZ",
-"?BSBloodSplatterShaderProperty_LoadTexture@f4m_142832970@@YAX_K00@Z": "?LoadTexture@BSBloodSplatterShaderProperty@@QEAAXIPEBD@Z",
-"?BSBloodSplatterShaderProperty_QShader@f4m_142832850@@YAIPEBVBSBloodSplatterShaderProperty@1@@Z": "?QShader@BSBloodSplatterShaderProperty@@UEBAHXZ",
-"?BSBloodSplatterShaderProperty_QTexture@Object_142832b00@f4m_142832b00@@QEBAPEAXI@Z": "?QTexture@BSBloodSplatterShaderProperty@@QEBAPEAVNiTexture@@I@Z",
 "?BSBloodSplatterShaderProperty_SetFadeSourceRecurse@f4m_1428329b0@@YAXPEAUObject@1@PEAX@Z": "?SetFadeSourceRecurse@BSBloodSplatterShaderProperty@@SAXPEAVNiAVObject@@PEAM@Z",
 "?BSBloodSplatterShaderProperty_ctor@f4m_142832760@@YAPEAUObject@1@PEAU21@@Z": "??0BSBloodSplatterShaderProperty@@QEAA@XZ",
 "?BSBloodSplatterShaderProperty_dtor@f4m_142832a80@@YAXPEAXH@Z": "??1BSBloodSplatterShaderProperty@@UEAA@XZ",
@@ -27,7 +23,6 @@
 "?BSBloodSplatterShaderProperty_ms_RTTI@f4m_142b4bca0@@3UTypeRegistration@1@A": "?ms_RTTI@BSBloodSplatterShaderProperty@@2VNiRTTI@@B",
 "?BSBloodSplatterShaderProperty_scalar_deleting_destructor@f4m_142832a80@@YAPEAXPEAXH@Z": "??_EBSBloodSplatterShaderProperty@@UEAAPEAXI@Z",
 "?BSBloodSplatterShader_pInstance@f4m_142832860@@3PEAVBSShader@1@EA": "?pInstance@BSBloodSplatterShader@@2PEAV1@EA",
-"?BSShaderManager_GetTexture@f4m_142832970@@YA_K_KE0IEE@Z": "?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@111@Z",
 "?BSShaderProperty_RenderPassArray_Add@f4m_142832860@@YAPEAUBloodSplatterRenderPass@1@PEAUBloodSplatterPassList@1@PEAVBSShader@1@PEAX2I_N2222@Z": "?Add@RenderPassArray@BSShaderProperty@@QEAAPEAVBSRenderPass@@PEAVBSShader@@PEAV2@PEAVBSGeometry@@IEPEAVBSLight@@333@Z",
 "?BSShaderProperty_RenderPassArray_Clear@f4m_142832860@@YAXPEAUBloodSplatterPassList@1@@Z": "?Clear@RenderPassArray@BSShaderProperty@@QEAAXXZ",
 "?BSShaderProperty_ctor@f4m_142832760@@YAXPEAUObject@1@@Z": "??0BSShaderProperty@@QEAA@XZ",

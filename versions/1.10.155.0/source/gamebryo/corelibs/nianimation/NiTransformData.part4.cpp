@@ -775,17 +775,6 @@ void* NiPosKey_GetSaveFunction(int32_t index)
 }
 }   // namespace f4m_141c2fb80
 
-// @f4 0x141c2fb80
-// NiRotKey::GetSaveFunction   nirotkey.inl:118
-namespace f4m_141c2fb90 {
-extern void* DAT_145c0b600[];
-
-void* NiRotKey_GetSaveFunction(int32_t index)
-{
-    return DAT_145c0b600[index];
-}
-}   // namespace f4m_141c2fb90
-
 // @f4 0x142af13b0
 // `dynamic initializer for 'NiTransformData::ms_RTTI''   nitransformdata.cpp:21
 namespace f4m_142af13c0 {

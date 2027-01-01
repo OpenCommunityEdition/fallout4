@@ -23,6 +23,10 @@ const float *SolveStateHdr::getNormalImpulsesAddress() const {
     return &firstNormalImpulse;
 }
 
+float *SolveStateHdr::getNormalImpulsesAddress() {
+    return &firstNormalImpulse;
+}
+
 bool decideNotBranchingContact(const hknpManifold *manifold) {
     return false;
 }

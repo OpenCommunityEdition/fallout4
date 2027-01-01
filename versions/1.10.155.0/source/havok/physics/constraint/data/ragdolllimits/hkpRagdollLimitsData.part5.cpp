@@ -24,52 +24,6 @@ void hkpRagdollLimitsData_setConeLimitStabilization(hkpRagdollLimitsData* object
 }
 }   // namespace f4m_14192c880
 
-// @f4 0x14192c890
-// hkpRagdollLimitsData::getType   hkpragdolllimitsdata.cpp:149
-namespace f4m_14192c8a0 {
-class hkpRagdollLimitsData { public: virtual int getType() const; };
-// src: PC_PDB_2019 0x14192c8a0
-int hkpRagdollLimitsData::getType() const { return 19; }
-}   // namespace f4m_14192c8a0
-
-// @f4 0x14192c9a0
-// hkpRagdollLimitsData::getConstraintInfo   hkpragdolllimitsdata.cpp:92
-namespace f4m_14192c9b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpRagdollLimitsData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xd0, apArg2);
-}
-}   // namespace f4m_14192c9b0
-
-// @f4 0x14192c9c0
-// hkpRagdollLimitsData::getRuntimeInfo   hkpragdolllimitsdata.cpp:97
-namespace f4m_14192c9d0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-void hkpRagdollLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
-{
-    apArg3->m4 = 3;
-    apArg3->m0 = 0x1c;
-}
-}   // namespace f4m_14192c9d0
-
 // @f4 0x14192c9e0
 // hkpRagdollLimitsData::Atoms::Atoms   hkpragdolllimitsdata.h:55
 namespace f4m_14192c9f0 {

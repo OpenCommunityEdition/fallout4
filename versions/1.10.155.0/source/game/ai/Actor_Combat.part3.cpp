@@ -727,26 +727,3 @@ bool Actor_GetStanceLocationOffset(Actor* actor, unsigned int aeStanceLocation, 
     return result;
 }
 }   // namespace f4m_140e04ce0
-
-// @f4 0x140e0d700
-// ActorKnowledge::GetDamagePerSecond   actorknowledge.h:56
-namespace f4m_140e0d710 {
-class ActorKnowledge
-{
-public:
-    float GetDamagePerSecond();  // src: PC_PDB_2019 0x140e0d710
-protected:
-    float CalculateDamagePerSecond();  // src: PC_PDB_2019 0x140f5df50
-private:
-    char pad0[0x20];
-    float fDamagePerSecond;
-};
-
-float ActorKnowledge::GetDamagePerSecond()
-{
-    float result = this->fDamagePerSecond;
-    if (result == -FLT_MAX)
-        return this->CalculateDamagePerSecond();
-    return result;
-}
-}   // namespace f4m_140e0d710

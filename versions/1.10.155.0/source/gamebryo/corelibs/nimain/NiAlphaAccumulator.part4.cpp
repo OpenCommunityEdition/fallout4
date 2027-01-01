@@ -5,37 +5,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141bcf850
-// NiAlphaAccumulator::CopyMembers   nialphaaccumulator.cpp:51
-namespace f4m_141bcf860 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x50];
-	unsigned char u50;
-	unsigned char u51;
-};
-
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char u50;
-	unsigned char u51;
-};
-
-void NiBackToFrontAccumulator_CopyMembers();
-
-void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiBackToFrontAccumulator_CopyMembers();
-	apArg1->u50 = (unsigned char)apThis->u50;
-	unsigned char v0 = apThis->u51;
-	apArg1->u51 = (unsigned char)v0;
-}
-}   // namespace f4m_141bcf860
-
 // @f4 0x141bcf8f0
 // NiAlphaAccumulator::CreateObject   nialphaaccumulator.cpp:62
 namespace f4m_141bcf900 {

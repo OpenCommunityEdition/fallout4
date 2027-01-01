@@ -42,32 +42,6 @@ void BSPCOrbisGamepadDevice_Shutdown(const Object_141b33c40* object)
 }
 }   // namespace f4m_141b33c40
 
-// @f4 0x141b33c50
-// BSPCOrbisGamepadDevice::ClearInputState   bspcorbisgamepaddevice.cpp:75
-namespace f4m_141b33c60 {
-// src: PDB 1.10.155
-__int64 memset(__int64, int, int);
-
-// src: PDB 1.10.155
-class BSPCOrbisGamepadDevice
-{
-public:
-	// src: PDB 1.10.155
-	char pad_0[0xB8];
-	char PrevState[0x90];  // BSGamepadDevice::GamepadState<ScePadData>
-	char CurrState[0x90];  // BSGamepadDevice::GamepadState<ScePadData>
-
-	void ClearInputState();  // src: PDB 1.10.155
-};
-
-// src: PDB 1.10.155
-void BSPCOrbisGamepadDevice::ClearInputState()
-{
-	memset((__int64)&this->PrevState, 0, 0x90);
-	memset((__int64)&this->CurrState, 0, 0x90);
-}
-}   // namespace f4m_141b33c60
-
 // @f4 0x141b33d00
 // BSPCOrbisGamepadDevice::SetDeviceLight   bspcorbisgamepaddevice.cpp:180
 namespace f4m_141b33d10 {

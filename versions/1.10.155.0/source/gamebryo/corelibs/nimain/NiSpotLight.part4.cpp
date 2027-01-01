@@ -145,30 +145,6 @@ void LoadBinary(NiSpotLightStreamView* object, PairStream& stream)
 }
 }   // namespace f4m_141bd4770
 
-// @f4 0x141bd4800
-// NiSpotLight::LinkObject   nispotlight.cpp:72
-namespace f4m_141bd4810 {
-void NiPointLight_LinkObject();
-
-void NiSpotLight_LinkObject(void)
-{
-    NiPointLight_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd4810
-
-// @f4 0x141bd4810
-// NiSpotLight::RegisterStreamables   nispotlight.cpp:80
-namespace f4m_141bd4820 {
-void NiPointLight_RegisterStreamables();
-
-void NiSpotLight_RegisterStreamables(void)
-{
-    NiPointLight_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd4820
-
 // @f4 0x141bd4820
 // NiSpotLight::SaveBinary   nispotlight.cpp:88
 namespace f4m_141bd4830 {
@@ -280,46 +256,6 @@ void SaveBinary(NiSpotLightStreamView* object, PairStream& stream)
 }
 }   // namespace f4m_141bd4830
 
-// @f4 0x141bd4930
-// NiSpotLight::CreateObject   nispotlight.cpp:59
-namespace f4m_141bd4940 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
-struct ScopedMemoryContext_141bd4940
-{
-    explicit ScopedMemoryContext_141bd4940(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_141bd4940() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class Object_FUN_141bd49d0
-{
-public:
-    Object_FUN_141bd49d0() throw();
-
-    static void* operator new(size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0x10, true);
-    }
-
-    char data[0x1b0];
-};
-
-Object_FUN_141bd49d0* NiSpotLight_CreateObject()
-{
-    ScopedMemoryContext_141bd4940 context(0x3b);
-    return new Object_FUN_141bd49d0;
-}
-}   // namespace f4m_141bd4940
-
 // @f4 0x141bd49c0
 // NiSpotLight::NiSpotLight   nispotlight.cpp:27
 namespace f4m_141bd49d0 {
@@ -362,35 +298,6 @@ NiSpotLight::NiSpotLight() throw()
     field1a4 = 1.0f;
 }
 }   // namespace f4m_141bd49d0
-
-// @f4 0x141bd4a30
-// NiSpotLight::UpdateWorldData   nispotlight.cpp:31
-namespace f4m_141bd4a40 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x70];
-	unsigned int u70;
-	unsigned int u74;
-	unsigned int u78;
-	char pad7c[0x114];
-	unsigned int u190;
-	unsigned int u194;
-	unsigned int u198;
-};
-
-void NiAVObject_UpdateWorldData();
-
-void NiSpotLight_UpdateWorldData(Object* apThis)
-{
-	NiAVObject_UpdateWorldData();
-	apThis->u190 = apThis->u70;
-	apThis->u194 = apThis->u74;
-	unsigned int v0 = apThis->u78;
-	apThis->u198 = v0;
-}
-}   // namespace f4m_141bd4a40
 
 // @f4 0x141bd4a90
 // NiSpotLight::`scalar deleting destructor'

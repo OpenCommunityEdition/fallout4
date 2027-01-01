@@ -5,6 +5,7 @@ class __declspec(dllexport) hclTransformSetDefinition;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/cloth/cloth/transformset/hcltransformsetdefinition.h"
 #include "havok/source/cloth/cloth/transformset/hcltransformsetdefinition.h"
 #endif
 

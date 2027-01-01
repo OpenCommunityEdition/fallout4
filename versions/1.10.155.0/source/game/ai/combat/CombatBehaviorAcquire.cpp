@@ -1,10 +1,14 @@
 #include <float.h>
 #include "bsmain/setting.h"
 #include "game/ai/combat/combatbehavioracquire.h"
+#include "game/ai/combat/combatbehavioracquire.local.h"
+#include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatdefs.h"
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<GameSettingCollection> fCombatAcquireObjectScoreRatioMax;
+
+CombatBehaviorTreeAcquireObject::CombatBehaviorTreeAcquireObject() : CombatBehaviorTree("AcquireObject") {}
 
 CombatBehaviorFindObject::SearchData::~SearchData() {}
 

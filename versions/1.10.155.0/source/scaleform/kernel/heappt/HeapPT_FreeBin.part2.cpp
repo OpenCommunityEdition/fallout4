@@ -35,48 +35,6 @@ void* HeapPT_FreeBin_ctor(Object* apArg1)
 }
 }   // namespace f4m_1422f2120
 
-// @f4 0x1422f2180
-// Scaleform::HeapPT::ListBin::ListBin   heappt_freebin.cpp:27
-namespace f4m_1422f2190 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-};
-
-void memset(void*, int, int);
-
-void* HeapPT_ListBin_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    memset(&apArg1->m8, 0, 0x200);
-    return apArg1;
-}
-}   // namespace f4m_1422f2190
-
-// @f4 0x1422f21b0
-// Scaleform::HeapPT::TreeBin::TreeBin   heappt_freebin.cpp:39
-namespace f4m_1422f21c0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-};
-
-void memset(void*, int, int);
-
-void* HeapPT_TreeBin_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    memset(&apArg1->m8, 0, 0x200);
-    return apArg1;
-}
-}   // namespace f4m_1422f21c0
-
 // @f4 0x1422f21e0
 // Scaleform::HeapPT::ListBin::AlignmentIsOK   heappt_freebin.cpp:64
 namespace f4m_1422f21f0 {
@@ -117,14 +75,6 @@ bool HeapPT_ListBin_AlignmentIsOK(const BinLNode* node, unsigned __int64 blocks,
            nodeAddr + (shortSize << shift);
 }
 }   // namespace f4m_1422f21f0
-
-// @f4 0x1422f2240
-// Scaleform::HeapPT::FreeBin::CheckIntegrity   heappt_freebin.cpp:876
-namespace f4m_1422f2250 {
-// Empty stub: returns immediately without touching any state.
-void HeapPT_FreeBin_CheckIntegrity() {
-}
-}   // namespace f4m_1422f2250
 
 // @f4 0x1422f2250
 // Scaleform::HeapPT::TreeBin::ComputeTreeIndex   heappt_freebin.cpp:198
@@ -1485,39 +1435,6 @@ namespace Scaleform
 	}
 }
 }   // namespace f4m_1422f2fa0
-
-// @f4 0x1422f30d0
-// Scaleform::HeapPT::FreeBin::Reset   heappt_freebin.cpp:456
-namespace f4m_1422f30e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x1ff];
-    void* m208; // +0x208
-    unsigned char m210; // +0x210
-    uint8_t pad211[0x1ff];
-    void* m410; // +0x410
-    unsigned char m418; // +0x418
-    uint8_t pad419[0x1ff];
-    void* m618; // +0x618
-};
-
-void memset(void*, int, int);
-
-void HeapPT_FreeBin_Reset(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    memset(&apArg1->m8, 0, 0x200);
-    apArg1->m208 = 0;
-    memset(&apArg1->m210, 0, 0x200);
-    apArg1->m410 = 0;
-    memset(&apArg1->m418, 0, 0x200);
-    apArg1->m618 = 0;
-}
-}   // namespace f4m_1422f30e0
 
 // @f4 0x1422f31e0
 // Scaleform::HeapPT::FreeBin::VisitMem   heappt_freebin.cpp:778

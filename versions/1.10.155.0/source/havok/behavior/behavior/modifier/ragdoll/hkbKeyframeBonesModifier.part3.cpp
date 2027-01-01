@@ -6,44 +6,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141ee8e60
-// hkbKeyframeBonesModifier::collectBindables   hkbkeyframebonesmodifier.cpp:60
-namespace f4m_141ee8e70 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    virtual void vf0(void*);
-};
-
-struct Object2
-{
-    uint8_t pad0[0x68];
-    Object3* m68; // +0x68
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(Object*);
-};
-
-
-void hkbKeyframeBonesModifier_collectBindables(Object2* apArg1, Object* apArg2)
-{
-    apArg2->vf0(apArg1);
-    if (apArg1->m68 != 0)
-    {
-        apArg1->m68->vf4(apArg2);
-    }
-}
-}   // namespace f4m_141ee8e70
-
 // @f4 0x141ee8ea0
 // hkbKeyframeBonesModifier::activate   hkbkeyframebonesmodifier.cpp:72
 namespace f4m_141ee8eb0 {
@@ -89,17 +51,6 @@ void hkbKeyframeBonesModifier_cloneNode(uint64_t argument1)
   return;
 }
 }   // namespace f4m_141ee93a0
-
-// @f4 0x141ee93e0
-// hkbKeyframeBonesModifier::modify   hkbkeyframebonesmodifier.cpp:168
-namespace f4m_141ee93f0 {
-void hkbRagdollModifierUtils_keyframeBonesModifierModify(void*, void*, void*);
-
-void hkbKeyframeBonesModifier_modify(void* apArg1, void* apArg2, void* apArg3)
-{
-    hkbRagdollModifierUtils_keyframeBonesModifierModify(apArg1, apArg3, apArg3);
-}
-}   // namespace f4m_141ee93f0
 
 // @f4 0x141ee93f0
 // hkbKeyframeBonesModifier::setKeyframedBone   hkbkeyframebonesmodifier.cpp:148

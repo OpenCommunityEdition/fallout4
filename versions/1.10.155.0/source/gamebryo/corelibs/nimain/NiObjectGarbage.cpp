@@ -8,7 +8,7 @@ void NiObjectGarbage::Init(float afTime) {
 }
 
 bool NiObjectGarbage::IsEmpty() {
-    return ObjectGarbageA.QSize() == 0;
+    return ObjectGarbageA.QEmpty();
 }
 
 unsigned int NiObjectGarbage::GetCount() {

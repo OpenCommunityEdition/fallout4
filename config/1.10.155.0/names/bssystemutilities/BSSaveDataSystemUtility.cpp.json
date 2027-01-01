@@ -2,22 +2,8 @@
 "3": {
 "??0BSSaveDataSystemUtility@f4m_14292c270@@QEAA@XZ": "??0BSSaveDataSystemUtility@@IEAA@XZ",
 "??_7BSSaveDataSystemUtility@f4m_14292c270@@6B@": "??_7BSSaveDataSystemUtility@@6B@",
-"??_7BSSaveDataSystemUtility@f4m_14292c2c0@@6B@": "??_7BSSaveDataSystemUtility@@6B@",
-"?BSSaveDataSystemUtility_CreateUtilFile@f4m_14292c200@@YAHPEBVBSSaveDataSystemUtility@1@@Z": "?CreateUtilFile@BSSaveDataSystemUtility@@UEAAPEAVBSSaveDataSystemUtilityFile@@PEBDW4OpenMode@NiFile@@@Z",
-"?BSSaveDataSystemUtility_Destroy@Object_14292c1a0@f4m_14292c1a0@@QEAAXXZ": "?Destroy@BSSaveDataSystemUtility@@UEAAXXZ",
-"?BSSaveDataSystemUtility_GetCanSave@f4m_14292c1c0@@YAXPEAUObject@1@@Z": "?GetCanSave@BSSaveDataSystemUtility@@QEBA_NXZ",
-"?BSSaveDataSystemUtility_GetFreeSpaceSize@f4m_14292c1f0@@YAXPEAUObject@1@@Z": "?GetFreeSpaceSize@BSSaveDataSystemUtility@@QEBA_KXZ",
 "?BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry@f4m_14292c210@@YA_NPEAUObject_14292c210@1@PEAD@Z": "?GetMostRecentlyAccessedSaveDataEntry@BSSaveDataSystemUtility@@QEAA_NAEAVSaveDataEntry@1@@Z",
-"?BSSaveDataSystemUtility_Initialize@f4m_14292c190@@YAX_J@Z": "?Initialize@BSSaveDataSystemUtility@@UEAAXXZ",
 "?BSSaveDataSystemUtility_SaveDataEntry_SetName@f4m_14292c450@@YAXPEADPEBD@Z": "?SetName@SaveDataEntry@BSSaveDataSystemUtility@@QEAAXPEBD@Z",
-"?BSSaveDataSystemUtility_ValidateUser@f4m_14292c1d0@@YAXPEAUObject@1@@Z": "?ValidateUser@BSSaveDataSystemUtility@@QEAA_NXZ",
-"?BSSaveDataSystemUtility_ValidateUserAsync@f4m_14292c1e0@@YAXPEAUObject@1@@Z": "?ValidateUserAsync@BSSaveDataSystemUtility@@QEAA_NP6AX_N@Z@Z",
-"?BSSaveDataSystemUtility_dtor@f4m_14292c160@@YAXPEA_K@Z": "??1BSSaveDataSystemUtility@@UEAA@XZ",
-"?DAT_1430a1e08@f4m_14292c160@@3PAEA": "??_7BSSaveDataSystemUtility@@6B@",
-"?DAT_1438cc980@f4m_14292c2c0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14292c2c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14292c2c0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScalarDeletingDestructor@f4m_14292c2c0@@YAPEAXPEAVBSSaveDataSystemUtility@1@I@Z": "??_EBSSaveDataSystemUtility@@UEAAPEAXI@Z"
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
 }
 }

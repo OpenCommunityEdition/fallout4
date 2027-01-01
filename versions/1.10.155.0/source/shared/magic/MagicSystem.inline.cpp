@@ -2,12 +2,20 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSEquipSlot;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 
 template void BSTArray<char const * (*)(), BSTArrayHeapAllocator>::ConstructItems<char const * (*const &)()>(unsigned int, unsigned int, char const * (*const &)());

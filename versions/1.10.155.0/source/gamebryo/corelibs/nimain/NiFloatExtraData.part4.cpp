@@ -6,38 +6,6 @@
 #include <cstdint>
 #include <xmmintrin.h>
 
-// @f4 0x141bd1340
-// NiFloatExtraData::CopyMembers   nifloatextradata.cpp:29
-namespace f4m_141bd1350 {
-extern "C" {
-    void NiExtraData_CopyMembers(void* self);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_8;
-    uint32_t unk_field_16;
-    uint32_t unk_field_20;
-    uint32_t unk_field_24;
-    uint32_t unk_field_28;
-};
-
-struct SourceObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_8;
-    uint32_t unk_field_16;
-    uint32_t unk_field_20;
-    uint32_t unk_field_24;
-    uint32_t unk_field_28;
-};
-
-void NiFloatExtraData_CopyMembers(TargetObject* self, SourceObject* source) {
-    NiExtraData_CopyMembers(self);
-    uint32_t val = self->unk_field_24;
-    source->unk_field_24 = val;
-}
-}   // namespace f4m_141bd1350
-
 // @f4 0x141bd1370
 // NiFloatExtraData::LoadBinary   nifloatextradata.cpp:42
 namespace f4m_141bd1380 {
@@ -199,39 +167,6 @@ void NiFloatExtraData::NiFloatExtraData_SaveBinary(NiStream& stream)
     stream.ostr->Write(&floatData, sizeof(floatData));
 }
 }   // namespace f4m_141bd13f0
-
-// @f4 0x141bd1510
-// NiFloatExtraData::NiFloatExtraData   nifloatextradata.inl:18
-namespace f4m_141bd1520 {
-// The constructor of NiFloatExtraData: builds the base part, sets its own vtable and clears the 32-bit value at +0x18.
-// src: RTTI (the vtable it stores)
-
-// The base part. Its out-of-line constructor (0x141b965e0, which also sets the base's vtable) has no bound name yet, so
-// this stand-in only forwards to it.
-class __declspec(novtable) Base_141bd1520 {
-public:
-    Base_141bd1520() { NiExtraData_ctor(); }
-    virtual ~Base_141bd1520();
-
-    void NiExtraData_ctor();  // the base part's constructor body
-
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-// src: RTTI
-class NiFloatExtraData : public Base_141bd1520 {
-public:
-    NiFloatExtraData();
-    virtual ~NiFloatExtraData();
-
-    uint32_t value;  // 18
-};
-
-NiFloatExtraData::NiFloatExtraData() : value(0)
-{
-}
-}   // namespace f4m_141bd1520
 
 // @f4 0x142aefef0
 // `dynamic initializer for 'NiFloatExtraData::ms_RTTI''   nifloatextradata.cpp:19

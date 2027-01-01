@@ -1,6 +1,5 @@
 {
 "2": {
-"?DAT_142c48d60@f4m_14188b1d0@@3MB": "__real@3f800000",
 "?blendInPaletteTrack@hkbGeneratorOutputUtils@f4m_14188d1b0@@CAXAEBVConstTrack@hkbGeneratorOutput@2@MVTrack@42@PEAM_N@Z": "?blendInPaletteTrack@hkbGeneratorOutputUtils@@CAXAEBVConstTrack@hkbGeneratorOutput@@MVTrack@3@PEAM_N@Z",
 "?blendInSparseTrack@hkbGeneratorOutputUtils@f4m_14188da10@@CAXAEBVConstTrack@hkbGeneratorOutput@2@MVTrack@42@PEAM_N@Z": "?blendInSparseTrack@hkbGeneratorOutputUtils@@CAXAEBVConstTrack@hkbGeneratorOutput@@MVTrack@3@PEAM_N@Z",
 "?blendPose@hkbGeneratorOutputUtils@f4m_14188bb80@@SAXPEBVhkaSkeleton@2@PEBVhkQsTransformf@@PEBMAEBVhkbGeneratorPartitionInfo@2@HMPEAV4@PEAM3@Z": "?blendPose@hkbGeneratorOutputUtils@@SAXPEBVhkaSkeleton@@PEBVhkQsTransformf@@PEBMAEBVhkbGeneratorPartitionInfo@@HMPEAV3@PEAM3@Z",
@@ -12,9 +11,7 @@
 "?hkString_memCpy@f4m_14188d1b0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?hkbGeneratorOutputUtils_isOutputPoseDense@f4m_14188b800@@YA_NPEAMH@Z": "?isOutputPoseDense@hkbGeneratorOutputUtils@@SA_NPEAMH@Z",
 "?normalizeTracks@hkbGeneratorOutputUtils@f4m_14188ad30@@SAXPEAM0AEAVhkbGeneratorOutput@2@@Z": "?normalizeTracks@hkbGeneratorOutputUtils@@SAXPEAM0AEAVhkbGeneratorOutput@@@Z",
-"?normalizeTracksOnFraction@hkbGeneratorOutputUtils@f4m_14188b1d0@@SAXMAEAVhkbGeneratorOutput@2@@Z": "?normalizeTracksOnFraction@hkbGeneratorOutputUtils@@SAXMAEAVhkbGeneratorOutput@@@Z",
-"?scaleTracks@hkbGeneratorOutputUtils@f4m_14188ab20@@SAXMAEAVhkbGeneratorOutput@2@@Z": "?scaleTracks@hkbGeneratorOutputUtils@@SAXMAEAVhkbGeneratorOutput@@@Z",
-"?scaleTracksOnFraction@hkbGeneratorOutputUtils@f4m_14188b1d0@@SAXMAEAVhkbGeneratorOutput@2@@Z": "?scaleTracksOnFraction@hkbGeneratorOutputUtils@@SAXMAEAVhkbGeneratorOutput@@@Z"
+"?scaleTracks@hkbGeneratorOutputUtils@f4m_14188ab20@@SAXMAEAVhkbGeneratorOutput@2@@Z": "?scaleTracks@hkbGeneratorOutputUtils@@SAXMAEAVhkbGeneratorOutput@@@Z"
 },
 "4": {
 "?hkString_memCpy@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z"
@@ -45,11 +42,8 @@
 "?hasBoneIndex@hkbGeneratorOutputUtils@f4m_14188d050@@SA_NAEBVhkbGeneratorPartitionInfo@2@HF@Z": "?hasBoneIndex@hkbGeneratorOutputUtils@@SA_NAEBVhkbGeneratorPartitionInfo@@HF@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_14188a960@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkaAdditiveAnimationUtility_applyAdditiveTransform@f4m_14188bfe0@@YAXAEBVhkQsTransformf@@0HAEAV2@@Z": "?applyAdditiveTransform@hkaAdditiveAnimationUtility@@SAXAEBVhkQsTransformf@@0W4BlendHint@hkaAnimationBinding@@AEAV2@@Z",
-"?hkbGeneratorOutputUtils_copyGeneratorOutput@f4m_14188b200@@YAXPEAX0@Z": "?copyGeneratorOutput@hkbGeneratorOutputUtils@@SAXAEBVhkbGeneratorOutput@@AEAV2@@Z",
-"?hkbGeneratorOutputUtils_copyTrackData@f4m_14188b200@@YAXPEAX0E@Z": "?copyTrackData@hkbGeneratorOutputUtils@@SAXAEBVhkbGeneratorOutput@@AEAV2@_N@Z",
 "?hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer@f4m_14188b530@@YAHH@Z": "?getSizeOfBoneWeightsBuffer@hkbGeneratorOutputUtils@@SAHH@Z",
 "?hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer@f4m_14188d020@@YA_KI@Z": "?getSizeOfBoneWeightsBuffer@hkbGeneratorOutputUtils@@SAHH@Z",
-"?hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer@f4m_14188d040@@YAHXZ": "?getSizeOfPartitionInfoBuffer@hkbGeneratorOutputUtils@@SAHXZ",
 "?hkbGeneratorOutputUtils_hasBoneIndex@hkbGeneratorPartitionInfo@f4m_14188d170@@QEBA_NHF@Z": "?hasBoneIndex@hkbGeneratorOutputUtils@@SA_NAEBVhkbGeneratorPartitionInfo@@HF@Z",
 "?hkbGeneratorOutputUtils_initTrackInfos@f4m_14188b380@@YAXHHHHHHPEAUTrackInfo@1@AEBUhkBitField_x@1@@Z": "?initTrackInfos@hkbGeneratorOutputUtils@@SAXHHHHHHPEAUTrackInfo@1@AEBVhkBitField@@@Z",
 "?hkbGeneratorOutputUtils_m_defaultTrackInfos@f4m_14188b380@@3PADA": "?m_defaultTrackInfos@hkbGeneratorOutputUtils@@0PAUTrackInfo@1@A",

@@ -7,8 +7,14 @@
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsdistantobjectblock.h"
+#include "shared/distantterrain/bgsterrainchunk.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/world/exteriorcellloader.h"
 #endif
 

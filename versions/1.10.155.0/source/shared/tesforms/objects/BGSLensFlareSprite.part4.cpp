@@ -153,51 +153,6 @@ unsigned char BGSLensFlareSprite_Load(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_1402f0520
 
-// @f4 0x1402f05e0
-// TESFile::GetChunkDataStructStream<BGSLensFlareSpriteData>   tesfile.h:638
-namespace f4m_1402f05f0 {
-struct Object_1402f05f0;
-
-struct Object_1402f05f0
-{
-    uint8_t pad0[0x2b0];
-    unsigned short m2b0; // +0x2b0
-    uint8_t pad2b2[0x6];
-    int m2b8; // +0x2b8
-};
-
-struct StackObj20_1402f05f0
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
-};
-
-unsigned char TESFile_GetChunkData(Object_1402f05f0*, void*, int);
-void* BGSLensFlareSpriteData_LoadFrom(void*, void*);
-void* BSStreamer_ScrapAllocator_Allocate(void*, void*);
-void* BSStreamer_ScrapAllocator_Free(void*);
-
-int TESFile_GetChunkDataStructStream(Object_1402f05f0* apArg1, void* apArg2)
-{
-    StackObj20_1402f05f0 tmp;
-    tmp.m8 = apArg1->m2b8;
-    BSStreamer_ScrapAllocator_Allocate(&tmp, apArg2);
-    int value2 = apArg1->m2b0;
-    tmp.m10 = tmp.m0;
-    tmp.m18 = value2;
-    unsigned char result2 = TESFile_GetChunkData(apArg1, tmp.m0, tmp.m8);
-    if (result2 != 0)
-    {
-        BGSLensFlareSpriteData_LoadFrom(apArg2, &tmp);
-    }
-    BSStreamer_ScrapAllocator_Free(&tmp);
-    return result2;
-}
-}   // namespace f4m_1402f05f0
-
 // @f4 0x1402f0730
 // BGSLensFlareSprite::~BGSLensFlareSprite
 namespace f4m_1402f0740 {

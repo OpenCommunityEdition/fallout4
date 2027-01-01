@@ -4,30 +4,6 @@
 #include "BSSpinLock.h"
 #include <atomic>
 
-// @f4 0x141f8f1f0
-// hclTransformSetDefinition::hclTransformSetDefinition   hcltransformsetdefinition.cpp:18
-namespace f4m_141f8f200 {
-// src: RTTI (??_7hclTransformSetDefinition@@6B@ at 0x142e8ec08)
-extern "C" void hkStringPtr_ctor(void* string, const char* text);
-
-class hclTransformSetDefinition {
-public:
-    hclTransformSetDefinition();
-    virtual void UnknownVirtual();
-
-    int32_t flags;
-    uint64_t name;
-    void* link;
-};
-
-hclTransformSetDefinition::hclTransformSetDefinition()
-{
-    flags = -65535;
-    hkStringPtr_ctor(&name, "Unnamed");
-    memset(&link, 0, sizeof(link));
-}
-}   // namespace f4m_141f8f200
-
 // @f4 0x141f8f230
 // hclTransformSetDefinition::checkTransformSetValidity   hcltransformsetdefinition.cpp:23
 namespace f4m_141f8f240 {

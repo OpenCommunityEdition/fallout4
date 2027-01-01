@@ -2,10 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) MovementHandlerAgentUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementHandlerAgentUpdateDataSmallDelta;
+struct __declspec(dllexport) MovementHandlerUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementUpdateDataSmallDelta;
 class __declspec(dllexport) MovementArbiter;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -18,6 +20,7 @@ class __declspec(dllexport) MovementArbiter;
 #include "bspathfinding/imovementhandleragent.h"
 #include "bspathfinding/movementagentdatatracker.h"
 #include "bspathfinding/movementarbiter.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementhandleragentupdatedata.h"
 #include "bspathfinding/movementhandlerarbiter.h"
 #include "bspathfinding/movementhandleroutputdata.h"

@@ -18,36 +18,6 @@ char* BSVirtualPathingNode_ctor(char* object)
 }
 }   // namespace f4m_1424fb4c0
 
-// @f4 0x1424fb4e0
-// BSVirtualPathingNode::~BSVirtualPathingNode   bsvirtualpathingnode.cpp:196
-namespace f4m_1424fb4f0 {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x30.  src: reasoned name
-struct Holder {
-    char unknown000[0x30];
-    RefObject* object;
-
-    void BSVirtualPathingNode_dtor();
-};
-
-void BSPathingLocation_dtor(Holder* holder);
-
-// Drops the held reference, then finishes the teardown.
-void Holder::BSVirtualPathingNode_dtor()
-{
-    if (RefObject* held = object) {
-        if (_InterlockedDecrement(&held->refCount) == 0)
-            delete held;
-    }
-    BSPathingLocation_dtor(this);
-}
-}   // namespace f4m_1424fb4f0
-
 // @f4 0x1424fb520
 // BSVirtualPathingNode::BSVirtualPathingNode   bsvirtualpathingnode.cpp:40
 namespace f4m_1424fb530 {
@@ -309,36 +279,6 @@ Entry* BSVirtualPathingNode_ctor_6(Entry* self, const Vec3* position, void* targ
 }
 }   // namespace f4m_1424fb780
 
-// @f4 0x1424fb7f0
-// BSVirtualPathingNode::BSVirtualPathingNode   bsvirtualpathingnode.cpp:157
-namespace f4m_1424fb800 {
-void BSPathingLocation_ctor_2(void* object, const void* source);
-
-// Copies the common part from the source with BSPathingLocation_ctor_2, clears the pointer at +0x30 and stores the flags byte at
-// +0x2B; returns the object.
-char* BSVirtualPathingNode_ctor_7(char* object, const void* source, char flags)
-{
-    BSPathingLocation_ctor_2(object, source);
-    *reinterpret_cast<void**>(object + 0x30) = 0;
-    object[0x2B] = flags;
-    return object;
-}
-}   // namespace f4m_1424fb800
-
-// @f4 0x1424fb830
-// BSVirtualPathingNode::Read   bsvirtualpathingnode.cpp:256
-namespace f4m_1424fb840 {
-void BSPathingLocation_Read(void* object, void* target);
-void BSTPathingFactoryManager_Read(void* target, void* member);
-
-// Runs BSPathingLocation_Read for the object and the target, then BSTPathingFactoryManager_Read on the target with the object's member at +0x30.
-void BSVirtualPathingNode_Read(char* object, void* target)
-{
-    BSPathingLocation_Read(object, target);
-    BSTPathingFactoryManager_Read(target, object + 0x30);
-}
-}   // namespace f4m_1424fb840
-
 // @f4 0x1424fb870
 // BSVirtualPathingNode::Write   bsvirtualpathingnode.cpp:267
 namespace f4m_1424fb880 {
@@ -483,31 +423,6 @@ void BSVirtualPathingNode_UpdateNode(char* object)
     }
 }
 }   // namespace f4m_1424fb9d0
-
-// @f4 0x1424fb9f0
-// BSVirtualPathingNode::IsVirtualTeleportDoorNode   bsvirtualpathingnode.cpp:279
-namespace f4m_1424fba00 {
-struct Source_1424fba00 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual uint32_t GetId();
-};
-
-uint32_t MovementMessageActivateDoor_GetClassType();
-
-// Answers whether the source held at +0x30 reports the same id as MovementMessageActivateDoor_GetClassType.
-bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* object)
-{
-    Source_1424fba00* source = *reinterpret_cast<Source_1424fba00**>(object + 0x30);
-    if (source) {
-        uint32_t id = source->GetId();
-        if (id == MovementMessageActivateDoor_GetClassType()) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1424fba00
 
 // @f4 0x1424fba30
 // BSVirtualPathingNode::GetActionAtNode   bsvirtualpathingnode.cpp:213

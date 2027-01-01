@@ -9,68 +9,6 @@
 #include <string.h>
 #include "Setting.h"
 
-// @f4 0x140666510
-// MenuGameSettings::IsStimpak   menugamesettings.cpp:1000
-namespace f4m_140666520 {
-extern "C" void* DAT_1459dcbb0;
-
-struct TargetStruct
-{
-    uint8_t unk00[0x14];
-    uint32_t unk14;
-};
-
-struct CompareStruct
-{
-    uint8_t unk00[0x14];
-    uint32_t unk14;
-};
-
-extern "C" bool MenuGameSettings_IsStimpak(TargetStruct* self, void* unused)
-{
-    CompareStruct* comp = (CompareStruct*)DAT_1459dcbb0;
-    if (comp != nullptr)
-    {
-        if (comp->unk14 == self->unk14)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140666520
-
-// @f4 0x140666530
-// MenuGameSettings::IsRepairKit   menugamesettings.cpp:1011
-namespace f4m_140666540 {
-extern "C" void* DAT_1459dcde0;
-
-struct TargetStruct
-{
-    uint8_t unk00[0x14];
-    uint32_t unk14;
-};
-
-struct CompareStruct
-{
-    uint8_t unk00[0x14];
-    uint32_t unk14;
-};
-
-extern "C" bool MenuGameSettings_IsRepairKit(TargetStruct* self, void* unused)
-{
-    CompareStruct* comp = (CompareStruct*)DAT_1459dcde0;
-    if (comp != nullptr)
-    {
-        if (comp->unk14 == self->unk14)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140666540
-
 // @f4 0x140666550
 // PipboyStatusDataUtils::GetMinigameHolotapeFormIDs   menugamesettings.cpp:1178
 namespace f4m_140666560 {

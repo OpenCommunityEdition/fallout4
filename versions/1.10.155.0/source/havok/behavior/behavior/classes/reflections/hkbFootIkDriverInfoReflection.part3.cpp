@@ -3,28 +3,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x1419b4060
-// hkbFootIkDriverInfo::staticClass   hkbfootikdriverinforeflection.cpp:529
-namespace f4m_1419b4070 {
-extern unsigned char hkbFootIkDriverInfoClass_f[];
-
-void* hkbFootIkDriverInfo_staticClass()
-{
-    return hkbFootIkDriverInfoClass_f;
-}
-}   // namespace f4m_1419b4070
-
-// @f4 0x1419b4070
-// hkbFootIkDriverInfo::Leg::staticClass   hkbfootikdriverinforeflection.cpp:286
-namespace f4m_1419b4080 {
-extern unsigned char hkbFootIkDriverInfoLegClass_f[];
-
-void* hkbFootIkDriverInfo_Leg_staticClass()
-{
-    return hkbFootIkDriverInfoLegClass_f;
-}
-}   // namespace f4m_1419b4080
-
 // @f4 0x1419b4080
 // finishLoadedObjecthkbFootIkDriverInfoLeg   hkbfootikdriverinforeflection.cpp:293
 namespace f4m_1419b4090 {

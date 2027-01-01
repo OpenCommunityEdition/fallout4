@@ -6,28 +6,6 @@
 #include <windows.h>
 #include <stddef.h>
 
-// @f4 0x141b3fdb0
-// NiSearchPath::SetFilePath   nisearchpath.cpp:38
-namespace f4m_141b3fdc0 {
-uint64_t NiPath_Standardize(uint64_t);
-
-void NiSearchPath_SetFilePath(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2);
-        if (!(value1 == 0)) {
-            static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(arg1 + 0xc), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x103) + 0x1)), reinterpret_cast<const char*>(arg2), static_cast<size_t>(0x103)));
-            NiPath_Standardize(arg1 + 0xc);
-            return;
-        }
-        *reinterpret_cast<uint8_t*>(arg1 + 0xc) = 0;
-        return;
-    }
-    *reinterpret_cast<uint8_t*>(arg1 + 0xc) = 0;
-    return;
-}
-}   // namespace f4m_141b3fdc0
-
 // @f4 0x141b3fe00
 // NiSearchPath::SetReferencePath   nisearchpath.cpp:51
 namespace f4m_141b3fe10 {

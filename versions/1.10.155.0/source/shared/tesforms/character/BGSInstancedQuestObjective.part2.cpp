@@ -33,22 +33,6 @@ FUN_140568460_Entry* FUN_140568460_Entry::BGSInstancedQuestObjective_ctor(FUN_14
 }
 }   // namespace f4m_140568460
 
-// @f4 0x140568470
-// BGSInstancedQuestObjective::operator==   bgsinstancedquestobjective.cpp:32
-namespace f4m_140568480 {
-struct Value
-{
-    uint64_t component1;
-    uint32_t component2;
-};
-
-bool BGSInstancedQuestObjective_op_equals(const Value& left, const Value& right)
-{
-    return (left.component1 == right.component1)
-        && (left.component2 == right.component2);
-}
-}   // namespace f4m_140568480
-
 // @f4 0x140568490
 // BGSInstancedQuestObjective::operator!=   bgsinstancedquestobjective.cpp:39
 namespace f4m_1405684a0 {
@@ -258,12 +242,3 @@ uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t arg1, uint64_t arg2)
     return callResult1631;
 }
 }   // namespace f4m_1405685f0
-
-// @f4 0x1405686a0
-// BGSInstancedQuestObjective::IsValid   bgsinstancedquestobjective.cpp:96
-namespace f4m_1405686b0 {
-bool BGSInstancedQuestObjective_IsValid(void* const* block)
-{
-    return block[0] != NULL;
-}
-}   // namespace f4m_1405686b0

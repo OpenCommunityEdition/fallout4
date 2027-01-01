@@ -1,17 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Image.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { namespace Render { class __declspec(dllexport) Palette; } }
-namespace Scaleform { struct __declspec(dllexport) AtomicOpsRaw_8ByteImpl; }
-namespace Scaleform { namespace Render { class __declspec(dllexport) ImageData; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) RawImage; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) TextureImage; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ImagePlane; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) SubImage; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) ImageUpdate; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TextureImage; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) TextureManagerLocks; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ImageSwizzler; } }
-namespace Scaleform { class __declspec(dllexport) File; }
-namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ImageUpdateSync; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Palette; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureManager; } }
+namespace Scaleform { struct __declspec(dllexport) AtomicOpsRaw_8ByteImpl; }
+namespace Scaleform { namespace Render { class __declspec(dllexport) RawImage; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ImageData; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ImageBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ImageCreateArgs; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ImageUpdate; } }
+namespace Scaleform { class __declspec(dllexport) File; }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MappedTextureBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
 
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_atomic.h"
@@ -26,6 +34,13 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) TextureMana
 #include "scaleform/render/render_texturecache.h"
 #include "scaleform/render/render_threadcommandqueue.h"
 #include "scaleform/render/render_types2d.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned long const Scaleform::Alg::Max<unsigned long>(unsigned long, unsigned long);
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureFormat *, Scaleform::AllocatorLH<Scaleform::Render::TextureFormat *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -72,6 +87,8 @@ template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 72>::op
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountVImpl, 3>::operator new(unsigned __int64, Scaleform::MemoryHeap *);
 template int Scaleform::AtomicInt<int>::operator=(int);
 template Scaleform::Render::Texture * Scaleform::AtomicPtr<Scaleform::Render::Texture>::operator=(Scaleform::Render::Texture *);
+template Scaleform::Ptr<Scaleform::Render::Palette> const & Scaleform::Ptr<Scaleform::Render::Palette>::operator=(Scaleform::Ptr<Scaleform::Render::Palette> const &);
+template Scaleform::Ptr<Scaleform::Render::Palette> const & Scaleform::Ptr<Scaleform::Render::Palette>::operator=(Scaleform::Render::Palette *);
 template Scaleform::Ptr<Scaleform::Render::RawImage> const & Scaleform::Ptr<Scaleform::Render::RawImage>::operator=(Scaleform::Render::RawImage &);
 template Scaleform::Ptr<Scaleform::Render::TextureManagerLocks> const & Scaleform::Ptr<Scaleform::Render::TextureManagerLocks>::operator=(Scaleform::Render::TextureManagerLocks &);
 template Scaleform::Render::Size<unsigned long> const & Scaleform::Render::Size<unsigned long>::operator=(Scaleform::Render::Size<unsigned long> const &);
@@ -80,6 +97,7 @@ template Scaleform::Render::TextureFormat *& Scaleform::ArrayBase<Scaleform::Arr
 template Scaleform::Render::TextureFormat *const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureFormat *, Scaleform::AllocatorLH<Scaleform::Render::TextureFormat *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template unsigned __int64 & Scaleform::ArrayBase<Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH<unsigned __int64, 72>, Scaleform::ArrayConstPolicy<4, 4, 0>>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::Render::Palette>::operator Scaleform::Render::Palette *() const;
+template Scaleform::Ptr<Scaleform::Render::TextureCache>::operator Scaleform::Render::TextureCache *() const;
 template Scaleform::Ptr<Scaleform::Render::TextureManagerLocks>::operator Scaleform::Render::TextureManagerLocks *() const;
 template Scaleform::Render::Texture * Scaleform::AtomicPtr<Scaleform::Render::Texture>::operator->() const;
 template Scaleform::Render::Palette * Scaleform::Ptr<Scaleform::Render::Palette>::operator->() const;
@@ -91,6 +109,7 @@ template int Scaleform::AtomicInt<int>::operator++(int);
 template void * Scaleform::AllocatorBaseLH<72>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureFormat *, Scaleform::AllocatorLH<Scaleform::Render::TextureFormat *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH<unsigned __int64, 72>, Scaleform::ArrayConstPolicy<4, 4, 0>>>::Clear();
+template void Scaleform::Ptr<Scaleform::Render::Palette>::Clear();
 template bool Scaleform::AtomicOps<int>::CompareAndSet_Sync(int volatile *, int, int);
 template void Scaleform::ConstructorMov<Scaleform::Render::TextureFormat *>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::TextureFormat *>::Construct(void *, Scaleform::Render::TextureFormat *const &);
@@ -116,6 +135,9 @@ template Scaleform::Render::Palette * Scaleform::Ptr<Scaleform::Render::Palette>
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureFormat *, Scaleform::AllocatorLH<Scaleform::Render::TextureFormat *, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH<unsigned __int64, 72>, Scaleform::ArrayConstPolicy<4, 4, 0>>>::GetSize() const;
 template Scaleform::Render::Size<unsigned long> Scaleform::Render::Rect<unsigned long>::GetSize() const;
+template struct Emit<Scaleform::Render::Size<unsigned long> (Scaleform::Render::ImageData::*)() const, &Scaleform::Render::ImageData::GetSize>;
+template struct Emit<Scaleform::Render::Size<unsigned long> (Scaleform::Render::ImagePlane::*)() const, &Scaleform::Render::ImagePlane::GetSize>;
+template struct Emit<Scaleform::Render::Size<unsigned long> (Scaleform::Render::Texture::*)() const, &Scaleform::Render::Texture::GetSize>;
 template bool Scaleform::ConstructorMov<Scaleform::Render::TextureFormat *>::IsMovable();
 template bool Scaleform::ConstructorMov<unsigned __int64>::IsMovable();
 template bool Scaleform::ArrayConstPolicy<4, 4, 0>::NeverShrinking() const;
@@ -135,6 +157,7 @@ template Scaleform::Render::Matrix2x4<float> Scaleform::Render::Matrix2x4<float>
 template void Scaleform::ArrayConstPolicy<4, 4, 0>::SetCapacity(unsigned __int64);
 template void Scaleform::Render::Rect<unsigned long>::SetRect(Scaleform::Render::Size<unsigned long> const &);
 template void Scaleform::Render::Size<unsigned long>::SetSize(Scaleform::Render::Size<unsigned long> const &);
+template void Scaleform::Render::Size<unsigned long>::SetSize(unsigned long);
 template void Scaleform::AtomicOps<int>::Store_Release(int volatile *, int);
 template void Scaleform::AtomicValueBase<int>::Store_Release(int);
 template void Scaleform::AtomicValueBase<Scaleform::Render::Texture *>::Store_Release(Scaleform::Render::Texture *);
@@ -142,6 +165,7 @@ template void Scaleform::AtomicValueBase<Scaleform::Render::Texture *>::Store_Re
 #ifdef BETAVERSION
 template unsigned char const Scaleform::Alg::Min<unsigned char>(unsigned char, unsigned char);
 template Scaleform::Render::Matrix2x4<float>::Matrix2x4(float, float, float, float, float, float, float, float);
+template Scaleform::Render::Rect<unsigned long>::Rect();
 template Scaleform::Render::Size<unsigned long>::Size(unsigned long, unsigned long);
 template Scaleform::Render::Rect<unsigned long> const & Scaleform::Render::Rect<unsigned long>::operator=(Scaleform::Render::Rect<unsigned long> const &);
 template void Scaleform::Render::Matrix2x4<float>::SetMatrix(float, float, float, float, float, float, float, float);

@@ -20,12 +20,17 @@ class __declspec(dllexport) ButtonHintBar;
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/components/buttonhintbar.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/buttonbarmenu.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_refcount.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::Add<BSTFunction<ButtonHintDataWithClone> *>(BSTFunction<ButtonHintDataWithClone> *);
 template unsigned int BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>, BSTArrayHeapAllocator>::Add<ButtonHintDataWithClone *>(ButtonHintDataWithClone *);
@@ -65,6 +70,7 @@ template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ButtonBarMenu
 template BSTValueEventSink<SaveLoadMessageStringEvent>::BSTValueEventSink();
 template BSTValueRequestEvent<SaveLoadMessageStringEvent>::BSTValueRequestEvent(BSTValueEventSink<SaveLoadMessageStringEvent> &);
 template BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
+template TMenuFactory<ButtonBarMenu, g_pButtonBarMenuNameA>::TMenuFactory(void (*)());
 template std::_Unique_ptr_base<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>, 1>::_Unique_ptr_base(ButtonHintDataVector *);
 template std::_Unique_ptr_base<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>, 1>::_Unique_ptr_base(ButtonHintDataWithClone *);
 template std::default_delete<ButtonHintDataVector>::default_delete();
@@ -111,6 +117,7 @@ template unsigned int BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::def
 template void BSTFunction<ButtonHintDataWithClone>::CallFlashFunction(Scaleform::GFx::FunctionHandler::Params const &);
 template void BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>, BSTArrayHeapAllocator>::Clear(bool);
+template IMenu * TMenuFactory<ButtonBarMenu, g_pButtonBarMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>>::Destroy(BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent> *);
 template void BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -150,6 +157,9 @@ template ButtonHintDataVector * std::unique_ptr<ButtonHintDataVector, std::defau
 
 #ifdef BETAVERSION
 template void BSGFxObject::make_unique_ptr<ButtonHintDataVector, Scaleform::GFx::Movie>(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &, Scaleform::GFx::Movie &);
+template ButtonHintDataVector & mustDerefHelper::mustDerefT<ButtonHintDataVector>(ButtonHintDataVector *, char const *);
+template ButtonHintDataWithClone & mustDerefHelper::mustDerefT<ButtonHintDataWithClone>(ButtonHintDataWithClone *, char const *);
+template Scaleform::GFx::Movie & mustDerefHelper::mustDerefT<Scaleform::GFx::Movie>(Scaleform::GFx::Movie *, char const *);
 template std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::~unique_ptr();
 template std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> & std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::operator=(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &&);
 template void std::default_delete<ButtonHintDataVector>::operator()(ButtonHintDataVector *) const;

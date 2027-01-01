@@ -91,30 +91,6 @@ BSGFxShaderFXTarget::~BSGFxShaderFXTarget() throw()
 }
 }   // namespace f4m_1420f16d0
 
-// @f4 0x1420f1be0
-// BSGFxShaderFXTarget::AppendShaderFXInfos   bsgfxshaderfxtarget.cpp:240
-namespace f4m_1420f1bf0 {
-template <class T> class BSTArray;
-struct UIShaderFXInfo;
-class BSGFxShaderFXTarget;
-
-void BSGFxShaderFXTarget_GetColorQuads(BSGFxShaderFXTarget* target, BSTArray<UIShaderFXInfo>* colorFX);
-void BSGFxShaderFXTarget_GetBackgroundQuads(BSGFxShaderFXTarget* target, BSTArray<UIShaderFXInfo>* backgroundFX);
-
-// A Scaleform display object that takes shader effects.  src: modding community (F4SE BSGFxShaderFXTarget)
-class BSGFxShaderFXTarget {
-public:
-    void AppendShaderFXInfos(BSTArray<UIShaderFXInfo>* colorFX, BSTArray<UIShaderFXInfo>* backgroundFX);
-};
-
-// Adds this object's color effects and its background effects to the two lists.  src: modding community (F4SE 0.6.23)
-void BSGFxShaderFXTarget::AppendShaderFXInfos(BSTArray<UIShaderFXInfo>* colorFX, BSTArray<UIShaderFXInfo>* backgroundFX)
-{
-    BSGFxShaderFXTarget_GetColorQuads(this, colorFX);
-    BSGFxShaderFXTarget_GetBackgroundQuads(this, backgroundFX);
-}
-}   // namespace f4m_1420f1bf0
-
 // @f4 0x1420f1c10
 // BSGFxShaderFXTarget::EnableShadedBackground   bsgfxshaderfxtarget.cpp:177
 namespace f4m_1420f1c20 {
@@ -360,19 +336,6 @@ void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_2(ColorTarget_1420f1e00* tar
     BSGFxShaderFXTarget_EnableColorMultipliers(target, &color, alpha);
 }
 }   // namespace f4m_1420f1e00
-
-// @f4 0x1420f1e60
-// BSGFxShaderFXTarget::SetUseAlphaForDropshadow   bsgfxshaderfxtarget.cpp:423
-namespace f4m_1420f1e70 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt8CMask8(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[35] |= 0x8;
-    } else {
-        fields[35] &= ~0x8;
-    }
-}
-}   // namespace f4m_1420f1e70
 
 // @f4 0x1420f1fc0
 // BSGFxShaderFXTarget::ProcessEvent   bsgfxshaderfxtarget.cpp:479
@@ -798,44 +761,6 @@ NiRectF_1420f2d90 ShaderFXUtils_TransformQuad(const NiRectF_1420f2d90& rect, flo
     return NiRectF_1420f2d90((dx + rect.left) * sx, (dx + rect.right) * sx, (dy + rect.top) * sy, (dy + rect.bottom) * sy);
 }
 }   // namespace f4m_1420f2d90
-
-// @f4 0x1420f2dd0
-// BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds,BSTObjectArenaScrapAlloc,32>::Add<NiRect<float>,float>   bstobjectarena.h:207
-namespace f4m_1420f2de0 {
-// The 0x14-byte entry appended to the arena.  src: reasoned name
-struct Quad
-{
-    uint32_t m_auData[4];
-};
-
-struct ArenaEntry
-{
-    Quad m_kData;    // 0x00
-    float m_fValue;  // 0x10
-};
-
-// The arena the entries are allocated from.  src: reasoned name
-struct Arena
-{
-    uint8_t m_auUnk000[0x38];
-    int32_t m_iCount;      // 0x38
-};
-
-// Allocates one entry slot and advances the arena cursor.  src: reasoned name
-extern "C" ArenaEntry* BSTObjectArena_Reserve(Arena* pArena);
-
-// Appends one entry and returns its index.  src: reasoned name
-int32_t BSTObjectArena_Add(Arena* pArena, const ArenaEntry* pEntry, float fValue)
-{
-    ArenaEntry* pNew = BSTObjectArena_Reserve(pArena);
-    if (pNew != NULL)
-    {
-        pNew->m_kData = pEntry->m_kData;
-        pNew->m_fValue = fValue;
-    }
-    return pArena->m_iCount - 1;
-}
-}   // namespace f4m_1420f2de0
 
 // @f4 0x1420f2e30
 // BSTArray<UIShaderFXInfo,BSTAlignedHeapArrayAllocator<16>::Allocator>::Add<NiRect<float>,UIShaderColors>   bstarray.inl:641

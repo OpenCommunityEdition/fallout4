@@ -307,48 +307,6 @@ void* AllocAndConstruct_141f67610(void* arg) {
 }
 }   // namespace f4m_141f67610
 
-// @f4 0x141f67650
-// BSEventOnFalseToTrueModifier::isValid   bseventonfalsetotruemodifier.cpp:117
-namespace f4m_141f67660 {
-struct Report_141f67660;
-void hkStringPtr_op_assign(Report_141f67660* report, const char* message);
-int hkStringPtr_getLength(Report_141f67660* report);
-
-// src: RTTI (class name)
-class BSEventOnFalseToTrueModifier
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual bool BSEventOnFalseToTrueModifier_isValid(void* unused, Report_141f67660* report);
-
-    char pad08[0x60 - 0x8];
-    int event0;             // 0x60
-    char pad64[0x78 - 0x64];
-    int event1;             // 0x78
-    char pad7c[0x90 - 0x7c];
-    int event2;             // 0x90
-};
-
-bool BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier_isValid(void* unused, Report_141f67660* report)
-{
-    if (event0 == -1 && event1 == -1 && event2 == -1)
-        hkStringPtr_op_assign(report, "At least one event has to be valid.");
-    return hkStringPtr_getLength(report) == 0;
-}
-}   // namespace f4m_141f67660
-
 // @f4 0x141f678e0
 // BSEventOnFalseToTrueModifier::~BSEventOnFalseToTrueModifier
 namespace f4m_141f678f0 {

@@ -7,24 +7,6 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x14171d6c0
-// BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger   bgsgamebryosequencegenerator.cpp:39
-namespace f4m_14171d6d0 {
-struct LumHandle {
-    uint32_t field0;
-    uint32_t field4;
-    uint32_t field8;
-    uint32_t fieldC;
-    uint64_t field10;
-};
-LumHandle* BGSGamebryoSequenceTrigger_ctor(LumHandle* handle) {
-    memset(&handle->field0, 0, 4);
-    handle->field10 = 0;
-    handle->field8 = 0xffffffff;
-    return handle;
-}
-}   // namespace f4m_14171d6d0
-
 // @f4 0x14171d6e0
 // BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger   bgsgamebryosequencegenerator.cpp:45
 namespace f4m_14171d6f0 {
@@ -314,24 +296,6 @@ void BGSGamebryoSequenceGenerator::generate(const hkbContext &context, const hkb
 }
 }   // namespace f4m_14171db00
 
-// @f4 0x14171dc70
-// BGSGamebryoSequenceGenerator::activate   bgsgamebryosequencegenerator.cpp:170
-namespace f4m_14171dc80 {
-// src: reasoned layout: a counter at +0xb0 and a flag at +0xb4
-struct State_14171dc80 {
-    char unk000[0xb0];
-    unsigned int count;  // b0
-    bool dirty;          // b4
-};
-
-// src: reasoned; clears the counter and marks the state dirty. Name unknown.
-void BGSGamebryoSequenceGenerator_activate(State_14171dc80* state)
-{
-    state->count = 0;
-    state->dirty = true;
-}
-}   // namespace f4m_14171dc80
-
 // @f4 0x14171df80
 // BGSGamebryoSequenceGenerator::deactivate   bgsgamebryosequencegenerator.cpp:224
 namespace f4m_14171df90 {
@@ -433,27 +397,6 @@ void SequenceGenerator::BGSGamebryoSequenceGenerator_deactivate()
 		IGamebryoSequenceGeneratorHolderSingleton_pInstance->OnReset(this);
 }
 }   // namespace f4m_14171df90
-
-// @f4 0x14171e060
-// BGSGamebryoSequenceGenerator::isValid   bgsgamebryosequencegenerator.cpp:156
-namespace f4m_14171e070 {
-void* hkStringPtr_op_assign(void* text, const char* message);
-
-struct Object_14171e070 {
-    char unk00[0x88];
-    void* sequence;  // 88
-};
-
-// src: a string in the executable ("m_pSequence is NULL (unset)."); validates the sequence, writing the error. Name unknown.
-bool BGSGamebryoSequenceGenerator_isValid(const Object_14171e070* object, void* unused, void* error)
-{
-    if (!object->sequence) {
-        hkStringPtr_op_assign(error, "m_pSequence is NULL (unset).");
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_14171e070
 
 // @f4 0x14171e0a0
 // BGSGamebryoSequenceGenerator::cloneNode   bgsgamebryosequencegenerator.cpp:121
@@ -670,60 +613,3 @@ void hkbGeneratorOutput::clearPoseData()
   }
 }
 }   // namespace f4m_14171e920
-
-// @f4 0x14171ea00
-// BGSGamebryoSequenceGenerator::setLocalTime   bgsgamebryosequencegenerator.h:120
-namespace f4m_14171ea10 {
-struct Record_14171ea10
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
-    unsigned int unk40;
-    unsigned int unk44;
-    unsigned int unk48;
-    unsigned int unk4c;
-    unsigned int unk50;
-    unsigned int unk54;
-    unsigned int unk58;
-    unsigned int unk5c;
-    unsigned int unk60;
-    unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
-    unsigned int unk70;
-    unsigned int unk74;
-    unsigned int unk78;
-    unsigned int unk7c;
-    unsigned int unk80;
-    unsigned int unk84;
-    unsigned int unk88;
-    unsigned int unk8c;
-    unsigned int unk90;
-    unsigned int unk94;
-    unsigned int unk98;
-    unsigned int unk9c;
-    unsigned int unka0;
-    unsigned int unka4;
-    unsigned int unka8;
-    unsigned int unkac;
-    float value;
-};
-void BGSGamebryoSequenceGenerator_setLocalTime(Record_14171ea10* record, unsigned int context, float value)
-{
-    record->value = value;
-}
-}   // namespace f4m_14171ea10

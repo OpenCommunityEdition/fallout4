@@ -25,47 +25,6 @@ Object* BGSLocationRefType_ctor(Object* apThis)
 }
 }   // namespace f4m_14038d330
 
-// @f4 0x14038d350
-// BGSLocationRefType::~BGSLocationRefType   bgslocationreftype.cpp:27
-namespace f4m_14038d360 {
-extern void* DAT_142c839a8[];
-void BGSKeyword_ClearData(void* apThis);
-void BGSKeyword_dtor(void* apThis);
-
-void BGSLocationRefType_dtor(void** apThis)
-{
-	*apThis = DAT_142c839a8;
-	BGSKeyword_ClearData(apThis);
-	BGSKeyword_dtor(apThis);
-}
-}   // namespace f4m_14038d360
-
-// @f4 0x14038d530
-// BGSLocationRefType::`scalar deleting destructor'
-namespace f4m_14038d540 {
-void BGSKeyword_ClearData(void* object);
-extern const void* const DAT_142c839a8[];
-void BGSKeyword_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BGSLocationRefType; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBGSLocationRefType(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c839a8;
-    BGSKeyword_ClearData(object);
-    BGSKeyword_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14038d540
-
 // @f4 0x14038d5a0
 // ConcreteFormFactory<BGSLocationRefType,5>::Create   tesform.h:210
 namespace f4m_14038d5b0 {

@@ -26,16 +26,3 @@ extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, Buffer_1402abb20* buffer
     buffer->size = newSize;
 }
 }   // namespace f4m_1402abb20
-
-// @f4 0x1402abb60
-// BGSEquipIndex::LoadGame   bgsequipindex.cpp:34
-namespace f4m_1402abb70 {
-class BGSLoadGameBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* destination, uint32_t byteCount, uint32_t elementSize);
-
-// src: save-game callers pass a four-byte field to the buffer's LoadDataEndian routine.
-void LoadFourByteField(uint32_t& field, BGSLoadGameBuffer* buffer)
-{
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &field, sizeof(field), sizeof(field));
-}
-}   // namespace f4m_1402abb70

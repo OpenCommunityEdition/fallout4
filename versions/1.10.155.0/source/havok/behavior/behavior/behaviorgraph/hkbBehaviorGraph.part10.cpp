@@ -454,36 +454,6 @@ void* hkbBehaviorGraph_cloneNode(Object3* apArg1, void* apArg2)
 }
 }   // namespace f4m_14173bb90
 
-// @f4 0x14173bc10
-// hkbBehaviorGraph::generate   hkbbehaviorgraph.cpp:384
-namespace f4m_14173bc20 {
-void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
-
-void hkbBehaviorGraph_generate(void* unused1, void* unused2, void** slot, void* value)
-{
-    void* current = *slot;
-    if (value != current)
-        hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
-}
-}   // namespace f4m_14173bc20
-
-// @f4 0x14173bc30
-// hkbBehaviorGraph::canRecycleOutput   hkbbehaviorgraph.cpp:322
-namespace f4m_14173bc40 {
-// src: PC_PDB_2019 (hkbBehaviorGraph), 432 bytes
-class hkbBehaviorGraph {
-public:
-    virtual bool canRecycleOutput() const;
-};
-
-// The graph recycles every output it produces.
-// src: PC_PDB_2019 0x14173bc40
-bool hkbBehaviorGraph::canRecycleOutput() const
-{
-    return true;
-}
-}   // namespace f4m_14173bc40
-
 // @f4 0x14173bc40
 // hkbBehaviorGraph::updateSync   hkbbehaviorgraph.cpp:392
 namespace f4m_14173bc50 {

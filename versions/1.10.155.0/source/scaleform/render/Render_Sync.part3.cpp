@@ -23,50 +23,6 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And38(uint8_t* fields) {
 }
 }   // namespace f4m_142326680
 
-// @f4 0x1423266a0
-// Scaleform::Render::FenceImpl::FenceImpl   render_sync.cpp:30
-namespace f4m_1423266b0 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-extern "C" TargetStruct* Render_FenceImpl_ctor(TargetStruct* self, void* arg1, void* arg2, uint64_t arg3, void* arg4)
-{
-    self->unk00 = reinterpret_cast<uint64_t>(arg1);
-    self->unk08 = reinterpret_cast<uint64_t>(arg2);
-    self->unk10 = arg3;
-    self->unk18 = reinterpret_cast<uint64_t>(arg4);
-
-    return self;
-}
-}   // namespace f4m_1423266b0
-
-// @f4 0x1423266c0
-// Scaleform::Render::FenceImpl::FenceImpl   render_sync.cpp:25
-namespace f4m_1423266d0 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-extern "C" TargetStruct* Render_FenceImpl_ctor_2(TargetStruct* self)
-{
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-
-    return self;
-}
-}   // namespace f4m_1423266d0
-
 // @f4 0x1423266f0
 // Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Fence>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Fence>,2>,Scaleform::ArrayConstPolicy<128,64,1> > >::~ArrayB
 namespace f4m_142326700 {
@@ -395,24 +351,6 @@ void Render_RenderSync_dtor(Object_142326900* object)
     Scaleform_RefCountImplCore_dtor(object);
 }
 }   // namespace f4m_142326900
-
-// @f4 0x142326a10
-// Scaleform::Render::FenceImpl::operator>   render_sync.cpp:55
-namespace f4m_142326a20 {
-// Reasoned: orders two entries by the 64-bit key at 0x18 (greater first).
-struct FUN_142326a20_Entry
-{
-    bool Render_FenceImpl_op_greater(const FUN_142326a20_Entry* other) const;
-
-    uint8_t  unk00[0x18];
-    uint64_t key; // 0x18
-};
-
-bool FUN_142326a20_Entry::Render_FenceImpl_op_greater(const FUN_142326a20_Entry* other) const
-{
-    return key > other->key;
-}
-}   // namespace f4m_142326a20
 
 // @f4 0x142326ad0
 // Scaleform::ListAllocBase<Scaleform::Render::FenceFrame,127,Scaleform::AllocatorLH<Scaleform::Render::FenceFrame,2> >::Alloc   sf_listalloc.h:122

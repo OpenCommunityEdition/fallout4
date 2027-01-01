@@ -2,11 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbAttachmentModifier;
 class __declspec(dllexport) hkbAttachmentSetup;
+class __declspec(dllexport) hkbPhysicsInterface;
 
 #include "havok/behavior/behavior/attachment/hkbattachmentsetup.h"
 #include "havok/behavior/behavior/modifier/attachment/hkbattachmentmodifier.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 

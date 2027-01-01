@@ -1,7 +1,16 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bsshader/bsshadermaterial.h"
+#include "bsshader/bsshaderproperty.h"
+#include "bsshader/shaders/bseffectshadermaterial.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"
 #include "bsshader/shaders/bseffectshaderproperty.local.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+extern MEM_CONTEXT etMemContextS;
 
 namespace CreateNS_BSEffectShaderProperty {
 
@@ -11,7 +20,40 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSEffectShaderProperty
 
+bool BSEffectShaderProperty::RegisterStreamables(NiStream &kStream) {
+    return BSShaderProperty::RegisterStreamables(kStream);
+}
+
+bool BSEffectShaderProperty::IsEqual(NiObject *pkObject) {
+    return BSShaderProperty::IsEqual(pkObject);
+}
+
+void BSEffectShaderProperty::PostLinkObject(NiStream &kStream) {
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    BSShaderProperty::PostLinkObject(kStream);
+}
+
+BSEffectShaderProperty::BSEffectShaderProperty() : pEnvCubeEmitter(0), pExternalEmitColor(0) {
+    SetMaterial(BSEffectShaderMaterial::pEffectDefault, false);
+    SetFlag(31, true);
+    SetFlag(32, true);
+}
+
 BSEffectShaderProperty::~BSEffectShaderProperty() {}
+
+int BSEffectShaderProperty::QShader() const {
+    return 0;
+}
+
+void BSEffectShaderProperty::CopyMembers(BSEffectShaderProperty *pDest, NiCloningProcess &arCloneData) {
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    BSShaderProperty::CopyMembers(pDest, arCloneData);
+}
+
+void BSEffectShaderProperty::LoadTextures(bool abCheckHD) {
+    if (pMaterial)
+        static_cast<BSEffectShaderMaterial *>(pMaterial)->LoadTextures(abCheckHD);
+}
 
 DoSetColor::DoSetColor(const NiColorA &aColor) : kColor(aColor) {}
 

@@ -3,9 +3,12 @@
 class __declspec(dllexport) hclOperatorExecutionData;
 class __declspec(dllexport) hclWorldListener;
 
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/thread/jobqueue/hkjobqueue.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/cloth/cloth/action/hclaction.h"

@@ -5,6 +5,7 @@ class __declspec(dllexport) hclScratchBufferDefinition;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/cloth/cloth/buffer/scratchbuffer/hclscratchbufferdefinition.h"
 #endif
 

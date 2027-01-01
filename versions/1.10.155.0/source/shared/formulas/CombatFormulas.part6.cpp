@@ -10,18 +10,6 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 
-// @f4 0x14065f000
-// CombatFormulas::CalcWeaponDamage   combatformulas.cpp:1194
-namespace f4m_14065f010 {
-void CombatFormulas_CalcWeaponDamage(void* a, void* b, void* c, float d, float e);
-
-// Reasoned: CombatFormulas_CalcWeaponDamage without the third argument.
-void CombatFormulas_CalcWeaponDamage_2(void* a, void* b, float d, float e)
-{
-    CombatFormulas_CalcWeaponDamage(a, b, NULL, d, e);
-}
-}   // namespace f4m_14065f010
-
 // @f4 0x14065f020
 // CombatFormulas::CalcWeaponDamage   combatformulas.cpp:1206
 namespace f4m_14065f030 {
@@ -896,44 +884,6 @@ done:
 }
 }   // namespace f4m_14065f920
 
-// @f4 0x14065fee0
-// CombatFormulas::CalcArmorSkillFactor   combatformulas.cpp:1745
-namespace f4m_14065fef0 {
-struct Object_14065fef0;
-
-struct Object_14065fef0
-{
-    virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual unsigned char unk50();
-};
-
-extern float DAT_1437299c0;
-extern float DAT_1437299d8;
-extern float DAT_1437299f0;
-extern float DAT_143729a08;
-
-float CombatFormulas_CalcArmorSkillFactor(Object_14065fef0* apArg1, float apArg2)
-{
-    if (apArg1 != 0)
-    {
-        if (apArg1->unk50() != 0)
-        {
-            return ((DAT_1437299f0 - DAT_143729a08) * (apArg2 * 0.01f)) + DAT_143729a08;
-        }
-    }
-    return ((DAT_1437299c0 - DAT_1437299d8) * (apArg2 * 0.01f)) + DAT_1437299d8;
-}
-}   // namespace f4m_14065fef0
-
 // @f4 0x14065ff60
 // CombatFormulas::CalcBlock   combatformulas.cpp:1773
 namespace f4m_14065ff70 {
@@ -963,18 +913,6 @@ float CombatFormulas_CalcBlock(float scale, float factor, float bonus, bool firs
     return value;
 }
 }   // namespace f4m_14065ff70
-
-// @f4 0x14065ffe0
-// CombatFormulas::CalcWeaponReach   combatformulas.cpp:1801
-namespace f4m_14065fff0 {
-extern "C" float DAT_1437286b8;
-
-float CombatFormulas_CalcWeaponReach(float scalar)
-{
-    float factor = DAT_1437286b8;
-    return scalar * factor;
-}
-}   // namespace f4m_14065fff0
 
 // @f4 0x140660000
 // CombatFormulas::CalcAttackStagger   combatformulas.cpp:1811
@@ -3034,71 +2972,6 @@ void init_VATSStrangerChance()
     atexit_f(destroy_VATSStrangerChance);
 }
 }   // namespace f4m_142a15120
-
-// @f4 0x142a179f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a17a00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a17a00
-
-// @f4 0x142a209b0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a209c0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a209c0
-
-// @f4 0x142a29770
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a29780 {
-// A point or scale vector.
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
-extern float fBS2HkScaleSC_f;
-extern Point3 vBS2HkScaleSC_f;
-
-// Static initializer: a uniform vector built from the base value.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float value = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f.x = value;
-    vBS2HkScaleSC_f.y = value;
-    vBS2HkScaleSC_f.z = value;
-}
-}   // namespace f4m_142a29780
-
-// @f4 0x142a297a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a297b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459dc2b4;
-extern float DAT_1459dc2b8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459dc2b4 = fHk2BSScaleSC;
-	DAT_1459dc2b8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a297b0
 
 // @f4 0x142b92320
 // `dynamic atexit destructor for 'ActionAttackMissed''

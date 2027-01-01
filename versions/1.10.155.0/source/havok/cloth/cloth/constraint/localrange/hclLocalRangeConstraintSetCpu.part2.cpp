@@ -47,86 +47,6 @@ hclLocalRangeConstraintSet_141f85330* hclLocalRangeConstraintSet_141f85330::hclL
 }
 }   // namespace f4m_141f85330
 
-// @f4 0x141f85370
-// hclLocalRangeConstraintSet::~hclLocalRangeConstraintSet   hcllocalrangeconstraintsetcpu.cpp:42
-namespace f4m_141f85380 {
-// src: Havok SDK (hkMemoryAllocator virtual order)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);           // 0x20
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;     // hkContainerHeapAllocator::s_alloc
-
-struct Range_141f85380
-{
-    char data[0x10];
-};
-
-// src: Havok SDK (hkArray layout and flags)
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    void clearAndDeallocate()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0C
-};
-
-class hclConstraintSet_FUN_141f782c0
-{
-public:
-    virtual ~hclConstraintSet_FUN_141f782c0() throw();
-    char pad08[0x20 - 8];
-};
-
-class hclLocalRangeConstraintSet : public hclConstraintSet_FUN_141f782c0
-{
-public:
-    virtual ~hclLocalRangeConstraintSet() throw();
-
-    hkArray<Range_141f85380> ranges;    // 0x20
-};
-
-hclLocalRangeConstraintSet::~hclLocalRangeConstraintSet() throw()
-{
-    ranges.clearAndDeallocate();
-}
-}   // namespace f4m_141f85380
-
-// @f4 0x141f853e0
-// hclLocalRangeConstraintSet::spuSupported   hcllocalrangeconstraintsetcpu.cpp:191
-namespace f4m_141f853f0 {
-unsigned char* hclLocalRangeConstraintSet_spuSupported(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_141f853f0
-
 // @f4 0x141f853f0
 // hclLocalRangeConstraintSet::getBufferUsage   hcllocalrangeconstraintsetcpu.cpp:203
 namespace f4m_141f85400 {
@@ -152,17 +72,6 @@ void hclLocalRangeConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker)c
     }
 }
 }   // namespace f4m_141f85400
-
-// @f4 0x141f85480
-// hclLocalRangeConstraintSet::spuElfsSupported   hcllocalrangeconstraintsetcpu.cpp:197
-namespace f4m_141f85490 {
-class hclLocalRangeConstraintSet;
-
-unsigned int hclLocalRangeConstraintSet_spuElfsSupported(const hclLocalRangeConstraintSet*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141f85490
 
 // @f4 0x141f85490
 // hclLocalRangeConstraintSet::apply   hcllocalrangeconstraintsetcpu.cpp:89

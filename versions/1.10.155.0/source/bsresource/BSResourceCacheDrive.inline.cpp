@@ -1,14 +1,28 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSResourceCacheDrive.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSResource { class __declspec(dllexport) CacheEvent; }
+namespace BSResource { class __declspec(dllexport) Location; }
 namespace BSResource { class __declspec(dllexport) Stream; }
 namespace BSResource { class __declspec(dllexport) AsyncStream; }
 
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bsresource/bsresourceasyncstream.h"
 #include "bsresource/bsresourcecachedrive.h"
+#include "bsresource/bsresourcecachedrive.local.h"
+#include "bsresource/bsresourcelocation.h"
 #include "bsresource/bsresourcestream.h"
+#include "bsresource/bsresourceutil.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void ArrayQuickSortRecursive<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSResource::CacheDrive::Task::OpSortFunctor, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, BSResource::CacheDrive::Task::OpSortFunctor const &, unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -48,12 +62,15 @@ template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmart
 template BSResource::CacheDrive::Impl * BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Impl>::Acquire(BSResource::CacheDrive::Impl *);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<void (BSResource::CacheDrive::Task::*)(), &BSResource::CacheDrive::Task::Cancel>;
 template void BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>>);
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<BSResource::CacheEvent>::Notify(BSResource::CacheEvent const &);
+template struct Emit<unsigned int (BSResource::CacheDrive::Task::*)() const, &BSResource::CacheDrive::Task::QMaxBufferSize>;
+template struct Emit<const BSFixedString & (BSResource::CacheDrive::Op::*)() const, &BSResource::CacheDrive::Op::QPath>;
 template void BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Impl>::Release(BSResource::CacheDrive::Impl *);
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>>);

@@ -4,36 +4,6 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x141c4f0b0
-// NiLinPosKey::RegisterSupportedFunctions   nilinposkey.cpp:25
-namespace f4m_141c4f0c0 {
-extern void* NiAnimationKey_ms_curves[];
-extern char NiLinPosKey_ComputeMaxCurvature_2[];
-extern void* NiAnimationKey_ms_interps[];
-extern char NiLinPosKey_Interpolate_2[];
-extern void* NiAnimationKey_ms_interpd1s[];
-extern char NiLinPosKey_InterpolateD1_2[];
-extern void* NiAnimationKey_ms_interpd2s[];
-extern char NiLinPosKey_InterpolateD2_2[];
-extern void* NiAnimationKey_ms_equals[];
-extern char NiLinPosKey_Equal_2[];
-extern void* NiAnimationKey_ms_fillderived[];
-extern char NiLinPosKey_FillDerivedVals_2[];
-extern void* NiAnimationKey_ms_inserts[];
-void NiLinPosKey_Insert();
-
-void NiLinPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
-{
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_ComputeMaxCurvature_2;
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Interpolate_2;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD1_2;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD2_2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Equal_2;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_FillDerivedVals_2;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiLinPosKey_Insert;
-}
-}   // namespace f4m_141c4f0c0
-
 // @f4 0x141c4f240
 // NiLinPosKey::SaveToStream   nilinposkey.cpp:155
 namespace f4m_141c4f250 {

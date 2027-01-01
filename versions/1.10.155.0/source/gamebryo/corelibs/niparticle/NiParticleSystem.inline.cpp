@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiParticleSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) NiParticlesData;
 class __declspec(dllexport) NiPSysData;
+class __declspec(dllexport) NiParticlesData;
 class __declspec(dllexport) NiPSysModifier;
 class __declspec(dllexport) NiParticleSystem;
 

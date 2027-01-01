@@ -191,20 +191,6 @@ bool ViewSetup::ImageSpaceEffectVatsTarget_UpdateParams() {
 }
 }   // namespace f4m_142833f00
 
-// @f4 0x142834050
-// ImageSpaceEffectVatsTarget::ReturnTextures   imagespaceeffectvatstarget.cpp:155
-namespace f4m_142834060 {
-class ImageSpaceEffectVatsTarget {
-public:
-    virtual void ReturnTextures();
-};
-
-// src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
-void ImageSpaceEffectVatsTarget::ReturnTextures()
-{
-}
-}   // namespace f4m_142834060
-
 // @f4 0x142834060
 // ImageSpaceEffectVatsTarget::SetVatsEffectColor   imagespaceeffectvatstarget.cpp:126
 namespace f4m_142834070 {
@@ -250,69 +236,6 @@ extern "C" void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, fl
 }
 }   // namespace f4m_1428340f0
 
-// @f4 0x142834170
-// ImageSpaceEffectVatsTarget::ClearOverrideColor   imagespaceeffectvatstarget.cpp:146
-namespace f4m_142834180 {
-extern uint8_t ImageSpaceEffectVatsTarget_UseOverrideColor;
-
-void ImageSpaceEffectVatsTarget_ClearOverrideColor()
-{
-    ImageSpaceEffectVatsTarget_UseOverrideColor = 0;
-}
-}   // namespace f4m_142834180
-
-// @f4 0x142834180
-// <lambda_fdfb7d9b2f6606d54535cc3b60f3a3ee>::<lambda_fdfb7d9b2f6606d54535cc3b60f3a3ee>   bsqueuedresourcecollection.h:216
-namespace f4m_142834190 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_fdfb7d9b_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_142834190
-
-// @f4 0x142834190
-// <lambda_fdfb7d9b2f6606d54535cc3b60f3a3ee>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428341a0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_fdfb7d9b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1428341a0
-
-// @f4 0x142834220
-// <lambda_2c0e1d388e2d08d0bbede3d241226c37>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142834230 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_2c0e1d38_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142834230
-
-// @f4 0x142834240
-// <lambda_2c0e1d388e2d08d0bbede3d241226c37>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142834250 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_2c0e1d38(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142834250
-
 // @f4 0x142834270
 // ImageSpaceEffectVatsTarget::`scalar deleting destructor'
 namespace f4m_142834280 {
@@ -336,25 +259,3 @@ void* ImageSpaceEffectVatsTarget_scalar_deleting_destructor(void* apArg1, int ap
     return apArg1;
 }
 }   // namespace f4m_142834280
-
-// @f4 0x142b4bcd0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4bce0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4bce0
-
-// @f4 0x142c09410
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c09420 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c09420

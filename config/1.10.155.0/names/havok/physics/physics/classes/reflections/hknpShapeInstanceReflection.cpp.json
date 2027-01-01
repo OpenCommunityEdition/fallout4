@@ -2,11 +2,9 @@
 "2": {
 "?finishLoadedObjecthknpShapeInstance_f@f4m_141a5e750@@YAXXZ": "finishLoadedObjecthknpShapeInstance",
 "?hkClass_ctor@f4m_142ae7680@@YAXPEAXPEBDHI_JH0I0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hknpShapeInstanceClass_f@f4m_141a5e740@@3PAEA": "?hknpShapeInstanceClass@@3VhkClass@@B",
 "?hknpShapeInstanceClass_f@f4m_142ae7680@@3PAEA": "?hknpShapeInstanceClass@@3VhkClass@@B",
 "?hknpShapeInstanceEnums@f4m_142ae7680@@3PAEA": "hknpShapeInstanceEnums",
 "?hknpShapeInstance_Members@f4m_142ae7680@@3PAEA": "?Members@hknpShapeInstance@@2QBUhkInternalClassMember@@B",
-"?hknpShapeInstance_staticClass@f4m_141a5e740@@YAPEAXXZ": "?staticClass@hknpShapeInstance@@SAAEBVhkClass@@XZ",
 "?init_hknpShapeInstanceClass@f4m_142ae7680@@YAXXZ": "`dynamic initializer for 'hknpShapeInstanceClass''",
 "?target_141a5e760@f4m_141a5e760@@YAXPEAUhkbClipTrigger_141a5e760@1@@Z": "cleanupLoadedObjecthknpShapeInstance"
 }

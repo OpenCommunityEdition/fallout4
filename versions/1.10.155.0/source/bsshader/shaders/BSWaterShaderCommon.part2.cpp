@@ -356,13 +356,6 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 }
 }   // namespace f4m_1428dff70
 
-// @f4 0x1428e01b0
-// BSWaterShaderMacros::GetVertexShaderID   bswatershadercommon.cpp:253
-namespace f4m_1428e01c0 {
-// Returns argument 1 unchanged.
-int BSWaterShaderMacros_GetVertexShaderID(int value) { return value; }
-}   // namespace f4m_1428e01c0
-
 // @f4 0x1428e01c0
 // BSWaterShaderMacros::GetPixelShaderID   bswatershadercommon.cpp:259
 namespace f4m_1428e01d0 {
@@ -376,9 +369,3 @@ uint32_t BSWaterShaderMacros_GetPixelShaderID(uint32_t flags)
     return flags;
 }
 }   // namespace f4m_1428e01d0
-
-// @f4 0x1428e01e0
-// BSWaterShaderMacros::GetShaderVersion   bswatershadercommon.cpp:270
-namespace f4m_1428e01f0 {
-int BSWaterShaderMacros_GetShaderVersion(void* self) { return 26; }
-}   // namespace f4m_1428e01f0

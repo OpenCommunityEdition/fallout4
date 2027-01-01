@@ -3,25 +3,34 @@
 class __declspec(dllexport) TESChildCell;
 struct __declspec(dllexport) hknpBSMaterialProperties;
 class __declspec(dllexport) NiColorA;
+class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) BGSTerrainNode;
 class __declspec(dllexport) BGSTerrainChunk;
+class __declspec(dllexport) TESObjectLAND;
 class __declspec(dllexport) TESLandTexture;
 class __declspec(dllexport) TESGrass;
-class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) BSMultiBoundAABB;
 class __declspec(dllexport) NiBound;
+class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) NiPoint2;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundaabb.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
@@ -36,8 +45,11 @@ class __declspec(dllexport) NiPoint2;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/custom/collide/shape/material/hknpbsmaterial.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "shared/distantterrain/bgsdistantobjectblock.h"
+#include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
 #include "shared/distantterrain/bgsterrainnode.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/teschildcell.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

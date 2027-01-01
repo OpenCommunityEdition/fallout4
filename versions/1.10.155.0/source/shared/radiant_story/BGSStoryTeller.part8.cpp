@@ -135,63 +135,6 @@ int BGSStoryTeller_ProcessEvent(Object* object, const Key* key)
 }
 }   // namespace f4m_1407f8d10
 
-// @f4 0x1407f8dd0
-// BGSStoryTeller::FindQuestsForEventsAndUpdate   bgsstoryteller.cpp:537
-namespace f4m_1407f8de0 {
-void BGSStoryTeller_FindQuestsForEvents(void*, void*);
-void BGSStoryTeller_UpdateRunningQuests(void*, void*);
-
-void BGSStoryTeller_FindQuestsForEventsAndUpdate(void* apArg1, void* apArg2)
-{
-    BGSStoryTeller_FindQuestsForEvents(apArg1, apArg2);
-    BGSStoryTeller_UpdateRunningQuests(apArg1, apArg2);
-}
-}   // namespace f4m_1407f8de0
-
-// @f4 0x1407f93b0
-// BGSStoryTeller::FindQuestsForAllEventsInQueue   bgsstoryteller.cpp:287
-namespace f4m_1407f93c0 {
-// The global manager queried before the deferred reset.  src: data reference
-extern "C" void* DAT_1458d32f8;
-// Toggles around the per-object reset callback.  src: data reference
-extern "C" bool DAT_14374b0a0;
-
-extern "C" void BGSStoryManager_Revert(void* manager);
-extern "C" void TESQuest_ClearPartialQuestData();
-extern "C" void* BSTSingletonImplicit_QInstance();
-extern "C" void BGSStoryEventManager_ProcessEvents(void* value);
-extern "C" void BGSStoryTeller_FindQuestsForEvents(void* self);
-
-// Layout stand-in: only the fields the function reads are given real names.
-struct ResetOwner {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
-    uint32_t unk3c;
-};
-
-// BGSStoryTeller_FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
-void BGSStoryTeller_FindQuestsForAllEventsInQueue(ResetOwner* self)
-{
-    if (self->unk20 != 0 || self->unk38 != 0)
-    {
-        BGSStoryManager_Revert(DAT_1458d32f8);
-        TESQuest_ClearPartialQuestData();
-        void* value = BSTSingletonImplicit_QInstance();
-        BGSStoryEventManager_ProcessEvents(value);
-        DAT_14374b0a0 = false;
-        BGSStoryTeller_FindQuestsForEvents(self);
-        DAT_14374b0a0 = true;
-    }
-}
-}   // namespace f4m_1407f93c0
-
 // @f4 0x1407f9410
 // BGSStoryTeller::CompleteQuestSceneActionsforReference   bgsstoryteller.cpp:514
 namespace f4m_1407f9420 {
@@ -1237,55 +1180,6 @@ void LoadQuestArrayHelper_f(BGSLoadGameBuffer* apLoadGameBuffer, Unknown1407fb67
 }
 }   // namespace f4m_1407fb670
 
-// @f4 0x1407fb860
-// <lambda_e99c2b6355c8d5ecfb016cb644697b50>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407fb870 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e99c2b63_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407fb870
-
-// @f4 0x1407fb9c0
-// <lambda_e09f45ef85d8e140073f3e7ae9802427>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407fb9d0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_e09f45ef_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1407fb9d0
-
-// @f4 0x1407fb9e0
-// <lambda_e09f45ef85d8e140073f3e7ae9802427>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407fb9f0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_e09f45ef(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407fb9f0
-
 // @f4 0x1407fbbe0
 // BSTArray<TESQuest *,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_76fa7e9d89abab6aa2786d9e6ebce79e> >   bstarray.h:614
 namespace f4m_1407fbbf0 {
@@ -2143,23 +2037,6 @@ void* BGSStoryTeller_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_1407fcd60
 
-// @f4 0x1407fce70
-// `anonymous namespace'::BeginStartUpQuest   bgsstoryteller.cpp:745
-namespace f4m_1407fce80 {
-void TESQuest_SetEnabled(void*, int);
-uint8_t TESQuest_FillAliases(void*, int, int, int);
-void BGSStoryTeller_BeginStartUpQuest(void*, void*);
-
-void BeginStartUpQuest_f(void*, void* object, void* object2)
-{
-    if (TESQuest_FillAliases(object2, 0, 0, 0) == 0) {
-        TESQuest_SetEnabled(object2, 0);
-        return;
-    }
-    BGSStoryTeller_BeginStartUpQuest(object, object2);
-}
-}   // namespace f4m_1407fce80
-
 // @f4 0x142a6b4e0
 // `anonymous namespace'::`dynamic initializer for 'FindQuestLock''   bgsstoryteller.cpp:62
 namespace f4m_142a6b4f0 {
@@ -2181,53 +2058,6 @@ void init_QuestArrayLock()
     DAT_145a57ff4 = 0;
 }
 }   // namespace f4m_142a6b500
-
-// @f4 0x142a6b500
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a6b510 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6b510
-
-// @f4 0x142a6b5f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a6b600 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a58014;
-extern float DAT_145a58018;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a58014 = fBS2HkScaleSC_f;
-    DAT_145a58018 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a6b600
-
-// @f4 0x142a6b620
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a6b630 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a58004;
-extern float DAT_145a58008;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a58004 = fHk2BSScaleSC;
-    DAT_145a58008 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6b630
 
 // @f4 0x142bc2170
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

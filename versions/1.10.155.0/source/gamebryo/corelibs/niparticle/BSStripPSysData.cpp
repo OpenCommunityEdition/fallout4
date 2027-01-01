@@ -1,11 +1,33 @@
+#include <float.h>
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/bsstrippsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
-void _NiFree(void * pvMem);
+void BSStripPSysData::CreatePointData(unsigned short ausMaxNumParticles) {
+    for (unsigned short ui = 0; ui < ausMaxNumParticles; ++ui) {
+        pStripList[ui].pPointList = static_cast<BSStripPSysData::PointData *>(_NiMalloc(static_cast<unsigned __int64>(usMaxPointCount) * 184));
+        pStripList[ui].usPointCount = 0;
+        pStripList[ui].usHighestPointCount = 0;
+        pStripList[ui].usMaxPointCount = usMaxPointCount;
+        pStripList[ui].fLastTime = -FLT_MAX;
+        pStripList[ui].iFirstIndex = -1;
+        pStripList[ui].iLastIndex = 0;
+        pStripList[ui].fTimeOfLastNewSegment = 0.0f;
+    }
+}
+
+BSStripPSysData::BSStripPSysData() {
+    pStripList = 0;
+    fStartCapSize = 0.0f;
+    fEndCapSize = 0.0f;
+    fPointAge = 0.0f;
+    usMaxPointCount = 0;
+    bDoZPrePass = false;
+}
 
 BSStripPSysData::~BSStripPSysData() {
     unsigned int count = m_usVertices;
@@ -14,9 +36,21 @@ BSStripPSysData::~BSStripPSysData() {
     _NiFree(pStripList);
 }
 
+void BSStripPSysData::RemoveParticle(unsigned short ausParticle) {
+    if (pStripList[ausParticle].usPointCount > 1)
+        return;
+    unsigned short uslastParticle = m_usActive - 1;
+    NiPSysData::RemoveParticle(ausParticle);
+    if (ausParticle == uslastParticle)
+        return;
+    BSStripPSysData::StripData koldParticle = pStripList[ausParticle];
+    pStripList[ausParticle] = pStripList[uslastParticle];
+    pStripList[uslastParticle] = koldParticle;
+}
+
 namespace CreateNS_BSStripPSysData {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSStripPSysData::CreateObject();
 }
 
@@ -35,8 +69,8 @@ bool BSStripPSysData::IsEqual(NiObject *pkObject) {
         return false;
     if (static_cast<BSStripPSysData *>(pkObject)->usMaxPointCount != usMaxPointCount
         || static_cast<BSStripPSysData *>(pkObject)->fStartCapSize != fStartCapSize
-            || static_cast<BSStripPSysData *>(pkObject)->fEndCapSize != fEndCapSize
-                || static_cast<BSStripPSysData *>(pkObject)->bDoZPrePass != bDoZPrePass)
+        || static_cast<BSStripPSysData *>(pkObject)->fEndCapSize != fEndCapSize
+        || static_cast<BSStripPSysData *>(pkObject)->bDoZPrePass != bDoZPrePass)
         return false;
     return true;
 }
@@ -53,11 +87,11 @@ float BSStripPSysData::GetPointLastUpdateTime(unsigned short ausParticle) const 
     return pStripList[ausParticle].fLastTime;
 }
 
-const NiPoint3 * BSStripPSysData::GetPointPoint(unsigned short ausParticle, unsigned short ausPoint) const {
+const NiPoint3 *BSStripPSysData::GetPointPoint(unsigned short ausParticle, unsigned short ausPoint) const {
     return &pStripList[ausParticle].pPointList[ausPoint].kPoint;
 }
 
-const NiPoint3 * BSStripPSysData::GetPointVelocity(unsigned short ausParticle, unsigned short ausPoint) const {
+const NiPoint3 *BSStripPSysData::GetPointVelocity(unsigned short ausParticle, unsigned short ausPoint) const {
     return &pStripList[ausParticle].pPointList[ausPoint].kVelocity;
 }
 
@@ -65,11 +99,11 @@ float BSStripPSysData::GetPointRadii(unsigned short ausParticle, unsigned short 
     return pStripList[ausParticle].pPointList[ausPoint].fRadii;
 }
 
-const NiPoint3 * BSStripPSysData::GetPointVerts(unsigned short ausParticle, unsigned short ausPoint) const {
+const NiPoint3 *BSStripPSysData::GetPointVerts(unsigned short ausParticle, unsigned short ausPoint) const {
     return &pStripList[ausParticle].pPointList[ausPoint].kVertex[0];
 }
 
-const NiPoint3 * BSStripPSysData::GetPointNorms(unsigned short ausParticle, unsigned short ausPoint) const {
+const NiPoint3 *BSStripPSysData::GetPointNorms(unsigned short ausParticle, unsigned short ausPoint) const {
     return &pStripList[ausParticle].pPointList[ausPoint].kNormal[0];
 }
 

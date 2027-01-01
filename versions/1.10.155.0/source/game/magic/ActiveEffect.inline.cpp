@@ -6,18 +6,37 @@ class __declspec(dllexport) MagicItem;
 class __declspec(dllexport) EffectSetting;
 class __declspec(dllexport) ReferenceEffect;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/magic/activeeffect.h"
+#include "game/magic/activeeffect.local.h"
+#include "game/magic/magictarget.h"
 #include "game/magic/referenceeffect.h"
 #include "game/magic/referenceeffectcontrollers.h"
 #include "shared/magic/effectsetting.h"
 #include "shared/magic/magicitem.h"
+#include "shared/misc/globalfunc.h"
+#include "shared/misc/lipsynchanimdb.h"
 
+template void ActiveEffectList::ForEach<FindAppropriateDisplaceEffect>(FindAppropriateDisplaceEffect &);
+template void ActiveEffectList::ForEach<CollectUsedUniqueIDsFunctor>(CollectUsedUniqueIDsFunctor &);
+template void MagicTarget::ForEachActiveEffect<FindAppropriateDisplaceEffect>(FindAppropriateDisplaceEffect &);
+template void MagicTarget::ForEachActiveEffect<CollectUsedUniqueIDsFunctor>(CollectUsedUniqueIDsFunctor &);
+template void ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>(BSStringT<char, -1, ::DynamicMemoryManagementPol> &, ActiveEffectReplaceTagsFunc &);
 template BSScrapArray<unsigned short>::BSScrapArray(unsigned int);
 template BSSimpleList<ReferenceEffect *>::BSSimpleList(ReferenceEffect *const &);
 template BSTArray<unsigned short, BSScrapArrayAllocator>::BSTArray(unsigned int);

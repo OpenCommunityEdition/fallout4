@@ -87,86 +87,6 @@ GFx_ButtonDef_ctor::GFx_ButtonDef_ctor()
 }
 }   // namespace f4m_14231e250
 
-// @f4 0x14231e2a0
-// Scaleform::GFx::ButtonRecord::ButtonRecord
-namespace f4m_14231e2b0 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned int u48;
-	unsigned short u4c;
-	char pad4e[0x2];
-	unsigned int u50;
-	unsigned char u54;
-};
-
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned int u48;
-	unsigned short u4c;
-	char pad4e[0x2];
-	unsigned int u50;
-	unsigned char u54;
-};
-
-void Scaleform_RefCountImpl_AddRef(unsigned __int64);
-
-Object* GFx_ButtonRecord_ctor(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
-	apThis->u28 = apArg1->u28;
-	apThis->u30 = apArg1->u30;
-	apThis->u38 = apArg1->u38;
-	unsigned __int64 v0 = apArg1->u40;
-	if (v0)
-	{
-	Scaleform_RefCountImpl_AddRef(v0);
-	}
-	apThis->u40 = apArg1->u40;
-	apThis->u48 = apArg1->u48;
-	apThis->u4c = (unsigned short)apArg1->u4c;
-	apThis->u50 = apArg1->u50;
-	apThis->u54 = (unsigned char)apArg1->u54;
-	return apThis;
-}
-}   // namespace f4m_14231e2b0
-
 // @f4 0x14231e340
 // Scaleform::GFx::ButtonRecord::ButtonRecord   gfx_buttondef.h:86
 namespace f4m_14231e350 {
@@ -201,60 +121,6 @@ UVTransformBlock* UVTransformBlock_Init(UVTransformBlock* block)
     return block;
 }
 }   // namespace f4m_14231e350
-
-// @f4 0x14231e4d0
-// Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord,Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord,258>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::GFx::ButtonRecord,Scaleform::Al   sf_array.h:94
-namespace f4m_14231e4e0 {
-namespace Scaleform {
-class MemoryHeap {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);   // 60
-};
-}
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
-namespace Scaleform {
-class RefCountVImpl { public: virtual ~RefCountVImpl(); void Scaleform_RefCountImpl_Release(); /* Release */ };
-template <class C>
-class Ptr {
-public:
-    ~Ptr() { if (pObject) pObject->Scaleform_RefCountImpl_Release(); }
-    C* pObject;
-};
-namespace GFx {
-class CharacterDef : public RefCountVImpl {};
-struct ButtonRecord { uint8_t m_data[0x40]; Ptr<CharacterDef> pCharacterDef; uint64_t m_unk48, m_unk50, m_unk58; };
-}
-struct ArrayDefaultPolicy { size_t Capacity; };
-template <class T, int SID>
-struct AllocatorLH {
-    static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-    static void DestructArray(T* p, size_t count) {
-        p += count - 1;
-        for (size_t i = 0; i < count; ++i, --p)
-            p->~T();
-    }
-};
-template <class T, class Allocator, class SizePolicy>
-struct ArrayDataBase {
-    ~ArrayDataBase();
-    T* Data;
-    size_t Size;
-    SizePolicy Policy;
-};
-}
-
-using namespace Scaleform;
-typedef GFx::ButtonRecord TFRange;
-
-// src: PC_PDB_2019 0x14231e4e0
-template <>
-ArrayDataBase<TFRange, AllocatorLH<TFRange, 258>, ArrayDefaultPolicy>::~ArrayDataBase() {
-    AllocatorLH<TFRange, 258>::DestructArray(Data, Size);
-    AllocatorLH<TFRange, 258>::Free(Data);
-}
-}   // namespace f4m_14231e4e0
 
 // @f4 0x14231e5c0
 // Scaleform::GFx::ButtonDef::~ButtonDef   gfx_buttondef.cpp:134
@@ -373,40 +239,6 @@ void GFxObjectOwner14231e740::AddObject(GFxRefCounted14231e740* object)
 }
 }   // namespace f4m_14231e740
 
-// @f4 0x14231e950
-// Scaleform::ConstructorMov<Scaleform::GFx::ButtonRecord>::DestructArray   sf_allocator.h:365
-namespace f4m_14231e960 {
-struct Resource;
-struct ResourceEntry;
-
-void Scaleform_RefCountImpl_Release(Resource* resource);
-
-struct EntryReference
-{
-    Resource* resource;
-};
-
-void Scaleform_ConstructorMov_DestructArray_2(ResourceEntry* entries, size_t count)
-{
-    const size_t entrySize = 0x60;
-    const size_t referenceOffset = 0x40;
-
-    if (count != 0)
-    {
-        uintptr_t address = reinterpret_cast<uintptr_t>(entries) -
-                            (entrySize - referenceOffset) + count * entrySize;
-        size_t remaining = count;
-        do
-        {
-            Resource* resource = reinterpret_cast<const EntryReference*>(address)->resource;
-            if (resource)
-                Scaleform_RefCountImpl_Release(resource);
-            address -= entrySize;
-        } while (--remaining != 0);
-    }
-}
-}   // namespace f4m_14231e960
-
 // @f4 0x14231e9a0
 // Scaleform::GFx::ButtonDef::GetBoundsLocal   gfx_buttondef.h:142
 namespace f4m_14231e9b0 {
@@ -423,108 +255,6 @@ Object* GFx_ButtonDef_GetBoundsLocal(void* context, Object* object)
     return object;
 }
 }   // namespace f4m_14231e9b0
-
-// @f4 0x14231f520
-// Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord,Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord,258>,Scaleform::ArrayDefaultPolicy>::Reserve   sf_array.h:114
-namespace f4m_14231f530 {
-namespace Scaleform {
-	typedef unsigned __int64 UPInt;
-
-	struct AllocInfo {
-		unsigned StatId;
-		AllocInfo(unsigned statId = 0) : StatId(statId) {}
-	};
-
-	class MemoryHeap {
-	public:
-		virtual void v0();
-		virtual void v1();
-		virtual void v2();
-		virtual void v3();
-		virtual void v4();
-		virtual void v5();
-		virtual void v6();
-		virtual void v7();
-		virtual void v8();
-		virtual void v9();
-		virtual void v10();
-		virtual void* Realloc(void* oldPtr, UPInt newSize);
-		virtual void Free(void* ptr);
-		virtual void v13();
-		virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-	};
-}
-
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
-
-namespace Scaleform {
-	class Memory {
-	public:
-		static void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo& info) { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(thisPtr, size, &info); }
-		static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
-		static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-	};
-
-	template <int Stat>
-	class AllocatorBaseLH {
-	public:
-		static void* Alloc(const void* pheapAddr, UPInt size) { return Memory::AllocAutoHeap(pheapAddr, size, AllocInfo(Stat)); }
-		static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
-		static void Free(void* p) { Memory::Free(p); }
-	};
-
-	namespace GFx { struct ButtonRecord { char data[96]; }; }
-
-	template <class T, int Stat>
-	struct AllocatorLH : AllocatorBaseLH<Stat> {
-		static bool IsMovable() { return true; }
-	};
-
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
-
-	template <class T, class Allocator, class SizePolicy>
-	struct ArrayDataBase {
-		T* Data;
-		UPInt Size;
-		SizePolicy Policy;
-
-		void Reserve(const void* pheapAddr, UPInt newCapacity);
-	};
-
-	// src: PC_PDB_2019 0x14231f530
-	template <>
-	void ArrayDataBase<GFx::ButtonRecord, AllocatorLH<GFx::ButtonRecord, 258>, ArrayDefaultPolicy >::Reserve(const void* pheapAddr, UPInt newCapacity)
-	{
-		typedef AllocatorLH<GFx::ButtonRecord, 258> Alloc;
-		if (Policy.NeverShrinking() && newCapacity < Policy.GetCapacity())
-			return;
-		if (newCapacity < Policy.GetMinCapacity())
-			newCapacity = Policy.GetMinCapacity();
-		if (newCapacity == 0) {
-			if (Data) {
-				Alloc::Free(Data);
-				Data = 0;
-			}
-			Policy.SetCapacity(0);
-		} else {
-			UPInt gran = Policy.GetGranularity();
-			UPInt capacity = (newCapacity + gran - 1) / gran * gran;
-			if (Data)
-				Data = (GFx::ButtonRecord*)Alloc::Realloc(Data, sizeof(GFx::ButtonRecord) * capacity);
-			else
-				Data = (GFx::ButtonRecord*)Alloc::Alloc(pheapAddr, sizeof(GFx::ButtonRecord) * capacity);
-			Policy.SetCapacity(capacity);
-		}
-	}
-}
-}   // namespace f4m_14231f530
 
 // @f4 0x14231f5c0
 // Scaleform::ArrayData<Scaleform::GFx::ButtonRecord,Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord,258>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
@@ -563,51 +293,6 @@ void DisplayEntryArray::Scaleform_ArrayData_Resize(size_t newCount)
         Scaleform_ConstructorMov_ConstructArray(entries + oldCount, newCount - oldCount);
 }
 }   // namespace f4m_14231f5d0
-
-// @f4 0x14231f6c0
-// Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord,Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord,258>,Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct   sf_array.h:176
-namespace f4m_14231f6d0 {
-extern "C" void Scaleform_RefCountImpl_Release(void* value);
-extern "C" void Scaleform_ArrayDataBase_Reserve_2(void* self, void* arg, size_t capacity);
-
-// One 0x60-byte slot of the table.  src: reasoned name
-struct Slot {
-    char pad00[0x40];
-    void* value;            // +0x40
-    char pad48[0x18];
-};
-
-// The growable table.  src: reasoned name
-struct Table {
-    Slot* data;             // +0x00
-    size_t size;            // +0x08
-    size_t capacity;        // +0x10
-};
-
-// Resizes the table, tearing down the slots above the new size.  src: reasoned name
-void Scaleform_ArrayDataBase_ResizeNoConstruct_2(Table* self, void* arg, size_t newSize)
-{
-    size_t oldSize = self->size;
-    if (newSize < oldSize) {
-        size_t count = oldSize - newSize;
-        Slot* slot = self->data + count + newSize - 1;
-        for (; count != 0; --count) {
-            if (slot->value != NULL)
-                Scaleform_RefCountImpl_Release(slot->value);
-            --slot;
-        }
-
-        if (newSize < self->capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_2(self, arg, newSize);
-        self->size = newSize;
-    } else if (newSize > self->capacity) {
-        Scaleform_ArrayDataBase_Reserve_2(self, arg, newSize + newSize / 4);
-        self->size = newSize;
-    } else {
-        self->size = newSize;
-    }
-}
-}   // namespace f4m_14231f6d0
 
 // @f4 0x14231f7a0
 // Scaleform::GFx::SkipButtonSoundDef   gfx_buttondef.cpp:142

@@ -4,6 +4,9 @@ class __declspec(dllexport) ExplosiveIndicatorResultEvent;
 struct __declspec(dllexport) HUDExplosiveIndicatorData;
 class __declspec(dllexport) HUDExplosiveIndicatorDataArray;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -13,12 +16,16 @@ class __declspec(dllexport) HUDExplosiveIndicatorDataArray;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/combat/projectile.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"

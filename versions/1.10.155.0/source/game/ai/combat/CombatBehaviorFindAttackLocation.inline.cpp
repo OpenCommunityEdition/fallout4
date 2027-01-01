@@ -3,7 +3,11 @@
 class __declspec(dllexport) CombatBehaviorSetBlackboardData;
 class __declspec(dllexport) CombatPathingGoalPolicyFindAttackLocation;
 class __declspec(dllexport) CombatUtilities;
+class __declspec(dllexport) CombatInventory;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -12,8 +16,11 @@ class __declspec(dllexport) CombatUtilities;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
@@ -21,7 +28,9 @@ class __declspec(dllexport) CombatUtilities;
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -40,6 +49,7 @@ class __declspec(dllexport) CombatUtilities;
 #include "game/ai/combat/combatblackboard.h"
 #include "game/ai/combat/combatcoveredpath.h"
 #include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
@@ -70,6 +80,7 @@ template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBeha
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFindHoldPositionAttackLocation>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFindLateralAttackLocation>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSetBlackboardData>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSetBlackboardData, CombatBlackboardKey<AITimeStamp> *, CombatBehaviorExpression<CombatBehaviorFunc<float (*)()>>>(CombatBlackboardKey<AITimeStamp> *const &, CombatBehaviorExpression<CombatBehaviorFunc<float (*)()>> const &);
 template float CombatUtilities::CalculateDistance<CombatHandlePtr<Actor>, NiPoint3>(CombatHandlePtr<Actor> const &, NiPoint3 const &);
 template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<CombatHandlePtrProxy<Actor>, NiPoint3>(CombatHandlePtrProxy<Actor> const &, NiPoint3 const &);
 template void BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::ConstructItems<BGSWorldLocation, float>(unsigned int, unsigned int, BGSWorldLocation, float);
@@ -315,6 +326,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatNa
 template void BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject2<CombatBehaviorSetBlackboardData, CombatBlackboardKey<AITimeStamp> *, CombatBehaviorExpression<CombatBehaviorFunc<float (*)()>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorFindAllyAttackLocation>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorFindAttackLocation>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorFindHoldPositionAttackLocation>::Enter(CombatBehaviorThread *) const;

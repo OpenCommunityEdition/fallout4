@@ -99,15 +99,6 @@ void* BGShkMatFadeController_QAVObjectTarget(UnkObject* self) {
 }
 }   // namespace f4m_140f9a9b0
 
-// @f4 0x140f9a9b0
-// BGShkMatFadeController::Reset   bgshkmatfadecontroller.cpp:89
-namespace f4m_140f9a9c0 {
-// BGShkMatFadeController_Reset: stores a constant dword at offset 0x18.
-// src: reasoned â€” immediate dword store shape.
-struct Self140f9a9c0 { void* f00; void* f08; void* f10; int value; };
-void BGShkMatFadeController_Reset(Self140f9a9c0* self) { self->value = 0x7f7fffee; }
-}   // namespace f4m_140f9a9c0
-
 // @f4 0x142be7f50
 // `dynamic atexit destructor for 'registerFadeController''
 namespace f4m_142be7f60 {

@@ -3,7 +3,9 @@
 class __declspec(dllexport) BSShadowParabolicLight;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadowparaboliclight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

@@ -1,3 +1,4 @@
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nisequence.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -12,6 +13,10 @@ bool NiSequence::RegisterStreamables(NiStream &kStream) {
 
 void NiSequence::SaveBinary(NiStream &kStream) {
     NiObject::SaveBinary(kStream);
+}
+
+NiObject *NiSequence::CreateObject() {
+    return new NiSequence(0, 12, 12);
 }
 
 bool NiSequence::IsEqual(NiObject *pkObject) {

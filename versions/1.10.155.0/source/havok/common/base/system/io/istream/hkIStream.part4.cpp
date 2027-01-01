@@ -222,63 +222,6 @@ Object* hkIstream_ctor_3(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_1417c95e0
 
-// @f4 0x1417c9690
-// hkIstream::~hkIstream   hkistream.cpp:48
-namespace f4m_1417c96a0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-
-extern unsigned char DAT_142c4a7c0[];
-extern unsigned char DAT_142dc7970[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void* hkIstream_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dc7970;
-    if (apArg1->m10 != 0)
-    {
-        HkRemoveReference(apArg1->m10);
-    }
-    apArg1->m10 = 0;
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_1417c96a0
-
 // @f4 0x1417c9710
 // hkIstream::isOk   hkistream.cpp:52
 namespace f4m_1417c9720 {
@@ -374,36 +317,6 @@ hkIstream& hkIstream::operator>>(hkBool& b)  // src: PC_PDB_2019 0x1417c9760
     return *this;
 }
 }   // namespace f4m_1417c9760
-
-// @f4 0x1417c9860
-// hkIstream::operator>>   hkistream.cpp:259
-namespace f4m_1417c9870 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*, int);
-};
-
-
-void* hkIstream_op_shift_right(Object* apArg1, void* apArg2)
-{
-    apArg1->m10->vf5(apArg2, 1);
-    return apArg1;
-}
-}   // namespace f4m_1417c9870
 
 // @f4 0x1417c9890
 // hkIstream::operator>>   hkistream.cpp:281
@@ -637,35 +550,6 @@ int hkIstream::getline(char* str, int maxsize, char delim)
     return -1;
 }
 }   // namespace f4m_1417c9ca0
-
-// @f4 0x1417c9d80
-// hkIstream::read   hkistream.cpp:413
-namespace f4m_1417c9d90 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-
-void hkIstream_read(Object* apArg1)
-{
-    apArg1->m10->vf5();
-}
-}   // namespace f4m_1417c9d90
 
 // @f4 0x1417c9da0
 // hkIstream::setStreamReader   hkistream.cpp:418

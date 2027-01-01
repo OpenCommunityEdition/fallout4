@@ -10,6 +10,8 @@ class __declspec(dllexport) ShowingExperienceEvent;
 class __declspec(dllexport) CountdownTimer;
 class __declspec(dllexport) TESQuest;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstcachedcalculation.h"
@@ -20,8 +22,11 @@ class __declspec(dllexport) TESQuest;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudevents.h"
@@ -37,6 +42,7 @@ class __declspec(dllexport) TESQuest;
 template unsigned int BSTArray<nsHUDTypes::NotificationInfo, BSTArrayHeapAllocator>::Add<HUDNotificationEvent>(HUDNotificationEvent);
 template unsigned int BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator>::Add<HUDNotificationEvent>(HUDNotificationEvent);
 template unsigned int BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::Add<XPChangeData>(XPChangeData);
+template bool ConditionalClearValue<BSTValueEventSource<HUDTutorialTextEvent>>(BSTValueEventSource<HUDTutorialTextEvent> &, ClearValueCondition);
 template void BSTArray<BSTEventSink<HUDNotificationEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDNotificationEvent> *const &>(unsigned int, unsigned int, BSTEventSink<HUDNotificationEvent> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>> *const &);

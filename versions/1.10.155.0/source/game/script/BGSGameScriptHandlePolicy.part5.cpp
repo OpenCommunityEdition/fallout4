@@ -428,27 +428,6 @@ bool GameScript::HandlePolicy(uint64_t a2) {
 }
 }   // namespace f4m_1412e2310
 
-// @f4 0x1412e2340
-// GameScript::HandlePolicy::EmptyHandle   bgsgamescripthandlepolicy.cpp:875
-namespace f4m_1412e2350 {
-// Returns the constant.
-uint64_t GameScript_HandlePolicy_EmptyHandle()
-{
-    return 0xffff00000000ULL;
-}
-}   // namespace f4m_1412e2350
-
-// @f4 0x1412e2620
-// GameScript::HandlePolicy::HasParent   bgsgamescripthandlepolicy.cpp:961
-namespace f4m_1412e2630 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameScript_HandlePolicy_HasParent(char* p0, void* p1)
-{
-    char* v1 = *reinterpret_cast<char**>(p0);
-    (*reinterpret_cast<void (***)(char*, uint32_t, void*)>(p0))[1](p0, 0x40, p1);
-}
-}   // namespace f4m_1412e2630
-
 // @f4 0x1412e2720
 // GameScript::HandlePolicy::GetHandleScriptsMovedFrom   bgsgamescripthandlepolicy.cpp:1014
 namespace f4m_1412e2730 {
@@ -900,18 +879,6 @@ done:
 }
 }   // namespace f4m_1412e31e0
 
-// @f4 0x1412e3710
-// GameScript::HandlePolicy::GetHandleForFormID   bgsgamescripthandlepolicy.cpp:1324
-namespace f4m_1412e3720 {
-extern "C" uint64_t GameScript_HandlePolicy_GetHandleForFormID(uint32_t ecx)
-{
-    uint64_t result = static_cast<uint64_t>(ecx);
-    uint64_t mask = 0xffff00000000;
-
-    return result | mask;
-}
-}   // namespace f4m_1412e3720
-
 // @f4 0x1412e3730
 // GameScript::HandlePolicy::GetHandleForAliasID   bgsgamescripthandlepolicy.cpp:1333
 namespace f4m_1412e3740 {
@@ -951,18 +918,6 @@ extern "C" uint64_t GameScript_HandlePolicy_GetHandleForActiveEffectID(uint16_t 
     return combined | mask;
 }
 }   // namespace f4m_1412e3780
-
-// @f4 0x1412e3790
-// GameScript::HandlePolicy::GetHandleForInputEnableLayerID   bgsgamescripthandlepolicy.cpp:1364
-namespace f4m_1412e37a0 {
-extern "C" uint64_t GameScript_HandlePolicy_GetHandleForInputEnableLayerID(uint32_t ecx)
-{
-    uint64_t result = static_cast<uint64_t>(ecx);
-    uint64_t mask = 0x3000000000000;
-
-    return result | mask;
-}
-}   // namespace f4m_1412e37a0
 
 // @f4 0x1412e4280
 // GameScript::HandlePolicy::GetSaveRemappedFormID   bgsgamescripthandlepolicy.cpp:1578
@@ -1129,16 +1084,6 @@ void TableOwner::GameScript_HandlePolicy_DropSaveLoadRemapData()
 }
 }   // namespace f4m_1412e4360
 
-// @f4 0x1412e4480
-// GameScript::BaseHandleReaderWriter::GetHandleVersion   bgsgamescripthandlepolicy.cpp:1604
-namespace f4m_1412e4490 {
-// Returns the fixed value 0x2; what the value means is not known yet.
-int GameScript_BaseHandleReaderWriter_GetHandleVersion()
-{
-    return 0x2;
-}
-}   // namespace f4m_1412e4490
-
 // @f4 0x1412e4490
 // GameScript::BaseHandleReaderWriter::WriteHandle   bgsgamescripthandlepolicy.cpp:1613
 namespace f4m_1412e44a0 {
@@ -1234,33 +1179,6 @@ bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler_1412e44a0* hand
     return false;
 }
 }   // namespace f4m_1412e44a0
-
-// @f4 0x1412e45f0
-// GameScript::BaseHandleReaderWriter::ReadHandle   bgsgamescripthandlepolicy.cpp:1654
-namespace f4m_1412e4600 {
-struct Cls_1412e4600 {
-    void* vtable;
-    void* unk08;
-};
-
-extern "C" bool GameScript_BaseHandleReaderWriter_ReadHandle(Cls_1412e4600* self, void* arg2, void** out)
-{
-    void* rcx = self->unk08;
-    void** vtbl = *reinterpret_cast<void***>(rcx);
-    void* rsi = reinterpret_cast<void*(*)(void*)>(vtbl[6])(rcx);
-    void** selfVtbl = *reinterpret_cast<void***>(self);
-    void* local = rsi;
-    bool bl = reinterpret_cast<bool(*)(void*, void*, void**)>(selfVtbl[4])(self, arg2, &local);
-    void* rcx2 = self->unk08;
-    void** vtbl2 = *reinterpret_cast<void***>(rcx2);
-    void* rax = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[11])(rcx2, local);
-    *out = rax;
-    if (rax == rsi) {
-        *out = local;
-    }
-    return bl;
-}
-}   // namespace f4m_1412e4600
 
 // @f4 0x1412e4680
 // GameScript::BaseHandleReaderWriter::ReadHandleNoRemap   bgsgamescripthandlepolicy.cpp:1673
@@ -1550,43 +1468,6 @@ extern "C" char DAT_142d8e3c8;
 Obj* GameScript_SaveFileHandleReaderWriter_ctor(Obj* self, void* v) { self->m_arg = v; self->m_vt = &DAT_142d8e3c8; return self; }
 }   // namespace f4m_1412e4950
 
-// @f4 0x1412e4960
-// GameScript::SaveFileHandleReaderWriter::WriteFormID   bgsgamescripthandlepolicy.cpp:1766
-namespace f4m_1412e4970 {
-void GameScript_WriteFormIDToSave(void* handle, unsigned int value);
-
-// Forwards the handle and value to the shared writer helper.
-struct SaveFileHandleReaderWriter
-{
-    virtual void GameScript_SaveFileHandleReaderWriter_WriteFormID(void* handle, unsigned int value);
-};
-
-void SaveFileHandleReaderWriter::GameScript_SaveFileHandleReaderWriter_WriteFormID(void* handle, unsigned int value)
-{
-    GameScript_WriteFormIDToSave(handle, value);
-}
-}   // namespace f4m_1412e4970
-
-// @f4 0x1412e4980
-// GameScript::SaveFileHandleReaderWriter::ReadFormID   bgsgamescripthandlepolicy.cpp:1775
-namespace f4m_1412e4990 {
-void GameScript_ReadFormIDFromSaveNoRemap(void*, void*, void*);
-
-void GameScript_SaveFileHandleReaderWriter_ReadFormID(void* apArg1, void* apArg2, void* apArg3)
-{
-    GameScript_ReadFormIDFromSaveNoRemap(apArg2, apArg3, apArg3);
-}
-}   // namespace f4m_1412e4990
-
-// @f4 0x1412e49a0
-// GameScript::`anonymous namespace'::GetType   bgsgamescripthandlepolicy.cpp:88
-namespace f4m_1412e49b0 {
-// src: REASONED extracts the most significant 16 bits of a 64-bit value.
-uint16_t ReadHighWordOfQword(uint64_t value) {
-    return static_cast<uint16_t>(value >> 48);
-}
-}   // namespace f4m_1412e49b0
-
 // @f4 0x1412e49b0
 // GameScript::`anonymous namespace'::HandleIsAliasOrForm   bgsgamescripthandlepolicy.cpp:97
 namespace f4m_1412e49c0 {
@@ -1706,39 +1587,6 @@ uint32_t GameScript_GetInputEnableLayerID(uint64_t value)
 }
 }   // namespace f4m_1412e4b00
 
-// @f4 0x1412e4b10
-// GameScript::`anonymous namespace'::GetAlias   bgsgamescripthandlepolicy.cpp:216
-namespace f4m_1412e4b20 {
-struct Result0;
-
-struct Result0
-{
-	char pad00[0x1a];
-	unsigned char u1a;
-};
-
-Result0* TESForm_GetFormByNumericID(unsigned int);
-unsigned int TESQuest_GetAlias(Result0*, unsigned int);
-
-unsigned int GameScript_GetAlias(unsigned short auiArg0, unsigned int auiArg1)
-{
-	Result0* r0 = TESForm_GetFormByNumericID((unsigned int)auiArg1);
-	Result0* v0 = r0;
-	if (v0)
-	{
-	if (v0->u1a == 0x50)
-	{
-	if ((unsigned short)((unsigned short)auiArg0) != 0xffff)
-	{
-	return TESQuest_GetAlias(v0, (unsigned short)((unsigned short)auiArg0));
-
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_1412e4b20
-
 // @f4 0x1412e4b60
 // GameScript::`anonymous namespace'::FindBaseObjVisitor::operator()   bgsgamescripthandlepolicy.cpp:253
 namespace f4m_1412e4b70 {
@@ -1764,32 +1612,6 @@ bool GameScript_FindBaseObjVisitor_op_call(Object* self, Arg* arg)
     return self->field0 == NULL;
 }
 }   // namespace f4m_1412e4b70
-
-// @f4 0x1412e4ba0
-// GameScript::`anonymous namespace'::FindBaseObjVisitor::operator()   bgsgamescripthandlepolicy.cpp:263
-namespace f4m_1412e4bb0 {
-extern "C" void ExtraDataList_GetUniqueID(void* self, uint16_t* out16, uint32_t* out32);
-
-struct Cls_1412e4bb0 {
-    void* ptr00;
-    void* ptr08;
-    uint16_t u16_10;
-    uint8_t unk12[6];
-};
-
-extern "C" uint32_t GameScript_FindBaseObjVisitor_op_call_2(Cls_1412e4bb0* self, void* arg)
-{
-    uint16_t local30 = 0;
-    uint32_t local40 = 0;
-    uint32_t edi = 0;
-    ExtraDataList_GetUniqueID(arg, &local30, &local40);
-    if (local30 == self->u16_10) {
-        self->ptr00 = self->ptr08;
-    }
-    uint8_t dil = (self->ptr00 == nullptr) ? 1 : 0;
-    return dil;
-}
-}   // namespace f4m_1412e4bb0
 
 // @f4 0x1412e4c00
 // GameScript::`anonymous namespace'::GetInventoryObjectBase   bgsgamescripthandlepolicy.cpp:279
@@ -1851,43 +1673,6 @@ void* GameScript_GetInventoryObjectBase(uint16_t arg0, uint32_t arg1)
 }
 }   // namespace f4m_1412e4c10
 
-// @f4 0x1412e4f30
-// GameScript::`anonymous namespace'::FindInputLayerByID   bgsgamescripthandlepolicy.cpp:481
-namespace f4m_1412e4f40 {
-struct TargetStruct
-{
-    uint32_t unk00;
-};
-
-extern "C" bool GameScript_FindInputLayerByID(TargetStruct* self, uint32_t val)
-{
-    TargetStruct* target = *(TargetStruct**)self;
-    if (target != nullptr)
-    {
-        if (target->unk00 == val)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_1412e4f40
-
-// @f4 0x1412e52e0
-// <lambda_335b3efe32e4a293cf6b350adf3dbfb1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412e52f0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_335b3efe_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412e52f0
-
 // @f4 0x1412e53e0
 // <lambda_aa27b36bae12774fdd1747424793cd29>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1412e53f0 {
@@ -1901,33 +1686,6 @@ bool lambda_aa27b36b_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_1412e53f0
-
-// @f4 0x1412e5470
-// <lambda_e292e621651dfb1381c1331abab157ac>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412e5480 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e292e621_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1412e5480
-
-// @f4 0x1412e5490
-// <lambda_e292e621651dfb1381c1331abab157ac>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412e54a0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_e292e621(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1412e54a0
 
 // @f4 0x1412e5590
 // <lambda_8622111f0d5ce9c1b475a64786a7b1af>::operator()   bsqueuedresourcecollection.h:251
@@ -2138,29 +1896,6 @@ void IterScatterTable_1412e5940::PurgeMatchingEntries() {
 }
 }   // namespace f4m_1412e5940
 
-// @f4 0x1412e5be0
-// ActiveEffectList::ForEach<GameScript::`anonymous namespace'::FindActiveEffectFunctor>   magictarget.h:62
-namespace f4m_1412e5bf0 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_2(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach()
-{
-    unk18++;
-    BSTArray_ForEach_2(this);
-    unk18--;
-}
-}   // namespace f4m_1412e5bf0
-
 // @f4 0x1412e5c00
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<GameScript::`anonymous namespace'::FindBaseObjVisitor>   bstarray.h:688
 namespace f4m_1412e5c10 {
@@ -2273,42 +2008,6 @@ BSContainer::ForEachResult BSTArray_ForEach(const BSTArray<BGSInventoryItem>& ar
 }
 }   // namespace f4m_1412e5c10
 
-// @f4 0x1412e5ce0
-// BGSInventoryList::ForEach<GameScript::`anonymous namespace'::FindBaseObjVisitor>   bgsinventorylist.h:147
-namespace f4m_1412e5cf0 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock1412e5cf0 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock1412e5cf0* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock1412e5cf0* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard1412e5cf0 {
-    explicit ReadLockGuard1412e5cf0(ReadWriteLock1412e5cf0* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard1412e5cf0() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock1412e5cf0* lock;
-};
-
-struct Collection1412e5cf0 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock1412e5cf0 lock;  // 78
-
-    void BGSInventoryList_ForEach(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach on the items under the read lock.
-void Collection1412e5cf0::BGSInventoryList_ForEach(void* argument)
-{
-    ReadLockGuard1412e5cf0 guard(&lock);
-    BSTArray_ForEach(items, argument);
-}
-}   // namespace f4m_1412e5cf0
-
 // @f4 0x1412e5d30
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<GameScript::`anonymous namespace'::FindRefrObjVisitor>   bstarray.h:688
 namespace f4m_1412e5d40 {
@@ -2416,82 +2115,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
     return result;
 }
 }   // namespace f4m_1412e5d40
-
-// @f4 0x1412e5db0
-// BGSInventoryList::ForEach<GameScript::`anonymous namespace'::FindRefrObjVisitor>   bgsinventorylist.h:147
-namespace f4m_1412e5dc0 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock1412e5dc0 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock1412e5dc0* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock1412e5dc0* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard1412e5dc0 {
-    explicit ReadLockGuard1412e5dc0(ReadWriteLock1412e5dc0* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard1412e5dc0() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock1412e5dc0* lock;
-};
-
-struct Collection1412e5dc0 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock1412e5dc0 lock;  // 78
-
-    void BGSInventoryList_ForEach_2(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach_3(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach_3 on the items under the read lock.
-void Collection1412e5dc0::BGSInventoryList_ForEach_2(void* argument)
-{
-    ReadLockGuard1412e5dc0 guard(&lock);
-    BSTArray_ForEach_3(items, argument);
-}
-}   // namespace f4m_1412e5dc0
-
-// @f4 0x1412e5e00
-// MagicTarget::ForEachActiveEffect<GameScript::`anonymous namespace'::FindActiveEffectFunctor>   magictarget.h:258
-namespace f4m_1412e5e10 {
-// MagicTarget_ForEachActiveEffect: forwards to the object's handler (slot 7), marking the handler busy (nesting
-// counter at +0x18) for the duration of the call.
-
-struct NestedHandler
-{
-    void BSTArray_ForEach_2(void* a_argument);
-
-    unsigned char pad00[0x18];
-    unsigned char depth;
-};
-
-class HandlerOwner
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual NestedHandler* GetHandler();
-
-    void MagicTarget_ForEachActiveEffect(void* a_argument);
-};
-
-void HandlerOwner::MagicTarget_ForEachActiveEffect(void* a_argument)
-{
-    NestedHandler* handler = GetHandler();
-    if (handler) {
-        ++handler->depth;
-        handler->BSTArray_ForEach_2(a_argument);
-        --handler->depth;
-    }
-}
-}   // namespace f4m_1412e5e10
 
 // @f4 0x1412e5e40
 // TESContainer::ForEachContainerObject<<lambda_2cbcd0390020ab116c186f63a1e7efa2> >   tescontainer.h:183
@@ -2916,78 +2539,6 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_2(BGSInventoryItem 
 }
 }   // namespace f4m_1412e6080
 
-// @f4 0x1412e6570
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,bool,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<uns   bstscattertable.h:962
-namespace f4m_1412e6580 {
-struct MemoryManager;
-struct EntryOwner;
-struct EntryKey;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void GameScript_MergeHandlePromoteFunctor_op_call(EntryOwner* owner, EntryKey* key, uint8_t value);
-
-struct TableEntry
-{
-    EntryKey* key;
-    uint8_t value;
-    TableEntry* next;
-};
-
-struct EntryTable
-{
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    TableEntry* chainEnd;
-    void* allocator;
-    TableEntry* entries;
-};
-
-inline void FreeEntries(TableEntry* entries)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, entries, false);
-}
-
-void BSTScatterTableBase_KillTable_3(EntryTable* table, EntryOwner* owner, bool releaseStorage)
-{
-    TableEntry* entry = table->entries;
-    if (entry)
-    {
-        uint32_t remaining = table->capacity;
-        while (remaining)
-        {
-            --remaining;
-            if (entry->next)
-            {
-                GameScript_MergeHandlePromoteFunctor_op_call(owner, entry->key, entry->value);
-                entry->next = 0;
-            }
-            ++entry;
-        }
-        if (releaseStorage)
-        {
-            FreeEntries(table->entries);
-            table->capacity = 0;
-            table->entries = 0;
-        }
-    }
-    else
-    {
-        table->capacity = 0;
-    }
-
-    table->freeCount = table->capacity;
-    table->freeHint = table->capacity;
-}
-}   // namespace f4m_1412e6580
-
 // @f4 0x1412e6f20
 // GameScript::`anonymous namespace'::FindActiveEffectFunctor::operator()   bgsgamescripthandlepolicy.cpp:641
 namespace f4m_1412e6f30 {
@@ -3111,26 +2662,6 @@ int GameScript_FindUniqueIDVisitor_op_call(Object* apArg1, void* apArg2)
     return value11;
 }
 }   // namespace f4m_1412e7050
-
-// @f4 0x1412e70e0
-// GameScript::`anonymous namespace'::HandlePromoteFunctor::operator()   bgsgamescripthandlepolicy.cpp:577
-namespace f4m_1412e70f0 {
-uint8_t GameScript_ReleaseObject(char*);
-uint8_t GameScript_PersistObject(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t GameScript_HandlePromoteFunctor_op_call(char* arg0, char* arg1, uint8_t arg2, char* arg3)
-{
-    if (arg2 != 0) {
-        uint8_t result2 = GameScript_PersistObject(arg1);
-        *reinterpret_cast<uint8_t*>(arg3) = result2;
-        return 1;
-    }
-    uint8_t result1 = GameScript_ReleaseObject(arg1);
-    *reinterpret_cast<uint8_t*>(arg3) = result1;
-    return 1;
-}
-}   // namespace f4m_1412e70f0
 
 // @f4 0x1412e7120
 // GameScript::`anonymous namespace'::MergeHandlePromoteFunctor::operator()   bgsgamescripthandlepolicy.cpp:599
@@ -3413,30 +2944,6 @@ BSContainer::ForEachResult GameScript::MergeHandlePromoteFunctor::operator()(uns
 }
 }   // namespace f4m_1412e7130
 
-// @f4 0x1412e73b0
-// GameScript::BaseHandleReaderWriter::`scalar deleting destructor'
-namespace f4m_1412e73c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_IHandleReaderWriter_dtor(void*, int);
-
-void* GameScript_BaseHandleReaderWriter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1412e73c0
-
 // @f4 0x1412e7410
 // GameScript::DataFileHandleReaderWriter::`scalar deleting destructor'
 namespace f4m_1412e7420 {
@@ -3460,30 +2967,6 @@ void* GameScript_DataFileHandleReaderWriter_scalar_deleting_destructor(void* apA
     return apArg1;
 }
 }   // namespace f4m_1412e7420
-
-// @f4 0x1412e7470
-// BSScript::IHandleReaderWriter::`scalar deleting destructor'
-namespace f4m_1412e7480 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_IHandleReaderWriter_dtor(void*, int);
-
-void* BSScript_IHandleReaderWriter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1412e7480
 
 // @f4 0x1412e74d0
 // GameScript::SaveFileHandleReaderWriter::`scalar deleting destructor'
@@ -3562,29 +3045,6 @@ void* GameScript_FindActiveEffectFunctor_QEffect(UnkObject* self) {
 }
 }   // namespace f4m_1412e7d40
 
-// @f4 0x1412e7d40
-// GameScript::`anonymous namespace'::FindUniqueIDVisitor::QFoundID   bgsgamescripthandlepolicy.cpp:384
-namespace f4m_1412e7d50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-};
-
-unsigned int GameScript_FindUniqueIDVisitor_QFoundID(UnkObject* self) {
-    return self->unk0C;
-}
-}   // namespace f4m_1412e7d50
-
-// @f4 0x1412e7d50
-// GameScript::`anonymous namespace'::FindBaseObjVisitor::QFoundObj   bgsgamescripthandlepolicy.cpp:240
-namespace f4m_1412e7d60 {
-__int64 GameScript_FindBaseObjVisitor_QFoundObj(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1412e7d60
-
 // @f4 0x1412e7d60
 // GameScript::`anonymous namespace'::FindRefrObjVisitor::QFoundObj   bgsgamescripthandlepolicy.cpp:331
 namespace f4m_1412e7d70 {
@@ -3593,24 +3053,6 @@ __int64 GameScript_FindRefrObjVisitor_QFoundObj(const __int64* value)
     return *value;
 }
 }   // namespace f4m_1412e7d70
-
-// @f4 0x1412e7dd0
-// GameScript::`anonymous namespace'::AddUniqueIDVisitor::QSuccess   bgsgamescripthandlepolicy.cpp:431
-namespace f4m_1412e7de0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint16_t unk24;
-    uint8_t unk26;
-};
-
-unsigned int GameScript_AddUniqueIDVisitor_QSuccess(UnkObject* self) {
-    return self->unk26;
-}
-}   // namespace f4m_1412e7de0
 
 // @f4 0x1412e8050
 // BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
@@ -3689,55 +3131,6 @@ void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* p0, void* p1, char* p2)
 }
 }   // namespace f4m_1412e8910
 
-// @f4 0x142ad2770
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ad2780 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad2780
-
-// @f4 0x142ad2790
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ad27a0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ad27a0
-
-// @f4 0x142ad27b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ad27c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ad27c0
-
-// @f4 0x142ad27d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ad27e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ad27e0
-
 // @f4 0x142ad27f0
 // GameScript::`anonymous namespace'::`dynamic initializer for 'kPersistedInputLayers''   bgsgamescripthandlepolicy.cpp:474
 namespace f4m_142ad2800 {
@@ -3755,85 +3148,6 @@ void GameScript_init_kPersistedInputLayers()
     atexit_f(GameScript_destroy_kPersistedInputLayers);
 }
 }   // namespace f4m_142ad2800
-
-// @f4 0x142ad2910
-// ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
-namespace f4m_142ad2920 {
-class BSFixedString;
-
-extern BSFixedString sUserFlagConditional_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void ScriptShared_destroy_sUserFlagConditional();
-extern int atexit_f(void (*cleanup)());
-
-void ScriptShared_init_sUserFlagConditional()
-{
-    BSFixedString_ctor(&sUserFlagConditional_f, "conditional");
-    atexit_f(ScriptShared_destroy_sUserFlagConditional);
-}
-}   // namespace f4m_142ad2920
-
-// @f4 0x142ad2940
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ad2950 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adcae4;
-extern float DAT_145adcae8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adcae4 = fBS2HkScaleSC_f;
-	DAT_145adcae8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ad2950
-
-// @f4 0x142ad2970
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ad2980 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adcad4;
-extern float DAT_145adcad8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adcad4 = fHk2BSScaleSC;
-	DAT_145adcad8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad2980
-
-// @f4 0x142bf6f20
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bf6f30 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bf6f30() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bf6f30
 
 // @f4 0x142bf6fb0
 // GameScript::`anonymous namespace'::`dynamic atexit destructor for 'kPersistedInputLayers''
@@ -3893,14 +3207,3 @@ void GameScript_destroy_kPersistedInputLayers()
     BSTArrayHeapAllocator_dtor(&DAT_145adcab0);
 }
 }   // namespace f4m_142bf6fc0
-
-// @f4 0x142bf70c0
-// ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''
-namespace f4m_142bf70d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUserFlagConditional_f;
-void BSFixedString_dtor(void *object);
-
-void ScriptShared_destroy_sUserFlagConditional() { BSFixedString_dtor(&sUserFlagConditional_f); }
-}   // namespace f4m_142bf70d0

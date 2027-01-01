@@ -4,10 +4,5 @@
 "??_7hkBaseObject@f4m_1418720f0@@6B@": "??_7hkBaseObject@@6B@",
 "??_7hkbEventPayloadList@f4m_1418720f0@@6B@": "??_7hkbEventPayloadList@@6B@",
 "?hkContainerHeapAllocator_s_alloc@f4m_1418720f0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"3": {
-"?hkbStringEventPayload_getClassType@f4m_1418720e0@@YAXXZ": "?getClassType@hkbStringEventPayload@@UEBAPEBVhkClass@@XZ",
-"?hkbStringEventPayload_staticClass@f4m_1418720e0@@YAXXZ": "?staticClass@hkbStringEventPayload@@SAAEBVhkClass@@XZ",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

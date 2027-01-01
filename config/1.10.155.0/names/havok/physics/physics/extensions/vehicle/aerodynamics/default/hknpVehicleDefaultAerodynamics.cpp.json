@@ -3,7 +3,6 @@
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f957f0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?calcAerodynamicDrag@hknpVehicleDefaultAerodynamics@f4m_141f959f0@@UEBAMM@Z": "?calcAerodynamicDrag@hknpVehicleDefaultAerodynamics@@UEBAMM@Z",
 "?calcAerodynamics@hknpVehicleDefaultAerodynamics@f4m_141f957f0@@UEAAXMPEBVhknpVehicleInstance@2@AEAUAerodynamicsDragOutput@hknpVehicleAerodynamics@2@@Z": "?calcAerodynamics@hknpVehicleDefaultAerodynamics@@UEAAXMPEBVhknpVehicleInstance@@AEAUAerodynamicsDragOutput@hknpVehicleAerodynamics@@@Z",
-"?hknpVehicleDefaultAerodynamics_calcAerodynamicLift@f4m_141f95a30@@YAMPEBURatioSource@1@M@Z": "?calcAerodynamicLift@hknpVehicleDefaultAerodynamics@@UEBAMM@Z",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f957f0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 }
 }

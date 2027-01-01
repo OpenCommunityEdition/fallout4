@@ -132,15 +132,3 @@ void* BSTArray_GetFirst_2(UnkObject* self) {
     return self->unk08;
 }
 }   // namespace f4m_1410d8450
-
-// @f4 0x142abc6c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142abc6d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142abc6d0

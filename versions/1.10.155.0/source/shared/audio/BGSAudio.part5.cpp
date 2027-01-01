@@ -829,59 +829,6 @@ void BGSAudio::UpdateSidechainCompression(float level)
 }
 }   // namespace f4m_14082f8e0
 
-// @f4 0x14082fa20
-// BGSAudio::QDefaultCategorySnapshot   bgsaudio.cpp:345
-namespace f4m_14082fa30 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58c98;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QDefaultCategorySnapshot()
-{
-    return DAT_145a58a14 ? DAT_145a58c98 : 0;
-}
-}   // namespace f4m_14082fa30
-
-// @f4 0x14082fa40
-// BGSAudio::SetESMDataReady   bgsaudio.cpp:347
-namespace f4m_14082fa50 {
-// mov byte ptr [rip -> DAT_145a58a14], cl. // src: reasoned name
-
-extern "C" { extern unsigned char DAT_145a58a14; }
-
-void BGSAudio_SetESMDataReady(char v)
-{
-    DAT_145a58a14 = v;
-}
-}   // namespace f4m_14082fa50
-
-// @f4 0x14082fa50
-// BGSAudio::QDefaultSpeedOfSound   bgsaudio.cpp:348
-namespace f4m_14082fa60 {
-extern float DAT_14374c6a0;  // a float setting or constant
-
-// src: reasoned name (one instance of a value getter). Returns the float.
-float BGSAudio_QDefaultSpeedOfSound()
-{
-    return DAT_14374c6a0;
-}
-}   // namespace f4m_14082fa60
-
-// @f4 0x14082fa60
-// BGSAudio::QRadioFuzzyRange   bgsaudio.cpp:349
-namespace f4m_14082fa70 {
-extern float DAT_14374c6b8;  // a float setting or constant
-
-// src: reasoned name (one instance of a value getter). Returns the float.
-float BGSAudio_QRadioFuzzyRange()
-{
-    return DAT_14374c6b8;
-}
-}   // namespace f4m_14082fa70
-
 // @f4 0x14082fa70
 // BGSAudio::QRadioStaticAttackTimeMS   bgsaudio.cpp:350
 namespace f4m_14082fa80 {
@@ -892,142 +839,6 @@ uint32_t BGSAudio_QRadioStaticAttackTimeMS()
     return DAT_14374c6d0;
 }
 }   // namespace f4m_14082fa80
-
-// @f4 0x14082fa80
-// BGSAudio::QPipboyRadioMinFrequency   bgsaudio.cpp:351
-namespace f4m_14082fa90 {
-extern float DAT_14374c6e8;  // a float setting or constant
-
-// src: reasoned name (one instance of a value getter). Returns the float.
-float BGSAudio_QPipboyRadioMinFrequency()
-{
-    return DAT_14374c6e8;
-}
-}   // namespace f4m_14082fa90
-
-// @f4 0x14082fa90
-// BGSAudio::QPipboyRadioMaxFrequency   bgsaudio.cpp:352
-namespace f4m_14082faa0 {
-extern float DAT_14374c700;  // a float setting or constant
-
-// src: reasoned name (one instance of a value getter). Returns the float.
-float BGSAudio_QPipboyRadioMaxFrequency()
-{
-    return DAT_14374c700;
-}
-}   // namespace f4m_14082faa0
-
-// @f4 0x14082faa0
-// BGSAudio::QRadioStaticSound   bgsaudio.cpp:353
-namespace f4m_14082fab0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58a68;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QRadioStaticSound()
-{
-    return DAT_145a58a14 ? DAT_145a58a68 : 0;
-}
-}   // namespace f4m_14082fab0
-
-// @f4 0x14082fac0
-// BGSAudio::QRadioOnSound   bgsaudio.cpp:354
-namespace f4m_14082fad0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58aa0;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QRadioOnSound()
-{
-    return DAT_145a58a14 ? DAT_145a58aa0 : 0;
-}
-}   // namespace f4m_14082fad0
-
-// @f4 0x14082fae0
-// BGSAudio::QRadioOffSound   bgsaudio.cpp:355
-namespace f4m_14082faf0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58ad8;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QRadioOffSound()
-{
-    return DAT_145a58a14 ? DAT_145a58ad8 : 0;
-}
-}   // namespace f4m_14082faf0
-
-// @f4 0x14082fb00
-// BGSAudio::QDefaultTerminalLoop   bgsaudio.cpp:356
-namespace f4m_14082fb10 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58b10;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QDefaultTerminalLoop()
-{
-    return DAT_145a58a14 ? DAT_145a58b10 : 0;
-}
-}   // namespace f4m_14082fb10
-
-// @f4 0x14082fb20
-// BGSAudio::QPipboyRadioSoundCategory   bgsaudio.cpp:357
-namespace f4m_14082fb30 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58b48;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPipboyRadioSoundCategory()
-{
-    return DAT_145a58a14 ? DAT_145a58b48 : 0;
-}
-}   // namespace f4m_14082fb30
-
-// @f4 0x14082fb40
-// BGSAudio::QWorldRadioSoundCategory   bgsaudio.cpp:358
-namespace f4m_14082fb50 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58b80;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QWorldRadioSoundCategory()
-{
-    return DAT_145a58a14 ? DAT_145a58b80 : 0;
-}
-}   // namespace f4m_14082fb50
-
-// @f4 0x14082fb60
-// BGSAudio::QPlayerVoiceSoundCategory   bgsaudio.cpp:359
-namespace f4m_14082fb70 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58bb8;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPlayerVoiceSoundCategory()
-{
-    return DAT_145a58a14 ? DAT_145a58bb8 : 0;
-}
-}   // namespace f4m_14082fb70
 
 // @f4 0x14082fb80
 // BGSAudio::QDialogVoiceSoundCategory   bgsaudio.cpp:360
@@ -1121,22 +932,6 @@ void* BGSAudio_QMasterSoundCategory()
 }
 }   // namespace f4m_14082fc20
 
-// @f4 0x14082fc40
-// BGSAudio::QHolotapeSoundCategory   bgsaudio.cpp:364
-namespace f4m_14082fc50 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58bf0;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QHolotapeSoundCategory()
-{
-    return DAT_145a58a14 ? DAT_145a58bf0 : 0;
-}
-}   // namespace f4m_14082fc50
-
 // @f4 0x14082fc60
 // BGSAudio::QPauseDuringLoadingMenuCategory   bgsaudio.cpp:365
 namespace f4m_14082fc70 {
@@ -1182,54 +977,6 @@ void* BGSAudio_QMusicCategory()
     return 0;
 }
 }   // namespace f4m_14082fca0
-
-// @f4 0x14082fcc0
-// BGSAudio::QMainMenuSoundCategory   bgsaudio.cpp:367
-namespace f4m_14082fcd0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58c28;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QMainMenuSoundCategory()
-{
-    return DAT_145a58a14 ? DAT_145a58c28 : 0;
-}
-}   // namespace f4m_14082fcd0
-
-// @f4 0x14082fce0
-// BGSAudio::QWeatherSoundCategory   bgsaudio.cpp:368
-namespace f4m_14082fcf0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58c60;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QWeatherSoundCategory()
-{
-    return DAT_145a58a14 ? DAT_145a58c60 : 0;
-}
-}   // namespace f4m_14082fcf0
-
-// @f4 0x14082fd00
-// BGSAudio::QRadioMusicTypeOverride   bgsaudio.cpp:369
-namespace f4m_14082fd10 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58cd0;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QRadioMusicTypeOverride()
-{
-    return DAT_145a58a14 ? DAT_145a58cd0 : 0;
-}
-}   // namespace f4m_14082fd10
 
 // @f4 0x14082fd20
 // BGSAudio::QDungeonClearedMusic   bgsaudio.cpp:370
@@ -1300,182 +1047,6 @@ void* BGSAudio_QDeathMusic()
 }
 }   // namespace f4m_14082fd90
 
-// @f4 0x14082fdb0
-// BGSAudio::QPlayerSoundKeyword   bgsaudio.cpp:373
-namespace f4m_14082fdc0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58d08;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPlayerSoundKeyword()
-{
-    return DAT_145a58a14 ? DAT_145a58d08 : 0;
-}
-}   // namespace f4m_14082fdc0
-
-// @f4 0x14082fdd0
-// BGSAudio::QPowerArmorHelmetEffect   bgsaudio.cpp:374
-namespace f4m_14082fde0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58d40;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPowerArmorHelmetEffect()
-{
-    return DAT_145a58a14 ? DAT_145a58d40 : 0;
-}
-}   // namespace f4m_14082fde0
-
-// @f4 0x14082fdf0
-// BGSAudio::QPowerArmorHelmetEffectFP   bgsaudio.cpp:375
-namespace f4m_14082fe00 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58d78;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPowerArmorHelmetEffectFP()
-{
-    return DAT_145a58a14 ? DAT_145a58d78 : 0;
-}
-}   // namespace f4m_14082fe00
-
-// @f4 0x14082fe10
-// BGSAudio::QWorldRadioOutputModel   bgsaudio.cpp:376
-namespace f4m_14082fe20 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58db0;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QWorldRadioOutputModel()
-{
-    return DAT_145a58a14 ? DAT_145a58db0 : 0;
-}
-}   // namespace f4m_14082fe20
-
-// @f4 0x14082fe30
-// BGSAudio::QPipboyMusicOutputModel   bgsaudio.cpp:377
-namespace f4m_14082fe40 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58de8;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPipboyMusicOutputModel()
-{
-    return DAT_145a58a14 ? DAT_145a58de8 : 0;
-}
-}   // namespace f4m_14082fe40
-
-// @f4 0x14082fe50
-// BGSAudio::QPipboyVoiceOutputModel   bgsaudio.cpp:378
-namespace f4m_14082fe60 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58e20;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPipboyVoiceOutputModel()
-{
-    return DAT_145a58a14 ? DAT_145a58e20 : 0;
-}
-}   // namespace f4m_14082fe60
-
-// @f4 0x14082fe70
-// BGSAudio::QPipboyHolotapeOutputModel   bgsaudio.cpp:379
-namespace f4m_14082fe80 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58e58;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPipboyHolotapeOutputModel()
-{
-    return DAT_145a58a14 ? DAT_145a58e58 : 0;
-}
-}   // namespace f4m_14082fe80
-
-// @f4 0x14082fe90
-// BGSAudio::QPlayer1stVoiceOutputModel   bgsaudio.cpp:380
-namespace f4m_14082fea0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58e90;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPlayer1stVoiceOutputModel()
-{
-    return DAT_145a58a14 ? DAT_145a58e90 : 0;
-}
-}   // namespace f4m_14082fea0
-
-// @f4 0x14082feb0
-// BGSAudio::QPlayer1stOtherOutputModel   bgsaudio.cpp:381
-namespace f4m_14082fec0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58f00;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPlayer1stOtherOutputModel()
-{
-    return DAT_145a58a14 ? DAT_145a58f00 : 0;
-}
-}   // namespace f4m_14082fec0
-
-// @f4 0x14082fed0
-// BGSAudio::QPlayer3rdVoiceOutputModel   bgsaudio.cpp:382
-namespace f4m_14082fee0 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58ec8;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPlayer3rdVoiceOutputModel()
-{
-    return DAT_145a58a14 ? DAT_145a58ec8 : 0;
-}
-}   // namespace f4m_14082fee0
-
-// @f4 0x14082fef0
-// BGSAudio::QPlayer3rdOtherOutputModel   bgsaudio.cpp:383
-namespace f4m_14082ff00 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58f38;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPlayer3rdOtherOutputModel()
-{
-    return DAT_145a58a14 ? DAT_145a58f38 : 0;
-}
-}   // namespace f4m_14082ff00
-
 // @f4 0x14082ff10
 // BGSAudio::QUIOutputModel   bgsaudio.cpp:384
 namespace f4m_14082ff20 {
@@ -1521,22 +1092,6 @@ void* BGSAudio_QDefaultReverb()
     return 0;
 }
 }   // namespace f4m_14082ff50
-
-// @f4 0x14082ff70
-// BGSAudio::QPlayerVoiceHelmetReverb   bgsaudio.cpp:386
-namespace f4m_14082ff80 {
-struct FlaggedObject;
-
-extern bool DAT_145a58a14;             // whether the object is available
-extern FlaggedObject* DAT_145a58f70;  // the object
-
-// src: reasoned name (one instance of a guarded singleton getter). Returns the object while its flag is set,
-// else null.
-FlaggedObject* BGSAudio_QPlayerVoiceHelmetReverb()
-{
-    return DAT_145a58a14 ? DAT_145a58f70 : 0;
-}
-}   // namespace f4m_14082ff80
 
 // @f4 0x140830330
 // <lambda_6c0173791519c260e48c027743c47461>::operator()   bgsaudio.cpp:109
@@ -2015,66 +1570,6 @@ void UpdateCategoryCompressionLevels()
 }
 }   // namespace f4m_1408308c0
 
-// @f4 0x1408309c0
-// <lambda_2e64f91b3bb1aae72b8ec867f856786d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1408309d0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_2e64f91b_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1408309d0
-
-// @f4 0x140830a50
-// <lambda_6d46f82ea048570f436822ed550808b8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140830a60 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_6d46f82e_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140830a60
-
-// @f4 0x140830a70
-// <lambda_6d46f82ea048570f436822ed550808b8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140830a80 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_6d46f82e(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140830a80
-
 // @f4 0x140830aa0
 // ArrayPartitionRecursive<BSTTuple<unsigned int,BGSKeyword const *>,<lambda_4c9e77fa439bd04d844973162c181afa>,BSScrapArrayAllocator>   bstarrayalg.inl:49
 namespace f4m_140830ab0 {
@@ -2453,21 +1948,6 @@ void QuickSort_f(SortList* list, void* context)
 }
 }   // namespace f4m_140831560
 
-// @f4 0x1408315d0
-// BSTArray<`anonymous namespace'::KeywordStringSearchNode *,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::KeywordStringSearchNode *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1408315e0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_1408315e0
-
 // @f4 0x140831690
 // `anonymous namespace'::KeywordStringSearchNode::KeywordStringSearchNode   bgsaudio.cpp:147
 namespace f4m_1408316a0 {
@@ -2552,32 +2032,6 @@ extern "C" LooseAudioRegistrar_140831710* LooseAudioRegistrar_ctor(LooseAudioReg
     return self;
 }
 }   // namespace f4m_140831710
-
-// @f4 0x140831750
-// BSTArray<`anonymous namespace'::KeywordStringSearchNode *,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::KeywordStringSearchNode *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140831760 {
-struct Anonymous_namespace_KeywordStringSearchNode;  // `anonymous_namespace'::KeywordStringSearchNode
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<`anonymous_namespace'::KeywordStringSearchNode*, BSTArrayHeapAllocator>
-struct Anonymous_namespace_KeywordStringSearchNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void Anonymous_namespace_KeywordStringSearchNodePtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140831760
 
 // @f4 0x1408317f0
 // `anonymous namespace'::KeywordStringSearchNode::~KeywordStringSearchNode
@@ -2746,69 +2200,6 @@ void* LooseAudioRegistrar_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_140831a10
 
-// @f4 0x140831a80
-// BSTArray<`anonymous namespace'::KeywordStringSearchNode *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140831a90 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_2(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140831a90
-
-// @f4 0x140831be0
-// BSTArray<`anonymous namespace'::KeywordStringSearchNode *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140831bf0 {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace f4m_140831bf0
-
-// @f4 0x140831c20
-// BSTArray<`anonymous namespace'::KeywordStringSearchNode *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140831c30 {
-struct Anonymous_namespace_KeywordStringSearchNode;  // `anonymous_namespace'::KeywordStringSearchNode
-
-// BSTArray<`anonymous_namespace'::KeywordStringSearchNode*, BSTArrayHeapAllocator>
-struct Anonymous_namespace_KeywordStringSearchNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_KeywordStringSearchNodePtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140831c30
-
 // @f4 0x140831c50
 // `anonymous namespace'::KeywordStringSearchNode::ClearAllChildren   bgsaudio.cpp:168
 namespace f4m_140831c60 {
@@ -2890,15 +2281,6 @@ uint64_t BSTSingletonSDMOpStaticBuffer_Create()
     return (uint64_t)DAT_145a58f90;
 }
 }   // namespace f4m_140831cd0
-
-// @f4 0x140831d10
-// BSTArray<`anonymous namespace'::KeywordStringSearchNode *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140831d20 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_140831d20
 
 // @f4 0x140831d20
 // `anonymous namespace'::KeywordStringSearchNode::FindChild   bgsaudio.cpp:151
@@ -3189,60 +2571,6 @@ void KeywordStringSearchTree_140831ef0::KeywordStringSearchTree_Insert(const BGS
     BSTArrayBase_dtor(&sortedKeywords.size);
 }
 }   // namespace f4m_140831ef0
-
-// @f4 0x140831ff0
-// BSTSingletonSDM<`anonymous namespace'::LooseAudioRegistrar,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140832000 {
-// `anonymous_namespace'::LooseAudioRegistrar: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_LooseAudioRegistrar {
-public:
-    virtual ~Anonymous_namespace_LooseAudioRegistrar();
-};
-
-extern Anonymous_namespace_LooseAudioRegistrar* g_145a58f88;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<`anonymous_namespace'::LooseAudioRegistrar,BSTSingletonSDMOpStaticBuffer>
-struct Anonymous_namespace_LooseAudioRegistrarSingleton {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_LooseAudioRegistrarSingleton::KillSDM()
-{
-    if (g_145a58f88) {
-        g_145a58f88->~Anonymous_namespace_LooseAudioRegistrar();
-        g_145a58f88 = nullptr;
-    }
-}
-}   // namespace f4m_140832000
-
-// @f4 0x140832020
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::LooseAudioRegistrar,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::LooseAudioRegistrar> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140832030 {
-// `anonymous_namespace'::LooseAudioRegistrar: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_LooseAudioRegistrar {
-public:
-    virtual ~Anonymous_namespace_LooseAudioRegistrar();
-};
-
-extern Anonymous_namespace_LooseAudioRegistrar* g_145a58f88;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::LooseAudioRegistrar,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::LooseAudioRegistrar>>>
-struct Anonymous_namespace_LooseAudioRegistrarSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_LooseAudioRegistrarSDMBase::KillSDM()
-{
-    if (g_145a58f88) {
-        g_145a58f88->~Anonymous_namespace_LooseAudioRegistrar();
-        g_145a58f88 = nullptr;
-    }
-}
-}   // namespace f4m_140832030
 
 // @f4 0x140832050
 // `anonymous namespace'::LooseAudioRegistrar::ProcessEvent   bgsaudio.cpp:78

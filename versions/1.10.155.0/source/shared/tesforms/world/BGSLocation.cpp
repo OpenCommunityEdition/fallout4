@@ -1,12 +1,55 @@
+#include "bscore/bstevent.h"
 #include "bscore/bsttuple.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/bgslocation.local.h"
 #include "shared/tesforms/world/bgslocationreftype.h"
 
-RefTypeFlagCheckCounter::RefTypeFlagCheckCounter(BGSLocation *apLoc, BGSListForm *apTypeList, BGSLocationRefType *apType, SpecialRefMetaData::FLAG aeFlag, bool abValue, bool abIgnoreDisabled) : pOwnerLoc(apLoc), pSearchList(apTypeList), pSearchType(apType), eSearchFlag(aeFlag), bSearchValue(abValue), bIgnoreDisabled(abIgnoreDisabled), uiFoundCount(0), uiTotalCount(0) {}
+namespace LocationCleared { namespace { BSTEventSource<Event> &QEventSource(); } }
+namespace LocationLinked { namespace { BSTEventSource<Event> &QEventSource(); } }
+
+namespace LocationCleared {
+
+void RegisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().RegisterSink(apSink);
+}
+
+void UnregisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().UnregisterSink(apSink);
+}
+
+void Notify() {
+    BSTEventSource<Event> &kEventSource = QEventSource();
+    Event kEvent;
+    kEventSource.Notify(kEvent);
+}
+
+}  // namespace LocationCleared
+
+namespace LocationLinked {
+
+void RegisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().RegisterSink(apSink);
+}
+
+void UnregisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().UnregisterSink(apSink);
+}
+
+}  // namespace LocationLinked
+
+void QueuedPromoteLocationReferencesTask::Finish() {
+    QueuedPromoteReferencesTask::Finish();
+    pLocation->FinishLoadingLocation();
+}
+
+RefTypeFlagCheckCounter::RefTypeFlagCheckCounter(BGSLocation *apLoc, BGSListForm *apTypeList, BGSLocationRefType *apType,
+                                                 SpecialRefMetaData::FLAG aeFlag, bool abValue, bool abIgnoreDisabled) : pOwnerLoc(apLoc),
+                                                 pSearchList(apTypeList), pSearchType(apType), eSearchFlag(aeFlag), bSearchValue(abValue),
+                                                 bIgnoreDisabled(abIgnoreDisabled), uiFoundCount(0), uiTotalCount(0) {}
 
 unsigned int RefTypeFlagCheckCounter::QFoundCount() {
     return uiFoundCount;

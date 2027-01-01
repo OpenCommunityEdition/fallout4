@@ -6,12 +6,16 @@ class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) PlayerCamera;
 struct __declspec(dllexport) ViewCasterUpdateData;
 class __declspec(dllexport) TESFurniture;
-class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) ThirdPersonState;
 struct __declspec(dllexport) hknpRayCastQueryResult;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -19,11 +23,16 @@ class __declspec(dllexport) hkVector4f;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
-#include "bshavok/bhkcharactercontroller.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actordef.h"
 #include "game/ai/aiprocess.h"
@@ -38,11 +47,14 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/collide/shape/convex/sphere/hknpsphereshape.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/tesfurniture.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+template bool ConditionalClearValue<BSTValueEventSource<ViewCasterUpdateEvent>>(BSTValueEventSource<ViewCasterUpdateEvent> &, ClearValueCondition);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &);
 template void BSTArray<BSTEventSink<ViewCasterUpdateEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ViewCasterUpdateEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ViewCasterUpdateEvent> *const &);
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -198,9 +210,6 @@ template BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *> BSTArray<BSTEve
 template BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *> BSTArray<BSTEventSink<ViewCasterUpdateEvent> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template bool BSTOptional<ViewCasterUpdateData>::IsEqualValue(ViewCasterUpdateData const &) const;
 template bool BSTOptional<ViewCasterUpdateData>::SetValueIfDifferent(ViewCasterUpdateData const &);
 #endif

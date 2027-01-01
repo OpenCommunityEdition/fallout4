@@ -5,36 +5,6 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f77f50
-// hkpWheelFrictionConstraintData::isValid   hkpwheelfrictionconstraintdata.cpp:29
-namespace f4m_141f77f60 {
-struct Object_141f77f60 {
-    uint8_t unk00[0xd8];
-    void* unkD8;                 
-};
-
-bool* hkpWheelFrictionConstraintData_isValid(Object_141f77f60* object, bool* out)
-{
-    *out = object->unkD8 != 0;
-    return out;
-}
-}   // namespace f4m_141f77f60
-
-// @f4 0x141f77f70
-// hkpWheelFrictionConstraintData::getType   hkpwheelfrictionconstraintdata.cpp:35
-namespace f4m_141f77f80 {
-class hkpWheelFrictionConstraintData {
-public:
-    virtual int getType() const;
-};
-
-// src: PC_PDB_2019 0x141f77f80
-int hkpWheelFrictionConstraintData::getType() const
-{
-    return 20;
-}
-}   // namespace f4m_141f77f80
-
 // @f4 0x141f77f80
 // hkpWheelFrictionConstraintData::getRuntimeInfo   hkpwheelfrictionconstraintdata.cpp:45
 namespace f4m_141f77f90 {
@@ -60,25 +30,6 @@ void hkpWheelFrictionConstraintData_getRuntimeInfo(const hkpWheelFrictionConstra
     infoOut.unknown000 = (wantRuntime != 0);
 }
 }   // namespace f4m_141f77f90
-
-// @f4 0x141f77fa0
-// hkpWheelFrictionConstraintData::getConstraintInfo   hkpwheelfrictionconstraintdata.cpp:59
-namespace f4m_141f77fb0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpWheelFrictionConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xc0, apArg2);
-}
-}   // namespace f4m_141f77fb0
 
 // @f4 0x141f77fc0
 // hkpWheelFrictionConstraintData::setInWorldSpace   hkpwheelfrictionconstraintdata.cpp:64

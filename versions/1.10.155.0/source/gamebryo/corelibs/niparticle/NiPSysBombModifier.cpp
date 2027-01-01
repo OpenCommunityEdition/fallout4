@@ -1,13 +1,15 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysbombmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysBombModifier::NiPSysBombModifier() {
     m_pkBombObj = 0;
-    NiPoint3 * position = &m_kBombAxis;
+    NiPoint3 *position = &m_kBombAxis;
     position->x = NiPoint3::UNIT_X.x;
     position->y = NiPoint3::UNIT_X.y;
     position->z = NiPoint3::UNIT_X.z;
@@ -17,13 +19,42 @@ NiPSysBombModifier::NiPSysBombModifier() {
     m_eSymmType = SPHERICAL;
 }
 
+void NiPSysBombModifier::CopyMembers(NiPSysBombModifier *pkDest, NiCloningProcess &kCloning) {
+    NiPSysModifier::CopyMembers(pkDest, kCloning);
+    pkDest->m_kBombAxis = m_kBombAxis;
+    pkDest->m_fDecay = m_fDecay;
+    pkDest->m_fDeltaV = m_fDeltaV;
+    pkDest->m_eDecayType = m_eDecayType;
+    NiPSysBombModifier::SymmType eValue = m_eSymmType;
+    pkDest->m_eSymmType = eValue;
+}
+
 namespace CreateNS_NiPSysBombModifier {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysBombModifier::CreateObject();
 }
 
 }  // namespace CreateNS_NiPSysBombModifier
+
+void NiPSysBombModifier::LoadBinary(NiStream &kStream) {
+    NiPSysModifier::LoadBinary(kStream);
+    kStream.ReadLinkID();
+    m_kBombAxis.LoadBinary(kStream);
+    NiBinaryStream *s = &kStream.Istr();
+    s->Read(&m_fDecay, 4);
+    NiBinaryStream *s2 = &kStream.Istr();
+    s2->Read(&m_fDeltaV, 4);
+    NiBinaryStream *s3 = &kStream.Istr();
+    s3->Read(&m_eDecayType, 4);
+    NiBinaryStream *s4 = &kStream.Istr();
+    s4->Read(&m_eSymmType, 4);
+}
+
+void NiPSysBombModifier::LinkObject(NiStream &kStream) {
+    NiPSysModifier::LinkObject(kStream);
+    m_pkBombObj = static_cast<NiAVObject *>(kStream.GetObjectFromLinkID());
+}
 
 bool NiPSysBombModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysModifier::RegisterStreamables(kStream);
@@ -32,13 +63,13 @@ bool NiPSysBombModifier::RegisterStreamables(NiStream &kStream) {
 bool NiPSysBombModifier::IsEqual(NiObject *pkObject) {
     return NiPSysModifier::IsEqual(pkObject) && !((m_pkBombObj && !static_cast<NiPSysBombModifier *>(pkObject)->m_pkBombObj)
         || (!m_pkBombObj && static_cast<NiPSysBombModifier *>(pkObject)->m_pkBombObj)) && (!m_pkBombObj
-            || !static_cast<NiPSysBombModifier *>(pkObject)->m_pkBombObj
-                || m_pkBombObj->IsEqual(static_cast<NiPSysBombModifier *>(pkObject)->m_pkBombObj))
-                    && m_kBombAxis.x == static_cast<NiPSysBombModifier *>(pkObject)->m_kBombAxis.x
-                        && m_kBombAxis.y == static_cast<NiPSysBombModifier *>(pkObject)->m_kBombAxis.y
-                            && m_kBombAxis.z == static_cast<NiPSysBombModifier *>(pkObject)->m_kBombAxis.z
-                                && m_fDecay == static_cast<NiPSysBombModifier *>(pkObject)->m_fDecay
-                                    && m_fDeltaV == static_cast<NiPSysBombModifier *>(pkObject)->m_fDeltaV
-                                        && m_eDecayType == static_cast<NiPSysBombModifier *>(pkObject)->m_eDecayType
-                                            && m_eSymmType == static_cast<NiPSysBombModifier *>(pkObject)->m_eSymmType;
+        || !static_cast<NiPSysBombModifier *>(pkObject)->m_pkBombObj
+        || m_pkBombObj->IsEqual(static_cast<NiPSysBombModifier *>(pkObject)->m_pkBombObj))
+        && m_kBombAxis.x == static_cast<NiPSysBombModifier *>(pkObject)->m_kBombAxis.x
+        && m_kBombAxis.y == static_cast<NiPSysBombModifier *>(pkObject)->m_kBombAxis.y
+        && m_kBombAxis.z == static_cast<NiPSysBombModifier *>(pkObject)->m_kBombAxis.z
+        && m_fDecay == static_cast<NiPSysBombModifier *>(pkObject)->m_fDecay
+        && m_fDeltaV == static_cast<NiPSysBombModifier *>(pkObject)->m_fDeltaV
+        && m_eDecayType == static_cast<NiPSysBombModifier *>(pkObject)->m_eDecayType
+        && m_eSymmType == static_cast<NiPSysBombModifier *>(pkObject)->m_eSymmType;
 }

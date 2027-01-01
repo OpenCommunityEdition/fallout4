@@ -48,29 +48,6 @@ void* getVtablehknpCharacterProxyCinfo_f()
 }
 }   // namespace f4m_1419c81a0
 
-// @f4 0x1419c81a0
-// hkRangeInt32Attribute::hkRangeInt32Attribute   hkattributes.h:62
-namespace f4m_1419c81b0 {
-// src: PC_PDB_2019 0x1419c81b0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkRangeInt32Attribute
-{
-public:
-    hkRangeInt32Attribute(int, int, int, int);
-
-    int m_absmin;   // 00
-    int m_absmax;   // 04
-    int m_softmin;   // 08
-    int m_softmax;   // 0C
-};
-
-hkRangeInt32Attribute::hkRangeInt32Attribute(int absmin, int absmax, int softmin, int softmax)
-    : m_absmin((int)absmin), m_absmax((int)absmax), m_softmin((int)softmin), m_softmax((int)softmax)
-{
-}
-}   // namespace f4m_1419c81b0
-
 // @f4 0x1419c81c0
 // hknpCharacterProxyCinfo::hknpCharacterProxyCinfo   hknpcharacterproxycinfo.h:196
 namespace f4m_1419c81d0 {

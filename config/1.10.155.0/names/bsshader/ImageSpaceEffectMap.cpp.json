@@ -13,21 +13,12 @@
 "?UpdateInitState@MemoryManager@f4m_1428d4ea0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 },
 "3": {
-"?DAT_14309e0b8@f4m_1428d4e00@@3PAPEAXA": "??_7ImageSpaceEffectMap@@6B@",
 "?DAT_14309e0b8@f4m_1428d4e30@@3QBQEBXB": "??_7ImageSpaceEffectMap@@6B@",
-"?DAT_1438cc980@f4m_1428d5050@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1428d5050@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DestroyImageSpaceEffectMap@f4m_1428d4e30@@YAXPEAUImageSpaceEffectMap_Object@1@@Z": "??1ImageSpaceEffectMap@@UEAA@XZ",
 "?ImageSpaceEffectMap_IsActive@f4m_1428d50b0@@YAXPEAUObject_1428d50b0@1@@Z": "?IsActive@ImageSpaceEffectMap@@UEBA_NXZ",
 "?ImageSpaceEffectMap_UpdateParams@f4m_1428d4fe0@@YA_NPEAUImageSpaceEffectMapView@1@PEAX@Z": "?UpdateParams@ImageSpaceEffectMap@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
-"?ImageSpaceEffectMap_ctor@f4m_1428d4e00@@YAPEAUImageSpaceEffectMap@1@PEAU21@@Z": "??0ImageSpaceEffectMap@@QEAA@XZ",
-"?ImageSpaceEffectMap_dtor@f4m_1428d5050@@YAXPEAXH@Z": "??1ImageSpaceEffectMap@@UEAA@XZ",
-"?ImageSpaceEffectMap_scalar_deleting_destructor@f4m_1428d5050@@YAPEAXPEAXH@Z": "??_EImageSpaceEffectMap@@UEAAPEAXI@Z",
-"?ImageSpaceEffect_ctor@f4m_1428d4e00@@YAXPEAX@Z": "??0ImageSpaceEffect@@QEAA@XZ",
 "?ImageSpaceEffect_dtor@f4m_1428d4e30@@YAXPEAX@Z": "??1ImageSpaceEffect@@UEAA@XZ",
 "?ImageSpaceShaderParam_SetPixelConstant@f4m_1428d4fe0@@YAXPEAXHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
-"?ImageSpaceTexture_GetDimensions@f4m_1428d4fe0@@YAXPEAXPEAH1@Z": "?GetDimensions@ImageSpaceTexture@@QEBAXAEAH0@Z",
-"?MemoryManager_Deallocate@f4m_1428d5050@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1428d5050@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+"?ImageSpaceTexture_GetDimensions@f4m_1428d4fe0@@YAXPEAXPEAH1@Z": "?GetDimensions@ImageSpaceTexture@@QEBAXAEAH0@Z"
 }
 }

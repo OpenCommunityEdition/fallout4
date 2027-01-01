@@ -45,39 +45,6 @@ TESRegionDataGrass::TESRegionDataGrass() throw()
 }
 }   // namespace f4m_14028c5a0
 
-// @f4 0x14028c610
-// TESRegionDataGrass::TESRegionDataGrass   tesregiondatagrass.cpp:38
-namespace f4m_14028c620 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 u10;
-};
-
-struct Arg1
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-extern void* DAT_142c6a0e8[];
-void TESRegionData_ctor_2();
-unsigned __int64 TESRegionGrassObjectList_Copy(unsigned __int64, unsigned int);
-
-Object* TESRegionDataGrass_ctor(Object* apThis, Arg1* apArg1)
-{
-	TESRegionData_ctor_2();
-	apThis->pVtable = DAT_142c6a0e8;
-	unsigned __int64 r1 = TESRegionGrassObjectList_Copy(apArg1->u10, 0);
-	apThis->u10 = r1;
-	return apThis;
-}
-}   // namespace f4m_14028c620
-
 // @f4 0x14028c660
 // TESRegionDataGrass::TESRegionDataGrass   tesregiondatagrass.cpp:45
 namespace f4m_14028c670 {
@@ -121,30 +88,6 @@ extern "C" void* TESRegionDataGrass_ctor_2(Cls_14028c670* self, void* arg)
 }
 }   // namespace f4m_14028c670
 
-// @f4 0x14028c720
-// TESRegionDataGrass::~TESRegionDataGrass   tesregiondatagrass.cpp:56
-namespace f4m_14028c730 {
-extern "C" void* DAT_142c6a0e8;
-extern "C" void TESRegionData_dtor(void* self);
-
-struct TESRegionDataGrass_14028c730 {
-    void* vtable;
-    uint64_t unk08;
-    void* unk10;
-};
-
-extern "C" void TESRegionDataGrass_dtor(TESRegionDataGrass_14028c730* self)
-{
-    self->vtable = &DAT_142c6a0e8;
-    void* p = self->unk10;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void (*)(void*, int)>(vt[0])(p, 1);
-    }
-    TESRegionData_dtor(self);
-}
-}   // namespace f4m_14028c730
-
 // @f4 0x14028c8e0
 // TESRegionDataGrass::Copy   tesregiondatagrass.cpp:242
 namespace f4m_14028c8f0 {
@@ -187,72 +130,3 @@ TESRegionDataGrass* TESRegionDataGrass_Copy(const TESRegionDataGrass& source)
     return data ? CopyGrassData(data, source) : 0;
 }
 }   // namespace f4m_14028c8f0
-
-// @f4 0x14028c970
-// TESRegionDataGrass::Blend   tesregiondatagrass.cpp:252
-namespace f4m_14028c980 {
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual Object* unknown020();
-    virtual void unknown028();
-    virtual void unknown030(void* source, int value);
-};
-
-Object* TESRegionDataGrass_Blend(Object* object, void* source)
-{
-    Object* result = object->unknown020();
-    result->unknown030(source, 2);
-    return result;
-}
-}   // namespace f4m_14028c980
-
-// @f4 0x14028cb90
-// TESRegionDataGrass::Validate   tesregiondatagrass.cpp:316
-namespace f4m_14028cba0 {
-class TESRegionDataGrass;
-
-bool TESRegionDataGrass_Validate(const TESRegionDataGrass*)
-{
-    return true;
-}
-}   // namespace f4m_14028cba0
-
-// @f4 0x14028cba0
-// TESRegionDataGrass::`scalar deleting destructor'
-namespace f4m_14028cbb0 {
-extern "C" void* DAT_142c6a0e8;
-extern "C" void TESRegionData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct TESRegionDataGrass_14028cbb0 {
-    void* vtable;
-    uint32_t unk08;
-    uint32_t unk0c;
-    void* unk10;
-};
-
-extern "C" void* TESRegionDataGrass_scalar_deleting_destructor(TESRegionDataGrass_14028cbb0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142c6a0e8;
-    void* p = self->unk10;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
-    }
-    TESRegionData_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_14028cbb0

@@ -1,7 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpIterativeLinearCastAgent.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) hkContactPoint;
+#endif
+
+#ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/types/physics/contactpoint/hkcontactpoint.h"
+#include "havok/source/common/base/types/physics/contactpoint/hkcontactpoint.h"
 #endif
 
 #ifdef BETAVERSION

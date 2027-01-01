@@ -11,10 +11,8 @@
 "?init@hknpSimulationThreadContext@f4m_14176b1e0@@QEAAXPEAUhknpWorld@2@PEAVhknpCommandGrid@2@PEAUhkBlockStreamAllocator@2@H_N3@Z": "?init@hknpSimulationThreadContext@@QEAAXPEAVhknpWorld@@PEAVhknpCommandGrid@@PEAVhkBlockStreamAllocator@@H_N3@Z"
 },
 "3": {
-"?acquireWriteAccess@hknpThreadSafetyCheck@f4m_14176ba60@@QEAAXXZ": "?acquireWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?advanceToNewBlock@Reader@hkBlockStreamBase@f4m_14176b090@@IEAAPEBXXZ": "?advanceToNewBlock@Reader@hkBlockStreamBase@@IEAAPEBXXZ",
 "?dispatchCommands@hknpCommandGrid@f4m_14176b090@@QEAAXPEAVhkPrimaryCommandDispatcher@2@@Z": "?dispatchCommands@hknpCommandGrid@@QEAAXPEAVhkPrimaryCommandDispatcher@@@Z",
-"?getModifierManager@hknpWorld@f4m_14176ba60@@QEAAPEAVhknpModifierManager@2@XZ": "?getModifierManager@hknpWorld@@QEAAPEAVhknpModifierManager@@XZ",
 "?hkBlockStreamBase_Stream_append@f4m_14176b490@@YAXPEAX00@Z": "?append@Stream@hkBlockStreamBase@@QEAAXPEIAVhkThreadLocalBlockStreamAllocator@@PEAV12@@Z",
 "?hkBlockStreamBase_Stream_clear@f4m_14176b550@@YAXPEAX0@Z": "?clear@Stream@hkBlockStreamBase@@QEAAXPEIAVhkThreadLocalBlockStreamAllocator@@@Z",
 "?hkBlockStreamBase_Writer_finalize@f4m_14176b490@@YAXPEAX@Z": "?finalize@Writer@hkBlockStreamBase@@QEAAXXZ",
@@ -25,7 +23,6 @@
 "?hknpSimulationThreadContext_appendCommands@Owner_14176b490@f4m_14176b490@@QEAAXPEAX@Z": "?appendCommands@hknpSimulationThreadContext@@QEAAXPEAV?$hkBlockStream@VhkCommand@@@@@Z",
 "?hknpSimulationThreadContext_ctor@f4m_14176b170@@YAPEAUObject@1@PEAU21@@Z": "??0hknpSimulationThreadContext@@QEAA@XZ",
 "?hknpSimulationThreadContext_shutdownThreadContext@f4m_14176b550@@YAXPEAUTarget@1@PEAX1@Z": "?shutdownThreadContext@hknpSimulationThreadContext@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@0@Z",
-"?releaseWriteAccess@hknpThreadSafetyCheck@f4m_14176ba60@@QEAAXXZ": "?releaseWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?reset@Stream@hkBlockStreamBase@f4m_14176b650@@QEAAXPEIAVhkThreadLocalBlockStreamAllocator@3@@Z": "?reset@Stream@hkBlockStreamBase@@QEAAXPEIAVhkThreadLocalBlockStreamAllocator@@@Z",
 "?resetCommandStreamAndWriter@hknpSimulationThreadContext@f4m_14176b650@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@2@0@Z": "?resetCommandStreamAndWriter@hknpSimulationThreadContext@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@0@Z",
 "?setToRange@Reader@hkBlockStreamBase@f4m_14176b090@@QEAAXPEBVRange@23@@Z": "?setToRange@Reader@hkBlockStreamBase@@QEAAXPEBVRange@2@@Z",

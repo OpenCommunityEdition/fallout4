@@ -16,9 +16,21 @@ NiParticleMeshes::NiParticleMeshes() {
     m_fTime = 0.0f;
 }
 
+void NiParticleMeshes::UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags) {
+    float val_rdx = UpdateData.fTime;
+    m_fTime = val_rdx;
+    m_bUpdateControllers = static_cast<unsigned char>(static_cast<unsigned char>(UpdateData.QFlags()) & 1);
+    BSGeometry::UpdateDownwardPass(UpdateData, uFlags);
+}
+
 void NiParticleMeshes::UpdateSelectedDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags) {
     m_fTime = UpdateData.fTime;
     BSGeometry::UpdateSelectedDownwardPass(UpdateData, uFlags);
+}
+
+void NiParticleMeshes::UpdateRigidDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags) {
+    m_fTime = UpdateData.fTime;
+    BSGeometry::UpdateRigidDownwardPass(UpdateData, uFlags);
 }
 
 void NiParticleMeshes::CopyMembers(NiParticleMeshes *pkDest, NiCloningProcess &kCloning) {

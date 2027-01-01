@@ -1,9 +1,28 @@
+#include "bscore/memorymanager.h"
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niblendpoint3interpolator.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nipoint3interpcontroller.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 NiPoint3InterpController::NiPoint3InterpController() {
+}
+
+NiBlendInterpolator *NiPoint3InterpController::CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled,
+                                                                       bool bAccumulateAnimations, float fWeightThreshold,
+                                                                       unsigned char ucArraySize) const {
+    return new NiBlendPoint3Interpolator(bManagerControlled, fWeightThreshold, ucArraySize);
+}
+
+bool NiPoint3InterpController::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator, unsigned short usIndex) const {
+    return pkInterpolator->IsPoint3ValueSupported();
+}
+
+void NiPoint3InterpController::CopyMembers(NiPoint3InterpController *pkDest, NiCloningProcess &kCloning) {
+    NiSingleInterpController::CopyMembers(pkDest, kCloning);
 }
 
 void NiPoint3InterpController::LoadBinary(NiStream &kStream) {

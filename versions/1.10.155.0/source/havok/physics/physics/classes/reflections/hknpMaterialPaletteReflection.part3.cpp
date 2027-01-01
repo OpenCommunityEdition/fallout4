@@ -3,17 +3,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141e066d0
-// hknpMaterialPalette::staticClass   hknpmaterialpalettereflection.cpp:63
-namespace f4m_141e066e0 {
-extern unsigned char hknpMaterialPaletteClass_f[];
-
-void* hknpMaterialPalette_staticClass()
-{
-    return hknpMaterialPaletteClass_f;
-}
-}   // namespace f4m_141e066e0
-
 // @f4 0x141e066e0
 // finishLoadedObjecthknpMaterialPalette   hknpmaterialpalettereflection.cpp:70
 namespace f4m_141e066f0 {

@@ -547,17 +547,6 @@ void hkbBlendingTransitionEffect_activate(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_141ecc6e0
 
-// @f4 0x141ecc750
-// hkbBlendingTransitionEffect::update   hkbblendingtransitioneffect.cpp:338
-namespace f4m_141ecc760 {
-void hkbBlendingTransitionEffect_update(void*, void*, void*, void*);
-
-void hkbBlendingTransitionEffect_update_2(void* apArg1, void* apArg2, void* apArg3)
-{
-    hkbBlendingTransitionEffect_update(apArg1, apArg2, apArg3, apArg1);
-}
-}   // namespace f4m_141ecc760
-
 // @f4 0x141ecc760
 // hkbBlendingTransitionEffect::deactivate   hkbblendingtransitioneffect.cpp:380
 namespace f4m_141ecc770 {
@@ -691,82 +680,6 @@ void hkbBlendingTransitionEffect_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141ecc990
 
-// @f4 0x141ecca40
-// hkbBlendingTransitionEffect::canRecycleOutput   hkbblendingtransitioneffect.cpp:119
-namespace f4m_141ecca50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x98];
-    void* m98; // +0x98
-    void* ma0; // +0xa0
-};
-
-
-bool hkbBlendingTransitionEffect_canRecycleOutput(Object* apArg1)
-{
-    return (apArg1->m98 == apArg1->ma0);
-}
-}   // namespace f4m_141ecca50
-
-// @f4 0x141ecca60
-// hkbBlendingTransitionEffect::updateSync   hkbblendingtransitioneffect.cpp:125
-namespace f4m_141ecca70 {
-void hkbBlendingTransitionEffect_updateSync(void*, void*, void*);
-
-void hkbBlendingTransitionEffect_updateSync_2(void* apArg1, void* apArg2)
-{
-    hkbBlendingTransitionEffect_updateSync(apArg1, apArg2, apArg1);
-}
-}   // namespace f4m_141ecca70
-
-// @f4 0x141eccac0
-// hkbBlendingTransitionEffect::getFromGeneratorBlendOutTime   hkbblendingtransitioneffect.cpp:468
-namespace f4m_141eccad0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
-};
-
-
-float hkbBlendingTransitionEffect_getFromGeneratorBlendOutTime(Object* apArg1)
-{
-    return apArg1->ma8;
-}
-}   // namespace f4m_141eccad0
-
-// @f4 0x141eccad0
-// hkbBlendingTransitionEffect::getToGeneratorBlendInTime   hkbblendingtransitioneffect.cpp:473
-namespace f4m_141eccae0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
-};
-
-
-float hkbBlendingTransitionEffect_getToGeneratorBlendInTime(Object* apArg1)
-{
-    return apArg1->ma8;
-}
-}   // namespace f4m_141eccae0
-
-// @f4 0x141ecd820
-// hkbBlendingTransitionEffect::useFromGeneratorToSyncOnly   hkbblendingtransitioneffect.cpp:282
-namespace f4m_141ecd830 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool hkbBlendingTransitionEffect_useFromGeneratorToSyncOnly()
-{
-    return false;
-}
-}   // namespace f4m_141ecd830
-
 // @f4 0x141ecd830
 // hkbBlendingTransitionEffect::getFromGeneratorSyncInfo   hkbblendingtransitioneffect.cpp:287
 namespace f4m_141ecd840 {
@@ -796,24 +709,6 @@ void* hkbBlendingTransitionEffect_getFromGeneratorSyncInfo(Context_141ecd840* co
     return d <= 0xf ? item->result : ((Item_141ecd840*)hkbBehaviorGraph_getNodeClone(graph, item))->result;
 }
 }   // namespace f4m_141ecd840
-
-// @f4 0x141ecd870
-// hkbBlendingTransitionEffect::getTransitionDuration   hkbblendingtransitioneffect.cpp:293
-namespace f4m_141ecd880 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
-};
-
-
-float hkbBlendingTransitionEffect_getTransitionDuration(Object* apArg1)
-{
-    return apArg1->ma8;
-}
-}   // namespace f4m_141ecd880
 
 // @f4 0x141ecd880
 // hkbBlendingTransitionEffect::hkbBlendingTransitionEffect   hkbblendingtransitioneffect.cpp:55

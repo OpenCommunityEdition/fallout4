@@ -225,21 +225,6 @@ void UpdateGains(BSDirectAtModifier& arMod, hkBool aDirectAt, float aTimeStep)
 }
 }   // namespace f4m_142008080
 
-// @f4 0x142008130
-// `anonymous namespace'::UpdateAngles   bsdirectatmodifierutils.cpp:242
-namespace f4m_142008140 {
-void UpdateAngles_f(int64_t argument1,float argument2,float argument3)
-{
-  *(float *)(argument1 + 0xc4) =
-       (argument2 - *(float *)(argument1 + 0xc4)) * *(float *)(argument1 + 0xbc) +
-       *(float *)(argument1 + 0xc4);
-  *(float *)(argument1 + 200) =
-       (argument3 - *(float *)(argument1 + 200)) * *(float *)(argument1 + 0xbc) +
-       *(float *)(argument1 + 200);
-  return;
-}
-}   // namespace f4m_142008140
-
 // @f4 0x142008180
 // `anonymous namespace'::ApplyHeuristics   bsdirectatmodifierutils.cpp:255
 namespace f4m_142008190 {
@@ -364,54 +349,6 @@ void SetOutputVariables_f(void* a, void* b, State_1420089a0* state)
     }
 }
 }   // namespace f4m_1420089a0
-
-// @f4 0x142008a40
-// `anonymous namespace'::DrawDebugVisuals   bsdirectatmodifierutils.cpp:391
-namespace f4m_142008a50 {
-extern float DAT_142c494e8;
-
-void BSCustomUtils_DrawDebugTripod(void* arg, float value);
-
-void DrawDebugVisuals_f(uint8_t* object, void* arg)
-{
-    if (object[0xb0] != 0)
-        BSCustomUtils_DrawDebugTripod(arg, DAT_142c494e8);
-}
-}   // namespace f4m_142008a50
-
-// @f4 0x142008a70
-// `anonymous namespace'::PostModify   bsdirectatmodifierutils.cpp:405
-namespace f4m_142008a80 {
-class hkBool
-{
-public:
-    hkBool() : m_bool(false) {}
-    hkBool(bool b) : m_bool(b) {}
-    hkBool& operator=(bool b)
-    {
-        m_bool = b;
-        return *this;
-    }
-
-private:
-    bool m_bool;
-};
-
-class BSDirectAtModifier
-{
-public:
-    uint8_t m_unk000[0xC0];     // 0x000
-    hkBool  m_firstModify;      // 0x0C0
-    uint8_t m_unk0C1[0x7F];     // 0x0C1
-    __m128  m_sourceBoneDirWS;  // 0x140
-};
-
-void PostModify_f(BSDirectAtModifier& arMod, const __m128& aSourceDirWS)
-{
-    arMod.m_sourceBoneDirWS = aSourceDirWS;
-    arMod.m_firstModify = false;
-}
-}   // namespace f4m_142008a80
 
 // @f4 0x142b14e70
 // `anonymous namespace'::`dynamic initializer for 'CharacterFwd''   bsdirectatmodifierutils.cpp:26

@@ -7,6 +7,7 @@ namespace BSScript { struct __declspec(dllexport) LogEvent; }
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptevents.h"
 

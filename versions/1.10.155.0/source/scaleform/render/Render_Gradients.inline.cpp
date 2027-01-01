@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Gradients.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { namespace Render { class __declspec(dllexport) GradientImage; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GradientRecord; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GradientImage; } }
 
+#include "scaleform/kernel/sf_alg.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_gradients.h"
 #include "scaleform/render/render_matrix2x4.h"

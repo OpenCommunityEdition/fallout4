@@ -1,8 +1,6 @@
 {
 "2": {
-"?BGSStoryEventMember_QName@FUN_1407ee2f0_Object@f4m_1407ee2f0@@QEBAPEBDXZ": "?QName@BGSStoryEventMember@@QEBAPEBDXZ",
 "?BGSStoryEventMember_ctor@CodedEntry@f4m_1407ee2a0@@QEAAPEAU12@HPEAUSourceBuffer@2@PEBC@Z": "??0BGSStoryEventMember@@QEAA@W4DATA_TYPE@0@PEBD1@Z",
-"?BSStringT_Set@f4m_1407ee2a0@@YAXPEAUSourceAttachment@1@PEAUSourceBuffer@1@H@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?DAT_142c4bb83@f4m_1407ee2f0@@3QBDB": "??_C@_00CNPNBAHC@?$AA@"
+"?BSStringT_Set@f4m_1407ee2a0@@YAXPEAUSourceAttachment@1@PEAUSourceBuffer@1@H@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z"
 }
 }

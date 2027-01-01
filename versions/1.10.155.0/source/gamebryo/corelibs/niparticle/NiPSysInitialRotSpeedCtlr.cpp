@@ -2,12 +2,22 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysinitialrotspeedctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
 
 NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
 NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr() {
+}
+
+void NiPSysInitialRotSpeedCtlr::GetTargetFloatValue(float &fValue) {
+    fValue = static_cast<NiPSysRotationModifier *>(m_pkModifier)->GetInitialRotSpeed();
+}
+
+void NiPSysInitialRotSpeedCtlr::SetTargetFloatValue(float fValue) {
+    static_cast<NiPSysRotationModifier *>(m_pkModifier)->SetInitialRotSpeed(fValue);
 }
 
 void NiPSysInitialRotSpeedCtlr::CopyMembers(NiPSysInitialRotSpeedCtlr *pkDest, NiCloningProcess &kCloning) {
@@ -16,7 +26,7 @@ void NiPSysInitialRotSpeedCtlr::CopyMembers(NiPSysInitialRotSpeedCtlr *pkDest, N
 
 namespace CreateNS_NiPSysInitialRotSpeedCtlr {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysInitialRotSpeedCtlr::CreateObject();
 }
 

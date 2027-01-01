@@ -3,11 +3,15 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) BSSocketError;
 class __declspec(dllexport) Main;
+class __declspec(dllexport) BSThread;
 #endif
 
 #ifdef BETAVERSION
+#include "bscore/bsthread.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bssocketerror.h"
 #include "game/misc/main.h"
 #endif

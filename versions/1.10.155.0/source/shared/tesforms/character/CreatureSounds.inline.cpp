@@ -4,7 +4,9 @@ struct __declspec(dllexport) CREATURE_SOUND;
 
 #include "bscore/bstarray.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/tesforms/character/creaturesounds.h"
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
@@ -49,6 +51,7 @@ template bool BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword 
 template bool BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SearchAtRoot<BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BGSKeyword *const &, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &) const;
 template bool BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl<BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BGSKeyword *const &, BGSKeyword *const &, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template BSTBTree<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree();
+template BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy();
 template BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSKeyword *, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase();
 template BSTScrapSet<BGSKeyword *>::BSTScrapSet();
 template BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
@@ -87,4 +90,5 @@ template void BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword 
 template void BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<BGSKeyword *>::Entry::SetValue(BGSKeyword *const &);
+template void BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 #endif

@@ -4,20 +4,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x1419976c0
-// hkSocket::getAddress   hksocket.cpp:215
-namespace f4m_1419976d0 {
-typedef void (*Callback1V)(uint64_t);
-extern uint64_t hkSocket_s_platformGetAddressString;
-
-void hkSocket_getAddress(uint64_t argument1,uint64_t argument2,uint32_t *argument3)
-{
-  ((Callback1V)(hkSocket_s_platformGetAddressString))((uint64_t)(argument2));
-  *argument3 = 0xffffffff;
-  return;
-}
-}   // namespace f4m_1419976d0
-
 // @f4 0x141997770
 // hkSocket::ReaderAdapter::read   hksocket.cpp:172
 namespace f4m_141997780 {
@@ -51,35 +37,6 @@ int hkSocket_ReaderAdapter_read(Stream_141997780* stream, void* buffer, int coun
     return count;
 }
 }   // namespace f4m_141997780
-
-// @f4 0x1419977f0
-// hkSocket::ReaderAdapter::isOk   hksocket.cpp:188
-namespace f4m_141997800 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
-};
-
-
-void* hkSocket_ReaderAdapter_isOk(Object* apArg1, void* apArg2)
-{
-    apArg1->m10->vf4(apArg2);
-    return apArg2;
-}
-}   // namespace f4m_141997800
 
 // @f4 0x141997820
 // hkSocket::WriterAdapter::write   hksocket.cpp:193
@@ -115,35 +72,6 @@ int hkSocket_WriterAdapter_write(Stream_141997830* stream, char* buffer, int cou
     return count;
 }
 }   // namespace f4m_141997830
-
-// @f4 0x1419978a0
-// hkSocket::WriterAdapter::isOk   hksocket.cpp:210
-namespace f4m_1419978b0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
-};
-
-
-void* hkSocket_WriterAdapter_isOk(Object* apArg1, void* apArg2)
-{
-    apArg1->m10->vf4(apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1419978b0
 
 // @f4 0x1419978d0
 // hkSocketCreate   hksocket.cpp:145

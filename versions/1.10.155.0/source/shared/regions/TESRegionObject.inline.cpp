@@ -4,7 +4,9 @@ class __declspec(dllexport) TESRegionObject;
 
 #include "bscore/bssimplelist.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/regions/tesregionobject.h"
 
 template TESRegionObject *const & BSSimpleList<TESRegionObject *>::GetItem() const;

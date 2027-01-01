@@ -3,16 +3,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x142bfec60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bfec70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfec70
-
 // @f4 0x142bfec70
 // BSGraphics::`dynamic atexit destructor for 'InputLayoutLock''
 namespace f4m_142bfec80 {

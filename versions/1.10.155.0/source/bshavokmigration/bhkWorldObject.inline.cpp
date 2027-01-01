@@ -2,10 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 struct __declspec(dllexport) hkSimplePropertyValue;
+class __declspec(dllexport) NiStream;
 #endif
 
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"

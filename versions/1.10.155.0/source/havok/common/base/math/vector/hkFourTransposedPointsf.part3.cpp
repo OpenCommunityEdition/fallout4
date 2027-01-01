@@ -60,38 +60,3 @@ void hkFourTransposedPointsf_copyVertexData(const hkVector4f* src, int numVerts,
 }
 }   // namespace f4m_141802600
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x141802c60
-// hkFourTransposedPointsf::set   hkfourtransposedpointsf.inl:13
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace f4m_141802c70 {
-// src: PC_PDB_2019 0x141802c70
-// src: Havok 2014.1 SDK (hk2014_1_0_r1), Source/Common/Base/Math/Vector/hkFourTransposedPointsf.inl (set);
-// HK_TRANSPOSE4f from Common/Base/Math/Types/Sse/hkSseMathTypes.h expands to _MM_TRANSPOSE4_PS.
-// ref: Ghidra decompile of the Havok 2014 prebuilt hkcdInternal (release), used for logic only.
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-class hkFourTransposedPointsf
-{
-public:
-    void set(hkVector4fParameter vA, hkVector4fParameter vB, hkVector4fParameter vC, hkVector4fParameter vD);
-
-public:
-    hkVector4f m_vertices[3];
-};
-
-void hkFourTransposedPointsf::set(hkVector4fParameter vA, hkVector4fParameter vB, hkVector4fParameter vC, hkVector4fParameter vD)
-{
-    hkVector4f v0 = vA;
-    hkVector4f v1 = vB;
-    hkVector4f v2 = vC;
-    hkVector4f v3 = vD;
-
-    _MM_TRANSPOSE4_PS(v0.m_quad, v1.m_quad, v2.m_quad, v3.m_quad);
-
-    m_vertices[0] = v0;
-    m_vertices[1] = v1;
-    m_vertices[2] = v2;
-}
-}   // namespace f4m_141802c70
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

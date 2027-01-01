@@ -3,39 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141e0a150
-// hclRuntimeConversionInfo::staticClass   hclruntimeconversioninforeflection.cpp:183
-namespace f4m_141e0a160 {
-extern unsigned char hclRuntimeConversionInfoClass_f[];
-
-void* hclRuntimeConversionInfo_staticClass()
-{
-    return hclRuntimeConversionInfoClass_f;
-}
-}   // namespace f4m_141e0a160
-
-// @f4 0x141e0a160
-// hclRuntimeConversionInfo::SlotConversion::staticClass   hclruntimeconversioninforeflection.cpp:87
-namespace f4m_141e0a170 {
-extern unsigned char hclRuntimeConversionInfoSlotConversionClass_f[];
-
-void* hclRuntimeConversionInfo_SlotConversion_staticClass()
-{
-    return hclRuntimeConversionInfoSlotConversionClass_f;
-}
-}   // namespace f4m_141e0a170
-
-// @f4 0x141e0a170
-// hclRuntimeConversionInfo::ElementConversion::staticClass   hclruntimeconversioninforeflection.cpp:134
-namespace f4m_141e0a180 {
-extern unsigned char hclRuntimeConversionInfoElementConversionClass_f[];
-
-void* hclRuntimeConversionInfo_ElementConversion_staticClass()
-{
-    return hclRuntimeConversionInfoElementConversionClass_f;
-}
-}   // namespace f4m_141e0a180
-
 // @f4 0x141e0a180
 // cleanupLoadedObjecthclRuntimeConversionInfoSlotConversion   hclruntimeconversioninforeflection.cpp:94
 namespace f4m_141e0a190 {

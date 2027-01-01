@@ -4,6 +4,7 @@ class __declspec(dllexport) BSDistantObjectInstanceDataBlock;
 
 #include "bsmain/bsdistantobjectinstancedatablock.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<BSDistantObjectInstanceDataBlock::Instance>(NiBinaryStream &, BSDistantObjectInstanceDataBlock::Instance *, unsigned int);

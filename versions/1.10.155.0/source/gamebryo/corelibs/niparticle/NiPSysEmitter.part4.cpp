@@ -3,73 +3,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c62c80
-// NiPSysEmitter::CopyMembers   nipsysemitter.cpp:187
-namespace f4m_141c62c90 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x34];
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
-};
-
-struct Arg1
-{
-	char pad00[0x34];
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
-};
-
-void NiPSysModifier_CopyMembers();
-
-void NiPSysEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_CopyMembers();
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	apArg1->u50 = apThis->u50;
-	apArg1->u54 = apThis->u54;
-	apArg1->u58 = apThis->u58;
-	apArg1->u5c = apThis->u5c;
-	apArg1->u64 = apThis->u64;
-	apArg1->u68 = apThis->u68;
-	unsigned int v0 = apThis->u60;
-	apArg1->u60 = v0;
-}
-}   // namespace f4m_141c62c90
-
 // @f4 0x141c62d00
 // NiPSysEmitter::LoadBinary   nipsysemitter.cpp:208
 namespace f4m_141c62d10 {
@@ -145,18 +78,6 @@ void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream* stream)
 	StreamRead(stream, &self->lifeSpanVar, 4);
 }
 }   // namespace f4m_141c62d10
-
-// @f4 0x141c62e80
-// NiPSysEmitter::LinkObject   nipsysemitter.cpp:228
-namespace f4m_141c62e90 {
-void NiPSysModifier_LinkObject();
-
-void NiPSysEmitter_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c62e90
 
 // @f4 0x141c62ea0
 // NiPSysEmitter::SaveBinary   nipsysemitter.cpp:238

@@ -223,51 +223,6 @@ bool BSGraphics_Renderer_CanTextureDegrade(const void *unused, const void *objec
 }
 }   // namespace f4m_141d363a0
 
-// @f4 0x141d363d0
-// BSGraphics::Renderer::SetDegradesEnabled   bsgraphicsrenderer_resources.cpp:94
-namespace f4m_141d363e0 {
-extern uint8_t BSGraphics_bEnableDegrades;
-
-struct Object_141d363e0
-{
-    void BSGraphics_Renderer_SetDegradesEnabled(uint8_t value);
-};
-
-// Sets the global value.
-void Object_141d363e0::BSGraphics_Renderer_SetDegradesEnabled(uint8_t value)
-{
-    BSGraphics_bEnableDegrades = value;
-}
-}   // namespace f4m_141d363e0
-
-// @f4 0x141d363e0
-// BSGraphics::Renderer::TextureUpgrade   bsgraphicsrenderer_resources.cpp:1288
-namespace f4m_141d363f0 {
-// An object with a byte flag at +0x3e.
-struct FlaggedObject_141d363f0
-{
-	void* m_unk00;           // 00
-	void* m_unk08;           // 08
-	void* m_unk10;           // 10
-	void* m_unk18;           // 18
-	void* m_unk20;           // 20
-	void* m_unk28;           // 28
-	void* m_unk30;           // 30
-	unsigned int m_unk38;    // 38
-	unsigned short m_unk3C;  // 3c
-	bool m_flag;             // 3e
-};
-
-// Callback: hands the object back through the fifth argument, sets its flag from the third, and reports success.
-bool BSGraphics_Renderer_TextureUpgrade(void* a_context, FlaggedObject_141d363f0* a_object, bool a_flag, void* a_unused,
-	FlaggedObject_141d363f0** a_result)
-{
-	*a_result = a_object;
-	a_object->m_flag = a_flag;
-	return true;
-}
-}   // namespace f4m_141d363f0
-
 // @f4 0x141d36400
 // BSGraphics::Renderer::StreamingTextureUpgrade   bsgraphicsrenderer_resources.cpp:1233
 namespace f4m_141d36410 {
@@ -349,39 +304,6 @@ bool BSGraphics::Renderer::StreamingTextureUpgrade(Texture *apTexture, unsigned 
   return bUpgraded;
 }
 }   // namespace f4m_141d36410
-
-// @f4 0x141d36570
-// BSGraphics::Renderer::FinishStreamingTextureUpgrade   bsgraphicsrenderer_resources.cpp:1282
-namespace f4m_141d36580 {
-// Does nothing (an empty override or callback).
-void BSGraphics_Renderer_FinishStreamingTextureUpgrade()
-{
-}
-}   // namespace f4m_141d36580
-
-// @f4 0x141d36580
-// BSGraphics::Renderer::TextureDegrade   bsgraphicsrenderer_resources.cpp:1218
-namespace f4m_141d36590 {
-extern "C" void* BSGraphics_pData;
-extern "C" void BSD3DResourceCreator_AddDeferredTextureCopy(void* self, void* a, uint32_t b, uint32_t c);
-
-struct Obj_141d36590 {
-    uint8_t unk00[0x3D];
-    uint8_t unk3D;
-    uint8_t unk3E;
-    uint8_t unk3F;
-};
-
-extern "C" Obj_141d36590* BSGraphics_Renderer_TextureDegrade(Obj_141d36590* self, Obj_141d36590* obj, uint32_t value)
-{
-    if (obj->unk3D < value && (obj->unk3F & 1) && !(obj->unk3F & 2)) {
-        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(BSGraphics_pData) + 8);
-        BSD3DResourceCreator_AddDeferredTextureCopy(p, obj, value, 0);
-        obj->unk3F &= 2;
-    }
-    return obj;
-}
-}   // namespace f4m_141d36590
 
 // @f4 0x141d365d0
 // BSGraphics::BitsPerPixel   bsgraphicsrenderer_resources.cpp:106
@@ -572,24 +494,6 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
 }
 }
 }   // namespace f4m_141d366d0
-
-// @f4 0x141d367f0
-// BSGraphics::GetChunkSizes   bsgraphicsrenderer_resources.cpp:317
-namespace f4m_141d36800 {
-struct FUN_141d36800_Entry
-{
-    uint8_t  unk00[0xc];
-    uint32_t value; // 0x0c
-    uint8_t  unk10[8];
-};
-
-// Reasoned: gathers the value of each entry.
-void BSGraphics_GetChunkSizes(uint32_t* out, const FUN_141d36800_Entry* entries, uint32_t count)
-{
-    for (uint32_t i = 0; i < count; ++i)
-        out[i] = entries[i].value;
-}
-}   // namespace f4m_141d36800
 
 // @f4 0x141d36820
 // BSGraphics::CanDegrade   bsgraphicsrenderer_resources.cpp:327

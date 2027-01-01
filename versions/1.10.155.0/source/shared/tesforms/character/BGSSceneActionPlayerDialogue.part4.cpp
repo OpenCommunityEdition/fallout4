@@ -7,48 +7,6 @@
 #include "Setting.h"
 #include <stdint.h>
 
-// @f4 0x1402c4160
-// BGSSceneActionPlayerDialogue::BGSSceneActionPlayerDialogue   bgssceneactionplayerdialogue.cpp:60
-namespace f4m_1402c4170 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x88];
-	volatile unsigned int u90;
-	char pad94[0x4];
-	volatile unsigned __int64 u98;
-	volatile unsigned __int64 ua0;
-	volatile unsigned __int64 ua8;
-	volatile unsigned __int64 ub0;
-	volatile unsigned __int64 ub8;
-	volatile unsigned __int64 uc0;
-	volatile unsigned __int64 uc8;
-	volatile unsigned __int64 ud0;
-	volatile unsigned __int64 ud8;
-	volatile unsigned int ue0;
-};
-void BGSSceneActionConversationBase_ctor(Object* apThis);
-extern void* DAT_142c6ba68[];
-
-Object* BGSSceneActionPlayerDialogue_ctor(Object* apThis)
-{
-	BGSSceneActionConversationBase_ctor(apThis);
-	apThis->u90 = 0xffffffff;
-	apThis->ue0 = 4;
-	apThis->pVtable = DAT_142c6ba68;
-	apThis->ud8 = 0;
-	apThis->u98 = 0;
-	apThis->ub8 = 0;
-	apThis->ua0 = 0;
-	apThis->uc0 = 0;
-	apThis->ua8 = 0;
-	apThis->uc8 = 0;
-	apThis->ub0 = 0;
-	apThis->ud0 = 0;
-	return apThis;
-}
-}   // namespace f4m_1402c4170
-
 // @f4 0x1402c41e0
 // BGSSceneActionPlayerDialogue::Load   bgssceneactionplayerdialogue.cpp:75
 namespace f4m_1402c41f0 {
@@ -250,98 +208,6 @@ void BGSSceneActionPlayerDialogue::InitItem(BGSScene* scene)
 }
 }   // namespace f4m_1402c4380
 
-// @f4 0x1402c4490
-// BGSSceneActionPlayerDialogue::Copy   bgssceneactionplayerdialogue.cpp:912
-namespace f4m_1402c44a0 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0x90];
-	unsigned int u90;
-	char pad94[0x4];
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
-	unsigned __int64 ua8;
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-	unsigned __int64 uc0;
-	unsigned __int64 uc8;
-	unsigned __int64 ud0;
-};
-
-struct Object
-{
-	char pad00[0x90];
-	unsigned int u90;
-	char pad94[0x4];
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
-	unsigned __int64 ua8;
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-	unsigned __int64 uc0;
-	unsigned __int64 uc8;
-	unsigned __int64 ud0;
-};
-
-void BGSSceneActionConversationBase_Copy();
-
-void BGSSceneActionPlayerDialogue_Copy(Object* apThis, Arg1* apArg1)
-{
-	BGSSceneActionConversationBase_Copy();
-	apThis->u90 = apArg1->u90;
-	apThis->u98 = apArg1->u98;
-	apThis->ub8 = apArg1->ub8;
-	apThis->ua0 = apArg1->ua0;
-	apThis->uc0 = apArg1->uc0;
-	apThis->ua8 = apArg1->ua8;
-	apThis->uc8 = apArg1->uc8;
-	apThis->ub0 = apArg1->ub0;
-	unsigned __int64 v0 = apArg1->ud0;
-	apThis->ud0 = v0;
-}
-}   // namespace f4m_1402c44a0
-
-// @f4 0x1402c4650
-// BGSSceneActionPlayerDialogue::GetActionType   bgssceneactionplayerdialogue.cpp:906
-namespace f4m_1402c4660 {
-class BGSSceneActionPlayerDialogue;
-
-unsigned int BGSSceneActionPlayerDialogue_GetActionType(const BGSSceneActionPlayerDialogue*)
-{
-    return 0x3u;
-}
-}   // namespace f4m_1402c4660
-
-// @f4 0x1402c4660
-// BGSSceneActionPlayerDialogue::SetInput   bgssceneactionplayerdialogue.cpp:897
-namespace f4m_1402c4670 {
-struct Type_145aa4388;
-struct Object;
-
-struct Type_145aa4388
-{
-	char pad00[0xd3c];
-	unsigned int ud3c;
-};
-
-struct Object
-{
-	char pad00[0xe0];
-	unsigned int ue0;
-};
-
-extern Type_145aa4388* pPlayer;
-
-void BGSSceneActionPlayerDialogue_SetInput(Object* apThis)
-{
-	Type_145aa4388* v0 = pPlayer;
-	apThis->ue0 = pPlayer->ud3c;
-}
-}   // namespace f4m_1402c4670
-
 // @f4 0x1402c5cb0
 // BGSSceneActionPlayerDialogue::ResetSpeechChallengeInfo   bgssceneactionplayerdialogue.cpp:1060
 namespace f4m_1402c5cc0 {
@@ -438,56 +304,6 @@ void BGSSceneActionPlayerDialogue_LoadGame(TopicLoadData_1402c5d00* data, void* 
     return BGSSceneAction_LoadGame(data, second, reader);
 }
 }   // namespace f4m_1402c5d00
-
-// @f4 0x1402c5d70
-// BGSSceneActionPlayerDialogue::SaveGame   bgssceneactionplayerdialogue.cpp:861
-namespace f4m_1402c5d80 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xd8];
-	unsigned __int64 ud8;
-};
-
-void BGSSaveGameBuffer_SaveFormID(unsigned __int64, unsigned __int64, unsigned int);
-void BGSSceneAction_SaveGame(Object*, unsigned __int64);
-
-void BGSSceneActionPlayerDialogue_SaveGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	BGSSaveGameBuffer_SaveFormID(auiArg1, apThis->ud8, 0);
-	BGSSceneAction_SaveGame(apThis, auiArg1);
-}
-}   // namespace f4m_1402c5d80
-
-// @f4 0x1402c5db0
-// BGSSceneActionPlayerDialogue::Revert   bgssceneactionplayerdialogue.cpp:869
-namespace f4m_1402c5dc0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned int u10;
-	char pad14[0x74];
-	unsigned __int64 u88;
-	char pad90[0x48];
-	unsigned __int64 ud8;
-	unsigned int ue0;
-};
-
-unsigned __int64 BGSSceneAction_Revert();
-
-void BGSSceneActionPlayerDialogue_Revert(Object* apThis)
-{
-	apThis->u10 = apThis->u10 & 0xfdffbfff;
-	apThis->ud8 = 0;
-	unsigned __int64 r0 = BGSSceneAction_Revert();
-	unsigned __int64 v0 = r0;
-	apThis->ue0 = 4;
-	apThis->u88 = 0;
-}
-}   // namespace f4m_1402c5dc0
 
 // @f4 0x1402c5e90
 // BGSSceneActionPlayerDialogue::DisplaySpeechChallenge   bgssceneactionplayerdialogue.cpp:1001
@@ -848,21 +664,6 @@ float BGSSceneActionPlayerDialogue_GetActionPercentDone(uint8_t* self, uint8_t* 
 }
 }   // namespace f4m_1402c63c0
 
-// @f4 0x1402c6420
-// BGSSceneActionPlayerDialogue::ResetSpeechChallengeTopicInfosFunctor::operator()   bgssceneactionplayerdialogue.cpp:1070
-namespace f4m_1402c6430 {
-void TESTopic_ResetChallengeInfos(void*, void*);
-
-int BGSSceneActionPlayerDialogue_ResetSpeechChallengeTopicInfosFunctor_op_call(void* apArg1, void* apArg2)
-{
-    if (apArg2 != 0)
-    {
-        TESTopic_ResetChallengeInfos(apArg2, apArg2);
-    }
-    return 1;
-}
-}   // namespace f4m_1402c6430
-
 // @f4 0x1402c6510
 // EvaluateSpeechChallengeText   bgssceneactionplayerdialogue.cpp:928
 namespace f4m_1402c6520 {
@@ -1076,51 +877,6 @@ void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionTyp
 }
 }   // namespace f4m_1402c6520
 
-// @f4 0x1402c6790
-// <lambda_28e909818ec69cb4ea64ed466c7b775d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402c67a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_28e90981_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402c67a0
-
-// @f4 0x1402c68f0
-// <lambda_eb1c0c0aecc5e7de88cdcf5ef6f5e039>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402c6900 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_eb1c0c0a_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1402c6900
-
-// @f4 0x1402c6910
-// <lambda_eb1c0c0aecc5e7de88cdcf5ef6f5e039>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402c6920 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_eb1c0c0a(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1402c6920
-
 // @f4 0x1402c6a30
 // BGSSceneActionConversationBase::ForEachResponseTopic<BGSSceneActionPlayerDialogue::ResetSpeechChallengeTopicInfosFunctor>   bgssceneactionconversationbase.h:100
 namespace f4m_1402c6a40 {
@@ -1211,85 +967,3 @@ void InitIdentityMatrix_1429c0280()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429c0280
-
-// @f4 0x1429c02f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429c0300 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429c0300
-
-// @f4 0x1429c0350
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429c0360 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429c0360
-
-// @f4 0x1429c0390
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429c03a0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c03a0
-
-// @f4 0x1429c03f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429c0400 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e2b24;
-extern "C" float DAT_1458e2b28;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e2b24 = v;
-    DAT_1458e2b28 = v;
-}
-}   // namespace f4m_1429c0400
-
-// @f4 0x1429c0420
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429c0430 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e2b14;
-extern "C" float DAT_1458e2b18;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e2b14 = v;
-    DAT_1458e2b18 = v;
-}
-}   // namespace f4m_1429c0430
-
-// @f4 0x142b622a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b622b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b622b0

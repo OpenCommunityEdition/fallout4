@@ -9,47 +9,6 @@
 #include <windows.h>
 #include <cstdint>
 
-// @f4 0x141f96f70
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_141f96f80 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_141f96f80
-
-// @f4 0x141f96f90
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141f96fa0 {
-extern __m128 hkMath_hkSse_floatThree;
-extern __m128 hkMath_hkSse_floatHalf;
-
-__m128 hkMath_quadReciprocalSquareRoot(const __m128& r)
-{
-    __m128 e = _mm_rsqrt_ps(r);
-    __m128 he = _mm_mul_ps(r, e);
-    he = _mm_mul_ps(he, e);
-    __m128 ree = _mm_sub_ps(hkMath_hkSse_floatThree, he);
-    __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
-    return _mm_mul_ps(ree, scaledE);
-}
-}   // namespace f4m_141f96fa0
-
-// @f4 0x141f96fc0
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_141f96fd0 {
-// src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
-
-__m128 hkMath_quadFabs(const __m128& v)
-{
-    const __m128i shifted = _mm_slli_epi32(_mm_castps_si128(v), 1);
-    return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
-}
-}   // namespace f4m_141f96fd0
-
 // @f4 0x141f96fe0
 // hknpVehicleInstance::WheelInfo::init   hknpvehicleinstance.cpp:63
 namespace f4m_141f96ff0 {
@@ -429,76 +388,6 @@ void hknpVehicleInstance::init() {
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
-
-// @f4 0x141f97b60
-// hknpVehicleInstance::onActionAdded   hknpvehicleinstance.cpp:1112
-namespace f4m_141f97b70 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hknpVehicleWheelCollide
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038(uint64_t value);
-};
-
-struct hknpVehicleInstance
-{
-    uint8_t unknown000[0x68];
-    hknpVehicleWheelCollide* m_wheelCollide;
-};
-
-struct hknpActionManager
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-void hknpVehicleInstance_onActionAdded(hknpVehicleInstance* object, hknpActionManager* manager)
-{
-    hknpVehicleWheelCollide* collide = object->m_wheelCollide;
-    uint64_t value = manager->unknown010;
-    collide->unknown038(value);
-}
-}   // namespace f4m_141f97b70
-
-// @f4 0x141f97b80
-// hknpVehicleInstance::onActionRemoved   hknpvehicleinstance.cpp:1117
-namespace f4m_141f97b90 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x68];
-    Object2* m68; // +0x68
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-};
-
-
-void hknpVehicleInstance_onActionRemoved(Object* apArg1)
-{
-    apArg1->m68->vf8();
-}
-}   // namespace f4m_141f97b90
 
 // @f4 0x141f97ba0
 // hknpVehicleInstance::updateBeforeCollisionDetection   hknpvehicleinstance.cpp:194
@@ -901,24 +790,6 @@ void hknpVehicleInstance::applyForcesFromStep(StepResults& stepResults)
 }
 }   // namespace f4m_141f97f70
 
-// @f4 0x141f98330
-// hknpVehicleInstance::calcRPM   hknpvehicleinstance.cpp:1093
-namespace f4m_141f98340 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xfc];
-    float mfc; // +0xfc
-};
-
-
-float hknpVehicleInstance_calcRPM(Object* apArg1)
-{
-    return apArg1->mfc;
-}
-}   // namespace f4m_141f98340
-
 // @f4 0x141f98340
 // hknpVehicleInstance::calcKMPH   hknpvehicleinstance.cpp:1098
 #pragma push_macro("hkSse_floatHalf")
@@ -1291,45 +1162,6 @@ void hknpVehicleInstance::hknpVehicleInstance_simulateVehicle(
 }
 }   // namespace f4m_141f98860
 
-// @f4 0x141f98d30
-// hknpVehicleInstance::updateDriverInput   hknpvehicleinstance.cpp:269
-namespace f4m_141f98d40 {
-typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-void hknpVehicleInstance_updateDriverInput(int64_t argument1,uint64_t argument2,int64_t argument3)
-{
-  *(uint8_t *)(argument3 + 0xd) = *(uint8_t *)(argument1 + 0xf4);
-  ((Callback5V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x30) + 0x20)))((uint64_t)(*(int64_t **)(argument1 + 0x30)), (uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0xd8)), (uint64_t)(argument3))
-  ;
-  *(uint8_t *)(argument1 + 0xf4) = *(uint8_t *)(argument3 + 0xd);
-  return;
-}
-}   // namespace f4m_141f98d40
-
-// @f4 0x141f98f10
-// hknpVehicleInstance::updateTransmission   hknpvehicleinstance.cpp:302
-namespace f4m_141f98f20 {
-typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
-
-void hknpVehicleInstance_updateTransmission(int64_t argument1,uint64_t argument2,int64_t argument3)
-{
-  uint8_t value1;
-
-  value1 = *(uint8_t *)(*(int64_t *)(argument1 + 0x28) + 0x20);
-  *(uint8_t *)(argument3 + 0x10) = value1;
-  *(uint8_t *)(argument3 + 0x11) = *(uint8_t *)(argument1 + 0x118);
-  *(uint8_t *)(argument3 + 0x12) = *(uint8_t *)(argument1 + 0x119);
-  *(uint8_t *)(argument3 + 0x13) = *(uint8_t *)(argument1 + 0x11a);
-  *(uint32_t *)(argument3 + 0x14) = *(uint32_t *)(argument1 + 0x11c);
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x48) + 0x20)))((uint64_t)(*(int64_t **)(argument1 + 0x48)), (uint64_t)(value1), (uint64_t)(argument1), (uint64_t)(argument3));
-  *(uint8_t *)(argument1 + 0x118) = *(uint8_t *)(argument3 + 0x11);
-  *(uint8_t *)(argument1 + 0x119) = *(uint8_t *)(argument3 + 0x12);
-  *(uint8_t *)(argument1 + 0x11a) = *(uint8_t *)(argument3 + 0x13);
-  *(uint32_t *)(argument1 + 0x11c) = *(uint32_t *)(argument3 + 0x14);
-  return;
-}
-}   // namespace f4m_141f98f20
-
 // @f4 0x141f98fa0
 // hknpVehicleInstance::updateEngine   hknpvehicleinstance.cpp:320
 namespace f4m_141f98fb0 {
@@ -1505,43 +1337,6 @@ void hknpVehicleInstance::updateBrake(float dt, const hknpVehicleDriverInput::Fi
     m_handbrakeTime = brakingOutput.m_handbrakeTime;
 }
 }   // namespace f4m_141f99020
-
-// @f4 0x141f99160
-// hknpVehicleInstance::updateSuspension   hknpvehicleinstance.cpp:361
-namespace f4m_141f99170 {
-struct Handler_141f99170 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Handle(float time, void* owner, void* context, void* value);
-};
-
-// Passes the call on to the handler at +0x58 (its fifth virtual function) with the time, the object, the context and
-// the value the holder points to.
-void hknpVehicleInstance_updateSuspension(char* object, float time, void* context, void* const* holder)
-{
-    (*reinterpret_cast<Handler_141f99170**>(object + 0x58))->Handle(time, object, context, *holder);
-}
-}   // namespace f4m_141f99170
-
-// @f4 0x141f99190
-// hknpVehicleInstance::updateAerodynamics   hknpvehicleinstance.cpp:369
-namespace f4m_141f991a0 {
-struct Handler_141f991a0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Handle(float time, void* owner, void* context);
-};
-
-// Passes the call on to the handler at +0x60 (its fifth virtual function) with the time, the object and the context.
-void hknpVehicleInstance_updateAerodynamics(char* object, float time, void* context)
-{
-    (*reinterpret_cast<Handler_141f991a0**>(object + 0x60))->Handle(time, object, context);
-}
-}   // namespace f4m_141f991a0
 
 // @f4 0x141f99350
 // hknpVehicleInstance::prepareAxleParams   hknpvehicleinstance.cpp:518

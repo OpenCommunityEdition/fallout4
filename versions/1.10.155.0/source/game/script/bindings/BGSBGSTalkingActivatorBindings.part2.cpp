@@ -6,19 +6,6 @@
 #include <utility>
 #include <intrin.h>
 
-// @f4 0x1413b84a0
-// GameScript::BindBGSTalkingActivatorTypeToScript   bgsbgstalkingactivatorbindings.cpp:18
-namespace f4m_1413b84b0 {
-// src: STRING "TalkingActivator" (the script object type name it passes); reasoned name. It forwards the type id 0x1C and
-// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSTalkingActivatorTypeToScript(void** owner)
-{
-    void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x1C, "TalkingActivator");
-}
-}   // namespace f4m_1413b84b0
-
 // @f4 0x142ad8240
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad8250 {

@@ -7,10 +7,13 @@ class __declspec(dllexport) hkbWorld;
 
 #include "havok/behavior/utilities/utils/hkbprojectassetmanager.h"
 #include "havok/behavior/utilities/utils/hkbscriptassetloader.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstoragestringmap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
@@ -28,6 +31,7 @@ class __declspec(dllexport) hkbWorld;
 #include "havok/source/behavior/behavior/utils/hkbutils.h"
 #endif
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hkbProjectAssetManager::AnimationBindingSetInfo * hkPointerMap<hkbAnimationBindingSet const *, hkbProjectAssetManager::AnimationBindingSetInfo *, hkContainerHeapAllocator>::LoadCast<hkbProjectAssetManager::AnimationBindingSetInfo *>(unsigned __int64);
 template hkbAnimationBindingSet const * hkPointerMap<hkbAnimationBindingSet const *, hkbProjectAssetManager::AnimationBindingSetInfo *, hkContainerHeapAllocator>::LoadCast<hkbAnimationBindingSet const *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkbAnimationBindingSet const *, hkbProjectAssetManager::AnimationBindingSetInfo *, hkContainerHeapAllocator>::StoreCast<hkbProjectAssetManager::AnimationBindingSetInfo *>(hkbProjectAssetManager::AnimationBindingSetInfo *);
@@ -125,7 +129,6 @@ template hkbAssetLoader * hkRefPtr<hkbAssetLoader>::val() const;
 template hkbScriptAssetLoader * hkRefPtr<hkbScriptAssetLoader>::val() const;
 
 #ifdef BETAVERSION
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::hkArray();
 template hkPointerMap<void *, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::~hkArray();

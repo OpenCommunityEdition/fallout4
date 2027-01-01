@@ -5,28 +5,6 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 
-// @f4 0x140a27680
-// HUDDirectionalHitIndicatorDataModel::ProcessEvent   huddirectionalhitindicatordatamodel.cpp:48
-namespace f4m_140a27690 {
-class ForwardedItem;
-
-// src: reasoned name. An object with a collection at +0x58.
-struct CollectionAt58 {
-    char unk00[0x58];
-    char collection[1];  // 58
-};
-
-void HUDModes_OnHUDModesChanged(void* collection, ForwardedItem* item);  // adds the item to the collection
-
-// src: reasoned name (one instance of a handler template). Adds the held item to the collection at +0x58 and
-// returns 0.
-uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(CollectionAt58* object, ForwardedItem** item)
-{
-    HUDModes_OnHUDModesChanged(object->collection, *item);
-    return 0;
-}
-}   // namespace f4m_140a27690
-
 // @f4 0x140a276a0
 // HUDDirectionalHitIndicatorDataModel::ProcessEvent   huddirectionalhitindicatordatamodel.cpp:57
 namespace f4m_140a276b0 {
@@ -157,65 +135,6 @@ BSEventNotifyControl HUDDirectionalHitIndicatorDataModel::ProcessEvent(const TES
 }
 }   // namespace f4m_140a276b0
 
-// @f4 0x140a279b0
-// <lambda_17da203d9796c047817f4bb741426d59>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a279c0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_17da203d_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a279c0
-
-// @f4 0x140a27b10
-// <lambda_01f36e3c289d249dd18f84288cda1170>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a27b20 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_01f36e3c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140a27b20
-
-// @f4 0x140a27b30
-// <lambda_01f36e3c289d249dd18f84288cda1170>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a27b40 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_01f36e3c(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140a27b40
-
 // @f4 0x140a27f90
 // BSTArray<HUDDirectionalHitIndicatorData,BSTArrayHeapAllocator>::CopyTo<HUDDirectionalHitIndicatorData,BSTArrayHeapAllocator>   bstarray.inl:166
 namespace f4m_140a27fa0 {
@@ -342,70 +261,3 @@ void InitIdentityMatrix_142a798c0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a798c0
-
-// @f4 0x142a79920
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a79930 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_3;
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a79930
-
-// @f4 0x142a79980
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a79990 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a79990
-
-// @f4 0x142a79a60
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a79a70 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a60e64;
-extern float DAT_145a60e68;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a60e64 = fBS2HkScaleSC_f;
-	DAT_145a60e68 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a79a70
-
-// @f4 0x142a79a90
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a79aa0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a60e54;
-extern float DAT_145a60e58;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a60e54 = fHk2BSScaleSC;
-	DAT_145a60e58 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a79aa0
-
-// @f4 0x142bc8810
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bc8820 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bc8820

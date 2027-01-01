@@ -659,50 +659,6 @@ unsigned int ReadFromBuffer_f(unsigned __int64 auiArg0, Arg1* apArg1, unsigned _
 }
 }   // namespace f4m_140193150
 
-// @f4 0x140193400
-// <lambda_e7c8f72a0deffc55adec06036104642f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140193410 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e7c8f72a_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140193410
-
-// @f4 0x140193550
-// <lambda_37513625fb3207750a0e03ad25c18d9c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140193560 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_37513625_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140193560
-
-// @f4 0x140193570
-// <lambda_37513625fb3207750a0e03ad25c18d9c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140193580 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_37513625(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140193580
-
 // @f4 0x1401936b0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acquire<vo   bsresourceentrycache.h:415
 namespace f4m_1401936c0 {
@@ -1216,40 +1172,6 @@ C_140194d10::C_140194d10()
 }
 }   // namespace f4m_140194d10
 
-// @f4 0x140194e40
-// BSResource::LooseFileLocation::LooseFileLocation   bsresourceloosefiles.h:41
-namespace f4m_140194e50 {
-// A resource location that names a loose file on disk: the vtable, a flag,
-// the file name string and two trailing fields.  src: RTTI
-// (??_7LooseFileLocation@BSResource@@6B@)
-struct LooseFileLocation
-{
-    void* vtable;       // 0x00
-    uint8_t flag08;     // 0x08
-    uint8_t pad09[7];
-    void* name;         // 0x10 (BSFixedString)
-    uint32_t flags18;   // 0x18
-    uint8_t flag1c;     // 0x1c
-};
-
-extern "C" void* DAT_142c5bbd8[];  // src: RTTI - LooseFileLocation vtable
-
-// Constructs a BSFixedString from a character string.
-// src: symbol (??0BSFixedString@@QEAA@PEBD@Z)
-extern "C" void BSFixedString_ctor_3(void* string, const char* text);
-
-// Builds a loose-file location for the given path.
-extern "C" void* BSResource_LooseFileLocation_ctor(LooseFileLocation* self, const char* path)
-{
-    self->flag08 = 0;
-    self->vtable = DAT_142c5bbd8;
-    BSFixedString_ctor_3(&self->name, path);
-    self->flags18 = 0x10000;
-    self->flag1c = 0;
-    return self;
-}
-}   // namespace f4m_140194e50
-
 // @f4 0x140194e80
 // `anonymous namespace'::NameContext::NameContext   bgsgrassmanager.cpp:80
 namespace f4m_140194e90 {
@@ -1579,156 +1501,6 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl(void* a_map, const Key* a_key)
     return result;
 }
 }   // namespace f4m_1401960b0
-
-// @f4 0x140196580
-// BSGeometry::AttachProperty   bsgeometry.h:121
-namespace f4m_140196590 {
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
-
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-
-class BSGeometry;
-
-// src: PDB 1.10.155 (class names and base classes)
-class NiProperty : public NiRefObject
-{
-};
-
-class NiShadeProperty : public NiProperty
-{
-public:
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    // src: PDB 1.10.155 (virtual function name, vtable slot 42)
-    virtual bool SetupGeometry(BSGeometry*);
-};
-
-class BSGeometry
-{
-public:
-    void AttachProperty(NiShadeProperty* apProp);
-
-    uint8_t unknown000[0x130];
-    NiPointer<NiProperty> spProperties[2];   // src: PDB 1.10.155 (member name and type)
-};
-
-// src: PC_PDB_2019 0x140196590 (function name)
-// src: PDB 1.10.155 (parameter name)
-void BSGeometry::AttachProperty(NiShadeProperty* apProp)
-{
-    if (apProp != NULL)
-    {
-        apProp->SetupGeometry(this);
-    }
-    spProperties[1] = apProp;
-}
-}   // namespace f4m_140196590
 
 // @f4 0x140196890
 // BSTObjectArena<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> *,BSTObjectArenaScrapAlloc,128>::ClearFront   bstobjectarena.h:346
@@ -2065,48 +1837,6 @@ void BSLightingShaderProperty_SetDiffuseTexture(RefHolder_140198980* holder, Ref
 }
 }   // namespace f4m_140198980
 
-// @f4 0x1401989a0
-// BSLightingShaderProperty::SetEmitColor   bslightingshaderproperty.h:576
-namespace f4m_1401989b0 {
-// An object with a position pointer at +0xb8.  src: reasoned name
-struct Object {
-    char unknown000[0xb8];
-    NiPoint3* position;
-
-    void BSLightingShaderProperty_SetEmitColor(const NiPoint3* value);
-};
-
-// Copies the value into the position.
-void Object::BSLightingShaderProperty_SetEmitColor(const NiPoint3* value)
-{
-    *position = *value;
-}
-}   // namespace f4m_1401989b0
-
-// @f4 0x140198a90
-// BSMultiStreamInstanceTriShape::ShowGroup   bsmultistreaminstancetrishape.h:145
-namespace f4m_140198aa0 {
-void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
-    if (!(value2 == 0)) {
-        *reinterpret_cast<uint8_t*>(value2 + 0x51) = static_cast<uint8_t>(static_cast<uint8_t>(arg3) == 0);
-    }
-}
-}   // namespace f4m_140198aa0
-
-// @f4 0x1429ae360
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429ae370 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429ae370
-
 // @f4 0x1429ae370
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_1429ae380 {
@@ -2185,16 +1915,6 @@ void init_fGrassStartFadeDistance()
     atexit_f(destroy_fGrassStartFadeDistance);
 }
 }   // namespace f4m_1429ae780
-
-// @f4 0x142b58f80
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b58f90 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_9()
-{
-}
-}   // namespace f4m_142b58f90
 
 // @f4 0x142b58f90
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

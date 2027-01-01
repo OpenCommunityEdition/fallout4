@@ -392,80 +392,6 @@ int hkStringBuf::lastIndexOf(const char* needle, int startIndex, int endIndex) c
 }
 }   // namespace f4m_14175bd90
 
-// @f4 0x14175bdf0
-// hkStringBuf::compareTo   hkstringbuf.cpp:175
-namespace f4m_14175be00 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void hkString_strCmp(void*);
-
-void hkStringBuf_compareTo(Object* apArg1)
-{
-    hkString_strCmp(apArg1->m0);
-}
-}   // namespace f4m_14175be00
-
-// @f4 0x14175be00
-// hkStringBuf::compareToIgnoreCase   hkstringbuf.cpp:180
-namespace f4m_14175be10 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void hkString_strCasecmp(void*);
-
-void hkStringBuf_compareToIgnoreCase(Object* apArg1)
-{
-    hkString_strCasecmp(apArg1->m0);
-}
-}   // namespace f4m_14175be10
-
-// @f4 0x14175be10
-// hkStringBuf::operator<   hkstringbuf.cpp:185
-namespace f4m_14175be20 {
-class hkBool {
-public:
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
-namespace hkString {
-int strCmp(const char* a, const char* b);
-}
-
-class hkStringBuf {
-public:
-    const char* cString() const { return m_string; }
-    hkBool operator<(const char* other) const;
-    char* m_string;   // 00 (hkInplaceArray<char,128> data)
-};
-
-// src: PC_PDB_2019 0x14175be20
-hkBool hkStringBuf::operator<(const char* other) const {
-    return hkString::strCmp(cString(), other) < 0;
-}
-}   // namespace f4m_14175be20
-
-// @f4 0x14175be40
-// hkStringBuf::operator==   hkstringbuf.cpp:190
-namespace f4m_14175be50 {
-int hkStringBuf_compareTo(const void* apThis, const char* apOther);
-
-// src: PC_PDB_2019 0x14175be50
-unsigned int hkStringBuf_op_equals(const void* apThis, const char* apOther)
-{
-    return hkStringBuf_compareTo(apThis, apOther) == 0;
-}
-}   // namespace f4m_14175be50
-
 // @f4 0x14175be60
 // hkStringBuf::startsWith   hkstringbuf.cpp:195
 namespace f4m_14175be70 {
@@ -903,20 +829,6 @@ void* hkStringBuf_op_add(Context_14175c4a0* self, const void* key)
 }
 }   // namespace f4m_14175c4a0
 
-// @f4 0x14175c620
-// hkStringBuf::setJoin   hkstringbuf.cpp:377
-namespace f4m_14175c630 {
-extern void hkStringBuf_clear(void);
-extern void hkStringBuf_appendJoin(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-uint64_t hkStringBuf_setJoin(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6,uint64_t argument7)
-{
-  hkStringBuf_clear();
-  hkStringBuf_appendJoin((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6), (uint64_t)(argument7));
-  return argument1;
-}
-}   // namespace f4m_14175c630
-
 // @f4 0x14175c6a0
 // hkStringBuf::chompStart   hkstringbuf.cpp:384
 namespace f4m_14175c6b0 {
@@ -1211,89 +1123,6 @@ void hkStringBuf_append(int64_t *argument1,int64_t argument2,int argument3)
 }
 }   // namespace f4m_14175c850
 
-// @f4 0x14175c8d0
-// hkStringBuf::insert   hkstringbuf.cpp:444
-namespace f4m_14175c8e0 {
-extern uint8_t hkContainerTempAllocator_s_alloc;
-uint32_t hkString_strLen(const void*);
-void hkArrayBase_insertAt(void*,const void*,uint32_t,const void*,uint32_t);
-
-void hkStringBuf_insert(void* a, int b, void* c, int d)
-{
-    if (c == 0)
-        return;
-
-    int value = d;
-    if (value < 0)
-        value = hkString_strLen((const void*)c);
-
-    hkArrayBase_insertAt(a, (const void*)&hkContainerTempAllocator_s_alloc, b, (const void*)c, value);
-}
-}   // namespace f4m_14175c8e0
-
-// @f4 0x14175c930
-// hkStringBuf::pathBasename   hkstringbuf.cpp:456
-namespace f4m_14175c940 {
-struct Parser_14175ccf0;
-int hkStringBuf_lastIndexOf(Parser_14175ccf0*,uint8_t,uint32_t,int);
-void hkStringBuf_chompStart(Parser_14175ccf0*,int);
-
-void hkStringBuf_pathBasename(char* path)
-{
-    char* current = path;
-    int backward = hkStringBuf_lastIndexOf((Parser_14175ccf0*)current, 0x2f, 0, 0x7fffffff);
-    int forward = hkStringBuf_lastIndexOf((Parser_14175ccf0*)current, 0x5c, 0, 0x7fffffff);
-    int longest = backward;
-    if (forward > longest)
-        longest = forward;
-    if (longest >= 0)
-        hkStringBuf_chompStart((Parser_14175ccf0*)current, (uint32_t)(longest + 1));
-}
-}   // namespace f4m_14175c940
-
-// @f4 0x14175c990
-// hkStringBuf::pathDirname   hkstringbuf.cpp:465
-namespace f4m_14175c9a0 {
-struct Parser_14175ccf0;
-int hkStringBuf_lastIndexOf(Parser_14175ccf0*,uint8_t,uint32_t,int);
-void hkStringBuf_slice(void* object, int start, int count);
-void hkStringBuf_clear(Parser_14175ccf0*);
-
-void hkStringBuf_pathDirname(void* object)
-{
-    int slash = hkStringBuf_lastIndexOf((Parser_14175ccf0*)object, '/', 0, 0x7fffffff);
-    int backslash = hkStringBuf_lastIndexOf((Parser_14175ccf0*)object, '\\', 0, 0x7fffffff);
-    int pos = slash;
-    if (backslash > pos)
-        pos = backslash;
-    if (pos >= 0)
-    {
-        hkStringBuf_slice(object, 0, pos);
-        return;
-    }
-    hkStringBuf_clear((Parser_14175ccf0*)object);
-}
-}   // namespace f4m_14175c9a0
-
-// @f4 0x14175cce0
-// hkStringBuf::pathExtension   hkstringbuf.cpp:524
-namespace f4m_14175ccf0 {
-struct Parser_14175ccf0;
-
-int hkStringBuf_lastIndexOf(Parser_14175ccf0* parser, uint8_t delimiter, uint32_t flags, int maxCount);
-void hkStringBuf_chompStart(Parser_14175ccf0* parser, int value);
-void hkStringBuf_clear(Parser_14175ccf0* parser);
-
-void hkStringBuf_pathExtension(Parser_14175ccf0* parser)
-{
-    int value = hkStringBuf_lastIndexOf(parser, 0x2e, 0, 0x7fffffff);
-    if (value != -1)
-        hkStringBuf_chompStart(parser, value);
-    else
-        hkStringBuf_clear(parser);
-}
-}   // namespace f4m_14175ccf0
-
 // @f4 0x14175ce80
 // hkStringBuf::replace   hkstringbuf.cpp:572
 namespace f4m_14175ce90 {
@@ -1426,20 +1255,6 @@ void hkStringBuf::upperCase()
     }
 }
 }   // namespace f4m_14175d1d0
-
-// @f4 0x14175d210
-// hkStringBuf::getArray   hkstringbuf.cpp:668
-namespace f4m_14175d220 {
-// src: PC_PDB_2019 0x14175d220  hkArray<char,hkContainerTempAllocator>& hkStringBuf::getArray()
-struct hkStringBuf_getArray
-{
-    hkStringBuf_getArray();
-};
-
-hkStringBuf_getArray::hkStringBuf_getArray()
-{
-}
-}   // namespace f4m_14175d220
 
 // @f4 0x14175d220
 // tolower   hkstringbuf.cpp:14

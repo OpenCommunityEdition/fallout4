@@ -1,7 +1,14 @@
+#include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsconstructformsinallfilesmap.h"
 #include "shared/misc/bgsconstructformsinallfilesmap.local.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+bool IsReferencePersistent(TESObjectREFR *apRef) {
+    return apRef->GetPermanentlyPersistent() && !apRef->QForcedPersistent();
+}
 
 BGSConstructFormsMap::BGSConstructFormsMap() : iFlags(0) {}
 
@@ -52,6 +59,16 @@ ConstructFormsFunctor::ConstructFormsFunctor(BGSConstructedForms &arForms) : rFo
 
 ConstructFormsFunctor::~ConstructFormsFunctor() {}
 
+BSContainer::ForEachResult ConstructFormsFunctor::operator()(TESFile *apFile, BGSConstructFormsInFileMap *apMap) const {
+    apMap->ConstructForms(apFile->GetThreadSafeFile(0x4000), &rForms);
+    return BSContainer::Continue;
+}
+
 InitReconstructedFormFunctor::InitReconstructedFormFunctor(bool abStillLoading) : bStillLoading(abStillLoading) {}
+
+BSContainer::ForEachResult InitReconstructedFormFunctor::operator()(const ConstructFormData &arFormData) const {
+    BGSConstructFormsInAllFilesMap::InitConstructedForm(arFormData, bStillLoading);
+    return BSContainer::Continue;
+}
 
 }  // namespace

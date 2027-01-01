@@ -1,5 +1,9 @@
+#include "bscore/bstevent.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudradiationmodel.h"
+#include "game/magic/activeeffect.h"
 
 SettingT<INISettingCollection> bAccumulateInstantDamage("bAccumulateInstantDamage:Interface", false);
 SettingT<INISettingCollection> uInstantRadiationDisplayDurationMS("uInstantRadiationDisplayDurationMS:Interface", 1000u);
@@ -12,4 +16,13 @@ bool PlayerRadiationDamageData::operator==(const PlayerRadiationDamageData &arRH
     return spEffect == arRHS.spEffect;
 }
 
+PlayerRadiationDamageData::PlayerRadiationDamageData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect) :
+                                                     spEffect(arspEffect) {}
+
 void HUDRadiationModel::LogRadiationSources() {}
+
+BSEventNotifyControl HUDRadiationModel::ProcessEvent(const EndLoadGameEvent &arEndLoadGameEvent,
+                                                     BSTEventSource<EndLoadGameEvent> *apTEventSource) {
+    AcquireActiveRadiationEffects();
+    return Continue;
+}

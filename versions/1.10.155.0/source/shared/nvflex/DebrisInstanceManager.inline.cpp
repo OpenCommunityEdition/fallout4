@@ -8,6 +8,7 @@ namespace NVFlex { class __declspec(dllexport) DebrisInstanceNode; }
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsshader/debrisinstancegroup.h"
 #include "bsshader/debrisinstancenode.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"

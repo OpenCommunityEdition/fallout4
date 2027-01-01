@@ -6,86 +6,6 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 
-// @f4 0x1418f9c60
-// hknpNarrowPhaseTask::ThreadOutput::init   hknpnarrowphasetask.cpp:339
-namespace f4m_1418f9c70 {
-// src: PC_PDB_2019 0x1418f9c70 (Havok/Physics/.../hknpNarrowPhaseTask.cpp)
-// hknpNarrowPhaseTask::ThreadOutput::init: marks the output initialized and opens its block streams on the
-// thread's heap allocator; the cross-grid streams only for cross-grid input.
-
-class hkThreadLocalBlockStreamAllocator;
-
-namespace hkBlockStreamBase
-{
-    // src: Havok (hkBlockStreamBase::Stream, reduced to the call this function makes)
-    class Stream
-    {
-    public:
-        void initBlockStream(hkThreadLocalBlockStreamAllocator* tlAllocator, bool zeroNewBlocks);
-
-    private:
-        char m_storage[0x100];
-    };
-}
-
-template <typename T>
-class hkBlockStream : public hkBlockStreamBase::Stream
-{
-};
-
-struct hknpCollisionCache;
-class hknpCollisionCacheStream : public hkBlockStream<hknpCollisionCache>
-{
-};
-
-// src: Havok (hknpSimulationThreadContext, reduced)
-class hknpSimulationThreadContext
-{
-public:
-    char m_unk000[0x278];
-    hkThreadLocalBlockStreamAllocator* m_heapAllocator;       // 278
-    hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;   // 280
-};
-
-struct hknpNarrowPhaseTask
-{
-    enum InputType
-    {
-        INPUT_TYPE_REGULAR = 0,
-        INPUT_TYPE_CROSS_GRID = 1
-    };
-
-    struct ThreadOutput
-    {
-        void init(const hknpSimulationThreadContext& threadContext, InputType inputType);
-
-        hknpCollisionCacheStream m_cacheStream;                  // 000
-        hknpCollisionCacheStream m_childCacheStream;             // 100
-        hknpCollisionCacheStream m_inactiveCacheStream;          // 200
-        hknpCollisionCacheStream m_inactiveChildCacheStream;     // 300
-        hknpCollisionCacheStream m_crossGridCacheStream;         // 400
-        hknpCollisionCacheStream m_crossGridChildCacheStream;    // 500
-        hkBlockStream<unsigned char> m_crossGridJacobianStream;  // 600
-        bool m_isInitialized;                                    // 700
-    };
-};
-
-void hknpNarrowPhaseTask::ThreadOutput::init(const hknpSimulationThreadContext& threadContext, InputType inputType)
-{
-    m_isInitialized = true;
-    m_cacheStream.initBlockStream(threadContext.m_heapAllocator, true);
-    m_childCacheStream.initBlockStream(threadContext.m_heapAllocator, true);
-    m_inactiveCacheStream.initBlockStream(threadContext.m_heapAllocator, false);
-    m_inactiveChildCacheStream.initBlockStream(threadContext.m_heapAllocator, false);
-    if (inputType == INPUT_TYPE_CROSS_GRID)
-    {
-        m_crossGridCacheStream.initBlockStream(threadContext.m_heapAllocator, false);
-        m_crossGridChildCacheStream.initBlockStream(threadContext.m_heapAllocator, false);
-        m_crossGridJacobianStream.initBlockStream(threadContext.m_jacobianAllocator, inputType != 0);
-    }
-}
-}   // namespace f4m_1418f9c70
-
 // @f4 0x1418f9d30
 // hknpNarrowPhaseTask::ThreadOutput::clear   hknpnarrowphasetask.cpp:355
 namespace f4m_1418f9d40 {
@@ -105,24 +25,6 @@ void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t argument1,int64_t argument2,
   return;
 }
 }   // namespace f4m_1418f9d40
-
-// @f4 0x1418fb1c0
-// hknpNarrowPhaseTask::getName   hknpnarrowphasetask.cpp:201
-namespace f4m_1418fb1d0 {
-struct Object_1418fb1d0
-{
-    uint8_t unk00[0xc0];
-    int mode;                       
-};
-
-void hkStringBuf_op_assign(void* target, const char* name);
-
-void hknpNarrowPhaseTask_getName(Object_1418fb1d0* self, void* target)
-{
-    const char* name = self->mode == 1 ? "Collide Existing Pairs" : "Collide New Pairs";
-    hkStringBuf_op_assign(target, name);
-}
-}   // namespace f4m_1418fb1d0
 
 // @f4 0x1418fb220
 // hkArrayUtil::construct<hknpNarrowPhaseTask::ThreadOutput>   hkarrayutil.inl:15
@@ -340,69 +242,6 @@ void* hknpNarrowPhaseWriters_ctor(Object* apArg1, void* apArg2, void* apArg3, vo
     return apArg1;
 }
 }   // namespace f4m_1418fb5d0
-
-// @f4 0x1418fb630
-// hknpNarrowPhaseWriters::~hknpNarrowPhaseWriters   hknpnarrowphasetask.cpp:220
-namespace f4m_1418fb640 {
-class hkBlockStreamBase {
-public:
-    class Stream;
-    class Block;
-
-    class Writer {
-    public:
-        void finalize();
-
-        Stream* m_blockStream;       // +0x00
-        Block* m_currentBlock;       // +0x08
-        int m_currentByteLocation;   // +0x10
-        int m_currentBlockNumElems;  // +0x14
-        void* m_finalizedOrAccess;   // +0x18
-        void* unk20;                 // +0x20
-    };
-};
-
-class hknpCollisionCacheWriter : public hkBlockStreamBase::Writer {};
-
-class hknpCdPairWriter : public hkBlockStreamBase::Writer {};
-
-class hknpCsContactJacWriter : public hkBlockStreamBase::Writer {
-public:
-    void* unk28; // +0x28
-};
-
-struct hknpNarrowPhaseWriters {
-    ~hknpNarrowPhaseWriters();
-
-    hknpCollisionCacheWriter m_cacheWriter;                // +0x000
-    hknpCollisionCacheWriter m_childCacheWriter;           // +0x028
-    hknpCollisionCacheWriter m_inactiveCacheWriter;        // +0x050
-    hknpCollisionCacheWriter m_inactiveChildCacheWriter;   // +0x078
-    hknpCsContactJacWriter m_movingJacobianWriter;         // +0x0A0
-    hknpCsContactJacWriter m_fixedJacobianWriter;          // +0x0D0
-    hknpCdPairWriter m_activePairWriter;                   // +0x100
-    hknpCollisionCacheWriter m_crossGridCacheWriter;       // +0x128
-    hknpCollisionCacheWriter m_crossGridChildCacheWriter;  // +0x150
-    hknpCsContactJacWriter m_crossGridJacobianWriter;      // +0x178
-};
-
-// Finalizes every writer; the cross-grid writers only when they were set up.
-hknpNarrowPhaseWriters::~hknpNarrowPhaseWriters() // src: PC_PDB_2019 0x1418fb640
-{
-    if (m_crossGridCacheWriter.m_blockStream) {
-        m_crossGridCacheWriter.finalize();
-        m_crossGridChildCacheWriter.finalize();
-        m_crossGridJacobianWriter.finalize();
-    }
-    m_cacheWriter.finalize();
-    m_childCacheWriter.finalize();
-    m_inactiveCacheWriter.finalize();
-    m_inactiveChildCacheWriter.finalize();
-    m_movingJacobianWriter.finalize();
-    m_fixedJacobianWriter.finalize();
-    m_activePairWriter.finalize();
-}
-}   // namespace f4m_1418fb640
 
 // @f4 0x1418fb960
 // hknpNarrowPhaseTask::createSubTasksForExistingPairs   hknpnarrowphasetask.cpp:150

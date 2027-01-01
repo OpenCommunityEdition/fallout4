@@ -6,6 +6,8 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) BSGFxObject;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -14,10 +16,13 @@ class __declspec(dllexport) BSGFxObject;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudevents.h"
 #include "scaleform/gfx/gfx_player.h"

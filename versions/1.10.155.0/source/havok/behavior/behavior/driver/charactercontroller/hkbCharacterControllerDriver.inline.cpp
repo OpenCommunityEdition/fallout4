@@ -2,8 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkbCharacterControllerInstanceSetup;
 class __declspec(dllexport) hkbCharacterControllerDriver;
+class __declspec(dllexport) hkbCharacter;
 
 #include "havok/behavior/utilities/physics/interface/hkbcharactercontroller.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/driver/charactercontroller/hkbcharactercontrollerdriver.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"

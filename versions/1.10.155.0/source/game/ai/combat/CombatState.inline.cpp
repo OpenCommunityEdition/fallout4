@@ -4,16 +4,22 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bspointerhandle.h"
+#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehaviorstack.h"
+#include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combatthreatmap.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+template unsigned int BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::Add<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BGSWorldLocation, float>(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BGSWorldLocation, float);
 template void BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<CombatThreat> const &>(unsigned int, unsigned int, NiPointer<CombatThreat> const &);
+template void BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BGSWorldLocation, float>(unsigned int, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BGSWorldLocation, float);
 template bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::CopyTo<NiPointer<CombatThreat>, BSTArrayHeapAllocator>(BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> &) const;
 template unsigned int Find<NiPointer<CombatThreat>, ArrayEqualFunctor<NiPointer<CombatThreat>, NiPointer<CombatThreat>>, BSTArrayHeapAllocator, NiPointer<CombatThreat>>(BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> const &, NiPointer<CombatThreat> const &, unsigned int, ArrayEqualFunctor<NiPointer<CombatThreat>, NiPointer<CombatThreat>> const &);
 template unsigned int CombatEventUtilities::GetEventID<CombatNewThreatEvent const>();
@@ -23,6 +29,8 @@ template bool CombatEventSource::IsEventRegistered<CombatNewThreatEvent const>()
 template bool CombatEventSource::IsEventRegistered<CombatUnreachableTargetAddedEvent const>() const;
 template bool IsInArray<NiPointer<CombatThreat>, ArrayEqualFunctor<NiPointer<CombatThreat>, NiPointer<CombatThreat>>, BSTArrayHeapAllocator, NiPointer<CombatThreat>>(BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> const &, NiPointer<CombatThreat> const &, ArrayEqualFunctor<NiPointer<CombatThreat>, NiPointer<CombatThreat>> const &);
 template bool IsInArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator, NiPointer<CombatThreat>>(BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> const &, NiPointer<CombatThreat> const &);
+template bool CombatEventSource::IsRegistered<CombatNewThreatEvent const>(CombatDelegateBase const &) const;
+template bool CombatEventSource::IsRegistered<CombatUnreachableTargetAddedEvent const>(CombatDelegateBase const &) const;
 template bool CombatEventSource::Notify<CombatNewThreatEvent>(CombatNewThreatEvent const &);
 template bool CombatEventSource::Notify<CombatUnreachableTargetAddedEvent>(CombatUnreachableTargetAddedEvent const &);
 template bool CombatEventSource::NotifyInternal<CombatNewThreatEvent const>(CombatNewThreatEvent const &);

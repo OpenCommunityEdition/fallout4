@@ -2,9 +2,31 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) Hairliner; } }
 
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_hairliner.h"
+#include "scaleform/render/render_math2d.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template unsigned __int64 Scaleform::Alg::LowerBound<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16>, unsigned int, bool (*)(Scaleform::Render::Hairliner::FanEdgeType const &, unsigned int)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16> const &, unsigned int const &, bool (*)(Scaleform::Render::Hairliner::FanEdgeType const &, unsigned int));
+template unsigned __int64 Scaleform::Alg::LowerBoundSliced<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16>, unsigned int, bool (*)(Scaleform::Render::Hairliner::FanEdgeType const &, unsigned int)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16> const &, unsigned __int64, unsigned __int64, unsigned int const &, bool (*)(Scaleform::Render::Hairliner::FanEdgeType const &, unsigned int));
+template void Scaleform::Alg::QuickSort<Scaleform::Render::ArrayPaged<unsigned int, 4, 16>, Scaleform::Render::Hairliner::CmpScanbeams>(Scaleform::Render::ArrayPaged<unsigned int, 4, 16> &, Scaleform::Render::Hairliner::CmpScanbeams);
+template void Scaleform::Alg::QuickSort<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::MonoChainType *, 4, 8>, bool (*)(Scaleform::Render::Hairliner::MonoChainType const *, Scaleform::Render::Hairliner::MonoChainType const *)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::MonoChainType *, 4, 8> &, bool (*)(Scaleform::Render::Hairliner::MonoChainType const *, Scaleform::Render::Hairliner::MonoChainType const *));
+template void Scaleform::Alg::QuickSort<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16>, bool (*)(Scaleform::Render::Hairliner::FanEdgeType const &, Scaleform::Render::Hairliner::FanEdgeType const &)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16> &, bool (*)(Scaleform::Render::Hairliner::FanEdgeType const &, Scaleform::Render::Hairliner::FanEdgeType const &));
+template void Scaleform::Alg::QuickSort<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::HorizontalEdgeType, 2, 4>, bool (*)(Scaleform::Render::Hairliner::HorizontalEdgeType const &, Scaleform::Render::Hairliner::HorizontalEdgeType const &)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::HorizontalEdgeType, 2, 4> &, bool (*)(Scaleform::Render::Hairliner::HorizontalEdgeType const &, Scaleform::Render::Hairliner::HorizontalEdgeType const &));
+template void Scaleform::Alg::QuickSortSliced<Scaleform::Render::ArrayPaged<unsigned int, 4, 16>, Scaleform::Render::Hairliner::CmpScanbeams>(Scaleform::Render::ArrayPaged<unsigned int, 4, 16> &, unsigned __int64, unsigned __int64, Scaleform::Render::Hairliner::CmpScanbeams);
+template void Scaleform::Alg::QuickSortSliced<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::MonoChainType *, 4, 8>, bool (*)(Scaleform::Render::Hairliner::MonoChainType const *, Scaleform::Render::Hairliner::MonoChainType const *)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::MonoChainType *, 4, 8> &, unsigned __int64, unsigned __int64, bool (*)(Scaleform::Render::Hairliner::MonoChainType const *, Scaleform::Render::Hairliner::MonoChainType const *));
+template void Scaleform::Alg::QuickSortSliced<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16>, bool (*)(Scaleform::Render::Hairliner::FanEdgeType const &, Scaleform::Render::Hairliner::FanEdgeType const &)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16> &, unsigned __int64, unsigned __int64, bool (*)(Scaleform::Render::Hairliner::FanEdgeType const &, Scaleform::Render::Hairliner::FanEdgeType const &));
+template void Scaleform::Alg::QuickSortSliced<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::HorizontalEdgeType, 2, 4>, bool (*)(Scaleform::Render::Hairliner::HorizontalEdgeType const &, Scaleform::Render::Hairliner::HorizontalEdgeType const &)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::HorizontalEdgeType, 2, 4> &, unsigned __int64, unsigned __int64, bool (*)(Scaleform::Render::Hairliner::HorizontalEdgeType const &, Scaleform::Render::Hairliner::HorizontalEdgeType const &));
+template void Scaleform::Alg::Swap<Scaleform::Render::Hairliner::MonoChainType *>(Scaleform::Render::Hairliner::MonoChainType *&, Scaleform::Render::Hairliner::MonoChainType *&);
+template void Scaleform::Alg::Swap<Scaleform::Render::Hairliner::FanEdgeType>(Scaleform::Render::Hairliner::FanEdgeType &, Scaleform::Render::Hairliner::FanEdgeType &);
+template void Scaleform::Alg::Swap<Scaleform::Render::Hairliner::HorizontalEdgeType>(Scaleform::Render::Hairliner::HorizontalEdgeType &, Scaleform::Render::Hairliner::HorizontalEdgeType &);
 template Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::MonoChainType *, 4, 8>::ArrayPaged(Scaleform::Render::LinearHeap *);
 template Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType, 4, 16>::ArrayPaged(Scaleform::Render::LinearHeap *);
 template Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::HorizontalEdgeType, 2, 4>::ArrayPaged(Scaleform::Render::LinearHeap *);
@@ -29,6 +51,7 @@ template Scaleform::Render::Hairliner::SrcEdgeType & Scaleform::Render::ArrayPag
 template Scaleform::Render::Hairliner::SrcVertexType & Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcVertexType, 4, 16>::operator[](unsigned __int64);
 template Scaleform::Render::Hairliner::SrcVertexType const & Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcVertexType, 4, 16>::operator[](unsigned __int64) const;
 template Scaleform::Render::Hairliner::TriangleType const & Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::TriangleType, 4, 16>::operator[](unsigned __int64) const;
+template struct Emit<bool (Scaleform::Render::Hairliner::CmpScanbeams::*)(unsigned int, unsigned int) const, &Scaleform::Render::Hairliner::CmpScanbeams::operator()>;
 template unsigned int & Scaleform::Render::ArrayPaged<unsigned int, 4, 16>::Back();
 template Scaleform::Render::Hairliner::SrcEdgeType & Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcEdgeType, 4, 16>::Back();
 template Scaleform::Render::Hairliner::SrcVertexType const & Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcVertexType, 4, 16>::Back() const;

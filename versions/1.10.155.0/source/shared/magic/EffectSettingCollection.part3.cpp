@@ -602,29 +602,6 @@ void EffectSettingCollection_CreateDefaultEffects(void)
 }
 }   // namespace f4m_140072bc0
 
-// @f4 0x140072ce0
-// EffectSettingCollection::GetUsageMonitorEffectSetting   effectsettingcollection.cpp:32
-namespace f4m_140072ce0 {
-class EffectSetting;
-extern EffectSetting* pUsageMonitorEffectSetting;
-
-// src: reasoned name; returns the shared effect-setting reference.
-EffectSetting* GetSharedEffectSetting()
-{
-    return pUsageMonitorEffectSetting;
-}
-}   // namespace f4m_140072ce0
-
-// @f4 0x140072cf0
-// EffectSettingCollection::EffectSettingCollection   effectsettingcollection.cpp:58
-namespace f4m_140072cf0 {
-// src: reasoned name; clears two adjacent eight-byte values.
-void* ClearValuePairStorage(void* storage)
-{
-    return memset(storage, 0, 2 * sizeof(uint64_t));
-}
-}   // namespace f4m_140072cf0
-
 // @f4 0x140072d10
 // EffectSettingCollection::~EffectSettingCollection   effectsettingcollection.cpp:64
 namespace f4m_140072d10 {
@@ -639,123 +616,6 @@ void CleanupEffectCollection(EffectCollection* collection)
     BSSimpleList_dtor(collection);
 }
 }   // namespace f4m_140072d10
-
-// @f4 0x140072eb0
-// <lambda_902cedc1324ed5260a74cfc9361aea1f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140072eb0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_902cedc1_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140072eb0
-
-// @f4 0x140072f30
-// <lambda_9d2ea2311af87064b6780af7c854419b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140072f30 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9d2ea231_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140072f30
-
-// @f4 0x140072fc0
-// <lambda_88dd039d47bf733e7f44b70973c6938e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140072fc0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_88dd039d_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140072fc0
-
-// @f4 0x140072fe0
-// <lambda_88dd039d47bf733e7f44b70973c6938e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140072fe0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_88dd039d(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140072fe0
-
-// @f4 0x140073010
-// <lambda_949e8da3f7c76c1f23f6fae23a5ba844>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140073010 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_949e8da3_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140073010
-
-// @f4 0x140073060
-// <lambda_949e8da3f7c76c1f23f6fae23a5ba844>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140073060 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_949e8da3(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140073060
 
 // @f4 0x1400732f0
 // BSSimpleList<EffectSetting *>::Remove   bssimplelist.inl:125
@@ -829,32 +689,6 @@ void BSSimpleList_Remove(ListNode* list, void* const* item, NodeDeleter deleter,
 }
 }   // namespace f4m_1400732f0
 
-// @f4 0x1429a4140
-// `dynamic initializer for 'EffectSettingCollection::Instance''   effectsettingcollection.cpp:37
-namespace f4m_1429a4150 {
-void destroy_Instance();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_Instance()
-{
-    return atexit_f(destroy_Instance);
-}
-}   // namespace f4m_1429a4150
-
-// @f4 0x1429a4150
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429a4160 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429a4160
-
 // @f4 0x1429a4160
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429a4170 {
@@ -884,23 +718,3 @@ int destroy_Instance()
     return BSSimpleList_dtor(EffectSettingCollection_Instance_2);
 }
 }   // namespace f4m_142b530d0
-
-// @f4 0x142b530e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b530f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b530f0
-
-// @f4 0x142b530f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b53100 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b53100

@@ -53,53 +53,6 @@ Msg::Msg() {
 }
 }   // namespace f4m_1404b4df0
 
-// @f4 0x1404b4e80
-// BGSMessage::~BGSMessage   bgsmessage.cpp:61
-namespace f4m_1404b4e90 {
-// BGSMessage (src: RTTI)
-struct BGSMessage {
-    const void* const* vtable;
-    char unknown08[0x18];
-    const void* const* vtableTESFullName;
-    char member28[8];
-    const void* const* vtableTESDescription;
-    char unknown38[0x20];
-    char member58[8];
-    char unknown60[0x08];
-    char member68[8];
-    char member70[8];
-};
-
-// src: RTTI vtable ??_7BaseFormComponent@@6B@
-extern const void* const DAT_142c4bf38[];
-// src: RTTI vtable ??_7BGSMessage@@6B@
-extern const void* const DAT_142c90898[];
-// src: RTTI vtable ??_7BGSMessage@@6BTESFullName@@@
-extern const void* const DAT_142c90af8[];
-// src: RTTI vtable ??_7BGSMessage@@6BTESDescription@@@
-extern const void* const DAT_142c90b48[];
-void TESForm_dtor(void* object);
-void BGSMessage_ClearData(void* object);
-void BSSimpleList_dtor(void* object);
-void BSFixedStringCS_dtor(void* object);
-
-// src: RTTI (destructor of BGSMessage; the scalar deleting destructor in vtable slot 0 calls it)
-void BGSMessage_Destructor(BGSMessage* object)
-{
-    object->vtable = DAT_142c90898;
-    object->vtableTESFullName = DAT_142c90af8;
-    object->vtableTESDescription = DAT_142c90b48;
-    BGSMessage_ClearData(object);
-    BSFixedStringCS_dtor(object->member70);
-    BSFixedStringCS_dtor(object->member68);
-    BSSimpleList_dtor(object->member58);
-    object->vtableTESDescription = DAT_142c4bf38;
-    BSFixedStringCS_dtor(object->member28);
-    object->vtableTESFullName = DAT_142c4bf38;
-    TESForm_dtor(object);
-}
-}   // namespace f4m_1404b4e90
-
 // @f4 0x1404b4f00
 // BGSMessage::Load   bgsmessage.cpp:127
 namespace f4m_1404b4f10 {
@@ -374,40 +327,6 @@ void BGSMessage::ClearData()
     BGSLocalizedString_SetString(shortName, DAT_142c4bb83);
 }
 }   // namespace f4m_1404b5410
-
-// @f4 0x1404b5480
-// BGSMessage::InitializeData   bgsmessage.cpp:67
-namespace f4m_1404b5490 {
-// Sets a message form's data to its defaults: no icon, no owner quest, no flags, display time 2.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-class BGSMenuIcon;
-class TESQuest;
-
-// src: RTTI (BGSMessage)
-class BGSMessage
-{
-public:
-    void BGSMessage_InitializeData();
-
-    unsigned char unknown000[0x48];
-    BGSMenuIcon* icon;
-    TESQuest* ownerQuest;
-    unsigned char unknown058[0x20];
-    uint32_t flags;
-    uint32_t displayTime;
-};
-
-void BGSMessage::BGSMessage_InitializeData()
-{
-    icon = 0;
-    flags = 0;
-    ownerQuest = 0;
-    displayTime = 2;
-}
-}   // namespace f4m_1404b5490
 
 // @f4 0x1404b54a0
 // BGSMessage::ClearButtonList   bgsmessage.cpp:211
@@ -743,31 +662,6 @@ trueReturn:
     return true;
 }
 }   // namespace f4m_1404b5cf0
-
-// @f4 0x1404b62c0
-// BGSMessage::`scalar deleting destructor'
-namespace f4m_1404b62d0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSMessage_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSMessage_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSMessage_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404b62d0
 
 // @f4 0x1404b6320
 // MESSAGEBOX_BUTTON::`scalar deleting destructor'

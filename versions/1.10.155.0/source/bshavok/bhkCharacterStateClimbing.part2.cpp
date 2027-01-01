@@ -3,17 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 
-// @f4 0x141e14a60
-// bhkCharacterStateClimbing::getType   bhkcharacterstateclimbing.cpp:15
-namespace f4m_141e14a70 {
-class bhkCharacterStateClimbing;
-
-unsigned int bhkCharacterStateClimbing_getType(const bhkCharacterStateClimbing*)
-{
-    return 0x3u;
-}
-}   // namespace f4m_141e14a70
-
 // @f4 0x141e14a70
 // bhkCharacterStateClimbing::Update   bhkcharacterstateclimbing.cpp:24
 namespace f4m_141e14a80 {

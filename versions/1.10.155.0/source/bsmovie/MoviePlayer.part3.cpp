@@ -34,65 +34,6 @@ Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 auiArg1, 
 }
 }   // namespace f4m_142483730
 
-// @f4 0x142483740
-// Movie::Movie   movieplayer.cpp:65
-namespace f4m_142483750 {
-#pragma pack(push, 1)
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned __int64 u24;
-	unsigned __int64 u2c;
-	unsigned short u34;
-};
-#pragma pack(pop)
-extern void* DAT_14302d5d8[];
-
-Object* Movie_ctor(Object* apThis)
-{
-	apThis->u20 = 1;
-	apThis->u24 = 0x3f800000;
-	apThis->pVtable = DAT_14302d5d8;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u2c = 0;
-	apThis->u34 = 0;
-	return apThis;
-}
-}   // namespace f4m_142483750
-
-// @f4 0x142483780
-// Movie::~Movie   movieplayer.cpp:70
-namespace f4m_142483790 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern void* DAT_14302d5d8[];
-extern void* DAT_14302d5c0[];
-unsigned __int64 Movie_Stop();
-unsigned __int64 BSAudioManager_QInstance();
-void BSAudioManager_MasterVolumeChangedSinkRegistrar(unsigned __int64, unsigned int, Object*);
-
-void Movie_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_14302d5d8;
-	unsigned __int64 r0 = Movie_Stop();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSAudioManager_QInstance();
-	BSAudioManager_MasterVolumeChangedSinkRegistrar(r1, 0, apThis);
-	apThis->pVtable = DAT_14302d5c0;
-}
-}   // namespace f4m_142483790
-
 // @f4 0x1424837c0
 // Movie::Play   movieplayer.cpp:100
 namespace f4m_1424837d0 {
@@ -148,38 +89,6 @@ bool SessionProcessor::RunWithSessions(void* options)
     return initialized;
 }
 }   // namespace f4m_1424837d0
-
-// @f4 0x1424838a0
-// Movie::PlayBackground   movieplayer.cpp:171
-namespace f4m_1424838b0 {
-extern "C" bool Movie_LoadBink(void* self);
-
-struct Cls_1424838b0 {
-    uint8_t unk00[0x30];
-    uint32_t field30;
-    uint8_t field34;
-    uint8_t field35;
-};
-
-struct Cls_1424838b0_arg {
-    uint8_t unk00[0x18];
-    uint8_t field18;
-};
-
-extern "C" bool Movie_PlayBackground(Cls_1424838b0* self, Cls_1424838b0_arg* arg)
-{
-    self->field34 = 1;
-    bool result = Movie_LoadBink(self);
-    self->field34 = 0;
-    if (!result) {
-        return false;
-    }
-    uint8_t v = arg->field18;
-    self->field30 = 2;
-    self->field35 = (v >> 1) & 1;
-    return true;
-}
-}   // namespace f4m_1424838b0
 
 // @f4 0x142483900
 // Movie::Stop   movieplayer.cpp:148
@@ -440,31 +349,6 @@ MoviePlayer::MoviePlayer() : movie(0), texture(0), sound(0), file(0), callback(0
 {
 }
 }   // namespace f4m_142483c00
-
-// @f4 0x142483c50
-// MoviePlayer::~MoviePlayer   movieplayer.cpp:310
-namespace f4m_142483c60 {
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle); // src: kernel32 import
-
-extern void* DAT_14302d5f8[]; // ??_7MoviePlayer@@6B@
-
-// src: RTTI
-class MoviePlayer
-{
-public:
-    void MoviePlayer_dtor(); // destructor
-
-    void**  vtable; // 0x00
-    uint8_t unk08[0x40];
-    void*   handle; // 0x48
-};
-
-void MoviePlayer::MoviePlayer_dtor()
-{
-    vtable = DAT_14302d5f8;
-    CloseHandle(handle);
-}
-}   // namespace f4m_142483c60
 
 // @f4 0x142483f10
 // MoviePlayer::PlayBackground   movieplayer.cpp:378
@@ -833,28 +717,6 @@ void MoviePlayer_Stop(MoviePlayer* player)
 }
 }   // namespace f4m_1424841c0
 
-// @f4 0x142484210
-// MoviePlayer::ClearPreloaded   movieplayer.cpp:417
-namespace f4m_142484220 {
-class DispatchInterface142484220_1a {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-void MoviePlayer_ClearPreloaded(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    if (value1 == 0) {
-        return;
-    }
-    reinterpret_cast<DispatchInterface142484220_1a*>(value1)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x30) = 0;
-    return;
-}
-}   // namespace f4m_142484220
-
 // @f4 0x142484250
 // MoviePlayer::Pause   movieplayer.cpp:520
 namespace f4m_142484260 {
@@ -997,146 +859,6 @@ void MoviePlayer::PlaySequence(char* apString) throw()
     UnlockRenderer();
 }
 }   // namespace f4m_1424842e0
-
-// @f4 0x142484520
-// MoviePlayer::StopSequence   movieplayer.cpp:508
-namespace f4m_142484530 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
-    uint8_t unk41;
-};
-
-void MoviePlayer_StopSequence(UnkObject* self) {
-    self->unk41 = 1;
-}
-}   // namespace f4m_142484530
-
-// @f4 0x142484530
-// MoviePlayer::WaitForSequenceToBegin   movieplayer.cpp:514
-namespace f4m_142484540 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
-
-struct FUN_142484540_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    uint8_t* unk18;
-};
-
-extern "C" void MoviePlayer_WaitForSequenceToBegin(FUN_142484540_Struct* self)
-{
-    while (self->unk10 != nullptr) {
-        uint8_t* p = self->unk18;
-        if (p != nullptr && p[0x34] == 0) {
-            break;
-        }
-        Sleep(1);
-    }
-}
-}   // namespace f4m_142484540
-
-// @f4 0x142484570
-// MoviePlayer::CalculateScale   movieplayer.cpp:545
-namespace f4m_142484580 {
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual uint32_t unknown048();
-    virtual uint32_t unknown050();
-};
-
-float MoviePlayer_CalculateScale(Object* object, uint32_t firstCount, uint32_t secondCount, bool useFirst)
-{
-    if (useFirst)
-        return (float)object->unknown048() / (float)firstCount;
-    return (float)object->unknown050() / (float)secondCount;
-}
-}   // namespace f4m_142484580
-
-// @f4 0x1424845c0
-// MoviePlayer::CalculateXOffset   movieplayer.cpp:553
-namespace f4m_1424845d0 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual unsigned int V9();
-};
-
-
-
-float MoviePlayer_CalculateXOffset(Object* apThis, float afArg1, unsigned int auiArg2, unsigned char auiArg3)
-{
-	if ((unsigned char)auiArg3)
-	{
-	return 0.0f;
-	}
-	unsigned int r0 = apThis->V9();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)auiArg2))) * afArg1)) * 0.5f;
-}
-}   // namespace f4m_1424845d0
-
-// @f4 0x142484620
-// MoviePlayer::CalculateYOffset   movieplayer.cpp:561
-namespace f4m_142484630 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual unsigned int V10();
-};
-
-
-
-float MoviePlayer_CalculateYOffset(Object* apThis, float afArg1, unsigned int auiArg2, unsigned char auiArg3)
-{
-	if (!(unsigned char)auiArg3)
-	{
-	return 0.0f;
-	}
-	unsigned int r0 = apThis->V10();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)auiArg2))) * afArg1)) * 0.5f;
-}
-}   // namespace f4m_142484630
 
 // @f4 0x1424846c0
 // MoviePlayer::MovieLoadingThread   movieplayer.cpp:584
@@ -1340,30 +1062,6 @@ unsigned long MoviePlayer::MovieLoadingThreadWithSettings(void* apSettings)
 }
 }   // namespace f4m_1424847c0
 
-// @f4 0x1424848b0
-// MoviePlayer::SetThreadLoadedMovie   movieplayer.cpp:617
-namespace f4m_1424848c0 {
-struct Object
-{
-    uint8_t unknown000[0x8];
-    uint64_t unknown008;
-    uint8_t unknown010[0x18];
-    void* source;
-    bool hasSource;
-    uint8_t unknown031[0x7];
-    void (*callback)(Object* object);
-};
-
-void MoviePlayer_SetThreadLoadedMovie(Object* object, void* source)
-{
-    object->source = source;
-    object->hasSource = source != nullptr;
-    object->unknown008 = 0;
-    object->callback(object);
-    object->callback = nullptr;
-}
-}   // namespace f4m_1424848c0
-
 // @f4 0x1424848f0
 // MoviePlayer::StopCurrentMovie   movieplayer.cpp:314
 namespace f4m_142484900 {
@@ -1466,80 +1164,6 @@ void BinkFree(void* block)
     MemoryManager_Deallocate(&DAT_1438cc980, block, false);
 }
 }   // namespace f4m_142484a00
-
-// @f4 0x142484b60
-// Movie::`scalar deleting destructor'
-namespace f4m_142484b70 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14302d5c0[];
-extern unsigned char DAT_14302d5d8[];
-extern unsigned char DAT_1438cc980[];
-void* BSAudioManager_QInstance();
-void* BSAudioManager_MasterVolumeChangedSinkRegistrar(void*, int, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* Movie_Stop(Object*, int);
-
-void* Movie_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_14302d5d8;
-    Movie_Stop(apArg1, apArg2);
-    void* result2 = BSAudioManager_QInstance();
-    BSAudioManager_MasterVolumeChangedSinkRegistrar(result2, 0, apArg1);
-    apArg1->m0 = DAT_14302d5c0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142484b70
-
-// @f4 0x142484be0
-// MoviePlayer::`scalar deleting destructor'
-namespace f4m_142484bf0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x40];
-    void* m48; // +0x48
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14302d5f8[];
-extern unsigned char DAT_1438cc980[];
-extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* MoviePlayer_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_14302d5f8;
-    CloseHandle(apArg1->m48);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142484bf0
 
 // @f4 0x142484f60
 // MoviePlayer::SignalBinkOpen   movieplayer.h:238

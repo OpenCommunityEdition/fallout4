@@ -6,6 +6,7 @@ class __declspec(dllexport) hkTypeInfo;
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/reflection/hktypeinfo.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 template unsigned char * hkAddByteOffset<unsigned char>(unsigned char *, __int64);
 template unsigned short * hkAddByteOffset<unsigned short>(unsigned short *, __int64);

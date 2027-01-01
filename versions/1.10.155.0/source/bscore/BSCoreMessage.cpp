@@ -2,8 +2,23 @@
 
 namespace BSCoreMessage { extern bool bMessageEnabledA[10]; }
 namespace BSCoreMessage { extern void (*pfnWarningPrefixFunc)(WARNING_TYPES, char *, unsigned int, const char *); }
+namespace BSCoreMessage { extern bool bWarningDisabledA[34]; }
+namespace BSCoreMessage { extern bool bConvertMessageNewlines; }
+namespace BSCoreMessage { extern const char *WarningContextStrings[34]; }
 
 namespace BSCoreMessage {
+
+void SetWarningDisabled(WARNING_TYPES aeType, bool abTF) {
+    bWarningDisabledA[aeType] = abTF;
+}
+
+bool QWarningDisabled(WARNING_TYPES aeType) {
+    return bWarningDisabledA[aeType];
+}
+
+void SetConvertNewlineMessages(bool abSet) {
+    bConvertMessageNewlines = abSet;
+}
 
 bool QMessageEnabled(MessageEventType aeType) {
     return bMessageEnabledA[aeType];
@@ -15,6 +30,16 @@ void VSend(Event &arEvent, const char *apMessage, char *const &arList) {}
 
 void SetWarningPrefixFunc(void (*apfnPrefixFunc)(WARNING_TYPES, char *, unsigned int, const char *)) {
     pfnWarningPrefixFunc = apfnPrefixFunc;
+}
+
+void DoWarning(WARNING_TYPES aeContext, const char *apMessage, char *const &arList) {}
+
+void DoAssert(const char *apFileName, unsigned int aiLineNumber, const char *apMessage, char *const &arList) {}
+
+void Command(const char *apMessage, unsigned __int64 aParam0, unsigned __int64 aParam1, unsigned __int64 aParam2) {}
+
+const char *GetWarningContextName(WARNING_TYPES aeType) {
+    return WarningContextStrings[aeType];
 }
 
 }  // namespace BSCoreMessage

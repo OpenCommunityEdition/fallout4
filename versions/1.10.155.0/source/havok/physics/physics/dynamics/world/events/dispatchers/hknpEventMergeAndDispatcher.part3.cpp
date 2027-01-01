@@ -6,32 +6,6 @@
 #include <cstdint>
 #include "BSTArray.h"
 
-// @f4 0x1417745a0
-// hknpEventMergeAndDispatcher::hknpEventMergeAndDispatcher   hknpeventmergeanddispatcher.cpp:16
-namespace f4m_1417745b0 {
-void hknpEventDispatcher_ctor(void* object);
-
-extern const char DAT_142dc5138;
-
-struct EventDispatcher_1417745b0 {
-    const void* vtable;
-    uint8_t unk08[0x50];
-    uint64_t* slot58;
-    uint32_t words[2];
-    uint32_t unk68;
-};
-
-EventDispatcher_1417745b0* hknpEventMergeAndDispatcher_ctor(EventDispatcher_1417745b0* object)
-{
-    hknpEventDispatcher_ctor(object);
-    object->vtable = (const void*)&DAT_142dc5138;
-    object->words[1] = 0x80000000u;
-    object->slot58 = 0;
-    object->words[0] = 0;
-    return object;
-}
-}   // namespace f4m_1417745b0
-
 // @f4 0x1417745e0
 // hknpEventMergeAndDispatcher::exec   hknpeventmergeanddispatcher.cpp:20
 namespace f4m_1417745f0 {

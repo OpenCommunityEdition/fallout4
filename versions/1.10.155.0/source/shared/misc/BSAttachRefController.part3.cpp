@@ -202,60 +202,6 @@ void BSAttachRefController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace f4m_1401c9050
 
-// @f4 0x1401c90f0
-// BSAttachRefController::SetParent   bsattachrefcontroller.cpp:74
-namespace f4m_1401c9100 {
-struct RefCounted_1401c9100 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-struct RefCounted2_1401c9100 {
-    uint8_t unk00[0x28];
-    volatile long refCount;
-};
-
-struct Cls_1401c9100 {
-    uint8_t unk00[0x90];
-    RefCounted2_1401c9100* unk90;
-    RefCounted_1401c9100* unk98;
-};
-
-extern "C" void BSAttachRefController_SetParent(Cls_1401c9100* self, RefCounted2_1401c9100* a, RefCounted_1401c9100* b)
-{
-    RefCounted_1401c9100* rcx = self->unk98;
-    if (rcx != b) {
-        if (b != nullptr) {
-            _InterlockedIncrement(&b->refCount);
-        }
-        self->unk98 = b;
-        if (rcx != nullptr) {
-            long count28 = _InterlockedDecrement(&rcx->refCount);
-            if (count28 == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rcx);
-            }
-        }
-    }
-    RefCounted2_1401c9100* rcx2 = self->unk90;
-    if (rcx2 != a) {
-        if (a != nullptr) {
-            _InterlockedIncrement(&a->refCount);
-        }
-        self->unk90 = a;
-        if (rcx2 != nullptr) {
-            RefCounted_1401c9100* rc = reinterpret_cast<RefCounted_1401c9100*>(reinterpret_cast<uint8_t*>(rcx2) + 0x20);
-            long old = _InterlockedDecrement(&rc->refCount);
-            long val = old;
-            if ((val & 0x3ff) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-            }
-        }
-    }
-}
-}   // namespace f4m_1401c9100
-
 // @f4 0x1401c9190
 // BSAttachRefController::SetOffset   bsattachrefcontroller.cpp:83
 namespace f4m_1401c91a0 {
@@ -281,50 +227,6 @@ void D1401c91a0::BSAttachRefController_SetOffset(const S1401c91a0* src)
     m = src->m; n = src->n; o = src->o; p = src->p;
 }
 }   // namespace f4m_1401c91a0
-
-// @f4 0x1401c9230
-// BSAttachRefController::TargetIsRequiredType   bsattachrefcontroller.cpp:112
-namespace f4m_1401c9240 {
-struct Node;
-
-struct Child
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-};
-
-struct Object
-{
-    uint8_t unknown000[0x38];
-    Child* unknown038;
-};
-
-struct Node
-{
-    uint8_t unknown000[0x08];
-    Node* unknown008;
-};
-
-extern Node NiAVObject_ms_RTTI;
-
-bool BSAttachRefController_TargetIsRequiredType(Object* object)
-{
-    Child* child = object->unknown038;
-    if (child == nullptr)
-        return false;
-    Node* node = child->unknown010();
-    if (node == nullptr)
-        return false;
-    do
-    {
-        if (node == &NiAVObject_ms_RTTI)
-            return true;
-        node = node->unknown008;
-    } while (node != nullptr);
-    return false;
-}
-}   // namespace f4m_1401c9240
 
 // @f4 0x1401c9280
 // BSAttachRefController::ComputeWorldTransform   bsattachrefcontroller.cpp:91
@@ -399,51 +301,6 @@ void BSAttachRefController::ComputeWorldTransform(NiAVObject *apNode,
   }
 }
 }   // namespace f4m_1401c9290
-
-// @f4 0x1401c9510
-// <lambda_ffe574b2a387e582668c9066919e5557>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401c9520 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ffe574b2_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401c9520
-
-// @f4 0x1401c9670
-// <lambda_0475693178e3cd9ed88bd113c006f8c1>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401c9680 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_04756931_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1401c9680
-
-// @f4 0x1401c9690
-// <lambda_0475693178e3cd9ed88bd113c006f8c1>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401c96a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_04756931(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1401c96a0
 
 // @f4 0x1401c9740
 // BSAttachRefController::`scalar deleting destructor'

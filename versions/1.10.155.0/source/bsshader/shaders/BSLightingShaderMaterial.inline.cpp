@@ -12,16 +12,26 @@ class __declspec(dllexport) BSLightingShaderMaterialLODLandscape;
 class __declspec(dllexport) BSLightingShaderMaterialFace;
 #endif
 
+#include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bsgraphics/bsgraphicstypes.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshadertextureset.h"
 #include "bsshader/shaders/bslightingshadermaterial.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+template unsigned int BSCRC32::CRC<NiColor>(NiColor const &, unsigned int);
+template unsigned int BSCRC32::CRC<NiColor, BSIntToType<12>>(NiColor const &, unsigned int, BSIntToType<12>);
+template unsigned int BSCRC32::CRC<NiColorA>(NiColorA const &, unsigned int);
+template unsigned int BSCRC32::CRC<NiColorA, BSIntToType<16>>(NiColorA const &, unsigned int, BSIntToType<16>);
 template void NiBinaryStreamLoad<BSGraphics::TextureAddressMode>(NiBinaryStream &, BSGraphics::TextureAddressMode *, unsigned int);
 template void NiBinaryStreamSave<BSGraphics::TextureAddressMode>(NiBinaryStream &, BSGraphics::TextureAddressMode const *, unsigned int);
 template void NiStreamLoadBinary<BSGraphics::TextureAddressMode>(NiStream &, BSGraphics::TextureAddressMode &);

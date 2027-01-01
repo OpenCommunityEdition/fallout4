@@ -2,13 +2,10 @@
 "2": {
 "??_7?$BSTEventSink@UEvent@BSCoreMessage@f4m_140caada0@@@f4m_140caada0@@6B@": "??_7?$BSTEventSink@UEvent@BSCoreMessage@@@@6B@",
 "?BGSGameWarningsHandler_GWSInstance@f4m_142bd7540@@3PEAXEA": "?GWSInstance@BGSGameWarningsHandler@@3VGameWarningsSink@1@A",
-"?BGSGameWarningsHandler_GameWarningsSink_ProcessEvent@f4m_140caae00@@YAIPEAD0@Z": "?ProcessEvent@GameWarningsSink@BGSGameWarningsHandler@@EEAA?AW4BSEventNotifyControl@@AEBUEvent@BSCoreMessage@@PEAV?$BSTEventSource@UEvent@BSCoreMessage@@@@@Z",
 "?BGSGameWarningsHandler_destroy_GWSInstance@f4m_142a9b090@@YAXXZ": "BGSGameWarningsHandler::`dynamic atexit destructor for 'GWSInstance''",
 "?BGSGameWarningsHandler_destroy_GWSInstance_2@f4m_142bd7540@@YAXXZ": "BGSGameWarningsHandler::`dynamic atexit destructor for 'GWSInstance''",
-"?BGSMessageBox_ctor@f4m_140caae00@@YAXIPEADPEBD@Z": "?BGSMessageBox@0@YAHIPEBD0ZZ",
 "?Create@MessageMenuManager@f4m_140caaba0@@QEAAXPEBD0PEAVIMessageBoxCallback@2@W4WARNING_TYPES@2@0000_N@Z": "?Create@MessageMenuManager@@QEAAXPEBD0PEAVIMessageBoxCallback@@W4WARNING_TYPES@@0000_N@Z",
 "?DAT_142d34a38@f4m_142bd7540@@3DA": "??_7?$BSTEventSink@UEvent@BSCoreMessage@@@@6B@",
-"?DAT_14378f248@f4m_140caae00@@3EA": "?bBlockMessageBoxes@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438cc980@f4m_140caada0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_140caada0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1458d0ae8@f4m_140caaba0@@3PEAVMessageMenuManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VMessageMenuManager@@U?$BSTSingletonSDMOpStaticBuffer@VMessageMenuManager@@@@@@@@CAAEAPEAVMessageMenuManager@@XZ@4PEAV3@EA",

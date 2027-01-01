@@ -44,39 +44,6 @@ extern "C" Cls_1426fd2f0* BoundScript_SimpleValue_ctor(Cls_1426fd2f0* self, uint
 }
 }   // namespace f4m_1426fd2f0
 
-// @f4 0x1426fd340
-// BSScript::BoundScript::SimpleValue::~SimpleValue   bsscriptboundscript.cpp:136
-namespace f4m_1426fd350 {
-// src: PC_PDB_2019 0x1426fd350
-namespace BSScript
-{
-    class BoundScript
-    {
-    public:
-        enum DiffType : unsigned int;
-
-        class SimpleValue
-        {
-        public:
-            ~SimpleValue();
-
-        private:
-            void DestructValue();
-
-            unsigned int eType : 16;
-            DiffType eDiffType : 16;
-            __int64 data[2];
-        };
-    };
-}
-
-// src: PC_PDB_2019 0x1426fd350
-BSScript::BoundScript::SimpleValue::~SimpleValue()
-{
-    DestructValue();
-}
-}   // namespace f4m_1426fd350
-
 // @f4 0x1426fd5e0
 // BSScript::BoundScript::SimpleValue::operator=   bsscriptboundscript.cpp:216
 namespace f4m_1426fd5f0 {
@@ -258,26 +225,6 @@ void BoundScript_SimpleValue_FromBool(TaggedObject* object, unsigned char flag)
 }
 }   // namespace f4m_1426fd7c0
 
-// @f4 0x1426fdc20
-// BSScript::BoundScript::SimpleValue::AsObjectHandle   bsscriptboundscript.cpp:431
-namespace f4m_1426fdc30 {
-struct Variant_1426fdc30 {
-    uint16_t type;  // 00
-    char pad02[6];
-    void* value;    // 08
-};
-
-// The pointer when the variant holds type 1, otherwise null.
-void BoundScript_SimpleValue_AsObjectHandle(const Variant_1426fdc30* variant, void** result)
-{
-    if (variant->type == 1) {
-        *result = variant->value;
-        return;
-    }
-    *result = 0;
-}
-}   // namespace f4m_1426fdc30
-
 // @f4 0x1426fdc40
 // BSScript::BoundScript::SimpleValue::AsInt   bsscriptboundscript.cpp:449
 namespace f4m_1426fdc50 {
@@ -355,26 +302,6 @@ void* Cache1426fdc90::BoundScript_SimpleValue_AsString(void* a2)
     return BSFixedString_op_assign(a2, p);
 }
 }   // namespace f4m_1426fdc90
-
-// @f4 0x1426fdcf0
-// BSScript::BoundScript::SimpleValue::AsBool   bsscriptboundscript.cpp:470
-namespace f4m_1426fdd00 {
-struct Variant_1426fdd00 {
-    uint16_t type;  // 00
-    char pad02[6];
-    bool value;     // 08
-};
-
-// True when the variant holds type 5 with a set flag.
-void BoundScript_SimpleValue_AsBool(const Variant_1426fdd00* variant, bool* result)
-{
-    if (variant->type == 5 && variant->value) {
-        *result = true;
-        return;
-    }
-    *result = false;
-}
-}   // namespace f4m_1426fdd00
 
 // @f4 0x1426fdf60
 // BSScript::BoundScript::SimpleValue::AsStruct   bsscriptboundscript.cpp:524
@@ -1650,51 +1577,6 @@ Entry_142700a20::Entry_142700a20()
 }
 }   // namespace f4m_142700a20
 
-// @f4 0x142700a40
-// BSScript::`anonymous namespace'::StructElement::StructElement   bsscriptboundscript.cpp:77
-namespace f4m_142700a50 {
-struct Object_142700a50 {
-    char head[8];
-    char value[1];  // 08
-};
-void BSFixedString_ctor(Object_142700a50* object);
-void BoundScript_SimpleValue_ctor_2(void* value, void* source);
-
-// Constructs the object (BSFixedString_ctor) with its value at +8 built from the source.
-Object_142700a50* BSScript_StructElement_ctor(Object_142700a50* object, void* unused, void* source)
-{
-    BSFixedString_ctor(object);
-    BoundScript_SimpleValue_ctor_2(object->value, source);
-    return object;
-}
-}   // namespace f4m_142700a50
-
-// @f4 0x142700a70
-// BSScript::`anonymous namespace'::StructElement::StructElement   bsscriptboundscript.cpp:76
-namespace f4m_142700a80 {
-struct Object
-{
-    uint8_t unknown000[0x8];
-    uint16_t unknown008;
-    uint16_t unknown00a;
-    uint8_t unknown00c[0x4];
-    void* unknown010;
-    void* unknown018;
-};
-
-void BSFixedString_ctor_3(Object* object);
-
-Object* BSScript_StructElement_ctor_2(Object* object)
-{
-    BSFixedString_ctor_3(object);
-    object->unknown008 = 0;
-    object->unknown00a = 1;
-    object->unknown018 = nullptr;
-    object->unknown010 = nullptr;
-    return object;
-}
-}   // namespace f4m_142700a80
-
 // @f4 0x142700ab0
 // BSTArray<BSScript::BoundScript::PropertySetting,BSScrapArrayAllocator>::~BSTArray<BSScript::BoundScript::PropertySetting,BSScrapArrayAllocator>   bstarray.inl:155
 namespace f4m_142700ac0 {
@@ -2258,141 +2140,3 @@ void BSTScatterTableBase_GetAtImpl(uint64_t arg1, uint64_t arg2, uint64_t arg3, 
     return;
 }
 }   // namespace f4m_1427015a0
-
-// @f4 0x142b47ad0
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142b47ae0 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor_2(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142b47ae0
-
-// @f4 0x142b47b00
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142b47b10 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor_2(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142b47b10
-
-// @f4 0x142b47b30
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142b47b40 {
-class BSFixedString;
-
-extern BSFixedString sSelfVarNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sSelfVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor_2(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142b47b40
-
-// @f4 0x142b47b60
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142b47b70 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor_2(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142b47b70
-
-// @f4 0x142b47b90
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142b47ba0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor_2(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142b47ba0
-
-// @f4 0x142c07480
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142c07490 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142c07490
-
-// @f4 0x142c07490
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142c074a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142c074a0
-
-// @f4 0x142c074a0
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142c074b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142c074b0
-
-// @f4 0x142c074b0
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142c074c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142c074c0
-
-// @f4 0x142c074c0
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142c074d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142c074d0

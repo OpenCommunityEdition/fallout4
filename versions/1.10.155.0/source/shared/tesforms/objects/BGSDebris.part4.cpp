@@ -10,51 +10,6 @@
 #include "BSSpinLock.h"
 #include <stddef.h>
 
-// @f4 0x1402eab90
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402eaba0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402eaba0
-
-// @f4 0x1402eabe0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402eabf0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402eabf0
-
 // @f4 0x1402eac30
 // BGSDebrisData::SetFileName   bgsdebris.cpp:214
 namespace f4m_1402eac40 {
@@ -98,24 +53,6 @@ void StringHolder::BGSDebrisData_SetFileName( const char* str )
 }
 }   // namespace f4m_1402eac40
 
-// @f4 0x1402ead00
-// BGSDebrisData::Copy   bgsdebris.cpp:228
-namespace f4m_1402ead10 {
-extern "C" void BGSDebrisData_SetFileName(void* self, void* ptr);
-
-extern "C" void BGSDebrisData_Copy(void* self, void* other)
-{
-    if (other == nullptr) {
-        return;
-    }
-    uint8_t* dst = reinterpret_cast<uint8_t*>(self);
-    uint8_t* src = reinterpret_cast<uint8_t*>(other);
-    dst[0x51] = src[0x51];
-    BGSDebrisData_SetFileName(self, *reinterpret_cast<void**>(src + 0x48));
-    dst[0x52] = src[0x52];
-}
-}   // namespace f4m_1402ead10
-
 // @f4 0x1402ead40
 // BGSDebris::BGSDebris   bgsdebris.cpp:41
 namespace f4m_1402ead50 {
@@ -144,37 +81,6 @@ Object* BGSDebris_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_1402ead50
-
-// @f4 0x1402ead80
-// BGSDebris::~BGSDebris   bgsdebris.cpp:48
-namespace f4m_1402ead90 {
-extern "C" void* DAT_142c6fda8;
-extern "C" void* DAT_142c70008;
-extern "C" void* DAT_142c4bf38;
-extern "C" void BGSDebris_ClearData(void* self);
-extern "C" void BSSimpleList_dtor(void* self);
-extern "C" void TESForm_dtor(void* self);
-
-extern "C" void BGSDebris_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142c6fda8;
-    *reinterpret_cast<void**>(p + 0x20) = &DAT_142c70008;
-    BGSDebris_ClearData(p);
-    BSSimpleList_dtor(p + 0x28);
-    *reinterpret_cast<void**>(p + 0x20) = &DAT_142c4bf38;
-    TESForm_dtor(p);
-}
-}   // namespace f4m_1402ead90
-
-// @f4 0x1402eadd0
-// BGSDebris::InitializeData   bgsdebris.cpp:55
-namespace f4m_1402eade0 {
-// Does nothing (an empty override or callback).
-void BGSDebris_InitializeData()
-{
-}
-}   // namespace f4m_1402eade0
 
 // @f4 0x1402eb1f0
 // BGSDebris::TestHavokLayer   bgsdebris.cpp:328
@@ -993,79 +899,6 @@ bool Lambda_1402ebae0::lambda_1ce18dab_op_call(const void* apColObj) const
 }
 }   // namespace f4m_1402ebae0
 
-// @f4 0x1402ebb70
-// <lambda_8bb4d5e9cdca0782dfee2598d6ffeac5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402ebb80 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8bb4d5e9_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402ebb80
-
-// @f4 0x1402ebc40
-// <lambda_4f659b860607c9011dbf96ed2d8e8da3>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402ebc50 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4f659b86_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402ebc50
-
-// @f4 0x1402ebc90
-// <lambda_4f659b860607c9011dbf96ed2d8e8da3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402ebca0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4f659b86(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402ebca0
-
 // @f4 0x1402ebcf0
 // BSVisit::TraverseScenegraphNPCollision<<lambda_1ce18dabd985e0944769109c107de0d2> >   bsnodevisitation.h:241
 namespace f4m_1402ebd00 {
@@ -1117,101 +950,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
     return result;
 }
 }   // namespace f4m_1402ebd00
-
-// @f4 0x1402ebe90
-// BGSDebrisData::BGSDebrisData   bgsdebris.h:40
-namespace f4m_1402ebea0 {
-struct EventSinkStorage
-{
-    void* entries;
-    uint32_t count;
-    uint32_t capacity;
-};
-
-struct EventLock
-{
-    uint32_t state;
-};
-
-EventSinkStorage* BSTArrayHeapAllocator_ctor(EventSinkStorage* storage);
-EventLock* BSTArrayBase_ctor(EventLock* lock);
-
-struct EventSinkQueue
-{
-    EventSinkStorage storage;
-    EventLock lock;
-
-    EventSinkQueue()
-    {
-        BSTArrayHeapAllocator_ctor(&storage);
-        BSTArrayBase_ctor(&lock);
-    }
-};
-
-struct EventDispatcher
-{
-    EventSinkQueue active;
-    EventSinkQueue pendingAdds;
-    EventSinkQueue pendingRemovals;
-    void* currentEvent;
-    bool dispatching;
-    uint8_t dispatchLimit;
-    bool notifying;
-
-    EventDispatcher() : currentEvent(0), dispatching(false), dispatchLimit(10), notifying(false) {}
-    EventDispatcher* BGSDebrisData_ctor();
-};
-
-EventDispatcher* EventDispatcher::BGSDebrisData_ctor()
-{
-    this->EventDispatcher::EventDispatcher();
-    return this;
-}
-}   // namespace f4m_1402ebea0
-
-// @f4 0x1402ec230
-// BGSDebris::`scalar deleting destructor'
-namespace f4m_1402ec240 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// BGSDebris (src: RTTI)
-struct BGSDebris {
-    const void* const* vtable;
-    char unknown08[0x18];
-    const void* const* vtableBGSPreloadable;
-    char member28[8];
-};
-
-// src: RTTI vtable ??_7BaseFormComponent@@6B@
-extern const void* const DAT_142c4bf38[];
-// src: RTTI vtable ??_7BGSDebris@@6B@
-extern const void* const DAT_142c6fda8[];
-// src: RTTI vtable ??_7BGSDebris@@6BBGSPreloadable@@@
-extern const void* const DAT_142c70008[];
-void BGSDebris_ClearData(void* object);
-void BSSimpleList_dtor(void* object);
-void TESForm_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the BGSDebris vtable)
-BGSDebris* BGSDebris_ScalarDeletingDestructor(BGSDebris* object, uint32_t flags)
-{
-    object->vtable = DAT_142c6fda8;
-    object->vtableBGSPreloadable = DAT_142c70008;
-    BGSDebris_ClearData(object);
-    BSSimpleList_dtor(object->member28);
-    object->vtableBGSPreloadable = DAT_142c4bf38;
-    TESForm_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1402ec240
 
 // @f4 0x1402ec2c0
 // BGSDebrisData::`scalar deleting destructor'
@@ -1365,28 +1103,6 @@ void BSSimpleList_RemoveHead(ItemList* list, NodeCallback callback, void* contex
 }
 }   // namespace f4m_1402ec960
 
-// @f4 0x1429c1560
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429c1570 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429c1570
-
-// @f4 0x1429c1570
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429c1580 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429c1580
-
 // @f4 0x1429c1580
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_1429c1590 {
@@ -1409,18 +1125,6 @@ void* init_MaxKeyValue_4(void) {
 }
 }   // namespace f4m_1429c15a0
 
-// @f4 0x1429c15a0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c15b0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c15b0
-
 // @f4 0x1429c15b0
 // `anonymous namespace'::`dynamic initializer for 'sDebrisFactory''   bgsdebris.cpp:36
 namespace f4m_1429c15c0 {
@@ -1437,26 +1141,6 @@ void init_sDebrisFactory()
 	atexit_f(destroy_sDebrisFactory);
 }
 }   // namespace f4m_1429c15c0
-
-// @f4 0x142b62b50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b62b60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b62b60
-
-// @f4 0x142b62b60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b62b70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b62b70
 
 // @f4 0x142b62b70
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

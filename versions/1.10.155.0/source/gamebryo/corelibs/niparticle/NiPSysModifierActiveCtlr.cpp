@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -6,8 +9,19 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierboolctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 
+NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr(const char *pcModifierName) : NiPSysModifierBoolCtlr(pcModifierName) {
+}
+
+NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr() {
+}
+
 void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool &bValue) {
     bValue = m_pkModifier->GetActive();
+}
+
+void NiPSysModifierActiveCtlr::SetTargetBoolValue(bool bValue) {
+    if (m_pkModifier->GetActive() != bValue)
+        m_pkModifier->SetActive(bValue);
 }
 
 void NiPSysModifierActiveCtlr::CopyMembers(NiPSysModifierActiveCtlr *pkDest, NiCloningProcess &kCloning) {
@@ -16,11 +30,18 @@ void NiPSysModifierActiveCtlr::CopyMembers(NiPSysModifierActiveCtlr *pkDest, NiC
 
 namespace CreateNS_NiPSysModifierActiveCtlr {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysModifierActiveCtlr::CreateObject();
 }
 
 }  // namespace CreateNS_NiPSysModifierActiveCtlr
+
+NiObject *NiPSysModifierActiveCtlr::CreateObject() {
+    AutoMemContext tempMemContext7(MC_GB_PARTICLES, false, __FILE__, __LINE__);
+    NiObject *pObject;
+    pObject = new NiPSysModifierActiveCtlr;
+    return pObject;
+}
 
 void NiPSysModifierActiveCtlr::LoadBinary(NiStream &kStream) {
     NiPSysModifierBoolCtlr::LoadBinary(kStream);
@@ -28,4 +49,16 @@ void NiPSysModifierActiveCtlr::LoadBinary(NiStream &kStream) {
 
 void NiPSysModifierActiveCtlr::LinkObject(NiStream &kStream) {
     NiPSysModifierBoolCtlr::LinkObject(kStream);
+}
+
+bool NiPSysModifierActiveCtlr::RegisterStreamables(NiStream &kStream) {
+    return NiPSysModifierBoolCtlr::RegisterStreamables(kStream);
+}
+
+void NiPSysModifierActiveCtlr::SaveBinary(NiStream &kStream) {
+    NiPSysModifierBoolCtlr::SaveBinary(kStream);
+}
+
+bool NiPSysModifierActiveCtlr::IsEqual(NiObject *pkObject) {
+    return NiPSysModifierBoolCtlr::IsEqual(pkObject);
 }

@@ -10,28 +10,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x140052c50
-// BGSModelMaterialSwap::BGSModelMaterialSwap   bgsmodelmaterialswap.cpp:84
-namespace f4m_140052c50 {
-extern "C" {
-    void TESModel_ctor(void* self);
-    void TESModel_InitializeDataComponent(void* self);
-    extern void* DAT_142c4c2c8;
-}
-
-struct S { void* vtbl; char pad[0x28]; uint64_t ptr; uint32_t bits; };
-
-S* BGSModelMaterialSwap_ctor(S* self)
-{
-    TESModel_ctor(self);
-    self->vtbl = &DAT_142c4c2c8;
-    TESModel_InitializeDataComponent(self);
-    self->ptr = 0;
-    self->bits = 0x7f7fffff;
-    return self;
-}
-}   // namespace f4m_140052c50
-
 // @f4 0x140052c90
 // BGSModelMaterialSwap::~BGSModelMaterialSwap   bgsmodelmaterialswap.cpp:103
 namespace f4m_140052c90 {
@@ -65,23 +43,6 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t arg1)
     return TESModel_dtor(arg1);
 }
 }   // namespace f4m_140052c90
-
-// @f4 0x140052d00
-// BGSModelMaterialSwap::InitializeDataComponent   bgsmodelmaterialswap.cpp:90
-namespace f4m_140052d00 {
-extern "C" {
-    void TESModel_InitializeDataComponent(void* self);
-}
-
-struct S { char pad[0x30]; uint64_t ptr; uint32_t bits; };
-
-void BGSModelMaterialSwap_InitializeDataComponent(S* self)
-{
-    TESModel_InitializeDataComponent(self);
-    self->ptr = 0;
-    self->bits = 0x7f7fffff;
-}
-}   // namespace f4m_140052d00
 
 // @f4 0x140052d30
 // BGSModelMaterialSwap::ClearDataComponent   bgsmodelmaterialswap.cpp:109
@@ -433,123 +394,6 @@ int32_t KindCounter::lambda_1124bcae_op_call(CountTarget* a_target)
 }
 }   // namespace f4m_140053790
 
-// @f4 0x140053840
-// <lambda_684d543f186018315baf226de31342ae>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140053840 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_684d543f_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140053840
-
-// @f4 0x1400538c0
-// <lambda_d3f6a713af65e96854ba47754cb99923>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1400538c0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d3f6a713_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1400538c0
-
-// @f4 0x140053950
-// <lambda_464b474c2cf4e58981e2f84efa449576>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140053950 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_464b474c_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140053950
-
-// @f4 0x140053970
-// <lambda_464b474c2cf4e58981e2f84efa449576>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140053970 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_464b474c(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140053970
-
-// @f4 0x1400539c0
-// <lambda_d1d776fa581ec3ea2e3723d1da0bed30>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1400539c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1d776fa_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1400539c0
-
-// @f4 0x140053a10
-// <lambda_d1d776fa581ec3ea2e3723d1da0bed30>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140053a10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1d776fa(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140053a10
-
 // @f4 0x140053a70
 // BSTArray<BGSMaterialSwap *,BSTArrayHeapAllocator>::ForEach<<lambda_56e6984bf5175d5c600af5dfa9212fd1> >   bstarray.h:700
 namespace f4m_140053a70 {
@@ -781,16 +625,6 @@ bool BSLightingShaderProperty::ApplyMaterial()
 }
 }   // namespace f4m_140054170
 
-// @f4 0x140054320
-// BSGeometry::QShaderProperty   bsgeometry.h:117
-namespace f4m_140054320 {
-uintptr_t BSGeometry_QShaderProperty(const void* record)
-{
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const uintptr_t*>(data + 0x138);
-}
-}   // namespace f4m_140054320
-
 // @f4 0x140054330
 // BSLightingShaderProperty::QWritableLightingShaderMaterial   bslightingshaderproperty.h:241
 namespace f4m_140054330 {
@@ -806,15 +640,3 @@ uint64_t BSLightingShaderProperty_QWritableLightingShaderMaterial(const Object_1
     return object->value;
 }
 }   // namespace f4m_140054330
-
-// @f4 0x1429a2900
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429a2910 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429a2910

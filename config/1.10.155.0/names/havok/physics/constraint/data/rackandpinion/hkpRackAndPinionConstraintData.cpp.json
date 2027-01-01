@@ -4,12 +4,7 @@
 "?setInWorldSpace@hkpRackAndPinionConstraintData@f4m_141f769d0@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@11MW4Type@12@@Z": "?setInWorldSpace@hkpRackAndPinionConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@11MW4Type@1@@Z"
 },
 "3": {
-"?getType@hkpRackAndPinionConstraintData@f4m_141f76f70@@UEBAHXZ": "?getType@hkpRackAndPinionConstraintData@@UEBAHXZ",
-"?hkpConstraintData_getConstraintInfoUtil@f4m_141f77030@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
 "?hkpRackAndPinionConstraintData_Atoms_ctor@f4m_141f77060@@YAPEAURecord@1@PEAU21@@Z": "??0Atoms@hkpRackAndPinionConstraintData@@QEAA@XZ",
-"?hkpRackAndPinionConstraintData_Atoms_getAtoms@f4m_141f77090@@YAPEAXPEAX@Z": "?getAtoms@Atoms@hkpRackAndPinionConstraintData@@QEBAPEBUhkpConstraintAtom@@XZ",
-"?hkpRackAndPinionConstraintData_getConstraintInfo@f4m_141f77030@@YAXPEAUObject@1@PEAX@Z": "?getConstraintInfo@hkpRackAndPinionConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
-"?hkpRackAndPinionConstraintData_getRuntimeInfo@f4m_141f77050@@YAXPEAX0PEAUObject@1@@Z": "?getRuntimeInfo@hkpRackAndPinionConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
 "?isOrthonormal@hkRotationf@f4m_141f76f80@@QEBA_NM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
 "?isValid@hkpRackAndPinionConstraintData@f4m_141f76f80@@UEBA?AVhkBool@2@XZ": "?isValid@hkpRackAndPinionConstraintData@@UEBA?AVhkBool@@XZ"
 }

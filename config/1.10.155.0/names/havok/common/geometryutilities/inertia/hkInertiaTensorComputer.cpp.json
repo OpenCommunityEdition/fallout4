@@ -185,5 +185,28 @@
 "hkMath_hkSse_signMask": "?hkSse_signMask@hkMath@@3QBHB",
 "hkMatrix3f_sub": "?sub@hkMatrix3f@@QEAAXAEBV1@@Z",
 "linearLimit_f": "linearLimit"
+},
+"15": {
+"??$constructWithCopy@UhkMassElement@f4m_141768ce0@@@hkArrayUtil@f4m_141768ce0@@SAXPEAUhkMassElement@1@HAEBU21@U?$TraitBool@$0A@@hkTrait@1@@Z": "??$constructWithCopy@UhkMassElement@@@hkArrayUtil@@SAXPEAUhkMassElement@@HAEBU1@U?$TraitBool@$0A@@hkTrait@@@Z",
+"DAT_143828480": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
+"DAT_1438284f0": "?g_vectorfConstants@@3QBT__m128@@B+0xa0",
+"DAT_143828580": "?g_vectorfConstants@@3QBT__m128@@B+0x130",
+"DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"DAT_143828630": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"DAT_143828640": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
+"coeff0_f": "coeff0",
+"coeff1_f": "coeff1",
+"coeff2_f": "coeff2",
+"coeff3_f": "coeff3",
+"coeff4_f": "coeff4",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"hkInertiaTensorComputer_computeConvexHullMassProperties": "?computeConvexHullMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@AEBUhkStridedVertices@@MAEAUhkMassProperties@@@Z",
+"hkMassProperties_scaleToMass": "?scaleToMass@hkMassProperties@@QEAAXAEBVhkSimdFloat32@@@Z",
+"hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
+"hkMath_hkSse_floatOne": "?hkSse_floatOne@hkMath@@3QBHB",
+"hkMath_hkSse_piOver2": "?hkSse_piOver2@hkMath@@3QBHB",
+"hkMath_hkSse_signMask": "?hkSse_signMask@hkMath@@3QBHB",
+"hkMatrix3f_sub": "?sub@hkMatrix3f@@QEAAXAEBV1@@Z",
+"linearLimit_f": "linearLimit"
 }
 }

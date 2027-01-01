@@ -8,8 +8,10 @@ class __declspec(dllexport) BSISoundOutputModel;
 #include "bsaudio/bsisoundoutputmodel.h"
 #include "bsaudio/bssoundmessagecontainers.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bssystem/bstsmartpointer.h"
 
+template unsigned int FindFirstGreaterThanSorted<unsigned int, BSTArrayHeapAllocator>(BSTArray<unsigned int, BSTArrayHeapAllocator> const &, unsigned int const &);
 template BSTSmartPointer<BSAudioDataSrcBase, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSAudioDataSrcBase * BSTSmartPointerIntrusiveRefCount<BSAudioDataSrcBase>::Acquire(BSAudioDataSrcBase *);
 template unsigned int const & BSTArray<unsigned int, BSTArrayHeapAllocator>::GetLast() const;

@@ -872,24 +872,6 @@ void* BGSMusicType_GetFormEditorID(void* param_rcx)
 }
 }   // namespace f4m_1404bbdc0
 
-// @f4 0x1404bbde0
-// BGSMusicType::SetFormEditorID   bgsmusictype.cpp:350
-namespace f4m_1404bbdf0 {
-// BGSMusicType_SetFormEditorID: 20 bytes.
-// Forwarder on BGSMusicType (src: RTTI): steps the incoming pointer 0x70
-// bytes forward to the subobject the callee works on. Always returns true.
-
-struct BGSMusicType;
-
-void BSFixedString_op_shift_left(BGSMusicType* object);
-
-bool BGSMusicType_SetFormEditorID(BGSMusicType* object)
-{
-    BSFixedString_op_shift_left(reinterpret_cast<BGSMusicType*>(reinterpret_cast<char*>(object) + 0x70));
-    return true;
-}
-}   // namespace f4m_1404bbdf0
-
 // @f4 0x1404bc2d0
 // BGSMusicType::`scalar deleting destructor'
 namespace f4m_1404bc2e0 {
@@ -918,57 +900,6 @@ BGSMusicType* BGSMusicType::BGSMusicType_scalar_deleting_destructor(uint32_t fla
     return this;
 }
 }   // namespace f4m_1404bc2e0
-
-// @f4 0x1404bc4e0
-// BSIMusicType::QCycleTracks   bsimusictype.h:115
-namespace f4m_1404bc4f0 {
-struct Record_1404bc4f0
-{
-    unsigned __int64 unk00;
-    unsigned int flags;
-};
-unsigned char BSIMusicType_QCycleTracks(const Record_1404bc4f0* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1404bc4f0
-
-// @f4 0x1404bc520
-// BSIMusicType::QPlaysOnce   bsimusictype.h:113
-namespace f4m_1404bc530 {
-struct Record_1404bc530
-{
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    bool flag : 1;
-};
-bool BSIMusicType_QPlaysOnce(const Record_1404bc530* record)
-{
-    return record->flag;
-}
-}   // namespace f4m_1404bc530
-
-// @f4 0x1404bc530
-// BSIMusicType::QUseTrackOrder   bsimusictype.h:116
-namespace f4m_1404bc540 {
-struct Record_1404bc540
-{
-    unsigned __int64 unk00;
-    unsigned int flags;
-};
-unsigned char BSIMusicType_QUseTrackOrder(const Record_1404bc540* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 3);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1404bc540
 
 // @f4 0x1429d0650
 // `anonymous namespace'::`dynamic initializer for 'sMusicTypeFactory''   bgsmusictype.cpp:31

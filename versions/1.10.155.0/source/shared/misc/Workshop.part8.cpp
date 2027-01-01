@@ -158,58 +158,6 @@ void* Workshop_WorkshopMenuNode_scalar_deleting_destructor(void* object, uint32_
 }
 }   // namespace f4m_14023e170
 
-// @f4 0x14023e1c0
-// Workshop::WorkshopReferenceEventSink::`scalar deleting destructor'
-namespace f4m_14023e1d0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct TESOpenCloseEvent;
-struct TESDestructionStageChangedEvent;
-namespace TESHarvestEvent { struct ItemHarvested; }
-namespace LocationLinked { struct Event; }
-namespace Bleedout { struct Event; }
-
-template<class Event>
-struct BSTEventSink
-{
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, void* source);
-};
-
-struct WorkshopReferenceEventSink :
-    BSTEventSink<TESOpenCloseEvent>,
-    BSTEventSink<TESDestructionStageChangedEvent>,
-    BSTEventSink<TESHarvestEvent::ItemHarvested>,
-    BSTEventSink<LocationLinked::Event>,
-    BSTEventSink<Bleedout::Event>
-{
-    WorkshopReferenceEventSink* Workshop_WorkshopReferenceEventSink_scalar_deleting_destructor(uint32_t flags);
-};
-
-WorkshopReferenceEventSink* WorkshopReferenceEventSink::Workshop_WorkshopReferenceEventSink_scalar_deleting_destructor(uint32_t flags)
-{
-    this->BSTEventSink<Bleedout::Event>::~BSTEventSink();
-    this->BSTEventSink<LocationLinked::Event>::~BSTEventSink();
-    this->BSTEventSink<TESHarvestEvent::ItemHarvested>::~BSTEventSink();
-    this->BSTEventSink<TESDestructionStageChangedEvent>::~BSTEventSink();
-    this->BSTEventSink<TESOpenCloseEvent>::~BSTEventSink();
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_14023e1d0
-
 // @f4 0x14023e240
 // hknpAnyHitCollector::`scalar deleting destructor'
 namespace f4m_14023e250 {
@@ -884,29 +832,6 @@ uint32_t BhkNPCollisionObjectPtrArray::BSTArray_Add_19(BhkNPCollisionObject* con
 }
 }   // namespace f4m_14023ecf0
 
-// @f4 0x14023eda0
-// BSTArray<PowerUtils::GridConnection,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_14023edb0 {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_Add_20(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_14023edb0
-
 // @f4 0x14023ee00
 // BSTArray<Workshop::MovingStackedItem,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_14023ee10 {
@@ -961,38 +886,6 @@ uint32_t TransformItemArray::BSTArray_Add_21(const TransformItem& item)
     return index;
 }
 }   // namespace f4m_14023ee10
-
-// @f4 0x14023eeb0
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_14023eec0 {
-// BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215(const BSPointerHandleTESObjectREFRBSUntypedPointerHandle215& other)
-    {
-        value0 = other.value0;
-    }
-
-    uint32_t value0;
-};
-class ScrapHeap;
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSPointerHandleTESObjectREFRBSUntypedPointerHandle215& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::Add(const BSPointerHandleTESObjectREFRBSUntypedPointerHandle215& item)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSPointerHandleTESObjectREFRBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleTESObjectREFRBSUntypedPointerHandle215(item);
-    }
-    return index;
-}
-}   // namespace f4m_14023eec0
 
 // @f4 0x14023ef10
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >,BSScrapArrayAllocator>::Add   bstarray.inl:584
@@ -1076,26 +969,3 @@ uint32_t BSTObjectArena_Add(PointerBlockPool* pool, void* const* value)
     return pool->count - 1;
 }
 }   // namespace f4m_14023ef90
-
-// @f4 0x14023efe0
-// BSTObjectArena<PowerUtils::GridSaveLoadData,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:176
-namespace f4m_14023eff0 {
-uint64_t BSTObjectArena_Reserve_2();
-
-uint32_t BSTObjectArena_Add_3(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult1 = BSTObjectArena_Reserve_2();
-    if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
-        *reinterpret_cast<uint32_t*>(callResult1) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-        *reinterpret_cast<uint32_t*>(callResult1 + 0x4) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-        *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = value6;
-        const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
-        return (value8 - 1);
-    }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
-    return (value2 - 1);
-}
-}   // namespace f4m_14023eff0

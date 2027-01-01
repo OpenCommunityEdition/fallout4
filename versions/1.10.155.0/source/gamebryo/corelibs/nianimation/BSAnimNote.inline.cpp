@@ -4,6 +4,7 @@ class __declspec(dllexport) BSAnimNotes;
 
 #include "gamebryo/corelibs/nianimation/bsanimnote.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<BSAnimNote::AnimNoteType>(NiBinaryStream &, BSAnimNote::AnimNoteType *, unsigned int);

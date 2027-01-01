@@ -9,13 +9,16 @@ class __declspec(dllexport) hkVector4d;
 class __declspec(dllexport) hkSimdDouble64;
 class __declspec(dllexport) hkTransformd;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/matrix/hkmatrix3d.h"
 #include "havok/common/base/math/matrix/hktransformd.h"
 #include "havok/common/base/math/vector/hksimddouble64.h"
 #include "havok/common/base/math/vector/hkvector4d.h"
+#include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/system/io/ostream/hkostream.h"
 #include "havok/common/base/system/io/writer/array/hkarraystreamwriter.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/system/io/filesystem/hkfilesystem.h"

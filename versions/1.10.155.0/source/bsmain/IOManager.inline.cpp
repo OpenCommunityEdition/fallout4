@@ -6,15 +6,18 @@ class __declspec(dllexport) IOTask;
 class __declspec(dllexport) BSTaskThread;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstintrusiverbtree.h"
 #include "bscore/bstlocklessqueue.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanager.local.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template void BSSwap<IOTask *>(IOTask *&, IOTask *&);

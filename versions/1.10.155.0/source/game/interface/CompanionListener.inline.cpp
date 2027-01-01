@@ -2,6 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CompanionMenuEnabled;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -9,11 +13,19 @@ class __declspec(dllexport) CompanionMenuEnabled;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/hud/hudevents.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template void BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<CompanionMenuEnabled> *const &>(unsigned int, unsigned int, BSTEventSink<CompanionMenuEnabled> *const &);
 template BSTGlobalEvent::EventSource<CompanionMenuEnabled> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);

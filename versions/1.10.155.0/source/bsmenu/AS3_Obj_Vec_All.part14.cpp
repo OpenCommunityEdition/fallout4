@@ -350,23 +350,6 @@ void* AS3_VectorBase_scalar_deleting_destructor_3(Object2* apArg1, int apArg2)
 }
 }   // namespace f4m_1422bc4c0
 
-// @f4 0x1422bc500
-// Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::`scalar deleting destructor'
-namespace f4m_1422bc510 {
-void op_delete(void*);
-void AS3_VectorBase_dtor_4(void*, int);
-
-void* AS3_VectorBase_scalar_deleting_destructor_4(void* apArg1, int apArg2)
-{
-    AS3_VectorBase_dtor_4(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422bc510
-
 // @f4 0x1422bc530
 // Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::`scalar deleting destructor'
 namespace f4m_1422bc540 {

@@ -2,6 +2,6 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 
-NiObject * BSDynPosData::CreateClone(NiCloningProcess &__formal) {
+NiObject *BSDynPosData::CreateClone(NiCloningProcess &) {
     return this;
 }

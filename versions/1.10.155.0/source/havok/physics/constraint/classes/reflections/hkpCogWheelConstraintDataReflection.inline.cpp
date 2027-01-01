@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hkpCogWheelConstraintAtom;
 class __declspec(dllexport) hkpCogWheelConstraintData;
 
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraint/data/cogwheel/hkpcogwheelconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 

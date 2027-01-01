@@ -4,6 +4,7 @@ struct __declspec(dllexport) hkbCharacterControllerModifierControlData;
 class __declspec(dllexport) hkbCharacterControllerModifier;
 
 #include "havok/behavior/behavior/modifier/charactercontroller/hkbcharactercontrollermodifier.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkEnum<hkbCharacterControllerModifier::InitialVelocityCoordinates, signed char>::hkEnum(hkbCharacterControllerModifier::InitialVelocityCoordinates);

@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSListForm.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template unsigned int Find<TESForm *, BSTArrayHeapAllocator, TESForm *>(BSTArray<TESForm *, BSTArrayHeapAllocator> const &, TESForm *const &, unsigned int);
 template ConcreteFormFactory<BGSListForm, 94>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSListForm, 94, 38, 4>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<BGSListForm, 94>::~ConcreteFormFactory();

@@ -1872,30 +1872,6 @@ void* BSTSingletonSDM_QInstance()
 }
 }   // namespace f4m_140024a30
 
-// @f4 0x140024a40
-// BSTSingletonSDM<MenuTopicManager,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_140024a40 {
-extern void* DAT_1458ceb30;
-
-// Returns the pointer stored in the global DAT_1458ceb30.
-void* BSTSingletonSDM_QInstance_2()
-{
-    return DAT_1458ceb30;
-}
-}   // namespace f4m_140024a40
-
-// @f4 0x140024a50
-// BSTSingletonSDM<PlayerCamera,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_140024a50 {
-extern void* DAT_1458ceb28;
-
-// Returns the pointer stored in the global DAT_1458ceb28.
-void* BSTSingletonSDM_QInstance_3()
-{
-    return DAT_1458ceb28;
-}
-}   // namespace f4m_140024a50
-
 // @f4 0x140024a60
 // BSTSingletonSDMBase<BSTSDMTraits<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton> > >::QInstance   bstsingleton.h:138
 namespace f4m_140024a60 {
@@ -1908,30 +1884,6 @@ void* BSTSingletonSDMBase_QInstance()
 }
 }   // namespace f4m_140024a60
 
-// @f4 0x140024a70
-// BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager,BSTSingletonSDMOpStaticBuffer<MenuTopicManager> > >::QInstance   bstsingleton.h:138
-namespace f4m_140024a70 {
-extern void* DAT_1458ceb30;
-
-// Returns the pointer stored in the global DAT_1458ceb30.
-void* BSTSingletonSDMBase_QInstance_2()
-{
-    return DAT_1458ceb30;
-}
-}   // namespace f4m_140024a70
-
-// @f4 0x140024a80
-// BSTSingletonSDMBase<BSTSDMTraits<PlayerCamera,BSTSingletonSDMOpStaticBuffer<PlayerCamera> > >::QInstance   bstsingleton.h:138
-namespace f4m_140024a80 {
-extern void* DAT_1458ceb28;
-
-// Returns the pointer stored in the global DAT_1458ceb28.
-void* BSTSingletonSDMBase_QInstance_3()
-{
-    return DAT_1458ceb28;
-}
-}   // namespace f4m_140024a80
-
 // @f4 0x140024a90
 // BSTSingletonSDMBase<BSTSDMTraits<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton> > >::QInstancePtr   bstsingleton.h:81
 namespace f4m_140024a90 {
@@ -1943,30 +1895,6 @@ void** BSTSingletonSDMBase_QInstancePtr()
     return &DAT_1458ceb20;
 }
 }   // namespace f4m_140024a90
-
-// @f4 0x140024aa0
-// BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager,BSTSingletonSDMOpStaticBuffer<MenuTopicManager> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_140024aa0 {
-extern void* DAT_1458ceb30;
-
-// Returns the address of the global slot DAT_1458ceb30.
-void** BSTSingletonSDMBase_QInstancePtr_2()
-{
-    return &DAT_1458ceb30;
-}
-}   // namespace f4m_140024aa0
-
-// @f4 0x140024ab0
-// BSTSingletonSDMBase<BSTSDMTraits<PlayerCamera,BSTSingletonSDMOpStaticBuffer<PlayerCamera> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_140024ab0 {
-extern void* DAT_1458ceb28;
-
-// Returns the address of the global slot DAT_1458ceb28.
-void** BSTSingletonSDMBase_QInstancePtr_3()
-{
-    return &DAT_1458ceb28;
-}
-}   // namespace f4m_140024ab0
 
 // @f4 0x140024ac0
 // BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::QInstanceS   ipackagedata.h:153

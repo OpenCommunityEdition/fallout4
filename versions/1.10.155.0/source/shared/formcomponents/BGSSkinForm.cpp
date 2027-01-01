@@ -9,7 +9,7 @@ void BGSSkinForm::InitializeDataComponent() {
 
 void BGSSkinForm::ClearDataComponent() {}
 
-const char * BGSSkinForm::GetFormSkinEditorID() {
+const char *BGSSkinForm::GetFormSkinEditorID() {
     if (pFormSkin)
         return pFormSkin->GetFormEditorID();
     return "";

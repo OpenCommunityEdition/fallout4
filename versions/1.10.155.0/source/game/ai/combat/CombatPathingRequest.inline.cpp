@@ -12,17 +12,28 @@ class __declspec(dllexport) CombatPathingSearchArea;
 class __declspec(dllexport) PathingStreamLoadGame;
 class __declspec(dllexport) PathingStreamSaveGame;
 class __declspec(dllexport) CombatPathBuilder;
+class __declspec(dllexport) BSPathingStart;
 class __declspec(dllexport) CombatPathingSearchPolicyStandard;
 class __declspec(dllexport) CombatPathingGoalPolicyLocation;
 #ifdef BETAVERSION
 struct __declspec(dllexport) BSNavmeshTriHandle;
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
@@ -34,6 +45,9 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -46,10 +60,12 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 #include "game/ai/combat/combatpathingrequest.local.h"
 #include "game/ai/combat/combattunnelpath.h"
 #include "game/ai/movement/pathingstreamsaveloadgame.h"
+#include "game/ai/movement/staticavoidnodemanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #ifdef BETAVERSION
 #include "bscore/bstsmallarray.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combatdebugmanager.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -78,12 +94,16 @@ template unsigned int CombatPathBuilderUtilities::GetBuilderType<CombatPathingRe
 template unsigned int CombatPathBuilderUtilities::GetBuilderType<CombatPathingGoalPolicyMultiGoal>();
 template CombatPathingGoalPolicyMultiGoal * CombatNavmeshSearch::GetGoalPolicy<CombatPathingGoalPolicyMultiGoal>();
 template bool BSPathingStreamRead::Read<BSNavmeshTriLocation>(BSNavmeshTriLocation &);
+template bool BSPathingStreamWrite::Write<BSNavmeshTriLocation>(BSNavmeshTriLocation const &);
 template BSContainer::ArrayElementDeleter<CombatPathingDebugData::PathData>::ArrayElementDeleter();
+template AutoRegisterCombatObject<CombatPathingDebugData>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatPathingSearchArea>::AutoRegisterCombatObject();
+template AutoRegisterCreator<CombatPathingDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatPathingRequestAdapter, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatPathingRequestMultiGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatPathingRequestStandard, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatPathingSearchArea, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
@@ -102,6 +122,7 @@ template BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::BST
 template BSTArrayConstIterator<CombatPathingDebugData::PathData *>::BSTArrayConstIterator(CombatPathingDebugData::PathData *const *);
 template BSTArrayConstIterator<CombatPathingLocationWeightedGoal>::BSTArrayConstIterator(CombatPathingLocationWeightedGoal const *);
 template BSTArrayIterator<CombatPathingDebugData::PathData *>::BSTArrayIterator(CombatPathingDebugData::PathData **);
+template BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>::BSTDerivedCreator();
 template BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>::BSTDerivedCreator();
 template BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>::BSTDerivedCreator();
 template BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>::BSTDerivedCreator();
@@ -113,11 +134,14 @@ template BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple
 template BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>::BSTTuple();
 template CombatNavmeshSearchTunnel<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::CombatNavmeshSearchTunnel(CombatPathBuilder *, BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::CombatPathBuilderT(BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
+template AutoRegisterCombatObject<CombatPathingDebugData>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatPathingSearchArea>::~AutoRegisterCombatObject();
+template AutoRegisterCreator<CombatPathingDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
 template AutoRegisterCreator<CombatPathingRequestAdapter, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
 template AutoRegisterCreator<CombatPathingRequestMultiGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
 template AutoRegisterCreator<CombatPathingRequestStandard, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
 template AutoRegisterCreator<CombatPathingSearchArea, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
@@ -136,6 +160,7 @@ template BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::~BS
 template BSTArrayConstIterator<CombatPathingDebugData::PathData *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<CombatPathingLocationWeightedGoal>::~BSTArrayConstIterator();
 template BSTArrayIterator<CombatPathingDebugData::PathData *>::~BSTArrayIterator();
+template BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>::~BSTDerivedCreator();
@@ -186,6 +211,7 @@ template void BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>
 template BSPathingRequest * BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>::Create() const;
 template CombatObjectBase * BSTDerivedCreator<CombatPathingSearchArea, CombatObjectBase>::Create() const;
 template CombatNavmeshSearch * CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::CreateNavmeshSearch();
+template void BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
 template void BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
 template void BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
@@ -225,6 +251,7 @@ template bool BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::SetSize(uns
 template bool BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::StartSearch();
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::StartSearch();
+template struct Emit<bool (*)(BSPathingStreamWrite &, const BSNavmeshTriLocation &), &BSPathingStream::Trait<BSNavmeshTriLocation>::Write>;
 template BSTArrayIterator<CombatPathingDebugData::PathData *> BSTArray<CombatPathingDebugData::PathData *, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BSPathingStart> BSTArray<BSPathingStart, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<CombatPathingLocationWeightedGoal> BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::begin() const;
@@ -240,6 +267,7 @@ template void BSTArray<NiPointer<CombatPathingDebugData>, BSScrapArrayAllocator>
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator>::ConstructItems<float, NiPointer<CombatPathingDebugData>>(unsigned int, unsigned int, float, NiPointer<CombatPathingDebugData>);
 template void BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::ConstructItems<CombatNavmeshSearchNode, BSNavmeshTriLocation>(unsigned int, unsigned int, CombatNavmeshSearchNode, BSNavmeshTriLocation);
 template bool BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::CopyTo<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>(BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator> &) const;
+template unsigned int CombatPathBuilderUtilities::GetBuilderType<CombatPathingRequestMultiGoal const>(CombatPathingRequestMultiGoal const *);
 template CombatPathingDebugData::PathData *&& std::move<CombatPathingDebugData::PathData *&>(CombatPathingDebugData::PathData *&);
 template BSTTuple<unsigned char, unsigned char> && std::move<BSTTuple<unsigned char, unsigned char> &>(BSTTuple<unsigned char, unsigned char> &);
 template BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> && std::move<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> &>(BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> &);
@@ -276,6 +304,9 @@ template unsigned int BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::AddU
 template unsigned int BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<CombatPathingDebugData>, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<NiPointer<CombatPathingDebugData>, BSScrapArrayAllocator>::Clear(bool);
+template CombatObjectBase * BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>::Create() const;
+template BSPathingRequest * BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>::Create() const;
+template BSPathingRequest * BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>::Create() const;
 template void BSTArray<NiPointer<CombatPathingDebugData>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template CombatPathingDebugData::PathData *& BSTArray<CombatPathingDebugData::PathData *, BSTArrayHeapAllocator>::GetLast();
 template void BSTTuple<unsigned char, unsigned char>::Set(BSTTuple<unsigned char, unsigned char> &&);

@@ -620,43 +620,6 @@ static auto s_fn = &hkVector4UtilImpl<double>::rotateInversePoints;
 extern "C" void* g_ref = &s_fn;
 }   // namespace f4m_141ab4400
 
-// @f4 0x141ab4510
-// hkVector4UtilImpl<double>::rotatePoints   hkvector4util.inl:869
-namespace f4m_141ab4520 {
-struct __declspec(align(32)) hkVector4d {
-    __m128d xy;
-    __m128d zw;
-};
-
-struct hkMatrix3d {
-    hkVector4d m_col0;
-    hkVector4d m_col1;
-    hkVector4d m_col2;
-};
-
-template <typename T>
-struct hkVector4UtilImpl {
-    static void rotatePoints(const hkMatrix3d& matrix, const hkVector4d* vectorsIn, int numVectors, hkVector4d* vectorsOut);
-};
-
-// src: PC_PDB_2019 0x141ab4520
-template <>
-void hkVector4UtilImpl<double>::rotatePoints(const hkMatrix3d& matrix, const hkVector4d* vectorsIn, int numVectors, hkVector4d* vectorsOut) {
-    hkVector4d c0 = matrix.m_col0;
-    hkVector4d c1 = matrix.m_col1;
-    hkVector4d c2 = matrix.m_col2;
-    int i = numVectors - 1;
-    do {
-        const hkVector4d& v = vectorsIn[i];
-        __m128d vx = _mm_unpacklo_pd(v.xy, v.xy);
-        __m128d vy = _mm_unpackhi_pd(v.xy, v.xy);
-        __m128d vz = _mm_unpacklo_pd(v.zw, v.zw);
-        vectorsOut[i].xy = _mm_add_pd(_mm_add_pd(_mm_mul_pd(c1.xy, vy), _mm_mul_pd(c0.xy, vx)), _mm_mul_pd(c2.xy, vz));
-        vectorsOut[i].zw = _mm_add_pd(_mm_add_pd(_mm_mul_pd(c1.zw, vy), _mm_mul_pd(c0.zw, vx)), _mm_mul_pd(c2.zw, vz));
-    } while (--i >= 0);
-}
-}   // namespace f4m_141ab4520
-
 // @f4 0x141ab46c0
 // hkMatrix3d::setInverseSymmetric   hkmatrix3d.inl:262
 namespace f4m_141ab46d0 {

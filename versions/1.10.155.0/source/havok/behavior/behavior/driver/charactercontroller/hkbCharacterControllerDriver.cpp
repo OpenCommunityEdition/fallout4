@@ -1,6 +1,9 @@
 #include "havok/behavior/utilities/physics/interface/hkbcharactercontroller.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/driver/charactercontroller/hkbcharactercontrollerdriver.h"
+
+hkbCharacterControllerDriver::~hkbCharacterControllerDriver() {}
 
 bool hkbCharacterControllerDriver::isEnabled() const {
     return m_isEnabled;
@@ -11,6 +14,18 @@ void hkbCharacterControllerDriver::setEnabled(bool abValue) {
         m_isEnabled = abValue;
         reset();
     }
+}
+
+bool hkbCharacterControllerDriver::isIntegratedWithPhysics() const {
+    return m_controller && m_controller->isIntegratedWithPhysics();
+}
+
+bool hkbCharacterControllerDriver::isSupported() const {
+    return m_isSupported;
+}
+
+const hkVector4f &hkbCharacterControllerDriver::getSupportingNormal() const {
+    return m_supportingNormal;
 }
 
 const hkbCharacterController *hkbCharacterControllerDriver::getController() const {

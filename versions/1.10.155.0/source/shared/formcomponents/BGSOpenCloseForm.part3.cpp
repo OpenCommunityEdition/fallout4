@@ -1564,53 +1564,6 @@ bool AttemptOpenCloseAnimation_f(QueryOwner140144150* owner, bool flag)
 }
 }   // namespace f4m_140144150
 
-// @f4 0x140144290
-// <lambda_a8d9057dfd9a8a6e74d866b8a5fceac3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401442a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a8d9057d_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401442a0
-
-// @f4 0x1401443f0
-// <lambda_7ed09ba1dfb04da5f7e6272cae9b98bc>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140144400 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_7ed09ba1_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140144400
-
-// @f4 0x140144410
-// <lambda_7ed09ba1dfb04da5f7e6272cae9b98bc>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140144420 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_7ed09ba1(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140144420
-
 // @f4 0x1401449e0
 // `anonymous namespace'::BSAutoCloseController::BSAutoCloseController   bgsopencloseform.cpp:225
 namespace f4m_1401449f0 {
@@ -1851,21 +1804,6 @@ bool GetQueuedState_f(uint64_t key, int* out)
     return any;
 }
 }   // namespace f4m_1401450d0
-
-// @f4 0x140145180
-// `anonymous namespace'::BSAutoCloseController::GetRTTI   bgsopencloseform.cpp:220
-namespace f4m_140145190 {
-class NiObject;
-class NiRTTI;
-
-extern "C" NiRTTI DAT_1458d3528;
-
-// src: RTTI and class-name string, BSAutoCloseController::GetRTTI, slot 2.
-extern "C" const NiRTTI* BSAutoCloseController_GetRTTI(const NiObject*)
-{
-    return &DAT_1458d3528;
-}
-}   // namespace f4m_140145190
 
 // @f4 0x1401452a0
 // FixedStrings::QCloseString   globalfunc.h:533
@@ -2182,50 +2120,6 @@ done:
 }
 }   // namespace f4m_1401458a0
 
-// @f4 0x140145940
-// `anonymous namespace'::BSAutoCloseController::TargetIsRequiredType   bgsopencloseform.cpp:308
-namespace f4m_140145950 {
-struct Node;
-
-struct Child
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-};
-
-struct Object
-{
-    uint8_t unknown000[0x38];
-    Child* unknown038;
-};
-
-struct Node
-{
-    uint8_t unknown000[0x08];
-    Node* unknown008;
-};
-
-extern Node NiNode_ms_RTTI;
-
-bool BSAutoCloseController_TargetIsRequiredType(Object* object)
-{
-    Child* child = object->unknown038;
-    if (child == nullptr)
-        return false;
-    Node* node = child->unknown010();
-    if (node == nullptr)
-        return false;
-    do
-    {
-        if (node == &NiNode_ms_RTTI)
-            return true;
-        node = node->unknown008;
-    } while (node != nullptr);
-    return false;
-}
-}   // namespace f4m_140145950
-
 // @f4 0x1429aae20
 // `dynamic initializer for 'BGSOpenCloseForm::CloseStringSC''   bgsopencloseform.cpp:49
 namespace f4m_1429aae30 {
@@ -2315,55 +2209,6 @@ void* init_QueuedStateLock(void) {
 }
 }   // namespace f4m_1429aafd0
 
-// @f4 0x1429ab0a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429ab0b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429ab0b0
-
-// @f4 0x1429ab0c0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429ab0d0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429ab0d0
-
-// @f4 0x1429ab0e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429ab0f0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429ab0f0
-
-// @f4 0x1429ab100
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429ab110 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429ab110
-
 // @f4 0x1429ab120
 // `dynamic initializer for 'sCloseEvent''   bgsopencloseform.cpp:144
 namespace f4m_1429ab130 {
@@ -2431,42 +2276,6 @@ int init_sStartOpenEvent()
     return atexit_f(destroy_sStartOpenEvent);
 }
 }   // namespace f4m_1429ab1c0
-
-// @f4 0x1429ab1e0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429ab1f0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d3564;
-extern "C" float DAT_1458d3568;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d3564 = v;
-    DAT_1458d3568 = v;
-}
-}   // namespace f4m_1429ab1f0
-
-// @f4 0x1429ab210
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429ab220 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d3554;
-extern "C" float DAT_1458d3558;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d3554 = v;
-    DAT_1458d3558 = v;
-}
-}   // namespace f4m_1429ab220
 
 // @f4 0x142b573c0
 // `dynamic atexit destructor for 'BGSOpenCloseForm::CloseStringSC''

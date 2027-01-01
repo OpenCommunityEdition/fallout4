@@ -27,7 +27,6 @@
 "?Abc_ConstPool_ctor@f4m_1421afe90@@YAPEAUObject@1@PEAU21@@Z": "??0ConstPool@Abc@AS3@GFx@Scaleform@@QEAA@XZ",
 "?Abc_Multiname_IsBoolean@Multiname@Abc@AS3@GFx@Scaleform@f4m_1421aff90@@QEBA_NAEBVConstPool@23456@@Z": "?IsBoolean@Multiname@Abc@AS3@GFx@Scaleform@@QEBA_NAEBVConstPool@2345@@Z",
 "?Abc_Multiname_IsInt@Multiname@Abc@AS3@GFx@Scaleform@f4m_1421b0190@@QEBA_NAEBVConstPool@23456@@Z": "?IsInt@Multiname@Abc@AS3@GFx@Scaleform@@QEBA_NAEBVConstPool@2345@@Z",
-"?Abc_NamespaceInfo_ctor@f4m_1421aff10@@YAPEAUObject@1@PEAU21@HPEAUObject2@1@@Z": "??0NamespaceInfo@Abc@AS3@GFx@Scaleform@@QEAA@W4NamespaceKind@1234@AEBVStringDataPtr@4@@Z",
 "?Abc_StringView_ToStringDataPtr@f4m_1421b0770@@YAPEAXPEAUObject@1@PEIAUObject2@1@@Z": "?ToStringDataPtr@StringView@Abc@AS3@GFx@Scaleform@@QEBA?AVStringDataPtr@5@XZ",
 "?DAT_142c4bb83@f4m_1421afe90@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c4bb83@f4m_1421b0770@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",

@@ -6,39 +6,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1413a6560
-// GameScript::BindBGSConstructibleObjectTypeToScript   bgsbgsconstructibleobjectbindings.cpp:18
-namespace f4m_1413a6570 {
-// The "ConstructibleObject" form type name, kept as a plain data blob.  src: string in the executable
-extern "C" char DAT_142d98c90[];
-
-// The registry that receives a form type and its name.  src: reasoned name
-class FormTypeRegistry
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void RegisterType(uint32_t uiType, const char* pcName);  // 0x38
-};
-
-// The object whose first member holds the registry.  src: reasoned name
-struct FormTypeOwner
-{
-    FormTypeRegistry* m_pRegistry;  // 0x00
-};
-
-// Registers the ConstructibleObject form type (0x8F) with the registry.  src: reasoned name
-void RegisterConstructibleObjectType(FormTypeOwner* pOwner)
-{
-    pOwner->m_pRegistry->RegisterType(0x8F, DAT_142d98c90);
-}
-}   // namespace f4m_1413a6570
-
 // @f4 0x142ad6680
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad6690 {

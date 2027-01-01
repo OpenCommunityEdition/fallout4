@@ -219,42 +219,6 @@ void BGSEncounterZone::BGSEncounterZone_InitItemImpl()
 }
 }   // namespace f4m_140372bd0
 
-// @f4 0x140372c80
-// BGSEncounterZone::SetDetachTime   bgsencounterzone.cpp:160
-namespace f4m_140372c90 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
-	char pad08[0x30];
-	unsigned int u38;
-};
-
-
-
-void BGSEncounterZone_SetDetachTime(Object* apThis, unsigned int auiArg1)
-{
-	apThis->u38 = (unsigned int)auiArg1;
-	apThis->V13(0x80000000);
-}
-}   // namespace f4m_140372c90
-
 // @f4 0x140372ca0
 // BGSEncounterZone::SetAttachTime   bgsencounterzone.cpp:165
 namespace f4m_140372cb0 {
@@ -368,42 +332,6 @@ bool BGSEncounterZone_ShouldCellRecalc(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140372d10
 
-// @f4 0x140372d40
-// BGSEncounterZone::SetZoneLevel   bgsencounterzone.cpp:196
-namespace f4m_140372d50 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
-	char pad08[0x3c];
-	unsigned short u44;
-};
-
-
-
-void BGSEncounterZone_SetZoneLevel(Object* apThis, unsigned short auiArg1)
-{
-	apThis->u44 = (unsigned short)auiArg1;
-	apThis->V13(0x80000000);
-}
-}   // namespace f4m_140372d50
-
 // @f4 0x140372d60
 // BGSEncounterZone::GetCalcedZoneLevel   bgsencounterzone.cpp:205
 namespace f4m_140372d70 {
@@ -465,25 +393,6 @@ uint16_t BGSEncounterZone::GetCalcedZoneLevel() {
     return level;
 }
 }   // namespace f4m_140372d70
-
-// @f4 0x140372de0
-// BGSEncounterZone::DetermineLevel   bgsencounterzone.cpp:226
-namespace f4m_140372df0 {
-extern "C" uint16_t BGSEncounterZone_GetCalcedZoneLevel(void* self);
-
-extern "C" void BGSEncounterZone_DetermineLevel(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (*reinterpret_cast<uint16_t*>(p + 0x44) == 0) {
-        uint16_t value = BGSEncounterZone_GetCalcedZoneLevel(self);
-        *reinterpret_cast<uint16_t*>(p + 0x44) = value;
-        void** vtable = *reinterpret_cast<void***>(self);
-        typedef void (*Func)(void*, uint32_t);
-        Func func = reinterpret_cast<Func>(vtable[0x68 / 8]);
-        func(self, 0x80000000U);
-    }
-}
-}   // namespace f4m_140372df0
 
 // @f4 0x140372e20
 // BGSEncounterZone::ShouldReset   bgsencounterzone.cpp:233
@@ -761,167 +670,6 @@ void BGSEncounterZone::BGSEncounterZone_Revert(BGSLoadFormBuffer* buffer)
 }
 }   // namespace f4m_140372fe0
 
-// @f4 0x140373120
-// <lambda_3daa95ec3463e27b88465ec947ba9ac8>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140373130 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3daa95ec_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140373130
-
-// @f4 0x1403731a0
-// <lambda_7a72c3aa8b6945749fb151f0f1f4ff0f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403731b0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_7a72c3aa_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403731b0
-
-// @f4 0x140373270
-// <lambda_1ba518138b83821d15a5d32d9c2c6853>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140373280 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_1ba51813_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140373280
-
-// @f4 0x140373290
-// <lambda_1ba518138b83821d15a5d32d9c2c6853>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1403732a0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1ba51813(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1403732a0
-
-// @f4 0x1403732e0
-// <lambda_a3d59ce8f500dad8712050e528ffca8d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403732f0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_a3d59ce8_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1403732f0
-
-// @f4 0x140373330
-// <lambda_a3d59ce8f500dad8712050e528ffca8d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140373340 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a3d59ce8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140373340
-
-// @f4 0x140373780
-// BGSEncounterZone::`scalar deleting destructor'
-namespace f4m_140373790 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void TESForm_dtor(void* object);
-
-// src: RTTI (BGSEncounterZone, vtable slot 0 is its scalar deleting destructor)
-class BGSEncounterZone
-{
-public:
-	virtual ~BGSEncounterZone() { TESForm_dtor(this); }
-
-	void* BGSEncounterZone_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BGSEncounterZone::BGSEncounterZone_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BGSEncounterZone::~BGSEncounterZone();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140373790
-
 // @f4 0x1403737f0
 // ConcreteFormFactory<BGSEncounterZone,106>::Create   tesform.h:210
 namespace f4m_140373800 {
@@ -1021,32 +769,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_1429ca8e0
 
-// @f4 0x1429ca8f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429ca900 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429ca900
-
-// @f4 0x1429ca900
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429ca910 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429ca910
-
 // @f4 0x1429ca910
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_1429ca920 {
@@ -1073,68 +795,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_1429ca930
 
-// @f4 0x1429ca970
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429ca980 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429ca980
-
-// @f4 0x1429ca980
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429ca990 {
-extern float DAT_142c48d60;
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Splits the stored amount by the divisor constant.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = DAT_142c48d60 / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429ca990
-
-// @f4 0x1429caa10
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429caa20 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429caa20
-
-// @f4 0x1429caa30
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429caa40 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429caa40
-
-// @f4 0x1429caa50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429caa60 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429caa60
-
 // @f4 0x1429caa70
 // `anonymous namespace'::`dynamic initializer for 'sEncounterZoneFactory''   bgsencounterzone.cpp:30
 namespace f4m_1429caa80 {
@@ -1151,42 +811,6 @@ void init_sEncounterZoneFactory()
 	atexit_f(destroy_sEncounterZoneFactory);
 }
 }   // namespace f4m_1429caa80
-
-// @f4 0x1429caaa0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429caab0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1459d64b4;
-extern "C" float DAT_1459d64b8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1459d64b4 = v;
-    DAT_1459d64b8 = v;
-}
-}   // namespace f4m_1429caab0
-
-// @f4 0x1429caad0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429caae0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1459d64a4;
-extern "C" float DAT_1459d64a8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1459d64a4 = v;
-    DAT_1459d64a8 = v;
-}
-}   // namespace f4m_1429caae0
 
 // @f4 0x142b67ed0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1229,26 +853,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b67ee0
-
-// @f4 0x142b67f40
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b67f50 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b67f50
-
-// @f4 0x142b67f50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b67f60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b67f60
 
 // @f4 0x142b67f60
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -1,14 +1,51 @@
+#include "bscore/bsttuple.h"
 #include "bsmain/setting.h"
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatinventory.local.h"
 #include "game/ai/combat/combatinventoryitem.h"
+#include "game/ai/combat/combatobject.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/formcomponents/bgsequiptype.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/magic/magicitem.h"
+#include "shared/magic/scrollitem.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 
 extern SettingT<GameSettingCollection> fCombatInventoryOptimalRangeMultMin;
 
+void CombatEquippedItem::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::Save(apSaveGameBuffer, spItem);
+    fEquippedTimeStamp.SaveGame(apSaveGameBuffer);
+}
+
+void CombatEquippedItem::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatFormObject *pLoad = CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer,
+        BGSLoadFormBuffer>::Load(apLoadGameBuffer);
+    spItem = static_cast<CombatInventoryItem *>(pLoad);
+    fEquippedTimeStamp.LoadGame(apLoadGameBuffer);
+}
+
 bool FindEquippedItemFunctor::operator()(const CombatEquippedItem &arEquippedItem, const CombatInventoryItem *apItem) const {
     return arEquippedItem.QItem() == apItem;
+}
+
+bool CombatInventory::AddScroll(ScrollItem *apScroll) {
+    BGSEquipSlot *pEquipSlotForForm = BGSEquipType::GetEquipSlotForForm(apScroll, 0);
+    if (CheckSlot(pEquipSlotForForm))
+        return AddItem(CreateMagicInventoryItem(CombatInventoryItem::SCROLL, apScroll, apScroll), pEquipSlotForForm);
+    return false;
+}
+
+int CompareSortedItems(const BSTTuple<float, CombatInventoryItem *> &arItem1, const BSTTuple<float, CombatInventoryItem *> &arItem2) {
+    int iValue = -1;
+    if (arItem2.First < arItem1.First)
+        iValue = 1;
+    return iValue;
 }
 
 float CombatSortedInventoryItemArray::CalcSortKey(float afScore, unsigned int auiIndex) const {
@@ -17,17 +54,71 @@ float CombatSortedInventoryItemArray::CalcSortKey(float afScore, unsigned int au
 
 CalculateDesiredEquipmentScoreFunctor::CalculateDesiredEquipmentScoreFunctor(CombatInventory *apInventory) : pInventory(apInventory) {}
 
+float CalculateDesiredEquipmentScoreFunctor::operator()(CombatInventoryItem *apItem) const {
+    return pInventory->CalculateDesiredEquipmentScore(apItem);
+}
+
 CalculateCurrentEquipmentScoreFunctor::CalculateCurrentEquipmentScoreFunctor(CombatInventory *apInventory) : pInventory(apInventory) {}
 
+float CalculateCurrentEquipmentScoreFunctor::operator()(CombatInventoryItem *apItem) const {
+    return pInventory->CalculateCurrentEquipmentScore(apItem);
+}
+
 float CombatInventory::CalculateOptimalRange(float afOptimalRange) const {
-    float fValue = afOptimalRange < fCombatInventoryOptimalRangeMultMin.Float() ? afOptimalRange : fCombatInventoryOptimalRangeMultMin.Float();
+    float fValue = afOptimalRange < fCombatInventoryOptimalRangeMultMin.Float() ? afOptimalRange :
+        fCombatInventoryOptimalRangeMultMin.Float();
     if (afOptimalRange * fOptimalRangeMult > fValue)
         return afOptimalRange * fOptimalRangeMult;
     return fValue;
 }
 
-CombatInventoryResourceManager::ActorValueEntry::ActorValueEntry(const ActorValueInfo *apActorValue, float afValue, float afRegenRate) : pActorValue(apActorValue), fValue(afValue), fCurrentValue(afValue), fRegenRate(afRegenRate) {}
+float CombatInventory::CalculateCurrentMaximumRange(CombatInventoryItem::CATEGORY aeCategory) const {
+    CombatInventoryItem *pCurrentMaximumRangeItem = FindCurrentMaximumRangeItem(aeCategory);
+    if (pCurrentMaximumRangeItem)
+        return pCurrentMaximumRangeItem->GetMaxRange();
+    return 0.0f;
+}
 
-bool FindResourceFunctor::operator()(const CombatInventoryResourceManager::ActorValueEntry &arEntry1, const CombatInventoryResourceManager::ActorValueEntry &arEntry2) const {
+float CombatInventory::GetMaximumScore(CombatInventoryItem::CATEGORY aeCategory) const {
+    CombatInventoryItem *pCurrentMaximumScoreItem = FindCurrentMaximumScoreItem(aeCategory);
+    if (pCurrentMaximumScoreItem)
+        return pCurrentMaximumScoreItem->QScore();
+    return 0.0f;
+}
+
+CombatInventoryResourceManager::ActorValueEntry::ActorValueEntry(const ActorValueInfo *apActorValue, float afValue, float afRegenRate) :
+                                                                 pActorValue(apActorValue), fValue(afValue), fCurrentValue(afValue),
+                                                                 fRegenRate(afRegenRate) {}
+
+bool CombatInventoryResourceManager::CheckResource(CombatInventoryItem *apItem) {
+    CombatInventoryItemResource kCombatInventoryItemResource(0, 0.0f);
+    if (apItem->GetResource(pInventory->QCombatController(), kCombatInventoryItemResource)) {
+        CombatInventoryResourceManager::ActorValueEntry &kActorValueEntry = GetActorValueEntry(apItem,
+            kCombatInventoryItemResource.QActorValue());
+        if (kCombatInventoryItemResource.QValue() * fRequiredMult >= kActorValueEntry.fCurrentValue &&
+            kCombatInventoryItemResource.QValue() >= kActorValueEntry.fRegenRate * fRegenTime)
+            return false;
+        kActorValueEntry.fCurrentValue -= kCombatInventoryItemResource.QValue();
+        return true;
+    }
+    return true;
+}
+
+bool CombatInventoryResourceManager::CheckResourceUnused(CombatInventoryItem *apItem) {
+    CombatInventoryItemResource kCombatInventoryItemResource(0, 0.0f);
+    if (apItem->GetResource(pInventory->QCombatController(), kCombatInventoryItemResource)) {
+        CombatInventoryResourceManager::ActorValueEntry &kActorValueEntry = GetActorValueEntry(apItem,
+            kCombatInventoryItemResource.QActorValue());
+        if (kActorValueEntry.fCurrentValue == kActorValueEntry.fValue) {
+            kActorValueEntry.fCurrentValue -= kCombatInventoryItemResource.QValue();
+            return true;
+        }
+        return false;
+    }
+    return true;
+}
+
+bool FindResourceFunctor::operator()(const CombatInventoryResourceManager::ActorValueEntry &arEntry1,
+                                   const CombatInventoryResourceManager::ActorValueEntry &arEntry2) const {
     return arEntry1.pActorValue == arEntry2.pActorValue;
 }

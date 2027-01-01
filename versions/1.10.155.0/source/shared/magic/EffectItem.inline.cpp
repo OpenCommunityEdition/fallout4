@@ -7,11 +7,19 @@ class __declspec(dllexport) TESFullName;
 class __declspec(dllexport) TESGlobal;
 class __declspec(dllexport) ActorValueInfo;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsstring.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesfile.h"
@@ -19,12 +27,14 @@ class __declspec(dllexport) ActorValueInfo;
 #include "shared/magic/effectitem.h"
 #include "shared/magic/effectitem.local.h"
 #include "shared/magic/effectsetting.h"
+#include "shared/misc/globalfunc.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
 template bool TESFile::GetChunkDataStruct<EFFECT_ITEM_PRE_22>(EFFECT_ITEM_PRE_22 &);
 template bool TESFile::GetChunkDataStruct<EffectItemData>(EffectItemData &);
 template bool BGSLoadGameBuffer::LoadFormID<EffectSetting>(EffectSetting *&);
+template void ReplaceTagsWithText<EffectItemReplaceTagsFunc>(BSStringT<char, -1, ::DynamicMemoryManagementPol> &, EffectItemReplaceTagsFunc &);
 template BSStringT<char, -1, ::DynamicMemoryManagementPol>::BSStringT();
 template DynamicMemoryManagementPol<char, -1>::DynamicMemoryManagementPol();
 template SettingT<GameSettingCollection>::SettingT(char const *, char const *);

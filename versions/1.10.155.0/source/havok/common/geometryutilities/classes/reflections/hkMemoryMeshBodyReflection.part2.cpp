@@ -5,17 +5,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141aab1d0
-// hkMemoryMeshBody::staticClass   hkmemorymeshbodyreflection.cpp:69
-namespace f4m_141aab1e0 {
-extern unsigned char hkMemoryMeshBodyClass_f[];
-
-void* hkMemoryMeshBody_staticClass()
-{
-    return hkMemoryMeshBodyClass_f;
-}
-}   // namespace f4m_141aab1e0
-
 // @f4 0x141aab1e0
 // finishLoadedObjecthkMemoryMeshBody   hkmemorymeshbodyreflection.cpp:76
 namespace f4m_141aab1f0 {

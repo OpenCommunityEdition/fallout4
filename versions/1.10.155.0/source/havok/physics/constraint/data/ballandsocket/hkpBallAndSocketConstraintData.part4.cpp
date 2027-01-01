@@ -4,23 +4,6 @@
 #include <intrin.h>
 #include <emmintrin.h>
 
-// @f4 0x14192d3a0
-// hkpBallAndSocketConstraintData::setInBodySpace   hkpballandsocketconstraintdata.cpp:29
-namespace f4m_14192d3b0 {
-struct Transform_14192d3b0
-{
-    uint8_t unk00[0x30];   
-    __m128 field30;        
-    __m128 field40;        
-};
-
-void hkpBallAndSocketConstraintData_setInBodySpace(Transform_14192d3b0* self, const __m128* a, const __m128* b)
-{
-    self->field30 = *a;
-    self->field40 = *b;
-}
-}   // namespace f4m_14192d3b0
-
 // @f4 0x14192d3c0
 // hkpBallAndSocketConstraintData::setInWorldSpace   hkpballandsocketconstraintdata.cpp:22
 namespace f4m_14192d3d0 {
@@ -64,23 +47,6 @@ void hkpBallAndSocketConstraintData::setInWorldSpace(hkTransformf const& bodyATr
 }
 }   // namespace f4m_14192d3d0
 
-// @f4 0x14192d480
-// hkpBallAndSocketConstraintData::getType   hkpballandsocketconstraintdata.cpp:105
-namespace f4m_14192d490 {
-// src: PC_PDB_2019 (hkpBallAndSocketConstraintData), 112 bytes
-class hkpBallAndSocketConstraintData {
-public:
-    virtual int getType() const;
-};
-
-// The base constraint data reports type 0.
-// src: PC_PDB_2019 0x14192d490
-int hkpBallAndSocketConstraintData::getType() const
-{
-    return 0;
-}
-}   // namespace f4m_14192d490
-
 // @f4 0x14192d490
 // hkpBallAndSocketConstraintData::isValid   hkpballandsocketconstraintdata.cpp:92
 namespace f4m_14192d4a0 {
@@ -115,120 +81,6 @@ Object2* hkpBallAndSocketConstraintData_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_14192d4a0
-
-// @f4 0x14192d4b0
-// hkpBallAndSocketConstraintData::getConstraintInfo   hkpballandsocketconstraintdata.cpp:72
-namespace f4m_14192d4c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpBallAndSocketConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x50, apArg2);
-}
-}   // namespace f4m_14192d4c0
-
-// @f4 0x14192d4d0
-// hkpBallAndSocketConstraintData::setBreachImpulse   hkpballandsocketconstraintdata.cpp:35
-namespace f4m_14192d4e0 {
-struct Obj_14192d4e0
-{
-    char pad[104];
-    float f;
-    void hkpBallAndSocketConstraintData_setBreachImpulse(float v);
-};
-
-void Obj_14192d4e0::hkpBallAndSocketConstraintData_setBreachImpulse(float v)
-{
-    f = v;
-}
-}   // namespace f4m_14192d4e0
-
-// @f4 0x14192d4e0
-// hkpBallAndSocketConstraintData::getBreachImpulse   hkpballandsocketconstraintdata.cpp:40
-namespace f4m_14192d4f0 {
-struct Obj_14192d4f0
-{
-    char pad[104];
-    float f;
-    float hkpBallAndSocketConstraintData_getBreachImpulse();
-};
-
-float Obj_14192d4f0::hkpBallAndSocketConstraintData_getBreachImpulse()
-{
-    return f;
-}
-}   // namespace f4m_14192d4f0
-
-// @f4 0x14192d510
-// hkpBallAndSocketConstraintData::getMaximumLinearImpulse   hkpballandsocketconstraintdata.cpp:52
-namespace f4m_14192d520 {
-struct Obj_14192d520
-{
-    char pad[84];
-    float f;
-    float hkpBallAndSocketConstraintData_getMaximumLinearImpulse();
-};
-
-float Obj_14192d520::hkpBallAndSocketConstraintData_getMaximumLinearImpulse()
-{
-    return f;
-}
-}   // namespace f4m_14192d520
-
-// @f4 0x14192d520
-// hkpBallAndSocketConstraintData::setBodyToNotify   hkpballandsocketconstraintdata.cpp:57
-namespace f4m_14192d530 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkpConstraintData
-{
-public:
-    uint8_t unknown000[0x20];
-};
-
-class hkpBallAndSocketConstraintData : public hkpConstraintData
-{
-public:
-    uint8_t unknown020[0x43];
-    uint8_t notifiedBodyIndex;
-};
-
-void hkpBallAndSocketConstraintData_setBodyToNotify(hkpBallAndSocketConstraintData *object, int bodyIdx)
-{
-    uint8_t mask = 1;
-    object->notifiedBodyIndex = mask << bodyIdx;
-}
-}   // namespace f4m_14192d530
-
-// @f4 0x14192d540
-// hkpBallAndSocketConstraintData::getNotifiedBodyIndex   hkpballandsocketconstraintdata.cpp:65
-namespace f4m_14192d550 {
-// src: PC_PDB_2019 0x14192d550
-// hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const
-// The notified body index is stored as a one-bit field inside the constraint
-// data; extracting it amounts to reading the packed byte and shifting it down.
-class hkpBallAndSocketConstraintData {
-    // The vtable pointer occupies the first eight bytes; the packed byte
-    // holding the bit fields sits at offset 0x63.
-    char m_pad[0x63 - 8];
-    unsigned char m_packedBodyIndices;
-
-public:
-    virtual unsigned char getNotifiedBodyIndex() const;
-};
-
-unsigned char hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const {
-    return m_packedBodyIndices >> 1;
-}
-}   // namespace f4m_14192d550
 
 // @f4 0x14192d550
 // hkpBallAndSocketConstraintData::setSolvingMethod   hkpballandsocketconstraintdata.cpp:113

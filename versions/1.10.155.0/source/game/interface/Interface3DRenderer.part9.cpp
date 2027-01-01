@@ -254,19 +254,6 @@ void Interface3D::Renderer::Release()
 }
 }   // namespace f4m_140ae5ad0
 
-// @f4 0x140ae5ba0
-// Interface3D::Renderer::DisableAll   interface3drenderer.cpp:303
-namespace f4m_140ae5bb0 {
-// mov byte ptr [rip -> DAT_145a66b42], cl. // src: reasoned name
-
-extern "C" { extern unsigned char DAT_145a66b42; }
-
-void Interface3D_Renderer_DisableAll(char v)
-{
-    DAT_145a66b42 = v;
-}
-}   // namespace f4m_140ae5bb0
-
 // @f4 0x140ae5bb0
 // Interface3D::Renderer::Enable   interface3drenderer.cpp:1464
 namespace f4m_140ae5bc0 {
@@ -459,22 +446,6 @@ bool Interface3D_Renderer_GetHasOffscreen3D()
 }
 }   // namespace f4m_140ae5e20
 
-// @f4 0x140ae5ea0
-// Interface3D::Renderer::MainScreen_SetBackgroundMode   interface3drenderer.cpp:129
-namespace f4m_140ae5eb0 {
-// src: reasoned name. An object with a uint32_t field at +0x5c.
-struct FieldHolder_u32_5c {
-    char unk00[0x5c];
-    uint32_t field;  // 5c
-};
-
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_MainScreen_SetBackgroundMode(FieldHolder_u32_5c* holder, uint32_t value)
-{
-    holder->field = value;
-}
-}   // namespace f4m_140ae5eb0
-
 // @f4 0x140ae5eb0
 // Interface3D::Renderer::MainScreen_SetScreenAttached3D   interface3drenderer.cpp:431
 namespace f4m_140ae5ec0 {
@@ -527,54 +498,6 @@ void Interface3D_Renderer_MainScreen_SetScreenAttached3D(Object_140ae5ec0* apArg
     apArg1->m59 = 1;
 }
 }   // namespace f4m_140ae5ec0
-
-// @f4 0x140ae5f20
-// Interface3D::Renderer::MainScreen_SetWorldAttached3D   interface3drenderer.cpp:424
-namespace f4m_140ae5f30 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x78.  src: reasoned name
-struct Holder {
-    char unknown000[0x78];
-    RefObject* object;
-
-    void Interface3D_Renderer_MainScreen_SetWorldAttached3D(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::Interface3D_Renderer_MainScreen_SetWorldAttached3D(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_140ae5f30
-
-// @f4 0x140ae5f60
-// Interface3D::Renderer::MainScreen_RegisterGeometryRequiringFullViewport   interface3drenderer.cpp:442
-namespace f4m_140ae5f70 {
-// src: reasoned name. An object with a void* field at +0xa8.
-struct FieldHolder_ptr_a8 {
-    char unk00[0xa8];
-    void* field;  // a8
-};
-
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(FieldHolder_ptr_a8* holder, void* value)
-{
-    holder->field = value;
-}
-}   // namespace f4m_140ae5f70
 
 // @f4 0x140ae5f70
 // Interface3D::Renderer::MainScreen_AddPointLight   interface3drenderer.cpp:506
@@ -803,144 +726,6 @@ void Interface3D_Renderer_MainScreen_ClearLights(Object* apArg1)
 }
 }   // namespace f4m_140ae6290
 
-// @f4 0x140ae6340
-// Interface3D::Renderer::MainScreen_EnableScreenAttached3DMasking   interface3drenderer.cpp:1646
-namespace f4m_140ae6350 {
-// src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString& BSFixedString_op_shift_left(const char* text);  // assigns from text
-
-    void* data;
-};
-
-// src: reasoned name. An object with two names at +0x220 and +0x228.
-class NamedPair {
-public:
-    void Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(const char* first, const char* second);
-
-    char unk000[0x220];
-    BSFixedString first;   // 220
-    BSFixedString second;  // 228
-};
-
-// Sets both names.
-void NamedPair::Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(const char* firstText, const char* secondText)
-{
-    first.BSFixedString_op_shift_left(firstText);
-    second.BSFixedString_op_shift_left(secondText);
-}
-}   // namespace f4m_140ae6350
-
-// @f4 0x140ae6380
-// Interface3D::Renderer::SupportsScreenAttached3DMasking   interface3drenderer.cpp:1652
-namespace f4m_140ae6390 {
-// True when either of the two entries at +0x220 and +0x228 passes BSFixedString_QLength.
-struct Entry
-{
-	void* unk00;
-};
-
-int BSFixedString_QLength(Entry* a_entry);
-
-struct EntryPair
-{
-	void* unk000;
-	void* unk008;
-	void* unk010;
-	void* unk018;
-	void* unk020;
-	void* unk028;
-	void* unk030;
-	void* unk038;
-	void* unk040;
-	void* unk048;
-	void* unk050;
-	void* unk058;
-	void* unk060;
-	void* unk068;
-	void* unk070;
-	void* unk078;
-	void* unk080;
-	void* unk088;
-	void* unk090;
-	void* unk098;
-	void* unk0A0;
-	void* unk0A8;
-	void* unk0B0;
-	void* unk0B8;
-	void* unk0C0;
-	void* unk0C8;
-	void* unk0D0;
-	void* unk0D8;
-	void* unk0E0;
-	void* unk0E8;
-	void* unk0F0;
-	void* unk0F8;
-	void* unk100;
-	void* unk108;
-	void* unk110;
-	void* unk118;
-	void* unk120;
-	void* unk128;
-	void* unk130;
-	void* unk138;
-	void* unk140;
-	void* unk148;
-	void* unk150;
-	void* unk158;
-	void* unk160;
-	void* unk168;
-	void* unk170;
-	void* unk178;
-	void* unk180;
-	void* unk188;
-	void* unk190;
-	void* unk198;
-	void* unk1A0;
-	void* unk1A8;
-	void* unk1B0;
-	void* unk1B8;
-	void* unk1C0;
-	void* unk1C8;
-	void* unk1D0;
-	void* unk1D8;
-	void* unk1E0;
-	void* unk1E8;
-	void* unk1F0;
-	void* unk1F8;
-	void* unk200;
-	void* unk208;
-	void* unk210;
-	void* unk218;
-	Entry first;
-	Entry second;
-
-	bool Interface3D_Renderer_SupportsScreenAttached3DMasking();
-};
-
-bool EntryPair::Interface3D_Renderer_SupportsScreenAttached3DMasking()
-{
-	return BSFixedString_QLength(&first) || BSFixedString_QLength(&second);
-}
-}   // namespace f4m_140ae6390
-
-// @f4 0x140ae63c0
-// Interface3D::Renderer::Offscreen_SetRenderTargetSize   interface3drenderer.cpp:131
-namespace f4m_140ae63d0 {
-// src: reasoned name. An object with a uint32_t field at +0x68.
-struct FieldHolder_u32_68 {
-    char unk00[0x68];
-    uint32_t field;  // 68
-};
-
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_Offscreen_SetRenderTargetSize(FieldHolder_u32_68* holder, uint32_t value)
-{
-    holder->field = value;
-}
-}   // namespace f4m_140ae63d0
-
 // @f4 0x140ae63d0
 // Interface3D::Renderer::Offscreen_GetRenderTargetWidth   interface3drenderer.cpp:133
 namespace f4m_140ae63e0 {
@@ -978,45 +763,6 @@ uint32_t Interface3D_Renderer_Offscreen_GetRenderTargetHeight(const SelectorAt68
     return object->selector == 0 ? DAT_1438ca520 : DAT_146541f74;
 }
 }   // namespace f4m_140ae6400
-
-// @f4 0x140ae6410
-// Interface3D::Renderer::Offscreen_SetDisplayMode   interface3drenderer.cpp:137
-namespace f4m_140ae6420 {
-// src: reasoned name. An object with an id at +0x6c and two strings at +0x210 and +0x218.
-struct TwoTextsWithId {
-    char unk000[0x6c];
-    uint32_t id;       // 06C
-    char unk070[0x1a0];
-    void* first;       // 210
-    void* second;      // 218
-};
-
-void BSFixedString_op_shift_left(void* string, const void* text);  // assigns the string
-
-// src: reasoned name. Stores the id and assigns both strings.
-void Interface3D_Renderer_Offscreen_SetDisplayMode(TwoTextsWithId* object, uint32_t id, const void* first, const void* second)
-{
-    object->id = id;
-    BSFixedString_op_shift_left(&object->first, first);
-    BSFixedString_op_shift_left(&object->second, second);
-}
-}   // namespace f4m_140ae6420
-
-// @f4 0x140ae6460
-// Interface3D::Renderer::Offscreen_SetPostEffect   interface3drenderer.cpp:142
-namespace f4m_140ae6470 {
-// src: reasoned name. An object with a uint32_t field at +0x60.
-struct FieldHolder_u32_60 {
-    char unk00[0x60];
-    uint32_t field;  // 60
-};
-
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_Offscreen_SetPostEffect(FieldHolder_u32_60* holder, uint32_t value)
-{
-    holder->field = value;
-}
-}   // namespace f4m_140ae6470
 
 // @f4 0x140ae6470
 // Interface3D::Renderer::Offscreen_Set3D   interface3drenderer.cpp:448
@@ -1072,37 +818,6 @@ void Interface3D_Renderer_Offscreen_Set3D(Renderer_140ae6480* renderer, NiAVObje
     renderer->offscreen3DDirty = 1;
 }
 }   // namespace f4m_140ae6480
-
-// @f4 0x140ae64e0
-// Interface3D::Renderer::Offscreen_Clear3D   interface3drenderer.cpp:456
-namespace f4m_140ae64f0 {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedObject_140ae64f0 {
-public:
-    virtual ~CountedObject_140ae64f0();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: reasoned name. An object holding a counted reference at +0x88.
-struct HolderAt88_140ae64f0 {
-    char unk00[0x88];
-    CountedObject_140ae64f0* object;  // 88
-};
-
-// src: reasoned name (a reset, written out). Forgets the reference at +0x88 and releases it.
-void Interface3D_Renderer_Offscreen_Clear3D(HolderAt88_140ae64f0* holder)
-{
-    CountedObject_140ae64f0* held = holder->object;
-    if (held) {
-        holder->object = 0;
-        if (_InterlockedDecrement(&held->refCount) == 0) {
-            held->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_140ae64f0
 
 // @f4 0x140ae6950
 // Interface3D::Renderer::Offscreen_ClearLights   interface3drenderer.cpp:544
@@ -1203,22 +918,6 @@ void Interface3D_Renderer_Offscreen_ClearLights(Object* apArg1)
     apArg1->m5a = 1;
 }
 }   // namespace f4m_140ae6960
-
-// @f4 0x140ae6a30
-// Interface3D::Renderer::Offscreen_QPipboyEffectControl   interface3drenderer.cpp:144
-namespace f4m_140ae6a40 {
-// src: reasoned name. An owner with an embedded member at +0xbc.
-struct MemberOwnerbc {
-    char unk00[0xbc];
-    char member[1];  // bc
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(MemberOwnerbc* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_140ae6a40
 
 // @f4 0x140ae6a40
 // Interface3D::Renderer::Highlight_SetElement   interface3drenderer.cpp:407
@@ -1424,30 +1123,6 @@ namespace Interface3D
     }
 }
 }   // namespace f4m_140ae6b70
-
-// @f4 0x140ae6c50
-// Interface3D::Renderer::RenderPreAA   interface3drenderer.cpp:1430
-namespace f4m_140ae6c60 {
-struct UnkSwitchTarget;
-
-void Interface3D_Renderer_RenderAll(UnkSwitchTarget* target, uint32_t mode);
-
-// Hands the target on with the default mode.
-void Interface3D_Renderer_RenderPreAA(UnkSwitchTarget* target)
-{
-    Interface3D_Renderer_RenderAll(target, 0);
-}
-}   // namespace f4m_140ae6c60
-
-// @f4 0x140ae6c60
-// Interface3D::Renderer::RenderPostAA   interface3drenderer.cpp:1437
-namespace f4m_140ae6c70 {
-extern void Interface3D_Renderer_RenderAll(void* context, bool flag);
-void Interface3D_Renderer_RenderPostAA(void* context)
-{
-    Interface3D_Renderer_RenderAll(context, true);
-}
-}   // namespace f4m_140ae6c70
 
 // @f4 0x140ae6c70
 // Interface3D::Renderer::SetViewport   interface3drenderer.cpp:1500
@@ -1856,54 +1531,6 @@ bool PickHelper_140ae6fa0::Interface3D_Renderer_GetUVFromScreenPoint(HitPoint_14
     return found;
 }
 }   // namespace f4m_140ae6fa0
-
-// @f4 0x140ae7550
-// Interface3D::Renderer::Debug_EnablePreAA   interface3drenderer.cpp:145
-namespace f4m_140ae7560 {
-// mov byte ptr [rip -> DAT_145a66b40], cl. // src: reasoned name
-
-extern "C" { extern unsigned char DAT_145a66b40; }
-
-void Interface3D_Renderer_Debug_EnablePreAA(char v)
-{
-    DAT_145a66b40 = v;
-}
-}   // namespace f4m_140ae7560
-
-// @f4 0x140ae7560
-// Interface3D::Renderer::Debug_EnablePostAA   interface3drenderer.cpp:146
-namespace f4m_140ae7570 {
-// mov byte ptr [rip -> DAT_145a66b41], cl. // src: reasoned name
-
-extern "C" { extern unsigned char DAT_145a66b41; }
-
-void Interface3D_Renderer_Debug_EnablePostAA(char v)
-{
-    DAT_145a66b41 = v;
-}
-}   // namespace f4m_140ae7570
-
-// @f4 0x140ae7570
-// Interface3D::Renderer::Debug_QEnablePreAA   interface3drenderer.cpp:147
-namespace f4m_140ae7580 {
-extern uint8_t DAT_145a66b40;
-
-uint32_t Interface3D_Renderer_Debug_QEnablePreAA()
-{
-    return DAT_145a66b40;
-}
-}   // namespace f4m_140ae7580
-
-// @f4 0x140ae7580
-// Interface3D::Renderer::Debug_QEnablePostAA   interface3drenderer.cpp:148
-namespace f4m_140ae7590 {
-extern uint8_t DAT_145a66b41;
-
-uint32_t Interface3D_Renderer_Debug_QEnablePostAA()
-{
-    return DAT_145a66b41;
-}
-}   // namespace f4m_140ae7590
 
 // @f4 0x140ae7b60
 // Interface3D::Renderer::~Renderer   interface3drenderer.cpp:342
@@ -3523,39 +3150,6 @@ void Interface3D_Renderer_ClearFXInfoArrays(Owner_140ae9f00* self)
         self->otherCount = 0;
 }
 }   // namespace f4m_140ae9f00
-
-// @f4 0x140ae9f40
-// Interface3D::Renderer::CloseOffScreenDebugMode   interface3drenderer.cpp:1701
-namespace f4m_140ae9f50 {
-extern "C" void* DAT_145a66b48;
-extern "C" uint32_t DAT_145a66b44;
-extern "C" char BSGraphics_gRenderTargetManager;
-extern "C" void BSGraphics_RenderTargetManager_SetRenderTargetPersistency(void* self, uint32_t a, uint32_t b);
-
-struct Cls_140ae9f50 {
-    void** vtable;
-    volatile long refCount;
-};
-
-extern "C" void Interface3D_Renderer_CloseOffScreenDebugMode()
-{
-    if (DAT_145a66b48 == nullptr) {
-        return;
-    }
-    BSGraphics_RenderTargetManager_SetRenderTargetPersistency(&BSGraphics_gRenderTargetManager, DAT_145a66b44, 0);
-    Cls_140ae9f50* obj = static_cast<Cls_140ae9f50*>(DAT_145a66b48);
-    if (obj == nullptr) {
-        return;
-    }
-    DAT_145a66b48 = nullptr;
-    if (_InterlockedDecrement(&obj->refCount) == 0) {
-        void** vt = obj->vtable;
-        typedef void (*Fn)(Cls_140ae9f50*);
-        Fn fn = reinterpret_cast<Fn>(vt[1]);
-        fn(obj);
-    }
-}
-}   // namespace f4m_140ae9f50
 
 // @f4 0x140aea560
 // Interface3D::EnumerateRenderers   interface3drenderer.cpp:126

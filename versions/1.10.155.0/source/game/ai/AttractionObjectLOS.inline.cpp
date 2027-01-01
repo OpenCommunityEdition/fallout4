@@ -1,19 +1,28 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AttractionObjectLOS.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/attractionobjectlos.h"
 #include "game/ai/attractionobjectlos.local.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned __int64 const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template void BSTArray<NiPointer<AttractionObjectLOSUtils::CacheEntry>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<AttractionObjectLOSUtils::CacheEntry> const &>(unsigned int, unsigned int, NiPointer<AttractionObjectLOSUtils::CacheEntry> const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<AttractionObjectLOSUtils::CacheEntry>>(BSTScatterTableEntry<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, NiPointer<AttractionObjectLOSUtils::CacheEntry> &) const;
@@ -94,7 +103,3 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, NiPoin
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>>::SetValue(NiPointer<AttractionObjectLOSUtils::CacheEntry> const &);
 template void BSTScatterTableEntry<unsigned __int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>, ::BSTScatterTableDefaultKVStorage>::SetValue(NiPointer<AttractionObjectLOSUtils::CacheEntry> const &);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

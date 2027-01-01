@@ -264,23 +264,6 @@ void hkaPartitionedAnimationUtility_getMappedPartitionIndices(short const* aToBP
 }
 }   // namespace f4m_1419895e0
 
-// @f4 0x1419896f0
-// hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose   hkapartitionedanimationutility.cpp:194
-namespace f4m_141989700 {
-struct Source_141989700 {
-    void* data;
-    uint32_t count;
-};
-
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(void* target, void* data, uint32_t count, void* arg4, uint32_t arg5, void* arg6);
-
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_2(void** targetPtr, Source_141989700* source, void* arg3, uint32_t arg4, void* arg5)
-{
-    void* target = *targetPtr;
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->data, source->count, arg3, arg4, arg5);
-}
-}   // namespace f4m_141989700
-
 // @f4 0x141989720
 // hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose   hkapartitionedanimationutility.cpp:200
 namespace f4m_141989730 {
@@ -498,23 +481,6 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose(const hkArray<hk
     }
 }
 }   // namespace f4m_1419897e0
-
-// @f4 0x141989870
-// hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights   hkapartitionedanimationutility.cpp:232
-namespace f4m_141989880 {
-struct Object_141989880 {
-    void* first;    
-    uint32_t second; 
-};
-
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(void* a, void* b, uint32_t c, void* d, void* e, uint32_t f, void* g, void* h);
-
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_2(void** handle, Object_141989880* pair, void* r8, void* r9,
-                   uint32_t stack70, void* stack78, void* stack80)
-{
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(*handle, pair->first, pair->second, r8, r9, stack70, stack78, stack80);
-}
-}   // namespace f4m_141989880
 
 // @f4 0x1419898c0
 // hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights   hkapartitionedanimationutility.cpp:238

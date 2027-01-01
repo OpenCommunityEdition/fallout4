@@ -1139,32 +1139,6 @@ bnet_UniquePtr_dtor_2 BSTerminatedCallback::Clone() const
 }
 }   // namespace f4m_14257aa70
 
-// @f4 0x14257acc0
-// BSPlatform::BSBethesdaPlatform::GetLanguageCode   bsbethesdaplatform.h:311
-namespace f4m_14257acd0 {
-extern "C" {
-    extern void* DAT_142c4bb83;
-}
-
-struct FUN_14257acd0_Struct {
-    uint8_t unk00[0x90];
-    void* unk90;
-};
-
-extern "C" void* BSPlatform_BSBethesdaPlatform_GetLanguageCode(FUN_14257acd0_Struct* self)
-{
-    void* p = self->unk90;
-    void* fallback = (void*)&DAT_142c4bb83;
-
-    if (p != nullptr)
-    {
-        fallback = p;
-    }
-
-    return fallback;
-}
-}   // namespace f4m_14257acd0
-
 // @f4 0x142b41360
 // `dynamic initializer for 'bEnableBNetPlatform''   bsbethesdaplatform.cpp:38
 namespace f4m_142b41370 {

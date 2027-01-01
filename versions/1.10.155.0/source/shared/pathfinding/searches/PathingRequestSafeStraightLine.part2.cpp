@@ -124,30 +124,6 @@ int PathingRequestSafeStraightLine_GetClassType()
 }
 }   // namespace f4m_140798730
 
-// @f4 0x140798760
-// PathingRequestSafeStraightLine::Write   pathingrequestsafestraightline.cpp:78
-namespace f4m_140798770 {
-void PathingRequest_Write();
-
-void PathingRequestSafeStraightLine_Write(void)
-{
-    PathingRequest_Write();
-    return;
-}
-}   // namespace f4m_140798770
-
-// @f4 0x140798770
-// PathingRequestSafeStraightLine::Read   pathingrequestsafestraightline.cpp:90
-namespace f4m_140798780 {
-void PathingRequest_Read();
-
-void PathingRequestSafeStraightLine_Read(void)
-{
-    PathingRequest_Read();
-    return;
-}
-}   // namespace f4m_140798780
-
 // @f4 0x140798a70
 // PathingRequestSafeStraightLine::`scalar deleting destructor'
 namespace f4m_140798a80 {

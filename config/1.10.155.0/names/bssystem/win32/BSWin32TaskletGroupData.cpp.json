@@ -2,7 +2,6 @@
 "2": {
 "??0BSWin32TaskletGroupData@f4m_141b6ccc0@@QEAA@XZ": "??0BSWin32TaskletGroupData@@QEAA@XZ",
 "??_7BSWin32TaskletGroupData@f4m_141b6ccc0@@6B@": "??_7BSWin32TaskletGroupData@@6B@",
-"?BSWin32TaskletGroupData_Cancel@f4m_141b6cf40@@YAXPEAUTasklet_141b6cf40@1@@Z": "?Cancel@BSWin32TaskletGroupData@@EEAAXXZ",
 "?BSWin32TaskletGroupData_WaitForCompletion@f4m_141b6cd70@@YAXPEAUBSWin32TaskletGroupDataView@1@_N@Z": "?WaitForCompletion@BSWin32TaskletGroupData@@EEAAX_N@Z",
 "?BSWin32TaskletGroupData_scalar_deleting_destructor@f4m_141b6ceb0@@YAPEAUObject2_141b6ceb0@1@PEAU21@H@Z": "??_EBSWin32TaskletGroupData@@UEAAPEAXI@Z",
 "?BSWin32TaskletManager_ProcessTasklet@f4m_141b6cd70@@YAXPEAVBSWin32TaskletManager@1@PEAUBSWin32TaskletGroupDataView@1@PEAX@Z": "?ProcessTasklet@BSWin32TaskletManager@@QEAAXPEAVBSWin32TaskletGroupData@@_N@Z",

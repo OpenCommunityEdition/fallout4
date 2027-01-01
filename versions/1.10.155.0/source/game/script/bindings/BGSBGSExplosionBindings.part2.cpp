@@ -4,32 +4,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1413a8230
-// GameScript::BindBGSExplosionTypeToScript   bgsbgsexplosionbindings.cpp:18
-namespace f4m_1413a8240 {
-// The interface this object forwards to. Only the slot this code calls is known.
-class EventRegistry {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Register(uint32_t id, const char* name);
-};
-
-struct ExplosionRegistrar {
-    EventRegistry* registry;
-};
-
-// Registers the "Explosion" entry (id 0x5A) with the registry.
-void GameScript_BindBGSExplosionTypeToScript(ExplosionRegistrar* registrar) {
-    registrar->registry->Register(0x5A, "Explosion");
-}
-}   // namespace f4m_1413a8240
-
 // @f4 0x142ad6a00
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad6a10 {

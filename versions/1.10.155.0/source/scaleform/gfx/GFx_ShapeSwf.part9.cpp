@@ -141,45 +141,6 @@ Object* GFx_ShapeDataBase_ctor(Object* apThis)
 }
 }   // namespace f4m_142319250
 
-// @f4 0x142319270
-// Scaleform::GFx::ShapeSwfReader::ShapeSwfReader   gfx_shapeswf.cpp:680
-namespace f4m_142319280 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-};
-
-
-
-Object* GFx_ShapeSwfReader_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	apThis->u0 = auiArg1;
-	apThis->u8 = auiArg2;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	return apThis;
-}
-}   // namespace f4m_142319280
-
-// @f4 0x1423192a0
-// Scaleform::GFx::StrokeStyleSwfReader::StrokeStyleSwfReader   gfx_shapeswf.cpp:296
-namespace f4m_1423192b0 {
-void* GFx_StrokeStyleSwfReader_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1423192b0
-
 // @f4 0x1423192b0
 // Scaleform::GFx::SwfShapeCharacterDef::SwfShapeCharacterDef   gfx_shapeswf.cpp:1517
 namespace f4m_1423192c0 {
@@ -475,49 +436,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_142319380
-
-// @f4 0x142319730
-// Scaleform::Array<Scaleform::Render::FillStyleType,259,Scaleform::ArrayDefaultPolicy>::~Array<Scaleform::Render::FillStyleType,259,Scaleform::ArrayDefaultPolicy>
-namespace f4m_142319740 {
-namespace Scaleform
-{
-    struct ArrayDefaultPolicy;
-    template <class T, int SID> struct AllocatorGH;
-    template <class T, class Allocator, class SizePolicy> struct ArrayDataBase
-    {
-        T* Data;
-        unsigned __int64 Size;
-        unsigned __int64 Policy;
-        ~ArrayDataBase();
-    };
-    namespace Render
-    {
-        struct FillStyleType;
-    }
-}
-
-typedef Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType,
-    Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 259>,
-    Scaleform::ArrayDefaultPolicy> FUN_142319740_FillStyleArrayData;
-
-// Destroys the fill-style array data (a destructor thunk that only forwards). Name unknown.
-void Scaleform_Array_dtor(FUN_142319740_FillStyleArrayData* apData)
-{
-    apData->~FUN_142319740_FillStyleArrayData();
-}
-}   // namespace f4m_142319740
-
-// @f4 0x142319740
-// Scaleform::Array<Scaleform::Render::StrokeStyleType,259,Scaleform::ArrayDefaultPolicy>::~Array<Scaleform::Render::StrokeStyleType,259,Scaleform::ArrayDefaultPolicy>
-namespace f4m_142319750 {
-void Scaleform_ArrayDataBase_dtor();
-
-void Scaleform_Array_dtor_2(void)
-{
-    Scaleform_ArrayDataBase_dtor();
-    return;
-}
-}   // namespace f4m_142319750
 
 // @f4 0x1423198a0
 // Scaleform::GFx::ConstShapeWithStyles::~ConstShapeWithStyles   gfx_shapeswf.cpp:1369
@@ -1010,18 +928,6 @@ namespace f4m_14231a340 {
 int GFx_ShapeDataBase_ComputeGeometryHash() { return 0; }
 }   // namespace f4m_14231a340
 
-// @f4 0x14231a350
-// Scaleform::GFx::ConvertSwfLineStyles   gfx_shapeswf.cpp:400
-namespace f4m_14231a360 {
-void GFx_StrokeStyleSwfReader_ConvertSwfLineStyles();
-
-void Scaleform_GFx_ConvertSwfLineStyles(void)
-{
-    GFx_StrokeStyleSwfReader_ConvertSwfLineStyles();
-    return;
-}
-}   // namespace f4m_14231a360
-
 // @f4 0x14231a360
 // Scaleform::GFx::StrokeStyleSwfReader::ConvertSwfLineStyles   gfx_shapeswf.cpp:302
 namespace f4m_14231a370 {
@@ -1043,59 +949,6 @@ uint32_t NormalizeFlagMask(uint32_t flags) {
     return result;
 }
 }   // namespace f4m_14231a370
-
-// @f4 0x14231a5f0
-// Scaleform::GFx::SwfShapeCharacterDef::DefPointTestLocal   gfx_shapeswf.h:249
-namespace f4m_14231a600 {
-// Applies the arguments to the two payload pointers.  src: traced callee
-extern "C" void GFx_ShapeDataBase_DefPointTestLocal(void* pFirst, void* pSecond, void* pArg,
-                              unsigned char ucMode, void* pExtra);
-
-// The object holding the two payload pointers.  src: reasoned name
-struct Self {
-    uint8_t m_pad00[0x20];
-    void* m_pField20;   // +0x20
-    void* m_pField28;   // +0x28
-};
-
-// Runs the operation on the object's two payloads.  src: reasoned name
-void GFx_SwfShapeCharacterDef_DefPointTestLocal(Self* self, void* pArg, uint8_t uMode, void* pExtra)
-{
-    GFx_ShapeDataBase_DefPointTestLocal(self->m_pField28, self->m_pField20, pArg, uMode, pExtra);
-}
-}   // namespace f4m_14231a600
-
-// @f4 0x14231a640
-// Scaleform::GFx::ImageShapeCharacterDef::GetBoundsLocal   gfx_shapeswf.h:271
-namespace f4m_14231a650 {
-struct VirtualClass
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-};
-
-struct Inner
-{
-    uint8_t unknown000[0x10];
-    VirtualClass unknown010;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x20];
-    Inner* unknown020;
-};
-
-Object* GFx_ImageShapeCharacterDef_GetBoundsLocal(Object* object, Object* source)
-{
-    object->unknown020->unknown010.unknown028();
-    return source;
-}
-}   // namespace f4m_14231a650
 
 // @f4 0x14231a760
 // Scaleform::GFx::ConstShapeWithStyles::GetFillStyle   gfx_shapeswf.cpp:1390
@@ -1153,67 +1006,6 @@ void Scaleform::GFx::ConstShapeWithStyles::GetFillStyle(unsigned int idx, Scalef
 }
 }   // namespace f4m_14231a770
 
-// @f4 0x14231a850
-// Scaleform::GFx::ImageShapeCharacterDef::GetRectBoundsLocal   gfx_shapeswf.h:278
-namespace f4m_14231a860 {
-class Object_14231a860
-{
-public:
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual void V5();
-    virtual void V6();
-    virtual void Apply(void* target, float value);
-};
-
-void* GFx_ImageShapeCharacterDef_GetRectBoundsLocal(Object_14231a860* object, void* target)
-{
-    object->Apply(target, 0.0f);
-    return target;
-}
-}   // namespace f4m_14231a860
-
-// @f4 0x14231a950
-// Scaleform::GFx::ImageShapeCharacterDef::GetShape   gfx_shapeswf.h:292
-namespace f4m_14231a960 {
-// GFx_ImageShapeCharacterDef_GetShape: getter at offset 0x28 (src: reasoned from mov rax,[rcx+0x28]; ret).
-struct Self14231a960 {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long value;
-};
-
-long long GFx_ImageShapeCharacterDef_GetShape(Self14231a960* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14231a960
-
-// @f4 0x14231a960
-// Scaleform::GFx::SwfShapeCharacterDef::GetShape   gfx_shapeswf.h:256
-namespace f4m_14231a970 {
-// GFx_SwfShapeCharacterDef_GetShape: getter at offset 0x28 (src: reasoned from mov rax,[rcx+0x28]; ret).
-struct Self14231a970 {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long value;
-};
-
-long long GFx_SwfShapeCharacterDef_GetShape(Self14231a970* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14231a970
-
 // @f4 0x14231a990
 // Scaleform::GFx::ConstShapeWithStyles::GetStrokeStyle   gfx_shapeswf.cpp:1397
 namespace f4m_14231a9a0 {
@@ -1242,34 +1034,6 @@ Scaleform::Render::StrokeStyleType& GFx_ConstShapeWithStyles_GetStrokeStyle(cons
 }
 }   // namespace f4m_14231a9a0
 
-// @f4 0x14231a9b0
-// Scaleform::GFx::ShapeSwfReader::GetStrokeStyle   gfx_shapeswf.cpp:688
-namespace f4m_14231a9c0 {
-// One entry of the 40-byte-stride table held by the owner below.
-struct TableEntry {
-    uint64_t field0;
-    uint64_t field1;
-    uint64_t field2;
-    uint64_t field3;
-    uint64_t field4;
-};
-
-// Owner whose table pointer lives at offset 0x28.
-struct TableOwner {
-    uint64_t header0;   // 0x00
-    uint64_t header1;   // 0x08
-    uint64_t header2;   // 0x10
-    uint64_t header3;   // 0x18
-    uint64_t header4;   // 0x20
-    TableEntry* table;  // 0x28
-};
-
-// GFx_ShapeSwfReader_GetStrokeStyle: returns the entry at the given index in the owner's table.
-TableEntry* GFx_ShapeSwfReader_GetStrokeStyle(TableOwner* owner, size_t index) {
-    return &owner->table[index];
-}
-}   // namespace f4m_14231a9c0
-
 // @f4 0x14231a9c0
 // Scaleform::GFx::ShapeSwfReader::GetStrokeStyleCount   gfx_shapeswf.cpp:685
 namespace f4m_14231a9d0 {
@@ -1295,124 +1059,6 @@ int GFx_ShapeSwfReader_GetStrokeStyleCount(const Record_14231a9d0* record)
 }
 }   // namespace f4m_14231a9d0
 
-// @f4 0x14231a9d0
-// Scaleform::GFx::LoadProcess::GetTempBindData   gfx_loadprocess.h:505
-namespace f4m_14231a9e0 {
-struct Obj {
-    char m_pad_0x0[0x370];
-    void* m_value;
-};
-
-void* GFx_LoadProcess_GetTempBindData(Obj* self) { return self->m_value; }
-}   // namespace f4m_14231a9e0
-
-// @f4 0x14231a9f0
-// Scaleform::GFx::FillStyleSwfReader::HasTextureFill   gfx_shapeswf.cpp:63
-namespace f4m_14231aa00 {
-struct Object;
-struct Type1_0;
-struct Type2_8;
-
-struct Object
-{
-	Type1_0* p0;
-};
-
-struct Type1_0
-{
-	char pad00[0x8];
-	Type2_8* p8;
-};
-
-struct Type2_8
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-	char pad18[0x2c];
-	unsigned int u44;
-};
-
-
-
-unsigned char GFx_FillStyleSwfReader_HasTextureFill(Object* apThis)
-{
-	Type2_8* v0 = apThis->p0->p8;
-	Type1_0* v1 = apThis->p0;
-	if (v0)
-	{
-	if (v0->u10 || v0->u44 != 0xffffffff)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_14231aa00
-
-// @f4 0x14231aa10
-// Scaleform::GFx::StrokeStyleSwfReader::HasTextureFill   gfx_shapeswf.cpp:298
-namespace f4m_14231aa20 {
-struct Object;
-struct Type1_0;
-struct Type2_18;
-
-struct Object
-{
-	Type1_0* p0;
-};
-
-struct Type1_0
-{
-	char pad00[0x18];
-	Type2_18* p18;
-};
-
-struct Type2_18
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-	char pad18[0x2c];
-	unsigned int u44;
-};
-
-
-
-unsigned char GFx_StrokeStyleSwfReader_HasTextureFill(Object* apThis)
-{
-	Type2_18* v0 = apThis->p0->p18;
-	Type1_0* v1 = apThis->p0;
-	if (v0)
-	{
-	if (v0->u10 || v0->u44 != 0xffffffff)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_14231aa20
-
-// @f4 0x14231aa30
-// Scaleform::GFx::SwfShapeDecoder::IsEdgeNext   gfx_shapeswf.cpp:478
-namespace f4m_14231aa40 {
-// Reads bits most significant first.
-struct BitReader_14231aa40
-{
-    bool GFx_SwfShapeDecoder_IsEdgeNext() const;
-
-    const uint8_t* data;      // 0x00
-    uint64_t       unk08;
-    uint64_t       byteIndex; // 0x10
-    int32_t        bitIndex;  // 0x18
-};
-
-// Whether the current bit is set.
-bool BitReader_14231aa40::GFx_SwfShapeDecoder_IsEdgeNext() const
-{
-    return (data[byteIndex] & (1 << (7 - bitIndex))) != 0;
-}
-}   // namespace f4m_14231aa40
-
 // @f4 0x14231aa70
 // Scaleform::GFx::ShapeDataBase::IsEqualGeometry   gfx_shapeswf.cpp:1292
 namespace f4m_14231aa80 {
@@ -1422,83 +1068,6 @@ bool GFx_ShapeDataBase_IsEqualGeometry()
     return false;
 }
 }   // namespace f4m_14231aa80
-
-// @f4 0x14231aa90
-// Scaleform::GFx::Stream::LogParseClass   gfx_stream.h:179
-namespace f4m_14231aaa0 {
-// Does nothing (an empty override or callback).
-void GFx_Stream_LogParseClass()
-{
-}
-}   // namespace f4m_14231aaa0
-
-// @f4 0x14231aaf0
-// Scaleform::GFx::StrokeStyleSwfReader::NeedsResolving   gfx_shapeswf.cpp:299
-namespace f4m_14231ab00 {
-struct Object;
-struct Type1_0;
-struct Type2_18;
-
-struct Object
-{
-	Type1_0* p0;
-};
-
-struct Type1_0
-{
-	char pad00[0x18];
-	Type2_18* p18;
-};
-
-struct Type2_18
-{
-	char pad00[0x44];
-	unsigned int u44;
-};
-
-
-
-unsigned char GFx_StrokeStyleSwfReader_NeedsResolving(Object* apThis)
-{
-	Type2_18* v0 = apThis->p0->p18;
-	Type1_0* v1 = apThis->p0;
-	if (v0)
-	{
-	if (v0->u44 != 0xffffffff)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_14231ab00
-
-// @f4 0x14231ab10
-// Scaleform::GFx::SwfShapeCharacterDef::NeedsResolving   gfx_shapeswf.h:259
-namespace f4m_14231ab20 {
-struct Object;
-struct Type1_28;
-
-struct Object
-{
-	char pad00[0x28];
-	Type1_28* p28;
-};
-
-struct Type1_28
-{
-	char pad00[0x18];
-	unsigned char u18;
-};
-
-
-
-unsigned int GFx_SwfShapeCharacterDef_NeedsResolving(Object* apThis)
-{
-
-	return (apThis->p28->u18 >> 2) & 1;
-}
-}   // namespace f4m_14231ab20
 
 // @f4 0x14231ab30
 // Scaleform::GFx::ConstShapeNoStyles::Read   gfx_shapeswf.cpp:1348
@@ -2253,61 +1822,6 @@ Render::ShapePathType ShapeDataBase::ReadPathInfo(Render::ShapePosInfo* pos,
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_14231d210
-
-// @f4 0x14231d310
-// Scaleform::GFx::LoadProcess::ReadS16   gfx_loadprocess.h:225
-namespace f4m_14231d320 {
-namespace Scaleform
-{
-    namespace GFx
-    {
-        class LoadProcess;
-
-        class Stream
-        {
-        public:
-            char pad00[0x29];
-            uint8_t UnusedBits;             // 0x29
-            char pad2a[0x4c - 0x2a];
-            unsigned Pos;                       // 0x4c
-            int DataSize;                  // 0x50
-            char pad54[0x60 - 0x54];
-            uint8_t* pBuffer;               // 0x60
-            char pad68[0x3c8 - 0x68];
-
-            int16_t ReadS16()
-            {
-                UnusedBits = 0;
-                if ((int)(DataSize - Pos) < 2)
-                    PopulateBuffer(2);
-                uint16_t value = (uint16_t)(pBuffer[Pos] | (pBuffer[Pos + 1] << 8));
-                Pos += 2;
-                return (int16_t)value;
-            }
-
-        private:
-            bool PopulateBuffer(int needBytes);
-        };
-
-        class LoadProcess
-        {
-        public:
-            char pad00[0x50];
-            Stream ProcessInfo;             // 0x50
-            Stream* pAltStream;             // 0x418
-
-            short ReadS16();
-        };
-
-        // src: PC_PDB_2019 0x14231d320
-        short LoadProcess::ReadS16()
-        {
-            Stream* s = pAltStream ? pAltStream : &ProcessInfo;
-            return s->ReadS16();
-        }
-    }
-}
-}   // namespace f4m_14231d320
 
 // @f4 0x14231d370
 // Scaleform::GFx::ShapeSwfReader::ReadStrokeStyles   gfx_shapeswf.cpp:725
@@ -3341,47 +2855,6 @@ int    ShapeSwfReader::ReadStrokeStyles(LoadProcess* p, TagType tagType)
 }
 }}
 }   // namespace f4m_14231d380
-
-// @f4 0x14231dd40
-// Scaleform::GFx::SwfShapeCharacterDef::SetRectBoundsLocal   gfx_shapeswf.h:245
-namespace f4m_14231dd50 {
-// GFx_SwfShapeCharacterDef_SetRectBoundsLocal: calls virtual function 14 of the object held at +0x28.
-// src: reasoned (name unknown)
-class Inner_14231dd50 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();  // 70
-};
-
-struct Object_14231dd50 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    Inner_14231dd50* inner;  // 28
-
-    void GFx_SwfShapeCharacterDef_SetRectBoundsLocal();
-};
-
-void Object_14231dd50::GFx_SwfShapeCharacterDef_SetRectBoundsLocal()
-{
-    inner->Unk0E();
-}
-}   // namespace f4m_14231dd50
 
 // @f4 0x14231df70
 // Scaleform::HashSetBase<unsigned int,Scaleform::FixedSizeHash<unsigned int>,Scaleform::FixedSizeHash<unsigned int>,Scaleform::AllocatorLH<unsigned int,2>,Scaleform::HashsetCachedEntry<unsigned int,Scal   sf_hash.h:829

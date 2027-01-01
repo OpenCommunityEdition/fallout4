@@ -4,18 +4,14 @@ class __declspec(dllexport) hclShape;
 class __declspec(dllexport) hclCapsuleShape;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/collide/shape/capsule/hclcapsuleshape.h"
 #include "havok/cloth/cloth/collide/shape/hclshape.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/collide/shape/hclshape.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hkEnum<hclShapeType, int>::hkEnum();
 template void hkEnum<hclShapeType, int>::operator=(hclShapeType);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

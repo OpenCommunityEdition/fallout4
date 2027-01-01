@@ -1,17 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141df2700
-// hkpLinearParametricCurve::staticClass   hkplinearparametriccurvereflection.cpp:67
-namespace f4m_141df2710 {
-extern unsigned char hkpLinearParametricCurveClass_f[];
-
-void* hkpLinearParametricCurve_staticClass()
-{
-    return hkpLinearParametricCurveClass_f;
-}
-}   // namespace f4m_141df2710
-
 // @f4 0x141df2710
 // finishLoadedObjecthkpLinearParametricCurve   hkplinearparametriccurvereflection.cpp:74
 namespace f4m_141df2720 {

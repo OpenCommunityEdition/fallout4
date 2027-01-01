@@ -1,9 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_RectPacker.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_arraypaged.h"
 #include "scaleform/render/render_rectpacker.h"
 
+template void Scaleform::Alg::QuickSort<Scaleform::ArrayPagedLH_POD<Scaleform::Render::RectPacker::RectType, 8, 64, 2>, bool (*)(Scaleform::Render::RectPacker::RectType const &, Scaleform::Render::RectPacker::RectType const &)>(Scaleform::ArrayPagedLH_POD<Scaleform::Render::RectPacker::RectType, 8, 64, 2> &, bool (*)(Scaleform::Render::RectPacker::RectType const &, Scaleform::Render::RectPacker::RectType const &));
+template void Scaleform::Alg::QuickSortSliced<Scaleform::ArrayPagedLH_POD<Scaleform::Render::RectPacker::RectType, 8, 64, 2>, bool (*)(Scaleform::Render::RectPacker::RectType const &, Scaleform::Render::RectPacker::RectType const &)>(Scaleform::ArrayPagedLH_POD<Scaleform::Render::RectPacker::RectType, 8, 64, 2> &, unsigned __int64, unsigned __int64, bool (*)(Scaleform::Render::RectPacker::RectType const &, Scaleform::Render::RectPacker::RectType const &));
+template void Scaleform::Alg::Swap<Scaleform::Render::RectPacker::RectType>(Scaleform::Render::RectPacker::RectType &, Scaleform::Render::RectPacker::RectType &);
 template Scaleform::ArrayPagedBase<unsigned int, 6, 64, Scaleform::AllocatorPagedLH_POD<unsigned int, 2>>::ArrayPagedBase();
 template Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::NodeType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::NodeType, 2>>::ArrayPagedBase();
 template Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::PackType, 4, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::PackType, 2>>::ArrayPagedBase();

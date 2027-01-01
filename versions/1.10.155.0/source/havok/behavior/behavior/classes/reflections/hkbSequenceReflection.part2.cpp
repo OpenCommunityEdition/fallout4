@@ -4,17 +4,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1418e1e20
-// hkbSequence::staticClass   hkbsequencereflection.cpp:181
-namespace f4m_1418e1e30 {
-extern unsigned char hkbSequenceClass_f[];
-
-void* hkbSequence_staticClass()
-{
-    return hkbSequenceClass_f;
-}
-}   // namespace f4m_1418e1e30
-
 // @f4 0x1418e1e30
 // finishLoadedObjecthkbSequence   hkbsequencereflection.cpp:188
 namespace f4m_1418e1e40 {

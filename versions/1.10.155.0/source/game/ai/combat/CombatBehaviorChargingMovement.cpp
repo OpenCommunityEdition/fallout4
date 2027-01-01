@@ -1,9 +1,11 @@
 #include "bsmain/setting.h"
 #include "game/ai/combat/combatbehaviorchargingmovement.h"
 #include "game/ai/combat/combatbehaviorchargingmovement.local.h"
+#include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "game/ai/combat/combattargetmap.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<GameSettingCollection> uiCombatChargingRepathThresholdGoDirect;
@@ -23,6 +25,8 @@ float RandomFlipThrowRechargeTime() {
 void CombatBehaviorContextChargingMovement::SetChargeTargetLocation(CombatTargetLocation *apChargeTargetLocation) {
     spChargeTargetLocation = apChargeTargetLocation;
 }
+
+CombatChargingSearchData::CombatChargingSearchData() {}
 
 const NiPoint3 &CombatChargingSearchData::QGoalLocation() const {
     return GoalLocation;
@@ -80,7 +84,7 @@ void CombatChargingSearchData::SetSidePreference(bool abSide) {
 namespace {
 
 unsigned int GetLocationKey(const NiPoint3 &arLocation, unsigned int auiDirection) {
-    return (static_cast<int>(1.0f / fCombatChargingLocationGridSize.Float() * arLocation.y) & 0x3FFF) << 4 | ((static_cast<int>(1.0f / fCombatChargingLocationGridSize.Float() * arLocation.x) << 18) & ~0x3FFFF) | (auiDirection &0xF);
+    return (static_cast<int>(1.0f / fCombatChargingLocationGridSize.Float() * arLocation.y) & 0x3FFF) << 4 | ((static_cast<int>(1.0f / fCombatChargingLocationGridSize.Float() * arLocation.x) << 18) & ~0x3FFFF) | (auiDirection & 0xF);
 }
 
 }  // namespace

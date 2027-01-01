@@ -248,23 +248,6 @@ void NVFlex::convertSphereShape(const hknpSphereShape& shape, float scale, bool 
 }
 }   // namespace f4m_140279ac0
 
-// @f4 0x14027a090
-// NVFlex::isEmpty   utility.cpp:1421
-namespace f4m_14027a0a0 {
-struct QuantizedBounds
-{
-    uint16_t minimum[4];
-    uint16_t maximum[4];
-};
-
-bool NVFlex_isEmpty(const QuantizedBounds& bounds)
-{
-    return bounds.maximum[0] < bounds.minimum[0] ||
-           bounds.maximum[1] < bounds.minimum[1] ||
-           bounds.maximum[2] < bounds.minimum[2];
-}
-}   // namespace f4m_14027a0a0
-
 // @f4 0x14027a0c0
 // NVFlex::isEmpty   utility.cpp:1425
 namespace f4m_14027a0d0 {
@@ -806,61 +789,6 @@ bool lambda_c96a1296(void** handle)
     return true;
 }
 }   // namespace f4m_14027d150
-
-// @f4 0x14027d3c0
-// ArrayQuickSortRecursive<NiPoint3,NVFlex::ArrayQuickSortFunctorNiPoint3,BSTArrayHeapAllocator>   bstarrayalg.inl:75
-namespace f4m_14027d3d0 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
-unsigned int ArrayPartitionRecursive(SortedRange* range, void* items, unsigned int low, unsigned int high);
-
-void ArrayQuickSortRecursive_f(SortedRange* range, void* items, unsigned int low, unsigned int high)
-{
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_f(range, items, low, split - 1);
-        }
-        if (split >= range->count - 1) {
-            break;
-        }
-        low = split + 1;
-    }
-}
-}   // namespace f4m_14027d3d0
-
-// @f4 0x14027d780
-// QuickSort<NiPoint3,NVFlex::ArrayQuickSortFunctorNiPoint3,BSTArrayHeapAllocator>   bstarrayalg.inl:99
-namespace f4m_14027d790 {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_f(CountedList* list, void* key, uint32_t first, uint32_t last);
-
-void QuickSort_f(CountedList* list, void* key) {
-    uint32_t count = list->count;
-    if (count > 1) {
-        uint32_t last = count - 1;
-        if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive(list, key, 0, last);
-            if (found != 0) {
-                ArrayQuickSortRecursive_f(list, key, 0, found - 1);
-            }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_f(list, key, found + 1, last);
-            }
-        }
-    }
-}
-}   // namespace f4m_14027d790
 
 // @f4 0x14027dc20
 // hkMxVectorUtil::rotateDirection<4>   hkmxvectorfutil.inl:1314

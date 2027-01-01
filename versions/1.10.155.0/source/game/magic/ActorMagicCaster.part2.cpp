@@ -794,37 +794,3 @@ void ActorMagicCaster::DetachEnchantmentVisuals()
     }
 }
 }   // namespace f4m_140c53c20
-
-// @f4 0x140c55960
-// ProcessLists::ForEachMagicTempEffect<`anonymous namespace'::ClearControllerEnchantmentEffectsVisitor>   processlists.h:486
-namespace f4m_140c55970 {
-// Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-void BSTArray_ForEach(void* member, void* arg);
-
-struct LockScope {
-    BSSpinLock* lock;
-    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
-    ~LockScope()
-    {
-        if (lock) {
-            uint32_t count = lock->lockCount;
-            uint32_t next = count - 1;
-            if (next == 0) {
-                lock->owningThread = next;
-                _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)count);
-            } else {
-                _InterlockedDecrement((long*)&lock->lockCount);
-            }
-        }
-    }
-};
-
-void ProcessLists_ForEachMagicTempEffect(char* self, void* arg)
-{
-    LockScope guard((BSSpinLock*)(self + 0x130));
-    BSTArray_ForEach(self + 0x118, arg);
-}
-}   // namespace f4m_140c55970

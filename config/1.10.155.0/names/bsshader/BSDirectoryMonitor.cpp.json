@@ -1,16 +1,10 @@
 {
 "2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSDirectoryMonitorThread_Init@f4m_1428e04c0@@YA_NPEAX@Z": "?Init@BSDirectoryMonitorThread@@QEAA_NXZ",
 "?BSDirectoryMonitorThread_Suspend@f4m_1428e0520@@YAXPEAUObject_1428e0520@1@@Z": "?Suspend@BSDirectoryMonitorThread@@QEAAXXZ",
 "?BSDirectoryMonitorThread_ctor@f4m_1428e0370@@YAPEAXPEAUObject@1@PEAX1@Z": "??0BSDirectoryMonitorThread@@QEAA@PEBDAEAVNotificationReceiver@BSDirectoryMonitor@@@Z",
 "?BSDirectoryMonitorThread_scalar_deleting_destructor@f4m_1428e0430@@YAPEAXPEAUBSDirectoryMonitorThread@1@H@Z": "??_EBSDirectoryMonitorThread@@UEAAPEAXI@Z",
 "?BSDirectoryMonitor_StopMonitoring@f4m_1428e0330@@YAXPEAPEAUObject_1428e0520@1@@Z": "?StopMonitoring@BSDirectoryMonitor@@QEAAXXZ",
-"?BSDirectoryMonitor_ctor@f4m_1428e0200@@YAPEAXPEAPEAX@Z": "??0BSDirectoryMonitor@@QEAA@XZ",
-"?BSDirectoryMonitor_dtor@Object_1428e0220@f4m_1428e0220@@QEAAXXZ": "??1BSDirectoryMonitor@@QEAA@XZ",
-"?BSThread_Initialize@f4m_1428e04c0@@YAXPEAXIPEBD@Z": "?Initialize@BSThread@@QEAA_NW4StackSize@1@PEBD@Z",
-"?BSThread_SetName@f4m_1428e04c0@@YAXPEAXPEBD@Z": "?SetName@BSThread@@QEAAXPEBD@Z",
-"?BSThread_SetThreadPriority@f4m_1428e04c0@@YAXPEAXH@Z": "?SetThreadPriority@BSThread@@QEAAXH@Z",
 "?BSThread_ctor@f4m_1428e0370@@YAXPEAX00@Z": "??0BSThread@@QEAA@XZ",
 "?BSThread_dtor@f4m_1428e0430@@YAXPEAX@Z": "??1BSThread@@UEAA@XZ",
 "?DAT_1430a0668@f4m_1428e0370@@3PAEA": "??_7BSDirectoryMonitorThread@@6B@",

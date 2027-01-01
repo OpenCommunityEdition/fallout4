@@ -10,6 +10,12 @@
 },
 "3": {
 "?AdjustMovingBumpedObjectImpl@bhkBipedOrientationController@f4m_141dd5e60@@EEAAXAEAVbhkCharacterController@2@AEBVhkVector4f@@MAEAV4@@Z": "?AdjustMovingBumpedObjectImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@AEBVhkVector4f@@MAEAV3@@Z",
+"DAT_142e42ae8": "??_7bhkICharOrientationController@@6B@",
+"DAT_142e45458": "??_7bhkBipedOrientationController@@6B@",
+"DAT_1465434b0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",
+"bhkBipedOrientationController_ctor": "??0bhkBipedOrientationController@@QEAA@XZ"
+},
+"4": {
 "?DAT_142e45458@f4m_141dd5d80@@3PAPEAXA": "??_7bhkBipedOrientationController@@6B@",
 "?DAT_142e45458@f4m_141dd61c0@@3QBQEBXB": "??_7bhkBipedOrientationController@@6B@",
 "?DAT_1438cc980@f4m_141dd61c0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

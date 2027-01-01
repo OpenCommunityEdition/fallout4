@@ -3,6 +3,9 @@
 class __declspec(dllexport) BGSDirectionalAmbientLightingColors;
 
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsdirectionalambientlightingcolors.h"

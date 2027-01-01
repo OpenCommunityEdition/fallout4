@@ -7,15 +7,6 @@
 #include <xmmintrin.h>
 #include <type_traits>
 
-// @f4 0x1418ebb00
-// hkMath::max2<int,int>   hkssemathfuncs.inl:823
-namespace f4m_1418ebb10 {
-int hkMath_max2(int apArg1, int apArg2)
-{
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_1418ebb10
-
 // @f4 0x1418ebb10
 // hknpPairCollisionFilter::hknpPairCollisionFilter   hknppaircollisionfilter.cpp:24
 namespace f4m_1418ebb20 {

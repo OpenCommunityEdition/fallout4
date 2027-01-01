@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace hkcdStaticTree { class __declspec(dllexport) DynamicStorage5; }
 
+#include "external/depot/clients/bethesda/2014_1_0/source/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h"

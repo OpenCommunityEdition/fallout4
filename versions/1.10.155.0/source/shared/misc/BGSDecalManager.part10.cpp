@@ -2714,86 +2714,6 @@ extern "C" int lambda_5b5d2d1a_op_call(void** self, Cls_140183e80* a2, uint8_t* 
 }
 }   // namespace f4m_140183e80
 
-// @f4 0x140183f60
-// <lambda_e90f5a9acc648ec902ef3f20fcb111e5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140183f70 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e90f5a9a_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140183f70
-
-// @f4 0x140184100
-// <lambda_e22655ed91d351cc6c75dfd230410997>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140184110 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_e22655ed_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140184110
-
-// @f4 0x140184120
-// <lambda_e22655ed91d351cc6c75dfd230410997>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140184130 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_e22655ed(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140184130
-
-// @f4 0x140184150
-// BSTArray<NiPointer<BSTempEffect>,BSTArrayHeapAllocator>::Add<`anonymous namespace'::BSTempEffectScreenSpaceDecal *>   bstarray.inl:629
-namespace f4m_140184160 {
-struct RefCounted {
-    void* field_00;
-    unsigned int refCount;
-};
-
-struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
-    {
-        if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
-        }
-    }
-    RefCounted* object;
-};
-
-struct RefArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add(RefArray* array, RefCounted* item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
-    }
-    return index;
-}
-}   // namespace f4m_140184160
-
 // @f4 0x1401841c0
 // BSLoadGameAVObject<NiAVObject>   bgssaveloadglobalfunc.h:55
 namespace f4m_1401841d0 {
@@ -3166,52 +3086,6 @@ static BSContainer::ForEachResult lambda_021bdc3a_op_call(const DecalOverlapLamb
 }
 }   // namespace f4m_140184f00
 
-// @f4 0x140184f40
-// BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::DoAddDecal>   bsnodevisitation.h:394
-namespace f4m_140184f50 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int DoAddDecal_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = DoAddDecal_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140184f50
-
 // @f4 0x140185010
 // BSVisit::TraverseScenegraphGeometries<<lambda_09e6c714989122a3449244a39c7f5121> >   bsnodevisitation.h:165
 namespace f4m_140185020 {
@@ -3356,21 +3230,6 @@ int BSVisit_TraverseScenegraphGeometries(Object_1401850e0* object, void* visitor
     return result;
 }
 }   // namespace f4m_1401850e0
-
-// @f4 0x1401853a0
-// ConcreteTempEffectFactory<`anonymous namespace'::BSTempEffectScreenSpaceDecal,2>::ConcreteTempEffectFactory<`anonymous namespace'::BSTempEffectScreenSpaceDecal,2>   bstempeffect.h:89
-namespace f4m_1401853b0 {
-uint64_t ITempEffectFactory_RegisterFactory(uint8_t, uint64_t);
-
-extern unsigned char DAT_142c5b700[];
-
-uint64_t ConcreteTempEffectFactory_ctor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c5b700);
-    ITempEffectFactory_RegisterFactory(2, arg1);
-    return arg1;
-}
-}   // namespace f4m_1401853b0
 
 // @f4 0x140185510
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSDecalManager::PendingSkinnedDecal,256,0>,BGSDecalManager::PendingSkinnedDecal,128,0>::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCo   bstlocklessqueue.h:386
@@ -3551,30 +3410,6 @@ void* BSTempEffectScreenSpaceDecal_ctor(BSTempEffectScreenSpaceDecal* apThis, Ob
 }
 }   // namespace f4m_140185950
 
-// @f4 0x1401859e0
-// `anonymous namespace'::BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal   bgsdecalmanager.cpp:130
-namespace f4m_1401859f0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned char u30;
-	char pad31[0x7];
-	unsigned __int64 u38;
-};
-extern void* DAT_142c5b508[];
-void BSTempEffect_ctor_2(Object* apThis);
-
-Object* BSTempEffectScreenSpaceDecal_ctor_2(Object* apThis)
-{
-	BSTempEffect_ctor_2(apThis);
-	apThis->pVtable = DAT_142c5b508;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	return apThis;
-}
-}   // namespace f4m_1401859f0
-
 // @f4 0x140185a10
 // DECAL_CREATION_DATA::DECAL_CREATION_DATA   bgsdecalmanager.h:94
 namespace f4m_140185a20 {
@@ -3743,48 +3578,6 @@ DECAL_CREATION_DATA::DECAL_CREATION_DATA()
     bUseGbufferNormal = true;
 }
 }   // namespace f4m_140185a20
-
-// @f4 0x140185c00
-// `anonymous namespace'::DoAddDecal::DoAddDecal   bgsdecalmanager.cpp:695
-namespace f4m_140185c10 {
-extern uint8_t DAT_1436d86a0;
-
-uint64_t DoAddDecal_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = static_cast<uint32_t>(arg4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = 0;
-    const uint8_t value4 = DAT_1436d86a0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x10) = (static_cast<uint8_t>(static_cast<uint32_t>(value4)) | static_cast<uint8_t>(arg3));
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0xd8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x11) = static_cast<uint8_t>(value6 > 0);
-    return arg1;
-}
-}   // namespace f4m_140185c10
-
-// @f4 0x140185cb0
-// `anonymous namespace'::RemoveTempDecalNodeFunctor::RemoveTempDecalNodeFunctor   bgsdecalmanager.cpp:1509
-namespace f4m_140185cc0 {
-// Returns the object itself.
-void* RemoveTempDecalNodeFunctor_ctor(void* self) { return self; }
-}   // namespace f4m_140185cc0
-
-// @f4 0x140185ee0
-// ConcreteTempEffectFactory<`anonymous namespace'::BSTempEffectScreenSpaceDecal,2>::~ConcreteTempEffectFactory<`anonymous namespace'::BSTempEffectScreenSpaceDecal,2>   bstempeffect.h:96
-namespace f4m_140185ef0 {
-uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
-
-extern unsigned char DAT_142c5b700[];
-extern unsigned char DAT_142c5afb8[];
-
-uint64_t ConcreteTempEffectFactory_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c5b700);
-    ITempEffectFactory_UnregisterFactory(2);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c5afb8);
-    return reinterpret_cast<uintptr_t>(DAT_142c5afb8);
-}
-}   // namespace f4m_140185ef0
 
 // @f4 0x140186090
 // `anonymous namespace'::BSTempEffectScreenSpaceDecal::~BSTempEffectScreenSpaceDecal   bgsdecalmanager.cpp:140
@@ -4127,41 +3920,6 @@ int RemoveTempDecalNodeFunctor_op_call(void* aThis, const NiPointerDecalNode_140
 }
 }   // namespace f4m_1401868d0
 
-// @f4 0x140186a30
-// ConcreteTempEffectFactory<`anonymous namespace'::BSTempEffectScreenSpaceDecal,2>::`scalar deleting destructor'
-namespace f4m_140186a40 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c5afb8[];
-extern unsigned char DAT_142c5b700[];
-extern unsigned char DAT_1438cc980[];
-void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* ConcreteTempEffectFactory_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142c5b700;
-    ITempEffectFactory_UnregisterFactory(2, apArg2);
-    apArg1->m0 = DAT_142c5afb8;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140186a40
-
 // @f4 0x140186b80
 // BGSDecalEmitter::`scalar deleting destructor'
 namespace f4m_140186b90 {
@@ -4382,22 +4140,6 @@ ScreenSpaceDecal* CreateScreenSpaceDecal()
 }
 }   // namespace f4m_140187310
 
-// @f4 0x1401876d0
-// BGSImpactData::GetMultiplicativeBlending   bgsimpactdata.h:180
-namespace f4m_1401876e0 {
-struct Flags
-{
-	char pad00[0xb5];
-	unsigned char ucLow : 4;
-	unsigned char ucField : 1;
-};
-
-bool BGSImpactData_GetMultiplicativeBlending(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1401876e0
-
 // @f4 0x1401876f0
 // `anonymous namespace'::BSTempEffectScreenSpaceDecal::GetOrigin   bgsdecalmanager.cpp:177
 namespace f4m_140187700 {
@@ -4449,31 +4191,6 @@ Part_140187700* Object_140187700::BSTempEffectScreenSpaceDecal_GetOrigin()
     return &inner->part;
 }
 }   // namespace f4m_140187700
-
-// @f4 0x140187740
-// `anonymous namespace'::BSTempEffectScreenSpaceDecal::GetRTTI   bgsdecalmanager.cpp:127
-namespace f4m_140187750 {
-extern void* DAT_1458d45f0;
-
-// Returns the address of the global slot DAT_1458d45f0.
-void** BSTempEffectScreenSpaceDecal_GetRTTI()
-{
-    return &DAT_1458d45f0;
-}
-}   // namespace f4m_140187750
-
-// @f4 0x140187760
-// `anonymous namespace'::BSTempEffectScreenSpaceDecal::GetType   bgsdecalmanager.cpp:169
-namespace f4m_140187770 {
-class BSTempEffect;
-enum class TEMP_EFFECT_TYPE : int;
-
-// src: RTTI and CommonLibF4, BSTempEffectScreenSpaceDecal::GetType, slot 0x2F.
-extern "C" TEMP_EFFECT_TYPE BSTempEffectScreenSpaceDecal_GetType(const BSTempEffect*)
-{
-    return static_cast<TEMP_EFFECT_TYPE>(2);  // kDecal
-}
-}   // namespace f4m_140187770
 
 // @f4 0x140187770
 // `anonymous namespace'::BSTempEffectScreenSpaceDecal::GetWidth   bgsdecalmanager.cpp:178
@@ -4574,26 +4291,6 @@ bool Object_1401879e0::BSTempEffectScreenSpaceDecal_IsValidDecal()
 }
 }   // namespace f4m_1401879e0
 
-// @f4 0x140188110
-// BSTCommonStaticMessageQueue<BGSDecalManager::PendingSkinnedDecal,128>::Pop   bstmessagequeue.h:298
-namespace f4m_140188120 {
-extern "C" bool BSTCommonStaticMessageQueue_TryPop(void* self, void* message);
-// src: PC_PDB_2019 0x140188120
-bool BSTCommonStaticMessageQueue_Pop(void* self, void* message) { return BSTCommonStaticMessageQueue_TryPop(self, message); }
-}   // namespace f4m_140188120
-
-// @f4 0x140188130
-// BSTCommonStaticMessageQueue<BGSDecalManager::PendingSkinnedDecal,128>::Push   bstmessagequeue.h:270
-namespace f4m_140188140 {
-class PendingSkinnedDecalQueue;
-extern void BSTCommonStaticMessageQueue_TryPush(PendingSkinnedDecalQueue* queue);
-
-void BSTCommonStaticMessageQueue_Push(PendingSkinnedDecalQueue* queue)
-{
-    BSTCommonStaticMessageQueue_TryPush(queue);
-}
-}   // namespace f4m_140188140
-
 // @f4 0x140188170
 // BSDeferredDecal::BSDFDecal::QDecalDepth   shadowscenenode.h:90
 namespace f4m_140188180 {
@@ -4604,22 +4301,6 @@ struct Obj {
 
 float BSDeferredDecal_BSDFDecal_QDecalDepth(Obj* self) { return self->m_value; }
 }   // namespace f4m_140188180
-
-// @f4 0x140188180
-// BGSImpactData::QDecalDoNotSubdivide   bgsimpactdata.h:212
-namespace f4m_140188190 {
-struct Flags
-{
-	char pad00[0xb5];
-	unsigned char ucLow : 3;
-	unsigned char ucField : 1;
-};
-
-bool BGSImpactData_QDecalDoNotSubdivide(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_140188190
 
 // @f4 0x140188190
 // BSDeferredDecal::BSDFDecal::QDecalHeight   shadowscenenode.h:89
@@ -4642,61 +4323,6 @@ struct Obj {
 
 float BSDeferredDecal_BSDFDecal_QDecalWidth(Obj* self) { return self->m_value; }
 }   // namespace f4m_1401881c0
-
-// @f4 0x1401881c0
-// `anonymous namespace'::BSTempEffectScreenSpaceDecal::QDynamic   bgsdecalmanager.cpp:175
-namespace f4m_1401881d0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x38];
-    void* unk38;
-};
-
-struct SubStruct
-{
-    uint8_t unk00[0xc4];
-    uint16_t unk1c4;
-};
-
-extern "C" uint8_t BSTempEffectScreenSpaceDecal_QDynamic(TargetStruct* self)
-{
-    if (self->unk38 != nullptr)
-    {
-        if (static_cast<SubStruct*>(self->unk38)->unk1c4 > 0)
-        {
-            return 1;
-        }
-    }
-
-    return 0;
-}
-}   // namespace f4m_1401881d0
-
-// @f4 0x1401881e0
-// `anonymous namespace'::BSTempEffectScreenSpaceDecal::QDynamicObject   bgsdecalmanager.cpp:182
-namespace f4m_1401881f0 {
-void *BSTempEffectScreenSpaceDecal_QDynamicObject(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  void *nested = *reinterpret_cast<void *const *>(bytes + 0x38);
-  return *reinterpret_cast<void *const *>(static_cast<char *>(nested) + 0x60);
-}
-}   // namespace f4m_1401881f0
-
-// @f4 0x140188260
-// NiTexture::QIsSRGB   nitexture.h:144
-namespace f4m_140188270 {
-struct Flags
-{
-	char pad00[0x42];
-	unsigned char ucLow : 1;
-	unsigned char ucField : 1;
-};
-
-bool NiTexture_QIsSRGB(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_140188270
 
 // @f4 0x140188270
 // BSMultiBoundAABB::QMultiBoundRadius   bsmultiboundaabb.h:89
@@ -4768,33 +4394,6 @@ void* FixedStrings_QSkinnedDecalNode()
     return FixedStrings_strSkinnedDecalNode;
 }
 }   // namespace f4m_140188300
-
-// @f4 0x140188310
-// `anonymous namespace'::BSTempEffectScreenSpaceDecal::QStencilRef   bgsdecalmanager.cpp:180
-namespace f4m_140188320 {
-struct Object;
-struct Type1_38;
-
-struct Object
-{
-	char pad00[0x38];
-	Type1_38* p38;
-};
-
-struct Type1_38
-{
-	char pad00[0xc4];
-	unsigned short uc4;
-};
-
-
-
-unsigned int BSTempEffectScreenSpaceDecal_QStencilRef(Object* apThis)
-{
-
-	return apThis->p38->uc4;
-}
-}   // namespace f4m_140188320
 
 // @f4 0x140188620
 // BGSDecalManager::RemoveAllDecals   bgsdecalmanager.h:364
@@ -5043,15 +4642,6 @@ void BSTempEffectScreenSpaceDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer)
   }
 }
 }   // namespace f4m_140188c40
-
-// @f4 0x140189250
-// `anonymous namespace'::BSTempEffectScreenSpaceDecal::SetStencilRef   bgsdecalmanager.cpp:181
-namespace f4m_140189260 {
-// src: REASONED writes the provided value through the stored pointer.
-void SetNestedWordAt38OffsetC4(uint16_t* const* fields, uint16_t value) {
-    fields[7][98] = value;
-}
-}   // namespace f4m_140189260
 
 // @f4 0x140189910
 // DirectX::XMMatrixDeterminant   directxmathmatrix.inl:864
@@ -5485,17 +5075,6 @@ void InitIdentityMatrix_1429ad890()
 }
 }   // namespace f4m_1429ad890
 
-// @f4 0x1429ad900
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_1429ad910 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429ad910
-
 // @f4 0x1429ad910
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429ad920 {
@@ -5539,55 +5118,6 @@ void init_DecalDataLock()
 }
 }   // namespace f4m_1429addc0
 
-// @f4 0x1429addf0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429ade00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429ade00
-
-// @f4 0x1429ade80
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429ade90 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429ade90
-
-// @f4 0x1429adea0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429adeb0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429adeb0
-
-// @f4 0x1429adec0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429aded0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429aded0
-
 // @f4 0x1429ae020
 // `dynamic initializer for 'sDecalTempEffectFactory''   bgsdecalmanager.cpp:382
 namespace f4m_1429ae030 {
@@ -5602,52 +5132,6 @@ void init_sDecalTempEffectFactory()
     atexit_f(destroy_sDecalTempEffectFactory);
 }
 }   // namespace f4m_1429ae030
-
-// @f4 0x1429ae050
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429ae060 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d4644;
-extern "C" float DAT_1458d4648;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d4644 = v;
-    DAT_1458d4648 = v;
-}
-}   // namespace f4m_1429ae060
-
-// @f4 0x1429ae080
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429ae090 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d4634;
-extern "C" float DAT_1458d4638;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d4634 = v;
-    DAT_1458d4638 = v;
-}
-}   // namespace f4m_1429ae090
-
-// @f4 0x142b589c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142b589d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_9()
-{
-}
-}   // namespace f4m_142b589d0
 
 // @f4 0x142b589d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

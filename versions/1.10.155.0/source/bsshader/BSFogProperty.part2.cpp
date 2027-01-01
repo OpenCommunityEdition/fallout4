@@ -83,37 +83,6 @@ void* BSFogProperty_ctor(Object* apArg1)
 }
 }   // namespace f4m_14289a6f0
 
-// @f4 0x14289a7a0
-// BSFogProperty::SetDepth   bsfogproperty.cpp:57
-namespace f4m_14289a7b0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x48];
-	float f48;
-	unsigned int u4c;
-};
-
-
-
-void BSFogProperty_SetDepth(Object* apThis, float afArg1)
-{
-	apThis->u4c = 0x48200000;
-	apThis->f48 = (1.0f - (afArg1 * 0.83f)) * 163840.0f;
-}
-}   // namespace f4m_14289a7b0
-
-// @f4 0x14289a7d0
-// BSFogProperty::GetFog   bsfogproperty.cpp:106
-namespace f4m_14289a7e0 {
-// Always false (a trivial override).
-bool BSFogProperty_GetFog()
-{
-    return false;
-}
-}   // namespace f4m_14289a7e0
-
 // @f4 0x142b4f4f0
 // `dynamic initializer for 'BSFogProperty::ms_RTTI''   bsfogproperty.cpp:25
 namespace f4m_142b4f500 {

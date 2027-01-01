@@ -6,7 +6,9 @@ class __declspec(dllexport) hkVector4f;
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #endif
 
 #ifdef BETAVERSION

@@ -10,36 +10,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x1426e2130
-// BSScript::IFindBoundObjectFunctor::~IFindBoundObjectFunctor   bsscriptobjectbindpolicy.cpp:467
-namespace f4m_1426e2140 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_1430797d0[];
-}
-
-void BSScript_IFindBoundObjectFunctor_dtor(void* self)
-{
-    *(void**)self = DAT_1430797d0;
-}
-}   // namespace f4m_1426e2140
-
-// @f4 0x1426e2150
-// BSScript::IVMObjectBindInterface::~IVMObjectBindInterface   bsscriptobjectbindpolicy.cpp:468
-namespace f4m_1426e2160 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_1430797e8[];
-}
-
-void BSScript_IVMObjectBindInterface_dtor(void* self)
-{
-    *(void**)self = DAT_1430797e8;
-}
-}   // namespace f4m_1426e2160
-
 // @f4 0x1426e2170
 // BSScript::ObjectBindPolicy::~ObjectBindPolicy   bsscriptobjectbindpolicy.cpp:470
 namespace f4m_1426e2180 {
@@ -310,93 +280,6 @@ namespace BSScript
 }
 }   // namespace f4m_1426e29d0
 
-// @f4 0x1426e3bb0
-// BSScript::ObjectBindPolicy::BindObject   bsscriptobjectbindpolicy.cpp:806
-namespace f4m_1426e3bc0 {
-// BSScript::ObjectBindPolicy::BindObject  // src: PDB 1.10.155
-// Binds a script object through the VM bind interface while the thread's
-// binding context marker is set, then lets the policy post the new handle.
-
-extern __declspec(thread) int etMemContextS;  // per-thread context marker at .tls + 0x9c0
-
-// Saves the thread's context marker and sets a new one for the scope.
-struct MarkerScope {  // src: reasoned
-    int saved;
-    MarkerScope(int aiTag) : saved(etMemContextS) { etMemContextS = aiTag; }
-};
-
-struct IVMObjectBindInterface {  // BSScript::IVMObjectBindInterface  // src: PDB 1.10.155
-    virtual void Unused00();
-    virtual void Unused01();
-    virtual void Unused02();
-    virtual void BindObject(const void* apObj, unsigned __int64 auiCObjHandle, bool abUnused);
-};
-
-struct ObjectBindPolicy {  // BSScript::ObjectBindPolicy  // src: PDB 1.10.155
-    virtual void Unused00();
-    virtual void Unused01();
-    virtual void Unused02();
-    virtual void Unused03();
-    virtual void Unused04();
-    virtual void Unused05();
-    virtual void Unused06();
-    virtual void PostBindObject(unsigned __int64 auiCObjHandle);
-    unsigned __int64 uiUnused08;              // +0x08
-    IVMObjectBindInterface* pBindInterface;   // +0x10
-};
-
-void BSScript_ObjectBindPolicy_BindObject(ObjectBindPolicy* pPolicy, const void* apObj, unsigned __int64 auiCObjHandle)
-{
-    MarkerScope scope(22);
-
-    if (pPolicy->pBindInterface != nullptr) {
-        pPolicy->pBindInterface->BindObject(apObj, auiCObjHandle, false);
-        pPolicy->PostBindObject(auiCObjHandle);
-    }
-
-    etMemContextS = scope.saved;
-}
-}   // namespace f4m_1426e3bc0
-
-// @f4 0x1426e3c90
-// BSScript::ObjectBindPolicy::UnbindObject   bsscriptobjectbindpolicy.cpp:826
-namespace f4m_1426e3ca0 {
-// Thread-local state value; saved, set to 0x16 for the duration of the call, then restored.
-extern __declspec(thread) int etMemContextS;
-
-struct Handler_1426e3ca0
-{
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08(void** item);
-};
-
-struct Owner_1426e3ca0
-{
-    void* unk00;
-    void* unk08;
-    Handler_1426e3ca0* handler;   // 0x10
-};
-
-// Forwards a non-null item to the owner's handler with the thread-local state temporarily set to 0x16.
-void BSScript_ObjectBindPolicy_UnbindObject(Owner_1426e3ca0* owner, void** item)
-{
-    if (*item && owner->handler)
-    {
-        int saved = etMemContextS;
-        etMemContextS = 0x16;
-        owner->handler->Unk08(item);
-        etMemContextS = saved;
-    }
-}
-}   // namespace f4m_1426e3ca0
-
 // @f4 0x1426e46d0
 // BSScript::ObjectBindPolicy::GetStringSaveSize   bsscriptobjectbindpolicy.cpp:1009
 namespace f4m_1426e46e0 {
@@ -647,19 +530,6 @@ bool ObjectBindPolicy::WriteBoundInfo(BSStorage& arkStorage, const IHandleReader
 
 }  // namespace BSScript
 }   // namespace f4m_1426e4e10
-
-// @f4 0x1426e6290
-// BSScript::ObjBindPolicyInternal::CalculatePropertySizeFunctor::operator()   bsscriptobjectbindpolicy.cpp:170
-namespace f4m_1426e62a0 {
-int32_t ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(int32_t* total);
-
-// Adds what ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize returns to the total and answers 1.
-uint32_t ObjBindPolicyInternal_CalculatePropertySizeFunctor_op_call(int32_t* total)
-{
-    *total += ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(total);
-    return 1;
-}
-}   // namespace f4m_1426e62a0
 
 // @f4 0x1426e65e0
 // <lambda_478989bab2b954b9c5ffc12034a88c04>::operator()   bsscriptobjectbindpolicy.cpp:249
@@ -1629,24 +1499,6 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable(ClearAttachedScriptsFunc
 }
 }   // namespace f4m_1426e78a0
 
-// @f4 0x1426e90e0
-// BSScript::`anonymous namespace'::ScriptIsDeletedFunctor::ScriptIsDeletedFunctor   bsscriptobjectbindpolicy.cpp:93
-namespace f4m_1426e90f0 {
-struct Object_1426e90f0 {
-    char pad00[8];
-    bool flag;  // 08
-};
-void BSFixedString_ctor_3(Object_1426e90f0* object);
-
-// Initializes through BSFixedString_ctor_3 and clears the flag at +8.
-Object_1426e90f0* BSScript_ScriptIsDeletedFunctor_ctor(Object_1426e90f0* object)
-{
-    BSFixedString_ctor_3(object);
-    object->flag = false;
-    return object;
-}
-}   // namespace f4m_1426e90f0
-
 // @f4 0x1426e9780
 // BSScript::ObjBindPolicyInternal::ClearAttachedScriptsFunctor::operator()   bsscriptobjectbindpolicy.cpp:457
 namespace f4m_1426e9790 {
@@ -1655,67 +1507,6 @@ void BSTSmallSharedArray_Clear(V* v);
 void BSTSmartPointer_scalar_deleting_destructor(long** p, void* x);
 int ObjBindPolicyInternal_ClearAttachedScriptsFunctor_op_call(void* a, void* b, V* src) { V v; v.type = src->type; if (v.type == 1) { v.ptr = src->ptr; if (v.ptr) _InterlockedIncrement(v.ptr); } else v.ptr = src->ptr; BSTSmallSharedArray_Clear(&v); if (v.type == 1) BSTSmartPointer_scalar_deleting_destructor(&v.ptr, 0); return 1; }
 }   // namespace f4m_1426e9790
-
-// @f4 0x1426e97d0
-// BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor::operator()   bsscriptobjectbindpolicy.cpp:358
-namespace f4m_1426e97e0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*);
-};
-
-extern __declspec(thread) int etMemContextS;
-
-int ObjBindPolicyInternal_ClearBoundInfoFunctor_op_call(Object* apArg1, void* apArg2)
-{
-    if (apArg2 != apArg1->m8)
-    {
-        int value = etMemContextS;
-        etMemContextS = 0x16;
-        apArg1->m0->vf5(apArg2);
-        etMemContextS = value;
-    }
-    return 1;
-}
-}   // namespace f4m_1426e97e0
-
-// @f4 0x1426e9830
-// BSScript::`anonymous namespace'::ClearDiskLoadedBoundInfoFunctor::operator()   bsscriptobjectbindpolicy.cpp:49
-namespace f4m_1426e9840 {
-// Callback: runs BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo on the captured object; returns 1 (continue).
-
-struct CallbackTarget
-{
-	void BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo();
-};
-
-struct CallbackContext
-{
-	uint32_t BSScript_ClearDiskLoadedBoundInfoFunctor_op_call();
-
-	CallbackTarget* target;  // 00
-};
-
-uint32_t CallbackContext::BSScript_ClearDiskLoadedBoundInfoFunctor_op_call()
-{
-	target->BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo();
-	return 1;
-}
-}   // namespace f4m_1426e9840
 
 // @f4 0x1426e98d0
 // BSScript::ObjBindPolicyInternal::CopyHandlesFunctor::operator()   bsscriptobjectbindpolicy.cpp:129
@@ -1939,69 +1730,6 @@ BSContainer::ForEachResult FindBoundObjectOnParentFunctor::operator()(const BSTS
 }
 }   // namespace f4m_1426e99a0
 
-// @f4 0x1426e9b90
-// BSScript::IFindBoundObjectFunctor::`scalar deleting destructor'
-namespace f4m_1426e9ba0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
-namespace BSScript
-{
-    class IFindBoundObjectFunctor
-    {
-    public:
-        virtual ~IFindBoundObjectFunctor() {}
-
-        IFindBoundObjectFunctor* BSScript_IFindBoundObjectFunctor_scalar_deleting_destructor(uint8_t deleteFlags);
-    };
-
-    IFindBoundObjectFunctor* IFindBoundObjectFunctor::BSScript_IFindBoundObjectFunctor_scalar_deleting_destructor(uint8_t deleteFlags)
-    {
-        this->IFindBoundObjectFunctor::~IFindBoundObjectFunctor();
-        if (deleteFlags & 1)
-        {
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-        }
-        return this;
-    }
-}
-}   // namespace f4m_1426e9ba0
-
-// @f4 0x1426e9be0
-// BSScript::IVMObjectBindInterface::`scalar deleting destructor'
-namespace f4m_1426e9bf0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_1430797e8[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSScript_IVMObjectBindInterface_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_1430797e8;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1426e9bf0
-
 // @f4 0x1426ea110
 // BSTObjectArena<unsigned __int64,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
 namespace f4m_1426ea120 {
@@ -2062,84 +1790,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_1426ea120
-
-// @f4 0x1426eaa60
-// BSScript::`anonymous namespace'::ScriptIsDeletedFunctor::QDeleted   bsscriptobjectbindpolicy.cpp:97
-namespace f4m_1426eaa70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-unsigned int BSScript_ScriptIsDeletedFunctor_QDeleted(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1426eaa70
-
-// @f4 0x1426eaa90
-// BSScript::ObjBindPolicyInternal::FindBoundObjectOnChildFunctor::QFound   bsscriptobjectbindpolicy.cpp:426
-namespace f4m_1426eaaa0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-unsigned int ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1426eaaa0
-
-// @f4 0x1426eaaa0
-// BSScript::ObjBindPolicyInternal::FindBoundObjectOnParentFunctor::QFound   bsscriptobjectbindpolicy.cpp:388
-namespace f4m_1426eaab0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-unsigned int ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_QFound(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_1426eaab0
-
-// @f4 0x1426eab60
-// BSScript::ObjBindPolicyInternal::CalculateAttachmentSizeFunctor::QSize   bsscriptobjectbindpolicy.cpp:270
-namespace f4m_1426eab70 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1426eab70 {
-    int value;
-};
-
-// Returns the object's value field.
-int ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize(Owner_1426eab70* self) { return self->value; }
-}   // namespace f4m_1426eab70
-
-// @f4 0x1426eab70
-// BSScript::ObjBindPolicyInternal::CalculatePropertySizeFunctor::QSize   bsscriptobjectbindpolicy.cpp:152
-namespace f4m_1426eab80 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1426eab80 {
-    int value;
-};
-
-// Returns the object's value field.
-int ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize(Owner_1426eab80* self) { return self->value; }
-}   // namespace f4m_1426eab80
-
-// @f4 0x1426eabb0
-// BSScript::ObjBindPolicyInternal::WritePropertyFunctor::QSuccess   bsscriptobjectbindpolicy.cpp:298
-namespace f4m_1426eabc0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-unsigned int ObjBindPolicyInternal_WritePropertyFunctor_QSuccess(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_1426eabc0
 
 // @f4 0x1426ebbb0
 // BSTArray<BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::SetSize   bstarray.inl:380

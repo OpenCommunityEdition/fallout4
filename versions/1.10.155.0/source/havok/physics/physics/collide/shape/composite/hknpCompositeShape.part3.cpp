@@ -44,17 +44,6 @@ void* hknpCompositeShape_ctor(Object* apArg1)
 }
 }   // namespace f4m_1414e2d40
 
-// @f4 0x1414e2d80
-// hknpCompositeShape::getClassType   hknpcompositeshape.cpp:24
-namespace f4m_1414e2d90 {
-extern unsigned char hknpCompositeShapeClass[];
-
-void* hknpCompositeShape_getClassType()
-{
-    return hknpCompositeShapeClass;
-}
-}   // namespace f4m_1414e2d90
-
 // @f4 0x1414e3010
 // hknpSparseCompactMap<unsigned short>::hknpSparseCompactMap<unsigned short>   hknpsparsecompactmap.inl:18
 namespace f4m_1414e3020 {

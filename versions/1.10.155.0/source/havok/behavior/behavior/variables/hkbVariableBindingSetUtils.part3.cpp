@@ -4,50 +4,6 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1418d1680
-// hkbSyncVariableSetup::setRootBehavior   hkbvariablebindingsetutils.cpp:24
-namespace f4m_1418d1690 {
-void hkbSyncVariableSetup_setRootBehavior(uint64_t *argument1,int64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = *(uint64_t *)(argument2 + 0x110);
-  value1 = *(int64_t *)(argument2 + 200);
-  if (value1 == 0) {
-    argument1[6] = 0;
-    *(uint32_t *)(argument1 + 8) = 0;
-    return;
-  }
-  argument1[6] = *(uint64_t *)(value1 + 0x50);
-  *(uint32_t *)(argument1 + 8) = *(uint32_t *)(value1 + 0x58);
-  return;
-}
-}   // namespace f4m_1418d1690
-
-// @f4 0x1418d16c0
-// hkbSyncVariableSetup::setCurrentBehavior   hkbvariablebindingsetutils.cpp:41
-namespace f4m_1418d16d0 {
-void hkbSyncVariableSetup_setCurrentBehavior(int64_t argument1,int64_t argument2)
-{
-  int64_t value1;
-
-  *(uint64_t *)(argument1 + 0x10) = *(uint64_t *)(argument2 + 0x178);
-  *(uint64_t *)(argument1 + 0x18) = *(uint64_t *)(argument2 + 0x188);
-  value1 = *(int64_t *)(argument2 + 200);
-  if (value1 == 0) {
-    *(uint64_t *)(argument1 + 0x20) = 0;
-    *(uint64_t *)(argument1 + 0x28) = 0;
-    *(uint64_t *)(argument1 + 0x38) = 0;
-    return;
-  }
-  *(uint64_t *)(argument1 + 0x20) = *(uint64_t *)(value1 + 0x20);
-  *(uint64_t *)(argument1 + 0x28) = *(uint64_t *)(value1 + 0x30);
-  *(uint32_t *)(argument1 + 0x38) = *(uint32_t *)(value1 + 0x28);
-  *(uint32_t *)(argument1 + 0x3c) = *(uint32_t *)(value1 + 0x38);
-  return;
-}
-}   // namespace f4m_1418d16d0
-
 // @f4 0x1418d1720
 // hkbSyncVariableSetup::setCharacterSetup   hkbvariablebindingsetutils.cpp:63
 namespace f4m_1418d1730 {
@@ -394,54 +350,6 @@ void* hkbVariableBindingSetUtils::computeMemberDataPtr(const hkbVariableBindingS
     return object;
 }
 }   // namespace f4m_1418d1b40
-
-// @f4 0x1418d1b60
-// hkMath::clamp<bool,bool,bool>   hkssemathfuncs.inl:889
-namespace f4m_1418d1b70 {
-bool hkMath_clamp(bool x, bool mi, bool ma)
-{
-    if (x < mi)
-        return mi;
-    return x > ma ? ma : x;
-}
-}   // namespace f4m_1418d1b70
-
-// @f4 0x1418d1b90
-// hkMath::clamp<signed char,signed char,signed char>   hkssemathfuncs.inl:889
-namespace f4m_1418d1ba0 {
-uint8_t hkMath_clamp_2(int8_t first, int8_t second, int8_t third)
-{
-    if (first < second)
-        return second;
-    return first > third ? third : first;
-}
-}   // namespace f4m_1418d1ba0
-
-// @f4 0x1418d1bc0
-// hkMath::clamp<short,short,short>   hkssemathfuncs.inl:889
-namespace f4m_1418d1bd0 {
-int hkMath_clamp_3(unsigned short apArg1, unsigned short apArg2, unsigned short apArg3)
-{
-    if ((short)apArg1 < (short)apArg2)
-    {
-        return apArg2;
-    }
-    return ((short)apArg1 > (short)apArg3 ? apArg3 : apArg1);
-}
-}   // namespace f4m_1418d1bd0
-
-// @f4 0x1418d1be0
-// hkMath::clamp<int,int,int>   hkssemathfuncs.inl:889
-namespace f4m_1418d1bf0 {
-int hkMath_clamp_4(int apArg1, int apArg2, int apArg3)
-{
-    if (apArg1 < apArg2)
-    {
-        return apArg2;
-    }
-    return (apArg1 > apArg3 ? apArg3 : apArg1);
-}
-}   // namespace f4m_1418d1bf0
 
 // @f4 0x1418d1c30
 // hkbVariableBindingSetUtils::checkIsFinite<float>   hkbvariablebindingsetutils.inl:73

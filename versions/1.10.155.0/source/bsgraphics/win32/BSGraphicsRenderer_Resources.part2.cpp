@@ -4,18 +4,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141d35ab0
-// BSGraphics::Renderer::SetTextureLoadLevel   bsgraphicsrenderer_resources.cpp:85
-namespace f4m_141d35ac0 {
-extern __declspec(thread) unsigned int BSGraphics_uiLODLevel;
-
-// src: reasoned; stores the thread-local value (the second argument). Name unknown.
-void BSGraphics_Renderer_SetTextureLoadLevel(void* unused, unsigned int value)
-{
-    BSGraphics_uiLODLevel = value;
-}
-}   // namespace f4m_141d35ac0
-
 // @f4 0x141d35ae0
 // BSGraphics::Renderer::ReadStreamingTextureData   bsgraphicsrenderer_resources.cpp:1128
 namespace f4m_141d35af0 {

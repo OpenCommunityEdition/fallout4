@@ -52,14 +52,6 @@ uint32_t NiBezRotKey_RegisterLoader()
 }
 }   // namespace f4m_141c4c5f0
 
-// @f4 0x141c4c6a0
-// NiBezRotKey::RegisterSupportedFunctions   nibezrotkey.cpp:25
-namespace f4m_141c4c6b0 {
-void NiBezRotKey_Interpolate_2(); void NiBezRotKey_Equal_2(); void NiBezRotKey_FillDerivedVals_2(); void NiBezRotKey_Insert_2();
-extern void* NiAnimationKey_ms_interps[6][6]; extern void* NiAnimationKey_ms_curves[6][6]; extern void* NiAnimationKey_ms_equals[6][6]; extern void* NiAnimationKey_ms_interpd1s[6][6]; extern void* NiAnimationKey_ms_fillderived[6][6]; extern void* NiAnimationKey_ms_interpd2s[6][6]; extern void* NiAnimationKey_ms_inserts[6][6];
-void RegisterHandlerTable_141c4c6b0(int i, int j) { NiAnimationKey_ms_interps[i][j] = (void*)&NiBezRotKey_Interpolate_2; NiAnimationKey_ms_curves[i][j] = 0; NiAnimationKey_ms_equals[i][j] = (void*)&NiBezRotKey_Equal_2; NiAnimationKey_ms_interpd1s[i][j] = 0; NiAnimationKey_ms_fillderived[i][j] = (void*)&NiBezRotKey_FillDerivedVals_2; NiAnimationKey_ms_interpd2s[i][j] = 0; NiAnimationKey_ms_inserts[i][j] = (void*)&NiBezRotKey_Insert_2; }
-}   // namespace f4m_141c4c6b0
-
 // @f4 0x141c4c830
 // NiBezRotKey::SaveToStream   nibezrotkey.cpp:170
 namespace f4m_141c4c840 {
@@ -98,28 +90,6 @@ void NiBezRotKey_Copy_2(S_141c4c8a0* self, S_141c4c8a0* src)
     self->f6 = src->f6; self->f7 = src->f7; self->f8 = src->f8;
 }
 }   // namespace f4m_141c4c8a0
-
-// @f4 0x141c4c9a0
-// NiBezRotKey::DeleteArray   nibezrotkey.cpp:64
-namespace f4m_141c4c9b0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiBezRotKey_DeleteArray_2(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c4c9b0
 
 // @f4 0x141c4cd00
 // NiBezRotKey::FillDerivedVals   nibezrotkey.cpp:80
@@ -181,59 +151,6 @@ void NiBezRotKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
     pkBezKeys[uiLast].SetIntQuat(NiQuaternion::Intermediate(pkBezKeys[uiNumKeys - 2].m_quat, pkBezKeys[uiLast].m_quat, pkBezKeys[uiLast].m_quat));
 }
 }   // namespace f4m_141c4cd10
-
-// @f4 0x141c4ce30
-// NiBezRotKey::NiBezRotKey   nibezrotkey.inl:17
-namespace f4m_141c4ce40 {
-void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
-
-struct Object
-{
-    float unknown000;
-    float unknown004;
-};
-
-Object* NiBezRotKey_ctor(Object* object)
-{
-    object->unknown000 = -1.0f;
-    NiQuaternion_ctor(&object->unknown004, 0.0f, 0.0f, 0.0f, 0.0f);
-    return object;
-}
-}   // namespace f4m_141c4ce40
-
-// @f4 0x141c4ce90
-// NiBezRotKey::`vector deleting destructor'
-namespace f4m_141c4cea0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* NiBezRotKey_vector_deleting_destructor(void* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 2) != 0)
-    {
-        if ((apArg2 & 1) != 0)
-        {
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, (void*)((uintptr_t)apArg1 - 4), 0);
-        }
-        return (void*)((uintptr_t)apArg1 - 4);
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c4cea0
 
 // @f4 0x142af1fa0
 // `dynamic initializer for 'theNiBezRotKeyautoloader''   nibezrotkey.cpp:20

@@ -262,24 +262,6 @@ const BGSSoundDescriptorForm* CreatureSounds::PickCreatureSound(const BSFixedStr
 }
 }   // namespace f4m_1405a1ae0
 
-// @f4 0x1405a1b30
-// CreatureSounds::QAwakeTag   creaturesounds.cpp:178
-namespace f4m_1405a1b40 {
-extern void* awakeTagC_f;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459dabe0.
-void* CreatureSounds_QAwakeTag()
-{
-    return &awakeTagC_f;
-}
-}   // namespace f4m_1405a1b40
-
-// @f4 0x1405a1b40
-// <lambda_4031924efe53d62d2ba4b44753a2c5ed>::<lambda_4031924efe53d62d2ba4b44753a2c5ed>   creaturesounds.cpp:110
-namespace f4m_1405a1b50 {
-void* lambda_4031924e_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1405a1b50
-
 // @f4 0x1405a1b50
 // <lambda_4031924efe53d62d2ba4b44753a2c5ed>::operator()   creaturesounds.cpp:101
 namespace f4m_1405a1b60 {
@@ -335,51 +317,6 @@ uint32_t KeywordResolver::lambda_4031924e_op_call(KeywordValue* entry) {
     return 1;
 }
 }   // namespace f4m_1405a1b60
-
-// @f4 0x1405a1c80
-// <lambda_babdac7047683d3853792b740f849b73>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405a1c90 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_babdac70_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1405a1c90
-
-// @f4 0x1405a1d10
-// <lambda_a92487669926658bef681dd9384455c4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405a1d20 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_a9248766_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1405a1d20
-
-// @f4 0x1405a1d30
-// <lambda_a92487669926658bef681dd9384455c4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405a1d40 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_a9248766(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1405a1d40
 
 // @f4 0x1405a1f30
 // BSTArray<CREATURE_SOUND,BSTArrayHeapAllocator>::ForEach<<lambda_4031924efe53d62d2ba4b44753a2c5ed> >   bstarray.h:700

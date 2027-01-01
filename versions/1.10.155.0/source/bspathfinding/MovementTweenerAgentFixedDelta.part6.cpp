@@ -6,34 +6,6 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 
-// @f4 0x1424f7eb0
-// IMovementSetCorrectionData::~IMovementSetCorrectionData   movementtweeneragentfixeddelta.cpp:53
-namespace f4m_1424f7ec0 {
-struct DispatchObject1424f7ec0 { const void* dispatch; };
-extern const char DAT_14302f890[];
-void IMovementInterface_dtor(DispatchObject1424f7ec0* self);
-
-void IMovementSetCorrectionData_dtor(DispatchObject1424f7ec0* self)
-{
-    self->dispatch = DAT_14302f890;
-    IMovementInterface_dtor(self);
-}
-}   // namespace f4m_1424f7ec0
-
-// @f4 0x1424f7ed0
-// IMovementQueryTweenerState::~IMovementQueryTweenerState   movementtweeneragentfixeddelta.cpp:58
-namespace f4m_1424f7ee0 {
-struct DispatchObject1424f7ee0 { const void* dispatch; };
-extern const char DAT_14302f8a8[];
-void IMovementInterface_dtor(DispatchObject1424f7ee0* self);
-
-void IMovementQueryTweenerState_dtor(DispatchObject1424f7ee0* self)
-{
-    self->dispatch = DAT_14302f8a8;
-    IMovementInterface_dtor(self);
-}
-}   // namespace f4m_1424f7ee0
-
 // @f4 0x1424f7ef0
 // MovementTweenerAgentFixedDelta::MovementTweenerAgentFixedDelta   movementtweeneragentfixeddelta.cpp:76
 namespace f4m_1424f7f00 {
@@ -246,94 +218,6 @@ extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(Obj_1424f8
     vt2->func08(p, &IMovementQueryTweenerState_TypeString, self->unk28);
 }
 }   // namespace f4m_1424f8260
-
-// @f4 0x1424f82a0
-// MovementTweenerAgentFixedDelta::UnregisterWithController   movementtweeneragentfixeddelta.cpp:139
-namespace f4m_1424f82b0 {
-extern "C" void* IMovementSetCorrectionData_TypeString;
-extern "C" void* IMovementQueryTweenerState_TypeString;
-
-struct FUN_1424f82b0_Struct {
-    uint8_t unk00[0x98];
-    void* unk98;
-};
-
-extern "C" void MovementTweenerAgentFixedDelta_UnregisterWithController(FUN_1424f82b0_Struct* self)
-{
-    void* obj = self->unk98;
-    if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void (*VFunc)(void*, void*);
-        reinterpret_cast<VFunc>(vtable[4])(obj, &IMovementSetCorrectionData_TypeString);
-        void* obj2 = self->unk98;
-        void** vtable2 = *reinterpret_cast<void***>(obj2);
-        reinterpret_cast<VFunc>(vtable2[4])(obj2, &IMovementQueryTweenerState_TypeString);
-        self->unk98 = nullptr;
-    }
-}
-}   // namespace f4m_1424f82b0
-
-// @f4 0x1424f82f0
-// MovementTweenerAgentFixedDelta::GetAgentType   movementtweeneragentfixeddelta.cpp:158
-namespace f4m_1424f8300 {
-extern int DAT_1465947b0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementTweenerAgentFixedDelta_GetAgentType()
-{
-    if ((DAT_1465947b0 & 1) == 0)
-    {
-        DAT_1465947b0 = DAT_1465947b0 | 1;
-        BSFixedString_ctor(typeString_f, "Fixed Delta");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1424f8300
-
-// @f4 0x1424f8350
-// MovementTweenerAgentFixedDelta::QClassAgentType   movementtweeneragentfixeddelta.cpp:166
-namespace f4m_1424f8360 {
-extern int DAT_1465947b0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementTweenerAgentFixedDelta_QClassAgentType()
-{
-    if ((DAT_1465947b0 & 1) == 0)
-    {
-        DAT_1465947b0 = DAT_1465947b0 | 1;
-        BSFixedString_ctor(typeString_f, "Fixed Delta");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1424f8360
-
-// @f4 0x1424f83b0
-// MovementTweenerAgentFixedDelta::GetAgentSaveType   movementtweeneragentfixeddelta.cpp:175
-namespace f4m_1424f83c0 {
-// Returns the agent's fixed delta index.
-unsigned char MovementTweenerAgentFixedDelta_GetAgentSaveType()
-{
-    return 0x13;
-}
-}   // namespace f4m_1424f83c0
-
-// @f4 0x1424f83c0
-// MovementTweenerAgentFixedDelta::QClassAgentSaveType   movementtweeneragentfixeddelta.cpp:183
-namespace f4m_1424f83d0 {
-// Returns the agent's fixed delta index.
-unsigned char MovementTweenerAgentFixedDelta_QClassAgentSaveType()
-{
-    return 0x13;
-}
-}   // namespace f4m_1424f83d0
 
 // @f4 0x1424f86b0
 // MovementTweenerAgentFixedDelta::SaveGame   movementtweeneragentfixeddelta.cpp:394
@@ -591,72 +475,6 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
 }
 }   // namespace f4m_1424f8a80
 
-// @f4 0x1424f9150
-// IMovementQueryTweenerState::`scalar deleting destructor'
-namespace f4m_1424f9160 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementQueryTweenerState, vtable slot 0 is its scalar deleting destructor)
-class IMovementQueryTweenerState
-{
-public:
-	virtual ~IMovementQueryTweenerState() { IMovementInterface_dtor(this); }
-
-	void* IMovementQueryTweenerState_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementQueryTweenerState::IMovementQueryTweenerState_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementQueryTweenerState::~IMovementQueryTweenerState();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1424f9160
-
-// @f4 0x1424f91b0
-// IMovementSetCorrectionData::`scalar deleting destructor'
-namespace f4m_1424f91c0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void IMovementInterface_dtor(void* object);
-
-// src: RTTI (IMovementSetCorrectionData, vtable slot 0 is its scalar deleting destructor)
-class IMovementSetCorrectionData
-{
-public:
-	virtual ~IMovementSetCorrectionData() { IMovementInterface_dtor(this); }
-
-	void* IMovementSetCorrectionData_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementSetCorrectionData::IMovementSetCorrectionData_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementSetCorrectionData::~IMovementSetCorrectionData();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1424f91c0
-
 // @f4 0x1424f9210
 // MovementTweenerAgentFixedDelta::`scalar deleting destructor'
 namespace f4m_1424f9220 {
@@ -715,42 +533,6 @@ void init_TypeString_2()
 }
 }   // namespace f4m_142b3a310
 
-// @f4 0x142b3a490
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3a4a0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3a4a0
-
-// @f4 0x142b3a4b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3a4c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3a4c0
-
-// @f4 0x142b3a4d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3a4e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3a4e0
-
 // @f4 0x142c02630
 // `dynamic atexit destructor for 'IMovementQueryTweenerState::TypeString''
 namespace f4m_142c02640 {
@@ -786,14 +568,3 @@ void destroy_autoRegisterMovementTweenerAgentFixedDelta()
     DAT_146594790 = &DAT_142c69048;
 }
 }   // namespace f4m_142c02660
-
-// @f4 0x142c026a0
-// `MovementTweenerAgentFixedDelta::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c026b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c026b0

@@ -96,59 +96,6 @@ NiPSysAirFieldModifier::NiPSysAirFieldModifier() :
 }
 }   // namespace f4m_141c69090
 
-// @f4 0x141c69a30
-// NiPSysAirFieldModifier::SetDirection   nipsysairfieldmodifier.inl:39
-namespace f4m_141c69a40 {
-class NiPoint3 {
-public:
-    void Unitize();
-
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    bool operator==(const NiPoint3& other) const { return x == other.x && y == other.y && z == other.z; }
-
-    float x;
-    float y;
-    float z;
-};
-
-// NiPoint3::ZERO and NiPoint3::UNIT_X.
-extern NiPoint3 NiPoint3_ZERO;
-extern NiPoint3 NiPoint3_UNIT_X;
-
-class NiPSysAirFieldModifier {
-public:
-    void SetDirection(const NiPoint3& kDirection);
-
-    uint8_t pad00[0x50];
-    NiPoint3 m_kLastFieldPosition;
-    float m_fLastUpdateTime;
-    NiPoint3 m_kDirection;
-    NiPoint3 m_kUnitDirection;
-    float m_fAirFriction;
-    float m_fInheritVelocity;
-    bool m_bInheritRotation;
-    bool m_bComponentOnly;
-    bool m_bEnableSpread;
-    float m_fSpread;
-};
-
-// src: PC_PDB_2019 0x141c69a40
-void NiPSysAirFieldModifier::SetDirection(const NiPoint3& kDirection) {
-    m_kDirection = kDirection;
-    m_kUnitDirection = kDirection;
-    m_kUnitDirection.Unitize();
-    if (m_kUnitDirection == NiPoint3_ZERO) {
-        m_kUnitDirection = NiPoint3_UNIT_X;
-    }
-}
-}   // namespace f4m_141c69a40
-
 // @f4 0x142af2e40
 // `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
 namespace f4m_142af2e50 {

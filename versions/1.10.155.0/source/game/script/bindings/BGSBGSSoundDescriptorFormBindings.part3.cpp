@@ -533,32 +533,6 @@ void st_Sound_SetInstanceVolume(BSScript::IVirtualMachine* apVM, unsigned int au
 }
 }   // namespace f4m_14144d8b0
 
-// @f4 0x14144d950
-// GameScript::BindBGSSoundDescriptorFormTypeToScript   bgsbgssounddescriptorformbindings.cpp:141
-namespace f4m_14144d960 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 132 as "Sound".  src: STRING "Sound"
-void GameScript_BindBGSSoundDescriptorFormTypeToScript(Holder* holder)
-{
-    holder->sink->Report(132, "Sound");
-}
-}   // namespace f4m_14144d960
-
 // @f4 0x14144d970
 // GameScript::BindBGSSoundDescriptorFormToScript   bgsbgssounddescriptorformbindings.cpp:148
 namespace f4m_14144d980 {
@@ -738,120 +712,6 @@ void GameScript_CleanupBGSSoundDescriptorFormBindings()
     context.Restore();
 }
 }   // namespace f4m_14144dc90
-
-// @f4 0x14144dcf0
-// <lambda_07344c476799b5d2f18fb3086b7e5777>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14144dd00 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_07344c47_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14144dd00
-
-// @f4 0x14144dd70
-// <lambda_3a6ba85f026f07df1f8a05d310f77838>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14144dd80 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3a6ba85f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14144dd80
-
-// @f4 0x14144de00
-// <lambda_2a0b12d488bb62dfedb7a087f43640ea>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14144de10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2a0b12d4_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14144de10
-
-// @f4 0x14144de50
-// <lambda_2a0b12d488bb62dfedb7a087f43640ea>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14144de60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2a0b12d4(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14144de60
-
-// @f4 0x14144ded0
-// <lambda_1265a8ba60cd04d6e2f07159f9242ace>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14144dee0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1265a8ba_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14144dee0
-
-// @f4 0x14144def0
-// <lambda_1265a8ba60cd04d6e2f07159f9242ace>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14144df00 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_1265a8ba(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14144df00
 
 // @f4 0x14144e120
 // BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,unsigned int,float>::NativeFunction2<BSScript::StaticFunctionTag,void,unsigned int,float>   bsscriptnativefunctionimpl.inl:56
@@ -1477,15 +1337,3 @@ bool BSScript::NativeFunction2<BSScript::StaticFunctionTag, void, unsigned int, 
     return NativeFunction2_StubHandler_CallStub(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
 }   // namespace f4m_14144e8a0
-
-// @f4 0x142adcfa0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142adcfb0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142adcfb0

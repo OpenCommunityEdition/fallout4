@@ -4,8 +4,6 @@
 },
 "9": {
 "?DAT_143828480@f4m_141507d90@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
-"?_computeMulInverse@?$hkMatrix3UtilImpl@M@f4m_141508060@@SAXAEBVhkMatrix3f@@AEBVhkRotationf@@AEAV3@@Z": "?_computeMulInverse@?$hkMatrix3UtilImpl@M@@SAXAEBVhkMatrix3f@@AEBVhkRotationf@@AEAV2@@Z",
-"?_computeMulInverse@?$hkTransformUtilImpl@M@f4m_141508110@@SAXAEBVhkTransformf@@0AEAV3@@Z": "?_computeMulInverse@?$hkTransformUtilImpl@M@@SAXAEBVhkTransformf@@0AEAV2@@Z",
 "?get4x4ColumnMajor@hkTransformf@f4m_141507d90@@QEBAXPEAN@Z": "?get4x4ColumnMajor@hkTransformf@@QEBAXPEIAN@Z",
 "?hkRotationf_isOk@f4m_141507fe0@@YA_NPEAX@Z": "?isOk@hkRotationf@@QEBA_NXZ",
 "?hkTransformf_isApproximatelyEqualSimd@f4m_141507920@@YAHPEBUBounds_141507920@1@0PEBUVec4_141507920@1@@Z": "?isApproximatelyEqualSimd@hkTransformf@@QEBAIAEBV1@AEBVhkSimdFloat32@@@Z",

@@ -11,35 +11,6 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x140282b00
-// MovementHandlerAgentGraphDrivenAnimationDriven::MovementHandlerAgentGraphDrivenAnimationDriven   movementhandleragentgraphdrivenanimationdriven.cpp:32
-namespace f4m_140282b10 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	void** pVtable18;
-	unsigned int u20;
-	char pad24[0x4];
-	unsigned __int64 u28;
-	unsigned int u30;
-};
-extern void* DAT_142c69118[];
-void MovementHandlerAgent_ctor(Object* apThis);
-extern void* DAT_142c69190[];
-
-Object* MovementHandlerAgentGraphDrivenAnimationDriven_ctor(Object* apThis)
-{
-	MovementHandlerAgent_ctor(apThis);
-	apThis->pVtable = DAT_142c69118;
-	apThis->pVtable18 = DAT_142c69190;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	return apThis;
-}
-}   // namespace f4m_140282b10
-
 // @f4 0x140282b70
 // MovementHandlerAgentGraphDrivenAnimationDriven::Activate   movementhandleragentgraphdrivenanimationdriven.cpp:43
 namespace f4m_140282b80 {
@@ -179,124 +150,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(AnimationMovement
 }
 }   // namespace f4m_140282c30
 
-// @f4 0x140282c80
-// MovementHandlerAgentGraphDrivenAnimationDriven::RegisterWithController   movementhandleragentgraphdrivenanimationdriven.cpp:76
-namespace f4m_140282c90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void MovementHandlerAgentGraphDrivenAnimationDriven_RegisterWithController(UnkObject* self, void* value) {
-    self->unk28 = value;
-}
-}   // namespace f4m_140282c90
-
-// @f4 0x140282c90
-// MovementHandlerAgentGraphDrivenAnimationDriven::UnregisterWithController   movementhandleragentgraphdrivenanimationdriven.cpp:83
-namespace f4m_140282ca0 {
-struct Obj {
-    char m_pad_0x0[0x28];
-    void* m_value;
-};
-
-void MovementHandlerAgentGraphDrivenAnimationDriven_UnregisterWithController(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_140282ca0
-
-// @f4 0x140282ca0
-// MovementHandlerAgentGraphDrivenAnimationDriven::GetAgentType   movementhandleragentgraphdrivenanimationdriven.cpp:90
-namespace f4m_140282cb0 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
-extern uint32_t DAT_1458e1af0;
-extern FixedString typeString_f;
-
-void BSFixedString_ctor(FixedString* string, const char* text);
-int atexit_f(void (*function)());
-void QClassAgentType_2_destroy_typeString();
-
-// The handler agent name, built on first use and released at exit.
-const FixedString* MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentType()
-{
-    if (!(DAT_1458e1af0 & 1))
-    {
-        DAT_1458e1af0 |= 1;
-        BSFixedString_ctor(&typeString_f, "Graph Driven Animation Driven Handler Agent");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return &typeString_f;
-}
-}   // namespace f4m_140282cb0
-
-// @f4 0x140282d00
-// MovementHandlerAgentGraphDrivenAnimationDriven::QClassAgentType   movementhandleragentgraphdrivenanimationdriven.cpp:97
-namespace f4m_140282d10 {
-struct StringEntry;
-struct FixedString
-{
-    StringEntry* entry;
-};
-
-extern FixedString typeString_f;
-extern uint32_t DAT_1458e1af0;
-
-void BSFixedString_ctor(FixedString* name, const char* text);
-int atexit_f(void (*cleanup)());
-void QClassAgentType_2_destroy_typeString();
-
-FixedString* MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType()
-{
-    if (!(DAT_1458e1af0 & 1))
-    {
-        DAT_1458e1af0 |= 1;
-        BSFixedString_ctor(&typeString_f, "Graph Driven Animation Driven Handler Agent");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return &typeString_f;
-}
-}   // namespace f4m_140282d10
-
-// @f4 0x140282d60
-// MovementHandlerAgentGraphDrivenAnimationDriven::GetAgentSaveType   movementhandleragentgraphdrivenanimationdriven.cpp:105
-namespace f4m_140282d70 {
-// Graph-driven, animation-driven movement agent handler (RTTI).
-class MovementHandlerAgentGraphDrivenAnimationDriven
-{
-public:
-    virtual unsigned char MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentSaveType();
-};
-
-// Movement agent type code reported by this handler.
-unsigned char MovementHandlerAgentGraphDrivenAnimationDriven::MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentSaveType()
-{
-    return 0x83;
-}
-}   // namespace f4m_140282d70
-
-// @f4 0x140282d70
-// MovementHandlerAgentGraphDrivenAnimationDriven::QClassAgentSaveType   movementhandleragentgraphdrivenanimationdriven.cpp:112
-namespace f4m_140282d80 {
-// Returns a fixed byte value.
-unsigned char MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentSaveType() { return 0x83; }
-}   // namespace f4m_140282d80
-
-// @f4 0x140282e90
-// MovementHandlerAgentGraphDrivenAnimationDriven::UpdateLargeDelta   movementhandleragentgraphdrivenanimationdriven.cpp:146
-namespace f4m_140282ea0 {
-// Does nothing (an empty override or callback).
-void MovementHandlerAgentGraphDrivenAnimationDriven_UpdateLargeDelta()
-{
-}
-}   // namespace f4m_140282ea0
-
 // @f4 0x140282ea0
 // MovementHandlerAgentGraphDrivenAnimationDriven::SaveGame   movementhandleragentgraphdrivenanimationdriven.cpp:153
 namespace f4m_140282eb0 {
@@ -432,123 +285,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::LoadGame(BSPathingStreamRea
 }
 }   // namespace f4m_140282ed0
 
-// @f4 0x140282f30
-// <lambda_d759a5145b682542b82263feb4482798>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140282f40 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d759a514_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140282f40
-
-// @f4 0x140282fb0
-// <lambda_a654efd8e84e1d9f169b618ba925bd8a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140282fc0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a654efd8_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140282fc0
-
-// @f4 0x140283040
-// <lambda_f54a845fcf3ce46f8520e1d741ec5abf>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140283050 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f54a845f_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140283050
-
-// @f4 0x140283090
-// <lambda_f54a845fcf3ce46f8520e1d741ec5abf>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402830a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f54a845f(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402830a0
-
-// @f4 0x140283110
-// <lambda_5edcf983596c17ab456fa01843a41c99>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140283120 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_5edcf983_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140283120
-
-// @f4 0x140283130
-// <lambda_5edcf983596c17ab456fa01843a41c99>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140283140 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5edcf983(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140283140
-
 // @f4 0x1402834d0
 // BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven,MovementAgent>::Create   bstcreatefactory.h:110
 namespace f4m_1402834e0 {
@@ -618,65 +354,6 @@ int init_HandleEntries() {
 }
 }   // namespace f4m_1429be980
 
-// @f4 0x1429be9b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429be9c0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429be9c0
-
-// @f4 0x1429bea00
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429bea10 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429bea10
-
-// @f4 0x1429beb30
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429beb40 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429beb40
-
-// @f4 0x1429beb50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429beb60 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429beb60
-
-// @f4 0x1429beb70
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429beb80 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429beb80
-
 // @f4 0x142b61800
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b61810 {
@@ -711,16 +388,6 @@ void ReleaseObjectHandleTable_142b61810()
 }
 }   // namespace f4m_142b61810
 
-// @f4 0x142b61870
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b61880 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b61880
-
 // @f4 0x142b61880
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven''
 namespace f4m_142b61890 {
@@ -734,14 +401,3 @@ void destroy_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven()
     DAT_1458e1ae0 = &DAT_142c69048;
 }
 }   // namespace f4m_142b61890
-
-// @f4 0x142b61890
-// `MovementHandlerAgentGraphDrivenAnimationDriven::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142b618a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString_2() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142b618a0

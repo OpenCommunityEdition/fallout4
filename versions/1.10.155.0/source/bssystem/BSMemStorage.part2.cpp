@@ -3,34 +3,6 @@
 #include <stdlib.h>
 #include <stdint.h>
 
-// @f4 0x141b58e90
-// BSStorage::~BSStorage   bsmemstorage.cpp:16
-namespace f4m_141b58ea0 {
-extern uint8_t DAT_142c599b0[];
-extern uint8_t DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_AutoScrapBuffer_dtor(uint64_t);
-extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
-extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-
-void BSStorage_dtor(uint64_t *argument1)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142c599b0);
-  value1 = argument1[2];
-  if (value1 == 0) {
-    return;
-  }
-  MemoryManager_AutoScrapBuffer_dtor((uint64_t)(value1 + 8));
-  if (DAT_1438cce00 != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(DAT_1438cc980), (uint64_t)(&DAT_1438cce00));
-  }
-  MemoryManager_Deallocate((uint64_t)(DAT_1438cc980), (uint64_t)(value1), (uint64_t)(0));
-  return;
-}
-}   // namespace f4m_141b58ea0
-
 // @f4 0x141b58f00
 // BSMemStorage::~BSMemStorage   bsmemstorage.cpp:21
 namespace f4m_141b58f10 {

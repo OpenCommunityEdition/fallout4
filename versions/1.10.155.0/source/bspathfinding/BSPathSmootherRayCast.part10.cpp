@@ -11,21 +11,6 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <xmmintrin.h>
 
-// @f4 0x14252a0d0
-// IPathSmootherRayCast::~IPathSmootherRayCast   bspathsmootherraycast.cpp:21
-namespace f4m_14252a0e0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_14302df80[];
-}
-
-void IPathSmootherRayCast_dtor(void* self)
-{
-    *(void**)self = DAT_14302df80;
-}
-}   // namespace f4m_14252a0e0
-
 // @f4 0x14252a0f0
 // PathSmootherRayCastUsePreferredTris::PathSmootherRayCastUsePreferredTris   bspathsmootherraycast.cpp:335
 namespace f4m_14252a100 {

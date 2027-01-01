@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/nitransformcontroller.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -7,14 +8,21 @@
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+NiTransformController::NiTransformController() {
+}
+
 bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
     if (pkTarget) {
-        for (const NiRTTI * pkTmp = pkTarget->GetRTTI(); pkTmp; pkTmp = pkTmp->GetBaseRTTI()) {
+        for (const NiRTTI *pkTmp = pkTarget->GetRTTI(); pkTmp; pkTmp = pkTmp->GetBaseRTTI()) {
             if (pkTmp == &NiAVObject::ms_RTTI)
                 return true;
         }
     }
     return false;
+}
+
+bool NiTransformController::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator, unsigned short usIndex) const {
+    return pkInterpolator->IsTransformValueSupported();
 }
 
 bool NiTransformController::IsTransformController() const {
@@ -27,7 +35,7 @@ void NiTransformController::CopyMembers(NiTransformController *pkDest, NiCloning
 
 namespace CreateNS_NiTransformController {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiTransformController::CreateObject();
 }
 

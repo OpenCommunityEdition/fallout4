@@ -13,7 +13,7 @@ void NiPSysPositionModifier::CopyMembers(NiPSysPositionModifier *pkDest, NiCloni
 
 namespace CreateNS_NiPSysPositionModifier {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysPositionModifier::CreateObject();
 }
 

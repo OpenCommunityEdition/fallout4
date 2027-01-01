@@ -475,42 +475,6 @@ __m128* hkVectorNf_lengthSquared(Vector4Array_1419b8f70* array, __m128* out)
 }
 }   // namespace f4m_1419b8f70
 
-// @f4 0x1419b9150
-// hkVectorNf::set   hkvectornf.cpp:56
-namespace f4m_1419b9160 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void hkVectorNf_setValues(void*, void*, int);
-void hkVectorNf_setSize(void*, int, int);
-
-void hkVectorNf_set(Object* apArg1, void* apArg2, int apArg3)
-{
-    hkVectorNf_setSize(apArg1, apArg3, apArg3);
-    if (apArg3 > 0)
-    {
-        hkVectorNf_setValues(apArg1->m0, apArg2, apArg3);
-    }
-}
-}   // namespace f4m_1419b9160
-
-// @f4 0x1419b91a0
-// hkVectorNf::setSizeAndZero   hkvectornf.cpp:107
-namespace f4m_1419b91b0 {
-void hkVectorNf_setZero(void*);
-void hkVectorNf_setSize(void*);
-
-void hkVectorNf_setSizeAndZero(void* apArg1)
-{
-    hkVectorNf_setSize(apArg1);
-    hkVectorNf_setZero(apArg1);
-}
-}   // namespace f4m_1419b91b0
-
 // @f4 0x1419b91d0
 // hkVectorNf::setZero   hkvectornf.cpp:113
 namespace f4m_1419b91e0 {

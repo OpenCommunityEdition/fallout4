@@ -772,49 +772,6 @@ void NiNode_dtor(Object* apThis)
 }
 }   // namespace f4m_141b989c0
 
-// @f4 0x141b98ad0
-// NiNode::InsertChildAt   ninode.cpp:87
-namespace f4m_141b98ae0 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-uint64_t NiAVObject_AttachParent(uint64_t, uint64_t);
-uint64_t NiTArray_InsertAt(uint64_t, uint32_t, uint64_t);
-class DispatchInterface141b98ae0_63 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface141b98ae0_54 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void NiNode_InsertChildAt(uint64_t arg1, uint32_t arg2, uint64_t arg3)
-{
-    uint64_t outputValue1;
-    if (!(arg3 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value);
-        NiAVObject_AttachParent(arg3, arg1);
-        outputValue1 = arg3;
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value);
-        NiTArray_InsertAt(arg1 + 0x120, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-        const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value));
-        if (!(atomicValue721 != 0)) {
-            const uint64_t value781 = *reinterpret_cast<const uint64_t*>(arg3);
-            reinterpret_cast<DispatchInterface141b98ae0_54*>(arg3)->Invoke();
-        }
-        const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value));
-        if (!(atomicValue871 != 0)) {
-            const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg3);
-            reinterpret_cast<DispatchInterface141b98ae0_63*>(arg3)->Invoke();
-        }
-    }
-}
-}   // namespace f4m_141b98ae0
-
 // @f4 0x141b98b50
 // NiNode::DetachChild   ninode.cpp:154
 namespace f4m_141b98b60 {
@@ -2015,37 +1972,6 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData* arData, unsigned int uFlag
 }
 }   // namespace f4m_141b99400
 
-// @f4 0x141b99650
-// NiNode::UpdateUpwardPass   ninode.cpp:654
-namespace f4m_141b99660 {
-struct Vtbl_141b99660 {
-    uint8_t unk00[0x198];
-    void (*func198)(void* self, void* arg);
-};
-
-struct Obj_141b99660 {
-    Vtbl_141b99660* vtable;
-    uint8_t unk08[0x20];
-    void* field28;
-};
-
-struct Vtbl2_141b99660 {
-    uint8_t unk00[0x210];
-    void (*func210)(void* self, void* arg);
-};
-
-extern "C" void NiNode_UpdateUpwardPass(Obj_141b99660* self, void* arg)
-{
-    Vtbl_141b99660* vt = self->vtable;
-    void* field28 = self->field28;
-    vt->func198(self, arg);
-    if (field28 != nullptr) {
-        Vtbl2_141b99660* vt2 = *reinterpret_cast<Vtbl2_141b99660**>(field28);
-        vt2->func210(field28, arg);
-    }
-}
-}   // namespace f4m_141b99660
-
 // @f4 0x141b99690
 // NiNode::UpdateWorldBound   ninode.cpp:667
 namespace f4m_141b996a0 {
@@ -2990,87 +2916,6 @@ void* NiNodeLayout_141b9a040::NiNode_scalar_deleting_destructor(uint32_t flags)
     return this;
 }
 }   // namespace f4m_141b9a040
-
-// @f4 0x141b9a570
-// NiAVObject::UpdateObjectControllers   niavobject.inl:407
-namespace f4m_141b9a580 {
-// NiAVObject_UpdateObjectControllers: when the update context has bit 0 set, passes it to every controller in the
-// object's controller chain (slot 42).
-
-struct UpdateContext
-{
-    unsigned char pad00[0x10];
-    unsigned char flags;
-};
-
-class ChainedController
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Update(UpdateContext* a_context);
-
-    unsigned char pad08[0x38];
-    ChainedController* next;
-};
-
-struct ControlledObject
-{
-    void NiAVObject_UpdateObjectControllers(UpdateContext* a_context);
-
-    unsigned char pad00[0x18];
-    ChainedController* controllers;
-};
-
-void ControlledObject::NiAVObject_UpdateObjectControllers(UpdateContext* a_context)
-{
-    if (a_context->flags & 1) {
-        for (ChainedController* controller = controllers; controller; controller = controller->next) {
-            controller->Update(a_context);
-        }
-    }
-}
-}   // namespace f4m_141b9a580
 
 // @f4 0x142aeea00
 // `dynamic initializer for 'NiNode::ms_RTTI''   ninode.cpp:31

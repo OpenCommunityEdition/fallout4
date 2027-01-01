@@ -10,3 +10,12 @@ class __declspec(dllexport) NiParticleSystem;
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysboundupdatemodifier.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<int (BSStripPSysData::StripData::*)(int), &BSStripPSysData::StripData::NextIndex>;
+template struct Emit<int (BSStripPSysData::StripData::*)(int), &BSStripPSysData::StripData::NormalizeIndex>;

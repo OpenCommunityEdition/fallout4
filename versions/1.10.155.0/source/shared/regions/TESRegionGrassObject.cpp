@@ -4,6 +4,7 @@
 
 TESRegionGrassObject::TESRegionGrassObject(TESGrass *apObject, TESLandTexture *apParent) : pObject(apObject), pParent(apParent) {}
 
-TESRegionGrassObject::TESRegionGrassObject(TESRegionGrassObject &apObjectData) : pObject(apObjectData.pObject), pParent(apObjectData.pParent) {}
+TESRegionGrassObject::TESRegionGrassObject(TESRegionGrassObject &apObjectData) : pObject(apObjectData.pObject),
+                                           pParent(apObjectData.pParent) {}
 
 TESRegionGrassObject::~TESRegionGrassObject() {}

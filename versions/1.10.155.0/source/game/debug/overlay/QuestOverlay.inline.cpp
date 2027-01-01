@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include "bscore/bstarray.h"
+#include "bscore/bstscattertable.h"
 #include "shared/radiant_story/bgsstoryteller.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"

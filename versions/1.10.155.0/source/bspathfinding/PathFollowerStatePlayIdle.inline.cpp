@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathFollowerStatePlayIdle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/pathfollowerstateplayidle.h"
 #include "bssystem/bstsmartpointer.h"
 

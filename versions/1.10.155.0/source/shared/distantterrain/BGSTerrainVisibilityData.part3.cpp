@@ -4,12 +4,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1407cb190
-// BGSTerrainVisibilityData::BGSTerrainVisibilityData   bgsterrainvisibilitydata.cpp:21
-namespace f4m_1407cb1a0 {
-void* BGSTerrainVisibilityData_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1407cb1a0
-
 // @f4 0x1407cb1a0
 // BGSTerrainVisibilityData::BGSTerrainVisibilityData   bgsterrainvisibilitydata.cpp:26
 namespace f4m_1407cb1b0 {
@@ -225,56 +219,6 @@ void BGSTerrainVisibilityData_1407cb350::BGSTerrainVisibilityData_SetVisible(voi
     }
 }
 }   // namespace f4m_1407cb350
-
-// @f4 0x1407cb490
-// <lambda_319456fe57b4354b6642e5f490defc9b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407cb4a0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_319456fe_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407cb4a0
-
-// @f4 0x1407cb580
-// <lambda_a57482d80dc8655fa17f861244af2183>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407cb590 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_a57482d8_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407cb590
-
-// @f4 0x1407cb5a0
-// <lambda_a57482d80dc8655fa17f861244af2183>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407cb5b0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_a57482d8(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407cb5b0
 
 // @f4 0x1407cb770
 // BSBitField<BSBitFieldHeapAllocator>::`scalar deleting destructor'

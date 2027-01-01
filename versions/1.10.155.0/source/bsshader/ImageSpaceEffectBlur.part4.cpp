@@ -2,46 +2,6 @@
 #include <stdint.h>
 #include <math.h>
 
-// @f4 0x142897720
-// ImageSpaceEffectBlur::ImageSpaceEffectBlur   imagespaceeffectblur.cpp:176
-namespace f4m_142897730 {
-// Initialises an image-space blur effect and its inherited effect arrays.
-// src: RTTI (??_7ImageSpaceEffectBlur@@6B@)
-
-void ImageSpaceEffect_ctor(void* effect);
-void NiTArray_SetSize(void* array, uint16_t count);
-
-class __declspec(novtable) ImageSpaceEffect {
-public:
-    ImageSpaceEffect() { ImageSpaceEffect_ctor(this); }
-    virtual void update();
-
-    unsigned char m_gap[0x38];
-    unsigned char m_array[0x70];
-};
-
-class ImageSpaceEffectBlur : public ImageSpaceEffect {
-public:
-    ImageSpaceEffectBlur();
-    virtual void update();
-
-    int32_t m_blurAmount;
-    struct {
-        char m_passLow : 8;
-        char m_passHigh : 8;
-    };
-    uint8_t m_enabled;
-};
-
-ImageSpaceEffectBlur::ImageSpaceEffectBlur() {
-    NiTArray_SetSize(m_array, 4);
-    m_blurAmount = -1;
-    m_passLow = 0;
-    m_passHigh = 1;
-    m_enabled = 0;
-}
-}   // namespace f4m_142897730
-
 // @f4 0x142897770
 // ImageSpaceEffectBlur::~ImageSpaceEffectBlur   imagespaceeffectblur.cpp:186
 namespace f4m_142897780 {
@@ -595,30 +555,6 @@ void ImageSpaceEffectFullScreenBlur::CheckCamera(NiCamera* apCam)
     ImageSpaceEffectFullScreenBlur_kCamDir = kDir;
 }
 }   // namespace f4m_1428992d0
-
-// @f4 0x1428994d0
-// ImageSpaceEffectBlur::`scalar deleting destructor'
-namespace f4m_1428994e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectBlur_dtor(void*, int);
-
-void* ImageSpaceEffectBlur_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectBlur_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428994e0
 
 // @f4 0x142899530
 // ImageSpaceEffectFullScreenBlur::`scalar deleting destructor'

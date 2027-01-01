@@ -247,53 +247,6 @@ uint64_t TESWorldSpace_GetFormEditorID(TargetStruct* self) {
 }
 }   // namespace f4m_140490a90
 
-// @f4 0x140490aa0
-// TESWorldSpace::SetFormEditorID   tesworldspace.cpp:779
-namespace f4m_140490ab0 {
-struct BSString
-{
-    char* data;
-    uint16_t length;
-    uint16_t capacity;
-};
-
-struct TESWorldSpace
-{
-    unsigned char worldSpaceFields[0x208];
-    BSString editorID;
-
-    bool TESWorldSpace_SetFormEditorID(const char* name);
-};
-
-extern __declspec(thread) int32_t etMemContextS;
-bool BSStringT_Set(BSString* string, const char* text, size_t limit);
-
-struct AllocationContextScope
-{
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-
-    void Leave()
-    {
-        etMemContextS = previous;
-    }
-};
-
-bool TESWorldSpace::TESWorldSpace_SetFormEditorID(const char* name)
-{
-    AllocationContextScope context;
-    context.Enter(0x62);
-    BSStringT_Set(&editorID, name, 0);
-    context.Leave();
-    return true;
-}
-}   // namespace f4m_140490ab0
-
 // @f4 0x140491ee0
 // TESWorldSpace::FindCellInFile   tesworldspace.cpp:1648
 namespace f4m_140491ef0 {
@@ -632,49 +585,6 @@ class TESWorldSpace{public:GridOffsets*TESWorldSpace_GetOffsetData(TESFile*);int
 void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){GridOffsets*grid=TESWorldSpace_GetOffsetData(apFile);if(grid&&grid->offsets&&aiDelta){int startX=Coordinate(grid->minX),startY=Coordinate(grid->minY),endX=Coordinate(grid->maxX),endY=Coordinate(grid->maxY);for(int x=startX;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(apFile,x,y);if(index<0)continue;unsigned offset=grid->offsets[index];if(offset)grid->offsets[index]=offset+aiDelta;}}}}
 }   // namespace f4m_140492370
 
-// @f4 0x1404924c0
-// TESWorldSpace::FindInFileFast   tesworldspace.cpp:1841
-namespace f4m_1404924d0 {
-struct FormRecord
-{
-    unsigned char formState[0x20];
-    uint32_t formId;
-};
-
-struct LoadedObject
-{
-    unsigned char loadState[0x2a8];
-    uint32_t expectedId;
-};
-
-struct ObjectCondition
-{
-    unsigned char conditionState[0x14];
-    uint32_t expectedId;
-
-    bool TESWorldSpace_FindInFileFast(LoadedObject* object);
-};
-
-extern uint8_t DAT_1436d6ec0;
-
-FormRecord* TESWorldSpace_GetOffsetData(ObjectCondition* condition, LoadedObject* object);
-bool TESFile_GetMaster(LoadedObject* object);
-bool TESFile_SetOffset(LoadedObject* object, uint32_t formId);
-uint32_t TESFile_GetTESForm(LoadedObject* object);
-
-bool ObjectCondition::TESWorldSpace_FindInFileFast(LoadedObject* object)
-{
-    const FormRecord* form = TESWorldSpace_GetOffsetData(this, object);
-    if (object && TESFile_GetMaster(object) && form && form->formId &&
-        TESFile_SetOffset(object, form->formId) && TESFile_GetTESForm(object) == DAT_1436d6ec0 &&
-        object->expectedId == expectedId)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1404924d0
-
 // @f4 0x140492cb0
 // TESWorldSpace::FreeLoadedWorldData   tesworldspace.cpp:2109
 namespace f4m_140492cc0 {
@@ -989,65 +899,6 @@ TESClimate* TESWorldSpace::GetClimate() const
 }
 }   // namespace f4m_140493020
 
-// @f4 0x140493050
-// TESWorldSpace::SetClimate   tesworldspace.cpp:2198
-namespace f4m_140493060 {
-struct Obj {
-    char m_pad_0x0[0x80];
-    void* m_value;
-};
-
-void TESWorldSpace_SetClimate(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_140493060
-
-// @f4 0x140493150
-// TESWorldSpace::CantTravelFrom   tesworldspace.cpp:2389
-namespace f4m_140493160 {
-struct Flags
-{
-	char pad00[0x88];
-	unsigned char ucLow : 1;
-	unsigned char ucField : 1;
-};
-
-bool TESWorldSpace_CantTravelFrom(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_140493160
-
-// @f4 0x140493170
-// TESWorldSpace::SetCantTravelFrom   tesworldspace.cpp:2399
-namespace f4m_140493180 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask2(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[136] |= 0x2;
-    } else {
-        fields[136] &= ~0x2;
-    }
-}
-}   // namespace f4m_140493180
-
-// @f4 0x140493190
-// TESWorldSpace::GetCantWaitHere   tesworldspace.cpp:2431
-namespace f4m_1404931a0 {
-// src: RTTI
-class TESWorldSpace {
-public:
-    bool GetCantWaitHere();
-
-    uint8_t pad00[0x10];
-    uint32_t flags;
-};
-
-// Bit 19 of the flags at +0x10.  src: modding community (Buffout 4 PDB)
-bool TESWorldSpace::GetCantWaitHere()
-{
-    return ((flags >> 19) & 1) ? true : false;
-}
-}   // namespace f4m_1404931a0
-
 // @f4 0x1404931a0
 // TESWorldSpace::SetCantWaitHere   tesworldspace.cpp:2442
 namespace f4m_1404931b0 {
@@ -1083,49 +934,6 @@ bool Object_1404931d0::TESWorldSpace_PlayerFollowersCantWarpHere() const
     return flag;
 }
 }   // namespace f4m_1404931d0
-
-// @f4 0x1404931d0
-// TESWorldSpace::SetPlayerFollowersCantWarpHere   tesworldspace.cpp:2420
-namespace f4m_1404931e0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt8CMask1(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[140] |= 0x1;
-    } else {
-        fields[140] &= ~0x1;
-    }
-}
-}   // namespace f4m_1404931e0
-
-// @f4 0x1404931f0
-// TESWorldSpace::GetHasBorderRegion   tesworldspace.cpp:2449
-namespace f4m_140493200 {
-struct Flags
-{
-	char pad00[0x88];
-	unsigned char ucLow : 2;
-	unsigned char ucField : 1;
-};
-
-bool TESWorldSpace_GetHasBorderRegion(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_140493200
-
-// @f4 0x140493210
-// TESWorldSpace::SetHasBorderRegion   tesworldspace.cpp:2459
-namespace f4m_140493220 {
-void TESWorldSpace_SetHasBorderRegion(void* worldSpace, bool enabled)
-{
-    char* record = static_cast<char*>(worldSpace);
-    uint8_t& flags = *reinterpret_cast<uint8_t*>(record + 0x88);
-    if (enabled)
-        flags |= 4;
-    else
-        flags &= ~4;
-}
-}   // namespace f4m_140493220
 
 // @f4 0x140493230
 // TESWorldSpace::GetBorderRegion   tesworldspace.cpp:2471
@@ -1262,35 +1070,6 @@ TESRegion* TESWorldSpace::GetBorderRegion(bool abForceCheck) const {
 }
 }   // namespace f4m_140493240
 
-// @f4 0x1404932a0
-// TESWorldSpace::GetNoLODWater   tesworldspace.cpp:2492
-namespace f4m_1404932b0 {
-struct Flags
-{
-	char pad00[0x88];
-	unsigned char ucLow : 3;
-	unsigned char ucField : 1;
-};
-
-bool TESWorldSpace_GetNoLODWater(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1404932b0
-
-// @f4 0x1404932c0
-// TESWorldSpace::SetNoLODWater   tesworldspace.cpp:2502
-namespace f4m_1404932d0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask8(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[136] |= 0x8;
-    } else {
-        fields[136] &= ~0x8;
-    }
-}
-}   // namespace f4m_1404932d0
-
 // @f4 0x1404932e0
 // TESWorldSpace::GetNoLand   tesworldspace.cpp:2512
 namespace f4m_1404932f0 {
@@ -1309,19 +1088,6 @@ uint32_t Flags::TESWorldSpace_GetNoLand() const
 }
 }   // namespace f4m_1404932f0
 
-// @f4 0x140493300
-// TESWorldSpace::SetNoLand   tesworldspace.cpp:2519
-namespace f4m_140493310 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask10(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[136] |= 0x10;
-    } else {
-        fields[136] &= ~0x10;
-    }
-}
-}   // namespace f4m_140493310
-
 // @f4 0x140493320
 // TESWorldSpace::GetNoSky   tesworldspace.cpp:2529
 namespace f4m_140493330 {
@@ -1339,41 +1105,6 @@ uint32_t Flags::TESWorldSpace_GetNoSky() const
     return (bits >> 5) & 1;
 }
 }   // namespace f4m_140493330
-
-// @f4 0x140493340
-// TESWorldSpace::SetNoSky   tesworldspace.cpp:2536
-namespace f4m_140493350 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[136] |= 0x20;
-    } else {
-        fields[136] &= ~0x20;
-    }
-}
-}   // namespace f4m_140493350
-
-// @f4 0x140493360
-// TESWorldSpace::GetNoGrass   tesworldspace.cpp:2546
-namespace f4m_140493370 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightByteAt88By7(const uint8_t* fields) {
-    return static_cast<uint32_t>(fields[136]) >> 0x7;
-}
-}   // namespace f4m_140493370
-
-// @f4 0x140493380
-// TESWorldSpace::SetNoGrass   tesworldspace.cpp:2553
-namespace f4m_140493390 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask80(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[136] |= 0x80;
-    } else {
-        fields[136] &= ~0x80;
-    }
-}
-}   // namespace f4m_140493390
 
 // @f4 0x1404933a0
 // TESWorldSpace::GetDefaultLandHeight   tesworldspace.cpp:2286
@@ -1431,15 +1162,6 @@ float TESWorldSpace::GetDefaultLandHeight()
 }
 }   // namespace f4m_1404933b0
 
-// @f4 0x1404933e0
-// TESWorldSpace::SetDefaultLandHeight   tesworldspace.cpp:2297
-namespace f4m_1404933f0 {
-void TESWorldSpace_SetDefaultLandHeight(void* self, float value)
-{
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x218) = value;
-}
-}   // namespace f4m_1404933f0
-
 // @f4 0x1404933f0
 // TESWorldSpace::GetDefaultWaterHeight   tesworldspace.cpp:2304
 namespace f4m_140493400 {
@@ -1495,15 +1217,6 @@ float TESWorldSpace::GetDefaultWaterHeight()
     return fDefaultWaterHeight;
 }
 }   // namespace f4m_140493400
-
-// @f4 0x140493430
-// TESWorldSpace::SetDefaultWaterHeight   tesworldspace.cpp:2315
-namespace f4m_140493440 {
-void TESWorldSpace_SetDefaultWaterHeight(void* self, float value)
-{
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x21c) = value;
-}
-}   // namespace f4m_140493440
 
 // @f4 0x140493440
 // TESWorldSpace::GetEncounterZone   tesworldspace.cpp:2322
@@ -1576,39 +1289,6 @@ void* TESWorldSpace_GetParentWorld(Object* object, uint32_t index)
     return result;
 }
 }   // namespace f4m_1404935a0
-
-// @f4 0x1404935d0
-// TESWorldSpace::GetParentWorldSimple   tesworldspace.cpp:2612
-namespace f4m_1404935e0 {
-struct Obj {
-    char m_pad_0x0[0x188];
-    void* m_value;
-};
-
-void* TESWorldSpace_GetParentWorldSimple(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404935e0
-
-// @f4 0x1404935e0
-// TESWorldSpace::SetParentWorld   tesworldspace.cpp:2619
-namespace f4m_1404935f0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x8a];
-    uint16_t unk8a;
-    uint8_t unk8c[0x188 - 0x8c];
-    void* unk188;
-};
-
-extern "C" void TESWorldSpace_SetParentWorld(TargetStruct* self, void* value)
-{
-    self->unk188 = value;
-
-    if (value == nullptr)
-    {
-        self->unk8a = 0;
-    }
-}
-}   // namespace f4m_1404935f0
 
 // @f4 0x140493600
 // TESWorldSpace::GetWorldMapData   tesworldspace.cpp:2629
@@ -1821,17 +1501,6 @@ TESWaterForm* TESWorldSpace::GetWaterType() const
 }
 }   // namespace f4m_140493910
 
-// @f4 0x140493950
-// TESWorldSpace::SetWaterType   tesworldspace.cpp:2240
-namespace f4m_140493960 {
-struct Obj {
-    char m_pad_0x0[0x198];
-    void* m_value;
-};
-
-void TESWorldSpace_SetWaterType(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_140493960
-
 // @f4 0x140493960
 // TESWorldSpace::GetLODWaterType   tesworldspace.cpp:2247
 namespace f4m_140493970 {
@@ -1886,39 +1555,6 @@ TESWaterForm* TESWorldSpace::GetLODWaterType() const
 	return g_1459d9690;
 }
 }   // namespace f4m_140493970
-
-// @f4 0x1404939b0
-// TESWorldSpace::SetLODWaterType   tesworldspace.cpp:2261
-namespace f4m_1404939c0 {
-struct Obj {
-    char m_pad_0x0[0x1a0];
-    void* m_value;
-};
-
-void TESWorldSpace_SetLODWaterType(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_1404939c0
-
-// @f4 0x1404939c0
-// TESWorldSpace::GetMusicType   tesworldspace.cpp:2337
-namespace f4m_1404939d0 {
-struct Obj {
-    char m_pad_0x0[0x1d0];
-    void* m_value;
-};
-
-void* TESWorldSpace_GetMusicType(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404939d0
-
-// @f4 0x1404939d0
-// TESWorldSpace::SetMusicType   tesworldspace.cpp:2344
-namespace f4m_1404939e0 {
-struct Obj {
-    char m_pad_0x0[0x1d0];
-    void* m_value;
-};
-
-void TESWorldSpace_SetMusicType(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_1404939e0
 
 // @f4 0x140493d70
 // TESWorldSpace::GetKeyForWorldCoord   tesworldspace.cpp:2993
@@ -2634,17 +2270,6 @@ void TESWorldSpace_1404948c0::TESWorldSpace_ClearMultiBoundRefs() {
 }
 }   // namespace f4m_1404948c0
 #pragma pop_macro("MemoryManager_1404948c0")
-
-// @f4 0x1404949b0
-// TESWorldSpace::GetPortalGraph   tesworldspace.cpp:350
-namespace f4m_1404949c0 {
-struct Obj {
-    char m_pad_0x0[0x160];
-    void* m_value;
-};
-
-void* TESWorldSpace_GetPortalGraph(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404949c0
 
 // @f4 0x1404949c0
 // TESWorldSpace::CreatePortalGraph   tesworldspace.cpp:356
@@ -4240,17 +3865,6 @@ uint32_t ReferenceRegistry::TESWorldSpace_RemoveDuplicateReferences() const
 }
 }   // namespace f4m_140497a70
 
-// @f4 0x140497f80
-// TESWorldSpace::IsParentForm   tesworldspace.cpp:4118
-namespace f4m_140497f90 {
-class TESWorldSpace;
-
-bool TESWorldSpace_IsParentForm(const TESWorldSpace*)
-{
-    return true;
-}
-}   // namespace f4m_140497f90
-
 // @f4 0x140497f90
 // TESWorldSpace::IsFormTypeChild   tesworldspace.cpp:4127
 namespace f4m_140497fa0 {
@@ -4580,23 +4194,6 @@ bool lambda_7eed95d9_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_1404986f0
 
-// @f4 0x140498760
-// <lambda_c6f21d18db66a0b39de70facef04430a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140498770 {
-extern void* DAT_1458d08a8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c6f21d18_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1458d08a8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140498770
-
 // @f4 0x140498870
 // <lambda_cd7a3f66666f8de580b0bf3248fa57d8>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140498880 {
@@ -4624,72 +4221,6 @@ bool lambda_cd7a3f66(void* const& item)
     return true;
 }
 }   // namespace f4m_1404988a0
-
-// @f4 0x140498920
-// <lambda_5f31e5a4c4c5b623bc5586a7903176bd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140498930 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458d08a8;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_5f31e5a4_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458d08a8;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140498930
-
-// @f4 0x140498970
-// <lambda_5f31e5a4c4c5b623bc5586a7903176bd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140498980 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458d08a8;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5f31e5a4(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458d08a8);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140498980
 
 // @f4 0x140498d30
 // BSTHashMapBase<BSTHashMapTraits<int,TESObjectCELL *,BSTDefaultScatterTable<int,TESObjectCELL *> > >::ConditionalRemoveAt<<lambda_9b1c6111fdf3f5b8d6812b50772c62ea> >   bsthashmap.h:244
@@ -4809,40 +4340,6 @@ bool BSTScatterTableBase_ConditionalRemoveAtImpl(LocatorTable* table, const uint
     return BSTScatterTableKernel_ConditionalRemoveAt(table, table->entries, hash, key, value);
 }
 }   // namespace f4m_140498e80
-
-// @f4 0x140498f60
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::FlightAvoidAreaCheckFunctor>   bstarray.h:700
-namespace f4m_140498f70 {
-class Visitor
-{
-public:
-    uint32_t FlightAvoidAreaCheckFunctor_op_call(uint32_t* element);
-};
-
-class ValueArray
-{
-public:
-    uint32_t BSTArray_ForEach(Visitor* visitor);
-
-    uint32_t* data;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-uint32_t ValueArray::BSTArray_ForEach(Visitor* visitor)
-{
-    uint32_t result = 1;
-    uint32_t* begin = count == 0 ? 0 : data;
-    uint32_t* end = count == 0 ? 0 : data + count;
-    for (uint32_t* element = begin; element != end; ++element)
-    {
-        result = visitor->FlightAvoidAreaCheckFunctor_op_call(element);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140498f70
 
 // @f4 0x140498fd0
 // TESWorldSpace::ForEachCell<ForEachReferenceFunc<LargeRefDataUpdateFunc> >   tesworldspace.h:382
@@ -5279,32 +4776,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType(int32_t formType, Ctx* ctx
     }
 }
 }   // namespace f4m_1404992e0
-
-// @f4 0x140499370
-// TESDataHandler::ForEachFormOfType<`anonymous namespace'::AddSkyCellDataToArrayFunctor>   tesdatahandler.h:384
-namespace f4m_140499380 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
-};
-
-struct ListOwner {
-    uint8_t field_00[0x68];
-    PointerArray lists[1];
-};
-
-int AddSkyCellDataToArrayFunctor_op_call(void* context, void* item);
-
-void TESDataHandler_ForEachFormOfType_2(ListOwner* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
-    for (void* item : list) {
-        if (item != nullptr && AddSkyCellDataToArrayFunctor_op_call(context, item) == 0) {
-            break;
-        }
-    }
-}
-}   // namespace f4m_140499380
 
 // @f4 0x1404993e0
 // TESDataHandler::ForEachFormOfType<`anonymous namespace'::PutWorldFullLODRefsInSkyFunc>   tesdatahandler.h:384
@@ -5783,111 +5254,6 @@ void SlotArray::BSTScatterTableBase_KillTable_5(SlotListener* listener, bool rel
 }
 }   // namespace f4m_140499bc0
 
-// @f4 0x14049a660
-// BSScrapArray<`anonymous namespace'::WorldSkyCellSaveData>::BSScrapArray<`anonymous namespace'::WorldSkyCellSaveData>   bsscraparray.inl:48
-namespace f4m_14049a670 {
-struct Obj {
-    void* f0;
-    void* f8;
-    uint32_t f10;
-    uint8_t unknown14[4];
-    BSTArrayBase base;
-};
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArray_InitialSetup(Obj* self, int a2, int a3);
-// Zero-initializes the object, constructs its array base, and configures it.
-Obj* BSScrapArray_ctor(Obj* self, int a2, int a3)
-{
-    self->f0 = 0;
-    self->f8 = 0;
-    self->f10 = 0;
-    BSTArrayBase_ctor(&self->base);
-    BSTArray_InitialSetup(self, a2, a3);
-    return self;
-}
-}   // namespace f4m_14049a670
-
-// @f4 0x14049a6b0
-// BSScrapArray<`anonymous namespace'::WorldSkyCellSaveData>::BSScrapArray<`anonymous namespace'::WorldSkyCellSaveData>   bsscraparray.inl:23
-namespace f4m_14049a6c0 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls14049a6c0 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls14049a6c0* BSScrapArray_ctor_2();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-Cls14049a6c0* Cls14049a6c0::BSScrapArray_ctor_2()
-{
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_14049a6c0
-
-// @f4 0x14049a710
-// BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>   bstarray.inl:72
-namespace f4m_14049a720 {
-struct Object
-{
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint32_t unknown010;
-    uint8_t unknown014[4];
-    uint8_t unknown018;
-};
-
-void BSTArrayBase_ctor(void* field);
-void BSTArray_InitialSetup(Object* object, uint32_t count, uint32_t flags);
-
-Object* BSTArray_ctor(Object* object, uint32_t count, uint32_t flags)
-{
-    void* field = &object->unknown018;
-    object->unknown000 = 0;
-    object->unknown008 = 0;
-    object->unknown010 = 0;
-    BSTArrayBase_ctor(field);
-    BSTArray_InitialSetup(object, count, flags);
-    return object;
-}
-}   // namespace f4m_14049a720
-
-// @f4 0x14049a760
-// BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_14049a770 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls14049a770 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls14049a770* BSTArray_ctor_2();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-Cls14049a770* Cls14049a770::BSTArray_ctor_2()
-{
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_14049a770
-
 // @f4 0x14049af00
 // BSScrapArray<`anonymous namespace'::WorldSkyCellSaveData>::~BSScrapArray<`anonymous namespace'::WorldSkyCellSaveData>
 namespace f4m_14049af10 {
@@ -5937,38 +5303,6 @@ void NiPoint3ArrayScrap::BSScrapArray_dtor_2()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_14049af40
-
-// @f4 0x14049af60
-// BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::~BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_14049af70 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_2();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_2()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_14049af70
 
 // @f4 0x14049b560
 // TESWorldSpace::OFFSET_DATA::~OFFSET_DATA   tesworldspace.h:728
@@ -6407,25 +5741,6 @@ bool FindClosestLandingZoneFunctor::operator()(TESObjectREFR* apLandingMarker)
 }
 }   // namespace f4m_14049bad0
 
-// @f4 0x14049bd40
-// LargeRefDataUpdateFunc::operator()   tesworldspace.cpp:735
-namespace f4m_14049bd50 {
-extern "C" {
-    void BGSLargeRefData_AddOverlapDataForRef(void* param_rcx);
-}
-
-int32_t LargeRefDataUpdateFunc_op_call(void* param_rcx, void* param_rdx)
-{
-    if (param_rdx != nullptr)
-    {
-        void* val = *(void**)param_rcx;
-        BGSLargeRefData_AddOverlapDataForRef(val);
-    }
-
-    return 1;
-}
-}   // namespace f4m_14049bd50
-
 // @f4 0x14049bd60
 // `anonymous namespace'::PutWorldFullLODRefsInSkyFunc::operator()   tesworldspace.cpp:628
 namespace f4m_14049bd70 {
@@ -6610,98 +5925,6 @@ void* TESWorldSpace_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_14049c2c0
 
-// @f4 0x14049c310
-// BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_14049c320 {
-// The allocator a scrap array hands to BSTArrayBase.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    uint32_t m_uiUnused00;  // +0x00
-    uint32_t m_uiUnused04;  // +0x04
-};
-
-// One stored pair of pointers.  src: reasoned name
-struct ScrapPair
-{
-    void* first;   // +0x00
-    void* second;  // +0x08
-};
-
-// A record array allocated from the scrap heap.  src: reasoned name
-class ScrapPairArray : public BSScrapArrayAllocator
-{
-public:
-    ScrapPair* m_pItems;    // +0x08
-    uint32_t m_uiCapacity;  // +0x10
-    uint32_t m_uiUnused14;  // +0x14
-    BSTArrayBase m_base;    // +0x18
-};
-
-// Appends a copy of one pair and returns its index, or -1 when the array cannot grow.
-// src: reasoned name
-uint32_t ScrapPairArray_Add(ScrapPairArray* self, const ScrapPair* aValue)
-{
-    uint32_t capacity = self->m_uiCapacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(self);
-    uint32_t slot = self->m_base.AddUninitialized(allocator, capacity, sizeof(ScrapPair));
-    if (slot != 0xFFFFFFFF)
-    {
-        ScrapPair* element = &self->m_pItems[slot];
-        if (element)
-            *element = *aValue;
-    }
-    return slot;
-}
-}   // namespace f4m_14049c320
-
-// @f4 0x14049c380
-// BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14049c390 {
-struct Anonymous_namespace_WorldSkyCellSaveData;  // `anonymous_namespace'::WorldSkyCellSaveData
-class ScrapHeap;
-
-// BSTArray<`anonymous_namespace'::WorldSkyCellSaveData, BSScrapArrayAllocator>
-struct Anonymous_namespace_WorldSkyCellSaveDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_WorldSkyCellSaveDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(`anonymous_namespace'::WorldSkyCellSaveData) */);
-}
-}   // namespace f4m_14049c390
-
-// @f4 0x14049c680
-// BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_14049c690 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_Clear(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_14049c690
-
 // @f4 0x14049c720
 // BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::ConstructDefaultItems   bstarray.inl:1313
 namespace f4m_14049c730 {
@@ -6720,20 +5943,6 @@ void BSTArray_ConstructDefaultItems(Arr* arr, uint32_t index, uint32_t count)
     }
 }
 }   // namespace f4m_14049c730
-
-// @f4 0x14049d330
-// BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_14049d340 {
-struct DispatchView14049d340 { const void* dispatch; void* receiver; };
-extern const char DAT_142c49db8[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView14049d340* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve(void* self, uint32_t index)
-{
-    DispatchView14049d340 view = { DAT_142c49db8, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 0x10);
-}
-}   // namespace f4m_14049d340
 
 // @f4 0x14049d370
 // BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::InitialSetup   bstarray.inl:1495
@@ -6790,87 +5999,6 @@ bool BSTArray_InitialSetup(BSTArray* self, unsigned int aiReserveSize, unsigned 
     return result;
 }
 }   // namespace f4m_14049d380
-
-// @f4 0x14049d660
-// FindClosestLandingZoneFunctor::QClosestCrashMarker   tesworldspace.cpp:3437
-namespace f4m_14049d670 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* FindClosestLandingZoneFunctor_QClosestCrashMarker(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_14049d670
-
-// @f4 0x14049d670
-// FindClosestLandingZoneFunctor::QClosestCrashMarkerDistanceSquared   tesworldspace.cpp:3440
-namespace f4m_14049d680 {
-// src: reasoned name - the owner of the float this accessor returns.
-class FieldHolder
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    float unk18;
-};
-
-float FindClosestLandingZoneFunctor_QClosestCrashMarkerDistanceSquared(FieldHolder* object)
-{
-    return object->unk18;
-}
-}   // namespace f4m_14049d680
-
-// @f4 0x14049d680
-// FindClosestLandingZoneFunctor::QClosestLandMarker   tesworldspace.cpp:3436
-namespace f4m_14049d690 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FindClosestLandingZoneFunctor_QClosestLandMarker(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_14049d690
-
-// @f4 0x14049d690
-// FindClosestLandingZoneFunctor::QClosestLandMarkerDistanceSquared   tesworldspace.cpp:3439
-namespace f4m_14049d6a0 {
-// src: reasoned name - the owner of the float this accessor returns.
-class TimedValueHolder
-{
-public:
-    uint64_t unk00;
-    float unk08;
-    float unk0C;
-};
-
-float FindClosestLandingZoneFunctor_QClosestLandMarkerDistanceSquared(TimedValueHolder* object)
-{
-    return object->unk0C;
-}
-}   // namespace f4m_14049d6a0
-
-// @f4 0x14049d6a0
-// FindClosestPerchFunctor::QClosestPerch   tesworldspace.cpp:3548
-namespace f4m_14049d6b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FindClosestPerchFunctor_QClosestPerch(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_14049d6b0
 
 // @f4 0x14049e6c0
 // BSTArray<`anonymous namespace'::WorldSkyCellSaveData,BSScrapArrayAllocator>::SetSize   bstarray.inl:380

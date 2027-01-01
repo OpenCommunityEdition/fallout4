@@ -1,29 +1,42 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathBuilderFlight.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSPathingSearchAreaRestrictions;
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) PathingRequestFlyAction;
 class __declspec(dllexport) PathingRequestFlyOrbit;
 class __declspec(dllexport) PathingRequestFlyLand;
 class __declspec(dllexport) PathingRequestFly;
 class __declspec(dllexport) PathingRequestFlyHover;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsscraplist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstlist.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingnode.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsearcharearestrictions.h"
 #include "bspathfinding/bspathingspace.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/builders/pathbuilderflight.local.h"
 #include "shared/pathfinding/searches/pathingrequestfly.h"
 #include "shared/pathfinding/searches/pathingrequestflyaction.h"
@@ -36,7 +49,9 @@ template BSTSmartPointer<PathingRequestFly, ::BSTSmartPointerIntrusiveRefCount>:
 template BSTSmartPointer<PathingRequestFly, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyHover, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<PathingRequestFly, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyLand, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<PathingRequestFly, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyOrbit, ::BSTSmartPointerIntrusiveRefCount> const &);
+template unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add<NiPoint3, float, float>(NiPoint3, float, float);
 template void BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::ConstructItems<PathBuilderFlight::ActionInfo const &>(unsigned int, unsigned int, PathBuilderFlight::ActionInfo const &);
+template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<NiPoint3, float, float>(unsigned int, unsigned int, NiPoint3, float, float);
 template AutoRegisterPathBuilderFactory<PathingRequestFly, PathBuilderFlight::PathBuilderFlyPath>::AutoRegisterPathBuilderFactory(unsigned int);
 template AutoRegisterPathBuilderFactory<PathingRequestFlyAction, PathBuilderFlight::PathBuilderFlyActionPath>::AutoRegisterPathBuilderFactory(unsigned int);
 template AutoRegisterPathBuilderFactory<PathingRequestFlyHover, PathBuilderFlight::PathBuilderFlyHoverPath>::AutoRegisterPathBuilderFactory(unsigned int);

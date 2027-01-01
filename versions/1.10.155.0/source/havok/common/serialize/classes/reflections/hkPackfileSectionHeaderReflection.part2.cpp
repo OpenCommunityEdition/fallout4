@@ -7,17 +7,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x1419410d0
-// hkPackfileSectionHeader::staticClass   hkpackfilesectionheaderreflection.cpp:67
-namespace f4m_1419410e0 {
-extern unsigned char hkPackfileSectionHeaderClass_f[];
-
-void* hkPackfileSectionHeader_staticClass()
-{
-    return hkPackfileSectionHeaderClass_f;
-}
-}   // namespace f4m_1419410e0
-
 // @f4 0x1419410e0
 // cleanupLoadedObjecthkPackfileSectionHeader   hkpackfilesectionheaderreflection.cpp:74
 namespace f4m_1419410f0 {

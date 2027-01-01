@@ -68,24 +68,6 @@ BGSSceneActionTimer::BGSSceneActionTimer()
 }
 }   // namespace f4m_14059cc60
 
-// @f4 0x14059ccc0
-// BGSSceneActionTimer::~BGSSceneActionTimer   bgssceneactiontimer.cpp:109
-namespace f4m_14059ccd0 {
-// Object whose vtable is installed here (src: RTTI BGSSceneAction).
-struct BGSSceneAction {
-    const void* const* vtable;
-};
-
-// vtable of BGSSceneAction (src: RTTI .?AVBGSSceneAction@@)
-extern const void* const DAT_142c6b658[];
-
-// src: RTTI (constructor of BGSSceneAction with nothing to do but install its vtable)
-void ConstructBGSSceneAction(BGSSceneAction* object)
-{
-    object->vtable = DAT_142c6b658;
-}
-}   // namespace f4m_14059ccd0
-
 // @f4 0x14059cce0
 // BGSSceneActionTimer::Load   bgssceneactiontimer.cpp:114
 namespace f4m_14059ccf0 {
@@ -262,42 +244,6 @@ void BGSSceneActionTimer_ClearData(void* object)
     BGSSceneActionTimer_SetQuestStage(object, TESQuestStage_usInvalidStageIndexC);
 }
 }   // namespace f4m_14059cf60
-
-// @f4 0x14059cf80
-// BGSSceneActionTimer::Copy   bgssceneactiontimer.cpp:315
-namespace f4m_14059cf90 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0x20];
-	unsigned int u20;
-	unsigned int u24;
-};
-
-struct Object
-{
-	char pad00[0x20];
-	unsigned int u20;
-	unsigned int u24;
-};
-
-void BGSSceneAction_Copy();
-unsigned short BGSSceneActionTimer_GetQuestStage(Arg1*);
-void BGSSceneActionTimer_SetQuestStage(Object*, unsigned int);
-
-void BGSSceneActionTimer_Copy(Object* apThis, Arg1* apArg1)
-{
-	BGSSceneAction_Copy();
-	apThis->u20 = apArg1->u20;
-	unsigned int v0 = apArg1->u20;
-	unsigned short r1 = BGSSceneActionTimer_GetQuestStage(apArg1);
-	BGSSceneActionTimer_SetQuestStage(apThis, (unsigned short)r1);
-	unsigned int v1 = apArg1->u24;
-	apThis->u24 = v1;
-}
-}   // namespace f4m_14059cf90
 
 // @f4 0x14059cfd0
 // BGSSceneActionTimer::GetQuestStage   bgssceneactiontimer.cpp:167
@@ -592,23 +538,6 @@ void BGSSceneActionTimer::SetQuestStage(uint16_t ausQuestStage)
 }
 }   // namespace f4m_14059d080
 
-// @f4 0x14059d1e0
-// BGSSceneActionTimer::GetActionType   bgssceneactiontimer.cpp:309
-namespace f4m_14059d1f0 {
-// src: RTTI .?AVBGSSceneActionTimer@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSSceneActionTimer {
-public:
-    virtual uint32_t BGSSceneActionTimer_GetActionType();  // vtable slot 8
-};
-
-// Returns the constant 2 for this class.
-uint32_t BGSSceneActionTimer::BGSSceneActionTimer_GetActionType()
-{
-    return 2;
-}
-}   // namespace f4m_14059d1f0
-
 // @f4 0x14059d230
 // BGSSceneActionTimer::EndAction   bgssceneactiontimer.cpp:208
 namespace f4m_14059d240 {
@@ -746,94 +675,6 @@ void BGSSceneActionTimer::EndAction(BGSScene* apParentScene)
 }
 }   // namespace f4m_14059d240
 
-// @f4 0x14059d3a0
-// BGSSceneActionTimer::ResetActionData   bgssceneactiontimer.cpp:239
-namespace f4m_14059d3b0 {
-// Resets the timer action: the values at +0x28, +0x2C and +0x2D to zero, then the scene action's own reset.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSSceneAction)
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    void BGSSceneAction_Revert();   // the scene action's own reset at slot 0B
-    void BGSSceneAction_ResetActionData();   // the scene action's own reset at slot 0D
-};
-
-// src: RTTI (BGSSceneActionTimer); the fields are named by their offset
-class BGSSceneActionTimer : public BGSSceneAction
-{
-public:
-    void BGSSceneActionTimer_ResetActionData();
-
-    unsigned char unknown008[0x20];
-    uint32_t unknown028;   // 028
-    bool unknown02C;       // 02C
-    bool unknown02D;       // 02D
-    unsigned char unknown02E[0x2];
-    uint32_t unknown030;   // 030
-};
-
-void BGSSceneActionTimer::BGSSceneActionTimer_ResetActionData()
-{
-    unknown028 = 0;
-    unknown02C = false;
-    unknown02D = false;
-    BGSSceneAction::BGSSceneAction_ResetActionData();
-}
-}   // namespace f4m_14059d3b0
-
-// @f4 0x14059d3c0
-// BGSSceneActionTimer::LoadGame   bgssceneactiontimer.cpp:251
-namespace f4m_14059d3d0 {
-struct Object;
-
-struct Member28_Object
-{
-	char data[0x4];
-};
-
-struct Member2c_Object
-{
-	char data[0x1];
-};
-
-struct Member2d_Object
-{
-	char data[0x3];
-};
-
-struct Member30_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x28];
-	Member28_Object k28;
-	Member2c_Object k2c;
-	Member2d_Object k2d;
-	Member30_Object k30;
-};
-
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-void BGSSceneAction_LoadGame(Object*, unsigned __int64, unsigned __int64);
-
-void BGSSceneActionTimer_LoadGame(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	BGSLoadGameBuffer_LoadDataEndian(auiArg2, &apThis->k28, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg2, &apThis->k2d, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg2, &apThis->k2c, 1, 1);
-	BGSSceneAction_LoadGame(apThis, auiArg1, auiArg2);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg2, &apThis->k30, 4, 4);
-}
-}   // namespace f4m_14059d3d0
-
 // @f4 0x14059d450
 // BGSSceneActionTimer::SaveGame   bgssceneactiontimer.cpp:262
 namespace f4m_14059d460 {
@@ -894,48 +735,6 @@ extern "C" void BGSSceneActionTimer_SaveGame(Src_14059d460* src, Dst_14059d460* 
 }
 }   // namespace f4m_14059d460
 
-// @f4 0x14059d540
-// BGSSceneActionTimer::Revert   bgssceneactiontimer.cpp:273
-namespace f4m_14059d550 {
-// Resets the timer action: the values at +0x28, +0x2C, +0x2D and +0x30 to zero, then the scene action's own reset.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSSceneAction)
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    void BGSSceneAction_Revert();   // the scene action's own reset at slot 0B
-    void BGSSceneAction_ResetActionData();   // the scene action's own reset at slot 0D
-};
-
-// src: RTTI (BGSSceneActionTimer); the fields are named by their offset
-class BGSSceneActionTimer : public BGSSceneAction
-{
-public:
-    void BGSSceneActionTimer_Revert();
-
-    unsigned char unknown008[0x20];
-    uint32_t unknown028;   // 028
-    bool unknown02C;       // 02C
-    bool unknown02D;       // 02D
-    unsigned char unknown02E[0x2];
-    uint32_t unknown030;   // 030
-};
-
-void BGSSceneActionTimer::BGSSceneActionTimer_Revert()
-{
-    unknown028 = 0;
-    unknown02C = false;
-    unknown02D = false;
-    unknown030 = 0;
-    BGSSceneAction::BGSSceneAction_Revert();
-}
-}   // namespace f4m_14059d550
-
 // @f4 0x14059d560
 // BGSSceneActionTimer::ScriptCallback   bgssceneactiontimer.cpp:285
 namespace f4m_14059d570 {
@@ -984,89 +783,6 @@ void BGSSceneActionTimer_ScriptCallback(void* key, uint32_t typeId)
     } while (index < count);
 }
 }   // namespace f4m_14059d570
-
-// @f4 0x14059d700
-// <lambda_feb71292e0c4c7ff45f6905ef05685bf>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14059d710 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_feb71292_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14059d710
-
-// @f4 0x14059d860
-// <lambda_a9eb47ce40066dd0c656af215bc79b7b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14059d870 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_a9eb47ce_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14059d870
-
-// @f4 0x14059d880
-// <lambda_a9eb47ce40066dd0c656af215bc79b7b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14059d890 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_a9eb47ce(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14059d890
-
-// @f4 0x14059de30
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>   tesobjectrefr_events.h:92
-namespace f4m_14059de40 {
-extern "C" void* DAT_142cb7c48;
-extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dest, size_t destSize, const char* src, size_t count);
-extern "C" void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* self);
-
-struct SceneActionResultsCallBack_14059de40 {
-    void* vtable;
-    char name[0x50];
-    uint64_t unk58;
-};
-
-extern "C" SceneActionResultsCallBack_14059de40* REFREventCallbacks_ConcreteEventCallbackFactory_ctor(SceneActionResultsCallBack_14059de40* self, const char* src)
-{
-    self->unk58 = 0;
-    self->vtable = &DAT_142cb7c48;
-    strncpy_s(self->name, 0x50, src, 0x4F);
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
-    return self;
-}
-}   // namespace f4m_14059de40
-
-// @f4 0x14059e000
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::~ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>   tesobjectrefr_events.h:96
-namespace f4m_14059e010 {
-extern void* DAT_142cb7c48[];
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor(void** apThis)
-{
-	*apThis = DAT_142cb7c48;
-	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
-	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
-}
-}   // namespace f4m_14059e010
 
 // @f4 0x14059e060
 // `anonymous namespace'::SceneActionResultsCallBack::operator()   bgssceneactiontimer.cpp:42
@@ -1313,42 +1029,6 @@ public:
 template class REFREventCallbacks::ConcreteEventCallbackFactory<SceneActionResultsCallBack>;
 }   // namespace f4m_14059e2d0
 
-// @f4 0x14059e4c0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::GetCallbackType   tesobjectrefr_events.h:104
-namespace f4m_14059e4d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_14059e4d0
-
-// @f4 0x14059e530
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::GetNext   tesobjectrefr_events.h:108
-namespace f4m_14059e540 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext(UnkObject* self) {
-    return self->unk58;
-}
-}   // namespace f4m_14059e540
-
 // @f4 0x14059e540
 // `anonymous namespace'::SceneActionResultsCallBack::GetType   bgssceneactiontimer.cpp:61
 namespace f4m_14059e550 {
@@ -1558,45 +1238,6 @@ namespace
 }
 }   // namespace f4m_14059e8d0
 
-// @f4 0x14059eba0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::SetNext   tesobjectrefr_events.h:115
-namespace f4m_14059ebb0 {
-// Replaces the handler stored at +0x58, handing the previous one to the new handler first.
-
-struct Handler58
-{
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void TakeOver(Handler58* a_previous);
-};
-
-struct Owner58
-{
-	void*      field00;
-	void*      field08;
-	void*      field10;
-	void*      field18;
-	void*      field20;
-	void*      field28;
-	void*      field30;
-	void*      field38;
-	void*      field40;
-	void*      field48;
-	void*      field50;
-	Handler58* current;
-};
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(Owner58* a_this, Handler58* a_new)
-{
-	if (a_this->current) {
-		a_new->TakeOver(a_this->current);
-	}
-	a_this->current = a_new;
-}
-}   // namespace f4m_14059ebb0
-
 // @f4 0x1429d52f0
 // `dynamic initializer for '`anonymous namespace'::SceneActionResultsCallBack::sCallbackTypeC''   bgssceneactiontimer.cpp:83
 namespace f4m_1429d5300 {
@@ -1613,30 +1254,6 @@ void init_sCallbackTypeC()
     atexit_f(destroy_sCallbackTypeC);
 }
 }   // namespace f4m_1429d5300
-
-// @f4 0x1429d5320
-// SceneActionTimerInternal::`dynamic initializer for 'AllQuestStageDataMap''   bgssceneactiontimer.cpp:89
-namespace f4m_1429d5330 {
-extern uint8_t SceneActionTimerInternal_destroy_AllQuestStageDataMap;
-void* atexit_f(void*);
-
-void* SceneActionTimerInternal_init_AllQuestStageDataMap(void) {
-    return atexit_f(&SceneActionTimerInternal_destroy_AllQuestStageDataMap);
-}
-}   // namespace f4m_1429d5330
-
-// @f4 0x1429d5340
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d5350 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d5350
 
 // @f4 0x1429d5360
 // `anonymous namespace'::`dynamic initializer for 'sSceneActionResultsCallbackFactory''   bgssceneactiontimer.cpp:84
@@ -1677,38 +1294,6 @@ void init_sSceneActionResultsCallbackFactory()
     atexit_f(&destroy_sSceneActionResultsCallbackFactory);
 }
 }   // namespace f4m_1429d5370
-
-// @f4 0x1429d53c0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d53d0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459daab4;
-extern float DAT_1459daab8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459daab4 = fBS2HkScaleSC_f;
-	DAT_1459daab8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d53d0
-
-// @f4 0x1429d53f0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d5400 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459daaa4;
-extern float DAT_1459daaa8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459daaa4 = fHk2BSScaleSC;
-	DAT_1459daaa8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d5400
 
 // @f4 0x142b6dfc0
 // `dynamic atexit destructor for '`anonymous namespace'::SceneActionResultsCallBack::sCallbackTypeC''

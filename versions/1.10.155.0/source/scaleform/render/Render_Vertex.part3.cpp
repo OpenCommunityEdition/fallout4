@@ -114,28 +114,6 @@ void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void
 }
 }   // namespace f4m_14233e740
 
-// @f4 0x14233e770
-// Scaleform::Render::SystemVertexFormat::~SystemVertexFormat   render_vertex.cpp:431
-namespace f4m_14233e780 {
-struct Obj {
-    void* m_value;
-};
-
-extern "C" char DAT_142eeb740;
-extern "C" void Scaleform_RefCountImplCore_dtor(Obj*);
-void Render_SystemVertexFormat_dtor(Obj* self) { self->m_value = &DAT_142eeb740; Scaleform_RefCountImplCore_dtor(self); }
-}   // namespace f4m_14233e780
-
-// @f4 0x14233e780
-// Scaleform::SIMD::SSE::InstructionSet::Add16   sf_simd_sse.h:185
-namespace f4m_14233e790 {
-// src: reasoned - adds corresponding packed 16-bit integer lanes.
-__m128i AddPackedWords(const __m128i* left, const __m128i* right)
-{
-    return _mm_add_epi16(*left, *right);
-}
-}   // namespace f4m_14233e790
-
 // @f4 0x14233e790
 // Scaleform::Render::ConvertIndices   render_vertex.cpp:417
 namespace f4m_14233e7a0 {
@@ -373,29 +351,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_14233e950
-
-// @f4 0x14233ed40
-// Scaleform::Render::ConvertVertices_Buffered   render_vertex.cpp:308
-namespace f4m_14233ed50 {
-// Scaleform_Render_ConvertVertices_Buffered: 125 bytes.
-extern "C" void Scaleform_Render_ConvertVertices(void* a, uint64_t b, void* c, void* d, uint32_t e, void* f);
-
-uint32_t Scaleform_Render_ConvertVertices_Buffered(uint32_t* p1, uint64_t* p2, uint32_t* p3, void* p4, uint64_t stack1, uint32_t* p6, void* p7)
-{
-    uint32_t ebp = *p3;
-    uint32_t quotient = (uint32_t)(stack1 / ebp);
-    uint32_t esi = quotient;
-    if (esi > *p6)
-        esi = *p6;
-    Scaleform_Render_ConvertVertices((void*)p1, *p2, (void*)p3, p4, esi, p7);
-    uint32_t eax = *p1;
-    eax *= esi;
-    *p2 += eax;
-    *p6 -= esi;
-    esi *= ebp;
-    return esi;
-}
-}   // namespace f4m_14233ed50
 
 // @f4 0x14233edc0
 // Scaleform::Render::CopyVertexElements   render_vertex.cpp:169

@@ -2,30 +2,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x142825220
-// GrassParam::GrassParam   bsgrassshadercommon.cpp:143
-namespace f4m_142825230 {
-struct Object_142825230 {
-    void* a;         // 00
-    void* b;         // 08
-    void* c;         // 10
-    uint32_t d;      // 18
-    float scale;     // 1C
-    uint32_t e;      // 20
-};
-
-// Initializes to zero with a scale of 1.
-Object_142825230* GrassParam_ctor(Object_142825230* object)
-{
-    *reinterpret_cast<uint64_t*>(&object->scale) = 0x3F800000;
-    object->b = 0;
-    object->c = 0;
-    object->a = 0;
-    object->d = 0;
-    return object;
-}
-}   // namespace f4m_142825230
-
 // @f4 0x142825250
 // BSGrassShaderMacros::Get   bsgrassshadercommon.cpp:165
 namespace f4m_142825260 {
@@ -86,27 +62,3 @@ ShaderDefine* BSGrassShaderMacros_Get(unsigned technique, ShaderDefine* defines)
     return defines;
 }
 }   // namespace f4m_142825260
-
-// @f4 0x142825460
-// BSGrassShaderMacros::GetVertexShaderID   bsgrassshadercommon.cpp:229
-namespace f4m_142825470 {
-int BSGrassShaderMacros_GetVertexShaderID(int value)
-{
-    return value;
-}
-}   // namespace f4m_142825470
-
-// @f4 0x142825470
-// BSGrassShaderMacros::GetPixelShaderID   bsgrassshadercommon.cpp:235
-namespace f4m_142825480 {
-int BSGrassShaderMacros_GetPixelShaderID(int value)
-{
-    return value;
-}
-}   // namespace f4m_142825480
-
-// @f4 0x142825480
-// BSGrassShaderMacros::GetShaderVersion   bsgrassshadercommon.cpp:241
-namespace f4m_142825490 {
-int BSGrassShaderMacros_GetShaderVersion(void* self) { return 9; }
-}   // namespace f4m_142825490

@@ -2,6 +2,15 @@
 #include "bsmain/xinisetting.h"
 #include "shared/misc/xgamesetting.h"
 
+namespace { extern SettingT<GameSettingCollection> fBlinkDownTime; }
+namespace { extern SettingT<GameSettingCollection> fBlinkUpTime; }
+namespace { extern SettingT<GameSettingCollection> fBlinkDelayMin; }
+namespace { extern SettingT<GameSettingCollection> fBlinkDelayMax; }
+namespace { extern bool bConstantsAllowForBlinking; }
+namespace { extern float fBlinkDownTimeRecip; }
+namespace { extern float fBlinkUpTimeRecip; }
+namespace { extern float fBlendInTimeRecip; }
+
 SettingT<GameSettingCollection> fEyeUpMaximumTexCoordOffset("fEyeUpMaximumTexCoordOffset", 0.08f);
 SettingT<GameSettingCollection> fEyeDownMaximumTexCoordOffset("fEyeDownMaximumTexCoordOffset", -0.1f);
 SettingT<GameSettingCollection> fEyeLeftRightMaximumTexCoordOffset("fEyeLeftRightMaximumTexCoordOffset", 0.2f);
@@ -55,11 +64,74 @@ SettingT<GameSettingCollection> fVATSEmotionTransitionTime("fVATSEmotionTransiti
 SettingT<GameSettingCollection> fDefaultEmotionTransitionTime("fDefaultEmotionTransitionTime", 0.1f);
 SettingT<GameSettingCollection> fDefaultDialogueEmotionTransitionTime("fDefaultDialogueEmotionTransitionTime", 0.5f);
 
+void UpdateConstantsForBlinking(const Setting &arSetting) {
+    if (fBlinkDownTime.Float() > 0.0f && fBlinkUpTime.Float() > 0.0f) {
+        float fFloat = fBlinkDelayMin.Float();
+        if (fFloat > 0.0f) {
+            float fFloat2 = fBlinkDelayMax.Float();
+            bConstantsAllowForBlinking = true;
+            if (fFloat2 < fFloat)
+                bConstantsAllowForBlinking = false;
+        } else {
+            bConstantsAllowForBlinking = false;
+        }
+    } else {
+        bConstantsAllowForBlinking = false;
+    }
+}
+
 void UpdateToRecip(const Setting &arSetting, float *apValue) {
     if (arSetting.Float() > 0.001f)
         *apValue = 1.0f / arSetting.Float();
     else
         *apValue = 0.0f;
+}
+
+void UpdateBlinkDownTimeRecip(const Setting &arSetting) {
+    if (arSetting.Float() > 0.001f)
+        fBlinkDownTimeRecip = 1.0f / arSetting.Float();
+    else
+        fBlinkDownTimeRecip = 0.0f;
+    if (fBlinkDownTime.Float() > 0.0f && fBlinkUpTime.Float() > 0.0f) {
+        float fFloat = fBlinkDelayMin.Float();
+        if (fFloat > 0.0f) {
+            float fFloat2 = fBlinkDelayMax.Float();
+            bConstantsAllowForBlinking = true;
+            if (fFloat2 < fFloat)
+                bConstantsAllowForBlinking = false;
+        } else {
+            bConstantsAllowForBlinking = false;
+        }
+    } else {
+        bConstantsAllowForBlinking = false;
+    }
+}
+
+void UpdateBlinkUpTimeRecip(const Setting &arSetting) {
+    if (arSetting.Float() > 0.001f)
+        fBlinkUpTimeRecip = 1.0f / arSetting.Float();
+    else
+        fBlinkUpTimeRecip = 0.0f;
+    if (fBlinkDownTime.Float() > 0.0f && fBlinkUpTime.Float() > 0.0f) {
+        float fFloat = fBlinkDelayMin.Float();
+        if (fFloat > 0.0f) {
+            float fFloat2 = fBlinkDelayMax.Float();
+            bConstantsAllowForBlinking = true;
+            if (fFloat2 < fFloat)
+                bConstantsAllowForBlinking = false;
+        } else {
+            bConstantsAllowForBlinking = false;
+        }
+    } else {
+        bConstantsAllowForBlinking = false;
+    }
+}
+
+void UpdateBlendInTimeRecip(const Setting &arSetting) {
+    if (arSetting.Float() > 0.001f)
+        fBlendInTimeRecip = 1.0f / arSetting.Float();
+    else
+        fBlendInTimeRecip = 0.0f;
 }
 
 SettingT<GameSettingCollection> fAllowedBlendLipMorphOutSpeedPerSecond("fAllowedBlendLipMorphOutSpeedPerSecond", 5.0f);

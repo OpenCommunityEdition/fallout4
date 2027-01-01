@@ -8,35 +8,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x140725390
-// PackageList::PackageList   packagelist.cpp:59
-namespace f4m_1407253a0 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* PackageList_ctor(TwoPointers* ptr)
-{
-    ptr->first = nullptr;
-    ptr->second = nullptr;
-    return ptr;
-}
-}   // namespace f4m_1407253a0
-
-// @f4 0x1407253b0
-// PackageList::~PackageList   packagelist.cpp:67
-namespace f4m_1407253c0 {
-void PackageList_FreePackageList(void*);
-void BSSimpleList_dtor(void*);
-
-void PackageList_dtor(void* apArg1)
-{
-    PackageList_FreePackageList(apArg1);
-    BSSimpleList_dtor(apArg1);
-}
-}   // namespace f4m_1407253c0
-
 // @f4 0x1407253e0
 // PackageList::HasPackage   packagelist.cpp:85
 namespace f4m_1407253f0 {
@@ -236,20 +207,6 @@ void PackageList::InsertPackageAt(TESPackage *package, TESPackage *anchor,
 }
 }   // namespace f4m_1407256d0
 
-// @f4 0x140725910
-// PackageList::RemovePackage   packagelist.cpp:224
-namespace f4m_140725920 {
-struct Object;
-struct Arg;
-void BSSimpleList_Remove(Object* object, Arg** arg, void* first, void* second);
-
-// Forwards the argument by address with no extras.
-void PackageList_RemovePackage(Object* object, Arg* arg)
-{
-    BSSimpleList_Remove(object, &arg, 0, 0);
-}
-}   // namespace f4m_140725920
-
 // @f4 0x140725940
 // PackageList::FreePackageList   packagelist.cpp:76
 namespace f4m_140725950 {
@@ -439,29 +396,6 @@ void PackageList::InitItem(TESForm* apOwner)
 }
 }   // namespace f4m_140725a00
 
-// @f4 0x140725c80
-// PackageList::Copy   packagelist.cpp:246
-namespace f4m_140725c90 {
-extern "C" void PackageList_FreePackageList(void* self);
-extern "C" void PackageList_AddPackage(void* self, void* item);
-
-struct Node_140725c90 {
-    void* unk00;
-    Node_140725c90* unk08;
-};
-
-extern "C" void PackageList_Copy(void* self, Node_140725c90* node)
-{
-    PackageList_FreePackageList(self);
-    if (node->unk08 != nullptr || node->unk00 != nullptr) {
-        do {
-            PackageList_AddPackage(self, node->unk00);
-            node = node->unk08;
-        } while (node != nullptr);
-    }
-}
-}   // namespace f4m_140725c90
-
 // @f4 0x140725cd0
 // PackageList::GetIsValidPackage   packagelist.cpp:332
 namespace f4m_140725ce0 {
@@ -609,112 +543,6 @@ bool PackageList_GetIsValidPackage(TESPackage* package, BSString* message, Packa
     return false;
 }
 }   // namespace f4m_140725ce0
-
-// @f4 0x140725de0
-// PackageList::VisitPackages   packagelist.cpp:931
-namespace f4m_140725df0 {
-class TESPackage;
-
-namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
-}
-
-class PackageList {
-public:
-    struct IPackageVisitor {
-        virtual BSContainer::ForEachResult Visit(TESPackage* package) = 0;
-    };
-
-    void VisitPackages(IPackageVisitor& visitor) const;
-
-private:
-    BSSimpleList<TESPackage*> listPackages;
-};
-
-// src: PC_PDB_2019 0x140725df0
-void PackageList::VisitPackages(IPackageVisitor& visitor) const
-{
-    const BSSimpleList<TESPackage*>* node = &listPackages;
-    TESPackage* package;
-    do {
-        if (!node || !(package = node->m_item))
-            return;
-        node = node->m_pkNext;
-    } while (visitor.Visit(package) == BSContainer::kContinue);
-}
-}   // namespace f4m_140725df0
-
-// @f4 0x140726130
-// BSSimpleList<TESPackage *>::Remove   bssimplelist.inl:125
-namespace f4m_140726140 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-
-// Singly linked list whose first node is stored inline in the list.
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
-
-typedef void (*NodeDeleter)(ListNode* node, void* context);
-
-void BSSimpleList_RemoveAll(ListNode* node, int flags);
-
-// Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
-{
-    void* value = *item;
-    if (!value)
-        return;
-    ListNode* second = list->next;
-    if (!second && !list->item)
-        return;
-    ListNode* prev = list;
-    ListNode* node = list;
-    do {
-        if (node->item == value)
-            break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
-        return;
-    if (node == list) {
-        if (second) {
-            list->next = second->next;
-            list->item = second->item;
-            second->next = 0;
-            if (deleter)
-                deleter(second, context);
-            else
-            {
-                BSSimpleList_RemoveAll(second, 0);
-                if (DAT_1438cce00 != 2)
-                    MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                MemoryManager_Deallocate(&DAT_1438cc980, second, false);
-            }
-        } else {
-            list->item = 0;
-        }
-    } else {
-        prev->next = node->next;
-        node->next = 0;
-        if (deleter)
-            deleter(node, context);
-        else
-        {
-            BSSimpleList_RemoveAll(node, 0);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-        }
-    }
-}
-}   // namespace f4m_140726140
 
 // @f4 0x140726330
 // BSSimpleList<TESPackage *>::RemoveHead   bssimplelist.inl:190

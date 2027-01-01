@@ -8,20 +8,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x140cfc8d0
-// BGSCellNumericIDArrayMap::~BGSCellNumericIDArrayMap   bgssaveloadreferencesmap.cpp:24
-namespace f4m_140cfc8e0 {
-extern "C" {
-    void BGSCellNumericIDArrayMap_Clear(void* param);
-    void BSTScatterTableBase_dtor(void* param2);
-}
-
-void BGSCellNumericIDArrayMap_dtor(void* param) {
-    BGSCellNumericIDArrayMap_Clear(param);
-    BSTScatterTableBase_dtor((uint8_t*)param + 8);
-}
-}   // namespace f4m_140cfc8e0
-
 // @f4 0x140cfc900
 // BGSCellNumericIDArrayMap::Clear   bgssaveloadreferencesmap.cpp:29
 namespace f4m_140cfc910 {
@@ -533,47 +519,6 @@ cleanup:
 }
 }   // namespace f4m_140cfd350
 
-// @f4 0x140cfd4c0
-// <lambda_4a6d2788928ddfe022d5940f806f8b87>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140cfd4d0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_4a6d2788_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140cfd4d0
-
-// @f4 0x140cfd590
-// <lambda_5a8e17f4158b411ed2d7ec3e37536d22>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140cfd5a0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5a8e17f4_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140cfd5a0
-
-// @f4 0x140cfd5b0
-// <lambda_5a8e17f4158b411ed2d7ec3e37536d22>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140cfd5c0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_5a8e17f4(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140cfd5c0
-
 // @f4 0x140cfdab0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSCellNumericIDArrayMap *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatter   bstscattertable.h:962
 namespace f4m_140cfdac0 {
@@ -718,19 +663,6 @@ Object* BGSCellNumericIDArrayMap_scalar_deleting_destructor(Object* apThis, unsi
 }
 }   // namespace f4m_140cfe5e0
 
-// @f4 0x142a9d880
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a9d890 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a9d890
-
 // @f4 0x142a9d890
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a9d8a0 {
@@ -756,16 +688,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142a9d8b0
-
-// @f4 0x142bd8950
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd8960 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd8960
 
 // @f4 0x142bd8960
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

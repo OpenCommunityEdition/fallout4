@@ -94,18 +94,3 @@ hclBuffer::hclBuffer()
     transform1.col3 = DAT_143828650;
 }
 }   // namespace f4m_141e18a80
-
-// @f4 0x141e18b40
-// hclBuffer::~hclBuffer   hclbuffer.cpp:19
-namespace f4m_141e18b50 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c4a7c0[];
-}
-
-void hclBuffer_dtor(void* self)
-{
-    *(void**)self = DAT_142c4a7c0;
-}
-}   // namespace f4m_141e18b50

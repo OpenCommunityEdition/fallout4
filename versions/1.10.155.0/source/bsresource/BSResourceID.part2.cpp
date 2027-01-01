@@ -27,27 +27,6 @@ char* BSResource_RemapTable_ctor(char* table) {
 }
 }   // namespace f4m_141b6ef50
 
-// @f4 0x141b6efa0
-// BSResource::FileID::FileID   bsresourceid.cpp:52
-namespace f4m_141b6efb0 {
-// A pair of 32-bit values at +0x0 and +0x4.
-struct IntPair_141b6efb0
-{
-	int m_first;   // 00
-	int m_second;  // 04
-
-	IntPair_141b6efb0* BSResource_FileID_ctor(int a_first, int a_second);
-};
-
-// Sets both values and returns the pair.
-IntPair_141b6efb0* IntPair_141b6efb0::BSResource_FileID_ctor(int a_first, int a_second)
-{
-	m_first = a_first;
-	m_second = a_second;
-	return this;
-}
-}   // namespace f4m_141b6efb0
-
 // @f4 0x141b6efb0
 // BSResource::FileID::FileID   bsresourceid.cpp:58
 namespace f4m_141b6efc0 {

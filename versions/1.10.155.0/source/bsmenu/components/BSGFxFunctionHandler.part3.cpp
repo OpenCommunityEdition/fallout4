@@ -3,60 +3,6 @@
 #include <memory>
 #include <string.h>
 
-// @f4 0x1420f0180
-// BSGFxFunctionHandler::BSGFxFunctionHandler   bsgfxfunctionhandler.cpp:30
-namespace f4m_1420f0190 {
-extern "C" {
-extern uint8_t DAT_142d274a0[];
-extern uint8_t DAT_142eb43c0[];
-}
-
-extern "C" void BSFixedStringCS_ctor(void*);
-
-struct FunctionHandler
-{
-    void* volatile vftable;
-    uint32_t volatile refCount;
-};
-
-struct Value
-{
-    void* volatile m0;
-    uint32_t volatile m8;
-    uint64_t volatile m10;
-    uint64_t volatile m18;
-};
-
-struct BSFixedStringCS
-{
-    void* m0;
-};
-
-struct BSGFxFunctionHandler : FunctionHandler
-{
-    Value FlashTarget;
-    Value OriginalFunctionDefinition;
-    BSFixedStringCS FuncName;
-    void* volatile pOwner;
-
-    BSGFxFunctionHandler* BSGFxFunctionHandler_ctor();
-};
-
-BSGFxFunctionHandler* BSGFxFunctionHandler::BSGFxFunctionHandler_ctor()
-{
-    vftable = DAT_142d274a0;
-    refCount = 1;
-    vftable = DAT_142eb43c0;
-    FlashTarget.m0 = 0;
-    FlashTarget.m8 = 0;
-    OriginalFunctionDefinition.m0 = 0;
-    OriginalFunctionDefinition.m8 = 0;
-    BSFixedStringCS_ctor(&FuncName);
-    pOwner = 0;
-    return this;
-}
-}   // namespace f4m_1420f0190
-
 // @f4 0x1420f01e0
 // BSGFxFunctionHandler::~BSGFxFunctionHandler   bsgfxfunctionhandler.cpp:35
 namespace f4m_1420f01f0 {
@@ -243,32 +189,6 @@ void BSGFxFunctionHandler::ClearFunctionHandler()
 }
 }   // namespace f4m_1420f03c0
 
-// @f4 0x1420f0460
-// BSGFxFunctionHandler::Call   bsgfxfunctionhandler.cpp:71
-namespace f4m_1420f0470 {
-struct Arg;
-// Takes the forwarded argument.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x8
-};
-
-// An object with an optional part at +0x58.  src: reasoned name
-struct Owner {
-    char unknown000[0x58];
-    Part* part;
-
-    void BSGFxFunctionHandler_Call(Arg* arg);
-};
-
-// Forwards the argument to the part, if there is one.
-void Owner::BSGFxFunctionHandler_Call(Arg* arg)
-{
-    if (part)
-        part->Handle(arg);
-}
-}   // namespace f4m_1420f0470
-
 // @f4 0x1420f0480
 // BSGFxFunctionBase::BSGFxFunctionBase   bsgfxfunctionhandler.cpp:80
 namespace f4m_1420f0490 {
@@ -397,47 +317,6 @@ void* BSGFxFunctionBase_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1420f05c0
-
-// @f4 0x1420f0630
-// BSGFxFunctionHandler::`scalar deleting destructor'
-namespace f4m_1420f0640 {
-extern "C" void BSGFxFunctionHandler_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *BSGFxFunctionHandler_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::BSGFxFunctionHandler_scalar_deleting_destructor(unsigned int flag)
-{
-    BSGFxFunctionHandler_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_1420f0640
 
 // @f4 0x142b151c0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:61

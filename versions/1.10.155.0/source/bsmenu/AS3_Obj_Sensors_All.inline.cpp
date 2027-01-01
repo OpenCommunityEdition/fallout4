@@ -5,6 +5,7 @@
 #include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/gfx/as3/as3_vm.h"
 #include "scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_sensors::Accelerometer>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_sensors::Accelerometer>);

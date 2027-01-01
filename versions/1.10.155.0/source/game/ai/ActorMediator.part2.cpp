@@ -36,26 +36,6 @@ ActorMediator* ActorMediator_ctor(ActorMediator* object)
 }
 }   // namespace f4m_140e20f40
 
-// @f4 0x140e20f80
-// ActorMediator::~ActorMediator   actormediator.cpp:34
-namespace f4m_140e20f90 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern unsigned __int64 DAT_145aa4710;
-extern void* DAT_142c879f0[];
-
-void ActorMediator_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c879f0;
-	DAT_145aa4710 = 0;
-}
-}   // namespace f4m_140e20f90
-
 // @f4 0x140e20fa0
 // ActorMediator::DoAction   actormediator.cpp:69
 namespace f4m_140e20fb0 {
@@ -100,41 +80,6 @@ bool ActorMediator_DoAction(Context_140e20fb0* context, Record_140e20fb0* record
     return success;
 }
 }   // namespace f4m_140e20fb0
-
-// @f4 0x140e21070
-// ActorMediator::SetEventTraceActorID   actormediator.cpp:52
-namespace f4m_140e21080 {
-// Does nothing (an empty override or callback).
-void ActorMediator_SetEventTraceActorID()
-{
-}
-}   // namespace f4m_140e21080
-
-// @f4 0x140e21080
-// ActorMediator::ProcessEvent   actormediator.cpp:193
-namespace f4m_140e21090 {
-extern "C" void* BGSAnimationSequencer_TriggerNextAnim(void* self, void* arg);
-extern "C" void ActorMediator_DoAction(void* self, void* arg);
-
-struct Cls_140e21090 {
-    uint8_t unk00[0x10];
-    void (*unk10)(void*, void*);
-};
-
-extern "C" void ActorMediator_ProcessEvent(Cls_140e21090* self, void* a, void* b)
-{
-    void* rbx = BGSAnimationSequencer_TriggerNextAnim(a, b);
-    if (rbx != nullptr) {
-        ActorMediator_DoAction(self, rbx);
-        void** vtbl = *reinterpret_cast<void***>(rbx);
-        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rbx, 1);
-    }
-    void (*fn)(void*, void*) = self->unk10;
-    if (fn != nullptr) {
-        fn(a, b);
-    }
-}
-}   // namespace f4m_140e21090
 
 // @f4 0x140e21100
 // ActorMediator::DoActionGetEvent   actormediator.cpp:106
@@ -269,47 +214,6 @@ bool ActorMediator::DoActionRunEvent(BGSActionData& arData)
 }
 }   // namespace f4m_140e211a0
 
-// @f4 0x140e212f0
-// <lambda_a2de5a3f92caa758256585020b34113d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e21300 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_a2de5a3f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e21300
-
-// @f4 0x140e21450
-// <lambda_7b8d9b5c5f245566582ac632cddf9efa>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e21460 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_7b8d9b5c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140e21460
-
-// @f4 0x140e21470
-// <lambda_7b8d9b5c5f245566582ac632cddf9efa>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e21480 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_7b8d9b5c(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140e21480
-
 // @f4 0x140e21540
 // ActorMediator::`scalar deleting destructor'
 namespace f4m_140e21550 {
@@ -361,26 +265,3 @@ void* ActorMediator::ActorMediator_scalar_deleting_destructor(uint32_t flags)
     return this;
 }
 }   // namespace f4m_140e21550
-
-// @f4 0x142aa7680
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142aa7690 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142aa7690
-
-// @f4 0x142bdf110
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bdf120 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bdf120

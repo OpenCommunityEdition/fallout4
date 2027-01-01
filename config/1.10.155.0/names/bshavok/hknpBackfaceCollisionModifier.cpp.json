@@ -7,7 +7,6 @@
 },
 "3": {
 "?DAT_142dba620@f4m_141dd7600@@3T__m128@@A": "__xmm@477fff00477fff00477fff00477fff00",
-"?getEnabledFunctions@hknpBackfaceCollisionModifier@f4m_141dd75f0@@UEAAHXZ": "?getEnabledFunctions@hknpBackfaceCollisionModifier@@UEAAHXZ",
 "?hkMath_quadFabs@f4m_141dd7160@@YA?AT__m128i@@T2@@Z": "hkMath::quadFabs",
 "?hkMath_quadReciprocalSquareRoot@f4m_141dd7130@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
 "?hknpBackfaceCollisionModifier_CheckBackface@f4m_141dd7600@@YAIPEAE0_N@Z": "?CheckBackface@hknpBackfaceCollisionModifier@@SAIPEBUhknpCdBody@@AEBVhkVector4f@@_N@Z",

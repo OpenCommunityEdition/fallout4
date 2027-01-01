@@ -67,20 +67,6 @@ extern "C" Result_140d69810* ProcessObjectsCheck_ctor(Result_140d69810* self)
 }
 }   // namespace f4m_140d69810
 
-// @f4 0x140d698b0
-// ProcessObjectsCheck::~ProcessObjectsCheck   texturemanager.cpp:1557
-namespace f4m_140d698c0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsCheck_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
-        (*reinterpret_cast<void (***)(char*, uint32_t)>((value1 + 0x8)))[0]((value1 + 0x8), 1);
-    }
-}
-}   // namespace f4m_140d698c0
-
 // @f4 0x140d698d0
 // ProcessObjectsCheck::CheckFinished   texturemanager.cpp:1582
 namespace f4m_140d698e0 {
@@ -142,19 +128,6 @@ bool ProcessObjectsCheck::CheckFinished() {
 }
 }   // namespace f4m_140d698e0
 
-// @f4 0x140d69910
-// ProcessObjectsCheck::Run   texturemanager.cpp:1565
-namespace f4m_140d69920 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsCheck_Run(char* arg0)
-{
-    *reinterpret_cast<uint8_t*>((arg0 + 0x8)) = 0x1;
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = *reinterpret_cast<char**>(value1);
-    (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
-}
-}   // namespace f4m_140d69920
-
 // @f4 0x140d69930
 // ProcessObjectsCheck::Set   texturemanager.cpp:1571
 namespace f4m_140d69940 {
@@ -179,32 +152,6 @@ void NodeWrapper_SetValue(NodeWrapper* self, void* value)
     self->active = false;
 }
 }   // namespace f4m_140d69940
-
-// @f4 0x140d69950
-// ProcessObjectsCheck::QReady   texturemanager.cpp:1561
-namespace f4m_140d69960 {
-struct FUN_140d69960_Data
-{
-    uint8_t unk00[0x30];
-    void*   object; // 0x30
-};
-
-// Reasoned: whether not disabled (0x08) and the data (0x00) holds an object.
-struct FUN_140d69960_Ref
-{
-    bool ProcessObjectsCheck_QReady() const;
-
-    FUN_140d69960_Data* data;     // 0x00
-    bool                disabled; // 0x08
-};
-
-bool FUN_140d69960_Ref::ProcessObjectsCheck_QReady() const
-{
-    if (!disabled && data && data->object)
-        return true;
-    return false;
-}
-}   // namespace f4m_140d69960
 
 // @f4 0x140d69980
 // Main::EnableTextureUpdate   texturemanager.cpp:1326
@@ -793,37 +740,6 @@ int lambda_16a078ab()
 }
 }   // namespace f4m_140d6a200
 
-// @f4 0x140d6a220
-// TextureUpdateStage::Reset   texturemanager.cpp:1243
-namespace f4m_140d6a230 {
-struct Timer;
-
-// The periodic task's state.  src: reasoned name
-extern bool TextureUpdateStage_bBatchSubmitted;
-extern volatile uint32_t TextureUpdateStage_uiTextureBatchTag;
-extern Timer* TextureUpdateStage_pCurTextureBatch;
-extern uint32_t TextureUpdateStage_uiTextureBatchTagValue;
-extern uint32_t TextureUpdateStage_uiUpdateStageS;
-
-void BSTextureStreamer_ReleaseBatch(Timer* timer);
-void TextureUpdateStage_StartOver();
-void ResetAllToggles_f();
-
-// Restarts the periodic task when it is idle or has run out, then runs the update steps.
-void TextureUpdateStage_Reset()
-{
-    if (!TextureUpdateStage_bBatchSubmitted || TextureUpdateStage_uiTextureBatchTag >= TextureUpdateStage_uiTextureBatchTagValue) {
-        BSTextureStreamer_ReleaseBatch(TextureUpdateStage_pCurTextureBatch);
-        TextureUpdateStage_uiTextureBatchTag = 0;
-        TextureUpdateStage_uiTextureBatchTagValue = TextureUpdateStage_uiTextureBatchTag;
-        TextureUpdateStage_bBatchSubmitted = false;
-    }
-    TextureUpdateStage_StartOver();
-    ResetAllToggles_f();
-    TextureUpdateStage_uiUpdateStageS = 0;
-}
-}   // namespace f4m_140d6a230
-
 // @f4 0x140d6a3f0
 // TextureUpdateStage::WaitBatch   texturemanager.cpp:1226
 namespace f4m_140d6a400 {
@@ -1120,122 +1036,6 @@ int lambda_a5847fce_op_call(Target** slot)
     return 1;
 }
 }   // namespace f4m_140d6a7a0
-
-// @f4 0x140d6a7c0
-// <lambda_3a5b564d10b33a6bd4c3af0f24a959de>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d6a7d0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3a5b564d_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d6a7d0
-
-// @f4 0x140d6a840
-// <lambda_6826966675712269716c34eee5654ac1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d6a850 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_68269666_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d6a850
-
-// @f4 0x140d6a8d0
-// <lambda_a0ba410c8a59429abaeca7fb1dfedf07>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d6a8e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_a0ba410c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140d6a8e0
-
-// @f4 0x140d6a8f0
-// <lambda_a0ba410c8a59429abaeca7fb1dfedf07>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d6a900 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_a0ba410c(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140d6a900
-
-// @f4 0x140d6a940
-// <lambda_ee346209e5ded71fb15c53612a04f7ff>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d6a950 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140d6a950 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140d6a950 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140d6a950* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140d6a950* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_ee346209_op_call(void* context, Entry140d6a950** item)
-{
-    EntryManager140d6a950* manager = DAT_1438ccfd0;
-    Entry140d6a950* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140d6a950
-
-// @f4 0x140d6a990
-// <lambda_ee346209e5ded71fb15c53612a04f7ff>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d6a9a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ee346209(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d6a9a0
 
 // @f4 0x140d6ab00
 // BSTArray<NiPointer<BSTempEffect>,BSTArrayHeapAllocator>::ForEach<`ProcessObjectsDecals::Run'::`2'::DoDecal>   bstarray.h:712
@@ -2391,27 +2191,6 @@ ArchiveCacheEvent_140d6bdb0* BSTSingletonSDMOpStaticBuffer_Create()
 }
 }   // namespace f4m_140d6bdb0
 
-// @f4 0x140d6be00
-// TextureUpdateStage::DestroyTextureModifyBatchForce   texturemanager.cpp:239
-namespace f4m_140d6be10 {
-// Destroys the singleton at TextureUpdateStage_pTextureBatchForce (virtual deleting destructor) and clears the pointer.
-
-class Singleton140d6be10
-{
-public:
-	virtual void* DeleteThis(uint32_t a_flags);
-};
-
-extern Singleton140d6be10* TextureUpdateStage_pTextureBatchForce;
-
-void TextureUpdateStage_DestroyTextureModifyBatchForce()
-{
-	if (TextureUpdateStage_pTextureBatchForce)
-		TextureUpdateStage_pTextureBatchForce->DeleteThis(1);
-	TextureUpdateStage_pTextureBatchForce = 0;
-}
-}   // namespace f4m_140d6be10
-
 // @f4 0x140d6be40
 // TextureUpdateStage::DetermineDegradeParameters   texturemanager.cpp:357
 namespace f4m_140d6be50 {
@@ -2467,20 +2246,6 @@ void TextureUpdateStage_DetermineDegradeParameters()
 }
 }   // namespace f4m_140d6be50
 
-// @f4 0x140d6be80
-// TextureUpdateStage::EndBatch   texturemanager.cpp:214
-namespace f4m_140d6be90 {
-extern uint8_t TextureUpdateStage_bBatchSubmitted;
-extern void* TextureUpdateStage_pCurTextureBatch;
-
-uint8_t BSTextureStreamer_SubmitBatch(void*);
-
-void TextureUpdateStage_EndBatch()
-{
-    TextureUpdateStage_bBatchSubmitted |= BSTextureStreamer_SubmitBatch(TextureUpdateStage_pCurTextureBatch);
-}
-}   // namespace f4m_140d6be90
-
 // @f4 0x140d6bf00
 // BSTSingletonSDM<`anonymous namespace'::ArchiveCacheEvent,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_140d6bf10 {
@@ -2527,60 +2292,6 @@ extern "C" void BSTSingletonSDMBase_InitSDM()
     DAT_145ac66b0 = rbx;
 }
 }   // namespace f4m_140d6bf60
-
-// @f4 0x140d6bfc0
-// BSTSingletonSDM<`anonymous namespace'::ArchiveCacheEvent,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d6bfd0 {
-// `anonymous_namespace'::ArchiveCacheEvent: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_ArchiveCacheEvent {
-public:
-    virtual ~Anonymous_namespace_ArchiveCacheEvent();
-};
-
-extern Anonymous_namespace_ArchiveCacheEvent* g_145ac66b0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<`anonymous_namespace'::ArchiveCacheEvent,BSTSingletonSDMOpStaticBuffer>
-struct Anonymous_namespace_ArchiveCacheEventSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_ArchiveCacheEventSDM::KillSDM()
-{
-    if (g_145ac66b0) {
-        g_145ac66b0->~Anonymous_namespace_ArchiveCacheEvent();
-        g_145ac66b0 = nullptr;
-    }
-}
-}   // namespace f4m_140d6bfd0
-
-// @f4 0x140d6bff0
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::ArchiveCacheEvent,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::ArchiveCacheEvent> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d6c000 {
-// `anonymous_namespace'::ArchiveCacheEvent: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_ArchiveCacheEvent {
-public:
-    virtual ~Anonymous_namespace_ArchiveCacheEvent();
-};
-
-extern Anonymous_namespace_ArchiveCacheEvent* g_145ac66b0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::ArchiveCacheEvent,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::ArchiveCacheEvent>>>
-struct Anonymous_namespace_ArchiveCacheEventSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_ArchiveCacheEventSDMBase::KillSDM()
-{
-    if (g_145ac66b0) {
-        g_145ac66b0->~Anonymous_namespace_ArchiveCacheEvent();
-        g_145ac66b0 = nullptr;
-    }
-}
-}   // namespace f4m_140d6c000
 
 // @f4 0x140d6c060
 // `anonymous namespace'::ArchiveCacheEvent::ProcessEvent   texturemanager.cpp:1288
@@ -2701,24 +2412,6 @@ int CellDetachWatcher140d6c100::ProcessEvent(const CellDetachEvent140d6c100& eve
     return 0;
 }
 }   // namespace f4m_140d6c100
-
-// @f4 0x140d6c490
-// TextureUpdateStage::ResetBatch   texturemanager.cpp:268
-namespace f4m_140d6c4a0 {
-extern "C" void* TextureUpdateStage_pCurTextureBatch;
-extern "C" void BSTextureStreamer_ReleaseBatch(void* p);
-extern "C" volatile uint32_t TextureUpdateStage_uiTextureBatchTag;
-extern "C" uint32_t TextureUpdateStage_uiTextureBatchTagValue;
-extern "C" volatile uint8_t TextureUpdateStage_bBatchSubmitted;
-
-void TextureUpdateStage_ResetBatch()
-{
-    BSTextureStreamer_ReleaseBatch(TextureUpdateStage_pCurTextureBatch);
-    TextureUpdateStage_uiTextureBatchTag = 0;
-    TextureUpdateStage_uiTextureBatchTagValue = TextureUpdateStage_uiTextureBatchTag;
-    TextureUpdateStage_bBatchSubmitted = 0;
-}
-}   // namespace f4m_140d6c4a0
 
 // @f4 0x140d6c4d0
 // ProcessObjects::ResetFrame   texturemanager.cpp:750
@@ -3391,21 +3084,6 @@ bool TextureUpdateStage::TestBatch() {
 }
 }   // namespace f4m_140d6d0b0
 
-// @f4 0x140d6d100
-// TextureUpdateStage::TryAddToBatch   texturemanager.cpp:265
-namespace f4m_140d6d110 {
-extern unsigned char TextureUpdateStage_uiTextureBatchTag[];
-extern void* TextureUpdateStage_pCurTextureBatch;
-extern unsigned char TextureUpdateStage_uiTextureBatchTagValue[];
-
-void BSTextureStreamer_TryAddToBatch(void*, void*, void*, void*, uint32_t);
-
-void TextureUpdateStage_TryAddToBatch(void* object, uint32_t value)
-{
-    BSTextureStreamer_TryAddToBatch(TextureUpdateStage_pCurTextureBatch, object, TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, value);
-}
-}   // namespace f4m_140d6d110
-
 // @f4 0x140d6d2d0
 // ProcessObjects::Update   texturemanager.cpp:490
 namespace f4m_140d6d2e0 {
@@ -3694,32 +3372,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142aa4550
 
-// @f4 0x142aa4560
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142aa4570 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142aa4570
-
-// @f4 0x142aa4570
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142aa4580 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142aa4580
-
 // @f4 0x142aa4580
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142aa4590 {
@@ -3831,18 +3483,6 @@ void init_DetachedCellIDA()
     atexit_f(destroy_DetachedCellIDA);
 }
 }   // namespace f4m_142aa46c0
-
-// @f4 0x142aa4700
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142aa4710 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142aa4710
 
 // @f4 0x142aa4710
 // `anonymous namespace'::`dynamic initializer for 'TextureUpdateInProgress''   texturemanager.cpp:120
@@ -3967,87 +3607,6 @@ int RegisterExitDestructor_ProcessObjectsLOD()
 }
 }   // namespace f4m_142aa47a0
 
-// @f4 0x142aa4860
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aa4870 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa4870
-
-// @f4 0x142aa4880
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142aa4890 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa4890
-
-// @f4 0x142aa48a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142aa48b0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142aa48b0
-
-// @f4 0x142aa48c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142aa48d0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142aa48d0
-
-// @f4 0x142aa4b40
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aa4b50 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ac6694;
-extern float DAT_145ac6698;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ac6694 = fBS2HkScaleSC_f;
-	DAT_145ac6698 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aa4b50
-
-// @f4 0x142aa4b70
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aa4b80 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ac6684;
-extern float DAT_145ac6688;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ac6684 = fHk2BSScaleSC;
-	DAT_145ac6688 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa4b80
-
 // @f4 0x142bdcb10
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bdcb20 {
@@ -4077,26 +3636,6 @@ void DestroyNiPtrArray_142bdcb20() {
     }
 }
 }   // namespace f4m_142bdcb20
-
-// @f4 0x142bdcb80
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bdcb90 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bdcb90
-
-// @f4 0x142bdcb90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bdcba0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bdcba0
 
 // @f4 0x142bdcba0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

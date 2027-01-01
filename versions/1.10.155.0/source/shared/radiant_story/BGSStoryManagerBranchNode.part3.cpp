@@ -159,44 +159,6 @@ bool BGSStoryManagerBranchNode::RemoveChild(BGSStoryManagerNodeBase* apChild, bo
 }
 }   // namespace f4m_1407f12a0
 
-// @f4 0x1407f1390
-// BGSStoryManagerBranchNode::ClearData   bgsstorymanagerbranchnode.cpp:82
-namespace f4m_1407f13a0 {
-void BGSStoryManagerNodeBase_ClearData();
-
-void BGSStoryManagerBranchNode_ClearData(void)
-{
-    BGSStoryManagerNodeBase_ClearData();
-    return;
-}
-}   // namespace f4m_1407f13a0
-
-// @f4 0x1407f13a0
-// BGSStoryManagerBranchNode::InitItemImpl   bgsstorymanagerbranchnode.cpp:144
-namespace f4m_1407f13b0 {
-void TESForm_SetInitialized(void*, unsigned char);
-void BGSStoryManagerNodeBase_InitItemImpl(void*);
-
-void BGSStoryManagerBranchNode_InitItemImpl(void* apArg1)
-{
-    BGSStoryManagerNodeBase_InitItemImpl(apArg1);
-    TESForm_SetInitialized(apArg1, 1);
-}
-}   // namespace f4m_1407f13b0
-
-// @f4 0x1407f13d0
-// BGSStoryManagerBranchNode::AcceptVisitor   bgsstorymanagerbranchnode.cpp:138
-namespace f4m_1407f13e0 {
-struct VirtualObject {
-  virtual void Unknown00();
-  virtual void Unknown08(void *value);
-};
-
-void BGSStoryManagerBranchNode_AcceptVisitor(void *value, VirtualObject *object) {
-  object->Unknown08(value);
-}
-}   // namespace f4m_1407f13e0
-
 // @f4 0x1407f13f0
 // BGSStoryManagerBranchNode::GetQuestsStarted   bgsstorymanagerbranchnode.cpp:152
 namespace f4m_1407f1400 {

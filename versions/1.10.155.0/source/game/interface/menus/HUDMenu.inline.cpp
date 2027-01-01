@@ -9,9 +9,14 @@ struct __declspec(dllexport) RequestHUDModesEvent;
 class __declspec(dllexport) NiColor;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) TESWeather;
 
 #include <memory>
 #include <xmemory0>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -21,12 +26,20 @@ class __declspec(dllexport) PlayerCharacter;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudactionpointmeter.h"
@@ -56,9 +69,15 @@ class __declspec(dllexport) PlayerCharacter;
 #include "game/interface/interface3drenderer.h"
 #include "game/interface/menus/hudflashobjects.h"
 #include "game/interface/menus/hudmenu.h"
+#include "game/interface/menus/hudmenu.local.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/world/tesweather.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDComponentBase *>(HUDComponentBase *);
 template void HUDMenu::AddHUDObject<DirectionalHitIndicators>(char const *);
@@ -220,6 +239,8 @@ template BSTValueRequestEvent<PipboyLightEvent>::BSTValueRequestEvent(BSTValueEv
 template BSTGlobalEvent::EventSource<PowerArmorLightData>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<RequestHUDModesEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
+template TMenuFactory<HUDMenu, g_pHUDMenuNameA>::TMenuFactory(void (*)());
+template TMenuFactory<PowerArmorHUDMenu, g_pPowerArmorHUDMenuNameA>::TMenuFactory(void (*)());
 template std::_Unique_ptr_base<HUDComponentBase, std::default_delete<HUDComponentBase>, 1>::_Unique_ptr_base(HUDComponentBase *);
 template std::_Unique_ptr_base<HUDComponentBase, std::default_delete<HUDComponentBase>, 1>::_Unique_ptr_base(HUDComponentBase *, std::default_delete<HUDComponentBase>);
 template std::default_delete<HUDComponentBase>::default_delete();
@@ -374,6 +395,8 @@ template void BSTArray<BSTEventSink<RequestHUDModesEvent> *, BSTArrayHeapAllocat
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>, BSTSmallArrayHeapAllocator<256>>::Clear(bool);
 template PowerArmorGeometry * BSTSingletonSDMOpStaticBuffer<PowerArmorGeometry>::Create();
+template IMenu * TMenuFactory<HUDMenu, g_pHUDMenuNameA>::CreateMenu(UIMessage const &);
+template IMenu * TMenuFactory<PowerArmorHUDMenu, g_pPowerArmorHUDMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PowerArmorLightData>>::Destroy(BSTGlobalEvent::EventSource<PowerArmorLightData> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<RequestHUDModesEvent>>::Destroy(BSTGlobalEvent::EventSource<RequestHUDModesEvent> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>> *);

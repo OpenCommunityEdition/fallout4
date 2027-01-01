@@ -1,17 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PapyrusOverlay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) GameVM;
+#endif
+
+#ifdef BETAVERSION
 #include <functional>
 #include <xmemory0>
 #include <xtr1common>
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bscore/bstscattertable.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptevents.h"
 #include "game/script/bgsgamescriptevents.h"
+#include "game/script/bgsgamevm.h"
 #endif
 
 #ifdef BETAVERSION

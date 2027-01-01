@@ -272,24 +272,6 @@ Object* Workshop_CheckBuildRadiusCollector_ctor(Object* apArg1, void* apArg2, vo
 }
 }   // namespace f4m_140235ba0
 
-// @f4 0x140235c80
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned i   bstscattertable.h:851
-namespace f4m_140235c90 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTScatterTableBase_ConstIterator_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140235c90
-
 // @f4 0x140235c90
 // BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR *,BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPoli   bstscattertable.h:851
 namespace f4m_140235ca0 {
@@ -307,24 +289,6 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_2(PairB220* self, void* first, 
     return self;
 }
 }   // namespace f4m_140235ca0
-
-// @f4 0x140235ca0
-// BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection,PowerUtils::GridConnection,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>,BSTScatterTableHeapAll   bstscattertable.h:851
-namespace f4m_140235cb0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTScatterTableBase_ConstIterator_ctor_3(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140235cb0
 
 // @f4 0x140235cb0
 // Workshop::DeletedItemInfo::DeletedItemInfo   workshop.h:329
@@ -387,17 +351,6 @@ Object_140235cf0* Object_140235cf0::Workshop_FindMagnetismRefrenceAlongLook_ctor
     return this;
 }
 }   // namespace f4m_140235cf0
-
-// @f4 0x140235cf0
-// SplineUtils::FindOtherEndpointFunc::FindOtherEndpointFunc   workshop.cpp:1472
-namespace f4m_140235d00 {
-extern uint32_t BSUntypedPointerHandle_hNull;
-struct DefaultedRecord { uint32_t identifier; uint32_t value; uint32_t flags; };
-DefaultedRecord *SplineUtils_FindOtherEndpointFunc_ctor(DefaultedRecord *record, const uint32_t *identifier) {
-  record->identifier = *identifier; record->value = BSUntypedPointerHandle_hNull; uint32_t *f = &record->flags; *f = 0;
-  return record;
-}
-}   // namespace f4m_140235d00
 
 // @f4 0x140235d10
 // Workshop::ForwardCastCollector::ForwardCastCollector   workshop.cpp:10311
@@ -493,33 +446,6 @@ ForwardCastCollector_140235d20* ForwardCastCollector_140235d20::Workshop_Forward
     return this;
 }
 }   // namespace f4m_140235d20
-
-// @f4 0x140235e00
-// SplineUtils::GatherDirectlyConnectedSplines::GatherDirectlyConnectedSplines   workshop.cpp:1644
-namespace f4m_140235e10 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140235e10 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls140235e10* SplineUtils_GatherDirectlyConnectedSplines_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-Cls140235e10* Cls140235e10::SplineUtils_GatherDirectlyConnectedSplines_ctor()
-{
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_140235e10
 
 // @f4 0x140235e70
 // Workshop::GroundInfo::GroundInfo   workshop.cpp:5412

@@ -496,24 +496,3 @@ void hkTrackerPointerMapLayoutHandler::getReferences(
 
 }
 }   // namespace f4m_141ac5710
-
-// @f4 0x141ac5b80
-// hkTrackerPointerMapLayoutHandler::getSize   hktrackerpointermaplayouthandler.cpp:189
-namespace f4m_141ac5b90 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void hkSubString_op_equals(void*, void*, const char*);
-
-int hkTrackerPointerMapLayoutHandler_getSize(void* apArg1, Object* apArg2)
-{
-    __int64 tmp;
-    hkSubString_op_equals(&apArg2->m8, &tmp, "hkPointerMultiMap");
-    return 0x10;
-}
-}   // namespace f4m_141ac5b90

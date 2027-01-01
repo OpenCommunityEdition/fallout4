@@ -4,7 +4,9 @@ class __declspec(dllexport) hkLocalFrameGroup;
 class __declspec(dllexport) hkSimpleLocalFrame;
 class __declspec(dllexport) hkLocalFrame;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/types/geometry/localframe/hklocalframe.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"

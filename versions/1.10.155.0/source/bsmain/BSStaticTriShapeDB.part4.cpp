@@ -65,28 +65,6 @@ Buffer_141c81480* BSStaticTriShapeDB_CpuBuffer_ctor_2(Buffer_141c81480* buffer, 
 }
 }   // namespace f4m_141c81480
 
-// @f4 0x141c814a0
-// BSStaticTriShapeDB::CpuBuffer::~CpuBuffer   bsstatictrishapedb.cpp:63
-namespace f4m_141c814b0 {
-struct Part;
-void BSStaticTriShapeDB_DecRef(Part* part);
-
-// An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
-    char unknown000[0x10];
-    Part* part;
-
-    void BSStaticTriShapeDB_CpuBuffer_dtor();
-};
-
-// Hands the part on when there is one.
-void Owner::BSStaticTriShapeDB_CpuBuffer_dtor()
-{
-    if (part)
-        BSStaticTriShapeDB_DecRef(part);
-}
-}   // namespace f4m_141c814b0
-
 // @f4 0x141c814c0
 // BSStaticTriShapeDB::CreateShape   bsstatictrishapedb.cpp:89
 namespace f4m_141c814d0 {
@@ -421,38 +399,6 @@ void BSStaticTriShapeDB_ShapeIDToResourceID(ResourceID& outID, const ShapeID& sh
     outID.uiDir = dir;
 }
 }   // namespace f4m_141c82370
-
-// @f4 0x141c82440
-// BSStaticTriShapeDB::RegisterPSGRegisteredEvent   bsstatictrishapedb.cpp:811
-namespace f4m_141c82450 {
-extern "C" {
-    extern uint64_t DAT_145c0c418;
-    extern void BSTEventSource_RegisterSink(void* rcx, void* rdx);
-}
-
-void BSStaticTriShapeDB_RegisterPSGRegisteredEvent(void* rcx, void* rdx) {
-    void* target_rcx = (void*)((uintptr_t)DAT_145c0c418 + 0x38);
-    void* target_rdx = rcx;
-
-    BSTEventSource_RegisterSink(target_rcx, target_rdx);
-}
-}   // namespace f4m_141c82450
-
-// @f4 0x141c82460
-// BSStaticTriShapeDB::UnregisterPSGRegisteredEvent   bsstatictrishapedb.cpp:817
-namespace f4m_141c82470 {
-extern "C" {
-    extern uint64_t DAT_145c0c418;
-    extern void BSTEventSource_UnregisterSink(void* rcx, void* rdx);
-}
-
-void BSStaticTriShapeDB_UnregisterPSGRegisteredEvent(void* rcx, void* rdx) {
-    void* target_rcx = (void*)((uintptr_t)DAT_145c0c418 + 0x38);
-    void* target_rdx = rcx;
-
-    BSTEventSource_UnregisterSink(target_rcx, target_rdx);
-}
-}   // namespace f4m_141c82470
 
 // @f4 0x141c82480
 // BSStaticTriShapeDB::QueuedHandles::QueuedHandles   bsstatictrishapedb.cpp:1100
@@ -2214,158 +2160,6 @@ void BSTBTreePolicy_ClearEachImpl_2(void* self, void* arg, bool freeNodes)
 }
 }   // namespace f4m_141c84e30
 
-// @f4 0x141c84e80
-// BSTBTreePolicy<BSSHA1::Value,BSStaticTriShapeDB::Builder::DataList,BSStaticTriShapeDB::Builder::BTEntry,BSTObjectArenaHeapAlloc,1024,0>::ClearNode<BSTBTreePolicy<BSSHA1::Value,BSStaticTriShapeDB::Buil   bstbtree.h:1145
-namespace f4m_141c84e90 {
-struct TreeNode
-{
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
-    uint64_t unk2C8;
-    uint64_t unk2D0;
-    uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    TreeNode* children[21];
-    uint32_t count;
-};
-
-struct NodePool
-{
-    uint32_t unk00;
-    uint32_t used;
-    uint64_t unk08;
-    TreeNode* freeList;
-};
-
-void BSTObjectArenaHeapAlloc_Deallocate(NodePool* pool, TreeNode* node);
-
-void BSTBTreePolicy_ClearNode_2(NodePool* pool, TreeNode** slot, void* context, bool release)
-{
-    TreeNode* node = *slot;
-    if (node)
-    {
-        uint32_t n = node->count;
-        if (n)
-        {
-            TreeNode** child = node->children;
-            do
-            {
-                BSTBTreePolicy_ClearNode_2(pool, child, context, release);
-                ++child;
-                --n;
-            } while (n);
-            BSTBTreePolicy_ClearNode_2(pool, child, context, release);
-        }
-        if (release)
-        {
-            BSTObjectArenaHeapAlloc_Deallocate(pool, node);
-            pool->used -= 0x14;
-        }
-        else
-        {
-            node->children[0] = pool->freeList;
-            node->count = 0;
-            pool->freeList = node;
-        }
-    }
-    *slot = 0;
-}
-}   // namespace f4m_141c84e90
-
 // @f4 0x141c84f70
 // BSTBTreePolicy<BSSHA1::Value,BSStaticTriShapeDB::Builder::DataList,BSStaticTriShapeDB::Builder::BTEntry,BSTObjectArenaHeapAlloc,1024,0>::ClearNode<<lambda_c0639b6db06706aab3c629ef54d54887> >   bstbtree.h:1145
 namespace f4m_141c84f80 {
@@ -3451,76 +3245,6 @@ extern "C" FUN_141c86ba0_Struct* Builder_BTEntry_ctor(FUN_141c86ba0_Struct* self
 }
 }   // namespace f4m_141c86ba0
 
-// @f4 0x141c86bf0
-// BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs::CArgs   bsresourceentrydb.h:436
-namespace f4m_141c86c00 {
-extern "C" void BSFixedString_ctor(void* self);
-
-struct Src_141c86c00 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint8_t unk14;
-};
-
-struct Dst_141c86c00 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15[3];
-    uint64_t unk18;
-};
-
-extern "C" Dst_141c86c00* EntryDBTraits_CArgs_ctor(Dst_141c86c00* self, Src_141c86c00* src, Src_141c86c00* src2)
-{
-    self->unk00 = src2->unk00;
-    self->unk08 = src2->unk08;
-    self->unk0c = src2->unk0c;
-    self->unk10 = src2->unk10;
-    self->unk14 = src2->unk14;
-    BSFixedString_ctor(&self->unk18);
-    return self;
-}
-}   // namespace f4m_141c86c00
-
-// @f4 0x141c86c30
-// BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs::CArgs   bsresourceentrydb.h:440
-namespace f4m_141c86c40 {
-// A counted pointer to a shared object; it is declared and defined in the unit.
-struct RefPtr;
-
-// The shape of the counted pointer's assignment routine.
-typedef void RefAssignFn(RefPtr* self, const RefPtr* rhs);
-extern RefAssignFn BSFixedString_ctor;
-
-// The payload of a shared record: a small POD head followed by a counted
-// pointer to the shared body.
-struct SharedRecord {
-    int64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint8_t unk14;
-    void* unk18;
-};
-
-// Copy assignment: the POD head is copied field by field and the counted
-// pointer at 0x18 is assigned.
-SharedRecord* EntryDBTraits_CArgs_ctor_2(SharedRecord* self, const SharedRecord* rhs)
-{
-    self->unk00 = rhs->unk00;
-    self->unk08 = rhs->unk08;
-    self->unk0c = rhs->unk0c;
-    self->unk10 = rhs->unk10;
-    self->unk14 = rhs->unk14;
-    BSFixedString_ctor((RefPtr*)&self->unk18, (const RefPtr*)&rhs->unk18);
-    return self;
-}
-}   // namespace f4m_141c86c40
-
 // @f4 0x141c86e60
 // BSStaticTriShapeDB::Index::Entry::Entry   bsstatictrishapedb.cpp:224
 namespace f4m_141c86e70 {
@@ -3622,33 +3346,6 @@ Destination_141c86ee0* Index_Entry_ctor_2(Destination_141c86ee0* self, Source_14
     return self;
 }
 }   // namespace f4m_141c86ee0
-
-// @f4 0x141c86f30
-// BSStaticTriShapeDB::Index::Entry::Entry   bsstatictrishapedb.cpp:215
-namespace f4m_141c86f40 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10_141c86f40(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    return fields;
-}
-}   // namespace f4m_141c86f40
-
-// @f4 0x141c86f40
-// BSTBTreePolicy<BSSHA1::Value,BSStaticTriShapeDB::Builder::DataList,BSStaticTriShapeDB::Builder::BTEntry,BSTObjectArenaHeapAlloc,1024,0>::EntryAccum::EntryAccum   bstbtree.h:135
-namespace f4m_141c86f50 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20And28(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    return fields;
-}
-}   // namespace f4m_141c86f50
 
 // @f4 0x141c87000
 // BSStaticTriShapeDB::Index::Index   bsstatictrishapedb.cpp:311
@@ -3778,18 +3475,6 @@ __int64 BSStaticTriShapeDB_Manager_ctor(__int64 a0)
     return (__int64)(v1125);
 }
 }   // namespace f4m_141c870b0
-
-// @f4 0x141c871e0
-// BSStaticTriShapeDB::Index::Pager::Pager   bsstatictrishapedb.cpp:286
-namespace f4m_141c871f0 {
-void BSBTreeFile_MemoryPager_ctor(void*, void*, int);
-
-void* Index_Pager_ctor(void* apArg1, void* apArg2)
-{
-    BSBTreeFile_MemoryPager_ctor(apArg1, apArg2, 0x1000);
-    return apArg1;
-}
-}   // namespace f4m_141c871f0
 
 // @f4 0x141c87200
 // BSStaticTriShapeDB::Reader::Reader   bsstatictrishapedb.cpp:425
@@ -4018,60 +3703,6 @@ LockedWork* LockedWork::BSStaticTriShapeDB_Writer_ctor()
     return this;
 }
 }   // namespace f4m_141c872b0
-
-// @f4 0x141c873f0
-// BSTBTreePolicy<BSSHA1::Value,BSStaticTriShapeDB::Builder::DataList,BSStaticTriShapeDB::Builder::BTEntry,BSTObjectArenaHeapAlloc,1024,0>::~BSTBTreePolicy<BSSHA1::Value,BSStaticTriShapeDB::Builder::Data   bstbtree.h:237
-namespace f4m_141c87400 {
-extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void*, void*);
-extern "C" void BSTBTreePolicy_ClearNode_2(void*, void**, void*, bool);
-
-struct Node
-{
-    uint8_t pad0[0x320];
-    void* child[21];
-    uint32_t count;
-};
-
-struct Tree
-{
-    uint32_t uiActiveEntry;
-    uint32_t uiAllocatedSize;
-    Node* pRoot;
-    Node* pAvailNodes;
-};
-
-void BSTBTreePolicy_dtor(Tree* thisPtr)
-{
-    Node* root = thisPtr->pRoot;
-    if (root != 0)
-    {
-        uint32_t count = root->count;
-        if (count != 0)
-        {
-            void** child = &root->child[0];
-            uint32_t out;
-            do
-            {
-                BSTBTreePolicy_ClearNode_2(thisPtr, child, &out, true);
-                child = (void**)((uint8_t*)child + 8);
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_2(thisPtr, child, &out, true);
-        }
-        BSTObjectArenaHeapAlloc_Deallocate(thisPtr, root);
-        thisPtr->uiAllocatedSize = thisPtr->uiAllocatedSize - 0x14;
-    }
-    (&thisPtr->pRoot)[0] = 0;
-    Node* avail = thisPtr->pAvailNodes;
-    while (avail != 0)
-    {
-        Node* current = avail;
-        avail = (Node*)current->child[0];
-        BSTObjectArenaHeapAlloc_Deallocate(thisPtr, current);
-    }
-    thisPtr->uiActiveEntry = 0;
-}
-}   // namespace f4m_141c87400
 
 // @f4 0x141c874a0
 // BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::~BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>
@@ -5055,19 +4686,6 @@ bool BSStaticTriShapeDB::Index::CursorGetAt(CursorWithEntry& arCursor) const
 }
 }   // namespace f4m_141c89990
 
-// @f4 0x141c89ad0
-// BSStaticTriShapeDB::Index::CursorInsert   bsstatictrishapedb.cpp:340
-namespace f4m_141c89ae0 {
-extern "C" bool BSBTreeFile_BPTree_CursorGoto(void* self);
-extern "C" void BSBTreeFile_BPTree_CursorInsertAt(void* self, void* a, void* b, void* c, uint8_t flag);
-
-extern "C" void BSStaticTriShapeDB_Index_CursorInsert(void* self, void* a, void* b)
-{
-    uint8_t flag = static_cast<uint8_t>(BSBTreeFile_BPTree_CursorGoto(self));
-    BSBTreeFile_BPTree_CursorInsertAt(self, a, b, reinterpret_cast<uint8_t*>(a) + 0x40, flag);
-}
-}   // namespace f4m_141c89ae0
-
 // @f4 0x141c89b20
 // BSBTreeFile::BPTree<BSStaticTriShapeDB::Index::Pager,BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry,BSResource::ID,4096>,3>::CursorInsertAt   bstbtreefile.h:1012
 namespace f4m_141c89b30 {
@@ -5193,30 +4811,6 @@ template<> bool TriShapeTree::CursorInsertAt(Cursor& arCursor, const TriShapeEnt
     return inserted;
 }
 }   // namespace f4m_141c89b30
-
-// @f4 0x141c89c80
-// BSStaticTriShapeDB::Index::CursorInsertAt   bsstatictrishapedb.cpp:334
-namespace f4m_141c89c90 {
-struct Arg1;
-
-struct Member40_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x40];
-	Member40_Arg1 k40;
-};
-
-void BSBTreeFile_BPTree_CursorInsertAt(unsigned __int64, Arg1*, unsigned __int64, void*, unsigned char);
-
-void BSStaticTriShapeDB_Index_CursorInsertAt(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
-{
-	BSBTreeFile_BPTree_CursorInsertAt(auiArg0, apArg1, auiArg2, &apArg1->k40, (unsigned char)((unsigned char)auiArg3));
-}
-}   // namespace f4m_141c89c90
 
 // @f4 0x141c89ca0
 // BSBTreeFile::BPTree<BSStaticTriShapeDB::Index::Pager,BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry,BSResource::ID,4096>,3>::CursorInsertSplitNonRoot   bstbtreefile.h:1339
@@ -5431,24 +5025,6 @@ bool StaticTriTree::CursorInsertSplitNonRoot(Cursor& arCursor, LeafNode* apLeaf,
 }
 }   // namespace f4m_141c89cb0
 
-// @f4 0x141c8a200
-// BSStaticTriShapeDB::CsgStream::DoClone   bsstatictrishapedb.cpp:680
-namespace f4m_141c8a210 {
-// Does nothing (an empty override or callback).
-void BSStaticTriShapeDB_CsgStream_DoClone()
-{
-}
-}   // namespace f4m_141c8a210
-
-// @f4 0x141c8a210
-// BSStaticTriShapeDB::CsgStream::DoClose   bsstatictrishapedb.cpp:675
-namespace f4m_141c8a220 {
-// Does nothing (an empty override or callback).
-void BSStaticTriShapeDB_CsgStream_DoClose()
-{
-}
-}   // namespace f4m_141c8a220
-
 // @f4 0x141c8a240
 // BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>,2>::DoGetBusyHandleCount   bsqueuedresourcecollection.h:234
 namespace f4m_141c8a250 {
@@ -5560,15 +5136,6 @@ struct Obj {
 
 void BSStaticTriShapeDB_CsgStream_DoGetName(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_141c8a2f0
-
-// @f4 0x141c8a330
-// BSStaticTriShapeDB::CsgStream::DoOpen   bsstatictrishapedb.cpp:517
-namespace f4m_141c8a340 {
-int BSStaticTriShapeDB_CsgStream_DoOpen()
-{
-    return 0;
-}
-}   // namespace f4m_141c8a340
 
 // @f4 0x141c8a340
 // BSStaticTriShapeDB::CsgStream::DoPrefetchAt   bsstatictrishapedb.cpp:660
@@ -5943,16 +5510,6 @@ int32_t BSStaticTriShapeDB_CsgStream_DoSeek(StandInStream* self, int64_t offset,
 }
 }   // namespace f4m_141c8a750
 
-// @f4 0x141c8a7a0
-// BSStaticTriShapeDB::CsgStream::DoWrite   bsstatictrishapedb.cpp:654
-namespace f4m_141c8a7b0 {
-// src: REASONED clears the output field and returns the constant result.
-uint32_t ClearQwordOutputAt0AndReturn8_141c8a7b0(const void*, const void*, const void*, uint64_t* output) {
-    output[0] = 0;
-    return 0x8;
-}
-}   // namespace f4m_141c8a7b0
-
 // @f4 0x141c8b450
 // BSStaticTriShapeDB::Index::OnClearRegistry   bsstatictrishapedb.cpp:368
 namespace f4m_141c8b460 {
@@ -6030,103 +5587,6 @@ void BSStaticTriShapeDB_Index_OnClearRegistry(IndexLayout* self)
     }
 }
 }   // namespace f4m_141c8b460
-
-// @f4 0x141c8ba90
-// BSStaticTriShapeDB::Manager::ProcessEvent   bsstatictrishapedb.cpp:407
-namespace f4m_141c8baa0 {
-struct Member10
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10 k10;
-};
-void BSStaticTriShapeDB_Index_OnClearRegistry(void* apThis);
-
-int BSStaticTriShapeDB_Manager_ProcessEvent(Object* apThis)
-{
-	BSStaticTriShapeDB_Index_OnClearRegistry(&apThis->k10);
-	return 0;
-}
-}   // namespace f4m_141c8baa0
-
-// @f4 0x141c8bd30
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> > >::QueueToStreamer   bsresourceentrydb.h:549
-namespace f4m_141c8bd40 {
-namespace BSResource {
-
-struct Entry_141c8bd40 {
-    uint32_t pad00[3];
-    uint32_t uiState;
-};
-
-struct BSFixedString_141c8bd40 {
-    const char* pData;
-};
-
-struct CArgs_141c8bd40 {
-    uint64_t f0;
-    uint32_t f8;
-    uint32_t fc;
-    uint32_t f10;
-    uint8_t f14;
-    BSFixedString_141c8bd40 str;
-};
-
-} // namespace BSResource
-
-extern "C" {
-BSResource::BSFixedString_141c8bd40* BSFixedString_ctor_4(BSResource::BSFixedString_141c8bd40* dst, const char* src);
-BSResource::BSFixedString_141c8bd40* BSFixedString_ctor(BSResource::BSFixedString_141c8bd40* dst, const BSResource::BSFixedString_141c8bd40* src);
-void BSFixedString_dtor(BSResource::BSFixedString_141c8bd40* str);
-bool BSResource_Streamer_Request(void* streamer, BSResource::Entry_141c8bd40* entry, uint32_t prio, const BSResource::CArgs_141c8bd40* args);
-bool BSResource_EntryDBBase_PopIfSameOrBetter(void* db, uint32_t prio, bool flag);
-void BSResource_EntryDBBase_LoadEntryFromQueue(void* db, BSResource::Entry_141c8bd40* entry, const BSResource::CArgs_141c8bd40* args, uint32_t flag);
-}
-
-namespace BSResource {
-
-struct EntryDBBase_141c8bd40 {
-    uint8_t pad0[0x100];
-    uint8_t kStreamer[8];
-
-    uint32_t QueueToStreamer(const char* apPath, Entry_141c8bd40* apEntry, uint32_t auiPriority, const CArgs_141c8bd40& arArgs);
-};
-
-// Queues a resource entry to the streamer or loads it synchronously if the streamer queue is full.
-// src: PC_PDB_2019 0x141c8bd40
-uint32_t EntryDBBase_141c8bd40::QueueToStreamer(const char* apPath, Entry_141c8bd40* apEntry, uint32_t auiPriority, const CArgs_141c8bd40& arArgs) {
-    BSFixedString_141c8bd40 tmp;
-    BSFixedString_141c8bd40* pTmp = BSFixedString_ctor_4(&tmp, apPath);
-
-    CArgs_141c8bd40 local;
-    local.f0 = arArgs.f0;
-    local.f8 = arArgs.f8;
-    local.fc = arArgs.fc;
-    local.f10 = arArgs.f10;
-    local.f14 = arArgs.f14;
-    BSFixedString_ctor(&local.str, pTmp);
-    BSFixedString_dtor(&tmp);
-
-    uint32_t minPrio = auiPriority ? (auiPriority - 1) : 0;
-    uint32_t res = 6;
-    while (!BSResource_Streamer_Request(kStreamer, apEntry, auiPriority, &local)) {
-        if (!BSResource_EntryDBBase_PopIfSameOrBetter(this, minPrio, true)) {
-            BSResource_EntryDBBase_LoadEntryFromQueue(this, apEntry, &local, 0);
-            res = ((apEntry->uiState & 0x70000000u) != 0x30000000u) ? 1u : 0u;
-            break;
-        }
-    }
-
-    BSFixedString_dtor(&local.str);
-    return res;
-}
-
-} // namespace BSResource
-}   // namespace f4m_141c8bd40
 
 // @f4 0x141c8c170
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs,B   bsresourceentrycache.h:881
@@ -6680,50 +6140,6 @@ bool BSBTreeFile_PGFSEDL_TryReplaceAt(Object_141c8d2b0* table, Object_141c8d2b0*
     return true;
 }
 }   // namespace f4m_141c8d2b0
-
-// @f4 0x141c8d5f0
-// BSStaticTriShapeDB::CsgStream::zscrapAllocate   bsstatictrishapedb.cpp:459
-namespace f4m_141c8d600 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void ScrapHeap_Allocate(void*, uint32_t, uint32_t);
-
-void BSStaticTriShapeDB_CsgStream_zscrapAllocate(void*, uint32_t value2, uint32_t value3)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(DAT_1438cc980), value2 * value3, 8);
-}
-}   // namespace f4m_141c8d600
-
-// @f4 0x141c8d650
-// BSStaticTriShapeDB::CsgStream::zscrapDeallocate   bsstatictrishapedb.cpp:467
-namespace f4m_141c8d660 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-class ScrapAllocator;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
-
-void BSStaticTriShapeDB_CsgStream_zscrapDeallocate(ScrapAllocator*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    ScrapHeap_Deallocate(heap, block);
-}
-}   // namespace f4m_141c8d660
 
 // @f4 0x142af4230
 // BSStaticTriShapeDB::`dynamic initializer for 'CExtC''   bsstatictrishapedb.cpp:41

@@ -37,15 +37,6 @@ void BSCoreMessage_UnregisterSink(Object* object)
 }
 }   // namespace f4m_141b15cd0
 
-// @f4 0x141b15d60
-// BSCoreMessage::DoWarning   bscoremessage.cpp:281
-namespace f4m_141b15d70 {
-// Does nothing (an empty override or callback).
-void BSCoreMessage_DoWarning()
-{
-}
-}   // namespace f4m_141b15d70
-
 // @f4 0x141b15d70
 // BSCoreMessage::Warning   bscoremessage.cpp:351
 namespace f4m_141b15d80 {
@@ -78,15 +69,6 @@ void BSCoreMessage_Assert_2(int a, int b, int c, ...)
 {
 }
 }   // namespace f4m_141b15de0
-
-// @f4 0x141b15de0
-// BSCoreMessage::DoAssert   bscoremessage.cpp:321
-namespace f4m_141b15df0 {
-// Does nothing (an empty override or callback).
-void BSCoreMessage_DoAssert()
-{
-}
-}   // namespace f4m_141b15df0
 
 // @f4 0x141b15df0
 // BSCoreMessage::Error   bscoremessage.cpp:433
@@ -145,53 +127,6 @@ void BSCoreMessage_Message(void* context, const char* format, ...)
 }
 }   // namespace f4m_141b15ec0
 
-// @f4 0x141b15ed0
-// BSCoreMessage::Command   bscoremessage.cpp:612
-namespace f4m_141b15ee0 {
-// Does nothing (an empty override or callback).
-void BSCoreMessage_Command()
-{
-}
-}   // namespace f4m_141b15ee0
-
-// @f4 0x141b15ee0
-// BSCoreMessage::SetWarningDisabled   bscoremessage.cpp:102
-namespace f4m_141b15ef0 {
-// A writable table of bytes, one per slot.
-extern unsigned char BSCoreMessage_bWarningDisabledA[];
-
-// Stores a_value in slot a_slot of the table.
-void BSCoreMessage_SetWarningDisabled(int a_slot, unsigned char a_value)
-{
-	BSCoreMessage_bWarningDisabledA[a_slot] = a_value;
-}
-}   // namespace f4m_141b15ef0
-
-// @f4 0x141b15f00
-// BSCoreMessage::QWarningDisabled   bscoremessage.cpp:107
-namespace f4m_141b15f10 {
-// A writable table of bytes, one per slot.
-extern unsigned char BSCoreMessage_bWarningDisabledA[];
-
-// Returns the byte in slot a_slot of the table.
-unsigned char BSCoreMessage_QWarningDisabled(int a_slot)
-{
-	return BSCoreMessage_bWarningDisabledA[a_slot];
-}
-}   // namespace f4m_141b15f10
-
-// @f4 0x141b15f20
-// BSCoreMessage::SetConvertNewlineMessages   bscoremessage.cpp:115
-namespace f4m_141b15f30 {
-extern uint8_t BSCoreMessage_bConvertMessageNewlines;
-
-// Sets the global value.
-void BSCoreMessage_SetConvertNewlineMessages(uint8_t value)
-{
-    BSCoreMessage_bConvertMessageNewlines = value;
-}
-}   // namespace f4m_141b15f30
-
 // @f4 0x141b15f30
 // BSCoreMessage::SetWarningContext   bscoremessage.cpp:633
 namespace f4m_141b15f40 {
@@ -215,17 +150,6 @@ unsigned int BSCoreMessage_QWarningContext()
     return BSCoreMessage_sCurrentWarningContext;
 }
 }   // namespace f4m_141b15f70
-
-// @f4 0x141b15f90
-// BSCoreMessage::GetWarningContextName   bscoremessage.cpp:650
-namespace f4m_141b15fa0 {
-extern void* BSCoreMessage_WarningContextStrings[];
-
-void* BSCoreMessage_GetWarningContextName(int32_t index)
-{
-    return BSCoreMessage_WarningContextStrings[index];
-}
-}   // namespace f4m_141b15fa0
 
 // @f4 0x141b15fb0
 // BSCoreMessage::GetWarningContextFromName   bscoremessage.cpp:249

@@ -255,52 +255,6 @@ Self* BSLimbIKModifier_ctor(Self* self, IntRef a2)
 }
 }   // namespace f4m_141f6ac70
 
-// @f4 0x141f6aca0
-// BSLimbIKModifier::activate   bslimbikmodifier.cpp:80
-namespace f4m_141f6acb0 {
-struct Obj {
-    char m_pad_0x0[0x5c];
-    int m_value;
-};
-
-void BSLimbIKModifier_activate(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_141f6acb0
-
-// @f4 0x141f6acb0
-// BSLimbIKModifier::deactivate   bslimbikmodifier.cpp:87
-namespace f4m_141f6acc0 {
-struct Obj {
-    char m_pad_0x0[0x70];
-    int m_value;
-};
-
-void BSLimbIKModifier_deactivate(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_141f6acc0
-
-// @f4 0x141f6acc0
-// BSLimbIKModifier::isValid   bslimbikmodifier.cpp:323
-namespace f4m_141f6acd0 {
-class BSLimbIKModifier;
-
-void hkStringPtr_printf(void* report, const char* message);
-
-// src: RTTI (slot 13 of BSLimbIKModifier's vtable); the function's name is not known. Validates the modifier: reports
-// a start bone (+0x60) or end bone (+0x62) without a valid index and answers false; true when both are set.
-bool BSLimbIKModifier_isValid(BSLimbIKModifier* object, void* unused, void* report)
-{
-    const char* bytes = reinterpret_cast<const char*>(object);
-    if (*reinterpret_cast<const int16_t*>(bytes + 0x60) == -1) {
-        hkStringPtr_printf(report, "The BSLimbIKModifier requires that the start bone has a valid index.");
-        return false;
-    }
-    if (*reinterpret_cast<const int16_t*>(bytes + 0x62) == -1) {
-        hkStringPtr_printf(report, "The BSLimbIKModifier requires that the end bone has a valid index.");
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141f6acd0
-
 // @f4 0x141f6ad10
 // BSLimbIKModifier::cloneNode   bslimbikmodifier.cpp:97
 namespace f4m_141f6ad20 {
@@ -326,47 +280,6 @@ void* AllocAndConstruct_141f6ad20(void* arg) {
     return mem ? BSLimbIKModifier_ctor_2(mem, arg) : 0;
 }
 }   // namespace f4m_141f6ad20
-
-// @f4 0x141f6ad60
-// BSLimbIKModifier::update   bslimbikmodifier.cpp:105
-namespace f4m_141f6ad70 {
-struct Record_141f6ad70
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
-    unsigned int unk40;
-    unsigned int unk44;
-    unsigned int unk48;
-    unsigned int unk4c;
-    unsigned int unk50;
-    unsigned int unk54;
-    unsigned int unk58;
-    unsigned int unk5c;
-    unsigned int unk60;
-    unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
-    float value;
-};
-void BSLimbIKModifier_update(Record_141f6ad70* record, unsigned int context, float value)
-{
-    record->value = value;
-}
-}   // namespace f4m_141f6ad70
 
 // @f4 0x141f6bf00
 // BSLimbIKModifier::BSLimbIKModifier   bslimbikmodifier.cpp:74

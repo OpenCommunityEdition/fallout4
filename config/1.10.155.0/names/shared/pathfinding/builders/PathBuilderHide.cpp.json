@@ -34,21 +34,12 @@
 "3": {
 "?AutoRegisterPathBuilderFactory_ctor@f4m_142a66d90@@YAXPEAXH@Z": "??0?$AutoRegisterPathBuilderFactory@VPathingRequestHide@@VPathBuilderHidePath@PathBuilderHide@@@@QEAA@I@Z",
 "?DAT_142c69d00@f4m_142bbe7e0@@3DA": "??_7IPathBuilderFactoryBase@@6B@",
-"?DEG_15_f@f4m_142a66dc0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a66de0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a66e00@@3MA": "DEG_1",
-"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a66dc0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
-"?Movement_Constants_init_fSmallAngleS@f4m_142a66de0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
-"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a66e00@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
 "?PathBuilderHide_autoRegisterPathBuilderHidePath@f4m_142a66d90@@3DA": "?autoRegisterPathBuilderHidePath@PathBuilderHide@@3V?$AutoRegisterPathBuilderFactory@VPathingRequestHide@@VPathBuilderHidePath@PathBuilderHide@@@@A",
 "?PathBuilderHide_autoRegisterPathBuilderHidePath@f4m_142bbe7e0@@3PEAXEA": "?autoRegisterPathBuilderHidePath@PathBuilderHide@@3V?$AutoRegisterPathBuilderFactory@VPathingRequestHide@@VPathBuilderHidePath@PathBuilderHide@@@@A",
 "?PathBuilderHide_destroy_autoRegisterPathBuilderHidePath@f4m_142a66d90@@YAXXZ": "PathBuilderHide::`dynamic atexit destructor for 'autoRegisterPathBuilderHidePath''",
 "?PathBuilderHide_destroy_autoRegisterPathBuilderHidePath@f4m_142bbe7e0@@YAXXZ": "PathBuilderHide::`dynamic atexit destructor for 'autoRegisterPathBuilderHidePath''",
 "?PathBuilderHide_init_autoRegisterPathBuilderHidePath@f4m_142a66d90@@YAXXZ": "PathBuilderHide::`dynamic initializer for 'autoRegisterPathBuilderHidePath''",
 "?PathingRequestHide_GetClassType@f4m_142a66d90@@YAHXZ": "?GetClassType@PathingRequestHide@@SAIXZ",
-"?atexit_f@f4m_142a66d90@@YAHP6AXXZ@Z": "atexit",
-"?fMaxAngleToConsiderForwardC_f@f4m_142a66dc0@@3MA": "fMaxAngleToConsiderForwardC",
-"?fSmallAngleS_f@f4m_142a66de0@@3MA": "fSmallAngleS",
-"?fSmallAngleSpeedS_f@f4m_142a66e00@@3MA": "fSmallAngleSpeedS"
+"?atexit_f@f4m_142a66d90@@YAHP6AXXZ@Z": "atexit"
 }
 }

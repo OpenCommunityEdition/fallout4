@@ -2,17 +2,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de76a0
-// hkbStringCondition::staticClass   hkbstringconditionreflection.cpp:70
-namespace f4m_141de76b0 {
-extern unsigned char hkbStringConditionClass_f[];
-
-void* hkbStringCondition_staticClass()
-{
-    return hkbStringConditionClass_f;
-}
-}   // namespace f4m_141de76b0
-
 // @f4 0x141de76b0
 // finishLoadedObjecthkbStringCondition   hkbstringconditionreflection.cpp:77
 namespace f4m_141de76c0 {

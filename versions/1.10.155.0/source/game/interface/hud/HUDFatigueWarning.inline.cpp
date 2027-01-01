@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDFatigueWarning.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -8,8 +10,11 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudevents.h"
 
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>> *const &);

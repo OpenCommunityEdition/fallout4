@@ -24,8 +24,6 @@
 "?DAT_1438cce00@f4m_141bc2e20@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Deallocate@f4m_141bc2e20@@YAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bc2e20@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiAVObject_UpdateWorldData@NiAVObject@f4m_141bc2dc0@@QEAAXPEAVNiUpdateData@2@@Z": "?UpdateWorldData@NiAVObject@@UEAAXPEAVNiUpdateData@@@Z",
-"?NiDirectionalLight_UpdateWorldData@NiDirectionalLight@f4m_141bc2dc0@@QEAAXPEAVNiUpdateData@2@@Z": "?UpdateWorldData@NiDirectionalLight@@MEAAXPEAVNiUpdateData@@@Z",
 "?NiDirectionalLight_ctor@f4m_141bc2d70@@YAPEAUNiDirectionalLight@1@PEAU21@@Z": "??0NiDirectionalLight@@QEAA@XZ",
 "?NiDirectionalLight_ms_RTTI@f4m_142aef510@@3UTypeRegistration@1@A": "?ms_RTTI@NiDirectionalLight@@2VNiRTTI@@B",
 "?NiDirectionalLight_scalar_deleting_destructor@f4m_141bc2e20@@YAPEAXPEAXH@Z": "??_ENiDirectionalLight@@UEAAPEAXI@Z",

@@ -4,9 +4,13 @@ struct __declspec(dllexport) TESObjectSTATData;
 class __declspec(dllexport) TESObjectSTAT;
 class __declspec(dllexport) BSLeafAnimNode;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsleafanimnode.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"

@@ -8,9 +8,9 @@ namespace bnet { class __declspec(dllexport) Product; }
 namespace bnet { class __declspec(dllexport) Allocator; }
 namespace bnet { namespace _impl { class __declspec(dllexport) Memory; } }
 namespace BSPlatform { class __declspec(dllexport) BSAsyncRequestBase; }
+namespace BSPlatform { class __declspec(dllexport) BSBethesdaPlatform; }
 namespace bnet { class __declspec(dllexport) BdkMemoryLogT; }
 namespace bnet { class __declspec(dllexport) Logger; }
-namespace BSPlatform { class __declspec(dllexport) BSBethesdaPlatform; }
 namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 
 #include <chrono>
@@ -24,10 +24,10 @@ namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 #include <xtr1common>
 #include <xtree>
 #include <xutility>
+#include "bscore/bscoremath.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
-#include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsbethesdaplatform.h"
 #include "bsplatform/bsbethesdaplatform.local.h"
@@ -303,7 +303,6 @@ template bnet::UniquePtr<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus
 template bnet::UniquePtr<bnet::Callback<bnet::BNetError, bnet::HttpResponseInfo>> bnet::Callback<bnet::BNetError, bnet::HttpResponseInfo>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>> bnet::CallbackWrapper<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>, void (*)(unsigned __int64, bnet::BNetErrorResult &&, bnet::BNetError, bnet::EmptyStatus const &)>::MakePtr();
 template void BSStringT<char, -1, ::DynamicMemoryManagementPol>::MakeUpper();
-template bnet::BNetErrorResult && bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>::MoveData();
 template void * BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBethesdaPlatform>::QBuffer();
 template void bnet::_impl::_detail::FixedString<char, 256, 0, 1, bnet::_impl::StdAllocator<char>>::Reset();
 template void bnet::_impl::_detail::FixedString<char, 256, 0, 0, bnet::_impl::StdAllocator<char>>::Reset();

@@ -685,23 +685,6 @@ bool BGSMaterialType_IsDescendant(Node* first, Node* last)
 }
 }   // namespace f4m_1404b3540
 
-// @f4 0x1404b3560
-// BGSMaterialType::GetModelForBreakableFX   bgsmaterialtype.cpp:274
-namespace f4m_1404b3570 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
-};
-
-void* BGSMaterialType_GetModelForBreakableFX(UnkObject* self) {
-    return &self->unk28;
-}
-}   // namespace f4m_1404b3570
-
 // @f4 0x1404b3570
 // BGSMaterialType::GetMaterialFromID   bgsmaterialtype.cpp:235
 namespace f4m_1404b3580 {
@@ -755,23 +738,6 @@ void* BGSMaterialType_GetMaterialFromID(unsigned int auiID)
     return value;
 }
 }   // namespace f4m_1404b3580
-
-// @f4 0x1404b35f0
-// BGSMaterialType::GetColorByMaterial   bgsmaterialtype.cpp:247
-namespace f4m_1404b3600 {
-uint64_t BGSMaterialType_GetMaterialFromID();
-
-extern unsigned char NiColor_WHITE[];
-
-uint64_t BGSMaterialType_GetColorByMaterial()
-{
-    const uint64_t callResult1 = BGSMaterialType_GetMaterialFromID();
-    if (!(callResult1 == 0)) {
-        return (callResult1 + 0x6c);
-    }
-    return reinterpret_cast<uintptr_t>(NiColor_WHITE);
-}
-}   // namespace f4m_1404b3600
 
 // @f4 0x1404b3620
 // BGSMaterialType::GetIsStairs   bgsmaterialtype.cpp:256

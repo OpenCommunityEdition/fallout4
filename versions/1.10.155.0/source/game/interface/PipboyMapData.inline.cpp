@@ -6,8 +6,12 @@ class __declspec(dllexport) PlayerCamera;
 #include <functional>
 #include <xmemory0>
 #include <xtr1common>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscompanion/bsbinaryserializer.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraplist.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -19,13 +23,20 @@ class __declspec(dllexport) PlayerCamera;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/bgsactorevents.h"
 #include "game/ai/camera/playercamera.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboymapdata.h"
@@ -36,6 +47,7 @@ class __declspec(dllexport) PlayerCamera;
 #include "game/interface/pipboyvalue.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "sdk/jsoncpp/include/json/json.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/mapmarkerdata.h"
 #include "shared/misc/bgslocalizedstring.h"
 #include "shared/misc/handletypes.h"
@@ -75,6 +87,7 @@ template unsigned int Find<BSTEventSink<PlayerUpdateEvent> *, ArrayEqualFunctor<
 template unsigned int Find<BSTEventSink<PlayerUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<PlayerUpdateEvent> *>(BSTArray<BSTEventSink<PlayerUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PlayerUpdateEvent> *const &);
 template unsigned int PipboyArray::FindElement<PipboyObject>(PipboyObject const &) const;
 template BSContainer::ForEachResult BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<PipboyMapData::AddTravelLocationFunctor>(PipboyMapData::AddTravelLocationFunctor const &);
+template void PlayerCharacter::ForEachMapMarker<PipboyMapData::AddTravelLocationFunctor>(PipboyMapData::AddTravelLocationFunctor const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<MapMarkerData const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<MapMarkerData const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<PipboyObject *>(BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, MapMarkerData const *const &, PipboyObject *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<PipboyObject *>(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, PipboyObject *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;

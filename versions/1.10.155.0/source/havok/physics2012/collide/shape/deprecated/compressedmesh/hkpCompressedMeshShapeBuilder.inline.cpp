@@ -7,14 +7,18 @@ class __declspec(dllexport) hkVector4fComparison;
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
+#include "havok/common/base/types/hkbasedefs.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h"
 #include "havok/common/internal/geometryprocessing/hkgeometryprocessing.h"

@@ -36,15 +36,3 @@ Object* hclShadowBufferDefinition_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141f89c80
-
-// @f4 0x141f89cc0
-// hclShadowBufferDefinition::checkBufferValidity   hclshadowbufferdefinition.cpp:24
-namespace f4m_141f89cd0 {
-void hclBufferDefinition_checkBufferValidity(void*, void*);
-
-void* hclShadowBufferDefinition_checkBufferValidity(void* apArg1, void* apArg2)
-{
-    hclBufferDefinition_checkBufferValidity(apArg1, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_141f89cd0

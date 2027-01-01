@@ -42,27 +42,6 @@ ConstraintSetObject_141f7b190* hclBendStiffnessConstraintSet_ctor(ConstraintSetO
 }
 }   // namespace f4m_141f7b190
 
-// @f4 0x141f7b1c0
-// hclBendStiffnessConstraintSet::spuSupported   hclbendstiffnessconstraintset.cpp:39
-namespace f4m_141f7b1d0 {
-unsigned char* hclBendStiffnessConstraintSet_spuSupported(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_141f7b1d0
-
-// @f4 0x141f7b1d0
-// hclBendStiffnessConstraintSet::spuElfsSupported   hclbendstiffnessconstraintset.cpp:45
-namespace f4m_141f7b1e0 {
-class hclBendStiffnessConstraintSet;
-
-unsigned int hclBendStiffnessConstraintSet_spuElfsSupported(const hclBendStiffnessConstraintSet*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141f7b1e0
-
 // @f4 0x141f7b1e0
 // hclBendStiffnessConstraintSet::apply   hclbendstiffnessconstraintset.cpp:185
 namespace f4m_141f7b1f0 {

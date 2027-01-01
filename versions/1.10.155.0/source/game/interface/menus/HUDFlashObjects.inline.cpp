@@ -3,21 +3,36 @@
 namespace nsStatsMenuUtils { class __declspec(dllexport) ConditionBoyFunctor; }
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudflashobjects.h"
 #include "game/interface/menus/statsmenuutils.h"
 #include "scaleform/gfx/gfx_player.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::Add<BSTFunction<FlashHitIndicator> *>(BSTFunction<FlashHitIndicator> *);
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator *>(FlashDirectionalHitIndicators::SingleDirectionalHitIndicator *);
@@ -89,6 +104,7 @@ template BSTOptional<nsStatsMenuUtils::ConditionBoyFunctor> const & BSTValueEven
 template bool BSTValueEventSink<ConditionBoyEvent>::BSTEventValueData::QHasValue() const;
 template nsStatsMenuUtils::ConditionBoyFunctor const & BSTValueEventSink<ConditionBoyEvent>::BSTEventValueData::QValue() const;
 template void BSTEventSource<ConditionBoyEvent>::RegisterSink(BSTEventSink<ConditionBoyEvent> *);
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetRotation>;
 template void BSTEventSource<ConditionBoyEvent>::UnregisterSink(BSTEventSink<ConditionBoyEvent> *);
 template void std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>::_Delete();
 template void std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>::_Delete();
@@ -98,3 +114,9 @@ template FlashDirectionalHitIndicators::SingleDirectionalHitIndicator * std::uni
 template FlashExplosiveIndicators::SingleExplosiveIndicator * std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>::get() const;
 template std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator> & std::_Unique_ptr_base<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>, 1>::get_deleter();
 template std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator> & std::_Unique_ptr_base<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>, 1>::get_deleter();
+
+#ifdef BETAVERSION
+template FlashHitIndicator & mustDerefHelper::mustDerefT<FlashHitIndicator>(FlashHitIndicator *, char const *);
+template FlashDirectionalHitIndicators::SingleDirectionalHitIndicator & mustDerefHelper::mustDerefT<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>(FlashDirectionalHitIndicators::SingleDirectionalHitIndicator *, char const *);
+template FlashExplosiveIndicators::SingleExplosiveIndicator & mustDerefHelper::mustDerefT<FlashExplosiveIndicators::SingleExplosiveIndicator>(FlashExplosiveIndicators::SingleExplosiveIndicator *, char const *);
+#endif

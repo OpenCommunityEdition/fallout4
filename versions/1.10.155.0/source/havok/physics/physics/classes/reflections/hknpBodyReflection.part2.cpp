@@ -4,28 +4,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a580
-// hknpBody::staticClass   hknpbodyreflection.cpp:135
-namespace f4m_141a6a590 {
-extern unsigned char hknpBodyClass_f[];
-
-void* hknpBody_staticClass()
-{
-    return hknpBodyClass_f;
-}
-}   // namespace f4m_141a6a590
-
-// @f4 0x141a6a590
-// hknpBodyCinfo::staticClass   hknpbodyreflection.cpp:215
-namespace f4m_141a6a5a0 {
-extern unsigned char hknpBodyCinfoClass_f[];
-
-void* hknpBodyCinfo_staticClass()
-{
-    return hknpBodyCinfoClass_f;
-}
-}   // namespace f4m_141a6a5a0
-
 // @f4 0x141a6a5a0
 // cleanupLoadedObjecthknpBody   hknpbodyreflection.cpp:142
 namespace f4m_141a6a5b0 {

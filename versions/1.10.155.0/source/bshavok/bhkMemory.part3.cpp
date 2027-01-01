@@ -9,34 +9,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x141dd62a0
-// bhkThreadMemoryRouter::bhkThreadMemoryRouter   bhkmemory.cpp:72
-namespace f4m_141dd62b0 {
-void hkThreadMemory_ctor(uint64_t);
-void hkMemoryRouter_ctor(uint64_t);
-void BSFixedString_ctor(uint64_t, uint64_t);
-void bhkThreadMemoryRouter_Init(uint64_t);
-
-uint32_t *
-bhkThreadMemoryRouter_ctor(uint32_t *argument1,uint64_t argument2,uint32_t argument3,char argument4,
-             uint32_t argument5)
-
-{
-  *argument1 = 0;
-  hkThreadMemory_ctor((uint64_t)(argument1 + 2));
-  hkMemoryRouter_ctor((uint64_t)(argument1 + 0x70));
-  argument1[0x90] = argument5;
-  BSFixedString_ctor((uint64_t)(argument1 + 0x92),(uint64_t)(argument2));
-  argument1[0x94] = argument3;
-  argument1[0x95] = 0;
-  *(uint8_t *)(argument1 + 0x96) = 0;
-  if (argument4 == '\0') {
-    bhkThreadMemoryRouter_Init((uint64_t)(argument1));
-  }
-  return argument1;
-}
-}   // namespace f4m_141dd62b0
-
 // @f4 0x141dd6340
 // bhkThreadMemoryRouter::~bhkThreadMemoryRouter   bhkmemory.cpp:81
 namespace f4m_141dd6350 {
@@ -227,33 +199,6 @@ void bhkThreadMemoryRouter::Quit()
 }
 }   // namespace f4m_141dd64c0
 
-// @f4 0x141dd6560
-// bhkThreadMemoryRouter::WaitMainInit   bhkmemory.cpp:52
-namespace f4m_141dd6570 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-extern int DAT_1465655c0;  // set once the worker is ready
-
-// Waits, sleeping a millisecond at a time, until DAT_1465655c0 is set.
-void bhkThreadMemoryRouter_WaitMainInit()
-{
-    while (DAT_1465655c0 == 0) {
-        Sleep(1);
-    }
-}
-}   // namespace f4m_141dd6570
-
-// @f4 0x141dd6590
-// bhkThreadMemoryRouter::SetMainInit   bhkmemory.cpp:60
-namespace f4m_141dd65a0 {
-extern int DAT_1465655c0;
-
-void bhkThreadMemoryRouter_SetMainInit()
-{
-    DAT_1465655c0 = 1;
-}
-}   // namespace f4m_141dd65a0
-
 // @f4 0x141dd65b0
 // bhkMemoryAllocator::blockAlloc   bhkmemory.cpp:194
 namespace f4m_141dd65c0 {
@@ -350,93 +295,6 @@ void bhkMemoryAllocator_blockFree(void*, void* block)
     MemoryManager_Deallocate(&DAT_1438cc980, block, true);
 }
 }   // namespace f4m_141dd6720
-
-// @f4 0x141dd6770
-// bhkMemoryAllocator::getAllocatedSize   bhkmemory.cpp:229
-namespace f4m_141dd6780 {
-// Allocates a_size bytes from the pooled heap, initialising the pool on first use.
-
-struct HeapPool
-{
-	void MemoryManager_UpdateInitState(int32_t* a_initState);
-	void* MemoryManager_Size(size_t a_size);
-};
-
-extern HeapPool DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-struct PooledAllocator
-{
-	void* bhkMemoryAllocator_getAllocatedSize(size_t a_size);
-};
-
-void* PooledAllocator::bhkMemoryAllocator_getAllocatedSize(size_t a_size)
-{
-	if (DAT_1438cce00 != 2)
-		DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);
-	return DAT_1438cc980.MemoryManager_Size(a_size);
-}
-}   // namespace f4m_141dd6780
-
-// @f4 0x141dd67b0
-// bhkMemorySystem::bhkMemorySystem   bhkmemory.cpp:263
-namespace f4m_141dd67c0 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0xe0];
-};
-
-struct Memberf0_Object
-{
-	char data[0x470];
-};
-
-struct Member560_Object
-{
-	char data[0x1c0];
-};
-
-struct Member720_Object
-{
-	char data[0x80];
-};
-
-struct Member7a0_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10_Object k10;
-	Memberf0_Object kf0;
-	Member560_Object k560;
-	Member720_Object k720;
-	Member7a0_Object k7a0;
-};
-
-extern void* DAT_142e45548[];
-void bhkThreadMemorySource_ctor(void*, unsigned int);
-void hkSolverAllocator_ctor(void*);
-void hkThreadMemory_ctor(void*);
-void hkMemoryRouter_ctor(void*);
-void hkMemorySystem_FrameInfo_ctor(void*, unsigned int);
-
-Object* bhkMemorySystem_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e45548;
-	bhkThreadMemorySource_ctor(&apThis->k10, 0x20000000);
-	hkSolverAllocator_ctor(&apThis->kf0);
-	hkThreadMemory_ctor(&apThis->k560);
-	hkMemoryRouter_ctor(&apThis->k720);
-	hkMemorySystem_FrameInfo_ctor(&apThis->k7a0, 0);
-	return apThis;
-}
-}   // namespace f4m_141dd67c0
 
 // @f4 0x141dd6820
 // bhkMemorySystem::~bhkMemorySystem   bhkmemory.cpp:267
@@ -719,92 +577,6 @@ void bhkMemorySystem::threadQuit(hkMemoryRouter& arRouter, hkFlags<hkMemorySyste
 }
 }   // namespace f4m_141dd6af0
 
-// @f4 0x141dd6b50
-// bhkMemorySystem::walkMemory   bhkmemory.cpp:375
-namespace f4m_141dd6b60 {
-// A four-byte result returned through memory.
-struct Result_141dd6b60
-{
-    Result_141dd6b60(uint32_t value) : value(value) {}
-
-    uint32_t value;
-};
-
-struct Object_141dd6b60
-{
-    Result_141dd6b60 bhkMemorySystem_walkMemory();
-};
-
-// Always returns 1.
-Result_141dd6b60 Object_141dd6b60::bhkMemorySystem_walkMemory()
-{
-    return Result_141dd6b60(1);
-}
-}   // namespace f4m_141dd6b60
-
-// @f4 0x141dd6b60
-// bhkMemorySystem::printStatistics   bhkmemory.cpp:380
-namespace f4m_141dd6b70 {
-class bhkMemorySystem;
-
-// src: RTTI (slot 9 of bhkMemorySystem's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkMemorySystem_printStatistics(bhkMemorySystem* object)
-{
-}
-}   // namespace f4m_141dd6b70
-
-// @f4 0x141dd6b70
-// bhkMemorySystem::getMemoryStatistics   bhkmemory.cpp:384
-namespace f4m_141dd6b80 {
-class bhkMemorySystem;
-
-// src: RTTI (slot 10 of bhkMemorySystem's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkMemorySystem_getMemoryStatistics(bhkMemorySystem* object)
-{
-}
-}   // namespace f4m_141dd6b80
-
-// @f4 0x141dd6b80
-// bhkMemorySystem::getUncachedLockedHeapAllocator   bhkmemory.cpp:390
-namespace f4m_141dd6b90 {
-// lea rax, [rcx + 0x10]. // src: reasoned name
-
-void* bhkMemorySystem_getUncachedLockedHeapAllocator(void* self)
-{
-    return (char*)self + 0x10;
-}
-}   // namespace f4m_141dd6b90
-
-// @f4 0x141dd6b90
-// bhkMemorySystem::solverCanAllocSingleBlock   bhkmemory.cpp:396
-namespace f4m_141dd6ba0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xf0];
-    unsigned char mf0; // +0xf0
-};
-
-void hkSolverAllocator_canAllocSingleBlock(void*);
-
-void bhkMemorySystem_solverCanAllocSingleBlock(Object* apArg1)
-{
-    hkSolverAllocator_canAllocSingleBlock(&apArg1->mf0);
-}
-}   // namespace f4m_141dd6ba0
-
-// @f4 0x141dd6bb0
-// bhkMemorySystem::heapCanAllocTotal   bhkmemory.cpp:402
-namespace f4m_141dd6bc0 {
-class bhkMemorySystem;
-
-bool bhkMemorySystem_heapCanAllocTotal(const bhkMemorySystem*)
-{
-    return true;
-}
-}   // namespace f4m_141dd6bc0
-
 // @f4 0x141dd6bc0
 // bhkMemorySystem::garbageCollectThread   bhkmemory.cpp:408
 namespace f4m_141dd6bd0 {
@@ -837,65 +609,6 @@ void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* c
 }
 }   // namespace f4m_141dd6bd0
 
-// @f4 0x141dd6be0
-// bhkMemorySystem::garbageCollectShared   bhkmemory.cpp:417
-namespace f4m_141dd6bf0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void bhkThreadMemorySource_AttemptMergeAndDecommit(void*);
-
-void bhkMemorySystem_garbageCollectShared(Object* apArg1)
-{
-    bhkThreadMemorySource_AttemptMergeAndDecommit(&apArg1->m10);
-}
-}   // namespace f4m_141dd6bf0
-
-// @f4 0x141dd6bf0
-// `anonymous namespace'::bhkLifoAllocator::bhkLifoAllocator   bhkmemory.cpp:28
-namespace f4m_141dd6c00 {
-struct DispatchObject141dd6c00 { const void* dispatch; };
-extern const char DAT_142e45618[];
-
-DispatchObject141dd6c00* bhkLifoAllocator_ctor(DispatchObject141dd6c00* self)
-{
-    self->dispatch = DAT_142e45618;
-    return self;
-}
-}   // namespace f4m_141dd6c00
-
-// @f4 0x141dd6c00
-// hkMemorySystem::hkMemorySystem
-namespace f4m_141dd6c10 {
-struct DispatchObject141dd6c10 { const void* dispatch; };
-extern const char DAT_142e00988[];
-
-DispatchObject141dd6c10* hkMemorySystem_ctor(DispatchObject141dd6c10* self)
-{
-    self->dispatch = DAT_142e00988;
-    return self;
-}
-}   // namespace f4m_141dd6c10
-
-// @f4 0x141dd6c10
-// `anonymous namespace'::bhkLifoAllocator::~bhkLifoAllocator   bhkmemory.cpp:29
-namespace f4m_141dd6c20 {
-struct DispatchObject141dd6c20 { const void* dispatch; };
-extern const char DAT_142e45618[];
-void hkMemoryAllocator_dtor(DispatchObject141dd6c20* self);
-
-void bhkLifoAllocator_dtor(DispatchObject141dd6c20* self)
-{
-    self->dispatch = DAT_142e45618;
-    hkMemoryAllocator_dtor(self);
-}
-}   // namespace f4m_141dd6c20
-
 // @f4 0x141dd6c20
 // hkThreadMemory::~hkThreadMemory   hkthreadmemory.h:83
 namespace f4m_141dd6c30 {
@@ -910,32 +623,6 @@ void hkThreadMemory_dtor(void** apThis)
 	hkMemoryAllocator_dtor(apThis);
 }
 }   // namespace f4m_141dd6c30
-
-// @f4 0x141dd6c60
-// `anonymous namespace'::bhkLifoAllocator::`scalar deleting destructor'
-namespace f4m_141dd6c70 {
-extern void* DAT_142e45618[];
-void hkMemoryAllocator_dtor(void* apThis);
-
-void** bhkLifoAllocator_scalar_deleting_destructor(void** apThis)
-{
-	*apThis = DAT_142e45618;
-	hkMemoryAllocator_dtor(apThis);
-	return apThis;
-}
-}   // namespace f4m_141dd6c70
-
-// @f4 0x141dd6c90
-// bhkMemorySystem::`scalar deleting destructor'
-namespace f4m_141dd6ca0 {
-void bhkMemorySystem_dtor(void* apThis);
-
-void* bhkMemorySystem_scalar_deleting_destructor(void* apThis)
-{
-	bhkMemorySystem_dtor(apThis);
-	return apThis;
-}
-}   // namespace f4m_141dd6ca0
 
 // @f4 0x141dd6cb0
 // hkThreadMemory::`scalar deleting destructor'
@@ -959,84 +646,6 @@ void* hkThreadMemory_scalar_deleting_destructor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_141dd6cc0
-
-// @f4 0x141dd6ce0
-// `anonymous namespace'::bhkLifoAllocator::blockAlloc   bhkmemory.cpp:32
-namespace f4m_141dd6cf0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void ScrapHeap_Allocate(void*, uint64_t, uint32_t);
-
-void bhkLifoAllocator_blockAlloc(void*, int32_t value2)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(DAT_1438cc980), value2, 16);
-}
-}   // namespace f4m_141dd6cf0
-
-// @f4 0x141dd6d30
-// `anonymous namespace'::bhkLifoAllocator::blockFree   bhkmemory.cpp:34
-namespace f4m_141dd6d40 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-class bhkLifoAllocator {
-public:
-    void bhkLifoAllocator_blockFree(void* block, int32_t blockSize);
-};
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
-
-// src: RTTI and modding community, BlockFree.
-void bhkLifoAllocator::bhkLifoAllocator_blockFree(void* block, int32_t)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    ScrapHeap_Deallocate(heap, block);
-}
-}   // namespace f4m_141dd6d40
-
-// @f4 0x141dd6d90
-// `anonymous namespace'::bhkLifoAllocator::getAllocatedSize   bhkmemory.cpp:38
-namespace f4m_141dd6da0 {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void* DAT_1438cc980;
-extern "C" int32_t DAT_1438cce00;
-
-extern "C" void bhkLifoAllocator_getAllocatedSize(void* self, void* arg)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    void** vtable = *reinterpret_cast<void***>(heap);
-    typedef void (*Func)(void*, void*);
-    Func func = reinterpret_cast<Func>(vtable[1]);
-    func(heap, arg);
-}
-}   // namespace f4m_141dd6da0
-
-// @f4 0x141dd6df0
-// `anonymous namespace'::bhkLifoAllocator::getMemoryStatistics   bhkmemory.cpp:36
-namespace f4m_141dd6e00 {
-// Does nothing (an empty override or callback).
-void bhkLifoAllocator_getMemoryStatistics()
-{
-}
-}   // namespace f4m_141dd6e00
 
 // @f4 0x142af9320
 // `dynamic initializer for 'bhkThreadMemoryRouter::LockS''   bhkmemory.cpp:16

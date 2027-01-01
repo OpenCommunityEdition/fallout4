@@ -1514,24 +1514,6 @@ void MenuLight_DeleteChildren(uint8_t* self)
 }
 }   // namespace f4m_1412b76a0
 
-// @f4 0x1412b7710
-// MenuLight::SetLast   ui3dscenemanager.cpp:720
-namespace f4m_1412b7720 {
-struct Owner
-{
-    uint8_t unknown000[0x28];
-    void* child;
-};
-
-void MenuLight_SetLast(Owner* object, void* child)
-{
-    void* previous = object->child;
-    if (previous)
-        MenuLight_SetLast((Owner*)previous, child);
-    object->child = child;
-}
-}   // namespace f4m_1412b7720
-
 // @f4 0x1412b7b70
 // MenuLight::`scalar deleting destructor'
 namespace f4m_1412b7b80 {

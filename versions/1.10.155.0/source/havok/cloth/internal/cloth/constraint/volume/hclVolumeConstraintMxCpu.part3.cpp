@@ -32,38 +32,6 @@ void MulTransform_141f91200(const Mat4_141f91200* lhs, const Mat4_141f91200* rhs
 }
 }   // namespace f4m_141f91200
 
-// @f4 0x141f91300
-// hclVolumeConstraintMx::hclVolumeConstraintMx   hclvolumeconstraintmxcpu.cpp:28
-namespace f4m_141f91310 {
-extern void hclConstraintSet_ctor(void*, int);
-
-struct hkArrayBase {
-    void* data;
-    int size;
-    unsigned int cap;
-    hkArrayBase() : data(0), size(0), cap(0x80000000u) {}
-};
-
-class __declspec(novtable) hclVolumeConstraint {
-public:
-    hclVolumeConstraint() { hclConstraintSet_ctor(this, 0x11); }
-    virtual void vfn0() {}
-    char unk8[0x18];
-};
-
-class hclVolumeConstraintMx : public hclVolumeConstraint {
-public:
-    hclVolumeConstraintMx(int);
-    virtual void vfn0();
-    hkArrayBase a20;
-    hkArrayBase a30;
-    hkArrayBase a40;
-    hkArrayBase a50;
-};
-
-hclVolumeConstraintMx::hclVolumeConstraintMx(int) {}
-}   // namespace f4m_141f91310
-
 // @f4 0x141f91370
 // hclVolumeConstraintMx::createInstanceData   hclvolumeconstraintmxcpu.cpp:42
 namespace f4m_141f91380 {
@@ -101,40 +69,6 @@ extern "C" void* hclVolumeConstraintMx_createInstanceData()
     return rax;
 }
 }   // namespace f4m_141f91380
-
-// @f4 0x141f91400
-// hclVolumeConstraintMx::spuSupported   hclvolumeconstraintmxcpu.cpp:32
-namespace f4m_141f91410 {
-// A one-byte result returned through memory.
-struct Result_141f91410
-{
-    Result_141f91410(uint8_t value) : value(value) {}
-
-    uint8_t value;
-};
-
-struct Object_141f91410
-{
-    Result_141f91410 hclVolumeConstraintMx_spuSupported();
-};
-
-// Always returns 1.
-Result_141f91410 Object_141f91410::hclVolumeConstraintMx_spuSupported()
-{
-    return Result_141f91410(1);
-}
-}   // namespace f4m_141f91410
-
-// @f4 0x141f91410
-// hclVolumeConstraintMx::spuElfsSupported   hclvolumeconstraintmxcpu.cpp:37
-namespace f4m_141f91420 {
-class hclVolumeConstraintMx;
-
-unsigned int hclVolumeConstraintMx_spuElfsSupported(const hclVolumeConstraintMx*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141f91420
 
 // @f4 0x141f91420
 // hclVolumeConstraintMx::apply   hclvolumeconstraintmxcpu.cpp:53

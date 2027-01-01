@@ -3,25 +3,6 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x14069af00
-// GetStanceKey   actordefshared.cpp:178
-namespace f4m_14069af10 {
-uint32_t GetStanceKey_f(uint32_t value, uint32_t value2)
-{
-    return value2 << 8 | value;
-}
-}   // namespace f4m_14069af10
-
-// @f4 0x14069af10
-// GetStanceFireLocationKey   actordefshared.cpp:188
-namespace f4m_14069af20 {
-// Packs a 16-bit low part and two bytes into one 32-bit value: low | byte2 << 16 | byte3 << 24.  src: reasoned name
-unsigned int PackLowAndHighBytes(unsigned int low, unsigned int byte2, unsigned int byte3)
-{
-    return ((byte3 << 8 | byte2) << 16) | low;
-}
-}   // namespace f4m_14069af20
-
 // @f4 0x142a555c0
 // `dynamic initializer for 'ActionGunChange''   actordefshared.cpp:28
 namespace f4m_142a555d0 {

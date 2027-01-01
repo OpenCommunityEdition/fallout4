@@ -89,97 +89,6 @@ void *__fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(hclObjectSpaceMeshMes
 }
 }   // namespace f4m_141f88350
 
-// @f4 0x141f88420
-// hclObjectSpaceMeshMeshDeformOperator::~hclObjectSpaceMeshMeshDeformOperator   hclobjectspacemeshmeshdeformoperatorcpu.cpp:21
-namespace f4m_141f88430 {
-struct PhysicsAllocator
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* block, uint32_t size) throw();
-};
-
-extern PhysicsAllocator hkContainerHeapAllocator_s_alloc;
-
-struct OperatorName;
-struct DeformBuffer
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-void hkStringPtr_dtor(OperatorName* name) throw();
-void hclObjectSpaceDeformer_dtor(DeformBuffer* buffer) throw();
-
-template <class T>
-struct hkArray
-{
-    T* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-
-    void Clear()
-    {
-        int32_t capacity = capacityAndFlags;
-        size = 0;
-        if (capacity >= 0)
-        {
-            PhysicsAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-            allocator->Free(data, (capacity & 0x3fffffff) * sizeof(T));
-        }
-        data = 0;
-        capacityAndFlags = INT32_MIN;
-    }
-};
-
-struct DeformVertex
-{
-    uint8_t bytes[64];
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
-
-class hclOperator : public hkBaseObject
-{
-public:
-    uint64_t unk08;
-    uint64_t name10;
-    uint64_t name18;
-    uint64_t unk20;
-    uint64_t unk28;
-
-    virtual ~hclOperator() throw()
-    {
-        hkStringPtr_dtor(reinterpret_cast<OperatorName*>(&name10));
-    }
-};
-
-class hclObjectSpaceMeshMeshDeformOperator : public hclOperator
-{
-public:
-    hkArray<uint16_t> triangleIndices;
-    hkArray<DeformVertex> vertices;
-    DeformBuffer buffer;
-
-    __forceinline virtual ~hclObjectSpaceMeshMeshDeformOperator() throw()
-    {
-        hclObjectSpaceDeformer_dtor(&buffer);
-        vertices.Clear();
-        triangleIndices.Clear();
-    }
-};
-
-void hclObjectSpaceMeshMeshDeformOperator_dtor(hclObjectSpaceMeshMeshDeformOperator* op)
-{
-    op->hclObjectSpaceMeshMeshDeformOperator::~hclObjectSpaceMeshMeshDeformOperator();
-}
-}   // namespace f4m_141f88430
-
 // @f4 0x141f884e0
 // hclObjectSpaceMeshMeshDeformOperator::spuSupported   hclobjectspacemeshmeshdeformoperatorcpu.cpp:31
 namespace f4m_141f884f0 {
@@ -234,17 +143,6 @@ hkBool hclObjectSpaceMeshMeshDeformOperator::hclObjectSpaceMeshMeshDeformOperato
     return true;
 }
 }   // namespace f4m_141f884f0
-
-// @f4 0x141f88530
-// hclObjectSpaceMeshMeshDeformOperator::getTransformSetUsage   hclobjectspacemeshmeshdeformoperatorcpu.cpp:26
-namespace f4m_141f88540 {
-class hclObjectSpaceMeshMeshDeformOperator;
-
-// src: RTTI (slot 8 of hclObjectSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void hclObjectSpaceMeshMeshDeformOperator_getTransformSetUsage(hclObjectSpaceMeshMeshDeformOperator* object)
-{
-}
-}   // namespace f4m_141f88540
 
 // @f4 0x141f88710
 // hclObjectSpaceMeshMeshDeformOperator::_calculateTriangleTransform   hclobjectspacemeshmeshdeformoperatorcpu.cpp:93

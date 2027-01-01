@@ -3,10 +3,8 @@
 "?cleanupLoadedObjecthkbFootIkControlData_f@f4m_141de8da0@@YAXXZ": "cleanupLoadedObjecthkbFootIkControlData",
 "?finishLoadedObjecthkbFootIkControlData_f@f4m_141de8d90@@YAXXZ": "finishLoadedObjecthkbFootIkControlData",
 "?hkClass_ctor@f4m_142b00d10@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkbFootIkControlDataClass_f@f4m_141de8d80@@3PAEA": "?hkbFootIkControlDataClass@@3VhkClass@@B",
 "?hkbFootIkControlDataClass_f@f4m_142b00d10@@3PAEA": "?hkbFootIkControlDataClass@@3VhkClass@@B",
 "?hkbFootIkControlData_Members@f4m_142b00d10@@3PAEA": "?Members@hkbFootIkControlData@@2QBUhkInternalClassMember@@B",
-"?hkbFootIkControlData_staticClass@f4m_141de8d80@@YAPEAXXZ": "?staticClass@hkbFootIkControlData@@SAAEBVhkClass@@XZ",
 "?init_hkbFootIkControlDataClass@f4m_142b00d10@@YAXXZ": "`dynamic initializer for 'hkbFootIkControlDataClass''"
 }
 }

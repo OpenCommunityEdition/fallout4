@@ -213,56 +213,6 @@ OverridableSimulationInfo* hclSimClothData_OverridableSimulationInfo_ctor(Overri
 }
 }   // namespace f4m_141ec2b20
 
-// @f4 0x141ec2b40
-// hclSimClothData::ParticleData::ParticleData   hclsimclothdata.cpp:43
-namespace f4m_141ec2b50 {
-#pragma pack(push, 1)
-struct Object
-{
-	unsigned int u0;
-	unsigned __int64 u4;
-	unsigned int uc;
-};
-#pragma pack(pop)
-
-Object* hclSimClothData_ParticleData_ctor(Object* apThis)
-{
-	apThis->u0 = 0x3f800000;
-	apThis->u4 = 0x3f800000;
-	apThis->uc = 0x3f000000;
-	return apThis;
-}
-}   // namespace f4m_141ec2b50
-
-// @f4 0x141ec2b90
-// hclSimClothData::CollidableTransformMap::CollidableTransformMap   hclsimclothdata.cpp:54
-namespace f4m_141ec2ba0 {
-struct Object
-{
-	volatile unsigned int u0;
-	char pad04[0x4];
-	volatile unsigned __int64 u8;
-	volatile unsigned int u10;
-	volatile unsigned int u14;
-	volatile unsigned __int64 u18;
-	volatile unsigned int u20;
-	volatile unsigned int u24;
-};
-
-
-Object* hclSimClothData_CollidableTransformMap_ctor(Object* apThis)
-{
-	apThis->u0 = 0xffffffff;
-	apThis->u14 = 0x80000000;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0x80000000;
-	return apThis;
-}
-}   // namespace f4m_141ec2ba0
-
 // @f4 0x141ec2bc0
 // hclSimClothData::TransferMotionData::TransferMotionData   hclsimclothdata.cpp:64
 namespace f4m_141ec2bd0 {
@@ -282,45 +232,3 @@ char* hclSimClothData_TransferMotionData_ctor(char* record)
     return record;
 }
 }   // namespace f4m_141ec2bd0
-
-// @f4 0x141ec2c00
-// hclSimClothData::enableTransferMotion   hclsimclothdata.cpp:319
-namespace f4m_141ec2c10 {
-struct CopyData
-{
-	int a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11;
-};
-
-struct Target
-{
-	char pad0[0x2e];
-	bool flag;
-	char pad1[0x150 - 0x2f];
-	CopyData data;
-};
-
-void hclSimClothData_enableTransferMotion(Target* self, const CopyData* src)
-{
-	self->flag = true;
-	self->data = *src;
-}
-}   // namespace f4m_141ec2c10
-
-// @f4 0x141ec2c80
-// hclSimClothData::disableTransferMotion   hclsimclothdata.cpp:325
-namespace f4m_141ec2c90 {
-// An object with a flag at +0x2e.  src: reasoned name
-struct Object {
-    char unknown000[0x2e];
-    bool flag;
-
-    void hclSimClothData_disableTransferMotion();
-};
-
-// Clears the flag if it is set.
-void Object::hclSimClothData_disableTransferMotion()
-{
-    if (flag)
-        flag = false;
-}
-}   // namespace f4m_141ec2c90

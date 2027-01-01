@@ -13,12 +13,7 @@
 "?DAT_142e02898@f4m_141a8ee80@@3PAEA": "??_7hkMemorySnapshotProcess@@6BhkProcess@@@",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a8ed10@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemorySnapshotProcess_create@f4m_141a8ed10@@YA_J_K@Z": "?create@hkMemorySnapshotProcess@@SAPEAVhkProcess@@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
-"?hkMemorySnapshotProcess_create@f4m_141a8ed70@@YAXXZ": "?create@hkMemorySnapshotProcess@@SAPEAVhkProcess@@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "?hkMemorySnapshotProcess_ctor@f4m_141a8ed10@@YA_K_K0@Z": "??0hkMemorySnapshotProcess@@IEAA@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
-"?hkMemorySnapshotProcess_ctor@f4m_141a8ee80@@YAPEAUObject@1@PEAU21@@Z": "??0hkMemorySnapshotProcess@@IEAA@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
-"?hkMemorySnapshotProcess_m_tag@f4m_141a8ed70@@3HA": "?m_tag@hkMemorySnapshotProcess@@1HA",
-"?hkMemorySnapshotProcess_registerProcess@f4m_141a8ed70@@YAXXZ": "?registerProcess@hkMemorySnapshotProcess@@SAXXZ",
-"?hkProcessFactory_registerProcess@f4m_141a8ed70@@YAHPEAXPEBDP6AXXZ@Z": "?registerProcess@hkProcessFactory@@QEAAHPEBDP6APEAVhkProcess@@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z@Z",
-"?hkSingleton_s_instance@f4m_141a8ed70@@3PEAXEA": "?s_instance@?$hkSingleton@VhkProcessFactory@@@@2PEAVhkProcessFactory@@EA"
+"?hkMemorySnapshotProcess_ctor@f4m_141a8ee80@@YAPEAUObject@1@PEAU21@@Z": "??0hkMemorySnapshotProcess@@IEAA@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z"
 }
 }

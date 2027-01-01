@@ -2131,51 +2131,6 @@ void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_destructor(void** se
 }
 }   // namespace f4m_141b23f20
 
-// @f4 0x141b243a0
-// BSTArray<BSInputEnableManager::EnableLayer,BSTArrayHeapAllocator>::InitialSetup   bstarray.inl:1495
-namespace f4m_141b243b0 {
-// src: PDB 1.10.155
-
-extern "C" void* DAT_142c4a948[];
-extern "C" bool BSTArrayBase_InitialReserve(void* arrBase, BSTArrayBase::IAllocatorFunctor& func, uint32_t cap, uint32_t itemSize);
-
-struct LocalFunc_141b243b0 {
-    void* vftable;
-    void* allocator;
-};
-
-struct Elem_141b243b0 {
-    uint64_t val;
-    Elem_141b243b0() : val(0) {}
-};
-
-struct Arr_141b243b0 {
-    Elem_141b243b0* pData;
-    uint32_t uiCapacity;
-    uint32_t unk0c;
-    uint32_t uiSize;
-
-    bool InitialSetup_141b243b0(uint32_t initCap, uint32_t initSize);
-};
-
-bool Arr_141b243b0::InitialSetup_141b243b0(uint32_t initCap, uint32_t initSize) {
-    uiSize = 0;
-    uint32_t allocCap = (initCap > initSize) ? initCap : initSize;
-    LocalFunc_141b243b0 func;
-    func.vftable = DAT_142c4a948;
-    func.allocator = this;
-    bool ok = BSTArrayBase_InitialReserve(&uiSize, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), allocCap, sizeof(Elem_141b243b0));
-    if (ok && initSize) {
-        Elem_141b243b0* p = pData;
-        for (uint32_t i = 0; i < initSize; ++i) {
-            ::new (&p[i]) Elem_141b243b0();
-        }
-        uiSize = initSize;
-    }
-    return ok;
-}
-}   // namespace f4m_141b243b0
-
 // @f4 0x141b254e0
 // BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
 namespace f4m_141b254f0 {
@@ -2280,60 +2235,6 @@ bool SmartPtrArray::BSTArray_SetSize(uint32_t newSize) {
     return ok;
 }
 }   // namespace f4m_141b254f0
-
-// @f4 0x141b25660
-// BSTArray<BSInputEnableManager::EnableLayer,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_141b25670 {
-struct Array_141b25670 : BSTArrayHeapAllocator, BSTArrayBase {
-    void clear() {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    // src: reasoned name
-    bool __fastcall Resize(uint32_t a_newSize);
-};
-
-extern "C" {
-    bool __fastcall BSTArrayHeapAllocator_Allocate(void* a_alloc, uint32_t a_cap, uint32_t a_elemSz);
-    bool __fastcall BSTArrayHeapAllocator_Reallocate(void* a_alloc, uint32_t a_cap, uint32_t a_oldSize, uint32_t a_copyIdx, uint32_t a_zero, uint32_t a_elemSz);
-}
-
-static __forceinline void ConstructRange_141b25670(uint64_t* a_start, uint32_t a_count) {
-    if (a_count != 0) {
-        size_t i = a_count;
-        do {
-            new (a_start) uint64_t();
-            ++a_start;
-        } while (--i);
-    }
-}
-
-bool __fastcall Array_141b25670::Resize(uint32_t a_newSize) {
-    bool ok = true;
-    if (a_newSize == 0) {
-        clear();
-    } else if (a_newSize == size) {
-        ok = true;
-    } else if (a_newSize > capacity) {
-        if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint64_t));
-        } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint64_t));
-        }
-        if (ok) {
-            ConstructRange_141b25670(reinterpret_cast<uint64_t*>(data) + size, a_newSize - size);
-        }
-    } else if (a_newSize >= size) {
-        ConstructRange_141b25670(reinterpret_cast<uint64_t*>(data) + size, a_newSize - size);
-    }
-    if (ok) {
-        size = a_newSize;
-    }
-    return ok;
-}
-}   // namespace f4m_141b25670
 
 // @f4 0x142bfd400
 // `<lambda_3abba1c13f9f91d46194611d18626470>::operator()'::`9'::`dynamic atexit destructor for 'sUnknownFlagC''

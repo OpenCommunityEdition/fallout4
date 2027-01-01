@@ -10,16 +10,19 @@ struct __declspec(dllexport) hkpBallSocketConstraintAtom;
 struct __declspec(dllexport) hkpSetupStabilizationAtom;
 #endif
 
+#include <xmmintrin.h>
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/ragdoll/hkpragdollconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/ragdoll/hkpragdollconstraintdata.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+
+#ifdef BETAVERSION
 template hkEnum<hkpConeLimitConstraintAtom::MeasurementMode, unsigned char>::hkEnum();
 template hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::hkEnum(hkpConstraintAtom::SolvingMethod);
 template hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char>::hkEnum();

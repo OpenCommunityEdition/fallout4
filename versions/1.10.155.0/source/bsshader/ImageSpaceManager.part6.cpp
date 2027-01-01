@@ -831,16 +831,6 @@ void SSLREffect::BSImagespaceShaderSSLRRaytracing_Render(RenderGeometry* geometr
 }
 }   // namespace f4m_142804e40
 
-// @f4 0x142804ed0
-// BSImagespaceShaderVLSScatterAccum::Render   bsimagespaceshadervls.h:1121
-namespace f4m_142804ee0 {
-class BSImagespaceShaderVLSScatterAccum;
-
-void BSImagespaceShaderVLSScatterAccum_Render(BSImagespaceShaderVLSScatterAccum*)
-{
-}
-}   // namespace f4m_142804ee0
-
 // @f4 0x142804ee0
 // BSImagespaceShaderVLSSliceCoord::Render   bsimagespaceshadervls.h:130
 namespace f4m_142804ef0 {

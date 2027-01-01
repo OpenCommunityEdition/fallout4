@@ -8,48 +8,6 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x140cd7f60
-// BGSSaveLoadChangesMap::BGSSaveLoadChangesMap   bgssaveloadchangesmap.cpp:17
-namespace f4m_140cd7f70 {
-extern unsigned char DAT_143789860[];
-class BSReadWriteLock {
-public:
-    BSReadWriteLock();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
-class ChangesHashTable {
-public:
-    unsigned int unknown0, unknown4, unknown8;
-    unsigned int size, freeCount, lastFree;
-    void* sentinel;
-    unsigned int unknown32, unknown36;
-    void* table;
-    ChangesHashTable() : size(0), freeCount(0), lastFree(0), sentinel(DAT_143789860), table(0) {}
-};
-class BGSSaveLoadChangesMap : public ChangesHashTable {
-public:
-    BSReadWriteLock RWLock;
-    BGSSaveLoadChangesMap();
-};
-// src: PC_PDB_2019 0x140cd7f70
-BGSSaveLoadChangesMap::BGSSaveLoadChangesMap() : RWLock(BSReadWriteLock()) {}
-}   // namespace f4m_140cd7f70
-
-// @f4 0x140cd7fa0
-// BGSSaveLoadChangesMap::~BGSSaveLoadChangesMap   bgssaveloadchangesmap.cpp:20
-namespace f4m_140cd7fb0 {
-extern "C" {
-    void BGSSaveLoadChangesMap_RemoveAllChanges(void* param);
-    void BSTScatterTableBase_dtor(void* param2);
-}
-
-void BGSSaveLoadChangesMap_dtor(void* param) {
-    BGSSaveLoadChangesMap_RemoveAllChanges(param);
-    BSTScatterTableBase_dtor((uint8_t*)param + 8);
-}
-}   // namespace f4m_140cd7fb0
-
 // @f4 0x140cd85a0
 // BGSSaveLoadChangesMap::SetChangeFlags   bgssaveloadchangesmap.cpp:107
 namespace f4m_140cd85b0 {
@@ -622,47 +580,6 @@ void BGSSaveLoadChangesMap::SetChanges(uint32_t aiFormID, const BGSFormChanges& 
 }
 }   // namespace f4m_140cd8720
 
-// @f4 0x140cd8ac0
-// <lambda_02d4c07b276d2e601948cef9ade34f83>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140cd8ad0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_02d4c07b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140cd8ad0
-
-// @f4 0x140cd8b50
-// <lambda_77f284c4fae208099d45958fc52a60ce>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140cd8b60 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_77f284c4_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140cd8b60
-
-// @f4 0x140cd8b70
-// <lambda_77f284c4fae208099d45958fc52a60ce>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140cd8b80 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_77f284c4(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140cd8b80
-
 // @f4 0x140cd8e10
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSFormChanges,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<u   bstscattertable.h:962
 namespace f4m_140cd8e20 {
@@ -767,26 +684,3 @@ void DeleteFormChangesBufferFunctor_op_call(ReleaseContext* context, const Relea
     buffer->allocation = 0;
 }
 }   // namespace f4m_140cd9450
-
-// @f4 0x142a9c300
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a9c310 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a9c310
-
-// @f4 0x142bd7eb0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd7ec0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd7ec0

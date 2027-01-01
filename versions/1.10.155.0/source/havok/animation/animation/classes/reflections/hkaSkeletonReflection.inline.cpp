@@ -2,9 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkaSkeleton;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/animation/animation/rig/hkabone.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"

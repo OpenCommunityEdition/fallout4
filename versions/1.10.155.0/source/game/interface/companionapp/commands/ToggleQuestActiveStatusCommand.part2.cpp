@@ -1,29 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x1409fb6e0
-// ToggleQuestActiveStatusCommand::ToggleQuestActiveStatusCommand   togglequestactivestatuscommand.cpp:33
-namespace f4m_1409fb6f0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x20];
-	unsigned __int64 u28;
-	unsigned int u30;
-};
-extern void* DAT_142d12b80[];
-void PipboyCommand_ctor(Object* apThis);
-
-Object* ToggleQuestActiveStatusCommand_ctor(Object* apThis)
-{
-	PipboyCommand_ctor(apThis);
-	apThis->pVtable = DAT_142d12b80;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	return apThis;
-}
-}   // namespace f4m_1409fb6f0
-
 // @f4 0x1409fb710
 // ToggleQuestActiveStatusCommand::Init   togglequestactivestatuscommand.cpp:39
 namespace f4m_1409fb720 {
@@ -126,64 +103,3 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::ToggleQuestActiveStatusComm
 	return 0;
 }
 }   // namespace f4m_1409fb790
-
-// @f4 0x1409fb840
-// ToggleQuestActiveStatusCommand::DoExecute   togglequestactivestatuscommand.cpp:68
-namespace f4m_1409fb850 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned int u8;
-	char pad0c[0x1c];
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-void QuestMenuUtils_ToggleQuestActiveStatus(unsigned int, unsigned int, unsigned int);
-void MemoryManager_UpdateInitState(void*, void*);
-void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
-
-void ToggleQuestActiveStatusCommand_DoExecute(Object* apThis)
-{
-	QuestMenuUtils_ToggleQuestActiveStatus(apThis->u28, apThis->u2c, apThis->u30);
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	unsigned __int64 r2 = (unsigned __int64)DAT_1438cc980.Allocate(0x10, 0, false);
-	if (r2)
-	{
-	PipboyCommandResult_ctor(r2, apThis->u8, 1, 0);
-	return;
-	}
-}
-}   // namespace f4m_1409fb850
-
-// @f4 0x1409fb8c0
-// ToggleQuestActiveStatusCommand::`scalar deleting destructor'
-namespace f4m_1409fb8d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* ToggleQuestActiveStatusCommand_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    PipboyCommand_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1409fb8d0

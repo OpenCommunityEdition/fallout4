@@ -5,17 +5,6 @@
 #include <string.h>
 #include <windows.h>
 
-// @f4 0x14077ba70
-// PathingSpace::PathingSpace   pathingspace.cpp:21
-namespace f4m_14077ba80 {
-struct RC { unsigned int rc; RC() : rc(0) {} };
-template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
-// src: RTTI
-struct PathingSpace : RC { virtual ~PathingSpace(); void* m10; unsigned int m18; PathingSpace(); };
-// src: RTTI
-PathingSpace::PathingSpace() : m10(0), m18(0xffffffff) {}
-}   // namespace f4m_14077ba80
-
 // @f4 0x14077baa0
 // PathingSpace::PathingSpace   pathingspace.cpp:32
 namespace f4m_14077bab0 {
@@ -84,22 +73,6 @@ PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* worldSpa
     return pathingSpace;
 }
 }   // namespace f4m_14077bab0
-
-// @f4 0x14077bb00
-// PathingSpace::~PathingSpace   pathingspace.cpp:65
-namespace f4m_14077bb10 {
-// The destructor of BSPathingSpace: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class BSPathingSpace {
-public:
-    virtual ~BSPathingSpace();
-};
-
-BSPathingSpace::~BSPathingSpace()
-{
-}
-}   // namespace f4m_14077bb10
 
 // @f4 0x14077bb20
 // PathingSpace::GetType   pathingspace.cpp:71
@@ -214,123 +187,3 @@ bool PathingSpace::IsEqual(const BSTSmartPointer<BSPathingSpace>& aspSpace) cons
     return bResult;
 }
 }   // namespace f4m_14077bbb0
-
-// @f4 0x14077bc40
-// PathingSpace::GetFlightMaximumHeightAtPosition   pathingspace.cpp:109
-namespace f4m_14077bc50 {
-struct Arg3;
-struct Object;
-
-struct Arg3
-{
-	unsigned int u0;
-};
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned int u18;
-};
-
-unsigned char TESWorldSpace_GetFlightMaxHeightAtPoint(unsigned __int64);
-
-unsigned char PathingSpace_GetFlightMaximumHeightAtPosition(Object* apThis, void*, void*, Arg3* apArg3)
-{
-	apArg3->u0 = 0xff7fffff;
-	if (apThis->u18 == 1)
-	{
-	unsigned char r0 = TESWorldSpace_GetFlightMaxHeightAtPoint(apThis->u10);
-	unsigned __int64 v0 = r0;
-	if ((unsigned char)v0)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_14077bc50
-
-// @f4 0x14077bc90
-// <lambda_215df5de4ea3b91a4d81e879a9d6ac06>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14077bca0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_215df5de_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14077bca0
-
-// @f4 0x14077bd60
-// <lambda_950244444dcb463dd78d153fea49a77a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14077bd70 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_95024444_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14077bd70
-
-// @f4 0x14077bd80
-// <lambda_950244444dcb463dd78d153fea49a77a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14077bd90 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_95024444(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14077bd90
-
-// @f4 0x14077be70
-// PathingSpace::`scalar deleting destructor'
-namespace f4m_14077be80 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cfff60;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* PathingSpace_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142cfff60;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_14077be80

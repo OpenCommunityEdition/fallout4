@@ -6,44 +6,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x140c4b890
-// PipboyRadioData::PipboyRadioData   pipboyradiodata.cpp:38
-namespace f4m_140c4b8a0 {
-struct PipboyObject;
-struct PipboyDataGroupArg_FUN_140c05010;
-
-class PipboyDataGroup {
-public:
-    PipboyDataGroup(PipboyDataGroupArg_FUN_140c05010* manager, PipboyObject* parent);
-    virtual ~PipboyDataGroup();
-    char groupData[0x90];
-};
-
-template <class Event> struct BSTEventSource;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& event, BSTEventSource<Event>* source);
-};
-
-struct RadioManager { struct PipboyFrequencyDetectionEvent; struct PipboyRadioTuningEvent; };
-
-// src: RTTI (PipboyRadioData and its event sink vtable)
-class PipboyRadioData : public PipboyDataGroup,
-                          public BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>,
-                         public BSTEventSink<RadioManager::PipboyRadioTuningEvent> {
-public:
-    PipboyRadioData(PipboyDataGroupArg_FUN_140c05010* manager, PipboyObject* parent);
-    virtual ~PipboyRadioData();
-    PipboyObject* radioObject;
-};
-
-PipboyRadioData::PipboyRadioData(PipboyDataGroupArg_FUN_140c05010* manager, PipboyObject* parent)
-    : PipboyDataGroup(manager, parent), radioObject(parent)
-{
-}
-}   // namespace f4m_140c4b8a0
-
 // @f4 0x140c4b8f0
 // PipboyRadioData::Populate   pipboyradiodata.cpp:76
 namespace f4m_140c4b900 {
@@ -126,66 +88,6 @@ done:
     BSTScatterTableBase_dtor(&radioStations.table);
 }
 }   // namespace f4m_140c4b900
-
-// @f4 0x140c4ba00
-// PipboyRadioData::DoClearData   pipboyradiodata.cpp:44
-namespace f4m_140c4ba10 {
-// PipboyRadioData_DoClearData: passes the call on to the object held at +0xA8.
-// src: reasoned (name unknown)
-struct Inner_140c4ba10 {
-    uint64_t unk00;  // 00
-
-    void PipboyArray_Clear();
-};
-
-struct Object_140c4ba10 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    Inner_140c4ba10* inner;  // A8
-
-    void PipboyRadioData_DoClearData();
-};
-
-void Object_140c4ba10::PipboyRadioData_DoClearData()
-{
-    inner->PipboyArray_Clear();
-}
-}   // namespace f4m_140c4ba10
-
-// @f4 0x140c4ba20
-// PipboyRadioData::DoClearSink   pipboyradiodata.cpp:52
-namespace f4m_140c4ba30 {
-extern "C" void RadioManager_UnregisterPipboyFrequencyDetectionSink(void* self);
-extern "C" void RadioManager_UnregisterPipboyRadioTuningSink(void* self);
-
-extern "C" void PipboyRadioData_DoClearSink(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* first = (p != nullptr) ? p + 0x98 : (uint8_t*)nullptr;
-    RadioManager_UnregisterPipboyFrequencyDetectionSink(first);
-    void* second = (p != nullptr) ? p + 0xA0 : (uint8_t*)nullptr;
-    RadioManager_UnregisterPipboyRadioTuningSink(second);
-}
-}   // namespace f4m_140c4ba30
 
 // @f4 0x140c4ba70
 // PipboyRadioData::GetRadioStation   pipboyradiodata.cpp:93
@@ -645,50 +547,6 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_op_call(char* arg0, char* arg1, v
     return 1;
 }
 }   // namespace f4m_140c4c520
-
-// @f4 0x140c4c5a0
-// PipboyRadioData::`scalar deleting destructor'
-namespace f4m_140c4c5b0 {
-struct OwnedObject;
-
-struct Object_140c4c5b0
-{
-    void* vtable;                     
-    uint8_t unk08[0x58];              
-    CRITICAL_SECTION criticalSection; 
-    uint8_t unk88[0x10];              
-    void* eventVtable;                
-    void* radioVtable;                
-};
-
-extern "C" uint8_t DAT_142d2a3c8[];
-extern "C" uint8_t DAT_142d2a3b0[];
-extern "C" uint8_t DAT_142d2a038[];
-extern "C" void (*imp_DeleteCriticalSection)(void*);
-
-extern int DAT_1438cce00;
-extern uint64_t DAT_1438cc980;
-
-void BSTEventSource_dtor(void* section);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
-
-Object_140c4c5b0* PipboyRadioData_scalar_deleting_destructor(Object_140c4c5b0* object, unsigned int deleteFlags)
-{
-    object->radioVtable = DAT_142d2a3c8;
-    object->eventVtable = DAT_142d2a3b0;
-    object->vtable = DAT_142d2a038;
-    imp_DeleteCriticalSection(&object->criticalSection);
-    BSTEventSource_dtor(&object->unk08);
-    if (deleteFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState((uint64_t*)reinterpret_cast<uint8_t*>(&DAT_1438cc980), &DAT_1438cce00);
-        MemoryManager_Deallocate((uint64_t*)reinterpret_cast<uint8_t*>(&DAT_1438cc980), (OwnedObject*)object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c4c5b0
 
 // @f4 0x142a93e20
 // `dynamic initializer for 'PipboyRadioData::StationActiveKeySC''   pipboyradiodata.cpp:28

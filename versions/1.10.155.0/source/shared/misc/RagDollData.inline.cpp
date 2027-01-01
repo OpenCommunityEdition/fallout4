@@ -5,17 +5,26 @@ namespace RagdollSystemUtils { struct __declspec(dllexport) InitRagdollFunctor; 
 namespace AnimationSystemUtils { struct __declspec(dllexport) SyncFromTargetFunctor; }
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) NiPoint4;
+class __declspec(dllexport) bhkNPCollisionObjectBase;
 class __declspec(dllexport) CFilter;
+class __declspec(dllexport) bhkNPCollisionObject;
 
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
@@ -23,6 +32,7 @@ class __declspec(dllexport) CFilter;
 #include "shared/animation/animationsystemutils.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/animation/ragdollsystemutils.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 
 template void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::HasRagdollFunctor>(RagdollSystemUtils::HasRagdollFunctor &);
 template void IAnimationGraphManagerHolder::ForEachAnimationGraph<RagdollSystemUtils::HasRagdollFunctor>(RagdollSystemUtils::HasRagdollFunctor &);

@@ -1,6 +1,11 @@
+#include "bsmain/setting.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
+
+namespace TESModelDB { bool ExistsIn(const char *); }
+namespace { extern SettingT<GameSettingCollection> *strRankSuffixA[11]; }
+namespace { extern SettingT<GameSettingCollection> sRankSuffixXX; }
 
 namespace {
 
@@ -35,6 +40,39 @@ void Mod::Reset() {
     cMaxRank = 0;
     cLvlsPerTierScaledOffset = 0;
     cPriority = 0;
+}
+
+void Mod::InitializeData() {
+    bOptional = false;
+    bChildrenExclusive = false;
+    cTargetFormType = 0;
+    cMaxRank = 0;
+    cLvlsPerTierScaledOffset = 0;
+    cPriority = 0;
+}
+
+bool Mod::GetHighResOrFirstPersonModelName(bool abFirstPerson, char *apOutModelNameBuffer, unsigned int auiOutModelNameBufferSize) const {
+    if (apOutModelNameBuffer) {
+        if (abFirstPerson && GetFirstPersonModel(apOutModelNameBuffer, auiOutModelNameBufferSize)) {
+            bool bExistsIn = TESModelDB::ExistsIn(apOutModelNameBuffer);
+            if (!bExistsIn) {
+                if (GetHighResLODModel(apOutModelNameBuffer, auiOutModelNameBufferSize))
+                    return TESModelDB::ExistsIn(apOutModelNameBuffer);
+                return false;
+            }
+            return bExistsIn;
+        }
+        if (GetHighResLODModel(apOutModelNameBuffer, auiOutModelNameBufferSize))
+            return TESModelDB::ExistsIn(apOutModelNameBuffer);
+        return false;
+    }
+    return false;
+}
+
+const char *Mod::GetRankSuffix(unsigned int auiRank) {
+    if (auiRank <= 10)
+        return strRankSuffixA[auiRank]->String();
+    return sRankSuffixXX.String();
 }
 
 }}  // namespace BGSMod::Attachment

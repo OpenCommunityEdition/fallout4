@@ -4,13 +4,21 @@ class __declspec(dllexport) hkbRagdollInterface;
 class __declspec(dllexport) hkbnpRagdollInterface;
 class __declspec(dllexport) hknpRagdoll;
 class __declspec(dllexport) hkbnpPhysicsInterface;
+class __declspec(dllexport) hknpConstraintManager;
 
+#include <xmmintrin.h>
+#include "havok/behavior/physicsbridge/hkbnpphysicsinterface.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
+#include "havok/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 #include "havok/source/animation/physicsbridge/ragdoll/hknpragdoll.h"
 #include "havok/source/behavior/physicsbridge/hkbnpphysicsinterface.h"
 #include "havok/source/behavior/physicsbridge/ragdoll/hkbnpragdollinterface.h"
@@ -22,10 +30,8 @@ class __declspec(dllexport) hkbnpPhysicsInterface;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
+#include "havok/source/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -34,6 +40,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template hknpShape * hkPointerMap<hknpShape const *, hknpShape *, hkContainerHeapAllocator>::LoadCast<hknpShape *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hknpShape const *, hknpShape *, hkContainerHeapAllocator>::StoreCast<hknpShape *>(hknpShape *);
 template unsigned __int64 hkPointerMap<hknpShape const *, hknpShape *, hkContainerHeapAllocator>::StoreCast<hknpShape const *>(hknpShape const *);
@@ -62,7 +69,6 @@ template hkArray<hkRefPtr<hkReferencedObject>, hkContainerHeapAllocator>::~hkArr
 template hkArrayBase<hkLocalFrame *>::~hkArrayBase();
 template hkArrayBase<hkReferencedObject *>::~hkArrayBase();
 template hkArrayBase<hkRefPtr<hkReferencedObject>>::~hkArrayBase();
-template hkPointerMap<hknpShape const *, hknpShape *, hkContainerHeapAllocator>::~hkPointerMap();
 template hkRefPtr<hkbnpPhysicsInterface>::~hkRefPtr();
 template hkRefPtr<hknpRagdollData>::~hkRefPtr();
 template void hkRefPtr<hkReferencedObject>::operator delete(void *, unsigned __int64);
@@ -113,7 +119,3 @@ template void hkRefPtr<hknpRagdoll>::setAndDontIncrementRefCount(hknpRagdoll *);
 template void hkArray<hkReferencedObject *, hkContainerHeapAllocator>::swap(hkArray<hkReferencedObject *, hkContainerHeapAllocator> &);
 template hkLocalFrame * hkRefPtr<hkLocalFrame>::val() const;
 template hknpRagdollData * hkRefPtr<hknpRagdollData>::val() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

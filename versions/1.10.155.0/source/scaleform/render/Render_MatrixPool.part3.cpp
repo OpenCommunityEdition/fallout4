@@ -84,15 +84,6 @@ Object* MatrixPoolImpl_MatrixPool_ctor(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_14233f150
 
-// @f4 0x14233f1d0
-// Scaleform::Render::MatrixPoolImpl::EntryHandleTable::~EntryHandleTable   render_matrixpool.cpp:168
-namespace f4m_14233f1e0 {
-// Does nothing (an empty override or callback).
-void MatrixPoolImpl_EntryHandleTable_dtor()
-{
-}
-}   // namespace f4m_14233f1e0
-
 // @f4 0x14233f1e0
 // Scaleform::Render::MatrixPoolImpl::MatrixPool::~MatrixPool   render_matrixpool.cpp:405
 namespace f4m_14233f1f0 {
@@ -513,45 +504,6 @@ Handle_14233f680 Registry_14233f680::MatrixPoolImpl_MatrixPool_CreateMatrix_5(ui
     return Handle_14233f680(MatrixPoolImpl_MatrixPool_createMatrixHelper(Render_Matrix2x4_Identity, Render_Cxform_Identity, flags));
 }
 }   // namespace f4m_14233f680
-
-// @f4 0x14233f7c0
-// Scaleform::Render::MatrixPoolImpl::MatrixPool::MemorySqueeze   render_matrixpool.cpp:488
-namespace f4m_14233f7d0 {
-extern "C" bool MatrixPoolImpl_MatrixPool_squeezeMemoryRange(void* self, void* a, void* b, uint32_t c);
-
-struct Cls_14233f7d0 {
-    uint8_t unk00[0x18];
-    uint64_t unk18;
-    uint8_t unk20[8];
-    uint64_t unk28;
-    uint8_t unk30[0x38];
-    void* unk68;
-    uint8_t unk70[8];
-    void* unk78;
-};
-
-extern "C" bool MatrixPoolImpl_MatrixPool_MemorySqueeze(Cls_14233f7d0* self, uint32_t mode)
-{
-    if (mode != 2) {
-        uint64_t r8 = (self->unk18 + self->unk18 * 2) >> 5;
-        if (self->unk28 < r8) {
-            return false;
-        }
-    }
-    if (mode == 0) {
-        void* rdx = self->unk78;
-        if (rdx != nullptr) {
-            void** r8 = static_cast<void**>(self->unk68);
-            if (MatrixPoolImpl_MatrixPool_squeezeMemoryRange(self, rdx, *r8, 0)) {
-                return true;
-            }
-        }
-    }
-    void* rdx = self->unk68;
-    void* r8 = *static_cast<void**>(rdx);
-    return MatrixPoolImpl_MatrixPool_squeezeMemoryRange(self, rdx, r8, mode);
-}
-}   // namespace f4m_14233f7d0
 
 // @f4 0x14233f8f0
 // Scaleform::Render::MatrixPoolImpl::DataHeader::Release   render_matrixpool.cpp:244

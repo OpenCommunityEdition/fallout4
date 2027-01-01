@@ -103,39 +103,6 @@ void* BSNiNode_CreateClone(void* self, void* arg) {
 }
 }   // namespace f4m_141cd4660
 
-// @f4 0x141cd46f0
-// BSNiNode::CopyMembers   bsninode.cpp:143
-namespace f4m_141cd4700 {
-void NiNode_CopyMembers();
-
-void BSNiNode_CopyMembers(void)
-{
-    NiNode_CopyMembers();
-    return;
-}
-}   // namespace f4m_141cd4700
-
-// @f4 0x141cd4700
-// BSNiNode::BSNiNode   bsninode.cpp:25
-namespace f4m_141cd4710 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern void* DAT_142e312a8[];
-void NiNode_ctor(Object*, unsigned int);
-
-Object* BSNiNode_ctor(Object* apThis)
-{
-	NiNode_ctor(apThis, 0);
-	apThis->pVtable = DAT_142e312a8;
-	return apThis;
-}
-}   // namespace f4m_141cd4710
-
 // @f4 0x141cd4a30
 // BSNiNode::SetNewName   bsninode.cpp:153
 namespace f4m_141cd4a40 {

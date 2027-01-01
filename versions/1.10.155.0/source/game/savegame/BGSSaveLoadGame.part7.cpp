@@ -368,18 +368,6 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
 }
 }   // namespace f4m_140cdc6f0
 
-// @f4 0x140cdc9a0
-// BGSSaveLoadGame::LoadCreatedReference   bgssaveloadgame.cpp:1071
-namespace f4m_140cdc9b0 {
-void BGSSaveLoadReferencesMap_LoadChangedReference(char*, void*, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadGame_LoadCreatedReference(char* arg0, void* arg1)
-{
-    BGSSaveLoadReferencesMap_LoadChangedReference((arg0 + 0xE0), arg1, 0);
-}
-}   // namespace f4m_140cdc9b0
-
 // @f4 0x140cdcca0
 // BGSSaveLoadGame::ShouldUnloadForm   bgssaveloadgame.cpp:1166
 namespace f4m_140cdccb0 {
@@ -725,25 +713,6 @@ void BGSSaveLoadGame_LoadCell(SaveGame* save, SaveForm* form, LoadContext* conte
 }
 }   // namespace f4m_140cdcd40
 
-// @f4 0x140cdce10
-// BGSSaveLoadGame::HasReferenceChangedCells   bgssaveloadgame.cpp:1246
-namespace f4m_140cdce20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xe0];
-    unsigned char me0; // +0xe0
-};
-
-void BGSSaveLoadReferencesMap_GetMovedReference(void*);
-
-void BGSSaveLoadGame_HasReferenceChangedCells(Object* apArg1)
-{
-    BGSSaveLoadReferencesMap_GetMovedReference(&apArg1->me0);
-}
-}   // namespace f4m_140cdce20
-
 // @f4 0x140cdce30
 // BGSSaveLoadGame::ShouldAddChanges   bgssaveloadgame.cpp:1615
 namespace f4m_140cdce40 {
@@ -850,66 +819,6 @@ bool Owner_140cdce40::BGSSaveLoadGame_ShouldAddChanges(Target_140cdce40* obj, bo
 }
 }   // namespace f4m_140cdce40
 
-// @f4 0x140cdced0
-// BGSSaveLoadGame::AddChange   bgssaveloadgame.cpp:1636
-namespace f4m_140cdcee0 {
-class TESForm { public: char pad[0x14]; uint32_t iFormID; };
-class BGSChangeFlags { public: int iFlags; };
-class BGSSaveLoadChangesMap { public: void AddChangeFlags(uint32_t aiFormID, BGSChangeFlags aChanges); };
-class BGSSaveLoadGame {
-public:
-    char pad[0x350];
-    BGSSaveLoadChangesMap* pChangesMap;
-    bool ShouldAddChanges(TESForm* apForm, bool abForceAdd);
-    bool AddChange(TESForm* apForm, BGSChangeFlags aiChanges, bool abForceAdd);
-};
-
-// src: PC_PDB_2019 0x140cdcee0
-bool BGSSaveLoadGame::AddChange(TESForm* apForm, BGSChangeFlags aiChanges, bool abForceAdd) {
-    if (!ShouldAddChanges(apForm, abForceAdd)) return false;
-    pChangesMap->AddChangeFlags(apForm->iFormID, aiChanges);
-    return true;
-}
-}   // namespace f4m_140cdcee0
-
-// @f4 0x140cdcf30
-// BGSSaveLoadGame::GetChange   bgssaveloadgame.cpp:1648
-namespace f4m_140cdcf40 {
-// Which parts of a form changed.  src: modding community (Buffout 4 PDB)
-struct BGSChangeFlags {
-    uint32_t flags;
-};
-
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t formID;  // src: modding community
-};
-
-// The change records of a save.  src: modding community (Buffout 4 PDB)
-class BGSSaveLoadChangesMap {
-public:
-    // BGSSaveLoadChangesMap::CheckChangeFlags  // src: modding community (Buffout 4 PDB)
-    bool BGSSaveLoadChangesMap_CheckChangeFlags(uint32_t formID, BGSChangeFlags flags);
-};
-
-// The save/load manager.  src: modding community (Buffout 4 PDB)
-class BGSSaveLoadGame {
-public:
-    bool GetChange(TESForm* form, BGSChangeFlags flags);
-
-    uint8_t pad000[0x350];
-    BGSSaveLoadChangesMap* changesMap;  // src: reasoned
-};
-
-// Whether the form has any of these changes recorded.  src: modding community (Buffout 4 PDB)
-bool BGSSaveLoadGame::GetChange(TESForm* form, BGSChangeFlags flags)
-{
-    return changesMap->BGSSaveLoadChangesMap_CheckChangeFlags(form->formID, flags);
-}
-}   // namespace f4m_140cdcf40
-
 // @f4 0x140cdcf50
 // BGSSaveLoadGame::GetOldChange   bgssaveloadgame.cpp:1658
 namespace f4m_140cdcf60 {
@@ -949,21 +858,6 @@ bool FUN_140cdcf60_Object::BGSSaveLoadGame_GetOldChange(FUN_140cdcf60_FormPtr fo
     return false;
 }
 }   // namespace f4m_140cdcf60
-
-// @f4 0x140cdcf80
-// BGSSaveLoadGame::GetChangeFlags   bgssaveloadgame.cpp:1671
-namespace f4m_140cdcf90 {
-void BGSSaveLoadChangesMap_GetChangeFlags(char*, char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BGSSaveLoadGame_GetChangeFlags(char* arg0, char* arg1, char* arg2)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg2 + 0x14));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x350));
-    BGSSaveLoadChangesMap_GetChangeFlags(value2, arg1, value1);
-    return arg1;
-}
-}   // namespace f4m_140cdcf90
 
 // @f4 0x140cdcfb0
 // BGSSaveLoadGame::ShouldRemoveChanges   bgssaveloadgame.cpp:1679
@@ -1162,67 +1056,6 @@ void BGSSaveLoadGame::RemoveChange(TESForm* form, BGSChangeFlags changeFlags)
 }
 }   // namespace f4m_140cdd010
 
-// @f4 0x140cdd150
-// BGSSaveLoadGame::ClearChanges   bgssaveloadgame.cpp:1718
-namespace f4m_140cdd160 {
-void BGSSaveLoadChangesMap_RemoveChanges(char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadGame_ClearChanges(char* arg0, uint32_t arg1)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x350));
-    BGSSaveLoadChangesMap_RemoveChanges(value1, arg1);
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x358));
-    if (value3 != 0) {
-        BGSSaveLoadChangesMap_RemoveChanges(value3, arg1);
-    }
-}
-}   // namespace f4m_140cdd160
-
-// @f4 0x140cdd1b0
-// BGSSaveLoadGame::RevertAllChanges   bgssaveloadgame.cpp:1740
-namespace f4m_140cdd1c0 {
-uint64_t BGSSaveLoadReferencesMap_Clear(uint64_t);
-uint64_t BGSSaveLoadGlobalData_RevertGlobalData(uint8_t);
-uint64_t BGSSaveLoadGame_RevertCurrentChanges(uint64_t, uint32_t, uint32_t);
-uint64_t BGSSaveLoadGame_PerformQueuedInitPackageLocations(uint64_t);
-uint64_t Calendar_SetRawDaysPassed(uint64_t);
-
-extern uint64_t DAT_1458d0ac0;
-
-uint64_t BGSSaveLoadGame_RevertAllChanges(uint64_t arg1)
-{
-    *reinterpret_cast<uint32_t*>(arg1 + 0x360) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x360) | 2);
-    BGSSaveLoadReferencesMap_Clear((arg1 + 0xe0));
-    BGSSaveLoadGlobalData_RevertGlobalData(1);
-    BGSSaveLoadGame_RevertCurrentChanges(arg1, 0, 0);
-    BGSSaveLoadGame_PerformQueuedInitPackageLocations(arg1);
-    const uint64_t value6 = DAT_1458d0ac0;
-    const uint64_t callResult5 = Calendar_SetRawDaysPassed(value6);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x360) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x360) & 0xfffffffdu);
-    return callResult5;
-}
-}   // namespace f4m_140cdd1c0
-
-// @f4 0x140cddf40
-// BGSSaveLoadGame::QueueSubBuffer   bgssaveloadgame.cpp:1734
-namespace f4m_140cddf50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x228];
-    unsigned char m228; // +0x228
-};
-
-void BGSSaveLoadQueuedSubBufferMap_QueueSubBuffer(void*);
-
-void BGSSaveLoadGame_QueueSubBuffer(Object* apArg1)
-{
-    BGSSaveLoadQueuedSubBufferMap_QueueSubBuffer(&apArg1->m228);
-}
-}   // namespace f4m_140cddf50
-
 // @f4 0x140cddf60
 // BGSSaveLoadGame::ClearForm   bgssaveloadgame.cpp:1757
 namespace f4m_140cddf70 {
@@ -1364,20 +1197,6 @@ void BGSSaveLoadGame::ClearForm(TESForm* apForm) {
     }
 }
 }   // namespace f4m_140cddf70
-
-// @f4 0x140cde0a0
-// BGSSaveLoadGame::ClearFormID   bgssaveloadgame.cpp:1789
-namespace f4m_140cde0b0 {
-extern "C" {
-    void* TESForm_GetFormByNumericID(int32_t param_ecx, int32_t param_edx);
-    void BGSSaveLoadGame_ClearForm(void* param_rcx, void* param_rdx);
-}
-
-void BGSSaveLoadGame_ClearFormID(void* param_rcx, int32_t param_edx) {
-    void* result = TESForm_GetFormByNumericID(param_edx, param_edx);
-    BGSSaveLoadGame_ClearForm(param_rcx, result);
-}
-}   // namespace f4m_140cde0b0
 
 // @f4 0x140cde0d0
 // BGSSaveLoadGame::DeleteForm   bgssaveloadgame.cpp:1795
@@ -1868,135 +1687,6 @@ bool BGSSaveLoadGame::HasLoadFormBuffer(unsigned int aiFormID) const
 }
 }   // namespace f4m_140cde330
 
-// @f4 0x140cde370
-// BGSSaveLoadGame::IsFormIDInUse   bgssaveloadgame.cpp:1879
-namespace f4m_140cde380 {
-// BGSSaveLoadGame_IsFormIDInUse: passes the call on to the object held at +0x350.
-// src: reasoned (name unknown)
-struct Inner_140cde380 {
-    uint64_t unk00;  // 00
-
-    void BGSSaveLoadChangesMap_HasChanges();
-};
-
-struct Object_140cde380 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
-    uint64_t unk348;  // 348
-    Inner_140cde380* inner;  // 350
-
-    void BGSSaveLoadGame_IsFormIDInUse();
-};
-
-void Object_140cde380::BGSSaveLoadGame_IsFormIDInUse()
-{
-    inner->BGSSaveLoadChangesMap_HasChanges();
-}
-}   // namespace f4m_140cde380
-
 // @f4 0x140cde390
 // BGSSaveLoadGame::IsFormUnloaded   bgssaveloadgame.cpp:1887
 namespace f4m_140cde3a0 {
@@ -2013,25 +1703,6 @@ bool BGSSaveLoadGame_IsFormUnloaded(char* arg0, uint32_t arg1)
     return value4;
 }
 }   // namespace f4m_140cde3a0
-
-// @f4 0x140cde3c0
-// BGSSaveLoadGame::SaveGameWarningFunction   bgssaveloadgame.cpp:1894
-namespace f4m_140cde3d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x320];
-    unsigned char m8; // +0x8
-};
-
-void BGSSaveLoadHistory_AddNoteVarArgs(void*);
-
-void BGSSaveLoadGame_SaveGameWarningFunction(Object* apArg1)
-{
-    BGSSaveLoadHistory_AddNoteVarArgs(&apArg1->m8);
-}
-}   // namespace f4m_140cde3d0
 
 // @f4 0x140cde3e0
 // BGSSaveLoadGame::DisplayReferenceDebugText   bgssaveloadgame.cpp:2269
@@ -2096,36 +1767,6 @@ fail:
     return 0;
 }
 }   // namespace f4m_140cde410
-
-// @f4 0x140cde470
-// BGSSaveLoadGame::GetCurrentMinorVersion   bgssaveloadgame.cpp:84
-namespace f4m_140cde480 {
-// movzx eax, byte ptr [rcx + 0x364]. // src: reasoned name
-
-unsigned char BGSSaveLoadGame_GetCurrentMinorVersion(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x364);
-}
-}   // namespace f4m_140cde480
-
-// @f4 0x140cde480
-// BGSSaveLoadGame::ClearSubBuffersForForm   bgssaveloadgame.cpp:2401
-namespace f4m_140cde490 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x228];
-    unsigned char m228; // +0x228
-};
-
-void BGSSaveLoadQueuedSubBufferMap_ClearQueuedSubBuffer(void*);
-
-void BGSSaveLoadGame_ClearSubBuffersForForm(Object* apArg1)
-{
-    BGSSaveLoadQueuedSubBufferMap_ClearQueuedSubBuffer(&apArg1->m228);
-}
-}   // namespace f4m_140cde490
 
 // @f4 0x140cde4a0
 // BGSSaveLoadGame::QueueMoveToEditorLocation   bgssaveloadgame.cpp:1592
@@ -3259,62 +2900,6 @@ int SortSaveForms_f(const SaveForm& left, const SaveForm& right)
 }
 }   // namespace f4m_140ce0570
 
-// @f4 0x140ce05a0
-// <lambda_650f9711b2479746b0ea493984b82161>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ce05b0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_650f9711_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140ce05b0
-
-// @f4 0x140ce06b0
-// <lambda_efbdab3c9a619daf59f8f2ff781ecbf9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ce06c0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_efbdab3c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140ce06c0
-
-// @f4 0x140ce06d0
-// <lambda_efbdab3c9a619daf59f8f2ff781ecbf9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ce06e0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_efbdab3c(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140ce06e0
-
 // @f4 0x140ce0810
 // BSTArray<`anonymous namespace'::SaveForm,BSScrapArrayAllocator>::Add<unsigned int,BGSFormChanges>   bstarray.inl:641
 namespace f4m_140ce0820 {
@@ -3521,27 +3106,6 @@ void ArrayQuickSortRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_
 }
 }   // namespace f4m_140ce09b0
 
-// @f4 0x140ce0a50
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::ClearEachImpl<BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectAren   bstbtree.h:359
-namespace f4m_140ce0a60 {
-extern void BSTBTreePolicy_ClearNode(void* self, void* a2, void* arg, bool flag);
-extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
-
-void BSTBTreePolicy_ClearEachImpl(void* self, void* arg, bool freeNodes)
-{
-    uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode(self, base + 0x10, arg, freeNodes);
-    if (freeNodes) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x40);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
-        }
-    }
-    *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
-}
-}   // namespace f4m_140ce0a60
-
 // @f4 0x140ce0ab0
 // BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::ClearNode<BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScr   bstbtree.h:1145
 namespace f4m_140ce0ac0 {
@@ -3594,41 +3158,6 @@ void Tree_140ce0ac0::BSTBTreePolicy_ClearNode(Node_140ce0ac0*& nodeRef, void* sc
     nodeRef = nullptr;
 }
 }   // namespace f4m_140ce0ac0
-
-// @f4 0x140ce0d10
-// BSTHashMapBase<BSTHashMapTraits<unsigned int,BGSFormChanges,BSTDefaultScatterTable<unsigned int,BGSFormChanges> > >::ConditionalRemoveAt<`anonymous namespace'::ShouldRemoveFormFunctor>   bsthashmap.h:244
-namespace f4m_140ce0d20 {
-// BSTHashMapBase_ConditionalRemoveAt: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
-
-struct Table_140ce0d20
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
-};
-
-struct Owner_140ce0d20
-{
-	void*           vtbl;   // 00
-	Table_140ce0d20 table;  // 08
-
-	void BSTHashMapBase_ConditionalRemoveAt(const uint32_t& a_key, void* a_value);
-};
-void Owner_140ce0d20::BSTHashMapBase_ConditionalRemoveAt(const uint32_t& a_key, void* a_value)
-{
-	Table_140ce0d20* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC(&hash, a_key, 0);
-	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, a_value);
-}
-}   // namespace f4m_140ce0d20
 
 // @f4 0x140ce0d70
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BGSFormChanges,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:606
@@ -3742,35 +3271,6 @@ template bool FormChangesKernel::ConditionalRemoveAt<ShouldRemoveFormFunctor>(Fo
                                                                              const uint32_t& arKey,
                                                                              ShouldRemoveFormFunctor& arFunctor);
 }   // namespace f4m_140ce0d80
-
-// @f4 0x140ce0e40
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSFormChanges,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<u   bstscattertable.h:1167
-namespace f4m_140ce0e50 {
-// BSTScatterTableBase_ConditionalRemoveAtImpl: hashes a 32-bit key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
-
-struct Table_140ce0e50
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
-	void BSTScatterTableBase_ConditionalRemoveAtImpl(const uint32_t& a_key, void* a_value);
-};
-
-void Table_140ce0e50::BSTScatterTableBase_ConditionalRemoveAtImpl(const uint32_t& a_key, void* a_value)
-{
-	Table_140ce0e50* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC(&hash, a_key, 0);
-	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, a_value);
-}
-}   // namespace f4m_140ce0e50
 
 // @f4 0x140ce0f80
 // BSTArray<ConstructFormData,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::LoadReconstructedFormFunctor>   bstarray.h:712
@@ -4275,50 +3775,6 @@ bool ExpiredCellTree::InsertEntry(Node *&arpNode, const __int64 &arKey, const in
 }
 }   // namespace f4m_140ce15e0
 
-// @f4 0x140ce16c0
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::InsertEntryAtRoot<BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObject   bstbtree.h:507
-namespace f4m_140ce16d0 {
-extern "C" void *BSTObjectArenaScrapAlloc_Allocate(void *pool, unsigned int size);
-extern "C" void BSTBTreePolicy_InsertEntry_2(void *pool, void *slot, unsigned long long a3,
-                              unsigned long long a4, unsigned long long a5, bool a6);
-
-// Pool node handed out by the allocator; links via the next pointer.
-struct PoolNode_140ce16d0 {
-    char pad_a[0x40];
-    PoolNode_140ce16d0 *next;
-    char pad_b[0x20];
-    unsigned int state;
-};
-
-// Owner holding the active slot and the free list head.
-struct SlotPool_140ce16d0 {
-    char pad_a[0xc];
-    unsigned int node_count;
-    PoolNode_140ce16d0 *slot;
-    PoolNode_140ce16d0 *free_list;
-};
-
-// Acquires the pool slot from the free list or a fresh allocation,
-// then forwards the arguments to the per-type handler.
-// src: reasoned name
-void AcquireSlotAndDispatch_140ce16d0(SlotPool_140ce16d0 *pool, unsigned long long a2,
-                             unsigned long long a3, unsigned long long a4, bool a5) {
-    if (pool->slot == 0) {
-        PoolNode_140ce16d0 *node = pool->free_list;
-        if (node != 0) {
-            pool->free_list = node->next;
-        } else {
-            node = (PoolNode_140ce16d0 *)BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
-            pool->node_count += 0x4;
-        }
-        node->state = 0;
-        pool->slot = node;
-        node->next = 0;
-    }
-    BSTBTreePolicy_InsertEntry_2(pool, (void *)&pool->slot, a2, a3, a4, a5);
-}
-}   // namespace f4m_140ce16d0
-
 // @f4 0x140ce18f0
 // QuickSort<`anonymous namespace'::SaveForm,int __cdecl(A0xc9231702::SaveForm const &,A0xc9231702::SaveForm const &),BSScrapArrayAllocator>   bstarrayalg.inl:99
 namespace f4m_140ce1900 {
@@ -4413,193 +3869,6 @@ bool BSTBTreePolicy_Search(ExpiredCellNode_140ce1a00 * apNode, const __int64 & a
     return bResult;
 }
 }   // namespace f4m_140ce1a00
-
-// @f4 0x140ce1c00
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::SetAtImpl<BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScr   bstbtree.h:251
-namespace f4m_140ce1c10 {
-struct Arg;
-void BSTBTreePolicy_InsertEntryAtRoot(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
-
-// Forwards the call with the flag off.
-void BSTBTreePolicy_SetAtImpl(Arg* a, Arg* b, Arg* c, Arg* d)
-{
-    BSTBTreePolicy_InsertEntryAtRoot(a, b, c, d, false);
-}
-}   // namespace f4m_140ce1c10
-
-// @f4 0x140ce1d30
-// BSScrapArray<`anonymous namespace'::SaveForm>::BSScrapArray<`anonymous namespace'::SaveForm>   bsscraparray.inl:35
-namespace f4m_140ce1d40 {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<`anonymous_namespace'::SaveForm>: a BSTArray<`anonymous_namespace'::SaveForm, BSScrapArrayAllocator>.
-class Anonymous_namespace_SaveFormScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    Anonymous_namespace_SaveFormScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-Anonymous_namespace_SaveFormScrapArray* Anonymous_namespace_SaveFormScrapArray::BSScrapArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(`anonymous_namespace'::SaveForm) */);
-    return this;
-}
-}   // namespace f4m_140ce1d40
-
-// @f4 0x140ce1e30
-// BSTArray<`anonymous namespace'::SaveForm,BSScrapArrayAllocator>::BSTArray<`anonymous namespace'::SaveForm,BSScrapArrayAllocator>   bstarray.inl:56
-namespace f4m_140ce1e40 {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<`anonymous_namespace'::SaveForm, BSScrapArrayAllocator>
-class Anonymous_namespace_SaveFormScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    Anonymous_namespace_SaveFormScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-Anonymous_namespace_SaveFormScrapBSTArray* Anonymous_namespace_SaveFormScrapBSTArray::BSTArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(`anonymous_namespace'::SaveForm) */);
-    return this;
-}
-}   // namespace f4m_140ce1e40
-
-// @f4 0x140ce1eb0
-// BSTBTree<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::BSTBTree<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>   bstbtree.h:1212
-namespace f4m_140ce1ec0 {
-struct Result
-{
-    uint8_t unknown000[0x40];
-    void* unknown040;
-    uint8_t unknown048[0x20];
-    uint32_t unknown068;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
-
-Object* BSTBTree_ctor(Object* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 4;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
-    result->unknown040 = nullptr;
-    object->unknown010 = result;
-    return object;
-}
-}   // namespace f4m_140ce1ec0
-
-// @f4 0x140ce1f00
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,12   bstbtree.h:212
-namespace f4m_140ce1f10 {
-struct Result
-{
-    uint8_t unknown000[0x40];
-    void* unknown040;
-    uint8_t unknown048[0x20];
-    uint32_t unknown068;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
-
-Object* BSTBTreePolicy_ctor(Object* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 4;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
-    result->unknown040 = nullptr;
-    object->unknown010 = result;
-    return object;
-}
-}   // namespace f4m_140ce1f10
-
-// @f4 0x140ce1fb0
-// BSTHashMapBase<BSTHashMapTraits<__int64,int,BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0> > >::BSTHashMapBase<BSTHashMapTraits<__int64,int,BSTBT   bsthashmap.h:151
-namespace f4m_140ce1fc0 {
-struct Result
-{
-    uint8_t unknown000[0x40];
-    void* unknown040;
-    uint8_t unknown048[0x20];
-    uint32_t unknown068;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
-
-Object* BSTHashMapBase_ctor(Object* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 4;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
-    result->unknown040 = nullptr;
-    object->unknown010 = result;
-    return object;
-}
-}   // namespace f4m_140ce1fc0
 
 // @f4 0x140ce21c0
 // GatherChangedFormsFunctor::GatherChangedFormsFunctor   bgssaveloadgame.cpp:1934
@@ -4820,38 +4089,6 @@ void AllocatorArray::BSScrapArray_dtor_2()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_140ce23a0
-
-// @f4 0x140ce2430
-// BSTArray<`anonymous namespace'::SaveForm,BSScrapArrayAllocator>::~BSTArray<`anonymous namespace'::SaveForm,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_140ce2440 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_3();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_3()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_140ce2440
 
 // @f4 0x140ce2480
 // BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::~BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,1   bstbtree.h:237
@@ -5122,97 +4359,6 @@ extern "C" int BGSSaveLoadGameUtil_InitPackageLocationsFunctor_op_call(void* sel
 }
 }   // namespace f4m_140ce2970
 
-// @f4 0x140ce29f0
-// `anonymous namespace'::LoadReconstructedFormFunctor::operator()   bgssaveloadgame.cpp:1200
-namespace f4m_140ce2a00 {
-struct Target_140ce2a00
-{
-    virtual void v0();
-};
-
-struct Handler_140ce2a00
-{
-    void* a;
-    void* b;
-};
-
-void TESObjectCELL_AddReference(void* a, void* b, int c);
-void BGSSaveLoadGame_LoadForm(void* a, void* b, void* c);
-extern void* pSaveLoadGame;
-
-struct Obj_140ce2a00
-{
-    virtual void d0();
-    virtual void d1();
-    virtual void d2();
-    virtual void d3();
-    virtual void d4();
-    virtual void d5();
-    virtual void d6();
-    virtual void d7();
-    virtual void d8();
-    virtual void d9();
-    virtual void d10();
-    virtual void d11();
-    virtual void d12();
-    virtual void d13();
-    virtual void d14();
-    virtual void d15();
-    virtual void d16();
-    virtual void d17();
-    virtual void d18();
-    virtual void d19();
-    virtual void d20();
-    virtual void d21();
-    virtual void d22();
-    virtual void d23();
-    virtual void d24();
-    virtual void d25();
-    virtual void d26();
-    virtual void d27();
-    virtual void d28();
-    virtual void d29();
-    virtual void d30();
-    virtual void d31();
-    virtual void d32();
-    virtual void d33();
-    virtual void d34();
-    virtual void d35();
-    virtual void d36();
-    virtual void d37();
-    virtual void d38();
-    virtual void d39();
-    virtual void d40();
-    virtual void d41();
-    virtual void d42();
-    virtual void d43();
-    virtual void d44();
-    virtual void d45();
-    virtual void d46();
-    virtual void d47();
-    virtual void d48();
-    virtual void d49();
-    virtual void d50();
-    virtual void* GetThing();
-};
-
-struct Arg_140ce2a00
-{
-    Obj_140ce2a00* obj;
-};
-
-int LoadReconstructedFormFunctor_op_call(Handler_140ce2a00* self, Arg_140ce2a00* arg)
-{
-    if (self->a)
-    {
-        if (arg->obj->GetThing())
-            TESObjectCELL_AddReference(self->a, arg->obj, 0);
-    }
-    BGSSaveLoadGame_LoadForm(pSaveLoadGame, arg->obj, self->b);
-    return 1;
-}
-}   // namespace f4m_140ce2a00
-
 // @f4 0x140ce2ac0
 // BGSSaveLoadChangesMap::`scalar deleting destructor'
 namespace f4m_140ce2ad0 {
@@ -5283,26 +4429,6 @@ void* ExpiredCellMapEntry_scalar_deleting_destructor(void* apArg1, unsigned char
 }
 }   // namespace f4m_140ce2b90
 
-// @f4 0x140ce2e10
-// BSTArray<`anonymous namespace'::SaveForm,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140ce2e20 {
-struct Anonymous_namespace_SaveForm;  // `anonymous_namespace'::SaveForm
-class ScrapHeap;
-
-// BSTArray<`anonymous_namespace'::SaveForm, BSScrapArrayAllocator>
-struct Anonymous_namespace_SaveFormArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_SaveFormArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(`anonymous_namespace'::SaveForm) */);
-}
-}   // namespace f4m_140ce2e20
-
 // @f4 0x140ce2e50
 // BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::EntryAccum::AdoptNodeEntry   bstbtree.h:151
 namespace f4m_140ce2e60 {
@@ -5329,87 +4455,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry(Output* output, SourceTable* sourc
     output->unknown010 = source->unknown040[index + 1];
 }
 }   // namespace f4m_140ce2e60
-
-// @f4 0x140ce3020
-// BSTArray<`anonymous namespace'::SaveForm,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140ce3030 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_2(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_2(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_140ce3030
-
-// @f4 0x140ce3050
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::ClearImpl   bstbtree.h:401
-namespace f4m_140ce3060 {
-extern void BSTBTreePolicy_ClearNode(void* self, void* a2, uint32_t* a3, bool flag);
-extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
-
-void BSTBTreePolicy_ClearImpl(void* self, bool freeNodes)
-{
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t dummy;
-    BSTBTreePolicy_ClearNode(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x40);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
-        }
-    }
-    *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
-}
-}   // namespace f4m_140ce3060
-
-// @f4 0x140ce3190
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::DeleteNode   bstbtree.h:1122
-namespace f4m_140ce31a0 {
-struct Item_142840eb0 {
-    char pad00[0x40];
-    Item_142840eb0* next;  // 40
-    char pad48[0x20];
-    uint32_t state;        // 68
-};
-struct Pool_142840eb0 {
-    char pad00[0xc];
-    int32_t used;              // 0C
-    char pad10[8];
-    Item_142840eb0* free;      // 18
-};
-void BSTObjectArenaScrapAlloc_Deallocate(Pool_142840eb0* pool, Item_142840eb0* item);
-
-// Returns the item: released through BSTObjectArenaScrapAlloc_Deallocate when discarding, else pushed on the free list.
-void BSTBTreePolicy_DeleteNode(Pool_142840eb0* pool, Item_142840eb0* item, bool discard)
-{
-    if (discard) {
-        BSTObjectArenaScrapAlloc_Deallocate(pool, item);
-        pool->used -= 4;
-        return;
-    }
-    Item_142840eb0* head = pool->free;
-    item->state = 0;
-    item->next = head;
-    pool->free = item;
-}
-}   // namespace f4m_140ce31a0
 
 // @f4 0x140ce3370
 // BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::GetAtImpl   bstbtree.h:338
@@ -5486,152 +4531,6 @@ bool ExpiredCellTree_140ce3380::BSTBTreePolicy_GetAtImpl(const __int64& arKey, i
 	return bFound;
 }
 }   // namespace f4m_140ce3380
-
-// @f4 0x140ce3710
-// BSTArray<`anonymous namespace'::SaveForm,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_140ce3720 {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray140ce3720 {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_2(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray140ce3720::BSTArray_InitialReserve_2(uint32_t capacity)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
-}
-}   // namespace f4m_140ce3720
-
-// @f4 0x140ce3770
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::MoveToNode   bstbtree.h:952
-namespace f4m_140ce3780 {
-// BSTBTreePolicy_MoveToNode: copies a run of entries from another set into this one: the 16-byte parts (from +0) and the 8-byte
-// parts (from +0x48) of the given count, starting at the given positions on each side. The set and its parts are
-// private stand-ins in own words (four entries per part array, as the offsets give).
-
-struct WidePart
-{
-    uint8_t unknown000[0x10];
-};
-
-struct NarrowPart
-{
-    uint8_t unknown000[0x8];
-};
-
-struct EntrySet
-{
-    void BSTBTreePolicy_MoveToNode(uint32_t index, const EntrySet& source, uint32_t sourceIndex, uint32_t count);
-
-    WidePart wide[4];
-    uint8_t unknown040[0x8];
-    NarrowPart narrow[4];
-};
-
-void EntrySet::BSTBTreePolicy_MoveToNode(uint32_t index, const EntrySet& source, uint32_t sourceIndex, uint32_t count)
-{
-    if (count)
-    {
-        memcpy_s(&wide[index], count * sizeof(WidePart), &source.wide[sourceIndex], count * sizeof(WidePart));
-        memcpy_s(&narrow[index], count * sizeof(NarrowPart), &source.narrow[sourceIndex], count * sizeof(NarrowPart));
-    }
-}
-}   // namespace f4m_140ce3780
-
-// @f4 0x140ce3810
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::NewNode   bstbtree.h:1100
-namespace f4m_140ce3820 {
-extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
-
-void* BSTBTreePolicy_NewNode(void* pool)
-{
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x40);
-    } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 4;
-    }
-    *reinterpret_cast<void**>(node + 0x40) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
-}
-}   // namespace f4m_140ce3820
-
-// @f4 0x140ce3890
-// `anonymous namespace'::ExpiredCellMapEntry::QKey   bgssaveloadgame.cpp:1916
-namespace f4m_140ce38a0 {
-struct UnkObject_140ce38a0
-{
-    void* unk00;
-};
-
-// Returns the first stored pointer.
-void* ExpiredCellMapEntry_QKey(UnkObject_140ce38a0* self)
-{
-    return self->unk00;
-}
-}   // namespace f4m_140ce38a0
-
-// @f4 0x140ce38a0
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::Node::QLeftEntryNode   bstbtree.h:180
-namespace f4m_140ce38b0 {
-struct Object_140ce38b0
-{
-    void* BSTBTreePolicy_Node_QLeftEntryNode(uint32_t index) const;
-
-    uint8_t unk00[0x40];
-    void* items[1]; // 0x40
-};
-
-// Returns the item at the index.
-void* Object_140ce38b0::BSTBTreePolicy_Node_QLeftEntryNode(uint32_t index) const
-{
-    return items[index];
-}
-}   // namespace f4m_140ce38b0
-
-// @f4 0x140ce38b0
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::Node::QRightEntryNode   bstbtree.h:184
-namespace f4m_140ce38c0 {
-struct Object_140ce38c0
-{
-    void* BSTBTreePolicy_Node_QRightEntryNode(uint32_t index) const;
-
-    uint8_t unk00[0x40];
-    void* items[1]; // 0x40
-};
-
-// Returns the item at the index.
-void* Object_140ce38c0::BSTBTreePolicy_Node_QRightEntryNode(uint32_t index) const
-{
-    return items[index + 1];
-}
-}   // namespace f4m_140ce38c0
-
-// @f4 0x140ce3910
-// `anonymous namespace'::ExpiredCellMapEntry::QValue   bgssaveloadgame.cpp:1917
-namespace f4m_140ce3920 {
-struct UnkObject_140ce3920
-{
-    __int64 unk00;
-    int unk08;
-};
-
-// Returns the 32-bit value stored at offset 8.
-int ExpiredCellMapEntry_QValue(UnkObject_140ce3920* self)
-{
-    return self->unk08;
-}
-}   // namespace f4m_140ce3920
 
 // @f4 0x140ce3f50
 // BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::SetAtImpl   bstbtree.h:259
@@ -5744,42 +4643,6 @@ bool BSTBTreePolicy_SetAtImpl_2(TreePolicy* p, const __int64* arKey, const int* 
 }
 }   // namespace f4m_140ce3f60
 
-// @f4 0x140ce4300
-// BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::ShiftRight   bstbtree.h:883
-namespace f4m_140ce4310 {
-extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSize, const void* src, size_t count);
-
-extern "C" void BSTBTreePolicy_ShiftRight(uint8_t* self, uint32_t edx, uint32_t r8d)
-{
-    uint32_t count = r8d - edx;
-    if (count == 0) {
-        return;
-    }
-    uint32_t eax = edx;
-    uint32_t r8d2 = eax;
-    uint64_t rdx = static_cast<uint64_t>(count) << 4;
-    uint64_t r8 = (static_cast<uint64_t>(r8d2) << 4) + reinterpret_cast<uint64_t>(self);
-    memmove_s(reinterpret_cast<void*>(r8 + 0x10), static_cast<size_t>(rdx), reinterpret_cast<const void*>(r8), static_cast<size_t>(rdx));
-    uint64_t rdx2 = static_cast<uint64_t>(count) * 8;
-    uint64_t r8b = reinterpret_cast<uint64_t>(self) + 0x48 + static_cast<uint64_t>(eax) * 8;
-    uint64_t rbx = static_cast<uint64_t>(eax) + 0xa;
-    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), static_cast<size_t>(rdx2), reinterpret_cast<const void*>(r8b), static_cast<size_t>(rdx2));
-}
-}   // namespace f4m_140ce4310
-
-// @f4 0x142a9c3b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a9c3c0 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a9c3c0
-
 // @f4 0x142a9c3c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a9c3d0 {
@@ -5835,61 +4698,6 @@ void init_UnknownGameVersionC()
     atexit_f(destroy_UnknownGameVersionC);
 }
 }   // namespace f4m_142a9c450
-
-// @f4 0x142a9c470
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a9c480 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9c480
-
-// @f4 0x142a9c4f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a9c500 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a733b4;
-extern float DAT_145a733b8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a733b4 = fBS2HkScaleSC_f;
-	DAT_145a733b8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a9c500
-
-// @f4 0x142a9c520
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a9c530 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a733a4;
-extern float DAT_145a733a8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a733a4 = fHk2BSScaleSC;
-	DAT_145a733a8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9c530
-
-// @f4 0x142bd7f80
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd7f90 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd7f90
 
 // @f4 0x142bd7f90
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

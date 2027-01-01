@@ -1282,74 +1282,6 @@ extern "C" float Render_Math2D_LinePointDistance(float x0, float y0, float x1, f
 }
 }   // namespace f4m_1423738b0
 
-// @f4 0x142374690
-// Scaleform::Render::Tessellator::SetEdgeAAWidth   render_tessellator.cpp:197
-namespace f4m_1423746a0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x3ac];
-    float value;
-    uint8_t unk3b4[0x1c];
-};
-
-extern "C" void Render_Tessellator_SetEdgeAAWidth(TargetStruct* self, float val)
-{
-    self->value = val;
-    if (val > 0.0f)
-    {
-        *(uint8_t*)&self->unk3b4[0] = 1;
-    }
-    else
-    {
-        *(uint8_t*)&self->unk3b4[0] = 0;
-    }
-}
-}   // namespace f4m_1423746a0
-
-// @f4 0x1423746b0
-// Scaleform::Render::Tessellator::SetFillRule   render_tessellator.cpp:206
-namespace f4m_1423746c0 {
-// Reasoned: sets the mode (0x18); mode 2 is stored as 0 with the special flag (0x21) set.
-struct FUN_1423746c0_Object
-{
-    void Render_Tessellator_SetFillRule(int32_t mode);
-
-    uint8_t unk00[0x18];
-    int32_t mode;    // 0x18
-    uint8_t unk1C[5];
-    bool    special; // 0x21
-};
-
-void FUN_1423746c0_Object::Render_Tessellator_SetFillRule(int32_t m)
-{
-    if (m == 2)
-    {
-        mode = 0;
-        special = true;
-    }
-    else
-    {
-        mode = m;
-        special = false;
-    }
-}
-}   // namespace f4m_1423746c0
-
-// @f4 0x142374760
-// Scaleform::Render::Tessellator::SetToleranceParam   render_tessellator.cpp:186
-namespace f4m_142374770 {
-// name: copy record
-
-// src: reasoned name (copies a float, its >0 flag and a dword from a source record into a target object)
-void CopyFloatAndPositiveFlag_142374770(void* target, const void* source)
-{
-    float value = *(const float*)source;
-    *(float*)((char*)target + 0x1c) = value;
-    *(uint8_t*)((char*)target + 0x20) = value > 0.0f;
-    *(uint32_t*)((char*)target + 0x3b4) = *(const uint32_t*)((const char*)source + 0xc);
-}
-}   // namespace f4m_142374770
-
 // @f4 0x142374780
 // Scaleform::Render::Tessellator::SortTrianglesByVertex1   render_tessellator.cpp:2180
 namespace f4m_142374790 {
@@ -4464,25 +4396,6 @@ extern "C" bool Render_Tessellator_cmpEdgeAA(TargetStruct* self, TargetStruct* o
 }
 }   // namespace f4m_142377410
 
-// @f4 0x142377430
-// Scaleform::Render::Tessellator::cmpIntersectionY   render_tessellator.cpp:239
-namespace f4m_142377440 {
-// An object with a float key at +8.
-struct FloatKey_142377440
-{
-	void* unk00;
-	float m_key;  // 08
-
-	bool Render_Tessellator_cmpIntersectionY(const FloatKey_142377440& a_other) const;
-};
-
-// True when the other object's key is greater than this one's.
-bool FloatKey_142377440::Render_Tessellator_cmpIntersectionY(const FloatKey_142377440& a_other) const
-{
-	return a_other.m_key > m_key;
-}
-}   // namespace f4m_142377440
-
 // @f4 0x142377440
 // Scaleform::Render::Tessellator::cmpMonoChains   render_tessellator.cpp:222
 namespace f4m_142377450 {
@@ -4523,44 +4436,6 @@ bool Render_Tessellator_cmpOuterEdges(uint64_t arg1, uint64_t arg2)
     return value6 < value5;
 }
 }   // namespace f4m_142377490
-
-// @f4 0x1423774a0
-// Scaleform::Render::Tessellator::cmpStrokerEdges   render_tessellator.cpp:263
-namespace f4m_1423774b0 {
-struct FormIdPair_1423774b0
-{
-    uint32_t first;   
-    uint32_t second;  
-};
-
-bool Render_Tessellator_cmpStrokerEdges(const FormIdPair_1423774b0* a, const FormIdPair_1423774b0* b)
-{
-    uint32_t aFirst = a->first & 0x0FFFFFFF;
-    uint32_t bFirst = b->first & 0x0FFFFFFF;
-
-    if (aFirst != bFirst)
-        return aFirst < bFirst;
-
-    uint32_t aSecond = a->second & 0x0FFFFFFF;
-    uint32_t bSecond = b->second & 0x0FFFFFFF;
-    return aSecond < bSecond;
-}
-}   // namespace f4m_1423774b0
-
-// @f4 0x1423774e0
-// Scaleform::Render::Tessellator::cmpStrokerNode1   render_tessellator.cpp:271
-namespace f4m_1423774f0 {
-extern "C" {
-    bool Render_Tessellator_cmpStrokerNode1(uint32_t* param_rcx, uint32_t param_rdx);
-}
-
-extern "C" bool Render_Tessellator_cmpStrokerNode1(uint32_t* param_rcx, uint32_t param_rdx) {
-    uint32_t val_rcx = *param_rcx & 0x0FFFFFFF;
-    uint32_t val_rdx = param_rdx & 0x0FFFFFFF;
-
-    return val_rcx < val_rdx;
-}
-}   // namespace f4m_1423774f0
 
 // @f4 0x142377500
 // Scaleform::Render::Tessellator::collectFanEdges   render_tessellator.cpp:2346

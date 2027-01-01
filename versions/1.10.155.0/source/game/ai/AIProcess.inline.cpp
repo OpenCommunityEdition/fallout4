@@ -3,17 +3,22 @@
 class __declspec(dllexport) BGSProcessContext;
 class __declspec(dllexport) BGSVisitProceduresProcess;
 class __declspec(dllexport) EquippedItem;
+struct __declspec(dllexport) EvaluateForAcquire_Results;
 struct __declspec(dllexport) ObjectstoAcquire;
 class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) TESObjectWEAP;
+class __declspec(dllexport) AIProcess;
 class __declspec(dllexport) TESPackage;
 class __declspec(dllexport) TESCustomPackageData;
 class __declspec(dllexport) BGSProcessParams;
-class __declspec(dllexport) AIProcess;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) GuardActorPackageData;
 class __declspec(dllexport) Calendar;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
@@ -21,9 +26,16 @@ class __declspec(dllexport) Calendar;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actorpackage.h"
@@ -38,11 +50,13 @@ class __declspec(dllexport) Calendar;
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatacustom.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
@@ -50,13 +64,16 @@ class __declspec(dllexport) Calendar;
 
 template unsigned int ArrayPartitionRecursive<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *), unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *), unsigned int, unsigned int);
+template void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::ConstructItems<ObjectstoAcquire const &>(unsigned int, unsigned int, ObjectstoAcquire const &);
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::ConstructItems<EquippedItem const &>(unsigned int, unsigned int, EquippedItem const &);
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<AIProcessPriv::AddIfHelper>(AIProcessPriv::AddIfHelper &) const;
 template void BGSInventoryList::ForEach<AIProcessPriv::AddIfHelper>(AIProcessPriv::AddIfHelper &) const;
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &) const;
 template void BGSInventoryList::ForEach<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &) const;
+template void BGSInventoryList::ForEach<EvaluateInventoryFunctor>(EvaluateInventoryFunctor &) const;
 template void TESObjectREFR::ForEachInventoryItem<AIProcessPriv::AddIfHelper>(AIProcessPriv::AddIfHelper &, bool) const;
 template void TESObjectREFR::ForEachInventoryItem<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &, bool) const;
+template void TESObjectREFR::ForEachInventoryItem<EvaluateInventoryFunctor>(EvaluateInventoryFunctor &, bool) const;
 template void QuickSort<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *));
 template unsigned int SortedInsert<EquippedItem, BSTArrayHeapAllocator>(BSTArray<EquippedItem, BSTArrayHeapAllocator> &, EquippedItem const &);
 template BSScrapArray<ObjectstoAcquire>::BSScrapArray();
@@ -72,6 +89,7 @@ template NiPointer<EquippedItemData> & NiPointer<EquippedItemData>::operator=(Eq
 template TESPackage *& BSTArray<TESPackage *, BSScrapArrayAllocator>::operator[](unsigned int);
 template EquippedItem & BSTArray<EquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int);
 template EquippedItem const & BSTArray<EquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template unsigned int BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::Add(ObjectstoAcquire const &);
 template void BSSimpleList<ObjectstoAcquire *>::AddHead(ObjectstoAcquire *const &, BSSimpleList<ObjectstoAcquire *> * (*)(ObjectstoAcquire *, void *), void *);
 template unsigned int BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::Clear(bool);

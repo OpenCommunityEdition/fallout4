@@ -63,17 +63,6 @@ HashKey_1414ae1e0** BSResource_REntryCache_Search(HashTable* table, const HashKe
 }
 }   // namespace f4m_1414ae1e0
 
-// @f4 0x1414ae6f0
-// BShkbHkxDB::StreamAdaptor::isOk   bshkbhkxdb.cpp:179
-namespace f4m_1414ae700 {
-struct Obj {
-    char m_pad_0x0[0x10];
-    void* m_value;
-};
-
-bool* BShkbHkxDB_StreamAdaptor_isOk(Obj* self, bool* out) { out[0] = self->m_value != 0; return out; }
-}   // namespace f4m_1414ae700
-
 // @f4 0x1414ae760
 // BShkbHkxDB::StreamAdaptor::read   bshkbhkxdb.cpp:158
 namespace f4m_1414ae770 {
@@ -106,25 +95,6 @@ uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t arg1, uint64_t arg2, uint64_t ar
 }
 }   // namespace f4m_1414ae770
 
-// @f4 0x1414ae790
-// BShkbHkxDB::StreamAdaptor::seek   bshkbhkxdb.cpp:171
-namespace f4m_1414ae7a0 {
-struct Arg1;
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-
-
-Arg1* BShkbHkxDB_StreamAdaptor_seek(void*, Arg1* apArg1)
-{
-	apArg1->u0 = 1;
-	return apArg1;
-}
-}   // namespace f4m_1414ae7a0
-
 // @f4 0x1414ae7a0
 // BShkbHkxDB::StreamAdaptor::seekTellSupported   bshkbhkxdb.cpp:176
 namespace f4m_1414ae7b0 {
@@ -134,38 +104,6 @@ unsigned char* BShkbHkxDB_StreamAdaptor_seekTellSupported(const void* context, u
     return value;
 }
 }   // namespace f4m_1414ae7b0
-
-// @f4 0x1414ae7b0
-// BShkbHkxDB::StreamAdaptor::sysGetFileSize   bshkbhkxdb.cpp:182
-namespace f4m_1414ae7c0 {
-// The record the adaptor points at; layout from this function's own accesses.
-struct BShkbHkxDB_StreamAdaptorRecord
-{
-    int64_t unk00;
-    int32_t unk08;
-};
-
-// The stream adaptor of BShkbHkxDB. src: RTTI (vtable)
-class BShkbHkxDB
-{
-public:
-    class StreamAdaptor
-    {
-    public:
-        int64_t unk00;
-        int64_t unk08;
-        BShkbHkxDB_StreamAdaptorRecord *unk10;
-
-        int32_t BShkbHkxDB_StreamAdaptor_sysGetFileSize();
-    };
-};
-
-// Returns the record's 32-bit field.
-int32_t BShkbHkxDB::StreamAdaptor::BShkbHkxDB_StreamAdaptor_sysGetFileSize()
-{
-    return unk10->unk08;
-}
-}   // namespace f4m_1414ae7c0
 
 // @f4 0x1414ae7c0
 // BShkbHkxDB::StreamAdaptor::tell   bshkbhkxdb.cpp:174

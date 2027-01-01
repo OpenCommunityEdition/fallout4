@@ -1,23 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141df3dd0
-// hkbnpRagdollInterface::staticClass   hkbnpragdollinterfacereflection.cpp:69
-namespace f4m_141df3de0 {
-extern char hkbnpRagdollInterfaceClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hkbnpRagdollInterface_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hkbnpRagdollInterface_staticClass() const
-{
-    return &hkbnpRagdollInterfaceClass_f;
-}
-}   // namespace f4m_141df3de0
-
 // @f4 0x141df3de0
 // finishLoadedObjecthkbnpRagdollInterface   hkbnpragdollinterfacereflection.cpp:76
 namespace f4m_141df3df0 {

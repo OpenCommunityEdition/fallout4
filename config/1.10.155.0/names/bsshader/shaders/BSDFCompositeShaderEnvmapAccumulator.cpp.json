@@ -13,8 +13,6 @@
 "3": {
 "?AddTextureToArray@Renderer@BSGraphics@f4m_14289cb60@@QEAAXPEAVTexture@23@0I@Z": "?AddTextureToArray@Renderer@BSGraphics@@QEAAXPEAVTexture@2@0I@Z",
 "?AssignUsedTexture@BSDFCompositeShaderEnvmapAccumulator@f4m_14289c9f0@@SAIPEAVTexture@BSGraphics@2@@Z": "?AssignUsedTexture@BSDFCompositeShaderEnvmapAccumulator@@YAIPEAVTexture@BSGraphics@@@Z",
-"?BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor@f4m_14289cc90@@YAPEAUTwoPointers@1@PEAU21@@Z": "??0BSCubeMapSliceInfo@BSDFCompositeShaderEnvmapAccumulator@@QEAA@XZ",
-"?BSDFCompositeShaderEnvmapAccumulator_GetTextureArray@f4m_14289cc80@@YAPEAXXZ": "?GetTextureArray@BSDFCompositeShaderEnvmapAccumulator@@YAPEAVTexture@BSGraphics@@XZ",
 "?BSDFCompositeShaderEnvmapAccumulator_Kill@f4m_14289c7e0@@YAXXZ": "?Kill@BSDFCompositeShaderEnvmapAccumulator@@YAXXZ",
 "?BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo@f4m_14289c7e0@@3_KA": "?claimedSliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAV?$BSTAtomicValue@I@@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo@f4m_14289c8e0@@3PEAJEA": "?claimedSliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAV?$BSTAtomicValue@I@@EA",
@@ -25,7 +23,6 @@
 "?BSDFCompositeShaderEnvmapAccumulator_pTextureArray@f4m_14289c7e0@@3_KA": "?pTextureArray@BSDFCompositeShaderEnvmapAccumulator@@3PEAVTexture@BSGraphics@@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_pTextureArray@f4m_14289c9f0@@3PEAVTexture@BSGraphics@1@EA": "?pTextureArray@BSDFCompositeShaderEnvmapAccumulator@@3PEAVTexture@BSGraphics@@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_pTextureArray@f4m_14289cb60@@3PEAVTexture@BSGraphics@1@EA": "?pTextureArray@BSDFCompositeShaderEnvmapAccumulator@@3PEAVTexture@BSGraphics@@EA",
-"?BSDFCompositeShaderEnvmapAccumulator_pTextureArray@f4m_14289cc80@@3PEAXEA": "?pTextureArray@BSDFCompositeShaderEnvmapAccumulator@@3PEAVTexture@BSGraphics@@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_sliceInfo@f4m_14289c7e0@@3_KA": "?sliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAUBSCubeMapSliceInfo@1@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_sliceInfo@f4m_14289c8e0@@3PEAUEnvmapSlot@1@EA": "?sliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAUBSCubeMapSliceInfo@1@EA",
 "?BSDFCompositeShaderEnvmapAccumulator_sliceInfo@f4m_14289c9f0@@3PEAUUsedTextureEntry@1@EA": "?sliceInfo@BSDFCompositeShaderEnvmapAccumulator@@3PEAUBSCubeMapSliceInfo@1@EA",

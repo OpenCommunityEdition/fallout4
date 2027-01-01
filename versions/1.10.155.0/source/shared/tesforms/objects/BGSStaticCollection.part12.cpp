@@ -2239,110 +2239,6 @@ extern "C" RootFacade_140302090* BGSStaticCollection_RootFacade_ctor(RootFacade_
 }
 }   // namespace f4m_140302090
 
-// @f4 0x1403020c0
-// BSAutoQueuedResourceCollection<`anonymous namespace'::QueuedBGSStaticCollection>::~BSAutoQueuedResourceCollection<`anonymous namespace'::QueuedBGSStaticCollection>   bsqueuedresourcecollection.h:310
-namespace f4m_1403020d0 {
-class DispatchInterface1403020d0_3d {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-uint64_t QueuedFile_QueueMe(uint64_t);
-
-extern unsigned char DAT_142c73600[];
-
-void BSAutoQueuedResourceCollection_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c73600);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value191 == 0)) {
-        QueuedFile_QueueMe(value191);
-    }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value331 == 0)) {
-        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
-        if (!(atomicValue421 != 0)) {
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
-            reinterpret_cast<DispatchInterface1403020d0_3d*>(value331)->Invoke(1);
-        }
-    }
-}
-}   // namespace f4m_1403020d0
-
-// @f4 0x140302110
-// BSSimpleList<BGSStaticCollection::REF_COL_DATA>::~BSSimpleList<BGSStaticCollection::REF_COL_DATA>   bssimplelist.inl:40
-namespace f4m_140302120 {
-// src: PC_PDB_2019 0x140302120
-// BSSimpleList<BGSStaticCollection::REF_COL_DATA>::~BSSimpleList (Shared/TESForms/Objects/BGSStaticCollection.cpp):
-// RemoveAll inlined. Written free because the shared BSSimpleList template does not declare the destructor yet.
-
-extern char DAT_1438cc980[];          // the memory manager's storage
-extern unsigned int DAT_1438cce00;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return *(MemoryManager*)DAT_1438cc980;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-
-    float x;
-    float y;
-    float z;
-
-};
-
-// NiPoint3::ZERO (built at startup)
-extern const NiPoint3 NiPoint3_ZERO;
-
-class BGSStaticCollection
-{
-public:
-    struct REF_COL_DATA
-    {
-        REF_COL_DATA() : kLocation(NiPoint3_ZERO), kAngle(NiPoint3_ZERO), fScale(-1.0f) {}
-
-        NiPoint3 kLocation;
-        NiPoint3 kAngle;
-        float    fScale;
-    };
-};
-
-void BSSimpleList_dtor(BSSimpleList<BGSStaticCollection::REF_COL_DATA>* apList)
-{
-    while (apList->m_pkNext)
-    {
-        BSSimpleList<BGSStaticCollection::REF_COL_DATA>* pNext = apList->m_pkNext->m_pkNext;
-        apList->m_pkNext->m_pkNext = 0;
-        BSSimpleList<BGSStaticCollection::REF_COL_DATA>* pNode = apList->m_pkNext;
-        if (pNode) {
-            BSSimpleList_dtor(pNode);
-            MemoryManager::GetSingleton().Deallocate(pNode, false);
-        }
-        apList->m_pkNext = pNext;
-    }
-    apList->m_item = BGSStaticCollection::REF_COL_DATA();
-}
-}   // namespace f4m_140302120
-
 // @f4 0x140302b00
 // BSMeshCombiner::~BSMeshCombiner
 namespace f4m_140302b10 {
@@ -2466,38 +2362,6 @@ RefPtr* BSTSmartPointer_op_assign(RefPtr* self, RefPtr* source)
     return self;
 }
 }   // namespace f4m_140302da0
-
-// @f4 0x140302dc0
-// BSTSmartPointer<`anonymous namespace'::QueuedBGSStaticCollection,BSTSmartPointerGamebryoRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_140302dd0 {
-// A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    char unknown008[0x28];
-    volatile long refCount;
-};
-
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_op_assign_2(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_op_assign_2(RefObject* other)
-{
-    RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
-    }
-    return this;
-}
-}   // namespace f4m_140302dd0
 
 // @f4 0x140302f70
 // hknpBodyCinfo::operator=
@@ -2679,150 +2543,6 @@ bool NamedKey::hknpMaterial_op_equals(const NamedKey& a_rhs) const
 }
 }   // namespace f4m_1403031e0
 
-// @f4 0x1403032c0
-// BSAutoQueuedResourceCollection<`anonymous namespace'::QueuedBGSStaticCollection>::operator->   bsqueuedresourcecollection.h:291
-namespace f4m_1403032d0 {
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
-// destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
-	volatile long m_refCount;  // 30
-};
-
-extern int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-// The constructor of the object created here (0xd8 bytes): takes the owner's word at +0x18 and pointer at +0x10.
-RefObjectCountAt30* QueuedBGSStaticCollection_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
-
-// An owner of a lazily created reference-counted object: the object pointer at +8, then the two values its
-// constructor is given.
-struct LazyObjectOwner3032d0
-{
-	void*                         unk00;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
-	void*                         m_pointer; // 10
-	unsigned int                  m_value;   // 18
-
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_op_arrow();
-};
-
-// Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwner3032d0::BSAutoQueuedResourceCollection_op_arrow()
-{
-	if (!m_object.m_object) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		void* memory = DAT_1438cc980.Allocate(0xd8, 0, false);
-		RefObjectCountAt30* object = memory ? QueuedBGSStaticCollection_ctor(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
-		if (object != old) {
-			if (object) {
-				_InterlockedIncrement(&object->m_refCount);
-			}
-			m_object.m_object = object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-	}
-	return m_object;
-}
-}   // namespace f4m_1403032d0
-
-// @f4 0x140303490
-// BSAutoQueuedResourceCollection<`anonymous namespace'::QueuedBGSStaticCollection>::`scalar deleting destructor'
-namespace f4m_1403034a0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-namespace
-{
-    class QueuedBGSStaticCollection
-    {
-    public:
-        virtual ~QueuedBGSStaticCollection();
-
-        long& ReferenceCount()
-        {
-            const size_t referenceCountOffset = 0x30;
-            return *reinterpret_cast<long*>(reinterpret_cast<char*>(this) + referenceCountOffset);
-        }
-    };
-}
-
-void QueuedFile_QueueMe(QueuedBGSStaticCollection* collection);
-
-struct StaticCollectionOperations;
-extern const StaticCollectionOperations DAT_142c73600;
-
-struct StaticCollectionRequest
-{
-    const StaticCollectionOperations* operations;
-    QueuedBGSStaticCollection* queued;
-
-    void Destroy()
-    {
-        operations = &DAT_142c73600;
-        if (queued)
-            QueuedFile_QueueMe(queued);
-
-        QueuedBGSStaticCollection* collection = queued;
-        if (collection && _InterlockedDecrement(&collection->ReferenceCount()) == 0)
-            delete collection;
-    }
-};
-
-StaticCollectionRequest* BSAutoQueuedResourceCollection_scalar_deleting_destructor(StaticCollectionRequest* request, unsigned int flags)
-{
-    request->Destroy();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, request, false);
-    }
-    return request;
-}
-}   // namespace f4m_1403034a0
-
 // @f4 0x140303580
 // BSTHashMap<TESBoundObject *,BSSimpleList<BGSStaticCollection::REF_COL_DATA> *,BSTDefaultScatterTable>::`scalar deleting destructor'
 namespace f4m_140303590 {
@@ -2898,31 +2618,6 @@ extern "C" void* RootFacade_HandleArray_scalar_deleting_destructor(void* self, u
     return self;
 }
 }   // namespace f4m_140303970
-
-// @f4 0x1403039e0
-// `anonymous namespace'::QueuedBGSStaticCollection::`scalar deleting destructor'
-namespace f4m_1403039f0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void QueuedBGSStaticCollection_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* QueuedBGSStaticCollection_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    QueuedBGSStaticCollection_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1403039f0
 
 // @f4 0x140303a40
 // BGSStaticCollection::RootFacade::`scalar deleting destructor'
@@ -3259,22 +2954,6 @@ void* BGSStaticCollection_RootFacade_GetRTTI()
 }
 }   // namespace f4m_140304eb0
 
-// @f4 0x140305090
-// bhkNPCollisionObject::QPhysicsSystem   bhknpcollisionobject.h:192
-namespace f4m_1403050a0 {
-struct Object_1403050a0
-{
-    uint8_t unk00[0x20];
-    uint64_t value; // 0x20
-};
-
-// Returns the 64-bit field at offset 0x20.
-uint64_t bhkNPCollisionObject_QPhysicsSystem(const Object_1403050a0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1403050a0
-
 // @f4 0x140305260
 // BSTSmartPointerIntrusiveRefCount<BGSStaticCollection::RootFacade::HandleArray>::Release   bstsmartpointer.h:428
 namespace f4m_140305270 {
@@ -3338,60 +3017,6 @@ void BSTSmartPointerIntrusiveRefCount_Release(SharedArrayBlock* a_block)
     }
 }
 }   // namespace f4m_140305270
-
-// @f4 0x140305340
-// BSSimpleList<BGSStaticCollection::REF_COL_DATA>::RemoveAll   bssimplelist.inl:19
-namespace f4m_140305350 {
-// src: PC_PDB_2019 0x140305350
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-
-    float x;
-    float y;
-    float z;
-
-};
-
-// NiPoint3::ZERO (built at startup)
-extern const NiPoint3 NiPoint3_ZERO;
-
-class BGSStaticCollection
-{
-public:
-    struct REF_COL_DATA
-    {
-        REF_COL_DATA() : kLocation(NiPoint3_ZERO), kAngle(NiPoint3_ZERO), fScale(-1.0f) {}
-
-        NiPoint3 kLocation;
-        NiPoint3 kAngle;
-        float    fScale;
-    };
-};
-
-void BSSimpleList_scalar_deleting_destructor(BSSimpleList<BGSStaticCollection::REF_COL_DATA>* apNode, unsigned int auiFlags);
-
-// BSSimpleList<BGSStaticCollection::REF_COL_DATA>::RemoveAll (member of the shared template, written free)
-void BSSimpleList_RemoveAll(BSSimpleList<BGSStaticCollection::REF_COL_DATA>* apList, void (*apDeallocateFn)(BSSimpleList<BGSStaticCollection::REF_COL_DATA>*, void*), void* apArg)
-{
-    while (apList->m_pkNext)
-    {
-        BSSimpleList<BGSStaticCollection::REF_COL_DATA>* pNext = apList->m_pkNext->m_pkNext;
-        apList->m_pkNext->m_pkNext = 0;
-        if (apDeallocateFn)
-            apDeallocateFn(apList->m_pkNext, apArg);
-        else if (apList->m_pkNext)
-            BSSimpleList_scalar_deleting_destructor(apList->m_pkNext, 1);
-        apList->m_pkNext = pNext;
-    }
-    apList->m_item = BGSStaticCollection::REF_COL_DATA();
-}
-}   // namespace f4m_140305350
 
 // @f4 0x1429c26b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162

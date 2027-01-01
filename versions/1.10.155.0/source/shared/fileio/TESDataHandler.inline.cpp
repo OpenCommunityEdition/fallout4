@@ -6,7 +6,10 @@ class __declspec(dllexport) BGSStoryManagerNodeBase;
 class __declspec(dllexport) BGSStoryManagerTreeForm;
 struct __declspec(dllexport) EXTERIOR_DATA_PERSIST;
 class __declspec(dllexport) NavMeshArray;
+class __declspec(dllexport) ProjectileLaunchData;
+struct __declspec(dllexport) SpawnData;
 class __declspec(dllexport) TESFileCollection;
+class __declspec(dllexport) BGSDefaultObject;
 class __declspec(dllexport) BGSImpactDataSet;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BGSEncounterZone;
@@ -37,24 +40,31 @@ class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BSSystemDir;
 class __declspec(dllexport) BGSInventoryItem;
 class __declspec(dllexport) TESObjectCELL;
+class __declspec(dllexport) GameVM;
 class __declspec(dllexport) Actor;
-class __declspec(dllexport) BGSDefaultObject;
 class __declspec(dllexport) TESObject;
 class __declspec(dllexport) TESLandTexture;
 class __declspec(dllexport) BSTaskThread;
 class __declspec(dllexport) BGSStoryManager;
+class __declspec(dllexport) BSImagespaceShaderLensFlare;
 class __declspec(dllexport) TESGlobal;
 class __declspec(dllexport) TESObjectWEAP;
 #ifdef BETAVERSION
 class __declspec(dllexport) TESTexture;
+class __declspec(dllexport) FileFinder;
+class __declspec(dllexport) BSMaterialObject;
 class __declspec(dllexport) NiBinaryStream;
 #endif
 
 #include <functional>
+#include <memory>
 #include <xtr1common>
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bsanimationloadorderevent.h"
 #include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bsscraparray.h"
@@ -68,6 +78,7 @@ class __declspec(dllexport) NiBinaryStream;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -76,6 +87,7 @@ class __declspec(dllexport) NiBinaryStream;
 #include "bsmain/bstexturedb.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourcearchive2.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
@@ -83,17 +95,23 @@ class __declspec(dllexport) NiBinaryStream;
 #include "bsresource/bsresourceentryqueue.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreambase.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptivirtualmachine.h"
+#include "bsshader/shaders/bsimagespaceshaderlensflare.h"
 #include "bsshader/visibility/bsprecomputedvisibility.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bssystemdir.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/hazard.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/playerregionstate.h"
+#include "game/magic/referenceeffect.h"
 #include "game/misc/bgscreatedobjectmanager.h"
 #include "game/misc/calendar.h"
 #include "game/misc/main.h"
@@ -111,6 +129,7 @@ class __declspec(dllexport) NiBinaryStream;
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/fileio/tes.h"
 #include "shared/fileio/tesdatahandler.h"
@@ -129,6 +148,7 @@ class __declspec(dllexport) NiBinaryStream;
 #include "shared/misc/gridcell.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/misc/handletypes.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmesh/navmesharray.h"
 #include "shared/pathfinding/obstacle/navmeshobstaclecovermanager.h"
@@ -159,6 +179,7 @@ class __declspec(dllexport) NiBinaryStream;
 #include "shared/tesforms/objects/teslight.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
 #include "shared/tesforms/world/tesland.h"
 #include "shared/tesforms/world/teslandtexture.h"
@@ -166,8 +187,10 @@ class __declspec(dllexport) NiBinaryStream;
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
 #ifdef BETAVERSION
+#include "bscore/bscoreutils.h"
+#include "bsmain/bsmaterialobject.h"
+#include "bssystem/filefinder.h"
 #include "game/interface/menus/consolelog.h"
-#include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "shared/formcomponents/testexture.h"
 #endif
@@ -179,6 +202,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>::operator=<Projectile>(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int BSTArray<TESForm *, BSTArrayHeapAllocator>::Add<TESWorldSpace *>(TESWorldSpace *);
 template unsigned int AddUnique<unsigned int, BSScrapArrayAllocator>(BSTArray<unsigned int, BSScrapArrayAllocator> &, unsigned int const &);
@@ -281,6 +305,7 @@ template BSTArrayConstIterator<BSTEventSink<BGSHotloadCompletedEvent> *>::BSTArr
 template BSTArrayConstIterator<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *>::BSTArrayConstIterator(BSTEventSink<TESDataHandlerPostBuildFileListEvent> *const *);
 template BSTArrayConstIterator<BGSDefaultObject *>::BSTArrayConstIterator(BGSDefaultObject *const *);
 template BSTArrayConstIterator<TESObjectWEAP *>::BSTArrayConstIterator(TESObjectWEAP *const *);
+template BSTArrayConstIterator<NiPointer<BSLensFlareSpriteRenderData>>::BSTArrayConstIterator(NiPointer<BSLensFlareSpriteRenderData> const *);
 template BSTArrayConstIterator<BGSInventoryItem>::BSTArrayConstIterator(BGSInventoryItem const *);
 template BSTArrayIterator<BSTEventSink<AnimationDataCleanupEvent> *>::BSTArrayIterator(BSTEventSink<AnimationDataCleanupEvent> **);
 template BSTArrayIterator<BSTEventSink<AnimationDataSetupEvent> *>::BSTArrayIterator(BSTEventSink<AnimationDataSetupEvent> **);
@@ -289,6 +314,7 @@ template BSTArrayIterator<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *>:
 template BSTArrayIterator<BGSDefaultObject *>::BSTArrayIterator(BGSDefaultObject **);
 template BSTArrayIterator<TESFile *>::BSTArrayIterator(TESFile **);
 template BSTArrayIterator<TESObjectWEAP *>::BSTArrayIterator(TESObjectWEAP **);
+template BSTArrayIterator<NiPointer<BSLensFlareSpriteRenderData>>::BSTArrayIterator(NiPointer<BSLensFlareSpriteRenderData> *);
 template BSTDefaultScatterTable<unsigned int, bool>::BSTDefaultScatterTable(unsigned int);
 template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>>::BSTDefaultScatterTable();
 template BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *>::BSTDefaultScrapScatterTable();
@@ -324,7 +350,6 @@ template BSTSingletonSDMOpStaticBuffer<TESDataHandler>::BSTSingletonSDMOpStaticB
 template BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(ExtraDataList *);
 template BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
-template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(NavMesh *);
 template BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiTArray<BGSAddonNode *, NiTMallocInterface<BGSAddonNode *>>::NiTArray(unsigned int, unsigned int);
@@ -332,6 +357,9 @@ template NiTArray<TESObjectCELL *, NiTMallocInterface<TESObjectCELL *>>::NiTArra
 template NiTListBase<DFALL<NiTListItem<TESForm *>>, TESForm *>::NiTListBase();
 template NiTPrimitiveArray<BGSAddonNode *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<TESObjectCELL *>::NiTPrimitiveArray(unsigned int, unsigned int);
+template std::_Unique_ptr_base<InitJL, std::default_delete<InitJL>, 1>::_Unique_ptr_base(InitJL *);
+template std::default_delete<InitJL>::default_delete();
+template std::unique_ptr<InitJL, std::default_delete<InitJL>>::unique_ptr();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> *);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
@@ -354,6 +382,7 @@ template BSTArrayConstIterator<BSTEventSink<BGSHotloadCompletedEvent> *>::~BSTAr
 template BSTArrayConstIterator<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BGSDefaultObject *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<TESObjectWEAP *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<NiPointer<BSLensFlareSpriteRenderData>>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BGSInventoryItem>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<AnimationDataCleanupEvent> *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTEventSink<AnimationDataSetupEvent> *>::~BSTArrayIterator();
@@ -362,6 +391,7 @@ template BSTArrayIterator<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *>:
 template BSTArrayIterator<BGSDefaultObject *>::~BSTArrayIterator();
 template BSTArrayIterator<TESFile *>::~BSTArrayIterator();
 template BSTArrayIterator<TESObjectWEAP *>::~BSTArrayIterator();
+template BSTArrayIterator<NiPointer<BSLensFlareSpriteRenderData>>::~BSTArrayIterator();
 template BSTDefaultScatterTable<unsigned int, bool>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
 template BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *>::~BSTDefaultScrapScatterTable();
@@ -404,6 +434,7 @@ template NiTListBase<DFALL<NiTListItem<TESForm *>>, TESForm *>::~NiTListBase();
 template NiTPointerListBase<DFALL<NiTListItem<TESForm *>>, TESForm *>::~NiTPointerListBase();
 template NiTPrimitiveArray<BGSAddonNode *>::~NiTPrimitiveArray();
 template NiTPrimitiveArray<TESObjectCELL *>::~NiTPrimitiveArray();
+template std::unique_ptr<InitJL, std::default_delete<InitJL>>::~unique_ptr();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::~Iterator();
@@ -416,6 +447,7 @@ template BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRe
 template BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<PlayerCharacter> & NiPointer<PlayerCharacter>::operator=(PlayerCharacter *);
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>> & BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>::operator=(BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *);
+template std::unique_ptr<InitJL, std::default_delete<InitJL>> & std::unique_ptr<InitJL, std::default_delete<InitJL>>::operator=(std::nullptr_t);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator=(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const &);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(bool const &);
@@ -431,6 +463,7 @@ template bool BSTArrayConstIterator<BSTEventSink<BGSHotloadCompletedEvent> *>::o
 template bool BSTArrayConstIterator<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *> const &) const;
 template bool BSTArrayConstIterator<BGSDefaultObject *>::operator!=(BSTArrayConstIterator<BGSDefaultObject *> const &) const;
 template bool BSTArrayConstIterator<TESObjectWEAP *>::operator!=(BSTArrayConstIterator<TESObjectWEAP *> const &) const;
+template bool BSTArrayConstIterator<NiPointer<BSLensFlareSpriteRenderData>>::operator!=(BSTArrayConstIterator<NiPointer<BSLensFlareSpriteRenderData>> const &) const;
 template bool BSTArrayConstIterator<BGSInventoryItem>::operator!=(BSTArrayConstIterator<BGSInventoryItem> const &) const;
 template bool BSTSmartPointer<BGSInventoryItem::Stack, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BGSInventoryItem::Stack const *) const;
 template bool NiPointer<PlayerCharacter>::operator!=(PlayerCharacter *) const;
@@ -449,6 +482,8 @@ template TESForm *const & BSTArray<TESForm *, BSScrapArrayAllocator>::operator[]
 template BSScript::IVirtualMachine * BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template NavMesh * BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BGSInventoryItem::Stack * BSTSmartPointer<BGSInventoryItem::Stack, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSLensFlareSpriteRenderData * NiPointer<BSLensFlareSpriteRenderData>::operator->() const;
+template InitJL * std::unique_ptr<InitJL, std::default_delete<InitJL>>::operator->() const;
 template TESForm *const & BSTArrayConstIterator<TESForm *>::operator*() const;
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const & BSTArrayConstIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::operator*() const;
 template BGSInventoryItem const & BSTArrayConstIterator<BGSInventoryItem>::operator*() const;
@@ -459,7 +494,9 @@ template BSTEventSink<TESDataHandlerPostBuildFileListEvent> *& BSTArrayIterator<
 template BGSDefaultObject *& BSTArrayIterator<BGSDefaultObject *>::operator*() const;
 template TESFile *& BSTArrayIterator<TESFile *>::operator*() const;
 template TESObjectWEAP *& BSTArrayIterator<TESObjectWEAP *>::operator*() const;
+template NiPointer<BSLensFlareSpriteRenderData> & BSTArrayIterator<NiPointer<BSLensFlareSpriteRenderData>>::operator*() const;
 template ExtraDataList & BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template InitJL & std::unique_ptr<InitJL, std::default_delete<InitJL>>::operator*() const;
 template BSTArrayConstIterator<TESForm *> & BSTArrayConstIterator<TESForm *>::operator++();
 template BSTArrayConstIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> & BSTArrayConstIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::operator++();
 template BSTArrayConstIterator<BGSInventoryItem> & BSTArrayConstIterator<BGSInventoryItem>::operator++();
@@ -470,6 +507,7 @@ template BSTArrayIterator<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *> 
 template BSTArrayIterator<BGSDefaultObject *> & BSTArrayIterator<BGSDefaultObject *>::operator++();
 template BSTArrayIterator<TESFile *> & BSTArrayIterator<TESFile *>::operator++();
 template BSTArrayIterator<TESObjectWEAP *> & BSTArrayIterator<TESObjectWEAP *>::operator++();
+template BSTArrayIterator<NiPointer<BSLensFlareSpriteRenderData>> & BSTArrayIterator<NiPointer<BSLensFlareSpriteRenderData>>::operator++();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<TESForm>::operator()(TESForm *);
 template bool ArrayEqualFunctor<BSTEventSink<BGSHotloadCompletedEvent> *, BSTEventSink<BGSHotloadCompletedEvent> *>::operator()(BSTEventSink<BGSHotloadCompletedEvent> *const &, BSTEventSink<BGSHotloadCompletedEvent> *const &) const;
@@ -479,7 +517,9 @@ template bool ArrayEqualFunctor<TESFile *, TESFile *>::operator()(TESFile *const
 template bool ArrayEqualFunctor<TESForm *, TESWorldSpace *>::operator()(TESForm *const &, TESWorldSpace *const &) const;
 template bool ArrayEqualFunctor<TESForm *, TESForm const *>::operator()(TESForm *const &, TESForm const *const &) const;
 template void std::_Func_class<void, char const *, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(char const *, char const *) const;
+template void std::default_delete<InitJL>::operator()(InitJL *) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(BSFixedString const &, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &) const;
+template struct Emit<BSContainer::ForEachResult (TESForm::InitItemFunctor::*)(TESForm *), &TESForm::InitItemFunctor::operator()>;
 template ExtraDataList * BSTSmartPointerIntrusiveRefCount<ExtraDataList>::Acquire(ExtraDataList *);
 template BSScript::IVirtualMachine * BSTSmartPointerIntrusiveRefCount<BSScript::IVirtualMachine>::Acquire(BSScript::IVirtualMachine *);
 template NavMesh * BSTSmartPointerIntrusiveRefCount<NavMesh>::Acquire(NavMesh *);
@@ -793,6 +833,7 @@ template void BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDe
 template void BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTArray<TESForm *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template unsigned int BSResource::EntryBucketQueue<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, 32>::UpdateStep();
+template void std::unique_ptr<InitJL, std::default_delete<InitJL>>::_Delete();
 template BSTArrayIterator<BSTEventSink<AnimationDataCleanupEvent> *> BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<AnimationDataSetupEvent> *> BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BGSHotloadCompletedEvent> *> BSTArray<BSTEventSink<BGSHotloadCompletedEvent> *, BSTArrayHeapAllocator>::begin();
@@ -802,6 +843,7 @@ template BSTArrayIterator<TESFile *> BSTArray<TESFile *, BSScrapArrayAllocator>:
 template BSTArrayConstIterator<TESForm *> BSTArray<TESForm *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<TESObjectWEAP *> BSTArray<TESObjectWEAP *, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayIterator<NiPointer<BSLensFlareSpriteRenderData>> BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BGSInventoryItem> BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSFixedString> BSTArray<BSFixedString, BSTArrayHeapAllocator>::begin();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>>>>::begin();
@@ -814,13 +856,17 @@ template BSTArrayIterator<TESFile *> BSTArray<TESFile *, BSScrapArrayAllocator>:
 template BSTArrayConstIterator<TESForm *> BSTArray<TESForm *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<TESObjectWEAP *> BSTArray<TESObjectWEAP *, BSScrapArrayAllocator>::end();
 template BSTArrayConstIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::end() const;
+template BSTArrayIterator<NiPointer<BSLensFlareSpriteRenderData>> BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BGSInventoryItem> BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSFixedString> BSTArray<BSFixedString, BSTArrayHeapAllocator>::end();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>>>>::end();
 template TESObjectREFR * NiPointer<TESObjectREFR>::getPtr() const;
+template std::default_delete<InitJL> & std::_Unique_ptr_base<InitJL, std::default_delete<InitJL>, 1>::get_deleter();
+template void std::unique_ptr<InitJL, std::default_delete<InitJL>>::reset(InitJL *);
 
 #ifdef BETAVERSION
 template TESLeveledList * BSBetaDyncast<TESLeveledList *, TESForm *>(TESForm *);
+template void BGSDefaultObject::ForEachDefaultObject<FormAdder>(FormAdder &);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);

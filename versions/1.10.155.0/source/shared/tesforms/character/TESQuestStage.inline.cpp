@@ -4,11 +4,19 @@ struct __declspec(dllexport) QUEST_STAGE_DATA;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) TESQuestStageItem;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsstorage.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/tesforms/character/bgsbasealias.h"

@@ -5,7 +5,9 @@ struct __declspec(dllexport) PerkRankData;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/tesforms/character/bgsperk.h"
 

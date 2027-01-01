@@ -1152,46 +1152,6 @@ void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
 }
 }   // namespace f4m_14048a720
 
-// @f4 0x14048a730
-// TESWaterForm::GetNoiseTextureNameLength   teswaterform.cpp:479
-namespace f4m_14048a740 {
-int BSFixedString_QLength(uint8_t* object);
-
-int TESWaterForm_GetNoiseTextureNameLength(uint8_t* object, uint32_t index)
-{
-    switch (index)
-    {
-    case 0:
-        return BSFixedString_QLength(object + 0x70);
-    case 1:
-        return BSFixedString_QLength(object + 0x80);
-    case 2:
-        return BSFixedString_QLength(object + 0x90);
-    }
-    return 0;
-}
-}   // namespace f4m_14048a740
-
-// @f4 0x14048a770
-// TESWaterForm::GetNoiseTextureName   teswaterform.cpp:499
-namespace f4m_14048a780 {
-int BSFixedString_QString(uint8_t* object);
-
-int TESWaterForm_GetNoiseTextureName(uint8_t* object, uint32_t index)
-{
-    switch (index)
-    {
-    case 0:
-        return BSFixedString_QString(object + 0x70);
-    case 1:
-        return BSFixedString_QString(object + 0x80);
-    case 2:
-        return BSFixedString_QString(object + 0x90);
-    }
-    return 0;
-}
-}   // namespace f4m_14048a780
-
 // @f4 0x14048a7b0
 // TESWaterForm::SetNoiseTextureName   teswaterform.cpp:519
 namespace f4m_14048a7c0 {
@@ -1537,54 +1497,6 @@ void TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* material) const
 }
 }   // namespace f4m_14048aad0
 
-// @f4 0x14048b070
-// TESWaterForm::SetWaterMaterial   teswaterform.cpp:700
-namespace f4m_14048b080 {
-extern "C" void BSMaterialManager_UnregisterMaterial(void* manager, void* ptr);
-extern "C" void* DAT_1459d96a0;
-
-struct RefCounted_14048b080 {
-    uint64_t unk00;
-    volatile long refCount;
-};
-
-extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted_14048b080* value)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    RefCounted_14048b080* old = *reinterpret_cast<RefCounted_14048b080**>(p + 0x1F8);
-    if (old != value) {
-        if (old != nullptr) {
-            BSMaterialManager_UnregisterMaterial(DAT_1459d96a0, old);
-        }
-        *reinterpret_cast<RefCounted_14048b080**>(p + 0x1F8) = value;
-        if (value != nullptr) {
-            _InterlockedIncrement(&value->refCount);
-        }
-    }
-}
-}   // namespace f4m_14048b080
-
-// @f4 0x14048b0c0
-// TESWaterForm::TryReleaseWaterMaterial   teswaterform.cpp:715
-namespace f4m_14048b0d0 {
-extern "C" void* DAT_1459d96a0;
-extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
-
-struct Target_14048b0d0 {
-    uint8_t unk00[0x1f8];
-    void* unk1f8;
-};
-
-extern "C" void TESWaterForm_TryReleaseWaterMaterial(Target_14048b0d0* self)
-{
-    void* ptr = self->unk1f8;
-    if (ptr != nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ptr) + 8) == 1) {
-        BSMaterialManager_UnregisterMaterial(DAT_1459d96a0, ptr);
-        self->unk1f8 = nullptr;
-    }
-}
-}   // namespace f4m_14048b0d0
-
 // @f4 0x14048b100
 // TESWaterForm::Activate   teswaterform.cpp:625
 namespace f4m_14048b110 {
@@ -1746,134 +1658,6 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
 }
 }   // namespace f4m_14048b110
 
-// @f4 0x14048b190
-// <lambda_b9636a3dc33916c33dba649bc77401ef>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14048b1a0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b9636a3d_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14048b1a0
-
-// @f4 0x14048b210
-// <lambda_9794e00dd7a423fa285dbf71dcddd907>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14048b220 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9794e00d_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14048b220
-
-// @f4 0x14048b320
-// <lambda_65b077ffef9eb3f1c2d074f0f7a01e5b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14048b330 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_65b077ff_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14048b330
-
-// @f4 0x14048b370
-// <lambda_65b077ffef9eb3f1c2d074f0f7a01e5b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14048b380 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_65b077ff(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14048b380
-
-// @f4 0x14048b3f0
-// <lambda_d88537a33178ce81ba1620b8a2e5db3d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14048b400 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_d88537a3_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14048b400
-
-// @f4 0x14048b410
-// <lambda_d88537a33178ce81ba1620b8a2e5db3d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14048b420 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_d88537a3(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14048b420
-
 // @f4 0x14048b8f0
 // TESWaterForm::`scalar deleting destructor'
 namespace f4m_14048b900 {
@@ -1932,44 +1716,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_1429ce860
 
-// @f4 0x1429ce870
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429ce880 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429ce880
-
-// @f4 0x1429ce880
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429ce890 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429ce890
-
-// @f4 0x1429ce8f0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429ce900 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429ce900
-
 // @f4 0x1429ce900
 // `anonymous namespace'::`dynamic initializer for 'sWaterTypeFactory''   teswaterform.cpp:66
 namespace f4m_1429ce910 {
@@ -2016,23 +1762,3 @@ void DestroyNiPtrArray_142b6abf0() {
     }
 }
 }   // namespace f4m_142b6abf0
-
-// @f4 0x142b6ac50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6ac60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b6ac60
-
-// @f4 0x142b6ac60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6ac70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b6ac70

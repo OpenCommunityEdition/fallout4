@@ -11,6 +11,28 @@
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitset.h"
 
+bool NiControllerManager::CrossFade(NiControllerSequence *kSourceSequenceName, NiControllerSequence *kDestSequenceName, float fDuration,
+                                    int iPriority, bool bStartOver, float fWeight, NiControllerSequence *kTimeSyncSeqName) {
+    if (kSourceSequenceName->GetState() != NiControllerSequence::INACTIVE &&
+        kDestSequenceName->GetState() == NiControllerSequence::INACTIVE) {
+        kSourceSequenceName->Deactivate(fDuration, false);
+        return kDestSequenceName->Activate(iPriority, bStartOver, fWeight, fDuration, kTimeSyncSeqName, false);
+    }
+    return false;
+}
+
+bool NiControllerManager::StopBlendFromSequence(NiControllerSequence *kSourceSequenceName, NiControllerSequence *kDestSequenceName,
+                                                float fEaseOutTime) {
+    kSourceSequenceName->Deactivate(fEaseOutTime, true);
+    kDestSequenceName->Deactivate(fEaseOutTime, true);
+    return true;
+}
+
+bool NiControllerManager::Morph(NiControllerSequence *kSourceSequenceName, NiControllerSequence *kDestSequenceName, float fDuration,
+                                int iPriority, float fSourceWeight, float fDestWeight) {
+    return kSourceSequenceName->StartMorph(kDestSequenceName, fDuration, iPriority, fSourceWeight, fDestWeight);
+}
+
 bool NiControllerManager::StopMorph(NiControllerSequence *pkSourceSequence, NiControllerSequence *pkDestSequence, float fEaseOutTime) {
     pkSourceSequence->Deactivate(fEaseOutTime, true);
     pkDestSequence->Deactivate(fEaseOutTime, true);
@@ -44,6 +66,12 @@ bool NiControllerManager::Sum(NiControllerSequence *pkSourceSequence, NiControll
         true, 1.0f - fWeight, fEaseInTime, 0, false))
         return true;
     return false;
+}
+
+bool NiControllerManager::StopSum(NiControllerSequence *kSourceSequenceName, NiControllerSequence *kDestSequenceName, float fEaseOutTime) {
+    kSourceSequenceName->Deactivate(fEaseOutTime, false);
+    kDestSequenceName->Deactivate(fEaseOutTime, false);
+    return true;
 }
 
 bool NiControllerManager::TargetIsRequiredType() const {

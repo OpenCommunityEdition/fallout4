@@ -14,12 +14,10 @@
 "?hkClass_ctor@f4m_142b105d0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkReferencedObjectClass_f@f4m_142b105d0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hknpDestructionShapePropertiesClass_Members@f4m_142b105d0@@3PAEA": "hknpDestructionShapePropertiesClass_Members",
-"?hknpDestructionShapePropertiesClass_f@f4m_141e05e80@@3PAEA": "?hknpDestructionShapePropertiesClass@@3VhkClass@@B",
 "?hknpDestructionShapePropertiesClass_f@f4m_142b105d0@@3PAEA": "?hknpDestructionShapePropertiesClass@@3VhkClass@@B",
 "?hknpDestructionShapePropertiesTypeInfo_f@f4m_142b10640@@3PEBDEB": "?hknpDestructionShapePropertiesTypeInfo@@3VhkTypeInfo@@B",
 "?hknpDestructionShapeProperties_ctor@f4m_141e05e90@@YAXPEAX@Z": "??0hknpDestructionShapeProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpDestructionShapeProperties_ctor@f4m_141e05ec0@@YAXPEAXH@Z": "??0hknpDestructionShapeProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpDestructionShapeProperties_staticClass@f4m_141e05e80@@YAPEAXXZ": "?staticClass@hknpDestructionShapeProperties@@SAAEBVhkClass@@XZ",
 "?init_hknpDestructionShapePropertiesClass@f4m_142b105d0@@YAXXZ": "`dynamic initializer for 'hknpDestructionShapePropertiesClass''",
 "?init_hknpDestructionShapePropertiesTypeInfo@f4m_142b10640@@YAXXZ": "`dynamic initializer for 'hknpDestructionShapePropertiesTypeInfo''"
 }

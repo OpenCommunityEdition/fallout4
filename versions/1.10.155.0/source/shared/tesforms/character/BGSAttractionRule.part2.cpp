@@ -1,40 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1402a2be0
-// BGSAttractionRule::SetFormEditorID   bgsattractionrule.h:68
-namespace f4m_1402a2bf0 {
-struct Object;
-
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* data;
-};
-
-struct Member30_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x30];
-	Member30_Object k30;
-};
-
-void BSFixedString_op_assign(void*, const BSFixedString&);
-
-unsigned char BGSAttractionRule_SetFormEditorID(Object* apThis, const char* apArg1)
-{
-	BSFixedString_op_assign(&apThis->k30, BSFixedString(apArg1));
-	return 1;
-}
-}   // namespace f4m_1402a2bf0
-
 // @f4 0x142b61e50
 // `anonymous namespace'::`dynamic atexit destructor for 'sAttractionRuleFactory''
 namespace f4m_142b61e60 {

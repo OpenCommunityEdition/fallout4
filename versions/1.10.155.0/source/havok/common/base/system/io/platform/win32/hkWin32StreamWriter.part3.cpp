@@ -90,53 +90,6 @@ void* hkWin32StreamWriter::open(void* fname, int dwCreationDisposition)
 }
 }   // namespace f4m_141896eb0
 
-// @f4 0x141896f70
-// hkWin32StreamWriter::hkWin32StreamWriter   hkwin32streamwriter.cpp:33
-namespace f4m_141896f80 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    void* m10; // +0x10
-};
-
-extern unsigned char DAT_142dcd658[];
-
-Object* hkWin32StreamWriter_ctor(Object* apArg1, void* apArg2)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
-    apArg1->m0 = DAT_142dcd658;
-    return apArg1;
-}
-}   // namespace f4m_141896f80
-
-// @f4 0x141896f90
-// hkWin32StreamWriter::~hkWin32StreamWriter   hkwin32streamwriter.cpp:45
-namespace f4m_141896fa0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142c4a7c0[];
-extern unsigned char DAT_142dcd658[];
-void hkWin32StreamWriter_close(Object*);
-
-void* hkWin32StreamWriter_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dcd658;
-    hkWin32StreamWriter_close(apArg1);
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_141896fa0
-
 // @f4 0x141896fc0
 // hkWin32StreamWriter::close   hkwin32streamwriter.cpp:37
 namespace f4m_141896fd0 {

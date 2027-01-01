@@ -4,10 +4,15 @@ class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) TESWaterForm;
 class __declspec(dllexport) TESObjectACTI;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsmaterialmanager.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"

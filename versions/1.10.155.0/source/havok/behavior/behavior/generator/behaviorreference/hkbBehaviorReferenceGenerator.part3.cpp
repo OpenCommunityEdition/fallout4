@@ -339,21 +339,6 @@ void hkbBehaviorReferenceGenerator::getChildren(int flags, hkbNode::ChildrenInfo
 }
 }   // namespace f4m_1418a9b70
 
-// @f4 0x1418a9c60
-// hkbBehaviorReferenceGenerator::isValid   hkbbehaviorreferencegenerator.cpp:76
-namespace f4m_1418a9c70 {
-extern void hkStringPtr_op_assign(uint64_t, uint64_t);
-
-uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  if (*(int64_t *)(argument1 + 0x90) == 0) {
-    hkStringPtr_op_assign((uint64_t)(argument3), (uint64_t)("You must provide a behavior."));
-    return 0;
-  }
-  return 1;
-}
-}   // namespace f4m_1418a9c70
-
 // @f4 0x1418a9ca0
 // hkbBehaviorReferenceGenerator::cloneNode   hkbbehaviorreferencegenerator.cpp:87
 namespace f4m_1418a9cb0 {
@@ -375,52 +360,6 @@ void hkbBehaviorReferenceGenerator_cloneNode(uint64_t argument1)
   return;
 }
 }   // namespace f4m_1418a9cb0
-
-// @f4 0x1418a9cf0
-// hkbBehaviorReferenceGenerator::generate   hkbbehaviorreferencegenerator.cpp:95
-namespace f4m_1418a9d00 {
-class hkbContext;
-class hkbGeneratorOutput;
-
-class hkbGeneratorOutputUtils {
-public:
-    static void copyGeneratorOutput(const hkbGeneratorOutput& input, hkbGeneratorOutput& output);
-};
-
-class hkbBehaviorReferenceGenerator {
-public:
-    virtual void generate(
-        const hkbContext& context,
-        const hkbGeneratorOutput** activeChildrenOutput,
-        hkbGeneratorOutput& output,
-        float timeOffset) const;
-};
-
-// src: PC_PDB_2019 0x1418a9d00
-void hkbBehaviorReferenceGenerator::generate(
-    const hkbContext&,
-    const hkbGeneratorOutput** activeChildrenOutput,
-    hkbGeneratorOutput& output,
-    float) const {
-    if (&output != activeChildrenOutput[0]) {
-        hkbGeneratorOutputUtils::copyGeneratorOutput(*activeChildrenOutput[0], output);
-    }
-}
-}   // namespace f4m_1418a9d00
-
-// @f4 0x1418a9d10
-// hkbBehaviorReferenceGenerator::canRecycleOutput   hkbbehaviorreferencegenerator.cpp:106
-namespace f4m_1418a9d20 {
-struct Obj_1418a9d20
-{
-    bool hkbBehaviorReferenceGenerator_canRecycleOutput();
-};
-
-bool Obj_1418a9d20::hkbBehaviorReferenceGenerator_canRecycleOutput()
-{
-    return true;
-}
-}   // namespace f4m_1418a9d20
 
 // @f4 0x1418a9d20
 // hkbBehaviorReferenceGenerator::updateSync   hkbbehaviorreferencegenerator.cpp:111

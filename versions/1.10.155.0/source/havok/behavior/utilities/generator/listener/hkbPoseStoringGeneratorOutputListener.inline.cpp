@@ -4,7 +4,9 @@ class __declspec(dllexport) hkbGeneratorOutputListener;
 
 #include "havok/behavior/behavior/generator/hkbgeneratoroutputlistener.h"
 #include "havok/behavior/utilities/generator/listener/hkbposestoringgeneratoroutputlistener.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"

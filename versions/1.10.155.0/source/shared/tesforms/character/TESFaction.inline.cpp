@@ -3,14 +3,23 @@
 class __declspec(dllexport) AITimeStamp;
 class __declspec(dllexport) TESFaction;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aitimer.h"
 #include "shared/ai/packagelocation.h"
 #include "shared/fileio/tesfile.h"
@@ -18,6 +27,7 @@ class __declspec(dllexport) TESFaction;
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesreactionform.h"
 #include "shared/tesforms/character/tesfaction.h"
+#include "shared/tesforms/character/tesfaction.local.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
@@ -33,6 +43,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 template unsigned int BSCRC32::CRC<TESNPC const *>(TESNPC const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<TESNPC const *>(TESNPC const *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESNPC const *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
+template void TESReactionForm::ForEachReaction<ReactionsFunctor>(ReactionsFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESNPC const *const &, unsigned int &) const;
 template bool TESFile::GetChunkDataStruct<FACTION_CRIME_DATA_VALUES>(FACTION_CRIME_DATA_VALUES &);
 template bool TESFile::GetChunkDataStruct<FACTION_VENDOR_DATA_VALUES>(FACTION_VENDOR_DATA_VALUES &);

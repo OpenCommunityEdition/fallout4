@@ -52,37 +52,6 @@ void* BSOcclusionPlane_CreateClone(BSOcclusionPlane* self, void* arg)
 }
 }   // namespace f4m_141cc9a10
 
-// @f4 0x141cc9aa0
-// BSOcclusionPlane::CopyMembers   bsocclusionplane.cpp:101
-namespace f4m_141cc9ab0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x60];
-	unsigned __int64 u60;
-};
-
-struct Arg1
-{
-	char pad00[0x54];
-	unsigned char u54;
-	char pad55[0xb];
-	unsigned __int64 u60;
-};
-
-void BSOcclusionShape_CopyMembers();
-
-void BSOcclusionPlane_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	BSOcclusionShape_CopyMembers();
-	unsigned __int64 v0 = apThis->u60;
-	apArg1->u54 = 1;
-	apArg1->u60 = v0;
-}
-}   // namespace f4m_141cc9ab0
-
 // @f4 0x141cc9f90
 // BSOcclusionPlane::GetVertices   bsocclusionplane.cpp:151
 namespace f4m_141cc9fa0 {
@@ -276,31 +245,6 @@ uint32_t BSOcclusionPlane_GetFrustumPlanes(uint64_t arg1, uint64_t arg2, uint64_
 }
 }   // namespace f4m_141cca3b0
 
-// @f4 0x141cca4b0
-// BSOcclusionPlane::GetFrustumPlanes   bsocclusionplane.cpp:252
-namespace f4m_141cca4c0 {
-struct Object;
-
-struct Member68_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x68];
-	Member68_Object k68;
-};
-
-void BSOcclusionPlane_UpdateFrustumPlanes();
-
-void* BSOcclusionPlane_GetFrustumPlanes_2(Object* apThis)
-{
-	BSOcclusionPlane_UpdateFrustumPlanes();
-	return &apThis->k68;
-}
-}   // namespace f4m_141cca4c0
-
 // @f4 0x141cca5f0
 // BSOcclusionPlane::WithinAdjustedFrustum   bsocclusionplane.cpp:303
 namespace f4m_141cca600 {
@@ -444,52 +388,6 @@ bool CornerBounds::BSOcclusionPlane_CompletelyWithinFrustum(const CullingFrustum
     return true;
 }
 }   // namespace f4m_141cca8a0
-
-// @f4 0x141ccaf30
-// BSOcclusionPlane::GetJoinedPlaneType   bsocclusionplane.cpp:654
-namespace f4m_141ccaf40 {
-struct FUN_141ccaf40_Struct
-{
-    uint8_t unk000[0x110];
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-};
-
-extern "C" uint32_t BSOcclusionPlane_GetJoinedPlaneType(FUN_141ccaf40_Struct* self)
-{
-    if (self->unk110 != 0 || self->unk120 != 0) {
-        return 2;
-    }
-    if (self->unk118 != 0 || self->unk128 != 0) {
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_141ccaf40
-
-// @f4 0x141ccaf70
-// BSOcclusionPlane::GetIsPlane   bsocclusionplane.cpp:75
-namespace f4m_141ccaf80 {
-class BSPortal;
-
-bool BSOcclusionPlane_GetIsPlane(const BSPortal*)
-{
-    return true;
-}
-}   // namespace f4m_141ccaf80
-
-// @f4 0x141ccaf80
-// BSOcclusionPlane::GetIsBox   bsocclusionplane.cpp:78
-namespace f4m_141ccaf90 {
-class BSPortal;
-
-bool BSOcclusionPlane_GetIsBox(const BSPortal*)
-{
-    return false;
-}
-}   // namespace f4m_141ccaf90
 
 // @f4 0x141ccaf90
 // BSOcclusionPlane::`scalar deleting destructor'

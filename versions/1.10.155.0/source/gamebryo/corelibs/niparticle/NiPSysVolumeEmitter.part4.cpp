@@ -5,42 +5,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141c7f5f0
-// NiPSysVolumeEmitter::CopyMembers   nipsysvolumeemitter.cpp:71
-namespace f4m_141c7f600 {
-void NiPSysEmitter_CopyMembers();
-
-void NiPSysVolumeEmitter_CopyMembers(void)
-{
-    NiPSysEmitter_CopyMembers();
-    return;
-}
-}   // namespace f4m_141c7f600
-
-// @f4 0x141c7f630
-// NiPSysVolumeEmitter::LinkObject   nipsysvolumeemitter.cpp:112
-namespace f4m_141c7f640 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x70];
-	unsigned __int64 u70;
-};
-
-unsigned __int64 NiPSysEmitter_LinkObject();
-unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
-
-void NiPSysVolumeEmitter_LinkObject(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 r0 = NiPSysEmitter_LinkObject();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = NiStream_GetObjectFromLinkID(auiArg1);
-	unsigned __int64 v1 = r1;
-	apThis->u70 = v1;
-}
-}   // namespace f4m_141c7f640
-
 // @f4 0x141c7f720
 // NiPSysVolumeEmitter::ProcessClone   nipsysvolumeemitter.cpp:76
 namespace f4m_141c7f730 {

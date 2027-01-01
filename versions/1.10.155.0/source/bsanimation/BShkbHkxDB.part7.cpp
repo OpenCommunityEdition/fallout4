@@ -4,16 +4,6 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 
-// @f4 0x1414a61b0
-// BShkbHkxDB::DBTraits::IsReleasable   bshkbhkxdb.cpp:469
-namespace f4m_1414a61c0 {
-// Always true (a trivial override).
-bool BShkbHkxDB_DBTraits_IsReleasable()
-{
-    return true;
-}
-}   // namespace f4m_1414a61c0
-
 // @f4 0x1414a61c0
 // BShkbHkxDB::ProjectDBData::ProjectDBData   bshkbhkxdb.cpp:282
 namespace f4m_1414a61d0 {
@@ -161,15 +151,6 @@ ProjectDBData* ProjectDBData::BShkbHkxDB_ProjectDBData_ctor()
     return this;
 }
 }   // namespace f4m_1414a61d0
-
-// @f4 0x1414a6670
-// BShkbHkxDB::ProjectDBData::QProjectData   bshkbhkxdb.cpp:394
-namespace f4m_1414a6680 {
-void* BShkbHkxDB_ProjectDBData_QProjectData(void* value)
-{
-    return value;
-}
-}   // namespace f4m_1414a6680
 
 // @f4 0x1414a6680
 // BShkbHkxDB::ProjectDBData::BeginPopulateHandles   bshkbhkxdb.cpp:298
@@ -360,23 +341,6 @@ uint32_t BShkbHkxDB_ProjectDBData_EndInit(uint64_t arg1)
     return value1;
 }
 }   // namespace f4m_1414a68c0
-
-// @f4 0x1414a68d0
-// BShkbHkxDB::ProjectDBData::GetDBDataTypeImpl   bshkbhkxdb.cpp:400
-namespace f4m_1414a68e0 {
-extern char ProjecthkxDBDataName;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl() const;
-};
-
-const void* BGSProcedureRangeExecState::BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl() const
-{
-    return &ProjecthkxDBDataName;
-}
-}   // namespace f4m_1414a68e0
 
 // @f4 0x1414a68e0
 // BShkbHkxDB::ProjectDBData::LoadImpl   bshkbhkxdb.cpp:408

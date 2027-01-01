@@ -22,57 +22,6 @@
 #include "havok_base.h"
 #include <type_traits>
 
-// @f4 0x14160e010
-// AnimationClipDataSingletonUtils::GetAnimationOffsetDataRelativePath   animationclipdatasingleton.cpp:92
-namespace f4m_14160e020 {
-// Returns the string "Meshes\\AnimTextData\\AnimationOffsets".  src: STRING "Meshes\\AnimTextData\\AnimationOffsets"
-const char* GetMeshesAnimTextDataAnimationOffsetsPath()
-{
-    return "Meshes\\AnimTextData\\AnimationOffsets";
-}
-}   // namespace f4m_14160e020
-
-// @f4 0x14160e020
-// AnimationClipDataSingletonUtils::GetPersistantSubgraphInfoAndOffsetDataFilename   animationclipdatasingleton.cpp:99
-namespace f4m_14160e030 {
-// src: reasoned name
-
-extern unsigned char PersistantSubgraphInfoAndOffsetDataFilenameSC[];
-
-void* AnimationClipDataSingletonUtils_GetPersistantSubgraphInfoAndOffsetDataFilename()
-{
-    return PersistantSubgraphInfoAndOffsetDataFilenameSC;
-}
-}   // namespace f4m_14160e030
-
-// @f4 0x14160e030
-// AnimationClipDataSingletonUtils::GetSubgraphClipDataDBDataName   animationclipdatasingleton.cpp:106
-namespace f4m_14160e040 {
-extern char SubgraphClipDataDBDataNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName() const;
-};
-
-const void* BGSProcedureRangeExecState::AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName() const
-{
-    return &SubgraphClipDataDBDataNameSC_f;
-}
-}   // namespace f4m_14160e040
-
-// @f4 0x14160e870
-// AnimationClipDataSingleton::ProcessEvent   animationclipdatasingleton.cpp:283
-namespace f4m_14160e880 {
-class AnimationClipDataSingleton;
-
-int AnimationClipDataSingleton_ProcessEvent(const AnimationClipDataSingleton*)
-{
-    return 0;
-}
-}   // namespace f4m_14160e880
-
 // @f4 0x14160e880
 // AnimationClipDataSingleton::AnimationClipData::GetEventTime   animationclipdatasingleton.cpp:114
 namespace f4m_14160e890 {
@@ -240,21 +189,6 @@ void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(void* unused, const u
     BShkbHkxDB_QueuedHandles_AddRequest(output, path.c_str(), NULL, SubgraphClipDataDBDataNameSC_f);
 }
 }   // namespace f4m_14160ee10
-
-// @f4 0x14160eeb0
-// AnimationClipDataSingleton::ReadSubgraphAndOffsetData   animationclipdatasingleton.cpp:362
-namespace f4m_14160eec0 {
-struct Out14160eec0 {
-    uint64_t data[2];
-};
-void AnimationClipDataSingleton_ReadSubgraphDataHelper(void* a, void* b, void* c, Out14160eec0* out, bool e, bool f, bool g);
-
-void AnimationClipDataSingleton_ReadSubgraphAndOffsetData(void* a, void* b, void* c, bool g)
-{
-    Out14160eec0 out;
-    AnimationClipDataSingleton_ReadSubgraphDataHelper(a, b, c, &out, true, false, g);
-}
-}   // namespace f4m_14160eec0
 
 // @f4 0x14160fc80
 // AnimationClipDataSingleton::AddBoundAnimationDataHelper   animationclipdatasingleton.cpp:716
@@ -2001,31 +1935,6 @@ int BSTArray_Add_2(Object* apArg1, void* apArg2, float apArg3, void* apArg4, voi
 }
 }   // namespace f4m_141612c90
 
-// @f4 0x141612d30
-// AllocateSufficient<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>   bstarrayalg.h:162
-namespace f4m_141612d40 {
-struct Anonymous_namespace_AnimBoundDataTemp;  // `anonymous_namespace'::AnimBoundDataTemp
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<`anonymous_namespace'::AnimBoundDataTemp, BSScrapArrayAllocator>
-struct Anonymous_namespace_AnimBoundDataTempArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    
-};
-
-// Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(Anonymous_namespace_AnimBoundDataTempArrayScrap& array, uint32_t count)
-{
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, 112  /* sizeof(`anonymous_namespace'::AnimBoundDataTemp) */);
-    }
-}
-}   // namespace f4m_141612d40
-
 // @f4 0x141612f50
 // BSLinearInterpolate<NiPoint3,DefaultPlusAndMultiplyCalculationPolicy<NiPoint3> >   bslinearinterpolator.h:164
 namespace f4m_141612f60 {
@@ -2333,36 +2242,6 @@ int SortedEntryGroupOwner::SortAll()
 }
 }   // namespace f4m_141613930
 
-// @f4 0x141615330
-// BSScrapArray<`anonymous namespace'::AnimBoundDataTemp>::BSScrapArray<`anonymous namespace'::AnimBoundDataTemp>   bsscraparray.inl:23
-namespace f4m_141615340 {
-void BSTArrayBase_ctor(void* apThis);
-
-void** BSScrapArray_ctor_4(void** apThis)
-{
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
-}
-}   // namespace f4m_141615340
-
-// @f4 0x141615540
-// BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>::BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_141615550 {
-void BSTArrayBase_ctor(void* apThis);
-
-void** BSTArray_ctor_4(void** apThis)
-{
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
-}
-}   // namespace f4m_141615550
-
 // @f4 0x141615f80
 // `anonymous namespace'::AnimBoundDataTemp::AnimBoundDataTemp   animationclipdatasingleton.cpp:45
 namespace f4m_141615f90 {
@@ -2408,86 +2287,6 @@ AnimBoundDataTemp::AnimBoundDataTemp(const char* apAnimationName, float afDurati
 }
 }   // namespace f4m_141615f90
 
-// @f4 0x1416162d0
-// BSScrapArray<BSTTuple<float,BSFixedString> >::~BSScrapArray<BSTTuple<float,BSFixedString> >
-namespace f4m_1416162e0 {
-extern "C" void __fastcall BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" void __fastcall BSTArrayBase_dtor(void* base);
-
-extern "C" void __fastcall BSFixedString_dtor(void* p);
-
-struct _1416162e0_Elem {
-    uint8_t pad0[0x8];
-    void* name;
-};
-
-struct _1416162e0_Arr {
-    uint64_t pad0;
-    _1416162e0_Elem* data;
-    uint32_t cap;
-    uint32_t pad14;
-    uint32_t size;
-
-    // src: reasoned name
-    void Clear();
-};
-
-void _1416162e0_Arr::Clear() {
-    _1416162e0_Elem* p = data;
-    if (p) {
-        uint32_t n = size;
-        for (uint32_t i = 0; i < n; ++i) {
-            BSFixedString_dtor(&p[i].name);
-        }
-        BSScrapArrayAllocator_Deallocate(this);
-        size = 0;
-    }
-    BSTArrayBase_dtor(&size);
-}
-}   // namespace f4m_1416162e0
-
-// @f4 0x141616330
-// BSScrapArray<BSTTuple<float,NiPoint3> >::~BSScrapArray<BSTTuple<float,NiPoint3> >
-namespace f4m_141616340 {
-void BSScrapArrayAllocator_Deallocate(void* array);
-void BSTArrayBase_dtor(void* base);
-
-// src: REASONED; Releases the small array storage and base.
-void BSScrapArray_dtor(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*reinterpret_cast<void**>(bytes + 8)) {
-        BSScrapArrayAllocator_Deallocate(array);
-        reinterpret_cast<BSTArrayBase*>(bytes + 0x18)->size = 0;
-    }
-    BSTArrayBase_dtor(bytes + 0x18);
-}
-}   // namespace f4m_141616340
-
-// @f4 0x141616360
-// BSScrapArray<BSTTuple<float,NiQuaternion> >::~BSScrapArray<BSTTuple<float,NiQuaternion> >
-namespace f4m_141616370 {
-struct BSTTupleFloatNiQuaternion;  // BSTTuple<float,NiQuaternion>
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>
-struct BSTTupleFloatNiQuaternionArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_dtor_2();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSTTupleFloatNiQuaternionArrayScrap::BSScrapArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace f4m_141616370
-
 // @f4 0x141616390
 // BSScrapArray<`anonymous namespace'::AnimBoundDataTemp>::~BSScrapArray<`anonymous namespace'::AnimBoundDataTemp>
 namespace f4m_1416163a0 {
@@ -2530,49 +2329,6 @@ void BSScrapArray_dtor_3(Object* object)
     BSTArrayBase_dtor(&object->count);
 }
 }   // namespace f4m_1416163a0
-
-// @f4 0x1416164b0
-// BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>::~BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_1416164c0 {
-struct Entry
-{
-    uint8_t unknown000[0x70];
-};
-
-struct Object
-{
-    uint8_t unknown000[8];
-    Entry* entries;
-    uint8_t unknown010[8];
-    uint32_t count;
-};
-
-void AnimBoundDataTemp_dtor(Entry* entry);
-void BSScrapArrayAllocator_Deallocate(Object* object);
-void BSTArrayBase_dtor(uint32_t* count);
-
-void BSTArray_dtor_3(Object* object)
-{
-    Entry* entry = object->entries;
-    if (entry != NULL)
-    {
-        uint32_t count = object->count;
-        if (count != 0)
-        {
-            uint64_t remaining = count;
-            do
-            {
-                AnimBoundDataTemp_dtor(entry);
-                ++entry;
-                --remaining;
-            } while (remaining != 0);
-        }
-        BSScrapArrayAllocator_Deallocate(object);
-        object->count = 0;
-    }
-    BSTArrayBase_dtor(&object->count);
-}
-}   // namespace f4m_1416164c0
 
 // @f4 0x141616dc0
 // LoadedGraphData::~LoadedGraphData   animationclipdatasingleton.cpp:141
@@ -2714,75 +2470,6 @@ void ClipGeneratorData_op_delete(void* object)
 }
 }   // namespace f4m_141616f80
 
-// @f4 0x1416171a0
-// BSTArrayConstIterator<`anonymous namespace'::AnimBoundDataTemp>::operator!=   bstarray.inl:1595
-namespace f4m_1416171b0 {
-class NiObject {
-public:
-    bool BSTArrayConstIterator_op_differs_2(const NiObject* other);
-
-    void* vtable;
-};
-
-bool NiObject::BSTArrayConstIterator_op_differs_2(const NiObject* other)
-{
-    return vtable != other->vtable;
-}
-}   // namespace f4m_1416171b0
-
-// @f4 0x141617250
-// BSTArrayIterator<`anonymous namespace'::AnimBoundDataTemp>::operator*   bstarray.inl:1707
-namespace f4m_141617260 {
-__int64 BSTArrayIterator_op_times(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141617260
-
-// @f4 0x141617270
-// BSTArrayIterator<`anonymous namespace'::AnimBoundDataTemp>::operator++   bstarray.inl:1729
-namespace f4m_141617280 {
-struct Obj {
-    unsigned __int64 m_value;
-};
-Obj* BSTArrayIterator_op_increment(Obj* self) { self->m_value += 0x70; return self; }
-}   // namespace f4m_141617280
-
-// @f4 0x141617860
-// `anonymous namespace'::AnimBoundDataTemp::`scalar deleting destructor'
-namespace f4m_141617870 {
-// Scalar deleting destructor: destroys the object and, when bit 0 of a_flags is set, returns its memory to the
-// pooled heap.
-
-struct HeapPool
-{
-	void MemoryManager_UpdateInitState(int32_t* a_initState);
-	void MemoryManager_Deallocate(void* a_memory, int32_t a_flags);
-};
-
-extern HeapPool DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-struct PooledObject
-{
-	void AnimBoundDataTemp_dtor();
-	PooledObject* AnimBoundDataTemp_scalar_deleting_destructor(uint32_t a_flags);
-
-	uint64_t unk00;  // 00
-};
-
-PooledObject* PooledObject::AnimBoundDataTemp_scalar_deleting_destructor(uint32_t a_flags)
-{
-	AnimBoundDataTemp_dtor();
-	if (a_flags & 1) {
-		if (DAT_1438cce00 != 2)
-			DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);
-		DAT_1438cc980.MemoryManager_Deallocate(this, 0);
-	}
-	return this;
-}
-}   // namespace f4m_141617870
-
 // @f4 0x1416178c0
 // AnimationClipDataSingleton::`scalar deleting destructor'
 namespace f4m_1416178d0 {
@@ -2908,106 +2595,6 @@ void* SubgraphAndOffsetDBData_scalar_deleting_destructor(Object* apArg1, int apA
 }
 }   // namespace f4m_141617a50
 
-// @f4 0x141617d90
-// BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141617da0 {
-struct Anonymous_namespace_AnimBoundDataTemp;  // `anonymous_namespace'::AnimBoundDataTemp
-class ScrapHeap;
-
-// BSTArray<`anonymous_namespace'::AnimBoundDataTemp, BSScrapArrayAllocator>
-struct Anonymous_namespace_AnimBoundDataTempArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_AnimBoundDataTempArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 112  /* sizeof(`anonymous_namespace'::AnimBoundDataTemp) */);
-}
-}   // namespace f4m_141617da0
-
-// @f4 0x141618110
-// BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141618120 {
-void AnimBoundDataTemp_dtor(uint64_t);
-void BSScrapArrayAllocator_Deallocate(uint64_t);
-
-void BSTArray_Clear_5(int64_t argument1,char argument2)
-
-
-
-{
-
-  int64_t value1;
-
-  uint64_t value2;
-
-  
-
-  value1 = *(int64_t *)(argument1 + 8);
-
-  if (value1 != 0) {
-
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
-
-      do {
-
-        AnimBoundDataTemp_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x70;
-
-        value2 = value2 - 1;
-
-      } while (value2 != 0);
-
-    }
-
-    if (argument2 != '\0') {
-
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
-
-    }
-
-    *(uint32_t *)(argument1 + 0x18) = 0;
-
-  }
-
-  return;
-
-}
-}   // namespace f4m_141618120
-
-// @f4 0x141618660
-// BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141618670 {
-void AnimBoundDataTemp_dtor(void* element);
-
-struct Element112_141618670
-{
-    uint8_t unk00[0x70];
-};
-
-struct ElementOwner_141618670
-{
-    void* unk00;
-    Element112_141618670* elements;
-};
-
-void BSTArray_DestructItems(ElementOwner_141618670* owner, uint32_t index, uint32_t count)
-{
-    Element112_141618670* element = &owner->elements[index];
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        AnimBoundDataTemp_dtor(element);
-        ++element;
-    }
-}
-}   // namespace f4m_141618670
-
 // @f4 0x141618820
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,BSTTuple<float,bool>,BSTDefaultScrapScatterTable<BSFixedString,BSTTuple<float,bool> > > >::GetAt   bsthashmap.h:388
 namespace f4m_141618830 {
@@ -3039,23 +2626,6 @@ void BSTHashMapBase_GetAt(void* self, Obj** a2, void* a3, Sub* a4)
     *a4 = (*a2)->m_sub;
 }
 }   // namespace f4m_141618830
-
-// @f4 0x141618e30
-// SubgraphAndOffsetDBData::GetDBDataTypeImpl   animationclipdatasingleton.cpp:1365
-namespace f4m_141618e40 {
-extern char SubgraphClipDataDBDataNameSC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* SubgraphAndOffsetDBData_GetDBDataTypeImpl() const;
-};
-
-const void* BGSProcedureRangeExecState::SubgraphAndOffsetDBData_GetDBDataTypeImpl() const
-{
-    return &SubgraphClipDataDBDataNameSC_f;
-}
-}   // namespace f4m_141618e40
 
 // @f4 0x1416194c0
 // SubgraphAndOffsetDBData::LoadImpl   animationclipdatasingleton.cpp:1373
@@ -3124,23 +2694,6 @@ bool SubgraphAndOffsetDBData_LoadImpl(uint8_t *self,char *a1, uint8_t *a2)
     return v1;
 }
 }   // namespace f4m_1416194d0
-
-// @f4 0x141619650
-// BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>::QAllocSize   bstarray.inl:367
-namespace f4m_141619660 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-};
-int BSTArray_QAllocSize(const UnknownRecord* record)
-{
-    return record->unk10;
-}
-}   // namespace f4m_141619660
 
 // @f4 0x141619670
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,LoadedGraphData const *,BSTDefaultScatterTable<BSFixedString,LoadedGraphData const *> > >::QContainsKey   bsthashmap.h:216
@@ -3215,29 +2768,6 @@ void Owner_14161a100::BSTHashMapBase_RemoveAt(void* const& a_key, void* a_value)
 	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, value);
 }
 }   // namespace f4m_14161a100
-
-// @f4 0x14161a520
-// BSTArray<`anonymous namespace'::AnimBoundDataTemp,BSScrapArrayAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_14161a530 {
-struct Anonymous_namespace_AnimBoundDataTemp;  // `anonymous_namespace'::AnimBoundDataTemp
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<`anonymous_namespace'::AnimBoundDataTemp, BSScrapArrayAllocator>
-struct Anonymous_namespace_AnimBoundDataTempArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void Anonymous_namespace_AnimBoundDataTempArrayScrap::SetAllocSize(uint32_t newSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 112  /* sizeof(`anonymous_namespace'::AnimBoundDataTemp) */);
-}
-}   // namespace f4m_14161a530
 
 // @f4 0x142adff00
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162

@@ -1,10 +1,4 @@
 {
-"2": {
-"?CreateMenu@?$TMenuFactory@VCursorMenu@f4m_14126aff0@@$1?g_pCursorMenuName@2@3PEADEA@f4m_14126aff0@@SAPEAVIMenu@2@AEAVUIMessage@2@@Z": "?CreateMenu@?$TMenuFactory@VCursorMenu@@$1?g_pCursorMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
-"?CursorMenu_ctor@CursorMenu@f4m_14126aff0@@QEAAPEAV12@AEAVUIMessage@2@@Z": "??0CursorMenu@@QEAA@AEBVUIMessage@@@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_14126aff0@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?etMemContextS@f4m_14126aff0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
 "??0CursorMenu@f4m_14126ab10@@QEAA@XZ": "??0CursorMenu@@QEAA@AEBVUIMessage@@@Z",
 "??0MenuBase_FUN_140b324e0@f4m_14126ab10@@IEAA@XZ": "??0GameMenuBase@@IEAA@XZ",
@@ -32,12 +26,10 @@
 "?DAT_142d869d8@f4m_14126abf0@@3PADA": "??_7CursorMenu@@6BBSInputEventUser@@@",
 "?DAT_142d869d8@f4m_14126af70@@3QBQEBXB": "??_7CursorMenu@@6BBSInputEventUser@@@",
 "?DAT_142d86a20@f4m_14126ab10@@3QBDB": "??_C@_0BA@LNBLEAHI@root1?4Cursor_mc?$AA@",
-"?DAT_1458d0898@f4m_14126af00@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
 "?DAT_1458d0898@f4m_142ac7d80@@3PEAUMenuRegistry@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
 "?DAT_1458de410@f4m_14126ab10@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSScaleformManager@@U?$BSTSingletonSDMOpStaticBuffer@VBSScaleformManager@@@@@@@@CAAEAPEAVBSScaleformManager@@XZ@4PEAV3@EA",
 "?DAT_1459da210@f4m_14126ac50@@3PEAVControlMap@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
 "?DAT_1459da210@f4m_14126ae10@@3PEADEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
-"?DAT_145a66dd0@f4m_14126af00@@3PAEA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VUI@@@@SAPEAXXZ@4PADA",
 "?DAT_145a66dd0@f4m_142ac7d80@@3UMenuRegistryStorage@1@A": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VUI@@@@SAPEAXXZ@4PADA",
 "?DAT_145a67210@f4m_14126ab10@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VMenuCursor@@U?$BSTSingletonSDMOpStaticBuffer@VMenuCursor@@@@@@@@CAAEAPEAVMenuCursor@@XZ@4PEAV3@EA",
 "?DAT_145a67210@f4m_14126abf0@@3PEADEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VMenuCursor@@U?$BSTSingletonSDMOpStaticBuffer@VMenuCursor@@@@@@@@CAAEAPEAVMenuCursor@@XZ@4PEAV3@EA",
@@ -57,16 +49,11 @@
 "?QCursor_2_destroy_CursorStr@f4m_14126ae10@@3PADA": "??__FCursorStr@?1??QCursor@UserEvents@@YAAEBVBSFixedString@@XZ@YAXXZ",
 "?RefreshInputContext@CursorMenu@f4m_14126ac50@@IEAAXXZ": "?RefreshInputContext@CursorMenu@@IEAAXXZ",
 "?Scaleform_Memory_pGlobalHeap@f4m_14126af70@@3PEAUMenuAllocator14126af70@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?TMenuFactory_CreateMenu@f4m_14126af00@@YAXXZ": "?CreateMenu@?$TMenuFactory@VCursorMenu@@$1?g_pCursorMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
 "?TMenuFactory_CreateMenu@f4m_142ac7d80@@YAPEAUCursorMenu@1@XZ": "?CreateMenu@?$TMenuFactory@VCursorMenu@@$1?g_pCursorMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
-"?TMenuFactory_ctor@f4m_14126af00@@YAPEAXPEAX0@Z": "??0?$TMenuFactory@VCursorMenu@@$1?g_pCursorMenuNameA@@3PADA@@QEAA@P6AXXZ@Z",
-"?UI_RegisterMenu@f4m_14126af00@@YAXPEAX0P6AXXZ0@Z": "?RegisterMenu@UI@@QEAAXPEBDP6APEAVIMenu@@AEBVUIMessage@@@ZP6AXXZ@Z",
 "?UI_RegisterMenu@f4m_142ac7d80@@YAXPEAUMenuRegistry@1@PEBDP6APEAUCursorMenu@1@XZPEAX@Z": "?RegisterMenu@UI@@QEAAXPEBDP6APEAVIMenu@@AEBVUIMessage@@@ZP6AXXZ@Z",
-"?UI_ctor@f4m_14126af00@@YAPEAXPEAX@Z": "??0UI@@QEAA@XZ",
 "?UI_ctor@f4m_142ac7d80@@YAPEAUMenuRegistry@1@PEAUMenuRegistryStorage@1@@Z": "??0UI@@QEAA@XZ",
 "?UpdateCustomRenderer@CursorMenu@f4m_14126ac50@@IEAAXPEAVIUIMessageData@2@@Z": "?UpdateCustomRenderer@CursorMenu@@IEAAXPEAVIUIMessageData@@@Z",
 "?atexit_f@f4m_14126ae10@@YAXPEAD@Z": "atexit",
-"?g_pCursorMenuNameA_f@f4m_14126af00@@3PAEA": "?g_pCursorMenuNameA@@3PADA",
 "?init_g_CursorMenuFactory@f4m_142ac7d80@@YAXXZ": "`dynamic initializer for 'g_CursorMenuFactory''"
 }
 }

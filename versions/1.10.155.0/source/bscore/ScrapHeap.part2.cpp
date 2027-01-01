@@ -4,51 +4,6 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 
-// @f4 0x141b13d80
-// ScrapHeap::AllocateAlignImpl   scrapheap.cpp:677
-namespace f4m_141b13d90 {
-void ScrapHeap_Allocate(void* a, void* b, uint64_t value);
-
-// Forwards with the value widened.
-void ScrapHeap_AllocateAlignImpl(void* a, void* b, uint32_t value)
-{
-    ScrapHeap_Allocate(a, b, value);
-}
-}   // namespace f4m_141b13d90
-
-// @f4 0x141b13d90
-// ScrapHeap::DeallocateAlignImpl   scrapheap.cpp:684
-namespace f4m_141b13da0 {
-void ScrapHeap_Deallocate(void* heap, void* memory);
-
-// src: modding community (ScrapHeap::Deallocate is ScrapHeap_Deallocate); frees *pointer from the heap and clears it.
-void ScrapHeap_DeallocateAlignImpl(void* heap, void** pointer)
-{
-    ScrapHeap_Deallocate(heap, *pointer);
-    *pointer = 0;
-}
-}   // namespace f4m_141b13da0
-
-// @f4 0x141b13dc0
-// ScrapHeap::ContainsBlockImpl   scrapheap.cpp:669
-namespace f4m_141b13dd0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x48];
-    uint64_t min;
-    uint64_t max;
-};
-
-extern "C" bool ScrapHeap_ContainsBlockImpl(TargetStruct* self, uint64_t value)
-{
-    if (value >= self->min && value <= self->max)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b13dd0
-
 // @f4 0x141b13de0
 // ScrapHeap::ScrapHeap   scrapheap.cpp:193
 namespace f4m_141b13df0 {
@@ -482,16 +437,6 @@ extern "C" void ScrapHeap_Deallocate(Cls_141b14580* self, void* ptr)
 }
 }   // namespace f4m_141b14580
 
-// @f4 0x141b146c0
-// ScrapHeap::GetMemoryStats   scrapheap.cpp:733
-namespace f4m_141b146d0 {
-class ScrapHeap;
-
-void ScrapHeap_GetMemoryStats(ScrapHeap*)
-{
-}
-}   // namespace f4m_141b146d0
-
 // @f4 0x141b146d0
 // ScrapHeap::Size   scrapheap.cpp:160
 namespace f4m_141b146e0 {
@@ -501,105 +446,6 @@ unsigned long long ScrapHeap_Size(void* unused, const unsigned long long* word)
     return *word & 0x3fffffffffffffff;
 }
 }   // namespace f4m_141b146e0
-
-// @f4 0x141b146f0
-// ScrapHeap::IsHeapOf   scrapheap.cpp:167
-namespace f4m_141b14700 {
-struct TargetStruct
-{
-    uint8_t unk00[0x48];
-    uint64_t min;
-    uint64_t max;
-};
-
-extern "C" bool ScrapHeap_IsHeapOf(TargetStruct* self, uint64_t value)
-{
-    if (value >= self->min && value <= self->max)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b14700
-
-// @f4 0x141b14710
-// ScrapHeap::SetKeepPages   scrapheap.cpp:236
-namespace f4m_141b14720 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
-    int unk70;
-    int unk74;
-    int unk78;
-};
-void ScrapHeap_SetKeepPages(UnknownRecord* record)
-{
-    ++record->unk78;
-}
-}   // namespace f4m_141b14720
-
-// @f4 0x141b14720
-// ScrapHeap::ClearKeepPages   scrapheap.cpp:396
-namespace f4m_141b14730 {
-// A memory region whose release work is held off while the counter at +0x78 is not zero (its earlier fields are not
-// known here).
-struct DeferredRegion
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	void* unk58;
-	void* unk60;
-	void* unk68;
-	void* unk70;
-	int m_holdCount;  // 78
-
-	void ScrapHeap_Clean();
-	void ScrapHeap_ClearKeepPages();
-};
-
-// Drops one hold, then lets the region do the work that was held off (it checks the counter itself).
-void DeferredRegion::ScrapHeap_ClearKeepPages()
-{
-	--m_holdCount;
-	ScrapHeap_Clean();
-}
-}   // namespace f4m_141b14730
 
 // @f4 0x141b14730
 // ScrapHeap::Clean   scrapheap.cpp:349
@@ -659,25 +505,6 @@ void Pool_141b14740::ScrapHeap_Clean()
     top = end;
 }
 }   // namespace f4m_141b14740
-
-// @f4 0x141b14800
-// ScrapHeap::SetMaxMemory   scrapheap.cpp:690
-namespace f4m_141b14810 {
-// Does nothing (an empty override or callback).
-void ScrapHeap_SetMaxMemory()
-{
-}
-}   // namespace f4m_141b14810
-
-// @f4 0x141b14810
-// ScrapHeap::GetSmallBlockIndex   scrapheap.cpp:223
-namespace f4m_141b14820 {
-// src: reasoned; the number of 8-byte units needed for the size, minus one. Name unknown.
-unsigned long long ScrapHeap_GetSmallBlockIndex(unsigned long long size)
-{
-    return ((size + 7) >> 3) - 1;
-}
-}   // namespace f4m_141b14820
 
 // @f4 0x141b14830
 // ScrapHeap::GetSuccessor   scrapheap.cpp:231
@@ -1455,15 +1282,6 @@ void BSTIntrusiveRBTree_Rotate(TreeNode** root, TreeNode* x)
     SetParent(y, parent);
 }
 }   // namespace f4m_141b151e0
-
-// @f4 0x141b15240
-// std::move<ScrapHeap::FreeTreeNode * &>   type_traits:1790
-namespace f4m_141b15250 {
-void* std_move(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141b15250
 
 // @f4 0x141b15250
 // ScrapHeap::`scalar deleting destructor'

@@ -4,6 +4,7 @@ class __declspec(dllexport) hkbAnimatedSkeletonGenerator;
 
 #include "havok/animation/animation/playback/hkaanimatedskeleton.h"
 #include "havok/behavior/utilities/generator/animatedskeleton/hkbanimatedskeletongenerator.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkRefPtr<hkaAnimatedSkeleton>::hkRefPtr(hkRefPtr<hkaAnimatedSkeleton> const &);

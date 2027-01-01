@@ -8,15 +8,6 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x1428d65c0
-// ImageSpaceEffectHUDGlass::KillSDM   imagespaceeffecthudglass.cpp:354
-namespace f4m_1428d65d0 {
-// Does nothing (an empty override or callback).
-void ImageSpaceEffectHUDGlass_KillSDM()
-{
-}
-}   // namespace f4m_1428d65d0
-
 // @f4 0x1428d65d0
 // ImageSpaceEffectHUDGlass::ImageSpaceEffectHUDGlass   imagespaceeffecthudglass.cpp:87
 namespace f4m_1428d65e0 {
@@ -1045,62 +1036,6 @@ void BSImagespaceShaderHUDGlassCopy_Render(Shader_1428d7660* self, void* apGeome
 }
 }   // namespace f4m_1428d7660
 
-// @f4 0x1428d77b0
-// <lambda_25963de8ecc76f5d148359de9540bfa2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428d77c0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_25963de8_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1428d77c0
-
-// @f4 0x1428d7840
-// <lambda_feff27c955e55110c1a4dc5b75081b2e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428d7850 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_feff27c9_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428d7850
-
-// @f4 0x1428d7860
-// <lambda_feff27c955e55110c1a4dc5b75081b2e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428d7870 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_feff27c9(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428d7870
-
 // @f4 0x1428d78f0
 // ImageSpaceEffectHUDGlass::`scalar deleting destructor'
 namespace f4m_1428d7900 {
@@ -1155,18 +1090,6 @@ void CreateQuadData_f(XMHALF4* dest, const __m128* src)  // src: PDB 1.10.155
 }
 }   // namespace f4m_1428d7960
 
-// @f4 0x142b50040
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b50050 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b50050
-
 // @f4 0x142b50050
 // `anonymous namespace'::`dynamic initializer for 'Blur1Tex''   imagespaceeffecthudglass.cpp:25
 namespace f4m_142b50060 {
@@ -1190,16 +1113,6 @@ void init_Blur2Tex()
     atexit_f(destroy_Blur2Tex);
 }
 }   // namespace f4m_142b50070
-
-// @f4 0x142c0ba70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c0ba80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c0ba80
 
 // @f4 0x142c0ba80
 // `anonymous namespace'::`dynamic atexit destructor for 'Blur1Tex''

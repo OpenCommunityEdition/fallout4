@@ -4,11 +4,20 @@ class __declspec(dllexport) hkReferencedObject;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hknpAction;
 class __declspec(dllexport) hknpUnaryAction;
+class __declspec(dllexport) hknpWorld;
+class __declspec(dllexport) hknpBodyManager;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hknpBody;
 
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
@@ -25,17 +34,15 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"
 #include "shared/extradata/extrainitactions.h"
 #include "shared/havok/bgsmotoraction.local.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -44,6 +51,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template struct Emit<void (hkVector4f::*)(const hkVector4f &), &hkVector4f::setNeg<3>>;
 template AutoRegisterCreator<BGSMotorAction::FanMotor, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>::AutoRegisterFactory(unsigned int const &);
@@ -63,7 +71,3 @@ template int hkArrayBase<hknpBody>::getCapacity() const;
 template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::isValid() const;
 template BGSMotorAction::Action * hkRefPtr<BGSMotorAction::Action>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::value() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

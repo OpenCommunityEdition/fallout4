@@ -74,34 +74,6 @@ ResourceManager* ResourceManager::HeapMH_RootMH_ctor(void* owningHeap) {
 }
 }   // namespace f4m_14211e3b0
 
-// @f4 0x14211e420
-// Scaleform::HeapMH::RootMH::~RootMH   heapmh_root.cpp:86
-namespace f4m_14211e430 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-};
-
-extern unsigned __int64 Scaleform_HeapMH_GlobalRootMH;
-void HeapMH_RootMH_FreeTables();
-void Scaleform_Lock_dtor(void*);
-
-void HeapMH_RootMH_dtor(Object* apThis)
-{
-	HeapMH_RootMH_FreeTables();
-	Scaleform_HeapMH_GlobalRootMH = 0;
-	Scaleform_Lock_dtor(&apThis->k8);
-}
-}   // namespace f4m_14211e430
-
 // @f4 0x14211e450
 // Scaleform::HeapMH::RootMH::AllocPage   heapmh_root.cpp:151
 namespace f4m_14211e460 {
@@ -506,40 +478,6 @@ void RootMH::clearMagic(UByte* pageStart)
 }
 }}
 }   // namespace f4m_14211e720
-
-// @f4 0x14211e7d0
-// Scaleform::HeapMH::RootMH::FreeTables   heapmh_root.cpp:93
-namespace f4m_14211e7e0 {
-extern "C" void* Scaleform_HeapMH_GlobalEmptyPageMH;
-extern "C" void* DAT_14657c2b8;
-
-struct Cls_14211e7e0 {
-    void* unk00;
-};
-
-extern "C" void HeapMH_RootMH_FreeTables(Cls_14211e7e0* self)
-{
-    void** rbx = &DAT_14657c2b8;
-    uint64_t edi = 0x80;
-    void* rbp = &Scaleform_HeapMH_GlobalEmptyPageMH;
-    uint64_t r14 = 0;
-    do {
-        void* rdx = rbx[-1];
-        if (rdx != rbp) {
-            void* rcx = self->unk00;
-            uint64_t r8 = reinterpret_cast<uint64_t>(rbx[0]);
-            void** rax = *static_cast<void***>(rcx);
-            r8 = (r8 + 1) << 5;
-            typedef void (*Fn)(void*, void*, uint64_t, uint32_t);
-            reinterpret_cast<Fn>(rax[4])(rcx, rdx, r8, 8);
-        }
-        rbx[-1] = rbp;
-        rbx[0] = reinterpret_cast<void*>(r14);
-        rbx += 2;
-        --edi;
-    } while (edi != 0);
-}
-}   // namespace f4m_14211e7e0
 
 // @f4 0x14211e880
 // Scaleform::HeapMH::GetMagicHeaders   heapmh_root.cpp:35

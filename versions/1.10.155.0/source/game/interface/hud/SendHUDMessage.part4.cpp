@@ -9,71 +9,6 @@
 #include <string.h>
 #include "NiPoint3.h"
 
-// @f4 0x140ae1fe0
-// SendHUDMessage::PushHudMode   sendhudmessage.cpp:210
-namespace f4m_140ae1ff0 {
-// src: reasoned name. The global the request goes to.
-struct HandleQueueGlobal;
-extern HandleQueueGlobal HUDCRC32_HDT_SET_MODE;  // the queue
-
-// src: reasoned name. A 64-bit handle.
-struct QueuedHandle {
-    uint64_t value;  // 00
-};
-
-const QueuedHandle* HUDMode_QInvalid();  // the empty handle
-void GenerateHUDMessage(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
-
-// src: reasoned name (one instance of a template). Queues an add request for the handle unless it is empty.
-void SendHUDMessage_PushHudMode(QueuedHandle* handle)
-{
-    if (handle->value != HUDMode_QInvalid()->value) {
-        GenerateHUDMessage(&HUDCRC32_HDT_SET_MODE, true, handle);
-    }
-}
-}   // namespace f4m_140ae1ff0
-
-// @f4 0x140ae2020
-// SendHUDMessage::PopHudMode   sendhudmessage.cpp:217
-namespace f4m_140ae2030 {
-// src: reasoned name. The global the request goes to.
-struct HandleQueueGlobal;
-extern HandleQueueGlobal HUDCRC32_HDT_SET_MODE;  // the queue
-
-// src: reasoned name. A 64-bit handle.
-struct QueuedHandle {
-    uint64_t value;  // 00
-};
-
-const QueuedHandle* HUDMode_QInvalid();  // the empty handle
-void GenerateHUDMessage(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
-
-// src: reasoned name (one instance of a template). Queues a remove request for the handle unless it is empty.
-void SendHUDMessage_PopHudMode(QueuedHandle* handle)
-{
-    if (handle->value != HUDMode_QInvalid()->value) {
-        GenerateHUDMessage(&HUDCRC32_HDT_SET_MODE, false, handle);
-    }
-}
-}   // namespace f4m_140ae2030
-
-// @f4 0x140ae2060
-// SendHUDMessage::SetHUDMode   sendhudmessage.cpp:235
-namespace f4m_140ae2070 {
-extern "C" void* HUDMode_QInvalid();
-extern "C" void GenerateHUDMessage(void* a, uint8_t b, void* c);
-extern "C" char HUDCRC32_HDT_SET_MODE;
-
-extern "C" void SendHUDMessage_SetHUDMode(void* self, uint8_t flag)
-{
-    void* p = HUDMode_QInvalid();
-    void* v = *reinterpret_cast<void**>(p);
-    if (*reinterpret_cast<void**>(self) != v) {
-        GenerateHUDMessage(&HUDCRC32_HDT_SET_MODE, flag, self);
-    }
-}
-}   // namespace f4m_140ae2070
-
 // @f4 0x140ae20b0
 // SendHUDMessage::OnPlayerReloaded   sendhudmessage.cpp:387
 namespace f4m_140ae20c0 {
@@ -166,48 +101,6 @@ extern "C" void SendHUDMessage_OnPlayerSetWeaponState()
     BSTEventSource_Notify((uint8_t*)q + 0x10, &local);
 }
 }   // namespace f4m_140ae2110
-
-// @f4 0x140ae2170
-// SendHUDMessage::AutoVanityMode   sendhudmessage.cpp:198
-namespace f4m_140ae2180 {
-extern uint8_t HUDCRC32_HDT_SET_MODE[];
-
-void** HUDMode_QAutoVanity(); // current
-void** HUDMode_QInvalid(); // previous
-void   GenerateHUDMessage(void* manager, bool flag, void** current);
-
-// Notifies the manager when the current value changed.
-void SendHUDMessage_AutoVanityMode(bool flag)
-{
-    void** current = HUDMode_QAutoVanity();
-    if (*current != *HUDMode_QInvalid())
-    {
-        GenerateHUDMessage(HUDCRC32_HDT_SET_MODE, flag, current);
-    }
-}
-}   // namespace f4m_140ae2180
-
-// @f4 0x140ae21c0
-// SendHUDMessage::SendFlashMeterMessage   sendhudmessage.cpp:306
-namespace f4m_140ae21d0 {
-// src: reasoned name. The global the request goes to.
-struct RequestQueueGlobal;
-extern RequestQueueGlobal HUDCRC32_HDT_FLASH_METER;  // the queue
-
-// src: reasoned name. An object with a 32-bit id at +0x14.
-struct IdHolder14 {
-    char unk00[0x14];
-    uint32_t id;  // 14
-};
-
-void GenerateHUDMessage_2(RequestQueueGlobal* queue, bool add, void* extra, uint32_t id);  // queues the request
-
-// src: reasoned name (a forwarder). Queues an add request for the holder's id.
-void SendHUDMessage_SendFlashMeterMessage(IdHolder14* holder)
-{
-    GenerateHUDMessage_2(&HUDCRC32_HDT_FLASH_METER, true, 0, holder->id);
-}
-}   // namespace f4m_140ae21d0
 
 // @f4 0x140ae21e0
 // SendHUDMessage::DisplayQuestStarted   sendhudmessage.cpp:335
@@ -555,59 +448,6 @@ void SetInsideMemoryHUDMode(bool aInsideMemory)
 }
 }   // namespace f4m_140ae2570
 
-// @f4 0x140ae25c0
-// SendHUDMessage::SetCharGenHUDMode   sendhudmessage.cpp:288
-namespace f4m_140ae25d0 {
-extern "C" void* nsHUDModes_GetCharGenHUDMode(int index);
-extern "C" void* HUDMode_QInvalid();
-extern "C" void GenerateHUDMessage(void* a, bool b, void* c);
-extern "C" void* pPlayer;
-extern "C" uint8_t HUDCRC32_HDT_SET_MODE;
-
-extern "C" void SendHUDMessage_SetCharGenHUDMode(int index)
-{
-    uint8_t* base = static_cast<uint8_t*>(pPlayer);
-    *reinterpret_cast<int*>(base + 0xdf8) = index;
-
-    void* p1 = nsHUDModes_GetCharGenHUDMode(1);
-    void* q1 = HUDMode_QInvalid();
-    if (*reinterpret_cast<void**>(p1) != *reinterpret_cast<void**>(q1)) {
-        GenerateHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 1, p1);
-    }
-
-    void* p2 = nsHUDModes_GetCharGenHUDMode(2);
-    void* q2 = HUDMode_QInvalid();
-    if (*reinterpret_cast<void**>(p2) != *reinterpret_cast<void**>(q2)) {
-        GenerateHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 2, p2);
-    }
-
-    void* p3 = nsHUDModes_GetCharGenHUDMode(3);
-    void* q3 = HUDMode_QInvalid();
-    if (*reinterpret_cast<void**>(p3) != *reinterpret_cast<void**>(q3)) {
-        GenerateHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 3, p3);
-    }
-}
-}   // namespace f4m_140ae25d0
-
-// @f4 0x140ae2680
-// SendHUDMessage::SetPowerArmorMode   sendhudmessage.cpp:273
-namespace f4m_140ae2690 {
-extern "C" void* HUDMode_QPowerArmor();
-extern "C" void* HUDMode_QInvalid();
-extern "C" void GenerateHUDMessage(void* a, uint8_t b, void* c);
-extern "C" void* HUDCRC32_HDT_SET_MODE;
-
-extern "C" void SendHUDMessage_SetPowerArmorMode(uint8_t flag)
-{
-    void* rbx = HUDMode_QPowerArmor();
-    void* rax = HUDMode_QInvalid();
-    void* rdx = *reinterpret_cast<void**>(rax);
-    if (*reinterpret_cast<void**>(rbx) != rdx) {
-        GenerateHUDMessage(&HUDCRC32_HDT_SET_MODE, flag, rbx);
-    }
-}
-}   // namespace f4m_140ae2690
-
 // @f4 0x140ae26d0
 // SendHUDMessage::ClearMessages   sendhudmessage.cpp:203
 namespace f4m_140ae26e0 {
@@ -660,25 +500,6 @@ void SendHUDMessage_UpdateHUDOpacity()
     GenerateHUDMessage_2(HUDCRC32_HDT_UPDATE_HUD_OPACITY, 0, 0, 0);
 }
 }   // namespace f4m_140ae2730
-
-// @f4 0x140ae2740
-// HUDMenuUtils::InitializeMarkerDistances   sendhudmessage.cpp:266
-namespace f4m_140ae2750 {
-extern int DAT_143730358;
-extern int DAT_143730340;
-extern float HUDMarkerData_fMarkerRevealDistSqr;
-extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
-
-void HUDMenuUtils_InitializeMarkerDistances()
-{
-    int a = DAT_143730358;
-    a = a * a;
-    HUDMarkerData_fMarkerRevealDistSqr = (float)a;
-    int b = DAT_143730340;
-    b = b * b;
-    HUDMarkerData_fMarkerFullAlphaDistanceSqr = (float)b;
-}
-}   // namespace f4m_140ae2750
 
 // @f4 0x140ae2780
 // HUDMenuUtils::CacheWorldToScreenMatrix   sendhudmessage.cpp:246
@@ -745,54 +566,6 @@ void HUDMenuUtils_WorldPtToScreenPt3(void* arg1, float* arg2)
 }
 }   // namespace f4m_140ae2840
 
-// @f4 0x140ae2990
-// nsHUDNotifications::IsQuestNotification   sendhudmessage.cpp:474
-namespace f4m_140ae29a0 {
-struct FixedString {
-    const char* text;
-};
-
-extern FixedString HUDCRC32_HDT_QUEST_ADDED;
-extern FixedString HUDCRC32_HDT_QUEST_COMPLETED;
-extern FixedString HUDCRC32_HDT_QUEST_FAILED;
-
-bool nsHUDNotifications_IsQuestNotification(const FixedString& name)
-{
-    const char* text = name.text;
-    return text == HUDCRC32_HDT_QUEST_ADDED.text ||
-           text == HUDCRC32_HDT_QUEST_COMPLETED.text ||
-           text == HUDCRC32_HDT_QUEST_FAILED.text;
-}
-}   // namespace f4m_140ae29a0
-
-// @f4 0x140ae29c0
-// nsHUDNotifications::IsObjectiveNotification   sendhudmessage.cpp:480
-namespace f4m_140ae29d0 {
-extern void* HUDCRC32_HDT_OBJECTIVE_ADDED;  // a wanted kind
-extern void* HUDCRC32_HDT_OBJECTIVE_COMPLETED;  // a wanted kind
-extern void* HUDCRC32_HDT_OBJECTIVE_FAILED;  // a wanted kind
-
-// src: reasoned name. Whether the held kind is one of the three wanted kinds.
-bool nsHUDNotifications_IsObjectiveNotification(void* const* kind)
-{
-    void* value = *kind;
-    if (value == HUDCRC32_HDT_OBJECTIVE_ADDED || value == HUDCRC32_HDT_OBJECTIVE_COMPLETED || value == HUDCRC32_HDT_OBJECTIVE_FAILED) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140ae29d0
-
-// @f4 0x140ae29f0
-// nsHUDNotifications::IsLocationDiscoveredNotification   sendhudmessage.cpp:487
-namespace f4m_140ae2a00 {
-extern void *HUDCRC32_HDT_LOCATION_DISCOVERED;
-
-bool nsHUDNotifications_IsLocationDiscoveredNotification(const void *object) {
-  return *reinterpret_cast<void *const *>(object) == HUDCRC32_HDT_LOCATION_DISCOVERED;
-}
-}   // namespace f4m_140ae2a00
-
 // @f4 0x140ae2a10
 // SendHUDMessage::RefreshMeters   sendhudmessage.cpp:163
 namespace f4m_140ae2a20 {
@@ -828,18 +601,6 @@ void SendHUDMessage_SetForceShowMeter(int apArg1, void* apArg2)
     GenerateHUDMessage_2(HUDCRC32_HDT_SET_FORCE_SHOW_METER, apArg2, 0, apArg1);
 }
 }   // namespace f4m_140ae2a60
-
-// @f4 0x140ae2a70
-// SendHUDMessage::ShowStealthMeter   sendhudmessage.cpp:404
-namespace f4m_140ae2a80 {
-extern char HUDCRC32_HDT_SHOW_STEALTH_METER[];
-void GenerateHUDMessage_3(void*, unsigned int, unsigned __int64, float);
-
-void SendHUDMessage_ShowStealthMeter(unsigned __int64 auiArg0, float afArg1, unsigned char auiArg2)
-{
-	GenerateHUDMessage_3(HUDCRC32_HDT_SHOW_STEALTH_METER, (unsigned char)auiArg2, auiArg0, afArg1);
-}
-}   // namespace f4m_140ae2a80
 
 // @f4 0x140ae2a90
 // SendHUDMessage::HideStealthMeter   sendhudmessage.cpp:409
@@ -1020,54 +781,6 @@ void SendNotificationEvent_f(Request* request)
 }
 }   // namespace f4m_140ae3240
 
-// @f4 0x140ae3320
-// <lambda_7b1e95c9ccaf23f2721655cc3f4a93de>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ae3330 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7b1e95c9_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140ae3330
-
-// @f4 0x140ae3480
-// <lambda_ce000c7587864e7552bea579e623de52>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ae3490 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_ce000c75_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140ae3490
-
-// @f4 0x140ae34a0
-// <lambda_ce000c7587864e7552bea579e623de52>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ae34b0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_ce000c75(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140ae34b0
-
 // @f4 0x142a81e30
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_142a81e40 {
@@ -1085,31 +798,6 @@ void InitIdentityMatrix_142a81e40()
 }
 }   // namespace f4m_142a81e40
 
-// @f4 0x142a81ea0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a81eb0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a81eb0
-
-// @f4 0x142a81f00
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a81f10 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a81f10
-
 // @f4 0x142a81f80
 // HUDMenuUtils::`dynamic initializer for 'slHUDCameraLock''   sendhudmessage.cpp:62
 namespace f4m_142a81f90 {
@@ -1120,47 +808,3 @@ void HUDMenuUtils_init_slHUDCameraLock()
     DAT_145a66b0c = 0;
 }
 }   // namespace f4m_142a81f90
-
-// @f4 0x142a81f90
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a81fa0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a66b24;
-extern float DAT_145a66b28;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a66b24 = fBS2HkScaleSC_f;
-    DAT_145a66b28 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a81fa0
-
-// @f4 0x142a81fc0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a81fd0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a66b14;
-extern float DAT_145a66b18;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a66b14 = fHk2BSScaleSC;
-    DAT_145a66b18 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a81fd0
-
-// @f4 0x142bcb530
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bcb540 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bcb540

@@ -1,7 +1,13 @@
 #include "shared/tesforms/character/teseyes.h"
 
+TESEyes::~TESEyes() {}
+
+void TESEyes::InitializeData() {
+    cFlags = 0;
+}
+
 bool TESEyes::IsPlayable() {
-    return ((cFlags &1)) ? true : false;
+    return ((cFlags & 1)) ? true : false;
 }
 
 void TESEyes::SetPlayable(bool abVal) {

@@ -6,6 +6,9 @@ struct __declspec(dllexport) PlayerActiveEffectData;
 class __declspec(dllexport) ActiveEffect;
 namespace nsUIDebug { class __declspec(dllexport) UIDebugLogger_NoOp; }
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -14,10 +17,15 @@ namespace nsUIDebug { class __declspec(dllexport) UIDebugLogger_NoOp; }
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/uidebug.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudactiveeffectsmodel.h"
@@ -138,7 +146,23 @@ template BSTArrayIterator<PlayerActiveEffectData> BSTArray<PlayerActiveEffectDat
 
 #ifdef BETAVERSION
 template unsigned int Find<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024>, PlayerActiveEffectData>(BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024>> const &, PlayerActiveEffectData const &);
+template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>(nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay> const &);
 template BSStaticStringT<384>::BSStaticStringT(BSStaticStringT<384> const &);
 template BSStringT<char, 384, ::FixedLengthMemoryManagementPol>::BSStringT(BSStringT<char, 384, ::FixedLengthMemoryManagementPol> const &);
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *const *);
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> **);
+template nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::UIDebugLoggerT();
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::~UIDebugLoggerT();
+template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *> const &) const;
+template BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::operator++();
 template unsigned int BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64>::Add(BSStaticStringT<384> const &);
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::ClearLogStrings();
+template void BSTEventSource<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::Notify(nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay> const &);
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::SendDebugLogEvent();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *, BSTArrayHeapAllocator>::end();
 #endif

@@ -161,29 +161,6 @@ hknpCapsuleShape* hknpCapsuleShape::hknpCapsuleShape_ctor(hkFinishLoadedObjectFl
 }
 }   // namespace f4m_141658510
 
-// @f4 0x141658540
-// hknpCapsuleShape::calcSize   hknpcapsuleshape.cpp:61
-namespace f4m_141658550 {
-extern void hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(uint64_t, uint64_t, uint64_t, uint64_t);
-
-void hknpCapsuleShape_calcSize(void)
-{
-  hknpConvexPolytopeShape_calcConvexPolytopeShapeSize((uint64_t)(8), (uint64_t)(6), (uint64_t)(0x18), (uint64_t)(0x70));
-  return;
-}
-}   // namespace f4m_141658550
-
-// @f4 0x141658560
-// hknpCapsuleShape::getNumberOfSupportVertices   hknpcapsuleshape.cpp:66
-namespace f4m_141658570 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int hknpCapsuleShape_getNumberOfSupportVertices()
-{
-    return 8;
-}
-}   // namespace f4m_141658570
-
 // @f4 0x141658570
 // hknpCapsuleShape::getSupportVertices   hknpcapsuleshape.cpp:71
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -278,15 +255,6 @@ const hkcdVertex* hknpCapsuleShape::getSupportVertices(hkcdVertex* __restrict ve
 }
 }   // namespace f4m_141658580
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x141658690
-// hknpCapsuleShape::calcMinAngleBetweenFaces   hknpcapsuleshape.cpp:176
-namespace f4m_1416586a0 {
-float hknpCapsuleShape_calcMinAngleBetweenFaces()
-{
-    return 1.5707964f;
-}
-}   // namespace f4m_1416586a0
 
 // @f4 0x1416586a0
 // hknpCapsuleShape::getSignedDistances   hknpcapsuleshape.cpp:181

@@ -134,20 +134,6 @@ LineBuffer::LineBuffer()
 } // namespace Scaleform
 }   // namespace f4m_1423e92e0
 
-// @f4 0x1423e9310
-// Scaleform::Render::Text::LineBufferGeometry::LineBufferGeometry   text_linebuffer.h:70
-namespace f4m_1423e9320 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And10And18And20And24(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 32) = 0;
-    fields[36] = 0;
-    return fields;
-}
-}   // namespace f4m_1423e9320
-
 // @f4 0x1423e93b0
 // Scaleform::Render::Text::LineBuffer::~LineBuffer   text_linebuffer.cpp:217
 namespace f4m_1423e93c0 {
@@ -1157,46 +1143,6 @@ LineBuffer::Iterator LineBuffer::FindLineByTextPos(UPInt textPos)
 }}}
 }   // namespace f4m_1423eab20
 
-// @f4 0x1423eac60
-// Scaleform::Render::Text::LineBuffer::TextLineAllocator::FreeLine   text_linebuffer.cpp:38
-namespace f4m_1423eac70 {
-struct Allocator_1423eac70
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void Free(void* block); // slot 12
-};
-
-extern Allocator_1423eac70* Scaleform_Memory_pGlobalHeap;
-
-void LineBuffer_Line_Release(void* block);
-
-struct Owner_1423eac70
-{
-    void LineBuffer_TextLineAllocator_FreeLine(void* block);
-};
-
-// Destroys the block, then returns it to the allocator.
-void Owner_1423eac70::LineBuffer_TextLineAllocator_FreeLine(void* block)
-{
-    if (block)
-    {
-        LineBuffer_Line_Release(block);
-        Scaleform_Memory_pGlobalHeap->Free(block);
-    }
-}
-}   // namespace f4m_1423eac70
-
 // @f4 0x1423eaca0
 // Scaleform::Render::Text::LineBuffer::Line::GetFormatData   text_linebuffer.cpp:174
 namespace f4m_1423eacb0 {
@@ -1228,52 +1174,6 @@ void* PackedRecord::LineBuffer_Line_GetFormatData() {
     return AlignUp(reinterpret_cast<uintptr_t>(reinterpret_cast<uint64_t*>(start) + longCount));
 }
 }   // namespace f4m_1423eacb0
-
-// @f4 0x1423eace0
-// Scaleform::Render::Text::LineBuffer::GetLine   text_linebuffer.cpp:222
-namespace f4m_1423eacf0 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10[0x34];
-    uint8_t unk44;
-};
-
-extern "C" uint64_t Text_LineBuffer_GetLine(TargetStruct* self, uint32_t index)
-{
-    if (index >= self->unk08)
-    {
-        return 0;
-    }
-
-    uint64_t* array = (uint64_t*)self->unk00;
-    uint64_t value = array[index];
-    self->unk44 |= 1;
-    return value;
-}
-}   // namespace f4m_1423eacf0
-
-// @f4 0x1423ead00
-// Scaleform::Render::Text::LineBuffer::GetLine   text_linebuffer.cpp:231
-namespace f4m_1423ead10 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-extern "C" uint64_t Text_LineBuffer_GetLine_2(TargetStruct* self, uint32_t index)
-{
-    if (index >= self->unk08)
-    {
-        return 0;
-    }
-
-    uint64_t* array = (uint64_t*)self->unk00;
-    return array[index];
-}
-}   // namespace f4m_1423ead10
 
 // @f4 0x1423ead20
 // Scaleform::Render::Text::LineBuffer::GetMinLineHeight   text_linebuffer.cpp:453
@@ -1351,69 +1251,6 @@ int LineBuffer::GetMinLineHeight() const
 }
 }}}
 }   // namespace f4m_1423ead30
-
-// @f4 0x1423ead80
-// Scaleform::Render::Text::LineBuffer::GlyphIterator::GetSelectionColor   text_linebuffer.h:371
-namespace f4m_1423ead90 {
-// A four-byte value returned through memory.
-struct Value_1423ead90
-{
-    Value_1423ead90(const Value_1423ead90& other) : value(other.value) {}
-
-    uint32_t value;
-};
-
-struct Object_1423ead90
-{
-    Value_1423ead90 LineBuffer_GlyphIterator_GetSelectionColor() const;
-
-    uint8_t unk00[0x7C];
-    Value_1423ead90 value; // 0x7C
-};
-
-// Returns a copy of the value.
-Value_1423ead90 Object_1423ead90::LineBuffer_GlyphIterator_GetSelectionColor() const
-{
-    return value;
-}
-}   // namespace f4m_1423ead90
-
-// @f4 0x1423ead90
-// Scaleform::Render::Text::LineBuffer::GlyphIterator::GetUnderlineColor   text_linebuffer.h:368
-namespace f4m_1423eada0 {
-// A four-byte value returned through memory.
-struct Value_1423eada0
-{
-    Value_1423eada0(const Value_1423eada0& other) : value(other.value) {}
-
-    uint32_t value;
-};
-
-struct Object_1423eada0
-{
-    Value_1423eada0 LineBuffer_GlyphIterator_GetUnderlineColor() const;
-
-    uint8_t unk00[0x78];
-    Value_1423eada0 value; // 0x78
-};
-
-// Returns a copy of the value.
-Value_1423eada0 Object_1423eada0::LineBuffer_GlyphIterator_GetUnderlineColor() const
-{
-    return value;
-}
-}   // namespace f4m_1423eada0
-
-// @f4 0x1423eada0
-// Scaleform::Render::Text::LineBuffer::GlyphIterator::GetUnderlineStyle   text_linebuffer.h:369
-namespace f4m_1423eadb0 {
-struct Obj {
-    char m_pad[0x90];
-    int m_value;
-};
-
-int LineBuffer_GlyphIterator_GetUnderlineStyle(Obj* self) { return self->m_value; }
-}   // namespace f4m_1423eadb0
 
 // @f4 0x1423eadb0
 // Scaleform::Render::Text::LineBuffer::GetVScrollOffsetInFixp   text_linebuffer.cpp:278
@@ -1502,93 +1339,6 @@ unsigned LineBuffer::GetVScrollOffsetInFixp() const
 }
 }   // namespace f4m_1423eadc0
 
-// @f4 0x1423eadf0
-// Scaleform::Render::Text::ImageDesc::GetXScale   text_core.h:129
-namespace f4m_1423eae00 {
-// Reasoned: the length of a 2D vector made of the floats at 0x30 and 0x40.
-struct FUN_1423eae00_Object
-{
-    float Text_ImageDesc_GetXScale() const;
-
-    uint8_t unk00[0x30];
-    float   a;  // 0x30
-    uint8_t pad[0x40 - 0x30 - 4];
-    float   b;  // 0x40
-};
-
-float FUN_1423eae00_Object::Text_ImageDesc_GetXScale() const
-{
-    return sqrtf(a * a + b * b);
-}
-}   // namespace f4m_1423eae00
-
-// @f4 0x1423eae10
-// Scaleform::Render::Text::ImageDesc::GetYScale   text_core.h:130
-namespace f4m_1423eae20 {
-// Reasoned: the length of a 2D vector made of the floats at 0x34 and 0x44.
-struct FUN_1423eae20_Object
-{
-    float Text_ImageDesc_GetYScale() const;
-
-    uint8_t unk00[0x34];
-    float   a;  // 0x34
-    uint8_t pad[0x44 - 0x34 - 4];
-    float   b;  // 0x44
-};
-
-float FUN_1423eae20_Object::Text_ImageDesc_GetYScale() const
-{
-    return sqrtf(a * a + b * b);
-}
-}   // namespace f4m_1423eae20
-
-// @f4 0x1423eae30
-// Scaleform::Render::Text::LineBuffer::GlyphEntry::HasFmtColor   text_linebuffer.h:239
-namespace f4m_1423eae40 {
-// An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
-    char unknown000[0x6];
-    uint16_t bits;
-
-    uint32_t LineBuffer_GlyphEntry_HasFmtColor() const;
-};
-
-// The 1-bit field at bit 12.
-uint32_t Flags::LineBuffer_GlyphEntry_HasFmtColor() const
-{
-    return (bits >> 12) & 1;
-}
-}   // namespace f4m_1423eae40
-
-// @f4 0x1423eae40
-// Scaleform::Render::Text::LineBuffer::GlyphEntry::HasFmtFont   text_linebuffer.h:235
-namespace f4m_1423eae50 {
-// An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
-    char unknown000[0x6];
-    uint16_t bits;
-
-    uint32_t LineBuffer_GlyphEntry_HasFmtFont() const;
-};
-
-// The 1-bit field at bit 13.
-uint32_t Flags::LineBuffer_GlyphEntry_HasFmtFont() const
-{
-    return (bits >> 13) & 1;
-}
-}   // namespace f4m_1423eae50
-
-// @f4 0x1423eae50
-// Scaleform::Render::Text::LineBuffer::GlyphIterator::HasImage   text_linebuffer.h:356
-namespace f4m_1423eae60 {
-struct Obj {
-    char m_pad_0x0[0x88];
-    void* m_value;
-};
-
-bool LineBuffer_GlyphIterator_HasImage(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_1423eae60
-
 // @f4 0x1423eae60
 // Scaleform::Render::Text::LineBuffer::Line::HasNewLine   text_linebuffer.cpp:197
 namespace f4m_1423eae70 {
@@ -1656,105 +1406,6 @@ bool LineBuffer::Line::HasNewLine() const
 
 }}}
 }   // namespace f4m_1423eae70
-
-// @f4 0x1423eaeb0
-// Scaleform::Render::Text::LineBuffer::LineData8::Init   text_linebuffer.h:558
-namespace f4m_1423eaec0 {
-void LineBuffer_LineData8_Init(void* ptr)
-{
-    *(int32_t*)((uint8_t*)ptr + 0x16) = 0;
-    memset((uint8_t*)ptr + 4, 0, 16);
-}
-}   // namespace f4m_1423eaec0
-
-// @f4 0x1423eaed0
-// Scaleform::Render::Text::LineBuffer::Line::InitLine8   text_linebuffer.h:663
-namespace f4m_1423eaee0 {
-namespace Scaleform
-{
-namespace Render
-{
-namespace Text
-{
-
-// Stand-ins for the Scaleform::Render::Text types not published in the shared
-// headers (Q5 debt).  Layouts follow the 2019-10-20 symbols: Line is 44 bytes
-// with MemSize at 0 and both data records at 4.
-class LineBuffer
-{
-public:
-    struct LineData32 // 38 bytes
-    {
-        unsigned long GlyphsCount;
-        unsigned long TextPos;
-        long OffsetX, OffsetY;
-        unsigned long Width, Height;
-        unsigned long ParagraphId;
-        unsigned long TextLength;
-        unsigned short ParagraphModId;
-        unsigned short BaseLineOffset;
-        short Leading;
-    };
-
-    struct LineData8 // 26 bytes
-    {
-        unsigned long ParagraphId;
-        unsigned long TextPosAndLength; // index of the first char / length in the top octet
-        long OffsetX, OffsetY;
-        unsigned short Width, Height;
-        unsigned short ParagraphModId;
-        unsigned short BaseLineOffset;
-        unsigned char GlyphsCount;
-        signed char Leading;
-
-        void Init()
-        {
-            GlyphsCount = 0;
-            TextPosAndLength = 0;
-            BaseLineOffset = 0;
-            Leading = 0;
-            OffsetX = OffsetY = 0;
-            Width = Height = 0;
-        }
-    };
-
-    class Line
-    {
-        unsigned long MemSize;
-
-        enum Flags
-        {
-            Flags_Data8 = 0x80000000,       // if set, Data8 is in use
-            Flags_Initialized = 0x40000000,
-            Flags_RightToLeft = 0x20000000,
-
-            Mask_MemSize = 0x07FFFFFF,
-            Shift_MemSize = 0
-        };
-
-        union
-        {
-            LineData32 Data32;
-            LineData8 Data8;
-        };
-
-    public:
-        void InitLine8();
-    };
-};
-
-// src: PC_PDB_2019 0x1423eaee0
-void LineBuffer::Line::InitLine8()
-{
-    MemSize &= Mask_MemSize;
-    MemSize |= Flags_Data8;
-    MemSize |= Flags_Initialized;
-
-    Data8.Init();
-}
-
-}}}
-}   // namespace f4m_1423eaee0
 
 // @f4 0x1423eaf60
 // Scaleform::Render::Text::LineBuffer::InsertNewLine   text_linebuffer.cpp:257
@@ -1913,24 +1564,6 @@ int LineBuffer::Text_LineBuffer_IsLineVisible(uint32_t index, float offset) cons
     return 0;
 }
 }   // namespace f4m_1423eb0f0
-
-// @f4 0x1423eb180
-// Scaleform::Render::Text::LineBuffer::GlyphEntry::IsNextFormat   text_linebuffer.h:231
-namespace f4m_1423eb190 {
-// An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
-    char unknown000[0x6];
-    uint16_t bits;
-
-    uint32_t LineBuffer_GlyphEntry_IsNextFormat() const;
-};
-
-// The 1-bit field at bit 14.
-uint32_t Flags::LineBuffer_GlyphEntry_IsNextFormat() const
-{
-    return (bits >> 14) & 1;
-}
-}   // namespace f4m_1423eb190
 
 // @f4 0x1423eb190
 // Scaleform::Render::Text::LineBuffer::IsPartiallyVisible   text_linebuffer.cpp:396
@@ -2242,95 +1875,6 @@ bool LineBuffer::IsPartiallyVisible(float yOffset) const
 }
 }}}
 }   // namespace f4m_1423eb1a0
-
-// @f4 0x1423eb220
-// Scaleform::Render::Text::LineBuffer::GlyphIterator::IsSelected   text_linebuffer.h:370
-namespace f4m_1423eb230 {
-struct Object_1423eb230
-{
-    bool LineBuffer_GlyphIterator_IsSelected() const;
-
-    uint8_t unk00[0x7C];
-    uint32_t value; // 0x7C
-};
-
-// Compares the field with zero.
-bool Object_1423eb230::LineBuffer_GlyphIterator_IsSelected() const
-{
-    return value != 0;
-}
-}   // namespace f4m_1423eb230
-
-// @f4 0x1423eb230
-// Scaleform::Render::Text::LineBuffer::GlyphEntry::IsUnderline   text_linebuffer.h:254
-namespace f4m_1423eb240 {
-// An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
-    char unknown000[0x6];
-    uint16_t bits;
-
-    uint32_t LineBuffer_GlyphEntry_IsUnderline() const;
-};
-
-// The 1-bit field at bit 10.
-uint32_t Flags::LineBuffer_GlyphEntry_IsUnderline() const
-{
-    return (bits >> 10) & 1;
-}
-}   // namespace f4m_1423eb240
-
-// @f4 0x1423eb240
-// Scaleform::Render::Text::LineBuffer::GlyphIterator::IsUnderline   text_linebuffer.h:357
-namespace f4m_1423eb250 {
-// LineBuffer_GlyphIterator_IsUnderline: whether the 32-bit value at +0x90 is not zero.
-// src: reasoned (name unknown)
-struct Object_1423eb250 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint32_t value;  // 90
-
-    bool LineBuffer_GlyphIterator_IsUnderline();
-};
-
-bool Object_1423eb250::LineBuffer_GlyphIterator_IsUnderline()
-{
-    return value != 0;
-}
-}   // namespace f4m_1423eb250
-
-// @f4 0x1423eb250
-// Scaleform::Render::Text::LineBuffer::GlyphEntry::IsWordWrapSeparator   text_linebuffer.h:271
-namespace f4m_1423eb260 {
-// An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
-    char unknown000[0x6];
-    uint16_t bits;
-
-    uint32_t LineBuffer_GlyphEntry_IsWordWrapSeparator() const;
-};
-
-// The 1-bit field at bit 3.
-uint32_t Flags::LineBuffer_GlyphEntry_IsWordWrapSeparator() const
-{
-    return (bits >> 3) & 1;
-}
-}   // namespace f4m_1423eb260
 
 // @f4 0x1423eb260
 // Scaleform::Render::Text::LineBuffer::LineIndexComparator::Less   text_linebuffer.h:762
@@ -2862,58 +2406,6 @@ void LineBuffer::RemoveLines(unsigned index, unsigned count)
 }}}
 }   // namespace f4m_1423eb5f0
 
-// @f4 0x1423eb830
-// Scaleform::Render::Text::LineBuffer::GlyphInserter::ResetTo   text_linebuffer.cpp:75
-namespace f4m_1423eb840 {
-struct FontHandle;  // src: PDB 1.10.155
-struct ImageDesc;   // src: PDB 1.10.155
-
-// Scaleform::Render::Text::LineBuffer::GlyphEntry  // src: PDB 1.10.155
-struct GlyphEntry
-{
-    unsigned short Index;
-    unsigned short Advance;
-    unsigned short LenAndFontSize;
-    unsigned short Flags;
-};
-
-// Scaleform::Render::Text::LineBuffer::FormatDataEntry  // src: PDB 1.10.155
-union FormatDataEntry
-{
-    FontHandle* pFont;
-    ImageDesc* pImage;
-    unsigned int ColorV;
-};
-
-// Scaleform::Render::Text::LineBuffer::GlyphInserter  // src: PDB 1.10.155
-struct GlyphInserter
-{
-    GlyphEntry* pGlyphs;
-    FormatDataEntry* pNextFormatData;
-    unsigned int GlyphIndex;
-    unsigned int GlyphsCount;
-    unsigned int FormatDataIndex;
-};
-
-void Text_LineBuffer_ReleasePartOfLine(GlyphEntry*, unsigned int, FormatDataEntry*);
-
-// Scaleform::Render::Text::LineBuffer::GlyphInserter::ResetTo  // src: PDB 1.10.155
-void LineBuffer_GlyphInserter_ResetTo(GlyphInserter* self, const GlyphInserter* other)
-{
-    if (other->GlyphIndex < self->GlyphIndex && self->GlyphsCount > 0)
-    {
-        Text_LineBuffer_ReleasePartOfLine(&other->pGlyphs[other->GlyphIndex],
-                      self->GlyphIndex - other->GlyphIndex,
-                      other->pNextFormatData + other->FormatDataIndex);
-    }
-    self->pGlyphs = other->pGlyphs;
-    self->pNextFormatData = other->pNextFormatData;
-    self->GlyphIndex = other->GlyphIndex;
-    self->GlyphsCount = other->GlyphsCount;
-    self->FormatDataIndex = other->FormatDataIndex;
-}
-}   // namespace f4m_1423eb840
-
 // @f4 0x1423ebdb0
 // Scaleform::Render::Text::LineBuffer::SetFirstVisibleLine   text_linebuffer.cpp:311
 namespace f4m_1423ebdc0 {
@@ -2940,35 +2432,6 @@ void Text_LineBuffer_SetFirstVisibleLine(ValueObject* object, uint32_t value)
     object->changed |= 1;
 }
 }   // namespace f4m_1423ebdc0
-
-// @f4 0x1423ebdc0
-// Scaleform::Render::Text::LineBuffer::SetHScrollOffset   text_linebuffer.cpp:317
-namespace f4m_1423ebdd0 {
-struct Record_1423ebdd0
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-};
-void Text_LineBuffer_SetHScrollOffset(Record_1423ebdd0* record, int value)
-{
-    record->unk40 = value;
-}
-}   // namespace f4m_1423ebdd0
 
 // @f4 0x1423ebdd0
 // Scaleform::Render::TextLayout::Builder::SetParam   render_textlayout.h:241

@@ -139,66 +139,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142365e10
 
-// @f4 0x142365f30
-// Scaleform::Render::Color::GetHSI   render_color.cpp:507
-namespace f4m_142365f40 {
-struct Local20;
-struct Local18;
-struct Local10;
-struct Arg1;
-struct Arg2;
-struct Arg3;
-
-struct Local20
-{
-	float f0;
-	char pad04[0x4];
-};
-
-struct Local18
-{
-	float f0;
-	char pad04[0x4];
-};
-
-struct Local10
-{
-	float f0;
-	char pad04[0x4];
-};
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-struct Arg2
-{
-	unsigned int u0;
-};
-
-struct Arg3
-{
-	unsigned int u0;
-};
-
-void Render_Color_GetHSI(unsigned __int64, void*, void*, void*);
-
-void Render_Color_GetHSI_2(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
-{
-	Local10 kLocal10;
-	Local18 kLocal18;
-	Local20 kLocal20;
-	Render_Color_GetHSI(auiArg0, &kLocal10, &kLocal18, &kLocal20);
-	unsigned int v0 = (int)(kLocal10.f0 * 360.0f);
-	float v1 = kLocal20.f0 * 255.0f;
-	float v2 = kLocal18.f0 * 255.0f;
-	apArg1->u0 = v0;
-	apArg2->u0 = (int)v2;
-	apArg3->u0 = (int)v1;
-}
-}   // namespace f4m_142365f40
-
 // @f4 0x142365fa0
 // Scaleform::Render::Color::GetHSI   render_color.cpp:550
 namespace f4m_142365fb0 {
@@ -519,22 +459,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_1423662b0
-
-// @f4 0x142366470
-// Scaleform::Render::Color::SetHSI   render_color.cpp:516
-namespace f4m_142366480 {
-struct ColorByte_142366480 { uint8_t b, g, r; };
-extern float DAT_142c75d78;
-void Render_Color_ConvertHSIToRGB(double a, double b, double c, double* o1, double* o2, double* o3);
-void Render_Color_SetHSI(ColorByte_142366480* self, float h, float s, float v)
-{
-    double r, g, b;
-    Render_Color_ConvertHSIToRGB(h, s, v, &r, &g, &b);
-    self->r = (uint8_t)((float)r * 255.0f);
-    self->g = (uint8_t)((float)g * 255.0f);
-    self->b = (uint8_t)((float)b * 255.0f);
-}
-}   // namespace f4m_142366480
 
 // @f4 0x142366510
 // Scaleform::Render::Color::SetHSV   render_color.cpp:198

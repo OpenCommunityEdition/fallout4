@@ -8,30 +8,6 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 
-// @f4 0x140a09d00
-// nsHUDActiveEffects::GetDefaultSetting   hudactiveeffectsmodel.cpp:45
-namespace f4m_140a09d10 {
-// src: reasoned — constant 2
-int nsHUDActiveEffects_GetDefaultSetting()
-{
-    return 2;
-}
-}   // namespace f4m_140a09d10
-
-// @f4 0x140a09d10
-// nsHUDActiveEffects::GetCurrentSetting   hudactiveeffectsmodel.cpp:57
-namespace f4m_140a09d20 {
-extern uint32_t DAT_14375c9d0;  // the stored level
-
-// src: reasoned name. Returns the stored level, at most 2.
-uint32_t nsHUDActiveEffects_GetCurrentSetting()
-{
-    uint32_t level = DAT_14375c9d0;
-    uint32_t limit = 2;
-    return level > limit ? limit : level;
-}
-}   // namespace f4m_140a09d20
-
 // @f4 0x140a09d30
 // nsHUDActiveEffects::UpdateSetting   hudactiveeffectsmodel.cpp:62
 namespace f4m_140a09d40 {
@@ -212,57 +188,6 @@ AssignedBlock20* PlayerActiveEffectIcons_op_assign(AssignedBlock20* value, const
 }
 }   // namespace f4m_140a09f90
 
-// @f4 0x140a09fb0
-// PlayerActiveEffectIcons::operator==   hudactiveeffectsmodel.cpp:244
-namespace f4m_140a09fc0 {
-// src: reasoned name. A 0x20-byte value compared whole.
-struct ComparedBlock20 {
-    char bytes[0x20];  // 00
-};
-
-// src: reasoned name (operator== on the 0x20-byte value). Whether both values hold the same bytes.
-bool PlayerActiveEffectIcons_op_equals(const ComparedBlock20* first, const ComparedBlock20* second)
-{
-    return memcmp(first, second, sizeof(ComparedBlock20)) == 0;
-}
-}   // namespace f4m_140a09fc0
-
-// @f4 0x140a0a130
-// PlayerActiveEffectIcons::HasIcons   hudactiveeffectsmodel.cpp:304
-namespace f4m_140a0a140 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a0a140 {
-    uint64_t word0;  // 0
-    uint64_t word1;  // 8
-    uint64_t word2;  // 10
-    uint64_t word3;  // 18
-};
-
-// src: reasoned name. Whether any of the four words has a bit set.
-bool PlayerActiveEffectIcons_HasIcons(const Record_140a0a140* record)
-{
-    return (record->word3 | record->word2 | record->word1 | record->word0) != 0;
-}
-}   // namespace f4m_140a0a140
-
-// @f4 0x140a0a150
-// PlayerActiveEffectIcons::GetMergedField   hudactiveeffectsmodel.cpp:292
-namespace f4m_140a0a160 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a0a160 {
-    uint64_t word0;  // 0
-    uint64_t word1;  // 8
-    uint64_t word2;  // 10
-    uint64_t word3;  // 18
-};
-
-// src: reasoned name. Returns the four words or-ed together.
-uint64_t PlayerActiveEffectIcons_GetMergedField(const Record_140a0a160* record)
-{
-    return record->word3 | record->word2 | record->word1 | record->word0;
-}
-}   // namespace f4m_140a0a160
-
 // @f4 0x140a0a170
 // HUDActiveEffectsModel::HUDActiveEffectsModel   hudactiveeffectsmodel.cpp:313
 namespace f4m_140a0a180 {
@@ -337,43 +262,6 @@ HUDActiveEffectsModel::HUDActiveEffectsModel() throw()
     PopulateActiveEffects();
 }
 }   // namespace f4m_140a0a180
-
-// @f4 0x140a0a230
-// HUDActiveEffectsModel::~HUDActiveEffectsModel   hudactiveeffectsmodel.cpp:321
-namespace f4m_140a0a240 {
-uint64_t PlayerActiveEffectChanged_UnregisterSink(uint64_t);
-uint64_t BSTValueEventSource_dtor(uint64_t);
-uint64_t BSTArray_dtor(uint64_t);
-uint64_t BSTEventSource_UnregisterSink(uint64_t, uint64_t);
-
-extern unsigned char DAT_142d13c28[];
-extern unsigned char DAT_142d13c40[];
-extern uint64_t DAT_145a60490;
-extern unsigned char DAT_142d13be0[];
-extern unsigned char DAT_142d13bc8[];
-
-uint64_t HUDActiveEffectsModel_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d13c28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142d13c40);
-    const uint64_t value3 = DAT_145a60490;
-    if (value3 == 0) {
-        const uint64_t callResult1 = PlayerActiveEffectChanged_UnregisterSink(arg1);
-        const uint64_t callResult2 = BSTValueEventSource_dtor(arg1 + 0x428);
-        const uint64_t callResult3 = BSTArray_dtor(arg1 + 0x10);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142d13be0);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d13bc8);
-        return reinterpret_cast<uintptr_t>(DAT_142d13bc8);
-    }
-    const uint64_t callResult1 = BSTEventSource_UnregisterSink((value3 + 16), arg1 + 0x8);
-    const uint64_t callResult2 = PlayerActiveEffectChanged_UnregisterSink(arg1);
-    const uint64_t callResult3 = BSTValueEventSource_dtor(arg1 + 0x428);
-    BSTArray_dtor(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142d13be0);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d13bc8);
-    return reinterpret_cast<uintptr_t>(DAT_142d13bc8);
-}
-}   // namespace f4m_140a0a240
 
 // @f4 0x140a0a540
 // HUDActiveEffectsModel::ProcessEvent   hudactiveeffectsmodel.cpp:371
@@ -493,25 +381,6 @@ BSEventNotifyControl HUDActiveEffectsModel::ProcessEvent(const PlayerActiveEffec
     return BSEventNotifyControl_Continue;
 }
 }   // namespace f4m_140a0a550
-
-// @f4 0x140a0a710
-// HUDActiveEffectsModel::ProcessEvent   hudactiveeffectsmodel.cpp:416
-namespace f4m_140a0a720 {
-// HUDActiveEffectsModel_ProcessEvent: 20 bytes.
-// Adjustor forwarder on HUDActiveEffectsModel (src: RTTI): the incoming
-// pointer addresses a subobject 8 bytes into the object, so it is stepped
-// back to the object start before the call. Always returns 0.
-
-struct HUDActiveEffectsModel;
-
-void HUDActiveEffectsModel_PopulateActiveEffects(HUDActiveEffectsModel* object);
-
-int HUDActiveEffectsModel_ProcessEvent(HUDActiveEffectsModel* object)
-{
-    HUDActiveEffectsModel_PopulateActiveEffects(reinterpret_cast<HUDActiveEffectsModel*>(reinterpret_cast<char*>(object) - 8));
-    return 0;
-}
-}   // namespace f4m_140a0a720
 
 // @f4 0x140a0a7d0
 // HUDActiveEffectsModel::AddActiveEffect   hudactiveeffectsmodel.cpp:447
@@ -806,38 +675,6 @@ EffectIconColor CalculateIconColor(BSTSmartPointer<ActiveEffect, BSTSmartPointer
 }
 }   // namespace f4m_140a0a980
 
-// @f4 0x140a0ad70
-// <lambda_039f23f9c2fa158804eb3b9612631d8c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a0ad80 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_039f23f9_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a0ad80
-
 // @f4 0x140a0adf0
 // <lambda_279b925a6f5d7adcdaab57407bbeafca>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140a0ae00 {
@@ -869,33 +706,6 @@ bool lambda_279b925a_op_call(const RegistryKey* key, RegistryItem* const& item)
     return false;
 }
 }   // namespace f4m_140a0ae00
-
-// @f4 0x140a0af50
-// <lambda_8b6391631e2cfb40dd205c4f3299a82d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a0af60 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8b639163_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140a0af60
-
-// @f4 0x140a0af70
-// <lambda_8b6391631e2cfb40dd205c4f3299a82d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a0af80 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_8b639163(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140a0af80
 
 // @f4 0x140a0afa0
 // <lambda_a9fd39b001d4a64714f33bec40eb25a5>::operator()   bsqueuedresourcecollection.h:251
@@ -1225,30 +1035,6 @@ OptionalBlock20* PlayerActiveEffectIconsEvent_ctor(OptionalBlock20* optional, co
 }
 }   // namespace f4m_140a0bb30
 
-// @f4 0x140a0c140
-// HUDActiveEffectsModel::`scalar deleting destructor'
-namespace f4m_140a0c150 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDActiveEffectsModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDActiveEffectsModel_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDActiveEffectsModel_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a0c150
-
 // @f4 0x140a0c440
 // BSTValueEventSource<PlayerActiveEffectIconsEvent>::BroadcastEvent   bstvalueevent.h:412
 namespace f4m_140a0c450 {
@@ -1410,70 +1196,3 @@ void InitIdentityMatrix_142a780a0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a780a0
-
-// @f4 0x142a78100
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a78110 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_3;
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a78110
-
-// @f4 0x142a78160
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a78170 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a78170
-
-// @f4 0x142a78240
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a78250 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a60484;
-extern float DAT_145a60488;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a60484 = fBS2HkScaleSC_f;
-	DAT_145a60488 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a78250
-
-// @f4 0x142a78270
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a78280 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a60474;
-extern float DAT_145a60478;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a60474 = fHk2BSScaleSC;
-	DAT_145a60478 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a78280
-
-// @f4 0x142bc7f40
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bc7f50 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bc7f50

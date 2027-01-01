@@ -615,73 +615,6 @@ void BSXAudio2GameSound::SeekInSamples(uint32_t sample) {
 }
 }   // namespace f4m_141afbd70
 
-// @f4 0x141afbf00
-// BSXAudio2GameSound::WaitForSyncedSeek   bsxaudio2gamesound.cpp:1174
-namespace f4m_141afbf10 {
-class Source_141afbf10 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-};
-
-class Voice_141afbf10 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    char unk008[0x218];
-    Source_141afbf10* source;  // 220
-};
-
-// src: reasoned; vtable slot 19, then slot 22 of the source when there is one. Name unknown.
-void BSXAudio2GameSound_WaitForSyncedSeek(Voice_141afbf10* voice)
-{
-    voice->Slot19();
-    Source_141afbf10* source = voice->source;
-    if (source) {
-        source->Slot22();
-    }
-}
-}   // namespace f4m_141afbf10
-
 // @f4 0x141afbf40
 // BSXAudio2GameSound::SeekForClone   bsxaudio2gamesound.cpp:1186
 namespace f4m_141afbf50 {
@@ -752,15 +685,6 @@ void BSXAudio2GameSound::SeekForClone(const BSGameSound& source) {
     SeekInSamples(sample);
 }
 }   // namespace f4m_141afbf50
-
-// @f4 0x141afc090
-// BSXAudio2GameSound::IsSeeking   bsxaudio2gamesound.cpp:1222
-namespace f4m_141afc0a0 {
-bool BSXAudio2GameSound_IsSeeking(const void* self)
-{
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x23c) != 0xffffffffu;
-}
-}   // namespace f4m_141afc0a0
 
 // @f4 0x141afc0b0
 // BSXAudio2GameSound::GetCurrentPlaybackSamples   bsxaudio2gamesound.cpp:1229
@@ -1949,46 +1873,6 @@ int32_t Playback::BSXAudio2GameSound_StartXAudio2Voice(int32_t base)
 }
 }   // namespace f4m_141afdac0
 
-// @f4 0x141afdb20
-// BSXAudio2GameSound::OnVoiceProcessingPassStart   bsxaudio2gamesound.cpp:1457
-namespace f4m_141afdb30 {
-class BSXAudio2GameSound;
-
-void BSXAudio2GameSound_OnVoiceProcessingPassStart(BSXAudio2GameSound*)
-{
-}
-}   // namespace f4m_141afdb30
-
-// @f4 0x141afdb30
-// BSXAudio2GameSound::OnVoiceProcessingPassEnd   bsxaudio2gamesound.cpp:1458
-namespace f4m_141afdb40 {
-class BSXAudio2GameSound;
-
-void BSXAudio2GameSound_OnVoiceProcessingPassEnd(BSXAudio2GameSound*)
-{
-}
-}   // namespace f4m_141afdb40
-
-// @f4 0x141afdb40
-// BSXAudio2GameSound::OnStreamEnd   bsxaudio2gamesound.cpp:1459
-namespace f4m_141afdb50 {
-class BSXAudio2GameSound;
-
-void BSXAudio2GameSound_OnStreamEnd(BSXAudio2GameSound*)
-{
-}
-}   // namespace f4m_141afdb50
-
-// @f4 0x141afdb50
-// BSXAudio2GameSound::OnBufferStart   bsxaudio2gamesound.cpp:1460
-namespace f4m_141afdb60 {
-class BSXAudio2GameSound;
-
-void BSXAudio2GameSound_OnBufferStart(BSXAudio2GameSound*)
-{
-}
-}   // namespace f4m_141afdb60
-
 // @f4 0x141afdb60
 // BSXAudio2GameSound::OnBufferEnd   bsxaudio2gamesound.cpp:1471
 namespace f4m_141afdb70 {
@@ -2026,48 +1910,6 @@ void FUN_141afdb70_Inner::BSXAudio2GameSound_OnBufferEnd(FUN_141afdb70_Object* o
         _InterlockedIncrement(&object->refCount);
 }
 }   // namespace f4m_141afdb70
-
-// @f4 0x141afdb80
-// BSXAudio2GameSound::OnLoopEnd   bsxaudio2gamesound.cpp:1461
-namespace f4m_141afdb90 {
-class BSXAudio2GameSound;
-
-void BSXAudio2GameSound_OnLoopEnd(BSXAudio2GameSound*)
-{
-}
-}   // namespace f4m_141afdb90
-
-// @f4 0x141afdb90
-// BSXAudio2GameSound::OnVoiceError   bsxaudio2gamesound.cpp:1463
-namespace f4m_141afdba0 {
-class BSXAudio2GameSound;
-
-void BSXAudio2GameSound_OnVoiceError(BSXAudio2GameSound*)
-{
-}
-}   // namespace f4m_141afdba0
-
-// @f4 0x141afdba0
-// `anonymous namespace'::NiPoint3ToX3DVector   bsxaudio2gamesound.cpp:46
-namespace f4m_141afdbb0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0To0And8To4And4To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[0];
-    dest[1] = src[2];
-    dest[2] = src[1];
-}
-}   // namespace f4m_141afdbb0
-
-// @f4 0x141afdbc0
-// `anonymous namespace'::X3DVectorToNiPoint3   bsxaudio2gamesound.cpp:56
-namespace f4m_141afdbd0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0To0And8To4And4To8_141afdbd0(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[0];
-    dest[1] = src[2];
-    dest[2] = src[1];
-}
-}   // namespace f4m_141afdbd0
 
 // @f4 0x141afdc00
 // `anonymous namespace'::HandleCenterOnlyInput   bsxaudio2gamesound.cpp:495
@@ -2388,46 +2230,6 @@ void BSISoundOutputModel_GetSpeakerBias(__int64 a0)
     return;
 }
 }   // namespace f4m_141b00290
-
-// @f4 0x141b00340
-// BSGameSound::IsInDecay   bsgamesound.h:176
-namespace f4m_141b00350 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    unsigned m_value;
-};
-
-unsigned BSGameSound_IsInDecay(Obj* self) { return (self->m_value >> 12) & 1; }
-}   // namespace f4m_141b00350
-
-// @f4 0x141b00350
-// BSGameSound::IsMusic   bsgamesound.h:232
-namespace f4m_141b00360 {
-// An object with packed flags at +0x94.  src: reasoned name
-struct Flags {
-    char unknown000[0x94];
-    uint32_t bits;
-
-    uint32_t BSGameSound_IsMusic() const;
-};
-
-// The 1-bit field at bit 5.
-uint32_t Flags::BSGameSound_IsMusic() const
-{
-    return (bits >> 5) & 1;
-}
-}   // namespace f4m_141b00360
-
-// @f4 0x141b00430
-// BSGameSound::QProtectedOutput   bsgamesound.h:247
-namespace f4m_141b00440 {
-struct Obj {
-    char m_pad_0x0[0x94];
-    unsigned m_value;
-};
-
-unsigned BSGameSound_QProtectedOutput(Obj* self) { return (self->m_value >> 15) & 1; }
-}   // namespace f4m_141b00440
 
 // @f4 0x141b00470
 // BSXAudio2GameSound::QSrc   bsxaudio2gamesound.h:139

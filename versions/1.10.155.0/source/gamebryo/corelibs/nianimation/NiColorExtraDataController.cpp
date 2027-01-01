@@ -1,6 +1,10 @@
+#include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nianimation/niblendcolorinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nicolorextradatacontroller.h"
 #include "gamebryo/corelibs/nianimation/niextradatacontroller.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -11,13 +15,23 @@ NiColorExtraDataController::NiColorExtraDataController(const BSFixedString &kCol
 NiColorExtraDataController::NiColorExtraDataController() {
 }
 
+NiBlendInterpolator *NiColorExtraDataController::CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled,
+                                                                         bool bAccumulateAnimations, float fWeightThreshold,
+                                                                         unsigned char ucArraySize) const {
+    return new NiBlendColorInterpolator(bManagerControlled, fWeightThreshold, ucArraySize);
+}
+
+bool NiColorExtraDataController::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator, unsigned short usIndex) const {
+    return pkInterpolator->IsColorAValueSupported();
+}
+
 void NiColorExtraDataController::CopyMembers(NiColorExtraDataController *pkDest, NiCloningProcess &kCloning) {
     NiExtraDataController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiColorExtraDataController {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiColorExtraDataController::CreateObject();
 }
 

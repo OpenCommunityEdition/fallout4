@@ -17,9 +17,12 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bsthashmap.h"

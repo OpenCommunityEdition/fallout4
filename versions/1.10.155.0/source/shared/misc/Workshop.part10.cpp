@@ -28,31 +28,6 @@ void BGSLocationPtrArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_1402380e0
 
-// @f4 0x140238100
-// BSScrapArray<TESObjectREFR *>::~BSScrapArray<TESObjectREFR *>
-namespace f4m_140238110 {
-struct TESObjectREFR;  // TESObjectREFR
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<TESObjectREFR*, BSScrapArrayAllocator>
-struct TESObjectREFRPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_dtor_2();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void TESObjectREFRPtrArrayScrap::BSScrapArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace f4m_140238110
-
 // @f4 0x140238130
 // BSScrapArray<BSTTuple<TESBoundObject *,unsigned int> >::~BSScrapArray<BSTTuple<TESBoundObject *,unsigned int> >
 namespace f4m_140238140 {
@@ -127,31 +102,6 @@ void PowerUtils_GridConnectionArrayScrap::BSScrapArray_dtor_5()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_1402381a0
-
-// @f4 0x1402381c0
-// BSScrapArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::~BSScrapArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >
-namespace f4m_1402381d0 {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_dtor_6();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::BSScrapArray_dtor_6()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace f4m_1402381d0
 
 // @f4 0x140238240
 // BSTArray<Workshop::MatchingConnectPoint *,BSTArrayHeapAllocator>::~BSTArray<Workshop::MatchingConnectPoint *,BSTArrayHeapAllocator>   bstarray.inl:155
@@ -497,38 +447,6 @@ void AllocatorArray::BSTArray_dtor_15()
 }
 }   // namespace f4m_140238590
 
-// @f4 0x1402385b0
-// BSTArray<TESObjectREFR *,BSScrapArrayAllocator>::~BSTArray<TESObjectREFR *,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_1402385c0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_16();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_16()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_1402385c0
-
 // @f4 0x1402385e0
 // BSTArray<Workshop::WorkshopMenuNode *,BSTArrayHeapAllocator>::~BSTArray<Workshop::WorkshopMenuNode *,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_1402385f0 {
@@ -729,40 +647,6 @@ void AllocatorArray::BSTArray_dtor_24()
 }
 }   // namespace f4m_140238790
 
-// @f4 0x1402387b0
-// BSTArray<PowerUtils::GridSaveLoadData,BSTArrayHeapAllocator>::~BSTArray<PowerUtils::GridSaveLoadData,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1402387c0 {
-struct ArrayStorage
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t growth;
-};
-
-struct Array : ArrayStorage
-{
-    uint32_t count;
-
-    void BSTArray_dtor_25();
-};
-
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
-void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
-
-void Array::BSTArray_dtor_25()
-{
-    if (entries)
-    {
-        BSTArrayHeapAllocator_Deallocate(this);
-        count = 0;
-    }
-
-    BSTArrayBase_dtor(&count);
-    return BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1402387c0
-
 // @f4 0x1402387f0
 // BSTArray<Workshop::MovingStackedItem,BSTArrayHeapAllocator>::~BSTArray<Workshop::MovingStackedItem,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_140238800 {
@@ -788,38 +672,6 @@ void Workshop_MovingStackedItemArray::BSTArray_dtor_26()
     BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace f4m_140238800
-
-// @f4 0x140238830
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::~BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_140238840 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_27();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_27()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_140238840
 
 // @f4 0x140238860
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >,BSScrapArrayAllocator>::~BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObj   bstarray.inl:155

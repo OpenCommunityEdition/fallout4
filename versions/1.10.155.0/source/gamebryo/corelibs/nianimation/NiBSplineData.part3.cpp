@@ -111,31 +111,6 @@ void NiBSplineData::SaveBinary(NiStream& kStream)
 }
 }   // namespace f4m_141c35340
 
-// @f4 0x141c35550
-// NiBSplineData::~NiBSplineData   nibsplinedata.cpp:31
-namespace f4m_141c35560 {
-extern "C" void* DAT_142e208b8;
-extern "C" void* DAT_142c4cc38;
-extern "C" void NiFree(void* ptr);
-extern "C" volatile long NiRefObject_ms_uiObjects;
-
-struct NiBSplineData_141c35560 {
-    void* vtable;
-    uint64_t unk08;
-    void* ptr10;
-    void* ptr18;
-};
-
-extern "C" void NiBSplineData_dtor(NiBSplineData_141c35560* self)
-{
-    self->vtable = &DAT_142e208b8;
-    NiFree(self->ptr10);
-    NiFree(self->ptr18);
-    self->vtable = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-}
-}   // namespace f4m_141c35560
-
 // @f4 0x141c355a0
 // NiBSplineData::InsertControlPoints   nibsplinedata.cpp:39
 namespace f4m_141c355b0 {
@@ -538,59 +513,6 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
     }
 }
 }   // namespace f4m_141c359d0
-
-// @f4 0x141c35cb0
-// NiBSplineData::`scalar deleting destructor'
-namespace f4m_141c35cc0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-extern long NiRefObject_ms_uiObjects;
-
-void NiFree(void* buffer) throw();
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() throw()
-    {
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    }
-
-    uint32_t referenceCount;
-};
-
-class NiBSplineData : public NiRefObject
-{
-public:
-    virtual __forceinline ~NiBSplineData() throw()
-    {
-        NiFree(controlPoints);
-        NiFree(compactControlPoints);
-    }
-
-    NiBSplineData* NiBSplineData_scalar_deleting_destructor(uint32_t flags);
-
-    void* controlPoints;
-    void* compactControlPoints;
-};
-
-NiBSplineData* NiBSplineData::NiBSplineData_scalar_deleting_destructor(uint32_t flags)
-{
-    this->NiBSplineData::~NiBSplineData();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_141c35cc0
 
 // @f4 0x141c35d30
 // NiBSplineBasis<float,3>::Compute   nibsplinebasis.inl:166

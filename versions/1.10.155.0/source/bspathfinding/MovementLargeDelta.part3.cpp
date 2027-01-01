@@ -50,23 +50,6 @@ extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, Object_1
 }
 }   // namespace f4m_1424f32a0
 
-// @f4 0x1424f32e0
-// MovementLargeDelta::DesiredState::Clear   movementlargedelta.cpp:118
-namespace f4m_1424f32f0 {
-// Not a PairOfUInt32: the PDB (PC_PDB_2019) shows MovementLargeDelta::DesiredState here. A plain pair until the real type is written.
-struct PairOfUInt32 {
-    uint32_t first;
-    uint32_t second;
-};
-
-// Clears a spin lock, releasing its owning thread and lock count.
-void MovementLargeDelta_DesiredState_Clear(PairOfUInt32* lock)
-{
-    lock->first = 0;
-    lock->second = 0;
-}
-}   // namespace f4m_1424f32f0
-
 // @f4 0x1424f32f0
 // MovementLargeDelta::DesiredState::SaveGame   movementlargedelta.cpp:125
 namespace f4m_1424f3300 {
@@ -111,25 +94,6 @@ extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, Object_1
     out[1] = value;
 }
 }   // namespace f4m_1424f3340
-
-// @f4 0x1424f3380
-// MovementLargeDelta::IdleSelectionData::Clear   movementlargedelta.cpp:148
-namespace f4m_1424f3390 {
-struct Object_1424f3390
-{
-    void MovementLargeDelta_IdleSelectionData_Clear();
-
-    void* first; // 0x00
-    void* second; // 0x08
-};
-
-// Clears both pointers.
-void Object_1424f3390::MovementLargeDelta_IdleSelectionData_Clear()
-{
-    first = NULL;
-    second = NULL;
-}
-}   // namespace f4m_1424f3390
 
 // @f4 0x1424f3390
 // MovementLargeDelta::IdleSelectionData::SaveGame   movementlargedelta.cpp:156
@@ -327,21 +291,6 @@ void GenerateIdleSelectionString(const DesiredState& arToState, char* apBuffer, 
 }
 }   // namespace f4m_1424f38b0
 
-// @f4 0x1424f3940
-// MovementLargeDelta::IEnumVisitor::~IEnumVisitor   movementlargedelta.cpp:170
-namespace f4m_1424f3950 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c980d8[];
-}
-
-void MovementLargeDelta_IEnumVisitor_dtor(void* self)
-{
-    *(void**)self = DAT_142c980d8;
-}
-}   // namespace f4m_1424f3950
-
 // @f4 0x1424f3960
 // MovementLargeDelta::ForEachPossibleFromState   movementlargedelta.cpp:348
 namespace f4m_1424f3970 {
@@ -433,18 +382,6 @@ void MovementLargeDelta::ForEachPossibleToState(MovementLargeDelta::IEnumVisitor
 }
 }   // namespace f4m_1424f39f0
 
-// @f4 0x142b39a50
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b39a60 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b39a60
-
 // @f4 0x142b39a70
 // `anonymous namespace'::`dynamic initializer for 'fMaxForwardAngleSC''   movementlargedelta.cpp:57
 namespace f4m_142b39a80 {
@@ -457,27 +394,3 @@ void init_fMaxForwardAngleSC()
 	fMaxForwardAngleSC_f = DAT_142c494e8 * DEG_TO_RAD;
 }
 }   // namespace f4m_142b39a80
-
-// @f4 0x142b39a90
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b39aa0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b39aa0
-
-// @f4 0x142b39ab0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b39ac0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b39ac0

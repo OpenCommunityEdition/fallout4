@@ -1,19 +1,11 @@
-#include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
-#include "bsmain/bsmultiboundaabb.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/shaders/bswatershadermaterial.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
-#include "shared/fileio/tes.h"
-#include "shared/tesforms/world/teswaterform.h"
-#include "shared/tesforms/world/tesworldspace.h"
 #include "shared/water/teswater.h"
 #include "shared/water/teswater.local.h"
-
-extern TES *tes;
 
 SettingT<INISettingCollection> TESWaterSystem::fSurfaceTileSize("fSurfaceTileSize:Water", 2048.0f);
 SettingT<INISettingCollection> TESWaterSystem::fTileTextureDivisor("fTileTextureDivisor:Water", 4.75f);
@@ -49,8 +41,6 @@ SettingT<INISettingCollection> TESWaterSystem::bUseBulletWaterDisplacements("bUs
 SettingT<INISettingCollection> TESWaterSystem::bUseWaterLOD("bUseWaterLOD:Water", true);
 SettingT<INISettingCollection> TESWaterSystem::iAnimFPS("uSurfaceFPS:Water", 12u);
 
-DoAddWater::DoAddWater(TESWaterForm *apWaterType, float afForcedHeight, const BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator> *apMultiBoundShapeA, bool abNoDisplacements, bool abProceduralWater) : pWaterType(apWaterType), fForcedHeight(afForcedHeight), pMultiBoundShapeA(apMultiBoundShapeA), bNoDisplacements(abNoDisplacements), bProceduralWater(abProceduralWater) {}
-
 DoRemoveWater::DoRemoveWater() {}
 
 DoFadeWaterRipples::DoFadeWaterRipples(float afFadeAmount) : fFadeAmount(afFadeAmount) {}
@@ -67,10 +57,4 @@ NiTexture *TESWaterReflections::QStaticReflections() {
 
 void TESWaterReflections::SetPosition(const NiPoint3 &arPos) {
     ReflectWaterPlane.m_fConstant = arPos.z;
-}
-
-TESWorldSpace *TESWaterSystem::GetActiveWorldSpace() {
-    if (!pCustomWorldSpace)
-        return tes->GetWorldSpace();
-    return pCustomWorldSpace;
 }

@@ -1,22 +1,39 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_ShapeMeshProvider.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) BitSet; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ShapePosInfo; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySetHandle; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider_KeySupport; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TransformerBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider_RCImpl; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeMeshProvider; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) Scale9GridTess; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) VertexPath; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) Scale9GridTess; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) StrokeSorter; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ImageFillMode; } }
+namespace Scaleform { class __declspec(dllexport) Log; }
+namespace Scaleform { namespace Render { class __declspec(dllexport) StrokerAA; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Stroker; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Hairliner; } }
 
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_arraystaticbuff.h"
 #include "scaleform/kernel/sf_atomic.h"
+#include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_boundbox.h"
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_gradients.h"
+#include "scaleform/render/render_hairliner.h"
+#include "scaleform/render/render_hittest.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_meshkey.h"
@@ -25,6 +42,7 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) Scale9Grid
 #include "scaleform/render/render_shapedatadefs.h"
 #include "scaleform/render/render_shapemeshprovider.h"
 #include "scaleform/render/render_stroker.h"
+#include "scaleform/render/render_strokeraa.h"
 #include "scaleform/render/render_tessdefs.h"
 #include "scaleform/render/render_tessellator.h"
 #include "scaleform/render/renderer2dimpl.h"
@@ -165,5 +183,6 @@ template void Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType, Scale
 template void Scaleform::Render::Matrix2x4<float>::SetLerp(Scaleform::Render::Matrix2x4<float> const &, Scaleform::Render::Matrix2x4<float> const &, float);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::SetParlToParl(float const *, float const *);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::SetRectToParl(float, float, float, float, float const *);
+template void Scaleform::Render::Matrix2x4<float>::Transform(float *, float *) const;
 template unsigned char Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::ValueAt(unsigned __int64) const;
 template float Scaleform::Render::Matrix2x4<float>::_abs(float);

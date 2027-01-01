@@ -17,54 +17,6 @@ extern int DAT_1438cce00;struct Allocator{void MemoryManager_UpdateInitState(int
 extern void* BSBoneMap_TagS[];extern void* DAT_142e32178[];extern void* DAT_14384965c[];struct Clone;struct Object{void* vtable;void* field08;void* field10;void* field18;unsigned field20;float x,y,z;void* field30;void* field38;void* field40;void NiExtraData_ctor(void*);void NiExtraData_CopyMembers(Object*,Clone*);Object* BSBoneMap_CreateClone(Clone&);};Object* Object::BSBoneMap_CreateClone(Clone& clone){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);Object* result=(Object*)DAT_1438cc980.MemoryManager_Allocate(0x48,0,false);if(result){result->NiExtraData_ctor(BSBoneMap_TagS);result->vtable=DAT_142e32178;result->x=0;result->y=0;result->z=0;result->field30=DAT_14384965c;result->field40=0;}else result=0;NiExtraData_CopyMembers(result,&clone);return result;}
 }   // namespace f4m_141cdd430
 
-// @f4 0x141cdd4e0
-// BSBoneMap::LoadBinary   bsbonemap.cpp:182
-namespace f4m_141cdd4f0 {
-void NiExtraData_LoadBinary();
-
-void BSBoneMap_LoadBinary(void)
-{
-    NiExtraData_LoadBinary();
-    return;
-}
-}   // namespace f4m_141cdd4f0
-
-// @f4 0x141cdd4f0
-// BSBoneMap::LinkObject   bsbonemap.cpp:192
-namespace f4m_141cdd500 {
-void NiExtraData_LinkObject();
-
-void BSBoneMap_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141cdd500
-
-// @f4 0x141cdd500
-// BSBoneMap::RegisterStreamables   bsbonemap.cpp:205
-namespace f4m_141cdd510 {
-void NiExtraData_RegisterStreamables();
-
-void BSBoneMap_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cdd510
-
-// @f4 0x141cdd510
-// BSBoneMap::SaveBinary   bsbonemap.cpp:215
-namespace f4m_141cdd520 {
-void NiExtraData_SaveBinary();
-
-void BSBoneMap_SaveBinary(void)
-{
-    NiExtraData_SaveBinary();
-    return;
-}
-}   // namespace f4m_141cdd520
-
 // @f4 0x141cdd520
 // BSBoneMap::IsEqual   bsbonemap.cpp:257
 namespace f4m_141cdd530 {
@@ -302,45 +254,6 @@ NiObject* BSBoneMap::CreateObject()
 }
 }   // namespace f4m_141cdd680
 
-// @f4 0x141cdd700
-// BSBoneMap::BSBoneMap   bsbonemap.cpp:25
-namespace f4m_141cdd710 {
-// vftable of BSBoneMap.  src: RTTI
-extern const void* const DAT_142e32178[];
-// The base class's type record and the shared empty bone list.
-extern char BSBoneMap_TagS[];
-extern char DAT_14384965c[];
-
-// Stand-in for BSBoneMap.
-struct BoneMap141cdd710 {
-    const void* const* vftable;  // 00
-    char pad08[0x1c];
-    uint32_t boneCount;          // 24
-    uint32_t mapped;             // 28
-    uint32_t flags;              // 2C
-    void* bones;                 // 30
-    char pad38[8];
-    void* skin;                  // 40
-
-    BoneMap141cdd710* BSBoneMap_ctor();
-};
-// Base class constructor.
-void NiExtraData_ctor(BoneMap141cdd710* object, void* type);
-
-// src: RTTI - BSBoneMap constructor.
-BoneMap141cdd710* BoneMap141cdd710::BSBoneMap_ctor()
-{
-    NiExtraData_ctor(this, BSBoneMap_TagS);
-    vftable = DAT_142e32178;
-    boneCount = 0;
-    mapped = 0;
-    bones = DAT_14384965c;
-    flags = 0;
-    skin = NULL;
-    return this;
-}
-}   // namespace f4m_141cdd710
-
 // @f4 0x141cdd750
 // BSBoneMap::BSBoneMap   bsbonemap.cpp:31
 namespace f4m_141cdd760 {
@@ -542,44 +455,6 @@ void BSBoneMap_RefreshMap(Table_141cdd910* table, void* out)
 }
 }   // namespace f4m_141cdd910
 
-// @f4 0x141cdd9b0
-// BSBoneMap::Create   bsbonemap.cpp:95
-namespace f4m_141cdd9c0 {
-extern "C" void* NiObjectNET_GetExtraData(void* self, void* name);
-extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t flags, bool a4);
-extern "C" void* BSBoneMap_ctor_2(void* entry, void* self);
-extern "C" bool NiObjectNET_AddExtraData(void* self, void* name, void* entry);
-extern "C" void BSBoneMap_RefreshMap(void* entry, void* self);
-
-extern "C" uint8_t BSBoneMap_TagS[];
-extern "C" uint8_t DAT_1438cc980[];
-extern "C" uint32_t DAT_1438cce00;
-
-// src: reasoned name — adds the object to the named table, creating the entry on demand.
-void BSBoneMap_Create(void* self)
-{
-    if (!self)
-        return;
-
-    void* entry = NiObjectNET_GetExtraData(self, BSBoneMap_TagS);
-    if (entry)
-    {
-        BSBoneMap_RefreshMap(entry, self);
-        return;
-    }
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-
-    void* created = MemoryManager_Allocate(DAT_1438cc980, 0x48, 0, false);
-    if (created)
-        created = BSBoneMap_ctor_2(created, self);
-
-    NiObjectNET_AddExtraData(self, BSBoneMap_TagS, created);
-}
-}   // namespace f4m_141cdd9c0
-
 // @f4 0x141cdda50
 // BSBoneMap::CreateBoneMap   bsbonemap.cpp:83
 namespace f4m_141cdda60 {
@@ -603,116 +478,6 @@ void BSBoneMap_CreateBoneMap(void* self, void* a2)
     BSVisit_TraverseScenegraphAVObjects(a2, &record);
 }
 }   // namespace f4m_141cdda60
-
-// @f4 0x141cddb90
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,NiAVObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<B   bstscattertable.h:1520
-namespace f4m_141cddba0 {
-struct Entry {
-    void* key;
-    void* value;
-    Entry* next;
-};
-
-static bool IsEmpty(const Entry* current, const Entry* limit) { return current < limit && !current->next; }
-
-struct Iterator {
-    Entry* current;
-    Entry* limit;
-
-    void Skip()
-    {
-        while (IsEmpty(current, limit))
-            current++;
-    }
-};
-
-struct Table {
-    uint32_t field_00;
-    uint32_t count;
-    uint8_t pad[0x18];
-    Entry* entries;
-
-    Iterator begin()
-    {
-        Iterator it = { 0, 0 };
-        if (entries) {
-            it.current = entries;
-            it.limit = entries + count;
-            it.Skip();
-        }
-        return it;
-    }
-
-    Entry* end()
-    {
-        if (entries)
-            return entries + count;
-        return 0;
-    }
-};
-
-extern int BoneMapCompareFunc_op_call(void* visitor, Entry* entry, void* value);
-
-// Calls a visitor on each used entry of a hash table until it returns something other than 1.
-void BSTScatterTableBase_ForEachImpl(Table* table, void* visitor)
-{
-    Iterator it = table->begin();
-    Entry* end = table->end();
-    int result = 1;
-    while (it.current != end && result == 1) {
-        result = BoneMapCompareFunc_op_call(visitor, it.current, it.current->value);
-        do {
-            it.current++;
-        } while (it.current < it.limit && !it.current->next);
-    }
-}
-}   // namespace f4m_141cddba0
-
-// @f4 0x141cddca0
-// BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::FillBoneMapFunctor>   bsnodevisitation.h:394
-namespace f4m_141cddcb0 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int FillBoneMapFunctor_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = FillBoneMapFunctor_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141cddcb0
 
 // @f4 0x141cdde60
 // `anonymous namespace'::BoneMapCompareFunc::operator()   bsbonemap.cpp:231
@@ -885,30 +650,6 @@ int FillBoneMapFunctor_op_call(__int64 a0, __int64 a1)
     return (int)((int)(v1110));
 }
 }   // namespace f4m_141cddf30
-
-// @f4 0x141cde000
-// BSBoneMap::`scalar deleting destructor'
-namespace f4m_141cde010 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSBoneMap_dtor(void*, int);
-
-void* BSBoneMap_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSBoneMap_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cde010
 
 // @f4 0x142af4ef0
 // `dynamic initializer for 'BSBoneMap::TagS''   bsbonemap.cpp:19

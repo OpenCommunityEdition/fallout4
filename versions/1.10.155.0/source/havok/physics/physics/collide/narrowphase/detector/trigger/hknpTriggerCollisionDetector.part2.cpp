@@ -397,20 +397,3 @@ hknpTriggerEvent* hknpTriggerEvent_ctor(hknpTriggerEvent* s, hknpBodyId idA, hkn
     return s;
 }
 }   // namespace f4m_141789030
-
-// @f4 0x141789060
-// hknpTriggerCollisionCache::setState   hknptriggercollisioncache.h:52
-namespace f4m_141789070 {
-// src: PC_PDB_2019 0x141789070  hknpTriggerCollisionCache::setState
-struct hknpTriggerCollisionCache
-{
-    uint8_t pad0[0xa];        // 0x00
-    uint8_t state;            // 0x0a
-    void setState(unsigned char state);
-};
-
-void hknpTriggerCollisionCache::setState(unsigned char state)
-{
-    this->state = state;
-}
-}   // namespace f4m_141789070

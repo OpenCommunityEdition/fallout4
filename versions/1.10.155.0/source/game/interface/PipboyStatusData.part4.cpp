@@ -2786,48 +2786,6 @@ bool lambda_565ac508_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140c46060
 
-// @f4 0x140c460d0
-// <lambda_696ff3c3eb3e86f02d8670993b68c6ee>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c460e0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_696ff3c3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c460e0
-
-// @f4 0x140c46150
-// <lambda_996e1f8511ec619c3105637e4fde0507>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c46160 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_996e1f85_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c46160
-
-// @f4 0x140c46250
-// <lambda_04328f1663ee30283607a5eec90aafa7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c46260 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_04328f16_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c46260
-
 // @f4 0x140c462c0
 // <lambda_a8deb5378b4014835de4687aaa1043fd>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140c462d0 {
@@ -2855,99 +2813,6 @@ bool lambda_a8deb537_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140c462d0
-
-// @f4 0x140c46370
-// <lambda_12a18adb1c416a9eb649146c8b075d3b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c46380 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_12a18adb_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140c46380
-
-// @f4 0x140c46390
-// <lambda_12a18adb1c416a9eb649146c8b075d3b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c463a0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_12a18adb(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140c463a0
-
-// @f4 0x140c463c0
-// <lambda_604bea3bcc9c6101351160bcdcaf6cba>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c463d0 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_604bea3b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140c463d0
-
-// @f4 0x140c463e0
-// <lambda_604bea3bcc9c6101351160bcdcaf6cba>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c463f0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458cf070;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_604bea3b(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, sink);
-    return true;
-}
-}   // namespace f4m_140c463f0
-
-// @f4 0x140c46500
-// <lambda_6e70976ea9b7859954e09a8a6e82758f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c46510 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_6e70976e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c46510
-
-// @f4 0x140c46520
-// <lambda_6e70976ea9b7859954e09a8a6e82758f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c46530 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_6e70976e(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c46530
 
 // @f4 0x140c46570
 // <lambda_95757d1970da6fb95126f47071dde967>::operator()   tesobjectrefr.h:1042
@@ -3583,51 +3448,6 @@ void InitializeEffectColorFixedString()
     atexit_f(destroy_PipboyEffectColorKeySC);
 }
 }   // namespace f4m_142a939e0
-
-// @f4 0x142a93a50
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a93a60 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a93a60
-
-// @f4 0x142a93ad0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a93ae0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69d64;
-extern float DAT_145a69d68;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a69d64 = fBS2HkScaleSC_f;
-	DAT_145a69d68 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a93ae0
-
-// @f4 0x142a93b00
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a93b10 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69d54;
-extern float DAT_145a69d58;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a69d54 = fHk2BSScaleSC;
-	DAT_145a69d58 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a93b10
 
 // @f4 0x142bd43e0
 // `dynamic atexit destructor for 'PipboyStatusData::IsDataUnavailableKeySC''

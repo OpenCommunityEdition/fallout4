@@ -13,8 +13,12 @@ class __declspec(dllexport) MultiActivateManager;
 class __declspec(dllexport) MenuModeChangeEvent;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) ButtonEvent;
+class __declspec(dllexport) InputEvent;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
@@ -29,17 +33,23 @@ class __declspec(dllexport) ButtonEvent;
 #include "bscore/bstvalueevent.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsdevices/controlmap.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/ui.h"
 #include "bsmenu/uidebug.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/playercharacter.h"
@@ -47,9 +57,11 @@ class __declspec(dllexport) ButtonEvent;
 #include "game/gameenums.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudquickcontainerdatamodel.h"
+#include "game/interface/hud/hudquickcontainerdatamodel.local.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "game/interface/menus/containermenu.h"
 #include "game/interface/menus/multiactivatemenu.h"
+#include "game/interface/uiutils.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
@@ -57,13 +69,20 @@ class __declspec(dllexport) ButtonEvent;
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#include "bscore/bsstring.h"
+#include "bscore/bstobjectarena.h"
+#include "shared/tesforms/objects/tesfurniture.h"
+#endif
 
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(OpenContainerMenuMessage *, std::default_delete<OpenContainerMenuMessage>);
 template std::default_delete<UIMessage>::default_delete(std::default_delete<OpenContainerMenuMessage> const &, void **);
 template std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::unique_ptr(std::unique_ptr<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>> &&, void **);
 template void UIMessageQueue::AddMessage<OpenContainerMenuMessage>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>> &);
+template bool ConditionalClearValue<BSTValueEventSource<QuickContainerStateEvent>>(BSTValueEventSource<QuickContainerStateEvent> &, ClearValueCondition);
 template bool ConditionalSetValue<BSTValueEventSource<QuickContainerStateEvent>>(BSTValueEventSource<QuickContainerStateEvent> &, QuickContainerStateData const &, SetValueCondition);
 template void BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::ConstructItems<unsigned short const &>(unsigned int, unsigned int, unsigned short const &);
 template void BSTArray<BSTEventSink<InvInterfaceStateChangeEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<InvInterfaceStateChangeEvent> *const &>(unsigned int, unsigned int, BSTEventSink<InvInterfaceStateChangeEvent> *const &);
@@ -109,6 +128,8 @@ template unsigned int Find<BSTEventSink<RolloverSuppressedEvent> *, ArrayEqualFu
 template unsigned int Find<BSTEventSink<RolloverSuppressedEvent> *, BSTArrayHeapAllocator, BSTEventSink<RolloverSuppressedEvent> *>(BSTArray<BSTEventSink<RolloverSuppressedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<RolloverSuppressedEvent> *const &);
 template unsigned int FindFirstGreaterEqualSorted<InventoryUserUIInterfaceEntry, InventoryUserUIUtils::ItemSorter, BSTArrayHeapAllocator, InventoryUserUIInterfaceEntry>(BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> const &, InventoryUserUIInterfaceEntry const &, InventoryUserUIUtils::ItemSorter const &);
 template unsigned int FindFirstGreaterEqualSorted<InventoryUserUIInterfaceEntry, InventoryUserUIUtils::ItemSorter, BSTArrayHeapAllocator, InventoryUserUIInterfaceEntry>(BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> const &, InventoryUserUIInterfaceEntry const &, InventoryUserUIUtils::ItemSorter const &, bool &);
+template void BGSInventoryList::ForEach<HealthiestBatteryCollector>(HealthiestBatteryCollector &) const;
+template void TESObjectREFR::ForEachInventoryItem<HealthiestBatteryCollector>(HealthiestBatteryCollector &, bool) const;
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<OpenContainerMenuEventData>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<BlockPipboyOpeningEvent>>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyActiveEvent>>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -334,7 +355,6 @@ template BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArra
 template BSTArrayIterator<InventoryUserUIInterfaceEntry>::~BSTArrayIterator();
 template BSTEventSink<ClearQuickContainerEvent>::~BSTEventSink();
 template BSTEventSink<OpenContainerMenuEventData>::~BSTEventSink();
-template BSTEventSink<TESContainerChangedEvent>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent>>::~BSTEventSink();
@@ -787,3 +807,27 @@ template BSTArrayConstIterator<InventoryItemDisplayData> BSTArray<InventoryItemD
 template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::end();
 template std::default_delete<OpenContainerMenuMessage> & std::_Unique_ptr_base<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>, 1>::get_deleter();
 template OpenContainerMenuMessage * std::unique_ptr<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>>::release();
+
+#ifdef BETAVERSION
+template bool IsSorted<unsigned short, BSTSmallArrayHeapAllocator<8>>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &);
+template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>(nsUIDebug::OverlayEventT<HUDQuickContainerOverlay> const &);
+template OpenContainerMenuMessage & mustDerefHelper::mustDerefT<OpenContainerMenuMessage>(OpenContainerMenuMessage *, char const *);
+template TESFurniture & mustDerefHelper::mustDerefT<TESFurniture>(TESFurniture *, char const *);
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *const *);
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> **);
+template nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>::UIDebugLoggerT();
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>::~UIDebugLoggerT();
+template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *> const &) const;
+template BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::operator++();
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>::ClearLogStrings();
+template void BSTEventSource<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>::Notify(nsUIDebug::OverlayEventT<HUDQuickContainerOverlay> const &);
+template unsigned int BSTSmallArrayHeapAllocator<128>::QAllocSize() const;
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>::SendDebugLogEvent();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *, BSTArrayHeapAllocator>::end();
+template OpenContainerMenuMessage * std::unique_ptr<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>>::get() const;
+#endif

@@ -35,44 +35,6 @@ void hkQsTransformf_setFromTransformNoScale(Owner_1418711b0* self, const Source_
 }
 }   // namespace f4m_1418711b0
 
-// @f4 0x1418711e0
-// hkQsTransformf::copyToTransformNoScale   hkqstransformf.cpp:120
-namespace f4m_1418711f0 {
-struct Vec4_1418711f0 {
-    float x; 
-    float y; 
-    float z; 
-    float w; 
-};
-
-struct Src_1418711f0 {
-    Vec4_1418711f0 vec;   
-    uint64_t unk10;       
-    uint64_t unk18;       
-    uint64_t unk20;       
-    uint64_t unk28;       
-};
-
-struct Dst_1418711f0 {
-    uint64_t unk00;       
-    uint64_t unk08;       
-    uint64_t unk10;       
-    uint64_t unk18;       
-    uint64_t unk20;       
-    uint64_t unk28;       
-    Vec4_1418711f0 vec;   
-};
-
-void hkRotationf_set(Dst_1418711f0* dst, uint64_t* src);
-
-void hkQsTransformf_copyToTransformNoScale(Src_1418711f0* src, Dst_1418711f0* dst)
-{
-    hkRotationf_set(dst, &src->unk10);
-    __m128 v = *(__m128*)&src->vec;
-    *(__m128*)&dst->vec = v;
-}
-}   // namespace f4m_1418711f0
-
 // @f4 0x141871220
 // hkQsTransformf::setFromTransform   hkqstransformf.cpp:125
 namespace f4m_141871230 {
@@ -353,19 +315,3 @@ void hkQsTransformf::fastRenormalizeBatch(hkQsTransformf* poseOut, float weight,
     fastRenormalizeQuaternionBatch(poseOut, numTransforms);
 }
 }   // namespace f4m_141871570
-
-// @f4 0x1418717a0
-// hkMatrixDecompositionImpl<float>::decompose4x4ColTransform   hkmatrixdecomposition.inl:11
-namespace f4m_1418717b0 {
-extern void hkMatrixDecompositionImpl_decomposeMatrix(uint64_t, uint64_t);
-extern void hkMatrix4f_set4x4ColumnMajor(uint64_t, uint64_t);
-
-void hkMatrixDecompositionImpl_decompose4x4ColTransform(uint64_t argument1,uint64_t argument2)
-{
-  uint8_t buffer48 [64];
-
-  hkMatrix4f_set4x4ColumnMajor((uint64_t)(buffer48), (uint64_t)(argument1));
-  hkMatrixDecompositionImpl_decomposeMatrix((uint64_t)(buffer48), (uint64_t)(argument2));
-  return;
-}
-}   // namespace f4m_1418717b0

@@ -229,63 +229,6 @@ void* hkVersionPatchManager_applyPatchesDebug(Object* apArg1, void* apArg2, void
 }
 }   // namespace f4m_1417f5f50
 
-// @f4 0x1417f5f80
-// hkVersionPatchManager::getUid   hkversionpatchmanager.cpp:219
-namespace f4m_1417f5f90 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void hkVersionPatchManager_UidFromClassVersion_get(void*);
-
-void hkVersionPatchManager_getUid(Object* apArg1)
-{
-    hkVersionPatchManager_UidFromClassVersion_get(apArg1->m10);
-}
-}   // namespace f4m_1417f5f90
-
-// @f4 0x1417f5f90
-// hkVersionPatchManager::getClassName   hkversionpatchmanager.cpp:224
-namespace f4m_1417f5fa0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void hkVersionPatchManager_UidFromClassVersion_getName(void*);
-
-void hkVersionPatchManager_getClassName(Object* apArg1)
-{
-    hkVersionPatchManager_UidFromClassVersion_getName(apArg1->m10);
-}
-}   // namespace f4m_1417f5fa0
-
-// @f4 0x1417f5fa0
-// hkVersionPatchManager::getClassVersion   hkversionpatchmanager.cpp:229
-namespace f4m_1417f5fb0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
-
-void hkVersionPatchManager_getClassVersion(Object* apArg1)
-{
-    hkVersionPatchManager_UidFromClassVersion_getVersion(apArg1->m10);
-}
-}   // namespace f4m_1417f5fb0
-
 // @f4 0x1417f6140
 // hkVersionPatchManager::clearProductPatches   hkversionpatchmanager.cpp:191
 namespace f4m_1417f6150 {
@@ -479,31 +422,6 @@ hkUint64 hkVersionPatchManager::UidFromClassVersion::get(const char* name, int v
     return (hkUint64(ver) << 32) | unsigned(idx);
 }
 }   // namespace f4m_1417f6390
-
-// @f4 0x1417f6420
-// hkVersionPatchManager::UidFromClassVersion::getName   hkversionpatchmanager.cpp:148
-namespace f4m_1417f6430 {
-struct TableHolder_1417f6430
-{
-    uint64_t unk00;      
-    uint64_t unk08;      
-    uint64_t unk10;      
-    void** items;        
-};
-
-void* hkVersionPatchManager_UidFromClassVersion_getName(TableHolder_1417f6430* holder, int index)
-{
-    return holder->items[index];
-}
-}   // namespace f4m_1417f6430
-
-// @f4 0x1417f6440
-// hkVersionPatchManager::UidFromClassVersion::getVersion   hkversionpatchmanager.cpp:154
-namespace f4m_1417f6450 {
-class hkVersionPatchManager { public: class UidFromClassVersion { public: int getVersion(unsigned __int64 uid) const; }; };
-// src: PC_PDB_2019 0x1417f6450
-int hkVersionPatchManager::UidFromClassVersion::getVersion(unsigned __int64 uid) const { return static_cast<int>(uid >> 32); }
-}   // namespace f4m_1417f6450
 
 // @f4 0x1417f6450
 // hkVersionPatchManager::UidFromClassVersion::cache   hkversionpatchmanager.cpp:159
@@ -1055,45 +973,6 @@ struct hkArray_1417f8120 {
 template struct hkArray_1417f8120<Elem_1417f8120>;
 }   // namespace f4m_1417f8120
 
-// @f4 0x1417f81d0
-// hkArray<`anonymous namespace'::ClassVersion,hkContainerHeapAllocator>::~hkArray<`anonymous namespace'::ClassVersion,hkContainerHeapAllocator>   hkarray.inl:533
-namespace f4m_1417f81e0 {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417f81e0)
-
-struct hkMemoryAllocator_1417f81e0 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem_1417f81e0 {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArray_1417f81e0 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator_1417f81e0*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray_1417f81e0<Elem_1417f81e0>;
-}   // namespace f4m_1417f81e0
-
 // @f4 0x1417f8440
 // hkSerializeMultiMap<int,int,hkPointerMap<int,int,hkContainerHeapAllocator> >::~hkSerializeMultiMap<int,int,hkPointerMap<int,int,hkContainerHeapAllocator> >
 namespace f4m_1417f8450 {
@@ -1323,112 +1202,6 @@ hkObj* target_1417f8970(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_1417f8970
 
-// @f4 0x1417f8a20
-// hkArrayBase<`anonymous namespace'::ClassVersion>::_clearAndDeallocate   hkarray.inl:169
-namespace f4m_1417f8a30 {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1417f8a30)
-
-struct hkMemoryAllocator_1417f8a30 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem_1417f8a30 {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArrayBase_1417f8a30 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator_1417f8a30& a) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase_1417f8a30<Elem_1417f8a30>;
-}   // namespace f4m_1417f8a30
-
-// @f4 0x1417f8e80
-// hkArrayBase<`anonymous namespace'::ClassVersion>::_reserveExactly   hkarray.inl:65
-namespace f4m_1417f8e90 {
-struct HashSlot_1417f2490;
-struct HashTable_1417f2490;
-
-struct HashSlot_1417f8e90
-{
-    uint32_t value;
-};
-
-struct HashTable_1417f8e90
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
-};
-void hkArrayUtil_reserve(HashSlot_1417f2490*,void*,HashTable_1417f2490*,int,int);
-
-HashSlot_1417f8e90* hkArrayBase_reserveExactly(HashTable_1417f8e90* table, HashSlot_1417f8e90* slot, void* key, int capacity)
-{
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-        hkArrayUtil_reserve((HashSlot_1417f2490*)slot, key, (HashTable_1417f2490*)table, capacity, 0x10);
-    else
-        slot->value = 0;
-    return slot;
-}
-}   // namespace f4m_1417f8e90
-
-// @f4 0x1417f90e0
-// hkArray<`anonymous namespace'::ClassVersion,hkContainerHeapAllocator>::clearAndDeallocate   hkarray.h:343
-namespace f4m_1417f90f0 {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417f90f0)
-
-struct hkMemoryAllocator_1417f90f0 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem_1417f90f0 {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArray_1417f90f0 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator_1417f90f0*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray_1417f90f0<Elem_1417f90f0>;
-}   // namespace f4m_1417f90f0
-
 // @f4 0x1417f9780
 // HeapArray<UidItem>::insert   hkversionpatchmanager.cpp:554
 namespace f4m_1417f9790 {
@@ -1528,33 +1301,6 @@ void HeapArray<UidItem>::insert(const UidItem& e)
 	m_elems.pushBack(e);
 }
 }   // namespace f4m_1417f9790
-
-// @f4 0x1417f9c00
-// hkArray<`anonymous namespace'::ClassVersion,hkContainerHeapAllocator>::reserveExactly   hkarray.h:347
-namespace f4m_1417f9c10 {
-struct Source_1417f9c10
-{
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t count;   
-};
-
-extern const char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserve(void* dest, const char* format, Source_1417f9c10* source, int index, int size);
-
-uint32_t* hkArray_reserveExactly(Source_1417f9c10* source, uint32_t* dest, int index)
-{
-    if ((int)(source->count & 0x3fffffff) < index)
-    {
-        hkArrayUtil_reserve(dest, hkContainerHeapAllocator_s_alloc, source, index, 0x10);
-        return dest;
-    }
-
-    *dest = 0;
-    return dest;
-}
-}   // namespace f4m_1417f9c10
 
 // @f4 0x1417f9e10
 // HeapArray<UidItem>::top   hkversionpatchmanager.cpp:566

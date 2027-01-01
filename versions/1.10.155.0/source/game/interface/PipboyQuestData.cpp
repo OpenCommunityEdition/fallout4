@@ -1,12 +1,43 @@
+#include "bscore/bstevent.h"
+#include "bscore/bsthashmap.h"
+#include "game/interface/pipboyarray.h"
+#include "game/interface/pipboydatagroup.h"
+#include "game/interface/pipboyquestdata.h"
 #include "game/interface/pipboyquestdata.local.h"
+#include "game/interface/pipboythrottlemanager.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
+#include "shared/tesforms/character/tesquest.h"
+
+namespace PlayerCharacterQuestEvent { void UnregisterSink(BSTEventSink<Event> *); }
+namespace TESQuestEvent { void UnregisterSink(BSTEventSink<Event> *); }
 
 namespace nsQuestMenuUtils {
 
-GetQuestTargetInfoFunctor::GetQuestTargetInfoFunctor(QuestTargetArray &arActiveTargets) : rActiveTargets(arActiveTargets), bFound(false), iFormId(0) {}
+GetQuestTargetInfoFunctor::GetQuestTargetInfoFunctor(QuestTargetArray &arActiveTargets) : rActiveTargets(arActiveTargets), bFound(false),
+                                                     iFormId(0) {}
+
+bool GetQuestTargetInfoFunctor::HasFoundFormId() {
+    return bFound;
+}
 
 int GetQuestTargetInfoFunctor::GetFormID() {
     return iFormId;
 }
 
 }  // namespace nsQuestMenuUtils
+
+PipboyQuestData::PipboyQuestData(PipboyThrottleManager &arThrottleManager, PipboyArray &arQuestArray) : PipboyDataGroup(arThrottleManager,
+                                 arQuestArray), uiSortIndex(0), rQuestArray(arQuestArray) {}
+
+void PipboyQuestData::DoClearSink() {
+    PlayerCharacterQuestEvent::UnregisterSink(this);
+    TESQuestEvent::UnregisterSink(this);
+}
+
+TESQuest *PipboyQuestData::GetQuestFromInfo(unsigned int auiFormID) {
+    TESForm *pFormByNumericID = TESForm::GetFormByNumericID(auiFormID);
+    if (pFormByNumericID && pFormByNumericID->GetFormTypeAsChar() == 80)
+        return static_cast<TESQuest *>(pFormByNumericID);
+    return 0;
+}

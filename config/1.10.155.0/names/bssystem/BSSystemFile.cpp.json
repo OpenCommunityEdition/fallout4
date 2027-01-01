@@ -1,8 +1,6 @@
 {
 "3": {
 "??_7BSSystemFileAsyncFunctor@f4m_141b472f0@@6B@": "??_7BSSystemFileAsyncFunctor@@6B@",
-"?BSSystemFile_SetErrorCallback@f4m_141b46fb0@@YAXPEAX@Z": "?SetErrorCallback@BSSystemFile@@SAXP6A_NPEBDW4FileOperation@1@H@Z@Z",
-"?BSSystemFile_spErrorCallback@f4m_141b46fb0@@3PEAXEA": "?spErrorCallback@BSSystemFile@@0P6A_NPEBDW4FileOperation@1@H@ZEA",
 "?DAT_1438cc980@f4m_141b472f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141b472f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

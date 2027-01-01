@@ -3,25 +3,31 @@
 struct __declspec(dllexport) hkbConstraintSetup;
 struct __declspec(dllexport) hkbAttachmentInstance;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hkbPhysicsInterface;
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/attachment/hkbattachmentinstance.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hkbGeneratorOutput * hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator>::LoadCast<hkbGeneratorOutput *>(unsigned __int64);
 template void hkArrayUtil::constructWithCopy<hkbAttachmentInstance *>(hkbAttachmentInstance **, int, hkbAttachmentInstance *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbAttachmentInstance *>(hkbAttachmentInstance **, int, hkTrait::TraitBool<1>);
@@ -46,8 +52,3 @@ template int hkArrayBase<hkbAttachmentInstance *>::indexOf(hkbAttachmentInstance
 template void hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>::pushBack(hkbAttachmentInstance *const &);
 template void hkArrayBase<hkbAttachmentInstance *>::removeAtAndCopy(int);
 template hkBool hkLocalArray<hkbAttachmentInstance *>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

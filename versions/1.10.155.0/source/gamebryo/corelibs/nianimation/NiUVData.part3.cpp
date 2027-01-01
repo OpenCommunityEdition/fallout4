@@ -395,50 +395,6 @@ bool NiUVData::IsEqual(NiObject* pkObject)
 }
 }   // namespace f4m_141c47440
 
-// @f4 0x141c476c0
-// NiUVData::NiUVData   niuvdata.cpp:24
-namespace f4m_141c476d0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned int u10;
-	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned __int64 u60;
-};
-extern void* DAT_142e24188[];
-void NiObject_ctor(Object* apThis);
-
-Object* NiUVData_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e24188;
-	apThis->u5c = 0x3f800000;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	apThis->u60 = 0x3f800000;
-	return apThis;
-}
-}   // namespace f4m_141c476d0
-
 // @f4 0x141c47720
 // NiUVData::~NiUVData   niuvdata.cpp:51
 namespace f4m_141c47730 {
@@ -825,30 +781,6 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float arg2, fl
     }
 }
 }   // namespace f4m_141c47af0
-
-// @f4 0x141c47c00
-// NiUVData::`scalar deleting destructor'
-namespace f4m_141c47c10 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiUVData_dtor(void*, int);
-
-void* NiUVData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiUVData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c47c10
 
 // @f4 0x142af1d20
 // `dynamic initializer for 'NiUVData::ms_RTTI''   niuvdata.cpp:20

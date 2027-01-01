@@ -4,75 +4,6 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x140c47d80
-// PipboyWorkshopData::PipboyWorkshopData   pipboyworkshopdata.cpp:41
-namespace f4m_140c47d90 {
-// addr: 0x140c47d90
-// src: RTTI, PC_PDB_2019 0x140c47d90 (PipboyWorkshopData constructor; member names from the class layout
-// of the same build, the three tables are named by address)
-
-class PipboyThrottleManager;
-class PipboyValue;
-
-extern void* DAT_142d2cba8[];   // table for the PipboyDataGroup part
-extern void* DAT_142d2cbd0[];   // table for the actor value event sink part
-extern void* DAT_142d2cbe8[];   // table for the workshop mode event sink part
-extern char DAT_143786198[];
-extern char DAT_14378619c[];
-extern char DAT_1437861a0[];
-
-struct HashMap_140c47d90
-{
-    uint8_t pad00[0xc];
-    uint32_t uiSize;        // 0C
-    uint32_t uiFree;        // 10
-    uint32_t uiGood;        // 14
-    void* pEntrySentinel;   // 18
-    uint8_t pad20[0x8];
-    void* pEntries;         // 28
-
-    void SetEmpty(void* apSentinel) throw()
-    {
-        uiSize = 0;
-        uiFree = 0;
-        uiGood = 0;
-        pEntrySentinel = apSentinel;
-        pEntries = 0;
-    }
-};
-
-struct PipboyWorkshopData_140c47d90;
-
-void PipboyDataGroup_ctor(PipboyWorkshopData_140c47d90* apThis, PipboyThrottleManager& arThrottleManager, PipboyValue& arValue);
-
-struct PipboyWorkshopData_140c47d90
-{
-    void** vtblDataGroup;                      // 00
-    uint8_t pad08[0x90];
-    void** vtblActorValueSink;                 // 98
-    void** vtblWorkshopModeSink;               // A0
-    PipboyValue* rWorkshopArray;               // A8
-    HashMap_140c47d90 WorkshopMap;             // B0
-    HashMap_140c47d90 RatingUpdateFunctions;   // E0
-    HashMap_140c47d90 GetValueFunctions;       // 110
-
-    PipboyWorkshopData_140c47d90* PipboyWorkshopData_ctor(PipboyThrottleManager& arThrottleManager, PipboyValue& arWorkshopArray);
-};
-
-PipboyWorkshopData_140c47d90* PipboyWorkshopData_140c47d90::PipboyWorkshopData_ctor(PipboyThrottleManager& arThrottleManager, PipboyValue& arWorkshopArray)
-{
-    PipboyDataGroup_ctor(this, arThrottleManager, arWorkshopArray);
-    rWorkshopArray = &arWorkshopArray;
-    vtblDataGroup = DAT_142d2cba8;
-    vtblActorValueSink = DAT_142d2cbd0;
-    vtblWorkshopModeSink = DAT_142d2cbe8;
-    WorkshopMap.SetEmpty(DAT_143786198);
-    RatingUpdateFunctions.SetEmpty(DAT_14378619c);
-    GetValueFunctions.SetEmpty(DAT_1437861a0);
-    return this;
-}
-}   // namespace f4m_140c47d90
-
 // @f4 0x140c48720
 // PipboyWorkshopData::DoClearData   pipboyworkshopdata.cpp:47
 namespace f4m_140c48730 {
@@ -401,20 +332,6 @@ void PipboyWorkshopData_UpdateWorkshopRatings(PropertyUpdater* updater, PipboyOb
 }
 }   // namespace f4m_140c48ed0
 
-// @f4 0x140c496a0
-// <lambda_78f199e7d859fbbc98e0b56ded045016>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c496b0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_78f199e7_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c496b0
-
 // @f4 0x140c497a0
 // <lambda_c4c56977de5e98c5804f26d31156c927>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c497b0 {
@@ -428,37 +345,6 @@ bool lambda_c4c56977_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c497b0
-
-// @f4 0x140c49830
-// <lambda_191ec8a0dd0b9561028cba1beea19bb2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c49840 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_191ec8a0_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c49840
-
-// @f4 0x140c49850
-// <lambda_191ec8a0dd0b9561028cba1beea19bb2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c49860 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_191ec8a0(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c49860
 
 // @f4 0x140c49950
 // <lambda_14c2fbea0957bfac1719ac443360b0d2>::operator()   bsqueuedresourcecollection.h:251
@@ -487,33 +373,6 @@ bool lambda_14c2fbea_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140c49960
-
-// @f4 0x140c4a570
-// PipboyWorkshopData::`scalar deleting destructor'
-namespace f4m_140c4a580 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class PipboyWorkshopData;
-
-void PipboyWorkshopData_dtor(PipboyWorkshopData* object);  // PipboyWorkshopData's destructor
-
-// src: RTTI (slot 0 of PipboyWorkshopData's vtable, .?AVPipboyWorkshopData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PipboyWorkshopData* object, unsigned int flags)
-{
-    PipboyWorkshopData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c4a580
 
 // @f4 0x142a93b30
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -671,87 +530,6 @@ void InitializeWorkshopDataFixedString()
     atexit_f(destroy_WorkshopDataListKeySC);
 }
 }   // namespace f4m_142a93cd0
-
-// @f4 0x142a93d40
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a93d50 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a93d50
-
-// @f4 0x142a93d60
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a93d70 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a93d70
-
-// @f4 0x142a93d80
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a93d90 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a93d90
-
-// @f4 0x142a93da0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a93db0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a93db0
-
-// @f4 0x142a93dc0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a93dd0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69df4;
-extern float DAT_145a69df8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a69df4 = fBS2HkScaleSC_f;
-	DAT_145a69df8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a93dd0
-
-// @f4 0x142a93df0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a93e00 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69de4;
-extern float DAT_145a69de8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a69de4 = fHk2BSScaleSC;
-	DAT_145a69de8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a93e00
 
 // @f4 0x142bd4510
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

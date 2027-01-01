@@ -8,40 +8,6 @@
 #include <stddef.h>
 #include "NiObject.h"
 
-// @f4 0x141bdffa0
-// NiCollisionData::CopyMembers   nicollisiondata.cpp:715
-namespace f4m_141bdffb0 {
-uint64_t NiCollisionObject_CopyMembers();
-class DispatchInterface141bdffb0_2d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t NiCollisionData_SetModelSpaceABV(uint64_t, uint64_t);
-
-uint64_t NiCollisionData_CopyMembers(uint64_t arg1, uint64_t arg2)
-{
-    NiCollisionObject_CopyMembers();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x30);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x30) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x34);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x34) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    if (value6 == 0) {
-        return static_cast<uint64_t>(value4);
-    }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bdffb0_2d*>(value6)->Invoke();
-    const uint64_t callResult3 = NiCollisionData_SetModelSpaceABV(arg2, callResult2);
-    return callResult3;
-}
-}   // namespace f4m_141bdffb0
-
 // @f4 0x141bdfff0
 // NiCollisionData::LoadBinary   nicollisiondata.cpp:750
 namespace f4m_141be0000 {
@@ -329,76 +295,6 @@ struct CollisionView{const void* vptr;void* field8;void* field10;void* field18;v
 void CollisionView::NiCollisionData_dtor(){void* buffer=buffer60;vptr=DAT_142e1bd98;FreeBuffer(buffer);FreeBuffer(buffer68);if(first)first->Delete(1);if(second)second->Delete(1);if(third)third->Delete(1);third=0;NiCollisionObject_dtor();}
 }   // namespace f4m_141be03c0
 
-// @f4 0x141be04c0
-// NiCollisionData::DestroyWorldVertices   nicollisiondata.cpp:462
-namespace f4m_141be04d0 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct Cls_141be04d0 {
-    uint8_t unk00[0x60];
-    void* ptr60;
-    uint8_t unk68[8];
-    uint8_t b70;
-};
-
-extern "C" void NiCollisionData_DestroyWorldVertices(Cls_141be04d0* self)
-{
-    void* p = self->ptr60;
-    if (DAT_1438cce00 != 2U) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, p, false);
-    self->ptr60 = nullptr;
-    self->b70 = 0;
-}
-}   // namespace f4m_141be04d0
-
-// @f4 0x141be0540
-// NiCollisionData::DestroyWorldNormals   nicollisiondata.cpp:479
-namespace f4m_141be0550 {
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-void MemoryManager_Deallocate(__int64, __int64, int);
-void MemoryManager_UpdateInitState(__int64, __int64);
-
-// NiCollisionData  // src: PDB 1.10.155
-struct NiCollisionData
-{
-    char base[0x18];
-    float m_kLocalVelocity[3];
-    float m_kWorldVelocity[3];
-    int m_ePropagationMode;
-    int m_eCollisionMode;
-    void* m_pkModelABV;
-    void* m_pkWorldABV;
-    void* m_pkOBBRoot;
-    void* m_pfnCollideCallback;
-    void* m_pvCollideCallbackData;
-    void* m_pkWorldVertex;
-    void* m_pkWorldNormal;
-    bool m_bWorldVerticesNeedUpdate;
-    bool m_bWorldNormalsNeedUpdate;
-    unsigned short m_usNumVertices;
-    unsigned short m_usNumTriangles;
-    bool m_bAuxCallbacks;
-};
-
-// NiCollisionData::DestroyWorldNormals  // src: PDB 1.10.155
-void NiCollisionData_DestroyWorldNormals(NiCollisionData* self)
-{
-    void* worldNormal = self->m_pkWorldNormal;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState((__int64)DAT_1438cc980, (__int64)&DAT_1438cce00);
-    MemoryManager_Deallocate((__int64)DAT_1438cc980, (__int64)worldNormal, 0);
-    self->m_pkWorldNormal = nullptr;
-    self->m_bWorldNormalsNeedUpdate = false;
-}
-}   // namespace f4m_141be0550
-
 // @f4 0x141be05a0
 // NiCollisionData::Initialize   nicollisiondata.cpp:486
 namespace f4m_141be05b0 {
@@ -433,54 +329,6 @@ extern "C" void NiCollisionData_Initialize(Cls_141be05b0* self, Param_141be05b0*
     }
 }
 }   // namespace f4m_141be05b0
-
-// @f4 0x141be05f0
-// NiCollisionData::Convert   nicollisiondata.cpp:515
-namespace f4m_141be0600 {
-struct BoundingVolume;
-
-struct NiCollisionData
-{
-    uint8_t collisionObjectState[0x30];
-    uint32_t propagationMode;
-    uint32_t collisionMode;
-    BoundingVolume* volume;
-
-    void NiCollisionData_Convert(uint32_t version);
-
-    void ConvertMode(uint32_t mode)
-    {
-        BoundingVolume* bounds = volume;
-        propagationMode = mode;
-        collisionMode = bounds ? 2 : 0;
-    }
-};
-
-void NiCollisionData::NiCollisionData_Convert(uint32_t version)
-{
-    if (version < 0x0a000106)
-    {
-        switch (propagationMode)
-        {
-        case 0:
-            ConvertMode(3);
-            return;
-        case 1:
-            propagationMode = 3;
-            return;
-        case 2:
-            ConvertMode(0);
-            return;
-        case 3:
-            ConvertMode(2);
-            return;
-        case 4:
-            propagationMode = 2;
-            return;
-        }
-    }
-}
-}   // namespace f4m_141be0600
 
 // @f4 0x141be0710
 // NiCollisionData::FindCollisionProcessing   nicollisiondata.cpp:338
@@ -930,35 +778,6 @@ void* ScalarDeletingDestructor(NiCollisionData* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_141be1100
-
-// @f4 0x141be1180
-// NiCollisionData::GetVelocity   nicollisiondata.h:57
-namespace f4m_141be1190 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-struct Float3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct Object
-{
-    Float3 NiCollisionData_GetVelocity();
-};
-
-Float3 Object::NiCollisionData_GetVelocity()
-{
-    Float3 result;
-    result.x = NiPoint3_ZERO;
-    result.y = DAT_145c08da4;
-    result.z = DAT_145c08da8;
-    return result;
-}
-}   // namespace f4m_141be1190
 
 // @f4 0x142af0710
 // `dynamic initializer for 'NiCollisionData::ms_RTTI''   nicollisiondata.cpp:25

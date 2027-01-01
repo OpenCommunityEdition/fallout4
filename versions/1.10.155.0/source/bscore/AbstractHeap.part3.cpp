@@ -65,39 +65,6 @@ Heap_141b1e110* AbstractHeap_ctor(Heap_141b1e110* self, uint64_t arg48, uint64_t
 }
 }   // namespace f4m_141b1e110
 
-// @f4 0x141b1e1d0
-// AbstractHeap::~AbstractHeap   abstractheap.cpp:66
-namespace f4m_141b1e1e0 {
-uint64_t IMemoryHeap_dtor(uint64_t);
-
-extern unsigned char DAT_142e0b498[];
-
-uint64_t AbstractHeap_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(DAT_142e0b498);
-    DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((arg1 + 8)));
-    return IMemoryHeap_dtor(arg1);
-}
-}   // namespace f4m_141b1e1e0
-
-// @f4 0x141b1e210
-// AbstractHeap::GetName   abstractheap.cpp:71
-namespace f4m_141b1e220 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* AbstractHeap_GetName(UnkObject* self) {
-    return self->unk30;
-}
-}   // namespace f4m_141b1e220
-
 // @f4 0x141b1e220
 // AbstractHeap::GetHeapStats   abstractheap.cpp:1056
 namespace f4m_141b1e230 {
@@ -232,33 +199,6 @@ void AbstractHeap_GetMemoryStats(const Heap_141b1e3b0* heap, Stats_141b1e3b0* st
     stats->inUse = heap->capacity - heap->freeSize;
 }
 }   // namespace f4m_141b1e3b0
-
-// @f4 0x141b1e3e0
-// AbstractHeap::ShouldTrySmallBlockPools   abstractheap.cpp:1146
-namespace f4m_141b1e3f0 {
-class MemoryHeap;
-
-bool AbstractHeap_ShouldTrySmallBlockPools(const MemoryHeap*)
-{
-    return true;
-}
-}   // namespace f4m_141b1e3f0
-
-// @f4 0x141b1e3f0
-// AbstractHeap::GetPageSize   abstractheap.cpp:76
-namespace f4m_141b1e400 {
-struct Object_141b1e400
-{
-    uint8_t unk00[0x40];
-    uint32_t value; // 0x40
-};
-
-// Returns the 32-bit field at offset 0x40.
-uint32_t AbstractHeap_GetPageSize(const Object_141b1e400* object)
-{
-    return object->value;
-}
-}   // namespace f4m_141b1e400
 
 // @f4 0x141b1e400
 // AbstractHeap::InitHeap   abstractheap.cpp:96
@@ -430,48 +370,6 @@ void AbstractHeap::BaseFree(void * apPointer)
     return;
 }
 }   // namespace f4m_141b1ee20
-
-// @f4 0x141b1eea0
-// AbstractHeap::CreateMorePages   abstractheap.cpp:81
-namespace f4m_141b1eeb0 {
-class AbstractHeap;
-
-int AbstractHeap_CreateMorePages(const AbstractHeap*)
-{
-    return 0;
-}
-}   // namespace f4m_141b1eeb0
-
-// @f4 0x141b1eeb0
-// AbstractHeap::CleanExtraPages   abstractheap.cpp:86
-namespace f4m_141b1eec0 {
-class AbstractHeap;
-
-int AbstractHeap_CleanExtraPages(const AbstractHeap*)
-{
-    return 0;
-}
-}   // namespace f4m_141b1eec0
-
-// @f4 0x141b1eec0
-// AbstractHeap::DecommitPages   abstractheap.cpp:90
-namespace f4m_141b1eed0 {
-class AbstractHeap;
-
-void AbstractHeap_DecommitPages(AbstractHeap*)
-{
-}
-}   // namespace f4m_141b1eed0
-
-// @f4 0x141b1eed0
-// AbstractHeap::CommitPages   abstractheap.cpp:92
-namespace f4m_141b1eee0 {
-class MemoryHeap;
-
-void AbstractHeap_CommitPages(MemoryHeap*)
-{
-}
-}   // namespace f4m_141b1eee0
 
 // @f4 0x141b1eee0
 // AbstractHeap::MergeFreeBlocks   abstractheap.cpp:644
@@ -824,90 +722,3 @@ unsigned long AbstractHeap_GetLargeFreeTreeForSize(unsigned long long size)
     return index;
 }
 }   // namespace f4m_141b1f3e0
-
-// @f4 0x141b1f3f0
-// AbstractHeap::AllocateAlignImpl   abstractheap.cpp:141
-namespace f4m_141b1f400 {
-// Allocates an aligned block from the heap.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (IMemoryStore, IMemoryHeap); slots 00-09 after CommonLibF4 MemoryManager.h
-class IMemoryHeap
-{
-public:
-    virtual ~IMemoryHeap();
-    virtual size_t Size(const void* block) const;
-    virtual void GetMemoryStats(void* stats);
-    virtual bool ContainsBlockImpl(const void* block) const;
-    virtual void* AllocateAlignImpl(size_t size, uint32_t alignment);
-    virtual void DeallocateAlignImpl(void*& block);
-    virtual void* TryAllocateImpl(size_t size, uint32_t alignment);
-    virtual const char* GetName() const;
-    virtual void* Allocate(size_t size, uint32_t alignment);
-    virtual void Deallocate(void* memory, uint32_t);
-};
-
-// src: RTTI (AbstractHeap)
-class AbstractHeap : public IMemoryHeap
-{
-public:
-    void* AbstractHeap_AllocateAlignImpl(size_t size, uint32_t alignment);   // AbstractHeap's AllocateAlignImpl (slot 04)
-    void* AbstractHeap_BaseAllocate(size_t size, size_t alignment, bool);   // the heap's own allocation
-};
-
-void* AbstractHeap::AbstractHeap_AllocateAlignImpl(size_t size, uint32_t alignment)
-{
-    return AbstractHeap_BaseAllocate(size, alignment, true);
-}
-}   // namespace f4m_141b1f400
-
-// @f4 0x141b1f410
-// AbstractHeap::TryAllocateImpl   abstractheap.cpp:152
-namespace f4m_141b1f420 {
-void* AbstractHeap_BaseAllocate(void* heap, void* memory, unsigned long long size, bool flag);
-
-// src: reasoned; AbstractHeap_BaseAllocate with the 32-bit size widened and the flag clear. Name unknown.
-void* AbstractHeap_TryAllocateImpl(void* heap, void* memory, unsigned int size)
-{
-    return AbstractHeap_BaseAllocate(heap, memory, size, false);
-}
-}   // namespace f4m_141b1f420
-
-// @f4 0x141b1f420
-// AbstractHeap::`scalar deleting destructor'
-namespace f4m_141b1f430 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e0b498[];
-extern unsigned char DAT_1438cc980[];
-extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* IMemoryHeap_dtor(void*);
-
-void* AbstractHeap_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e0b498;
-    DeleteCriticalSection(&apArg1->m8);
-    IMemoryHeap_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b1f430

@@ -49,40 +49,6 @@ void* hclGatherAllVerticesOperator_ctor(Object* apArg1)
 }
 }   // namespace f4m_141e25d50
 
-// @f4 0x141e25dc0
-// hclGatherAllVerticesOperator::spuElfsSupported   hclgatherallverticesoperatorcpu.cpp:288
-namespace f4m_141e25dd0 {
-class hclGatherAllVerticesOperator;
-
-unsigned int hclGatherAllVerticesOperator_spuElfsSupported(const hclGatherAllVerticesOperator*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141e25dd0
-
-// @f4 0x141e25dd0
-// hclGatherAllVerticesOperator::spuSupported   hclgatherallverticesoperatorcpu.cpp:56
-namespace f4m_141e25de0 {
-// A one-byte result returned through memory.
-struct Result_141e25de0
-{
-    Result_141e25de0(uint8_t value) : value(value) {}
-
-    uint8_t value;
-};
-
-struct Object_141e25de0
-{
-    Result_141e25de0 hclGatherAllVerticesOperator_spuSupported();
-};
-
-// Always returns 1.
-Result_141e25de0 Object_141e25de0::hclGatherAllVerticesOperator_spuSupported()
-{
-    return Result_141e25de0(1);
-}
-}   // namespace f4m_141e25de0
-
 // @f4 0x141e25de0
 // hclGatherAllVerticesOperator::getBufferUsage   hclgatherallverticesoperatorcpu.cpp:254
 namespace f4m_141e25df0 {
@@ -121,17 +87,6 @@ extern "C" void hclGatherAllVerticesOperator_getBufferUsage(Cls_141e25df0* self,
     } while (i < self->unk28);
 }
 }   // namespace f4m_141e25df0
-
-// @f4 0x141e25ea0
-// hclGatherAllVerticesOperator::getTransformSetUsage   hclgatherallverticesoperatorcpu.cpp:283
-namespace f4m_141e25eb0 {
-class hclGatherAllVerticesOperator;
-
-// src: RTTI (slot 8 of hclGatherAllVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclGatherAllVerticesOperator_getTransformSetUsage(hclGatherAllVerticesOperator* object)
-{
-}
-}   // namespace f4m_141e25eb0
 
 // @f4 0x141e25eb0
 // hclGatherAllVerticesOperator::executeCpu   hclgatherallverticesoperatorcpu.cpp:26

@@ -1,28 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8c90
-// hkSimplePropertyValue::staticClass   hksimplepropertyreflection.cpp:114
-namespace f4m_141de8ca0 {
-extern unsigned char hkSimplePropertyValueClass_f[];
-
-void* hkSimplePropertyValue_staticClass()
-{
-    return hkSimplePropertyValueClass_f;
-}
-}   // namespace f4m_141de8ca0
-
-// @f4 0x141de8ca0
-// hkSimpleProperty::staticClass   hksimplepropertyreflection.cpp:63
-namespace f4m_141de8cb0 {
-extern unsigned char hkSimplePropertyClass_f[];
-
-void* hkSimpleProperty_staticClass()
-{
-    return hkSimplePropertyClass_f;
-}
-}   // namespace f4m_141de8cb0
-
 // @f4 0x141de8cb0
 // finishLoadedObjecthkSimpleProperty   hksimplepropertyreflection.cpp:70
 namespace f4m_141de8cc0 {

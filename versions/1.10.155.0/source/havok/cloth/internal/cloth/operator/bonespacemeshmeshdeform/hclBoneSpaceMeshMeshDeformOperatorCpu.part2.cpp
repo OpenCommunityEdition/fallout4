@@ -96,86 +96,6 @@ hclBoneSpaceMeshMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator(uint32_t 
 }
 }   // namespace f4m_141f7eec0
 
-// @f4 0x141f7ef80
-// hclBoneSpaceMeshMeshDeformOperator::~hclBoneSpaceMeshMeshDeformOperator   hclbonespacemeshmeshdeformoperatorcpu.cpp:20
-namespace f4m_141f7ef90 {
-extern const void* DAT_142e85c38[];
-extern const void* DAT_142e858f8[];
-extern const void* DAT_142c4a7c0[];
-
-struct HavokAllocator
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* block, uint32_t size);
-};
-
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
-
-struct OperatorName
-{
-    const char* text;
-};
-
-struct DeformMapping
-{
-    void* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
-};
-
-void hkStringPtr_dtor(OperatorName* name);
-void hclBoneSpaceDeformer_dtor(DeformMapping* mapping);
-
-struct VertexIndexArray
-{
-    uint16_t* indices;
-    int32_t count;
-    int32_t capacityAndFlags;
-
-    void ClearAndFree()
-    {
-        int32_t capacity = capacityAndFlags;
-        count = 0;
-        if (capacity >= 0)
-        {
-            HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-            allocator->Free(indices, (capacity & 0x3fffffff) * sizeof(uint16_t));
-        }
-        indices = 0;
-        capacityAndFlags = INT32_MIN;
-    }
-};
-
-struct BoneSpaceMeshDeformOperator
-{
-    const void** dispatch;
-    uint32_t referenceState;
-    uint32_t operatorFlags;
-    OperatorName name;
-    void* inputs;
-    void* outputs;
-    uint32_t meshIndex;
-    uint32_t bufferIndex;
-    VertexIndexArray vertices;
-    DeformMapping mapping;
-
-    void hclBoneSpaceMeshMeshDeformOperator_dtor();
-};
-
-void BoneSpaceMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator_dtor()
-{
-    dispatch = DAT_142e85c38;
-    hclBoneSpaceDeformer_dtor(&mapping);
-    vertices.ClearAndFree();
-    dispatch = DAT_142e858f8;
-    hkStringPtr_dtor(&name);
-    dispatch = DAT_142c4a7c0;
-}
-}   // namespace f4m_141f7ef90
-
 // @f4 0x141f7f010
 // hclBoneSpaceMeshMeshDeformOperator::spuSupported   hclbonespacemeshmeshdeformoperatorcpu.cpp:30
 namespace f4m_141f7f020 {
@@ -225,17 +145,6 @@ uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t
     return result;
 }
 }   // namespace f4m_141f7f020
-
-// @f4 0x141f7f060
-// hclBoneSpaceMeshMeshDeformOperator::getTransformSetUsage   hclbonespacemeshmeshdeformoperatorcpu.cpp:25
-namespace f4m_141f7f070 {
-class hclBoneSpaceMeshMeshDeformOperator;
-
-// src: RTTI (slot 8 of hclBoneSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void hclBoneSpaceMeshMeshDeformOperator_getTransformSetUsage(hclBoneSpaceMeshMeshDeformOperator* object)
-{
-}
-}   // namespace f4m_141f7f070
 
 // @f4 0x141f7f070
 // hclBoneSpaceMeshMeshDeformOperator::buildTriangleTransforms   hclbonespacemeshmeshdeformoperatorcpu.cpp:174

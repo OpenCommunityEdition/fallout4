@@ -49,80 +49,6 @@ void* CreateGuardedProperty_1428c6710(void* self, void* arg) {
 }
 }   // namespace f4m_1428c6710
 
-// @f4 0x1428c67e0
-// BSNiAlphaPropertyTestRefController::LoadBinary   bsnialphapropertytestrefcontroller.cpp:35
-namespace f4m_1428c67f0 {
-void NiFloatInterpController_LoadBinary();
-
-void BSNiAlphaPropertyTestRefController_LoadBinary(void)
-{
-    NiFloatInterpController_LoadBinary();
-    return;
-}
-}   // namespace f4m_1428c67f0
-
-// @f4 0x1428c67f0
-// BSNiAlphaPropertyTestRefController::LinkObject   bsnialphapropertytestrefcontroller.cpp:42
-namespace f4m_1428c6800 {
-// src: PC_PDB_2019 0x1428c6800
-class NiStream;
-
-// src: PC_PDB_2019 0x141c56430
-class NiFloatInterpController
-{
-public:
-    virtual void LinkObject(NiStream& arStream);
-};
-
-class BSNiAlphaPropertyTestRefController : public NiFloatInterpController
-{
-public:
-    virtual void LinkObject(NiStream& arStream);
-};
-
-// src: PC_PDB_2019 0x1428c6800
-void BSNiAlphaPropertyTestRefController::LinkObject(NiStream& arStream)
-{
-    NiFloatInterpController::LinkObject(arStream);
-}
-}   // namespace f4m_1428c6800
-
-// @f4 0x1428c6800
-// BSNiAlphaPropertyTestRefController::RegisterStreamables   bsnialphapropertytestrefcontroller.cpp:50
-namespace f4m_1428c6810 {
-void NiFloatInterpController_RegisterStreamables();
-
-void BSNiAlphaPropertyTestRefController_RegisterStreamables(void)
-{
-    NiFloatInterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_1428c6810
-
-// @f4 0x1428c6810
-// BSNiAlphaPropertyTestRefController::SaveBinary   bsnialphapropertytestrefcontroller.cpp:57
-namespace f4m_1428c6820 {
-void NiFloatInterpController_SaveBinary();
-
-void BSNiAlphaPropertyTestRefController_SaveBinary(void)
-{
-    NiFloatInterpController_SaveBinary();
-    return;
-}
-}   // namespace f4m_1428c6820
-
-// @f4 0x1428c6820
-// BSNiAlphaPropertyTestRefController::IsEqual   bsnialphapropertytestrefcontroller.cpp:65
-namespace f4m_1428c6830 {
-void NiFloatInterpController_IsEqual();
-
-void BSNiAlphaPropertyTestRefController_IsEqual(void)
-{
-    NiFloatInterpController_IsEqual();
-    return;
-}
-}   // namespace f4m_1428c6830
-
 // @f4 0x1428c6830
 // BSNiAlphaPropertyTestRefController::CreateObject   bsnialphapropertytestrefcontroller.cpp:22
 namespace f4m_1428c6840 {
@@ -177,23 +103,6 @@ namespace f4m_1428c68f0 {
 extern float NiInterpController_INVALID_TIME;extern float DAT_142c75d78;struct Target{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short field28;unsigned char value;};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct Controller{void* vtable;void* field08;unsigned short flags;unsigned short field12;unsigned field14;void* field18;void* field20;void* field28;float time;unsigned field34;Target* target;void* field40;Interpolator* interpolator;bool NiTimeController_DontDoUpdate(float);void BSNiAlphaPropertyTestRefController_Update(float&);};void Controller::BSNiAlphaPropertyTestRefController_Update(float& input){bool b=(flags&0x20)!=0;if((unsigned char)b&1)time=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(input)){if(!interpolator || !interpolator->AlwaysUpdate())return;}if(interpolator){float value;if(interpolator->Update(time,target,value)){if(target){float limit=255.0f;if(value>limit)value=limit;else if(!(value>=0))value=0;target->value=(unsigned char)value;}}}}
 }   // namespace f4m_1428c68f0
 
-// @f4 0x1428c6990
-// BSNiAlphaPropertyTestRefController::InterpTargetIsCorrectType   bsnialphapropertytestrefcontroller.cpp:113
-namespace f4m_1428c69a0 {
-struct TypeInfo { const char* name; TypeInfo* parent; };
-extern TypeInfo NiAlphaProperty_ms_RTTI;
-struct Object { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
-struct Controller { bool BSNiAlphaPropertyTestRefController_InterpTargetIsCorrectType(Object* object) const; };
-// Checks the object's runtime type and its ancestors.
-bool Controller::BSNiAlphaPropertyTestRefController_InterpTargetIsCorrectType(Object* object) const {
- if(object) {
-  TypeInfo* type=object->getType();
-  if(type) { do { if(type==&NiAlphaProperty_ms_RTTI) return true; type=type->parent; } while(type); }
- }
- return false;
-}
-}   // namespace f4m_1428c69a0
-
 // @f4 0x1428c69e0
 // BSNiAlphaPropertyTestRefController::GetTargetFloatValue   bsnialphapropertytestrefcontroller.cpp:120
 namespace f4m_1428c69f0 {
@@ -220,18 +129,6 @@ void BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController_GetT
     }
 }
 }   // namespace f4m_1428c69f0
-
-// @f4 0x1428c6a10
-// CreateNS_BSNiAlphaPropertyTestRefController::Create   bsnialphapropertytestrefcontroller.cpp:22
-namespace f4m_1428c6a20 {
-void BSNiAlphaPropertyTestRefController_CreateObject();
-
-void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
-{
-    BSNiAlphaPropertyTestRefController_CreateObject();
-    return;
-}
-}   // namespace f4m_1428c6a20
 
 // @f4 0x1428c6a80
 // BSNiAlphaPropertyTestRefController::`scalar deleting destructor'

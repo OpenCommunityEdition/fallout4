@@ -798,55 +798,6 @@ void RecordCollection::MovementAgentActorAvoider_LoadGame(Stream* input)
 }
 }   // namespace f4m_142544c20
 
-// @f4 0x1425453a0
-// `anonymous namespace'::FindAvoidInfoByNumericID   movementagentactoravoider.cpp:474
-namespace f4m_1425453b0 {
-struct Record_1425453b0
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-};
-bool FindAvoidInfoByNumericID_f(const Record_1425453b0* record, unsigned int expected)
-{
-    return record->unk2c == expected;
-}
-}   // namespace f4m_1425453b0
-
-// @f4 0x142545c00
-// Find<AvoidActorInfo,bool __cdecl(AvoidActorInfo const &,unsigned int),BSScrapArrayAllocator,unsigned int>   bstarrayalg.h:197
-namespace f4m_142545c10 {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t);
-
-uint32_t Find_f(int64_t argument1,uint32_t *argument2,uint32_t argument3,uintptr_t argument4)
-
-{
-  uint32_t value1;
-  char value2;
-  uint32_t value3;
-  
-  value1 = *(uint32_t *)(argument1 + 0x18);
-  value3 = 0xffffffff;
-  while ((argument3 < value1 && (value3 == 0xffffffff))) {
-    value2 = (char)(reinterpret_cast<StoredCallback1>(argument4)((uint64_t)((uint64_t)argument3 * 0x40 + *(int64_t *)(argument1 + 8)), (uint64_t)(*argument2)));
-    if (value2 != '\0') {
-      value3 = argument3;
-    }
-    argument3 = argument3 + 1;
-  }
-  return value3;
-}
-}   // namespace f4m_142545c10
-
 // @f4 0x142546110
 // BSScrapArray<AvoidActorInfo>::~BSScrapArray<AvoidActorInfo>
 namespace f4m_142546120 {
@@ -963,43 +914,6 @@ uint32_t Coll142546620::BSTArray_Add_3()
     return r;
 }
 }   // namespace f4m_142546620
-
-// @f4 0x142546670
-// BSTObjectArena<VelocityObstacle::ObstacleMovingSphere,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:176
-namespace f4m_142546680 {
-extern "C" void* BSTObjectArena_Reserve(void* self);
-
-struct Cls_142546680 {
-    uint8_t unk00[0x38];
-    uint32_t unk38;
-};
-
-struct Data_142546680 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-};
-
-extern "C" uint32_t BSTObjectArena_Add(Cls_142546680* self, Data_142546680* src)
-{
-    uint32_t* dst = static_cast<uint32_t*>(BSTObjectArena_Reserve(self));
-    if (dst != nullptr) {
-        dst[0] = src->unk00;
-        dst[1] = src->unk04;
-        dst[2] = src->unk08;
-        dst[3] = src->unk0c;
-        dst[4] = src->unk10;
-        std::atomic_signal_fence(std::memory_order_seq_cst);
-        dst[5] = src->unk14;
-        dst[6] = src->unk18;
-    }
-    return self->unk38 - 1;
-}
-}   // namespace f4m_142546680
 
 // @f4 0x1425467b0
 // BSTArray<AvoidActorInfo,BSScrapArrayAllocator>::ConstructDefaultItems   bstarray.inl:1313
@@ -1244,42 +1158,6 @@ void init_TypeString()
     atexit_f(destroy_TypeString);
 }
 }   // namespace f4m_142b3d800
-
-// @f4 0x142b3db50
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3db60 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3db60
-
-// @f4 0x142b3de10
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3de20 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3de20
-
-// @f4 0x142b3de30
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3de40 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3de40
 
 // @f4 0x142c03640
 // `dynamic atexit destructor for 'IMovementQueryActorAvoidance::TypeString''

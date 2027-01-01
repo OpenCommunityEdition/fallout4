@@ -5,46 +5,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14198b580
-// hkLocalFrame::getTransformToRoot   hklocalframe.cpp:13
-namespace f4m_14198b590 {
-struct Transform_14198b590 {
-    uint8_t unk00[0x40];
-};
-
-struct Object_14198b590 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(Transform_14198b590* out);
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual Object_14198b590* unk48();
-};
-
-void hkTransformf_setMul(void* dest, Transform_14198b590* a, Transform_14198b590* b);
-
-void hkLocalFrame_getTransformToRoot(Object_14198b590* object, void* dest)
-{
-    if (object->unk48() != 0)
-    {
-        Transform_14198b590 local60;
-        Transform_14198b590 local20;
-        Object_14198b590* node = object->unk48();
-        hkLocalFrame_getTransformToRoot(node, &local60);
-        object->unk20(&local20);
-        hkTransformf_setMul(dest, &local60, &local20);
-    }
-    else
-    {
-        object->unk20((Transform_14198b590*)dest);
-    }
-}
-}   // namespace f4m_14198b590
-
 // @f4 0x14198b610
 // hkLocalFrame::getPositionInRoot   hklocalframe.cpp:36
 namespace f4m_14198b620 {
@@ -279,47 +239,6 @@ void hkSimpleLocalFrame::getLocalPosition(hkVector4f& position) const
     position.m_quad = m_transform.m_translation.m_quad;
 }
 }   // namespace f4m_14198b900
-
-// @f4 0x14198ba00
-// hkSimpleLocalFrame::getNumChildFrames   hklocalframe.cpp:155
-namespace f4m_14198ba10 {
-// src: PC_PDB_2019 0x14198ba10  virtual int hkSimpleLocalFrame::getNumChildFrames() const
-struct hkSimpleLocalFrame_getNumChildFrames
-{
-    uint8_t pad0[0x58];   // 0x00
-    int value;                // 0x58
-    int get() const;
-};
-
-int hkSimpleLocalFrame_getNumChildFrames::get() const
-{
-    return value;
-}
-}   // namespace f4m_14198ba10
-
-// @f4 0x14198ba10
-// hkSimpleLocalFrame::getChildFrame   hklocalframe.cpp:160
-namespace f4m_14198ba20 {
-// src: PC_PDB_2019 0x14198ba20
-//
-// hkSimpleLocalFrame::getChildFrame: the frame keeps its children in an array,
-// so a child is the array's data block indexed by the child's position. The
-// array's own header is not modelled here; its block pointer is read by offset.
-
-class hkLocalFrame;
-
-class hkSimpleLocalFrame
-{
-public:
-	virtual hkLocalFrame* getChildFrame(int i) const;
-};
-
-hkLocalFrame* hkSimpleLocalFrame::getChildFrame(int i) const
-{
-	hkLocalFrame* const* pChildren = *(hkLocalFrame* const* const*)((char*)this + 0x50);
-	return pChildren[i];
-}
-}   // namespace f4m_14198ba20
 
 // @f4 0x14198ba30
 // hkSimpleLocalFrame::setGroup   hklocalframe.cpp:139

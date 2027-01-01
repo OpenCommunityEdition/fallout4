@@ -1,0 +1,18 @@
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/serialize/copier/hkobjectcopier.h"
+#include "havok/common/serialize/serialize/platform/hkplatformobjectwriter.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/serialize/util/hkstructurelayout.h"
+
+hkPlatformObjectWriter::Cache::Cache() {}
+
+hkResult hkPlatformObjectWriter::writeRaw(hkStreamWriter *apStreamWriter, const void *apBuffer, int aiValue) {
+    return hkResult(static_cast<hkResultEnum>(apStreamWriter->write(apBuffer, aiValue) != aiValue));
+}
+
+const hkStructureLayout &hkPlatformObjectWriter::getLayout() const {
+    return m_copier->getLayoutOut();
+}

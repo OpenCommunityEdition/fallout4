@@ -306,61 +306,6 @@ int BSSystemFile_DoRead(File_141b477e0* self, void* buffer, uint32_t size, uint6
 }
 }   // namespace f4m_141b477e0
 
-// @f4 0x141b47840
-// BSSystemFile::DoReadAt   bssystemfile_win32.cpp:213
-namespace f4m_141b47850 {
-class BSSystemFile
-{
-public:
-	enum ErrorCode
-	{
-		BSSF_NONE = 0
-	};
-
-	unsigned int uiFlags;
-	void* hFile;
-
-private:
-	ErrorCode DoReadAt(void* apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64& auiRead) const;
-};
-
-BSSystemFile::ErrorCode BSTranslateFileError(unsigned long error);
-
-// src: PC_PDB_2019 0x141b47850
-BSSystemFile::ErrorCode BSSystemFile::DoReadAt(void* apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64& auiRead) const
-{
-	DWORD dwBytesRead = 0;
-	OVERLAPPED ol;
-	ol.Offset = (DWORD)auiPos;
-	ol.OffsetHigh = (DWORD)(auiPos >> 32);
-	auiRead = 0;
-	ol.hEvent = 0;
-	ErrorCode eResult = BSSF_NONE;
-	if (!ReadFile(hFile, apvBuffer, (DWORD)auiBytes, &dwBytesRead, &ol))
-	{
-		DWORD error = GetLastError();
-		if (error == ERROR_IO_PENDING && GetOverlappedResult(hFile, &ol, &dwBytesRead, TRUE))
-		{
-			auiRead = dwBytesRead;
-		}
-		else
-		{
-			if (error == ERROR_IO_PENDING)
-				error = GetLastError();
-			if (error == ERROR_HANDLE_EOF)
-				auiRead = dwBytesRead;
-			else
-				eResult = BSTranslateFileError(error);
-		}
-	}
-	else
-	{
-		auiRead = dwBytesRead;
-	}
-	return eResult;
-}
-}   // namespace f4m_141b47850
-
 // @f4 0x141b47910
 // BSSystemFile::DoWrite   bssystemfile_win32.cpp:273
 namespace f4m_141b47920 {
@@ -395,58 +340,6 @@ BSSystemFile::ErrorCode BSSystemFile::DoWrite(const void* apvBuffer, unsigned __
 	return result;
 }
 }   // namespace f4m_141b47920
-
-// @f4 0x141b47980
-// BSSystemFile::DoWriteAt   bssystemfile_win32.cpp:298
-namespace f4m_141b47990 {
-class BSSystemFile
-{
-public:
-	enum ErrorCode
-	{
-		BSSF_NONE = 0
-	};
-
-	unsigned int uiFlags;
-	void* hFile;
-
-private:
-	ErrorCode DoWriteAt(const void* apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64& auiWrite) const;
-};
-
-BSSystemFile::ErrorCode BSTranslateFileError(unsigned long error);
-
-// src: PC_PDB_2019 0x141b47990
-BSSystemFile::ErrorCode BSSystemFile::DoWriteAt(const void* apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64& auiWrite) const
-{
-	OVERLAPPED ol;
-	ol.Offset = (DWORD)auiPos;
-	ol.OffsetHigh = (DWORD)(auiPos >> 32);
-	DWORD dwBytesWrite = 0;
-	auiWrite = 0;
-	ol.hEvent = 0;
-	ErrorCode eResult = BSSF_NONE;
-	if (!WriteFile(hFile, apvBuffer, (DWORD)auiBytes, &dwBytesWrite, &ol))
-	{
-		DWORD error = GetLastError();
-		if (error == ERROR_IO_PENDING && GetOverlappedResult(hFile, &ol, &dwBytesWrite, TRUE))
-		{
-			auiWrite = dwBytesWrite;
-		}
-		else
-		{
-			if (error == ERROR_IO_PENDING)
-				error = GetLastError();
-			eResult = BSTranslateFileError(error);
-		}
-	}
-	else
-	{
-		auiWrite = dwBytesWrite;
-	}
-	return eResult;
-}
-}   // namespace f4m_141b47990
 
 // @f4 0x141b47a50
 // BSSystemFile::DoSeek   bssystemfile_win32.cpp:353

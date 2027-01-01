@@ -3,34 +3,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x142869ee0
-// ImageSpaceEffectAmbientOcclusion::ImageSpaceEffectAmbientOcclusion   imagespaceeffectambientocclusion.cpp:82
-namespace f4m_142869ef0 {
-// Stand-in for ImageSpaceEffect (src: RTTI); its constructor is ImageSpaceEffect_ctor.
-class ImageSpaceEffect_FUN_1428ce0b0
-{
-public:
-    ImageSpaceEffect_FUN_1428ce0b0();
-    virtual ~ImageSpaceEffect_FUN_1428ce0b0();
-
-    bool isActive;          // 0x08
-};
-
-// src: RTTI (class name)
-class ImageSpaceEffectAmbientOcclusion : public ImageSpaceEffect_FUN_1428ce0b0
-{
-public:
-    ImageSpaceEffectAmbientOcclusion();
-    virtual ~ImageSpaceEffectAmbientOcclusion();
-};
-
-// Starts inactive.
-ImageSpaceEffectAmbientOcclusion::ImageSpaceEffectAmbientOcclusion()
-{
-    isActive = false;
-}
-}   // namespace f4m_142869ef0
-
 // @f4 0x142869f10
 // ImageSpaceEffectAmbientOcclusion::~ImageSpaceEffectAmbientOcclusion   imagespaceeffectambientocclusion.cpp:88
 namespace f4m_142869f20 {
@@ -333,104 +305,6 @@ bool ImageSpaceEffectAmbientOcclusion_UpdateParams(ImageSpaceFilter* effect) {
     return true;
 }
 }   // namespace f4m_14286a720
-
-// @f4 0x14286ab40
-// ImageSpaceEffectAmbientOcclusion::SetBlurSigma   imagespaceeffectambientocclusion.cpp:264
-namespace f4m_14286ab50 {
-extern "C" bool ComputeKernel();
-extern "C" float ImageSpaceEffectAmbientOcclusion_fBlurSigma;
-
-extern "C" bool ImageSpaceEffectAmbientOcclusion_SetBlurSigma(float value)
-{
-    float saved = ImageSpaceEffectAmbientOcclusion_fBlurSigma;
-    ImageSpaceEffectAmbientOcclusion_fBlurSigma = value;
-    if (!ComputeKernel()) {
-        ImageSpaceEffectAmbientOcclusion_fBlurSigma = saved;
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_14286ab50
-
-// @f4 0x14286aed0
-// <lambda_8799afb7df267f726c4c966621b01ad4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14286aee0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_8799afb7_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_14286aee0
-
-// @f4 0x14286af60
-// <lambda_d3cb5cbc5691a196535a64fe96e6178c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14286af70 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d3cb5cbc_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14286af70
-
-// @f4 0x14286af80
-// <lambda_d3cb5cbc5691a196535a64fe96e6178c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14286af90 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_d3cb5cbc(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_14286af90
-
-// @f4 0x14286afb0
-// ImageSpaceEffectAmbientOcclusion::`scalar deleting destructor'
-namespace f4m_14286afc0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectAmbientOcclusion_dtor(void*, int);
-
-void* ImageSpaceEffectAmbientOcclusion_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectAmbientOcclusion_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14286afc0
 
 // @f4 0x142b4d000
 // `anonymous namespace'::`dynamic initializer for 'BlurKernel''   imagespaceeffectambientocclusion.cpp:33

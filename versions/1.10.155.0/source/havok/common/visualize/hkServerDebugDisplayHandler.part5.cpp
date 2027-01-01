@@ -1283,78 +1283,6 @@ hkResult hkServerDebugDisplayHandler::hkServerDebugDisplayHandler_display3dText(
 }
 }   // namespace f4m_141a93340
 
-// @f4 0x141a93450
-// hkServerDebugDisplayHandler::displayPoint2d   hkserverdebugdisplayhandler.cpp:586
-namespace f4m_141a93460 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkServerDebugDisplayHandler_displayPoint2d(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_141a93460
-
-// @f4 0x141a93460
-// hkServerDebugDisplayHandler::displayLine2d   hkserverdebugdisplayhandler.cpp:591
-namespace f4m_141a93470 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkServerDebugDisplayHandler_displayLine2d(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_141a93470
-
-// @f4 0x141a93470
-// hkServerDebugDisplayHandler::displayTriangle2d   hkserverdebugdisplayhandler.cpp:596
-namespace f4m_141a93480 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkServerDebugDisplayHandler_displayTriangle2d(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_141a93480
-
-// @f4 0x141a93480
-// hkServerDebugDisplayHandler::displayText2d   hkserverdebugdisplayhandler.cpp:601
-namespace f4m_141a93490 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkServerDebugDisplayHandler_displayText2d(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_141a93490
-
 // @f4 0x141a93490
 // hkServerDebugDisplayHandler::displayAnnotation   hkserverdebugdisplayhandler.cpp:606
 namespace f4m_141a934a0 {
@@ -1615,84 +1543,6 @@ finish:
 }
 }   // namespace f4m_141a938f0
 
-// @f4 0x141a93970
-// hkServerDebugDisplayHandler::getConsumableCommands   hkserverdebugdisplayhandler.cpp:706
-namespace f4m_141a93980 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-extern unsigned char serverDebugDisplayHandler_cmds[];
-
-void* hkServerDebugDisplayHandler_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
-{
-    apArg2->m0 = serverDebugDisplayHandler_cmds;
-    apArg3->m0 = 3;
-    return serverDebugDisplayHandler_cmds;
-}
-}   // namespace f4m_141a93980
-
-// @f4 0x141a93a80
-// hkServerDebugDisplayHandler::step   hkserverdebugdisplayhandler.cpp:974
-namespace f4m_141a93a90 {
-class hkProcess {
-public:
-    virtual ~hkProcess();
-    virtual void step(float frameTimeInMs);
-};
-
-class hkServerDebugDisplayHandler : public hkReferencedObject, public hkProcess {
-public:
-    virtual void step(float frameTimeInMs);
-protected:
-    void buildAndSendGeometries();
-};
-
-// src: PC_PDB_2019 0x141a93a90
-void hkServerDebugDisplayHandler::step(float frameTimeInMs) {
-    (void)frameTimeInMs;
-    buildAndSendGeometries();
-}
-}   // namespace f4m_141a93a90
-
-// @f4 0x141a93a90
-// hkServerDebugDisplayHandler::sendGeometryData   hkserverdebugdisplayhandler.cpp:67
-namespace f4m_141a93aa0 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
-extern void hkOArchive_write32(uint64_t, uint32_t);
-extern void hkDisplaySerializeOStream_writeDisplayGeometry(uint64_t, uint64_t);
-
-void hkServerDebugDisplayHandler_sendGeometryData(int64_t argument1,int64_t *argument2)
-{
-  int value1;
-  int64_t value2;
-
-  EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 0x48)));
-  hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint32_t)((int)argument2[1]));
-  value1 = 0;
-  if (0 < (int)argument2[1]) {
-    value2 = 0;
-    do {
-      hkDisplaySerializeOStream_writeDisplayGeometry((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(*(uint64_t *)(*argument2 + value2)));
-      value1 = value1 + 1;
-      value2 = value2 + 8;
-    } while (value1 < (int)argument2[1]);
-  }
-                     LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 0x48)));
-  return;
-}
-}   // namespace f4m_141a93aa0
-
 // @f4 0x141a93b10
 // hkServerDebugDisplayHandler::addGeometryLazily   hkserverdebugdisplayhandler.cpp:1022
 namespace f4m_141a93b20 {
@@ -1741,31 +1591,6 @@ hkResult hkServerDebugDisplayHandler::addGeometryLazily(const hkReferencedObject
     return res;
 }
 }   // namespace f4m_141a93b20
-
-// @f4 0x141a93b80
-// hkServerDebugDisplayHandler::doesSupportHashes   hkserverdebugdisplayhandler.cpp:979
-namespace f4m_141a93b90 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-};
-
-struct Object2
-{
-    unsigned char m0; // +0x0
-};
-
-
-Object2* hkServerDebugDisplayHandler_doesSupportHashes(Object* apArg1, Object2* apArg2)
-{
-    apArg2->m0 = apArg1->m50;
-    return apArg2;
-}
-}   // namespace f4m_141a93b90
 
 // @f4 0x141a93b90
 // hkServerDebugDisplayHandler::addGeometryHash   hkserverdebugdisplayhandler.cpp:767

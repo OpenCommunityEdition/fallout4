@@ -49,24 +49,6 @@ void BSNavmeshSearch_dtor(DispatchObject14251a5e0* self)
 }
 }   // namespace f4m_14251a5e0
 
-// @f4 0x14251ada0
-// BSNavmeshSearch::IsGoalNode   bsnavmeshsearch.cpp:231
-namespace f4m_14251adb0 {
-class BSNavmeshSearch;
-
-// src: RTTI (slot 2 of BSNavmeshSearch's vtable); the function's name is not known. Accepts an entry whose navmesh
-// (+0x8) and 16-bit triangle (+0x10) are the ones the search holds at +0x188 and +0x190.
-bool BSNavmeshSearch_IsGoalNode(BSNavmeshSearch* object, const char* entry)
-{
-    const char* bytes = reinterpret_cast<const char*>(object);
-    if (*reinterpret_cast<void* const*>(entry + 8) == *reinterpret_cast<void* const*>(bytes + 0x188) &&
-        *reinterpret_cast<const uint16_t*>(entry + 0x10) == *reinterpret_cast<const uint16_t*>(bytes + 0x190)) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14251adb0
-
 // @f4 0x14251add0
 // BSNavmeshSearch::GetSearchedTriangles   bsnavmeshsearch.cpp:244
 namespace f4m_14251ade0 {
@@ -356,39 +338,3 @@ void* BSNavmeshSearch::BSNavmeshSearch_scalar_deleting_destructor(unsigned int f
 	return this;
 }
 }   // namespace f4m_14251b130
-
-// @f4 0x142b3b800
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3b810 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3b810
-
-// @f4 0x142b3b890
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3b8a0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3b8a0
-
-// @f4 0x142b3b8b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3b8c0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3b8c0

@@ -4,9 +4,11 @@ class __declspec(dllexport) BSBoneLODTuple;
 class __declspec(dllexport) BSBoneLODExtraData;
 
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmain/bsbonelodextradata.h"
 
 template void BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::ConstructItems<BSBoneLODTuple const &>(unsigned int, unsigned int, BSBoneLODTuple const &);
+template unsigned int SortedInsert<BSBoneLODTuple, BSTArrayHeapAllocator>(BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator> &, BSBoneLODTuple const &);
 template BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSBoneLODTuple>::BSTArrayConstIterator(BSBoneLODTuple const *);
 template BSTArrayIterator<BSBoneLODTuple>::BSTArrayIterator(BSBoneLODTuple *);

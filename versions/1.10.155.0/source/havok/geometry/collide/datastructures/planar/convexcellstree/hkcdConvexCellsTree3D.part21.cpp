@@ -498,48 +498,6 @@ void hkcdConvexCellsTree3D::collectSolidCells(hkArray<CellId, hkContainerHeapAll
 }
 }   // namespace f4m_141fd6d30
 
-// @f4 0x141fdaca0
-// hkInt64Vector4::getIndexOfMaxComponent<3>   hkint64vector4.inl:49
-namespace f4m_141fdacb0 {
-extern "C" const __m128 DAT_142eab9f0;
-extern "C" const unsigned char hkVector4Comparison_maskToFirstIndex_f[];
-
-struct __declspec(align(32)) hkQuadUlong {
-    __m128i m_quad[2];
-};
-
-class hkInt64Vector4
-{
-public:
-    hkQuadUlong m_quad;
-
-    template <int N>
-    __int64 horizontalMax() const;
-
-    template <int N>
-    int getIndexOfMaxComponent() const;
-};
-
-// src: PC_PDB_2019 0x141fdacb0
-template <>
-int hkInt64Vector4::getIndexOfMaxComponent<3>() const
-{
-    __int64 hmax = horizontalMax<3>();
-    int low = (int)hmax;
-    int high = (int)(hmax >> 32);
-    __m128i hmaxVec = _mm_set_epi32(high, low, high, low);
-
-    __m128 cmp0 = _mm_castsi128_ps(_mm_cmpeq_epi32(m_quad.m_quad[0], hmaxVec));
-    __m128 cmp1 = _mm_castsi128_ps(_mm_cmpeq_epi32(m_quad.m_quad[1], hmaxVec));
-    __m128 lo = _mm_shuffle_ps(cmp0, cmp1, 0x88);
-    __m128 hi = _mm_shuffle_ps(cmp0, cmp1, 0xdd);
-    __m128 eq = _mm_and_ps(hi, lo);
-    __m128 masked = _mm_and_ps(eq, DAT_142eab9f0);
-    int mask = _mm_movemask_ps(masked);
-    return hkVector4Comparison_maskToFirstIndex_f[mask];
-}
-}   // namespace f4m_141fdacb0
-
 // @f4 0x141fdad10
 // hkInt64Vector4::horizontalMax<3>   hksseint64vector4.inl:683
 namespace f4m_141fdad20 {
@@ -951,44 +909,6 @@ hkObj* target_141fdbba0(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141fdbba0
 
-// @f4 0x141fdbd80
-// hkArrayBase<hkHandle<unsigned int,4294967295,hkcdPlanarSolid::NodeIdDiscriminant> >::_pushBack   hkarray.inl:274
-namespace f4m_141fdbd90 {
-class hkMemoryAllocator;
-struct hkArrayUtil {
-    static void _reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);
-    template <class T> static void construct(T* t, int n, const T& tcopy) {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-namespace hkcdPlanarSolid { struct NodeIdDiscriminant; }
-template <class T, T INVALID, class D>
-struct hkHandle {
-    T m_value;
-};
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-typedef hkHandle<unsigned int, 0xffffffff, hkcdPlanarSolid::NodeIdDiscriminant> NodeId;
-
-// src: PC_PDB_2019 0x141fdbd90
-template <>
-void hkArrayBase<NodeId>::_pushBack(hkMemoryAllocator& alloc, const NodeId& t) {
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(NodeId));
-    hkArrayUtil::construct(m_data + m_size, 1, t);
-    m_size++;
-}
-}   // namespace f4m_141fdbd90
-
 // @f4 0x141fdc4d0
 // hkcdConvexCellsCollection::allocCell   hkcdconvexcellscollection.inl:136
 namespace f4m_141fdc4e0 {
@@ -1074,57 +994,6 @@ void hkcdConvexCellsCollection::freeCell(CellId cell)
     blockFree(first, end - first);
 }
 }   // namespace f4m_141fdcac0
-
-// @f4 0x141fdce60
-// hkArray<hkHandle<unsigned int,4294967295,hkcdPlanarSolid::NodeIdDiscriminant>,hkContainerHeapAllocator>::pushBack   hkarray.h:345
-namespace f4m_141fdce70 {
-// src: PC_PDB_2019 0x141fdce70
-class hkMemoryAllocator;
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-class hkcdPlanarSolid { public: struct NodeIdDiscriminant; };
-
-template<class Value, Value Invalid, class Domain>
-struct hkHandle
-{
-    Value m_value;
-};
-struct hkContainerHeapAllocator;
-struct hkContainerTempAllocator;
-
-template<class T>
-class hkArrayBase
-{
-protected:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-public:
-    void _pushBack(hkMemoryAllocator& allocator, const T& item);
-};
-
-template<class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(const T& item);
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template<>
-void hkArray<hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>& item)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>));
-    }
-    std::copy_n(&item, 1, m_data + m_size);
-    ++m_size;
-}
-}   // namespace f4m_141fdce70
 
 // @f4 0x141fdd1b0
 // hkcdConvexCellsTreeImpl::vectorLess   hkcdconvexcellstree3d.cpp:531

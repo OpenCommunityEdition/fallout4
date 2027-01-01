@@ -1,10 +1,9 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niintegersextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
-
-void * _NiMalloc(unsigned __int64 stSizeInBytes);
-void _NiFree(void * pvMem);
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 NiIntegersExtraData::NiIntegersExtraData(unsigned int uiSize, const int *piValue) {
     m_piValue = 0;
@@ -13,10 +12,10 @@ NiIntegersExtraData::NiIntegersExtraData(unsigned int uiSize, const int *piValue
 
 void NiIntegersExtraData::SetArray(unsigned int uiSize, const int *piValue) {
     _NiFree(m_piValue);
-    if (piValue && uiSize != 0) {
+    if (piValue && uiSize) {
         m_uiSize = uiSize;
         m_piValue = static_cast<int *>(_NiMalloc(static_cast<unsigned __int64>(uiSize) * 4));
-        if (uiSize != 0) {
+        if (uiSize) {
             for (unsigned int i = 0; i < uiSize; ++i)
                 m_piValue[i] = piValue[i];
         }
@@ -38,6 +37,19 @@ int NiIntegersExtraData::GetValue(unsigned int uiIndex) const {
     if (uiIndex < m_uiSize)
         return m_piValue[uiIndex];
     return 0;
+}
+
+void NiIntegersExtraData::CopyMembers(NiIntegersExtraData *pDest, NiCloningProcess &kCloning) {
+    NiExtraData::CopyMembers(pDest, kCloning);
+    if (m_piValue && m_uiSize) {
+        pDest->m_uiSize = m_uiSize;
+        pDest->m_piValue = static_cast<int *>(_NiMalloc(static_cast<unsigned __int64>(m_uiSize) * 4));
+        for (unsigned int i = 0; i < m_uiSize; ++i)
+            pDest->m_piValue[i] = m_piValue[i];
+    } else {
+        pDest->m_piValue = 0;
+        pDest->m_uiSize = 0;
+    }
 }
 
 namespace CreateNS_NiIntegersExtraData {

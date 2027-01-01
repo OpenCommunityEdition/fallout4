@@ -5,31 +5,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1428689e0
-// ImageSpaceEffectHDR::ImageSpaceEffectHDR   imagespaceeffecthdr.cpp:97
-namespace f4m_1428689f0 {
-extern "C" void ImageSpaceEffect_ctor(void* self);
-extern "C" void NiTArray_SetSize(void* self, int mode);
-extern "C" void* DAT_143098588;
-extern "C" uint8_t DAT_1438c9868;
-
-struct ImageSpaceEffectHDR_1428689f0 {
-    void* vtable;
-    uint8_t flag08;
-    uint8_t unk09[0x37];
-    uint8_t unk40[0x10];
-};
-
-extern "C" ImageSpaceEffectHDR_1428689f0* ImageSpaceEffectHDR_ctor(ImageSpaceEffectHDR_1428689f0* self)
-{
-    ImageSpaceEffect_ctor(self);
-    self->vtable = &DAT_143098588;
-    NiTArray_SetSize(&self->unk40, 3);
-    self->flag08 = (DAT_1438c9868 == 0) ? 1 : 0;
-    return self;
-}
-}   // namespace f4m_1428689f0
-
 // @f4 0x142868a30
 // ImageSpaceEffectHDR::~ImageSpaceEffectHDR   imagespaceeffecthdr.cpp:103
 namespace f4m_142868a40 {
@@ -352,30 +327,6 @@ bool ImageSpaceEffectHDR::UpdateParams(ImageSpaceEffectParam*)
     return true;
 }
 }   // namespace f4m_142869a60
-
-// @f4 0x142869d10
-// ImageSpaceEffectHDR::`scalar deleting destructor'
-namespace f4m_142869d20 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectHDR_dtor(void*, int);
-
-void* ImageSpaceEffectHDR_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectHDR_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142869d20
 
 // @f4 0x142869d70
 // ImageSpaceTexture::AcquireTarget   imagespacetexture.h:96

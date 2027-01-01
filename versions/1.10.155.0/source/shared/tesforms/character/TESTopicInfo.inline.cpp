@@ -2,20 +2,30 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ResponseListWrapper;
 struct __declspec(dllexport) TOPIC_INFO_SCENEDATA;
+class __declspec(dllexport) TESResponse;
 class __declspec(dllexport) TESTopicInfo;
 class __declspec(dllexport) TESQuest;
-class __declspec(dllexport) TESResponse;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bsstringutilities.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/fileio/tesfile.h"
@@ -661,5 +671,6 @@ template void BSTScatterTableEntry<TESTopicInfo const *, CHARISMA_CHALLENGE_DIFF
 template void BSTScatterTableEntry<TESTopicInfo const *, CHARISMA_CHALLENGE_SUCCESS, ::BSTScatterTableDefaultKVStorage>::SetValue(CHARISMA_CHALLENGE_SUCCESS const &);
 
 #ifdef BETAVERSION
+template void BSStringUtilities::Split<BSFixedStringCS, BSScrapArrayAllocator>(char const *, char const *, BSTArray<BSFixedStringCS, BSScrapArrayAllocator> &, bool);
 template BSTScatterTableBase<BSTScatterTableTraits<TESTopicInfo const *, CHARISMA_CHALLENGE_SUCCESS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopicInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopicInfo const *, CHARISMA_CHALLENGE_SUCCESS, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESTopicInfo const *, CHARISMA_CHALLENGE_SUCCESS, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESTopicInfo const *, CHARISMA_CHALLENGE_SUCCESS, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif

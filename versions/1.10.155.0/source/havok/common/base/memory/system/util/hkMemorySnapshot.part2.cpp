@@ -351,27 +351,6 @@ void hkMemorySnapshot_clear(__int64 a0)
 }
 }   // namespace f4m_141a7c870
 
-// @f4 0x141a7c960
-// hkMemorySnapshot::~hkMemorySnapshot   hkmemorysnapshot.cpp:71
-namespace f4m_141a7c970 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-void hkStackTracer_CallTree_dtor(void*);
-void hkMemorySnapshot_clear(void*);
-
-void hkMemorySnapshot_dtor(Object* apArg1)
-{
-    hkMemorySnapshot_clear(apArg1);
-    hkStackTracer_CallTree_dtor(&apArg1->m40);
-}
-}   // namespace f4m_141a7c970
-
 // @f4 0x141a7c990
 // hkMemorySnapshot::addProvider   hkmemorysnapshot.cpp:76
 namespace f4m_141a7c9a0 {
@@ -507,29 +486,6 @@ int hkMemorySnapshot::addItem(int id, hkEnum<StatusBits, signed char> status, co
     return index;
 }
 }   // namespace f4m_141a7caf0
-
-// @f4 0x141a7cba0
-// hkMemorySnapshot::setCallStack   hkmemorysnapshot.cpp:105
-namespace f4m_141a7cbb0 {
-// src: PC_PDB_2019 0x141a7cbb0
-class hkMemoryAllocator;
-struct hkStackTracer { class CallTree { public: char pad[0x20]; int insertCallStack(const unsigned long long* addresses, int numAddresses); }; };
-class hkMemorySnapshot {
-public:
-    struct Allocation { unsigned long long start; unsigned long long size; int callStackId; int pad; };
-    struct Provider { char pad[0x20]; };
-    hkMemoryAllocator* m_mem;
-    Allocation* m_allocData; int m_allocSize; int m_allocCap;
-    Provider* m_provData; int m_provSize; int m_provCap;
-    int m_routerWiring[6];
-    hkStackTracer::CallTree m_callTree;
-    void setCallStack(int id, const unsigned long long* addresses, int numAddresses);
-};
-void hkMemorySnapshot::setCallStack(int id, const unsigned long long* addresses, int numAddresses) {
-    Allocation* a = &m_allocData[id];
-    a->callStackId = m_callTree.insertCallStack(addresses, numAddresses);
-}
-}   // namespace f4m_141a7cbb0
 
 // @f4 0x141a7cbe0
 // hkMemorySnapshot::sort   hkmemorysnapshot.cpp:125

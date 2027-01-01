@@ -28,7 +28,6 @@
 "?Swap32_f@f4m_14292b7f0@@YAXPEAD@Z": "?Swap32@?A0xab49c9bb@@YAXPEAD@Z",
 "?Swap64_f@f4m_14292b820@@YAXPEAE@Z": "?Swap64@?A0xab49c9bb@@YAXPEAD@Z",
 "?SwapRecordEndianness@f4m_14292aa00@@YAXPEAURecord@endian_record@1@@Z": "?DoEndianConvert@BSSystemMonitorMessageFileOp@@IEAAXXZ",
-"?Swap_f@f4m_14292b7d0@@YAXPEAE0@Z": "?Swap@?A0xab49c9bb@@YAXPEAD0@Z",
 "?SwappedHeader_SwapByteOrder_14292aea0@f4m_14292aea0@@YAXPEAUSwappedHeader14292aea0@1@@Z": "?DoEndianConvert@BSSystemMonitorMessageMemoryCaptureModule@@IEAAXXZ",
 "?SwappedHeader_SwapByteOrder_14292af50@f4m_14292af50@@YAXPEAUSwappedHeader14292af50@1@@Z": "?DoEndianConvert@BSSystemMonitorMessageMemoryCaptureMisc@@IEAAXXZ"
 }

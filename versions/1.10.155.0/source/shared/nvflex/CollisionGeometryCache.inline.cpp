@@ -3,6 +3,8 @@
 namespace NVFlex { struct __declspec(dllexport) Quaternion; }
 struct __declspec(dllexport) hkResult;
 namespace NVFlex { class __declspec(dllexport) PinnedArrayAllocator; }
+class __declspec(dllexport) hknpCompoundShape;
+class __declspec(dllexport) hknpBody;
 
 #include <list>
 #include <map>
@@ -11,16 +13,34 @@ namespace NVFlex { class __declspec(dllexport) PinnedArrayAllocator; }
 #include <xstddef>
 #include <xtree>
 #include <xutility>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
+#include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
+#include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "sdk/nvidia/include/flex.h"
 #include "shared/nvflex/collisiongeometrycache.h"
@@ -100,6 +120,7 @@ template void std::allocator_traits<std::allocator<std::_Tree_node<std::pair<cha
 template void std::_Wrap_alloc<std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>>::construct<std::pair<char const *const, std::pair<long, double>>, std::pair<char const *, std::pair<long, double>>>(std::pair<char const *const, std::pair<long, double>> *, std::pair<char const *, std::pair<long, double>> &&);
 template void std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>::construct<std::pair<char const *const, std::pair<long, double>>, std::pair<char const *, std::pair<long, double>>>(std::pair<char const *const, std::pair<long, double>> *, std::pair<char const *, std::pair<long, double>> &&);
 template void std::allocator_traits<std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>>::construct<std::pair<char const *const, std::pair<long, double>>, std::pair<char const *, std::pair<long, double>>>(std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>> &, std::pair<char const *const, std::pair<long, double>> *, std::pair<char const *, std::pair<long, double>> &&);
+template void hkArrayUtil::constructWithCopy<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> *, int, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> const &, hkTrait::TraitBool<1>);
 template void std::_Wrap_alloc<std::allocator<std::_List_node<std::pair<double, double>, void *>>>::destroy<std::_List_node<std::pair<double, double>, void *> *>(std::_List_node<std::pair<double, double>, void *> **);
 template void std::allocator<std::_List_node<std::pair<double, double>, void *>>::destroy<std::_List_node<std::pair<double, double>, void *> *>(std::_List_node<std::pair<double, double>, void *> **);
 template void std::allocator_traits<std::allocator<std::_List_node<std::pair<double, double>, void *>>>::destroy<std::_List_node<std::pair<double, double>, void *> *>(std::allocator<std::_List_node<std::pair<double, double>, void *>> &, std::_List_node<std::pair<double, double>, void *> **);
@@ -118,6 +139,7 @@ template void std::allocator_traits<std::allocator<std::_Tree_node<std::pair<cha
 template void std::_Wrap_alloc<std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>>::destroy<std::pair<char const *const, std::pair<long, double>>>(std::pair<char const *const, std::pair<long, double>> *);
 template void std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>::destroy<std::pair<char const *const, std::pair<long, double>>>(std::pair<char const *const, std::pair<long, double>> *);
 template void std::allocator_traits<std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>>::destroy<std::pair<char const *const, std::pair<long, double>>>(std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>> &, std::pair<char const *const, std::pair<long, double>> *);
+template void hkArrayUtil::destruct<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template double & std::forward<double &>(double &);
 template std::_List_node<std::pair<double, double>, void *> *& std::forward<std::_List_node<std::pair<double, double>, void *> *&>(std::_List_node<std::pair<double, double>, void *> *&);
 template std::_Tree_node<std::pair<char const *const, double>, void *> *& std::forward<std::_Tree_node<std::pair<char const *const, double>, void *> *&>(std::_Tree_node<std::pair<char const *const, double>, void *> *&);
@@ -136,6 +158,8 @@ template std::pair<char const *, std::pair<long, double>> && std::forward<std::p
 template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, double>>>> && std::forward<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, double>>>>>(std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, double>>>> &);
 template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, std::pair<long, double>>>>> && std::forward<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, std::pair<long, double>>>>>>(std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, std::pair<long, double>>>>> &);
 template bool && std::forward<bool>(bool &);
+template hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> * hkAllocateStack<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>(int, char const *);
+template void hkDeallocateStack<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> *, int);
 template std::pair<double, double> std::make_pair<double, double &>(double &&, double &);
 template BSTArrayConstIterator<hknpBodyId>::BSTArrayConstIterator(hknpBodyId const *);
 template BSTScatterTableDefaultKVStorage<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape>::BSTScatterTableDefaultKVStorage(FlexTriangleMesh *const &, NVFlex::CollisionGeometryCache::CachedShape const &);
@@ -164,6 +188,9 @@ template std::_Wrap_alloc<std::allocator<std::_Tree_node<std::pair<char const *c
 template std::allocator<std::_List_node<std::pair<double, double>, void *>>::allocator();
 template std::allocator<std::_Tree_node<std::pair<char const *const, double>, void *>>::allocator();
 template std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>::allocator();
+template hkArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::hkArrayBase();
+template hkLocalArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::hkLocalArray(int);
 template std::pair<long, double>::pair();
 template BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
@@ -203,9 +230,13 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned 
 template BSTScatterTableKernel<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NVFlex::CollisionGeometryCache::ShapeRef>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template hkArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::~hkArrayBase();
+template hkLocalArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::~hkLocalArray();
 template BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::~Iterator();
 template BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage> const & BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>::operator=(BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage> const &);
+template hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> & hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>::operator=(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>);
 template std::pair<long, double> & std::pair<long, double>::operator=(std::pair<long, double> const &);
 template BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const & BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::operator=(BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NVFlex::CollisionGeometryCache::CachedShape const &);
@@ -415,6 +446,8 @@ template std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, 
 template void std::_Tree<std::_Tmap_traits<char const *, double, std::less<char const *>, std::allocator<std::pair<char const *const, double>>, 0>>::_Rrotate(std::_Tree_node<std::pair<char const *const, double>, void *> *);
 template void std::_Tree<std::_Tmap_traits<char const *, std::pair<long, double>, std::less<char const *>, std::allocator<std::pair<char const *const, std::pair<long, double>>>, 0>>::_Rrotate(std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *> *);
 template std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<double, double>>>> std::list<std::pair<double, double>, std::allocator<std::pair<double, double>>>::_Unchecked_end();
+template void hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
+template hkResult hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::_reserve(hkMemoryAllocator &, int);
 template std::_List_node<std::pair<double, double>, void *> * std::_Wrap_alloc<std::allocator<std::_List_node<std::pair<double, double>, void *>>>::allocate(unsigned __int64);
 template std::_Tree_node<std::pair<char const *const, double>, void *> * std::_Wrap_alloc<std::allocator<std::_Tree_node<std::pair<char const *const, double>, void *>>>::allocate(unsigned __int64);
 template std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *> * std::_Wrap_alloc<std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>>::allocate(unsigned __int64);
@@ -425,6 +458,9 @@ template std::pair<double, double> & std::list<std::pair<double, double>, std::a
 template BSTArrayConstIterator<hknpBodyId> BSTArray<hknpBodyId, BSTArrayHeapAllocator>::begin() const;
 template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, double>>>> std::_Tree<std::_Tmap_traits<char const *, double, std::less<char const *>, std::allocator<std::pair<char const *const, double>>, 0>>::begin();
 template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, std::pair<long, double>>>>> std::_Tree<std::_Tmap_traits<char const *, std::pair<long, double>, std::less<char const *>, std::allocator<std::pair<char const *const, std::pair<long, double>>>, 0>>::begin();
+template hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> * hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::begin();
+template void hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::clear();
+template void hkArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void std::_Wrap_alloc<std::allocator<std::_List_node<std::pair<double, double>, void *>>>::deallocate(std::_List_node<std::pair<double, double>, void *> *, unsigned __int64);
 template void std::_Wrap_alloc<std::allocator<std::_Tree_node<std::pair<char const *const, double>, void *>>>::deallocate(std::_Tree_node<std::pair<char const *const, double>, void *> *, unsigned __int64);
 template void std::_Wrap_alloc<std::allocator<std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *>>>::deallocate(std::_Tree_node<std::pair<char const *const, std::pair<long, double>>, void *> *, unsigned __int64);
@@ -435,8 +471,12 @@ template bool std::list<std::pair<double, double>, std::allocator<std::pair<doub
 template BSTArrayConstIterator<hknpBodyId> BSTArray<hknpBodyId, BSTArrayHeapAllocator>::end() const;
 template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, double>>>> std::_Tree<std::_Tmap_traits<char const *, double, std::less<char const *>, std::allocator<std::pair<char const *const, double>>, 0>>::end();
 template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, std::pair<long, double>>>>> std::_Tree<std::_Tmap_traits<char const *, std::pair<long, double>, std::less<char const *>, std::allocator<std::pair<char const *const, std::pair<long, double>>>, 0>>::end();
+template hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> * hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::end();
 template std::_List_iterator<std::_List_val<std::_List_simple_types<std::pair<double, double>>>> std::list<std::pair<double, double>, std::allocator<std::pair<double, double>>>::end();
 template std::_List_iterator<std::_List_val<std::_List_simple_types<std::pair<double, double>>>> std::list<std::pair<double, double>, std::allocator<std::pair<double, double>>>::erase(std::_List_const_iterator<std::_List_val<std::_List_simple_types<std::pair<double, double>>>>);
+template hknpShapeInstance const & hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::getAtWithCache(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>) const;
+template int hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::getCapacity() const;
+template unsigned int hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::isAllocated(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>) const;
 template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, double>>>> std::_Tree<std::_Tmap_traits<char const *, double, std::less<char const *>, std::allocator<std::pair<char const *const, double>>, 0>>::lower_bound(char const *const &);
 template std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<char const *const, std::pair<long, double>>>>> std::_Tree<std::_Tmap_traits<char const *, std::pair<long, double>, std::less<char const *>, std::allocator<std::pair<char const *const, std::pair<long, double>>>, 0>>::lower_bound(char const *const &);
 template unsigned __int64 std::_Tree<std::_Tmap_traits<char const *, double, std::less<char const *>, std::allocator<std::pair<char const *const, double>>, 0>>::max_size() const;
@@ -454,8 +494,11 @@ template unsigned __int64 std::list<std::pair<double, double>, std::allocator<st
 template std::pair<char const *const, double> * std::pointer_traits<std::pair<char const *const, double> *>::pointer_to(std::pair<char const *const, double> &);
 template std::pair<char const *const, std::pair<long, double>> * std::pointer_traits<std::pair<char const *const, std::pair<long, double>> *>::pointer_to(std::pair<char const *const, std::pair<long, double>> &);
 template void std::list<std::pair<double, double>, std::allocator<std::pair<double, double>>>::pop_back();
+template void hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::pushBackUnchecked(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> const &);
+template hkResult hkArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, hkContainerHeapAllocator>::reserve(int);
 template unsigned __int64 std::_Tree<std::_Tmap_traits<char const *, double, std::less<char const *>, std::allocator<std::pair<char const *const, double>>, 0>>::size() const;
 template unsigned __int64 std::_Tree<std::_Tmap_traits<char const *, std::pair<long, double>, std::less<char const *>, std::allocator<std::pair<char const *const, std::pair<long, double>>>, 0>>::size() const;
+template hkBool hkLocalArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::wasReallocated() const;
 
 #ifdef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NVFlex::CollisionGeometryCache::ShapeRef>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NVFlex::CollisionGeometryCache::ShapeRef>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NVFlex::CollisionGeometryCache::ShapeRef const &, BSTScatterTableKernel<BSTScatterTableTraits<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NVFlex::CollisionGeometryCache::ShapeRef>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;

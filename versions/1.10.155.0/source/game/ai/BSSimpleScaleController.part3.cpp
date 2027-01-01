@@ -114,67 +114,6 @@ uint64_t BSSimpleScaleController_ctor(uint64_t arg1)
 }
 }   // namespace f4m_140e91a80
 
-// @f4 0x140e91b60
-// BSSimpleScaleController::TargetIsRequiredType   bssimplescalecontroller.cpp:66
-namespace f4m_140e91b70 {
-struct Node;
-
-struct Child
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-};
-
-struct Object
-{
-    uint8_t unknown000[0x38];
-    Child* unknown038;
-};
-
-struct Node
-{
-    uint8_t unknown000[0x08];
-    Node* unknown008;
-};
-
-extern Node NiAVObject_ms_RTTI;
-
-bool BSSimpleScaleController_TargetIsRequiredType(Object* object)
-{
-    Child* child = object->unknown038;
-    if (child == nullptr)
-        return false;
-    Node* node = child->unknown010();
-    if (node == nullptr)
-        return false;
-    do
-    {
-        if (node == &NiAVObject_ms_RTTI)
-            return true;
-        node = node->unknown008;
-    } while (node != nullptr);
-    return false;
-}
-}   // namespace f4m_140e91b70
-
-// @f4 0x140e91c30
-// NiTimeController::SetAnimType   nitimecontroller.inl:16
-namespace f4m_140e91c40 {
-void NiTimeController_SetAnimType(uint64_t arg1, uint64_t arg2)
-{
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x10) & static_cast<uint16_t>(0xfffe));
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x10) | static_cast<uint16_t>(arg2));
-    const uint16_t value3 = *reinterpret_cast<const uint16_t*>(arg1 + 0x10);
-    if (!(static_cast<uint32_t>(arg2) != 0)) {
-        *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) | 8);
-        return;
-    }
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
-    return;
-}
-}   // namespace f4m_140e91c40
-
 // @f4 0x142aa9640
 // `dynamic initializer for 'BSSimpleScaleController::ms_RTTI''   bssimplescalecontroller.cpp:26
 namespace f4m_142aa9650 {

@@ -3,15 +3,30 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) NiControllerSequence;
 class __declspec(dllexport) NiObjectNET;
+class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiExtraDataContainer;
 class __declspec(dllexport) BSGeometry;
+class __declspec(dllexport) bhkNPCollisionObject;
+class __declspec(dllexport) NiFilename;
+class __declspec(dllexport) hknpConstraintManager;
+class __declspec(dllexport) hknpWorld;
+class __declspec(dllexport) hknpConstraint;
 #endif
 
 #ifdef BETAVERSION
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
+#include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkphysicssystem.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
@@ -21,7 +36,9 @@ class __declspec(dllexport) BSGeometry;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nifilename.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
@@ -35,9 +52,10 @@ class __declspec(dllexport) BSGeometry;
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
+#include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
+#include "havok/source/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
@@ -59,6 +77,7 @@ template NiTArray<char const *, NiTMallocInterface<char const *>>::~NiTArray();
 template NiTPrimitiveArray<char const *>::~NiTPrimitiveArray();
 template hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const & hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::operator[](int) const;
 template hkcdVertex const & hkRelArray<hkcdVertex>::operator[](int) const;
+template NiPointer<bhkPhysicsSystem>::operator bhkPhysicsSystem *() const;
 template hknpPhysicsSystem * hkRefPtr<hknpPhysicsSystem>::operator->() const;
 template hkpConstraintData * hkRefPtr<hkpConstraintData>::operator->() const;
 template char const *const & NiTArray<char const *, NiTMallocInterface<char const *>>::GetAt(unsigned int) const;

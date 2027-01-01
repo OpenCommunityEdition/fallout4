@@ -54,29 +54,6 @@ void hkBuiltinTypeRegistry::addType(const hkTypeInfo* info, const hkClass* klass
 }
 }   // namespace f4m_1415054a0
 
-// @f4 0x141505720
-// hkDefaultBuiltinTypeRegistry::hkDefaultBuiltinTypeRegistry   hkbuiltintyperegistry.cpp:43
-namespace f4m_141505730 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142dbd218[];
-void hkDefaultBuiltinTypeRegistry_init(Object*);
-
-void* hkDefaultBuiltinTypeRegistry_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142dbd218;
-    hkDefaultBuiltinTypeRegistry_init(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141505730
-
 // @f4 0x141505750
 // hkDefaultClassNameRegistry::hkDefaultClassNameRegistry   hkdefaultclassnameregistry.h:21
 namespace f4m_141505760 {
@@ -157,42 +134,6 @@ hkDynamicClassNameRegistry::hkDynamicClassNameRegistry(char const* name)
 }
 }   // namespace f4m_1415057b0
 
-// @f4 0x141505cc0
-// hkDefaultBuiltinTypeRegistry::`scalar deleting destructor'
-namespace f4m_141505cd0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141505cd0(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141505cd0
-
 // @f4 0x141505e00
 // hkVtableClassRegistry::`scalar deleting destructor'
 namespace f4m_141505e10 {
@@ -247,25 +188,6 @@ void* hkVtableClassRegistry_scalar_deleting_destructor(Object* apArg1, int apArg
 }
 }   // namespace f4m_141505e10
 
-// @f4 0x141506090
-// hkDynamicClassNameRegistry::getClassByName   hkdynamicclassnameregistry.h:39
-namespace f4m_1415060a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void hkCachedHashMap_getWithDefault(void*, void*, int);
-
-void hkDynamicClassNameRegistry_getClassByName(Object* apArg1, void* apArg2)
-{
-    hkCachedHashMap_getWithDefault(&apArg1->m18, apArg2, 0);
-}
-}   // namespace f4m_1415060a0
-
 // @f4 0x1415060a0
 // hkVtableClassRegistry::getClassFromVirtualInstance   hkvtableclassregistry.h:41
 namespace f4m_1415060b0 {
@@ -309,17 +231,6 @@ void hkVtableClassRegistry_getClassFromVtable(Object* apArg1, void* apArg2)
     hkMapBase_getWithDefault(&apArg1->m10, apArg2, 0);
 }
 }   // namespace f4m_1415060c0
-
-// @f4 0x1415060c0
-// hkDefaultBuiltinTypeRegistry::getClassNameRegistry   hkbuiltintyperegistry.cpp:61
-namespace f4m_1415060d0 {
-extern void* hkSingleton_s_instance;
-
-void* hkDefaultBuiltinTypeRegistry_getClassNameRegistry()
-{
-    return hkSingleton_s_instance;
-}
-}   // namespace f4m_1415060d0
 
 // @f4 0x1415060d0
 // hkDynamicClassNameRegistry::getClasses   hkdynamicclassnameregistry.h:45
@@ -440,28 +351,6 @@ void hkVtableClassRegistry::getClasses(hkArray<const hkClass*>& classes) const
     }
 }
 }   // namespace f4m_1415061a0
-
-// @f4 0x1415063d0
-// hkDefaultBuiltinTypeRegistry::getTypeInfoRegistry   hkbuiltintyperegistry.cpp:56
-namespace f4m_1415063e0 {
-extern void* hkSingleton_s_instance_2;
-
-void* hkDefaultBuiltinTypeRegistry_getTypeInfoRegistry()
-{
-    return hkSingleton_s_instance_2;
-}
-}   // namespace f4m_1415063e0
-
-// @f4 0x141506420
-// hkDefaultBuiltinTypeRegistry::getVtableClassRegistry   hkbuiltintyperegistry.cpp:66
-namespace f4m_141506430 {
-extern void* hkSingleton_s_instance_3;
-
-void* hkDefaultBuiltinTypeRegistry_getVtableClassRegistry()
-{
-    return hkSingleton_s_instance_3;
-}
-}   // namespace f4m_141506430
 
 // @f4 0x141506450
 // hkDefaultBuiltinTypeRegistry::init   hkbuiltintyperegistry.cpp:49
@@ -759,21 +648,6 @@ void hkTypeInfoRegistry_registerList(Receiver_1415067e0* receiver, ItemLink_1415
     }
 }
 }   // namespace f4m_1415067e0
-
-// @f4 0x141506b50
-// hkDynamicClassNameRegistry::setName   hkdynamicclassnameregistry.h:33
-namespace f4m_141506b60 {
-// src: PC_PDB_2019 0x141506b60
-class hkDynamicClassNameRegistry {
-public:
-    virtual void setName(char const *);
-};
-
-void hkDynamicClassNameRegistry::setName(char const * value)
-{
-    *reinterpret_cast<char const **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10) = value;
-}
-}   // namespace f4m_141506b60
 
 // @f4 0x142adfe80
 // hkHavokCurrentClasses::`dynamic initializer for 'hkHavokDefaultClassRegistry''   hkbuiltintyperegistry.cpp:26

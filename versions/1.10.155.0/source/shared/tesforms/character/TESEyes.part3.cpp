@@ -37,62 +37,6 @@ uint64_t TESEyes_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1405a3c00
 
-// @f4 0x1405a3c60
-// TESEyes::~TESEyes   teseyes.cpp:43
-namespace f4m_1405a3c70 {
-struct Member28
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	void** pVtable20;
-	Member28 k28;
-	void** pVtable30;
-};
-extern void* DAT_142cb8728[];
-extern void* DAT_142cb8988[];
-extern void* DAT_142cb89d8[];
-void TESTexture_dtor(void* apThis);
-void BSFixedStringCS_dtor(void* apThis);
-extern void* DAT_142c4bf38[];
-void TESForm_dtor(Object* apThis);
-
-void TESEyes_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142cb8728;
-	apThis->pVtable20 = DAT_142cb8988;
-	apThis->pVtable30 = DAT_142cb89d8;
-	TESTexture_dtor(&apThis->pVtable30);
-	BSFixedStringCS_dtor(&apThis->k28);
-	apThis->pVtable20 = DAT_142c4bf38;
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_1405a3c70
-
-// @f4 0x1405a3cc0
-// TESEyes::InitializeData   teseyes.cpp:49
-namespace f4m_1405a3cd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
-};
-
-void TESEyes_InitializeData(UnkObject* self) {
-    self->unk40 = 0;
-}
-}   // namespace f4m_1405a3cd0
-
 // @f4 0x1405a3cd0
 // TESEyes::Load   teseyes.cpp:61
 namespace f4m_1405a3ce0 {
@@ -319,54 +263,6 @@ bool TESEyes::Load(TESFile* file)
     return true;
 }
 }   // namespace f4m_1405a3ce0
-
-// @f4 0x1405a4190
-// TESEyes::`scalar deleting destructor'
-namespace f4m_1405a41a0 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// TESEyes (src: RTTI)
-struct TESEyes {
-    const void* const* vtable;
-    char unknown08[0x18];
-    const void* const* vtableTESFullName;
-    char member28[8];
-    const void* const* vtableTESTexture;
-};
-
-// src: RTTI vtable ??_7BaseFormComponent@@6B@
-extern const void* const DAT_142c4bf38[];
-// src: RTTI vtable ??_7TESEyes@@6B@
-extern const void* const DAT_142cb8728[];
-// src: RTTI vtable ??_7TESEyes@@6BTESFullName@@@
-extern const void* const DAT_142cb8988[];
-// src: RTTI vtable ??_7TESEyes@@6BTESTexture@@@
-extern const void* const DAT_142cb89d8[];
-void TESTexture_dtor(void* object);
-void BSFixedStringCS_dtor(void* object);
-void TESForm_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the TESEyes vtable)
-TESEyes* TESEyes_ScalarDeletingDestructor(TESEyes* object, uint32_t flags)
-{
-    object->vtable = DAT_142cb8728;
-    object->vtableTESFullName = DAT_142cb8988;
-    object->vtableTESTexture = DAT_142cb89d8;
-    TESTexture_dtor(&object->vtableTESTexture);
-    BSFixedStringCS_dtor(object->member28);
-    object->vtableTESFullName = DAT_142c4bf38;
-    TESForm_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1405a41a0
 
 // @f4 0x1429d5980
 // `anonymous namespace'::`dynamic initializer for 'sEyesFactory''   teseyes.cpp:27

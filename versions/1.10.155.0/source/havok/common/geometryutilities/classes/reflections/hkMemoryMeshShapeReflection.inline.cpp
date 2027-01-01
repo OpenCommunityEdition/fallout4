@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkMemoryMeshShape;
 
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
 #include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshshape.h"

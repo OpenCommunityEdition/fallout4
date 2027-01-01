@@ -1,5 +1,6 @@
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/bssegmentedtrishape.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitrishape.h"
@@ -28,4 +29,9 @@ bool BSSegmentedTriShape::RegisterStreamables(NiStream &kStream) {
 
 bool BSSegmentedTriShape::IsEqual(NiObject *pkObject) {
     return NiTriShape::IsEqual(pkObject);
+}
+
+void BSSegmentedTriShape::CopyMembers(BSSegmentedTriShape *pkDest, NiCloningProcess &kCloning) {
+    NiTriShape::CopyMembers(pkDest, kCloning);
+    pkDest->SegmentData.CopyMembers(&pkDest->SegmentData, kCloning);
 }

@@ -1138,22 +1138,6 @@ void DDQueueCollection_PostCleanupAllQueues(Object* object)
 }
 }   // namespace f4m_140d24e20
 
-// @f4 0x140d24f70
-// `anonymous namespace'::DDQueueCollection::ProcessEvent   deferreddeleter.cpp:696
-namespace f4m_140d24f80 {
-void DDQueueCollection_DeleteAll();
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DDQueueCollection_ProcessEvent(char* arg0, char* arg1)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
-    if (value1 == 3) {
-        DDQueueCollection_DeleteAll();
-    }
-    return 0;
-}
-}   // namespace f4m_140d24f80
-
 // @f4 0x140d25020
 // <lambda_e8cc98c1993ed710c6ef0b3b2d8a563e>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d25030 {

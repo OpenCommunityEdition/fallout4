@@ -2114,20 +2114,6 @@ BSFixedString& lambda_93e4c1ed_op_call(InventoryRef* self, BSFixedString& out)
 }
 }   // namespace f4m_14132a570
 
-// @f4 0x14132a6a0
-// <lambda_d1a4e33151dcc47e7216932ab042aed0>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14132a6b0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_d1a4e331_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14132a6b0
-
 // @f4 0x14132a710
 // BSScript::Internal::CreateVarFromValue<TESObjectREFR>   bsscripttypetraitsobject.inl:44
 namespace f4m_14132a720 {
@@ -2368,33 +2354,6 @@ Variable BSScript_Internal_CreateVarFromValue(const void* form, IVirtualMachine*
     return result;
 }
 }   // namespace f4m_14132a720
-
-// @f4 0x14132ac60
-// <lambda_36e9de4b995d6f9ebc733e231290b999>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14132ac70 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_36e9de4b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14132ac70
-
-// @f4 0x14132ac80
-// <lambda_36e9de4b995d6f9ebc733e231290b999>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14132ac90 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_36e9de4b(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_14132ac90
 
 // @f4 0x14132acb0
 // BSScript::Internal::BindCObject<TESObjectREFR>   bsscripttypetraitsobject.inl:21
@@ -5829,45 +5788,6 @@ InventoryEventCallbackImpl* std_Func_impl_Move(InventoryEventCallbackImpl* impl,
 }
 }   // namespace f4m_14132f830
 
-// @f4 0x14132f8c0
-// std::_Func_impl<std::_Callable_obj<<lambda_0bc23d5b7c7de87ef94325d843ed86e3>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
-namespace f4m_14132f8d0 {
-// src: reasoned name
-
-extern unsigned char DAT_14380e750[];
-
-void* std_Func_impl_Target_type()
-{
-    return DAT_14380e750;
-}
-}   // namespace f4m_14132f8d0
-
-// @f4 0x14132f8d0
-// std::_Func_impl<std::_Callable_obj<<lambda_3786e9703307cff26b8fe5f52b4734d0>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
-namespace f4m_14132f8e0 {
-// src: reasoned name
-
-extern unsigned char DAT_14380e630[];
-
-void* std_Func_impl_Target_type_2()
-{
-    return DAT_14380e630;
-}
-}   // namespace f4m_14132f8e0
-
-// @f4 0x14132f8e0
-// std::_Func_impl<std::_Callable_obj<<lambda_ce7b2ef8d4e279bcf8c6300eb2f2a029>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
-namespace f4m_14132f8f0 {
-// src: reasoned name
-
-extern unsigned char DAT_14380e790[];
-
-void* std_Func_impl_Target_type_3()
-{
-    return DAT_14380e790;
-}
-}   // namespace f4m_14132f8f0
-
 // @f4 0x14132f8f0
 // std::_Func_impl<std::_Callable_obj<<lambda_fde5815b1f49c19cc09e8cd360ecf410>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_N   functional:239
 namespace f4m_14132f900 {
@@ -6149,19 +6069,6 @@ void BSTThreadScrapSTLAllocator_deallocate_5(ScrapAllocator*, void* block)
 }
 }   // namespace f4m_14132fbf0
 
-// @f4 0x142ad35f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ad3600 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad3600
-
 // @f4 0x142ad3670
 // `anonymous namespace'::`dynamic initializer for 'sOnContainerChangedEventC''   bgsgamescriptinventoryeventhandler.cpp:23
 namespace f4m_142ad3680 {
@@ -6315,55 +6222,6 @@ void init_sOnUnequippedEventC()
 }
 }   // namespace f4m_142ad3800
 
-// @f4 0x142ad38b0
-// ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
-namespace f4m_142ad38c0 {
-class BSFixedString;
-
-extern BSFixedString sUserFlagConditional_f;
-extern void BSFixedString_ctor_3(BSFixedString* value, const char* text);
-extern void ScriptShared_destroy_sUserFlagConditional();
-extern int atexit_f(void (*cleanup)());
-
-void ScriptShared_init_sUserFlagConditional()
-{
-    BSFixedString_ctor_3(&sUserFlagConditional_f, "conditional");
-    atexit_f(ScriptShared_destroy_sUserFlagConditional);
-}
-}   // namespace f4m_142ad38c0
-
-// @f4 0x142ad38e0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ad38f0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adcdd4;
-extern float DAT_145adcdd8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adcdd4 = fBS2HkScaleSC_f;
-	DAT_145adcdd8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ad38f0
-
-// @f4 0x142ad3910
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ad3920 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adcdc4;
-extern float DAT_145adcdc8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adcdc4 = fHk2BSScaleSC;
-	DAT_145adcdc8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad3920
-
 // @f4 0x142bf7580
 // `anonymous namespace'::`dynamic atexit destructor for 'sOnContainerChangedEventC''
 namespace f4m_142bf7590 {
@@ -6462,14 +6320,3 @@ void BSFixedString_dtor(void *object);
 
 void destroy_sOnUnequippedEventC() { BSFixedString_dtor(&sOnUnequippedEventC_f); }
 }   // namespace f4m_142bf7610
-
-// @f4 0x142bf7640
-// ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''
-namespace f4m_142bf7650 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUserFlagConditional_f;
-void BSFixedString_dtor(void *object);
-
-void ScriptShared_destroy_sUserFlagConditional() { BSFixedString_dtor(&sUserFlagConditional_f); }
-}   // namespace f4m_142bf7650

@@ -1,14 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_ShapeSwf.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ImageShapeCharacterDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) SwfShapeCharacterDef; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceId; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeBaseCharacterDef; } }
 
+#include "scaleform/gfx/gfx_loadprocess.h"
 #include "scaleform/gfx/gfx_log.h"
+#include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/gfx/gfx_shape.h"
 #include "scaleform/gfx/gfx_shapeswf.h"
@@ -22,6 +25,13 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeBaseChara
 #include "scaleform/render/render_scale9grid.h"
 #include "scaleform/render/render_shapedatadefs.h"
 #include "scaleform/render/render_shapemeshprovider.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void Scaleform::HashSet<unsigned int, Scaleform::FixedSizeHash<unsigned int>, Scaleform::FixedSizeHash<unsigned int>, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedEntry<unsigned int, Scaleform::FixedSizeHash<unsigned int>>>::Add<unsigned int>(unsigned int const &);
 template void Scaleform::HashSetBase<unsigned int, Scaleform::FixedSizeHash<unsigned int>, Scaleform::FixedSizeHash<unsigned int>, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedEntry<unsigned int, Scaleform::FixedSizeHash<unsigned int>>>::Add<unsigned int>(void *, unsigned int const &);
@@ -62,6 +72,7 @@ template void Scaleform::HashSetBase<unsigned int, Scaleform::FixedSizeHash<unsi
 template void Scaleform::AllocatorBaseGH<259>::Free(void *);
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 259>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 259>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
+template struct Emit<Scaleform::GFx::PathAllocator * (Scaleform::GFx::MovieDataDef::LoadTaskData::*)(), &Scaleform::GFx::MovieDataDef::LoadTaskData::GetPathAllocator>;
 template Scaleform::Render::Scale9GridInfo * Scaleform::Ptr<Scaleform::Render::Scale9GridInfo>::GetPtr() const;
 template Scaleform::Render::ShapeDataInterface * Scaleform::Ptr<Scaleform::Render::ShapeDataInterface>::GetPtr() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 259>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;

@@ -1,27 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f76460
-// BSTweenerModifier::modifySyncInfo   bstweenermodifier.cpp:97
-namespace f4m_141f76470 {
-class BSTweenerModifier;
-
-// src: RTTI (slot 25 of BSTweenerModifier's vtable); the function's name is not known. Takes the tween duration
-// (+0x80) from the modifier's own value (+0x5C) when it overrides it (+0x5A), else from the context when set there.
-void BSTweenerModifier_modifySyncInfo(BSTweenerModifier* object, void* unused, const char* context)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    if (bytes[0x5A]) {
-        *reinterpret_cast<uint32_t*>(bytes + 0x80) = *reinterpret_cast<uint32_t*>(bytes + 0x5C);
-        return;
-    }
-    float duration = *reinterpret_cast<const float*>(context + 0x80);
-    if (duration != 0.0f) {
-        *reinterpret_cast<float*>(bytes + 0x80) = duration;
-    }
-}
-}   // namespace f4m_141f76470
-
 // @f4 0x141f764a0
 // BSTweenerModifier::modify   bstweenermodifier.cpp:115
 namespace f4m_141f764b0 {

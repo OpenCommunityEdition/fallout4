@@ -455,39 +455,6 @@ NiCamera::NiCamera()
 }
 }   // namespace f4m_141bac3f0
 
-// @f4 0x141bac510
-// NiCamera::SetViewFrustum   nicamera.cpp:55
-namespace f4m_141bac520 {
-uint32_t NiCamera_SetViewFrustum(uint64_t arg1, uint64_t arg2)
-{
-    const float value1 = *reinterpret_cast<const float*>(arg2 + 0x10);
-    *reinterpret_cast<float*>(arg1 + 0x170) = value1;
-    const float value131 = *reinterpret_cast<const float*>(arg2 + 0x14);
-    const float value181 = *reinterpret_cast<const float*>(arg1 + 0x180);
-    if (!(value1 >= (value131 / value181))) {
-        *reinterpret_cast<float*>(arg1 + 0x170) = (value131 / value181);
-    }
-    const float value391 = *reinterpret_cast<const float*>(arg1 + 0x17c);
-    const float value471 = *reinterpret_cast<const float*>(arg1 + 0x170);
-    if (!(!(value391 > value471))) {
-        *reinterpret_cast<float*>(arg1 + 0x170) = value391;
-    }
-    const uint32_t value641 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x160) = value641;
-    const uint32_t value721 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x164) = value721;
-    const uint32_t value811 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x168) = value811;
-    const uint32_t value901 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x16c) = value901;
-    const uint32_t value991 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x174) = value991;
-    const uint8_t value1081 = *reinterpret_cast<const uint8_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x178) = static_cast<uint8_t>(static_cast<uint32_t>(value1081));
-    return static_cast<uint32_t>(value1081);
-}
-}   // namespace f4m_141bac520
-
 // @f4 0x141bac640
 // NiCamera::FitNearAndFarToBound   nicamera.cpp:115
 namespace f4m_141bac650 {
@@ -1269,57 +1236,6 @@ void NiCamera::WorldToCameraMatrix()
     }
 }
 }   // namespace f4m_141badc90
-
-// @f4 0x141bae140
-// NiCamera::UpdateWorldBound   nicamera.cpp:756
-namespace f4m_141bae150 {
-// Updates the camera's world bound: its center is the camera's world position.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-struct NiMatrix3
-{
-    float entry[3][4];
-};
-
-struct NiTransform
-{
-    NiMatrix3 rotate;     // 00
-    NiPoint3 translate;   // 30
-    float scale;          // 3C
-};
-
-struct NiBound
-{
-    NiPoint3 center;   // 00
-    float radius;      // 0C
-};
-
-// src: RTTI (NiAVObject; bases NiObjectNET, NiObject); world and worldBound after CommonLibF4 NiAVObject.h
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-
-    unsigned char unknown008[0x68];
-    NiTransform world;     // 070
-    NiBound worldBound;    // 0B0
-};
-
-// src: RTTI (NiCamera)
-class NiCamera : public NiAVObject
-{
-public:
-    void NiCamera_UpdateWorldBound();   // NiCamera's UpdateWorldBound (src: CommonLibF4 NiAVObject.h, slot 33)
-};
-
-void NiCamera::NiCamera_UpdateWorldBound()
-{
-    worldBound.center = world.translate;
-}
-}   // namespace f4m_141bae150
 
 // @f4 0x142aef030
 // `dynamic initializer for 'NiCamera::ms_RTTI''   nicamera.cpp:21

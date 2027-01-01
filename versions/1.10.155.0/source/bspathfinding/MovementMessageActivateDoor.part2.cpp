@@ -7,37 +7,6 @@
 #include "BSTArray.h"
 #include <cstdint>
 
-// @f4 0x142534ab0
-// MovementMessageDoor::~MovementMessageDoor   movementmessageactivatedoor.cpp:53
-namespace f4m_142534ac0 {
-extern "C" void* DAT_143032ba8;
-extern "C" void MovementMessage_dtor(void* self);
-
-struct RefObj_142534ac0 {
-    void* vtable;
-    volatile long refCount;
-};
-
-struct Cls_142534ac0 {
-    void* vtable;
-    uint64_t unk08;
-    RefObj_142534ac0* refObj;
-};
-
-extern "C" void MovementMessageDoor_dtor(Cls_142534ac0* self)
-{
-    self->vtable = &DAT_143032ba8;
-    RefObj_142534ac0* p = self->refObj;
-    if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
-        }
-    }
-    MovementMessage_dtor(self);
-}
-}   // namespace f4m_142534ac0
-
 // @f4 0x142534af0
 // MovementMessageDoor::Write   movementmessageactivatedoor.cpp:60
 namespace f4m_142534b00 {
@@ -104,47 +73,6 @@ void MovementMessageDoor_Read(DoorState* state, DoorMessage* msg) {
     }
 }
 }   // namespace f4m_142534b90
-
-// @f4 0x142534bd0
-// MovementMessageDoor::FixupNumericID   movementmessageactivatedoor.cpp:88
-namespace f4m_142534be0 {
-struct Arg;
-// Takes the forwarded argument.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x28
-};
-
-// An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
-    char unknown000[0x10];
-    Part* part;
-
-    void MovementMessageDoor_FixupNumericID(Arg* arg);
-};
-
-// Forwards the argument to the part, if there is one.
-void Owner::MovementMessageDoor_FixupNumericID(Arg* arg)
-{
-    if (part)
-        part->Handle(arg);
-}
-}   // namespace f4m_142534be0
-
-// @f4 0x142534bf0
-// MovementMessageDoor::MovementMessageDoor   movementmessageactivatedoor.cpp:37
-namespace f4m_142534c00 {
-struct RC { unsigned int rc; RC() : rc(0) {} };
-template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
-// src: RTTI
-struct MovementMessageDoor : RC { virtual ~MovementMessageDoor(); W<void*> m10; MovementMessageDoor(); };
-// src: RTTI
-MovementMessageDoor::MovementMessageDoor() : m10(0) {}
-}   // namespace f4m_142534c00
 
 // @f4 0x142534c10
 // MovementMessageDoor::MovementMessageDoor   movementmessageactivatedoor.cpp:46
@@ -362,15 +290,6 @@ int MovementMessageActivateDoor_GetClassType()
     return icrc_2;
 }
 }   // namespace f4m_142534e90
-
-// @f4 0x142534ec0
-// MovementMessageActivateDoor::GetPathFollowerActionInterface   movementmessageactivatedoor.cpp:180
-namespace f4m_142534ed0 {
-struct Obj {
-    char m_pad[1];
-};
-Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)((char*)self + 0x18) : 0; }
-}   // namespace f4m_142534ed0
 
 // @f4 0x142534ee0
 // MovementMessageActivateDoor::Init   movementmessageactivatedoor.cpp:191
@@ -631,16 +550,6 @@ bool MovementMessageActivateDoor_Prepare(Slot_142534fd0* slot, Context_142534fd0
 }
 }   // namespace f4m_142534fd0
 
-// @f4 0x142535130
-// MovementMessageActivateDoor::Execute   movementmessageactivatedoor.cpp:261
-namespace f4m_142535140 {
-// src: REASONED copies the selected field to the output and reports success.
-bool CopyDwordAt48ToOutput0(const void*, const uint32_t* fields, uint32_t* output) {
-    output[0] = fields[18];
-    return true;
-}
-}   // namespace f4m_142535140
-
 // @f4 0x1425354b0
 // MovementMessageActivateDoor::`scalar deleting destructor'
 namespace f4m_1425354c0 {
@@ -702,54 +611,6 @@ void* MovementMessageApproachingDoor_scalar_deleting_destructor(Object* apArg1, 
     return apArg1;
 }
 }   // namespace f4m_142535560
-
-// @f4 0x1425355d0
-// MovementMessageDoor::`scalar deleting destructor'
-namespace f4m_1425355e0 {
-extern "C" void MovementMessage_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-// The movement message vtable.
-// src: RTTI (?7MovementMessageDoor)
-extern "C" void* DAT_143032ba8[];
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980[];
-
-// A reference counted object whose DeleteThis is the first virtual.
-// src: reasoned name
-struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);  // slot 0
-    volatile long refCount;                   // +0x08
-};
-
-// The movement message door object.
-// src: reasoned name
-struct MovementMessageDoor {
-    void* vtable;            // +0x00
-    char pad8[8];
-    RefCounted* payload;     // +0x10
-};
-
-// Destroys the door message, releasing its payload and freeing the memory.
-// src: reasoned name
-void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
-{
-    *reinterpret_cast<void**>(self) = DAT_143032ba8;
-    RefCounted* payload = self->payload;
-    if (payload != NULL) {
-        if (_InterlockedDecrement(&payload->refCount) == 0)
-            payload->DeleteThis(1);
-    }
-    MovementMessage_dtor(self);
-    if ((flags & 1) != 0) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_1425355e0
 
 // @f4 0x142535660
 // BSTDerivedCreator<MovementMessageActivateDoor,MovementMessage>::Create   bstcreatefactory.h:110
@@ -836,42 +697,6 @@ void init_autoRegisterMovementMessageActivateDoor()
     atexit_f(destroy_autoRegisterMovementMessageActivateDoor);
 }
 }   // namespace f4m_142b3c400
-
-// @f4 0x142b3c440
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3c450 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3c450
-
-// @f4 0x142b3c460
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3c470 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3c470
-
-// @f4 0x142b3c480
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3c490 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3c490
 
 // @f4 0x142c03150
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementMessageActivateDoor''

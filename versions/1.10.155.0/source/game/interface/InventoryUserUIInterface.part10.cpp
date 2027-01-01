@@ -1585,15 +1585,6 @@ TableSlot* InventoryUserUIUtils_GetResistance(uint32_t index)
 }
 }   // namespace f4m_140af03e0
 
-// @f4 0x140af03f0
-// InventoryUserUIUtils::GetNumResistances   inventoryuseruiinterface.cpp:1778
-namespace f4m_140af0400 {
-uint32_t InventoryUserUIUtils_GetNumResistances()
-{
-    return 9;
-}
-}   // namespace f4m_140af0400
-
 // @f4 0x140af0400
 // InventoryUserUIUtils::ItemChangeComparator::ItemChangeComparator   inventoryuseruiinterface.cpp:1364
 namespace f4m_140af0410 {
@@ -2371,16 +2362,6 @@ unsigned int GetDamageTypePosition(const BGSDamageType* damageType) {
 }
 } // namespace InventoryUserUIUtils
 }   // namespace f4m_140af1610
-
-// @f4 0x140af1650
-// InventoryUserUIUtils::GetNumDamagePositions   inventoryuseruiinterface.cpp:674
-namespace f4m_140af1660 {
-// Returns the fixed value 0x6; what the value means is not known yet.
-int InventoryUserUIUtils_GetNumDamagePositions()
-{
-    return 0x6;
-}
-}   // namespace f4m_140af1660
 
 // @f4 0x140af16f0
 // `anonymous namespace'::InitResistanceActorValuePointers   inventoryuseruiinterface.cpp:98
@@ -4127,27 +4108,6 @@ uint32_t lambda_6a92c181_op_call(uint8_t* a0, uint64_t a1)
 }
 }   // namespace f4m_140af2f80
 
-// @f4 0x140af3130
-// <lambda_f806de94455dc66bc6c5cb98df6f438d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140af3140 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_f806de94_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140af3140
-
 // @f4 0x140af3230
 // <lambda_c6fa199eb88edb447ed9642d825bb8e2>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140af3240 {
@@ -4168,33 +4128,6 @@ bool lambda_c6fa199e_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_140af3240
-
-// @f4 0x140af32c0
-// <lambda_d8cdd5643bfd0e554bdd8a262b765296>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140af32d0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d8cdd564_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140af32d0
-
-// @f4 0x140af32e0
-// <lambda_d8cdd5643bfd0e554bdd8a262b765296>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140af32f0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_d8cdd564(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140af32f0
 
 // @f4 0x140af3400
 // <lambda_c41e061a73715ccc4bee249591182a5c>::operator()   bsqueuedresourcecollection.h:251
@@ -5209,38 +5142,6 @@ uint32_t BSTArray_ForEach_7(WalkedElementArray* array, ElementWalker_140af2430* 
     return result;
 }
 }   // namespace f4m_140af56d0
-
-// @f4 0x140af5730
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_a669295d278d6eeee5da87c65d816100> >   bstarray.h:712
-namespace f4m_140af5740 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_8(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140af5740
 
 // @f4 0x140af57b0
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_aca54ab589a798452c1dc4fdbea8c1f1> >   bstarray.h:712
@@ -7278,27 +7179,6 @@ void GFx_Value_SetString(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140af84c0
 
-// @f4 0x142a822c0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a822d0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a822d0
-
 // @f4 0x142a822f0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
 namespace f4m_142a82300 {
@@ -7563,131 +7443,6 @@ int init_StatusHandler()
     return atexit_f(destroy_StatusHandler);
 }
 }   // namespace f4m_142a825c0
-
-// @f4 0x142a825d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a825e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a825e0
-
-// @f4 0x142a825f0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a82600 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a82600
-
-// @f4 0x142a82610
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a82620 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a82620
-
-// @f4 0x142a82630
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a82640 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a82640
-
-// @f4 0x142a82650
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a82660 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a82660
-
-// @f4 0x142a82670
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a82680 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a66be4;
-extern float DAT_145a66be8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a66be4 = fBS2HkScaleSC_f;
-    DAT_145a66be8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a82680
-
-// @f4 0x142a826a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a826b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a66bd4;
-extern float DAT_145a66bd8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a66bd4 = fHk2BSScaleSC;
-    DAT_145a66bd8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a826b0
-
-// @f4 0x142bcb700
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bcb710 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bcb710() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bcb710
 
 // @f4 0x142bcb760
 // `dynamic atexit destructor for 'InventoryUserUIInterface::INVALID_ENTRY''

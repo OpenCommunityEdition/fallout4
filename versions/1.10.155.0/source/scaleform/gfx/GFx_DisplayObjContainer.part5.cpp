@@ -62,58 +62,6 @@ Object::Object(void* a, void* b, void* c, const Handle& handle)
 }
 }   // namespace f4m_142208760
 
-// @f4 0x1422087e0
-// Scaleform::GFx::DisplayList::~DisplayList   gfx_displaylist.h:251
-namespace f4m_1422087f0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object3* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ArrayDataBase_dtor(Object*);
-
-void GFx_DisplayList_dtor(Object* apArg1)
-{
-    void* value2 = apArg1->m18;
-    if (apArg1->m18 != 0)
-    {
-        void* value = apArg1->m18;
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m18->m0);
-        Scaleform_Memory_pGlobalHeap->vf12(value);
-        value2 = value;
-    }
-    Scaleform_ArrayDataBase_dtor(apArg1);
-}
-}   // namespace f4m_1422087f0
-
 // @f4 0x142208830
 // Scaleform::GFx::DisplayObjContainer::~DisplayObjContainer   gfx_displayobjcontainer.cpp:38
 namespace f4m_142208840 {
@@ -159,83 +107,6 @@ void GFx_DisplayObjContainer_dtor(uint64_t *argument1)
   return;
 }
 }   // namespace f4m_142208840
-
-// @f4 0x1422089c0
-// Scaleform::GFx::DisplayList::DepthToIndexContainer::`scalar deleting destructor'
-namespace f4m_1422089d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-
-void* DisplayList_DepthToIndexContainer_scalar_deleting_destructor(Object2* apArg1, int apArg2)
-{
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422089d0
-
-// @f4 0x142208a10
-// Scaleform::GFx::DisplayObjContainer::`scalar deleting destructor'
-namespace f4m_142208a20 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void GFx_DisplayObjContainer_dtor(void*, int);
-
-void* GFx_DisplayObjContainer_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GFx_DisplayObjContainer_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142208a20
 
 // @f4 0x142208bc0
 // Scaleform::GFx::DisplayObjContainer::CalcDisplayListHitTestMaskArray   gfx_displayobjcontainer.cpp:295
@@ -997,42 +868,6 @@ void GFx_DisplayObjContainer_ForceShutdown(Object* apArg1)
     GFx_DisplayList_Clear(&apArg1->md8, apArg1);
 }
 }   // namespace f4m_142209080
-
-// @f4 0x142209080
-// Scaleform::GFx::DisplayObjContainer::GetAvmDispContainer   gfx_displayobjcontainer.h:178
-namespace f4m_142209090 {
-// src: PC_PDB_2019 0x142209090
-
-namespace Scaleform
-{
-namespace GFx
-{
-class AvmDisplayObjContainerBase;
-
-class DisplayObjContainer
-{
-public:
-    virtual void reserved0();
-    virtual void reserved1();
-    virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
-
-    virtual AvmDisplayObjContainerBase* GetAvmDispContainer();
-
-private:
-    unsigned char m_state[0x65];
-    unsigned char m_dispatchSlot;
-};
-}
-}
-
-Scaleform::GFx::AvmDisplayObjContainerBase* Scaleform::GFx::DisplayObjContainer::GetAvmDispContainer()
-{
-    DisplayObjContainer* target = (DisplayObjContainer*)((char*)this + 4 * (size_t)m_dispatchSlot);
-    return target->GetAvmDispContainer();
-}
-}   // namespace f4m_142209090
 
 // @f4 0x1422090a0
 // Scaleform::GFx::DisplayObjContainer::GetCharacterAtDepth   gfx_displayobjcontainer.cpp:236

@@ -46,30 +46,6 @@ Result1* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 au
 }
 }   // namespace f4m_141cc07a0
 
-// @f4 0x141cc0830
-// BSDamageStage::LoadBinary   bsdamagestage.cpp:76
-namespace f4m_141cc0840 {
-void BSRangeNode_LoadBinary();
-
-void BSDamageStage_LoadBinary(void)
-{
-    BSRangeNode_LoadBinary();
-    return;
-}
-}   // namespace f4m_141cc0840
-
-// @f4 0x141cc0840
-// BSDamageStage::LinkObject   bsdamagestage.cpp:85
-namespace f4m_141cc0850 {
-void BSRangeNode_LinkObject();
-
-void BSDamageStage_LinkObject(void)
-{
-    BSRangeNode_LinkObject();
-    return;
-}
-}   // namespace f4m_141cc0850
-
 // @f4 0x141cc0850
 // BSDamageStage::RegisterStreamables   bsdamagestage.cpp:97
 namespace f4m_141cc0860 {
@@ -81,30 +57,6 @@ bool BSDamageStage_RegisterStreamables()
     return result != 0;
 }
 }   // namespace f4m_141cc0860
-
-// @f4 0x141cc0870
-// BSDamageStage::SaveBinary   bsdamagestage.cpp:111
-namespace f4m_141cc0880 {
-void BSRangeNode_SaveBinary();
-
-void BSDamageStage_SaveBinary(void)
-{
-    BSRangeNode_SaveBinary();
-    return;
-}
-}   // namespace f4m_141cc0880
-
-// @f4 0x141cc0880
-// BSDamageStage::IsEqual   bsdamagestage.cpp:121
-namespace f4m_141cc0890 {
-void BSRangeNode_IsEqual();
-
-void BSDamageStage_IsEqual(void)
-{
-    BSRangeNode_IsEqual();
-    return;
-}
-}   // namespace f4m_141cc0890
 
 // @f4 0x141cc0890
 // BSDamageStage::CreateObject   bsdamagestage.cpp:132
@@ -138,74 +90,6 @@ Result1* BSDamageStage_CreateObject()
 	return r1;
 }
 }   // namespace f4m_141cc08a0
-
-// @f4 0x141cc0900
-// BSDamageStage::UpdateDownwardPass   bsdamagestage.cpp:142
-namespace f4m_141cc0910 {
-void NiNode_UpdateDownwardPass(void* object);
-
-struct Object_141cc0910 {
-    char unk000[0x108];
-    unsigned char flags;  // 108
-};
-
-// src: reasoned; NiNode_UpdateDownwardPass unless bit 0 of the flags is set. Name unknown.
-void BSDamageStage_UpdateDownwardPass(Object_141cc0910* object)
-{
-    if (!(object->flags & 1)) {
-        NiNode_UpdateDownwardPass(object);
-    }
-}
-}   // namespace f4m_141cc0910
-
-// @f4 0x141cc0920
-// BSDamageStage::UpdateSelectedDownwardPass   bsdamagestage.cpp:151
-namespace f4m_141cc0930 {
-struct Record_141cc0930
-{
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90, field98, fielda0, fielda8, fieldb0, fieldb8, fieldc0, fieldc8, fieldd0, fieldd8, fielde0, fielde8, fieldf0, fieldf8, field100;
-    unsigned char flags;
-};
-extern void NiNode_UpdateSelectedDownwardPass(Record_141cc0930* record, void* context, unsigned int mode);
-
-// src: reasoned - forwards the update when flag bit zero is clear.
-void UpdateWhenFirstFlagClear(Record_141cc0930* record, void* context, unsigned int mode)
-{
-    if (!(record->flags & 1))
-        NiNode_UpdateSelectedDownwardPass(record, context, mode);
-}
-}   // namespace f4m_141cc0930
-
-// @f4 0x141cc0940
-// BSDamageStage::UpdateRigidDownwardPass   bsdamagestage.cpp:160
-namespace f4m_141cc0950 {
-void NiNode_UpdateRigidDownwardPass(void* object);
-
-struct Object_141cc0950 {
-    char unk000[0x108];
-    unsigned char flags;  // 108
-};
-
-// src: reasoned; NiNode_UpdateRigidDownwardPass unless bit 0 of the flags is set. Name unknown.
-void BSDamageStage_UpdateRigidDownwardPass(Object_141cc0950* object)
-{
-    if (!(object->flags & 1)) {
-        NiNode_UpdateRigidDownwardPass(object);
-    }
-}
-}   // namespace f4m_141cc0950
-
-// @f4 0x141cc0960
-// CreateNS_BSDamageStage::Create   bsdamagestage.cpp:135
-namespace f4m_141cc0970 {
-void BSDamageStage_CreateObject();
-
-void CreateNS_BSDamageStage_Create(void)
-{
-    BSDamageStage_CreateObject();
-    return;
-}
-}   // namespace f4m_141cc0970
 
 // @f4 0x142af48b0
 // `dynamic initializer for 'BSDamageStage::ms_RTTI''   bsdamagestage.cpp:22

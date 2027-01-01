@@ -34,30 +34,6 @@ extern "C" void* BSBlastNode_CreateClone(void* self, void* arg)
 }
 }   // namespace f4m_141cc0340
 
-// @f4 0x141cc03d0
-// BSBlastNode::LoadBinary   bsblastnode.cpp:75
-namespace f4m_141cc03e0 {
-void BSRangeNode_LoadBinary();
-
-void BSBlastNode_LoadBinary(void)
-{
-    BSRangeNode_LoadBinary();
-    return;
-}
-}   // namespace f4m_141cc03e0
-
-// @f4 0x141cc03e0
-// BSBlastNode::LinkObject   bsblastnode.cpp:84
-namespace f4m_141cc03f0 {
-void BSRangeNode_LinkObject();
-
-void BSBlastNode_LinkObject(void)
-{
-    BSRangeNode_LinkObject();
-    return;
-}
-}   // namespace f4m_141cc03f0
-
 // @f4 0x141cc03f0
 // BSBlastNode::RegisterStreamables   bsblastnode.cpp:96
 namespace f4m_141cc0400 {
@@ -79,30 +55,6 @@ bool BSBlastNode::BSBlastNode_RegisterStreamables(NiStream& stream)
     return true;
 }
 }   // namespace f4m_141cc0400
-
-// @f4 0x141cc0410
-// BSBlastNode::SaveBinary   bsblastnode.cpp:110
-namespace f4m_141cc0420 {
-void BSRangeNode_SaveBinary();
-
-void BSBlastNode_SaveBinary(void)
-{
-    BSRangeNode_SaveBinary();
-    return;
-}
-}   // namespace f4m_141cc0420
-
-// @f4 0x141cc0420
-// BSBlastNode::IsEqual   bsblastnode.cpp:120
-namespace f4m_141cc0430 {
-void BSRangeNode_IsEqual();
-
-void BSBlastNode_IsEqual(void)
-{
-    BSRangeNode_IsEqual();
-    return;
-}
-}   // namespace f4m_141cc0430
 
 // @f4 0x141cc0430
 // BSBlastNode::CreateObject   bsblastnode.cpp:131
@@ -136,19 +88,6 @@ Result1* BSBlastNode_CreateObject()
 	return r1;
 }
 }   // namespace f4m_141cc0440
-
-// @f4 0x141cc04a0
-// CreateNS_BSBlastNode::Create   bsblastnode.cpp:134
-namespace f4m_141cc04b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSBlastNode_CreateObject();
-
-void CreateNS_BSBlastNode_Create(void)
-{
-    BSBlastNode_CreateObject();
-    return;
-}
-}   // namespace f4m_141cc04b0
 
 // @f4 0x142af4870
 // `dynamic initializer for 'BSBlastNode::ms_RTTI''   bsblastnode.cpp:23

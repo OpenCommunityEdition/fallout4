@@ -2,39 +2,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1419b3bb0
-// hkaSkeleton::staticClass   hkaskeletonreflection.cpp:179
-namespace f4m_1419b3bc0 {
-extern unsigned char hkaSkeletonClass_f[];
-
-void* hkaSkeleton_staticClass()
-{
-    return hkaSkeletonClass_f;
-}
-}   // namespace f4m_1419b3bc0
-
-// @f4 0x1419b3bc0
-// hkaSkeleton::LocalFrameOnBone::staticClass   hkaskeletonreflection.cpp:65
-namespace f4m_1419b3bd0 {
-extern unsigned char hkaSkeletonLocalFrameOnBoneClass_f[];
-
-void* hkaSkeleton_LocalFrameOnBone_staticClass()
-{
-    return hkaSkeletonLocalFrameOnBoneClass_f;
-}
-}   // namespace f4m_1419b3bd0
-
-// @f4 0x1419b3bd0
-// hkaSkeleton::Partition::staticClass   hkaskeletonreflection.cpp:118
-namespace f4m_1419b3be0 {
-extern unsigned char hkaSkeletonPartitionClass_f[];
-
-void* hkaSkeleton_Partition_staticClass()
-{
-    return hkaSkeletonPartitionClass_f;
-}
-}   // namespace f4m_1419b3be0
-
 // @f4 0x1419b3be0
 // finishLoadedObjecthkaSkeletonLocalFrameOnBone   hkaskeletonreflection.cpp:72
 namespace f4m_1419b3bf0 {

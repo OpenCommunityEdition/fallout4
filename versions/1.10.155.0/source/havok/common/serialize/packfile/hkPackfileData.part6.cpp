@@ -362,21 +362,6 @@ void hkPackfileData_addImport(PairArrayOwner_14193fb80* owner, void* first, void
 }
 }   // namespace f4m_14193fb80
 
-// @f4 0x14193fc70
-// hkPackfileData::setContentsWithName   hkpackfiledata.cpp:207
-namespace f4m_14193fc80 {
-// src: PC_PDB_2019 0x14193fc80
-class hkPackfileData {
-public:
-    void setContentsWithName(void *, char const *);
-};
-
-void hkPackfileData::setContentsWithName(void * arg0, char const *)
-{
-    *reinterpret_cast<void **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10) = arg0;
-}
-}   // namespace f4m_14193fc80
-
 // @f4 0x14193fc80
 // hkPackfileData::setPackfileClassNameRegistry   hkpackfiledata.cpp:227
 namespace f4m_14193fc90 {
@@ -448,24 +433,6 @@ void hkPackfileData_setPackfileClassNameRegistry(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_14193fc90
 
-// @f4 0x14193fd10
-// hkPackfileData::finishedObjects   hkpackfiledata.cpp:135
-namespace f4m_14193fd20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x38];
-    int m38; // +0x38
-};
-
-
-bool hkPackfileData_finishedObjects(Object* apArg1)
-{
-    return (apArg1->m38 != 0);
-}
-}   // namespace f4m_14193fd20
-
 // @f4 0x14193fd20
 // baseOrSameClass   hkpackfiledata.cpp:140
 namespace f4m_14193fd30 {
@@ -536,22 +503,3 @@ hkObj* target_141940320(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141940320
-
-// @f4 0x141940930
-// hkPackfileData::getName   hkpackfiledata.h:35
-namespace f4m_141940940 {
-// Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
-// bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
-class Unk142596440 {
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* hkPackfileData_getName();
-};
-
-void* Unk142596440::hkPackfileData_getName() {
-    return unk18;
-}
-}   // namespace f4m_141940940

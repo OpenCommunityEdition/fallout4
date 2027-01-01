@@ -4,9 +4,11 @@ class __declspec(dllexport) BSFaceGenModelExtraData;
 namespace BSFaceGenDB { namespace TRI { class __declspec(dllexport) TriData; } }
 class __declspec(dllexport) BSFaceGenModelMeshData;
 
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"

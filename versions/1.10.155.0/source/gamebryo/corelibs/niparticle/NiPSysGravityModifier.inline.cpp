@@ -6,6 +6,7 @@ class __declspec(dllexport) NiParticleInfo;
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/niparticleinfo.h"
 #include "gamebryo/corelibs/niparticle/nipsysgravitymodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoadEnum<NiPSysGravityModifier::ForceType>(NiBinaryStream &, NiPSysGravityModifier::ForceType *);

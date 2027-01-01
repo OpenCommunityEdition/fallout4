@@ -7,20 +7,33 @@ class __declspec(dllexport) InventoryUpdateData;
 
 #include <memory>
 #include <xmemory0>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/hud/hudquickcontainerdatamodel.h"
 #include "game/interface/uimessagedata.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(FaderData *, std::default_delete<FaderData>);
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(DialogueMenuUtils::DialogueMessageData *, std::default_delete<DialogueMenuUtils::DialogueMessageData>);
@@ -132,6 +145,10 @@ template RefHandleUIData * std::unique_ptr<RefHandleUIData, std::default_delete<
 template TESFormUIData * std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::release();
 
 #ifdef BETAVERSION
+template DialogueMenuUtils::DialogueMessageData & mustDerefHelper::mustDerefT<DialogueMenuUtils::DialogueMessageData>(DialogueMenuUtils::DialogueMessageData *, char const *);
+template LoadingMenuData & mustDerefHelper::mustDerefT<LoadingMenuData>(LoadingMenuData *, char const *);
+template RefHandleUIData & mustDerefHelper::mustDerefT<RefHandleUIData>(RefHandleUIData *, char const *);
+template TESFormUIData & mustDerefHelper::mustDerefT<TESFormUIData>(TESFormUIData *, char const *);
 template FaderData * std::unique_ptr<FaderData, std::default_delete<FaderData>>::get() const;
 template DialogueMenuUtils::DialogueMessageData * std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::get() const;
 template LoadingMenuData * std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::get() const;

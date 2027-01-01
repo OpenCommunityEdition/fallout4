@@ -4,10 +4,12 @@ struct __declspec(dllexport) hkAabb16;
 struct __declspec(dllexport) hkAabb24_16_24_WithKey;
 struct __declspec(dllexport) hkAabb24_16_24;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/common/base/types/geometry/aabb20/hkaabb20.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/algorithm/sort/hkradixsort.h"

@@ -1,13 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSFaceGenMorph.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BSGeometry;
-class __declspec(dllexport) BSFaceGenBaseMorphExtraData;
 struct __declspec(dllexport) FffTriDiffMorphS;
 struct __declspec(dllexport) FffTriStatMorphS;
+class __declspec(dllexport) BSGeometry;
+class __declspec(dllexport) BSFaceGenBaseMorphExtraData;
 struct __declspec(dllexport) FffTriMorphS;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "facegen/trifileio.hpp"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "shared/facegen/bsfacegenmorphdata.h"

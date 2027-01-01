@@ -34,53 +34,6 @@ const char* hkFileSystem_Entry_getName(PathHolder_1416de480* holder)
 }
 }   // namespace f4m_1416de480
 
-// @f4 0x1416de4e0
-// hkFileSystem::Entry::setAll   hkfilesystem.cpp:70
-namespace f4m_1416de4f0 {
-class hkStringPtr
-{
-public:
-	hkStringPtr& operator=(const char* s);
-	const char* m_stringAndFlag;
-};
-
-template <class BITS, class STORAGE>
-class hkFlags
-{
-public:
-	STORAGE m_storage;
-};
-
-class hkFileSystem
-{
-public:
-	typedef __int64 TimeStamp;
-
-	class Entry
-	{
-	public:
-		enum FlagValues {};
-		void setAll(hkFileSystem* fs, const char* fullPath, hkFlags<FlagValues, unsigned int> flags, TimeStamp mt, __int64 sz);
-
-		hkFileSystem* m_fs;                          // 00
-		hkStringPtr m_path;                          // 08
-		TimeStamp m_mtime;                           // 10
-		__int64 m_size;                              // 18
-		hkFlags<FlagValues, unsigned int> m_flags;   // 20
-	};
-};
-
-// src: PC_PDB_2019 0x1416de4f0
-void hkFileSystem::Entry::setAll(hkFileSystem* fs, const char* fullPath, hkFlags<FlagValues, unsigned int> flags, TimeStamp mt, __int64 sz)
-{
-	m_fs = fs;
-	m_path = fullPath;
-	m_flags = flags;
-	m_mtime = mt;
-	m_size = sz;
-}
-}   // namespace f4m_1416de4f0
-
 // @f4 0x1416de530
 // hkFileSystem::Entry::openReader   hkfilesystem.cpp:34
 namespace f4m_1416de540 {
@@ -347,65 +300,6 @@ Iterator::~Iterator()
 }
 }
 }   // namespace f4m_1416ded10
-
-// @f4 0x1416df080
-// hkFileSystem::DirectoryListing::addEntry   hkfilesystem.h:214
-namespace f4m_1416df090 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkStringPtr_ctor(void*, void*);
-void hkArrayUtil_reserveMore(void*, Object*, int);
-
-void hkFileSystem_DirectoryListing_addEntry(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
-    {
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x28);
-    }
-    Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
-    {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = apArg2->m0;
-        hkStringPtr_ctor(&sub->m8, &apArg2->m8);
-        sub->m10 = apArg2->m10;
-        sub->m18 = apArg2->m18;
-        sub->m20 = apArg2->m20;
-        value4 = sub;
-    }
-    ++apArg1->m8;
-}
-}   // namespace f4m_1416df090
 
 // @f4 0x142ae0c50
 // `dynamic initializer for 'hkSingletonRegisterhkFileSystem''   hkfilesystem.cpp:168

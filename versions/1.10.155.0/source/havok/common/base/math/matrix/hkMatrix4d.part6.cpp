@@ -233,15 +233,3 @@ bool hkMatrix4d::isOk() const
     return col0Ok && col1Ok && col2Ok && col3Ok;
 }
 }   // namespace f4m_141a7e260
-
-// @f4 0x141a7e970
-// hkMatrix4UtilImpl<double>::setInverse   hkmatrix4util.inl:119
-namespace f4m_141a7e980 {
-void hkMatrix4UtilAlgo_setInverse(void*);
-
-void* hkMatrix4UtilImpl_setInverse(void* apArg1)
-{
-    hkMatrix4UtilAlgo_setInverse(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141a7e980

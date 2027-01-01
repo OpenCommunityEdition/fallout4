@@ -8,49 +8,6 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x142793f80
-// BSScript::Internal::VDescTable::VDescTable   bsscriptinternalvdesctable.cpp:38
-namespace f4m_142793f90 {
-void** Internal_VDescTable_ctor(void** apThis)
-{
-	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
-	return apThis;
-}
-}   // namespace f4m_142793f90
-
-// @f4 0x142794090
-// BSScript::Internal::VDescTable::~VDescTable   bsscriptinternalvdesctable.cpp:54
-namespace f4m_1427940a0 {
-void Internal_VDescTable_RemoveTable();
-
-void Internal_VDescTable_dtor(void)
-{
-    Internal_VDescTable_RemoveTable();
-    return;
-}
-}   // namespace f4m_1427940a0
-
-// @f4 0x1427940a0
-// BSScript::Internal::VDescTable::Adopt   bsscriptinternalvdesctable.cpp:69
-namespace f4m_1427940b0 {
-uint64_t Internal_VDescTable_RemoveTable();
-
-uint32_t Internal_VDescTable_Adopt(uint64_t arg1, uint64_t arg2)
-{
-    Internal_VDescTable_RemoveTable();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value2;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x8) = static_cast<uint16_t>(static_cast<uint32_t>(value4));
-    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(arg2 + 0xa);
-    *reinterpret_cast<uint16_t*>(arg1 + 0xa) = static_cast<uint16_t>(static_cast<uint32_t>(value6));
-    *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = 0;
-    return 0;
-}
-}   // namespace f4m_1427940b0
-
 // @f4 0x1427940f0
 // BSScript::Internal::VDescTable::RemoveTable   bsscriptinternalvdesctable.cpp:59
 namespace f4m_142794100 {
@@ -114,33 +71,6 @@ void VDescTable::RemoveTable()
 
 }}
 }   // namespace f4m_142794100
-
-// @f4 0x142794380
-// BSScript::Internal::StackIndexMap::~StackIndexMap   bsscriptinternalvdesctable.cpp:147
-namespace f4m_142794390 {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-void* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-void ScrapHeap_Deallocate(void* heap, void* block);
-
-// Frees the held block into the current heap (MemoryManager_GetThreadScrapHeap) of the engine heap manager.
-void Internal_StackIndexMap_dtor(void** holder)
-{
-    if (*holder) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&DAT_1438cc980), *holder);
-    }
-}
-}   // namespace f4m_142794390
 
 // @f4 0x1427943e0
 // BSScript::Internal::StackIndexMap::GetIndex   bsscriptinternalvdesctable.cpp:163

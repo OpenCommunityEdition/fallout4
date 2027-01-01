@@ -168,18 +168,6 @@ OffsetAnimationGenerator* OffsetAnimationGenerator::BSOffsetAnimationGenerator_c
 }
 }   // namespace f4m_141f6fe40
 
-// @f4 0x141f6fed0
-// BSOffsetAnimationGenerator::activate   bsoffsetanimationgenerator.cpp:80
-namespace f4m_141f6fee0 {
-void BSOffsetAnimationGenerator_SetupOffset();
-
-void BSOffsetAnimationGenerator_activate(void)
-{
-    BSOffsetAnimationGenerator_SetupOffset();
-    return;
-}
-}   // namespace f4m_141f6fee0
-
 // @f4 0x141f6fee0
 // BSOffsetAnimationGenerator::deactivate   bsoffsetanimationgenerator.cpp:88
 namespace f4m_141f6fef0 {
@@ -216,18 +204,6 @@ void* AllocAndConstruct_141f6ff10(void* arg) {
     return mem ? BSOffsetAnimationGenerator_ctor_2(mem, arg) : 0;
 }
 }   // namespace f4m_141f6ff10
-
-// @f4 0x141f6ff50
-// BSOffsetAnimationGenerator::getMaxNumChildren   bsoffsetanimationgenerator.cpp:117
-namespace f4m_141f6ff60 {
-void GetNumberOfChildren_f();
-
-void BSOffsetAnimationGenerator_getMaxNumChildren(void)
-{
-    GetNumberOfChildren_f();
-    return;
-}
-}   // namespace f4m_141f6ff60
 
 // @f4 0x141f6ff60
 // BSOffsetAnimationGenerator::getChildren   bsoffsetanimationgenerator.cpp:126
@@ -443,17 +419,6 @@ void BSOffsetAnimationGenerator_generate(Object4* apArg1, void* apArg2, Object3*
     }
 }
 }   // namespace f4m_141f70190
-
-// @f4 0x141f70250
-// BSOffsetAnimationGenerator::canRecycleOutput   bsoffsetanimationgenerator.cpp:192
-namespace f4m_141f70260 {
-class BSOffsetAnimationGenerator;
-
-bool BSOffsetAnimationGenerator_canRecycleOutput(const BSOffsetAnimationGenerator*)
-{
-    return true;
-}
-}   // namespace f4m_141f70260
 
 // @f4 0x141f70260
 // BSOffsetAnimationGenerator::updateSync   bsoffsetanimationgenerator.cpp:199

@@ -5,76 +5,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x14007d490
-// SpellItem::~SpellItem   spellitem.cpp:62
-namespace f4m_14007d490 {
-struct FormVTable;
-
-struct SpellForm
-{
-    const FormVTable* spellVtable;
-    uint64_t unidentified08;
-    uint64_t unidentified10;
-    uint64_t unidentified18;
-    uint64_t unidentified20;
-    uint64_t unidentified28;
-    uint64_t unidentified30;
-    uint64_t unidentified38;
-    uint64_t unidentified40;
-    uint64_t unidentified48;
-    uint64_t unidentified50;
-    uint64_t unidentified58;
-    uint64_t unidentified60;
-    const FormVTable* nameVtable;
-    uint64_t unidentified70;
-    const FormVTable* keywordVtable;
-    const FormVTable* keywordInterfaceVtable;
-    uint64_t unidentified88;
-    uint64_t unidentified90;
-    uint64_t unidentified98;
-    uint64_t unidentifieda0;
-    uint64_t unidentifieda8;
-    uint64_t unidentifiedb0;
-    uint64_t unidentifiedb8;
-    uint64_t unidentifiedc0;
-    uint64_t unidentifiedc8;
-    const FormVTable* componentVtable;
-    uint64_t unidentifiedd8;
-    const FormVTable* equipSlotVtable;
-    uint64_t unidentifiede8;
-    const FormVTable* descriptionVtable;
-};
-
-extern const FormVTable DAT_142c512e8;
-extern const FormVTable DAT_142c51718;
-extern const FormVTable DAT_142c51768;
-extern const FormVTable DAT_142c517b0;
-extern const FormVTable DAT_142c517d8;
-extern const FormVTable DAT_142c51828;
-extern const FormVTable DAT_142c51878;
-extern const FormVTable DAT_142c4bf38;
-
-void MagicItem_RemoveAllEffects(SpellForm* spell);
-void BGSMenuDisplayObject_dtor(const FormVTable** equipSlot);
-void MagicItem_dtor(SpellForm* spell);
-
-void SpellItem_dtor(SpellForm* spell)
-{
-    spell->spellVtable = &DAT_142c512e8;
-    spell->nameVtable = &DAT_142c51718;
-    spell->keywordVtable = &DAT_142c51768;
-    spell->keywordInterfaceVtable = &DAT_142c517b0;
-    spell->componentVtable = &DAT_142c517d8;
-    spell->equipSlotVtable = &DAT_142c51828;
-    spell->descriptionVtable = &DAT_142c51878;
-    MagicItem_RemoveAllEffects(spell);
-    spell->descriptionVtable = &DAT_142c4bf38;
-    BGSMenuDisplayObject_dtor(&spell->equipSlotVtable);
-    spell->componentVtable = &DAT_142c4bf38;
-    return MagicItem_dtor(spell);
-}
-}   // namespace f4m_14007d490
-
 // @f4 0x14007d540
 // SpellItem::InitializeData   spellitem.cpp:68
 namespace f4m_14007d540 {
@@ -101,14 +31,6 @@ void* SpellItem_InitializeData(S* self)
     return ((void* (*)(void*, void*))vt[8])((char*)self + 0xd0, DAT_1458d0580);
 }
 }   // namespace f4m_14007d540
-
-// @f4 0x14007d5b0
-// SpellItem::ClearData   spellitem.cpp:79
-namespace f4m_14007d5b0 {
-extern "C" void MagicItem_RemoveAllEffects(void* self);
-// src: PC_PDB_2019 0x14007d5b0
-void SpellItem_ClearData(void* self) { MagicItem_RemoveAllEffects(self); }
-}   // namespace f4m_14007d5b0
 
 // @f4 0x14007d5c0
 // SpellItem::InitItemImpl   spellitem.cpp:86
@@ -754,189 +676,6 @@ uint32_t SpellItem_GetNoDualCastModifications(I* self)
 }
 }   // namespace f4m_14007d720
 
-// @f4 0x14007d750
-// SpellItem::SetCastingType   spellitem.cpp:266
-namespace f4m_14007d750 {
-// An object whose state value at +0x118 is set and then acted on (its earlier fields are not known here).
-struct StatefulObject
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	void* unk58;
-	void* unk60;
-	void* unk68;
-	void* unk70;
-	void* unk78;
-	void* unk80;
-	void* unk88;
-	void* unk90;
-	void* unk98;
-	void* unkA0;
-	void* unkA8;
-	void* unkB0;
-	void* unkB8;
-	void* unkC0;
-	void* unkC8;
-	void* unkD0;
-	void* unkD8;
-	void* unkE0;
-	void* unkE8;
-	void* unkF0;
-	void* unkF8;
-	void* unk100;
-	void* unk108;
-	void* unk110;
-	int m_state;
-
-	void MagicItem_SetCastingType();
-	void SpellItem_SetCastingType(int a_state);
-};
-
-// Sets the state, then lets the object react to it.
-void StatefulObject::SpellItem_SetCastingType(int a_state)
-{
-	m_state = a_state;
-	MagicItem_SetCastingType();
-}
-}   // namespace f4m_14007d750
-
-// @f4 0x14007d770
-// SpellItem::SetDelivery   spellitem.cpp:273
-namespace f4m_14007d770 {
-extern void MagicItem_SetDelivery(void*, uint32_t);
-
-struct S {
-    virtual bool f0();
-    virtual bool f1();
-    virtual bool f2();
-    virtual bool f3();
-    virtual bool f4();
-    virtual bool f5();
-    virtual bool f6();
-    virtual bool f7();
-    virtual bool f8();
-    virtual bool f9();
-    virtual bool f10();
-    virtual bool f11();
-    virtual bool f12();
-    virtual bool f13();
-    virtual bool f14();
-    virtual bool f15();
-    virtual bool f16();
-    virtual bool f17();
-    virtual bool f18();
-    virtual bool f19();
-    virtual bool f20();
-    virtual bool f21();
-    virtual bool f22();
-    virtual bool f23();
-    virtual bool f24();
-    virtual bool f25();
-    virtual bool f26();
-    virtual bool f27();
-    virtual bool f28();
-    virtual bool f29();
-    virtual bool f30();
-    virtual bool f31();
-    virtual bool f32();
-    virtual bool f33();
-    virtual bool f34();
-    virtual bool f35();
-    virtual bool f36();
-    virtual bool f37();
-    virtual bool f38();
-    virtual bool f39();
-    virtual bool f40();
-    virtual bool f41();
-    virtual bool f42();
-    virtual bool f43();
-    virtual bool f44();
-    virtual bool f45();
-    virtual bool f46();
-    virtual bool f47();
-    virtual bool f48();
-    virtual bool f49();
-    virtual bool f50();
-    virtual bool f51();
-    virtual bool f52();
-    virtual bool f53();
-    virtual bool f54();
-    virtual bool f55();
-    virtual bool f56();
-    virtual bool f57();
-    virtual bool f58();
-    virtual bool f59();
-    virtual bool f60();
-    virtual bool f61();
-    virtual bool f62();
-    virtual bool f63();
-    virtual bool f64();
-    virtual bool f65();
-    virtual bool f66();
-    virtual bool f67();
-    virtual bool f68();
-    virtual bool f69();
-    virtual bool f70();
-    virtual bool f71();
-    virtual bool f72();
-    virtual bool f73();
-    virtual bool f74();
-    virtual bool f75();
-    virtual bool f76();
-    virtual bool f77();
-    virtual bool f78();
-    virtual bool f79();
-    virtual bool f80();
-    virtual bool f81();
-    virtual bool f82();
-    virtual bool f83();
-    virtual bool f84();
-    virtual bool f85();
-    virtual bool f86();
-    virtual bool f87();
-    virtual bool f88();
-    virtual bool f89();
-    virtual bool f90();
-    virtual bool f91();
-    virtual bool f92();
-    virtual bool f93();
-    virtual bool f94();
-    virtual bool f95();
-    virtual bool f96();
-    virtual bool f97();
-    virtual bool f98();
-    virtual bool f99();
-    virtual bool f100();
-    virtual bool f101();
-    virtual bool f102();
-    virtual bool f103();
-    virtual bool f104();
-    virtual bool f105();
-    virtual bool f106();
-    virtual bool f107();
-    virtual bool f108();
-    char pad[0x11c - 8];
-    uint32_t field;
-};
-
-void SpellItem_SetDelivery(S* self, uint32_t value)
-{
-    if (self->f108()) {
-        self->field = value;
-        MagicItem_SetDelivery(self, value);
-    }
-}
-}   // namespace f4m_14007d770
-
 // @f4 0x14007d7b0
 // SpellItem::GetAssociatedSkill   spellitem.cpp:304
 namespace f4m_14007d7b0 {
@@ -1381,42 +1120,6 @@ float SpellItem::GetChargeTime() const
 }
 }   // namespace f4m_14007d990
 
-// @f4 0x14007dae0
-// SpellItem::GetRange   spellitem.cpp:321
-namespace f4m_14007dae0 {
-struct Obj {
-    char m_pad_0x0[0x124];
-    float m_value;
-};
-
-float SpellItem_GetRange(Obj* self) { return self->m_value; }
-}   // namespace f4m_14007dae0
-
-// @f4 0x14007daf0
-// SpellItem::IsTwoHanded   spellitem.cpp:326
-namespace f4m_14007daf0 {
-struct VT { char pad[0x38]; void* (*fn)(void*, uint32_t); };
-bool SpellItem_IsTwoHanded(char* self)
-{
-    void* o = (char*)self + 0xd0;
-    VT* vt = *(VT**)o;
-    void* r = vt->fn(o, 0);
-    return r && (*(uint8_t*)((char*)r + 0x38) & 1);
-}
-}   // namespace f4m_14007daf0
-
-// @f4 0x14007db30
-// SpellItem::InitFromChunk   spellitem.cpp:335
-namespace f4m_14007db30 {
-extern "C" void TESFile_GetChunkDataStructStream(void* a, void* b);
-struct SDB30 { char pad[0x108]; };
-
-void SpellItem_InitFromChunk(void* a, SDB30* b)
-{
-    TESFile_GetChunkDataStructStream(b, (char*)a + 0x108);
-}
-}   // namespace f4m_14007db30
-
 // @f4 0x14007db50
 // SpellItem::LoadMagicItemChunk   spellitem.cpp:107
 namespace f4m_14007db50 {
@@ -1538,45 +1241,6 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
 }
 }   // namespace f4m_14007db50
 
-// @f4 0x14007dc00
-// SpellItem::LoadChunkDataPostProcess   spellitem.cpp:123
-namespace f4m_14007dc00 {
-struct SDC00 { char pad[0x128]; void* field; };
-struct DDC00 { char pad[0x2b0]; uint16_t code; };
-
-void SpellItem_LoadChunkDataPostProcess(SDC00* a, DDC00* b)
-{
-    if (b->code < 0x22) a->field = 0;
-}
-}   // namespace f4m_14007dc00
-
-// @f4 0x14007dc20
-// SpellItem::CopyMagicItemData   spellitem.cpp:133
-namespace f4m_14007dc20 {
-struct SDC20 {
-    char pad0[0x1a];
-    unsigned char tag;
-    char pad1[0xed];
-    int f108, f10c, f110, f114, f118, f11c, f120, f124;
-    void* p128;
-};
-
-void SpellItem_CopyMagicItemData(SDC20* dst, SDC20* src)
-{
-    if (!src) return;
-    if (src->tag != dst->tag) return;
-    dst->f108 = src->f108;
-    dst->f10c = src->f10c;
-    dst->f110 = src->f110;
-    dst->f118 = src->f118;
-    dst->f114 = src->f114;
-    dst->f11c = src->f11c;
-    dst->f120 = src->f120;
-    dst->f124 = src->f124;
-    dst->p128 = src->p128;
-}
-}   // namespace f4m_14007dc20
-
 // @f4 0x14007dcb0
 // SpellItem::Data::LoadFrom   spellitem.cpp:342
 namespace f4m_14007dcb0 {
@@ -1623,34 +1287,6 @@ void ReadWidenedRecord(packed_record::Record* output, packed_record::Reader* rea
 }
 }   // namespace f4m_14007dcb0
 
-// @f4 0x14007df00
-// <lambda_f66419c3dfa7c62aec508f816e8ed72a>::<lambda_f66419c3dfa7c62aec508f816e8ed72a>   bsqueuedresourcecollection.h:216
-namespace f4m_14007df00 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_f66419c3_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14007df00
-
-// @f4 0x14007df10
-// <lambda_f66419c3dfa7c62aec508f816e8ed72a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14007df10 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f66419c3_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14007df10
-
 // @f4 0x14007df90
 // <lambda_32545ab8404dd765b11c8970d362837e>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14007df90 {
@@ -1667,52 +1303,6 @@ bool lambda_32545ab8_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_14007df90
-
-// @f4 0x14007e010
-// <lambda_8ac134569d5abe229742cc6019abcb9f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14007e010 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8ac13456_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14007e010
-
-// @f4 0x14007e0a0
-// <lambda_6df4946caca30253be8518e742bd5d7e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14007e0a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_6df4946c_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14007e0a0
-
-// @f4 0x14007e0c0
-// <lambda_6df4946caca30253be8518e742bd5d7e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14007e0c0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_6df4946c(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14007e0c0
 
 // @f4 0x14007e0f0
 // <lambda_f4465f3215b026e55e42d500c116c737>::operator()   bsqueuedresourcecollection.h:251
@@ -1741,94 +1331,6 @@ bool lambda_f4465f32_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14007e0f0
-
-// @f4 0x14007e1c0
-// <lambda_5a5863c551dea1b504bf43a95daa6143>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14007e1c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5a5863c5_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14007e1c0
-
-// @f4 0x14007e210
-// <lambda_5a5863c551dea1b504bf43a95daa6143>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14007e210 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5a5863c5(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14007e210
-
-// @f4 0x14007e300
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_4a756c427e634874938dde26bb8aefec> >   bstarray.h:712
-namespace f4m_14007e300 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_14007e300
 
 // @f4 0x14007e380
 // BGSEquipSlot::ForEachBaseSlot<<lambda_f6816733214c923dd6d9c8ef9486f28f>,<lambda_aac571ceb26479f25a80ab0f20a59873> >   bgsequipslot.h:126
@@ -1874,45 +1376,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
 }
 }   // namespace f4m_14007e380
 
-// @f4 0x14007e740
-// SpellItem::`scalar deleting destructor'
-namespace f4m_14007e740 {
-class SpellItem {
-public:
-    void* SpellItem_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void SpellItem_dtor(void* object);
-
-void* SpellItem::SpellItem_scalar_deleting_destructor(unsigned int flags)
-{
-    SpellItem_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_14007e740
-
-// @f4 0x1429a5c80
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429a5c90 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429a5c90
-
 // @f4 0x1429a5c90
 // `dynamic initializer for 'NukaColaSpell_DO''   spellitem.cpp:45
 namespace f4m_1429a5ca0 {
@@ -1943,55 +1406,6 @@ void init_SpellEquipSlot()
 }
 }   // namespace f4m_1429a5ce0
 
-// @f4 0x1429a5d10
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a5d20 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a5d20
-
-// @f4 0x1429a5d30
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429a5d40 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a5d40
-
-// @f4 0x1429a5d50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429a5d60 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a5d60
-
-// @f4 0x1429a5d70
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429a5d80 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a5d80
-
 // @f4 0x1429a5d90
 // `anonymous namespace'::`dynamic initializer for 'sSpellItemFactory''   spellitem.cpp:49
 namespace f4m_1429a5da0 {
@@ -2008,42 +1422,6 @@ void init_sSpellItemFactory()
 	atexit_f(destroy_sSpellItemFactory);
 }
 }   // namespace f4m_1429a5da0
-
-// @f4 0x1429a5dc0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a5dd0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d05e4;
-extern "C" float DAT_1458d05e8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d05e4 = v;
-    DAT_1458d05e8 = v;
-}
-}   // namespace f4m_1429a5dd0
-
-// @f4 0x1429a5df0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a5e00 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d05d4;
-extern "C" float DAT_1458d05d8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d05d4 = v;
-    DAT_1458d05d8 = v;
-}
-}   // namespace f4m_1429a5e00
 
 // @f4 0x142b54220
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

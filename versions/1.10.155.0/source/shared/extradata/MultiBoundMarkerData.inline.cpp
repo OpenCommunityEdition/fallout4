@@ -1,20 +1,27 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MultiBoundMarkerData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiPoint3A;
+class __declspec(dllexport) BSMultiBoundOBB;
 class __declspec(dllexport) BSMultiBoundAABB;
 class __declspec(dllexport) BSMultiBound;
 #ifdef BETAVERSION
+class __declspec(dllexport) NiAlphaProperty;
 class __declspec(dllexport) NiProperty;
 class __declspec(dllexport) MultiBoundMarkerData;
-class __declspec(dllexport) NiAlphaProperty;
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundaabb.h"
+#include "bsmain/bsmultiboundobb.h"
 #include "bsmain/bsmultiboundshape.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #ifdef BETAVERSION

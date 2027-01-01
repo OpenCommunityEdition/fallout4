@@ -51,6 +51,16 @@ class Coff:
                 found.setdefault(s[0], []).append((s[2], s[1]))
         return found
 
+    def end(self, section, start):
+        """Where the function at `start` ends: at the next one in the section, or with it. The code that cleans up after the exceptions of a function is
+        several functions in one section."""
+        if not hasattr(self, "starts"):
+            self.starts = {}
+            for s in self.symbols:
+                if s and s[2] > 0 and s[3] == 0x20:
+                    self.starts.setdefault(s[2], set()).add(s[1])
+        return min((x for x in self.starts.get(section, ()) if x > start), default=self.sections[section][2])
+
     def repeated(self, defined, names):
         """The sections that a linker would leave out, because what they define is in `defined` already; and those that go with them."""
         out, owner = set(), {}

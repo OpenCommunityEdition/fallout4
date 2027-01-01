@@ -1,9 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for EyeTracking.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) BSFaceGenAnimationData;
 class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) BSShaderManager;
 
+#include "bscore/bscoreutils.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsshadermanager.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
@@ -11,9 +16,19 @@ class __declspec(dllexport) NiMatrix3;
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
+#include "shared/misc/lipsynchanimdb.h"
 #ifdef BETAVERSION
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #endif
 
 template void BSSwap<NiPointer<BSFaceGenAnimationData>>(NiPointer<BSFaceGenAnimationData> &, NiPointer<BSFaceGenAnimationData> &);

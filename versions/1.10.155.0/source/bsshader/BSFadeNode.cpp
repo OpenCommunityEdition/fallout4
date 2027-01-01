@@ -1,6 +1,8 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsfadenode.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
 
 SettingT<INISettingCollection> BSFadeNode::iMinNearDistance("iFadeNodeMinNearDistance:LOD", 500);
 SettingT<INIPrefSettingCollection> fMeshLODLevel1FadeDist("fMeshLODLevel1FadeDist:Display", 3500.0f);
@@ -17,9 +19,27 @@ SettingT<INIPrefSettingCollection> fSkyCellRefFadeDistance("fSkyCellRefFadeDista
 SettingT<INISettingCollection> bMeshLODRenderAllLevels("bMeshLODRenderAllLevels:LOD", false);
 SettingT<INISettingCollection> BSFadeNode::fLODMultTrees("fLODMultTrees:LOD", 0.5f);
 
+void RegisterBSFadeNode() {
+    NiStream::RegisterLoader("BSFadeNode", NiNode::CreateObject);
+}
+
+void UnregisterBSFadeNode() {
+    NiStream::UnregisterLoader("BSFadeNode");
+}
+
 void BSFadeNode::SetFadeDistanceOverride(float afDistance) {
     if (afDistance == -1.0f)
         fFadeDistanceOverride = -1.0f;
     else
         fFadeDistanceOverride = afDistance;
+}
+
+bool CheckFlag(unsigned int aFlag, unsigned int aCheck) {
+    return (aCheck & aFlag) != 0;
+}
+
+unsigned int SetFlag(unsigned int aFlag, unsigned int aSet, bool abTF) {
+    if (abTF)
+        return aFlag | aSet;
+    return ~aSet & aFlag;
 }

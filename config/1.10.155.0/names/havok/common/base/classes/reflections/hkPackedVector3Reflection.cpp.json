@@ -6,13 +6,9 @@
 "?hkClass_ctor@f4m_142b008b0@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b00910@@YAXPEAXPEBD0I_KI2IPEBXI22II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkPackedVector3Class_Members@f4m_142b008b0@@3PAEA": "hkPackedVector3Class_Members",
-"?hkPackedVector3Class_f@f4m_141de8b50@@3PAEA": "?hkPackedVector3Class@@3VhkClass@@B",
 "?hkPackedVector3Class_f@f4m_142b008b0@@3PAEA": "?hkPackedVector3Class@@3VhkClass@@B",
-"?hkPackedVector3_staticClass@f4m_141de8b50@@YAPEAXXZ": "?staticClass@hkPackedVector3@@SAAEBVhkClass@@XZ",
 "?hkPackedVector8_3Class_Members@f4m_142b00910@@3PAEA": "hkPackedVector8_3Class_Members",
-"?hkPackedVector8_3Class_f@f4m_141de8b60@@3PAEA": "?hkPackedVector8_3Class@@3VhkClass@@B",
 "?hkPackedVector8_3Class_f@f4m_142b00910@@3PAEA": "?hkPackedVector8_3Class@@3VhkClass@@B",
-"?hkPackedVector8_3_staticClass@f4m_141de8b60@@YAPEAXXZ": "?staticClass@hkPackedVector8_3@@SAAEBVhkClass@@XZ",
 "?init_hkPackedVector3Class@f4m_142b008b0@@YAXXZ": "`dynamic initializer for 'hkPackedVector3Class''"
 }
 }

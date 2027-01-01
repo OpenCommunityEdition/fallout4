@@ -3,62 +3,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x1428bee70
-// BSParticleShader::BSParticleShader   bsparticleshader.cpp:48
-namespace f4m_1428bee80 {
-uint64_t BSShader_ctor(uint64_t, uint64_t);
-
-extern unsigned char DAT_14309c870[];
-extern unsigned char DAT_14309c7f8[];
-extern unsigned char DAT_14309c868[];
-extern uint64_t BSParticleShader_pInstance;
-
-uint64_t BSParticleShader_ctor(uint64_t arg1)
-{
-    BSShader_ctor(arg1, reinterpret_cast<uintptr_t>(DAT_14309c870));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 3;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_14309c7f8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(DAT_14309c868);
-    BSParticleShader_pInstance = arg1;
-    return arg1;
-}
-}   // namespace f4m_1428bee80
-
-// @f4 0x1428beec0
-// BSParticleShader::~BSParticleShader   bsparticleshader.cpp:59
-namespace f4m_1428beed0 {
-extern void* DAT_14309c7f8[]; // ??_7BSParticleShader@@6B@
-extern void* DAT_14309c868[]; // the vtable of the reload interface part at 0x10
-
-class BSParticleShader;
-extern BSParticleShader* BSParticleShader_pInstance; // BSParticleShader::pInstance
-
-void BSShader_DeleteShaders();                         // releases the shared particle resources
-void BSShader_dtor(BSParticleShader* shader); // BSShader destructor
-
-// src: RTTI
-class BSParticleShader
-{
-public:
-    void BSParticleShader_dtor();
-
-    void**   vtable;       // 0x00
-    uint64_t unk08;
-    void**   reloadVtable; // 0x10, the BSReloadShaderI part
-};
-
-// Destructor: reinstalls this class's vtables, clears the instance pointer, releases the shared resources, then
-// destroys the base part.
-void BSParticleShader::BSParticleShader_dtor()
-{
-    vtable = DAT_14309c7f8;
-    reloadVtable = DAT_14309c868;
-    BSParticleShader_pInstance = NULL;
-    BSShader_DeleteShaders();
-    BSShader_dtor(this);
-}
-}   // namespace f4m_1428beed0
-
 // @f4 0x1428bef10
 // BSParticleShader::RestoreTechnique   bsparticleshader.cpp:122
 namespace f4m_1428bef20 {
@@ -359,19 +303,6 @@ void BSParticleShader::BSParticleShader_RestoreGeometry(ParticlePass* pass)
 }
 }   // namespace f4m_1428bfc00
 
-// @f4 0x1428bfd30
-// BSParticleShader::GetTechniqueName   bsparticleshader.cpp:333
-namespace f4m_1428bfd40 {
-const char* BSParticleShaderTechniques_GetString(uint32_t kind);
-void BSsprintf(char* buffer, uint32_t size, const char* format, ...);
-
-// Writes "Particle<name>" for the kind into the buffer.
-void BSParticleShader_GetTechniqueName(void* self, uint32_t kind, char* buffer, uint32_t size)
-{
-    BSsprintf(buffer, size, "Particle%s", BSParticleShaderTechniques_GetString(kind));
-}
-}   // namespace f4m_1428bfd40
-
 // @f4 0x1428bfd80
 // BSParticleShader::GeometrySetupConstantWorldViewProj   bsparticleshader.cpp:378
 namespace f4m_1428bfd90 {
@@ -486,43 +417,3 @@ void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int technique
     }
 }
 }   // namespace f4m_1428bfd90
-
-// @f4 0x1428bff20
-// BSParticleShader::`scalar deleting destructor'
-namespace f4m_1428bff30 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// BSParticleShader (src: RTTI)
-struct BSParticleShader {
-    const void* const* vtable;
-    char unknown08[0x08];
-    const void* const* vtableBSReloadShaderI;
-};
-
-// src: RTTI vtable ??_7BSParticleShader@@6B@
-extern const void* const DAT_14309c7f8[];
-// src: RTTI vtable ??_7BSParticleShader@@6BBSReloadShaderI@@@
-extern const void* const DAT_14309c868[];
-extern void* BSParticleShader_pInstance;
-void BSShader_DeleteShaders(void* object);
-void BSShader_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the BSParticleShader vtable)
-BSParticleShader* BSParticleShader_ScalarDeletingDestructor(BSParticleShader* object, uint32_t flags)
-{
-    object->vtable = DAT_14309c7f8;
-    object->vtableBSReloadShaderI = DAT_14309c868;
-    BSParticleShader_pInstance = 0;
-    BSShader_DeleteShaders(object);
-    BSShader_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1428bff30

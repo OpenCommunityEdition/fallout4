@@ -7,6 +7,40 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
+// @f4 0x141fe97a0
+// hkMath::countBitsSet   hkssemathfuncs.inl:2300
+namespace f4m_141fe97b0 {
+extern "C" const volatile __m128i DAT_142dbc0f0;
+extern "C" const volatile __m128i DAT_142dbc100;
+extern "C" const volatile __m128i DAT_142dbc110;
+
+int hkMath_countBitsSet(unsigned int value) {
+    __m128i m55 = _mm_load_si128((const __m128i*)&DAT_142dbc110);
+    __m128i m33 = _mm_load_si128((const __m128i*)&DAT_142dbc100);
+    __m128i m0f = _mm_load_si128((const __m128i*)&DAT_142dbc0f0);
+    __m128i x = _mm_cvtsi32_si128((int)value);
+    __m128i y = x;
+    x = _mm_and_si128(x, m55);
+    y = _mm_srli_epi16(y, 1);
+    y = _mm_and_si128(y, m55);
+    y = _mm_add_epi8(y, x);
+    x = y;
+    y = _mm_and_si128(y, m33);
+    x = _mm_srli_epi16(x, 2);
+    x = _mm_and_si128(x, m33);
+    x = _mm_add_epi8(x, y);
+    __m128i z = x;
+    z = _mm_srli_epi16(z, 4);
+    z = _mm_add_epi8(z, x);
+    z = _mm_and_si128(z, m0f);
+    __m128i zero = _mm_setzero_si128();
+    z = _mm_sad_epu8(z, zero);
+    x = _mm_shuffle_epi32(z, 0x4e);
+    x = _mm_add_epi32(x, z);
+    return _mm_cvtsi128_si32(x);
+}
+}   // namespace f4m_141fe97b0
+
 // @f4 0x141fed770
 // hkcdConvexCellsTree2D::operator new   hkcdconvexcellstree2d.h:21
 namespace f4m_141fed780 {

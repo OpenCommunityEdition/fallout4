@@ -35,25 +35,6 @@ Object* hkStaticClassNameRegistry_ctor(Object* apArg1, void* apArg2, int apArg3,
 }
 }   // namespace f4m_1417fb400
 
-// @f4 0x1417fb420
-// hkStaticClassNameRegistry::getName   hkstaticclassnameregistry.cpp:25
-namespace f4m_1417fb430 {
-// hkStaticClassNameRegistry_getName: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t hkStaticClassNameRegistry_getName(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_1417fb430
-
 // @f4 0x1417fb430
 // hkStaticClassNameRegistry::getClassByName   hkstaticclassnameregistry.cpp:45
 namespace f4m_1417fb440 {

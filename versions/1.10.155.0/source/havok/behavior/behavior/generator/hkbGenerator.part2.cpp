@@ -20,23 +20,6 @@ void hkbGenerator_dtor(void** apThis)
 }
 }   // namespace f4m_1418a4df0
 
-// @f4 0x1418a4e10
-// hkbGenerator::canRecycleOutput   hkbgenerator.cpp:19
-namespace f4m_1418a4e20 {
-// src: PC_PDB_2019 (hkbGenerator), 136 bytes
-class hkbGenerator {
-public:
-    virtual bool canRecycleOutput() const;
-};
-
-// The base generator does not recycle its output.
-// src: PC_PDB_2019 0x1418a4e20
-bool hkbGenerator::canRecycleOutput() const
-{
-    return false;
-}
-}   // namespace f4m_1418a4e20
-
 // @f4 0x1418a4e20
 // hkbGenerator::updateSync   hkbgenerator.cpp:24
 namespace f4m_1418a4e30 {
@@ -101,19 +84,6 @@ void* hkbGenerator_updateSync(Object* apArg1)
     return value5;
 }
 }   // namespace f4m_1418a4e30
-
-// @f4 0x1418a4ea0
-// hkbGenerator::setLocalTime   hkbgenerator.cpp:51
-namespace f4m_1418a4eb0 {
-struct Obj_1418a4eb0
-{
-    void hkbGenerator_setLocalTime();
-};
-
-void Obj_1418a4eb0::hkbGenerator_setLocalTime()
-{
-}
-}   // namespace f4m_1418a4eb0
 
 // @f4 0x1418a4eb0
 // hkbGenerator::computePartitionInfo   hkbgenerator.cpp:29

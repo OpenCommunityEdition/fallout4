@@ -176,25 +176,6 @@ SaveStorageWrapper::~SaveStorageWrapper()
 }
 }   // namespace f4m_140d0a4a0
 
-// @f4 0x140d0a4f0
-// SaveStorageWrapper::GetSize   bgssaveloadstoragewrappers.cpp:47
-namespace f4m_140d0a500 {
-// SaveStorageWrapper virtual slot 1: reports failure by returning -1.
-// src: RTTI
-
-class SaveStorageWrapper
-{
-public:
-    virtual void slot00();
-    virtual long long Cancel();
-};
-
-long long SaveStorageWrapper::Cancel()
-{
-    return -1;
-}
-}   // namespace f4m_140d0a500
-
 // @f4 0x140d0a500
 // SaveStorageWrapper::GetPosition   bgssaveloadstoragewrappers.cpp:54
 namespace f4m_140d0a510 {
@@ -229,17 +210,6 @@ extern "C" uint64_t SaveStorageWrapper_GetPosition(Obj_140d0a510* self)
     return static_cast<uint64_t>(v - self->unk28) + rdi;
 }
 }   // namespace f4m_140d0a510
-
-// @f4 0x140d0a550
-// SaveStorageWrapper::Seek   bgssaveloadstoragewrappers.cpp:69
-namespace f4m_140d0a560 {
-class SaveStorageWrapper;
-
-unsigned int SaveStorageWrapper_Seek(const SaveStorageWrapper*)
-{
-    return 0x2u;
-}
-}   // namespace f4m_140d0a560
 
 // @f4 0x140d0a560
 // SaveStorageWrapper::Read   bgssaveloadstoragewrappers.cpp:78
@@ -341,25 +311,6 @@ LoadStorageWrapper* LoadStorageWrapper_ctor(LoadStorageWrapper* thisObj, BGSSave
 }
 }   // namespace f4m_140d0a620
 
-// @f4 0x140d0a650
-// LoadStorageWrapper::GetSize   bgssaveloadstoragewrappers.cpp:137
-namespace f4m_140d0a660 {
-// LoadStorageWrapper virtual slot 1: reports failure by returning -1.
-// src: RTTI
-
-class LoadStorageWrapper
-{
-public:
-    virtual void slot00();
-    virtual long long Cancel();
-};
-
-long long LoadStorageWrapper::Cancel()
-{
-    return -1;
-}
-}   // namespace f4m_140d0a660
-
 // @f4 0x140d0a660
 // LoadStorageWrapper::GetPosition   bgssaveloadstoragewrappers.cpp:144
 namespace f4m_140d0a670 {
@@ -380,17 +331,6 @@ unsigned int LoadStorageWrapper_GetPosition(Object* apThis)
 	return (unsigned int)r0 - apThis->u28;
 }
 }   // namespace f4m_140d0a670
-
-// @f4 0x140d0a690
-// LoadStorageWrapper::Seek   bgssaveloadstoragewrappers.cpp:153
-namespace f4m_140d0a6a0 {
-class LoadStorageWrapper;
-
-unsigned int LoadStorageWrapper_Seek(const LoadStorageWrapper*)
-{
-    return 0x2u;
-}
-}   // namespace f4m_140d0a6a0
 
 // @f4 0x140d0a6a0
 // LoadStorageWrapper::Read   bgssaveloadstoragewrappers.cpp:162

@@ -50,100 +50,6 @@ hkTypeManager::Type* hkTypeManager::Type::findTerminal()  // src: PC_PDB_2019 0x
 }
 }   // namespace f4m_141935b30
 
-// @f4 0x141935b50
-// hkTypeManager::Type::getTupleSize   hktypemanager.cpp:21
-namespace f4m_141935b60 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0xc];
-    int m10; // +0x10
-};
-
-
-int hkTypeManager_Type_getTupleSize(Object* apArg1)
-{
-    if (apArg1->m0 == 9)
-    {
-        return apArg1->m10;
-    }
-    return -1;
-}
-}   // namespace f4m_141935b60
-
-// @f4 0x141935b70
-// hkTypeManager::Type::getTypeName   hktypemanager.cpp:26
-namespace f4m_141935b80 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0xc];
-    void* m10; // +0x10
-};
-
-
-void* hkTypeManager_Type_getTypeName(Object* apArg1)
-{
-    if (apArg1->m0 == 6)
-    {
-        return apArg1->m10;
-    }
-    return 0;
-}
-}   // namespace f4m_141935b80
-
-// @f4 0x141935b90
-// hkTypeManager::Type::calcHash   hktypemanager.cpp:65
-namespace f4m_141935ba0 {
-int hkTypeManager_Type_calcHash();
-
-int hkTypeManager_Type_calcHash_2()
-{
-    int result = hkTypeManager_Type_calcHash();
-    return (result == -1 ? 0x7af1f32a : result);
-}
-}   // namespace f4m_141935ba0
-
-// @f4 0x141935bb0
-// hkTypeManager::Type::asText   hktypemanager.cpp:132
-namespace f4m_141935bc0 {
-void hkTypeManager_Type_asText();
-
-void hkTypeManager_Type_asText_2(void)
-{
-    hkTypeManager_Type_asText();
-    return;
-}
-}   // namespace f4m_141935bc0
-
-// @f4 0x141935ca0
-// hkTypeManager::Type::isEqual   hktypemanager.cpp:205
-namespace f4m_141935cb0 {
-struct Object;
-
-struct Object
-{
-    unsigned char m0; // +0x0
-};
-
-void hkTypeManager_Type_isEqual(void*, void*, void*);
-
-void* hkTypeManager_Type_isEqual_2(void* apArg1, Object* apArg2, void* apArg3)
-{
-    if (apArg3 == apArg1)
-    {
-        apArg2->m0 = 1;
-        return apArg2;
-    }
-    hkTypeManager_Type_isEqual(apArg2, apArg1, apArg3);
-    return apArg2;
-}
-}   // namespace f4m_141935cb0
-
 // @f4 0x141935ce0
 // hkTypeManager::Type::asText   hktypemanager.cpp:98
 namespace f4m_141935cf0 {
@@ -1139,28 +1045,6 @@ void hkTypeManager_makeTuple(void* apArg1, void* apArg2, int apArg3)
     hkTypeManager_addType(apArg1, &tmp, apArg3);
 }
 }   // namespace f4m_141936920
-
-// @f4 0x141936960
-// hkTypeManager::getClassPointer   hktypemanager.cpp:551
-namespace f4m_141936970 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkTypeManager
-{
-public:
-    struct Type;
-
-    Type* addClass(const char* name);
-    Type* makePointer(Type* type);
-    Type* hkTypeManager_getClassPointer(const char* name);
-};
-
-hkTypeManager::Type* hkTypeManager::hkTypeManager_getClassPointer(const char* name)
-{
-    return makePointer(addClass(name));
-}
-}   // namespace f4m_141936970
 
 // @f4 0x141936990
 // hkTypeManager::replaceParent   hktypemanager.cpp:493

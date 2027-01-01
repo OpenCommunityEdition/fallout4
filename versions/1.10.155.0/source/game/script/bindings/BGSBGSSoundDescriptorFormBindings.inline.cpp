@@ -2,11 +2,16 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSSoundHandle;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripttypetraits.h"
 #include "game/script/eventhandlers/bgsgamescriptsoundcallbackmgr.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"

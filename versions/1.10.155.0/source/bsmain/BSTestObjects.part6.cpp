@@ -8,54 +8,6 @@
 #include "NiPointer.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141cdee80
-// BSTestObjects::CreateBox   bstestobjects.cpp:231
-namespace f4m_141cdee90 {
-// src: PC_PDB_2019 0x141cdee90
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
-
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-};
-
-extern "C" NiAVObject* BSTestObjects_CreateBox(const NiPoint3& arMin, const NiPoint3& arMax, float afBottom, float afTop,
-                                     float afLeft, float afRight, const NiColorA* apColor, const NiColorA* apColor2);
-
-class BSTestObjects
-{
-public:
-    static NiAVObject* CreateBox(const NiPoint3& arCenter, float afRadius, const NiColorA* apColor);
-};
-
-NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arCenter, float afRadius, const NiColorA* apColor)
-{
-    NiPoint3 rightCorner(arCenter.x, arCenter.y - afRadius, arCenter.z);
-    NiPoint3 leftCorner(arCenter.x, arCenter.y + afRadius, arCenter.z);
-    return BSTestObjects_CreateBox(rightCorner, leftCorner, afRadius, afRadius, afRadius, afRadius, apColor, apColor);
-}
-}   // namespace f4m_141cdee90
-
 // @f4 0x141cdf880
 // BSTestObjects::CreateSphere   bstestobjects.cpp:428
 namespace f4m_141cdf890 {

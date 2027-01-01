@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hkEmptyDebugCommand;
 class __declspec(dllexport) hkDebugDisplayProcess;
 
+#include "havok/common/base/object/hksingleton.h"
 #include "havok/common/visualize/container/commandstream/debugcommands/hkdebugcommands.h"
 #include "havok/common/visualize/hkdebugdisplay.h"
 #include "havok/common/visualize/process/hkdebugdisplayprocess.h"

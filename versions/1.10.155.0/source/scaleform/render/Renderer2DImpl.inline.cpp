@@ -1,24 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Renderer2DImpl.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) GlyphCacheParams; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) HALNotify; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveFillManager; } }
+namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) RenderNotify; } } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) ToleranceParams; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeyManager; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TessBase; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BundleEntryRange; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) VertexPath; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheRoot; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
-namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) RenderNotify; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }
 
 #include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/render_buffer.h"
+#include "scaleform/render/render_bundle.h"
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_context.h"
 #include "scaleform/render/render_glyphcache.h"
+#include "scaleform/render/render_glyphcacheconfig.h"
 #include "scaleform/render/render_gradients.h"
 #include "scaleform/render/render_hal.h"
 #include "scaleform/render/render_meshkey.h"
@@ -80,7 +86,9 @@ template Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scale
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>::Free();
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>::Free();
 template Scaleform::Render::ComplexMesh::UpdateNode * Scaleform::List<Scaleform::Render::ComplexMesh::UpdateNode, Scaleform::Render::ComplexMesh::UpdateNode>::GetFirst();
+template struct Emit<Scaleform::Render::ComplexMesh * (Scaleform::Render::ComplexMesh::UpdateNode::*)(), &Scaleform::Render::ComplexMesh::UpdateNode::GetMesh>;
 template struct Emit<bool (Scaleform::Render::TreeRoot::NodeData::*)() const, &Scaleform::Render::TreeRoot::NodeData::HasViewport>;
+template bool Scaleform::Render::Rect<int>::IntersectRect(Scaleform::Render::Rect<int> *, Scaleform::Render::Rect<int> const &) const;
 template bool Scaleform::Render::Rect<int>::Intersects(Scaleform::Render::Rect<int> const &) const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>::IsEmpty() const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>::IsEmpty() const;
@@ -90,4 +98,5 @@ template void Scaleform::List<Scaleform::Render::HALNotify, Scaleform::Render::H
 template void Scaleform::List<Scaleform::Render::TreeCacheNode, Scaleform::Render::TreeCacheNode>::PushBack(Scaleform::Render::TreeCacheNode *);
 template void Scaleform::ListNode<Scaleform::Render::HALNotify>::RemoveNode();
 template void Scaleform::Render::Point<int>::SetPoint(int, int);
+template void Scaleform::Render::Rect<int>::SetRect(Scaleform::Render::Point<int> const &, Scaleform::Render::Size<int> const &);
 template void Scaleform::Render::Rect<int>::SetRect(int, int, Scaleform::Render::Size<int> const &);

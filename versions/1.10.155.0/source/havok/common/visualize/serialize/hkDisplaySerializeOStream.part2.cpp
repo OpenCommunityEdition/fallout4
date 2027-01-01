@@ -91,17 +91,6 @@ void* hkDisplaySerializeOStream_ctor(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_141a90e20
 
-// @f4 0x141a90e40
-// hkDisplaySerializeOStream::writeQuadVector4   hkdisplayserializeostream.cpp:56
-namespace f4m_141a90e50 {
-void hkOArchive_writeArrayFloat32(void*, void*, int);
-
-void hkDisplaySerializeOStream_writeQuadVector4(void* apArg1, void* apArg2)
-{
-    hkOArchive_writeArrayFloat32(apArg1, apArg2, 3);
-}
-}   // namespace f4m_141a90e50
-
 // @f4 0x141a90e60
 // hkDisplaySerializeOStream::writeTransform   hkdisplayserializeostream.cpp:61
 namespace f4m_141a90e70 {
@@ -161,28 +150,6 @@ void hkDisplaySerializeOStream::writeTransform(hkTransformf const& t)
     hkOArchive_writeArrayFloat32(this, &orientation, 4);
 }
 }   // namespace f4m_141a90e70
-
-// @f4 0x141a90ee0
-// hkDisplaySerializeOStream::writeTriangle   hkdisplayserializeostream.cpp:81
-namespace f4m_141a90ef0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-};
-
-void hkOArchive_write32(void*, int);
-
-void hkDisplaySerializeOStream_writeTriangle(void* apArg1, Object* apArg2)
-{
-    hkOArchive_write32(apArg1, apArg2->m0);
-    hkOArchive_write32(apArg1, apArg2->m4);
-    hkOArchive_write32(apArg1, apArg2->m8);
-}
-}   // namespace f4m_141a90ef0
 
 // @f4 0x141a90f20
 // hkDisplaySerializeOStream::writeGeometry   hkdisplayserializeostream.cpp:101
@@ -459,74 +426,6 @@ void hkDisplaySerializeOStream::writeDisplayGeometry(hkDisplayGeometry* dg) {
     }
 }
 }   // namespace f4m_141a91020
-
-// @f4 0x141a913c0
-// hkDisplaySerializeOStream::writeHash   hkdisplayserializeostream.cpp:417
-namespace f4m_141a913d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void hkOArchive_write64u(void*, void*);
-
-void hkDisplaySerializeOStream_writeHash(void* apArg1, Object* apArg2)
-{
-    hkOArchive_write64u(apArg1, apArg2->m0);
-}
-}   // namespace f4m_141a913d0
-
-// @f4 0x141a913d0
-// hkDisplaySerializeOStream::writeAabb   hkdisplayserializeostream.cpp:422
-namespace f4m_141a913e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void hkDisplaySerializeOStream_writeQuadVector4(void*, void*);
-
-void hkDisplaySerializeOStream_writeAabb(void* apArg1, Object* apArg2)
-{
-    hkDisplaySerializeOStream_writeQuadVector4(apArg1, apArg2);
-    hkDisplaySerializeOStream_writeQuadVector4(apArg1, &apArg2->m10);
-}
-}   // namespace f4m_141a913e0
-
-// @f4 0x141a91410
-// hkDisplaySerializeOStream::computeBytesRequired   hkdisplayserializeostream.cpp:117
-namespace f4m_141a91420 {
-extern uint64_t hkDisplaySerializeOStream_computeBytesRequired(uint64_t);
-
-int hkDisplaySerializeOStream_computeBytesRequired_2(int64_t argument1)
-{
-  int value1;
-
-  value1 = (int)hkDisplaySerializeOStream_computeBytesRequired((uint64_t)(argument1 + 0x10));
-  return value1 + *(int *)(argument1 + 0x28) * 0xc + 4;
-}
-}   // namespace f4m_141a91420
-
-// @f4 0x141a91440
-// hkDisplaySerializeOStream::computeBytesRequired   hkdisplayserializeostream.cpp:125
-namespace f4m_141a91450 {
-struct Container_141a91450
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t count;   
-};
-
-uint32_t hkDisplaySerializeOStream_computeBytesRequired(const Container_141a91450* container)
-{
-    return container->count * 12 + 4;
-}
-}   // namespace f4m_141a91450
 
 // @f4 0x141a91460
 // hkDisplaySerializeOStream::computeBytesRequired   hkdisplayserializeostream.cpp:269

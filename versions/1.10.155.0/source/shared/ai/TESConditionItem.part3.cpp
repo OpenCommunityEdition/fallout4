@@ -4,62 +4,6 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x14072bb50
-// FUNCTION_DATA::~FUNCTION_DATA   tesconditionitem.cpp:143
-namespace f4m_14072bb60 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-void MemoryManager_Deallocate(void* pool, void* ptr, int flags) throw();
-
-struct BSFixedString
-{
-    ~BSFixedString() throw();
-};
-
-struct TESParameters
-{
-    static unsigned int GetParamCount(const struct FUNCTION_DATA& data) throw();
-    static bool GetParamIsString(const struct FUNCTION_DATA& data, unsigned int index) throw();
-};
-
-struct FUNCTION_DATA
-{
-    uint16_t iFunction;
-    char pad02[6];
-    void* pParam[2];
-
-    ~FUNCTION_DATA() throw();
-};
-
-// src: PC_PDB_2019 0x14072bb60
-FUNCTION_DATA::~FUNCTION_DATA() throw()
-{
-    unsigned int count = TESParameters::GetParamCount(*this);
-    if (count > 2)
-        count = 2;
-    unsigned int index = 0;
-    if (count != 0) {
-        void** param = pParam;
-        do {
-            if (*param && TESParameters::GetParamIsString(*this, index)) {
-                BSFixedString* value = (BSFixedString*)*param;
-                if (value) {
-                    value->~BSFixedString();
-                    if (DAT_1438cce00 != 2)
-                        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                    MemoryManager_Deallocate(&DAT_1438cc980, value, 0);
-                }
-                *param = nullptr;
-            }
-            ++index;
-            ++param;
-        } while (index < count);
-    }
-}
-}   // namespace f4m_14072bb60
-
 // @f4 0x14072bc10
 // CONDITION_ITEM_DATA::Copy   tesconditionitem.cpp:160
 namespace f4m_14072bc20 {
@@ -110,83 +54,6 @@ void CONDITION_ITEM_DATA_Copy(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_14072bc20
 
-// @f4 0x14072bc60
-// CONDITION_ITEM_DATA::Compare   tesconditionitem.cpp:174
-namespace f4m_14072bc70 {
-struct FUNCTION_DATA
-{
-    uint32_t function;
-    void* argument1;
-    void* argument2;
-};
-
-class TESGlobal;
-struct CONDITION_ITEM_DATA
-{
-    union { TESGlobal* pGlobal; float fValue; };
-    uint32_t hRunOnRef;
-    uint32_t uiDataID;
-    FUNCTION_DATA FunctionData;
-    char iFlags;
-    uint8_t eObject;
-
-    bool Compare(const CONDITION_ITEM_DATA& arCompare) const;
-};
-
-class TESParameters { public: static bool Compare(const FUNCTION_DATA&, const FUNCTION_DATA&); };
-
-// src: PC_PDB_2019 0x14072bc70
-bool CONDITION_ITEM_DATA::Compare(const CONDITION_ITEM_DATA& arCompare) const
-{
-    bool different = false;
-    if (iFlags != arCompare.iFlags ||
-        pGlobal != arCompare.pGlobal ||
-        eObject != arCompare.eObject ||
-        hRunOnRef != arCompare.hRunOnRef ||
-        uiDataID != arCompare.uiDataID ||
-        TESParameters::Compare(arCompare.FunctionData, FunctionData))
-    {
-        different = true;
-    }
-    return different;
-}
-}   // namespace f4m_14072bc70
-
-// @f4 0x14072bcc0
-// CONDITION_ITEM_DATA::GetLinkedKeyword   tesconditionitem.cpp:191
-namespace f4m_14072bcd0 {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
-
-// src: reasoned name
-struct Result
-{
-    uint8_t m_auGap00[0x1a];
-    uint8_t m_byte1a;  // 0x1a
-};
-
-// src: reasoned name
-struct Self
-{
-    uint8_t  m_auGap00[0xc];
-    uint32_t m_uField0c;  // 0x0c
-    uint8_t  m_auGap10[0x19];
-    uint8_t  m_byte29;    // 0x29
-};
-
-// src: reasoned name
-Result* CONDITION_ITEM_DATA_GetLinkedKeyword(Self* self)
-{
-    Result* result = NULL;
-    if (self->m_byte29 == 4)
-    {
-        Result* candidate = (Result*)TESForm_GetFormByNumericID(self->m_uField0c);
-        if (candidate && candidate->m_byte1a == 4)
-            result = candidate;
-    }
-    return result;
-}
-}   // namespace f4m_14072bcd0
-
 // @f4 0x14072bd00
 // TESConditionItem::TESConditionItem   tesconditionitem.cpp:206
 namespace f4m_14072bd10 {
@@ -207,25 +74,6 @@ uint64_t * TESConditionItem_ctor(uint64_t *argument1)
   return argument1;
 }
 }   // namespace f4m_14072bd10
-
-// @f4 0x14072bd50
-// TESConditionItem::~TESConditionItem   tesconditionitem.cpp:212
-namespace f4m_14072bd60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void FUNCTION_DATA_dtor(void*);
-
-void TESConditionItem_dtor(Object* apArg1)
-{
-    FUNCTION_DATA_dtor(&apArg1->m18);
-}
-}   // namespace f4m_14072bd60
 
 // @f4 0x14072bd60
 // TESConditionItem::Load   tesconditionitem.cpp:1170
@@ -850,25 +698,6 @@ void TESConditionItem_SetValueIsGlobal(Object* object, uint8_t value)
 }
 }   // namespace f4m_14072c400
 
-// @f4 0x14072c430
-// TESConditionItem::GetComparisonValue   tesconditionitem.cpp:378
-namespace f4m_14072c440 {
-// src: PC_PDB_2019 0x14072c440
-struct CONDITION_ITEM_DATA { float comparisonValue; uint8_t pad04[0x2C]; };
-class TESConditionItem { public: TESConditionItem* pNext; CONDITION_ITEM_DATA Data; float GetComparisonValue() const; };
-
-float TESConditionItem::GetComparisonValue() const {
-    int f = *(signed char*)((char*)this + 0x30);
-    unsigned int x = (unsigned int)f >> 2;
-    if ((unsigned char)x & 1) {
-        const float* value = *(const float**)&Data;
-        if (value) return value[12];
-        return 0.0f;
-    }
-    return Data.comparisonValue;
-}
-}   // namespace f4m_14072c440
-
 // @f4 0x14072c460
 // TESConditionItem::GetComparisonValueGlobal   tesconditionitem.cpp:395
 namespace f4m_14072c470 {
@@ -927,119 +756,6 @@ void FUN_14072c4b0_Object::TESConditionItem_SetComparisonValueGlobal(void* value
 }
 }   // namespace f4m_14072c4b0
 
-// @f4 0x14072c4c0
-// TESConditionItem::SetComparisonCondition   tesconditionitem.cpp:423
-namespace f4m_14072c4d0 {
-extern "C" void TESConditionItem_SetComparisonCondition(void* rcx, uint32_t edx)
-{
-    uint8_t* target = (uint8_t*)rcx + 0x30;
-
-    uint32_t val = 0;
-    uint32_t check = edx;
-    if (check > 5)
-    {
-        check = val;
-    }
-
-    uint8_t mask = static_cast<uint8_t>(check & 0x1F);
-    uint8_t shifted = static_cast<uint8_t>(mask << 5);
-
-    *target = (*target & 0x1F) | shifted;
-}
-}   // namespace f4m_14072c4d0
-
-// @f4 0x14072c4e0
-// TESConditionItem::IsTrue   tesconditionitem.cpp:489
-namespace f4m_14072c4f0 {
-struct Localm78;
-
-struct Localm78
-{
-	char pad00[0x70];
-};
-
-void ConditionCheckParams_ctor(void*, unsigned __int64, unsigned __int64, unsigned int);
-void TESConditionItem_IsTrue(unsigned __int64, void*);
-
-void TESConditionItem_IsTrue_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	Localm78 kLocalm78;
-	ConditionCheckParams_ctor(&kLocalm78, auiArg1, auiArg2, 0);
-	TESConditionItem_IsTrue(auiArg0, &kLocalm78);
-}
-}   // namespace f4m_14072c4f0
-
-// @f4 0x14072cf40
-// <lambda_65324b1f12a601281b36b98f2ca0c91d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14072cf50 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_65324b1f_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14072cf50
-
-// @f4 0x14072d0e0
-// <lambda_52c904652fa4cfe78b2ea0c49dafe189>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14072d0f0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_52c90465_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14072d0f0
-
-// @f4 0x14072d100
-// <lambda_52c904652fa4cfe78b2ea0c49dafe189>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14072d110 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_52c90465(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14072d110
-
-// @f4 0x142a63820
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a63830 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a63830
-
 // @f4 0x142a63850
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
 namespace f4m_142a63860 {
@@ -1051,19 +767,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a63860
-
-// @f4 0x142a63890
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a638a0 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a638a0
 
 // @f4 0x142a638a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -1090,141 +793,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a638c0
-
-// @f4 0x142a63910
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a63920 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a63920
-
-// @f4 0x142a63930
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a63940 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a63940
-
-// @f4 0x142a63950
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a63960 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a63960
-
-// @f4 0x142a63970
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a63980 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a63980
-
-// @f4 0x142a63990
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a639a0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a639a0
-
-// @f4 0x142a639b0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a639c0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a05d84;
-extern float DAT_145a05d88;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a05d84 = fBS2HkScaleSC_f;
-    DAT_145a05d88 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a639c0
-
-// @f4 0x142a639e0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a639f0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a05d74;
-extern float DAT_145a05d78;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a05d74 = fHk2BSScaleSC;
-    DAT_145a05d78 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a639f0
-
-// @f4 0x142bbcfe0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bbcff0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bbcff0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bbcff0
-
-// @f4 0x142bbd070
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bbd080 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bbd080
 
 // @f4 0x142bbd080
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

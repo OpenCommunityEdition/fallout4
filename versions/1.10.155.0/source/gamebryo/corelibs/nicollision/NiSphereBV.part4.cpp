@@ -94,20 +94,6 @@ NiBoundingVolume* NiSphereBV::CreateFromStream(NiStream& kStream)
 }
 }   // namespace f4m_141bf0770
 
-// @f4 0x141bf0840
-// NiSphereBV::LoadBinary   nispherebv.cpp:422
-namespace f4m_141bf0850 {
-extern "C" {
-    void NiBoundingVolume_LoadBinary(void* param);
-    void NiSphere_LoadBinary(void* param1, void* param2);
-}
-
-void NiSphereBV_LoadBinary(void* param, void* param2) {
-    NiBoundingVolume_LoadBinary(param);
-    NiSphere_LoadBinary((uint8_t*)param + 8, param2);
-}
-}   // namespace f4m_141bf0850
-
 // @f4 0x141bf08c0
 // NiSphereBV::NiSphereBV   nispherebv.cpp:39
 namespace f4m_141bf08d0 {
@@ -467,25 +453,6 @@ bool BoundingVolume141bf0c50::NiSphereBV_op_equals(BoundingVolume141bf0c50* othe
 }
 }   // namespace f4m_141bf0c50
 
-// @f4 0x141bf0c90
-// NiSphereBV::operator!=   nispherebv.cpp:58
-namespace f4m_141bf0ca0 {
-struct VirtualObject {
-  virtual void Unknown00();
-  virtual void Unknown08();
-  virtual void Unknown10();
-  virtual void Unknown18();
-  virtual void Unknown20();
-  virtual void Unknown28();
-  virtual void Unknown30();
-  virtual void Unknown38();
-  virtual void Unknown40();
-  virtual bool Check();
-};
-
-bool NiSphereBV_op_differs(VirtualObject *object) { return !object->Check(); }
-}   // namespace f4m_141bf0ca0
-
 // @f4 0x141bf0cb0
 // NiSphereBV::SphereSphereTestIntersect   nispherebv.cpp:77
 namespace f4m_141bf0cc0 {
@@ -556,37 +523,6 @@ bool NiSphereBV::SphereSphereTestIntersect(float time, const NiBoundingVolume& f
     return radiusSquared >= distanceSquared;
 }
 }   // namespace f4m_141bf0cc0
-
-// @f4 0x141bf1d40
-// NiSphereBV::`scalar deleting destructor'
-namespace f4m_141bf1d50 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
-class NiBoundingVolume
-{
-public:
-	virtual ~NiBoundingVolume() {}
-
-	void* NiSphereBV_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* NiBoundingVolume::NiSphereBV_scalar_deleting_destructor(unsigned int flags)
-{
-	this->NiBoundingVolume::~NiBoundingVolume();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141bf1d50
 
 // @f4 0x141bf1d90
 // NiSphereBV::Create   nispherebv.inl:28

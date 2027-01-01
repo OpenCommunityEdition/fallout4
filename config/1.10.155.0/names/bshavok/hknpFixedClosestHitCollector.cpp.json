@@ -5,9 +5,6 @@
 },
 "3": {
 "?DAT_143828670@f4m_141e1a980@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x220",
-"?getNumHits@hknpFixedClosestHitCollector@f4m_141e1a960@@UEBAHXZ": "?getNumHits@hknpFixedClosestHitCollector@@UEBAHXZ",
-"?hknpFixedClosestHitCollector_getHits@Object20@f4m_141e1a970@@QEAAPEAXXZ": "?getHits@hknpFixedClosestHitCollector@@UEBAPEBUhknpCollisionResult@@XZ",
-"?hknpFixedClosestHitCollector_hasHit@f4m_141e1a950@@YA_NPEAUObject@1@@Z": "?hasHit@hknpFixedClosestHitCollector@@UEBA_NXZ",
 "?hknpFixedClosestHitCollector_reset@f4m_141e1a980@@YAXPEAUhknpFixedClosestHitCollector@1@@Z": "?reset@hknpFixedClosestHitCollector@@UEAAXXZ"
 }
 }

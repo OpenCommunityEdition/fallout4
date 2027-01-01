@@ -1,3 +1,5 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nibooldata.h"
 #include "gamebryo/corelibs/nianimation/niboolkey.h"
@@ -5,24 +7,27 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 void NiBoolData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
-    unsigned int uiValue = m_uiNumKeys;
-    if (uiValue <= 0)
+    if (m_uiNumKeys <= 0)
         return;
-    NiBoolKey * pBoolKey = m_pkKeys;
+    NiBoolKey *pBoolKey = m_pkKeys;
     NiAnimationKey::KeyType eValue = m_eType;
-    NiAnimationKey * pkKeys = pBoolKey;
+    NiAnimationKey *pkKeys = pBoolKey;
     NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::BOOLKEY, eValue, pkKeys, m_uiNumKeys, fStartTime, fEndTime);
-    NiBoolKey * pBoolKey2 = static_cast<NiBoolKey *>(pkKeys);
-    m_pkKeys = pBoolKey2;
+    m_pkKeys = static_cast<NiBoolKey *>(pkKeys);
 }
 
 namespace CreateNS_NiBoolData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiBoolData::CreateObject();
 }
 
 }  // namespace CreateNS_NiBoolData
+
+NiObject *NiBoolData::CreateObject() {
+    AutoMemContext tempMemContext5(MC_GB_ANIMATION, false, __FILE__, __LINE__);
+    return new NiBoolData;
+}
 
 void NiBoolData::LinkObject(NiStream &stream) {
     NiObject::LinkObject(stream);

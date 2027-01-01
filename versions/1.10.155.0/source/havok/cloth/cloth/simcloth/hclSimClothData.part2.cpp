@@ -215,16 +215,3 @@ void hclSimClothData::enableLandscapeCollision(
     }
 }
 }   // namespace f4m_141ec2820
-
-// @f4 0x141ec2b60
-// hclSimClothData::ParticleData::setMass   hclsimclothdata.cpp:48
-namespace f4m_141ec2b70 {
-extern const float DAT_142c48d60;  // 1
-
-// Stores the value and its reciprocal (0 for a value of 0) into the pair.
-void hclSimClothData_ParticleData_setMass(float* pair, float value)
-{
-    pair[0] = value;
-    pair[1] = value == 0.0f ? 0.0f : DAT_142c48d60 / value;
-}
-}   // namespace f4m_141ec2b70

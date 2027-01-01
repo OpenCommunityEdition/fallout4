@@ -5,56 +5,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x14028f6a0
-// TESRegionSound::TESRegionSound   tesregiondatasound.cpp:33
-namespace f4m_14028f6b0 {
-struct S {
-    uint32_t a;
-    uint32_t b;
-    uint64_t c;
-};
-
-S* TESRegionSound_ctor(S* self)
-{
-    self->a = 0;
-    self->b = 0;
-    self->c = 0xf;
-    return self;
-}
-}   // namespace f4m_14028f6b0
-
-// @f4 0x14028f6c0
-// TESRegionSound::TESRegionSound   tesregiondatasound.cpp:38
-namespace f4m_14028f6d0 {
-// A small engine object: a pointer to its backing storage followed by a
-// fixed inline capacity of 15 elements.
-struct FUN_14028f6d0_Obj {
-    void* storage;
-    uint64_t capacity;
-};
-
-FUN_14028f6d0_Obj* TESRegionSound_ctor_2(FUN_14028f6d0_Obj* self, void* storage) {
-    self->storage = storage;
-    self->capacity = 15;
-    return self;
-}
-}   // namespace f4m_14028f6d0
-
-// @f4 0x14028f6e0
-// TESRegionSound::QWeatherFlags   tesregiondatasound.cpp:43
-namespace f4m_14028f6f0 {
-struct FlagRecord
-{
-    uintptr_t header;
-    uint32_t flags;
-};
-
-uint32_t TESRegionSound_QWeatherFlags(const FlagRecord* record)
-{
-    return record->flags & 0xF;
-}
-}   // namespace f4m_14028f6f0
-
 // @f4 0x14028f6f0
 // TESRegionSound::LoadFrom   tesregiondatasound.cpp:430
 namespace f4m_14028f700 {
@@ -317,17 +267,6 @@ void PointerHolder_FUN_14028fa80::TESRegionDataSound_ClearSoundList()
 }
 }   // namespace f4m_14028fa80
 
-// @f4 0x14028fb40
-// TESRegionDataSound::GetID   tesregiondatasound.cpp:256
-namespace f4m_14028fb50 {
-class TESRegionDataSound;
-
-unsigned int TESRegionDataSound_GetID(const TESRegionDataSound*)
-{
-    return 0x7u;
-}
-}   // namespace f4m_14028fb50
-
 // @f4 0x14028fb50
 // TESRegionDataSound::Copy   tesregiondatasound.cpp:278
 namespace f4m_14028fb60 {
@@ -400,48 +339,6 @@ TESRegionData_FUN_14028c4a0* TESRegionDataSound::TESRegionDataSound_Copy() const
     return new TESRegionDataSound(*this);
 }
 }   // namespace f4m_14028fb60
-
-// @f4 0x14028fc00
-// TESRegionDataSound::Blend   tesregiondatasound.cpp:288
-namespace f4m_14028fc10 {
-struct FUN_14028c980_Object;
-
-typedef FUN_14028c980_Object* (*FUN_14028c980_Vfunc20)(FUN_14028c980_Object*);
-typedef void (*FUN_14028c980_Vfunc30)(FUN_14028c980_Object*, void*, uint32_t);
-
-struct FUN_14028c980_Vtable {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    FUN_14028c980_Vfunc20 func20;
-    uint64_t unk28;
-    FUN_14028c980_Vfunc30 func30;
-};
-
-struct FUN_14028c980_Object {
-    FUN_14028c980_Vtable* vtable;
-};
-
-extern "C" FUN_14028c980_Object* TESRegionDataSound_Blend(FUN_14028c980_Object* self, void* param)
-{
-    FUN_14028c980_Object* result = self->vtable->func20(self);
-    FUN_14028c980_Vtable* vt = result->vtable;
-    vt->func30(result, param, 2);
-    return result;
-}
-}   // namespace f4m_14028fc10
-
-// @f4 0x14028fda0
-// TESRegionDataSound::Validate   tesregiondatasound.cpp:350
-namespace f4m_14028fdb0 {
-class TESRegionDataSound;
-
-bool TESRegionDataSound_Validate(const TESRegionDataSound*)
-{
-    return true;
-}
-}   // namespace f4m_14028fdb0
 
 // @f4 0x14028ff30
 // <lambda_17495aca4609dad044a1ab4b323c998c>::operator()   tesregiondatasound.cpp:177

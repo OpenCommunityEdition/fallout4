@@ -3,4 +3,5 @@
 namespace RiffFile { struct __declspec(dllexport) RiffMetaData; }
 
 #include "bsaudio/xaudio2/rifffileutils.h"
+#include "bsaudio/xaudio2/rifffileutils.local.h"
 

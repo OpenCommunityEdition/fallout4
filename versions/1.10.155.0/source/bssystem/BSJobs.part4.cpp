@@ -50,34 +50,6 @@ Object** BSJobs_JobList_ctor(Object** out, void* a2, bool a3, int32_t a4,
 }
 }   // namespace f4m_141b50290
 
-// @f4 0x141b50360
-// BSJobs::JobList::~JobList   bsjobs.cpp:1964
-namespace f4m_141b50370 {
-extern "C" void BSJobs_JobListLocal_Free(void* self);
-extern "C" void BSJobs_JobListLocal_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct Cls_141b50370 {
-    void* head;
-};
-
-extern "C" void BSJobs_JobList_dtor(Cls_141b50370* self)
-{
-    BSJobs_JobListLocal_Free(self);
-    void* node = self->head;
-    if (node != nullptr) {
-        BSJobs_JobListLocal_dtor(node);
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-    }
-}
-}   // namespace f4m_141b50370
-
 // @f4 0x141b50480
 // BSJobs::JobList::SetConcurrencyParameters   bsjobs.cpp:1990
 namespace f4m_141b50490 {
@@ -308,28 +280,6 @@ void JobSystem::BSJobs_InitSystem(uint32_t a_arg, uint32_t a_threadCount)
 }
 }   // namespace f4m_141b50690
 
-// @f4 0x141b50710
-// BSJobs::SetCallback   bsjobs.cpp:1251
-namespace f4m_141b50720 {
-extern void* BSJobs_pInitCallback;
-
-void BSJobs_SetCallback(void* rcx)
-{
-    BSJobs_pInitCallback = rcx;
-}
-}   // namespace f4m_141b50720
-
-// @f4 0x141b50720
-// BSJobs::SetThreadEntryCallback   bsjobs.cpp:1260
-namespace f4m_141b50730 {
-extern void* BSJobs_pThreadEntryCallback;
-
-void BSJobs_SetThreadEntryCallback(void* rcx)
-{
-    BSJobs_pThreadEntryCallback = rcx;
-}
-}   // namespace f4m_141b50730
-
 // @f4 0x141b50730
 // BSJobs::GetNumJobThreads   bsjobs.cpp:2161
 namespace f4m_141b50740 {
@@ -363,19 +313,6 @@ Slot_141b50750* BSJobs_GetJobThread(unsigned int index)
     return 0;
 }
 }   // namespace f4m_141b50750
-
-// @f4 0x141b50770
-// BSJobs::SetPrioritize   bsjobs.cpp:1245
-namespace f4m_141b50780 {
-// mov byte ptr [rip -> bPrioritize], cl. // src: reasoned name
-
-extern "C" { extern unsigned char bPrioritize; }
-
-void BSJobs_SetPrioritize(char v)
-{
-    bPrioritize = v;
-}
-}   // namespace f4m_141b50780
 
 // @f4 0x141b50cb0
 // BSJobs::JobListLocal::Submit   bsjobs.cpp:1894
@@ -1580,30 +1517,6 @@ void BSJobs_ThreadJobListState_default_constructor_closure(Entry_141b52830* self
     self->flags = 0;
 }
 }   // namespace f4m_141b52830
-
-// @f4 0x141b52840
-// BSJobs::JobListLocal::`scalar deleting destructor'
-namespace f4m_141b52850 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSJobs_JobListLocal_dtor(void*, int);
-
-void* BSJobs_JobListLocal_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSJobs_JobListLocal_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b52850
 
 // @f4 0x141b528a0
 // BSJobs::JobThread::`scalar deleting destructor'
@@ -2918,48 +2831,6 @@ void BSJobs_JobThread_ShutDown(void)
         BSJobs_JobThread_ThreadA[i].ShutDown();
 }
 }   // namespace f4m_141b53db0
-
-// @f4 0x141b53e10
-// BSJobs::JobThread::Start   bsjobs.cpp:1478
-namespace f4m_141b53e20 {
-extern "C" int BSsprintf(char* buffer, uint64_t size, const char* format, ...);
-extern "C" void BSThread_Initialize(void* self, uint32_t a, const char* name);
-extern "C" void BSThread_SetThreadPriority(void* self, uint32_t a);
-extern "C" void* BSJobs_pInitCallback;
-extern "C" uint8_t DAT_142e0f6d8[];
-extern "C" uint8_t BSJobs_JobThread_SecondaryRingBuffer[];
-extern "C" uint8_t BSJobs_JobThread_SecondaryNewWorkSema[];
-extern "C" uint8_t BSJobs_JobThread_PrimaryRingBuffer[];
-extern "C" uint8_t BSJobs_JobThread_PrimaryNewWorkSema[];
-
-struct Cls_141b53e20 {
-    uint8_t unk00[0xa50];
-    void* unk_a50;
-    void* unk_a58;
-    uint8_t unk_a60[0x10];
-    uint32_t unk_a70;
-};
-
-extern "C" void BSJobs_JobThread_Start(Cls_141b53e20* self, uint32_t a, uint32_t b, uint32_t c, uint32_t index)
-{
-    char buffer[0x20];
-    self->unk_a70 = index;
-    BSsprintf(buffer, 0x20, reinterpret_cast<const char*>(DAT_142e0f6d8), index);
-    void* fn = BSJobs_pInitCallback;
-    if (fn != nullptr) {
-        reinterpret_cast<void(*)(Cls_141b53e20*, uint32_t)>(fn)(self, index);
-    }
-    if (index >= 6) {
-        self->unk_a58 = BSJobs_JobThread_SecondaryRingBuffer;
-        self->unk_a50 = BSJobs_JobThread_SecondaryNewWorkSema;
-    } else {
-        self->unk_a58 = BSJobs_JobThread_PrimaryRingBuffer;
-        self->unk_a50 = BSJobs_JobThread_PrimaryNewWorkSema;
-    }
-    BSThread_Initialize(self, a, buffer);
-    BSThread_SetThreadPriority(self, c);
-}
-}   // namespace f4m_141b53e20
 
 // @f4 0x141b53fd0
 // BSJobs::JobThread::SubmitRingBuffer::TrySubmit   bsjobs.cpp:1371

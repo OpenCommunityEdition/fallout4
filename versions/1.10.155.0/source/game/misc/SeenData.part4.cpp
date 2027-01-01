@@ -12,46 +12,6 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x140d56b60
-// SeenData::SeenData   seendata.cpp:40
-namespace f4m_140d56b70 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-};
-extern void* DAT_142d3dea0[];
-
-Object* SeenData_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d3dea0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_140d56b70
-
-// @f4 0x140d56b90
-// SeenData::~SeenData   seendata.cpp:46
-namespace f4m_140d56ba0 {
-// The destructor of SeenData: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class SeenData {
-public:
-    virtual ~SeenData();
-};
-
-SeenData::~SeenData()
-{
-}
-}   // namespace f4m_140d56ba0
-
 // @f4 0x140d56bb0
 // SeenData::IsSeenBitTrue   seendata.cpp:54
 namespace f4m_140d56bc0 {
@@ -142,19 +102,6 @@ bool Bitset_140d56c70::SeenData_SetSeenBit(uint32_t index, bool value)
 }
 }   // namespace f4m_140d56c70
 
-// @f4 0x140d56cb0
-// SeenData::GetBits   seendata.cpp:114
-namespace f4m_140d56cc0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* SeenData_GetBits(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_140d56cc0
-
 // @f4 0x140d56f80
 // SeenData::GetPosForCoord   seendata.cpp:199
 namespace f4m_140d56f90 {
@@ -195,45 +142,6 @@ void SeenData::GetPosForCoord(NiPoint3 const& aCoord, bool abInterior, int& aiOu
 }
 }   // namespace f4m_140d56f90
 
-// @f4 0x140d570b0
-// SeenData::SaveGame   seendata.cpp:256
-namespace f4m_140d570c0 {
-// Appends a fixed block of values to the destination array.
-void BGSSaveGameBuffer_SaveDataEndian(void* array, const void* src, uint32_t byteCount, uint32_t itemSize, uint32_t arg5);
-
-// src: reasoned name (virtual function slot 1)
-struct SeenData {
-    void* owner;        // +0x00
-    uint32_t values[8]; // +0x08
-};
-
-void SeenData_SaveGame(SeenData* self, void* dest)
-{
-    BGSSaveGameBuffer_SaveDataEndian(dest, self->values, 0x20, 4, 0);
-}
-}   // namespace f4m_140d570c0
-
-// @f4 0x140d570e0
-// SeenData::LoadGame   seendata.cpp:263
-namespace f4m_140d570f0 {
-// src: RTTI owner SeenData (virtual function slot 2). The vtable slot carries no
-// method name, and the body only forwards to one helper, so no member name is
-// asserted here and the address placeholder is kept.
-
-struct SeenData
-{
-    unsigned char reserved[8];
-    unsigned char data[0x20];
-};
-
-extern void* BGSLoadGameBuffer_LoadDataEndian(void* source, void* dest, unsigned int size, unsigned int count);
-
-void* SeenData_LoadGame(SeenData* self, void* source)
-{
-    return BGSLoadGameBuffer_LoadDataEndian(source, self->data, 32, 4);
-}
-}   // namespace f4m_140d570f0
-
 // @f4 0x140d57100
 // IntSeenData::IntSeenData   seendata.cpp:269
 namespace f4m_140d57110 {
@@ -262,42 +170,6 @@ IntSeenData::IntSeenData(char acSectionX, char acSectionY)
 {
 }
 }   // namespace f4m_140d57110
-
-// @f4 0x140d57140
-// IntSeenData::~IntSeenData   seendata.cpp:277
-namespace f4m_140d57150 {
-class SeenValue
-{
-public:
-    virtual ~SeenValue() throw();
-};
-
-class SeenData
-{
-public:
-    virtual ~SeenData() throw() {}
-
-    char pad08[0x28];
-};
-
-class IntSeenData : public SeenData
-{
-public:
-    virtual ~IntSeenData() throw()
-    {
-        delete value;
-    }
-
-    void IntSeenData_dtor();
-
-    SeenValue* value;           // 0x30
-};
-
-void IntSeenData::IntSeenData_dtor()
-{
-    this->IntSeenData::~IntSeenData();
-}
-}   // namespace f4m_140d57150
 
 // @f4 0x140d57180
 // IntSeenData::SaveGame   seendata.cpp:305
@@ -428,82 +300,6 @@ void IntSeenData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 }   // namespace f4m_140d57280
-
-// @f4 0x140d573e0
-// IntSeenData::`scalar deleting destructor'
-namespace f4m_140d573f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x28];
-    Object2* m30; // +0x30
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d3dea0[];
-extern unsigned char DAT_142d3dec0[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* IntSeenData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d3dec0;
-    if (apArg1->m30 != 0)
-    {
-        apArg1->m30->vf0(1);
-    }
-    apArg1->m0 = DAT_142d3dea0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d573f0
-
-// @f4 0x140d57460
-// SeenData::`scalar deleting destructor'
-namespace f4m_140d57470 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (SeenData, vtable slot 0 is its scalar deleting destructor)
-class SeenData
-{
-public:
-	virtual ~SeenData() {}
-
-	void* SeenData_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* SeenData::SeenData_scalar_deleting_destructor(unsigned int flags)
-{
-	this->SeenData::~SeenData();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140d57470
 
 // @f4 0x142aa3b10
 // `dynamic initializer for 'SeenData::fPosSize''   seendata.cpp:33

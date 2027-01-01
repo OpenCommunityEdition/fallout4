@@ -3,24 +3,42 @@
 class __declspec(dllexport) BSSceneGraph;
 class __declspec(dllexport) TES;
 class __declspec(dllexport) BGSTerrainManager;
+class __declspec(dllexport) TESObjectCELL;
+class __declspec(dllexport) NiCamera;
 class __declspec(dllexport) BGSTerrainNode;
 class __declspec(dllexport) BGSTerrainUtils;
 class __declspec(dllexport) BGSTerrainUpdateManager;
 class __declspec(dllexport) BSSubIndexTriShape;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsscenegraph.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bssubindextrishape.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
+#include "shared/distantterrain/bgsdistantobjectblock.h"
+#include "shared/distantterrain/bgsdistanttreeblock.h"
+#include "shared/distantterrain/bgsterrainchunk.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/distantterrain/bgsterrainnode.h"
 #include "shared/distantterrain/bgsterrainupdatemanager.h"
 #include "shared/distantterrain/bgsterrainutils.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tes.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #endif

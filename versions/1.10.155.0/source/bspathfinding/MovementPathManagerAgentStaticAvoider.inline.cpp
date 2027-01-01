@@ -4,6 +4,7 @@ class __declspec(dllexport) IMovementQueryStaticAvoider;
 class __declspec(dllexport) IMovementSetStaticAvoider;
 class __declspec(dllexport) MovementErrorTracker;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bspathingavoidnode.h"
@@ -11,6 +12,7 @@ class __declspec(dllexport) MovementErrorTracker;
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/imovementstaticavoider.h"
 #include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementerror.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessageblocked.h"
@@ -19,6 +21,9 @@ class __declspec(dllexport) MovementErrorTracker;
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include "bspathfinding/movementpathmanageragentstaticavoider.local.h"
+#endif
 
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementMessageBlocked, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSPathingStreamRead::Read<BSTSmallArray<BSPathingAvoidNode, 1>>(BSTSmallArray<BSPathingAvoidNode, 1> &);

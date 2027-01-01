@@ -3,20 +3,6 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1414b00f0
-// hkStringPtr::hkStringPtr   hkstringptr.cpp:65
-namespace f4m_1414b0100 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* hkStringPtr_ctor(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_1414b0100
-
 // @f4 0x1414b0110
 // hkStringPtr::hkStringPtr   hkstringptr.cpp:70
 namespace f4m_1414b0120 {
@@ -72,15 +58,6 @@ uint64_t* hkStringPtr_ctor_4(uint64_t* counter, void** src)
     return counter;
 }
 }   // namespace f4m_1414b0180
-
-// @f4 0x1414b01a0
-// hkStringPtr::hkStringPtr   hkstringptr.cpp:87
-namespace f4m_1414b01b0 {
-void* hkStringPtr_ctor_5(void* value)
-{
-    return value;
-}
-}   // namespace f4m_1414b01b0
 
 // @f4 0x1414b01b0
 // hkStringPtr::~hkStringPtr   hkstringptr.cpp:91

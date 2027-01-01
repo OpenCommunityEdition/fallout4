@@ -6,11 +6,19 @@
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsgodrays.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template bool TESFile::GetChunkDataStructStream<BGSGodRays::GodRaysData>(BGSGodRays::GodRaysData &);
 template ConcreteFormFactory<BGSGodRays, 157>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSGodRays, 157, 125, 6>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<BGSGodRays, 157>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<BGSGodRays, 157, 125, 6>::~ConcreteObjectFormFactory();
+template struct Emit<void (BGSGodRays::GodRaysData::*)(), &BGSGodRays::GodRaysData::Clear>;
 template TESForm * ConcreteFormFactory<BGSGodRays, 157>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSGodRays, 157>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSGodRays, 157>::GetFormName() const;

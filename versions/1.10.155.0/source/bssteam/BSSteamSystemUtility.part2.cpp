@@ -145,21 +145,6 @@ void BSSteamSystemUtility::OnGameOverlayActivated(GameOverlayActivated_t* apPara
 }
 }   // namespace f4m_1414817b0
 
-// @f4 0x1414817d0
-// BSSteamSystemUtility::OnDLCInstalled   bssteamsystemutility.cpp:169
-namespace f4m_1414817e0 {
-struct Record_1414817e0
-{
-    unsigned char unknown[0xe5];
-    unsigned char value;
-};
-
-void BSSteamSystemUtility_OnDLCInstalled_2(Record_1414817e0* self)
-{
-    self->value = 1;
-}
-}   // namespace f4m_1414817e0
-
 // @f4 0x1414817e0
 // BSSteamSystemUtility::OnUserAuthenticated   bssteamsystemutility.cpp:143
 namespace f4m_1414817f0 {
@@ -214,20 +199,6 @@ void BSSteamSystemUtility::OnUserAuthenticated(EncryptedAppTicketResponse_t* pPa
 }
 }   // namespace f4m_1414817f0
 
-// @f4 0x141481870
-// BSSteamSystemUtility::GetAuthenticationInfo   bssteamsystemutility.cpp:161
-namespace f4m_141481880 {
-extern char DAT_145adf980;
-extern unsigned int DAT_145adfa84;
-
-// src: reasoned; hands out a global buffer and its 32-bit length through two out parameters. Name unknown.
-void BSSteamSystemUtility_GetAuthenticationInfo(void* unused, void** buffer, unsigned long long* length)
-{
-    *buffer = &DAT_145adf980;
-    *length = DAT_145adfa84;
-}
-}   // namespace f4m_141481880
-
 // @f4 0x141481890
 // BSSteamSystemUtility::DoInitialize   bssteamsystemutility.cpp:64
 namespace f4m_1414818a0 {
@@ -245,16 +216,6 @@ void BSSteamSystemUtility_DoInitialize(SteamWrapperView_1414818a0* wrapper)
     wrapper->initialized = SteamAPI_Init();
 }
 }   // namespace f4m_1414818a0
-
-// @f4 0x1414818c0
-// BSSteamSystemUtility::DoDestroy   bssteamsystemutility.cpp:87
-namespace f4m_1414818d0 {
-class BSSteamSystemUtility;
-
-void BSSteamSystemUtility_DoDestroy(BSSteamSystemUtility*)
-{
-}
-}   // namespace f4m_1414818d0
 
 // @f4 0x1414818d0
 // BSSteamSystemUtility::DoUpdate   bssteamsystemutility.cpp:94

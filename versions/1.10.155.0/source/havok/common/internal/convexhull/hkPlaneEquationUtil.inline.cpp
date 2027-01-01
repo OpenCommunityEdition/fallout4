@@ -1,16 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkPlaneEquationUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/internal/convexhull/hkplaneequationutil.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::constructWithCopy<hkPlaneEquationUtil::IntersectionPoint>(hkPlaneEquationUtil::IntersectionPoint *, int, hkPlaneEquationUtil::IntersectionPoint const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkPlaneEquationUtil::VisitedEdge>(hkPlaneEquationUtil::VisitedEdge *, int, hkPlaneEquationUtil::VisitedEdge const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkPlaneEquationUtil::hkpPlaneEqnIndexPair>(hkPlaneEquationUtil::hkpPlaneEqnIndexPair *, int, hkPlaneEquationUtil::hkpPlaneEqnIndexPair const &, hkTrait::TraitBool<0>);
@@ -46,8 +47,3 @@ template int hkArrayBase<hkPlaneEquationUtil::IntersectionPoint>::getSize() cons
 template void hkArray<hkPlaneEquationUtil::IntersectionPoint, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::IntersectionPoint const &);
 template void hkArray<hkPlaneEquationUtil::VisitedEdge, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::VisitedEdge const &);
 template void hkArray<hkPlaneEquationUtil::hkpPlaneEqnIndexPair, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::hkpPlaneEqnIndexPair const &);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

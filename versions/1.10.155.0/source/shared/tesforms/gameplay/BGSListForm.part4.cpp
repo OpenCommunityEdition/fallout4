@@ -416,30 +416,6 @@ TESForm* BGSListForm_GetItemAtIndex_2(FormList* list, uint32_t index)
 }
 }   // namespace f4m_1404b08e0
 
-// @f4 0x1404b0930
-// BGSListForm::GetItemAtFormListIndex   bgslistform.cpp:233
-namespace f4m_1404b0940 {
-// BGSListForm_GetItemAtFormListIndex: entry a_index of the pointer array at +0x20, or null when a_index is not below the count at +0x30.
-// src: reasoned (name unknown)
-struct Object_1404b0940 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    void**   data;  // 20
-    uint32_t capacity;  // 28
-    uint32_t unk2C;  // 2C
-    uint32_t count;  // 30
-
-    void* BGSListForm_GetItemAtFormListIndex(uint32_t a_index);
-};
-
-void* Object_1404b0940::BGSListForm_GetItemAtFormListIndex(uint32_t a_index)
-{
-    return a_index < count ? data[a_index] : 0;
-}
-}   // namespace f4m_1404b0940
-
 // @f4 0x1404b0950
 // BGSListForm::ContainsOnlyType   bgslistform.cpp:244
 namespace f4m_1404b0960 {
@@ -480,19 +456,6 @@ bool BGSListForm::ContainsOnlyType(uint32_t type) const
     return result;
 }
 }   // namespace f4m_1404b0960
-
-// @f4 0x1404b09b0
-// BGSListForm::QSizeOfArray   bgslistform.cpp:258
-namespace f4m_1404b09c0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1404b09c0 {
-    uint8_t unknown0[48];
-    int value;
-};
-
-// Reads the value through argument 1.
-int BGSListForm_QSizeOfArray(Owner_1404b09c0* p) { return p->value; }
-}   // namespace f4m_1404b09c0
 
 // @f4 0x1404b0c60
 // BGSListForm::RemoveScriptAddedForm   bgslistform.cpp:316
@@ -1051,25 +1014,6 @@ void RemovableArr::BSTArray_ConditionalRemove(CtxPair* ctx, bool fastRemove) {
     }
 }
 }   // namespace f4m_1404b1110
-
-// @f4 0x1404b1270
-// Find<TESForm *,BSTArrayHeapAllocator,TESForm *>   bstarrayalg.h:215
-namespace f4m_1404b1280 {
-struct BSTPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-int32_t Find_f(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
-    int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_1404b1280
 
 // @f4 0x1404b1390
 // BSTArray<unsigned int,BSTArrayHeapAllocator>::`scalar deleting destructor'

@@ -175,64 +175,6 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
 }
 }   // namespace f4m_14069f050
 
-// @f4 0x14069f200
-// ActorValueInfo::ActorValueInfo   actorvalue.cpp:946
-namespace f4m_14069f210 {
-class Actor;
-class ActorValueOwner;
-namespace ActorValue { enum AVType { Attribute }; }
-class TESForm {
-public:
-    TESForm();
-    virtual ~TESForm();
-    char data[18];
-    unsigned char formType;
-};
-class BGSLocalizedString { public: const char *text; BGSLocalizedString(); };
-class TESFullName { public: virtual ~TESFullName(); BGSLocalizedString fullName; };
-class TESDescription { public: virtual ~TESDescription(); TESDescription(); char data[16]; };
-struct EditorIDString {
-    char *text;
-    unsigned short length, capacity;
-    EditorIDString() : text(0), length(0), capacity(0) {}
-};
-class ActorValueInfo : public TESForm, public TESFullName, public TESDescription {
-    std::function<void(Actor *, const ActorValueInfo &, float, float, Actor *)> pModifiedCallback;
-    EditorIDString cFormEditorID;
-    const ActorValueInfo *pDependentActorValues[15];
-    std::function<float(const ActorValueOwner *, const ActorValueInfo &)> pDerivationFunction;
-    const char *sEnumNames[10];
-    BGSLocalizedString strAbbreviation;
-    int iOldActorValue;
-    unsigned uFlags;
-    ActorValue::AVType eAVType;
-    unsigned uiNumDependentActorValues, uiEnumCount;
-    int iFullCacheIndex, iPermanentCacheIndex;
-    float fDefaultValue;
-    unsigned uiSortIndex;
-public:
-    virtual ~ActorValueInfo();
-    ActorValueInfo(int, const char *, ActorValue::AVType, unsigned);
-};
-extern void TESForm_SetFormID(TESForm *, unsigned, bool);
-extern bool ActorValueInfo_SetFormEditorID(ActorValueInfo *, const char *);
-
-// src: PC_PDB_2019 0x14069f210
-ActorValueInfo::ActorValueInfo(int aiOldActorValue, const char *apEditorID, ActorValue::AVType aeAVType, unsigned auFlags)
-    : iOldActorValue(aiOldActorValue), uFlags(auFlags | 0x80000000u), eAVType(aeAVType),
-      uiNumDependentActorValues(0), uiEnumCount(0), iFullCacheIndex(-1), iPermanentCacheIndex(-1),
-      fDefaultValue(0), uiSortIndex(99) {
-    formType = 0x62;
-    TESForm_SetFormID(this, aiOldActorValue + 700, false);
-    if (apEditorID)
-        ActorValueInfo_SetFormEditorID(this, apEditorID);
-    for (unsigned i = 0; i < 15; ++i)
-        pDependentActorValues[i] = 0;
-    for (unsigned i = 0; i < 10; ++i)
-        sEnumNames[i] = 0;
-}
-}   // namespace f4m_14069f210
-
 // @f4 0x14069f370
 // ActorValueInfo::ActorValueInfo   actorvalue.cpp:918
 namespace f4m_14069f380 {

@@ -10,104 +10,6 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
-// @f4 0x14251b2e0
-// BSPathingLOSGridMap::BSPathingLOSGridMap   bspathinglosgridmap.cpp:415
-namespace f4m_14251b2f0 {
-extern const unsigned int DAT_1438a6b44;
-
-class BSPathingLocation {
-public:
-    void* pad[6];
-    BSPathingLocation();
-};
-
-class BSReadWriteLock {
-public:
-    unsigned int uiThreadID;
-    volatile unsigned int uiLock;
-    BSReadWriteLock();
-};
-
-struct BSTHashMapStub {
-    char pad0[0x0c];
-    unsigned int uiSize;
-    unsigned int uiFreeCount;
-    unsigned int uiFreeOffset;
-    const void* pSentinel;
-    void* pad1;
-    void* pEntries;
-
-    BSTHashMapStub()
-        : uiSize(0)
-        , uiFreeCount(0)
-        , uiFreeOffset(0)
-        , pSentinel(&DAT_1438a6b44)
-        , pEntries(0)
-    {
-    }
-};
-
-class BSPathingLOSGridMap {
-public:
-    virtual ~BSPathingLOSGridMap();
-    BSTHashMapStub NavMeshToLOSGridMap;
-    float fPercentSeen;
-    BSPathingLocation Center;
-    float fRadius;
-    float fSightRadius;
-    BSReadWriteLock Lock;
-    unsigned int iRefCount;
-
-    BSPathingLOSGridMap();
-};
-
-// src: PC_PDB_2019 0x14251b2f0
-BSPathingLOSGridMap::BSPathingLOSGridMap()
-    : fPercentSeen(0.0f)
-    , fRadius(0.0f)
-    , fSightRadius(0.0f)
-    , iRefCount(0)
-{
-}
-}   // namespace f4m_14251b2f0
-
-// @f4 0x14251b350
-// BSPathingLOSGridMap::~BSPathingLOSGridMap   bspathinglosgridmap.cpp:421
-namespace f4m_14251b360 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x30];
-};
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10_Object k10;
-	Member40_Object k40;
-};
-
-extern void* DAT_1430311c0[];
-void BSPathingLOSGridMap_Clear();
-void BSPathingLocation_dtor(void*);
-void BSTScatterTableBase_dtor(void*);
-
-void BSPathingLOSGridMap_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_1430311c0;
-	BSPathingLOSGridMap_Clear();
-	BSPathingLocation_dtor(&apThis->k40);
-	BSTScatterTableBase_dtor(&apThis->k10);
-}
-}   // namespace f4m_14251b360
-
 // @f4 0x14251b390
 // BSPathingLOSGridMap::Initialize   bspathinglosgridmap.cpp:429
 namespace f4m_14251b3a0 {
@@ -318,21 +220,6 @@ void BSPathingLOSGridMap::Clear() {
     Lock.UnlockWrite();
 }
 }   // namespace f4m_14251b480
-
-// @f4 0x14251b580
-// BSPathingLOSGridMap::ClearSeen   bspathinglosgridmap.cpp:472
-namespace f4m_14251b590 {
-void BSPathingLOSGridMap_Clear(void* object);
-void BSPathingLOSGridMap_Initialize(void* object, void* member, float value);
-
-// Resets the 32-bit value at +0x38, runs BSPathingLOSGridMap_Clear, then BSPathingLOSGridMap_Initialize with the member at +0x40 and the float at +0x70.
-void BSPathingLOSGridMap_ClearSeen(char* object)
-{
-    *reinterpret_cast<uint32_t*>(object + 0x38) = 0;
-    BSPathingLOSGridMap_Clear(object);
-    BSPathingLOSGridMap_Initialize(object, object + 0x40, *reinterpret_cast<float*>(object + 0x70));
-}
-}   // namespace f4m_14251b590
 
 // @f4 0x14251b5c0
 // BSPathingLOSGridMap::CopyTo   bspathinglosgridmap.cpp:509
@@ -676,59 +563,6 @@ extern "C" void BSPathingLOSGridMap_Write(Cls_14251be30* self, void* obj)
 }
 }   // namespace f4m_14251be30
 
-// @f4 0x14251c140
-// BSPathingLOSGrid::Setup   bspathinglosgridmap.cpp:250
-namespace f4m_14251c150 {
-uint64_t BSNavmeshInfo_GetNavMesh(uint64_t, uint64_t);
-uint64_t BSPathingLOSGrid_Setup(uint64_t, uint64_t);
-class DispatchInterface14251c150_59 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-uint64_t BSPathingLOSGrid_Setup_2(uint64_t arg1, uint64_t arg2)
-{
-    uint64_t outputValue1;
-    uint64_t result;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = arg2;
-    outputValue1 = 0;
-    const uint64_t callResult331 = BSNavmeshInfo_GetNavMesh(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-    if (!(static_cast<uint8_t>(callResult331) != 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
-        const uint64_t value651 = outputValue1;
-        if (!(value651 == 0)) {
-            const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue751 != 0)) {
-                const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
-                const uint64_t callResult891 = reinterpret_cast<DispatchInterface14251c150_59*>(value651)->Invoke(1);
-                result = callResult891;
-            } else {
-                result = callResult331;
-            }
-        } else {
-            result = callResult331;
-        }
-    } else {
-        const uint64_t callResult601 = BSPathingLOSGrid_Setup(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-        const uint64_t value651 = outputValue1;
-        if (!(value651 == 0)) {
-            const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue751 != 0)) {
-                const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
-                const uint64_t callResult891 = reinterpret_cast<DispatchInterface14251c150_59*>(value651)->Invoke(1);
-                result = callResult891;
-            } else {
-                result = callResult601;
-            }
-        } else {
-            result = callResult601;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_14251c150
-
 // @f4 0x14251c360
 // BSPathingLOSGrid::CopyTo   bspathinglosgridmap.cpp:289
 namespace f4m_14251c370 {
@@ -943,22 +777,6 @@ void Save(BSPathingLOSGrid* grid, PathingSaveStream& stream)
     stream.WriteID(grid->owner ? grid->owner->id : 0);
 }
 }   // namespace f4m_14251c970
-
-// @f4 0x14251ca20
-// BSPathingLOSGridCell::CopyTo   bspathinglosgridmap.cpp:42
-namespace f4m_14251ca30 {
-void BSTArray_CopyTo(const void* source, void* target);
-
-// Copies the object into the target: the part at +0x10 with BSTArray_CopyTo, the byte at +0x8, the pointer at +0x28 and
-// the 32-bit value at +0x30.
-void BSPathingLOSGridCell_CopyTo(const char* object, char* target)
-{
-    BSTArray_CopyTo(object + 0x10, target + 0x10);
-    target[8] = object[8];
-    *reinterpret_cast<void**>(target + 0x28) = *reinterpret_cast<void* const*>(object + 0x28);
-    *reinterpret_cast<uint32_t*>(target + 0x30) = *reinterpret_cast<const uint32_t*>(object + 0x30);
-}
-}   // namespace f4m_14251ca30
 
 // @f4 0x14251cce0
 // BSPathingLOSGridCell::IsLocationSeen   bspathinglosgridmap.cpp:147
@@ -1838,51 +1656,6 @@ void* BSPathingLOSGridCell::Destroy(unsigned int flags)
     return this;
 }
 }   // namespace f4m_14251e2b0
-
-// @f4 0x14251e330
-// BSPathingLOSGridMap::`scalar deleting destructor'
-namespace f4m_14251e340 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member10
-{
-	char data[0x30];
-};
-
-struct Member40
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10 k10;
-	Member40 k40;
-};
-extern void* DAT_1430311c0[];
-void BSPathingLOSGridMap_Clear(Object* apThis);
-void BSPathingLocation_dtor(void* apThis);
-void BSTScatterTableBase_dtor(void* apThis);
-
-Object* BSPathingLOSGridMap_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_1430311c0;
-	BSPathingLOSGridMap_Clear(apThis);
-	BSPathingLocation_dtor(&apThis->k40);
-	BSTScatterTableBase_dtor(&apThis->k10);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_14251e340
 
 // @f4 0x14251e950
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSPathingLOSGrid *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEnt   bstscattertable.h:1133

@@ -1171,49 +1171,6 @@ extern "C" void hkbRagdollDriver_addRagdollToWorld(Cls_141700df0* self, void* ar
 }
 }   // namespace f4m_141700df0
 
-// @f4 0x141701a30
-// BSIRagdollDriverSingleton::BSIRagdollDriverSingleton   hkbragdolldriver.cpp:46
-namespace f4m_141701a40 {
-struct DispatchObject141701a40 { const void* dispatch; };
-extern const char DAT_142dc1ab0[];
-
-DispatchObject141701a40* BSIRagdollDriverSingleton_ctor(DispatchObject141701a40* self)
-{
-    self->dispatch = DAT_142dc1ab0;
-    return self;
-}
-}   // namespace f4m_141701a40
-
-// @f4 0x141701a50
-// BSIRagdollDriverSingleton::~BSIRagdollDriverSingleton   hkbragdolldriver.cpp:47
-namespace f4m_141701a60 {
-// src: RTTI
-class BSIRagdollDriverSingleton
-{
-public:
-    BSIRagdollDriverSingleton() {}
-    virtual ~BSIRagdollDriverSingleton();
-
-    void BSIRagdollDriverSingleton_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void BSIRagdollDriverSingleton::BSIRagdollDriverSingleton_dtor()
-{
-    this->BSIRagdollDriverSingleton::BSIRagdollDriverSingleton();
-}
-}   // namespace f4m_141701a60
-
-// @f4 0x141701a70
-// hkMath::min2<int,int>   hkssemathfuncs.inl:856
-namespace f4m_141701a80 {
-// Returns the smaller of two signed integers.
-int hkMath_min2(int a_left, int a_right)
-{
-	return a_left < a_right ? a_left : a_right;
-}
-}   // namespace f4m_141701a80
-
 // @f4 0x1417023a0
 // hkaPoseMatchingUtility::~hkaPoseMatchingUtility
 namespace f4m_1417023b0 {
@@ -1236,23 +1193,6 @@ void hkaPoseMatchingUtility_dtor(PhysicsArrayStorage* array) {
     array->capacityAndFlags = INT32_MIN;
 }
 }   // namespace f4m_1417023b0
-
-// @f4 0x141702580
-// BSIRagdollDriverSingleton::`scalar deleting destructor'
-namespace f4m_141702590 {
-void BSIRagdollDriverSingleton_dtor(void* apArg1, int apArg2);
-void FreeDefaultAlignedAllocation(void* apArg1);
-
-void* BSIRagdollDriverSingleton_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSIRagdollDriverSingleton_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        FreeDefaultAlignedAllocation(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141702590
 
 // @f4 0x1417025b0
 // hkbRagdollDriver::`scalar deleting destructor'

@@ -6,19 +6,6 @@
 #include <new>
 #include <stddef.h>
 
-// @f4 0x140722de0
-// TESEatPackageData::TESEatPackageData   packagedataeat.cpp:30
-namespace f4m_140722df0 {
-extern void* DAT_142cfc298[];
-
-void** TESEatPackageData_ctor(void** apThis)
-{
-	apThis[1] = 0;
-	*apThis = DAT_142cfc298;
-	return apThis;
-}
-}   // namespace f4m_140722df0
-
 // @f4 0x140722e40
 // TESEatPackageData::Copy   packagedataeat.cpp:41
 namespace f4m_140722e50 {
@@ -90,67 +77,6 @@ void PackageHolder::TESEatPackageData_Copy(TESPackageData* source)
     }
 }
 }   // namespace f4m_140722e50
-
-// @f4 0x140722f10
-// TESEatPackageData::Compare   packagedataeat.cpp:60
-namespace f4m_140722f20 {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-class AF50Location
-{
-  public:
-    bool PackageLocation_Compare(AF50Location* pkOther);
-};
-
-class TESPackageData
-{
-  public:
-    virtual ~TESPackageData();
-};
-
-class TESEatPackageData : public TESPackageData
-{
-  public:
-    virtual ~TESEatPackageData();
-    bool TESEatPackageData_Compare(TESPackageData* pkOtherData);
-
-    AF50Location* m_pkLocation;
-};
-
-
-bool TESEatPackageData::TESEatPackageData_Compare(TESPackageData* pkOtherData)
-{
-    TESEatPackageData* pkOther = dynamic_cast<TESEatPackageData*>(pkOtherData);
-    if (!pkOther)
-        return true;
-
-    if (m_pkLocation)
-    {
-        if (m_pkLocation->PackageLocation_Compare(pkOther->m_pkLocation))
-            return true;
-    }
-    else if (pkOther->m_pkLocation)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140722f20
-
-// @f4 0x140722f80
-// TESEatPackageData::InitItem   packagedataeat.cpp:80
-namespace f4m_140722f90 {
-// src: RTTI .?AVTESEatPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class TESEatPackageData {
-public:
-    virtual void TESEatPackageData_InitItem();  // vtable slot 3
-};
-
-// Does nothing in this class.
-void TESEatPackageData::TESEatPackageData_InitItem()
-{
-}
-}   // namespace f4m_140722f90
 
 // @f4 0x140722f90
 // TESEatPackageData::SaveGame   packagedataeat.cpp:119
@@ -272,37 +198,3 @@ void TESEatPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 	}
 }
 }   // namespace f4m_140723020
-
-// @f4 0x1407230a0
-// TESEatPackageData::`scalar deleting destructor'
-namespace f4m_1407230b0 {
-extern "C" void* DAT_142cfc298;
-extern "C" void* DAT_142cfc048;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct TESEatPackageData_1407230b0 {
-    void* vtable;
-    void* unk08;
-};
-
-extern "C" TESEatPackageData_1407230b0* TESEatPackageData_scalar_deleting_destructor(TESEatPackageData_1407230b0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142cfc298;
-    void* p = self->unk08;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
-    }
-    self->vtable = &DAT_142cfc048;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_1407230b0

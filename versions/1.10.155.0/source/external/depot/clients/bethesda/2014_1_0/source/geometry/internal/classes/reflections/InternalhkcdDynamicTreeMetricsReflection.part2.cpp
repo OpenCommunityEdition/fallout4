@@ -4,39 +4,6 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x141a975b0
-// hkcdDynamicTree::CentroidMetric::staticClass   internalhkcddynamictreemetricsreflection.cpp:161
-namespace f4m_141a975c0 {
-extern unsigned char hkcdDynamicTreeCentroidMetricClass_f[];
-
-void* hkcdDynamicTree_CentroidMetric_staticClass()
-{
-    return hkcdDynamicTreeCentroidMetricClass_f;
-}
-}   // namespace f4m_141a975c0
-
-// @f4 0x141a975c0
-// hkcdDynamicTree::BalanceMetric::staticClass   internalhkcddynamictreemetricsreflection.cpp:113
-namespace f4m_141a975d0 {
-extern unsigned char hkcdDynamicTreeBalanceMetricClass_f[];
-
-void* hkcdDynamicTree_BalanceMetric_staticClass()
-{
-    return hkcdDynamicTreeBalanceMetricClass_f;
-}
-}   // namespace f4m_141a975d0
-
-// @f4 0x141a975d0
-// hkcdDynamicTree::AnisotropicMetric::staticClass   internalhkcddynamictreemetricsreflection.cpp:65
-namespace f4m_141a975e0 {
-extern unsigned char hkcdDynamicTreeAnisotropicMetricClass_f[];
-
-void* hkcdDynamicTree_AnisotropicMetric_staticClass()
-{
-    return hkcdDynamicTreeAnisotropicMetricClass_f;
-}
-}   // namespace f4m_141a975e0
-
 // @f4 0x141a975e0
 // finishLoadedObjecthkcdDynamicTreeAnisotropicMetric   internalhkcddynamictreemetricsreflection.cpp:72
 namespace f4m_141a975f0 {

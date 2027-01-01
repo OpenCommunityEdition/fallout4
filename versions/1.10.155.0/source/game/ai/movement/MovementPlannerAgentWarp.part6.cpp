@@ -74,55 +74,6 @@ extern "C" void MovementPlannerAgentWarp_dtor(Cls_140f3cc70* self)
 }
 }   // namespace f4m_140f3cc70
 
-// @f4 0x140f3cd30
-// MovementPlannerAgentWarp::RegisterWithController   movementplanneragentwarp.cpp:129
-namespace f4m_140f3cd40 {
-class MovementPlannerArbiter;
-
-extern const void* IMovementSetWarp_TypeString;  // an interface id
-
-struct Registry_14253b350 {
-    virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
-};
-
-// src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0xa8 and
-// asks it (its second virtual function) for the interface IMovementSetWarp_TypeString, stored at +0x20.
-void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* object, Registry_14253b350* registry)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry_14253b350**>(bytes + 0xa8) = registry;
-    registry->Find(&IMovementSetWarp_TypeString, bytes + 0x20);
-}
-}   // namespace f4m_140f3cd40
-
-// @f4 0x140f3cd60
-// MovementPlannerAgentWarp::UnregisterWithController   movementplanneragentwarp.cpp:140
-namespace f4m_140f3cd70 {
-class MovementPlannerArbiter;
-
-extern const void* IMovementSetWarp_TypeString;
-
-struct Registry_14253b380 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Remove(const void* const* id);
-};
-
-// src: RTTI (slot 12 of MovementPlannerArbiter's vtable); the function's name is not known. Withdraws the interface IMovementSetWarp_TypeString from the
-// registry kept at +0xa8 (its fifth virtual function) and forgets the registry.
-void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerArbiter* object)
-{
-    Registry_14253b380*& registry = *reinterpret_cast<Registry_14253b380**>(reinterpret_cast<char*>(object) + 0xa8);
-    if (registry) {
-        registry->Remove(&IMovementSetWarp_TypeString);
-        registry = 0;
-    }
-}
-}   // namespace f4m_140f3cd70
-
 // @f4 0x140f3cda0
 // MovementPlannerAgentWarp::Init   movementplanneragentwarp.cpp:151
 namespace f4m_140f3cdb0 {
@@ -174,87 +125,6 @@ void MovementPlannerAgentWarp::MovementPlannerAgentWarp_Init()
     }
 }
 }   // namespace f4m_140f3cdb0
-
-// @f4 0x140f3cdf0
-// MovementPlannerAgentWarp::Kill   movementplanneragentwarp.cpp:165
-namespace f4m_140f3ce00 {
-void MovementPlannerAgentWarp_Kill(void* self)
-{
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x90) = 0;
-}
-}   // namespace f4m_140f3ce00
-
-// @f4 0x140f3ce10
-// MovementPlannerAgentWarp::GetAgentType   movementplanneragentwarp.cpp:94
-namespace f4m_140f3ce20 {
-extern int DAT_145ad3b98;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementPlannerAgentWarp_GetAgentType()
-{
-    if ((DAT_145ad3b98 & 1) == 0)
-    {
-        DAT_145ad3b98 = DAT_145ad3b98 | 1;
-        BSFixedString_ctor(typeString_f, "FailSafe Warp");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_140f3ce20
-
-// @f4 0x140f3ce70
-// MovementPlannerAgentWarp::QClassAgentType   movementplanneragentwarp.cpp:102
-namespace f4m_140f3ce80 {
-extern int DAT_145ad3b98;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementPlannerAgentWarp_QClassAgentType()
-{
-    if ((DAT_145ad3b98 & 1) == 0)
-    {
-        DAT_145ad3b98 = DAT_145ad3b98 | 1;
-        BSFixedString_ctor(typeString_f, "FailSafe Warp");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_140f3ce80
-
-// @f4 0x140f3ced0
-// MovementPlannerAgentWarp::GetAgentSaveType   movementplanneragentwarp.cpp:111
-namespace f4m_140f3cee0 {
-unsigned char MovementPlannerAgentWarp_GetAgentSaveType()
-{
-    return 0x8b;
-}
-}   // namespace f4m_140f3cee0
-
-// @f4 0x140f3cee0
-// MovementPlannerAgentWarp::QClassAgentSaveType   movementplanneragentwarp.cpp:119
-namespace f4m_140f3cef0 {
-// MovementPlannerAgentWarp_QClassAgentSaveType: returns the constant 139 in an 8-bit result.
-unsigned char MovementPlannerAgentWarp_QClassAgentSaveType()
-{
-	return 139;
-}
-}   // namespace f4m_140f3cef0
-
-// @f4 0x140f3d7c0
-// MovementPlannerAgentWarp::UpdateLargeDelta   movementplanneragentwarp.cpp:388
-namespace f4m_140f3d7d0 {
-class MovementPlannerAgentWarp;
-
-// src: RTTI (slot 3 of MovementPlannerAgentWarp's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void MovementPlannerAgentWarp_UpdateLargeDelta(MovementPlannerAgentWarp* object)
-{
-}
-}   // namespace f4m_140f3d7d0
 
 // @f4 0x140f3da40
 // MovementPlannerAgentWarp::OnNewPath   movementplanneragentwarp.cpp:585
@@ -725,236 +595,6 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(BSTSmartPointer<BSPathingRequ
 }
 }   // namespace f4m_140f3e300
 
-// @f4 0x140f3e440
-// <lambda_df918afb0362f0d8f847d4067f8a212d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f3e450 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_df918afb_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f3e450
-
-// @f4 0x140f3e4c0
-// <lambda_c02cab9e6586e7356908770a71d4677b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f3e4d0 {
-// lambda_c02cab9e_op_call: visitor body. Registers each visited item under the visitor's ID in the
-// global table. Returns false.
-
-struct RegistryTable
-{
-    void BSResource_Streamer_RescheduleEntry_3(void* a_item, unsigned int a_id);
-};
-
-struct GlobalRegistry
-{
-    unsigned char pad000[0x200];
-    RegistryTable table;
-};
-
-extern GlobalRegistry* DAT_1438ccfd0;
-
-struct RegisterItemsVisitor
-{
-    bool lambda_c02cab9e_op_call(void** a_item);
-
-    unsigned int id;
-};
-
-bool RegisterItemsVisitor::lambda_c02cab9e_op_call(void** a_item)
-{
-    void* item = *a_item;
-    if (item) {
-        DAT_1438ccfd0->table.BSResource_Streamer_RescheduleEntry_3(item, id);
-    }
-    return false;
-}
-}   // namespace f4m_140f3e4d0
-
-// @f4 0x140f3e550
-// <lambda_2b1331f66542bc670ec6de51c5a9399c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f3e560 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_2b1331f6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140f3e560
-
-// @f4 0x140f3e570
-// <lambda_2b1331f66542bc670ec6de51c5a9399c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f3e580 {
-extern unsigned __int64 DAT_1438ccfd8;
-
-// Forces an entry into the static tri-shape database. // src: PDB 1.10.155
-extern "C" void BSResource_EntryDB_Force(unsigned __int64 aSingleton, void* aHandle);
-
-// src: PDB 1.10.155  <lambda_2b1331f66542bc670ec6de51c5a9399c>::<helper_func_cdecl>
-char lambda_2b1331f6(void* aHandle) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, aHandle);
-    return 1;
-}
-}   // namespace f4m_140f3e580
-
-// @f4 0x140f3e5c0
-// <lambda_e0d9fdf6c0868881692395717a5ddde3>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f3e5d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e0d9fdf6_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f3e5d0
-
-// @f4 0x140f3e610
-// <lambda_e0d9fdf6c0868881692395717a5ddde3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f3e620 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e0d9fdf6(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f3e620
-
-// @f4 0x140f3e690
-// BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::Add<NiPoint3 const &,float,float,enum BSPathingAvoidNode::AVOID_NODE_TYPE>   bstarray.inl:665
-namespace f4m_140f3e6a0 {
-struct Object;
-struct Arg1;
-struct Elem2_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-};
-
-struct Elem2_0
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	char pad0c[0xc];
-	float f18;
-	float f1c;
-	unsigned int u20;
-};
-
-
-
-unsigned int BSTArray_Add(Object* apThis, Arg1* apArg1, float afArg2, float afArg3, unsigned int auiArg4)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, v0, 0x24);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
-	{
-	v2->u0 = apArg1->u0;
-	v2->u4 = apArg1->u4;
-	v2->u8 = apArg1->u8;
-	v2->f18 = afArg2;
-	v2->f1c = afArg3;
-	v2->u20 = (unsigned int)auiArg4;
-	}
-	}
-	return v1;
-}
-}   // namespace f4m_140f3e6a0
-
-// @f4 0x140f3e740
-// BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::ConstructItems<NiPoint3 const &,float,float,enum BSPathingAvoidNode::AVOID_NODE_TYPE>   bstarray.inl:1394
-namespace f4m_140f3e750 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
-
-class BSPathingAvoidNode {
-public:
-    enum AVOID_NODE_TYPE : int;
-private:
-    NiPoint3 Point1, Point2;
-    float fRadius, fCost;
-    AVOID_NODE_TYPE eType;
-public:
-    BSPathingAvoidNode(const NiPoint3& point, float radius, float cost, AVOID_NODE_TYPE type)
-        : Point1(point), fRadius(radius), fCost(cost), eType(type) {}
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P0, class P1, class P2, class P3>
-    void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0, P1 aP1, P2 aP2, P3 aP3);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x140f3e750
-void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<const NiPoint3&, float, float, BSPathingAvoidNode::AVOID_NODE_TYPE>(
-    unsigned aiStartIndex, unsigned aiCount, const NiPoint3& aP0, float aP1, float aP2, BSPathingAvoidNode::AVOID_NODE_TYPE aP3)
-{
-    BSPathingAvoidNode* next = static_cast<BSPathingAvoidNode*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSPathingAvoidNode(aP0, aP1, aP2, aP3);
-}
-}   // namespace f4m_140f3e750
-
 // @f4 0x140f3ec50
 // MovementPlannerAgentWarp::`scalar deleting destructor'
 namespace f4m_140f3ec60 {
@@ -981,17 +621,6 @@ void* ScalarDeletingDestructor(MovementPlannerAgentWarp* object, unsigned int fl
     return object;
 }
 }   // namespace f4m_140f3ec60
-
-// @f4 0x140f3ecb0
-// MovementPlannerAgentWarp::AllowPlayerDialogueWarping   movementplanneragentwarp.h:123
-namespace f4m_140f3ecc0 {
-struct Obj {
-    char m_pad[0xa0];
-    unsigned char m_value;
-};
-
-void MovementPlannerAgentWarp_AllowPlayerDialogueWarping(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140f3ecc0
 
 // @f4 0x140f3ed30
 // BSPathingSolution::GetFirstLoadedVirtualNode   bspathingsolution.h:548
@@ -1094,17 +723,6 @@ void* BSVirtualPathingNode_GetLocation(void* value)
 }
 }   // namespace f4m_140f3eda0
 
-// @f4 0x140f3edb0
-// BSPathingRequest::QAllowWarpOnConsecutiveFailure   bspathingrequest.h:324
-namespace f4m_140f3edc0 {
-struct Obj {
-    char m_pad_0x0[0xd8];
-    unsigned m_value;
-};
-
-unsigned BSPathingRequest_QAllowWarpOnConsecutiveFailure(Obj* self) { return (self->m_value >> 10) & 1; }
-}   // namespace f4m_140f3edc0
-
 // @f4 0x142aaf870
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142aaf880 {
@@ -1138,30 +756,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142aaf8b0
 
-// @f4 0x142aaf8c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142aaf8d0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142aaf8d0
-
-// @f4 0x142aaf8d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142aaf8e0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142aaf8e0
-
 // @f4 0x142aaf8e0
 // `dynamic initializer for 'IMovementSetWarp::TypeString''   movementplanneragentwarp.cpp:44
 namespace f4m_142aaf8f0 {
@@ -1179,98 +773,6 @@ void InitializeIMovementSetWarpFixedString()
     atexit_f(destroy_TypeString);
 }
 }   // namespace f4m_142aaf8f0
-
-// @f4 0x142aaf950
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142aaf960 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142aaf960
-
-// @f4 0x142aafae0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aafaf0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aafaf0
-
-// @f4 0x142aafb00
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142aafb10 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142aafb10
-
-// @f4 0x142aafb90
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142aafba0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142aafba0
-
-// @f4 0x142aafbb0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142aafbc0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142aafbc0
-
-// @f4 0x142aafd80
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aafd90 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad3b84;
-extern float DAT_145ad3b88;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad3b84 = fBS2HkScaleSC_f;
-	DAT_145ad3b88 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aafd90
-
-// @f4 0x142aafdb0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aafdc0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad3b74;
-extern float DAT_145ad3b78;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad3b74 = fHk2BSScaleSC;
-	DAT_145ad3b78 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aafdc0
 
 // @f4 0x142be54d0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1302,26 +804,6 @@ void DestroyNiPtrArray_142be54e0() {
 }
 }   // namespace f4m_142be54e0
 
-// @f4 0x142be5540
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be5550 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142be5550
-
-// @f4 0x142be5550
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142be5560 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be5560
-
 // @f4 0x142be5560
 // `dynamic atexit destructor for 'IMovementSetWarp::TypeString''
 namespace f4m_142be5570 {
@@ -1346,14 +828,3 @@ void destroy_autoRegisterMovementPathManagerAgentFailSafeWarp()
     DAT_145ad3b68 = &DAT_142c69048;
 }
 }   // namespace f4m_142be5580
-
-// @f4 0x142be5700
-// `MovementPlannerAgentWarp::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142be5710 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142be5710

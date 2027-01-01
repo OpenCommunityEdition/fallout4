@@ -9,37 +9,6 @@
 #include <locale.h>
 #include <windows.h>
 
-// @f4 0x14169e490
-// hkGeometryUtility::createConvexGeometry   hkgeometryutility.cpp:23
-namespace f4m_14169e4a0 {
-struct Stream_14169e4a0 {
-    char data[0x30];
-};
-
-struct Options_14169e4a0 {
-    uint8_t flag;
-    char data[0xf];
-};
-
-void hkgpConvexHull_ctor(Stream_14169e4a0* self) throw();
-void hkgpConvexHull_dtor(Stream_14169e4a0* self) throw();
-void hkgpConvexHull_BuildConfig_ctor(Options_14169e4a0* self) throw();
-int hkgpConvexHull_build(Stream_14169e4a0* self, void* a, Options_14169e4a0* options);
-void hkgpConvexHull_generateGeometry(Stream_14169e4a0* self, int a, void* b, int c, bool d);
-
-void hkGeometryUtility_createConvexGeometry(void* first, void* second)
-{
-    Stream_14169e4a0 stream;
-    hkgpConvexHull_ctor(&stream);
-    Options_14169e4a0 options;
-    hkgpConvexHull_BuildConfig_ctor(&options);
-    options.flag = 1;
-    if (hkgpConvexHull_build(&stream, first, &options) != -1)
-        hkgpConvexHull_generateGeometry(&stream, 1, second, -1, true);
-    hkgpConvexHull_dtor(&stream);
-}
-}   // namespace f4m_14169e4a0
-
 // @f4 0x14169e510
 // hkGeometryUtility::createConvexGeometry   hkgeometryutility.cpp:35
 namespace f4m_14169e520 {
@@ -107,18 +76,6 @@ void hkGeometryUtility_createConvexGeometry_2(HullPointList* points, HullMeshDes
     hkgpConvexHull_dtor(&hull);
 }
 }   // namespace f4m_14169e520
-
-// @f4 0x14169e5c0
-// hkGeometryUtility::createVerticesFromPlaneEquations   hkgeometryutility.cpp:51
-namespace f4m_14169e5d0 {
-extern void hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(void*, void*, void*);
-
-void hkGeometryUtility_createVerticesFromPlaneEquations(void* a, void* b)
-{
-    BSSpinLock lock;
-    hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(&lock, a, b);
-}
-}   // namespace f4m_14169e5d0
 
 // @f4 0x14169e5e0
 // hkGeometryUtility::createGeometryFromPlaneEquations   hkgeometryutility.cpp:57
@@ -216,18 +173,6 @@ Result hkGeometryUtility_getAxesFromCovariance(Matrix& m,__m128* o0,__m128* o1,_
  return result;
 }
 }   // namespace f4m_14169e6a0
-
-// @f4 0x14169ef00
-// hkGeometryUtility::createMinBoundingSphere   hkgeometryutility.cpp:1409
-namespace f4m_14169ef10 {
-void hkGeometryUtility_createMinBoundingSphere(void* apThis);
-
-void* hkGeometryUtility_createMinBoundingSphere_2(void* apThis)
-{
-	hkGeometryUtility_createMinBoundingSphere(apThis);
-	return apThis;
-}
-}   // namespace f4m_14169ef10
 
 // @f4 0x14169ef20
 // hkGeometryUtility::expandPlanes   hkgeometryutility.cpp:80

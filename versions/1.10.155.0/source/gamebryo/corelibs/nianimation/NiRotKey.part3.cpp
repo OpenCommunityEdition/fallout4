@@ -1,56 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141c2dbe0
-// NiRotKey::RegisterLoader   nirotkey.cpp:21
-namespace f4m_141c2dbf0 {
-extern void (*DAT_145c0aac0)();
-extern void* DAT_145c0abe0;
-extern void (*DAT_145c0ad00)();
-extern void* DAT_145c0ae20;
-extern void* DAT_145c0af40;
-extern void (*DAT_145c0b060)();
-extern void (*DAT_145c0b180)();
-extern void (*DAT_145c0b2a0)();
-extern void (*DAT_145c0b3c0)();
-extern void* DAT_145c0b4e0;
-extern void (*DAT_145c0b600)();
-extern void (*DAT_145c0b720)();
-extern uint8_t DAT_145c0b7ec;
-extern bool bRegistered;
-
-void NiRotKey_CreateFromStream();
-void NiRotKey_SaveToStream();
-void NiRotKey_Interpolate();
-void NiRotKey_Equal();
-void NiRotKey_FillDerivedVals();
-void NiRotKey_Copy();
-void NiRotKey_CreateArray();
-void NiRotKey_DeleteArray();
-
-int NiRotKey_RegisterLoader()
-{
-    if (bRegistered) {
-        return 0;
-    }
-    bRegistered = true;
-    DAT_145c0aac0 = NiRotKey_CreateFromStream;
-    DAT_145c0b7ec = 20;
-    DAT_145c0b600 = NiRotKey_SaveToStream;
-    DAT_145c0abe0 = 0;
-    DAT_145c0b180 = NiRotKey_Copy;
-    DAT_145c0ae20 = 0;
-    DAT_145c0b2a0 = NiRotKey_CreateArray;
-    DAT_145c0af40 = 0;
-    DAT_145c0b3c0 = NiRotKey_DeleteArray;
-    DAT_145c0b4e0 = 0;
-    DAT_145c0ad00 = NiRotKey_Interpolate;
-    DAT_145c0b060 = NiRotKey_Equal;
-    DAT_145c0b720 = NiRotKey_FillDerivedVals;
-    return 1;
-}
-}   // namespace f4m_141c2dbf0
-
 // @f4 0x141c2dd20
 // NiRotKey::LoadBinary   nirotkey.cpp:203
 namespace f4m_141c2dd30 {
@@ -70,32 +20,6 @@ void NiRotKey_LoadBinary(UpdateState* state, void* argument)
     NiQuaternion_LoadBinary((char*)state + 4, argument);
 }
 }   // namespace f4m_141c2dd30
-
-// @f4 0x141c2dd70
-// NiRotKey::SaveBinary   nirotkey.cpp:219
-namespace f4m_141c2dd80 {
-struct Arg1;
-
-struct Member4_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x4];
-	Member4_Arg1 k4;
-};
-
-void NiAnimationKey_SaveBinary();
-void NiQuaternion_SaveBinary(void*, unsigned __int64);
-
-void NiRotKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
-{
-	NiAnimationKey_SaveBinary();
-	NiQuaternion_SaveBinary(&apArg1->k4, auiArg0);
-}
-}   // namespace f4m_141c2dd80
 
 // @f4 0x141c2ddb0
 // NiRotKey::Interpolate   nirotkey.cpp:146

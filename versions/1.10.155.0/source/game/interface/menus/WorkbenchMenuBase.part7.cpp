@@ -461,31 +461,6 @@ bool WorkbenchMenuBase_ShouldHandleEvent(WorkbenchMenuBase* menu, InputEvent* ev
 }
 }   // namespace f4m_140bea920
 
-// @f4 0x140bea9a0
-// WorkbenchMenuBase::OnMenuStackChanged   workbenchmenubase.cpp:394
-namespace f4m_140bea9b0 {
-extern unsigned char strWorkbenchItem3D_f[];
-
-void Interface3D_Renderer_Enable(void*, int);
-void Interface3D_Renderer_Disable(void*);
-void* Interface3D_Renderer_GetByName(void*);
-void IMenu_OnMenuStackChanged(void*);
-uint8_t IMenu_IsMenuDisplayEnabled(void*);
-
-void WorkbenchMenuBase_OnMenuStackChanged(void* object)
-{
-    IMenu_OnMenuStackChanged(object);
-    void* result = Interface3D_Renderer_GetByName(strWorkbenchItem3D_f);
-    if (result != 0) {
-        if (IMenu_IsMenuDisplayEnabled(object) != 0) {
-            Interface3D_Renderer_Enable(result, 0);
-            return;
-        }
-        Interface3D_Renderer_Disable(result);
-    }
-}
-}   // namespace f4m_140bea9b0
-
 // @f4 0x140beaa00
 // WorkbenchMenuBase::OnHideMenu   workbenchmenubase.cpp:952
 namespace f4m_140beaa10 {
@@ -496,44 +471,6 @@ void WorkbenchMenuBase_OnHideMenu()
     DAT_146541f9c--;
 }
 }   // namespace f4m_140beaa10
-
-// @f4 0x140beaa10
-// WorkbenchMenuBase::MapCodeObjectFunctions   workbenchmenubase.cpp:181
-namespace f4m_140beaa20 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void WorkbenchMenuBase_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "RegisterComponents", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlaySound", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "StartAnimation", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "ConfirmBuild", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "StartBuildConfirm", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "CancelConfirm", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "HideMenu", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "SendTutorialEvent", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "OnAlternateButton", 8);
-}
-}   // namespace f4m_140beaa20
-
-// @f4 0x140beaae0
-// WorkbenchMenuBase::PreDisplay   workbenchmenubase.cpp:174
-namespace f4m_140beaaf0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x110];
-    unsigned char m110; // +0x110
-};
-
-void Inventory3DManager_Display(void*);
-
-void WorkbenchMenuBase_PreDisplay(Object* apArg1)
-{
-    Inventory3DManager_Display(&apArg1->m110);
-}
-}   // namespace f4m_140beaaf0
 
 // @f4 0x140beafa0
 // WorkbenchMenuBase::PlayCraftingUseSound   workbenchmenubase.cpp:490
@@ -613,117 +550,6 @@ void WorkbenchMenuBase_QueueCraftingComponent(FUN_140beb060_Owner* owner, void* 
 }
 }   // namespace f4m_140beb060
 
-// @f4 0x140beb0c0
-// WorkbenchMenuBase::StartCraftingSoundLoop   workbenchmenubase.cpp:536
-namespace f4m_140beb0d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x320];
-    int m320; // +0x320
-    uint8_t pad324[0x4];
-    void* m328; // +0x328
-    uint8_t pad330[0x6];
-    unsigned char m336; // +0x336
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-extern unsigned char DAT_143783460[];
-extern void* DAT_145b5b6d8;
-void* BSSoundHandle_Play(void*);
-void* BSSoundHandle_Stop(void*);
-unsigned char BSSoundHandle_IsValid(void*, void*);
-void* BSAudioManager_QInstance();
-void* BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
-
-void WorkbenchMenuBase_StartCraftingSoundLoop(Object* apArg1, Object2* apArg2)
-{
-    unsigned char result = BSSoundHandle_IsValid(DAT_143783460, apArg2);
-    if (result != 0)
-    {
-        BSSoundHandle_Stop(DAT_143783460);
-    }
-    if (apArg1->m320 != 0)
-    {
-        apArg1->m336 = 1;
-        apArg1->m328 = DAT_145b5b6d8;
-        if (0 != apArg2)
-        {
-            BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), DAT_143783460, &apArg2->m20, 0.0f, 0x10, 0);
-            BSSoundHandle_Play(DAT_143783460);
-        }
-    }
-}
-}   // namespace f4m_140beb0d0
-
-// @f4 0x140beba00
-// WorkbenchMenuBase::ModChoiceData::ModChoiceData   workbenchmenubase.cpp:856
-namespace f4m_140beba10 {
-class TESBoundObject;
-class TESForm;
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);
-void BSTArrayBase_ctor(BSTArrayBase* a_base);
-
-struct PerkRankArray
-{
-	PerkRankArray()
-	{
-		BSTArrayHeapAllocator_ctor(&allocator);
-		BSTArrayBase_ctor(&base);
-	}
-
-	BSTArrayHeapAllocator allocator;  // 00
-	BSTArrayBase base;                // 10
-};
-
-struct RequiredItemArray;
-
-class BGSConstructibleObject
-{
-public:
-	void BGSConstructibleObject_CalcRequiredItemListForTier(RequiredItemArray*& a_items, uint32_t a_tier) const;
-};
-
-class WorkbenchMenuBase
-{
-public:
-	class ModChoiceData
-	{
-	public:
-		ModChoiceData(BGSConstructibleObject* a_recipe, TESBoundObject* a_object, uint8_t a_tier);
-		void WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo();
-
-		TESBoundObject* object;              // 00
-		BGSConstructibleObject* recipe;      // 08
-		RequiredItemArray* requiredItems;    // 10
-		PerkRankArray perkRanks;             // 18
-		uint8_t tier;                        // 30
-		int8_t perkRank;                     // 31
-	};
-};
-
-// src: PC_PDB_2019 0x140beba10
-WorkbenchMenuBase::ModChoiceData::ModChoiceData(BGSConstructibleObject* a_recipe, TESBoundObject* a_object, uint8_t a_tier) :
-	object(a_object),
-	recipe(a_recipe),
-	requiredItems(0),
-	tier(a_tier),
-	perkRank(-1)
-{
-	if (recipe)
-		recipe->BGSConstructibleObject_CalcRequiredItemListForTier(requiredItems, a_tier);
-	WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo();
-}
-}   // namespace f4m_140beba10
-
 // @f4 0x140bebbb0
 // WorkbenchMenuBase::ModChoiceData::ModChoiceData   workbenchmenubase.cpp:880
 namespace f4m_140bebbc0 {
@@ -768,32 +594,6 @@ Record* Record::WorkbenchMenuBase_ModChoiceData_ctor(const Record& source)
     return this;
 }
 }   // namespace f4m_140bebbc0
-
-// @f4 0x140bebc90
-// WorkbenchMenuBase::ModChoiceData::operator=   workbenchmenubase.cpp:893
-namespace f4m_140bebca0 {
-void BGSTypedFormValuePair_Copy(char*, char*);
-void BSTArray_CopyTo(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* WorkbenchMenuBase_ModChoiceData_op_assign(char* arg0, char* arg1)
-{
-    if (arg0 != arg1) {
-        char* value1 = *reinterpret_cast<char**>(arg1);
-        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x10)) = value1;
-        char* value2 = *reinterpret_cast<char**>((arg1 + 0x8));
-        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x8)) = value2;
-        uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0x30));
-        *reinterpret_cast<uint8_t*>(((arg0 + 0x10) + 0x20)) = value3;
-        uint8_t value4 = *reinterpret_cast<uint8_t*>((arg1 + 0x31));
-        *reinterpret_cast<uint8_t*>(((arg0 + 0x10) + 0x21)) = value4;
-        char* value5 = *reinterpret_cast<char**>((arg1 + 0x10));
-        BGSTypedFormValuePair_Copy((arg0 + 0x10), value5);
-        BSTArray_CopyTo((arg1 + 0x18), (arg0 + 0x18));
-    }
-    return arg0;
-}
-}   // namespace f4m_140bebca0
 
 // @f4 0x140bebe40
 // WorkbenchMenuBase::GetInventoryFilterFlag   workbenchmenubase.cpp:559
@@ -1229,56 +1029,6 @@ void WorkbenchMenuBase_UpdateOptimizedAutoBuildInv(Object_140bec230* self)
 }
 }   // namespace f4m_140bec230
 
-// @f4 0x140bec2e0
-// WorkbenchMenuBase::BuildCanceled   workbenchmenubase.cpp:507
-namespace f4m_140bec2f0 {
-class CookingMenu;
-
-// src: RTTI (slot 22 of CookingMenu's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void WorkbenchMenuBase_BuildCanceled(CookingMenu* object)
-{
-}
-}   // namespace f4m_140bec2f0
-
-// @f4 0x140bec2f0
-// WorkbenchMenuBase::GetWorkbenchHasInventory   workbenchmenubase.cpp:629
-namespace f4m_140bec300 {
-class CookingMenu;
-
-bool WorkbenchMenuBase_GetWorkbenchHasInventory(const CookingMenu*)
-{
-    return false;
-}
-}   // namespace f4m_140bec300
-
-// @f4 0x140bec300
-// WorkbenchMenuBase::QCurrentModChoiceData   workbenchmenubase.cpp:514
-namespace f4m_140bec310 {
-uint64_t WorkbenchMenuBase_QCurrentModChoiceData(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x2e8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x2e0);
-    if (!(value1 >= value2)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2d0);
-        return ((static_cast<uint64_t>(value1) * 0x38) + value3);
-    }
-    return static_cast<uint64_t>(0);
-}
-}   // namespace f4m_140bec310
-
-// @f4 0x140bec330
-// WorkbenchMenuBase::ShowBuildFailureMessage   workbenchmenubase.cpp:659
-namespace f4m_140bec340 {
-extern void* DAT_143732338;
-
-void SendHUDMessage_ShowHUDMessage(void*, int, bool, bool);
-
-void WorkbenchMenuBase_ShowBuildFailureMessage()
-{
-    SendHUDMessage_ShowHUDMessage(DAT_143732338, 0, true, true);
-}
-}   // namespace f4m_140bec340
-
 // @f4 0x140bec350
 // WorkbenchMenuBase::RemoveItemFromWorkshopContainers   workbenchmenubase.cpp:817
 namespace f4m_140bec360 {
@@ -1447,20 +1197,6 @@ void WorkbenchMenuBase::RemoveItemFromWorkshopContainers(TESBoundObject* apObj, 
 }
 }   // namespace f4m_140bec360
 
-// @f4 0x140bec520
-// `anonymous namespace'::StopBackgroundSoundLoop   workbenchmenubase.cpp:475
-namespace f4m_140bec530 {
-void BSSoundHandle_Stop(void*);
-uint8_t BSSoundHandle_IsValid(void*);
-
-void StopBackgroundSoundLoop_f(void* object)
-{
-    if (BSSoundHandle_IsValid(object) != 0) {
-        BSSoundHandle_Stop(object);
-    }
-}
-}   // namespace f4m_140bec530
-
 // @f4 0x140bec570
 // <lambda_7a9d09f809625782f34eedcc49f0b2f0>::operator()   workbenchmenubase.cpp:605
 namespace f4m_140bec580 {
@@ -1478,200 +1214,6 @@ uint32_t lambda_7a9d09f8_op_call(char* arg0, char* arg1)
     return 1;
 }
 }   // namespace f4m_140bec580
-
-// @f4 0x140bec750
-// <lambda_ad24f9d82ef35e94b4f0ef566ffe42a7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bec760 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_ad24f9d8_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bec760
-
-// @f4 0x140bec7d0
-// <lambda_6f88caecc15947f777d916c3a03b2efb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bec7e0 {
-struct TrackedObject;
-
-// Registry inside the global manager at 0x200.
-struct ObjectRegistry
-{
-    uint8_t registryData[0x8];
-};
-
-// Global manager owning the registry.
-struct RegistryManager
-{
-    uint8_t pad000[0x200];
-    ObjectRegistry registry;  // 0x200
-};
-
-extern RegistryManager* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry_3(ObjectRegistry* registry, TrackedObject* object, uint32_t id);
-
-// Visitor callback: registers each present object under the id; returns false to keep visiting.
-bool lambda_6f88caec_op_call(const uint32_t* id, TrackedObject* const* object)
-{
-    if (*object)
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1458d0800->registry, *object, *id);
-    return false;
-}
-}   // namespace f4m_140bec7e0
-
-// @f4 0x140bec850
-// <lambda_f767946ac5f1b139014ffed8d5923ee4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bec860 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f767946a_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bec860
-
-// @f4 0x140bec8d0
-// <lambda_f4167d2036b6290b6683880315e0a7c2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bec8e0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f4167d20_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bec8e0
-
-// @f4 0x140beca10
-// <lambda_7f2f6d9435be8a51b34669286099dc06>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140beca20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7f2f6d94_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140beca20
-
-// @f4 0x140becac0
-// <lambda_57cb0f8489f1bed8fdbd9b6bbad02ded>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140becad0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_57cb0f84_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140becad0
-
-// @f4 0x140becae0
-// <lambda_57cb0f8489f1bed8fdbd9b6bbad02ded>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140becaf0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_57cb0f84(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140becaf0
-
-// @f4 0x140becb10
-// <lambda_01dba64ec4c1bd10f17114867ddf1955>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140becb20 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_01dba64e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140becb20
-
-// @f4 0x140becb30
-// <lambda_01dba64ec4c1bd10f17114867ddf1955>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140becb40 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458cf070;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_01dba64e(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, sink);
-    return true;
-}
-}   // namespace f4m_140becb40
-
-// @f4 0x140becb80
-// <lambda_a3da316f152fa7c7ccedfbb7729598bd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140becb90 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_a3da316f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140becb90
-
-// @f4 0x140becba0
-// <lambda_a3da316f152fa7c7ccedfbb7729598bd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140becbb0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_a3da316f(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140becbb0
 
 // @f4 0x140becdf0
 // ArrayPartitionRecursive<BGSInventoryItem,<lambda_1285365fa7318c83fd116141101a06a3>,BSTArrayHeapAllocator>   bstarrayalg.inl:49
@@ -2030,19 +1572,6 @@ void* InterfaceStrings_QRobotModMenu()
 }
 }   // namespace f4m_140bedb80
 
-// @f4 0x142a8d850
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a8d860 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8d860
-
 // @f4 0x142a8da90
 // `anonymous namespace'::`dynamic initializer for 'strWorkbenchItem3D''   workbenchmenubase.cpp:90
 namespace f4m_142a8daa0 {
@@ -2060,40 +1589,6 @@ void InitializeWorkbenchItem3DFixedString()
     atexit_f(destroy_strWorkbenchItem3D);
 }
 }   // namespace f4m_142a8daa0
-
-// @f4 0x142a8db20
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a8db30 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69114;
-extern float DAT_145a69118;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a69114 = fBS2HkScaleSC_f;
-    DAT_145a69118 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a8db30
-
-// @f4 0x142a8db50
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a8db60 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69104;
-extern float DAT_145a69108;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a69104 = fHk2BSScaleSC;
-    DAT_145a69108 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8db60
 
 // @f4 0x142bd1c20
 // `InterfaceStrings::QRobotModMenu'::`2'::`dynamic atexit destructor for 'RobotModMenuStr''

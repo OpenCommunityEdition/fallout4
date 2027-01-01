@@ -1,13 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSModelDB.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiStream;
 class __declspec(dllexport) NiAVObject;
 
+#include "bscore/bscoreutils.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstintrusiverbtree.h"
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsmodeldb.local.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
@@ -21,9 +25,7 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/nidefaultavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#ifdef BETAVERSION
-#include "bsmain/bsmodeldb.local.h"
-#endif
+#include "gamebryo/corelibs/nimain/nistream.h"
 
 template NiDefaultAVObjectPalette * BSBetaDyncast<NiDefaultAVObjectPalette *, NiAVObjectPalette *>(NiAVObjectPalette *);
 template BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
@@ -91,5 +93,6 @@ template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTra
 template unsigned int BSResource::EntryDB<BSModelDB::DBTraits>::UserFlush(BSResource::IEntryDB::NotifyLoadDone *, unsigned int);
 
 #ifdef BETAVERSION
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<BSModelDB::OutputModelInfoFunctor>(BSModelDB::OutputModelInfoFunctor &);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<BSModelDB::OnShutdownFunctor>(BSModelDB::OnShutdownFunctor const &);
 #endif

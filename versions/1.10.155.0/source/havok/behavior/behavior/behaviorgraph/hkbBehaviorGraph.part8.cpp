@@ -517,24 +517,6 @@ void hkbBehaviorGraph_setGlobalTransitionData(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_14173de90
 
-// @f4 0x14173df10
-// hkbBehaviorGraph::getGlobalTransitionData   hkbbehaviorgraph.cpp:851
-namespace f4m_14173df20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xe8];
-    void* me8; // +0xe8
-};
-
-
-void* hkbBehaviorGraph_getGlobalTransitionData(Object* apArg1)
-{
-    return apArg1->me8;
-}
-}   // namespace f4m_14173df20
-
 // @f4 0x14173df20
 // hkbBehaviorGraph::computeUniqueNodeIds   hkbbehaviorgraph.cpp:2996
 namespace f4m_14173df30 {

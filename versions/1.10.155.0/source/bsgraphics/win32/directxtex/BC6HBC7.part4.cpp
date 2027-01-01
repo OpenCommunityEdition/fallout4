@@ -449,22 +449,6 @@ int D3DX_BC6H::Unquantize(int comp, uint8_t uBitsPerComp, bool bSigned)
 }
 }   // namespace f4m_141d5c0f0
 
-// @f4 0x141d5c170
-// DirectX::D3DX_BC6H::FinishUnquantize   bc6hbc7.cpp:1362
-namespace f4m_141d5c180 {
-// Reasoned: scales a value by 31/32 (rounded toward zero when signed), or by 31/64 when not.
-int32_t DirectX_D3DX_BC6H_FinishUnquantize(int32_t value, bool signedScale)
-{
-    if (signedScale)
-    {
-        if (value < 0)
-            return -((-value * 31) >> 5);
-        return (value * 31) >> 5;
-    }
-    return (value * 31) >> 6;
-}
-}   // namespace f4m_141d5c180
-
 // @f4 0x141d5c1a0
 // DirectX::D3DX_BC6H::EndPointsFit   bc6hbc7.cpp:1376
 namespace f4m_141d5c1b0 {

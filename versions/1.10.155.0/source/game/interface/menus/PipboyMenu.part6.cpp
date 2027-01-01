@@ -447,103 +447,6 @@ void PipboyMenu_PreDisplay(PipboyMenuView* menu)
 }
 }   // namespace f4m_140b93c10
 
-// @f4 0x140b93c70
-// PipboyMenu::AdvanceMovie   pipboymenu.cpp:1348
-namespace f4m_140b93c80 {
-// A 2D point.  src: PC_PDB_2019 (class name)
-class NiPoint2 {
-public:
-    NiPoint2(float x, float y) : x(x), y(y) {}
-    float x;
-    float y;
-};
-
-// Shows a 3D item in a menu.  src: PC_PDB_2019 (class name)
-class Inventory3DManager {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void RotateModel(const NiPoint2& rotation);
-};
-
-// The Pip-Boy's manager.  src: PC_PDB_2019 (class name); layout src: reasoned (the item viewer at +40)
-class PipboyManager {
-public:
-    uint8_t pad00[0x40];
-    Inventory3DManager inv3DModelManager;   // +40
-};
-// The Pip-Boy manager.  src: PC_PDB_2019 (PipboyManager* pinstanceS)
-extern PipboyManager* DAT_1459d9dd0;
-
-// How fast the Pip-Boy turns an item, per second.  src: PC_PDB_2019 (setting name)
-extern SettingT<INISettingCollection> fPipboyItemRotateSpeed;
-// The time the last frame took, in seconds.  src: reasoned
-extern float DAT_145b5b6d0;
-
-// The Pip-Boy's map page.  src: PC_PDB_2019 (class name)
-class PipboyMapMenu {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void CheckForMapTexturesLoaded();
-};
-
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(void* params);
-    virtual void MapCodeObjectFunctions();
-};
-
-// A menu.  src: PC_PDB_2019 (class name and virtual order)
-class IMenu : public SWFToCodeFunctionHandler {
-public:
-    virtual void ProcessMessage(void* message);
-    // src: PC_PDB_2019 (bound name)
-    virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-    uint8_t pad08[0x1b8];
-};
-
-// The base of the game's menus.  src: PC_PDB_2019 (class name)
-class GameMenuBase : public IMenu {
-};
-
-// The Pip-Boy.  src: PC_PDB_2019 (class name and layout)
-class PipboyMenu : public GameMenuBase {
-public:
-    virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-
-    PipboyMapMenu MapMenuObj;     // +1C0
-};
-
-// Advances the Pip-Boy: turns the shown item by its speed for this frame, checks the map's textures, advances the
-// movie.
-// src: PC_PDB_2019 0x140b93c80
-void PipboyMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
-{
-    NiPoint2 rotation(fPipboyItemRotateSpeed.uValue.f * DAT_145b5b6d0, 0.0f);
-    DAT_1459d9dd0->inv3DModelManager.RotateModel(rotation);
-    MapMenuObj.CheckForMapTexturesLoaded();
-    IMenu::AdvanceMovie(afTimeDelta, auiTime);
-}
-}   // namespace f4m_140b93c80
-
-// @f4 0x140b93cf0
-// PipboyMenu::CanAdvanceMovie   pipboymenu.cpp:1342
-namespace f4m_140b93d00 {
-uint8_t JobListManager_CheckState(uint32_t);
-uint8_t IMenu_CanAdvanceMovie();
-
-bool PipboyMenu_CanAdvanceMovie()
-{
-    if (IMenu_CanAdvanceMovie() != 0) {
-        if (JobListManager_CheckState(1) == 0) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140b93d00
-
 // @f4 0x140b93d20
 // PipboyMenu::MapCodeObjectFunctions   pipboymenu.cpp:336
 namespace f4m_140b93d30 {
@@ -1081,34 +984,6 @@ void PipboyMenu::HandleEvent(const ThumbstickEvent* apEvent)
     apEvent->handled = kEventHandled;
 }
 }   // namespace f4m_140b95210
-
-// @f4 0x140b954d0
-// PipboyMenu::HandleEvent   pipboymenu.cpp:1251
-namespace f4m_140b954e0 {
-extern "C" void* DAT_1459d9dd0;
-
-struct Vtbl_140b954e0 {
-    void* unk00;
-    bool (*fn08)(void*);
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void (*fn30)(void*, void*);
-};
-
-extern "C" void PipboyMenu_HandleEvent(void* self, void* arg)
-{
-    uint8_t* obj = reinterpret_cast<uint8_t*>(DAT_1459d9dd0);
-    Vtbl_140b954e0* vtbl = *reinterpret_cast<Vtbl_140b954e0**>(obj + 8);
-    if (!vtbl->fn08(obj + 8)) {
-        return;
-    }
-    uint8_t* obj2 = reinterpret_cast<uint8_t*>(DAT_1459d9dd0);
-    Vtbl_140b954e0* vtbl2 = *reinterpret_cast<Vtbl_140b954e0**>(obj2 + 8);
-    vtbl2->fn30(obj2 + 8, arg);
-}
-}   // namespace f4m_140b954e0
 
 // @f4 0x140b95520
 // PipboyMenu::OnButtonEventRelease   pipboymenu.cpp:1315
@@ -2016,43 +1891,6 @@ void PipboyMenu::OnEnterPage(unsigned int aPage)
 }
 }   // namespace f4m_140b95ca0
 
-// @f4 0x140b95e60
-// PipboyMenu::DoInitAnimation   pipboymenu.cpp:916
-namespace f4m_140b95e70 {
-extern uint32_t DAT_145a68260;
-extern void* DAT_1459da218;
-
-void PlayerControls_DoAction(void* object, uint32_t value, uint32_t count);
-
-void PipboyMenu_DoInitAnimation()
-{
-    uint32_t value;
-
-    switch (DAT_145a68260)
-    {
-    case 0:
-        value = 0x7e;
-        break;
-    case 1:
-        value = 0x7f;
-        break;
-    case 2:
-        value = 0x80;
-        break;
-    case 3:
-        value = 0x81;
-        break;
-    case 4:
-        value = 0x85;
-        break;
-    default:
-        return;
-    }
-
-    PlayerControls_DoAction(DAT_1459da218, value, 2);
-}
-}   // namespace f4m_140b95e70
-
 // @f4 0x140b95f50
 // PipboyMenu::RemoveAllDataListeners   pipboymenu.cpp:1359
 namespace f4m_140b95f60 {
@@ -2112,47 +1950,6 @@ void SlotOwner::PipboyMenu_RemoveAllDataListeners()
 	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot9, 9);
 }
 }   // namespace f4m_140b95f60
-
-// @f4 0x140b96060
-// PipboyMenu::UpdateSitWaitVisibility   pipboymenu.cpp:867
-namespace f4m_140b96070 {
-extern "C" void* DAT_1459d9dd0;
-extern "C" bool PipboyManager_QPipboyActive(void* self);
-extern "C" void IMenu_SetMenuCanBeVisible(void* self, bool flag);
-
-struct Cls_140b96070 {
-    uint8_t unk00[0x25B];
-    uint8_t unk25B;
-};
-
-extern "C" void PipboyMenu_UpdateSitWaitVisibility(Cls_140b96070* self)
-{
-    if (self->unk25B == 0) {
-        if (PipboyManager_QPipboyActive(DAT_1459d9dd0)) {
-            IMenu_SetMenuCanBeVisible(self, true);
-            return;
-        }
-    }
-    IMenu_SetMenuCanBeVisible(self, false);
-}
-}   // namespace f4m_140b96070
-
-// @f4 0x140b960b0
-// PipboyMenu::SetShowingModalMessage   pipboymenu.cpp:725
-namespace f4m_140b960c0 {
-void PipboyMenu_RefreshCursor(char*);
-void PipboyManager_TriggerScreenEffect(char*, uint32_t);
-extern char* DAT_1459d9dd0;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyMenu_SetShowingModalMessage(char* arg0, uint8_t arg1)
-{
-    *reinterpret_cast<uint8_t*>((arg0 + 0x25A)) = arg1;
-    PipboyMenu_RefreshCursor(arg0);
-    char* value2 = DAT_1459d9dd0;
-    PipboyManager_TriggerScreenEffect(value2, 3);
-}
-}   // namespace f4m_140b960c0
 
 // @f4 0x140b960e0
 // `anonymous namespace'::ProcessTutorialEvent   pipboymenu.cpp:153
@@ -2367,51 +2164,6 @@ int lambda_08aa2a5f_op_call(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_140b96af0
 
-// @f4 0x140b96c00
-// <lambda_fc69a33e9dfc8671e0c67b074114aaa3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b96c10 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_fc69a33e_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b96c10
-
-// @f4 0x140b96ee0
-// <lambda_ee9bf4be79c9845a866c8e8eaaa8c483>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b96ef0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_ee9bf4be_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b96ef0
-
-// @f4 0x140b96f00
-// <lambda_ee9bf4be79c9845a866c8e8eaaa8c483>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b96f10 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_ee9bf4be(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b96f10
-
 // @f4 0x140b97080
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ForEach<<lambda_08aa2a5fb03995d5639ea50397b2ee94> >   bstarray.h:700
 namespace f4m_140b97090 {
@@ -2524,31 +2276,6 @@ int HandleArray_140b97090::BSTArray_ForEach(const NotifyLambda_140b97090& arFunc
     return 1;
 }
 }   // namespace f4m_140b97090
-
-// @f4 0x140b975c0
-// TMenuFactory<PipboyMenu,&g_pPipboyMenuNameA>::TMenuFactory<PipboyMenu,&g_pPipboyMenuNameA>   tmenufactory.h:39
-namespace f4m_140b975d0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the PipboyMenu creator with the UI, creating the UI on first use.  src: STRING "PipboyMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "PipboyMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b975d0
 
 // @f4 0x140b97910
 // PipboyMenu::`scalar deleting destructor'
@@ -2734,19 +2461,6 @@ void InitIdentityMatrix_142a88300()
 }
 }   // namespace f4m_142a88300
 
-// @f4 0x142a883f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a88400 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a88400
-
 // @f4 0x142a885c0
 // `dynamic initializer for 'g_PipboyMenuFactory''   pipboymenu.cpp:56
 namespace f4m_142a885d0 {
@@ -2766,50 +2480,6 @@ uint64_t init_g_PipboyMenuFactory()
     return UI_RegisterMenu(DAT_1458d0898, "PipboyMenu", (void*)&TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a885d0
-
-// @f4 0x142a88730
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a88740 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a682c4;
-extern float DAT_145a682c8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a682c4 = fBS2HkScaleSC_f;
-    DAT_145a682c8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a88740
-
-// @f4 0x142a88760
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a88770 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a682b4;
-extern float DAT_145a682b8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a682b4 = fHk2BSScaleSC;
-    DAT_145a682b8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a88770
-
-// @f4 0x142bcf140
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bcf150 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_9()
-{
-}
-}   // namespace f4m_142bcf150
 
 // @f4 0x142bcf150
 // `anonymous namespace'::`dynamic atexit destructor for 'PipboyTutorialEventMap''

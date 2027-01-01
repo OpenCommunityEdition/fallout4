@@ -2,81 +2,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x14239c7d0
-// Scaleform::Render::Matrix4x4<float>::Matrix4x4<float>   render_matrix4x4.h:478
-namespace f4m_14239c7e0 {
-struct MatrixRow
-{
-    float x;
-    float y;
-    float z;
-    float w;
-
-    void CopyFrom(const MatrixRow& source)
-    {
-        x = source.x;
-        y = source.y;
-        z = source.z;
-        w = source.w;
-    }
-};
-
-struct Matrix3x4
-{
-    MatrixRow rows[3];
-};
-
-struct Matrix4x4
-{
-    MatrixRow rows[4];
-
-    Matrix4x4* Render_Matrix4x4_ctor(const Matrix3x4& source);
-};
-
-Matrix4x4* Matrix4x4::Render_Matrix4x4_ctor(const Matrix3x4& source)
-{
-    rows[0].CopyFrom(source.rows[0]);
-    rows[1].CopyFrom(source.rows[1]);
-    rows[2].x = source.rows[2].x;
-    rows[2].y = source.rows[2].y;
-    rows[2].z = source.rows[2].z;
-    uint32_t translationZ;
-    memcpy(&translationZ, &source.rows[2].w, sizeof(translationZ));
-    rows[3].w = 1.0f;
-    memcpy(&rows[2].w, &translationZ, sizeof(translationZ));
-    rows[3].x = 0.0f;
-    rows[3].y = 0.0f;
-    rows[3].z = 0.0f;
-    return this;
-}
-}   // namespace f4m_14239c7e0
-
-// @f4 0x14239c830
-// Scaleform::Render::Matrix4x4<float>::Matrix4x4<float>   render_matrix4x4.h:507
-namespace f4m_14239c840 {
-// src: reasoned name; a constructor filling a row-major 4x4 float matrix from 16 values, returning this.
-struct Matrix4x4
-{
-    float m[4][4];
-
-    Matrix4x4(float m00, float m01, float m02, float m03,
-              float m10, float m11, float m12, float m13,
-              float m20, float m21, float m22, float m23,
-              float m30, float m31, float m32, float m33);
-};
-
-Matrix4x4::Matrix4x4(float m00, float m01, float m02, float m03,
-                     float m10, float m11, float m12, float m13,
-                     float m20, float m21, float m22, float m23,
-                     float m30, float m31, float m32, float m33)
-{
-    m[0][0] = m00; m[0][1] = m01; m[0][2] = m02; m[0][3] = m03;
-    m[1][0] = m10; m[1][1] = m11; m[1][2] = m12; m[1][3] = m13;
-    m[2][0] = m20; m[2][1] = m21; m[2][2] = m22; m[2][3] = m23;
-    m[3][0] = m30; m[3][1] = m31; m[3][2] = m32; m[3][3] = m33;
-}
-}   // namespace f4m_14239c840
-
 // @f4 0x14239c8e0
 // Scaleform::Render::Matrix4x4<float>::operator float *   render_matrix4x4.h:142
 namespace f4m_14239c8f0 {
@@ -267,38 +192,6 @@ template Matrix4x4<float> Matrix4x4<float>::GetInverse() const;
 } // namespace Render
 } // namespace Scaleform
 }   // namespace f4m_14239c900
-
-// @f4 0x14239d4c0
-// Scaleform::Render::ScreenToWorld::GetWorldPoint   render_screentoworld.cpp:24
-namespace f4m_14239d4d0 {
-struct Localm18;
-struct Arg1;
-
-struct Localm18
-{
-	float f0;
-	float f4;
-	char pad08[0x8];
-};
-
-struct Arg1
-{
-	float f0;
-	float f4;
-};
-
-void Render_ScreenToWorld_GetWorldPoint(unsigned __int64, void*);
-
-void Render_ScreenToWorld_GetWorldPoint_2(unsigned __int64 auiArg0, Arg1* apArg1)
-{
-	Localm18 kLocalm18;
-	Render_ScreenToWorld_GetWorldPoint(auiArg0, &kLocalm18);
-	float v0 = kLocalm18.f0;
-	float v1 = kLocalm18.f4;
-	apArg1->f0 = v0;
-	apArg1->f4 = v1;
-}
-}   // namespace f4m_14239d4d0
 
 // @f4 0x14239d4f0
 // Scaleform::Render::Matrix4x4<float>::SetInverse   render_matrix4x4.h:337

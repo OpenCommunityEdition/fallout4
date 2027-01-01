@@ -2,10 +2,16 @@
 #include "gamebryo/corelibs/nianimation/nibooldata.h"
 #include "gamebryo/corelibs/nianimation/niboolinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+NiBoolInterpolator::NiBoolInterpolator(bool bPoseValue) : m_bBoolValue(bPoseValue) {
+    m_spBoolData = 0;
+    m_uiLastIdx = 0;
+}
 
 bool NiBoolInterpolator::IsBoolValueSupported() const {
     return true;
@@ -34,10 +40,22 @@ bool NiBoolInterpolator::GetChannelPosed(unsigned short usChannel) const {
     return true;
 }
 
+void NiBoolInterpolator::SetPoseValue(bool bPoseValue) {
+    m_spBoolData = 0;
+    m_bBoolValue = bPoseValue;
+}
+
 void NiBoolInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) {
     NiBoolData *data = m_spBoolData;
     if (data)
         data->GuaranteeKeysAtStartAndEnd(fStartTime, fEndTime);
+}
+
+void NiBoolInterpolator::CopyMembers(NiBoolInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiKeyBasedInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_bBoolValue = m_bBoolValue;
+    pkDest->m_spBoolData = m_spBoolData;
+    pkDest->m_uiLastIdx = m_uiLastIdx;
 }
 
 namespace CreateNS_NiBoolInterpolator {

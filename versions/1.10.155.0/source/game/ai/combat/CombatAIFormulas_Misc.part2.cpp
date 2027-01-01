@@ -5,27 +5,6 @@
 #include "Setting.h"
 #include <math.h>
 
-// @f4 0x14123eb50
-// CombatAIFormulas::CalcDetectionRange   combataiformulas_misc.cpp:83
-namespace f4m_14123eb60 {
-extern float DAT_14371d060;
-extern float DAT_14371d078;
-
-float Actor_CalculateDetectionRange(float minimum, float maximum, float weight);
-
-float CombatAIFormulas_CalcDetectionRange(float minimum, float maximum)
-{
-    float zero = 0.0f;
-    float value = Actor_CalculateDetectionRange(minimum, maximum, zero) - DAT_14371d060;
-    if (value > DAT_14371d078)
-        return DAT_14371d078;
-    else if (value < zero)
-        return zero;
-    else
-        return value;
-}
-}   // namespace f4m_14123eb60
-
 // @f4 0x14123ed50
 // CombatAIFormulas::CalcEffectiveDistance   combataiformulas_misc.cpp:128
 namespace f4m_14123ed60 {

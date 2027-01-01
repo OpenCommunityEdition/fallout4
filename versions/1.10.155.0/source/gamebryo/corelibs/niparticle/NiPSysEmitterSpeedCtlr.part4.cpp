@@ -110,69 +110,6 @@ bool NiPSysEmitterSpeedCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2) {
 }
 }   // namespace f4m_141c71ad0
 
-// @f4 0x141c71b60
-// NiPSysEmitterSpeedCtlr::GetTargetFloatValue   nipsysemitterspeedctlr.cpp:48
-namespace f4m_141c71b70 {
-struct Inner_141c71b70
-{
-    uint8_t unk00[0x34];
-    uint32_t value; // 0x34
-};
-
-struct Object_141c71b70
-{
-    void NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* value) const;
-
-    uint8_t unk00[0x58];
-    Inner_141c71b70* inner; // 0x58
-};
-
-// Copies the inner object's value out.
-void Object_141c71b70::NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* value) const
-{
-    *value = inner->value;
-}
-}   // namespace f4m_141c71b70
-
-// @f4 0x141c71b70
-// NiPSysEmitterSpeedCtlr::SetTargetFloatValue   nipsysemitterspeedctlr.cpp:53
-namespace f4m_141c71b80 {
-// NiPSysEmitterSpeedCtlr_SetTargetFloatValue: sets the float at +0x34 of the object held at +0x58.
-// src: reasoned (name unknown)
-struct Inner_141c71b80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint32_t unk30;  // 30
-    float    value;  // 34
-};
-
-struct Object_141c71b80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    Inner_141c71b80* inner;  // 58
-
-    void NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value);
-};
-
-void Object_141c71b80::NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value)
-{
-    inner->value = a_value;
-}
-}   // namespace f4m_141c71b80
-
 // @f4 0x142af3540
 // `dynamic initializer for 'NiPSysEmitterSpeedCtlr::ms_RTTI''   nipsysemitterspeedctlr.cpp:20
 namespace f4m_142af3550 {

@@ -1,11 +1,21 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Tessellator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Tessellator; } }
 
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_math2d.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_tessdefs.h"
 #include "scaleform/render/render_tessellator.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void Scaleform::Alg::InsertionSort<Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::IntersectionType, 4, 4>, bool (*)(Scaleform::Render::Tessellator::IntersectionType const &, Scaleform::Render::Tessellator::IntersectionType const &)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::IntersectionType, 4, 4> &, bool (*)(Scaleform::Render::Tessellator::IntersectionType const &, Scaleform::Render::Tessellator::IntersectionType const &));
 template void Scaleform::Alg::InsertionSortSliced<Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::IntersectionType, 4, 4>, bool (*)(Scaleform::Render::Tessellator::IntersectionType const &, Scaleform::Render::Tessellator::IntersectionType const &)>(Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::IntersectionType, 4, 4> &, unsigned __int64, unsigned __int64, bool (*)(Scaleform::Render::Tessellator::IntersectionType const &, Scaleform::Render::Tessellator::IntersectionType const &));
@@ -99,6 +109,8 @@ template unsigned long & Scaleform::Render::ArrayUnsafe<unsigned long>::operator
 template Scaleform::Render::Tessellator::MonoChainType *& Scaleform::Render::ArrayUnsafe<Scaleform::Render::Tessellator::MonoChainType *>::operator[](unsigned __int64);
 template Scaleform::Render::Tessellator::EdgeAAType & Scaleform::Render::ArrayUnsafe<Scaleform::Render::Tessellator::EdgeAAType>::operator[](unsigned __int64);
 template Scaleform::Render::Tessellator::TriangleType & Scaleform::Render::ArrayJagged<Scaleform::Render::Tessellator::TriangleType, 4, 16>::ArrayAdaptor::operator[](unsigned __int64);
+template struct Emit<bool (Scaleform::Render::Tessellator::CmpScanbeams::*)(unsigned int, unsigned int) const, &Scaleform::Render::Tessellator::CmpScanbeams::operator()>;
+template struct Emit<bool (Scaleform::Render::Tessellator::CmpVer1::*)(const Scaleform::Render::Tessellator::TriangleType &, const Scaleform::Render::Tessellator::TriangleType &) const, &Scaleform::Render::Tessellator::CmpVer1::operator()>;
 template void Scaleform::Render::ArrayJagged<Scaleform::Render::Tessellator::TriangleType, 4, 16>::AddArray();
 template Scaleform::Render::Tessellator::TriangleType & Scaleform::Render::ArrayJagged<Scaleform::Render::Tessellator::TriangleType, 4, 16>::At(unsigned __int64, unsigned __int64);
 template Scaleform::Render::Tessellator::TriangleType const & Scaleform::Render::ArrayJagged<Scaleform::Render::Tessellator::TriangleType, 4, 16>::At(unsigned __int64, unsigned __int64) const;

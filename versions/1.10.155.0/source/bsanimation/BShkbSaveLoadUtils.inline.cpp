@@ -16,11 +16,15 @@ class __declspec(dllexport) hkbManualSelectorGenerator;
 class __declspec(dllexport) hkbEventDrivenModifier;
 class __declspec(dllexport) BGSGamebryoSequenceGenerator;
 class __declspec(dllexport) hkbLayerGenerator;
+class __declspec(dllexport) hkbStateMachine;
+class __declspec(dllexport) hkbBehaviorGraph;
 class __declspec(dllexport) hkQsTransformf;
 class __declspec(dllexport) hkbTransitionEffect;
 class __declspec(dllexport) hkaAnimationControl;
 
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bshkbsaveloadutils.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -30,6 +34,7 @@ class __declspec(dllexport) hkaAnimationControl;
 #include "bscore/bsttuple.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -156,6 +161,8 @@ template void * BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectA
 template void * BSTObjectArena<BShkbUtils::SavedIntervalTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void * BSTObjectArena<BShkbUtils::SavedLayerData, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template hkbStateMachine::ActiveTransitionInfo & hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::_expandOne(hkMemoryAllocator &);
+template struct Emit<hkArray<unsigned char, hkContainerHeapAllocator> & (hkbStateMachine::*)(), &hkbStateMachine::accessTransitionFlags>;
+template struct Emit<hkArray<unsigned char, hkContainerHeapAllocator> & (hkbStateMachine::*)(), &hkbStateMachine::accessWildcardTransitionFlags>;
 template hkbStateMachine::ActiveTransitionInfo & hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::back();
 template hkbNodeInfo ** hkArrayBase<hkbNodeInfo *>::begin();
 template void hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::clear();
@@ -163,6 +170,8 @@ template hkbNodeInfo ** hkArrayBase<hkbNodeInfo *>::end();
 template hkbStateMachine::ActiveTransitionInfo & hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::getCapacity() const;
 template int hkArrayBase<BSLookAtModifierBoneData>::getSize() const;
+template struct Emit<const hkArray<unsigned char, hkContainerHeapAllocator> & (hkbStateMachine::*)() const, &hkbStateMachine::getTransitionFlags>;
+template struct Emit<const hkArray<unsigned char, hkContainerHeapAllocator> & (hkbStateMachine::*)() const, &hkbStateMachine::getWildcardTransitionFlags>;
 template hkBool hkArrayBase<hkbStateMachine::TransitionInfo>::isEmpty() const;
 template hkbBehaviorGraph::GlobalTransitionData const * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>::val() const;
 

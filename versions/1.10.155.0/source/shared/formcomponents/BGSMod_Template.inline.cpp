@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSMod_Template.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 namespace BGSMod { namespace Template { class __declspec(dllexport) Items; } }
 class __declspec(dllexport) TESFile;
 class __declspec(dllexport) TESFullName;
-namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 class __declspec(dllexport) BGSKeyword;
 #ifdef BETAVERSION
 namespace BGSMod { namespace Property { class __declspec(dllexport) InterpValue; } }
@@ -14,6 +14,7 @@ namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsmod_template.h"

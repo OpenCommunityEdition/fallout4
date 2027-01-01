@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkDisplayGeometry;
 
+#include "havok/common/visualize/shape/hkdisplaygeometry.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
 

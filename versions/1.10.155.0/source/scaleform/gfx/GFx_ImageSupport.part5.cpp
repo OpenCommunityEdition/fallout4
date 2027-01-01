@@ -309,61 +309,6 @@ Object* GFx_ZlibImageSource_ctor(Object* apThis, unsigned __int64 auiArg1, unsig
 }
 }   // namespace f4m_142301f60
 
-// @f4 0x142302090
-// Scaleform::Render::MemoryBufferImage::~MemoryBufferImage
-namespace f4m_1423020a0 {
-class DispatchInterface1423020a0_32 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-uint64_t Render_Image_dtor(uint64_t);
-class DispatchInterface1423020a0_21 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-
-uint64_t Render_MemoryBufferImage_dtor(uint64_t arg1)
-{
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
-    const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue171 != 0)) {
-        const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<DispatchInterface1423020a0_21*>(value231)->Invoke((value61 & 0xfffffffffffffffcULL));
-    }
-    const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    reinterpret_cast<DispatchInterface1423020a0_32*>(value361)->Invoke(value431);
-    return Render_Image_dtor(arg1);
-}
-}   // namespace f4m_1423020a0
-
 // @f4 0x1423020e0
 // Scaleform::GFx::MemoryBufferZlibImage::~MemoryBufferZlibImage
 namespace f4m_1423020f0 {
@@ -742,26 +687,6 @@ namespace f4m_1423026b0 {
 int Render_FileImageSource_GetAsImage() { return 0; }
 }   // namespace f4m_1423026b0
 
-// @f4 0x1423026b0
-// Scaleform::Render::MemoryBufferImage::GetAsImage   render_imagefileutil.h:91
-namespace f4m_1423026c0 {
-// Returns its argument unchanged.
-void* Render_MemoryBufferImage_GetAsImage(void* object)
-{
-    return object;
-}
-}   // namespace f4m_1423026c0
-
-// @f4 0x1423026c0
-// Scaleform::Render::MemoryBufferImage::GetAsMemoryImage   render_imagefileutil.h:92
-namespace f4m_1423026d0 {
-// Returns its argument unchanged.
-void* Render_MemoryBufferImage_GetAsMemoryImage(void* object)
-{
-    return object;
-}
-}   // namespace f4m_1423026d0
-
 // @f4 0x1423026d0
 // Scaleform::Render::FileImageSource::GetFormat   render_imagefileutil.h:44
 namespace f4m_1423026e0 {
@@ -777,82 +702,6 @@ uint32_t Render_FileImageSource_GetFormat(const Object_1423026e0* object)
     return object->value;
 }
 }   // namespace f4m_1423026e0
-
-// @f4 0x1423026e0
-// Scaleform::Render::MemoryBufferImage::GetFormat   render_imagefileutil.h:81
-namespace f4m_1423026f0 {
-struct Object_1423026f0
-{
-    uint8_t unk00[0x28];
-    uint32_t value; // 0x28
-};
-
-// Returns the 32-bit field at offset 0x28.
-uint32_t Render_MemoryBufferImage_GetFormat(const Object_1423026f0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1423026f0
-
-// @f4 0x1423026f0
-// Scaleform::Render::ImageCreateArgs::GetHeap   render_image.h:1583
-namespace f4m_142302700 {
-struct Object
-{
-    uint8_t unknown000[8];
-    void* unknown008;
-};
-
-extern void* Scaleform_Memory_pGlobalHeap;
-
-void* Render_ImageCreateArgs_GetHeap(Object* object)
-{
-    void* result = Scaleform_Memory_pGlobalHeap;
-    if (object->unknown008 != nullptr)
-        result = object->unknown008;
-    return result;
-}
-}   // namespace f4m_142302700
-
-// @f4 0x142302710
-// Scaleform::Render::MemoryBufferImage::GetMipmapCount   render_imagefileutil.h:85
-namespace f4m_142302720 {
-int Render_MemoryBufferImage_GetMipmapCount(void* self) { return 1; }
-}   // namespace f4m_142302720
-
-// @f4 0x142302730
-// Scaleform::Render::ImageScanlineBufferImpl::GetReadBuffer   render_imagefileutil.h:177
-namespace f4m_142302740 {
-// Render_ImageScanlineBufferImpl_GetReadBuffer: returns the pointer field at offset 0x10.
-// src: reasoned name from the field access shape.
-struct Unk142302740 {
-    void* f00;
-    void* f08;
-    void* value10;
-};
-
-void* Render_ImageScanlineBufferImpl_GetReadBuffer(Unk142302740* self) {
-    return self->value10;
-}
-}   // namespace f4m_142302740
-
-// @f4 0x142302740
-// Scaleform::Render::ImageScanlineBufferImpl::GetReadSize   render_imagefileutil.h:178
-namespace f4m_142302750 {
-// Render_ImageScanlineBufferImpl_GetReadSize: returns the pointer field at offset 0x20.
-// src: reasoned name from the field access shape.
-struct Unk142302750 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* value20;
-};
-
-void* Render_ImageScanlineBufferImpl_GetReadSize(Unk142302750* self) {
-    return self->value20;
-}
-}   // namespace f4m_142302750
 
 // @f4 0x142302760
 // Scaleform::Render::FileImageSource::GetSize   render_imagefileutil.h:46
@@ -877,35 +726,6 @@ Value* Render_FileImageSource_GetSize(const Source* source, Value* destination)
 }
 }   // namespace f4m_142302770
 
-// @f4 0x142302770
-// Scaleform::Render::MemoryBufferImage::GetSize   render_imagefileutil.h:83
-namespace f4m_142302780 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x2c];
-	unsigned int u2c;
-	unsigned int u30;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-};
-
-
-
-Arg1* Render_MemoryBufferImage_GetSize(Object* apThis, Arg1* apArg1)
-{
-	apArg1->u0 = apThis->u2c;
-	apArg1->u4 = apThis->u30;
-	return apArg1;
-}
-}   // namespace f4m_142302780
-
 // @f4 0x142302780
 // Scaleform::Render::FileImageSource::GetUse   render_imagefileutil.h:45
 namespace f4m_142302790 {
@@ -921,22 +741,6 @@ uint32_t Render_FileImageSource_GetUse(const Object_142302790* object)
     return object->value;
 }
 }   // namespace f4m_142302790
-
-// @f4 0x142302790
-// Scaleform::Render::MemoryBufferImage::GetUse   render_imagefileutil.h:82
-namespace f4m_1423027a0 {
-struct Object_1423027a0
-{
-    uint8_t unk00[0x34];
-    uint32_t value; // 0x34
-};
-
-// Returns the 32-bit field at offset 0x34.
-uint32_t Render_MemoryBufferImage_GetUse(const Object_1423027a0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1423027a0
 
 // @f4 0x1423027a0
 // Scaleform::GFx::UndoPremultiplyAlpha   gfx_imagesupport.cpp:69

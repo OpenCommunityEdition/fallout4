@@ -1050,17 +1050,6 @@ void BGSPackageProcedureSDM_InitSDM() {
 }
 }   // namespace f4m_1406b2eb0
 
-// @f4 0x1406b54a0
-// BGSPackageProcedureSDM::KillSDM   bgspackageproceduresdm.cpp:201
-namespace f4m_1406b54b0 {
-extern uint8_t bBGSPackagesAndProceduresInitialized;
-
-void BGSPackageProcedureSDM_KillSDM()
-{
-    bBGSPackagesAndProceduresInitialized = 0;
-}
-}   // namespace f4m_1406b54b0
-
 // @f4 0x1406b54b0
 // <lambda_132ad914bd85270571d81a76879c1a1b>::<lambda_132ad914bd85270571d81a76879c1a1b>   aiprocess.h:1380
 namespace f4m_1406b54c0 {
@@ -1302,38 +1291,6 @@ int lambda_ed48c094_op_call(TypeMatcher* matcher, Form** slot)
 }
 }   // namespace f4m_1406b5820
 
-// @f4 0x1406b9640
-// BGSProcedureTreeOneChildExecState::~BGSProcedureTreeOneChildExecState   bgsproceduretree.h:230
-namespace f4m_1406b9650 {
-extern "C" void* BSTSingletonImplicit_QInstance_3();
-extern "C" void* BSTFactoryManager_GetFactory(void* self, void* arg);
-extern "C" void* DAT_142cef8c8;
-extern "C" void* DAT_142c49808;
-
-struct Cls_1406b9650 {
-    void* vtable;
-    void* unk08;
-};
-
-extern "C" void BGSProcedureTreeOneChildExecState_dtor(Cls_1406b9650* self)
-{
-    void* rsi = self->unk08;
-    self->vtable = &DAT_142cef8c8;
-    if (rsi != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(rsi);
-        void* rbx = reinterpret_cast<void*(*)(void*)>(vtbl[5])(rsi);
-        void* rax = BSTSingletonImplicit_QInstance_3();
-        void* result = BSTFactoryManager_GetFactory(rax, rbx);
-        if (result != nullptr) {
-            void** vtbl2 = *reinterpret_cast<void***>(result);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl2[2])(result, rsi);
-        }
-    }
-    self->unk08 = nullptr;
-    self->vtable = &DAT_142c49808;
-}
-}   // namespace f4m_1406b9650
-
 // @f4 0x1406bd100
 // BGSProcedureTreeBranch::AddChild   bgsproceduretree.h:164
 namespace f4m_1406bd110 {
@@ -1425,30 +1382,6 @@ void BGSProcedureTreeSimultaneousExecState_CleanUp(Collection* collection, void*
         item->object->unknown008(handler);
 }
 }   // namespace f4m_1406bd230
-
-// @f4 0x1406be880
-// BGSProcedureTreeExecStateFactory::DestroySafe   iproceduretreeitem.h:78
-namespace f4m_1406be890 {
-extern "C" void* BSTSingletonImplicit_QInstance_3();
-extern "C" void* BSTFactoryManager_GetFactory(void* self, void* arg);
-
-extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void* self)
-{
-    if (self == nullptr) {
-        return;
-    }
-    void** vtable = *reinterpret_cast<void***>(self);
-    typedef void* (__fastcall *Fn28)(void*);
-    void* rbx = reinterpret_cast<Fn28>(vtable[5])(self);
-    void* rax = BSTSingletonImplicit_QInstance_3();
-    void* obj = BSTFactoryManager_GetFactory(rax, rbx);
-    if (obj != nullptr) {
-        void** vt = *reinterpret_cast<void***>(obj);
-        typedef void (__fastcall *Fn10)(void*, void*);
-        reinterpret_cast<Fn10>(vt[2])(obj, self);
-    }
-}
-}   // namespace f4m_1406be890
 
 // @f4 0x1406bea70
 // BGSProcedureTreeSimultaneousExecState::GetDialogueTopicSelection   bgsproceduretree.h:457
@@ -1549,59 +1482,6 @@ IProcedureTreeExecState* BGSProcedureTreeSimultaneousExecState::BGSProcedureTree
     return result;
 }
 }   // namespace f4m_1406bebc0
-
-// @f4 0x1406bf780
-// BGSProcedureTreeOneChildExecState::RecycleChildren   bgsproceduretree.h:244
-namespace f4m_1406bf790 {
-typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
-uint64_t BSTSingletonImplicit_QInstance_3();
-uint64_t BSTFactoryManager_GetFactory(uint64_t, uint64_t);
-
-void BGSProcedureTreeOneChildExecState_RecycleChildren(int64_t argument1)
-
-
-
-{
-
-  int64_t *value1;
-
-  uint64_t value2;
-
-  uint64_t value3;
-
-  int64_t *value4;
-
-  
-
-  value1 = *(int64_t **)(argument1 + 8);
-
-  if (value1 != (int64_t *)0x0) {
-
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1));
-
-    value3 = BSTSingletonImplicit_QInstance_3();
-
-    value4 = (int64_t *)BSTFactoryManager_GetFactory((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
-      (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
-
-    }
-
-    *(uint64_t *)(argument1 + 8) = 0;
-
-    return;
-
-  }
-
-  *(uint64_t *)(argument1 + 8) = 0;
-
-  return;
-
-}
-}   // namespace f4m_1406bf790
 
 // @f4 0x1406bf800
 // BGSProcedureTreeSimultaneousExecState::RecycleChildren   bgsproceduretree.h:446

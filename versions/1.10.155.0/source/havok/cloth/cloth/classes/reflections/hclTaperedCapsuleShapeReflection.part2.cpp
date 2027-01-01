@@ -114,18 +114,6 @@ void* DeletehclTaperedCapsuleShape(void* object, uint32_t flags) {
 }
 }   // namespace f4m_141e03940
 
-// @f4 0x141e03990
-// hclTaperedCapsuleShape::createTransformedShapeVirtual   hcltaperedcapsuleshape.h:57
-namespace f4m_141e039a0 {
-void hclTaperedCapsuleShape_createTransformedShape();
-
-void hclTaperedCapsuleShape_createTransformedShapeVirtual(void)
-{
-    hclTaperedCapsuleShape_createTransformedShape();
-    return;
-}
-}   // namespace f4m_141e039a0
-
 // @f4 0x141e039a0
 // hclTaperedCapsuleShape::getClosestPoint4Virtual   hcltaperedcapsuleshape.h:57
 namespace f4m_141e039b0 {

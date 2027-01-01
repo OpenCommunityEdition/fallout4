@@ -6,66 +6,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x140d1d6b0
-// DaysPassed::RegisterSink   calendar.cpp:35
-namespace f4m_140d1d6c0 {
-struct Object;
-struct Owner;
-Owner* DaysPassed_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void DaysPassed_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(DaysPassed_QEventSource(object), object);
-}
-}   // namespace f4m_140d1d6c0
-
-// @f4 0x140d1d6e0
-// DaysPassed::UnregisterSink   calendar.cpp:40
-namespace f4m_140d1d6f0 {
-struct Object;
-struct Owner;
-Owner* DaysPassed_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void DaysPassed_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(DaysPassed_QEventSource(object), object);
-}
-}   // namespace f4m_140d1d6f0
-
-// @f4 0x140d1d710
-// HourPassed::RegisterSink   calendar.cpp:61
-namespace f4m_140d1d720 {
-struct Object;
-struct Owner;
-Owner* HourPassed_QEventSource(Object* object);
-void BSTEventSource_RegisterSink_2(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void HourPassed_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink_2(HourPassed_QEventSource(object), object);
-}
-}   // namespace f4m_140d1d720
-
-// @f4 0x140d1d740
-// HourPassed::UnregisterSink   calendar.cpp:66
-namespace f4m_140d1d750 {
-struct Object;
-struct Owner;
-Owner* HourPassed_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink_2(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void HourPassed_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink_2(HourPassed_QEventSource(object), object);
-}
-}   // namespace f4m_140d1d750
-
 // @f4 0x140d1d770
 // Calendar::Calendar   calendar.cpp:78
 namespace f4m_140d1d780 {
@@ -802,27 +742,6 @@ BSTEventSource_140d1e6f0* GetEventSource_140d1e6f0()
     return &evtSource_2;
 }
 }   // namespace f4m_140d1e6f0
-
-// @f4 0x140d1e780
-// HourPassed::NotifyOfHourPassed   calendar.cpp:71
-namespace f4m_140d1e790 {
-struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
-Manager* HourPassed_QEventSource();
-void BSTEventSource_Notify_2(Manager* manager, Scratch* scratch);
-
-// Runs the step on the current manager.
-void HourPassed_NotifyOfHourPassed()
-{
-    Scratch scratch;
-    BSTEventSource_Notify_2(HourPassed_QEventSource(), &scratch);
-}
-}   // namespace f4m_140d1e790
 
 // @f4 0x140d1ede0
 // BSTEventSource<DaysPassed::Event>::~BSTEventSource<DaysPassed::Event>

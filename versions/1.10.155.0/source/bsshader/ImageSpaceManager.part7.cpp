@@ -4,18 +4,6 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x1427da090
-// ImageSpaceManager::RenderEndOfFrameEffects   imagespacemanager.cpp:956
-namespace f4m_1427da0a0 {
-uint64_t ImageSpaceManager_RenderEffectRange(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
-
-uint64_t ImageSpaceManager_RenderEndOfFrameEffects(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint64_t callResult1 = ImageSpaceManager_RenderEffectRange(arg1, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x15), static_cast<uint32_t>(arg2), static_cast<uint32_t>(arg3));
-    return callResult1;
-}
-}   // namespace f4m_1427da0a0
-
 // @f4 0x1427da0c0
 // ImageSpaceManager::RenderEffect   imagespacemanager.cpp:1093
 namespace f4m_1427da0d0 {
@@ -187,103 +175,6 @@ void ImageSpaceManager_Copy(uint32_t value, void* context)
 }
 }   // namespace f4m_1427da8f0
 
-// @f4 0x1427da920
-// ImageSpaceManager::Gamma   imagespacemanager.cpp:1075
-namespace f4m_1427da930 {
-struct Type_1467220e8;
-struct Type1_18;
-
-struct Type_1467220e8
-{
-	char pad00[0x18];
-	Type1_18* p18;
-};
-
-struct Type1_18
-{
-	unsigned __int64 a0[1];
-};
-
-extern __declspec(thread) unsigned int etMemContextS;
-extern Type_1467220e8* ImageSpaceManager_pInstance;
-void ImageSpaceManager_RenderEffect(Type_1467220e8*, unsigned __int64, unsigned int, unsigned int, unsigned __int64);
-
-void ImageSpaceManager_Gamma(unsigned int auiArg0, unsigned int auiArg1, unsigned char auiArg2)
-{
-	unsigned int v0 = etMemContextS;
-	etMemContextS = 0x1f;
-	ImageSpaceManager_RenderEffect(ImageSpaceManager_pInstance, ImageSpaceManager_pInstance->p18->a0[(unsigned __int64)((unsigned char)auiArg2 ? 0x10 : 0xe)], (unsigned int)auiArg0, (unsigned int)auiArg1, 0);
-	etMemContextS = v0;
-}
-}   // namespace f4m_1427da930
-
-// @f4 0x1427daa60
-// ImageSpaceManager::SetBaseData   imagespacemanager.cpp:1307
-namespace f4m_1427daa70 {
-// ImageSpaceManager_SetBaseData: 8-byte field setter at offset 0x60.
-// src: reasoned â€” plain qword setter shape.
-struct Self1427daa70 {
-    void* f00; void* f08; void* f10; void* f18; void* f20; void* f28;
-    void* f30; void* f38; void* f40; void* f48; void* f50; void* f58;
-    long long value;
-};
-
-void ImageSpaceManager_SetBaseData(Self1427daa70* self, long long value) {
-    self->value = value;
-}
-}   // namespace f4m_1427daa70
-
-// @f4 0x1427daa70
-// ImageSpaceManager::SetOverrideBaseData   imagespacemanager.cpp:1416
-namespace f4m_1427daa80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
-};
-
-void ImageSpaceManager_SetOverrideBaseData(UnkObject* self, void* value) {
-    self->unk68 = value;
-}
-}   // namespace f4m_1427daa80
-
-// @f4 0x1427daa80
-// ImageSpaceManager::SetUnderwaterBaseData   imagespacemanager.cpp:1427
-namespace f4m_1427daa90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
-};
-
-void ImageSpaceManager_SetUnderwaterBaseData(UnkObject* self, void* value) {
-    self->unk70 = value;
-}
-}   // namespace f4m_1427daa90
-
 // @f4 0x1427dabd0
 // ImageSpaceManager::ResetToBaseData   imagespacemanager.cpp:1435
 namespace f4m_1427dabe0 {
@@ -332,81 +223,6 @@ void ImageSpaceManager_PushEOFData(Object_1427dac60* object)
     memcpy_s(DAT_146722150, 0xB0, object->block, 0xB0);
 }
 }   // namespace f4m_1427dac60
-
-// @f4 0x1427dad30
-// ImageSpaceManager::ApplyModData   imagespacemanager.cpp:1487
-namespace f4m_1427dad40 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-void ImageSpaceData_ApplyModifierData(void*);
-
-void ImageSpaceManager_ApplyModData(Object* apArg1)
-{
-    ImageSpaceData_ApplyModifierData(&apArg1->m80);
-}
-}   // namespace f4m_1427dad40
-
-// @f4 0x1427dad40
-// ImageSpaceManager::ApplyModDataLimited   imagespacemanager.cpp:1498
-namespace f4m_1427dad50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-void ImageSpaceData_ApplyModifierDataLimited(void*);
-
-void ImageSpaceManager_ApplyModDataLimited(Object* apArg1)
-{
-    ImageSpaceData_ApplyModifierDataLimited(&apArg1->m80);
-}
-}   // namespace f4m_1427dad50
-
-// @f4 0x1427dad50
-// ImageSpaceManager::FinishApplyModifiers   imagespacemanager.cpp:1507
-namespace f4m_1427dad60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-void ImageSpaceData_NormalizeColors(void*);
-
-void ImageSpaceManager_FinishApplyModifiers(Object* apArg1)
-{
-    ImageSpaceData_NormalizeColors(&apArg1->m80);
-}
-}   // namespace f4m_1427dad60
-
-// @f4 0x1427dad60
-// ImageSpaceManager::SetLUTData   imagespacemanager.cpp:1367
-namespace f4m_1427dad70 {
-struct Object_1427dad70 {
-    char pad00[0x130];
-    char member[1];  // 130
-};
-void ImageSpaceManager_UpdateLUTData(void* member, void* argument);
-
-// Calls ImageSpaceManager_UpdateLUTData on the member at +0x130 when an argument is given.
-void ImageSpaceManager_SetLUTData(Object_1427dad70* object, void* argument)
-{
-    if (argument) {
-        ImageSpaceManager_UpdateLUTData(object->member, argument);
-    }
-}
-}   // namespace f4m_1427dad70
 
 // @f4 0x1427dad80
 // ImageSpaceManager::SetOverrideLUTData   imagespacemanager.cpp:1375
@@ -543,16 +359,3 @@ void ImageSpaceManager_SetOverrideLUTData(Owner* a_owner, const SlotSet* a_src)
     }
 }
 }   // namespace f4m_1427dad90
-
-// @f4 0x1427daf40
-// ImageSpaceManager::GetRadialBlurCenterFromWorldBound   imagespacemanager.cpp:1516
-namespace f4m_1427daf50 {
-void* ImageSpaceEffectRadialBlur_GetBoundParams(void* a, void* b, void* scratch);
-
-// Calls ImageSpaceEffectRadialBlur_GetBoundParams with a scratch value in the third argument's slot.
-void* ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* a, void* b)
-{
-    char scratch;
-    return ImageSpaceEffectRadialBlur_GetBoundParams(a, b, &scratch);
-}
-}   // namespace f4m_1427daf50

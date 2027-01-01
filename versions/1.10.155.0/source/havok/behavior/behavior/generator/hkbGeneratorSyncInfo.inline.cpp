@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbReferencedGeneratorSyncInfo;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"

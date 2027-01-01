@@ -3,6 +3,7 @@
 class __declspec(dllexport) hclTransitionConstraintSet;
 
 #include "havok/cloth/cloth/constraint/transition/hcltransitionconstraintset.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

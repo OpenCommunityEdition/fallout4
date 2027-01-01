@@ -14,7 +14,9 @@ extern const char ResolvedSyncAnimFilePathSC[21];
 SettingT<INISettingCollection> fMaxTimeToMarkSecS("fMaxTimeToMarkSec:Animation", 3.0f);
 SettingT<INISettingCollection> bDisplayMarkWarningS("bDisplayMarkWarning:Animation", false);
 
-ChangeRegistrationForTransformDelta::ChangeRegistrationForTransformDelta(Actor &arActor, BGSSynchronizedAnimationInstance &arSyncScene, bool abRegisterScene) : rSyncScene(arSyncScene), rActor(arActor), bRegisterScene(abRegisterScene) {}
+ChangeRegistrationForTransformDelta::ChangeRegistrationForTransformDelta(Actor &arActor, BGSSynchronizedAnimationInstance &arSyncScene,
+                                                                         bool abRegisterScene) : rSyncScene(arSyncScene), rActor(arActor),
+                                                                         bRegisterScene(abRegisterScene) {}
 
 namespace BGSSynchronizedAnimationUtils {
 
@@ -45,11 +47,14 @@ void BGSSynchronizedAnimationInstance::setLocalSceneTimeOffsetImpl(float afTimeO
 
 namespace {
 
-bool FindUniqueRefFunctor::operator()(const CharacterData &arSyncCharacterData, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arRef) const {
+bool FindUniqueRefFunctor::operator()(const CharacterData &arSyncCharacterData,
+                                    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arRef) const {
     return arSyncCharacterData.hRefr == arRef;
 }
 
-GetAnimTimeFunctor::GetAnimTimeFunctor(const BSFixedString &arAnimationName, BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData) : AnimationName(arAnimationName), ClipData(arClipData) {}
+GetAnimTimeFunctor::GetAnimTimeFunctor(const BSFixedString &arAnimationName,
+                                       BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData) : AnimationName(arAnimationName),
+                                       ClipData(arClipData) {}
 
 }  // namespace
 

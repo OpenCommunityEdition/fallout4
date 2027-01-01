@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hkpWheelFrictionConstraintAtom;
 class __declspec(dllexport) hkpWheelFrictionConstraintData;
 
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraint/data/wheelfriction/hkpwheelfrictionconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 

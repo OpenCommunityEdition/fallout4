@@ -8,35 +8,6 @@
 #include "TESForm.h"
 #include <string.h>
 
-// @f4 0x140291540
-// TESRegionGrassObjectList::TESRegionGrassObjectList   tesregiongrassobjectlist.cpp:23
-namespace f4m_140291550 {
-struct SimpleListHead { SimpleListHead() : head(0), tail(0) {} void* head; void* tail; };
-class TESRegionGrassObjectList : public SimpleListHead { public: TESRegionGrassObjectList(bool owns); virtual ~TESRegionGrassObjectList(); bool ownsObjects; uint32_t count; };
-TESRegionGrassObjectList::TESRegionGrassObjectList(bool owns) : ownsObjects(owns), count(0) {}
-}   // namespace f4m_140291550
-
-// @f4 0x140291570
-// TESRegionGrassObjectList::~TESRegionGrassObjectList   tesregiongrassobjectlist.cpp:31
-namespace f4m_140291580 {
-// Fallout4.exe 1.10.163 x64: TESRegionGrassObjectList::~TESRegionGrassObjectList (src: PDB 1.10.155)
-// Located at 0x140291580, 38 bytes.
-extern const unsigned char DAT_142c6a418[];
-
-extern void TESRegionGrassObjectList_Clear(void* this_);
-extern void BSSimpleList_dtor(void* this_);
-
-void TESRegionGrassObjectList_dtor(void* this_) {
-    // this->__vftable = (TESRegionGrassObjectList_vtbl *)&TESRegionGrassObjectList::`vftable';
-    *(void**)this_ = (void*)DAT_142c6a418;
-    // TESRegionGrassObjectList::Clear(this);
-    TESRegionGrassObjectList_Clear(this_);
-    // BSSimpleList<TESRegionGrassObject *>::~BSSimpleList(&this->BSSimpleList<TESRegionGrassObject *>);
-    // tail call: jumps directly to the base destructor
-    BSSimpleList_dtor((char*)this_ + 8);
-}
-}   // namespace f4m_140291580
-
 // @f4 0x1402915a0
 // TESRegionGrassObjectList::Add   tesregiongrassobjectlist.cpp:43
 namespace f4m_1402915b0 {
@@ -187,19 +158,6 @@ bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
   return false;
 }
 }   // namespace f4m_1402916c0
-
-// @f4 0x140291860
-// TESRegionGrassObjectList::RemoveTOL   tesregiongrassobjectlist.cpp:96
-namespace f4m_140291870 {
-extern "C" void* TESRegionGrassObjectList_Find(void* param);
-extern "C" void TESRegionGrassObjectList_RemoveTOL(void* param, void* param2);
-
-void TESRegionGrassObjectList_RemoveTOL_2(void* param)
-{
-    void* result = TESRegionGrassObjectList_Find(param);
-    TESRegionGrassObjectList_RemoveTOL(param, result);
-}
-}   // namespace f4m_140291870
 
 // @f4 0x140291890
 // TESRegionGrassObjectList::Clear   tesregiongrassobjectlist.cpp:103
@@ -470,42 +428,6 @@ void SampleSet::TESRegionGrassObjectList_MergeLists(float lower, SampleSources* 
     }
 }
 }   // namespace f4m_140291b70
-
-// @f4 0x140291d40
-// TESRegionGrassObjectList::`scalar deleting destructor'
-namespace f4m_140291d50 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-};
-extern void* DAT_142c6a418[];
-void TESRegionGrassObjectList_Clear(Object* apThis);
-void BSSimpleList_dtor(void* apThis);
-
-Object* TESRegionGrassObjectList_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142c6a418;
-	TESRegionGrassObjectList_Clear(apThis);
-	BSSimpleList_dtor(&apThis->k8);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140291d50
 
 // @f4 0x140291ee0
 // BSSimpleList<TESRegionGrassObject *>::Remove   bssimplelist.inl:125

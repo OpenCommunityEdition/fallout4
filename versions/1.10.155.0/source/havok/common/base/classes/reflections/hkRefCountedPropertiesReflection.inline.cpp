@@ -3,5 +3,6 @@
 class __declspec(dllexport) hkRefCountedProperties;
 
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/properties/hkrefcountedproperties.h"
 #include "havok/source/common/base/types/properties/hkrefcountedproperties.h"
 

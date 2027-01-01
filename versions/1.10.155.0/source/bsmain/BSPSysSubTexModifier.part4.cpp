@@ -9,31 +9,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cfdb10
-// BSPSysSubTexModifier::CopyMembers   bspsyssubtexmodifier.cpp:103
-namespace f4m_141cfdb20 {
-struct CopyableRecord141cfdb20
-{
-    char base[0x30];
-    int values[7];
-};
-
-void NiPSysModifier_CopyMembers(CopyableRecord141cfdb20* source, CopyableRecord141cfdb20* dest);
-
-// src: reasoned name (base copy, then copies its seven own values)
-void BSPSysSubTexModifier_CopyMembers(CopyableRecord141cfdb20* source, CopyableRecord141cfdb20* dest)
-{
-    NiPSysModifier_CopyMembers(source, dest);
-    dest->values[0] = source->values[0];
-    dest->values[1] = source->values[1];
-    dest->values[2] = source->values[2];
-    dest->values[3] = source->values[3];
-    dest->values[4] = source->values[4];
-    dest->values[5] = source->values[5];
-    dest->values[6] = source->values[6];
-}
-}   // namespace f4m_141cfdb20
-
 // @f4 0x141cfdb60
 // BSPSysSubTexModifier::LoadBinary   bspsyssubtexmodifier.cpp:120
 namespace f4m_141cfdb70 {
@@ -91,26 +66,6 @@ extern "C" void BSPSysSubTexModifier_LoadBinary(Cls_141cfdb70* self, Ctx_141cfdb
     obj->unk08 += reinterpret_cast<uint64_t>(r);
 }
 }   // namespace f4m_141cfdb70
-
-// @f4 0x141cfdc70
-// BSPSysSubTexModifier::LinkObject   bspsyssubtexmodifier.cpp:133
-namespace f4m_141cfdc80 {
-void NiPSysModifier_LinkObject();
-
-void BSPSysSubTexModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141cfdc80
-
-// @f4 0x141cfdc80
-// BSPSysSubTexModifier::RegisterStreamables   bspsyssubtexmodifier.cpp:138
-namespace f4m_141cfdc90 {
-extern "C" bool NiPSysModifier_RegisterStreamables(void* self, void* stream);
-// src: PC_PDB_2019 0x141cfdc90
-bool BSPSysSubTexModifier_RegisterStreamables(void* self, void* stream) { return NiPSysModifier_RegisterStreamables(self, stream); }
-}   // namespace f4m_141cfdc90
 
 // @f4 0x141cfdc90
 // BSPSysSubTexModifier::SaveBinary   bspsyssubtexmodifier.cpp:143
@@ -271,66 +226,6 @@ extern "C" Cls_141cfdef0* BSPSysSubTexModifier_ctor(Cls_141cfdef0* self, const c
     return self;
 }
 }   // namespace f4m_141cfdef0
-
-// @f4 0x141cfe0c0
-// BSPSysSubTexModifier::BSPSysSubTexModifier   bspsyssubtexmodifier.cpp:43
-namespace f4m_141cfe0d0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e34678[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* BSPSysSubTexModifier_ctor_2();
-};
-// Base class constructor.
-void NiPSysModifier_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSPSysSubTexModifier_ctor_2()
-{
-    NiPSysModifier_ctor(this);
-    vftable = DAT_142e34678;
-    return this;
-}
-}   // namespace f4m_141cfe0d0
-
-// @f4 0x141cfe0f0
-// CreateNS_BSPSysSubTexModifier::Create   bspsyssubtexmodifier.cpp:117
-namespace f4m_141cfe100 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPSysSubTexModifier_CreateObject();
-
-void CreateNS_BSPSysSubTexModifier_Create(void)
-{
-    BSPSysSubTexModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141cfe100
-
-// @f4 0x141cfe110
-// BSPSysSubTexModifier::`scalar deleting destructor'
-namespace f4m_141cfe120 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* BSPSysSubTexModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cfe120
 
 // @f4 0x142af5990
 // `dynamic initializer for 'BSPSysSubTexModifier::ms_RTTI''   bspsyssubtexmodifier.cpp:21

@@ -12,8 +12,11 @@ class __declspec(dllexport) BGSDamageType;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesfile.h"

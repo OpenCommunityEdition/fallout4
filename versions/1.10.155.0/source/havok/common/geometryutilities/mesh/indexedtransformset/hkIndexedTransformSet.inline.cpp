@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkIndexedTransformSet;
 
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringptr.h"
@@ -11,10 +13,8 @@ class __declspec(dllexport) hkIndexedTransformSet;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/indexedtransformset/hkindexedtransformset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::construct<hkMatrix4f>(hkMatrix4f *, int, hkTrait::TraitBool<1>);
 template hkMatrix4f & hkArrayBase<hkMatrix4f>::operator[](int);
 template hkResult hkArrayBase<hkMatrix4f>::_reserve(hkMemoryAllocator &, int);
@@ -30,9 +30,6 @@ template hkResult hkArray<hkMatrix4f, hkContainerHeapAllocator>::reserveExactly(
 template hkResult hkArray<hkStringPtr, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::setSize(int);
 template void hkArrayBase<short>::setSizeUnchecked(int);
+template void hkArrayBase<hkMeshBoneIndexMapping>::setSizeUnchecked(int);
 template void hkArrayBase<hkMatrix4f>::setSizeUnchecked(int);
 template void hkArrayBase<hkStringPtr>::setSizeUnchecked(int);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

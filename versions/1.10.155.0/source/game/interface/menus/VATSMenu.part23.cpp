@@ -4435,20 +4435,6 @@ unsigned int lambda_0e8115cd_op_call(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_140bdf720
 
-// @f4 0x140bdf800
-// <lambda_c50dd134f2ef6a20fcc205d9c3f219ea>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bdf810 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_c50dd134_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bdf810
-
 // @f4 0x140bdf880
 // <lambda_50c0b1458a2ed8ac4c3f9e2553c8c532>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140bdf890 {
@@ -4462,51 +4448,6 @@ bool lambda_50c0b145_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140bdf890
-
-// @f4 0x140bdf980
-// <lambda_c0246b9e6dcd81b75bfc8c966c8d0f1c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bdf990 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_c0246b9e_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bdf990
-
-// @f4 0x140bdfae0
-// <lambda_2dd6820a8d660d90871dc1819ad54f54>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bdfaf0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_2dd6820a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140bdfaf0
-
-// @f4 0x140bdfb00
-// <lambda_2dd6820a8d660d90871dc1819ad54f54>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bdfb10 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_2dd6820a(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140bdfb10
 
 // @f4 0x140bdfb30
 // <lambda_838c55f04ec39750d31df483481036f2>::operator()   bsqueuedresourcecollection.h:251
@@ -4540,37 +4481,6 @@ bool lambda_838c55f0_op_call(void* context, Entry140bdfb40** item)
     return true;
 }
 }   // namespace f4m_140bdfb40
-
-// @f4 0x140bdfc30
-// <lambda_644549926c2448bc8f295a3daf9de066>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bdfc40 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_64454992_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140bdfc40
-
-// @f4 0x140bdfc50
-// <lambda_644549926c2448bc8f295a3daf9de066>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bdfc60 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_64454992(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, sink);
-    return true;
-}
-}   // namespace f4m_140bdfc60
 
 // @f4 0x140bdfd70
 // <lambda_2022b34bbf0ce263d7a2082598a40240>::operator()   projectile.h:361
@@ -4864,86 +4774,6 @@ unsigned int lambda_95bba1a9_op_call(Object* apThis, Arg1* apArg1)
 	return 1;
 }
 }   // namespace f4m_140bdfde0
-
-// @f4 0x140bdff20
-// VATSCamera::Camera::ActivateState<VATSCamera::ActorLookCameraState,VATSCamera::ActorLookCameraState::Data>   vatscamera.h:93
-namespace f4m_140bdff30 {
-struct Object;
-class Type1_80;
-
-struct Object
-{
-	char pad00[0x80];
-	Type1_80* p80;
-};
-
-class Type1_80
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-};
-
-unsigned __int64 VATSCamera_Camera_GetState(Object*);
-void VATSCamera_ActorLookCameraState_Activate(unsigned __int64, unsigned __int64);
-void VATSCamera_BaseCamera_SetCurrentState(Object*, unsigned __int64, float);
-
-void VATSCamera_Camera_ActivateState(Object* apThis, unsigned __int64 auiArg1, float afArg2)
-{
-	Type1_80* v0 = apThis->p80;
-	if (v0)
-	{
-	v0->V3();
-	}
-	unsigned __int64 r1 = VATSCamera_Camera_GetState(apThis);
-	unsigned __int64 v1 = r1;
-	VATSCamera_ActorLookCameraState_Activate(v1, auiArg1);
-	VATSCamera_BaseCamera_SetCurrentState(apThis, v1, afArg2);
-}
-}   // namespace f4m_140bdff30
-
-// @f4 0x140bdff90
-// VATSCamera::Camera::ActivateState<VATSCamera::LookAtCameraState,VATSCamera::LookAtCameraState::Data>   vatscamera.h:93
-namespace f4m_140bdffa0 {
-struct Object;
-class Type1_80;
-
-struct Object
-{
-	char pad00[0x80];
-	Type1_80* p80;
-};
-
-class Type1_80
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-};
-
-unsigned __int64 VATSCamera_Camera_GetState_2(Object*);
-void VATSCamera_LookAtCameraState_Activate(unsigned __int64, unsigned __int64);
-void VATSCamera_BaseCamera_SetCurrentState(Object*, unsigned __int64, float);
-
-void VATSCamera_Camera_ActivateState_2(Object* apThis, unsigned __int64 auiArg1, float afArg2)
-{
-	Type1_80* v0 = apThis->p80;
-	if (v0)
-	{
-	v0->V3();
-	}
-	unsigned __int64 r1 = VATSCamera_Camera_GetState_2(apThis);
-	unsigned __int64 v1 = r1;
-	VATSCamera_LookAtCameraState_Activate(v1, auiArg1);
-	VATSCamera_BaseCamera_SetCurrentState(apThis, v1, afArg2);
-}
-}   // namespace f4m_140bdffa0
 
 // @f4 0x140be0000
 // BSTArray<VATSMenuPrivate::PartInfo,BSTSmallArrayHeapAllocator<896> >::Add<std::nullptr_t,NiPointer<NiAVObject> >   bstarray.inl:641
@@ -7227,27 +7057,6 @@ void TargetList::BSGFxDisplayObjectScopedUpdate_SetAlpha(float a_delta)
 }
 }   // namespace f4m_140be28b0
 
-// @f4 0x140be3610
-// TMenuFactory<VATSMenu,&VATSMenuPrivate::VATSMenuName>::TMenuFactory<VATSMenu,&VATSMenuPrivate::VATSMenuName>   tmenufactory.h:39
-namespace f4m_140be3620 {
-extern unsigned char VATSMenuPrivate_VATSMenuName[];
-extern void* DAT_1458d0898;
-extern unsigned char DAT_145a66dd0[];
-
-void TMenuFactory_CreateMenu();
-void* UI_ctor(void*);
-void UI_RegisterMenu(void*, void*, void (*)(), void*);
-
-void* TMenuFactory_ctor(void* object, void* object2)
-{
-    if (DAT_1458d0898 == 0) {
-        DAT_1458d0898 = UI_ctor(DAT_145a66dd0);
-    }
-    UI_RegisterMenu(DAT_1458d0898, VATSMenuPrivate_VATSMenuName, TMenuFactory_CreateMenu, object2);
-    return object;
-}
-}   // namespace f4m_140be3620
-
 // @f4 0x140be3cb0
 // VATSMenuPrivate::VatsMenuObj::FXPartInfo::PartInfoInit::PartInfoInit   vatsmenu.cpp:1045
 namespace f4m_140be3cc0 {
@@ -7690,47 +7499,6 @@ Object* VatsMenuObj_FXPartInfo_scalar_deleting_destructor(Object* apThis, unsign
 	return apThis;
 }
 }   // namespace f4m_140be5400
-
-// @f4 0x140be56c0
-// SWFToCodeFunctionHandler::`scalar deleting destructor'
-namespace f4m_140be56d0 {
-extern "C" void SWFToCodeFunctionHandler_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *SWFToCodeFunctionHandler_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::SWFToCodeFunctionHandler_scalar_deleting_destructor(unsigned int flag)
-{
-    SWFToCodeFunctionHandler_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_140be56d0
 
 // @f4 0x140be5700
 // VATSMenu::`scalar deleting destructor'
@@ -8778,30 +8546,6 @@ void InitIdentityMatrix_142a8c5f0()
 }
 }   // namespace f4m_142a8c5f0
 
-// @f4 0x142a8c660
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142a8c670 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a8c670
-
-// @f4 0x142a8c670
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a8c680 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_5();
-
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a8c680
-
 // @f4 0x142a8c680
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a8c690 {
@@ -8837,18 +8581,6 @@ void init_MaxKeyValue_8()
     atexit_f(destroy_MaxKeyValue_8);
 }
 }   // namespace f4m_142a8c6b0
-
-// @f4 0x142a8c6b0
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_142a8c6c0 {
-void atexit_f(void (*)());
-void BSAttachTechniques_destroy_AttachTechniqueM();
-
-void BSAttachTechniques_init_AttachTechniqueM()
-{
-    atexit_f(BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_142a8c6c0
 
 // @f4 0x142a8c710
 // VATSMenuPrivate::`dynamic initializer for 'PotentialTargets''   vatsmenu.cpp:329
@@ -8888,85 +8620,6 @@ void VATSMenuPrivate_init_VATSMenuFactory()
     UI_RegisterMenu(DAT_1458d0898, VATSMenuPrivate_VATSMenuName, TMenuFactory_CreateMenu, VATSMenuPrivate_StaticUpdate);
 }
 }   // namespace f4m_142a8c750
-
-// @f4 0x142a8c7f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a8c800 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8c800
-
-// @f4 0x142a8c830
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a8c840 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8c840
-
-// @f4 0x142a8d3b0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a8d3c0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a68fd4;
-extern float DAT_145a68fd8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a68fd4 = fBS2HkScaleSC_f;
-    DAT_145a68fd8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a8d3c0
-
-// @f4 0x142a8d3e0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a8d3f0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a68fc4;
-extern float DAT_145a68fc8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a68fc4 = fHk2BSScaleSC;
-    DAT_145a68fc8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8d3f0
-
-// @f4 0x142bd1240
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142bd1250 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bd1250
-
-// @f4 0x142bd1250
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bd1260 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bd1260
 
 // @f4 0x142bd1260
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
@@ -9008,17 +8661,6 @@ void BSFixedString_dtor(void *object);
 
 void QApplyCritical_2_destroy_ApplyCriticalStr() { BSFixedString_dtor(&DAT_145a68fe0); }
 }   // namespace f4m_142bd12a0
-
-// @f4 0x142bd12a0
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142bd12b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_143782c68;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM() { BSTScatterTableBase_dtor(&DAT_143782c68); }
-}   // namespace f4m_142bd12b0
 
 // @f4 0x142bd12b0
 // `UserEvents::QChangePart'::`2'::`dynamic atexit destructor for 'ChangePartStr''

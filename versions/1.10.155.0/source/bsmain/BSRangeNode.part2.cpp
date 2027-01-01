@@ -64,24 +64,6 @@ BSRangeNode* BSRangeNode::BSRangeNode_CreateClone(NiCloningProcess_141cbfcc0* pr
 }
 }   // namespace f4m_141cbfcc0
 
-// @f4 0x141cbfd80
-// BSRangeNode::CopyMembers   bsrangenode.cpp:78
-namespace f4m_141cbfd90 {
-extern "C" void BSNiNode_CopyMembers(void* self);
-extern "C" void BSRangeNode_SetCurrent(void* self, uint8_t value);
-
-extern "C" void BSRangeNode_CopyMembers(void* self, void* other)
-{
-    uint8_t* src = reinterpret_cast<uint8_t*>(self);
-    uint8_t* dst = reinterpret_cast<uint8_t*>(other);
-    BSNiNode_CopyMembers(self);
-    dst[0x142] = src[0x142];
-    dst[0x143] = src[0x143];
-    uint8_t value = src[0x141];
-    BSRangeNode_SetCurrent(other, value);
-}
-}   // namespace f4m_141cbfd90
-
 // @f4 0x141cbfdd0
 // BSRangeNode::LoadBinary   bsrangenode.cpp:95
 namespace f4m_141cbfde0 {
@@ -137,18 +119,6 @@ uint64_t BSRangeNode_LoadBinary(uint64_t arg1, uint64_t arg2)
     return callResult5;
 }
 }   // namespace f4m_141cbfde0
-
-// @f4 0x141cbfe80
-// BSRangeNode::LinkObject   bsrangenode.cpp:115
-namespace f4m_141cbfe90 {
-void NiNode_LinkObject();
-
-void BSRangeNode_LinkObject(void)
-{
-    NiNode_LinkObject();
-    return;
-}
-}   // namespace f4m_141cbfe90
 
 // @f4 0x141cbfe90
 // BSRangeNode::RegisterStreamables   bsrangenode.cpp:127
@@ -290,45 +260,6 @@ Result1* BSRangeNode_CreateObject()
 	return r1;
 }
 }   // namespace f4m_141cbffe0
-
-// @f4 0x141cc0050
-// BSRangeNode::BSRangeNode   bsrangenode.cpp:37
-namespace f4m_141cc0060 {
-struct FUN_141cc0060_Object {
-    void** vtable;
-    uint8_t base[0x138];
-    uint32_t flags;
-};
-
-void BSNiNode_ctor(FUN_141cc0060_Object* object);
-
-extern void* DAT_142e2f448[];
-
-// Constructor: runs the base constructor, installs the vtable and sets the initial flags.
-FUN_141cc0060_Object* BSRangeNode_ctor(FUN_141cc0060_Object* object)
-{
-    BSNiNode_ctor(object);
-    object->vtable = DAT_142e2f448;
-    object->flags = 0xff000001;
-    return object;
-}
-}   // namespace f4m_141cc0060
-
-// @f4 0x141cc0090
-// BSRangeNode::BSRangeNode   bsrangenode.cpp:48
-namespace f4m_141cc00a0 {
-uint64_t BSNiNode_ctor_2(uint64_t, uint64_t, uint8_t);
-
-extern unsigned char DAT_142e2f448[];
-
-uint64_t BSRangeNode_ctor_2(uint64_t arg1, uint64_t arg2)
-{
-    BSNiNode_ctor_2(arg1, arg2, 1);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x140) = 0xff000001u;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e2f448);
-    return arg1;
-}
-}   // namespace f4m_141cc00a0
 
 // @f4 0x141cc00d0
 // BSRangeNode::SetCurrent   bsrangenode.cpp:209
@@ -524,30 +455,6 @@ void BSRangeNode::BSRangeNode_ParseNameForRanges()
     maxValue = (uint8_t)(low > high ? low : high);
 }
 }   // namespace f4m_141cc0190
-
-// @f4 0x141cc0290
-// BSRangeNode::`scalar deleting destructor'
-namespace f4m_141cc02a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSNiNode_dtor(void*, int);
-
-void* BSRangeNode_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSNiNode_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cc02a0
 
 // @f4 0x142af4850
 // `dynamic initializer for 'BSRangeNode::ms_RTTI''   bsrangenode.cpp:23

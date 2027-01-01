@@ -1,10 +1,9 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nifloatsextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
-
-void * _NiMalloc(unsigned __int64 stSizeInBytes);
-void _NiFree(void * pvMem);
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 NiFloatsExtraData::NiFloatsExtraData(unsigned int uiSize, const float *pfValue) {
     m_pfValue = 0;
@@ -13,7 +12,7 @@ NiFloatsExtraData::NiFloatsExtraData(unsigned int uiSize, const float *pfValue) 
 
 void NiFloatsExtraData::SetArray(unsigned int uiSize, const float *pfValue) {
     _NiFree(m_pfValue);
-    if (pfValue &&uiSize) {
+    if (pfValue && uiSize) {
         m_uiSize = uiSize;
         m_pfValue = static_cast<float *>(_NiMalloc(static_cast<unsigned __int64>(uiSize) << 2));
         for (unsigned int i = 0; i < uiSize; ++i)
@@ -38,9 +37,22 @@ float NiFloatsExtraData::GetValue(unsigned int uiIndex) const {
     return 0.0f;
 }
 
+void NiFloatsExtraData::CopyMembers(NiFloatsExtraData *pDest, NiCloningProcess &kCloning) {
+    NiExtraData::CopyMembers(pDest, kCloning);
+    if (m_pfValue && m_uiSize) {
+        pDest->m_uiSize = m_uiSize;
+        pDest->m_pfValue = static_cast<float *>(_NiMalloc(static_cast<unsigned __int64>(m_uiSize) * 4));
+        for (unsigned int i = 0; i < m_uiSize; ++i)
+            pDest->m_pfValue[i] = m_pfValue[i];
+    } else {
+        pDest->m_pfValue = 0;
+        pDest->m_uiSize = 0;
+    }
+}
+
 namespace CreateNS_NiFloatsExtraData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiFloatsExtraData::CreateObject();
 }
 

@@ -1,3 +1,5 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
@@ -13,10 +15,10 @@ NiPSysUpdateCtlr::NiPSysUpdateCtlr() {
 }
 
 bool NiPSysUpdateCtlr::TargetIsRequiredType() const {
-    NiObjectNET * child = m_pkTarget;
+    NiObjectNET *child = m_pkTarget;
     if (!child)
         return false;
-    NiRTTI * pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
+    NiRTTI *pkTmp = const_cast<NiRTTI *>(child->GetRTTI());
     if (!pkTmp)
         return false;
     do {
@@ -27,13 +29,20 @@ bool NiPSysUpdateCtlr::TargetIsRequiredType() const {
     return false;
 }
 
+NiObject *NiPSysUpdateCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext6(MC_GB_PARTICLES, false, __FILE__, __LINE__);
+    NiPSysUpdateCtlr *pkObject = new NiPSysUpdateCtlr;
+    NiTimeController::CopyMembers(pkObject, kCloning);
+    return pkObject;
+}
+
 void NiPSysUpdateCtlr::CopyMembers(NiPSysUpdateCtlr *pkDest, NiCloningProcess &kCloning) {
     NiTimeController::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysUpdateCtlr {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysUpdateCtlr::CreateObject();
 }
 

@@ -1,46 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1428d3120
-// ImageSpaceEffectBlurCS::ImageSpaceEffectBlurCS   imagespaceeffectblurcs.cpp:42
-namespace f4m_1428d3130 {
-// The blur effect's vftable.  // src: RTTI
-extern const unsigned char DAT_14309dfb8[];
-
-// ImageSpaceEffect's constructor.  // src: PDB 1.10.155
-extern "C" void ImageSpaceEffect_ctor(void* self);
-
-// NiTArray<ImageSpaceTexture*>::SetSize.  // src: PDB 1.10.155
-extern "C" void NiTArray_SetSize(void* array, unsigned int count);
-
-// ImageSpaceEffectBlurCS object layout.  // src: PDB 1.10.155
-struct ImageSpaceEffectBlurCS {
-    const void* vftable;   // +0x00
-    char base[0x38];       // +0x08
-    char pTextures[0x70];  // +0x40
-    int iRadius;           // +0xb0
-    bool bBrightPass;      // +0xb4
-    bool bHDRPass;         // +0xb5
-    char padB6[2];         // +0xb6
-    int iBlurWidth;        // +0xb8
-    int iBlurHeight;       // +0xbc
-};
-
-// ImageSpaceEffectBlurCS::ImageSpaceEffectBlurCS.  // src: PDB 1.10.155
-ImageSpaceEffectBlurCS* ImageSpaceEffectBlurCS_ctor(ImageSpaceEffectBlurCS* self)
-{
-    ImageSpaceEffect_ctor(self);
-    self->vftable = DAT_14309dfb8;
-    self->iBlurWidth = 0;
-    self->iBlurHeight = 0;
-    NiTArray_SetSize(&self->pTextures, 4);
-    self->iRadius = -1;
-    self->bBrightPass = false;
-    self->bHDRPass = true;
-    return self;
-}
-}   // namespace f4m_1428d3130
-
 // @f4 0x1428d3170
 // ImageSpaceEffectBlurCS::~ImageSpaceEffectBlurCS   imagespaceeffectblurcs.cpp:51
 namespace f4m_1428d3180 {
@@ -188,27 +148,3 @@ bool ImageSpaceEffectBlurCS::UpdateParams(ImageSpaceEffectParam* apParam)
     return false;
 }
 }   // namespace f4m_1428d3520
-
-// @f4 0x1428d36d0
-// ImageSpaceEffectBlurCS::`scalar deleting destructor'
-namespace f4m_1428d36e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectBlurCS_dtor(void*, int);
-
-void* ImageSpaceEffectBlurCS_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectBlurCS_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428d36e0

@@ -6,42 +6,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141fa2a90
-// hkaLosslessCompressedAnimation::sampleTracks   hkalosslessanimation.cpp:172
-namespace f4m_141fa2aa0 {
-class hkQsTransformf;
-
-class hkaAnimation
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void sampleTracks(float time, int numTransformTracks, hkQsTransformf* transformTracksOut, int numFloatTracks, float* floatTracksOut) const;
-    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const;
-    int pad4;
-    int pad8;
-    int pad10;
-    int pad14;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-};
-
-class hkaLosslessCompressedAnimation : public hkaAnimation
-{
-public:
-    using hkaAnimation::sampleTracks;
-    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const;
-};
-
-// src: PC_PDB_2019 0x141fa2aa0
-void hkaLosslessCompressedAnimation::sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const
-{
-    sampleTracks(time, m_numberOfTransformTracks, transformTracksOut, m_numberOfFloatTracks, floatTracksOut);
-}
-}   // namespace f4m_141fa2aa0
-
 // @f4 0x141fa2ee0
 // hkaLosslessCompressedAnimation::sampleIndividualTransformTracks   hkalosslessanimation.cpp:213
 #pragma push_macro("g_vectorfConstants")
@@ -234,46 +198,6 @@ int32_t hkaLosslessCompressedAnimation_getSizeInBytes(uint8_t* self)
     return (int32_t)(((uint64_t)*(uint32_t*)(self + 0x90) + (((uint64_t)((((*(uint32_t*)(self + 0xd0) + *(uint32_t*)(self + 0xb0)) + *(uint32_t*)(self + 0xa0)) + *(uint32_t*)(self + 0x50)) + *(uint32_t*)(self + 0x40)) + (((uint64_t)(*(uint32_t*)(self + 0xc0) + *(uint32_t*)(self + 0x60)) + (((uint64_t)(*(uint32_t*)(self + 0x80) + *(uint32_t*)(self + 0x70)) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)) + ((uint64_t)*(uint32_t*)(self + 0x90) + (((uint64_t)((((*(uint32_t*)(self + 0xd0) + *(uint32_t*)(self + 0xb0)) + *(uint32_t*)(self + 0xa0)) + *(uint32_t*)(self + 0x50)) + *(uint32_t*)(self + 0x40)) + (((uint64_t)(*(uint32_t*)(self + 0xc0) + *(uint32_t*)(self + 0x60)) + (((uint64_t)(*(uint32_t*)(self + 0x80) + *(uint32_t*)(self + 0x70)) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)));
 }
 }   // namespace f4m_141fa3480
-
-// @f4 0x141fa34c0
-// hkaLosslessCompressedAnimation::getNumOriginalFrames   hkalosslessanimation.cpp:279
-namespace f4m_141fa34d0 {
-struct Record_141fa34d0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    int value;
-};
-int hkaLosslessCompressedAnimation_getNumOriginalFrames(const Record_141fa34d0* record)
-{
-    return record->value;
-}
-}   // namespace f4m_141fa34d0
 
 // @f4 0x141fa34d0
 // hkaLosslessCompressedAnimation::getFrameTransform   hkalosslessanimation.cpp:284

@@ -2,45 +2,6 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 
-// @f4 0x141873390
-// hkaSkeletonMapper::~hkaSkeletonMapper   hkaskeletonmapper.cpp:39
-namespace f4m_1418733a0 {
-// src: PC_PDB_2019 0x1418733a0
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-
-private:
-    unsigned int m_referenceCount;
-};
-
-class hkaSkeletonMapperData
-{
-public:
-    ~hkaSkeletonMapperData();
-};
-
-class hkaSkeletonMapper : public hkReferencedObject
-{
-public:
-    virtual ~hkaSkeletonMapper();
-
-    hkaSkeletonMapperData m_mapping;
-};
-
-hkaSkeletonMapper::~hkaSkeletonMapper()
-{
-}
-}   // namespace f4m_1418733a0
-
 // @f4 0x141874140
 // hkaSkeletonMapper::mapPoseLocalSpace   hkaskeletonmapper.cpp:809
 namespace f4m_141874150 {

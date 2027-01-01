@@ -29,29 +29,36 @@ namespace PathBuilderFlight {
 
 ActionInfo::ActionInfo() : pIdle(0), Translation(NiPoint3::ZERO), fDuration(0.0f), fAverageSpeed(0.0f) {}
 
-ActionPathData::ActionPathData() : EntryDir(NiPoint3::ZERO), EntryPos(NiPoint3::ZERO), ActionDir(NiPoint3::ZERO), ActionEndPos(NiPoint3::ZERO), fEntryDist(0.0f) {}
+ActionPathData::ActionPathData() : EntryDir(NiPoint3::ZERO), EntryPos(NiPoint3::ZERO), ActionDir(NiPoint3::ZERO),
+                               ActionEndPos(NiPoint3::ZERO), fEntryDist(0.0f) {}
 
-bool PathBuilderFlyPath::BuildPath(const BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderFlyPath::BuildPath(const BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                   BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildFlightPath(aspRequest, aspRetSolution);
 }
 
-bool PathBuilderFlyActionPath::BuildPath(const BSTSmartPointer<PathingRequestFlyAction, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderFlyActionPath::BuildPath(const BSTSmartPointer<PathingRequestFlyAction, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildFlightActionPath(aspRequest, aspRetSolution);
 }
 
-bool PathBuilderFlyHoverPath::BuildPath(const BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderFlyHoverPath::BuildPath(const BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                        BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildFlightHoverPath(aspRequest, aspRetSolution);
 }
 
-bool PathBuilderFlyOrbitPath::BuildPath(const BSTSmartPointer<PathingRequestFlyOrbit, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderFlyOrbitPath::BuildPath(const BSTSmartPointer<PathingRequestFlyOrbit, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                        BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildFlightOrbitPath(aspRequest, aspRetSolution);
 }
 
-bool PathBuilderFlyLandPath::BuildPath(const BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderFlyLandPath::BuildPath(const BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                       BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildFlightLandPath(aspRequest, aspRetSolution);
 }
 
-bool PathBuilderFlyTakeOffPath::BuildPath(const BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderFlyTakeOffPath::BuildPath(const BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                          BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildFlightTakeOffPath(aspRequest, aspRetSolution);
 }
 

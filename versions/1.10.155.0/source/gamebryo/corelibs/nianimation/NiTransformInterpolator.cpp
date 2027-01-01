@@ -1,10 +1,22 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nianimation/nitransformdata.h"
 #include "gamebryo/corelibs/nianimation/nitransforminterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+NiTransformInterpolator::NiTransformInterpolator(NiQuatTransform pkData) : m_kTransformValue(pkData) {
+    m_spData = 0;
+    m_usLastTransIdx = 0;
+    m_usLastRotIdx = 0;
+    m_usLastScaleIdx = 0;
+    bPose = false;
+}
 
 bool NiTransformInterpolator::IsTransformValueSupported() const {
     return true;
@@ -21,7 +33,7 @@ unsigned int NiTransformInterpolator::GetKeyCount(unsigned short usChannel) cons
     } else if (usChannel == 1) {
         if (m_spData)
             return m_spData->GetNumRotKeys();
-    } else if (usChannel == 2 &&m_spData)
+    } else if (usChannel == 2 && m_spData)
         return m_spData->GetNumScaleKeys();
     return 0;
 }
@@ -39,6 +51,15 @@ void NiTransformInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTim
         m_spData->GuaranteeKeysAtStartAndEnd(fStartTime, fEndTime);
 }
 
+void NiTransformInterpolator::CopyMembers(NiTransformInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiKeyBasedInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_kTransformValue = m_kTransformValue;
+    pkDest->m_spData = m_spData;
+    pkDest->m_usLastTransIdx = m_usLastTransIdx;
+    pkDest->m_usLastRotIdx = m_usLastRotIdx;
+    pkDest->m_usLastScaleIdx = m_usLastScaleIdx;
+}
+
 namespace CreateNS_NiTransformInterpolator {
 
 NiObject *Create() {
@@ -49,4 +70,18 @@ NiObject *Create() {
 
 void NiTransformInterpolator::LinkObject(NiStream &kStream) {
     NiKeyBasedInterpolator::LinkObject(kStream);
+}
+
+bool NiTransformInterpolator::RegisterStreamables(NiStream &kStream) {
+    if (!NiKeyBasedInterpolator::RegisterStreamables(kStream))
+        return false;
+    if (m_spData)
+        m_spData->RegisterStreamables(kStream);
+    return true;
+}
+
+void NiTransformInterpolator::SaveBinary(NiStream &kStream) {
+    NiKeyBasedInterpolator::SaveBinary(kStream);
+    m_kTransformValue.SaveBinary(kStream);
+    kStream.SaveLinkID(m_spData);
 }

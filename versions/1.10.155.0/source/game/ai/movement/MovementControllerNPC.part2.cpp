@@ -250,48 +250,6 @@ bool MovementControllerNPC::GetSprinting() const {
 }
 }   // namespace f4m_140f28620
 
-// @f4 0x140f28c30
-// MovementControllerNPC::SetAIDriven   movementcontrollernpc.cpp:380
-namespace f4m_140f28c40 {
-typedef uint64_t vfunc_t(...);
-
-class MovementControllerNPC;
-class MovementControllerNPC {
-public:
-    void SetAIDriven();
-};
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-class MemoryContextScope {
-public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
-    ~MemoryContextScope() { etMemContextS = uiPrevious; }
-    uint32_t uiPrevious;
-};
-// src: PC_PDB_2019 0x140f28c40
-void MovementControllerNPC::SetAIDriven()
-{
-    uint8_t *self = (uint8_t *)this;
-    char v2;
-    uint8_t *v4;
-
-    MemoryContextScope ctx0(0x4c);
-    if (self[0x1a1] != (uint8_t)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(self + 0x130) + 0x28)))((self + 0x130));
-        self[0x1a1] = (uint8_t)0x0;
-        v4 = self + 0x128;
-        v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 0x20)))(v4));
-        if (v2 != '\0') {
-            (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 0x10)))(v4);
-            return;
-        }
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 8)))(v4);
-    }
-    return;
-}
-}   // namespace f4m_140f28c40
-
 // @f4 0x140f28cd0
 // MovementControllerNPC::SetControlsDriven   movementcontrollernpc.cpp:388
 namespace f4m_140f28ce0 {
@@ -333,60 +291,6 @@ void MovementControllerNPC::SetControlsDriven()
     return;
 }
 }   // namespace f4m_140f28ce0
-
-// @f4 0x140f28e10
-// MovementControllerNPC::SetFlying   movementcontrollernpc.cpp:337
-namespace f4m_140f28e20 {
-// src: PC_PDB_2019 0x140f28e20 (MovementControllerNPC::SetFlying, Game/AI/Movement/MovementControllerNPC.cpp)
-// Runs in the AI memory context (0x4c). When the flying flag changes and the controller is motion driven, the
-// motion-driven controls are set up again.
-
-// The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS;
-
-// Sets the thread's memory context for a scope.  Reasoned name.
-struct MemoryContextScope
-{
-    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
-    ~MemoryContextScope() { etMemContextS = uiSaved; }
-
-    uint32_t uiSaved;
-};
-
-// src: RTTI (IMovementMotionDrivenControl); slot names from the MovementControllerNPC vtable for this interface
-class IMovementMotionDrivenControl
-{
-public:
-    virtual ~IMovementMotionDrivenControl();
-    virtual void SetAnimationDriven();   // 01
-    virtual void SetMotionDriven();      // 02
-    virtual void Unk03();                // 03
-    virtual bool IsMotionDriven();       // 04  reasoned: true for the motion-driven movement types
-};
-
-// src: PC_PDB_2019 (MovementControllerNPC: MovementControllerAI at 0, interfaces from 0x120)
-class MovementControllerNPC
-{
-public:
-    void SetFlying(bool abFlying);
-
-    char MovementControllerAIBase[0x128];                     // 000 MovementControllerAI + IMovementMessageInterface
-    IMovementMotionDrivenControl MotionDrivenControl;         // 128
-    char OtherInterfaces[0x1a0 - 0x130];
-    bool bFlying;                                             // 1a0
-};
-
-void MovementControllerNPC::SetFlying(bool abFlying)
-{
-    MemoryContextScope scope(0x4c);
-    if (abFlying != bFlying)
-    {
-        bFlying = abFlying;
-        if (MotionDrivenControl.IsMotionDriven())
-            MotionDrivenControl.SetMotionDriven();
-    }
-}
-}   // namespace f4m_140f28e20
 
 // @f4 0x140f29500
 // MovementControllerNPC::LoadGame   movementcontrollernpc.cpp:1274

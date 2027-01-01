@@ -83,43 +83,6 @@ NiBSPNode_141bd05b0* NiBSPNode_CreateClone(NiBSPNode_141bd05b0* source, void* cl
 }
 }   // namespace f4m_141bd05b0
 
-// @f4 0x141bd06e0
-// NiBSPNode::CopyMembers   nibspnode.cpp:87
-namespace f4m_141bd06f0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x140];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
-	unsigned int u14c;
-};
-
-struct Arg1
-{
-	char pad00[0x140];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
-	unsigned int u14c;
-};
-
-void NiNode_CopyMembers();
-
-void NiBSPNode_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiNode_CopyMembers();
-	apArg1->u140 = apThis->u140;
-	apArg1->u144 = apThis->u144;
-	apArg1->u148 = apThis->u148;
-	unsigned int v0 = apThis->u14c;
-	apArg1->u14c = v0;
-}
-}   // namespace f4m_141bd06f0
-
 // @f4 0x141bd0aa0
 // NiBSPNode::UpdateWorldPlane   nibspnode.cpp:26
 namespace f4m_141bd0ab0 {
@@ -198,60 +161,6 @@ PlaneValue model,world;
 };
 void Plane::NiBSPNode_UpdateWorldPlane(){Vector normal=rotation*model.normal;float constant=translation.Dot(normal);world=PlaneValue(normal,constant+scale*model.constant);}
 }   // namespace f4m_141bd0ab0
-
-// @f4 0x141bd0bb0
-// NiBSPNode::NiBSPNode   nibspnode.inl:18
-namespace f4m_141bd0bc0 {
-extern "C" void* DAT_142e19b08;
-extern "C" void NiNode_ctor(void* self, uint32_t flags);
-extern "C" void NiPlane_ctor(void* self);
-extern "C" void NiTArray_SetSize(void* self, uint32_t value);
-
-struct NiBSPNode_141bd0bc0 {
-    void* vtable;
-    uint8_t unk08[0x118];
-    uint8_t unk120[0x16];
-    uint16_t unk136;
-    uint8_t unk138[0x08];
-    uint8_t unk140[0x10];
-    uint8_t unk150[0x08];
-};
-
-extern "C" NiBSPNode_141bd0bc0* NiBSPNode_ctor(NiBSPNode_141bd0bc0* self)
-{
-    NiNode_ctor(self, 0);
-    self->vtable = &DAT_142e19b08;
-    NiPlane_ctor(&self->unk140);
-    NiPlane_ctor(&self->unk150);
-    NiTArray_SetSize(&self->unk120, 2);
-    self->unk136 = 0;
-    return self;
-}
-}   // namespace f4m_141bd0bc0
-
-// @f4 0x141bd0c90
-// NiBSPNode::`scalar deleting destructor'
-namespace f4m_141bd0ca0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiNode_dtor(void*, int);
-
-void* NiBSPNode_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiNode_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bd0ca0
 
 // @f4 0x142aefe60
 // `dynamic initializer for 'NiBSPNode::ms_RTTI''   nibspnode.cpp:22

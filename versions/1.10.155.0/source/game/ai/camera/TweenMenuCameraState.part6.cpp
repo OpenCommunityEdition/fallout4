@@ -191,21 +191,3 @@ void TweenMenuCameraState_141255f40::TweenMenuCameraState_GetRotation(Quat_14125
     *out = r;
 }
 }   // namespace f4m_141255f40
-
-// @f4 0x1412560e0
-// TweenMenuCameraState::ZoomInAndCloseCamera   tweenmenucamerastate.cpp:182
-namespace f4m_1412560f0 {
-extern char* NiPoint2_ZERO;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TweenMenuCameraState_ZoomInAndCloseCamera(char* arg0)
-{
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x54));
-    if (value1 == 0) {
-        char* value2 = NiPoint2_ZERO;
-        *reinterpret_cast<uint32_t*>((arg0 + 0x50)) = 0;
-        *reinterpret_cast<uint8_t*>((arg0 + 0x54)) = 1;
-        *reinterpret_cast<char**>((arg0 + 0x44)) = value2;
-    }
-}
-}   // namespace f4m_1412560f0

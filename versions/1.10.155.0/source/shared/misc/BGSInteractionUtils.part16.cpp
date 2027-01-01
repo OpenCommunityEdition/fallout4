@@ -344,141 +344,6 @@ bool InteractionUtils_GetAllAvailableExitPoints(void* first, void* second, int v
 }
 }   // namespace f4m_14019b2d0
 
-// @f4 0x14019b3d0
-// InteractionUtils::CollectQualifyingSubgraphsForRace   bgsinteractionutils.cpp:1393
-namespace f4m_14019b3e0 {
-struct Record_14019b3e0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int unk10;
-    unsigned int value;
-};
-
-extern unsigned char CollectQualifyingSubgraphsForRaceHelper_f(unsigned int, unsigned int, unsigned char,
-                                  const void*, const void*, const void*);
-
-unsigned char InteractionUtils_CollectQualifyingSubgraphsForRace(const Record_14019b3e0* record, unsigned int argument,
-                          unsigned char option, const void* data,
-                          const void* context, const void* extra)
-{
-    return CollectQualifyingSubgraphsForRaceHelper_f(record->value, argument, option, data, context, extra);
-}
-}   // namespace f4m_14019b3e0
-
-// @f4 0x14019bed0
-// InteractionUtils::GetPassengerMountKeyword   bgsinteractionutils.cpp:1399
-namespace f4m_14019bee0 {
-extern void* DAT_1458d4788;
-
-void* InteractionUtils_GetPassengerMountKeyword()
-{
-    return DAT_1458d4788;
-}
-}   // namespace f4m_14019bee0
-
-// @f4 0x14019bee0
-// InteractionUtils::GetGunnerSeatKeyword   bgsinteractionutils.cpp:1405
-namespace f4m_14019bef0 {
-extern void* DAT_1458d47c0;
-
-void* InteractionUtils_GetGunnerSeatKeyword()
-{
-    return DAT_1458d47c0;
-}
-}   // namespace f4m_14019bef0
-
-// @f4 0x14019bef0
-// InteractionUtils::GetPassengerSeatKeyword   bgsinteractionutils.cpp:1411
-namespace f4m_14019bf00 {
-extern void* DAT_1458d47f8;
-
-void* InteractionUtils_GetPassengerSeatKeyword()
-{
-    return DAT_1458d47f8;
-}
-}   // namespace f4m_14019bf00
-
-// @f4 0x14019bf00
-// InteractionUtils::GetVehicleLinkedRefKeyword   bgsinteractionutils.cpp:1417
-namespace f4m_14019bf10 {
-// A global singleton pointer.
-extern void* DAT_1458d4830;
-
-// Returns the singleton stored at DAT_1458d4830.
-void* InteractionUtils_GetVehicleLinkedRefKeyword()
-{
-    return DAT_1458d4830;
-}
-}   // namespace f4m_14019bf10
-
-// @f4 0x14019bf10
-// InteractionUtils::GetFurnitureAllowExitThroughGeometryKeyword   bgsinteractionutils.cpp:1423
-namespace f4m_14019bf20 {
-extern void* DAT_1458d4868;
-
-void* InteractionUtils_GetFurnitureAllowExitThroughGeometryKeyword()
-{
-    return DAT_1458d4868;
-}
-}   // namespace f4m_14019bf20
-
-// @f4 0x14019bf20
-// InteractionUtils::GetFurnitureAllowEnterThroughGeometryKeyword   bgsinteractionutils.cpp:1429
-namespace f4m_14019bf30 {
-struct UnknownData
-{
-    uint8_t unknown000[0x1a];
-    uint8_t unknown01a;
-};
-
-extern UnknownData* DAT_1458d48a0;
-
-UnknownData* InteractionUtils_GetFurnitureAllowEnterThroughGeometryKeyword()
-{
-    UnknownData* object = DAT_1458d48a0;
-    if (object != NULL && object->unknown01a == 4)
-        return object;
-    return NULL;
-}
-}   // namespace f4m_14019bf30
-
-// @f4 0x14019bf40
-// InteractionUtils::GetCutNavmeshWhenLandedKeyword   bgsinteractionutils.cpp:1435
-namespace f4m_14019bf50 {
-extern void* DAT_1458d48d8;
-
-void* InteractionUtils_GetCutNavmeshWhenLandedKeyword()
-{
-    return DAT_1458d48d8;
-}
-}   // namespace f4m_14019bf50
-
-// @f4 0x14019bf50
-// InteractionUtils::GetStayInFurnitureOnDeathKeyword   bgsinteractionutils.cpp:1441
-namespace f4m_14019bf60 {
-extern char* DAT_1458d4910;
-
-char* InteractionUtils_GetStayInFurnitureOnDeathKeyword()
-{
-	char* pObject = DAT_1458d4910;
-	if (pObject && pObject[0x1a] == 4)
-		return pObject;
-	return 0;
-}
-}   // namespace f4m_14019bf60
-
-// @f4 0x14019bf70
-// InteractionUtils::QUprightAngleCosine   bgsinteractionutils.cpp:1448
-namespace f4m_14019bf80 {
-extern float DAT_1458d4740;
-
-float InteractionUtils_QUprightAngleCosine()
-{
-    return DAT_1458d4740;
-}
-}   // namespace f4m_14019bf80
-
 // @f4 0x14019bf80
 // InteractionUtils::InitSDM   bgsinteractionutils.cpp:1458
 namespace f4m_14019bf90 {
@@ -494,15 +359,6 @@ void InitializeFurnitureAngleAndNames()
     BSFurnitureMarkerUtils_InitSDM();
 }
 }   // namespace f4m_14019bf90
-
-// @f4 0x14019bfc0
-// InteractionUtils::KillSDM   bgsinteractionutils.cpp:1465
-namespace f4m_14019bfd0 {
-// Does nothing (an empty override or callback).
-void InteractionUtils_KillSDM()
-{
-}
-}   // namespace f4m_14019bfd0
 
 // @f4 0x14019bfd0
 // `anonymous namespace'::CalculateUprightAngleCosine   bgsinteractionutils.cpp:107
@@ -960,50 +816,6 @@ unsigned int lambda_13c96be8_op_call(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_14019ced0
 
-// @f4 0x14019dcc0
-// <lambda_9b812512528fbdae2e68967be2e66af1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14019dcd0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9b812512_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14019dcd0
-
-// @f4 0x14019ddd0
-// <lambda_5756ef478879bfc6ce39c9f57bff6b08>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14019dde0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_5756ef47_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14019dde0
-
-// @f4 0x14019ddf0
-// <lambda_5756ef478879bfc6ce39c9f57bff6b08>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14019de00 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5756ef47(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14019de00
-
 // @f4 0x14019e080
 // BSTArray<CollectQualifyingSubgraphsHelperData,BSScrapArrayAllocator>::Add<SubgraphIdentifier const &,BSTSmallArray<BGSKeyword const *,1> const &,unsigned int>   bstarray.inl:653
 namespace f4m_14019e090 {
@@ -1331,32 +1143,6 @@ int BSTArray_ForEach(EntryList_14019f290* list, Visitor_14019f290* visitor)
 }
 }   // namespace f4m_14019f290
 
-// @f4 0x14019f300
-// TESFurniture::ForEachEnabledMarker<`anonymous namespace'::CollectMarkerDataFunctor>   tesfurniture.h:283
-namespace f4m_14019f310 {
-extern uint32_t CollectMarkerDataFunctor_op_call(uint64_t, uint32_t, uint64_t);
-extern uint32_t TESFurniture_GetMarkerEnabled(uint64_t, uint32_t);
-
-void TESFurniture_ForEachEnabledMarker(int64_t argument1,uint64_t argument2)
-{
-  char value1;
-  uint32_t value2 = 1;
-  uint32_t value3 = 0;
-
-  do {
-    if (value3 >= *(uint32_t *)(argument1 + 0x198)) {
-      return;
-    }
-    value1 = TESFurniture_GetMarkerEnabled((uint64_t)(argument1), (uint32_t)(value3));
-    if (value1 != '\0') {
-      value2 = CollectMarkerDataFunctor_op_call((uint64_t)(argument2), (uint32_t)(value3), (uint64_t)((uint64_t)value3 * 0x20 + *(int64_t *)(argument1 + 0x188)));
-    }
-    value3 = value3 + 1;
-  } while (value2 == 1);
-  return;
-}
-}   // namespace f4m_14019f310
-
 // @f4 0x14019ffc0
 // `anonymous namespace'::CollectMarkerDataFunctor::CollectMarkerDataFunctor   bgsinteractionutils.cpp:678
 namespace f4m_14019ffd0 {
@@ -1400,34 +1186,6 @@ Info* CollectMarkerDataFunctor_ctor(Info* self, void* a, void* c, uint32_t d, ui
     return self;
 }
 }   // namespace f4m_14019ffd0
-
-// @f4 0x1401a0060
-// CollectQualifyingIdlesHelperData::CollectQualifyingIdlesHelperData   bgsinteractionutils.cpp:71
-namespace f4m_1401a0070 {
-// src: reasoned name -- constructs an object holding one raw value slot and two
-// intrusive pointer slots, copying the latter from the supplied sources.
-extern "C" void* BSFixedString_ctor(void** destination, void* const* source);
-
-struct SlotObject {
-    void* value;        // +0x00
-    void* firstRef;     // +0x08
-    void* secondRef;    // +0x10
-    void* tag;          // +0x18
-};
-
-extern "C" SlotObject* CollectQualifyingIdlesHelperData_ctor(SlotObject* self, void* tag,
-                                     void* const* firstSource,
-                                     void* const* secondSource,
-                                     void* const* valueSource)
-{
-    void* value = *valueSource;
-    self->value = value;
-    BSFixedString_ctor(&self->firstRef, firstSource);
-    BSFixedString_ctor(&self->secondRef, secondSource);
-    self->tag = tag;
-    return self;
-}
-}   // namespace f4m_1401a0070
 
 // @f4 0x1401a00c0
 // `anonymous namespace'::CollectQualifyingSubgraphsFunctor::CollectQualifyingSubgraphsFunctor   bgsinteractionutils.cpp:128
@@ -1686,42 +1444,6 @@ hkObj* target_1401a11e0(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_1401a11e0
-
-// @f4 0x1401a1230
-// hknpShape::`scalar deleting destructor'
-namespace f4m_1401a1240 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpShape_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1401a1240(hkObj* self, uint32_t flags) {
-    hknpShape_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1401a1240
 
 // @f4 0x1401a1290
 // hknpSphereShape::`scalar deleting destructor'
@@ -2202,55 +1924,6 @@ void init_VehicleLinkedRefKeywordDO_SC()
     atexit_f(destroy_VehicleLinkedRefKeywordDO_SC);
 }
 }   // namespace f4m_1429aec50
-
-// @f4 0x1429aec80
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429aec90 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429aec90
-
-// @f4 0x1429aede0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429aedf0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d4944;
-extern "C" float DAT_1458d4948;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d4944 = v;
-    DAT_1458d4948 = v;
-}
-}   // namespace f4m_1429aedf0
-
-// @f4 0x1429aee10
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429aee20 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d4934;
-extern "C" float DAT_1458d4938;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d4934 = v;
-    DAT_1458d4938 = v;
-}
-}   // namespace f4m_1429aee20
 
 // @f4 0x142b59410
 // `anonymous namespace'::`dynamic atexit destructor for 'CutNavmeshWhenLandedKeywordDO_SC''

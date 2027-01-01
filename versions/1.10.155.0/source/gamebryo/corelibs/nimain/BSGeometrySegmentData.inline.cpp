@@ -11,7 +11,14 @@ class __declspec(dllexport) BSGeometrySegmentData;
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bssystem/bsfixedstring.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -57,3 +64,7 @@ template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::It
 template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>> std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::begin() const;
 template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::end() const;
 template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>> std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::end() const;
+
+#ifdef BETAVERSION
+template unsigned int AddUnique<BSFixedString, BSScrapArrayAllocator>(BSTArray<BSFixedString, BSScrapArrayAllocator> &, BSFixedString const &);
+#endif

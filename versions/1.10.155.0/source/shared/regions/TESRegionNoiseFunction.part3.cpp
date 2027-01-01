@@ -103,45 +103,6 @@ float RegionLatticeNoise(int aiX, int aiY)
 }
 }   // namespace f4m_140293760
 
-// @f4 0x1402937f0
-// TESRegionNoiseFunction::GetValue   tesregionnoisefunction.cpp:68
-namespace f4m_140293800 {
-struct FUN_140293800_Point
-{
-    float x;
-    float y;
-};
-
-struct FUN_140293800_Object;
-void TESRegionNoiseFunction_GetValue(FUN_140293800_Object* object, float x, float y, bool a, bool b);
-
-// Reasoned: point overload of TESRegionNoiseFunction_GetValue.
-struct FUN_140293800_Object
-{
-    void TESRegionNoiseFunction_GetValue_2(const FUN_140293800_Point* point, bool a, bool b);
-};
-
-void FUN_140293800_Object::TESRegionNoiseFunction_GetValue_2(const FUN_140293800_Point* point, bool a, bool b)
-{
-    TESRegionNoiseFunction_GetValue(this, point->x, point->y, a, b);
-}
-}   // namespace f4m_140293800
-
-// @f4 0x140293820
-// TESRegionNoiseFunction::GetValue   tesregionnoisefunction.cpp:81
-namespace f4m_140293830 {
-// src: reasoned — signature derived from the caller argument registers and the callee prologue.
-extern float TESRegionNoiseFunction_GetValue(void* owner, float x, float y, unsigned char flag, char mode);
-
-// Forwards the two floats at the pointed-to address and the two byte flags.  src: reasoned (Q9).
-float TESRegionNoiseFunction_GetValue_3(void* owner, float* params, char flag, char mode)
-{
-    if (!params)
-        return 0.0f;
-    return TESRegionNoiseFunction_GetValue(owner, params[0], params[1], (unsigned char)flag, mode);
-}
-}   // namespace f4m_140293830
-
 // @f4 0x140293860
 // TESRegionNoiseFunction::GetValue   tesregionnoisefunction.cpp:98
 namespace f4m_140293870 {
@@ -380,37 +341,3 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
     return total / static_cast<float>(octaveCount);
 }
 }   // namespace f4m_140293870
-
-// @f4 0x140294420
-// TESRegionNoiseFunction::`scalar deleting destructor'
-namespace f4m_140294430 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c6a440;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* TESRegionNoiseFunction_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c6a440;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140294430

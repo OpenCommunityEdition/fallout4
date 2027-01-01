@@ -1,25 +1,4 @@
 {
-"2": {
-"?DAT_142c5d278@f4m_142af34b0@@3MB": "__real@bf000000",
-"?DAT_142d055b0@f4m_142af34b0@@3MB": "__real@3f758559",
-"?DAT_142d055b4@f4m_142af34b0@@3MB": "__real@3f800a31",
-"?ISQRT_FACTOR_f@f4m_142af34b0@@3MA": "ISQRT_FACTOR",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af3490@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af34b0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT"
-},
-"3": {
-"?DAT_142e29f28@f4m_141c71260@@3DA": "??_7NiPSysEmitterPlanarAngleCtlr@@6B@",
-"?DAT_1438cc980@f4m_141c71260@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c71260@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@f4m_141c71260@@YAPEAXPEAD_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c71260@@YAXPEADPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPSysEmitterPlanarAngleCtlr_CreateObject@f4m_141c71260@@YAPEAUObject@1@XZ": "?CreateObject@NiPSysEmitterPlanarAngleCtlr@@SAPEAVNiObject@@XZ",
-"?NiPSysModifierFloatCtlr_ctor@f4m_141c71260@@YAXPEAUObject@1@@Z": "??0NiPSysModifierFloatCtlr@@IEAA@XZ",
-"?etMemContextS@f4m_141c71260@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "??0ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone@f4m_141c71130@@QEAA@I@Z": "?CreateClone@NiPSysEmitterPlanarAngleCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?DAT_142e29f28@f4m_141c71130@@3PEAXEA": "??_7NiPSysEmitterPlanarAngleCtlr@@6B@",
@@ -28,9 +7,7 @@
 "?MemoryManager_Allocate@f4m_141c71130@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141c71130@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPSysEmitterPlanarAngleCtlr_CreateClone@f4m_141c71130@@YAPEAUNiObject@1@PEAUNiPSysEmitterPlanarAngleCtlr@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysEmitterPlanarAngleCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?NiPSysEmitterPlanarAngleCtlr_GetTargetFloatValue@Object_141c71410@f4m_141c71410@@QEBAXPEAI@Z": "?GetTargetFloatValue@NiPSysEmitterPlanarAngleCtlr@@MEAAXAEAM@Z",
 "?NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType@f4m_141c71370@@YA_NPEAUHost@1@PEAUArg2@1@@Z": "?InterpTargetIsCorrectType@NiPSysEmitterPlanarAngleCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
-"?NiPSysEmitterPlanarAngleCtlr_SetTargetFloatValue@Object_141c71420@f4m_141c71420@@QEAAXM@Z": "?SetTargetFloatValue@NiPSysEmitterPlanarAngleCtlr@@MEAAXM@Z",
 "?NiPSysEmitterPlanarAngleCtlr_ms_RTTI@f4m_142af3470@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysEmitterPlanarAngleCtlr@@2VNiRTTI@@B",
 "?NiPSysModifierFloatCtlr_CopyMembers@f4m_141c71130@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifierFloatCtlr@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiPSysModifierFloatCtlr_ctor@f4m_141c71130@@YAXPEAX@Z": "??0NiPSysModifierFloatCtlr@@IEAA@XZ",

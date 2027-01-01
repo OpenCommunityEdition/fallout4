@@ -628,31 +628,6 @@ void GuardedQueue::BSLight_AddFadeNodeLocked(Request* request)
 }
 }   // namespace f4m_14285b860
 
-// @f4 0x14285b8c0
-// BSLight::RemoveObject   bslight.cpp:487
-namespace f4m_14285b8d0 {
-class Item_14285b8d0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void* Get();  // slot 4
-};
-void BSLight_ParseObjectRemove(void* object, void* value);
-
-// Passes the item's slot-4 value to BSLight_ParseObjectRemove when there is one.
-void BSLight_RemoveObject(void* object, Item_14285b8d0* item)
-{
-    if (item) {
-        void* value = item->Get();
-        if (value) {
-            BSLight_ParseObjectRemove(object, value);
-        }
-    }
-}
-}   // namespace f4m_14285b8d0
-
 // @f4 0x14285b900
 // BSLight::RemoveFadeNode   bslight.cpp:497
 namespace f4m_14285b910 {
@@ -832,30 +807,6 @@ void BSLight_InitSDM(__int64 dummy)
     BSFixedString_dtor((__int64)&temp);
 }
 }   // namespace f4m_14285bb70
-
-// @f4 0x14285bc20
-// BSLight::KillSDM   bslight.cpp:837
-namespace f4m_14285bc30 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-extern RefCounted* BSLight_spFadeNodeListFenceObject;
-
-void BSLight_KillSDM()
-{
-	RefCounted* pObject = BSLight_spFadeNodeListFenceObject;
-	if (pObject)
-	{
-		BSLight_spFadeNodeListFenceObject = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
-			pObject->DeleteThis();
-	}
-}
-}   // namespace f4m_14285bc30
 
 // @f4 0x14285bc50
 // BSLight::SetLight   bslight.cpp:1018
@@ -1625,47 +1576,6 @@ void BSLight_ParseObjectAddRadius(Traversal *traversal, SceneObject *object, voi
 }
 }   // namespace f4m_14285d690
 
-// @f4 0x14285e8e0
-// <lambda_3aef1a357e08cda6a7dd2e48666e977e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14285e8f0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3aef1a35_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14285e8f0
-
-// @f4 0x14285e970
-// <lambda_df1b9a7ff428ee83b12a6429cd85f979>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14285e980 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_df1b9a7f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14285e980
-
-// @f4 0x14285e990
-// <lambda_df1b9a7ff428ee83b12a6429cd85f979>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14285e9a0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_df1b9a7f(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_14285e9a0
-
 // @f4 0x14285eb50
 // FadeNodeListT<NiPointer<BSFadeNode> >::FadeNodeListT<NiPointer<BSFadeNode> >   bslight.h:71
 namespace f4m_14285eb60 {
@@ -2005,26 +1915,6 @@ void FadeNodeListT_DetachFence(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14285f0e0
 
-// @f4 0x14285f180
-// BSShaderManager::GarbageCollectorAdd   bsshadermanager.h:234
-namespace f4m_14285f190 {
-class NiAVObject;
-
-class BSShaderManager
-{
-public:
-    static void GarbageCollectorAdd(NiAVObject* apObject);
-};
-
-extern void (*BSShaderManager_pGarbageCollectorCallback)(NiAVObject*);
-
-// src: PC_PDB_2019 0x14285f190
-void BSShaderManager::GarbageCollectorAdd(NiAVObject* apObject)
-{
-    BSShaderManager_pGarbageCollectorCallback(apObject);
-}
-}   // namespace f4m_14285f190
-
 // @f4 0x14285f1d0
 // BSLight::GetProjection   bslight.h:462
 namespace f4m_14285f1e0 {
@@ -2052,17 +1942,6 @@ uintptr_t BSDFLightShader_QBoxShape(const void* record)
 }
 }   // namespace f4m_14285f2b0
 
-// @f4 0x14285f2c0
-// BSShaderManager::QGarbageCollectorCallbackSet   bsshadermanager.h:251
-namespace f4m_14285f2d0 {
-extern void* BSShaderManager_pGarbageCollectorCallback;
-
-bool BSShaderManager_QGarbageCollectorCallbackSet()
-{
-    return BSShaderManager_pGarbageCollectorCallback != 0;
-}
-}   // namespace f4m_14285f2d0
-
 // @f4 0x14285f2d0
 // BSDFLightShader::QHemisphereShape   bsdflightshader.h:64
 namespace f4m_14285f2e0 {
@@ -2073,30 +1952,6 @@ struct Obj {
 
 void* BSDFLightShader_QHemisphereShape(Obj* self) { return self->m_value; }
 }   // namespace f4m_14285f2e0
-
-// @f4 0x14285f2e0
-// BSLight::QShapeCenter   bslight.h:471
-namespace f4m_14285f2f0 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDwordA0To0AndA4To4AndA8To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[40];
-    dest[1] = src[41];
-    dest[2] = src[42];
-    return dest;
-}
-}   // namespace f4m_14285f2f0
-
-// @f4 0x14285f310
-// BSLight::QShapeScale   bslight.h:474
-namespace f4m_14285f320 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDwordACTo0AndB0To4AndB4To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[43];
-    dest[1] = src[44];
-    dest[2] = src[45];
-    return dest;
-}
-}   // namespace f4m_14285f320
 
 // @f4 0x142b4ca80
 // `dynamic initializer for 'BSLight::spFadeNodeListFenceObject''   bslight.cpp:828

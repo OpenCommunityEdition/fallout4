@@ -1,5 +1,14 @@
+#include "bsanimation/bsanimationgraphevent.h"
+#include "bscore/bstevent.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
+#include "game/interface/menus/bookmenu.h"
 #include "game/interface/menus/bookmenu.local.h"
+#include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "scaleform/gfx/gfx_player.h"
+
+namespace BGSAnimSoundStateManager { bool IsAnimSoundTag(const BSFixedString &, unsigned int); }
+namespace UIUtils { void PlayMenuSound(const char *); }
 
 SettingT<INISettingCollection> fBookPosHeightPercentage("fBookPosHeightPercentage:Interface", 0.5f);
 SettingT<INISettingCollection> fBookPosWidthPercentage("fBookPosWidthPercentage:Interface", 0.5f);
@@ -20,8 +29,30 @@ SettingT<INISettingCollection> fBookMenuLightDimmerVal("fBookMenuLightDimmerVal:
 
 namespace {
 
+LocationRotationInterpolator::LocationRotationInterpolator() {}
+
+void LocationRotationInterpolator::GetRotation(NiQuaternion &arRotation) {
+    arRotation.Slerp(GetPercent(), *Rotations, Rotations[1]);
+}
+
 bool LocationRotationInterpolator::GetFinished() {
     return bFinished;
 }
 
 }  // namespace
+
+void BookMenu::MapCodeObjectFunctions() {
+    MapCodeMethodToASFunction("SetButtonVisibility", 0);
+}
+
+void BookMenu::Call(const Scaleform::GFx::FunctionHandler::Params &arParams) {
+    if (arParams.ArgCount == 3)
+        SetButtonVisibility(arParams.pArgs->GetInt(), arParams.pArgs[1].GetInt(), arParams.pArgs[2].GetInt());
+}
+
+BSEventNotifyControl BookMenu::ProcessEvent(const BSAnimationGraphEvent &arAnimationGraphEvent,
+                                            BSTEventSource<BSAnimationGraphEvent> *apTEventSource) {
+    if (BGSAnimSoundStateManager::IsAnimSoundTag(arAnimationGraphEvent.TagC, arAnimationGraphEvent.PayloadC.QLength()))
+        UIUtils::PlayMenuSound(arAnimationGraphEvent.PayloadC.QString());
+    return Stop;
+}

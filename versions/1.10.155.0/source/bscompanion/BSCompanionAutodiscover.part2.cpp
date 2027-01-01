@@ -47,36 +47,6 @@ extern "C" BSCompanionAutodiscover_141b09d40* BSCompanionAutodiscover_ctor(BSCom
 }
 }   // namespace f4m_141b09d40
 
-// @f4 0x141b09d90
-// BSCompanionAutodiscover::~BSCompanionAutodiscover   bscompanionautodiscover.cpp:42
-namespace f4m_141b09da0 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18_Object k18;
-};
-
-extern unsigned __int64 DAT_145aa46f0;
-extern void* DAT_142e0a538[];
-unsigned __int64 BSThread_dtor(void*);
-
-void BSCompanionAutodiscover_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e0a538;
-	unsigned __int64 r0 = BSThread_dtor(&apThis->k18);
-	unsigned __int64 v0 = r0;
-	DAT_145aa46f0 = 0;
-}
-}   // namespace f4m_141b09da0
-
 // @f4 0x141b09dc0
 // BSCompanionAutodiscover::InitSDM   bscompanionautodiscover.cpp:24
 namespace f4m_141b09dd0 {
@@ -159,68 +129,6 @@ uint64_t BSCompanionAutodiscover_KillSDM()
     return callResult2;
 }
 }   // namespace f4m_141b09e50
-
-// @f4 0x141b09e90
-// BSCompanionAutodiscover::SetIsBusy   bscompanionautodiscover.cpp:148
-namespace f4m_141b09ea0 {
-// src: reasoned; the global at 0x145aa46f0 keeps a flag byte at +0x79
-struct Manager_145aa46f0 {
-    char unk00[0x79];
-    char flag;  // 79
-};
-
-extern Manager_145aa46f0* DAT_145aa46f0;
-
-// src: reasoned; sets the global manager flag byte when the manager exists. Name unknown.
-void BSCompanionAutodiscover_SetIsBusy(char value)
-{
-    Manager_145aa46f0* manager = DAT_145aa46f0;
-    if (manager) {
-        manager->flag = value;
-    }
-}
-}   // namespace f4m_141b09ea0
-
-// @f4 0x141b09eb0
-// BSCompanionAutodiscover::Initialize   bscompanionautodiscover.cpp:46
-namespace f4m_141b09ec0 {
-void* BSCompanionThread_Start(void* thread, void* function, void* context, const char* name);
-void BSCompanionAutodiscover_sRun();
-
-// src: reasoned layout: the discovery object (thread at +0x18, running flag at +0x78)
-struct Discovery_141b09ec0 {
-    char unk00[0x18];
-    char thread[0x60];  // 18
-    bool running;       // 78
-};
-
-// src: a string in the executable ("Auto-discover"); starts the discovery thread. Name unknown.
-void* BSCompanionAutodiscover_Initialize(Discovery_141b09ec0* discovery)
-{
-    discovery->running = true;
-    return BSCompanionThread_Start(discovery->thread, (void*)BSCompanionAutodiscover_sRun, discovery, "Auto-discover");
-}
-}   // namespace f4m_141b09ec0
-
-// @f4 0x141b09ee0
-// BSCompanionAutodiscover::Shutdown   bscompanionautodiscover.cpp:53
-namespace f4m_141b09ef0 {
-void BSCompanionThread_Close(void* thread);
-
-// src: reasoned layout: the discovery object (thread at +0x18, running flag at +0x78)
-struct Discovery_141b09ef0 {
-    char unk00[0x18];
-    char thread[0x60];  // 18
-    bool running;       // 78
-};
-
-// src: reasoned; clears the running flag and stops the discovery thread. Name unknown.
-void BSCompanionAutodiscover_Shutdown(Discovery_141b09ef0* discovery)
-{
-    discovery->running = false;
-    BSCompanionThread_Close(discovery->thread);
-}
-}   // namespace f4m_141b09ef0
 
 // @f4 0x141b09f00
 // BSCompanionAutodiscover::WaitForRequest   bscompanionautodiscover.cpp:60
@@ -481,50 +389,6 @@ void BSCompanionAutodiscover::Run()
     }
 }
 }   // namespace f4m_141b0a150
-
-// @f4 0x141b0a210
-// BSCompanionAutodiscover::sRun   bscompanionautodiscover.cpp:116
-namespace f4m_141b0a220 {
-void BSCompanionAutodiscover_Run();
-
-int BSCompanionAutodiscover_sRun()
-{
-    BSCompanionAutodiscover_Run();
-    return 0;
-}
-}   // namespace f4m_141b0a220
-
-// @f4 0x141b0a310
-// BSCompanionAutodiscover::`scalar deleting destructor'
-namespace f4m_141b0a320 {
-extern "C" void* DAT_142e0a538;
-extern "C" void BSThread_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-extern "C" void* DAT_145aa46f0;
-
-struct BSCompanionAutodiscover_141b0a320 {
-    void* vtable;
-    uint64_t unk08[2];
-    uint64_t unk18;
-};
-
-extern "C" BSCompanionAutodiscover_141b0a320* BSCompanionAutodiscover_scalar_deleting_destructor(BSCompanionAutodiscover_141b0a320* self, uint32_t flags)
-{
-    self->vtable = &DAT_142e0a538;
-    BSThread_dtor(&self->unk18);
-    DAT_145aa46f0 = nullptr;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_141b0a320
 
 // @f4 0x141b0a380
 // BSTSingletonSDMOpStaticBuffer<BSCompanionAutodiscover>::Create   bstsingleton.h:217

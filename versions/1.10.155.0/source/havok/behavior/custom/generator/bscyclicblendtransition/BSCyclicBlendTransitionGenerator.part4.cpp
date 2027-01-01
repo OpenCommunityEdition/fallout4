@@ -289,18 +289,6 @@ void* AllocAndConstruct_141f643b0(void* arg) {
 }
 }   // namespace f4m_141f643b0
 
-// @f4 0x141f643f0
-// BSCyclicBlendTransitionGenerator::getMaxNumChildren   bscyclicblendtransitiongenerator.cpp:247
-namespace f4m_141f64400 {
-void BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
-
-void BSCyclicBlendTransitionGenerator_getMaxNumChildren(void)
-{
-    BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
-    return;
-}
-}   // namespace f4m_141f64400
-
 // @f4 0x141f64400
 // BSCyclicBlendTransitionGenerator::getChildren   bscyclicblendtransitiongenerator.cpp:256
 namespace f4m_141f64410 {
@@ -514,35 +502,6 @@ void BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator_getActiv
     events[3].Collect(usedEvents);
 }
 }   // namespace f4m_141f645f0
-
-// @f4 0x141f64690
-// BSCyclicBlendTransitionGenerator::generate   bscyclicblendtransitiongenerator.cpp:316
-namespace f4m_141f646a0 {
-class BSCyclicBlendTransitionGenerator;
-
-void hkbGeneratorOutputUtils_copyGeneratorOutput(void* node, void* other);
-
-// src: RTTI (slot 23 of BSCyclicBlendTransitionGenerator's vtable); the function's name is not known. Hands the node in
-// the slot and the other node to hkbGeneratorOutputUtils_copyGeneratorOutput when the slot holds a node other than that one.
-void BSCyclicBlendTransitionGenerator_generate(BSCyclicBlendTransitionGenerator* object, void* unused, void* const* slot, void* other)
-{
-    void* node = *slot;
-    if (other != node && node) {
-        hkbGeneratorOutputUtils_copyGeneratorOutput(node, other);
-    }
-}
-}   // namespace f4m_141f646a0
-
-// @f4 0x141f646b0
-// BSCyclicBlendTransitionGenerator::canRecycleOutput   bscyclicblendtransitiongenerator.cpp:329
-namespace f4m_141f646c0 {
-class BSCyclicBlendTransitionGenerator;
-
-bool BSCyclicBlendTransitionGenerator_canRecycleOutput(const BSCyclicBlendTransitionGenerator*)
-{
-    return true;
-}
-}   // namespace f4m_141f646c0
 
 // @f4 0x141f646c0
 // BSCyclicBlendTransitionGenerator::updateSync   bscyclicblendtransitiongenerator.cpp:336

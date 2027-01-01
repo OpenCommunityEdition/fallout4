@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Text_Core.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { class __declspec(dllexport) StringDH; }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) ParagraphFormat; } } }
+namespace Scaleform { class __declspec(dllexport) StringDH; }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) TextFormat; } } }
 namespace Scaleform { class __declspec(dllexport) String; }
+namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) Allocator; } } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -11,13 +13,24 @@ namespace Scaleform { class __declspec(dllexport) String; }
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
+#include "scaleform/render/render_color.h"
 #include "scaleform/render/text/text_core.h"
 #include "scaleform/render/text/text_fontmanager.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void Scaleform::HashSetBase<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::ParagraphFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor>>::Add<Scaleform::Render::Text::ParagraphFormat *>(void *, Scaleform::Render::Text::ParagraphFormat *const &);
 template void Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::Add<Scaleform::Render::Text::TextFormat *>(void *, Scaleform::Render::Text::TextFormat *const &);
+template short Scaleform::Render::Text::FixpToPixels<short>(short);
+template struct Emit<float (*)(float), &Scaleform::Render::Text::FixpToPixels<float>>;
 template Scaleform::Render::Text::ParagraphFormat ** Scaleform::HashSetBase<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::ParagraphFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor>>::Get<Scaleform::Render::Text::ParagraphFormat const *>(Scaleform::Render::Text::ParagraphFormat const *const &);
 template Scaleform::Render::Text::TextFormat ** Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::Get<Scaleform::Render::Text::TextFormat const *>(Scaleform::Render::Text::TextFormat const *const &);
+template struct Emit<float (*)(float), &Scaleform::Render::Text::PixelsToFixp<float>>;
 template void Scaleform::HashSetBase<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::ParagraphFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor>>::Remove<Scaleform::Render::Text::ParagraphFormat *>(Scaleform::Render::Text::ParagraphFormat *const &);
 template void Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::Remove<Scaleform::Render::Text::TextFormat *>(Scaleform::Render::Text::TextFormat *const &);
 template void Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::RemoveAlt<Scaleform::Render::Text::TextFormat *>(Scaleform::Render::Text::TextFormat *const &);
@@ -53,6 +66,8 @@ template Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc>::operator Sca
 template Scaleform::Render::Text::HTMLImageTagDesc * Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc>::operator->() const;
 template Scaleform::Render::Text::TextFormat *& Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::Iterator::operator*() const;
 template void Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::ConstIterator::operator++();
+template struct Emit<unsigned __int64 (Scaleform::Render::Text::ParagraphFormat::HashFunctor::*)(const Scaleform::Render::Text::ParagraphFormat *) const, &Scaleform::Render::Text::ParagraphFormat::HashFunctor::operator()>;
+template struct Emit<unsigned __int64 (Scaleform::Render::Text::TextFormat::HashFunctor::*)(const Scaleform::Render::Text::TextFormat *) const, &Scaleform::Render::Text::TextFormat::HashFunctor::operator()>;
 template void * Scaleform::AllocatorBaseLH<74>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::Iterator Scaleform::HashSetBase<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::Render::Text::TextFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::TextFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::TextFormat::HashFunctor>>::Begin();
 template void Scaleform::HashSetBase<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::Render::Text::ParagraphFormat::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::Text::ParagraphFormat *, 74>, Scaleform::HashsetCachedEntry<Scaleform::Render::Text::ParagraphFormat *, Scaleform::Render::Text::ParagraphFormat::HashFunctor>>::CheckExpand(void *);

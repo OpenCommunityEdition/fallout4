@@ -17,7 +17,8 @@ SettingT<INISettingCollection> fWorkshopMenuItem3DCameraFOV("fWorkshopMenuItem3D
 
 namespace {
 
-HappinessBarData::HappinessBarData() : generatedPower(0), food(0), water(0), beds(0), safety(0), population(0), happiness(0), foodRating(0), waterRating(0), safetyRating(0), happinessTarget(0), bedsRating(0), firstTime(true) {}
+HappinessBarData::HappinessBarData() : generatedPower(0), food(0), water(0), beds(0), safety(0), population(0), happiness(0),
+                                   foodRating(0), waterRating(0), safetyRating(0), happinessTarget(0), bedsRating(0), firstTime(true) {}
 
 void HappinessBarData::Reset() {
     firstTime = true;

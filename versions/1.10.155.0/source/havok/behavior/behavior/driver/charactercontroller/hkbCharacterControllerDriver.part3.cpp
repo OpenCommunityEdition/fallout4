@@ -44,63 +44,6 @@ hkbCharacterControllerDriver::hkbCharacterControllerDriver()
 {}
 }   // namespace f4m_14198bf70
 
-// @f4 0x14198bfd0
-// hkbCharacterControllerDriver::~hkbCharacterControllerDriver   hkbcharactercontrollerdriver.cpp:36
-namespace f4m_14198bfe0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-
-extern unsigned char DAT_142c4a7c0[];
-extern unsigned char DAT_142de2160[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void* hkbCharacterControllerDriver_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142de2160;
-    if (apArg1->m10 != 0)
-    {
-        HkRemoveReference(apArg1->m10);
-    }
-    apArg1->m10 = 0;
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_14198bfe0
-
 // @f4 0x14198c2c0
 // hkbCharacterControllerDriver::postPhysics   hkbcharactercontrollerdriver.cpp:147
 namespace f4m_14198c2d0 {
@@ -213,37 +156,6 @@ void hkbCharacterControllerDriver::postPhysics(float timestep, const hkbContext 
 }
 }   // namespace f4m_14198c2d0
 
-// @f4 0x14198c440
-// hkbCharacterControllerDriver::isIntegratedWithPhysics   hkbcharactercontrollerdriver.cpp:190
-namespace f4m_14198c450 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkbCharacterController
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual bool unknown030();
-};
-
-struct hkbCharacterControllerDriver
-{
-    uint8_t unknown000[0x10];
-    hkbCharacterController* controller;
-};
-
-bool hkbCharacterControllerDriver_isIntegratedWithPhysics(const hkbCharacterControllerDriver* object)
-{
-    hkbCharacterController* controller = object->controller;
-    if (controller != NULL && controller->unknown030())
-        return true;
-    return false;
-}
-}   // namespace f4m_14198c450
-
 // @f4 0x14198c490
 // hkbCharacterControllerDriver::getLinearVelocity   hkbcharactercontrollerdriver.cpp:200
 namespace f4m_14198c4a0 {
@@ -271,49 +183,6 @@ hkVector4f const& hkbCharacterControllerDriver_getLinearVelocity(hkbCharacterCon
     return DAT_143828470;
 }
 }   // namespace f4m_14198c4a0
-
-// @f4 0x14198c4b0
-// hkbCharacterControllerDriver::isSupported   hkbcharactercontrollerdriver.cpp:205
-namespace f4m_14198c4c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x44];
-    unsigned char m44; // +0x44
-};
-
-
-bool hkbCharacterControllerDriver_isSupported(Object* apArg1)
-{
-    return (apArg1->m44 != 0);
-}
-}   // namespace f4m_14198c4c0
-
-// @f4 0x14198c4c0
-// hkbCharacterControllerDriver::getSupportingNormal   hkbcharactercontrollerdriver.cpp:210
-namespace f4m_14198c4d0 {
-// An object whose word at 0x50 is handed out by address.
-struct Word50Holder
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
-    uint64_t unk30; // 030
-    uint64_t unk38; // 038
-    uint64_t unk40; // 040
-    uint64_t unk48; // 048
-    uint64_t unk50; // 050
-};
-
-uint64_t* hkbCharacterControllerDriver_getSupportingNormal(Word50Holder* object)
-{
-    return &object->unk50;
-}
-}   // namespace f4m_14198c4d0
 
 // @f4 0x14198c4d0
 // hkbCharacterControllerDriver::reset   hkbcharactercontrollerdriver.cpp:215

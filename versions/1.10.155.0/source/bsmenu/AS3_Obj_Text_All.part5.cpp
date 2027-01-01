@@ -18094,60 +18094,6 @@ void Handler_1423b8a80::fl_text_TextField_typeSet(void* unused, Message_1423b8a8
 }
 }   // namespace f4m_1423b8a80
 
-// @f4 0x1423b8b40
-// Scaleform::GFx::AS3::Instances::fl_text::TextFormat::underlineGet   as3_obj_text_textformat.cpp:366
-#pragma push_macro("AS3_VALUE_ASSIGN_DECL")
-namespace f4m_1423b8b50 {
-#ifndef AS3_VALUE_ASSIGN_DECL
-#define AS3_VALUE_ASSIGN_DECL
-namespace Scaleform { namespace GFx { namespace AS3 {
-class Value
-{
-public:
-    void Assign_142080fd0(const Value&);
-};
-}}}
-#endif
-struct Binding_1423b8b50
-{
-    unsigned char unknown[0x228];
-    Scaleform::GFx::AS3::Value value;
-};
-
-void fl_text_TextFormat_underlineGet(const Binding_1423b8b50* self, Scaleform::GFx::AS3::Value& result)
-{
-    result.Assign_142080fd0(self->value);
-}
-}   // namespace f4m_1423b8b50
-#pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
-
-// @f4 0x1423b8b60
-// Scaleform::GFx::AS3::Instances::fl_text::TextFormat::underlineSet   as3_obj_text_textformat.cpp:373
-#pragma push_macro("AS3_VALUE_ASSIGN_DECL")
-namespace f4m_1423b8b70 {
-#ifndef AS3_VALUE_ASSIGN_DECL
-#define AS3_VALUE_ASSIGN_DECL
-namespace Scaleform { namespace GFx { namespace AS3 {
-class Value
-{
-public:
-    void Assign_142080fd0(const Value&);
-};
-}}}
-#endif
-struct Binding_1423b8b70
-{
-    unsigned char unknown[0x228];
-    Scaleform::GFx::AS3::Value value;
-};
-
-void fl_text_TextFormat_underlineSet(Binding_1423b8b70* self, void*, const Scaleform::GFx::AS3::Value& source)
-{
-    self->value.Assign_142080fd0(source);
-}
-}   // namespace f4m_1423b8b70
-#pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
-
 // @f4 0x1423b8b70
 // Scaleform::GFx::AS3::Instances::fl_text::TextFormat::urlGet   as3_obj_text_textformat.cpp:380
 namespace f4m_1423b8b80 {
@@ -18285,59 +18231,6 @@ void Instances::fl_text::TextFormat::urlGet(ASString& result) {
         result.AssignNode(url.pNode);
 }
 }   // namespace f4m_1423b8b80
-
-// @f4 0x1423b8bd0
-// Scaleform::GFx::AS3::Instances::fl_text::TextFormat::urlSet   as3_obj_text_textformat.cpp:387
-namespace f4m_1423b8be0 {
-namespace Scaleform {
-namespace GFx {
-
-class ASString;
-
-namespace AS3 {
-
-class Value
-{
-public:
-    void Assign(const Value& other);
-    void Assign(const ASString& text);
-
-    uint64_t unk00, unk08, unk10, unk18;
-};
-
-namespace Instances {
-namespace fl_text {
-
-class TextFormat
-{
-public:
-    void urlSet(const Value& result, const ASString& value);
-
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
-    uint64_t unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8;
-    uint64_t unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
-    uint64_t unk240;
-    Value url;
-};
-
-// src: STRING "url" (property setter of the ActionScript class flash.text.TextFormat)
-void TextFormat::urlSet(const Value&, const ASString& value)
-{
-    url.Assign(value);
-}
-
-}
-}
-}
-}
-}
-}   // namespace f4m_1423b8be0
 
 // @f4 0x1423b8be0
 // Scaleform::GFx::AS3::Instances::fl_text::TextField::useRichTextClipboardGet   as3_obj_text_textfield.cpp:841

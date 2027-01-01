@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathBuilder.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingRequest;
+class __declspec(dllexport) BSPathingSolution;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -12,8 +13,11 @@ class __declspec(dllexport) BSPathingRequest;
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bspathbuilder.h"
+#include "bspathfinding/bspathbuilder.local.h"
+#include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstsmartpointer.h"
@@ -26,6 +30,7 @@ template unsigned int Find<bool, ArrayEqualFunctor<bool, bool>, BSScrapArrayAllo
 template unsigned int Find<bool, BSScrapArrayAllocator, bool>(BSTArray<bool, BSScrapArrayAllocator> const &, bool const &, unsigned int);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> const &)>(void (&)(unsigned int const &, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> const &), bool);
+template AutoRegisterPathBuilderFactory<BSPathingRequest, PathBuilderBSPathingRequest>::AutoRegisterPathBuilderFactory(unsigned int);
 template BSScrapArray<int>::BSScrapArray(unsigned int, unsigned int);
 template BSScrapArray<BSPathBuilder::VirtualNodeSegment>::BSScrapArray(unsigned int, unsigned int);
 template BSScrapArray<bool>::BSScrapArray(unsigned int, unsigned int);
@@ -39,6 +44,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPoint
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>>::BSTScrapHashMap(unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+template AutoRegisterPathBuilderFactory<BSPathingRequest, PathBuilderBSPathingRequest>::~AutoRegisterPathBuilderFactory();
 template BSTArray<BSPathBuilder::VirtualNodeSegment, BSScrapArrayAllocator>::~BSTArray();
 template BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScrapScatterTable();
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>>>>::~BSTHashMapBase();

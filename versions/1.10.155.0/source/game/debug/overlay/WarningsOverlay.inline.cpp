@@ -5,6 +5,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bscore/bstscattertable.h"
 #endif
 
 #ifdef BETAVERSION

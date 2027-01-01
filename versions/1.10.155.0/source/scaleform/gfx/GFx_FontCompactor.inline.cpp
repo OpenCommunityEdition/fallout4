@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include "scaleform/gfx/gfx_fontcompactor.h"
 #include "scaleform/gfx/gfx_pathdatastorage.h"
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_arraypaged.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -73,6 +74,8 @@ template Scaleform::GFx::FontCompactor::KerningPairType & Scaleform::ArrayPagedB
 template Scaleform::GFx::FontCompactor::VertexType & Scaleform::ArrayPagedBase<Scaleform::GFx::FontCompactor::VertexType, 6, 64, Scaleform::AllocatorPagedGH_POD<Scaleform::GFx::FontCompactor::VertexType, 261>>::operator[](unsigned __int64);
 template Scaleform::GFx::FontCompactor::VertexType const & Scaleform::ArrayPagedBase<Scaleform::GFx::FontCompactor::VertexType, 6, 64, Scaleform::AllocatorPagedGH_POD<Scaleform::GFx::FontCompactor::VertexType, 261>>::operator[](unsigned __int64) const;
 template unsigned __int64 Scaleform::FixedSizeHash<unsigned short>::operator()(unsigned short const &) const;
+template struct Emit<unsigned __int64 (Scaleform::GFx::FontCompactor::ContourKeyType::*)(const Scaleform::GFx::FontCompactor::ContourKeyType &) const, &Scaleform::GFx::FontCompactor::ContourKeyType::operator()>;
+template struct Emit<unsigned __int64 (Scaleform::GFx::FontCompactor::GlyphKeyType::*)(const Scaleform::GFx::FontCompactor::GlyphKeyType &) const, &Scaleform::GFx::FontCompactor::GlyphKeyType::operator()>;
 template void * Scaleform::AllocatorBaseGH<261>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template unsigned char & Scaleform::ArrayPagedBase<unsigned char, 12, 256, Scaleform::AllocatorPagedLH_POD<unsigned char, 261>>::At(unsigned __int64);
 template Scaleform::GFx::FontCompactor::ContourType & Scaleform::ArrayPagedBase<Scaleform::GFx::FontCompactor::ContourType, 6, 64, Scaleform::AllocatorPagedGH_POD<Scaleform::GFx::FontCompactor::ContourType, 261>>::At(unsigned __int64);

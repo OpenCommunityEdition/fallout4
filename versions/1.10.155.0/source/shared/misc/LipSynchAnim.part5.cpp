@@ -285,15 +285,6 @@ bool SoundLoader::LipSynchAnim_SaveToFile(const char* name, uint32_t options, bo
 }
 }   // namespace f4m_1401d5ab0
 
-// @f4 0x1401d5b70
-// LipSynchAnim::IsOldVersion   lipsynchanim.cpp:1580
-namespace f4m_1401d5b80 {
-bool LipSynchAnim_IsOldVersion(const void* self)
-{
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x2c) != 0x334d4f54u;
-}
-}   // namespace f4m_1401d5b80
-
 // @f4 0x1401d6470
 // LipSynchAnim::Scatter   lipsynchanim.cpp:1170
 namespace f4m_1401d6480 {
@@ -576,35 +567,6 @@ void LipSynchAnimDB_DBTraits_Create(unsigned __int64 auiArg0, void*, void*, Arg3
 	BSIStream_dtor(&kLocalm28);
 }
 }   // namespace f4m_1401d6a10
-
-// @f4 0x1401d6a40
-// LipSynchAnimDB::DBTraits::Destroy   lipsynchanim.cpp:1901
-namespace f4m_1401d6a50 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void LipSynchAnim_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void LipSynchAnimDB_DBTraits_Destroy(void* apArg1)
-{
-    void* obj = *(void**)apArg1;
-    if (obj != nullptr)
-    {
-        LipSynchAnim_dtor(obj);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, obj, 0);
-        *(void**)apArg1 = nullptr;
-    }
-    else
-    {
-        *(void**)apArg1 = nullptr;
-    }
-}
-}   // namespace f4m_1401d6a50
 
 // @f4 0x1401d6ac0
 // LipSynchAnimDB::DBTraits::IsReleasable   lipsynchanim.cpp:1912
@@ -896,34 +858,6 @@ uint32_t LipSynchAnimDB_Demand_2(const char* filename, SoundResource* resource)
     return LipSynchAnimDB_Demand(&id, resource);
 }
 }   // namespace f4m_1401d7210
-
-// @f4 0x1401d7320
-// LipSynchAnimDB::QLipAudioInterface   lipsynchanim.cpp:2067
-namespace f4m_1401d7330 {
-// src: reasoned name
-
-extern unsigned char LipSynchAnimDB_AudioInterface[];
-
-void* LipSynchAnimDB_QLipAudioInterface()
-{
-    return LipSynchAnimDB_AudioInterface;
-}
-}   // namespace f4m_1401d7330
-
-// @f4 0x1401d7330
-// LIP_SYNC::GetFaceGenPhonemeText   lipsynchanim.cpp:148
-namespace f4m_1401d7340 {
-extern const char* const LIP_SYNC_pFXPhonemeNames[2][43];
-
-// src: rows contain IY through FLAP and FemaleIY through FemaleFLAP.
-const char* GetLipSyncPhonemeName(int voiceSet, int phoneme)
-{
-    const char* name = 0;
-    if (phoneme >= 0 && phoneme <= 42)
-        name = LIP_SYNC_pFXPhonemeNames[voiceSet][phoneme];
-    return name;
-}
-}   // namespace f4m_1401d7340
 
 // @f4 0x1401d7360
 // LipSynchUtility::TranslateFrameFromOldLipToNewMorphs   lipsynchanim.cpp:306
@@ -1804,31 +1738,6 @@ void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_destructor(PolymorphicObj
     return object;
 }
 }   // namespace f4m_1401d9470
-
-// @f4 0x1401d94b0
-// LipSynchAnim::`scalar deleting destructor'
-namespace f4m_1401d94c0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void LipSynchAnim_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* LipSynchAnim_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    LipSynchAnim_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1401d94c0
 
 // @f4 0x1401d9620
 // BSResource::REntryCache<BSResource::EntryCacheTraits<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acq   bsresourceentrycache.h:296

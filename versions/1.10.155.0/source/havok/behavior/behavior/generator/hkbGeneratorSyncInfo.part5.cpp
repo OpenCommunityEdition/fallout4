@@ -51,17 +51,3 @@ hkbGeneratorSyncInfo_ActiveInterval_ctor_2::hkbGeneratorSyncInfo_ActiveInterval_
 {
 }
 }   // namespace f4m_1418bc560
-
-// @f4 0x1418bc560
-// hkbGeneratorSyncInfo::SyncPoint::SyncPoint   hkbgeneratorsyncinfo.h:62
-namespace f4m_1418bc570 {
-// src: PC_PDB_2019 0x1418bc570  hkbGeneratorSyncInfo::SyncPoint::SyncPoint()
-struct hkbGeneratorSyncInfo_SyncPoint_ctor
-{
-    hkbGeneratorSyncInfo_SyncPoint_ctor();
-};
-
-hkbGeneratorSyncInfo_SyncPoint_ctor::hkbGeneratorSyncInfo_SyncPoint_ctor()
-{
-}
-}   // namespace f4m_1418bc570

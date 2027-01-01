@@ -5,6 +5,7 @@ class __declspec(dllexport) NiLookAtController;
 #include "gamebryo/corelibs/nianimation/nilookatcontroller.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiLookAtController>>(NiBinaryStream &, NiTFlags<unsigned short, NiLookAtController> *, unsigned int);

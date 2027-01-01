@@ -2,6 +2,7 @@
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -20,12 +21,45 @@ NiInterpolator *NiSingleInterpController::GetInterpolator(unsigned short usIndex
     return m_spInterpolator;
 }
 
+void NiSingleInterpController::SetInterpolator(NiInterpolator *pkInterpolator, unsigned short usIndex) {
+    m_spInterpolator = pkInterpolator;
+}
+
 const char *NiSingleInterpController::GetInterpolatorID(unsigned short usIndex) {
     return 0;
 }
 
 unsigned short NiSingleInterpController::GetInterpolatorIndex(const char *pcID) const {
     return 0;
+}
+
+bool NiSingleInterpController::TargetIsRequiredType() const {
+    return InterpTargetIsCorrectType(m_pkTarget);
+}
+
+void NiSingleInterpController::GuaranteeTimeRange(float fStartTime, float fEndTime) {
+    if (m_spInterpolator)
+        m_spInterpolator->GuaranteeTimeRange(fStartTime, fEndTime);
+}
+
+void NiSingleInterpController::CopyMembers(NiSingleInterpController *pkDest, NiCloningProcess &kCloning) {
+    NiInterpController::CopyMembers(pkDest, kCloning);
+    if (m_spInterpolator) {
+        NiObject *pCreateSharedClone = m_spInterpolator->CreateSharedClone(kCloning);
+        pkDest->m_spInterpolator = static_cast<NiInterpolator *>(pCreateSharedClone);
+    }
+}
+
+void NiSingleInterpController::ProcessClone(NiCloningProcess &kCloning) {
+    NiTimeController::ProcessClone(kCloning);
+    if (m_spInterpolator)
+        m_spInterpolator->ProcessClone(kCloning);
+}
+
+void NiSingleInterpController::LoadBinary(NiStream &kStream) {
+    NiInterpController::LoadBinary(kStream);
+    NiObject *pResolveLinkID = kStream.ResolveLinkID();
+    m_spInterpolator = static_cast<NiInterpolator *>(pResolveLinkID);
 }
 
 void NiSingleInterpController::LinkObject(NiStream &kStream) {

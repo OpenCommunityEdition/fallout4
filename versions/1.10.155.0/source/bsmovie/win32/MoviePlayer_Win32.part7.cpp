@@ -386,18 +386,6 @@ bool BinkMoviePlayer_142485310::Movie_Update(bool forceContinue, bool skipClear)
 }
 }   // namespace f4m_142485310
 
-// @f4 0x1424854e0
-// Movie::HandleDelete   movieplayer_win32.cpp:968
-namespace f4m_1424854f0 {
-void Close_RAD_3D_image_pow2_f();
-
-void Movie_HandleDelete(void)
-{
-    Close_RAD_3D_image_pow2_f();
-    return;
-}
-}   // namespace f4m_1424854f0
-
 // @f4 0x1424854f0
 // MoviePlayer::Initialize   movieplayer_win32.cpp:1061
 namespace f4m_142485500 {
@@ -412,27 +400,6 @@ void MoviePlayer_Initialize(void* unused, bool enable)
         BinkSetSoundSystem(BinkOpenDirectSound, 0);
 }
 }   // namespace f4m_142485500
-
-// @f4 0x142485510
-// MoviePlayer::Shutdown   movieplayer_win32.cpp:1066
-namespace f4m_142485520 {
-extern unsigned char BSGraphics_gRenderer[];
-extern void* DAT_146593bf0;
-extern void* DAT_146593bf8;
-
-void BSGraphics_Renderer_DestroyShader(void*, void*);
-void BSGraphics_Renderer_DestroyShader_2(void*, void*);
-
-void MoviePlayer_Shutdown()
-{
-    if (DAT_146593bf0 != 0) {
-        BSGraphics_Renderer_DestroyShader(BSGraphics_gRenderer, DAT_146593bf0);
-    }
-    if (DAT_146593bf8 != 0) {
-        BSGraphics_Renderer_DestroyShader_2(BSGraphics_gRenderer, DAT_146593bf8);
-    }
-}
-}   // namespace f4m_142485520
 
 // @f4 0x142485560
 // MoviePlayer::GetPlayingSequence   movieplayer_win32.cpp:1101
@@ -456,19 +423,6 @@ extern "C" bool MoviePlayer_GetPlayingSequence(FUN_142485570_Struct* self)
     return exitCode == 0x103;
 }
 }   // namespace f4m_142485570
-
-// @f4 0x1424855a0
-// MoviePlayer::PlaySequenceThread   movieplayer_win32.cpp:1076
-namespace f4m_1424855b0 {
-extern void *pMoviePlayer;
-void MoviePlayer_PlaySequence(void *manager, void *object);
-
-int MoviePlayer_PlaySequenceThread(void *object)
-{
-    MoviePlayer_PlaySequence(pMoviePlayer, object);
-    return 0;
-}
-}   // namespace f4m_1424855b0
 
 // @f4 0x1424855c0
 // MoviePlayer::StartSequence   movieplayer_win32.cpp:1083
@@ -524,35 +478,6 @@ void MoviePlayer::StartSequence(char const* apString, bool abLetterBoxed, int ai
     ((unsigned long (__stdcall*)(void*, unsigned long))imp_WaitForSingleObject)(player->OpenBinkSema, 0xFFFFFFFF);
 }
 }   // namespace f4m_1424855d0
-
-// @f4 0x142485660
-// MoviePlayer::WaitForSequenceToEnd   movieplayer_win32.cpp:1113
-namespace f4m_142485670 {
-extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
-
-struct FUN_142485670_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* handle;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
-};
-
-extern "C" void MoviePlayer_WaitForSequenceToEnd(FUN_142485670_Struct* self)
-{
-    void* handle = self->handle;
-    if (handle != nullptr) {
-        self->unk40 = 1;
-        WaitForSingleObject(handle, 0xFFFFFFFF);
-        self->handle = nullptr;
-        self->unk40 = 0;
-    }
-}
-}   // namespace f4m_142485670
 
 // @f4 0x1424856a0
 // MoviePlayer::SetSequenceThreadPriority   movieplayer_win32.cpp:1126
@@ -674,25 +599,6 @@ extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(Cls_1424857d0* self, voi
     reinterpret_cast<uint32_t(*)(void*)>(__imp_ResumeThread)(self->thread);
 }
 }   // namespace f4m_1424857d0
-
-// @f4 0x142485980
-// `anonymous namespace'::CreateShaders   movieplayer_win32.cpp:87
-namespace f4m_142485990 {
-extern unsigned char MoviePlayer_v[];
-extern unsigned char MoviePlayer_p[];
-extern unsigned char BSGraphics_gRenderer[];
-extern void* DAT_146593bf0;
-extern void* DAT_146593bf8;
-
-void* BSGraphics_Renderer_CreateVertexShaderFromBuffer(void*, void*, uint32_t, int, uint64_t, int64_t, int64_t);
-void* BSGraphics_Renderer_CreatePixelShaderFromBuffer(void*, void*, uint32_t, int, int64_t, int64_t);
-
-void CreateShaders_f()
-{
-    DAT_146593bf0 = BSGraphics_Renderer_CreateVertexShaderFromBuffer(BSGraphics_gRenderer, MoviePlayer_v, 636, 0, 0xc0300000000fffull, 0, 0);
-    DAT_146593bf8 = BSGraphics_Renderer_CreatePixelShaderFromBuffer(BSGraphics_gRenderer, MoviePlayer_p, 696, 0, 0, 0);
-}
-}   // namespace f4m_142485990
 
 // @f4 0x142485a00
 // Round_up_to_next_2_power   movieplayer_win32.cpp:136

@@ -1,6 +1,10 @@
 #include "bsmain/setting.h"
 #include "bsmain/setting.local.h"
 
+bool Setting::IsPrefSetting() {
+    return false;
+}
+
 namespace SettingHandlerMap { namespace {
 
 RemoveAtFunctor::RemoveAtFunctor(void (*apFn)(const Setting &)) : pFn(apFn) {}

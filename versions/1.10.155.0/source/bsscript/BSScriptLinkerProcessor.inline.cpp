@@ -21,6 +21,7 @@ namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 #include "bscore/bstscrapset.h"
 #include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptbytecode.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptlinkerprocessor.h"

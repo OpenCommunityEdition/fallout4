@@ -2,24 +2,31 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) hkIntVector;
+struct __declspec(dllexport) hkGeometryProcessing;
 #endif
 
+#include <xmmintrin.h>
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/tree/hksortedtree.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/internal/geometryprocessing/hkgeometryprocessing.h"
 #include "havok/common/internal/geometryprocessing/hkgeometryprocessing.local.h"
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/common/base/math/vector/hkintvector.h"
-#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h"
 #include "havok/common/internal/geometryprocessing/topology/hkgptopology.h"
 #include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h"
@@ -27,7 +34,6 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/math/vector/hkfourtransposedpointsf.h"
-#include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -37,6 +43,16 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+hkSimdFloat32 (*phkVector4UtilInternal_surfaceArea)(const hkAabb &) = &hkVector4UtilInternal::surfaceArea;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
+float (*phkMath_clamp_float_int_int)(float, int, int) = &hkMath::clamp<float, int, int>;
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template unsigned int hkVector4fComparison::anyIsSet<1>() const;
 template void hkArray<hkVector4f, hkContainerHeapAllocator>::append<hkVector4f>(hkArrayBase<hkVector4f> const &);
 template void hkArrayUtil::construct<hkGeometryProcessing::SurfaceSampler::Element>(hkGeometryProcessing::SurfaceSampler::Element *, int, hkTrait::TraitBool<1>);
@@ -46,18 +62,10 @@ template void hkArrayUtil::destruct<hkGeometryProcessing::SurfaceSampler::Elemen
 template void hkArrayUtil::destruct<hkGeometryProcessingInternals::HashedEdgeValue>(hkGeometryProcessingInternals::HashedEdgeValue *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkSortedTree<hkGeometryProcessingInternals::ClusterQueueNode, hkSortedTreeBase::CompareValues, int, 16>::Node>(hkSortedTree<hkGeometryProcessingInternals::ClusterQueueNode, hkSortedTreeBase::CompareValues, int, 16>::Node *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkgpIndexedMesh::SetInfos>(hkgpIndexedMesh::SetInfos *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>>(hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkArray<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator>>(hkArray<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
-__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
-float (*phkMath_clamp_float_int_int)(float, int, int) = &hkMath::clamp<float, int, int>;
-int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
-template void hkArrayUtil::destruct<hkArray<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator>>(hkArray<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template hkIntVector const & hkIntVector::getConstant<1>();
 template unsigned __int64 * hkAllocateStack<unsigned __int64>(int, char const *);
 template void hkDeallocateStack<unsigned __int64>(unsigned __int64 *, int);

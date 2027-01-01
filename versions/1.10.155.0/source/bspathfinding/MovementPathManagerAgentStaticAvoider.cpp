@@ -1,5 +1,9 @@
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementstaticavoider.h"
+#include "bspathfinding/movementpathmanageragentstaticavoider.h"
+#include "bssystem/bsfixedstring.h"
 
 namespace {
 
@@ -16,3 +20,33 @@ SettingT<INISettingCollection> fDefaultStaticAvoidNodeRadiusSC("fDefaultStaticAv
 IMovementSetStaticAvoider::~IMovementSetStaticAvoider() {}
 
 IMovementQueryStaticAvoider::~IMovementQueryStaticAvoider() {}
+
+const BSFixedString &MovementPathManagerAgentStaticAvoider::GetAgentType() const {
+    static BSFixedString typeString("Static Avoider");
+    return typeString;
+}
+
+const BSFixedString &MovementPathManagerAgentStaticAvoider::QClassAgentType() {
+    static BSFixedString typeString("Static Avoider");
+    return typeString;
+}
+
+unsigned char MovementPathManagerAgentStaticAvoider::GetAgentSaveType() const {
+    return 18;
+}
+
+unsigned char MovementPathManagerAgentStaticAvoider::QClassAgentSaveType() {
+    return 18;
+}
+
+void MovementPathManagerAgentStaticAvoider::UnregisterWithController() {
+    if (pRegisterInterface) {
+        pRegisterInterface->UnregisterInterface(IMovementQueryStaticAvoider::TypeString);
+        pRegisterInterface->UnregisterInterface(IMovementSetStaticAvoider::TypeString);
+        pRegisterInterface = 0;
+    }
+}
+
+void MovementPathManagerAgentStaticAvoider::Init(BSPathingStreamRead &arPathingStreamRead) {
+    ResetErrorTracker();
+}

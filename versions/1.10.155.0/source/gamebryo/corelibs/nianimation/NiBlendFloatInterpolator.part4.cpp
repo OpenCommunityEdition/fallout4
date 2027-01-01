@@ -5,27 +5,6 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x141c251a0
-// NiBlendFloatInterpolator::CopyMembers   niblendfloatinterpolator.cpp:145
-namespace f4m_141c251b0 {
-// The helper initializes the destination object before its slot is copied.  src: reasoned name from call graph
-extern "C" void NiBlendInterpolator_CopyMembers(void* destination, void* source);
-
-// Both arguments point at objects carrying a 32-bit slot at offset 0x48.
-struct SlotHolder {
-    char before[0x48];
-    int slot;
-};
-
-// Copies the slot from the source object into the destination object.
-int NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* destination) {
-    NiBlendInterpolator_CopyMembers(source, destination);
-    int value = source->slot;
-    destination->slot = value;
-    return value;
-}
-}   // namespace f4m_141c251b0
-
 // @f4 0x141c251d0
 // NiBlendFloatInterpolator::LoadBinary   niblendfloatinterpolator.cpp:158
 namespace f4m_141c251e0 {
@@ -201,75 +180,6 @@ void NiBlendFloatInterpolator::NiBlendFloatInterpolator_SaveBinary(NiStream& str
     stream.ostr->Write(&value, sizeof(value));
 }
 }   // namespace f4m_141c25250
-
-// @f4 0x141c254a0
-// NiBlendFloatInterpolator::InterpolatorIsCorrectType   niblendfloatinterpolator.cpp:43
-namespace f4m_141c254b0 {
-// NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class Inner_141c254b0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();  // 178
-};
-
-struct Object_141c254b0 {
-    uint64_t unk00;  // 00
-
-    void NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner_141c254b0* a_object);
-};
-
-void Object_141c254b0::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner_141c254b0* a_object)
-{
-    a_object->Unk2F();
-}
-}   // namespace f4m_141c254b0
 
 // @f4 0x142af0c00
 // `dynamic initializer for 'NiBlendFloatInterpolator::ms_RTTI''   niblendfloatinterpolator.cpp:21

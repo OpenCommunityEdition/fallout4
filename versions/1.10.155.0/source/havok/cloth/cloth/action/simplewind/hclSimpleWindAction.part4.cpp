@@ -136,64 +136,6 @@ __m128 hkMath_sin(float input)
 
 }   // namespace f4m_141e24b00
 
-// @f4 0x141e24d20
-// hclSimpleWindAction::step   hclsimplewindaction.cpp:32
-namespace f4m_141e24d30 {
-// An object with a float accumulator at +0x40.
-struct Accumulator_141e24d30
-{
-	void* m_unk00;   // 00
-	void* m_unk08;   // 08
-	void* m_unk10;   // 10
-	void* m_unk18;   // 18
-	void* m_unk20;   // 20
-	void* m_unk28;   // 28
-	void* m_unk30;   // 30
-	void* m_unk38;   // 38
-	float m_value;   // 40
-
-	void hclSimpleWindAction_step(float a_delta);
-	void hclSimpleWindAction_updateAirVelocity();
-};
-
-// Adds to the accumulator, then lets hclSimpleWindAction_updateAirVelocity act on the new value.
-void Accumulator_141e24d30::hclSimpleWindAction_step(float a_delta)
-{
-	m_value += a_delta;
-	hclSimpleWindAction_updateAirVelocity();
-}
-}   // namespace f4m_141e24d30
-
-// @f4 0x141e24d40
-// hclSimpleWindAction::getCurrentAirVelocity   hclsimplewindaction.cpp:47
-namespace f4m_141e24d50 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    char unk30;
-};
-
-void* hclSimpleWindAction_getCurrentAirVelocity(C* self)
-{
-    return &self->unk30;
-}
-}   // namespace f4m_141e24d50
-
-// @f4 0x141e24ed0
-// hclSimpleWindAction::getSpuDispatchId   hclsimplewindaction.cpp:52
-namespace f4m_141e24ee0 {
-class hclBSClothParameterizedWindAction;
-
-unsigned int hclSimpleWindAction_getSpuDispatchId(const hclBSClothParameterizedWindAction*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141e24ee0
-
 // @f4 0x141e24ee0
 // hclSimpleWindAction::_updateAirVelocity   hclsimplewindaction.cpp:39
 namespace f4m_141e24ef0 {

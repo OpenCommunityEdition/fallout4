@@ -29,26 +29,6 @@ extern "C" BSNavmeshInfoMap_142514040* BSNavmeshInfoMap_ctor(BSNavmeshInfoMap_14
 }
 }   // namespace f4m_142514040
 
-// @f4 0x142514080
-// BSNavmeshInfoMap::~BSNavmeshInfoMap   bsnavmeshinfomap.cpp:35
-namespace f4m_142514090 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern unsigned __int64 DAT_145a05f90;
-extern void* DAT_143030da8[];
-
-void BSNavmeshInfoMap_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_143030da8;
-	DAT_145a05f90 = 0;
-}
-}   // namespace f4m_142514090
-
 // @f4 0x142514790
 // BSNavmeshInfoMap::FindPreferredConnectedNavmeshInfosFromPoint   bsnavmeshinfomap.cpp:215
 namespace f4m_1425147a0 {
@@ -89,61 +69,6 @@ void BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(NavMeshInfoMap
 }
 }   // namespace f4m_1425147a0
 
-// @f4 0x142514820
-// AddUnique<BSNavmeshInfo const *,BSScrapArrayAllocator>   bstarrayalg.h:351
-namespace f4m_142514830 {
-// The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    void* scrapHeap;      // 0x00
-    void* items;          // 0x08
-    uint32_t capacity;    // 0x10
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapArrayAllocatorFunctor;
-
-// One script functor the array keeps.  src: reasoned name
-class ScriptFunctor;
-
-// The array of script functors whose storage comes from a scrap heap.  src: reasoned name
-class FunctorArray : public BSScrapArrayAllocator {
-public:
-    BSTArrayBase base;    // 0x18
-
-    inline uint32_t Find(ScriptFunctor* const& entry) const
-    {
-        uint32_t found = UINT32_MAX;
-        for (uint32_t index = 0; index < base.size && found == UINT32_MAX; ++index)
-        {
-            if (static_cast<ScriptFunctor**>(items)[index] == entry)
-                found = index;
-        }
-        return found;
-    }
-
-    inline uint32_t Append(ScriptFunctor* const& entry)
-    {
-        ScrapArrayAllocatorFunctor allocator(this);
-        uint32_t index = base.AddUninitialized(allocator, capacity, sizeof(ScriptFunctor*));
-        if (index != UINT32_MAX)
-        {
-            ScriptFunctor** slot = static_cast<ScriptFunctor**>(items) + index;
-            if (slot)
-                *slot = entry;
-        }
-        return index;
-    }
-};
-
-uint32_t AddUnique_f(FunctorArray* array, ScriptFunctor* const& entry)
-{
-    uint32_t found = array->Find(entry);
-    if (found == UINT32_MAX)
-        found = array->Append(entry);
-    return found;
-}
-}   // namespace f4m_142514830
-
 // @f4 0x142514960
 // BSScrapList<BSNavmeshInfo const *>::~BSScrapList<BSNavmeshInfo const *>
 namespace f4m_142514970 {
@@ -168,33 +93,6 @@ extern "C" void BSScrapList_dtor(void* self)
     }
 }
 }   // namespace f4m_142514970
-
-// @f4 0x142514a60
-// BSNavmeshInfoMap::`scalar deleting destructor'
-namespace f4m_142514a70 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-extern char DAT_143030da8[];
-extern char* DAT_145a05f90;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSNavmeshInfoMap_scalar_deleting_destructor(char* arg0, uint8_t arg1)
-{
-    *reinterpret_cast<char**>(arg0) = DAT_143030da8;
-    DAT_145a05f90 = 0;
-    if ((arg1 & 1) != 0) {
-        int value1 = DAT_1438cce00;
-        if (value1 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(arg0, false);
-    }
-    return arg0;
-}
-}   // namespace f4m_142514a70
 
 // @f4 0x142514ac0
 // `anonymous namespace'::FindPreferredConnectedNavmeshInfosWithinRadiusVisitor::`scalar deleting destructor'
@@ -310,16 +208,6 @@ bool BSTList_AddBack(ListNode** slot, void* const* value)
     return false;
 }
 }   // namespace f4m_142514ba0
-
-// @f4 0x142514f70
-// `anonymous namespace'::FindPreferredConnectedNavmeshInfosWithinRadiusVisitor::TraverseDoor   bsnavmeshinfomap.cpp:193
-namespace f4m_142514f80 {
-// Returns a null value for this interface slot.
-int FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraverseDoor()
-{
-    return 0;
-}
-}   // namespace f4m_142514f80
 
 // @f4 0x142514f80
 // `anonymous namespace'::FindPreferredConnectedNavmeshInfosWithinRadiusVisitor::TraversePortal   bsnavmeshinfomap.cpp:173

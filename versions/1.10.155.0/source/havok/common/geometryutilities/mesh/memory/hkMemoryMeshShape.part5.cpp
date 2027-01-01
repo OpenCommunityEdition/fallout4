@@ -28,21 +28,6 @@ Object* hkMemoryMeshShape_ctor(Object* apThis)
 }
 }   // namespace f4m_141f5c0c0
 
-// @f4 0x141f5c200
-// hkMemoryMeshShape::getNumSections   hkmemorymeshshape.cpp:93
-namespace f4m_141f5c210 {
-// src: PC_PDB_2019 0x141f5c210
-class hkMemoryMeshShape {
-public:
-    virtual int getNumSections() const;
-};
-
-int hkMemoryMeshShape::getNumSections() const
-{
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x18);
-}
-}   // namespace f4m_141f5c210
-
 // @f4 0x141f5c3d0
 // hkMemoryMeshShape::unlockSection   hkmemorymeshshape.cpp:130
 namespace f4m_141f5c3e0 {
@@ -368,22 +353,3 @@ void* hkMemoryMeshShape::getMesh() const
     return (void*)((uintptr_t)m_mesh & ~(uintptr_t)1);
 }
 }   // namespace f4m_141f5ccd0
-
-// @f4 0x141f5ccf0
-// hkMemoryMeshShape::setName   hkmemorymeshshape.h:99
-namespace f4m_141f5cd00 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-void hkStringPtr_op_assign(void*);
-
-void hkMemoryMeshShape_setName(Object* apArg1)
-{
-    hkStringPtr_op_assign(&apArg1->m40);
-}
-}   // namespace f4m_141f5cd00

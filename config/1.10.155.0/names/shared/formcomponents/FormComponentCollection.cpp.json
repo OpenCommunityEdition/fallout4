@@ -36,7 +36,6 @@
 "??_R0?AVTESValueForm@f4m_1401474c0@@@8": "??_R0?AVTESValueForm@@@8",
 "??_R0?AVTESWeightForm@f4m_1401474c0@@@8": "??_R0?AVTESWeightForm@@@8",
 "?CopyAndRelink@ComponentSlotSet@f4m_140147b40@@QEAAXPEAU12@@Z": "?CopyAllComponents@FormComponentCollection@@QEAAXPEAV1@@Z",
-"?FormComponentCollection_InitAllComponents@f4m_140147bd0@@YAXPEBURecordGroups@1@PEAURecordVisitor@1@@Z": "?InitAllComponents@FormComponentCollection@@QEAAXPEAVTESForm@@@Z",
 "?FormComponentCollection_InitFormComponentArray@f4m_1401474c0@@YAXPEAUFormComponents@1@PEAVTESForm@1@@Z": "?InitFormComponentArray@FormComponentCollection@@QEAAXPEAVTESForm@@@Z",
 "?TESForm_GetFormComponent@f4m_1401474c0@@YAPEAXPEAVTESForm@1@I@Z": "?GetFormComponent@TESForm@@AEAAPEAVBaseFormComponent@@I@Z",
 "FormComponentCollection_ClearDataAllComponents": "?ClearDataAllComponents@FormComponentCollection@@QEAAXXZ",

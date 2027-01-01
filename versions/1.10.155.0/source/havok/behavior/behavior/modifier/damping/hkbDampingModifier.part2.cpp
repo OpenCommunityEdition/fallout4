@@ -426,18 +426,6 @@ void hkbDampingModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141eceb40
 
-// @f4 0x141eceb80
-// hkbDampingModifier::modify   hkbdampingmodifier.cpp:86
-namespace f4m_141eceb90 {
-void hkbDampingModifierUtils_modifyInternal();
-
-void hkbDampingModifier_modify(void)
-{
-    hkbDampingModifierUtils_modifyInternal();
-    return;
-}
-}   // namespace f4m_141eceb90
-
 // @f4 0x141eceb90
 // hkbDampingModifier::hkbDampingModifier   hkbdampingmodifier.cpp:54
 namespace f4m_141eceba0 {

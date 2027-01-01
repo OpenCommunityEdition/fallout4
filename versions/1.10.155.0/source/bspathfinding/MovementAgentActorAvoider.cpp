@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/movementagentactoravoider.local.h"
 
 namespace {
 
@@ -16,3 +17,11 @@ SettingT<INISettingCollection> fMaxTimeBlockedByActorsSC("fMaxTimeBlockedByActor
 
 SettingT<INISettingCollection> fAvoidNodeRadiusAddSC("fAvoidNodeRadiusAdd:Pathfinding", 11.0f);
 SettingT<INISettingCollection> fAvoidNodeCostSC("fAvoidNodeCost:Pathfinding", 24.0f);
+
+namespace {
+
+bool FindAvoidInfoByNumericID(const AvoidActorInfo &arInfo, unsigned int auiActorID) {
+    return arInfo.iActorID == auiActorID;
+}
+
+}  // namespace

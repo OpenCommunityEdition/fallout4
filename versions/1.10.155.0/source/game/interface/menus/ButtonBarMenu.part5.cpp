@@ -7,36 +7,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x140b04c60
-// nsButtonBarMenu::ShowMenu   buttonbarmenu.cpp:33
-namespace f4m_140b04c70 {
-extern void* DAT_1458d0ac8;
-
-void* InterfaceStrings_QButtonBarMenu();
-void UIMessageQueue_AddMessage(void*, void*, int);
-
-void nsButtonBarMenu_ShowMenu()
-{
-    void* value = DAT_1458d0ac8;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QButtonBarMenu(), 1);
-}
-}   // namespace f4m_140b04c70
-
-// @f4 0x140b04c90
-// nsButtonBarMenu::HideMenu   buttonbarmenu.cpp:38
-namespace f4m_140b04ca0 {
-extern void* DAT_1458d0ac8;
-
-void* InterfaceStrings_QButtonBarMenu();
-void UIMessageQueue_AddMessage(void*, void*, int);
-
-void nsButtonBarMenu_HideMenu()
-{
-    void* value = DAT_1458d0ac8;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QButtonBarMenu(), 3);
-}
-}   // namespace f4m_140b04ca0
-
 // @f4 0x140b04cc0
 // nsButtonBarMenu::SetButtonHintData   buttonbarmenu.cpp:43
 namespace f4m_140b04cd0 {
@@ -195,146 +165,6 @@ char* ButtonHintData_ctor(char* arg0)
 }
 }   // namespace f4m_140b04e20
 
-// @f4 0x140b04fa0
-// ButtonHintData::ImportValues   buttonbarmenu.cpp:283
-namespace f4m_140b04fb0 {
-struct ButtonInfo_140b04fb0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* text;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint8_t unk90;
-    uint8_t buttonDisabled;
-    uint8_t secondaryDisabled;
-    uint8_t buttonVisible;
-    uint8_t buttonFlashing;
-};
-
-void BSFixedStringCS_op_assign(void** dest, void** source);
-const char* BSFixedStringCS_QString(void** text);
-void BSGFxObject_SetMemberString(ButtonInfo_140b04fb0* info, const char* name, const char* value);
-void BSGFxObject_SetMemberBool(ButtonInfo_140b04fb0* info, const char* name, uint8_t value);
-
-void ButtonHintData_ImportValues(ButtonInfo_140b04fb0* dest, ButtonInfo_140b04fb0* source)
-{
-    BSFixedStringCS_op_assign(&dest->text, &source->text);
-    BSGFxObject_SetMemberString(dest, "ButtonText", BSFixedStringCS_QString(&dest->text));
-    dest->buttonDisabled = source->buttonDisabled;
-    BSGFxObject_SetMemberBool(dest, "ButtonDisabled", dest->buttonDisabled);
-    dest->secondaryDisabled = source->secondaryDisabled;
-    BSGFxObject_SetMemberBool(dest, "SecondaryButtonDisabled", dest->secondaryDisabled);
-    dest->buttonVisible = source->buttonVisible;
-    BSGFxObject_SetMemberBool(dest, "ButtonVisible", dest->buttonVisible);
-    dest->buttonFlashing = source->buttonFlashing;
-    BSGFxObject_SetMemberBool(dest, "ButtonFlashing", dest->buttonFlashing);
-}
-}   // namespace f4m_140b04fb0
-
-// @f4 0x140b05070
-// ButtonHintData::SetButtonText   buttonbarmenu.cpp:292
-namespace f4m_140b05080 {
-struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x40];
-	Member40_Object k40;
-};
-
-extern char DAT_142d1ad68[];
-unsigned __int64 BSFixedStringCS_op_assign(void*);
-unsigned __int64 BSFixedStringCS_QString(void*);
-void BSGFxObject_SetMemberString(Object*, void*, unsigned __int64);
-
-void ButtonHintData_SetButtonText(Object* apThis)
-{
-	unsigned __int64 r0 = BSFixedStringCS_op_assign(&apThis->k40);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSFixedStringCS_QString(&apThis->k40);
-	BSGFxObject_SetMemberString(apThis, DAT_142d1ad68, r1);
-}
-}   // namespace f4m_140b05080
-
-// @f4 0x140b050c0
-// ButtonHintData::SetButtonDisabled   buttonbarmenu.cpp:298
-namespace f4m_140b050d0 {
-void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonHintData_SetButtonDisabled(char* p0, uint8_t p1)
-{
-    *reinterpret_cast<uint8_t*>((p0 + 0x91)) = p1;
-    BSGFxObject_SetMemberBool(p0, "ButtonDisabled", p1);
-}
-}   // namespace f4m_140b050d0
-
-// @f4 0x140b050e0
-// ButtonHintData::SetSecondaryButtonDisabled   buttonbarmenu.cpp:304
-namespace f4m_140b050f0 {
-void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonHintData_SetSecondaryButtonDisabled(char* p0, uint8_t p1)
-{
-    *reinterpret_cast<uint8_t*>((p0 + 0x92)) = p1;
-    BSGFxObject_SetMemberBool(p0, "SecondaryButtonDisabled", p1);
-}
-}   // namespace f4m_140b050f0
-
-// @f4 0x140b05100
-// ButtonHintData::SetButtonVisible   buttonbarmenu.cpp:310
-namespace f4m_140b05110 {
-void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonHintData_SetButtonVisible(char* p0, uint8_t p1)
-{
-    *reinterpret_cast<uint8_t*>((p0 + 0x93)) = p1;
-    BSGFxObject_SetMemberBool(p0, "ButtonVisible", p1);
-}
-}   // namespace f4m_140b05110
-
-// @f4 0x140b05120
-// ButtonHintData::SetButtonFlashing   buttonbarmenu.cpp:316
-namespace f4m_140b05130 {
-// ButtonHintData_SetButtonFlashing: sets the button-flashing state and forwards it to the movie's
-// "ButtonFlashing" property.
-
-struct FlashingWidget
-{
-    void ButtonHintData_SetButtonFlashing(bool a_flashing);
-    void BSGFxObject_SetMemberBool(const char* a_property, bool a_value);
-
-    unsigned char pad00[0x94];
-    bool flashing;
-};
-
-void FlashingWidget::ButtonHintData_SetButtonFlashing(bool a_flashing)
-{
-    flashing = a_flashing;
-    BSGFxObject_SetMemberBool("ButtonFlashing", a_flashing);
-}
-}   // namespace f4m_140b05130
-
 // @f4 0x140b05380
 // ButtonHintDataWithClone::onAnnounceDataChange   buttonbarmenu.cpp:332
 namespace f4m_140b05390 {
@@ -348,37 +178,6 @@ void ButtonHintDataWithClone_onAnnounceDataChange(char* p0)
     ButtonHintData_ImportValues((p0 + 0x98), p0);
 }
 }   // namespace f4m_140b05390
-
-// @f4 0x140b053b0
-// ButtonHintDataWithClone::onTextClick   buttonbarmenu.cpp:338
-namespace f4m_140b053c0 {
-namespace Scaleform { namespace GFx {
-class Value;
-class FunctionHandler
-{
-public:
-    struct Params;
-};
-} }
-
-class BSGFxObject
-{
-public:
-    bool Invoke(const char* methodName, Scaleform::GFx::Value* result);
-};
-
-class ButtonHintDataWithClone : public BSGFxObject
-{
-public:
-    void ButtonHintDataWithClone_onTextClick(const Scaleform::GFx::FunctionHandler::Params& params);
-};
-
-// Handler registered under the name "onTextClick": passes the click on to the movie object.
-void ButtonHintDataWithClone::ButtonHintDataWithClone_onTextClick(const Scaleform::GFx::FunctionHandler::Params&)
-{
-    Invoke("onTextClick", nullptr);
-}
-}   // namespace f4m_140b053c0
 
 // @f4 0x140b056c0
 // ButtonHintDataVector::ButtonHintDataVector   buttonbarmenu.cpp:346
@@ -947,46 +746,6 @@ bool ButtonBarMenu_ShouldHandleEvent(Self* self, A2* a2)
 }
 }   // namespace f4m_140b05ff0
 
-// @f4 0x140b06020
-// ButtonBarMenu::ProcessMessage   buttonbarmenu.cpp:118
-namespace f4m_140b06030 {
-struct Event_140b06030
-{
-    uint8_t  unk00[0x10];
-    uint32_t type; // 0x10
-};
-
-struct Object_140b06030;
-int IMenu_ProcessMessage(Object_140b06030* object, const Event_140b06030* event);
-
-struct Object_140b06030
-{
-    int ButtonBarMenu_ProcessMessage(const Event_140b06030* event);
-
-    uint8_t unk00[0x58];
-    uint8_t flags; // 0x58
-};
-
-int Object_140b06030::ButtonBarMenu_ProcessMessage(const Event_140b06030* event)
-{
-    switch (event->type)
-    {
-    case 1:
-    case 3:
-        return 0;
-    case 5:
-        if ((flags & 4) > 0)
-        {
-            IMenu_ProcessMessage(this, event);
-        }
-        break;
-    case 11:
-        return IMenu_ProcessMessage(this, event);
-    }
-    return 2;
-}
-}   // namespace f4m_140b06030
-
 // @f4 0x140b062b0
 // ButtonBarMenu::ProcessEvent   buttonbarmenu.cpp:187
 namespace f4m_140b062c0 {
@@ -1205,31 +964,6 @@ void BSGFxObject_make_unique_ptr_3(Object** slot, char* source, void* argument)
     }
 }
 }   // namespace f4m_140b06cd0
-
-// @f4 0x140b072a0
-// TMenuFactory<ButtonBarMenu,&g_pButtonBarMenuNameA>::TMenuFactory<ButtonBarMenu,&g_pButtonBarMenuNameA>   tmenufactory.h:39
-namespace f4m_140b072b0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the ButtonBarMenu creator with the UI, creating the UI on first use.  src: STRING "ButtonBarMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "ButtonBarMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b072b0
 
 // @f4 0x140b07630
 // std::unique_ptr<ButtonHintDataVector,std::default_delete<ButtonHintDataVector> >::~unique_ptr<ButtonHintDataVector,std::default_delete<ButtonHintDataVector> >   memory:1398

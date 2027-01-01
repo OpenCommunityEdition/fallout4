@@ -4,33 +4,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1417fac70
-// hkContentPredicate::hkContentPredicate   hkcontentpredicate.cpp:16
-namespace f4m_1417fac80 {
-struct Object;
-
-struct Object
-{
-    unsigned short m0; // +0x0
-    uint8_t pad2[0x6];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-};
-
-extern void* hkContentPredicate_m_head;
-
-Object* hkContentPredicate_ctor(Object* apArg1, unsigned short apArg2, void* apArg3, void* apArg4)
-{
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->m10 = apArg4;
-    apArg1->m18 = hkContentPredicate_m_head;
-    hkContentPredicate_m_head = apArg1;
-    return apArg1;
-}
-}   // namespace f4m_1417fac80
-
 // @f4 0x1417faca0
 // hkContentPredicate::findPredicate   hkcontentpredicate.cpp:21
 namespace f4m_1417facb0 {

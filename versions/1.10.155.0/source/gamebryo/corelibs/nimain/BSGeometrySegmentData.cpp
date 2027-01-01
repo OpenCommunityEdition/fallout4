@@ -1,6 +1,7 @@
 #include <string.h>
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
@@ -12,12 +13,25 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSGeometrySegmentData
 
+BSGeometrySegmentData::BSGeometrySegmentData(unsigned int auiNumSegments, unsigned int auiTotalPrimitives) {
+    spSharedData = 0;
+    pSegments = 0;
+    pSegmentDrawData = 0;
+    uiSegToZeroMap = 0;
+    Init(auiNumSegments, auiTotalPrimitives);
+}
+
+BSGeometrySegmentData::BSGeometrySegmentData() {
+    pSegments = 0;
+    pSegmentDrawData = 0;
+    uiSegToZeroMap = 0;
+    Init(0, 0);
+}
+
 bool BSGeometrySegmentData::IsSubSegmentCuttable(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const {
-    BSGeometrySegmentSharedData * pGeometrySegmentSharedData = spSharedData.GetPtr();
-    if (pGeometrySegmentSharedData) {
-        const char * r0 = pGeometrySegmentSharedData->QSegmentsEnabledData().GetSegmentBoneName((static_cast<unsigned char>(auiSegmentIndex) << 8 | static_cast<unsigned char>(auiSubSegmentIndex)) << 8);
-        return r0 != BSGeometrySegmentFlagData::SegmentBoneDisabledC;
-    }
+    BSGeometrySegmentSharedData *pGeometrySegmentSharedData = spSharedData.GetPtr();
+    if (pGeometrySegmentSharedData)
+        return pGeometrySegmentSharedData->QSegmentsEnabledData().GetSegmentBoneName((static_cast<unsigned char>(auiSegmentIndex) << 8 | static_cast<unsigned char>(auiSubSegmentIndex)) << 8) != BSGeometrySegmentFlagData::SegmentBoneDisabledC;
     return true;
 }
 
@@ -33,8 +47,13 @@ bool BSGeometrySegmentData::IsEqual(NiObject *pkObject) {
     return NiObject::IsEqual(pkObject);
 }
 
+void BSGeometrySegmentData::CopyMembers(BSGeometrySegmentData *pkDest, NiCloningProcess &kCloning) {
+    NiObject::CopyMembers(pkDest, kCloning);
+    pkDest->CopyFrom(*this);
+}
+
 void BSGeometrySegmentData::ClearDrawData() {
-    memset(pSegmentDrawData, 0, static_cast<unsigned __int64>(uiTotalNumSegments) * 8);
+    ourMemset(pSegmentDrawData, 0, static_cast<unsigned __int64>(uiTotalNumSegments) * 8);
     uiNumDraws = 0;
 }
 
@@ -43,15 +62,43 @@ void BSGeometrySegmentData::MergeOverlappingDraws() {
         return;
     for (unsigned int uidrawIndex = uiNumDraws - 1; uidrawIndex > 0; --uidrawIndex) {
         unsigned int uicurrentStartPrimitive = pSegmentDrawData[uidrawIndex].uiStartIndex / 3;
-        BSGeometrySegmentData::DrawData * pPrev = &pSegmentDrawData[uidrawIndex - 1];
+        BSGeometrySegmentData::DrawData *pPrev = &pSegmentDrawData[uidrawIndex - 1];
         unsigned int uiprevEndPrimitive = pSegmentDrawData[uidrawIndex - 1].uiStartIndex / 3 + pPrev->uiNumPrimitives;
         if (uiprevEndPrimitive < uicurrentStartPrimitive)
             continue;
         unsigned int uicurrentEndPrimitive = uicurrentStartPrimitive + pSegmentDrawData[uidrawIndex].uiNumPrimitives;
-        unsigned int start = pPrev->uiStartIndex < pSegmentDrawData[uidrawIndex].uiStartIndex ? pPrev->uiStartIndex : pSegmentDrawData[uidrawIndex].uiStartIndex;
-        unsigned int end = uiprevEndPrimitive > uicurrentEndPrimitive ? uiprevEndPrimitive : uicurrentEndPrimitive;
+        unsigned int start = BSMIN(pPrev->uiStartIndex, pSegmentDrawData[uidrawIndex].uiStartIndex);
+        unsigned int end = BSMAX(uiprevEndPrimitive, uicurrentEndPrimitive);
         pPrev->uiStartIndex = start;
         pPrev->uiNumPrimitives = end - start / 3;
         uiNumDraws--;
     }
+}
+
+void BSGeometrySegmentData::AddSegmentToDrawDataIfEnabled(unsigned int auiArrayIndex) {
+    if (pSegments[auiArrayIndex].QEnabled() && pSegments[auiArrayIndex].uiNumPrimitives) {
+        AddRangeToDrawData(pSegments[auiArrayIndex].uiStartIndex, pSegments[auiArrayIndex].uiNumPrimitives);
+        return;
+    }
+    unsigned int uichildCount = pSegments[auiArrayIndex].uiChildCount;
+    if (uichildCount) {
+        unsigned int uistartChildArrayIndex = auiArrayIndex + 1;
+        unsigned int uiendChildArrayIndex = uistartChildArrayIndex + uichildCount;
+        for (unsigned int uichildArrayIndex = uistartChildArrayIndex; uichildArrayIndex < uiendChildArrayIndex; ++uichildArrayIndex)
+            AddSegmentToDrawDataIfEnabled(uichildArrayIndex);
+    }
+}
+
+bool BSGeometrySegmentSharedData::IsValid() const {
+    if (uiNumSegments >= uiTotalNumSegments)
+        return false;
+    for (unsigned int k = 0; k < uiNumSegments; ++k) {
+        if (pSegmentStarts[k] >= uiTotalNumSegments)
+            return false;
+    }
+    for (unsigned int m = 0; m < uiTotalNumSegments; ++m) {
+        if (pPerSegmentSharedData[m].uiUserIndex >= 255)
+            return false;
+    }
+    return true;
 }

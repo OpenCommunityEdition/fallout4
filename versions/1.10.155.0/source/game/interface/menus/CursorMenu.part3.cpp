@@ -413,27 +413,6 @@ void CursorMenu_UpdateCustomRenderer(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14126aea0
 
-// @f4 0x14126aef0
-// TMenuFactory<CursorMenu,&g_pCursorMenuNameA>::TMenuFactory<CursorMenu,&g_pCursorMenuNameA>   tmenufactory.h:39
-namespace f4m_14126af00 {
-extern unsigned char g_pCursorMenuNameA_f[];
-extern void* DAT_1458d0898;
-extern unsigned char DAT_145a66dd0[];
-
-void TMenuFactory_CreateMenu();
-void* UI_ctor(void*);
-void UI_RegisterMenu(void*, void*, void (*)(), void*);
-
-void* TMenuFactory_ctor(void* object, void* object2)
-{
-    if (DAT_1458d0898 == 0) {
-        DAT_1458d0898 = UI_ctor(DAT_145a66dd0);
-    }
-    UI_RegisterMenu(DAT_1458d0898, g_pCursorMenuNameA_f, TMenuFactory_CreateMenu, object2);
-    return object;
-}
-}   // namespace f4m_14126af00
-
 // @f4 0x14126af60
 // CursorMenu::`scalar deleting destructor'
 namespace f4m_14126af70 {

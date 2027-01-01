@@ -3,5 +3,6 @@
 struct __declspec(dllexport) hknpBodyId;
 class __declspec(dllexport) hknpBodyReference;
 
+#include "havok/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 

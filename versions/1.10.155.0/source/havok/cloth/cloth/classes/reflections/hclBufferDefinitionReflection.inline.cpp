@@ -3,6 +3,8 @@
 class __declspec(dllexport) hclBufferDefinition;
 struct __declspec(dllexport) hclBufferLayout;
 
+#include "havok/cloth/cloth/buffer/hclbufferdefinition.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferlayout.h"
 #include "havok/source/cloth/cloth/operator/convert/hclruntimeconversioninfo.h"

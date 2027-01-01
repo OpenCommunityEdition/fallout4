@@ -52,66 +52,6 @@ void SharedObject_EnsureCreated()
 }
 }   // namespace f4m_141717820
 
-// @f4 0x141717920
-// UniqueBehaviorServer::GetUniqueBehaviors   bsuniquebehaviorserver.cpp:174
-namespace f4m_141717930 {
-// Hands the argument to the manager in DAT_145b05778 (UniqueBehaviorServerHelper_GetUniqueBehaviors), when it exists, inside the thread's memory
-// context 0x73, restoring the previous context afterwards. Real names unknown.
-
-// The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS;
-
-// Sets the thread's memory context for a scope.  Reasoned name.
-struct MemoryContextScope141717930
-{
-    MemoryContextScope141717930(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope141717930() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-struct Manager141717930;
-extern Manager141717930* DAT_145b05778;
-void UniqueBehaviorServerHelper_GetUniqueBehaviors(Manager141717930* manager, void* argument) throw();
-
-void Submit141717930(void* argument)
-{
-    MemoryContextScope141717930 scope(0x73);
-    if (DAT_145b05778)
-        UniqueBehaviorServerHelper_GetUniqueBehaviors(DAT_145b05778, argument);
-}
-}   // namespace f4m_141717930
-
-// @f4 0x141717980
-// UniqueBehaviorServer::ReturnBehaviors   bsuniquebehaviorserver.cpp:182
-namespace f4m_141717990 {
-// Hands the argument to the manager in DAT_145b05778 (UniqueBehaviorServerHelper_ReturnBehaviors), when it exists, inside the thread's memory
-// context 0x73, restoring the previous context afterwards. Real names unknown.
-
-// The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS;
-
-// Sets the thread's memory context for a scope.  Reasoned name.
-struct MemoryContextScope141717990
-{
-    MemoryContextScope141717990(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope141717990() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-struct Manager141717990;
-extern Manager141717990* DAT_145b05778;
-void UniqueBehaviorServerHelper_ReturnBehaviors(Manager141717990* manager, void* argument) throw();
-
-void Submit141717990(void* argument)
-{
-    MemoryContextScope141717990 scope(0x73);
-    if (DAT_145b05778)
-        UniqueBehaviorServerHelper_ReturnBehaviors(DAT_145b05778, argument);
-}
-}   // namespace f4m_141717990
-
 // @f4 0x1417179f0
 // <lambda_e8565f38a13837ed9dd4a2fac058720c>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_141717a00 {
@@ -845,42 +785,6 @@ void Object_141719440::QueueWithOverflow_dtor()
     BSTLocklessQueue_ObjQueueBase_dtor();
 }
 }   // namespace f4m_141719440
-
-// @f4 0x141719460
-// UniqueBehaviorServerHelper::~UniqueBehaviorServerHelper   bsuniquebehaviorserver.cpp:41
-namespace f4m_141719470 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x30];
-};
-
-struct Member48_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-	Member48_Object k48;
-};
-
-extern unsigned __int64 DAT_145b05778;
-unsigned __int64 BSTScatterTableBase_dtor(void*);
-unsigned __int64 BSTScatterTableBase_dtor_2(void*);
-
-void UniqueBehaviorServerHelper_dtor(Object* apThis)
-{
-	unsigned __int64 r0 = BSTScatterTableBase_dtor(&apThis->k48);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSTScatterTableBase_dtor_2(&apThis->k18);
-	unsigned __int64 v1 = r1;
-	DAT_145b05778 = 0;
-}
-}   // namespace f4m_141719470
 
 // @f4 0x141719660
 // CleanupQueue<`anonymous namespace'::BehaviorGraphQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::`scalar deleting destructor'

@@ -165,41 +165,6 @@ uint64_t PNG_MemoryBufferImage_dtor(uint64_t arg1)
 }
 }   // namespace f4m_142421360
 
-// @f4 0x1424213a0
-// Scaleform::Render::PNG::PNGFileImageSource::~PNGFileImageSource   png_imagereader.cpp:445
-namespace f4m_1424213b0 {
-struct Object;
-class Type1_40;
-
-struct Object
-{
-	char* p0;
-	char pad08[0x38];
-	Type1_40* p40;
-};
-
-class Type1_40
-{
-
-public:
-	virtual void V0(unsigned int);
-};
-
-extern char DAT_142f1ab90[];
-void Render_FileImageSource_dtor(Object*);
-
-void PNG_PNGFileImageSource_dtor(Object* apThis)
-{
-	apThis->p0 = DAT_142f1ab90;
-	Type1_40* v0 = apThis->p40;
-	if (v0)
-	{
-	v0->V0(1);
-	}
-	Render_FileImageSource_dtor(apThis);
-}
-}   // namespace f4m_1424213b0
-
 // @f4 0x142421520
 // Scaleform::Render::PNG::LibPNGInput::`scalar deleting destructor'
 namespace f4m_142421530 {
@@ -313,60 +278,6 @@ extern "C" Cls_1424215b0* PNG_MemoryBufferImage_scalar_deleting_destructor(Cls_1
     return self;
 }
 }   // namespace f4m_1424215b0
-
-// @f4 0x142421610
-// Scaleform::Render::PNG::PNGFileImageSource::`scalar deleting destructor'
-namespace f4m_142421620 {
-// src: reasoned name unknown; kept as the placeholder.
-// Scalar deleting destructor shape: resets the vtable, destroys the owned
-// object at +0x40, runs the base teardown and optionally returns the memory
-// to the allocator singleton.
-
-struct Owned142421620 {
-    virtual void Destroy(uint32_t flags);
-};
-
-struct Allocator142421620 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void Free(void* p);
-};
-
-struct Obj142421620 {
-    void* vtable;
-    uint8_t unk08[0x40 - 0x08];
-    Owned142421620* owned;
-
-    Obj142421620* PNG_PNGFileImageSource_scalar_deleting_destructor(uint32_t flags);
-};
-
-extern void* DAT_142f1ab90;
-extern Allocator142421620* Scaleform_Memory_pGlobalHeap;
-void Render_FileImageSource_dtor(Obj142421620* self);
-
-Obj142421620* Obj142421620::PNG_PNGFileImageSource_scalar_deleting_destructor(uint32_t flags)
-{
-    vtable = &DAT_142f1ab90;
-    if (owned) {
-        owned->Destroy(1);
-    }
-    Render_FileImageSource_dtor(this);
-    if (flags & 1) {
-        Scaleform_Memory_pGlobalHeap->Free(this);
-    }
-    return this;
-}
-}   // namespace f4m_142421620
 
 // @f4 0x142421790
 // Scaleform::Render::PNG::FileReader::CreateInput   png_imagereader.cpp:517
@@ -528,51 +439,6 @@ int PNGReadContext142421ef0::Render_PNG_GFxPngReadInfo()
     return 1;
 }
 }   // namespace f4m_142421ef0
-
-// @f4 0x142422090
-// Scaleform::Render::PNG::PNGFileImageSource::GetMipmapCount   png_imagereader.cpp:454
-namespace f4m_1424220a0 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int PNG_PNGFileImageSource_GetMipmapCount()
-{
-    return 0x1;
-}
-}   // namespace f4m_1424220a0
-
-// @f4 0x1424220a0
-// Scaleform::Render::FileHeaderReaderImpl::GetPtr   render_imagefileutil.h:128
-namespace f4m_1424220b0 {
-struct Object_1424220b0
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t Render_FileHeaderReaderImpl_GetPtr(const Object_1424220b0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1424220b0
-
-// @f4 0x1424220b0
-// Scaleform::Render::PNG::LibPNGInput::GetSize   png_imagereader.cpp:245
-namespace f4m_1424220c0 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword18To0And1CTo4(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[6];
-    dest[1] = src[7];
-    return dest;
-}
-}   // namespace f4m_1424220c0
-
-// @f4 0x1424220c0
-// Scaleform::Render::PNG::LibPNGInput::IsValid   png_imagereader.cpp:205
-namespace f4m_1424220d0 {
-// src: REASONED reads an unsigned field at a fixed offset.
-uint8_t ReadByteAt1A0(const uint8_t* fields) {
-    return fields[416];
-}
-}   // namespace f4m_1424220d0
 
 // @f4 0x142422150
 // Scaleform::Render::PNG::LibPNGInput::ReadData   png_imagereader.cpp:170

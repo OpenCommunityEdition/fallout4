@@ -1,10 +1,4 @@
 {
-"2": {
-"??1hkStringPtr@f4m_1419b05a0@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"??1hkbExpressionCondition@f4m_1419b05a0@@UEAA@XZ": "??1hkbExpressionCondition@@UEAA@XZ",
-"??_7hkBaseObject@f4m_1419b05a0@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkbExpressionCondition@f4m_1419b05a0@@6B@": "??_7hkbExpressionCondition@@6B@"
-},
 "3": {
 "?evaluateExpression@hkbCompiledExpressionSet@f4m_1419b0620@@QEBA_NAEBVhkbContext@2@HAEAM@Z": "?evaluateExpression@hkbCompiledExpressionSet@@QEBA_NAEBVhkbContext@@HAEAM@Z",
 "?hkbExpressionCondition_isTrue@f4m_1419b0620@@YA_NAEBUhkbExpressionCondition@1@AEBVhkbContext@1@@Z": "?isTrue@hkbExpressionCondition@@UEBA_NAEBVhkbContext@@@Z"
@@ -16,14 +10,11 @@
 "?DAT_142c4bb83@f4m_1419b0690@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c55330@f4m_1419b0690@@3QBDB": "??_C@_01EEMJAFIK@?6?$AA@",
 "?DAT_142ca0304@f4m_1419b0690@@3QBDB": "??_C@_01GPOEFGEJ@?7?$AA@",
-"?DAT_142de4428@f4m_1419b0560@@3PAEA": "??_7hkbExpressionCondition@@6B@",
 "?compile@hkbExpressionCondition@f4m_1419b0690@@QEAAXAEBVhkbContext@2@@Z": "?compile@hkbExpressionCondition@@QEAAXAEBVhkbContext@@@Z",
 "?hkContainerTempAllocator_s_alloc@f4m_1419b0690@@3UAllocator@hkContainerTempAllocator@@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkStringBuf_ctor@f4m_1419b0690@@YAXPEAVStrBuf@1@AEBVhkStringPtr@@@Z": "??0hkStringBuf@@QEAA@AEBVhkStringPtr@@@Z",
 "?hkStringBuf_replace@f4m_1419b0690@@YAIPEAVStrBuf@1@PEBD1H@Z": "?replace@hkStringBuf@@QEAAIPEBD0W4ReplaceType@1@@Z",
-"?hkStringPtr_ctor@f4m_1419b0560@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@XZ",
 "?hkbCompiledExpressionSet_addExpression@f4m_1419b0690@@YA_NPEAXPEBD00AEAVStrBuf@1@@Z": "?addExpression@hkbCompiledExpressionSet@@QEAA_NPEBDPEAV?$hkStringMap@HUhkContainerHeapAllocator@@@@1AEAVhkStringBuf@@@Z",
-"?hkbExpressionCondition_ctor@f4m_1419b0560@@YAPEAXPEAUObject@1@@Z": "??0hkbExpressionCondition@@QEAA@XZ",
 "?insert@?$hkCachedHashMap@UhkStringMapOperations@f4m_1419b0690@@UhkContainerHeapAllocator@@@f4m_1419b0690@@QEAAX_K0@Z": "?insert@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

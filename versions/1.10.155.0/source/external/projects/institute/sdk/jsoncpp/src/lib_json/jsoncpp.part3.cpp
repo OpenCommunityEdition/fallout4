@@ -8,18 +8,6 @@
 #include <string.h>
 #include <stdint.h>
 
-// @f4 0x14148b0e0
-// Json::Value::operator!=   jsoncpp.cpp:2983
-namespace f4m_14148b0f0 {
-unsigned char Json_Value_op_equals();
-
-bool Json_Value_op_differs()
-{
-    unsigned char result = Json_Value_op_equals();
-    return result == 0;
-}
-}   // namespace f4m_14148b0f0
-
 // @f4 0x14148b390
 // Json::Value::operator[]   jsoncpp.cpp:3322
 namespace f4m_14148b3a0 {

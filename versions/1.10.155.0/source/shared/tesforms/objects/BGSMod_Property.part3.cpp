@@ -164,16 +164,6 @@ void Object_1402fbdf0::Property_Mod_Set(const char* string, uint32_t type)
 }
 }   // namespace f4m_1402fbdf0
 
-// @f4 0x1402fbe40
-// BGSMod::Property::Mod::GetPairForm   bgsmod_property.cpp:332
-namespace f4m_1402fbe50 {
-extern unsigned int TESForm_GetFormByNumericID(unsigned int value);
-unsigned int Property_Mod_GetPairForm(const unsigned int* value)
-{
-    return TESForm_GetFormByNumericID(*value);
-}
-}   // namespace f4m_1402fbe50
-
 // @f4 0x1402fbf70
 // BGSMod::Property::Mod::Save   bgsmod_property.cpp:237
 namespace f4m_1402fbf80 {

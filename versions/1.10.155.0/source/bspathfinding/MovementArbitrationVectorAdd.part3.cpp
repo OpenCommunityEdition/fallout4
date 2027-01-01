@@ -3,69 +3,6 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14256a2d0
-// MovementArbitrationVectorAdd::MovementArbitrationVectorAdd   movementarbitrationvectoradd.cpp:24
-namespace f4m_14256a2e0 {
-extern void* DAT_1430369f8[];
-
-void** MovementArbitrationVectorAdd_ctor(void** apThis)
-{
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
-	*apThis = DAT_1430369f8;
-	return apThis;
-}
-}   // namespace f4m_14256a2e0
-
-// @f4 0x14256a2f0
-// MovementArbitrationVectorAdd::~MovementArbitrationVectorAdd   movementarbitrationvectoradd.cpp:29
-namespace f4m_14256a300 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_1430369e0[];
-}
-
-void MovementArbitrationVectorAdd_dtor(void* self)
-{
-    *(void**)self = DAT_1430369e0;
-}
-}   // namespace f4m_14256a300
-
-// @f4 0x14256a560
-// MovementArbitrationVectorAdd::`scalar deleting destructor'
-namespace f4m_14256a570 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-class MovementVector;
-
-// src: RTTI (MovementArbitrationScheme<MovementVector>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class MovementArbitrationScheme
-{
-public:
-	virtual ~MovementArbitrationScheme() {}
-
-	void* MovementArbitrationVectorAdd_scalar_deleting_destructor(unsigned int flags);
-};
-
-template <>
-void* MovementArbitrationScheme<MovementVector>::MovementArbitrationVectorAdd_scalar_deleting_destructor(unsigned int flags)
-{
-	this->MovementArbitrationScheme::~MovementArbitrationScheme();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14256a570
-
 // @f4 0x14256a5b0
 // MovementArbitrationMaxWeight<MovementVector>::DoArbitrate   movementarbitrationmaxweight.h:73
 namespace f4m_14256a5c0 {
@@ -131,39 +68,3 @@ bool MovementArbitrationMaxWeight<T>::DoArbitrate(WeightedModifierVisitor<T>& ar
 
 template bool MovementArbitrationMaxWeight<MovementVector>::DoArbitrate(WeightedModifierVisitor<MovementVector>&, MovementVector&);
 }   // namespace f4m_14256a5c0
-
-// @f4 0x142b40b70
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b40b80 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b40b80
-
-// @f4 0x142b40b90
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b40ba0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b40ba0
-
-// @f4 0x142b40bb0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b40bc0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b40bc0

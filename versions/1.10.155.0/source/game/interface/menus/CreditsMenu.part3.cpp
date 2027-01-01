@@ -101,19 +101,6 @@ uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* a_event)
 }
 }   // namespace f4m_14126a3f0
 
-// @f4 0x14126a450
-// CreditsMenu::MapCodeObjectFunctions   creditsmenu.cpp:96
-namespace f4m_14126a460 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void CreditsMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "requestCredits", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "getScrollSpeed", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "closeMenu", 2);
-}
-}   // namespace f4m_14126a460
-
 // @f4 0x14126a4a0
 // CreditsMenu::Call   creditsmenu.cpp:106
 namespace f4m_14126a4b0 {
@@ -450,30 +437,6 @@ void BSGFxObject_make_unique_ptr(Object** slot, char* source, void* argument)
     }
 }
 }   // namespace f4m_14126a910
-
-// @f4 0x14126a9d0
-// TMenuFactory<CreditsMenu,&g_pCreditsMenuNameA>::TMenuFactory<CreditsMenu,&g_pCreditsMenuNameA>   tmenufactory.h:39
-namespace f4m_14126a9e0 {
-extern "C" {
-extern void* DAT_1458d0898;
-extern char DAT_145a66dd0[];
-void* UI_ctor(void* initData);
-void UI_RegisterMenu(void* manager, const char* name, void* creator, void* userData);
-void TMenuFactory_CreateMenu();
-}
-
-// Lazily creates the menu manager, then registers the credits menu with it.
-void* TMenuFactory_ctor(void* self, void* userData)
-{
-    void* manager = DAT_1458d0898;
-    if (!manager) {
-        manager = UI_ctor(&DAT_145a66dd0);
-        DAT_1458d0898 = manager;
-    }
-    UI_RegisterMenu(manager, "CreditsMenu", (void*)&TMenuFactory_CreateMenu, userData);
-    return self;
-}
-}   // namespace f4m_14126a9e0
 
 // @f4 0x14126aa40
 // CreditsMenu::`scalar deleting destructor'

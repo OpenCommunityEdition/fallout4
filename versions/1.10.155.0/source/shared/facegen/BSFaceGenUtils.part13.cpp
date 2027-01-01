@@ -1110,16 +1110,6 @@ void* FUN_1406896f0_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
 }
 }   // namespace f4m_1406896f0
 
-// @f4 0x140689b90
-// BSFaceGenUtils::QCustomizationBufferSize   bsfacegenutils.cpp:1947
-namespace f4m_140689ba0 {
-// Returns the fixed value 0x1400; what the value means is not known yet.
-int BSFaceGenUtils_QCustomizationBufferSize()
-{
-    return 0x1400;
-}
-}   // namespace f4m_140689ba0
-
 // @f4 0x14068aa50
 // BSFaceGenUtils::PollFaceCustomizationLoads   bsfacegenutils.cpp:2448
 namespace f4m_14068aa60 {
@@ -4872,55 +4862,6 @@ BSContainer::ForEachResult_1406907f0 ClothLambda_1406907f0::lambda_70f6e012_op_c
 }
 }   // namespace f4m_1406907f0
 
-// @f4 0x140690950
-// <lambda_855723b0ac0c505c33124875870b0440>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140690960 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_855723b0_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140690960
-
-// @f4 0x140690ba0
-// <lambda_e0b6b66a240feeb7bb97097ed27b43a6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140690bb0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_e0b6b66a_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140690bb0
-
-// @f4 0x140690bc0
-// <lambda_e0b6b66a240feeb7bb97097ed27b43a6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140690bd0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_e0b6b66a(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140690bd0
-
 // @f4 0x140690dd0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acquire<<l   bsresourceentrycache.h:415
 namespace f4m_140690de0 {
@@ -6872,57 +6813,6 @@ template BSVisitControl TraverseScenegraphAVObjectsPostOrder(
 }
 }   // namespace f4m_1406921f0
 
-// @f4 0x140692300
-// BSVisit::TraverseScenegraphGeometries<`anonymous namespace'::CacheBoneNamesFunctor>   bsnodevisitation.h:165
-namespace f4m_140692310 {
-struct Node_140692310;
-struct Leaf_140692310;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_140692310 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_140692310* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_140692310* AsLeaf();
-};
-
-struct Node_140692310 {
-    uint8_t unk00[0x128];
-    Object_140692310** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int CacheBoneNamesFunctor_op_call(void* visitor, Leaf_140692310* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_6(Object_140692310* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_140692310* leaf = object->AsLeaf()) {
-            result = CacheBoneNamesFunctor_op_call(visitor, leaf);
-        } else if (Node_140692310* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_140692310* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_6(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140692310
-
 // @f4 0x1406923c0
 // BSVisit::TraverseScenegraphGeometries<<lambda_3c0bff4e98afc688891955fea4dcc2ec> >   bsnodevisitation.h:165
 namespace f4m_1406923d0 {
@@ -7244,159 +7134,6 @@ template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<BSFaceGen
     NiAVObject* apAVObject, BSFaceGenUtils::CopyToBackBufferFunctor& visitor);
 }   // namespace f4m_140692630
 
-// @f4 0x1406926e0
-// BSVisit::TraverseScenegraphGeometries<BSFaceGenUtils::DoUpdateBodyTint>   bsnodevisitation.h:130
-namespace f4m_1406926f0 {
-struct Node_1406926f0;
-struct Leaf_1406926f0;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_1406926f0 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_1406926f0* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_1406926f0* AsLeaf();
-};
-
-struct Node_1406926f0 {
-    uint8_t unk00[0x128];
-    Object_1406926f0** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int BSFaceGenUtils_DoUpdateBodyTint_op_call(void* visitor, Leaf_1406926f0* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_2(Object_1406926f0* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_1406926f0* leaf = object->AsLeaf()) {
-            result = BSFaceGenUtils_DoUpdateBodyTint_op_call(visitor, leaf);
-        } else if (Node_1406926f0* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_1406926f0* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_2(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1406926f0
-
-// @f4 0x1406927a0
-// BSVisit::TraverseScenegraphGeometries<BSFaceGenUtils::UpdateFaceCustomizationTexturesFunctor>   bsnodevisitation.h:130
-namespace f4m_1406927b0 {
-struct Node_1406927b0;
-struct Leaf_1406927b0;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_1406927b0 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_1406927b0* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_1406927b0* AsLeaf();
-};
-
-struct Node_1406927b0 {
-    uint8_t unk00[0x128];
-    Object_1406927b0** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_op_call(void* visitor, Leaf_1406927b0* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_3(Object_1406927b0* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_1406927b0* leaf = object->AsLeaf()) {
-            result = BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_op_call(visitor, leaf);
-        } else if (Node_1406927b0* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_1406927b0* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_3(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1406927b0
-
-// @f4 0x140692860
-// BSVisit::TraverseScenegraphGeometries<BSFaceGenUtils::UpdateHairColorFunctor>   bsnodevisitation.h:130
-namespace f4m_140692870 {
-struct Node_140692870;
-struct Leaf_140692870;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_140692870 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_140692870* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_140692870* AsLeaf();
-};
-
-struct Node_140692870 {
-    uint8_t unk00[0x128];
-    Object_140692870** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int BSFaceGenUtils_UpdateHairColorFunctor_op_call(void* visitor, Leaf_140692870* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_4(Object_140692870* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_140692870* leaf = object->AsLeaf()) {
-            result = BSFaceGenUtils_UpdateHairColorFunctor_op_call(visitor, leaf);
-        } else if (Node_140692870* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_140692870* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_4(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140692870
-
 // @f4 0x140692920
 // BSVisit::TraverseScenegraphNodes<<lambda_0b47755c2a9b4cc4604d6853f5f20914> >   bsnodevisitation.h:92
 namespace f4m_140692930 {
@@ -7522,21 +7259,6 @@ uint32_t BSVisit_TraverseScenegraphNodes(NiAVObject* object, Visitor* visitor)
 }
 }   // namespace f4m_1406929f0
 
-// @f4 0x140692cf0
-// BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>::BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140692d00 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140692d00
-
 // @f4 0x140692ef0
 // BSFaceGenUtils::`anonymous namespace'::CopyOutHeadParts::CopyOutHeadParts   bsfacegenutils.cpp:1423
 namespace f4m_140692f00 {
@@ -7575,32 +7297,6 @@ Holder* BSFaceGenUtils_CopyOutHeadParts_ctor(Holder* self, ScrapArray* array, ui
 }
 }   // namespace f4m_140692f00
 
-// @f4 0x140693000
-// BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>::~BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140693010 {
-struct BSFaceGenUtils_Anonymous_namespace_BoneData;  // BSFaceGenUtils::`anonymous_namespace'::BoneData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSFaceGenUtils::`anonymous_namespace'::BoneData, BSTArrayHeapAllocator>
-struct BSFaceGenUtils_Anonymous_namespace_BoneDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSFaceGenUtils_Anonymous_namespace_BoneDataArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140693010
-
 // @f4 0x140693060
 // FR2MatrixVTC<float>::operator=   matrixvt.hpp:249
 namespace f4m_140693070 {
@@ -7632,36 +7328,6 @@ FR2MatrixVTC<float>& FR2MatrixVTC<float>::operator=(const FR2MatrixVTC<float>& o
     return *this;
 }
 }   // namespace f4m_140693070
-
-// @f4 0x140693110
-// FR2MatrixVTC<float>::operator==   matrixvt.hpp:232
-namespace f4m_140693120 {
-uint64_t memcmp_f(uint64_t, uint64_t, uint64_t, uint32_t);
-
-bool FR2MatrixVTC_op_equals(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    if (!(value2 != value1)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1c);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-        if (!(value4 != value3)) {
-            if (!(value1 == 0)) {
-                if (!(value3 == 0)) {
-                    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
-                    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-                    const uint64_t callResult1 = memcmp_f(value6, value5, ((static_cast<uint64_t>(value3) * static_cast<uint64_t>(value1)) << 2), value1);
-                    return static_cast<uint32_t>(callResult1) == 0;
-                }
-                return static_cast<bool>(1);
-            }
-            return static_cast<bool>(1);
-        }
-        return static_cast<bool>(0);
-    }
-    return static_cast<bool>(0);
-}
-}   // namespace f4m_140693120
 
 // @f4 0x140693550
 // BSFaceGenUtils::AddHeadPartOnActorFunctor::operator()   bsfacegenutils.cpp:1182
@@ -8143,28 +7809,6 @@ int BSFaceGenUtils_UpdateHairColorFunctor_op_call(Vec3_140693c30** self, Holder_
 }
 }   // namespace f4m_140693c30
 
-// @f4 0x140693d00
-// BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140693d10 {
-struct BSFaceGenUtils_Anonymous_namespace_BoneData;  // BSFaceGenUtils::`anonymous_namespace'::BoneData
-
-// BSTArray<BSFaceGenUtils::`anonymous_namespace'::BoneData, BSTArrayHeapAllocator>
-struct BSFaceGenUtils_Anonymous_namespace_BoneDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSFaceGenUtils_Anonymous_namespace_BoneDataArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140693d10
-
 // @f4 0x140694420
 // BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
 namespace f4m_140694430 {
@@ -8235,48 +7879,6 @@ bool BSTArray<BSFaceGenUtils::BoneData, BSTArrayHeapAllocator>::SetSize(uint32_t
     return ok;
 }
 }   // namespace f4m_140694430
-
-// @f4 0x140694550
-// BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>::Swap   bstarray.inl:1300
-namespace f4m_140694560 {
-// Swaps the 16-byte elements a_first and a_second of the array through a temporary buffer.
-
-void BSTArrayInternal_SwapElements(void* a_first, void* a_second, void* a_buffer, uint32_t a_size);
-
-struct Element16
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-};
-
-struct Array140694560
-{
-	void BSTArray_Swap(uint32_t a_first, uint32_t a_second);
-
-	Element16* data;  // 00
-};
-
-void Array140694560::BSTArray_Swap(uint32_t a_first, uint32_t a_second)
-{
-	Element16 buffer;
-	BSTArrayInternal_SwapElements(&data[a_first], &data[a_second], &buffer, sizeof(Element16));
-}
-}   // namespace f4m_140694560
-
-// @f4 0x140694590
-// BSTArrayInternal::SwapItems<BSFaceGenUtils::`anonymous namespace'::BoneData,16>::Swap   bstarray.inl:1231
-namespace f4m_1406945a0 {
-struct Object_1406945a0;
-
-void BSTArrayInternal_SwapElements(Object_1406945a0* object, void* argument, void* buffer, uint32_t bufferSize);
-
-// Calls the worker with a 16-byte scratch buffer.
-void BSTArrayInternal_SwapItems_Swap(Object_1406945a0* object, void* argument)
-{
-    uint8_t buffer[0x10];
-    BSTArrayInternal_SwapElements(object, argument, buffer, sizeof(buffer));
-}
-}   // namespace f4m_1406945a0
 
 // @f4 0x1406945b0
 // DirectX::PackedVector::XMConvertHalfToFloatStream   directxpackedvector.inl:76
@@ -8452,38 +8054,6 @@ ValueIterator ValueList::std_vector_erase(ValueIterator first, ValueIterator las
 }
 }   // namespace f4m_140694a30
 
-// @f4 0x140694ae0
-// FR2MatrixVTC<float>::lengthSqr   matrixvt.hpp:942
-namespace f4m_140694af0 {
-// Dense row-major float matrix.
-struct Matrix
-{
-    float* data;       // 0x00
-    uint8_t pad08[0x10];
-    uint32_t rows;     // 0x18
-    uint32_t columns;  // 0x1c
-
-    float Get(size_t row, size_t column) const { return data[row * columns + column]; }
-
-    float FR2MatrixVTC_lengthSqr() const;
-};
-
-// Sum of the squares of all elements (the squared Frobenius norm).
-float Matrix::FR2MatrixVTC_lengthSqr() const
-{
-    float sum = 0.0f;
-    for (uint32_t row = 0; row < rows; ++row)
-    {
-        for (uint32_t column = 0; column < columns; ++column)
-        {
-            float value = Get(row, column);
-            sum += value * value;
-        }
-    }
-    return sum;
-}
-}   // namespace f4m_140694af0
-
 // @f4 0x142a54360
 // `anonymous namespace'::`dynamic initializer for 'HeadNodeNameC''   bsfacegenutils.cpp:155
 namespace f4m_142a54370 {
@@ -8517,63 +8087,6 @@ void init_bted()
     atexit_f(destroy_bted);
 }
 }   // namespace f4m_142a543a0
-
-// @f4 0x142a543c0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a543d0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a543d0
-
-// @f4 0x142a54630
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a54640 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a54640
-
-// @f4 0x142a54690
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a546a0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a012c4;
-extern float DAT_145a012c8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a012c4 = fBS2HkScaleSC_f;
-	DAT_145a012c8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a546a0
-
-// @f4 0x142a546c0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a546d0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a012b4;
-extern float DAT_145a012b8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a012b4 = fHk2BSScaleSC;
-	DAT_145a012b8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a546d0
 
 // @f4 0x142bb7630
 // `anonymous namespace'::`dynamic atexit destructor for 'HeadNodeNameC''

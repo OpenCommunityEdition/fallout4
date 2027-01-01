@@ -38,34 +38,6 @@ uint64_t BGSIdleMarker_ctor(uint64_t arg1)
 }
 }   // namespace f4m_140567a00
 
-// @f4 0x140567aa0
-// BGSIdleMarker::~BGSIdleMarker   bgsidlemarker.cpp:45
-namespace f4m_140567ab0 {
-uint64_t BGSIdleCollection_dtor(uint64_t);
-uint64_t TESModel_dtor(uint64_t);
-uint64_t BGSKeywordForm_dtor(uint64_t);
-uint64_t TESBoundObject_dtor(uint64_t);
-
-extern unsigned char DAT_142cb4c78[];
-extern unsigned char DAT_142cb4fb8[];
-extern unsigned char DAT_142cb5000[];
-extern unsigned char DAT_142cb5028[];
-extern unsigned char DAT_142cb5088[];
-
-uint64_t BGSIdleMarker_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8) - 0xb8) = reinterpret_cast<uintptr_t>(DAT_142cb4c78);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8) - 0x50) = reinterpret_cast<uintptr_t>(DAT_142cb4fb8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8) - 0x48) = reinterpret_cast<uintptr_t>(DAT_142cb5000);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8) - 0x30) = reinterpret_cast<uintptr_t>(DAT_142cb5028);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8)) = reinterpret_cast<uintptr_t>(DAT_142cb5088);
-    BGSIdleCollection_dtor((arg1 + 0xb8));
-    TESModel_dtor(arg1 + 0x88);
-    BGSKeywordForm_dtor(arg1 + 0x68);
-    return TESBoundObject_dtor(arg1);
-}
-}   // namespace f4m_140567ab0
-
 // @f4 0x140567b30
 // BGSIdleMarker::Load   bgsidlemarker.cpp:73
 namespace f4m_140567b40 {
@@ -610,43 +582,6 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2)
     return;
 }
 }   // namespace f4m_140567ff0
-
-// @f4 0x140568130
-// BGSIdleMarker::UnClone3D   bgsidlemarker.cpp:145
-namespace f4m_140568140 {
-void TESObject_ClearRequesterHandle();
-
-void BGSIdleMarker_UnClone3D(void)
-{
-    TESObject_ClearRequesterHandle();
-    return;
-}
-}   // namespace f4m_140568140
-
-// @f4 0x140568320
-// BGSIdleMarker::`scalar deleting destructor'
-namespace f4m_140568330 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSIdleMarker_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSIdleMarker_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSIdleMarker_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140568330
 
 // @f4 0x1429d3be0
 // `anonymous namespace'::`dynamic initializer for 'sIdleMarkerFactory''   bgsidlemarker.cpp:32

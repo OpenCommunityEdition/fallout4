@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkMultipleVertexBuffer;
 
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshvertexbuffer.h"
@@ -15,6 +18,7 @@ class __declspec(dllexport) hkMultipleVertexBuffer;
 
 template void hkArrayUtil::construct<hkMultipleVertexBuffer::ElementInfo>(hkMultipleVertexBuffer::ElementInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkMultipleVertexBuffer::LockedElement>(hkMultipleVertexBuffer::LockedElement *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hkMultipleVertexBuffer::VertexBufferInfo>(hkMultipleVertexBuffer::VertexBufferInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkMultipleVertexBuffer::ElementInfo>(hkMultipleVertexBuffer::ElementInfo *, int, hkMultipleVertexBuffer::ElementInfo const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkMultipleVertexBuffer::VertexBufferInfo>(hkMultipleVertexBuffer::VertexBufferInfo *, int, hkMultipleVertexBuffer::VertexBufferInfo const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMultipleVertexBuffer::ElementInfo>(hkMultipleVertexBuffer::ElementInfo *, int, hkTrait::TraitBool<0>);
@@ -57,6 +61,7 @@ template void hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_clearAndDealloc
 template void hkArrayBase<hkMultipleVertexBuffer::LockedElement>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkMultipleVertexBuffer::ElementInfo & hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_expandOne(hkMemoryAllocator &);
+template hkMultipleVertexBuffer::VertexBufferInfo & hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::_expandOne(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkMultipleVertexBuffer::LockedElement>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::_reserve(hkMemoryAllocator &, int);
@@ -74,6 +79,7 @@ template hkArrayBase<hkMultipleVertexBuffer::ElementInfo> & hkArrayBase<hkMultip
 template hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo> & hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo> const &, hkTrait::TraitBool<0>);
 template hkMultipleVertexBuffer::LockedElement * hkArrayBase<hkMultipleVertexBuffer::LockedElement>::end();
 template hkMultipleVertexBuffer::ElementInfo & hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAllocator>::expandOne();
+template hkMultipleVertexBuffer::VertexBufferInfo & hkArray<hkMultipleVertexBuffer::VertexBufferInfo, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::getCapacity() const;
 template int hkArrayBase<hkMultipleVertexBuffer::LockedElement>::getCapacity() const;
 template int hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::getCapacity() const;

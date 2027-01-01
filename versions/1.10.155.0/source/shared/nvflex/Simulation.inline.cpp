@@ -8,16 +8,28 @@ struct __declspec(dllexport) hknpBodyId;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) CFilter;
+class __declspec(dllexport) hkIntSpaceUtil;
+class __declspec(dllexport) hknpBodyManager;
+class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkIntVector;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -29,16 +41,19 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
+#include "havok/source/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "sdk/nvidia/include/flex.h"
 #include "sdk/nvidia/include/flexext.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/nvflex/collisiongeometrycache.h"
 #include "shared/nvflex/debrisrenderer.h"
 #include "shared/nvflex/pinnedarrayallocator.h"
@@ -177,4 +192,6 @@ template bool BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::SetSize(unsig
 template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>::SetSize(unsigned int);
 template bool BSTArray<NiPoint4, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template struct Emit<const hknpBody & (hknpBodyManager::BodyIterator::*)() const, &hknpBodyManager::BodyIterator::getBody>;
 template struct Emit<bool (hknpBodyManager::BodyIterator::*)() const, &hknpBodyManager::BodyIterator::isValid>;
+template struct Emit<void (hknpBodyManager::BodyIterator::*)(), &hknpBodyManager::BodyIterator::next>;

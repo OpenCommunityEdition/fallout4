@@ -7,18 +7,24 @@ namespace GameScript { class __declspec(dllexport) Logger; }
 namespace GameScript { class __declspec(dllexport) ObjectBindPolicy; }
 namespace GameScript { class __declspec(dllexport) Profiler; }
 namespace GameScript { struct __declspec(dllexport) StatsEvent; }
+namespace GameScript { class __declspec(dllexport) Store; }
 namespace BSResource { class __declspec(dllexport) ArchiveFoundStreamCB; }
 namespace GameScript { class __declspec(dllexport) HandlePolicy; }
 namespace BSScript { struct __declspec(dllexport) ILoader; }
 namespace BSScript { struct __declspec(dllexport) IObjectHandlePolicy; }
 class __declspec(dllexport) BSMemStorageHeapAllocator;
 namespace BSScript { class __declspec(dllexport) SimpleAllocMemoryPagePolicy; }
+class __declspec(dllexport) InputEnableLayerDestroyedEvent;
 struct __declspec(dllexport) PositionPlayerEvent;
 namespace GameScript { class __declspec(dllexport) DelayFunctor; }
 
 #include <functional>
 #include <memory>
 #include <xtr1common>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -34,12 +40,18 @@ namespace GameScript { class __declspec(dllexport) DelayFunctor; }
 #include "bscore/bstsmallsharedarray.h"
 #include "bscore/bsttuple.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bslog.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresource.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsscript/bsscriptboundscript.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptevents.h"
 #include "bsscript/bsscriptiloader.h"
@@ -50,11 +62,13 @@ namespace GameScript { class __declspec(dllexport) DelayFunctor; }
 #include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscriptutilities.h"
 #include "bsscript/bsscriptvariable.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsmemstorage.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/bgsplayerevents.h"
+#include "game/magic/magictarget.h"
 #include "game/script/bgsgamescriptargumenthelpers.h"
 #include "game/script/bgsgamescriptdelayfunctor.h"
 #include "game/script/bgsgamescriptevents.h"
@@ -64,7 +78,9 @@ namespace GameScript { class __declspec(dllexport) DelayFunctor; }
 #include "game/script/bgsgamescriptobjectbindpolicy.h"
 #include "game/script/bgsgamescriptprofiler.h"
 #include "game/script/bgsgamescriptstore.h"
+#include "game/script/bgsgamescriptutils.h"
 #include "game/script/bgsgamevm.h"
+#include "game/script/bgsgamevm.local.h"
 #include "game/script/eventhandlers/bgsgamescriptbasiceventhandler.h"
 #include "game/script/eventhandlers/bgsgamescriptcombateventhandler.h"
 #include "game/script/eventhandlers/bgsgamescriptcustomeventhandler.h"
@@ -79,18 +95,26 @@ namespace GameScript { class __declspec(dllexport) DelayFunctor; }
 #include "game/script/eventhandlers/bgsgamescripttimereventhandler.h"
 #include "game/script/eventhandlers/bgsgamescripttrackedstatseventhandler.h"
 #include "game/script/eventhandlers/bgsgamescriptwaiteventhandler.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tes.h"
 #include "shared/misc/gridcell.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
 
+BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
+void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
 template BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable> &)>::BSTThreadScrapFunction(GameScript::SingleSimpleArgument<unsigned int> const &);
+template BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BaseCallbackAdapter *);
+template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(EventCallbackAdapter *);
+template BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(LatentCallback *);
 template BSTSmartPointer<BSScript::IStore, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(GameScript::Store *);
 template unsigned int BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Add<BSScript::Object *>(BSScript::Object *);
 template void BSSwap<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *>(BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *&, BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *&);
 template void BSSwap<BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *>(BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *&, BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *&);
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSScript::ErrorLogger *, BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger *>>>::ClearEach<UserLogDeleteFunctor>(UserLogDeleteFunctor &, bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<UserLogDeleteFunctor>(UserLogDeleteFunctor &, bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template void BSTFreeListElem<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::ConstructElem<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>);
 template void BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<GameScript::StatsEvent> *const &>(unsigned int, unsigned int, BSTEventSink<GameScript::StatsEvent> *const &);
@@ -101,6 +125,10 @@ template GameScript::TimerEventHandler * BSTSingletonSDMOpStaticBuffer<GameScrip
 template std::function<bool (BSScrapArray<BSScript::Variable> &)> BSCore::CreateThreadScrapFunction<bool (BSScrapArray<BSScript::Variable> &), GameScript::SingleSimpleArgument<unsigned int> const &>(GameScript::SingleSimpleArgument<unsigned int> const &);
 template unsigned int Find<BSTEventSink<GameScript::StatsEvent> *, ArrayEqualFunctor<BSTEventSink<GameScript::StatsEvent> *, BSTEventSink<GameScript::StatsEvent> *>, BSTArrayHeapAllocator, BSTEventSink<GameScript::StatsEvent> *>(BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<GameScript::StatsEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<GameScript::StatsEvent> *, BSTEventSink<GameScript::StatsEvent> *> const &);
 template unsigned int Find<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator, BSTEventSink<GameScript::StatsEvent> *>(BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<GameScript::StatsEvent> *const &);
+template void ActiveEffectList::ForEach<EffectEventRelayFunctor>(EffectEventRelayFunctor &);
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSScript::ErrorLogger *, BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger *>>>::ForEach<SaveUserLogFunctor>(SaveUserLogFunctor &) const;
+template void MagicTarget::ForEachActiveEffect<EffectEventRelayFunctor>(EffectEventRelayFunctor &);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<SaveUserLogFunctor>(SaveUserLogFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSScript::ErrorLogger *>(BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BSScript::ErrorLogger *&) const;
 template void BSTSingletonSDM<GameScript::BasicEventHandler, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<GameVM *>(GameVM *);
 template void BSTSingletonSDM<GameScript::FragmentEventHandler, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<GameVM *>(GameVM *);
@@ -253,12 +281,15 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned 
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template BSTSingletonImplicit<ScriptFoundCallback>::BSTSingletonImplicit();
 template BSTSingletonSDM<GameVM, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<GameVM, BSTSingletonSDMOpStaticBuffer<GameVM>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameVM>::BSTSingletonSDMOpStaticBuffer();
-template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<BSScript::IStore, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template std::_Unique_ptr_base<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>, 1>::_Unique_ptr_base(BaseCallbackAdapter *);
+template std::default_delete<BaseCallbackAdapter>::default_delete();
+template std::unique_ptr<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>>::unique_ptr();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> *, BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
@@ -270,6 +301,7 @@ template BSTArray<BSScript::Internal::ReadableStringTable::StringEntry, BSScrapA
 template BSTArray<unsigned __int64, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<GameScript::StatsEvent> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<GameScript::StatsEvent> *>::~BSTArrayIterator();
+template BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::~BSTCommonLLMessageQueue();
 template BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::~BSTCommonMessageQueue();
 template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::FragmentSystem::PackageFragments, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
@@ -282,11 +314,6 @@ template BSTDefaultScatterTable<unsigned __int64, unsigned int>::~BSTDefaultScat
 template BSTDefaultScatterTable<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>>::~BSTDefaultScatterTable();
 template BSTEventSink<BSScript::StatsEvent>::~BSTEventSink();
-template BSTEventSink<TESFormDeleteEvent>::~BSTEventSink();
-template BSTEventSink<TESFormIDRemapEvent>::~BSTEventSink();
-template BSTEventSink<TESInitScriptEvent>::~BSTEventSink();
-template BSTEventSink<TESResolveNPCTemplatesEvent>::~BSTEventSink();
-template BSTEventSink<TESUniqueIDChangeEvent>::~BSTEventSink();
 template BSTEventSink<InputEnableLayerDestroyedEvent>::~BSTEventSink();
 template BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::~BSTFreeList();
 template BSTFreeListElem<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::~BSTFreeListElem();
@@ -357,6 +384,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::Er
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template BSTSingletonImplicit<ScriptFoundCallback>::~BSTSingletonImplicit();
 template BSTSingletonSDM<GameVM, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<GameVM, BSTSingletonSDMOpStaticBuffer<GameVM>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameVM>::~BSTSingletonSDMOpStaticBuffer();
@@ -366,6 +394,7 @@ template BSTSmartPointer<BSScript::IStore, ::BSTSmartPointerIntrusiveRefCount>::
 template BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>, 512>::~BSTStaticFreeList();
 template std::unique_ptr<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>, std::default_delete<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>>>::~unique_ptr();
 template std::unique_ptr<BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>, std::default_delete<BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>>>::~unique_ptr();
+template std::unique_ptr<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>>::~unique_ptr();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template void BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>::operator delete(void *);
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -373,7 +402,6 @@ template BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntru
 template BSTSmartPointer<BSScript::IStore, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::IStore, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSScript::IStore, ::BSTSmartPointerIntrusiveRefCount> &&);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSScript::ErrorLogger *const &);
 template bool BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
-template bool BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::IStackCallbackFunctor const *) const;
 template bool BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<GameScript::StatsEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<GameScript::StatsEvent> *> const &) const;
@@ -381,10 +409,11 @@ template bool BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointer
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSTEventSink<GameScript::StatsEvent> *const & BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BaseCallbackAdapter * std::unique_ptr<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>>::operator->() const;
 template BSTEventSink<GameScript::StatsEvent> *& BSTArrayIterator<BSTEventSink<GameScript::StatsEvent> *>::operator*() const;
 template GameScript::DelayFunctor & BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
-template REFREventCallbacks::IEventCallback & BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template BSScript::IStackCallbackFunctor & BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BaseCallbackAdapter & std::unique_ptr<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>>::operator*() const;
 template BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> & BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template BSTArrayIterator<BSTEventSink<GameScript::StatsEvent> *> & BSTArrayIterator<BSTEventSink<GameScript::StatsEvent> *>::operator++();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
@@ -394,6 +423,7 @@ template void std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std:
 template bool std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSScrapArray<BSScript::Variable> &) const;
 template void std::default_delete<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>>::operator()(BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry> *) const;
 template void std::default_delete<BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>>::operator()(BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1> *) const;
+template void std::default_delete<BaseCallbackAdapter>::operator()(BaseCallbackAdapter *) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BSFixedString const &, BSScript::ErrorLogger *const &) const;
 template GameScript::Store * BSTSmartPointerIntrusiveRefCount<GameScript::Store>::Acquire(GameScript::Store *);
 template unsigned int BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<GameScript::StatsEvent> *const &);
@@ -439,6 +469,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTS
 template void BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSScript::Internal::ReadableStringTable::StringEntry, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::DoDeallocate(BSTFreeListElem<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *&);
+template bool BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::DoTryPop(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> &);
 template bool BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::DoTryPop(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> &);
 template bool BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::DoTryPush(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> & BSTFreeListElem<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::Elem();
@@ -601,9 +632,12 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixed
 template void BSTSetBase<BSTSetTraits<BSFixedString, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::Swap(BSTSetBase<BSTSetTraits<BSFixedString, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>> &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>>::SwapImpl(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>> &);
 template bool BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::TryLock() const;
+template bool BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::TryPop(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> &);
+template bool BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::TryPush(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::Unlock() const;
 template void std::unique_ptr<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>, std::default_delete<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>>>::_Delete();
 template void std::unique_ptr<BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>, std::default_delete<BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>>>::_Delete();
+template void std::unique_ptr<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>>::_Delete();
 template bool std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template BSTArrayIterator<BSTEventSink<GameScript::StatsEvent> *> BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::begin() const;
@@ -611,10 +645,11 @@ template BSTArrayIterator<BSTEventSink<GameScript::StatsEvent> *> BSTArray<BSTEv
 template BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::end() const;
 template std::default_delete<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>> & std::_Unique_ptr_base<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>, std::default_delete<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>>, 1>::get_deleter();
 template std::default_delete<BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>> & std::_Unique_ptr_base<BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>, std::default_delete<BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>>, 1>::get_deleter();
+template std::default_delete<BaseCallbackAdapter> & std::_Unique_ptr_base<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>, 1>::get_deleter();
+template BaseCallbackAdapter * std::unique_ptr<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>>::release();
+template void std::unique_ptr<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>>::reset(BaseCallbackAdapter *);
 
 #ifdef BETAVERSION
-BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
-void (*pBSScript_Internal_BindCObject_TESObjectREFR)(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const TESObjectREFR *, const BSScript::IObjectHandlePolicy &, BSScript::IVirtualMachine &) = &BSScript::Internal::BindCObject<TESObjectREFR>;
 template void BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSScript::LogEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSScript::LogEvent> *const &);
 template unsigned int Find<BSTEventSink<BSScript::LogEvent> *, ArrayEqualFunctor<BSTEventSink<BSScript::LogEvent> *, BSTEventSink<BSScript::LogEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSScript::LogEvent> *>(BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSScript::LogEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSScript::LogEvent> *, BSTEventSink<BSScript::LogEvent> *> const &);
 template unsigned int Find<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSScript::LogEvent> *>(BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSScript::LogEvent> *const &);

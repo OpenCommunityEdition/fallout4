@@ -9,28 +9,6 @@
 #include <stdint.h>
 #include <emmintrin.h>
 
-// @f4 0x141a9e3f0
-// hkMonitorStreamStringMap::hkMonitorStreamStringMap   hkmonitorstreamanalyzer.cpp:24
-namespace f4m_141a9e400 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
-};
-
-
-Object* hkMonitorStreamStringMap_ctor(Object* apArg1)
-{
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141a9e400
-
 // @f4 0x141a9e410
 // hkMonitorStreamStringMap::hkMonitorStreamStringMap   hkmonitorstreamanalyzer.cpp:28
 namespace f4m_141a9e420 {
@@ -44,46 +22,6 @@ hkMonitorStreamStringMap_ctor_2::hkMonitorStreamStringMap_ctor_2()
 {
 }
 }   // namespace f4m_141a9e420
-
-// @f4 0x141a9e420
-// hkMonitorStreamStringMap::StringMap::StringMap   hkmonitorstreamanalyzer.cpp:32
-namespace f4m_141a9e430 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void hkStringPtr_ctor(void*);
-
-void* hkMonitorStreamStringMap_StringMap_ctor(Object* apArg1)
-{
-    hkStringPtr_ctor(&apArg1->m8);
-    return apArg1;
-}
-}   // namespace f4m_141a9e430
-
-// @f4 0x141a9e450
-// hkMonitorStreamStringMap::StringMap::StringMap   hkmonitorstreamanalyzer.cpp:36
-namespace f4m_141a9e460 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void hkStringPtr_ctor_2(void*);
-
-void* hkMonitorStreamStringMap_StringMap_ctor_2(Object* apArg1)
-{
-    hkStringPtr_ctor_2(&apArg1->m8);
-    return apArg1;
-}
-}   // namespace f4m_141a9e460
 
 // @f4 0x141a9e480
 // hkMonitorStreamFrameInfo::hkMonitorStreamFrameInfo   hkmonitorstreamanalyzer.cpp:124
@@ -267,70 +205,6 @@ void hkMonitorStreamColorTable::setupDefaultColorTable() {
     addColor("Update All Vertex Frames (TB)", hkColor_DARKORANGE);
 }
 }   // namespace f4m_141a9e600
-
-// @f4 0x141a9edc0
-// hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer   hkmonitorstreamanalyzer.cpp:86
-namespace f4m_141a9edd0 {
-// src: PC_PDB_2019 0x141a9edd0
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc; // hkContainerDebugAllocator::s_alloc
-extern float hkMonitorStreamAnalyzer_g_lastFrameTime;             // last frame time (microseconds)
-
-struct hkResult
-{
-    hkResult(int e) : m_enum(e) {}
-    int m_enum;
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-
-template <class T> class hkArray
-{
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    hkResult reserve(int n, hkMemoryAllocator& alloc)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            return hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkMonitorStreamFrameInfo;
-
-class hkMonitorStreamAnalyzer
-{
-public:
-    hkMonitorStreamAnalyzer(int memorySize, int numThreads, int numSpus);
-    void resetNumThreads(int numThreads, int numSpus);
-    hkArray<hkArray<hkMonitorStreamFrameInfo> > m_frameInfos; // +0x00
-    hkArray<char> m_data;                                     // +0x10
-    int m_numThreads;
-    int m_numSpus;
-    const char* m_nodeIdForFrameOverview;                     // +0x28
-};
-
-hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer(int memorySize, int numThreads, int numSpus)
-{
-    hkMonitorStreamAnalyzer_g_lastFrameTime = 16666.6f;
-    m_data.reserve(memorySize, hkContainerDebugAllocator_s_alloc);
-    m_nodeIdForFrameOverview = "Physics 2012";
-    resetNumThreads(numThreads, numSpus);
-}
-}   // namespace f4m_141a9edd0
 
 // @f4 0x141a9ee70
 // hkMonitorStreamAnalyzer::captureFrameDetails   hkmonitorstreamanalyzer.cpp:427
@@ -570,122 +444,6 @@ void hkMonitorStreamAnalyzer::Node::setTimers(const hkMonitorStreamFrameInfo& fr
         m_absoluteStartTime = frameInfo.m_timerFactor1 * double(start.m_time1);
 }
 }   // namespace f4m_141aa09f0
-
-// @f4 0x141aa0a90
-// hkMonitorStreamAnalyzer::Node::setTimers   hkmonitorstreamanalyzer.cpp:518
-namespace f4m_141aa0aa0 {
-typedef uint32_t hkUint32;
-typedef uint16_t hkUint16;
-
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
-
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkMonitorStreamFrameInfo
-{
-    enum AbsoluteTimeCounter {};
-
-    hkStringPtr m_heading;
-    int m_indexOfTimer0;
-    int m_indexOfTimer1;
-    hkEnum<AbsoluteTimeCounter, hkUint32> m_absoluteTimeCounter;
-    float m_timerFactor0;
-    float m_timerFactor1;
-    int m_threadId;
-    int m_frameStreamStart;
-    int m_frameStreamEnd;
-};
-
-namespace hkMonitorStream
-{
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : public Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-    };
-
-    struct MultiTimerCommand
-    {
-        TimerCommand m_timerCommand;
-        hkUint32 m_callCount;
-    };
-}
-
-class hkMonitorStreamAnalyzer
-{
-public:
-    enum { NUM_VALUES = 12 };
-
-    struct Node
-    {
-        enum NodeType {};
-        enum NodeFlags {};
-
-        void setTimers(const hkMonitorStreamFrameInfo& frameInfo, const hkMonitorStream::MultiTimerCommand& multiTimer);
-
-        float m_value[NUM_VALUES];
-        hkUint32 m_count[NUM_VALUES];
-        hkArray<Node*, hkContainerHeapAllocator> m_children;
-        double m_absoluteStartTime;
-        Node* m_parent;
-        const char* m_name;
-        hkUint32 m_userFlags;
-        hkUint32 m_totalCallCountForChildren;
-        hkEnum<NodeType, hkUint16> m_type;
-        hkFlags<NodeFlags, hkUint16> m_flags;
-    };
-};
-
-// Adds the command's two timer readings (scaled to the frame's units) and its call count to this node's slots.
-// src: PC_PDB_2019 0x141aa0aa0
-void hkMonitorStreamAnalyzer::Node::setTimers(const hkMonitorStreamFrameInfo& frameInfo, const hkMonitorStream::MultiTimerCommand& multiTimer)
-{
-    const int id0 = frameInfo.m_indexOfTimer0;
-    if (id0 >= 0 && id0 < NUM_VALUES)
-    {
-        m_value[id0] += float(multiTimer.m_timerCommand.m_time0) * frameInfo.m_timerFactor0;
-        m_count[id0] += multiTimer.m_callCount;
-    }
-    const int id1 = frameInfo.m_indexOfTimer1;
-    if (id1 >= 0 && id1 < NUM_VALUES)
-    {
-        m_value[id1] += float(multiTimer.m_timerCommand.m_time1) * frameInfo.m_timerFactor1;
-        m_count[id1] += multiTimer.m_callCount;
-    }
-}
-}   // namespace f4m_141aa0aa0
 
 // @f4 0x141aa0d30
 // hkMonitorStreamAnalyzer::findMaxTimerNameIndent   hkmonitorstreamanalyzer.cpp:754
@@ -1680,55 +1438,6 @@ bool needsRebase(int64_t *a1,double a2,double *a3)
 }
 }   // namespace f4m_141aa52e0
 
-// @f4 0x141aa5440
-// hkMemoryAllocator::_bufAlloc<`anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector>   hkmemoryallocator.h:187
-namespace f4m_141aa5450 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct TimerCollector
-{
-    uint8_t unknown000[0xb0];
-};
-
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& size);
-};
-
-TimerCollector* hkMemoryAllocator_bufAlloc_3(hkMemoryAllocator* object, int& reqNumInOut)
-{
-    int n = reqNumInOut * 0xb0;
-    void* memory = object->unknown018(n);
-    reqNumInOut = n / 0xb0;
-    return static_cast<TimerCollector*>(memory);
-}
-}   // namespace f4m_141aa5450
-
-// @f4 0x141aa57e0
-// hkArrayUtil::destruct<`anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector>   hkarrayutil.inl:66
-namespace f4m_141aa57f0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace hkMonitorStreamAnalyzer
-{
-    class Node
-    {
-    public:
-        ~Node();
-        uint8_t unknown000[0xb0];
-    };
-}
-
-void hkArrayUtil_destruct(hkMonitorStreamAnalyzer::Node* nodes, uint32_t count)
-{
-    for (int index = (int)(count - 1); index >= 0; --index)
-        nodes[index].~Node();
-}
-}   // namespace f4m_141aa57f0
-
 // @f4 0x141aa61f0
 // hkMonitorStreamColorTable::ColorPair::ColorPair   hkmonitorstreamanalyzer.h:153
 namespace f4m_141aa6200 {
@@ -1749,156 +1458,6 @@ void* hkMonitorStreamColorTable_ColorPair_ctor_2(Object* apArg1, void* apArg2, i
     return apArg1;
 }
 }   // namespace f4m_141aa6200
-
-// @f4 0x141aa62e0
-// hkMonitorStreamAnalyzerPrintByTypeInfo::hkMonitorStreamAnalyzerPrintByTypeInfo   hkmonitorstreamanalyzer.cpp:1290
-namespace f4m_141aa62f0 {
-// src: PC_PDB_2019 0x141aa62f0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-namespace hkMonitorStreamAnalyzer {
-struct Node
-{
-public:
-    enum NodeType {};
-    Node(hkMonitorStreamAnalyzer::Node*, char const*, hkMonitorStreamAnalyzer::Node::NodeType);
-    ~Node();
-
-    uint8_t data[0x98];
-};
-}
-
-
-struct hkArray_hkMonitorStreamAnalyzer_Node_hkContainer_ba57
-{
-    hkArray_hkMonitorStreamAnalyzer_Node_hkContainer_ba57() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-struct hkArray_hkMonitorStreamAnalyzer_Node_hkContainer_ba57_A8
-{
-    hkArray_hkMonitorStreamAnalyzer_Node_hkContainer_ba57_A8() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-class hkMonitorStreamAnalyzerPrintByTypeInfo
-{
-public:
-    hkMonitorStreamAnalyzerPrintByTypeInfo();
-
-    hkMonitorStreamAnalyzer::Node m_this;   // 00
-    hkArray_hkMonitorStreamAnalyzer_Node_hkContainer_ba57 m_parents;   // 98 hkArray<hkMonitorStreamAnalyzer::Node,hkContainerDebugAllocator>
-    hkArray_hkMonitorStreamAnalyzer_Node_hkContainer_ba57_A8 m_children;   // A8 hkArray<hkMonitorStreamAnalyzer::Node,hkContainerDebugAllocator>
-};
-
-hkMonitorStreamAnalyzerPrintByTypeInfo::hkMonitorStreamAnalyzerPrintByTypeInfo()
-    : m_this(0, 0, (hkMonitorStreamAnalyzer::Node::NodeType)0), m_parents(), m_children()
-{
-}
-}   // namespace f4m_141aa62f0
-
-// @f4 0x141aa6560
-// hkArray<`anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector,hkContainerTempAllocator>::~hkArray<`anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector,hkContainerTempAllocator>   hkarray.inl:533
-namespace f4m_141aa6570 {
-namespace hkMonitorStreamAnalyzer
-{
-    struct Node
-    {
-        ~Node();
-    };
-}
-
-namespace
-{
-    struct hkMonitorStreamAnalyzer_TimerCollector
-    {
-        hkMonitorStreamAnalyzer::Node m_node;
-        int64_t m_data08;
-        int64_t m_data10;
-        int64_t m_data18;
-        int64_t m_data20;
-        int64_t m_data28;
-        int64_t m_data30;
-        int64_t m_data38;
-        int64_t m_data40;
-        int64_t m_data48;
-        int64_t m_data50;
-        int64_t m_data58;
-        int64_t m_data60;
-        int64_t m_data68;
-        int64_t m_data70;
-        int64_t m_data78;
-        int64_t m_data80;
-        int64_t m_data88;
-        int64_t m_data90;
-        int64_t m_data98;
-        int64_t m_dataA0;
-        int64_t m_dataA8;
-    };
-}
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-
-struct hkContainerTempAllocator
-{
-    static hkMemoryAllocator& get(const void*)
-    {
-        return hkContainerTempAllocator_s_alloc;
-    }
-};
-
-template <typename T>
-class hkArrayBase
-{
-protected:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    ~hkArray();
-};
-
-// src: PC_PDB_2019 0x141aa6570
-template <>
-hkArray<hkMonitorStreamAnalyzer_TimerCollector, hkContainerTempAllocator>::~hkArray()
-{
-    int n = this->m_size;
-    hkMonitorStreamAnalyzer_TimerCollector* p = this->m_data;
-    while (--n >= 0)
-    {
-        p[n].m_node.~Node();
-    }
-    this->m_size = 0;
-    if ((this->m_capacityAndFlags & 0x80000000) == 0)
-    {
-        hkMemoryAllocator& a = hkContainerTempAllocator::get(this);
-        a.bufFree(this->m_data, (this->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkMonitorStreamAnalyzer_TimerCollector));
-    }
-    this->m_data = 0;
-    this->m_capacityAndFlags = (int)0x80000000;
-}
-}   // namespace f4m_141aa6570
 
 // @f4 0x141aa6a20
 // `anonymous namespace'::Indenter::~Indenter
@@ -2001,78 +1560,6 @@ void hkMonitorStreamAnalyzerPrintByTypeInfo_op_delete(void* object)
 }
 }   // namespace f4m_141aa6cc0
 
-// @f4 0x141aa6df0
-// hkMonitorStreamAnalyzer::Node::operator=
-namespace f4m_141aa6e00 {
-// A node of the monitor stream analyzer's timer tree: per-timer values and counts, the children, start time,
-// parent, name, flags and type. Assignment copies every member, the fixed arrays element by element.
-
-// The container heap allocator's static instance (hkContainerHeapAllocator::s_alloc) is not in the symbol map, so the
-// arrays reach it through its placeholder. The allocator only decides where memory comes from; the arrays are the
-// SDK's hkArray.
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ContainerHeap
-{
-    hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-};
-
-class hkMonitorStreamAnalyzer
-{
-public:
-    struct Node
-    {
-        enum NodeType
-        {
-            NODE_TYPE_TIMER,
-            NODE_TYPE_DIRECTORY,
-            NODE_TYPE_SINGLE
-        };
-
-        enum NodeFlags
-        {
-            NODE_FLAGS_NONE = 0
-        };
-
-        enum
-        {
-            NUM_VALUES = 12
-        };
-
-        Node& operator=(const Node& other);
-
-        hkReal m_value[NUM_VALUES];
-        hkUint32 m_count[NUM_VALUES];
-        hkArray<Node*, ContainerHeap> m_children;
-        double m_absoluteStartTime;
-        Node* m_parent;
-        const char* m_name;
-        hkUint32 m_userFlags;
-        hkUint32 m_totalCallCountForChildren;
-        hkEnum<NodeType, hkUint16> m_type;
-        hkFlags<NodeFlags, hkUint16> m_flags;
-    };
-};
-
-// src: PC_PDB_2019 0x141aa6e00
-hkMonitorStreamAnalyzer::Node& hkMonitorStreamAnalyzer::Node::operator=(const Node& other)
-{
-    for (unsigned i = 0; i < NUM_VALUES; i++)
-        m_value[i] = other.m_value[i];
-    for (unsigned i = 0; i < NUM_VALUES; i++)
-        m_count[i] = other.m_count[i];
-    m_children = other.m_children;
-    m_absoluteStartTime = other.m_absoluteStartTime;
-    m_parent = other.m_parent;
-    m_name = other.m_name;
-    m_userFlags = other.m_userFlags;
-    m_totalCallCountForChildren = other.m_totalCallCountForChildren;
-    m_type = other.m_type;
-    m_flags = other.m_flags;
-    return *this;
-}
-}   // namespace f4m_141aa6e00
-
 // @f4 0x141aa7210
 // hkMonitorStreamAnalyzerPrintByTypeInfo::`scalar deleting destructor'
 namespace f4m_141aa7220 {
@@ -2131,23 +1618,6 @@ void* hkMonitorStreamAnalyzerPrintByTypeInfo::hkMonitorStreamAnalyzerPrintByType
     return this;
 }
 }   // namespace f4m_141aa7220
-
-// @f4 0x141aa7260
-// `anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector::`scalar deleting destructor'
-namespace f4m_141aa7270 {
-void op_delete(void*);
-void hkMonitorStreamAnalyzer_Node_dtor(void*, int);
-
-void* hkMonitorStreamAnalyzer_TimerCollector_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    hkMonitorStreamAnalyzer_Node_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141aa7270
 
 // @f4 0x141aa7780
 // hkArrayBase<hkMonitorStreamAnalyzer::Node>::_expandBy   hkarray.inl:351
@@ -2248,28 +1718,6 @@ T* hkArrayBase<T>::_expandBy(hkMemoryAllocator& alloc, int n)
 template hkMonitorStreamAnalyzer::Node* hkArrayBase<hkMonitorStreamAnalyzer::Node>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace f4m_141aa7790
 
-// @f4 0x141aa7fa0
-// hkArrayBase<`anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector>::clear   hkarray.inl:90
-namespace f4m_141aa7fb0 {
-struct hkMonitorStreamAnalyzer { struct Node { char unk00[0xb0]; ~Node() throw(); }; };
-struct TimerCollector { hkMonitorStreamAnalyzer::Node node; };
-struct hkArrayBaseTimerCollector
-{
-    TimerCollector* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_clear();
-};
-// src: PC_PDB_2019 0x141aa7fb0
-void hkArrayBaseTimerCollector::hkArrayBase_clear()
-{
-    TimerCollector* d = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-        d[i].~TimerCollector();
-    m_size = 0;
-}
-}   // namespace f4m_141aa7fb0
-
 // @f4 0x141aa8140
 // `anonymous namespace'::Indenter::clear   hkmonitorstreamanalyzer.cpp:1895
 namespace f4m_141aa8150 {
@@ -2302,52 +1750,6 @@ void Indenter_clear(Object* apArg1)
     apArg1->m0->m0 = 0;
 }
 }   // namespace f4m_141aa8150
-
-// @f4 0x141aa83b0
-// hkArray<`anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector,hkContainerTempAllocator>::clearAndDeallocate   hkarray.h:343
-namespace f4m_141aa83c0 {
-// src: PC_PDB_2019 0x141aa83c0
-// hkArray<TimerCollector, hkContainerTempAllocator>::clearAndDeallocate
-
-class hkMonitorStreamAnalyzer
-{
-public:
-    struct Node
-    {
-        ~Node();
-        void* m_children[22];    // 00 child array and timing fields; 0xb0 bytes in all
-    };
-};
-
-// hkContainerTempAllocator::s_alloc, the temp allocator instance.
-extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
-
-struct TimerCollectorArray
-{
-    hkMonitorStreamAnalyzer::Node* m_data;    // 00
-    int m_size;                               // 08
-    int m_capacityAndFlags;                   // 0c
-
-    void hkArray_clearAndDeallocate();
-};
-
-void TimerCollectorArray::hkArray_clearAndDeallocate()
-{
-    hkMonitorStreamAnalyzer::Node* elements = m_data;
-    for (int index = m_size - 1; index >= 0; --index)
-    {
-        elements[index].~Node();
-    }
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-    {
-        hkMemoryAllocator& allocator = hkContainerTempAllocator_s_alloc;
-        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkMonitorStreamAnalyzer::Node));
-    }
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace f4m_141aa83c0
 
 // @f4 0x141aa86e0
 // hkArray<hkMonitorStreamAnalyzer::Node,hkContainerDebugAllocator>::expandBy   hkarray.h:352
@@ -2431,42 +1833,6 @@ hkMonitorStreamAnalyzer::Node* hkArray<hkMonitorStreamAnalyzer::Node, hkContaine
     return this->m_data + oldSize;
 }
 }   // namespace f4m_141aa86f0
-
-// @f4 0x141aa8b30
-// hkCompareInfosBySize   hkmonitorstreamanalyzer.cpp:1299
-namespace f4m_141aa8b40 {
-struct Record_141aa8b40 { unsigned char unknown[4]; float key; };
-
-bool hkCompareInfosBySize_f(const Record_141aa8b40* left, const Record_141aa8b40* right)
-{
-    return !(left->key >= right->key);
-}
-}   // namespace f4m_141aa8b40
-
-// @f4 0x141aa8b40
-// `anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector::init   hkmonitorstreamanalyzer.cpp:3091
-namespace f4m_141aa8b50 {
-extern uint64_t hkString_strLen(uint64_t);
-extern uint64_t hkMonitorStreamAnalyzer_Node_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
-extern void hkMonitorStreamAnalyzer_Node_dtor(uint64_t);
-extern void hkMonitorStreamAnalyzer_Node_op_assign(uint64_t, uint64_t);
-
-void hkMonitorStreamAnalyzer_TimerCollector_init(int64_t argument1,uint64_t argument2)
-{
-  int value1;
-  uint64_t value2;
-  uint8_t buffera8 [160];
-
-  value2 = hkMonitorStreamAnalyzer_Node_ctor((uint64_t)(buffera8), (uint64_t)(0), (uint64_t)(argument2), (uint64_t)(0));
-  hkMonitorStreamAnalyzer_Node_op_assign((uint64_t)(argument1), (uint64_t)(value2));
-  hkMonitorStreamAnalyzer_Node_dtor((uint64_t)(buffera8));
-  value1 = (int)hkString_strLen((uint64_t)(argument2));
-  *(int *)(argument1 + 0x98) = value1 + 1;
-  *(uint64_t *)(argument1 + 0xa0) = 0;
-  *(uint32_t *)(argument1 + 0xa8) = 0;
-  return;
-}
-}   // namespace f4m_141aa8b50
 
 // @f4 0x141aa8f40
 // `anonymous namespace'::Indenter::right   hkmonitorstreamanalyzer.cpp:1889

@@ -7,6 +7,7 @@ namespace BSTextureStreamer { struct __declspec(dllexport) TextureModifyBatch; }
 #include <xmemory0>
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstintrusiverbtree.h"
 #include "bscore/bstobjectarena.h"
@@ -24,6 +25,7 @@ namespace BSTextureStreamer { struct __declspec(dllexport) TextureModifyBatch; }
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestream.h"
+#include "bsresource/bsresourceutil.h"
 #include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

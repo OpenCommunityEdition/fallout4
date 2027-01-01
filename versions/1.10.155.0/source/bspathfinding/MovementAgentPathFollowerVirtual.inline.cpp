@@ -2,10 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingActorAttributes;
 
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentpathfollowervirtual.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"

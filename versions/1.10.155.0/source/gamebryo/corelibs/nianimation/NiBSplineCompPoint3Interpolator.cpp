@@ -1,6 +1,7 @@
 #include <float.h>
 #include "gamebryo/corelibs/nianimation/nibsplinecomppoint3interpolator.h"
 #include "gamebryo/corelibs/nianimation/nibsplinepoint3interpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
@@ -29,6 +30,12 @@ float NiBSplineCompPoint3Interpolator::GetHalfRange(unsigned short usChannel) co
 
 bool NiBSplineCompPoint3Interpolator::UsesCompressedControlPoints() const {
     return true;
+}
+
+void NiBSplineCompPoint3Interpolator::CopyMembers(NiBSplineCompPoint3Interpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBSplinePoint3Interpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_afCompScalars[0] = m_afCompScalars[0];
+    pkDest->m_afCompScalars[1] = m_afCompScalars[1];
 }
 
 namespace CreateNS_NiBSplineCompPoint3Interpolator {

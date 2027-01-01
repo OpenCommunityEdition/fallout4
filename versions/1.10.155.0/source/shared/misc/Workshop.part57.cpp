@@ -129,24 +129,6 @@ void Workshop_UpdateItemVerticalDistance(void* self, bool increase, float delta)
 }
 }   // namespace f4m_14020b370
 
-// @f4 0x14020b3c0
-// Workshop::ResetItemLocalSpaceTransl   workshop.cpp:13912
-namespace f4m_14020b3d0 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da8;
-extern float DAT_142c66a68;
-extern float Workshop_PlacementItemTranslLS;
-extern float DAT_1458dfe48;
-extern float DAT_1458dfe44;
-
-void Workshop_ResetItemLocalSpaceTransl()
-{
-    Workshop_PlacementItemTranslLS = NiPoint3_ZERO;
-    DAT_1458dfe48 = DAT_145c08da8;
-    DAT_1458dfe44 = DAT_142c66a68;
-}
-}   // namespace f4m_14020b3d0
-
 // @f4 0x14020b400
 // Workshop::SetAdjustmentMode   workshop.cpp:13921
 namespace f4m_14020b410 {

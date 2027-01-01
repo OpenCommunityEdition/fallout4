@@ -16,61 +16,6 @@
 #include <atomic>
 #include <stddef.h>
 
-// @f4 0x1404ac700
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404ac710 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1404ac710
-
-// @f4 0x1404ac750
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404ac760 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1404ac760
-
 // @f4 0x1404ac7a0
 // BGSImpactDataSet::BGSImpactDataSet   bgsimpactdataset.cpp:44
 namespace f4m_1404ac7b0 {
@@ -117,68 +62,6 @@ BGSImpactDataSet* BGSImpactDataSet_ctor(BGSImpactDataSet* self)
     return self;
 }
 }   // namespace f4m_1404ac7b0
-
-// @f4 0x1404ac800
-// BGSImpactDataSet::~BGSImpactDataSet   bgsimpactdataset.cpp:52
-namespace f4m_1404ac810 {
-struct TESFileArray;
-struct BGSImpactData;
-struct BGSMaterialType;
-
-struct TESForm {
-    const void* dispatch;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-struct BGSPreloadable {
-    const void* dispatch;
-};
-
-struct ImpactMapEntry {
-    const BGSMaterialType* material;
-    BGSImpactData* impact;
-    ImpactMapEntry* next;
-};
-
-struct ImpactTableState {
-    uint32_t reserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ImpactMapEntry* sentinel;
-    uint64_t allocatorReserved;
-    ImpactMapEntry* entries;
-};
-
-struct ImpactMap {
-    uint64_t reserved;
-    ImpactTableState table;
-};
-
-struct BGSImpactDataSet : TESForm, BGSPreloadable {
-    ImpactMap impactMap;
-};
-
-extern const void* const DAT_142c8f808[];
-extern const void* const DAT_142c8fa68[];
-extern const void* const DAT_142c4bf38[];
-void BSTScatterTableBase_dtor(ImpactTableState* table);
-void TESForm_dtor(TESForm* form);
-
-// RTTI: BGSImpactDataSet and BaseFormComponent.
-extern "C" void BGSImpactDataSet_dtor(BGSImpactDataSet* data)
-{
-    data->TESForm::dispatch = DAT_142c8f808;
-    data->BGSPreloadable::dispatch = DAT_142c8fa68;
-    BSTScatterTableBase_dtor(&data->impactMap.table);
-    data->BGSPreloadable::dispatch = DAT_142c4bf38;
-    TESForm_dtor(data);
-}
-}   // namespace f4m_1404ac810
 
 // @f4 0x1404aca20
 // BGSImpactDataSet::Load   bgsimpactdataset.cpp:92
@@ -708,20 +591,6 @@ void* ScatterTableFindValue_1404acde0(Owner_1404acde0* table, uint64_t key)
 }
 }   // namespace f4m_1404acde0
 
-// @f4 0x1404ace60
-// BGSImpactDataSet::GetImpactData   bgsimpactdataset.cpp:263
-namespace f4m_1404ace70 {
-extern "C" {
-    void* BGSMaterialType_GetMaterialFromID(int32_t param_ecx, int32_t param_edx);
-    void BGSImpactDataSet_GetImpactData(void* param_rcx, void* param_rdx);
-}
-
-void BGSImpactDataSet_GetImpactData_2(void* param_rcx, int32_t param_edx) {
-    void* result = BGSMaterialType_GetMaterialFromID(param_edx, param_edx);
-    BGSImpactDataSet_GetImpactData(param_rcx, result);
-}
-}   // namespace f4m_1404ace70
-
 // @f4 0x1404ace90
 // BGSImpactDataSet::TestHavokLayer   bgsimpactdataset.cpp:273
 namespace f4m_1404acea0 {
@@ -825,164 +694,6 @@ void BGSImpactDataSet::BGSImpactDataSet_TestHavokLayer()
 	}
 }
 }   // namespace f4m_1404acea0
-
-// @f4 0x1404ad1b0
-// <lambda_4d49f3868825e4eb4046fdb8d3272fa3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404ad1c0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4d49f386_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1404ad1c0
-
-// @f4 0x1404ad230
-// <lambda_9f77fee019f4f2a35c0210738ca7c7b8>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404ad240 {
-struct HandleOwner1404ad240 {
-    char header[0x200];
-    char handleTable[8];
-};
-
-extern HandleOwner1404ad240* DAT_1438ccfd8;
-extern void BSResource_Streamer_RescheduleEntry_3(void* table, void* object, uint32_t handle);
-
-// src: reasoned name (visitor: adds each non-null object to the owner's table under its handle, keeps iterating)
-bool RegisterHandleVisitor1404ad240(const uint32_t* handle, void** object)
-{
-    if (*object) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8->handleTable, *object, *handle);
-    }
-    return false;
-}
-}   // namespace f4m_1404ad240
-
-// @f4 0x1404ad2c0
-// <lambda_430c314f88a57a37e6b6ac2c194b3d81>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404ad2d0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_430c314f_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1404ad2d0
-
-// @f4 0x1404ad310
-// <lambda_430c314f88a57a37e6b6ac2c194b3d81>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1404ad320 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_430c314f(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1404ad320
-
-// @f4 0x1404ad390
-// <lambda_29158408d844d424f005ad32564a66ee>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404ad3a0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_29158408_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1404ad3a0
-
-// @f4 0x1404ad3b0
-// <lambda_29158408d844d424f005ad32564a66ee>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1404ad3c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_29158408(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1404ad3c0
-
-// @f4 0x1404ad660
-// TESDataHandler::ForEachFormOfType<`anonymous namespace'::ImpactDataSetUtilFunctor>   tesdatahandler.h:384
-namespace f4m_1404ad670 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
-};
-
-struct ListOwner {
-    uint8_t field_00[0x68];
-    PointerArray lists[1];
-};
-
-int ImpactDataSetUtilFunctor_op_call(void* context, void* item);
-
-void TESDataHandler_ForEachFormOfType(ListOwner* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
-    for (void* item : list) {
-        if (item != nullptr && ImpactDataSetUtilFunctor_op_call(context, item) == 0) {
-            break;
-        }
-    }
-}
-}   // namespace f4m_1404ad670
 
 // @f4 0x1404ad740
 // BSTBTreePolicy<BGSImpactData *,BGSImpactData *,BSTScrapSet<BGSImpactData *>::Entry,BSTObjectArenaScrapAlloc,128,0>::InsertEntry<BSTBTreePolicy<BGSImpactData *,BGSImpactData *,BSTScrapSet<BGSImpactData   bstbtree.h:531
@@ -1317,60 +1028,6 @@ int ImpactDataSetUtilFunctor_op_call(ImpactVisitor **cache, BGSMaterialType *inp
 }
 }   // namespace f4m_1404aec70
 
-// @f4 0x1404af030
-// BGSImpactDataSet::`scalar deleting destructor'
-namespace f4m_1404af040 {
-struct ImpactEntryTable;
-struct ImpactDataSet;
-struct MemoryManager;
-
-extern const void* const DAT_142c8f808[];
-extern const void* const DAT_142c8fa68[];
-extern const void* const DAT_142c4bf38[];
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSTScatterTableBase_dtor(ImpactEntryTable* table);
-void TESForm_dtor(ImpactDataSet* form);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct ImpactEntryTable
-{
-    uint32_t policy;
-};
-
-struct ImpactDataSet
-{
-    const void* const* formDispatch;
-    uint64_t formState[3];
-    const void* const* componentDispatch;
-    uint64_t componentState;
-    ImpactEntryTable entries;
-
-    void Destroy()
-    {
-        formDispatch = DAT_142c8f808;
-        componentDispatch = DAT_142c8fa68;
-        BSTScatterTableBase_dtor(&entries);
-        componentDispatch = DAT_142c4bf38;
-        TESForm_dtor(this);
-    }
-};
-
-ImpactDataSet* BGSImpactDataSet_scalar_deleting_destructor(ImpactDataSet* form, unsigned int flags)
-{
-    form->Destroy();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, form, false);
-    }
-    return form;
-}
-}   // namespace f4m_1404af040
-
 // @f4 0x1404afd80
 // BSTBTreePolicy<BGSImpactData *,BGSImpactData *,BSTScrapSet<BGSImpactData *>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtIfNotPresentImpl   bstbtree.h:291
 namespace f4m_1404afd90 {
@@ -1516,18 +1173,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_4(Tree_1404afeb0* tree, const uint64_t
     return inserted;
 }
 }   // namespace f4m_1404afeb0
-
-// @f4 0x1429cfdc0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429cfdd0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429cfdd0
 
 // @f4 0x1429cfdd0
 // `anonymous namespace'::`dynamic initializer for 'sImpactDataSetFactory''   bgsimpactdataset.cpp:36

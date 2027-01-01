@@ -15,7 +15,10 @@ class __declspec(dllexport) ImageSpaceManager;
 #include <memory>
 #include <xmemory0>
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
@@ -25,6 +28,7 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsmenu/tmenufactory.h"
 #include "bsmenu/ui.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
@@ -42,6 +46,9 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -105,6 +112,7 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<InventoryInterface::H
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template TMenuFactory<BarterMenu, g_pBarterMenuNameA>::TMenuFactory(void (*)());
 template std::_Unique_ptr_base<InventoryUpdateData, std::default_delete<InventoryUpdateData>, 1>::_Unique_ptr_base(InventoryUpdateData *);
 template std::_Unique_ptr_base<OpenBarterMenuMessage, std::default_delete<OpenBarterMenuMessage>, 1>::_Unique_ptr_base(OpenBarterMenuMessage *);
 template std::default_delete<InventoryUpdateData>::default_delete();
@@ -166,6 +174,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, ::BSTScatt
 template void BSTScatterTableKernel<BSTScatterTableTraits<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage> *, InventoryInterface::Handle const &, BarterMenu::ItemBarterData *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, int const &);
 template UI * BSTSingletonSDMOpStaticBuffer<UI>::Create();
+template IMenu * TMenuFactory<BarterMenu, g_pBarterMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage> *);
@@ -248,6 +257,8 @@ template InventoryUpdateData * std::unique_ptr<InventoryUpdateData, std::default
 template OpenBarterMenuMessage * std::unique_ptr<OpenBarterMenuMessage, std::default_delete<OpenBarterMenuMessage>>::release();
 
 #ifdef BETAVERSION
+template InventoryUpdateData & mustDerefHelper::mustDerefT<InventoryUpdateData>(InventoryUpdateData *, char const *);
+template OpenBarterMenuMessage & mustDerefHelper::mustDerefT<OpenBarterMenuMessage>(OpenBarterMenuMessage *, char const *);
 template BSTScatterTableBase<BSTScatterTableTraits<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<InventoryInterface::Handle const, BarterMenu::ItemBarterData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);

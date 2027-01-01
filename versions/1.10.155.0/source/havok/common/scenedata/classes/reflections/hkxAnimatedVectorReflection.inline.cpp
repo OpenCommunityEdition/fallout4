@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkxAnimatedVector;
 
+#include "havok/common/scenedata/attributes/hkxanimatedvector.h"
 #include "havok/source/common/scenedata/attributes/hkxanimatedvector.h"
 

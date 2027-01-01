@@ -1,19 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScriptObjectTypeInfo.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSBitWriter;
 namespace BSScript { class __declspec(dllexport) PropertyGroupInfo; }
 namespace BSScript { class __declspec(dllexport) PropertyTypeInfo; }
 namespace BSScript { class __declspec(dllexport) ObjectTypeInfo; }
-class __declspec(dllexport) BSBitWriter;
 
+#include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bsmain/bsbitstream.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
+#include "bsscript/bsscriptobjecttypeinfo.local.h"
 #include "bsscript/bsscriptpropertytypeinfo.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
@@ -37,6 +41,7 @@ template BSScript::ObjectTypeInfo::VariableInfo const * BSScript::ObjectTypeInfo
 template BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount> const * BSScript::ObjectTypeInfo::BinarySearch<BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount> const *, unsigned int, char const *) const;
 template void BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::CopyTo<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &) const;
+template BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachVariable<BSScript::MemberHashBuilderFunctor>(BSScript::MemberHashBuilderFunctor &, BSScript::ObjectTypeInfo::ParentTraversalOrder) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, unsigned int &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *>(BSTScatterTableEntry<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *&) const;
 template void BSScript::ErrorLogger::PostError<char[1024]>(char const (&)[1024], BSScript::ErrorLogger::Severity);
@@ -182,6 +187,7 @@ template BSFixedString const & BSTScatterTableEntry<BSFixedString, BSTScrapHashM
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, BSScript::PropertyTypeInfo, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, BSScript::TypeInfo, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template struct Emit<const char * (BSScript::ObjectTypeInfo::UserFlagInfo::*)() const, &BSScript::ObjectTypeInfo::UserFlagInfo::QName>;
+template struct Emit<bool (BSScript::ObjectTypeInfo::UserFlagInfo::*)() const, &BSScript::ObjectTypeInfo::UserFlagInfo::QSetOnObject>;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned char, BSTDefaultScrapScatterTable<BSFixedString, unsigned char>>>::QSize() const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *, BSTDefaultScrapScatterTable<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *>>>::QSize() const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>>>>::QSize() const;

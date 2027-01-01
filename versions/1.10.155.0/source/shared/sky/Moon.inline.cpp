@@ -1,18 +1,26 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Moon.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiBillboardNode;
 class __declspec(dllexport) NiColor;
+class __declspec(dllexport) Sky;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) TESClimate;
-class __declspec(dllexport) NiBillboardNode;
 class __declspec(dllexport) Stars;
 class __declspec(dllexport) Sun;
+class __declspec(dllexport) NiAlphaProperty;
 class __declspec(dllexport) BSSkyShaderProperty;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/shaders/bsskyshaderproperty.h"
+#include "game/magic/referenceeffect.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -24,6 +32,7 @@ class __declspec(dllexport) BSSkyShaderProperty;
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/sky/sky.h"
 #include "shared/sky/stars.h"
 #include "shared/sky/sun.h"
 #include "shared/tesforms/world/tesclimate.h"

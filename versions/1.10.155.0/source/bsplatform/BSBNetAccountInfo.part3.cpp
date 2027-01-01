@@ -61,25 +61,6 @@ void BSPlatform::BSBNetAccountInfo::AcceptLegalDocument(int aiDocumentId)
 }
 }   // namespace f4m_14256be00
 
-// @f4 0x14256be80
-// BSPlatform::BSBNetAccountInfo::GetAcceptedLegalDocuments   bsbnetaccountinfo.cpp:64
-namespace f4m_14256be90 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-};
-
-void BSTArray_CopyTo(void*);
-
-void BSPlatform_BSBNetAccountInfo_GetAcceptedLegalDocuments(Object* apArg1)
-{
-    BSTArray_CopyTo(&apArg1->m28);
-}
-}   // namespace f4m_14256be90
-
 // @f4 0x14256be90
 // BSPlatform::BSBNetAccountInfo::Clear   bsbnetaccountinfo.cpp:72
 namespace f4m_14256bea0 {

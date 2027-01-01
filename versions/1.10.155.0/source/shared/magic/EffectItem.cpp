@@ -15,6 +15,9 @@ EFFECT_ITEM_PRE_22::EFFECT_ITEM_PRE_22() : iMagnitude(0), iArea(0), iDuration(0)
 
 namespace {
 
-EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc(EffectItem *apItem, const char *apBeginTagFormat, const char *apEndTagFormat, float aCalcedMagnitude, float aCalcedDuration) : pItem(apItem), pBeginTagFormat(apBeginTagFormat), pEndTagFormat(apEndTagFormat), CalcedMagnitude(aCalcedMagnitude), CalcedDuration(aCalcedDuration) {}
+EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc(EffectItem *apItem, const char *apBeginTagFormat, const char *apEndTagFormat,
+                                                     float aCalcedMagnitude, float aCalcedDuration) : pItem(apItem),
+                                                     pBeginTagFormat(apBeginTagFormat), pEndTagFormat(apEndTagFormat),
+                                                     CalcedMagnitude(aCalcedMagnitude), CalcedDuration(aCalcedDuration) {}
 
 }  // namespace

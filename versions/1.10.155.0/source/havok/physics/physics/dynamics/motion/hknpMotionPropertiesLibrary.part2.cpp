@@ -575,35 +575,3 @@ void hkFreeListArray<ELEMENT, INDEX, GROWTH, OPERATIONS>::grow(int growth)
 
 template void hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::grow(int);
 }   // namespace f4m_1416e83c0
-
-// @f4 0x1416e8610
-// hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::release   hkfreelistarray.inl:138
-namespace f4m_1416e8620 {
-extern const float DAT_142dbc0e0;
-extern const float DAT_142c48d60;
-struct MotionPropertiesIdTag;
-struct hknpMotionPropertiesId:hkHandle<unsigned short,0xffff,MotionPropertiesIdTag>{enum Preset { PRESET_DYNAMIC=1 };};
-class hknpMotionProperties {public:
- struct FreeListArrayOperations;
- unsigned m_nextFree,field04;unsigned __int64 field08,field10,field18,field20,field28,field30;
- unsigned char m_emptyMarker,field39;unsigned short field3a;unsigned field3c;
- void setPreset(hknpMotionPropertiesId::Preset,float,float);
- __forceinline hknpMotionProperties():m_nextFree(0){setPreset(hknpMotionPropertiesId::PRESET_DYNAMIC,9.81f,1.0f);}
-};
-struct hknpMotionProperties::FreeListArrayOperations {
- __forceinline static void setEmpty(hknpMotionProperties& value,int next) {
-  new(&value)hknpMotionProperties;
-  value.m_nextFree=next;
-  value.m_emptyMarker=0xff;
- }
-};
-template<class T,class ID,int BLOCK,class OPS> class hkFreeListArray {public:
- hkArray<T> m_elements;int m_firstFree;
- void release(ID index);
-};
-// src: PC_PDB_2019 0x1416e8620
-template<> void hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::release(hknpMotionPropertiesId index){
- hknpMotionProperties::FreeListArrayOperations::setEmpty(m_elements[index.value()],m_firstFree);
- m_firstFree=index.value();
-}
-}   // namespace f4m_1416e8620

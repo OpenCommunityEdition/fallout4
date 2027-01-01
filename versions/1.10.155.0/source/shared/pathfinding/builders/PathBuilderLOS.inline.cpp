@@ -1,14 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathBuilderLOS.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NavMeshSearchLOS;
+class __declspec(dllexport) BSPathingSolution;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/builders/pathbuilderlos.local.h"
 #include "shared/pathfinding/searches/navmeshsearchlos.h"

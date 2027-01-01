@@ -170,22 +170,3 @@ int32_t NiFormArray::GetIndexForForm(TESForm* form)
     return -1;
 }
 }   // namespace f4m_1401e21a0
-
-// @f4 0x1401e21d0
-// NiFormArray::GetFormAt   niformarray.cpp:101
-namespace f4m_1401e21e0 {
-struct Array
-{
-    uint8_t unknown000[8];
-    uint64_t* items;
-    uint32_t unknown010;
-    uint32_t count;
-};
-
-uint64_t NiFormArray_GetFormAt(Array* array, uint32_t index)
-{
-    if (index < array->count)
-        return array->items[index];
-    return 0;
-}
-}   // namespace f4m_1401e21e0

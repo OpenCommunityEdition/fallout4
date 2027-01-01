@@ -1,5 +1,13 @@
 #include "shared/tesforms/character/bgsvoicetype.h"
 #include "shared/tesforms/character/tesnpcdef.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+
+extern BGSDefaultObject DefaultFemaleVoice;
+extern BGSDefaultObject DefaultMaleVoice;
+
+BGSVoiceType *BGSVoiceType::QDefaultVoiceType(SEX aeSex) {
+    return static_cast<BGSVoiceType *>(aeSex == SEX_MALE ? DefaultMaleVoice.QForm() : DefaultFemaleVoice.QForm());
+}
 
 void BGSVoiceType::SetSex(SEX aeSex) {
     if (aeSex == SEX_FEMALE)

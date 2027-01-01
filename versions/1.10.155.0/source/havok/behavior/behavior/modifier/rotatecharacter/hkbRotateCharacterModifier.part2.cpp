@@ -144,57 +144,6 @@ hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkbRotateCharacterModifie
 }
 }   // namespace f4m_141ef2700
 
-// @f4 0x141ef2750
-// hkbRotateCharacterModifier::activate   hkbrotatecharactermodifier.cpp:49
-namespace f4m_141ef2760 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x70];
-    int m70; // +0x70
-};
-
-
-void hkbRotateCharacterModifier_activate(Object* apArg1)
-{
-    apArg1->m70 = 0;
-}
-}   // namespace f4m_141ef2760
-
-// @f4 0x141ef2760
-// hkbRotateCharacterModifier::update   hkbrotatecharactermodifier.cpp:72
-#pragma push_macro("HK_FLOAT_DEG_TO_RAD")
-namespace f4m_141ef2770 {
-#define HK_FLOAT_DEG_TO_RAD 0.01745329251994329576923690768489f
-
-class hkbContext;
-
-class hkbModifier {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void update(const hkbContext& context, float timestep);
-    char pad[0x58 - 8];
-};
-
-class hkbRotateCharacterModifier : public hkbModifier {
-public:
-    virtual void update(const hkbContext& context, float timestep);
-    float m_degreesPerSecond;
-    float m_speedMultiplier;
-    float m_axisOfRotation[4];   // 0x60 hkVector4f
-    float m_angle;
-};
-
-// src: PC_PDB_2019 0x141ef2770
-void hkbRotateCharacterModifier::update(const hkbContext& context, float timestep)
-{
-    m_angle = m_degreesPerSecond * HK_FLOAT_DEG_TO_RAD * m_speedMultiplier * timestep;
-}
-}   // namespace f4m_141ef2770
-#pragma pop_macro("HK_FLOAT_DEG_TO_RAD")
-
 // @f4 0x141ef2790
 // hkbRotateCharacterModifier::cloneNode   hkbrotatecharactermodifier.cpp:44
 namespace f4m_141ef27a0 {

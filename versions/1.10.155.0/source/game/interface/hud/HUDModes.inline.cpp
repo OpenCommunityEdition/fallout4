@@ -5,6 +5,9 @@ class __declspec(dllexport) HUDModeType;
 
 #include "bscore/bstarray.h"
 #include "game/interface/hud/hudmodes.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template HUDModeType && std::move<HUDModeType &>(HUDModeType &);
 template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray(unsigned int);

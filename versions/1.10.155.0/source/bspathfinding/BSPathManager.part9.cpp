@@ -480,95 +480,6 @@ bool PoolOwner::BSPathManager_DrawPath_2(void* block, bool usePrimary)
 }
 }   // namespace f4m_1424a4f00
 
-// @f4 0x1424a4f60
-// BSPathManager::GetRayCastPath   bspathmanager.cpp:1870
-namespace f4m_1424a4f70 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-extern __declspec(thread) unsigned int etMemContextS;
-void PathManagerImpl_GetRayCastPath(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void BSPathManager_GetRayCastPath(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	unsigned int v0 = etMemContextS;
-	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPath(apThis->u0, auiArg1, auiArg2, auiArg3, auiArg4);
-	etMemContextS = v0;
-}
-}   // namespace f4m_1424a4f70
-
-// @f4 0x1424a4fc0
-// BSPathManager::GetRayCastPathToNavMesh   bspathmanager.cpp:1863
-namespace f4m_1424a4fd0 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-extern __declspec(thread) unsigned int etMemContextS;
-void PathManagerImpl_GetRayCastPathToNavmesh(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
-
-void BSPathManager_GetRayCastPathToNavMesh(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
-{
-	unsigned int v0 = etMemContextS;
-	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPathToNavmesh(apThis->u0, auiArg1, auiArg2, auiArg3, auiArg4, (unsigned char)((unsigned char)auiArg5));
-	etMemContextS = v0;
-}
-}   // namespace f4m_1424a4fd0
-
-// @f4 0x1424a5020
-// BSPathManager::QueueHavokPathRequest   bspathmanager.cpp:1879
-namespace f4m_1424a5030 {
-void PathManagerImpl_QueueHavokPathRequest(void*);
-
-void BSPathManager_QueueHavokPathRequest(void* apArg1)
-{
-    PathManagerImpl_QueueHavokPathRequest(*(void**)apArg1);
-}
-}   // namespace f4m_1424a5030
-
-// @f4 0x1424a5030
-// BSPathManager::Update   bspathmanager.cpp:1886
-namespace f4m_1424a5040 {
-// Runs PathManagerImpl_Update on the object at +0x0 inside the thread's memory context 0x4a, restoring the previous context afterwards.
-// Real names unknown.
-
-// The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS;
-
-// Sets the thread's memory context for a scope.  Reasoned name.
-struct MemoryContextScope1424a5040
-{
-    MemoryContextScope1424a5040(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope1424a5040() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-struct Target1424a5040;
-void PathManagerImpl_Update(Target1424a5040* target, void* argument) throw();
-
-struct Owner1424a5040
-{
-    void Run(void* argument);
-    Target1424a5040* target;   // 0
-};
-
-void Owner1424a5040::Run(void* argument)
-{
-    MemoryContextScope1424a5040 scope(0x4a);
-    PathManagerImpl_Update(target, argument);
-}
-}   // namespace f4m_1424a5040
-
 // @f4 0x1424a5120
 // BSPathManager::QPaused   bspathmanager.cpp:1909
 namespace f4m_1424a5130 {
@@ -630,28 +541,6 @@ bool FUN_1424a51a0_Ref::BSPathManager_QIdle() const
     return data->count == 0;
 }
 }   // namespace f4m_1424a51a0
-
-// @f4 0x1424a5250
-// BSPathManager::SetRequestPathBuilder   bspathmanager.cpp:1955
-namespace f4m_1424a5260 {
-void PathManagerImpl_SetRequestPathBuilder(void*);
-
-void BSPathManager_SetRequestPathBuilder(void* apArg1)
-{
-    PathManagerImpl_SetRequestPathBuilder(*(void**)apArg1);
-}
-}   // namespace f4m_1424a5260
-
-// @f4 0x1424a5260
-// BSPathManager::GetRequestPathBuilder   bspathmanager.cpp:1962
-namespace f4m_1424a5270 {
-void PathManagerImpl_GetRequestPathBuilder(void*);
-
-void BSPathManager_GetRequestPathBuilder(void* apArg1)
-{
-    PathManagerImpl_GetRequestPathBuilder(*(void**)apArg1);
-}
-}   // namespace f4m_1424a5270
 
 // @f4 0x1424a5270
 // PathingTaskData::PathingTaskData   bspathmanager.cpp:595
@@ -888,20 +777,6 @@ void* PathManagerMessage_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1424a6aa0
-
-// @f4 0x1424a6b60
-// PathManagerMessage::operator=   bspathmanager.cpp:925
-namespace f4m_1424a6b70 {
-void BSTSmartPointer_op_assign_2(void*, void*);
-
-void* PathManagerMessage_op_assign(void* apArg1, void* apArg2)
-{
-    BSTSmartPointer_op_assign_2(apArg1, apArg2);
-    int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
-    return apArg1;
-}
-}   // namespace f4m_1424a6b70
 
 // @f4 0x1424a6cc0
 // PathManagerImpl::~PathManagerImpl   bspathmanager.cpp:949
@@ -2446,29 +2321,6 @@ void BSTScatterTableBase_dtor(int64_t argument1)
 }
 }   // namespace f4m_1424a9c40
 
-// @f4 0x1424a9e30
-// `anonymous namespace'::PathManagerServer::~PathManagerServer   bspathmanager.cpp:343
-namespace f4m_1424a9e40 {
-extern "C" void* DAT_14302e330;
-extern "C" void* imp_CloseHandle;
-extern "C" void BSThread_dtor(void* self);
-
-struct PathManagerServer_1424a9e40 {
-    void* vtable;
-    uint64_t unk08[11];
-    void* handle60;
-    void* handle68;
-};
-
-extern "C" void PathManagerServer_dtor(PathManagerServer_1424a9e40* self)
-{
-    self->vtable = &DAT_14302e330;
-    reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->handle68);
-    reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->handle60);
-    BSThread_dtor(self);
-}
-}   // namespace f4m_1424a9e40
-
 // @f4 0x1424aa2d0
 // BSTScatterTableEntry<BSPathingRequest *,BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
 namespace f4m_1424aa2e0 {
@@ -2564,30 +2416,6 @@ void* BSRayCastPathRequest_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1424aa450
 
-// @f4 0x1424aa4a0
-// PathManagerImpl::`scalar deleting destructor'
-namespace f4m_1424aa4b0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void PathManagerImpl_dtor(void*, int);
-
-void* PathManagerImpl_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    PathManagerImpl_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1424aa4b0
-
 // @f4 0x1424aa500
 // PathManagerMessage::`scalar deleting destructor'
 namespace f4m_1424aa510 {
@@ -2622,45 +2450,6 @@ void* PathManagerMessage_scalar_deleting_destructor(Owner* pOwner, uint32_t uiFl
     return pOwner;
 }
 }   // namespace f4m_1424aa510
-
-// @f4 0x1424aa560
-// `anonymous namespace'::PathManagerServer::`scalar deleting destructor'
-namespace f4m_1424aa570 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x58];
-    void* m60; // +0x60
-    void* m68; // +0x68
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14302e330[];
-extern unsigned char DAT_1438cc980[];
-extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSThread_dtor(void*);
-
-void* PathManagerServer_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_14302e330;
-    CloseHandle(apArg1->m68);
-    CloseHandle(apArg1->m60);
-    BSThread_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1424aa570
 
 // @f4 0x1424aa710
 // BSTArray<BSActorPathingMessage,BSTSmallArrayHeapAllocator<24> >::Add   bstarray.inl:584
@@ -2969,31 +2758,6 @@ bool PathManagerServer_GetNextTask(S* self, void* arg2)
 }
 }   // namespace f4m_1424ab340
 
-// @f4 0x1424ab5f0
-// `anonymous namespace'::PathManagerServer::OpenAttach   bspathmanager.cpp:346
-namespace f4m_1424ab600 {
-void PathManagerServer_OpenAttach(void *object) {
-  char *bytes = static_cast<char *>(object);
-  if (bytes[0x74] == 0) {
-    HANDLE event = *reinterpret_cast<HANDLE *>(bytes + 0x68);
-    ResetEvent(event);
-    bytes[0x74] = 1;
-  }
-}
-}   // namespace f4m_1424ab600
-
-// @f4 0x1424ab640
-// BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>::Pop   bstmessagequeue.h:298
-namespace f4m_1424ab650 {
-void BSTCommonStaticMessageQueue_TryPop();
-
-void BSTCommonStaticMessageQueue_Pop(void)
-{
-    BSTCommonStaticMessageQueue_TryPop();
-    return;
-}
-}   // namespace f4m_1424ab650
-
 // @f4 0x1424ab650
 // `anonymous namespace'::PathManagerServer::ProcessTask   bspathmanager.cpp:322
 namespace f4m_1424ab660 {
@@ -3101,69 +2865,6 @@ void PathManagerServer::ProcessTask(const BSTSmartPointer<PathingTaskData, BSTSm
 }   // namespace
 }   // namespace f4m_1424ab660
 
-// @f4 0x1424ab730
-// BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>::Push   bstmessagequeue.h:270
-namespace f4m_1424ab740 {
-void BSTCommonStaticMessageQueue_TryPush();
-
-void BSTCommonStaticMessageQueue_Push(void)
-{
-    BSTCommonStaticMessageQueue_TryPush();
-    return;
-}
-}   // namespace f4m_1424ab740
-
-// @f4 0x1424ab750
-// PathingTaskData::QAttachFailed   bspathmanager.cpp:229
-namespace f4m_1424ab760 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint32_t unk68;
-    uint8_t unk6C;
-};
-
-unsigned int PathingTaskData_QAttachFailed(UnkObject* self) {
-    return self->unk6C;
-}
-}   // namespace f4m_1424ab760
-
-// @f4 0x1424ac010
-// PathingTaskData::SetPathBuilder   bspathmanager.cpp:232
-namespace f4m_1424ac020 {
-// A reference-counted object released with a one-shot flag.  src: reasoned name
-struct RefObject {
-    virtual void Release(int flags);
-};
-
-// The owner of one such object.  src: reasoned name
-struct RefOwner {
-    char pad00[0x18];
-    RefObject* object;  // +0x18
-};
-
-// Replaces the owner's object, releasing the old one.  src: reasoned name
-void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* value)
-{
-    RefObject* old = self->object;
-    if (old != NULL)
-        old->Release(1);
-
-    self->object = value;
-}
-}   // namespace f4m_1424ac020
-
 // @f4 0x1424ac070
 // BSPathManager::SetUpdateTime   bspathmanager.h:176
 namespace f4m_1424ac080 {
@@ -3209,39 +2910,3 @@ uint32_t PathManagerServer_Shutdown(Task* task)
     return WaitForSingleObjectEx(task->waitObject, (uint32_t)-1, FALSE);
 }
 }   // namespace f4m_1424ac100
-
-// @f4 0x142b38e30
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b38e40 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b38e40
-
-// @f4 0x142b38ec0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b38ed0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b38ed0
-
-// @f4 0x142b38ee0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b38ef0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b38ef0

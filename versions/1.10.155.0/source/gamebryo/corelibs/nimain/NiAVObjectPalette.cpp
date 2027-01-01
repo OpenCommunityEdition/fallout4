@@ -1,6 +1,11 @@
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+void NiAVObjectPalette::CopyMembers(NiAVObjectPalette *pkDest, NiCloningProcess &kCloning) {
+    NiObject::CopyMembers(pkDest, kCloning);
+}
 
 void NiAVObjectPalette::LoadBinary(NiStream &kStream) {
     NiObject::LoadBinary(kStream);

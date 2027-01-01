@@ -5,16 +5,29 @@
 #include <sstream>
 #include <xmemory0>
 #include <xstring>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #endif
 
@@ -22,6 +35,7 @@
 template void BSTArray<BSFaceGenNiNode *, BSScrapArrayAllocator>::ConstructItems<BSFaceGenNiNode *const &>(unsigned int, unsigned int, BSFaceGenNiNode *const &);
 template BSScrapArray<BSFaceGenNiNode *>::BSScrapArray();
 template BSTArray<BSFaceGenNiNode *, BSScrapArrayAllocator>::BSTArray();
+template std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>::basic_istringstream(std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, int);
 template std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char>>::basic_stringbuf(std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, int);
 template BSTArray<BSFaceGenNiNode *, BSScrapArrayAllocator>::~BSTArray();
 template std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>::~basic_istringstream();

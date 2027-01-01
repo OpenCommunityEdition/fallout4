@@ -5,13 +5,11 @@ struct __declspec(dllexport) hkpLinLimitConstraintAtom;
 struct __declspec(dllexport) hkpLinSoftConstraintAtom;
 class __declspec(dllexport) hkpWheelConstraintData;
 
+#include <xmmintrin.h>
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/wheel/hkpwheelconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/wheel/hkpwheelconstraintdata.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
-#endif

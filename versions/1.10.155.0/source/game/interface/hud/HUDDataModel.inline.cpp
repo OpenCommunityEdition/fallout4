@@ -9,6 +9,9 @@ class __declspec(dllexport) Main;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) UI;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -18,11 +21,16 @@ class __declspec(dllexport) UI;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/ui.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/uishaderfxinfo.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
@@ -38,6 +46,11 @@ class __declspec(dllexport) UI;
 #include "shared/tesforms/character/bgsquestobjective.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#include "bscore/bstobjectarena.h"
+#include "bsmenu/uidebug.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -125,6 +138,7 @@ template unsigned int Find<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *, Ar
 template unsigned int Find<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *, BSTArrayHeapAllocator, BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>(BSTArray<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<VATSForcedEnemyHealthPercentEvent> *const &);
 template void BSTHashMapBase<BSTHashMapTraits<TESQuest *, QuestTargetArray *, BSTDefaultScatterTable<TESQuest *, QuestTargetArray *>>>::ForEach<CalculateCompassMarkersFunctor>(CalculateCompassMarkersFunctor &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<CalculateCompassMarkersFunctor>(CalculateCompassMarkersFunctor &) const;
+template void PlayerCharacter::ForEachQuestTarget<CalculateCompassMarkersFunctor>(CalculateCompassMarkersFunctor &);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ColorUpdateEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -1114,3 +1128,20 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealt
 template BSTArrayIterator<BSTEventSink<ConditionBoyEvent> *> BSTArray<BSTEventSink<ConditionBoyEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<HUDEnemyHealthDisplayEvent> *> BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<SaveLoadMessageStringEvent> *> BSTArray<BSTEventSink<SaveLoadMessageStringEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>>(nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay> const &);
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *const *);
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> **);
+template nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>>::UIDebugLoggerT();
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>>::~UIDebugLoggerT();
+template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *> const &) const;
+template BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *>::operator++();
+template void BSTEventSource<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>>::Notify(nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay> const &);
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>> *, BSTArrayHeapAllocator>::end();
+#endif

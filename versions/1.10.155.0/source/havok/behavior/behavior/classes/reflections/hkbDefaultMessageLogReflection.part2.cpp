@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8c40
-// hkbDefaultMessageLog::staticClass   hkbdefaultmessagelogreflection.cpp:53
-namespace f4m_141de8c50 {
-extern unsigned char hkbDefaultMessageLogClass_f[];
-
-void* hkbDefaultMessageLog_staticClass()
-{
-    return hkbDefaultMessageLogClass_f;
-}
-}   // namespace f4m_141de8c50
-
 // @f4 0x141de8c50
 // finishLoadedObjecthkbDefaultMessageLog   hkbdefaultmessagelogreflection.cpp:60
 namespace f4m_141de8c60 {

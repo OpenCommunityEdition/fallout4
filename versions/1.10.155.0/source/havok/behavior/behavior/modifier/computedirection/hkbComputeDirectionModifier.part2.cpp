@@ -165,67 +165,6 @@ void hkbComputeDirectionModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141ece260
 
-// @f4 0x141ece2a0
-// hkbComputeDirectionModifier::modify   hkbcomputedirectionmodifier.cpp:66
-namespace f4m_141ece2b0 {
-struct Core_141ece2b0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-};
-
-struct Inner_141ece2b0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    Core_141ece2b0* core;               
-};
-
-struct Outer_141ece2b0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    Inner_141ece2b0* inner;             
-};
-
-void hkbComputeDirectionModifierUtils_modifyInternal(void* self, void* first, void* second, void* third, void* fourth);
-
-void hkbComputeDirectionModifier_modify(void* firstArg, Outer_141ece2b0** holder, void* thirdArg)
-{
-    Outer_141ece2b0* outer = *holder;
-    Inner_141ece2b0* inner = outer->inner;
-    Core_141ece2b0* core = inner->core;
-    hkbComputeDirectionModifierUtils_modifyInternal((uint8_t*)core + 0x40, (uint8_t*)core + 0x50, (uint8_t*)core + 0x60, thirdArg, firstArg);
-}
-}   // namespace f4m_141ece2b0
-
 // @f4 0x141ece2e0
 // hkbComputeDirectionModifier::hkbComputeDirectionModifier   hkbcomputedirectionmodifier.cpp:45
 namespace f4m_141ece2f0 {

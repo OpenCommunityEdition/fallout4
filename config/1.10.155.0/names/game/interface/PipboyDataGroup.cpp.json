@@ -4,13 +4,6 @@
 "??_7PipboyDataGroup@f4m_140c05010@@6B@": "??_7PipboyDataGroup@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_ctor@f4m_140c05010@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_140c05010@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTEventSource_Notify@f4m_140c05150@@YAXPEAUPart@1@PEBUTag@1@@Z": "?Notify@?$BSTEventSource@UPipboyValueChangedEvent@@@@QEAAXAEBUPipboyValueChangedEvent@@@Z",
-"?PipboyDataGroup_Clear@f4m_140c050c0@@YAXPEAD@Z": "?Clear@PipboyDataGroup@@QEAAXXZ",
-"?PipboyDataGroup_DispatchChanges@Object@f4m_140c05150@@QEAAXXZ": "?DispatchChanges@PipboyDataGroup@@QEAAXXZ",
-"?PipboyDataGroup_LockDataGroup@f4m_140c05110@@YAXPEAUObject@1@@Z": "?LockDataGroup@PipboyDataGroup@@QEAAXXZ",
-"?PipboyDataGroup_UnlockDataGroup@f4m_140c05130@@YAXPEAUObject@1@@Z": "?UnlockDataGroup@PipboyDataGroup@@QEAAXXZ",
-"?imp_EnterCriticalSection@f4m_140c050c0@@3PEAXEA": "__imp_EnterCriticalSection",
-"?imp_LeaveCriticalSection@f4m_140c050c0@@3PEAXEA": "__imp_LeaveCriticalSection"
+"?BSTArrayHeapAllocator_ctor@f4m_140c05010@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ"
 }
 }

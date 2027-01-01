@@ -1,5 +1,12 @@
-#include "bscore/bstarray.h"
-#include "shared/tempeffects/bsterraineffect.h"
+#include "bshavok/bhkworld.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "shared/tempeffects/bsterraineffect.local.h"
 
-EffectBoneFunctor::EffectBoneFunctor(BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator> &arTerrainAdjustmentsA, BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator> &arDynamicAdjustmentsA) : rTerrainAdjustmentsA(arTerrainAdjustmentsA), rDynamicAdjustmentsA(arDynamicAdjustmentsA) {}
+namespace {
+
+void PhysicsWorldHandler::RemoveFromWorld(NiAVObject &arObject) {
+    if (spWorld)
+        bhkWorld::RemoveObjects(&arObject, true, false);
+}
+
+}  // namespace

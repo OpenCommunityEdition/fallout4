@@ -53,45 +53,6 @@ Object* BGSColorForm_ctor(Object* apThis)
 }
 }   // namespace f4m_1404a87b0
 
-// @f4 0x1404a8800
-// BGSColorForm::InitializeData   bgscolorform.cpp:32
-namespace f4m_1404a8810 {
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields30And40(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 48) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 64) = 0;
-}
-}   // namespace f4m_1404a8810
-
-// @f4 0x1404a8810
-// BGSColorForm::ClearData   bgscolorform.cpp:39
-namespace f4m_1404a8820 {
-struct Object;
-
-struct Member38_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned int u30;
-	char pad34[0x4];
-	Member38_Object k38;
-	unsigned int u40;
-};
-
-void TESCondition_ClearAllConditionItems(void*);
-
-void BGSColorForm_ClearData(Object* apThis)
-{
-	apThis->u30 = 0;
-	apThis->u40 = 0;
-	TESCondition_ClearAllConditionItems(&apThis->k38);
-}
-}   // namespace f4m_1404a8820
-
 // @f4 0x1404a8830
 // BGSColorForm::InitItemImpl   bgscolorform.cpp:87
 namespace f4m_1404a8840 {

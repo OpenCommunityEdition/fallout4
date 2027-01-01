@@ -6,32 +6,6 @@
 #include <stdint.h>
 #include <utility>
 
-// @f4 0x1413f7b40
-// GameScript::BindTESObjectBOOKTypeToScript   bgstesobjectbookbindings.cpp:18
-namespace f4m_1413f7b50 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 30 as "Book".  src: STRING "Book"
-void GameScript_BindTESObjectBOOKTypeToScript(Holder* holder)
-{
-    holder->sink->Report(30, "Book");
-}
-}   // namespace f4m_1413f7b50
-
 // @f4 0x142adb5d0
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142adb5e0 {

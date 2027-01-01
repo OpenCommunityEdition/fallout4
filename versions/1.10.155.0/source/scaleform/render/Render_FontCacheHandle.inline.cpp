@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_FontCacheHandle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) FontCacheHandle; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) FontCacheHandleManager; } }
 
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"

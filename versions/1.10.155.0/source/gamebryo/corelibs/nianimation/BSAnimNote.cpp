@@ -1,11 +1,25 @@
+#include <intrin.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/bsanimnote.h"
 #include "gamebryo/corelibs/nianimation/nitextkey.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-NiObject * BSAnimNote::CreateClone(NiCloningProcess &__formal) {
+BSAnimNote::~BSAnimNote() {
+}
+
+NiObject *BSAnimNote::CreateClone(NiCloningProcess &) {
     return this;
+}
+
+void BSAnimNote::CopyMembers(BSAnimNote *pDest, NiCloningProcess &arCloneData) {
+    NiObject::CopyMembers(pDest, arCloneData);
+    pDest->eType = eType;
+    pDest->fTime = fTime;
 }
 
 void BSAnimNote::LinkObject(NiStream &arStream) {
@@ -29,9 +43,14 @@ bool BSAnimNote::ParseTextKey(const NiTextKey *apTextKey) {
     return true;
 }
 
+NiObject *BSAnimNotes::CreateObject() {
+    AutoMemContext tempMemContext5(MC_GB_ANIMATION, false, __FILE__, __LINE__);
+    return new BSAnimNotes;
+}
+
 namespace CreateNS_BSAnimNotes {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSAnimNotes::CreateObject();
 }
 
@@ -42,8 +61,30 @@ BSAnimNotes::BSAnimNotes() {
     usNumNotes = 0;
 }
 
-NiObject * BSAnimNotes::CreateClone(NiCloningProcess &__formal) {
+BSAnimNotes::~BSAnimNotes() {
+    for (unsigned int ui = 0; ui < usNumNotes; ++ui) {
+        BSAnimNote *note = NoteA[ui];
+        if (note)
+            delete note;
+    }
+    BSAnimNote **data = NoteA;
+    delete[] data;
+}
+
+NiObject *BSAnimNotes::CreateClone(NiCloningProcess &) {
     return this;
+}
+
+void BSAnimNotes::CopyMembers(BSAnimNotes *pDest, NiCloningProcess &arCloneData) {
+    NiObject::CopyMembers(pDest, arCloneData);
+}
+
+void BSAnimNotes::LinkObject(NiStream &arStream) {
+    NiObject::LinkObject(arStream);
+    for (int i = 0; i < usNumNotes; ++i) {
+        NoteA[i] = static_cast<BSAnimNote *>(arStream.GetObjectFromLinkID());
+        NoteA[i]->IncRefCount();
+    }
 }
 
 bool BSAnimNotes::IsEqual(NiObject *apObject) {

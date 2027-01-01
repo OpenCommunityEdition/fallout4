@@ -1,16 +1,54 @@
+#include "bsanimation/bsanimationdbdata.h"
+#include "bsanimation/bshkbglobaltransitiondata.h"
 #include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bshkbhkxdb.local.h"
 #include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceconstants.h"
+#include "bsresource/bsresourceentry.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestream.h"
+#include "bsresource/bsresourcestreambase.h"
 #include "bssystem/bsfixedstring.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 #include "havok/source/common/serialize/util/hkloader.h"
 
 extern BSFixedString hkxDBDataName;
 extern BSFixedString ProjecthkxDBDataName;
+extern BSFixedString HkxExtensionSC;
+extern BSFixedString HktExtensionSC;
+extern BSFixedString TxtExtensionSC;
 
 SettingT<INISettingCollection> sHkxDBNameContextPrefixS("sHkxDBNameContextPrefix:Animation", "meshes\\");
 
+BShkbGlobalTransitionData::~BShkbGlobalTransitionData() {}
+
+BSAnimationDBData::~BSAnimationDBData() {}
+
 namespace BShkbHkxDBUtils {
+
+const BSFixedString &QHKXExtension() {
+    return HkxExtensionSC;
+}
+
+const BSFixedString &QHKTExtension() {
+    return HktExtensionSC;
+}
+
+const BSFixedString &QTXTExtension() {
+    return TxtExtensionSC;
+}
+
+const BSFixedString &QhkxDBDataName() {
+    return hkxDBDataName;
+}
+
+const BSFixedString &QProjecthkxDBDataName() {
+    return ProjecthkxDBDataName;
+}
 
 bool IsHkxDerivativeDBData(const BSFixedString &arDBData) {
     return arDBData == hkxDBDataName || arDBData == ProjecthkxDBDataName;
@@ -20,10 +58,61 @@ bool IsHkxDerivativeDBData(const BSFixedString &arDBData) {
 
 namespace BShkbHkxDB {
 
+hkResult StreamAdaptor::seek(int aiValue, hkSeekableStreamReader::SeekWhence aeSeekWhence) {
+    return hkResult(HK_FAILURE);
+}
+
+hkBool StreamAdaptor::isOk() const {
+    return hkBool(pStream != 0);
+}
+
+int StreamAdaptor::sysGetFileSize() {
+    return pStream->QTotalSize();
+}
+
 hkxDBData::hkxDBData() : pContainer(0) {}
 
 void hkxDBData::ReleaseContainer() {
     pContainer = 0;
+}
+
+void hkxDBData::Load(hkStreamReader &arReader) {
+    pContainer = load(&arReader);
+}
+
+const BSFixedString &hkxDBData::GetDBDataTypeImpl() const {
+    return hkxDBDataName;
+}
+
+ProjectDBData *hkxDBData::QProjectData() {
+    return 0;
+}
+
+ProjectDBData *ProjectDBData::QProjectData() {
+    return this;
+}
+
+const BSFixedString &ProjectDBData::GetDBDataTypeImpl() const {
+    return ProjecthkxDBDataName;
+}
+
+bool DBTraits::IsReleasable(const BSResource::ID &arID, const BSAnimationDBData *apAnimationDBData) {
+    return true;
+}
+
+void QueuedHandles::SetCallback(void *apArg, void (*apCallback)(void *)) {
+    pArg = apArg;
+    pCallback = apCallback;
+}
+
+void QueuedHandles::OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,
+                                BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
+                                BSResource::EntryDB<DBTraits> > &arRHandleType, const BSFixedString &arFixedString,
+                                BSResource::ErrorCode aeErrorCode) {}
+
+void QueuedHandles::DoOnCollectionFinished() {
+    if (pCallback)
+        pCallback(pArg);
 }
 
 }  // namespace BShkbHkxDB

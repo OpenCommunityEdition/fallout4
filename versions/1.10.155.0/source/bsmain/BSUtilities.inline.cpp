@@ -3,4 +3,5 @@
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 
 #include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsmain/bsnodevisitation.h"
 

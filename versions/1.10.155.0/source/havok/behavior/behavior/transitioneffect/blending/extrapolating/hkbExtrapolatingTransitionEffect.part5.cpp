@@ -36,45 +36,6 @@ void hkbExtrapolatingTransitionEffect::activate(hkbContext const& context)
 }
 }   // namespace f4m_141ed55f0
 
-// @f4 0x141ed5620
-// hkbExtrapolatingTransitionEffect::update   hkbextrapolatingtransitioneffect.cpp:262
-namespace f4m_141ed5630 {
-struct Object_141ed5630
-{
-    uint8_t unk000[0x130];
-    float unk130;
-    uint8_t unk134[0x288 - 0x134];
-    int unk288;
-    uint8_t unk28c[0x2a4 - 0x28c];
-    uint8_t unk2a4;
-};
-
-struct EventTarget_141ed5630
-{
-    void* unk00;
-    void* unk08;
-};
-
-void hkbBlendingTransitionEffect_update(Object_141ed5630* source, EventTarget_141ed5630* target);
-void hkbBehaviorGraph_requestUpdateActiveNodes(void* context, EventTarget_141ed5630* target, Object_141ed5630* source, bool flag);
-
-static inline void* GetContext_141ed5630(EventTarget_141ed5630* target)
-{
-    void* context = target->unk08;
-    if (context == 0)
-        context = *(void**)(*(uintptr_t*)target + 0x80);
-    return context;
-}
-
-void hkbExtrapolatingTransitionEffect_update(Object_141ed5630* source, EventTarget_141ed5630* target)
-{
-    hkbBlendingTransitionEffect_update(source, target);
-
-    hkbBehaviorGraph_requestUpdateActiveNodes(GetContext_141ed5630(target), target, source,
-                  source->unk2a4 != 0 && (source->unk288 > 0 || 0.0f > source->unk130));
-}
-}   // namespace f4m_141ed5630
-
 // @f4 0x141ed5690
 // hkbExtrapolatingTransitionEffect::deactivate   hkbextrapolatingtransitioneffect.cpp:330
 namespace f4m_141ed56a0 {
@@ -201,60 +162,6 @@ void hkbExtrapolatingTransitionEffect_computePartitionInfo(Object* apArg1, void*
 }
 }   // namespace f4m_141ed6af0
 
-// @f4 0x141ed6b40
-// hkbExtrapolatingTransitionEffect::canRecycleOutput   hkbextrapolatingtransitioneffect.cpp:273
-namespace f4m_141ed6b50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x2a4];
-    unsigned char m2a4; // +0x2a4
-};
-
-
-bool hkbExtrapolatingTransitionEffect_canRecycleOutput(Object* apArg1)
-{
-    return (apArg1->m2a4 != 0);
-}
-}   // namespace f4m_141ed6b50
-
-// @f4 0x141ed6b60
-// hkbExtrapolatingTransitionEffect::isDone   hkbextrapolatingtransitioneffect.cpp:404
-namespace f4m_141ed6b70 {
-// addr: 0x141ed6b70
-// src: reasoned
-
-struct Effect_141ed6b70
-{
-    uint8_t unk000[0x98];
-    void* boundObject98;
-    void* boundObjectA0;
-    uint8_t unkA8[0x130 - 0xA8];
-    float unk130;
-    float unk134;
-    uint8_t unk138[0x2A4 - 0x138];
-    uint8_t flag2A4;
-};
-
-bool hkbExtrapolatingTransitionEffect_isDone(Effect_141ed6b70* effect)
-{
-    if (effect->unk134 <= 0.0f)
-        goto LABEL_FALSE;
-    if (effect->boundObject98 != effect->boundObjectA0)
-    {
-        if (!(effect->unk130 <= 0.0f))
-            goto LABEL_FALSE;
-        if (effect->flag2A4 != 0)
-            goto LABEL_FALSE;
-    }
-    return true;
-
-LABEL_FALSE:
-    return false;
-}
-}   // namespace f4m_141ed6b70
-
 // @f4 0x141ed6cb0
 // hkbExtrapolatingTransitionEffect::getFromGeneratorSyncInfo   hkbextrapolatingtransitioneffect.cpp:314
 namespace f4m_141ed6cc0 {
@@ -313,28 +220,3 @@ hkbGeneratorSyncInfo const& hkbExtrapolatingTransitionEffect::getFromGeneratorSy
     return m_fromGeneratorSyncInfo;
 }
 }   // namespace f4m_141ed6cc0
-
-// @f4 0x141ed6d20
-// hkbExtrapolatingTransitionEffect::getTransitionDuration   hkbextrapolatingtransitioneffect.cpp:325
-namespace f4m_141ed6d30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
-    uint8_t padac[0x1f4];
-    float m2a0; // +0x2a0
-    unsigned char m2a4; // +0x2a4
-};
-
-
-float hkbExtrapolatingTransitionEffect_getTransitionDuration(Object* apArg1)
-{
-    if (apArg1->m2a4 != 0)
-    {
-        return apArg1->ma8;
-    }
-    return apArg1->m2a0;
-}
-}   // namespace f4m_141ed6d30

@@ -6,36 +6,6 @@
 #include <windows.h>
 #include <intrin.h>
 
-// @f4 0x14210eac0
-// Scaleform::RefCountImplCore::~RefCountImplCore   sf_refcount.cpp:33
-namespace f4m_14210ead0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142d274a0[];
-}
-
-void Scaleform_RefCountImplCore_dtor(void* self)
-{
-    *(void**)self = DAT_142d274a0;
-}
-}   // namespace f4m_14210ead0
-
-// @f4 0x14210ead0
-// Scaleform::RefCountNTSImplCore::~RefCountNTSImplCore   sf_refcount.cpp:52
-namespace f4m_14210eae0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142eaf320[];
-}
-
-void Scaleform_RefCountNTSImplCore_dtor(void* self)
-{
-    *(void**)self = DAT_142eaf320;
-}
-}   // namespace f4m_14210eae0
-
 // @f4 0x14210eae0
 // Scaleform::RefCountWeakSupportImpl::~RefCountWeakSupportImpl   sf_refcount.cpp:107
 namespace f4m_14210eaf0 {
@@ -251,36 +221,6 @@ void Scaleform::RefCountImpl::Scaleform_RefCountImpl_Release()
         delete this;
 }
 }   // namespace f4m_14210ec90
-
-// @f4 0x14210eca0
-// Scaleform::RefCountNTSImpl::Release   sf_refcount.cpp:98
-namespace f4m_14210ecb0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform {
-
-class RefCountNTSImplCore
-{
-public:
-    virtual ~RefCountNTSImplCore();
-    mutable uint32_t refCount;
-};
-
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void Scaleform_RefCountNTSImpl_Release() const;
-};
-
-}
-
-void Scaleform::RefCountNTSImpl::Scaleform_RefCountNTSImpl_Release() const
-{
-    if (--refCount == 0)
-        delete this;
-}
-}   // namespace f4m_14210ecb0
 
 // @f4 0x14210ecc0
 // Scaleform::RefCountVImpl::Release   sf_refcount.cpp:90

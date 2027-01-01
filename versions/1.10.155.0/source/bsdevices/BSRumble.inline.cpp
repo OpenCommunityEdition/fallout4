@@ -1,0 +1,68 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSRumble.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "bscore/bstarray.h"
+#include "bsdevices/bsrumble.local.h"
+
+template void BSTArray<Continuous, BSTArrayHeapAllocator>::ConstructItems<Continuous const &>(unsigned int, unsigned int, Continuous const &);
+template void BSTArray<Discrete, BSTArrayHeapAllocator>::ConstructItems<Discrete const &>(unsigned int, unsigned int, Discrete const &);
+template void BSTArray<Pattern, BSTArrayHeapAllocator>::ConstructItems<Pattern const &>(unsigned int, unsigned int, Pattern const &);
+template BSTArray<Continuous, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<Discrete, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<Pattern, BSTArrayHeapAllocator>::BSTArray();
+template BSTArrayConstIterator<Continuous>::BSTArrayConstIterator(Continuous const *);
+template BSTArrayConstIterator<Discrete>::BSTArrayConstIterator(Discrete const *);
+template BSTArrayConstIterator<Discrete>::BSTArrayConstIterator(BSTArrayConstIterator<Discrete> const &);
+template BSTArrayConstIterator<Pattern>::BSTArrayConstIterator(Pattern const *);
+template BSTArrayConstIterator<Pattern>::BSTArrayConstIterator(BSTArrayConstIterator<Pattern> const &);
+template BSTArrayIterator<Continuous>::BSTArrayIterator(Continuous *);
+template BSTArrayIterator<Discrete>::BSTArrayIterator(Discrete *);
+template BSTArrayIterator<Discrete>::BSTArrayIterator(BSTArrayIterator<Discrete> const &);
+template BSTArrayIterator<Pattern>::BSTArrayIterator(Pattern *);
+template BSTArrayIterator<Pattern>::BSTArrayIterator(BSTArrayIterator<Pattern> const &);
+template BSTArray<Continuous, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<Discrete, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<Pattern, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<Continuous>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<Discrete>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<Pattern>::~BSTArrayConstIterator();
+template BSTArrayIterator<Continuous>::~BSTArrayIterator();
+template BSTArrayIterator<Discrete>::~BSTArrayIterator();
+template BSTArrayIterator<Pattern>::~BSTArrayIterator();
+template BSTArrayIterator<Discrete> const & BSTArrayIterator<Discrete>::operator=(BSTArrayIterator<Discrete> const &);
+template BSTArrayIterator<Pattern> const & BSTArrayIterator<Pattern>::operator=(BSTArrayIterator<Pattern> const &);
+template bool BSTArrayConstIterator<Continuous>::operator!=(BSTArrayConstIterator<Continuous> const &) const;
+template bool BSTArrayConstIterator<Discrete>::operator!=(BSTArrayConstIterator<Discrete> const &) const;
+template bool BSTArrayConstIterator<Pattern>::operator!=(BSTArrayConstIterator<Pattern> const &) const;
+template Discrete * BSTArrayIterator<Discrete>::operator->() const;
+template Pattern * BSTArrayIterator<Pattern>::operator->() const;
+template Continuous & BSTArrayIterator<Continuous>::operator*() const;
+template Pattern & BSTArrayIterator<Pattern>::operator*() const;
+template BSTArrayIterator<Continuous> & BSTArrayIterator<Continuous>::operator++();
+template BSTArrayIterator<Discrete> & BSTArrayIterator<Discrete>::operator++();
+template BSTArrayIterator<Pattern> & BSTArrayIterator<Pattern>::operator++();
+template unsigned int BSTArray<Continuous, BSTArrayHeapAllocator>::Add(Continuous const &);
+template unsigned int BSTArray<Discrete, BSTArrayHeapAllocator>::Add(Discrete const &);
+template unsigned int BSTArray<Pattern, BSTArrayHeapAllocator>::Add(Pattern const &);
+template unsigned int BSTArray<Continuous, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<Discrete, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<Pattern, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<Continuous, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<Discrete, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<Pattern, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<Continuous, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<Discrete, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<Pattern, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template unsigned int BSTArray<Discrete, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<Discrete>);
+template unsigned int BSTArray<Pattern, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<Pattern>);
+template void BSTArray<Discrete, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<Pattern, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template BSTArrayIterator<Discrete> BSTArray<Discrete, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<Discrete>);
+template void BSTArray<Discrete, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template BSTArrayIterator<Pattern> BSTArray<Pattern, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<Pattern>);
+template void BSTArray<Pattern, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template BSTArrayIterator<Continuous> BSTArray<Continuous, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<Discrete> BSTArray<Discrete, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<Pattern> BSTArray<Pattern, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<Continuous> BSTArray<Continuous, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<Discrete> BSTArray<Discrete, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<Pattern> BSTArray<Pattern, BSTArrayHeapAllocator>::end();

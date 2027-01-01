@@ -8,6 +8,7 @@ namespace BSFaceGenDB { namespace TRI { class __declspec(dllexport) TriData; } }
 #include <xstring>
 #include <xutility>
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstintrusiverbtree.h"
@@ -15,6 +16,7 @@ namespace BSFaceGenDB { namespace TRI { class __declspec(dllexport) TriData; } }
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
@@ -33,6 +35,7 @@ namespace BSFaceGenDB { namespace TRI { class __declspec(dllexport) TriData; } }
 #include "facegen/vect3.hpp"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bsfacegendb.h"
+#include "shared/facegen/bsfacegendb.local.h"
 #include "shared/facegen/bsfacegenmorphdata.h"
 
 template <class Function, Function pFunction>
@@ -434,6 +437,8 @@ template BSFaceGenMorphData * NiPointer<BSFaceGenMorphData>::getPtr() const;
 #ifdef BETAVERSION
 template BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BSTSmartPointer<BSFaceGenDB::FG::CoordData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>>::CArgs> const &));
 template BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BSTSmartPointer<BSFaceGenDB::TRI::TriData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs> const &));
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>>>::CachedForEach<BSFaceGenDB::OutputDataInfoFunctor>(BSFaceGenDB::OutputDataInfoFunctor &);
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>>::CachedForEach<BSFaceGenDB::OutputDataInfoFunctor>(BSFaceGenDB::OutputDataInfoFunctor &);
 template void std::_Destroy_range<std::_Wrap_alloc<std::allocator<FanFgResidualS>>>(FanFgResidualS *, FanFgResidualS *, std::_Wrap_alloc<std::allocator<FanFgResidualS>> &);
 template void std::_Destroy_range<std::_Wrap_alloc<std::allocator<FanFgResidualS>>>(FanFgResidualS *, FanFgResidualS *, std::_Wrap_alloc<std::allocator<FanFgResidualS>> &, std::_Nonscalar_ptr_iterator_tag);
 template BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>>::CArgs>, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>>, 512>::Streamer();

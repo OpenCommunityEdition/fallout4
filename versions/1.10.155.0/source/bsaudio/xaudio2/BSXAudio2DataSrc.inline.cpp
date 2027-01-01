@@ -14,6 +14,7 @@ class __declspec(dllexport) BSXAudio2StreamState;
 #include "bsaudio/xaudio2/bsxaudio2datasrc.h"
 #include "bsaudio/xaudio2/rifffileutils.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -165,6 +166,7 @@ template bool BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<BSAudioDataSrc<BSXA
 template bool BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<BSAudioDataSrc<BSXAudio2DataSrc>::SyncStreamFinder, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>>::QFound() const;
 template unsigned int BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<BSAudioDataSrc<BSXAudio2DataSrc>::AsyncStreamFinder, BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount>>::QFoundExt() const;
 template unsigned int BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<BSAudioDataSrc<BSXAudio2DataSrc>::SyncStreamFinder, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>>::QFoundExt() const;
+template struct Emit<bool (BSXAudio2DataSrc::StreamPacket::*)() const, &BSXAudio2DataSrc::StreamPacket::QInFlight>;
 template BSXAudio2DataSrc const *const & BSTScatterTableDefaultKVStorage<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *>::QKey() const;
 template BSXAudio2DataSrc const *const & BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSXAudio2DataSrc const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();

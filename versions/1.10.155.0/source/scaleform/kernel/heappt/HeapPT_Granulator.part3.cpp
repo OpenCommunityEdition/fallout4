@@ -275,59 +275,6 @@ bool Granulator::ReallocInPlace(void* oldPtr, UPInt oldSize, UPInt newSize, UPIn
 }  // namespace Scaleform
 }   // namespace f4m_14241dac0
 
-// @f4 0x14241ded0
-// Scaleform::HeapPT::Granulator::VisitMem   heappt_granulator.cpp:403
-namespace f4m_14241dee0 {
-void HeapPT_AllocLite_VisitMem(unsigned __int64, unsigned __int64, unsigned int);
-
-void HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, void*, unsigned int auiArg3)
-{
-	HeapPT_AllocLite_VisitMem(auiArg0 + 0x98, auiArg1, (unsigned int)auiArg3);
-}
-}   // namespace f4m_14241dee0
-
-// @f4 0x14241dee0
-// Scaleform::HeapPT::Granulator::VisitSegments   heappt_granulator.cpp:427
-namespace f4m_14241def0 {
-// Stand-in owner for the target (Q5 flagged until include/ has the class): an unknown
-// body, the heap block whose data pointer is passed along, and the spin lock subobject.
-class FUN_14241def0_class {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    BSTArrayHeapAllocator m_heap;   // +0x88 (data at +0x88, capacity at +0x90)
-    BSSpinLock m_lock;              // +0x98
-
-    void HeapPT_Granulator_VisitSegments(void* arg2, uint32_t arg3, uint32_t arg4);
-};
-
-void HeapPT_Granulator_visitSegments(FUN_14241def0_class* self, void* data, void* arg2, uint32_t arg3);
-void HeapPT_AllocLite_VisitUnused(BSSpinLock* lock, void* arg2, uint32_t arg4);
-
-// Hands the heap block's data to the first routine with the owner as context, then runs
-// the second routine on the lock member, forwarding the saved arguments.
-void FUN_14241def0_class::HeapPT_Granulator_VisitSegments(void* arg2, uint32_t arg3, uint32_t arg4)
-{
-    HeapPT_Granulator_visitSegments(this, m_heap.data, arg2, arg3);
-    return HeapPT_AllocLite_VisitUnused(&m_lock, arg2, arg4);
-}
-}   // namespace f4m_14241def0
-
 // @f4 0x14241df30
 // Scaleform::HeapPT::Granulator::allocSegment   heappt_granulator.cpp:81
 namespace f4m_14241df40 {

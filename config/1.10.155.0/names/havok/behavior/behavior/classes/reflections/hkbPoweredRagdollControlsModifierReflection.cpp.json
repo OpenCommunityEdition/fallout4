@@ -17,12 +17,10 @@
 "?hkClass_ctor@f4m_142afe4b0@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkbModifierClass@f4m_142afe4b0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
 "?hkbPoweredRagdollControlsModifierClass_Members@f4m_142afe4b0@@3PAEA": "hkbPoweredRagdollControlsModifierClass_Members",
-"?hkbPoweredRagdollControlsModifierClass_f@f4m_141de5ce0@@3PAEA": "?hkbPoweredRagdollControlsModifierClass@@3VhkClass@@B",
 "?hkbPoweredRagdollControlsModifierClass_f@f4m_142afe4b0@@3PAEA": "?hkbPoweredRagdollControlsModifierClass@@3VhkClass@@B",
 "?hkbPoweredRagdollControlsModifierTypeInfo_f@f4m_142afe520@@3PEBXEB": "?hkbPoweredRagdollControlsModifierTypeInfo@@3VhkTypeInfo@@B",
 "?hkbPoweredRagdollControlsModifier_Default@f4m_142afe4b0@@3PAEA": "hkbPoweredRagdollControlsModifier_Default",
 "?hkbPoweredRagdollControlsModifier_ctor@f4m_141de5cf0@@YAXPEAX@Z": "??0hkbPoweredRagdollControlsModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbPoweredRagdollControlsModifier_staticClass@f4m_141de5ce0@@YAPEAXXZ": "?staticClass@hkbPoweredRagdollControlsModifier@@SAAEBVhkClass@@XZ",
 "?init_hkbPoweredRagdollControlsModifierClass@f4m_142afe4b0@@YAXXZ": "`dynamic initializer for 'hkbPoweredRagdollControlsModifierClass''",
 "?init_hkbPoweredRagdollControlsModifierTypeInfo@f4m_142afe520@@YAXXZ": "`dynamic initializer for 'hkbPoweredRagdollControlsModifierTypeInfo''"
 }

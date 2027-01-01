@@ -4,7 +4,6 @@
 "?BSGetTimeStepModifier_ctor@f4m_141f67ad0@@YAPEAXPEAUObject@1@@Z": "??0BSGetTimeStepModifier@@QEAA@XZ",
 "?BSGetTimeStepModifier_ctor_2@GetTimeStepModifier_141f67b10@f4m_141f67b10@@QEAAPEAU12@UHavokFinishLoadingFlag@2@@Z": "??0BSGetTimeStepModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSGetTimeStepModifier_ctor_3@f4m_141f67bb0@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0BSGetTimeStepModifier@@IEAA@AEBV0@@Z",
-"?BSGetTimeStepModifier_update@BSGetTimeStepModifier@f4m_141f67ba0@@QEAAXMM@Z": "?update@BSGetTimeStepModifier@@UEAAXAEBVhkbContext@@M@Z",
 "?DAT_142def588@f4m_141f67bb0@@3PAPEAXA": "??_7hkbModifier@@6B@",
 "?DAT_142ea4de8@f4m_141f67ad0@@3PAEA": "??_7BSGetTimeStepModifier@@6B@",
 "?DAT_142ea4de8@f4m_141f67b10@@3QEBXEB": "??_7BSGetTimeStepModifier@@6B@",

@@ -41,48 +41,6 @@ extern "C" BGSAttractionRule_1402a25c0* BGSAttractionRule_ctor(BGSAttractionRule
 }
 }   // namespace f4m_1402a25c0
 
-// @f4 0x1402a2610
-// BGSAttractionRule::~BGSAttractionRule   bgsattractionrule.cpp:36
-namespace f4m_1402a2620 {
-uint64_t TESForm_ClearData();
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t TESForm_dtor(uint64_t);
-
-extern unsigned char DAT_142c6a778[];
-
-uint64_t BGSAttractionRule_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c6a778);
-    TESForm_ClearData();
-    BSFixedString_dtor(arg1 + 0x30);
-    return TESForm_dtor(arg1);
-}
-}   // namespace f4m_1402a2620
-
-// @f4 0x1402a2650
-// BGSAttractionRule::InitializeData   bgsattractionrule.cpp:42
-namespace f4m_1402a2660 {
-void TESForm_InitializeData();
-
-void BGSAttractionRule_InitializeData(void)
-{
-    TESForm_InitializeData();
-    return;
-}
-}   // namespace f4m_1402a2660
-
-// @f4 0x1402a2660
-// BGSAttractionRule::ClearData   bgsattractionrule.cpp:56
-namespace f4m_1402a2670 {
-void TESForm_ClearData();
-
-void BGSAttractionRule_ClearData(void)
-{
-    TESForm_ClearData();
-    return;
-}
-}   // namespace f4m_1402a2670
-
 // @f4 0x1402a2670
 // BGSAttractionRule::Load   bgsattractionrule.cpp:65
 namespace f4m_1402a2680 {
@@ -312,54 +270,6 @@ bool BGSAttractionRule::Load(TESFile* file)
     return true;
 }
 }   // namespace f4m_1402a2680
-
-// @f4 0x1402a2a80
-// BGSAttractionRule::`scalar deleting destructor'
-namespace f4m_1402a2a90 {
-struct MemoryManager;
-struct BGSAttractionRule;
-struct InternedString;
-
-extern const void* DAT_142c6a778[];
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void TESForm_ClearData(BGSAttractionRule* rule);
-void BSFixedString_dtor(InternedString* text);
-void TESForm_dtor(BGSAttractionRule* rule);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-struct BGSAttractionRule
-{
-    static const size_t NameOffset = 0x30;
-
-    const void* const* vtable;
-
-    InternedString* GetNameStorage()
-    {
-        char* storage = reinterpret_cast<char*>(this);
-        return reinterpret_cast<InternedString*>(storage + NameOffset);
-    }
-
-    BGSAttractionRule* BGSAttractionRule_scalar_deleting_destructor(uint32_t destructionFlags);
-};
-
-BGSAttractionRule* BGSAttractionRule::BGSAttractionRule_scalar_deleting_destructor(uint32_t destructionFlags)
-{
-    vtable = DAT_142c6a778;
-    TESForm_ClearData(this);
-    BSFixedString_dtor(GetNameStorage());
-    TESForm_dtor(this);
-    if (destructionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1402a2a90
 
 // @f4 0x1402a2af0
 // ConcreteFormFactory<BGSAttractionRule,151>::Create   tesform.h:210

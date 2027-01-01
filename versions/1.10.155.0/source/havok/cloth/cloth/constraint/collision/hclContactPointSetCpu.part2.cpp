@@ -7,18 +7,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ec30d0
-// hclContactPointSet::hclContactPointSet   hclcontactpointsetcpu.cpp:24
-namespace f4m_141ec30e0 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And28(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 40) = 0;
-    return fields;
-}
-}   // namespace f4m_141ec30e0
-
 // @f4 0x141ec30f0
 // hclContactPointSet::apply   hclcontactpointsetcpu.cpp:29
 namespace f4m_141ec3100 {

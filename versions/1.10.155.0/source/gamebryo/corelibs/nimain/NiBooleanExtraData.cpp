@@ -1,7 +1,13 @@
 #include "gamebryo/corelibs/nimain/nibooleanextradata.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+void NiBooleanExtraData::CopyMembers(NiBooleanExtraData *pDest, NiCloningProcess &kCloning) {
+    NiExtraData::CopyMembers(pDest, kCloning);
+    pDest->m_bValue = m_bValue;
+}
 
 namespace CreateNS_NiBooleanExtraData {
 

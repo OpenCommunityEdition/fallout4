@@ -498,38 +498,6 @@ bool BSDFCompositeShader::BSDFCompositeShader_SetupTechnique(uint32_t technique)
 }   // namespace f4m_1428766f0
 #pragma pop_macro("CURRENT_STAGE")
 
-// @f4 0x142877070
-// BSDFCompositeShader::SetupMaterial   bsdfcompositeshader.cpp:424
-namespace f4m_142877080 {
-class BSShaderMaterial;
-
-class BSDFCompositeShader {
-public:
-    virtual void SetupMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSDFCompositeShader::SetupMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_142877080
-
-// @f4 0x142877080
-// BSDFCompositeShader::RestoreMaterial   bsdfcompositeshader.cpp:432
-namespace f4m_142877090 {
-class BSShaderMaterial;
-
-class BSDFCompositeShader {
-public:
-    virtual void RestoreMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSDFCompositeShader::RestoreMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_142877090
-
 // @f4 0x142877740
 // BSDFCompositeShader::SetupDecalGeometry   bsdfcompositeshader.cpp:536
 namespace f4m_142877750 {
@@ -1033,15 +1001,6 @@ void BSDFCompositeShader::BSDFCompositeShader_RestoreGeometry()
 }
 }   // namespace f4m_142878120
 
-// @f4 0x1428781a0
-// BSDFCompositeShader::GetShaderDeclFromID   bsdfcompositeshader.cpp:133
-namespace f4m_1428781b0 {
-unsigned int BSDFCompositeShader_GetShaderDeclFromID(const void* context, unsigned int value)
-{
-    return value & 0x7u;
-}
-}   // namespace f4m_1428781b0
-
 // @f4 0x1428781b0
 // BSDFCompositeShader::GetTechniqueName   bsdfcompositeshader.cpp:775
 namespace f4m_1428781c0 {
@@ -1081,69 +1040,6 @@ void BSDFCompositeShader::GetTechniqueName(unsigned int auiTechniqueID, char* ap
         strcat_s(apBuffer, auiBufferSize, "ApplyAO");
 }
 }   // namespace f4m_1428781c0
-
-// @f4 0x1428782e0
-// BSDFCompositeShader::GetBonesVertexConstant   bsdfcompositeshader.cpp:761
-namespace f4m_1428782f0 {
-class BSDFCompositeShader;
-
-unsigned int BSDFCompositeShader_GetBonesVertexConstant(const BSDFCompositeShader*)
-{
-    return 3u;
-}
-}   // namespace f4m_1428782f0
-
-// @f4 0x1428782f0
-// <lambda_6a905d2e215256bf95cbc43f8fa4ab8f>::<lambda_6a905d2e215256bf95cbc43f8fa4ab8f>   bsqueuedresourcecollection.h:216
-namespace f4m_142878300 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_6a905d2e_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_142878300
-
-// @f4 0x142878300
-// <lambda_6a905d2e215256bf95cbc43f8fa4ab8f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142878310 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_6a905d2e_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_142878310
-
-// @f4 0x142878390
-// <lambda_dba88a617e4d224a8dae80fb93138f70>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428783a0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_dba88a61_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428783a0
-
-// @f4 0x1428783b0
-// <lambda_dba88a617e4d224a8dae80fb93138f70>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428783c0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_dba88a61(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428783c0
 
 // @f4 0x1428783e0
 // BSDFCompositeShader::`scalar deleting destructor'

@@ -5,6 +5,11 @@ class __declspec(dllexport) hkAabb;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/geometry/aabb/hkaabb.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #endif
 

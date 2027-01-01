@@ -165,30 +165,6 @@ void LocalMapPostRendered_Notify(const Vec3_140b85bb0* a, const Vec3_140b85bb0* 
 }
 }   // namespace f4m_140b85bb0
 
-// @f4 0x140b85c20
-// PipboyMapMenu::PipboyMapMenu   pipboymapmenu.cpp:361
-namespace f4m_140b85c30 {
-extern uint8_t DAT_142d221c8[];
-void PipboySubMenu_ctor();
-void BSScaleformExternalTexture_ctor(uint64_t);
-void nsPipboy_LocalMap_CreateRenderer();
-
-uint64_t * PipboyMapMenu_ctor(uint64_t *argument1)
-
-{
-  PipboySubMenu_ctor();
-  *argument1 = (uint64_t)DAT_142d221c8;
-  BSScaleformExternalTexture_ctor((uint64_t)(argument1 + 3));
-  argument1[6] = 0;
-  *(uint32_t *)(argument1 + 7) = 0;
-  argument1[10] = 0;
-  *(uint32_t *)(argument1 + 0xb) = 0xffffffff;
-  *(uint16_t *)((int64_t)argument1 + 0x5c) = 0;
-  nsPipboy_LocalMap_CreateRenderer();
-  return argument1;
-}
-}   // namespace f4m_140b85c30
-
 // @f4 0x140b85c70
 // PipboyMapMenu::~PipboyMapMenu   pipboymapmenu.cpp:368
 namespace f4m_140b85c80 {
@@ -2369,51 +2345,6 @@ int Closure_140b8a140::lambda_e1e330ed_op_call(void* unused, void* object)
 }
 }   // namespace f4m_140b8a140
 
-// @f4 0x140b8a210
-// <lambda_7c18f615ce9459ff607db65d1307eaf3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b8a220 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_7c18f615_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b8a220
-
-// @f4 0x140b8a370
-// <lambda_d2d236ceac807e32a3313582313d5748>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b8a380 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d2d236ce_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b8a380
-
-// @f4 0x140b8a390
-// <lambda_d2d236ceac807e32a3313582313d5748>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b8a3a0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_d2d236ce(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b8a3a0
-
 // @f4 0x140b8a6d0
 // BSTArray<PipboyObject *,BSTArrayHeapAllocator>::ForEach<<lambda_8c8900bb04d73e36cb6ff8939cf87afe> >   bstarray.h:712
 namespace f4m_140b8a6e0 {
@@ -3134,33 +3065,6 @@ void* LocalMapRenderer_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140b8b980
 
-// @f4 0x140b8b9d0
-// PipboyMapMenu::`scalar deleting destructor'
-namespace f4m_140b8b9e0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class PipboyMapMenu;
-
-void PipboyMapMenu_dtor(PipboyMapMenu* object);  // PipboyMapMenu's destructor
-
-// src: RTTI (slot 0 of PipboyMapMenu's vtable, .?AVPipboyMapMenu@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PipboyMapMenu* object, unsigned int flags)
-{
-    PipboyMapMenu_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b8b9e0
-
 // @f4 0x142a870e0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a870f0 {
@@ -3211,18 +3115,6 @@ void InitIdentityMatrix_142a87130()
 }
 }   // namespace f4m_142a87130
 
-// @f4 0x142a871c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a871d0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_6();
-
-void init_MaxKeyValue_6()
-{
-    atexit_f(destroy_MaxKeyValue_6);
-}
-}   // namespace f4m_142a871d0
-
 // @f4 0x142a87220
 // nsPipboy_LocalMap::`dynamic initializer for 'RendererLock''   pipboymapmenu.cpp:160
 namespace f4m_142a87230 {
@@ -3230,89 +3122,6 @@ extern uint32_t DAT_145a67eec;
 
 void nsPipboy_LocalMap_init_RendererLock() { DAT_145a67eec = 0; }
 }   // namespace f4m_142a87230
-
-// @f4 0x142a87230
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a87240 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a87240
-
-// @f4 0x142a876b0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a876c0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a876c0
-
-// @f4 0x142a876d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a876e0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a876e0
-
-// @f4 0x142a876f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a87700 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a87700
-
-// @f4 0x142a87770
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a87780 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a67f34;
-extern float DAT_145a67f38;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a67f34 = fBS2HkScaleSC_f;
-    DAT_145a67f38 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a87780
-
-// @f4 0x142a877a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a877b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a67f24;
-extern float DAT_145a67f28;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a67f24 = fHk2BSScaleSC;
-    DAT_145a67f28 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a877b0
 
 // @f4 0x142bce690
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -3349,16 +3158,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bce6a0
-
-// @f4 0x142bce710
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bce720 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bce720
 
 // @f4 0x142bce720
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

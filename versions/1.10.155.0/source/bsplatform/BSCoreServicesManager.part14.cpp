@@ -329,77 +329,6 @@ ExtServerStatusResult::StatusEntry::StatusEntry(const StatusEntry& __that)
 }
 }   // namespace f4m_1425dc7b0
 
-// @f4 0x1425dc870
-// BSPlatform::BSAsyncRequest<std::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &)> >::~BSAsyncRequest<std::function<void __cdecl(enum B
-namespace f4m_1425dc880 {
-// src: placeholder name BSPlatform_BSAsyncRequest_dtor (BSPlatform::BSAsyncRequest<std::function<...> >::~BSAsyncRequest; PC_PDB_2019 0x1425dc880)
-// Destructor: reset the stored callback, destroy it as a member, then the base destructor: store the base
-// vtable, destroy the name string and release the observer.
-void impl_Observer_Release(void *observer);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
-
-namespace bnet {
-enum BNetError { BNetErrorNone };
-namespace _impl {
-class AsyncOperation;
-template <class Operation, int Error> class Observable;
-template <class Subject> class Observer {
-public:
-    ~Observer() { impl_Observer_Release(this); }
-    char storage[0x28];
-};
-}
-}
-
-struct FunctionImpl {
-    virtual void Copy();
-    virtual void Move();
-    virtual void Call();
-    virtual void Type();
-    virtual void DeleteThis(bool deallocate);
-};
-
-struct FunctionBox {
-    char space[0x18];
-    FunctionImpl *impl;
-    void Reset()
-    {
-        if (impl) {
-            impl->DeleteThis(impl != reinterpret_cast<FunctionImpl *>(this));
-            impl = 0;
-        }
-    }
-    ~FunctionBox() { Reset(); }
-};
-
-namespace BSPlatform {
-class BSAsyncRequestBase {
-public:
-    virtual ~BSAsyncRequestBase() {}
-    bnet::_impl::Observer<bnet::_impl::Observable<bnet::_impl::AsyncOperation, 0> > observer;
-    BSFixedString name;
-    void *pad;
-};
-
-class BSAsyncRequestDerived : public BSAsyncRequestBase {
-public:
-    FunctionBox callback;
-};
-}
-
-void BSPlatform_BSAsyncRequest_dtor(BSPlatform::BSAsyncRequestDerived *self)
-{
-    self->callback.Reset();
-    self->callback.~FunctionBox();
-    self->BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase();
-}
-}   // namespace f4m_1425dc880
-
 // @f4 0x1425dcbe0
 // bnet::Status::ExtServerStatusResult::StatusEntry::~StatusEntry
 namespace f4m_1425dcbf0 {
@@ -434,30 +363,6 @@ extern "C" void ExtServerStatusResult_StatusEntry_dtor(Cls_1425dcbf0* self)
     }
 }
 }   // namespace f4m_1425dcbf0
-
-// @f4 0x1425dcdc0
-// BSPlatform::BSAsyncRequest<std::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &)> >::`scalar deleting destructor'
-namespace f4m_1425dcdd0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSPlatform_BSAsyncRequest_dtor(void*, int);
-
-void* BSPlatform_BSAsyncRequest_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSPlatform_BSAsyncRequest_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1425dcdd0
 
 // @f4 0x1425dd0b0
 // std::_Func_impl<std::_Callable_obj<<lambda_b868380e375d6a4b1a942c4a999c5d04>,0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::
@@ -1050,39 +955,3 @@ int RegisterExitDestructor_std_Generic_error_category_142b46470()
     return atexit_f(DAT_142c06800);
 }
 }   // namespace f4m_142b46470
-
-// @f4 0x142984e10
-// `BSPlatform::BSAsyncRequest<std::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &)> >::~BSAsyncRequest<std::function<void __cdecl(enum
-namespace f4m_142b46480 {
-void DAT_142c06810();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category_142b46480()
-{
-    return atexit_f(DAT_142c06810);
-}
-}   // namespace f4m_142b46480
-
-// @f4 0x142984e80
-// `bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message,5,1,bnet::_impl::StdAllocator<bnet::CMS::Message> > >,bnet::HttpResponseInfo>,BSPlatform::BSCoreServicesM
-namespace f4m_142b464f0 {
-extern void* std_num_put_id;
-
-void scalar_deleting_destructor_1_dtor_1()
-{
-    std_num_put_id = 0;
-}
-}   // namespace f4m_142b464f0
-
-// @f4 0x142984e90
-// `bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>,bnet::HttpResponseInfo>,BSPlatform::BSCoreServicesManager>::`scalar deleting destructor''::`1'::dtor$1
-namespace f4m_142b46500 {
-extern void* std_num_put_id_2;
-
-void scalar_deleting_destructor_1_dtor_1_2()
-{
-    std_num_put_id_2 = 0;
-}
-}   // namespace f4m_142b46500

@@ -296,18 +296,6 @@ void hkPackfileWriter_addExport(Object* apArg1, void* apArg2, void* apArg3)
 }
 }   // namespace f4m_1417c69d0
 
-// @f4 0x1417c69e0
-// hkPackfileWriter::addSection   hkpackfilewriter.cpp:285
-namespace f4m_1417c69f0 {
-void hkPackfileWriter_sectionTagToIndex();
-
-void hkPackfileWriter_addSection(void)
-{
-    hkPackfileWriter_sectionTagToIndex();
-    return;
-}
-}   // namespace f4m_1417c69f0
-
 // @f4 0x1417c69f0
 // hkPackfileWriter::setSectionForPointer   hkpackfilewriter.cpp:290
 namespace f4m_1417c6a00 {
@@ -374,17 +362,6 @@ void hkPackfileWriter_setSectionForClass(Object* apArg1, void* apArg2, void* apA
     hkCachedHashMap_insert(&apArg1->md0, result2, result);
 }
 }   // namespace f4m_1417c6a50
-
-// @f4 0x1417c6a90
-// hkPackfileWriter::getCurrentVersion   hkpackfilewriter.cpp:300
-namespace f4m_1417c6aa0 {
-void hkString_snprintf(void*, void*, const char*, const char*);
-
-void hkPackfileWriter_getCurrentVersion(void* apArg1, void* apArg2)
-{
-    hkString_snprintf(apArg1, apArg2, "%s", "hk_2014.1.0-r1");
-}
-}   // namespace f4m_1417c6aa0
 
 // @f4 0x1417c6ab0
 // hkPackfileWriter::findSectionFor   hkpackfilewriter.cpp:104

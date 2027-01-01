@@ -14,26 +14,6 @@
 #include <xmmintrin.h>
 #include <locale.h>
 
-// @f4 0x1416f3210
-// BSBehaviorGraphSwapSingleton::~BSBehaviorGraphSwapSingleton   bsbehaviorgraphswapsingleton.cpp:230
-namespace f4m_1416f3220 {
-uint64_t IBehaviorGraphSymbolSwapSingleton_dtor(uint64_t);
-uint64_t IBehaviorGraphSwapSingleton_dtor(uint64_t);
-
-extern unsigned char DAT_142dc17f8[];
-extern unsigned char DAT_142dc1818[];
-extern uint64_t DAT_145a58600;
-
-uint64_t BSBehaviorGraphSwapSingleton_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(DAT_142dc17f8);
-    *reinterpret_cast<uint64_t*>((arg1 + 8)) = reinterpret_cast<uintptr_t>(DAT_142dc1818);
-    DAT_145a58600 = 0;
-    IBehaviorGraphSymbolSwapSingleton_dtor((arg1 + 8));
-    return IBehaviorGraphSwapSingleton_dtor(arg1);
-}
-}   // namespace f4m_1416f3220
-
 // @f4 0x1416f3260
 // BSBehaviorGraphSwapSingleton::InitSDM   bsbehaviorgraphswapsingleton.cpp:234
 namespace f4m_1416f3270 {
@@ -2806,45 +2786,6 @@ void* CleanupQueue_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1416f97c0
 
-// @f4 0x1416f9880
-// BSBehaviorGraphSwapSingleton::`scalar deleting destructor'
-namespace f4m_1416f9890 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// BSBehaviorGraphSwapSingleton (src: RTTI)
-struct BSBehaviorGraphSwapSingleton {
-    const void* const* vtable;
-    const void* const* vtableIBehaviorGraphSymbolSwapSingleton;
-};
-
-// src: RTTI vtable ??_7BSBehaviorGraphSwapSingleton@@6B@
-extern const void* const DAT_142dc17f8[];
-// src: RTTI vtable ??_7BSBehaviorGraphSwapSingleton@@6BIBehaviorGraphSymbolSwapSingleton@@@
-extern const void* const DAT_142dc1818[];
-extern void* DAT_145a58600;
-void IBehaviorGraphSymbolSwapSingleton_dtor(void* object);
-void IBehaviorGraphSwapSingleton_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the BSBehaviorGraphSwapSingleton vtable)
-BSBehaviorGraphSwapSingleton* BSBehaviorGraphSwapSingleton_ScalarDeletingDestructor(BSBehaviorGraphSwapSingleton* object, uint32_t flags)
-{
-    object->vtable = DAT_142dc17f8;
-    object->vtableIBehaviorGraphSymbolSwapSingleton = DAT_142dc1818;
-    DAT_145a58600 = 0;
-    IBehaviorGraphSymbolSwapSingleton_dtor(&object->vtableIBehaviorGraphSymbolSwapSingleton);
-    IBehaviorGraphSwapSingleton_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1416f9890
-
 // @f4 0x1416f9910
 // BShkbAnimationGraphSwapData::`scalar deleting destructor'
 namespace f4m_1416f9920 {
@@ -4395,89 +4336,6 @@ void BSTArray_RemoveFast(Object* object, uint32_t value, uint32_t count)
     object->unknown010 = object->unknown010 - count;
 }
 }   // namespace f4m_1416fbd60
-
-// @f4 0x1416fc610
-// hkbSymbolIdMap::getExternal   hkbsymbolidmap.inl:10
-namespace f4m_1416fc620 {
-int hkbSymbolIdMap_getExternal(int64_t argument1,int argument2)
-{
-  if (argument2 < 0) {
-    return argument2;
-  }
-  return *(int *)(*(int64_t *)(argument1 + 0x10) + (int64_t)argument2 * 4);
-}
-}   // namespace f4m_1416fc620
-
-// @f4 0x1416fc630
-// hkbBehaviorGraph::getExternalEventId   hkbbehaviorgraph.inl:160
-namespace f4m_1416fc640 {
-class Target
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual uint32_t unknown020(uint32_t value);
-};
-
-class Object
-{
-public:
-    uint8_t unknown000[0xf0];
-    Target* target;
-};
-
-uint32_t hkbBehaviorGraph_getExternalEventId(Object* object, uint32_t value)
-{
-    Target* target = object->target;
-    if (target == NULL)
-        return value;
-    return target->unknown020(value);
-}
-}   // namespace f4m_1416fc640
-
-// @f4 0x1416fc650
-// hkbSymbolIdMap::getInternal   hkbsymbolidmap.inl:20
-namespace f4m_1416fc660 {
-int64_t hkMapBase_getWithDefault(void* self, int64_t index, int64_t count);
-
-int hkbSymbolIdMap_getInternal(void* self, int index, int64_t count)
-{
-    if (index < 0)
-        return index;
-
-    return (int)hkMapBase_getWithDefault((char*)self + 0x20, index, -1);
-}
-}   // namespace f4m_1416fc660
-
-// @f4 0x1416fc670
-// hkbBehaviorGraph::getInternalEventId   hkbbehaviorgraph.inl:148
-namespace f4m_1416fc680 {
-struct Node
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint32_t unknown028();
-};
-
-struct Object
-{
-    uint8_t unknown000[0xf0];
-    Node* node;
-};
-
-uint32_t hkbBehaviorGraph_getInternalEventId(Object* object, uint32_t value)
-{
-    Node* node = object->node;
-    if (node == NULL)
-        return value;
-    return node->unknown028();
-}
-}   // namespace f4m_1416fc680
 
 // @f4 0x1416fc9a0
 // hkRefPtr<`anonymous namespace'::SubGraphCharacterPropertySymbolMap>::setAndDontIncrementRefCount   hkrefptr.inl:139

@@ -412,36 +412,6 @@ void CreationClubMenu_UpdateCreationClub()
 }
 }   // namespace f4m_140b46da0
 
-// @f4 0x140b46dd0
-// CreationClubMenu::UpdateCreationClub_RenderLock   creationclubmenu.cpp:3858
-namespace f4m_140b46de0 {
-// src: reasoned name
-
-void CreationClub_ProcessPendingImageLoads();
-void* CreationClub_TryCleanUpTextureData();
-
-void* CreationClubMenu_UpdateCreationClub_RenderLock()
-{
-    CreationClub_ProcessPendingImageLoads();
-    return CreationClub_TryCleanUpTextureData();
-}
-}   // namespace f4m_140b46de0
-
-// @f4 0x140b46df0
-// CreationClubMenu::PreDisplay   creationclubmenu.cpp:3864
-namespace f4m_140b46e00 {
-// src: reasoned name
-
-void CreationClub_ProcessPendingImageLoads();
-void* CreationClub_TryCleanUpTextureData();
-
-void* CreationClubMenu_PreDisplay()
-{
-    CreationClub_ProcessPendingImageLoads();
-    return CreationClub_TryCleanUpTextureData();
-}
-}   // namespace f4m_140b46e00
-
 // @f4 0x140b46f20
 // CreationClubMenu::ProcessEvent   creationclubmenu.cpp:3885
 namespace f4m_140b46f30 {
@@ -6756,135 +6726,6 @@ void CreationClub_EmergencyCloseCreationClub()
 }
 }   // namespace f4m_140b56ec0
 
-// @f4 0x140b574f0
-// <lambda_2d5c8dadeaadfd1d2d894dfd1c1e7190>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b57500 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2d5c8dad_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b57500
-
-// @f4 0x140b57570
-// <lambda_78608b075188f87f4903d1d7baa21bb2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b57580 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_78608b07_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b57580
-
-// @f4 0x140b57600
-// <lambda_c922539a66393f8e20e99439a03b1371>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b57610 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c922539a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b57610
-
-// @f4 0x140b57620
-// <lambda_c922539a66393f8e20e99439a03b1371>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b57630 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_c922539a(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b57630
-
-// @f4 0x140b57670
-// <lambda_790e136b8aacc6965a0d815fdc20256b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b57680 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_790e136b_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b57680
-
-// @f4 0x140b576c0
-// <lambda_790e136b8aacc6965a0d815fdc20256b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b576d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_790e136b(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b576d0
-
 // @f4 0x140b57d10
 // ClearArray<CreationClub::DownloadCreationData,BSTArrayHeapAllocator>   bstarrayalg.h:137
 namespace f4m_140b57d20 {
@@ -7404,82 +7245,6 @@ int WalkDirectoryEntries_140b58c10(const char* dirPath, void* ctx, bool recurse)
     return result;
 }
 }   // namespace f4m_140b58c10
-
-// @f4 0x140b59ea0
-// TMenuFactory<CreationClubMenu,&g_pCreationClubMenuNameA>::TMenuFactory<CreationClubMenu,&g_pCreationClubMenuNameA>   tmenufactory.h:39
-namespace f4m_140b59eb0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the CreationClubMenu creator with the UI, creating the UI on first use.  src: STRING "CreationClubMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "CreationClubMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b59eb0
-
-// @f4 0x140b5a4c0
-// BSPlatform::BSSearchParams::BSSearchParams   bsusercontent.h:413
-namespace f4m_140b5a4d0 {
-class BSTArrayHeapAllocator_FUN_141b10fd0 : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator_FUN_141b10fd0() throw();
-};
-
-struct BSTArrayBase_FUN_141b10d00 : public BSTArrayBase
-{
-    BSTArrayBase_FUN_141b10d00() throw();
-};
-
-class BSTArray_140b5a4d0 : public BSTArrayHeapAllocator_FUN_141b10fd0, public BSTArrayBase_FUN_141b10d00
-{
-public:
-    BSTArray_140b5a4d0() throw() {}
-};
-
-struct Span_140b5a4d0
-{
-    void* data;
-    uint32_t count;
-    Span_140b5a4d0() throw() : data(0), count(0) {}
-};
-
-struct Limits_140b5a4d0
-{
-    uint32_t mode;
-    uint32_t limit;
-    uint32_t reserved;
-    Limits_140b5a4d0() throw() : mode(1), limit(0x1f4), reserved(0) {}
-};
-
-class Config_140b5a4d0
-{
-public:
-    Config_140b5a4d0() throw();
-
-    Limits_140b5a4d0 limits;                        // 0x00
-    Span_140b5a4d0 first;                           // 0x10
-    Span_140b5a4d0 second;                          // 0x20
-    BSTArray_140b5a4d0 items;                       // 0x30
-};
-
-Config_140b5a4d0::Config_140b5a4d0() throw()
-{
-}
-}   // namespace f4m_140b5a4d0
 
 // @f4 0x140b5a510
 // CreationClub::BundleChildrenRequest::BundleChildrenRequest   creationclubmenu.cpp:603
@@ -8814,30 +8579,6 @@ void InitIdentityMatrix_142a85900()
 }
 }   // namespace f4m_142a85900
 
-// @f4 0x142a85950
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a85960 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a85960
-
-// @f4 0x142a85960
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a85970 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a85970
-
 // @f4 0x142a85970
 // CreationClub::`dynamic initializer for 'AsyncLogLock''   creationclubmenu.cpp:729
 namespace f4m_142a85980 {
@@ -8908,18 +8649,6 @@ int CreationClub_init_CurrentCreation()
     return atexit_f(CreationClub_destroy_CurrentCreation);
 }
 }   // namespace f4m_142a859e0
-
-// @f4 0x142a859f0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a85a00 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a85a00
 
 // @f4 0x142a85a00
 // CreationClub::`dynamic initializer for 'LibraryPluginArray''   creationclubmenu.cpp:260
@@ -9180,26 +8909,6 @@ void DestroyNiPtrArray_142bcd0d0() {
     }
 }
 }   // namespace f4m_142bcd0d0
-
-// @f4 0x142bcd130
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bcd140 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bcd140
-
-// @f4 0x142bcd140
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bcd150 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bcd150
 
 // @f4 0x142bcd150
 // CreationClub::`dynamic atexit destructor for 'AsyncRequestLog''

@@ -286,52 +286,6 @@ uint32_t BSDFPrePassShaderMacros_GetVertexShaderID(uint32_t flags)
 }
 }   // namespace f4m_1428de4c0
 
-// @f4 0x1428de4e0
-// BSDFPrePassShaderMacros::GetHullShaderID   bsdfprepassshadercommon.cpp:406
-namespace f4m_1428de4f0 {
-uint32_t BSDFPrePassShaderMacros_GetHullShaderID(uint32_t flags)
-{
-    if ((flags & 0x10000) && (flags & 0x800))
-        flags &= 0xfffef7ff;
-    if ((flags & 0x80000) || (flags & 0x100000))
-        return flags;
-    return 0;
-}
-}   // namespace f4m_1428de4f0
-
-// @f4 0x1428de510
-// BSDFPrePassShaderMacros::GetDomainShaderID   bsdfprepassshadercommon.cpp:422
-namespace f4m_1428de520 {
-uint32_t BSDFPrePassShaderMacros_GetDomainShaderID(uint32_t flags)
-{
-    if ((flags & 0x10000) && (flags & 0x800))
-        flags &= 0xfffef7ff;
-    if ((flags & 0x80000) || (flags & 0x100000))
-        return flags;
-    return 0;
-}
-}   // namespace f4m_1428de520
-
-// @f4 0x1428de540
-// BSDFPrePassShaderMacros::GetPixelShaderID   bsdfprepassshadercommon.cpp:438
-namespace f4m_1428de550 {
-uint32_t BSDFPrePassShaderMacros_GetPixelShaderID(uint32_t value)
-{
-    return value & 0xffffefe7;
-}
-}   // namespace f4m_1428de550
-
-// @f4 0x1428de550
-// BSDFPrePassShaderMacros::GetShaderVersion   bsdfprepassshadercommon.cpp:449
-namespace f4m_1428de560 {
-// Reports a zero result for a lookup that found nothing.
-int BSDFPrePassShaderMacros_GetShaderVersion(int handle)
-{
-    (void)handle;
-    return 0;
-}
-}   // namespace f4m_1428de560
-
 // @f4 0x1428de560
 // <lambda_6a812fae3d357b34dddc81f03efa14e6>::operator()   bsdfprepassshadercommon.cpp:325
 namespace f4m_1428de570 {

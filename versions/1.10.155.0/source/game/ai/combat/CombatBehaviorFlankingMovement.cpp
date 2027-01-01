@@ -7,6 +7,7 @@
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<GameSettingCollection> fCombatFlankingLocationGridSize;
@@ -14,6 +15,8 @@ extern SettingT<GameSettingCollection> fCombatFlankingLocationGridSize;
 void CombatBehaviorContextFlankingMovement::SetTargetLocation(CombatTargetLocation *apTargetLocation) {
     spTargetLocation = apTargetLocation;
 }
+
+CombatFlankingSearchData::CombatFlankingSearchData() {}
 
 const NiPoint3 &CombatFlankingSearchData::QGoalLocation() const {
     return GoalLocation;
@@ -70,7 +73,7 @@ void CombatFlankingSearchData::SetChosenLocation(const NiPoint3 &arLocation) {
 namespace {
 
 unsigned int GetLocationKey(const NiPoint3 &arLocation, unsigned int auiDirection) {
-    return (static_cast<int>(1.0f / fCombatFlankingLocationGridSize.Float() * arLocation.y) & 0x3FFF) << 4 | ((static_cast<int>(1.0f / fCombatFlankingLocationGridSize.Float() * arLocation.x) << 18) & ~0x3FFFF) | (auiDirection &0xF);
+    return (static_cast<int>(1.0f / fCombatFlankingLocationGridSize.Float() * arLocation.y) & 0x3FFF) << 4 | ((static_cast<int>(1.0f / fCombatFlankingLocationGridSize.Float() * arLocation.x) << 18) & ~0x3FFFF) | (auiDirection & 0xF);
 }
 
 }  // namespace

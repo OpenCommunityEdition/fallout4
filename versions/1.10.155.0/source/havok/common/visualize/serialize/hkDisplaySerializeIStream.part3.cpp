@@ -24,37 +24,6 @@ void* hkDisplaySerializeIStream_ctor(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_141a94e40
 
-// @f4 0x141a94e60
-// hkDisplaySerializeIStream::readQuadVector4   hkdisplayserializeistream.cpp:32
-namespace f4m_141a94e70 {
-// hkDisplaySerializeIStream::readQuadVector4: reads x, y, z of a vector and clears w.
-// src: symbol map (?readQuadVector4@hkDisplaySerializeIStream@@QEAAXAEAVhkVector4f@@@Z)
-
-class hkVector4f
-{
-public:
-    float m_quad[4];
-};
-
-class hkIArchive
-{
-public:
-    void readArrayGeneric(void* buf, int elemsize, int nelem);
-};
-
-class hkDisplaySerializeIStream : public hkIArchive
-{
-public:
-    void readQuadVector4(hkVector4f& v);
-};
-
-void hkDisplaySerializeIStream::readQuadVector4(hkVector4f& v)
-{
-    readArrayGeneric(&v, 4, 3);
-    v.m_quad[3] = 0.0f;
-}
-}   // namespace f4m_141a94e70
-
 // @f4 0x141a94e90
 // hkDisplaySerializeIStream::readTransform   hkdisplayserializeistream.cpp:38
 namespace f4m_141a94ea0 {
@@ -294,26 +263,6 @@ void hkDisplaySerializeIStream_readHash(void* self, void* dest)
     *(void**)dest = result;
 }
 }   // namespace f4m_141a959f0
-
-// @f4 0x141a95a20
-// hkDisplaySerializeIStream::readAabb   hkdisplayserializeistream.cpp:314
-namespace f4m_141a95a30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void hkDisplaySerializeIStream_readQuadVector4(void*, void*);
-
-void hkDisplaySerializeIStream_readAabb(void* apArg1, Object* apArg2)
-{
-    hkDisplaySerializeIStream_readQuadVector4(apArg1, apArg2);
-    hkDisplaySerializeIStream_readQuadVector4(apArg1, &apArg2->m10);
-}
-}   // namespace f4m_141a95a30
 
 // @f4 0x141a95a50
 // hkResource::getContents<hkMemoryMeshBody>   hkresource.inl:16

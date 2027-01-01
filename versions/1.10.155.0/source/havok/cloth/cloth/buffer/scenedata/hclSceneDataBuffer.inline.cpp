@@ -6,7 +6,9 @@ class __declspec(dllexport) hclSceneDataBuffer;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/cloth/cloth/buffer/hclbufferdefinition.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
 #include "havok/source/cloth/cloth/buffer/scenedata/hclscenedatabuffer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

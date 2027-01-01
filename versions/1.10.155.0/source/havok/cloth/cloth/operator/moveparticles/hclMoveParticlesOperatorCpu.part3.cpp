@@ -41,17 +41,6 @@ void* hclMoveParticlesOperator_ctor(Object* apArg1)
 }
 }   // namespace f4m_141eb1ae0
 
-// @f4 0x141eb1b40
-// hclMoveParticlesOperator::spuElfsSupported   hclmoveparticlesoperatorcpu.cpp:140
-namespace f4m_141eb1b50 {
-class hclMoveParticlesOperator;
-
-unsigned int hclMoveParticlesOperator_spuElfsSupported(const hclMoveParticlesOperator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141eb1b50
-
 // @f4 0x141eb1b50
 // hclMoveParticlesOperator::spuSupported   hclmoveparticlesoperatorcpu.cpp:146
 namespace f4m_141eb1b60 {
@@ -86,65 +75,6 @@ Bool_141eb1b60 hclMoveParticlesOperator_141eb1b60::hclMoveParticlesOperator_spuS
     return Bool_141eb1b60(true);
 }
 }   // namespace f4m_141eb1b60
-
-// @f4 0x141eb1b80
-// hclMoveParticlesOperator::getBufferUsage   hclmoveparticlesoperatorcpu.cpp:161
-namespace f4m_141eb1b90 {
-struct ClothBufferUsage_141eb1b90;
-
-struct ClothParticleMapping_141eb1b90 {
-    uint16_t particleIndex;
-    uint16_t otherIndex;
-};
-
-struct hclMoveParticlesOperator {
-    char unknown0[0x20];
-    const ClothParticleMapping_141eb1b90* mappings;
-    int mappingCount;
-    char unknown1[8];
-    uint32_t bufferIndex;
-
-    void hclMoveParticlesOperator_getBufferUsage(ClothBufferUsage_141eb1b90* usage);
-};
-
-void hclBufferUsageTracker_flagVertexRead(ClothBufferUsage_141eb1b90* usage, uint32_t bufferIndex,
-                   int particleIndex, int category);
-
-void hclMoveParticlesOperator::hclMoveParticlesOperator_getBufferUsage(ClothBufferUsage_141eb1b90* usage)
-{
-    for (int i = 0; i < mappingCount; ++i) {
-        hclBufferUsageTracker_flagVertexRead(usage, bufferIndex, mappings[i].particleIndex, 0);
-    }
-}
-}   // namespace f4m_141eb1b90
-
-// @f4 0x141eb1bf0
-// hclMoveParticlesOperator::getTransformSetUsage   hclmoveparticlesoperatorcpu.cpp:170
-namespace f4m_141eb1c00 {
-class hclMoveParticlesOperator;
-
-// src: RTTI (slot 8 of hclMoveParticlesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclMoveParticlesOperator_getTransformSetUsage(hclMoveParticlesOperator* object)
-{
-}
-}   // namespace f4m_141eb1c00
-
-// @f4 0x141eb1c00
-// hclMoveParticlesOperator::executeCpu   hclmoveparticlesoperatorcpu.cpp:33
-namespace f4m_141eb1c10 {
-void hclMoveParticlesOperator_execute_simd(void* first, void* second, const char* record);
-void hclMoveParticlesOperator_execute_float(void* first, void* second, const char* record);
-
-// Dispatches on bit 0 of the record's flags (+0x20): hclMoveParticlesOperator_execute_simd when it is set, hclMoveParticlesOperator_execute_float otherwise.
-void hclMoveParticlesOperator_executeCpu(void* first, void* second, const char* record)
-{
-    if (record[0x20] & 1) {
-        hclMoveParticlesOperator_execute_simd(first, second, record);
-    } else {
-        hclMoveParticlesOperator_execute_float(first, second, record);
-    }
-}
-}   // namespace f4m_141eb1c10
 
 // @f4 0x141eb1e00
 // hclMoveParticlesOperator::_execute_float   hclmoveparticlesoperatorcpu.cpp:51

@@ -81,47 +81,6 @@ void hknpVehicleDefaultTransmission::calcTransmission(float deltaTime, const hkn
 }
 }   // namespace f4m_141f96aa0
 
-// @f4 0x141f96b60
-// hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio   hknpvehicledefaulttransmission.cpp:35
-namespace f4m_141f96b70 {
-class hknpVehicleDefaultTransmission
-{
-public:
-    static float calculatePrimaryTransmissionRatio(float, float, float, float);
-};
-
-// src: PC_PDB_2019 0x141f96b70 (function name)
-// src: PDB 1.10.155 (parameter names)
-float hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(float vehicleTopSpeedMPH, float wheelRadius, float maxEngineRpm, float topGearRatio)
-{
-    return maxEngineRpm / (vehicleTopSpeedMPH * 1.609f * 0.2777778f / wheelRadius * 60.0f * 0.15915494f) / topGearRatio;
-}
-}   // namespace f4m_141f96b70
-
-// @f4 0x141f96ba0
-// hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH   hknpvehicledefaulttransmission.cpp:50
-namespace f4m_141f96bb0 {
-// src: PC_PDB_2019 0x141f96bb0
-
-class hknpVehicleDefaultTransmission
-{
-public:
-    static float calculatePrimaryTransmissionRatio(
-        float vehicleTopSpeed, float wheelRadius, float maxEngineRpm, float topGearRatio);
-
-    // Vehicle top speed arrives in km/h; the ratio itself is computed from mph.
-    static float calculatePrimaryTransmissionRatioKPH(
-        float vehicleTopSpeedKPH, float wheelRadius, float maxEngineRpm, float topGearRatio);
-};
-
-float hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH(
-    float vehicleTopSpeedKPH, float wheelRadius, float maxEngineRpm, float topGearRatio)
-{
-    return calculatePrimaryTransmissionRatio(
-        vehicleTopSpeedKPH * 0.621f, wheelRadius, maxEngineRpm, topGearRatio);
-}
-}   // namespace f4m_141f96bb0
-
 // @f4 0x141f96bc0
 // hknpVehicleDefaultTransmission::calcMainTransmittedTorque   hknpvehicledefaulttransmission.cpp:75
 namespace f4m_141f96bd0 {

@@ -5,48 +5,6 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 
-// @f4 0x1407f1d70
-// BGSStoryManagerNodeBase::InitializeData   bgsstorymanagernodebase.cpp:31
-namespace f4m_1407f1d80 {
-// Sets a story manager node's data to its defaults: the form's own defaults, then no parent or previous sibling, no
-// quest limit and no flags.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 BGSStoryManagerTreeForm.h.
-class TESForm
-{
-public:
-    void TESForm_InitializeData();                // TESForm::InitializeData
-
-    unsigned char unknown000[0x20];
-};
-
-class BGSStoryManagerBranchNode;
-
-// src: RTTI (BGSStoryManagerNodeBase)
-class BGSStoryManagerNodeBase : public TESForm
-{
-public:
-    void BGSStoryManagerNodeBase_InitializeData();
-
-    unsigned char unknown020[0x8];
-    BGSStoryManagerBranchNode* parent;
-    BGSStoryManagerNodeBase* prevSibling;
-    uint32_t maxQuests;
-    uint32_t flags;
-};
-
-void BGSStoryManagerNodeBase::BGSStoryManagerNodeBase_InitializeData()
-{
-    TESForm::TESForm_InitializeData();
-    parent = 0;
-    prevSibling = 0;
-    maxQuests = 0;
-    flags = 0;
-}
-}   // namespace f4m_1407f1d80
-
 // @f4 0x1407f1da0
 // BGSStoryManagerNodeBase::ClearData   bgsstorymanagernodebase.cpp:45
 namespace f4m_1407f1db0 {
@@ -232,53 +190,3 @@ void BGSStoryManagerNodeBase::BGSStoryManagerNodeBase_InitItemImpl()
     }
 }
 }   // namespace f4m_1407f20b0
-
-// @f4 0x1407f2230
-// <lambda_4ddb3f5390e5cb87a2c078df735d1bcc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407f2240 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4ddb3f53_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407f2240
-
-// @f4 0x1407f22c0
-// <lambda_922721bf4de4c7c67ed29c02cd76f6c0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407f22d0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_922721bf_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407f22d0
-
-// @f4 0x1407f22e0
-// <lambda_922721bf4de4c7c67ed29c02cd76f6c0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407f22f0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_922721bf(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407f22f0

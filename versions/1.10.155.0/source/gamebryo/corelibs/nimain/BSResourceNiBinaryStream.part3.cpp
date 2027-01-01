@@ -107,66 +107,6 @@ BSResourceNiBinaryStream* BSResourceNiBinaryStream::BSResourceNiBinaryStream_cto
 }
 }   // namespace f4m_141b93740
 
-// @f4 0x141b93b20
-// BSResourceNiBinaryStream::Seek   bsresourcenibinarystream.cpp:192
-namespace f4m_141b93b30 {
-// The result of a stream operation.  src: modding community (CommonLibF4 BSResource::ErrorCode)
-enum ErrorCode {
-    kNone = 0
-};
-
-// Where a seek counts from.  src: modding community (CommonLibF4 BSResource::SeekMode)
-enum SeekMode {
-    kSet = 0,
-    kCurrent = 1,
-    kEnd = 2
-};
-
-// A resource stream: its size at 0x8, flags at 0xc (bit 0: size unknown), slot 9 seeks.  src: modding community (CommonLibF4 BSResource::Stream)
-class Stream {
-public:
-    virtual ~Stream();
-    virtual ErrorCode DoOpen();
-    virtual void DoClose();
-    virtual uint64_t DoGetKey() const;
-    virtual ErrorCode DoGetInfo(void* info);
-    virtual void DoClone(void* result) const;
-    virtual ErrorCode DoRead(void* buffer, uint64_t bytes, uint64_t& read) const;
-    virtual ErrorCode DoReadAt(void* buffer, uint64_t bytes, uint64_t offset, uint64_t& read) const;
-    virtual ErrorCode DoWrite(const void* buffer, uint64_t bytes, uint64_t& written) const;
-    virtual ErrorCode DoSeek(int64_t offset, SeekMode whence, uint64_t& position) const;
-
-    uint32_t totalSize;
-    uint32_t flags;
-};
-
-// A binary stream over a resource file: the stream at 0x10, its read buffer at 0x18, the position at 0x20, the last error at 0x28.  src: modding community (CommonLibF4 BSResourceNiBinaryStream)
-class BSResourceNiBinaryStream {
-public:
-    void Seek(int64_t delta);
-
-    void* vtable;
-    uint64_t unk08;
-    Stream* stream;
-    void* buffer;
-    uint64_t streamPos;
-    ErrorCode lastError;
-};
-
-// Moves the position: within the buffer (clamped to a known size), else through the stream.  src: modding community (F4SE 0.6.23)
-void BSResourceNiBinaryStream::Seek(int64_t delta)
-{
-    if (buffer) {
-        streamPos += delta;
-        if (!(stream->flags & 1) && streamPos > stream->totalSize) {
-            streamPos = stream->totalSize;
-        }
-    } else {
-        lastError = stream->DoSeek(delta, kCurrent, streamPos);
-    }
-}
-}   // namespace f4m_141b93b30
-
 // @f4 0x141b93b90
 // BSResourceNiBinaryStream::GetBufferInfo   bsresourcenibinarystream.cpp:269
 namespace f4m_141b93ba0 {
@@ -233,43 +173,6 @@ void BSResourceNiBinaryStream_141b93ba0::BSResourceNiBinaryStream_GetBufferInfo(
     aInfo.uiStreamPos = (uint32_t)uiStreamPos;
 }
 }   // namespace f4m_141b93ba0
-
-// @f4 0x141b93c30
-// BSResourceNiBinaryStream::GetLine   bsresourcenibinarystream.cpp:411
-namespace f4m_141b93c40 {
-struct Cls_141b93c40 {
-    void** vtbl;
-    uint8_t unk08[8];
-};
-
-extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls_141b93c40* self, char* dest, uint32_t count, int terminator)
-{
-    uint32_t written = 0;
-    if (count != 0 && dest != nullptr) {
-        uint32_t remaining = count - 1;
-        char ch = 0;
-        if (remaining != 0) {
-            do {
-                void** vtbl = self->vtbl;
-                --remaining;
-                uint64_t n = reinterpret_cast<uint64_t(*)(Cls_141b93c40*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
-                *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += n;
-                if (n == 0) {
-                    break;
-                }
-                if (static_cast<int>(ch) == terminator) {
-                    break;
-                }
-                *dest = ch;
-                ++dest;
-                ++written;
-            } while (remaining != 0);
-        }
-        *dest = 0;
-    }
-    return written;
-}
-}   // namespace f4m_141b93c40
 
 // @f4 0x141b93cf0
 // BSResourceNiBinaryStream::DoRead   bsresourcenibinarystream.cpp:220

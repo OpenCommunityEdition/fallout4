@@ -99,28 +99,6 @@ void* AllocAndConstruct_141f6c210(void* arg) {
 }
 }   // namespace f4m_141f6c210
 
-// @f4 0x141f6c250
-// BSLookAtCapturePoseModifier::activate   bslookatcaptureposemodifier.cpp:66
-namespace f4m_141f6c260 {
-// Copies the byte at +0x5C into the byte at +0x5D.
-// src: reasoned name
-
-class ByteLagCopy_141f6c260
-{
-public:
-    void Apply();
-
-    char pad00[0x5C];
-    unsigned char m_source;   // +0x5C
-    unsigned char m_target;   // +0x5D
-};
-
-void ByteLagCopy_141f6c260::Apply()
-{
-    m_target = m_source;
-}
-}   // namespace f4m_141f6c260
-
 // @f4 0x141f6c260
 // BSLookAtCapturePoseModifier::getActiveEvents   bslookatcaptureposemodifier.cpp:75
 namespace f4m_141f6c270 {

@@ -101,29 +101,6 @@ extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(Cls_140822
 }
 }   // namespace f4m_140822490
 
-// @f4 0x1408224e0
-// WeaponAnimationGraphManagerHolder::TargetWeaponManager   weaponanimationgraphmanagerholder.cpp:53
-namespace f4m_1408224f0 {
-void IAnimationGraphManagerHolder_SetAnimationGraphTargets(void*, void*, unsigned char);
-
-void WeaponAnimationGraphManagerHolder_TargetWeaponManager(void* apArg1, void* apArg2)
-{
-    IAnimationGraphManagerHolder_SetAnimationGraphTargets(apArg1, apArg2, 1);
-}
-}   // namespace f4m_1408224f0
-
-// @f4 0x1408224f0
-// WeaponAnimationGraphManagerHolder::UpdateWeaponManager   weaponanimationgraphmanagerholder.cpp:60
-namespace f4m_140822500 {
-void IAnimationGraphManagerHolder_UpdateAnimationGraphManager();
-
-void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void)
-{
-    IAnimationGraphManagerHolder_UpdateAnimationGraphManager();
-    return;
-}
-}   // namespace f4m_140822500
-
 // @f4 0x140822660
 // WeaponAnimationGraphManagerHolder::GetAnimationGraphManagerImpl   weaponanimationgraphmanagerholder.cpp:100
 namespace f4m_140822670 {
@@ -369,154 +346,6 @@ extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls_14
 }
 }   // namespace f4m_140822880
 
-// @f4 0x140822910
-// <lambda_44e762e244519ee96a5fa0d318eb68ef>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140822920 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_44e762e2_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140822920
-
-// @f4 0x140822990
-// <lambda_85ee85fedd9e28ebbcf11ae5526f9f17>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1408229a0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_85ee85fe_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1408229a0
-
-// @f4 0x140822a20
-// <lambda_7e0992a25e1f8b3f44d4cf59b4e82436>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140822a30 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7e0992a2_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140822a30
-
-// @f4 0x140822a70
-// <lambda_7e0992a25e1f8b3f44d4cf59b4e82436>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140822a80 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7e0992a2(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140822a80
-
-// @f4 0x140822af0
-// <lambda_a9dbbb9fa4b746d87e8bc6fe44967a35>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140822b00 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_a9dbbb9f_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140822b00
-
-// @f4 0x140822b10
-// <lambda_a9dbbb9fa4b746d87e8bc6fe44967a35>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140822b20 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_a9dbbb9f(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140822b20
-
 // @f4 0x140822b50
 // WeaponAnimationGraphManagerHolder::`scalar deleting destructor'
 namespace f4m_140822b60 {
@@ -548,29 +377,6 @@ int init_HandleEntries() {
     return atexit_f(destroy_HandleEntries);
 }
 }   // namespace f4m_142a6cac0
-
-// @f4 0x142a6caf0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a6cb00 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a6cb00
-
-// @f4 0x142a6cb00
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a6cb10 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a6cb10
 
 // @f4 0x142a6cb10
 // `anonymous namespace'::`dynamic initializer for 'UncullBoneTagC''   weaponanimationgraphmanagerholder.cpp:65
@@ -618,16 +424,6 @@ void DestroyNiPtrArray_142bc2b30() {
     }
 }
 }   // namespace f4m_142bc2b30
-
-// @f4 0x142bc2b90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bc2ba0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc2ba0
 
 // @f4 0x142bc2ba0
 // `anonymous namespace'::`dynamic atexit destructor for 'UncullBoneTagC''

@@ -683,25 +683,6 @@ void ShaderReferenceEffect_Resume(SREBD0_Owner* self)
 } // namespace
 }   // namespace f4m_140c80bd0
 
-// @f4 0x140c80f60
-// ShaderReferenceEffect::Get3D   shaderreferenceeffect.cpp:842
-namespace f4m_140c80f70 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x48];
-    unsigned char m48; // +0x48
-};
-
-void BSMagicShaderParticles_QParticleRoot(void*);
-
-void ShaderReferenceEffect_Get3D(Object* apArg1)
-{
-    BSMagicShaderParticles_QParticleRoot(&apArg1->m48);
-}
-}   // namespace f4m_140c80f70
-
 // @f4 0x140c80f70
 // ShaderReferenceEffect::GetAttachRoot   shaderreferenceeffect.cpp:293
 namespace f4m_140c80f80 {
@@ -943,18 +924,6 @@ struct Object{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* 
 void Object::ShaderReferenceEffect_LoadGame(Buffer* buffer){ShaderReferenceEffect_ClearTextureRequests();ReferenceEffect_LoadGame(buffer);buffer->BGSLoadGameBuffer_LoadDataEndian(&field108,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field10c,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field110,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field114,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field118,4,4);field118&=~0x18u;{unsigned id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldE8=dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(id));id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldF0=dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(id));}buffer->BGSLoadGameBuffer_LoadDataEndian(&field11c,4,4);}
 }   // namespace f4m_140c81140
 
-// @f4 0x140c81280
-// ShaderReferenceEffect::FinishLoadGame   shaderreferenceeffect.cpp:771
-namespace f4m_140c81290 {
-void ReferenceEffect_FinishLoadGame();
-
-void ShaderReferenceEffect_FinishLoadGame(void)
-{
-    ReferenceEffect_FinishLoadGame();
-    return;
-}
-}   // namespace f4m_140c81290
-
 // @f4 0x140c81290
 // ShaderReferenceEffect::QueuedClear   shaderreferenceeffect.cpp:143
 namespace f4m_140c812a0 {
@@ -972,34 +941,6 @@ void ShaderReferenceEffect_QueuedClear(char* arg0)
     ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, value2);
 }
 }   // namespace f4m_140c812a0
-
-// @f4 0x140c812c0
-// ShaderReferenceEffect::Push   shaderreferenceeffect.cpp:778
-namespace f4m_140c812d0 {
-// Pushes the effect once more (the count at +0x11C) when it has the data at +0xF8.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiObject)
-// src: RTTI (ShaderReferenceEffect; bases ReferenceEffect, BSTempEffect)
-class ShaderReferenceEffect : public NiObject
-{
-public:
-    void ShaderReferenceEffect_Push();
-
-    unsigned char unknown010[0xE8];
-    void* unknown0F8;   // 0F8
-    unsigned char unknown100[0x1C];
-    uint32_t unknown11C;   // 11C
-};
-
-void ShaderReferenceEffect::ShaderReferenceEffect_Push()
-{
-    if (unknown0F8)
-        ++unknown11C;
-}
-}   // namespace f4m_140c812d0
 
 // @f4 0x140c812e0
 // ShaderReferenceEffect::Pop   shaderreferenceeffect.cpp:787
@@ -1122,17 +1063,6 @@ void ShaderReferenceEffect_Pop(Object* apThis)
 	}
 }
 }   // namespace f4m_140c812f0
-
-// @f4 0x140c813e0
-// ShaderReferenceEffect::GetStackable   shaderreferenceeffect.cpp:805
-namespace f4m_140c813f0 {
-class ShaderReferenceEffect;
-
-bool ShaderReferenceEffect_GetStackable(const ShaderReferenceEffect*)
-{
-    return true;
-}
-}   // namespace f4m_140c813f0
 
 // @f4 0x140c81700
 // ShaderReferenceEffect::ClearTextureRequests   shaderreferenceeffect.cpp:361
@@ -1872,60 +1802,6 @@ BSContainer::ForEachResult FUN_140c81e70_Lambda::lambda_37f25bcc_op_call(Texture
 }
 }   // namespace f4m_140c81e70
 
-// @f4 0x140c81ef0
-// `anonymous namespace'::MagicNodeFilterFunction   shaderreferenceeffect.cpp:472
-namespace f4m_140c81f00 {
-// Same code as 0x140ae29d0 (matched). Original name unknown.
-
-extern void* FixedStrings_strHeadMagicNode;
-extern void* FixedStrings_strLeftMagicNode;
-extern void* FixedStrings_strRightMagicNode;
-
-bool MagicNodeFilterFunction_2(void* const* kind)
-{
-    void* value = *kind;
-    if (value == FixedStrings_strHeadMagicNode || value == FixedStrings_strLeftMagicNode || value == FixedStrings_strRightMagicNode) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140c81f00
-
-// @f4 0x140c81f20
-// `anonymous namespace'::CombinedNodeFilterFunction   shaderreferenceeffect.cpp:487
-namespace f4m_140c81f30 {
-extern "C" bool WeaponUtils_IsWeaponAttachBone(void* self);
-extern "C" void* FixedStrings_strHeadMagicNode;
-extern "C" void* FixedStrings_strLeftMagicNode;
-extern "C" void* FixedStrings_strRightMagicNode;
-
-extern "C" bool CombinedNodeFilterFunction_f(void* self)
-{
-    if (WeaponUtils_IsWeaponAttachBone(self)) {
-        return true;
-    }
-    void* v = *reinterpret_cast<void**>(self);
-    if (v == FixedStrings_strHeadMagicNode || v == FixedStrings_strLeftMagicNode || v == FixedStrings_strRightMagicNode) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140c81f30
-
-// @f4 0x140c81f80
-// <lambda_ac39cb0b325c677278c2fd8595175e0f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c81f90 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_ac39cb0b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c81f90
-
 // @f4 0x140c82080
 // <lambda_ff347edbc3016ce3ffe9a4cfa0fb1421>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c82090 {
@@ -1939,38 +1815,6 @@ bool lambda_ff347edb_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c82090
-
-// @f4 0x140c82110
-// <lambda_931a34aecf2014c07dfe963161a1c325>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c82120 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_931a34ae_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c82120
-
-// @f4 0x140c82130
-// <lambda_931a34aecf2014c07dfe963161a1c325>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c82140 {
-struct GlobalManager;
-struct ManagedItem;
-
-extern GlobalManager* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(GlobalManager* manager, ManagedItem* item);
-
-// Hands the item to the global manager; always succeeds.
-bool lambda_931a34ae(ManagedItem* item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140c82140
 
 // @f4 0x140c82270
 // <lambda_f48876d24df734a1e5a737e7699114ae>::operator()   bsqueuedresourcecollection.h:251
@@ -2277,18 +2121,6 @@ void BSEffectShaderData_SetNodeFilterFunction(UnkObject* self, void* value) {
 }
 }   // namespace f4m_140c82f20
 
-// @f4 0x142a98320
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_142a98330 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a98330
-
 // @f4 0x142a98330
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142a98340 {
@@ -2317,19 +2149,6 @@ void RegisterType_ShaderReferenceEffect()
 }
 }   // namespace f4m_142a98350
 
-// @f4 0x142a983b0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a983c0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a983c0
-
 // @f4 0x142a98430
 // `anonymous namespace'::`dynamic initializer for 'sDefaultMagicShaderEffectFactory''   shaderreferenceeffect.cpp:63
 namespace f4m_142a98440 {
@@ -2344,48 +2163,6 @@ void init_sDefaultMagicShaderEffectFactory()
     atexit_f(destroy_sDefaultMagicShaderEffectFactory);
 }
 }   // namespace f4m_142a98440
-
-// @f4 0x142a98460
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a98470 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a6adc4;
-extern float DAT_145a6adc8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a6adc4 = fBS2HkScaleSC_f;
-	DAT_145a6adc8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a98470
-
-// @f4 0x142a98490
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a984a0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a6adb4;
-extern float DAT_145a6adb8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a6adb4 = fHk2BSScaleSC;
-	DAT_145a6adb8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a984a0
-
-// @f4 0x142bd5f90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142bd5fa0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bd5fa0
 
 // @f4 0x142bd5fa0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

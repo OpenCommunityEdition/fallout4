@@ -11,7 +11,10 @@ SettingT<INISettingCollection> fBendableSplineSagPct("fBendableSplineSagPct:Gene
 
 namespace BSProceduralGeometry {
 
-void Geometry::Initialize(unsigned short ausNumVerts, unsigned short ausNumTris, NiGeometryData::TPtrAllocation<NiPoint3> aVerts, NiGeometryData::TPtrAllocation<NiPoint2> aTexCoords, unsigned short *apTriIndices, NiGeometryData::TPtrAllocation<NiColorA> aVertColors, NiGeometryData::TPtrAllocation<NiPoint3> aNormals, bool abTangentSpace) {
+void Geometry::Initialize(unsigned short ausNumVerts, unsigned short ausNumTris, NiGeometryData::TPtrAllocation<NiPoint3> aVerts,
+                          NiGeometryData::TPtrAllocation<NiPoint2> aTexCoords, unsigned short *apTriIndices,
+                          NiGeometryData::TPtrAllocation<NiColorA> aVertColors, NiGeometryData::TPtrAllocation<NiPoint3> aNormals,
+                          bool abTangentSpace) {
     usNumVerts = ausNumVerts;
     usNumTris = ausNumTris;
     TexCoords = aTexCoords;
@@ -42,6 +45,17 @@ unsigned short GetBranchVerts(unsigned short ausSubdivisions) {
 
 unsigned short GetBranchTris(unsigned short ausSubdivisions) {
     return 1 << ausSubdivisions << 2;
+}
+
+unsigned short GetBranchSubdivisions(unsigned short ausParentSubdivisions) {
+    if (ausParentSubdivisions > 1)
+        return ausParentSubdivisions - 1;
+    return 0;
+}
+
+bool operator==(const GenerationParams &apLhs, const GenerationParams &aRhs) {
+    return apLhs.usSubdivisions == aRhs.usSubdivisions && apLhs.usNumBranches == aRhs.usNumBranches &&
+        apLhs.usNumBranchesVar == aRhs.usNumBranchesVar;
 }
 
 }}  // namespace BSProceduralGeometry::Lightning

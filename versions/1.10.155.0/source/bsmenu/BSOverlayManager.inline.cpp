@@ -3,6 +3,7 @@
 #ifdef BETAVERSION
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bsmenu/bsguioverlay.h"
 #include "bsmenu/bsoverlaymanager.h"

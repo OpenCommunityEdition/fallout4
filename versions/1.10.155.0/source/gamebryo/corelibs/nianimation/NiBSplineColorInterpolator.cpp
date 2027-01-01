@@ -2,6 +2,7 @@
 #include "gamebryo/corelibs/nianimation/nibsplinecolorinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nibsplinedata.h"
 #include "gamebryo/corelibs/nianimation/nibsplineinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -11,12 +12,21 @@ NiBSplineColorInterpolator::NiBSplineColorInterpolator(NiBSplineData *pkData, un
     m_kColorACPHandle = kColorACPHandle;
 }
 
+NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA &kPoseValue) : NiBSplineInterpolator(0, 0),
+                                                       m_kColorAValue(kPoseValue), m_kColorACPHandle(0xFFFF) {}
+
 bool NiBSplineColorInterpolator::IsColorAValueSupported() const {
     return true;
 }
 
 unsigned short NiBSplineColorInterpolator::GetChannelCount() const {
     return 1;
+}
+
+bool NiBSplineColorInterpolator::GetChannelPosed(unsigned short usChannel) const {
+    for (unsigned short zero = 0; zero == usChannel; ++zero)
+        return !const_cast<NiBSplineColorInterpolator *>(this)->GetControlPointCount(0);
+    return false;
 }
 
 unsigned int NiBSplineColorInterpolator::GetControlHandle(unsigned short usChannel) const {
@@ -28,6 +38,15 @@ unsigned int NiBSplineColorInterpolator::GetControlHandle(unsigned short usChann
 void NiBSplineColorInterpolator::SetControlHandle(unsigned int kControlHandle, unsigned short usChannel) {
     if (!usChannel)
         m_kColorACPHandle = kControlHandle;
+}
+
+void NiBSplineColorInterpolator::CopyMembers(NiBSplineColorInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBSplineInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_kColorAValue.r = m_kColorAValue.r;
+    pkDest->m_kColorAValue.g = m_kColorAValue.g;
+    pkDest->m_kColorAValue.b = m_kColorAValue.b;
+    pkDest->m_kColorAValue.a = m_kColorAValue.a;
+    pkDest->m_kColorACPHandle = m_kColorACPHandle;
 }
 
 namespace CreateNS_NiBSplineColorInterpolator {

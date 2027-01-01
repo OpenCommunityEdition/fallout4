@@ -46,66 +46,6 @@ void FUN_141cfb6d0_Node::BSReference_LoadBinary(FUN_141cfb6d0_Stream* stream)
 }
 }   // namespace f4m_141cfb6d0
 
-// @f4 0x141cfb710
-// BSReference::LinkObject   bsreference.cpp:95
-namespace f4m_141cfb720 {
-class BSReference;
-
-void BSReference_LinkObject(BSReference*)
-{
-}
-}   // namespace f4m_141cfb720
-
-// @f4 0x141cfb720
-// BSReference::RegisterStreamables   bsreference.cpp:104
-namespace f4m_141cfb730 {
-class BSReference;
-
-bool BSReference_RegisterStreamables(const BSReference*)
-{
-    return true;
-}
-}   // namespace f4m_141cfb730
-
-// @f4 0x141cfb730
-// BSReference::SaveBinary   bsreference.cpp:113
-namespace f4m_141cfb740 {
-extern "C" {
-    void NiObject_SaveBinary(void* param);
-    void NiStream_SaveCString(void* param1, void* param2);
-}
-
-void BSReference_SaveBinary(void* param_rcx, void* param_rdx) {
-    NiObject_SaveBinary(param_rcx);
-    void* arg_rdx = *(void**)((uint8_t*)param_rcx + 0x10);
-    NiStream_SaveCString(param_rdx, arg_rdx);
-}
-}   // namespace f4m_141cfb740
-
-// @f4 0x141cfb770
-// BSReference::IsEqual   bsreference.cpp:128
-namespace f4m_141cfb780 {
-uint64_t NiObject_IsEqual();
-
-bool BSReference_IsEqual(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult1 = NiObject_IsEqual();
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        if (!(value2 == 0)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-            if (!(value3 == 0)) {
-                const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value2), reinterpret_cast<const char*>(value3)));
-                return callResult2 == 0;
-            }
-            return static_cast<bool>(0);
-        }
-        return static_cast<bool>(0);
-    }
-    return static_cast<bool>(0);
-}
-}   // namespace f4m_141cfb780
-
 // @f4 0x141cfb7d0
 // BSReference::CreateObject   bsreference.cpp:51
 namespace f4m_141cfb7e0 {
@@ -184,19 +124,6 @@ void NamedBlock::BSReference_SetName(const char* text) {
 }
 }   // namespace f4m_141cfb850
 
-// @f4 0x141cfb910
-// BSNodeReferences::LoadBinary   bsreference.cpp:163
-namespace f4m_141cfb920 {
-void NiObject_LoadBinary(void*, void*);
-void NiStream_ReadMultipleLinkIDs(void*);
-
-void BSNodeReferences_LoadBinary(void* apArg1, void* apArg2)
-{
-    NiObject_LoadBinary(apArg1, apArg2);
-    NiStream_ReadMultipleLinkIDs(apArg2);
-}
-}   // namespace f4m_141cfb920
-
 // @f4 0x141cfb940
 // BSNodeReferences::LinkObject   bsreference.cpp:179
 namespace f4m_141cfb950 {
@@ -254,18 +181,6 @@ void NodeReferences::BSNodeReferences_LinkObject(ObjectStream* stream)
     }
 }
 }   // namespace f4m_141cfb950
-
-// @f4 0x141cfb9d0
-// BSNodeReferences::RegisterStreamables   bsreference.cpp:211
-namespace f4m_141cfb9e0 {
-void NiObject_RegisterStreamables();
-
-void BSNodeReferences_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cfb9e0
 
 // @f4 0x141cfb9e0
 // BSNodeReferences::SaveBinary   bsreference.cpp:220
@@ -331,17 +246,6 @@ void BSNodeReferences::SaveBinary(NiStream& arStream)
     }
 }
 }   // namespace f4m_141cfb9f0
-
-// @f4 0x141cfba80
-// BSNodeReferences::IsEqual   bsreference.cpp:249
-namespace f4m_141cfba90 {
-class BSNodeReferences;
-
-bool BSNodeReferences_IsEqual(const BSNodeReferences*)
-{
-    return false;
-}
-}   // namespace f4m_141cfba90
 
 // @f4 0x141cfba90
 // BSNodeReferences::CreateObject   bsreference.cpp:151
@@ -498,32 +402,6 @@ bool BSNodeReferences::AddParentRef(BSStream& stream, NiObject* object) {
     return false;
 }
 }   // namespace f4m_141cfbb30
-
-// @f4 0x141cfbc20
-// CreateNS_BSReference::Create   bsreference.cpp:54
-namespace f4m_141cfbc30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSReference_CreateObject();
-
-void CreateNS_BSReference_Create(void)
-{
-    BSReference_CreateObject();
-    return;
-}
-}   // namespace f4m_141cfbc30
-
-// @f4 0x141cfbc30
-// CreateNS_BSNodeReferences::Create   bsreference.cpp:154
-namespace f4m_141cfbc40 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSNodeReferences_CreateObject();
-
-void CreateNS_BSNodeReferences_Create(void)
-{
-    BSNodeReferences_CreateObject();
-    return;
-}
-}   // namespace f4m_141cfbc40
 
 // @f4 0x142af5850
 // `dynamic initializer for 'BSNodeReferences::ms_RTTI''   bsreference.cpp:25

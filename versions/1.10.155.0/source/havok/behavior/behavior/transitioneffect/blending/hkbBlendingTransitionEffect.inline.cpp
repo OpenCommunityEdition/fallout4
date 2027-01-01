@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbBlendingTransitionEffect;
 
 #include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/utils/hkbblendcurveutils.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathingLocation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 class __declspec(dllexport) BSNavmesh;
 class __declspec(dllexport) BSPathingLocation;
 
@@ -11,6 +12,7 @@ class __declspec(dllexport) BSPathingLocation;
 #include "bscore/bststatichashmap.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingstream.h"
@@ -30,6 +32,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 template bool BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator>::CopyTo<BSNavmeshInfo const *, BSScrapArrayAllocator>(BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator> &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingCell> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingCell> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IBSTCreator<BSPathingCell> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<BSPathingCell> const *&) const;
 template bool BSPathingStreamRead::Read<BSNavmeshInfo const *>(BSNavmeshInfo const *&);
+template bool BSPathingStreamWrite::Write<BSNavmeshInfo const *>(BSNavmeshInfo const *const &);
 template BSTArrayConstIterator<BSNavmeshInfo const *>::BSTArrayConstIterator(BSNavmeshInfo const *const *);
 template BSTArrayConstIterator<BSNavmeshInfo const *>::~BSTArrayConstIterator();
 template BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSPathingCell *);
@@ -54,5 +57,6 @@ template void BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::RemoveFast
 template bool BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::SetSize(unsigned int);
 template bool BSTPathingFactoryManager<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount, 64>::Write(BSPathingStreamWrite &, BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount> const &);
+template struct Emit<bool (*)(BSPathingStreamWrite &, const BSNavmeshInfo *), &BSPathingStream::Trait<const BSNavmeshInfo *>::Write>;
 template BSTArrayConstIterator<BSNavmeshInfo const *> BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSNavmeshInfo const *> BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator>::end() const;

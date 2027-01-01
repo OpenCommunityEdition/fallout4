@@ -364,56 +364,6 @@ bool GameVM_IsVMFrozen(Object* object)
 }
 }   // namespace f4m_141371dc0
 
-// @f4 0x141371e20
-// GameVM::PreSave   bgsgamevm.cpp:995
-namespace f4m_141371e30 {
-void GameScript_CustomEventHandler_PreSave(char*, char*);
-void GameScript_LOSEventHandler_PreSave(char*, char*);
-extern char* DAT_1459da228;
-extern char* DAT_145adccc0;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameVM_PreSave(char* p0)
-{
-    char* v1 = *reinterpret_cast<char**>((p0 + 0xB8));
-    char* v2 = DAT_145adccc0;
-    GameScript_CustomEventHandler_PreSave(v2, v1);
-    char* v4 = *reinterpret_cast<char**>((p0 + 0xB8));
-    char* v5 = DAT_1459da228;
-    GameScript_LOSEventHandler_PreSave(v5, v4);
-}
-}   // namespace f4m_141371e30
-
-// @f4 0x141371f80
-// GameVM::LoadStackCallback   bgsgamevm.cpp:1035
-namespace f4m_141371f90 {
-void BaseCallbackAdapter_LoadAndCreate(void*, void*, void*, void*);
-
-void GameVM_LoadStackCallback(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    BaseCallbackAdapter_LoadAndCreate(apArg2, apArg4, apArg3, apArg4);
-}
-}   // namespace f4m_141371f90
-
-// @f4 0x141371fa0
-// GameVM::FinalizeScriptLoad   bgsgamevm.cpp:1042
-namespace f4m_141371fb0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x288];
-    unsigned char m288; // +0x288
-};
-
-void GameScript_ObjectBindPolicy_ResolveScriptProperties(void*);
-
-void GameVM_FinalizeScriptLoad(Object* apArg1)
-{
-    GameScript_ObjectBindPolicy_ResolveScriptProperties(&apArg1->m288);
-}
-}   // namespace f4m_141371fb0
-
 // @f4 0x1413720c0
 // GameVM::UpdateGameTime   bgsgamevm.cpp:1074
 namespace f4m_1413720d0 {
@@ -1323,33 +1273,6 @@ void GameVM_ForceReleaseObject(char* arg0, char* arg1)
 }
 }   // namespace f4m_141373930
 
-// @f4 0x1413739b0
-// GameVM::StartSaveLoad   bgsgamevm.cpp:1625
-namespace f4m_1413739c0 {
-struct Member288
-{
-	char data[0x391];
-};
-
-struct Object
-{
-	char pad00[0x288];
-	Member288 k288;
-	unsigned char u619;
-};
-void GameVM_FreezeAndWait(Object* apThis);
-void GameScript_ObjectBindPolicy_StartSaveLoad(void* apThis);
-void GameVM_UnregisterForAllGameEvents(Object* apThis);
-
-void GameVM_StartSaveLoad(Object* apThis)
-{
-	GameVM_FreezeAndWait(apThis);
-	GameScript_ObjectBindPolicy_StartSaveLoad(&apThis->k288);
-	apThis->u619 = 1;
-	GameVM_UnregisterForAllGameEvents(apThis);
-}
-}   // namespace f4m_1413739c0
-
 // @f4 0x1413739f0
 // GameVM::EndSaveLoad   bgsgamevm.cpp:1637
 namespace f4m_141373a00 {
@@ -1404,20 +1327,6 @@ void GameVM_EndSaveLoad(BigObject_141373a00* object)
         lock->Unlock();
 }
 }   // namespace f4m_141373a00
-
-// @f4 0x141374140
-// GameVM::DumpStackFrameToLog   bgsgamevm.cpp:1884
-namespace f4m_141374150 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameVM_DumpStackFrameToLog(char* arg0, char* arg1, char* arg2)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xC0));
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        (*reinterpret_cast<void (***)(char*, char*, char*, uint32_t)>(value1))[2](value1, arg1, arg2, 0);
-    }
-}
-}   // namespace f4m_141374150
 
 // @f4 0x141374160
 // GameVM::GetStackFrame   bgsgamevm.cpp:1899
@@ -1702,22 +1611,6 @@ skipDumps:
     GameVM_Freeze(vm, false);
 }
 }   // namespace f4m_141374210
-
-// @f4 0x141374810
-// GameVM::GetProfiler   bgsgamevm.cpp:2019
-namespace f4m_141374820 {
-extern uint8_t DAT_143815110;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameVM_GetProfiler(char* arg0)
-{
-    uint8_t value1 = DAT_143815110;
-    if (value1 != 0) {
-        return (arg0 + 0x4F0);
-    }
-    return 0;
-}
-}   // namespace f4m_141374820
 
 // @f4 0x141374d90
 // GameVM::ReloadAllFoundScripts   bgsgamevm.cpp:2142
@@ -4067,37 +3960,6 @@ void GameVM_HandleChanged(Controller_1413775f0* controller, uint64_t first, uint
 }
 }   // namespace f4m_1413775f0
 
-// @f4 0x141377970
-// GameVM::UpdateGameTimeImpl   bgsgamevm.cpp:3083
-namespace f4m_141377980 {
-// Returns the current game-time value in seconds.  src: traced callee
-extern "C" float Calendar_GetDaysPassedExact(void* pObject);
-
-// The global timing object.  src: data in the executable
-extern "C" void* DAT_1458d0ac0;
-
-// Milliseconds per second.  src: data in the executable (1000.0f)
-extern "C" const float DAT_142c54438;
-
-// The object holding the converted time.  src: reasoned name
-struct Self {
-    uint8_t m_pad000[0x614];
-    int32_t m_iField614;   // +0x614
-};
-
-// Stores the current game time in milliseconds.  src: reasoned name
-//
-// The conversion goes through int64_t so cl keeps the game's 64-bit
-// `cvttss2si rax, xmm0` and then stores the low dword.  Keeping the
-// multiplication inside the assignment lets cl fold the constant into the
-// `mulss xmm0, [DAT_142c54438]` memory operand.
-void GameVM_UpdateGameTimeImpl(Self* self)
-{
-    self->m_iField614 =
-        (int32_t)(int64_t)(Calendar_GetDaysPassedExact(DAT_1458d0ac0) * DAT_142c54438);
-}
-}   // namespace f4m_141377980
-
 // @f4 0x1413779b0
 // GameVM::SaveDelayFunctorQueue   bgsgamevm.cpp:2834
 namespace f4m_1413779c0 {
@@ -5816,412 +5678,6 @@ void FormatLabel_141379020(void*** a, void* dst) {
 }
 }   // namespace f4m_141379020
 
-// @f4 0x141379080
-// <lambda_be5b9ff71f6441ac31f8aaba06abaf3f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141379090 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_be5b9ff7_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141379090
-
-// @f4 0x141379170
-// BSScript::Internal::CreateVarFromValue<TESObjectREFR>   bsscripttypetraitsobject.inl:44
-namespace f4m_141379180 {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
-
-// Returns the handle's text.
-const char* BSFixedString_QString(const BSFixedString* string);
-
-// A script class description, shared by reference count.
-struct ObjectTypeInfo
-{
-    virtual ~ObjectTypeInfo();
-
-    long refCount;                   // 0x08
-    BSFixedString name;              // 0x10
-};
-
-// Holds a reference to a script class description.
-struct ObjectTypeInfoPointer
-{
-    void Release()
-    {
-        ObjectTypeInfo* typeInfo = pointer;
-        if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0)
-            delete typeInfo;
-    }
-
-    ObjectTypeInfo* pointer;
-};
-
-// A script variable's type: a raw type code, or a class pointer tagged in bit 0
-// when it is an array.
-struct TypeInfo
-{
-    enum RawType
-    {
-        kNone = 0,
-        kObject = 1
-    };
-
-    void Reset()
-    {
-        data = 0;
-        rawType = kNone;
-    }
-
-    union
-    {
-        RawType rawType;
-        uint64_t data;
-    };
-};
-
-TypeInfo* BSScript_TypeInfo_ctor(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
-TypeInfo* BSScript_TypeInfo_ctor_2(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
-// Returns the class a type names, or null.
-ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
-
-// A bound script object.
-struct Object;
-
-// Drops one reference and returns how many are left.
-uint32_t BSScript_Object_DecRef(Object* object);
-// Destroys the object's contents.
-void BSScript_Object_dtor(Object* object);
-
-// The pool script objects live in.
-struct ObjectPool;
-extern ObjectPool DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
-
-// Holds a reference to a bound script object.
-struct ObjectPointer
-{
-    void Release()
-    {
-        Object* object = pointer;
-        if (object && BSScript_Object_DecRef(object) == 0)
-        {
-            BSScript_Object_dtor(object);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-        }
-    }
-
-    Object* pointer;
-};
-
-// A script value: its type and its data.
-struct Variable
-{
-    void Clear()
-    {
-        type.Reset();
-        value = 0;
-    }
-
-    TypeInfo type;                   // 0x00
-    uint64_t value;                  // 0x08
-};
-
-// Releases what a variable holds.
-void BSScript_Variable_Cleanup(Variable* variable);
-// Stores an object in the variable.
-void BSScript_Variable_FromObject(Variable* variable, const ObjectPointer* object);
-
-// Maps game objects to script handles.
-struct IObjectHandlePolicy
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
-};
-
-// The script virtual machine.
-struct IVirtualMachine
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
-    virtual void UnkB0();
-    virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
-    virtual void UnkC0();
-    virtual void UnkC8();
-    virtual void UnkD0();
-    virtual void UnkD8();
-    virtual void UnkE0();
-    virtual void UnkE8();
-    virtual void UnkF0();
-    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
-};
-
-// Attaches a newly created script object to the game object.
-void BSScript_Internal_BindCObject(ObjectPointer* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
-
-// Builds the script variable for a game object of form type 0x40: finds the
-// script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue(const void* form, IVirtualMachine* vm)
-{
-    Variable result;
-    result.Clear();
-    if (form)
-    {
-        TypeInfo type;
-        {
-            ObjectTypeInfoPointer typeInfo;
-            typeInfo.pointer = NULL;
-            TypeInfo found;
-            TypeInfo fallback;
-            const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x40, typeInfo))
-                source = BSScript_TypeInfo_ctor(&found, &typeInfo, false);
-            else
-            {
-                fallback.data = 0;
-                fallback.rawType = TypeInfo::kObject;
-                source = &fallback;
-            }
-            type = *source;
-            typeInfo.Release();
-        }
-
-        ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
-        const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
-        {
-            BSScript_Internal_BindCObject(&object, form, vm->GetObjectHandlePolicy(), vm);
-        }
-
-        if (object.pointer)
-        {
-            TypeInfo objectType;
-            const TypeInfo* newType = BSScript_TypeInfo_ctor_2(&objectType, typeInfo, false);
-            Variable previous;
-            TypeInfo oldType = result.type;
-            result.type = *newType;
-            previous.type = oldType;
-            previous.value = result.value;
-            result.value = 0;
-            BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject(&result, &object);
-        }
-        object.Release();
-    }
-    return result;
-}
-}   // namespace f4m_141379180
-
-// @f4 0x1413793c0
-// <lambda_54d1b4350ebd27934196bb41f15467b9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1413793d0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_54d1b435_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1413793d0
-
-// @f4 0x1413793e0
-// <lambda_54d1b4350ebd27934196bb41f15467b9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1413793f0 {
-struct EventSource;
-
-extern EventSource* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(EventSource* source, void* sink);
-
-// Registers the sink with the global event source; always succeeds.
-bool lambda_54d1b435(void* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_1413793f0
-
-// @f4 0x141379520
-// BSScript::Internal::BindCObject<TESObjectREFR>   bsscripttypetraitsobject.inl:21
-namespace f4m_141379530 {
-struct Shared
-{
-    virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
-    uint32_t field_0c;
-    uint8_t field_10;
-};
-
-struct Node
-{
-    void* field_00;
-    Shared* shared;
-};
-
-struct Wrapper
-{
-    Node* node;
-};
-
-struct Allocator
-{
-    virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
-};
-
-struct Registry;
-extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
-
-struct Query
-{
-    virtual void slot_00();
-    virtual void slot_08();
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void slot_30();
-    virtual void slot_38();
-    virtual void slot_40();
-    virtual void slot_48();
-    virtual void slot_50();
-    virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
-    virtual void slot_68();
-    virtual void slot_70();
-    virtual void slot_78();
-    virtual void slot_80();
-    virtual void slot_88();
-    virtual void slot_90();
-    virtual void slot_98();
-    virtual void slot_a0();
-    virtual void slot_a8();
-    virtual void slot_b0();
-    virtual void slot_b8();
-    virtual void slot_c0();
-    virtual void slot_c8();
-    virtual void slot_d0();
-    virtual void slot_d8();
-    virtual void slot_e0();
-    virtual void slot_e8();
-    virtual void slot_f0();
-    virtual void slot_f8();
-    virtual void slot_100();
-    virtual void slot_108();
-    virtual void slot_110();
-    virtual void slot_118();
-    virtual void slot_120();
-    virtual void slot_128();
-    virtual void slot_130();
-    virtual void slot_138();
-    virtual void slot_140();
-    virtual void slot_148();
-    virtual void slot_150();
-    virtual void slot_158();
-    virtual void slot_160();
-    virtual void slot_168();
-    virtual void slot_170();
-    virtual void slot_178();
-    virtual void slot_180();
-    virtual void slot_188();
-    virtual void slot_190();
-    virtual void slot_198();
-    virtual void slot_1a0();
-    virtual Registry* slot_1a8();
-};
-
-// Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
-{
-    Shared* shared = 0;
-    uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
-    }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
-        }
-    }
-    if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
-            shared->destroy(1);
-        }
-    }
-}
-}   // namespace f4m_141379530
-
 // @f4 0x141379990
 // BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::Allocate<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >   bstfreelist.h:156
 namespace f4m_1413799a0 {
@@ -6440,29 +5896,6 @@ int BSTArray_ForEach(List_141379e90* list, Ctx_141379e90* ctx)
 }
 }   // namespace f4m_141379e90
 
-// @f4 0x141379f30
-// ActiveEffectList::ForEach<`anonymous namespace'::EffectEventRelayFunctor>   magictarget.h:62
-namespace f4m_141379f40 {
-class TESObjectREFR;
-
-void BSTArray_ForEach(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ProcessUnk18();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ProcessUnk18()
-{
-    unk18++;
-    BSTArray_ForEach(this);
-    unk18--;
-}
-}   // namespace f4m_141379f40
-
 // @f4 0x141379f50
 // BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::ForEach<`anonymous namespace'::SaveDelayedFunctorsFunctor>   bstmessagequeue.h:467
 namespace f4m_141379f60 {
@@ -6507,41 +5940,6 @@ void Registry_141379f60::BSTCommonLLMessageQueue_ForEach(Query_141379f60* q)
     _InterlockedCompareExchange(&lock, 0, 1);
 }
 }   // namespace f4m_141379f60
-
-// @f4 0x14137a000
-// MagicTarget::ForEachActiveEffect<`anonymous namespace'::EffectEventRelayFunctor>   magictarget.h:258
-namespace f4m_14137a010 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_14137a010
 
 // @f4 0x14137a040
 // GridCellArray::ForEachAttachedCell<ForEachReferenceFunc<<lambda_d9281a0a2b23aa21a9e0a0f8519828da> > >   gridcell.h:118
@@ -6593,70 +5991,6 @@ int GridCellArray_ForEachAttachedCell(Grid* grid, void** target, GridEntry_14137
     return ok;
 }
 }   // namespace f4m_14137a050
-
-// @f4 0x14137a0f0
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSScript::ErrorLogger *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterT   bstscattertable.h:1520
-namespace f4m_14137a100 {
-struct Entry {
-    void* key;
-    void* value;
-    Entry* next;
-};
-
-static bool IsEmpty(const Entry* current, const Entry* limit) { return current < limit && !current->next; }
-
-struct Iterator {
-    Entry* current;
-    Entry* limit;
-
-    void Skip()
-    {
-        while (IsEmpty(current, limit))
-            current++;
-    }
-};
-
-struct Table {
-    uint32_t field_00;
-    uint32_t count;
-    uint8_t pad[0x18];
-    Entry* entries;
-
-    Iterator begin()
-    {
-        Iterator it = { 0, 0 };
-        if (entries) {
-            it.current = entries;
-            it.limit = entries + count;
-            it.Skip();
-        }
-        return it;
-    }
-
-    Entry* end()
-    {
-        if (entries)
-            return entries + count;
-        return 0;
-    }
-};
-
-extern int SaveUserLogFunctor_op_call(void* visitor, Entry* entry, void* value);
-
-// Calls a visitor on each used entry of a hash table until it returns something other than 1.
-void BSTScatterTableBase_ForEachImpl(Table* table, void* visitor)
-{
-    Iterator it = table->begin();
-    Entry* end = table->end();
-    int result = 1;
-    while (it.current != end && result == 1) {
-        result = SaveUserLogFunctor_op_call(visitor, it.current, it.current->value);
-        do {
-            it.current++;
-        } while (it.current < it.limit && !it.current->next);
-    }
-}
-}   // namespace f4m_14137a100
 
 // @f4 0x14137a190
 // TES::ForEachLoadedCell<ForEachReferenceFunc<<lambda_d9281a0a2b23aa21a9e0a0f8519828da> > >   tes.h:522
@@ -7957,118 +7291,6 @@ LatentCallback::LatentCallback()
 } // anonymous namespace
 }   // namespace f4m_14137db60
 
-// @f4 0x14137de80
-// GameScript::Store::Store   bgsgamescriptstore.h:40
-namespace f4m_14137de90 {
-struct BSFixedString;
-void BSFixedString_ctor(BSFixedString* string) throw();
-void BSFixedString_dtor(BSFixedString* string) throw();
-
-// A pooled, shared string.  src: modding community
-struct BSFixedString {
-    BSFixedString() throw() { BSFixedString_ctor(this); }
-    ~BSFixedString() throw() { BSFixedString_dtor(this); }
-
-    void* data;
-};
-
-// The base of the script stores: a counted object with its own state.
-class ScriptStoreBase {
-public:
-    ScriptStoreBase() throw() : refCount(0), unk10(0), unk18(false) {}
-    virtual ~ScriptStoreBase() throw();
-
-    uint32_t refCount;
-    void* unk10;
-    bool unk18;
-};
-
-// A pointer that starts out null.
-struct OwnedPointer {
-    OwnedPointer() throw() : pointer(0) {}
-
-    void* pointer;
-};
-
-// A store that scripts are read from: the base with one more pointer.
-class IStore : public ScriptStoreBase {
-public:
-    IStore() throw() : unk20(0) {}
-    virtual ~IStore() throw();
-
-    void* unk20;
-};
-
-namespace GameScript {
-
-// The store the game's scripts are loaded from.  src: RTTI
-class Store : public IStore {
-public:
-    Store() throw();
-    virtual ~Store() throw();
-
-    OwnedPointer unk28;
-    BSFixedString unk30;
-    bool unk38;
-    bool unk39;
-};
-
-// Starts out with nothing open.
-Store::Store() throw() : unk38(false), unk39(true)
-{
-}
-
-}  // namespace GameScript
-}   // namespace f4m_14137de90
-
-// @f4 0x14137e0a0
-// BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::~BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount   bstmessagequeue.h:456
-namespace f4m_14137e0b0 {
-extern "C" void* DAT_142d926f8;
-extern "C" void* DAT_142d92688;
-
-struct Cls_14137e0b0 {
-    void* vtable;
-    volatile long lock;
-};
-
-struct RefCounted_14137e0b0 {
-    void* vtable;
-    volatile long refCount;
-};
-
-extern "C" void BSTCommonLLMessageQueue_dtor(Cls_14137e0b0* self)
-{
-    self->vtable = &DAT_142d926f8;
-    void* item = nullptr;
-    long one = 1;
-    for (;;) {
-        long expected = 0;
-        bool acquired = (_InterlockedCompareExchange(&self->lock, one, expected) == 0);
-        if (acquired) {
-            _mm_mfence();
-            void** vtbl = *reinterpret_cast<void***>(self);
-            bool r = reinterpret_cast<bool(*)(void*, void**)>(vtbl[6])(self, &item);
-            _mm_mfence();
-            long prev = _InterlockedCompareExchange(&self->lock, 0, one);
-            if (r) {
-                continue;
-            }
-        }
-        break;
-    }
-    void* ptr = item;
-    if (ptr != nullptr) {
-        RefCounted_14137e0b0* rc = static_cast<RefCounted_14137e0b0*>(ptr);
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*, long)>(vtbl[0])(rc, 1);
-        }
-    }
-    self->vtable = &DAT_142d92688;
-}
-}   // namespace f4m_14137e0b0
-
 // @f4 0x14137e260
 // BSTEventSource<GameScript::StatsEvent>::~BSTEventSource<GameScript::StatsEvent>
 namespace f4m_14137e270 {
@@ -8355,35 +7577,6 @@ void Holder::Internal_CachedErrorMessageImpl_dtor_9()
 }
 }   // namespace f4m_14137ecd0
 
-// @f4 0x14137eda0
-// `anonymous namespace'::BaseCallbackAdapter::~BaseCallbackAdapter
-namespace f4m_14137edb0 {
-// BaseCallbackAdapter_dtor: runs BSScript_Variable_Cleanup on its part at +0x20, then BSScript_IStackCallbackFunctor_dtor on itself.
-// src: reasoned (name unknown)
-struct Inner_14137edb0 {
-    uint64_t unk00;  // 00
-
-    void BSScript_Variable_Cleanup();
-};
-
-struct Object_14137edb0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    Inner_14137edb0 part;  // 20
-
-    void BSScript_IStackCallbackFunctor_dtor();
-    void BaseCallbackAdapter_dtor();
-};
-
-void Object_14137edb0::BaseCallbackAdapter_dtor()
-{
-    part.BSScript_Variable_Cleanup();
-    BSScript_IStackCallbackFunctor_dtor();
-}
-}   // namespace f4m_14137edb0
-
 // @f4 0x14137edc0
 // BSScript::CompiledScriptLoader::~CompiledScriptLoader
 namespace f4m_14137edd0 {
@@ -8592,23 +7785,6 @@ extern "C" void Internal_ReadableStringTable_dtor(Cls_14137f0f0* self)
     }
 }
 }   // namespace f4m_14137f0f0
-
-// @f4 0x14137f150
-// `anonymous namespace'::ScriptFoundCallback::~ScriptFoundCallback   bgsgamevm.cpp:173
-namespace f4m_14137f160 {
-void BSTScatterTableBase_dtor_5(void* member);
-extern char DAT_142d92988[];
-extern char DAT_142d92248[];
-
-// src: reasoned name (a destructor body written out: stores its own vtable DAT_142d92988, destroys the member at offset 0x18
-// with BSTScatterTableBase_dtor_5, then restores the base vtable DAT_142d92248).
-void ScriptFoundCallback_dtor(void** object)
-{
-    object[0] = DAT_142d92988;
-    BSTScatterTableBase_dtor_5(reinterpret_cast<char*>(object) + 0x18);
-    object[0] = DAT_142d92248;
-}
-}   // namespace f4m_14137f160
 
 // @f4 0x14137f560
 // `anonymous namespace'::BaseCallbackAdapter::operator()   bgsgamevm.cpp:259
@@ -8880,26 +8056,6 @@ uint32_t ScriptEventSender::EventRelayFunctor_op_call(ScriptObject* object) {
 }
 }   // namespace f4m_14137f660
 
-// @f4 0x14137f7a0
-// `anonymous namespace'::ExitToMainMenuCallback::operator()   bgsgamevm.cpp:816
-namespace f4m_14137f7b0 {
-struct Type_145aa4278;
-
-struct Type_145aa4278
-{
-	char pad00[0x25];
-	unsigned char u25;
-};
-
-extern Type_145aa4278* appMain;
-
-void ExitToMainMenuCallback_op_call()
-{
-	Type_145aa4278* v0 = appMain;
-	appMain->u25 = 1;
-}
-}   // namespace f4m_14137f7b0
-
 // @f4 0x14137f7b0
 // `anonymous namespace'::SaveDelayedFunctorsFunctor::operator()   bgsgamevm.cpp:690
 namespace f4m_14137f7c0 {
@@ -9069,22 +8225,6 @@ namespace
     }
 }
 }   // namespace f4m_14137f800
-
-// @f4 0x14137fa00
-// `anonymous namespace'::UserLogDeleteFunctor::operator()   bgsgamevm.cpp:591
-namespace f4m_14137fa10 {
-struct Obj_14137fa10
-{
-    virtual void* Destroy(uint32_t flags);
-};
-
-int UserLogDeleteFunctor_op_call(void* a, void* b, Obj_14137fa10* obj)
-{
-    if (obj)
-        obj->Destroy(1);
-    return 1;
-}
-}   // namespace f4m_14137fa10
 
 // @f4 0x1413800e0
 // BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512>::`scalar deleting destructor'
@@ -9515,40 +8655,6 @@ void* std_Func_impl_scalar_deleting_destructor_2(void** self, uint32_t flags) {
 }
 }   // namespace f4m_141380580
 
-// @f4 0x141380670
-// `anonymous namespace'::BaseCallbackAdapter::`scalar deleting destructor'
-namespace f4m_141380680 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member20
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x20];
-	Member20 k20;
-};
-void BSScript_Variable_Cleanup(void* apThis);
-void BSScript_IStackCallbackFunctor_dtor(Object* apThis);
-
-Object* BaseCallbackAdapter_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	BSScript_Variable_Cleanup(&apThis->k20);
-	BSScript_IStackCallbackFunctor_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_141380680
-
 // @f4 0x1413806e0
 // `anonymous namespace'::EventCallbackAdapter::`scalar deleting destructor'
 namespace f4m_1413806f0 {
@@ -9732,30 +8838,6 @@ void* BSScript_IClientVM_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141380920
 
-// @f4 0x141380a10
-// BSScript::IProfilePolicy::`scalar deleting destructor'
-namespace f4m_141380a20 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_IProfilePolicy_dtor(void*, int);
-
-void* BSScript_IProfilePolicy_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_IProfilePolicy_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141380a20
-
 // @f4 0x141380a70
 // BSScript::ISavePatcherInterface::`scalar deleting destructor'
 namespace f4m_141380a80 {
@@ -9779,30 +8861,6 @@ void* BSScript_ISavePatcherInterface_scalar_deleting_destructor(void* apArg1, in
     return apArg1;
 }
 }   // namespace f4m_141380a80
-
-// @f4 0x141380ad0
-// BSScript::IStackCallbackFunctor::`scalar deleting destructor'
-namespace f4m_141380ae0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_IStackCallbackFunctor_dtor(void*, int);
-
-void* BSScript_IStackCallbackFunctor_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_IStackCallbackFunctor_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141380ae0
 
 // @f4 0x141380b30
 // BSScript::IStackCallbackSaveInterface::`scalar deleting destructor'
@@ -9880,55 +8938,6 @@ void* LatentCallback_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_141380ba0
 
-// @f4 0x141380cd0
-// `anonymous namespace'::ScriptFoundCallback::`scalar deleting destructor'
-namespace f4m_141380ce0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member18
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
-};
-extern void* DAT_142d92988[];
-void BSTScatterTableBase_dtor_5(void* apThis);
-extern void* DAT_142d92248[];
-
-Object* ScriptFoundCallback_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142d92988;
-	BSTScatterTableBase_dtor_5(&apThis->k18);
-	apThis->pVtable = DAT_142d92248;
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_141380ce0
-
-// @f4 0x141380fc0
-// `anonymous namespace'::BaseCallbackAdapter::CallCanceled   bgsgamevm.cpp:240
-namespace f4m_141380fd0 {
-void BaseCallbackAdapter_DecrementWaitingAndCall();
-
-void BaseCallbackAdapter_CallCanceled(void)
-{
-    BaseCallbackAdapter_DecrementWaitingAndCall();
-    return;
-}
-}   // namespace f4m_141380fd0
-
 // @f4 0x141380fd0
 // `anonymous namespace'::BaseCallbackAdapter::CallQueued   bgsgamevm.cpp:234
 namespace f4m_141380fe0 {
@@ -9980,16 +8989,6 @@ void BaseCallbackAdapter_141380fe0::BaseCallbackAdapter_CallQueued()
 }
 }   // namespace f4m_141380fe0
 
-// @f4 0x141381030
-// `anonymous namespace'::BaseCallbackAdapter::CanSave   bgsgamevm.cpp:274
-namespace f4m_141381040 {
-// Always true (a trivial override).
-bool BaseCallbackAdapter_CanSave()
-{
-    return true;
-}
-}   // namespace f4m_141381040
-
 // @f4 0x141381470
 // BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage,BSTObjectArenaScrapAlloc,1>::ClearFront   bstobjectarena.h:346
 namespace f4m_141381480 {
@@ -10024,124 +9023,6 @@ void BSTObjectArena_ClearFront_2(uint8_t* self, bool a1)
     *(uint32_t*)(self + 0x38) = (*(uint32_t*)(self + 0x38) - 1);
 }
 }   // namespace f4m_141381480
-
-// @f4 0x141381940
-// BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::DoTryPop   bstmessagequeue.h:513
-namespace f4m_141381950 {
-namespace GameScript {
-    // src: RTTI (intrusive count at +0x08, deleting destructor in vtable slot 0)
-    class DelayFunctor {
-    public:
-        virtual ~DelayFunctor();
-
-        long uiRefCount;
-    };
-}
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-// Intrusive smart pointer.  src: PC_PDB_2019
-template <class T, class RefManager>
-class BSTSmartPointer {
-public:
-    ~BSTSmartPointer()
-    {
-        T* object = pPtr;
-        if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
-            delete object;
-        }
-    }
-
-    BSTSmartPointer& operator=(const BSTSmartPointer& other)
-    {
-        T* object = other.pPtr;
-        T* old = pPtr;
-        if (object != old) {
-            if (object) {
-                _InterlockedIncrement(&object->uiRefCount);
-            }
-            pPtr = object;
-            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
-                delete old;
-            }
-        }
-        return *this;
-    }
-
-    T* pPtr;
-};
-
-typedef BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> DelayFunctorPtr;
-
-// src: PC_PDB_2019 (class names)
-template <class T>
-struct BSTFreeListElem {
-    T elem;
-    BSTFreeListElem* next;
-};
-
-// A free list guarded by a non-reentrant spin lock.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTFreeList {
-public:
-    void Release(BSTFreeListElem<T>* element)
-    {
-        while (_InterlockedCompareExchange(&lock, 1, 0) != 0) {
-        }
-        _mm_mfence();
-        element->next = free;
-        free = element;
-        _mm_mfence();
-        _InterlockedCompareExchange(&lock, 0, 1);
-    }
-
-    void* vtable;
-    long lock;
-    BSTFreeListElem<T>* free;
-};
-
-// src: PC_PDB_2019
-template <class T>
-class BSTCommonMessageQueue {
-public:
-    virtual ~BSTCommonMessageQueue();
-    virtual bool Push(const T& aMessage);
-    virtual bool TryPush(const T& aMessage);
-    virtual bool Pop(T& aMessage);
-    virtual bool TryPop(T& aMessage);
-    virtual bool DoTryPush(const T& aMessage);
-    virtual bool DoTryPop(T& aMessage);
-
-    long lock;
-};
-
-// src: PC_PDB_2019
-template <class T>
-class BSTCommonLLMessageQueue : public BSTCommonMessageQueue<T> {
-public:
-    virtual bool DoTryPop(T& aMessage);
-
-    BSTFreeList<T>* pFreeList;
-    BSTFreeListElem<T>* pHead;
-    BSTFreeListElem<T>** ppTail;
-};
-
-// src: PC_PDB_2019 0x141381950
-template <>
-bool BSTCommonLLMessageQueue<DelayFunctorPtr>::DoTryPop(DelayFunctorPtr& aMessage)
-{
-    BSTFreeListElem<DelayFunctorPtr>* head = pHead;
-    if (head) {
-        aMessage = head->elem;
-        pHead = head->next;
-        BSTFreeList<DelayFunctorPtr>* freeList = pFreeList;
-        head->elem.~DelayFunctorPtr();
-        freeList->Release(head);
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141381950
 
 // @f4 0x141381a20
 // BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::DoTryPush   bstmessagequeue.h:489
@@ -10204,18 +9085,6 @@ bool BSTCommonLLMessageQueue_DoTryPush(MessageQueue* self, const DelayMessage* a
     return false;
 }
 }   // namespace f4m_141381a30
-
-// @f4 0x141381b30
-// `anonymous namespace'::BaseCallbackAdapter::EndMultiDispatch   bgsgamevm.cpp:252
-namespace f4m_141381b40 {
-void BaseCallbackAdapter_DecrementWaitingAndCall();
-
-void BaseCallbackAdapter_EndMultiDispatch(void)
-{
-    BaseCallbackAdapter_DecrementWaitingAndCall();
-    return;
-}
-}   // namespace f4m_141381b40
 
 // @f4 0x141381c50
 // `anonymous namespace'::EventCallbackAdapter::GetCallbackType   bgsgamevm.cpp:341
@@ -10645,16 +9514,6 @@ bool Object_1413822b0::EventCallbackAdapter_HasCallback()
 }
 }   // namespace f4m_1413822b0
 
-// @f4 0x1413822b0
-// `anonymous namespace'::LatentCallback::HasCallback   bgsgamevm.cpp:397
-namespace f4m_1413822c0 {
-// Always true (a trivial override).
-bool LatentCallback_HasCallback()
-{
-    return true;
-}
-}   // namespace f4m_1413822c0
-
 // @f4 0x141382320
 // BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::Init   bstfreelist.h:233
 namespace f4m_141382330 {
@@ -10800,126 +9659,6 @@ void Owner_141383e10::ScriptFoundCallback_SwapScriptSet(Other_141383e10* other)
     Swap_141383e10(data.e, o->e);
 }
 }   // namespace f4m_141383e10
-
-// @f4 0x141383ee0
-// BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::TryPop   bstmessagequeue.h:160
-namespace f4m_141383ef0 {
-namespace GameScript {
-class DelayFunctor;
-}
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefManager>
-class BSTSmartPointer {
-public:
-    T* pPtr;
-};
-
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& aMessage) = 0;
-    virtual bool TryPush(const T& aMessage) = 0;
-    virtual bool Pop(T& aMessage) = 0;
-    virtual bool TryPop(T& aMessage) = 0;
-};
-
-template <class T>
-class BSTCommonMessageQueue : public BSTMessageQueue<T> {
-public:
-    virtual bool Push(const T& aMessage);
-    virtual bool TryPush(const T& aMessage);
-    virtual bool Pop(T& aMessage);
-    virtual bool TryPop(T& aMessage);
-    virtual bool DoTryPush(const T& aMessage) = 0;
-    virtual bool DoTryPop(T& aMessage) = 0;
-
-    uint32_t uiLock;
-};
-
-// src: PC_PDB_2019 0x141383ef0
-template <class T>
-bool BSTCommonMessageQueue<T>::TryPop(T& aMessage)
-{
-    bool result = false;
-    bool acquired = _InterlockedCompareExchange((long*)&uiLock, 1, 0) == 0;
-    if (acquired) {
-        _mm_mfence();
-        result = DoTryPop(aMessage);
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&uiLock, 0, 1);
-    }
-    return result;
-}
-
-template bool BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> >::TryPop(
-    BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>& aMessage);
-}   // namespace f4m_141383ef0
-
-// @f4 0x141383f40
-// BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::TryPush   bstmessagequeue.h:142
-namespace f4m_141383f50 {
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-    T* pPtr;
-};
-
-namespace GameScript {
-class DelayFunctor;
-}
-
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& aMessage) = 0;
-    virtual bool TryPush(const T& aMessage) = 0;
-    virtual bool Pop(T& aMessage) = 0;
-    virtual bool TryPop(T& aMessage) = 0;
-};
-
-template <class T>
-class BSTCommonMessageQueue : public BSTMessageQueue<T> {
-public:
-    virtual bool TryPush(const T& aMessage);
-
-protected:
-    virtual bool PushImpl(const T& aMessage);
-
-private:
-    bool TryLock() {
-        const bool acquired = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) == 0;
-        if (acquired) {
-            _mm_mfence();
-        }
-        return acquired;
-    }
-
-    void Unlock() {
-        _mm_mfence();
-        _InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 0, 1);
-    }
-
-    unsigned int uiLock;
-};
-
-typedef BSTSmartPointer<GameScript::DelayFunctor> DelayFunctorPtr;
-
-// src: PC_PDB_2019 0x141383f50
-template <>
-bool BSTCommonMessageQueue<DelayFunctorPtr>::TryPush(const DelayFunctorPtr& aMessage) {
-    bool pushed = false;
-    if (TryLock()) {
-        pushed = PushImpl(aMessage);
-        Unlock();
-    }
-    return pushed;
-}
-}   // namespace f4m_141383f50
 
 // @f4 0x141383fc0
 // std::_Func_impl<std::_Callable_obj<<lambda_070e0ad789e821c749ce9775d354103d>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
@@ -11294,32 +10033,6 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_f3f42e8e_Move(const ScriptArrayCal
 }
 }   // namespace f4m_141384350
 
-// @f4 0x1413843c0
-// std::_Func_impl<std::_Callable_obj<<lambda_070e0ad789e821c749ce9775d354103d>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
-namespace f4m_1413843d0 {
-// src: reasoned name
-
-extern unsigned char DAT_1438151b0[];
-
-void* std_Func_impl_Target_type()
-{
-    return DAT_1438151b0;
-}
-}   // namespace f4m_1413843d0
-
-// @f4 0x1413843d0
-// std::_Func_impl<std::_Callable_obj<<lambda_f3f42e8ea05bba59e9218dd3bb61c98d>,0>,BSTThreadScrapSTLAllocator<void>,enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_   functional:239
-namespace f4m_1413843e0 {
-// src: reasoned name
-
-extern unsigned char DAT_1438151f0[];
-
-void* std_Func_impl_Target_type_2()
-{
-    return DAT_1438151f0;
-}
-}   // namespace f4m_1413843e0
-
 // @f4 0x1413843e0
 // BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<<lambda_070e0ad789e821c749ce9775d354103d>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,   bstscrapstlallocator.h:105
 namespace f4m_1413843f0 {
@@ -11422,58 +10135,6 @@ void BSTThreadScrapSTLAllocator_deallocate_2(ScrapAllocator*, void* block)
 }
 }   // namespace f4m_141384570
 
-// @f4 0x141384690
-// std::unique_ptr<`anonymous namespace'::BaseCallbackAdapter,std::default_delete<`anonymous namespace'::BaseCallbackAdapter> >::reset   memory:1432
-namespace f4m_1413846a0 {
-struct Deletable
-{
-	virtual void* Dtor(unsigned int auiFlags);
-};
-
-void std_unique_ptr_reset(Deletable** apThis, Deletable* apObject)
-{
-	if (apObject != *apThis)
-	{
-		if (*apThis)
-			(*apThis)->Dtor(1);
-		*apThis = apObject;
-	}
-}
-}   // namespace f4m_1413846a0
-
-// @f4 0x142ad5330
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142ad5340 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142ad5340
-
-// @f4 0x142ad5360
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142ad5370 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142ad5370
-
 // @f4 0x142ad5370
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142ad5380 {
@@ -11490,18 +10151,6 @@ void InitIdentityMatrix_142ad5380()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142ad5380
-
-// @f4 0x142ad53e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ad53f0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ad53f0
 
 // @f4 0x142ad53f0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -11539,55 +10188,6 @@ void init_ScriptExtIDC()
 }
 }   // namespace f4m_142ad5470
 
-// @f4 0x142ad55a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ad55b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad55b0
-
-// @f4 0x142ad55c0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ad55d0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ad55d0
-
-// @f4 0x142ad55e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ad55f0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ad55f0
-
-// @f4 0x142ad5600
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ad5610 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ad5610
-
 // @f4 0x142ad5950
 // `anonymous namespace'::`dynamic initializer for 'sQuestScriptC''   bgsgamevm.cpp:107
 namespace f4m_142ad5960 {
@@ -11622,102 +10222,6 @@ void init_sSetStageFuncC()
 }
 }   // namespace f4m_142ad59c0
 
-// @f4 0x142ad5a40
-// ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
-namespace f4m_142ad5a50 {
-class BSFixedString;
-extern BSFixedString sUserFlagConditional_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void ScriptShared_destroy_sUserFlagConditional();
-int atexit_f(void (*cleanup)());
-
-void ScriptShared_init_sUserFlagConditional()
-{
-    BSFixedString_ctor_2(&sUserFlagConditional_f, "conditional");
-    atexit_f(ScriptShared_destroy_sUserFlagConditional);
-}
-}   // namespace f4m_142ad5a50
-
-// @f4 0x142ad5a70
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ad5a80 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145add354;
-extern float DAT_145add358;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145add354 = fBS2HkScaleSC_f;
-	DAT_145add358 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ad5a80
-
-// @f4 0x142ad5aa0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ad5ab0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145add344;
-extern float DAT_145add348;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145add344 = fHk2BSScaleSC;
-	DAT_145add348 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad5ab0
-
-// @f4 0x142bf7eb0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bf7ec0 {
-// An entry of the slot array released by this routine.  src: reasoned name from the
-// layout decoded at the call site (16-byte stride, leading object pointer).
-struct LockSlot {
-    struct Lockable* object;   // +0
-    uint64_t reserved;         // +8
-};
-
-// An object whose reference/lock count is released.  src: reasoned name; the second
-// virtual slot is invoked when the decremented count reaches a 0x400 boundary.
-struct Lockable {
-    virtual void notifyA() = 0;                  // vtable slot 0
-    virtual void notifyB() = 0;                  // vtable slot 1
-    volatile long lockCount;                     // +8
-};
-
-// One-past-the-end marker of the slot array walked backwards by the cleanup loop.
-extern LockSlot DAT_1458cd038;
-
-// src: reasoned name - releases the lock count held on every populated slot.
-void ReleaseAllSlotLocks()
-{
-    int i = 0x1fffff;
-    LockSlot* slot = &DAT_1458cd038;
-    for (; i >= 0; --i) {
-        LockSlot* cur = --slot;
-        Lockable* obj = cur->object;
-        if (obj) {
-            if ((_InterlockedDecrement(&obj->lockCount) & 0x3ff) == 0)
-                obj->notifyB();
-        }
-    }
-}
-}   // namespace f4m_142bf7ec0
-
-// @f4 0x142bf7f30
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bf7f40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bf7f40
-
 // @f4 0x142bf7f40
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bf7f50 {
@@ -11738,23 +10242,6 @@ void destroy_MaxKeyValue_5()
 }
 }   // namespace f4m_142bf7f60
 
-// @f4 0x142bf81e0
-// `BSTSingletonImplicit<`anonymous namespace'::ScriptFoundCallback>::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142bf81f0 {
-extern "C" void* DAT_142d92988;
-extern "C" void* DAT_142d92248;
-extern "C" void* DAT_145add370;
-extern "C" void* DAT_145add388;
-extern "C" void BSTScatterTableBase_dtor_5(void* self);
-
-extern "C" void QInstance_10_destroy_instance()
-{
-    DAT_145add370 = &DAT_142d92988;
-    BSTScatterTableBase_dtor_5(&DAT_145add388);
-    DAT_145add370 = &DAT_142d92248;
-}
-}   // namespace f4m_142bf81f0
-
 // @f4 0x142bf8260
 // `anonymous namespace'::`dynamic atexit destructor for 'sSetStageFuncC''
 namespace f4m_142bf8270 {
@@ -11765,14 +10252,3 @@ void BSFixedString_dtor(void *object);
 
 void destroy_sSetStageFuncC() { BSFixedString_dtor(&sSetStageFuncC_f); }
 }   // namespace f4m_142bf8270
-
-// @f4 0x142bf8290
-// ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''
-namespace f4m_142bf82a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUserFlagConditional_f;
-void BSFixedString_dtor(void *object);
-
-void ScriptShared_destroy_sUserFlagConditional() { BSFixedString_dtor(&sUserFlagConditional_f); }
-}   // namespace f4m_142bf82a0

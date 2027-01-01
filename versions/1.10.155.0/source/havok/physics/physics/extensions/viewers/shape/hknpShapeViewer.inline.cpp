@@ -2,12 +2,15 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/extensions/viewers/shape/hknpshapeviewer.h"
 #include "havok/source/common/base/container/array/hkarray.h"

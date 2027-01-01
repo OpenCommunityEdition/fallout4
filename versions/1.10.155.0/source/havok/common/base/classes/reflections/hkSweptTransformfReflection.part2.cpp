@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8d30
-// hkSweptTransformf::staticClass   hkswepttransformfreflection.cpp:62
-namespace f4m_141de8d40 {
-extern unsigned char hkSweptTransformfClass_f[];
-
-void* hkSweptTransformf_staticClass()
-{
-    return hkSweptTransformfClass_f;
-}
-}   // namespace f4m_141de8d40
-
 // @f4 0x141de8d40
 // cleanupLoadedObjecthkSweptTransformf   hkswepttransformfreflection.cpp:69
 namespace f4m_141de8d50 {

@@ -6,34 +6,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x1419b0550
-// hkbExpressionCondition::hkbExpressionCondition   hkbexpressioncondition.cpp:18
-namespace f4m_1419b0560 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x7];
-    void* m18; // +0x18
-};
-
-extern unsigned char DAT_142de4428[];
-void hkStringPtr_ctor(void*);
-
-void* hkbExpressionCondition_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142de4428;
-    hkStringPtr_ctor(&apArg1->m10);
-    apArg1->m18 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1419b0560
-
 // @f4 0x1419b0680
 // hkbExpressionCondition::compile   hkbexpressioncondition.cpp:27
 namespace f4m_1419b0690 {

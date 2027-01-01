@@ -39,24 +39,6 @@ void* hkbTimerModifier_ctor(Object* apArg1)
 }
 }   // namespace f4m_141ef5fb0
 
-// @f4 0x141ef60d0
-// hkbTimerModifier::activate   hkbtimermodifier.cpp:43
-namespace f4m_141ef60e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x70];
-    int m70; // +0x70
-};
-
-
-void hkbTimerModifier_activate(Object* apArg1)
-{
-    apArg1->m70 = 0;
-}
-}   // namespace f4m_141ef60e0
-
 // @f4 0x141ef60e0
 // hkbTimerModifier::update   hkbtimermodifier.cpp:53
 namespace f4m_141ef60f0 {

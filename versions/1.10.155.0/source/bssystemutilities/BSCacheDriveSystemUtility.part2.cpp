@@ -7,21 +7,6 @@
 #include <sstream>
 #include <stdlib.h>
 
-// @f4 0x14292d310
-// BSCacheDriveSystemUtility::~BSCacheDriveSystemUtility   bscachedrivesystemutility.cpp:27
-namespace f4m_14292d320 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_1430a21b8[];
-}
-
-void BSCacheDriveSystemUtility_dtor(void* self)
-{
-    *(void**)self = DAT_1430a21b8;
-}
-}   // namespace f4m_14292d320
-
 // @f4 0x14292d330
 // BSCacheDriveSystemUtility::Initialize   bscachedrivesystemutility.cpp:35
 namespace f4m_14292d340 {
@@ -51,61 +36,6 @@ void BSCacheDriveSystemUtility_Initialize(TaskState* self, bool enable) {
     self->onActivate();
 }
 }   // namespace f4m_14292d340
-
-// @f4 0x14292d390
-// BSCacheDriveSystemUtility::Destroy   bscachedrivesystemutility.cpp:66
-namespace f4m_14292d3a0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-};
-
-
-void BSCacheDriveSystemUtility_Destroy(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
-    return;
-}
-}   // namespace f4m_14292d3a0
-
-// @f4 0x14292d3a0
-// BSCacheDriveSystemUtility::QPartitionPrefix   bscachedrivesystemutility.cpp:60
-namespace f4m_14292d3b0 {
-void *BSCacheDriveSystemUtility_QPartitionPrefix(const void *object, uint32_t index) {
-  const char *bytes = static_cast<const char *>(object);
-  void *const *entries = *reinterpret_cast<void *const *const *>(bytes + 8);
-  if (entries && index < *reinterpret_cast<const uint32_t *>(bytes + 0x10)) {
-    return entries[index];
-  }
-  return nullptr;
-}
-}   // namespace f4m_14292d3b0
-
-// @f4 0x14292d3c0
-// BSCacheDriveSystemUtility::BSCacheDriveSystemUtility   bscachedrivesystemutility.cpp:20
-namespace f4m_14292d3d0 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned __int64 u8;
-	volatile unsigned int u10;
-	volatile unsigned int u14;
-	volatile unsigned short u18;
-};
-extern void* DAT_1430a21b8[];
-
-Object* BSCacheDriveSystemUtility_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_1430a21b8;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u14 = 0;
-	apThis->u18 = 0;
-	return apThis;
-}
-}   // namespace f4m_14292d3d0
 
 // @f4 0x14292d3e0
 // BSCacheDriveSystemUtility::`scalar deleting destructor'

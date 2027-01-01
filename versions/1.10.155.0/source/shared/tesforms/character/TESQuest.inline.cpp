@@ -12,10 +12,10 @@ class __declspec(dllexport) TESQuestTarget;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) TESQuestStage;
 class __declspec(dllexport) TESTopic;
+class __declspec(dllexport) BGSLocAlias;
 class __declspec(dllexport) BGSRefCollectionAlias;
 class __declspec(dllexport) BGSBaseAlias;
 class __declspec(dllexport) BGSRefAlias;
-class __declspec(dllexport) BGSLocAlias;
 class __declspec(dllexport) BGSStoryEventMember;
 class __declspec(dllexport) BGSStoryEvent;
 class __declspec(dllexport) BGSStartQuestEvent;
@@ -26,7 +26,12 @@ class __declspec(dllexport) BGSStoryTeller;
 class __declspec(dllexport) BGSScene;
 struct __declspec(dllexport) QUEST_STAGE_DATA;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
@@ -41,28 +46,41 @@ struct __declspec(dllexport) QUEST_STAGE_DATA;
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstsmallindexscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
+#include "game/ai/processlists.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/tescondition.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryevent.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/events/bgsstoryeventmember.h"
+#include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
+#include "shared/fileio/tes.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesleveledlist.h"
+#include "shared/misc/enums.h"
+#include "shared/misc/gridcell.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/radiant_story/bgsstoryteller.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsdialoguebranch.h"
@@ -81,7 +99,9 @@ struct __declspec(dllexport) QUEST_STAGE_DATA;
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
 #ifdef BETAVERSION
 #include "bscore/bstset.h"
 #endif
@@ -93,6 +113,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BSContainer::ForEachResult ForEachReferenceFunc<CheckRefAgainstConditionsFunc>::operator()<TESObjectCELL>(TESObjectCELL &) const;
+template BSContainer::ForEachResult ForEachReferenceFunc<CheckRefAgainstConditionsFunc>::operator()<TESObjectCELL>(TESObjectCELL *) const;
 template unsigned int BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::Add<BGSLocAlias *>(BGSLocAlias *);
 template unsigned int BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::Add<BGSRefAlias *>(BGSRefAlias *);
 template unsigned int BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::Add<BGSRefCollectionAlias *>(BGSRefCollectionAlias *);
@@ -103,8 +125,10 @@ template unsigned int AddUnique<BGSBaseAlias *, BSTArrayHeapAllocator>(BSTArray<
 template unsigned int AddUnique<BGSScene *, BSTArrayHeapAllocator>(BSTArray<BGSScene *, BSTArrayHeapAllocator> &, BGSScene *const &);
 template unsigned int AddUnique<TESTopic *, BSTArrayHeapAllocator>(BSTArray<TESTopic *, BSTArrayHeapAllocator> &, TESTopic *const &);
 template void AllocateSufficient<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>> &, unsigned int);
+template void ArrayQuickSortRecursive<TESQuest *, QuestSorter, BSScrapArrayAllocator>(BSTArray<TESQuest *, BSScrapArrayAllocator> &, QuestSorter const &, unsigned int, unsigned int);
 template unsigned int BSCRC32::CRC<BGSDialogueBranch *>(BGSDialogueBranch *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BGSDialogueBranch *>(BGSDialogueBranch *const &, unsigned int, BSIntToType<8>);
+template void ClearArray<SharedConditionCache, BSTArrayHeapAllocator>(BSTArray<SharedConditionCache *, BSTArrayHeapAllocator> &, bool);
 template void ClearArray<BGSQuestInstanceText, BSTArrayHeapAllocator>(BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator> &, bool);
 template void ClearArray<BGSQuestObjective, BSTArrayHeapAllocator>(BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator> &, bool);
 template void ClearArray<TESQuestStage, BSTArrayHeapAllocator>(BSTArray<TESQuestStage *, BSTArrayHeapAllocator> &, bool);
@@ -114,6 +138,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSLocat
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BGSDialogueBranch *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESQuest const *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
+template void BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::ConstructItems<SharedConditionCache *const &>(unsigned int, unsigned int, SharedConditionCache *const &);
 template void BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<QuestStatus::Event> *const &>(unsigned int, unsigned int, BSTEventSink<QuestStatus::Event> *const &);
 template void BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<TESQuestEvent::Event> *const &>(unsigned int, unsigned int, BSTEventSink<TESQuestEvent::Event> *const &);
 template void BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::ConstructItems<BGSBaseAlias *const &>(unsigned int, unsigned int, BGSBaseAlias *const &);
@@ -125,6 +150,7 @@ template void BSTArray<TESQuest *, BSScrapArrayAllocator>::ConstructItems<TESQue
 template void BSTArray<TESQuestStage *, BSTArrayHeapAllocator>::ConstructItems<TESQuestStage *const &>(unsigned int, unsigned int, TESQuestStage *const &);
 template void BSTArray<TESTopic *, BSTArrayHeapAllocator>::ConstructItems<TESTopic *const &>(unsigned int, unsigned int, TESTopic *const &);
 template void BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::ConstructItems<BGSLocationReferenceIDArray const &>(unsigned int, unsigned int, BGSLocationReferenceIDArray const &);
+template void BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::ConstructItems<UNLOADED_NPC_DATA const &>(unsigned int, unsigned int, UNLOADED_NPC_DATA const &);
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::ConstructItems<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &>(unsigned int, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::ConstructItems<BGSLocAlias *>(unsigned int, unsigned int, BGSLocAlias *);
 template void BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::ConstructItems<BGSRefAlias *>(unsigned int, unsigned int, BGSRefAlias *);
@@ -147,21 +173,45 @@ template unsigned int Find<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle
 template unsigned int Find<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int Find<BGSInstancedQuestObjective, ArrayEqualFunctor<BGSInstancedQuestObjective, BGSInstancedQuestObjective>, BSTArrayHeapAllocator, BGSInstancedQuestObjective>(BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> const &, BGSInstancedQuestObjective const &, unsigned int, ArrayEqualFunctor<BGSInstancedQuestObjective, BGSInstancedQuestObjective> const &);
 template unsigned int Find<BGSInstancedQuestObjective, BSTArrayHeapAllocator, BGSInstancedQuestObjective>(BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> const &, BGSInstancedQuestObjective const &);
+template BSContainer::ForEachResult ProcessLists::ForAllActorsInProcessLevel<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc const &, PROCESS_TYPE) const;
+template BSContainer::ForEachResult BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<SharedConditionCache>>(BSContainer::ArrayElementDeleter<SharedConditionCache> &);
 template BSContainer::ForEachResult BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<BGSQuestInstanceText>>(BSContainer::ArrayElementDeleter<BGSQuestInstanceText> &);
 template BSContainer::ForEachResult BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<BGSQuestObjective>>(BSContainer::ArrayElementDeleter<BGSQuestObjective> &);
 template BSContainer::ForEachResult BSTArray<TESQuestStage *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<TESQuestStage>>(BSContainer::ArrayElementDeleter<TESQuestStage> &);
+template BSContainer::ForEachResult BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<ActorDialogueChecker>(ActorDialogueChecker &) const;
+template BSContainer::ForEachResult BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::ForEach<TextDataClearFunc>(TextDataClearFunc &);
 template void BSTHashMapBase<BSTHashMapTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>>>::ForEach<TESQuest::ForEachTopicFunctor<TESQuest::ClearAllSaidOnceInfosFunctor>>(TESQuest::ForEachTopicFunctor<TESQuest::ClearAllSaidOnceInfosFunctor> const &) const;
 template void BSTHashMapBase<BSTHashMapTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>>>::ForEach<TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor>>(TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor> const &) const;
+template void BSTHashMapBase<BSTHashMapTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>>>::ForEach<TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>>(TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor> const &) const;
 template void BSTHashMapBase<BSTHashMapTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>>>::ForEach<TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>>(TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor> const &) const;
 template void BSTHashMapBase<BSTHashMapTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>>>::ForEach<TESQuest::ForEachTopicFunctor<TESQuest::HasGreetingsFunctor>>(TESQuest::ForEachTopicFunctor<TESQuest::HasGreetingsFunctor> const &) const;
 template void BSTHashMapBase<BSTHashMapTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>>>::ForEach<TESQuest::ForEachTopicFunctor<TESQuest::HasHellosFunctor>>(TESQuest::ForEachTopicFunctor<TESQuest::HasHellosFunctor> const &) const;
+template BSContainer::ForEachResult BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::ForEach<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc &);
 template void BSTHashMapBase<BSTHashMapTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>>>::ForEach<TESQuest::ClearArraysFunctor>(TESQuest::ClearArraysFunctor const &) const;
 template BSContainer::ForEachResult BSTArray<TESTopic *, BSTArrayHeapAllocator>::ForEach<TESQuest::GetAllMatchingInfosFunctor>(TESQuest::GetAllMatchingInfosFunctor &);
+template void TESQuest::ForEachAlias<FindForceIntoFunc>(FindForceIntoFunc &) const;
+template void TESQuest::ForEachAlias<SetForcedIntoFunc>(SetForcedIntoFunc &);
+template void TESQuest::ForEachAlias<TextDataClearFunc>(TextDataClearFunc &);
+template BSContainer::ForEachResult GridCellArray::ForEachAttachedCell<ForEachReferenceFunc<CheckRefAgainstConditionsFunc>>(ForEachReferenceFunc<CheckRefAgainstConditionsFunc> const &, TESObjectCELL *);
+template void TESDataHandler::ForEachFormOfType<CheckUnloadedRefsFunctor>(ENUM_FORM_ID, CheckUnloadedRefsFunctor &);
+template void TESDataHandler::ForEachFormOfType<GetAllGoodLocationsFunctor>(ENUM_FORM_ID, GetAllGoodLocationsFunctor &);
+template void TESDataHandler::ForEachFormOfType<LocationUnloadedUniqueActorFunctor>(ENUM_FORM_ID, LocationUnloadedUniqueActorFunctor &);
+template void BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>>(TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor> const &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<TESQuest::ClearArraysFunctor>(TESQuest::ClearArraysFunctor const &) const;
+template BSContainer::ForEachResult TES::ForEachInteriorCell<ForEachReferenceFunc<CheckRefAgainstConditionsFunc>>(ForEachReferenceFunc<CheckRefAgainstConditionsFunc> const &, TESObjectCELL *);
+template void ExtraDataList::ForEachLinkedRef<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc const &);
+template BSContainer::ForEachResult TES::ForEachLoadedCell<ForEachReferenceFunc<CheckRefAgainstConditionsFunc>>(ForEachReferenceFunc<CheckRefAgainstConditionsFunc> const &, TESObjectCELL *) const;
+template BSContainer::ForEachResult TES::ForEachLoadedReference<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc const &, TESObjectCELL *) const;
+template BSContainer::ForEachResult TESWorldSpace::ForEachMobilePersistentRef<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc &);
+template void ExtraLinkedRef::ForEachPair<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc const &, bool);
+template BSContainer::ForEachResult TESObjectCELL::ForEachReference<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc const &);
+template BSContainer::ForEachResult BGSLocation::ForEachUniqueNPC<FindUnloadedUniqueActorForAliasVisitor>(FindUnloadedUniqueActorForAliasVisitor &) const;
+template BSContainer::ForEachResult BGSLocation::ForEachUniqueNPC<FindUnloadedUniqueNPCRefsForAliasVisitor>(FindUnloadedUniqueNPCRefsForAliasVisitor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSBaseAlias const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSBaseAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSBaseAlias const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BGSBaseAlias const *, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSBaseAlias const *const &, unsigned int &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<TESTopic *, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSDialogueBranch *const &, BSTArray<TESTopic *, BSTArrayHeapAllocator> *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<TESFile *>(BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESQuest const *const &, TESFile *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESQuest const *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
+template bool TESFile::GetChunkDataStruct<OLD_QUEST_DATA>(OLD_QUEST_DATA &);
 template bool TESFile::GetChunkDataStruct<QUEST_DATA_PERSIST>(QUEST_DATA_PERSIST &);
 template bool BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, TESQuest const *const &, TESQuest const *const &, BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template bool BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntryAtRoot<BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(TESQuest const *const &, TESQuest const *const &, BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
@@ -179,6 +229,7 @@ template bool IsInArray<BGSInstancedQuestObjective, ArrayEqualFunctor<BGSInstanc
 template bool IsInArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator, BGSInstancedQuestObjective>(BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> const &, BGSInstancedQuestObjective const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSDialogueBranch *const &, BSTArray<TESTopic *, BSTArrayHeapAllocator> *const &)>(void (&)(BGSDialogueBranch *const &, BSTArray<TESTopic *, BSTArrayHeapAllocator> *const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (TESQuest const *const &, TESFile *const &)>(void (&)(TESQuest const *const &, TESFile *const &), bool);
+template void QuickSort<TESQuest *, QuestSorter, BSScrapArrayAllocator>(BSTArray<TESQuest *, BSScrapArrayAllocator> &, QuestSorter const &);
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> & RandomElement<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> &);
 template bool RemoveFirstEqual<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ArrayEqualFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTSmallArrayHeapAllocator<4>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>> &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, ArrayEqualFunctor<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &);
 template bool RemoveFirstEqual<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>> &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
@@ -190,6 +241,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BST
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSBaseAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSBaseAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BGSBaseAlias const *const &, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSBaseAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(TESQuest const *const &, TESFile *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template TESGlobal *&& std::move<TESGlobal *&>(TESGlobal *&);
+template BSContainer::ArrayElementDeleter<SharedConditionCache>::ArrayElementDeleter();
 template BSContainer::ArrayElementDeleter<BGSQuestInstanceText>::ArrayElementDeleter();
 template BSContainer::ArrayElementDeleter<BGSQuestObjective>::ArrayElementDeleter();
 template BSContainer::ArrayElementDeleter<TESQuestStage>::ArrayElementDeleter();
@@ -197,6 +249,7 @@ template BSScrapArray<BGSLocation *>::BSScrapArray(unsigned int);
 template BSScrapArray<TESQuest *>::BSScrapArray();
 template BSScrapArray<TESCondition const *>::BSScrapArray();
 template BSSimpleList<TESQuestStageItem *>::BSSimpleList(TESQuestStageItem *const &);
+template BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::BSTArray();
@@ -211,9 +264,11 @@ template BSTArray<TESTopic *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<TESCondition const *, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::BSTArray();
 template BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<4> *);
+template BSTArrayConstIterator<SharedConditionCache *>::BSTArrayConstIterator(SharedConditionCache *const *);
 template BSTArrayConstIterator<BSTEventSink<QuestStatus::Event> *>::BSTArrayConstIterator(BSTEventSink<QuestStatus::Event> *const *);
 template BSTArrayConstIterator<BSTEventSink<TESQuestEvent::Event> *>::BSTArrayConstIterator(BSTEventSink<TESQuestEvent::Event> *const *);
 template BSTArrayConstIterator<BGSQuestInstanceText *>::BSTArrayConstIterator(BGSQuestInstanceText *const *);
@@ -223,7 +278,9 @@ template BSTArrayConstIterator<TESQuest *>::BSTArrayConstIterator(TESQuest *cons
 template BSTArrayConstIterator<TESQuestStageItem *>::BSTArrayConstIterator(TESQuestStageItem *const *);
 template BSTArrayConstIterator<TESTopic *>::BSTArrayConstIterator(TESTopic *const *);
 template BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>>::BSTArrayConstIterator(BSTTuple<TESFile *, unsigned int> const *);
+template BSTArrayConstIterator<UNLOADED_NPC_DATA>::BSTArrayConstIterator(UNLOADED_NPC_DATA const *);
 template BSTArrayConstIterator<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>>::BSTArrayConstIterator(BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1> const *);
+template BSTArrayIterator<SharedConditionCache *>::BSTArrayIterator(SharedConditionCache **);
 template BSTArrayIterator<BSTEventSink<QuestStatus::Event> *>::BSTArrayIterator(BSTEventSink<QuestStatus::Event> **);
 template BSTArrayIterator<BSTEventSink<TESQuestEvent::Event> *>::BSTArrayIterator(BSTEventSink<TESQuestEvent::Event> **);
 template BSTArrayIterator<BGSBaseAlias *>::BSTArrayIterator(BGSBaseAlias **);
@@ -276,8 +333,10 @@ template BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<TESQ
 template BSTTuple<TESFile *, unsigned int>::BSTTuple(TESFile *const &, unsigned int const &);
 template ConcreteFormFactory<TESQuest, 80>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESQuest, 80, 46, 5>::ConcreteObjectFormFactory(char const *);
+template ForEachReferenceFunc<CheckRefAgainstConditionsFunc>::ForEachReferenceFunc(CheckRefAgainstConditionsFunc const &);
 template TESQuest::ForEachTopicFunctor<TESQuest::ClearAllSaidOnceInfosFunctor>::ForEachTopicFunctor(TESQuest::ClearAllSaidOnceInfosFunctor &);
 template TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor>::ForEachTopicFunctor(TESQuest::ContainsDialogueOfSubtypeFunctor &);
+template TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>::ForEachTopicFunctor(ContainsKeywordDialogueFunctor &);
 template TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>::ForEachTopicFunctor(TESQuest::GetAllMatchingInfosFunctor &);
 template TESQuest::ForEachTopicFunctor<TESQuest::HasGreetingsFunctor>::ForEachTopicFunctor(TESQuest::HasGreetingsFunctor &);
 template TESQuest::ForEachTopicFunctor<TESQuest::HasHellosFunctor>::ForEachTopicFunctor(TESQuest::HasHellosFunctor &);
@@ -294,6 +353,7 @@ template BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator:
 template BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator::Iterator(BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator const &);
 template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Page::Page(BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Page **&);
+template BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator>::~BSTArray();
@@ -306,9 +366,11 @@ template BSTArray<TESTopic *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<TESCondition const *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::~BSTArray();
 template BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4>>::~BSTArrayAllocatorFunctor();
+template BSTArrayConstIterator<SharedConditionCache *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTEventSink<QuestStatus::Event> *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTEventSink<TESQuestEvent::Event> *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BGSQuestInstanceText *>::~BSTArrayConstIterator();
@@ -317,7 +379,9 @@ template BSTArrayConstIterator<TESQuest *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<TESQuestStageItem *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<TESTopic *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<UNLOADED_NPC_DATA>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>>::~BSTArrayConstIterator();
+template BSTArrayIterator<SharedConditionCache *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTEventSink<QuestStatus::Event> *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTEventSink<TESQuestEvent::Event> *>::~BSTArrayIterator();
 template BSTArrayIterator<BGSBaseAlias *>::~BSTArrayIterator();
@@ -372,6 +436,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, B
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSBaseAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(TESFile *const &);
 template bool BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator==(BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator const &) const;
+template bool BSTArrayConstIterator<SharedConditionCache *>::operator!=(BSTArrayConstIterator<SharedConditionCache *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<QuestStatus::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<QuestStatus::Event> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<TESQuestEvent::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<TESQuestEvent::Event> *> const &) const;
 template bool BSTArrayConstIterator<BGSQuestInstanceText *>::operator!=(BSTArrayConstIterator<BGSQuestInstanceText *> const &) const;
@@ -380,10 +445,12 @@ template bool BSTArrayConstIterator<TESQuest *>::operator!=(BSTArrayConstIterato
 template bool BSTArrayConstIterator<TESQuestStageItem *>::operator!=(BSTArrayConstIterator<TESQuestStageItem *> const &) const;
 template bool BSTArrayConstIterator<TESTopic *>::operator!=(BSTArrayConstIterator<TESTopic *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>>::operator!=(BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>> const &) const;
+template bool BSTArrayConstIterator<UNLOADED_NPC_DATA>::operator!=(BSTArrayConstIterator<UNLOADED_NPC_DATA> const &) const;
 template bool BSTArrayConstIterator<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>>::operator!=(BSTArrayConstIterator<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>> const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator!=(BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator const &) const;
+template SharedConditionCache *& BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTEventSink<QuestStatus::Event> *const & BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<TESQuestEvent::Event> *const & BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSBaseAlias *& BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::operator[](unsigned int);
@@ -401,6 +468,7 @@ template TESQuestStage *const & BSTArray<TESQuestStage *, BSTArrayHeapAllocator>
 template TESTopic *const & BSTArray<TESTopic *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template TESCondition const *& BSTArray<TESCondition const *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BGSLocationReferenceIDArray & BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::operator[](unsigned int);
+template UNLOADED_NPC_DATA & BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::operator[](unsigned int);
 template UniqueNPCData const & BSTArray<UniqueNPCData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> & BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int);
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int) const;
@@ -411,6 +479,8 @@ template QueuedPromoteQuestTask * NiPointer<QueuedPromoteQuestTask>::operator->(
 template TESQuestStageItem *const & BSTArrayConstIterator<TESQuestStageItem *>::operator*() const;
 template TESTopic *const & BSTArrayConstIterator<TESTopic *>::operator*() const;
 template BSTTuple<TESFile *, unsigned int> const & BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>>::operator*() const;
+template UNLOADED_NPC_DATA const & BSTArrayConstIterator<UNLOADED_NPC_DATA>::operator*() const;
+template SharedConditionCache *& BSTArrayIterator<SharedConditionCache *>::operator*() const;
 template BSTEventSink<QuestStatus::Event> *& BSTArrayIterator<BSTEventSink<QuestStatus::Event> *>::operator*() const;
 template BSTEventSink<TESQuestEvent::Event> *& BSTArrayIterator<BSTEventSink<TESQuestEvent::Event> *>::operator*() const;
 template BGSBaseAlias *& BSTArrayIterator<BGSBaseAlias *>::operator*() const;
@@ -426,6 +496,8 @@ template BGSRefAlias *& BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 
 template BSTArrayConstIterator<TESQuestStageItem *> & BSTArrayConstIterator<TESQuestStageItem *>::operator++();
 template BSTArrayConstIterator<TESTopic *> & BSTArrayConstIterator<TESTopic *>::operator++();
 template BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>> & BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>>::operator++();
+template BSTArrayConstIterator<UNLOADED_NPC_DATA> & BSTArrayConstIterator<UNLOADED_NPC_DATA>::operator++();
+template BSTArrayIterator<SharedConditionCache *> & BSTArrayIterator<SharedConditionCache *>::operator++();
 template BSTArrayIterator<BSTEventSink<QuestStatus::Event> *> & BSTArrayIterator<BSTEventSink<QuestStatus::Event> *>::operator++();
 template BSTArrayIterator<BSTEventSink<TESQuestEvent::Event> *> & BSTArrayIterator<BSTEventSink<TESQuestEvent::Event> *>::operator++();
 template BSTArrayIterator<BGSBaseAlias *> & BSTArrayIterator<BGSBaseAlias *>::operator++();
@@ -440,6 +512,7 @@ template BSTArrayIterator<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntyped
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator & BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator::operator++();
+template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<SharedConditionCache>::operator()(SharedConditionCache *);
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSQuestInstanceText>::operator()(BGSQuestInstanceText *);
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSQuestObjective>::operator()(BGSQuestObjective *);
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<TESQuestStage>::operator()(TESQuestStage *);
@@ -449,12 +522,16 @@ template bool ArrayEqualFunctor<BGSScene *, BGSScene *>::operator()(BGSScene *co
 template bool ArrayEqualFunctor<TESGlobal *, TESGlobal *>::operator()(TESGlobal *const &, TESGlobal *const &) const;
 template bool ArrayEqualFunctor<TESTopic *, TESTopic *>::operator()(TESTopic *const &, TESTopic *const &) const;
 template bool ArrayEqualFunctor<BGSInstancedQuestObjective, BGSInstancedQuestObjective>::operator()(BGSInstancedQuestObjective const &, BGSInstancedQuestObjective const &) const;
+template BSContainer::ForEachResult TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor>::operator()(BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *) const;
+template BSContainer::ForEachResult TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>::operator()(BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *) const;
+template BSContainer::ForEachResult TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>::operator()(BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(unsigned int const &, BGSLocation *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(BGSDialogueBranch *const &, BSTArray<TESTopic *, BSTArrayHeapAllocator> *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned int const &, unsigned int const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(TESQuest const *const &, TESFile *const &) const;
 template BSContainer::ForEachResult BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(TESQuest const *const &, TESQuest const *const &);
 template QueuedPromoteQuestTask * NiPointer<QueuedPromoteQuestTask>::Acquire(QueuedPromoteQuestTask *);
+template unsigned int BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::Add(SharedConditionCache *const &);
 template unsigned int BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<QuestStatus::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<TESQuestEvent::Event> *const &);
 template unsigned int BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::Add(BGSBaseAlias *const &);
@@ -466,12 +543,14 @@ template unsigned int BSTArray<TESQuest *, BSScrapArrayAllocator>::Add(TESQuest 
 template unsigned int BSTArray<TESQuestStage *, BSTArrayHeapAllocator>::Add(TESQuestStage *const &);
 template unsigned int BSTArray<TESTopic *, BSTArrayHeapAllocator>::Add(TESTopic *const &);
 template unsigned int BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::Add(BGSLocationReferenceIDArray const &);
+template unsigned int BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::Add(UNLOADED_NPC_DATA const &);
 template unsigned int BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::Add(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Add(BGSQuestObjective *const &);
 template unsigned int BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Add(BGSRefAlias *const &);
 template bool BSTScrapSet<TESQuest const *>::AddElementUnique(TESQuest const *const &);
 template void BSSimpleList<TESQuestStageItem *>::AddHead(TESQuestStageItem *const &, BSSimpleList<TESQuestStageItem *> * (*)(TESQuestStageItem *, void *), void *);
 template void BSSimpleList<TESQuestStageItem *>::AddTail(TESQuestStageItem *const &, BSSimpleList<TESQuestStageItem *> * (*)(TESQuestStageItem *, void *), void *);
+template unsigned int BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::AddUninitialized();
@@ -484,6 +563,7 @@ template unsigned int BSTArray<TESTopic *, BSTArrayHeapAllocator>::AddUninitiali
 template unsigned int BSTArray<TESCondition const *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::AddUninitialized();
 template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4>>::Allocate(unsigned int, unsigned int) const;
@@ -498,6 +578,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, 
 template BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Begin() const;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
+template void BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator>::Clear(bool);
@@ -511,6 +592,7 @@ template void BSTArray<TESTopic *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<TESCondition const *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::Clear(bool);
 template void BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSLocation *, BSTDefaultScatterTable<unsigned int, BGSLocation *>>>::Clear(bool);
@@ -536,6 +618,7 @@ template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TES
 template void BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage> *);
+template void BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -548,6 +631,7 @@ template void BSTArray<TESTopic *, BSTArrayHeapAllocator>::DestructItems(unsigne
 template void BSTArray<TESCondition const *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSLocation *, BSTDefaultScatterTable<unsigned int, BGSLocation *>>>::End() const;
@@ -610,6 +694,7 @@ template void BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator>::MoveItems
 template void BSTArray<BGSScene *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<TESGlobal *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<TESTopic *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::MoveToNode(BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NewNode();
@@ -619,6 +704,7 @@ template void BSTEventSource<QuestStatus::Event>::Notify(QuestStatus::Event cons
 template void BSTEventSource<TESQuestEvent::Event>::Notify(TESQuestEvent::Event const &);
 template char const * BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::PageEnd(BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Page const *);
 template BGSRefAlias *const * BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::PageEndT(BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Page const *);
+template unsigned int BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::QAllocSize() const;
 template unsigned int BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::QAllocSize() const;
 template unsigned int BSTSmallArrayHeapAllocator<4>::QAllocSize() const;
 template void * BSTSmallArrayHeapAllocator<4>::QBuffer();
@@ -674,6 +760,7 @@ template void BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::RemoveFast(unsign
 template void BSTArray<BGSLocation *, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 template BSTArrayIterator<BGSScene *> BSTArray<BGSScene *, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<BGSScene *>);
 template void BSTArray<BGSScene *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::RemoveHeadPage(bool);
@@ -682,6 +769,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESFil
 template void * BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void * BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Reserve();
 template void BSTScrapSet<TESQuest const *>::Entry::Set(TESQuest const *const &, TESQuest const *const &);
+template bool BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>>>::SetAt(BGSDialogueBranch *const &, BSTArray<TESTopic *, BSTArrayHeapAllocator> *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *>>>::SetAt(BGSBaseAlias const *const &, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *const &);
@@ -698,6 +786,7 @@ template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TES
 template struct Emit<void (TESObjectREFR::*)(const NiPoint3 &), &TESObjectREFR::SetLocationOnReferenceSimple>;
 template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template bool BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSBaseAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSBaseAlias const *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
@@ -715,6 +804,7 @@ template void BSTArray<TESQuest *, BSScrapArrayAllocator>::Swap(unsigned int, un
 template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTEventSource<QuestStatus::Event>::UnregisterSink(BSTEventSink<QuestStatus::Event> *);
 template void BSTEventSource<TESQuestEvent::Event>::UnregisterSink(BSTEventSink<TESQuestEvent::Event> *);
+template BSTArrayIterator<SharedConditionCache *> BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<QuestStatus::Event> *> BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<TESQuestEvent::Event> *> BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSBaseAlias *> BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::begin();
@@ -729,10 +819,12 @@ template BSTArrayIterator<TESTopic *> BSTArray<TESTopic *, BSTArrayHeapAllocator
 template BSTArrayConstIterator<TESTopic *> BSTArray<TESTopic *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSTTuple<TESFile *, unsigned int>> BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>> BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<UNLOADED_NPC_DATA> BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::begin();
 template BSTArrayIterator<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>> BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>, BSTArrayHeapAllocator>::begin();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSLocation *, BSTDefaultScatterTable<unsigned int, BGSLocation *>>>::begin() const;
 template BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::begin() const;
+template BSTArrayIterator<SharedConditionCache *> BSTArray<SharedConditionCache *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<QuestStatus::Event> *> BSTArray<BSTEventSink<QuestStatus::Event> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<TESQuestEvent::Event> *> BSTArray<BSTEventSink<TESQuestEvent::Event> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BGSBaseAlias *> BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>::end();
@@ -747,6 +839,7 @@ template BSTArrayIterator<TESTopic *> BSTArray<TESTopic *, BSTArrayHeapAllocator
 template BSTArrayConstIterator<TESTopic *> BSTArray<TESTopic *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSTTuple<TESFile *, unsigned int>> BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSTTuple<TESFile *, unsigned int>> BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator>::end() const;
+template BSTArrayConstIterator<UNLOADED_NPC_DATA> BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmallArrayHeapAllocator<4>>::end();
 template BSTArrayIterator<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>> BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 1>, BSTArrayHeapAllocator>::end();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSLocation *, BSTDefaultScatterTable<unsigned int, BGSLocation *>>>::end() const;
@@ -754,6 +847,14 @@ template BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::Iterator 
 
 #ifdef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy> *, unsigned int, TESQuest const *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor &);
+template bool BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::CopyTo<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>(BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator> &) const;
+template BSContainer::ForEachResult ProcessLists::ForAllActors<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc const &) const;
+template BSContainer::ForEachResult BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<CheckRefAgainstConditionsFunc>(CheckRefAgainstConditionsFunc const &);
+template void BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor>>(TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor> const &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>>(TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor> const &) const;
+template BSContainer::ForEachResult BGSLocation::ForEachSpecialRef<FindUnloadedSpecialRefsForRefTypeVisitor>(FindUnloadedSpecialRefsForRefTypeVisitor &) const;
+template void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor>>(TESQuest::ForEachTopicFunctor<TESQuest::ContainsDialogueOfSubtypeFunctor> const &);
+template void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>>(TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor> const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::KillTable<void (TESQuest const *const &, TESQuest const *const &)>(void (&)(TESQuest const *const &, TESQuest const *const &), bool);
 template BSTScatterTable<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::BSTScatterTableBase();
@@ -793,6 +894,7 @@ template BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyVal
 template TESQuest const *const & BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>::QValue() const;
 template TESQuest const *const & BSTSetKeyValuePolicy<TESQuest const *, TESQuest const *>::QValue() const;
 template void BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::Rehash();
+template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::Remove(BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy> *, unsigned int, TESQuest const *const &);
 template bool BSTSetBase<BSTSetTraits<TESQuest const *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::RemoveElement(TESQuest const *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::RemoveImpl(TESQuest const *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<TESQuest const *, TESQuest const *, ::BSTSetKeyValuePolicy> *);

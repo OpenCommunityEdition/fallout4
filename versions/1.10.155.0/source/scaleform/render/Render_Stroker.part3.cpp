@@ -4,69 +4,6 @@
 #include <math.h>
 #include <string.h>
 
-// @f4 0x1423855e0
-// Scaleform::Alg::LowerBound<Scaleform::Render::ArrayUnsafe<Scaleform::Render::StrokeSorter::SortedPathType>,Scaleform::Render::StrokeSorter::SortedPathType,bool (__cdecl*)(Scaleform::Render::StrokeSort   sf_alg.h:564
-namespace f4m_1423855f0 {
-// A sorted-range container whose data lives at +0x10 and whose element count
-// is stored at +0x8; the comparator walks elements of 0x10 bytes each.
-struct SortedRange {
-    void* unk00;
-    uint64_t count;
-    void* unk10;
-};
-
-typedef bool (*RangeComparator)(const void* item, void* context);
-
-size_t Scaleform_Alg_LowerBoundSliced(SortedRange* range, size_t first, size_t last,
-                     void* context, RangeComparator compare);
-
-// Searches the whole filled range of the container with the supplied comparator.
-size_t Scaleform_Alg_LowerBound(SortedRange* range, void* context, RangeComparator compare) {
-    return Scaleform_Alg_LowerBoundSliced(range, 0, range->count, context, compare);
-}
-}   // namespace f4m_1423855f0
-
-// @f4 0x142385600
-// Scaleform::Alg::LowerBoundSliced<Scaleform::Render::ArrayUnsafe<Scaleform::Render::StrokeSorter::SortedPathType>,Scaleform::Render::StrokeSorter::SortedPathType,bool (__cdecl*)(Scaleform::Render::Stro   sf_alg.h:515
-namespace f4m_142385610 {
-// A sorted array of 16-byte entries.
-struct SortedEntry
-{
-    void* key;
-    void* value;
-};
-
-struct SortedEntryArray
-{
-    void* unk00;
-    void* unk08;
-    SortedEntry* entries;
-
-    __int64 Scaleform_Alg_LowerBoundSliced(__int64 first, __int64 last, const void* target, bool (*less)(const SortedEntry*, const void*));
-};
-
-// Binary search for the first index in [first, last) whose entry is not less than target.
-__int64 SortedEntryArray::Scaleform_Alg_LowerBoundSliced(__int64 first, __int64 last, const void* target, bool (*less)(const SortedEntry*, const void*))
-{
-    __int64 count = last - first;
-    while (0 < count)
-    {
-        __int64 half = count >> 1;
-        __int64 mid = first + half;
-        if (less(&entries[mid], target))
-        {
-            first = mid + 1;
-            count -= half + 1;
-        }
-        else
-        {
-            count = half;
-        }
-    }
-    return first;
-}
-}   // namespace f4m_142385610
-
 // @f4 0x142385a80
 // Scaleform::Render::DashGenerator::DashGenerator   render_stroker.cpp:901
 namespace f4m_142385a90 {
@@ -306,28 +243,6 @@ Scaleform::Render::StrokeSorter::StrokeSorter(Scaleform::Render::LinearHeap* hea
 }
 }   // namespace f4m_142385ca0
 
-// @f4 0x142385d30
-// Scaleform::Render::StrokeVertex::StrokeVertex   render_stroker.h:56
-namespace f4m_142385d40 {
-// A small aggregate: two floats followed by a zeroed int.
-struct FloatPair
-{
-    float x;
-    float y;
-    int   zero;
-};
-
-// Render_StrokeVertex_ctor: store two supplied floats and clear the trailing int,
-// returning the same object pointer.
-FloatPair* Render_StrokeVertex_ctor(FloatPair* self, float a, float b)
-{
-    self->x = a;
-    self->y = b;
-    self->zero = 0;
-    return self;
-}
-}   // namespace f4m_142385d40
-
 // @f4 0x142385d50
 // Scaleform::Render::Stroker::Stroker   render_stroker.cpp:79
 namespace f4m_142385d60 {
@@ -410,20 +325,6 @@ void** Render_Stroker_scalar_deleting_destructor(void** apThis, unsigned int aui
 	return apThis;
 }
 }   // namespace f4m_142385e90
-
-// @f4 0x142385eb0
-// Scaleform::Render::StrokeSorter::AddCubic   render_stroker.cpp:580
-namespace f4m_142385ec0 {
-struct Grad {
-    void Render_StrokeSorter_AddVertexNV(float x, float y, int mode);
-    void Render_StrokeSorter_AddCubic(float x0, float y0, float x1, float y1, float x2, float y2);
-};
-void Grad::Render_StrokeSorter_AddCubic(float x0, float y0, float x1, float y1, float x2, float y2) {
-    Render_StrokeSorter_AddVertexNV(x0, y0, 3);
-    Render_StrokeSorter_AddVertexNV(x1, y1, 3);
-    Render_StrokeSorter_AddVertexNV(x2, y2, 3);
-}
-}   // namespace f4m_142385ec0
 
 // @f4 0x142385f10
 // Scaleform::Render::StrokeSorter::AddOffset   render_stroker.cpp:710
@@ -568,20 +469,6 @@ void StrokeSorter::AddOffset(CoordType offsetX, CoordType offsetY)
 
 }} // Scaleform::Render
 }   // namespace f4m_142385f20
-
-// @f4 0x142386140
-// Scaleform::Render::StrokeSorter::AddQuad   render_stroker.cpp:573
-namespace f4m_142386150 {
-struct PathBuilder;
-void Render_StrokeSorter_AddVertexNV(PathBuilder* path, float x, float y, uint32_t command);
-
-void Render_StrokeSorter_AddQuad(PathBuilder* path, float startX, float startY, float endX, float endY)
-{
-    const uint32_t lineCommand = 2;
-    Render_StrokeSorter_AddVertexNV(path, startX, startY, lineCommand);
-    return Render_StrokeSorter_AddVertexNV(path, endX, endY, lineCommand);
-}
-}   // namespace f4m_142386150
 
 // @f4 0x142386180
 // Scaleform::Render::StrokePath::AddVertex   render_stroker.cpp:46
@@ -739,30 +626,6 @@ void StrokeSorter::AddVertex(CoordType x, CoordType y)
 }
 }}
 }   // namespace f4m_142386260
-
-// @f4 0x1423862f0
-// Scaleform::Render::Stroker::AddVertex   render_stroker.h:257
-namespace f4m_142386300 {
-extern "C" void Render_StrokePath_AddVertex(void* dst, void* src);
-
-// src: reasoned name
-struct Vector3
-{
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
-
-// src: reasoned name
-void Render_Stroker_AddVertex(void* self, float a, float b)
-{
-    Vector3 value;
-    value.m_fX = a;
-    value.m_fY = b;
-    value.m_fZ = 0.0f;
-    Render_StrokePath_AddVertex((char*)self + 0x10, &value);
-}
-}   // namespace f4m_142386300
 
 // @f4 0x142386320
 // Scaleform::Render::StrokeSorter::AddVertexNV   render_stroker.cpp:547
@@ -1122,15 +985,6 @@ void Stroker::CalcEquidistant(TessBase* tess, EquidistantDir dir)
 }} // Scaleform::Render
 }   // namespace f4m_142386550
 
-// @f4 0x1423867a0
-// Scaleform::Render::StrokePath::Clear   render_stroker.cpp:34
-namespace f4m_1423867b0 {
-void Render_StrokePath_Clear(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_1423867b0
-
 // @f4 0x1423867b0
 // Scaleform::Render::StrokeSorter::Clear   render_stroker.cpp:535
 namespace f4m_1423867c0 {
@@ -1222,23 +1076,6 @@ void Render_Stroker_Clear(Object* apThis)
 }
 }   // namespace f4m_142386840
 
-// @f4 0x1423868c0
-// Scaleform::Render::StrokePath::ClearAndRelease   render_stroker.cpp:40
-namespace f4m_1423868d0 {
-class StandInClass {
-public:
-    void Render_StrokePath_ClearAndRelease();
-};
-
-void StandInClass::Render_StrokePath_ClearAndRelease()
-{
-    *(uintptr_t*)(this + 0x18) = 0;
-    *(uintptr_t*)(this + 0x10) = 0;
-    *(uintptr_t*)(this + 8) = 0;
-    *(uintptr_t*)(this + 0x20) = 0;
-}
-}   // namespace f4m_1423868d0
-
 // @f4 0x1423868e0
 // Scaleform::Render::StrokePath::ClosePath   render_stroker.cpp:55
 namespace f4m_1423868f0 {
@@ -1314,55 +1151,6 @@ bool StrokePath::ClosePath()
 } // namespace Render
 } // namespace Scaleform
 }   // namespace f4m_1423868f0
-
-// @f4 0x1423869a0
-// Scaleform::Render::Stroker::ClosePath   render_stroker.cpp:100
-namespace f4m_1423869b0 {
-struct Member10
-{
-	char data[0x44];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10 k10;
-	unsigned char u54;
-};
-void Render_StrokePath_ClosePath(void* apThis);
-
-void Render_Stroker_ClosePath(Object* apThis)
-{
-	Render_StrokePath_ClosePath(&apThis->k10);
-	apThis->u54 = 1;
-}
-}   // namespace f4m_1423869b0
-
-// @f4 0x1423869d0
-// Scaleform::Render::StrokeVertex::Distance   render_stroker.h:59
-namespace f4m_1423869e0 {
-extern "C" float sqrtf_f(float x);
-
-struct Vec2_1423869e0 {
-    float x;
-    float y;
-};
-
-struct Vec3_1423869e0 {
-    float x;
-    float y;
-    float z;
-};
-
-extern "C" bool Render_StrokeVertex_Distance(Vec3_1423869e0* self, Vec2_1423869e0* other)
-{
-    float dx = other->x - self->x;
-    float dy = other->y - self->y;
-    float dist = sqrtf_f(dx * dx + dy * dy);
-    self->z = dist;
-    return dist > 0.0f;
-}
-}   // namespace f4m_1423869e0
 
 // @f4 0x142386a10
 // Scaleform::Render::StrokeSorter::FinalizePath   render_stroker.cpp:588
@@ -1633,150 +1421,6 @@ void Stroker::Render_Stroker_GenerateStroke(TessBase* tess)
 }}
 }   // namespace f4m_142387240
 
-// @f4 0x142387720
-// Scaleform::Render::StrokeSorter::GetLastX   render_stroker.h:356
-namespace f4m_142387730 {
-struct FUN_142387730_Entry
-{
-    float    value;
-    uint32_t unk04[3];
-};
-
-// Reasoned: a deque of 16-entry blocks; the value of the last entry.
-struct FUN_142387730_Deque
-{
-    float Render_StrokeSorter_GetLastX() const;
-
-    uint8_t          unk00[0x18];
-    uint64_t         count; // 0x18
-    uint8_t          unkPad[0x10];
-    FUN_142387730_Entry**   map;   // 0x30
-};
-
-float FUN_142387730_Deque::Render_StrokeSorter_GetLastX() const
-{
-    uint64_t i = count - 1;
-    return map[i >> 4][i & 0xf].value;
-}
-}   // namespace f4m_142387730
-
-// @f4 0x142387750
-// Scaleform::Render::Stroker::GetLastX   render_stroker.h:184
-namespace f4m_142387760 {
-// One 12-byte item of a block; the value read here is its first float.  src: reasoned name
-struct Item12
-{
-    float m_fValue;           // 0x00
-    uint8_t m_uiUnk04[0x08];  // 0x04
-};
-
-// A block of 16 items.  src: reasoned name
-struct ItemBlock
-{
-    Item12 m_kItems[16];
-};
-
-// A counted array of item blocks.  src: reasoned name
-struct ItemGrid
-{
-    uint8_t m_uiUnk000[0x18];
-    uint64_t m_uiCount;      // 0x18
-    uint8_t m_uiUnk020[0x30 - 0x20];
-    ItemBlock** m_ppBlocks;  // 0x30
-};
-
-// Returns the value of the last item in the grid.  src: reasoned name
-float GetLastValue(ItemGrid* pGrid)
-{
-    uint64_t i = pGrid->m_uiCount - 1;
-    return pGrid->m_ppBlocks[i >> 4]->m_kItems[i & 0xF].m_fValue;
-}
-}   // namespace f4m_142387760
-
-// @f4 0x142387780
-// Scaleform::Render::StrokePath::GetLastY   render_stroker.h:85
-namespace f4m_142387790 {
-struct FUN_142387790_Entry
-{
-    float    first;
-    float    value; // 0x04
-    uint32_t unk08[1];
-};
-
-// Reasoned: a deque of 16-entry blocks; the value (+4) of the last entry.
-struct FUN_142387790_Deque
-{
-    float Render_StrokePath_GetLastY() const;
-
-    uint8_t          unk00[0x8];
-    uint64_t         count; // 0x8
-    uint8_t          unkPad[0x10];
-    FUN_142387790_Entry**  map;   // 0x20
-};
-
-float FUN_142387790_Deque::Render_StrokePath_GetLastY() const
-{
-    uint64_t i = count - 1;
-    return map[i >> 4][i & 0xf].value;
-}
-}   // namespace f4m_142387790
-
-// @f4 0x1423877b0
-// Scaleform::Render::StrokeSorter::GetLastY   render_stroker.h:357
-namespace f4m_1423877c0 {
-struct FUN_1423877c0_Entry
-{
-    float    first;
-    float    value; // 0x04
-    uint32_t unk08[2];
-};
-
-// Reasoned: a deque of 16-entry blocks; the value (+4) of the last entry.
-struct FUN_1423877c0_Deque
-{
-    float Render_StrokeSorter_GetLastY() const;
-
-    uint8_t          unk00[0x18];
-    uint64_t         count; // 0x18
-    uint8_t          unkPad[0x10];
-    FUN_1423877c0_Entry**  map;   // 0x30
-};
-
-float FUN_1423877c0_Deque::Render_StrokeSorter_GetLastY() const
-{
-    uint64_t i = count - 1;
-    return map[i >> 4][i & 0xf].value;
-}
-}   // namespace f4m_1423877c0
-
-// @f4 0x1423877e0
-// Scaleform::Render::Stroker::GetLastY   render_stroker.h:185
-namespace f4m_1423877f0 {
-struct FUN_1423877f0_Entry
-{
-    float    first;
-    float    value; // 0x04
-    uint32_t unk08[1];
-};
-
-// Reasoned: a deque of 16-entry blocks; the value (+4) of the last entry.
-struct FUN_1423877f0_Deque
-{
-    float Render_Stroker_GetLastY() const;
-
-    uint8_t          unk00[0x18];
-    uint64_t         count; // 0x18
-    uint8_t          unkPad[0x10];
-    FUN_1423877f0_Entry**  map;   // 0x30
-};
-
-float FUN_1423877f0_Deque::Render_Stroker_GetLastY() const
-{
-    uint64_t i = count - 1;
-    return map[i >> 4][i & 0xf].value;
-}
-}   // namespace f4m_1423877f0
-
 // @f4 0x1423878e0
 // Scaleform::Render::DashGenerator::GetVertex   render_stroker.cpp:965
 namespace f4m_1423878f0 {
@@ -1931,37 +1575,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1423878f0
 
-// @f4 0x142387ae0
-// Scaleform::Render::StrokePath::GetVertexNext   render_stroker.h:113
-namespace f4m_142387af0 {
-struct Block
-{
-    uint8_t unknown000[0xc];
-};
-
-struct Container
-{
-    uint8_t unknown000[0x8];
-    uint64_t count;
-    uint8_t unknown010[0x10];
-    Block** blocks;
-};
-
-Block* Render_StrokePath_GetVertexNext(Container* container, uint64_t index)
-{
-    uint64_t size = container->count;
-    ++index;
-    if (index >= size)
-    {
-        index -= size;
-    }
-    uint64_t blockIndex = index >> 4;
-    uint64_t slot = index & 0xf;
-    Block* block = container->blocks[blockIndex];
-    return &block[slot];
-}
-}   // namespace f4m_142387af0
-
 // @f4 0x142387b10
 // Scaleform::Render::StrokePath::GetVertexPrev   render_stroker.h:97
 namespace f4m_142387b20 {
@@ -1989,28 +1602,6 @@ Entry* Object::Render_StrokePath_GetVertexPrev(uint64_t index)
     return blocks[(index - 1) >> 4] + ((index - 1) & 0xf);
 }
 }   // namespace f4m_142387b20
-
-// @f4 0x142387b60
-// Scaleform::Render::StrokeSorter::IsClosed   render_stroker.h:390
-namespace f4m_142387b70 {
-uint32_t Render_StrokeSorter_IsClosed(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) >> 4) * 8));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(arg2) & 15)) * 8) + 0x4);
-    return ((value3 >> 0x1d) & 1);
-}
-}   // namespace f4m_142387b70
-
-// @f4 0x142387da0
-// Scaleform::Render::Stroker::SetToleranceParam   render_stroker.cpp:92
-namespace f4m_142387db0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword4To4CAndCTo50(uint32_t* dest, const uint32_t* src) {
-    dest[19] = src[1];
-    dest[20] = src[3];
-}
-}   // namespace f4m_142387db0
 
 // @f4 0x142387db0
 // Scaleform::Render::StrokeSorter::Snap   render_stroker.cpp:728
@@ -2293,64 +1884,6 @@ void StrokeSorter::Sort()
 } // namespace Render
 } // namespace Scaleform
 }   // namespace f4m_142388190
-
-// @f4 0x142388510
-// Scaleform::Render::StrokeSorter::StretchTo   render_stroker.h:365
-namespace f4m_142388520 {
-struct Arg1;
-
-#pragma pack(push, 1)
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned __int64 u14;
-	unsigned int u1c;
-};
-#pragma pack(pop)
-
-
-
-Arg1* Render_StrokeSorter_StretchTo(void*, Arg1* apArg1)
-{
-	apArg1->u0 = 0x3f800000;
-	apArg1->u14 = 0x3f800000;
-	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
-	return apArg1;
-}
-}   // namespace f4m_142388520
-
-// @f4 0x142388530
-// Scaleform::Render::Stroker::StretchTo   render_stroker.h:195
-namespace f4m_142388540 {
-struct Arg1;
-
-#pragma pack(push, 1)
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned __int64 u14;
-	unsigned int u1c;
-};
-#pragma pack(pop)
-
-
-
-Arg1* Render_Stroker_StretchTo(void*, Arg1* apArg1)
-{
-	apArg1->u0 = 0x3f800000;
-	apArg1->u14 = 0x3f800000;
-	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
-	return apArg1;
-}
-}   // namespace f4m_142388540
 
 // @f4 0x142388550
 // Scaleform::Render::StrokeSorter::Transform   render_stroker.cpp:776
@@ -2957,31 +2490,6 @@ void Stroker::calcMiter(TessBase* tess, const StrokeVertex& v0, const StrokeVert
 
 }}
 }   // namespace f4m_142389160
-
-// @f4 0x1423895a0
-// Scaleform::Render::StrokeSorter::cmpPaths   render_stroker.h:408
-namespace f4m_1423895b0 {
-namespace Scaleform { namespace Render {
-
-class StrokeSorter
-{
-public:
-    struct SortedPathType
-    {
-        float firstKey, secondKey;
-    };
-};
-
-} }
-
-// Order of the paths in StrokeSorter::Sort: by the first key, equal ones by the second.
-bool Render_StrokeSorter_cmpPaths(const Scaleform::Render::StrokeSorter::SortedPathType& left, const Scaleform::Render::StrokeSorter::SortedPathType& right)
-{
-    if (left.firstKey == right.firstKey)
-        return left.secondKey < right.secondKey;
-    return left.firstKey < right.firstKey;
-}
-}   // namespace f4m_1423895b0
 
 // @f4 0x1423896a0
 // Scaleform::Render::StrokeSorter::findNext   render_stroker.cpp:627

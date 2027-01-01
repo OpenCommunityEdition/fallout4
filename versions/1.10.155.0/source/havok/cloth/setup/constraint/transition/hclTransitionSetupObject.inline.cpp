@@ -6,6 +6,8 @@ class __declspec(dllexport) hclTransitionConstraintSet;
 
 #ifdef BETAVERSION
 #include "havok/cloth/cloth/constraint/transition/hcltransitionconstraintset.h"
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

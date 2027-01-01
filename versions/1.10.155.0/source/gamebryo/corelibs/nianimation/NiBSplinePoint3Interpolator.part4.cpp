@@ -8,85 +8,6 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141c38cb0
-// NiBSplinePoint3Interpolator::CopyMembers   nibsplinepoint3interpolator.cpp:147
-namespace f4m_141c38cc0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-};
-
-struct Arg1
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-};
-
-void NiBSplineInterpolator_CopyMembers();
-
-void NiBSplinePoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiBSplineInterpolator_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	unsigned int v0 = apThis->u3c;
-	apArg1->u3c = v0;
-}
-}   // namespace f4m_141c38cc0
-
-// @f4 0x141c38cf0
-// NiBSplinePoint3Interpolator::LoadBinary   nibsplinepoint3interpolator.cpp:163
-namespace f4m_141c38d00 {
-// NiBSplinePoint3Interpolator, virtual function slot 27.  src: RTTI (owner field)
-// Helpers are bound to their addresses in the shared symbol map.
-void NiBSplineInterpolator_LoadBinary(void* a1, void* a2);
-void NiPoint3_LoadBinary(void* a1, void* a2);
-
-// The spline basis object stored on a data source at +0x398.  src: RTTI + executable offsets
-struct BSplineBasis {
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual size_t AccumulateControlPoints(float* out, int count) = 0; // vtable +0x28
-    size_t m_accumulated; // +8
-};
-
-// The data object handed to the interpolator.  src: executable offsets
-struct SplineDataSource {
-    char _pad[0x398];
-    BSplineBasis* basis; // +0x398
-};
-
-// The point-3 spline interpolator.  src: RTTI (owner)
-struct NiBSplinePoint3Interpolator {
-    char _base[0x30];
-    char _controlPoints[0x0c]; // +0x30
-    float m_value;             // +0x3c
-};
-
-void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, SplineDataSource* data)
-{
-    NiBSplineInterpolator_LoadBinary(self, data);
-    NiPoint3_LoadBinary(self->_controlPoints, data);
-
-    BSplineBasis* basis = data->basis;
-    basis->m_accumulated += basis->AccumulateControlPoints(&self->m_value, 4);
-}
-}   // namespace f4m_141c38d00
-
 // @f4 0x141c38d70
 // NiBSplinePoint3Interpolator::SaveBinary   nibsplinepoint3interpolator.cpp:185
 namespace f4m_141c38d80 {
@@ -343,46 +264,6 @@ NiObject* NiBSplinePoint3Interpolator::CreateObject()
     return object;
 }
 }   // namespace f4m_141c38e40
-
-// @f4 0x141c38ef0
-// NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator   nibsplinepoint3interpolator.cpp:27
-namespace f4m_141c38f00 {
-extern void* DAT_142e21798[]; // ??_7NiBSplinePoint3Interpolator@@6B@
-
-struct NiBSplinePoint3Interpolator;
-void NiBSplineInterpolator_ctor(NiBSplinePoint3Interpolator* object, void* data, void* basis); // base constructor
-
-// src: RTTI
-struct NiBSplinePoint3Interpolator
-{
-    NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor(void* data, uint32_t handle, void* basis); // constructor
-
-    void**   vtable; // 0x00
-    uint8_t  unk08[0x28];
-#pragma pack(push, 4)
-    struct Cache
-    {
-        void Clear()
-        {
-            unk00 = NULL;
-            unk08 = 0;
-        }
-        void*    unk00; // 0x30
-        uint32_t unk08; // 0x38
-    } cache;
-#pragma pack(pop)
-    uint32_t handle; // 0x3c
-};
-
-NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_ctor(void* data, uint32_t h, void* basis)
-{
-    NiBSplineInterpolator_ctor(this, data, basis);
-    vtable = DAT_142e21798;
-    cache.Clear();
-    handle = h;
-    return this;
-}
-}   // namespace f4m_141c38f00
 
 // @f4 0x141c39080
 // NiBSplinePoint3Interpolator::SetPoseValue   nibsplinepoint3interpolator.cpp:107

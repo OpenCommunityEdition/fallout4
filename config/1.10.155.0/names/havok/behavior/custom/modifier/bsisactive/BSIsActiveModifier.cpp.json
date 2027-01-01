@@ -2,12 +2,8 @@
 "2": {
 "??0BSIsActiveModifier@f4m_141f68ab0@@QEAA@XZ": "??0BSIsActiveModifier@@QEAA@XZ",
 "?AllocAndConstruct_141f68c00@f4m_141f68c00@@YAPEAXPEAX@Z": "?cloneNode@BSIsActiveModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
-"?BSIsActiveModifier_activate@f4m_141f68b40@@YAXPEAVActor@1@@Z": "?activate@BSIsActiveModifier@@UEAAXAEBVhkbContext@@@Z",
 "?BSIsActiveModifier_ctor@IsActiveModifier_141f68b00@f4m_141f68b00@@QEAAPEAU12@UHavokFinishLoadingFlag@2@@Z": "??0BSIsActiveModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSIsActiveModifier_ctor_2@f4m_141f68c60@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0BSIsActiveModifier@@IEAA@AEBV0@@Z",
-"?BSIsActiveModifier_deactivate@f4m_141f68bc0@@YAXPEAVBSIsActiveModifier@1@@Z": "?deactivate@BSIsActiveModifier@@UEAAXAEBVhkbContext@@@Z",
-"?BSIsActiveModifier_isValid@f4m_141f68c50@@YA_NPEBVBSIsActiveModifier@1@@Z": "?isValid@BSIsActiveModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
-"?BSIsActiveModifier_update@f4m_141f68b80@@YAXPEAVActor@1@@Z": "?update@BSIsActiveModifier@@UEAAXAEBVhkbContext@@M@Z",
 "?DAT_142def588@f4m_141f68c60@@3PAPEAXA": "??_7hkbModifier@@6B@",
 "?DAT_142ea5198@f4m_141f68ab0@@3PAEA": "??_7BSIsActiveModifier@@6B@",
 "?DAT_142ea5198@f4m_141f68b00@@3QEBXEB": "??_7BSIsActiveModifier@@6B@",

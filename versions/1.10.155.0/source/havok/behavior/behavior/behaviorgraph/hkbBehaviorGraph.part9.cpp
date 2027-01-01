@@ -2,53 +2,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141748170
-// hkbBehaviorGraph::relinquishUniqueIdForTransitionEffect   hkbbehaviorgraph.inl:359
-namespace f4m_141748180 {
-struct UShortArray_141748180 {
-    uint16_t* data;      
-    uint32_t count;      
-    uint32_t capacityBits; 
-};
-
-struct Owner141748180_141748180 {
-    uint64_t unk00;      
-    uint64_t unk08;      
-    uint64_t unk10;      
-    uint64_t unk18;      
-    uint64_t unk20;      
-    uint64_t unk28;      
-    uint64_t unk30;      
-    uint64_t unk38;      
-    uint64_t unk40;      
-    uint64_t unk48;      
-    uint64_t unk50;      
-    uint64_t unk58;      
-    uint64_t unk60;      
-    uint64_t unk68;      
-    uint64_t unk70;      
-    uint64_t unk78;      
-    uint64_t unk80;      
-    uint64_t unk88;      
-    UShortArray_141748180 array; 
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, UShortArray_141748180* array, uint32_t allocatorTag);
-
-void hkbBehaviorGraph_relinquishUniqueIdForTransitionEffect(Owner141748180_141748180* owner, uint16_t value)
-{
-    UShortArray_141748180* array = &owner->array;
-
-    if (array->count == (array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 2);
-
-    array->data[(int64_t)(int32_t)array->count] = value;
-    array->count++;
-}
-}   // namespace f4m_141748180
-
 // @f4 0x141748440
 // hkbSequence::setEventIdMap   hkbsequence.inl:35
 namespace f4m_141748450 {

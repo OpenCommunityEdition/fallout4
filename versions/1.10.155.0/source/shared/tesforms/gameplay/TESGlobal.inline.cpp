@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESGlobal.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESGlobal;
+
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/tesglobal.h"

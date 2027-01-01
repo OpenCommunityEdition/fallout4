@@ -1,9 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for D3D1x_Texture.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) DepthStencilSurface; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ImageFillMode; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ImagePlane; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } }
 namespace Scaleform { namespace Render { namespace D3D1x { struct __declspec(dllexport) TextureFormat; } } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) TextureFormat; } }
 namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) TextureManager; } } }
 namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) Texture; } } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ImageData; } }
 
 #include <d3d11.h>
 #include "scaleform/kernel/sf_allocator.h"

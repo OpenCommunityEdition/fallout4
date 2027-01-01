@@ -9,6 +9,13 @@ extern SettingT<INISettingCollection> bShowMarkersGame;
 
 namespace {
 
+bool EditorMarkerRemover::RemoveMarkersFromPalette() {
+    bool bResult = false;
+    if (spPalette)
+        bResult = true;
+    return bResult;
+}
+
 void EditorMarkerRemover::DetachFromParent(NiAVObject *apObject) {
     if (bLoadMarkers.Bool())
         apObject->SetAppCulled(!bShowMarkersGame.Bool());

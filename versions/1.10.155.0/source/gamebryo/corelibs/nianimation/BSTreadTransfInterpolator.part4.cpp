@@ -205,33 +205,6 @@ void BSTreadTransfInterpolator::BSTreadTransfInterpolator_SaveBinary(Stream_141c
 }
 }   // namespace f4m_141c49cb0
 
-// @f4 0x141c4a160
-// BSTreadTransfInterpolator::BSTreadTransfInterpolator   bstreadtransfinterpolator.cpp:31
-namespace f4m_141c4a170 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-};
-extern void* DAT_142e24aa8[];
-void NiKeyBasedInterpolator_ctor(Object* apThis);
-
-Object* BSTreadTransfInterpolator_ctor(Object* apThis)
-{
-	NiKeyBasedInterpolator_ctor(apThis);
-	apThis->pVtable = DAT_142e24aa8;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c4a170
-
 // @f4 0x141c4a1a0
 // BSTreadTransfInterpolator::BSTreadTransfInterpolator   bstreadtransfinterpolator.cpp:36
 namespace f4m_141c4a1b0 {
@@ -357,32 +330,6 @@ BSTreadTransfInterpolator::~BSTreadTransfInterpolator()
     }
 }
 }   // namespace f4m_141c4a220
-
-// @f4 0x141c4a2e0
-// BSTreadTransfInterpolator::GetKeyCount   bstreadtransfinterpolator.cpp:223
-namespace f4m_141c4a2f0 {
-// Returns the count held by the +0x30 object for index 0; any other index, or no object, gives 0.
-// src: reasoned name unknown; kept as the placeholder.
-
-struct Data141c4a2f0 {
-    uint8_t unk00[0x10];
-    uint32_t count;
-};
-
-struct Object141c4a2f0 {
-    uint8_t unk00[0x30];
-    Data141c4a2f0* data;
-
-    uint32_t BSTreadTransfInterpolator_GetKeyCount(uint16_t index);
-};
-
-uint32_t Object141c4a2f0::BSTreadTransfInterpolator_GetKeyCount(uint16_t index)
-{
-    if (index == 0 && data)
-        return data->count;
-    return 0;
-}
-}   // namespace f4m_141c4a2f0
 
 // @f4 0x141c4a300
 // BSTreadTransfInterpolator::GetKeyType   bstreadtransfinterpolator.cpp:245
@@ -516,93 +463,6 @@ uint8_t BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyStride(uint16
 }
 }   // namespace f4m_141c4a360
 
-// @f4 0x141c4a370
-// BSTreadTransfInterpolator::GetChannelPosed   bstreadtransfinterpolator.cpp:333
-namespace f4m_141c4a380 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	char pad08[0x28];
-	unsigned __int64 u30;
-};
-
-
-
-unsigned char BSTreadTransfInterpolator_GetChannelPosed(Object* apThis)
-{
-	if (apThis->u30)
-	{
-	apThis->V61();
-	}
-	return 0;
-}
-}   // namespace f4m_141c4a380
-
 // @f4 0x141c4a480
 // BSTreadTransfInterpolator::LinkInfo::LinkInfo
 namespace f4m_141c4a490 {
@@ -654,30 +514,6 @@ BSTreadTransfInterpolator::LinkInfo::LinkInfo()
     BSFixedString_ctor(&Name);
 }
 }   // namespace f4m_141c4a490
-
-// @f4 0x141c4a650
-// BSTreadTransfInterpolator::`scalar deleting destructor'
-namespace f4m_141c4a660 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSTreadTransfInterpolator_dtor(void*, int);
-
-void* BSTreadTransfInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSTreadTransfInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c4a660
 
 // @f4 0x142af1e30
 // `dynamic initializer for 'BSTreadTransfInterpolator::ms_RTTI''   bstreadtransfinterpolator.cpp:24

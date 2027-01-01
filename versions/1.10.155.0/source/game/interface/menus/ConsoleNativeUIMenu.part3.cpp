@@ -1,37 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141263310
-// ConsoleNativeUIMenu::ConsoleNativeUIMenu   consolenativeuimenu.cpp:22
-namespace f4m_141263320 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0x40];
-	unsigned int u58;
-	char pad5c[0x84];
-	unsigned char ue0;
-};
-
-extern void* DAT_142d861b8[];
-extern void* DAT_142d86268[];
-void GameMenuBase_ctor();
-
-Object* ConsoleNativeUIMenu_ctor(Object* apThis)
-{
-	GameMenuBase_ctor();
-	apThis->u58 = apThis->u58 | 1;
-	apThis->ue0 = 0;
-	apThis->pVtable = DAT_142d861b8;
-	apThis->pVtable10 = DAT_142d86268;
-	return apThis;
-}
-}   // namespace f4m_141263320
-
 // @f4 0x141263350
 // ConsoleNativeUIMenu::ProcessMessage   consolenativeuimenu.cpp:31
 namespace f4m_141263360 {
@@ -59,31 +28,6 @@ uint32_t ConsoleNativeUIMenu_ProcessMessage(char* arg0, char* arg1)
     return 0;
 }
 }   // namespace f4m_141263360
-
-// @f4 0x1412633a0
-// TMenuFactory<ConsoleNativeUIMenu,&g_pConsoleNativeUIMenuNameA>::TMenuFactory<ConsoleNativeUIMenu,&g_pConsoleNativeUIMenuNameA>   tmenufactory.h:39
-namespace f4m_1412633b0 {
-extern char DAT_145a66dd0;
-extern void* DAT_1458d0898;
-
-void* UI_ctor(void* arg);
-void UI_RegisterMenu(void* registry, const char* name, void* callback, void* userData);
-void TMenuFactory_CreateMenu();
-
-struct Registrar_FUN_1412633b0 { void* pad; };
-
-Registrar_FUN_1412633b0* TMenuFactory_ctor(Registrar_FUN_1412633b0* self, void* userData)
-{
-    void* registry = DAT_1458d0898;
-    if (!registry)
-    {
-        registry = UI_ctor(&DAT_145a66dd0);
-        DAT_1458d0898 = registry;
-    }
-    UI_RegisterMenu(registry, "ConsoleNativeUIMenu", (void*)&TMenuFactory_CreateMenu, userData);
-    return self;
-}
-}   // namespace f4m_1412633b0
 
 // @f4 0x142ac7750
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:61

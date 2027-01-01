@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Projectile.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace InventoryKill { struct __declspec(dllexport) Event; }
+class __declspec(dllexport) HealthDamageFunctor;
+class __declspec(dllexport) ProjectileBeginUpdateEvent;
 class __declspec(dllexport) NiPoint3A;
 class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) TESObjectWEAP;
@@ -11,31 +14,46 @@ class __declspec(dllexport) BGSTriggerMineExplosionEvent;
 class __declspec(dllexport) BGSDecalGroup;
 class __declspec(dllexport) LoadedAreaBound;
 namespace AnimationSystemUtils { class __declspec(dllexport) TESModelAndAnimationHandles; }
+class __declspec(dllexport) Explosion;
 class __declspec(dllexport) BSMagicShaderParticles;
 struct __declspec(dllexport) hknpShapeCastQueryResult;
 struct __declspec(dllexport) hknpAabbQueryResult;
 
+#include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
-#include "bsdevices/xprefsettings.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/explosion.h"
 #include "game/ai/combat/projectile.h"
+#include "game/ai/combat/projectile.local.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "shared/animation/animationsystemfileloadutils.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/events/bgscombatevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/formcomponents/tescontainer.h"
@@ -48,16 +66,24 @@ struct __declspec(dllexport) hknpAabbQueryResult;
 #include "shared/misc/bsclonepool.h"
 #include "shared/misc/bsmagicshaderparticles.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/gameplay/bgsimpactdata.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template unsigned int BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::Add<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>>(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>);
 template unsigned int BGSStoryEventManager::AddEvent<BGSTriggerMineExplosionEvent>(BGSTriggerMineExplosionEvent const &);
 template void BSTArray<BSTEventSink<InventoryKill::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<InventoryKill::Event> *const &>(unsigned int, unsigned int, BSTEventSink<InventoryKill::Event> *const &);
@@ -132,6 +158,7 @@ template bool ArrayEqualFunctor<BSPointerHandleSmartPointer<BSPointerHandleManag
 template unsigned int BSTArray<BSTEventSink<InventoryKill::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<InventoryKill::Event> *const &);
 template unsigned int BSTArray<BSTEventSink<ProjectileBeginUpdateEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<ProjectileBeginUpdateEvent> *const &);
 template unsigned int BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::Add(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> const &);
+template unsigned int BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<BSTEventSink<InventoryKill::Event> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<ProjectileBeginUpdateEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::AddUninitialized();
@@ -141,6 +168,8 @@ template void BSTArray<BSTEventSink<InventoryKill::Event> *, BSTArrayHeapAllocat
 template void BSTArray<BSTEventSink<ProjectileBeginUpdateEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<Projectile::WobbleControl, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template struct Emit<bool (Projectile::Manager::*)(Projectile *) const, &Projectile::Manager::ContainsProjectile>;
 template BSClonePools * BSTSingletonSDMOpStaticBuffer<BSClonePools>::Create();
 template void BSTSingletonSDMOpStaticBuffer<BSClonePools>::Destroy(BSClonePools *);
 template void BSTArray<BSTEventSink<InventoryKill::Event> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -184,9 +213,3 @@ template BSTArrayIterator<BSTEventSink<ProjectileBeginUpdateEvent> *> BSTArray<B
 template BSTArrayConstIterator<Projectile::ImpactData> BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<Projectile::WobbleControl> BSTArray<Projectile::WobbleControl, BSTArrayHeapAllocator>::end();
 template unsigned __int64 hkPadSpu<unsigned __int64>::val() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

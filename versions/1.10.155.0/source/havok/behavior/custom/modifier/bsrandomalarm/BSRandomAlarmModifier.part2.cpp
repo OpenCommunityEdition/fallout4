@@ -1,53 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141f72780
-// BSRandomAlarmModifier::isValid   bsrandomalarmmodifier.cpp:80
-namespace f4m_141f72790 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x58];
-	float f58;
-	float f5c;
-	unsigned int u60;
-};
-
-extern char DAT_142ea63c0[];
-extern char DAT_142ea6400[];
-extern char DAT_142ea6440[];
-extern char DAT_142ea6490[];
-void hkStringPtr_op_assign(unsigned __int64, void*, float);
-
-unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
-{
-	float v0 = apThis->f58;
-	if (v0 < 0.0f)
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea63c0, 0.0f);
-	return 0;
-	}
-	float v1 = apThis->f5c;
-	if (v1 < 0.0f)
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea6400, 0.0f);
-	return 0;
-	}
-	if (v0 > v1)
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea6440, 0.0f);
-	return 0;
-	}
-	if (apThis->u60 == 0xffffffff)
-	{
-	hkStringPtr_op_assign(auiArg2, DAT_142ea6490, 0.0f);
-	return 0;
-	}
-	return 1;
-}
-}   // namespace f4m_141f72790
-
 // @f4 0x141f72810
 // BSRandomAlarmModifier::update   bsrandomalarmmodifier.cpp:100
 namespace f4m_141f72820 {

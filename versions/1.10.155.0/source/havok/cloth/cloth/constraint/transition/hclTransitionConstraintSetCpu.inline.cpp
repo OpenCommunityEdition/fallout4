@@ -2,11 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hclTransitionConstraintInstanceData;
 
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/transition/hcltransitionconstraintset.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #endif
@@ -18,12 +19,12 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hkArray<hclTransitionConstraintSet::PerParticle, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hclTransitionConstraintSet::PerParticle>::hkArrayBase();
 template hclTransitionConstraintSet::PerParticle const & hkArrayBase<hclTransitionConstraintSet::PerParticle>::operator[](int) const;
 template int hkArrayBase<hclTransitionConstraintSet::PerParticle>::getSize() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template struct Emit<void (hclConstraintSet::EmptyFunctor::*)(const hkVector4f &), &hclConstraintSet::EmptyFunctor::updateVelocity>;
 #endif

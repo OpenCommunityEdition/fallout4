@@ -4,55 +4,6 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-// @f4 0x1401d2700
-// GridArray::GridArray   gridarray.cpp:16
-namespace f4m_1401d2710 {
-struct DispatchObject1401d2710 { const void* dispatch; };
-extern const char DAT_142c5efb8[];
-
-DispatchObject1401d2710* GridArray_ctor(DispatchObject1401d2710* self)
-{
-    self->dispatch = DAT_142c5efb8;
-    return self;
-}
-}   // namespace f4m_1401d2710
-
-// @f4 0x1401d2720
-// GridArray::~GridArray   gridarray.cpp:21
-namespace f4m_1401d2730 {
-// Object whose vtable is installed here (src: RTTI GridArray).
-struct GridArray {
-    const void* const* vtable;
-};
-
-// vtable of GridArray (src: RTTI .?AVGridArray@@)
-extern const void* const DAT_142c5efb8[];
-
-// src: RTTI (constructor of GridArray with nothing to do but install its vtable)
-void ConstructGridArray(GridArray* object)
-{
-    object->vtable = DAT_142c5efb8;
-}
-}   // namespace f4m_1401d2730
-
-// @f4 0x1401d2740
-// GridArray::Init   gridarray.cpp:29
-namespace f4m_1401d2750 {
-struct Object
-{
-	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
-};
-
-
-void GridArray_Init(Object* apThis)
-{
-	apThis->uc = 0xffffd8f0;
-	apThis->u8 = 0xffffd8f0;
-}
-}   // namespace f4m_1401d2750
-
 // @f4 0x1401d2760
 // GridArray::DetachAll   gridarray.cpp:42
 namespace f4m_1401d2770 {
@@ -87,23 +38,6 @@ void GridArray::GridArray_DetachAll()
     }
 }
 }   // namespace f4m_1401d2770
-
-// @f4 0x1401d27d0
-// GridArray::KillAll   gridarray.cpp:36
-namespace f4m_1401d27e0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-};
-
-
-void GridArray_KillAll(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
-    return;
-}
-}   // namespace f4m_1401d27e0
 
 // @f4 0x1401d27e0
 // GridArray::SetCenter   gridarray.cpp:59

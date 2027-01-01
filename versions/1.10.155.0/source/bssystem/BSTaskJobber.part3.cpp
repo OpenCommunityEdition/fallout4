@@ -89,66 +89,6 @@ BSTaskJobber::BSTaskJobber(bool abSharedSlots, unsigned int auiMaxJobs)
 }
 }   // namespace f4m_141b60b70
 
-// @f4 0x141b60c20
-// BSTaskJobber::~BSTaskJobber   bstaskjobber.cpp:70
-namespace f4m_141b60c30 {
-extern "C" void* DAT_142e10478;
-extern "C" int DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" void BSTaskJobber_dtor(void* self)
-{
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
-    *reinterpret_cast<void**>(self) = &DAT_142e10478;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, ptr, false);
-}
-}   // namespace f4m_141b60c30
-
-// @f4 0x141b60dd0
-// BSTaskJobber::Shutdown   bstaskjobber.cpp:130
-namespace f4m_141b60de0 {
-extern "C" void BSTaskJobber_Reset(void* self);
-extern "C" void BSJobs_JobList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct Cls_141b60de0 {
-    uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
-};
-
-extern "C" void BSTaskJobber_Shutdown(Cls_141b60de0* self)
-{
-    BSTaskJobber_Reset(self);
-
-    void* p1 = self->unk08;
-    if (p1 != nullptr) {
-        BSJobs_JobList_dtor(p1);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, p1, false);
-    }
-
-    void* p2 = self->unk10;
-    if (p2 != nullptr) {
-        BSJobs_JobList_dtor(p2);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, p2, false);
-    }
-}
-}   // namespace f4m_141b60de0
-
 // @f4 0x141b60e80
 // BSTaskJobber::AttachTask   bstaskjobber.cpp:240
 namespace f4m_141b60e90 {
@@ -562,45 +502,6 @@ bool lambda_224d95ed_op_call(const TaskJobberLambda* self, BSTaskJobber::Task* a
     return added;
 }
 }   // namespace f4m_141b61340
-
-// @f4 0x141b613d0
-// BSTaskJobber::`scalar deleting destructor'
-namespace f4m_141b613e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e10478[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-Object* BSTaskJobber_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    void* value = apArg1->m18;
-    apArg1->m0 = DAT_142e10478;
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, value, 0);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b613e0
 
 // @f4 0x141b614c0
 // BSTaskJobber::AddTaskJob   bstaskjobber.cpp:178

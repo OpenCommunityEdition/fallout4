@@ -284,55 +284,6 @@ void hkbStateDependentModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141f54af0
 
-// @f4 0x141f54b30
-// hkbStateDependentModifier::modify   hkbstatedependentmodifier.cpp:115
-namespace f4m_141f54b40 {
-// src: PC_PDB_2019 0x141f54b40
-
-class hkbContext;
-class hkbModifier;
-class hkbGeneratorOutput;
-
-struct hkbModifierUtils
-{
-    static void modify(const hkbContext& context, hkbModifier& modifier, hkbGeneratorOutput& output,
-                       float timeOffset);
-};
-
-class hkbStateDependentModifier
-{
-public:
-    virtual void modify(const hkbContext& context, hkbGeneratorOutput& output);
-
-    unsigned char m_reserved00[0x68];
-    hkbModifier*  m_pModifier;                        // +0x70
-    bool          m_bEnabled;                         // +0x78
-};
-
-void hkbStateDependentModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
-{
-    if (m_bEnabled && m_pModifier)
-        hkbModifierUtils::modify(context, *m_pModifier, output, 0.0f);
-}
-}   // namespace f4m_141f54b40
-
-// @f4 0x141f54b60
-// hkbStateDependentModifier::predictiveModify   hkbstatedependentmodifier.cpp:107
-namespace f4m_141f54b70 {
-struct Holder_141f54b70 {
-    uint8_t unk00[0x70];
-    void* ptr;      
-    uint8_t flag;   
-};
-
-void hkbModifierUtils_modify(void* dest, void* src);
-
-void hkbStateDependentModifier_predictiveModify(Holder_141f54b70* holder, void* dest) {
-    if (holder->flag != 0 && holder->ptr != 0)
-        hkbModifierUtils_modify(dest, holder->ptr);
-}
-}   // namespace f4m_141f54b70
-
 // @f4 0x141f54b90
 // hkbStateDependentModifier::setModifier   hkbstatedependentmodifier.cpp:46
 namespace f4m_141f54ba0 {

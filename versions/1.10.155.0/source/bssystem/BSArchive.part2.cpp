@@ -257,32 +257,6 @@ common:
 }
 }   // namespace f4m_141b69800
 
-// @f4 0x141b69a20
-// BSArchiveHeader::BSArchiveHeader   bsarchive.cpp:313
-namespace f4m_141b69a30 {
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned short u20;
-};
-
-
-Object* BSArchiveHeader_ctor(Object* apThis)
-{
-	apThis->u8 = 0x24;
-	apThis->u0 = 0x415342;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u4 = 0x68;
-	return apThis;
-}
-}   // namespace f4m_141b69a30
-
 // @f4 0x141b69a80
 // BSArchive::IsFileEntryInArchive   bsarchive.cpp:390
 namespace f4m_141b69a90 {
@@ -308,17 +282,3 @@ bool BSArchive::IsFileEntryInArchive(BSFileEntry* file) const {
     return false;
 }
 }   // namespace f4m_141b69a90
-
-// @f4 0x141b69ac0
-// BSArchiveHeader::ArchiveFlag::ArchiveFlag   bsarchive.h:269
-namespace f4m_141b69ad0 {
-struct Integer {
-    int value;
-};
-
-Integer* BSArchiveHeader_ArchiveFlag_ctor(Integer* integer)
-{
-    integer->value = 0;
-    return integer;
-}
-}   // namespace f4m_141b69ad0

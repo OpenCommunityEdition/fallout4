@@ -448,68 +448,6 @@ hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(const hkbGeneratorTra
 }   // namespace f4m_1418d3070
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1418d3120
-// hkbGeneratorTransitionEffect::~hkbGeneratorTransitionEffect   hkbgeneratortransitioneffect.cpp:117
-namespace f4m_1418d3130 {
-struct Object;
-
-struct Object
-{
-    void* m0;
-    uint8_t pad8[0x88];
-    void* m90;
-    uint8_t pad98[0x10];
-    void* ma8;
-};
-
-extern unsigned char DAT_142dd1568[];
-void hkbGenerator_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void hkbGeneratorTransitionEffect_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd1568;
-    if ((&apArg1->ma8)[0] != 0)
-    {
-        HkRemoveReference((&apArg1->ma8)[0]);
-    }
-    apArg1->ma8 = 0;
-    if ((&apArg1->m90)[0] != 0)
-    {
-        HkRemoveReference((&apArg1->m90)[0]);
-    }
-    apArg1->m90 = 0;
-    hkbGenerator_dtor(apArg1);
-}
-}   // namespace f4m_1418d3130
-
 // @f4 0x1418d31f0
 // hkbGeneratorTransitionEffect::setTransitionGenerator   hkbgeneratortransitioneffect.cpp:416
 namespace f4m_1418d3200 {
@@ -623,36 +561,6 @@ void hkbGeneratorTransitionEffect::setTransitionGenerator(hkbGenerator* transiti
 }
 }   // namespace f4m_1418d3200
 
-// @f4 0x1418d34d0
-// hkbGeneratorTransitionEffect::deactivate   hkbgeneratortransitioneffect.cpp:285
-namespace f4m_1418d34e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xbc];
-    int mbc; // +0xbc
-    int mc0; // +0xc0
-};
-
-
-int hkbGeneratorTransitionEffect_deactivate(Object* apArg1)
-{
-    apArg1->mbc = apArg1->mc0;
-    return apArg1->mc0;
-}
-}   // namespace f4m_1418d34e0
-
-// @f4 0x1418d34f0
-// hkbGeneratorTransitionEffect::getMaxNumChildren   hkbgeneratortransitioneffect.cpp:294
-namespace f4m_1418d3500 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int hkbGeneratorTransitionEffect_getMaxNumChildren()
-{
-    return 3;
-}
-}   // namespace f4m_1418d3500
-
 // @f4 0x1418d3500
 // hkbGeneratorTransitionEffect::getChildren   hkbgeneratortransitioneffect.cpp:300
 namespace f4m_1418d3510 {
@@ -744,21 +652,6 @@ void hkbGeneratorTransitionEffect::getChildren(int flags, ChildrenInfo &children
 }
 }   // namespace f4m_1418d3510
 
-// @f4 0x1418d3830
-// hkbGeneratorTransitionEffect::isValid   hkbgeneratortransitioneffect.cpp:396
-namespace f4m_1418d3840 {
-extern void hkStringPtr_op_assign(uint64_t, uint64_t);
-
-uint8_t hkbGeneratorTransitionEffect_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  if (*(int64_t *)(argument1 + 0xa8) == 0) {
-    hkStringPtr_op_assign((uint64_t)(argument3), (uint64_t)("A child generator must be provided."));
-    return 0;
-  }
-  return 1;
-}
-}   // namespace f4m_1418d3840
-
 // @f4 0x1418d3870
 // hkbGeneratorTransitionEffect::cloneNode   hkbgeneratortransitioneffect.cpp:426
 namespace f4m_1418d3880 {
@@ -812,42 +705,6 @@ void hkbGeneratorTransitionEffect_generate(void* apArg1, Object* apArg2)
     hkbGeneratorTransitionEffectUtils_generateInternal(apArg1, apArg2->m0->m78->m20);
 }
 }   // namespace f4m_1418d38d0
-
-// @f4 0x1418d3b80
-// hkbGeneratorTransitionEffect::getFromGeneratorBlendOutTime   hkbgeneratortransitioneffect.cpp:431
-namespace f4m_1418d3b90 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xc4];
-    float mc4; // +0xc4
-};
-
-
-float hkbGeneratorTransitionEffect_getFromGeneratorBlendOutTime(Object* apArg1)
-{
-    return apArg1->mc4;
-}
-}   // namespace f4m_1418d3b90
-
-// @f4 0x1418d3b90
-// hkbGeneratorTransitionEffect::getToGeneratorBlendInTime   hkbgeneratortransitioneffect.cpp:436
-namespace f4m_1418d3ba0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xc8];
-    float mc8; // +0xc8
-};
-
-
-float hkbGeneratorTransitionEffect_getToGeneratorBlendInTime(Object* apArg1)
-{
-    return apArg1->mc8;
-}
-}   // namespace f4m_1418d3ba0
 
 // @f4 0x1418d3c50
 // hkbGeneratorTransitionEffect::updateInternal   hkbgeneratortransitioneffect.cpp:441
@@ -991,71 +848,3 @@ HkbTransitionEffect_1418d3e00* hkbTransitionEffect_ctor(HkbTransitionEffect_1418
     return object;
 }
 }   // namespace f4m_1418d3e00
-
-// @f4 0x1418d3fe0
-// hkbGeneratorTransitionEffect::`scalar deleting destructor'
-namespace f4m_1418d3ff0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbGeneratorTransitionEffect_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1418d3ff0(hkObj* self, uint32_t flags) {
-    hkbGeneratorTransitionEffect_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xd8 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1418d3ff0
-
-// @f4 0x1418d4190
-// hkbBehaviorGraph::getSyncInfoIsCloneIffIsTransitionEffect   hkbbehaviorgraph.inl:277
-namespace f4m_1418d41a0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x43];
-    unsigned char m43; // +0x43
-    uint8_t pad44[0x34];
-    void* m78; // +0x78
-};
-
-struct Object2
-{
-    uint8_t pad0[0x78];
-    void* m78; // +0x78
-};
-
-Object2* hkbBehaviorGraph_getNodeClone(void*, Object*);
-
-void* hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect(void* apArg1, Object* apArg2)
-{
-    if (((unsigned char)(apArg2->m43 - 0x30)) <= 0xf)
-    {
-        return apArg2->m78;
-    }
-    return (hkbBehaviorGraph_getNodeClone(apArg1, apArg2))->m78;
-}
-}   // namespace f4m_1418d41a0

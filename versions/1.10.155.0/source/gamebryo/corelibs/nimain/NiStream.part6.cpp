@@ -246,42 +246,6 @@ bool NiStream::Save(NiBinaryStream* output)
 }
 }   // namespace f4m_141bb9830
 
-// @f4 0x141bb9910
-// NiStream::LoadCString   nistream.cpp:1498
-namespace f4m_141bb9920 {
-extern "C" void* NiMalloc(int64_t size);
-
-struct Cls_141bb9920 {
-    uint8_t unk00[0x398];
-    void* unk398;
-};
-
-struct Reader_141bb9920 {
-    uint8_t unk00[8];
-    uint64_t unk08;
-};
-
-extern "C" void NiStream_LoadCString(Cls_141bb9920* self, void** out)
-{
-    Reader_141bb9920* reader = static_cast<Reader_141bb9920*>(self->unk398);
-    int32_t count;
-    void** vtbl = *reinterpret_cast<void***>(reader);
-    uint64_t read = reinterpret_cast<uint64_t(*)(void*, int32_t*, int)>(vtbl[5])(reader, &count, 4);
-    reader->unk08 += read;
-    if (count > 0) {
-        void* buf = NiMalloc(static_cast<int64_t>(count + 1));
-        *out = buf;
-        Reader_141bb9920* reader2 = static_cast<Reader_141bb9920*>(self->unk398);
-        void** vtbl2 = *reinterpret_cast<void***>(reader2);
-        uint64_t read2 = reinterpret_cast<uint64_t(*)(void*, void*, int64_t)>(vtbl2[5])(reader2, buf, static_cast<int64_t>(count));
-        reader2->unk08 += read2;
-        reinterpret_cast<uint8_t*>(*out)[static_cast<int64_t>(count)] = 0;
-        return;
-    }
-    *out = nullptr;
-}
-}   // namespace f4m_141bb9920
-
 // @f4 0x141bb99b0
 // NiStream::SaveCString   nistream.cpp:1530
 namespace f4m_141bb99c0 {
@@ -924,35 +888,6 @@ int NiStream_ReadMultipleLinkIDs(__int64 a0)
 }
 }   // namespace f4m_141bba070
 
-// @f4 0x141bba120
-// NiStream::ResolveLinkID   nistream.cpp:465
-namespace f4m_141bba130 {
-class DispatchInterface141bba130_25 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint64_t NiStream_ResolveLinkID(uint64_t arg1)
-{
-    uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141bba130_25*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint32_t value5 = outputValue1;
-    if (!(value5 != 0xffffffffu)) {
-        return static_cast<uint64_t>(0);
-    }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x320);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + (static_cast<uint64_t>(value5) * 8));
-    return value7;
-}
-}   // namespace f4m_141bba130
-
 // @f4 0x141bba190
 // NiStream::GetObjectFromLinkID   nistream.cpp:476
 namespace f4m_141bba1a0 {
@@ -1139,74 +1074,6 @@ unsigned int NiStream::GetIDFromGroup(NiObjectGroup* pkGroup) const
 }
 }   // namespace f4m_141bba2f0
 
-// @f4 0x141bba330
-// NiStream::SetTexture   nistream.cpp:1650
-namespace f4m_141bba340 {
-class Type_145c0a220;
-
-class Type_145c0a220
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-};
-
-extern Type_145c0a220* ITextureDB_pHandler;
-
-void NiStream_SetTexture()
-{
-	ITextureDB_pHandler->V1();
-}
-}   // namespace f4m_141bba340
-
-// @f4 0x141bba350
-// NiStream::GetTexture   nistream.cpp:1655
-namespace f4m_141bba360 {
-class Type_145c0a220;
-
-class Type_145c0a220
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-};
-
-extern Type_145c0a220* ITextureDB_pHandler;
-
-void NiStream_GetTexture()
-{
-	ITextureDB_pHandler->V2();
-}
-}   // namespace f4m_141bba360
-
-// @f4 0x141bba380
-// NiStream::RegisterLoader   nistream.cpp:1063
-namespace f4m_141bba390 {
-extern void* NiStream_ms_pkLoaders;
-void NiTStringTemplateMap_SetAt(void*, void*, void*);
-
-int NiStream_RegisterLoader(void* apArg1, void* apArg2)
-{
-    NiTStringTemplateMap_SetAt(NiStream_ms_pkLoaders, apArg1, apArg2);
-    return 0;
-}
-}   // namespace f4m_141bba390
-
-// @f4 0x141bba3b0
-// NiStream::UnregisterLoader   nistream.cpp:1076
-namespace f4m_141bba3c0 {
-extern void* NiStream_ms_pkLoaders;
-void NiTMapBase_RemoveAt(void*, void*);
-
-void NiStream_UnregisterLoader(void* apArg1)
-{
-    NiTMapBase_RemoveAt(NiStream_ms_pkLoaders, apArg1);
-}
-}   // namespace f4m_141bba3c0
-
 // @f4 0x141bba3d0
 // NiStream::RegisterPostProcessFunction   nistream.cpp:1081
 namespace f4m_141bba3e0 {
@@ -1254,46 +1121,6 @@ void target_141bba410(void* fn) {
 }
 }   // namespace f4m_141bba410
 
-// @f4 0x141bba5a0
-// NiStream::_SDMShutdown   nistream.cpp:270
-namespace f4m_141bba5b0 {
-class DispatchInterface141bba5b0_32 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-class DispatchInterface141bba5b0_18 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern uint64_t NiStream_ms_pkLoaders;
-extern uint64_t NiStream_ms_pkPostProcessFunctions;
-
-void NiStream_SDMShutdown()
-{
-    const uint64_t value1 = NiStream_ms_pkLoaders;
-    if (value1 == 0) {
-        const uint64_t value2 = NiStream_ms_pkPostProcessFunctions;
-        if (value2 == 0) {
-            return;
-        }
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        reinterpret_cast<DispatchInterface141bba5b0_32*>(value2)->Invoke(1);
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    reinterpret_cast<DispatchInterface141bba5b0_18*>(value1)->Invoke(1);
-    const uint64_t value4 = NiStream_ms_pkPostProcessFunctions;
-    if (value4 == 0) {
-        return;
-    }
-    reinterpret_cast<DispatchInterface141bba5b0_32*>(value4)->Invoke(1);
-    return;
-}
-}   // namespace f4m_141bba5b0
-
 // @f4 0x141bba5e0
 // NiStream::CreateObjectByRTTI   nistream.cpp:722
 namespace f4m_141bba5f0 {
@@ -1331,50 +1158,6 @@ void* NiStream_CreateObjectByRTTI(void* key)
     return 0;
 }
 }   // namespace f4m_141bba5f0
-
-// @f4 0x141bba670
-// NiStream::SetFilePath   nistream.cpp:1681
-namespace f4m_141bba680 {
-struct FileSettings
-{
-    std::aligned_storage<0x5f0, 8>::type fileState;
-    char path[260];
-
-    void NiStream_SetFilePath(const char* sourcePath);
-};
-
-void NiPath_Standardize(char* path);
-
-void FileSettings::NiStream_SetFilePath(const char* sourcePath)
-{
-    if (sourcePath && *sourcePath)
-    {
-        strncpy_s(path, sizeof(path), sourcePath, sizeof(path) - 1);
-        NiPath_Standardize(path);
-    }
-    else
-    {
-        path[0] = '\0';
-    }
-}
-}   // namespace f4m_141bba680
-
-// @f4 0x141bba6d0
-// NiStream::GetNextSearchPath   nistream.cpp:1664
-namespace f4m_141bba6e0 {
-extern uint8_t NiStream_bUseDefaultPath;
-
-uint8_t NiStream_GetNextSearchPath(uint64_t arg1, uint64_t arg2)
-{
-    const uint8_t value1 = NiStream_bUseDefaultPath;
-    if (!(value1 == 0)) {
-        static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(arg2), static_cast<size_t>(0x104), reinterpret_cast<const char*>(arg1 + 0x5f0), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x104) - 0x1))));
-        NiStream_bUseDefaultPath = 0;
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_141bba6e0
 
 // @f4 0x141bba720
 // NiStream::LoadHeader   nistream.cpp:527
@@ -2039,79 +1822,6 @@ void NiStream::NiStream_SaveTopLevelObjects()
 }
 }   // namespace f4m_141bbb430
 
-// @f4 0x141bbb660
-// NiStream::PreSaveObjectSizeTable   nistream.cpp:1263
-namespace f4m_141bbb670 {
-// Binary stream the object stream reads from and writes to.
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid();
-    virtual void Seek(int64_t offset);
-    virtual uint64_t GetPosition();
-    virtual void GetBufferInfo(void* info);
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t absolutePosition;  // 08
-};
-
-// Object stream; only the fields used here.
-struct NiStream {
-    uint8_t unk000[0x32c];
-    uint32_t objectCount;  // 32C
-    uint8_t unk330[0x70];
-    NiBinaryStream* stream;  // 3A0
-
-    uint64_t NiStream_PreSaveObjectSizeTable();
-};
-
-// Writes a zero size for every object and returns where the table starts.
-uint64_t NiStream::NiStream_PreSaveObjectSizeTable()
-{
-    uint64_t start = stream->GetPosition();
-    uint32_t size = 0;
-    for (uint32_t i = 0; i < objectCount; ++i) {
-        NiBinaryStream* output = stream;
-        output->absolutePosition += output->DoWrite(&size, 4);
-    }
-    return start;
-}
-}   // namespace f4m_141bbb670
-
-// @f4 0x141bbb6f0
-// NiStream::SaveObjectSizeTable   nistream.cpp:1276
-namespace f4m_141bbb700 {
-struct OutStream3 {
-    virtual void v0(); virtual void v1();
-    virtual void v10(uint64_t delta);
-    virtual uint64_t v18();
-    virtual void v4(); virtual void v5();
-    virtual uint64_t v30(const uint32_t* val, uint32_t sz);
-    uint64_t pos08;
-};
-
-struct WriterObj {
-    uint8_t unk00[0x340];
-    uint32_t* arr340;
-    uint32_t unk348;
-    uint32_t count34c;
-    uint8_t unk350[0x3a0 - 0x350];
-    OutStream3* stream3a0;
-};
-
-bool write_u32_arr(WriterObj* self, uint64_t a2) {
-    int64_t diff = (int64_t)(self->stream3a0->v18() - a2);
-    self->stream3a0->v10((uint64_t)(-diff));
-    for (uint32_t i = 0; i < self->count34c; ++i) {
-        uint32_t val = self->arr340[i];
-        OutStream3* s = self->stream3a0;
-        s->pos08 += s->v30(&val, 4);
-    }
-    return true;
-}
-}   // namespace f4m_141bbb700
-
 // @f4 0x141bbb790
 // NiStream::LoadObjectSizeTable   nistream.cpp:788
 namespace f4m_141bbb7a0 {
@@ -2268,44 +1978,6 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
     }
 }
 }   // namespace f4m_141bbb8d0
-
-// @f4 0x141bbb950
-// NiStream::LoadRTTIString   nistream.cpp:1517
-namespace f4m_141bbb960 {
-class DispatchInterface141bbb960_2d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141bbb960_49 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint32_t NiStream_LoadRTTIString(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141bbb960_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x398);
-    const uint32_t value6 = outputValue1;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bbb960_49*>(value5)->Invoke(arg2, value6);
-    *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
-    const uint32_t value10 = outputValue1;
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + arg2) = 0;
-    return value10;
-}
-}   // namespace f4m_141bbb960
 
 // @f4 0x141bbc280
 // NiStream::GetStringID   nistream.cpp:434

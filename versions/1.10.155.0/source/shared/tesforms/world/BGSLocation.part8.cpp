@@ -12,66 +12,6 @@
 #include <cstdint>
 #include "BSScrapArray.h"
 
-// @f4 0x14037d490
-// LocationCleared::RegisterSink   bgslocation.cpp:95
-namespace f4m_14037d4a0 {
-struct Object;
-struct Owner;
-Owner* LocationCleared_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocationCleared_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(LocationCleared_QEventSource(object), object);
-}
-}   // namespace f4m_14037d4a0
-
-// @f4 0x14037d4c0
-// LocationCleared::UnregisterSink   bgslocation.cpp:100
-namespace f4m_14037d4d0 {
-struct Object;
-struct Owner;
-Owner* LocationCleared_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocationCleared_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(LocationCleared_QEventSource(object), object);
-}
-}   // namespace f4m_14037d4d0
-
-// @f4 0x14037d4f0
-// LocationLinked::RegisterSink   bgslocation.cpp:129
-namespace f4m_14037d500 {
-struct Object;
-struct Owner;
-Owner* LocationLinked_QEventSource(Object* object);
-void BSTEventSource_RegisterSink_2(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocationLinked_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink_2(LocationLinked_QEventSource(object), object);
-}
-}   // namespace f4m_14037d500
-
-// @f4 0x14037d520
-// LocationLinked::UnregisterSink   bgslocation.cpp:138
-namespace f4m_14037d530 {
-struct Object;
-struct Owner;
-Owner* LocationLinked_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink_2(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void LocationLinked_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink_2(LocationLinked_QEventSource(object), object);
-}
-}   // namespace f4m_14037d530
-
 // @f4 0x14037d740
 // BGSLocation::BGSLocation   bgslocation.cpp:157
 namespace f4m_14037d750 {
@@ -3314,27 +3254,6 @@ EventSourceState* LocationCleared_QEventSource()
 }   // namespace f4m_140382620
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x1403826b0
-// LocationCleared::Notify   bgslocation.cpp:105
-namespace f4m_1403826c0 {
-struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
-Manager* LocationCleared_QEventSource();
-void BSTEventSource_Notify(Manager* manager, Scratch* scratch);
-
-// Runs the step on the current manager.
-void LocationCleared_Notify()
-{
-    Scratch scratch;
-    BSTEventSource_Notify(LocationCleared_QEventSource(), &scratch);
-}
-}   // namespace f4m_1403826c0
-
 // @f4 0x1403826e0
 // LocationLinked::`anonymous namespace'::QEventSource   bgslocation.cpp:118
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -4039,51 +3958,6 @@ int32_t lambda_b76d3fb3_op_call(ObjectRef** self, const int32_t* value, void* da
 }
 }   // namespace f4m_140383190
 
-// @f4 0x1403834b0
-// <lambda_1f0fef14b63b1a924df53e14ea82f3c2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403834c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_1f0fef14_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403834c0
-
-// @f4 0x140383610
-// <lambda_927fc9ce73b74bee49b4678c3615dd68>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140383620 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_927fc9ce_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140383620
-
-// @f4 0x140383630
-// <lambda_927fc9ce73b74bee49b4678c3615dd68>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140383640 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_927fc9ce(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140383640
-
 // @f4 0x1403836e0
 // <lambda_8bef89a6e378a6097ebd7c215afa58c9>::operator()   bgslocation.h:408
 namespace f4m_1403836f0 {
@@ -4107,30 +3981,6 @@ extern "C" uint32_t lambda_8bef89a6_op_call(FUN_1403836f0_Struct* self, void* sr
     return *self->unk08;
 }
 }   // namespace f4m_1403836f0
-
-// @f4 0x140383740
-// <lambda_66e7241648e9237d87f19aefc8d4d945>::operator()   bgslocation.h:376
-namespace f4m_140383750 {
-extern "C" uint32_t RefTypeFlagCheckCounter_op_call(void* self, void* param);
-
-struct FUN_1403836f0_Struct {
-    void* unk00;
-    uint32_t* unk08;
-    void* unk10;
-};
-
-extern "C" uint32_t lambda_66e72416_op_call(FUN_1403836f0_Struct* self, void* src)
-{
-    uint64_t value = *reinterpret_cast<uint64_t*>(src);
-    uint8_t* dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint64_t*>(dst) = value;
-    dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint32_t*>(dst + 8) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src) + 8);
-    uint32_t result = RefTypeFlagCheckCounter_op_call(self->unk10, self->unk00);
-    *self->unk08 = result;
-    return *self->unk08;
-}
-}   // namespace f4m_140383750
 
 // @f4 0x1403837a0
 // <lambda_04c0e35ea47cff76dd84e247abd5ae5c>::operator()   bgslocation.h:408
@@ -4407,51 +4257,6 @@ ForEachResult_140384980 RefTypeArray_140384980::BSTArray_ForEach_2(const Locatio
 }   // namespace f4m_140384980
 #pragma pop_macro("TESFile_140384980")
 #pragma pop_macro("TESForm_140384980")
-
-// @f4 0x140384a30
-// BSTArray<BSTTuple<BGSLocationRefType *,unsigned int>,BSTArrayHeapAllocator>::ForEach<<lambda_66e7241648e9237d87f19aefc8d4d945> >   bstarray.h:712
-namespace f4m_140384a40 {
-struct Entry {
-    uint64_t first;
-    uint32_t second;
-};
-
-struct EntryArray {
-    Entry* entries;
-    uint32_t pad8;
-    uint32_t padc;
-    uint32_t count;
-};
-
-struct Out {
-    Entry* cur;
-    int* result;
-    void* target;
-};
-
-extern "C" int RefTypeFlagCheckCounter_op_call(void* target, Entry* e);
-
-int BSTArray_ForEach_3(EntryArray* arr, Out* holder)
-{
-    Entry* end = nullptr;
-    Entry* it = nullptr;
-    if (arr->count != 0) {
-        it = arr->entries;
-        end = it + arr->count;
-    }
-    int r = 1;
-    while (it != end) {
-        holder->cur->first = it->first;
-        holder->cur->second = it->second;
-        *holder->result = RefTypeFlagCheckCounter_op_call(holder->target, holder->cur);
-        r = *holder->result;
-        if (r != 1)
-            break;
-        ++it;
-    }
-    return r;
-}
-}   // namespace f4m_140384a40
 
 // @f4 0x140384ac0
 // BSTArray<unsigned int,BSTArrayHeapAllocator>::ForEach<<lambda_6abf1cb53fece6a24bd0583769ccb4ff> >   bstarray.h:712
@@ -5911,72 +5716,6 @@ int BGSLocation_ForEachSpecialRef_3(Container* container, void* context)
 }
 }   // namespace f4m_140385790
 
-// @f4 0x140385870
-// BGSLocation::ForEachSpecialRef<RefTypeFlagCheckCounter>   bgslocation.h:362
-namespace f4m_140385880 {
-struct Item
-{
-    uint64_t first;
-    uint32_t second;
-    uint32_t third;
-    uint32_t fourth;
-};
-
-struct Pair
-{
-    uint64_t first;
-    uint32_t second;
-    uint32_t third;
-};
-
-struct ItemList
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-    Item& operator[](uint32_t index) const { return static_cast<Item*>(allocator.data)[index]; }
-};
-
-struct PairList
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-    Pair* begin() const { return base.size == 0 ? 0 : static_cast<Pair*>(allocator.data); }
-    Pair* end() const { return base.size == 0 ? 0 : static_cast<Pair*>(allocator.data) + base.size; }
-};
-
-struct Container
-{
-    uint8_t gap0[0x80];
-    ItemList items;
-    uint8_t gap1[0x38];
-    PairList pairs;
-};
-
-extern int RefTypeFlagCheckCounter_op_call(void* context, const void* item);
-
-// Passes every element of two lists to a callee, stopping at the first result that is not 1.
-int BGSLocation_ForEachSpecialRef_2(Container* container, void* context)
-{
-    int result = 1;
-    uint32_t count = container->items.base.size;
-    for (uint32_t index = 0; index < count && result == 1; ++index) {
-        Item* entries = static_cast<Item*>(container->items.allocator.data);
-        result = RefTypeFlagCheckCounter_op_call(context, entries + index);
-    }
-    if (result == 1) {
-        Item item = { 0, 0, 0, 0x7fff7fff };
-        for (Pair* pair = container->pairs.begin(), *end = container->pairs.end(); pair != end; ++pair) {
-            item.first = pair->first;
-            item.second = pair->second;
-            result = RefTypeFlagCheckCounter_op_call(context, &item);
-            if (result != 1)
-                break;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140385880
-
 // @f4 0x140385b90
 // TESFile::GetChunkDataStructArrayStream<SpecialRefData>   tesfile.h:665
 namespace f4m_140385ba0 {
@@ -6427,27 +6166,6 @@ void* QueuedPromoteLocationReferencesTask_scalar_deleting_destructor(void* objec
 }
 }   // namespace f4m_140388f60
 
-// @f4 0x140389c50
-// QueuedPromoteLocationReferencesTask::Finish   bgslocation.cpp:1070
-namespace f4m_140389c60 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x78];
-	unsigned __int64 u78;
-};
-
-void QueuedPromoteReferencesTask_Finish();
-void BGSLocation_FinishLoadingLocation(unsigned __int64);
-
-void QueuedPromoteLocationReferencesTask_Finish(Object* apThis)
-{
-	QueuedPromoteReferencesTask_Finish();
-	BGSLocation_FinishLoadingLocation(apThis->u78);
-}
-}   // namespace f4m_140389c60
-
 // @f4 0x14038bfc0
 // QueuedPromoteLocationReferencesTask::Run   bgslocation.cpp:1033
 namespace f4m_14038bfd0 {
@@ -6533,19 +6251,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429cada0
-
-// @f4 0x1429cadb0
-// `dynamic initializer for 'BGSLocation::LocLinkMap''   bgslocation.cpp:67
-namespace f4m_1429cadc0 {
-void destroy_LocLinkMap();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_LocLinkMap()
-{
-    atexit_f(destroy_LocLinkMap);
-}
-}   // namespace f4m_1429cadc0
 
 // @f4 0x1429cadc0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
@@ -6681,54 +6386,6 @@ void init_MetaMapLock()
 }
 }   // namespace f4m_1429caee0
 
-// @f4 0x1429caee0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429caef0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429caef0
-
-// @f4 0x1429caf00
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429caf10 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429caf10
-
-// @f4 0x1429caf20
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429caf30 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429caf30
-
-// @f4 0x1429caf40
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429caf50 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429caf50
-
 // @f4 0x1429caf60
 // `anonymous namespace'::`dynamic initializer for 'sLocationFactory''   bgslocation.cpp:77
 namespace f4m_1429caf70 {
@@ -6765,42 +6422,6 @@ void init_sLocationFactory()
     atexit_f(destroy_sLocationFactory);
 }
 }   // namespace f4m_1429caf70
-
-// @f4 0x1429caf90
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429cafa0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1459d6554;
-extern "C" float DAT_1459d6558;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1459d6554 = v;
-    DAT_1459d6558 = v;
-}
-}   // namespace f4m_1429cafa0
-
-// @f4 0x1429cafc0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429cafd0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1459d6544;
-extern "C" float DAT_1459d6548;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1459d6544 = v;
-    DAT_1459d6548 = v;
-}
-}   // namespace f4m_1429cafd0
 
 // @f4 0x142b68230
 // `dynamic atexit destructor for 'BGSLocation::EnableParentMap''
@@ -6864,16 +6485,6 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_LocLinkMap() { BSTScatterTableBase_dtor(&DAT_1436e8ce8); }
 }   // namespace f4m_142b682c0
-
-// @f4 0x142b682e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b682f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b682f0
 
 // @f4 0x142b682f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

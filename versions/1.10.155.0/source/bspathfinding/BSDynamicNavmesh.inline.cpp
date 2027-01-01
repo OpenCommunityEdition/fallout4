@@ -3,6 +3,9 @@
 class __declspec(dllexport) NavMeshObstacleManager;
 struct __declspec(dllexport) BSNavmeshTriangle;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -12,19 +15,27 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/bsdynamicnavmesh.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bsnavmeshmath.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bsnavmeshvertex.h"
 #include "bspathfinding/bspathingcell.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tes.h"
 #include "shared/misc/gridcell.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
@@ -168,6 +179,7 @@ template unsigned int BSTArray<DynamicNavmesh::BuildThread::InjectedNavmeshRecor
 template unsigned int BSTArray<DynamicNavmesh::NavmeshPartition, BSScrapArrayAllocator>::Add();
 template unsigned int BSTArray<DynamicNavmesh::BuildThread::NavmeshReplacementRecord, BSTArrayHeapAllocator>::Add(DynamicNavmesh::BuildThread::NavmeshReplacementRecord const &);
 template unsigned int BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::Add(DynamicNavmesh::OperationRecord const &);
+template unsigned int BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<DynamicNavmesh::PrecutActivationRecord, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<NavMeshInfo *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<DynamicNavmesh::BuildThread::InjectedNavmeshRecord, BSTArrayHeapAllocator>::AddUninitialized();
@@ -188,9 +200,11 @@ template void BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusive
 template void BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
 template void BSTArray<DynamicNavmesh::NavmeshPartition, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<DynamicNavmesh::PrecutActivationRecord, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *, unsigned short const &, unsigned short const &);
+template struct Emit<bool (BSNavmeshMath::AxisAlignedBoundingBox::*)(const NiPoint3 &) const, &BSNavmeshMath::AxisAlignedBoundingBox::Contains>;
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<unsigned short, unsigned short, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<NavMeshInfo *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -268,5 +282,4 @@ template BSTObjectArena<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCo
 
 #ifdef BETAVERSION
 template bool BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::AppendTo<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>(BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> &) const;
-template unsigned int BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::Add();
 #endif

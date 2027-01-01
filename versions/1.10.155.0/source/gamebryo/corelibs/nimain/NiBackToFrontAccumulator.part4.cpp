@@ -69,18 +69,6 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess
 }
 }   // namespace f4m_141bda710
 
-// @f4 0x141bda7f0
-// NiBackToFrontAccumulator::CopyMembers   nibacktofrontaccumulator.cpp:157
-namespace f4m_141bda800 {
-void NiAccumulator_CopyMembers();
-
-void NiBackToFrontAccumulator_CopyMembers(void)
-{
-    NiAccumulator_CopyMembers();
-    return;
-}
-}   // namespace f4m_141bda800
-
 // @f4 0x141bda860
 // NiBackToFrontAccumulator::CreateObject   nibacktofrontaccumulator.cpp:165
 namespace f4m_141bda870 {
@@ -149,40 +137,6 @@ NiObject* NiBackToFrontAccumulator::CreateObject()
 }
 }   // namespace f4m_141bda870
 
-// @f4 0x141bda930
-// NiBackToFrontAccumulator::NiBackToFrontAccumulator   nibacktofrontaccumulator.cpp:31
-namespace f4m_141bda940 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned int u28;
-	char pad2c[0x4];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned int u48;
-};
-extern void* DAT_142e1b988[];
-void NiAccumulator_ctor(Object* apThis);
-
-Object* NiBackToFrontAccumulator_ctor(Object* apThis)
-{
-	NiAccumulator_ctor(apThis);
-	apThis->pVtable = DAT_142e1b988;
-	apThis->u28 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	return apThis;
-}
-}   // namespace f4m_141bda940
-
 // @f4 0x141bdaa50
 // NiBackToFrontAccumulator::RegisterObjectArray   nibacktofrontaccumulator.cpp:44
 namespace f4m_141bdaa60 {
@@ -241,75 +195,6 @@ void RegisterObjectArray(NiBackToFrontAccumulator* accumulator, NiVisibleArray& 
     }
 }
 }   // namespace f4m_141bdaa60
-
-// @f4 0x141bdad00
-// NiTPointerList<BSGeometry *>::~NiTPointerList<BSGeometry *>
-namespace f4m_141bdad10 {
-struct ListNode
-{
-    ListNode* next;
-    ListNode* previous;
-    void* value;
-};
-
-struct ListAllocator
-{
-    uint32_t count;
-
-    void BSPointerAllocator_Deallocate(ListNode* node);
-};
-
-struct ObjectList
-{
-    ListNode* head;
-    ListNode* tail;
-    ListAllocator allocator;
-
-    void NiTPointerList_dtor();
-};
-
-void ObjectList::NiTPointerList_dtor()
-{
-    ListNode* cursor = head;
-    while (cursor)
-    {
-        ListNode* node = cursor;
-        cursor = cursor->next;
-        node->value = 0;
-        allocator.BSPointerAllocator_Deallocate(node);
-    }
-    allocator.count = 0;
-    head = 0;
-    tail = 0;
-}
-}   // namespace f4m_141bdad10
-
-// @f4 0x141bdadc0
-// NiBackToFrontAccumulator::`scalar deleting destructor'
-namespace f4m_141bdadd0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class NiBackToFrontAccumulator;
-
-void NiBackToFrontAccumulator_dtor(NiBackToFrontAccumulator* object);  // NiBackToFrontAccumulator's destructor
-
-// src: RTTI (slot 0 of NiBackToFrontAccumulator's vtable, .?AVNiBackToFrontAccumulator@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiBackToFrontAccumulator* object, unsigned int flags)
-{
-    NiBackToFrontAccumulator_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141bdadd0
 
 // @f4 0x142af03c0
 // `dynamic initializer for 'NiBackToFrontAccumulator::ms_RTTI''   nibacktofrontaccumulator.cpp:20

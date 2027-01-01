@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSNavmeshSearch.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
@@ -10,6 +12,7 @@
 #include "bspathfinding/astarsearch.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
+#include "bspathfinding/movementdefines.h"
 
 template unsigned int BSTArray<BSFastNavmeshTriHandle, BSScrapArrayAllocator>::Add<BSFastNavmeshTriLocation>(BSFastNavmeshTriLocation);
 template void AllocateSufficient<BSFastNavmeshTriHandle, BSScrapArrayAllocator>(BSTArray<BSFastNavmeshTriHandle, BSScrapArrayAllocator> &, unsigned int);

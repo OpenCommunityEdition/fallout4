@@ -11,29 +11,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141cc1610
-// PArrayPoint::CreateClone   bspsysarrayemitter.cpp:44
-namespace f4m_141cc1620 {
-class PArrayPoint;
-
-PArrayPoint* PArrayPoint_CreateClone(PArrayPoint* self)
-{
-    return self;
-}
-}   // namespace f4m_141cc1620
-
-// @f4 0x141cc1620
-// PArrayPoint::CopyMembers   bspsysarrayemitter.cpp:54
-namespace f4m_141cc1630 {
-void NiExtraData_CopyMembers();
-
-void PArrayPoint_CopyMembers(void)
-{
-    NiExtraData_CopyMembers();
-    return;
-}
-}   // namespace f4m_141cc1630
-
 // @f4 0x141cc1630
 // PArrayPoint::CreateObject   bspsysarrayemitter.cpp:66
 namespace f4m_141cc1640 {
@@ -253,66 +230,6 @@ void BSPSysArrayEmitter::CopyMembers(BSPSysArrayEmitter* apDest, NiCloningProces
     }
 }
 }   // namespace f4m_141cc17b0
-
-// @f4 0x141cc1820
-// BSPSysArrayEmitter::LoadBinary   bspsysarrayemitter.cpp:240
-namespace f4m_141cc1830 {
-void NiPSysVolumeEmitter_LoadBinary();
-
-void BSPSysArrayEmitter_LoadBinary(void)
-{
-    NiPSysVolumeEmitter_LoadBinary();
-    return;
-}
-}   // namespace f4m_141cc1830
-
-// @f4 0x141cc1830
-// BSPSysArrayEmitter::LinkObject   bspsysarrayemitter.cpp:252
-namespace f4m_141cc1840 {
-void NiPSysVolumeEmitter_LinkObject();
-
-void BSPSysArrayEmitter_LinkObject(void)
-{
-    NiPSysVolumeEmitter_LinkObject();
-    return;
-}
-}   // namespace f4m_141cc1840
-
-// @f4 0x141cc1840
-// BSPSysArrayEmitter::RegisterStreamables   bspsysarrayemitter.cpp:276
-namespace f4m_141cc1850 {
-void NiPSysVolumeEmitter_RegisterStreamables();
-
-void BSPSysArrayEmitter_RegisterStreamables(void)
-{
-    NiPSysVolumeEmitter_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cc1850
-
-// @f4 0x141cc1850
-// BSPSysArrayEmitter::SaveBinary   bspsysarrayemitter.cpp:285
-namespace f4m_141cc1860 {
-void NiPSysVolumeEmitter_SaveBinary();
-
-void BSPSysArrayEmitter_SaveBinary(void)
-{
-    NiPSysVolumeEmitter_SaveBinary();
-    return;
-}
-}   // namespace f4m_141cc1860
-
-// @f4 0x141cc1860
-// BSPSysArrayEmitter::IsEqual   bspsysarrayemitter.cpp:297
-namespace f4m_141cc1870 {
-void NiPSysVolumeEmitter_IsEqual();
-
-void BSPSysArrayEmitter_IsEqual(void)
-{
-    NiPSysVolumeEmitter_IsEqual();
-    return;
-}
-}   // namespace f4m_141cc1870
 
 // @f4 0x141cc1870
 // BSPSysArrayEmitter::CreateObject   bspsysarrayemitter.cpp:230
@@ -642,61 +559,6 @@ void BSPSysArrayEmitter_ClearAll(ItemArray_141cc1e40* array)
 }
 }   // namespace f4m_141cc1e40
 
-// @f4 0x141cc1ea0
-// BSPSysArrayEmitter::BSPSysArrayEmitter   bspsysarrayemitter.cpp:102
-namespace f4m_141cc1eb0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x70];
-	volatile unsigned int u78;
-	char pad7c[0x4];
-	void** pVtable80;
-	volatile unsigned __int64 u88;
-	volatile unsigned int u90;
-	volatile unsigned int u94;
-};
-void NiPSysVolumeEmitter_ctor(Object* apThis);
-extern void* DAT_142e2fed8[];
-extern void* DAT_142e2fec0[];
-
-Object* BSPSysArrayEmitter_ctor(Object* apThis)
-{
-	NiPSysVolumeEmitter_ctor(apThis);
-	apThis->u78 = 2;
-	apThis->pVtable = DAT_142e2fed8;
-	apThis->u90 = 0;
-	apThis->pVtable80 = DAT_142e2fec0;
-	apThis->u94 = 0x10000;
-	apThis->u88 = 0;
-	return apThis;
-}
-}   // namespace f4m_141cc1eb0
-
-// @f4 0x141cc1f00
-// BSPSysArrayEmitter::ComputeVolumeInitialPositionAndVelocity   bspsysarrayemitter.cpp:114
-namespace f4m_141cc1f10 {
-void BSPSysArrayEmitter_GetAPoint(void*, void*, void*, void*);
-
-void BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    BSPSysArrayEmitter_GetAPoint(apArg1, apArg3, apArg4, apArg4);
-}
-}   // namespace f4m_141cc1f10
-
-// @f4 0x141cc1f20
-// BSPSysArrayEmitter::PostLinkObject   bspsysarrayemitter.cpp:260
-namespace f4m_141cc1f30 {
-void NiObject_PostLinkObject(void*, void*);
-void BSPSysArrayEmitter_SetupArray(void*, void*);
-
-void BSPSysArrayEmitter_PostLinkObject(void* apArg1, void* apArg2)
-{
-    BSPSysArrayEmitter_SetupArray(apArg1, apArg2);
-    NiObject_PostLinkObject(apArg1, apArg2);
-}
-}   // namespace f4m_141cc1f30
-
 // @f4 0x141cc1f50
 // BSPSysArrayEmitter::SetObjectPointers   bspsysarrayemitter.cpp:431
 namespace f4m_141cc1f60 {
@@ -773,83 +635,6 @@ void BSPSysArrayEmitter_GetAPoint(CoverPath* self, float* out, void* arg3)
     }
 }
 }   // namespace f4m_141cc1fc0
-
-// @f4 0x141cc22b0
-// CreateNS_BSPSysArrayEmitter::Create   bspsysarrayemitter.cpp:233
-namespace f4m_141cc22c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPSysArrayEmitter_CreateObject();
-
-void CreateNS_BSPSysArrayEmitter_Create(void)
-{
-    BSPSysArrayEmitter_CreateObject();
-    return;
-}
-}   // namespace f4m_141cc22c0
-
-// @f4 0x141cc2500
-// BSPSysArrayEmitter::`scalar deleting destructor'
-namespace f4m_141cc2510 {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t      DAT_1438cce00; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-class NiAVObject;
-template <class T> class NiPointer;
-template <class T> class NiTMallocInterface;
-
-void NiFree_f(void* block) throw(); // NiFree
-
-// src: RTTI
-template <class T, class Alloc>
-class NiTArray
-{
-public:
-    virtual ~NiTArray() { NiFree_f(base); }
-
-    T* base; // 0x08
-};
-
-class BSPSysArrayEmitter;
-void NiPSysModifier_dtor(BSPSysArrayEmitter* emitter) throw(); // base class destructor (NiPSysEmitter)
-
-// src: RTTI
-class BSPSysArrayEmitter
-{
-public:
-    BSPSysArrayEmitter* BSPSysArrayEmitter_scalar_deleting_destructor(uint32_t flags);
-
-    uint8_t                                                                     unk00[0x80];
-    NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > > objects; // 0x80
-};
-
-// Virtual slot 0, the scalar deleting destructor: frees the object array, destroys the base part and frees the
-// block when asked.
-BSPSysArrayEmitter* BSPSysArrayEmitter::BSPSysArrayEmitter_scalar_deleting_destructor(uint32_t flags)
-{
-    objects.NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > >::~NiTArray();
-    NiPSysModifier_dtor(this);
-    if (flags & 1)
-    {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
-    }
-    return this;
-}
-}   // namespace f4m_141cc2510
 
 // @f4 0x142af48e0
 // `dynamic initializer for 'PArrayPoint::TagS''   bspsysarrayemitter.cpp:34

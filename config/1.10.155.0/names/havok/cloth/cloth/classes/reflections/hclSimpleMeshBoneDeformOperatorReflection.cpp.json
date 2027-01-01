@@ -1,19 +1,13 @@
 {
 "2": {
-"??1hclSimpleMeshBoneDeformOperator@f4m_141e00ea0@@UEAA@XZ": "??1hclSimpleMeshBoneDeformOperator@@UEAA@XZ",
 "??_7hclOperator@f4m_141e00d40@@6B@": "??_7hclOperator@@6B@",
 "??_7hclOperator@f4m_141e00d90@@6B@": "??_7hclOperator@@6B@",
-"??_7hclOperator@f4m_141e00ea0@@6B@": "??_7hclOperator@@6B@",
 "??_7hclSimpleMeshBoneDeformOperator@f4m_141e00d40@@6B@": "??_7hclSimpleMeshBoneDeformOperator@@6B@",
 "??_7hclSimpleMeshBoneDeformOperator@f4m_141e00d90@@6B@": "??_7hclSimpleMeshBoneDeformOperator@@6B@",
-"??_7hclSimpleMeshBoneDeformOperator@f4m_141e00ea0@@6B@": "??_7hclSimpleMeshBoneDeformOperator@@6B@",
-"??_7hkBaseObject@f4m_141e00ea0@@6B@": "??_7hkBaseObject@@6B@",
 "?finishLoadedObjecthclSimpleMeshBoneDeformOperator_f@f4m_141e00d40@@YAXPEAXI@Z": "finishLoadedObjecthclSimpleMeshBoneDeformOperator",
 "?getVtablehclSimpleMeshBoneDeformOperator_f@f4m_141e00d90@@YAPEBXXZ": "getVtablehclSimpleMeshBoneDeformOperator",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e00ea0@@3UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkStringPtr_ctor@NameString_141e00d40@f4m_141e00d40@@QEAAXI@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkStringPtr_ctor@NameString_141e00d90@f4m_141e00d90@@QEAAXI@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkStringPtr_dtor@BaseMember@f4m_141e00ea0@@QEAAXXZ": "??1hkStringPtr@@QEAA@XZ"
+"?hkStringPtr_ctor@NameString_141e00d90@f4m_141e00d90@@QEAAXI@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
 },
 "3": {
 "??0hclSimpleMeshBoneDeformOperator@f4m_141e00df0@@QEAA@XZ": "??0hclSimpleMeshBoneDeformOperator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",

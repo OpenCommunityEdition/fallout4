@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkcdShape;
 
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/geometry/collide/shapes/hkcdshape.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

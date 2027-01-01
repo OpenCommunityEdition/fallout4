@@ -35,23 +35,6 @@ TESDescription::TESDescription() {
 }
 }   // namespace f4m_14014fa00
 
-// @f4 0x14014fa30
-// TESDescription::InitializeDataComponent   tesdescription.cpp:79
-namespace f4m_14014fa40 {
-// AlchemyItem virtual slot 2 (RTTI). The form keeps its source-file list at
-// offset 0x08 (the pointer TESForm::GetFile walks); this override detaches the
-// form from that list by clearing the pointer.
-struct Self14014fa40 {
-    void* vtable;
-    void* fileList;
-};
-
-void TESDescription_InitializeDataComponent(Self14014fa40* self)
-{
-    memset(&self->fileList, 0, sizeof(self->fileList));
-}
-}   // namespace f4m_14014fa40
-
 // @f4 0x14014fae0
 // TESDescription::GetDescription   tesdescription.cpp:164
 namespace f4m_14014faf0 {
@@ -160,53 +143,6 @@ void TESDescription_GetDescriptionFormatted(__int64 a0, __int64 a1, __int64 a2, 
     return;
 }
 }   // namespace f4m_14014fb50
-
-// @f4 0x14014fe50
-// <lambda_8b1b16eb610fa7351843bef3449aa913>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14014fe60 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8b1b16eb_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14014fe60
-
-// @f4 0x14014fee0
-// <lambda_3e6a09c24464eacdfe46f1bbded9089a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14014fef0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_3e6a09c2_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14014fef0
-
-// @f4 0x14014ff00
-// <lambda_3e6a09c24464eacdfe46f1bbded9089a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14014ff10 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_3e6a09c2(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14014ff10
 
 // @f4 0x14014ff30
 // ReplaceTagsWithText<`anonymous namespace'::DescriptionReplaceTagsFunc>   globalfunc.h:166
@@ -352,52 +288,3 @@ void DescriptionReplaceTagsFunc_dtor(void* apArg1)
     }
 }
 }   // namespace f4m_140150290
-
-// @f4 0x1401502f0
-// `anonymous namespace'::DescriptionReplaceTagsFunc::operator()   tesdescription.cpp:45
-namespace f4m_140150300 {
-// A string built from three pieces; its storage lives in the object itself.
-class BSString {
-public:
-    const char* value;      // 0x00
-    uint32_t unk08;         // 0x08
-    uint32_t unk0c;         // 0x0c
-    const char* prefix;     // 0x10
-    const char* suffix;     // 0x18
-};
-
-void BSStringT_Set(void* dst, const char* text, uint32_t arg);
-int FormatBSString(BSString* target, const char* format, ...);
-extern "C" const char DAT_142c4bb83[];
-
-// Rebuild the name from its stored prefix/suffix around the supplied text,
-// then hand back the resulting string or the empty fallback.
-const char* DescriptionReplaceTagsFunc_op_call(BSString* self, const char* text)
-{
-    const char* fallback = DAT_142c4bb83;
-    BSStringT_Set(self, fallback, 0);
-    FormatBSString(self, "%s%s%s", self->prefix, text, self->suffix);
-    return self->value ? self->value : fallback;
-}
-}   // namespace f4m_140150300
-
-// @f4 0x1429abd90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429abda0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429abda0
-
-// @f4 0x142b57b70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57b80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b57b80

@@ -6,6 +6,8 @@ class __declspec(dllexport) hknpDefaultExternMeshShapeGeometry;
 #endif
 
 #include "havok/common/base/types/geometry/hkgeometry.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
 #include "havok/physics/physics/collide/shape/composite/mesh/extern/hknpdefaultexternmeshshapegeometry.h"

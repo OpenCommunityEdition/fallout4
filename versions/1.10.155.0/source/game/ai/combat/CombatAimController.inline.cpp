@@ -1,13 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatAimController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) CombatTargetPtr;
 class __declspec(dllexport) CombatAimController;
+class __declspec(dllexport) CombatAimControllerBase;
 class __declspec(dllexport) CombatDisableAimController;
 class __declspec(dllexport) CombatMatchTargetAimController;
 class __declspec(dllexport) CombatMeleeAimController;
 class __declspec(dllexport) CombatProjectileAimController;
 class __declspec(dllexport) CombatProjectileDebugData;
 class __declspec(dllexport) CombatTrackTargetAimController;
+class __declspec(dllexport) CombatTargetPtr;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) CombatState;
@@ -17,12 +18,21 @@ class __declspec(dllexport) AITimeStamp;
 class __declspec(dllexport) AITimer;
 #endif
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/actor.h"
@@ -40,6 +50,7 @@ class __declspec(dllexport) AITimer;
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/magic/magicitem.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
@@ -49,9 +60,17 @@ class __declspec(dllexport) AITimer;
 #include "bscore/bstscattertable.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combatdebugmanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handletypes.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BGSObjectInstance::operator MagicItem *() const;
 template float CombatUtilities::CalculateDistance<TESObjectREFR *, NiPoint3>(TESObjectREFR *const &, NiPoint3 const &);
@@ -139,8 +158,13 @@ template void BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeap
 template void BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template CombatObjectBase * BSTDerivedCreator<CombatAimController, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>::Create() const;
 template CombatObjectBase * BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>::Create() const;
 template CombatObjectBase * BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>::Create() const;
 template void BSTDerivedCreator<CombatAimController, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
@@ -150,6 +174,7 @@ template void BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>::De
 template void BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<CombatHandlePtrProxy<Actor> (CombatAimController::*)() const, &CombatAimController::GetAttacker>;
 template bool BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::begin();

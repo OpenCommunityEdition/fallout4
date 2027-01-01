@@ -117,17 +117,6 @@ bool TaskQueueInterface::ProcessQueues(float afBudgetMS, unsigned int auiMaxIter
 }
 }   // namespace f4m_140d57fa0
 
-// @f4 0x140d58130
-// TaskQueueInterface::FlushQueues   taskqueueinterface.cpp:253
-namespace f4m_140d58140 {
-void TaskQueueInterface_ProcessQueues(void*, float, int);
-
-void TaskQueueInterface_FlushQueues(void* apArg1)
-{
-    TaskQueueInterface_ProcessQueues(apArg1, 2e+03f, 0x80);
-}
-}   // namespace f4m_140d58140
-
 // @f4 0x140d58150
 // TaskQueueInterface::ForceFlushQueues   taskqueueinterface.cpp:263
 namespace f4m_140d58160 {
@@ -6730,20 +6719,6 @@ uint32_t lambda_046e47ec_op_call(char* arg0, char* arg1)
 }
 }   // namespace f4m_140d63b60
 
-// @f4 0x140d63c20
-// <lambda_ba0c422bf65234d624b1d3260dff59dd>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d63c30 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_ba0c422b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d63c30
-
 // @f4 0x140d63ca0
 // <lambda_654ee7f88ae4c6a5db3eb0c41ee24951>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d63cb0 {
@@ -6757,47 +6732,6 @@ bool lambda_654ee7f8_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140d63cb0
-
-// @f4 0x140d63da0
-// <lambda_ab6930e99ee3f8aeba550cd5c8fb8d21>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d63db0 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_ab6930e9_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d63db0
-
-// @f4 0x140d63f20
-// <lambda_9e5c1624e5ecde0f8a6ab8086b653a60>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d63f30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_9e5c1624_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140d63f30
-
-// @f4 0x140d63f40
-// <lambda_9e5c1624e5ecde0f8a6ab8086b653a60>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d63f50 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_9e5c1624(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140d63f50
 
 // @f4 0x140d63f70
 // <lambda_38709a488e21c0c99071e2390539f5b1>::operator()   bsqueuedresourcecollection.h:251
@@ -6826,33 +6760,6 @@ bool lambda_38709a48_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140d63f80
-
-// @f4 0x140d64070
-// <lambda_139e19a02db2654dc8951bc295c11e96>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d64080 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_139e19a0_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140d64080
-
-// @f4 0x140d64090
-// <lambda_139e19a02db2654dc8951bc295c11e96>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d640a0 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* apManager, void* apArg);
-
-bool lambda_139e19a0(void* apArg)
-{
-	BSResource_EntryDB_Force_3(DAT_1458cf070, apArg);
-	return true;
-}
-}   // namespace f4m_140d640a0
 
 // @f4 0x140d641d0
 // BSTSetBase<BSTSetTraits<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy,BSTScatterTableHeapAllocator> >::ForEach<<lambda_68e8c22766065a9d7732705e38264945> >   bstset.h:102
@@ -6981,172 +6888,6 @@ void BSTScatterTableBase_ForEachImpl(NiNodeSetTable* set, const SetForEachConstS
     }
 }
 }   // namespace f4m_140d644e0
-
-// @f4 0x140d645c0
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:342
-namespace f4m_140d645d0 {
-struct NiNode
-{
-    void** vtable;
-    long refCount;
-};
-
-struct NiPointer
-{
-    NiNode* ptr;
-};
-
-struct BSTScatterTableEntry
-{
-    NiPointer key;
-    BSTScatterTableEntry* next;
-    NiPointer value;
-};
-
-struct BSTScatterTableKernel
-{
-    uint8_t pad0[0x4];
-    uint32_t uiSize;
-    uint8_t pad8[0x8];
-    BSTScatterTableEntry* pTerminator;
-
-    bool GetAt(const BSTScatterTableEntry* apTable, uint32_t auiHashValue, const NiPointer& aKey, NiPointer& aValue) const;
-};
-
-bool BSTScatterTableKernel::GetAt(const BSTScatterTableEntry* apTable, uint32_t auiHashValue, const NiPointer& aKey, NiPointer& aValue) const
-{
-    BSTScatterTableEntry* found = 0;
-    if (apTable)
-    {
-        BSTScatterTableEntry* entry = (BSTScatterTableEntry*)((uint8_t*)apTable + ((uint64_t)(uiSize - 1) & (uint64_t)auiHashValue) * 16);
-        if (entry)
-        {
-            if (entry->next)
-            {
-                NiNode* keyNode = aKey.ptr;
-                do
-                {
-                    if (entry->key.ptr == keyNode)
-                    {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != pTerminator);
-            }
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-    {
-        NiNode* oldValue = aValue.ptr;
-        NiNode* newValue = found->key.ptr;
-        if (oldValue != newValue)
-        {
-            if (newValue)
-            {
-                _InterlockedIncrement(&newValue->refCount);
-            }
-            aValue.ptr = newValue;
-            if (oldValue)
-            {
-                if (_InterlockedDecrement(&oldValue->refCount) == 0)
-                {
-                    void** vtable = oldValue->vtable;
-                    void (*destroy)(NiNode*) = (void (*)(NiNode*))vtable[1];
-                    destroy(oldValue);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140d645d0
-
-// @f4 0x140d64650
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:962
-namespace f4m_140d64660 {
-// A reference-counted scene-graph object: the vtable pointer first, the reference count at 0x08.
-// src: CommonLibF4
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long refCount;
-};
-
-// src: CommonLibF4
-class NiNode : public NiRefObject {
-};
-
-// Owning pointer to a node.
-struct NiPointer {
-	NiNode* m_pObject;
-};
-
-// One slot of the node hash set: the item (for a set the key is the value) and its chain link.
-// src: PDB 1.10.155
-struct NiNodeSetEntry {
-	NiPointer Item;
-	NiNodeSetEntry* pNext;
-};
-
-// Header of the node hash set's scatter table.
-// src: PDB 1.10.155
-struct NiNodeSetTable {
-	uint32_t unusedHeader0;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	uint64_t unusedHeader10;
-	uint64_t unusedHeader18;
-	NiNodeSetEntry* pTable;
-};
-
-extern "C" {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);        // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* cbuffer, void* block, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
-}
-
-// BSTScatterTableBase<...NiNode...>::KillTable: visits every used slot through the functor, releases the
-// node each slot holds and, when asked, returns the storage to the memory manager.
-// src: PC_PDB_2019 0x140d64660
-void BSTScatterTableBase_KillTable(NiNodeSetTable* aTable, void (&aFunctor)(const NiPointer&, const NiPointer&), bool abFreeMemory)
-{
-	NiNodeSetEntry* entry = aTable->pTable;
-	if (entry != nullptr) {
-		for (uint32_t i = aTable->uiSize; i != 0; ++entry) {
-			--i;
-			if (entry->pNext != nullptr) {
-				aFunctor(entry->Item, entry->Item);
-				NiNode* object = entry->Item.m_pObject;
-				entry->pNext = nullptr;
-				if (object != nullptr) {
-					uint32_t newRefCount = _InterlockedDecrement(&object->refCount);
-					if (newRefCount == 0)
-						object->DeleteThis();
-				}
-			}
-		}
-		if (abFreeMemory) {
-			NiNodeSetEntry* entries = aTable->pTable;
-			if (DAT_1438cce00 != 2)
-				MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-			MemoryManager_Deallocate(DAT_1438cc980, entries, false);
-			aTable->uiSize = 0;
-			aTable->pTable = nullptr;
-		}
-	} else {
-		aTable->uiSize = 0;
-	}
-	aTable->uiFree = aTable->uiSize;
-	aTable->uiLastFree = aTable->uiSize;
-}
-}   // namespace f4m_140d64660
 
 // @f4 0x140d64720
 // BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:438
@@ -7598,193 +7339,6 @@ int BSVisit_TraverseScenegraphAVObjects_4(NiAVObject* object, SceneVisitor& visi
 }
 }   // namespace f4m_140d64b00
 
-// @f4 0x140d64bd0
-// BSTScatterTable<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy,BSTScatterTableHeapAllocator,8>::BSTScatterTable<NiPointer<NiNode>,NiPointer<NiNode>   bstscattertable.h:1593
-namespace f4m_140d64be0 {
-void BSTScatterTableBase_ctor(void* apThis);
-
-void* BSTScatterTable_ctor(void* apThis)
-{
-	BSTScatterTableBase_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_140d64be0
-
-// @f4 0x140d64bf0
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:1012
-namespace f4m_140d64c00 {
-struct HashEntry
-{
-    uint64_t key;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-    uint64_t field_18;
-    HashEntry* entries;
-};
-
-extern char DAT_143790670;
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* heap, int* state);
-extern void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
-// Initializes an empty scatter table with its capacity rounded up to a power of two and every entry marked free.
-HashTable* BSTScatterTableBase_ctor(HashTable* table, uint32_t count)
-{
-    uint32_t capacity;
-    if (count != 0) {
-        capacity = 1;
-        int bits = 31;
-        while (capacity < count) {
-            if (bits-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->capacity = capacity;
-    table->freeCount = capacity;
-    table->freeCursor = capacity;
-    table->chainEnd = reinterpret_cast<HashEntry*>(&DAT_143790670);
-    HashEntry* entries;
-    if (count != 0) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        entries = static_cast<HashEntry*>(MemoryManager_Allocate(&DAT_1438cc980, size_t(capacity) << 4, 0, false));
-    } else {
-        entries = 0;
-    }
-    table->entries = entries;
-    if (count != 0 && entries && table->capacity) {
-        uint32_t remaining = table->capacity;
-        for (HashEntry* entry = entries; remaining; --remaining, ++entry)
-            entry->next = 0;
-    }
-    return table;
-}
-}   // namespace f4m_140d64c00
-
-// @f4 0x140d64d50
-// BSTSet<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy>::BSTSet<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy>   bstset.h:192
-namespace f4m_140d64d60 {
-void BSTScatterTableBase_ctor(void*);
-
-void* BSTSet_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor(ptr);
-    return apArg1;
-}
-}   // namespace f4m_140d64d60
-
-// @f4 0x140d64d70
-// BSTSetBase<BSTSetTraits<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy,BSTScatterTableHeapAllocator> >::BSTSetBase<BSTSetTraits<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPoli   bstset.h:60
-namespace f4m_140d64d80 {
-void BSTScatterTableBase_ctor(void*);
-
-void* BSTSetBase_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor(ptr);
-    return apArg1;
-}
-}   // namespace f4m_140d64d80
-
-// @f4 0x140d64e30
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:1024
-namespace f4m_140d64e40 {
-struct Object3
-{
-    virtual void vf0();
-    virtual void* vf1();
-    int m8;
-};
-
-struct Object2
-{
-    Object3* m0;
-    void* m8;
-};
-
-struct Object
-{
-    uint8_t pad0[0x4];
-    int m4;
-    uint8_t pad8[0x4];
-    int mc;
-    uint8_t pad10[0x10];
-    void* m20;
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSTScatterTableKernel_NoOpFunctor(void*, void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-
-void BSTScatterTableBase_dtor(Object* apArg1)
-{
-    Object2* pTable = (Object2*)apArg1->m20;
-    void* zero = nullptr;
-    if (pTable != nullptr)
-    {
-        uint32_t count = (uint32_t)apArg1->m4;
-        if (count != 0)
-        {
-            do
-            {
-                --count;
-                if (pTable->m8 != zero)
-                {
-                    BSTScatterTableKernel_NoOpFunctor(pTable, pTable);
-                    Object3* value = pTable->m0;
-                    pTable->m8 = zero;
-                    if (value != nullptr)
-                    {
-                        long refCount = _InterlockedDecrement((long*)&value->m8);
-                        if (refCount == 0)
-                        {
-                            value->vf1();
-                        }
-                    }
-                }
-                pTable = (Object2*)((uint8_t*)pTable + 0x10);
-            } while (count != 0);
-        }
-        Object2* block = (Object2*)apArg1->m20;
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, block, 0);
-        *(void**)((uint8_t*)apArg1 + 4) = zero;
-        apArg1->m20 = zero;
-        apArg1->mc = 0;
-        return;
-    }
-    *(void**)((uint8_t*)apArg1 + 4) = zero;
-    apArg1->mc = 0;
-}
-}   // namespace f4m_140d64e40
-
-// @f4 0x140d64f30
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:753
-namespace f4m_140d64f40 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_dtor()
-{
-}
-}   // namespace f4m_140d64f40
-
 // @f4 0x140d64f40
 // BSTSet<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy>::~BSTSet<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy>
 namespace f4m_140d64f50 {
@@ -7804,34 +7358,6 @@ void BSTSet_dtor(Object* apArg1)
 }
 }   // namespace f4m_140d64f50
 
-// @f4 0x140d64f50
-// BSTSetBase<BSTSetTraits<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy,BSTScatterTableHeapAllocator> >::~BSTSetBase<BSTSetTraits<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPol   bstset.h:62
-namespace f4m_140d64f60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_dtor(void*);
-
-void BSTSetBase_dtor(Object* apArg1)
-{
-    BSTScatterTableBase_dtor(&apArg1->m8);
-}
-}   // namespace f4m_140d64f60
-
-// @f4 0x140d64f80
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:807
-namespace f4m_140d64f90 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableBase_ConstIterator_dtor()
-{
-}
-}   // namespace f4m_140d64f90
-
 // @f4 0x140d65010
 // BSTSetBase<BSTSetTraits<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_68e8c22766065a9d7732705e38264945> >::operator()   bstset.h:155
 namespace f4m_140d65020 {
@@ -7847,45 +7373,6 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_op_call(char* arg0, char* arg1)
     return 1;
 }
 }   // namespace f4m_140d65020
-
-// @f4 0x140d65030
-// BSTScatterTableEntry<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy>::`scalar deleting destructor'
-namespace f4m_140d65040 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-
-struct Object
-{
-	NiRefObject* p0;
-	unsigned __int64 u8;
-};
-
-
-Object* BSTScatterTableEntry_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->u8 = 0;
-	if (NiRefObject* p0 = apThis->p0)
-	{
-		if (_InterlockedDecrement(&p0->m_uiRefCount) == 0)
-			p0->DeleteThis();
-	}
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140d65040
 
 // @f4 0x140d650a0
 // HitData::`scalar deleting destructor'
@@ -8050,67 +7537,6 @@ bool BSTSetBase_GetIsElement(PointerMap_140d65420* map, const uint64_t* key)
 }
 }   // namespace f4m_140d65420
 
-// @f4 0x140d65490
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:236
-namespace f4m_140d654a0 {
-struct HashEntry_140d654a0
-{
-    uint64_t value;     // 00
-    HashEntry_140d654a0* next;    // 08
-};
-
-struct HashTable_140d654a0
-{
-    uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry_140d654a0* BSTScatterTableKernel_GetNewEntry(HashTable_140d654a0* table, HashEntry_140d654a0* entries)
-{
-    HashEntry_140d654a0* result = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
-        do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry_140d654a0* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
-            }
-        } while (result == 0);
-        --table->freeCount;
-    }
-    return result;
-}
-}   // namespace f4m_140d654a0
-
-// @f4 0x140d654e0
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:171
-namespace f4m_140d654f0 {
-// BSTScatterTableKernel_GetOccupied: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry_140d654f0 {
-    uint64_t unk00;  // 00
-    void*    value;  // 08
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty_140d654f0(const Entry_140d654f0* a_it, const Entry_140d654f0* a_end)
-{
-    return a_it < a_end && a_it->value == 0;
-}
-
-Entry_140d654f0* BSTScatterTableKernel_GetOccupied(Entry_140d654f0* a_begin, Entry_140d654f0* a_end)
-{
-    while (IsEmpty_140d654f0(a_begin, a_end)) {
-        ++a_begin;
-    }
-    return a_begin;
-}
-}   // namespace f4m_140d654f0
-
 // @f4 0x140d65510
 // `anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >::Hash   taskqueueinterface.cpp:140
 namespace f4m_140d65520 {
@@ -8119,89 +7545,6 @@ uint64_t ShiftRightQwordAt0By4(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[0]) >> 0x4;
 }
 }   // namespace f4m_140d65520
-
-// @f4 0x140d65520
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:217
-namespace f4m_140d65530 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry(void* rcx, uint64_t rdx, uint32_t r8)
-{
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-    uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
-    result <<= 4;
-    result += rdx;
-
-    return result;
-}
-}   // namespace f4m_140d65530
-
-// @f4 0x140d65540
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:215
-namespace f4m_140d65550 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_2(void* rcx, uint64_t rdx, uint32_t r8)
-{
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-    uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
-    result <<= 4;
-    result += rdx;
-
-    return result;
-}
-}   // namespace f4m_140d65550
-
-// @f4 0x140d65560
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:213
-namespace f4m_140d65570 {
-class DecrementAndMask {
-public:
-    uint32_t BSTScatterTableKernel_HashToIndex(uint32_t mask) const;
-
-    uint32_t value;
-    uint32_t count;
-};
-
-uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex(uint32_t mask) const
-{
-    return (count - 1) & mask;
-}
-}   // namespace f4m_140d65570
-
-// @f4 0x140d65570
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:701
-namespace f4m_140d65580 {
-// One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
-struct ScatterTableSlot16
-{
-    void* value;
-    ScatterTableSlot16* next;
-};
-
-struct ScatterTableHeader
-{
-    unsigned int pad00;
-    unsigned int capacity;
-};
-
-// src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots_140d65580(ScatterTableHeader* table, ScatterTableSlot16* slots)
-{
-    if (slots)
-    {
-        for (unsigned int i = table->capacity; i != 0; --i, ++slots)
-            slots->next = 0;
-    }
-}
-}   // namespace f4m_140d65580
-
-// @f4 0x140d65590
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:148
-namespace f4m_140d655a0 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor()
-{
-}
-}   // namespace f4m_140d655a0
 
 // @f4 0x140d655a0
 // BSPackedTaskQueue::Process   bspackedtaskqueue.h:161
@@ -8405,25 +7748,6 @@ void BSTScatterTableBase_SetAtImpl_2(int64_t argument1,uint64_t *argument2,uint6
 }
 }   // namespace f4m_140d65970
 
-// @f4 0x140d65a40
-// `anonymous namespace'::FilterBipedPartOnAdd::ShouldAddToWorld   taskqueueinterface.cpp:2750
-namespace f4m_140d65a50 {
-char* bhkNPCollisionObject_GetCollisionFilterInfo(char*, uint64_t*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FilterBipedPartOnAdd_ShouldAddToWorld(char* arg0, char* arg1)
-{
-    uint64_t out1;
-    char* result1 = bhkNPCollisionObject_GetCollisionFilterInfo(arg1, &out1);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(result1);
-    uint32_t value3 = value2 >> 8;
-    uint32_t value4 = value3 & 0x1f;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    bool value6 = value4 != value5;
-    return value6;
-}
-}   // namespace f4m_140d65a50
-
 // @f4 0x142aa3da0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142aa3db0 {
@@ -8458,32 +7782,6 @@ void init_Identity()
     DAT_1458d0830 = 0;
 }
 }   // namespace f4m_142aa3db0
-
-// @f4 0x142aa3e20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142aa3e30 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142aa3e30
-
-// @f4 0x142aa3e30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142aa3e40 {
-void destroy_MaxKeyValue_5();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142aa3e40
 
 // @f4 0x142aa3e40
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -8605,83 +7903,6 @@ void InitForcedDeferredCellNodes()
     atexit_f(destroy_ForcedDeferredCellNodes);
 }
 }   // namespace f4m_142aa3ef0
-
-// @f4 0x142aa3f80
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aa3f90 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa3f90
-
-// @f4 0x142aa3fc0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aa3fd0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa3fd0
-
-// @f4 0x142aa4020
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aa4030 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ac6544;
-extern float DAT_145ac6548;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ac6544 = fBS2HkScaleSC_f;
-	DAT_145ac6548 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aa4030
-
-// @f4 0x142aa4050
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aa4060 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ac6534;
-extern float DAT_145ac6538;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ac6534 = fHk2BSScaleSC;
-	DAT_145ac6538 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa4060
-
-// @f4 0x142bdc770
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142bdc780 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bdc780
-
-// @f4 0x142bdc780
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bdc790 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bdc790
 
 // @f4 0x142bdc790
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

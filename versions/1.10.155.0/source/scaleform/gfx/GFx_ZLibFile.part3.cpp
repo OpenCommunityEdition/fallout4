@@ -306,16 +306,6 @@ extern "C" int32_t GFx_ZLibFile_BytesAvailable(Cls_1423ffe50* self)
 }
 }   // namespace f4m_1423ffe50
 
-// @f4 0x1423ffea0
-// Scaleform::GFx::ZLibFile::ChangeSize   gfx_zlibfile.cpp:557
-namespace f4m_1423ffeb0 {
-// Always false (a trivial override).
-bool GFx_ZLibFile_ChangeSize()
-{
-    return false;
-}
-}   // namespace f4m_1423ffeb0
-
 // @f4 0x1423ffeb0
 // Scaleform::GFx::ZLibFile::Close   gfx_zlibfile.cpp:571
 namespace f4m_1423ffec0 {
@@ -365,61 +355,6 @@ extern "C" bool GFx_ZLibFile_Close(Cls_1423ffec0* self)
     return esi == 0;
 }
 }   // namespace f4m_1423ffec0
-
-// @f4 0x1423fff60
-// Scaleform::GFx::ZLibFile::CopyFromStream   gfx_zlibfile.cpp:563
-namespace f4m_1423fff70 {
-// Returns zero.
-int GFx_ZLibFile_CopyFromStream() { return 0; }
-}   // namespace f4m_1423fff70
-
-// @f4 0x1423fff70
-// Scaleform::GFx::ZLibFile::Flush   gfx_zlibfile.cpp:506
-namespace f4m_1423fff80 {
-// Always true (a trivial override).
-bool GFx_ZLibFile_Flush()
-{
-    return true;
-}
-}   // namespace f4m_1423fff80
-
-// @f4 0x1423fff80
-// Scaleform::GFx::ZLibFile::GetErrorCode   gfx_zlibfile.cpp:464
-namespace f4m_1423fff90 {
-struct Obj {
-    char m_pad_0x0[0x10];
-    char* m_value;
-};
-
-int GFx_ZLibFile_GetErrorCode(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x6c) : 0; }
-}   // namespace f4m_1423fff90
-
-// @f4 0x1423fff90
-// Scaleform::GFx::ZLibFile::GetFilePath   gfx_zlibfile.cpp:424
-namespace f4m_1423fffa0 {
-class FUN_1423fffa0_Object
-{
-public:
-    virtual void  Unk00();
-    virtual void* Get(); // 0x08
-};
-
-// Reasoned: Get of the object behind the handle at 0x10, or NULL.
-struct FUN_1423fffa0_Owner
-{
-    void* GFx_ZLibFile_GetFilePath();
-
-    uint8_t                 unk00[0x10];
-    FUN_1423fffa0_Object** handle; // 0x10
-};
-
-void* FUN_1423fffa0_Owner::GFx_ZLibFile_GetFilePath()
-{
-    if (handle)
-        return (*handle)->Get();
-    return NULL;
-}
-}   // namespace f4m_1423fffa0
 
 // @f4 0x1423fffb0
 // Scaleform::GFx::ZLibFile::GetLength   gfx_zlibfile.cpp:445
@@ -672,124 +607,6 @@ uint32_t Reader142400230::GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, ui
 }
 }   // namespace f4m_142400230
 
-// @f4 0x1424002c0
-// Scaleform::GFx::ZLibFile::IsValid   gfx_zlibfile.cpp:430
-namespace f4m_1424002d0 {
-struct Object_1424002d0
-{
-    bool GFx_ZLibFile_IsValid() const;
-
-    uint8_t unk00[0x10];
-    void* value; // 0x10
-};
-
-// Compares the field with zero.
-bool Object_1424002d0::GFx_ZLibFile_IsValid() const
-{
-    return value != NULL;
-}
-}   // namespace f4m_1424002d0
-
-// @f4 0x1424002e0
-// Scaleform::GFx::ZLibFile::LGetLength   gfx_zlibfile.cpp:458
-namespace f4m_1424002f0 {
-// GFx_ZLibFile_LGetLength: returns the object's 32-bit value from virtual slot 6, widened to 64 bits.
-// src: reasoned (name unknown)
-
-class Object_1424002f0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual int32_t Unk06();  // 30
-
-    int64_t GFx_ZLibFile_LGetLength();
-};
-
-int64_t Object_1424002f0::GFx_ZLibFile_LGetLength()
-{
-    return Unk06();
-}
-}   // namespace f4m_1424002f0
-
-// @f4 0x142400300
-// Scaleform::GFx::ZLibFile::LSeek   gfx_zlibfile.cpp:550
-namespace f4m_142400310 {
-// Reasoned: virtual 0x70 widened to 64 bits.
-class FUN_142400310_Object
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();    virtual int32_t GetValue();
-
-    int64_t GFx_ZLibFile_LSeek();
-};
-
-int64_t FUN_142400310_Object::GFx_ZLibFile_LSeek()
-{
-    return GetValue();
-}
-}   // namespace f4m_142400310
-
-// @f4 0x142400320
-// Scaleform::GFx::ZLibFile::LTell   gfx_zlibfile.cpp:441
-namespace f4m_142400330 {
-// Reasoned: virtual 0x20 widened to 64 bits.
-class FUN_142400330_Object
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();    virtual int32_t GetValue();
-
-    int64_t GFx_ZLibFile_LTell();
-};
-
-int64_t FUN_142400330_Object::GFx_ZLibFile_LTell()
-{
-    return GetValue();
-}
-}   // namespace f4m_142400330
-
-// @f4 0x142400340
-// Scaleform::GFx::ZLibFile::Read   gfx_zlibfile.cpp:480
-namespace f4m_142400350 {
-struct FUN_142400350_Object;
-int32_t GFx_ZLibFileImpl_Inflate(FUN_142400350_Object* object);
-
-// Reasoned: GFx_ZLibFileImpl_Inflate of the object at 0x10, or -1.
-struct FUN_142400350_Owner
-{
-    int32_t GFx_ZLibFile_Read() const;
-
-    uint8_t               unk00[0x10];
-    FUN_142400350_Object* object; // 0x10
-};
-
-int32_t FUN_142400350_Owner::GFx_ZLibFile_Read() const
-{
-    if (!object)
-        return -1;
-    return GFx_ZLibFileImpl_Inflate(object);
-}
-}   // namespace f4m_142400350
-
 // @f4 0x142400360
 // Scaleform::GFx::ZLibFileImpl::Reset   gfx_zlibfile.cpp:117
 namespace f4m_142400370 {
@@ -836,32 +653,6 @@ uint64_t GFx_ZLibFileImpl_Reset(uint64_t arg1)
 }
 }   // namespace f4m_142400370
 
-// @f4 0x1424003e0
-// Scaleform::GFx::ZLibFileImpl::RewindUnusedBytes   gfx_zlibfile.cpp:379
-namespace f4m_1424003f0 {
-struct FUN_1424003f0_Struct {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-};
-
-extern "C" void GFx_ZLibFileImpl_RewindUnusedBytes(FUN_1424003f0_Struct* self)
-{
-    if (self->unk10 > 0) {
-        void* obj = self->unk00;
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef uint32_t (*Func20)(void*);
-        uint32_t result = reinterpret_cast<Func20>(vtable[4])(obj);
-        void* obj2 = self->unk00;
-        void** vtable2 = *reinterpret_cast<void***>(obj2);
-        uint32_t arg = result - self->unk10;
-        typedef void (*Func70)(void*, uint32_t, uint32_t);
-        reinterpret_cast<Func70>(vtable2[14])(obj2, arg, 0);
-    }
-}
-}   // namespace f4m_1424003f0
-
 // @f4 0x142400420
 // Scaleform::GFx::ZLibFile::Seek   gfx_zlibfile.cpp:513
 namespace f4m_142400430 {
@@ -902,72 +693,6 @@ int32_t GFx_ZLibFile_Seek(Object_142400430* object, int32_t value, uint32_t mode
     return object->inner->value70;
 }
 }   // namespace f4m_142400430
-
-// @f4 0x142400550
-// Scaleform::GFx::ZLibFile::SkipBytes   gfx_zlibfile.cpp:487
-namespace f4m_142400560 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14(unsigned __int64, unsigned int);
-};
-
-
-
-void GFx_ZLibFile_SkipBytes(Object* apThis, unsigned __int64 auiArg1)
-{
-	apThis->V14(auiArg1, 1);
-}
-}   // namespace f4m_142400560
-
-// @f4 0x142400560
-// Scaleform::GFx::ZLibFile::Tell   gfx_zlibfile.cpp:436
-namespace f4m_142400570 {
-struct Target_142400570
-{
-    char pad00[0x70];
-    int value;                  // 0x70
-};
-
-struct Holder_142400570
-{
-    char pad00[0x10];
-    Target_142400570* target;   // 0x10
-
-    int GFx_ZLibFile_Tell();
-};
-
-int Holder_142400570::GFx_ZLibFile_Tell()
-{
-    if (!target)
-        return -1;
-    return target->value;
-}
-}   // namespace f4m_142400570
-
-// @f4 0x142400580
-// Scaleform::GFx::ZLibFile::Write   gfx_zlibfile.cpp:473
-namespace f4m_142400590 {
-// Returns zero.
-int GFx_ZLibFile_Write() { return 0; }
-}   // namespace f4m_142400590
 
 // @f4 0x142400590
 // Scaleform::GFx::ZLibAllocFunc   gfx_zlibfile.cpp:590

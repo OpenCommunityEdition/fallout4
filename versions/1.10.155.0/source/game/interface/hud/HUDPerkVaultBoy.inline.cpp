@@ -4,6 +4,8 @@ class __declspec(dllexport) ShowingPerkVaultBoyState;
 class __declspec(dllexport) HUDComponentBase;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -12,14 +14,20 @@ class __declspec(dllexport) HUDComponentBase;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudperkvaultboy.h"
 #include "scaleform/gfx/gfx_player.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::Add<BSTFunction<HUDPerkVaultBoy> *>(BSTFunction<HUDPerkVaultBoy> *);
 template void UsesBSGFXFunctionHandler::AddFunction<HUDPerkVaultBoy>(HUDPerkVaultBoy &, void (HUDPerkVaultBoy::*)(Scaleform::GFx::FunctionHandler::Params const &), BSFixedStringCS const &);
@@ -245,5 +253,6 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDi
 template BSTArrayIterator<BSTEventSink<ShowingPerkVaultBoyState> *> BSTArray<BSTEventSink<ShowingPerkVaultBoyState> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template HUDPerkVaultBoy & mustDerefHelper::mustDerefT<HUDPerkVaultBoy>(HUDPerkVaultBoy *, char const *);
 template bool const & BSTValueEventSource<ShowingPerkVaultBoyState>::QValue() const;
 #endif

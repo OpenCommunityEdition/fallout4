@@ -1,22 +1,32 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkGeometryUtility.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkPseudoRandomGenerator;
+class __declspec(dllexport) hkSphere;
 class __declspec(dllexport) hkMatrix3f;
 class __declspec(dllexport) hkSimdFloat32;
 
+#include <xmmintrin.h>
+#include "havok/common/base/algorithm/pseudorandom/hkpseudorandomgenerator.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/memory/util/hkmemutil.h"
+#include "havok/common/base/types/geometry/sphere/hksphere.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkMemoryAllocator::_bufFree<hkVector4f>(void *, int);
 template hkSimdFloat32 const hkSimdFloat32::getConstant<19>();
 template float * hkAddByteOffset<float>(float *, __int64);
@@ -49,11 +59,3 @@ template hkArrayBase<hkVector4f> & hkArrayBase<hkVector4f>::copyFromArray(hkMemo
 template hkVector4f * hkArray<hkVector4f, hkContainerHeapAllocator>::expandBy(int);
 template void hkArrayBase<hkVector4f>::removeAt(int);
 template hkBool hkLocalArray<hkVector4f>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-float (*phkMath_fabs)(const float) = &hkMath::fabs;
-#endif

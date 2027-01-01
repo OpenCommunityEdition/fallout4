@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSGameScriptTeleportEventHandler.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstsingleton.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "game/script/eventhandlers/bgsgamescriptteleporteventhandler.h"
 

@@ -9,97 +9,6 @@
 #include "TESForm.h"
 #include <new>
 
-// @f4 0x140077680
-// MagicItem::MagicItem   magicitem.cpp:95
-namespace f4m_140077680 {
-uint64_t TESBoundObject_ctor();
-uint64_t BGSLocalizedString_ctor(uint64_t);
-uint64_t BGSKeywordForm_ctor(uint64_t);
-uint64_t BSTArrayHeapAllocator_ctor(uint64_t);
-uint64_t BSTArrayBase_ctor(uint64_t);
-
-extern unsigned char DAT_142c4c1b8[];
-extern unsigned char DAT_142c4f728[];
-extern unsigned char DAT_142c4fb58[];
-extern unsigned char DAT_142c4fba8[];
-extern unsigned char DAT_142c4fbf0[];
-
-uint64_t MagicItem_ctor(uint64_t arg1)
-{
-    TESBoundObject_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4c1b8);
-    BGSLocalizedString_ctor(arg1 + 0x70);
-    BGSKeywordForm_ctor(arg1 + 0x78);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4f728);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4fb58);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(DAT_142c4fba8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(DAT_142c4fbf0);
-    BSTArrayHeapAllocator_ctor(arg1 + 0x98);
-    BSTArrayBase_ctor(arg1 + 0xa8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = static_cast<uint64_t>(0);
-    return arg1;
-}
-}   // namespace f4m_140077680
-
-// @f4 0x140077730
-// MagicItem::InitializeData   magicitem.cpp:100
-namespace f4m_140077730 {
-extern "C" void TESForm_InitializeData(void* self);
-// src: PC_PDB_2019 0x140077730
-void MagicItem_InitializeData(void* self) { TESForm_InitializeData(self); }
-}   // namespace f4m_140077730
-
-// @f4 0x140077820
-// MagicItem::SetCastingType   magicitem.cpp:903
-namespace f4m_140077820 {
-// Does nothing (an empty override or callback).
-void MagicItem_SetCastingType()
-{
-}
-}   // namespace f4m_140077820
-
-// @f4 0x140077830
-// MagicItem::SetDelivery   magicitem.cpp:918
-namespace f4m_140077830 {
-// Does nothing (an empty override or callback).
-void MagicItem_SetDelivery()
-{
-}
-}   // namespace f4m_140077830
-
-// @f4 0x140077840
-// MagicItem::IsValidDelivery   magicitem.cpp:1004
-namespace f4m_140077840 {
-// Always true (a trivial override).
-bool MagicItem_IsValidDelivery()
-{
-    return true;
-}
-}   // namespace f4m_140077840
-
-// @f4 0x140077850
-// MagicItem::GetFixedCastDuration   magicitem.cpp:1008
-namespace f4m_140077850 {
-// Returns zero.
-float MagicItem_GetFixedCastDuration()
-{
-    return 0.0f;
-}
-}   // namespace f4m_140077850
-
-// @f4 0x140077860
-// MagicItem::GetRange   magicitem.cpp:1012
-namespace f4m_140077860 {
-// Returns zero.
-float MagicItem_GetRange()
-{
-    return 0.0f;
-}
-}   // namespace f4m_140077860
-
 // @f4 0x140077870
 // MagicItem::CanBeTrap   magicitem.cpp:127
 namespace f4m_140077870 {
@@ -171,28 +80,6 @@ bool MagicItem::CanBeTrap() {  // src: PC_PDB_2019 0x140077870
     return result;
 }
 }   // namespace f4m_140077870
-
-// @f4 0x140077930
-// MagicItem::IsSelfTargetedOnly   magicitem.cpp:147
-namespace f4m_140077930 {
-bool MagicItem_IsSelfTargetedOnly(void* self)
-{
-    void** vt = *(void***)self;
-    int r = ((int(*)(void*))vt[0x358 / 8])(self);
-    return r == 0;
-}
-}   // namespace f4m_140077930
-
-// @f4 0x140077950
-// MagicItem::IsTouchTargetedOnly   magicitem.cpp:151
-namespace f4m_140077950 {
-bool MagicItem_IsTouchTargetedOnly(void* self)
-{
-    void** vt = *(void***)self;
-    int r = ((int(*)(void*))vt[0x358 / 8])(self);
-    return r == 1;
-}
-}   // namespace f4m_140077950
 
 // @f4 0x140077970
 // MagicItem::CanCastUnderwater   magicitem.cpp:1017
@@ -346,56 +233,6 @@ bool MagicItem_IsPermanent(FUN_1400779a0_Object* object)
     return false;
 }
 }   // namespace f4m_1400779a0
-
-// @f4 0x1400779d0
-// MagicItem::IgnoreResistance   magicitem.cpp:1035
-namespace f4m_1400779d0 {
-// Always false (a trivial override).
-bool MagicItem_IgnoreResistance()
-{
-    return false;
-}
-}   // namespace f4m_1400779d0
-
-// @f4 0x1400779e0
-// MagicItem::IgnoreLOS   magicitem.cpp:1036
-namespace f4m_1400779e0 {
-// Always false (a trivial override).
-bool MagicItem_IgnoreLOS()
-{
-    return false;
-}
-}   // namespace f4m_1400779e0
-
-// @f4 0x1400779f0
-// MagicItem::IsFood   magicitem.cpp:1037
-namespace f4m_1400779f0 {
-// Always false (a trivial override).
-bool MagicItem_IsFood()
-{
-    return false;
-}
-}   // namespace f4m_1400779f0
-
-// @f4 0x140077a00
-// MagicItem::GetNoAbsorb   magicitem.cpp:1038
-namespace f4m_140077a00 {
-// Always false (a trivial override).
-bool MagicItem_GetNoAbsorb()
-{
-    return false;
-}
-}   // namespace f4m_140077a00
-
-// @f4 0x140077a10
-// MagicItem::GetNoDualCastModifications   magicitem.cpp:1039
-namespace f4m_140077a10 {
-// Always false (a trivial override).
-bool MagicItem_GetNoDualCastModifications()
-{
-    return false;
-}
-}   // namespace f4m_140077a10
 
 // @f4 0x140077a20
 // MagicItem::Load   magicitem.cpp:467
@@ -728,183 +565,6 @@ bool AlchemyItem::Load(TESFile* file)
     return true;
 }
 }   // namespace f4m_140077a20
-
-// @f4 0x140077cb0
-// MagicItem::Copy   magicitem.cpp:519
-namespace f4m_140077cb0 {
-struct Source_140077cb0 {
-    uint8_t unk00[0x98];
-    void** elements;
-    uint64_t unkA0;
-    uint32_t count;
-};
-
-struct Owner_140077cb0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unkA0();
-    virtual void unkA8();
-    virtual void unkB0();
-    virtual void unkB8();
-    virtual void unkC0();
-    virtual void unkC8();
-    virtual void unkD0();
-    virtual void unkD8();
-    virtual void unkE0();
-    virtual void unkE8();
-    virtual void unkF0();
-    virtual void unkF8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1A0();
-    virtual void unk1A8();
-    virtual void unk1B0();
-    virtual void unk1B8();
-    virtual void unk1C0();
-    virtual void unk1C8();
-    virtual void unk1D0();
-    virtual void unk1D8();
-    virtual void unk1E0();
-    virtual void unk1E8();
-    virtual void unk1F0();
-    virtual void unk1F8();
-    virtual void unk200();
-    virtual void unk208();
-    virtual void unk210();
-    virtual void unk218();
-    virtual void unk220();
-    virtual void unk228();
-    virtual void unk230();
-    virtual void unk238();
-    virtual void unk240();
-    virtual void unk248();
-    virtual void unk250();
-    virtual void unk258();
-    virtual void unk260();
-    virtual void unk268();
-    virtual void unk270();
-    virtual void unk278();
-    virtual void unk280();
-    virtual void unk288();
-    virtual void unk290();
-    virtual void unk298();
-    virtual void unk2A0();
-    virtual void unk2A8();
-    virtual void unk2B0();
-    virtual void unk2B8();
-    virtual void unk2C0();
-    virtual void unk2C8();
-    virtual void unk2D0();
-    virtual void unk2D8();
-    virtual void unk2E0();
-    virtual void unk2E8();
-    virtual void unk2F0();
-    virtual void unk2F8();
-    virtual void unk300();
-    virtual void unk308();
-    virtual void unk310();
-    virtual void unk318();
-    virtual void unk320();
-    virtual void unk328();
-    virtual void unk330();
-    virtual void unk338();
-    virtual void unk340();
-    virtual void unk348();
-    virtual void unk350();
-    virtual void unk358();
-    virtual void unk360();
-    virtual void unk368();
-    virtual void unk370();
-    virtual void unk378();
-    virtual void unk380();
-    virtual void unk388();
-    virtual void unk390();
-    virtual void unk398();
-    virtual void unk3A0();
-    virtual void unk3A8();
-    virtual void unk3B0();
-    virtual void unk3B8();
-    virtual void unk3C0();
-    virtual void unk3C8();
-    virtual void unk3D0();
-    virtual void unk3D8();
-    virtual void unk3E0();
-    virtual void unk3E8(void* source);
-};
-
-extern "C" {
-    extern int DAT_1438cce00;
-    extern uint8_t DAT_1438cc980[];
-    void MemoryManager_UpdateInitState(void* heap, int* state);
-    void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-    void TESForm_CopyAllComponents(Owner_140077cb0* owner, Source_140077cb0* source);
-    void MagicItem_RemoveAllEffects(Owner_140077cb0* owner);
-    void* EffectItem_ctor(void* memory, void* element);
-    void MagicItem_AddEffect(Owner_140077cb0* owner, void* item);
-}
-
-// src: PC_PDB_2019 0x140077cb0
-void MagicItem_Copy(Owner_140077cb0* owner, Source_140077cb0* source)
-{
-    if (source == 0)
-        return;
-
-    TESForm_CopyAllComponents(owner, source);
-    owner->unk3E8(source);
-    MagicItem_RemoveAllEffects(owner);
-
-    uint32_t i = 0;
-    if (source->count > 0) {
-        do {
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            void* item = MemoryManager_Allocate(&DAT_1438cc980, 0x28, 0, false);
-            if (item) {
-                void* element = source->elements[i];
-                item = EffectItem_ctor(item, element);
-            }
-            MagicItem_AddEffect(owner, item);
-            ++i;
-        } while (i < source->count);
-    }
-}
-}   // namespace f4m_140077cb0
 
 // @f4 0x140077d70
 // MagicItem::InitItemImpl   magicitem.cpp:544
@@ -1557,16 +1217,6 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, ModelVisitor *visitor) {
 }
 }   // namespace f4m_1400783c0
 
-// @f4 0x140078670
-// MagicItem::GetSkillUsageData   magicitem.cpp:1056
-namespace f4m_140078670 {
-// Always false (a trivial override).
-bool MagicItem_GetSkillUsageData()
-{
-    return false;
-}
-}   // namespace f4m_140078670
-
 // @f4 0x140078680
 // MagicItem::AddEffect   magicitem.cpp:580
 namespace f4m_140078680 {
@@ -1648,22 +1298,6 @@ void OwnerObj::MagicItem_AddEffect(void* item) {
     unkB8 = 0;
 }
 }   // namespace f4m_140078680
-
-// @f4 0x140078870
-// MagicItem::IsDisabled   magicitem.cpp:734
-namespace f4m_140078870 {
-bool MagicItem_IsDisabled(void* self) {
-    uint32_t n = *(uint32_t*)((char*)self + 0xa8);
-    for (uint32_t i = 0; i < n; i++) {
-        void* e = (*(void***)((char*)self + 0x98))[i];
-        if (e) {
-            void* obj = *(void**)((char*)e + 0x10);
-            if (*(uint8_t*)((char*)obj + 0x73) & 1) return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140078870
 
 // @f4 0x1400788b0
 // MagicItem::HasEffect   magicitem.cpp:636
@@ -1820,198 +1454,6 @@ bool MagicItem_HasEffect_2(void* self, uint32_t mask) {
     return false;
 }
 }   // namespace f4m_1400789e0
-
-// @f4 0x140078a30
-// MagicItem::HasEffect   magicitem.cpp:676
-namespace f4m_140078a30 {
-bool MagicItem_HasEffect_3(void* self, int id) {
-    uint32_t n = *(uint32_t*)((char*)self + 0xa8);
-    for (uint32_t i = 0; i < n; i++) {
-        void* e = (*(void***)((char*)self + 0x98))[i];
-        if (e) {
-            void* obj = *(void**)((char*)e + 0x10);
-            if (*(int*)((char*)obj + 0xd0) == id) return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140078a30
-
-// @f4 0x140078a80
-// MagicItem::HasScript   magicitem.cpp:688
-namespace f4m_140078a80 {
-// src: PC_PDB_2019 0x140078a80 (declaration types; members are read and written at byte offsets)
-
-class Script;
-
-class EffectSetting140078a80 {
-public:
-    uint8_t unk00[0x70];
-    uint32_t flags;  // 70
-
-    bool GetFlag24() const { return (flags & 0x1000000) != 0; }
-};
-
-class EffectItem {
-public:
-    uint8_t unk00[0x10];
-    EffectSetting140078a80* effectSetting;  // 10
-
-    Script* GetScript();
-};
-
-// BSTArray<EffectItem*>
-struct EffectArray140078a80 : BSTArrayHeapAllocator, BSTArrayBase
-{
-    EffectItem** GetItems() { return static_cast<EffectItem**>(data); }
-    EffectItem*& operator[](uint32_t index) { return GetItems()[index]; }
-};
-
-class MagicItem {
-public:
-    bool HasScript(Script* script);
-
-    uint8_t unk00[0x98];
-    EffectArray140078a80 listOfEffects;  // 98
-};
-
-bool MagicItem::HasScript(Script* script)
-{
-    for (uint32_t i = 0; i < listOfEffects.size; ++i) {
-        if (listOfEffects[i] && listOfEffects[i]->GetScript() == script && !listOfEffects[i]->effectSetting->GetFlag24()) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140078a80
-
-// @f4 0x140078b20
-// MagicItem::HasAreaEffect   magicitem.cpp:699
-namespace f4m_140078b20 {
-// src: PC_PDB_2019 0x140078b20 (declaration types; members are read and written at byte offsets)
-
-class EffectSetting140078b20 {
-public:
-    uint8_t unk00[0x70];
-    uint32_t flags;  // 70
-
-    bool GetFlag24() const { return (flags & 0x1000000) != 0; }
-};
-
-class EffectItem {
-public:
-    uint8_t unk00[0x10];
-    EffectSetting140078b20* effectSetting;  // 10
-
-    int32_t GetArea() const;
-};
-
-// BSTArray<EffectItem*>
-struct EffectArray140078b20 : BSTArrayHeapAllocator, BSTArrayBase
-{
-    EffectItem** GetItems() { return static_cast<EffectItem**>(data); }
-    EffectItem*& operator[](uint32_t index) { return GetItems()[index]; }
-};
-
-class MagicItem {
-public:
-    bool HasAreaEffect();
-
-    uint8_t unk00[0x98];
-    EffectArray140078b20 listOfEffects;  // 98
-};
-
-bool MagicItem::HasAreaEffect()
-{
-    for (uint32_t i = 0; i < listOfEffects.size; ++i) {
-        if (listOfEffects[i] && listOfEffects[i]->GetArea() > 0 && !listOfEffects[i]->effectSetting->GetFlag24()) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140078b20
-
-// @f4 0x140078bb0
-// MagicItem::HasActorValueEffect   magicitem.cpp:711
-namespace f4m_140078bb0 {
-extern "C" bool EffectArchetypes_IsFlagSet(uint32_t a, int b);
-
-struct Cls_140078bb0 {
-    uint8_t unk00[0x98];
-    void** unk98;
-    uint8_t unk_a0[8];
-    uint32_t unk_a8;
-};
-
-struct Sub_140078bb0 {
-    uint8_t unk00[0x10];
-    uint8_t* unk10;
-};
-
-struct Inner_140078bb0 {
-    uint8_t unk00[0x73];
-    uint8_t unk73;
-    uint8_t unk74[0x64];
-    void* unk_d8;
-    uint8_t unk_e0[0x18];
-    void* unk_f8;
-};
-
-extern "C" bool MagicItem_HasActorValueEffect(Cls_140078bb0* self, void* target)
-{
-    uint32_t i = 0;
-    if (self->unk_a8 > 0) {
-        do {
-            void** arr = self->unk98;
-            Sub_140078bb0* sub = static_cast<Sub_140078bb0*>(arr[i]);
-            if (sub != nullptr) {
-                Inner_140078bb0* inner = reinterpret_cast<Inner_140078bb0*>(sub->unk10);
-                if (EffectArchetypes_IsFlagSet(*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(inner) + 0xd0), 2)) {
-                    void** arr2 = self->unk98;
-                    Sub_140078bb0* sub2 = static_cast<Sub_140078bb0*>(arr2[i]);
-                    Inner_140078bb0* inner2 = reinterpret_cast<Inner_140078bb0*>(sub2->unk10);
-                    if ((inner2->unk73 & 1) == 0) {
-                        if (target == inner2->unk_d8 || target == inner2->unk_f8) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            ++i;
-        } while (i < self->unk_a8);
-    }
-    return false;
-}
-}   // namespace f4m_140078bb0
-
-// @f4 0x140078c70
-// MagicItem::HasSummonedActorEffect   magicitem.cpp:812
-namespace f4m_140078c70 {
-extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t value);
-
-// src: reasoned name from the classification of each non-null entry's associated object.
-bool HasEntryOfType2D(const void* owner)
-{
-    const uint8_t* bytes = static_cast<const uint8_t*>(owner);
-    const BSTArrayHeapAllocator* allocator =
-        reinterpret_cast<const BSTArrayHeapAllocator*>(bytes + 0x98);
-    const BSTArrayBase* array =
-        reinterpret_cast<const BSTArrayBase*>(bytes + 0xA8);
-
-    for (uint32_t index = 0; index < array->size; ++index) {
-        const uint8_t* entry = static_cast<const uint8_t* const*>(allocator->data)[index];
-        if (entry) {
-            const uint8_t* object = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            if (object && EffectArchetypes_GetAssociatedFormType(*reinterpret_cast<const uint32_t*>(object + 0xD0)) == 0x2D)
-                return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_140078c70
 
 // @f4 0x140078cf0
 // MagicItem::RemoveAllEffects   magicitem.cpp:744
@@ -2318,42 +1760,6 @@ float MagicItem::GetCost(Actor* apActor) const
 }
 }   // namespace f4m_140078da0
 
-// @f4 0x140078ee0
-// MagicItem::AdjustCost   magicitem.cpp:796
-namespace f4m_140078ee0 {
-// Does nothing (an empty override or callback).
-void MagicItem_AdjustCost()
-{
-}
-}   // namespace f4m_140078ee0
-
-// @f4 0x140079000
-// MagicItem::GetUsageMonitorEffect   magicitem.cpp:722
-namespace f4m_140079000 {
-extern "C" void* EffectSettingCollection_GetUsageMonitorEffectSetting();
-
-// src: reasoned name from the lookup by entry identity.
-void* FindEntryForCurrentIdentity(void* owner)
-{
-    unsigned char* bytes = static_cast<unsigned char*>(owner);
-    BSTArrayHeapAllocator& allocator =
-        *reinterpret_cast<BSTArrayHeapAllocator*>(bytes + 0x98);
-    BSTArrayBase& entries = *reinterpret_cast<BSTArrayBase*>(bytes + 0xa8);
-
-    for (uint32_t index = 0; index < entries.size; ++index) {
-        unsigned char* entry = static_cast<unsigned char*>(
-            static_cast<void**>(allocator.data)[index]);
-        if (entry) {
-            void* identity = *reinterpret_cast<void**>(entry + 0x10);
-            if (identity == EffectSettingCollection_GetUsageMonitorEffectSetting())
-                return static_cast<void**>(allocator.data)[index];
-        }
-    }
-
-    return 0;
-}
-}   // namespace f4m_140079000
-
 // @f4 0x140079130
 // MagicItem::HasKeyword   magicitem.cpp:931
 namespace f4m_140079130 {
@@ -2490,35 +1896,6 @@ bool MagicItem::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* 
 }
 }   // namespace f4m_140079130
 
-// @f4 0x1400793a0
-// MagicItem::IsTwoHanded   magicitem.cpp:1050
-namespace f4m_1400793a0 {
-// Always false (a trivial override).
-bool MagicItem_IsTwoHanded()
-{
-    return false;
-}
-}   // namespace f4m_1400793a0
-
-// @f4 0x1400793b0
-// MagicItem::Traverse   magicitem.cpp:1066
-namespace f4m_1400793b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x98];
-    unsigned char m98; // +0x98
-};
-
-void BSTArray_ForEach(void*);
-
-void MagicItem_Traverse(Object* apArg1)
-{
-    BSTArray_ForEach(&apArg1->m98);
-}
-}   // namespace f4m_1400793b0
-
 // @f4 0x1400793d0
 // MagicItem::CheckItemCost   magicitem.cpp:828
 namespace f4m_1400793d0 {
@@ -2617,32 +1994,6 @@ bool MagicItem::MagicItem_ShouldAdjustEffects() const
 }
 }   // namespace f4m_140079470
 
-// @f4 0x1400794e0
-// MagicItem::LoadChunkDataPostProcess   magicitem.cpp:1062
-namespace f4m_1400794e0 {
-// Does nothing (an empty override or callback).
-void MagicItem_LoadChunkDataPostProcess()
-{
-}
-}   // namespace f4m_1400794e0
-
-// @f4 0x140079500
-// <lambda_28e68d2ade325a303bd5639860da1d8b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140079500 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_28e68d2a_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140079500
-
 // @f4 0x140079580
 // <lambda_712382047866121e27d15c9fc906c538>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140079580 {
@@ -2659,33 +2010,6 @@ bool lambda_71238204_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_140079580
-
-// @f4 0x140079690
-// <lambda_e7398107e2562cc205a3439fee465c9b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140079690 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_e7398107_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140079690
-
-// @f4 0x1400796b0
-// <lambda_e7398107e2562cc205a3439fee465c9b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1400796b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e7398107(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1400796b0
 
 // @f4 0x1400796e0
 // <lambda_0e5282bbb4c5f2f44734842787fc1038>::operator()   bsqueuedresourcecollection.h:251
@@ -3080,67 +2404,6 @@ TESModelDB_TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESModelDB_TES
 }
 }   // namespace f4m_14007a160
 
-// @f4 0x14007a6e0
-// GetCostliestEffectFunctor::operator()   magicitem.cpp:854
-namespace f4m_14007a6e0 {
-extern void MagicItem_CheckItemCost(void*, uint32_t, uint8_t, void*, void*);
-int GetCostliestEffectFunctor_op_call(uint8_t* self, void* dest)
-{
-    MagicItem_CheckItemCost(dest, *(uint32_t*)(self + 0x1c), *(uint8_t*)(self + 0x20), self + 0x10, self + 0x18);
-    return true;
-}
-}   // namespace f4m_14007a6e0
-
-// @f4 0x14007a710
-// LargestAreaFunctor::operator()   magicitem.cpp:984
-namespace f4m_14007a710 {
-class Effect;
-extern int32_t EffectItem_GetArea(const Effect* effect);
-
-class LargestAreaFunctor {
-public:
-    virtual ~LargestAreaFunctor();
-    virtual uint32_t operator()(const Effect* effect);
-    int32_t area;
-};
-
-// src: RTTI for LargestAreaFunctor; retains the largest effect area and continues traversal.
-uint32_t LargestAreaFunctor::operator()(const Effect* effect)
-{
-    int32_t largest = area;
-    int32_t current = EffectItem_GetArea(effect);
-    if (current > largest)
-        largest = current;
-    area = largest;
-    return 1;
-}
-}   // namespace f4m_14007a710
-
-// @f4 0x14007a740
-// LongestDurationFunctor::operator()   magicitem.cpp:956
-namespace f4m_14007a740 {
-class Effect;
-extern int32_t EffectItem_GetDuration(const Effect* effect);
-
-class LongestDurationFunctor {
-public:
-    virtual ~LongestDurationFunctor();
-    virtual uint32_t operator()(const Effect* effect);
-    int32_t duration;
-};
-
-// src: RTTI for LongestDurationFunctor; retains the largest effect duration and continues traversal.
-uint32_t LongestDurationFunctor::operator()(const Effect* effect)
-{
-    int32_t largest = duration;
-    int32_t current = EffectItem_GetDuration(effect);
-    if (current > largest)
-        largest = current;
-    duration = largest;
-    return 1;
-}
-}   // namespace f4m_14007a740
-
 // @f4 0x14007a920
 // EffectItem::`scalar deleting destructor'
 namespace f4m_14007a920 {
@@ -3224,33 +2487,6 @@ MagicItemTraversalFunctor* LongestDurationFunctor_scalar_deleting_destructor(Mag
 }
 }   // namespace f4m_14007ab20
 #pragma pop_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
-
-// @f4 0x14007ab70
-// MagicItem::`scalar deleting destructor'
-namespace f4m_14007ab70 {
-class MagicItem {
-public:
-    void* MagicItem_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void MagicItem_dtor(void* object);
-
-void* MagicItem::MagicItem_scalar_deleting_destructor(unsigned int flags)
-{
-    MagicItem_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_14007ab70
 
 // @f4 0x14007ad20
 // `anonymous namespace'::QueuedMagicItem::`scalar deleting destructor'
@@ -3398,44 +2634,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount(UnkSlotList* list)
 }
 }   // namespace f4m_14007b1a0
 
-// @f4 0x14007b400
-// FindEqualsFunctor::MatchCondition   magicitem.cpp:610
-namespace f4m_14007b400 {
-// src: RTTI (??_7FindEqualsFunctor@@6B@): FindEqualsFunctor, virtual function slot 2
-class FindEqualsFunctor
-{
-public:
-    virtual ~FindEqualsFunctor();
-    virtual bool FindEqualsFunctor_MatchCondition(__int64 value);
-
-private:
-    __int64 unk08;
-    __int64 unk10;
-    __int64 unk18;
-};
-
-bool FindEqualsFunctor::FindEqualsFunctor_MatchCondition(__int64 value)
-{
-    return value == unk18;
-}
-}   // namespace f4m_14007b400
-
-// @f4 0x14007b410
-// FindNonExcludedDeliveryFunctor::MatchCondition   magicitem.cpp:119
-namespace f4m_14007b410 {
-bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
-    if (!other) goto false_ret;
-    void* p = *(void**)((char*)other + 0x10);
-    int v;
-    if (p) v = *(int*)((char*)p + 0xf4);
-    else v = 5;
-    if (v == *(int*)((char*)self + 0x18)) goto false_ret;
-    return true;
-false_ret:
-    return false;
-}
-}   // namespace f4m_14007b410
-
 // @f4 0x14007b440
 // MagicItemFindKeywordFunctor::MatchCondition   magicitemfindkeywordfunctor.h:38
 namespace f4m_14007b440 {
@@ -3474,77 +2672,6 @@ bool MagicItemFindKeywordFunctor::Matches(const Effect* effect) const
     return false;
 }
 }   // namespace f4m_14007b440
-
-// @f4 0x14007b4c0
-// LargestAreaFunctor::QArea   magicitem.cpp:990
-namespace f4m_14007b4c0 {
-// An object holding an integer value at offset 8.
-struct ValueHolder
-{
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int value;                       // 0x08
-};
-
-// Returns the value stored at offset 8 of the object.
-int LargestAreaFunctor_QArea(const ValueHolder* object)
-{
-    return object->value;
-}
-}   // namespace f4m_14007b4c0
-
-// @f4 0x14007b510
-// GetCostliestEffectFunctor::QCostliestItem   magicitem.cpp:859
-namespace f4m_14007b510 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* GetCostliestEffectFunctor_QCostliestItem(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_14007b510
-
-// @f4 0x14007b520
-// `anonymous namespace'::PreloadCountVisitor::QCount   magicitem.cpp:288
-namespace f4m_14007b520 {
-// Returns the 32-bit value stored after the first pointer in the object.
-int PreloadCountVisitor_QCount(int* object)
-{
-    return object[2];
-}
-}   // namespace f4m_14007b520
-
-// @f4 0x14007b530
-// LongestDurationFunctor::QDuration   magicitem.cpp:962
-namespace f4m_14007b530 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14007b530 {
-    uint8_t unknown0[8];
-    int value;
-};
-
-// Reads the value through argument 1.
-int LongestDurationFunctor_QDuration(Owner_14007b530* p) { return p->value; }
-}   // namespace f4m_14007b530
-
-// @f4 0x14007b680
-// `anonymous namespace'::PreloadCountVisitor::VisitModel   magicitem.cpp:290
-namespace f4m_14007b680 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14007b680 {
-    uint8_t unknown0[8];
-    int count;
-};
-
-// Advances the object's counter.
-void PreloadCountVisitor_VisitModel(Owner_14007b680* p)
-{
-    p->count++;
-}
-}   // namespace f4m_14007b680
 
 // @f4 0x14007b690
 // `anonymous namespace'::PreloadModelsVisitor::VisitModel   magicitem.cpp:310
@@ -3597,24 +2724,6 @@ void RequestOwner::PreloadModelsVisitor_VisitModel(HandledObject* a_object)
 	}
 }
 }   // namespace f4m_14007b690
-
-// @f4 0x14007b6e0
-// `anonymous namespace'::PreloadCountVisitor::VisitWeapon   magicitem.cpp:295
-namespace f4m_14007b6e0 {
-// Counts the objects it is asked about: bumps the running total.
-struct PreloadCountVisitor
-{
-    virtual void Unk00();
-    virtual void PreloadCountVisitor_VisitWeapon();
-
-    int count;                       // 0x08
-};
-
-void PreloadCountVisitor::PreloadCountVisitor_VisitWeapon()
-{
-    count++;
-}
-}   // namespace f4m_14007b6e0
 
 // @f4 0x14007b6f0
 // `anonymous namespace'::PreloadModelsVisitor::VisitWeapon   magicitem.cpp:316

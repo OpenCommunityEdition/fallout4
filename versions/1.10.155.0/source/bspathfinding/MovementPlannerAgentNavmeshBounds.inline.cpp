@@ -3,6 +3,7 @@
 namespace VelocityObstacle { class __declspec(dllexport) Polygon; }
 namespace VelocityObstacle { class __declspec(dllexport) ObstaclePolygon; }
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
@@ -10,8 +11,10 @@ namespace VelocityObstacle { class __declspec(dllexport) ObstaclePolygon; }
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementnavmeshboundsmanager.h"
 #include "bspathfinding/movementplanneragentnavmeshbounds.h"
+#include "bspathfinding/movementplanneragentnavmeshbounds.local.h"
 #include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
@@ -44,6 +47,7 @@ template AutoRegisterMovementAgentCreator<MovementPlannerAgentNavmeshBounds>::~A
 template BSTArray<NiPoint3A, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<VelocityObstacle::ObstaclePolygon>::~BSTArrayConstIterator();
 template BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent>::~BSTDerivedCreator();
+template BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount>::operator=(NavmeshBoundsBuildObstacleOperation *);
 template bool BSTArrayConstIterator<VelocityObstacle::ObstaclePolygon>::operator!=(BSTArrayConstIterator<VelocityObstacle::ObstaclePolygon> const &) const;
 template NiPoint3 const & BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::operator[](unsigned int) const;
 template NiPoint3A & BSTArray<NiPoint3A, BSScrapArrayAllocator>::operator[](unsigned int);
@@ -76,7 +80,3 @@ template bool BSPathingStream::Trait<BSTSmallArray<VelocityObstacle::ObstaclePol
 template bool BSPathingStream::Trait<VelocityObstacle::ObstaclePolygon>::Write(BSPathingStreamWrite &, VelocityObstacle::ObstaclePolygon const &);
 template BSTArrayConstIterator<VelocityObstacle::ObstaclePolygon> BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::begin() const;
 template BSTArrayConstIterator<VelocityObstacle::ObstaclePolygon> BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::end() const;
-
-#ifdef BETAVERSION
-template BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount>::operator=(NavmeshBoundsBuildObstacleOperation *);
-#endif

@@ -40,16 +40,6 @@ void BSPCGamepadDevice_Initialize(Object* apThis)
 }
 }   // namespace f4m_141b32510
 
-// @f4 0x141b328f0
-// BSPCGamepadDevice::Shutdown   bspcgamepaddevice.cpp:108
-namespace f4m_141b32900 {
-class BSPCGamepadDevice;
-
-void BSPCGamepadDevice_Shutdown(BSPCGamepadDevice*)
-{
-}
-}   // namespace f4m_141b32900
-
 // @f4 0x141b32900
 // BSPCGamepadDevice::ClearInputState   bspcgamepaddevice.cpp:112
 namespace f4m_141b32910 {

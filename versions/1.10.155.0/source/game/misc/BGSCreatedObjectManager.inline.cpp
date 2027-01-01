@@ -1,13 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSCreatedObjectManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/misc/bgscreatedobjectmanager.h"
+#include "game/misc/bgscreatedobjectmanager.local.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/enchantmentitem.h"
 #include "shared/magic/magicitem.h"
@@ -19,6 +24,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<MagicItem *, MagicItem
 template void BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::ConstructItems<EnchantmentItem *, int>(unsigned int, unsigned int, EnchantmentItem *, int);
 template void BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::ConstructItems<EnchantmentItem *, unsigned int>(unsigned int, unsigned int, EnchantmentItem *, unsigned int);
 template unsigned int Find<BGSCreatedObjectManager::CreatedMagicItemData, bool (BGSCreatedObjectManager::CreatedMagicItemData const &, EnchantmentItem *), BSTArrayHeapAllocator, EnchantmentItem *>(BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator> const &, EnchantmentItem *const &, unsigned int, bool (&)(BGSCreatedObjectManager::CreatedMagicItemData const &, EnchantmentItem *));
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, BSTDefaultScatterTable<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData>>>::ForEach<FreeFunc>(FreeFunc &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSCreatedObjectManager::CreatedMagicItemData>(BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BGSCreatedObjectManager::CreatedMagicItemData &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BGSCreatedObjectManager::CreatedMagicItemData const &)>(void (&)(unsigned int const &, BGSCreatedObjectManager::CreatedMagicItemData const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<MagicItem *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy>>, 8>>::KillTable<void (MagicItem *const &, MagicItem *const &)>(void (&)(MagicItem *const &, MagicItem *const &), bool);
@@ -50,6 +56,7 @@ template BSTSetKeyValuePolicy<MagicItem *, MagicItem *>::BSTSetKeyValuePolicy(Ma
 template BSTSingletonSDM<BGSCreatedObjectManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSCreatedObjectManager, BSTSingletonSDMOpStaticBuffer<BGSCreatedObjectManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSCreatedObjectManager>::BSTSingletonSDMOpStaticBuffer();
+template BSTSetBase<BSTSetTraits<MagicItem *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachShimFunctor<FreeFunc>::SetForEachShimFunctor(FreeFunc &);
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BGSCreatedObjectManager::CreatedMagicItemData *);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<MagicItem *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy> const *);

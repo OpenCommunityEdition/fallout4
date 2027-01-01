@@ -2652,51 +2652,6 @@ uint32_t lambda_bce7471d_op_call(Lambda_140bf99e0* self, TESForm_140bf99e0* apFo
 }
 }   // namespace f4m_140bf99e0
 
-// @f4 0x140bf9ca0
-// <lambda_6eceace3bd3c93576ed3a977a158f2a6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bf9cb0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_6eceace3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bf9cb0
-
-// @f4 0x140bf9f50
-// <lambda_94bf4b688d55335a164e21fa8589cf48>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bf9f60 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_94bf4b68_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140bf9f60
-
-// @f4 0x140bf9f70
-// <lambda_94bf4b688d55335a164e21fa8589cf48>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bf9f80 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_94bf4b68(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140bf9f80
-
 // @f4 0x140bfa020
 // <lambda_15081e6c52ce4b8d98b8aa859f80082b>::operator()   workshop.h:603
 namespace f4m_140bfa030 {
@@ -5234,31 +5189,6 @@ char* BSTSmartPointer_ctor(char* arg0, char* arg1)
 }
 }   // namespace f4m_140bfe3b0
 
-// @f4 0x140bfe580
-// TMenuFactory<WorkshopMenu,&g_pWorkshopMenuNameA>::TMenuFactory<WorkshopMenu,&g_pWorkshopMenuNameA>   tmenufactory.h:39
-namespace f4m_140bfe590 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the WorkshopMenu creator with the UI, creating the UI on first use.  src: STRING "WorkshopMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "WorkshopMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140bfe590
-
 // @f4 0x140bfe620
 // BaseLoadedInventoryModel::BaseLoadedInventoryModel
 namespace f4m_140bfe630 {
@@ -6278,52 +6208,6 @@ struct Element96Array_140bffd50 { Element96_140bffd50* data; void DestroyRange(u
 void Element96Array_140bffd50::DestroyRange(uint32_t index, uint32_t count) { Element96_140bffd50* p = data + index; for (uint32_t i = 0; i < count; i++) BaseLoadedInventoryModel_dtor(&p[i]); }
 }   // namespace f4m_140bffd50
 
-// @f4 0x140bffe50
-// BSTInterpolator<float,EaseOutInterpolator,GetCurrentPositionFunctor>::GetInterpolationValue   bstinterpolator.inl:81
-namespace f4m_140bffe60 {
-extern uint64_t DAT_145b5b6d8;
-
-class GetCurrentPositionFunctor {};
-class EaseOutInterpolator {
-public:
-    float operator()(float fraction) const {
-        const float pi = 3.14159265358979323846f;
-        return cosf((pi - fraction * pi) * 0.5f);
-    }
-};
-
-template<class T, class Ease, class ReadCurrent>
-class BSTInterpolator {
-protected:
-    float GetInterpolationValue();
-    Ease Interpolate;
-    ReadCurrent GetCurr;
-    T Start, Finish;
-    float fDuration, fStartTime;
-    bool bFinished;
-};
-
-// src: PC_PDB_2019 0x140bffe60
-template<>
-float BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor>::GetInterpolationValue()
-{
-    if (bFinished)
-        return 1.0f;
-    float fraction = 1.0f;
-    float current = static_cast<float>(DAT_145b5b6d8);
-    float end = fStartTime + fDuration;
-    if (!(current >= end))
-        fraction = (current - fStartTime) / (end - fStartTime);
-    bFinished = current >= end;
-    float value = Interpolate(fraction);
-    if (value > 1.0f)
-        value = 1.0f;
-    else if (!(value >= 0.0f))
-        value = 0.0f;
-    return value;
-}
-}   // namespace f4m_140bffe60
-
 // @f4 0x140bfff50
 // BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
 namespace f4m_140bfff60 {
@@ -6552,18 +6436,6 @@ void InitIdentityMatrix_142a8dbd0()
 }
 }   // namespace f4m_142a8dbd0
 
-// @f4 0x142a8dc50
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a8dc60 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_5();
-
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a8dc60
-
 // @f4 0x142a8dc60
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a8dc70 {
@@ -6575,55 +6447,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a8dc70
-
-// @f4 0x142a8dd20
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a8dd30 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8dd30
-
-// @f4 0x142a8dd40
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a8dd50 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8dd50
-
-// @f4 0x142a8dd60
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a8dd70 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8dd70
-
-// @f4 0x142a8dd80
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a8dd90 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8dd90
 
 // @f4 0x142a8e3c0
 // `dynamic initializer for 'g_WorkshopMenuFactory''   workshopmenu.cpp:69
@@ -6728,40 +6551,6 @@ void InitializeWorkshopMenu3DFixedString()
 }
 }   // namespace f4m_142a8e510
 
-// @f4 0x142a8e530
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a8e540 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69194;
-extern float DAT_145a69198;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a69194 = fBS2HkScaleSC_f;
-    DAT_145a69198 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a8e540
-
-// @f4 0x142a8e560
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a8e570 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69184;
-extern float DAT_145a69188;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a69184 = fHk2BSScaleSC;
-    DAT_145a69188 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8e570
-
 // @f4 0x142bd1d80
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bd1d90 {
@@ -6797,16 +6586,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bd1d90
-
-// @f4 0x142bd1e20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bd1e30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bd1e30
 
 // @f4 0x142bd1e30
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

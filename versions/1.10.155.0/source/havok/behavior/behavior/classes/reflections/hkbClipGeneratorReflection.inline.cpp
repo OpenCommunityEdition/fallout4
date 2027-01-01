@@ -4,6 +4,7 @@ class __declspec(dllexport) hkbClipTriggerArray;
 class __declspec(dllexport) hkbClipGenerator;
 class __declspec(dllexport) hkbClipTrigger;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"

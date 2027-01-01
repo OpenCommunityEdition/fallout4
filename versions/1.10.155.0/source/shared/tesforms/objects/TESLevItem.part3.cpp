@@ -76,19 +76,6 @@ void TESLevItem_dtor(Object* apArg1)
 }
 }   // namespace f4m_14031c770
 
-// @f4 0x14031c7e0
-// TESLevItem::GetMaxLevelDifference   teslevitem.cpp:115
-namespace f4m_14031c7f0 {
-// mov eax, dword ptr [rip -> DAT_1436e38a0]. // src: reasoned name
-
-extern "C" { extern int DAT_1436e38a0; }
-
-int TESLevItem_GetMaxLevelDifference(void)
-{
-    return DAT_1436e38a0;
-}
-}   // namespace f4m_14031c7f0
-
 // @f4 0x14031c7f0
 // TESLevItem::GetOverrideName   teslevitem.cpp:103
 namespace f4m_14031c800 {
@@ -162,18 +149,6 @@ const char* TESLevItem_GetOverrideName(const FullNameComponent* fullName)
     return result;
 }
 }   // namespace f4m_14031c800
-
-// @f4 0x14031c8a0
-// TESLevItem::GetCanContainFormsOfType   teslevitem.cpp:123
-namespace f4m_14031c8b0 {
-extern bool TESContainer_ContainerCanHoldType(uint32_t flags);
-// src: RTTI for TESLevItem, reasoned acceptance of common changes and the
-// item-specific flag.
-bool AcceptLeveledItemChange(void *item, uint32_t flags) {
-  (void)item;
-  return TESContainer_ContainerCanHoldType(flags) || flags == 8;
-}
-}   // namespace f4m_14031c8b0
 
 // @f4 0x14031c8d0
 // TESLevItem::Load   teslevitem.cpp:49
@@ -497,45 +472,6 @@ void TESLevItem::ClearData()
     BSTScatterTableKernel_ConditionalRemoveAt(&DAT_1436e38c8, DAT_1436e38e8, hash, key, &scratch);
 }
 }   // namespace f4m_14031cdf0
-
-// @f4 0x14031ce30
-// TESLevItem::SaveGame   teslevitem.cpp:131
-namespace f4m_14031ce40 {
-void TESForm_SaveGame(void*, void*);
-void TESLeveledList_SaveGame(void*, void*);
-
-void TESLevItem_SaveGame(void* apArg1, void* apArg2)
-{
-    TESForm_SaveGame(apArg1, apArg2);
-    TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
-}
-}   // namespace f4m_14031ce40
-
-// @f4 0x14031ce70
-// TESLevItem::LoadGame   teslevitem.cpp:139
-namespace f4m_14031ce80 {
-void TESForm_LoadGame(void*, void*);
-void TESLeveledList_LoadGame(void*, void*);
-
-void TESLevItem_LoadGame(void* apArg1, void* apArg2)
-{
-    TESForm_LoadGame(apArg1, apArg2);
-    TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
-}
-}   // namespace f4m_14031ce80
-
-// @f4 0x14031ceb0
-// TESLevItem::Revert   teslevitem.cpp:147
-namespace f4m_14031cec0 {
-void TESForm_Revert(void*, void*);
-void TESLeveledList_Revert(void*, void*);
-
-void TESLevItem_Revert(void* apArg1, void* apArg2)
-{
-    TESForm_Revert(apArg1, apArg2);
-    TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
-}
-}   // namespace f4m_14031cec0
 
 // @f4 0x14031d880
 // TESLevItem::`scalar deleting destructor'

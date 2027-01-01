@@ -8,6 +8,8 @@ SettingT<GameSettingCollection> fPathPointTurningSpeed("fPathPointTurningSpeed",
 SettingT<INISettingCollection> fINITurnSpeedScale("fAITurnSpeedScale:Pathfinding", 1.5f);
 SettingT<INISettingCollection> fINICombatTurnSpeedScale("fAICombatTurnSpeedScale:Pathfinding", 2.5f);
 
+ActorMover::~ActorMover() {}
+
 const Actor *ActorMover::GetActor() const {
     return pActor;
 }

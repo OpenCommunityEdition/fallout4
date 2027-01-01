@@ -3,9 +3,13 @@
 class __declspec(dllexport) TESDescription;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesdescription.h"
+#include "shared/formcomponents/tesdescription.local.h"
+#include "shared/misc/globalfunc.h"
 
 template <class Function, Function pFunction>
 struct Emit {

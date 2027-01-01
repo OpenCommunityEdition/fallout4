@@ -1366,64 +1366,6 @@ void GameScript_ProfileCallQueryTranslator_CallQuery(Translator* self)
 }
 }   // namespace f4m_141347520
 
-// @f4 0x141347cb0
-// GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetFunctionName   bgsgamescriptprofiler.cpp:119
-namespace f4m_141347cc0 {
-void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_ProfileCallQueryTranslator_GetFunctionName(char* p0)
-{
-    GameScript_ProfileCallQueryTranslator_CallQuery(p0);
-    return (p0 + 0x38);
-}
-}   // namespace f4m_141347cc0
-
-// @f4 0x141347cd0
-// GameScript::`anonymous namespace'::RawProfileCallQuery::GetFunctionName   bgsgamescriptprofiler.cpp:71
-namespace f4m_141347ce0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
-};
-
-void* GameScript_RawProfileCallQuery_GetFunctionName(UnkObject* self) {
-    return &self->unk28;
-}
-}   // namespace f4m_141347ce0
-
-// @f4 0x141347ea0
-// GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetScriptName   bgsgamescriptprofiler.cpp:103
-namespace f4m_141347eb0 {
-void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_ProfileCallQueryTranslator_GetScriptName(char* p0)
-{
-    GameScript_ProfileCallQueryTranslator_CallQuery(p0);
-    return (p0 + 0x28);
-}
-}   // namespace f4m_141347eb0
-
-// @f4 0x141347ec0
-// GameScript::`anonymous namespace'::RawProfileCallQuery::GetScriptName   bgsgamescriptprofiler.cpp:63
-namespace f4m_141347ed0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void* GameScript_RawProfileCallQuery_GetScriptName(UnkObject* self) {
-    return &self->unk18;
-}
-}   // namespace f4m_141347ed0
-
 // @f4 0x141347ed0
 // GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetSelfVariable   bgsgamescriptprofiler.cpp:95
 namespace f4m_141347ee0 {
@@ -1456,35 +1398,6 @@ struct Obj {
 extern "C" void BSScript_Variable_Assign(unsigned __int64, void*);
 void GameScript_RawProfileCallQuery_GetSelfVariable(Obj* self, unsigned __int64 a) { BSScript_Variable_Assign(a, self->m_arr); }
 }   // namespace f4m_141347f10
-
-// @f4 0x141347f10
-// GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetStateName   bgsgamescriptprofiler.cpp:111
-namespace f4m_141347f20 {
-void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_ProfileCallQueryTranslator_GetStateName(char* p0)
-{
-    GameScript_ProfileCallQueryTranslator_CallQuery(p0);
-    return (p0 + 0x30);
-}
-}   // namespace f4m_141347f20
-
-// @f4 0x141347f30
-// GameScript::`anonymous namespace'::RawProfileCallQuery::GetStateName   bgsgamescriptprofiler.cpp:67
-namespace f4m_141347f40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-void* GameScript_RawProfileCallQuery_GetStateName(UnkObject* self) {
-    return &self->unk20;
-}
-}   // namespace f4m_141347f40
 
 // @f4 0x142ad4070
 // GameScript::`anonymous namespace'::`dynamic initializer for 'sNoneC''   bgsgamescriptprofiler.cpp:23

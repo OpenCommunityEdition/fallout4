@@ -5,8 +5,10 @@ class __declspec(dllexport) hknpCompressedMeshShape;
 class __declspec(dllexport) hkBitField;
 #endif
 
+#include "havok/physics/physics/collide/shape/composite/mesh/compressed/hknpcompressedmeshshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/mesh/compressed/hknpcompressedmeshshape.h"
 #ifdef BETAVERSION
+#include "havok/common/base/container/bitfield/hkbitfield.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"

@@ -9,38 +9,6 @@
 #include <windows.h>
 #include <cstdint>
 
-// @f4 0x140779ca0
-// PathingLockData::PathingLockData   pathinglockdata.cpp:31
-namespace f4m_140779cb0 {
-struct Member18
-{
-	char data[0x28];
-};
-
-struct Object
-{
-	void** pVtable;
-	volatile unsigned int u8;
-	char pad0c[0x4];
-	volatile unsigned int u10;
-	char pad14[0x4];
-	Member18 k18;
-	volatile unsigned char u40;
-};
-extern void* DAT_142cffd78[];
-void ActorLockData_ctor(void* apThis);
-
-Object* PathingLockData_ctor(Object* apThis)
-{
-	apThis->u8 = 0;
-	apThis->pVtable = DAT_142cffd78;
-	apThis->u10 = 0;
-	ActorLockData_ctor(&apThis->k18);
-	apThis->u40 = 1;
-	return apThis;
-}
-}   // namespace f4m_140779cb0
-
 // @f4 0x140779ce0
 // PathingLockData::PathingLockData   pathinglockdata.cpp:38
 namespace f4m_140779cf0 {
@@ -107,32 +75,6 @@ PathingLockData::PathingLockData(const uint32_t* id, bool lockedFlag) throw() : 
     }
 }
 }   // namespace f4m_140779cf0
-
-// @f4 0x140779da0
-// PathingLockData::~PathingLockData   pathinglockdata.cpp:47
-namespace f4m_140779db0 {
-struct Member18
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
-};
-extern void* DAT_142cffd78[];
-void ActorLockData_dtor(void* apThis);
-extern void* DAT_142cffd38[];
-
-void PathingLockData_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142cffd78;
-	ActorLockData_dtor(&apThis->k18);
-	apThis->pVtable = DAT_142cffd38;
-}
-}   // namespace f4m_140779db0
 
 // @f4 0x140779de0
 // PathingLockData::GetType   pathinglockdata.cpp:62
@@ -206,48 +148,6 @@ void* PathingLockData_Copy(Source* src)
     return obj;
 }
 }   // namespace f4m_140779e50
-
-// @f4 0x140779ee0
-// PathingLockData::CanTraverse   pathinglockdata.cpp:81
-namespace f4m_140779ef0 {
-// Reasoned: calls the fourth virtual with a zero value.
-class FUN_140779ef0_Object
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();    virtual void Apply(void* arg, float* value); // 0x18
-
-    void PathingLockData_CanTraverse(void* arg);
-};
-
-void FUN_140779ef0_Object::PathingLockData_CanTraverse(void* arg)
-{
-    float value = 0.0f;
-    Apply(arg, &value);
-}
-}   // namespace f4m_140779ef0
-
-// @f4 0x140779f10
-// PathingLockData::CanTraverse   pathinglockdata.cpp:91
-namespace f4m_140779f20 {
-// Reasoned: virtual 0x10 with an output flag that starts false.
-class FUN_140779f20_Object
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void* Query(void* a, void* b, bool* found); // 0x10
-
-    void* PathingLockData_CanTraverse_2(void* a, void* b);
-};
-
-void* FUN_140779f20_Object::PathingLockData_CanTraverse_2(void* a, void* b)
-{
-    bool found = false;
-    return Query(a, b, &found);
-}
-}   // namespace f4m_140779f20
 
 // @f4 0x14077a1f0
 // PathingLockData::Read   pathinglockdata.cpp:170
@@ -350,117 +250,6 @@ void Part_14077a200::PathingLockData_Read(Stream_14077a200* arStream)
 }
 }   // namespace f4m_14077a200
 
-// @f4 0x14077a350
-// <lambda_c80716561122c04fb234618c4b949bbd>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14077a360 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c8071656_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14077a360
-
-// @f4 0x14077a4d0
-// <lambda_b8eaf45be5dfc516deed936b43205f50>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14077a4e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_b8eaf45b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14077a4e0
-
-// @f4 0x14077a4f0
-// <lambda_b8eaf45be5dfc516deed936b43205f50>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14077a500 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_b8eaf45b(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14077a500
-
-// @f4 0x14077ad80
-// PathingLockData::`scalar deleting destructor'
-namespace f4m_14077ad90 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-struct PathingLockList;
-
-void ActorLockData_dtor(PathingLockList* list) throw();
-
-// Container of lock entries released by its destructor.
-struct PathingLockList
-{
-    uint8_t data[0x10];
-
-    ~PathingLockList() { ActorLockData_dtor(this); }
-};
-
-// Base of pathing lock data.
-class BSPathingLockData
-{
-public:
-    virtual ~BSPathingLockData() {}
-
-    uint8_t pad08[0x10];
-};
-
-// Pathing lock data owning a list of locks.
-class PathingLockData : public BSPathingLockData
-{
-public:
-    ~PathingLockData() throw() {}
-
-    PathingLockData* PathingLockData_scalar_deleting_destructor(uint32_t flags);
-
-    PathingLockList locks;  // 0x18
-};
-
-// Deleting destructor: destroys the object and frees it when asked to.
-PathingLockData* PathingLockData::PathingLockData_scalar_deleting_destructor(uint32_t flags)
-{
-    this->PathingLockData::~PathingLockData();
-    if (flags & 1)
-        GameHeapFree(this);
-    return this;
-}
-}   // namespace f4m_14077ad90
-
 // @f4 0x14077ae20
 // BSTDerivedCreator<PathingLockData,BSPathingLockData>::Create   bstcreatefactory.h:110
 namespace f4m_14077ae30 {
@@ -512,55 +301,6 @@ PathingLockData* BSTDerivedCreator_Create()
     return new (memory) PathingLockData;
 }
 }   // namespace f4m_14077ae30
-
-// @f4 0x142a658a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a658b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a658b0
-
-// @f4 0x142a658c0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a658d0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a658d0
-
-// @f4 0x142a658e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a658f0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a658f0
-
-// @f4 0x142a65900
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a65910 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a65910
 
 // @f4 0x142a65920
 // `dynamic initializer for 'registerPathingLockData''   pathinglockdata.cpp:25
@@ -621,40 +361,6 @@ void init_registerPathingLockData()
     atexit_f(destroy_registerPathingLockData);
 }
 }   // namespace f4m_142a65930
-
-// @f4 0x142a65a10
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a65a20 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a06df4;
-extern float DAT_145a06df8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    const float defaultValue = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = defaultValue;
-    DAT_145a06df4 = defaultValue;
-    DAT_145a06df8 = defaultValue;
-}
-}   // namespace f4m_142a65a20
-
-// @f4 0x142a65a40
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a65a50 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a06de4;
-extern float DAT_145a06de8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a06de4 = fHk2BSScaleSC;
-    DAT_145a06de8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a65a50
 
 // @f4 0x142bbe210
 // `dynamic atexit destructor for 'registerPathingLockData''

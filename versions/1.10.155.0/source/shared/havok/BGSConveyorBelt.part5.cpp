@@ -588,50 +588,6 @@ uint32_t lambda_1365669b_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140057890
 
-// @f4 0x140057ab0
-// <lambda_9d2ebbad3fa8c59f44a5bd074c33e858>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140057ab0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9d2ebbad_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140057ab0
-
-// @f4 0x140057c10
-// <lambda_92d99a07c3bc78983147c7ac0e9dd471>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140057c10 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_92d99a07_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140057c10
-
-// @f4 0x140057c30
-// <lambda_92d99a07c3bc78983147c7ac0e9dd471>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140057c30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_92d99a07(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140057c30
-
 // @f4 0x140057e70
 // BSVisit::TraverseScenegraphNPCollision<<lambda_1365669b757acdebbbc096e80f1525b0> >   bsnodevisitation.h:241
 namespace f4m_140057e70 {
@@ -915,32 +871,6 @@ int BSVisit_TraverseScenegraphNPCollision_4(Node* node, Context* context)
     return result;
 }
 }   // namespace f4m_140058110
-
-// @f4 0x140058260
-// hknpThreadSafetyCheck::Accessor<1>::Accessor<1>   hknpthreadsafetycheck.h:51
-namespace f4m_140058260 {
-extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void*);
-struct S { void* field0; };
-S* hknpThreadSafetyCheck_Accessor_ctor(S* self, void* p)
-{
-    self->field0 = p;
-    hknpThreadSafetyCheck_acquireWriteAccess(p);
-    return self;
-}
-}   // namespace f4m_140058260
-
-// @f4 0x140058280
-// hknpThreadSafetyCheck::Accessor<0>::Accessor<0>   hknpthreadsafetycheck.h:51
-namespace f4m_140058280 {
-extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void*);
-struct S { void* field0; };
-S* hknpThreadSafetyCheck_Accessor_ctor_2(S* self, void* p)
-{
-    self->field0 = p;
-    hknpThreadSafetyCheck_acquireReadAccess(p);
-    return self;
-}
-}   // namespace f4m_140058280
 
 // @f4 0x140058430
 // BGSConveyorBelt::ConveyorBelt::ConveyorBelt   bgsconveyorbelt.cpp:61
@@ -1255,27 +1185,6 @@ void BGSConveyorBelt::ConveyorBelt::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
     apLoadGameBuffer->LoadDataEndian(&Reverse, 1, 1);
 }
 }   // namespace f4m_140058d10
-
-// @f4 0x140058e30
-// bhkAutoWorldMark::MarkWorld   bhkautoworldmark.h:111
-namespace f4m_140058e30 {
-void hknpBSWorld_markForRead(void* p);
-void hknpBSWorld_markForWrite(void* p);
-
-struct T58e30 {
-    void* ptr;
-    uint32_t flag;
-};
-
-void bhkAutoWorldMark_MarkWorld(T58e30* self) {
-    void* p = self->ptr;
-    if (!p)
-        return;
-    if (self->flag == 0)
-        return hknpBSWorld_markForRead(p);
-    return hknpBSWorld_markForWrite(p);
-}
-}   // namespace f4m_140058e30
 
 // @f4 0x140058e50
 // BGSConveyorBelt::ConveyorBelt::OnDetach   bgsconveyorbelt.cpp:180
@@ -2029,121 +1938,6 @@ void ConveyorBelt_140059620::BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(hkn
 }
 }   // namespace f4m_140059620
 
-// @f4 0x140059740
-// bhkAutoWorldMark::UnmarkWorld   bhkautoworldmark.h:126
-namespace f4m_140059740 {
-extern "C" void hknpBSWorld_unmarkForRead(void*);
-extern "C" void hknpBSWorld_unmarkForWrite(void*);
-
-struct S_140059740 { void* f0; int f8; };
-
-void bhkAutoWorldMark_UnmarkWorld(S_140059740* self)
-{
-    void* p = self->f0;
-    if (!p)
-        return;
-    if (self->f8 == 0)
-        hknpBSWorld_unmarkForRead(p);
-    else
-        hknpBSWorld_unmarkForWrite(p);
-    self->f0 = 0;
-    self->f8 = 2;
-}
-}   // namespace f4m_140059740
-
-// @f4 0x140059780
-// hknpWorld::accessMaterialLibrary   hknpworld.inl:298
-namespace f4m_140059780 {
-// The first sub-object reset.  src: traced callee
-extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* sub);
-
-// The second sub-object reset.  src: traced callee
-extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* sub);
-
-// The third sub-object reset.  src: traced callee
-extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* sub);
-
-// The fourth sub-object reset.  src: traced callee
-extern "C" void hknpThreadSafetyCheck_releaseWriteAccess(void* sub);
-
-// The sub-object reset four times in turn.  src: reasoned name
-struct Sub {
-    uint8_t m_pad000[0x30];
-};
-
-// The owner.  src: reasoned name
-struct Self {
-    uint8_t m_pad000[0x5c8];
-    void* m_pField5c8;   // +0x5c8
-    uint8_t m_pad5d0[0xc0];
-    Sub m_sub690;        // +0x690
-};
-
-// A handle to the sub-object; the struct wrapper pins the register colouring.
-// src: reasoned name
-struct SubHandle {
-    Sub* m_pSub;
-};
-
-// Resets the four sub-systems and returns the saved field.  src: reasoned name
-void* hknpWorld_accessMaterialLibrary(Self* self)
-{
-    SubHandle handle;
-    handle.m_pSub = &self->m_sub690;
-
-    hknpThreadSafetyCheck_acquireWriteAccess(handle.m_pSub);
-    hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
-    hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
-
-    void* r = self->m_pField5c8;
-
-    hknpThreadSafetyCheck_releaseWriteAccess(handle.m_pSub);
-    return r;
-}
-}   // namespace f4m_140059780
-
-// @f4 0x140059800
-// hknpWorld::checkNotInSimulation   hknpworld.inl:402
-namespace f4m_140059800 {
-extern "C" {
-    void hknpThreadSafetyCheck_acquireReadAccess(void* p);
-    void hknpThreadSafetyCheck_releaseReadAccess(void* p);
-}
-
-void hknpWorld_checkNotInSimulation(char* self)
-{
-    char* p = self + 0x690;
-    hknpThreadSafetyCheck_acquireReadAccess(p);
-    hknpThreadSafetyCheck_releaseReadAccess(p);
-}
-}   // namespace f4m_140059800
-
-// @f4 0x140059840
-// hknpWorld::getMaterialLibrary   hknpworld.inl:289
-namespace f4m_140059840 {
-struct hknpThreadSafetyCheck {
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
-
-struct ReadAccessGuard {
-  hknpThreadSafetyCheck* check;
-
-  ReadAccessGuard(hknpThreadSafetyCheck* value) : check(value) {
-    check->acquireReadAccess();
-  }
-  ~ReadAccessGuard() {
-    check->releaseReadAccess();
-  }
-};
-
-uint64_t hknpWorld_getMaterialLibrary(int64_t argument1)
-{
-  ReadAccessGuard guard((hknpThreadSafetyCheck*)(argument1 + 0x690));
-  return *(uint64_t*)(argument1 + 0x5c8);
-}
-}   // namespace f4m_140059840
-
 // @f4 0x1429a2a80
 // BGSConveyorBelt::`dynamic initializer for 'ConveyorBeltVelocityNodeNameSC''   bgsconveyorbelt.cpp:419
 namespace f4m_1429a2a90 {
@@ -2177,19 +1971,6 @@ int BGSConveyorBelt_init_ConveyorBeltsNodeNameSC()
     return atexit_f(BGSConveyorBelt_destroy_ConveyorBeltsNodeNameSC);
 }
 }   // namespace f4m_1429a2ac0
-
-// @f4 0x1429a2af0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a2b00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a2b00
 
 // @f4 0x1429a2b10
 // BGSConveyorBelt::`dynamic initializer for 'registerConveyorBelt''   bgsconveyorbelt.cpp:416
@@ -2242,42 +2023,6 @@ int InitCreator_1429a2b20() {
     return atexit(BGSConveyorBelt_destroy_registerConveyorBelt);
 }
 }   // namespace f4m_1429a2b20
-
-// @f4 0x1429a2be0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a2bf0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458cf104;
-extern "C" float DAT_1458cf108;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458cf104 = v;
-    DAT_1458cf108 = v;
-}
-}   // namespace f4m_1429a2bf0
-
-// @f4 0x1429a2c10
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a2c20 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458cf0f4;
-extern "C" float DAT_1458cf0f8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458cf0f4 = v;
-    DAT_1458cf0f8 = v;
-}
-}   // namespace f4m_1429a2c20
 
 // @f4 0x142b529a0
 // BGSConveyorBelt::`dynamic atexit destructor for 'ConveyorBeltVelocityNodeNameSC''

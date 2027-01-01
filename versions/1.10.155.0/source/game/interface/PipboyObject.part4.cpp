@@ -8,70 +8,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x140c312c0
-// PipboyObject::PipboyObject   pipboyobject.cpp:27
-namespace f4m_140c312d0 {
-extern "C" uint32_t DAT_143785a04;
-extern "C" uint32_t DAT_1436d13e4;
-extern "C" void BSTArrayBase_ctor(BSTArrayBase* apBase);
-extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
-
-class PipboyValue {
-public:
-    PipboyValue(unsigned __int64 aParent);
-    virtual void vfn0();
-
-    uint32_t uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
-
-template <uint32_t* Sentinel>
-struct ScatterTableStandin {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t uiCapacity;
-    uint32_t uiFreeCount;
-    uint32_t uiLastFree;
-    void* pSentinel;
-    uint64_t unk20;
-    void* pEntries;
-
-    ScatterTableStandin()
-        : uiCapacity(0),
-          uiFreeCount(0),
-          uiLastFree(0),
-          pSentinel(Sentinel),
-          pEntries(0) {}
-};
-
-struct HeapArrayStandin {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    HeapArrayStandin() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-class PipboyObject : public PipboyValue {
-public:
-    PipboyObject(PipboyValue* apParent);
-
-    ScatterTableStandin<&DAT_143785a04> MemberMap;
-    ScatterTableStandin<&DAT_1436d13e4> AddedMemberIds;
-    HeapArrayStandin RemovedMemberIds;
-    bool bNewlyCreated;
-};
-
-// src: PC_PDB_2019 0x140c312d0
-PipboyObject::PipboyObject(PipboyValue* apParent)
-    : PipboyValue(reinterpret_cast<unsigned __int64>(apParent)),
-      bNewlyCreated(true) {}
-}   // namespace f4m_140c312d0
-
 // @f4 0x140c31340
 // PipboyObject::~PipboyObject   pipboyobject.cpp:32
 namespace f4m_140c31350 {
@@ -1846,30 +1782,3 @@ void _140c32290_TraverseEntries(_140c32290_Table* table) {
     }
 }
 }   // namespace f4m_140c32290
-
-// @f4 0x140c32980
-// PipboyObject::`scalar deleting destructor'
-namespace f4m_140c32990 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class PipboyObject;
-
-void PipboyObject_dtor(PipboyObject* object);  // PipboyObject's destructor
-
-// src: RTTI (slot 0 of PipboyObject's vtable, .?AVPipboyObject@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PipboyObject* object, unsigned int flags)
-{
-    PipboyObject_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c32990

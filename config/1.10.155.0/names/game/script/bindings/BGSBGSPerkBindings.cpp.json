@@ -27,8 +27,6 @@
 "?BSScript_Constants_init_sUngroupedPropertyGroupNameC@f4m_142ad78a0@@YAXXZ": "BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''",
 "?DAT_142c4bb83@f4m_142ad7810@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c4bb83@f4m_142ad78a0@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
-"?GameScript_BindBGSPerkToScript@f4m_1413b18a0@@YAXXZ": "?BindBGSPerkToScript@GameScript@@YAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?GameScript_BindBGSPerkTypeToScript@f4m_1413b1880@@YAXPEAPEAX@Z": "?BindBGSPerkTypeToScript@GameScript@@YAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?atexit_f@f4m_142ad77e0@@YAHP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142ad7810@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142ad7840@@YAHP6AXXZ@Z": "atexit",

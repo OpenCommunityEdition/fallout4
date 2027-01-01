@@ -1862,86 +1862,6 @@ void UnlinkedTypes_Object_dtor(int64_t argument1)
 }
 }   // namespace f4m_14278ed20
 
-// @f4 0x14278f280
-// BSScript::UnlinkedTypes::`anonymous namespace'::CountInstructionInfo::operator()   bsscriptunlinkedtypes.cpp:68
-namespace f4m_14278f290 {
-uint32_t UnlinkedTypes_CountInstructionInfo_op_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 6);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(arg3);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x14) = 0;
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) < static_cast<int32_t>(0x14))) {
-        if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) <= static_cast<int32_t>(0x16))) {
-            if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) > static_cast<int32_t>(0x19))) {
-                *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 9);
-                return 1;
-            }
-            return 1;
-        }
-        *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xc) + 1);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(arg3 - 0x1);
-        return 1;
-    }
-    return 1;
-}
-}   // namespace f4m_14278f290
-
-// @f4 0x14278f2c0
-// BSScript::UnlinkedTypes::`anonymous namespace'::CountInstructionInfo::operator()   bsscriptunlinkedtypes.cpp:106
-namespace f4m_14278f2d0 {
-namespace BSScript {
-namespace ByteCode {
-
-class Argument {
-public:
-    unsigned int GetBitStreamSize(unsigned int aFirst, unsigned int aSecond) const;
-};
-
-}  // namespace ByteCode
-
-namespace BSContainer {
-
-enum class ForEachResult : unsigned int {
-    kContinue = 1,
-};
-
-}  // namespace BSContainer
-
-namespace UnlinkedTypes {
-
-// Accumulates bit-stream sizes while the unlinked-type walker visits bytecode.
-class CountInstructionInfo {
-public:
-    unsigned int vptrLow;         // +0x0
-    unsigned int vptrHigh;        // +0x4
-    unsigned int totalSize;       // +0x8
-    unsigned int reservedC;       // +0xc
-    unsigned int instructionLimit;// +0x10
-    unsigned int instructionIndex;// +0x14
-    unsigned int firstArg;        // +0x18
-    unsigned int secondArg;       // +0x1c
-
-    BSContainer::ForEachResult operator()(ByteCode::Argument const& aArgument);
-};
-
-}  // namespace UnlinkedTypes
-}  // namespace BSScript
-
-namespace BSScript {
-
-// src: PC_PDB_2019 0x14278f2d0
-BSContainer::ForEachResult UnlinkedTypes::CountInstructionInfo::operator()(ByteCode::Argument const& aArgument)
-{
-    if (instructionIndex < instructionLimit) {
-        totalSize += aArgument.GetBitStreamSize(firstArg, secondArg);
-    }
-    ++instructionIndex;
-    return BSContainer::ForEachResult::kContinue;
-}
-
-}  // namespace BSScript
-}   // namespace f4m_14278f2d0
-
 // @f4 0x14278f3b0
 // BSScript::UnlinkedTypes::`anonymous namespace'::WriteInstructionsFunctor::operator()   bsscriptunlinkedtypes.cpp:175
 namespace f4m_14278f3c0 {
@@ -2226,13 +2146,6 @@ int UnlinkedTypes_BuildInstructionOffsetMapFunctor_op_call(Object* apArg1, int a
 }
 }   // namespace f4m_14278f530
 
-// @f4 0x14278f5d0
-// BSScript::UnlinkedTypes::`anonymous namespace'::BuildInstructionOffsetMapFunctor::operator()   bsscriptunlinkedtypes.cpp:259
-namespace f4m_14278f5e0 {
-// Returns zero.
-int UnlinkedTypes_BuildInstructionOffsetMapFunctor_op_call_2() { return 0; }
-}   // namespace f4m_14278f5e0
-
 // @f4 0x14278f5e0
 // BSScript::UnlinkedTypes::`anonymous namespace'::UnpackInstructionsFunctor::~UnpackInstructionsFunctor   bsscriptunlinkedtypes.cpp:299
 namespace f4m_14278f5f0 {
@@ -2438,16 +2351,6 @@ namespace UnlinkedTypes
 }
 }
 }   // namespace f4m_14278f680
-
-// @f4 0x14278f8d0
-// BSScript::UnlinkedTypes::`anonymous namespace'::CollectStringsFunctor::operator()   bsscriptunlinkedtypes.cpp:398
-namespace f4m_14278f8e0 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int UnlinkedTypes_CollectStringsFunctor_op_call()
-{
-    return 0x1;
-}
-}   // namespace f4m_14278f8e0
 
 // @f4 0x14278f8e0
 // BSScript::UnlinkedTypes::`anonymous namespace'::CollectStringsFunctor::operator()   bsscriptunlinkedtypes.cpp:407
@@ -2801,36 +2704,6 @@ uint32_t lambda_aa2e6866_op_call(void* self, void* key, UnlinkedState* apState) 
     return 1;
 }
 }   // namespace f4m_14278fec0
-
-// @f4 0x142790950
-// BSScript::ErrorLogger::PostError<char const [50]>   bsscripterrorlogger.h:249
-namespace f4m_142790960 {
-struct StackObj20
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-extern unsigned char DAT_142d8dce0[];
-void BSFixedString_ctor_2(void*);
-void BSFixedString_dtor(void*);
-void BSScript_ICachedErrorMessage_ctor(void*, void*, void*, int);
-void BSScript_ICachedErrorMessage_dtor(void*);
-void BSScript_ErrorLogger_PostCachedError_2(void*, void*, void*, int);
-
-void BSScript_ErrorLogger_PostError(void* apArg1, void* apArg2, void* apArg3, int apArg4)
-{
-    StackObj20 tmp;
-    unsigned char tmp2[16];
-    BSScript_ICachedErrorMessage_ctor(&tmp, apArg2, apArg3, apArg4);
-    tmp.m8 = apArg2;
-    tmp.m0 = DAT_142d8dce0;
-    BSFixedString_ctor_2(tmp2);
-    BSScript_ErrorLogger_PostCachedError_2(apArg1, &tmp, apArg3, apArg4);
-    BSFixedString_dtor(tmp2);
-    BSScript_ICachedErrorMessage_dtor(&tmp);
-}
-}   // namespace f4m_142790960
 
 // @f4 0x1427909e0
 // BSScript::ErrorLogger::PostError<<lambda_101df2fa8f221612756e26cbcc27a354> >   bsscripterrorlogger.h:236
@@ -3363,37 +3236,6 @@ void* NativeFunctionStub_CreationParameters_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_142791670
-
-// @f4 0x1427917b0
-// BSScript::UnlinkedTypes::`anonymous namespace'::UnpackInstructionsFunctor::UnpackInstructionsFunctor   bsscriptunlinkedtypes.cpp:272
-namespace f4m_1427917c0 {
-extern uint8_t DAT_143082168[];
-extern uint8_t DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
-
-uint64_t *
-UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *argument1,uint64_t argument2,uint64_t argument3,uint32_t argument4)
-
-{
-  uint64_t value1;
-  
-  argument1[1] = argument2;
-  argument1[2] = argument3;
-  *(uint32_t *)(argument1 + 3) = argument4;
-  *argument1 = (uint64_t)DAT_143082168;
-  if (DAT_1438cce00 != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(reinterpret_cast<uintptr_t>(&DAT_1438cce00)));
-  }
-  value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)));
-  argument1[4] = value1;
-  argument1[5] = 0;
-  argument1[6] = 0;
-  argument1[7] = 0;
-  return argument1;
-}
-}   // namespace f4m_1427917c0
 
 // @f4 0x142791c40
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_101df2fa8f221612756e26cbcc27a354> >::~CachedErrorMessageImpl<<lambda_101df2fa8f221612756e26cbcc27a354> >
@@ -4419,30 +4261,6 @@ Object_142792970* UnlinkedTypes_InstructionBuilder_scalar_deleting_destructor(Ob
 }
 }   // namespace f4m_142792970
 
-// @f4 0x142792c60
-// BSScript::UnlinkedTypes::`anonymous namespace'::UnpackInstructionsFunctor::`scalar deleting destructor'
-namespace f4m_142792c70 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void UnlinkedTypes_UnpackInstructionsFunctor_dtor(void*, int);
-
-void* UnlinkedTypes_UnpackInstructionsFunctor_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    UnlinkedTypes_UnpackInstructionsFunctor_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142792c70
-
 // @f4 0x142792cc0
 // BSScript::UnlinkedTypes::`anonymous namespace'::WriteInstructionsFunctor::`scalar deleting destructor'
 namespace f4m_142792cd0 {
@@ -4911,186 +4729,3 @@ void Internal_CachedErrorMessageImpl_GetErrorMsg_9(Object* apArg1, void* apArg2)
     BSFixedString_op_assign(apArg2, &apArg1->m10);
 }
 }   // namespace f4m_142793510
-
-// @f4 0x142793690
-// BSBitReader::Peek   bsbitstream.h:91
-namespace f4m_1427936a0 {
-struct Reader_1427936a0 {
-    const uint64_t* words;  // 00
-    uint64_t shift;         // 08
-};
-
-// The next count bits at the reader's position (spanning into the following word when needed).
-uint64_t BSBitReader_Peek(const Reader_1427936a0* reader, uint64_t count)
-{
-    const uint64_t* words = reader->words;
-    uint64_t shift = reader->shift;
-    uint64_t value = words[0] >> shift;
-    if (shift + count > 0x40) {
-        value += words[1] << static_cast<uint8_t>(0x40 - shift);
-    }
-    return value & ((static_cast<uint64_t>(1) << count) - 1);
-}
-}   // namespace f4m_1427936a0
-
-// @f4 0x1427936d0
-// BSBitWriter::Poke   bsbitstream.h:234
-namespace f4m_1427936e0 {
-struct BitWriter_1427936e0
-{
-    uint64_t* words;  
-    uint64_t bitPos;  
-};
-
-void BSBitWriter_Poke(BitWriter_1427936e0* writer, uint64_t value, uint64_t bitCount)
-{
-    uint64_t mask = (1ULL << bitCount) - 1;
-    value &= mask;
-    uint64_t* words = writer->words;
-    uint64_t shift = writer->bitPos;
-    words[0] = (words[0] & ~(mask << shift)) | (value << shift);
-    if (writer->bitPos + bitCount > 64)
-    {
-        uint64_t remaining = 64 - writer->bitPos;
-        writer->words[1] = (writer->words[1] & ~(mask >> remaining)) | (value >> remaining);
-    }
-}
-}   // namespace f4m_1427936e0
-
-// @f4 0x142b491e0
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142b491f0 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142b491f0
-
-// @f4 0x142b49210
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142b49220 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142b49220
-
-// @f4 0x142b49240
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142b49250 {
-class BSFixedString;
-
-extern BSFixedString sSelfVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sSelfVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142b49250
-
-// @f4 0x142b49270
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142b49280 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142b49280
-
-// @f4 0x142b492a0
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142b492b0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142b492b0
-
-// @f4 0x142c07bd0
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142c07be0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142c07be0
-
-// @f4 0x142c07be0
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142c07bf0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142c07bf0
-
-// @f4 0x142c07bf0
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142c07c00 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142c07c00
-
-// @f4 0x142c07c00
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142c07c10 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142c07c10
-
-// @f4 0x142c07c10
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142c07c20 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142c07c20

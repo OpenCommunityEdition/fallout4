@@ -13,10 +13,7 @@
 "?unpack@hkDiagonalizedMassProperties@f4m_14174e400@@QEBAXPEAUhkMassProperties@2@@Z": "?unpack@hkDiagonalizedMassProperties@@QEBAXPEAUhkMassProperties@@@Z"
 },
 "4": {
-"?DAT_142dc3ea0@f4m_14174e840@@3QBMB": "hkVector4fComparison_maskToComparison+0x20",
-"?DAT_142dc3ec0@f4m_14174e840@@3QBMB": "hkVector4fComparison_maskToComparison+0x40",
 "?convertInertiaTensorToPrincipleAxis@hkInertiaTensorComputer@f4m_14174e4a0@@SAXAEAVhkMatrix3f@@AEAVhkRotationf@@@Z": "?convertInertiaTensorToPrincipleAxis@hkInertiaTensorComputer@@SAXAEAVhkMatrix3f@@AEAVhkRotationf@@@Z",
-"?hkMatrix3UtilImpl_getDiagonal@f4m_14174e840@@YAXPEBT__m128@@PEAT2@@Z": "?_getDiagonal@?$hkMatrix3UtilImpl@M@@SAXAEBVhkMatrix3f@@AEAVhkVector4f@@@Z",
 "?hkPackedVector3_unpack@f4m_14174e890@@YAXPEBXPEAT__m128@@@Z": "?unpack@hkPackedVector3@@QEBAXAEAVhkVector4f@@@Z",
 "?pack@hkCompressedMassProperties@f4m_14174e4a0@@QEAAXAEBUhkMassProperties@2@@Z": "?pack@hkCompressedMassProperties@@QEAAXAEBUhkMassProperties@@@Z",
 "?pack@hkDiagonalizedMassProperties@f4m_14174e330@@QEAAXAEBUhkMassProperties@2@@Z": "?pack@hkDiagonalizedMassProperties@@QEAAXAEBUhkMassProperties@@@Z",

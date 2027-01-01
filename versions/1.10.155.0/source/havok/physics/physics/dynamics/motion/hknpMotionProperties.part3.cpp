@@ -3,16 +3,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x1417bf050
-// hknpMotionProperties::hknpMotionProperties   hknpmotionproperties.cpp:26
-namespace f4m_1417bf060 {
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
-void* hknpMotionProperties_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_1417bf060
-
 // @f4 0x1417bf060
 // hknpMotionProperties::setPreset   hknpmotionproperties.cpp:29
 namespace f4m_1417bf070 {

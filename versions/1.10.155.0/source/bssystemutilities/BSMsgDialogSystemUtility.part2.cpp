@@ -7,44 +7,6 @@
 #include <sstream>
 #include <stdlib.h>
 
-// @f4 0x14292d7d0
-// BSMsgDialogSystemUtility::~BSMsgDialogSystemUtility   bsmsgdialogsystemutility.cpp:25
-namespace f4m_14292d7e0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_1430a2200[];
-}
-
-void BSMsgDialogSystemUtility_dtor(void* self)
-{
-    *(void**)self = DAT_1430a2200;
-}
-}   // namespace f4m_14292d7e0
-
-// @f4 0x14292d7f0
-// BSMsgDialogSystemUtility::BSMsgDialogSystemUtility   bsmsgdialogsystemutility.cpp:18
-namespace f4m_14292d800 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	unsigned char uc;
-	char pad0d[0x3];
-	unsigned __int64 u10;
-};
-extern void* DAT_1430a2200[];
-
-Object* BSMsgDialogSystemUtility_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_1430a2200;
-	apThis->u8 = 0;
-	apThis->uc = 0;
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_14292d800
-
 // @f4 0x14292d810
 // BSMsgDialogSystemUtility::`scalar deleting destructor'
 namespace f4m_14292d820 {

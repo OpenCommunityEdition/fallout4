@@ -226,15 +226,6 @@ void PowerUtils_PowerGridPtrArray::MoveItems(uint32_t destIndex, uint32_t srcInd
 }
 }   // namespace f4m_1402452c0
 
-// @f4 0x140245780
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned   bstscattertable.h:148
-namespace f4m_140245790 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor()
-{
-}
-}   // namespace f4m_140245790
-
 // @f4 0x140245790
 // BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *,BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPo   bstscattertable.h:148
 namespace f4m_1402457a0 {
@@ -243,15 +234,6 @@ void BSTScatterTableKernel_NoOpFunctor_2()
 {
 }
 }   // namespace f4m_1402457a0
-
-// @f4 0x1402457a0
-// BSTScatterTableKernel<BSTScatterTableTraits<PowerUtils::GridConnection,PowerUtils::GridConnection,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>,BSTScatterTableHeapA   bstscattertable.h:148
-namespace f4m_1402457b0 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_3()
-{
-}
-}   // namespace f4m_1402457b0
 
 // @f4 0x1402457b0
 // BSTEventSource<Workshop::BuildableAreaEvent>::Notify   bstevent.h:207

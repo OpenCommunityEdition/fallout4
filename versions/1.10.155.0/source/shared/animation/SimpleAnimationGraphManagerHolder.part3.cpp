@@ -94,25 +94,6 @@ void SimpleAnimationGraphManagerHolder_dtor(Object* apArg1)
 }
 }   // namespace f4m_140821720
 
-// @f4 0x140821a70
-// SimpleAnimationGraphManagerHolder::HasAnimationLoadingTask   simpleanimationgraphmanagerholder.cpp:118
-namespace f4m_140821a80 {
-// SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask: whether the pointer at +0x10 is set.
-// src: reasoned (name unknown)
-struct Object_140821a80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    void*    value;  // 10
-
-    bool SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask();
-};
-
-bool Object_140821a80::SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask()
-{
-    return value != 0;
-}
-}   // namespace f4m_140821a80
-
 // @f4 0x140821a80
 // SimpleAnimationGraphManagerHolder::IsAnimationLoadingComplete   simpleanimationgraphmanagerholder.cpp:125
 namespace f4m_140821a90 {
@@ -502,55 +483,6 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_2(Group141c9e280* self, u
 }
 }   // namespace f4m_140821f10
 
-// @f4 0x1408220d0
-// SimpleAnimationGraphManagerLoadingTask::SimpleAnimationGraphManagerLoadingTask   simpleanimationgraphmanagerholder.cpp:36
-namespace f4m_1408220e0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x58];
-	void** pVtable60;
-	char pad68[0x2b0];
-	unsigned __int64 u318;
-};
-
-extern void* DAT_142d06018[];
-extern void* DAT_142d060e0[];
-void IAnimationGraphManagerLoadingTask_ctor(Object*, unsigned __int64, unsigned int);
-
-Object* SimpleAnimationGraphManagerLoadingTask_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
-{
-	IAnimationGraphManagerLoadingTask_ctor(apThis, auiArg2, (unsigned int)auiArg3);
-	apThis->u318 = auiArg1;
-	apThis->pVtable = DAT_142d06018;
-	apThis->pVtable60 = DAT_142d060e0;
-	return apThis;
-}
-}   // namespace f4m_1408220e0
-
-// @f4 0x140822140
-// SimpleAnimationGraphManagerLoadingTask::~SimpleAnimationGraphManagerLoadingTask   simpleanimationgraphmanagerholder.cpp:40
-namespace f4m_140822150 {
-extern "C" void* DAT_142d06018;
-extern "C" void* DAT_142d060e0;
-extern "C" void IAnimationGraphManagerLoadingTask_CancelLoadingTask(void* self);
-extern "C" void IAnimationGraphManagerLoadingTask_dtor(void* self);
-
-extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    int32_t state = *reinterpret_cast<int32_t*>(p + 0x34);
-    *reinterpret_cast<void**>(p) = &DAT_142d06018;
-    *reinterpret_cast<void**>(p + 0x60) = &DAT_142d060e0;
-    if (state < 4) {
-        IAnimationGraphManagerLoadingTask_CancelLoadingTask(self);
-    }
-    IAnimationGraphManagerLoadingTask_dtor(self);
-}
-}   // namespace f4m_140822150
-
 // @f4 0x1408221f0
 // SimpleAnimationGraphManagerHolder::`scalar deleting destructor'
 namespace f4m_140822200 {
@@ -574,66 +506,6 @@ void* SimpleAnimationGraphManagerHolder_scalar_deleting_destructor(void* apArg1,
     return apArg1;
 }
 }   // namespace f4m_140822200
-
-// @f4 0x140822250
-// SimpleAnimationGraphManagerLoadingTask::`scalar deleting destructor'
-namespace f4m_140822260 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x2c];
-    int m34; // +0x34
-    uint8_t pad38[0x28];
-    void* m60; // +0x60
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d06018[];
-extern unsigned char DAT_142d060e0[];
-extern unsigned char DAT_1438cc980[];
-void* IAnimationGraphManagerLoadingTask_dtor(Object*);
-void* IAnimationGraphManagerLoadingTask_CancelLoadingTask(Object*, int);
-void* MemoryManager_Deallocate(void*, Object*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-Object* SimpleAnimationGraphManagerLoadingTask_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d06018;
-    apArg1->m60 = DAT_142d060e0;
-    if (apArg1->m34 < 4)
-    {
-        IAnimationGraphManagerLoadingTask_CancelLoadingTask(apArg1, apArg2);
-    }
-    IAnimationGraphManagerLoadingTask_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140822260
-
-// @f4 0x1408222e0
-// SimpleAnimationGraphManagerLoadingTask::GetGraphManagerToLoad   simpleanimationgraphmanagerholder.cpp:48
-namespace f4m_1408222f0 {
-// src: reasoned name. An object with a void* field at +0x318.
-struct FieldHolder_ptr_318 {
-    char unk00[0x318];
-    void* field;  // 318
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* SimpleAnimationGraphManagerLoadingTask_GetGraphManagerToLoad(const FieldHolder_ptr_318* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408222f0
 
 // @f4 0x140822340
 // SimpleAnimationGraphManagerLoadingTask::ReportTaskFinished   simpleanimationgraphmanagerholder.cpp:53

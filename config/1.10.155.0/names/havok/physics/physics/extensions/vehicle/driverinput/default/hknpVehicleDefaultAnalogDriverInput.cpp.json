@@ -1,12 +1,10 @@
 {
 "2": {
-"?calcSteeringInput@hknpVehicleDefaultAnalogDriverInput@f4m_141f96020@@QEBAMMPEBUhknpVehicleInstance@2@PEBUhknpVehicleDriverInputAnalogStatus@2@AEAUFilteredDriverInputOutput@12@@Z": "?calcSteeringInput@hknpVehicleDefaultAnalogDriverInput@@UEBAMMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
-"?hknpVehicleDefaultAnalogDriverInput_calcBrakeInput@f4m_141f95c90@@YAMPEAUFlagHolder2_141f95c90@1@PEAXPEAUFlagHolder_141f95c90@1@PEAUValueHolder_141f95c90@1@@Z": "?calcBrakeInput@hknpVehicleDefaultAnalogDriverInput@@UEBAMMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z"
+"?calcSteeringInput@hknpVehicleDefaultAnalogDriverInput@f4m_141f96020@@QEBAMMPEBUhknpVehicleInstance@2@PEBUhknpVehicleDriverInputAnalogStatus@2@AEAUFilteredDriverInputOutput@12@@Z": "?calcSteeringInput@hknpVehicleDefaultAnalogDriverInput@@UEBAMMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z"
 },
 "3": {
 "?DAT_142e93200@f4m_141f95ae0@@3PAEA": "??_7hknpVehicleDriverInputAnalogStatus@@6B@",
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f95cd0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?calcAcceleratorInput@hknpVehicleDefaultAnalogDriverInput@f4m_141f95c30@@UEBAMMPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputAnalogStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcAcceleratorInput@hknpVehicleDefaultAnalogDriverInput@@UEBAMMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
 "?calcDriverInput@hknpVehicleDefaultAnalogDriverInput@f4m_141f95b70@@UEAAXMPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcDriverInput@hknpVehicleDefaultAnalogDriverInput@@UEAAXMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
 "?calcTryingToReverse@hknpVehicleDefaultAnalogDriverInput@f4m_141f95cd0@@UEAA?AVhkBool@@MPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputAnalogStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcTryingToReverse@hknpVehicleDefaultAnalogDriverInput@@UEAA?AVhkBool@@MPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
 "?hkMath_fabs@f4m_141f95ac0@@YAMM@Z": "hkMath::fabs",

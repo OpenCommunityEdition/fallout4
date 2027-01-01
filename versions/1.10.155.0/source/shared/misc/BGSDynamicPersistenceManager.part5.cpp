@@ -9,48 +9,6 @@
 #include <emmintrin.h>
 #include <string.h>
 
-// @f4 0x14018b670
-// QueuedPromoteReferencesTask::~QueuedPromoteReferencesTask   bgsdynamicpersistencemanager.cpp:39
-namespace f4m_14018b680 {
-void BSTArrayBase_dtor(BSTArrayBase*) throw();
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
-
-struct StoredArray_14018b680 {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase entries;
-    ~StoredArray_14018b680() throw()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            entries.size = 0;
-        }
-        BSTArrayBase_dtor(&entries);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-};
-
-class QueuedTaskBase_FUN_141ca4c30
-{
-public:
-    virtual ~QueuedTaskBase_FUN_141ca4c30() throw();
-    char pad[0x38];
-};
-
-// src: RTTI (vtable ??_7QueuedPromoteReferencesTask@@6B@)
-class QueuedPromoteReferencesTask : public QueuedTaskBase_FUN_141ca4c30
-{
-public:
-    virtual ~QueuedPromoteReferencesTask();
-
-    StoredArray_14018b680 first;    // 0x40
-    StoredArray_14018b680 second;   // 0x58
-};
-
-QueuedPromoteReferencesTask::~QueuedPromoteReferencesTask()
-{
-}
-}   // namespace f4m_14018b680
-
 // @f4 0x14018b700
 // QueuedPromoteReferencesTask::Run   bgsdynamicpersistencemanager.cpp:44
 namespace f4m_14018b710 {
@@ -83,25 +41,6 @@ void QueuedPromoteReferencesTask_Run(Owner_14018b710* owner)
     BSResource_IEntryDB_bPrimaryLoadingThreadActive = stillSet ? saved : current;
 }
 }   // namespace f4m_14018b710
-
-// @f4 0x14018b770
-// QueuedPromoteReferencesTask::AddReference   bgsdynamicpersistencemanager.cpp:82
-namespace f4m_14018b780 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-void BSTArray_Add(void*);
-
-void QueuedPromoteReferencesTask_AddReference(Object* apArg1)
-{
-    BSTArray_Add(&apArg1->m40);
-}
-}   // namespace f4m_14018b780
 
 // @f4 0x14018b780
 // QueuedPromoteReferencesTask::QueueMe   bgsdynamicpersistencemanager.cpp:88
@@ -258,19 +197,6 @@ Object* BGSDynamicPersistenceManager_ctor(Object* self)
     return self;
 }
 }   // namespace f4m_14018b830
-
-// @f4 0x14018b860
-// BGSDynamicPersistenceManager::~BGSDynamicPersistenceManager   bgsdynamicpersistencemanager.cpp:99
-namespace f4m_14018b870 {
-extern void* DAT_1458d0888;
-void BSTArray_dtor();
-
-void BGSDynamicPersistenceManager_dtor()
-{
-    BSTArray_dtor();
-    DAT_1458d0888 = 0;
-}
-}   // namespace f4m_14018b870
 
 // @f4 0x14018b880
 // BGSDynamicPersistenceManager::Create   bgsdynamicpersistencemanager.cpp:104
@@ -711,51 +637,6 @@ void BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor()
 }
 }   // namespace f4m_14018cb20
 
-// @f4 0x14018cf10
-// <lambda_f8b0ce1b3adbe18bf14ad917fbf913b2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14018cf20 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f8b0ce1b_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14018cf20
-
-// @f4 0x14018d070
-// <lambda_b2c00633163bf8db3532ed14579da27d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14018d080 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_b2c00633_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14018d080
-
-// @f4 0x14018d090
-// <lambda_b2c00633163bf8db3532ed14579da27d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14018d0a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_b2c00633(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14018d0a0
-
 // @f4 0x14018d380
 // BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::Add<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,TESForm *>   bstarray.inl:641
 namespace f4m_14018d390 {
@@ -927,47 +808,6 @@ bool UInt32ScrapTree::InsertEntry(
 }
 }   // namespace f4m_14018d700
 
-// @f4 0x14018dbf0
-// BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_14018dc00 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_14018dc00
-
-// @f4 0x14018df50
-// BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_14018df60 {
-struct Anonymous_namespace_QueuedDemote;  // `anonymous_namespace'::QueuedDemote
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<`anonymous_namespace'::QueuedDemote, BSTArrayHeapAllocator>
-struct Anonymous_namespace_QueuedDemoteArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void Anonymous_namespace_QueuedDemoteArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_14018df60
-
 // @f4 0x14018e560
 // BGSDynamicPersistenceManager::`scalar deleting destructor'
 namespace f4m_14018e570 {
@@ -993,72 +833,6 @@ void* BGSDynamicPersistenceManager_scalar_deleting_destructor(void* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_14018e570
-
-// @f4 0x14018e610
-// QueuedPromoteReferencesTask::`scalar deleting destructor'
-namespace f4m_14018e620 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void QueuedPromoteReferencesTask_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* QueuedPromoteReferencesTask_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    QueuedPromoteReferencesTask_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14018e620
-
-// @f4 0x14018e820
-// BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14018e830 {
-struct Anonymous_namespace_QueuedDemote;  // `anonymous_namespace'::QueuedDemote
-
-// BSTArray<`anonymous_namespace'::QueuedDemote, BSTArrayHeapAllocator>
-struct Anonymous_namespace_QueuedDemoteArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_QueuedDemoteArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(`anonymous_namespace'::QueuedDemote) */);
-}
-}   // namespace f4m_14018e830
-
-// @f4 0x14018e9e0
-// BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_14018e9f0 {
-struct Anonymous_namespace_QueuedDemote;  // `anonymous_namespace'::QueuedDemote
-
-// BSTArray<`anonymous_namespace'::QueuedDemote, BSTArrayHeapAllocator>
-struct Anonymous_namespace_QueuedDemoteArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_QueuedDemoteArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_14018e9f0
 
 // @f4 0x14018ec90
 // BSTObjectArena<UnloadedRefData const *,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
@@ -1120,64 +894,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_14018eca0
-
-// @f4 0x14018edc0
-// BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_14018edd0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_14018edd0
-
-// @f4 0x14018ef60
-// BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_14018ef70 {
-struct Anonymous_namespace_QueuedDemote;  // `anonymous_namespace'::QueuedDemote
-
-// BSTArray<`anonymous_namespace'::QueuedDemote, BSTArrayHeapAllocator>
-struct Anonymous_namespace_QueuedDemoteArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_QueuedDemoteArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(`anonymous_namespace'::QueuedDemote) */);
-}
-}   // namespace f4m_14018ef70
-
-// @f4 0x14018f160
-// BSTArray<`anonymous namespace'::QueuedDemote,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_14018f170 {
-struct ArrayEntry;
-
-struct EntryArray
-{
-    ArrayEntry* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-};
-
-void BSTArrayBase_MoveItems(uint32_t* count, ArrayEntry* entries, uint32_t destination,
-                  uint32_t source, uint32_t tailCount, uint32_t elementSize);
-
-void BSTArray_Remove(EntryArray* array, uint32_t index, uint32_t removeCount)
-{
-    uint32_t& count = array->count;
-    if (removeCount == count)
-    {
-        if (array->entries)
-            count = 0;
-        return;
-    }
-
-    BSTArrayBase_MoveItems(&count, array->entries, index, index + removeCount,
-                  count - index - removeCount, 0x10);
-    count -= removeCount;
-}
-}   // namespace f4m_14018f170
 
 // @f4 0x14018f3a0
 // BSTBTreePolicy<unsigned int,unsigned int,BSTScrapSet<unsigned int>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtIfNotPresentImpl   bstbtree.h:291
@@ -1293,17 +1009,6 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_2(Object* arKey, void* arValue, void* a
 }
 }   // namespace f4m_14018f3b0
 
-// @f4 0x1429ae140
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429ae150 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429ae150
-
 // @f4 0x1429ae150
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_1429ae160 {
@@ -1354,77 +1059,6 @@ void init_QueuedActorDemoteA()
     atexit_f(destroy_QueuedActorDemoteA);
 }
 }   // namespace f4m_1429ae1e0
-
-// @f4 0x1429ae200
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429ae210 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429ae210
-
-// @f4 0x1429ae240
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429ae250 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429ae250
-
-// @f4 0x1429ae2a0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429ae2b0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d4704;
-extern "C" float DAT_1458d4708;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d4704 = v;
-    DAT_1458d4708 = v;
-}
-}   // namespace f4m_1429ae2b0
-
-// @f4 0x1429ae2d0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429ae2e0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d46f4;
-extern "C" float DAT_1458d46f8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d46f4 = v;
-    DAT_1458d46f8 = v;
-}
-}   // namespace f4m_1429ae2e0
-
-// @f4 0x142b58e70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b58e80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142b58e80
 
 // @f4 0x142b58e80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

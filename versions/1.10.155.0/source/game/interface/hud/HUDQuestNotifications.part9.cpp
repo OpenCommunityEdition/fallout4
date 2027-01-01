@@ -153,144 +153,6 @@ void HUDObjectiveUpdates_dtor(ObjectiveHUD_140a841a0* hud)
 }
 }   // namespace f4m_140a841a0
 
-// @f4 0x140a84a90
-// <lambda_4fa3d27f37e1e5aaf2c1f6aee74477da>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a84aa0 {
-struct Resource;
-struct ResourcePriorityQueue;
-
-struct ResourceManager
-{
-    ResourcePriorityQueue& GetPriorityQueue()
-    {
-        const size_t priorityQueueOffset = 0x200;
-        return *reinterpret_cast<ResourcePriorityQueue*>(reinterpret_cast<char*>(this) + priorityQueueOffset);
-    }
-};
-
-extern ResourceManager* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(ResourcePriorityQueue* queue, Resource* resource, uint32_t priority);
-
-struct SetResourcePriority
-{
-    uint32_t priority;
-
-    bool lambda_4fa3d27f_op_call(Resource* const& entry) const;
-};
-
-bool SetResourcePriority::lambda_4fa3d27f_op_call(Resource* const& entry) const
-{
-    Resource* resource = entry;
-    if (resource)
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->GetPriorityQueue(), resource, priority);
-    return false;
-}
-}   // namespace f4m_140a84aa0
-
-// @f4 0x140a84b10
-// <lambda_7516fdc5e513a6fbfe9f33b29f716a67>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a84b20 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7516fdc5_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140a84b20
-
-// @f4 0x140a84ba0
-// <lambda_acd249b4fe78212153d70e5904adcba7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a84bb0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_acd249b4_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140a84bb0
-
-// @f4 0x140a84bf0
-// <lambda_acd249b4fe78212153d70e5904adcba7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a84c00 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_acd249b4(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140a84c00
-
-// @f4 0x140a84c70
-// <lambda_d04a5026fe358b8a270652b3e8789993>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a84c80 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d04a5026_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140a84c80
-
-// @f4 0x140a84c90
-// <lambda_d04a5026fe358b8a270652b3e8789993>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a84ca0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_d04a5026(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140a84ca0
-
 // @f4 0x140a86cd0
 // HUDObjectiveUpdates::`scalar deleting destructor'
 namespace f4m_140a86ce0 {
@@ -314,54 +176,6 @@ void* HUDObjectiveUpdates_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140a86ce0
-
-// @f4 0x140a86d30
-// HUDQuestUpdates::`scalar deleting destructor'
-namespace f4m_140a86d40 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDQuestUpdates_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDQuestUpdates_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDQuestUpdates_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a86d40
-
-// @f4 0x140a86d90
-// HUDQuestVaultBoy::`scalar deleting destructor'
-namespace f4m_140a86da0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDQuestVaultBoy_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDQuestVaultBoy_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDQuestVaultBoy_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a86da0
 
 // @f4 0x140a87470
 // BSTValueEventSink<ShowingExperienceEvent>::CopyEventData   bstvalueevent.h:238
@@ -497,30 +311,6 @@ void InitIdentityMatrix_142a807b0()
 }
 }   // namespace f4m_142a807b0
 
-// @f4 0x142a80800
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a80810 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_2;
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a80810
-
-// @f4 0x142a80810
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a80820 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a80820
-
 // @f4 0x142bca900
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bca910 {
@@ -556,13 +346,3 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bca910
-
-// @f4 0x142bca970
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bca980 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bca980

@@ -5,17 +5,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de4190
-// hkbGetHandleOnBoneModifier::staticClass   hkbgethandleonbonemodifierreflection.cpp:141
-namespace f4m_141de41a0 {
-extern unsigned char hkbGetHandleOnBoneModifierClass_f[];
-
-void* hkbGetHandleOnBoneModifier_staticClass()
-{
-    return hkbGetHandleOnBoneModifierClass_f;
-}
-}   // namespace f4m_141de41a0
-
 // @f4 0x141de41a0
 // finishLoadedObjecthkbGetHandleOnBoneModifier   hkbgethandleonbonemodifierreflection.cpp:148
 namespace f4m_141de41b0 {

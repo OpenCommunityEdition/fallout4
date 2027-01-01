@@ -10,13 +10,8 @@
 "??$_executeCpu@ULocalBlockUnpackedPNT@hclBoneSpaceDeformer@f4m_141e69e30@@UUnpackedBlockData@hclNSBoneSpaceDeformer@3@USIMDComponent@53@U653@U653@UIgnoreComponent@53@@hclBoneSpaceSkinOperator@f4m_141e69e30@@IEBAXPEBULocalBlockUnpackedPNT@hclBoneSpaceDeformer@1@AEBVhclTransformSet@1@AEBVhclBuffer@1@@Z": "??$_executeCpu@ULocalBlockUnpackedPNT@hclBoneSpaceDeformer@@UUnpackedBlockData@hclNSBoneSpaceDeformer@@USIMDComponent@4@U54@U54@UIgnoreComponent@4@@hclBoneSpaceSkinOperator@@IEBAXPEBULocalBlockUnpackedPNT@hclBoneSpaceDeformer@@AEBVhclTransformSet@@AEBVhclBuffer@@@Z",
 "??$_executeCpu@ULocalBlockUnpackedPNT@hclBoneSpaceDeformer@f4m_141e69e30@@UUnpackedBlockData@hclNSBoneSpaceDeformer@3@USIMDComponent@53@U653@UFloatComponent@53@UIgnoreComponent@53@@hclBoneSpaceSkinOperator@f4m_141e69e30@@IEBAXPEBULocalBlockUnpackedPNT@hclBoneSpaceDeformer@1@AEBVhclTransformSet@1@AEBVhclBuffer@1@@Z": "??$_executeCpu@ULocalBlockUnpackedPNT@hclBoneSpaceDeformer@@UUnpackedBlockData@hclNSBoneSpaceDeformer@@USIMDComponent@4@U54@UFloatComponent@4@UIgnoreComponent@4@@hclBoneSpaceSkinOperator@@IEBAXPEBULocalBlockUnpackedPNT@hclBoneSpaceDeformer@@AEBVhclTransformSet@@AEBVhclBuffer@@@Z",
 "??$_executeCpu@ULocalBlockUnpackedPNT@hclBoneSpaceDeformer@f4m_141e69e30@@UUnpackedBlockData@hclNSBoneSpaceDeformer@3@USIMDComponent@53@UFloatComponent@53@U753@UIgnoreComponent@53@@hclBoneSpaceSkinOperator@f4m_141e69e30@@IEBAXPEBULocalBlockUnpackedPNT@hclBoneSpaceDeformer@1@AEBVhclTransformSet@1@AEBVhclBuffer@1@@Z": "??$_executeCpu@ULocalBlockUnpackedPNT@hclBoneSpaceDeformer@@UUnpackedBlockData@hclNSBoneSpaceDeformer@@USIMDComponent@4@UFloatComponent@4@U64@UIgnoreComponent@4@@hclBoneSpaceSkinOperator@@IEBAXPEBULocalBlockUnpackedPNT@hclBoneSpaceDeformer@@AEBVhclTransformSet@@AEBVhclBuffer@@@Z",
-"??0_141e69c70_Op@f4m_141e69c70@@QEAA@XZ": "??0hclBoneSpaceSkinPNTOperator@@QEAA@XZ",
 "?DAT_142c630d0@f4m_141e69e30@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
 "?executeCpu@hclBoneSpaceSkinPNTOperator@f4m_141e69e30@@QEBAXAEBVhclTransformSet@2@AEBVhclBuffer@2@@Z": "?executeCpu@hclBoneSpaceSkinPNTOperator@@QEBAXAEBVhclTransformSet@@AEBVhclBuffer@@@Z",
-"?hclBoneSpaceDeformer_flagVerticesWritten@f4m_141e69dc0@@YAXPEAX_KII@Z": "?flagVerticesWritten@hclBoneSpaceDeformer@@QEBAXAEAVhclBufferUsageTracker@@IW4Component@hclBufferUsage@@@Z",
-"?hclBoneSpaceSkinPNTOperator_getBufferUsage@f4m_141e69dc0@@YAXPEAUObject@1@_K@Z": "?getBufferUsage@hclBoneSpaceSkinPNTOperator@@UEBAXAEAVhclBufferUsageTracker@@@Z",
-"?hclBoneSpaceSkinPNTOperator_spuElfsSupported@f4m_141e69da0@@YAIPEBVhclBoneSpaceSkinPNTOperator@1@@Z": "?spuElfsSupported@hclBoneSpaceSkinPNTOperator@@UEBAIXZ",
-"?hclBoneSpaceSkinPNTOperator_spuSupported@f4m_141e69db0@@YAPEAEPEBXPEAE@Z": "?spuSupported@hclBoneSpaceSkinPNTOperator@@UEBA?AVhkBool@@PEBVhclClothInstance@@@Z",
 "?hkMonitorStream_m_instance@f4m_141e69e30@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "DAT_142c630d0": "??_C@_02DNLMNFDE@Et?$AA@",
 "DAT_142e863d8": "??_7hclBoneSpaceSkinPNTOperator@@6B@",
@@ -43,12 +38,6 @@
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "hkStringPtr_op_assign": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z"
-},
-"3": {
-"??1hclBoneSpaceSkinOperator_FUN_141f80330@f4m_141e69ce0@@UEAA@XZ": "??1hclBoneSpaceSkinOperator@@UEAA@XZ",
-"??1hclBoneSpaceSkinPNTOperator@f4m_141e69ce0@@UEAA@XZ": "??1hclBoneSpaceSkinPNTOperator@@UEAA@XZ",
-"??_7hclBoneSpaceSkinPNTOperator@f4m_141e69ce0@@6B@": "??_7hclBoneSpaceSkinPNTOperator@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e69ce0@@3UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
 "4": {
 "??$_boneSpaceDeformBlock@ULocalBlockPNT@hclBoneSpaceDeformer@f4m_141e6a010@@UPackedBlockData@hclNSBoneSpaceDeformer@3@UFloatComponent@53@U653@U653@UIgnoreComponent@53@UFourBlendEntryBlock@23@@hclBoneSpaceDeformer@f4m_141e6a010@@SAXPEBULocalBlockPNT@01@PEBUFourBlendEntryBlock@01@PEBVhkMatrix4f@@AEBUFloatComponent@hclNSBoneSpaceDeformer@1@33AEBUIgnoreComponent@61@@Z": "??$_boneSpaceDeformBlock@ULocalBlockPNT@hclBoneSpaceDeformer@@UPackedBlockData@hclNSBoneSpaceDeformer@@UFloatComponent@4@U54@U54@UIgnoreComponent@4@UFourBlendEntryBlock@2@@hclBoneSpaceDeformer@@SAXPEBULocalBlockPNT@0@PEBUFourBlendEntryBlock@0@PEBVhkMatrix4f@@AEBUFloatComponent@hclNSBoneSpaceDeformer@@33AEBUIgnoreComponent@5@@Z",

@@ -150,36 +150,6 @@ void hkpLinearParametricCurve::getTangent(float t, hkVector4f& tangent) const
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f74d40
-// hkpLinearParametricCurve::getStart   hkplinearparametriccurve.cpp:241
-namespace f4m_141f74d50 {
-// src: PC_PDB_2019 0x141f74d50
-class hkpLinearParametricCurve {
-public:
-    virtual float getStart() const;
-};
-
-float hkpLinearParametricCurve::getStart() const
-{
-    return 0.0f;
-}
-}   // namespace f4m_141f74d50
-
-// @f4 0x141f74d50
-// hkpLinearParametricCurve::getEnd   hkplinearparametriccurve.cpp:248
-namespace f4m_141f74d60 {
-struct CountHolder_141f74d60
-{
-    uint8_t unk00[0x38];
-    int count;   
-};
-
-float hkpLinearParametricCurve_getEnd(CountHolder_141f74d60* holder)
-{
-    return (float)(holder->count - 1);
-}
-}   // namespace f4m_141f74d60
-
 // @f4 0x141f74d70
 // hkpLinearParametricCurve::getLengthFromStart   hkplinearparametriccurve.cpp:255
 namespace f4m_141f74d80 {
@@ -347,31 +317,6 @@ void hkpLinearParametricCurve::getBinormal(float t, hkVector4f& up) const
 }   // namespace f4m_141f74e00
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x141f74f30
-// hkpLinearParametricCurve::isClosedLoop   hkplinearparametriccurve.cpp:48
-namespace f4m_141f74f40 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x14];
-    unsigned char m14; // +0x14
-};
-
-struct Object2
-{
-    unsigned char m0; // +0x0
-};
-
-
-Object2* hkpLinearParametricCurve_isClosedLoop(Object* apArg1, Object2* apArg2)
-{
-    apArg2->m0 = apArg1->m14;
-    return apArg2;
-}
-}   // namespace f4m_141f74f40
 
 // @f4 0x141f750c0
 // hkpLinearParametricCurve::getPointsToDraw   hkplinearparametriccurve.cpp:336

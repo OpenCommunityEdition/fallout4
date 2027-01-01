@@ -282,20 +282,3 @@ bool hkbBlendingTransitionEffect::isSyncable(hkbBehaviorGraph& behaviorGraph)
     return fromSync->m_duration != 0.0f && toSync->m_duration != 0.0f;
 }
 }   // namespace f4m_141ecd770
-
-// @f4 0x141ecd800
-// hkbBlendingTransitionEffect::hasToGeneratorBeenActivatedInThisFrame   hkbblendingtransitioneffect.cpp:277
-namespace f4m_141ecd810 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkbBlendingTransitionEffect
-{
-    uint8_t unknown000[0x134];
-    float timeInTransition;
-};
-
-bool hkbBlendingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(const hkbBlendingTransitionEffect* object)
-{
-    return object->timeInTransition == 0.0f;
-}
-}   // namespace f4m_141ecd810

@@ -5,26 +5,37 @@ class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSRegisteredStoryEvent;
 class __declspec(dllexport) TESQuest;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
-#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/events/bgsstoryevent.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/radiant_story/bgsstoryteller.h"
+#include "shared/radiant_story/bgsstoryteller.local.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/character/testopicinfo.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesformdef.h"
+#endif
 
 template bool operator==<unsigned int, unsigned int>(BSTTuple<unsigned int, unsigned int> const &, BSTTuple<unsigned int, unsigned int> const &);
 template unsigned int AddUnique<TESQuest *, BSTArrayHeapAllocator>(BSTArray<TESQuest *, BSTArrayHeapAllocator> &, TESQuest *const &);
@@ -46,7 +57,6 @@ template BSTSingletonSDM<BGSStoryTeller, ::BSTSingletonSDMOpStaticBuffer>::BSTSi
 template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::BSTSingletonSDMOpStaticBuffer();
 template BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::~BSTArray();
-template BSTEventSink<TESQuestStageItemDoneEvent>::~BSTEventSink();
 template BSTSingletonSDM<BGSStoryTeller, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::~BSTSingletonSDMOpStaticBuffer();
@@ -73,3 +83,7 @@ template bool BSTArray<TESQuest *, BSTArrayHeapAllocator>::SetAllocSize(unsigned
 template void BSTArray<TESQuest *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<TESQuest *> BSTArray<TESQuest *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<TESQuest *> BSTArray<TESQuest *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void TESDataHandler::ForEachFormOfType<StartUpStartUpQuestsFunctor>(ENUM_FORM_ID, StartUpStartUpQuestsFunctor &);
+#endif

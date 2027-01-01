@@ -12,8 +12,13 @@ class __declspec(dllexport) MobIterOperator;
 class __declspec(dllexport) AIProcess;
 class __declspec(dllexport) ReferenceEffect;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsspinlock.h"
@@ -26,17 +31,25 @@ class __declspec(dllexport) ReferenceEffect;
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bstwrappingindex.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkragdollpenetrationutil.h"
 #include "bshavok/bsclothextradata.h"
+#include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/imovementformidmanager.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
@@ -47,15 +60,17 @@ class __declspec(dllexport) ReferenceEffect;
 #include "game/ai/processlists.local.h"
 #include "game/ai/refrinteraction.h"
 #include "game/magic/referenceeffect.h"
-#include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/searches/pathingrequestclosepoint.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tempeffects/bstempeffectdebris.h"
 #include "shared/tempeffects/bstempeffectparticle.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 template bool BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>::operator==<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &) const;
@@ -65,6 +80,7 @@ template unsigned int AddUnique<BSPointerHandle<Actor, BSUntypedPointerHandle<21
 template unsigned int AddUnique<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTempEffectParticle * BSBetaDyncast<BSTempEffectParticle *, BSTempEffect *>(BSTempEffect *);
 template void BSSwap<BSSpinLock *>(BSSpinLock *&, BSSpinLock *&);
+template void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::ConstructItems<PackageLocationsAwaitingPaths const &>(unsigned int, unsigned int, PackageLocationsAwaitingPaths const &);
 template void BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<BSTempEffect> const &>(unsigned int, unsigned int, NiPointer<BSTempEffect> const &);
 template void BSTArray<Actor *, BSScrapArrayAllocator>::ConstructItems<NiPointer<Actor>>(unsigned int, unsigned int, NiPointer<Actor>);
@@ -75,6 +91,12 @@ template unsigned int Find<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrus
 template unsigned int Find<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int Find<NiPointer<BSTempEffect>, ArrayEqualFunctor<NiPointer<BSTempEffect>, BSTempEffect *>, BSTArrayHeapAllocator, BSTempEffect *>(BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> const &, BSTempEffect *const &, unsigned int, ArrayEqualFunctor<NiPointer<BSTempEffect>, BSTempEffect *> const &);
 template unsigned int Find<NiPointer<BSTempEffect>, BSTArrayHeapAllocator, BSTempEffect *>(BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> const &, BSTempEffect *const &);
+template void ProcessLists::ForEachMagicTempEffect<FindTempEffectFunctor>(FindTempEffectFunctor &) const;
+template void ProcessLists::ForEachMagicTempEffect<PopMatchingEffectsFunctor>(PopMatchingEffectsFunctor &) const;
+template void ProcessLists::ForEachMagicTempEffect<PushMatchingEffectsFunctor>(PushMatchingEffectsFunctor &) const;
+template void ProcessLists::ForEachMagicTempEffect<SuspendReferenceTempEffectFunctor>(SuspendReferenceTempEffectFunctor &) const;
+template BSContainer::ForEachResult TESObjectCELL::ForEachReference<ChangeProcessLevelFunctor>(ChangeProcessLevelFunctor &);
+template BSContainer::ForEachResult TESObjectCELL::ForEachReference<ProcessActorsAnimationPoseFunctor>(ProcessActorsAnimationPoseFunctor &);
 template unsigned int ProcessLists::GetNActorsCloseToPlayer<bool (BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>)>(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> *, unsigned int, float, bool (*)(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>));
 template bool IsInArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, ArrayEqualFunctor<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>>, BSScrapArrayAllocator, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>>(BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &, ArrayEqualFunctor<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>> const &);
 template bool IsInArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>>(BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &);
@@ -93,13 +115,18 @@ template BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::BSTArray(uns
 template BSTArray<BSTTuple<Actor *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<ProcessListJobs::ActorProcessData, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArray<ProcessListJobs::MFJobData, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSClothExtraData *>::BSTArrayConstIterator(BSClothExtraData *const *);
 template BSTArrayConstIterator<BSTTuple<Actor *, float>>::BSTArrayConstIterator(BSTTuple<Actor *, float> const *);
 template BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>>::BSTArrayConstIterator(BSTTuple<Actor *, bhkNPCollisionObject *> const *);
+template BSTArrayConstIterator<PackageLocationsAwaitingPaths>::BSTArrayConstIterator(PackageLocationsAwaitingPaths const *);
+template BSTArrayConstIterator<PackageLocationsAwaitingPaths>::BSTArrayConstIterator(BSTArrayConstIterator<PackageLocationsAwaitingPaths> const &);
 template BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const *);
 template BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template BSTArrayIterator<BSTTuple<Actor *, float>>::BSTArrayIterator(BSTTuple<Actor *, float> *);
+template BSTArrayIterator<PackageLocationsAwaitingPaths>::BSTArrayIterator(PackageLocationsAwaitingPaths *);
+template BSTArrayIterator<PackageLocationsAwaitingPaths>::BSTArrayIterator(BSTArrayIterator<PackageLocationsAwaitingPaths> const &);
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> *);
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
@@ -116,6 +143,9 @@ template BSTTuple<Actor *, float>::BSTTuple(BSTTuple<Actor *, float> const &);
 template BSTTuple<Actor *, bhkNPCollisionObject *>::BSTTuple(BSTTuple<Actor *, bhkNPCollisionObject *> &&);
 template BSTTuple<Actor *, bhkNPCollisionObject *>::BSTTuple(Actor *const &, bhkNPCollisionObject *const &);
 template BSTWrappingIndex<unsigned int>::BSTWrappingIndex(unsigned int, unsigned int);
+template GetActorsAsREFRsbyPtrFunctorFilter<BSScrapArrayAllocator>::GetActorsAsREFRsbyPtrFunctorFilter(BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator> &, ProcessLists::GetActorsFilter &);
+template GetActorsbyPtrFunctor<BSScrapArrayAllocator>::GetActorsbyPtrFunctor(BSTArray<NiPointer<Actor>, BSScrapArrayAllocator> &);
+template GetActorsbyPtrFunctorFilter<BSScrapArrayAllocator>::GetActorsbyPtrFunctorFilter(BSTArray<NiPointer<Actor>, BSScrapArrayAllocator> &, ProcessLists::GetActorsFilter &);
 template BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 2048, 0>::PtrMultiProdCons();
 template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> *, BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
@@ -127,12 +157,15 @@ template BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<Actor *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<ProcessListJobs::ActorProcessData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<ProcessListJobs::MFJobData, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSClothExtraData *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<Actor *, float>>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<PackageLocationsAwaitingPaths>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTTuple<Actor *, float>>::~BSTArrayIterator();
+template BSTArrayIterator<PackageLocationsAwaitingPaths>::~BSTArrayIterator();
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator();
 template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template BSTSingletonExplicit<IMovementFormIDManager>::~BSTSingletonExplicit();
@@ -141,6 +174,7 @@ template BSTSingletonSDMBase<BSTSDMTraits<ProcessLists, BSTSingletonSDMOpStaticB
 template BSTSingletonSDMOpStaticBuffer<ProcessLists>::~BSTSingletonSDMOpStaticBuffer();
 template BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy> & BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy>::operator=(BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy> &&);
 template BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy> & BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy>::operator=(BSSpinLock &);
+template BSTArrayIterator<PackageLocationsAwaitingPaths> const & BSTArrayIterator<PackageLocationsAwaitingPaths>::operator=(BSTArrayIterator<PackageLocationsAwaitingPaths> const &);
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const & BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator=(BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template bool BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<PathingRequestClosePoint, ::BSTSmartPointerIntrusiveRefCount>::operator==(PathingRequestClosePoint const *) const;
@@ -149,6 +183,7 @@ template bool BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHand
 template bool BSTArrayConstIterator<BSClothExtraData *>::operator!=(BSTArrayConstIterator<BSClothExtraData *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<Actor *, float>>::operator!=(BSTArrayConstIterator<BSTTuple<Actor *, float>> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>>::operator!=(BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>> const &) const;
+template bool BSTArrayConstIterator<PackageLocationsAwaitingPaths>::operator!=(BSTArrayConstIterator<PackageLocationsAwaitingPaths> const &) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
 template bool BSTSmartPointer<PathingRequestClosePoint, ::BSTSmartPointerIntrusiveRefCount>::operator!=(PathingRequestClosePoint const *) const;
 template bool BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
@@ -163,20 +198,25 @@ template SyncQueueObj * BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusive
 template BSClothExtraData *const & BSTArrayConstIterator<BSClothExtraData *>::operator*() const;
 template BSTTuple<Actor *, bhkNPCollisionObject *> const & BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>>::operator*() const;
 template BSTTuple<Actor *, float> & BSTArrayIterator<BSTTuple<Actor *, float>>::operator*() const;
+template PackageLocationsAwaitingPaths & BSTArrayIterator<PackageLocationsAwaitingPaths>::operator*() const;
 template BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator*() const;
 template MovementControllerNPC & BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> & BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template BSTArrayConstIterator<BSClothExtraData *> & BSTArrayConstIterator<BSClothExtraData *>::operator++();
 template BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>> & BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>>::operator++();
 template BSTArrayIterator<BSTTuple<Actor *, float>> & BSTArrayIterator<BSTTuple<Actor *, float>>::operator++();
+template BSTArrayIterator<PackageLocationsAwaitingPaths> & BSTArrayIterator<PackageLocationsAwaitingPaths>::operator++();
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator++();
 template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>>::operator()(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool ArrayEqualFunctor<NiPointer<BSTempEffect>, BSTempEffect *>::operator()(NiPointer<BSTempEffect> const &, BSTempEffect *const &) const;
+template void GetActorsbyPtrFunctor<BSScrapArrayAllocator>::operator()(NiPointer<Actor> const &, float);
+template void GetActorsbyPtrFunctorFilter<BSScrapArrayAllocator>::operator()(NiPointer<Actor> const &, float);
 template SyncQueueObj * BSTSmartPointerIntrusiveRefCount<SyncQueueObj>::Acquire(SyncQueueObj *);
 template unsigned int BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::Add(BSTTuple<Actor *, float> &&);
 template unsigned int BSTArray<BSTTuple<Actor *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::Add(BSTTuple<Actor *, bhkNPCollisionObject *> &&);
+template unsigned int BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Add(PackageLocationsAwaitingPaths const &);
 template unsigned int BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Add(NiPointer<BSTempEffect> const &);
 template unsigned int BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Add(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &&);
@@ -189,6 +229,7 @@ template unsigned int BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>:
 template unsigned int BSTArray<BSTTuple<Actor *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<ProcessListJobs::ActorProcessData, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<ProcessListJobs::MFJobData, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 template bool BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 2048, 0>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 1024, 0>::AllocAndProduce(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 2048, 0>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 1024, 0>::AllocObject();
@@ -197,6 +238,7 @@ template void BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::Clear(b
 template void BSTArray<BSTTuple<Actor *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<ProcessListJobs::ActorProcessData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<ProcessListJobs::MFJobData, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template void BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 2048, 0>::Clear();
@@ -206,9 +248,11 @@ template void BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::Destruc
 template void BSTArray<BSTTuple<Actor *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<ProcessListJobs::ActorProcessData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<ProcessListJobs::MFJobData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::End() const;
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 2048, 0>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 1024, 0>::FreeObject(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> *);
+template unsigned int BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<PackageLocationsAwaitingPaths>);
 template unsigned int BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>);
 template Actor *const & BSSimpleList<Actor *>::GetItem() const;
 template MuzzleFlash *const & BSSimpleList<MuzzleFlash *>::GetItem() const;
@@ -222,6 +266,7 @@ template bool BSSimpleList<Actor *>::IsEmpty() const;
 template bool BSSimpleList<MuzzleFlash *>::IsEmpty() const;
 template bool BSSimpleList<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::IsEmpty() const;
 template unsigned int BSSimpleList<Crime *>::ItemsInList() const;
+template void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template bool BSTWrappingIndex<unsigned int>::Next(unsigned int &);
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> * BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, 2048, 0>::Next();
@@ -231,9 +276,13 @@ template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<
 template bool BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template unsigned int BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template IMovementFormIDManager *& BSTSingletonExplicit<IMovementFormIDManager>::QinstancePtr();
+template void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSSimpleList<Actor *>::RemoveAll(void (*)(BSSimpleList<Actor *> *, void *), void *);
+template BSTArrayIterator<PackageLocationsAwaitingPaths> BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<PackageLocationsAwaitingPaths>);
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>);
+template BSTArrayIterator<PackageLocationsAwaitingPaths> BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<PackageLocationsAwaitingPaths>);
+template void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>);
 template void BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
@@ -247,12 +296,14 @@ template void BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<Actor, BSUntype
 template BSTArrayConstIterator<BSClothExtraData *> BSTArray<BSClothExtraData *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSTTuple<Actor *, float>> BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>> BSTArray<BSTTuple<Actor *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::begin() const;
+template BSTArrayIterator<PackageLocationsAwaitingPaths> BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
 template BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTArrayConstIterator<BSClothExtraData *> BSTArray<BSClothExtraData *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSTTuple<Actor *, float>> BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::end();
 template BSTArrayConstIterator<BSTTuple<Actor *, bhkNPCollisionObject *>> BSTArray<BSTTuple<Actor *, bhkNPCollisionObject *>, BSScrapArrayAllocator>::end() const;
+template BSTArrayIterator<PackageLocationsAwaitingPaths> BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
 template BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::end() const;

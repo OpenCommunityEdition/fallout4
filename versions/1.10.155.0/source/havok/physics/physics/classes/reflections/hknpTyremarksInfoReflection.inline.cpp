@@ -4,6 +4,7 @@ struct __declspec(dllexport) hknpTyremarkPoint;
 class __declspec(dllexport) hknpTyremarksWheel;
 class __declspec(dllexport) hknpTyremarksInfo;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

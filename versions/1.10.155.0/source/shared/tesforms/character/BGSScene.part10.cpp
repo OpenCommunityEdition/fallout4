@@ -2899,44 +2899,6 @@ bool FUN_14058e4c0_Object::BGSScene_GetSceneActionComplete()
 }
 }   // namespace f4m_14058e4c0
 
-// @f4 0x14058e4e0
-// BGSScene::GetSceneActionPercent   bgsscene.cpp:1946
-namespace f4m_14058e4f0 {
-struct LookupResult_14058e4f0;
-
-LookupResult_14058e4f0* BGSScene_GetActionFromID(void* object);
-
-struct LookupResult_14058e4f0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual float unk88(void* object);
-};
-
-float BGSScene_GetSceneActionPercent(void* object)
-{
-    LookupResult_14058e4f0* result = BGSScene_GetActionFromID(object);
-    if (result)
-        return result->unk88(object);
-    return 0.0f;
-}
-}   // namespace f4m_14058e4f0
-
 // @f4 0x14058e520
 // BGSScene::ScriptCallback   bgsscene.cpp:2852
 namespace f4m_14058e530 {
@@ -4250,33 +4212,6 @@ extern "C" void BGSScene_SaveGameStaticData(Cls_14058f810* self)
 }
 }   // namespace f4m_14058f810
 
-// @f4 0x14058f890
-// BGSScene::LoadGameStaticData   bgsscene.cpp:2155
-namespace f4m_14058f8a0 {
-extern unsigned char bRandomscenerunning_f[];
-extern unsigned char fAnotherRandomSceneTimer_f[];
-void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
-
-void BGSScene_LoadGameStaticData(void* apArg1)
-{
-    BGSLoadGameBuffer_LoadDataEndian(apArg1, bRandomscenerunning_f, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg1, fAnotherRandomSceneTimer_f, 4, 4);
-}
-}   // namespace f4m_14058f8a0
-
-// @f4 0x14058f8e0
-// BGSScene::RevertStaticData   bgsscene.cpp:2163
-namespace f4m_14058f8f0 {
-extern uint8_t bRandomscenerunning_f;
-extern float fAnotherRandomSceneTimer_f;
-
-void BGSScene_RevertStaticData()
-{
-    bRandomscenerunning_f = 0;
-    fAnotherRandomSceneTimer_f = 0.0f;
-}
-}   // namespace f4m_14058f8f0
-
 // @f4 0x14058f900
 // BGSScene::SetInputActionsScene   bgsscene.cpp:1795
 namespace f4m_14058f910 {
@@ -4777,138 +4712,6 @@ void BGSScene::AddorRemoveSceneOnActors(bool add)
 }
 }   // namespace f4m_14058fca0
 
-// @f4 0x14058fda0
-// BGSScene::ResetSpeechChallengeInfosFunctor::operator()   bgsscene.cpp:1532
-namespace f4m_14058fdb0 {
-extern void BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(void *object);
-// src: reasoned — processes objects selecting virtual operation three.
-uint32_t ProcessOperationThreeObject(void *context, void *object) {
-  (void)context;
-  typedef uint32_t (*GetOperation)(void *);
-  GetOperation *methods = *static_cast<GetOperation **>(object);
-  if (methods[8](object) == 3)
-    BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(object);
-  return 1;
-}
-}   // namespace f4m_14058fdb0
-
-// @f4 0x14058ff90
-// BGSScene::RestartAllCurrentPhaseActionsFunctor::operator()   bgsscene.cpp:1834
-namespace f4m_14058ffa0 {
-class DispatchInterface14058ffa0_27 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface14058ffa0_34 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface14058ffa0_42 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface14058ffa0_53 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual void ReservedSlot15() = 0;
-    virtual void ReservedSlot16() = 0;
-    virtual void ReservedSlot17() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-struct ObservedLayout2 {
-    uint64_t field0;
-    uint8_t unknown8[12];
-    uint8_t field14;
-};
-
-uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_op_call(uint64_t arg1, const ObservedLayout2* typed2)
-{
-    if (!(reinterpret_cast<uintptr_t>(typed2) == 0)) {
-        const uint8_t value211 = typed2->field14;
-        if (!((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 1) == 0)) {
-            if (!((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 2) != 0)) {
-                const uint64_t value331 = typed2->field0;
-                const uint64_t callResult391 = reinterpret_cast<DispatchInterface14058ffa0_27*>(reinterpret_cast<uintptr_t>(typed2))->Invoke();
-                if (!(static_cast<uint32_t>(callResult391) == 0)) {
-                    const uint64_t value461 = typed2->field0;
-                    const uint64_t callResult521 = reinterpret_cast<DispatchInterface14058ffa0_34*>(reinterpret_cast<uintptr_t>(typed2))->Invoke();
-                    if (!(static_cast<uint32_t>(callResult521) == 3)) {
-                        const uint64_t value601 = typed2->field0;
-                        const uint64_t callResult661 = reinterpret_cast<DispatchInterface14058ffa0_42*>(reinterpret_cast<uintptr_t>(typed2))->Invoke();
-                        if (!(static_cast<uint32_t>(callResult661) == 5)) {
-                            const uint64_t value741 = typed2->field0;
-                            const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg1);
-                            reinterpret_cast<DispatchInterface14058ffa0_53*>(reinterpret_cast<uintptr_t>(typed2))->Invoke(value771);
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_14058ffa0
-
-// @f4 0x140590000
-// BGSScene::ResetAllSceneActionsFunctor::operator()   bgsscene.cpp:1844
-namespace f4m_140590010 {
-extern "C" {
-    typedef void (*VFn_140590010)(void* self, uint32_t param_edx);
-}
-
-int32_t BGSScene_ResetAllSceneActionsFunctor_op_call(void* param_rcx, void* param_rdx)
-{
-    if (param_rdx != nullptr)
-    {
-        void** vtable = reinterpret_cast<void**>(param_rdx);
-        vtable = reinterpret_cast<void**>(*vtable);
-        VFn_140590010 func = reinterpret_cast<VFn_140590010>(vtable[(0x68) / 8]);
-        func(param_rdx, 0);
-    }
-
-    return 1;
-}
-}   // namespace f4m_140590010
-
 // @f4 0x140590030
 // BGSScene::CompleteAllActionsFunctor::operator()   bgsscene.cpp:1853
 namespace f4m_140590040 {
@@ -5196,42 +4999,6 @@ BSContainer::ForEachResult BGSScene::AllowFaceTargetFunctor::operator()(BGSScene
     return BSContainer::kContinue;
 }
 }   // namespace f4m_140590e30
-
-// @f4 0x140590ee0
-// BGSScene::IsScenePackageActionActiveFunctor::operator()   bgsscene.cpp:1632
-namespace f4m_140590ef0 {
-class DispatchInterface140590ef0_28 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
-};
-
-bool BGSScene_IsScenePackageActionActiveFunctor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint8_t value171 = *reinterpret_cast<const uint8_t*>(arg2 + 0x14);
-        if (!((value171 & 1) == 0)) {
-            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg2);
-            const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1);
-            const uint64_t callResult401 = reinterpret_cast<DispatchInterface140590ef0_28*>(arg2)->Invoke(value341, value301, value261);
-            *reinterpret_cast<uint8_t*>(arg1 + 0x10) = static_cast<uint8_t>(callResult401);
-        }
-    }
-    const uint8_t value481 = *reinterpret_cast<const uint8_t*>(arg1 + 0x10);
-    return value481 == static_cast<uint8_t>(0);
-}
-}   // namespace f4m_140590ef0
 
 // @f4 0x140590fe0
 // BGSScene::DisplaySpeechChallengeFunctor::operator()   bgsscene.cpp:2706
@@ -5755,51 +5522,6 @@ int lambda_ed088ae5_op_call(ClosestActorFunctor* self, unsigned int aliasId)
     return 1;
 }
 }   // namespace f4m_140591bd0
-
-// @f4 0x140591d50
-// <lambda_9987d9f72a5f2ad99b2e69ebb46f3757>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140591d60 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9987d9f7_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140591d60
-
-// @f4 0x140591eb0
-// <lambda_2e3627f5db5eb95c0f54721de19c52b9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140591ec0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_2e3627f5_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140591ec0
-
-// @f4 0x140591ed0
-// <lambda_2e3627f5db5eb95c0f54721de19c52b9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140591ee0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_2e3627f5(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140591ee0
 
 // @f4 0x140592600
 // BSTArray<BGSSceneAction *,BSTArrayHeapAllocator>::ForEach<<lambda_d9ad01da6ead444646f4cb5307e31ed4> >   bstarray.h:712
@@ -6953,47 +6675,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType(ENUM_FORM_ID aeType, const
 }
 }   // namespace f4m_140593230
 
-// @f4 0x1405940a0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>   tesobjectrefr_events.h:92
-namespace f4m_1405940b0 {
-extern "C" {
-    extern const void* DAT_142cb7420;
-    extern void* imp_strncpy_s;
-    void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* self);
-}
-
-struct SceneResultsCallBack_1405940b0 {
-    const void* vtable;
-    char name[0x50];
-    uint64_t unk58;
-};
-
-extern "C" SceneResultsCallBack_1405940b0* REFREventCallbacks_ConcreteEventCallbackFactory_ctor(SceneResultsCallBack_1405940b0* self, const char* src)
-{
-    self->unk58 = 0;
-    self->vtable = &DAT_142cb7420;
-    typedef int (__cdecl *strncpy_s_t)(char*, size_t, const char*, size_t);
-    reinterpret_cast<strncpy_s_t>(imp_strncpy_s)(self->name, 0x50, src, 0x4f);
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
-    return self;
-}
-}   // namespace f4m_1405940b0
-
-// @f4 0x140594840
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>::~ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>   tesobjectrefr_events.h:96
-namespace f4m_140594850 {
-extern void* DAT_142cb7420[];
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor(void** apThis)
-{
-	*apThis = DAT_142cb7420;
-	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
-	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
-}
-}   // namespace f4m_140594850
-
 // @f4 0x140594a40
 // `anonymous namespace'::SceneResultsCallBack::operator()   bgsscene.cpp:105
 namespace f4m_140594a50 {
@@ -7221,202 +6902,6 @@ public:
 template class REFREventCallbacks::ConcreteEventCallbackFactory<SceneResultsCallBack>;
 }   // namespace f4m_1405950d0
 
-// @f4 0x140595600
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>::GetCallbackType   tesobjectrefr_events.h:104
-namespace f4m_140595610 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_140595610
-
-// @f4 0x140595610
-// BGSSceneActionDialogue::GetFOVChangeRate   bgssceneactiondialogue.h:167
-namespace f4m_140595620 {
-// src: RTTI (class key)
-class BGSSceneActionDialogue;
-
-// Two values kept together in the dialogue camera settings table.  src: reasoned (8 bytes, copied whole)
-struct DialogueFOV {
-    float maxFOV;
-    float changeRate;
-};
-
-// CRC-32 hashes.  src: modding community (Buffout 4 PDB)
-struct BSCRC32 {
-    // BSCRC32::GenerateCRC(uint&, unsigned __int64, uint)  // src: modding community (Buffout 4 PDB)
-    static void BSCRC32_GenerateCRC(uint32_t& crc, uint64_t value, uint32_t start);
-};
-
-// One slot of the dialogue-camera-settings hash table.  src: reasoned (key, value, next: 24 bytes)
-struct DialogueFOVEntry {
-    const BGSSceneActionDialogue* key;
-    DialogueFOV value;
-    DialogueFOVEntry* next;
-};
-
-// A hash table from dialogue action to dialogue camera settings.  src: reasoned (the BSTScatterTable layout: capacity at +0x0C, the end
-// marker at +0x18, the entries at +0x28)
-struct DialogueFOVMap {
-    DialogueFOVEntry* Find(const BGSSceneActionDialogue* const& key) const
-    {
-        uint32_t hash;
-        BSCRC32::BSCRC32_GenerateCRC(hash, reinterpret_cast<uint64_t>(key), 0);
-        if (!entries) {
-            return 0;
-        }
-        DialogueFOVEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry || !entry->next) {
-            return 0;
-        }
-        while (entry && entry->key != key) {
-            entry = entry->next;
-            if (entry && entry == sentinel) {
-                return 0;
-            }
-        }
-        return entry;
-    }
-
-    uint64_t pad00;
-    uint32_t pad08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    DialogueFOVEntry* sentinel;
-    uint64_t pad20;
-    DialogueFOVEntry* entries;
-};
-
-// The dialogue camera settings of each dialogue action.  src: reasoned (read by GetFOVChangeRate)
-extern DialogueFOVMap BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap;
-
-// src: RTTI
-class BGSSceneActionDialogue {
-public:
-    float GetFOVChangeRate() const;
-};
-
-// The rate at which the camera field of view changes during this dialogue action, or 0.  src: modding community (Buffout 4 PDB)
-float BGSSceneActionDialogue::GetFOVChangeRate() const
-{
-    float result = 0.0f;
-    DialogueFOVEntry* entry = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap.Find(this);
-    if (entry) {
-        DialogueFOV values = entry->value;
-        result = values.changeRate;
-    }
-    return result;
-}
-}   // namespace f4m_140595620
-
-// @f4 0x1405956c0
-// BGSSceneActionDialogue::GetMaxDialogueFOV   bgssceneactiondialogue.h:147
-namespace f4m_1405956d0 {
-// src: RTTI (class key)
-class BGSSceneActionDialogue;
-
-// Two values kept together in the dialogue camera settings table.  src: reasoned (8 bytes, copied whole)
-struct DialogueFOV {
-    float maxFOV;
-    float changeRate;
-};
-
-// CRC-32 hashes.  src: modding community (Buffout 4 PDB)
-struct BSCRC32 {
-    // BSCRC32::GenerateCRC(uint&, unsigned __int64, uint)  // src: modding community (Buffout 4 PDB)
-    static void BSCRC32_GenerateCRC(uint32_t& crc, uint64_t value, uint32_t start);
-};
-
-// One slot of the dialogue-camera-settings hash table.  src: reasoned (key, value, next: 24 bytes)
-struct DialogueFOVEntry {
-    const BGSSceneActionDialogue* key;
-    DialogueFOV value;
-    DialogueFOVEntry* next;
-};
-
-// A hash table from dialogue action to dialogue camera settings.  src: reasoned (the BSTScatterTable layout: capacity at +0x0C, the end
-// marker at +0x18, the entries at +0x28)
-struct DialogueFOVMap {
-    DialogueFOVEntry* Find(const BGSSceneActionDialogue* const& key) const
-    {
-        uint32_t hash;
-        BSCRC32::BSCRC32_GenerateCRC(hash, reinterpret_cast<uint64_t>(key), 0);
-        if (!entries) {
-            return 0;
-        }
-        DialogueFOVEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry || !entry->next) {
-            return 0;
-        }
-        while (entry && entry->key != key) {
-            entry = entry->next;
-            if (entry && entry == sentinel) {
-                return 0;
-            }
-        }
-        return entry;
-    }
-
-    uint64_t pad00;
-    uint32_t pad08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    DialogueFOVEntry* sentinel;
-    uint64_t pad20;
-    DialogueFOVEntry* entries;
-};
-
-// The dialogue camera settings of each dialogue action.  src: reasoned (read by GetMaxDialogueFOV)
-extern DialogueFOVMap BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap;
-
-// src: RTTI
-class BGSSceneActionDialogue {
-public:
-    float GetMaxDialogueFOV() const;
-};
-
-// The largest camera field of view during this dialogue action, or 0.  src: modding community (Buffout 4 PDB)
-float BGSSceneActionDialogue::GetMaxDialogueFOV() const
-{
-    float result = 0.0f;
-    DialogueFOVEntry* entry = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap.Find(this);
-    if (entry) {
-        DialogueFOV values = entry->value;
-        result = values.maxFOV;
-    }
-    return result;
-}
-}   // namespace f4m_1405956d0
-
-// @f4 0x140595870
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>::GetNext   tesobjectrefr_events.h:108
-namespace f4m_140595880 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext(UnkObject* self) {
-    return self->unk58;
-}
-}   // namespace f4m_140595880
-
 // @f4 0x140595880
 // `anonymous namespace'::SceneResultsCallBack::GetType   bgsscene.cpp:123
 namespace f4m_140595890 {
@@ -7474,165 +6959,6 @@ bool SceneResultsCallBack::Load(const BSStorage& akStorage)
 }
 }   // namespace f4m_140595b10
 
-// @f4 0x140595c60
-// Actor::QDisableQueued   actor.h:1865
-namespace f4m_140595c70 {
-struct Record_140595c70
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    unsigned __int64 unkd8;
-    unsigned __int64 unke0;
-    unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
-    unsigned __int64 unk118;
-    unsigned __int64 unk120;
-    unsigned __int64 unk128;
-    unsigned __int64 unk130;
-    unsigned __int64 unk138;
-    unsigned __int64 unk140;
-    unsigned __int64 unk148;
-    unsigned __int64 unk150;
-    unsigned __int64 unk158;
-    unsigned __int64 unk160;
-    unsigned __int64 unk168;
-    unsigned __int64 unk170;
-    unsigned __int64 unk178;
-    unsigned __int64 unk180;
-    unsigned __int64 unk188;
-    unsigned __int64 unk190;
-    unsigned __int64 unk198;
-    unsigned __int64 unk1a0;
-    unsigned __int64 unk1a8;
-    unsigned __int64 unk1b0;
-    unsigned __int64 unk1b8;
-    unsigned __int64 unk1c0;
-    unsigned __int64 unk1c8;
-    unsigned __int64 unk1d0;
-    unsigned __int64 unk1d8;
-    unsigned __int64 unk1e0;
-    unsigned __int64 unk1e8;
-    unsigned __int64 unk1f0;
-    unsigned __int64 unk1f8;
-    unsigned __int64 unk200;
-    unsigned __int64 unk208;
-    unsigned __int64 unk210;
-    unsigned __int64 unk218;
-    unsigned __int64 unk220;
-    unsigned __int64 unk228;
-    unsigned __int64 unk230;
-    unsigned __int64 unk238;
-    unsigned __int64 unk240;
-    unsigned __int64 unk248;
-    unsigned __int64 unk250;
-    unsigned __int64 unk258;
-    unsigned __int64 unk260;
-    unsigned __int64 unk268;
-    unsigned __int64 unk270;
-    unsigned __int64 unk278;
-    unsigned __int64 unk280;
-    unsigned __int64 unk288;
-    unsigned __int64 unk290;
-    unsigned __int64 unk298;
-    unsigned __int64 unk2a0;
-    unsigned __int64 unk2a8;
-    unsigned __int64 unk2b0;
-    unsigned __int64 unk2b8;
-    unsigned __int64 unk2c0;
-    unsigned __int64 unk2c8;
-    unsigned __int64 unk2d0;
-    unsigned __int64 unk2d8;
-    unsigned __int64 unk2e0;
-    unsigned __int64 unk2e8;
-    unsigned __int64 unk2f0;
-    unsigned __int64 unk2f8;
-    unsigned __int64 unk300;
-    unsigned __int64 unk308;
-    unsigned __int64 unk310;
-    unsigned __int64 unk318;
-    unsigned __int64 unk320;
-    unsigned __int64 unk328;
-    unsigned __int64 unk330;
-    unsigned __int64 unk338;
-    unsigned __int64 unk340;
-    unsigned __int64 unk348;
-    unsigned __int64 unk350;
-    unsigned __int64 unk358;
-    unsigned __int64 unk360;
-    unsigned __int64 unk368;
-    unsigned __int64 unk370;
-    unsigned __int64 unk378;
-    unsigned __int64 unk380;
-    unsigned __int64 unk388;
-    unsigned __int64 unk390;
-    unsigned __int64 unk398;
-    unsigned __int64 unk3a0;
-    unsigned __int64 unk3a8;
-    unsigned __int64 unk3b0;
-    unsigned __int64 unk3b8;
-    unsigned __int64 unk3c0;
-    unsigned __int64 unk3c8;
-    unsigned __int64 unk3d0;
-    unsigned __int64 unk3d8;
-    unsigned __int64 unk3e0;
-    unsigned __int64 unk3e8;
-    unsigned __int64 unk3f0;
-    unsigned __int64 unk3f8;
-    unsigned __int64 unk400;
-    unsigned __int64 unk408;
-    unsigned __int64 unk410;
-    unsigned __int64 unk418;
-    unsigned __int64 unk420;
-    unsigned __int64 unk428;
-    unsigned __int64 unk430;
-    unsigned __int64 unk438;
-    unsigned int flags;
-};
-unsigned char Actor_QDisableQueued(const Record_140595c70* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 10);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_140595c70
-
-// @f4 0x140595ca0
-// TESQuest::QHasDialogueData   tesquest.h:329
-namespace f4m_140595cb0 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAtF4ByF(const uint16_t* fields) {
-    return static_cast<uint32_t>(fields[122]) >> 0xf;
-}
-}   // namespace f4m_140595cb0
-
 // @f4 0x140596570
 // `anonymous namespace'::SceneResultsCallBack::Save   bgsscene.cpp:110
 namespace f4m_140596580 {
@@ -7685,45 +7011,6 @@ bool SceneResultsCallBack_Save(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_140596580
 
-// @f4 0x1405970d0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>::SetNext   tesobjectrefr_events.h:115
-namespace f4m_1405970e0 {
-// Replaces the handler stored at +0x58, handing the previous one to the new handler first.
-
-struct Handler58_1405970e0
-{
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void TakeOver(Handler58_1405970e0* a_previous);
-};
-
-struct Owner58_1405970e0
-{
-	void*      field00;
-	void*      field08;
-	void*      field10;
-	void*      field18;
-	void*      field20;
-	void*      field28;
-	void*      field30;
-	void*      field38;
-	void*      field40;
-	void*      field48;
-	void*      field50;
-	Handler58_1405970e0* current;
-};
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(Owner58_1405970e0* a_this, Handler58_1405970e0* a_new)
-{
-	if (a_this->current) {
-		a_new->TakeOver(a_this->current);
-	}
-	a_this->current = a_new;
-}
-}   // namespace f4m_1405970e0
-
 // @f4 0x1429d4bc0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_1429d4bd0 {
@@ -7758,17 +7045,6 @@ void init_Identity()
     DAT_1458d0830.first.all = 0;
 }
 }   // namespace f4m_1429d4bd0
-
-// @f4 0x1429d4c10
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d4c20 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d4c20
 
 // @f4 0x1429d4c20
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -7864,31 +7140,6 @@ void init_sCallbackTypeC()
 }
 }   // namespace f4m_1429d4ca0
 
-// @f4 0x1429d4d10
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d4d20 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d4d20
-
-// @f4 0x1429d4d50
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429d4d60 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d4d60
-
 // @f4 0x1429d4db0
 // `anonymous namespace'::`dynamic initializer for 'sSceneFactory''   bgsscene.cpp:86
 namespace f4m_1429d4dc0 {
@@ -7930,40 +7181,6 @@ void init_sSceneResultsCallbackFactory()
 }
 }   // namespace f4m_1429d4df0
 
-// @f4 0x1429d4e40
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d4e50 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459da964;
-extern float DAT_1459da968;
-
-// Copies one float constant into three consecutive float globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float value = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = value;
-    DAT_1459da964 = value;
-    DAT_1459da968 = value;
-}
-}   // namespace f4m_1429d4e50
-
-// @f4 0x1429d4e70
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d4e80 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459da954;
-extern float DAT_1459da958;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459da954 = fHk2BSScaleSC;
-	DAT_1459da958 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d4e80
-
 // @f4 0x142b6dcb0
 // `dynamic atexit destructor for 'BGSScene::AllKeywordDataMap''
 namespace f4m_142b6dcc0 {
@@ -7996,16 +7213,6 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_DialogueCameraDistanceOverrideMap_2() { BSTScatterTableBase_dtor(&DAT_143714660); }
 }   // namespace f4m_142b6dce0
-
-// @f4 0x142b6dd70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b6dd80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142b6dd80
 
 // @f4 0x142b6dd80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

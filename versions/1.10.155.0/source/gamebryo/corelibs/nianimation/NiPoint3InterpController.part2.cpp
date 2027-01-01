@@ -5,18 +5,6 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 
-// @f4 0x141c56130
-// NiPoint3InterpController::CopyMembers   nipoint3interpcontroller.cpp:80
-namespace f4m_141c56140 {
-void NiSingleInterpController_CopyMembers();
-
-void NiPoint3InterpController_CopyMembers(void)
-{
-    NiSingleInterpController_CopyMembers();
-    return;
-}
-}   // namespace f4m_141c56140
-
 // @f4 0x141c56190
 // NiPoint3InterpController::CreatePoseInterpolator   nipoint3interpcontroller.cpp:32
 namespace f4m_141c561a0 {
@@ -298,107 +286,6 @@ void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* pkInt
     point3Interpolator->SetPoseValue(kValue);
 }
 }   // namespace f4m_141c56230
-
-// @f4 0x141c562d0
-// NiPoint3InterpController::CreateBlendInterpolator   nipoint3interpcontroller.cpp:58
-namespace f4m_141c562e0 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-struct Controller_141c3af90
-{
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
-    }
-    char data[0x58];
-};
-
-Controller_141c3af90* NiBlendPoint3Interpolator_ctor(void* memory, uint8_t flag, float value, uint8_t other);
-
-Controller_141c3af90* NiPoint3InterpController_CreateBlendInterpolator(void* self, void* unused, uint8_t flag, void* unused2, float value, uint8_t other)
-{
-    void* memory = new Controller_141c3af90;
-    if (memory)
-        return NiBlendPoint3Interpolator_ctor(memory, flag, value, other);
-    return 0;
-}
-}   // namespace f4m_141c562e0
-
-// @f4 0x141c56370
-// NiPoint3InterpController::InterpolatorIsCorrectType   nipoint3interpcontroller.cpp:68
-namespace f4m_141c56380 {
-// NiPoint3InterpController_InterpolatorIsCorrectType: calls virtual function 49 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class Inner_141c56380 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();  // 188
-};
-
-struct Object_141c56380 {
-    uint64_t unk00;  // 00
-
-    void NiPoint3InterpController_InterpolatorIsCorrectType(Inner_141c56380* a_object);
-};
-
-void Object_141c56380::NiPoint3InterpController_InterpolatorIsCorrectType(Inner_141c56380* a_object)
-{
-    a_object->Unk31();
-}
-}   // namespace f4m_141c56380
 
 // @f4 0x142af2320
 // `dynamic initializer for 'NiPoint3InterpController::ms_RTTI''   nipoint3interpcontroller.cpp:23

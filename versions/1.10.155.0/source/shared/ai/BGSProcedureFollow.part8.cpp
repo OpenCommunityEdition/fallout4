@@ -6,25 +6,6 @@
 #include "MemoryManager.h"
 #include <float.h>
 
-// @f4 0x1406da4c0
-// BGSProcedureFollow::GetNumParamsExpected   bgsprocedurefollow.cpp:115
-namespace f4m_1406da4d0 {
-// src: RTTI .?AVBGSProcedureFollow@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureFollow {
-public:
-    virtual uint32_t BGSProcedureFollow_GetNumParamsExpected();  // vtable slot 17
-    virtual bool BGSProcedureFollow_GetCanSucceed();  // vtable slot 21
-    virtual bool BGSProcedureFollow_GetAllowPreferredSpeed();  // vtable slot 27
-};
-
-// Returns the constant 6 for this class.
-uint32_t BGSProcedureFollow::BGSProcedureFollow_GetNumParamsExpected()
-{
-    return 6;
-}
-}   // namespace f4m_1406da4d0
-
 // @f4 0x1406da4d0
 // BGSProcedureFollow::CreateExecState   bgsprocedurefollow.cpp:173
 namespace f4m_1406da4e0 {
@@ -480,23 +461,6 @@ void RegisterProcedureFollowFactory() // src: RTTI
     }
 }
 }   // namespace f4m_1406daa00
-
-// @f4 0x1406dab20
-// BGSProcedureFollowTo::GetNumParamsExpected   bgsprocedurefollow.cpp:156
-namespace f4m_1406dab30 {
-// src: RTTI .?AVBGSProcedureFollowTo@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureFollowTo {
-public:
-    virtual uint32_t BGSProcedureFollowTo_GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 7 for this class.
-uint32_t BGSProcedureFollowTo::BGSProcedureFollowTo_GetNumParamsExpected()
-{
-    return 7;
-}
-}   // namespace f4m_1406dab30
 
 // @f4 0x1406dab30
 // BGSProcedureFollowTo::CreateExecState   bgsprocedurefollow.cpp:373
@@ -2068,25 +2032,6 @@ void BGSProcedureFollowExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
 }
 }   // namespace f4m_1406dbf10
 
-// @f4 0x1406deaf0
-// BGSProcedureFollowExecState::SetTargetNotFollowingPath   bgsprocedurefollow.cpp:1786
-namespace f4m_1406deb00 {
-extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(void* self);
-
-extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(void* self, uint8_t value)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint8_t old = p[0x6D];
-    if (old != value && old != 0) {
-        BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(self);
-        *reinterpret_cast<uint32_t*>(p + 0x64) = 0x7F7FFFFF;
-        p[0x6D] = value;
-        return;
-    }
-    p[0x6D] = value;
-}
-}   // namespace f4m_1406deb00
-
 // @f4 0x1406deb40
 // BGSProcedureFollowExecState::ClearTargetNotFollowingPathData   bgsprocedurefollow.cpp:1799
 namespace f4m_1406deb50 {
@@ -2287,56 +2232,6 @@ void UnitTestBGSProcedureFollow()
     delete DF700Make(BSTSingletonImplicit_QInstance_2(), BGSProcedureTyped_ProcedureTypeName_2);
 }
 }   // namespace f4m_1406df700
-
-// @f4 0x1406df830
-// <lambda_928e009228dc5f501e463c64bae93111>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406df840 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_928e0092_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406df840
-
-// @f4 0x1406df9a0
-// <lambda_5b5aa13db0aa688305a7048d1777f1db>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406df9b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5b5aa13d_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1406df9b0
-
-// @f4 0x1406df9c0
-// <lambda_5b5aa13db0aa688305a7048d1777f1db>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406df9d0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_5b5aa13d(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406df9d0
 
 // @f4 0x1406dfc00
 // CombatManager::ForEachCombatGroupTargetingActor<`anonymous namespace'::EnterIntoCombatToProtectLeaderFunctor>   combatmanager.h:183
@@ -2580,46 +2475,6 @@ void* BGSProcedureFollowExecState_scalar_deleting_destructor(void* apArg1, int a
 }
 }   // namespace f4m_1406e0620
 
-// @f4 0x1406e08a0
-// BSPathingRequest::GetFaceTargetAtGoal   bspathingrequest.h:173
-namespace f4m_1406e08b0 {
-bool BSPathingRequest_GetFaceTargetAtGoal(const void* self)
-{
-    return (*reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x83) & 0xcu) != 0;
-}
-}   // namespace f4m_1406e08b0
-
-// @f4 0x1406e08c0
-// BSPathingRequest::GetGoalAngleToFace   bspathingrequest.h:174
-namespace f4m_1406e08d0 {
-struct FUN_1406e08d0_Target
-{
-    uint8_t data[0x10];
-};
-
-struct FUN_1406e08d0_Part
-{
-    void BSPathingGoal_GetZAngle(FUN_1406e08d0_Target* target, float amount);
-    void Update(float amount) { BSPathingGoal_GetZAngle(&target, amount); }
-    uint8_t              data[0x10];
-    FUN_1406e08d0_Target target; // 0x10
-};
-
-// Reasoned: updates the part at 0x48 toward the target at 0x58.
-struct FUN_1406e08d0_Owner
-{
-    void BSPathingRequest_GetGoalAngleToFace(float amount);
-
-    uint8_t              unk00[0x48];
-    FUN_1406e08d0_Part   part;   // 0x48 (its target at 0x58)
-};
-
-void FUN_1406e08d0_Owner::BSPathingRequest_GetGoalAngleToFace(float amount)
-{
-    part.Update(amount);
-}
-}   // namespace f4m_1406e08d0
-
 // @f4 0x1406e0950
 // BSPathingRequest::GetSoftGoalRadius   bspathingrequest.h:203
 namespace f4m_1406e0960 {
@@ -2668,17 +2523,6 @@ void MovementParameters_SetParameters(Transform_1406e0bc0* transform, float rotX
     transform->scale = scale;
 }
 }   // namespace f4m_1406e0bc0
-
-// @f4 0x142a5aee0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a5aef0 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a5aef0
 
 // @f4 0x142a5aef0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -2851,31 +2695,6 @@ void init_TypeName_12()
     atexit_f(destroy_TypeName_12);
 }
 }   // namespace f4m_142a5b0e0
-
-// @f4 0x142a5b220
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a5b230 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a5b230
-
-// @f4 0x142a5b420
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a5b430 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a5b430
 
 // @f4 0x142a5b720
 // `dynamic initializer for 'kProcedureFollowParamTypes''   bgsprocedurefollow.cpp:106
@@ -3088,48 +2907,6 @@ void init_kProcedureFollowToParamTypes()
     kProcedureFollowToParamTypes_f[6].required = false;
 }
 }   // namespace f4m_142a5b8f0
-
-// @f4 0x142a5bb50
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a5bb60 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a053b4;
-extern float DAT_145a053b8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a053b4 = fBS2HkScaleSC_f;
-	DAT_145a053b8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a5bb60
-
-// @f4 0x142a5bb80
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a5bb90 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a053a4;
-extern float DAT_145a053a8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a053a4 = fHk2BSScaleSC;
-	DAT_145a053a8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a5bb90
-
-// @f4 0x142bba1a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bba1b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142bba1b0
 
 // @f4 0x142bba1b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

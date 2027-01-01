@@ -88,18 +88,6 @@ hkbModifierList::~hkbModifierList()
 }
 }   // namespace f4m_141ef0470
 
-// @f4 0x141ef0540
-// hkbModifierList::getMaxNumChildren   hkbmodifierlist.cpp:59
-namespace f4m_141ef0550 {
-uint32_t hkbModifierList_getMaxNumChildren(int64_t argument1,uint8_t argument2)
-{
-  if (((argument2 & 4) == 0) && (*(char *)(argument1 + 0x50) != '\0')) {
-    return *(uint32_t *)(argument1 + 0x60);
-  }
-  return 0;
-}
-}   // namespace f4m_141ef0550
-
 // @f4 0x141ef0560
 // hkbModifierList::getChildren   hkbmodifierlist.cpp:71
 namespace f4m_141ef0570 {

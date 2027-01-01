@@ -6,37 +6,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1401e3100
-// RagDollData::RagDollData   ragdolldata.cpp:50
-namespace f4m_1401e3110 {
-struct Object;
-
-struct Object
-{
-	unsigned char u0;
-	char pad01[0x7];
-	unsigned __int64 u8;
-	float f10;
-	float f14;
-	float f18;
-};
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-Object* RagDollData_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->f10 = NiPoint3_ZERO;
-	apThis->f14 = DAT_145c08da4;
-	float v0 = DAT_145c08da8;
-	apThis->f18 = v0;
-	return apThis;
-}
-}   // namespace f4m_1401e3110
-
 // @f4 0x1401e3140
 // RagDollData::~RagDollData   ragdolldata.cpp:58
 namespace f4m_1401e3150 {
@@ -1067,50 +1036,6 @@ int lambda_10e70517()
 }
 }   // namespace f4m_1401e4170
 
-// @f4 0x1401e4220
-// <lambda_494d5d2835c01d516f9d0105f47137f6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401e4230 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_494d5d28_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401e4230
-
-// @f4 0x1401e43c0
-// <lambda_f74a081b5062a5ff32c0cd643aaaf95a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401e43d0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_f74a081b_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1401e43d0
-
-// @f4 0x1401e43e0
-// <lambda_f74a081b5062a5ff32c0cd643aaaf95a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401e43f0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_f74a081b(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1401e43f0
-
 // @f4 0x1401e47a0
 // BSVisit::TraverseScenegraphNPCollision<<lambda_10e7051753dd422ef460698c15e9bac6> >   bsnodevisitation.h:241
 namespace f4m_1401e47b0 {
@@ -1217,52 +1142,3 @@ VisitResult BSVisit_TraverseScenegraphNPCollision(SceneObject* object, const Col
     return result;
 }
 }   // namespace f4m_1401e47b0
-
-// @f4 0x1429b37f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429b3800 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429b3800
-
-// @f4 0x1429b3810
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429b3820 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458def44;
-extern "C" float DAT_1458def48;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458def44 = v;
-    DAT_1458def48 = v;
-}
-}   // namespace f4m_1429b3820
-
-// @f4 0x1429b3840
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429b3850 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458def34;
-extern "C" float DAT_1458def38;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458def34 = v;
-    DAT_1458def38 = v;
-}
-}   // namespace f4m_1429b3850

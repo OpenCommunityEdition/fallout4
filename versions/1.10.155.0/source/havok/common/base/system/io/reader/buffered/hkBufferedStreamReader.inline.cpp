@@ -3,6 +3,10 @@
 class __declspec(dllexport) hkBufferedStreamReader;
 class __declspec(dllexport) hkSeekableStreamReader;
 
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/system/io/reader/buffered/hkbufferedstreamreader.h"
+#include "havok/common/base/system/io/reader/hkstreamreader.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/system/io/reader/buffered/hkbufferedstreamreader.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 

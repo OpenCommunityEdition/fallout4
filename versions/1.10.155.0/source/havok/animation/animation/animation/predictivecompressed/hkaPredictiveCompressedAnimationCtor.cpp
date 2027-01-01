@@ -1,4 +1,8 @@
+#include "havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimation.h"
 #include "havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimationctor.local.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/source/animation/animation/animation/hkaanimation.h"
+#include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -34,3 +38,21 @@ bool Remapper::isBoneChannel(int aiValue) {
 }
 
 }  // namespace hkaPredictiveCompressedAnimationUtil
+
+hkaPredictiveCompressedAnimation::hkaPredictiveCompressedAnimation(const hkaAnimationBinding &arHkaAnimationBinding,
+                                                                   const hkaSkeleton &arHkaSkeleton,
+                                                                   const hkaPredictiveCompressedAnimation::CompressionParams &arCompressionParams) : hkaAnimation(*arHkaAnimationBinding.m_animation) {
+    build(arHkaAnimationBinding, arHkaSkeleton, arCompressionParams);
+}
+
+void hkaPredictiveCompressedAnimation::addArray(const hkArrayBase<unsigned short> &arArrayBase,
+                                                hkaPredictiveCompressedAnimation::IntArrayID aeIntArrayID) {
+    m_intArrayOffsets[aeIntArrayID] = m_intData.getSize();
+    m_intData._append(hkContainerHeapAllocator::s_alloc, &arArrayBase[0], arArrayBase.getSize());
+}
+
+void hkaPredictiveCompressedAnimation::addArray(const hkArrayBase<float> &arArrayBase,
+                                                hkaPredictiveCompressedAnimation::FloatArrayID aeFloatArrayID) {
+    m_floatArrayOffsets[aeFloatArrayID] = m_floatData.getSize();
+    m_floatData._append(hkContainerHeapAllocator::s_alloc, &arArrayBase[0], arArrayBase.getSize());
+}

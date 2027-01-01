@@ -1,18 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1422f0390
-// Scaleform::HeapMH::AllocBitSet2MH::AllocBitSet2MH   heapmh_allocbitset2.cpp:28
-namespace f4m_1422f03a0 {
-void HeapMH_ListBinMH_ctor(void*);
-
-void* HeapMH_AllocBitSet2MH_ctor(void* apArg1)
-{
-    HeapMH_ListBinMH_ctor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_1422f03a0
-
 // @f4 0x1422f03b0
 // Scaleform::HeapMH::AllocBitSet2MH::Alloc   heapmh_allocbitset2.cpp:207
 namespace f4m_1422f03c0 {

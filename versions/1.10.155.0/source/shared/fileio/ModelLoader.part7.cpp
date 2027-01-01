@@ -1449,63 +1449,6 @@ void SignalEventFromOtherThread(void* object)
 }
 }   // namespace f4m_1400e3760
 
-// @f4 0x1400e37a0
-// BackgroundProcessThread::AddTask   modelloader.cpp:1634
-namespace f4m_1400e37a0 {
-// BackgroundProcessThread_AddTask: runs IOManager_ProcessQueue_Push on its part at +0x100, then BSTaskThread_SignalTask on itself.
-// src: reasoned (name unknown)
-struct Inner_1400e37a0 {
-    uint64_t unk00;  // 00
-
-    void IOManager_ProcessQueue_Push();
-};
-
-struct Object_1400e37a0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    Inner_1400e37a0 part;  // 100
-
-    void BSTaskThread_SignalTask();
-    void BackgroundProcessThread_AddTask();
-};
-
-void Object_1400e37a0::BackgroundProcessThread_AddTask()
-{
-    part.IOManager_ProcessQueue_Push();
-    BSTaskThread_SignalTask();
-}
-}   // namespace f4m_1400e37a0
-
 // @f4 0x1400e3810
 // BackgroundProcessThread::TestPause   modelloader.cpp:1527
 namespace f4m_1400e3810 {
@@ -3131,16 +3074,6 @@ void QueuedPlayer_BackgroundClone(Self* self)
 }
 }   // namespace f4m_1400e6740
 
-// @f4 0x1400e6790
-// `anonymous namespace'::UpdateQueueCallback   modelloader.cpp:1657
-namespace f4m_1400e6790 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void UpdateQueueCallback_f()
-{
-}
-}   // namespace f4m_1400e6790
-
 // @f4 0x1400e6820
 // `anonymous namespace'::LoadQueuedPriorityCallback   modelloader.cpp:1685
 namespace f4m_1400e6820 {
@@ -3505,50 +3438,6 @@ TESModel* GetModelForBoundObject_f(TESBoundObject* apBoundObject, TESObjectREFR*
     return result;
 }
 }   // namespace f4m_1400e69c0
-
-// @f4 0x1400e6bd0
-// <lambda_fc7c0b212e0bef49df169704907827aa>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1400e6bd0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_4(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_fc7c0b21_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_4(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1400e6bd0
-
-// @f4 0x1400e6ec0
-// <lambda_fa7d36d40251bbf7762da6b8faa1155b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1400e6ec0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_2(void* context, void* entry);
-
-bool lambda_fa7d36d4_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force_2(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1400e6ec0
-
-// @f4 0x1400e6ee0
-// <lambda_fa7d36d40251bbf7762da6b8faa1155b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1400e6ee0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_fa7d36d4(void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1400e6ee0
 
 // @f4 0x1400e79b0
 // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,2>::ProcessBusyHandles<<lambda_1b9035d84490ca82ffb662ac9a3c1255> >   bsqueuedresourcecollection.h:192
@@ -4094,38 +3983,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_6(TreeNode** root, TreeNode** node,
 }
 }   // namespace f4m_1400e81c0
 
-// @f4 0x1400e9700
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>   bstobjectarena.h:145
-namespace f4m_1400e9700 {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1400e9700
-
 // @f4 0x1400e9a80
 // AttachDistant3DTask::AttachDistant3DTask   modelloader.cpp:266
 namespace f4m_1400e9a80 {
@@ -4252,68 +4109,6 @@ AttachDistant3DTask::~AttachDistant3DTask()
     IOTask_dtor(this);
 }
 }   // namespace f4m_1400ea9e0
-
-// @f4 0x1400eab20
-// `anonymous namespace'::CancelRefData::~CancelRefData
-namespace f4m_1400eab20 {
-struct CancelRefData;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct CancelRefData
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0(int);
-    uint8_t pad8[0x28];
-    int m30; // +0x30
-};
-
-struct Object3
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-struct Object4
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-
-
-void CancelRefData_dtor(CancelRefData* apThis)
-{
-    if (apThis->m10 != 0)
-    {
-        Object2* value = apThis->m10;
-        long count0 = _InterlockedDecrement((long*)&apThis->m10->m30);
-        if (count0 == 0)
-        {
-            value->vf0(-1 + 2);
-        }
-    }
-    int value4 = -1;
-    if (apThis->m8 != 0)
-    {
-        Object4* sub = (Object4*)&apThis->m8->m20;
-        long result = _InterlockedDecrement((long*)&sub->m8);
-        if (((result) & 0x3ff) == 0)
-        {
-            sub->vf1();
-        }
-        value4 = result;
-    }
-}
-}   // namespace f4m_1400eab20
 
 // @f4 0x1400eac20
 // QueuedActor::~QueuedActor
@@ -4799,81 +4594,6 @@ void* BackgroundProcessThread_scalar_deleting_destructor(void* apArg1, int apArg
 }
 }   // namespace f4m_1400ec550
 
-// @f4 0x1400ec6f0
-// `anonymous namespace'::CancelRefData::`scalar deleting destructor'
-namespace f4m_1400ec6f0 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0(int);
-    uint8_t pad8[0x28];
-    int m30; // +0x30
-};
-
-struct Object3
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-struct Object4
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CancelRefData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    if (apArg1->m10 != 0)
-    {
-        Object2* value = apArg1->m10;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m30);
-        if (count0 == 0)
-        {
-            value->vf0(-1 + 2);
-        }
-    }
-    int value4 = -1;
-    if (apArg1->m8 != 0)
-    {
-        Object4* sub = (Object4*)&apArg1->m8->m20;
-        long result = _InterlockedDecrement((long*)&sub->m8);
-        if (((result) & 0x3ff) == 0)
-        {
-            sub->vf1();
-        }
-        value4 = result;
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1400ec6f0
-
 // @f4 0x1400ec8a0
 // QueuedActor::`scalar deleting destructor'
 namespace f4m_1400ec8a0 {
@@ -5147,89 +4867,6 @@ void vector_copy_constructor_iterator(void* object, void* source, uint64_t strid
 }
 }   // namespace f4m_1400ecd90
 
-// @f4 0x1400ed020
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::Add   bstobjectarena.h:185
-namespace f4m_1400ed020 {
-struct RefCounted_1400ed020 {
-    uint8_t unk00[0x28];
-    long refCount28;
-};
-
-struct RefCounted2_1400ed020 {
-    uint8_t unk00[0x30];
-    long refCount30;
-};
-
-struct Source_1400ed020 {
-    uint32_t value;
-    uint32_t pad04;
-    RefCounted_1400ed020* first;
-    RefCounted2_1400ed020* second;
-};
-
-struct Dest_1400ed020 {
-    uint32_t value;
-    uint32_t pad04;
-    RefCounted_1400ed020* first;
-    RefCounted2_1400ed020* second;
-};
-
-struct Container_1400ed020 {
-    uint8_t unk00[0x38];
-    uint32_t count;
-};
-
-Dest_1400ed020* BSTObjectArena_Reserve(Container_1400ed020* container);
-
-uint32_t BSTObjectArena_Add(Container_1400ed020* container, Source_1400ed020* source)
-{
-    Dest_1400ed020* dest = BSTObjectArena_Reserve(container);
-    if (dest) {
-        dest->value = source->value;
-        dest->first = source->first;
-        RefCounted_1400ed020* first = source->first;
-        if (first)
-            _InterlockedIncrement(&first->refCount28);
-        dest->first = first;
-        dest->second = source->second;
-        RefCounted2_1400ed020* second = source->second;
-        if (second)
-            _InterlockedIncrement(&second->refCount30);
-        dest->second = second;
-    }
-    return container->count - 1;
-}
-}   // namespace f4m_1400ed020
-
-// @f4 0x1400ed300
-// ModelLoader::AddBackgroundProcessTask   modelloader.h:349
-namespace f4m_1400ed300 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x1300];
-    Object2* m1300; // +0x1300
-};
-
-struct Object2
-{
-    uint8_t pad0[0x100];
-    unsigned char m100; // +0x100
-};
-
-void BSTaskThread_SignalTask(void*);
-void IOManager_ProcessQueue_Push(void*);
-
-void ModelLoader_AddBackgroundProcessTask(Object* apArg1)
-{
-    void* value = apArg1->m1300;
-    IOManager_ProcessQueue_Push(&apArg1->m1300->m100);
-    BSTaskThread_SignalTask(value);
-}
-}   // namespace f4m_1400ed300
-
 // @f4 0x1400ed3e0
 // Scaleform::SysAllocMalloc::Alloc   heapmh_sysallocmalloc.h:71
 namespace f4m_1400ed3e0 {
@@ -5271,263 +4908,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_1400ed3e0
-
-// @f4 0x1400ed510
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::Begin   bstobjectarena.h:554
-namespace f4m_1400ed510 {
-struct Page
-{
-    unsigned char data[0xc00];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
-class PagedBuffer
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0xc00 && page->next)
-            where = page->next->data;
-        return where;
-    }
-
-    Position* BSTObjectArena_Begin(Position* result) const;
-
-    uint8_t unknown000[0x8];
-    void* owner;
-    uint8_t unknown010[0x8];
-    Page* page;
-    uint8_t unknown020[0x8];
-    unsigned char* start;
-    unsigned char* current;
-};
-
-Position* PagedBuffer::BSTObjectArena_Begin(Position* result) const
-{
-    *result = current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
-    return result;
-}
-}   // namespace f4m_1400ed510
-
-// @f4 0x1400ed810
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::Clear   bstobjectarena.h:367
-namespace f4m_1400ed810 {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-
-struct RefObjA_1400ed810 {
-    virtual void Destroy(uint32_t flags);
-    uint8_t pad08[0x28];
-    volatile long refCount;
-
-    uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
-        if (r == 0) {
-            Destroy(1);
-        }
-        return r;
-    }
-};
-
-struct RefSubB_1400ed810 {
-    virtual void v0();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    void DecRef() {
-        long prev = _InterlockedExchangeAdd(&refCount, -1);
-        if (((prev - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
-
-struct RefObjB_1400ed810 {
-    uint8_t pad00[0x20];
-    RefSubB_1400ed810 sub;
-
-    void DecRef() {
-        sub.DecRef();
-    }
-};
-
-struct Item_1400ed810 {
-    uint64_t f00;
-    RefObjB_1400ed810* pB;
-    RefObjA_1400ed810* pA;
-
-    ~Item_1400ed810() {
-        if (pA) {
-            pA->DecRef();
-        }
-        if (pB) {
-            pB->DecRef();
-        }
-    }
-};
-
-struct Page_1400ed810 {
-    Item_1400ed810 items[128];
-    Page_1400ed810* next;
-};
-
-struct ChunkQueue_1400ed810 {
-    uint64_t unk00;
-    Page_1400ed810* head;
-    Page_1400ed810** tailNext;
-    Page_1400ed810* tail;
-    Page_1400ed810* freeList;
-    Item_1400ed810* headPtr;
-    Item_1400ed810* curItem;
-    uint32_t count;
-
-    void PopFrontPage(Page_1400ed810* cur, Page_1400ed810* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = 0;
-            curItem = 0;
-            tailNext = &head;
-            tail = 0;
-        } else {
-            curItem = next->items;
-        }
-        if (freePages) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        } else {
-            cur->next = freeList;
-            freeList = head;
-        }
-        head = next;
-    }
-
-    void Clear(bool freePages);
-};
-
-// Releases queued reference-counted entries and optionally frees active and free-list pages.
-// src: PC_PDB_2019 0x1400ed810
-void ChunkQueue_1400ed810::Clear(bool freePages) {
-    while (count != 0) {
-        curItem->~Item_1400ed810();
-        Page_1400ed810* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[128]) {
-            PopFrontPage(cur, cur->next, freePages);
-        }
-        --count;
-    }
-    while (head != 0) {
-        PopFrontPage(head, head->next, freePages);
-    }
-    tail = 0;
-    headPtr = 0;
-    curItem = 0;
-    tailNext = &head;
-    if (freePages) {
-        while (freeList != 0) {
-            Page_1400ed810* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
-        }
-    }
-}
-}   // namespace f4m_1400ed810
-
-// @f4 0x1400edb70
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::ClearFront   bstobjectarena.h:346
-namespace f4m_1400edb70 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    Object6* m8; // +0x8
-    uint8_t pad10[0x20];
-    Object2* m30; // +0x30
-    int m38; // +0x38
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    Object4* m8; // +0x8
-    Object3* m10; // +0x10
-};
-
-struct Object3
-{
-    virtual void vf0(int);
-    uint8_t pad8[0x28];
-    int m30; // +0x30
-};
-
-struct Object4
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-struct Object5
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-struct Object6
-{
-    uint8_t pad0[0xc00];
-    unsigned char mc00; // +0xc00
-};
-
-
-void BSTObjectArena_RemoveHeadPage(Object*, int);
-
-void BSTObjectArena_ClearFront(Object* abFreeMemory, unsigned char apArg1)
-{
-    Object2* value4 = abFreeMemory->m30;
-    if (abFreeMemory->m30->m10 != 0)
-    {
-        void* value = abFreeMemory->m30;
-        Object3* value2 = abFreeMemory->m30->m10;
-        long count0 = _InterlockedDecrement((long*)&abFreeMemory->m30->m10->m30);
-        if (count0 == 0)
-        {
-            value2->vf0(-1 + 2);
-        }
-        value4 = (Object2*)value;
-    }
-    int value8 = -1;
-    if (value4->m8 != 0)
-    {
-        Object5* sub = (Object5*)&value4->m8->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m8);
-        if (((result2) & 0x3ff) == 0)
-        {
-            sub->vf1();
-        }
-        value8 = result2;
-    }
-    Object6* value9 = abFreeMemory->m8;
-    (*(__int64*)&abFreeMemory->m30) += 0x18;
-    if ((void*)abFreeMemory->m30 >= (void*)&value9->mc00)
-    {
-        BSTObjectArena_RemoveHeadPage(abFreeMemory, apArg1);
-    }
-    --abFreeMemory->m38;
-}
-}   // namespace f4m_1400edb70
 
 // @f4 0x1400ee3f0
 // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,2>::DoGetBusyHandleCount   bsqueuedresourcecollection.h:234
@@ -5612,25 +4992,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount(UnkSlotList_1400ee3f0* list)
 }
 }   // namespace f4m_1400ee3f0
 
-// @f4 0x1400ee490
-// BSTextureDB::QueuedHandlesWithCallback::DoOnCollectionFinished   bstexturedb.h:289
-namespace f4m_1400ee490 {
-typedef void (*CompletionCallback)(void*);
-
-extern "C" void BSQueuedResourceCollectionBase_DoOnCollectionFinished(void* self);
-
-// src: reasoned name, performs the base operation and invokes the optional completion callback.
-void CompleteOperation(void* self)
-{
-    BSQueuedResourceCollectionBase_DoOnCollectionFinished(self);
-
-    unsigned char* object = static_cast<unsigned char*>(self);
-    CompletionCallback callback = *reinterpret_cast<CompletionCallback*>(object + 0xd8);
-    if (callback)
-        callback(*reinterpret_cast<void**>(object + 0xd0));
-}
-}   // namespace f4m_1400ee490
-
 // @f4 0x1400ee4c0
 // QueuedHead::DoOnTaskFinished   modelloader.cpp:251
 namespace f4m_1400ee4c0 {
@@ -5639,30 +5000,6 @@ void QueuedHead_DoOnTaskFinished()
 {
 }
 }   // namespace f4m_1400ee4c0
-
-// @f4 0x1400ee520
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::End   bstobjectarena.h:535
-namespace f4m_1400ee520 {
-uint64_t BSTObjectArena_End(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg2) = value2;
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-        return arg2;
-    }
-    if (value2 < (value1 + 0xc00)) {
-        *reinterpret_cast<uint64_t*>(arg2) = value2;
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-        return arg2;
-    }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value1 + 0xc00));
-    *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : value2;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-    return arg2;
-}
-}   // namespace f4m_1400ee520
 
 // @f4 0x1400ee620
 // AttachDistant3DTask::Finish   modelloader.cpp:272
@@ -5692,50 +5029,6 @@ void Scaleform_SysAllocMalloc_Free(uint64_t argument1,int64_t argument2)
   return;
 }
 }   // namespace f4m_1400ee9d0
-
-// @f4 0x1400eeeb0
-// TESRace::GetTESModel   tesrace.h:440
-namespace f4m_1400eeeb0 {
-struct TextStorage;
-
-struct TextHandle
-{
-    TextStorage* storage;
-};
-
-struct TextEntry
-{
-    uint64_t entryKey;
-    TextHandle text;
-    uint64_t metadata10;
-    uint64_t metadata18;
-    uint64_t metadata20;
-    uint64_t metadata28;
-};
-
-uint32_t BSFixedString_QLength(const TextHandle* text);
-
-TextEntry* TESRace_GetTESModel(TextEntry* entries, int32_t index, bool alternate)
-{
-    const ptrdiff_t entryIndex = index;
-    TextEntry* entry = entries + (alternate ? entryIndex + 6 : entryIndex + 4);
-    return !BSFixedString_QLength(&entry->text) ? entries + 4 : entry;
-}
-}   // namespace f4m_1400eeeb0
-
-// @f4 0x1400eff10
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::PageEnd   bstobjectarena.h:66
-namespace f4m_1400eff10 {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd(Obj* self) { return (Obj*)((char*)self + 0xc00); }
-}   // namespace f4m_1400eff10
-
-// @f4 0x1400eff30
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::PageEndT   bstobjectarena.h:68
-namespace f4m_1400eff30 {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT(Obj* self) { return (Obj*)((char*)self + 0xc00); }
-}   // namespace f4m_1400eff30
 
 // @f4 0x1400f0350
 // AttachDistant3DTask::PostProcess   modelloader.cpp:274
@@ -5960,95 +5253,6 @@ void EntryDBBase_1400f15a0::ReleaseEntry(Entry_1400f15a0* apEntry, uint32_t auiS
 } // namespace BSResource
 }   // namespace f4m_1400f15a0
 
-// @f4 0x1400f2a10
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_1400f2a10 {
-struct Block_1400f2a10 {
-    uint64_t raw[0xc00 / 8];
-    Block_1400f2a10* next;
-};
-
-struct BlockQueue_1400f2a10 {
-    uint64_t unk00;
-    Block_1400f2a10* head;
-    Block_1400f2a10** tailPtr;
-    Block_1400f2a10* tail;
-    Block_1400f2a10* freeList;
-    uint64_t unk28;
-    Block_1400f2a10* cur;
-
-    void BSTObjectArenaScrapAlloc_Deallocate(Block_1400f2a10* blk);
-    void BSTObjectArena_RemoveHeadPage(bool freeBlock);
-};
-
-// src: reasoned name (pop head block from queue and free or recycle)
-void BlockQueue_1400f2a10::BSTObjectArena_RemoveHeadPage(bool freeBlock) {
-    Block_1400f2a10* blk = head;
-    Block_1400f2a10* next = blk->next;
-    if (blk == tail) {
-        tailPtr = &head;
-        unk28 = 0;
-        cur = 0;
-        tail = 0;
-    } else {
-        cur = next;
-    }
-    if (freeBlock) {
-        BSTObjectArenaScrapAlloc_Deallocate(blk);
-        head = next;
-        return;
-    }
-    blk->next = freeList;
-    freeList = head;
-    head = next;
-}
-}   // namespace f4m_1400f2a10
-
-// @f4 0x1400f2f70
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::Reserve   bstobjectarena.h:72
-namespace f4m_1400f2f70 {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0xc00];
-    Block* next;
-};
-struct Queue {
-    uint64_t u0;
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
-};
-void* BSTObjectArena_Reserve(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0xc00) {
-        Block* blk = q->freeList;
-        if (blk) {
-            q->freeList = blk->next;
-        } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0xc08);
-        }
-        if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
-        }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
-        }
-    }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x18;
-    return slot;
-}
-}   // namespace f4m_1400f2f70
-
 // @f4 0x1400f30c0
 // AttachDistant3DTask::Run   modelloader.cpp:270
 namespace f4m_1400f30c0 {
@@ -6057,36 +5261,6 @@ void AttachDistant3DTask_Run()
 {
 }
 }   // namespace f4m_1400f30c0
-
-// @f4 0x1400f3f60
-// BSTObjectArena<`anonymous namespace'::CancelRefData,BSTObjectArenaScrapAlloc,128>::begin   bstobjectarena.h:555
-namespace f4m_1400f3f60 {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundaryC00(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0xc00) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0xc00);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace f4m_1400f3f60
 
 // @f4 0x1400f40c0
 // ourMemalign   newoverloads.h:183
@@ -6165,17 +5339,6 @@ void init_Identity()
 }
 }   // namespace f4m_1429a78b0
 
-// @f4 0x1429a7970
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSF   bsresourcestreamer.h:162
-namespace f4m_1429a7980 {
-extern uint8_t destroy_MaxKeyValue_9;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_9(void) {
-    return atexit_f(&destroy_MaxKeyValue_9);
-}
-}   // namespace f4m_1429a7980
-
 // @f4 0x1429a7980
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429a7990 {
@@ -6197,111 +5360,6 @@ void* init_MaxKeyValue_11(void) {
     return atexit_f(&destroy_MaxKeyValue_11);
 }
 }   // namespace f4m_1429a79a0
-
-// @f4 0x1429a79f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a7a00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a7a00
-
-// @f4 0x1429a7b10
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429a7b20 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a7b20
-
-// @f4 0x1429a7b70
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a7b80 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d07f4;
-extern "C" float DAT_1458d07f8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d07f4 = v;
-    DAT_1458d07f8 = v;
-}
-}   // namespace f4m_1429a7b80
-
-// @f4 0x1429a7ba0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a7bb0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d07e4;
-extern "C" float DAT_1458d07e8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d07e4 = v;
-    DAT_1458d07e8 = v;
-}
-}   // namespace f4m_1429a7bb0
-
-// @f4 0x142b55310
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b55320 {
-class BSHandleRefObject142b55320 {
-public:
-    virtual ~BSHandleRefObject142b55320();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b55320 {
-    BSHandleRefObject142b55320* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b55320 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b55320()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b55320* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b55320* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b55320
-
-// @f4 0x142b553c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCell
-namespace f4m_142b553d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_17()
-{
-}
-}   // namespace f4m_142b553d0
 
 // @f4 0x142b553d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

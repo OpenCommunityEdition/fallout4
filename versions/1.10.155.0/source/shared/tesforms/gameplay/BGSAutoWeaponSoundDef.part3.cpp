@@ -218,93 +218,6 @@ int BGSAutoWeaponSoundDef_DoGetType()
 }
 }   // namespace f4m_1402cb810
 
-// @f4 0x1402cb840
-// BGSAutoWeaponSoundDef::DoGetMaxAudibleDistance   bgsautoweaponsounddef.cpp:197
-namespace f4m_1402cb850 {
-extern "C" float BGSSoundDescriptorForm_GetMaxAudibleDistance(void* rcx);
-
-extern "C" float DAT_142c48d68;
-
-struct Obj_1402cb850 {
-    uint8_t unk00[0x18];
-    void* unk18;
-};
-
-extern "C" float BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance(Obj_1402cb850* self)
-{
-    void* ptr = self->unk18;
-    if (ptr != nullptr)
-    {
-        return BGSSoundDescriptorForm_GetMaxAudibleDistance(ptr);
-    }
-    return DAT_142c48d68;
-}
-}   // namespace f4m_1402cb850
-
-// @f4 0x1402cb860
-// BGSAutoWeaponSoundDef::DoGetIsLoop   bgsautoweaponsounddef.cpp:206
-namespace f4m_1402cb870 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned __int64 u18;
-};
-
-unsigned char BGSSoundDescriptorForm_GetIsLoop(unsigned __int64);
-
-unsigned char BGSAutoWeaponSoundDef_DoGetIsLoop(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u18;
-	if (v0)
-	{
-	unsigned char r0 = BGSSoundDescriptorForm_GetIsLoop(v0);
-	unsigned __int64 v1 = r0;
-	if ((unsigned char)v1)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_1402cb870
-
-// @f4 0x1402cb890
-// BGSAutoWeaponSoundDef::DoHasChildForm   bgsautoweaponsounddef.cpp:213
-namespace f4m_1402cb8a0 {
-struct Child_1402cb8a0
-{
-    bool BGSSoundDescriptorForm_HasChildForm(void* arg, uint32_t depth);
-};
-
-class Owner_1402cb8a0
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
-    virtual bool Check(void* arg, uint32_t depth);   // slot 10
-
-    uint8_t pad[0x10];
-    Child_1402cb8a0* child;     // 0x18
-};
-
-bool Owner_1402cb8a0::Check(void* arg, uint32_t depth)
-{
-    if (child && depth && child->BGSSoundDescriptorForm_HasChildForm(arg, depth - 1))
-        return true;
-    return false;
-}
-}   // namespace f4m_1402cb8a0
-
 // @f4 0x1402cb8d0
 // BGSAutoWeaponSoundDef::DoResolve   bgsautoweaponsounddef.cpp:219
 namespace f4m_1402cb8e0 {
@@ -424,39 +337,6 @@ bool BGSAutoWeaponSoundDef::DoResolve(Resolution& arResolution, float afDistance
 }
 }   // namespace f4m_1402cb8e0
 
-// @f4 0x1402cbaa0
-// BGSAutoWeaponSoundDef::DoMultiResolve   bgsautoweaponsounddef.cpp:284
-namespace f4m_1402cbab0 {
-// The argument reset.  src: traced callee
-extern "C" void BSTArray_SetSize(void* a1, int a2);
-
-// The sound argument.  src: reasoned name
-struct SoundArg {
-    uint8_t m_pad000[8];
-    void* m_pField8;   // +0x08
-};
-
-// The sound definition's virtual table; slot 1 starts the sound.  src: reasoned name
-struct SoundDefVTable {
-    void* m_pad000;
-    bool (*m_pMethod1)(void* self, void* a2, float a3, void* a4);   // +0x08
-};
-
-// The sound definition.  src: RTTI (BGSStandardSoundDef)
-struct SoundDef {
-    SoundDefVTable* m_pVTable;   // +0x00
-};
-
-// Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* a3)
-{
-    BSTArray_SetSize(arg, 1);
-
-    void* field8 = arg->m_pField8;
-    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, a3);
-}
-}   // namespace f4m_1402cbab0
-
 // @f4 0x1402cbaf0
 // BGSAutoWeaponSoundDef::DoAudibilityTest   bgsautoweaponsounddef.cpp:293
 namespace f4m_1402cbb00 {
@@ -488,18 +368,6 @@ bool BGSAutoWeaponSoundDef_DoAudibilityTest(Object* object)
     return false;
 }
 }   // namespace f4m_1402cbb00
-
-// @f4 0x1402cbb20
-// BGSAutoWeaponSoundDef::DoGetMultiResolves   bgsautoweaponsounddef.cpp:299
-namespace f4m_1402cbb30 {
-class BGSAutoWeaponSoundDef;
-
-// src: RTTI and CommonLibF4, BSISoundDescriptor::DoGetMultiResolves, slot 4.
-extern "C" bool BGSAutoWeaponSoundDef_DoGetMultiResolves(const BGSAutoWeaponSoundDef*)
-{
-    return false;
-}
-}   // namespace f4m_1402cbb30
 
 // @f4 0x1402cc0f0
 // BGSAudio::FXContext::FXContext   bgsaudio.h:78

@@ -4,6 +4,7 @@ class __declspec(dllexport) hclAntiPinchConstraintSet;
 class __declspec(dllexport) hclConstraintSet;
 
 #include "havok/cloth/cloth/constraint/antipinch/hclantipinchconstraintset.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

@@ -1,4 +1,6 @@
 #include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
@@ -26,7 +28,7 @@ bool BSSkin::BoneData::IsEqual(NiObject *apObject) {
     return NiObject::IsEqual(apObject);
 }
 
-NiObject * BSSkin::Instance::CreateClone(NiCloningProcess &arProcess) {
+NiObject *BSSkin::Instance::CreateClone(NiCloningProcess &arProcess) {
     if (NeedClone(arProcess))
         return MakeClone(arProcess);
     return this;
@@ -46,6 +48,11 @@ const NiAVObject *Instance::ReplaceBone(unsigned int auiIndex, const NiAVObject 
 
 }  // namespace BSSkin
 
+NiObject *BSSkin::Instance::CreateObject() {
+    AutoMemContext tempMemContext24(MC_GB_SKIN, false, __FILE__, __LINE__);
+    return new BSSkin::Instance;
+}
+
 namespace BSSkin { namespace CreateNS_Instance {
 
 NiObject *Create() {
@@ -54,7 +61,7 @@ NiObject *Create() {
 
 }}  // namespace BSSkin::CreateNS_Instance
 
-void BSSkin::Instance::PostLinkObject(NiStream &__formal) {
+void BSSkin::Instance::PostLinkObject(NiStream &) {
 }
 
 bool BSSkin::Instance::IsEqual(NiObject *apObject) {

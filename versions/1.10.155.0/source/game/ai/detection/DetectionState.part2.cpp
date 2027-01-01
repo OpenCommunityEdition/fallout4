@@ -75,18 +75,6 @@ Object* DetectionState_ctor(Object* apArg1)
 }
 }   // namespace f4m_140f61e20
 
-// @f4 0x140f61f00
-// DetectionState::~DetectionState   detectionstate.cpp:23
-namespace f4m_140f61f10 {
-struct Obj {
-    void* m_vt;
-};
-extern "C" char DAT_142c4cc38;
-extern "C" long NiRefObject_ms_uiObjects;
-extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void DetectionState_dtor(Obj* self) { self->m_vt = &DAT_142c4cc38; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
-}   // namespace f4m_140f61f10
-
 // @f4 0x140f61f20
 // DetectionState::SetDetectionData   detectionstate.cpp:36
 namespace f4m_140f61f30 {

@@ -144,7 +144,6 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_141f024e0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkcdConvexCellsCollection_ctor@f4m_141f00ed0@@YAPEA_KPEA_K@Z": "??0hkcdConvexCellsCollection@@QEAA@XZ",
 "?hkcdConvexCellsCollection_scalar_deleting_destructor@f4m_141f024e0@@YAPEAXPEAUhkDerivedStub_141f024e0@1@I@Z": "??_EhkcdConvexCellsCollection@@UEAAPEAXI@Z",
-"?hkcdOperandImpl_SrcPoly_less@f4m_141f04df0@@YA_NPEBUEntry_141f04df0@1@0@Z": "?less@SrcPoly@hkcdOperandImpl@@SA_NAEBU12@0@Z",
 "?hkcdPlanarCsgOperand_GeomSource_ctor@f4m_141efb600@@YAPEAXPEAUObject2@1@PEAUObject@1@H@Z": "??0GeomSource@hkcdPlanarCsgOperand@@QEAA@AEBV1@H@Z",
 "?hkcdPlanarCsgOperand_GeomSource_dtor@f4m_141f04ef0@@YAXPEAUObject_141f04ef0@1@@Z": "??1GeomSource@hkcdPlanarCsgOperand@@QEAA@XZ",
 "?hkcdPlanarCsgOperand_collectUsedPlaneIds@f4m_141eff5a0@@YAXPEAUObject@1@PEAX@Z": "?collectUsedPlaneIds@hkcdPlanarCsgOperand@@IEBAXAEAVhkBitField@@@Z",

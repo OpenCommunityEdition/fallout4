@@ -1,28 +1,16 @@
 {
-"2": {
-"??4Descriptor@hkImage@f4m_142038c70@@QEAAAEAU012@AEBU012@@Z": "??4Descriptor@hkImage@@QEAAAEAU01@AEBU01@@Z"
-},
 "4": {
-"??0Descriptor@hkImage@f4m_142038660@@QEAA@XZ": "??0Descriptor@hkImage@@QEAA@XZ",
-"??0Descriptor@hkImage@f4m_142038680@@QEAA@AEBU012@@Z": "??0Descriptor@hkImage@@QEAA@AEBU01@@Z",
 "??0Descriptor@hkImage@f4m_142038860@@QEAA@AEBU012@@Z": "??0Descriptor@hkImage@@QEAA@AEBU01@@Z",
 "??0hkDefaultImage@f4m_142038860@@QEAA@AEBUDescriptor@hkImage@1@@Z": "??0hkDefaultImage@@QEAA@AEBUDescriptor@hkImage@@@Z",
-"?DAT_142c4a7c0@f4m_1420387c0@@3PAEA": "??_7hkBaseObject@@6B@",
-"?hkArrayBase_append@f4m_142038680@@YAXPEAX0PEBUChannelInfo@hkImage@1@H@Z": "?_append@?$hkArrayBase@UChannelInfo@hkImage@@@@QEAAXAEAVhkMemoryAllocator@@PEBUChannelInfo@hkImage@@H@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_142038680@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_142038860@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_142038a10@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkDefaultImage_accessData@f4m_142038950@@YA_KPEAUFUN_14231e9c0_Object@1@@Z": "?accessData@hkDefaultImage@@UEAAPEAXXZ",
 "?hkDefaultImage_ctor@f4m_1420387e0@@YAX_K0@Z": "??0hkDefaultImage@@QEAA@AEBUDescriptor@hkImage@@@Z",
 "?hkDefaultImage_dtor@f4m_142038a10@@YAXPEAUObject@1@@Z": "??1hkDefaultImage@@UEAA@XZ",
-"?hkDefaultImage_getDescriptor@f4m_142038930@@YAXPEAUObject@1@PEAX@Z": "?getDescriptor@hkDefaultImage@@UEBAXAEAUDescriptor@hkImage@@@Z",
 "?hkDefaultImage_op_delete@f4m_142038ad0@@YAXPEAUGameObject@1@_K@Z": "??3hkDefaultImage@@SAXPEAX_K@Z",
 "?hkDefaultImage_op_new@f4m_142038aa0@@YAX_K@Z": "??2hkDefaultImage@@SAPEAX_K@Z",
 "?hkImage_Descriptor_getNumBitsPerPixel@f4m_142038750@@YAH_J@Z": "?getNumBitsPerPixel@Descriptor@hkImage@@QEBAHXZ",
 "?hkImage_Descriptor_isInterleaved@f4m_142038750@@YA_KXZ": "?isInterleaved@Descriptor@hkImage@@QEBA_NXZ",
-"?hkImage_Descriptor_op_assign@f4m_142038930@@YAXPEAX0@Z": "??4Descriptor@hkImage@@QEAAAEAU01@AEBU01@@Z",
 "?hkImage_createImage@f4m_1420387e0@@YAX_K@Z": "?createImage@hkImage@@SAPEAV1@AEBUDescriptor@1@@Z",
-"?hkImage_dtor@f4m_1420387c0@@YAPEAXPEAUObject@1@@Z": "??1hkImage@@UEAA@XZ",
 "?hkImage_dtor@f4m_142038a10@@YAXPEAUObject@1@@Z": "??1hkImage@@UEAA@XZ",
 "?hkImage_getSizeOf@f4m_142038750@@YA_K_K@Z": "?getSizeOf@hkImage@@SAHW4DataType@1@@Z",
 "?hkImage_getSizeOf@f4m_142038830@@YAHH@Z": "?getSizeOf@hkImage@@SAHW4DataType@1@@Z",

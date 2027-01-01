@@ -10,103 +10,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x14055b960
-// PART_DATA::Initialize   bgsbodypart.cpp:74
-namespace f4m_14055b970 {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-
-    float x;
-    float y;
-    float z;
-};
-
-extern NiPoint3 NiPoint3_ZERO;
-
-class BGSDebris;
-class BGSExplosion;
-class BGSImpactDataSet;
-class ActorValueInfo;
-class BGSArtObject;
-
-struct PART_DATA
-{
-    float fDamageMult;
-    BGSDebris* pExplosionGenericDebris;
-    BGSExplosion* pExplosion;
-    float fExplosionGenericDebrisScale;
-    BGSDebris* pDismemberGenericDebris;
-    BGSExplosion* pDismemberExplosion;
-    float fDismemberGenericDebrisScale;
-    BGSDebris* pOnCrippleGenericDebris;
-    BGSExplosion* pOnCrippleExplosion;
-    float fOnCrippleGenericDebrisScale;
-    NiPoint3 kGoreTranslate;
-    NiPoint3 kGoreRotate;
-    BGSImpactDataSet* pDismemberImpactDataSet;
-    BGSImpactDataSet* pExplosionImpactDataSet;
-    BGSImpactDataSet* pOnCrippleImpactDataSet;
-    ActorValueInfo* pActorValue;
-    BGSArtObject* pArtObject;
-    float fExplosionSpecialDebrisScale;
-    unsigned char cFlags;
-    unsigned char cType;
-    unsigned char cHealthPercent;
-    unsigned char cToHitChance;
-    unsigned char cExplosionChance;
-    unsigned char ucNonLethalDismembermentChance;
-    unsigned char cDismemberGenericDebrisCount;
-    unsigned char cOnCrippleGenericDebrisCount;
-    unsigned char cExplosionGenericDebrisCount;
-    unsigned char cDismemberDecalCount;
-    unsigned char cOnCrippleDecalCount;
-    unsigned char cExplosionDecalCount;
-    unsigned char cGeometrySegmentIndex;
-
-    void Initialize();
-};
-
-// src: PC_PDB_2019 0x14055b970
-void PART_DATA::Initialize()
-{
-    fDamageMult = 1.0f;
-    pExplosionGenericDebris = 0;
-    pExplosion = 0;
-    fExplosionGenericDebrisScale = 1.0f;
-    pDismemberGenericDebris = 0;
-    pDismemberExplosion = 0;
-    fDismemberGenericDebrisScale = 1.0f;
-    pOnCrippleGenericDebris = 0;
-    pOnCrippleExplosion = 0;
-    fOnCrippleGenericDebrisScale = 1.0f;
-    kGoreTranslate = NiPoint3_ZERO;
-    kGoreRotate = NiPoint3_ZERO;
-    pDismemberImpactDataSet = 0;
-    pExplosionImpactDataSet = 0;
-    pOnCrippleImpactDataSet = 0;
-    fExplosionSpecialDebrisScale = 1.0f;
-    cFlags = 0;
-    cType = 0xff;
-    cHealthPercent = 5;
-    cToHitChance = 100;
-    pActorValue = 0;
-    pArtObject = 0;
-    cExplosionChance = 0;
-    ucNonLethalDismembermentChance = 0;
-    cDismemberGenericDebrisCount = 0;
-    cOnCrippleGenericDebrisCount = 0;
-    cExplosionGenericDebrisCount = 0;
-    cDismemberDecalCount = 0;
-    cOnCrippleDecalCount = 0;
-    cExplosionDecalCount = 0;
-    cGeometrySegmentIndex = 0;
-}
-}   // namespace f4m_14055b970
-
 // @f4 0x14055ba30
 // PART_DATA::LoadFrom   bgsbodypart.cpp:111
 namespace f4m_14055ba40 {
@@ -437,31 +340,6 @@ void BGSBodyPart_InitItem(BodyPart* part, FormSource* source)
     part->hitArt.Resolve(source, formID);
 }
 }   // namespace f4m_14055cae0
-
-// @f4 0x14055d020
-// BGSBodyPart::IsDamageable   bgsbodypart.cpp:694
-namespace f4m_14055d030 {
-struct UnknownData
-{
-    uint8_t unknown000[0x170];
-    uint32_t unknown170;
-};
-
-struct ObjectData
-{
-    uint8_t unknown000[0x100];
-    UnknownData* unknown100;
-};
-
-bool BGSBodyPart_IsDamageable(ObjectData* object)
-{
-    UnknownData* data = object->unknown100;
-    bool result = false;
-    if (data != nullptr && data->unknown170 == 5)
-        result = true;
-    return result;
-}
-}   // namespace f4m_14055d030
 
 // @f4 0x14055d050
 // BGSBodyPart::HideLimb   bgsbodypart.cpp:766
@@ -1051,23 +929,6 @@ int lambda_74dd28ad_op_call(Context_14055d7d0* context, SourceObject_14055d7d0* 
 }
 }   // namespace f4m_14055d7d0
 
-// @f4 0x14055d950
-// <lambda_2d950ffbab060aa39edb2fe7ef5c2514>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14055d960 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_2d950ffb_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14055d960
-
 // @f4 0x14055d9d0
 // <lambda_e5216d895d3b139a57a45e7670b0e255>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14055d9e0 {
@@ -1088,34 +949,6 @@ bool lambda_e5216d89_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_14055d9e0
-
-// @f4 0x14055dae0
-// <lambda_b1354c4fd650fa6220f523edca8e31b7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14055daf0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_b1354c4f_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14055daf0
-
-// @f4 0x14055db00
-// <lambda_b1354c4fd650fa6220f523edca8e31b7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14055db10 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_b1354c4f(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14055db10
 
 // @f4 0x14055db30
 // <lambda_526012825328e43724f957f9b7963ed2>::operator()   bsqueuedresourcecollection.h:251
@@ -1721,84 +1554,3 @@ void SavedRecord::OLD_PART_DATA_LoadFrom(SavedRecordReader* reader) {
     relatedForms[1] = secondRelatedID;
 }
 }   // namespace f4m_14055ea30
-
-// @f4 0x1429d2b90
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d2ba0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d2ba0
-
-// @f4 0x1429d2bb0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d2bc0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d2bc0
-
-// @f4 0x1429d2bd0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d2be0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d2be0
-
-// @f4 0x1429d2bf0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d2c00 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d2c00
-
-// @f4 0x1429d2c10
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d2c20 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459da2f4;
-extern float DAT_1459da2f8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459da2f4 = fBS2HkScaleSC_f;
-	DAT_1459da2f8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d2c20
-
-// @f4 0x1429d2c40
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d2c50 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459da2e4;
-extern float DAT_1459da2e8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459da2e4 = fHk2BSScaleSC;
-	DAT_1459da2e8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d2c50

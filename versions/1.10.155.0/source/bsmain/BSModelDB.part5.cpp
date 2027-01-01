@@ -65,106 +65,6 @@ TargetObject* BSModelDB_NameContext_ctor(TargetObject* self, void* param2) {
 }
 }   // namespace f4m_141c8d6b0
 
-// @f4 0x141c8d6e0
-// BSModelDB::NameContext::~NameContext   bsmodeldb.cpp:43
-namespace f4m_141c8d6f0 {
-// Does nothing (an empty override or callback).
-void BSModelDB_NameContext_dtor()
-{
-}
-}   // namespace f4m_141c8d6f0
-
-// @f4 0x141c8dbe0
-// BSModelDB::DBTraits::Destroy   bsmodeldb.cpp:260
-namespace f4m_141c8dbf0 {
-class Counted_141c8dbf0 {
-public:
-    virtual void Slot00();
-    virtual void DeleteThis();
-    volatile long refCount;  // 08
-};
-
-// src: reasoned; releases the held reference (a smart-pointer reset). Name unknown.
-void BSModelDB_DBTraits_Destroy(Counted_141c8dbf0** pointer)
-{
-    Counted_141c8dbf0* object = *pointer;
-    if (object) {
-        *pointer = 0;
-        if (_InterlockedDecrement(&object->refCount) == 0) {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_141c8dbf0
-
-// @f4 0x141c8dc10
-// BSModelDB::DBTraits::IsReleasable   bsmodeldb.cpp:255
-namespace f4m_141c8dc20 {
-struct Object_141c8dc20;
-struct Object2_141c8dc20;
-
-struct Object_141c8dc20
-{
-    Object2_141c8dc20* m0; // +0x0
-};
-
-struct Object2_141c8dc20
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-};
-
-extern __declspec(thread) unsigned char DAT_146a8cb10;
-
-bool BSModelDB_DBTraits_IsReleasable(void* apArg1, Object_141c8dc20* apArg2)
-{
-    if ((DAT_146a8cb10 == 0 && apArg2->m0 != 0) && apArg2->m0->m8 != 1)
-    {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141c8dc20
-
-// @f4 0x141c8dc50
-// BSModelDB::BSModelProcessor::~BSModelProcessor   bsmodeldb.cpp:108
-namespace f4m_141c8dc60 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern unsigned __int64 DAT_1458d3370;
-extern void* DAT_142c57bc8[];
-
-void BSModelDB_BSModelProcessor_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c57bc8;
-	DAT_1458d3370 = 0;
-}
-}   // namespace f4m_141c8dc60
-
-// @f4 0x141c8dc70
-// BSModelDB::BSModelProcessor::PostCreate   bsmodeldb.cpp:115
-namespace f4m_141c8dc80 {
-struct Arg4;
-
-struct Arg4
-{
-	unsigned int u0;
-};
-
-
-
-Arg4* BSModelDB_BSModelProcessor_PostCreate(void*, void*, void*, void*, Arg4* apArg4)
-{
-	apArg4->u0 = 0;
-	return apArg4;
-}
-}   // namespace f4m_141c8dc80
-
 // @f4 0x141c8dc90
 // BSModelDB::InitSDM   bsmodeldb.cpp:283
 namespace f4m_141c8dca0 {
@@ -1025,16 +925,6 @@ void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const PathNo
 }
 }   // namespace f4m_141c8ea70
 
-// @f4 0x141c8eb10
-// BSModelDB::QueuedHandles::OnErrorImpl   bsmodeldb.cpp:621
-namespace f4m_141c8eb20 {
-class QueuedActor;
-
-void BSModelDB_QueuedHandles_OnErrorImpl(QueuedActor*)
-{
-}
-}   // namespace f4m_141c8eb20
-
 // @f4 0x141c8eb20
 // BSModelDB::QueuedHandles::TryCompleteTask   bsmodeldb.cpp:628
 namespace f4m_141c8eb30 {
@@ -1053,16 +943,6 @@ bool BSModelDB_QueuedHandles_TryCompleteTask(ModelAnimationHandles* handles)
     return true;
 }
 }   // namespace f4m_141c8eb30
-
-// @f4 0x141c8eb50
-// BSModelDB::RegisterErrorStream   bsmodeldb.cpp:100
-namespace f4m_141c8eb60 {
-// Always false (a trivial override).
-bool BSModelDB_RegisterErrorStream()
-{
-    return false;
-}
-}   // namespace f4m_141c8eb60
 
 // @f4 0x141c8ebc0
 // BSModelDB::Prepare   bsmodeldb.cpp:310
@@ -1170,50 +1050,6 @@ void BSModelDB_Prepare(ModelHandle_141c8ebd0& arHandle, const ModelArgs_141c8ebd
     }
 }
 }   // namespace f4m_141c8ebd0
-
-// @f4 0x141c8edf0
-// <lambda_3089cd02c40afa1af3961374c3fee944>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141c8ee00 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3089cd02_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141c8ee00
-
-// @f4 0x141c8eea0
-// <lambda_1b5e23ef8f169d0b81f5ed1b4698f84e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141c8eeb0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1b5e23ef_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141c8eeb0
-
-// @f4 0x141c8eec0
-// <lambda_1b5e23ef8f169d0b81f5ed1b4698f84e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141c8eed0 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_1b5e23ef(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_141c8eed0
 
 // @f4 0x141c8ef40
 // <lambda_cdbd77e48f0500ccdc810a5af2a065af>::operator()   bsresourceentrydb.h:1147
@@ -2084,68 +1920,6 @@ LockFreeEntryMap_141c8fe40::LockFreeEntryMap_141c8fe40() {
 }
 }   // namespace f4m_141c8fe40
 
-// @f4 0x141c90460
-// BSModelDB::`anonymous namespace'::OutputModelInfoFunctor::operator()   bsmodeldb.cpp:68
-namespace f4m_141c90470 {
-// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
-inline long AtomicDecrement(volatile long* value)
-{
-    long count = _InterlockedDecrement(value);
-    return count;
-}
-
-
-int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-const char* BSFixedString_QString(void* fixedString) throw();
-void NiBinaryStream_PutS(void* callback, char* text);
-extern const char DAT_142d01958[];
-extern const char DAT_142d01948[];
-
-class NiRefObject_141c90470
-{
-public:
-    virtual ~NiRefObject_141c90470();
-    virtual void DeleteThis();
-    uint32_t refCount;           // 0x08
-    char pad0c[4];
-    char name[8];                     // 0x10 (BSFixedString)
-    char pad18[0x6c - 0x18];
-    float value;                      // 0x6c
-};
-
-struct Owner_141c90470
-{
-    NiRefObject_141c90470* unused00;
-    char pad[0x20 - 8];
-    NiRefObject_141c90470* node;      // 0x20
-};
-
-struct Reporter_141c90470
-{
-    void* callback;                   // 0x00
-    char text[0x184];                 // 0x08
-    uint32_t threshold;               // 0x18c
-
-    int BSModelDB_OutputModelInfoFunctor_op_call(void* unused, Owner_141c90470** ownerPtr);
-};
-
-int Reporter_141c90470::BSModelDB_OutputModelInfoFunctor_op_call(void* unused, Owner_141c90470** ownerPtr)
-{
-    NiRefObject_141c90470* node = (*ownerPtr)->node;
-    if (node)
-        _InterlockedIncrement((long*)&node->refCount);
-    if (node->refCount > threshold) {
-        const char* name = BSFixedString_QString(node->name);
-        FormatTextBuffer(text, 0x184, DAT_142d01958, node->refCount, name ? name : DAT_142d01948, (double)node->value);
-        if (callback)
-            NiBinaryStream_PutS(callback, text);
-    }
-    if (AtomicDecrement((long*)&node->refCount) == 0)
-        node->DeleteThis();
-    return 1;
-}
-}   // namespace f4m_141c90470
-
 // @f4 0x141c90960
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs,BSResource::DAP,64> >::AcquireIfA   bsresourceentrycache.h:254
 namespace f4m_141c90970 {
@@ -2463,19 +2237,6 @@ void ModelStreamer::Reschedule(unsigned aOld, unsigned aNew) {
 } // namespace BSResource
 }   // namespace f4m_141c91590
 
-// @f4 0x142af4280
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142af4290 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142af4290
-
 // @f4 0x142af4290
 // BSModelDB::`dynamic initializer for 'ErrorObjectName''   bsmodeldb.cpp:35
 namespace f4m_142af42a0 {
@@ -2514,16 +2275,6 @@ void BSModelDB_init_NifID()
     BSResource_ID_ctor(DAT_145e4fcd0, ".nif");
 }
 }   // namespace f4m_142af42f0
-
-// @f4 0x142bfe2e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bfe2f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bfe2f0
 
 // @f4 0x142bfe2f0
 // BSModelDB::`dynamic atexit destructor for 'ErrorObjectName''

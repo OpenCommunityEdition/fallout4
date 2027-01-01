@@ -4,43 +4,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141884700
-// hknpEaseConstraintsAction::loosenConstraints   hknpeaseconstraintsaction.cpp:172
-namespace f4m_141884710 {
-// src: reasoned layout from this function
-struct Object_141884710 {
-    char unk00[0x28];
-    float scale;      // 28
-    float offset;     // 2c
-    char data[8];     // 30
-};
-
-void* hknpEaseConstraintsAction_loosenConstraints(void* source, void* data);
-
-// src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source. Name unknown.
-void* hknpEaseConstraintsAction_loosenConstraints_2(Object_141884710* object, void* source)
-{
-    object->scale = -1.0f;
-    object->offset = 0.0f;
-    return hknpEaseConstraintsAction_loosenConstraints(source, object->data);
-}
-}   // namespace f4m_141884710
-
-// @f4 0x141884760
-// hknpEaseConstraintsAction::getDuration   hknpeaseconstraintsaction.cpp:259
-namespace f4m_141884770 {
-struct Self141884770 {
-    void* f000; void* f008; void* f010; void* f018; void* f020;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x28
-float hknpEaseConstraintsAction_getDuration(Self141884770* self)
-{
-    return self->value;
-}
-}   // namespace f4m_141884770
-
 // @f4 0x141884940
 // hknpEaseConstraintsAction::_saveLimits   hknpeaseconstraintsaction.cpp:18
 namespace f4m_141884950 {

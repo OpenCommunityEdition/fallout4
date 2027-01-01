@@ -96,12 +96,3 @@ void SetHavokReferenceSlot_1417210c0(HavokReferenceSlots_1417210c0* owner, hkRef
     slot.object = &object;
 }
 }   // namespace f4m_1417210c0
-
-// @f4 0x141721150
-// hknpCharacterStateManager::getState   hknpcharacterstatemanager.cpp:48
-namespace f4m_141721160 {
-unsigned __int64 hknpCharacterStateManager_getState(const unsigned __int64* values, int index)
-{
-    return values[static_cast<__int64>(index) + 2];
-}
-}   // namespace f4m_141721160

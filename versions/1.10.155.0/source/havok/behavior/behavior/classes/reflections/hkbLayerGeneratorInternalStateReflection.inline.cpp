@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbLayerGeneratorInternalState;
 
 #include "havok/behavior/behavior/generator/blender/layer/hkblayergeneratorinternalstate.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

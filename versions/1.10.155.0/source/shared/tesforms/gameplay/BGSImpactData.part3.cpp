@@ -49,38 +49,6 @@ uint64_t * BGSImpactData_ctor(uint64_t *argument1)
 }
 }   // namespace f4m_1404ab8c0
 
-// @f4 0x1404ab960
-// BGSImpactData::~BGSImpactData   bgsimpactdata.cpp:49
-namespace f4m_1404ab970 {
-struct Member98
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	void** pVtable20;
-	char pad28[0x70];
-	Member98 k98;
-};
-extern void* DAT_142c8f478[];
-extern void* DAT_142c8f6d8[];
-void DecalData_dtor(void* apThis);
-void TESModel_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-void BGSImpactData_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c8f478;
-	apThis->pVtable20 = DAT_142c8f6d8;
-	DecalData_dtor(&apThis->k98);
-	TESModel_dtor(&apThis->pVtable20);
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_1404ab970
-
 // @f4 0x1404ab9c0
 // BGSImpactData::InitializeData   bgsimpactdata.cpp:54
 namespace f4m_1404ab9d0 {
@@ -565,45 +533,6 @@ void BGSImpactData::BGSImpactData_InitItemImpl()
 }
 }   // namespace f4m_1404abee0
 
-// @f4 0x1404ac120
-// BGSImpactData::GetSoundLevelValue   bgsimpactdata.cpp:254
-namespace f4m_1404ac130 {
-extern "C" {
-    extern float DAT_142c48d60;
-}
-
-extern "C" void AiFormulas_GetSoundLevelValue(uint32_t ecx, float xmm1);
-
-void BGSImpactData_GetSoundLevelValue(uint64_t* rcx) {
-    uint32_t val = (uint32_t)rcx[0x60 / 8];
-    float f_val = DAT_142c48d60;
-
-    AiFormulas_GetSoundLevelValue(val, f_val);
-}
-}   // namespace f4m_1404ac130
-
-// @f4 0x1404ac140
-// BGSImpactData::GetMaxFootstepParticleDist   bgsimpactdata.cpp:261
-namespace f4m_1404ac150 {
-extern "C" float DAT_1436eefe0;
-
-struct Target_1404ac150 {
-    uint8_t unk00[0xbc];
-    float val;
-};
-
-extern "C" float BGSImpactData_GetMaxFootstepParticleDist(Target_1404ac150* self)
-{
-    float a = self->val;
-    float b = 0.0f;
-    if (!(a > b))
-    {
-        a = DAT_1436eefe0;
-    }
-    return a;
-}
-}   // namespace f4m_1404ac150
-
 // @f4 0x1404ac170
 // BGSImpactData::CalculateOrientationVector   bgsimpactdata.cpp:272
 namespace f4m_1404ac180 {
@@ -791,64 +720,6 @@ void BGSImpactData::CalculateOrientationVector(BGSImpactData::ORIENTATION aeOrie
     arOrientationVec.Unitize();
 }
 }   // namespace f4m_1404ac180
-
-// @f4 0x1404ac530
-// BGSImpactData::`scalar deleting destructor'
-namespace f4m_1404ac540 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager& GetMemoryManager() {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-void DecalData_dtor(void* member);
-
-// The form base of BGSImpactData; its destructor runs out of line.  src: RTTI
-class TESForm {
-public:
-    virtual void Unk00();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-// The model base of BGSImpactData; its destructor runs out of line.  src: RTTI
-class TESModel {
-public:
-    virtual void Unk00();
-};
-
-class BGSImpactData;
-void TESModel_dtor(TESModel* model);
-void TESForm_dtor(BGSImpactData* form);
-
-// Impact data: what a hit on a material looks and sounds like.  src: RTTI
-class BGSImpactData : public TESForm, public TESModel {
-public:
-    ~BGSImpactData() {
-        DecalData_dtor(reinterpret_cast<char*>(this) + 0x98);
-        TESModel_dtor(this);
-        TESForm_dtor(this);
-    }
-    virtual void Unk00();
-};
-
-// Deleting destructor: destroys the impact data, then frees it when bit 0 of flags is set.
-BGSImpactData* BGSImpactData_scalar_deleting_destructor(BGSImpactData* data, uint32_t flags) {
-    data->~BGSImpactData();
-    if (flags & 1) {
-        GetMemoryManager().Deallocate(data, false);
-    }
-    return data;
-}
-}   // namespace f4m_1404ac540
 
 // @f4 0x1429cfd60
 // `anonymous namespace'::`dynamic initializer for 'sImpactDataFactory''   bgsimpactdata.cpp:36

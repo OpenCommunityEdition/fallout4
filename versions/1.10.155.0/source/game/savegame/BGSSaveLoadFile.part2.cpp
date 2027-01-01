@@ -46,20 +46,6 @@ Holder_140cda2f0* BGSSaveLoadFile_ctor(Holder_140cda2f0* holder, Source_140cda2f
 }
 }   // namespace f4m_140cda2f0
 
-// @f4 0x140cda3b0
-// BGSSaveLoadFile::~BGSSaveLoadFile   bgssaveloadfile.cpp:40
-namespace f4m_140cda3c0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFile_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x108));
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
-    }
-}
-}   // namespace f4m_140cda3c0
-
 // @f4 0x140cda3d0
 // BGSSaveLoadFile::Read   bgssaveloadfile.cpp:45
 namespace f4m_140cda3e0 {
@@ -130,25 +116,6 @@ unsigned __int64 BGSSaveLoadFile::Write(const void* apBuffer, unsigned __int64 a
 }
 }   // namespace f4m_140cda410
 
-// @f4 0x140cda480
-// BGSSaveLoadFile::Open   bgssaveloadfile.cpp:73
-namespace f4m_140cda490 {
-extern char* pSaveLoadManager_f;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool BGSSaveLoadFile_Open(char* arg0)
-{
-    char* value1 = pSaveLoadManager_f;
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x3C));
-    if (value2 != 0) {
-        return true;
-    }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x108));
-    char* value4 = *reinterpret_cast<char**>(value3);
-    return (*reinterpret_cast<bool (***)(char*, uint32_t, uint32_t)>(value3))[9](value3, 0, 0);
-}
-}   // namespace f4m_140cda490
-
 // @f4 0x140cda4b0
 // BGSSaveLoadFile::GetFilePosition   bgssaveloadfile.cpp:81
 namespace f4m_140cda4c0 {
@@ -172,126 +139,6 @@ uint64_t BGSSaveLoadFile_GetFilePosition(uint64_t arg1)
 }
 }   // namespace f4m_140cda4c0
 
-// @f4 0x140cda4f0
-// BGSSaveLoadFile::GetFileSize   bgssaveloadfile.cpp:89
-namespace f4m_140cda500 {
-extern char* pSaveLoadManager_f;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSSaveLoadFile_GetFileSize(char* arg0)
-{
-    char* value1 = pSaveLoadManager_f;
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x3C));
-    if (value2 != 0) {
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x110));
-        return value5;
-    }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x108));
-    char* value4 = *reinterpret_cast<char**>(value3);
-    return (*reinterpret_cast<uint32_t (***)(char*)>(value3))[8](value3);
-}
-}   // namespace f4m_140cda500
-
-// @f4 0x140cda520
-// BGSSaveLoadFile::SeekSet   bgssaveloadfile.cpp:98
-namespace f4m_140cda530 {
-struct Type_145a735c8;
-struct Object;
-class Type2_108;
-
-struct Type_145a735c8
-{
-	char pad00[0x3c];
-	unsigned char u3c;
-};
-
-struct Object
-{
-	char pad00[0x108];
-	Type2_108* p108;
-	char pad110[0x4];
-	unsigned int u114;
-};
-
-class Type2_108
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7(unsigned __int64, unsigned int);
-};
-
-extern Type_145a735c8* pSaveLoadManager_f;
-extern unsigned int NiFile_ms_iSeekSet;
-
-void BGSSaveLoadFile_SeekSet(Object* apThis, unsigned int auiArg1)
-{
-	Type_145a735c8* v0 = pSaveLoadManager_f;
-	if (pSaveLoadManager_f->u3c)
-	{
-	apThis->u114 = (unsigned int)auiArg1;
-	return;
-	}
-	apThis->p108->V7((int)((unsigned int)auiArg1), NiFile_ms_iSeekSet);
-}
-}   // namespace f4m_140cda530
-
-// @f4 0x140cda560
-// BGSSaveLoadFile::SeekCurrent   bgssaveloadfile.cpp:106
-namespace f4m_140cda570 {
-struct Type_145a735c8;
-struct Object;
-class Type2_108;
-
-struct Type_145a735c8
-{
-	char pad00[0x3c];
-	unsigned char u3c;
-};
-
-struct Object
-{
-	char pad00[0x108];
-	Type2_108* p108;
-	char pad110[0x4];
-	unsigned int u114;
-};
-
-class Type2_108
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7(unsigned __int64, unsigned int);
-};
-
-extern Type_145a735c8* pSaveLoadManager_f;
-extern unsigned int NiFile_ms_iSeekCur;
-
-void BGSSaveLoadFile_SeekCurrent(Object* apThis, unsigned int auiArg1)
-{
-	Type_145a735c8* v0 = pSaveLoadManager_f;
-	if (pSaveLoadManager_f->u3c)
-	{
-	apThis->u114 = apThis->u114 + (unsigned int)auiArg1;
-	return;
-	}
-	apThis->p108->V7((int)((unsigned int)auiArg1), NiFile_ms_iSeekCur);
-}
-}   // namespace f4m_140cda570
-
 // @f4 0x140cda5a0
 // BGSSaveLoadFile::GetFileName   bgssaveloadfile.cpp:114
 namespace f4m_140cda5b0 {
@@ -305,59 +152,6 @@ char* BGSSaveLoadFile_GetFileName(char* arg0)
     return "Unknown";
 }
 }   // namespace f4m_140cda5b0
-
-// @f4 0x140cda5c0
-// BGSSaveLoadFile::CreateFileA   bgssaveloadfile.cpp:124
-namespace f4m_140cda5d0 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
-
-struct ScopedMemoryContext_140cda5d0
-{
-    explicit ScopedMemoryContext_140cda5d0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_140cda5d0() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class BSFile;
-
-class BGSSaveLoadFile
-{
-public:
-    BGSSaveLoadFile(const char* apFileName, bool abWrite, unsigned int aiBufferSize) throw();
-
-    static void* operator new(size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
-    }
-
-    static BGSSaveLoadFile* CreateFileA(const char* apFileName, bool abWrite, unsigned int aiBufferSize);
-
-    char pSaveFileName[260];
-    BSFile* pFile;
-    unsigned int iSimulatedFileSize;
-    unsigned int iSimulatedFilePosition;
-};
-
-// src: PC_PDB_2019 0x140cda5d0
-BGSSaveLoadFile* BGSSaveLoadFile::CreateFileA(const char* apFileName, bool abWrite, unsigned int aiBufferSize)
-{
-    ScopedMemoryContext_140cda5d0 context(0x58);
-    return new BGSSaveLoadFile(apFileName, abWrite, aiBufferSize);
-}
-}   // namespace f4m_140cda5d0
 
 // @f4 0x140cda680
 // BGSSaveLoadFile::SetSaveFileName   bgssaveloadfile.cpp:119
@@ -511,41 +305,6 @@ bool BGSSaveLoadFileEntry::BGSSaveLoadFileEntry_SaveGame()
 }
 }   // namespace f4m_140cda8d0
 
-// @f4 0x140cda980
-// BGSSaveLoadFileEntry::LoadGame   bgssaveloadfile.cpp:184
-namespace f4m_140cda990 {
-void BGSSaveLoadManager_LoadGame(char*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
-extern char* pSaveLoadManager_f;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_LoadGame(char* arg0)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x60));
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    char* value3 = pSaveLoadManager_f;
-    BGSSaveLoadManager_LoadGame(value3, value2, value1, 0, 0x1, 0x0);
-}
-}   // namespace f4m_140cda990
-
-// @f4 0x140cda9b0
-// BGSSaveLoadFileEntry::DeleteGame   bgssaveloadfile.cpp:190
-namespace f4m_140cda9c0 {
-void BGSSaveLoadManager_DeleteSaveFile(char*, char*, uint32_t, uint32_t);
-void BGSSaveLoadManager_RemoveSaveGame(char*, char*);
-extern char* pSaveLoadManager_f;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_DeleteGame(char* arg0)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x60));
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    char* value3 = pSaveLoadManager_f;
-    BGSSaveLoadManager_DeleteSaveFile(value3, value2, value1, 0);
-    char* value5 = pSaveLoadManager_f;
-    BGSSaveLoadManager_RemoveSaveGame(value5, arg0);
-}
-}   // namespace f4m_140cda9c0
-
 // @f4 0x140cda9f0
 // BGSSaveLoadFileEntry::GetPlayerName   bgssaveloadfile.cpp:355
 namespace f4m_140cdaa00 {
@@ -566,86 +325,6 @@ void* LazyObject::BGSSaveLoadFileEntry_GetPlayerName()
     return object;
 }
 }   // namespace f4m_140cdaa00
-
-// @f4 0x140cdaa20
-// BGSSaveLoadFileEntry::GetPlayerLevel   bgssaveloadfile.cpp:393
-namespace f4m_140cdaa30 {
-struct LazyIndex {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    int index;
-};
-
-void BGSSaveLoadFileEntry_LoadData(LazyIndex* self);
-
-// BGSSaveLoadFileEntry_GetPlayerLevel: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
-int BGSSaveLoadFileEntry_GetPlayerLevel(LazyIndex* self)
-{
-    if (self->index == -1)
-        BGSSaveLoadFileEntry_LoadData(self);
-    return self->index;
-}
-}   // namespace f4m_140cdaa30
-
-// @f4 0x140cdaa50
-// BGSSaveLoadFileEntry::GetPlayTime   bgssaveloadfile.cpp:366
-namespace f4m_140cdaa60 {
-// A game object whose cached data pointer is created on first access.
-// src: reasoned from the lazy-init getter at 0x140cdaa60 and its initializer
-// at 0x140cdad80 (which allocates through the global allocator).
-struct CachedDataHolder {
-    char pad[0x20];
-    void* data;  // +0x20
-};
-
-void BGSSaveLoadFileEntry_LoadData(CachedDataHolder* self);
-
-// Returns the cached data, creating it on first access.
-void* CachedDataHolder_GetData(CachedDataHolder* self)
-{
-    if (!self->data)
-        BGSSaveLoadFileEntry_LoadData(self);
-    return self->data;
-}
-}   // namespace f4m_140cdaa60
-
-// @f4 0x140cdaa80
-// BGSSaveLoadFileEntry::GetNeedsSync   bgssaveloadfile.cpp:414
-namespace f4m_140cdaa90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint32_t unk60;
-    uint16_t unk64;
-    uint8_t unk66;
-};
-
-unsigned int BGSSaveLoadFileEntry_GetNeedsSync(UnkObject* self) {
-    return self->unk66;
-}
-}   // namespace f4m_140cdaa90
 
 // @f4 0x140cdaa90
 // BGSSaveLoadFileEntry::GetScreenshot   bgssaveloadfile.cpp:204
@@ -691,50 +370,6 @@ void BGSSaveLoadFileEntry_GetScreenshot(Request_140cdaaa0* request, uint32_t mod
 	}
 }
 }   // namespace f4m_140cdaaa0
-
-// @f4 0x140cdab60
-// BGSSaveLoadFileEntry::GetScreenshotHeight   bgssaveloadfile.cpp:340
-namespace f4m_140cdab70 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x48];
-	unsigned int u48;
-};
-
-void BGSSaveLoadFileEntry_LoadData();
-
-unsigned int BGSSaveLoadFileEntry_GetScreenshotHeight(Object* apThis, unsigned int auiArg1)
-{
-	BGSSaveLoadFileEntry_LoadData();
-	if (!(unsigned int)auiArg1)
-	{
-	return apThis->u48;
-	}
-	return 0;
-}
-}   // namespace f4m_140cdab70
-
-// @f4 0x140cdaba0
-// BGSSaveLoadFileEntry::GetSaveCreationFileTime   bgssaveloadfile.cpp:378
-namespace f4m_140cdabb0 {
-extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
-
-struct FUN_140cdabb0_Struct {
-    uint64_t unk00[11];
-    uint32_t unk58;
-    uint32_t unk5c;
-};
-
-extern "C" void BGSSaveLoadFileEntry_GetSaveCreationFileTime(FUN_140cdabb0_Struct* self, uint64_t* out)
-{
-    if (self->unk5c == 0 && self->unk58 == 0) {
-        BGSSaveLoadFileEntry_LoadData(self);
-    }
-    *out = *reinterpret_cast<uint64_t*>(&self->unk58);
-}
-}   // namespace f4m_140cdabb0
 
 // @f4 0x140cdabf0
 // BGSSaveLoadFileEntry::CalculateFileTime   bgssaveloadfile.cpp:271
@@ -802,119 +437,6 @@ void BGSSaveLoadFileEntry_CalculateFileTime(InputObject_140cdac00* object)
     BSSystemFile_dtor(&result);
 }
 }   // namespace f4m_140cdac00
-
-// @f4 0x140cdaca0
-// BGSSaveLoadFileEntry::SetSaveTime   bgssaveloadfile.cpp:328
-namespace f4m_140cdacb0 {
-// An object holding a pair of 32-bit values at +0x58/+0x5C (its earlier fields are not known here).
-struct ValuePairHolder
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	int m_first;   // 58
-	int m_second;  // 5C
-
-	void BGSSaveLoadFileEntry_SetSaveTime(int a_first, int a_second);
-};
-
-// Sets both values of the pair.
-void ValuePairHolder::BGSSaveLoadFileEntry_SetSaveTime(int a_first, int a_second)
-{
-	m_first = a_first;
-	m_second = a_second;
-}
-}   // namespace f4m_140cdacb0
-
-// @f4 0x140cdacb0
-// BGSSaveLoadFileEntry::GetScreenShotsSize   bgssaveloadfile.cpp:347
-namespace f4m_140cdacc0 {
-extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
-
-extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
-{
-    BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t a = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x44);
-    BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x48);
-    return (a * b) << 2;
-}
-}   // namespace f4m_140cdacc0
-
-// @f4 0x140cdad00
-// BGSSaveLoadFileEntry::IsExitsave   bgssaveloadfile.cpp:298
-namespace f4m_140cdad10 {
-void BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
-
-void BGSSaveLoadFileEntry_IsExitsave(void* apArg1)
-{
-    BGSSaveLoadManager_IsSaveFileNameExitsave(*(void**)apArg1);
-}
-}   // namespace f4m_140cdad10
-
-// @f4 0x140cdad10
-// BGSSaveLoadFileEntry::IsQuicksave   bgssaveloadfile.cpp:303
-namespace f4m_140cdad20 {
-void BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
-
-void BGSSaveLoadFileEntry_IsQuicksave(void* apArg1)
-{
-    BGSSaveLoadManager_IsSaveFileNameQuicksave(*(void**)apArg1);
-}
-}   // namespace f4m_140cdad20
-
-// @f4 0x140cdad20
-// BGSSaveLoadFileEntry::IsAutosave   bgssaveloadfile.cpp:308
-namespace f4m_140cdad30 {
-void BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
-
-void BGSSaveLoadFileEntry_IsAutosave(void* apArg1)
-{
-    BGSSaveLoadManager_IsSaveFileNameAutosave(*(void**)apArg1);
-}
-}   // namespace f4m_140cdad30
-
-// @f4 0x140cdad30
-// BGSSaveLoadFileEntry::IsModded   bgssaveloadfile.cpp:313
-namespace f4m_140cdad40 {
-void BGSSaveLoadManager_IsSaveFileNameModded(void*);
-
-void BGSSaveLoadFileEntry_IsModded(void* apArg1)
-{
-    BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
-}
-}   // namespace f4m_140cdad40
-
-// @f4 0x140cdad40
-// BGSSaveLoadFileEntry::IsCorrupt   bgssaveloadfile.cpp:318
-namespace f4m_140cdad50 {
-struct ResourceLoad
-{
-    bool Failed() const
-    {
-        return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x65);
-    }
-};
-
-void BGSSaveLoadFileEntry_LoadData(ResourceLoad* load);
-
-bool BGSSaveLoadFileEntry_IsCorrupt(ResourceLoad* load)
-{
-    if (load->Failed())
-        return true;
-
-    BGSSaveLoadFileEntry_LoadData(load);
-    return load->Failed();
-}
-}   // namespace f4m_140cdad50
 
 // @f4 0x140cdad70
 // BGSSaveLoadFileEntry::LoadData   bgssaveloadfile.cpp:224

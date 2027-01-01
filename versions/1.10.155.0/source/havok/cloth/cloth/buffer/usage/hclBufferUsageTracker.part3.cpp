@@ -372,21 +372,6 @@ void hclBufferUsageTracker_flagTrianglesRead(const char* object, int index)
 }
 }   // namespace f4m_141fb0710
 
-// @f4 0x141fb0720
-// hclBufferUsageTracker::getClothData   hclbufferusagetracker.cpp:70
-namespace f4m_141fb0730 {
-struct Object_141fb0730
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t hclBufferUsageTracker_getClothData(const Object_141fb0730* object)
-{
-    return object->value;
-}
-}   // namespace f4m_141fb0730
-
 // @f4 0x141fb0860
 // hclBufferUsageTracker::getBufferUsageResult   hclbufferusagetracker.cpp:184
 namespace f4m_141fb0870 {
@@ -611,33 +596,6 @@ extern "C" uint8_t* hclBufferUsageTracker_isFullyWritten(Cls_141fb0ab0* self, ui
     return out;
 }
 }   // namespace f4m_141fb0ab0
-
-// @f4 0x141fb0b20
-// hclBufferUsageTracker::areTrianglesRead   hclbufferusagetracker.cpp:179
-namespace f4m_141fb0b30 {
-struct Bool_141fb0b30 {
-    char value;
-    Bool_141fb0b30(char b) : value(b) {}
-};
-
-struct Item_141fb0b30 {
-    char unused0[0x120];
-    char dirty;
-    char unused121[7];
-};
-
-struct Table_141fb0b30 {
-    void* unused0;
-    Item_141fb0b30* items;
-    Bool_141fb0b30 hclBufferUsageTracker_areTrianglesRead(int index) const;
-};
-
-// Returns, as a one-byte boolean by value, the dirty flag of item `index` of the 0x128-byte item table.
-Bool_141fb0b30 Table_141fb0b30::hclBufferUsageTracker_areTrianglesRead(int index) const
-{
-    return Bool_141fb0b30(items[index].dirty);
-}
-}   // namespace f4m_141fb0b30
 
 // @f4 0x141fb0c60
 // hclBufferUsageTracker::BufferTracker::BufferTracker

@@ -6,11 +6,24 @@ class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) Projectile;
 
+#include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/playercharacter.h"
@@ -18,17 +31,19 @@ class __declspec(dllexport) Projectile;
 #include "game/ai/processlists.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "bscore/bsscraparray.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/actor.h"
 #endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void ProcessLists::ForHighProcessArray<PlayerMagnetismUtil::ActorTargetFinder>(PlayerMagnetismUtil::ActorTargetFinder &) const;
 template NiPointer<ImageSpaceModifierInstanceDOF> & NiPointer<ImageSpaceModifierInstanceDOF>::operator=(ImageSpaceModifierInstanceDOF *);
 template ImageSpaceModifierInstanceDOF * NiPointer<ImageSpaceModifierInstanceDOF>::operator->() const;
@@ -37,7 +52,6 @@ template unsigned int BSTArray<EquippedItem, BSTArrayHeapAllocator>::Add(Equippe
 template unsigned int BSTArray<EquippedItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSTArrayHeapAllocator>::Add<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float);
 template void BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>(unsigned int, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float);
 template bool BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSTArrayHeapAllocator>::CopyTo<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, float>, BSScrapArrayAllocator> &) const;

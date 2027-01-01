@@ -1,13 +1,8 @@
 {
 "2": {
-"?BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature@f4m_1428db980@@YAII@Z": "?ConvertFilterSettingToFeature@BSDFLightShaderCommonFeatures@@YAII@Z",
-"?BSDFLightShaderMacros_GetShaderVersion@f4m_1428dbff0@@YAHH@Z": "?GetShaderVersion@BSDFLightShaderMacros@@YAIXZ",
-"?BSDFLightShaderMacros_GetVertexShaderID@f4m_1428dbfb0@@YAHXZ": "?GetVertexShaderID@BSDFLightShaderMacros@@YAII@Z",
 "?BSDFLightShaderPixelConstants_GetSize@f4m_1428dbae0@@YAIIE@Z": "?GetSize@BSDFLightShaderPixelConstants@@YAIII@Z",
 "?BSDFLightShaderSamplers_GetString@f4m_1428dbb70@@YAI_K@Z": "?GetString@BSDFLightShaderSamplers@@YAPEBDI@Z",
-"?BSDFLightShaderVertexConstants_GetSize@f4m_1428db9c0@@YAIH@Z": "?GetSize@BSDFLightShaderVertexConstants@@YAII@Z",
 "?BSDFLightShaderVertexConstants_GetString@f4m_1428db9a0@@YAPEBDI@Z": "?GetString@BSDFLightShaderVertexConstants@@YAPEBDI@Z",
-"?BSDFLightShader_SanitizeTechniqueFlags@f4m_1428dbfc0@@YAII@Z": "?GetPixelShaderID@BSDFLightShaderMacros@@YAII@Z",
 "?BuildLightKeywordList@f4m_1428dbc10@@YAPEAULightKeyword@1@IPEAU21@@Z": "?Get@BSDFLightShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?DAT_143094008@f4m_1428dbb70@@3PAEA": "??_C@_0N@ECEABIMO@DepthSampler?$AA@",
 "?DAT_1430941b8@f4m_1428dbb70@@3PAEA": "??_C@_0O@MDJDOHLD@NormalSampler?$AA@",

@@ -1,10 +1,11 @@
 #include "bscore/bststaticprimitivearray.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsmod_filter.h"
 #include "shared/formcomponents/bgsmod_filter.local.h"
 
 namespace BGSMod { namespace Filter {
 
-Data * Data::Create(unsigned int auiSize, const char *apSource) {
+Data *Data::Create(unsigned int auiSize, const char *apSource) {
     return static_cast<Data *>(BSTStaticPrimitiveArray<char>::Create(auiSize, apSource));
 }
 
@@ -21,6 +22,10 @@ void Source::InitializeDataComponent() {
 
 void Source::ClearDataComponent() {
     cBuffer.Set("", 0);
+}
+
+void Source::CopyComponent(BaseFormComponent *apCompareFC) {
+    cBuffer.Set(static_cast<Source *>(apCompareFC)->cBuffer.QString(), 0);
 }
 
 }}  // namespace BGSMod::Filter

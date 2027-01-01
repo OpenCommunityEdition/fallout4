@@ -262,15 +262,3 @@ void RemoveDotDots(char* pcPath)
 
 } // namespace NiPath
 }   // namespace f4m_141b3e3b0
-
-// @f4 0x141b3e600
-// NiPath::StripAbsoluteBase   nipath.h:75
-namespace f4m_141b3e610 {
-void NiPath_StripAbsoluteBase();
-
-void NiPath_StripAbsoluteBase_2(void)
-{
-    NiPath_StripAbsoluteBase();
-    return;
-}
-}   // namespace f4m_141b3e610

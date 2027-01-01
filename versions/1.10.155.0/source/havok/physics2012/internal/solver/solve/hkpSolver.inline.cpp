@@ -6,11 +6,14 @@ class __declspec(dllexport) hkp1Lin2AngJacobian;
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/matrix/hkmatrix6f.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
@@ -18,6 +21,7 @@ class __declspec(dllexport) hkp1Lin2AngJacobian;
 #include "havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianschema.h"
+#include "havok/physics/constraintsolver/solve/hkpsolverinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

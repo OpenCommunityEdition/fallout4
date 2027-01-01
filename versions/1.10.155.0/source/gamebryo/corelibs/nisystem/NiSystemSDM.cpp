@@ -9,3 +9,11 @@ void NiSystemSDM::Init() {
         NiSystemDesc::InitSystemDesc();
     }
 }
+
+void NiSystemSDM::Shutdown() {
+    if (ms_bInitialized) {
+        ms_bInitialized = false;
+        NiSystemDesc::ShutdownSystemDesc();
+        NiMemManager::_SDMShutdown();
+    }
+}

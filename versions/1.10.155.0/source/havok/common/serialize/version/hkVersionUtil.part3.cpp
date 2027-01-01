@@ -6,15 +6,6 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x1417f9e20
-// hkVersionUtil::getCurrentVersion   hkversionutil.cpp:19
-namespace f4m_1417f9e30 {
-const char* hkVersionUtil_getCurrentVersion()
-{
-    return "hk_2014.1.0-r1";
-}
-}   // namespace f4m_1417f9e30
-
 // @f4 0x1417f9e30
 // hkVersionUtil::renameMember   hkversionutil.cpp:25
 namespace f4m_1417f9e40 {

@@ -5,14 +5,6 @@
 #include "NiObject.h"
 #include <stddef.h>
 
-// @f4 0x141c39390
-// NiBSplineTransformInterpolator::CopyMembers   nibsplinetransforminterpolator.cpp:240
-namespace f4m_141c393a0 {
-// src: FNV derived clone member-copy reference; target eleven dword fields with unresolved semantic types.
-struct Clone;struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned field44;unsigned field48;unsigned field4c;unsigned field50;unsigned field54;unsigned field58;void NiBSplineInterpolator_CopyMembers(Object*,Clone&);void NiBSplineTransformInterpolator_CopyMembers(Object*,Clone&);};
-void Object::NiBSplineTransformInterpolator_CopyMembers(Object* destination,Clone& clone){NiBSplineInterpolator_CopyMembers(destination,clone);destination->field30=field30;destination->field34=field34;destination->field38=field38;destination->field3c=field3c;destination->field40=field40;destination->field44=field44;destination->field48=field48;destination->field4c=field4c;destination->field50=field50;destination->field54=field54;destination->field58=field58;}
-}   // namespace f4m_141c393a0
-
 // @f4 0x141c39400
 // NiBSplineTransformInterpolator::LoadBinary   nibsplinetransforminterpolator.cpp:257
 namespace f4m_141c39410 {
@@ -131,78 +123,6 @@ void SaveBinary(NiBSplineTransformInterpolatorStreamView* interpolator, SplineSt
 }
 }   // namespace f4m_141c394e0
 
-// @f4 0x141c39570
-// NiBSplineTransformInterpolator::IsEqual   nibsplinetransforminterpolator.cpp:293
-namespace f4m_141c39580 {
-struct Part_141c39580 {
-    unsigned __int64 unk00, unk08, unk10, unk18;
-    bool NiQuatTransform_op_differs(Part_141c39580* other);
-};
-struct NiBSplineTransformInterpolator {
-    unsigned __int64 unk00, unk08, unk10, unk18, unk20, unk28;
-    Part_141c39580 part30;
-    unsigned int unk50, unk54, unk58;
-    bool NiBSplineInterpolator_IsEqual(NiBSplineTransformInterpolator* other);
-    bool NiBSplineTransformInterpolator_IsEqual(NiBSplineTransformInterpolator* other);
-};
-bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_IsEqual(NiBSplineTransformInterpolator* other)
-{
-    if (NiBSplineInterpolator_IsEqual(other) && !part30.NiQuatTransform_op_differs(&other->part30) &&
-        other->unk50 == unk50 && other->unk54 == unk54 && other->unk58 == unk58)
-        return true;
-    return false;
-}
-}   // namespace f4m_141c39580
-
-// @f4 0x141c395e0
-// NiBSplineTransformInterpolator::CreateObject   nibsplinetransforminterpolator.cpp:253
-namespace f4m_141c395f0 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
-static inline void* HeapAllocate(size_t size) {
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980.Allocate(size, 0, false);
-}
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
-    void Restore() { etMemContextS = old; }
-    uint32_t old;
-};
-
-class Created_FUN_141c396a0 {
-public:
-    static void* operator new(size_t size) { return HeapAllocate(size); }
-    static void operator delete(void*) {}
-    Created_FUN_141c396a0(uint32_t a, uint32_t b, uint32_t c, uint32_t d, void* e) throw();
-    virtual void Unk00();
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-};
-
-Created_FUN_141c396a0* NiBSplineTransformInterpolator_CreateObject()
-{
-    ContextSave context(0x74);
-    Created_FUN_141c396a0* result = new Created_FUN_141c396a0(0, 0xffff, 0xffff, 0xffff, 0);
-    context.Restore();
-    return result;
-}
-}   // namespace f4m_141c395f0
-
 // @f4 0x141c39690
 // NiBSplineTransformInterpolator::NiBSplineTransformInterpolator   nibsplinetransforminterpolator.cpp:30
 namespace f4m_141c396a0 {
@@ -282,84 +202,6 @@ NiBSplineTransformInterpolator::NiBSplineTransformInterpolator(NiBSplineData* pk
 }
 }   // namespace f4m_141c396a0
 
-// @f4 0x141c39740
-// NiBSplineTransformInterpolator::NiBSplineTransformInterpolator   nibsplinetransforminterpolator.cpp:39
-namespace f4m_141c39750 {
-struct NiBSplineTransformInterpolator;
-
-void NiBSplineInterpolator_ctor(NiBSplineTransformInterpolator* interpolator, void* data, void* basisData); // base class constructor
-
-// src: modding community (NiQuatTransform)
-struct QuatTransform_141c39750
-{
-    float translate[3];
-    float rotate[4];
-    float scale;
-};
-
-// src: RTTI
-struct NiBSplineTransformInterpolator
-{
-    // The base class constructor has no name to call it by yet, so this constructor only installs the vtable.
-    NiBSplineTransformInterpolator() {}
-    virtual void unk00();
-
-    NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor(const QuatTransform_141c39750& transform);
-
-    uint8_t                 unk08[0x28];
-    QuatTransform_141c39750 transform;       // 0x30
-    uint32_t                handles[3];      // 0x50, translate, rotate, scale
-};
-
-// Constructor, written out by hand: a fixed pose with no spline channels.
-NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_ctor(const QuatTransform_141c39750& transform)
-{
-    NiBSplineInterpolator_ctor(this, NULL, NULL);
-    this->NiBSplineTransformInterpolator::NiBSplineTransformInterpolator();
-    this->transform = transform;
-    handles[0] = 0xFFFF;
-    handles[1] = 0xFFFF;
-    handles[2] = 0xFFFF;
-    return this;
-}
-}   // namespace f4m_141c39750
-
-// @f4 0x141c39a00
-// NiBSplineTransformInterpolator::SetPoseTranslate   nibsplinetransforminterpolator.cpp:169
-namespace f4m_141c39a10 {
-struct Point_141c39a10 {
-    float x;
-    float y;
-    float z;
-
-    Point_141c39a10& operator=(const Point_141c39a10& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
-struct Interpolator_141c39a10 {
-    char unk00[0x20];
-    void* data;              // 20
-    char unk28[8];
-    Point_141c39a10 value;   // 30
-    char unk3c[0x14];
-    unsigned int cache;      // 50
-};
-
-// src: reasoned; stores the pose point and invalidates the cache when there is key data. Name unknown.
-void NiBSplineTransformInterpolator_SetPoseTranslate(Interpolator_141c39a10* interpolator, const Point_141c39a10* value)
-{
-    interpolator->value = *value;
-    if (interpolator->data) {
-        interpolator->cache = 0xffff;
-    }
-}
-}   // namespace f4m_141c39a10
-
 // @f4 0x141c39a30
 // NiBSplineTransformInterpolator::SetPoseRotate   nibsplinetransforminterpolator.cpp:176
 namespace f4m_141c39a40 {
@@ -397,53 +239,6 @@ void NiBSplineTransformInterpolator_SetPoseRotate(Interpolator_141c39a40* interp
     }
 }
 }   // namespace f4m_141c39a40
-
-// @f4 0x141c39a60
-// NiBSplineTransformInterpolator::SetPoseScale   nibsplinetransforminterpolator.cpp:183
-namespace f4m_141c39a70 {
-struct StandInStruct {
-    uint8_t pad0[0x20];
-    uint64_t field20;
-    uint8_t pad28[0x24];
-    float field4c;
-    uint8_t pad50[0x8];
-    uint32_t field58;
-};
-
-void NiBSplineTransformInterpolator_SetPoseScale(StandInStruct* obj, float value)
-{
-    float* slot = &obj->field4c;
-    *slot = value;
-    if (obj->field20 != 0)
-    {
-        obj->field58 = 0xffff;
-    }
-}
-}   // namespace f4m_141c39a70
-
-// @f4 0x141c39ca0
-// NiBSplineTransformInterpolator::`scalar deleting destructor'
-namespace f4m_141c39cb0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBSplineInterpolator_dtor(void*, int);
-
-void* NiBSplineTransformInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiBSplineInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c39cb0
 
 // @f4 0x142af1730
 // `dynamic initializer for 'NiBSplineTransformInterpolator::ms_RTTI''   nibsplinetransforminterpolator.cpp:20

@@ -111,72 +111,6 @@ void FactionUtil_CopyFactionArray(void* a1, void* a2) {
 }
 }   // namespace f4m_140148010
 
-// @f4 0x1401480e0
-// TESActorBaseData::TESActorBaseData   tesactorbasedata.cpp:121
-namespace f4m_1401480f0 {
-class BSTArrayHeapAllocator_FUN_141b10fd0 : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator_FUN_141b10fd0() throw();
-};
-
-struct BSTArrayBase_FUN_141b10d00 : public BSTArrayBase
-{
-    BSTArrayBase_FUN_141b10d00() throw();
-};
-
-template <class T>
-class BSTArray_1401480f0 : public BSTArrayHeapAllocator_FUN_141b10fd0, public BSTArrayBase_FUN_141b10d00
-{
-public:
-    BSTArray_1401480f0() throw() {}
-};
-
-extern uint8_t DAT_1436d6438;
-
-#pragma pack(push, 1)
-class TESActorBaseData
-{
-public:
-    TESActorBaseData();
-    virtual ~TESActorBaseData();
-
-    uint32_t flags;             // 0x08
-    uint16_t low;               // 0x0c
-    uint16_t high;              // 0x0e
-    uint32_t pad10;
-    uint16_t level;             // 0x14
-    uint32_t pad16;
-    uint16_t pad1a;
-    uint32_t pad1c;
-    uint64_t pad20;
-    uint64_t pad28;
-    uint64_t pad30;
-    uint64_t pad38;
-    uint64_t pad40;
-    uint64_t pad48;
-    BSTArray_1401480f0<void*> array;    // 0x50
-};
-#pragma pack(pop)
-
-TESActorBaseData::TESActorBaseData()
-{
-    flags = 0;
-    low = 0;
-    high = 1;
-    pad10 = 0;
-    level = DAT_1436d6438;
-    pad28 = 0;
-    pad20 = 0;
-    pad30 = 0;
-    pad38 = 0;
-    pad48 = 0;
-    pad40 = 0;
-    pad16 = 0;
-    pad1c = 0;
-}
-}   // namespace f4m_1401480f0
-
 // @f4 0x1401481c0
 // TESActorBaseData::InitializeDataComponent   tesactorbasedata.cpp:138
 namespace f4m_1401481d0 {
@@ -2085,17 +2019,6 @@ void SetFactionPCMurder_f(void* self)
 }
 }   // namespace f4m_14014a4e0
 
-// @f4 0x14014a4f0
-// `anonymous namespace'::SetFactionPCAnEnemy   tesactorbasedata.cpp:2897
-namespace f4m_14014a500 {
-class TESFaction { public: void SetPCAnEnemy(bool, bool); };
-
-void SetFactionPCAnEnemy_f(TESFaction* self)
-{
-    self->SetPCAnEnemy(true, true);
-}
-}   // namespace f4m_14014a500
-
 // @f4 0x14014a520
 // <lambda_169b9149a99695de050b21ee50886070>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14014a530 {
@@ -2377,15 +2300,6 @@ TESActorBaseData* TESActorBaseData_scalar_deleting_destructor(TESActorBaseData* 
 }
 }   // namespace f4m_14014b930
 
-// @f4 0x14014bbc0
-// TESActorBaseData::CopyFromTemplateForms   tesactorbasedata.h:184
-namespace f4m_14014bbd0 {
-// Does nothing (an empty override or callback).
-void TESActorBaseData_CopyFromTemplateForms()
-{
-}
-}   // namespace f4m_14014bbd0
-
 // @f4 0x14014bef0
 // TESActorBaseData::GetInvulnerable   tesactorbasedata.h:305
 namespace f4m_14014bf00 {
@@ -2403,36 +2317,6 @@ bool FUN_14014bf00_Object::TESActorBaseData_GetInvulnerable() const
     return (flags & (int32_t)0x80000000) != 0;
 }
 }   // namespace f4m_14014bf00
-
-// @f4 0x14014bf00
-// TESActorBaseData::GetIsGhost   tesactorbasedata.h:298
-namespace f4m_14014bf10 {
-// Tells whether the actor base is a ghost: actor base flag bit 29.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 FormComponents.h.
-struct ACTOR_BASE_DATA
-{
-    uint32_t actorBaseFlags;
-};
-
-// src: RTTI (TESActorBaseData); the target is its GetIsGhost (src: CommonLibF4 FormComponents.h, slot 08).
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-
-    bool TESActorBaseData_GetIsGhost() const;
-
-    ACTOR_BASE_DATA actorData;
-};
-
-bool TESActorBaseData::TESActorBaseData_GetIsGhost() const
-{
-    return ((actorData.actorBaseFlags >> 29) & 1) ? true : false;
-}
-}   // namespace f4m_14014bf10
 
 // @f4 0x14014bf10
 // TESActorBaseData::GetLevelExact   tesactorbasedata.h:319

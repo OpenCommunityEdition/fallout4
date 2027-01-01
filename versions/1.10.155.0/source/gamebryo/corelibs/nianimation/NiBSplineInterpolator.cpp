@@ -1,21 +1,44 @@
+#include <float.h>
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nibsplinebasisdata.h"
+#include "gamebryo/corelibs/nianimation/nibsplinedata.h"
 #include "gamebryo/corelibs/nianimation/nibsplineinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+NiBSplineInterpolator::NiBSplineInterpolator(NiBSplineData *pkData, NiBSplineBasisData *pkBasisData) : m_fStartTime(FLT_MAX),
+    m_fEndTime(-FLT_MAX), m_spData(pkData), m_spBasisData(pkBasisData) {
+}
+
+NiBSplineInterpolator::~NiBSplineInterpolator() {
+}
 
 void NiBSplineInterpolator::Collapse() {
 }
 
-void NiBSplineInterpolator::GuaranteeTimeRange(float __formal, float __formal_) {
+void NiBSplineInterpolator::GuaranteeTimeRange(float, float) {
 }
 
-NiInterpolator * NiBSplineInterpolator::GetSequenceInterpolator(float __formal, float __formal_) {
+NiInterpolator *NiBSplineInterpolator::GetSequenceInterpolator(float, float) {
     return 0;
 }
 
 void NiBSplineInterpolator::SetTimeRange(float fStart, float fEnd) {
     m_fStartTime = fStart;
     m_fEndTime = fEnd;
+}
+
+NiBSplineData *NiBSplineInterpolator::GetData() const {
+    return m_spData;
+}
+
+void NiBSplineInterpolator::SetData(NiBSplineData *pkData, NiBSplineBasisData *pkBasisData) {
+    m_spData = pkData;
+    m_spBasisData = pkBasisData;
 }
 
 NiBSplineBasisData *NiBSplineInterpolator::GetBasisData() const {
@@ -26,6 +49,32 @@ bool NiBSplineInterpolator::UsesCompressedControlPoints() const {
     return false;
 }
 
+void NiBSplineInterpolator::CopyMembers(NiBSplineInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_fEndTime = m_fEndTime;
+    pkDest->m_fStartTime = m_fStartTime;
+    pkDest->m_spData = m_spData;
+    if (m_spBasisData) {
+        NiObject *pCreateSharedClone = m_spBasisData->CreateSharedClone(kCloning);
+        pkDest->m_spBasisData = static_cast<NiBSplineBasisData *>(pCreateSharedClone);
+    }
+}
+
 void NiBSplineInterpolator::LinkObject(NiStream &kStream) {
     NiInterpolator::LinkObject(kStream);
+}
+
+bool NiBSplineInterpolator::RegisterStreamables(NiStream &kStream) {
+    if (!NiInterpolator::RegisterStreamables(kStream))
+        return false;
+    if (m_spData)
+        m_spData->RegisterStreamables(kStream);
+    if (m_spBasisData)
+        m_spBasisData->RegisterStreamables(kStream);
+    return true;
+}
+
+void NiBSplineInterpolator::GetActiveTimeRangeImpl(float &arBegin, float &arEnd) const {
+    arBegin = m_fStartTime;
+    arEnd = m_fEndTime;
 }

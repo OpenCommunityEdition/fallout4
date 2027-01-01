@@ -221,27 +221,3 @@ Object2_141b6ceb0* BSWin32TaskletGroupData_scalar_deleting_destructor(Object2_14
     return object;
 }
 }   // namespace f4m_141b6ceb0
-
-// @f4 0x141b6cf30
-// BSWin32TaskletGroupData::Cancel   bswin32taskletgroupdata.h:81
-namespace f4m_141b6cf40 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
-
-struct Tasklet_141b6cf40 {
-    char unk00[0x18];
-    char section[0x28];  // 18
-    char unk40;          // 40
-    bool flagA;          // 41
-    bool flagB;          // 42
-};
-
-// src: Windows import (Enter/LeaveCriticalSection); under the lock, clears the first flag and sets the second. Name unknown.
-void BSWin32TaskletGroupData_Cancel(Tasklet_141b6cf40* tasklet)
-{
-    EnterCriticalSection(tasklet->section);
-    tasklet->flagA = false;
-    tasklet->flagB = true;
-    LeaveCriticalSection(tasklet->section);
-}
-}   // namespace f4m_141b6cf40

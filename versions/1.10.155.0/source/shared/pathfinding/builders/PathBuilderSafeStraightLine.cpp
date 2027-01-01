@@ -7,7 +7,10 @@ namespace PathBuilderSafeStraightLine { bool BuildPathToSafeStraightLine(const B
 
 namespace PathBuilderSafeStraightLine {
 
-bool PathBuilderSafeStraightLinePath::BuildPath(const BSTSmartPointer<PathingRequestSafeStraightLine, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderSafeStraightLinePath::BuildPath(const BSTSmartPointer<PathingRequestSafeStraightLine,
+                                                BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                                BSTSmartPointer<BSPathingSolution,
+                                                BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildPathToSafeStraightLine(aspRequest, aspRetSolution);
 }
 

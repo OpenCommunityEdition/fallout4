@@ -462,37 +462,6 @@ hkbSequence::hkbSequence(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace f4m_1419cdfc0
 
-// @f4 0x1419ce330
-// hkbModifier::hkbModifier   hkbmodifier.h:33
-namespace f4m_1419ce340 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
-};
-
-struct Object2
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-};
-
-extern unsigned char DAT_142def588[];
-void hkbNode_ctor(void*, void*);
-
-void* hkbModifier_ctor(Object* apArg1, Object2* apArg2)
-{
-    hkbNode_ctor(apArg1, apArg2);
-    apArg1->m0 = DAT_142def588;
-    apArg1->m50 = apArg2->m50;
-    return apArg1;
-}
-}   // namespace f4m_1419ce340
-
 // @f4 0x1419ce750
 // hkbModifier::`scalar deleting destructor'
 namespace f4m_1419ce760 {

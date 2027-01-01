@@ -9,33 +9,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141d03bd0
-// BSShapeConstructor::~BSShapeConstructor   bsshapeconstructor.cpp:15
-namespace f4m_141d03be0 {
-// The destructor of BSShapeConstructor: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class BSShapeConstructor {
-public:
-    virtual ~BSShapeConstructor();
-};
-
-BSShapeConstructor::~BSShapeConstructor()
-{
-}
-}   // namespace f4m_141d03be0
-
-// @f4 0x141d03bf0
-// BSShapeConstructor::CreateTriangleData   bsshapeconstructor.cpp:16
-namespace f4m_141d03c00 {
-class BSShapeConstructor;
-
-bool BSShapeConstructor_CreateTriangleData(const BSShapeConstructor*)
-{
-    return false;
-}
-}   // namespace f4m_141d03c00
-
 // @f4 0x141d04260
 // BSBoxConstructor::CreateTriangleData   bsshapeconstructor.cpp:72
 namespace f4m_141d04270 {
@@ -390,54 +363,3 @@ bool BSFlatArrowConstructor_CreateTriangleData(Arrow* arrow, ScratchArray<Vertex
     return true;
 }
 }   // namespace f4m_141d07bc0
-
-// @f4 0x141d08a90
-// AllocateSufficient<unsigned short,BSScrapArrayAllocator>   bstarrayalg.h:162
-namespace f4m_141d08aa0 {
-struct Ushort;  // ushort
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<ushort, BSScrapArrayAllocator>
-struct UshortArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    
-};
-
-// Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(UshortArrayScrap& array, uint32_t count)
-{
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, 2  /* sizeof(ushort) */);
-    }
-}
-}   // namespace f4m_141d08aa0
-
-// @f4 0x141d08ad0
-// AllocateSufficient<NiPoint3,BSScrapArrayAllocator>   bstarrayalg.h:162
-namespace f4m_141d08ae0 {
-uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char DAT_142c49db8[];
-
-void AllocateSufficient_f(uint64_t arg1, uint64_t arg2)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    if ((value1 + static_cast<uint32_t>(arg2)) <= value2) {
-        return;
-    }
-    localState1.value2 = arg1;
-    localState1.value1 = reinterpret_cast<uintptr_t>(DAT_142c49db8);
-    BSTArrayBase_SetAllocSize((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(arg2)), 12);
-    return;
-}
-}   // namespace f4m_141d08ae0

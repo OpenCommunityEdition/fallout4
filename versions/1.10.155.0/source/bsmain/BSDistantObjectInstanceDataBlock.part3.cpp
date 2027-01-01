@@ -58,31 +58,6 @@ uint64_t BSDistantObjectInstanceDataBlock_ctor(uint64_t a0, uint32_t a1, uint32_
 }
 }   // namespace f4m_141d025e0
 
-// @f4 0x141d026b0
-// BSDistantObjectInstanceDataBlock::BSDistantObjectInstanceDataBlock   bsdistantobjectinstancedatablock.cpp:23
-namespace f4m_141d026c0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-};
-extern void* DAT_142e34ec8[];
-void NiObject_ctor(Object* apThis);
-
-Object* BSDistantObjectInstanceDataBlock_ctor_2(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e34ec8;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_141d026c0
-
 // @f4 0x141d02790
 // BSDistantObjectInstanceDataBlock::SetInstance   bsdistantobjectinstancedatablock.cpp:33
 namespace f4m_141d027a0 {
@@ -340,30 +315,6 @@ void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* a1)
 }
 }   // namespace f4m_141d029f0
 
-// @f4 0x141d02b40
-// BSDistantObjectInstanceDataBlock::LinkObject   bsdistantobjectinstancedatablock.cpp:60
-namespace f4m_141d02b50 {
-void NiObject_LinkObject();
-
-void BSDistantObjectInstanceDataBlock_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141d02b50
-
-// @f4 0x141d02b50
-// BSDistantObjectInstanceDataBlock::RegisterStreamables   bsdistantobjectinstancedatablock.cpp:65
-namespace f4m_141d02b60 {
-void NiObject_RegisterStreamables();
-
-void BSDistantObjectInstanceDataBlock_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141d02b60
-
 // @f4 0x141d02b60
 // BSDistantObjectInstanceDataBlock::SaveBinary   bsdistantobjectinstancedatablock.cpp:39
 namespace f4m_141d02b70 {
@@ -542,55 +493,6 @@ void BSDistantObjectInstanceDataBlock_SaveBinary(Record_141d02b70* record, Strea
     WriteArray_141d02b70(stream, record, record->pIDs);
 }
 }   // namespace f4m_141d02b70
-
-// @f4 0x141d02c20
-// BSDistantObjectInstanceDataBlock::IsEqual   bsdistantobjectinstancedatablock.cpp:70
-namespace f4m_141d02c30 {
-void NiObject_IsEqual();
-
-void BSDistantObjectInstanceDataBlock_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141d02c30
-
-// @f4 0x141d02cf0
-// CreateNS_BSDistantObjectInstanceDataBlock::Create   bsdistantobjectinstancedatablock.cpp:85
-namespace f4m_141d02d00 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSDistantObjectInstanceDataBlock_CreateObject();
-
-void CreateNS_BSDistantObjectInstanceDataBlock_Create(void)
-{
-    BSDistantObjectInstanceDataBlock_CreateObject();
-    return;
-}
-}   // namespace f4m_141d02d00
-
-// @f4 0x141d02da0
-// BSDistantObjectInstanceDataBlock::`scalar deleting destructor'
-namespace f4m_141d02db0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSDistantObjectInstanceDataBlock_dtor(void*, int);
-
-void* BSDistantObjectInstanceDataBlock_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSDistantObjectInstanceDataBlock_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141d02db0
 
 // @f4 0x142af5a70
 // `dynamic initializer for 'BSDistantObjectInstanceDataBlock::ms_RTTI''   bsdistantobjectinstancedatablock.cpp:84

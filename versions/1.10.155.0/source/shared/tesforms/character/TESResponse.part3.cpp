@@ -170,31 +170,6 @@ TESResponse::TESResponse()
 }
 }   // namespace f4m_140611d80
 
-// @f4 0x140611df0
-// TESResponse::~TESResponse   tesresponse.cpp:103
-namespace f4m_140611e00 {
-extern "C" void TESResponse_SetCameraPath(void* self, int value);
-extern "C" void TESResponse_SetStopOnSceneEnd(void* self, int value);
-extern "C" void TESResponse_SetSpeakerIdle(void* self, int value);
-extern "C" void TESResponse_SetListenerIdle(void* self, int value);
-extern "C" void TESResponse_SetVoiceSound(void* self, int value);
-extern "C" void TESResponse_SetCameraTargetAlias(void* self, uint32_t value);
-extern "C" void TESResponse_SetCameraLocationAlias(void* self, uint32_t value);
-extern "C" void BSFixedStringCS_dtor(void* self);
-
-extern "C" void TESResponse_dtor(void* self)
-{
-    TESResponse_SetCameraPath(self, 0);
-    TESResponse_SetStopOnSceneEnd(self, 0);
-    TESResponse_SetSpeakerIdle(self, 0);
-    TESResponse_SetListenerIdle(self, 0);
-    TESResponse_SetVoiceSound(self, 0);
-    TESResponse_SetCameraTargetAlias(self, 0xFFFFFFFFU);
-    TESResponse_SetCameraLocationAlias(self, 0xFFFFFFFFU);
-    BSFixedStringCS_dtor(self);
-}
-}   // namespace f4m_140611e00
-
 // @f4 0x140611e60
 // TESResponse::Copy   tesresponse.cpp:487
 namespace f4m_140611e70 {
@@ -461,18 +436,6 @@ void TESResponse::Load(TESFile* apFile)
 }
 }   // namespace f4m_140611f80
 
-// @f4 0x140612130
-// TESResponse::LoadResponseText   tesresponse.cpp:581
-namespace f4m_140612140 {
-void BGSLocalizedStringIL_LoadChunk();
-
-void TESResponse_LoadResponseText(void)
-{
-    BGSLocalizedStringIL_LoadChunk();
-    return;
-}
-}   // namespace f4m_140612140
-
 // @f4 0x140612140
 // TESResponse::InitItem   tesresponse.cpp:611
 namespace f4m_140612150 {
@@ -634,18 +597,6 @@ void TESResponse::InitItem(TESForm* apOwner)
         Data.usEmotionValue = 0;
 }
 }   // namespace f4m_140612150
-
-// @f4 0x140612390
-// TESResponse::GetResponseText   tesresponse.cpp:114
-namespace f4m_1406123a0 {
-void BGSLocalizedStringIL_QString();
-
-void TESResponse_GetResponseText(void)
-{
-    BGSLocalizedStringIL_QString();
-    return;
-}
-}   // namespace f4m_1406123a0
 
 // @f4 0x1406123a0
 // TESResponse::GetAudioQuestTopicCombined   tesresponse.cpp:396
@@ -2815,138 +2766,6 @@ void ResponseWarn_f(const char* apTypeText, TESForm* apOwner, unsigned int auiID
 }
 }   // namespace f4m_140613bb0
 
-// @f4 0x140613d30
-// <lambda_770fd4911dedfa1f5585749b9cb4c00e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140613d40 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_770fd491_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140613d40
-
-// @f4 0x140613db0
-// <lambda_bd474d9ab2ce120e08478bdd99eb9547>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140613dc0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_bd474d9a_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140613dc0
-
-// @f4 0x140613e40
-// <lambda_625c27b19f21d8ee086b7500dce0c20a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140613e50 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_625c27b1_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140613e50
-
-// @f4 0x140613e90
-// <lambda_625c27b19f21d8ee086b7500dce0c20a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140613ea0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_625c27b1(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140613ea0
-
-// @f4 0x140613f10
-// <lambda_f587d7cd49ff4bfd1051573ae3dc9568>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140613f20 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_f587d7cd_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140613f20
-
-// @f4 0x140613f30
-// <lambda_f587d7cd49ff4bfd1051573ae3dc9568>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140613f40 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_f587d7cd(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140613f40
-
 // @f4 0x140615a40
 // BGSLocalizedStringIL::BGSLocalizedStringIL   bgslocalizedstring.h:163
 namespace f4m_140615a50 {
@@ -3003,28 +2822,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429d7f60
-
-// @f4 0x1429d7f70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429d7f80 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d7f80
-
-// @f4 0x1429d7f80
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d7f90 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d7f90
 
 // @f4 0x1429d81d0
 // `anonymous namespace'::`dynamic initializer for 'AllCamLocMap''   tesresponse.cpp:69
@@ -3136,18 +2933,6 @@ void* init_CameraPathMapLock(void) {
 }
 }   // namespace f4m_1429d8270
 
-// @f4 0x1429d82b0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429d82c0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429d82c0
-
 // @f4 0x1429d82c0
 // `anonymous namespace'::`dynamic initializer for 'ListenIdleMapLock''   tesresponse.cpp:75
 namespace f4m_1429d82d0 {
@@ -3192,87 +2977,6 @@ void* init_VoiceSoundMapLock(void) {
 }
 }   // namespace f4m_1429d8300
 
-// @f4 0x1429d8300
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d8310 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d8310
-
-// @f4 0x1429d8320
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d8330 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d8330
-
-// @f4 0x1429d8340
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d8350 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d8350
-
-// @f4 0x1429d8360
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d8370 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d8370
-
-// @f4 0x1429d8380
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d8390 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db474;
-extern float DAT_1459db478;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db474 = fBS2HkScaleSC_f;
-	DAT_1459db478 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d8390
-
-// @f4 0x1429d83b0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d83c0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db464;
-extern float DAT_1459db468;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db464 = fHk2BSScaleSC;
-	DAT_1459db468 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d83c0
-
 // @f4 0x142b6f6d0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b6f6e0 {
@@ -3302,26 +3006,6 @@ void DestroyNiPtrArray_142b6f6e0() {
     }
 }
 }   // namespace f4m_142b6f6e0
-
-// @f4 0x142b6f740
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6f750 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b6f750
-
-// @f4 0x142b6f750
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6f760 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b6f760
 
 // @f4 0x142b6f8e0
 // `anonymous namespace'::`dynamic atexit destructor for 'AllCamLocMap''

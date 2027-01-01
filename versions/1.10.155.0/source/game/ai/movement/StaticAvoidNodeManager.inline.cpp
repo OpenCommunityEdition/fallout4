@@ -3,15 +3,21 @@
 struct __declspec(dllexport) StaticAvoidNodeArray;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/istaticavoidnodemanager.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
+#include "game/ai/movement/staticavoidnodemanager.local.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 
 template unsigned int BSCRC32::CRC<BSNavmeshInfo const *>(BSNavmeshInfo const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSNavmeshInfo const *>(BSNavmeshInfo const *const &, unsigned int, BSIntToType<8>);

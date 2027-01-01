@@ -13,7 +13,7 @@ NiRotData::NiRotData() {
 
 void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
     if (m_uiNumKeys > 0) {
-        NiRotKey * adjustedKeys = m_pkKeys;
+        NiRotKey *adjustedKeys = m_pkKeys;
         NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, m_eType, *reinterpret_cast<NiAnimationKey **>(&adjustedKeys),
             m_uiNumKeys, fStartTime, fEndTime);
         m_pkKeys = adjustedKeys;
@@ -22,7 +22,7 @@ void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
 
 namespace CreateNS_NiRotData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiRotData::CreateObject();
 }
 

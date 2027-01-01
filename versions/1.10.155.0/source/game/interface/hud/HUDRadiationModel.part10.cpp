@@ -362,25 +362,6 @@ HUDRadiationModel::HUDRadiationModel() : CurrSoundTier(0) {
 }
 }   // namespace f4m_140aaa120
 
-// @f4 0x140aaa7d0
-// HUDRadiationModel::ProcessEvent   hudradiationmodel.cpp:378
-namespace f4m_140aaa7e0 {
-// HUDRadiationModel_ProcessEvent: 20 bytes.
-// Adjustor forwarder on HUDRadiationModel (src: RTTI): the incoming pointer
-// addresses a subobject 8 bytes into the object, so it is stepped back to
-// the object start before the call. Always returns 0.
-
-struct HUDRadiationModel;
-
-void HUDRadiationModel_AcquireActiveRadiationEffects(HUDRadiationModel* object);
-
-int HUDRadiationModel_ProcessEvent(HUDRadiationModel* object)
-{
-    HUDRadiationModel_AcquireActiveRadiationEffects(reinterpret_cast<HUDRadiationModel*>(reinterpret_cast<char*>(object) - 8));
-    return 0;
-}
-}   // namespace f4m_140aaa7e0
-
 // @f4 0x140aaaab0
 // HUDRadiationModel::RemoveActiveEffect   hudradiationmodel.cpp:411
 namespace f4m_140aaaac0 {
@@ -1115,27 +1096,6 @@ extern "C" int lambda_dccd9040_op_call(Cls_140aab7c0* self, Cls_140aab7c0_arg2* 
 }
 }   // namespace f4m_140aab7c0
 
-// @f4 0x140aab8b0
-// <lambda_e24a93826ae2482357b2df9a922d8db1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140aab8c0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e24a9382_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140aab8c0
-
 // @f4 0x140aab930
 // <lambda_ed003c11ef015b712f910cdaa0347a71>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140aab940 {
@@ -1156,75 +1116,6 @@ bool lambda_ed003c11_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_140aab940
-
-// @f4 0x140aab9b0
-// <lambda_c45697cc5875e2c11082d5f2fa7757ca>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140aab9c0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_4(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c45697cc_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_4(&DAT_1458d0800->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140aab9c0
-
-// @f4 0x140aaba30
-// <lambda_34350a85ce6ed2c1cfa0229d62ed01bf>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140aaba40 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_34350a85_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_5(&DAT_1458cf070->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140aaba40
-
-// @f4 0x140aabb90
-// <lambda_1ebc7521bbb7b31a83f3ed9a49c54c39>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140aabba0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1ebc7521_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140aabba0
-
-// @f4 0x140aabbb0
-// <lambda_1ebc7521bbb7b31a83f3ed9a49c54c39>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140aabbc0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_1ebc7521(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140aabbc0
 
 // @f4 0x140aabbe0
 // <lambda_82d5110bc2e9d0c2ee394c6a6b923d3d>::operator()   bsqueuedresourcecollection.h:251
@@ -1253,60 +1144,6 @@ bool lambda_82d5110b_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140aabbf0
-
-// @f4 0x140aabc90
-// <lambda_845e3efa42da29b882fefc2f51ddbd3c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140aabca0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_845e3efa_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140aabca0
-
-// @f4 0x140aabcb0
-// <lambda_845e3efa42da29b882fefc2f51ddbd3c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140aabcc0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_845e3efa(void* object) {
-    BSResource_EntryDB_Force_2(DAT_1458d0800, object);
-    return true;
-}
-}   // namespace f4m_140aabcc0
-
-// @f4 0x140aabce0
-// <lambda_a2ad89c6674367ebd9f0fabc949238d8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140aabcf0 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_a2ad89c6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140aabcf0
-
-// @f4 0x140aabd00
-// <lambda_a2ad89c6674367ebd9f0fabc949238d8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140aabd10 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_a2ad89c6(void* object) {
-    BSResource_EntryDB_Force_3(DAT_1458cf070, object);
-    return true;
-}
-}   // namespace f4m_140aabd10
 
 // @f4 0x140aabf80
 // ConditionalClearValue<BSTValueEventSource<CurrentRadsDisplayMagnitude> >   bstoptional.h:106
@@ -1882,86 +1719,3 @@ void BSstrtod_f(void)
     return;
 }
 }   // namespace f4m_140aae910
-
-// @f4 0x142a81130
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a81140 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a81140
-
-// @f4 0x142a81150
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a81160 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a81160
-
-// @f4 0x142a811e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a811f0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a811f0
-
-// @f4 0x142a81200
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a81210 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a81210
-
-// @f4 0x142a813a0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a813b0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a65ff4;
-extern float DAT_145a65ff8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a65ff4 = fBS2HkScaleSC_f;
-    DAT_145a65ff8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a813b0
-
-// @f4 0x142a813d0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a813e0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a65fe4;
-extern float DAT_145a65fe8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a65fe4 = fHk2BSScaleSC;
-    DAT_145a65fe8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a813e0

@@ -270,28 +270,6 @@ void BSEffectShaderMaterial_dtor(Object* apArg1)
 }
 }   // namespace f4m_142884770
 
-// @f4 0x1428848b0
-// BSEffectShaderMaterial::Create   bseffectshadermaterial.cpp:79
-namespace f4m_1428848c0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSEffectShaderMaterial_ctor(void*);
-
-void BSEffectShaderMaterial_Create()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_Allocate(DAT_1438cc980, 184, 0, 0);
-    if (result != 0) {
-        BSEffectShaderMaterial_ctor(result);
-    }
-}
-}   // namespace f4m_1428848c0
-
 // @f4 0x142884910
 // BSEffectShaderMaterial::CopyMembers   bseffectshadermaterial.cpp:98
 namespace f4m_142884920 {
@@ -538,28 +516,6 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(Object* apArg1, uint32_t apArg2, bo
 }
 }   // namespace f4m_142884b10
 
-// @f4 0x142884c90
-// BSEffectShaderMaterial::GetDefault   bseffectshadermaterial.cpp:88
-namespace f4m_142884ca0 {
-extern void* BSEffectShaderMaterial_pEffectDefault;
-
-void* BSEffectShaderMaterial_GetDefault()
-{
-    return BSEffectShaderMaterial_pEffectDefault;
-}
-}   // namespace f4m_142884ca0
-
-// @f4 0x142884ca0
-// BSEffectShaderMaterial::GetType   bseffectshadermaterial.cpp:128
-namespace f4m_142884cb0 {
-class BSEffectShaderMaterial;
-
-unsigned int BSEffectShaderMaterial_GetType(const BSEffectShaderMaterial*)
-{
-    return 1u;
-}
-}   // namespace f4m_142884cb0
-
 // @f4 0x142884fc0
 // BSEffectShaderMaterial::CreateDefault   bseffectshadermaterial.cpp:27
 namespace f4m_142884fd0 {
@@ -583,72 +539,6 @@ void BSEffectShaderMaterial_CreateDefault()
     }
 }
 }   // namespace f4m_142884fd0
-
-// @f4 0x142885020
-// BSEffectShaderMaterial::DestroyDefault   bseffectshadermaterial.cpp:40
-namespace f4m_142885030 {
-extern void* DAT_1459d96a0;
-extern void* BSEffectShaderMaterial_pEffectDefault;
-void BSMaterialManager_UnregisterMaterial(void*, void*);
-
-void BSEffectShaderMaterial_DestroyDefault()
-{
-    BSMaterialManager_UnregisterMaterial(DAT_1459d96a0, BSEffectShaderMaterial_pEffectDefault);
-    BSEffectShaderMaterial_pEffectDefault = 0;
-}
-}   // namespace f4m_142885030
-
-// @f4 0x1428851f0
-// <lambda_96a68235b23f43fc68d3b86b40146b43>::<lambda_96a68235b23f43fc68d3b86b40146b43>   bsqueuedresourcecollection.h:216
-namespace f4m_142885200 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_96a68235_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_142885200
-
-// @f4 0x142885200
-// <lambda_96a68235b23f43fc68d3b86b40146b43>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142885210 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_96a68235_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_142885210
-
-// @f4 0x142885290
-// <lambda_d86eeb18aebc126531e0075355b8b5e0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428852a0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d86eeb18_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428852a0
-
-// @f4 0x1428852b0
-// <lambda_d86eeb18aebc126531e0075355b8b5e0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428852c0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_d86eeb18(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428852c0
 
 // @f4 0x1428852e0
 // BSCRC32::CRC<`BSEffectShaderMaterial::ComputeCRC32'::`2'::Databuffer>   bscrc32.h:107
@@ -707,25 +597,3 @@ void* BSEffectShaderMaterial_scalar_deleting_destructor(void* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_142885350
-
-// @f4 0x142b4e220
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4e230 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4e230
-
-// @f4 0x142c0adf0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c0ae00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c0ae00

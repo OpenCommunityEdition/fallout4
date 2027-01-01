@@ -9,20 +9,6 @@
 #include <string.h>
 #include <cstring>
 
-// @f4 0x14241cc70
-// Scaleform::HeapMH::ListBinMH::ListBinMH   heapmh_freebin.cpp:26
-namespace f4m_14241cc80 {
-void memset_f(char*, uint32_t, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* HeapMH_ListBinMH_ctor(char* arg0)
-{
-    *reinterpret_cast<char**>(arg0) = 0;
-    memset_f((arg0 + 0x8), 0, 0x200);
-    return arg0;
-}
-}   // namespace f4m_14241cc80
-
 // @f4 0x14241cce0
 // Scaleform::HeapMH::ListBinMH::GetAlignedPtr   heapmh_freebin.cpp:80
 namespace f4m_14241ccf0 {
@@ -584,24 +570,6 @@ void ListBinMH::Push(UByte* node)
 }
 }}
 }   // namespace f4m_14241d280
-
-// @f4 0x14241d300
-// Scaleform::HeapMH::ListBinMH::Reset   heapmh_freebin.cpp:31
-namespace f4m_14241d310 {
-struct Table_14241d310
-{
-    void HeapMH_ListBinMH_Reset();
-
-    uint64_t header;            // 0x00
-    char data[0x200];           // 0x08
-};
-
-void Table_14241d310::HeapMH_ListBinMH_Reset()
-{
-    header = 0;
-    memset(data, 0, sizeof(data));
-}
-}   // namespace f4m_14241d310
 
 // @f4 0x14241d320
 // Scaleform::HeapMH::BinNodeMH::SetBlocks   heapmh_freebin.h:66

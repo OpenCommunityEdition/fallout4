@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkMemoryStreamReader;
 
+#include "havok/common/base/system/io/reader/memory/hkmemorystreamreader.h"
 #include "havok/source/common/base/system/io/reader/memory/hkmemorystreamreader.h"
 

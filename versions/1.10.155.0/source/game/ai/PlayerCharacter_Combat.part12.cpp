@@ -13,18 +13,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140efb040
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_140efb050 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_140efb050
-
 // @f4 0x140efbc10
 // PlayerCharacter::RemoveActorFromPlayercombatList   playercharacter_combat.cpp:201
 namespace f4m_140efbc20 {
@@ -2097,21 +2085,6 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
 }
 }   // namespace f4m_140effe20
 
-// @f4 0x140f00050
-// `anonymous namespace'::CheckLineOfFire   playercharacter_combat.cpp:458
-namespace f4m_140f00060 {
-extern "C" {
-    float CalculatePickHitFraction_f(void* param_rcx, void* param_rdx, uint8_t param_r8);
-    extern float DAT_142c48d60;
-}
-
-extern "C" bool CheckLineOfFire_f(void* param_rcx, void* param_rdx)
-{
-    float result = CalculatePickHitFraction_f(param_rcx, param_rdx, 1);
-    return (result >= DAT_142c48d60) != 0;
-}
-}   // namespace f4m_140f00060
-
 // @f4 0x140f00080
 // `anonymous namespace'::PlayCoverSound   playercharacter_combat.cpp:518
 namespace f4m_140f00090 {
@@ -2163,62 +2136,6 @@ extern "C" void PlayCoverSound_f(uint8_t flag)
     }
 }
 }   // namespace f4m_140f00090
-
-// @f4 0x140f00130
-// <lambda_14007028b8b72c52b492f70bfc6ba2a7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f00140 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_14007028_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140f00140
-
-// @f4 0x140f00240
-// <lambda_1eb3a4eab4c768b33e0eca9976315c6d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f00250 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1eb3a4ea_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140f00250
-
-// @f4 0x140f00260
-// <lambda_1eb3a4eab4c768b33e0eca9976315c6d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f00270 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_1eb3a4ea(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140f00270
 
 // @f4 0x140f00550
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ForEach<<lambda_33a1f69aea8228acdb78735cfe519a24> >   bstarray.h:700
@@ -2748,38 +2665,6 @@ BSContainer::ForEachResult Unknown140f00560Array::BSTArray_ForEach(const Lambda&
 }
 }   // namespace f4m_140f00560
 
-// @f4 0x140f00640
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_5cd76efe0fd17922ed8c5fb1768f2c73> >   bstarray.h:712
-namespace f4m_140f00650 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_2(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140f00650
-
 // @f4 0x140f006c0
 // BGSEquipSlot::ForEachBaseSlot<<lambda_0d2081efaebebaf44b51278397988710>,<lambda_968d5fc97d1a787e1ad0b1081d915e61> >   bgsequipslot.h:126
 namespace f4m_140f006d0 {
@@ -2982,18 +2867,6 @@ void InitIdentityMatrix_142aabd80()
 }
 }   // namespace f4m_142aabd80
 
-// @f4 0x142aabdf0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142aabe00 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142aabe00
-
 // @f4 0x142aabe00
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142aabe10 {
@@ -3017,73 +2890,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142aabe20
-
-// @f4 0x142aabf70
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aabf80 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aabf80
-
-// @f4 0x142aacdb0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aacdc0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aacdc0
-
-// @f4 0x142aacef0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aacf00 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ac8dc4;
-extern float DAT_145ac8dc8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ac8dc4 = fBS2HkScaleSC_f;
-	DAT_145ac8dc8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aacf00
-
-// @f4 0x142aacf20
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aacf30 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ac8db4;
-extern float DAT_145ac8db8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ac8db4 = fHk2BSScaleSC;
-	DAT_145ac8db8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aacf30
-
-// @f4 0x142be3ac0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142be3ad0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142be3ad0
 
 // @f4 0x142be3ad0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -7,9 +7,17 @@ class __declspec(dllexport) HUDComponentBase;
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudmodes.h"

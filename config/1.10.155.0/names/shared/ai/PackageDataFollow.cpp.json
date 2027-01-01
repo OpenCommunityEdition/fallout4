@@ -1,9 +1,4 @@
 {
-"2": {
-"??1TESFollowPackageData@f4m_140723550@@UEAA@XZ": "??1TESFollowPackageData@@UEAA@XZ",
-"??_7TESFollowPackageData@f4m_140723550@@6B@": "??_7TESFollowPackageData@@6B@",
-"??_7TESPackageData@f4m_140723550@@6B@": "??_7TESPackageData@@6B@"
-},
 "3": {
 "?Compare@TESFollowPackageData@f4m_140723660@@UEAA_NPEAVTESPackageData@2@@Z": "?Compare@TESFollowPackageData@@UEAA_NPEAVTESPackageData@@@Z",
 "?DAT_143743128@f4m_140723660@@3PAEA": "??_R0?AVTESPackageData@@@8",
@@ -12,35 +7,10 @@
 },
 "4": {
 "??_7TESFollowPackageData@f4m_140723520@@6B@": "??_7TESFollowPackageData@@6B@",
-"??_R0?AVTESFollowPackageData@f4m_140723590@@@8": "??_R0?AVTESFollowPackageData@@@8",
-"??_R0?AVTESPackageData@f4m_140723590@@@8": "??_R0?AVTESPackageData@@@8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BGSLoadGameBuffer_LoadDataEndian@f4m_1407237a0@@YAXPEAUSaveStream@1@PEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?DAT_142cfc048@f4m_140723840@@3PAEA": "??_7TESPackageData@@6B@",
-"?DAT_142cfc308@f4m_140723500@@3PAPEAXA": "??_7TESFollowPackageData@@6B@",
-"?DAT_142cfc308@f4m_140723840@@3PAEA": "??_7TESFollowPackageData@@6B@",
-"?DAT_1438cc980@f4m_140723590@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_1407237a0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_140723840@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140723590@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_1407237a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_140723840@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_1407236f0@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?MemoryManager_Deallocate@f4m_140723840@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140723590@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_1407237a0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_140723840@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?PackageLocation_Copy@PackageTarget@f4m_140723590@@QEAAXPEAV12@_N@Z": "?Copy@PackageLocation@@QEAAXPEBV1@_N@Z",
-"?PackageLocation_LoadGame@f4m_1407237a0@@YAXPEAULoadedData@1@PEAUSaveStream@1@@Z": "?LoadGame@PackageLocation@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
-"?PackageLocation_ctor@PackageTarget@f4m_140723590@@QEAAPEAV12@XZ": "??0PackageLocation@@QEAA@XZ",
-"?PackageLocation_ctor@f4m_1407237a0@@YAPEAULoadedData@1@PEAX@Z": "??0PackageLocation@@QEAA@XZ",
 "?SaveGame@PackageLocation@f4m_1407236f0@@QEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@PackageLocation@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
 "?SaveGame@TESFollowPackageData@f4m_1407236f0@@UEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESFollowPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
-"?TESFollowPackageData_Copy@TESFollowPackageData@f4m_140723590@@QEAAXPEAVTESPackageData@2@@Z": "?Copy@TESFollowPackageData@@UEAAXPEAVTESPackageData@@PEAVTESForm@@@Z",
-"?TESFollowPackageData_InitItem@TESFollowPackageData@f4m_1407236e0@@UEAAXXZ": "?InitItem@TESFollowPackageData@@UEAAXPEAVTESForm@@@Z",
-"?TESFollowPackageData_LoadGame@DataOwner@f4m_1407237a0@@QEAAXPEAUSaveStream@2@@Z": "?LoadGame@TESFollowPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
-"?TESFollowPackageData_ctor@f4m_140723500@@YAPEAUObject@1@PEAU21@@Z": "??0TESFollowPackageData@@QEAA@XZ",
-"?TESFollowPackageData_ctor_2@f4m_140723520@@YAPEAVTESFollowPackageData@1@PEAV21@H@Z": "??0TESFollowPackageData@@QEAA@UPACK_FOLLOW_DATA@@@Z",
-"?TESFollowPackageData_scalar_deleting_destructor@f4m_140723840@@YAPEAXPEAUObject@1@H@Z": "??_ETESFollowPackageData@@UEAAPEAXI@Z"
+"?TESFollowPackageData_ctor_2@f4m_140723520@@YAPEAVTESFollowPackageData@1@PEAV21@H@Z": "??0TESFollowPackageData@@QEAA@UPACK_FOLLOW_DATA@@@Z"
 }
 }

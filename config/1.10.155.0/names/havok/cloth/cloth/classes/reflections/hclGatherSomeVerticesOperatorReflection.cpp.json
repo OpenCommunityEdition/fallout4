@@ -6,12 +6,8 @@
 "?hkStringPtr_ctor@NameString_141dfba70@f4m_141dfba70@@QEAAXI@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
 },
 "3": {
-"??1hclGatherSomeVerticesOperator@f4m_141dfbbd0@@UEAA@XZ": "??1hclGatherSomeVerticesOperator@@UEAA@XZ",
 "??_7hclGatherSomeVerticesOperator@f4m_141dfbb20@@6B@": "??_7hclGatherSomeVerticesOperator@@6B@",
-"??_7hclGatherSomeVerticesOperator@f4m_141dfbbd0@@6B@": "??_7hclGatherSomeVerticesOperator@@6B@",
 "??_7hclOperator@f4m_141dfbb20@@6B@": "??_7hclOperator@@6B@",
-"??_7hclOperator@f4m_141dfbbd0@@6B@": "??_7hclOperator@@6B@",
-"??_7hkBaseObject@f4m_141dfbbd0@@6B@": "??_7hkBaseObject@@6B@",
 "?DAT_142e858f8@f4m_141dfbac0@@3QBQEBXB": "??_7hclOperator@@6B@",
 "?DAT_142e88738@f4m_141dfbac0@@3QBQEBXB": "??_7hclGatherSomeVerticesOperator@@6B@",
 "?DAT_146571ce8@f4m_142b0c770@@3PEBDEB": "?hclGatherSomeVerticesOperatorTypeInfo@@3VhkTypeInfo@@B+0x8",
@@ -34,10 +30,8 @@
 "?hclOperatorClass@f4m_142b0c700@@3PAEA": "?hclOperatorClass@@3VhkClass@@B",
 "?hkClass_ctor@f4m_142b0c700@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b0c7d0@@YAPEAUhkClass@1@PEAU21@PEBDPEBU21@HPEBUhkClassInterface@1@HPEBUhkClassEnum@1@HPEBUhkClassMember@1@HPEBUhkClassDefaults@1@PEBUhkCustomAttributes@1@IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141dfbbd0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkStringPtr_ctor@f4m_141dfbac0@@YAXPEAXH@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkStringPtr_ctor@f4m_141dfbb20@@YAPEAUOperatorName@1@PEAU21@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkStringPtr_dtor@f4m_141dfbbd0@@YAXPEAUhkStringPtr@1@@Z": "??1hkStringPtr@@QEAA@XZ",
 "?init_hclGatherSomeVerticesOperatorClass@f4m_142b0c700@@YAXXZ": "`dynamic initializer for 'hclGatherSomeVerticesOperatorClass''",
 "?init_hclGatherSomeVerticesOperatorTypeInfo@f4m_142b0c770@@YAXXZ": "`dynamic initializer for 'hclGatherSomeVerticesOperatorTypeInfo''",
 "?init_hclGatherSomeVerticesOperatorVertexPairClass@f4m_142b0c7d0@@YAXXZ": "`dynamic initializer for 'hclGatherSomeVerticesOperatorVertexPairClass''"

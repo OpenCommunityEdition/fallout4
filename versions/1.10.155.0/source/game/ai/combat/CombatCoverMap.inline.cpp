@@ -2,13 +2,18 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSNavmeshEdgeHandle;
 struct __declspec(dllexport) BSNavmeshTriHandle;
+class __declspec(dllexport) CombatCoverSegment;
+class __declspec(dllexport) CombatCoverEdge;
+class __declspec(dllexport) CombatCoverSearchData;
 class __declspec(dllexport) CombatCoverReservation;
 class __declspec(dllexport) CombatCoverLocation;
-class __declspec(dllexport) CombatCoverSegment;
 class __declspec(dllexport) CombatCoverSearch;
-class __declspec(dllexport) CombatCoverEdge;
 class __declspec(dllexport) CombatCoverData;
+class __declspec(dllexport) CombatCoverEdgeSegment;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -17,14 +22,28 @@ class __declspec(dllexport) CombatCoverData;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsnavmeshhandles.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "game/ai/actor.h"
 #include "game/ai/combat/combatcovermap.h"
 #include "game/ai/combat/combatcoverutilities.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatpathingrequest.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, CombatCoverReservation *, BSTDefaultScatterTable<unsigned int, CombatCoverReservation *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, CombatCoverReservation *>>(BSContainer::HashMapDeleter<unsigned int, CombatCoverReservation *> &, bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, CombatCoverReservation *>>(BSContainer::HashMapDeleter<unsigned int, CombatCoverReservation *> &, bool);
@@ -128,6 +147,7 @@ template bool BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::Insert(unsign
 template bool BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 template void BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, CombatCoverReservation *const &);
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (CombatCoverLocation::*)() const, &CombatCoverLocation::QActor>;
 template CombatCoverMap *& BSTSingletonSDMBase<BSTSDMTraits<CombatCoverMap, BSTSingletonSDMOpStaticBuffer<CombatCoverMap>>>::QInstancePtr();
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, CombatCoverReservation *>::QKey() const;
 template unsigned int const & BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage>::QKey() const;

@@ -1,7 +1,6 @@
 {
 "2": {
 "?calcTypeSize@hkTrackerLayoutCalculator@f4m_141ac6280@@QEAA_KPEBVhkTrackerTypeTreeNode@2@@Z": "?calcTypeSize@hkTrackerLayoutCalculator@@QEAA_KPEBVhkTrackerTypeTreeNode@@@Z",
-"?getSize@hkTrackerEnumLayoutHandler@f4m_141ac6280@@UEAA_KPEBVhkTrackerTypeTreeNode@2@PEAVhkTrackerLayoutCalculator@2@@Z": "?getSize@hkTrackerEnumLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z",
-"?hkTrackerEnumLayoutHandler_getReferences@f4m_141ac6270@@YAXXZ": "?getReferences@hkTrackerEnumLayoutHandler@@UEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z"
+"?getSize@hkTrackerEnumLayoutHandler@f4m_141ac6280@@UEAA_KPEBVhkTrackerTypeTreeNode@2@PEAVhkTrackerLayoutCalculator@2@@Z": "?getSize@hkTrackerEnumLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z"
 }
 }

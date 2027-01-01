@@ -5,10 +5,24 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_simd_sse.h"
 #include "scaleform/render/render_matrix2x4.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template void Scaleform::SIMD::SSE::InstructionSet::PrefetchObj<Scaleform::Render::Matrix2x4<float>>(Scaleform::Render::Matrix2x4<float> const *);
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::MemberValue, Scaleform::AllocatorGH_CPP<Scaleform::GFx::MemberValue, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayCPP<Scaleform::GFx::MemberValue, 2, Scaleform::ArrayDefaultPolicy>::ArrayCPP();
 template Scaleform::ArrayData<Scaleform::GFx::MemberValue, Scaleform::AllocatorGH_CPP<Scaleform::GFx::MemberValue, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
 template Scaleform::ArrayDataBase<Scaleform::GFx::MemberValue, Scaleform::AllocatorGH_CPP<Scaleform::GFx::MemberValue, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
 template Scaleform::Render::Matrix2x4<float>::Matrix2x4(Scaleform::Render::Matrix2x4<float>::NoInitType);
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetXRotation>;
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetXScale>;
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetYRotation>;
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetYScale>;
+template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetZScale>;

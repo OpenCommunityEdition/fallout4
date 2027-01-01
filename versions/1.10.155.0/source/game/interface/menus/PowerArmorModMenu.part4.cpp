@@ -12,26 +12,6 @@
 #include <cstdint>
 #include <string.h>
 
-// @f4 0x140ba2e00
-// PowerArmorModMenu::PowerArmorModMenu   powerarmormodmenu.cpp:60
-namespace f4m_140ba2e10 {
-void ExamineMenu_ctor(char*, uint32_t);
-void WorkbenchMenuBase_ModChoiceData_ctor(char*, uint32_t, uint32_t, uint32_t);
-extern char DAT_142d241f8[];
-extern char DAT_142d24438[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_ctor(char* arg0)
-{
-    ExamineMenu_ctor(arg0, 2);
-    *reinterpret_cast<char**>(arg0) = DAT_142d241f8;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = DAT_142d24438;
-    WorkbenchMenuBase_ModChoiceData_ctor((arg0 + 0x810), 0, 0, 0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x848)) = 0x0;
-    return arg0;
-}
-}   // namespace f4m_140ba2e10
-
 // @f4 0x140ba2e60
 // PowerArmorModMenu::~PowerArmorModMenu   powerarmormodmenu.cpp:65
 namespace f4m_140ba2e70 {
@@ -2339,68 +2319,6 @@ int Finder_140ba52d0::lambda_4bb371bd_op_call(Item_140ba52d0* item)
 }
 }   // namespace f4m_140ba52d0
 
-// @f4 0x140ba5570
-// <lambda_a7228b2d7fa837a62e087281cbdb70d6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ba5580 {
-struct Manager_140ba5580
-{
-    uint8_t unk000[0x200];
-    uint8_t queue[1]; // 0x200
-};
-
-extern Manager_140ba5580* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_5(void* queue, void* item, uint32_t id);
-
-struct Visitor_140ba5580
-{
-    bool lambda_a7228b2d_op_call(void* const& item);
-
-    uint32_t id; // 0x00
-};
-
-// Queues the item under this visitor's id, when there is one; always asks to continue.
-bool Visitor_140ba5580::lambda_a7228b2d_op_call(void* const& item)
-{
-    if (item)
-    {
-        BSResource_Streamer_RescheduleEntry_5(DAT_1438ccfd8->queue, item, id);
-    }
-    return false;
-}
-}   // namespace f4m_140ba5580
-
-// @f4 0x140ba5820
-// <lambda_82e9d54e346cae7b78ca5950310fb87c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ba5830 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_82e9d54e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140ba5830
-
-// @f4 0x140ba5840
-// <lambda_82e9d54e346cae7b78ca5950310fb87c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ba5850 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_82e9d54e(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140ba5850
-
 // @f4 0x140ba59d0
 // <lambda_9189089c2e9660694f745e0cfa3427c6>::operator()   bgsmod_template.h:276
 namespace f4m_140ba59e0 {
@@ -4139,31 +4057,6 @@ void Template_Item_ForEachUniqueAttachmentInHierarchy(__int64 a0, __int64 a1)
 }
 }   // namespace f4m_140ba70d0
 
-// @f4 0x140ba7a70
-// TMenuFactory<PowerArmorModMenu,&g_pPowerArmorModMenuNameA>::TMenuFactory<PowerArmorModMenu,&g_pPowerArmorModMenuNameA>   tmenufactory.h:39
-namespace f4m_140ba7a80 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the PowerArmorModMenu creator with the UI, creating the UI on first use.  src: STRING "PowerArmorModMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "PowerArmorModMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140ba7a80
-
 // @f4 0x140ba7af0
 // BSScrapArray<BGSMod::Attachment::Mod *>::~BSScrapArray<BGSMod::Attachment::Mod *>
 namespace f4m_140ba7b00 {
@@ -4189,143 +4082,6 @@ void BGSMod_Attachment_ModPtrArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_140ba7b00
 
-// @f4 0x140ba7d90
-// PowerArmorModMenu::`scalar deleting destructor'
-namespace f4m_140ba7da0 {
-extern "C" void PowerArmorModMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *PowerArmorModMenu_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::PowerArmorModMenu_scalar_deleting_destructor(unsigned int flag)
-{
-    PowerArmorModMenu_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_140ba7da0
-
-// @f4 0x140ba7dd0
-// `anonymous namespace'::RepairFailureCallback::`scalar deleting destructor'
-namespace f4m_140ba7de0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
-class ExamineConfirmMenu {
-public:
-    class ICallback {
-    public:
-        virtual ~ICallback() {}
-    };
-};
-
-// src: RTTI (.?AVRepairFailureCallback@?A0x29cd812f@@; in an anonymous namespace in the original)
-class RepairFailureCallback : public ExamineConfirmMenu::ICallback {
-public:
-    virtual ~RepairFailureCallback() {}
-};
-
-// src: RTTI (slot 0 of RepairFailureCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(RepairFailureCallback* object, unsigned int flags)
-{
-    object->RepairFailureCallback::~RepairFailureCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140ba7de0
-
-// @f4 0x140ba82a0
-// `anonymous namespace'::RepairFailureCallback::OnAccept   powerarmormodmenu.cpp:49
-namespace f4m_140ba82b0 {
-// Does nothing (an empty override or callback).
-void RepairFailureCallback_OnAccept()
-{
-}
-}   // namespace f4m_140ba82b0
-
-// @f4 0x142a89f90
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a89fa0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a89fa0
-
-// @f4 0x142a89fb0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a89fc0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a89fc0
-
-// @f4 0x142a89fd0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a89fe0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a89fe0
-
-// @f4 0x142a89ff0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a8a000 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8a000
-
 // @f4 0x142a8a010
 // `dynamic initializer for 'g_PowerArmorModMenuFactory''   powerarmormodmenu.cpp:29
 namespace f4m_142a8a020 {
@@ -4345,40 +4101,6 @@ uint64_t init_g_PowerArmorModMenuFactory()
     return UI_RegisterMenu(DAT_1458d0898, "PowerArmorModMenu", (void*)&TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a8a020
-
-// @f4 0x142a8a050
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a8a060 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a68714;
-extern float DAT_145a68718;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a68714 = fBS2HkScaleSC_f;
-    DAT_145a68718 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a8a060
-
-// @f4 0x142a8a080
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a8a090 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a68704;
-extern float DAT_145a68708;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a68704 = fHk2BSScaleSC;
-    DAT_145a68708 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8a090
 
 // @f4 0x142bcfb00
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

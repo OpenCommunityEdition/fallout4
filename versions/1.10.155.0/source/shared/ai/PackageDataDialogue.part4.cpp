@@ -5,39 +5,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x140722750
-// TESDialoguePackageData::TESDialoguePackageData   packagedatadialogue.cpp:43
-namespace f4m_140722760 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned short u20;
-	char pad22[0x2];
-	unsigned int u24;
-	unsigned char u28;
-	char pad29[0x3];
-	unsigned int u2c;
-};
-extern void* DAT_142cfc260[];
-
-Object* TESDialoguePackageData_ctor(Object* apThis)
-{
-	apThis->u8 = 0x42c80000;
-	apThis->pVtable = DAT_142cfc260;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u2c = 0;
-	apThis->u24 = 0;
-	return apThis;
-}
-}   // namespace f4m_140722760
-
 // @f4 0x140722790
 // TESDialoguePackageData::TESDialoguePackageData   packagedatadialogue.cpp:56
 namespace f4m_1407227a0 {
@@ -93,32 +60,6 @@ TESDialoguePackageData* TESDialoguePackageData_ctor_2(TESDialoguePackageData* se
     return self;
 }
 }   // namespace f4m_1407227a0
-
-// @f4 0x1407227e0
-// TESDialoguePackageData::~TESDialoguePackageData   packagedatadialogue.cpp:70
-namespace f4m_1407227f0 {
-extern "C" void* DAT_142cfc260;
-extern "C" void* DAT_142cfc048;
-
-struct TESDialoguePackageData_1407227f0 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-extern "C" void TESDialoguePackageData_dtor(TESDialoguePackageData_1407227f0* self)
-{
-    self->vtable = &DAT_142cfc260;
-    void* p = self->unk18;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        typedef void (*Fn)(void*, int);
-        reinterpret_cast<Fn>(vt[0])(p, 1);
-    }
-    self->vtable = &DAT_142cfc048;
-}
-}   // namespace f4m_1407227f0
 
 // @f4 0x140722820
 // TESDialoguePackageData::Copy   packagedatadialogue.cpp:76
@@ -365,51 +306,3 @@ void TESDialoguePackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         pTargetLocation->SaveGame(apSaveGameBuffer);
 }
 }   // namespace f4m_140722a70
-
-// @f4 0x140722d60
-// TESDialoguePackageData::`scalar deleting destructor'
-namespace f4m_140722d70 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct DialogueCondition
-{
-    virtual ~DialogueCondition() throw();
-};
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData() throw() {}
-    void* package;
-    void* location;
-};
-
-class TESDialoguePackageData : public TESPackageData
-{
-public:
-    virtual __forceinline ~TESDialoguePackageData() throw()
-    {
-        delete condition;
-    }
-
-    TESDialoguePackageData* TESDialoguePackageData_scalar_deleting_destructor(uint32_t flags);
-    DialogueCondition* condition;
-};
-
-TESDialoguePackageData* TESDialoguePackageData::TESDialoguePackageData_scalar_deleting_destructor(uint32_t flags)
-{
-    this->TESDialoguePackageData::~TESDialoguePackageData();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-
-    return this;
-}
-}   // namespace f4m_140722d70

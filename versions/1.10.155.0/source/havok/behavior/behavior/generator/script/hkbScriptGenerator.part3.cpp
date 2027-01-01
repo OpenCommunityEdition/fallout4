@@ -127,21 +127,6 @@ void Node_141ef2d70::getChildren(int flags, ChildrenInfo_141ef2d70& childrenInfo
 }
 }   // namespace f4m_141ef2d70
 
-// @f4 0x141ef2e50
-// hkbScriptGenerator::isValid   hkbscriptgenerator.cpp:81
-namespace f4m_141ef2e60 {
-extern void hkStringPtr_op_assign(uint64_t, uint64_t);
-
-uint8_t hkbScriptGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  if (*(int64_t *)(argument1 + 0x88) == 0) {
-    hkStringPtr_op_assign((uint64_t)(argument3), (uint64_t)("You must specify a child generator."));
-    return 0;
-  }
-  return 1;
-}
-}   // namespace f4m_141ef2e60
-
 // @f4 0x141ef2e90
 // hkbScriptGenerator::cloneNode   hkbscriptgenerator.cpp:92
 namespace f4m_141ef2ea0 {
@@ -253,16 +238,6 @@ void hkbScriptGenerator_updateSync(Object3* apArg1, Object* apArg2)
     value9->m8e = 0;
 }
 }   // namespace f4m_141ef2ef0
-
-// @f4 0x141ef2f70
-// hkbScriptGenerator::canRecycleOutput   hkbscriptgenerator.cpp:105
-namespace f4m_141ef2f80 {
-// Constant affirmative answer for the interior-cell world location query.
-bool hkbScriptGenerator_canRecycleOutput()
-{
-    return true;
-}
-}   // namespace f4m_141ef2f80
 
 // @f4 0x141ef30a0
 // hkbScriptGenerator::`scalar deleting destructor'

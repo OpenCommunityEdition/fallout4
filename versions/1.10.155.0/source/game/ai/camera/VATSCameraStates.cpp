@@ -17,7 +17,9 @@ SettingT<INISettingCollection> fVATSLookAtExtentSpring("fVATSLookAtExtentSpring:
 
 namespace VATSCamera {
 
-ModFuncLookAtRefr::Data::Data(const NiPointer<TESObjectREFR> &arspTarget, BSSpring::SpringState<NiPoint3> &arPositionSpring, BSSpring::SpringState<float> &arMaxExtentSpring) : spTarget(arspTarget), rPositionSpring(arPositionSpring), rMaxExtentSpring(arMaxExtentSpring), fTimeDelta(0.0f) {}
+ModFuncLookAtRefr::Data::Data(const NiPointer<TESObjectREFR> &arspTarget, BSSpring::SpringState<NiPoint3> &arPositionSpring,
+                              BSSpring::SpringState<float> &arMaxExtentSpring) : spTarget(arspTarget), rPositionSpring(arPositionSpring),
+                              rMaxExtentSpring(arMaxExtentSpring), fTimeDelta(0.0f) {}
 
 ModFuncLookAtRefr::Data::~Data() {}
 

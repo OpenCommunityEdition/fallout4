@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSoundTagSet.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoreutils.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
@@ -8,6 +9,13 @@
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/gameplay/bgssoundtagset.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSSwap<BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> *>(BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> *&, BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> *&);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSSoundDescriptorForm *>(BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BGSSoundDescriptorForm *&) const;
@@ -71,6 +79,7 @@ template BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScat
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, BGSSoundDescriptorForm *const &);
+template struct Emit<BGSSoundDescriptorForm * (BGSSoundTagSet::TagMapTESFileHelper::*)(), &BGSSoundTagSet::TagMapTESFileHelper::QDescriptorAsForm>;
 template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, BGSSoundDescriptorForm *>::QKey() const;
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSSoundDescriptorForm *, BSTDefaultScatterTable<BSFixedString, BGSSoundDescriptorForm *>>>::QSize() const;

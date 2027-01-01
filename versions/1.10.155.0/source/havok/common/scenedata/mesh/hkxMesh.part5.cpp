@@ -25,26 +25,6 @@ Object* hkxMesh_ctor(Object* apArg1)
 }
 }   // namespace f4m_141a88040
 
-// @f4 0x141a881c0
-// hkxMesh::collectVertexPositions   hkxmesh.cpp:23
-namespace f4m_141a881d0 {
-struct ItemList_141a881d0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    void** items;
-    int count;
-};
-
-void hkxMeshSection_collectVertexPositions(void* item, void* arg);
-
-void hkxMesh_collectVertexPositions(ItemList_141a881d0* list, void* arg)
-{
-    for (int i = 0; i < list->count; ++i) {
-        hkxMeshSection_collectVertexPositions(list->items[i], arg);
-    }
-}
-}   // namespace f4m_141a881d0
-
 // @f4 0x141a88470
 // hkxMesh::removeUserChannel   hkxmesh.cpp:71
 namespace f4m_141a88480 {

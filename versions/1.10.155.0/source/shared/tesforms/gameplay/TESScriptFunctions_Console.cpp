@@ -1,18 +1,1476 @@
+#include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstobjectarena.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/memorycontexttracker.h"
+#include "bsdevices/bsinputenablemanager.h"
+#include "bsdevices/xprefsettings.h"
+#include "bsgraphics/bsgraphicsrendertargetmanager.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscriptobjecttypeinfo.h"
+#include "bsscript/bsscripttypetraits.h"
+#include "bssystem/bssystemfile.h"
+#include "bssystem/wildcard.h"
+#include "game/ai/actor.h"
+#include "game/ai/actorequipmanager.h"
+#include "game/ai/playercharacter.h"
+#include "game/interface/interface3drenderer.h"
+#include "game/interface/menus/console.h"
+#include "game/interface/menus/consolelog.h"
+#include "game/interface/pipboymanager.h"
+#include "game/magic/activeeffect.h"
+#include "game/savegame/bgssaveloadmanager.h"
+#include "game/script/bgsgamescriptutils.h"
+#include "game/script/bgsgamevm.h"
+#include "game/script/eventhandlers/bgsgamescripttimereventhandler.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#include "shared/extradata/extradatacell.h"
+#include "shared/extradata/extradatalist.h"
+#include "shared/extradata/extradataobjects.h"
+#include "shared/fileio/modelloader.h"
+#include "shared/fileio/tes.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesactorbasedata.h"
+#include "shared/formcomponents/tesfullname.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/character/bgsquestobjective.h"
+#include "shared/tesforms/character/bgsrefalias.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/character/tesqueststage.h"
+#include "shared/tesforms/character/tesquesttarget.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
+#include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/gameplay/tesscriptfunctions_console.local.h"
 #include "shared/tesforms/gameplay/tesscriptshared.h"
+#include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectcell_priv.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/water/teswater.h"
+
+extern SettingT<INISettingCollection> bPipboyDisableFX;
+extern SCRIPT_FUNCTION scriptConsole[];
+extern SCRIPT_FUNCTION scriptFunctions[];
+namespace BSGraphics {
+extern RenderTargetManager gRenderTargetManager;
+}
+namespace InterfaceStrings {
+const BSFixedString &QBookMenu();
+}
+namespace InterfaceStrings {
+const BSFixedString &QExamineMenuItem3D();
+}
+namespace Interface3D {
+unsigned int EnumerateRenderers(std::function<void __cdecl(Renderer *)> aFunctor, bool abEnabledOnly);
+}
+extern BGSSaveLoadManager *pSaveLoadManager;
+namespace ScriptUtil {
+BSPointerHandle<TESObjectREFR> PlaceAtMeFunctionBase(TESObjectREFR *apTarget, TESObject *apObject, unsigned int auiCount, const NiPoint3 &arLocation, const NiPoint3 &arAngle, float afScale, bool abForcePersist, bool abInitiallyDisabled);
+}
 
 namespace {
+
+void PrintStringArray(const char *asHeader, const char *asEmptyText, const char *asSeperator,
+                      const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arkStringArray) {
+    char sbuffer[256] = {0};
+    BSsprintf(sbuffer, sizeof(sbuffer), asHeader);
+    if (arkStringArray.QSize() > 0) {
+        bool bfirstItem = true;
+        arkStringArray.ForEach([&](const BSFixedString &asString) -> BSContainer::ForEachResult {
+            if (!bfirstItem)
+                BSstrcat(sbuffer, sizeof(sbuffer), asSeperator);
+            BSstrcat(sbuffer, sizeof(sbuffer), asString);
+            bfirstItem = false;
+            return BSContainer::Continue;
+        });
+    } else {
+        BSstrcat(sbuffer, sizeof(sbuffer), asEmptyText);
+    }
+    ConsoleLog::QInstance().PrintLine(sbuffer);
+}
+
+int CaseInsensitiveCompare(const BSFixedString &asArg1, const BSFixedString &asArg2) {
+    return BSstricmp(asArg1, asArg2);
+}
+
+// Splits "left.right" in two. Without a separator all of it is in one of them, as abDefaultToLeft says.
+void SplitString(const char *asString, char acSeperator, BSFixedString &arsLeft, BSFixedString &arsRight, bool abDefaultToLeft) {
+    if (abDefaultToLeft) {
+        arsLeft << asString;
+        arsRight = BSFixedString::QEmptyString();
+    } else {
+        arsLeft = BSFixedString::QEmptyString();
+        arsRight << asString;
+    }
+
+    const char *sseperator = strchr(asString, acSeperator);
+    if (sseperator) {
+        const unsigned int uibufferSizeC = BSstrlen(asString) + 1;
+        MemoryManager::AutoScrapBuffer kbuffer(uibufferSizeC, 8);
+        char *sbuffer = static_cast<char *>(kbuffer.QPtr());
+        BSstrcpy(sbuffer, uibufferSizeC, asString);
+        sbuffer[sseperator - asString] = '\0';
+        arsLeft << sbuffer;
+        arsRight << sseperator + 1;
+    }
+}
+
+// Puts a * at both ends that do not have a wildcard yet.
+void MakeSubstringMatch(BSFixedString &arsMatchString) {
+    if (!arsMatchString.QEmpty()) {
+        const char cfirstChar = arsMatchString[0];
+        const char clastChar = arsMatchString[arsMatchString.QLength() - 1];
+
+        BSStaticStringT<1024> sbuffer;
+        if (cfirstChar != '*' && cfirstChar != '?')
+            sbuffer.SPrintF("*%s", static_cast<const char *>(arsMatchString));
+        else
+            sbuffer = arsMatchString;
+        if (clastChar != '*' && clastChar != '?')
+            sbuffer += "*";
+
+        arsMatchString << sbuffer;
+    }
+}
+
+bool PrintPapyrusVariableToConsole(const BSTSmartPointer<BSScript::Object> &apObj, const BSTSmartPointer<BSScript::ObjectTypeInfo> &apType,
+                                   unsigned int auiVarIndex, const BSFixedString &asName,
+                                   const BSTSmartPointer<BSScript::IVirtualMachine> &apVM) {
+    bool bretVal = false;
+    BSScript::Variable kvar;
+    if (auiVarIndex != 0xFFFFFFFF && apVM->GetVariableValue(apObj, auiVarIndex, kvar)) {
+        bool bisConst = apType->GetVariableIsConst(auiVarIndex, true);
+        BSScript::TypeInfo kvarType = kvar.QType();
+
+        char sbuffer[256];
+        kvar.CastToString(sbuffer, sizeof(sbuffer), true, true);
+        ConsoleLog::QInstance().PrintLine("\t\t%s%s%s = %s", static_cast<const char *>(asName), kvarType.QIsArrayType() ? "[]" : "",
+                                          bisConst ? " const" : "", sbuffer);
+        bretVal = true;
+    }
+    return bretVal;
+}
+
+template <class T>
+bool PrintPapyrusPropertyGroupToConsole(const BSTSmartPointer<BSScript::Object> &apObj,
+                                        const BSTSmartPointer<BSScript::ObjectTypeInfo> &apType,
+                                        const BSTSmartPointer<BSScript::PropertyGroupInfo> &apPropertyGroup,
+                                        BSScrapArray<BSFixedString> &arVarNamesA, const BSTSmartPointer<BSScript::IVirtualMachine> &apVM,
+                                        const BSFixedString &asVarMatchPattern, const T &aPrintHeader) {
+    bool bprintedProperties = false;
+    bool bfilteringForVariables = !asVarMatchPattern.QEmpty();
+
+    if (apPropertyGroup->QHasProperties()) {
+        bool blocalHeaderPrinted = false;
+
+        auto printLocalHeader = [&]() {
+            if (!blocalHeaderPrinted) {
+                blocalHeaderPrinted = true;
+                aPrintHeader();
+
+                if (apPropertyGroup->QName().QEmpty())
+                    ConsoleLog::QInstance().PrintLine("\tUngrouped Auto Properties:");
+                else
+                    ConsoleLog::QInstance().PrintLine("\t%s:", static_cast<const char *>(apPropertyGroup->QName()));
+            }
+        };
+
+        apPropertyGroup->ForEachPropertyName([&](const BSFixedString &asPropertyName) -> BSContainer::ForEachResult {
+            if (!bfilteringForVariables || WildCard::Match(asPropertyName, asVarMatchPattern, 0)) {
+                // The property can come from a parent of the type.
+                BSTSmartPointer<BSScript::ObjectTypeInfo> pcurType = apType;
+                BSScript::PropertyTypeInfo kpropTypeInfo;
+                do {
+                    kpropTypeInfo = pcurType->GetProperty(asPropertyName, true);
+                    pcurType->QParent(pcurType);
+                } while (pcurType && kpropTypeInfo.QPermissions() == BSScript::PropertyTypeInfo::NONE);
+
+                if (kpropTypeInfo.QIsAutoProp()) {
+                    printLocalHeader();
+                    unsigned int uivarIndex = kpropTypeInfo.QAutoVarIndex();
+                    if (PrintPapyrusVariableToConsole(apObj, apType, uivarIndex, asPropertyName, apVM)) {
+                        // Do not print it again with the variables.
+                        BSFixedString svarName;
+                        if (apType->GetNameForVariable(svarName, uivarIndex)) {
+                            unsigned int uiindex = SortedFind(arVarNamesA, svarName, CaseInsensitiveCompare);
+                            if (uiindex < arVarNamesA.QSize())
+                                arVarNamesA.Remove(uiindex);
+                        }
+                        bprintedProperties = true;
+                    }
+                }
+            }
+            return BSContainer::Continue;
+        });
+    }
+
+    return bprintedProperties;
+}
+
+template <class T>
+bool PrintPapyrusObject(BSScript::Object *apObj, const BSTSmartPointer<BSScript::IVirtualMachine> &apVM,
+                        const BSFixedString &asVarMatchPattern, const T &aPrintHeader) {
+    bool bprintedObject = false;
+    bool bfilteringForVariables = !asVarMatchPattern.QEmpty();
+
+    BSTSmartPointer<BSScript::ObjectTypeInfo> ptype;
+    apObj->QObjectType(ptype);
+    if (ptype) {
+        bool bprintedVarHeader = false;
+
+        auto printVarHeader = [&]() {
+            if (!bprintedVarHeader) {
+                bprintedVarHeader = true;
+                aPrintHeader();
+                ConsoleLog::QInstance().PrintLine("%s:", static_cast<const char *>(ptype->QName()));
+            }
+        };
+
+        if (!bfilteringForVariables) {
+            printVarHeader();
+
+            GameScript::TimerEventHandler::QInstance().ForEachTimer(
+                *apObj, [](unsigned int auiTimerID, float afTimeLeft) -> BSContainer::ForEachResult {
+                    ConsoleLog::QInstance().PrintLine("\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
+                    return BSContainer::Continue;
+                });
+            GameScript::TimerEventHandler::QInstance().ForEachGameTimeTimer(
+                *apObj, [](unsigned int auiTimerID, float afTimeLeft) -> BSContainer::ForEachResult {
+                    ConsoleLog::QInstance().PrintLine("\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
+                    return BSContainer::Continue;
+                });
+
+            ConsoleLog::QInstance().PrintLine("\tScript state = \"%s\"", static_cast<const char *>(apObj->QState()));
+        }
+
+        BSScrapArray<BSFixedString> svarNamesA;
+        ptype->ForEachVariable([&](const BSFixedString &asName, const BSScript::TypeInfo &, bool, unsigned int) -> BSContainer::ForEachResult {
+            svarNamesA.Add(asName);
+            return BSContainer::Continue;
+        }, BSScript::ObjectTypeInfo::PARENTS_FIRST);
+        QuickSort(svarNamesA, CaseInsensitiveCompare);
+
+        BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo> > ppropertyGroupsA;
+        ptype->MergePropertyGroups(ppropertyGroupsA, BSScript::ObjectTypeInfo::PARENTS_FIRST);
+
+        bool bprintedProperties = false;
+        BSTSmartPointer<BSScript::Object> spobj(apObj);
+        BSTSmartPointer<BSScript::PropertyGroupInfo> pungroupedGroup;
+
+        ppropertyGroupsA.ForEach([&](const BSTSmartPointer<BSScript::PropertyGroupInfo> &apCurGroup) -> BSContainer::ForEachResult {
+            if (apCurGroup != nullptr) {
+                if (apCurGroup->QName() == BSScript::Constants::sUngroupedPropertyGroupNameC)
+                    pungroupedGroup = apCurGroup;
+                else
+                    bprintedProperties = PrintPapyrusPropertyGroupToConsole(spobj, ptype, apCurGroup, svarNamesA, apVM, asVarMatchPattern,
+                                                                            printVarHeader) || bprintedProperties;
+            }
+            return BSContainer::Continue;
+        });
+
+        if (pungroupedGroup != nullptr)
+            bprintedProperties = PrintPapyrusPropertyGroupToConsole(spobj, ptype, pungroupedGroup, svarNamesA, apVM, asVarMatchPattern,
+                                                                    printVarHeader) || bprintedProperties;
+        if (!bprintedProperties && bprintedVarHeader) {
+            if (bfilteringForVariables)
+                ConsoleLog::QInstance().PrintLine("\tNo matching auto properties");
+            else
+                ConsoleLog::QInstance().PrintLine("\tNo auto properties");
+        }
+
+        bool blocalHeaderPrinted = false;
+        auto printLocalHeader = [&]() {
+            if (!blocalHeaderPrinted) {
+                blocalHeaderPrinted = true;
+                ConsoleLog::QInstance().PrintLine("\tVariables:");
+            }
+        };
+
+        if (!bfilteringForVariables)
+            printLocalHeader();
+
+        bool bprintedVars = false;
+        svarNamesA.ForEach([&](const BSFixedString &asVarName) -> BSContainer::ForEachResult {
+            if (!bfilteringForVariables || WildCard::Match(asVarName, asVarMatchPattern, 0)) {
+                printVarHeader();
+                printLocalHeader();
+                bprintedVars = PrintPapyrusVariableToConsole(spobj, ptype, ptype->GetVariableIndex(asVarName), asVarName, apVM) || bprintedVars;
+            }
+            return BSContainer::Continue;
+        });
+
+        if (!bprintedVars && blocalHeaderPrinted)
+            ConsoleLog::QInstance().PrintLine("\t\tNo variables");
+
+        bprintedObject = bprintedVars || bprintedProperties;
+    }
+    return bprintedObject;
+}
+
+template <class T>
+void PrintPapyrusValues(unsigned __int64 ahObj, const BSTSmartPointer<BSScript::IVirtualMachine> &apVM,
+                        const char *asScriptAndVarMatchPattern, const T &aPrintHeader) {
+    BSFixedString sscriptMatch, svarMatch;
+    if (!BSstrempty(asScriptAndVarMatchPattern)) {
+        SplitString(asScriptAndVarMatchPattern, '.', sscriptMatch, svarMatch, false);
+        MakeSubstringMatch(sscriptMatch);
+        MakeSubstringMatch(svarMatch);
+    }
+    bool bfilteringForScript = !sscriptMatch.QEmpty();
+    bool bfilteringForVar = !svarMatch.QEmpty();
+
+    bool bprintedObjects = false;
+    bool bheaderPrinted = false;
+    auto printHeaderWrapper = [&]() {
+        if (!bheaderPrinted) {
+            bheaderPrinted = true;
+            aPrintHeader();
+        }
+    };
+
+    apVM->ForEachBoundObject(ahObj, [&](BSScript::Object *apObj) -> BSContainer::ForEachResult {
+        bool bprintVars = !bfilteringForScript;
+        if (bfilteringForScript && apObj) {
+            BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType;
+            apObj->QObjectType(pobjType);
+            if (pobjType)
+                bprintVars = WildCard::Match(pobjType->QName(), sscriptMatch, 0);
+        }
+        if (bprintVars)
+            bprintedObjects = PrintPapyrusObject(apObj, apVM, svarMatch, printHeaderWrapper) || bprintedObjects;
+        return BSContainer::Continue;
+    });
+
+    if (!bprintedObjects) {
+        printHeaderWrapper();
+        if (bfilteringForScript || bfilteringForVar)
+            ConsoleLog::QInstance().PrintLine("No matches found");
+        else
+            ConsoleLog::QInstance().PrintLine("No papyrus scripts attached");
+    }
+}
+
+PrintPapyrusObjectsOnAliasToConsole::PrintPapyrusObjectsOnAliasToConsole(const BSTSmartPointer<BSScript::IVirtualMachine> &aspVM,
+                                                                         const char *aPapyrusVarAndScriptName)
+    : CallerHeader(nullptr), spVM(aspVM), PapyrusVarAndScriptName(aPapyrusVarAndScriptName) {}
+
+template <class T>
+PrintPapyrusObjectsOnAliasToConsole::PrintPapyrusObjectsOnAliasToConsole(const BSTSmartPointer<BSScript::IVirtualMachine> &aspVM,
+                                                                         const char *aPapyrusVarAndScriptName, T &aCallerHeader)
+    : CallerHeader(aCallerHeader), spVM(aspVM), PapyrusVarAndScriptName(aPapyrusVarAndScriptName) {}
+
+BSContainer::ForEachResult PrintPapyrusObjectsOnAliasToConsole::operator()(const BGSRefAlias &arRefAlias) {
+    TESQuest *pquest = arRefAlias.QOwningQuest();
+    BSFixedString questName("<Null quest>");
+    unsigned int questFormID = 0;
+    if (pquest) {
+        questName = BSFixedString(pquest->GetFormEditorID());
+        questFormID = pquest->GetFormID();
+    }
+
+    bool callerHeaderPrinted = false;
+    auto printHeader = [&]() {
+        if (!callerHeaderPrinted) {
+            callerHeaderPrinted = true;
+            if (CallerHeader.Functor)
+                CallerHeader.Functor();
+        }
+
+        BSStaticStringT<512> headerText;
+        headerText.SPrintF("--- Papyrus - Alias %s on Quest %s (%08X)", static_cast<const char *>(arRefAlias.QName()),
+                           static_cast<const char *>(questName), questFormID);
+        ConsoleLog::QInstance().PrintLine(headerText.QString());
+    };
+
+    unsigned __int64 objHandle = spVM->GetObjectHandlePolicy().GetHandleForObject(BGSRefAlias::uiTypeID, &arRefAlias);
+    PrintPapyrusValues(objHandle, spVM, PapyrusVarAndScriptName, printHeader);
+    return BSContainer::Continue;
+}
+
+PrintPapyrusObjectsOnMagicEffectToConsole::PrintPapyrusObjectsOnMagicEffectToConsole(const BSTSmartPointer<BSScript::IVirtualMachine> &apVM,
+                                                                                     const char *asPapyrusVarAndScriptName)
+    : pvm(apVM), sPapyrusVarAndScriptName(asPapyrusVarAndScriptName) {}
+
+BSContainer::ForEachResult PrintPapyrusObjectsOnMagicEffectToConsole::operator()(const BSTSmartPointer<ActiveEffect> &arspEffect) {
+    if (arspEffect && arspEffect->QUniqueID() != 0) {
+        auto printHeader = [&]() {
+            BSStaticStringT<512> sheaderText;
+            sheaderText.SPrintF("--- Papyrus - Active magic effect %hu", arspEffect->QUniqueID());
+            ConsoleLog::QInstance().PrintLine(sheaderText.QString());
+        };
+
+        unsigned __int64 hobjHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(ActiveEffect::uiTypeID, arspEffect.GetPtr());
+        PrintPapyrusValues(hobjHandle, pvm, sPapyrusVarAndScriptName, printHeader);
+    }
+    return BSContainer::Continue;
+}
+
+bool GetFunctionFromPapyrusObject(const BSTSmartPointer<BSScript::ObjectTypeInfo> &apObjType, const BSFixedString &asFunction,
+                                  BSTSmartPointer<BSScript::IFunction> &arpFunction) {
+    arpFunction = nullptr;
+    BSTSmartPointer<BSScript::ObjectTypeInfo> pcurType = apObjType;
+    while (pcurType != nullptr && arpFunction == nullptr) {
+        pcurType->GetStateFunction(BSScript::Constants::sEmptyStateNameC, asFunction, arpFunction, true);
+        pcurType->QParent(pcurType);
+    }
+    return arpFunction != nullptr;
+}
+
+// The value of a variable of a script of the old kind, when it is a reference or a number as abWantRef says.
+bool GetOldVariableValue(const char *asName, bool abWantRef, const Script *apScript, const ScriptLocals *apScriptLocals, float &arValue) {
+    bool success = false;
+    if (apScript && apScriptLocals) {
+        unsigned int uivarIndex = 0;
+        if (apScript->FindVariable(asName, &uivarIndex) && apScriptLocals->IsReferenceVariable(uivarIndex) == abWantRef) {
+            success = true;
+            arValue = apScriptLocals->GetVariable(uivarIndex, apScript);
+        }
+    }
+    return success;
+}
+
+bool CalculateFormFromString(const char *const apString, const Script *const apScript, const ScriptLocals *const apScriptLocals,
+                             TESForm *&arpOutForm) {
+    bool retVal = false;
+    arpOutForm = nullptr;
+    if (BSstrempty(apString) || BSstricmp(apString, "none") == 0) {
+        retVal = true;
+    } else if (BSstricmp(apString, "Player") == 0) {
+        arpOutForm = pPlayer;
+        retVal = true;
+    } else if (BSstricmp(apString, "selected") == 0) {
+        arpOutForm = Script::QScopeRef();
+        retVal = true;
+    } else {
+        arpOutForm = TESForm::GetFormByEditorID(apString);
+        if (arpOutForm)
+            retVal = true;
+    }
+
+    if (!retVal) {
+        char *pendPos = nullptr;
+        unsigned int formID = strtoul(apString, &pendPos, 16);
+        arpOutForm = TESForm::GetFormByNumericID(formID);
+        if (arpOutForm) {
+            retVal = true;
+        } else {
+            float oldScriptValue = 0.0f;
+            if (GetOldVariableValue(apString, true, apScript, apScriptLocals, oldScriptValue)) {
+                Script::GetNumericIDFromFloat(formID, oldScriptValue);
+                arpOutForm = TESForm::GetFormByNumericID(formID);
+                retVal = arpOutForm != nullptr;
+            }
+        }
+    }
+    return retVal;
+}
+
+// An alias as "quest.alias", or as "alias" of the quest that the console works on.
+bool CalculateAliasFromString(const char *const apString, const Script *const apScript, const ScriptLocals *const apScriptLocals,
+                              BGSBaseAlias *&arpOutAlias) {
+    bool success = false;
+    TESQuest *paliasQuest = Console::QScopeQuest();
+    BSFixedString questName, aliasName;
+    SplitString(apString, '.', questName, aliasName, false);
+    if (!questName.QEmpty()) {
+        TESForm *pquestForm = nullptr;
+        if (CalculateFormFromString(questName, apScript, apScriptLocals, pquestForm) && pquestForm && pquestForm->GetFormType() == QUST_ID)
+            paliasQuest = static_cast<TESQuest *>(pquestForm);
+        else
+            paliasQuest = nullptr;
+    }
+
+    if (paliasQuest) {
+        arpOutAlias = paliasQuest->GetAlias(aliasName);
+        success = arpOutAlias != nullptr;
+    }
+    return success;
+}
+
+template <class T>
+bool PapyrusFormStringToVar(const char *const apString, const Script *const apScript, const ScriptLocals *const apScriptLocals,
+                            const BSTSmartPointer<BSScript::ObjectTypeInfo> &aspTargetType, BSScript::IVirtualMachine &arVM,
+                            BSScript::Variable &arVar, const T &aErrorFunctor) {
+    bool success = false;
+    TESForm *pform = nullptr;
+    if (CalculateFormFromString(apString, apScript, apScriptLocals, pform)) {
+        const unsigned __int64 objHandle = arVM.GetObjectHandlePolicy().GetHandleForObject(TESForm::uiTypeID, pform);
+        success = GameScript::CreateVarFromValue(objHandle, aspTargetType, arVM, arVar);
+        if (!success) {
+            BSStaticStringT<256> errorBuffer;
+            errorBuffer.SPrintF("%s is not the right type", apString);
+            aErrorFunctor(errorBuffer.QString());
+        }
+    } else {
+        BSStaticStringT<256> errorBuffer;
+        errorBuffer.SPrintF("%s is not a known form", apString);
+        aErrorFunctor(errorBuffer.QString());
+    }
+    return success;
+}
+
+template <class T>
+bool PapyrusAliasStringToVar(const char *const apString, const Script *const apScript, const ScriptLocals *const apScriptLocals,
+                             const BSTSmartPointer<BSScript::ObjectTypeInfo> &aspTargetType, BSScript::IVirtualMachine &arVM,
+                             BSScript::Variable &arVar, const T &aErrorFunctor) {
+    bool success = false;
+    BGSBaseAlias *palias = nullptr;
+    if (CalculateAliasFromString(apString, apScript, apScriptLocals, palias)) {
+        const unsigned __int64 objHandle = arVM.GetObjectHandlePolicy().GetHandleForObject(BGSBaseAlias::uiTypeID, palias);
+        success = GameScript::CreateVarFromValue(objHandle, aspTargetType, arVM, arVar);
+        if (!success) {
+            BSStaticStringT<256> errorBuffer;
+            errorBuffer.SPrintF("%s is not the right type", apString);
+            aErrorFunctor(errorBuffer.QString());
+        }
+    } else {
+        BSStaticStringT<256> errorBuffer;
+        errorBuffer.SPrintF("%s is not a known alias", apString);
+        aErrorFunctor(errorBuffer.QString());
+    }
+    return success;
+}
+
+// For a parameter of the type ScriptObject, which can be anything.
+template <class T>
+bool PapyrusBaseObjStringToVar(const char *const apString, const Script *const apScript, const ScriptLocals *const apScriptLocals,
+                               const BSTSmartPointer<BSScript::ObjectTypeInfo> &aspTargetType, BSScript::IVirtualMachine &arVM,
+                               BSScript::Variable &arVar, const T &aErrorFunctor) {
+    bool success = false;
+    const BSScript::IObjectHandlePolicy &handlePolicy = arVM.GetObjectHandlePolicy();
+    unsigned __int64 objHandle = handlePolicy.EmptyHandle();
+
+    TESForm *pform = nullptr;
+    BGSBaseAlias *palias = nullptr;
+    bool validHandle = true;
+    if (CalculateFormFromString(apString, apScript, apScriptLocals, pform)) {
+        objHandle = handlePolicy.GetHandleForObject(TESForm::uiTypeID, pform);
+    } else if (CalculateAliasFromString(apString, apScript, apScriptLocals, palias)) {
+        objHandle = handlePolicy.GetHandleForObject(BGSBaseAlias::uiTypeID, palias);
+    } else {
+        validHandle = false;
+        BSStaticStringT<256> errorBuffer;
+        errorBuffer.SPrintF("%s is not a known form or alias", apString);
+        aErrorFunctor(errorBuffer.QString());
+    }
+
+    if (validHandle) {
+        success = GameScript::CreateVarFromValue(objHandle, aspTargetType, arVM, arVar);
+        if (!success) {
+            BSStaticStringT<256> errorBuffer;
+            errorBuffer.SPrintF("%s is not the right type", apString);
+            aErrorFunctor(errorBuffer.QString());
+        }
+    }
+    return success;
+}
+
+template <class T>
+bool PapyrusObjectStringToVar(const BSFixedString &aString, const Script *const apScript, const ScriptLocals *const apScriptLocals,
+                              const BSTSmartPointer<BSScript::ObjectTypeInfo> &aspTargetType, BSScript::IVirtualMachine &arVM,
+                              BSScript::Variable &arVar, const T &aErrorFunctor) {
+    static const BSFixedString sNoneValueC("none");
+
+    bool success = false;
+    if (aString.QEmpty() || aString == sNoneValueC) {
+        arVar = BSScript::Variable(BSScript::TypeInfo(aspTargetType, false));
+        success = true;
+    } else {
+        enum BaseType {
+            Unknown,
+            BaseObject,
+            Form,
+            Alias,
+        };
+
+        BaseType baseParamType = aspTargetType->QName() == BSScript::Constants::sBaseObjectNameC ? BaseObject : Unknown;
+        if (baseParamType == Unknown) {
+            BSTSmartPointer<BSScript::ObjectTypeInfo> spaliasType;
+            arVM.GetScriptObjectType(BGSBaseAlias::uiTypeID, spaliasType);
+            BSTSmartPointer<BSScript::ObjectTypeInfo> spformType;
+            arVM.GetScriptObjectType(TESForm::uiTypeID, spformType);
+
+            BSTSmartPointer<BSScript::ObjectTypeInfo> spcoreType = aspTargetType;
+            while (baseParamType == Unknown && spcoreType) {
+                if (spcoreType == spaliasType)
+                    baseParamType = Alias;
+                else if (spcoreType == spformType)
+                    baseParamType = Form;
+                else
+                    spcoreType->QParent(spcoreType);
+            }
+        }
+
+        switch (baseParamType) {
+        case BaseObject:
+            success = PapyrusBaseObjStringToVar(aString, apScript, apScriptLocals, aspTargetType, arVM, arVar, aErrorFunctor);
+            break;
+        case Form:
+            success = PapyrusFormStringToVar(aString, apScript, apScriptLocals, aspTargetType, arVM, arVar, aErrorFunctor);
+            break;
+        case Alias:
+            success = PapyrusAliasStringToVar(aString, apScript, apScriptLocals, aspTargetType, arVM, arVar, aErrorFunctor);
+            break;
+        default:
+            aErrorFunctor("unsupported object type");
+            break;
+        }
+    }
+    return success;
+}
+
+template <class T>
+bool PapyrusStringToVar(const BSFixedString &aString, const Script *const apScript, const ScriptLocals *const apScriptLocals,
+                        const BSScript::TypeInfo &aTargetType, BSScript::IVirtualMachine &arVM, BSScript::Variable &arVar,
+                        const T &aErrorFunctor) {
+    bool success = true;
+    switch (aTargetType.GetRawType()) {
+    case BSScript::TypeInfo::OBJECT: {
+        BSTSmartPointer<BSScript::ObjectTypeInfo> spobjType(aTargetType.GetObjectTypeInfo());
+        return PapyrusObjectStringToVar(aString, apScript, apScriptLocals, spobjType, arVM, arVar, aErrorFunctor);
+    }
+    case BSScript::TypeInfo::STRING:
+        arVar = BSScript::TypeTraits<const BSFixedString &>::CreateVarFromValue(aString, arVM);
+        break;
+    case BSScript::TypeInfo::INT: {
+        float oldScriptValue = 0.0f;
+        if (GetOldVariableValue(aString, false, apScript, apScriptLocals, oldScriptValue))
+            arVar = BSScript::TypeTraits<int>::CreateVarFromValue(static_cast<int>(oldScriptValue), arVM);
+        else
+            arVar = BSScript::TypeTraits<int>::CreateVarFromValue(atoi(aString), arVM);
+        break;
+    }
+    case BSScript::TypeInfo::FLOAT: {
+        float oldScriptValue = 0.0f;
+        if (GetOldVariableValue(aString, false, apScript, apScriptLocals, oldScriptValue))
+            arVar = BSScript::TypeTraits<float>::CreateVarFromValue(oldScriptValue, arVM);
+        else
+            arVar = BSScript::TypeTraits<float>::CreateVarFromValue(static_cast<float>(atof(aString)), arVM);
+        break;
+    }
+    case BSScript::TypeInfo::BOOL: {
+        float oldScriptValue = 0.0f;
+        if (GetOldVariableValue(aString, false, apScript, apScriptLocals, oldScriptValue)) {
+            arVar = BSScript::TypeTraits<bool>::CreateVarFromValue(oldScriptValue != 0.0f, arVM);
+        } else {
+            bool value = true;
+            if (BSstricmp(aString, "false") == 0 || BSstrcmp(aString, "0") == 0 || aString.QEmpty())
+                value = false;
+            arVar = BSScript::TypeTraits<bool>::CreateVarFromValue(value, arVM);
+        }
+        break;
+    }
+    default:
+        success = false;
+        aErrorFunctor("unknown or unsupported type");
+        break;
+    }
+    return success;
+}
+
+// The function of "script.function" or "function": a global one without an object, otherwise one of the scripts on the object.
+bool PapyrusStringToFunction(const unsigned __int64 aTargetCObj, const char *const apScriptAndFunctionName, BSScript::IVirtualMachine &arVM,
+                             BSTSmartPointer<BSScript::Object> &arspObject, BSTSmartPointer<BSScript::IFunction> &arspFunction) {
+    bool success = false;
+    BSFixedString scriptName, functionName;
+    SplitString(apScriptAndFunctionName, '.', scriptName, functionName, false);
+
+    if (aTargetCObj == arVM.GetObjectHandlePolicy().EmptyHandle()) {
+        if (scriptName.QEmpty()) {
+            ConsoleLog::QInstance().PrintLine(
+                "Global function call must have a script name in front of it using \"script.function\" syntax");
+        } else {
+            BSTSmartPointer<BSScript::ObjectTypeInfo> sptype;
+            if (arVM.GetScriptObjectType(scriptName, sptype) && sptype) {
+                success = sptype->GetStaticFunction(functionName, arspFunction, true) && arspFunction;
+                if (!success)
+                    ConsoleLog::QInstance().PrintLine("Script %s does not contain a global function %s ",
+                                                      static_cast<const char *>(scriptName), static_cast<const char *>(functionName));
+            } else {
+                ConsoleLog::QInstance().PrintLine("Unknown script %s", static_cast<const char *>(scriptName));
+            }
+        }
+    } else if (scriptName.QEmpty()) {
+        bool foundMultiple = false;
+        arVM.ForEachBoundObject(aTargetCObj, [&](BSScript::Object *apObj) -> BSContainer::ForEachResult {
+            if (apObj) {
+                BSTSmartPointer<BSScript::ObjectTypeInfo> sptype;
+                BSTSmartPointer<BSScript::IFunction> spfoundFunction;
+                apObj->QObjectType(sptype);
+                if (GetFunctionFromPapyrusObject(sptype, functionName, spfoundFunction) && spfoundFunction) {
+                    if (arspFunction) {
+                        foundMultiple = true;
+                    } else {
+                        arspObject = BSTSmartPointer<BSScript::Object>(apObj);
+                        arspFunction = spfoundFunction;
+                    }
+                }
+            }
+            return foundMultiple ? BSContainer::Stop : BSContainer::Continue;
+        });
+
+        if (foundMultiple)
+            ConsoleLog::QInstance().PrintLine(
+                "Found multiple scripts containing function %s, please disambiguate using \"script.function\" syntax",
+                static_cast<const char *>(functionName));
+        else if (!arspObject)
+            ConsoleLog::QInstance().PrintLine("No script attached to object contains a function %s",
+                                              static_cast<const char *>(functionName));
+        else
+            success = true;
+    } else if (arVM.FindBoundObject(aTargetCObj, scriptName, true, arspObject, false) && arspObject) {
+        BSTSmartPointer<BSScript::ObjectTypeInfo> ptype;
+        arspObject->QObjectType(ptype);
+        success = GetFunctionFromPapyrusObject(ptype, functionName, arspFunction) && arspFunction;
+        if (!success)
+            ConsoleLog::QInstance().PrintLine("Function %s not found on script %s attached to object",
+                                              static_cast<const char *>(functionName), static_cast<const char *>(scriptName));
+    } else {
+        ConsoleLog::QInstance().PrintLine("No script named %s is attached to the object", static_cast<const char *>(scriptName));
+    }
+    return success;
+}
+
+bool DispatchPapyrusFunction(const unsigned __int64 aTargetCObj, const char *const apScriptAndFunctionName,
+                             const BSScrapArray<BSFixedString> &aParameters, const Script *const apScript,
+                             const ScriptLocals *const apScriptLocals) {
+    bool success = false;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
+    QGlobalScriptVM(spVM);
+
+    BSTSmartPointer<BSScript::Object> spobject;
+    BSTSmartPointer<BSScript::IFunction> spfunction;
+    if (PapyrusStringToFunction(aTargetCObj, apScriptAndFunctionName, *spVM, spobject, spfunction)) {
+        const unsigned int funcParamCount = spfunction->GetParamCount();
+        success = true;
+        BSScrapArray<BSScript::Variable> parameters(funcParamCount, funcParamCount);
+        for (unsigned int curParam = 0; curParam < funcParamCount; ++curParam) {
+            BSFixedString curParamString;
+            if (curParam < aParameters.QSize())
+                curParamString = aParameters[curParam];
+
+            BSFixedString paramName;
+            BSScript::TypeInfo paramType;
+            spfunction->GetParam(curParam, paramName, paramType);
+
+            BSScript::Variable curVar;
+            success = PapyrusStringToVar(curParamString, apScript, apScriptLocals, paramType, *spVM, curVar, [&](const char *aMessage) {
+                ConsoleLog::QInstance().PrintLine("Function %s parameter %u failed conversion - %s",
+                                                  static_cast<const char *>(spfunction->GetName()), curParam + 1, aMessage);
+            });
+            if (success)
+                parameters[curParam] = curVar;
+        }
+
+        if (success) {
+            const auto argFunctor = [&](BSScrapArray<BSScript::Variable> &arParameters) -> bool {
+                AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 1633);
+                parameters.CopyTo(arParameters);
+                return true;
+            };
+
+            bool callSuccess;
+            if (spobject == nullptr)
+                callSuccess = spVM->DispatchStaticCall(spfunction->GetObjectTypeName(), spfunction->GetName(), argFunctor,
+                                                       BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+            else
+                callSuccess = spVM->DispatchMethodCall(spobject, spfunction->GetName(), argFunctor,
+                                                       BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+            if (!callSuccess)
+                ConsoleLog::QInstance().PrintLine("Failed calling function %s for unknown reasons",
+                                                  static_cast<const char *>(spfunction->GetName()));
+        }
+    }
+    return success;
+}
+
+unsigned __int64 OutputInfoStream::DoRead(void *, unsigned __int64) {
+    return 0;
+}
 
 const char *OutputInfoStream::PrefixName(const char *apName) {
     return apName;
 }
 
-ShowGlobalHelp::ShowGlobalHelp(char *apHelpSearchString) : pHelpSearchString(apHelpSearchString) {}
+OutputInfoStream::OutputInfoStream(const char *apFileName)
+    : File(apFileName, BSSystemFile::AM_RDWR, BSSystemFile::OM_CREAT, false, 0, false), uiPos(0) {}
+
+OutputInfoStream::~OutputInfoStream() {
+    FlushBuffer();
+}
+
+OutputInfoStream::operator bool() const {
+    return File.QLastError() == BSSystemFile::EC_NONE;
+}
+
+void OutputInfoStream::Seek(__int64 aiOffset) {
+    unsigned __int64 uiPosition;
+    File.Seek(aiOffset, BSSystemFile::SM_CUR, uiPosition);
+}
+
+unsigned __int64 OutputInfoStream::DoWrite(const void *apBuffer, unsigned __int64 auiBytes) {
+    const char *psource = static_cast<const char *>(apBuffer);
+    char *pdest = cBuffer + uiPos;
+    unsigned __int64 uiwritten = 0;
+    while (auiBytes--) {
+        if (uiPos == sizeof(cBuffer))
+            FlushBuffer();
+
+        *pdest++ = psource[uiwritten];
+        ++uiwritten;
+        ++uiPos;
+    }
+    return uiwritten;
+}
+
+void OutputInfoStream::FlushBuffer() {
+    if (uiPos) {
+        unsigned __int64 uiwritten = 0;
+        File.Write(cBuffer, uiPos, uiwritten);
+        uiPos = 0;
+    }
+}
 
 }  // namespace
+
+bool Script::ShowFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+    float fValue = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fValue))
+        return false;
+
+    ConsoleLog::QInstance().PrintLine("Value = %0.4f", fValue);
+    return true;
+}
+
+bool Script::ShowVarsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    char spapyrusVarAndScriptName[512] = {0};
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
+                         spapyrusVarAndScriptName))
+        return false;
+
+    if (apRefObject) {
+#ifdef BETAVERSION
+        if (spapyrusVarAndScriptName[0] == '\0') {
+            const char *pcomments = apRefObject->GetComments();
+            if (!BSstrempty(pcomments)) {
+                ConsoleLog::QInstance().PrintLine("--- Comments ---------------------------------");
+                ConsoleLog::QInstance().PrintLine(pcomments);
+            }
+        }
+#endif
+
+        auto printHeader = []() {
+            ConsoleLog::QInstance().PrintLine("--- Papyrus ---------------------------------");
+        };
+
+        BSTSmartPointer<BSScript::IVirtualMachine> pvm;
+        QGlobalScriptVM(pvm);
+
+        unsigned __int64 hobjHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(apRefObject->GetFormType(), apRefObject);
+        PrintPapyrusValues(hobjHandle, pvm, spapyrusVarAndScriptName, printHeader);
+
+        PrintPapyrusObjectsOnAliasToConsole kaliasFunctor(pvm, spapyrusVarAndScriptName);
+        apRefObject->ForEachAlias(kaliasFunctor);
+
+        Actor *pactor = apRefObject->IsActor();
+        if (pactor) {
+            PrintPapyrusObjectsOnMagicEffectToConsole kmagicEffectsFunctor(pvm, spapyrusVarAndScriptName);
+            pactor->ForEachActiveEffect(kmagicEffectsFunctor);
+        }
+    }
+    return true;
+}
+
+bool Script::ShowInventoryVarsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &aReturnValue,
+                                       unsigned int &aOffset) {
+    char papyrusVarAndScriptName[512] = {0};
+    if (apRefObject && ParseParameters(apParameters, apCompiledParams, aOffset, apRefObject, apContainer, apScript, apScriptLocals,
+                                       papyrusVarAndScriptName)) {
+        BSTSmartPointer<BSScript::IVirtualMachine> spvm;
+        QGlobalScriptVM(spvm);
+        GameScript::HandlePolicy &rhandlePolicy = GameVM::QInstance().QHandlePolicy();
+
+        apRefObject->ForEachInventoryItem([&](const BGSInventoryItem &arItem) -> BSContainer::ForEachResult {
+            TESBoundObject *pbaseObject = arItem.QObject();
+            if (pbaseObject) {
+                arItem.ForEachStack([&](const BGSInventoryItem::Stack &arStack) -> BSContainer::ForEachResult {
+                    bool headerPrinted = false;
+
+                    const auto printItemHeader = [&]() {
+                        if (!headerPrinted) {
+                            headerPrinted = true;
+                            ConsoleLog::QInstance().PrintLine("%u - %s (%08X)", arStack.QCount(),
+                                                              pbaseObject->GetFormEditorIDLength() ? pbaseObject->GetFormEditorID()
+                                                                                                   : TESFullName::GetFullName(pbaseObject),
+                                                              pbaseObject->GetFormID());
+                        }
+                    };
+
+                    unsigned short uniqueID = 0;
+                    unsigned int baseID = 0;
+                    arStack.QExtra().GetUniqueID(uniqueID, baseID);
+                    if (uniqueID != 0) {
+                        unsigned __int64 objHandle = rhandlePolicy.GetHandleForInventoryID(uniqueID, baseID);
+                        PrintPapyrusValues(objHandle, spvm, papyrusVarAndScriptName, [&]() {
+                            printItemHeader();
+                            ConsoleLog::QInstance().PrintLine("--- Papyrus ---------------------------------");
+                        });
+                    }
+
+                    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sporiginalRef(
+                        arStack.QExtra().GetOriginalReferenceHandle());
+                    if (sporiginalRef && sporiginalRef->HasAlias()) {
+                        PrintPapyrusObjectsOnAliasToConsole aliasFunctor(spvm, papyrusVarAndScriptName, printItemHeader);
+                        sporiginalRef->ForEachAlias(aliasFunctor);
+                    }
+                    return BSContainer::Continue;
+                });
+            }
+            return BSContainer::Continue;
+        });
+    }
+    return true;
+}
+
+namespace {
+
+SetPapyrusVarFunctor::SetPapyrusVarFunctor(const BSTSmartPointer<BSScript::IVirtualMachine> &apVM, char *apName, const char *apValue)
+    : pvm(apVM), pValue(apValue) {
+    if (apName) {
+        // The names of variables in old scripts end with _var.
+        char *pundervar = strstr(apName, "_var");
+        if (pundervar)
+            *pundervar = '\0';
+    }
+    strVar = BSFixedString(apName);
+}
+
+BSContainer::ForEachResult SetPapyrusVarFunctor::operator()(BSScript::Object *apObj) const {
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
+    BSTSmartPointer<BSScript::Object> pCurrentObj(apObj);
+    BSTSmartPointer<BSScript::ObjectTypeInfo> ptype;
+    apObj->QObjectType(ptype);
+    if (ptype && ptype->HasProperty(strVar, true)) {
+        BSScript::PropertyTypeInfo proptypeinfo = ptype->GetProperty(strVar, true);
+        switch (proptypeinfo.QType().GetRawType()) {
+        case BSScript::TypeInfo::BOOL:
+            pvm->SetPropertyValue(pCurrentObj, strVar, BSScript::TypeTraits<bool>::CreateVarFromValue(BSstricmp("false", pValue) != 0, *pvm),
+                                  BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+            break;
+        case BSScript::TypeInfo::FLOAT:
+            pvm->SetPropertyValue(pCurrentObj, strVar,
+                                  BSScript::TypeTraits<float>::CreateVarFromValue(static_cast<float>(atof(pValue)), *pvm),
+                                  BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+            break;
+        case BSScript::TypeInfo::INT:
+            pvm->SetPropertyValue(pCurrentObj, strVar, BSScript::TypeTraits<int>::CreateVarFromValue(atoi(pValue), *pvm),
+                                  BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+            break;
+        case BSScript::TypeInfo::STRING:
+            pvm->SetPropertyValue(pCurrentObj, strVar, BSScript::TypeTraits<BSFixedString>::CreateVarFromValue(BSFixedString(pValue), *pvm),
+                                  BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+            break;
+        }
+        econtinue = BSContainer::Stop;
+    }
+    return econtinue;
+}
+
+}  // namespace
+
+bool Script::SetPapyrusVariable(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    bool bresult = true;
+    if (apRefObject) {
+        char pvarnameA[512] = {0};
+        char pvarvalueA[512] = {0};
+        bresult = ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pvarnameA,
+                                  pvarvalueA);
+        if (bresult && !BSstrempty(pvarnameA) && !BSstrempty(pvarvalueA)) {
+            BSTSmartPointer<BSScript::IVirtualMachine> pvm;
+            QGlobalScriptVM(pvm);
+
+            unsigned __int64 hobjHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(apRefObject->GetFormType(), apRefObject);
+            SetPapyrusVarFunctor kfunctor(pvm, pvarnameA, pvarvalueA);
+            pvm->ForEachBoundObject(hobjHandle, kfunctor);
+        }
+    }
+    return bresult;
+}
+
+bool Script::SetPapyrusQuestVariable(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    TESQuest *pquest = nullptr;
+    char pvarnameA[512] = {0};
+    char pvarvalueA[512] = {0};
+    bool bresult = ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pquest,
+                                   pvarnameA, pvarvalueA);
+    if (bresult && pquest && !BSstrempty(pvarnameA) && !BSstrempty(pvarvalueA)) {
+        BSTSmartPointer<BSScript::IVirtualMachine> pvm;
+        QGlobalScriptVM(pvm);
+
+        unsigned __int64 hobjHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(pquest->GetFormType(), pquest);
+        SetPapyrusVarFunctor kfunctor(pvm, pvarnameA, pvarvalueA);
+        pvm->ForEachBoundObject(hobjHandle, kfunctor);
+    }
+    return bresult;
+}
+
+namespace {
+
+BSContainer::ForEachResult ShowGlobalVarsFunctor(TESForm *apForm) {
+    if (apForm) {
+        TESGlobal *pglobal = static_cast<TESGlobal *>(apForm);
+        ConsoleLog::QInstance().PrintLine("%s = %0.4f", pglobal->GetFormEditorID(), pglobal->GetValue());
+    }
+    return BSContainer::Continue;
+}
+
+}  // namespace
+
+bool Script::ShowGlobalVarsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    ConsoleLog::QInstance().PrintLine("--- Global Variables -----------------------------");
+    TESDataHandler::QInstance().ForEachFormOfType(GLOB_ID, ShowGlobalVarsFunctor);
+    return true;
+}
+
+bool Script::ShowQuestVarsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    TESQuest *pQuest = nullptr;
+    char spapyrusVarAndScriptName[512] = {0};
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pQuest,
+                         spapyrusVarAndScriptName))
+        return false;
+
+    if (pQuest) {
+        bool bfilteringForPapyrusVariable = !BSstrempty(spapyrusVarAndScriptName);
+
+        auto printHeader = []() {
+            ConsoleLog::QInstance().PrintLine("--- Papyrus ---------------------------------");
+        };
+
+        BSTSmartPointer<BSScript::IVirtualMachine> pvm;
+        QGlobalScriptVM(pvm);
+
+        unsigned __int64 hobjHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(pQuest->GetFormType(), pQuest);
+        PrintPapyrusValues(hobjHandle, pvm, spapyrusVarAndScriptName, printHeader);
+
+        if (!bfilteringForPapyrusVariable) {
+            pQuest->OutputAliases();
+
+            const char *pstatetext = "Stopped";
+            if (pQuest->QWaitingOnStage())
+                pstatetext = "Waiting For Stage";
+            else if (pQuest->QWaitingOnPromote())
+                pstatetext = "Waiting For Promotion";
+            else if (pQuest->QRunning())
+                pstatetext = "Running";
+            else if (pQuest->QEnabled())
+                pstatetext = "Enabled (but not running or waiting)";
+
+            ConsoleLog::QInstance().PrintLine("--- Quest state -----------------------------");
+            ConsoleLog::QInstance().PrintLine("Enabled?\t\t\t%s%s", pQuest->QEnabled() ? "Yes" : "No",
+                                              pQuest->QWantDormant() ? " (Dormant)" : "");
+            ConsoleLog::QInstance().PrintLine("State:\t\t\t%s", pstatetext);
+            ConsoleLog::QInstance().PrintLine("Current stage:\t%u", pQuest->GetCurrentStage());
+            ConsoleLog::QInstance().PrintLine("Priority:\t\t%u", pQuest->GetPriority());
+        }
+    }
+    return true;
+}
+
+bool Script::TriggerPipboyEffect(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    char input[512], param0[512], param1[512], param2[512];
+    input[0] = param0[0] = param1[0] = param2[0] = '\0';
+
+    if (apParameters && !ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
+                                         input, param0, param1, param2))
+        return false;
+
+    BSFixedString strparam0(param0);
+
+    if (strcmp(input, "burst") == 0) {
+        PipboyManager::QInstance().TriggerLargeBurst();
+    } else if (strcmp(input, "smallburst") == 0) {
+        PipboyManager::QInstance().TriggerSmallBurst();
+    } else if (strcmp(input, "vscan") == 0) {
+        PipboyManager::QInstance().TriggerVScan();
+    } else if (strcmp(input, "shudder") == 0) {
+        PipboyManager::QInstance().TriggerShudder();
+    } else if (strcmp(input, "vhold") == 0) {
+        PipboyManager::QInstance().TriggerVHold();
+    } else if (strcmp(input, "flicker") == 0) {
+        PipboyManager::QInstance().TriggerFlicker();
+    } else if (strcmp(input, "fx") == 0) {
+        bPipboyDisableFX = !bPipboyDisableFX.Bool();
+    } else if (strcmp(input, "preaa") == 0) {
+        Interface3D::Renderer::Debug_EnablePreAA(!Interface3D::Renderer::Debug_QEnablePreAA());
+    } else if (strcmp(input, "postaa") == 0) {
+        Interface3D::Renderer::Debug_EnablePostAA(!Interface3D::Renderer::Debug_QEnablePostAA());
+    } else if (strcmp(input, "debug") == 0) {
+        if (strcmp(param0, "small") == 0)
+            Interface3D::Renderer::Offscreen_SetDebugMode(true, true, atoi(param1) ? atoi(param1) : 61);
+        else
+            Interface3D::Renderer::Offscreen_SetDebugMode(!Interface3D::Renderer::Offscreen_QDebugMode(), false,
+                                                          atoi(param0) ? atoi(param0) : 61);
+    } else if (strcmp(input, "list") == 0) {
+        ConsoleLog::QInstance().PrintLine("Interface3D Renderers:");
+        Interface3D::EnumerateRenderers([](Interface3D::Renderer *apR) {
+            ConsoleLog::QInstance().PrintLine("   %s %s", static_cast<const char *>(apR->QName()), apR->QEnabled() ? ": ENABLED" : "");
+        }, false);
+    } else if (strcmp(input, "enableall") == 0) {
+        Interface3D::Renderer::DisableAll(false);
+    } else if (strcmp(input, "disableall") == 0) {
+        Interface3D::Renderer::DisableAll(true);
+    } else if (strcmp(input, "dumphud") == 0) {
+        BSGraphics::gRenderTargetManager.SaveRenderTargetToFile(62, "hud_target.tga", BSGraphics::TEXTURE_FILE_FORMAT_TGA, true);
+    } else if (strcmp(input, "disable") == 0) {
+        Interface3D::Renderer *pr = Interface3D::Renderer::GetByName(strparam0);
+        if (pr)
+            pr->Disable();
+    } else if (strcmp(input, "switch") == 0) {
+        Interface3D::Renderer *pr = Interface3D::Renderer::GetByName(strparam0);
+        if (pr) {
+            pr->MainScreen_SetPostAA(!pr->Debug_QPostAA());
+            ConsoleLog::QInstance().PrintLine("%s is now rendering %s.", static_cast<const char *>(pr->QName()),
+                                              pr->Debug_QPostAA() ? "after AA" : "before AA");
+        } else {
+            ConsoleLog::QInstance().PrintLine("usage: pip switch <renderername>");
+        }
+    } else if (strcmp(input, "enable") == 0) {
+        Interface3D::Renderer *pr = Interface3D::Renderer::GetByName(strparam0);
+        if (pr)
+            pr->Enable(false);
+    } else if (strcmp(input, "hl") == 0) {
+        Interface3D::Renderer *pr = Interface3D::Renderer::GetByName(InterfaceStrings::QExamineMenuItem3D());
+        if (pr)
+            pr->Debug_HighlightFirstObjectInOffscreen3D();
+        else
+            ConsoleLog::QInstance().PrintLine("couldn't find renderer");
+    } else if (strcmp(input, "testlight") == 0) {
+        Interface3D::Renderer *pr = Interface3D::Renderer::GetByName(InterfaceStrings::QBookMenu());
+        NiPoint3 pos(static_cast<float>(atof(param0)), static_cast<float>(atof(param1)), static_cast<float>(atof(param2)));
+        pr->MainScreen_ClearLights();
+        pr->MainScreen_AddPointLight(pos, NiColor(1.0f, 1.0f, 1.0f), 650.0f, 4.0f);
+#ifdef BETAVERSION
+    } else if (strcmp(input, "swap") == 0) {
+        Interface3D::Renderer *pr = Interface3D::Renderer::GetByName(strparam0);
+        BSFixedString strparam1(param1);
+        if (pr)
+            Interface3D::Renderer::Debug_SwapOrder(strparam0, strparam1);
+#endif
+    } else {
+        ConsoleLog::QInstance().PrintLine("Unknown pipboy command.");
+    }
+
+    return true;
+}
+
+namespace {
+
+ShowGlobalHelp::ShowGlobalHelp(char *apHelpSearchString) : pHelpSearchString(apHelpSearchString) {}
+
+BSContainer::ForEachResult ShowGlobalHelp::operator()(TESForm *apForm) {
+    if (pHelpSearchString) {
+        TESGlobal *pglobal = static_cast<TESGlobal *>(apForm);
+        if (BSstristr(pglobal->GetFormEditorID(), pHelpSearchString))
+            ConsoleLog::QInstance().PrintLine("%s = %0.2f", pglobal->GetFormEditorID(), pglobal->GetValue());
+    }
+    return BSContainer::Continue;
+}
+
+}  // namespace
+
+bool Script::HelpFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+    char helpSearchString[512];
+    helpSearchString[0] = '\0';
+    char formTypeString[512];
+    formTypeString[0] = '\0';
+    unsigned int ifilter;
+    ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, helpSearchString,
+                    &ifilter, formTypeString);
+
+    if (ifilter == 0 || ifilter == 1) {
+        ConsoleLog::QInstance().PrintLine("----CONSOLE COMMANDS--------------------");
+        for (unsigned int i = 0; i < CONSOLE_COUNT; ++i) {
+            if (helpSearchString[0] == '\0' || BSstristr(scriptConsole[i].pHelpString, helpSearchString) ||
+                BSstristr(scriptConsole[i].pFunctionName, helpSearchString) || BSstristr(scriptConsole[i].pShortName, helpSearchString)) {
+                if (scriptConsole[i].pHelpString && BSstrlen(scriptConsole[i].pHelpString) > 0) {
+                    if (scriptConsole[i].pShortName && BSstrlen(scriptConsole[i].pShortName) > 0)
+                        ConsoleLog::QInstance().PrintLine("%s (%s) -> %s", scriptConsole[i].pFunctionName, scriptConsole[i].pShortName,
+                                                          scriptConsole[i].pHelpString);
+                    else
+                        ConsoleLog::QInstance().PrintLine("%s -> %s", scriptConsole[i].pFunctionName, scriptConsole[i].pHelpString);
+                } else if (scriptConsole[i].pShortName && BSstrlen(scriptConsole[i].pShortName) > 0) {
+                    ConsoleLog::QInstance().PrintLine("%s (%s)", scriptConsole[i].pFunctionName, scriptConsole[i].pShortName);
+                } else {
+                    ConsoleLog::QInstance().PrintLine("%s", scriptConsole[i].pFunctionName);
+                }
+            }
+        }
+
+        ConsoleLog::QInstance().PrintLine("----SCRIPT FUNCTIONS--------------------");
+        for (unsigned int i = 0; i < FUNCTION_COUNT; ++i) {
+            if (helpSearchString[0] == '\0' || BSstristr(scriptFunctions[i].pHelpString, helpSearchString) ||
+                BSstristr(scriptFunctions[i].pFunctionName, helpSearchString) ||
+                BSstristr(scriptFunctions[i].pShortName, helpSearchString)) {
+                if (scriptFunctions[i].pHelpString && BSstrlen(scriptFunctions[i].pHelpString) > 0) {
+                    if (scriptFunctions[i].pShortName && BSstrlen(scriptFunctions[i].pShortName) > 0)
+                        ConsoleLog::QInstance().PrintLine("%s (%s) -> %s", scriptFunctions[i].pFunctionName, scriptFunctions[i].pShortName,
+                                                          scriptFunctions[i].pHelpString);
+                    else
+                        ConsoleLog::QInstance().PrintLine("%s -> %s", scriptFunctions[i].pFunctionName, scriptFunctions[i].pHelpString);
+                } else if (scriptFunctions[i].pShortName && BSstrlen(scriptFunctions[i].pShortName) > 0) {
+                    ConsoleLog::QInstance().PrintLine("%s (%s)", scriptFunctions[i].pFunctionName, scriptFunctions[i].pShortName);
+                } else {
+                    ConsoleLog::QInstance().PrintLine("%s", scriptFunctions[i].pFunctionName);
+                }
+            }
+        }
+    }
+
+    if (helpSearchString[0] != '\0') {
+#ifdef BETAVERSION
+        if (ifilter == 0 || ifilter == 2) {
+            ConsoleLog::QInstance().PrintLine("----GAME SETTINGS--------------------");
+            BSTArray<BSString> gsArray;
+            SettingT<GameSettingCollection>::QCollection().GetViewerStrings(gsArray);
+            for (unsigned int i = 0; i < gsArray.QSize(); ++i) {
+                const char *pdesc = gsArray.GetAt(i).QString();
+                if (i > 0 && BSstristr(pdesc, helpSearchString))
+                    ConsoleLog::QInstance().PrintLine("%s", pdesc);
+            }
+
+            ConsoleLog::QInstance().PrintLine("----INI SETTINGS--------------------");
+            BSTArray<BSString> iniArray;
+            SettingT<INISettingCollection>::QCollection().GetViewerStrings(iniArray);
+            for (unsigned int i = 0; i < iniArray.QSize(); ++i) {
+                const char *pdesc = iniArray.GetAt(i).QString();
+                if (i > 0 && BSstristr(pdesc, helpSearchString))
+                    ConsoleLog::QInstance().PrintLine("%s", pdesc);
+            }
+        }
+#else
+        ConsoleLog::QInstance().PrintLine("----VIEWER STRINGS NOT AVAILABLE--------");
+#endif
+
+        if (ifilter == 0 || ifilter == 3) {
+            ConsoleLog::QInstance().PrintLine("----GLOBAL VARIABLES--------------------");
+            ShowGlobalHelp functor(helpSearchString);
+            TESDataHandler::QInstance().ForEachFormOfType(GLOB_ID, functor);
+        }
+
+        if (ifilter == 0 || ifilter == 4) {
+            ConsoleLog::QInstance().PrintLine("----OTHER FORMS--------------------");
+            BSTHashMap<unsigned int, TESForm *>::Iterator formiter = TESForm::pAllForms->Begin();
+            BSTHashMap<unsigned int, TESForm *>::Iterator formend = TESForm::pAllForms->End();
+
+            unsigned int uiformID = 0;
+            TESForm *pform = nullptr;
+            ENUM_FORM_ID eformTypeMatch = NO_FORM;
+            if (formTypeString[0] != '\0')
+                eformTypeMatch = TESForm::GetFormTypeFromString(formTypeString);
+
+            BSTArray<TESForm *> matchesA;
+            while (formiter != formend) {
+                TESForm::pAllForms->GetAt(formiter, uiformID, pform);
+                ++formiter;
+                // The names of exterior cells are not in memory: they are looked up in the files below.
+                if (pform && pform->GetFormType() != GLOB_ID &&
+                    (pform->GetFormType() != CELL_ID || static_cast<TESObjectCELL *>(pform)->GetInterior()) &&
+                    (eformTypeMatch == NO_FORM || eformTypeMatch == pform->GetFormType())) {
+                    const char *pcheckstring = pform->GetFormEditorID();
+                    if (BSstrempty(pcheckstring))
+                        pcheckstring = TESFullName::GetFullName(pform);
+                    if (!BSstrempty(pcheckstring) && BSstristr(pcheckstring, helpSearchString))
+                        matchesA.Add(pform);
+                }
+            }
+
+            QuickSort(matchesA, TESForm::FormSortFunc());
+            for (unsigned int i = 0; i < matchesA.QSize(); ++i) {
+                TESForm *pmatch = matchesA[i];
+                ConsoleLog::QInstance().PrintLine("%s: %s (%08X) '%s'", pmatch->GetFormTypeString(), pmatch->GetFormEditorID(),
+                                                  pmatch->GetFormID(), TESFullName::GetFullName(pmatch));
+            }
+
+            bool bheaderShown = false;
+            if (eformTypeMatch == NO_FORM || eformTypeMatch == CELL_ID) {
+                std::function<void __cdecl(const char *, const char *)> fn = [&](const char *apEditorID, const char *apName) {
+                    if (apEditorID && BSstristr(apEditorID, helpSearchString)) {
+                        if (!bheaderShown) {
+                            ConsoleLog::QInstance().PrintLine("----EXTERIOR CELLS--------------------");
+                            bheaderShown = true;
+                        }
+
+                        if (apName)
+                            ConsoleLog::QInstance().PrintLine("%s CELL: %s'", apName, apEditorID);
+                        else
+                            ConsoleLog::QInstance().PrintLine("CELL: %s'", apEditorID);
+                    }
+                };
+                TESDataHandler::QInstance().RunCellEditorIDLookUp(fn, helpSearchString[0] != '\0');
+            }
+        }
+
+        ConsoleLog::QInstance().PrintLine("usage: help <matchstring> <filter> <form type>");
+        ConsoleLog::QInstance().PrintLine("filters: 0-all 1-functions, 2-settings, 3-globals, 4-other forms");
+        ConsoleLog::QInstance().PrintLine("form type is 4 characters and is ignored unless the filter is 4.");
+    }
+
+    return true;
+}
+
+bool Script::PickRefByIDFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    TESObjectREFR *ppickref = nullptr;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ppickref))
+        return false;
+
+    if (!ppickref) {
+        SetScopeRef(nullptr);
+        Console::SetTargetREFR(BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle<>::hNull));
+        Console::SetTargetNonRef3D(nullptr);
+    } else {
+        switch (ppickref->GetFormType()) {
+        case REFR_ID:
+        case ACHR_ID:
+        case PMIS_ID:
+        case PARW_ID:
+        case PGRE_ID:
+        case PBEA_ID:
+        case PFLA_ID:
+        case PCON_ID:
+        case PBAR_ID:
+        case PHZD_ID: {
+            SetScopeRef(ppickref);
+            Console::SetTargetREFR(ppickref->GetHandle());
+            PutNumericIDInFloat(ppickref->GetFormID(), afReturnValue);
+
+            TESObjectCELL *pparentcell = ppickref->GetParentCell();
+            if (pparentcell && pparentcell->IsCombinedObjectRef(*ppickref)) {
+                ExtraCombinedRefs *pextra = static_cast<ExtraCombinedRefs *>(pparentcell->QExtra().GetExtraData(EXTRA_CELL_COMBINEDREFS));
+                unsigned int uikey = 0;
+                if (pextra)
+                    pextra->CombinedRefIDMap.GetAt(ppickref->GetFormID(), uikey);
+
+                if (uikey != 0) {
+                    ConsoleLog::QInstance().PrintLine("Picked Ref (%08X) is a combined object under key (%08X).", ppickref->GetFormID(),
+                                                      uikey);
+                    if (pparentcell->HasAttachedCombinedObjects()) {
+                        char pkeystring[13];
+                        BSsprintf(pkeystring, sizeof(pkeystring), "%08X_OC_", uikey);
+                        NiNode *pfound = nullptr;
+                        pparentcell->ForEachCombinedObjectRoot([&](NiPointer<NiNode> &arspNode) -> BSContainer::ForEachResult {
+                            if (BSstristr(arspNode->GetName(), pkeystring))
+                                pfound = arspNode;
+                            return pfound ? BSContainer::Stop : BSContainer::Continue;
+                        });
+                        if (pfound) {
+                            if (pfound->GetParent())
+                                pfound = pfound->GetParent();
+                            Console::SetTargetNonRef3D(pfound);
+                        }
+                    }
+                } else {
+                    ConsoleLog::QInstance().PrintLine("Picked Ref (%08X) is a combined object under key UNKNOWN.",
+                                                      ppickref->GetFormID());
+                }
+            }
+            break;
+        }
+        }
+    }
+    return true;
+}
+
+bool Script::ToggleCellNode(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    int iindex = -1;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iindex))
+        return false;
+
+    if (iindex != -1) {
+        const char *pnodename;
+        switch (iindex) {
+        case 0:
+            pnodename = "Actor";
+            break;
+        case 1:
+            pnodename = "Marker";
+            break;
+        case 2:
+            pnodename = "Land";
+            break;
+        case 3:
+            pnodename = "Static";
+            break;
+        case 4:
+            pnodename = "Dynamic";
+            break;
+        case 5:
+            pnodename = "MultiBound";
+            break;
+        case 6:
+            pnodename = "Water";
+            break;
+        default:
+            pnodename = nullptr;
+            break;
+        }
+
+        if (pnodename) {
+            bool bval = TESObjectCELL::IsNodeCulled(static_cast<TESObjectCELL::CELL_CULL_NODE>(iindex));
+            tes->ShowCellNode(iindex, bval, false);
+
+            switch (iindex) {
+            case 0:
+                // Actors are not below the node of the cell.
+                tes->ForEachLoadedReference([bval](TESObjectREFR *apRef) -> BSContainer::ForEachResult {
+                    if (apRef && apRef->IsActor() && apRef->Get3D())
+                        apRef->Get3D()->SetAppCulled(!bval);
+                    return BSContainer::Continue;
+                });
+                break;
+            case 6:
+                TESWaterSystem::QInstance().DisplayWater(bval, false, false);
+                break;
+            }
+            ConsoleLog::QInstance().PrintLine("Cell %s nodes now %s.", pnodename, bval ? "DISPLAYED" : "CULLED");
+        } else {
+            ConsoleLog::QInstance().PrintLine("Invalid node index. (0-6).");
+        }
+    }
+    return true;
+}
 
 unsigned int GetMemorySizeOfTexture(NiTexture *apTex) {
     return 0;
@@ -20,10 +1478,275 @@ unsigned int GetMemorySizeOfTexture(NiTexture *apTex) {
 
 namespace {
 
+BSContainer::ForEachResult ShowQuestTargetsFunctor::operator()(TESQuest *const &arQuest, QuestTargetArray *arpTargetList) {
+    if (arpTargetList) {
+        ConsoleLog::QInstance().PrintLine("Current quest: %s", arQuest->GetFormEditorID());
+        ConsoleLog::QInstance().PrintLine("%u current targets", arpTargetList->QSize());
+
+        int iTargetCount = 1;
+        for (TESQuestTarget *iter : *arpTargetList) {
+            iter->ForEachTargetData([&](TESQuestTarget::REF_DATA *apData) -> BSContainer::ForEachResult {
+                BSString cRefName;
+                BSString cDoorName;
+                BSPointerHandle<TESObjectREFR> horigtargref = apData->GetReference(false);
+                BSPointerHandle<TESObjectREFR> htargref = apData->GetReference(true);
+
+                if (htargref && horigtargref) {
+                    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptargref(htargref);
+                    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sporigtargref(horigtargref);
+                    if (htargref == horigtargref)
+                        cRefName.SPrintF("%s (%08X)", sporigtargref->GetFormEditorID(), sporigtargref->GetFormID());
+                    else
+                        cRefName.SPrintF("%s (%08X) (carrying %s (%08X))", sptargref->GetFormEditorID(), sptargref->GetFormID(),
+                                         sporigtargref->GetFormEditorID(), sporigtargref->GetFormID());
+                }
+
+                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptrackingRef(
+                    apData->GetTrackingRef());
+                if (sptrackingRef && sptrackingRef->GetObjectReference()->GetFormType() == DOOR_ID)
+                    cDoorName.SPrintF("%s (%08X)", sptrackingRef->GetFormEditorID(), sptrackingRef->GetFormID());
+                else if (apData->_TeleportPath.Doors.QEmpty() && apData->_TeleportPath.Spaces.QEmpty())
+                    cDoorName = "UNREACHABLE";
+                else
+                    cDoorName = "Same cell/exterior";
+
+                ConsoleLog::QInstance().PrintLine("Target %d:  Reference: %s, load door: %s", iTargetCount, cRefName.QString(),
+                                                  cDoorName.QString());
+                ++iTargetCount;
+                return BSContainer::Continue;
+            });
+        }
+    }
+    return BSContainer::Continue;
+}
+
 AddSpellFunctor::AddSpellFunctor() : uiCount(0) {}
+
+BSContainer::ForEachResult CompleteAllQuestStagesFunctor(TESForm *apForm) {
+    TESQuest *pquest = static_cast<TESQuest *>(apForm);
+    pquest->ForEachStage([pquest](TESQuestStage *apStage) -> BSContainer::ForEachResult {
+        apStage->SetDone(pquest, true);
+        return BSContainer::Continue;
+    });
+    pquest->ForEachObjective([pquest](BGSQuestObjective *apObj) -> BSContainer::ForEachResult {
+        apObj->SetState(QOS_DISPLAYED);
+        apObj->SetState(QOS_COMPLETED_DISPLAYED);
+        return BSContainer::Continue;
+    });
+    return BSContainer::Continue;
+}
 
 }  // namespace
 
-bool Script::ToggleStaticObjectTessellation(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+bool Script::DumpFormListFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    BGSListForm *plist = nullptr;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &plist))
+        return false;
+
+    if (plist) {
+        ConsoleLog::QInstance().PrintLine("FormList '%s' (%08X) contains %u forms and %u temp forms:", plist->GetFormEditorID(),
+                                          plist->GetFormID(), plist->QSizeOfArray(), plist->QScriptAddedTempFormCount());
+        plist->ForEachIDAndItemInList([](unsigned int auiID, TESForm *apForm) -> BSContainer::ForEachResult {
+            char ptemp[260];
+            memset(ptemp, 0, sizeof(ptemp));
+            if (apForm)
+                apForm->GetFormDetailedString(ptemp, sizeof(ptemp));
+            else
+                BSsprintf(ptemp, sizeof(ptemp), "<UNKNOWN TEMP FORM>");
+            ConsoleLog::QInstance().PrintLine("-(%08X) : %s", auiID, ptemp);
+            return BSContainer::Continue;
+        });
+    }
+    return true;
+}
+
+bool Script::DumpInputEnableLayers(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                   unsigned int &auiOffset) {
+    BSTObjectArena<BSInputEnableManager::ActiveDisableLayerInfo, BSTObjectArenaScrapAlloc, 32> kactiveLayers;
+    unsigned int uiforceEnabledInputUserFlags, uiforceEnabledOtherFlags;
+    BSInputEnableManager::QInstance().GetAllActiveDisables(kactiveLayers, uiforceEnabledInputUserFlags, uiforceEnabledOtherFlags);
+
+    ConsoleLog::QInstance().PrintLine("Force-enabled controls:");
+    BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> kconvertedFlags;
+    BSInputEnableManager::UserEventFlagsToStrings(uiforceEnabledInputUserFlags, true, kconvertedFlags);
+    BSInputEnableManager::OtherEventFlagsToStrings(uiforceEnabledOtherFlags, true, kconvertedFlags);
+    PrintStringArray("\t", "NONE", ", ", kconvertedFlags);
+
+    ConsoleLog::QInstance().PrintLine("Layer-disabled controls:");
+    if (kactiveLayers.QSize() > 0) {
+        kactiveLayers.ForEach([&](const BSInputEnableManager::ActiveDisableLayerInfo &akCurLayer) -> BSContainer::ForEachResult {
+            if (akCurLayer.sDebugName.QEmpty())
+                ConsoleLog::QInstance().PrintLine("\tLayer %u: ", akCurLayer.uiLayerID);
+            else
+                ConsoleLog::QInstance().PrintLine("\tLayer %u - %s: ", akCurLayer.uiLayerID,
+                                                  static_cast<const char *>(akCurLayer.sDebugName));
+            kconvertedFlags.Clear(true);
+            BSInputEnableManager::UserEventFlagsToStrings(akCurLayer.uiUserEventFlags, false, kconvertedFlags);
+            BSInputEnableManager::OtherEventFlagsToStrings(akCurLayer.uiOtherEventFlags, false, kconvertedFlags);
+            PrintStringArray("\t\t", "NONE", ", ", kconvertedFlags);
+            return BSContainer::Continue;
+        });
+    }
+    return true;
+}
+
+bool Script::ShowLinkedLocations(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    BGSLocation *ploc = nullptr;
+    BGSKeyword *pkey = nullptr;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ploc, &pkey))
+        return false;
+
+    if (ploc && pkey) {
+        BSScrapArray<BGSLocation *> linkedA;
+        BGSLocation::CollectLinkedLocations(*ploc, *pkey, linkedA);
+        ConsoleLog::QInstance().PrintLine("%s (%08X) under %s:", ploc->GetFormEditorID(), ploc->GetFormID(), pkey->GetFormEditorID());
+        if (!linkedA.QEmpty()) {
+            linkedA.ForEach([](BGSLocation *apLoc) -> BSContainer::ForEachResult {
+                ConsoleLog::QInstance().PrintLine("-%s (%08X)", apLoc->GetFormEditorID(), apLoc->GetFormID());
+                return BSContainer::Continue;
+            });
+        } else {
+            ConsoleLog::QInstance().PrintLine("NONE");
+        }
+    }
+    return true;
+}
+
+bool Script::ResetContainer(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    unsigned int iall = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iall))
+        return false;
+
+    auto resetfunc = [](TESObjectREFR *apRef) -> BSContainer::ForEachResult {
+        if (apRef) {
+            apRef->ResetInventory(false);
+            if (apRef->IsActor() && tes->IsCellLoaded(apRef->GetParentCell(), false))
+                ModelLoader::QInstance().QueueReference(apRef, IO_TASK_PRIORITY_HIGH, false);
+        }
+        return BSContainer::Continue;
+    };
+
+    if (iall == 1)
+        tes->ForEachLoadedReference(resetfunc);
+    else if (apRefObject)
+        resetfunc(apRefObject);
+    return true;
+}
+
+bool Script::SpawnDupeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    bool bresult = false;
+    if (apRefObject) {
+        TESBoundObject *pbaseobj = apRefObject->GetObjectReference();
+        ExtraLeveledCreature *plevextra = static_cast<ExtraLeveledCreature *>(apRefObject->QExtra().GetExtraData(EXTRA_LEVELEDCREATURE));
+        if (plevextra)
+            pbaseobj = TESActorBaseData::CreateTemplateActorBase(plevextra->pOriginalBase, plevextra->pTemplateA);
+
+        NiPoint3 origin, direction;
+        pPlayer->GetEyeVector(origin, direction, true);
+        origin += direction * 256.0f;
+
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacedref(
+            ScriptUtil::PlaceAtMeFunctionBase(pPlayer, pbaseobj, 1, origin, pPlayer->GetAngleOnReference(), 1.0f, false, false));
+        if (spplacedref) {
+            unsigned int iid = spplacedref->GetFormID();
+            PutNumericIDInFloat(iid, afReturnValue);
+
+            spplacedref->Set3D(nullptr, true);
+            spplacedref->SetExtra(&apRefObject->QExtra());
+            if (plevextra)
+                spplacedref->QExtra().SetLeveledCreature(plevextra->pOriginalBase, plevextra->pTemplateA);
+
+            if (apRefObject->MakeInventoryChanges()) {
+                spplacedref->RemoveInventoryChanges();
+                Actor *pactor = spplacedref->IsActor();
+                apRefObject->ForEachInventoryItem([&](const BGSInventoryItem &arItem) -> BSContainer::ForEachResult {
+                    unsigned int uistack = 0;
+                    arItem.ForEachStack([&](const BGSInventoryItem::Stack &arStack) -> BSContainer::ForEachResult {
+                        BSTSmartPointer<ExtraDataList> spextra;
+                        spextra = const_cast<ExtraDataList *>(&arStack.QExtra());
+                        spplacedref->AddInventoryItem(arItem.QObject(), spextra, arStack.QCount(), nullptr, nullptr, nullptr);
+                        if (arStack.IsEquipped() && pactor) {
+                            BGSObjectInstance object(arItem.QObject(), nullptr);
+                            ActorEquipManager::QInstance().EquipObject(pactor, object, uistack, 1, nullptr, false, false, true, false, false);
+                        }
+                        ++uistack;
+                        return BSContainer::Continue;
+                    });
+                    return BSContainer::Continue;
+                });
+            }
+
+            ModelLoader::QInstance().QueueReference(spplacedref, IO_TASK_PRIORITY_CRITICAL, false);
+        }
+        bresult = true;
+    }
+    return bresult;
+}
+
+bool Script::DisableDistanceReferencesFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                               TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                               ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    float fdistance = 1024.0f;
+    if (apRefObject &&
+        ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fdistance)) {
+        tes->ForEachLoadedReference([&](TESObjectREFR *apRef) -> BSContainer::ForEachResult {
+            if (apRef->GetDistanceSqFromReference(apRefObject, false, false, true) > fdistance * fdistance &&
+                apRef->GetDistanceSqFromReference(pPlayer, false, false, true) > fdistance * fdistance && apRef->Get3D() &&
+                apRef->GetObjectReference()->GetFormType() != LIGH_ID && !apRef->IsMarker())
+                AddPendingDisabledReference(apRef, false);
+            return BSContainer::Continue;
+        });
+        return true;
+    }
     return false;
+}
+
+bool Script::ToggleStaticObjectTessellation(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                            float &afReturnValue, unsigned int &auiOffset) {
+    return false;
+}
+
+bool Script::ToggleSegmentVisibility(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    unsigned int segment = 0xFFFF00;
+    unsigned int subsegment = 0xFF;
+    if (apRefObject && apRefObject->IsActor() &&
+        ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &segment,
+                        &subsegment)) {
+        BSVisit::TraverseScenegraphGeometries(apRefObject->Get3D(false), [&](BSGeometry *apGeometry) -> BSVisit::BSVisitControl {
+            BSGeometrySegmentData *psegments = apGeometry->GetSegmentData();
+            if (psegments) {
+                if (psegments->GetSegmentEnabled(segment, subsegment))
+                    psegments->DisableSegment(segment, subsegment, false);
+                else
+                    psegments->EnableSegment(segment, subsegment, false);
+            }
+            return BSVisit::Continue;
+        });
+    }
+    return true;
+}
+
+bool Script::DisplayPlayerIDs(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    ConsoleLog::QInstance().PrintLine("All Player IDs / Names:");
+    pSaveLoadManager->FillPlayerIDNameMap();
+    pSaveLoadManager->ForEachPlayerIDandName([](unsigned __int64 aID, const BSFixedString &arName) -> BSContainer::ForEachResult {
+        ConsoleLog::QInstance().PrintLine("%08X%08X - '%s'", static_cast<unsigned int>(aID >> 32), static_cast<unsigned int>(aID),
+                                          static_cast<const char *>(arName));
+        return BSContainer::Continue;
+    });
+    return true;
 }

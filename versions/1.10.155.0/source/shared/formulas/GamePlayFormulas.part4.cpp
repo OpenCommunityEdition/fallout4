@@ -141,58 +141,6 @@ float GamePlayFormulas_GetActorFlyRunSpeed(float scalar)
 }
 }   // namespace f4m_140663dd0
 
-// @f4 0x140663df0
-// GamePlayFormulas::GetActorAmmoDesirability   gameplayformulas.cpp:584
-namespace f4m_140663e00 {
-// Reasoned: a 16-bit value as a float (SSE2 integer conversion).
-float GamePlayFormulas_GetActorAmmoDesirability(uint16_t value)
-{
-    return _mm_cvtss_f32(_mm_cvtepi32_ps(_mm_cvtsi32_si128(value)));
-}
-}   // namespace f4m_140663e00
-
-// @f4 0x140663e10
-// GamePlayFormulas::GetActorClothingDesirability   gameplayformulas.cpp:592
-namespace f4m_140663e20 {
-// Reasoned: an unsigned 32-bit value as a float.
-float GamePlayFormulas_GetActorClothingDesirability(uint32_t value)
-{
-    return (float)value;
-}
-}   // namespace f4m_140663e20
-
-// @f4 0x140663e30
-// GamePlayFormulas::GetActorArmorDesirability   gameplayformulas.cpp:601
-namespace f4m_140663e40 {
-// Adds two floats.
-float GamePlayFormulas_GetActorArmorDesirability(float left, float right)
-{
-    return left + right;
-}
-}   // namespace f4m_140663e40
-
-// @f4 0x140663e40
-// GamePlayFormulas::GetActorMaxEncumbrance   gameplayformulas.cpp:718
-namespace f4m_140663e50 {
-extern "C" float DAT_14372ad58;
-
-extern "C" float GamePlayFormulas_GetActorMaxEncumbrance(float a)
-{
-    float b = DAT_14372ad58 * a;
-    return b >= 0.0f ? b : 0.0f;
-}
-}   // namespace f4m_140663e50
-
-// @f4 0x140663e60
-// GamePlayFormulas::GetActorObjectDesirability   gameplayformulas.cpp:731
-namespace f4m_140663e70 {
-// Reasoned: an unsigned 32-bit value as a float.
-float GamePlayFormulas_GetActorObjectDesirability(uint32_t value)
-{
-    return (float)value;
-}
-}   // namespace f4m_140663e70
-
 // @f4 0x140663e80
 // GamePlayFormulas::CalcLowLevelNPCHealthMult   gameplayformulas.cpp:740
 namespace f4m_140663e90 {
@@ -212,23 +160,6 @@ float GamePlayFormulas_CalcLowLevelNPCHealthMult(int index)
     return result;
 }
 }   // namespace f4m_140663e90
-
-// @f4 0x140663ed0
-// GamePlayFormulas::CalcPCBaseHealth   gameplayformulas.cpp:763
-namespace f4m_140663ee0 {
-extern float DAT_14372afb0; // 2.0
-
-// Reasoned: scales a count by 2 (the scale is a float constant truncated to an integer).
-struct FUN_140663ee0_Owner
-{
-    int32_t GamePlayFormulas_CalcPCBaseHealth(int32_t count) const;
-};
-
-int32_t FUN_140663ee0_Owner::GamePlayFormulas_CalcPCBaseHealth(int32_t count) const
-{
-    return (int32_t)DAT_14372afb0 * count;
-}
-}   // namespace f4m_140663ee0
 
 // @f4 0x140663f30
 // GamePlayFormulas::GetRepairedCondition   gameplayformulas.cpp:780
@@ -412,39 +343,6 @@ float GamePlayFormulas_SwimBreathTime(FormWithType_1406646f0* form)
 }
 }   // namespace f4m_1406646f0
 
-// @f4 0x140664720
-// GamePlayFormulas::SwimBreathDamage   gameplayformulas.cpp:1020
-namespace f4m_140664730 {
-extern "C" float DAT_14372ad88;
-
-float GamePlayFormulas_SwimBreathDamage(int32_t scalar)
-{
-    float factor = DAT_14372ad88;
-    float val = (float)scalar;
-    return val * factor;
-}
-}   // namespace f4m_140664730
-
-// @f4 0x140664740
-// GamePlayFormulas::CalcImpactShaderAmount   gameplayformulas.cpp:1046
-namespace f4m_140664750 {
-extern "C" float DAT_14372c7e0;
-extern "C" float DAT_142c48d60;
-extern "C" float DAT_14372c810;
-extern "C" float DAT_14372c7f8;
-
-extern "C" float GamePlayFormulas_CalcImpactShaderAmount(float x)
-{
-    float limit = DAT_14372c7e0;
-    if (x > limit) {
-        return 0.0f;
-    }
-    float t = x / limit;
-    float result = (DAT_142c48d60 - t) * (DAT_14372c810 - DAT_14372c7f8) + DAT_14372c7f8;
-    return result;
-}
-}   // namespace f4m_140664750
-
 // @f4 0x140664790
 // GamePlayFormulas::GetForceLockChance   gameplayformulas.cpp:1306
 namespace f4m_1406647a0 {
@@ -537,49 +435,6 @@ float GamePlayFormulas_GetLockXPReward(unsigned int auiArg0)
 	return uResult;
 }
 }   // namespace f4m_140664940
-
-// @f4 0x140664970
-// GamePlayFormulas::CalcSprintingActionPoints   gameplayformulas.cpp:1707
-namespace f4m_140664980 {
-extern "C" float DAT_14372d1b8;
-extern "C" float DAT_14372d1a0;
-extern "C" float DAT_14372d1e8;
-extern "C" float DAT_14372d1d0;
-extern "C" float DAT_14372acf8;
-
-extern "C" float GamePlayFormulas_CalcSprintingActionPoints(float x, float y, float z)
-{
-    float a = DAT_14372d1b8 * x + DAT_14372d1a0;
-    a *= y;
-    float b = DAT_14372d1e8 * z + DAT_14372d1d0;
-    return a * b * DAT_14372acf8;
-}
-}   // namespace f4m_140664980
-
-// @f4 0x1406649c0
-// GamePlayFormulas::SetBarterRef   gameplayformulas.cpp:1662
-namespace f4m_1406649d0 {
-extern uint32_t nsCalculateItemValue_hBarterRef;
-
-// Stores the value globally.
-void GamePlayFormulas_SetBarterRef(const uint32_t* value)
-{
-    nsCalculateItemValue_hBarterRef = *value;
-}
-}   // namespace f4m_1406649d0
-
-// @f4 0x1406649d0
-// GamePlayFormulas::SetBarterSelling   gameplayformulas.cpp:1667
-namespace f4m_1406649e0 {
-// mov byte ptr [rip -> nsCalculateItemValue_bSellingItem], cl. // src: reasoned name
-
-extern "C" { extern unsigned char nsCalculateItemValue_bSellingItem; }
-
-void GamePlayFormulas_SetBarterSelling(char v)
-{
-    nsCalculateItemValue_bSellingItem = v;
-}
-}   // namespace f4m_1406649e0
 
 // @f4 0x1406649e0
 // GamePlayFormulas::CalculateItemValue   gameplayformulas.cpp:1675
@@ -800,19 +655,6 @@ void GamePlayFormulas_GetDifficultyLegendaryMultipliers(int index, uint32_t* fir
 }
 }   // namespace f4m_140664d10
 
-// @f4 0x140664da0
-// GamePlayFormulas::ShouldRewardExperienceForKill   gameplayformulas.cpp:1291
-namespace f4m_140664db0 {
-extern "C" float DAT_14372cd08;
-
-bool GamePlayFormulas_ShouldRewardExperienceForKill(float val, float scalar)
-{
-    float threshold = DAT_14372cd08;
-    float limit = scalar * threshold;
-    return val >= limit;
-}
-}   // namespace f4m_140664db0
-
 // @f4 0x140664dc0
 // GamePlayFormulas::GetLockPickSkillUsage   gameplayformulas.cpp:1415
 namespace f4m_140664dd0 {
@@ -837,17 +679,6 @@ float GamePlayFormulas_GetLockPickSkillUsage(unsigned int auiArg0)
 	return uResult;
 }
 }   // namespace f4m_140664dd0
-
-// @f4 0x140664e00
-// GamePlayFormulas::GetLockPickBrokenSkillUsage   gameplayformulas.cpp:1443
-namespace f4m_140664e10 {
-extern float DAT_14372ce70;
-
-float GamePlayFormulas_GetLockPickBrokenSkillUsage()
-{
-    return DAT_14372ce70;
-}
-}   // namespace f4m_140664e10
 
 // @f4 0x140664e10
 // GamePlayFormulas::GetSweetSpotAngle   gameplayformulas.cpp:1458
@@ -950,31 +781,6 @@ float GamePlayFormulas_GetPickBreakSeconds(float input, int32_t level, float sca
 }
 }   // namespace f4m_140664f20
 
-// @f4 0x140664f70
-// GamePlayFormulas::GetSneakPerSecondSkillUsage   gameplayformulas.cpp:1529
-namespace f4m_140664f80 {
-extern int DAT_14372d068;
-extern float DAT_14372d080;
-
-float GamePlayFormulas_GetSneakPerSecondSkillUsage(int a1) {
-    if (a1 == 0 || a1 >= DAT_14372d068 || a1 == -1000)
-        return 0.0f;
-    return DAT_14372d080;
-}
-}   // namespace f4m_140664f80
-
-// @f4 0x140664fa0
-// GamePlayFormulas::GetRechargeSkillUsage   gameplayformulas.cpp:1550
-namespace f4m_140664fb0 {
-extern "C" float DAT_14372d0b0;
-
-float GamePlayFormulas_GetRechargeSkillUsage(float scalar)
-{
-    float factor = DAT_14372d0b0;
-    return scalar * factor;
-}
-}   // namespace f4m_140664fb0
-
 // @f4 0x140664fc0
 // GamePlayFormulas::CalculateEnchantingPower   gameplayformulas.cpp:1574
 namespace f4m_140664fd0 {
@@ -990,22 +796,6 @@ float CalculateEnchantingPower(float basePower, float skill)  // src: PC_PDB_201
 }
 }
 }   // namespace f4m_140664fd0
-
-// @f4 0x140665020
-// GamePlayFormulas::CalculateEnchantingCost   gameplayformulas.cpp:1588
-namespace f4m_140665030 {
-extern float DAT_14372d0e0;
-extern float DAT_14372d110;
-extern float DAT_14372d128;
-extern float DAT_14372d0f8;
-extern const float DAT_142c48d60;
-
-// Falloff curve: (1 - (k0 * distance)^k1) * strength^k2 * k3.
-float GamePlayFormulas_CalculateEnchantingCost(float strength, float distance) {
-    float falloff = DAT_142c48d60 - powf(DAT_14372d0e0 * distance, DAT_14372d110);
-    return falloff * (powf(strength, DAT_14372d128) * DAT_14372d0f8);
-}
-}   // namespace f4m_140665030
 
 // @f4 0x1406652a0
 // GamePlayFormulas::CalculateVATSCriticalChargeReward   gameplayformulas.cpp:1729
@@ -1072,87 +862,6 @@ float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* owner,
 }
 }   // namespace f4m_1406652b0
 
-// @f4 0x140665510
-// <lambda_ee28a736fdd314f07df90680c77323a4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140665520 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_ee28a736_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140665520
-
-// @f4 0x1406657a0
-// <lambda_e0316cb834059517dfe4e6727ddb39b9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406657b0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_e0316cb8_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1406657b0
-
-// @f4 0x1406657c0
-// <lambda_e0316cb834059517dfe4e6727ddb39b9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406657d0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_e0316cb8(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406657d0
-
-// @f4 0x142a297d0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a297e0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a297e0
-
-// @f4 0x142a29800
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a29810 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a29810
-
 // @f4 0x142a29810
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_142a29820 {
@@ -1170,17 +879,6 @@ void InitIdentityMatrix_142a29820()
 }
 }   // namespace f4m_142a29820
 
-// @f4 0x142a298a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a298b0 {
-extern uint8_t destroy_MaxKeyValue_5;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_5(void) {
-    return atexit_f(&destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a298b0
-
 // @f4 0x142a298b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a298c0 {
@@ -1191,55 +889,6 @@ void* init_MaxKeyValue_6(void) {
     return atexit_f(&destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a298c0
-
-// @f4 0x142a29f30
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a29f40 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a29f40
-
-// @f4 0x142a2f9e0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a2f9f0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a2f9f0
-
-// @f4 0x142a33c80
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a33c90 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a33c90
-
-// @f4 0x142a33ca0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a33cb0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a33cb0
 
 // @f4 0x142a358c0
 // nsCalculateItemValue::`dynamic initializer for 'hBarterRef''   gameplayformulas.cpp:1657
@@ -1252,91 +901,6 @@ void nsCalculateItemValue_init_hBarterRef()
 	nsCalculateItemValue_hBarterRef = BSUntypedPointerHandle_hNull;
 }
 }   // namespace f4m_142a358d0
-
-// @f4 0x142a37bb0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a37bc0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459dc324;
-extern float DAT_1459dc328;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459dc324 = fBS2HkScaleSC_f;
-	DAT_1459dc328 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a37bc0
-
-// @f4 0x142a37be0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a37bf0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459dc314;
-extern float DAT_1459dc318;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459dc314 = fHk2BSScaleSC;
-	DAT_1459dc318 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a37bf0
-
-// @f4 0x142b9e1a0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b9e1b0 {
-// src: modding community (handle reference count: low 10 bits count references)
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    volatile long refCount; // 0x08
-};
-
-// One entry of the handle table.
-struct HandleEntry_142b9e1b0
-{
-    ~HandleEntry_142b9e1b0()
-    {
-        BSHandleRefObject* released = object;
-        if (released && ((_InterlockedExchangeAdd(&released->refCount, -1) - 1) & 0x3FF) == 0)
-        {
-            released->DeleteThis();
-        }
-    }
-
-    BSHandleRefObject* object; // 0x00
-    uint64_t           unk08;
-};
-
-extern HandleEntry_142b9e1b0 DAT_1438cd038[0x200000];
-
-// Static destructor: releases every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x1FFFFF;
-    HandleEntry_142b9e1b0* entry = DAT_1438cd038 + 0x200000;
-    do
-    {
-        --entry;
-        entry->~HandleEntry_142b9e1b0();
-    } while (--i >= 0);
-}
-}   // namespace f4m_142b9e1b0
-
-// @f4 0x142b9e240
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b9e250 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_11()
-{
-}
-}   // namespace f4m_142b9e250
 
 // @f4 0x142b9e250
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

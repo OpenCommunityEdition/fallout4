@@ -206,62 +206,6 @@ NiNode* PassengerInteraction_GetAttachNode(NiAVObject* apModel, const BGSKeyword
 }
 }   // namespace f4m_1409c57b0
 
-// @f4 0x1409c5810
-// PassengerInteraction::GetInteractionExtra   passengerinteraction.cpp:135
-namespace f4m_1409c5820 {
-struct ExtraData;
-struct Lock
-{
-    uint32_t ownerThread;
-    uint32_t depth;
-};
-struct ExtraDataList
-{
-    ExtraData* head;
-    uint8_t* presence;
-    uint64_t state;
-    Lock lock;
-};
-struct ObjectData
-{
-    void* owner;
-    ExtraDataList extras;
-};
-struct Reference
-{
-    uint8_t referenceState[0x100];
-    ObjectData* data;
-};
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
-ExtraData* BaseExtraList_GetExtraData(ExtraDataList* list, uint8_t type);
-
-struct ReadScope
-{
-    Lock* lock;
-    void Enter(Lock* target)
-    {
-        lock = target;
-        BSReadWriteLock_LockForRead(lock);
-    }
-    void Leave()
-    {
-        if (lock)
-            BSReadWriteLock_UnlockRead(lock);
-    }
-};
-
-ExtraData* PassengerInteraction_GetInteractionExtra(Reference* reference)
-{
-    ObjectData* data = reference->data;
-    ReadScope scope;
-    scope.Enter(&data->extras.lock);
-    ExtraData* record = BaseExtraList_GetExtraData(&data->extras, 0xa9);
-    scope.Leave();
-    return record;
-}
-}   // namespace f4m_1409c5820
-
 // @f4 0x1409c5860
 // PassengerInteraction::GetFirstUnoccupiedSeatKeyword   passengerinteraction.cpp:143
 namespace f4m_1409c5870 {
@@ -1680,64 +1624,6 @@ unsigned int Lambda_1409c6ab0::lambda_6e953b57_op_call(const SmartPtr_1409c6ab0&
 }
 }   // namespace f4m_1409c6ab0
 
-// @f4 0x1409c6b70
-// <lambda_a6634f76a8b4ecc821cbce166de88970>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409c6b80 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_a6634f76_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409c6b80
-
-// @f4 0x1409c6c80
-// <lambda_15bce9c774afc55eec499c17c9f796e2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409c6c90 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_15bce9c7_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1409c6c90
-
-// @f4 0x1409c6ca0
-// <lambda_15bce9c774afc55eec499c17c9f796e2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409c6cb0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_15bce9c7(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_1409c6cb0
-
 // @f4 0x1409c6e50
 // <lambda_6b1d99af44677be6707817cb5aad08d9>::operator()   passengerinteraction.h:53
 namespace f4m_1409c6e60 {
@@ -2938,79 +2824,6 @@ void InitIdentityMatrix_142a73e00()
 }
 }   // namespace f4m_142a73e00
 
-// @f4 0x142a73e70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a73e80 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_4;
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a73e80
-
-// @f4 0x142a73ed0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a73ee0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a73ee0
-
-// @f4 0x142a73ef0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a73f00 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a73f00
-
-// @f4 0x142a73f10
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a73f20 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a73f20
-
-// @f4 0x142a73f30
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a73f40 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a73f40
-
-// @f4 0x142a73f50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a73f60 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a73f60
-
 // @f4 0x142a73f70
 // `dynamic initializer for 'registerPassengerInteraction''   passengerinteraction.cpp:35
 namespace f4m_142a73f80 {
@@ -3063,48 +2876,6 @@ int InitCreator_142a73f80() {
     return atexit(destroy_registerPassengerInteraction);
 }
 }   // namespace f4m_142a73f80
-
-// @f4 0x142a74030
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a74040 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a5f484;
-extern float DAT_145a5f488;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a5f484 = fBS2HkScaleSC_f;
-	DAT_145a5f488 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a74040
-
-// @f4 0x142a74060
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a74070 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a5f474;
-extern float DAT_145a5f478;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a5f474 = fHk2BSScaleSC;
-	DAT_145a5f478 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a74070
-
-// @f4 0x142bc62f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bc6300 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142bc6300
 
 // @f4 0x142bc6310
 // `dynamic atexit destructor for 'registerPassengerInteraction''

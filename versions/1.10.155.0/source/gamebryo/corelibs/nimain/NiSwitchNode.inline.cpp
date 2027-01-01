@@ -7,6 +7,7 @@ class __declspec(dllexport) NiSwitchNode;
 #include "gamebryo/corelibs/nimain/niswitchnode.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiSwitchNode>>(NiBinaryStream &, NiTFlags<unsigned short, NiSwitchNode> *, unsigned int);

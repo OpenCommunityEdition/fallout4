@@ -61,39 +61,6 @@ int InitializeModuleCallbacks() {
 }
 }   // namespace f4m_141c4d4d0
 
-// @f4 0x141c4d580
-// NiEulerRotKey::RegisterSupportedFunctions   nieulerrotkey.cpp:27
-namespace f4m_141c4d590 {
-// A callback slot in a dispatch table.
-typedef void (*Handler)();
-
-// Dispatch tables indexed by source type and target type (six target types per row).
-extern Handler NiAnimationKey_ms_interps[][6];
-extern Handler NiAnimationKey_ms_curves[][6];
-extern Handler NiAnimationKey_ms_equals[][6];
-extern Handler NiAnimationKey_ms_interpd1s[][6];
-extern Handler NiAnimationKey_ms_fillderived[][6];
-extern Handler NiAnimationKey_ms_interpd2s[][6];
-extern Handler NiAnimationKey_ms_inserts[][6];
-
-void NiEulerRotKey_Interpolate();
-void NiEulerRotKey_Equal();
-void NiEulerRotKey_FillDerivedVals();
-void NiEulerRotKey_Insert();
-
-// Registers the handlers for one pair of types.
-void NiEulerRotKey_RegisterSupportedFunctions(int first, int second)
-{
-    NiAnimationKey_ms_interps[first][second] = NiEulerRotKey_Interpolate;
-    NiAnimationKey_ms_curves[first][second] = 0;
-    NiAnimationKey_ms_equals[first][second] = NiEulerRotKey_Equal;
-    NiAnimationKey_ms_interpd1s[first][second] = 0;
-    NiAnimationKey_ms_fillderived[first][second] = NiEulerRotKey_FillDerivedVals;
-    NiAnimationKey_ms_interpd2s[first][second] = 0;
-    NiAnimationKey_ms_inserts[first][second] = NiEulerRotKey_Insert;
-}
-}   // namespace f4m_141c4d590
-
 // @f4 0x141c4d740
 // NiEulerRotKey::LoadBinary   nieulerrotkey.cpp:286
 namespace f4m_141c4d750 {
@@ -365,55 +332,6 @@ void NiEulerRotKey::Copy(NiAnimationKey* pkNewKey, NiAnimationKey const* pkOrigK
     }
 }
 }   // namespace f4m_141c4da20
-
-// @f4 0x141c4dc10
-// NiEulerRotKey::DeleteArray   nieulerrotkey.cpp:194
-namespace f4m_141c4dc20 {
-// The animation key base (time only for the array element).  src: PC_PDB_2019
-class NiAnimationKey {
-public:
-    float m_fTime;   // +0x00
-};
-
-// src: PC_PDB_2019 0x141c4dc20 (NiEulerRotKey)
-class NiEulerRotKey {
-public:
-    static void DeleteArray(NiAnimationKey* pkKeyArray);
-};
-
-// Bethesda's memory-manager front end.  src: traced callees 0x141b0f2e0 /
-// 0x141b0f450 (the Deallocate / UpdateInitState pair)
-extern "C" void MemoryManager_UpdateInitState(char* apMemoryManager, int* apiState);
-extern "C" void MemoryManager_Deallocate(char* apMemoryManager, void* apMemory, bool abFlag);
-extern "C" char DAT_1438cc980[];
-extern "C" int DAT_1438cce00;
-
-// Frees a Gamebryo array: the allocator header sits 8 bytes before the data.
-//
-// The header pointer is computed into a local *before* the init-state check.
-// That is what makes cl keep it in rbx, spill rbx into the frame's home slot
-// (the null path never saves it) and tail-call Deallocate — the game's
-// `sub rsp,0x28` / `mov [rsp+0x20],rbx` / `lea rbx,[rcx-8]` / `jmp` shape.
-// Computing `(char*)p - 8` inline at the call instead keeps the original
-// pointer in rbx and ends in `call` + `pop rbx`.
-inline void NiFree(void* apMemory)
-{
-    if (apMemory)
-    {
-        void* pHeader = (char*)apMemory - 8;
-
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-
-        MemoryManager_Deallocate(DAT_1438cc980, pHeader, false);
-    }
-}
-
-void NiEulerRotKey::DeleteArray(NiAnimationKey* pkKeyArray)
-{
-    NiFree(pkKeyArray);
-}
-}   // namespace f4m_141c4dc20
 
 // @f4 0x141c4dc70
 // NiEulerRotKey::Insert   nieulerrotkey.cpp:220

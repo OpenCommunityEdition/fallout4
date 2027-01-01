@@ -8,73 +8,6 @@
 #include <windows.h>
 #include "havok_base.h"
 
-// @f4 0x1415007c0
-// hkSerializeUtil::LoadOptions::getClassNameRegistry   hkserializeutil.cpp:397
-namespace f4m_1415007d0 {
-// src: reasoned; the global at 0x145b02b90 is an object whose vtable slots 4 and 5 hand out defaults
-class DefaultProvider_145b02b90 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04();
-    virtual void* Slot05();
-};
-
-extern DefaultProvider_145b02b90* hkSingleton_s_instance;
-
-// src: reasoned layout: an optional pointer at +8
-struct Holder_1415007d0 {
-    void* unk00;  // 00
-    void* value;  // 08
-};
-
-// src: reasoned; the +8 pointer, or the global provider's slot 5 default when it is null. Name unknown.
-void* hkSerializeUtil_LoadOptions_getClassNameRegistry(const Holder_1415007d0* holder)
-{
-    void* value = holder->value;
-    if (!value) {
-        return hkSingleton_s_instance->Slot05();
-    }
-    return value;
-}
-}   // namespace f4m_1415007d0
-
-// @f4 0x1415007e0
-// hkSerializeUtil::LoadOptions::getTypeInfoRegistry   hkserializeutil.cpp:404
-namespace f4m_1415007f0 {
-// src: reasoned; the global at 0x145b02b90 is an object whose vtable slots 4 and 5 hand out defaults
-class DefaultProvider_145b02b90 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04();
-    virtual void* Slot05();
-};
-
-extern DefaultProvider_145b02b90* hkSingleton_s_instance;
-
-// src: reasoned layout: an optional pointer at +0x10
-struct Holder_1415007f0 {
-    void* unk00;  // 00
-    void* unk08;  // 08
-    void* value;  // 10
-};
-
-// src: reasoned; the +0x10 pointer, or the global provider's slot 4 default when it is null. Name unknown.
-void* hkSerializeUtil_LoadOptions_getTypeInfoRegistry(const Holder_1415007f0* holder)
-{
-    void* value = holder->value;
-    if (!value) {
-        return hkSingleton_s_instance->Slot04();
-    }
-    return value;
-}
-}   // namespace f4m_1415007f0
-
 // @f4 0x141500bc0
 // hkSerializeUtil::load   hkserializeutil.cpp:501
 namespace f4m_141500bd0 {
@@ -857,30 +790,6 @@ bool& classSignaturesUpToDate_f(bool& result, const void* data, hkTypeInfoRegist
 }
 }   // namespace f4m_141501ea0
 
-// @f4 0x141502fd0
-// hkSerializeUtil::FormatDetails::FormatDetails
-namespace f4m_141502fe0 {
-void hkStringPtr_ctor(void* self) throw();
-
-struct Object_141502fe0
-{
-    char pad00[8];
-    char member[0x10];          // 0x08
-    void* data;                 // 0x18
-    int size;                   // 0x20
-    uint32_t capacityAndFlags;  // 0x24
-};
-
-Object_141502fe0* hkSerializeUtil_FormatDetails_ctor(Object_141502fe0* self)
-{
-    hkStringPtr_ctor(&self->member);
-    self->data = 0;
-    self->size = 0;
-    self->capacityAndFlags = 0x80000000;
-    return self;
-}
-}   // namespace f4m_141502fe0
-
 // @f4 0x141503090
 // hkPackfileWriter::Options::Options   hkpackfilewriter.h:67
 namespace f4m_1415030a0 {
@@ -1057,76 +966,6 @@ hkTypeInfoRegistry* hkTypeInfoRegistry_ctor(hkTypeInfoRegistry* self, int finish
     return self;
 }
 }   // namespace f4m_1415032a0
-
-// @f4 0x1415034f0
-// hkSerializeUtil::FormatDetails::~FormatDetails
-namespace f4m_141503500 {
-// Havok's memory allocator interface.
-class hkMemoryAllocator
-{
-public:
-	virtual ~hkMemoryAllocator();
-	virtual void* blockAlloc(int a_numBytes);
-	virtual void blockFree(void* a_ptr, int a_numBytes);
-	virtual void* bufAlloc(int& a_reqNumBytesInOut);
-	virtual void bufFree(void* a_ptr, int a_numBytes);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// hkContainerHeapAllocator: the heap that Havok's containers allocate from.
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-// Havok's dynamic array.
-template <class T>
-struct hkArray
-{
-	enum
-	{
-		CAPACITY_MASK = 0x3FFFFFFF,
-		DONT_DEALLOCATE_FLAG = 0x80000000
-	};
-
-	int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-	void clearAndDeallocate()
-	{
-		m_size = 0;
-		if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-			hkContainerHeapAllocator::get().bufFree(m_data, getCapacity() * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-	}
-
-	T* m_data;               // 00
-	int m_size;              // 08
-	int m_capacityAndFlags;  // 0C
-};
-
-struct ShortArrayOwner;
-void hkStringPtr_dtor(void* a_member);
-
-struct ShortArrayOwner
-{
-	void hkSerializeUtil_FormatDetails_dtor();
-
-	uint64_t unk00;              // 00
-	uint64_t m_member08;         // 08
-	uint64_t unk10;              // 10
-	hkArray<uint16_t> m_values;  // 18
-};
-
-void ShortArrayOwner::hkSerializeUtil_FormatDetails_dtor()
-{
-	m_values.clearAndDeallocate();
-	hkStringPtr_dtor(&m_member08);
-}
-}   // namespace f4m_141503500
 
 // @f4 0x141503620
 // hkPackfileWriter::Options::~Options
@@ -1354,67 +1193,6 @@ void PeekStreamReader_op_delete(void* p, hk_size_t nbytes)
     hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace f4m_141503950
-
-// @f4 0x141503ce0
-// `anonymous namespace'::ForwardingPackfileListerer::`scalar deleting destructor'
-namespace f4m_141503cf0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
-
-class hkMemoryAllocator_141503cf0
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void BlockFree(void* memory, int bytes);   // 0x10
-};
-
-struct hkMemoryRouter_141503cf0
-{
-    char pad00[0x58];
-    hkMemoryAllocator_141503cf0* heap;   // 0x58
-};
-
-// src: RTTI (vtable ??_7hkBaseObject@@6B@)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject_141503cf0 : public hkBaseObject
-{
-public:
-    static void operator delete(void* memory, size_t bytes)
-    {
-        hkReferencedObject_141503cf0* object = static_cast<hkReferencedObject_141503cf0*>(memory);
-        int size = object->memSizeAndFlags == 0xffff ? (int)bytes : object->memSizeAndFlags;
-        static_cast<hkMemoryRouter_141503cf0*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(memory, size);
-    }
-
-    uint16_t referenceCount;    // 0x08
-    uint16_t memSizeAndFlags;   // 0x0A
-};
-
-// src: RTTI (`anonymous namespace'::ForwardingPackfileListerer, virtual slot 0: deleting destructor)
-class ForwardingPackfileListener_141503cf0 : public hkReferencedObject_141503cf0
-{
-public:
-    void* ForwardingPackfileListerer_scalar_deleting_destructor(uint32_t flags);
-
-    char pad10[0x28 - 0x10];
-};
-
-// Destroys the listener and returns its memory to the Havok heap when bit 0 of the flags is set.
-void* ForwardingPackfileListener_141503cf0::ForwardingPackfileListerer_scalar_deleting_destructor(uint32_t flags)
-{
-    this->ForwardingPackfileListener_141503cf0::~ForwardingPackfileListener_141503cf0();
-    if (flags & 1)
-        operator delete(this, sizeof(ForwardingPackfileListener_141503cf0));
-    return this;
-}
-}   // namespace f4m_141503cf0
 
 // @f4 0x141503d40
 // `anonymous namespace'::PeekStreamReader::`scalar deleting destructor'
@@ -1656,25 +1434,6 @@ void* hkTypeInfoRegistry_finishLoadedObject(FactoryContext_141504620* context, v
 }
 }   // namespace f4m_141504620
 
-// @f4 0x141504800
-// hkTypeInfoRegistry::getTypeInfo   hktypeinforegistry.h:89
-namespace f4m_141504810 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void hkCachedHashMap_getWithDefault(void*, void*, int);
-
-void hkTypeInfoRegistry_getTypeInfo(Object* apArg1, void* apArg2)
-{
-    hkCachedHashMap_getWithDefault(&apArg1->m10, apArg2, 0);
-}
-}   // namespace f4m_141504810
-
 // @f4 0x1415048b0
 // `anonymous namespace'::PeekStreamReader::isOk   hkserializeutil.cpp:793
 namespace f4m_1415048c0 {
@@ -1715,16 +1474,6 @@ BoolResult PeekStreamReader::PeekStreamReader_isOk() {
     return BoolResult(false);
 }
 }   // namespace f4m_1415048c0
-
-// @f4 0x1415048f0
-// `anonymous namespace'::PeekStreamReader::isSeekTellSupported   hkserializeutil.cpp:822
-namespace f4m_141504900 {
-// src: reasoned; a stub that reports no value.
-int PeekStreamReader_isSeekTellSupported()
-{
-    return 0;
-}
-}   // namespace f4m_141504900
 
 // @f4 0x141504920
 // hkTypeInfoRegistry::merge   hktypeinforegistry.h:78
@@ -1789,48 +1538,6 @@ extern "C" uint32_t PeekStreamReader_peek(Cls_1415049e0* self, const void* src, 
     return count;
 }
 }   // namespace f4m_1415049e0
-
-// @f4 0x141504ac0
-// `anonymous namespace'::PeekStreamReader::read   hkserializeutil.cpp:798
-namespace f4m_141504ad0 {
-// `anonymous namespace'::PeekStreamReader, virtual function slot 5 (src: RTTI).
-// The function reads a byte count through the vtable and accumulates it in a member.
-namespace {
-
-class PeekStreamReader {
-public:
-    virtual int slot0() = 0;
-    virtual int slot1() = 0;
-    virtual int slot2() = 0;
-    virtual int slot3() = 0;
-    virtual int slot4() = 0;
-    virtual int peek();
-    virtual int slot6() = 0;
-    virtual int readCount() = 0;   // vtable offset 0x38
-
-    char reserved[0x20];
-    int accumulated;
-};
-
-int PeekStreamReader::peek() {
-    int n = readCount();
-    accumulated += n;
-    return n;
-}
-
-}   // namespace
-}   // namespace f4m_141504ad0
-
-// @f4 0x141504ae0
-// hkTypeInfoRegistry::registerTypeInfo   hktypeinforegistry.h:29
-namespace f4m_141504af0 {
-void hkCachedHashMap_insert(void* self, void* value, void* ptr);
-
-void hkTypeInfoRegistry_registerTypeInfo(void* self, void** arg)
-{
-    hkCachedHashMap_insert((char*)self + 0x10, *arg, arg);
-}
-}   // namespace f4m_141504af0
 
 // @f4 0x141504cc0
 // `anonymous namespace'::ForwardingPackfileListerer::wrapObject   hkserializeutil.cpp:287

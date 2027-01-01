@@ -1,15 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141b15960
-// SetThreadName   bsthread_win32.cpp:56
-namespace f4m_141b15970 {
-// Does nothing (an empty override or callback).
-void SetThreadName_f()
-{
-}
-}   // namespace f4m_141b15970
-
 // @f4 0x141b15970
 // BSThread::BSThread   bsthread_win32.cpp:60
 namespace f4m_141b15980 {
@@ -139,52 +130,6 @@ bool BSThread::Initialize(StackSize aeStackSize, const char* apName)
 }
 }   // namespace f4m_141b15a30
 
-// @f4 0x141b15b10
-// BSThread::Close   bsthread_win32.cpp:124
-namespace f4m_141b15b20 {
-// A critical section, as the Windows API lays it out.  src: Win32
-struct CriticalSection {
-    void* debugInfo;               // 0x00
-    long lockCount;                // 0x08
-    long recursionCount;           // 0x0c
-    void* owningThread;            // 0x10
-    void* lockSemaphore;           // 0x18
-    unsigned long long spinCount;  // 0x20
-};
-
-// Takes the critical section.  src: Win32
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* section);
-
-// Releases the critical section.  src: Win32
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* section);
-
-// Closes the handle.  src: Win32
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
-
-// The object that owns a lock and a handle.  src: reasoned name
-struct LockedHandle {
-    uint8_t pad00[0x08];       // 0x00
-    CriticalSection section;   // 0x08
-    void* handle;              // 0x30
-    uint8_t pad38[0x10];       // 0x38
-    uint8_t field48;           // 0x48
-};
-
-// Closes the handle under the lock when one is open.
-// src: reasoned name
-void LockedHandle_Close(LockedHandle* self)
-{
-    if (self->handle != NULL) {
-        self->field48 = 0;
-
-        EnterCriticalSection(&self->section);
-        CloseHandle(self->handle);
-        self->handle = NULL;
-        LeaveCriticalSection(&self->section);
-    }
-}
-}   // namespace f4m_141b15b20
-
 // @f4 0x141b15b60
 // BSThread::Exit   bsthread_win32.cpp:166
 namespace f4m_141b15b70 {
@@ -196,15 +141,6 @@ void BSThread_Exit(void* unused, unsigned long exitCode)
     ExitThread(exitCode);
 }
 }   // namespace f4m_141b15b70
-
-// @f4 0x141b15b80
-// BSThread::SetThreadProcessor   bsthread_win32.cpp:149
-namespace f4m_141b15b90 {
-// Does nothing (an empty override or callback).
-void BSThread_SetThreadProcessor()
-{
-}
-}   // namespace f4m_141b15b90
 
 // @f4 0x141b15b90
 // BSThread::SetThreadPriority   bsthread_win32.cpp:159
@@ -226,15 +162,6 @@ void BSThread_SetThreadPriority(const Thread_141b15ba0* thread, int priority)
     }
 }
 }   // namespace f4m_141b15ba0
-
-// @f4 0x141b15bb0
-// BSThread::SetName   bsthread_win32.cpp:141
-namespace f4m_141b15bc0 {
-// Does nothing (an empty override or callback).
-void BSThread_SetName()
-{
-}
-}   // namespace f4m_141b15bc0
 
 // @f4 0x141b15bc0
 // cThreadProc   bsthread_win32.cpp:80

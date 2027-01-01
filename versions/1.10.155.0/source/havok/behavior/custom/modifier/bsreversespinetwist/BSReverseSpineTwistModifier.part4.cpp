@@ -7,38 +7,6 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141f739b0
-// hkMath::sqrt   hkssemathfuncs.inl:220
-namespace f4m_141f739c0 {
-// Returns the square root of the value (a scalar SSE square root).
-float hkMath_sqrt(float value)
-{
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_load_ss(&value)));
-}
-}   // namespace f4m_141f739c0
-
-// @f4 0x141f73a10
-// BSSpringState::BSSpringState   bsreversespinetwistmodifier.cpp:192
-namespace f4m_141f73a20 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10_141f73a20(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0x41200000;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    return fields;
-}
-}   // namespace f4m_141f73a20
-
-// @f4 0x141f73a30
-// BSSpringState::BSSpringState   bsreversespinetwistmodifier.cpp:198
-namespace f4m_141f73a40 {
-// Returns its argument unchanged.
-void* BSSpringState_ctor(void* object)
-{
-    return object;
-}
-}   // namespace f4m_141f73a40
-
 // @f4 0x141f73a40
 // BSSpringState::Update   bsreversespinetwistmodifier.cpp:207
 namespace f4m_141f73a50 {
@@ -240,46 +208,6 @@ void* AllocAndConstruct_141f74090(void* arg) {
     return mem ? BSReverseSpineTwistModifier_ctor(mem, arg) : 0;
 }
 }   // namespace f4m_141f74090
-
-// @f4 0x141f742d0
-// BSReverseSpineTwistModifier::predictiveModify   bsreversespinetwistmodifier.cpp:181
-namespace f4m_141f742e0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-};
-
-
-void BSReverseSpineTwistModifier_predictiveModify(Object* apArg1)
-{
-    apArg1->vf23();
-}
-}   // namespace f4m_141f742e0
 
 // @f4 0x141f742e0
 // BSReverseSpineTwistModifier::BSReverseSpineTwistModifier   bsreversespinetwistmodifier.cpp:66

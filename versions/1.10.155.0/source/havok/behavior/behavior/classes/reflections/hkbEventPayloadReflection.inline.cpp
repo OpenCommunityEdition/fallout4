@@ -10,6 +10,7 @@ class __declspec(dllexport) hkbNamedStringEventPayload;
 class __declspec(dllexport) hkbRealEventPayload;
 class __declspec(dllexport) hkbStringEventPayload;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/event/hkbeventpayload.h"

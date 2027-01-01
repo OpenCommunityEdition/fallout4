@@ -1,16 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_MorphCharacter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ConstShapeWithStyles; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MorphCharacterDef; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase; } }
 
 #include "scaleform/gfx/gfx_morphcharacter.h"
 #include "scaleform/gfx/gfx_shapeswf.h"
+#include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_shapedatadefs.h"
-#include "scaleform/render/render_shapemeshprovider.h"
 
 template Scaleform::Array<Scaleform::Render::FillStyleType, 2, Scaleform::ArrayDefaultPolicy>::Array();
 template Scaleform::Array<Scaleform::Render::StrokeStyleType, 2, Scaleform::ArrayDefaultPolicy>::Array();

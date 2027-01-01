@@ -41,58 +41,6 @@ extern "C" Cls_142114650* BSScaleformFileOpener_ctor(Cls_142114650* self)
 }
 }   // namespace f4m_142114650
 
-// @f4 0x142114680
-// BSScaleformFileOpener::~BSScaleformFileOpener   bsscaleformfileopener.cpp:143
-namespace f4m_142114690 {
-struct DispatchObject142114690 { const void* dispatch; };
-extern const char DAT_142eb8ff8[];
-void Scaleform_RefCountImplCore_dtor(DispatchObject142114690* self);
-
-void BSScaleformFileOpener_dtor(DispatchObject142114690* self)
-{
-    self->dispatch = DAT_142eb8ff8;
-    Scaleform_RefCountImplCore_dtor(self);
-}
-}   // namespace f4m_142114690
-
-// @f4 0x1421146a0
-// BSScaleformFileOpener::OpenFile   bsscaleformfileopener.cpp:152
-namespace f4m_1421146b0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, int, int, int);
-};
-
-extern __declspec(thread) int etMemContextS;
-
-void BSScaleformFileOpener_OpenFile(Object* apArg1, void* apArg2, int apArg3, int apArg4)
-{
-    int value = etMemContextS;
-    etMemContextS = 0x43;
-    apArg1->vf3(apArg2, 0, apArg3, apArg4);
-    etMemContextS = value;
-}
-}   // namespace f4m_1421146b0
-
-// @f4 0x142114700
-// BSScaleformFileOpener::GetFileModifyTime   bsscaleformfileopener.cpp:158
-namespace f4m_142114710 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int BSScaleformFileOpener_GetFileModifyTime();
-};
-
-int BGSActionData::BSScaleformFileOpener_GetFileModifyTime() {
-    return 0;
-}
-}   // namespace f4m_142114710
-
 // @f4 0x142114a90
 // BSScaleformFileOpener::InitSDM   bsscaleformfileopener.cpp:205
 namespace f4m_142114aa0 {
@@ -155,22 +103,6 @@ void BSScaleformFileOpener::InitSDM()
     BSResource::RegisterDBForExtension(DAT_146577f6c, DAT_146577f78);
 }
 }   // namespace f4m_142114aa0
-
-// @f4 0x142114b40
-// BSScaleformFileOpener::FlushReleases   bsscaleformfileopener.cpp:218
-namespace f4m_142114b50 {
-extern __declspec(thread) int etMemContextS;
-extern void* DAT_146577f78;
-void BSResource_EntryDB_FlushReleases(void*, int);
-
-void BSScaleformFileOpener_FlushReleases(unsigned char apArg1)
-{
-    int value = etMemContextS;
-    etMemContextS = 0x43;
-    BSResource_EntryDB_FlushReleases(DAT_146577f78, apArg1);
-    etMemContextS = value;
-}
-}   // namespace f4m_142114b50
 
 // @f4 0x142114b90
 // BSScaleformFileOpener::KillSDM   bsscaleformfileopener.cpp:225
@@ -1152,30 +1084,6 @@ ObjQueueBase<
 }  // namespace BSTLocklessQueue
 }   // namespace f4m_142115f20
 
-// @f4 0x142116310
-// ScaleformFile::DBTraits::ArgsType::ArgsType   bsscaleformfileopener.cpp:67
-namespace f4m_142116320 {
-void BSFixedString_ctor(void*);
-
-void* DBTraits_ArgsType_ctor(void* apArg1)
-{
-    BSFixedString_ctor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_142116320
-
-// @f4 0x142116330
-// ScaleformFile::DBTraits::ArgsType::ArgsType   bsscaleformfileopener.cpp:62
-namespace f4m_142116340 {
-void BSFixedString_ctor_2(void*);
-
-void* DBTraits_ArgsType_ctor_2(void* apArg1)
-{
-    BSFixedString_ctor_2(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_142116340
-
 // @f4 0x142116350
 // BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs::CArgs   bsresourceentrydb.h:432
 namespace f4m_142116360 {
@@ -1196,28 +1104,6 @@ void* EntryDBTraits_CArgs_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_142116360
-
-// @f4 0x142116390
-// ScaleformFile::FileData::FileData   bsscaleformfileopener.cpp:32
-namespace f4m_1421163a0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
-};
-
-void BSFixedString_ctor_3(void*, void*, void*);
-
-Object* ScaleformFile_FileData_ctor(Object* apArg1, int apArg2, void* apArg3)
-{
-    apArg1->m0 = apArg2;
-    BSFixedString_ctor_3(&apArg1->m8, apArg3, apArg3);
-    return apArg1;
-}
-}   // namespace f4m_1421163a0
 
 // @f4 0x1421164d0
 // ScaleformFile::MemoryFile::MemoryFile   bsscaleformfileopener.cpp:128
@@ -2084,16 +1970,6 @@ void EntryDB<Traits>::FlushReleases()
 template class EntryDB<ScaleformFile::DBTraits>;
 }
 }   // namespace f4m_142118170
-
-// @f4 0x142118500
-// ScaleformFile::DBTraits::IsReleasable   bsscaleformfileopener.cpp:103
-namespace f4m_142118510 {
-// Constant affirmative answer for the interior-cell world location query.
-bool ScaleformFile_DBTraits_IsReleasable()
-{
-    return true;
-}
-}   // namespace f4m_142118510
 
 // @f4 0x142118d20
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>,BSReso   bsresourcestreamer.h:273

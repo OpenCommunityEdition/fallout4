@@ -1,7 +1,15 @@
 #include "gamebryo/corelibs/nianimation/bsanimnote.h"
 #include "gamebryo/corelibs/nianimation/bslookiknote.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+BSLookIKNote::BSLookIKNote(float afTime, float afGain, BSLookIKNote::LOOKIK_STATE aeState) {
+    fTime = afTime;
+    fGain = afGain;
+    eType = BSAnimNote::BS_ANT_LOOKIK;
+    eState = aeState;
+}
 
 BSLookIKNote::BSLookIKNote(float afTime) {
     eType = BS_ANT_LOOKIK;
@@ -18,6 +26,12 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSLookIKNote
 
+void BSLookIKNote::CopyMembers(BSLookIKNote *pDest, NiCloningProcess &arCloneData) {
+    BSAnimNote::CopyMembers(pDest, arCloneData);
+    pDest->fGain = fGain;
+    pDest->eState = eState;
+}
+
 void BSLookIKNote::LinkObject(NiStream &arStream) {
     BSAnimNote::LinkObject(arStream);
 }
@@ -28,7 +42,7 @@ bool BSLookIKNote::RegisterStreamables(NiStream &arStream) {
 }
 
 bool BSLookIKNote::IsEqual(NiObject *apObject) {
-    NiObject * pNote = apObject;
+    NiObject *pNote = apObject;
     return BSAnimNote::IsEqual(apObject) && fGain == static_cast<BSLookIKNote *>(pNote)->fGain
         && eState == static_cast<BSLookIKNote *>(pNote)->eState;
 }

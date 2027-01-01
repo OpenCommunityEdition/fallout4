@@ -12,11 +12,14 @@ Build::Range::Range() {}
 
 Build::Range::Range(int origin, int size, int root) : m_origin(origin), m_size(size), m_root(root) {}
 
+void Build::EmptyRunnable::run() {}
+
 Build::GetLeafAabbFromAabbs::GetLeafAabbFromAabbs(const hkAabb *aabbs) : m_aabbs(aabbs) {}
 
 Build::GetLeafAabbFromSpheres::GetLeafAabbFromSpheres(const hkVector4f *spheres) : m_spheres(spheres) {}
 
-Build::GetLeafAabbFromICustomRefit::GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit *customRefit) : m_customRefit(customRefit) {}
+Build::GetLeafAabbFromICustomRefit::GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit *customRefit) :
+                                                                m_customRefit(customRefit) {}
 
 Build::IRefit::~IRefit() {}
 

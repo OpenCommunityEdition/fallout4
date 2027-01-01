@@ -49,40 +49,6 @@ Property_1427ca350* BSEffectShaderProperty_CreateClone(Property_1427ca350* self,
 }
 }   // namespace f4m_1427ca350
 
-// @f4 0x1427ca410
-// BSEffectShaderProperty::CopyMembers   bseffectshaderproperty.cpp:335
-namespace f4m_1427ca420 {
-struct SceneObject;
-struct CloneContext;
-extern __declspec(thread) int32_t etMemContextS;
-
-void BSShaderProperty_CopyMembers(const SceneObject* source, SceneObject* destination, CloneContext* context);
-
-struct AllocationContextScope
-{
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-
-    void Leave()
-    {
-        etMemContextS = previous;
-    }
-};
-
-void BSEffectShaderProperty_CopyMembers(const SceneObject* source, SceneObject* destination, CloneContext* context)
-{
-    AllocationContextScope scope;
-    scope.Enter(0x1c);
-    BSShaderProperty_CopyMembers(source, destination, context);
-    scope.Leave();
-}
-}   // namespace f4m_1427ca420
-
 // @f4 0x1427ca460
 // BSEffectShaderProperty::LoadBinary   bseffectshaderproperty.cpp:46
 namespace f4m_1427ca470 {
@@ -311,18 +277,6 @@ void BSEffectShaderProperty_LinkObject(Owner* self, RenderState* state)
 }
 }   // namespace f4m_1427ca730
 
-// @f4 0x1427ca7f0
-// BSEffectShaderProperty::RegisterStreamables   bseffectshaderproperty.cpp:154
-namespace f4m_1427ca800 {
-void BSShaderProperty_RegisterStreamables();
-
-void BSEffectShaderProperty_RegisterStreamables(void)
-{
-    BSShaderProperty_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_1427ca800
-
 // @f4 0x1427ca800
 // BSEffectShaderProperty::SaveBinary   bseffectshaderproperty.cpp:163
 namespace f4m_1427ca810 {
@@ -429,18 +383,6 @@ void BSEffectShaderProperty_SaveBinary(EffectShader_1427ca810* self, Stream_1427
 }
 }   // namespace f4m_1427ca810
 
-// @f4 0x1427ca9c0
-// BSEffectShaderProperty::IsEqual   bseffectshaderproperty.cpp:185
-namespace f4m_1427ca9d0 {
-void BSShaderProperty_IsEqual();
-
-void BSEffectShaderProperty_IsEqual(void)
-{
-    BSShaderProperty_IsEqual();
-    return;
-}
-}   // namespace f4m_1427ca9d0
-
 // @f4 0x1427ca9d0
 // BSEffectShaderProperty::CreateObject   bseffectshaderproperty.cpp:38
 namespace f4m_1427ca9e0 {
@@ -486,64 +428,6 @@ void* AllocWithTag_1427ca9e0()
     return 0;
 }
 }   // namespace f4m_1427ca9e0
-
-// @f4 0x1427caa60
-// BSEffectShaderProperty::PostLinkObject   bseffectshaderproperty.cpp:192
-namespace f4m_1427caa70 {
-struct BSEffectShaderProperty;
-struct NiStream;
-
-extern __declspec(thread) unsigned int etMemContextS;
-void BSShaderProperty_PostLinkObject(BSEffectShaderProperty* property, NiStream* stream) throw();
-
-void BSEffectShaderProperty_PostLinkObject(BSEffectShaderProperty* property, NiStream* stream) {
-    const unsigned int kShaderPropertyContext = 0x1C;
-    const unsigned int previousContext = etMemContextS;
-    etMemContextS = kShaderPropertyContext;
-    BSShaderProperty_PostLinkObject(property, stream);
-    etMemContextS = previousContext;
-}
-}   // namespace f4m_1427caa70
-
-// @f4 0x1427caab0
-// BSEffectShaderProperty::BSEffectShaderProperty   bseffectshaderproperty.cpp:205
-namespace f4m_1427caac0 {
-extern "C" void BSShaderProperty_ctor(void* self);
-extern "C" void BSShaderProperty_SetMaterial(void* self, void* arg, uint32_t flags);
-extern "C" void BSShaderProperty_SetFlag(void* self, int index, bool flag);
-extern "C" void* DAT_1430857c8;
-extern "C" void* BSEffectShaderMaterial_pEffectDefault;
-
-struct BSEffectShaderProperty_1427caac0 {
-    void* vtable;
-    uint8_t unk08[0x68];
-    void* unk70;
-    void* unk78;
-};
-
-extern "C" BSEffectShaderProperty_1427caac0* BSEffectShaderProperty_ctor(BSEffectShaderProperty_1427caac0* self)
-{
-    BSShaderProperty_ctor(self);
-    self->vtable = &DAT_1430857c8;
-    self->unk70 = nullptr;
-    self->unk78 = nullptr;
-    BSShaderProperty_SetMaterial(self, BSEffectShaderMaterial_pEffectDefault, 0);
-    BSShaderProperty_SetFlag(self, 0x1f, true);
-    BSShaderProperty_SetFlag(self, 0x20, true);
-    return self;
-}
-}   // namespace f4m_1427caac0
-
-// @f4 0x1427cab40
-// BSEffectShaderProperty::QShader   bseffectshaderproperty.cpp:224
-namespace f4m_1427cab50 {
-class BSEffectShaderProperty;
-
-int BSEffectShaderProperty_QShader(const BSEffectShaderProperty*)
-{
-    return 0;
-}
-}   // namespace f4m_1427cab50
 
 // @f4 0x1427cab50
 // BSEffectShaderProperty::SetupGeometry   bseffectshaderproperty.cpp:350
@@ -808,28 +692,6 @@ int BSEffectShaderProperty_ForEachTexture(EffectShaderProperty* property, Effect
 }
 }   // namespace f4m_1427cb710
 
-// @f4 0x1427cb790
-// BSEffectShaderProperty::LoadTextures   bseffectshaderproperty.cpp:794
-namespace f4m_1427cb7a0 {
-struct Part;
-void BSEffectShaderMaterial_LoadTextures(Part* part);
-
-// An object with an optional part at +0x58.  src: reasoned name
-struct Owner {
-    char unknown000[0x58];
-    Part* part;
-
-    void BSEffectShaderProperty_LoadTextures();
-};
-
-// Hands the part on when there is one.
-void Owner::BSEffectShaderProperty_LoadTextures()
-{
-    if (part)
-        BSEffectShaderMaterial_LoadTextures(part);
-}
-}   // namespace f4m_1427cb7a0
-
 // @f4 0x1427cb7b0
 // BSEffectShaderProperty::SetBaseColorRecurse   bseffectshaderproperty.cpp:838
 namespace f4m_1427cb7c0 {
@@ -1045,98 +907,6 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(BSEffectShaderProperty *pro
 }
 }   // namespace f4m_1427cb800
 
-// @f4 0x1427cbc80
-// BSVisit::TraverseScenegraphAVObjects<DoSetColor>   bsnodevisitation.h:394
-namespace f4m_1427cbc90 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int DoSetColor_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = DoSetColor_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1427cbc90
-
-// @f4 0x1427cbd50
-// BSVisit::TraverseScenegraphAVObjects<DoSetColorAlpha>   bsnodevisitation.h:394
-namespace f4m_1427cbd60 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int DoSetColorAlpha_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_2(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = DoSetColorAlpha_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects_2(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1427cbd60
-
 // @f4 0x1427cbe50
 // DoSetColor::operator()   bseffectshaderproperty.cpp:814
 namespace f4m_1427cbe60 {
@@ -1283,56 +1053,6 @@ struct Obj {
 float BSShaderProperty_GetFadeAlpha(Obj* self) { return *(float*)(self->m_value + 0x1a0); }
 }   // namespace f4m_1427cbff0
 
-// @f4 0x1427cbff0
-// BSEffectShaderMaterial::GetLightingInfluence   bseffectshadermaterial.h:82
-namespace f4m_1427cc000 {
-extern float DAT_142c5b73c;
-struct Object_1427cc000 {
-    char pad00[0xb5];
-    uint8_t level;  // B5
-};
-
-// The byte at +0xb5 as a float, scaled by the constant at 0x142c5b73c.
-float BSEffectShaderMaterial_GetLightingInfluence(Object_1427cc000* object)
-{
-    return static_cast<float>(object->level) * DAT_142c5b73c;
-}
-}   // namespace f4m_1427cc000
-
-// @f4 0x1427cc040
-// NiParticles::GetSubTextureOffsetCount   niparticles.inl:63
-namespace f4m_1427cc050 {
-struct Inner_1427cc050 {
-    char pad00[0x78];
-    uint32_t value;  // 78
-};
-struct Object_1427cc050 {
-    char pad00[0x160];
-    Inner_1427cc050* inner;  // 160
-};
-
-// Returns the value at +0x78 of the object at +0x160.
-uint32_t NiParticles_GetSubTextureOffsetCount(Object_1427cc050* object)
-{
-    return object->inner->value;
-}
-}   // namespace f4m_1427cc050
-
-// @f4 0x1427cc060
-// NiStream::IsFlagSet   nistream.h:152
-namespace f4m_1427cc070 {
-struct Object_1427cc070 {
-    char pad00[0x3d6];
-    uint16_t flags;  // 3D6
-};
-
-// True when any of the given bits are set in the flags at +0x3d6.
-bool NiStream_IsFlagSet(Object_1427cc070* object, uint32_t mask)
-{
-    return (mask & object->flags) != 0;
-}
-}   // namespace f4m_1427cc070
-
 // @f4 0x1427cc070
 // BSFadeNode::IsMeshLODLevelChanged   bsfadenode.h:300
 namespace f4m_1427cc080 {
@@ -1458,24 +1178,6 @@ void* Object_1427cc0e0::BSEffectShaderProperty_QGrayscaleTexture() const
 }
 }   // namespace f4m_1427cc0e0
 
-// @f4 0x1427cc0e0
-// BSRenderPass::QLights   bsrenderpass.h:56
-namespace f4m_1427cc0f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* BSRenderPass_QLights(UnkObject* self) {
-    return self->unk30;
-}
-}   // namespace f4m_1427cc0f0
-
 // @f4 0x1427cc0f0
 // BSEffectShaderProperty::QMaterialAlpha   bseffectshaderproperty.h:196
 namespace f4m_1427cc100 {
@@ -1524,17 +1226,6 @@ void* Object_1427cc110::BSEffectShaderProperty_QNormalMap() const
 }
 }   // namespace f4m_1427cc110
 
-// @f4 0x1427cc110
-// BSRenderPass::QNumLights   bsrenderpass.h:57
-namespace f4m_1427cc120 {
-struct Object1427cc120;
-
-uint8_t BSRenderPass_QNumLights(const Object1427cc120 *object)
-{
-    return *reinterpret_cast<const uint8_t *>(reinterpret_cast<const char *>(object) + 0x50);
-}
-}   // namespace f4m_1427cc120
-
 // @f4 0x1427cc120
 // BSEffectShaderProperty::QSoftFalloffDepth   bseffectshaderproperty.h:240
 namespace f4m_1427cc130 {
@@ -1556,15 +1247,6 @@ float BSEffectShaderProperty_QSoftFalloffDepth(Self1427cc130* self)
     return self->inner->value;
 }
 }   // namespace f4m_1427cc130
-
-// @f4 0x1427cc160
-// NiStream::ShouldLoadTextures   nistream.h:154
-namespace f4m_1427cc170 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt3D6By1(const uint16_t* fields) {
-    return static_cast<uint32_t>(fields[491]) & 0x1;
-}
-}   // namespace f4m_1427cc170
 
 // @f4 0x142b49c40
 // `dynamic initializer for 'BSEffectShaderProperty::ms_RTTI''   bseffectshaderproperty.cpp:197

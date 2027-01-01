@@ -7,6 +7,7 @@ namespace BSGraphics { class __declspec(dllexport) Renderer; }
 #include "bscore/bstscattertable.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#include "bsshader/bsshader.h"
 #include "bsshader/bsshadertechniqueidmap.h"
 
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSGraphics::ComputeShader *, BSShaderTechniqueIDMap::MapPolicy<unsigned int, BSGraphics::ComputeShader *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSGraphics::ComputeShader *>>(BSContainer::HashMapDeleter<unsigned int, BSGraphics::ComputeShader *> &, bool);

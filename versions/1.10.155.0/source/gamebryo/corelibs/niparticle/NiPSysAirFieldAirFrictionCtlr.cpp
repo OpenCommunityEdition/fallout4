@@ -2,6 +2,8 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysairfieldairfrictionctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysairfieldmodifier.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
 NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
@@ -10,13 +12,17 @@ NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr(const char *pcModif
 NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr() {
 }
 
+void NiPSysAirFieldAirFrictionCtlr::GetTargetFloatValue(float &fValue) {
+    fValue = static_cast<NiPSysAirFieldModifier *>(m_pkModifier)->GetAirFriction();
+}
+
 void NiPSysAirFieldAirFrictionCtlr::CopyMembers(NiPSysAirFieldAirFrictionCtlr *pkDest, NiCloningProcess &kCloning) {
     NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysAirFieldAirFrictionCtlr {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysAirFieldAirFrictionCtlr::CreateObject();
 }
 

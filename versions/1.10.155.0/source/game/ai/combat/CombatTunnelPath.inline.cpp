@@ -6,15 +6,21 @@ class __declspec(dllexport) CombatPathTeleportEvent;
 class __declspec(dllexport) CombatTunnelPathController;
 class __declspec(dllexport) AITimer;
 class __declspec(dllexport) BGSMaterialType;
-class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) CombatPathingRequest;
 
-#include "bshavok/bhkcharactercontroller.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -47,13 +53,15 @@ template CombatDelegate<void (CombatPathStartedEvent const &)> CombatDelegateUti
 template CombatDelegate<void (CombatPathTeleportEvent const &)> CombatDelegateUtilities::CombatDelegateFactory1<CombatTunnelPathController, void, CombatPathTeleportEvent const &>::CreateDelegate<&CombatTunnelPathController::ProcessEvent>(CombatTunnelPathController *);
 template void CombatDelegateUtilities::CombatDelegateFactory1<CombatTunnelPathController, void, CombatPathStartedEvent const &>::EvaluateFunction<&CombatTunnelPathController::ProcessEvent>(CombatPtr const &, CombatPathStartedEvent const &);
 template void CombatDelegateUtilities::CombatDelegateFactory1<CombatTunnelPathController, void, CombatPathTeleportEvent const &>::EvaluateFunction<&CombatTunnelPathController::ProcessEvent>(CombatPtr const &, CombatPathTeleportEvent const &);
+template CombatDelegateUtilities::CombatDelegateFactory1<CombatTunnelPathController, void, CombatPathStartedEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatTunnelPathController, void, CombatPathStartedEvent const &>(void (CombatTunnelPathController::*)(CombatPathStartedEvent const &));
+template CombatDelegateUtilities::CombatDelegateFactory1<CombatTunnelPathController, void, CombatPathTeleportEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatTunnelPathController, void, CombatPathTeleportEvent const &>(void (CombatTunnelPathController::*)(CombatPathTeleportEvent const &));
 template unsigned int CombatEventUtilities::GetEventID<CombatPathStartedEvent>();
 template unsigned int CombatEventUtilities::GetEventID<CombatPathTeleportEvent>();
 template AITimer * CombatBehaviorStack::GetObjectA<AITimer>(unsigned int) const;
 template unsigned int CombatBehaviorStack::GetObjectSize<AITimer>();
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<AITimer>();
 template void CombatBlackboardUtilities::LoadObject<AITimer>(BGSLoadGameBuffer *, AITimer &);
-template struct Emit<bool (*)(AITimer &, const AITimer &), &CombatBlackboardUtilities::MergeObjects<class AITimer>>;
+template bool CombatBlackboardUtilities::MergeObjects<AITimer>(AITimer &, AITimer const &);
 template void CombatEventSource::Register<CombatPathStartedEvent>(CombatDelegate<void (CombatPathStartedEvent const &)> const &);
 template void CombatEventSource::Register<CombatPathTeleportEvent>(CombatDelegate<void (CombatPathTeleportEvent const &)> const &);
 template void CombatBlackboardUtilities::SaveObject<AITimer>(BGSSaveGameBuffer *, AITimer &);
@@ -86,3 +94,8 @@ template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::Merge
 template unsigned int CombatEventT<CombatPathTeleportEvent>::QEventID();
 template struct Emit<const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & (CombatPathStartedEvent::*)() const, &CombatPathStartedEvent::QPath>;
 template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::SaveObject(BGSSaveGameBuffer *, void *) const;
+
+#ifdef BETAVERSION
+template void CombatBlackboardUtilities::DisplayDebugText<AITimer>(CombatDebugText const &, AITimer const &);
+template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::DisplayDebugText(CombatDebugText const &, void *) const;
+#endif

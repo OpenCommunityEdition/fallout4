@@ -4,81 +4,6 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 
-// @f4 0x14024a130
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned i   bstscattertable.h:916
-#pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
-#pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace f4m_14024a140 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC(uint32_t* hash, uint32_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
-#endif
-
-void BSTScatterTableBase_Rehash(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint32_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(DAT_1438cc980, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
-    entries = allocated;
-    counts.freeOffset = capacity;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt(table, entries, hash, slot->item);
-            }
-        }
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, oldEntries, false);
-    }
-}
-}   // namespace f4m_14024a140
-#pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
-#pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
-
 // @f4 0x14024a240
 // BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR *,BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPoli   bstscattertable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -442,20 +367,6 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl(HashTable* table, HashIterator* r
     return result;
 }
 }   // namespace f4m_14024a690
-
-// @f4 0x14024a780
-// PowerUtils::PowerGrid::RemoveEdge   workshop.cpp:2249
-namespace f4m_14024a790 {
-void PowerUtils_PowerGrid_RemoveEdgeFromNode(void* a, void* b, void* c, void* d);
-
-void PowerUtils_PowerGrid_RemoveEdge(void* a, void* b, void* c, void* d)
-{
-    if (b == c)
-        return;
-    PowerUtils_PowerGrid_RemoveEdgeFromNode(a, b, c, d);
-    PowerUtils_PowerGrid_RemoveEdgeFromNode(a, c, b, d);
-}
-}   // namespace f4m_14024a790
 
 // @f4 0x14024a7e0
 // PowerUtils::PowerGrid::RemoveEdgeFromNode   workshop.cpp:3597

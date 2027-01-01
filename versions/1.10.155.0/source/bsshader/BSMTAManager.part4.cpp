@@ -8,30 +8,6 @@
 #include <windows.h>
 #include <stdlib.h>
 
-// @f4 0x142860560
-// BSMTAManager::SetEnabled   bsmtamanager.cpp:313
-namespace f4m_142860570 {
-// mov byte ptr [rip -> BSMTAManager_Enabled], cl. // src: reasoned name
-
-extern "C" { extern unsigned char BSMTAManager_Enabled; }
-
-void BSMTAManager_SetEnabled(char v)
-{
-    BSMTAManager_Enabled = v;
-}
-}   // namespace f4m_142860570
-
-// @f4 0x142860570
-// BSMTAManager::QEnabled   bsmtamanager.cpp:322
-namespace f4m_142860580 {
-extern uint8_t BSMTAManager_Enabled;
-
-uint32_t BSMTAManager_QEnabled()
-{
-    return BSMTAManager_Enabled;
-}
-}   // namespace f4m_142860580
-
 // @f4 0x142860580
 // BSMTAManager::QIsCollecting   bsmtamanager.cpp:340
 namespace f4m_142860590 {
@@ -952,48 +928,6 @@ void BSMTAManager_CalculateBoneMatricesTask_Execute(void* apArg1)
     BSGraphics_Utility_CalculateBoneMatrices(*(void**)apArg1);
 }
 }   // namespace f4m_142861aa0
-
-// @f4 0x142861aa0
-// BSMTAManager::RegisterBatchRendererPassTask::Execute   bsmtamanager.cpp:173
-namespace f4m_142861ab0 {
-void BSBatchRenderer_RegisterPass(void* first, void* second);
-
-struct Pair {
-    void BSMTAManager_RegisterBatchRendererPassTask_Execute();
-
-    void* first;
-    void* second;
-};
-
-// Forwards the pair's two values to the shared routine.
-void Pair::BSMTAManager_RegisterBatchRendererPassTask_Execute()
-{
-    BSBatchRenderer_RegisterPass(first, second);
-}
-}   // namespace f4m_142861ab0
-
-// @f4 0x142861ab0
-// BSMTAManager::RegisterGeometryGroupPassTask::Execute   bsmtamanager.cpp:221
-namespace f4m_142861ac0 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
-	unsigned char u1c;
-};
-
-void BSBatchRenderer_RegisterGeometryGroupPass(unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned char);
-
-void BSMTAManager_RegisterGeometryGroupPassTask_Execute(Object* apThis)
-{
-	unsigned char v0 = apThis->u1c;
-	BSBatchRenderer_RegisterGeometryGroupPass(apThis->u0, apThis->u8, apThis->u18, apThis->u10, (unsigned char)v0);
-}
-}   // namespace f4m_142861ac0
 
 // @f4 0x142861ae0
 // BSMTAManager::RegisterObjectTask::Execute   bsmtamanager.cpp:80

@@ -41,24 +41,6 @@ extern "C" uint32_t BSSystemDir_NextEntry(Cls_141b56b40* self, uint8_t* out)
 }
 }   // namespace f4m_141b56b40
 
-// @f4 0x141b56bc0
-// BSSystemDir::MakeDir   bssystemdir_win32.cpp:77
-namespace f4m_141b56bd0 {
-extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char* path, void* security);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
-
-int BSTranslateFileError(unsigned long error);
-
-// src: Windows import (CreateDirectoryA, GetLastError); 0 on success, else the translated error. Name unknown.
-int BSSystemDir_MakeDir(const char* path)
-{
-    if (!CreateDirectoryA(path, 0)) {
-        return BSTranslateFileError(GetLastError());
-    }
-    return 0;
-}
-}   // namespace f4m_141b56bd0
-
 // @f4 0x141b56bf0
 // BSSystemDir::DoOpen   bssystemdir_win32.cpp:20
 namespace f4m_141b56c00 {

@@ -6,69 +6,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1402abc40
-// BGSRefCollectionAlias::BGSRefCollectionAlias   bgsrefcollectionalias.cpp:26
-namespace f4m_1402abc50 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned char uiValue;
-};
-extern void* DAT_142c6ae18[];
-void BGSRefAlias_ctor(Object* apThis);
-
-Object* BGSRefCollectionAlias_ctor(Object* apThis)
-{
-	BGSRefAlias_ctor(apThis);
-	apThis->pVtable = DAT_142c6ae18;
-	apThis->uiValue = 1;
-	return apThis;
-}
-}   // namespace f4m_1402abc50
-
-// @f4 0x1402abc70
-// BGSRefCollectionAlias::BGSRefCollectionAlias   bgsrefcollectionalias.cpp:33
-namespace f4m_1402abc80 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned char uiValue;
-};
-extern void* DAT_142c6ae18[];
-void BGSRefAlias_ctor_2(Object* apThis);
-
-Object* BGSRefCollectionAlias_ctor_2(Object* apThis)
-{
-	BGSRefAlias_ctor_2(apThis);
-	apThis->pVtable = DAT_142c6ae18;
-	apThis->uiValue = 1;
-	return apThis;
-}
-}   // namespace f4m_1402abc80
-
-// @f4 0x1402abca0
-// BGSRefCollectionAlias::BGSRefCollectionAlias   bgsrefcollectionalias.cpp:40
-namespace f4m_1402abcb0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned char uiValue;
-};
-extern void* DAT_142c6ae18[];
-void BGSRefAlias_ctor_3(Object* apThis);
-
-Object* BGSRefCollectionAlias_ctor_3(Object* apThis)
-{
-	BGSRefAlias_ctor_3(apThis);
-	apThis->pVtable = DAT_142c6ae18;
-	apThis->uiValue = 1;
-	return apThis;
-}
-}   // namespace f4m_1402abcb0
-
 // @f4 0x1402abcf0
 // BGSRefCollectionAlias::Load   bgsrefcollectionalias.cpp:52
 namespace f4m_1402abd00 {
@@ -159,50 +96,6 @@ extern "C" uint32_t lambda_d437f942_op_call(Holder* self, uint32_t* value)
     return 1;
 }
 }   // namespace f4m_1402ac0e0
-
-// @f4 0x1402ac300
-// <lambda_adbc509b500ee896c19cb03bc9c31e29>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402ac310 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_adbc509b_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402ac310
-
-// @f4 0x1402ac460
-// <lambda_5d6c2aef9fe868e7ca344c11d3bc891d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402ac470 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_5d6c2aef_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1402ac470
-
-// @f4 0x1402ac480
-// <lambda_5d6c2aef9fe868e7ca344c11d3bc891d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402ac490 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5d6c2aef(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1402ac490
 
 // @f4 0x1402ac550
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::ForEach<<lambda_1a7bc838b5939b7a77752ed2eebda932> >   bstarray.h:712

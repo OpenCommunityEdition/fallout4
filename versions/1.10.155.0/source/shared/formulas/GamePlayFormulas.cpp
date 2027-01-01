@@ -1,7 +1,9 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
+#include "game/ai/actor.h"
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<GameSettingCollection> fRechargeGoldMult;
@@ -9,6 +11,30 @@ extern SettingT<GameSettingCollection> fPotionMortPestleMult;
 extern SettingT<GameSettingCollection> fPickpocketSkillUsesCurve;
 extern SettingT<GameSettingCollection> fAlchemySkillFactor;
 extern SettingT<GameSettingCollection> fAlchemyIngredientInitMult;
+extern SettingT<GameSettingCollection> fActorStrengthEncumbranceMult;
+extern SettingT<GameSettingCollection> fPCBaseHealthMult;
+extern SettingT<GameSettingCollection> fEnchantmentPointsMult;
+extern SettingT<GameSettingCollection> fEnchantmentEffectPointsMult;
+extern SettingT<GameSettingCollection> fActorSwimBreathDamage;
+extern SettingT<GameSettingCollection> fImpactShaderMaxDistance;
+extern SettingT<GameSettingCollection> fImpactShaderMaxMagnitude;
+extern SettingT<GameSettingCollection> fImpactShaderMinMagnitude;
+extern SettingT<GameSettingCollection> fSprintActionPointsWeightMult;
+extern SettingT<GameSettingCollection> fSprintActionPointsWeightBase;
+extern SettingT<GameSettingCollection> fSprintActionPointsEndMult;
+extern SettingT<GameSettingCollection> fSprintActionPointsEndBase;
+extern SettingT<GameSettingCollection> fSprintActionPointsDrainMult;
+namespace nsCalculateItemValue { extern bool bSellingItem; }
+extern SettingT<GameSettingCollection> fXPDeathRewardHealthThreshold;
+extern SettingT<GameSettingCollection> fSkillUsageLockPickBroken;
+extern SettingT<GameSettingCollection> iSkillUsageSneakFullDetection;
+extern SettingT<GameSettingCollection> fSkillUsageSneakPerSecond;
+extern SettingT<GameSettingCollection> fSkillUsageRechargeMult;
+extern SettingT<GameSettingCollection> fEnchantingSkillCostBase;
+extern SettingT<GameSettingCollection> fEnchantingSkillCostScale;
+extern SettingT<GameSettingCollection> fEnchantingCostExponent;
+extern SettingT<GameSettingCollection> fEnchantingSkillCostMult;
+namespace nsCalculateItemValue { extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hBarterRef; }
 
 SettingT<GameSettingCollection> fBSUnitsPerFoot("fBSUnitsPerFoot", 22.0f);
 SettingT<GameSettingCollection> iActorLuckSkillBase("iActorLuckSkillBase", -20);
@@ -422,6 +448,23 @@ SettingT<GameSettingCollection> fPerkComponentRadarCheckDistance("fPerkComponent
 SettingT<GameSettingCollection> fPerkComponentRadarDeactivateDistance("fPerkComponentRadarDeactivateDistance", 96.0f);
 SettingT<GameSettingCollection> fPerkComponentRadarVATSBurstAmount("fPerkComponentRadarVATSBurstAmount", -1.5f);
 SettingT<GameSettingCollection> fPerkComponentRadarVATSBrightness("fPerkComponentRadarVATSBrightness", 0.33f);
+
+namespace GamePlayFormulas {
+
+float GetActorAmmoDesirability(unsigned short asAmmoDamage) {
+    return static_cast<float>(asAmmoDamage);
+}
+
+float GetActorClothingDesirability(unsigned int aiClothingValue) {
+    return static_cast<float>(aiClothingValue);
+}
+
+float GetActorArmorDesirability(float afActorArmorRating, float afHealth) {
+    return afActorArmorRating + afHealth;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fMoveWeightMin("fMoveWeightMin", 0.0f);
 SettingT<GameSettingCollection> fMoveWeightMax("fMoveWeightMax", 150.0f);
 SettingT<GameSettingCollection> fMoveEncumEffect("fMoveEncumEffect", 0.4f);
@@ -436,6 +479,20 @@ SettingT<GameSettingCollection> fSprintEncumbranceMult("fSprintEncumbranceMult",
 
 namespace GamePlayFormulas {
 
+float GetActorMaxEncumbrance(float afStrength) {
+    if (fActorStrengthEncumbranceMult.Float() * afStrength >= 0.0f)
+        return fActorStrengthEncumbranceMult.Float() * afStrength;
+    return 0.0f;
+}
+
+float GetActorObjectDesirability(unsigned int aiValue) {
+    return static_cast<float>(aiValue);
+}
+
+int CalcPCBaseHealth(int aiValue, int aiValue2) {
+    return static_cast<int>(fPCBaseHealthMult.Float()) * aiValue2;
+}
+
 int BuyRecharge(float afMaxCharge, float afCurrentCharge) {
     return static_cast<int>((afMaxCharge - afCurrentCharge) * fRechargeGoldMult.Float());
 }
@@ -444,11 +501,32 @@ float CalculatePotionStrength(float afMortorQuality, float afChance) {
     return fPotionMortPestleMult.Float() * afMortorQuality + afChance;
 }
 
+float SwimBreathDamage(int aiMaxHealth) {
+    return static_cast<float>(aiMaxHealth) * fActorSwimBreathDamage.Float();
+}
+
+float CalculateEnchantmentCost(float afBaseCost, float afEnchantpoints, float afMagicEffectpoints) {
+    if (afBaseCost != 0.0f)
+        return fEnchantmentPointsMult.Float() * afEnchantpoints + afBaseCost + fEnchantmentEffectPointsMult.Float() * afMagicEffectpoints;
+    return 0.0f;
+}
+
 }  // namespace GamePlayFormulas
 
 SettingT<GameSettingCollection> fImpactShaderMaxDistance("fImpactShaderMaxDistance", 5000.0f);
 SettingT<GameSettingCollection> fImpactShaderMinMagnitude("fImpactShaderMinMagnitude", 0.1f);
 SettingT<GameSettingCollection> fImpactShaderMaxMagnitude("fImpactShaderMaxMagnitude", 5.0f);
+
+namespace GamePlayFormulas {
+
+float CalcImpactShaderAmount(float afDistance) {
+    if (afDistance > fImpactShaderMaxDistance.Float())
+        return 0.0f;
+    return (1.0f - afDistance / fImpactShaderMaxDistance.Float()) * (fImpactShaderMaxMagnitude.Float() - fImpactShaderMinMagnitude.Float()) + fImpactShaderMinMagnitude.Float();
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> iXPBase("iXPBase", 1000);
 SettingT<GameSettingCollection> iXPBumpBase("iXPBumpBase", 100);
 SettingT<GameSettingCollection> fHackingExperienceBase("fHackingExperienceBase", 10.0f);
@@ -502,6 +580,15 @@ SettingT<GameSettingCollection> fDiffMultEffectDuration_VH("fDiffMultEffectDurat
 SettingT<GameSettingCollection> fDiffMultEffectDuration_SV("fDiffMultEffectDuration_SV", 0.1f);
 SettingT<GameSettingCollection> fDiffMultEffectDuration_TSV("fDiffMultEffectDuration_TSV", 0.1f);
 SettingT<GameSettingCollection> fXPDeathRewardHealthThreshold("fXPDeathRewardHealthThreshold", 0.75f);
+
+namespace GamePlayFormulas {
+
+bool ShouldRewardExperienceForKill(float afPCDamage, float afOriginalHealth) {
+    return afPCDamage >= fXPDeathRewardHealthThreshold.Float() * afOriginalHealth;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fLockSkillBase("fLockSkillBase", 0.0f);
 SettingT<GameSettingCollection> fLockSkillMult("fLockSkillMult", 12.0f);
 SettingT<GameSettingCollection> fLockMaxChance("fLockMaxChance", 1.0f);
@@ -517,6 +604,15 @@ SettingT<GameSettingCollection> fSkillUsageLockPickAverage("fSkillUsageLockPickA
 SettingT<GameSettingCollection> fSkillUsageLockPickHard("fSkillUsageLockPickHard", 4.0f);
 SettingT<GameSettingCollection> fSkillUsageLockPickVeryHard("fSkillUsageLockPickVeryHard", 5.0f);
 SettingT<GameSettingCollection> fSkillUsageLockPickBroken("fSkillUsageLockPickBroken", 1.0f);
+
+namespace GamePlayFormulas {
+
+float GetLockPickBrokenSkillUsage() {
+    return fSkillUsageLockPickBroken.Float();
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fLockpickBrokenPicksMult("fLockpickBrokenPicksMult", 5.0f);
 SettingT<GameSettingCollection> fLockpickSkillSweetSpotBase("fLockpickSkillSweetSpotBase", 0.82f);
 SettingT<GameSettingCollection> fLockpickSkillSweetSpotMult("fLockpickSkillSweetSpotMult", 0.012f);
@@ -540,29 +636,81 @@ SettingT<GameSettingCollection> iSkillUsageSneakMinDetection("iSkillUsageSneakMi
 SettingT<GameSettingCollection> iSkillUsageSneakFullDetection("iSkillUsageSneakFullDetection", 100);
 SettingT<GameSettingCollection> fSkillUsageSneakPerSecond("fSkillUsageSneakPerSecond", 0.5f);
 SettingT<GameSettingCollection> fSkillUsageSneakHidden("fSkillUsageSneakHidden", 2.5f);
+
+namespace GamePlayFormulas {
+
+float GetSneakPerSecondSkillUsage(int aiDetectionLevel) {
+    if (aiDetectionLevel != 0 && aiDetectionLevel < iSkillUsageSneakFullDetection.Int() && aiDetectionLevel != -1000)
+        return fSkillUsageSneakPerSecond.Float();
+    return 0.0f;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fSkillUsageRechargeMult("fSkillUsageRechargeMult", 1.0f);
+
+namespace GamePlayFormulas {
+
+float GetRechargeSkillUsage(float afSoulGemAmount) {
+    return fSkillUsageRechargeMult.Float() * afSoulGemAmount;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fEnchantingSkillFactor("fEnchantingSkillFactor", 3.0f);
 SettingT<GameSettingCollection> fEnchantingSkillCostBase("fEnchantingSkillCostBase", 0.005f);
 SettingT<GameSettingCollection> fEnchantingSkillCostMult("fEnchantingSkillCostMult", 3.0f);
 SettingT<GameSettingCollection> fEnchantingSkillCostScale("fEnchantingSkillCostScale", 0.5f);
 SettingT<GameSettingCollection> fEnchantingCostExponent("fEnchantingCostExponent", 1.1f);
+
+namespace GamePlayFormulas {
+
+float CalculateEnchantingCost(float afBaseCost, float afEnchantingSkill) {
+    return (1.0f - powf(fEnchantingSkillCostBase.Float() * afEnchantingSkill, fEnchantingSkillCostScale.Float())) * (powf(afBaseCost,
+        fEnchantingCostExponent.Float()) * fEnchantingSkillCostMult.Float());
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fAlchemyIngredientInitMult("fAlchemyIngredientInitMult", 4.0f);
 SettingT<GameSettingCollection> fAlchemySkillFactor("fAlchemySkillFactor", 2.0f);
 
 namespace GamePlayFormulas {
 
 float CalculateAlchemyPower(float afAlchemySkill) {
-    return fAlchemyIngredientInitMult.Float() * (1.0f + (fAlchemySkillFactor.Float() - 1.0f) * (0.01f *afAlchemySkill));
+    return fAlchemyIngredientInitMult.Float() * (1.0f + (fAlchemySkillFactor.Float() - 1.0f) * (0.01f * afAlchemySkill));
 }
 
 }  // namespace GamePlayFormulas
 
 SettingT<GameSettingCollection> fSmithingWeaponMax("fSmithingWeaponMax", 10.0f);
 SettingT<GameSettingCollection> fSmithingArmorMax("fSmithingArmorMax", 10.0f);
+
+namespace GamePlayFormulas {
+
+void SetBarterRef(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahBarterRef) {
+    nsCalculateItemValue::hBarterRef = ahBarterRef;
+}
+
+void SetBarterSelling(bool abBarterSelling) {
+    nsCalculateItemValue::bSellingItem = abBarterSelling;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fSprintActionPointsWeightBase("fSprintActionPointsWeightBase", 1.0f);
 SettingT<GameSettingCollection> fSprintActionPointsWeightMult("fSprintActionPointsWeightMult", 0.0f);
 SettingT<GameSettingCollection> fSprintActionPointsEndBase("fSprintActionPointsEndBase", 1.0f);
 SettingT<GameSettingCollection> fSprintActionPointsEndMult("fSprintActionPointsEndMult", 0.0f);
+
+namespace GamePlayFormulas {
+
+float CalcSprintingActionPoints(float afEquippedWeight, float afElapsedTime, float afEndurance) {
+    return (fSprintActionPointsWeightMult.Float() * afEquippedWeight + fSprintActionPointsWeightBase.Float()) * afElapsedTime * (fSprintActionPointsEndMult.Float() * afEndurance + fSprintActionPointsEndBase.Float()) * fSprintActionPointsDrainMult.Float();
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fPickpocketSkillUsesCurve("fPickpocketSkillUsesCurve", 1.0f);
 
 namespace GamePlayFormulas {

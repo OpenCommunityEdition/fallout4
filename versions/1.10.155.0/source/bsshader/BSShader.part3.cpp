@@ -7,54 +7,6 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 
-// @f4 0x142890bd0
-// BSShader::SetupMaterial   bsshader.cpp:386
-namespace f4m_142890be0 {
-class BSShaderMaterial;
-
-class BSImagespaceShaderVatsTargetDebug {
-public:
-    virtual void SetupMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSImagespaceShaderVatsTargetDebug::SetupMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_142890be0
-
-// @f4 0x142890be0
-// BSShader::RestoreMaterial   bsshader.cpp:396
-namespace f4m_142890bf0 {
-class BSShaderMaterial;
-
-class BSImagespaceShaderVatsTargetDebug {
-public:
-    virtual void RestoreMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSImagespaceShaderVatsTargetDebug::RestoreMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_142890bf0
-
-// @f4 0x142890bf0
-// BSShader::SetupMaterialSecondary   bsshader.cpp:406
-namespace f4m_142890c00 {
-class BSShaderMaterial;
-
-class BSImagespaceShaderVatsTargetDebug {
-public:
-    virtual void SetupMaterialSecondary(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSImagespaceShaderVatsTargetDebug::SetupMaterialSecondary(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_142890c00
-
 // @f4 0x142890c00
 // BSShader::BSShader   bsshader.cpp:184
 namespace f4m_142890c10 {
@@ -207,20 +159,6 @@ uint64_t BSShader_dtor(uint64_t arg1)
 }
 }   // namespace f4m_142890d10
 
-// @f4 0x142890d90
-// BSShader::RecreateRendererData   bsshader.cpp:209
-namespace f4m_142890da0 {
-class BSImagespaceShaderVatsTargetDebug {
-public:
-    virtual void RecreateRendererData();
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSImagespaceShaderVatsTargetDebug::RecreateRendererData()
-{
-}
-}   // namespace f4m_142890da0
-
 // @f4 0x142890da0
 // BSShader::GetAlphaBlendMode   bsshader.cpp:218
 namespace f4m_142890db0 {
@@ -367,17 +305,6 @@ void BSShader_SetupBoneMatrices(void* unused, Owner_142890f10* owner, void* dstF
     }
 }
 }   // namespace f4m_142890f10
-
-// @f4 0x1428911c0
-// BSShader::InvalidateSkinInstance   bsshader.cpp:303
-namespace f4m_1428911d0 {
-extern void* DAT_146732e08;
-
-void BSShader_InvalidateSkinInstance()
-{
-    DAT_146732e08 = 0;
-}
-}   // namespace f4m_1428911d0
 
 // @f4 0x1428911e0
 // BSShader::BuildCommandBuffer   bsshader.cpp:948
@@ -547,44 +474,6 @@ void *BSShader::BuildCommandBuffer(BuildCommandBufferParam &aParam) {
   return buffer;
 }
 }   // namespace f4m_1428911f0
-
-// @f4 0x142891420
-// BSShader::ReloadShaders   bsshader.cpp:799
-namespace f4m_142891430 {
-void BSShader_DeleteShaders();
-
-void BSShader_ReloadShaders(void)
-{
-    BSShader_DeleteShaders();
-    return;
-}
-}   // namespace f4m_142891430
-
-// @f4 0x142891430
-// BSShader::ReloadShaders   bsshader.cpp:805
-namespace f4m_142891440 {
-// src: PC_PDB_2019 0x142891440
-class BSIStream;
-
-class BSReloadShaderI
-{
-public:
-    virtual void ReloadShaders(BSIStream* apStream) = 0;
-};
-
-class BSShader : public NiRefObject, public BSReloadShaderI
-{
-public:
-    virtual void ReloadShaders(BSIStream* apStream) override;
-    void Load(BSIStream* apStream);
-};
-
-// src: PC_PDB_2019 0x142891440
-void BSShader::ReloadShaders(BSIStream* apStream)
-{
-    Load(apStream);
-}
-}   // namespace f4m_142891440
 
 // @f4 0x142891440
 // BSShader::Load   bsshader.cpp:732
@@ -1410,26 +1299,6 @@ bool BSShader_BeginTechniqueCS(HashTable_142891fb0* table, uint32_t key)
     return ok;
 }
 }   // namespace f4m_142891fb0
-
-// @f4 0x142892010
-// BSShader::EndTechnique   bsshader.cpp:938
-namespace f4m_142892020 {
-extern void* BSShader_pCurrentVertexShader;
-extern void* BSShader_pCurrentHullShader;
-extern void* BSShader_pCurrentDomainShader;
-extern void* BSShader_pCurrentPixelShader;
-extern void* BSShader_pCurrentComputeShader;
-
-int BSShader_EndTechnique()
-{
-    BSShader_pCurrentVertexShader = 0;
-    BSShader_pCurrentHullShader = 0;
-    BSShader_pCurrentDomainShader = 0;
-    BSShader_pCurrentPixelShader = 0;
-    BSShader_pCurrentComputeShader = 0;
-    return 0;
-}
-}   // namespace f4m_142892020
 
 // @f4 0x1428921e0
 // BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int,BSGraphics::DomainShader *> >::GetAt<BSGraphics::DomainShader *>   bstscattertable.h:342

@@ -581,169 +581,6 @@ void LoadDebrisPrefs() {
 }
 }   // namespace f4m_14025fa40
 
-// @f4 0x14025ffc0
-// <lambda_6c6a24e90b07b65065975373df5534a9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14025ffd0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_6c6a24e9_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14025ffd0
-
-// @f4 0x140260040
-// <lambda_dac6b0aabbe5e7002d3e0b5c9119d7f4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140260050 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_dac6b0aa_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140260050
-
-// @f4 0x1402600d0
-// <lambda_21c9cc1a2cc0770b6ca17a65d9d20563>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402600e0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_21c9cc1a_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402600e0
-
-// @f4 0x140260120
-// <lambda_21c9cc1a2cc0770b6ca17a65d9d20563>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140260130 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_21c9cc1a(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140260130
-
-// @f4 0x1402601a0
-// <lambda_dd4abb8e1347bcce05e49c1725a39a0c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402601b0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_dd4abb8e_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1402601b0
-
-// @f4 0x1402601c0
-// <lambda_dd4abb8e1347bcce05e49c1725a39a0c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402601d0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_dd4abb8e(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1402601d0
-
-// @f4 0x140260510
-// BSVisit::TraverseScenegraphAVObjects<NVFlex::CollectMeshes>   bsnodevisitation.h:394
-namespace f4m_140260520 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int NVFlex_CollectMeshes_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = NVFlex_CollectMeshes_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140260520
-
 // @f4 0x140260c40
 // NVFlex::CollectMeshes::CollectMeshes
 namespace f4m_140260c50 {
@@ -1235,19 +1072,6 @@ void* __stdcall std_basic_ofstream_scalar_deleting_destructor(void* self, unsign
 }
 }   // namespace f4m_1402614e0
 
-// @f4 0x140261a30
-// BSGeometry::CalculateVertexAttributeStreamExt   bsgeometry.h:184
-namespace f4m_140261a40 {
-// src: tests corresponding flags in two groups whose starting bits are 44 and 54.
-int ArePairedFlagsEqual(uint64_t flags, unsigned int index)
-{
-    uint64_t mask = (uint64_t(1) << (44 + index)) |
-                    (uint64_t(1) << (54 + index));
-    uint64_t selected = flags & mask;
-    return selected == mask || selected == 0;
-}
-}   // namespace f4m_140261a40
-
 // @f4 0x140261cb0
 // DirectX::PackedVector::XMConvertHalfToFloat   directxpackedvector.inl:29
 namespace f4m_140261cc0 {
@@ -1535,18 +1359,6 @@ int std_basic_filebuf_underflow(StreamBuffer_140263a50* streamBuf)
 }
 }   // namespace f4m_140263a50
 
-// @f4 0x1429bd3a0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429bd3b0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429bd3b0
-
 // @f4 0x1429bd3b0
 // NVFlex::`dynamic initializer for 'creatureTemplates''   debris.cpp:349
 namespace f4m_1429bd3c0 {
@@ -1677,65 +1489,6 @@ void NVFlex_init_explosionTemplates()
     atexit_f(NVFlex_destroy_explosionTemplates);
 }
 }   // namespace f4m_1429bd4e0
-
-// @f4 0x1429bd500
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429bd510 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429bd510
-
-// @f4 0x1429bd520
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429bd530 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e1144;
-extern "C" float DAT_1458e1148;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e1144 = v;
-    DAT_1458e1148 = v;
-}
-}   // namespace f4m_1429bd530
-
-// @f4 0x1429bd550
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429bd560 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e1134;
-extern "C" float DAT_1458e1138;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e1134 = v;
-    DAT_1458e1138 = v;
-}
-}   // namespace f4m_1429bd560
-
-// @f4 0x142b60bd0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b60be0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b60be0
 
 // @f4 0x142b60bf0
 // NVFlex::`dynamic atexit destructor for 'creatureTemplates''

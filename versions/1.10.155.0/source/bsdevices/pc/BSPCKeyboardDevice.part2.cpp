@@ -2,27 +2,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141b2eff0
-// BSPCKeyboardDevice::Initialize   bspckeyboarddevice.cpp:16
-namespace f4m_141b2f000 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-};
-
-
-void BSPCKeyboardDevice_Initialize(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
-    return;
-}
-}   // namespace f4m_141b2f000
-
 // @f4 0x141b2f000
 // BSPCKeyboardDevice::Poll   bspckeyboarddevice.cpp:28
 namespace f4m_141b2f010 {
@@ -63,35 +42,6 @@ void BSPCKeyboardDevice::Poll(float afPollDelta) {
     memcpy(dst, src, 256);
 }
 }   // namespace f4m_141b2f010
-
-// @f4 0x141b2f120
-// BSPCKeyboardDevice::Shutdown   bspckeyboarddevice.cpp:22
-namespace f4m_141b2f130 {
-class BSPCKeyboardDevice;
-
-void BSPCKeyboardDevice_Shutdown(BSPCKeyboardDevice*)
-{
-}
-}   // namespace f4m_141b2f130
-
-// @f4 0x141b2f130
-// BSPCKeyboardDevice::ClearInputState   bspckeyboarddevice.cpp:170
-namespace f4m_141b2f140 {
-extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
-
-struct State_141b2f140 {
-    char unk000[0x70];
-    char current[0x100];   // 70
-    char previous[0x100];  // 170
-};
-
-// src: reasoned; clears both 256-byte state tables. Name unknown.
-void BSPCKeyboardDevice_ClearInputState(State_141b2f140* state)
-{
-    memset(state->current, 0, 0x100);
-    memset(state->previous, 0, 0x100);
-}
-}   // namespace f4m_141b2f140
 
 // @f4 0x141b2f170
 // BSPCKeyboardDevice::ProcessWinPCRawInput   bspckeyboarddevice.cpp:43
@@ -196,15 +146,3 @@ done:
     ;
 }
 }   // namespace f4m_141b2f180
-
-// @f4 0x141b2f350
-// BSPCKeyboardDevice::ProcessWinPCCharInput   bspckeyboarddevice.cpp:163
-namespace f4m_141b2f360 {
-extern void* DAT_145a5fa60;
-void BSInputEventQueue_AddCharEvent(void*);
-
-void BSPCKeyboardDevice_ProcessWinPCCharInput()
-{
-    BSInputEventQueue_AddCharEvent(DAT_145a5fa60);
-}
-}   // namespace f4m_141b2f360

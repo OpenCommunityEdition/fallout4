@@ -312,48 +312,6 @@ void* Json_BuiltStyledStreamWriter_scalar_deleting_destructor(void* object, uint
 }
 }   // namespace f4m_14148c8a0
 
-// @f4 0x14148c9a0
-// Json::Exception::`scalar deleting destructor'
-namespace f4m_14148c9b0 {
-void op_delete(void* allocation) throw();
-
-template <class T>
-struct GameAllocator : std::allocator<T>
-{
-    template <class U>
-    struct rebind
-    {
-        typedef GameAllocator<U> other;
-    };
-
-    void deallocate(T* allocation, size_t) throw()
-    {
-        op_delete(allocation);
-    }
-};
-
-namespace Json
-{
-    class Exception : public std::exception
-    {
-    public:
-        virtual ~Exception() throw() {}
-        Exception* Json_Exception_scalar_deleting_destructor(uint32_t flags);
-
-    private:
-        std::basic_string<char, std::char_traits<char>, GameAllocator<char> > message;
-    };
-
-    Exception* Exception::Json_Exception_scalar_deleting_destructor(uint32_t flags)
-    {
-        this->Exception::~Exception();
-        if ((flags & 1) != 0)
-            op_delete(this);
-        return this;
-    }
-}
-}   // namespace f4m_14148c9b0
-
 // @f4 0x14148ca10
 // Json::CharReader::Factory::`scalar deleting destructor'
 namespace f4m_14148ca20 {
@@ -369,46 +327,6 @@ void* DeleteJsonCharReaderFactory(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_14148ca20
-
-// @f4 0x14148ca40
-// Json::StreamWriter::Factory::`scalar deleting destructor'
-namespace f4m_14148ca50 {
-extern const void* const DAT_142db8780[];
-void op_delete(void* storage);
-
-// src: RTTI JsonStreamWriterFactory; REASONED destroys the object and conditionally releases its storage.
-void* DeleteJsonStreamWriterFactory(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142db8780;
-    if (flags & 1) {
-        op_delete(object);
-    }
-    return object;
-}
-}   // namespace f4m_14148ca50
-
-// @f4 0x14148cae0
-// Json::OurCharReader::`scalar deleting destructor'
-namespace f4m_14148caf0 {
-extern "C" void Json_OurReader_dtor(void* self);
-extern "C" void op_delete(void* ptr);
-extern "C" void* DAT_142db8750;
-
-struct Json_CharReader_14148caf0 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-extern "C" Json_CharReader_14148caf0* Json_OurCharReader_scalar_deleting_destructor(Json_CharReader_14148caf0* self, uint32_t flags)
-{
-    Json_OurReader_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
-    self->vtable = &DAT_142db8750;
-    if (flags & 1) {
-        op_delete(self);
-    }
-    return self;
-}
-}   // namespace f4m_14148caf0
 
 // @f4 0x14148cb70
 // Json::RuntimeError::`scalar deleting destructor'
@@ -454,22 +372,6 @@ Exception* Exception::Json_RuntimeError_scalar_deleting_destructor(uint32_t flag
 }
 }   // namespace f4m_14148cb80
 
-// @f4 0x14148cbe0
-// Json::StreamWriter::`scalar deleting destructor'
-namespace f4m_14148cbf0 {
-extern const void* const DAT_142db8798[];
-void op_delete(void* storage);
-
-// src: RTTI JsonStreamWriter; REASONED destroys the object and conditionally releases its storage.
-void* DeleteJsonStreamWriter(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142db8798;
-    if (flags & 1) {
-        op_delete(object);
-    }
-    return object;
-}
-}   // namespace f4m_14148cbf0
-
 // @f4 0x14148cd10
 // Json::StyledWriter::`scalar deleting destructor'
 namespace f4m_14148cd20 {
@@ -486,22 +388,6 @@ void* Json_StyledWriter_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14148cd20
-
-// @f4 0x14148cd40
-// Json::Writer::`scalar deleting destructor'
-namespace f4m_14148cd50 {
-extern const void* const DAT_142db87c8[];
-void op_delete(void* storage);
-
-// src: RTTI JsonWriter; REASONED destroys the object and conditionally releases its storage.
-void* DeleteJsonWriter(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142db87c8;
-    if (flags & 1) {
-        op_delete(object);
-    }
-    return object;
-}
-}   // namespace f4m_14148cd50
 
 // @f4 0x14148cd70
 // Json::IsIntegral   jsoncpp.cpp:3599

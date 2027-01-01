@@ -3,29 +3,6 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x14081c3c0
-// BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo   bslimbikmodifierutility.cpp:30
-namespace f4m_14081c3d0 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned __int64 u10;
-};
-extern void* DAT_142d05d28[];
-void BSLimbIKModifierCastInfo_ctor(Object* apThis);
-
-Object* BSLimbIKModifierUtilityCastInfo_ctor(Object* apThis)
-{
-	BSLimbIKModifierCastInfo_ctor(apThis);
-	apThis->pVtable = DAT_142d05d28;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_14081c3d0
-
 // @f4 0x14081c410
 // BSLimbIKModifierUtilityCastInfo::SetCastInfo   bslimbikmodifierutility.cpp:44
 namespace f4m_14081c420 {
@@ -155,18 +132,6 @@ BSLimbIKModifierUtility* BSLimbIKModifierUtility_ctor(BSLimbIKModifierUtility* o
 }
 }   // namespace f4m_14081c4f0
 
-// @f4 0x14081c560
-// BSLimbIKModifierUtility::GetConversionScaleImpl   bslimbikmodifierutility.cpp:100
-namespace f4m_14081c570 {
-extern float fHk2BSScaleSC;  // a float setting or constant
-
-// src: reasoned name (one instance of a value getter). Returns the float.
-float BSLimbIKModifierUtility_GetConversionScaleImpl()
-{
-    return fHk2BSScaleSC;
-}
-}   // namespace f4m_14081c570
-
 // @f4 0x14081c570
 // BSLimbIKModifierUtility::ConstructPickCacheImpl   bslimbikmodifierutility.cpp:113
 namespace f4m_14081c580 {
@@ -229,66 +194,6 @@ Status_14081c580 BSLimbIKModifierUtility::BSLimbIKModifierUtility_ConstructPickC
 }
 }   // namespace f4m_14081c580
 
-// @f4 0x14081c910
-// <lambda_fa563f56cba37591a925134e21d212c3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14081c920 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_fa563f56_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_14081c920
-
-// @f4 0x14081cab0
-// <lambda_654da1c945241193e6759b20a8c092f5>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14081cac0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_654da1c9_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14081cac0
-
-// @f4 0x14081cad0
-// <lambda_654da1c945241193e6759b20a8c092f5>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14081cae0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_654da1c9(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14081cae0
-
 // @f4 0x142a6c880
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a6c890 {
@@ -321,17 +226,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_142a6c8c0
 
-// @f4 0x142a6c8e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a6c8f0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a6c8f0
-
 // @f4 0x142a6c8f0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a6c900 {
@@ -353,89 +247,6 @@ void* init_MaxKeyValue_5(void) {
     return atexit_f(&destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142a6c910
-
-// @f4 0x142a6c960
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a6c970 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6c970
-
-// @f4 0x142a6c980
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a6c990 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a6c990
-
-// @f4 0x142a6c9a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a6c9b0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a6c9b0
-
-// @f4 0x142a6c9c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a6c9d0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a6c9d0
-
-// @f4 0x142a6c9e0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a6c9f0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a58934;
-extern float DAT_145a58938;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a58934 = fBS2HkScaleSC_f;
-    DAT_145a58938 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a6c9f0
-
-// @f4 0x142a6ca10
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a6ca20 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a58924;
-extern float DAT_145a58928;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a58924 = fHk2BSScaleSC;
-    DAT_145a58928 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6ca20
 
 // @f4 0x142bc2a30
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -466,16 +277,6 @@ void DestroyNiPtrArray_142bc2a40() {
     }
 }
 }   // namespace f4m_142bc2a40
-
-// @f4 0x142bc2ab0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bc2ac0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142bc2ac0
 
 // @f4 0x142bc2ac0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -41,71 +41,6 @@ SortKey* Render_SortKey_ctor(SortKey* self, int textType, bool is3D) {
 }
 }   // namespace f4m_142477a60
 
-// @f4 0x142477ab0
-// Scaleform::Render::TextLayerPrimitive::TextLayerPrimitive   render_textprimitivebundle.h:53
-namespace f4m_142477ac0 {
-// The engine's refcount-base constructor at +0x00 (called, not inlined).
-// src: traced callee
-extern "C" void Render_Primitive_ctor(void* self, void* a2, void* a3);
-
-// The primary base: the refcounted core object; its first slot holds the
-// primary interface table.  src: reasoned name
-struct RefCountedCore {
-    void* table;     // 0x00
-    uint64_t pad08;  // 0x08
-
-    RefCountedCore(void* a, void* b) { Render_Primitive_ctor(this, a, b); }
-};
-
-// The secondary base at +0x10: its first slot holds the secondary interface
-// table and its int member sits at +0x50 (absolute +0x60).
-// src: reasoned name (layout from the constructor's stores)
-struct InterfaceBase {
-    void* table;           // 0x00 (absolute +0x10)
-    uint8_t pad008[0x48];  // 0x08
-    int value;             // 0x50 (absolute +0x60)
-
-    InterfaceBase(int f) : value(f) {}
-};
-
-// The two interface tables the object installs.  The primary table's first
-// entry is the deleting destructor at 0x142477e30; the secondary table holds
-// the adjustor thunk at 0x142477da4.  src: reasoned name (constructor targets)
-extern "C" void* DAT_14302b540;
-extern "C" void* DAT_14302b548;
-
-// Installs both interface tables into the object's two slots, after the
-// refcount core and the interface base are initialized.
-// src: reasoned name
-struct InterfaceInstaller {
-    InterfaceInstaller(RefCountedCore* primary, InterfaceBase* secondary)
-    {
-        primary->table = &DAT_14302b540;
-        secondary->table = &DAT_14302b548;
-    }
-};
-
-// The 0x80-byte object built by the factory at 0x142478ad0: the two bases,
-// then three pointer fields at +0x68.  src: reasoned name
-struct BuiltObject : RefCountedCore, InterfaceBase, InterfaceInstaller {
-    void* field68;  // 0x68
-    void* field70;  // 0x70
-    void* field78;  // 0x78
-
-    BuiltObject(void* a, int f, void* b);
-};
-
-// Builds the object: core constructor with the two pointers, the interface
-// base's int, both interface tables, then the three null fields.
-// src: reasoned name
-BuiltObject::BuiltObject(void* a, int f, void* b)
-    : RefCountedCore(a, b), InterfaceBase(f),
-      InterfaceInstaller(static_cast<RefCountedCore*>(this), static_cast<InterfaceBase*>(this)),
-      field68(NULL), field70(NULL), field78(NULL)
-{
-}
-}   // namespace f4m_142477ac0
-
 // @f4 0x142477b00
 // Scaleform::Render::TextPrimitiveBundle::TextPrimitiveBundle   render_textprimitivebundle.cpp:399
 namespace f4m_142477b10 {
@@ -152,48 +87,6 @@ Object* Render_TextPrimitiveBundle_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_142477b10
-
-// @f4 0x142477c20
-// Scaleform::Render::TextLayerPrimitive::~TextLayerPrimitive
-namespace f4m_142477c30 {
-class Type_146577eb0;
-struct Object;
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(unsigned __int64);
-};
-
-struct Object
-{
-	char pad00[0x68];
-	unsigned __int64 u68;
-};
-
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-void Render_Primitive_dtor(Object*);
-
-void Render_TextLayerPrimitive_dtor(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u68;
-	Scaleform_Memory_pGlobalHeap->V12(v0);
-	Render_Primitive_dtor(apThis);
-}
-}   // namespace f4m_142477c30
 
 // @f4 0x142477c50
 // Scaleform::Render::TextPrimitiveBundle::~TextPrimitiveBundle   render_textprimitivebundle.cpp:402
@@ -275,27 +168,6 @@ UnkObject *Render_SKI_TextPrimitive_scalar_deleting_destructor(UnkObject *object
     return object;
 }
 }   // namespace f4m_142477e00
-
-// @f4 0x142477e20
-// Scaleform::Render::TextLayerPrimitive::`scalar deleting destructor'
-namespace f4m_142477e30 {
-extern void* Scaleform_Memory_pGlobalHeap;
-
-void Render_Primitive_dtor(void* pPrimitive);
-
-void* Render_TextLayerPrimitive_scalar_deleting_destructor(void* pTextLayerPrimitive, uint32_t flags)
-{
-    void** pHeap = *(void***)Scaleform_Memory_pGlobalHeap;
-    ((void (*)(void*, void*))pHeap[0x60 / 8])(Scaleform_Memory_pGlobalHeap, *(void**)((char*)pTextLayerPrimitive + 0x68));
-    Render_Primitive_dtor(pTextLayerPrimitive);
-    if (flags & 1)
-    {
-        pHeap = *(void***)Scaleform_Memory_pGlobalHeap;
-        ((void (*)(void*, void*))pHeap[0x60 / 8])(Scaleform_Memory_pGlobalHeap, pTextLayerPrimitive);
-    }
-    return pTextLayerPrimitive;
-}
-}   // namespace f4m_142477e30
 
 // @f4 0x142477e70
 // Scaleform::Render::TextPrimitiveBundle::`scalar deleting destructor'
@@ -729,16 +601,6 @@ void Owner::Render_TextPrimitiveBundle_EmitToHAL(const void* key, DrawContext* c
 }
 }   // namespace f4m_1424781d0
 
-// @f4 0x142478200
-// Scaleform::Render::TextEmitBuffer::EndEmitting   render_textprimitivebundle.cpp:131
-namespace f4m_142478210 {
-struct Obj {
-    void* m_value;
-};
-
-void Render_TextEmitBuffer_EndEmitting(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_142478210
-
 // @f4 0x142478260
 // Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>,2>::InsertAt   render_containers.h:1240
 namespace f4m_142478270 {
@@ -759,18 +621,6 @@ bool Render_ArrayReserveLH_Mov_InsertAt(void* a, void* b, void** value)
     return false;
 }
 }   // namespace f4m_142478270
-
-// @f4 0x1424782b0
-// Scaleform::Render::TextPrimitiveBundle::InsertEntry   render_textprimitivebundle.cpp:406
-namespace f4m_1424782c0 {
-void Render_Bundle_InsertEntry();
-
-void Render_TextPrimitiveBundle_InsertEntry(void)
-{
-    Render_Bundle_InsertEntry();
-    return;
-}
-}   // namespace f4m_1424782c0
 
 // @f4 0x1424782d0
 // Scaleform::Render::TextLayerPrimitive::PinEntryBatches   render_textprimitivebundle.cpp:373

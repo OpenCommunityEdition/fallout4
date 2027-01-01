@@ -11,15 +11,9 @@
 "?hkClass_ctor@f4m_142ae97d0@@YAXPEAVhkClass@1@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142ae9830@@YAPEAUhkClass@1@PEAU21@PEBDPEBU21@HPEAPEBU21@HPEBUhkClassEnum@1@HPEBUhkClassMember@1@HPEBXPEBUhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142ae9890@@YAXPEAVhkClass@1@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkcdDynamicTreeAnisotropicMetricClass_f@f4m_141a975e0@@3PAEA": "?hkcdDynamicTreeAnisotropicMetricClass@@3VhkClass@@B",
 "?hkcdDynamicTreeAnisotropicMetricClass_f@f4m_142ae97d0@@3VhkClass@1@A": "?hkcdDynamicTreeAnisotropicMetricClass@@3VhkClass@@B",
-"?hkcdDynamicTreeBalanceMetricClass_f@f4m_141a975d0@@3PAEA": "?hkcdDynamicTreeBalanceMetricClass@@3VhkClass@@B",
 "?hkcdDynamicTreeBalanceMetricClass_f@f4m_142ae9830@@3UhkClass@1@A": "?hkcdDynamicTreeBalanceMetricClass@@3VhkClass@@B",
-"?hkcdDynamicTreeCentroidMetricClass_f@f4m_141a975c0@@3PAEA": "?hkcdDynamicTreeCentroidMetricClass@@3VhkClass@@B",
 "?hkcdDynamicTreeCentroidMetricClass_f@f4m_142ae9890@@3VhkClass@1@A": "?hkcdDynamicTreeCentroidMetricClass@@3VhkClass@@B",
-"?hkcdDynamicTree_AnisotropicMetric_staticClass@f4m_141a975e0@@YAPEAXXZ": "?staticClass@AnisotropicMetric@hkcdDynamicTree@@SAAEBVhkClass@@XZ",
-"?hkcdDynamicTree_BalanceMetric_staticClass@f4m_141a975d0@@YAPEAXXZ": "?staticClass@BalanceMetric@hkcdDynamicTree@@SAAEBVhkClass@@XZ",
-"?hkcdDynamicTree_CentroidMetric_staticClass@f4m_141a975c0@@YAPEAXXZ": "?staticClass@CentroidMetric@hkcdDynamicTree@@SAAEBVhkClass@@XZ",
 "?init_hkcdDynamicTreeBalanceMetricClass@f4m_142ae9830@@YAXXZ": "`dynamic initializer for 'hkcdDynamicTreeBalanceMetricClass''"
 }
 }

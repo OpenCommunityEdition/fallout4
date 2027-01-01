@@ -17,11 +17,16 @@ hkSimdFloat32 RayCastVisitor::getEarlyOutHitFraction() {
 
 }  // namespace
 
+unsigned int operator<(const TreeSortData &a, const TreeSortData &b) {
+    return a.m_key < b.m_key ? 1 : 0;
+}
+
 hkAabb16 &UpdateHelper::getAabb(unsigned int leafIdx) {
     return m_leafSpace[m_idxMap[static_cast<int>(leafIdx)]];
 }
 
-void hknpHybridBroadPhaseUtils::checkConsistency(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> *tree, hknpBody *bodies, hknpBodyId *idx, int numObjects) {}
+void hknpHybridBroadPhaseUtils::checkConsistency(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> *tree, hknpBody *bodies,
+                                                 hknpBodyId *idx, int numObjects) {}
 
 unsigned int Less::operator()(const hkRadixSort::SortData32 &a, const hkRadixSort::SortData32 &b) {
     return a.m_key < b.m_key;

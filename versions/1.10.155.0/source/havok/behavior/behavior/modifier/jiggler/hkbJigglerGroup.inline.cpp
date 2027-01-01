@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbBoneIndexArray;
 
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 

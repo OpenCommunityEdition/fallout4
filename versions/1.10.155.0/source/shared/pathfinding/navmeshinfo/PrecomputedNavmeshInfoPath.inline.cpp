@@ -1,27 +1,48 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PrecomputedNavmeshInfoPath.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/fileio/tes.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/pathfinding/navmeshinfo/precomputednavmeshinfopath.local.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
 
+template BSContainer::ForEachResult ForEachReferenceFunc<FindRoadMarkersFunctor>::operator()<TESObjectCELL>(TESObjectCELL &) const;
+template BSContainer::ForEachResult ForEachReferenceFunc<FindRoadMarkersFunctor>::operator()<TESObjectCELL>(TESObjectCELL *) const;
 template unsigned int AddUnique<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32> &, TESObjectREFR const *const &);
 template void BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::ConstructItems<BSNavmeshInfo const *const &>(unsigned int, unsigned int, BSNavmeshInfo const *const &);
 template unsigned int Find<BSNavmeshInfo const *, ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo const *>, BSScrapArrayAllocator, BSNavmeshInfo const *>(BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator> const &, BSNavmeshInfo const *const &, unsigned int, ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo const *> const &);
 template unsigned int Find<BSNavmeshInfo const *, BSScrapArrayAllocator, BSNavmeshInfo const *>(BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator> const &, BSNavmeshInfo const *const &);
 template unsigned int Find<TESObjectREFR const *, ArrayEqualFunctor<TESObjectREFR const *, TESObjectREFR const *>, BSTObjectArenaScrapAlloc, TESObjectREFR const *, 32>(BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32> const &, TESObjectREFR const *const &, ArrayEqualFunctor<TESObjectREFR const *, TESObjectREFR const *> const &);
 template unsigned int Find<TESObjectREFR const *, BSTObjectArenaScrapAlloc, TESObjectREFR const *, 32>(BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32> const &, TESObjectREFR const *const &);
+template BSContainer::ForEachResult TES::ForEachCell<ForEachReferenceFunc<FindRoadMarkersFunctor>>(ForEachReferenceFunc<FindRoadMarkersFunctor> const &, TESObjectCELL *, TESWorldSpace *);
+template void TESDataHandler::ForEachFormOfType<TES::WorldspaceForEachCellFunctor<ForEachReferenceFunc<FindRoadMarkersFunctor>>>(ENUM_FORM_ID, TES::WorldspaceForEachCellFunctor<ForEachReferenceFunc<FindRoadMarkersFunctor>> &);
+template BSContainer::ForEachResult TES::ForEachInteriorCell<ForEachReferenceFunc<FindRoadMarkersFunctor>>(ForEachReferenceFunc<FindRoadMarkersFunctor> const &, TESObjectCELL *);
+template BSContainer::ForEachResult TESObjectCELL::ForEachReference<FindRoadMarkersFunctor>(FindRoadMarkersFunctor const &);
 template TESObjectSTAT * GetFormAsTypeChecked<TESObjectSTAT>(TESForm *);
 template BSScrapArray<BSNavmeshInfo const *>::BSScrapArray(unsigned int);
 template BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
+template ForEachReferenceFunc<FindRoadMarkersFunctor>::ForEachReferenceFunc(FindRoadMarkersFunctor const &);
+template TES::WorldspaceForEachCellFunctor<ForEachReferenceFunc<FindRoadMarkersFunctor>>::WorldspaceForEachCellFunctor(ForEachReferenceFunc<FindRoadMarkersFunctor> const &, TESObjectCELL *);
 template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(TESObjectREFR const **, BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Page **&);
@@ -33,6 +54,7 @@ template TESObjectREFR const *& BSTObjectArena<TESObjectREFR const *, BSTObjectA
 template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo const *>::operator()(BSNavmeshInfo const *const &, BSNavmeshInfo const *const &) const;
 template bool ArrayEqualFunctor<TESObjectREFR const *, TESObjectREFR const *>::operator()(TESObjectREFR const *const &, TESObjectREFR const *const &) const;
+template BSContainer::ForEachResult TES::WorldspaceForEachCellFunctor<ForEachReferenceFunc<FindRoadMarkersFunctor>>::operator()(TESForm *) const;
 template unsigned int BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::Add(BSNavmeshInfo const *const &);
 template unsigned int BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Add(TESObjectREFR const *const &);
 template unsigned int BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::AddUninitialized();
@@ -50,5 +72,6 @@ template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::It
 template BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 #ifdef BETAVERSION
+template BSContainer::ForEachResult TES::ForEachReference<FindRoadMarkersFunctor>(FindRoadMarkersFunctor const &, TESObjectCELL *, TESWorldSpace *);
 template void BSTObjectArena<TESObjectREFR const *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 #endif

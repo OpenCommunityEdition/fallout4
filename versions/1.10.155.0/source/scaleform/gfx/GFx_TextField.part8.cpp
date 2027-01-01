@@ -1323,92 +1323,6 @@ void Scaleform_ArrayDH_dtor(Object* apArg1)
 }
 }   // namespace f4m_14228ff00
 
-// @f4 0x142290030
-// Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,Scaleform::String::NoCaseHashFunctor>,Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Rend   sf_hash.h:202
-namespace f4m_142290040 {
-struct Heap_142290040 {
-    void (**vtbl)(...);
-    void Free(void* p) {
-        reinterpret_cast<void (*)(Heap_142290040*, void*)>(vtbl[0x60 / 8])(this, p);
-    }
-};
-
-extern "C" {
-extern Heap_142290040* Scaleform_Memory_pGlobalHeap;
-}
-extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
-
-struct StrData_142290040 {
-    uint64_t pad00;
-    volatile long uiRefCount;
-};
-
-struct Entry_142290040 {
-    int64_t iNext;
-    uint64_t pad08;
-    uintptr_t uStrPtr;
-    void* pVal;
-};
-
-struct Table_142290040 {
-    uint64_t uiEntryCount;
-    uint64_t uiSizeMask;
-    Entry_142290040 aEntries[1];
-};
-
-struct HashSetBase_142290040 {
-    Table_142290040* pTable;
-
-    ~HashSetBase_142290040();
-};
-
-// Destroys all occupied entries in the hash set and frees its backing table.
-// src: PC_PDB_2019 0x142290040
-HashSetBase_142290040::~HashSetBase_142290040() {
-    if (pTable) {
-        for (uint64_t i = 0, n = pTable->uiSizeMask; i <= n; ++i) {
-            Entry_142290040* e = &pTable->aEntries[i];
-            if (e->iNext != -2) {
-                if (e->pVal) {
-                    Scaleform_RefCountNTSImpl_Release(e->pVal);
-                }
-                StrData_142290040* sd = reinterpret_cast<StrData_142290040*>(e->uStrPtr & ~uintptr_t(3));
-                if (_InterlockedDecrement(&sd->uiRefCount) == 0) {
-                    Scaleform_Memory_pGlobalHeap->Free(sd);
-                }
-                e->iNext = -2;
-            }
-        }
-        Scaleform_Memory_pGlobalHeap->Free(pTable);
-        pTable = 0;
-    }
-}
-}   // namespace f4m_142290040
-
-// @f4 0x142290180
-// Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,Scaleform::String::NoCaseHashFunctor>::~StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,Scaleform::
-namespace f4m_142290190 {
-// src: PC_PDB_2019 0x142290190
-class MemoryHeap {
-public:
-  virtual void VS0(); virtual void VS1(); virtual void VS2(); virtual void VS3(); virtual void VS4(); virtual void VS5();
-  virtual void VS6(); virtual void VS7(); virtual void VS8(); virtual void VS9(); virtual void VS10(); virtual void VS11();
-  virtual void Free(void* p);
-};
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-namespace Scaleform { struct RefCountNTSImpl { void Release() const; }; }
-using Scaleform::RefCountNTSImpl;
-struct StrData { __int64 Size; long RefCount; };
-struct HashNode { unsigned __int64 First; RefCountNTSImpl* Second; };
-void Scaleform_StringLH_HashNode_dtor(HashNode* self)
-{
-  if (self->Second) self->Second->Release();
-  StrData* d = (StrData*)(self->First & ~3ULL);
-  if (_InterlockedDecrement(&d->RefCount) == 0)
-    Scaleform_Memory_pGlobalHeap->Free(d);
-}
-}   // namespace f4m_142290190
-
 // @f4 0x142290280
 // Scaleform::GFx::TextField::ShadowParams::~ShadowParams
 namespace f4m_142290290 {
@@ -1732,124 +1646,6 @@ HandleSlot_1422908a0* Scaleform_StringLH_HashNode_op_assign(HandleSlot_1422908a0
     return self;
 }
 }   // namespace f4m_1422908a0
-
-// @f4 0x142290ab0
-// Scaleform::Render::Text::TextFilter::operator==   text_filterdesc.h:65
-namespace f4m_142290ac0 {
-extern "C" bool Render_BlurFilterParams_EqualsAll(const void*, const void*);
-struct Params { char pad[0x10]; float a, b, c; char pad2[0x24]; int d; float f, g; unsigned char e; };
-// src: PC_PDB_2019 0x142290ac0
-bool Equals(const Params* self, const Params* other) {
-
-    if (self->a != other->a) return false;
-    if (self->b != other->b) return false;
-    if (self->c != other->c) return false;
-    if (!Render_BlurFilterParams_EqualsAll((char*)self + 0x1c, (char*)other + 0x1c)) return false;
-    if (self->d != other->d) return false;
-    if (self->e != other->e) return false;
-    if (self->f != other->f) return false;
-    if (self->g != other->g) return false;
-    return true;
-}
-}   // namespace f4m_142290ac0
-
-// @f4 0x142290e70
-// Scaleform::StringHashLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,2,Scaleform::String::NoCaseHashFunctor,Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,Scalef
-namespace f4m_142290e80 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_HashSetBase_dtor(void*, int);
-
-void* Scaleform_StringHashLH_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_HashSetBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142290e80
-
-// @f4 0x142290eb0
-// Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,Scaleform::String::NoCaseHashFunctor>::`scalar deleting destructor'
-namespace f4m_142290ec0 {
-// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
-struct ImageDescHashNode;
-struct StringDataDesc;
-struct MemoryHeap;
-
-struct ImageDescHashNode
-{
-    void* First; // StringLH
-    void* Second; // Ptr<ImageDesc>
-};
-
-struct StringDataDesc
-{
-    uint8_t pad0[0x8];
-    long RefCount; // +0x8
-};
-
-struct MemoryHeap
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void Free(StringDataDesc*);
-};
-
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void op_delete(void*);
-void Scaleform_RefCountNTSImpl_Release(void*, int);
-
-// src: PC_PDB_2019 0x142290ec0 (Scaleform::StringLH_HashNode<Ptr<Text::ImageDesc>, String::NoCaseHashFunctor> scalar deleting destructor)
-void* ImageDescHashNode_ScalarDeletingDestructor(ImageDescHashNode* self, int flags)
-{
-    if (self->Second != 0)
-    {
-        Scaleform_RefCountNTSImpl_Release(self->Second, flags);
-    }
-    StringDataDesc* sub = (StringDataDesc*)(((unsigned __int64)self->First) & 0xfffffffffffffffc);
-    if (_InterlockedDecrement((long*)&sub->RefCount) == 0)
-    {
-        Scaleform_Memory_pGlobalHeap->Free(sub);
-    }
-    if ((flags & 1) != 0)
-    {
-        op_delete(self);
-    }
-    return self;
-}
-}   // namespace f4m_142290ec0
 
 // @f4 0x142290f10
 // Scaleform::Render::BlurFilter::`scalar deleting destructor'
@@ -2960,68 +2756,6 @@ void Scaleform_HashSetBase_Clear(Table_142291de0** self)
 }
 }   // namespace f4m_142291de0
 
-// @f4 0x142291e80
-// Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,Scaleform::String::NoCaseHashFunctor>,Scaleform::StringLH_HashNode<Scaleform::Ptr<Scal   sf_hash.h:1244
-namespace f4m_142291e90 {
-struct Manager_142290290;
-struct Object_1421275e0;
-
-struct MemoryManagerVtbl_142291e90;
-
-struct MemoryManager_142291e90
-{
-    MemoryManagerVtbl_142291e90* vtbl;
-};
-
-struct MemoryManagerVtbl_142291e90
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void (*unk60)(MemoryManager_142291e90* self, void* block);
-};
-
-struct RefCountedBlock_142291e90
-{
-    uint64_t unk00;
-    long refCount;
-};
-
-struct Handle_142291e90
-{
-    uint64_t marker;
-    uint64_t unk08;
-    RefCountedBlock_142291e90* block;
-    void* child;
-};
-
-extern Manager_142290290* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_RefCountNTSImpl_Release(void* ptr);
-
-void Scaleform_HashsetCachedNodeEntry_Clear(Handle_142291e90* handle)
-{
-    void* child = handle->child;
-    if (child != 0)
-        Scaleform_RefCountNTSImpl_Release(child);
-
-    RefCountedBlock_142291e90* block = (RefCountedBlock_142291e90*)((uintptr_t)handle->block & 0xfffffffffffffffc);
-    if (_InterlockedDecrement(&block->refCount) == 0)
-        (*reinterpret_cast<MemoryManager_142291e90**>(reinterpret_cast<Object_1421275e0**>(&Scaleform_Memory_pGlobalHeap)))->vtbl->unk60((*reinterpret_cast<MemoryManager_142291e90**>(reinterpret_cast<Object_1421275e0**>(&Scaleform_Memory_pGlobalHeap))), block);
-
-    handle->marker = 0xfffffffffffffffe;
-}
-}   // namespace f4m_142291e90
-
 // @f4 0x142291ec0
 // Scaleform::GFx::TextField::ClearCompositionString   gfx_textfield.cpp:1910
 namespace f4m_142291ed0 {
@@ -3079,85 +2813,6 @@ void GFx_TextField_ClearCompositionString(Object* apArg1)
     }
 }
 }   // namespace f4m_142291ed0
-
-// @f4 0x142291f60
-// Scaleform::GFx::TextField::ClearIdImageDescAssoc   gfx_textfield.cpp:1655
-namespace f4m_142291f70 {
-struct Manager_142290290;
-
-struct Owner_142291f70 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    void* target;
-};
-
-struct Manager_142291f70 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void release(void* target);
-};
-
-extern Manager_142290290* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_HashSetBase_dtor(void* target);
-
-void GFx_TextField_ClearIdImageDescAssoc(Owner_142291f70* owner)
-{
-    void* target = owner->target;
-    if (target) {
-        Scaleform_HashSetBase_dtor(target);
-        Manager_142291f70* manager = (*reinterpret_cast<Manager_142291f70**>(&Scaleform_Memory_pGlobalHeap));
-        manager->release(target);
-        owner->target = 0;
-    } else {
-        owner->target = 0;
-    }
-}
-}   // namespace f4m_142291f70
 
 // @f4 0x142292000
 // Scaleform::GFx::TextField::ClearRestrict   gfx_textfield.cpp:2602
@@ -3886,88 +3541,6 @@ bool TextField::TextDocumentListener::Editor_OnRemovingText(Render::Text::Editor
 }
 }   // namespace f4m_142292d30
 
-// @f4 0x142292d90
-// Scaleform::Render::BlurFilterParams::EqualsAll   render_filterparams.h:127
-namespace f4m_142292da0 {
-struct Data_142292da0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    float unk08;
-    float unk0c;
-    float unk10;
-    float unk14;
-    float unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-};
-
-bool Render_BlurFilterParams_EqualsAll(Data_142292da0* a, Data_142292da0* b)
-{
-    return a->unk00 == b->unk00
-        && a->unk08 == b->unk08
-        && a->unk0c == b->unk0c
-        && a->unk04 == b->unk04
-        && a->unk10 == b->unk10
-        && a->unk14 == b->unk14
-        && a->unk18 == b->unk18
-        && a->unk1c == b->unk1c
-        && a->unk20 == b->unk20;
-}
-}   // namespace f4m_142292da0
-
-// @f4 0x142293030
-// Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,Scaleform::String::NoCaseHashFunctor>,Scaleform::StringLH_HashNode<Scaleform::Ptr<Scal   sf_hash.h:1250
-namespace f4m_142293040 {
-// src: PC_PDB_2019 0x142293040
-void Scaleform_RefCountNTSImpl_Release(void* self);
-
-class Manager
-{
-public:
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void reclaim();
-};
-
-extern Manager* Scaleform_Memory_pGlobalHeap;
-
-struct ValueNode
-{
-    void* m_ptr;
-    void* m_ref;
-};
-
-struct Entry
-{
-    __int64 m_next;
-    unsigned __int64 m_hash;
-    ValueNode m_value;
-};
-
-void Scaleform_HashsetCachedNodeEntry_Free(Entry* self)
-{
-    if (self->m_value.m_ref)
-        Scaleform_RefCountNTSImpl_Release(self->m_value.m_ref);
-    void* p = (void*)((unsigned __int64)self->m_value.m_ptr & ~3ull);
-    if (_InterlockedDecrement((long*)((char*)p + 8)) == 0)
-    {
-        Manager* manager = Scaleform_Memory_pGlobalHeap;
-        manager->reclaim();
-    }
-    self->m_next = -2;
-}
-}   // namespace f4m_142293040
-
 // @f4 0x1422930f0
 // Scaleform::GFx::TextField::GetBeginIndex   gfx_textfield.cpp:1411
 namespace f4m_142293100 {
@@ -4256,24 +3829,6 @@ void* GFx_TextField_GetBorderColor(Object* apArg1, Object3* apArg2)
     return apArg2;
 }
 }   // namespace f4m_142293180
-
-// @f4 0x1422931d0
-// Scaleform::GFx::TextField::GetCSSData   gfx_textfield.cpp:188
-namespace f4m_1422931e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x108];
-    void* m108; // +0x108
-};
-
-
-void* GFx_TextField_GetCSSData(Object* apArg1)
-{
-    return apArg1->m108;
-}
-}   // namespace f4m_1422931e0
 
 // @f4 0x1422931e0
 // Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>,Scaleform::String::NoCaseHashFunctor>,Scaleform::StringLH_HashNode<Scaleform::Ptr<Scal   sf_hash.h:1240
@@ -5913,55 +5468,6 @@ TextField* TextField::TextDocumentListener::GetTextField() const
 } }
 }   // namespace f4m_142294940
 
-// @f4 0x142294940
-// Scaleform::GFx::TextField::GetTextHeight   gfx_textfield.cpp:183
-namespace f4m_142294950 {
-extern const float DAT_142c54428;   // 1/20 (twips -> pixels)
-namespace Scaleform {
-namespace Render { namespace Text { class DocView { public: float GetTextHeight(); }; } }
-namespace GFx {
-inline float TwipsToPixels(float x) { return x * DAT_142c54428; }
-class TextField {
-public:
-    double GetTextHeight() const;
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    Render::Text::DocView* pDocument;   // e0
-};
-}}
-
-// src: PC_PDB_2019 0x142294950
-double Scaleform::GFx::TextField::GetTextHeight() const {
-    return pDocument->GetTextHeight() * DAT_142c54428;
-}
-}   // namespace f4m_142294950
-
 // @f4 0x142294970
 // Scaleform::GFx::StateBag::GetTextKeyMap   gfx_loader.h:1408
 namespace f4m_142294980 {
@@ -5988,34 +5494,6 @@ void* GFx_StateBag_GetTextKeyMap(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_142294980
-
-// @f4 0x142294990
-// Scaleform::GFx::TextField::GetTextWidth   gfx_textfield.cpp:178
-namespace f4m_1422949a0 {
-// src: PC_PDB_2019 0x1422949a0
-// Scaleform::GFx::TextField::GetTextWidth
-
-extern "C" float Text_DocView_GetTextWidth(void* self);
-
-namespace Scaleform { namespace GFx {
-
-class TextField
-{
-public:
-    double GetTextWidth() const;
-
-private:
-    unsigned char m_state[0xE0];    // 0x00
-    void* pDocument;                // 0xE0
-};
-
-double TextField::GetTextWidth() const
-{
-    return Text_DocView_GetTextWidth(pDocument) * 0.05f;
-}
-
-} } // namespace Scaleform::GFx
-}   // namespace f4m_1422949a0
 
 // @f4 0x142295040
 // Scaleform::GFx::StateBag::GetTranslator   gfx_loader.h:1300
@@ -7745,16 +7223,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142296280
 
-// @f4 0x142296440
-// Scaleform::GFx::TextField::OnLosingKeyboardFocus   gfx_textfield.cpp:1333
-namespace f4m_142296450 {
-// Constant affirmative answer for the interior-cell world location query.
-bool GFx_TextField_OnLosingKeyboardFocus()
-{
-    return true;
-}
-}   // namespace f4m_142296450
-
 // @f4 0x142296450
 // Scaleform::GFx::TextField::OnMouseEvent   gfx_textfield.cpp:1233
 namespace f4m_142296460 {
@@ -9298,117 +8766,6 @@ void GFx_TextField_SetDefaultTextFormat(int64_t argument1)
 }
 }   // namespace f4m_142298280
 
-// @f4 0x1422982a0
-// Scaleform::GFx::TextField::SetDirtyFlag   gfx_textfield.cpp:206
-namespace f4m_1422982b0 {
-namespace Scaleform {
-namespace Render {
-class TreeNode {};
-class TreeText : public TreeNode { public: void NotifyLayoutChanged(); };
-}
-namespace GFx {
-class DisplayObjectBase {
-public:
-    Render::TreeNode* GetRenderNode() const;
-};
-class TextField : public DisplayObjectBase {
-public:
-    void SetDirtyFlag();
-    Render::TreeText* GetRenderNode() const { return static_cast<Render::TreeText*>(DisplayObjectBase::GetRenderNode()); }
-};
-}}
-
-// src: PC_PDB_2019 0x1422982b0
-void Scaleform::GFx::TextField::SetDirtyFlag() {
-    GetRenderNode()->NotifyLayoutChanged();
-}
-}   // namespace f4m_1422982b0
-
-// @f4 0x1422982c0
-// Scaleform::Render::Text::DocView::SetFilters   text_docview.h:549
-namespace f4m_1422982d0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0xe0];
-    unsigned char me0; // +0xe0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    float m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    int m40; // +0x40
-    int m44; // +0x44
-    int m48; // +0x48
-    unsigned char m4c; // +0x4c
-};
-
-struct Object3
-{
-    uint8_t pad0[0x10];
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    float m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    int m40; // +0x40
-    int m44; // +0x44
-    int m48; // +0x48
-    unsigned char m4c; // +0x4c
-};
-
-unsigned char Text_TextFilter_op_equals(void*, void*);
-
-bool Text_DocView_SetFilters(Object* apArg1, Object2* apArg2)
-{
-    if ((Text_TextFilter_op_equals(&apArg1->me0, apArg2)) != 0)
-    {
-        return false;
-    }
-    Object3* sub = (Object3*)&apArg1->me0;
-    sub->m10 = apArg2->m10;
-    sub->m14 = apArg2->m14;
-    sub->m18 = apArg2->m18;
-    sub->m1c = apArg2->m1c;
-    sub->m20 = apArg2->m20;
-    sub->m24 = apArg2->m24;
-    sub->m28 = apArg2->m28;
-    float value2 = apArg2->m30;
-    sub->m2c = apArg2->m2c;
-    sub->m30 = value2;
-    sub->m34 = apArg2->m34;
-    sub->m38 = apArg2->m38;
-    sub->m3c = apArg2->m3c;
-    sub->m40 = apArg2->m40;
-    sub->m44 = apArg2->m44;
-    sub->m48 = apArg2->m48;
-    sub->m4c = apArg2->m4c;
-    return true;
-}
-}   // namespace f4m_1422982d0
-
 // @f4 0x142298910
 // `Scaleform::GFx::TextField::SetTextValue'::`14'::TranslateInfo::SetKey   gfx_textfield.cpp:638
 namespace f4m_142298920 {
@@ -9547,30 +8904,6 @@ void DocView::SetPasswordMode()
 
 } } }
 }   // namespace f4m_142298ae0
-
-// @f4 0x142299120
-// Scaleform::GFx::TextField::SetRotation   gfx_textfield.cpp:2391
-namespace f4m_142299130 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xfc];
-    unsigned long Flags;
-};
-
-void* GFx_DisplayObjectBase_GetRenderNode(Object*);
-void GFx_DisplayObjectBase_SetRotation(Object*, double);
-void Render_TreeText_NotifyLayoutChanged(void*);
-
-void GFx_TextField_SetRotation(Object* apArg1, double apArg2)
-{
-    apArg1->Flags |= 0x2000;
-    void* temp1 = GFx_DisplayObjectBase_GetRenderNode(apArg1);
-    Render_TreeText_NotifyLayoutChanged(temp1);
-    GFx_DisplayObjectBase_SetRotation(apArg1, apArg2);
-}
-}   // namespace f4m_142299130
 
 // @f4 0x142299170
 // Scaleform::GFx::TextField::SetSelectable   gfx_textfield.cpp:214
@@ -9767,56 +9100,6 @@ void TextField::SetStateChangeFlags(unsigned char flags)
 
 } }
 }   // namespace f4m_1422997a0
-
-// @f4 0x142299a00
-// Scaleform::GFx::TextField::SetTextFilters   gfx_textfield.cpp:169
-namespace f4m_142299a10 {
-struct Outer_142297c60;
-
-struct Object_142299a10
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    void* unkE0;
-};
-
-bool Text_DocView_SetFilters(void* arg);
-void* GFx_DisplayObjectBase_GetRenderNode(Outer_142297c60*);
-void* Render_TreeText_NotifyLayoutChanged(void*);
-
-void GFx_TextField_SetTextFilters(Object_142299a10* object)
-{
-    void* child = object->unkE0;
-    if (child != 0 && Text_DocView_SetFilters(child))
-        Render_TreeText_NotifyLayoutChanged(GFx_DisplayObjectBase_GetRenderNode((Outer_142297c60*)object));
-}
-}   // namespace f4m_142299a10
 
 // @f4 0x14229a300
 // Scaleform::GFx::TextField::SetWideCursor   gfx_textfield.cpp:1603
@@ -10491,34 +9774,6 @@ void TextField::SetX(Double x)
 }}
 }   // namespace f4m_14229a410
 
-// @f4 0x14229a650
-// Scaleform::GFx::TextField::SetXScale   gfx_textfield.cpp:2379
-namespace f4m_14229a660 {
-// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
-
-struct TextField;
-
-struct TextField
-{
-    void SetXScale(float xscale);
-    uint8_t pad0[0xfc];
-    int mfc; // +0xfc
-};
-
-void* GFx_DisplayObjectBase_GetRenderNode(TextField*);
-void GFx_DisplayObjectBase_SetXScale(TextField*, float);
-void* Render_TreeText_NotifyLayoutChanged(void*);
-
-// src: PC_PDB_2019 0x14229a660
-void TextField::SetXScale(float xscale)
-{
-    this->mfc |= 0x2000;
-    void* result = GFx_DisplayObjectBase_GetRenderNode(this);
-    Render_TreeText_NotifyLayoutChanged(result);
-    GFx_DisplayObjectBase_SetXScale(this, xscale);
-}
-}   // namespace f4m_14229a660
-
 // @f4 0x14229a690
 // Scaleform::GFx::TextField::SetY   gfx_textfield.cpp:2322
 namespace f4m_14229a6a0 {
@@ -10606,30 +9861,6 @@ void TextField::SetY(double y) {
 }
 }}
 }   // namespace f4m_14229a6a0
-
-// @f4 0x14229a8e0
-// Scaleform::GFx::TextField::SetYScale   gfx_textfield.cpp:2385
-namespace f4m_14229a8f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xfc];
-    int mfc; // +0xfc
-};
-
-void* GFx_DisplayObjectBase_GetRenderNode(Object*);
-void GFx_DisplayObjectBase_SetYScale(Object*, float);
-void* Render_TreeText_NotifyLayoutChanged(void*);
-
-void GFx_TextField_SetYScale(Object* apArg1, float apArg2)
-{
-    apArg1->mfc |= 0x2000;
-    void* result = GFx_DisplayObjectBase_GetRenderNode(apArg1);
-    Render_TreeText_NotifyLayoutChanged(result);
-    GFx_DisplayObjectBase_SetYScale(apArg1, apArg2);
-}
-}   // namespace f4m_14229a8f0
 
 // @f4 0x14229a970
 // Scaleform::GFx::TextField::TransformToTextRectSpace   gfx_textfield.cpp:787

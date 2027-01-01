@@ -1,11 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyInventoryData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Json { class __declspec(dllexport) StaticString; }
+class __declspec(dllexport) ExtraDataList;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSInventoryEquipSlots;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscompanion/bsbinaryserializer.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -15,21 +20,28 @@ class __declspec(dllexport) BGSInventoryEquipSlots;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorequipmanager.h"
 #include "game/interface/menus/favoritesmenu.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboyinventorydata.h"
+#include "game/interface/pipboyinventorydata.local.h"
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/interface/pipboyvalue.h"
 #include "sdk/jsoncpp/include/json/json.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesenchantableform.h"
 #include "shared/formcomponents/tesform.h"
@@ -39,6 +51,7 @@ class __declspec(dllexport) BGSInventoryEquipSlots;
 #include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
@@ -57,6 +70,8 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BGSObjectInstance::operator TESBoundObject const *() const;
+template unsigned int ArrayPartitionRecursive<PipboyObject *, ItemEntrySorter, BSTArrayHeapAllocator>(BSTArray<PipboyObject *, BSTArrayHeapAllocator> &, ItemEntrySorter const &, unsigned int, unsigned int);
+template void ArrayQuickSortRecursive<PipboyObject *, ItemEntrySorter, BSTArrayHeapAllocator>(BSTArray<PipboyObject *, BSTArrayHeapAllocator> &, ItemEntrySorter const &, unsigned int, unsigned int);
 template unsigned int BSCRC32::CRC<BGSComponent const *>(BGSComponent const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BGSComponent const *>(BGSComponent const *const &, unsigned int, BSIntToType<8>);
 template unsigned int BSCRC32::CRC<BGSInventoryItem::Stack const *>(BGSInventoryItem::Stack const *const &, unsigned int);
@@ -85,6 +100,8 @@ template unsigned int Find<BSTEventSink<ActorEquipManagerEvent::Event> *, ArrayE
 template unsigned int Find<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator, BSTEventSink<ActorEquipManagerEvent::Event> *>(BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<ActorEquipManagerEvent::Event> *const &);
 template unsigned int Find<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>(BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *> const &);
 template unsigned int Find<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>(BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &);
+template unsigned int FindFirstGreaterEqualSorted<PipboyObject *, ItemEntrySorter, BSTArrayHeapAllocator, PipboyObject *>(BSTArray<PipboyObject *, BSTArrayHeapAllocator> const &, PipboyObject *const &, ItemEntrySorter const &);
+template unsigned int FindFirstGreaterEqualSorted<PipboyObject *, ItemEntrySorter, BSTArrayHeapAllocator, PipboyObject *>(BSTArray<PipboyObject *, BSTArrayHeapAllocator> const &, PipboyObject *const &, ItemEntrySorter const &, bool &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<PipboyInventoryData::ItemEntry *>(BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, int const &, PipboyInventoryData::ItemEntry *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<PipboyObject *>(BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSComponent const *const &, PipboyObject *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::GetAt<BGSInventoryItem::Stack const *>(BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy> const *, unsigned int, BGSInventoryItem::Stack const *const &, BGSInventoryItem::Stack const *&) const;
@@ -102,6 +119,7 @@ template bool IsInArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, 
 template bool IsInArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>(BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::KillTable<void (BGSInventoryItem::Stack const *const &, BGSInventoryItem::Stack const *const &)>(void (&)(BGSInventoryItem::Stack const *const &, BGSInventoryItem::Stack const *const &), bool);
 template TESObjectWEAP * BGSDefaultObject::QFormT<TESObjectWEAP>() const;
+template void QuickSort<PipboyObject *, ItemEntrySorter, BSTArrayHeapAllocator>(BSTArray<PipboyObject *, BSTArrayHeapAllocator> &, ItemEntrySorter const &);
 template unsigned __int64 BSBinarySerializer::Serialize<int>(int const &);
 template unsigned __int64 BSBinarySerializer::Serialize<float>(float const &);
 template unsigned __int64 BSBinarySerializer::Serialize<bool>(bool const &);
@@ -113,6 +131,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<ENUM_FORM_ID, ENUM_FORM_
 template bool BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(int const &, PipboyInventoryData::ItemEntry *const &, BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BGSComponent const *const &, PipboyObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor>(BGSInventoryItem::Stack const *const &, BGSInventoryItem::Stack const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor &);
+template unsigned int SortedInsert<PipboyObject *, ItemEntrySorter, BSTArrayHeapAllocator>(BSTArray<PipboyObject *, BSTArrayHeapAllocator> &, PipboyObject *const &, ItemEntrySorter const &);
 template BSScrapArray<PipboyInventoryData::StackEntry *>::BSScrapArray();
 template BSTArray<PipboyInventoryData::StackEntry *, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<PipboyObject *, BSTArrayHeapAllocator>::BSTArray();

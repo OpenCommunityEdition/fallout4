@@ -681,24 +681,6 @@ C_142935c70::C_142935c70()
 }
 }   // namespace f4m_142935c70
 
-// @f4 0x142935cf0
-// FffTriMorphS::FffTriMorphS   trifileio.hpp:226
-namespace f4m_142935d00 {
-struct Object_142935d00 {
-    char pad00[8];
-    uint8_t kind;  // 08
-};
-void BSFixedString_ctor_2(Object_142935d00* object);
-
-// Initializes through BSFixedString_ctor_2 and sets the kind at +8 to 2.
-Object_142935d00* FffTriMorphS_ctor(Object_142935d00* object)
-{
-    BSFixedString_ctor_2(object);
-    object->kind = 2;
-    return object;
-}
-}   // namespace f4m_142935d00
-
 // @f4 0x142935d10
 // FffTriStatMorphS::FffTriStatMorphS   trifileio.hpp:278
 namespace f4m_142935d20 {

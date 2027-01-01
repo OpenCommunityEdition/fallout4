@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementNavmeshBoundsManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) NavmeshBoundsBuildObstacleOperation;
+#endif
+
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/velocityobstacle.h"
@@ -26,6 +30,7 @@ template BSTArray<BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmar
 template BSTSingletonSDM<MovementNavmeshBoundsManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<MovementNavmeshBoundsManager, BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4>::~BSTSmallArray();
 template BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;

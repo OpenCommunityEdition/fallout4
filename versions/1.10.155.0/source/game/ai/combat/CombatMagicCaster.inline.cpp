@@ -27,14 +27,24 @@ class __declspec(dllexport) CombatAimController;
 class __declspec(dllexport) CombatMagicItemData;
 class __declspec(dllexport) CombatState;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/actor.h"
@@ -55,7 +65,11 @@ class __declspec(dllexport) CombatState;
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/magic/magictarget.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -1647,6 +1661,8 @@ template void CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCas
 template void CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::Unequip(CombatController *) const;
 
 #ifdef BETAVERSION
+template void ActiveEffectList::ForEach<MagicCastOnTarget>(MagicCastOnTarget &);
+template void MagicTarget::ForEachActiveEffect<MagicCastOnTarget>(MagicCastOnTarget &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, CombatMagicEffectData *, BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData *>>>::QContainsKey(unsigned __int64 const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &) const;

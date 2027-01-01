@@ -417,20 +417,6 @@ ExtraCulledBone* ExtraCulledBone::ExtraCulledBone_ctor(const FixedString& nodeNa
 }
 }   // namespace f4m_1400b7860
 
-// @f4 0x1400b78e0
-// ExtraCulledBone::~ExtraCulledBone   extradataobjects.cpp:372
-namespace f4m_1400b78e0 {
-extern "C" char DAT_142c52048[];
-extern "C" char DAT_142c4bdf0[];
-extern "C" void BSTArray_dtor(void* p);
-struct S { void* vtbl; };
-void ExtraCulledBone_dtor(S* self) {
-    self->vtbl = DAT_142c52048;
-    BSTArray_dtor((char*)self + 0x18);
-    self->vtbl = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400b78e0
-
 // @f4 0x1400b7920
 // ExtraCulledBone::AddCulledBone   extradataobjects.cpp:379
 namespace f4m_1400b7920 {
@@ -905,139 +891,6 @@ void ItemOwner::ExtraFollower_RemoveNonFollowers(void* item)
 }
 }   // namespace f4m_1400b7ce0
 
-// @f4 0x1400b7d40
-// REFR_LOCK::GetLockLevel   extradataobjects.cpp:443
-namespace f4m_1400b7d40 {
-struct Reference;
-struct PlayerCharacter;
-struct Key;
-
-extern uint8_t DAT_1436d2c60;
-extern float DAT_1436d2ab0;
-extern PlayerCharacter* pPlayer;
-
-uint16_t TESObjectREFR_GetCalcLevel(Reference* reference, bool useMinimumLevel);
-uint16_t Actor_GetLevel(PlayerCharacter* player);
-int32_t REFR_LOCK_NumericValueToEnum(int32_t difficulty);
-
-struct LockData
-{
-    uint8_t baseDifficulty;
-    Key* key;
-    uint8_t flags;
-};
-
-int32_t REFR_LOCK_GetLockLevel(const LockData& lock, Reference* reference)
-{
-    int32_t difficulty = lock.baseDifficulty;
-    if (static_cast<uint8_t>(difficulty) != DAT_1436d2c60 && (lock.flags & 4))
-    {
-        const uint16_t level = reference ? TESObjectREFR_GetCalcLevel(reference, false) : Actor_GetLevel(pPlayer);
-        difficulty += static_cast<int32_t>(DAT_1436d2ab0) * level;
-        if (difficulty > 99)
-            difficulty = 99;
-    }
-    return REFR_LOCK_NumericValueToEnum(difficulty);
-}
-}   // namespace f4m_1400b7d40
-
-// @f4 0x1400b7db0
-// REFR_LOCK::GetLevel   extradataobjects.cpp:451
-namespace f4m_1400b7db0 {
-extern "C" {
-extern uint8_t DAT_1436d2c60;
-extern float DAT_1436d2ab0;
-extern void* pPlayer;
-
-uint16_t TESObjectREFR_GetCalcLevel(void* context, uint32_t index);
-uint16_t Actor_GetLevel(void* manager);
-}
-
-// src: reasoned name
-int GetAdjustedLevel(const uint8_t* data, void* context)
-{
-    int level = data[0];
-    if (static_cast<uint8_t>(level) != DAT_1436d2c60 && (data[0x10] & 4)) {
-        uint16_t referenceLevel;
-        if (context)
-            referenceLevel = TESObjectREFR_GetCalcLevel(context, 0);
-        else
-            referenceLevel = Actor_GetLevel(pPlayer);
-
-        level += static_cast<int>(DAT_1436d2ab0) * referenceLevel;
-        if (level > 99)
-            level = 99;
-    }
-    return level;
-}
-}   // namespace f4m_1400b7db0
-
-// @f4 0x1400b7e10
-// REFR_LOCK::SetLocked   extradataobjects.cpp:471
-namespace f4m_1400b7e10 {
-struct S_1400b7e10 {
-    unsigned char unk00[0x10];
-    unsigned char flags;  // 0x10
-    unsigned int unk14;   // 0x14
-};
-
-void REFR_LOCK_SetLocked(S_1400b7e10* self, bool set)
-{
-    if (set) {
-        self->flags |= 1;
-    } else {
-        self->flags &= 0xfe;
-        self->unk14 = 0;
-    }
-}
-}   // namespace f4m_1400b7e10
-
-// @f4 0x1400b7e90
-// REFR_LOCK::IsInaccessible   extradataobjects.cpp:533
-namespace f4m_1400b7e90 {
-bool REFR_LOCK_IsInaccessible(unsigned int x)
-{
-    if (((x - 5u) & ~3u) == 0) {
-        if (x != 6u)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_1400b7e90
-
-// @f4 0x1400b7eb0
-// REFR_LOCK::NumericValueToEnum   extradataobjects.cpp:549
-namespace f4m_1400b7eb0 {
-extern int DAT_1436d2ba0; // iLockLevelMaxEasy
-extern int DAT_1436d2bb8; // iLockLevelMaxAverage
-extern int DAT_1436d2bd0; // iLockLevelMaxHard
-extern int DAT_1436d2be8; // iLockLevelMaxVeryHard
-extern int DAT_1436d2c00; // iLockLevelMaxBarred
-extern int DAT_1436d2c18; // iLockLevelMaxChained
-extern int DAT_1436d2c30; // iLockLevelMaxTerminal
-extern int DAT_1436d2c48; // iLockLevelMaxInaccessible
-
-// src: the iLockLevelMax settings define inclusive limits for the lock categories.
-int ClassifyLockLevel(int level)
-{
-    if (level <= DAT_1436d2ba0)
-        return 0;
-    if (level <= DAT_1436d2bb8)
-        return 1;
-    if (level <= DAT_1436d2bd0)
-        return 2;
-    if (level <= DAT_1436d2be8)
-        return 3;
-    if (level <= DAT_1436d2c00)
-        return 7;
-    if (level <= DAT_1436d2c18)
-        return 8;
-    if (level <= DAT_1436d2c30)
-        return 6;
-    return level <= DAT_1436d2c48 ? 5 : 4;
-}
-}   // namespace f4m_1400b7eb0
-
 // @f4 0x1400b7f30
 // REFR_LOCK::EnumToNumericValue   extradataobjects.cpp:581
 namespace f4m_1400b7f30 {
@@ -1095,51 +948,6 @@ ExtraLock* ExtraLock_ctor(ExtraLock* self, uint64_t a)
     return self;
 }
 }   // namespace f4m_1400b7fe0
-
-// @f4 0x1400b8010
-// ExtraLock::~ExtraLock   extradataobjects.cpp:627
-namespace f4m_1400b8010 {
-struct MemoryManager;
-struct LockData;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options) throw();
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() throw() {}
-
-    BSExtraData* next;
-    uint16_t linkFlags;
-    uint8_t type;
-};
-
-class ExtraLock : public BSExtraData
-{
-public:
-    ~ExtraLock() throw();
-    void ExtraLock_dtor();
-
-    LockData* lock;
-};
-
-inline ExtraLock::~ExtraLock() throw()
-{
-    LockData* data = lock;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, data, 0);
-}
-
-void ExtraLock::ExtraLock_dtor()
-{
-    this->ExtraLock::~ExtraLock();
-}
-}   // namespace f4m_1400b8010
 
 // @f4 0x1400b8080
 // ExtraLock::CompareImpl   extradataobjects.cpp:635
@@ -2845,50 +2653,6 @@ ExtraPersistentCell* ExtraPersistentCell_ctor(ExtraPersistentCell* self, uint64_
 }
 }   // namespace f4m_1400b8ef0
 
-// @f4 0x1400b8f20
-// ExtraPersistentCell::~ExtraPersistentCell   extradataobjects.cpp:1399
-namespace f4m_1400b8f20 {
-// Object whose vtable is installed here (src: RTTI BSExtraData).
-struct BSExtraData {
-    const void* const* vtable;
-};
-
-// vtable of BSExtraData (src: RTTI .?AVBSExtraData@@)
-extern const void* const DAT_142c4bdf0[];
-
-// src: RTTI (constructor of BSExtraData with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBSExtraData_1400b8f20(BSExtraData* object)
-{
-    object->vtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400b8f20
-
-// @f4 0x1400b8f40
-// ExtraRagDollData::ExtraRagDollData   extradataobjects.cpp:1404
-namespace f4m_1400b8f40 {
-// src: RTTI ??_7ExtraRagDollData@@6B@
-class BSExtraData {
-public:
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t type12;
-    virtual ~BSExtraData() {}
-    BSExtraData(uint64_t z) : unk08(z), unk10(0) {}
-};
-
-class ExtraRagDollData : public BSExtraData {
-public:
-    uint64_t unk18;
-    ExtraRagDollData() : BSExtraData(0) { unk18 = 0; }
-};
-
-ExtraRagDollData* ExtraRagDollData_ctor(ExtraRagDollData* self) {
-    self->type12 = 0x14;
-    self->ExtraRagDollData::ExtraRagDollData();
-    return self;
-}
-}   // namespace f4m_1400b8f40
-
 // @f4 0x1400b9000
 // ExtraRagDollData::CompareImpl   extradataobjects.cpp:1418
 namespace f4m_1400b9000 {
@@ -3024,25 +2788,6 @@ MarkerUsedData_ctor::MarkerUsedData_ctor(uint32_t a_marker, Actor_1400b9090* a_a
     time.Start(a_delay);
 }
 }   // namespace f4m_1400b9090
-
-// @f4 0x1400b9160
-// ExtraUsedMarkers::HasUsedMarker   extradataobjects.cpp:1469
-namespace f4m_1400b9160 {
-struct Record_1400b9160
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned int value;
-};
-
-unsigned int ExtraUsedMarkers_HasUsedMarker(const Record_1400b9160* record)
-{
-    return record->value > 0u;
-}
-}   // namespace f4m_1400b9160
 
 // @f4 0x1400b9170
 // ExtraUsedMarkers::GetMarkerUsed   extradataobjects.cpp:1477
@@ -3432,52 +3177,6 @@ ExtraDistantData* ExtraDistantData_ctor(ExtraDistantData* self, Args* arg) {
 }
 }   // namespace f4m_1400b9ab0
 
-// @f4 0x1400b9af0
-// ExtraDistantData::UpdateFromLand   extradataobjects.cpp:1695
-namespace f4m_1400b9af0 {
-struct NavigationQuery;
-struct NavigationMesh;
-
-struct Position
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct ExtraData
-{
-    void* vtable;
-    ExtraData* next;
-    uint16_t linkFlags;
-    uint8_t type;
-};
-
-struct ExtraPlacement : ExtraData
-{
-    Position position;
-};
-
-bool TESObjectLAND_IsLoaded(const NavigationMesh* mesh);
-bool TESObjectLAND_GetLandNormal(NavigationMesh* mesh, const NavigationQuery& query, Position* position,
-                   Position* alternatePosition);
-
-void ExtraDistantData_UpdateFromLand(ExtraPlacement* placement, NavigationMesh* mesh, const NavigationQuery& query)
-{
-    if (mesh && TESObjectLAND_IsLoaded(mesh))
-    {
-        Position position;
-        Position alternatePosition;
-        if (TESObjectLAND_GetLandNormal(mesh, query, &position, &alternatePosition))
-        {
-            placement->position.x = position.x;
-            placement->position.y = position.y;
-            placement->position.z = position.z;
-        }
-    }
-}
-}   // namespace f4m_1400b9af0
-
 // @f4 0x1400b9b70
 // ExtraEnableStateParent::ExtraEnableStateParent   extradataobjects.cpp:1706
 namespace f4m_1400b9b70 {
@@ -3616,33 +3315,6 @@ bool ExtraAttachRef_CompareImpl(char* apA, char* apB)
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 }   // namespace f4m_1400b9cb0
-
-// @f4 0x1400b9cc0
-// ExtraRandomTeleportMarker::ExtraRandomTeleportMarker   extradataobjects.cpp:1740
-namespace f4m_1400b9cc0 {
-// src: RTTI ??_7ExtraRandomTeleportMarker@@6B@
-class BSExtraData {
-public:
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t type12;
-    virtual ~BSExtraData() {}
-    BSExtraData(uint64_t z) : unk08(z), unk10(0) {}
-};
-
-class ExtraRandomTeleportMarker : public BSExtraData {
-public:
-    uint64_t unk18;
-
-    ExtraRandomTeleportMarker() : BSExtraData(0) { unk18 = 0; }
-};
-
-ExtraRandomTeleportMarker* ExtraRandomTeleportMarker_ctor(ExtraRandomTeleportMarker* self) {
-    self->type12 = 0x3a;
-    self->ExtraRandomTeleportMarker::ExtraRandomTeleportMarker();
-    return self;
-}
-}   // namespace f4m_1400b9cc0
 
 // @f4 0x1400b9cf0
 // ExtraRandomTeleportMarker::CompareImpl   extradataobjects.cpp:1747
@@ -3788,33 +3460,6 @@ bool ExtraLocationRefType::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace f4m_1400b9dd0
 
-// @f4 0x1400b9e40
-// ExtraLeveledItemBase::ExtraLeveledItemBase   extradataobjects.cpp:2055
-namespace f4m_1400b9e40 {
-// src: RTTI ??_7ExtraLeveledItemBase@@6B@
-class BSExtraData {
-public:
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t type12;
-    virtual ~BSExtraData() {}
-    BSExtraData(uint64_t z) : unk08(z), unk10(0) {}
-};
-
-class ExtraLeveledItemBase : public BSExtraData {
-public:
-    uint64_t unk18;
-
-    ExtraLeveledItemBase() : BSExtraData(0) { unk18 = 0; }
-};
-
-ExtraLeveledItemBase* ExtraLeveledItemBase_ctor(ExtraLeveledItemBase* self) {
-    self->type12 = 0x90;
-    self->ExtraLeveledItemBase::ExtraLeveledItemBase();
-    return self;
-}
-}   // namespace f4m_1400b9e40
-
 // @f4 0x1400b9e70
 // ExtraLeveledItemBase::CompareImpl   extradataobjects.cpp:2062
 namespace f4m_1400b9e70 {
@@ -3882,24 +3527,6 @@ ExtraLinkedRef* ExtraLinkedRef_ctor(ExtraLinkedRef* self)
     return self;
 }
 }   // namespace f4m_1400b9e90
-
-// @f4 0x1400b9ee0
-// ExtraLinkedRef::LinkedRef::IsTransient   extradataobjects.cpp:2036
-namespace f4m_1400b9ee0 {
-extern void* DAT_1458df790;
-extern void* DAT_1458df6b0;
-
-struct Obj { void* ptr; };
-
-bool ExtraLinkedRef_LinkedRef_IsTransient(Obj* self) {
-    void* p = self->ptr;
-    void* a = DAT_1458df790;
-    void* b = DAT_1458df6b0;
-    if ((a && p == a) || (b && p == b))
-        return true;
-    return false;
-}
-}   // namespace f4m_1400b9ee0
 
 // @f4 0x1400b9f20
 // ExtraLinkedRef::GetLinkedRef   extradataobjects.cpp:1808
@@ -4294,21 +3921,6 @@ void ExtraLinkedRef::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
     }
 }
 }   // namespace f4m_1400ba2c0
-
-// @f4 0x1400ba410
-// ExtraLinkedRef::IsTransientLinkedRefKeyword   extradataobjects.cpp:1771
-namespace f4m_1400ba410 {
-extern void* DAT_1458df790;
-extern void* DAT_1458df6b0;
-
-bool ExtraLinkedRef_IsTransientLinkedRefKeyword(void* p) {
-    void* a = DAT_1458df790;
-    void* b = DAT_1458df6b0;
-    if ((a && p == a) || (b && p == b))
-        return true;
-    return false;
-}
-}   // namespace f4m_1400ba410
 
 // @f4 0x1400ba440
 // ExtraLinkedRef::CompareImpl   extradataobjects.cpp:1787
@@ -5354,65 +4966,6 @@ ExtraWaterLightRefs::~ExtraWaterLightRefs()
 }
 }   // namespace f4m_1400bb830
 
-// @f4 0x1400bb950
-// ExtraWaterLightRefs::Copy   extradataobjects.cpp:2406
-namespace f4m_1400bb950 {
-struct PackageData;
-
-struct PackageDataNode
-{
-    PackageData* data;
-    PackageDataNode* next;
-
-    bool HasData() const
-    {
-        return next || data;
-    }
-};
-
-struct PackageDataList
-{
-    void* vtable;
-    void* owner;
-    uint16_t index;
-    uint8_t type;
-    PackageDataNode head;
-};
-
-extern __declspec(thread) int32_t etMemContextS;
-
-struct AllocationContextScope
-{
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-
-    void Leave() { etMemContextS = previous; }
-};
-
-void ExtraWaterLightRefs_ClearReferenceData(PackageDataList* list);
-void ExtraWaterLightRefs_AddReference(PackageDataList* list, PackageData* data);
-
-void ExtraWaterLightRefs_Copy(PackageDataList* list, const PackageDataList* source)
-{
-    AllocationContextScope context;
-    context.Enter(0x5e);
-    if (list->type == source->type)
-    {
-        ExtraWaterLightRefs_ClearReferenceData(list);
-        for (const PackageDataNode* node = &source->head; node && node->HasData(); node = node->next)
-        {
-            ExtraWaterLightRefs_AddReference(list, node->data);
-        }
-    }
-    context.Leave();
-}
-}   // namespace f4m_1400bb950
-
 // @f4 0x1400bba00
 // ExtraWaterLightRefs::ClearReferenceData   extradataobjects.cpp:2446
 namespace f4m_1400bba00 {
@@ -5664,48 +5217,6 @@ void ExtraLitWaterRefs_dtor(char* self)
 }
 }   // namespace f4m_1400bbcb0
 
-// @f4 0x1400bbfc0
-// ExtraLitWaterRefs::Copy   extradataobjects.cpp:2545
-namespace f4m_1400bbfc0 {
-extern __declspec(thread) int32_t etMemContextS;
-
-struct AllocContext
-{
-	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = saved; }
-
-	int32_t saved;
-};
-
-struct ListedForm;
-
-class ExtraFormList
-{
-public:
-	void ExtraLitWaterRefs_ClearReferenceData();  // clear
-	void ExtraLitWaterRefs_AddReference(ListedForm* a_form);  // add
-	void ExtraLitWaterRefs_Copy(const ExtraFormList* a_source);
-
-	uint64_t                  vtable;  // 00
-	uint64_t                  next;    // 08
-	uint16_t                  flags;   // 10
-	uint8_t                   type;    // 12
-	uint8_t                   pad13[5];
-	BSSimpleList<ListedForm*> forms;   // 18
-};
-
-void ExtraFormList::ExtraLitWaterRefs_Copy(const ExtraFormList* a_source)
-{
-	AllocContext context(0x5E);
-	if (type == a_source->type) {
-		ExtraLitWaterRefs_ClearReferenceData();
-		for (const BSSimpleList<ListedForm*>* node = &a_source->forms; node && (node->m_pkNext || node->m_item); node = node->m_pkNext)
-			ExtraLitWaterRefs_AddReference(node->m_item);
-	}
-	context.Restore();
-}
-}   // namespace f4m_1400bbfc0
-
 // @f4 0x1400bc140
 // ExtraLitWaterRefs::RemoveReference   extradataobjects.cpp:2567
 namespace f4m_1400bc140 {
@@ -5887,55 +5398,6 @@ ExtraLevCreaModifier* ExtraLevCreaModifier_ctor(ExtraLevCreaModifier* self) {
 }
 }   // namespace f4m_1400bc320
 
-// @f4 0x1400bc350
-// ExtraLevCreaModifier::GetMultiplier   extradataobjects.cpp:2633
-namespace f4m_1400bc350 {
-// src: pLevCreaModMult is the table of four value-type records; +8 holds the float
-extern "C" char pLevCreaModMult[];
-// src: DAT_142c48d60 is the default float returned for out-of-range indices
-extern "C" float DAT_142c48d60;
-
-struct Record350 {
-    void* f00; // 0x00
-    float f08; // 0x08
-};
-
-// src: value-type table lookup, with a default for out-of-range indices
-float ExtraLevCreaModifier_GetMultiplier(int idx) {
-    Record350** table = (Record350**)pLevCreaModMult;
-    if ((unsigned)idx <= 3) return table[idx]->f08;
-    return DAT_142c48d60;
-}
-}   // namespace f4m_1400bc350
-
-// @f4 0x1400bc380
-// ExtraLevCreaModifier::GetMultiplier   extradataobjects.cpp:2644
-namespace f4m_1400bc380 {
-// src: pLevCreaModMult is the table of four value-type records; +8 holds the float
-extern "C" char pLevCreaModMult[];
-// src: DAT_142c48d60 is the default float returned for out-of-range indices
-extern "C" float DAT_142c48d60;
-
-struct Record380 {
-    void* f00; // 0x00
-    float f08; // 0x08
-};
-
-// src: holder carries the table index at +0x18
-struct Holder380 {
-    unsigned char pad[0x18];
-    int           idx; // 0x18
-};
-
-// src: value-type table lookup, with a default for out-of-range indices
-float ExtraLevCreaModifier_GetMultiplier_2(Holder380* self) {
-    int idx = self->idx;
-    Record380** table = (Record380**)pLevCreaModMult;
-    if ((unsigned)idx <= 3) return table[idx]->f08;
-    return DAT_142c48d60;
-}
-}   // namespace f4m_1400bc380
-
 // @f4 0x1400bc3b0
 // ExtraLevCreaModifier::GetAllBelowForce   extradataobjects.cpp:2650
 namespace f4m_1400bc3b0 {
@@ -6012,22 +5474,6 @@ ExtraPoison::~ExtraPoison() throw()
     }
 }
 }   // namespace f4m_1400bc3f0
-
-// @f4 0x1400bc460
-// ExtraPoison::QPoison   extradataobjects.cpp:2693
-namespace f4m_1400bc460 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* ExtraPoison_QPoison(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_1400bc460
 
 // @f4 0x1400bc470
 // ExtraPoison::SetPoison   extradataobjects.cpp:2699
@@ -6140,42 +5586,6 @@ uint64_t ExtraLastFinishedSequence_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1400bc560
 
-// @f4 0x1400bc5a0
-// ExtraLastFinishedSequence::~ExtraLastFinishedSequence   extradataobjects.cpp:2741
-namespace f4m_1400bc5a0 {
-uint64_t BSFixedString_dtor(uint64_t);
-
-extern unsigned char DAT_142c53590[];
-extern unsigned char DAT_142c4bdf0[];
-
-uint64_t ExtraLastFinishedSequence_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x18) = reinterpret_cast<uintptr_t>(DAT_142c53590);
-    BSFixedString_dtor((arg1 + 0x18));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4bdf0);
-    return reinterpret_cast<uintptr_t>(DAT_142c4bdf0);
-}
-}   // namespace f4m_1400bc5a0
-
-// @f4 0x1400bc5e0
-// ExtraLastFinishedSequence::ReplaceSequenceName   extradataobjects.cpp:2736
-namespace f4m_1400bc5e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void BSFixedString_op_shift_left(void*);
-
-void ExtraLastFinishedSequence_ReplaceSequenceName(Object* apArg1)
-{
-    BSFixedString_op_shift_left(&apArg1->m18);
-}
-}   // namespace f4m_1400bc5e0
-
 // @f4 0x1400bc5f0
 // ExtraLastFinishedSequence::CompareImpl   extradataobjects.cpp:2748
 namespace f4m_1400bc5f0 {
@@ -6251,24 +5661,6 @@ ExtraSpawnContainer::ExtraSpawnContainer() : BSExtraData(0x43)
 }
 }   // namespace f4m_1400bc610
 
-// @f4 0x1400bc640
-// ExtraSpawnContainer::~ExtraSpawnContainer   extradataobjects.cpp:2775
-namespace f4m_1400bc640 {
-// Object whose vtable is installed here (src: RTTI BSExtraData).
-struct BSExtraData {
-    const void* const* vtable;
-};
-
-// vtable of BSExtraData (src: RTTI .?AVBSExtraData@@)
-extern const void* const DAT_142c4bdf0[];
-
-// src: RTTI (constructor of BSExtraData with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBSExtraData_1400bc640(BSExtraData* object)
-{
-    object->vtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400bc640
-
 // @f4 0x1400bc660
 // ExtraSpawnContainer::CompareImpl   extradataobjects.cpp:2782
 namespace f4m_1400bc660 {
@@ -6309,24 +5701,6 @@ ExtraAcousticParent* ExtraAcousticParent_ctor(ExtraAcousticParent* self) {
 }
 }   // namespace f4m_1400bc670
 
-// @f4 0x1400bc6a0
-// ExtraAcousticParent::~ExtraAcousticParent   extradataobjects.cpp:2795
-namespace f4m_1400bc6a0 {
-// Object whose vtable is installed here (src: RTTI BSExtraData).
-struct BSExtraData {
-    const void* const* vtable;
-};
-
-// vtable of BSExtraData (src: RTTI .?AVBSExtraData@@)
-extern const void* const DAT_142c4bdf0[];
-
-// src: RTTI (constructor of BSExtraData with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBSExtraData_1400bc6a0(BSExtraData* object)
-{
-    object->vtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400bc6a0
-
 // @f4 0x1400bc6c0
 // ExtraAcousticParent::CompareImpl   extradataobjects.cpp:2802
 namespace f4m_1400bc6c0 {
@@ -6365,24 +5739,6 @@ ExtraEmittanceSource* ExtraEmittanceSource_ctor(ExtraEmittanceSource* self) {
     return self;
 }
 }   // namespace f4m_1400bc6d0
-
-// @f4 0x1400bc700
-// ExtraEmittanceSource::~ExtraEmittanceSource   extradataobjects.cpp:2814
-namespace f4m_1400bc700 {
-// Object whose vtable is installed here (src: RTTI BSExtraData).
-struct BSExtraData {
-    const void* const* vtable;
-};
-
-// vtable of BSExtraData (src: RTTI .?AVBSExtraData@@)
-extern const void* const DAT_142c4bdf0[];
-
-// src: RTTI (constructor of BSExtraData with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBSExtraData_1400bc700(BSExtraData* object)
-{
-    object->vtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400bc700
 
 // @f4 0x1400bc720
 // ExtraEmittanceSource::CompareImpl   extradataobjects.cpp:2821
@@ -6774,25 +6130,6 @@ ExtraSavedAnimation::ExtraSavedAnimation() : ExtraDataBase_1400bcab0(0x41)
 }
 }   // namespace f4m_1400bcab0
 
-// @f4 0x1400bcb50
-// ExtraSavedAnimation::DeleteBuffer   extradataobjects.cpp:2916
-namespace f4m_1400bcb50 {
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-struct S { char pad[0x18]; void* field18; };
-
-void ExtraSavedAnimation_DeleteBuffer(S* self)
-{
-    void* p = self->field18;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, p, nullptr);
-    self->field18 = nullptr;
-}
-}   // namespace f4m_1400bcb50
-
 // @f4 0x1400bcbb0
 // ExtraSavedHavokData::ExtraSavedHavokData   extradataobjects.cpp:2922
 namespace f4m_1400bcbb0 {
@@ -6802,50 +6139,6 @@ struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short f
 struct ExtraSavedHavokData : BSExtraData { Ptr data; ExtraSavedHavokData(); virtual ~ExtraSavedHavokData(); };
 ExtraSavedHavokData::ExtraSavedHavokData() : BSExtraData(0x3c) {  }
 }   // namespace f4m_1400bcbb0
-
-// @f4 0x1400bcc50
-// ExtraSavedHavokData::DeleteBuffer   extradataobjects.cpp:2931
-namespace f4m_1400bcc50 {
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-struct S { char pad[0x18]; void* field18; };
-
-void ExtraSavedHavokData_DeleteBuffer(S* self)
-{
-    void* p = self->field18;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, p, nullptr);
-    self->field18 = nullptr;
-}
-}   // namespace f4m_1400bcc50
-
-// @f4 0x1400bcde0
-// ExtraFriendHits::GetHitCount   extradataobjects.cpp:2960
-namespace f4m_1400bcde0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x28];
-	unsigned int u28;
-};
-
-extern __declspec(thread) unsigned int etMemContextS;
-void ExtraFriendHits_RemoveOldHits(Object*);
-
-unsigned int ExtraFriendHits_GetHitCount(Object* apThis)
-{
-	unsigned int v0 = etMemContextS;
-	etMemContextS = 0x5e;
-	ExtraFriendHits_RemoveOldHits(apThis);
-	unsigned int v1 = apThis->u28;
-	etMemContextS = v0;
-	return v1;
-}
-}   // namespace f4m_1400bcde0
 
 // @f4 0x1400bce40
 // ExtraFriendHits::RemoveOldHits   extradataobjects.cpp:2969
@@ -7179,24 +6472,6 @@ ExtraSound::ExtraSound(BSSoundHandle handle) : BSExtraData(0x4e)
 }
 }   // namespace f4m_1400bd130
 
-// @f4 0x1400bd170
-// ExtraSound::~ExtraSound   extradataobjects.cpp:3050
-namespace f4m_1400bd170 {
-// Object whose vtable is installed here (src: RTTI BSExtraData).
-struct BSExtraData {
-    const void* const* vtable;
-};
-
-// vtable of BSExtraData (src: RTTI .?AVBSExtraData@@)
-extern const void* const DAT_142c4bdf0[];
-
-// src: RTTI (constructor of BSExtraData with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBSExtraData_1400bd170(BSExtraData* object)
-{
-    object->vtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400bd170
-
 // @f4 0x1400bd190
 // ExtraCreatureAwakeSound::SaveGame   extradataobjects.cpp:3057
 namespace f4m_1400bd190 {
@@ -7226,53 +6501,6 @@ void SaveFloatAndField(const void* object, SaveBuffer* buffer)
     BGSSaveGameBuffer_SaveDataEndian(buffer, fields + 0x28, 4, 4, 0);
 }
 }   // namespace f4m_1400bd190
-
-// @f4 0x1400bd210
-// ExtraCreatureAwakeSound::LoadGame   extradataobjects.cpp:3065
-namespace f4m_1400bd210 {
-void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t alignment);
-
-struct Object_1400bd210
-{
-    void ExtraCreatureAwakeSound_LoadGame(void* stream);
-
-    char pad0[0x24];
-    uint32_t first;     // 0x24
-    uint32_t second;    // 0x28
-};
-
-void Object_1400bd210::ExtraCreatureAwakeSound_LoadGame(void* stream)
-{
-    BGSLoadGameBuffer_LoadDataEndian(stream, &first, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &second, 4, 4);
-}
-}   // namespace f4m_1400bd210
-
-// @f4 0x1400bd260
-// ExtraCreatureAwakeSound::CompareImpl   extradataobjects.cpp:3075
-namespace f4m_1400bd260 {
-extern "C" float DAT_142c4b194;
-
-// src: reasoned name from the float tolerance and value comparison.
-bool DifferInFloatOrValue(const void* left, const void* right)
-{
-    const uint8_t* lhs = static_cast<const uint8_t*>(left);
-    const uint8_t* rhs = static_cast<const uint8_t*>(right);
-    const float rightValue = *reinterpret_cast<const float*>(rhs + 0x24);
-    const float leftValue = *reinterpret_cast<const float*>(lhs + 0x24);
-
-    const bool withinTolerance = leftValue > rightValue
-        ? !(leftValue - rightValue >= DAT_142c4b194)
-        : !(rightValue - leftValue >= DAT_142c4b194);
-
-    if (withinTolerance &&
-        *reinterpret_cast<const uint32_t*>(lhs + 0x28) ==
-        *reinterpret_cast<const uint32_t*>(rhs + 0x28))
-        return false;
-
-    return true;
-}
-}   // namespace f4m_1400bd260
 
 // @f4 0x1400bd2b0
 // ExtraCreatureMovementSound::ExtraCreatureMovementSound   extradataobjects.cpp:3083
@@ -7364,24 +6592,6 @@ ExtraActivateLoopSound::ExtraActivateLoopSound(BSSoundHandle a_handle) :
 	handle = a_handle;
 }
 }   // namespace f4m_1400bd2f0
-
-// @f4 0x1400bd330
-// ExtraActivateLoopSound::~ExtraActivateLoopSound   extradataobjects.cpp:3092
-namespace f4m_1400bd330 {
-// Object whose vtable is installed here (src: RTTI BSExtraData).
-struct BSExtraData {
-    const void* const* vtable;
-};
-
-// vtable of BSExtraData (src: RTTI .?AVBSExtraData@@)
-extern const void* const DAT_142c4bdf0[];
-
-// src: RTTI (constructor of BSExtraData with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBSExtraData_1400bd330(BSExtraData* object)
-{
-    object->vtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400bd330
 
 // @f4 0x1400bd350
 // ExtraCanTalkToPlayer::ExtraCanTalkToPlayer   extradataobjects.cpp:3100
@@ -7531,24 +6741,6 @@ Object* ExtraFactionChanges_ctor(Object* apThis, Arg1* apArg1)
 	return apThis;
 }
 }   // namespace f4m_1400bd430
-
-// @f4 0x1400bd4f0
-// ExtraFactionChanges::ExpelFromFaction   extradataobjects.cpp:3131
-namespace f4m_1400bd4f0 {
-extern __declspec(thread) unsigned int etMemContextS;
-void ExtraFactionChanges_AddToFaction(void* heap, void* block, unsigned int flags) throw();
-struct ContextScope {
-    ContextScope(unsigned int context) : saved(etMemContextS) { etMemContextS = context; }
-    ~ContextScope() { etMemContextS = saved; }
-    unsigned int saved;
-};
-void ExtraFactionChanges_ExpelFromFaction(void* heap, void* block)
-{
-    ContextScope scope(0x5e);
-    if (block)
-        ExtraFactionChanges_AddToFaction(heap, block, -1);
-}
-}   // namespace f4m_1400bd4f0
 
 // @f4 0x1400bd5e0
 // ExtraFactionChanges::SetFactionRank   extradataobjects.cpp:3141
@@ -7852,29 +7044,6 @@ bool ExtraAmmo_CompareImpl(char* apA, char* apB)
 }
 }   // namespace f4m_1400bda20
 
-// @f4 0x1400bda30
-// RADIO_DATA::Copy   extradataobjects.cpp:3250
-namespace f4m_1400bda30 {
-struct A
-{
-    uint32_t f0;
-    uint32_t f4;
-    uint32_t f8;
-    uint8_t fc;
-};
-
-void RADIO_DATA_Copy(A* dst, A* src)
-{
-    if (src)
-    {
-        dst->f0 = src->f0;
-        dst->f4 = src->f4;
-        dst->f8 = src->f8;
-        dst->fc = src->fc;
-    }
-}
-}   // namespace f4m_1400bda30
-
 // @f4 0x1400bda60
 // ExtraRadioData::CompareImpl   extradataobjects.cpp:3264
 namespace f4m_1400bda60 {
@@ -8121,55 +7290,6 @@ bool ExtraCellGodRays::ExtraPrimitive_CompareImpl(const BSExtraData& other) cons
     return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
 }
 }   // namespace f4m_1400bdc60
-
-// @f4 0x1400bdc80
-// ExtraPatrolRefData::~ExtraPatrolRefData   extradataobjects.cpp:5103
-namespace f4m_1400bdc80 {
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980[];
-extern "C" char DAT_142c4bdf0[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-extern "C" void BSTArrayBase_dtor(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-
-extern "C" char DAT_142c525e8[];
-extern "C" void ExtraPatrolRefData_Clear(void*);
-struct S { void* vtbl; };
-void* ExtraPatrolRefData_dtor(S* self)
-{
-    self->vtbl = DAT_142c525e8;
-    ExtraPatrolRefData_Clear(self);
-    self->vtbl = DAT_142c4bdf0;
-    return self->vtbl;
-}
-}   // namespace f4m_1400bdc80
-
-// @f4 0x1400bdcb0
-// ExtraPatrolRefData::Clear   extradataobjects.cpp:5109
-namespace f4m_1400bdcb0 {
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980[];
-extern "C" char DAT_142c4bdf0[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-extern "C" void BSTArrayBase_dtor(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-
-extern "C" void PatrolRefData_dtor(void*);
-struct S { char pad[0x18]; void* field18; };
-void ExtraPatrolRefData_Clear(S* self)
-{
-    void* p = self->field18;
-    if (p) {
-        PatrolRefData_dtor(p);
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, p, nullptr);
-    }
-    self->field18 = nullptr;
-}
-}   // namespace f4m_1400bdcb0
 
 // @f4 0x1400bdd30
 // ExtraPatrolRefData::CompareImpl   extradataobjects.cpp:5117
@@ -8690,31 +7810,6 @@ bool ExtraRoomRefData::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace f4m_1400bdfb0
 
-// @f4 0x1400be080
-// ExtraPackageData::~ExtraPackageData   extradataobjects.cpp:665
-namespace f4m_1400be080 {
-extern "C" {
-extern const uintptr_t DAT_142c52648[];
-extern const uintptr_t DAT_142c4bdf0[];
-}
-
-// src: reasoned name from ExtraPackageData and BSExtraData vtables
-void DestroyExtraPackageData(void* self)
-{
-    const uintptr_t** vtable = static_cast<const uintptr_t**>(self);
-    *vtable = DAT_142c52648;
-
-    void* packageData = *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x18);
-    if (packageData) {
-        typedef void* (*DeletingDestructor)(void*, uint32_t);
-        DeletingDestructor destroy = (*static_cast<DeletingDestructor**>(packageData))[0];
-        destroy(packageData, 1);
-    }
-
-    *vtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400be080
-
 // @f4 0x1400be0c0
 // ExtraCollisionData::CompareImpl   extradataobjects.cpp:672
 namespace f4m_1400be0c0 {
@@ -8735,61 +7830,6 @@ bool ExtraCollisionData_CompareImpl(const Object* left, const Object* right)
     return false;
 }
 }   // namespace f4m_1400be0c0
-
-// @f4 0x1400be150
-// ExtraGuardedRefData::~ExtraGuardedRefData   extradataobjects.cpp:692
-namespace f4m_1400be150 {
-extern void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-struct GuardedRefArray {
-    ~GuardedRefArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// src: RTTI
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-    uint64_t type;
-};
-
-// src: RTTI
-class ExtraGuardedRefData : public BSExtraData {
-public:
-    virtual ~ExtraGuardedRefData() throw();
-
-    GuardedRefArray guardedRefs;
-};
-
-// src: RTTI (ExtraGuardedRefData destructor)
-ExtraGuardedRefData::~ExtraGuardedRefData() throw()
-{
-}
-}   // namespace f4m_1400be150
-
-// @f4 0x1400be3b0
-// ExtraGuardedRefData::IsEmpty   extradataobjects.cpp:760
-namespace f4m_1400be3b0 {
-struct Obj {
-    char m_pad_0x0[0x28];
-    int m_value;
-};
-
-bool ExtraGuardedRefData_IsEmpty(Obj* self) { return self->m_value == 0; }
-}   // namespace f4m_1400be3b0
 
 // @f4 0x1400be3c0
 // ExtraGuardedRefData::NotifyGuardsAboutActivation   extradataobjects.cpp:768
@@ -8873,30 +7913,6 @@ void ExtraGuardedRefData_NotifyGuardsAboutActivation(const PendingActorUpdates* 
 }
 }   // namespace f4m_1400be3c0
 
-// @f4 0x1400be490
-// ExtraGuardedRefData::GuardInfo::LoadGame   extradataobjects.cpp:807
-namespace f4m_1400be490 {
-struct SaveReader;
-void BGSLoadGameBuffer_LoadFormID(SaveReader* reader, uint32_t* formId);
-void BGSLoadGameBuffer_LoadDataEndian(SaveReader* reader, void* destination, uint32_t bytes, uint32_t fieldSize);
-
-struct SavedFormEntry
-{
-    uint32_t formId;
-    uint64_t value;
-    uint8_t flags;
-
-    void ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* reader);
-};
-
-void SavedFormEntry::ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* reader)
-{
-    BGSLoadGameBuffer_LoadFormID(reader, &formId);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &value, sizeof(value), sizeof(value));
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &flags, sizeof(flags), sizeof(flags));
-}
-}   // namespace f4m_1400be490
-
 // @f4 0x1400be4f0
 // ExtraGuardedRefData::GuardInfo::SaveGame   extradataobjects.cpp:816
 namespace f4m_1400be4f0 {
@@ -8937,15 +7953,6 @@ void ExtraGuardedRefData_GuardInfo_SaveGame(const SavedReference* reference, Sav
     buffer->Write(reference->flags);
 }
 }   // namespace f4m_1400be4f0
-
-// @f4 0x1400be580
-// ExtraGuardedRefData::FindGuardByFormIDFunc   extradataobjects.cpp:828
-namespace f4m_1400be580 {
-bool ExtraGuardedRefData_FindGuardByFormIDFunc(const unsigned int* left, const unsigned int* right)
-{
-    return *left == *right;
-}
-}   // namespace f4m_1400be580
 
 // @f4 0x1400be590
 // ExtraGuardedRefData::CompareImpl   extradataobjects.cpp:699
@@ -9273,30 +8280,6 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo(DialogueItem* apItem, const BGSSoundOut
 }
 }   // namespace f4m_1400be970
 
-// @f4 0x1400bea70
-// ExtraSayToTopicInfo::SetTopic   extradataobjects.cpp:3386
-namespace f4m_1400bea70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void ExtraSayToTopicInfo_SetTopic(UnkObject* self, void* value) {
-    self->unk18 = value;
-}
-}   // namespace f4m_1400bea70
-
-// @f4 0x1400bea80
-// ExtraSayToTopicInfo::SetVoiceDone   extradataobjects.cpp:3391
-namespace f4m_1400bea80 {
-void ExtraSayToTopicInfo_SetVoiceDone(unsigned char* owner, unsigned char value)
-{
-    owner[0x51] = value;
-}
-}   // namespace f4m_1400bea80
-
 // @f4 0x1400bea90
 // ExtraIgnoredBySandbox::ExtraIgnoredBySandbox   extradataobjects.cpp:3397
 namespace f4m_1400bea90 {
@@ -9317,24 +8300,6 @@ ExtraIgnoredBySandbox* ExtraIgnoredBySandbox_ctor(ExtraIgnoredBySandbox* self)
     return self;
 }
 }   // namespace f4m_1400bea90
-
-// @f4 0x1400beac0
-// ExtraFollowerSwimBreadcrumb::ExtraFollowerSwimBreadcrumb   extradataobjects.cpp:3498
-namespace f4m_1400beac0 {
-void* ExtraFollowerSwimBreadcrumb_ctor(void* owner)
-{
-    return owner;
-}
-}   // namespace f4m_1400beac0
-
-// @f4 0x1400bead0
-// ExtraFollowerSwimBreadcrumb::~ExtraFollowerSwimBreadcrumb   extradataobjects.cpp:3502
-namespace f4m_1400bead0 {
-// Does nothing (an empty override or callback).
-void ExtraFollowerSwimBreadcrumb_dtor()
-{
-}
-}   // namespace f4m_1400bead0
 
 // @f4 0x1400beae0
 // ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs   extradataobjects.cpp:3509
@@ -9575,24 +8540,6 @@ bool ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(BREADCRUMB_STATE aeLeaderSta
     return bAdded;
 }
 }   // namespace f4m_1400bebe0
-
-// @f4 0x1400bed90
-// ExtraFollowerSwimBreadcrumbs::GetFirstCrumb   extradataobjects.cpp:3525
-namespace f4m_1400bed90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* ExtraFollowerSwimBreadcrumbs_GetFirstCrumb(UnkObject* self) {
-    return self->unk30;
-}
-}   // namespace f4m_1400bed90
 
 // @f4 0x1400befd0
 // BGSRefAliasInstanceData::SaveGame   extradataobjects.cpp:3802
@@ -10721,25 +9668,6 @@ unsigned int ExtraAliasInstanceArray::GetAliasID(TESQuest* apQuest) const {
 }
 }   // namespace f4m_1400c03a0
 
-// @f4 0x1400c0440
-// ExtraAliasInstanceArray::PrioritySortFunc   extradataobjects.cpp:3611
-namespace f4m_1400c0440 {
-struct Inner_0440 {
-    char pad[0xf6];
-    uint8_t field;
-};
-struct S_0440 {
-    Inner_0440* p;
-};
-
-int ExtraAliasInstanceArray_PrioritySortFunc(S_0440* a, S_0440* b)
-{
-    uint8_t x = a->p->field;
-    uint8_t y = b->p->field;
-    return y > x ? 1 : (y < x ? -1 : 0);
-}
-}   // namespace f4m_1400c0440
-
 // @f4 0x1400c0590
 // ExtraPromotedRef::AddOwner   extradataobjects.cpp:3972
 namespace f4m_1400c0590 {
@@ -11058,25 +9986,6 @@ void AssignStaticFixedString(void* object)
     BSFixedStringCS_op_assign(static_cast<uint8_t*>(object) + 0x18, &DAT_1458d0680);
 }
 }   // namespace f4m_1400c0ad0
-
-// @f4 0x1400c0b30
-// ExtraTextDisplayData::SetCustomName   extradataobjects.cpp:4761
-namespace f4m_1400c0b30 {
-extern "C" void BSFixedStringCS_op_shift_left(void* storage, const char* text);
-
-// src: reasoned name
-void InitializeTextIfEmpty(void* self, const char* text)
-{
-    uint8_t* object = static_cast<uint8_t*>(self);
-    if (*reinterpret_cast<const uint64_t*>(object + 0x20) == 0 &&
-        *reinterpret_cast<const uint64_t*>(object + 0x28) == 0) {
-        BSFixedStringCS_op_shift_left(object + 0x18, text);
-        *reinterpret_cast<uint16_t*>(object + 0x40) =
-            static_cast<uint16_t>(strlen(text));
-        *reinterpret_cast<int32_t*>(object + 0x30) = -2;
-    }
-}
-}   // namespace f4m_1400c0b30
 
 // @f4 0x1400c0b90
 // ExtraTextDisplayData::SetCustomName   extradataobjects.cpp:4773
@@ -12670,20 +11579,6 @@ bool ExtraUniqueID_CompareImpl(S_2620* a, S_2620* b)
 }
 }   // namespace f4m_1400c2620
 
-// @f4 0x1400c2650
-// ExtraFlags::LoadGame   extradataobjects.cpp:836
-namespace f4m_1400c2650 {
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* a, void* b, uint32_t c, uint32_t d);
-
-struct S { char pad[0x18]; uint32_t flags; };
-
-void ExtraFlags_LoadGame(S* self, void* arg)
-{
-    BGSLoadGameBuffer_LoadDataEndian(arg, (char*)self + 0x18, 4, 4);
-    self->flags &= 0xfffffffd;
-}
-}   // namespace f4m_1400c2650
-
 // @f4 0x1400c2680
 // ExtraFlags::SaveGame   extradataobjects.cpp:846
 namespace f4m_1400c2680 {
@@ -12759,56 +11654,6 @@ ExtraRefrPath* ExtraRefrPath_ctor(ExtraRefrPath* self)
     return self;
 }
 }   // namespace f4m_1400c26e0
-
-// @f4 0x1400c3780
-// ExtraRefrPath::LoadGame   extradataobjects.cpp:5139
-namespace f4m_1400c3780 {
-// BGSLoadGameBuffer::LoadDataEndian
-void BGSLoadGameBuffer_LoadDataEndian(void* apLoadGameBuffer, void* apData, unsigned int auiDataSize, unsigned int auiElementSize);
-
-enum PATH_TYPE  // src: PDB 1.10.155
-{
-    PATH_TYPE_Path = 0,
-    PATH_TYPE_Rotate = 1
-};
-
-struct ExtraRefrPath  // src: PDB 1.10.155
-{
-    unsigned char base[0x18];  // BSExtraData
-    NiPoint3 StartPos;         // src: PDB 1.10.155
-    NiPoint3 StartTangent;     // src: PDB 1.10.155
-    NiPoint3 StartEuler;       // src: PDB 1.10.155
-    NiPoint3 GoalPos;          // src: PDB 1.10.155
-    NiPoint3 GoalTangent;      // src: PDB 1.10.155
-    NiPoint3 GoalEuler;        // src: PDB 1.10.155
-    float fSpeed;              // src: PDB 1.10.155
-    float fMaxRotSpeed;        // src: PDB 1.10.155
-    float fCurrentParameter;   // src: PDB 1.10.155
-    PATH_TYPE eType;           // src: PDB 1.10.155
-
-    void LoadGame(void* apLoadGameBuffer);
-};
-
-// ExtraRefrPath::LoadGame  // src: PDB 1.10.155
-// Restores the reference path from a save-game buffer.
-void ExtraRefrPath::LoadGame(void* apLoadGameBuffer)
-{
-    ExtraRefrPath* apThis = this;
-    unsigned int itype;
-
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->StartPos, sizeof(apThis->StartPos), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->StartTangent, sizeof(apThis->StartTangent), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->StartEuler, sizeof(apThis->StartEuler), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->GoalPos, sizeof(apThis->GoalPos), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->GoalTangent, sizeof(apThis->GoalTangent), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->GoalEuler, sizeof(apThis->GoalEuler), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fSpeed, sizeof(apThis->fSpeed), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fMaxRotSpeed, sizeof(apThis->fMaxRotSpeed), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fCurrentParameter, sizeof(apThis->fCurrentParameter), sizeof(float));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &itype, sizeof(itype), sizeof(float));
-    apThis->eType = (PATH_TYPE)itype;
-}
-}   // namespace f4m_1400c3780
 
 // @f4 0x1400c3890
 // ExtraRefrPath::SaveGame   extradataobjects.cpp:5158
@@ -13135,14 +11980,6 @@ void ExtraInteraction_SaveGame(uint64_t arg1)
     }
 }
 }   // namespace f4m_1400c3d30
-
-// @f4 0x1400c3d50
-// ExtraInteraction::LoadGame   extradataobjects.cpp:5233
-namespace f4m_1400c3d50 {
-extern "C" void RefrInteraction_LoadGame(void* buffer);
-// src: PC_PDB_2019 0x1400c3d50
-void ExtraInteraction_LoadGame(void* buffer) { RefrInteraction_LoadGame(buffer); }
-}   // namespace f4m_1400c3d50
 
 // @f4 0x1400c3d60
 // ExtraInteraction::FinishLoadGame   extradataobjects.cpp:5241
@@ -13506,26 +12343,6 @@ ConstraintState_1400c40b0* ExtraGroupConstraint_ctor(ConstraintState_1400c40b0* 
 }
 }   // namespace f4m_1400c40b0
 
-// @f4 0x1400c4150
-// ExtraGroupConstraint::LoadGame   extradataobjects.cpp:5408
-namespace f4m_1400c4150 {
-uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t BGSLoadGameBuffer_LoadFormID_2(uint64_t, uint64_t);
-uint64_t BGSLoadGameBuffer_LoadStringA(uint64_t, uint64_t);
-
-uint64_t ExtraGroupConstraint_LoadGame(uint64_t arg1, uint64_t arg2)
-{
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x18, 4, 4);
-    BGSLoadGameBuffer_LoadFormID_2(arg2, arg1 + 0x1c);
-    BGSLoadGameBuffer_LoadStringA(arg2, arg1 + 0x20);
-    BGSLoadGameBuffer_LoadStringA(arg2, arg1 + 0x28);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x30, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x3c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x48, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x4c, 4, 4);
-}
-}   // namespace f4m_1400c4150
-
 // @f4 0x1400c4200
 // ExtraGroupConstraint::SaveGame   extradataobjects.cpp:5422
 namespace f4m_1400c4200 {
@@ -13685,33 +12502,6 @@ void ExtraGroupConstraint::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace f4m_1400c4200
 
-// @f4 0x1400c43c0
-// ExtraGroupConstraint::FinishLoadGame   extradataobjects.cpp:5436
-namespace f4m_1400c43c0 {
-// Does nothing (an empty override or callback).
-void ExtraGroupConstraint_FinishLoadGame()
-{
-}
-}   // namespace f4m_1400c43c0
-
-// @f4 0x1400c43d0
-// ExtraGroupConstraint::Revert   extradataobjects.cpp:5443
-namespace f4m_1400c43d0 {
-// Does nothing (an empty override or callback).
-void ExtraGroupConstraint_Revert()
-{
-}
-}   // namespace f4m_1400c43d0
-
-// @f4 0x1400c43e0
-// ExtraGroupConstraint::ConfigureConstraint   extradataobjects.cpp:5451
-namespace f4m_1400c43e0 {
-// Does nothing (an empty override or callback).
-void ExtraGroupConstraint_ConfigureConstraint()
-{
-}
-}   // namespace f4m_1400c43e0
-
 // @f4 0x1400c43f0
 // ExtraScriptedAnimDependence::ExtraScriptedAnimDependence   extradataobjects.cpp:5464
 namespace f4m_1400c43f0 {
@@ -13779,50 +12569,6 @@ ExtraScriptedAnimDependence* ExtraScriptedAnimDependence::ExtraScriptedAnimDepen
     return this;
 }
 }   // namespace f4m_1400c43f0
-
-// @f4 0x1400c4440
-// ExtraScriptedAnimDependence::~ExtraScriptedAnimDependence   extradataobjects.cpp:5469
-namespace f4m_1400c4440 {
-extern void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-struct ScriptedAnimDependenceArray {
-    ~ScriptedAnimDependenceArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// src: RTTI
-class BSExtraData {
-public: // members
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-    uint64_t type;
-};
-
-// src: RTTI
-class ExtraScriptedAnimDependence : public BSExtraData {
-public: // members
-    virtual ~ExtraScriptedAnimDependence() throw();
-
-    ScriptedAnimDependenceArray dependences;
-};
-
-// src: RTTI (ExtraScriptedAnimDependence destructor)
-ExtraScriptedAnimDependence::~ExtraScriptedAnimDependence() throw()
-{
-}
-}   // namespace f4m_1400c4440
 
 // @f4 0x1400c44a0
 // ExtraScriptedAnimDependence::LoadGame   extradataobjects.cpp:5476
@@ -14432,29 +13178,6 @@ uint64_t ExtraMagicCaster_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1400c4b50
 
-// @f4 0x1400c4bb0
-// ExtraMagicCaster::~ExtraMagicCaster   extradataobjects.cpp:5580
-namespace f4m_1400c4bb0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	void** pVtable18;
-};
-extern void* DAT_142c53ad0[];
-extern void* DAT_142c53af8[];
-void MagicCaster_dtor(void* apThis);
-extern void* DAT_142c4bdf0[];
-
-void ExtraMagicCaster_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c53ad0;
-	apThis->pVtable18 = DAT_142c53af8;
-	MagicCaster_dtor(&apThis->pVtable18);
-	apThis->pVtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400c4bb0
-
 // @f4 0x1400c4bf0
 // ExtraBendableSplineParams::ExtraBendableSplineParams   extradataobjects.cpp:5585
 namespace f4m_1400c4bf0 {
@@ -14687,19 +13410,6 @@ void ExtraBendableSplineParams::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_1400c4d80
 
-// @f4 0x1400c4e80
-// ExtraBendableSplineParams::SaveGame   extradataobjects.cpp:5655
-namespace f4m_1400c4e80 {
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* stream, void* data, uint32_t size,
-                             uint32_t count, uint32_t flags);
-
-// src: reasoned name from the 24-byte field passed to the stream helper.
-void SerializePayload(void* object, void* stream)
-{
-    BGSSaveGameBuffer_SaveDataEndian(stream, static_cast<uint8_t*>(object) + 0x18, 24, 1, 0);
-}
-}   // namespace f4m_1400c4e80
-
 // @f4 0x1400c5120
 // ExtraKeywords::RemoveOverride   extradataobjects.cpp:5712
 namespace f4m_1400c5120 {
@@ -14785,55 +13495,6 @@ void ExtraKeywords::RemoveOverride(BGSKeyword const& arKeyword)
         lock.p->UnlockWrite();
 }
 }   // namespace f4m_1400c5120
-
-// @f4 0x1400c5500
-// ExtraKeywords::Copy   extradataobjects.cpp:5827
-namespace f4m_1400c5500 {
-class BSReadWriteLock
-{
-public:
-    void BSReadWriteLock_LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-struct BSAutoWriteLock_1400c5500
-{
-    explicit BSAutoWriteLock_1400c5500(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForWrite(); }
-    ~BSAutoWriteLock_1400c5500() throw()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
-
-struct Data_1400c5500
-{
-    char data[8];
-};
-
-void BSTArray_CopyTo(Data_1400c5500* dest, Data_1400c5500* source) throw();
-
-struct Owner_1400c5500
-{
-    char pad00[0x18];
-    Data_1400c5500 data;            // 0x18
-    char pad20[0x30 - 0x20];
-    BSReadWriteLock lock;           // 0x30
-
-    void ExtraKeywords_Copy(Owner_1400c5500* other);
-};
-
-void Owner_1400c5500::ExtraKeywords_Copy(Owner_1400c5500* other)
-{
-    BSAutoWriteLock_1400c5500 guard(&lock);
-    BSTArray_CopyTo(&other->data, &data);
-}
-}   // namespace f4m_1400c5500
 
 // @f4 0x1400c5b50
 // ExtraKeywords::CompareImpl   extradataobjects.cpp:5836
@@ -15040,71 +13701,6 @@ ExtraPowerArmor::ExtraPowerArmor() : BSExtraData(0xbb), index(-1), data(0), load
 {
 }
 }   // namespace f4m_1400c5cd0
-
-// @f4 0x1400c5dc0
-// ExtraPowerArmor::LoadGame   extradataobjects.cpp:5269
-namespace f4m_1400c5dc0 {
-struct Actor;
-struct SavedFormState
-{
-    uint32_t formId;
-};
-
-struct SaveReader
-{
-    virtual void Close();
-    virtual uint8_t GetVersion();
-
-    const void* data;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint32_t formatFlags;
-    uint32_t position;
-    SavedFormState formState;
-};
-
-struct ReferenceState
-{
-    void* virtualFunctions;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint32_t referenceHandle;
-    uint64_t unknown20;
-    uint8_t mode;
-    bool loaded;
-};
-
-Actor* BGSLoadFormData_GetActor(SavedFormState* state);
-bool BGSLoadGameBuffer_LoadFormID_2(SaveReader* reader, uint32_t* handle);
-void BGSLoadGameBuffer_LoadDataEndian(SaveReader* reader, void* destination, uint32_t length, uint32_t count);
-void PowerArmor_LoadGame(Actor* actor);
-
-void ExtraPowerArmor_LoadGame(ReferenceState* state, SaveReader* reader)
-{
-    Actor* actor = BGSLoadFormData_GetActor(&reader->formState);
-    BGSLoadGameBuffer_LoadFormID_2(reader, &state->referenceHandle);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &state->mode, 1, 1);
-    if (reader->GetVersion() >= 0x10 && reader->GetVersion() < 0x3d)
-    {
-        uint8_t legacyMode;
-        BGSLoadGameBuffer_LoadDataEndian(reader, &legacyMode, 1, 1);
-    }
-    state->loaded = true;
-    if (actor && state->mode == 2)
-    {
-        PowerArmor_LoadGame(actor);
-    }
-}
-}   // namespace f4m_1400c5dc0
-
-// @f4 0x1400c5e70
-// ExtraPowerArmor::FinishLoadGame   extradataobjects.cpp:5295
-namespace f4m_1400c5e70 {
-// Does nothing (an empty override or callback).
-void ExtraPowerArmor_FinishLoadGame()
-{
-}
-}   // namespace f4m_1400c5e70
 
 // @f4 0x1400c5e80
 // ExtraPowerArmorPreload::ExtraPowerArmorPreload   extradataobjects.cpp:5301
@@ -15364,18 +13960,6 @@ struct ExtraDirectAtTarget : BSExtraData { W<unsigned int> m18; ExtraDirectAtTar
 ExtraDirectAtTarget::ExtraDirectAtTarget() : BSExtraData(0xc3), m18(0) {}
 }   // namespace f4m_1400c6090
 
-// @f4 0x1400c6130
-// ExtraDirectAtTarget::LoadGame   extradataobjects.cpp:5923
-namespace f4m_1400c6130 {
-struct Obj {
-    char m_pad_0[0x18];
-    char m_arr[1];
-};
-
-extern "C" void BGSLoadGameBuffer_LoadFormID_2(unsigned __int64, void*);
-void ExtraDirectAtTarget_LoadGame(Obj* self, unsigned __int64 a) { BGSLoadGameBuffer_LoadFormID_2(a, self->m_arr); }
-}   // namespace f4m_1400c6130
-
 // @f4 0x1400c6150
 // ExtraProjectedDecalData::CompareImpl   extradataobjects.cpp:5932
 namespace f4m_1400c6150 {
@@ -15480,47 +14064,6 @@ void ExtraRadioReceiver_SaveGame(Payload* self, Writer* writer)
     BGSSaveGameBuffer_SaveFormID(writer, value, 0);
 }
 }   // namespace f4m_1400c61c0
-
-// @f4 0x1400c6290
-// ExtraRadioReceiver::LoadGame   extradataobjects.cpp:5974
-namespace f4m_1400c6290 {
-class BGSSoundOutput : public TESForm
-{
-};
-
-TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-
-// Read buffer: data pointer at +0x08, read offset at +0x24.
-struct SaveLoadBuffer
-{
-    void BGSLoadGameBuffer_LoadDataEndian(void* destination, uint32_t size, uint32_t elementSize);
-    bool BGSLoadGameBuffer_LoadFormID(uint32_t& formID);
-};
-
-struct SoundOutputState
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    BGSSoundOutput* output;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint8_t unk28;
-
-    void ExtraRadioReceiver_LoadGame(SaveLoadBuffer* buffer);
-};
-
-// Reads two dwords and a byte, then the output form id, resolved to a BGSSoundOutput.
-void SoundOutputState::ExtraRadioReceiver_LoadGame(SaveLoadBuffer* buffer)
-{
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&unk20, 4, 4);
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&unk24, 4, 4);
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&unk28, 1, 1);
-    uint32_t formID = 0;
-    buffer->BGSLoadGameBuffer_LoadFormID(formID);
-    output = dynamic_cast<BGSSoundOutput*>(TESForm_GetFormByNumericID(formID));
-}
-}   // namespace f4m_1400c6290
 
 // @f4 0x1400c6490
 // ExtraRadioRepeater::LoadGame   extradataobjects.cpp:6004
@@ -16091,81 +14634,6 @@ ExtraRefWeaponSounds::ExtraRefWeaponSounds(BGSSoundKeywordMapping& mapping) : BS
 {
 }
 }   // namespace f4m_1400c68e0
-
-// @f4 0x1400c6920
-// ExtraRefWeaponSounds::~ExtraRefWeaponSounds   extradataobjects.cpp:6086
-namespace f4m_1400c6920 {
-// Object whose vtable is installed here (src: RTTI BSExtraData).
-struct BSExtraData {
-    const void* const* vtable;
-};
-
-// vtable of BSExtraData (src: RTTI .?AVBSExtraData@@)
-extern const void* const DAT_142c4bdf0[];
-
-// src: RTTI (constructor of BSExtraData with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBSExtraData_1400c6920(BSExtraData* object)
-{
-    object->vtable = DAT_142c4bdf0;
-}
-}   // namespace f4m_1400c6920
-
-// @f4 0x1400c6940
-// ExtraActorValueStorage::SaveGame   extradataobjects.cpp:6108
-namespace f4m_1400c6940 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void ActorValueStorage_SaveGame(void*);
-
-void ExtraActorValueStorage_SaveGame(Object* apArg1)
-{
-    ActorValueStorage_SaveGame(&apArg1->m18);
-}
-}   // namespace f4m_1400c6940
-
-// @f4 0x1400c6950
-// ExtraActorValueStorage::LoadGame   extradataobjects.cpp:6115
-namespace f4m_1400c6950 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void ActorValueStorage_LoadGame(void*);
-
-void ExtraActorValueStorage_LoadGame(Object* apArg1)
-{
-    ActorValueStorage_LoadGame(&apArg1->m18);
-}
-}   // namespace f4m_1400c6950
-
-// @f4 0x1400c6960
-// ExtraActorValueStorage::Revert   extradataobjects.cpp:6131
-namespace f4m_1400c6960 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void ActorValueStorage_Revert(void*);
-
-void ExtraActorValueStorage_Revert(Object* apArg1)
-{
-    ActorValueStorage_Revert(&apArg1->m18);
-}
-}   // namespace f4m_1400c6960
 
 // @f4 0x1400c6970
 // ExtraActorValueStorage::CompareImpl   extradataobjects.cpp:6123
@@ -17671,81 +16139,6 @@ bool ValidateAndProcessEntries(void* self, void* owner)
 }
 }   // namespace f4m_1400c7970
 
-// @f4 0x1400c80a0
-// ExtraObjectSavedDynamicIdles::StoreSavedIdles   extradataobjects.cpp:6903
-namespace f4m_1400c80a0 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x18];
-};
-
-struct Member30_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-	Member30_Object k30;
-};
-
-void BSFixedString_op_assign(void*);
-void BSTObjectArena_CopyTo(unsigned __int64, void*);
-
-void ExtraObjectSavedDynamicIdles_StoreSavedIdles(Object* apThis, void*, unsigned __int64 auiArg2)
-{
-	BSFixedString_op_assign(&apThis->k30);
-	BSTObjectArena_CopyTo(auiArg2, &apThis->k18);
-}
-}   // namespace f4m_1400c80a0
-
-// @f4 0x1400c80e0
-// ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedUnrecoverableSubgraphs   extradataobjects.cpp:6911
-namespace f4m_1400c80e0 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x98];
-};
-
-struct Memberb0_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-	Memberb0_Object kb0;
-};
-
-void BSTObjectArena_CopyTo_2(unsigned __int64, void*);
-
-void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedUnrecoverableSubgraphs(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	BSTObjectArena_CopyTo_2(auiArg1, &apThis->k18);
-	BSTObjectArena_CopyTo_2(auiArg2, &apThis->kb0);
-}
-}   // namespace f4m_1400c80e0
-
-// @f4 0x1400c8120
-// ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedActiveButReleasedSubgraphHandles   extradataobjects.cpp:6920
-namespace f4m_1400c8120 {
-struct Obj {
-    char m_pad_0[0x98];
-    char m_arr[1];
-};
-
-extern "C" void BSTObjectArena_CopyTo_3(unsigned __int64, void*);
-void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles(Obj* self, unsigned __int64 a) { BSTObjectArena_CopyTo_3(a, self->m_arr); }
-}   // namespace f4m_1400c8120
-
 // @f4 0x1400c8140
 // ExtraIgnoredAttractKeywords::SaveGame   extradataobjects.cpp:6929
 namespace f4m_1400c8140 {
@@ -18242,18 +16635,6 @@ void ExtraAnimGraphPreload::ExtraAnimGraphPreload_dtor()
 }
 }   // namespace f4m_1400c8590
 
-// @f4 0x1400c86d0
-// ExtraAnimGraphPreload::GetGraphVariableCacheSize   extradataobjects.cpp:7000
-namespace f4m_1400c86d0 {
-extern "C" int DAT_143792a30;
-
-// src: reasoned - reads a global dword
-int ExtraAnimGraphPreload_GetGraphVariableCacheSize()
-{
-    return DAT_143792a30;
-}
-}   // namespace f4m_1400c86d0
-
 // @f4 0x1400c8970
 // ExtraAnimGraphPreload::IsFinishedLoading   extradataobjects.cpp:7074
 namespace f4m_1400c8970 {
@@ -18654,30 +17035,6 @@ void ExtraAnimGraphPreload::ExtraAnimGraphPreload_ReleaseFurnitureSubgraph()
 }
 }   // namespace f4m_1400c9030
 
-// @f4 0x1400c90a0
-// ExtraEssentialProtected::SaveGame   extradataobjects.cpp:7153
-namespace f4m_1400c90a0 {
-void BGSSaveGameBuffer_SaveDataEndian(void*, void*, uint32_t, uint32_t, uint32_t);
-
-void ExtraEssentialProtected_SaveGame(char* self, void* arg)
-{
-    BGSSaveGameBuffer_SaveDataEndian(arg, self + 0x18, 1, 1, 0);
-    BGSSaveGameBuffer_SaveDataEndian(arg, self + 0x19, 1, 1, 0);
-}
-}   // namespace f4m_1400c90a0
-
-// @f4 0x1400c9100
-// ExtraEssentialProtected::LoadGame   extradataobjects.cpp:7143
-namespace f4m_1400c9100 {
-void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
-
-void ExtraEssentialProtected_LoadGame(char* self, void* arg)
-{
-    BGSLoadGameBuffer_LoadDataEndian(arg, self + 0x18, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(arg, self + 0x19, 1, 1);
-}
-}   // namespace f4m_1400c9100
-
 // @f4 0x1400c9150
 // ExtraInvestedGold::SaveGame   extradataobjects.cpp:7317
 namespace f4m_1400c9150 {
@@ -18703,57 +17060,6 @@ void ExtraInvestedGold_SaveGame(uint32_t* src, S* arr)
     arr->pos = n;
 }
 }   // namespace f4m_1400c9150
-
-// @f4 0x1400c91a0
-// ExtraInvestedGold::LoadGame   extradataobjects.cpp:7310
-namespace f4m_1400c91a0 {
-void BGSLoadGameBuffer_LoadDataEndian(void* a1, void* a2, uint32_t a3, uint32_t a4);
-
-void ExtraInvestedGold_LoadGame(char* a1, void* a2)
-{
-    BGSLoadGameBuffer_LoadDataEndian(a2, a1 + 0x18, 4, 4);
-}
-}   // namespace f4m_1400c91a0
-
-// @f4 0x1400c9410
-// ExtraVoiceType::SaveGame   extradataobjects.cpp:7365
-namespace f4m_1400c9410 {
-struct ContainerObject_1400c9410 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* data;
-};
-
-void BGSSaveGameBuffer_SaveFormID(void* data, int count, int index);
-
-void ExtraVoiceType_SaveGame(ContainerObject_1400c9410* container, void* data) {
-    BGSSaveGameBuffer_SaveFormID(data, *(int*)((uint8_t*)container->data + 0x14), 0);
-}
-}   // namespace f4m_1400c9410
-
-// @f4 0x1400c9430
-// ExtraVoiceType::LoadGame   extradataobjects.cpp:7373
-namespace f4m_1400c9430 {
-uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
-uint64_t TESForm_GetFormByNumericID(uint32_t);
-uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-
-extern unsigned char DAT_1436d2f18[];
-extern unsigned char DAT_1436cb140[];
-
-uint64_t ExtraVoiceType_LoadGame(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t outputValue1;
-    outputValue1 = 0;
-    BGSLoadGameBuffer_LoadFormID(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
-    const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(DAT_1436cb140), reinterpret_cast<uintptr_t>(DAT_1436d2f18), 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult3;
-    return callResult3;
-}
-}   // namespace f4m_1400c9430
 
 // @f4 0x1400c9610
 // <lambda_ffaf301cd5d0dbf6f8836984ce871b42>::operator()   extradataobjects.cpp:654
@@ -18900,58 +17206,6 @@ checked:
     return result;
 }
 }   // namespace f4m_1400c9900
-
-// @f4 0x1400c9980
-// `anonymous namespace'::KeywordComparatorTuple   extradataobjects.cpp:5665
-namespace f4m_1400c9980 {
-// src: reasoned (a form: id at 0x14)
-struct Form_1400c9980
-{
-    uint8_t  unk00[0x14];
-    uint32_t formID; // 0x14
-};
-
-// Orders forms by descending form id (0 when either is missing).
-int32_t KeywordComparatorTuple_f(Form_1400c9980* const* a, Form_1400c9980* const* b)
-{
-    int32_t result = 0;
-    if (*b && *a)
-    {
-        uint32_t x = (*b)->formID;
-        uint32_t y = (*a)->formID;
-        if (x > y)
-            return -1;
-        if (x < y)
-            result = 1;
-    }
-    return result;
-}
-}   // namespace f4m_1400c9980
-
-// @f4 0x1400c99c0
-// `anonymous namespace'::KeywordComparator   extradataobjects.cpp:5683
-namespace f4m_1400c99c0 {
-struct Item_1400c99c0
-{
-    char pad[0x14];
-    uint32_t key;       // 0x14
-};
-
-int KeywordComparator_f(Item_1400c99c0* lhs, Item_1400c99c0** rhs)
-{
-    int result = 0;
-    if (*rhs && lhs)
-    {
-        uint32_t a = (*rhs)->key;
-        uint32_t b = lhs->key;
-        if (a > b)
-            return -1;
-        if (a < b)
-            result = 1;
-    }
-    return result;
-}
-}   // namespace f4m_1400c99c0
 
 // @f4 0x1400c9a10
 // <lambda_16ee2c427cd40dc5fd65c8f5d03528f0>::operator()   extradataobjects.cpp:6042
@@ -19968,23 +18222,6 @@ unsigned int lambda_04931961_op_call(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_1400cad10
 
-// @f4 0x1400cadd0
-// <lambda_2724cb20f07940d6f7e5710f82d55389>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1400cadd0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_2724cb20_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1400cadd0
-
 // @f4 0x1400cae50
 // <lambda_f4992f9b1597fffc7025e320946cde86>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1400cae50 {
@@ -20001,33 +18238,6 @@ bool lambda_f4992f9b_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1400cae50
-
-// @f4 0x1400cafd0
-// <lambda_160836403affedbf88893c011faff041>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1400cafd0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_16083640_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1400cafd0
-
-// @f4 0x1400caff0
-// <lambda_160836403affedbf88893c011faff041>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1400caff0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_16083640(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1400caff0
 
 // @f4 0x1400cb060
 // <lambda_e8b425305d539600a9783620d3656b0c>::operator()   bsqueuedresourcecollection.h:251
@@ -20056,44 +18266,6 @@ bool lambda_e8b42530_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1400cb060
-
-// @f4 0x1400cb3b0
-// BSTArray<ExtraPowerLinks::Element,BSTArrayHeapAllocator>::Add<unsigned int,int>   bstarray.inl:641
-namespace f4m_1400cb3b0 {
-struct Object;
-struct Elem1_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Elem1_0
-{
-	unsigned int u0;
-	unsigned int u4;
-};
-
-
-
-unsigned int BSTArray_Add_7(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
-	{
-	v1->u0 = (unsigned int)auiArg1;
-	v1->u4 = (unsigned int)auiArg2;
-	}
-	}
-	return r0;
-}
-}   // namespace f4m_1400cb3b0
 
 // @f4 0x1400cb420
 // BSTArray<MarkerUsedData,BSTArrayHeapAllocator>::Add<unsigned int,Actor *,float>   bstarray.inl:653
@@ -20136,54 +18308,6 @@ uint32_t BSTArray<MarkerUsedData, BSTArrayHeapAllocator>::Add<unsigned int, Acto
     return index;
 }
 }   // namespace f4m_1400cb420
-
-// @f4 0x1400cb4b0
-// BSTArray<ExtraLinkedRef::LinkedRef,BSTSmallArrayHeapAllocator<16> >::Add<BGSKeyword *,TESObjectREFR *>   bstarray.inl:641
-namespace f4m_1400cb4b0 {
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
-    uint32_t GetCapacity() const { return capacity & ~0x80000000; }
-
-    uint32_t capacity;
-    union
-    {
-        void* heap;
-        char local[N];
-    };
-};
-
-struct PairElement_1400cb4b0
-{
-    void* first;
-    void* second;
-};
-
-struct PairArray_1400cb4b0 : public BSTSmallArrayHeapAllocator<0x10>
-{
-    BSTArrayBase base;
-
-    uint32_t BSTArray_Add_8(void* first, void* second);
-};
-
-uint32_t PairArray_1400cb4b0::BSTArray_Add_8(void* first, void* second)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x10> > functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(PairElement_1400cb4b0));
-    if (index != 0xffffffff)
-    {
-        PairElement_1400cb4b0* element = &((PairElement_1400cb4b0*)GetData())[index];
-        if (element)
-        {
-            element->first = first;
-            element->second = second;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_1400cb4b0
 
 // @f4 0x1400cb950
 // ArrayPartitionRecursive<ExtraLinkedRef::LinkedRef,ArrayQuickSortFunctor<ExtraLinkedRef::LinkedRef>,BSTSmallArrayHeapAllocator<16> >   bstarrayalg.inl:49
@@ -21999,159 +20123,6 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
 template void ReplaceTagsWithText<BaseNameParserFunc>(BSString &, BaseNameParserFunc &);
 }   // namespace f4m_1400cf8e0
 
-// @f4 0x1400cfc50
-// ReplaceTagsWithText<`anonymous namespace'::TextPairParserFunc>   globalfunc.h:166
-namespace f4m_1400cfc50 {
-// ReplaceTagsWithText<TextPairParserFunc> (src: PDB 1.10.155, function name): copies the text into a scrap
-// buffer, then rebuilds it with each <tag.member=label> replaced by what the functor gives for it ("Cap" in the member
-// capitalizes the first letter of the replacement); a tag the functor does not know, and any other '<', is copied as
-// it is. The functor is a class in an anonymous namespace of the game's source, so the target keeps its placeholder.
-// src: f4decomp symbol map (ScrapHeap::Allocate and Deallocate, MemoryManager::GetThreadScrapHeap and
-//      UpdateInitState, BSStringT::Set, QLength and operator+=)
-// src: PDB 1.10.155 (MemoryManager::Instance, BSStringT's template arguments, members and member functions,
-//      TextPairParserFunc and its operator(), the parameter names)
-
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
-
-extern char DAT_1438cc980[];
-extern unsigned int DAT_1438cce00;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-    }
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
-
-template <class, int> class DynamicMemoryManagementPol;
-template <class, int, template <class, int> class> class BSStringT;
-
-template <>
-class BSStringT<char, -1, DynamicMemoryManagementPol>
-{
-public:
-    bool Set(const char* apString, size_t aMaxLength);
-    const char* QString() const { return pString ? pString : ""; }
-    size_t QByteLength() const { return sLen == 0xFFFF ? strlen(pString) : sLen; }
-    size_t QByteLengthWithNull() const { return QByteLength() + 1; }
-    size_t QLength() const { return sLen == 0xFFFF ? static_cast<unsigned int>(strlen(pString)) : sLen; }
-    void SetLength(size_t auiLength) { sLen = static_cast<unsigned short>(auiLength <= 0xFFFF ? auiLength : 0xFFFF); }
-    void SetChar(size_t auiIndex, const char& arChar)
-    {
-        if (pString && auiIndex < QLength())
-        {
-            pString[auiIndex] = arChar;
-            if (arChar == 0)
-                SetLength(auiIndex);
-        }
-    }
-    BSStringT& operator+=(const char* apString);
-
-    char* pString;
-    unsigned short sLen;
-    unsigned short sMaxLen;
-};
-
-typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-
-class TextPairParserFunc
-{
-public:
-    // TextPairParserFunc::operator() (src: PDB 1.10.155), local to the game's ExtraDataObjects.cpp
-    const char* TextPairParserFunc_op_call(const char* apTag, const char* apSubTag, const char* apLabel);
-};
-
-void ReplaceTagsWithText_2(BSString& aInOutText, TextPairParserFunc& arReplaceFunc)
-{
-    if (!strchr(aInOutText.QString(), '<'))
-        return;
-
-    unsigned int uiBufferSize = static_cast<unsigned int>(aInOutText.QByteLengthWithNull());
-    char* pBuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiBufferSize, 8));
-    strcpy_s(pBuffer, uiBufferSize, aInOutText.QString());
-    aInOutText.Set("", 0);
-
-    char* pText = pBuffer;
-    char* pTagStart = strchr(pBuffer, '<');
-    while (pTagStart)
-    {
-        bool bReplaced = false;
-        char* pTagEnd = strchr(pTagStart, '>');
-        if (pTagEnd)
-        {
-            *pTagEnd = 0;
-            char* pMember = strchr(pTagStart, '.');
-            if (pMember && pMember > pTagEnd)
-                pMember = NULL;
-            char* pLabel = strchr(pTagStart, '=');
-            if (pLabel && pLabel > pTagEnd)
-                pLabel = NULL;
-            if (pMember)
-                *pMember++ = 0;
-            if (pLabel)
-                *pLabel++ = 0;
-
-            bool bCapitalize = false;
-            if (pMember)
-            {
-                char* pCap = strstr(pMember, "Cap");
-                if (pCap)
-                {
-                    bCapitalize = true;
-                    *pCap = 0;
-                }
-            }
-
-            const char* pReplacement = arReplaceFunc.TextPairParserFunc_op_call(pTagStart + 1, pMember, pLabel);
-            if (pReplacement)
-            {
-                *pTagStart = 0;
-                aInOutText += pText;
-                unsigned int uiStart = 0;
-                if (bCapitalize)
-                    uiStart = static_cast<unsigned int>(aInOutText.QLength());
-                aInOutText += pReplacement;
-                if (bCapitalize && *pReplacement && !isupper(static_cast<unsigned char>(*pReplacement)))
-                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pReplacement))));
-                pText = pTagEnd + 1;
-                bReplaced = true;
-            }
-            else
-            {
-                *pTagEnd = '>';
-                if (pMember)
-                    pMember[-1] = '.';
-                if (pLabel)
-                    pLabel[-1] = '=';
-            }
-        }
-        if (!bReplaced)
-        {
-            *pTagStart = 0;
-            aInOutText += pText;
-            aInOutText += "<";
-            pText = pTagStart + 1;
-        }
-        pTagStart = strchr(pText, '<');
-    }
-    aInOutText += pText;
-    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);
-}
-}   // namespace f4m_1400cfc50
-
 // @f4 0x1400d01f0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<ExtraAnimSounds::SoundData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<   bstscattertable.h:438
 namespace f4m_1400d01f0 {
@@ -23943,13 +21914,6 @@ const char* BaseNameString1400d5160::GetBaseName(const char* key) const
 }
 }   // namespace f4m_1400d5160
 
-// @f4 0x1400d51d0
-// DataItemTraversalFunctor::operator()   extradataobjects.cpp:4257
-namespace f4m_1400d51d0 {
-extern "C" void ExtraAttachedArrows3D_DataItem_FinishLoadGame(void* a, void* b);
-int DataItemTraversalFunctor_op_call(void** self, void* p) { ExtraAttachedArrows3D_DataItem_FinishLoadGame(p, *self); return 1; }
-}   // namespace f4m_1400d51d0
-
 // @f4 0x1400d5580
 // BSTSmallArray<BSMagicShaderParticles *,5>::`scalar deleting destructor'
 namespace f4m_1400d5580 {
@@ -23993,28 +21957,6 @@ ContainedObjectHolder* ContainedObjectHolder::BSTSmallArray_scalar_deleting_dest
     return this;
 }
 }   // namespace f4m_1400d5580
-
-// @f4 0x1400d56e0
-// BGSAnimationSequencer::`scalar deleting destructor'
-namespace f4m_1400d56e0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BGSAnimationSequencer_dtor(void* object);
-
-void* BGSAnimationSequencer_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    BGSAnimationSequencer_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400d56e0
 
 // @f4 0x1400d5740
 // BGSRefAliasInstanceData::`scalar deleting destructor'
@@ -24368,33 +22310,6 @@ void* ExtraAnimGraphPreload::ExtraAnimGraphPreload_scalar_deleting_destructor(un
     return this;
 }
 }   // namespace f4m_1400d5b30
-
-// @f4 0x1400d5b90
-// ExtraAnimationSequencer::`scalar deleting destructor'
-namespace f4m_1400d5b90 {
-class ExtraAnimationSequencer {
-public:
-    void* ExtraAnimationSequencer_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void ExtraAnimationSequencer_dtor(void* object);
-
-void* ExtraAnimationSequencer::ExtraAnimationSequencer_scalar_deleting_destructor(unsigned int flags)
-{
-    ExtraAnimationSequencer_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400d5b90
 
 // @f4 0x1400d5bf0
 // ExtraAshPileRef::`scalar deleting destructor'
@@ -25198,53 +23113,6 @@ void* ExtraGroupConstraint_scalar_deleting_destructor(Object* apArg1, int apArg2
 }
 }   // namespace f4m_1400d6500
 
-// @f4 0x1400d6570
-// ExtraGuardedRefData::`scalar deleting destructor'
-namespace f4m_1400d6570 {
-void BSTArrayBase_dtor(void* base);
-void BSTArrayHeapAllocator_dtor(void* allocator);
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-
-extern uint64_t DAT_1438cc980;
-extern int DAT_1438cce00;
-extern const void* const DAT_142c538d0[];
-extern const void* const DAT_142c4bdf0[];
-
-struct ItemArray_1400d6570 : BSTArrayHeapAllocator {
-    BSTArrayBase items;                      
-
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            items.size = 0;
-        }
-        BSTArrayBase_dtor(&items);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-struct ExtraGuardedRefData_1400d6570 {
-    const void* const* vtable;               
-    uint64_t unk08;                          
-    uint64_t unk10;                          
-    ItemArray_1400d6570 items;               
-};
-
-void* ExtraGuardedRefData_scalar_deleting_destructor(ExtraGuardedRefData_1400d6570* object, uint32_t flags)
-{
-    object->vtable = DAT_142c538d0;
-    object->items.Destroy();
-    object->vtable = DAT_142c4bdf0;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)&DAT_1438cc980)->Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400d6570
-
 // @f4 0x1400d6610
 // ExtraIgnoredBySandbox::`scalar deleting destructor'
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
@@ -25418,43 +23286,6 @@ BSExtraData* ExtraItemDropper_scalar_deleting_destructor(BSExtraData* object, un
 }   // namespace f4m_1400d67b0
 #pragma pop_macro("BSExtraData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1400d6800
-// ExtraLastFinishedSequence::`scalar deleting destructor'
-namespace f4m_1400d6800 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c4bdf0[];
-extern unsigned char DAT_142c53590[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*, int);
-
-void* ExtraLastFinishedSequence_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142c53590;
-    BSFixedString_dtor(&apArg1->m18, apArg2);
-    apArg1->m0 = DAT_142c4bdf0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1400d6800
-
 // @f4 0x1400d6870
 // ExtraLevCreaModifier::`scalar deleting destructor'
 namespace f4m_1400d6870 {
@@ -25518,37 +23349,6 @@ BSExtraData* ExtraLeveledCreature_scalar_deleting_destructor(BSExtraData* object
     return object;
 }
 }   // namespace f4m_1400d68c0
-#pragma pop_macro("BSExtraData_DESTRUCTOR_DECLARED")
-
-// @f4 0x1400d6910
-// ExtraLeveledItemBase::`scalar deleting destructor'
-#pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
-namespace f4m_1400d6910 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef BSExtraData_DESTRUCTOR_DECLARED
-#define BSExtraData_DESTRUCTOR_DECLARED
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-};
-#endif
-
-BSExtraData* ExtraLeveledItemBase_scalar_deleting_destructor(BSExtraData* object, unsigned int flags)
-{
-    object->BSExtraData::~BSExtraData();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400d6910
 #pragma pop_macro("BSExtraData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1400d6960
@@ -25744,72 +23544,6 @@ BSExtraData* ExtraLockList_scalar_deleting_destructor(BSExtraData* object, unsig
 }
 }   // namespace f4m_1400d6bd0
 #pragma pop_macro("BSExtraData_DESTRUCTOR_DECLARED")
-
-// @f4 0x1400d6c20
-// ExtraMagicCaster::`scalar deleting destructor'
-namespace f4m_1400d6c20 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// ExtraMagicCaster (src: RTTI)
-struct ExtraMagicCaster {
-    const void* const* vtable;
-    char unknown08[0x10];
-    const void* const* vtableMagicCaster;
-};
-
-// src: RTTI vtable ??_7BSExtraData@@6B@
-extern const void* const DAT_142c4bdf0[];
-// src: RTTI vtable ??_7ExtraMagicCaster@@6B@
-extern const void* const DAT_142c53ad0[];
-// src: RTTI vtable ??_7ExtraMagicCaster@@6BMagicCaster@@@
-extern const void* const DAT_142c53af8[];
-void MagicCaster_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the ExtraMagicCaster vtable)
-ExtraMagicCaster* ExtraMagicCaster_ScalarDeletingDestructor(ExtraMagicCaster* object, uint32_t flags)
-{
-    object->vtable = DAT_142c53ad0;
-    object->vtableMagicCaster = DAT_142c53af8;
-    MagicCaster_dtor(&object->vtableMagicCaster);
-    object->vtable = DAT_142c4bdf0;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1400d6c20
-
-// @f4 0x1400d6ca0
-// ExtraMapMarker::`scalar deleting destructor'
-namespace f4m_1400d6ca0 {
-class ExtraMapMarker {
-public:
-    void* ExtraMapMarker_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void ExtraMapMarker_dtor(void* object);
-
-void* ExtraMapMarker::ExtraMapMarker_scalar_deleting_destructor(unsigned int flags)
-{
-    ExtraMapMarker_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400d6ca0
 
 // @f4 0x1400d6d00
 // ExtraMasterFileCell::`scalar deleting destructor'
@@ -26327,64 +24061,6 @@ void* ExtraRaceData::ExtraRaceData_scalar_deleting_destructor(unsigned int flags
 }
 }   // namespace f4m_1400d72e0
 
-// @f4 0x1400d7340
-// ExtraRagDollData::`scalar deleting destructor'
-namespace f4m_1400d7340 {
-class ExtraRagDollData {
-public:
-    void* ExtraRagDollData_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void ExtraRagDollData_dtor(void* object);
-
-void* ExtraRagDollData::ExtraRagDollData_scalar_deleting_destructor(unsigned int flags)
-{
-    ExtraRagDollData_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400d7340
-
-// @f4 0x1400d73a0
-// ExtraRandomTeleportMarker::`scalar deleting destructor'
-#pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
-namespace f4m_1400d73a0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef BSExtraData_DESTRUCTOR_DECLARED
-#define BSExtraData_DESTRUCTOR_DECLARED
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-};
-#endif
-
-BSExtraData* ExtraRandomTeleportMarker_scalar_deleting_destructor(BSExtraData* object, unsigned int flags)
-{
-    object->BSExtraData::~BSExtraData();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400d73a0
-#pragma pop_macro("BSExtraData_DESTRUCTOR_DECLARED")
-
 // @f4 0x1400d73f0
 // ExtraRefWeaponSounds::`scalar deleting destructor'
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
@@ -26695,84 +24371,6 @@ void* ExtraSayTopicInfoOnceADay::ExtraSayTopicInfoOnceADay_scalar_deleting_destr
 }
 }   // namespace f4m_1400d77e0
 
-// @f4 0x1400d7840
-// ExtraScriptedAnimDependence::`scalar deleting destructor'
-namespace f4m_1400d7840 {
-// ExtraScriptedAnimDependence deleting destructor: clears and destroys the array, runs the BSExtraData base
-// destructor and, when bit 0 of the flags is set, frees the object to the game heap.  src: RTTI (vtable names)
-
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base) throw();
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* a_allocator) throw();
-
-struct DependenceArray
-{
-	void Clear()
-	{
-		if (allocator.data) {
-			allocator.Deallocate();
-			base.size = 0;
-		}
-	}
-
-	void Destroy()
-	{
-		Clear();
-		BSTArrayBase_dtor(&base);
-		BSTArrayHeapAllocator_dtor(&allocator);
-	}
-
-	BSTArrayHeapAllocator allocator;  // 00
-	BSTArrayBase base;                // 10
-};
-
-class BSExtraData  // src: RTTI
-{
-public:
-	virtual ~BSExtraData() {}
-
-	BSExtraData* next;  // 08
-	uint64_t unk10;     // 10
-};
-
-// Modelled without its BSExtraData base (same layout) so that the base destructor runs as an explicit call after the
-// array cleanup, as in the game's code.
-class ExtraScriptedAnimDependence  // src: RTTI
-{
-public:
-	virtual ~ExtraScriptedAnimDependence()
-	{
-		dependents.Destroy();
-	}
-
-	ExtraScriptedAnimDependence* ExtraScriptedAnimDependence_scalar_deleting_destructor(uint32_t a_flags);
-
-	BSExtraData* next;                // 08
-	uint64_t unk10;                   // 10
-	DependenceArray dependents;       // 18
-};
-
-ExtraScriptedAnimDependence* ExtraScriptedAnimDependence::ExtraScriptedAnimDependence_scalar_deleting_destructor(uint32_t a_flags)
-{
-	this->ExtraScriptedAnimDependence::~ExtraScriptedAnimDependence();
-	reinterpret_cast<BSExtraData*>(this)->BSExtraData::~BSExtraData();
-	if (a_flags & 1) {
-		if (DAT_1438cce00 != 2)
-			DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);
-		DAT_1438cc980.MemoryManager_Deallocate(this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1400d7840
-
 // @f4 0x1400d78e0
 // ExtraSeed::`scalar deleting destructor'
 namespace f4m_1400d78e0 {
@@ -27033,50 +24631,6 @@ void* ExtraWaterData::ExtraWaterData_scalar_deleting_destructor(unsigned int fla
 }
 }   // namespace f4m_1400d7b50
 
-// @f4 0x1400d7bb0
-// PatrolRefData::`scalar deleting destructor'
-namespace f4m_1400d7bb0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void PatrolRefData_dtor(void* object);
-
-void* PatrolRefData_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    PatrolRefData_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400d7bb0
-
-// @f4 0x1400d7c10
-// RagDollData::`scalar deleting destructor'
-namespace f4m_1400d7c10 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void RagDollData_dtor(void* object);
-
-void* RagDollData_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    RagDollData_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400d7c10
-
 // @f4 0x1400d8c70
 // BSTArray<BGSRefAliasInstanceData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_1400d8c70 {
@@ -27123,62 +24677,6 @@ void ConstructPointerTripleRange(PointerTripleEntry *const *storage,
 }
 }   // namespace f4m_1400d9150
 
-// @f4 0x1400d9190
-// BSTArray<ExtraPowerLinks::Element,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_1400d9190 {
-// BSTArray_ConstructDefaultItems_2: fills a run of slots of an array of object pointers with empty pointers, building each in place. The
-// pointer and the array are private stand-ins in own words.
-
-struct ObjectPointer
-{
-    ObjectPointer() : object(0) {}
-
-    void* object;
-};
-
-struct PointerArray
-{
-    void BSTArray_ConstructDefaultItems_2(uint32_t start, uint32_t count);
-
-    ObjectPointer* entries;
-};
-
-void PointerArray::BSTArray_ConstructDefaultItems_2(uint32_t start, uint32_t count)
-{
-    ObjectPointer* slot = entries + start;
-    for (uint32_t i = 0; i < count; ++i)
-        new (&slot[i]) ObjectPointer();
-}
-}   // namespace f4m_1400d9190
-
-// @f4 0x1400d91c0
-// BSTArray<ExtraLinkedRef::LinkedRef,BSTSmallArrayHeapAllocator<16> >::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_1400d91c0 {
-// src: reasoned name
-void ClearArrayElements16(void* storage, uint32_t first, uint32_t count)
-{
-    if (*static_cast<uint32_t*>(storage) & 0x80000000u) {
-        storage = static_cast<unsigned char*>(storage) + 8;
-    } else {
-        storage = *reinterpret_cast<void**>(
-            static_cast<unsigned char*>(storage) + 8);
-    }
-
-    uint64_t* element = reinterpret_cast<uint64_t*>(
-        reinterpret_cast<uintptr_t>(storage) + static_cast<uintptr_t>(first) * 16);
-    if (count != 0) {
-        size_t remaining = count;
-        do {
-            if (element) {
-                element[0] = 0;
-                element[1] = 0;
-            }
-            element += 2;
-        } while (--remaining);
-    }
-}
-}   // namespace f4m_1400d91c0
-
 // @f4 0x1400d95c0
 // BSTArray<BGSRefAliasInstanceData,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
 namespace f4m_1400d95c0 {
@@ -27187,25 +24685,6 @@ void BSTArray_DestructItems_2()
 {
 }
 }   // namespace f4m_1400d95c0
-
-// @f4 0x1400d97e0
-// BSFadeNode::ForceFadeOut   bsfadenode.h:271
-namespace f4m_1400d97e0 {
-// An engine object whose flag word is stored at offset 0x108.  The two bits
-// touched here are the only state this function changes.
-struct FlagHolder {
-    char pad[0x108];
-    uint64_t flags;
-
-    void setFlags();
-};
-
-// Flip the two flags: clear bit 15, set bit 38.
-void FlagHolder::setFlags() {
-    flags &= ~(1ULL << 15);
-    flags |= (1ULL << 38);
-}
-}   // namespace f4m_1400d97e0
 
 // @f4 0x1400d9df0
 // ExtraAttachedArrows3D::DataItem::GetClockTicksElapsed   extradataobjects.h:3070
@@ -27255,114 +24734,6 @@ bool ThreeArrayOwner::BGSStoryTeller_GetIsQuestStarted(Item* item)
     return second.GetItemIndex(item) != (uint32_t)-1 || first.GetItemIndex(item) != (uint32_t)-1 || third.GetItemIndex(item) != (uint32_t)-1;
 }
 }   // namespace f4m_1400d9f10
-
-// @f4 0x1400da140
-// BGSRefAlias::HasKeyword   bgsrefalias.h:236
-namespace f4m_1400da140 {
-class BGSKeyword;
-class TBO_InstanceData;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-    BGSKeyword** pKeywordsA;
-    uint32_t uiNumKeywords;
-};
-class BGSRefAlias {
-public:
-    bool HasKeyword(const BGSKeyword* keyword) const;
-};
-
-template <class K, class V> struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* next;
-};
-template <class K, class V> struct BSTScatterTableTraits {};
-template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
-template <class K, class V> class BSTScatterTableKernel : BSTScatterTableTraits<K,V>, BSTScatterTableDefaultHashPolicy<K> {
-protected:
-    typedef BSTScatterTableEntry<K,V> Entry;
-    uint32_t uiSize, uiFree, uiLastFree;
-    Entry* pTerminator;
-
-    const Entry* FindEntry(const Entry* table, unsigned hash, const K& key) const
-    {
-        const Entry* found = 0;
-        if (table) {
-            const Entry* entry = table + ((uiSize - 1) & hash);
-            if (entry && entry->next) {
-                do {
-                    if (entry->key == key) {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != pTerminator);
-            }
-        }
-        return found;
-    }
-};
-template <class K, class V> class BSTDefaultScatterTable : BSTScatterTableKernel<K,V> {
-    BSTScatterTableHeapAllocator<Entry> allocator;
-    Entry* entries;
-public:
-    bool GetAt(K key, V& value) const
-    {
-        const unsigned hash = static_cast<unsigned>(reinterpret_cast<uintptr_t>(key) >> 3);
-        const Entry* entry = FindEntry(entries, hash, key);
-        if (!entry)
-            return false;
-        value = entry->value;
-        return true;
-    }
-};
-
-extern BSTDefaultScatterTable<const BGSRefAlias*, BGSKeywordForm*> DAT_143714258;
-
-// src: PC_PDB_2019 0x1400da140
-bool BGSRefAlias::HasKeyword(const BGSKeyword* keyword) const
-{
-    BGSKeywordForm* keywords = 0;
-    DAT_143714258.GetAt(this, keywords);
-    if (keywords)
-        return keywords->HasKeyword(keyword, 0);
-    return false;
-}
-}   // namespace f4m_1400da140
-
-// @f4 0x1400da910
-// BSFadeNode::IsVisible   bsfadenode.h:162
-namespace f4m_1400da910 {
-struct Actor
-{
-    uint8_t unk000[0x108];
-    uint64_t flags108;
-    uint8_t unk110[0x1A0 - 0x110];
-    float unk1A0;
-};
-
-extern bool BSFadeNode_bFadeEnabled;
-
-// True unless flag bit 15 is clear, the global switch is on and the value at +0x1A0 is not positive.
-bool BSFadeNode_IsVisible(Actor* actor)
-{
-    bool flagged = (actor->flags108 >> 15) & 1;
-    if (flagged)
-        return true;
-    if (BSFadeNode_bFadeEnabled && actor->unk1A0 <= 0.0f)
-        return false;
-    return true;
-}
-}   // namespace f4m_1400da910
 
 // @f4 0x1400db840
 // BSTArray<BGSRefAliasInstanceData,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
@@ -27694,60 +25065,6 @@ bool BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::SetSize(unsigned 
 }
 }   // namespace f4m_1400dd530
 
-// @f4 0x1400dd5d0
-// BSTArray<ExtraPowerLinks::Element,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_1400dd5d0 {
-struct Array_1400dd5d0 : BSTArrayHeapAllocator, BSTArrayBase {
-    void clear() {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    // src: reasoned name
-    bool __fastcall Resize(uint32_t a_newSize);
-};
-
-extern "C" {
-    bool __fastcall BSTArrayHeapAllocator_Allocate(void* a_alloc, uint32_t a_cap, uint32_t a_elemSz);
-    bool __fastcall BSTArrayHeapAllocator_Reallocate(void* a_alloc, uint32_t a_cap, uint32_t a_oldSize, uint32_t a_copyIdx, uint32_t a_zero, uint32_t a_elemSz);
-}
-
-static __forceinline void ConstructRange_1400dd5d0(uint64_t* a_start, uint32_t a_count) {
-    if (a_count != 0) {
-        size_t i = a_count;
-        do {
-            new (a_start) uint64_t();
-            ++a_start;
-        } while (--i);
-    }
-}
-
-bool __fastcall Array_1400dd5d0::Resize(uint32_t a_newSize) {
-    bool ok = true;
-    if (a_newSize == 0) {
-        clear();
-    } else if (a_newSize == size) {
-        ok = true;
-    } else if (a_newSize > capacity) {
-        if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint64_t));
-        } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint64_t));
-        }
-        if (ok) {
-            ConstructRange_1400dd5d0(reinterpret_cast<uint64_t*>(data) + size, a_newSize - size);
-        }
-    } else if (a_newSize >= size) {
-        ConstructRange_1400dd5d0(reinterpret_cast<uint64_t*>(data) + size, a_newSize - size);
-    }
-    if (ok) {
-        size = a_newSize;
-    }
-    return ok;
-}
-}   // namespace f4m_1400dd5d0
-
 // @f4 0x1400ddd70
 // hkArrayBase<hknpBodyId>::_pushBack   hkarray.inl:274
 namespace f4m_1400ddd70 {
@@ -27770,62 +25087,6 @@ void AppendHavokArrayDword(void* array, void* allocator, const uint32_t* value)
     ++size;
 }
 }   // namespace f4m_1400ddd70
-
-// @f4 0x1400de610
-// hknpWorld::getMotion   hknpworld.inl:228
-namespace f4m_1400de610 {
-// addr: 0x1400de610
-// src: reasoned name -- read-locked motion lookup by motion id
-
-struct Motion_1400de610 {
-    char pad[0x80];
-};
-
-struct MotionId_1400de610 {
-    int32_t value;
-};
-
-struct ThreadSafetyCheck_1400de610 {
-    char pad[1];
-};
-
-extern "C" {
-void hknpThreadSafetyCheck_acquireReadAccess(ThreadSafetyCheck_1400de610* check) throw();
-void hknpThreadSafetyCheck_releaseReadAccess(ThreadSafetyCheck_1400de610* check) throw();
-}
-
-struct ReadAccessGuard_1400de610 {
-    ThreadSafetyCheck_1400de610& check;
-
-    ReadAccessGuard_1400de610(ThreadSafetyCheck_1400de610& c) : check(c)
-    {
-        hknpThreadSafetyCheck_acquireReadAccess(&check);
-    }
-
-    ~ReadAccessGuard_1400de610()
-    {
-        hknpThreadSafetyCheck_releaseReadAccess(&check);
-    }
-
-private:
-    ReadAccessGuard_1400de610& operator=(const ReadAccessGuard_1400de610&);
-};
-
-struct World_1400de610 {
-    char pad000[0xe0];
-    Motion_1400de610* motions;
-    char pad0e8[0x690 - 0xe8];
-    mutable ThreadSafetyCheck_1400de610 safetyCheck;
-
-    const Motion_1400de610& hknpWorld_getMotion(MotionId_1400de610 id) const;
-};
-
-const Motion_1400de610& World_1400de610::hknpWorld_getMotion(MotionId_1400de610 id) const
-{
-    ReadAccessGuard_1400de610 guard(safetyCheck);
-    return motions[id.value];
-}
-}   // namespace f4m_1400de610
 
 // @f4 0x1400de700
 // hkArray<hknpBodyId,hkContainerHeapAllocator>::pushBack   hkarray.h:345
@@ -27873,19 +25134,6 @@ void init_Lock_2()
     DAT_1458d06f4 = 0;
 }
 }   // namespace f4m_1429a6180
-
-// @f4 0x1429a61c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_1429a61d0 {
-void destroy_MaxKeyValue_5();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_5()
-{
-    return atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_1429a61d0
 
 // @f4 0x1429a61d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
@@ -28019,77 +25267,6 @@ void BreakableFXManager_init_LoadedBreakableFXMap()
     atexit_f(BreakableFXManager_destroy_LoadedBreakableFXMap);
 }
 }   // namespace f4m_1429a62f0
-
-// @f4 0x1429a6400
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a6410 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a6410
-
-// @f4 0x1429a6a60
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429a6a70 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a6a70
-
-// @f4 0x1429a7670
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a7680 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d0744;
-extern "C" float DAT_1458d0748;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d0744 = v;
-    DAT_1458d0748 = v;
-}
-}   // namespace f4m_1429a7680
-
-// @f4 0x1429a76a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a76b0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d0734;
-extern "C" float DAT_1458d0738;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d0734 = v;
-    DAT_1458d0738 = v;
-}
-}   // namespace f4m_1429a76b0
-
-// @f4 0x142b54530
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142b54540 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_11()
-{
-}
-}   // namespace f4m_142b54540
 
 // @f4 0x142b54540
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

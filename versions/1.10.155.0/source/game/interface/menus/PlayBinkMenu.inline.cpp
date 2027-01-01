@@ -4,22 +4,33 @@ namespace nsPlayBinkMenu { struct __declspec(dllexport) InitData; }
 class __declspec(dllexport) MoviePlayer;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/bsmenuenums.h"
+#include "bsmenu/imenu.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsmenu/tmenufactory.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bsmovie/movieplayer.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/menus/playbinkmenu.h"
 #include "game/interface/menus/playbinkmenu.local.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -51,6 +62,7 @@ template BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEven
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
+template TMenuFactory<PlayBinkMenu, g_pPlayBinkMenuNameA>::TMenuFactory(void (*)());
 template std::_Unique_ptr_base<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>, 1>::_Unique_ptr_base(nsPlayBinkMenu::InitDataMessage *);
 template std::default_delete<nsPlayBinkMenu::InitDataMessage>::default_delete();
 template std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::unique_ptr(nsPlayBinkMenu::InitDataMessage *);
@@ -69,6 +81,7 @@ template void std::default_delete<nsPlayBinkMenu::InitDataMessage>::operator()(n
 template unsigned int BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BinkMovieStoppedPlayingEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template IMenu * TMenuFactory<PlayBinkMenu, g_pPlayBinkMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>::Destroy(BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent> *);
 template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -89,5 +102,6 @@ template nsPlayBinkMenu::InitDataMessage * std::unique_ptr<nsPlayBinkMenu::InitD
 template struct Emit<void (Movie::PlaybackSettings::*)(unsigned char, bool), &Movie::PlaybackSettings::toggleOptions>;
 
 #ifdef BETAVERSION
+template nsPlayBinkMenu::InitDataMessage & mustDerefHelper::mustDerefT<nsPlayBinkMenu::InitDataMessage>(nsPlayBinkMenu::InitDataMessage *, char const *);
 template nsPlayBinkMenu::InitDataMessage * std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::get() const;
 #endif

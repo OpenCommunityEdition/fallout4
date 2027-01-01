@@ -135,7 +135,6 @@
 "?BSTArrayBase_dtor@f4m_142bfe570@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayHeapAllocator_ctor@f4m_142af4990@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_142bfe570@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTArray_Add@f4m_141cc4e90@@YAIPEAUObject@1@_K11@Z": "??$Add@PEAVBSMultiStreamInstanceTriShape@@PEAUInstanceGroup@1@PEAV?$BSTArray@IVBSTArrayHeapAllocator@@@@@?$BSTArray@UGroupAttachTask@BSMultiStreamInstanceTriShape@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBSMultiStreamInstanceTriShape@@PEAUInstanceGroup@1@PEAV?$BSTArray@IVBSTArrayHeapAllocator@@@@@Z",
 "?BSTArray_DestructItems@f4m_142bfe570@@YAXPEAUGlobalArray@1@II@Z": "?DestructItems@?$BSTArray@UGroupAttachTask@BSMultiStreamInstanceTriShape@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "?DAT_142c496c8@f4m_141cc4a00@@3PAPEBXA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
 "?DAT_142c4a948@f4m_141cc4a00@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",

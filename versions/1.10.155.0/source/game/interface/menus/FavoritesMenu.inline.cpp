@@ -2,7 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 namespace FavoriteMgr_Events { struct __declspec(dllexport) ComponentFavoriteEvent; }
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -10,9 +15,17 @@ namespace FavoriteMgr_Events { struct __declspec(dllexport) ComponentFavoriteEve
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/menus/favoritesmenu.h"
 #include "game/interface/pipboyinventorydata.h"
@@ -21,6 +34,7 @@ namespace FavoriteMgr_Events { struct __declspec(dllexport) ComponentFavoriteEve
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/tesobject.h"
@@ -69,6 +83,7 @@ template BSTSingletonSDM<FavoritesManager, ::BSTSingletonSDMOpStaticBuffer>::BST
 template BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager, BSTSingletonSDMOpStaticBuffer<FavoritesManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<FavoritesManager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmallArray<int, 12>::BSTSmallArray(unsigned int, unsigned int);
+template TMenuFactory<FavoritesMenu, g_pFavoritesMenuNameA>::TMenuFactory(void (*)());
 template BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTArray<int, BSTSmallArrayHeapAllocator<48>>::~BSTArray();
@@ -127,6 +142,7 @@ template void BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, 
 template void BSTArray<int, BSTSmallArrayHeapAllocator<48>>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> *, BGSConstructibleObject const *const &, BGSConstructibleObject const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, TESBoundObject const *const &, unsigned int const &);
+template IMenu * TMenuFactory<FavoritesMenu, g_pFavoritesMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> *);

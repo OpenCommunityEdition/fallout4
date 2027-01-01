@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpMotionProperties;
 
+#include "havok/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 

@@ -6,57 +6,6 @@
 #include <cstdint>
 #include <xmmintrin.h>
 
-// @f4 0x141bd16a0
-// NiFloatsExtraData::CopyMembers   nifloatsextradata.cpp:91
-namespace f4m_141bd16b0 {
-// src: PC_PDB_2019 0x141bd16b0
-// NiFloatsExtraData::CopyMembers (Gamebryo/CoreLibs/NiMain/NiFloatsExtraData.cpp): clones the float array.
-
-void* NiMalloc(size_t stSizeInBytes);
-
-class NiCloningProcess;
-
-// src: PC_PDB_2019 (NiExtraData, reduced)
-class NiExtraData
-{
-public:
-    void CopyMembers(NiExtraData* pDest, NiCloningProcess& kCloning);
-
-    virtual ~NiExtraData();
-
-    volatile long m_uiRefCount;
-    const char* m_kName;
-};
-
-// src: PC_PDB_2019 (NiFloatsExtraData)
-class NiFloatsExtraData : public NiExtraData
-{
-public:
-    void CopyMembers(NiFloatsExtraData* pDest, NiCloningProcess& kCloning);
-
-    unsigned int m_uiSize;
-    float* m_pfValue;
-};
-
-void NiFloatsExtraData::CopyMembers(NiFloatsExtraData* pDest, NiCloningProcess& kCloning)
-{
-    NiExtraData::CopyMembers(pDest, kCloning);
-
-    if (m_pfValue && m_uiSize)
-    {
-        pDest->m_uiSize = m_uiSize;
-        pDest->m_pfValue = (float*)NiMalloc(m_uiSize * sizeof(float));
-        for (unsigned int i = 0; i < m_uiSize; i++)
-            pDest->m_pfValue[i] = m_pfValue[i];
-    }
-    else
-    {
-        pDest->m_pfValue = 0;
-        pDest->m_uiSize = 0;
-    }
-}
-}   // namespace f4m_141bd16b0
-
 // @f4 0x141bd1730
 // NiFloatsExtraData::LoadBinary   nifloatsextradata.cpp:121
 namespace f4m_141bd1740 {
@@ -255,12 +204,6 @@ NiFloatsExtraData* NiFloatsExtraData_CreateObject()
     return nullptr;
 }
 }   // namespace f4m_141bd18f0
-
-// @f4 0x141bd1b90
-// NiFloatsExtraData::NiFloatsExtraData   nifloatsextradata.inl:18
-namespace f4m_141bd1ba0 {
-extern void* DAT_142e1a008[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiFloatsExtraData_ctor_2();};Object* Object::NiFloatsExtraData_ctor_2(){NiExtraData_ctor();vtable=DAT_142e1a008;data=0;count=0;return this;}
-}   // namespace f4m_141bd1ba0
 
 // @f4 0x142aeff10
 // `dynamic initializer for 'NiFloatsExtraData::ms_RTTI''   nifloatsextradata.cpp:19

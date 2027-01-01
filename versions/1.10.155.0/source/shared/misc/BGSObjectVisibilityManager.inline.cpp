@@ -6,6 +6,8 @@ namespace CombatMathUtilities { class __declspec(dllexport) Shape; }
 namespace CombatMathUtilities { class __declspec(dllexport) Sphere; }
 namespace CombatMathUtilities { class __declspec(dllexport) GenericShape; }
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
@@ -13,7 +15,9 @@ namespace CombatMathUtilities { class __declspec(dllexport) GenericShape; }
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "shared/misc/bgsobjectvisibilitymanager.h"

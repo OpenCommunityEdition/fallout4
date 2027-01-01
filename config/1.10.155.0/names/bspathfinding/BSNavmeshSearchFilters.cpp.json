@@ -1,6 +1,5 @@
 {
 "2": {
-"??_7INavmeshSearchFilterSet@f4m_14251a220@@6B@": "??_7INavmeshSearchFilterSet@@6B@",
 "?BSNavmeshSearchFilters_dtor@f4m_14251a1c0@@YAXPEAXH@Z": "??1BSNavmeshSearchFilters@@UEAA@XZ",
 "?BSNavmeshSearchFilters_scalar_deleting_destructor@f4m_14251a1c0@@YAPEAXPEAXH@Z": "??_EBSNavmeshSearchFilters@@UEAAPEAXI@Z",
 "?BSNavmesh_QNavmeshInfo@f4m_142519fe0@@YAPEAVBSNavmeshInfo@1@PEAVBSNavmesh@1@@Z": "?QNavmeshInfo@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
@@ -14,16 +13,10 @@
 "?CanTraverse@BSNavmeshFlagFilters@f4m_142519fe0@@QEBA_NIIAEAM@Z": "?CanTraverse@BSNavmeshFlagFilters@@QEBA_NIIAEAM@Z",
 "?DAT_142c48d60@f4m_14251a270@@3MB": "__real@3f800000",
 "?DAT_1438cc980@f4m_14251a1c0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_14251a220@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14251a1c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_14251a220@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetEdgeType@BSNavmesh@f4m_142519fe0@@SA?AW4EDGE_EXTRA_INFO_TYPE@2@AEBUBSFastNavmeshEdgeHandle@2@@Z": "?GetEdgeType@BSNavmesh@@SA?AW4EDGE_EXTRA_INFO_TYPE@@AEBUBSFastNavmeshEdgeHandle@@@Z",
-"?INavmeshSearchFilterSet_dtor@f4m_142519db0@@YAXPEAX@Z": "??1INavmeshSearchFilterSet@@UEAA@XZ",
-"?INavmeshSearchFilterSet_scalar_deleting_destructor@INavmeshSearchFilterSet@f4m_14251a220@@QEAAPEAXI@Z": "??_EINavmeshSearchFilterSet@@UEAAPEAXI@Z",
 "?MemoryManager_Deallocate@f4m_14251a1c0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_Deallocate@f4m_14251a220@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_14251a1c0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_14251a220@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NavmeshSearchAvoidNodeFilter_CanCrossEdge@f4m_14251a270@@YA_NPEAPEAXPEBDPEAM@Z": "?CanCrossEdge@NavmeshSearchAvoidNodeFilter@@QEAA_NAEBUNavmeshSearchTraversalData@@AEAM@Z",
 "DAT_143030f80": "??_7INavmeshSearchFilterSet@@6B@"
 },

@@ -1,8 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_MeshCache.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCacheConfig; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) VertexOutput; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCache; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCacheItem; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCacheListSet; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ComplexMesh; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveFillManager; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshStagingBuffer; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Mesh; } }
 
 #include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_refcount.h"
@@ -11,6 +20,13 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCacheCo
 #include "scaleform/render/render_meshcacheconfig.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_sync.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void Scaleform::HashSet<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::MeshCacheItem *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>>::Add<Scaleform::Render::MeshCacheItem *>(Scaleform::Render::MeshCacheItem *const &);
 template void Scaleform::HashSetBase<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::MeshCacheItem *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>>::Add<Scaleform::Render::MeshCacheItem *>(void *, Scaleform::Render::MeshCacheItem *const &);
@@ -28,6 +44,8 @@ template Scaleform::List<Scaleform::Render::MeshStagingNode, Scaleform::Render::
 template Scaleform::HashSet<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::MeshCacheItem *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>>::~HashSet();
 template Scaleform::HashSetBase<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::MeshCacheItem *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>>::~HashSetBase();
 template Scaleform::HashSetLH<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, 2, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>>::~HashSetLH();
+template struct Emit<Scaleform::Render::MeshBase * (Scaleform::Render::MeshCacheItem::MeshBaseContent::*)(unsigned int) const, &Scaleform::Render::MeshCacheItem::MeshBaseContent::operator[]>;
+template struct Emit<unsigned __int64 (Scaleform::Render::MeshCacheItem::HashFunctor::*)(Scaleform::Render::MeshCacheItem *) const, &Scaleform::Render::MeshCacheItem::HashFunctor::operator()>;
 template void Scaleform::HashSetBase<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::MeshCacheItem *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>>::CheckExpand(void *);
 template void Scaleform::HashSetBase<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::MeshCacheItem *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>>::Clear();
 template void Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>::Clear();
@@ -43,6 +61,7 @@ template Scaleform::Render::MeshCacheItem * Scaleform::List<Scaleform::Render::M
 template bool Scaleform::List<Scaleform::Render::MeshStagingNode, Scaleform::Render::MeshStagingNode>::IsEmpty() const;
 template bool Scaleform::List<Scaleform::Render::MeshCacheItem, Scaleform::Render::MeshCacheItem>::IsEmpty() const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>::IsEndOfChain() const;
+template struct Emit<bool (Scaleform::Render::MeshCache::MeshResult::*)() const, &Scaleform::Render::MeshCache::MeshResult::IsLargeMesh>;
 template bool Scaleform::List<Scaleform::Render::MeshCacheItemUseNode, Scaleform::Render::MeshCacheItemUseNode>::IsNull(Scaleform::Render::MeshCacheItemUseNode const *) const;
 template void Scaleform::Ptr<Scaleform::Render::Fence>::NullWithoutRelease();
 template void Scaleform::List<Scaleform::Render::MeshCacheItemUseNode, Scaleform::Render::MeshCacheItemUseNode>::PushFront(Scaleform::Render::MeshCacheItemUseNode *);

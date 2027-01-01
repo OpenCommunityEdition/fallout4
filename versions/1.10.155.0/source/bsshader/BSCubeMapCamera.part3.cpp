@@ -87,18 +87,6 @@ void BSCubeMapCamera::BSCubeMapCamera_dtor()
 }
 }   // namespace f4m_14288ae20
 
-// @f4 0x14288aea0
-// BSCubeMapCamera::Click   bscubemapcamera.cpp:65
-namespace f4m_14288aeb0 {
-void BSCubeMapCamera_ClickCubeMap(void* a_1, void* a_2, void* a_3, void* a_4, bool a_5);
-
-// Forwards all five arguments to BSCubeMapCamera_ClickCubeMap.
-void BSCubeMapCamera_Click(void* a_1, void* a_2, void* a_3, void* a_4, bool a_5)
-{
-	BSCubeMapCamera_ClickCubeMap(a_1, a_2, a_3, a_4, a_5);
-}
-}   // namespace f4m_14288aeb0
-
 // @f4 0x14288aec0
 // BSCubeMapCamera::SetupTransformation   bscubemapcamera.cpp:178
 namespace f4m_14288aed0 {
@@ -499,55 +487,6 @@ void BSTArray_Clear(CullingArray* self, bool release)
 }
 }   // namespace f4m_14288b910
 
-// @f4 0x14288b9b0
-// BSTArray<BSCullingGroup,BSScrapArrayAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_14288b9c0 {
-struct Sub_14288b9c0 {
-    uint64_t f00;
-    uint64_t* f08;
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint32_t f30;
-    uint32_t unk34;
-
-    Sub_14288b9c0() : f00(0), f08(&f00), f10(0), f18(0), f20(0), f28(0), f30(0) {}
-};
-
-struct Elem_14288b9c0 {
-    uint64_t unk00[12];
-    Sub_14288b9c0 s0;
-    Sub_14288b9c0 s1;
-    uint64_t fd0;
-    Sub_14288b9c0 s2;
-    uint64_t f110;
-    Sub_14288b9c0 s3;
-    uint64_t f150;
-    uint64_t f158;
-    uint64_t f160;
-    uint16_t f168;
-    uint8_t f16a;
-    uint8_t unk16b[5];
-
-    Elem_14288b9c0() : fd0(0), f110(0), f150(0), f158(0), f160(0), f168(0), f16a(0) {}
-};
-
-struct Arr_14288b9c0 {
-    uint64_t unk0;
-    Elem_14288b9c0* data;
-};
-
-void BSTArray_ConstructDefaultItems(Arr_14288b9c0* arr, uint32_t start, uint32_t count) {
-    Elem_14288b9c0* p = arr->data + start;
-    for (uint32_t i = 0; i < count; ++i, ++p) {
-        if (p) {
-            new (p) Elem_14288b9c0();
-        }
-    }
-}
-}   // namespace f4m_14288b9c0
-
 // @f4 0x14288bac0
 // BSTArray<BSCullingGroup,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
 namespace f4m_14288bad0 {
@@ -613,33 +552,6 @@ void BSTArray<BSCullingGroup, BSScrapArrayAllocator>::DestructItems(unsigned aiS
         next->~BSCullingGroup();
 }
 }   // namespace f4m_14288bad0
-
-// @f4 0x14288bb90
-// BSTArray<BSCullingGroup,BSScrapArrayAllocator>::InitialSetup   bstarray.inl:1495
-namespace f4m_14288bba0 {
-class ScrapArray_14288bba0 : public BSScrapArrayAllocator
-{
-public:
-    bool BSTArray_InitialSetup(uint32_t minCount, uint32_t count);
-
-    BSTArrayBase base;      // 0x18
-};
-
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-void BSTArray_ConstructDefaultItems(ScrapArray_14288bba0* self, uint32_t first, uint32_t count);
-
-bool ScrapArray_14288bba0::BSTArray_InitialSetup(uint32_t minCount, uint32_t count)
-{
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, minCount > count ? minCount : count, 0x170);
-    if (ok && count) {
-        BSTArray_ConstructDefaultItems(this, 0, count);
-        base.size = count;
-    }
-    return ok;
-}
-}   // namespace f4m_14288bba0
 
 // @f4 0x142b4e350
 // `dynamic initializer for 'BSCubeMapCamera::ms_RTTI''   bscubemapcamera.cpp:26

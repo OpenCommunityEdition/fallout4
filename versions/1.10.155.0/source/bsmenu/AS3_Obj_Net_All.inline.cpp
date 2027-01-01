@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_Obj_Net_All.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { class __declspec(dllexport) StringBuffer; }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) VM; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) ASVM; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class __declspec(dllexport) Array; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_net { class __declspec(dllexport) NetConnection; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class __declspec(dllexport) ProgressEvent; } } } } }
@@ -10,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_gc.h"
 #include "scaleform/gfx/as3/as3_marshalling.h"
+#include "scaleform/gfx/as3/as3_movieroot.h"
 #include "scaleform/gfx/as3/as3_stringmanager.h"
 #include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/gfx/as3/as3_vm.h"

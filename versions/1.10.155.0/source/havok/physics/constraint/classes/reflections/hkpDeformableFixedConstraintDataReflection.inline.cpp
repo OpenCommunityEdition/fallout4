@@ -4,6 +4,7 @@ struct __declspec(dllexport) hkpDeformableAngConstraintAtom;
 struct __declspec(dllexport) hkpDeformableLinConstraintAtom;
 class __declspec(dllexport) hkpDeformableFixedConstraintData;
 
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraint/data/deformablefixed/hkpdeformablefixedconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 

@@ -1,13 +1,21 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibspnode.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 void NiBSPNode::UpdateWorldData(NiUpdateData *apData) {
     NiAVObject::UpdateWorldData(apData);
     UpdateWorldPlane();
+}
+
+void NiBSPNode::CopyMembers(NiBSPNode *pDest, NiCloningProcess &kCloning) {
+    NiNode::CopyMembers(pDest, kCloning);
+    pDest->m_kModelPlane.m_kNormal = m_kModelPlane.m_kNormal;
+    pDest->m_kModelPlane.m_fConstant = m_kModelPlane.m_fConstant;
 }
 
 namespace CreateNS_NiBSPNode {

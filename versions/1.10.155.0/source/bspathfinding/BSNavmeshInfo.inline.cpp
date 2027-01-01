@@ -9,15 +9,13 @@
 #include "bscore/bststatichashmap.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bspathingdoor.h"
+#include "bspathfinding/bspathingnumericidvisitorhelper.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
-#ifdef BETAVERSION
-#include "bspathfinding/bspathingnumericidvisitorhelper.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {

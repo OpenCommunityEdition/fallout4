@@ -57,23 +57,6 @@ BoneModifier_141f42bb0* hkbAlignBoneModifier_ctor(BoneModifier_141f42bb0* object
 }
 }   // namespace f4m_141f42bb0
 
-// @f4 0x141f42c20
-// hkbAlignBoneModifier::activate   hkbalignbonemodifier.cpp:40
-namespace f4m_141f42c30 {
-struct UnkHolder_141f42c30
-{
-    uint32_t unk00[0x27];  
-    uint32_t unk9c_lo;     
-    uint32_t unk9c_hi;     
-};
-
-void hkbAlignBoneModifier_activate(UnkHolder_141f42c30* self)
-{
-    self->unk9c_lo = 0;
-    self->unk9c_hi = 0;
-}
-}   // namespace f4m_141f42c30
-
 // @f4 0x141f42c30
 // hkbAlignBoneModifier::update   hkbalignbonemodifier.cpp:112
 namespace f4m_141f42c40 {

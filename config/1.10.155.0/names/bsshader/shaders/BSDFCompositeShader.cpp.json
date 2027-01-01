@@ -38,8 +38,6 @@
 "?BSDFCompositeShaderMacros_GetPixelShaderID@f4m_142877750@@YAII@Z": "?GetPixelShaderID@BSDFCompositeShaderMacros@@YAII@Z",
 "?BSDFCompositeShaderMacros_GetVertexShaderID@f4m_1428766f0@@YAII@Z": "?GetVertexShaderID@BSDFCompositeShaderMacros@@YAII@Z",
 "?BSDFCompositeShaderMacros_GetVertexShaderID@f4m_142877750@@YAII@Z": "?GetVertexShaderID@BSDFCompositeShaderMacros@@YAII@Z",
-"?BSDFCompositeShader_GetBonesVertexConstant@f4m_1428782f0@@YAIPEBVBSDFCompositeShader@1@@Z": "?GetBonesVertexConstant@BSDFCompositeShader@@MEBAIXZ",
-"?BSDFCompositeShader_GetShaderDeclFromID@f4m_1428781b0@@YAIPEBXI@Z": "?GetShaderDeclFromID@BSDFCompositeShader@@QEAAII@Z",
 "?BSDFCompositeShader_RestoreGeometry@BSDFCompositeShader@f4m_142878120@@QEAAXXZ": "?RestoreGeometry@BSDFCompositeShader@@UEAAXPEAVBSRenderPass@@@Z",
 "?BSDFCompositeShader_SetupDecalGeometry@ImageSpacePass@f4m_142877750@@QEAAXPEAUPassMaterial@2@H_N@Z": "?SetupDecalGeometry@BSDFCompositeShader@@QEAAXPEIAVBSDFDecal@BSDeferredDecal@@I_N@Z",
 "?BSDFCompositeShader_SetupTechnique@BSDFCompositeShader@f4m_1428766f0@@QEAA_NI@Z": "?SetupTechnique@BSDFCompositeShader@@UEAA_NI@Z",
@@ -72,10 +70,7 @@
 "?BSGraphics_pDefaultContext@f4m_1428766f0@@3PEAURenderContext@1@EA": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
 "?BSGraphics_pDefaultContext@f4m_142877750@@3PEAURenderContext@1@EA": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
 "?BSGraphics_pDefaultContext@f4m_142878120@@3PEAURenderContext@1@EA": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
-"?BSResource_EntryDB_Force@f4m_1428783a0@@YAXPEAXPEAPEAX@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
-"?BSResource_EntryDB_Force@f4m_1428783c0@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
 "?BSResource_RHandleType_op_assign@f4m_142877750@@YAXPEAUTextureName@1@PEBD@Z": "??4?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@BSResource@@QEAAAEAV01@PEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@1@@Z",
-"?BSResource_Streamer_RescheduleEntry@f4m_142878310@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSShaderManager_St@f4m_142877750@@3PEAUImageSpaceSettings@1@EA": "?St@BSShaderManager@@0UState@1@A",
 "?BSShader_BeginTechnique@ImageSpacePass@f4m_142877750@@QEAA_NIPEAX0I@Z": "?BeginTechnique@BSShader@@IEAA_NIIII@Z",
 "?BSShader_BeginTechnique@f4m_1428766f0@@YA_NPEAUBSDFCompositeShader@1@IIII@Z": "?BeginTechnique@BSShader@@IEAA_NIIII@Z",
@@ -105,9 +100,6 @@
 "?DAT_1438c9e90@f4m_1428766f0@@3MA": "?fSSSSS1stPersonDepthMultiplier@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438cc980@f4m_1428783f0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1428783f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1458d0800@f4m_142878310@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458d0800@f4m_1428783a0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458d0800@f4m_1428783c0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_146541fa8@f4m_142877750@@3UTexturePointer@1@A": "?gState@BSGraphics@@3VState@1@A+0xb8",
 "?DAT_146721bac@f4m_142877750@@3MA": "?St@BSShaderManager@@0UState@1@A+0x3c",
 "?DAT_146721bc6@f4m_1428766f0@@3EA": "?St@BSShaderManager@@0UState@1@A+0x56",
@@ -118,12 +110,6 @@
 "?MemoryManager_Deallocate@f4m_1428783f0@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1428783f0@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NVHBAO_QEnabled@f4m_1428766f0@@YA_NXZ": "?QEnabled@NVHBAO@@YA_NXZ",
-"?RestoreMaterial@BSDFCompositeShader@f4m_142877090@@UEAAXPEBVBSShaderMaterial@2@@Z": "?RestoreMaterial@BSDFCompositeShader@@UEAAXPEBVBSShaderMaterial@@@Z",
-"?RestoreTechnique@BSDFCompositeShader@f4m_1428763d0@@QEAAXI@Z": "?RestoreTechnique@BSDFCompositeShader@@UEAAXI@Z",
-"?SetupMaterial@BSDFCompositeShader@f4m_142877080@@UEAAXPEBVBSShaderMaterial@2@@Z": "?SetupMaterial@BSDFCompositeShader@@UEAAXPEBVBSShaderMaterial@@@Z",
-"?lambda_6a905d2e_ctor@f4m_142878300@@YAPEAIPEAIPEBI@Z": "<lambda_6a905d2e215256bf95cbc43f8fa4ab8f>::<lambda_6a905d2e215256bf95cbc43f8fa4ab8f>",
-"?lambda_6a905d2e_op_call@f4m_142878310@@YA_NPEAIPEAPEAX@Z": "<lambda_6a905d2e215256bf95cbc43f8fa4ab8f>::operator()",
-"?lambda_dba88a61@f4m_1428783c0@@YA_NPEAX@Z": "<lambda_dba88a617e4d224a8dae80fb93138f70>::<helper_func_cdecl>",
-"?lambda_dba88a61_op_call@f4m_1428783a0@@YA_NPEAXPEAPEAX@Z": "<lambda_dba88a617e4d224a8dae80fb93138f70>::operator()"
+"?RestoreTechnique@BSDFCompositeShader@f4m_1428763d0@@QEAAXI@Z": "?RestoreTechnique@BSDFCompositeShader@@UEAAXI@Z"
 }
 }

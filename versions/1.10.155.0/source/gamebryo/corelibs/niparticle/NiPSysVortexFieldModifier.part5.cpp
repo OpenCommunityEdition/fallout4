@@ -71,53 +71,6 @@ NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self,
 }
 }   // namespace f4m_141c7baf0
 
-// @f4 0x141c7bbf0
-// NiPSysVortexFieldModifier::CopyMembers   nipsysvortexfieldmodifier.cpp:204
-namespace f4m_141c7bc00 {
-extern "C" void NiPSysFieldModifier_CopyMembers(void* self, void* other);
-
-extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
-{
-    uint8_t* dst = reinterpret_cast<uint8_t*>(other);
-    uint8_t* src = reinterpret_cast<uint8_t*>(self);
-    NiPSysFieldModifier_CopyMembers(self, other);
-    *reinterpret_cast<uint32_t*>(dst + 0x50) = *reinterpret_cast<uint32_t*>(src + 0x50);
-    *reinterpret_cast<uint32_t*>(dst + 0x54) = *reinterpret_cast<uint32_t*>(src + 0x54);
-    *reinterpret_cast<uint32_t*>(dst + 0x58) = *reinterpret_cast<uint32_t*>(src + 0x58);
-}
-}   // namespace f4m_141c7bc00
-
-// @f4 0x141c7bc80
-// NiPSysVortexFieldModifier::RegisterStreamables   nipsysvortexfieldmodifier.cpp:254
-namespace f4m_141c7bc90 {
-void NiPSysFieldModifier_RegisterStreamables();
-
-void NiPSysVortexFieldModifier_RegisterStreamables(void)
-{
-    NiPSysFieldModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c7bc90
-
-// @f4 0x141c7be00
-// NiPSysVortexFieldModifier::NiPSysVortexFieldModifier   nipsysvortexfieldmodifier.cpp:29
-namespace f4m_141c7be10 {
-struct Vec3 { float x, y, z; };
-void* NiPSysFieldModifier_ctor_2(void* self, void* a, void* b, void* c, float d, bool e, float f);
-struct NiPSysVortexFieldModifier {
-    virtual ~NiPSysVortexFieldModifier() {}
-    char pad[0x48];
-    Vec3 direction;
-    NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor(void* a, void* b, void* c, float d, bool e, float f, const Vec3& dir);
-};
-NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::NiPSysVortexFieldModifier_ctor(void* a, void* b, void* c, float d, bool e, float f, const Vec3& dir) {
-    NiPSysFieldModifier_ctor_2(this, a, b, c, d, e, f);
-    this->NiPSysVortexFieldModifier::~NiPSysVortexFieldModifier();
-    direction = dir;
-    return this;
-}
-}   // namespace f4m_141c7be10
-
 // @f4 0x141c7c3a0
 // NiPSysVortexFieldModifier::ProcessClone   nipsysvortexfieldmodifier.cpp:211
 namespace f4m_141c7c3b0 {

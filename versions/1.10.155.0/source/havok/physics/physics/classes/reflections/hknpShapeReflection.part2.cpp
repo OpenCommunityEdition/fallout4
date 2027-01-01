@@ -5,31 +5,6 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x1414d8410
-// hknpShape::staticClass   hknpshapereflection.cpp:120
-namespace f4m_1414d8420 {
-extern char hknpShapeClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hknpShape_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hknpShape_staticClass() const
-{
-    return &hknpShapeClass_f;
-}
-}   // namespace f4m_1414d8420
-
-// @f4 0x1414d8420
-// hknpShapeMassProperties::staticClass   hknpshapereflection.cpp:188
-namespace f4m_1414d8430 {
-extern char hknpShapeMassPropertiesClass_f;
-
-char *hknpShapeMassProperties_staticClass() { return &hknpShapeMassPropertiesClass_f; }
-}   // namespace f4m_1414d8430
-
 // @f4 0x1414d8430
 // finishLoadedObjecthknpShape   hknpshapereflection.cpp:127
 namespace f4m_1414d8440 {

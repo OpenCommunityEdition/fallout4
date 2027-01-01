@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Text_StyleSheet.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "scaleform/gfx/text/text_stylesheet.h"
 #include "scaleform/gfx/text/text_stylesheet.local.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
-#include "scaleform/render/text/text_fontmanager.h"
 #include "scaleform/render/text/text_styledtext.h"
 
 template Scaleform::Array<Scaleform::Render::Text::Style *, 2, Scaleform::ArrayDefaultPolicy>::Array();

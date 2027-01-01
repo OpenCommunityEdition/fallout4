@@ -1,4 +1,5 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bstevent.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/alchemyitem.h"
@@ -6,6 +7,8 @@
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventoryitem.local.h"
 #include "shared/tesforms/objects/tesobject.h"
+
+namespace BGSInventoryItemEvent { namespace { BSTEventSource<Event> &QEventSource(); } }
 
 GetCountFunctor::GetCountFunctor() : uiCount(0) {}
 
@@ -50,11 +53,19 @@ IsFavoriteFunctor::IsFavoriteFunctor(unsigned int auiTargetStack) : uiTargetStac
 
 GetItemOwnershipFunctor::GetItemOwnershipFunctor() : pOwnershipForm(0) {}
 
+BSContainer::ForEachResult GetItemOwnershipFunctor::operator()(const ExtraDataList &arExtra) {
+    TESForm *pOwner = arExtra.GetOwner();
+    pOwnershipForm = pOwner;
+    return static_cast<BSContainer::ForEachResult>(!pOwner);
+}
+
 TESForm *GetItemOwnershipFunctor::QOwnershipForm() const {
     return pOwnershipForm;
 }
 
-GetStealValueFunctor::GetStealValueFunctor(bool abDefaultStolen, TESForm *apOwner, int aiItemValue, int aiAmountCounter) : bDefaultStolen(abDefaultStolen), pOwner(apOwner), iItemValue(aiItemValue), iAmountCounter(aiAmountCounter), iTotal(0) {}
+GetStealValueFunctor::GetStealValueFunctor(bool abDefaultStolen, TESForm *apOwner, int aiItemValue, int aiAmountCounter) :
+                                           bDefaultStolen(abDefaultStolen), pOwner(apOwner), iItemValue(aiItemValue),
+                                           iAmountCounter(aiAmountCounter), iTotal(0) {}
 
 int GetStealValueFunctor::QTotal() const {
     return iTotal;
@@ -63,3 +74,15 @@ int GetStealValueFunctor::QTotal() const {
 SetPoisonFunctor::SetPoisonFunctor(AlchemyItem *apPoison, unsigned int auiUses) : pPoison(apPoison), uiUses(auiUses) {}
 
 SetEnchantmentFunctor::SetEnchantmentFunctor(EnchantmentItem *apEnch, unsigned short ausCharge) : pEnch(apEnch), usCharge(ausCharge) {}
+
+namespace BGSInventoryItemEvent {
+
+void RegisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().RegisterSink(apSink);
+}
+
+void UnregisterSink(BSTEventSink<Event> *apSink) {
+    QEventSource().UnregisterSink(apSink);
+}
+
+}  // namespace BGSInventoryItemEvent

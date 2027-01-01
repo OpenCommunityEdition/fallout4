@@ -203,18 +203,6 @@ void hkbCombineTransformsModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141ecdfe0
 
-// @f4 0x141ece020
-// hkbCombineTransformsModifier::modify   hkbcombinetransformsmodifier.cpp:63
-namespace f4m_141ece030 {
-void hkbCombineTransformsModifierUtils_modifyInternal();
-
-void hkbCombineTransformsModifier_modify(void)
-{
-    hkbCombineTransformsModifierUtils_modifyInternal();
-    return;
-}
-}   // namespace f4m_141ece030
-
 // @f4 0x141ece030
 // hkbCombineTransformsModifier::hkbCombineTransformsModifier   hkbcombinetransformsmodifier.cpp:43
 namespace f4m_141ece040 {

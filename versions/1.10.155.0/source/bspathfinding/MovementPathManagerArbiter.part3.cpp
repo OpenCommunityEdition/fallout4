@@ -2521,40 +2521,6 @@ void* MovementMessageNewPath_scalar_deleting_destructor(void* apArg1, int apArg2
 }
 }   // namespace f4m_142501c50
 
-// @f4 0x142501ca0
-// MovementMessageUpdateRequestImmediate::`scalar deleting destructor'
-namespace f4m_142501cb0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void MovementMessageNewPath_dtor(void* object);
-
-// src: RTTI (MovementMessageUpdateRequestImmediate, vtable slot 0 is its scalar deleting destructor)
-class MovementMessageUpdateRequestImmediate
-{
-public:
-	virtual ~MovementMessageUpdateRequestImmediate() { MovementMessageNewPath_dtor(this); }
-
-	void* MovementMessageUpdateRequestImmediate_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* MovementMessageUpdateRequestImmediate::MovementMessageUpdateRequestImmediate_scalar_deleting_destructor(unsigned int flags)
-{
-	this->MovementMessageUpdateRequestImmediate::~MovementMessageUpdateRequestImmediate();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_142501cb0
-
 // @f4 0x142501d00
 // MovementPathManagerAgent::`scalar deleting destructor'
 namespace f4m_142501d10 {
@@ -2729,42 +2695,6 @@ void InitializeIMovementSetGoalFixedString()
     atexit_f(destroy_TypeString_2);
 }
 }   // namespace f4m_142b3a880
-
-// @f4 0x142b3aa00
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3aa10 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3aa10
-
-// @f4 0x142b3aa20
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3aa30 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3aa30
-
-// @f4 0x142b3aa40
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3aa50 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3aa50
 
 // @f4 0x142c02730
 // `dynamic atexit destructor for 'IMovementPathManagerAgent::StageString''

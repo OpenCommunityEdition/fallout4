@@ -10,54 +10,6 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x140b7abe0
-// MultiActivateManager::ProcessEvent   multiactivatemenu.cpp:119
-namespace f4m_140b7abf0 {
-class BSFixedString;
-
-// src: modding community (UI: the menu manager; UI_GetMenuOpen is UI::GetMenuOpen)
-class UI {
-public:
-    bool UI_GetMenuOpen(const BSFixedString& menu);
-};
-
-extern UI* DAT_1458d0898;  // the UI singleton (modding community: UI::GetSingleton)
-
-// src: modding community (UIMessageQueue; UIMessageQueue_AddMessage is AddMessage)
-class UIMessageQueue {
-public:
-    void UIMessageQueue_AddMessage(const BSFixedString& menu, uint32_t type);
-};
-
-extern UIMessageQueue* DAT_1458d0ac8;  // the UI message queue (modding community: UIMessageQueue::GetSingleton)
-
-// src: reasoned layout from this function: the menu event (the menu's name first)
-struct MultiActivateMenuEvent {
-    const void* menuName;   // 00 (a BSFixedString)
-};
-
-class MultiActivateManager;
-const BSFixedString& InterfaceStrings_QMultiActivateMenu();                 // the multi-activate menu's name
-bool nsMultiActivateMenu_CanShowMenu();                                 // whether the menu stays up
-void MultiActivateManager_ClearButtons(MultiActivateManager* manager);    // clears the manager's choices
-
-// src: RTTI (slot 1 of MultiActivateManager's vtable, its event sink); the function's name is not known. For an
-// event about another menu, unless the menu stays up, clears the choices and hides the open multi-activate menu
-// (message 3). Continues the event chain (0).
-uint32_t MultiActivateManager_ProcessEvent(MultiActivateManager* manager, const MultiActivateMenuEvent* event)
-{
-    if (event->menuName != *reinterpret_cast<const void* const*>(&InterfaceStrings_QMultiActivateMenu()) && !nsMultiActivateMenu_CanShowMenu()) {
-        MultiActivateManager_ClearButtons(manager);
-        UI* ui = DAT_1458d0898;
-        if (ui->UI_GetMenuOpen(InterfaceStrings_QMultiActivateMenu())) {
-            UIMessageQueue* queue = DAT_1458d0ac8;
-            queue->UIMessageQueue_AddMessage(InterfaceStrings_QMultiActivateMenu(), 3);
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140b7abf0
-
 // @f4 0x140b7b550
 // MultiActivateManager::ButtonInfo::ButtonInfo   multiactivatemenu.cpp:52
 namespace f4m_140b7b560 {
@@ -389,18 +341,6 @@ UI_MESSAGE_RESULTS MultiActivateMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace f4m_140b7b9c0
 
-// @f4 0x140b7ba00
-// MultiActivateMenu::MapCodeObjectFunctions   multiactivatemenu.cpp:326
-namespace f4m_140b7ba10 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void MultiActivateMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "registerObjects", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onButtonRelease", 1);
-}
-}   // namespace f4m_140b7ba10
-
 // @f4 0x140b7ba40
 // MultiActivateMenu::Call   multiactivatemenu.cpp:335
 namespace f4m_140b7ba50 {
@@ -560,132 +500,6 @@ extern "C" bool nsMultiActivateMenu_CanShowMenu()
     return false;
 }
 }   // namespace f4m_140b7bc80
-
-// @f4 0x140b7bcf0
-// <lambda_23f757a23e1a62f5eb9ff63cf067769b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b7bd00 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_23f757a2_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b7bd00
-
-// @f4 0x140b7bd70
-// <lambda_27d1fb0e147496e6ea5d585a2e67df9d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b7bd80 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_27d1fb0e_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b7bd80
-
-// @f4 0x140b7be00
-// <lambda_cd6cdcbe2f802328a58716c201a29bcd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b7be10 {
-struct Item_140b7be10
-{
-    uint8_t  unk00[0x0C];
-    volatile uint32_t flags; // 0x0C, bits 28-30: state
-};
-
-struct Manager_140b7be10
-{
-    uint8_t unk000[0x100];
-    uint8_t queue[1]; // 0x100
-};
-
-extern Manager_140b7be10* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* queue, Item_140b7be10* item);
-
-struct Visitor_140b7be10
-{
-    bool lambda_cd6cdcbe_op_call(Item_140b7be10* const& item);
-};
-
-// Queues items in state 1 or 2; always asks to continue.
-bool Visitor_140b7be10::lambda_cd6cdcbe_op_call(Item_140b7be10* const& item)
-{
-    Item_140b7be10* current = item;
-    Manager_140b7be10* manager = DAT_1438ccfd0;
-    uint32_t state = current->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->queue, current);
-        current->flags; // read again and dropped in the original
-    }
-    return true;
-}
-}   // namespace f4m_140b7be10
-
-// @f4 0x140b7be50
-// <lambda_cd6cdcbe2f802328a58716c201a29bcd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b7be60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cd6cdcbe(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b7be60
-
-// @f4 0x140b7bed0
-// <lambda_a3ddd793ef92d4d77a415a40a45cc397>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b7bee0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_a3ddd793_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b7bee0
-
-// @f4 0x140b7bef0
-// <lambda_a3ddd793ef92d4d77a415a40a45cc397>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b7bf00 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_a3ddd793(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b7bf00
 
 // @f4 0x140b7c050
 // UIUtils::ArraysEqual<BSTSmallArray<MultiActivateManager::ButtonInfo,4>,BSTSmallArray<MultiActivateManager::ButtonInfo,4> >   uiutils.h:86
@@ -885,31 +699,6 @@ bool BSTArray<T, Allocator>::CopyTo(BSTArray<T2, A2>& arDestArray) const {
 template bool BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128> >::CopyTo<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128> >(BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128> >& arDestArray) const;
 }   // namespace f4m_140b7c270
 
-// @f4 0x140b7c860
-// TMenuFactory<MultiActivateMenu,&g_pMultiActivateMenuNameA>::TMenuFactory<MultiActivateMenu,&g_pMultiActivateMenuNameA>   tmenufactory.h:39
-namespace f4m_140b7c870 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the MultiActivateMenu creator with the UI, creating the UI on first use.  src: STRING "MultiActivateMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "MultiActivateMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b7c870
-
 // @f4 0x140b7d210
 // MultiActivateManager::`scalar deleting destructor'
 namespace f4m_140b7d220 {
@@ -1030,67 +819,6 @@ void RecordSmallArray140b7d5f0::ConstructItems(uint32_t index, uint32_t count)
 }
 }   // namespace f4m_140b7d5f0
 
-// @f4 0x142a86780
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a86790 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a86790
-
-// @f4 0x142a86790
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a867a0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a867a0
-
-// @f4 0x142a867b0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a867c0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a867c0
-
-// @f4 0x142a867d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a867e0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a867e0
-
-// @f4 0x142a867f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a86800 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a86800
-
 // @f4 0x142a86810
 // `dynamic initializer for 'g_MultiActivateMenuFactory''   multiactivatemenu.cpp:39
 namespace f4m_142a86820 {
@@ -1110,40 +838,6 @@ void init_g_MultiActivateMenuFactory()
     UI_RegisterMenu(p, "MultiActivateMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a86820
-
-// @f4 0x142a86850
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a86860 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a67d94;
-extern float DAT_145a67d98;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a67d94 = fBS2HkScaleSC_f;
-    DAT_145a67d98 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a86860
-
-// @f4 0x142a86880
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a86890 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a67d84;
-extern float DAT_145a67d88;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a67d84 = fHk2BSScaleSC;
-    DAT_145a67d88 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a86890
 
 // @f4 0x142bce340
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

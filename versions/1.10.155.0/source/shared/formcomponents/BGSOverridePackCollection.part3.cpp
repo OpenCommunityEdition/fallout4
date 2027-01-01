@@ -299,48 +299,6 @@ int lambda_c1e4796a()
 }
 }   // namespace f4m_1401461e0
 
-// @f4 0x140146200
-// BGSListForm::ForEachInList<`anonymous namespace'::PackListFilterFunc>   bgslistform.h:64
-namespace f4m_140146210 {
-struct ArrayElement_140146210;
-struct Visitor_140146210;
-
-int PackListFilterFunc_op_call(Visitor_140146210* a_visitor, ArrayElement_140146210* a_element);
-
-// An array of pointers: the heap block (data, capacity) and the count. begin() and end() are null when it is empty.
-struct PointerArray_140146210
-{
-	BSTArrayHeapAllocator m_block;   // 00
-	uint32_t m_size;                 // 10
-
-	ArrayElement_140146210** begin() { if (!m_size) return 0; return static_cast<ArrayElement_140146210**>(m_block.data); }
-	ArrayElement_140146210** end() { if (!m_size) return 0; return static_cast<ArrayElement_140146210**>(m_block.data) + m_size; }
-};
-
-struct ArrayOwner_140146210
-{
-	void* m_unk00;
-	void* m_unk08;
-	void* m_unk10;
-	void* m_unk18;
-	PointerArray_140146210 m_elements;   // 20
-
-	void BGSListForm_ForEachInList(Visitor_140146210* a_visitor);
-};
-
-// Offers every element to the visitor (PackListFilterFunc_op_call) in order, stopping at the first one it declines.
-void ArrayOwner_140146210::BGSListForm_ForEachInList(Visitor_140146210* a_visitor)
-{
-	ArrayElement_140146210** it = m_elements.begin();
-	ArrayElement_140146210** last = m_elements.end();
-	for (; it != last; ++it)
-	{
-		if (!PackListFilterFunc_op_call(a_visitor, *it))
-			break;
-	}
-}
-}   // namespace f4m_140146210
-
 // @f4 0x140146260
 // BGSListForm::ForEachInList<<lambda_c1e4796af3571f61aa446955bb67021f> >   bgslistform.h:75
 namespace f4m_140146270 {

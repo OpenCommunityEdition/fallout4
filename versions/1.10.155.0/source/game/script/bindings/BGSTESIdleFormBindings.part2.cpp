@@ -6,32 +6,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1413f12f0
-// GameScript::BindTESIdleFormTypeToScript   bgstesidleformbindings.cpp:18
-namespace f4m_1413f1300 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 81 as "Idle".  src: STRING "Idle"
-void GameScript_BindTESIdleFormTypeToScript(Holder* holder)
-{
-    holder->sink->Report(81, "Idle");
-}
-}   // namespace f4m_1413f1300
-
 // @f4 0x142adab00
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142adab10 {

@@ -54,99 +54,6 @@ hkBool hkDefaultMemoryTracker::ClassAlloc::operator==(const ClassAlloc& rhs) con
 }
 }   // namespace f4m_141ac3630
 
-// @f4 0x141ac36b0
-// hkDefaultMemoryTracker::onNewReferencedObject   hkdefaultmemorytracker.cpp:239
-namespace f4m_141ac36c0 {
-// src: PC_PDB_2019 0x141ac36c0
-// hkDefaultMemoryTracker::onNewObject
-
-class hkDefaultMemoryTracker
-{
-public:
-    struct ClassAlloc;
-
-    virtual void reservedSlot();
-    virtual void onNewObject(const char* typeName, unsigned __int64 size, void* ptr);
-
-protected:
-    ClassAlloc* _addClassAlloc(const char* typeName, unsigned __int64 size, void* ptr, int state);
-};
-
-void hkDefaultMemoryTracker::onNewObject(const char* typeName, unsigned __int64 size, void* ptr)
-{
-    _addClassAlloc(typeName, size, ptr, 1);
-}
-}   // namespace f4m_141ac36c0
-
-// @f4 0x141ac36d0
-// hkDefaultMemoryTracker::onDeleteReferencedObject   hkdefaultmemorytracker.cpp:244
-namespace f4m_141ac36e0 {
-void hkDefaultMemoryTracker_removeClassAlloc();
-
-void hkDefaultMemoryTracker_onDeleteReferencedObject(void)
-{
-    hkDefaultMemoryTracker_removeClassAlloc();
-    return;
-}
-}   // namespace f4m_141ac36e0
-
-// @f4 0x141ac36e0
-// hkDefaultMemoryTracker::onNewObject   hkdefaultmemorytracker.cpp:250
-namespace f4m_141ac36f0 {
-void* hkDefaultMemoryTracker_addClassAlloc(void* pThis, const char* name, unsigned __int64 size, void* ptr, int flag);
-
-void hkDefaultMemoryTracker_onNewObject(void* pThis, const char* name, unsigned __int64 size, void* ptr)
-{
-    hkDefaultMemoryTracker_addClassAlloc(pThis, name, size, ptr, 0);
-}
-}   // namespace f4m_141ac36f0
-
-// @f4 0x141ac3700
-// hkDefaultMemoryTracker::onDeleteObject   hkdefaultmemorytracker.cpp:255
-namespace f4m_141ac3710 {
-void hkDefaultMemoryTracker_removeClassAlloc();
-
-void hkDefaultMemoryTracker_onDeleteObject(void)
-{
-    hkDefaultMemoryTracker_removeClassAlloc();
-    return;
-}
-}   // namespace f4m_141ac3710
-
-// @f4 0x141ac3710
-// hkDefaultMemoryTracker::onNewRaw   hkdefaultmemorytracker.cpp:260
-namespace f4m_141ac3720 {
-// Memory tracker the engine reports allocations to.
-class hkDefaultMemoryTracker
-{
-public:
-    struct ClassAlloc;
-
-    virtual void onNewRaw(const char* name, unsigned __int64 size, void* ptr);
-
-protected:
-    ClassAlloc* _addClassAlloc(const char* name, unsigned __int64 size, void* ptr, int alignment);
-};
-
-// src: PC_PDB_2019 0x141ac3720
-void hkDefaultMemoryTracker::onNewRaw(const char* name, unsigned __int64 size, void* ptr)
-{
-    _addClassAlloc(name, size, ptr, 0);
-}
-}   // namespace f4m_141ac3720
-
-// @f4 0x141ac3730
-// hkDefaultMemoryTracker::onDeleteRaw   hkdefaultmemorytracker.cpp:265
-namespace f4m_141ac3740 {
-void hkDefaultMemoryTracker_removeClassAlloc();
-
-void hkDefaultMemoryTracker_onDeleteRaw(void)
-{
-    hkDefaultMemoryTracker_removeClassAlloc();
-    return;
-}
-}   // namespace f4m_141ac3740
-
 // @f4 0x141ac37b0
 // hkDefaultMemoryTracker::clearTypeDefinitions   hkdefaultmemorytracker.cpp:283
 namespace f4m_141ac37c0 {
@@ -319,21 +226,6 @@ uint64_t hkDefaultMemoryTracker_findClassAlloc(int64_t argument1,uint64_t argume
   return value1;
 }
 }   // namespace f4m_141ac3960
-
-// @f4 0x141ac39b0
-// hkDefaultMemoryTracker::setAssertRemoveAlloc   hkdefaultmemorytracker.cpp:225
-namespace f4m_141ac39c0 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
-
-void hkDefaultMemoryTracker_setAssertRemoveAlloc(int64_t argument1,uint64_t argument2)
-{
-  EnterCriticalSection((void *)(argument1 + 0xd0));
-  *(uint64_t *)(argument1 + 200) = argument2;
-                     LeaveCriticalSection((void *)(argument1 + 0xd0));
-  return;
-}
-}   // namespace f4m_141ac39c0
 
 // @f4 0x141ac3a00
 // hkDefaultMemoryTracker::clearTrackingHistory   hkdefaultmemorytracker.cpp:209

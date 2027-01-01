@@ -5,43 +5,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141f518c0
-// hkbNullPhysicsInterface::createRagdollInterface   hkbnullphysicsinterface.cpp:20
-namespace f4m_141f518d0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkbNullPhysicsInterface_createRagdollInterface();
-};
-
-int BGSActionData::hkbNullPhysicsInterface_createRagdollInterface() {
-    return 0;
-}
-}   // namespace f4m_141f518d0
-
-// @f4 0x141f518d0
-// hkbNullPhysicsInterface::createCharacterController   hkbnullphysicsinterface.cpp:21
-namespace f4m_141f518e0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkbNullPhysicsInterface_createCharacterController();
-};
-
-int BGSActionData::hkbNullPhysicsInterface_createCharacterController() {
-    return 0;
-}
-}   // namespace f4m_141f518e0
-
-// @f4 0x141f518e0
-// hkbNullPhysicsInterface::createRagdollController   hkbnullphysicsinterface.cpp:22
-namespace f4m_141f518f0 {
-// returns 0 (shared stub, caller unknown)
-int hkbNullPhysicsInterface_createRagdollController() {
-    return 0;
-}
-}   // namespace f4m_141f518f0
-
 // @f4 0x141f518f0
 // hkbNullPhysicsInterface::castRay   hkbnullphysicsinterface.cpp:28
 namespace f4m_141f51900 {
@@ -61,14 +24,6 @@ unsigned char* hkbNullPhysicsInterface_castRay_2(const void* context, unsigned c
     return value;
 }
 }   // namespace f4m_141f51910
-
-// @f4 0x141f51910
-// hkbNullPhysicsInterface::getNearbyRigidBodies   hkbnullphysicsinterface.cpp:30
-namespace f4m_141f51920 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_getNearbyRigidBodies() {
-}
-}   // namespace f4m_141f51920
 
 // @f4 0x141f51920
 // hkbNullPhysicsInterface::isRigidBodyInWorld   hkbnullphysicsinterface.cpp:36
@@ -98,14 +53,6 @@ class hkbNullPhysicsInterface { public: virtual void getGravity(hkVector4f& grav
 // src: PC_PDB_2019 0x141f51950
 void hkbNullPhysicsInterface::getGravity(hkVector4f& gravityOut) const { gravityOut.quad = _mm_setzero_ps(); }
 }   // namespace f4m_141f51950
-
-// @f4 0x141f51950
-// hkbNullPhysicsInterface::step   hkbnullphysicsinterface.cpp:44
-namespace f4m_141f51960 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_step() {
-}
-}   // namespace f4m_141f51960
 
 // @f4 0x141f51960
 // hkbNullPhysicsInterface::getRigidBodyCenterOfMassImpl   hkbnullphysicsinterface.cpp:50
@@ -138,14 +85,6 @@ void hkbNullPhysicsInterface::getRigidBodyCenterOfMassImpl(hkReferencedObject*, 
 }
 }   // namespace f4m_141f51970
 
-// @f4 0x141f51970
-// hkbNullPhysicsInterface::setRigidBodyTransformImpl   hkbnullphysicsinterface.cpp:51
-namespace f4m_141f51980 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_setRigidBodyTransformImpl() {
-}
-}   // namespace f4m_141f51980
-
 // @f4 0x141f51980
 // hkbNullPhysicsInterface::getRigidBodyTransformImpl   hkbnullphysicsinterface.cpp:52
 namespace f4m_141f51990 {
@@ -173,28 +112,6 @@ void hkbNullPhysicsInterface_getRigidBodyFutureTransformImpl(void* unused1, void
     out[2] = DAT_143828480;
 }
 }   // namespace f4m_141f519c0
-
-// @f4 0x141f519e0
-// hkbNullPhysicsInterface::getRigidBodyLocalFrameImpl   hkbnullphysicsinterface.cpp:54
-namespace f4m_141f519f0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl();
-};
-
-int BGSActionData::hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl() {
-    return 0;
-}
-}   // namespace f4m_141f519f0
-
-// @f4 0x141f519f0
-// hkbNullPhysicsInterface::setRigidBodyAngularVelocityImpl   hkbnullphysicsinterface.cpp:55
-namespace f4m_141f51a00 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_setRigidBodyAngularVelocityImpl() {
-}
-}   // namespace f4m_141f51a00
 
 // @f4 0x141f51a00
 // hkbNullPhysicsInterface::getRigidBodyAngularVelocityImpl   hkbnullphysicsinterface.cpp:56
@@ -227,14 +144,6 @@ void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*
 }
 }   // namespace f4m_141f51a10
 
-// @f4 0x141f51a10
-// hkbNullPhysicsInterface::setRigidBodyLinearVelocityImpl   hkbnullphysicsinterface.cpp:57
-namespace f4m_141f51a20 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_setRigidBodyLinearVelocityImpl() {
-}
-}   // namespace f4m_141f51a20
-
 // @f4 0x141f51a20
 // hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl   hkbnullphysicsinterface.cpp:58
 namespace f4m_141f51a30 {
@@ -264,114 +173,3 @@ void hkbNullPhysicsInterface::hkbNullPhysicsInterface_getRigidBodyLinearVelocity
     vectorOut.m_quad = _mm_setzero_ps();
 }
 }   // namespace f4m_141f51a30
-
-// @f4 0x141f51a30
-// hkbNullPhysicsInterface::getRigidBodyTypeImpl   hkbnullphysicsinterface.cpp:59
-namespace f4m_141f51a40 {
-int hkbNullPhysicsInterface_getRigidBodyTypeImpl()
-{
-    return -1;
-}
-}   // namespace f4m_141f51a40
-
-// @f4 0x141f51a40
-// hkbNullPhysicsInterface::setRigidBodyTypeImpl   hkbnullphysicsinterface.cpp:61
-namespace f4m_141f51a50 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_setRigidBodyTypeImpl() {
-}
-}   // namespace f4m_141f51a50
-
-// @f4 0x141f51a50
-// hkbNullPhysicsInterface::getRigidBodyCollisionFilterInfoImpl   hkbnullphysicsinterface.cpp:63
-namespace f4m_141f51a60 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl();
-};
-
-int BGSActionData::hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl() {
-    return 0;
-}
-}   // namespace f4m_141f51a60
-
-// @f4 0x141f51a60
-// hkbNullPhysicsInterface::setRigidBodyCollisionFilterInfoImpl   hkbnullphysicsinterface.cpp:64
-namespace f4m_141f51a70 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_setRigidBodyCollisionFilterInfoImpl() {
-}
-}   // namespace f4m_141f51a70
-
-// @f4 0x141f51a70
-// hkbNullPhysicsInterface::disableRigidBodyCollisionImpl   hkbnullphysicsinterface.cpp:65
-namespace f4m_141f51a80 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_disableRigidBodyCollisionImpl() {
-}
-}   // namespace f4m_141f51a80
-
-// @f4 0x141f51a80
-// hkbNullPhysicsInterface::getRigidBodyPropertyImpl   hkbnullphysicsinterface.cpp:66
-namespace f4m_141f51a90 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-Object* hkbNullPhysicsInterface_getRigidBodyPropertyImpl(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_141f51a90
-
-// @f4 0x141f51aa0
-// hkbNullPhysicsInterface::setRigidBodyPropertyImpl   hkbnullphysicsinterface.cpp:67
-namespace f4m_141f51ab0 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_setRigidBodyPropertyImpl() {
-}
-}   // namespace f4m_141f51ab0
-
-// @f4 0x141f51ab0
-// hkbNullPhysicsInterface::createConstraintImpl   hkbnullphysicsinterface.cpp:68
-namespace f4m_141f51ac0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkbNullPhysicsInterface_createConstraintImpl();
-};
-
-int BGSActionData::hkbNullPhysicsInterface_createConstraintImpl() {
-    return 0;
-}
-}   // namespace f4m_141f51ac0
-
-// @f4 0x141f51ac0
-// hkbNullPhysicsInterface::removeConstraintImpl   hkbnullphysicsinterface.cpp:69
-namespace f4m_141f51ad0 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_removeConstraintImpl() {
-}
-}   // namespace f4m_141f51ad0
-
-// @f4 0x141f51ad0
-// hkbNullPhysicsInterface::lock   hkbnullphysicsinterface.cpp:75
-namespace f4m_141f51ae0 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_lock() {
-}
-}   // namespace f4m_141f51ae0
-
-// @f4 0x141f51ae0
-// hkbNullPhysicsInterface::unlock   hkbnullphysicsinterface.cpp:76
-namespace f4m_141f51af0 {
-// Empty stub: returns immediately without touching any state.
-void hkbNullPhysicsInterface_unlock() {
-}
-}   // namespace f4m_141f51af0

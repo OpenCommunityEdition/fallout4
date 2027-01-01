@@ -125,30 +125,6 @@ void** Render_StrokerAA_scalar_deleting_destructor(void** apThis, unsigned int a
 }
 }   // namespace f4m_142389a50
 
-// @f4 0x142389a70
-// Scaleform::Render::StrokerAA::AddVertex   render_strokeraa.h:321
-namespace f4m_142389a80 {
-// Applies the point to the owner's sub-object.  src: reasoned name
-extern "C" void Render_StrokePath_AddVertex(void* aSub, float* aPoint);
-
-// The owner.  src: reasoned name
-struct Self
-{
-    char pad000[0x40];
-};
-
-// Builds the point and applies it.
-// src: reasoned name
-void Render_StrokerAA_AddVertex(Self* self, float a2, float a3)
-{
-    float point[3];
-    point[0] = a2;
-    point[1] = a3;
-    point[2] = 0.0f;
-    Render_StrokePath_AddVertex((char*)self + 0x40, point);
-}
-}   // namespace f4m_142389a80
-
 // @f4 0x142389aa0
 // Scaleform::Render::StrokerAA::Clear   render_strokeraa.cpp:54
 namespace f4m_142389ab0 {
@@ -198,30 +174,6 @@ void Render_StrokerAA_Clear(Object* apThis)
 	apThis->ud4 = 0xf149f2ca;
 }
 }   // namespace f4m_142389ab0
-
-// @f4 0x142389b60
-// Scaleform::Render::StrokerAA::ClosePath   render_strokeraa.cpp:75
-namespace f4m_142389b70 {
-struct Member40
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x38];
-	unsigned char u38;
-	char pad39[0x7];
-	Member40 k40;
-};
-void Render_StrokePath_ClosePath(void* apThis);
-
-void Render_StrokerAA_ClosePath(Object* apThis)
-{
-	Render_StrokePath_ClosePath(&apThis->k40);
-	apThis->u38 = 1;
-}
-}   // namespace f4m_142389b70
 
 // @f4 0x142389b80
 // Scaleform::Render::StrokerAA::FinalizePath   render_strokeraa.cpp:1287
@@ -1709,28 +1661,6 @@ int Render_StrokerAA_GetVertexCount(const Record_14238a6d0* record)
 }
 }   // namespace f4m_14238a6d0
 
-// @f4 0x14238a6d0
-// Scaleform::Render::StrokePath::GetVertexForw   render_stroker.h:119
-namespace f4m_14238a6e0 {
-struct Container
-{
-    uint8_t unknown000[0x8];
-    uint64_t count;
-    uint8_t unknown010[0x10];
-    uint32_t** buckets;
-};
-
-uint32_t* Render_StrokePath_GetVertexForw(Container* object, uint64_t index)
-{
-    uint64_t count = object->count;
-    index += 2;
-    if (index >= count)
-        index -= count;
-    uint64_t bucket = index >> 4;
-    return &object->buckets[bucket][(index & 0xf) * 3];
-}
-}   // namespace f4m_14238a6e0
-
 // @f4 0x14238a700
 // Scaleform::Render::StrokerAA::GetVertices   render_strokeraa.cpp:1491
 namespace f4m_14238a710 {
@@ -1863,16 +1793,6 @@ bool StrokerAA::MitersIntersect(float ax, float ay, float bx, float by,
 } // namespace Render
 } // namespace Scaleform
 }   // namespace f4m_14238a9a0
-
-// @f4 0x14238ab80
-// Scaleform::Render::StrokerAA::SetToleranceParam   render_strokeraa.cpp:67
-namespace f4m_14238ab90 {
-// src: REASONED copies the observed fields in order.
-void CopyDword4To30AndCTo34(uint32_t* dest, const uint32_t* src) {
-    dest[12] = src[1];
-    dest[13] = src[3];
-}
-}   // namespace f4m_14238ab90
 
 // @f4 0x14238ab90
 // Scaleform::Render::StrokerAA::StretchTo   render_strokeraa.cpp:1444
@@ -2768,51 +2688,6 @@ void StrokerAA::calcButtJoin(const StrokeVertex& v0,
 
 }}
 }   // namespace f4m_14238c120
-
-// @f4 0x14238c4c0
-// Scaleform::Render::StrokerAA::calcJoin   render_strokeraa.cpp:1228
-namespace f4m_14238c4d0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned int u8;
-};
-
-void Render_StrokerAA_calcJoinParam(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-void Render_StrokerAA_calcBevelJoin(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
-unsigned __int64 Render_StrokerAA_calcRoundJoin(Object*, unsigned __int64, unsigned __int64, unsigned __int64);
-unsigned __int64 Render_StrokerAA_calcMiterJoin(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
-
-void Render_StrokerAA_calcJoin(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
-{
-	Render_StrokerAA_calcJoinParam(apThis, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
-	unsigned int v0 = apThis->u8;
-	if ((int)v0 >= 0)
-	{
-	unsigned __int64 v1;
-	if ((int)v0 > 1)
-	{
-	if (v0 != 2)
-	{
-	if (v0 == 3)
-	{
-	Render_StrokerAA_calcBevelJoin(apThis, auiArg1, auiArg4, auiArg5, v0);
-	}
-	return;
-	}
-	unsigned __int64 r2 = Render_StrokerAA_calcRoundJoin(apThis, auiArg1, auiArg4, auiArg5);
-	v1 = r2;
-	}
-	else
-	{
-	unsigned __int64 r3 = Render_StrokerAA_calcMiterJoin(apThis, auiArg1, auiArg4, auiArg5, v0);
-	v1 = r3;
-	}
-	}
-}
-}   // namespace f4m_14238c4d0
 
 // @f4 0x14238c560
 // Scaleform::Render::StrokerAA::calcJoinParam   render_strokeraa.cpp:1005

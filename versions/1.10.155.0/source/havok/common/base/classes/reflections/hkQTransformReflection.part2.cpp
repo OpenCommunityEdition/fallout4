@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8b80
-// hkQTransform::staticClass   hkqtransformreflection.cpp:56
-namespace f4m_141de8b90 {
-extern unsigned char hkQTransformClass_f[];
-
-void* hkQTransform_staticClass()
-{
-    return hkQTransformClass_f;
-}
-}   // namespace f4m_141de8b90
-
 // @f4 0x141de8b90
 // finishLoadedObjecthkQTransform   hkqtransformreflection.cpp:63
 namespace f4m_141de8ba0 {
@@ -27,21 +16,6 @@ namespace f4m_141de8bb0 {
 void cleanupLoadedObjecthkQTransform_f() {
 }
 }   // namespace f4m_141de8bb0
-
-// @f4 0x141de8bb0
-// hkQTransform::hkQTransform   hkqtransform.inl:30
-namespace f4m_141de8bc0 {
-// src: PC_PDB_2019 0x141de8bc0
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
-class hkQTransform {
-public:
-    hkQTransform(class hkFinishLoadedObjectFlag);
-};
-
-hkQTransform::hkQTransform(class hkFinishLoadedObjectFlag)
-{
-}
-}   // namespace f4m_141de8bc0
 
 // @f4 0x142b00960
 // `dynamic initializer for 'hkQTransformClass''   hkqtransformreflection.cpp:53

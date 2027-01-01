@@ -6,28 +6,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141935770
-// hkClassEnum::staticClass   hkclassenumreflection.cpp:124
-namespace f4m_141935780 {
-extern unsigned char hkClassEnumClass_f[];
-
-void* hkClassEnum_staticClass()
-{
-    return hkClassEnumClass_f;
-}
-}   // namespace f4m_141935780
-
-// @f4 0x141935780
-// hkClassEnum::Item::staticClass   hkclassenumreflection.cpp:75
-namespace f4m_141935790 {
-extern unsigned char hkClassEnumItemClass_f[];
-
-void* hkClassEnum_Item_staticClass()
-{
-    return hkClassEnumItemClass_f;
-}
-}   // namespace f4m_141935790
-
 // @f4 0x141935790
 // cleanupLoadedObjecthkClassEnumItem   hkclassenumreflection.cpp:82
 namespace f4m_1419357a0 {

@@ -115,26 +115,6 @@ hkMemoryMeshMaterial& hkMemoryMeshMaterial::operator=(const hkMemoryMeshMaterial
 }
 }   // namespace f4m_141f59b10
 
-// @f4 0x141f59c60
-// hkMemoryMeshMaterial::createCompatibleVertexFormat   hkmemorymeshmaterial.cpp:39
-namespace f4m_141f59c70 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-void hkVertexFormat_op_assign(void*, void*, void*, void*);
-
-void* hkMemoryMeshMaterial_createCompatibleVertexFormat(void* apArg1, Object* apArg2, void* apArg3, void* apArg4)
-{
-    hkVertexFormat_op_assign(apArg4, apArg3, apArg3, apArg4);
-    apArg2->m0 = 0;
-    return apArg2;
-}
-}   // namespace f4m_141f59c70
-
 // @f4 0x141f59c90
 // hkMemoryMeshMaterial::createCompatibleVertexBuffer   hkmemorymeshmaterial.cpp:46
 namespace f4m_141f59ca0 {
@@ -164,42 +144,6 @@ Obj* hkMemoryMeshMaterial_createCompatibleVertexBuffer(void* self, Obj* value)
 }
 }   // namespace f4m_141f59ca0
 
-// @f4 0x141f59cd0
-// hkMemoryMeshMaterial::isCompatible   hkmemorymeshmaterial.cpp:53
-namespace f4m_141f59ce0 {
-typedef uint64_t (*Callback1R)(uint64_t);
-extern uint8_t hkMemoryMeshVertexBufferClass[];
-extern void hkClass_equals(uint64_t, uint64_t);
-
-void hkMemoryMeshMaterial_isCompatible(uint64_t argument1,int64_t *argument2)
-{
-  uint64_t value1;
-
-  value1 = ((Callback1R)(*(uint64_t *)(*argument2 + 0x10)))((uint64_t)(argument2));
-  hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), (uint64_t)(value1));
-  return;
-}
-}   // namespace f4m_141f59ce0
-
-// @f4 0x141f59e40
-// hkMemoryMeshMaterial::setName   hkmemorymeshmaterial.cpp:58
-namespace f4m_141f59e50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void hkStringPtr_op_assign(void*);
-
-void hkMemoryMeshMaterial_setName(Object* apArg1)
-{
-    hkStringPtr_op_assign(&apArg1->m10);
-}
-}   // namespace f4m_141f59e50
-
 // @f4 0x141f59e50
 // hkMemoryMeshMaterial::getName   hkmemorymeshmaterial.cpp:63
 namespace f4m_141f59e60 {
@@ -214,21 +158,6 @@ uint64_t hkMemoryMeshMaterial_getName(UnkObject_141f59e60* obj)
     return obj->unk10 & ~(uint64_t)1;
 }
 }   // namespace f4m_141f59e60
-
-// @f4 0x141f59e60
-// hkMemoryMeshMaterial::getNumTextures   hkmemorymeshmaterial.cpp:68
-namespace f4m_141f59e70 {
-// src: PC_PDB_2019 0x141f59e70
-class hkMemoryMeshMaterial {
-public:
-    virtual int getNumTextures() const;
-};
-
-int hkMemoryMeshMaterial::getNumTextures() const
-{
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x20);
-}
-}   // namespace f4m_141f59e70
 
 // @f4 0x141f59e70
 // hkMemoryMeshMaterial::getTexture   hkmemorymeshmaterial.cpp:73
@@ -246,22 +175,6 @@ void* hkMemoryMeshMaterial_getTexture(TableHolder_141f59e80* holder, int index)
     return holder->items[index];
 }
 }   // namespace f4m_141f59e80
-
-// @f4 0x141f59e90
-// hkMemoryMeshMaterial::addTexture   hkmemorymeshmaterial.cpp:112
-namespace f4m_141f59ea0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint64_t hkMemoryMeshMaterial_reserveTextureSlot(void);
-
-void hkMemoryMeshMaterial_addTexture(int64_t *argument1,uint64_t argument2)
-{
-  uint32_t value1;
-
-  value1 = (uint32_t)hkMemoryMeshMaterial_reserveTextureSlot();
-                     ((Callback3V)(*(uint64_t *)(*argument1 + 0x68)))((uint64_t)(argument1), (uint64_t)(value1), (uint64_t)(argument2));
-  return;
-}
-}   // namespace f4m_141f59ea0
 
 // @f4 0x141f59ed0
 // hkMemoryMeshMaterial::setTexture   hkmemorymeshmaterial.cpp:121
@@ -342,48 +255,6 @@ void hkMemoryMeshMaterial_setTexture(Object* apArg1, int apArg2, void* apArg3)
 }
 }   // namespace f4m_141f59ee0
 
-// @f4 0x141f59f70
-// hkMemoryMeshMaterial::getColors   hkmemorymeshmaterial.cpp:126
-namespace f4m_141f59f80 {
-struct Matrix_141f59f80
-{
-    uint8_t unk00[0x30];       
-    __m128 row0;               
-    __m128 row1;               
-    __m128 row2;               
-    __m128 row3;               
-};
-
-void hkMemoryMeshMaterial_getColors(const Matrix_141f59f80* src, __m128* out0, __m128* out1, __m128* out2, __m128* out3)
-{
-    *out0 = src->row0;
-    *out1 = src->row1;
-    *out2 = src->row2;
-    *out3 = src->row3;
-}
-}   // namespace f4m_141f59f80
-
-// @f4 0x141f59fa0
-// hkMemoryMeshMaterial::setColors   hkmemorymeshmaterial.cpp:134
-namespace f4m_141f59fb0 {
-struct Target_141f59fb0 {
-    uint8_t unk00[0x30];
-    __m128 a;   
-    __m128 b;   
-    __m128 c;   
-    __m128 d;   
-};
-
-void hkMemoryMeshMaterial_setColors(Target_141f59fb0* target, const __m128* a, const __m128* b,
-                   const __m128* c, const __m128* d)
-{
-    target->a = *a;
-    target->b = *b;
-    target->c = *c;
-    target->d = *d;
-}
-}   // namespace f4m_141f59fb0
-
 // @f4 0x141f5a7b0
 // hkMemoryMeshMaterial::`scalar deleting destructor'
 namespace f4m_141f5a7c0 {
@@ -442,59 +313,3 @@ void hkArray_insertAt(void* apArg1, int apArg2, void* apArg3)
     hkArrayBase_insertAt(apArg1, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
 }   // namespace f4m_141f5b0a0
-
-// @f4 0x141f5b0b0
-// hkMemoryMeshMaterial::setDisplacementAmount   hkmemorymeshmaterial.h:84
-namespace f4m_141f5b0c0 {
-class hkMemoryMeshMaterial { public: unsigned int prefix[29]; float displacementAmount; virtual void setDisplacementAmount(float f); };
-// src: PC_PDB_2019 0x141f5b0c0
-void hkMemoryMeshMaterial::setDisplacementAmount(float f) { displacementAmount = f; }
-}   // namespace f4m_141f5b0c0
-
-// @f4 0x141f5b310
-// hkMemoryMeshMaterial::setTesselationFactor   hkmemorymeshmaterial.h:80
-namespace f4m_141f5b320 {
-// Stand-in layout for hkMemoryMeshMaterial (size 128). Only the field written by
-// this method is given its real name; the rest keep their offsets.
-class hkMemoryMeshMaterial {
-public:
-    virtual void setTesselationFactor(float f);
-
-    unsigned __int64 unk08;          //  8
-    unsigned __int64 m_materialName; // 16
-    unsigned __int64 unk18;          // 24
-    unsigned __int64 unk20;          // 32
-    unsigned __int64 unk28;          // 40
-    unsigned __int64 unk30;          // 48
-    unsigned __int64 unk38;          // 56
-    unsigned __int64 unk40;          // 64
-    unsigned __int64 unk48;          // 72
-    unsigned __int64 unk50;          // 80
-    unsigned __int64 unk58;          // 88
-    unsigned __int64 unk60;          // 96
-    unsigned __int64 unk68;          //104
-    unsigned __int64 m_userData;     //112
-    float m_tesselationFactor;       //120
-    float m_displacementAmount;      //124
-};
-
-// src: PC_PDB_2019 0x141f5b320
-void hkMemoryMeshMaterial::setTesselationFactor(float f)
-{
-    m_tesselationFactor = f;
-}
-}   // namespace f4m_141f5b320
-
-// @f4 0x141f5b330
-// hkMemoryMeshMaterial::setUserData   hkmemorymeshmaterial.h:76
-namespace f4m_141f5b340 {
-class hkMemoryMeshMaterial {
-public:
-    virtual void setUserData(unsigned __int64);
-};
-
-void hkMemoryMeshMaterial::setUserData(unsigned __int64 value)
-{
-    *reinterpret_cast<unsigned __int64*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x70) = value;
-}
-}   // namespace f4m_141f5b340

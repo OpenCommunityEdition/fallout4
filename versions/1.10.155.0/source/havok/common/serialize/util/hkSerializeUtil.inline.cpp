@@ -10,28 +10,45 @@ class __declspec(dllexport) hkXmlTagfileReader;
 class __declspec(dllexport) hkXmlTagfileWriter;
 class __declspec(dllexport) hkDataRefCounted;
 class __declspec(dllexport) hkPackfileSectionHeader;
+class __declspec(dllexport) hkContentPredicate;
+class __declspec(dllexport) hkVersionPatchManager;
 class __declspec(dllexport) hkTypeInfo;
+namespace hkSerializeUtil { struct __declspec(dllexport) ErrorDetails; }
+namespace hkSerializeUtil { struct __declspec(dllexport) FormatDetails; }
 namespace hkBinaryTagfile { struct __declspec(dllexport) Header; }
 namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/reflection/hktypeinfo.h"
+#include "havok/common/base/reflection/registry/hktypeinforegistry.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
+#include "havok/common/serialize/packfile/binary/hkpackfileheader.h"
 #include "havok/common/serialize/packfile/binary/hkpackfilesectionheader.h"
+#include "havok/common/serialize/serialize/hkcontentpredicate.h"
 #include "havok/common/serialize/tagfile/binary/hkbinarytagfilecommon.h"
 #include "havok/common/serialize/tagfile/binary/hkbinarytagfilewriter.h"
 #include "havok/common/serialize/tagfile/hktagfilereader.h"
+#include "havok/common/serialize/tagfile/hktagfilewriter.h"
 #include "havok/common/serialize/tagfile/xml/hkxmltagfilecommon.h"
 #include "havok/common/serialize/tagfile/xml/hkxmltagfilereader.h"
 #include "havok/common/serialize/tagfile/xml/hkxmltagfilewriter.h"
 #include "havok/common/serialize/util/hkserializedeprecated.h"
+#include "havok/common/serialize/util/hkserializeutil.h"
+#include "havok/common/serialize/util/hkstructurelayout.h"
 #include "havok/common/serialize/version/hkversionpatchmanager.h"
 #include "havok/havokenums.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -92,6 +109,7 @@ template void hkPadSpu<int>::operator=(int);
 template hkBool hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator==(hkSerializeUtil::ErrorDetails::ErrorID) const;
 template hkBool hkEnum<hkSerializeUtil::FormatType, int>::operator==(hkSerializeUtil::FormatType) const;
 template hkDataClassImpl *& hkArrayBase<hkDataClassImpl *>::operator[](int);
+template hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>::operator hkContentPredicate::PredicateIdEnum() const;
 template hkResource * hkRefPtr<hkResource>::operator->() const;
 template unsigned __int64 hkPointerMapCast<unsigned __int64, unsigned __int64>::StoreCast(unsigned __int64);
 template void hkArrayBase<unsigned short>::_append(hkMemoryAllocator &, unsigned short const *, int);
@@ -109,6 +127,7 @@ template void hkArray<hkDataClassImpl *, hkContainerTempAllocator>::clearAndDeal
 template char * hkArray<char, hkContainerTempAllocator>::expandBy(int);
 template int hkFlags<hkSerializeUtil::SaveOptionBits, int>::get(int) const;
 template int hkArrayBase<hkDataClassImpl *>::getCapacity() const;
+template struct Emit<hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short> (hkContentPredicate::*)() const, &hkContentPredicate::getId>;
 template hkSerializeDeprecated & hkSingleton<hkSerializeDeprecated>::getInstance();
 template hkVersionPatchManager & hkSingleton<hkVersionPatchManager>::getInstance();
 template Dummy * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getIterator() const;
@@ -126,5 +145,7 @@ template void hkArray<unsigned short, hkContainerHeapAllocator>::pushBack(unsign
 template hkResult hkArray<char, hkContainerTempAllocator>::reserveExactly(int);
 template void hkRefPtr<hkResource>::setAndDontIncrementRefCount(hkResource *);
 template struct Emit<bool (hkSerializeDeprecated::XmlPackfileHeader::*)() const, &hkSerializeDeprecated::XmlPackfileHeader::supportsPredicates>;
+template struct Emit<hkTagfileWriter::Options & (hkTagfileWriter::Options::*)(hkBool), &hkTagfileWriter::Options::useExact>;
+template struct Emit<hkTagfileWriter::Options & (hkTagfileWriter::Options::*)(hkBool), &hkTagfileWriter::Options::useVerbose>;
 template hkResource * hkRefPtr<hkResource>::val() const;
 template hkStreamReader * hkRefPtr<hkStreamReader>::val() const;

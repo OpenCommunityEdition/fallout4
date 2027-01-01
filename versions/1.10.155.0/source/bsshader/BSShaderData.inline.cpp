@@ -1,14 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSShaderData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSLightingShaderMaterialBase;
+class __declspec(dllexport) NiAlphaProperty;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSLightingShaderProperty;
 class __declspec(dllexport) BSGrassShaderProperty;
 
 #include "bscore/bstarray.h"
 #include "bsgraphics/bsgraphicstypes.h"
+#include "bsmain/bsmaterialdb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bseffectshaderpropertycolorcontroller.h"
 #include "bsshader/bseffectshaderpropertyfloatcontroller.h"
 #include "bsshader/bslightingshaderpropertycolorcontroller.h"

@@ -7,6 +7,7 @@
 #include "bscore/bstsmallarray.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bsmenu/uimessagequeue.local.h"
 
 template unsigned int BSTArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>, BSTSmallArrayHeapAllocator<512>>::Add<UIMessage *>(UIMessage *);
 template void BSTArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>, BSTSmallArrayHeapAllocator<512>>::ConstructItems<UIMessage *>(unsigned int, unsigned int, UIMessage *);

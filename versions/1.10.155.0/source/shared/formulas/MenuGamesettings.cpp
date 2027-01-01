@@ -1,4 +1,9 @@
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+
+extern BGSDefaultObject StimpakObject;
+extern BGSDefaultObject RepairKitObject;
 
 SettingT<GameSettingCollection> sSexMale("sSexMale", "male");
 SettingT<GameSettingCollection> sSexFemale("sSexFemale", "female");
@@ -870,6 +875,19 @@ SettingT<GameSettingCollection> sApprenticeDisplayName("sApprenticeDisplayName",
 SettingT<GameSettingCollection> sJourneymanDisplayName("sJourneymanDisplayName", "Journeyman");
 SettingT<GameSettingCollection> sExpertDisplayName("sExpertDisplayName", "Expert");
 SettingT<GameSettingCollection> sMasterDisplayName("sMasterDisplayName", "Master");
+
+namespace MenuGameSettings {
+
+bool IsStimpak(const TESForm &arForm) {
+    return StimpakObject.QForm() && StimpakObject.QForm()->GetFormID() == arForm.GetFormID();
+}
+
+bool IsRepairKit(const TESForm &arForm) {
+    return RepairKitObject.QForm() && RepairKitObject.QForm()->GetFormID() == arForm.GetFormID();
+}
+
+}  // namespace MenuGameSettings
+
 SettingT<GameSettingCollection> sImmortalModeDeath("sImmortalModeDeath", "Player would have died.");
 SettingT<GameSettingCollection> fScopeEnteringFadeInSec("fScopeEnteringFadeInSec", 0.25f);
 SettingT<GameSettingCollection> fScopeEnteringFadeOutSec("fScopeEnteringFadeOutSec", 0.75f);

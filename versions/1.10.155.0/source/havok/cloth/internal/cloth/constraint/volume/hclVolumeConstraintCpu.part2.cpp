@@ -5,57 +5,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141f90cf0
-// hclVolumeConstraint::hclVolumeConstraint   hclvolumeconstraintcpu.cpp:25
-namespace f4m_141f90d00 {
-class hclConstraintSet;
-void hclConstraintSet_ctor(hclConstraintSet* constraint, uint32_t type);
-
-class __declspec(novtable) hclConstraintSet
-{
-public:
-    explicit hclConstraintSet(uint32_t type) { hclConstraintSet_ctor(this, type); }
-    virtual ~hclConstraintSet() {}
-
-private:
-    uint32_t referenceCountAndFlags;
-    const char* name;
-    uint32_t constraintType;
-};
-
-template <class T>
-struct ConstraintArray
-{
-    T* data;
-    int32_t size;
-    uint32_t capacityAndFlags;
-
-    ConstraintArray() : data(0), size(0), capacityAndFlags(0x80000000u) {}
-};
-
-struct VolumeParticle;
-struct VolumeTriangle;
-
-class hclVolumeConstraint : public hclConstraintSet
-{
-public:
-    hclVolumeConstraint() : hclConstraintSet(6) {}
-    virtual ~hclVolumeConstraint() {}
-
-    hclVolumeConstraint* hclVolumeConstraint_ctor();
-
-private:
-    ConstraintArray<VolumeParticle> particles;
-    ConstraintArray<VolumeTriangle> triangles;
-};
-
-hclVolumeConstraint* hclVolumeConstraint::hclVolumeConstraint_ctor()
-{
-    this->hclVolumeConstraint::hclVolumeConstraint();
-    return this;
-}
-}   // namespace f4m_141f90d00
-
 // @f4 0x141f90d40
 // hclVolumeConstraint::createInstanceData   hclvolumeconstraintcpu.cpp:29
 namespace f4m_141f90d50 {
@@ -138,17 +87,6 @@ Bool_141f90de0 hclVolumeConstraint_141f90de0::hclVolumeConstraint_spuSupported()
     return Bool_141f90de0(static_cast<uint64_t>(count) * 32 <= 0x4000);
 }
 }   // namespace f4m_141f90de0
-
-// @f4 0x141f90df0
-// hclVolumeConstraint::spuElfsSupported   hclvolumeconstraintcpu.cpp:50
-namespace f4m_141f90e00 {
-class hclVolumeConstraint;
-
-unsigned int hclVolumeConstraint_spuElfsSupported(const hclVolumeConstraint*)
-{
-    return 1u;
-}
-}   // namespace f4m_141f90e00
 
 // @f4 0x141f90e00
 // hclVolumeConstraint::apply   hclvolumeconstraintcpu.cpp:57

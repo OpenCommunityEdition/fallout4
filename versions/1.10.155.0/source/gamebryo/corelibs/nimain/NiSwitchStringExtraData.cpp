@@ -1,12 +1,42 @@
 #include <string.h>
+#include "bscore/win32/bsstring_win32.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/niswitchstringextradata.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 NiSwitchStringExtraData::NiSwitchStringExtraData(unsigned int uiSize, const char **ppcValue, int iIndex) {
     m_ppcValue = 0;
     SetValue(uiSize, ppcValue, iIndex);
+}
+
+void NiSwitchStringExtraData::CopyMembers(NiSwitchStringExtraData *pDest, NiCloningProcess &kCloning) {
+    unsigned int i;
+    unsigned __int64 uiLen;
+    NiExtraData::CopyMembers(pDest, kCloning);
+    if (m_ppcValue && m_uiSize > 0) {
+        pDest->m_uiSize = m_uiSize;
+        if (m_iIndex > -1 && m_iIndex < static_cast<int>(m_uiSize))
+            pDest->m_iIndex = m_iIndex;
+        else
+            pDest->m_iIndex = -1;
+        pDest->m_ppcValue = static_cast<char **>(_NiMalloc(static_cast<unsigned __int64>(m_uiSize) * 8));
+        for (i = 0; i < m_uiSize; ++i) {
+            if (m_ppcValue[i]) {
+                uiLen = strlen(m_ppcValue[i]) + 1;
+                pDest->m_ppcValue[i] = static_cast<char *>(_NiMalloc(uiLen));
+                BSstrcpy(pDest->m_ppcValue[i], uiLen, m_ppcValue[i]);
+            } else {
+                pDest->m_ppcValue[i] = 0;
+            }
+        }
+    } else {
+        pDest->m_ppcValue = 0;
+        pDest->m_uiSize = 0;
+    }
 }
 
 namespace CreateNS_NiSwitchStringExtraData {
@@ -25,6 +55,16 @@ bool NiSwitchStringExtraData::RegisterStreamables(NiStream &kStream) {
     return NiExtraData::RegisterStreamables(kStream);
 }
 
+void NiSwitchStringExtraData::SaveBinary(NiStream &kStream) {
+    NiExtraData::SaveBinary(kStream);
+    NiBinaryStream *writer = &kStream.Ostr();
+    writer->Write(&m_uiSize, 4);
+    for (unsigned int i = 0; i < m_uiSize; ++i)
+        kStream.SaveCString(m_ppcValue[i]);
+    writer = &kStream.Ostr();
+    writer->Write(&m_iIndex, 4);
+}
+
 bool NiSwitchStringExtraData::IsEqual(NiObject *pObject) {
     if (!pObject)
         return false;
@@ -40,7 +80,7 @@ bool NiSwitchStringExtraData::IsEqual(NiObject *pObject) {
             if ((m_ppcValue[i] && !static_cast<NiSwitchStringExtraData *>(pObject)->m_ppcValue[i]) || (!m_ppcValue[i]
                 && static_cast<NiSwitchStringExtraData *>(pObject)->m_ppcValue[i]))
                 return false;
-            if (m_ppcValue[i] && strcmp(m_ppcValue[i], static_cast<NiSwitchStringExtraData *>(pObject)->m_ppcValue[i]) != 0)
+            if (m_ppcValue[i] && strcmp(m_ppcValue[i], static_cast<NiSwitchStringExtraData *>(pObject)->m_ppcValue[i]))
                 return false;
         }
     }

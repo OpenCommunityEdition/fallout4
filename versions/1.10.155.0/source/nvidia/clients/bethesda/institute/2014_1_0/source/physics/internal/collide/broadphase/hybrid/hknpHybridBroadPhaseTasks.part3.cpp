@@ -536,49 +536,6 @@ hknpHybridBroadPhaseTaskContext::hknpHybridBroadPhaseTaskContext()
 }   // namespace f4m_14191aa90
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14191ac00
-// hknpHybridBroadPhaseTaskContext::~hknpHybridBroadPhaseTaskContext   hknphybridbroadphasetasks.cpp:232
-namespace f4m_14191ac10 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-
-void hknpHybridBroadPhaseTaskContext_dtor(int64_t argument1)
-{
-  uint64_t *value1;
-  int64_t *value2;
-  int64_t value3;
-
-  value1 = *(uint64_t **)(argument1 + 0x28);
-  if (value1 != (uint64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
-  }
-  value1 = *(uint64_t **)(argument1 + 0xf0);
-  if (value1 != (uint64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
-  }
-  value2 = (int64_t *)(argument1 + 0x30);
-  value3 = 8;
-  do {
-    value1 = (uint64_t *)*value2;
-    if (value1 != (uint64_t *)0x0) {
-      ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
-    }
-    value2 = value2 + 1;
-    value3 = value3 + -1;
-  } while (value3 != 0);
-  value2 = (int64_t *)(argument1 + 0x70);
-  value3 = 0x10;
-  do {
-    value1 = (uint64_t *)*value2;
-    if (value1 != (uint64_t *)0x0) {
-      ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
-    }
-    value2 = value2 + 1;
-    value3 = value3 + -1;
-  } while (value3 != 0);
-  return;
-}
-}   // namespace f4m_14191ac10
-
 // @f4 0x14191b530
 // hknpHBPUpdateDirtyBodiesTask::process   hknphybridbroadphasetasks.cpp:44
 namespace f4m_14191b540 {
@@ -1755,17 +1712,6 @@ struct hkArray_14191c9c0 {
 template struct hkArray_14191c9c0<Elem_14191c9c0>;
 }   // namespace f4m_14191c9c0
 
-// @f4 0x14191ca80
-// hknpHBPFinishUpdateTask::getName   hknphybridbroadphasetasks.cpp:179
-namespace f4m_14191ca90 {
-void hkStringBuf_op_assign(void*, const char*);
-
-void hknpHBPFinishUpdateTask_getName(void* apArg1, void* apArg2)
-{
-    hkStringBuf_op_assign(apArg2, "Broad phase: Export new pairs");
-}
-}   // namespace f4m_14191ca90
-
 // @f4 0x14191ca90
 // hknpHBPTreeVsTreeTask::getName   hknphybridbroadphasetasks.cpp:116
 namespace f4m_14191caa0 {
@@ -1782,36 +1728,6 @@ void hknpHBPTreeVsTreeTask_getName(int64_t argument1,uint64_t argument2)
   return;
 }
 }   // namespace f4m_14191caa0
-
-// @f4 0x14191cac0
-// hknpHBPUpdateDirtyBodiesTask::getName   hknphybridbroadphasetasks.cpp:34
-namespace f4m_14191cad0 {
-void hkStringBuf_op_assign(void*, const char*);
-
-void hknpHBPUpdateDirtyBodiesTask_getName(void* apArg1, void* apArg2)
-{
-    hkStringBuf_op_assign(apArg2, "Broad phase: Update dirty bodies");
-}
-}   // namespace f4m_14191cad0
-
-// @f4 0x14191cad0
-// hknpHBPUpdateTreeTask::getName   hknphybridbroadphasetasks.cpp:69
-namespace f4m_14191cae0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    int m18; // +0x18
-};
-
-void hkStringBuf_printf(void*, const char*, int);
-
-void hknpHBPUpdateTreeTask_getName(Object* apArg1, void* apArg2)
-{
-    hkStringBuf_printf(apArg2, "Broad phase: Update layer %i", apArg1->m18);
-}
-}   // namespace f4m_14191cae0
 
 // @f4 0x14191caf0
 // hkArrayBase<`anonymous namespace'::TreePairState>::getSize   hkarray.inl:41

@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSDecalNode.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) BGSDecalNode;
 class __declspec(dllexport) BSTempEffectGeometryDecal;
 class __declspec(dllexport) NiNode;
 
 #include "bscore/bstarray.h"
+#include "bsshader/bsshadermanager.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"

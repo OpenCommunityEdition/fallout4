@@ -7489,20 +7489,6 @@ unsigned int lambda_de079bdf_op_call(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_140e169e0
 
-// @f4 0x140e16a10
-// <lambda_513e1de47b81a2aaf3363db3d1441b18>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e16a20 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_513e1de4_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e16a20
-
 // @f4 0x140e16b10
 // <lambda_1004fc111a140fd675e816e0e60ee2c0>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140e16b20 {
@@ -7516,33 +7502,6 @@ bool lambda_1004fc11_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140e16b20
-
-// @f4 0x140e16ba0
-// <lambda_1673c755b72f315af5f8ef4e79e8b262>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e16bb0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1673c755_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140e16bb0
-
-// @f4 0x140e16bc0
-// <lambda_1673c755b72f315af5f8ef4e79e8b262>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e16bd0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_1673c755(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140e16bd0
 
 // @f4 0x140e16ce0
 // <lambda_49054c6e5aabf70922a6417526511718>::operator()   bsqueuedresourcecollection.h:251
@@ -8461,78 +8420,6 @@ ForEachResult BSTArray_ForEach_3(ActiveEffectArray* this_, CanCastWornEnchantmen
 }
 }   // namespace f4m_140e174e0
 
-// @f4 0x140e17580
-// ActiveEffectList::ForEach<`anonymous namespace'::CanCastWornEnchantmentVisitor>   magictarget.h:62
-namespace f4m_140e17590 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_3(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach()
-{
-    unk18++;
-    BSTArray_ForEach_3(this);
-    unk18--;
-}
-}   // namespace f4m_140e17590
-
-// @f4 0x140e175a0
-// BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::CheckSummonedActorEffect>   bstarray.h:676
-namespace f4m_140e175b0 {
-struct ElementList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void** begin() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data); }
-    void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
-};
-
-int CheckSummonedActorEffect_op_call(void* context, void** element);
-
-// Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_4(ElementList* list, void* context)
-{
-    int result = 1;
-    for (void*& element : *list) {
-        result = CheckSummonedActorEffect_op_call(context, &element);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140e175b0
-
-// @f4 0x140e17610
-// ActiveEffectList::ForEach<`anonymous namespace'::CheckSummonedActorEffect>   magictarget.h:62
-namespace f4m_140e17620 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_4(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach_2();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach_2()
-{
-    unk18++;
-    BSTArray_ForEach_4(this);
-    unk18--;
-}
-}   // namespace f4m_140e17620
-
 // @f4 0x140e17630
 // BSTArray<EnchantmentItem *,BSTArrayHeapAllocator>::ForEach<<lambda_0143ac9fd9a7d68a5395a10c1200a31f> >   bstarray.h:700
 namespace f4m_140e17640 {
@@ -9070,38 +8957,6 @@ int BGSInventoryList_ForEach_2(List_140e17750* list, Visitor_140e17750* visitor)
     return result;
 }
 }   // namespace f4m_140e17750
-
-// @f4 0x140e17a20
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_9b0fc83f6d5442ed4392e4d449b52538> >   bstarray.h:712
-namespace f4m_140e17960 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_9(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140e17960
 
 // @f4 0x140e17aa0
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_a16fca6a6410193e689a996a95c7f097> >   bstarray.h:712
@@ -9747,76 +9602,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach(FindEquippedExtraFunctor&) const;
 }   // namespace f4m_140e17f80
-
-// @f4 0x140e18090
-// MagicTarget::ForEachActiveEffect<`anonymous namespace'::CanCastWornEnchantmentVisitor>   magictarget.h:258
-namespace f4m_140e180a0 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_3(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_3(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140e180a0
-
-// @f4 0x140e180d0
-// MagicTarget::ForEachActiveEffect<`anonymous namespace'::CheckSummonedActorEffect>   magictarget.h:258
-namespace f4m_140e180e0 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_4(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_2(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_4(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140e180e0
 
 // @f4 0x140e18110
 // BGSEquipSlot::ForEachBaseSlot<<lambda_c73d6c7184ad49459d339ab01cc654c0>,<lambda_1431b9755f3a271a4c4288904090348f> >   bgsequipslot.h:126
@@ -12345,110 +12130,6 @@ void init_Identity()
     transform.zRow.xy.packed = 0;
 }
 }   // namespace f4m_142aa7210
-
-// @f4 0x142aa7280
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142aa7290 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142aa7290
-
-// @f4 0x142aa7290
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_142aa72a0 {
-void BSAttachTechniques_destroy_AttachTechniqueM();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void BSAttachTechniques_init_AttachTechniqueM()
-{
-    atexit_f(BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_142aa72a0
-
-// @f4 0x142aa72f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aa7300 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa7300
-
-// @f4 0x142aa7330
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aa7340 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa7340
-
-// @f4 0x142aa7390
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aa73a0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ac71c4;
-extern float DAT_145ac71c8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ac71c4 = fBS2HkScaleSC_f;
-	DAT_145ac71c8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aa73a0
-
-// @f4 0x142aa73c0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aa73d0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ac71b4;
-extern float DAT_145ac71b8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ac71b4 = fHk2BSScaleSC;
-	DAT_145ac71b8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa73d0
-
-// @f4 0x142bdee00
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bdee10 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bdee10
-
-// @f4 0x142bdee10
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142bdee20 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1437946f8;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM() { BSTScatterTableBase_dtor(&DAT_1437946f8); }
-}   // namespace f4m_142bdee20
 
 // @f4 0x142bdee20
 // `SoulsTrapped::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''

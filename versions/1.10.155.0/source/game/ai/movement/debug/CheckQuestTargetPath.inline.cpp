@@ -1,15 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CheckQuestTargetPath.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
-#include "bscore/bstevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathingcell.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
 #endif
 
 #ifdef BETAVERSION
@@ -17,7 +26,6 @@ template unsigned int BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerInt
 template void BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<PathingDoor *>(unsigned int, unsigned int, PathingDoor *);
 template BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
-template BSTEventSink<TESActivateEvent>::~BSTEventSink();
 template BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);

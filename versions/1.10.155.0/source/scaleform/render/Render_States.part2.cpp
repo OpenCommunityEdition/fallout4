@@ -116,30 +116,6 @@ CombatInventoryItem* CombatInventoryItem::StateData_Interface_Value_ctor()
 }
 }   // namespace f4m_142326300
 
-// @f4 0x142326320
-// Scaleform::Render::State::State   render_statebag.h:206
-namespace f4m_142326330 {
-struct FUN_142326330_Struct {
-    void* unk00;
-    void* unk08;
-};
-
-extern "C" FUN_142326330_Struct* Render_State_ctor(FUN_142326330_Struct* self, void* a2, void* a3)
-{
-    void* r10 = a3;
-    void* r9 = a2;
-    self->unk00 = a2;
-    self->unk08 = a3;
-    if (a2 != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(a2);
-        typedef void (*VFunc)(void*, void*, void*);
-        VFunc func = reinterpret_cast<VFunc>(vtable[1]);
-        func(r9, r10, nullptr);
-    }
-    return self;
-}
-}   // namespace f4m_142326330
-
 // @f4 0x1423263c0
 // Scaleform::Render::MaskNodeState::Interface::`scalar deleting destructor'
 namespace f4m_1423263d0 {
@@ -241,72 +217,6 @@ void StateData_Interface_Value_AddRef()
 {
 }
 }   // namespace f4m_1423264c0
-
-// @f4 0x1423264c0
-// Scaleform::Render::FilterState::GetFilter   render_states.cpp:123
-namespace f4m_1423264d0 {
-class PinnedArrayAllocator;
-void Render_FilterSet_GetFilter(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void Render_FilterState_GetFilter();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* allocator;
-};
-
-void PinnedArrayAllocatorFunctor::Render_FilterState_GetFilter()
-{
-    Render_FilterSet_GetFilter(allocator);
-}
-}   // namespace f4m_1423264d0
-
-// @f4 0x1423264d0
-// Scaleform::Render::FilterState::GetFilterCount   render_states.cpp:118
-namespace f4m_1423264e0 {
-uint32_t Render_FilterSet_GetFilterCount(void* object);
-
-// Reasoned: Render_FilterSet_GetFilterCount of the object at 0x08, widened.
-struct FUN_1423264e0_Owner
-{
-    uint64_t Render_FilterState_GetFilterCount() const;
-
-    uint64_t unk00;
-    void*    object; // 0x08
-};
-
-uint64_t FUN_1423264e0_Owner::Render_FilterState_GetFilterCount() const
-{
-    return Render_FilterSet_GetFilterCount(object);
-}
-}   // namespace f4m_1423264e0
-
-// @f4 0x1423264f0
-// Scaleform::Render::FilterState::GetFilters   render_states.cpp:113
-namespace f4m_142326500 {
-// Stand-in for the object whose pointer field at offset 8 this accessor returns.
-struct Unk142326500 {
-    void* unk00;
-    void* unk08;
-};
-
-// Returns the pointer stored at offset 8 of the object.
-void* Render_FilterState_GetFilters(Unk142326500* obj) {
-    return obj->unk08;
-}
-}   // namespace f4m_142326500
-
-// @f4 0x142326500
-// Scaleform::Render::StateData::InitDefaultStates_ForceLink   render_states.cpp:27
-namespace f4m_142326510 {
-// Does nothing (an empty override or callback).
-void Render_StateData_InitDefaultStates_ForceLink()
-{
-}
-}   // namespace f4m_142326510
 
 // @f4 0x142326510
 // Scaleform::Render::BlendState::IsTargetAllocationNeededForBlendMode   render_states.cpp:36

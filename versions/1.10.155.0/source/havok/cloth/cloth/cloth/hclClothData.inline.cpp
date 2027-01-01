@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hclClothInstance;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"

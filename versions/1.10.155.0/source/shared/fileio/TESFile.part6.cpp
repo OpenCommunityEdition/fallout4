@@ -62,36 +62,6 @@ ResourceHandle* InitializeResourceHandle(ResourceHandle* handle, uint32_t resour
 }
 }   // namespace f4m_14012d650
 
-// @f4 0x14012d6c0
-// TESPageCache::~TESPageCache   tesfile.cpp:4368
-namespace f4m_14012d6d0 {
-extern "C" void BSFile_PageCache_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-extern "C" void* DAT_1458d3360;
-
-struct Cls_14012d6d0 {
-    volatile long refCount;
-};
-
-extern "C" void TESPageCache_dtor(Cls_14012d6d0** self)
-{
-    Cls_14012d6d0* obj = *self;
-    if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            BSFile_PageCache_dtor(obj);
-            if (DAT_1438cce00 != 2U) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, obj, false);
-        }
-    }
-    DAT_1458d3360 = nullptr;
-}
-}   // namespace f4m_14012d6d0
-
 // @f4 0x14012df70
 // TESFile::CreateTES   tesfile.cpp:413
 namespace f4m_14012df80 {
@@ -312,36 +282,6 @@ bool PluginFile::TESFile_CreateTES(const char* name, char* folder, uint32_t mode
     return true;
 }
 }   // namespace f4m_14012df80
-
-// @f4 0x14012e460
-// TESFile::OpenTES   tesfile.cpp:551
-namespace f4m_14012e470 {
-struct Object;
-
-struct Member70_Object
-{
-	char data[0x104];
-};
-
-struct Member174_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x70];
-	Member70_Object k70;
-	Member174_Object k174;
-};
-
-void TESFile_OpenTES(Object*, void*, void*, unsigned int, unsigned char);
-
-void TESFile_OpenTES_2(Object* apThis, unsigned int auiArg1, unsigned char auiArg2)
-{
-	TESFile_OpenTES(apThis, &apThis->k174, &apThis->k70, (unsigned int)auiArg1, (unsigned char)((unsigned char)auiArg2));
-}
-}   // namespace f4m_14012e470
 
 // @f4 0x14012ed50
 // TESFile::IsOpen   tesfile.cpp:546
@@ -699,16 +639,6 @@ void *GetEmbeddedReferenceListValue(const void *owner, uint32_t index) {
 }
 }   // namespace f4m_14012f9b0
 
-// @f4 0x14012f9e0
-// TESFile::GetIndexCount   tesfile.cpp:1444
-namespace f4m_14012f9f0 {
-uint32_t TESFile_GetIndexCount(const void* record)
-{
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const uint32_t*>(data + 0x358);
-}
-}   // namespace f4m_14012f9f0
-
 // @f4 0x14012f9f0
 // TESFile::GetFileIndex   tesfile.cpp:1451
 namespace f4m_14012fa00 {
@@ -749,14 +679,6 @@ uint32_t TableObj::TESFile_GetFileIndex(const void* target) {
     return 0;
 }
 }   // namespace f4m_14012fa00
-
-// @f4 0x14012fa30
-// TESFile::ClearMasters   tesfile.cpp:1473
-namespace f4m_14012fa40 {
-extern "C" void TESFile_ClearMasterLists(void* self);
-// src: PC_PDB_2019 0x14012fa40
-void TESFile_ClearMasters(void* self) { TESFile_ClearMasterLists(self); }
-}   // namespace f4m_14012fa40
 
 // @f4 0x1401301b0
 // TESFile::DependsOnMaster   tesfile.cpp:1609
@@ -1007,17 +929,6 @@ bool TESFile::SetDependenciesChecked()
 }
 }   // namespace f4m_140130380
 
-// @f4 0x1401304c0
-// TESFile::GetCompileIndex   tesfile.cpp:2915
-namespace f4m_1401304d0 {
-// movzx eax, byte ptr [rcx + 0x370]. // src: reasoned name
-
-unsigned char TESFile_GetCompileIndex(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x370);
-}
-}   // namespace f4m_1401304d0
-
 // @f4 0x1401304d0
 // TESFile::SetCompileIndex   tesfile.cpp:2897
 namespace f4m_1401304e0 {
@@ -1036,43 +947,6 @@ void TESFile_SetCompileIndex(uint64_t argument1,uint8_t argument2)
   return;
 }
 }   // namespace f4m_1401304e0
-
-// @f4 0x140130520
-// TESFile::ClearCompileIndex   tesfile.cpp:2910
-namespace f4m_140130530 {
-struct Object_140130530
-{
-    void TESFile_ClearCompileIndex();
-
-    uint8_t unk00[0x370];
-    uint8_t value; // 0x370
-};
-
-// Sets the field at 0x370 to 0xff.
-void Object_140130530::TESFile_ClearCompileIndex()
-{
-    value = 0xff;
-}
-}   // namespace f4m_140130530
-
-// @f4 0x140130530
-// TESFile::IsCompiledFile   tesfile.cpp:2927
-namespace f4m_140130540 {
-bool TESFile_IsCompiledFile(const void* self)
-{
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x370) != 0xffu;
-}
-}   // namespace f4m_140130540
-
-// @f4 0x140130550
-// TESFile::CheckValidIDForSmallFile   tesfile.cpp:2934
-namespace f4m_140130560 {
-// True when none of bits 12 to 23 of the value is set.
-bool TESFile_CheckValidIDForSmallFile(unsigned int a_value)
-{
-	return (a_value & 0xFFF000) == 0;
-}
-}   // namespace f4m_140130560
 
 // @f4 0x1401306b0
 // TESFile::StartGroup   tesfile.cpp:3191
@@ -1658,34 +1532,6 @@ bool File::TESFile_FindForm(Form* form) {
 }
 }   // namespace f4m_140130a20
 
-// @f4 0x140130b80
-// TESFile::NextGroup   tesfile.cpp:3357
-namespace f4m_140130b90 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x29c];
-	unsigned int u29c;
-	unsigned int u2a0;
-};
-
-extern unsigned int DAT_1436d6810;
-unsigned char TESFile_GetNextForm();
-
-unsigned char TESFile_NextGroup(Object* apThis)
-{
-	if (apThis->u29c == DAT_1436d6810)
-	{
-	apThis->u2a0 = apThis->u2a0 + 0xffffffe8;
-	apThis->u29c = 0;
-	return TESFile_GetNextForm();
-
-	}
-	return 0;
-}
-}   // namespace f4m_140130b90
-
 // @f4 0x140130dc0
 // TESFile::CloseAllOpenGroups   tesfile.cpp:3440
 namespace f4m_140130dd0 {
@@ -2061,24 +1907,6 @@ bool __fastcall TESFile_GetNextForm(TESFile *tesFile)
 }
 }   // namespace f4m_140131110
 
-// @f4 0x140131250
-// TESFile::GetTESFormNoRet   tesfile.cpp:2132
-namespace f4m_140131260 {
-extern bool TESFile_ReadFormHeader(void *object);
-extern void TESFile_ReadChunkHeader(void *object);
-
-// src: reasoned preparation of an unresolved reference handle.
-void PrepareMissingReferenceHandle(void *object) {
-  uint8_t *data = static_cast<uint8_t *>(object);
-  if (!*reinterpret_cast<const uint32_t *>(data + 0x29C) &&
-      TESFile_ReadFormHeader(object)) {
-    *reinterpret_cast<uint32_t *>(data + 0x2B4) = 0;
-    *reinterpret_cast<uint32_t *>(data + 0x2B8) = 0;
-    TESFile_ReadChunkHeader(object);
-  }
-}
-}   // namespace f4m_140131260
-
 // @f4 0x140131290
 // TESFile::GetTESForm   tesfile.cpp:2145
 namespace f4m_1401312a0 {
@@ -2099,17 +1927,6 @@ void *ResolvePreparedReferenceHandle(void *object) {
   return TESForm_GetFormTypeFromFormString(*reinterpret_cast<const uint32_t *>(data + 0x29C));
 }
 }   // namespace f4m_1401312a0
-
-// @f4 0x140131300
-// TESFile::GetOffsetChunk   tesfile.cpp:2075
-namespace f4m_140131310 {
-// Returns the sum of two counters plus a fixed offset. // src: reasoned name
-
-int SumCounters(void* self)
-{
-    return *(int*)((char*)self + 0x2c0) + 0x18 + *(int*)((char*)self + 0x2c4);
-}
-}   // namespace f4m_140131310
 
 // @f4 0x140131320
 // TESFile::SetOffset   tesfile.cpp:2025
@@ -2358,45 +2175,6 @@ bool TESFile_1401314a0::TESFile_SetOffsetChunk(unsigned int newoffset)
 }
 }   // namespace f4m_1401314a0
 
-// @f4 0x140131590
-// TESFile::GetFormAtOffset   tesfile.cpp:2165
-namespace f4m_1401315a0 {
-extern unsigned int NiFile_ms_iSeekSet;
-
-// Object reached through the handler pointer; only the virtual slot at offset 0x38 is used here.
-struct VisitHandler {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38(unsigned long long id, unsigned int flags);
-};
-
-struct VisitState {
-    char unk00[0x50];
-    VisitHandler* handler;
-    char unk58[0x244];
-    unsigned int entryIndex;
-
-    unsigned int TESFile_GetFormAtOffset(unsigned int id);
-};
-
-bool TESFile_ReadFormHeader(VisitState* state);
-unsigned int TESForm_GetFormTypeFromFormString(unsigned int index);
-
-unsigned int VisitState::TESFile_GetFormAtOffset(unsigned int id)
-{
-    this->handler->unk38(id, NiFile_ms_iSeekSet);
-    if (!TESFile_ReadFormHeader(this)) {
-        return 0;
-    }
-    return TESForm_GetFormTypeFromFormString(this->entryIndex);
-}
-}   // namespace f4m_1401315a0
-
 // @f4 0x1401315e0
 // TESFile::CopyCurrentFormToBuffer   tesfile.cpp:2180
 namespace f4m_1401315f0 {
@@ -2540,35 +2318,6 @@ unsigned int TESFile::CopyCurrentFormToBuffer(void* apBuffer, unsigned int aiBuf
     return uiSize;
 }
 }   // namespace f4m_1401315f0
-
-// @f4 0x1401316d0
-// TESFile::GetTESChunk   tesfile.cpp:2215
-namespace f4m_1401316e0 {
-struct PluginFile;
-bool TESFile_ReadChunkHeader(PluginFile* file);
-
-struct ChunkHeader
-{
-    uint32_t tag;
-    uint32_t length;
-};
-
-struct PluginFile
-{
-    uint8_t fileState[0x2b4];
-    ChunkHeader currentChunk;
-
-    uint32_t TESFile_GetTESChunk();
-};
-
-uint32_t PluginFile::TESFile_GetTESChunk()
-{
-    if (currentChunk.tag == 0 && !TESFile_ReadChunkHeader(this))
-        return 0;
-
-    return currentChunk.tag;
-}
-}   // namespace f4m_1401316e0
 
 // @f4 0x140131720
 // TESFile::NextChunk   tesfile.cpp:2231
@@ -2802,17 +2551,6 @@ bool TESFile::GetChunkData(void* chunkData, uint32_t maxSize)
     return true;
 }
 }   // namespace f4m_1401317f0
-
-// @f4 0x140131a40
-// TESFile::GetChunkData   tesfile.cpp:2271
-namespace f4m_140131a50 {
-void TESFile_GetChunkData(void*, void*, int);
-
-void TESFile_GetChunkData_2(void* apArg1, void* apArg2)
-{
-    TESFile_GetChunkData(apArg1, apArg2, 0);
-}
-}   // namespace f4m_140131a50
 
 // @f4 0x140131ad0
 // TESFile::SetFilename   tesfile.cpp:1836
@@ -3391,139 +3129,6 @@ uint64_t TESFile_CloseForm(uint32_t *argument1)
 }
 }   // namespace f4m_140131ea0
 
-// @f4 0x140131f40
-// TESFile::GetMaster   tesfile.cpp:1697
-namespace f4m_140131f50 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt334By1(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[205]) & 0x1;
-}
-}   // namespace f4m_140131f50
-
-// @f4 0x140131f50
-// TESFile::SetSmallFile   tesfile.cpp:1717
-namespace f4m_140131f60 {
-// TESFile_SetSmallFile: sets or clears flag 0x200 of the flags at +0x334.
-// src: reasoned (name unknown)
-struct Object_140131f60 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint32_t unk330;  // 330
-    uint32_t flags;  // 334
-
-    void TESFile_SetSmallFile(bool a_set);
-};
-
-void Object_140131f60::TESFile_SetSmallFile(bool a_set)
-{
-    if (a_set) {
-        flags |= 0x200;
-    } else {
-        flags &= ~0x200u;
-    }
-}
-}   // namespace f4m_140131f60
-
 // @f4 0x140131f70
 // TESFile::GetSmallFile   tesfile.cpp:1711
 namespace f4m_140131f80 {
@@ -3562,19 +3167,6 @@ extern "C" void TESFile_AdjustFormIDFileIndex(const uint8_t* self, uint32_t* out
 }
 }   // namespace f4m_140131fa0
 
-// @f4 0x140131fd0
-// TESFile::SetOptimizedFile   tesfile.cpp:1752
-namespace f4m_140131fe0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt334Mask10(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[205] |= 0x10;
-    } else {
-        fields[205] &= ~0x10;
-    }
-}
-}   // namespace f4m_140131fe0
-
 // @f4 0x140131ff0
 // TESFile::GetOptimizedFile   tesfile.cpp:1744
 namespace f4m_140132000 {
@@ -3591,27 +3183,6 @@ bool TESFile_GetOptimizedFile(const Flags* apThis)
 }
 }   // namespace f4m_140132000
 
-// @f4 0x140132010
-// TESFile::SetChecked   tesfile.cpp:1766
-namespace f4m_140132020 {
-// TESFile: plugin file state. Only the members needed here are named; the rest of the object is padding.
-// src: PDB 1.10.155
-struct TESFile
-{
-    char pad[0x334];
-    unsigned int m_Flags; // src: PDB 1.10.155
-    void SetChecked(bool abChecked);
-};
-
-void TESFile::SetChecked(bool abChecked)
-{
-    if (abChecked)
-        m_Flags |= 4u;
-    else
-        m_Flags &= 0xFFFFFFF3u;
-}
-}   // namespace f4m_140132020
-
 // @f4 0x140132030
 // TESFile::GetChecked   tesfile.cpp:1761
 namespace f4m_140132040 {
@@ -3623,19 +3194,6 @@ uint32_t TESFile_GetChecked(const void* file)
     return (flags >> checkedBit) & 1u;
 }
 }   // namespace f4m_140132040
-
-// @f4 0x140132050
-// TESFile::SetAltered   tesfile.cpp:1795
-namespace f4m_140132060 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt334Mask2(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[205] |= 0x2;
-    } else {
-        fields[205] &= ~0x2;
-    }
-}
-}   // namespace f4m_140132060
 
 // @f4 0x140132070
 // TESFile::GetAltered   tesfile.cpp:1787
@@ -3653,19 +3211,6 @@ bool TESFile_GetAltered(const Flags* apThis)
 }
 }   // namespace f4m_140132080
 
-// @f4 0x140132090
-// TESFile::SetActive   tesfile.cpp:1811
-namespace f4m_1401320a0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt334Mask8(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[205] |= 0x8;
-    } else {
-        fields[205] &= ~0x8;
-    }
-}
-}   // namespace f4m_1401320a0
-
 // @f4 0x1401320b0
 // TESFile::GetActive   tesfile.cpp:1803
 namespace f4m_1401320c0 {
@@ -3681,130 +3226,6 @@ bool TESFile_GetActive(const Flags* apThis)
 	return apThis->ucField;
 }
 }   // namespace f4m_1401320c0
-
-// @f4 0x1401320d0
-// TESFile::SetDelocalized   tesfile.cpp:1828
-namespace f4m_1401320e0 {
-// TESFile_SetDelocalized: sets or clears flag 0x80 of the flags at +0x334.
-// src: reasoned (name unknown)
-struct Object_1401320e0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint32_t unk330;  // 330
-    uint32_t flags;  // 334
-
-    void TESFile_SetDelocalized(bool a_set);
-};
-
-void Object_1401320e0::TESFile_SetDelocalized(bool a_set)
-{
-    if (a_set) {
-        flags |= 0x80;
-    } else {
-        flags &= ~0x80u;
-    }
-}
-}   // namespace f4m_1401320e0
 
 // @f4 0x1401320f0
 // TESFile::QDelocalized   tesfile.cpp:1821
@@ -4014,24 +3435,6 @@ Node140132360* TESFile_GetThreadSafeParent(List140132360* list)
 }
 }   // namespace f4m_140132360
 
-// @f4 0x140132380
-// TESFile::CopyThreadSafeParentAuxBuffer   tesfile.cpp:3699
-namespace f4m_140132390 {
-// Does nothing (an empty override or callback).
-void TESFile_CopyThreadSafeParentAuxBuffer()
-{
-}
-}   // namespace f4m_140132390
-
-// @f4 0x140132390
-// TESFile::ClearAuxBuffer   tesfile.cpp:3709
-namespace f4m_1401323a0 {
-// Does nothing (an empty override or callback).
-void TESFile_ClearAuxBuffer()
-{
-}
-}   // namespace f4m_1401323a0
-
 // @f4 0x1401323a0
 // TESFile::SetFile   tesfile.cpp:3722
 namespace f4m_1401323b0 {
@@ -4197,26 +3600,6 @@ void TESFile_SetFile(OutputState* state, InputValue* input)
     }
 }
 }   // namespace f4m_1401323b0
-
-// @f4 0x140132480
-// TESFile::GetDecompressedBuffer   tesfile.cpp:3554
-namespace f4m_140132490 {
-extern "C" void TESFile_DecompressCurrentForm(void* self);
-
-struct FUN_140132490_Struct
-{
-    uint8_t unk00[0x398];
-    void* unk398;
-};
-
-extern "C" void* TESFile_GetDecompressedBuffer(FUN_140132490_Struct* self)
-{
-    if (self->unk398 == nullptr) {
-        TESFile_DecompressCurrentForm(self);
-    }
-    return self->unk398;
-}
-}   // namespace f4m_140132490
 
 // @f4 0x140132730
 // TESFile::ReadFormHeader   tesfile.cpp:2409
@@ -4707,29 +4090,6 @@ void TESFile::ChangeBufferSize(int aiNewSize)
 }
 }   // namespace f4m_140132e70
 
-// @f4 0x140132f30
-// TESFile::AddAuxBuffer   tesfile.cpp:3875
-namespace f4m_140132f40 {
-// Always true (a trivial override).
-bool TESFile_AddAuxBuffer()
-{
-    return true;
-}
-}   // namespace f4m_140132f40
-
-// @f4 0x140132f40
-// TESFile::SetTempIDOwner   tesfile.cpp:3894
-namespace f4m_140132f50 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt334Mask20(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[205] |= 0x20;
-    } else {
-        fields[205] &= ~0x20;
-    }
-}
-}   // namespace f4m_140132f50
-
 // @f4 0x140132f60
 // TESFile::GetTempIDOwner   tesfile.cpp:3904
 namespace f4m_140132f70 {
@@ -5099,47 +4459,6 @@ bool TESFile_GetTempIDCanLoadFromFile(uint32_t key, Object_1401332a0* object)
 }
 }   // namespace f4m_1401332a0
 
-// @f4 0x140133380
-// TESFile::GetFileForTempID   tesfile.cpp:4011
-namespace f4m_140133390 {
-// A linked entry: the next pointer, a 32-bit key, and a returned pointer.
-struct Node {
-    Node* next;
-    uint32_t id;
-    void* result;
-};
-
-struct VTableA {
-    void* unk00;
-    uint32_t (*getIndex)(void* mgr, uint32_t arg);
-    bool (*test)(void* mgr, uint32_t arg, uint32_t id);
-};
-
-struct Manager {
-    VTableA* vt;
-    void* unk08;
-    Node** table;
-};
-
-extern Manager* TESFile_pOwnedTempIDMap;
-
-void* TESFile_GetFileForTempID(uint32_t arg) {
-    Manager* mgr = TESFile_pOwnedTempIDMap;
-    if (mgr) {
-        uint32_t idx = mgr->vt->getIndex(mgr, arg);
-        Node* node = mgr->table[idx];
-        if (node) {
-            do {
-                if (mgr->vt->test(mgr, arg, node->id))
-                    return node->result;
-                node = node->next;
-            } while (node);
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140133390
-
 // @f4 0x1401336b0
 // <lambda_27b391692ea2c6699998f0b0216dfaec>::operator()   tesfile.cpp:3611
 namespace f4m_1401336c0 {
@@ -5194,92 +4513,6 @@ int lambda_27b39169(void* apArg1, void* apArg2)
     return 1;
 }
 }   // namespace f4m_140133720
-
-// @f4 0x140133780
-// `anonymous namespace'::scrapMalloc   tesfile.cpp:4158
-namespace f4m_140133790 {
-class MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-class ScrapHeap;
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
-
-// src: scrap heap allocation using the product of element count and element size.
-void* AllocateThreadScrapElements(void*, uint32_t count, size_t elementSize)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&DAT_1438cc980), count * elementSize, 8);
-}
-}   // namespace f4m_140133790
-
-// @f4 0x1401337e0
-// `anonymous namespace'::scrapFree   tesfile.cpp:4167
-namespace f4m_1401337f0 {
-class MemoryManager;
-class ScrapHeap;
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-void ScrapHeap_Deallocate(ScrapHeap* heap, void* allocation);
-
-// src: thread scrap heap lookup followed by deallocation through the returned heap.
-void FreeThreadScrapElements(void*, void* allocation)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    ScrapHeap_Deallocate(heap, allocation);
-}
-}   // namespace f4m_1401337f0
-
-// @f4 0x140133840
-// <lambda_d7ab8260f7384584a7090b03c4846f84>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140133850 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d7ab8260_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140133850
-
-// @f4 0x1401338d0
-// <lambda_d617919f3408adbea8c57c26dc1b183b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401338e0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_d617919f_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1401338e0
-
-// @f4 0x1401338f0
-// <lambda_d617919f3408adbea8c57c26dc1b183b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140133900 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d617919f(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140133900
 
 // @f4 0x140133cd0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,TESFile *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsign   bstscattertable.h:962
@@ -5414,24 +4647,6 @@ extern "C" int BSFileTimeToLocalSystemTime_f(SYSTEMTIME* result, const FILETIME*
     return FileTimeToSystemTime(&localTime, result);
 }
 }   // namespace f4m_140135490
-
-// @f4 0x140135d10
-// FileFinder::Locate   filefinder.h:118
-namespace f4m_140135d20 {
-uint64_t FileFinder_Exist(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
-
-extern uint64_t FileFinder_pFinder;
-
-uint64_t FileFinder_Locate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    const uint64_t value1 = FileFinder_pFinder;
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = FileFinder_Exist(value1, arg1, arg2, static_cast<uint32_t>(arg3), static_cast<uint32_t>(arg4));
-        return callResult1;
-    }
-    return static_cast<uint64_t>(0);
-}
-}   // namespace f4m_140135d20
 
 // @f4 0x140136160
 // BSSimpleList<char *>::Remove   bssimplelist.inl:125
@@ -5749,17 +4964,6 @@ void ourRealloc_f(void* object, void* object2)
 }
 }   // namespace f4m_140137230
 
-// @f4 0x1429aa520
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429aa530 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429aa530
-
 // @f4 0x1429aa530
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_1429aa540 {
@@ -5792,16 +4996,6 @@ void* init_TransientFormTypeMap(void) {
     return atexit_f(&destroy_TransientFormTypeMap);
 }
 }   // namespace f4m_1429aa560
-
-// @f4 0x142b56fa0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b56fb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b56fb0
 
 // @f4 0x142b56fb0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

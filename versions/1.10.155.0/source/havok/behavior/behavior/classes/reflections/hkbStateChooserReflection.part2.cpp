@@ -103,15 +103,6 @@ void* hkbStateChooserWrapper_dtor(Object* apArg1)
 }
 }   // namespace f4m_141ddf920
 
-// @f4 0x141ddfaf0
-// hkbStateChooserWrapper::canSelect   hkbstatechooser.h:62
-namespace f4m_141ddfb00 {
-enum hkbNodeType { StateChooserNode = 8 };
-class hkbStateChooserWrapper { public: virtual bool canSelect(hkbNodeType nodeType); };
-// src: PC_PDB_2019 0x141ddfb00
-bool hkbStateChooserWrapper::canSelect(hkbNodeType nodeType) { return nodeType == StateChooserNode; }
-}   // namespace f4m_141ddfb00
-
 // @f4 0x141ddfb00
 // hkbStateChooserWrapper::selectCustomId   hkbstatechooser.h:72
 namespace f4m_141ddfb10 {

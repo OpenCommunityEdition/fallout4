@@ -4,34 +4,6 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 
-// @f4 0x141c31360
-// NiBlendBoolInterpolator::CopyMembers   niblendboolinterpolator.cpp:159
-namespace f4m_141c31370 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x48];
-	unsigned char u48;
-};
-
-struct Arg1
-{
-	char pad00[0x48];
-	unsigned char u48;
-};
-
-void NiBlendInterpolator_CopyMembers();
-
-void NiBlendBoolInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiBlendInterpolator_CopyMembers();
-	unsigned char v0 = apThis->u48;
-	apArg1->u48 = (unsigned char)v0;
-}
-}   // namespace f4m_141c31370
-
 // @f4 0x141c31450
 // NiBlendBoolInterpolator::IsEqual   niblendboolinterpolator.cpp:196
 namespace f4m_141c31460 {
@@ -225,74 +197,6 @@ NiObject* NiBlendBoolInterpolator::CreateObject()
     return new NiBlendBoolInterpolator;
 }
 }   // namespace f4m_141c314a0
-
-// @f4 0x141c31690
-// NiBlendBoolInterpolator::InterpolatorIsCorrectType   niblendboolinterpolator.cpp:43
-namespace f4m_141c316a0 {
-// NiBlendBoolInterpolator_InterpolatorIsCorrectType: calls virtual function 46 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class Inner_141c316a0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();  // 170
-};
-
-struct Object_141c316a0 {
-    uint64_t unk00;  // 00
-
-    void NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object);
-};
-
-void Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object)
-{
-    a_object->Unk2E();
-}
-}   // namespace f4m_141c316a0
 
 // @f4 0x142af1490
 // `dynamic initializer for 'NiBlendBoolInterpolator::ms_RTTI''   niblendboolinterpolator.cpp:21

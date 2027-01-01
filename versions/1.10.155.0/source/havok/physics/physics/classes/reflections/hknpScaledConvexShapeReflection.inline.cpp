@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpScaledConvexShape;
 
+#include "havok/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
 

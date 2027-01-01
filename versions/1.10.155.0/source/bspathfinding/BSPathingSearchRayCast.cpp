@@ -1,3 +1,6 @@
+#include "bspathfinding/bsfastnavmeshhandles.h"
+#include "bspathfinding/bsfastnavmeshlocation.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bspathingsearchraycast.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
@@ -15,3 +18,9 @@ void BSPathingSearchRayCast::DetachChild(NiPointer<NiAVObject> &spChild) {
 }
 
 void BSPathingSearchRayCast::DrawLine(const NiPoint3 &aStart, const NiPoint3 &aGoal, const NiColorA &aColor) {}
+
+void BSPathingSearchRayCast::DrawEdge(const BSFastNavmeshEdgeLocation &aEdge) {
+    NiPoint3 kPoint3;
+    NiPoint3 kPoint32;
+    aEdge.pNavMesh->GetEdgeVertices(aEdge.usTriangle, aEdge.iEdgeIndex, &kPoint3, &kPoint32);
+}

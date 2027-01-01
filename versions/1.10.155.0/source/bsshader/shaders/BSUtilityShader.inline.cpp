@@ -4,7 +4,9 @@ class __declspec(dllexport) BSShadowParabolicLight;
 class __declspec(dllexport) BSShaderAccumulator;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadowparaboliclight.h"
 

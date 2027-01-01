@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkpWrappedConstraintData;
 
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/constraint/data/wrapper/hkpwrappedconstraintdata.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"

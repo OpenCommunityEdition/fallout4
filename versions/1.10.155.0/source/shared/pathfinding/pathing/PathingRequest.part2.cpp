@@ -6,56 +6,6 @@
 #include <windows.h>
 #include <cstdint>
 
-// @f4 0x14077b560
-// PathingRequest::PathingRequest   pathingrequest.cpp:27
-namespace f4m_14077b570 {
-extern char DAT_142cffe88;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void BSPathingRequest_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* PathingRequest_ctor(VtableObject* object)
-{
-    BSPathingRequest_ctor(object);
-    object->vtable = &DAT_142cffe88;
-    return object;
-}
-}   // namespace f4m_14077b570
-
-// @f4 0x14077b590
-// PathingRequest::~PathingRequest   pathingrequest.cpp:33
-namespace f4m_14077b5a0 {
-struct DispatchObject14077b5a0 { const void* dispatch; };
-extern const char DAT_142cffe88[];
-void BSPathingRequest_dtor(DispatchObject14077b5a0* self);
-
-void PathingRequest_dtor(DispatchObject14077b5a0* self)
-{
-    self->dispatch = DAT_142cffe88;
-    BSPathingRequest_dtor(self);
-}
-}   // namespace f4m_14077b5a0
-
-// @f4 0x14077b5b0
-// PathingRequest::PathingRequest   pathingrequest.cpp:39
-namespace f4m_14077b5c0 {
-extern "C" void BSPathingRequest_ctor(void* self);
-extern "C" void BSPathingRequest_CopyTo(void* self, void* arg);
-extern "C" void* DAT_142cffe88;
-
-extern "C" void* PathingRequest_ctor_2(void* self, void* arg)
-{
-    BSPathingRequest_ctor(self);
-    *(void**)self = &DAT_142cffe88;
-    BSPathingRequest_CopyTo(arg, self);
-    return self;
-}
-}   // namespace f4m_14077b5c0
-
 // @f4 0x14077b5f0
 // PathingRequest::GetType   pathingrequest.cpp:47
 namespace f4m_14077b600 {
@@ -87,61 +37,6 @@ int PathingRequest_GetClassType()
     return icrc;
 }
 }   // namespace f4m_14077b640
-
-// @f4 0x14077b670
-// PathingRequest::Write   pathingrequest.cpp:65
-namespace f4m_14077b680 {
-void BSPathingRequest_Write();
-
-void PathingRequest_Write(void)
-{
-    BSPathingRequest_Write();
-    return;
-}
-}   // namespace f4m_14077b680
-
-// @f4 0x14077b680
-// PathingRequest::Read   pathingrequest.cpp:73
-namespace f4m_14077b690 {
-void BSPathingRequest_Read();
-
-void PathingRequest_Read(void)
-{
-    BSPathingRequest_Read();
-    return;
-}
-}   // namespace f4m_14077b690
-
-// @f4 0x14077b980
-// PathingRequest::`scalar deleting destructor'
-namespace f4m_14077b990 {
-struct PathingRequest
-{
-    const void* const* vtable;
-};
-
-struct MemoryManager;
-extern const void* const DAT_142cffe88[];
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSPathingRequest_dtor(PathingRequest* request);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-PathingRequest* PathingRequest_scalar_deleting_destructor(PathingRequest* request, uint32_t deletionFlags)
-{
-    request->vtable = DAT_142cffe88;
-    BSPathingRequest_dtor(request);
-    if (deletionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, request, false);
-    }
-    return request;
-}
-}   // namespace f4m_14077b990
 
 // @f4 0x14077b9e0
 // BSTDerivedCreator<PathingRequest,BSPathingRequest>::Create   bstcreatefactory.h:110

@@ -7,54 +7,6 @@
 #include "BSTArray.h"
 #include <type_traits>
 
-// @f4 0x1424f5f20
-// MovementMessageFreezeDirection::MovementMessageFreezeDirection   movementmessageanimationgraphcontrol.cpp:39
-namespace f4m_1424f5f30 {
-// src: RTTI (MovementMessageFreezeDirection derives from MovementMessage; the word at +08 is a reference count)
-struct BSIntrusiveRefCounted
-{
-    uint32_t refCount;   // 08
-
-    BSIntrusiveRefCounted() : refCount(0) {}
-};
-
-// src: RTTI
-class MovementMessage : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~MovementMessage();
-};
-
-// src: RTTI
-class MovementMessageFreezeDirection : public MovementMessage
-{
-public:
-    MovementMessageFreezeDirection(uint32_t direction, float duration);
-
-    uint32_t direction;   // 10
-    float duration;       // 14
-};
-
-MovementMessageFreezeDirection::MovementMessageFreezeDirection(uint32_t direction, float duration)
-    : direction(direction), duration(duration)
-{
-}
-}   // namespace f4m_1424f5f30
-
-// @f4 0x1424f5f50
-// MovementMessageFreezeDirection::~MovementMessageFreezeDirection   movementmessageanimationgraphcontrol.cpp:45
-namespace f4m_1424f5f60 {
-struct DispatchObject1424f5f60 { const void* dispatch; };
-extern const char DAT_14302f468[];
-void MovementMessage_dtor(DispatchObject1424f5f60* self);
-
-void MovementMessageFreezeDirection_dtor(DispatchObject1424f5f60* self)
-{
-    self->dispatch = DAT_14302f468;
-    MovementMessage_dtor(self);
-}
-}   // namespace f4m_1424f5f60
-
 // @f4 0x1424f5f70
 // MovementMessageFreezeDirection::GetType   movementmessageanimationgraphcontrol.cpp:52
 namespace f4m_1424f5f80 {
@@ -144,40 +96,6 @@ uint64_t MovementMessageFreezeDirection_Read(uint64_t arg1, uint64_t arg2)
     return callResult671;
 }
 }   // namespace f4m_1424f6040
-
-// @f4 0x1424f6380
-// MovementMessageFreezeDirection::`scalar deleting destructor'
-namespace f4m_1424f6390 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void MovementMessage_dtor(void* object);
-
-// src: RTTI (MovementMessageFreezeDirection, vtable slot 0 is its scalar deleting destructor)
-class MovementMessageFreezeDirection
-{
-public:
-	virtual ~MovementMessageFreezeDirection() { MovementMessage_dtor(this); }
-
-	void* MovementMessageFreezeDirection_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* MovementMessageFreezeDirection::MovementMessageFreezeDirection_scalar_deleting_destructor(unsigned int flags)
-{
-	this->MovementMessageFreezeDirection::~MovementMessageFreezeDirection();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1424f6390
 
 // @f4 0x1424f63e0
 // BSTDerivedCreator<MovementMessageFreezeDirection,MovementMessage>::Create   bstcreatefactory.h:110

@@ -217,72 +217,6 @@ uint32_t* VelocityObstacle_Polygon_ctor_2(uint32_t* target, const uint32_t* sour
 }
 }   // namespace f4m_1425633e0
 
-// @f4 0x142563420
-// VelocityObstacle::Polygon::operator=   velocityobstacle.cpp:92
-namespace f4m_142563430 {
-struct Arg1;
-struct Object;
-
-struct Member18_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	Member18_Arg1 k18;
-};
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	Member18_Object k18;
-};
-
-void BSTArray_CopyTo(void*, void*, Arg1*);
-
-Object* VelocityObstacle_Polygon_op_assign(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
-	BSTArray_CopyTo(&apArg1->k18, &apThis->k18, apArg1);
-	return apThis;
-}
-}   // namespace f4m_142563430
-
-// @f4 0x142563630
-// VelocityObstacle::Polygon::CheckRay   velocityobstacle.cpp:165
-namespace f4m_142563640 {
-void VelocityObstacle_Polygon_CheckRay(void* object, void* first, void* second, bool flag, void* scratch);
-
-// Calls VelocityObstacle_Polygon_CheckRay with the flag set and a scratch buffer on the stack.
-void VelocityObstacle_Polygon_CheckRay_2(void* object, void* first, void* second)
-{
-    char scratch[0x20];
-    VelocityObstacle_Polygon_CheckRay(object, first, second, true, scratch);
-}
-}   // namespace f4m_142563640
-
 // @f4 0x1425638e0
 // VelocityObstacle::Polygon::Write   velocityobstacle.cpp:262
 namespace f4m_1425638f0 {
@@ -464,68 +398,6 @@ void VelocityObstacle::Polygon::CreateDebugGeometry(BSGeometryConstructor& arCon
 	}
 }
 }   // namespace f4m_142563af0
-
-// @f4 0x142563b90
-// VelocityObstacle::ObstacleMovingSphere::ObstacleMovingSphere   velocityobstacle.cpp:299
-namespace f4m_142563ba0 {
-// Returns its argument unchanged.
-void* VelocityObstacle_ObstacleMovingSphere_ctor(void* object)
-{
-    return object;
-}
-}   // namespace f4m_142563ba0
-
-// @f4 0x142563ba0
-// VelocityObstacle::ObstacleMovingSphere::~ObstacleMovingSphere   velocityobstacle.cpp:305
-namespace f4m_142563bb0 {
-// Does nothing (an empty override or callback).
-void VelocityObstacle_ObstacleMovingSphere_dtor()
-{
-}
-}   // namespace f4m_142563bb0
-
-// @f4 0x142563d20
-// VelocityObstacle::ObstacleMovingSphere::CreateDebugGeometry   velocityobstacle.cpp:375
-namespace f4m_142563d30 {
-struct Object;
-struct Localm18;
-
-struct Object
-{
-	float f0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
-	float f18;
-};
-
-struct Localm18
-{
-	float f0;
-	float f4;
-	float f8;
-	char pad0c[0x4];
-};
-
-extern char NiMatrix3_IDENTITY[];
-void BSGeometryConstructor_AddCircle(unsigned __int64, float, void*, unsigned __int64, void*);
-
-void VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	Localm18 kLocalm18;
-	BSGeometryConstructor_AddCircle(auiArg1, apThis->fc, apThis, auiArg2, NiMatrix3_IDENTITY);
-	float v0 = apThis->f14 + apThis->f4;
-	kLocalm18.f0 = apThis->f10 + apThis->f0;
-	float v1 = apThis->f18;
-	kLocalm18.f4 = v0;
-	float v2 = v1 + apThis->f8;
-	float v3 = apThis->fc;
-	kLocalm18.f8 = v2;
-	BSGeometryConstructor_AddCircle(auiArg1, v3, &kLocalm18, auiArg2, NiMatrix3_IDENTITY);
-}
-}   // namespace f4m_142563d30
 
 // @f4 0x142563e10
 // VelocityObstacle::ObstaclePolygon::ObstaclePolygon   velocityobstacle.cpp:393
@@ -871,58 +743,6 @@ void VelocityObstacle_ObstaclePolygon_Read(char* object, Stream_142564180* strea
     *reinterpret_cast<uint32_t*>(object + 0xA0) = value;
 }
 }   // namespace f4m_142564180
-
-// @f4 0x1425641b0
-// VelocityObstacle::ObstaclePolygon::Invariant   velocityobstacle.cpp:603
-namespace f4m_1425641c0 {
-// Does nothing (an empty override or callback).
-void VelocityObstacle_ObstaclePolygon_Invariant()
-{
-}
-}   // namespace f4m_1425641c0
-
-// @f4 0x1425641c0
-// VelocityObstacle::Utilities::RaySphereIntersection   velocityobstacle.cpp:951
-namespace f4m_1425641d0 {
-struct Arg1;
-struct Object;
-struct Localm18;
-
-struct Arg1
-{
-	float f0;
-	float f4;
-	float f8;
-};
-
-struct Object
-{
-	float f0;
-	float f4;
-	float f8;
-};
-
-struct Localm18
-{
-	float f0;
-	float f4;
-	float f8;
-};
-
-void BSNavmeshMath_RaySphereIntersection(float, void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void VelocityObstacle_Utilities_RaySphereIntersection(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
-{
-	Localm18 kLocalm18;
-	float v0 = apArg1->f4 - apThis->f4;
-	kLocalm18.f0 = apArg1->f0 - apThis->f0;
-	float v1 = apArg1->f8;
-	kLocalm18.f4 = v0;
-	float v2 = v1 - apThis->f8;
-	kLocalm18.f8 = v2;
-	BSNavmeshMath_RaySphereIntersection(v2, &kLocalm18, auiArg2, auiArg3, auiArg4, auiArg5);
-}
-}   // namespace f4m_1425641d0
 
 // @f4 0x142564220
 // VelocityObstacle::Utilities::RayMovingSphereIntersection   velocityobstacle.cpp:963
@@ -1334,39 +1154,3 @@ uint32_t AppendDefaultHeapEntryOfSizeA8(uint8_t* fields) {
     return index;
 }
 }   // namespace f4m_142566e40
-
-// @f4 0x142b405a0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b405b0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b405b0
-
-// @f4 0x142b405c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b405d0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b405d0
-
-// @f4 0x142b405e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b405f0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b405f0

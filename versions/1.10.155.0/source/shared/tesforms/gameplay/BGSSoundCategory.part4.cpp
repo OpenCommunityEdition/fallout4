@@ -8,38 +8,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-// @f4 0x1404bd040
-// BGSSoundCategory::~BGSSoundCategory   bgssoundcategory.cpp:98
-namespace f4m_1404bd050 {
-// Four vtable/data addresses via the DAT form (claim 155/178 rule).
-extern char DAT_142c91db8;      // ??_7BGSSoundCategory@@6B@
-extern char DAT_142c92018;      // unnamed 2nd slot
-extern char DAT_142c91d28;      // ??_7BSISoundCategory@@6B@
-extern char DAT_142c4bf38;      // ??_7BaseFormComponent@@6B@
-
-extern void BSFixedStringCS_dtor(void*);
-extern void TESForm_dtor(void*);
-
-// Stand-in (Q5 flagged until include/ has the class).
-struct Cls1404bd050 {
-    void* v00;              // +0x00 BGSSoundCategory vtable
-    char pad1[0x18];        // Q4 debt (0x08-0x1f)
-    void* v20;              // +0x20 (written twice: 2nd slot, then BaseFormComponent)
-    char member[8];         // +0x28 sub object (ctor placeholder)
-    void* v30;              // +0x30 BSISoundCategory vtable
-};
-
-void BGSSoundCategory_dtor(Cls1404bd050* p1)
-{
-    p1->v00 = &DAT_142c91db8;
-    p1->v20 = &DAT_142c92018;
-    p1->v30 = &DAT_142c91d28;
-    BSFixedStringCS_dtor(p1->member);
-    p1->v20 = &DAT_142c4bf38;
-    TESForm_dtor(p1);
-}
-}   // namespace f4m_1404bd050
-
 // @f4 0x1404bd0a0
 // BGSSoundCategory::Load   bgssoundcategory.cpp:105
 namespace f4m_1404bd0b0 {
@@ -415,49 +383,6 @@ void BGSSoundCategory::InitItemImpl() {
 }
 }   // namespace f4m_1404bd420
 
-// @f4 0x1404bd4e0
-// BGSSoundCategory::InitializeData   bgssoundcategory.cpp:179
-namespace f4m_1404bd4f0 {
-// Sets a sound category form's data to its defaults: no parent or slider category, full compression multiplier 1,
-// minimum frequency multiplier 0.1, no app flags, static multiplier and default menu value 0xFFFF.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-// src: RTTI (BGSSoundCategory)
-class BGSSoundCategory
-{
-public:
-    void BGSSoundCategory_InitializeData();
-
-    unsigned char unknown000[0x38];
-    BGSSoundCategory* parentCategory;
-    BGSSoundCategory* sliderCategory;
-    float volumeMult;
-    float snapshotMult;
-    float currCompressionMult;
-    float fullyCompressedMult;
-    float frequencyMult;
-    float minFrequencyMult;
-    uint32_t appFlags;
-    uint16_t attenuation[6];
-    uint16_t stateFlags;
-    uint16_t staticMult;
-    uint16_t defaultMenuValue;
-};
-
-void BGSSoundCategory::BGSSoundCategory_InitializeData()
-{
-    parentCategory = 0;
-    sliderCategory = 0;
-    fullyCompressedMult = 1.0f;
-    minFrequencyMult = 0.1f;
-    appFlags = 0;
-    staticMult = 0xFFFF;
-    defaultMenuValue = 0xFFFF;
-}
-}   // namespace f4m_1404bd4f0
-
 // @f4 0x1404bd510
 // BGSSoundCategory::Matches   bgssoundcategory.cpp:220
 namespace f4m_1404bd520 {
@@ -606,35 +531,6 @@ float FUN_1404bd630_Object::BGSSoundCategory_GetCategoryFrequency() const
     return result;
 }
 }   // namespace f4m_1404bd630
-
-// @f4 0x1404bd650
-// BGSSoundCategory::SetCategoryFrequency   bgssoundcategory.cpp:270
-namespace f4m_1404bd660 {
-// src: RTTI - BGSSoundCategory. This is the sixth virtual slot, so the five before it are
-// declared to keep the field offsets.
-class BGSSoundCategory
-{
-public:
-    virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    float unk28;
-
-    void BGSSoundCategory_SetCategoryFrequency(float value);
-};
-
-void BGSSoundCategory::BGSSoundCategory_SetCategoryFrequency(float value)
-{
-    unk28 = value;
-}
-}   // namespace f4m_1404bd660
 
 // @f4 0x1404bd660
 // BGSSoundCategory::GetCategoryAttenuation   bgssoundcategory.cpp:306
@@ -958,130 +854,6 @@ uint32_t Object_1404bd8a0::BGSSoundCategory_GetSkipOPMOverrides() const
 }
 }   // namespace f4m_1404bd8a0
 
-// @f4 0x1404bd8a0
-// BGSSoundCategory::GetDebugID   bgssoundcategory.cpp:409
-namespace f4m_1404bd8b0 {
-// The record that holds this part at 0x30 (virtual 0x1d0).
-class FUN_1404bd8b0_Outer
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01A();
-    virtual void Unk01B();
-    virtual void Unk01C();
-    virtual void Unk01D();
-    virtual void Unk01E();
-    virtual void Unk01F();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();
-    virtual void Unk029();
-    virtual void Unk02A();
-    virtual void Unk02B();
-    virtual void Unk02C();
-    virtual void Unk02D();
-    virtual void Unk02E();
-    virtual void Unk02F();
-    virtual void Unk030();
-    virtual void Unk031();
-    virtual void Unk032();
-    virtual void Unk033();
-    virtual void Unk034();
-    virtual void Unk035();
-    virtual void Unk036();
-    virtual void Unk037();
-    virtual void Unk038();
-    virtual void Unk039();    virtual void Run();
-};
-
-struct FUN_1404bd8b0_Inner
-{
-    void BGSSoundCategory_GetDebugID();
-};
-
-void FUN_1404bd8b0_Inner::BGSSoundCategory_GetDebugID()
-{
-    reinterpret_cast<FUN_1404bd8b0_Outer*>(reinterpret_cast<char*>(this) - 0x30)->Run();
-}
-}   // namespace f4m_1404bd8b0
-
-// @f4 0x1404bd8c0
-// BGSSoundCategory::LoadVolumeFromSettings   bgssoundcategory.cpp:211
-namespace f4m_1404bd8d0 {
-// src: reasoned name - the state block whose volume field this sets.
-class AudioState
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    float unk48;
-};
-
-void BGSSoundCategory_LoadVolumeFromSettings(AudioState* state, float value)
-{
-    state->unk48 = value;
-}
-}   // namespace f4m_1404bd8d0
-
-// @f4 0x1404bd900
-// BGSSoundCategoryUtils::AddRemoveVolumeChangedSink   bgssoundcategory.cpp:65
-namespace f4m_1404bd910 {
-struct RegistrationLists;
-struct RegistrationEntry;
-
-extern RegistrationLists BGSSoundCategoryUtils_MenuVolChangedSrc;
-
-void BSTEventSource_RegisterSink(RegistrationLists* lists, RegistrationEntry* entry);
-void BSTEventSource_UnregisterSink(RegistrationLists* lists, RegistrationEntry* entry);
-
-void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(RegistrationEntry* entry, bool registerEntry)
-{
-    if (registerEntry)
-    {
-        return BSTEventSource_RegisterSink(&BGSSoundCategoryUtils_MenuVolChangedSrc, entry);
-    }
-    return BSTEventSource_UnregisterSink(&BGSSoundCategoryUtils_MenuVolChangedSrc, entry);
-}
-}   // namespace f4m_1404bd910
-
 // @f4 0x1404bdc70
 // BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::~BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 namespace f4m_1404bdc80 {
@@ -1142,52 +914,6 @@ void BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSource::BSTEventSource_
     sinks.Destroy();
 }
 }   // namespace f4m_1404bdc80
-
-// @f4 0x1404bded0
-// BGSSoundCategory::`scalar deleting destructor'
-namespace f4m_1404bdee0 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// BGSSoundCategory (src: RTTI)
-struct BGSSoundCategory {
-    const void* const* vtable;
-    char unknown08[0x18];
-    const void* const* vtableTESFullName;
-    char member28[8];
-    const void* const* vtable30;
-};
-
-// src: RTTI vtable ??_7BaseFormComponent@@6B@
-extern const void* const DAT_142c4bf38[];
-// src: RTTI vtable ??_7BSISoundCategory@@6B@
-extern const void* const DAT_142c91d28[];
-// src: RTTI vtable ??_7BGSSoundCategory@@6B@
-extern const void* const DAT_142c91db8[];
-// src: RTTI vtable ??_7BGSSoundCategory@@6BTESFullName@@@
-extern const void* const DAT_142c92018[];
-void BSFixedStringCS_dtor(void* object);
-void TESForm_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the BGSSoundCategory vtable)
-BGSSoundCategory* BGSSoundCategory_ScalarDeletingDestructor(BGSSoundCategory* object, uint32_t flags)
-{
-    object->vtable = DAT_142c91db8;
-    object->vtableTESFullName = DAT_142c92018;
-    object->vtable30 = DAT_142c91d28;
-    BSFixedStringCS_dtor(object->member28);
-    object->vtableTESFullName = DAT_142c4bf38;
-    TESForm_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404bdee0
 
 // @f4 0x1404be150
 // BSISoundCategoryUtils::IsExclusiveFadeType   bsisoundcategory.h:34

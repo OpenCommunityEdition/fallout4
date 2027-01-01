@@ -9,6 +9,7 @@ class __declspec(dllexport) NiCullingProcess;
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiBillboardNode>>(NiBinaryStream &, NiTFlags<unsigned short, NiBillboardNode> *, unsigned int);

@@ -364,15 +364,6 @@ void LOSEventHandler::RegisterForDirectLOSEventsImpl(const ObjectSmartPointer* a
 }  // namespace GameScript
 }   // namespace f4m_1413311d0
 
-// @f4 0x141331350
-// GameScript::Internal::LOSEventData::PreSave   bgsgamescriptloseventhandler.cpp:260
-namespace f4m_141331360 {
-// Does nothing (an empty override or callback).
-void Internal_LOSEventData_PreSave()
-{
-}
-}   // namespace f4m_141331360
-
 // @f4 0x141331360
 // GameScript::Internal::LOSEventData::Save   bgsgamescriptloseventhandler.cpp:270
 namespace f4m_141331370 {
@@ -1563,51 +1554,6 @@ uint32_t lambda_2dc86873_op_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     return 1;
 }
 }   // namespace f4m_141332b30
-
-// @f4 0x141332c80
-// <lambda_8a37982f4ee82f2d30f0aea255e8f421>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141332c90 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_8a37982f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141332c90
-
-// @f4 0x141333010
-// <lambda_eabdc631fd4151f6f009e767cf0febd3>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141333020 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_eabdc631_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_141333020
-
-// @f4 0x141333030
-// <lambda_eabdc631fd4151f6f009e767cf0febd3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141333040 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_eabdc631(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_141333040
 
 // @f4 0x141333060
 // BSScript::Internal::BindCObject<TESObjectREFR>   bsscripttypetraitsobject.inl:21
@@ -2844,39 +2790,6 @@ uint64_t Internal_LOSDirectEventData_dtor(uint64_t arg1)
 }
 }   // namespace f4m_141334d20
 
-// @f4 0x141334d40
-// GameScript::Internal::LOSEventData::~LOSEventData   bgsgamescriptloseventhandler.cpp:62
-namespace f4m_141334d50 {
-extern uint8_t DAT_142d90478[];
-extern uint8_t DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
-extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-extern void BSScript_Object_dtor(uint64_t);
-extern uint32_t BSScript_Object_DecRef(uint64_t);
-
-void Internal_LOSEventData_dtor(uint64_t *argument1)
-{
-  int64_t value1;
-  int value2;
-
-  value1 = argument1[2];
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142d90478);
-  if (value1 != 0) {
-    value2 = BSScript_Object_DecRef((uint64_t)(value1));
-    if (value2 == 0) {
-      BSScript_Object_dtor((uint64_t)(value1));
-      if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState((uint64_t)(DAT_1438cc980), (uint64_t)(&DAT_1438cce00));
-      }
-      MemoryManager_Deallocate((uint64_t)(DAT_1438cc980), (uint64_t)(value1), (uint64_t)(0));
-      return;
-    }
-  }
-  return;
-}
-}   // namespace f4m_141334d50
-
 // @f4 0x141334fd0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_072ca50fef522dae621eda4732773008> >::`scalar deleting destructor'
 namespace f4m_141334fe0 {
@@ -3257,30 +3170,6 @@ void* GameScript_LOSEventHandler_scalar_deleting_destructor(Object* apArg1, int 
 }
 }   // namespace f4m_1413354a0
 
-// @f4 0x141335610
-// GameScript::Internal::LOSDirectEventData::ChangeNodes   bgsgamescriptloseventhandler.cpp:225
-namespace f4m_141335620 {
-// Assigns one fixed string to another.  src: traced callee
-extern "C" void BSFixedString_op_assign(void* pDestination, void* pSource);
-
-// The object holding the two fixed strings.  src: reasoned name
-struct Self {
-    uint8_t m_pad000[0x30];
-    uint8_t m_kField30[8];   // +0x30
-    uint8_t m_kField38[8];   // +0x38
-};
-
-// Copies the two fixed strings into the object.  src: reasoned name
-//
-// The second source is saved in rdi across the first assignment, and the
-// second assignment becomes the tail `lea rcx,[rbx+0x38]; mov rdx,rdi; jmp`.
-void Internal_LOSDirectEventData_ChangeNodes(Self* self, void* pFirst, void* pSecond)
-{
-    BSFixedString_op_assign(&self->m_kField30, pFirst);
-    BSFixedString_op_assign(&self->m_kField38, pSecond);
-}
-}   // namespace f4m_141335620
-
 // @f4 0x1413356c0
 // BSScript::TypeTraits<TESObjectREFR *>::CreateVarFromValue   bsscripttypetraitsobject.inl:349
 namespace f4m_1413356d0 {
@@ -3620,97 +3509,6 @@ BSFixedString& Internal_CachedErrorMessageImpl_GetErrorMsg_5(CachedErrorMessageI
     return out.BSFixedString_op_assign(self->message);
 }
 }   // namespace f4m_141335a70
-
-// @f4 0x141335b70
-// GameScript::Internal::LOSDetectionEventData::LOSType   bgsgamescriptloseventhandler.cpp:183
-namespace f4m_141335b80 {
-// src: RTTI (GameScript::Internal::LOSDetectionEventData)
-namespace GameScript {
-namespace Internal {
-
-class LOSDetectionEventData {
-public:
-    virtual int Internal_LOSDetectionEventData_LOSType();
-};
-
-}
-}
-
-// Virtual slot 2 of the event data vtable; always reports zero.
-int GameScript::Internal::LOSDetectionEventData::Internal_LOSDetectionEventData_LOSType()
-{
-    return 0;
-}
-}   // namespace f4m_141335b80
-
-// @f4 0x141335b80
-// GameScript::Internal::LOSDirectEventData::LOSType   bgsgamescriptloseventhandler.cpp:232
-namespace f4m_141335b90 {
-// src: reasoned - constant getter
-int Internal_LOSDirectEventData_LOSType()
-{
-    return 1;
-}
-}   // namespace f4m_141335b90
-
-// @f4 0x141335b90
-// GameScript::Internal::LOSEventData::Matches   bgsgamescriptloseventhandler.cpp:68
-namespace f4m_141335ba0 {
-// A value holder: the pointer at 0x10.  src: reasoned name
-struct Holder {
-    uint8_t pad000[0x10];
-    void* value;  // 0x10
-};
-
-// The compared value record: its pointer first.  src: reasoned name
-struct ValueRecord {
-    void* value;  // 0x00
-};
-
-// Tells whether the holder holds the same pointer as the record.  src: reasoned name
-bool Internal_LOSEventData_Matches(Holder* self, ValueRecord* other)
-{
-    return self->value == other->value;
-}
-}   // namespace f4m_141335ba0
-
-// @f4 0x141335ba0
-// GameScript::Internal::LOSEventData::Matches   bgsgamescriptloseventhandler.cpp:78
-namespace f4m_141335bb0 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-};
-
-
-
-unsigned char Internal_LOSEventData_Matches_2(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
-{
-	unsigned __int64 v0 = apArg1->u0;
-	if (apThis->u10 == v0)
-	{
-	if (apThis->u18 == auiArg2)
-	{
-	if (apThis->u20 == auiArg3)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_141335bb0
 
 // @f4 0x141335f20
 // std::_Func_impl<std::_Callable_obj<<lambda_5016f41b4f1d50c8770fe9bb9903028b>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
@@ -4118,32 +3916,6 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_ec6ecb62_Move(const ScriptArrayCal
 }
 }   // namespace f4m_141336230
 
-// @f4 0x1413362b0
-// std::_Func_impl<std::_Callable_obj<<lambda_5016f41b4f1d50c8770fe9bb9903028b>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
-namespace f4m_1413362c0 {
-// src: reasoned name
-
-extern unsigned char DAT_14380f270[];
-
-void* std_Func_impl_Target_type()
-{
-    return DAT_14380f270;
-}
-}   // namespace f4m_1413362c0
-
-// @f4 0x1413362c0
-// std::_Func_impl<std::_Callable_obj<<lambda_ec6ecb629c93fc27821aca8c19ff1dfa>,0>,BSTThreadScrapSTLAllocator<void>,void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TE   functional:239
-namespace f4m_1413362d0 {
-// src: reasoned name
-
-extern unsigned char DAT_14380f230[];
-
-void* std_Func_impl_Target_type_2()
-{
-    return DAT_14380f230;
-}
-}   // namespace f4m_1413362d0
-
 // @f4 0x141336300
 // BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<<lambda_5016f41b4f1d50c8770fe9bb9903028b>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,   bstscrapstlallocator.h:105
 namespace f4m_141336310 {
@@ -4279,64 +4051,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ad3980
 
-// @f4 0x142ad39a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142ad39b0 {
-extern char destroy_MaxKeyValue_3;
-void atexit_f(void *object);
-
-void init_MaxKeyValue_3() { atexit_f(&destroy_MaxKeyValue_3); }
-}   // namespace f4m_142ad39b0
-
-// @f4 0x142ad3a00
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ad3a10 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad3a10
-
-// @f4 0x142ad3a20
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ad3a30 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ad3a30
-
-// @f4 0x142ad3a40
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ad3a50 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ad3a50
-
-// @f4 0x142ad3a60
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ad3a70 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ad3a70
-
 // @f4 0x142ad3ae0
 // `anonymous namespace'::`dynamic initializer for 'sOnGainLOSEvent''   bgsgamescriptloseventhandler.cpp:19
 namespace f4m_142ad3af0 {
@@ -4370,55 +4084,6 @@ void init_sOnLostLOSEvent()
     atexit_f(destroy_sOnLostLOSEvent);
 }
 }   // namespace f4m_142ad3b20
-
-// @f4 0x142ad3bd0
-// ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
-namespace f4m_142ad3be0 {
-class BSFixedString;
-extern BSFixedString sUserFlagConditional_f;
-
-void BSFixedString_ctor_3(BSFixedString* string, const char* value);
-void ScriptShared_destroy_sUserFlagConditional();
-int atexit_f(void (*cleanup)());
-
-void ScriptShared_init_sUserFlagConditional()
-{
-    BSFixedString_ctor_3(&sUserFlagConditional_f, "conditional");
-    atexit_f(ScriptShared_destroy_sUserFlagConditional);
-}
-}   // namespace f4m_142ad3be0
-
-// @f4 0x142ad3c00
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ad3c10 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adce74;
-extern float DAT_145adce78;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adce74 = fBS2HkScaleSC_f;
-	DAT_145adce78 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ad3c10
-
-// @f4 0x142ad3c30
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ad3c40 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adce64;
-extern float DAT_145adce68;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adce64 = fHk2BSScaleSC;
-	DAT_145adce68 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad3c40
 
 // @f4 0x142bf7650
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -4456,16 +4121,6 @@ void destroy_HandleEntries()
 }
 }   // namespace f4m_142bf7660
 
-// @f4 0x142bf76d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bf76e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bf76e0
-
 // @f4 0x142bf7700
 // `anonymous namespace'::`dynamic atexit destructor for 'sOnGainLOSEvent''
 namespace f4m_142bf7710 {
@@ -4493,17 +4148,3 @@ void DestroyOnLostLOSString()
     BSFixedString_dtor(&sOnLostLOSEvent_f);
 }
 }   // namespace f4m_142bf7720
-
-// @f4 0x142bf7750
-// ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''
-namespace f4m_142bf7760 {
-class BSFixedString;
-extern BSFixedString sUserFlagConditional_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "conditional" is the initial value of the static released by ScriptShared_destroy_sUserFlagConditional.
-void ScriptShared_destroy_sUserFlagConditional()
-{
-    BSFixedString_dtor(&sUserFlagConditional_f);
-}
-}   // namespace f4m_142bf7760

@@ -257,75 +257,6 @@ bool LooksInputRepeatHandler::ShouldHandleEvent(const InputEvent *apEvent)
 }
 }   // namespace f4m_140b3be60
 
-// @f4 0x140b3c1c0
-// LooksInputRepeatHandler::SetSculptMode   looksmenu.cpp:2595
-namespace f4m_140b3c1d0 {
-extern "C" void* UserEvents_QLTrigger();
-extern "C" void* UserEvents_QRTrigger();
-extern "C" void* BSFixedString_QEmptyString();
-
-struct Cls_140b3c1d0 {
-    uint8_t unk00[0x28];
-    void* ptr28;
-    void* ptr30;
-    void* ptr38;
-    uint8_t unk40;
-    uint8_t flag41;
-    uint8_t flag42;
-    uint8_t flag43;
-};
-
-extern "C" void LooksInputRepeatHandler_SetSculptMode(Cls_140b3c1d0* self, uint8_t value)
-{
-    if (self->flag43 == value) {
-        return;
-    }
-    self->flag43 = value;
-    if (value != 0) {
-        return;
-    }
-    if (self->ptr28 == UserEvents_QLTrigger() || self->ptr28 == UserEvents_QRTrigger()) {
-        self->ptr28 = BSFixedString_QEmptyString();
-    }
-    void* p = BSFixedString_QEmptyString();
-    self->flag41 = 0;
-    self->flag42 = 0;
-    self->ptr38 = p;
-    self->ptr30 = p;
-}
-}   // namespace f4m_140b3c1d0
-
-// @f4 0x140b3c220
-// LooksInputRepeatHandler::SetFeatureMode   looksmenu.cpp:2616
-namespace f4m_140b3c230 {
-extern "C" uint64_t UserEvents_QLTrigger();
-extern "C" uint64_t UserEvents_QRTrigger();
-extern "C" uint64_t BSFixedString_QEmptyString();
-
-extern "C" void LooksInputRepeatHandler_SetFeatureMode(uint8_t* self, uint8_t value)
-{
-    if (self[0x44] == value) {
-        return;
-    }
-    self[0x44] = value;
-    if (value != 0) {
-        return;
-    }
-    uint64_t a = UserEvents_QLTrigger();
-    if (*(uint64_t*)(self + 0x28) != a) {
-        uint64_t b = UserEvents_QRTrigger();
-        if (*(uint64_t*)(self + 0x28) != b) {
-            goto skip;
-        }
-    }
-    *(uint64_t*)(self + 0x28) = BSFixedString_QEmptyString();
-skip:
-    uint64_t c = BSFixedString_QEmptyString();
-    self[0x41] = 0;
-    *(uint64_t*)(self + 0x30) = c;
-}
-}   // namespace f4m_140b3c230
-
 // @f4 0x140b3c270
 // LooksInputRepeatHandler::SetBumpersRepeat   looksmenu.cpp:2637
 namespace f4m_140b3c280 {
@@ -390,52 +321,6 @@ void LooksInputRepeatHandler::SetBumpersRepeat(bool abVal)
     }
 }
 }   // namespace f4m_140b3c280
-
-// @f4 0x140b3e2b0
-// LooksMenu::ShouldHandleEvent   looksmenu.cpp:1041
-namespace f4m_140b3e2c0 {
-struct StateRequest_140b3e2c0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t mode;
-};
-
-extern void* DAT_145a5f668;
-
-bool BSInputDeviceManager_IsGamepadConnected(void* object);
-
-bool LooksMenu_ShouldHandleEvent(void* unused, StateRequest_140b3e2c0* request)
-{
-    if ((request->mode & 0xfffffffb) != 0)
-    {
-        if (request->mode == 1)
-        {
-            if (BSInputDeviceManager_IsGamepadConnected(DAT_145a5f668))
-                return false;
-        }
-        else
-        {
-            return false;
-        }
-    }
-    return true;
-}
-}   // namespace f4m_140b3e2c0
-
-// @f4 0x140b3ef40
-// LooksMenu::ProcessEvent   looksmenu.cpp:1261
-namespace f4m_140b3ef50 {
-extern void* TaskQueueInterface_pInstance;
-
-void TaskQueueInterface_QueueLooksMenuPick(void*);
-
-int LooksMenu_ProcessEvent()
-{
-    TaskQueueInterface_QueueLooksMenuPick(TaskQueueInterface_pInstance);
-    return 0;
-}
-}   // namespace f4m_140b3ef50
 
 // @f4 0x140b3ef60
 // LooksMenu::MapCodeObjectFunctions   looksmenu.cpp:1316
@@ -942,53 +827,6 @@ void LooksMenu::ChangePresetIntensity(unsigned int auiRegionID, float afNewInten
 }
 }   // namespace f4m_140b42200
 
-// @f4 0x140b42a90
-// <lambda_195b744c60c187e2bdf33da086992189>::operator()   aiprocess.h:1380
-namespace f4m_140b42aa0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_195b744c_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140b42aa0
-
-// @f4 0x140b42ac0
-// <lambda_b27f3e1f20c3e4b2415790f64ac9a3b4>::operator()   aiprocess.h:1395
-namespace f4m_140b42ad0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_b27f3e1f_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140b42ad0
-
-// @f4 0x140b42bf0
-// LooksMenuUtils::ClearCachedCharGenData   looksmenu.cpp:149
-namespace f4m_140b42c00 {
-extern void* LooksMenuUtils_pChargenUtils;
-extern void* DAT_145a67428;
-
-void BGSChargenUtils_UnloadAllPresetTextures(void*);
-
-void LooksMenuUtils_ClearCachedCharGenData()
-{
-    if (LooksMenuUtils_pChargenUtils != 0) {
-        BGSChargenUtils_UnloadAllPresetTextures(LooksMenuUtils_pChargenUtils);
-    }
-    if (DAT_145a67428 != 0) {
-        BGSChargenUtils_UnloadAllPresetTextures(DAT_145a67428);
-    }
-}
-}   // namespace f4m_140b42c00
-
 // @f4 0x140b42d80
 // <lambda_f0b5b0e1d4bfd6710731a62570848487>::operator()   looksmenu.cpp:590
 namespace f4m_140b42d90 {
@@ -1138,127 +976,6 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
     return arr->pObj->PushBack(arr->u.ptr, *ctx->f8);
 }
 }   // namespace f4m_140b42e70
-
-// @f4 0x140b43020
-// <lambda_d276795fe4317d82a8e7d61e28cf881c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b43030 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d276795f_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b43030
-
-// @f4 0x140b431a0
-// <lambda_3e5461beec11569490c025c487535ce9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b431b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_3e5461be_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b431b0
-
-// @f4 0x140b431c0
-// <lambda_3e5461beec11569490c025c487535ce9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b431d0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_3e5461be(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b431d0
-
-// @f4 0x140b43250
-// <lambda_8f9db9e7e5d6a52cd40bedf29e931ef1>::operator()   aiprocess.h:1441
-namespace f4m_140b43260 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_8f9db9e7_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140b43260
-
-// @f4 0x140b43290
-// <lambda_4df45cb58cdca797e23d3e39c6233abc>::operator()   aiprocess.h:1453
-namespace f4m_140b432a0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_4df45cb5_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140b432a0
-
-// @f4 0x140b432d0
-// <lambda_54cd5d979f9b70ac78632624127dc0f5>::operator()   aiprocess.h:1441
-namespace f4m_140b432e0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_54cd5d97_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140b432e0
 
 // @f4 0x140b433a0
 // BSTHashMapBase<BSTHashMapTraits<enum BGSHeadPart::HeadPartType,unsigned int,BSTDefaultScatterTable<enum BGSHeadPart::HeadPartType,unsigned int> > >::CopyTo<BSTHashMapTraits<enum BGSHeadPart::HeadPartT   bsthashmap.inl:35
@@ -1509,31 +1226,6 @@ uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalStat
 }
 }   // namespace f4m_140b43be0
 
-// @f4 0x140b43ee0
-// TMenuFactory<LooksMenu,&g_pLooksMenuNameA>::TMenuFactory<LooksMenu,&g_pLooksMenuNameA>   tmenufactory.h:39
-namespace f4m_140b43ef0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the LooksMenu creator with the UI, creating the UI on first use.  src: STRING "LooksMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "LooksMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b43ef0
-
 // @f4 0x140b43fc0
 // IDEvent::IDEvent   bsinputevent.h:93
 namespace f4m_140b43fd0 {
@@ -1586,34 +1278,6 @@ Object* IDEvent_ctor(Object* apArg1)
 }
 }   // namespace f4m_140b43fd0
 
-// @f4 0x140b44280
-// ButtonEvent::~ButtonEvent
-namespace f4m_140b44290 {
-void BSFixedString_dtor(char*);
-extern char DAT_142d1e1f8[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonEvent_dtor(char* arg0)
-{
-    BSFixedString_dtor((arg0 + 0x28));
-    *reinterpret_cast<char**>(arg0) = DAT_142d1e1f8;
-}
-}   // namespace f4m_140b44290
-
-// @f4 0x140b442e0
-// IDEvent::~IDEvent
-namespace f4m_140b442f0 {
-void BSFixedString_dtor(char*);
-extern char DAT_142d1e1f8[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void IDEvent_dtor(char* arg0)
-{
-    BSFixedString_dtor((arg0 + 0x28));
-    *reinterpret_cast<char**>(arg0) = DAT_142d1e1f8;
-}
-}   // namespace f4m_140b442f0
-
 // @f4 0x140b44430
 // LooksMenuUtils::ChangePresetConfirmCallback::operator()   looksmenu.cpp:1398
 namespace f4m_140b44440 {
@@ -1653,122 +1317,6 @@ void* BGSChargenUtils_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140b445e0
-
-// @f4 0x140b44630
-// ButtonEvent::`scalar deleting destructor'
-namespace f4m_140b44640 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-// src: RTTI (vtable ??_7InputEvent@@6B@)
-class InputEvent
-{
-public:
-    virtual ~InputEvent() {}
-
-    static void operator delete(void* memory)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-    }
-
-    char pad08[0x28 - 0x8];
-};
-
-// Stand-in for the event's name member; its destructor is BSFixedString_dtor.
-class EventName_FUN_141b41e60
-{
-public:
-    ~EventName_FUN_141b41e60() throw();
-
-    const char* data;
-};
-
-// src: RTTI (ButtonEvent, virtual slot 0: deleting destructor)
-class ButtonEvent : public InputEvent
-{
-public:
-
-    void* ButtonEvent_scalar_deleting_destructor(uint32_t flags);
-
-    EventName_FUN_141b41e60 name;   // 0x28
-};
-
-// Destroys the event and frees it when bit 0 of the flags is set.
-void* ButtonEvent::ButtonEvent_scalar_deleting_destructor(uint32_t flags)
-{
-    this->ButtonEvent::~ButtonEvent();
-    if (flags & 1)
-        operator delete(this);
-    return this;
-}
-}   // namespace f4m_140b44640
-
-// @f4 0x140b44740
-// IDEvent::`scalar deleting destructor'
-namespace f4m_140b44750 {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* DAT_142d1e1f8;
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct InputEvent_140b44750 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
-extern "C" InputEvent_140b44750* IDEvent_scalar_deleting_destructor(InputEvent_140b44750* self, uint32_t flags)
-{
-    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
-    self->vtable = &DAT_142d1e1f8;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140b44750
-
-// @f4 0x140b447b0
-// InputEvent::`scalar deleting destructor'
-namespace f4m_140b447c0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVInputEvent@@)
-class InputEvent {
-public:
-    virtual ~InputEvent() {}
-};
-
-// src: RTTI (slot 0 of InputEvent's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(InputEvent* object, unsigned int flags)
-{
-    object->InputEvent::~InputEvent();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b447c0
 
 // @f4 0x140b44800
 // LooksInputRepeatHandler::`scalar deleting destructor'
@@ -2013,27 +1561,6 @@ void* UserEvents_QUp()
 }
 }   // namespace f4m_140b455d0
 
-// @f4 0x140b45620
-// IDEvent::QUserEvent   bsinputevent.h:96
-namespace f4m_140b45630 {
-struct TargetStruct {
-    uint8_t unk00[0x34];
-    uint8_t flag_34;
-    uint8_t unk_field_1[0x7];
-};
-
-extern "C" {
-    extern void* IDEvent_DisabledEventSC;
-}
-
-extern "C" void* IDEvent_QUserEvent(TargetStruct* self) {
-    if (self->flag_34 != 0) {
-        return &IDEvent_DisabledEventSC;
-    }
-    return (void*)((uintptr_t)self + 0x28);
-}
-}   // namespace f4m_140b45630
-
 // @f4 0x140b45640
 // InputEvent::QUserEvent   bsinputevent.h:80
 namespace f4m_140b45650 {
@@ -2056,39 +1583,6 @@ void* InputEvent_QUserEvent()
 }
 }   // namespace f4m_140b45650
 
-// @f4 0x142a84b40
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a84b50 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a84b50
-
-// @f4 0x142a84b70
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a84b80 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a84b80
-
 // @f4 0x142a84b80
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142a84b90 {
@@ -2105,18 +1599,6 @@ void InitIdentityMatrix_142a84b90()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a84b90
-
-// @f4 0x142a84c00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a84c10 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a84c10
 
 // @f4 0x142a84c10
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -2209,67 +1691,6 @@ void LooksMenuUtils_init_FaceRegionPickMask()
 }
 }   // namespace f4m_142a84d10
 
-// @f4 0x142a84d50
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a84d60 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a84d60
-
-// @f4 0x142a85550
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a85560 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a85560
-
-// @f4 0x142a85570
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a85580 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a85580
-
-// @f4 0x142a85590
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a855a0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a855a0
-
-// @f4 0x142a855b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a855c0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a855c0
-
 // @f4 0x142a855d0
 // `dynamic initializer for 'g_LooksMenuFactory''   looksmenu.cpp:73
 namespace f4m_142a855e0 {
@@ -2290,98 +1711,6 @@ void init_g_LooksMenuFactory()
 }
 }   // namespace f4m_142a855e0
 
-// @f4 0x142a85610
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142a85620 {
-struct BSFixedString;
-extern BSFixedString sBaseObjectNameC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void BSScript_Constants_destroy_sBaseObjectNameC();
-int atexit_f(void (*function)());
-
-// Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    return atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142a85620
-
-// @f4 0x142a85640
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142a85650 {
-// src: modding community (shared symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-
-    const char* data;
-};
-
-extern BSFixedString sEmptyStateNameC_f;
-
-void BSScript_Constants_destroy_sEmptyStateNameC();
-int atexit_f(void (*function)());
-
-// Constructs the empty fixed string sEmptyStateNameC_f and schedules its destructor BSScript_Constants_destroy_sEmptyStateNameC for exit.
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    new (&sEmptyStateNameC_f) BSFixedString("");
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142a85650
-
-// @f4 0x142a85730
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142a85740 {
-struct BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void BSScript_Constants_destroy_sSelfVarNameC();
-int atexit_f(void (*function)());
-
-// Builds the global "self" string and schedules its release.  src: STRING "self"
-int BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    return atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142a85740
-
-// @f4 0x142a85760
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142a85770 {
-struct BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void BSScript_Constants_destroy_sStateVarNameC();
-int atexit_f(void (*function)());
-
-// Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    return atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142a85770
-
-// @f4 0x142a85790
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142a857a0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142a857a0
-
 // @f4 0x142a857c0
 // `anonymous namespace'::`dynamic initializer for 'strLookAtGainC''   looksmenu.cpp:319
 namespace f4m_142a857d0 {
@@ -2399,80 +1728,6 @@ void InitializeLookAtHeadOnGainFixedString()
     atexit_f(destroy_strLookAtGainC);
 }
 }   // namespace f4m_142a857d0
-
-// @f4 0x142a85850
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a85860 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a67514;
-extern float DAT_145a67518;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a67514 = fBS2HkScaleSC_f;
-    DAT_145a67518 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a85860
-
-// @f4 0x142a85880
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a85890 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a67504;
-extern float DAT_145a67508;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a67504 = fHk2BSScaleSC;
-    DAT_145a67508 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a85890
-
-// @f4 0x142bcc950
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bcc960 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bcc960() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bcc960
-
-// @f4 0x142bcc9e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bcc9f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bcc9f0
 
 // @f4 0x142bcc9f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
@@ -2639,61 +1894,6 @@ void BSFixedString_dtor(void *object);
 
 void QUp_2_destroy_UpStr() { BSFixedString_dtor(&DAT_145a67550); }
 }   // namespace f4m_142bccb20
-
-// @f4 0x142bccfa0
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bccfb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bccfb0
-
-// @f4 0x142bccfb0
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bccfc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142bccfc0
-
-// @f4 0x142bcd040
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bcd050 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142bcd050
-
-// @f4 0x142bcd050
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bcd060 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142bcd060
-
-// @f4 0x142bcd060
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bcd070 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142bcd070
 
 // @f4 0x142bcd070
 // `anonymous namespace'::`dynamic atexit destructor for 'strLookAtGainC''

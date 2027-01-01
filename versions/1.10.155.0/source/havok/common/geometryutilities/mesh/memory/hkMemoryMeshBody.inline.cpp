@@ -4,11 +4,15 @@ class __declspec(dllexport) hkMeshBody;
 class __declspec(dllexport) hkIndexedTransformSet;
 class __declspec(dllexport) hkMemoryMeshBody;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/hkmeshbody.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
@@ -42,6 +46,8 @@ template hkRefPtr<hkIndexedTransformSet>::~hkRefPtr();
 template void hkRefPtr<hkMeshShape const>::operator=(hkMeshShape const *);
 template void hkRefPtr<hkIndexedTransformSet>::operator=(hkIndexedTransformSet *);
 template hkMeshVertexBuffer *& hkArrayBase<hkMeshVertexBuffer *>::operator[](int);
+template hkRefPtr<hkMeshShape const>::operator hkMeshShape const *() const;
+template hkRefPtr<hkIndexedTransformSet>::operator hkIndexedTransformSet *() const;
 template hkIndexedTransformSet * hkRefPtr<hkIndexedTransformSet>::operator->() const;
 template void hkArrayBase<hkMeshVertexBuffer *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMeshVertexBuffer *>::_pushBack(hkMemoryAllocator &, hkMeshVertexBuffer *const &);

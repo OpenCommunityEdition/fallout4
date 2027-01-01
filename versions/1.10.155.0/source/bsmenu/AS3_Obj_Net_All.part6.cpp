@@ -5647,48 +5647,6 @@ extern "C" void AS3_UnboxArgV3_dtor(UnboxArgV2Shape* self)
 }
 }   // namespace f4m_1421c3f20
 
-// @f4 0x1421c3f90
-// Scaleform::GFx::AS3::ASSharedObjectLoader::~ASSharedObjectLoader
-namespace f4m_1421c3fa0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountNTSImplCore_dtor(Object*);
-
-void AS3_ASSharedObjectLoader_dtor(Object* apArg1)
-{
-    if (apArg1->m20 != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m20);
-    }
-    Scaleform_RefCountNTSImplCore_dtor(apArg1);
-}
-}   // namespace f4m_1421c3fa0
-
 // @f4 0x1421c3fc0
 // `Scaleform::GFx::AS3::Instances::fl_net::SharedObject::FlushImpl'::`4'::DataWriter::~DataWriter
 namespace f4m_1421c3fd0 {
@@ -7019,54 +6977,6 @@ TraitsSub_1421c4aa0::~TraitsSub_1421c4aa0() {
 }
 }   // namespace f4m_1421c4aa0
 
-// @f4 0x1421c5030
-// Scaleform::GFx::AS3::ASSharedObjectLoader::`scalar deleting destructor'
-namespace f4m_1421c5040 {
-struct Manager_1421c5040
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* arg);
-};
-
-extern Manager_1421c5040* Scaleform_Memory_pGlobalHeap;
-
-struct TargetObject_1421c5040
-{
-    uint64_t unk00;     
-    uint64_t unk08;     
-    uint64_t unk10;     
-    uint64_t unk18;     
-    void* unk20;        
-};
-
-void Scaleform_RefCountNTSImplCore_dtor(TargetObject_1421c5040* obj);
-
-TargetObject_1421c5040* AS3_ASSharedObjectLoader_scalar_deleting_destructor(TargetObject_1421c5040* obj, uint32_t flag)
-{
-    void* child = obj->unk20;
-    if (child)
-        Scaleform_Memory_pGlobalHeap->unk60(child);
-
-    Scaleform_RefCountNTSImplCore_dtor(obj);
-
-    if ((uint8_t)flag & 1)
-        Scaleform_Memory_pGlobalHeap->unk60(obj);
-
-    return obj;
-}
-}   // namespace f4m_1421c5040
-
 // @f4 0x1421c5090
 // Scaleform::GFx::AS3::ClassTraits::fl_net::FileFilter::`scalar deleting destructor'
 namespace f4m_1421c50a0 {
@@ -7371,42 +7281,6 @@ void* fl_net_NetConnection_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1421c53b0
 
-// @f4 0x1421c53e0
-// Scaleform::GFx::AS3::Instances::fl_net::NetConnection::`scalar deleting destructor'
-namespace f4m_1421c53f0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void fl_events_EventDispatcher_dtor(void*, int);
-
-void* fl_net_NetConnection_scalar_deleting_destructor_2(void* apArg1, int apArg2)
-{
-    fl_events_EventDispatcher_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421c53f0
-
 // @f4 0x1421c5420
 // Scaleform::GFx::AS3::ClassTraits::fl_net::ObjectEncoding::`scalar deleting destructor'
 namespace f4m_1421c5430 {
@@ -7650,42 +7524,6 @@ void* fl_net_SharedObject_scalar_deleting_destructor_2(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1421c5610
 
-// @f4 0x1421c5640
-// Scaleform::GFx::AS3::Instances::fl_net::SharedObject::`scalar deleting destructor'
-namespace f4m_1421c5650 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void fl_net_SharedObject_dtor_2(void*, int);
-
-void* fl_net_SharedObject_scalar_deleting_destructor_3(void* apArg1, int apArg2)
-{
-    fl_net_SharedObject_dtor_2(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421c5650
-
 // @f4 0x1421c5680
 // Scaleform::GFx::AS3::ClassTraits::fl_net::SharedObjectFlushStatus::`scalar deleting destructor'
 namespace f4m_1421c5690 {
@@ -7764,42 +7602,6 @@ void* fl_net_SharedObjectFlushStatus_scalar_deleting_destructor(void* apArg1, in
 }
 }   // namespace f4m_1421c5700
 
-// @f4 0x1421c5730
-// Scaleform::GFx::SharedObjectVisitor::`scalar deleting destructor'
-namespace f4m_1421c5740 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountNTSImplCore_dtor(void*, int);
-
-void* GFx_SharedObjectVisitor_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421c5740
-
 // @f4 0x1421c5770
 // Scaleform::GFx::AS3::ClassTraits::fl_net::Socket::`scalar deleting destructor'
 namespace f4m_1421c5780 {
@@ -7877,42 +7679,6 @@ void* fl_net_Socket_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1421c57f0
-
-// @f4 0x1421c5820
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::`scalar deleting destructor'
-namespace f4m_1421c5830 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void fl_events_EventDispatcher_dtor(void*, int);
-
-void* fl_net_Socket_scalar_deleting_destructor_2(void* apArg1, int apArg2)
-{
-    fl_events_EventDispatcher_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421c5830
 
 // @f4 0x1421c5860
 // Scaleform::GFx::AS3::ClassTraits::fl_net::URLLoader::`scalar deleting destructor'
@@ -9228,90 +8994,6 @@ void ASSharedObjectLoader::Begin()
 }
 }
 }   // namespace f4m_1421c67a0
-
-// @f4 0x1421c6ab0
-// Scaleform::GFx::AS3::VM::ConstructBuiltinValue   as3_vm.h:2411
-namespace f4m_1421c6ac0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-
-class CheckResult {
-public:
-    CheckResult(bool result) : Result(result) {}
-
-    bool Result;
-};
-
-class Value {
-public:
-    int GetKind() const { return Flags & 0x1f; }
-    bool IsUndefined() const { return GetKind() == 0; }
-    bool IsNull() const {
-        int kind = GetKind();
-        return ((kind >= 12 && kind <= 15) || kind == 10) && value == 0;
-    }
-    bool IsNullOrUndefined() const { return IsUndefined() || IsNull(); }
-
-    uint32_t Flags; // +0x00
-    void* Bonus;    // +0x08
-    void* value;    // +0x10
-    void* unk18;    // +0x18
-};
-
-class VMAppDomain;
-
-class VM {
-public:
-    CheckResult ConstructBuiltinValue(Value& v, const char* gname, unsigned int argc, const Value* argv);
-    bool IsException() const { return HandleException; }
-
-private:
-    bool Construct(const char* gname, VMAppDomain& appDomain, Value& result, unsigned int argc, const Value* argv,
-                   bool extCall);
-
-public:
-    const void* const* vtable;   // +0x000
-    bool Initialized;            // +0x008
-    bool InDestructor;           // +0x009
-    bool LoadingAbcFile;         // +0x00A
-    void* StringManagerRef;      // +0x010
-    void* GC;                    // +0x018
-    void* UI;                    // +0x020
-    int InInitializer;           // +0x028
-    void* MHeap;                 // +0x030
-    void* XMLSupport_;           // +0x038
-    void* OpStack[4];            // +0x040
-    void* RegisterFile[5];       // +0x060
-    void* ScopeStack[4];         // +0x088
-    bool HandleException;        // +0x0A8
-    Value ExceptionObj;          // +0x0B0
-    void* GlobalObjects[3];      // +0x0D0
-    void* CallStack[22];         // +0x0E8
-    VMAppDomain* SystemDomain;   // +0x198
-    VMAppDomain* CurrentDomain;  // +0x1A0
-};
-
-// Constructs a builtin class instance by name in the current domain and reports whether a value came back.
-CheckResult VM::ConstructBuiltinValue(Value& v, const char* gname, unsigned int argc, const Value* argv)
-// src: PC_PDB_2019 0x1421c6ac0
-{
-    Construct(gname, *CurrentDomain, v, argc, argv, true);
-    return CheckResult(!IsException() && !v.IsNullOrUndefined());
-}
-
-} // namespace AS3
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_1421c6ac0
-
-// @f4 0x1421c6be0
-// Scaleform::GFx::AS3::ASSharedObjectLoader::End   as3_obj_net_sharedobject.cpp:228
-namespace f4m_1421c6bf0 {
-// Empty stub: returns immediately without touching any state.
-void AS3_ASSharedObjectLoader_End() {
-}
-}   // namespace f4m_1421c6bf0
 
 // @f4 0x1421c6bf0
 // Scaleform::GFx::AS3::Instances::fl_net::Socket::ExecuteCloseEvent   as3_obj_net_socket.cpp:1061
@@ -10940,27 +10622,6 @@ void* fl_net_URLVariables_MakeObject(void* object, void* output, void* source)
     return AS3_Value_Pick(output, created);
 }
 }   // namespace f4m_1421c7d90
-
-// @f4 0x1421c7de0
-// Scaleform::GFx::AS3::ASSharedObjectLoader::PopArray   as3_obj_net_sharedobject.cpp:218
-namespace f4m_1421c7df0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-};
-
-
-void AS3_ASSharedObjectLoader_PopArray(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
-    return;
-}
-}   // namespace f4m_1421c7df0
 
 // @f4 0x1421c7e00
 // Scaleform::GFx::AS3::ASSharedObjectLoader::PopObject   as3_obj_net_sharedobject.cpp:201
@@ -14611,26 +14272,6 @@ void SharedObject::sizeGet(UInt32&)
 }
 }   // namespace f4m_1421cb140
 
-// @f4 0x1421cb160
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::timeoutGet   as3_obj_net_socket.cpp:247
-namespace f4m_1421cb170 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_timeoutGet()
-{
-}
-}   // namespace f4m_1421cb170
-
-// @f4 0x1421cb170
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::timeoutSet   as3_obj_net_socket.cpp:257
-namespace f4m_1421cb180 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_timeoutSet()
-{
-}
-}   // namespace f4m_1421cb180
-
 // @f4 0x1421cb430
 // Scaleform::GFx::AS3::Instances::fl_net::NetConnection::uriGet   as3_obj_net_netconnection.cpp:153
 namespace f4m_1421cb440 {
@@ -15120,76 +14761,6 @@ void NetConnection::usingTLSGet(bool&)
 }
 }   // namespace f4m_1421cb5a0
 
-// @f4 0x1421cb5c0
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeBoolean   as3_obj_net_socket.cpp:698
-namespace f4m_1421cb5d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeBoolean()
-{
-}
-}   // namespace f4m_1421cb5d0
-
-// @f4 0x1421cb5d0
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeByte   as3_obj_net_socket.cpp:715
-namespace f4m_1421cb5e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeByte()
-{
-}
-}   // namespace f4m_1421cb5e0
-
-// @f4 0x1421cb5e0
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeBytes   as3_obj_net_socket.cpp:732
-namespace f4m_1421cb5f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeBytes()
-{
-}
-}   // namespace f4m_1421cb5f0
-
-// @f4 0x1421cb5f0
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeDouble   as3_obj_net_socket.cpp:774
-namespace f4m_1421cb600 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeDouble()
-{
-}
-}   // namespace f4m_1421cb600
-
-// @f4 0x1421cb600
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeFloat   as3_obj_net_socket.cpp:792
-namespace f4m_1421cb610 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeFloat()
-{
-}
-}   // namespace f4m_1421cb610
-
-// @f4 0x1421cb610
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeInt   as3_obj_net_socket.cpp:811
-namespace f4m_1421cb620 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeInt()
-{
-}
-}   // namespace f4m_1421cb620
-
-// @f4 0x1421cb620
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeMultiByte   as3_obj_net_socket.cpp:829
-namespace f4m_1421cb630 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeMultiByte()
-{
-}
-}   // namespace f4m_1421cb630
-
 // @f4 0x1421cb630
 // Scaleform::GFx::AS3::Instances::fl_net::Socket::writeObject   as3_obj_net_socket.cpp:880
 namespace f4m_1421cb640 {
@@ -15250,46 +14821,6 @@ void Socket::writeObject(const Value&, const Value&)
 }
 }
 }   // namespace f4m_1421cb640
-
-// @f4 0x1421cb660
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeShort   as3_obj_net_socket.cpp:887
-namespace f4m_1421cb670 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeShort()
-{
-}
-}   // namespace f4m_1421cb670
-
-// @f4 0x1421cb670
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeUTF   as3_obj_net_socket.cpp:925
-namespace f4m_1421cb680 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeUTF()
-{
-}
-}   // namespace f4m_1421cb680
-
-// @f4 0x1421cb680
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeUTFBytes   as3_obj_net_socket.cpp:950
-namespace f4m_1421cb690 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeUTFBytes()
-{
-}
-}   // namespace f4m_1421cb690
-
-// @f4 0x1421cb690
-// Scaleform::GFx::AS3::Instances::fl_net::Socket::writeUnsignedInt   as3_obj_net_socket.cpp:907
-namespace f4m_1421cb6a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void fl_net_Socket_writeUnsignedInt()
-{
-}
-}   // namespace f4m_1421cb6a0
 
 // @f4 0x142b19aa0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_hash.h:1209

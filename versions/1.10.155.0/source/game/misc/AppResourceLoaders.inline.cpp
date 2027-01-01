@@ -1,12 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AppResourceLoaders.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsprecomputedvisibility.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"

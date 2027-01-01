@@ -140,21 +140,6 @@ void* hkbDetectCloseToGroundModifier_ctor(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_141ecf220
 
-// @f4 0x141ecf280
-// hkbDetectCloseToGroundModifier::activate   hkbdetectclosetogroundmodifier.cpp:53
-namespace f4m_141ecf290 {
-class hkbContext;
-class hkbDetectCloseToGroundModifier {
-public:
-    virtual void activate(class hkbContext const &);
-};
-
-void hkbDetectCloseToGroundModifier::activate(class hkbContext const &)
-{
-    *reinterpret_cast<unsigned char*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x78) = 0;
-}
-}   // namespace f4m_141ecf290
-
 // @f4 0x141ecf290
 // hkbDetectCloseToGroundModifier::update   hkbdetectclosetogroundmodifier.cpp:130
 namespace f4m_141ecf2a0 {

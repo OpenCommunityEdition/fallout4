@@ -7,7 +7,9 @@ namespace PathBuilderOptimalLocation { bool BuildOptimalLocationPath(const BSTSm
 
 namespace PathBuilderOptimalLocation {
 
-bool PathBuilderOptimalLocationPath::BuildPath(const BSTSmartPointer<PathingRequestOptimalLocation, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderOptimalLocationPath::BuildPath(const BSTSmartPointer<PathingRequestOptimalLocation,
+                                               BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                               BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildOptimalLocationPath(aspRequest, aspRetSolution);
 }
 

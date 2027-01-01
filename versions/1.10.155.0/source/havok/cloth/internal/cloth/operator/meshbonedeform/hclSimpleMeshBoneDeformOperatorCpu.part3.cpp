@@ -55,17 +55,6 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator(int)
 }
 }   // namespace f4m_141ebc6b0
 
-// @f4 0x141ebc720
-// hclSimpleMeshBoneDeformOperator::spuElfsSupported   hclsimplemeshbonedeformoperatorcpu.cpp:29
-namespace f4m_141ebc730 {
-class hclSimpleMeshBoneDeformOperator;
-
-unsigned int hclSimpleMeshBoneDeformOperator_spuElfsSupported(const hclSimpleMeshBoneDeformOperator*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141ebc730
-
 // @f4 0x141ebc730
 // hclSimpleMeshBoneDeformOperator::spuSupported   hclsimplemeshbonedeformoperatorcpu.cpp:34
 namespace f4m_141ebc740 {
@@ -123,27 +112,6 @@ uint8_t* hclSimpleMeshBoneDeformOperator_spuSupported(SimpleMeshBoneDeformOperat
     return out;
 }
 }   // namespace f4m_141ebc740
-
-// @f4 0x141ebc770
-// hclSimpleMeshBoneDeformOperator::getBufferUsage   hclsimplemeshbonedeformoperatorcpu.cpp:137
-namespace f4m_141ebc780 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x20];
-	unsigned int u20;
-};
-
-void hclBufferUsageTracker_flagTrianglesRead(unsigned __int64, unsigned int);
-void hclBufferUsageTracker_flagAllVerticesRead(unsigned __int64, unsigned int, unsigned int);
-
-void hclSimpleMeshBoneDeformOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
-{
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
-}
-}   // namespace f4m_141ebc780
 
 // @f4 0x141ebc7b0
 // hclSimpleMeshBoneDeformOperator::getTransformSetUsage   hclsimplemeshbonedeformoperatorcpu.cpp:144

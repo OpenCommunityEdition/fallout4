@@ -109,44 +109,6 @@ TimerEventHandler::TimerEventHandler(GameVM* apGameVM) throw()
 }
 }   // namespace f4m_14146c810
 
-// @f4 0x14146c9f0
-// GameScript::TimerEventHandler::~TimerEventHandler   bgsgamescripttimereventhandler.cpp:203
-namespace f4m_14146ca00 {
-uint64_t BSTArray_dtor(uint64_t);
-uint64_t BSTArray_dtor_2(uint64_t);
-class DispatchInterface14146ca00_5e {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_142db5548[];
-extern uint64_t DAT_1459da230;
-
-uint64_t GameScript_TimerEventHandler_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x90) - 0x90) = reinterpret_cast<uintptr_t>(DAT_142db5548);
-    BSTArray_dtor((arg1 + 0x90));
-    BSTArray_dtor(arg1 + 0x78);
-    BSTArray_dtor_2(arg1 + 0x58);
-    BSTArray_dtor_2(arg1 + 0x40);
-    const uint64_t callResult5 = BSTArray_dtor_2(arg1 + 0x28);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    if (value7 == 0) {
-        DAT_1459da230 = 0;
-        return callResult5;
-    }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue8 != 0) {
-        DAT_1459da230 = 0;
-        return callResult5;
-    }
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface14146ca00_5e*>(value7)->Invoke(1);
-    DAT_1459da230 = 0;
-    return callResult6;
-}
-}   // namespace f4m_14146ca00
-
 // @f4 0x14146ca70
 // GameScript::TimerEventHandler::Update   bgsgamescripttimereventhandler.cpp:210
 namespace f4m_14146ca80 {
@@ -3626,32 +3588,6 @@ uint32_t ElementArray::BSTArray_ForEach_9(Visitor* visitor)
 }
 }   // namespace f4m_141471310
 
-// @f4 0x141471390
-// BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<GameScript::`anonymous namespace'::ScriptTimerRelayFunctor>   bstarray.h:688
-namespace f4m_1414713a0 {
-struct ElementList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void** begin() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data); }
-    void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
-};
-
-int GameScript_ScriptTimerRelayFunctor_op_call(void* context, void** element);
-
-// Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_10(ElementList* list, void* context)
-{
-    int result = 1;
-    for (void*& element : *list) {
-        result = GameScript_ScriptTimerRelayFunctor_op_call(context, &element);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_1414713a0
-
 // @f4 0x1414714b0
 // BSScript::ErrorLogger::PostError<<lambda_5ae28fa059d9cdc200eef8150ccfbbd7> >   bsscripterrorlogger.h:236
 namespace f4m_1414714c0 {
@@ -5725,30 +5661,6 @@ CachedErrorMessageImpl_f81463f1* CachedErrorMessageImpl_f81463f1::ScalarDeleting
     return this;
 }
 }   // namespace f4m_141473010
-
-// @f4 0x141473120
-// GameScript::TimerEventHandler::`scalar deleting destructor'
-namespace f4m_141473130 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void GameScript_TimerEventHandler_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* GameScript_TimerEventHandler_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GameScript_TimerEventHandler_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141473130
 
 // @f4 0x141473650
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_2a1f1212fcf0357e9924e7804aa85ce9> >::GetErrorMsg   bsscripterrorlogger.h:164

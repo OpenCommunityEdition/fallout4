@@ -135,48 +135,6 @@ void BSMultiTargetTreadTransfController_dtor(Controller* controller)
 }
 }   // namespace f4m_141c1a9e0
 
-// @f4 0x141c1aab0
-// BSMultiTargetTreadTransfController::GetBlendInterpolator   bsmultitargettreadtransfcontroller.cpp:403
-namespace f4m_141c1aac0 {
-struct EntryTable_141c1aac0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* entries;
-};
-
-struct Entry_141c1aac0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-Entry_141c1aac0* BSMultiTargetTreadTransfController_GetBlendInterpolator(const EntryTable_141c1aac0* table, uint16_t index)
-{
-    uint64_t scaled = (uint64_t)index * 5;
-    return (Entry_141c1aac0*)((uint8_t*)table->entries + scaled * 16);
-}
-}   // namespace f4m_141c1aac0
-
-// @f4 0x141c1aad0
-// BSMultiTargetTreadTransfController::GetInterpolatorTarget   bsmultitargettreadtransfcontroller.cpp:414
-namespace f4m_141c1aae0 {
-uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg2))) * 8));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    return value3;
-}
-}   // namespace f4m_141c1aae0
-
 // @f4 0x141c1aaf0
 // BSMultiTargetTreadTransfController::SetInterpolatorTarget   bsmultitargettreadtransfcontroller.cpp:425
 namespace f4m_141c1ab00 {
@@ -389,20 +347,6 @@ void BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_Upda
 }
 }   // namespace f4m_141c1ac70
 
-// @f4 0x141c1af30
-// BSMultiTargetTreadTransfController::GetInterpolatorID   bsmultitargettreadtransfcontroller.cpp:238
-namespace f4m_141c1af40 {
-uint64_t BSFixedString_QString(uint64_t, uint64_t, uint64_t, uint64_t);
-
-uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg2))) * 8));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    return BSFixedString_QString((value3 + 16), arg2, arg3, arg4);
-}
-}   // namespace f4m_141c1af40
-
 // @f4 0x141c1af50
 // BSMultiTargetTreadTransfController::GetInterpolatorIndex   bsmultitargettreadtransfcontroller.cpp:249
 namespace f4m_141c1af60 {
@@ -462,36 +406,6 @@ uint16_t NamedObjectTable::BSMultiTargetTreadTransfController_GetInterpolatorInd
     return NiInterpController_INVALID_INDEX;
 }
 }   // namespace f4m_141c1af60
-
-// @f4 0x141c1b070
-// BSMultiTargetTreadTransfController::GetInterpolator   bsmultitargettreadtransfcontroller.cpp:291
-namespace f4m_141c1b080 {
-struct EntryTable_141c1b080
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* entries;
-};
-
-struct Entry_141c1b080
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-Entry_141c1b080* BSMultiTargetTreadTransfController_GetInterpolator(const EntryTable_141c1b080* table, uint16_t index)
-{
-    uint64_t scaled = (uint64_t)index * 5;
-    return (Entry_141c1b080*)((uint8_t*)table->entries + scaled * 16);
-}
-}   // namespace f4m_141c1b080
 
 // @f4 0x141c1b0a0
 // BSMultiTargetTreadTransfController::GuaranteeTimeRange   bsmultitargettreadtransfcontroller.cpp:319
@@ -591,109 +505,6 @@ void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float t
     }
 }
 }   // namespace f4m_141c1b0b0
-
-// @f4 0x141c1b120
-// BSMultiTargetTreadTransfController::CreateBlendInterpolator   bsmultitargettreadtransfcontroller.cpp:334
-namespace f4m_141c1b130 {
-struct EntryTable_141c1b130
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* entries;
-};
-
-struct Entry_141c1b130
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-Entry_141c1b130* BSMultiTargetTreadTransfController_CreateBlendInterpolator(const EntryTable_141c1b130* table, uint16_t index)
-{
-    uint64_t scaled = (uint64_t)index * 5;
-    return (Entry_141c1b130*)((uint8_t*)table->entries + scaled * 16);
-}
-}   // namespace f4m_141c1b130
-
-// @f4 0x141c1b420
-// BSMultiTargetTreadTransfController::InterpolatorIsCorrectType   bsmultitargettreadtransfcontroller.cpp:309
-namespace f4m_141c1b430 {
-// BSMultiTargetTreadTransfController_InterpolatorIsCorrectType: calls virtual function 51 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class Inner_141c1b430 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();  // 198
-};
-
-struct Object_141c1b430 {
-    uint64_t unk00;  // 00
-
-    void BSMultiTargetTreadTransfController_InterpolatorIsCorrectType(Inner_141c1b430* a_object);
-};
-
-void Object_141c1b430::BSMultiTargetTreadTransfController_InterpolatorIsCorrectType(Inner_141c1b430* a_object)
-{
-    a_object->Unk33();
-}
-}   // namespace f4m_141c1b430
 
 // @f4 0x141c1b450
 // BSMultiTargetTreadTransfController::LinkAVObj::LinkAVObj   bsmultitargettreadtransfcontroller.h:88

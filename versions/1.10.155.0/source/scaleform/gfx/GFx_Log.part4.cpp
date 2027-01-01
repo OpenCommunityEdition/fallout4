@@ -3,49 +3,6 @@
 #include <string.h>
 #include <stdarg.h>
 
-// @f4 0x142129ba0
-// Scaleform::GFx::LogState::LogState   gfx_log.h:229
-namespace f4m_142129bb0 {
-// src: PC_PDB_2019 0x142129bb0
-
-extern "C" char DAT_142d274a0[]; // ??_7RefCountImplCore@Scaleform@@6B@
-extern "C" char DAT_142eb9e18[];
-extern "C" char DAT_142eb9e28[];
-extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
-
-namespace Scaleform {
-class Log;
-namespace GFx {
-
-class LogState {
-public:
-    void* vptr_State;         // 0x00
-    volatile int RefCount;    // 0x08
-    int pad0C;                // 0x0c
-    int SType;                // 0x10
-    int pad14;                // 0x14
-    void* vptr_LogBase;       // 0x18
-    Log* pLog;                // 0x20
-
-    LogState(Log* log);
-};
-
-LogState::LogState(Log* log)
-{
-    vptr_State = DAT_142d274a0;
-    RefCount = 1;
-    vptr_State = DAT_142eb9e18;
-    SType = 2;
-    vptr_LogBase = DAT_142eb9e28;
-    if (log)
-        Scaleform_RefCountImpl_AddRef(log);
-    pLog = log;
-}
-
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_142129bb0
-
 // @f4 0x142129f20
 // Scaleform::GFx::Format   gfx_log.cpp:80
 namespace f4m_142129f30 {

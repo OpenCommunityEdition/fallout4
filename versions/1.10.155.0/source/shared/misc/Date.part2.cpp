@@ -620,16 +620,3 @@ FullDate Date::CalculateFullDate(uint16_t dayOfYear)
     return result;
 }
 }   // namespace f4m_1401ce920
-
-// @f4 0x1401ce9c0
-// BSClamp<unsigned short>   bscoremath.inl:47
-namespace f4m_1401ce9d0 {
-// src: reasoned — clamps a stored unsigned word to an inclusive interval.
-void ClampStoredWord(uint16_t *value, uint16_t minimum, uint16_t maximum) {
-  if (*value > maximum) {
-    *value = maximum;
-  } else if (*value < minimum) {
-    *value = minimum;
-  }
-}
-}   // namespace f4m_1401ce9d0

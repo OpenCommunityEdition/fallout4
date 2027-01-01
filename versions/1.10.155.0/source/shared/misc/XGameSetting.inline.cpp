@@ -4,8 +4,10 @@ class __declspec(dllexport) Setting;
 class __declspec(dllexport) GameSettingCollection;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/misc/xgamesetting.h"
 #ifdef BETAVERSION

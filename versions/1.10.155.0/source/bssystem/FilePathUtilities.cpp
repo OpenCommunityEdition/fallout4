@@ -1,7 +1,7 @@
 #include <string.h>
 #include "bscore/bsstring.h"
 
-namespace { unsigned __int64 FindLastSlash(const char * apDirPath); }
+namespace { unsigned __int64 FindLastSlash(const char *apDirPath); }
 
 namespace FilePathUtilities {
 
@@ -10,7 +10,7 @@ bool SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName, BSStati
     unsigned __int64 uiIndexToLastSlash = FindLastSlash(apFilePath);
     if (uiIndexToLastSlash < 0xffffffffffffffff) {
         arsDirName.Set(apFilePath, uiIndexToLastSlash);
-        if (uiIndexToLastSlash != strlen(apFilePath) - 1)
+        if (uiIndexToLastSlash != BSstrlen(apFilePath) - 1)
             arsFileName.Set(&apFilePath[uiIndexToLastSlash + 1], 0);
         else
             arsFileName.Set("", 0);

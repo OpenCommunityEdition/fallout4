@@ -220,33 +220,6 @@ BGSPrimitivePlane* BGSPrimitive::CreatePlane(const NiPoint2& aSize, const NiColo
 }
 }   // namespace f4m_1401bbd40
 
-// @f4 0x1401bc290
-// BGSPrimitive::ClearGeometryData   bgsprimitive.cpp:55
-namespace f4m_1401bc2a0 {
-void BGSPrimitive_ClearGeometryData()
-{
-}
-}   // namespace f4m_1401bc2a0
-
-// @f4 0x1401bc2e0
-// BGSPrimitive::BGSPrimitive   bgsprimitive.cpp:46
-namespace f4m_1401bc2f0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	volatile unsigned __int64 u18;
-};
-extern void* DAT_142c5d288[];
-
-Object* BGSPrimitive_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c5d288;
-	apThis->u18 = 0;
-	return apThis;
-}
-}   // namespace f4m_1401bc2f0
-
 // @f4 0x1401bc300
 // BGSPrimitivePlane::BGSPrimitivePlane   bgsprimitive.cpp:226
 namespace f4m_1401bc310 {
@@ -501,38 +474,6 @@ void BGSPrimitiveSphere::BGSPrimitiveSphere_SetColor(const NiColorA& color)
 }
 }   // namespace f4m_1401bcb40
 
-// @f4 0x1401bcb80
-// BGSPrimitiveSphere::IsInside   bgsprimitive.cpp:568
-namespace f4m_1401bcb90 {
-// A point in the primitive's local space.
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    float SquaredLength() const { return x * x + y * y + z * z; }
-};
-
-// Sphere-shaped primitive of a placed object.  src: RTTI
-class BGSPrimitiveSphere
-{
-public:
-    virtual ~BGSPrimitiveSphere();
-
-    uint32_t type;   // 0x08
-    float radius;    // 0x0c
-
-    bool BGSPrimitiveSphere_IsInside(const NiPoint3& point) const;
-};
-
-// True when the local point lies strictly inside the sphere.
-bool BGSPrimitiveSphere::BGSPrimitiveSphere_IsInside(const NiPoint3& point) const
-{
-    return radius * radius > point.SquaredLength();
-}
-}   // namespace f4m_1401bcb90
-
 // @f4 0x1401bcbc0
 // BGSPrimitiveSphere::MakeMultiBoundShape   bgsprimitive.cpp:679
 namespace f4m_1401bcbd0 {
@@ -588,45 +529,6 @@ Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
 }
 }   // namespace f4m_1401bcbd0
 
-// @f4 0x1401bcd20
-// BSMultiBoundSphere::BSMultiBoundSphere   bsmultiboundsphere.h:49
-namespace f4m_1401bcd30 {
-class BSMultiBoundShape
-{
-public:
-	BSMultiBoundShape();
-	virtual ~BSMultiBoundShape();
-
-	uint64_t unk08;  // 08
-	uint32_t unk10;  // 10
-	uint32_t unk14;  // 14
-};
-
-class BSMultiBoundSphere : public BSMultiBoundShape
-{
-public:
-	BSMultiBoundSphere(const NiPoint3& arCenter, float afRadius);
-	virtual ~BSMultiBoundSphere();
-
-	struct Radius
-	{
-		Radius(float af) : f(af) {}
-		float f;
-	};
-
-	NiPoint3 kCenter;  // 18
-	Radius fRadius;    // 24
-};
-
-// src: PC_PDB_2019 0x1401bcd30
-BSMultiBoundSphere::BSMultiBoundSphere(const NiPoint3& arCenter, float afRadius)
- :
-	kCenter(arCenter),
-	fRadius(afRadius)
-{
-}
-}   // namespace f4m_1401bcd30
-
 // @f4 0x1401bcf80
 // BSOcclusionShape::operator new   bsocclusionshape.h:54
 namespace f4m_1401bcf90 {
@@ -663,53 +565,6 @@ void BSOcclusionShape_op_delete(void* block)
     MemoryManager_Deallocate(&DAT_1438cc980, block, true);
 }
 }   // namespace f4m_1401bcfe0
-
-// @f4 0x1401bd080
-// BGSPrimitive::`scalar deleting destructor'
-namespace f4m_1401bd090 {
-extern const unsigned char DAT_142c5d288[];
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* initFence);
-void MemoryManager_Deallocate(unsigned char* cbuffer, void* block, bool aligned);
-
-// BSFadeNode reference-counted base from the PDB type layout. // src: PDB 1.10.155
-struct BSFadeNode
-{
-    virtual void dtr_NiRefObject(); // vtable slot 0
-    virtual void DeleteThis();      // vtable slot 1
-    volatile long m_uiRefCount;     // +0x08
-};
-
-// BGSPrimitive from the PDB class layout. // src: PDB 1.10.155
-struct BGSPrimitive
-{
-    const unsigned char* vftable; // +0x00
-    int eType;                    // +0x08
-    float Radii[3];               // +0x0C
-    BSFadeNode* spNode;           // +0x18
-};
-
-// BGSPrimitive::`scalar deleting destructor' // src: PDB 1.10.155
-BGSPrimitive* BGSPrimitive_scalar_deleting_destructor(BGSPrimitive* thisObj, int flags)
-{
-    thisObj->vftable = DAT_142c5d288;
-
-    BSFadeNode* node = thisObj->spNode;
-    if (node != nullptr && _InterlockedDecrement(&node->m_uiRefCount) == 0)
-        node->DeleteThis();
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, thisObj, false);
-    }
-
-    return thisObj;
-}
-}   // namespace f4m_1401bd090
 
 // @f4 0x1401bd0f0
 // BGSPrimitiveBox::`scalar deleting destructor'
@@ -917,38 +772,6 @@ extern "C" BGSPrimitive_1401bd170* BGSPrimitiveSphere_scalar_deleting_destructor
     return self;
 }
 }   // namespace f4m_1401bd2c0
-
-// @f4 0x1401bd320
-// BSMultiBoundSphere::`scalar deleting destructor'
-namespace f4m_1401bd330 {
-extern char DAT_142c4cc38;
-extern long NiRefObject_ms_uiObjects;
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls1401bd330 {
-public:
-    void* vtbl;         // +0x00
-
-    Cls1401bd330* BSMultiBoundSphere_scalar_deleting_destructor(int flags);
-};
-
-Cls1401bd330* Cls1401bd330::BSMultiBoundSphere_scalar_deleting_destructor(int flags)
-{
-    vtbl = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_1401bd330
 
 // @f4 0x1401bd380
 // BSPortal::`scalar deleting destructor'

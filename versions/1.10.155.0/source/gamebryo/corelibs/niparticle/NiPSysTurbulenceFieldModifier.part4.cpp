@@ -77,59 +77,6 @@ NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifie
 }
 }   // namespace f4m_141c7ad10
 
-// @f4 0x141c7ae70
-// NiPSysTurbulenceFieldModifier::LoadBinary   nipsysturbulencefieldmodifier.cpp:239
-namespace f4m_141c7ae80 {
-// NiPSysTurbulenceFieldModifier::LoadBinary (vtable slot 27): reads the base
-// field-modifier data, then the frequency, and works out the frequency timer.
-
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t absolutePos;
-};
-
-struct NiStream
-{
-    char pad000[0x398];
-    NiBinaryStream* istr;
-};
-
-struct NiPSysTurbulenceFieldModifier
-{
-    char pad00[0x50];
-    float frequency;       // +0x50
-    float frequencyTimer;  // +0x54
-};
-
-void NiPSysFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream* stream);
-
-extern const float DAT_142c4caf0;
-extern const float DAT_142c48d60;
-
-inline void StreamRead(NiStream* stream, float* value)
-{
-    NiBinaryStream* s = stream->istr;
-    s->absolutePos += s->DoRead(value, 4);
-}
-
-void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream* stream)
-{
-    NiPSysFieldModifier_LoadBinary(self, stream);
-    StreamRead(stream, &self->frequency);
-    float frequency = self->frequency;
-    if (!(frequency >= DAT_142c4caf0))
-        self->frequencyTimer = 10000.0f;
-    else
-        self->frequencyTimer = DAT_142c48d60 / frequency;
-}
-}   // namespace f4m_141c7ae80
-
 // @f4 0x141c7af20
 // NiPSysTurbulenceFieldModifier::SaveBinary   nipsysturbulencefieldmodifier.cpp:268
 namespace f4m_141c7af30 {
@@ -237,30 +184,6 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_CreateObject()
 }
 }   // namespace f4m_141c7afd0
 
-// @f4 0x141c7b080
-// NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier   nipsysturbulencefieldmodifier.cpp:29
-namespace f4m_141c7b090 {
-uint64_t NiPSysFieldModifier_ctor_2(float, uint64_t, uint64_t, uint64_t, float, uint8_t, float);
-
-extern unsigned char DAT_142e2ca58[];
-
-uint64_t NiPSysTurbulenceFieldModifier_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5, uint64_t arg6, float arg7, float arg8)
-{
-    NiPSysFieldModifier_ctor_2(arg5, arg2, arg3, arg4, arg5, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg6))), arg7);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x58) = 0xff7fffffu;
-    const float value731 = 9.99999975e-05f;
-    *reinterpret_cast<float*>(arg1 + 0x50) = arg8;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e2ca58);
-    if (!(arg8 >= value731)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x54) = 0x461c4000;
-    } else {
-        const float value1061 = 1.0f;
-        *reinterpret_cast<float*>(arg1 + 0x54) = (value1061 / arg8);
-    }
-    return arg1;
-}
-}   // namespace f4m_141c7b090
-
 // @f4 0x141c7b480
 // NiPSysTurbulenceFieldModifier::ProcessClone   nipsysturbulencefieldmodifier.cpp:208
 namespace f4m_141c7b490 {
@@ -334,40 +257,6 @@ void NiPSysTurbulenceFieldModifier_ProcessClone(NiPSysTurbulenceFieldModifier* s
     }
 }
 }   // namespace f4m_141c7b490
-
-// @f4 0x141c7b590
-// NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier   nipsysturbulencefieldmodifier.cpp:46
-namespace f4m_141c7b5a0 {
-struct NiPSysTurbulenceFieldModifier;
-
-void NiPSysFieldModifier_ctor(NiPSysTurbulenceFieldModifier* modifier); // base class constructor
-
-// src: RTTI
-struct NiPSysTurbulenceFieldModifier
-{
-    // The base class constructor has no name to call it by yet, so this constructor only installs the vtable.
-    NiPSysTurbulenceFieldModifier() {}
-    virtual void unk00();
-
-    NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_ctor_2();
-
-    uint8_t unk08[0x48];
-    float   frequency;      // 0x50
-    float   updateInterval; // 0x54
-    float   lastUpdate;     // 0x58
-};
-
-// Constructor, written out by hand: base class, vtable, then the members.
-NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier_ctor_2()
-{
-    NiPSysFieldModifier_ctor(this);
-    this->NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier();
-    frequency = 0.0f;
-    lastUpdate = -FLT_MAX;
-    updateInterval = 10000.0f;
-    return this;
-}
-}   // namespace f4m_141c7b5a0
 
 // @f4 0x141c7b6d0
 // NiPSysTurbulenceFieldModifier::UpateNoAttenuation   nipsysturbulencefieldmodifier.cpp:159
@@ -594,30 +483,6 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
   }
 }
 }   // namespace f4m_141c7b6e0
-
-// @f4 0x141c7ba40
-// NiPSysTurbulenceFieldModifier::`scalar deleting destructor'
-namespace f4m_141c7ba50 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysTurbulenceFieldModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c7ba50
 
 // @f4 0x142af3e00
 // `dynamic initializer for 'NiPSysTurbulenceFieldModifier::ms_RTTI''   nipsysturbulencefieldmodifier.cpp:21

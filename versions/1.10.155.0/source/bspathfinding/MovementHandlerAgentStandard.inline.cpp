@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerAgentStandard.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementquerydeltas.h"
 #include "bspathfinding/imovementquerypathingstate.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementhandleragentstandard.h"
 #include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bsfixedstring.h"

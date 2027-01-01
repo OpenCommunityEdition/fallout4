@@ -2,15 +2,23 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSStoryEventMember;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/events/bgsstoryevent.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/events/bgsstoryeventmember.h"
+#ifdef BETAVERSION
+#include "bscore/bstarrayalg.h"
+#endif
 
 template unsigned int BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add<unsigned int, void const *>(unsigned int, void const *);
 template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::ConstructItems<unsigned int, void const *>(unsigned int, unsigned int, unsigned int, void const *);
@@ -35,3 +43,17 @@ template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::ConstructDefaultIt
 template void BSTArray<BGSRegisteredStoryEvent, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::SetSize(unsigned int);
+
+#ifdef BETAVERSION
+template void AllocateSufficient<BGSStoryEventDebugText, BSTArrayHeapAllocator>(BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator> &, unsigned int);
+template BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::~BSTArray();
+template BGSStoryEventDebugText & BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned int BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template unsigned int BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::QAllocSize() const;
+template void BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template bool BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+#endif

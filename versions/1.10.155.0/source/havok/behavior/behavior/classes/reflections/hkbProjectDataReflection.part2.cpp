@@ -6,17 +6,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x14174c5c0
-// hkbProjectData::staticClass   hkbprojectdatareflection.cpp:65
-namespace f4m_14174c5d0 {
-extern unsigned char hkbProjectDataClass_f[];
-
-void* hkbProjectData_staticClass()
-{
-    return hkbProjectDataClass_f;
-}
-}   // namespace f4m_14174c5d0
-
 // @f4 0x14174c5d0
 // finishLoadedObjecthkbProjectData   hkbprojectdatareflection.cpp:72
 namespace f4m_14174c5e0 {

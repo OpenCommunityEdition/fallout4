@@ -176,192 +176,6 @@ int Owner::BGSAutoWater_CloneWaterRipples()
 }
 }   // namespace f4m_1407d16f0
 
-// @f4 0x1407d1dd0
-// <lambda_4f536c8038c951c4f4cc62341885eaa9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407d1de0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4f536c80_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407d1de0
-
-// @f4 0x1407d1e50
-// <lambda_6cce5e85d2c8a7c93260018de7a0005d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407d1e60 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_6cce5e85_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407d1e60
-
-// @f4 0x1407d1ee0
-// <lambda_be002b9e9c8b707512fb416448411d1b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407d1ef0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_be002b9e_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407d1ef0
-
-// @f4 0x1407d1f30
-// <lambda_be002b9e9c8b707512fb416448411d1b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407d1f40 {
-struct RefTarget {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern char* DAT_1438ccfd0;
-void BSResource_EntryDBBase_ForceLoadEntry(void* owner, RefTarget* target);
-
-bool lambda_be002b9e(RefTarget** targetRef)
-{
-    char* owner = DAT_1438ccfd0;
-    RefTarget* target = *targetRef;
-    uint32_t kind = target->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(owner + 0x100, target);
-        target->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1407d1f40
-
-// @f4 0x1407d1fb0
-// <lambda_dc76ac0ce4436b867ff0c372a4f84e86>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407d1fc0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_dc76ac0c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407d1fc0
-
-// @f4 0x1407d1fd0
-// <lambda_dc76ac0ce4436b867ff0c372a4f84e86>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407d1fe0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_dc76ac0c(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407d1fe0
-
-// @f4 0x1407d20e0
-// ReverseRemoveAt<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>   bstarrayalg.inl:454
-namespace f4m_1407d20f0 {
-// A 0x10-byte container element.  src: reasoned name
-struct Element
-{
-    uint8_t m_auData[0x10];
-};
-
-// The cursor/source container.  src: reasoned name
-struct Cursor
-{
-    Element* m_pAt0;      // 0x00
-};
-
-// The array container.  src: reasoned name
-struct ElementArray
-{
-    Element* m_pAt0;      // 0x00
-    uint8_t m_auUnk008[8];// 0x08
-    uint32_t m_uiAt10;    // 0x10
-};
-
-// Moves the cursor to the erased element.  src: reasoned name
-extern "C" void BSTArray_RemoveAt(ElementArray* pArray, Cursor* pCursor, Element** ppElement);
-
-// Removes one element and fixes the cursor.  src: reasoned name
-Cursor* ReverseRemoveAt_f(Cursor* pCursor, ElementArray* pArray, Element** ppElement)
-{
-    Element* pElement = *ppElement;
-    BSTArray_RemoveAt(pArray, pCursor, &pElement);
-
-    Element* pLast;
-    if (pArray->m_uiAt10 == 0)
-        pLast = NULL;
-    else
-        pLast = pArray->m_pAt0 - 1;
-
-    if (pCursor->m_pAt0 != pLast)
-        pCursor->m_pAt0 = pCursor->m_pAt0 - 1;
-
-    return pCursor;
-}
-}   // namespace f4m_1407d20f0
-
-// @f4 0x1407d2150
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>   bstarray.inl:72
-namespace f4m_1407d2160 {
-void BSTArray_InitialSetup(void*, int, int);
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void* BSTArray_ctor(void* apArg1, int apArg2, int apArg3)
-{
-    BSTArrayHeapAllocator_ctor(apArg1);
-    BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
-    BSTArray_InitialSetup(apArg1, apArg2, apArg3);
-    return apArg1;
-}
-}   // namespace f4m_1407d2160
-
 // @f4 0x1407d2250
 // `anonymous namespace'::BoundBuilder::BoundBuilder   bgsautowater.cpp:140
 namespace f4m_1407d2260 {
@@ -388,32 +202,6 @@ uint64_t BoundBuilder_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1407d2260
 
-// @f4 0x1407d2310
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1407d2320 {
-struct Anonymous_namespace_SubBound;  // `anonymous_namespace'::SubBound
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<`anonymous_namespace'::SubBound, BSTArrayHeapAllocator>
-struct Anonymous_namespace_SubBoundArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void Anonymous_namespace_SubBoundArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1407d2320
-
 // @f4 0x1407d2430
 // `anonymous namespace'::BoundBuilder::~BoundBuilder
 namespace f4m_1407d2440 {
@@ -431,30 +219,6 @@ void BoundBuilder_dtor(Arr* self)
     BSTArrayHeapAllocator_dtor(self);
 }
 }   // namespace f4m_1407d2440
-
-// @f4 0x1407d2570
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::Add   bstarray.inl:602
-namespace f4m_1407d2580 {
-struct Item16 {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint32_t d;
-};
-
-struct Item16Array : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-uint32_t BSTArray_Add_2(Item16Array* array, const Item16* item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(Item16));
-    Item16* slot = &static_cast<Item16*>(array->data)[index];
-    if (slot)
-        *slot = *item;
-    return index;
-}
-}   // namespace f4m_1407d2580
 
 // @f4 0x1407d25e0
 // `anonymous namespace'::BoundBuilder::AddPoint   bgsautowater.cpp:159
@@ -524,46 +288,6 @@ void BoundBuilder_AddPoint(AreaRectList* list, const float* point)
     new (&static_cast<AreaRect*>(list->allocator.data)[index]) AreaRect(around);
 }
 }   // namespace f4m_1407d25f0
-
-// @f4 0x1407d27d0
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1407d27e0 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 16);
-}
-}   // namespace f4m_1407d27e0
-
-// @f4 0x1407d2850
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1407d2860 {
-struct Anonymous_namespace_SubBound;  // `anonymous_namespace'::SubBound
-
-// BSTArray<`anonymous_namespace'::SubBound, BSTArrayHeapAllocator>
-struct Anonymous_namespace_SubBoundArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_SubBoundArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1407d2860
 
 // @f4 0x1407d2900
 // `anonymous namespace'::BoundBuilder::Coalesce   bgsautowater.cpp:144
@@ -719,27 +443,6 @@ void BoundBuilder_GetMultiBounds(const Array<ShapeParameters>* source, Array<Sha
 }
 }   // namespace f4m_1407d2c90
 
-// @f4 0x1407d2d60
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_1407d2d70 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 16);
-}
-}   // namespace f4m_1407d2d70
-
 // @f4 0x1407d2da0
 // BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::InitialSetup   bstarray.inl:1495
 namespace f4m_1407d2db0 {
@@ -793,134 +496,6 @@ bool BSTArray_InitialSetup(SubBoundArray* pArray, uint32_t aiReserveSize, uint32
 }
 }   // namespace f4m_1407d2db0
 
-// @f4 0x1407d2ec0
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_1407d2ed0 {
-struct Anonymous_namespace_SubBound;  // `anonymous_namespace'::SubBound
-
-// BSTArray<`anonymous_namespace'::SubBound, BSTArrayHeapAllocator>
-struct Anonymous_namespace_SubBoundArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_SubBoundArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(`anonymous_namespace'::SubBound) */);
-}
-}   // namespace f4m_1407d2ed0
-
-// @f4 0x1407d2f60
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_1407d2f70 {
-void BSTArray_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
-    }
-}
-}   // namespace f4m_1407d2f70
-
-// @f4 0x1407d2fc0
-// BSTArray<`anonymous namespace'::SubBound,BSTArrayHeapAllocator>::RemoveAt   bstarray.inl:1076
-namespace f4m_1407d2fd0 {
-// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
-
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-struct FACTION_RANK
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
-    ~BSTArrayIterator() {}
-
-    T* ptr;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // Destroys count elements from index and closes the gap.
-    void Remove(uint32_t index, uint32_t count)
-    {
-        T* items = static_cast<T*>(this->data);
-        if (count == size) {
-            if (items) {
-                for (uint32_t i = 0; i < size; ++i) {
-                    items[i].~T();
-                }
-                size = 0;
-            }
-        } else {
-            for (uint32_t i = 0; i < count; ++i) {
-                items[index + i].~T();
-            }
-            MoveItems(items, index, index + count, size - index - count, sizeof(T));
-            size -= count;
-        }
-    }
-
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
-
-    BSTArrayIterator<T> RemoveAt_1407d2fd0(BSTArrayIterator<T> it);
-};
-
-// Removes the element the iterator points at; returns an iterator to the element now at that index.
-// src: PC_PDB_2019 0x1407d2fd0
-template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt_1407d2fd0(BSTArrayIterator<T> it)
-{
-    uint32_t index = IndexOf(it);
-    Remove(index, 1);
-    return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
-}
-
-template BSTArrayIterator<FACTION_RANK> BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::RemoveAt_1407d2fd0(BSTArrayIterator<FACTION_RANK>);
-}   // namespace f4m_1407d2fd0
-
-// @f4 0x142a67e40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a67e50 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a67e50
-
-// @f4 0x142a67e50
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a67e60 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a67e60
-
 // @f4 0x142a67e60
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a67e70 {
@@ -931,18 +506,6 @@ void* init_MaxKeyValue_4(void) {
     return atexit_f(&destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_142a67e70
-
-// @f4 0x142a67e70
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a67e80 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a67e80
 
 // @f4 0x142a67e80
 // `anonymous namespace'::`dynamic initializer for 'fInclusiveSpanC''   bgsautowater.cpp:40
@@ -969,26 +532,6 @@ void init_fVertSpanC()
 	fVertSpanC_f = DAT_142d02434 * CELL_WIDTH_FLOAT;
 }
 }   // namespace f4m_142a67eb0
-
-// @f4 0x142bbf2a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bbf2b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bbf2b0
-
-// @f4 0x142bbf2b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bbf2c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142bbf2c0
 
 // @f4 0x142bbf2c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

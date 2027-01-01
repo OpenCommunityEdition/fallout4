@@ -191,60 +191,6 @@ bool NiFloatData::Equals(NiFloatData* other)
 }
 }   // namespace f4m_141c336b0
 
-// @f4 0x141c33740
-// NiBoolData::CreateObject   nibooldata.cpp:99
-namespace f4m_141c33750 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
-struct ScopedMemoryContext_141c33750
-{
-    explicit ScopedMemoryContext_141c33750(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_141c33750() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class NiObject_FUN_141b94ee0
-{
-public:
-    NiObject_FUN_141b94ee0() throw();
-    virtual void Slot0();
-    long references;
-    char unknown0c[4];
-};
-
-class NiBoolData : public NiObject_FUN_141b94ee0
-{
-public:
-    NiBoolData() throw() : count(0), keys(0), keyType(0), flag(0) {}
-    virtual void Slot0();
-
-    static void* operator new(size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-    }
-
-    uint32_t count;
-    uint32_t pad14;
-    void* keys;
-    uint32_t keyType;
-    uint8_t flag;
-};
-
-NiBoolData* NiBoolData_CreateObject()
-{
-    ScopedMemoryContext_141c33750 context(0x74);
-    return new NiBoolData;
-}
-}   // namespace f4m_141c33750
-
 // @f4 0x141c33880
 // NiBoolData::ReplaceAnim   nibooldata.cpp:30
 namespace f4m_141c33890 {
@@ -391,41 +337,6 @@ void* NiBoolKey_vector_deleting_destructor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 }   // namespace f4m_141c33bc0
-
-// @f4 0x141c33c40
-// NiBoolData::`scalar deleting destructor'
-namespace f4m_141c33c50 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBoolData_dtor(void*, int);
-
-void* NiBoolData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiBoolData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c33c50
-
-// @f4 0x141c33d20
-// NiBoolKey::GetSaveFunction   niboolkey.inl:139
-namespace f4m_141c33d30 {
-extern void* DAT_145c0b690[];
-
-void* NiBoolKey_GetSaveFunction(int32_t index)
-{
-    return DAT_145c0b690[index];
-}
-}   // namespace f4m_141c33d30
 
 // @f4 0x142af1560
 // `dynamic initializer for 'NiBoolData::ms_RTTI''   nibooldata.cpp:20

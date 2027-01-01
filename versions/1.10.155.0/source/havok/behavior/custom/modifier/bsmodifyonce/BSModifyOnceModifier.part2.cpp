@@ -491,22 +491,6 @@ extern "C" bool BSModifyOnceModifier_isValid(FUN_141f6f7c0_Struct* self, void* u
 }
 }   // namespace f4m_141f6f7c0
 
-// @f4 0x141f6f800
-// BSModifyOnceModifier::getMaxNumChildren   bsmodifyoncemodifier.cpp:153
-namespace f4m_141f6f810 {
-class BSModifyOnceModifier;
-
-// src: RTTI (slot 11 of BSModifyOnceModifier's vtable); the function's name is not known. Returns 2 unless the
-// modifier's state (+0x42) is 2 or bit 0 of the flags is set; then 0.
-int BSModifyOnceModifier_getMaxNumChildren(BSModifyOnceModifier* object, uint8_t flags)
-{
-    if (reinterpret_cast<const char*>(object)[0x42] == 2 || (flags & 1)) {
-        return 0;
-    }
-    return 2;
-}
-}   // namespace f4m_141f6f810
-
 // @f4 0x141f6f820
 // BSModifyOnceModifier::getChildren   bsmodifyoncemodifier.cpp:162
 namespace f4m_141f6f830 {

@@ -20,7 +20,6 @@
 "3": {
 "?BSPCGamepadDevice_Initialize@f4m_141b32510@@YAXPEAUObject@1@@Z": "?Initialize@BSPCGamepadDevice@@UEAAXXZ",
 "?BSPCGamepadDevice_SetVibration@f4m_141b32960@@YA_K_KMM@Z": "?SetVibration@BSPCGamepadDevice@@UEAAXMM@Z",
-"?BSPCGamepadDevice_Shutdown@f4m_141b32900@@YAXPEAVBSPCGamepadDevice@1@@Z": "?Shutdown@BSPCGamepadDevice@@UEAAXXZ",
 "?ControlMap_SwitchGamepadBindings@f4m_141b32510@@YAX_KI@Z": "?SwitchGamepadBindings@ControlMap@@QEAAXW4PC_GAMEPAD_TYPE@@@Z",
 "?DAT_1459da210@f4m_141b32510@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
 "?InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100@f4m_141b32910@@YAXPEAE@Z": "?ClearInputState@BSPCGamepadDevice@@UEAAXXZ",

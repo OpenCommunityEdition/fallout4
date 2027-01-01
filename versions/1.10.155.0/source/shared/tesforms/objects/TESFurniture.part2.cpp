@@ -2054,49 +2054,6 @@ TESContainer* TESFurniture::GetOrAddContainer()
 }
 }   // namespace f4m_140316b40
 
-// @f4 0x140318ea0
-// ConcreteBoundObjectFormFactory<TESFurniture,42,22,3>::~ConcreteBoundObjectFormFactory<TESFurniture,42,22,3>
-namespace f4m_140318eb0 {
-// The destructor of ConcreteFormFactory<TESFurniture, 42>: clears the factory slot of form type 42 (0x2a), then
-// destroys the base part.  src: RTTI (the vtable it stores)
-
-void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase_140318eb0 {
-public:
-    virtual ~FormFactoryBase_140318eb0() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
-class TESFurniture;  // src: RTTI
-
-// The factory for one form class and its form type.  src: RTTI
-template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public FormFactoryBase_140318eb0 {
-public:
-    void ConcreteBoundObjectFormFactory_dtor();
-    virtual ~ConcreteFormFactory();
-};
-
-template <class T, uint32_t FORM_TYPE>
-ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
-{
-    IFormFactory_UnregisterFormFactory(FORM_TYPE);
-}
-
-// The same code as the destructor, under its own address (the destructor's name belongs to another copy of it).
-template <class T, uint32_t FORM_TYPE>
-void ConcreteFormFactory<T, FORM_TYPE>::ConcreteBoundObjectFormFactory_dtor()
-{
-    this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
-}
-
-template void ConcreteFormFactory<TESFurniture, 42>::ConcreteBoundObjectFormFactory_dtor();
-}   // namespace f4m_140318eb0
-
 // @f4 0x142b64030
 // `anonymous namespace'::`dynamic atexit destructor for 'sFurnitureFactory''
 namespace f4m_142b64040 {

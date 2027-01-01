@@ -23,31 +23,6 @@ Object_14232f770* Object_14232f770::RenderQueue_Iterator_ctor(void* pointer, uin
 }
 }   // namespace f4m_14232f770
 
-// @f4 0x14232f770
-// Scaleform::Render::RQCacheInterface::RQCacheInterface   render_primitive.h:793
-namespace f4m_14232f780 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields10And0And8(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    return fields;
-}
-}   // namespace f4m_14232f780
-
-// @f4 0x14232f780
-// Scaleform::Render::RenderQueue::RenderQueue   render_queue.cpp:30
-namespace f4m_14232f790 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    fields[24] = 0;
-    return fields;
-}
-}   // namespace f4m_14232f790
-
 // @f4 0x14232f7a0
 // Scaleform::Render::RenderQueueProcessor::RenderQueueProcessor   render_queue.cpp:108
 namespace f4m_14232f7b0 {
@@ -85,93 +60,6 @@ Processor::Processor(void* queue, void* hal)
     f108 = 0;
 }
 }   // namespace f4m_14232f7b0
-
-// @f4 0x14232f7e0
-// Scaleform::Render::RenderQueue::~RenderQueue   render_queue.cpp:34
-namespace f4m_14232f7f0 {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* object);
-};
-
-struct ObjectHolder
-{
-    uint8_t unknown000[8];
-    void* unknown008;
-};
-
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
-
-void Render_RenderQueue_dtor(ObjectHolder* holder)
-{
-    void* object = holder->unknown008;
-    if (object != NULL)
-    {
-        Scaleform_Memory_pGlobalHeap->unknown060(object);
-        holder->unknown008 = NULL;
-    }
-}
-}   // namespace f4m_14232f7f0
-
-// @f4 0x14232f810
-// Scaleform::Render::RenderQueueProcessor::~RenderQueueProcessor   render_queue.cpp:113
-namespace f4m_14232f820 {
-// Does nothing (an empty override or callback).
-void Render_RenderQueueProcessor_dtor()
-{
-}
-}   // namespace f4m_14232f820
-
-// @f4 0x14232f820
-// Scaleform::Render::RenderQueue::Iterator::operator=   render_queue.h:100
-namespace f4m_14232f830 {
-// A 12-byte record: a pointer and a 32-bit value.
-struct PointerAndValue_14232f830
-{
-	void* m_pointer;       // 00
-	unsigned int m_value;  // 08
-
-	void RenderQueue_Iterator_op_assign(const PointerAndValue_14232f830& a_other);
-};
-
-// Copies the pointer and the value from another record.
-void PointerAndValue_14232f830::RenderQueue_Iterator_op_assign(const PointerAndValue_14232f830& a_other)
-{
-	m_pointer = a_other.m_pointer;
-	m_value = a_other.m_value;
-}
-}   // namespace f4m_14232f830
-
-// @f4 0x14232f830
-// Scaleform::Render::RenderQueue::Iterator::operator!=   render_queue.h:111
-namespace f4m_14232f840 {
-// An object with a 32-bit value at +0x8.
-struct Keyed_14232f840
-{
-	void* unk00;  // 00
-	int m_key;    // 08
-
-	bool RenderQueue_Iterator_op_differs(const Keyed_14232f840& a_other) const;
-};
-
-// True when the two objects carry different keys.
-bool Keyed_14232f840::RenderQueue_Iterator_op_differs(const Keyed_14232f840& a_other) const
-{
-	return m_key != a_other.m_key;
-}
-}   // namespace f4m_14232f840
 
 // @f4 0x14232f840
 // Scaleform::Render::RenderQueue::Iterator::operator++   render_queue.h:117
@@ -222,24 +110,6 @@ void Render_RenderQueue_AdvanceTail(BufferList* object)
         object->index = 0;
 }
 }   // namespace f4m_14232f870
-
-// @f4 0x14232f890
-// Scaleform::Render::RQCacheInterface::AreCachesLocked   render_primitive.h:802
-namespace f4m_14232f8a0 {
-struct Object_14232f8a0
-{
-    bool Render_RQCacheInterface_AreCachesLocked() const;
-
-    uint8_t unk00[0x10];
-    uint32_t value; // 0x10
-};
-
-// Compares the field with zero.
-bool Object_14232f8a0::Render_RQCacheInterface_AreCachesLocked() const
-{
-    return value != 0;
-}
-}   // namespace f4m_14232f8a0
 
 // @f4 0x14232f8a0
 // Scaleform::Render::RenderQueueProcessor::BeginFrame   render_queue.cpp:117
@@ -632,76 +502,6 @@ extern "C" void* Render_RenderQueue_ReserveHead(FUN_14232fb80_Struct* self)
     return reinterpret_cast<uint8_t*>(self->unk08) + (static_cast<uint64_t>(r9d) << 4);
 }
 }   // namespace f4m_14232fb80
-
-// @f4 0x14232fbb0
-// Scaleform::Render::RenderQueue::Shutdown   render_queue.cpp:61
-namespace f4m_14232fbc0 {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* object);
-};
-
-struct ObjectHolder
-{
-    uint8_t unknown000[8];
-    void* unknown008;
-};
-
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
-
-void Render_RenderQueue_Shutdown(ObjectHolder* holder)
-{
-    void* object = holder->unknown008;
-    if (object != NULL)
-    {
-        Scaleform_Memory_pGlobalHeap->unknown060(object);
-        holder->unknown008 = NULL;
-    }
-}
-}   // namespace f4m_14232fbc0
-
-// @f4 0x14232fbe0
-// Scaleform::Render::RQCacheInterface::UnlockCaches   render_primitive.h:804
-namespace f4m_14232fbf0 {
-struct Cls_14232fbf0 {
-    void* ptr00;
-    void* ptr08;
-    uint32_t flags10;
-    uint32_t unk14;
-};
-
-extern "C" void Render_RQCacheInterface_UnlockCaches(Cls_14232fbf0* self)
-{
-    uint32_t bit = 1;
-    Cls_14232fbf0* p = self;
-    uint32_t* flags = &self->flags10;
-    uint64_t count = 2;
-    do {
-        if ((*flags & bit) != 0) {
-            void* obj = p->ptr00;
-            if (obj != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(obj);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(obj);
-            }
-        }
-        bit = (bit << 1) | (bit >> 31);
-        p = reinterpret_cast<Cls_14232fbf0*>(reinterpret_cast<uint8_t*>(p) + 8);
-        --count;
-    } while (count != 0);
-}
-}   // namespace f4m_14232fbf0
 
 // @f4 0x14232fc40
 // Scaleform::Render::RenderQueueProcessor::drawProcessedPrimitives   render_queue.cpp:134

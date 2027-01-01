@@ -6,6 +6,7 @@ class __declspec(dllexport) hknpBSCharacterRigidBody;
 #include "bscore/bstarray.h"
 #include "bshavok/bhkcharacterrigidbody.h"
 #include "bshavok/bhkcharrigidbodymanager.h"
+#include "bshavok/bhkconvert.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbodylistener.h"

@@ -112,21 +112,6 @@ uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14250ffb0
 
-// @f4 0x142510010
-// BSNavmeshTriangleEdgePortal::FixupNumericID   bsnavmeshportal.cpp:73
-namespace f4m_142510020 {
-struct Visitor_142510020 {
-    virtual void Unused0();
-    virtual void Visit(void* object);
-};
-
-// Lets the visitor it is given visit the object (the visitor's second virtual function).
-void BSNavmeshTriangleEdgePortal_FixupNumericID(void* object, Visitor_142510020* visitor)
-{
-    visitor->Visit(object);
-}
-}   // namespace f4m_142510020
-
 // @f4 0x142510030
 // BSNavmeshTriangleEdgePortal::IsValid   bsnavmeshportal.cpp:82
 namespace f4m_142510040 {
@@ -213,33 +198,6 @@ void BSNavmeshTriangleDoorPortal_Read(char* object, Stream_1425100e0* stream)
     BSTPathingFactoryManager_Read(stream, object);
 }
 }   // namespace f4m_1425100e0
-
-// @f4 0x142510110
-// BSNavmeshTriangleDoorPortal::FixupNumericID   bsnavmeshportal.cpp:127
-namespace f4m_142510120 {
-struct Target_142510120
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void Call(); // slot 5
-};
-
-struct Object_142510120
-{
-    void BSNavmeshTriangleDoorPortal_FixupNumericID();
-
-    Target_142510120* target; // 0x00
-};
-
-// Forwards to the target.
-void Object_142510120::BSNavmeshTriangleDoorPortal_FixupNumericID()
-{
-    target->Call();
-}
-}   // namespace f4m_142510120
 
 // @f4 0x142510120
 // BSNavmeshTriangleDoorPortal::IsValid   bsnavmeshportal.cpp:136

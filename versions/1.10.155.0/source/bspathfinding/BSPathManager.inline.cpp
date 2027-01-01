@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathManager;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -18,15 +20,21 @@ class __declspec(dllexport) BSPathManager;
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/bspathmanager.local.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmanager.h"
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "bscore/bstarrayalg.h"
+#endif
 
 template unsigned int BSCRC32::CRC<BSPathingRequest *>(BSPathingRequest *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSPathingRequest *>(BSPathingRequest *const &, unsigned int, BSIntToType<8>);
+template void BSTHashMapBase<BSTHashMapTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>>>>::ClearEach<ClearDataMapFunctor>(ClearDataMapFunctor const &, bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<ClearDataMapFunctor>(ClearDataMapFunctor const &, bool);
 template void BSTArray<BSRayCastPath *, BSTArrayHeapAllocator>::ConstructItems<BSRayCastPath *const &>(unsigned int, unsigned int, BSRayCastPath *const &);
 template void BSTArray<BSRayCastPathRequest *, BSTArrayHeapAllocator>::ConstructItems<BSRayCastPathRequest *const &>(unsigned int, unsigned int, BSRayCastPathRequest *const &);
 template void BSTArray<BSPathingNode, BSScrapArrayAllocator>::ConstructItems<BSPathingNode const &>(unsigned int, unsigned int, BSPathingNode const &);
@@ -131,7 +139,9 @@ template NiPointer<NiAVObject> * BSTLocklessQueue::PtrMultiProdCons<NiPointer<Ni
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSPathingRequest *const &, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount> const &);
 template char const * BSTObjectArena<BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount> const * BSTObjectArena<BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template bool BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256>::Pop(NiPointer<NiAVObject> &);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 512, 0>, NiPointer<NiAVObject>, 256, 0>::Produce(NiPointer<NiAVObject> *);
+template bool BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256>::Push(NiPointer<NiAVObject> const &);
 template unsigned int BSTArray<BSPathingNode, BSScrapArrayAllocator>::QAllocSize() const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>>>>::QContainsKey(BSPathingRequest *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPathingRequest *const &) const;
@@ -171,12 +181,19 @@ template bool BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256>::TryPush(N
 
 #ifdef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSPathingRequest *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
+template unsigned int Find<BSPathManager::PathBuiltDebugStruct, bool (BSPathManager::PathBuiltDebugStruct const &, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &), BSTArrayHeapAllocator, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &, unsigned int, bool (&)(BSPathManager::PathBuiltDebugStruct const &, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &));
+template unsigned int Find<BSPathManager::PathBuiltDebugStruct, bool (BSPathManager::PathBuiltDebugStruct const &, unsigned int), BSTArrayHeapAllocator, unsigned int>(BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator> const &, unsigned int const &, unsigned int, bool (&)(BSPathManager::PathBuiltDebugStruct const &, unsigned int));
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSPathingRequest *const &, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount> const &, BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator>::BSTArray();
 template BSTScatterTableBase<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableDefaultKVStorage<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>>::~BSTScatterTableDefaultKVStorage();
 template BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSPathManager::PathBuiltDebugStruct & BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSPathManager::PathBuiltDebugStruct const & BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPathingNode & BSTArray<BSPathingNode, BSScrapArrayAllocator>::operator[](unsigned int);
+template unsigned int BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSPathingNode, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *);
+template void BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template bool BSTArray<BSPathingNode, BSScrapArrayAllocator>::SetSize(unsigned int);
 #endif

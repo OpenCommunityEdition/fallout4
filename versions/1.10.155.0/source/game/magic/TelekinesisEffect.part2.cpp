@@ -1,50 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x140c89a70
-// TelekinesisEffect::AdjustMoveVelocity   telekinesiseffect.cpp:438
-namespace f4m_140c89a80 {
-extern float DAT_14372d9d0;
-extern float DAT_14372d9e8;
-extern float DAT_14372d868;
-extern float DAT_14372d880;
-extern float DAT_14372d898;
-
-struct State_140c89a80
-{
-    char pad00[0x98];
-    float value;        // 0x98
-    float level;        // 0x9c
-    char padA0[4];
-    uint32_t state;     // 0xa4
-    bool active;        // 0xa8
-
-    void TelekinesisEffect_AdjustMoveVelocity(float dt);
-};
-
-void State_140c89a80::TelekinesisEffect_AdjustMoveVelocity(float dt)
-{
-    switch (state) {
-    case 0:
-        if (value < DAT_14372d868)
-            value = DAT_14372d868;
-        value = DAT_14372d880 * dt + value;
-        if (value > DAT_14372d898)
-            value = DAT_14372d898;
-        break;
-    case 1: {
-        value = 0.0f;
-        if (level < DAT_14372d9d0) {
-            level = DAT_14372d9e8 * dt + level;
-            if (!active)
-                active = level > 0.0f;
-        }
-        break;
-    }
-    }
-}
-}   // namespace f4m_140c89a80
-
 // @f4 0x140c89b20
 // TelekinesisEffect::CheckCastFunction   telekinesiseffect.cpp:117
 namespace f4m_140c89b30 {

@@ -5,38 +5,6 @@
 #include <stddef.h>
 #include <math.h>
 
-// @f4 0x1428d79e0
-// ImageSpaceEffectVLSLight::ImageSpaceEffectVLSLight   imagespaceeffectvls.cpp:38
-namespace f4m_1428d79f0 {
-// src: PC_PDB_2019 0x1428d79f0
-extern "C" void ImageSpaceEffect_ctor(void* self);       // ImageSpaceEffect ctor
-extern "C" void NiTArray_SetSize(void* arr, uint32_t count); // NiTArray::SetSize
-extern uint8_t DAT_14309e2c8[];                  // ??_7ImageSpaceEffectVLSLight@@6B@
-
-struct Obj
-{
-    uint64_t         vptr;    // 0x00
-    volatile uint8_t f08;     // 0x08
-    char             pad[0x37]; // 0x09 .. 0x3f
-    char             array[0x70]; // 0x40 .. 0xaf
-    volatile uint64_t fB0;    // 0xb0
-    uint64_t fB8;    // 0xb8
-};
-
-Obj* ImageSpaceEffectVLSLight_ctor(Obj* self)
-{
-    uint64_t* tail = &self->fB8;
-    ImageSpaceEffect_ctor(self);
-    self->vptr = (uint64_t)DAT_14309e2c8;
-    uint64_t z = 0;
-    self->fB0 = z;
-    *tail = z;
-    NiTArray_SetSize(self->array, 10);
-    self->f08 = 1;
-    return self;
-}
-}   // namespace f4m_1428d79f0
-
 // @f4 0x1428d7a30
 // ImageSpaceEffectVLSLight::~ImageSpaceEffectVLSLight   imagespaceeffectvls.cpp:45
 namespace f4m_1428d7a40 {
@@ -399,47 +367,6 @@ void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *
 }
 }   // namespace f4m_1428d8190
 
-// @f4 0x1428d8860
-// ImageSpaceEffectVLSLight::SetNewFrame   imagespaceeffectvls.cpp:56
-namespace f4m_1428d8870 {
-extern unsigned char ImageSpaceEffectVLSLight_bNewFrame;
-
-void ImageSpaceEffectVLSLight_SetNewFrame()
-{
-    ImageSpaceEffectVLSLight_bNewFrame = 1;
-}
-}   // namespace f4m_1428d8870
-
-// @f4 0x1428d8870
-// ImageSpaceEffectVLS::ImageSpaceEffectVLS   imagespaceeffectvls.cpp:380
-namespace f4m_1428d8880 {
-struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x38];
-	Member40_Object k40;
-};
-
-extern void* DAT_14309e338[];
-void ImageSpaceEffect_ctor();
-void NiTArray_SetSize(void*, unsigned int);
-
-Object* ImageSpaceEffectVLS_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor();
-	apThis->pVtable = DAT_14309e338;
-	NiTArray_SetSize(&apThis->k40, 3);
-	return apThis;
-}
-}   // namespace f4m_1428d8880
-
 // @f4 0x1428d88b0
 // ImageSpaceEffectVLS::~ImageSpaceEffectVLS   imagespaceeffectvls.cpp:386
 namespace f4m_1428d88c0 {
@@ -495,75 +422,3 @@ void DestroyImageSpaceEffectVLS(ImageSpaceEffectVLS_Object* effect)
     ImageSpaceEffect_dtor(effect);
 }
 }   // namespace f4m_1428d88c0
-
-// @f4 0x1428d8920
-// ImageSpaceEffectVLS::IsActive   imagespaceeffectvls.cpp:474
-namespace f4m_1428d8930 {
-extern uint8_t ImageSpaceEffectVLS_bEnable;
-
-uint32_t ImageSpaceEffectVLS_IsActive()
-{
-    return ImageSpaceEffectVLS_bEnable;
-}
-}   // namespace f4m_1428d8930
-
-// @f4 0x1428d8930
-// ImageSpaceEffectVLS::SetEnabled   imagespaceeffectvls.cpp:407
-namespace f4m_1428d8940 {
-extern uint8_t ImageSpaceEffectVLS_bEnable;
-
-uint32_t ImageSpaceEffectVLS_SetEnabled(uint8_t value)
-{
-    uint8_t previous = ImageSpaceEffectVLS_bEnable;
-    ImageSpaceEffectVLS_bEnable = value;
-    return previous;
-}
-}   // namespace f4m_1428d8940
-
-// @f4 0x1428d8cb0
-// ImageSpaceEffectVLS::`scalar deleting destructor'
-namespace f4m_1428d8cc0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectVLS_dtor(void*, int);
-
-void* ImageSpaceEffectVLS_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectVLS_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428d8cc0
-
-// @f4 0x1428d8d10
-// ImageSpaceEffectVLSLight::`scalar deleting destructor'
-namespace f4m_1428d8d20 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectVLSLight_dtor(void*, int);
-
-void* ImageSpaceEffectVLSLight_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectVLSLight_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428d8d20

@@ -702,50 +702,6 @@ int CountingVisitor1401b92e0::Visit(void* unused, QueryTarget1401b92e0& target)
 }
 }   // namespace f4m_1401b92e0
 
-// @f4 0x1401b9410
-// <lambda_1b74511ee536d10fde8ff40198875800>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401b9420 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_1b74511e_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401b9420
-
-// @f4 0x1401b9570
-// <lambda_786b970ca12a2216229102ce5a5eae9d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401b9580 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_786b970c_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1401b9580
-
-// @f4 0x1401b9590
-// <lambda_786b970ca12a2216229102ce5a5eae9d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401b95a0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_786b970c(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1401b95a0
-
 // @f4 0x1401b95c0
 // BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><NiPoint3>   bsbasicstreamer.h:157
 namespace f4m_1401b95d0 {

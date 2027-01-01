@@ -5,9 +5,11 @@ class __declspec(dllexport) hkErrStream;
 class __declspec(dllexport) hkReferencedObject;
 
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/system/error/hkerror.h"
 #include "havok/common/base/system/io/writer/buffered/hkbufferedstreamwriter.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 

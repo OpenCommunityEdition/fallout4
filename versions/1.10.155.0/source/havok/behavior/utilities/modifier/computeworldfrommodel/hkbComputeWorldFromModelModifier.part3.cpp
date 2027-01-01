@@ -47,35 +47,6 @@ hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier()
     : hkbModifier(HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER), m_poseMatchingRootBoneIndex(-1), m_poseMatchingOtherBoneIndex(-1), m_poseMatchingAnotherBoneIndex(-1) {}
 }   // namespace f4m_141f49290
 
-// @f4 0x141f492c0
-// hkbComputeWorldFromModelModifier::cloneNode   hkbcomputeworldfrommodelmodifier.cpp:42
-namespace f4m_141f492d0 {
-// src: PC_PDB_2019 0x141f492d0
-class hkbBehaviorGraph;
-
-class hkbNode
-{
-public:
-    virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const;
-};
-
-class hkbModifier : public hkbNode
-{
-};
-
-class hkbComputeWorldFromModelModifier : public hkbModifier
-{
-public:
-    virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const override;
-};
-
-// src: PC_PDB_2019 0x141f492d0
-hkbNode* hkbComputeWorldFromModelModifier::cloneNode(hkbBehaviorGraph& rootBehavior) const
-{
-    return hkbNode::cloneNode(rootBehavior);
-}
-}   // namespace f4m_141f492d0
-
 // @f4 0x141f49810
 // hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier   hkbcomputeworldfrommodelmodifier.cpp:34
 namespace f4m_141f49820 {

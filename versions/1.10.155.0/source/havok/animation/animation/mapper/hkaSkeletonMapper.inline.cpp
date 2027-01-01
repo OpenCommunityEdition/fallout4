@@ -2,12 +2,17 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkaSkeletonMapper;
 
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/mapper/hkaskeletonmapper.h"
 #include "havok/source/animation/animation/mapper/hkaskeletonmapperdata.h"
@@ -16,10 +21,11 @@ class __declspec(dllexport) hkaSkeletonMapper;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
+short (*phkMath_max2_short_short)(short, short) = &hkMath::max2<short, short>;
 template hkaSkeletonMapperData::ChainMapping * hkMemoryAllocator::_bufAlloc<hkaSkeletonMapperData::ChainMapping>(int &);
 template hkaSkeletonMapperData::PartitionMappingRange * hkMemoryAllocator::_bufAlloc<hkaSkeletonMapperData::PartitionMappingRange>(int &);
 template hkaSkeletonMapperData::SimpleMapping * hkMemoryAllocator::_bufAlloc<hkaSkeletonMapperData::SimpleMapping>(int &);
@@ -59,10 +65,3 @@ template void hkArray<hkaSkeleton::Partition, hkContainerHeapAllocator>::pushBac
 template void hkArray<short, hkContainerHeapAllocator>::setSize(int, short const &);
 template void hkArrayBase<int>::setSizeUnchecked(int);
 template hkBool hkLocalArray<hkaSkeleton::Partition>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
-short (*phkMath_max2_short_short)(short, short) = &hkMath::max2<short, short>;
-#endif

@@ -376,22 +376,6 @@ Item1402926b0* TESRegionList_Find(Owner1402926b0* owner, uint32_t id)
 }
 }   // namespace f4m_1402926b0
 
-// @f4 0x1402926d0
-// TESRegionList::Find   tesregionlist.cpp:338
-namespace f4m_1402926e0 {
-extern char DAT_142c4bb83[];
-extern "C" void* TESRegionList_Find_2(void* self, const char* s);
-
-void* TESRegionList_Find_3(void* self, const char** p)
-{
-    if (!p)
-        return nullptr;
-    const char* r = *p;
-    const char* s = r ? r : DAT_142c4bb83;
-    return TESRegionList_Find_2(self, s);
-}
-}   // namespace f4m_1402926e0
-
 // @f4 0x140292700
 // TESRegionList::Find   tesregionlist.cpp:351
 namespace f4m_140292710 {
@@ -786,75 +770,6 @@ TESRegionData* TESRegionList::GetDerivedData(REGION_DATA_ID aeFind, TESRegionPoi
     return result;
 }
 }   // namespace f4m_140292930
-
-// @f4 0x140292dc0
-// <lambda_f10ab772a669f287034335179d6a0fcf>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140292dd0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f10ab772_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140292dd0
-
-// @f4 0x140292e50
-// <lambda_278cbd021d3c2de2533b9ce243dd1c16>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140292e60 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_278cbd02_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140292e60
-
-// @f4 0x140292e70
-// <lambda_278cbd021d3c2de2533b9ce243dd1c16>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140292e80 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_278cbd02(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140292e80
-
-// @f4 0x140292fb0
-// TESRegionList::`scalar deleting destructor'
-namespace f4m_140292fc0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESRegionList_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESRegionList_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESRegionList_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140292fc0
 
 // @f4 0x1402930a0
 // BSSimpleList<TESRegion *>::Remove   bssimplelist.inl:125

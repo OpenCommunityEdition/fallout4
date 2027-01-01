@@ -653,27 +653,3 @@ uint64_t D3D1x_MeshCache_Evict(GroupManager* manager, Group* group, GroupPool* p
     return freed;
 }
 }   // namespace f4m_142338460
-
-// @f4 0x1423385f0
-// Scaleform::Render::D3D1x::MeshBufferSet::Free   d3d1x_meshcache.h:229
-namespace f4m_142338600 {
-// The descriptor read at +0x30 of the third argument.  src: reasoned name
-struct Descriptor {
-    uint8_t  pad00[0x30];
-    uint64_t field30;   // +0x30
-};
-
-// The allocation/lookup helper.  src: reasoned name
-extern "C" uint64_t Scaleform_AllocAddr_Free(void* owner, uint64_t key, uint64_t count,
-                                  uint64_t shift);
-
-// Builds the key and returns the helper's 16-byte-scaled result.
-// src: reasoned name
-uint64_t D3D1x_MeshBufferSet_Free(void* self, uint64_t size, Descriptor* desc, uint64_t flags)
-{
-    uint64_t hash = desc->field30;
-    uint64_t blocks = (size + 15) >> 4;
-    uint64_t hi = flags >> 4;
-    return Scaleform_AllocAddr_Free((uint8_t*)self + 0x20, (hash << 24) | hi, blocks, hi) << 4;
-}
-}   // namespace f4m_142338600

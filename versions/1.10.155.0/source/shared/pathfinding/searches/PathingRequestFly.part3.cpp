@@ -251,56 +251,6 @@ void PathingRequestFly_Read(PathingRequestFly* request, PathingFlyStream* stream
 }
 }   // namespace f4m_140792820
 
-// @f4 0x1407929c0
-// <lambda_f72932e624bc8e7beb36ed0574b8eae5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407929d0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_f72932e6_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407929d0
-
-// @f4 0x140792b20
-// <lambda_5d3de27a2e6719b863ac3b0f14ad1e08>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140792b30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5d3de27a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140792b30
-
-// @f4 0x140792b40
-// <lambda_5d3de27a2e6719b863ac3b0f14ad1e08>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140792b50 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_5d3de27a(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140792b50
-
 // @f4 0x140792e70
 // PathingRequestFly::`scalar deleting destructor'
 namespace f4m_140792e80 {

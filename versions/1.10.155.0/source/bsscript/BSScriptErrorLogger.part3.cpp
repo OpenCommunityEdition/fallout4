@@ -10,113 +10,6 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x14270a110
-// BSScript::ICachedErrorMessage::ICachedErrorMessage   bsscripterrorlogger.cpp:48
-namespace f4m_14270a120 {
-struct DispatchObject14270a120 { const void* dispatch; };
-extern const char DAT_14307b6f0[];
-
-DispatchObject14270a120* BSScript_ICachedErrorMessage_ctor(DispatchObject14270a120* self)
-{
-    self->dispatch = DAT_14307b6f0;
-    return self;
-}
-}   // namespace f4m_14270a120
-
-// @f4 0x14270a130
-// BSScript::ICachedErrorMessage::~ICachedErrorMessage   bsscripterrorlogger.cpp:54
-namespace f4m_14270a140 {
-extern char DAT_14307b6f0;
-
-void BSScript_ICachedErrorMessage_dtor(void *object) {
-  *reinterpret_cast<char **>(object) = &DAT_14307b6f0;
-}
-}   // namespace f4m_14270a140
-
-// @f4 0x14270a150
-// BSScript::ErrorLogger::ErrorLogger   bsscripterrorlogger.cpp:64
-namespace f4m_14270a160 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSReadWriteLock {
-    BSReadWriteLock() : writerThread(0), lockCount(0) {}
-
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-// Sends events of one type to the sinks registered for them.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class Event>
-class BSTEventSource {
-public:
-    BSTEventSource() : notifying(false) {}
-
-    BSReadWriteLock lock;
-    BSTArray sinks;
-    BSTArray pendingRegisters;
-    BSTArray pendingUnregisters;
-    bool notifying;
-};
-
-// A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-
-    const char* data;
-};
-
-// The end mark of a hash map's chains.  src: reasoned (.data)
-extern uint32_t DAT_1438bd980;
-
-// A hash map with open chains in one block.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTHashMap {
-    BSTHashMap() : capacity(0), free(0), lastFree(0), sentinel(&DAT_1438bd980), entries(0) {}
-
-    uint64_t unknown00;
-    uint32_t unknown08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint32_t* sentinel;
-    uint64_t unknown20;
-    void* entries;
-};
-
-namespace BSScript {
-// A script log line.  src: modding community (Buffout 4 PDB, name)
-struct LogEvent;
-
-// Writes script errors to a log and tells listeners about them.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class ErrorLogger : public BSTEventSource<LogEvent> {
-public:
-    ErrorLogger(const char* logName);
-    virtual ~ErrorLogger();
-
-    BSFixedString logName;
-    BSReadWriteLock dataLock;
-    BSTHashMap errorCounts;
-};
-
-// src: modding community (Buffout 4 PDB)
-ErrorLogger::ErrorLogger(const char* logName) : logName(logName)
-{
-}
-}
-}   // namespace f4m_14270a160
-
 // @f4 0x14270a210
 // BSScript::ErrorLogger::~ErrorLogger   bsscripterrorlogger.cpp:69
 namespace f4m_14270a220 {
@@ -1472,58 +1365,6 @@ Object* Internal_CachedErrorMessageImpl_ctor_2(Object* apThis, unsigned __int64 
 }
 }   // namespace f4m_14270c040
 
-// @f4 0x14270c140
-// BSTEventSource<BSScript::LogEvent>::~BSTEventSource<BSScript::LogEvent>
-namespace f4m_14270c150 {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct Object {
-    void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor(Object* object) {
-    {
-        ArrayStorage& array = object->third;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->second;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->first;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace f4m_14270c150
-
 // @f4 0x14270c300
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_96ccd3487d363b9ff44245908443dff5> >::~CachedErrorMessageImpl<<lambda_96ccd3487d363b9ff44245908443dff5> >
 namespace f4m_14270c310 {
@@ -1666,33 +1507,6 @@ void* BSScript_ErrorLogger_scalar_deleting_destructor(Object* apArg1, int apArg2
 }
 }   // namespace f4m_14270c580
 
-// @f4 0x14270c5f0
-// BSScript::ICachedErrorMessage::`scalar deleting destructor'
-namespace f4m_14270c600 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_14307b6f0[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSScript_ICachedErrorMessage_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_14307b6f0;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_14270c600
-
 // @f4 0x14270c9a0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_96ccd3487d363b9ff44245908443dff5> >::GetErrorMsg   bsscripterrorlogger.h:164
 namespace f4m_14270c9b0 {
@@ -1775,23 +1589,6 @@ InternedName& NamedObject::Internal_CachedErrorMessageImpl_GetErrorMsg_2(Interne
 }
 }   // namespace f4m_14270ca30
 
-// @f4 0x142b47d10
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142b47d20 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor_3(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor_3(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142b47d20
-
 // @f4 0x142b47d40
 // BSScript::`anonymous namespace'::`dynamic initializer for 'sEmptyStackTraceC''   bsscripterrorlogger.cpp:23
 namespace f4m_142b47d50 {
@@ -1811,22 +1608,6 @@ void BSScript_init_sEmptyStackTraceC()
     atexit_f(BSScript_destroy_sEmptyStackTraceC);
 }
 }   // namespace f4m_142b47d50
-
-// @f4 0x142b47d70
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142b47d80 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor_3(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor_3(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142b47d80
 
 // @f4 0x142b47da0
 // BSScript::`anonymous namespace'::`dynamic initializer for 'sErrorSeverityC''   bsscripterrorlogger.cpp:26
@@ -1899,56 +1680,6 @@ void BSScript_init_sInvalidSeverityC()
 }
 }   // namespace f4m_142b47e40
 
-// @f4 0x142b47e60
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142b47e70 {
-extern const char DAT_142c56c48[];    // "self"
-extern unsigned char sSelfVarNameC_f[]; // sSelfVarNameC
-
-void BSFixedString_ctor_3(unsigned char* self, const char* text);   // BSFixedString::BSFixedString // src: PDB 1.10.155
-__int64 atexit_f(void (*func)());                        // atexit // src: PDB 1.10.155
-void BSScript_Constants_destroy_sSelfVarNameC();                                         // dynamic atexit destructor for sSelfVarNameC // src: PDB 1.10.155
-
-void BSScript_Constants_init_sSelfVarNameC()   // BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''  // src: PDB 1.10.155
-{
-    BSFixedString_ctor_3(sSelfVarNameC_f, DAT_142c56c48);
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142b47e70
-
-// @f4 0x142b47e90
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142b47ea0 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor_3(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor_3(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142b47ea0
-
-// @f4 0x142b47ec0
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142b47ed0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor_3(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor_3(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142b47ed0
-
 // @f4 0x142b47ef0
 // BSScript::`anonymous namespace'::`dynamic initializer for 'sWarningSeverityC''   bsscripterrorlogger.cpp:27
 namespace f4m_142b47f00 {
@@ -1967,17 +1698,6 @@ void InitializeWarningFixedString()
 }
 }   // namespace f4m_142b47f00
 
-// @f4 0x142c07550
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142c07560 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142c07560
-
 // @f4 0x142c07560
 // BSScript::`anonymous namespace'::`dynamic atexit destructor for 'sEmptyStackTraceC''
 namespace f4m_142c07570 {
@@ -1988,17 +1708,6 @@ void BSFixedString_dtor(void *object);
 
 void BSScript_destroy_sEmptyStackTraceC_2() { BSFixedString_dtor(&sEmptyStackTraceC_f); }
 }   // namespace f4m_142c07570
-
-// @f4 0x142c07570
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142c07580 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142c07580
 
 // @f4 0x142c07580
 // BSScript::`anonymous namespace'::`dynamic atexit destructor for 'sErrorSeverityC''
@@ -2043,39 +1752,6 @@ void BSFixedString_dtor(void *object);
 
 void BSScript_destroy_sInvalidSeverityC() { BSFixedString_dtor(&sInvalidSeverityC_f); }
 }   // namespace f4m_142c075c0
-
-// @f4 0x142c075c0
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142c075d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142c075d0
-
-// @f4 0x142c075d0
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142c075e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142c075e0
-
-// @f4 0x142c075e0
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142c075f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142c075f0
 
 // @f4 0x142c075f0
 // BSScript::`anonymous namespace'::`dynamic atexit destructor for 'sWarningSeverityC''

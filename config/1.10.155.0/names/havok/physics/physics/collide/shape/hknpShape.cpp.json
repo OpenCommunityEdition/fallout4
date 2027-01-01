@@ -73,9 +73,7 @@
 "?DAT_142dbc098@f4m_1414d95d0@@3QBDB": "??_C@_0BM@FPALGFNO@Collide?2Shape?2hknpShape?4cpp?$AA@",
 "?DAT_143828620@f4m_1414d9650@@3PAEA": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "?calcSize@hknpShape@f4m_1414d8660@@UEBAHXZ": "?calcSize@hknpShape@@UEBAHXZ",
-"?checkConsistency@hknpShape@f4m_1414d96b0@@UEBAXXZ": "?checkConsistency@hknpShape@@UEBAXXZ",
 "?createShapeKeyMask@hknpShape@f4m_1414d9380@@UEBAPEAUhknpShapeKeyMask@2@XZ": "?createShapeKeyMask@hknpShape@@UEBAPEAUhknpShapeKeyMask@@XZ",
-"?getMutationSignals@hknpShape@f4m_1414d8740@@UEAAPEAVhknpShapeSignals@2@XZ": "?getMutationSignals@hknpShape@@UEAAPEAVhknpShapeSignals@@XZ",
 "?getType@hknpShape@f4m_1414d85f0@@UEBA?AW4Enum@hknpShapeType@2@XZ": "?getType@hknpShape@@UEBA?AW4Enum@hknpShapeType@@XZ",
 "?hkErrStream_ctor@f4m_1414d8660@@YAXPEAUhkErrStream@1@PEAXH@Z": "??0hkErrStream@@QEAA@PEAXH@Z",
 "?hkErrStream_ctor@f4m_1414d86d0@@YAXPEAUStringBuffer_1414d8980@1@PEAXI@Z": "??0hkErrStream@@QEAA@PEAXH@Z",
@@ -140,9 +138,7 @@
 "?hknpShapeKeyIterator_ctor@f4m_1414d97c0@@YAPEAUObject@1@PEAU21@PEAXPEAUObject2@1@@Z": "??0?$hknpShapeKeyIterator@$0BAA@@@QEAA@AEBVhknpShape@@AEBUGetShapeKeysConfig@1@@Z",
 "?hknpShapeMassProperties_ctor@f4m_1414d96c0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpShapeMassProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpShapeUtil_buildAabbMassProperties@f4m_1414d9650@@YAX_K000@Z": "?buildAabbMassProperties@hknpShapeUtil@@SA?AUhkResult@@AEBUMassConfig@hknpShape@@AEBVhkAabb@@AEAUhkDiagonalizedMassProperties@@@Z",
-"?hknpShapeUtil_queryPointUsingSphereShape@f4m_1414d9540@@YAXPEAVHknpCollisionQueryContext@1@AEBVHknpPointQuery@1@PEBVHknpShape@1@AEBVHknpQueryFilterData@1@AEBVHknpShapeQueryInfo@1@PEAVHknpCollisionQueryCollector@1@@Z": "?queryPointUsingSphereShape@hknpShapeUtil@@SAXPEAUhknpCollisionQueryContext@@AEBUhknpPointQuery@@PEBVhknpShape@@AEBUhknpQueryFilterData@@AEBUhknpShapeQueryInfo@@PEAVhknpCollisionQueryCollector@@@Z",
 "?hknpShape_buildMassProperties@f4m_1414d9650@@YAXPEA_J_K1@Z": "?buildMassProperties@hknpShape@@UEBAXAEBUMassConfig@1@AEAUhkDiagonalizedMassProperties@@@Z",
-"?hknpShape_buildSurfaceGeometry@f4m_1414d96a0@@YAPEAUObject@1@PEAXPEAU21@@Z": "?buildSurfaceGeometry@hknpShape@@UEBA?AUhkResult@@AEBUBuildSurfaceGeometryConfig@1@PEAUhkGeometry@@@Z",
 "?hknpShape_calcAabb@f4m_1414d86d0@@YAXXZ": "?calcAabb@hknpShape@@UEBAXAEBVhkTransformf@@AEAVhkAabb@@@Z",
 "?hknpShape_calcMinAngleBetweenFaces@f4m_1414d8ad0@@YAMXZ": "?calcMinAngleBetweenFaces@hknpShape@@UEBAMXZ",
 "?hknpShape_castRayImpl@f4m_1414d94d0@@YAXXZ": "?castRayImpl@hknpShape@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpRayCastQuery@@AEBUhknpQueryFilterData@@AEBUhknpShapeQueryInfo@@PEAVhknpCollisionQueryCollector@@@Z",
@@ -156,11 +152,8 @@
 "?hknpShape_getSupportingVertex@f4m_1414d8830@@YAXXZ": "?getSupportingVertex@hknpShape@@UEBAXAEBVhkVector4f@@PEAVhkcdVertex@@@Z",
 "?hknpShape_queryAabbImpl@f4m_1414d9560@@YAXXZ": "?queryAabbImpl@hknpShape@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpAabbQuery@@AEBUhknpShapeQueryInfo@@AEBUhknpQueryFilterData@@2PEAV?$hkArray@IUhkContainerHeapAllocator@@@@PEAVhkAabb@@@Z",
 "?hknpShape_queryAabbImpl_2@f4m_1414d95d0@@YAXXZ": "?queryAabbImpl@hknpShape@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpAabbQuery@@AEBUhknpShapeQueryInfo@@AEBUhknpQueryFilterData@@2PEAVhknpCollisionQueryCollector@@PEAVhkAabb@@@Z",
-"?hknpShape_queryPointImpl@f4m_1414d9540@@YAXPEBVHknpShape@1@PEAVHknpCollisionQueryContext@1@AEBVHknpPointQuery@1@AEBVHknpQueryFilterData@1@AEBVHknpShapeQueryInfo@1@PEAVHknpCollisionQueryCollector@1@@Z": "?queryPointImpl@hknpShape@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpPointQuery@@AEBUhknpQueryFilterData@@AEBUhknpShapeQueryInfo@@PEAVhknpCollisionQueryCollector@@@Z",
 "?messageError@hkError@f4m_1414d85f0@@SAHHPEBD0H@Z": "?messageError@hkError@@SAHHPEBD0H@Z",
 "?next@hknpShapeKeyIterator_256@f4m_1414da9b0@@QEAAXXZ": "?next@?$hknpShapeKeyIterator@$0BAA@@@QEAAXXZ",
-"?selectLevelOfDetail@hknpShape@f4m_1414d9640@@UEBAHAEBUhknpSolverInfo@2@AEBUhknpCdBody@2@H@Z": "?selectLevelOfDetail@hknpShape@@UEBAHAEBUhknpSolverInfo@@AEBUhknpCdBody@@H@Z",
-"?transformPoints@?$hkVector4UtilImpl@M@f4m_1414daa40@@SAXAEBVhkTransformf@2@PEBVhkVector4f@2@HPEAV42@@Z": "?transformPoints@?$hkVector4UtilImpl@M@@SAXAEBVhkTransformf@@PEBVhkVector4f@@HPEAV3@@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

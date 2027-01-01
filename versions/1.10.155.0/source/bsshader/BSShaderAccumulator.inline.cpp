@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSShaderAccumulator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) SunOcclusionTest;
 class __declspec(dllexport) BSBatchRenderer;
 class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) NiAlphaAccumulator;
@@ -10,7 +11,9 @@ class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSShaderPropertyLightData;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsshaderaccumulator.h"

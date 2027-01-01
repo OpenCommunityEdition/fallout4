@@ -1,13 +1,7 @@
 {
 "2": {
-"?BSInputEventQueue_AddCharEvent@f4m_141b2f360@@YAXPEAX@Z": "?AddCharEvent@BSInputEventQueue@@QEAAXI@Z",
-"?BSPCKeyboardDevice_ClearInputState@f4m_141b2f140@@YAXPEAUState_141b2f140@1@@Z": "?ClearInputState@BSPCKeyboardDevice@@UEAAXXZ",
-"?BSPCKeyboardDevice_Initialize@f4m_141b2f000@@YAX_J@Z": "?Initialize@BSPCKeyboardDevice@@UEAAXXZ",
-"?BSPCKeyboardDevice_ProcessWinPCCharInput@f4m_141b2f360@@YAXXZ": "?ProcessWinPCCharInput@BSPCKeyboardDevice@@QEAAX_K_J@Z",
 "?BSPCKeyboardDevice_ProcessWinPCRawInput@f4m_141b2f180@@YAXPEAUKeyboardState_141b2f180@1@PEBURawKeyboardInput_141b2f180@1@@Z": "?ProcessWinPCRawInput@BSPCKeyboardDevice@@QEAAXPEBUtagRAWINPUT@@@Z",
-"?BSPCKeyboardDevice_Shutdown@f4m_141b2f130@@YAXPEAVBSPCKeyboardDevice@1@@Z": "?Shutdown@BSPCKeyboardDevice@@UEAAXXZ",
 "?CreateButtonEvent@BSInputDevice@f4m_141b2f010@@IEAAXHM_N0@Z": "?CreateButtonEvent@BSInputDevice@@IEAAXHM_N0@Z",
-"?DAT_145a5fa60@f4m_141b2f360@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSInputEventQueue@@U?$BSTSingletonSDMOpStaticBuffer@VBSInputEventQueue@@@@@@@@CAAEAPEAVBSInputEventQueue@@XZ@4PEAV3@EA",
 "?Poll@BSPCKeyboardDevice@f4m_141b2f010@@UEAAXM@Z": "?Poll@BSPCKeyboardDevice@@UEAAXM@Z",
 "?imp_MapVirtualKeyA@f4m_141b2f180@@3P6AIII@ZEA": "__imp_MapVirtualKeyA",
 "__ImageBase": "_sub_140000000"

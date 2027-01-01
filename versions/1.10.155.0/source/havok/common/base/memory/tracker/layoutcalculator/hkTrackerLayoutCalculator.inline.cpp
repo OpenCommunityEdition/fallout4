@@ -16,8 +16,10 @@ class __declspec(dllexport) hkTrackerTypeLayout;
 class __declspec(dllexport) hkTrackerLayoutCalculator;
 class __declspec(dllexport) hkTrackerLayoutHandler;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstoragestringmap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -37,6 +39,7 @@ class __declspec(dllexport) hkTrackerLayoutHandler;
 #include "havok/common/base/reflection/typetree/hktrackertypetreecache.h"
 #include "havok/common/base/reflection/typetree/hktrackertypetreenode.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"

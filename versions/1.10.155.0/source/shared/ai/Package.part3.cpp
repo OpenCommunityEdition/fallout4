@@ -979,24 +979,3 @@ bool TESPackage_FormMatchesPackageObjectType(const TESForm *form, PackageObjectT
     return matches;
 }
 }   // namespace f4m_14071e0c0
-
-// @f4 0x14071ec20
-// TestHour   package.cpp:8249
-namespace f4m_14071ec30 {
-// src: PC_PDB_2019 0x14071ec30
-bool TestHour(float startHour, int durationMinutes, float currentHour)
-{
-    const float endHour = startHour + durationMinutes * (1.0f / 60.0f);
-    if (currentHour == startHour)
-        return true;
-    if (endHour >= 24.0f) {
-        if (currentHour > startHour || currentHour < endHour - 24.0f) {
-            if (currentHour < endHour)
-                return true;
-        }
-    } else if (currentHour > startHour && currentHour < endHour) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14071ec30

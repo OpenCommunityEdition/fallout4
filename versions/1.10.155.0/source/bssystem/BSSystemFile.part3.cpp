@@ -12,17 +12,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141b46fa0
-// BSSystemFile::SetErrorCallback   bssystemfile.cpp:97
-namespace f4m_141b46fb0 {
-extern void* BSSystemFile_spErrorCallback;
-
-void BSSystemFile_SetErrorCallback(void* rcx)
-{
-    BSSystemFile_spErrorCallback = rcx;
-}
-}   // namespace f4m_141b46fb0
-
 // @f4 0x141b46fb0
 // BSSystemFile::InvokeErrorCallback   bssystemfile.cpp:107
 namespace f4m_141b46fc0 {

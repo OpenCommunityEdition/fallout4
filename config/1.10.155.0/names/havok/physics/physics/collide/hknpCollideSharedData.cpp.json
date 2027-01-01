@@ -1,6 +1,5 @@
 {
 "2": {
-"?hknpInternalCollideSharedData_ctor@f4m_1418f22c0@@YAPEAUObject2@1@PEAU21@PEIAUObject@1@@Z": "??0hknpInternalCollideSharedData@@QEAA@PEAVhknpWorld@@@Z",
-"?hknpModifierSharedData_initSt@f4m_1418f2290@@YAXPEAUResult_1418f2290@1@PEAUSource_1418f2290@1@@Z": "?initSt@hknpModifierSharedData@@QEAAXPEAVhknpWorld@@@Z"
+"?hknpInternalCollideSharedData_ctor@f4m_1418f22c0@@YAPEAUObject2@1@PEAU21@PEIAUObject@1@@Z": "??0hknpInternalCollideSharedData@@QEAA@PEAVhknpWorld@@@Z"
 }
 }

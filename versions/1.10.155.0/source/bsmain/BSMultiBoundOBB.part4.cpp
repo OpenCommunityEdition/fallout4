@@ -101,47 +101,6 @@ void BSMultiBoundOBB_CopyMembers(const WeightedShape* source, WeightedShape* des
 }
 }   // namespace f4m_141caca50
 
-// @f4 0x141cacae0
-// BSMultiBoundOBB::LoadBinary   bsmultiboundobb.cpp:72
-namespace f4m_141cacaf0 {
-struct Arg;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// An object with a member at +0x40.  src: reasoned name
-struct Owner {
-    char unknown000[0x40];
-    Member member;
-
-    void BSMultiBoundOBB_LoadBinary(Arg* arg);
-};
-
-void BSMultiBoundAABB_LoadBinary(Owner* owner, Arg* arg);
-void NiMatrix3_LoadBinary(Member* member, Arg* arg);
-
-// Lets the object and then its member handle the argument.
-void Owner::BSMultiBoundOBB_LoadBinary(Arg* arg)
-{
-    BSMultiBoundAABB_LoadBinary(this, arg);
-    NiMatrix3_LoadBinary(&member, arg);
-}
-}   // namespace f4m_141cacaf0
-
-// @f4 0x141cacb20
-// BSMultiBoundOBB::LinkObject   bsmultiboundobb.cpp:83
-namespace f4m_141cacb30 {
-void BSMultiBoundAABB_LinkObject();
-
-void BSMultiBoundOBB_LinkObject(void)
-{
-    BSMultiBoundAABB_LinkObject();
-    return;
-}
-}   // namespace f4m_141cacb30
-
 // @f4 0x141cacb30
 // BSMultiBoundOBB::RegisterStreamables   bsmultiboundobb.cpp:95
 namespace f4m_141cacb40 {
@@ -153,50 +112,6 @@ bool BSMultiBoundOBB_RegisterStreamables()
     return result != 0;
 }
 }   // namespace f4m_141cacb40
-
-// @f4 0x141cacb50
-// BSMultiBoundOBB::SaveBinary   bsmultiboundobb.cpp:109
-namespace f4m_141cacb60 {
-// Writes an oriented multi-bound: its axis-aligned data, then its rotation.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class NiStream;
-
-// Layout after CommonLibF4 NiMatrix3.h (three rows of four floats).
-class NiMatrix3
-{
-public:
-    void NiMatrix3_SaveBinary(NiStream& stream);   // writes the matrix
-
-    float entry[3][4];
-};
-
-// src: RTTI (BSMultiBoundAABB)
-class BSMultiBoundAABB
-{
-public:
-    void BSMultiBoundAABB_SaveBinary(NiStream& stream);   // BSMultiBoundAABB::SaveBinary, the base class's own
-
-    unsigned char unknown000[0x40];
-};
-
-// src: RTTI (BSMultiBoundOBB); the field as the NIF format names it (NifTools nif.xml).
-class BSMultiBoundOBB : public BSMultiBoundAABB
-{
-public:
-    void BSMultiBoundOBB_SaveBinary(NiStream& stream);
-
-    NiMatrix3 rotation;
-};
-
-void BSMultiBoundOBB::BSMultiBoundOBB_SaveBinary(NiStream& stream)
-{
-    BSMultiBoundAABB::BSMultiBoundAABB_SaveBinary(stream);
-    rotation.NiMatrix3_SaveBinary(stream);
-}
-}   // namespace f4m_141cacb60
 
 // @f4 0x141cacb90
 // BSMultiBoundOBB::IsEqual   bsmultiboundobb.cpp:121
@@ -281,40 +196,6 @@ OrientedMultiBound* BSMultiBoundOBB_CreateObject()
     return nullptr;
 }
 }   // namespace f4m_141cacbe0
-
-// @f4 0x141cacc40
-// BSMultiBoundOBB::BSMultiBoundOBB   bsmultiboundobb.cpp:34
-namespace f4m_141cacc50 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void BSMultiBoundAABB_ctor(ConstructedObject* object);
-
-extern const char DAT_142c5b1d8;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* BSMultiBoundOBB_ctor(ConstructedObject* object)
-{
-    BSMultiBoundAABB_ctor(object);
-    object->vtable = &DAT_142c5b1d8;
-    return object;
-}
-}   // namespace f4m_141cacc50
-
-// @f4 0x141cacc70
-// BSMultiBoundOBB::QType   bsmultiboundobb.cpp:169
-namespace f4m_141cacc80 {
-class BSMultiBoundOBB;
-
-unsigned int BSMultiBoundOBB_QType(const BSMultiBoundOBB*)
-{
-    return 0x2u;
-}
-}   // namespace f4m_141cacc80
 
 // @f4 0x141cacc80
 // BSMultiBoundOBB::GetVertices   bsmultiboundobb.cpp:180

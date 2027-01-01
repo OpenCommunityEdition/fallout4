@@ -1790,61 +1790,6 @@ void ObjectBindPolicy::ClearDiskLoadedBoundInfo(unsigned __int64 auiCObjHandle)
 }
 }   // namespace f4m_1426e39a0
 
-// @f4 0x1426e3c30
-// BSScript::ObjectBindPolicy::HandleLoadedBinding   bsscriptobjectbindpolicy.cpp:839
-namespace f4m_1426e3c40 {
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class Policy> class BSTSmartPointer;
-class BSFixedString;
-
-enum MEM_CONTEXT { kScriptContext = 22 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
-
-class AutoMemContext {
-public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
-    {
-        etMemContextS = context;
-    }
-    ~AutoMemContext() { etMemContextS = previousContext; }
-
-private:
-    MEM_CONTEXT previousContext;
-};
-
-namespace BSScript {
-class Object;
-class IVirtualMachine;
-typedef BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
-
-struct IVMObjectBindInterface {
-    virtual ~IVMObjectBindInterface();
-    virtual uint64_t GetObjectHandle(const ObjectPtr& object) = 0;
-    virtual bool TypeCanBeBound(const BSFixedString& typeName, uint64_t handle) = 0;
-    virtual void BindObject(const ObjectPtr& object, uint64_t handle, bool attached) = 0;
-    virtual void HandleLoadedBinding(const ObjectPtr& object, uint64_t handle, bool attached) = 0;
-};
-
-class ObjectBindPolicy {
-public:
-    virtual ~ObjectBindPolicy();
-    void HandleLoadedBinding(const ObjectPtr& object, uint64_t handle, bool attached);
-
-private:
-    IVirtualMachine* vm;
-    IVMObjectBindInterface* bindInterface;
-};
-
-// src: PC_PDB_2019 0x1426e3c40
-void ObjectBindPolicy::HandleLoadedBinding(const ObjectPtr& object, uint64_t handle, bool attached)
-{
-    AutoMemContext context(kScriptContext);
-    if (bindInterface)
-        bindInterface->HandleLoadedBinding(object, handle, attached);
-}
-}
-}   // namespace f4m_1426e3c40
-
 // @f4 0x1426e3d00
 // BSScript::ObjectBindPolicy::GetBoundInfoSize   bsscriptobjectbindpolicy.cpp:855
 namespace f4m_1426e3d10 {

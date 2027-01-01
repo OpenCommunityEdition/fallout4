@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hkTrackerLayoutBlock;
 class __declspec(dllexport) hkTrackerScanSnapshot;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -34,5 +35,6 @@ template void hkArrayBase<hkTrackerLayoutBlock const *>::_pushBack(hkMemoryAlloc
 template void hkArrayBase<void const *>::clear();
 template void hkArray<void const *, hkContainerHeapAllocator>::clearAndDeallocate();
 template struct Emit<const hkArrayBase<hkDefaultMemoryTracker::ClassAlloc> & (hkTrackerSnapshot::*)() const, &hkTrackerSnapshot::getClassAllocs>;
+template struct Emit<hkArray<hkTrackerScanSnapshot::Block *, hkContainerHeapAllocator> & (hkTrackerScanSnapshot::*)(), &hkTrackerScanSnapshot::getReferences>;
 template int hkArrayBase<void const *>::getSize() const;
 template void hkArray<hkTrackerLayoutBlock const *, hkContainerTempAllocator>::pushBack(hkTrackerLayoutBlock const *const &);

@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScriptInternalEventRelay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoreutils.h"
 #include "bsscript/bsscriptinternaleventrelay.h"
+#include "bsscript/bsscriptinternaleventrelay.local.h"
 #include "bssystem/bstsmartpointer.h"
 
 template <class Function, Function pFunction>

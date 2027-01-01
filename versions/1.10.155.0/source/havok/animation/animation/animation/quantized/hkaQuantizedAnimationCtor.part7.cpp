@@ -30,64 +30,6 @@ Object* hkaQuantizedAnimation_TrackCompressionParams_ctor(Object* apArg1)
 }
 }   // namespace f4m_141fa8040
 
-// @f4 0x141fa8640
-// hkaQuantizedAnimation::~hkaQuantizedAnimation   hkaquantizedanimationctor.cpp:73
-namespace f4m_141fa8650 {
-extern "C" {
-extern const unsigned char DAT_142e999f8[];
-extern void hkaAnimation_dtor(void* object);
-}
-
-// The container allocator's vtable: slot 4 frees a block.
-struct AllocatorVtable {
-    void (*slot0)(void*);
-    void (*slot1)(void*);
-    void (*slot2)(void*);
-    void (*slot3)(void*);
-    void (*freeBlock)(void* allocator, void* block, unsigned int byteCount);
-};
-
-struct AllocatorObject {
-    AllocatorVtable* vtable;
-};
-
-extern "C" AllocatorObject hkContainerHeapAllocator_s_alloc;
-
-union CapacityAndFlags {
-    int volatile read;
-    int write;
-};
-
-struct hkArray {
-    void* data;
-    unsigned int size;
-    CapacityAndFlags capacityAndFlags;
-};
-
-struct QuantizedAnimation {
-    const unsigned char* volatile vftable;
-    unsigned char reserved[0x30];
-    hkArray m_data;
-    unsigned int m_endian;
-    const void* m_skeleton;
-};
-
-void hkaQuantizedAnimation_dtor(QuantizedAnimation* object)
-{
-    object->vftable = DAT_142e999f8;
-    int capacityAndFlags = object->m_data.capacityAndFlags.read;
-    object->m_data.size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        unsigned int byteCount = (unsigned int)(capacityAndFlags & 0x3FFFFFFF);
-        hkContainerHeapAllocator_s_alloc.vtable->freeBlock(&hkContainerHeapAllocator_s_alloc, object->m_data.data, byteCount);
-    }
-    object->m_data.data = nullptr;
-    object->m_data.capacityAndFlags.write = (int)0x80000000u;
-    hkaAnimation_dtor(object);
-}
-}   // namespace f4m_141fa8650
-
 // @f4 0x141fa86b0
 // hkaQuantizedAnimation::getSizeInBytes   hkaquantizedanimationctor.cpp:907
 namespace f4m_141fa86c0 {
@@ -368,36 +310,6 @@ Object2* hkaQuantizedAnimationBuilder_ctor(Object2* apArg1, Object* apArg2)
 }
 }   // namespace f4m_141fa89b0
 
-// @f4 0x141fa9a50
-// hkaQuantizedAnimationBuilder::getRange   hkaquantizedanimationctor.cpp:420
-namespace f4m_141fa9a60 {
-class hkSimdFloat32 {
-public:
-    float m_x;
-    float m_y;
-    float m_z;
-    float m_w;
-};
-
-class hkaQuantizedAnimationBuilder {
-public:
-    struct Range {
-        hkSimdFloat32 m_minimum; // +0x00
-        hkSimdFloat32 m_span;    // +0x10
-    };
-
-    static void getRange(hkSimdFloat32& minimumOut, hkSimdFloat32& spanOut,
-                         const float* base, int stride, int n);
-
-    static void getRange(Range& rangeOut, const float* base, int stride, int n);
-};
-
-// src: PC_PDB_2019 0x141fa9a60
-void hkaQuantizedAnimationBuilder::getRange(Range& rangeOut, const float* base, int stride, int n) {
-    getRange(rangeOut.m_minimum, rangeOut.m_span, base, stride, n);
-}
-}   // namespace f4m_141fa9a60
-
 // @f4 0x141fa9a80
 // hkaQuantizedAnimationBuilder::getRange   hkaquantizedanimationctor.cpp:425
 namespace f4m_141fa9a90 {
@@ -501,16 +413,6 @@ void hkaQuantizedAnimationBuilder::identifyScalarElements(hkUint16 trackElement,
 }
 }   // namespace f4m_141fa9af0
 
-// @f4 0x141fa9ee0
-// hkaQuantizedAnimationBuilder::align   hkaquantizedanimationctor.cpp:736
-namespace f4m_141fa9ef0 {
-void hkaQuantizedAnimationBuilder_align(uint32_t *argument1,int argument2)
-{
-  *argument1 = argument2 + -1 + *argument1 & ~(argument2 - 1U);
-  return;
-}
-}   // namespace f4m_141fa9ef0
-
 // @f4 0x141fa9f00
 // hkaQuantizedAnimationBuilder::align   hkaquantizedanimationctor.cpp:742
 namespace f4m_141fa9f10 {
@@ -570,30 +472,6 @@ void hkaQuantizedAnimationBuilder::appendData(const void* data, int size)
     hkString_memCpy(m_data.end() - size, data, size);
 }
 }   // namespace f4m_141fa9fa0
-
-// @f4 0x141faa020
-// hkaQuantizedAnimationBuilder::appendData   hkaquantizedanimationctor.cpp:753
-namespace f4m_141faa030 {
-void hkaQuantizedAnimationBuilder_appendData(void*, void*, int);
-
-void hkaQuantizedAnimationBuilder_appendData_2(void* apArg1, void* apArg2)
-{
-    hkaQuantizedAnimationBuilder_appendData(apArg1, apArg2, 2);
-}
-}   // namespace f4m_141faa030
-
-// @f4 0x141faa040
-// hkaQuantizedAnimationBuilder::appendData   hkaquantizedanimationctor.cpp:584
-namespace f4m_141faa050 {
-void hkaQuantizedAnimationBuilder_align_2(void*, int);
-void hkaQuantizedAnimationBuilder_appendData(void*, void*, int);
-
-void hkaQuantizedAnimationBuilder_appendData_3(void* apArg1, void* apArg2)
-{
-    hkaQuantizedAnimationBuilder_align_2(apArg1, 4);
-    hkaQuantizedAnimationBuilder_appendData(apArg1, apArg2, 4);
-}
-}   // namespace f4m_141faa050
 
 // @f4 0x141faa080
 // hkaQuantizedAnimationBuilder::appendData   hkaquantizedanimationctor.cpp:758
@@ -678,94 +556,6 @@ void hkaQuantizedAnimationBuilder::appendData(const hkArray<unsigned char, hkCon
         m_data.pushBack(data[i]);
 }
 }   // namespace f4m_141faa0c0
-
-// @f4 0x141faa150
-// hkaQuantizedAnimationBuilder::appendElements   hkaquantizedanimationctor.cpp:601
-namespace f4m_141faa160 {
-extern void hkaQuantizedAnimationBuilder_align_2(uint64_t, uint64_t);
-extern void hkaQuantizedAnimationBuilder_appendData_2(uint64_t, uint64_t);
-
-void hkaQuantizedAnimationBuilder_appendElements(uint64_t argument1,int64_t *argument2)
-{
-  int value1;
-
-  hkaQuantizedAnimationBuilder_align_2((uint64_t)(argument1), (uint64_t)(2));
-  value1 = 0;
-  if (0 < (int)argument2[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_2((uint64_t)(argument1), (uint64_t)(*argument2 + 0x10 + (int64_t)value1 * 0x20));
-      value1 = value1 + 1;
-    } while (value1 < (int)argument2[1]);
-  }
-  return;
-}
-}   // namespace f4m_141faa160
-
-// @f4 0x141faa1c0
-// hkaQuantizedAnimationBuilder::appendElements   hkaquantizedanimationctor.cpp:613
-namespace f4m_141faa1d0 {
-extern void hkaQuantizedAnimationBuilder_align_2(uint64_t, uint64_t);
-extern void hkaQuantizedAnimationBuilder_appendData_2(uint64_t, uint64_t);
-
-void hkaQuantizedAnimationBuilder_appendElements_2(uint64_t argument1,int64_t *argument2)
-{
-  int value1;
-
-  hkaQuantizedAnimationBuilder_align_2((uint64_t)(argument1), (uint64_t)(2));
-  value1 = 0;
-  if (0 < (int)argument2[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_2((uint64_t)(argument1), (uint64_t)(*argument2 + 0x10 + (int64_t)value1 * 0x20));
-      value1 = value1 + 1;
-    } while (value1 < (int)argument2[1]);
-  }
-  return;
-}
-}   // namespace f4m_141faa1d0
-
-// @f4 0x141faa230
-// hkaQuantizedAnimationBuilder::appendElements   hkaquantizedanimationctor.cpp:625
-namespace f4m_141faa240 {
-extern void hkaQuantizedAnimationBuilder_align_2(uint64_t, uint64_t);
-extern void hkaQuantizedAnimationBuilder_appendData_2(uint64_t, uint64_t);
-
-void hkaQuantizedAnimationBuilder_appendElements_3(uint64_t argument1,int64_t *argument2)
-{
-  int value1;
-
-  hkaQuantizedAnimationBuilder_align_2((uint64_t)(argument1), (uint64_t)(2));
-  value1 = 0;
-  if (0 < (int)argument2[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_2((uint64_t)(argument1), (uint64_t)(*argument2 + 0x22 + (int64_t)value1 * 0x30));
-      value1 = value1 + 1;
-    } while (value1 < (int)argument2[1]);
-  }
-  return;
-}
-}   // namespace f4m_141faa240
-
-// @f4 0x141faa2a0
-// hkaQuantizedAnimationBuilder::appendElements   hkaquantizedanimationctor.cpp:637
-namespace f4m_141faa2b0 {
-extern void hkaQuantizedAnimationBuilder_align_2(uint64_t, uint64_t);
-extern void hkaQuantizedAnimationBuilder_appendData_2(uint64_t, uint64_t);
-
-void hkaQuantizedAnimationBuilder_appendElements_4(uint64_t argument1,int64_t *argument2)
-{
-  int value1;
-
-  hkaQuantizedAnimationBuilder_align_2((uint64_t)(argument1), (uint64_t)(2));
-  value1 = 0;
-  if (0 < (int)argument2[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_2((uint64_t)(argument1), (uint64_t)(*argument2 + 2 + (int64_t)value1 * 4));
-      value1 = value1 + 1;
-    } while (value1 < (int)argument2[1]);
-  }
-  return;
-}
-}   // namespace f4m_141faa2b0
 
 // @f4 0x141faa310
 // hkaQuantizedAnimationBuilder::appendValues   hkaquantizedanimationctor.cpp:649
@@ -1035,14 +825,3 @@ hkUint16 hkaQuantizedAnimationBuilder::quantize16(float value, const Range& rang
     return result;
 }
 }   // namespace f4m_141faa640
-
-// @f4 0x141faa690
-// hkaQuantizedAnimationBuilder::quantizeQuaternion   hkaquantizedanimationctor.cpp:902
-namespace f4m_141faa6a0 {
-void hkaSignedQuaternion_packSignedQuaternion48(void*, void*);
-
-void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* apArg1, void* apArg2)
-{
-    hkaSignedQuaternion_packSignedQuaternion48(apArg2, apArg1);
-}
-}   // namespace f4m_141faa6a0

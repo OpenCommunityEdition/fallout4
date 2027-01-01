@@ -61,58 +61,6 @@ ParticleSystem_FUN_141c57f20* ParticleSystem_FUN_141c57f20::NiParticleSystem_Cre
 }
 }   // namespace f4m_141c56ec0
 
-// @f4 0x141c57190
-// NiParticleSystem::LoadBinary   niparticlesystem.cpp:472
-namespace f4m_141c571a0 {
-struct ParticleTransform_141c571a0 {
-    float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-
-struct ParticleBinaryStream_141c571a0 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual size_t Read(void* data, uint32_t size);
-
-    size_t position;
-};
-
-struct ParticleStream_141c571a0 {
-    char unknown[0x398];
-    ParticleBinaryStream_141c571a0* binary;
-};
-
-struct NiParticleSystem {
-    char unknown0[0x70];
-    ParticleTransform_141c571a0 transform;
-    char unknown1[0xee];
-    bool resetTransform;
-
-    void NiParticleSystem_LoadBinary(ParticleStream_141c571a0* stream);
-};
-
-void NiParticles_LoadBinary(NiParticleSystem* system, ParticleStream_141c571a0* stream);
-void NiTransform_MakeIdentity(ParticleTransform_141c571a0* transform);
-void NiStream_ReadMultipleLinkIDs(ParticleStream_141c571a0* stream);
-
-void NiParticleSystem::NiParticleSystem_LoadBinary(ParticleStream_141c571a0* stream)
-{
-    NiParticles_LoadBinary(this, stream);
-    uint8_t flag;
-    ParticleBinaryStream_141c571a0* input = stream->binary;
-    input->position += input->Read(&flag, sizeof(flag));
-    resetTransform = flag != 0;
-    if (resetTransform) {
-        NiTransform_MakeIdentity(&transform);
-    }
-    NiStream_ReadMultipleLinkIDs(stream);
-}
-}   // namespace f4m_141c571a0
-
 // @f4 0x141c57420
 // NiParticleSystem::RegisterStreamables   niparticlesystem.cpp:501
 namespace f4m_141c57430 {
@@ -1335,73 +1283,6 @@ void* NiParticleSystem::NiParticleSystem_scalar_deleting_destructor(unsigned int
     return this;
 }
 }   // namespace f4m_141c58450
-
-// @f4 0x141c58670
-// NiPSysData::ClearAllParticles   nipsysdata.inl:61
-namespace f4m_141c58680 {
-struct UpdateTarget;
-
-// Object with a deep virtual interface; only slot 40 is used here.
-class ResettableObject
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void SetTarget(UpdateTarget* target);
-
-    void NiPSysData_ClearAllParticles();
-
-    uint8_t pad08[0x98];
-    uint32_t pendingCount : 16;  // 0xA0
-    uint32_t pendingFlags : 16;
-};
-
-// Clears the target and the pending count and flags.
-void ResettableObject::NiPSysData_ClearAllParticles()
-{
-    SetTarget(0);
-    pendingCount = 0;
-    pendingFlags = 0;
-}
-}   // namespace f4m_141c58680
 
 // @f4 0x142af2380
 // `dynamic initializer for 'NiParticleSystem::ms_RTTI''   niparticlesystem.cpp:35

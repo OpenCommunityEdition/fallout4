@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSRetargetBodyBlend;
 
 #include "havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/node/hkbnodeinfo.h"

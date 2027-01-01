@@ -13,6 +13,6 @@ bool NiLight::RegisterStreamables(NiStream &stream) {
     return NiAVObject::RegisterStreamables(stream);
 }
 
-NiLight * NiLight::IsLight() {
+NiLight *NiLight::IsLight() {
     return this;
 }

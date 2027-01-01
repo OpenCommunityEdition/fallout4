@@ -1,12 +1,9 @@
 {
 "2": {
-"??1hknpShape@f4m_141897a70@@UEAA@XZ": "??1hknpShape@@UEAA@XZ",
-"??_GhknpDecoratorShape@f4m_141897a70@@UEAAPEAXI@Z": "??_EhknpDecoratorShape@@UEAAPEAXI@Z",
 "?DAT_142dcd738@f4m_1418976d0@@3PAEA": "??_7hknpDecoratorShape@@6B@",
 "?DAT_142dcd738@f4m_141897710@@3DB": "??_7hknpDecoratorShape@@6B@",
 "?castRayImpl@hknpDecoratorShape@f4m_141897960@@UEBAXPEAVhknpCollisionQueryContext@2@AEBVhknpRayCastQuery@2@AEBVhknpQueryFilterData@2@AEBVhknpShapeQueryInfo@2@PEAVhknpCollisionQueryCollector@2@@Z": "?castRayImpl@hknpDecoratorShape@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpRayCastQuery@@AEBUhknpQueryFilterData@@AEBUhknpShapeQueryInfo@@PEAVhknpCollisionQueryCollector@@@Z",
 "?createShapeKeyMask@hknpDecoratorShape@f4m_1418978e0@@UEBAPEAVhknpShapeKeyMask@2@XZ": "?createShapeKeyMask@hknpDecoratorShape@@UEBAPEAUhknpShapeKeyMask@@XZ",
-"?hkMemoryRouter_s_memoryRouter@hkMemoryRouter@f4m_141897a70@@2KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpDecoratorShape_buildMassProperties@f4m_1418979e0@@YAXPEAUObject@1@@Z": "?buildMassProperties@hknpDecoratorShape@@UEBAXAEBUMassConfig@hknpShape@@AEAUhkDiagonalizedMassProperties@@@Z",
 "?hknpDecoratorShape_buildSurfaceGeometry@f4m_141897a00@@YAPEAXPEAUObject@1@PEAX@Z": "?buildSurfaceGeometry@hknpDecoratorShape@@UEBA?AUhkResult@@AEBUBuildSurfaceGeometryConfig@hknpShape@@PEAUhkGeometry@@@Z",
 "?hknpDecoratorShape_calcAabb@f4m_141897740@@YAXPEAUObject@1@@Z": "?calcAabb@hknpDecoratorShape@@UEBAXAEBVhkTransformf@@AEAVhkAabb@@@Z",

@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSSemaphore;
 namespace BSTextureDB { struct __declspec(dllexport) TextureIDs; }
 namespace BSBTreeFile { class __declspec(dllexport) MemoryPager; }
+namespace BSResource { class __declspec(dllexport) Location; }
 class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) BSPackedCombinedGeomDataExtra;
 class __declspec(dllexport) BSQueuedResourceCollectionBase;
@@ -11,8 +12,12 @@ class __declspec(dllexport) BSMergeInstancedTriShape;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSSemaphoreBase;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bseventflags.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bssemaphore.h"
@@ -29,6 +34,7 @@ class __declspec(dllexport) BSSemaphoreBase;
 #include "bscore/bsttuple.h"
 #include "bsmain/bsmergeinstancedtrishape.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturedb.h"
@@ -56,6 +62,7 @@ class __declspec(dllexport) BSSemaphoreBase;
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "shared/tesforms/world/bgscombinedcellgeometrydb.local.h"
@@ -514,6 +521,8 @@ template char const * BSTObjectArena<BSTTuple<BGSCombinedCellGeometryDB::CDXInfo
 template BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>>::CArgs> *const * BSTObjectArena<BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::PageEndT(BSTObjectArena<BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Page const *);
 template BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs> *const * BSTObjectArena<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::PageEndT(BSTObjectArena<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Page const *);
 template BSTTuple<BGSCombinedCellGeometryDB::CDXInfoKey, NiPointer<BGSCombinedCellGeometryDB::LoadTask>> const * BSTObjectArena<BSTTuple<BGSCombinedCellGeometryDB::CDXInfoKey, NiPointer<BGSCombinedCellGeometryDB::LoadTask>>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSTTuple<BGSCombinedCellGeometryDB::CDXInfoKey, NiPointer<BGSCombinedCellGeometryDB::LoadTask>>, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template bool BSTCommonStaticMessageQueue<BGSCombinedCellGeometryDB::PreloadTask::PreloadRequest, 1024>::Pop(BGSCombinedCellGeometryDB::PreloadTask::PreloadRequest &);
+template bool BSTCommonStaticMessageQueue<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, 8192>::Pop(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &);
 template bool BSResource::EntryQueue<BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>>::CArgs>>::Pop(BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>>::CArgs> *&);
 template bool BSResource::EntryQueue<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs>>::Pop(BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs> *&);
 template BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs> * BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>, 4096>::PopBestRequest(BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs &);
@@ -522,6 +531,7 @@ template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, 16384, 0>, BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, 8192, 0>::Produce(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>, 4096>::StreamRequest, 8192, 0>, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>, 4096>::StreamRequest, 4096, 0>::Produce(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>, 4096>::StreamRequest *);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>, 4096>::StreamRequest * BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>, 4096>::PruneHeadProcessed(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>, 4096>::StreamRequest **);
+template bool BSTCommonStaticMessageQueue<BGSCombinedCellGeometryDB::PreloadTask::PreloadRequest, 1024>::Push(BGSCombinedCellGeometryDB::PreloadTask::PreloadRequest const &);
 template void BSResource::EntryBucketQueue<BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>>::CArgs>, 128>::Push(BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>>::CArgs> *, unsigned int);
 template void BSResource::EntryBucketQueue<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>, 32>::Push(BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs> *, unsigned int);
 template unsigned int BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>::QActiveCount(BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>::LeafNode const *);
@@ -700,6 +710,7 @@ template void BSTObjectArena<BSResource::Entry<BGSCombinedCellGeometryDB::Data *
 template void BSTObjectArena<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2>::DoGetBusyHandleCount();
 template void BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
+template bool BSTCommonStaticMessageQueue<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, 8192>::Push(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType const &);
 template BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>::LeafNode const * BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>::QLeafNode(void const *);
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSGeometry *, NiPointer<BSFadeNode>, BSTDefaultScatterTable<BSGeometry *, NiPointer<BSFadeNode>>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSGeometry *, NiPointer<BSFadeNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGeometry *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGeometry *, NiPointer<BSFadeNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;

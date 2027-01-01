@@ -45,8 +45,6 @@
 "?hclBufferUsageTracker_flagTrianglesRead@f4m_141eb2190@@YAXPEAUContext_141eb2190@1@H@Z": "?flagTrianglesRead@hclBufferUsageTracker@@QEAAXI@Z",
 "?hclBufferUsageTracker_flagVertexWritten@f4m_141eb2190@@YAXPEAUContext_141eb2190@1@HIH@Z": "?flagVertexWritten@hclBufferUsageTracker@@QEAAXIIW4Component@hclBufferUsage@@@Z",
 "?hclMeshMeshDeformOperator_getBufferUsage@hclMeshMeshDeformOperator@f4m_141eb2190@@QEAAXPEAUContext_141eb2190@2@@Z": "?getBufferUsage@hclMeshMeshDeformOperator@@UEBAXAEAVhclBufferUsageTracker@@@Z",
-"?hclMeshMeshDeformOperator_getTransformSetUsage@f4m_141eb2260@@YAXPEAVhclMeshMeshDeformOperator@1@@Z": "?getTransformSetUsage@hclMeshMeshDeformOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
-"?hclMeshMeshDeformOperator_spuElfsSupported@f4m_141eb2130@@YAIPEBVhclMeshMeshDeformOperator@1@@Z": "?spuElfsSupported@hclMeshMeshDeformOperator@@UEBAIXZ",
 "?hclMeshMeshDeformOperator_spuSupported@f4m_141eb2140@@YAPEA_NPEAUSource_141eb2140@1@PEA_NPEAUTable_141eb2140@1@@Z": "?spuSupported@hclMeshMeshDeformOperator@@UEBA?AVhkBool@@PEBVhclClothInstance@@@Z",
 "?hkMonitorStream_m_instance@f4m_141eb2fa0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkMonitorStream_m_instance@f4m_141eb3310@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",

@@ -5,6 +5,9 @@ class __declspec(dllexport) HUDMarkerData;
 class __declspec(dllexport) HUDCompassMarker;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -14,16 +17,27 @@ class __declspec(dllexport) HUDCompassMarker;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/interface/hud/hudcompass.h"
 #include "game/interface/hud/hudcompassmarker.h"
 #include "game/interface/hud/huddatamodel.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmarkerdata.h"
 #include "game/interface/hud/hudmarkerutils.h"
 #include "game/interface/hud/hudmodes.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDCompassDirectionMarker *>(HUDCompassDirectionMarker *);
 template unsigned int BSTArray<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>>, BSTArrayHeapAllocator>::Add<HUDCompassDirectionMarker *>(HUDCompassDirectionMarker *);
@@ -273,5 +287,7 @@ template std::default_delete<HUDCompassDirectionMarker> & std::_Unique_ptr_base<
 template std::default_delete<HUDCompassMarker> & std::_Unique_ptr_base<HUDCompassMarker, std::default_delete<HUDCompassMarker>, 1>::get_deleter();
 
 #ifdef BETAVERSION
+template HUDCompassDirectionMarker & mustDerefHelper::mustDerefT<HUDCompassDirectionMarker>(HUDCompassDirectionMarker *, char const *);
+template HUDCompassMarker & mustDerefHelper::mustDerefT<HUDCompassMarker>(HUDCompassMarker *, char const *);
 template void BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::ClearFront(bool);
 #endif

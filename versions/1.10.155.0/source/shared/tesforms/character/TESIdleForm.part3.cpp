@@ -1091,22 +1091,6 @@ afterPrev:
 }
 }   // namespace f4m_1405a90d0
 
-// @f4 0x1405a9280
-// TESIdleForm::CheckIdleEvent   tesidleform.cpp:711
-namespace f4m_1405a9290 {
-extern "C" {
-    int32_t BSFixedString_QLength(void* param_rcx);
-}
-
-extern "C" bool TESIdleForm_CheckIdleEvent(void* param_rcx)
-{
-    void* target = (void*)((uintptr_t)param_rcx + 0x50);
-    int32_t result = BSFixedString_QLength(target);
-
-    return (result != 0);
-}
-}   // namespace f4m_1405a9290
-
 // @f4 0x1405a92a0
 // TESIdleForm::GetIdleToPlay   tesidleform.cpp:720
 namespace f4m_1405a92b0 {
@@ -1343,80 +1327,6 @@ bool TESIdleForm::CheckConditions(TESObjectREFR* apActionRef, TESObjectREFR* apT
 }
 }   // namespace f4m_1405a9450
 
-// @f4 0x1405a94b0
-// TESIdleForm::GetChildCount   tesidleform.cpp:831
-namespace f4m_1405a94c0 {
-struct Obj {
-    char m_pad_0x0[0x30];
-    char* m_value;
-};
-
-int TESIdleForm_GetChildCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x14) : 0; }
-}   // namespace f4m_1405a94c0
-
-// @f4 0x1405a94d0
-// TESIdleForm::GetChildByIndex   tesidleform.cpp:843
-namespace f4m_1405a94e0 {
-struct FUN_1405a94e0_Object;
-uint32_t NiFormArray_GetFormAt(FUN_1405a94e0_Object* object);
-
-// Reasoned: NiFormArray_GetFormAt of the object at 0x30, or 0.
-struct FUN_1405a94e0_Owner
-{
-    uint32_t TESIdleForm_GetChildByIndex() const;
-
-    uint8_t         unk00[0x30];
-    FUN_1405a94e0_Object* object; // 0x30
-};
-
-uint32_t FUN_1405a94e0_Owner::TESIdleForm_GetChildByIndex() const
-{
-    return object ? NiFormArray_GetFormAt(object) : 0;
-}
-}   // namespace f4m_1405a94e0
-
-// @f4 0x1405a94f0
-// TESIdleForm::GetChildByIndex   tesidleform.cpp:858
-namespace f4m_1405a9500 {
-struct FUN_1405a9500_Object;
-uint32_t NiFormArray_GetFormAt(FUN_1405a9500_Object* object);
-
-// Reasoned: NiFormArray_GetFormAt of the object at 0x30, or 0.
-struct FUN_1405a9500_Owner
-{
-    uint32_t TESIdleForm_GetChildByIndex_2() const;
-
-    uint8_t         unk00[0x30];
-    FUN_1405a9500_Object* object; // 0x30
-};
-
-uint32_t FUN_1405a9500_Owner::TESIdleForm_GetChildByIndex_2() const
-{
-    return object ? NiFormArray_GetFormAt(object) : 0;
-}
-}   // namespace f4m_1405a9500
-
-// @f4 0x1405a9510
-// TESIdleForm::GetIndexForChild   tesidleform.cpp:866
-namespace f4m_1405a9520 {
-struct FUN_1405a9520_Object;
-int32_t NiFormArray_GetIndexForForm(FUN_1405a9520_Object* object);
-
-// Reasoned: NiFormArray_GetIndexForForm of the object at 0x30, or -1.
-struct FUN_1405a9520_Owner
-{
-    int32_t TESIdleForm_GetIndexForChild() const;
-
-    uint8_t               unk00[0x30];
-    FUN_1405a9520_Object* object; // 0x30
-};
-
-int32_t FUN_1405a9520_Owner::TESIdleForm_GetIndexForChild() const
-{
-    return object ? NiFormArray_GetIndexForForm(object) : -1;
-}
-}   // namespace f4m_1405a9520
-
 // @f4 0x1405a9530
 // TESIdleForm::InsertChildAtIndex   tesidleform.cpp:880
 namespace f4m_1405a9540 {
@@ -1596,24 +1506,6 @@ void TESIdleForm_RemoveChildAtIndex(int64_t argument1,uint32_t argument2)
   return;
 }
 }   // namespace f4m_1405a96a0
-
-// @f4 0x1405a9730
-// TESIdleForm::RemoveChild   tesidleform.cpp:953
-namespace f4m_1405a9740 {
-uint64_t NiFormArray_GetIndexForForm(uint64_t);
-uint64_t TESIdleForm_RemoveChildAtIndex(uint64_t, uint32_t);
-
-void TESIdleForm_RemoveChild(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-        if (!(value131 == 0)) {
-            const uint64_t callResult221 = NiFormArray_GetIndexForForm(value131);
-            TESIdleForm_RemoveChildAtIndex(arg1, static_cast<uint32_t>(callResult221));
-        }
-    }
-}
-}   // namespace f4m_1405a9740
 
 // @f4 0x1405a9770
 // TESIdleForm::ContainsChild   tesidleform.cpp:968
@@ -1811,51 +1703,6 @@ bool TESIdleForm::SetFormEditorID(const char* apEditorID)
 }
 }   // namespace f4m_1405a9940
 
-// @f4 0x1405a9a00
-// <lambda_55881a6c37e496cc7e4b032a00f96a2d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405a9a10 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_55881a6c_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1405a9a10
-
-// @f4 0x1405a9a90
-// <lambda_4a9cfc8391674de250158bc6e46093f2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405a9aa0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_4a9cfc83_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1405a9aa0
-
-// @f4 0x1405a9ab0
-// <lambda_4a9cfc8391674de250158bc6e46093f2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405a9ac0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_4a9cfc83(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1405a9ac0
-
 // @f4 0x1405a9c20
 // TESIdleForm::`scalar deleting destructor'
 namespace f4m_1405a9c30 {
@@ -1953,58 +1800,6 @@ NiFormArray* TESIdleForm::CreateChildArray()
 }
 }   // namespace f4m_1405a9ce0
 
-// @f4 0x1405a9da0
-// TESIdleForm::GetFormEditorID   tesidleform.h:219
-namespace f4m_1405a9db0 {
-extern const char DAT_142c4bb83[]; // ""
-
-// Reasoned: the name at 0x60, or "" when there is none.
-struct FUN_1405a9db0_Object
-{
-    const char* TESIdleForm_GetFormEditorID() const;
-
-    uint8_t     unk00[0x60];
-    const char* name; // 0x60
-};
-
-const char* FUN_1405a9db0_Object::TESIdleForm_GetFormEditorID() const
-{
-    return (uintptr_t)name >= 1 ? name : DAT_142c4bb83;
-}
-}   // namespace f4m_1405a9db0
-
-// @f4 0x1405a9dc0
-// TESIdleForm::GetFormEditorIDLength   tesidleform.h:217
-namespace f4m_1405a9dd0 {
-// Reasoned: the name length (0x68), measured from the text (0x60) when not cached (0xffff).
-struct FUN_1405a9dd0_Name
-{
-    size_t TESIdleForm_GetFormEditorIDLength() const;
-
-    uint8_t     unk00[0x60];
-    const char* text;   // 0x60
-    uint16_t    length; // 0x68
-};
-
-size_t FUN_1405a9dd0_Name::TESIdleForm_GetFormEditorIDLength() const
-{
-    if (length == 0xffff)
-        return strlen(text);
-    return length;
-}
-}   // namespace f4m_1405a9dd0
-
-// @f4 0x1429d5be0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d5bf0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d5bf0
-
 // @f4 0x1429d5bf0
 // `anonymous namespace'::`dynamic initializer for 'sIdleFactory''   tesidleform.cpp:38
 namespace f4m_1429d5c00 {
@@ -2019,13 +1814,3 @@ void init_sIdleFactory()
     atexit_f(destroy_sIdleFactory);
 }
 }   // namespace f4m_1429d5c00
-
-// @f4 0x142b6e370
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6e380 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b6e380

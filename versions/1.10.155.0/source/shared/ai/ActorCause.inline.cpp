@@ -2,11 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ActorCause;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/ai/actorcause.h"
 
 template void BSTArray<ActorCause *, BSTArrayHeapAllocator>::ConstructItems<ActorCause *const &>(unsigned int, unsigned int, ActorCause *const &);

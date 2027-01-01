@@ -5,17 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a89500
-// hkAabb16::staticClass   hkaabb16reflection.cpp:61
-namespace f4m_141a89510 {
-extern unsigned char hkAabb16Class_f[];
-
-void* hkAabb16_staticClass()
-{
-    return hkAabb16Class_f;
-}
-}   // namespace f4m_141a89510
-
 // @f4 0x141a89510
 // cleanupLoadedObjecthkAabb16   hkaabb16reflection.cpp:68
 namespace f4m_141a89520 {

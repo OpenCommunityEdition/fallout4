@@ -1491,35 +1491,6 @@ void CombatBehaviorCastConcentrationSpell_LoadGame(Object* apThis, unsigned __in
 }
 }   // namespace f4m_1411600b0
 
-// @f4 0x141161220
-// <lambda_14e183bb93086cf8079ed4318bee2428>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141161230 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_14e183bb_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141161230
-
 // @f4 0x141161320
 // <lambda_877a01e6c80f66ed176beaeca6907bcb>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_141161330 {
@@ -1533,33 +1504,6 @@ bool lambda_877a01e6_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_141161330
-
-// @f4 0x1411613b0
-// <lambda_3ff2979185baaa1d2bc2d42dee49ee37>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1411613c0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_3ff29791_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1411613c0
-
-// @f4 0x1411613d0
-// <lambda_3ff2979185baaa1d2bc2d42dee49ee37>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1411613e0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_3ff29791(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1411613e0
 
 // @f4 0x1411614d0
 // <lambda_50634135e113d68ccce77dee5da6b754>::operator()   bsqueuedresourcecollection.h:251
@@ -1588,38 +1532,6 @@ bool lambda_50634135_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1411614e0
-
-// @f4 0x141162330
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_e857d47e3fb7b7f719d709f13b01afab> >   bstarray.h:712
-namespace f4m_141162340 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_141162340
 
 // @f4 0x1411623b0
 // BGSEquipSlot::ForEachBaseSlot<<lambda_5aee167e9cbf1ef06527c3325c8d300a>,<lambda_a905c00a712e84709c8cc4879fce312c> >   bgsequipslot.h:126
@@ -1713,29 +1625,6 @@ LayoutData20* CombatStaticBlackboard_ctor(LayoutData20* object)
     return object;
 }
 }   // namespace f4m_141162a10
-
-// @f4 0x141162af0
-// CombatBehaviorTreeMagic::CombatBehaviorTreeMagic   combatbehaviormagic.cpp:43
-namespace f4m_141162b00 {
-// The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
-struct CombatBehaviorTreeMagic {
-    const void* const* vtable;
-};
-
-// vtable of CombatBehaviorTreeMagic (src: RTTI)
-extern const void* const DAT_142d70dc8[];
-
-// CombatBehaviorTree base constructor (tree name).
-void CombatBehaviorTree_ctor(void* tree, const char* name);
-
-// src: RTTI + STRING "Magic": constructor of CombatBehaviorTreeMagic
-CombatBehaviorTreeMagic* ConstructCombatBehaviorTreeMagic(CombatBehaviorTreeMagic* tree)
-{
-    CombatBehaviorTree_ctor(tree, "Magic");
-    tree->vtable = DAT_142d70dc8;
-    return tree;
-}
-}   // namespace f4m_141162b00
 
 // @f4 0x141163960
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::Exit   combatbehaviortreenode.inl:25
@@ -2162,109 +2051,3 @@ uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_2(uint64_t arg1, uint64_t arg
     return value651;
 }
 }   // namespace f4m_1411644e0
-
-// @f4 0x142abe290
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142abe2a0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142abe2a0
-
-// @f4 0x142abe300
-// `dynamic initializer for 'MagicTree''   combatbehaviormagic.cpp:83
-namespace f4m_142abe310 {
-// The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
-struct CombatBehaviorTreeMagic {
-    const void* const* vtable;
-};
-
-// the global tree instance
-extern CombatBehaviorTreeMagic MagicTree_f;
-// vtable of CombatBehaviorTreeMagic (src: RTTI)
-extern const void* const DAT_142d70dc8[];
-
-// CombatBehaviorTree base constructor (tree name).
-void CombatBehaviorTree_ctor(void* tree, const char* name);
-// destroys the global tree at exit
-extern void destroy_MagicTree();
-int atexit_f(void (*func)());
-
-// src: RTTI + STRING "Magic": dynamic initializer of the global CombatBehaviorTreeMagic
-void InitCombatBehaviorTreeMagic()
-{
-    CombatBehaviorTree_ctor(&MagicTree_f, "Magic");
-    MagicTree_f.vtable = DAT_142d70dc8;
-    atexit_f(destroy_MagicTree);
-}
-}   // namespace f4m_142abe310
-
-// @f4 0x142abe340
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142abe350 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142abe350
-
-// @f4 0x142abe3c0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142abe3d0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad9954;
-extern float DAT_145ad9958;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad9954 = fBS2HkScaleSC_f;
-	DAT_145ad9958 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142abe3d0
-
-// @f4 0x142abe3f0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142abe400 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad9944;
-extern float DAT_145ad9948;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad9944 = fHk2BSScaleSC;
-	DAT_145ad9948 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142abe400
-
-// @f4 0x142bec980
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bec990 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bec990
-
-// @f4 0x142bec9a0
-// `dynamic atexit destructor for 'MagicTree''
-namespace f4m_142bec9b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MagicTree_f;
-void CombatBehaviorTree_dtor(void *object);
-
-void destroy_MagicTree_2() { CombatBehaviorTree_dtor(&MagicTree_f); }
-}   // namespace f4m_142bec9b0

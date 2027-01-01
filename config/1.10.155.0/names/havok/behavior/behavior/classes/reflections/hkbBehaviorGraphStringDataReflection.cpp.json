@@ -18,10 +18,8 @@
 "?hkClass_ctor@f4m_142ae8240@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkReferencedObjectClass_f@f4m_142ae8240@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkbBehaviorGraphStringDataClass_Members@f4m_142ae8240@@3PAEA": "hkbBehaviorGraphStringDataClass_Members",
-"?hkbBehaviorGraphStringDataClass_f@f4m_141a6a500@@3PAEA": "?hkbBehaviorGraphStringDataClass@@3VhkClass@@B",
 "?hkbBehaviorGraphStringDataClass_f@f4m_142ae8240@@3PAEA": "?hkbBehaviorGraphStringDataClass@@3VhkClass@@B",
 "?hkbBehaviorGraphStringDataTypeInfo_f@f4m_142ae82b0@@3PEBXEB": "?hkbBehaviorGraphStringDataTypeInfo@@3VhkTypeInfo@@B",
-"?hkbBehaviorGraphStringData_staticClass@f4m_141a6a500@@YAPEAXXZ": "?staticClass@hkbBehaviorGraphStringData@@SAAEBVhkClass@@XZ",
 "?init_hkbBehaviorGraphStringDataClass@f4m_142ae8240@@YAXXZ": "`dynamic initializer for 'hkbBehaviorGraphStringDataClass''",
 "?init_hkbBehaviorGraphStringDataTypeInfo@f4m_142ae82b0@@YAXXZ": "`dynamic initializer for 'hkbBehaviorGraphStringDataTypeInfo''"
 }

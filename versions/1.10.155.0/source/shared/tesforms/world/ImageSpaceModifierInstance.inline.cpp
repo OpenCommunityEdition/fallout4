@@ -1,16 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ImageSpaceModifierInstance.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ImageSpaceModifierInstance;
 class __declspec(dllexport) TESImageSpaceModifier;
 class __declspec(dllexport) ImageSpaceModifierInstanceForm;
 class __declspec(dllexport) NiObject;
-class __declspec(dllexport) ImageSpaceModifierInstance;
 
 #include "bscore/bssimplelist.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
+#include "shared/tesforms/world/imagespacemodifierinstance.local.h"
 #include "shared/tesforms/world/tesimagespacemodifier.h"
 
 template BSSimpleList<NiPointer<ImageSpaceModifierInstance>>::BSSimpleList(NiPointer<ImageSpaceModifierInstance> const &);
@@ -24,3 +27,4 @@ template void BSSimpleList<NiPointer<ImageSpaceModifierInstance>>::AddTail(NiPoi
 template NiPointer<ImageSpaceModifierInstance> const & BSSimpleList<NiPointer<ImageSpaceModifierInstance>>::GetItem() const;
 template BSSimpleList<NiPointer<ImageSpaceModifierInstance>> * BSSimpleList<NiPointer<ImageSpaceModifierInstance>>::GetNext() const;
 template bool BSSimpleList<NiPointer<ImageSpaceModifierInstance>>::IsEmpty() const;
+template void BSSimpleList<NiPointer<ImageSpaceModifierInstance>>::Remove(NiPointer<ImageSpaceModifierInstance> const &, void (*)(BSSimpleList<NiPointer<ImageSpaceModifierInstance>> *, void *), void *);

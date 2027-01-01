@@ -225,19 +225,6 @@ void ListOwner::ZoneEntry_EmptyList() {
 }
 }   // namespace f4m_14062f9a0
 
-// @f4 0x14062fa70
-// BGSZoneTargetListener::BGSZoneTargetListener   bgszonetargetlistener.cpp:142
-namespace f4m_14062fa80 {
-extern void* DAT_142cbe2f0[];
-
-void** BGSZoneTargetListener_ctor(void** apThis)
-{
-	apThis[1] = 0;
-	*apThis = DAT_142cbe2f0;
-	return apThis;
-}
-}   // namespace f4m_14062fa80
-
 // @f4 0x14062fa90
 // BGSZoneTargetListener::~BGSZoneTargetListener   bgszonetargetlistener.cpp:147
 namespace f4m_14062faa0 {
@@ -561,51 +548,6 @@ void BGSZoneTargetListener_RemoveTargetFromZone(List_1406300a0* list, Node_14063
     node->unk00(1);
 }
 }   // namespace f4m_1406300a0
-
-// @f4 0x1406301b0
-// <lambda_d04ac3a22a2084ba824c269a5185b013>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406301c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d04ac3a2_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1406301c0
-
-// @f4 0x140630310
-// <lambda_fa282fbf57fe17c2c677043b0dc3a18d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140630320 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_fa282fbf_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140630320
-
-// @f4 0x140630330
-// <lambda_fa282fbf57fe17c2c677043b0dc3a18d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140630340 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_fa282fbf(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140630340
 
 // @f4 0x1406303a0
 // TrapTargetEntry::TrapTargetEntry   testraplistener.h:148
@@ -1004,24 +946,6 @@ ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(REFRHandle ahZone, hknpBodyId 
 }
 }   // namespace f4m_1406307c0
 
-// @f4 0x140630850
-// bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::GetEntry   bhkttnode.h:148
-namespace f4m_140630860 {
-struct BSTreeNode_140630860 {
-    uint64_t unk00;
-    uint64_t unk08;
-    BSTreeNode_140630860* left;
-    uint32_t key;
-    uint32_t unk1c;
-};
-
-BSTreeNode_140630860* bhkTTNode_GetEntry(BSTreeNode_140630860* node, int key) {
-    while (node != 0 && node->key != key)
-        node = node->left;
-    return node;
-}
-}   // namespace f4m_140630860
-
 // @f4 0x140630870
 // TargetEntry::GetTargetEntry   bgszonetargetlistener.h:69
 namespace f4m_140630880 {
@@ -1101,32 +1025,6 @@ FUN_1406308c0_Node* ZoneEntry_GetZoneEntry(FUN_1406308c0_Node* node, int32_t id)
     return node;
 }
 }   // namespace f4m_1406308c0
-
-// @f4 0x1406308d0
-// bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::QBodyId   bhkttnode.h:109
-namespace f4m_1406308e0 {
-// bhkTTNode_QBodyId: returns the 32-bit handle at +0x18 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_1406308e0 {
-    Handle_1406308e0(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_1406308e0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint32_t handle;  // 18
-
-    Handle_1406308e0 bhkTTNode_QBodyId();
-};
-
-Handle_1406308e0 Object_1406308e0::bhkTTNode_QBodyId()
-{
-    return Handle_1406308e0(handle);
-}
-}   // namespace f4m_1406308e0
 
 // @f4 0x140630920
 // bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::RemoveFromList   bhkttnode.h:65
@@ -1219,25 +1117,6 @@ void NodeOwner::ZoneEntry_RemoveTarget(const uint32_t& id)
 }
 }   // namespace f4m_140630970
 
-// @f4 0x140630a20
-// bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::SetFlags   bhkttnode.h:51
-namespace f4m_140630a30 {
-struct Record_140630a30
-{
-    unsigned __int64 field00;
-    unsigned int flags;
-};
-
-// src: reasoned - sets or clears the supplied mask in the record's flags.
-void UpdateFlagMask(Record_140630a30* record, unsigned int mask, bool enabled)
-{
-    if (enabled)
-        record->flags |= mask;
-    else
-        record->flags &= ~mask;
-}
-}   // namespace f4m_140630a30
-
 // @f4 0x140630a30
 // TargetEntry::SetMaterialAtHit   bgszonetargetlistener.h:92
 namespace f4m_140630a40 {
@@ -1250,62 +1129,3 @@ struct Owner_140630a40 {
 // Stores the incoming value into the object's field.
 void TargetEntry_SetMaterialAtHit(Owner_140630a40* p, int value) { p->value = value; }
 }   // namespace f4m_140630a40
-
-// @f4 0x140630a40
-// bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::SetNext   bhkttnode.h:45
-namespace f4m_140630a50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void bhkTTNode_SetNext(UnkObject* self, void* value) {
-    self->unk10 = value;
-}
-}   // namespace f4m_140630a50
-
-// @f4 0x1429d8f60
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d8f70 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d8f70
-
-// @f4 0x1429d8f80
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d8f90 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db5c4;
-extern float DAT_1459db5c8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db5c4 = fBS2HkScaleSC_f;
-	DAT_1459db5c8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d8f90
-
-// @f4 0x1429d8fb0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d8fc0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db5b4;
-extern float DAT_1459db5b8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db5b4 = fHk2BSScaleSC;
-	DAT_1459db5b8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d8fc0

@@ -11,9 +11,7 @@
 "?collapseTree@hkUnionFind@f4m_1418e39e0@@QEAAHXZ": "?collapseTree@hkUnionFind@@QEAAHXZ",
 "?collapseTree@hkUnionFind@f4m_1418e4110@@QEAAHXZ": "?collapseTree@hkUnionFind@@QEAAHXZ",
 "?findRootOfNode@hkUnionFind@f4m_1418e3fd0@@QEAAHH@Z": "?findRootOfNode@hkUnionFind@@QEAAHH@Z",
-"?hkUnionFind_addEdge@f4m_1418e40a0@@YAXPEAUIntTarget_1418e40a0@1@HH@Z": "?addEdge@hkUnionFind@@QEAAXHH@Z",
 "?hkUnionFind_clear@f4m_1418e38a0@@YAXPEAUIndexSet_1418e38a0@1@@Z": "?clear@hkUnionFind@@QEAAXXZ",
-"?hkUnionFind_merge@f4m_1418e40a0@@YAXPEAUIntTarget_1418e40a0@1@PEAUIntSource_1418e40a0@1@@Z": "?merge@hkUnionFind@@QEAAXAEBV1@@Z",
 "?hkUnionFind_unionRoots@hkUnionFind_1418e4030@f4m_1418e4030@@QEAAXHH@Z": "?unionRoots@hkUnionFind@@QEAAXHH@Z",
 "?hkUnionFind_unionRoots_2@hkUnionFind_1418e4030@f4m_1418e42a0@@QEAAXHH@Z": "?_unionRoots@hkUnionFind@@AEAAXHH@Z",
 "?moveLargestToFront@BucketSorter@f4m_1418e3e10@@QEAAHAEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z": "?moveBiggestGroupToIndexZero@hkUnionFind@@QEAAHAEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z"

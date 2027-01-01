@@ -1,20 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorSearch.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatBehaviorContextSearch;
+class __declspec(dllexport) CombatBehaviorSearch;
+class __declspec(dllexport) CombatBehaviorSearchAction;
+class __declspec(dllexport) CombatBehaviorSearchCenter;
 class __declspec(dllexport) CombatBehaviorSearchInvestigateFromCover;
+class __declspec(dllexport) CombatBehaviorSearchLocation;
+class __declspec(dllexport) CombatBehaviorSearchWander;
 class __declspec(dllexport) CombatPathRequestRotatePath;
 class __declspec(dllexport) CombatGroup;
-class __declspec(dllexport) CombatBehaviorContextSearch;
 class __declspec(dllexport) TESObjectDOOR;
 class __declspec(dllexport) CombatNavmeshSearch;
 class __declspec(dllexport) CombatPathDestinationLocation;
 class __declspec(dllexport) CombatNavmeshSearchNode;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
@@ -25,7 +36,9 @@ class __declspec(dllexport) CombatNavmeshSearchNode;
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -63,6 +76,7 @@ class __declspec(dllexport) CombatNavmeshSearchNode;
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/tesobjectdoor.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
@@ -91,7 +105,9 @@ template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddConditionalSelec
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddConditionalSelectorNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatGroup, bool (CombatGroup::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>>>(char const *, CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatGroup, bool (CombatGroup::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextSearch>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorIdle, CombatBehaviorExpression<CombatBehaviorFunc2<float (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>>>(CombatBehaviorExpression<CombatBehaviorFunc2<float (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>> const &);
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearch>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearch, CombatSearchLocation::PRIORITY>(CombatSearchLocation::PRIORITY const &);
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchCenter>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchCenter, CombatSearchLocation::PRIORITY>(CombatSearchLocation::PRIORITY const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchInvestigateDoor>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchInvestigateFromCover>();
@@ -99,6 +115,7 @@ template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBeha
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchLocation>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchLocation, CombatSearchLocation::PRIORITY>(CombatSearchLocation::PRIORITY const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchTakeCover>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchWander>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearchWander, CombatSearchLocation::PRIORITY>(CombatSearchLocation::PRIORITY const &);
 template bool OpGreaterThan::Apply<bool, CombatBehaviorMemberFunc<CombatBehaviorContextSearch, unsigned int (CombatBehaviorContextSearch::*)() const>, unsigned int>(CombatBehaviorMemberFunc<CombatBehaviorContextSearch, unsigned int (CombatBehaviorContextSearch::*)() const> const &, unsigned int const &);
 template float CombatUtilities::CalculateDistance<CombatHandlePtr<Actor>, BGSWorldLocation>(CombatHandlePtr<Actor> const &, BGSWorldLocation const &);
@@ -600,6 +617,7 @@ template void BSTDerivedCreator<CombatSearchLockData, BSPathingLockData>::Destro
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch, unsigned int (CombatBehaviorContextSearch::*)() const>, unsigned int, OpGreaterThan>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatGroup, bool (CombatGroup::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>>>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, CombatBehaviorExpression<CombatBehaviorFunc2<float (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorSearch, CombatSearchLocation::PRIORITY>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorSearchCenter, CombatSearchLocation::PRIORITY>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorSearchInvestigateFromCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection> *), SettingT<GameSettingCollection> *>>>::Enter(CombatBehaviorThread *) const;
@@ -618,6 +636,7 @@ template void CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingS
 template void CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>::FinishSearch();
 template void CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::FinishSearch();
 template void CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>::FinishSearch();
+template void CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>::FinishedBuilding(CombatPathBuilder *);
 template void CombatPathingRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>::FinishedBuilding(CombatPathBuilder *);
 template void CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>::FinishedBuilding(CombatPathBuilder *);
 template char * CombatBehaviorStaticBlackboardBase<CombatBehaviorContextSearch, CombatBehaviorContextBase>::GetBuffer() const;
@@ -913,6 +932,8 @@ template bool CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPath
 template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::StartRequest();
 template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::StartRequest();
 template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::StartRequest();
+template bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::StartSearch();
+template bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>::StartSearch();
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::StartSearch();
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>::StartSearch();
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::StartSearch();
@@ -951,3 +972,8 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFr
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchLocation>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchTakeCover>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchWander>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::AddStartNode(BSFastNavmeshTriLocation const &, float);
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>::AddStartNode(BSFastNavmeshTriLocation const &, float);
+#endif

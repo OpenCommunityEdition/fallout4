@@ -1,10 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hkbNodeInfo;
+
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/container/pointermap/hklocalpointermap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
@@ -15,11 +22,11 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#include "havok/common/base/math/functions/hkmathfuncs.h"
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+float (*phkMath_pow)(const float, const float) = &hkMath::pow;
 template int hkPointerMap<int, bool, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template hkbEventPayload * hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::LoadCast<hkbEventPayload *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::StoreCast<int>(int);
@@ -67,10 +74,3 @@ template void hkArray<hkbNode *, hkContainerTempAllocator>::pushBack(hkbNode *co
 template void hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator>::pushBack(hkbUtils::NodeBehaviorPair const &);
 template hkResult hkArray<short, hkContainerHeapAllocator>::reserveExactly(int);
 template hkbEvent * hkPadSpu<hkbEvent *>::val() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
-__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
-float (*phkMath_pow)(const float, const float) = &hkMath::pow;
-#endif

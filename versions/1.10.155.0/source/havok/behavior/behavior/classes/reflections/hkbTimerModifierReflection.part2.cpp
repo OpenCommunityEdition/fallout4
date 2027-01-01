@@ -2,17 +2,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7890
-// hkbTimerModifier::staticClass   hkbtimermodifierreflection.cpp:110
-namespace f4m_141de78a0 {
-extern unsigned char hkbTimerModifierClass_f[];
-
-void* hkbTimerModifier_staticClass()
-{
-    return hkbTimerModifierClass_f;
-}
-}   // namespace f4m_141de78a0
-
 // @f4 0x141de78a0
 // finishLoadedObjecthkbTimerModifier   hkbtimermodifierreflection.cpp:117
 namespace f4m_141de78b0 {

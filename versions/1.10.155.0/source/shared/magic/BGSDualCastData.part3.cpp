@@ -91,27 +91,6 @@ Object* BGSDualCastData_ctor(Object* apThis)
 }
 }   // namespace f4m_14006b620
 
-// @f4 0x14006b670
-// BGSDualCastData::~BGSDualCastData   bgsdualcastdata.cpp:70
-namespace f4m_14006b670 {
-extern "C" {
-    void TESForm_ClearData(void*);
-    void* TESBoundObject_dtor(void*);
-}
-
-class BGSDualCastData {
-public:
-    virtual ~BGSDualCastData() {}
-};
-
-void* BGSDualCastData_dtor(BGSDualCastData* self)
-{
-    self->BGSDualCastData::BGSDualCastData();
-    TESForm_ClearData(self);
-    return TESBoundObject_dtor(self);
-}
-}   // namespace f4m_14006b670
-
 // @f4 0x14006b6a0
 // BGSDualCastData::Load   bgsdualcastdata.cpp:78
 namespace f4m_14006b6a0 {
@@ -432,31 +411,6 @@ void BGSDualCastData_InitItemImpl(BGSDualCastData* apThis)
     }
 }
 }   // namespace f4m_14006b870
-
-// @f4 0x14006c210
-// BGSDualCastData::`scalar deleting destructor'
-namespace f4m_14006c210 {
-extern "C" char DAT_142c4d8a8[];
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980[];
-extern "C" void TESForm_ClearData(void*);
-extern "C" void TESBoundObject_dtor(void*);
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-struct S { void* vtbl; };
-S* BGSDualCastData_scalar_deleting_destructor(S* self, uint32_t flags)
-{
-    self->vtbl = DAT_142c4d8a8;
-    TESForm_ClearData(self);
-    TESBoundObject_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, self, nullptr);
-    }
-    return self;
-}
-}   // namespace f4m_14006c210
 
 // @f4 0x1429a3000
 // `anonymous namespace'::`dynamic initializer for 'sDualCastDataFactory''   bgsdualcastdata.cpp:42

@@ -17,7 +17,6 @@
 "?hkbSetWorldFromModelModifier_ctor@f4m_141ef5d70@@YAPEAXPEAUObject2@1@PEAUObject@1@@Z": "??0hkbSetWorldFromModelModifier@@QEAA@AEBV0@@Z",
 "?hkbSetWorldFromModelModifier_ctor@f4m_141ef5dd0@@YAX_K0@Z": "??0hkbSetWorldFromModelModifier@@QEAA@AEBV0@@Z",
 "?hkbSetWorldFromModelModifier_modify@f4m_141ef5e20@@YAXPEAUObject_141ef5e20@1@PEAXPEAPEAUTarget_141ef5e20@1@@Z": "?modify@hkbSetWorldFromModelModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z",
-"?hkbSetWorldFromModelModifier_predictiveModify@f4m_141ef5e60@@YAXPEAUObject@1@@Z": "?predictiveModify@hkbSetWorldFromModelModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@M@Z",
 "?target_141ef5f30@f4m_141ef5f30@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbSetWorldFromModelModifier@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbNode_dtor": "??1hkbNode@@UEAA@XZ"

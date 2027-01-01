@@ -1,8 +1,6 @@
 {
 "3": {
-"?NiAccumulator_CopyMembers@f4m_141bda5b0@@YAXXZ": "?CopyMembers@NiAccumulator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiAccumulator_ms_RTTI@f4m_142af0360@@3UTypeRegistration@1@A": "?ms_RTTI@NiAccumulator@@2VNiRTTI@@B",
-"?NiObject_CopyMembers@f4m_141bda5b0@@YAXXZ": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiObject_ms_RTTI@f4m_142af0360@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af0360@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142af0360@@YAXXZ": "`dynamic initializer for 'NiAccumulator::ms_RTTI''",

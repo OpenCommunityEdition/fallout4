@@ -3,45 +3,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x1421ad980
-// Scaleform::Render::Cxform::Cxform   render_cxform.cpp:25
-namespace f4m_1421ad990 {
-// src: PC_PDB_2019 0x1421ad990 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-struct float_16B_32B
-{
-    float_16B_32B() : unk00((uint32_t)0x3f800000), unk04((uint32_t)0x3f800000), unk08((uint32_t)0x3f800000), unk0C((uint32_t)0x3f800000), unk10(0), unk14(0), unk18(0), unk1C(0) {}
-
-    uint32_t unk00;   // 00
-    uint32_t unk04;   // 04
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-    uint32_t unk10;   // 10
-    uint32_t unk14;   // 14
-    uint32_t unk18;   // 18
-    uint32_t unk1C;   // 1C
-};
-
-namespace Scaleform {
-namespace Render {
-class Cxform
-{
-public:
-    Cxform();
-
-    float_16B_32B M;   // 00 float[16B][32B]
-};
-}
-}
-
-
-Scaleform::Render::Cxform::Cxform()
-    : M()
-{
-}
-}   // namespace f4m_1421ad990
-
 // @f4 0x1421ad9b0
 // Scaleform::Render::Cxform::operator==   render_cxform.cpp:136
 namespace f4m_1421ad9c0 {
@@ -119,46 +80,6 @@ void Render_Cxform_Append(Scaleform::Render::Cxform* const object, const Scalefo
     _mm_store_ps(object->M[1], cAdd);
 }
 }   // namespace f4m_1421adab0
-
-// @f4 0x1421adac0
-// Scaleform::Render::Cxform::Append_NonOpt   render_cxform.cpp:46
-namespace f4m_1421adad0 {
-namespace Scaleform
-{
-namespace Render
-{
-
-class Cxform
-{
-public:
-    void Append_NonOpt(const Cxform& c);
-
-    float M[2][4];
-};
-
-// src: PC_PDB_2019 0x1421adad0
-void Cxform::Append_NonOpt(const Cxform& c)
-{
-    M[1][0] = c.M[0][0] * M[1][0] + c.M[1][0];
-
-    float t1 = M[1][1];
-    M[1][1] = t1 * c.M[0][1] + c.M[1][1];
-    float t2 = M[1][2];
-    M[1][2] = t2 * c.M[0][2] + c.M[1][2];
-    float t3 = M[1][3];
-    M[1][3] = t3 * c.M[0][3] + c.M[1][3];
-
-    M[0][0] = c.M[0][0] * M[0][0];
-    float t4 = M[0][2];
-    M[0][1] = c.M[0][1] * M[0][1];
-    float t5 = M[0][3];
-    M[0][2] = t4 * c.M[0][2];
-    M[0][3] = t5 * c.M[0][3];
-}
-
-}
-}
-}   // namespace f4m_1421adad0
 
 // @f4 0x1421adb50
 // Scaleform::Render::Cxform::GetAsFloat2x4   render_cxform.cpp:104
@@ -424,36 +345,6 @@ void Cxform::Prepend_NonOpt(const Cxform& c)
 }}
 }   // namespace f4m_1421adcc0
 
-// @f4 0x1421add40
-// Scaleform::Render::Cxform::SetIdentity   render_cxform.cpp:80
-namespace f4m_1421add50 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform
-{
-namespace Render
-{
-class Cxform
-{
-public:
-    float M[2][4];
-};
-}
-}
-
-void Render_Cxform_SetIdentity(Scaleform::Render::Cxform* const object)
-{
-    object->M[0][0] = 1;
-    object->M[0][1] = 1;
-    object->M[0][2] = 1;
-    object->M[0][3] = 1;
-    object->M[1][0] = 0;
-    object->M[1][1] = 0;
-    object->M[1][2] = 0;
-    object->M[1][3] = 0;
-}
-}   // namespace f4m_1421add50
-
 // @f4 0x1421add70
 // Scaleform::Render::Cxform::SetToAppend   render_cxform.cpp:282
 namespace f4m_1421add80 {
@@ -475,23 +366,6 @@ void Render_Cxform_SetToAppend(Matrix4_1421add80* result, const Matrix4_1421add8
     result->row1 = xmm3;
 }
 }   // namespace f4m_1421add80
-
-// @f4 0x1421add90
-// Scaleform::Render::Cxform::SetToAppend_NonOpt   render_cxform.cpp:59
-namespace f4m_1421adda0 {
-void Render_Cxform_SetToAppend_NonOpt(float *argument1,float *argument2,float *argument3)
-{
-  argument1[4] = argument2[4] * *argument3 + argument3[4];
-  argument1[5] = argument2[5] * argument3[1] + argument3[5];
-  argument1[6] = argument2[6] * argument3[2] + argument3[6];
-  argument1[7] = argument2[7] * argument3[3] + argument3[7];
-  *argument1 = *argument2 * *argument3;
-  argument1[1] = argument2[1] * argument3[1];
-  argument1[2] = argument2[2] * argument3[2];
-  argument1[3] = argument2[3] * argument3[3];
-  return;
-}
-}   // namespace f4m_1421adda0
 
 // @f4 0x1421ade30
 // Scaleform::Render::Cxform::Transform   render_cxform.cpp:93

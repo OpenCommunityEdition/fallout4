@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESObjectREFR_ExtraData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ExtraRadioReceiver;
+namespace TESObjectACTIDefs { struct __declspec(dllexport) RadioReceiverData; }
 class __declspec(dllexport) ExtraActorCause;
 class __declspec(dllexport) MultiBoundMarkerData;
 class __declspec(dllexport) TESObjectLIGH;
@@ -12,17 +14,31 @@ class __declspec(dllexport) TESFurniture;
 class __declspec(dllexport) BGSEncounterZone;
 class __declspec(dllexport) BSAttachRefController;
 class __declspec(dllexport) BSShadowLight;
+#ifdef BETAVERSION
+namespace BSCurrent { class __declspec(dllexport) Action; }
+#endif
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bsxflags.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshadowlight.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
@@ -30,18 +46,26 @@ class __declspec(dllexport) BSShadowLight;
 #include "gamebryo/corelibs/nimain/niintegerextradata.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/extradata/multiboundmarkerdata.h"
 #include "shared/formcomponents/bgsforcedlocreftype.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/bsattachrefcontroller.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/objects/teslight.h"
+#include "shared/tesforms/objects/tesobjectacti.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
 #include "shared/tesforms/world/bgslocationreftype.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_extradata.local.h"
 #include "shared/tesforms/world/tesworldspace.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#include "bsmain/bscurrent.h"
+#endif
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<bool>(BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, bool &) const;
@@ -140,3 +164,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, bool, ::
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESObjectREFR *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<TESObjectREFR *, bool>::SetValue(bool const &);
 template void BSTScatterTableEntry<TESObjectREFR *, bool, ::BSTScatterTableDefaultKVStorage>::SetValue(bool const &);
+
+#ifdef BETAVERSION
+template TESObjectREFR & mustDerefHelper::mustDerefT<TESObjectREFR>(TESObjectREFR *, char const *);
+#endif

@@ -18,7 +18,6 @@
 "?AllocAndConstruct_141f66540@f4m_141f66540@@YAPEAXPEAX@Z": "?cloneNode@BSDistTriggerModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?BSDistTriggerModifier_ctor@DistTriggerModifier_141f664f0@f4m_141f664f0@@QEAAPEAU12@UHavokFinishLoadingFlag@2@@Z": "??0BSDistTriggerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSDistTriggerModifier_dtor@f4m_141f667e0@@YAXPEAUObject_141f667e0@1@@Z": "??1BSDistTriggerModifier@@UEAA@XZ",
-"?BSDistTriggerModifier_isValid@f4m_141f66530@@YA_NPEBVBSDistTriggerModifier@1@@Z": "?isValid@BSDistTriggerModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
 "?BSDistTriggerModifier_scalar_deleting_destructor@f4m_141f668c0@@YAPEAUObject_141f668c0@1@PEAU21@I@Z": "??_EBSDistTriggerModifier@@UEAAPEAXI@Z",
 "?DAT_142ea48b8@f4m_141f664f0@@3QEBXEB": "??_7BSDistTriggerModifier@@6B@",
 "?hkbNode_ctor@f4m_141f664a0@@YAXPEAVhkbNode@1@H@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",

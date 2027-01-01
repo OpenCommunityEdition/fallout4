@@ -156,26 +156,6 @@ void SysAllocStatic::AddMemSegment(void* mem, unsigned __int64 size)
 }
 }   // namespace f4m_14203abe0
 
-// @f4 0x14203ac40
-// Scaleform::SysAllocStatic::Alloc   heappt_sysallocstatic.cpp:86
-namespace f4m_14203ac50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void HeapPT_AllocLite_Alloc(void*, void*, void*, void*);
-
-void Scaleform_SysAllocStatic_Alloc(Object* apArg1, void* apArg2, void* apArg3)
-{
-    __int64 tmp;
-    HeapPT_AllocLite_Alloc(apArg1->m18, apArg2, apArg3, &tmp);
-}
-}   // namespace f4m_14203ac50
-
 // @f4 0x14203ac70
 // Scaleform::SysAllocStatic::Free   heappt_sysallocstatic.cpp:115
 namespace f4m_14203ac80 {
@@ -297,64 +277,6 @@ uint64_t Scaleform_SysAllocStatic_GetBase(Container_14203ad20* container)
     return result;
 }
 }   // namespace f4m_14203ad20
-
-// @f4 0x14203ad60
-// Scaleform::SysAllocStatic::GetFootprint   heappt_sysallocstatic.cpp:169
-namespace f4m_14203ad70 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x160];
-    void* m160; // +0x160
-};
-
-
-void* Scaleform_SysAllocStatic_GetFootprint(Object* apArg1)
-{
-    return apArg1->m160;
-}
-}   // namespace f4m_14203ad70
-
-// @f4 0x14203ad80
-// Scaleform::SysAllocStatic::GetInfo   heappt_sysallocstatic.cpp:76
-namespace f4m_14203ad90 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    uint8_t pad18[0x10];
-    unsigned char m28; // +0x28
-};
-
-
-int Scaleform_SysAllocStatic_GetInfo(Object* apArg1, Object3* apArg2)
-{
-    void* value = apArg1->m18->m8;
-    apArg2->m28 = 1;
-    apArg2->m8 = 0;
-    apArg2->m10 = 0;
-    apArg2->m0 = value;
-    return 0;
-}
-}   // namespace f4m_14203ad90
 
 // @f4 0x14203adc0
 // Scaleform::SysAllocStatic::GetSize   heappt_sysallocstatic.cpp:157
@@ -537,22 +459,3 @@ bool SysAllocStatic::ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, unsi
 }
 }
 }   // namespace f4m_14203ae80
-
-// @f4 0x14203af20
-// Scaleform::SysAllocStatic::VisitMem   heappt_sysallocstatic.cpp:133
-namespace f4m_14203af30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void HeapPT_AllocLite_VisitMem(void*, void*, int);
-
-void Scaleform_SysAllocStatic_VisitMem(Object* apArg1, void* apArg2)
-{
-    HeapPT_AllocLite_VisitMem(apArg1->m18, apArg2, 1);
-}
-}   // namespace f4m_14203af30

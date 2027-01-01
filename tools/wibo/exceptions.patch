@@ -1,0 +1,1144 @@
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -200,6 +200,7 @@
+     dll/kernel32.cpp
+     dll/kernel32/debugapi.cpp
+     dll/kernel32/errhandlingapi.cpp
++    dll/kernel32/exception.S
+     dll/kernel32/fibersapi.cpp
+     dll/kernel32/fileapi.cpp
+     dll/kernel32/handleapi.cpp
+@@ -219,7 +220,6 @@
+     dll/kernel32/winbase.cpp
+     dll/kernel32/wincon.cpp
+     dll/kernel32/winnls.cpp
+-    dll/kernel32/winnt.cpp
+     dll/kernel32/wow64apiset.cpp
+     dll/lmgr.cpp
+     dll/mscoree.cpp
+@@ -493,6 +493,7 @@
+         wibo_add_fixture_bin(NAME test_dll_attach_failure SOURCES test/test_dll_attach_failure.c)
+         wibo_add_fixture_bin(NAME test_thread_notifications SOURCES test/test_thread_notifications.c)
+         wibo_add_fixture_bin(NAME test_bcrypt SOURCES test/test_bcrypt.c COMPILE_OPTIONS -lbcrypt)
++        wibo_add_fixture_bin(NAME test_seh SOURCES test/test_seh.c)
+         wibo_add_fixture_bin(NAME test_shlwapi SOURCES test/test_shlwapi.c COMPILE_OPTIONS -lshlwapi)
+         wibo_add_fixture_bin(NAME test_oleaut32 SOURCES test/test_oleaut32.c COMPILE_OPTIONS -loleaut32)
+         wibo_add_fixture_bin(NAME test_ws2 SOURCES test/test_ws2.c COMPILE_OPTIONS -lws2_32)
+@@ -557,6 +558,7 @@
+ 
+         # DLLs for fixture tests
+         wibo_add_fixture_dll(NAME external_exports SOURCES test/external_exports.c)
++        wibo_add_fixture_dll(NAME dll_attach_exception SOURCES test/dll_attach_exception.c)
+         wibo_add_fixture_dll(NAME dll_attach_failure SOURCES test/dll_attach_failure.c)
+         wibo_add_fixture_dll(NAME thread_notifications SOURCES test/thread_notifications.c)
+         wibo_add_fixture_dll(NAME tls_reloc SOURCES test/tls_reloc_dll.c)
+diff -ruN a/dll/kernel32/errhandlingapi.cpp b/dll/kernel32/errhandlingapi.cpp
+--- a/dll/kernel32/errhandlingapi.cpp
++++ b/dll/kernel32/errhandlingapi.cpp
+@@ -2,8 +2,10 @@
+ 
+ #include "common.h"
+ #include "context.h"
++#include "entry.h"
+ #include "errors.h"
+ #include "internal.h"
++#include "kernel32.h"
+ 
+ namespace {
+ 
+@@ -32,17 +34,6 @@
+ 	currentThreadTeb->LastErrorValue = dwErrCode;
+ }
+ 
+-void WINAPI RaiseException(DWORD dwExceptionCode, DWORD dwExceptionFlags, DWORD nNumberOfArguments,
+-						   const ULONG_PTR *lpArguments) {
+-	HOST_CONTEXT_GUARD();
+-	DEBUG_LOG("RaiseException(0x%x, 0x%x, %u, %p)\n", dwExceptionCode, dwExceptionFlags, nNumberOfArguments,
+-			  lpArguments);
+-	(void)dwExceptionFlags;
+-	(void)nNumberOfArguments;
+-	(void)lpArguments;
+-	exitInternal(dwExceptionCode);
+-}
+-
+ PVOID WINAPI AddVectoredExceptionHandler(ULONG First, PVECTORED_EXCEPTION_HANDLER Handler) {
+ 	HOST_CONTEXT_GUARD();
+ 	DEBUG_LOG("STUB: AddVectoredExceptionHandler(%u, %p)\n", First, Handler);
+@@ -52,7 +43,7 @@
+ LPTOP_LEVEL_EXCEPTION_FILTER WINAPI
+ SetUnhandledExceptionFilter(LPTOP_LEVEL_EXCEPTION_FILTER lpTopLevelExceptionFilter) {
+ 	HOST_CONTEXT_GUARD();
+-	DEBUG_LOG("STUB: SetUnhandledExceptionFilter(%p)\n", lpTopLevelExceptionFilter);
++	DEBUG_LOG("SetUnhandledExceptionFilter(%p)\n", lpTopLevelExceptionFilter);
+ 	LPTOP_LEVEL_EXCEPTION_FILTER previous = g_topLevelExceptionFilter;
+ 	g_topLevelExceptionFilter = lpTopLevelExceptionFilter;
+ 	return previous;
+@@ -60,7 +51,14 @@
+ 
+ LONG WINAPI UnhandledExceptionFilter(PEXCEPTION_POINTERS ExceptionInfo) {
+ 	HOST_CONTEXT_GUARD();
+-	DEBUG_LOG("STUB: UnhandledExceptionFilter(%p)\n", ExceptionInfo);
++	DEBUG_LOG("UnhandledExceptionFilter(%p)\n", ExceptionInfo);
++	if (g_topLevelExceptionFilter) {
++		LONG result = call_LPTOP_LEVEL_EXCEPTION_FILTER(g_topLevelExceptionFilter, ExceptionInfo);
++		DEBUG_LOG("UnhandledExceptionFilter: top-level filter returned %d\n", result);
++		if (result != EXCEPTION_CONTINUE_SEARCH) {
++			return result;
++		}
++	}
+ 	return EXCEPTION_EXECUTE_HANDLER;
+ }
+ 
+@@ -73,3 +71,29 @@
+ }
+ 
+ } // namespace kernel32
++
++namespace entry {
++
++void WINAPI logException(const EXCEPTION_RECORD *record) {
++	HOST_CONTEXT_GUARD();
++	DEBUG_LOG("RaiseException(0x%x, 0x%x, %u, %p) from %p\n", record->ExceptionCode, record->ExceptionFlags,
++			  record->NumberParameters, record->ExceptionInformation, record->ExceptionAddress);
++}
++
++void WINAPI logUnwind(PVOID targetFrame, const EXCEPTION_RECORD *record) {
++	HOST_CONTEXT_GUARD();
++	DEBUG_LOG("RtlUnwind(%p) for exception 0x%x\n", targetFrame, record->ExceptionCode);
++}
++
++void WINAPI unhandledException(EXCEPTION_POINTERS *pointers) {
++	HOST_CONTEXT_GUARD();
++	const auto *record = fromGuestPtr<EXCEPTION_RECORD>(pointers->ExceptionRecord);
++	DEBUG_LOG("Unhandled exception 0x%x from %p\n", record->ExceptionCode, record->ExceptionAddress);
++	const LONG result = kernel32::UnhandledExceptionFilter(pointers);
++	if (result == EXCEPTION_CONTINUE_EXECUTION && !(record->ExceptionFlags & EXCEPTION_NONCONTINUABLE)) {
++		return;
++	}
++	kernel32::exitInternal(record->ExceptionCode);
++}
++
++} // namespace entry
+diff -ruN a/dll/kernel32/errhandlingapi.h b/dll/kernel32/errhandlingapi.h
+--- a/dll/kernel32/errhandlingapi.h
++++ b/dll/kernel32/errhandlingapi.h
+@@ -3,6 +3,7 @@
+ #include "types.h"
+ 
+ constexpr DWORD EXCEPTION_MAXIMUM_PARAMETERS = 15;
++constexpr DWORD EXCEPTION_NONCONTINUABLE = 0x1;
+ 
+ struct EXCEPTION_RECORD {
+ 	DWORD ExceptionCode;
+@@ -33,8 +34,8 @@
+ 
+ DWORD WINAPI GetLastError();
+ void WINAPI SetLastError(DWORD dwErrCode);
+-void WINAPI RaiseException(DWORD dwExceptionCode, DWORD dwExceptionFlags, DWORD nNumberOfArguments,
+-						   const ULONG_PTR *lpArguments);
++_GUEST_CODE void RaiseException(DWORD dwExceptionCode, DWORD dwExceptionFlags, DWORD nNumberOfArguments,
++								const ULONG_PTR *lpArguments) __asm__(SYMBOL_NAME_STR(guest_RaiseException));
+ PVOID WINAPI AddVectoredExceptionHandler(ULONG First, PVECTORED_EXCEPTION_HANDLER Handler);
+ LPTOP_LEVEL_EXCEPTION_FILTER WINAPI SetUnhandledExceptionFilter(LPTOP_LEVEL_EXCEPTION_FILTER lpTopLevelExceptionFilter);
+ LONG WINAPI UnhandledExceptionFilter(PEXCEPTION_POINTERS ExceptionInfo);
+diff -ruN a/dll/kernel32/exception.S b/dll/kernel32/exception.S
+--- /dev/null
++++ b/dll/kernel32/exception.S
+@@ -0,0 +1,378 @@
++#include "macros.S"
++
++# Exception dispatching for the guest. Everything here runs in guest state, on the guest stack: a handler that catches
++# an exception never returns, so there must not be any host frame to abandon below it.
++
++# EXCEPTION_RECORD
++#define RECORD_CODE 0x00
++#define RECORD_FLAGS 0x04
++#define RECORD_ADDRESS 0x0c
++#define RECORD_COUNT 0x10
++#define RECORD_INFORMATION 0x14
++#define RECORD_SIZE 0x50
++#define MAXIMUM_PARAMETERS 15
++
++# ExceptionFlags
++#define NONCONTINUABLE 0x01
++#define UNWINDING 0x02
++#define EXIT_UNWIND 0x04
++#define STACK_INVALID 0x08
++#define NESTED_CALL 0x10
++#define UNWIND_MASK 0x66 // UNWINDING | EXIT_UNWIND | TARGET_UNWIND | COLLIDED_UNWIND
++
++# EXCEPTION_DISPOSITION
++#define CONTINUE_EXECUTION 0
++#define CONTINUE_SEARCH 1
++#define NESTED_EXCEPTION 2
++#define COLLIDED_UNWIND 3
++
++#define STATUS_NONCONTINUABLE_EXCEPTION 0xc0000025
++#define STATUS_INVALID_DISPOSITION 0xc0000026
++#define STATUS_UNWIND 0xc0000027
++#define STATUS_BAD_STACK 0xc0000028
++#define STATUS_INVALID_UNWIND_TARGET 0xc0000029
++
++# CONTEXT
++#define CONTEXT_FULL 0x10007 // CONTEXT_i386 | CONTEXT_CONTROL | CONTEXT_INTEGER | CONTEXT_SEGMENTS
++#define CONTEXT_SEG_GS 0x8c
++#define CONTEXT_SEG_FS 0x90
++#define CONTEXT_SEG_ES 0x94
++#define CONTEXT_SEG_DS 0x98
++#define CONTEXT_EDI 0x9c
++#define CONTEXT_ESI 0xa0
++#define CONTEXT_EBX 0xa4
++#define CONTEXT_EDX 0xa8
++#define CONTEXT_ECX 0xac
++#define CONTEXT_EAX 0xb0
++#define CONTEXT_EBP 0xb4
++#define CONTEXT_EIP 0xb8
++#define CONTEXT_SEG_CS 0xbc
++#define CONTEXT_EFLAGS 0xc0
++#define CONTEXT_ESP 0xc4
++#define CONTEXT_SEG_SS 0xc8
++#define CONTEXT_SIZE 0x2cc
++
++#define CHAIN_END -1
++
++# Frame of RaiseException and RtlUnwind, relative to ebp
++#define RETURN_ADDRESS 4
++#define ARG0 8
++#define ARG1 12
++#define ARG2 16
++#define ARG3 20
++#define ARGS_END 24
++#define EFLAGS -0x04
++#define DISPATCHER_CONTEXT -0x08
++#define NESTED_FRAME -0x0c
++#define POINTERS -0x14 // EXCEPTION_POINTERS
++#define CONTEXT -0x2e0
++#define RECORD -0x330
++#define LOCALS_SIZE 0x32c // without the flags
++
++.text
++.code32
++
++# Sets up the frame, with the registers of the caller (as they are after the return) in CONTEXT and an empty RECORD
++.macro ENTER_WITH_CONTEXT
++	push ebp
++	mov ebp, esp
++	pushfd
++	cld
++	sub esp, LOCALS_SIZE
++	mov dword ptr [ebp+CONTEXT+CONTEXT_EDI], edi
++	mov dword ptr [ebp+CONTEXT+CONTEXT_ESI], esi
++	mov dword ptr [ebp+CONTEXT+CONTEXT_EBX], ebx
++	mov dword ptr [ebp+CONTEXT+CONTEXT_EDX], edx
++	mov dword ptr [ebp+CONTEXT+CONTEXT_ECX], ecx
++	mov dword ptr [ebp+CONTEXT+CONTEXT_EAX], eax
++	xor eax, eax
++	lea edi, [ebp+RECORD]                       # the record and the context up to the segment registers
++	mov ecx, (RECORD_SIZE + CONTEXT_EDI) / 4
++	rep stosd
++	lea edi, [ebp+CONTEXT+CONTEXT_EBP]          # the rest of the context
++	mov ecx, (CONTEXT_SIZE - CONTEXT_EBP) / 4
++	rep stosd
++	mov dword ptr [ebp+CONTEXT], CONTEXT_FULL
++	mov word ptr [ebp+CONTEXT+CONTEXT_SEG_GS], gs
++	mov word ptr [ebp+CONTEXT+CONTEXT_SEG_FS], fs
++	mov word ptr [ebp+CONTEXT+CONTEXT_SEG_ES], es
++	mov word ptr [ebp+CONTEXT+CONTEXT_SEG_DS], ds
++	mov word ptr [ebp+CONTEXT+CONTEXT_SEG_CS], cs
++	mov word ptr [ebp+CONTEXT+CONTEXT_SEG_SS], ss
++	mov eax, dword ptr [ebp]
++	mov dword ptr [ebp+CONTEXT+CONTEXT_EBP], eax
++	mov eax, dword ptr [ebp+RETURN_ADDRESS]
++	mov dword ptr [ebp+CONTEXT+CONTEXT_EIP], eax
++	mov dword ptr [ebp+RECORD+RECORD_ADDRESS], eax
++	mov eax, dword ptr [ebp+EFLAGS]
++	mov dword ptr [ebp+CONTEXT+CONTEXT_EFLAGS], eax
++	lea eax, [ebp+ARGS_END]
++	mov dword ptr [ebp+CONTEXT+CONTEXT_ESP], eax
++.endm
++
++# Jumps to the label unless the frame in ebx is on the stack
++.macro CHECK_FRAME invalid
++	test bl, 3
++	jnz \invalid
++	cmp ebx, fs:[TEB_STACK_LIMIT]
++	jb \invalid
++	lea eax, [ebx+8]
++	cmp eax, fs:[TEB_STACK_BASE]
++	ja \invalid
++.endm
++
++# void __stdcall RaiseException(DWORD code, DWORD flags, DWORD count, const ULONG_PTR *arguments)
++ASM_GLOBAL(guest_RaiseException, @function)
++	ENTER_WITH_CONTEXT
++	mov eax, dword ptr [ebp+ARG0]
++	mov dword ptr [ebp+RECORD+RECORD_CODE], eax
++	mov eax, dword ptr [ebp+ARG1]
++	and eax, NONCONTINUABLE
++	mov dword ptr [ebp+RECORD+RECORD_FLAGS], eax
++	mov esi, dword ptr [ebp+ARG3]
++	test esi, esi
++	jz 2f
++	mov ecx, dword ptr [ebp+ARG2]
++	cmp ecx, MAXIMUM_PARAMETERS
++	jbe 1f
++	mov ecx, MAXIMUM_PARAMETERS
++1:
++	mov dword ptr [ebp+RECORD+RECORD_COUNT], ecx
++	lea edi, [ebp+RECORD+RECORD_INFORMATION]
++	rep movsd
++2:
++	lea esi, [ebp+RECORD]
++	mov dword ptr [ebp+POINTERS], esi
++	lea eax, [ebp+CONTEXT]
++	mov dword ptr [ebp+POINTERS+4], eax
++	push esi
++	call SYMBOL_NAME(thunk_entry_logException)
++	mov dword ptr [ebp+NESTED_FRAME], 0
++	mov ebx, fs:[TEB_EXCEPTION_LIST]
++3:
++	cmp ebx, CHAIN_END
++	je 7f
++	CHECK_FRAME 6f
++	mov edi, offset exceptionProtector
++	call executeHandler
++	cmp ebx, dword ptr [ebp+NESTED_FRAME]   # back at the frame that the nested exception was raised below
++	jne 4f
++	and dword ptr [esi+RECORD_FLAGS], ~NESTED_CALL
++	mov dword ptr [ebp+NESTED_FRAME], 0
++4:
++	cmp eax, CONTINUE_SEARCH
++	je 5f
++	cmp eax, CONTINUE_EXECUTION
++	je 8f
++	cmp eax, NESTED_EXCEPTION
++	jne 9f
++	or dword ptr [esi+RECORD_FLAGS], NESTED_CALL
++	mov eax, dword ptr [ebp+DISPATCHER_CONTEXT]
++	cmp eax, dword ptr [ebp+NESTED_FRAME]
++	jbe 5f
++	mov dword ptr [ebp+NESTED_FRAME], eax
++5:
++	mov ebx, dword ptr [ebx]
++	jmp 3b
++6:
++	or dword ptr [esi+RECORD_FLAGS], STACK_INVALID
++7:
++	lea eax, [ebp+POINTERS]
++	push eax
++	call SYMBOL_NAME(thunk_entry_unhandledException)
++	jmp continueExecution
++8:
++	test dword ptr [esi+RECORD_FLAGS], NONCONTINUABLE
++	jz continueExecution
++	mov eax, STATUS_NONCONTINUABLE_EXCEPTION
++	jmp raiseStatus
++9:
++	mov eax, STATUS_INVALID_DISPOSITION
++	jmp raiseStatus
++ASM_END(guest_RaiseException)
++
++# void __stdcall RtlUnwind(PVOID targetFrame, PVOID targetIp, EXCEPTION_RECORD *record, PVOID returnValue)
++# As on Windows, targetIp is ignored on x86: the function returns to its caller.
++ASM_GLOBAL(guest_RtlUnwind, @function)
++	ENTER_WITH_CONTEXT
++	mov eax, dword ptr [ebp+ARG3]
++	mov dword ptr [ebp+CONTEXT+CONTEXT_EAX], eax
++	mov esi, dword ptr [ebp+ARG2]
++	test esi, esi
++	jnz 1f
++	lea esi, [ebp+RECORD]
++	mov dword ptr [esi+RECORD_CODE], STATUS_UNWIND
++1:
++	or dword ptr [esi+RECORD_FLAGS], UNWINDING
++	cmp dword ptr [ebp+ARG0], 0
++	jne 2f
++	or dword ptr [esi+RECORD_FLAGS], EXIT_UNWIND
++2:
++	push esi
++	push dword ptr [ebp+ARG0]
++	call SYMBOL_NAME(thunk_entry_logUnwind)
++3:
++	mov ebx, fs:[TEB_EXCEPTION_LIST]
++	mov eax, dword ptr [ebp+ARG0]
++	cmp ebx, eax
++	je continueExecution
++	test eax, eax
++	jz 4f
++	cmp eax, ebx
++	jb 7f
++4:
++	cmp ebx, CHAIN_END
++	je continueExecution
++	CHECK_FRAME 8f
++	mov edi, offset unwindProtector
++	call executeHandler
++	cmp eax, CONTINUE_SEARCH
++	je 5f
++	cmp eax, COLLIDED_UNWIND
++	jne 9f
++	mov ebx, dword ptr [ebp+DISPATCHER_CONTEXT]   # its handler was called by the unwind that this one replaces
++	cmp ebx, dword ptr [ebp+ARG0]
++	je 6f
++5:
++	mov ebx, dword ptr [ebx]
++6:
++	mov fs:[TEB_EXCEPTION_LIST], ebx
++	jmp 3b
++7:
++	mov eax, STATUS_INVALID_UNWIND_TARGET
++	jmp raiseStatus
++8:
++	mov eax, STATUS_BAD_STACK
++	jmp raiseStatus
++9:
++	mov eax, STATUS_INVALID_DISPOSITION
++	jmp raiseStatus
++ASM_END(guest_RtlUnwind)
++
++# Raises the status in eax; does not return
++raiseStatus:
++	push 0
++	push 0
++	push NONCONTINUABLE
++	push eax
++	call SYMBOL_NAME(guest_RaiseException)
++	ud2
++
++# Leaves the function with the registers in CONTEXT, which a handler may have changed
++continueExecution:
++	lea edx, [ebp+CONTEXT]
++	mov ecx, dword ptr [edx+CONTEXT_ESP]
++	mov eax, dword ptr [edx+CONTEXT_EIP]
++	mov dword ptr [ecx-4], eax
++	mov eax, dword ptr [edx+CONTEXT_EFLAGS]
++	mov dword ptr [ecx-8], eax
++	mov eax, dword ptr [edx+CONTEXT_ECX]
++	mov dword ptr [ecx-12], eax
++	mov eax, dword ptr [edx+CONTEXT_EDX]
++	mov dword ptr [ecx-16], eax
++	mov edi, dword ptr [edx+CONTEXT_EDI]
++	mov esi, dword ptr [edx+CONTEXT_ESI]
++	mov ebx, dword ptr [edx+CONTEXT_EBX]
++	mov eax, dword ptr [edx+CONTEXT_EAX]
++	mov ebp, dword ptr [edx+CONTEXT_EBP]
++	lea esp, [ecx-16]
++	pop edx
++	pop ecx
++	popfd
++	ret
++
++# Calls the handler of the frame in ebx with the record in esi and returns its disposition in eax. While the handler
++# runs, the protector in edi is registered, to notice exceptions and unwinds that start inside it.
++# The record of the protector is followed by the frame that is being handled.
++executeHandler:
++	push ebp
++	push ebx
++	push esi
++	push edi
++	push ebx
++	push edi
++	push dword ptr fs:[TEB_EXCEPTION_LIST]
++	mov fs:[TEB_EXCEPTION_LIST], esp
++	lea eax, [ebp+DISPATCHER_CONTEXT]
++	lea ecx, [ebp+CONTEXT]
++	push eax
++	push ecx
++	push ebx
++	push esi
++	call dword ptr [ebx+4]
++	cld
++	mov esp, fs:[TEB_EXCEPTION_LIST]
++	pop dword ptr fs:[TEB_EXCEPTION_LIST]
++	add esp, 8
++	pop edi
++	pop esi
++	pop ebx
++	pop ebp
++	ret
++
++# Handlers, called with (record, frame, context, dispatcherContext)
++
++exceptionProtector:
++	mov eax, CONTINUE_SEARCH
++	mov ecx, dword ptr [esp+4]
++	test dword ptr [ecx+RECORD_FLAGS], UNWIND_MASK
++	jnz 1f
++	mov eax, NESTED_EXCEPTION
++	jmp 2f
++unwindProtector:
++	mov eax, CONTINUE_SEARCH
++	mov ecx, dword ptr [esp+4]
++	test dword ptr [ecx+RECORD_FLAGS], UNWIND_MASK
++	jz 1f
++	mov eax, COLLIDED_UNWIND
++2:
++	mov ecx, dword ptr [esp+8]
++	mov ecx, dword ptr [ecx+8]
++	mov edx, dword ptr [esp+16]
++	mov dword ptr [edx], ecx
++1:
++	ret
++
++# BOOL __stdcall callDllEntry(DllEntryProc entry, HINSTANCE instance, DWORD reason, LPVOID reserved)
++# Calls an entry point of a DLL and returns FALSE if an exception leaves it. The loader calls these with its lock held.
++ASM_GLOBAL(guest_callDllEntry, @function)
++	push ebp
++	mov ebp, esp
++	push ebx
++	push esi
++	push edi
++	mov eax, offset dllEntryHandler
++	push eax
++	push dword ptr fs:[TEB_EXCEPTION_LIST]
++	mov fs:[TEB_EXCEPTION_LIST], esp
++	push dword ptr [ebp+20]
++	push dword ptr [ebp+16]
++	push dword ptr [ebp+12]
++	call dword ptr [ebp+8]
++1:
++	lea esp, [ebp-20]
++	pop dword ptr fs:[TEB_EXCEPTION_LIST]
++	add esp, 4
++	pop edi
++	pop esi
++	pop ebx
++	pop ebp
++	ret 16
++
++dllEntryHandler:
++	mov eax, CONTINUE_SEARCH
++	mov ecx, dword ptr [esp+4]
++	test dword ptr [ecx+RECORD_FLAGS], UNWIND_MASK
++	jnz 2f
++	mov ebx, dword ptr [esp+8]
++	push 0
++	push ecx
++	push 0
++	push ebx
++	call SYMBOL_NAME(guest_RtlUnwind)
++	lea ebp, [ebx+20]
++	xor eax, eax
++	jmp 1b
++2:
++	ret
++ASM_END(guest_callDllEntry)
+diff -ruN a/dll/kernel32/winnt.cpp b/dll/kernel32/winnt.cpp
+--- a/dll/kernel32/winnt.cpp
++++ /dev/null
+@@ -1,14 +0,0 @@
+-#include "winnt.h"
+-
+-#include "common.h"
+-#include "context.h"
+-
+-namespace kernel32 {
+-
+-void WINAPI RtlUnwind(PVOID TargetFrame, PVOID TargetIp, PEXCEPTION_RECORD ExceptionRecord, PVOID ReturnValue) {
+-	HOST_CONTEXT_GUARD();
+-	DEBUG_LOG("RtlUnwind(%p, %p, %p, %p)\n", TargetFrame, TargetIp, ExceptionRecord, ReturnValue);
+-	DEBUG_LOG("WARNING: Silently returning from RtlUnwind - exception handlers and clean up code may not be run\n");
+-}
+-
+-} // namespace kernel32
+diff -ruN a/dll/kernel32/winnt.h b/dll/kernel32/winnt.h
+--- a/dll/kernel32/winnt.h
++++ b/dll/kernel32/winnt.h
+@@ -1,10 +1,11 @@
+ #pragma once
+ 
+-#include "types.h"
+ #include "errhandlingapi.h"
++#include "types.h"
+ 
+ namespace kernel32 {
+ 
+-void WINAPI RtlUnwind(PVOID TargetFrame, PVOID TargetIp, PEXCEPTION_RECORD ExceptionRecord, PVOID ReturnValue);
++_GUEST_CODE void RtlUnwind(PVOID TargetFrame, PVOID TargetIp, PEXCEPTION_RECORD ExceptionRecord,
++						   PVOID ReturnValue) __asm__(SYMBOL_NAME_STR(guest_RtlUnwind));
+ 
+ } // namespace kernel32
+diff -ruN a/dll/ntdll.h b/dll/ntdll.h
+--- a/dll/ntdll.h
++++ b/dll/ntdll.h
+@@ -55,5 +55,7 @@
+ 										  PVOID ProcessInformation, ULONG ProcessInformationLength,
+ 										  PULONG ReturnLength);
+ NTSTATUS WINAPI LdrAddRefDll(ULONG Flags, HMODULE Module);
++_GUEST_CODE void RtlUnwind(PVOID TargetFrame, PVOID TargetIp, GUEST_PTR ExceptionRecord,
++						   PVOID ReturnValue) __asm__(SYMBOL_NAME_STR(guest_RtlUnwind));
+ 
+ } // namespace ntdll
+diff -ruN a/src/entry.h b/src/entry.h
+--- a/src/entry.h
++++ b/src/entry.h
+@@ -5,9 +5,22 @@
+ typedef VOID(_CC_CDECL *EntryProc)();
+ typedef BOOL(_CC_STDCALL *DllEntryProc)(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpReserved);
+ typedef VOID(_CC_STDCALL *PIMAGE_TLS_CALLBACK)(PVOID DllHandle, DWORD Reason, PVOID Reserved);
++typedef BOOL(_CC_STDCALL *DllEntryCaller)(DllEntryProc entry, HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpReserved);
++
++struct EXCEPTION_RECORD;
++struct EXCEPTION_POINTERS;
+ 
+ namespace entry {
+ 
+ void CDECL stubBase(SIZE_T index);
+ 
++// Calls a DLL entry point, and returns FALSE if an exception leaves it
++_GUEST_CODE BOOL callDllEntry(DllEntryProc entry, HINSTANCE hinstDLL, DWORD fdwReason,
++							  LPVOID lpReserved) __asm__(SYMBOL_NAME_STR(guest_callDllEntry));
++
++// Called by the exception dispatcher (exception.S)
++void WINAPI logException(const EXCEPTION_RECORD *record);
++void WINAPI logUnwind(PVOID targetFrame, const EXCEPTION_RECORD *record);
++void WINAPI unhandledException(EXCEPTION_POINTERS *pointers);
++
+ } // namespace entry
+diff -ruN a/src/heap.cpp b/src/heap.cpp
+--- a/src/heap.cpp
++++ b/src/heap.cpp
+@@ -28,7 +28,9 @@
+ #endif
+ 
+ #include <mimalloc.h>
++#include <signal.h>
+ #include <sys/mman.h>
++#include <sys/syscall.h>
+ #include <unistd.h>
+ 
+ // Pre-initialization logging macros
+@@ -218,6 +220,75 @@
+ 	return (start + length) <= regionEnd(region);
+ }
+ 
++#ifdef __linux__
++// Some programs (the Visual C++ compilers among them) reserve a buffer, commit only its start, and commit the rest in
++// an exception handler when they touch it. Hardware faults are not delivered to the guest, so commit such pages here
++// instead. One bit for each page below 2 GiB that is reserved by the guest but not committed.
++constexpr std::size_t kSmallPageSize = 4096;
++std::atomic<uint32_t> g_reservedPages[(0x80000000UL / kSmallPageSize) / 32];
++
++void setReservedPages(uintptr_t start, std::size_t length, bool reserved) {
++	for (uintptr_t page = start / kSmallPageSize, end = (start + length) / kSmallPageSize; page < end; ++page) {
++		const uint32_t bit = 1u << (page % 32);
++		if (reserved) {
++			g_reservedPages[page / 32].fetch_or(bit, std::memory_order_relaxed);
++		} else {
++			g_reservedPages[page / 32].fetch_and(~bit, std::memory_order_relaxed);
++		}
++	}
++}
++
++// Runs with the guest's segment registers: no thread-local storage, so no errno, no locks and no stack protector.
++__attribute__((no_stack_protector)) long rawMprotect(uintptr_t address, std::size_t length, int prot) {
++	long result;
++#ifdef __x86_64__
++	register long arg3 __asm__("rdx") = prot;
++	__asm__ volatile("syscall"
++					 : "=a"(result)
++					 : "a"(static_cast<long>(SYS_mprotect)), "D"(address), "S"(length), "r"(arg3)
++					 : "rcx", "r11", "memory");
++#else
++	__asm__ volatile("int $0x80"
++					 : "=a"(result)
++					 : "a"(static_cast<long>(SYS_mprotect)), "b"(address), "c"(length), "d"(prot)
++					 : "memory");
++#endif
++	return result;
++}
++
++struct sigaction g_previousFaultAction;
++
++__attribute__((no_stack_protector)) void handleFault(int signal, siginfo_t *info, void *context) {
++	const uintptr_t address = reinterpret_cast<uintptr_t>(info->si_addr);
++	if (info->si_code == SEGV_ACCERR && address < 0x80000000UL) {
++		const uintptr_t page = address / kSmallPageSize;
++		if ((g_reservedPages[page / 32].load(std::memory_order_relaxed) >> (page % 32)) & 1) {
++			if (rawMprotect(page * kSmallPageSize, kSmallPageSize, PROT_READ | PROT_WRITE) == 0) {
++				return;
++			}
++		}
++	}
++	if (g_previousFaultAction.sa_flags & SA_SIGINFO) {
++		g_previousFaultAction.sa_sigaction(signal, info, context);
++		return;
++	}
++	// Not ours: the instruction faults again, without a handler
++	struct sigaction action{};
++	action.sa_handler = SIG_DFL;
++	sigaction(signal, &action, nullptr);
++}
++
++void installFaultHandler() {
++	struct sigaction action{};
++	action.sa_sigaction = handleFault;
++	action.sa_flags = SA_SIGINFO | SA_NODEFER;
++	sigemptyset(&action.sa_mask);
++	sigaction(SIGSEGV, &action, &g_previousFaultAction);
++}
++#else
++void setReservedPages(uintptr_t, std::size_t, bool) {}
++#endif
++
+ void markCommitted(VirtualAllocation &region, uintptr_t start, std::size_t length, DWORD protect) {
+ 	if (length == 0) {
+ 		return;
+@@ -228,6 +299,7 @@
+ 	for (std::size_t i = 0; i < pageCount; ++i) {
+ 		region.pageProtect[firstPage + i] = protect;
+ 	}
++	setReservedPages(start, length, false);
+ }
+ 
+ void markDecommitted(VirtualAllocation &region, uintptr_t start, std::size_t length) {
+@@ -240,6 +312,7 @@
+ 	for (std::size_t i = 0; i < pageCount; ++i) {
+ 		region.pageProtect[firstPage + i] = 0;
+ 	}
++	setReservedPages(start, length, true);
+ }
+ 
+ bool overlapsExistingMappingLocked(uintptr_t base, std::size_t length) {
+@@ -925,6 +998,7 @@
+ 		allocation.pageProtect.assign(length / pageSize, commit ? protect : 0);
+ 		g_virtualAllocations[actualBase] = std::move(allocation);
+ 		refreshGuestMappingLocked(g_virtualAllocations[actualBase]);
++		setReservedPages(actualBase, length, !commit);
+ 
+ 		if (baseAddress) {
+ 			*baseAddress = reinterpret_cast<void *>(actualBase);
+@@ -977,9 +1051,10 @@
+ 	}
+ 
+ 	for (const auto &run : runs) {
+-		void *res = mmap(reinterpret_cast<void *>(run.first), run.second, posixProtectFromWin32(protect),
+-						 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
+-		if (res == MAP_FAILED) {
++		// Not a new mapping: the fault handler may have made some of these pages usable already, and their contents
++		// must stay
++		void *res = reinterpret_cast<void *>(run.first);
++		if (mprotect(res, run.second, posixProtectFromWin32(protect)) != 0) {
+ 			return vmStatusFromErrno(errno);
+ 		}
+ 		setVirtualAllocationName(res, run.second, "wibo guest committed");
+@@ -1027,6 +1102,7 @@
+ 		}
+ 		std::size_t length = it->second.size;
+ 		g_virtualAllocations.erase(it);
++		setReservedPages(base, length, false);
+ 		// Replace with PROT_NONE + MAP_NORESERVE to release physical memory
+ 		void *res = mmap(reinterpret_cast<void *>(base), length, PROT_NONE,
+ 						 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED | MAP_NORESERVE, -1, 0);
+@@ -1477,6 +1553,7 @@
+ #ifdef __linux__
+ 	// musl does not run .preinit_array; reserve here before this constructor allocates.
+ 	initializeHostHeap();
++	installFaultHandler();
+ #endif
+ 	bool debug = getenv("WIBO_DEBUG_HEAP") != nullptr;
+ 	if (debug) {
+diff -ruN a/src/loader.cpp b/src/loader.cpp
+--- a/src/loader.cpp
++++ b/src/loader.cpp
+@@ -453,6 +453,11 @@
+ 	executable.relocationDelta = static_cast<intptr_t>(reinterpret_cast<uintptr_t>(executable.imageBase) -
+ 													   static_cast<uintptr_t>(header32.imageBase));
+ 	std::memset(executable.imageBase, 0, header32.sizeOfImage);
++	// The exception handlers of the C runtime look at the headers of the image that they belong to
++	if (!source.read(0, executable.imageBase, header32.sizeOfHeaders)) {
++		DEBUG_LOG("loadPE: failed to read headers\n");
++		return false;
++	}
+ 	executable.sections.clear();
+ 
+ 	uintptr_t imageBaseAddr = reinterpret_cast<uintptr_t>(executable.imageBase);
+diff -ruN a/src/macros.h b/src/macros.h
+--- a/src/macros.h
++++ b/src/macros.h
+@@ -1,8 +1,11 @@
+ #pragma once
+ 
+-#define TEB_SELF 0x18	 // Self
+-#define TEB_FS_SEL 0xf98 // CurrentFsSelector
+-#define TEB_GS_SEL 0xf9a // CurrentGsSelector
++#define TEB_EXCEPTION_LIST 0x0 // ExceptionList
++#define TEB_STACK_BASE 0x4	   // StackBase
++#define TEB_STACK_LIMIT 0x8	   // StackLimit
++#define TEB_SELF 0x18		   // Self
++#define TEB_FS_SEL 0xf98	   // CurrentFsSelector
++#define TEB_GS_SEL 0xf9a	   // CurrentGsSelector
+ 
+ #ifdef __i386__
+ 
+diff -ruN a/src/main.cpp b/src/main.cpp
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -51,6 +51,7 @@
+ 		return nullptr;
+ 	}
+ 	tls::initializeTib(newTib);
++	newTib->Tib.ExceptionList = 0xFFFFFFFF; // End of the handler chain
+ 	newTib->Tib.Self = toGuestPtr(newTib);
+ 	newTib->Peb = toGuestPtr(processPeb);
+ 	return newTib;
+diff -ruN a/src/modules.cpp b/src/modules.cpp
+--- a/src/modules.cpp
++++ b/src/modules.cpp
+@@ -490,7 +490,8 @@
+ 		if (!callback) {
+ 			continue;
+ 		}
+-		call_PIMAGE_TLS_CALLBACK(callback, reinterpret_cast<PVOID>(module.handle), reason, nullptr);
++		call_DllEntryCaller(entry::callDllEntry, reinterpret_cast<DllEntryProc>(callback), module.handle, reason,
++							nullptr);
+ 	}
+ }
+ 
+@@ -721,7 +722,8 @@
+ 		DEBUG_LOG("  callDllMain: invoking DllMain(%p, %u, %p) for %s\n", toGuestPtr(info.executable->imageBase),
+ 				  callReason, callReserved, info.normalizedName.c_str());
+ 
+-		BOOL result = call_DllEntryProc(dllMain, toGuestPtr(info.executable->imageBase), callReason, callReserved);
++		BOOL result = call_DllEntryCaller(entry::callDllEntry, dllMain, toGuestPtr(info.executable->imageBase),
++										  callReason, callReserved);
+ 		DEBUG_LOG("  callDllMain: %s DllMain returned %d\n", info.normalizedName.c_str(), result);
+ 		return result;
+ 	};
+diff -ruN a/src/types.h b/src/types.h
+--- a/src/types.h
++++ b/src/types.h
+@@ -31,6 +31,9 @@
+ #define _CC_CDECL WIBO_ANNOTATE("CC:cdecl")
+ #define _CC_STDCALL WIBO_ANNOTATE("CC:stdcall")
+ 
++// Implemented in assembly for the guest: exported without a trampoline
++#define _GUEST_CODE WIBO_ANNOTATE("WIBO:guest")
++
+ // Instructs codegen to convert between calling conventions
+ #ifdef __x86_64__
+ #define WINAPI _CC_STDCALL
+@@ -557,6 +560,9 @@
+ } TEB;
+ typedef GUEST_PTR PTEB;
+ 
++static_assert(offsetof(NT_TIB, ExceptionList) == TEB_EXCEPTION_LIST, "ExceptionList offset mismatch");
++static_assert(offsetof(NT_TIB, StackBase) == TEB_STACK_BASE, "StackBase offset mismatch");
++static_assert(offsetof(NT_TIB, StackLimit) == TEB_STACK_LIMIT, "StackLimit offset mismatch");
+ static_assert(offsetof(NT_TIB, Self) == TEB_SELF, "Self pointer offset mismatch");
+ static_assert(offsetof(TEB, ThreadLocalStoragePointer) == 0x2C, "TLS pointer offset mismatch");
+ static_assert(offsetof(TEB, Peb) == 0x30, "PEB pointer offset mismatch");
+diff -ruN a/test/dll_attach_exception.c b/test/dll_attach_exception.c
+--- /dev/null
++++ b/test/dll_attach_exception.c
+@@ -0,0 +1,10 @@
++#include <windows.h>
++
++BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) {
++	(void)instance;
++	(void)reserved;
++	if (reason == DLL_PROCESS_ATTACH) {
++		RaiseException(0xE0000001, EXCEPTION_NONCONTINUABLE, 0, NULL);
++	}
++	return TRUE;
++}
+diff -ruN a/test/test_seh.c b/test/test_seh.c
+--- /dev/null
++++ b/test/test_seh.c
+@@ -0,0 +1,263 @@
++#include "test_assert.h"
++#include <stdint.h>
++#include <windows.h>
++
++#define UNWIND_FLAGS 0x6 // EXCEPTION_UNWINDING | EXCEPTION_EXIT_UNWIND
++#define NESTED_CALL 0x10
++#define CATCH_VALUE 0x12345678
++
++typedef struct Frame Frame;
++typedef EXCEPTION_DISPOSITION(__cdecl *Handler)(EXCEPTION_RECORD *, Frame *, CONTEXT *, Frame **);
++
++struct Frame {
++	Frame *next;
++	Handler handler;
++	void *jump[5];
++	int id;
++	volatile DWORD caught;
++};
++
++static char trace[256];
++
++static void note(char kind, int id, const EXCEPTION_RECORD *record) {
++	size_t length = strlen(trace);
++	snprintf(trace + length, sizeof(trace) - length, "%c%d%s ", kind, id,
++			 record && (record->ExceptionFlags & NESTED_CALL) ? "n" : "");
++}
++
++static Frame *currentFrame(void) {
++	Frame *frame;
++	__asm__ volatile("movl %%fs:0, %0" : "=r"(frame));
++	return frame;
++}
++
++static void setCurrentFrame(Frame *frame) { __asm__ volatile("movl %0, %%fs:0" : : "r"(frame) : "memory"); }
++
++static void pushFrame(Frame *frame, Handler handler, int id) {
++	frame->next = currentFrame();
++	frame->handler = handler;
++	frame->id = id;
++	frame->caught = 0;
++	setCurrentFrame(frame);
++}
++
++static void popFrame(Frame *frame) {
++	TEST_CHECK(currentFrame() == frame);
++	setCurrentFrame(frame->next);
++}
++
++// Calls RtlUnwind and checks the registers that it must keep
++static void unwindTo(Frame *target, EXCEPTION_RECORD *record, DWORD value) {
++	static void(WINAPI * unwind)(void *, void *, EXCEPTION_RECORD *, void *);
++	static struct {
++		DWORD eax, ebx, esi, edi, espBefore, espAfter;
++	} after;
++	unwind = (void *)GetProcAddress(GetModuleHandleA("ntdll.dll"), "RtlUnwind");
++	TEST_CHECK(unwind != NULL);
++	DWORD eax = (DWORD)(uintptr_t)target, ecx = value, edx = (DWORD)(uintptr_t)record;
++	__asm__ volatile("pushl %%ebx\n\tpushl %%esi\n\tpushl %%edi\n\tpushl %%ebp\n\t"
++					 "movl %%esp, %c[before]\n\t"
++					 "pushl %%ecx\n\tpushl %%edx\n\tpushl $0\n\tpushl %%eax\n\t"
++					 "movl $0x11111111, %%ebx\n\tmovl $0x22222222, %%esi\n\tmovl $0x33333333, %%edi\n\t"
++					 "call *%c[unwind]\n\t"
++					 "movl %%eax, %c[eax]\n\tmovl %%ebx, %c[ebx]\n\tmovl %%esi, %c[esi]\n\tmovl %%edi, %c[edi]\n\t"
++					 "movl %%esp, %c[esp]\n\t"
++					 "popl %%ebp\n\tpopl %%edi\n\tpopl %%esi\n\tpopl %%ebx"
++					 : "+a"(eax), "+c"(ecx), "+d"(edx)
++					 : [before] "i"(&after.espBefore), [unwind] "i"(&unwind), [eax] "i"(&after.eax),
++					   [ebx] "i"(&after.ebx), [esi] "i"(&after.esi), [edi] "i"(&after.edi), [esp] "i"(&after.espAfter)
++					 : "memory", "cc");
++	TEST_CHECK_EQ(value, after.eax);
++	TEST_CHECK_EQ(0x11111111, after.ebx);
++	TEST_CHECK_EQ(0x22222222, after.esi);
++	TEST_CHECK_EQ(0x33333333, after.edi);
++	TEST_CHECK_EQ(after.espBefore, after.espAfter);
++	TEST_CHECK(currentFrame() == target);
++}
++
++static EXCEPTION_DISPOSITION __cdecl searchHandler(EXCEPTION_RECORD *record, Frame *frame, CONTEXT *context,
++												   Frame **dispatcher) {
++	(void)context;
++	(void)dispatcher;
++	note(record->ExceptionFlags & UNWIND_FLAGS ? 'u' : 's', frame->id, record);
++	return ExceptionContinueSearch;
++}
++
++static EXCEPTION_DISPOSITION __cdecl catchHandler(EXCEPTION_RECORD *record, Frame *frame, CONTEXT *context,
++												  Frame **dispatcher) {
++	(void)context;
++	(void)dispatcher;
++	if (record->ExceptionFlags & UNWIND_FLAGS) {
++		note('u', frame->id, record);
++		return ExceptionContinueSearch;
++	}
++	note('c', frame->id, record);
++	DWORD code = record->ExceptionCode;
++	unwindTo(frame, record, CATCH_VALUE);
++	frame->caught = code;
++	__builtin_longjmp(frame->jump, 1);
++}
++
++static EXCEPTION_DISPOSITION __cdecl continueHandler(EXCEPTION_RECORD *record, Frame *frame, CONTEXT *context,
++													 Frame **dispatcher) {
++	(void)dispatcher;
++	note('e', frame->id, record);
++	TEST_CHECK_EQ(0xE0000010, record->ExceptionCode);
++	TEST_CHECK_EQ(0, record->ExceptionFlags);
++	TEST_CHECK(record->ExceptionRecord == NULL);
++	TEST_CHECK_EQ(2, record->NumberParameters);
++	TEST_CHECK_EQ(0xAAAA, record->ExceptionInformation[0]);
++	TEST_CHECK_EQ(0xBBBB, record->ExceptionInformation[1]);
++	TEST_CHECK_EQ(CONTEXT_FULL, context->ContextFlags & CONTEXT_FULL);
++	TEST_CHECK(context->Esp != 0 && context->Eip != 0);
++	return ExceptionContinueExecution;
++}
++
++// Raises another exception, either in the search or in the unwind
++static EXCEPTION_DISPOSITION __cdecl raiseInSearch(EXCEPTION_RECORD *record, Frame *frame, CONTEXT *context,
++												   Frame **dispatcher) {
++	(void)context;
++	(void)dispatcher;
++	if (!(record->ExceptionFlags & UNWIND_FLAGS) && record->ExceptionCode == 0xE0000001) {
++		note('r', frame->id, record);
++		RaiseException(0xE0000002, 0, 0, NULL);
++	}
++	note(record->ExceptionFlags & UNWIND_FLAGS ? 'u' : 's', frame->id, record);
++	return ExceptionContinueSearch;
++}
++
++static EXCEPTION_DISPOSITION __cdecl raiseInUnwind(EXCEPTION_RECORD *record, Frame *frame, CONTEXT *context,
++												   Frame **dispatcher) {
++	(void)context;
++	(void)dispatcher;
++	if ((record->ExceptionFlags & UNWIND_FLAGS) && record->ExceptionCode == 0xE0000001) {
++		note('r', frame->id, record);
++		RaiseException(0xE0000002, 0, 0, NULL);
++	}
++	note(record->ExceptionFlags & UNWIND_FLAGS ? 'u' : 's', frame->id, record);
++	return ExceptionContinueSearch;
++}
++
++static void checkTrace(const char *expected) {
++	TEST_CHECK_STR_EQ(expected, trace);
++	trace[0] = '\0';
++}
++
++static void test_continue(void) {
++	Frame outer, inner;
++	ULONG_PTR arguments[] = {0xAAAA, 0xBBBB};
++	pushFrame(&outer, continueHandler, 1);
++	pushFrame(&inner, searchHandler, 2);
++	SetLastError(0x77);
++	RaiseException(0xE0000010, 0, 2, arguments);
++	TEST_CHECK_EQ(0x77, GetLastError());
++	popFrame(&inner);
++	popFrame(&outer);
++	checkTrace("s2 e1 ");
++}
++
++static void __attribute__((noinline)) raiseBelow(Handler first, Handler second) {
++	Frame outer, inner;
++	pushFrame(&outer, first, 2);
++	pushFrame(&inner, second, 3);
++	RaiseException(0xE0000001, 0, 0, NULL);
++	TEST_FAIL("RaiseException returned");
++}
++
++static DWORD __attribute__((noinline)) catchFrom(Handler first, Handler second) {
++	Frame frame;
++	pushFrame(&frame, catchHandler, 1);
++	if (__builtin_setjmp(frame.jump) == 0) {
++		raiseBelow(first, second);
++	}
++	Frame *registered = currentFrame();
++	TEST_CHECK(registered == &frame);
++	popFrame(registered);
++	return registered->caught;
++}
++
++static void test_catch(void) {
++	TEST_CHECK_EQ(0xE0000001, catchFrom(searchHandler, searchHandler));
++	checkTrace("s3 s2 c1 u3 u2 ");
++}
++
++static void test_nested(void) {
++	TEST_CHECK_EQ(0xE0000002, catchFrom(searchHandler, raiseInSearch));
++	checkTrace("r3 s3n s2 c1 u3 u2 ");
++}
++
++static void test_collided_unwind(void) {
++	TEST_CHECK_EQ(0xE0000002, catchFrom(raiseInUnwind, searchHandler));
++	checkTrace("s3 s2 c1 u3 r2 s2 c1 ");
++}
++
++static void test_repeated(void) {
++	for (int i = 0; i < 100000; ++i) {
++		TEST_CHECK_EQ(0xE0000001, catchFrom(searchHandler, searchHandler));
++		trace[0] = '\0';
++	}
++}
++
++static LONG WINAPI topLevelFilter(EXCEPTION_POINTERS *pointers) {
++	note('f', (int)(pointers->ExceptionRecord->ExceptionCode & 0xFF), NULL);
++	return pointers->ExceptionRecord->ExceptionCode == 0xE0000005 ? EXCEPTION_CONTINUE_EXECUTION
++																  : EXCEPTION_EXECUTE_HANDLER;
++}
++
++static DWORD WINAPI unhandledThread(LPVOID parameter) {
++	(void)parameter;
++	RaiseException(0xE0000005, 0, 0, NULL);
++	return 42;
++}
++
++static void test_top_level_filter(void) {
++	LPTOP_LEVEL_EXCEPTION_FILTER previous = SetUnhandledExceptionFilter(topLevelFilter);
++	HANDLE thread = CreateThread(NULL, 0, unhandledThread, NULL, 0, NULL);
++	TEST_CHECK(thread != NULL);
++	TEST_CHECK_EQ(WAIT_OBJECT_0, WaitForSingleObject(thread, 5000));
++	DWORD exitCode = 0;
++	TEST_CHECK(GetExitCodeThread(thread, &exitCode));
++	TEST_CHECK_EQ(42, exitCode);
++	TEST_CHECK(CloseHandle(thread));
++	SetUnhandledExceptionFilter(previous);
++	checkTrace("f5 ");
++}
++
++static void test_unhandled_exit_code(const char *program) {
++	char command[MAX_PATH + 16];
++	snprintf(command, sizeof(command), "\"%s\" unhandled", program);
++	STARTUPINFOA startup = {.cb = sizeof(startup)};
++	PROCESS_INFORMATION process;
++	TEST_CHECK(CreateProcessA(NULL, command, NULL, NULL, FALSE, 0, NULL, NULL, &startup, &process));
++	TEST_CHECK_EQ(WAIT_OBJECT_0, WaitForSingleObject(process.hProcess, 20000));
++	DWORD exitCode = 0;
++	TEST_CHECK(GetExitCodeProcess(process.hProcess, &exitCode));
++	TEST_CHECK_EQ(0x63, exitCode & 0xFF);
++	CloseHandle(process.hThread);
++	CloseHandle(process.hProcess);
++}
++
++static void test_dll_attach_exception(void) {
++	Frame *before = currentFrame();
++	TEST_CHECK(LoadLibraryA("dll_attach_exception.dll") == NULL);
++	TEST_CHECK(currentFrame() == before);
++	TEST_CHECK(GetModuleHandleA("dll_attach_exception.dll") == NULL);
++}
++
++int main(int argc, char **argv) {
++	if (argc > 1) {
++		SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
++		SetUnhandledExceptionFilter(topLevelFilter);
++		RaiseException(0xE06D7363, EXCEPTION_NONCONTINUABLE, 0, NULL);
++		return 1;
++	}
++	test_continue();
++	test_catch();
++	test_nested();
++	test_collided_unwind();
++	test_repeated();
++	test_top_level_filter();
++	test_unhandled_exit_code(argv[0]);
++	test_dll_attach_exception();
++	return EXIT_SUCCESS;
++}
+diff -ruN a/tools/gen_trampolines.py b/tools/gen_trampolines.py
+--- a/tools/gen_trampolines.py
++++ b/tools/gen_trampolines.py
+@@ -464,14 +464,25 @@
+     return sorted(out.values(), key=lambda t: t.name)
+ 
+ 
++def _is_guest_code(func: Cursor) -> bool:
++    return any(
++        child.kind == CursorKind.ANNOTATE_ATTR and child.spelling == "WIBO:guest"
++        for child in func.get_children()
++    )
++
++
+ def collect_variables(tu: TranslationUnit, ns_filter: Optional[str]) -> List[VarInfo]:
+-    """Collect extern variable declarations from the translation unit."""
++    """Collect extern variable and guest code declarations from the translation unit."""
+     want_ns = ns_filter.split("::") if ns_filter else None
+     out: dict[str, VarInfo] = {}
+ 
+     def visit(node: Cursor) -> None:
+-        if node.kind == CursorKind.VAR_DECL:
+-            if node.storage_class != StorageClass.EXTERN or node.is_definition():
++        if node.kind == CursorKind.VAR_DECL or (
++            node.kind == CursorKind.FUNCTION_DECL and _is_guest_code(node)
++        ):
++            if node.kind == CursorKind.VAR_DECL and (
++                node.storage_class != StorageClass.EXTERN or node.is_definition()
++            ):
+                 return
+             ns_parts = _cursor_namespace(node)
+             if want_ns is not None and ns_parts != want_ns:

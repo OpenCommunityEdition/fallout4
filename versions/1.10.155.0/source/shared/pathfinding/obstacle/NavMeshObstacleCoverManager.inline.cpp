@@ -3,18 +3,26 @@
 class __declspec(dllexport) BSNavmeshCoverEdge;
 class __declspec(dllexport) BSPathingStreamRead;
 class __declspec(dllexport) PathingStreamMasterFileRead;
+#ifdef BETAVERSION
+class __declspec(dllexport) BSNavmeshReferenceObstacleArray;
+#endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstarrayptr.h"
 #include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/pathfinding/obstacle/navmeshobstaclecovermanager.h"

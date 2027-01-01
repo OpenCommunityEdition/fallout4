@@ -1,23 +1,34 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESQuestTarget.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESQuestTarget;
-class __declspec(dllexport) BSPathingActorAttributes;
-#ifdef BETAVERSION
 class __declspec(dllexport) BSPathingRequest;
-#endif
+class __declspec(dllexport) BSPathingGoal;
+class __declspec(dllexport) BSPathingActorAttributes;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathingactorattributes.h"
+#include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathmanager.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/pathing/pathinglockdata.h"
 #include "shared/pathfinding/pathing/questpathingrequest.h"
 #include "shared/pathfinding/pathing/teleportpath.h"
@@ -25,6 +36,7 @@ class __declspec(dllexport) BSPathingRequest;
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesquesttarget.h"
 #ifdef BETAVERSION
+#include "bscore/bscoreutils.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #endif

@@ -910,42 +910,6 @@ MasterTexture* MasterTextureDB::GetOrCreate(const Info& info, uint32_t flags) {
 }
 }   // namespace f4m_141cebdf0
 
-// @f4 0x141cec560
-// BSTextureArray::MasterTexture::GetVirtualTextureIndex   bstexturearray.cpp:623
-namespace f4m_141cec570 {
-void BSReadWriteLock_LockForWrite(void* lock);
-void BSReadWriteLock_UnlockWrite(void* lock);
-uint32_t BSTextureArray_MasterTexture_GetVirtualIndex(void* self, void* arg, uint8_t flag);
-
-struct ScopedWriteLock_141cec570
-{
-    ScopedWriteLock_141cec570(void* lock) : held(lock)
-    {
-        BSReadWriteLock_LockForWrite(lock);
-    }
-
-    ~ScopedWriteLock_141cec570()
-    {
-        if (held != 0)
-            BSReadWriteLock_UnlockWrite(held);
-    }
-
-    void* held;
-};
-
-struct Container_141cec570
-{
-    char unk00[0x190];
-    void* lock;
-};
-
-uint32_t BSTextureArray_MasterTexture_GetVirtualTextureIndex(Container_141cec570* self, void* arg)
-{
-    ScopedWriteLock_141cec570 guard(&self->lock);
-    return BSTextureArray_MasterTexture_GetVirtualIndex(self, arg, 1);
-}
-}   // namespace f4m_141cec570
-
 // @f4 0x141cedb50
 // BSTextureArray::MasterTexture::ReleaseVirtualIndexes   bstexturearray.cpp:827
 namespace f4m_141cedb60 {

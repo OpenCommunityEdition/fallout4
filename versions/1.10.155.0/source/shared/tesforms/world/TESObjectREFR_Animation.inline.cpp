@@ -9,6 +9,7 @@ class __declspec(dllexport) IAnimationStreamWrite;
 class __declspec(dllexport) NiControllerSequence;
 class __declspec(dllexport) ExtraAnimGraphManager;
 class __declspec(dllexport) BSIRagdollDriver;
+class __declspec(dllexport) ExtraDataList;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) hkbNode;
 #ifdef BETAVERSION
@@ -21,7 +22,9 @@ class __declspec(dllexport) NiTimeController;
 #include "bsanimation/bsanimationstream.h"
 #include "bsanimation/bsanimationupdatedata.h"
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bsiragdolldriver.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -29,9 +32,14 @@ class __declspec(dllexport) NiTimeController;
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/animation/animationstreamsaveloadgame.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
@@ -44,8 +52,12 @@ class __declspec(dllexport) NiTimeController;
 #include "shared/animation/animationsystemutils_visitor.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.h"
 #include "shared/animation/bgssynchronizedanimationmanager.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/misc/bipedanim.h"
+#include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/world/tesobjectrefr_animation.local.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #endif
@@ -55,6 +67,7 @@ template void BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHea
 template void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<BSStaticStringT<260> const &>(unsigned int, unsigned int, BSStaticStringT<260> const &);
 template unsigned int Find<BSTEventSink<BSActiveGraphIfInactiveEvent> *, ArrayEqualFunctor<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTEventSink<BSActiveGraphIfInactiveEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSActiveGraphIfInactiveEvent> *>(BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSActiveGraphIfInactiveEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTEventSink<BSActiveGraphIfInactiveEvent> *> const &);
 template unsigned int Find<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSActiveGraphIfInactiveEvent> *>(BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSActiveGraphIfInactiveEvent> *const &);
+template void BipedAnim::ForEachBipedObject<UpdateAnimationBIPObjectVisitor>(UpdateAnimationBIPObjectVisitor const &) const;
 template bool IsInArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, ArrayEqualFunctor<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTEventSink<BSActiveGraphIfInactiveEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSActiveGraphIfInactiveEvent> *>(BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSActiveGraphIfInactiveEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTEventSink<BSActiveGraphIfInactiveEvent> *> const &);
 template bool IsInArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSActiveGraphIfInactiveEvent> *>(BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSActiveGraphIfInactiveEvent> *const &);
 template bool IAnimationStreamRead::Read<bool>(bool &);

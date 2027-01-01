@@ -69,37 +69,6 @@ void BSHavok_KillSDM()
 }
 }   // namespace f4m_141dbad60
 
-// @f4 0x141dbb980
-// BSTSingletonSDM<`anonymous namespace'::HavokThreadMemorySink,BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<`anonymous namespace'::HavokThreadMemorySink,BSTSingletonSDMOpStaticBuffer>   bstsingleton.h:179
-namespace f4m_141dbb990 {
-extern void* DAT_1465442f0;
-
-void BSTSingletonSDM_dtor()
-{
-    DAT_1465442f0 = 0;
-}
-}   // namespace f4m_141dbb990
-
-// @f4 0x141dbb990
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::HavokThreadMemorySink,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::HavokThreadMemorySink> > >::~BSTSingletonSDMBase<BSTSDMTraits<`anonym   bstsingleton.h:92
-namespace f4m_141dbb9a0 {
-extern void* DAT_1465442f0;
-
-void BSTSingletonSDMBase_dtor()
-{
-    DAT_1465442f0 = 0;
-}
-}   // namespace f4m_141dbb9a0
-
-// @f4 0x141dbb9a0
-// BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::HavokThreadMemorySink>::~BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::HavokThreadMemorySink>   bstsingleton.h:210
-namespace f4m_141dbb9b0 {
-// Does nothing (an empty override or callback).
-void BSTSingletonSDMOpStaticBuffer_dtor()
-{
-}
-}   // namespace f4m_141dbb9b0
-
 // @f4 0x141dbbaa0
 // `anonymous namespace'::HavokThreadMemorySink::~HavokThreadMemorySink   bshavok.cpp:91
 namespace f4m_141dbbab0 {
@@ -219,83 +188,6 @@ void* HavokThreadMemorySink_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141dbbe20
 
-// @f4 0x141dbc160
-// BSTSingletonSDM<`anonymous namespace'::HavokThreadMemorySink,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141dbc170 {
-extern unsigned char DAT_146544300[];
-extern void* DAT_1465442f0;
-void* HavokThreadMemorySink_ctor(void*);
-
-void BSTSingletonSDM_InitSDM()
-{
-    if (DAT_1465442f0 == 0)
-    {
-        DAT_1465442f0 = HavokThreadMemorySink_ctor(DAT_146544300);
-    }
-}
-}   // namespace f4m_141dbc170
-
-// @f4 0x141dbc190
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::HavokThreadMemorySink,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::HavokThreadMemorySink> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141dbc1a0 {
-extern unsigned char DAT_146544300[];
-extern void* DAT_1465442f0;
-void* HavokThreadMemorySink_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (DAT_1465442f0 == 0)
-    {
-        DAT_1465442f0 = HavokThreadMemorySink_ctor(DAT_146544300);
-    }
-}
-}   // namespace f4m_141dbc1a0
-
-// @f4 0x141dbc1e0
-// BSTSingletonSDM<`anonymous namespace'::HavokThreadMemorySink,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141dbc1f0 {
-class SharedObjectForShutdown {
-public:
-    virtual void Destroy(bool releaseStorage);
-};
-extern SharedObjectForShutdown* DAT_1465442f0;
-
-// src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTSingletonSDM_KillSDM() {
-    if (DAT_1465442f0) {
-        DAT_1465442f0->Destroy(false);
-        DAT_1465442f0 = nullptr;
-    }
-}
-}   // namespace f4m_141dbc1f0
-
-// @f4 0x141dbc210
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::HavokThreadMemorySink,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::HavokThreadMemorySink> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141dbc220 {
-// `anonymous_namespace'::HavokThreadMemorySink: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_HavokThreadMemorySink {
-public:
-    virtual ~Anonymous_namespace_HavokThreadMemorySink();
-};
-
-extern Anonymous_namespace_HavokThreadMemorySink* g_1465442f0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::HavokThreadMemorySink,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::HavokThreadMemorySink>>>
-struct Anonymous_namespace_HavokThreadMemorySinkSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_HavokThreadMemorySinkSDMBase::KillSDM()
-{
-    if (g_1465442f0) {
-        g_1465442f0->~Anonymous_namespace_HavokThreadMemorySink();
-        g_1465442f0 = nullptr;
-    }
-}
-}   // namespace f4m_141dbc220
-
 // @f4 0x142af85d0
 // `dynamic initializer for '`anonymous namespace'::HavokThreadMemorySink::HavokThreadMemoryMap''   bshavok.cpp:102
 namespace f4m_142af85e0 {
@@ -339,35 +231,6 @@ void InitializeBSThreadFixedString()
     atexit_f(destroy_HavokStackThreadNameSC);
 }
 }   // namespace f4m_142af8600
-
-// @f4 0x142af8620
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af8630 {
-extern float DAT_142c48d60;
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = DAT_142c48d60 / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af8630
-
-// @f4 0x142af8640
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af8650 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1465442e4;
-extern float DAT_1465442e8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1465442e4 = fBS2HkScaleSC_f;
-	DAT_1465442e8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af8650
 
 // @f4 0x142c00420
 // `dynamic atexit destructor for '`anonymous namespace'::HavokThreadMemorySink::HavokThreadMemoryMap''

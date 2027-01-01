@@ -5,6 +5,7 @@ namespace BSSkin { class __declspec(dllexport) BoneData; }
 namespace DirectX { struct __declspec(dllexport) XMVECTORU32; }
 class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BSGeometrySegmentSharedData;
 class __declspec(dllexport) NiPoint3A;
@@ -24,6 +25,9 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include <xmemory0>
 #include <xmmintrin.h>
 #include <xtr1common>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
@@ -31,10 +35,16 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bssubindextrishape.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
@@ -43,6 +53,7 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"

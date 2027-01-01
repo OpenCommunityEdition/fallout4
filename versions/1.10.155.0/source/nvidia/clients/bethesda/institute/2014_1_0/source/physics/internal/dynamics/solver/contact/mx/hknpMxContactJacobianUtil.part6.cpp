@@ -5,23 +5,6 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141997c00
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141997c10 {
-extern __m128 hkMath_hkSse_floatThree;
-extern __m128 hkMath_hkSse_floatHalf;
-
-__m128 hkMath_quadReciprocalSquareRoot(const __m128& r)
-{
-    __m128 e = _mm_rsqrt_ps(r);
-    __m128 he = _mm_mul_ps(r, e);
-    he = _mm_mul_ps(he, e);
-    __m128 ree = _mm_sub_ps(hkMath_hkSse_floatThree, he);
-    __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
-    return _mm_mul_ps(ree, scaledE);
-}
-}   // namespace f4m_141997c10
-
 // @f4 0x141997c30
 // hkHalf8Util::unpackInterleaved   hkssehalf8futil.inl:139
 namespace f4m_141997c40 {
@@ -39,35 +22,6 @@ void hkHalf8Util_unpackInterleaved(const hkIntVector_141997c40& v, hkVector4f_14
 }
 }   // namespace f4m_141997c40
 
-// @f4 0x141997c60
-// hkHalf8Util::unpackFirstInterleaved   hkssehalf8futil.inl:129
-namespace f4m_141997c70 {
-void hkHalf8Util_unpackFirstInterleaved(const __m128i* src, __m128i* dst)
-{
-    __m128i value = _mm_load_si128(src);
-    value = _mm_srli_epi32(value, 16);
-    value = _mm_slli_epi32(value, 16);
-    _mm_store_ps((float*)dst, _mm_castsi128_ps(value));
-}
-}   // namespace f4m_141997c70
-
-// @f4 0x141997c80
-// hkHalf8Util::unpackSecondInterleaved   hkssehalf8futil.inl:134
-namespace f4m_141997c90 {
-// src: PC_PDB_2019 0x141997c90
-
-struct hkHalf8Util
-{
-    // Moves the second half of every packed half pair to the low half of its slot.
-    static void unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1);
-};
-
-void hkHalf8Util::unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1)
-{
-    v1 = _mm_castsi128_ps(_mm_slli_epi32(_mm_castps_si128(packedHalf8), 16));
-}
-}   // namespace f4m_141997c90
-
 // @f4 0x141997ca0
 // hknpMxContactJacobianUtil::disableContacts   hknpmxcontactjacobianutil.cpp:19
 namespace f4m_141997cb0 {
@@ -84,21 +38,6 @@ void hknpMxContactJacobianUtil_disableContacts(int64_t argument1,int argument2)
   return;
 }
 }   // namespace f4m_141997cb0
-
-// @f4 0x141997cd0
-// hknpMxContactJacobianUtil::setMaxImpulse   hknpmxcontactjacobianutil.cpp:37
-namespace f4m_141997ce0 {
-struct FloatArray_141997ce0
-{
-    uint8_t unk00[0x34];
-    float values[1];
-};
-
-void hknpMxContactJacobianUtil_setMaxImpulse(FloatArray_141997ce0* self, int index, float value)
-{
-    self->values[index] = value;
-}
-}   // namespace f4m_141997ce0
 
 // @f4 0x141997ce0
 // hknpMxContactJacobianUtil::setMaxFrictionImpulse   hknpmxcontactjacobianutil.cpp:120

@@ -16,41 +16,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x140c00c50
-// Workshop_CaravanMenu::~Workshop_CaravanMenu   workshop_caravanmenu.cpp:324
-namespace f4m_140c00c60 {
-extern "C" void* DAT_142d29e58;
-extern "C" void* DAT_142d29f08;
-extern "C" void* HUDMode_QWorkshopCaravanMode();
-extern "C" void SendHUDMessage_PopHudMode(void* self);
-extern "C" void nsWS_Caravan_MessageData_dtor(void* self);
-extern "C" void GameMenuBase_dtor(void* self);
-
-extern "C" void Workshop_CaravanMenu_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142d29e58;
-    *reinterpret_cast<void**>(p + 0x10) = &DAT_142d29f08;
-    void* obj = HUDMode_QWorkshopCaravanMode();
-    SendHUDMessage_PopHudMode(obj);
-    nsWS_Caravan_MessageData_dtor(p + 0xE0);
-    GameMenuBase_dtor(p);
-}
-}   // namespace f4m_140c00c60
-
-// @f4 0x140c00f10
-// Workshop_CaravanMenu::MapCodeObjectFunctions   workshop_caravanmenu.cpp:374
-namespace f4m_140c00f20 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void Workshop_CaravanMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "populateCaravanList", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onLocationConfirm", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "closeMenu", 2);
-}
-}   // namespace f4m_140c00f20
-
 // @f4 0x140c01820
 // <lambda_68481d895b0608c25fd6435dd0ff3933>::operator()   workshop_caravanmenu.cpp:250
 namespace f4m_140c01830 {
@@ -481,49 +446,6 @@ populationChecked:
 }
 }   // namespace f4m_140c019b0
 
-// @f4 0x140c01c50
-// <lambda_79b75940e9f9b6b5532f64fce0dfe986>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c01c60 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_79b75940_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140c01c60
-
-// @f4 0x140c01cd0
-// <lambda_1545978cc909ed0eabe5febc2cbe4fb3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c01ce0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_1545978c_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c01ce0
-
 // @f4 0x140c01d50
 // <lambda_aef0768a1a8550baf37883b784e1ed53>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c01d60 {
@@ -726,93 +648,6 @@ Variable BSScript_Internal_CreateVarFromValue(void* name, Context* context)
     return result;
 }
 }   // namespace f4m_140c01dd0
-
-// @f4 0x140c02010
-// <lambda_378a8eb0dea9d284ab3d8928ef5395fd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c02020 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_378a8eb0_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c02020
-
-// @f4 0x140c02030
-// <lambda_378a8eb0dea9d284ab3d8928ef5395fd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c02040 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_378a8eb0(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c02040
-
-// @f4 0x140c02080
-// <lambda_b3e6f338549bf710a6ba460750cff0c2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c02090 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b3e6f338_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c02090
-
-// @f4 0x140c020d0
-// <lambda_b3e6f338549bf710a6ba460750cff0c2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c020e0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b3e6f338(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c020e0
 
 // @f4 0x140c02130
 // <lambda_60e3b341b1828bf62d23008e1026fcaa>::operator()   bsqueuedresourcecollection.h:251
@@ -1437,31 +1272,6 @@ void nsWS_Caravan_ForEachValidWorkshop(Manager_3710* manager, LambdaArg_3710 arg
 }
 }   // namespace f4m_140c03710
 
-// @f4 0x140c039d0
-// TMenuFactory<Workshop_CaravanMenu,&g_pWorkshop_CaravanMenuNameA>::TMenuFactory<Workshop_CaravanMenu,&g_pWorkshop_CaravanMenuNameA>   tmenufactory.h:39
-namespace f4m_140c039e0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the Workshop_CaravanMenu creator with the UI, creating the UI on first use.  src: STRING "Workshop_CaravanMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "Workshop_CaravanMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140c039e0
-
 // @f4 0x140c03b10
 // Workshop_CaravanMenu::FXWorkshopCaravanMenu::~FXWorkshopCaravanMenu
 namespace f4m_140c03b20 {
@@ -1531,69 +1341,6 @@ Object* Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deleting_destructor(Ob
 	return apThis;
 }
 }   // namespace f4m_140c03cd0
-
-// @f4 0x140c03db0
-// Workshop_CaravanMenu::`scalar deleting destructor'
-namespace f4m_140c03dc0 {
-struct Object;
-class Type_146577eb0;
-
-struct Membere0_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0xc8];
-	Membere0_Object ke0;
-};
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
-};
-
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-extern void* DAT_142d29e58[];
-extern void* DAT_142d29f08[];
-unsigned __int64 HUDMode_QWorkshopCaravanMode();
-void SendHUDMessage_PopHudMode(unsigned __int64);
-void nsWS_Caravan_MessageData_dtor(void*);
-void GameMenuBase_dtor(Object*);
-
-Object* Workshop_CaravanMenu_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->pVtable = DAT_142d29e58;
-	apThis->pVtable10 = DAT_142d29f08;
-	unsigned __int64 r0 = HUDMode_QWorkshopCaravanMode();
-	SendHUDMessage_PopHudMode(r0);
-	nsWS_Caravan_MessageData_dtor(&apThis->ke0);
-	GameMenuBase_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
-	}
-	return apThis;
-}
-}   // namespace f4m_140c03dc0
 
 // @f4 0x140c03fd0
 // BSScript::TypeTraits<BGSLocation const *>::CreateVarFromValue   bsscripttypetraitsobject.inl:433
@@ -1691,30 +1438,6 @@ void init_Identity()
 }
 }   // namespace f4m_142a8e5e0
 
-// @f4 0x142a8e630
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a8e640 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a8e640
-
-// @f4 0x142a8e640
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a8e650 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a8e650
-
 // @f4 0x142a8e650
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a8e660 {
@@ -1739,67 +1462,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a8e670
 
-// @f4 0x142a8e6b0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a8e6c0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a8e6c0
-
-// @f4 0x142a8e6c0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a8e6d0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8e6d0
-
-// @f4 0x142a8e6e0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a8e6f0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8e6f0
-
-// @f4 0x142a8e700
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a8e710 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8e710
-
-// @f4 0x142a8e720
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a8e730 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8e730
-
 // @f4 0x142a8e740
 // `dynamic initializer for 'g_Workshop_CaravanMenuFactory''   workshop_caravanmenu.cpp:35
 namespace f4m_142a8e750 {
@@ -1823,123 +1485,6 @@ void init_g_Workshop_CaravanMenuFactory()
     return UI_RegisterMenu(registry, "Workshop_CaravanMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a8e750
-
-// @f4 0x142a8e780
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142a8e790 {
-struct BSFixedString;
-extern BSFixedString sBaseObjectNameC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void BSScript_Constants_destroy_sBaseObjectNameC();
-int atexit_f(void (*function)());
-
-// Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    return atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142a8e790
-
-// @f4 0x142a8e7b0
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142a8e7c0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142a8e7c0
-
-// @f4 0x142a8e7e0
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142a8e7f0 {
-struct BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void BSScript_Constants_destroy_sSelfVarNameC();
-int atexit_f(void (*function)());
-
-// Builds the global "self" string and schedules its release.  src: STRING "self"
-int BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    return atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142a8e7f0
-
-// @f4 0x142a8e810
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142a8e820 {
-struct BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void BSScript_Constants_destroy_sStateVarNameC();
-int atexit_f(void (*function)());
-
-// Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    return atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142a8e820
-
-// @f4 0x142a8e840
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142a8e850 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142a8e850
-
-// @f4 0x142a8e870
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a8e880 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69244;
-extern float DAT_145a69248;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    const float value = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = value;
-    DAT_145a69244 = value;
-    DAT_145a69248 = value;
-}
-}   // namespace f4m_142a8e880
-
-// @f4 0x142a8e8a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a8e8b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69234;
-extern float DAT_145a69238;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a69234 = fHk2BSScaleSC;
-    DAT_145a69238 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8e8b0
 
 // @f4 0x142bd2300
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1977,26 +1522,6 @@ void destroy_HandleEntries()
 }
 }   // namespace f4m_142bd2310
 
-// @f4 0x142bd2370
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bd2380 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd2380
-
-// @f4 0x142bd2380
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd2390 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd2390
-
 // @f4 0x142bd2390
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bd23a0 {
@@ -2016,58 +1541,3 @@ void destroy_MaxKeyValue_5()
 {
 }
 }   // namespace f4m_142bd23b0
-
-// @f4 0x142bd23c0
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bd23d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bd23d0
-
-// @f4 0x142bd23d0
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bd23e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142bd23e0
-
-// @f4 0x142bd23e0
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bd23f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142bd23f0
-
-// @f4 0x142bd23f0
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bd2400 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142bd2400
-
-// @f4 0x142bd2400
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bd2410 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142bd2410

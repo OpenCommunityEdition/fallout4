@@ -12,12 +12,14 @@ class __declspec(dllexport) hkContainerResourceMap;
 class __declspec(dllexport) hkClassMember;
 #endif
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclassmemberaccessor.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/resourcedatabase/hkresourcehandle.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -26,6 +28,8 @@ class __declspec(dllexport) hkClassMember;
 #include "havok/common/base/reflection/hkclassmember.h"
 #endif
 
+template void hkArrayUtil::construct<hkMemoryResourceHandle::ExternalLink>(hkMemoryResourceHandle::ExternalLink *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hkResourceHandle::Link>(hkResourceHandle::Link *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkResourceContainer *>(hkResourceContainer **, int, hkResourceContainer *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkResourceHandle *>(hkResourceHandle **, int, hkResourceHandle *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkRefPtr<hkMemoryResourceContainer>>(hkRefPtr<hkMemoryResourceContainer> *, int, hkRefPtr<hkMemoryResourceContainer> const &, hkTrait::TraitBool<0>);
@@ -87,6 +91,7 @@ template void hkArrayBase<hkMemoryResourceHandle::ExternalLink>::_clearAndDeallo
 template void hkArrayBase<hkResourceHandle::Link>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkMemoryResourceContainer>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkMemoryResourceHandle>>::_clearAndDeallocate(hkMemoryAllocator &);
+template hkMemoryResourceHandle::ExternalLink & hkArrayBase<hkMemoryResourceHandle::ExternalLink>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hkResourceContainer *>::_pushBack(hkMemoryAllocator &, hkResourceContainer *const &);
 template void hkArrayBase<hkResourceHandle *>::_pushBack(hkMemoryAllocator &, hkResourceHandle *const &);
 template void hkArrayBase<hkRefPtr<hkMemoryResourceContainer>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hkMemoryResourceContainer> const &);
@@ -102,6 +107,8 @@ template void hkArray<hkMemoryResourceHandle::ExternalLink, hkContainerHeapAlloc
 template void hkArray<hkResourceHandle::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkRefPtr<hkMemoryResourceContainer>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator>::clearAndDeallocate();
+template hkResourceHandle::Link * hkArrayBase<hkResourceHandle::Link>::expandByUnchecked(int);
+template hkMemoryResourceHandle::ExternalLink & hkArray<hkMemoryResourceHandle::ExternalLink, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkResourceContainer *>::getCapacity() const;
 template int hkArrayBase<hkResourceHandle *>::getCapacity() const;
 template int hkArrayBase<hkMemoryResourceHandle::ExternalLink>::getCapacity() const;

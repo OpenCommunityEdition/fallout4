@@ -3,12 +3,18 @@
 class __declspec(dllexport) BSLight;
 #ifdef BETAVERSION
 class __declspec(dllexport) NiColorA;
+class __declspec(dllexport) BSRenderPass;
+class __declspec(dllexport) BSShaderAccumulator;
 #endif
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bslight.h"
 #ifdef BETAVERSION
+#include "bsshader/bsrenderpass.h"
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/debrisinstancegroup.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #endif

@@ -4,6 +4,8 @@ class __declspec(dllexport) MessageBoxData;
 class __declspec(dllexport) MessageMenuManager;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
@@ -11,12 +13,19 @@ class __declspec(dllexport) MessageMenuManager;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/menus/messageboxmenu.h"
+#include "game/interface/menus/messageboxmenu.local.h"
 #include "game/interface/uimessagedata.h"
 #include "scaleform/gfx/gfx_player.h"
 
@@ -38,6 +47,7 @@ template BSTSingletonSDMOpStaticBuffer<MessageMenuManager>::BSTSingletonSDMOpSta
 template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IMessageBoxCallback *);
 template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template TMenuFactory<MessageBoxMenu, g_pMessageBoxMenuNameA>::TMenuFactory(void (*)());
 template BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<MessageBoxData *>::~BSTArrayConstIterator();
 template BSTArrayIterator<MessageBoxData *>::~BSTArrayIterator();
@@ -54,6 +64,7 @@ template BSTArrayIterator<MessageBoxData *> & BSTArrayIterator<MessageBoxData *>
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<MessageBoxData>::operator()(MessageBoxData *);
 template IMessageBoxCallback * BSTSmartPointerIntrusiveRefCount<IMessageBoxCallback>::Acquire(IMessageBoxCallback *);
 template void BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::Clear(bool);
+template IMenu * TMenuFactory<MessageBoxMenu, g_pMessageBoxMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template MessageBoxData *& BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::GetLast();
 template bool BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::Insert(unsigned int, MessageBoxData *const &);

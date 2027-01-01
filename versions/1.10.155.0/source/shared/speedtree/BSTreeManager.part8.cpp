@@ -493,142 +493,6 @@ float GetWindNoise(float afTime, etWindType aeWindType)
 }
 }   // namespace f4m_1406962f0
 
-// @f4 0x140696fc0
-// <lambda_e669d7a9f6bd98eaabbd58fc5043365a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140696fd0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e669d7a9_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140696fd0
-
-// @f4 0x140697040
-// <lambda_14de41dcd47f058e21ab547219005aed>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140697050 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_14de41dc_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140697050
-
-// @f4 0x1406970d0
-// <lambda_b986e69ebcbeebcb8649410cedf1d82d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406970e0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_b986e69e_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1406970e0
-
-// @f4 0x140697120
-// <lambda_b986e69ebcbeebcb8649410cedf1d82d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140697130 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b986e69e(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140697130
-
-// @f4 0x1406971a0
-// <lambda_50590b6e39b55804c74be4b405feaa14>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406971b0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_50590b6e_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1406971b0
-
-// @f4 0x1406971c0
-// <lambda_50590b6e39b55804c74be4b405feaa14>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406971d0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_50590b6e(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406971d0
-
 // @f4 0x140697940
 // BSTreeNodeUtils::Iterate<BSTArray<NiPointer<BSLeafAnimNode>,BSTArrayHeapAllocator>,UpdateTreeAnimationsFunctor>   bstreemanager.cpp:80
 namespace f4m_140697950 {
@@ -694,49 +558,6 @@ void BSTreeNodeUtils_Iterate(ItemArray& a_items, UpdateContext& a_context)
 }
 }   // namespace f4m_140697950
 
-// @f4 0x140697ca0
-// BaseTreeData::BaseTreeData   tesobjecttree_defs.h:95
-namespace f4m_140697cb0 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTArray<BoneData,BSTArrayHeapAllocator>::BSTArray(uint,uint)  // src: modding community (Buffout 4 PDB)
-void BSTArray_ctor_2(void* array, uint32_t count, uint32_t capacity);
-
-// An array whose first block has a given size.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BoneDataArray {
-    BoneDataArray(uint32_t count) { BSTArray_ctor_2(this, count, count); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// The bones of a tree model.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BaseTreeData {
-public:
-    BaseTreeData(uint32_t boneCount);
-
-    uint32_t flags;
-    BoneDataArray bones;
-    BSTArray branches;
-};
-
-// src: modding community (Buffout 4 PDB)
-BaseTreeData::BaseTreeData(uint32_t boneCount) : flags(0), bones(boneCount)
-{
-}
-}   // namespace f4m_140697cb0
-
 // @f4 0x140698000
 // UpdateSkinnedTreeAnimationsFunctor::operator()   bstreemanager.cpp:188
 namespace f4m_140698010 {
@@ -775,18 +596,6 @@ void UpdateSkinnedTreeAnimationsFunctor_op_call(uint8_t* self, uint8_t* a1)
     }
 }
 }   // namespace f4m_140698010
-
-// @f4 0x140698410
-// NiCullingProcess::AppendVirtual   nicullingprocess.h:226
-namespace f4m_140698420 {
-extern void (*imp_DebugBreak)(void);
-
-void NiCullingProcess_AppendVirtual(void)
-{
-    imp_DebugBreak();
-    return;
-}
-}   // namespace f4m_140698420
 
 // @f4 0x1406986a0
 // UpdateTreeAnimationsFunctor::InitCamV   bstreemanager_win32.cxx:230
@@ -880,17 +689,6 @@ void XMVectorSinCosEst(__m128* pSin, __m128* pCos, const __m128& V)
 }
 }
 }   // namespace f4m_140698e50
-
-// @f4 0x142a54700
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a54710 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a54710
 
 // @f4 0x142a54710
 // `dynamic initializer for 'BSTreeManager::bEnableTreeAnimations''   bstreemanager.cpp:48
@@ -1023,28 +821,6 @@ void InitINISetting_bPickSkinnedTrees_Trees()
     atexit_f(destroy_bPickSkinnedTrees);
 }
 }   // namespace f4m_142a54840
-
-// @f4 0x142a54890
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a548a0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a548a0
-
-// @f4 0x142bb77b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bb77c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bb77c0
 
 // @f4 0x142bb77c0
 // `dynamic atexit destructor for 'BSTreeManager::bEnableTreeAnimations''

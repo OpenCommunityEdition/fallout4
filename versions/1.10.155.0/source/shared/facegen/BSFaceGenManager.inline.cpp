@@ -1,11 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSFaceGenManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSFaceGenDB { namespace TRI { class __declspec(dllexport) QueuedHandles; } }
+class __declspec(dllexport) NiGeometryDataIteratorNiPoint3;
 class __declspec(dllexport) TESRace;
+class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) TESNPC;
+class __declspec(dllexport) BGSHeadPart;
 class __declspec(dllexport) BSFaceGenPendingHeadData;
+class __declspec(dllexport) NiTexture;
 class __declspec(dllexport) NiAVObject;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -13,27 +21,41 @@ class __declspec(dllexport) NiAVObject;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturearray.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsresource/bsresourceutil.h"
 #include "bsshader/bsshadertextureset.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nigeometrydataiterators.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/facegen/bsfacegendb.h"
 #include "shared/facegen/bsfacegenmanager.h"
+#include "shared/facegen/bsfacegenmanager.local.h"
 #include "shared/facegen/bsfacegenmodel.h"
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/facegen/bsfacegenutils.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesrace.h"
@@ -122,7 +144,9 @@ template int BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<B
 template BSFaceGenManager::PendingCustomizationData * BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>::Next();
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::OnErrorImpl(BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, ::BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs>, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>> const &, BSFixedString const &, BSResource::ErrorCode);
 template char const * BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::PageEnd(BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::Page const *);
+template bool BSTCommonStaticMessageQueue<BSFaceGenManager::PendingCustomizationData, 128>::Pop(BSFaceGenManager::PendingCustomizationData &);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>, BSFaceGenManager::PendingCustomizationData, 128, 0>::Produce(BSFaceGenManager::PendingCustomizationData *);
+template bool BSTCommonStaticMessageQueue<BSFaceGenManager::PendingCustomizationData, 128>::Push(BSFaceGenManager::PendingCustomizationData const &);
 template unsigned int BSTArray<TESNPC *, BSTArrayHeapAllocator>::QAllocSize() const;
 template unsigned int BSTCommonStaticMessageQueue<BSFaceGenManager::PendingCustomizationData, 128>::QCount() const;
 template bool BSTObjectArena<BSFaceGenManager::PendingCustomizationData, BSTObjectArenaHeapAlloc, 128>::QEmpty() const;

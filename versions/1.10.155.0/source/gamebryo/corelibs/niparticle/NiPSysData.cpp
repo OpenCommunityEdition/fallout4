@@ -1,11 +1,45 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/niparticle/niparticleinfo.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
+
+NiPSysData::NiPSysData() {
+    m_pkParticleInfo = 0;
+    m_pfRotationSpeeds = 0;
+    m_usNumAddedParticles = 0;
+    m_usAddedParticlesBase = 0;
+}
+
+NiPSysData::~NiPSysData() {
+    NiParticleInfo *pParticleInfo = m_pkParticleInfo;
+    MemoryManager::Instance().Deallocate(pParticleInfo);
+    _NiFree(m_pfRotationSpeeds);
+}
+
+void NiPSysData::Replace(NiParticleInfo *pkParticleInfo) {
+    NiParticleInfo *pParticleInfo = m_pkParticleInfo;
+    MemoryManager::Instance().Deallocate(pParticleInfo);
+    m_pkParticleInfo = pkParticleInfo;
+}
+
+NiObject *NiPSysData::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext5(MC_GB_PARTICLES, false, __FILE__, __LINE__);
+    NiPSysData *pkObject = new NiPSysData;
+    CopyMembers(pkObject, kCloning);
+    etMemContextS = tempMemContext5.iOldMemContext;
+    return pkObject;
+}
 
 namespace CreateNS_NiPSysData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysData::CreateObject();
 }
 
@@ -17,4 +51,30 @@ void NiPSysData::LinkObject(NiStream &kStream) {
 
 bool NiPSysData::RegisterStreamables(NiStream &kStream) {
     return NiParticlesData::RegisterStreamables(kStream);
+}
+
+void NiPSysData::SaveBinary(NiStream &kStream) {
+    bool auStackX_8[8];
+    NiParticlesData::SaveBinary(kStream);
+    auStackX_8[0] = m_pfRotationSpeeds != 0;
+    NiBinaryStream *pBinaryStream = &kStream.Ostr();
+    pBinaryStream->Write(auStackX_8, 1);
+}
+
+bool NiPSysData::IsEqual(NiObject *pkObject) {
+    if (!NiParticlesData::IsEqual(pkObject))
+        return false;
+    if ((m_pfRotationSpeeds && !static_cast<NiPSysData *>(pkObject)->m_pfRotationSpeeds) || (!m_pfRotationSpeeds
+        && static_cast<NiPSysData *>(pkObject)->m_pfRotationSpeeds))
+        return false;
+    for (unsigned short us = 0; us < m_usActive; ++us) {
+        if (!m_pkParticleInfo[us].IsEqual(static_cast<NiPSysData *>(pkObject)->m_pkParticleInfo[us]))
+            return false;
+        if (m_pfRotationSpeeds && m_pfRotationSpeeds[us] != static_cast<NiPSysData *>(pkObject)->m_pfRotationSpeeds[us])
+            return false;
+    }
+    if (m_usNumAddedParticles != static_cast<NiPSysData *>(pkObject)->m_usNumAddedParticles
+        || m_usAddedParticlesBase != static_cast<NiPSysData *>(pkObject)->m_usAddedParticlesBase)
+        return false;
+    return true;
 }

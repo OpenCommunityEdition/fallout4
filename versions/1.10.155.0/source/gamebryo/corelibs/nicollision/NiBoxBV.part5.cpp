@@ -83,20 +83,6 @@ NiBoundingVolume* NiBoxBV::CreateFromStream(NiStream& kStream) {
 }
 }   // namespace f4m_141be24a0
 
-// @f4 0x141be2610
-// NiBoxBV::LoadBinary   niboxbv.cpp:2050
-namespace f4m_141be2620 {
-extern "C" {
-    void NiBoundingVolume_LoadBinary(void* param);
-    void NiBox_LoadBinary(void* param1, void* param2);
-}
-
-void NiBoxBV_LoadBinary(void* param, void* param2) {
-    NiBoundingVolume_LoadBinary(param);
-    NiBox_LoadBinary((uint8_t*)param + 8, param2);
-}
-}   // namespace f4m_141be2620
-
 // @f4 0x141be2690
 // NiBoxBV::NiBoxBV   niboxbv.cpp:31
 namespace f4m_141be26a0 {
@@ -237,28 +223,6 @@ void NiBoxBV::Copy(const NiBoundingVolume *other)
     box = static_cast<const NiBoxBV *>(other)->box;
 }
 }   // namespace f4m_141be29d0
-
-// @f4 0x141be2a30
-// NiBoxBV::Clone   niboxbv.cpp:2031
-namespace f4m_141be2a40 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBoxBV_ctor_2(void*, void*);
-
-void NiBoxBV_Clone(void* object)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_Allocate(DAT_1438cc980, 72, 0, 0);
-    if (result != 0) {
-        NiBoxBV_ctor_2(result, object);
-    }
-}
-}   // namespace f4m_141be2a40
 
 // @f4 0x141be2a90
 // NiBoxBV::operator==   niboxbv.cpp:48
@@ -556,31 +520,6 @@ void NiBoxSphereIntersector_dtor(void)
     return;
 }
 }   // namespace f4m_141bec620
-
-// @f4 0x141bec6e0
-// NiBoxBV::`scalar deleting destructor'
-namespace f4m_141bec6f0 {
-extern const unsigned char DAT_142e1bf18[];  // NiBoundingVolume vftable
-extern unsigned char DAT_1438cc980[];        // MemoryManager cbuffer
-extern unsigned int DAT_1438cce00;           // MemoryManager initFence
-
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);      // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
-
-// NiBoxBV::`scalar deleting destructor'  // src: PDB 1.10.155
-void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
-{
-    *reinterpret_cast<const void **>(thisPtr) = DAT_142e1bf18;
-
-    if (shouldDeallocate & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, thisPtr, false);
-    }
-    return thisPtr;
-}
-}   // namespace f4m_141bec6f0
 
 // @f4 0x141bec730
 // NiBoxBV::Create   niboxbv.inl:28

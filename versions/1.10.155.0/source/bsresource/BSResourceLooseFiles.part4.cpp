@@ -498,20 +498,6 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoTraversePrefix(const char
 }
 }   // namespace f4m_141b845a0
 
-// @f4 0x141b847e0
-// BSResource::LooseFileLocation::DoGetInfo   bsresourceloosefiles.cpp:1543
-namespace f4m_141b847f0 {
-int BSResource_LooseFileLocation_DoGetInfo(void* object, void* a, void* b, void* c);
-
-// src: reasoned; stores the object in *result when BSResource_LooseFileLocation_DoGetInfo succeeds (returns 0). Name unknown.
-void BSResource_LooseFileLocation_DoGetInfo_2(void* object, void* a, void* b, void** result)
-{
-    if (BSResource_LooseFileLocation_DoGetInfo(object, a, b, 0) == 0) {
-        *result = object;
-    }
-}
-}   // namespace f4m_141b847f0
-
 // @f4 0x141b84810
 // BSResource::LooseFileLocation::DoDelete   bsresourceloosefiles.cpp:1555
 namespace f4m_141b84820 {
@@ -567,53 +553,6 @@ int Folder141b84820::BSResource_LooseFileLocation_DoDelete(void* entry)
     }
 }
 }   // namespace f4m_141b84820
-
-// @f4 0x141b848f0
-// BSResource::LooseFileLocation::DoGetName   bsresourceloosefiles.cpp:1561
-namespace f4m_141b84900 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void* BSFixedString_QString(void*);
-
-void BSResource_LooseFileLocation_DoGetName(Object* apArg1)
-{
-    BSFixedString_QString(&apArg1->m10);
-}
-}   // namespace f4m_141b84900
-
-// @f4 0x141b84900
-// BSResource::LooseFileLocation::DoGetMinimumAsyncPacketSize   bsresourceloosefiles.cpp:1565
-namespace f4m_141b84910 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-};
-int BSResource_LooseFileLocation_DoGetMinimumAsyncPacketSize(const UnknownRecord* record)
-{
-    return record->unk18;
-}
-}   // namespace f4m_141b84910
-
-// @f4 0x141b84910
-// UnitTestBSResourceLooseFiles   bsresourceloosefiles.cpp:1575
-namespace f4m_141b84920 {
-// Does nothing (an empty override or callback).
-void UnitTestBSResourceLooseFiles()
-{
-}
-}   // namespace f4m_141b84920
 
 // @f4 0x141b84920
 // BSResource::`anonymous namespace'::BuildLooseFilePath   bsresourceloosefiles.cpp:157
@@ -1084,25 +1023,6 @@ uint32_t StreamReader::BSResource_LooseFileAsyncChild_DoTruncate(int64_t distanc
     return result;
 }
 }   // namespace f4m_141b84ce0
-
-// @f4 0x141b84d30
-// BSResource::`anonymous namespace'::LooseFileAsyncChild::DoWait   bsresourceloosefiles.cpp:737
-namespace f4m_141b84d40 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void BSResource_LooseFileAsyncBase_WaitOperation(void*);
-
-void BSResource_LooseFileAsyncChild_DoWait(Object* apArg1)
-{
-    BSResource_LooseFileAsyncBase_WaitOperation(&apArg1->m18);
-}
-}   // namespace f4m_141b84d40
 
 // @f4 0x141b84d40
 // BSResource::`anonymous namespace'::LooseFileAsyncChild::DoGetInfo   bsresourceloosefiles.cpp:742
@@ -1734,32 +1654,6 @@ extern "C" Cls_141b854c0* BSResource_LooseFileStreamBase_ctor(Cls_141b854c0* sel
 }
 }   // namespace f4m_141b854c0
 
-// @f4 0x141b85500
-// BSResource::`anonymous namespace'::LooseFileStreamBase::LooseFileStreamBase   bsresourceloosefiles.cpp:235
-namespace f4m_141b85510 {
-extern "C" void BSFixedString_ctor(void* self, void* src);
-extern "C" void BSSystemFile_ctor(void* self);
-
-struct Cls_141b85510 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-};
-
-extern "C" Cls_141b85510* BSResource_LooseFileStreamBase_ctor_2(Cls_141b85510* self, void* a2, void* a3, void* a4)
-{
-    BSFixedString_ctor(self, a2);
-    BSFixedString_ctor(&self->unk08, a3);
-    BSFixedString_ctor(&self->unk10, a4);
-    BSSystemFile_ctor(&self->unk18);
-    self->unk28 = 0xFFFFFFFFU;
-    return self;
-}
-}   // namespace f4m_141b85510
-
 // @f4 0x141b85560
 // BSResource::`anonymous namespace'::TranslatedPath::TranslatedPath   bsresourceloosefiles.cpp:132
 namespace f4m_141b85570 {
@@ -2104,17 +1998,6 @@ LooseFileAsyncStream::~LooseFileAsyncStream()
 }
 }   // namespace f4m_141b85780
 
-// @f4 0x141b85940
-// BSResource::`anonymous namespace'::LooseFileAsyncBase::FunctorType::operator()   bsresourceloosefiles.cpp:351
-namespace f4m_141b85950 {
-// mov qword ptr [rcx + 0x30], r8. // src: reasoned name
-
-void LooseFileAsyncBase_FunctorType_op_call(void* self, void* a2, void* a3, void* a4)
-{
-    *(void**)((char*)self + 0x30) = a3;
-}
-}   // namespace f4m_141b85950
-
 // @f4 0x141b85960
 // BSResource::StreamBuffer<BSResource::`anonymous namespace'::LooseFileSBTraits>::`scalar deleting destructor'
 namespace f4m_141b85970 {
@@ -2140,30 +2023,6 @@ void* BSResource_StreamBuffer_scalar_deleting_destructor(void* apArg1, int apArg
     return apArg1;
 }
 }   // namespace f4m_141b85970
-
-// @f4 0x141b859c0
-// BSResource::`anonymous namespace'::LooseFileAsyncBase::FunctorType::`scalar deleting destructor'
-namespace f4m_141b859d0 {
-extern const void* const DAT_142e13b00[];
-void BSSystemFileAsyncFunctor_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSResourceLooseFileAsyncBaseFunctorType; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBSResourceLooseFileAsyncBaseFunctorType(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142e13b00;
-    BSSystemFileAsyncFunctor_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b859d0
 
 // @f4 0x141b85a20
 // BSResource::`anonymous namespace'::LooseFileAsyncChild::`scalar deleting destructor'
@@ -2236,41 +2095,6 @@ void* BSResource_LooseFileStream_scalar_deleting_destructor(void* apArg1, int ap
     return apArg1;
 }
 }   // namespace f4m_141b85af0
-
-// @f4 0x141b85b70
-// BSResource::`anonymous namespace'::LooseFileStreamBase::CloseFile   bsresourceloosefiles.cpp:316
-namespace f4m_141b85b80 {
-struct Localm18;
-struct Object;
-
-struct Localm18
-{
-	char pad00[0x10];
-};
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-};
-
-unsigned __int64 BSSystemFile_ctor(void*);
-void BSSystemFile_op_assign(void*, unsigned __int64);
-void BSSystemFile_dtor(void*);
-
-void BSResource_LooseFileStreamBase_CloseFile(Object* apThis)
-{
-	Localm18 kLocalm18;
-	unsigned __int64 r0 = BSSystemFile_ctor(&kLocalm18);
-	BSSystemFile_op_assign(&apThis->k18, r0);
-	BSSystemFile_dtor(&kLocalm18);
-}
-}   // namespace f4m_141b85b80
 
 // @f4 0x141b85cc0
 // BSResource::`anonymous namespace'::LooseFileStream::DestroyBuffer   bsresourceloosefiles.cpp:867
@@ -2511,44 +2335,6 @@ __int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
     return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(value7, value4, value3, value, value5, flag);
 }
 }   // namespace f4m_141b85f80
-
-// @f4 0x141b85fe0
-// BSResource::`anonymous namespace'::LooseFileAsyncStream::DoGetInfo   bsresourceloosefiles.cpp:660
-namespace f4m_141b85ff0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void BSResource_LooseFileStreamBase_GetFileInfo(void*);
-
-void BSResource_LooseFileAsyncStream_DoGetInfo(Object* apArg1)
-{
-    BSResource_LooseFileStreamBase_GetFileInfo(&apArg1->m18);
-}
-}   // namespace f4m_141b85ff0
-
-// @f4 0x141b85ff0
-// BSResource::`anonymous namespace'::LooseFileStream::DoGetInfo   bsresourceloosefiles.cpp:1183
-namespace f4m_141b86000 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void BSResource_LooseFileStreamBase_GetFileInfo(void*);
-
-void BSResource_LooseFileStream_DoGetInfo(Object* apArg1)
-{
-    BSResource_LooseFileStreamBase_GetFileInfo(&apArg1->m10);
-}
-}   // namespace f4m_141b86000
 
 // @f4 0x141b86000
 // BSResource::`anonymous namespace'::LooseFileStream::DoGetKey   bsresourceloosefiles.cpp:1187
@@ -3417,41 +3203,6 @@ uint32_t BSResource_LooseFileAsyncStream_DoTruncate(AnimObject* self)
     }
 }
 }   // namespace f4m_141b868d0
-
-// @f4 0x141b86910
-// BSResource::`anonymous namespace'::LooseFileAsyncStream::DoWait   bsresourceloosefiles.cpp:655
-namespace f4m_141b86920 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x48];
-    unsigned char m48; // +0x48
-};
-
-void BSResource_LooseFileAsyncBase_WaitOperation(void*);
-
-void BSResource_LooseFileAsyncStream_DoWait(Object* apArg1)
-{
-    BSResource_LooseFileAsyncBase_WaitOperation(&apArg1->m48);
-}
-}   // namespace f4m_141b86920
-
-// @f4 0x141b86920
-// BSResource::`anonymous namespace'::LooseFileStream::DoWaitTags   bsresourceloosefiles.cpp:1137
-namespace f4m_141b86930 {
-extern "C" bool BSSystemFileStreamer_QEnabled(void* self);
-extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* self, uint32_t a, bool b, void* c);
-
-extern "C" uint32_t BSResource_LooseFileStream_DoWaitTags(void* self, void* a, uint32_t b, void* c)
-{
-    if (BSSystemFileStreamer_QEnabled(self)) {
-        BSSystemFileStreamer_WaitOnSignalCount(a, b, true, c);
-        return 0;
-    }
-    return 8;
-}
-}   // namespace f4m_141b86930
 
 // @f4 0x141b86980
 // BSResource::`anonymous namespace'::LooseFileStream::DoWrite   bsresourceloosefiles.cpp:1091

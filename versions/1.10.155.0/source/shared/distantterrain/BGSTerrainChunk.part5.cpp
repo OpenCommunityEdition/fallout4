@@ -124,77 +124,6 @@ B87E0Streams* DBTraits_ArgsType_ctor(B87E0Streams* streams, B87E0Source* source,
 }
 }   // namespace f4m_1407b87e0
 
-// @f4 0x1407b8940
-// BGSBtrDB::DBTraits::ArgsType::operator=   bgsterrainchunk.cpp:598
-namespace f4m_1407b8950 {
-struct Arg1;
-struct Object;
-
-struct Member10_Arg1
-{
-	char data[0x8];
-};
-
-struct Member18_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Arg1 k10;
-	Member18_Arg1 k18;
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Object k10;
-	Member18_Object k18;
-};
-
-void BSResource_RHandleType_op_assign(void*, void*);
-
-Object* DBTraits_ArgsType_op_assign(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = apArg1->u0;
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	BSResource_RHandleType_op_assign(&apThis->k10, &apArg1->k10);
-	BSResource_RHandleType_op_assign(&apThis->k18, &apArg1->k18);
-	return apThis;
-}
-}   // namespace f4m_1407b8950
-
-// @f4 0x1407b8990
-// BGSBtrDB::DBTraits::ArgsType::WaitForTextures   bgsterrainchunk.cpp:591
-namespace f4m_1407b89a0 {
-extern "C" void BSTextureDB_WaitFor(void* self, bool flag);
-extern "C" char DAT_145a40030;
-
-extern "C" void DBTraits_ArgsType_WaitForTextures(void* self)
-{
-    BSTextureDB_WaitFor(reinterpret_cast<uint8_t*>(self) + 0x10, true);
-    BSTextureDB_WaitFor(reinterpret_cast<uint8_t*>(self) + 0x18, true);
-    BSTextureDB_WaitFor(&DAT_145a40030, true);
-}
-}   // namespace f4m_1407b89a0
-
 // @f4 0x1407b89d0
 // BGSBtrDB::DBTraits::Create   bgsterrainchunk.cpp:695
 namespace f4m_1407b89e0 {
@@ -382,46 +311,6 @@ void BGSBtrDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPoin
     etMemContextS = guard.saved;
 }
 }   // namespace f4m_1407b89e0
-
-// @f4 0x1407b8bd0
-// BGSBtrDB::DBTraits::Destroy   bgsterrainchunk.cpp:716
-namespace f4m_1407b8be0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void BGSTerrainChunk_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BGSBtrDB_DBTraits_Destroy(void** self) {
-    uint8_t* ptr = static_cast<uint8_t*>(self[0]);
-    if (ptr != nullptr) {
-        BGSTerrainChunk_dtor(ptr);
-        HeapFree(ptr);
-        self[0] = nullptr;
-        return;
-    }
-    self[0] = nullptr;
-}
-}   // namespace f4m_1407b8be0
-
-// @f4 0x1407b8c50
-// BGSBtrDB::DBTraits::IsReleasable   bgsterrainchunk.cpp:723
-namespace f4m_1407b8c60 {
-// Always reports success.
-bool BGSBtrDB_DBTraits_IsReleasable()
-{
-    return true;
-}
-}   // namespace f4m_1407b8c60
 
 // @f4 0x1407b8c60
 // BGSBtrDB::OutputCache   bgsterrainchunk.cpp:766
@@ -1341,28 +1230,6 @@ void BGSTerrainChunk::Attach()
 }
 }   // namespace f4m_1407b9510
 
-// @f4 0x1407b9730
-// BGSTerrainChunk::OnLoadFinished   bgsterrainchunk.cpp:322
-namespace f4m_1407b9740 {
-extern "C" void BGSTerrainManager_SetNeedsImmediateUpdate(void* self, int* a, int* b);
-
-struct FUN_1407b9740_Struct {
-    void* unk00;
-    uint8_t unk08[0x18];
-    uint8_t unk20;
-};
-
-extern "C" void BGSTerrainChunk_OnLoadFinished(FUN_1407b9740_Struct* self)
-{
-    self->unk20 = 1;
-    uint8_t* p = reinterpret_cast<uint8_t*>(self->unk00);
-    int v30 = static_cast<int>(*reinterpret_cast<int16_t*>(p + 0x4A));
-    int v38 = static_cast<int>(*reinterpret_cast<int16_t*>(p + 0x48));
-    void* inner = *reinterpret_cast<void**>(p);
-    BGSTerrainManager_SetNeedsImmediateUpdate(inner, &v38, &v30);
-}
-}   // namespace f4m_1407b9740
-
 // @f4 0x1407b9770
 // BGSTerrainChunk::Detach   bgsterrainchunk.cpp:352
 namespace f4m_1407b9780 {
@@ -1941,85 +1808,6 @@ unsigned int BGSTerrainChunk::GetManagerChunkCount(BGSTerrainManager* apManager)
 }
 }   // namespace f4m_1407b9b80
 
-// @f4 0x1407b9c20
-// BGSTerrainChunk::Hide   bgsterrainchunk.cpp:462
-namespace f4m_1407b9c30 {
-struct Obj_1407b9c30 {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-};
-
-extern "C" void BGSTerrainChunk_Hide(Obj_1407b9c30* self)
-{
-    void* p = self->unk08;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        typedef void (*Fn)(void*, bool);
-        reinterpret_cast<Fn>(vt[0x168 / 8])(p, true);
-    }
-    void* q = self->unk10;
-    if (q != nullptr) {
-        void** vt = *reinterpret_cast<void***>(q);
-        typedef void (*Fn)(void*, bool);
-        reinterpret_cast<Fn>(vt[0x168 / 8])(q, true);
-    }
-}
-}   // namespace f4m_1407b9c30
-
-// @f4 0x1407b9c70
-// BGSTerrainChunk::Show   bgsterrainchunk.cpp:468
-namespace f4m_1407b9c80 {
-struct Obj_1407b9c80 {
-    void* vtable;
-};
-
-struct Self_1407b9c80 {
-    uint64_t unk00;
-    Obj_1407b9c80* ptr08;
-    Obj_1407b9c80* ptr10;
-};
-
-extern "C" void BGSTerrainChunk_Show(Self_1407b9c80* self)
-{
-    Obj_1407b9c80* a = self->ptr08;
-    if (a != nullptr) {
-        void** vt = *reinterpret_cast<void***>(a);
-        typedef void (*Fn)(Obj_1407b9c80*, uint32_t);
-        Fn fn = reinterpret_cast<Fn>(vt[0x168 / 8]);
-        fn(a, 0);
-    }
-    Obj_1407b9c80* b = self->ptr10;
-    if (b != nullptr) {
-        void** vt = *reinterpret_cast<void***>(b);
-        typedef void (*Fn)(Obj_1407b9c80*, uint32_t);
-        Fn fn = reinterpret_cast<Fn>(vt[0x168 / 8]);
-        fn(b, 0);
-    }
-}
-}   // namespace f4m_1407b9c80
-
-// @f4 0x1407b9cc0
-// BGSTerrainChunk::AllocateStaticData   bgsterrainchunk.cpp:147
-namespace f4m_1407b9cd0 {
-extern void* DAT_145a40030;
-extern void* DAT_145a40038;
-
-void* BGSTerrainUtils_GetLandNoiseTextureFileName();
-void* BGSTerrainUtils_GetLandDetailNormalTextureFileName();
-void BSTextureDB_Request(void*, void*, bool, int, int, int, uint8_t, uint8_t, bool);
-
-void BGSTerrainChunk_AllocateStaticData()
-{
-    if (DAT_145a40030 == 0) {
-        BSTextureDB_Request(BGSTerrainUtils_GetLandNoiseTextureFileName(), &DAT_145a40030, true, 0, 0, 0, 0, 0, true);
-    }
-    if (DAT_145a40038 == 0) {
-        BSTextureDB_Request(BGSTerrainUtils_GetLandDetailNormalTextureFileName(), &DAT_145a40038, true, 0, 0, 0, 0, 0, true);
-    }
-}
-}   // namespace f4m_1407b9cd0
-
 // @f4 0x1407b9d50
 // BGSTerrainChunk::DeallocateStaticData   bgsterrainchunk.cpp:168
 namespace f4m_1407b9d60 {
@@ -2104,138 +1892,6 @@ void BGSTerrainChunk::DeallocateStaticData(bool abShutdown)
     }
 }
 }   // namespace f4m_1407b9d60
-
-// @f4 0x1407ba290
-// <lambda_b4b86094c34ffc7ea85f02a89f4a662f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407ba2a0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_b4b86094_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407ba2a0
-
-// @f4 0x1407ba310
-// <lambda_32e8b5a099af30ebaf62d7e6c580cc57>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407ba320 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_32e8b5a0_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407ba320
-
-// @f4 0x1407ba3a0
-// <lambda_be9071b3c0b5e0e467447c252e883f35>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407ba3b0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1407ba3b0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1407ba3b0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1407ba3b0* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry1407ba3b0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_be9071b3_op_call(void* context, Entry1407ba3b0** item)
-{
-    EntryManager1407ba3b0* manager = DAT_1438ccfd0;
-    Entry1407ba3b0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1407ba3b0
-
-// @f4 0x1407ba3f0
-// <lambda_be9071b3c0b5e0e467447c252e883f35>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407ba400 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_be9071b3(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407ba400
-
-// @f4 0x1407ba470
-// <lambda_6b1579d79c33051e68349f59b65e9e94>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407ba480 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_6b1579d7_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407ba480
-
-// @f4 0x1407ba490
-// <lambda_6b1579d79c33051e68349f59b65e9e94>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407ba4a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_6b1579d7(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407ba4a0
 
 // @f4 0x1407ba5b0
 // <lambda_b783657248920ec34e6d703dcd3e0bcc>::operator()   bsresourceentrydb.h:1160
@@ -4339,73 +3995,6 @@ int BGSBtrDB_AttachWaterFunctor_op_call(AttachWaterFunctor* apThis, void* __form
 }
 }   // namespace f4m_1407bd010
 
-// @f4 0x1407bd180
-// BGSBtrDB::OutputModelInfoFunctor::operator()   bgsterrainchunk.cpp:735
-namespace f4m_1407bd190 {
-inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
-
-int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-
-extern const char DAT_142d01958[];
-
-struct Node_1407bd190
-{
-    virtual void Dummy00();
-    virtual void Release();             // slot 1
-    uint32_t refCount;                      // 0x08
-    char pad0c[4];
-    char name[0x5c];                    // 0x10
-    float value;                        // 0x6c
-};
-
-struct Inner_1407bd190
-{
-    char pad00[0x18];
-    Node_1407bd190* node;               // 0x18
-};
-
-struct Outer_1407bd190
-{
-    char pad00[0x20];
-    Inner_1407bd190* inner;             // 0x20
-};
-
-struct Sink_1407bd190
-{
-    char pad00[0x20];
-};
-
-const char* BSFixedString_QString(const void* name);
-void NiBinaryStream_PutS(void* target, void* text);
-
-
-struct Logger2_1407bd190
-{
-    void* target;                       // 0x00
-    char text[0x184];                   // 0x08
-    uint32_t threshold;                 // 0x18c
-
-    int BGSBtrDB_OutputModelInfoFunctor_op_call(void* unused, Outer_1407bd190** pOuter);
-};
-
-int Logger2_1407bd190::BGSBtrDB_OutputModelInfoFunctor_op_call(void* unused, Outer_1407bd190** pOuter)
-{
-    Node_1407bd190* node = (*pOuter)->inner->node;
-    if (node)
-        _InterlockedIncrement((long*)&node->refCount);
-    if ((uint32_t)node->refCount > threshold)
-    {
-        const char* name = BSFixedString_QString(node->name);
-        FormatTextBuffer(text, 0x184, DAT_142d01958, node->refCount, name ? name : "unnamed node", (double)node->value);
-        if (target)
-            NiBinaryStream_PutS(target, text);
-    }
-    if (AtomicDecrement((long*)&node->refCount) == 0)
-        node->Release();
-    return 1;
-}
-}   // namespace f4m_1407bd190
-
 // @f4 0x1407bd240
 // BGSBtrDB::`anonymous namespace'::UpdateMultiBoundVisibilityFunctor::operator()   bgsterrainchunk.cpp:192
 namespace f4m_1407bd250 {
@@ -4481,35 +4070,6 @@ uint32_t BGSBtrDB_UpdateMultiBoundVisibilityFunctor_op_call(GeometryRefreshCaptu
     return 1;
 }
 }   // namespace f4m_1407bd250
-
-// @f4 0x1407bd3b0
-// BGSTerrainChunk::`scalar deleting destructor'
-namespace f4m_1407bd3c0 {
-// Deleting destructor: runs the destructor, then returns the block to the heap when bit 0 of the flags is set.
-class HeapManager;
-extern HeapManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
-
-struct Object
-{
-    void BGSTerrainChunk_dtor();
-    Object* BGSTerrainChunk_scalar_deleting_destructor(uint32_t flags);
-};
-
-Object* Object::BGSTerrainChunk_scalar_deleting_destructor(uint32_t flags)
-{
-    BGSTerrainChunk_dtor();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1407bd3c0
 
 // @f4 0x1407bd4b0
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs>,BSResource::EntryDB<BGSB   bsresourcestreamer.h:365
@@ -5331,18 +4891,6 @@ void init_DetailNormalTextureHandle()
     atexit_f(destroy_DetailNormalTextureHandle);
 }
 }   // namespace f4m_142a67320
-
-// @f4 0x142a67320
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a67330 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a67330
 
 // @f4 0x142a67330
 // `anonymous namespace'::`dynamic initializer for 'NoiseTextureHandle''   bgsterrainchunk.cpp:42

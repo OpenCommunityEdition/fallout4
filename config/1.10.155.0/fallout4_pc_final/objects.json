@@ -1435,7 +1435,7 @@
         }
     },
     "BSAnimation": {
-        "cflags": "original_havok_common_2",
+        "cflags": "original_havok_common",
         "part_cflags": "game",
         "progress_category": "BSAnimation",
         "objects": {

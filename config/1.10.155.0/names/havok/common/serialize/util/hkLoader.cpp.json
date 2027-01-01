@@ -15,19 +15,13 @@
 "?hkIstream_isOk@f4m_141748940@@YAPEAUObject@1@PEAX0@Z": "?isOk@hkIstream@@QEBA?AVhkBool@@XZ",
 "?hkLoader_load@f4m_1417487e0@@YAXPEAUSelfObject_1417487e0@1@PEAX@Z": "?load@hkLoader@@UEAAPEAVhkRootLevelContainer@@PEBD@Z",
 "?hkLoader_load_2@f4m_141748820@@YAXPEAUHandler_141748820@1@PEAX@Z": "?load@hkLoader@@UEAAPEAVhkRootLevelContainer@@PEAVhkStreamReader@@@Z",
-"?hkLoader_load_3@f4m_141748860@@YAXPEAUObject@1@PEAX1@Z": "?load@hkLoader@@UEAAPEAVhkRootLevelContainer@@PEBDPEAVhkTypeInfoRegistry@@@Z",
-"?hkLoader_load_4@f4m_141748880@@YAXPEAUObject@1@PEAX1@Z": "?load@hkLoader@@UEAAPEAVhkRootLevelContainer@@PEAVhkStreamReader@@PEAVhkTypeInfoRegistry@@@Z",
 "?hkLoader_load_5@f4m_1417488a0@@YAPEAXPEAUTarget_1417488a0@1@PEAX1@Z": "?load@hkLoader@@UEAAPEAXPEBDAEBVhkClass@@@Z",
 "?hkLoader_load_6@f4m_1417488f0@@YAPEAXPEAUCaller_1417488f0@1@PEAX1@Z": "?load@hkLoader@@UEAAPEAXPEAVhkStreamReader@@AEBVhkClass@@@Z",
 "?hkLoader_load_7@f4m_141748940@@YAPEAXPEAUObject2@1@PEAX11@Z": "?load@hkLoader@@UEAAPEAXPEBDAEBVhkClass@@PEAVhkTypeInfoRegistry@@@Z",
-"?hkRootLevelContainerClass@f4m_141748860@@3PAEA": "?hkRootLevelContainerClass@@3VhkClass@@B",
-"?hkRootLevelContainerClass@f4m_141748880@@3PAEA": "?hkRootLevelContainerClass@@3VhkClass@@B",
-"?hkSerializeUtil_ErrorDetails_ctor@f4m_141748ad0@@YAPEAXPEAUObject@1@@Z": "??0ErrorDetails@hkSerializeUtil@@QEAA@XZ",
 "?hkSingleton_s_instance@f4m_1417487e0@@3PEAUGlobalObject_1417487e0@1@EA": "?s_instance@?$hkSingleton@VhkBuiltinTypeRegistry@@@@2PEAVhkBuiltinTypeRegistry@@EA",
 "?hkSingleton_s_instance@f4m_141748820@@3PEAUService_141748820@1@EA": "?s_instance@?$hkSingleton@VhkBuiltinTypeRegistry@@@@2PEAVhkBuiltinTypeRegistry@@EA",
 "?hkSingleton_s_instance@f4m_1417488a0@@3PEAUGlobalObject_1417487e0@1@EA": "?s_instance@?$hkSingleton@VhkBuiltinTypeRegistry@@@@2PEAVhkBuiltinTypeRegistry@@EA",
 "?hkSingleton_s_instance@f4m_1417488f0@@3PEAUService_1417488f0@1@EA": "?s_instance@?$hkSingleton@VhkBuiltinTypeRegistry@@@@2PEAVhkBuiltinTypeRegistry@@EA",
-"?hkStringPtr_ctor@f4m_141748ad0@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@XZ",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

@@ -174,23 +174,6 @@ void hkaSkeletonMapperUtils::scaleMapping(hkaSkeletonMapper& mapper, hkReal scal
 }
 }   // namespace f4m_1419a88a0
 
-// @f4 0x1419a8920
-// hkaSkeletonMapperUtils::computeMappingTransform   hkaskeletonmapperutils.cpp:1116
-namespace f4m_1419a8930 {
-class hkQsTransformf { public: uint64_t data[6]; };
-class hkaSkeletonMapperData { public: enum MappingType { HK_RAGDOLL_MAPPING, HK_RETARGETING_MAPPING }; };
-class hkaSkeletonMapperUtils {
-private:
-    static void computeMappingTransform(hkaSkeletonMapperData::MappingType mappingType, const hkQsTransformf& a, const hkQsTransformf& b, hkQsTransformf& out, float w1, float w2);
-    static void computeMappingTransform(hkaSkeletonMapperData::MappingType mappingType, const hkQsTransformf* poseA, short boneA, const hkQsTransformf* poseB, short boneB, hkQsTransformf& out, float w1, float w2);
-};
-
-// src: PC_PDB_2019 0x1419a8930
-void hkaSkeletonMapperUtils::computeMappingTransform(hkaSkeletonMapperData::MappingType mappingType, const hkQsTransformf* poseA, short boneA, const hkQsTransformf* poseB, short boneB, hkQsTransformf& out, float w1, float w2) {
-    computeMappingTransform(mappingType, poseA[boneA], poseB[boneB], out, w1, w2);
-}
-}   // namespace f4m_1419a8930
-
 // @f4 0x1419a9270
 // hkaSkeletonMapperUtils::computeChainLengthAndPosition   hkaskeletonmapperutils.cpp:1255
 #pragma push_macro("g_vectorfConstants")

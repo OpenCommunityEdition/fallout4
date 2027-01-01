@@ -3,41 +3,6 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e13f00
-// hknpCompressedMeshShape::calcAabb   hknpcompressedmeshshape.cpp:70
-namespace f4m_141e13f10 {
-class hkTransformf;
-class hkAabb;
-
-namespace hkAabbUtil
-{
-    void calcAabb(const hkTransformf& transform, const hkAabb& aabbIn, hkAabb& aabbOut);
-}
-
-class hknpCompressedMeshShape
-{
-public:
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-
-protected:
-    const hkAabb& getAabb() const;
-};
-
-// src: PC_PDB_2019 0x141e13f10
-void hknpCompressedMeshShape::calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const
-{
-    hkAabbUtil::calcAabb(transform, getAabb(), aabbOut);
-}
-}   // namespace f4m_141e13f10
-
-// @f4 0x141e13f40
-// hknpCompressedMeshShape::calcSize   hknpcompressedmeshshape.cpp:65
-namespace f4m_141e13f50 {
-class hknpCompressedMeshShape { public: virtual int calcSize() const; };
-// src: PC_PDB_2019 0x141e13f50
-int hknpCompressedMeshShape::calcSize() const { return 160; }
-}   // namespace f4m_141e13f50
-
 // @f4 0x141e13fa0
 // hknpCompressedMeshShape::`scalar deleting destructor'
 namespace f4m_141e13fb0 {

@@ -4,6 +4,7 @@ namespace Scaleform { class __declspec(dllexport) File; }
 namespace Scaleform { class __declspec(dllexport) MemoryFile; }
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstintrusiverbtree.h"
 #include "bscore/bstlocklessqueue.h"

@@ -130,38 +130,6 @@ void BSPortalGraphEntry_dtor(Object* apArg1)
 }
 }   // namespace f4m_141cbbd80
 
-// @f4 0x141cbbe60
-// BSPortalGraphEntry::SetRoomRoot   bsportalgraph.cpp:178
-namespace f4m_141cbbe70 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x30.  src: reasoned name
-struct Holder {
-    char unknown000[0x30];
-    RefObject* object;
-
-    void BSPortalGraphEntry_SetRoomRoot(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::BSPortalGraphEntry_SetRoomRoot(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_141cbbe70
-
 // @f4 0x141cbbea0
 // BSPortalGraphEntry::ResetRoomAccumList   bsportalgraph.cpp:184
 namespace f4m_141cbbeb0 {
@@ -393,32 +361,6 @@ void BSPortalGraphEntry_ClearVisibility(BSPortalGraphEntry* entry)
     }
 }
 }   // namespace f4m_141cbbfd0
-
-// @f4 0x141cbc070
-// BSPortalGraphEntry::SetPortalGraph   bsportalgraph.cpp:170
-namespace f4m_141cbc080 {
-class DispatchInterface141cbc080_21 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void BSPortalGraphEntry_SetPortalGraph(uint64_t arg1, uint64_t arg2)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (value2 == 0) {
-        return;
-    }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue4 != 0) {
-        return;
-    }
-    reinterpret_cast<DispatchInterface141cbc080_21*>(value2)->Invoke();
-    return;
-}
-}   // namespace f4m_141cbc080
 
 // @f4 0x141cbc1e0
 // BSPortalGraphEntry::AddVisibilityToMap   bsportalgraph.cpp:98
@@ -1291,45 +1233,6 @@ ChildObject* ChildTable::BSPortalGraph_GetAlwaysRenderAt(uint32_t index)
 }
 }   // namespace f4m_141cbcd30
 
-// @f4 0x141cbcd40
-// BSPortalGraph::GetAlwaysRenderArrayCount   bsportalgraph.cpp:357
-namespace f4m_141cbcd50 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-};
-int BSPortalGraph_GetAlwaysRenderArrayCount(const UnknownRecord* record)
-{
-    return record->unk68;
-}
-}   // namespace f4m_141cbcd50
-
 // @f4 0x141cbcd50
 // BSPortalGraph::GetAlwaysRenderObjectByName   bsportalgraph.cpp:363
 namespace f4m_141cbcd60 {
@@ -1652,28 +1555,6 @@ void BSPortalGraph_RemoveUnboundNode(Object* object, void* value)
 }
 }   // namespace f4m_141cbd1b0
 
-// @f4 0x141cbd200
-// BSPortalGraph::IsCompatibleEntry   bsportalgraph.cpp:532
-namespace f4m_141cbd210 {
-struct Item_141cbd210 {
-    char unk00[0xc0];
-    int stamp;  // c0
-};
-
-struct Ref_141cbd210 {
-    char unk000[0x10];
-    Item_141cbd210* item;  // 10
-    char unk018[0x128];
-    int stamp;             // 140
-};
-
-// src: reasoned; true when the reference still points at the item with the same stamp. Name unknown.
-bool BSPortalGraph_IsCompatibleEntry(const Item_141cbd210* item, const Ref_141cbd210* ref)
-{
-    return item == ref->item && item->stamp == ref->stamp;
-}
-}   // namespace f4m_141cbd210
-
 // @f4 0x141cbd220
 // BSPortalGraph::AttachSafeQAlwaysRenderChild   bsportalgraph.cpp:392
 namespace f4m_141cbd230 {
@@ -1852,18 +1733,6 @@ void BSTScatterTableBase_KillTable_2(Owner* self, void*, bool clearEntries)
 }
 }   // namespace f4m_141cbdaf0
 
-// @f4 0x141cbe180
-// DoClearVisibilityMap::operator()   bsportalgraph.cpp:139
-namespace f4m_141cbe190 {
-void BSCompoundFrustum_Free(void*);
-
-uint32_t DoClearVisibilityMap_op_call(void*, void*, void* object)
-{
-    BSCompoundFrustum_Free(object);
-    return 1;
-}
-}   // namespace f4m_141cbe190
-
 // @f4 0x141cbe260
 // BSPortalGraph::`scalar deleting destructor'
 namespace f4m_141cbe270 {
@@ -1911,28 +1780,6 @@ void* BSPortalGraphEntry_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141cbe2d0
-
-// @f4 0x141cbe7f0
-// BSPortalGraphEntry::QRoomAccumList   bsportalgraph.h:85
-namespace f4m_141cbe800 {
-// lea rax, [rcx + 0x18]. // src: reasoned name
-
-void* BSPortalGraphEntry_QRoomAccumList(void* self)
-{
-    return (char*)self + 0x18;
-}
-}   // namespace f4m_141cbe800
-
-// @f4 0x141cbe830
-// BSPortalGraphEntry::QWorldID   bsportalgraph.h:154
-namespace f4m_141cbe840 {
-struct Obj {
-    char m_pad[0x140];
-    int m_value;
-};
-
-int BSPortalGraphEntry_QWorldID(Obj* self) { return self->m_value; }
-}   // namespace f4m_141cbe840
 
 // @f4 0x142af47c0
 // `anonymous namespace'::`dynamic initializer for 'VisMapLock''   bsportalgraph.cpp:89

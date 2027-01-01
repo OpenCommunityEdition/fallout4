@@ -3,4 +3,9 @@
 
 BGSDamageType::~BGSDamageType() {}
 
+void BGSDamageType::InitializeData() {
+    kData.pResistance = 0;
+    kData.pSpell = 0;
+}
+
 OLD_Data::OLD_Data() : eResistance(0), pSpell(0) {}

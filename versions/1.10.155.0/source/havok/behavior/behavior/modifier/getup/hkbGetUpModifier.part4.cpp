@@ -75,32 +75,6 @@ hkbGetUpModifier::hkbGetUpModifier(const hkbGetUpModifier& mod)
 }
 }   // namespace f4m_141ede260
 
-// @f4 0x141ede2c0
-// hkbGetUpModifier::activate   hkbgetupmodifier.cpp:65
-namespace f4m_141ede2d0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkbContext;
-
-class hkbGetUpModifier
-{
-public:
-    virtual void activate(const hkbContext& context);
-
-    uint8_t unknown008[0x78];
-    float unknown080;
-    float unknown084;
-    uint8_t unknown088;
-};
-
-void hkbGetUpModifier_activate(hkbGetUpModifier* object, const hkbContext& context)
-{
-    object->unknown088 = 1;
-    object->unknown080 = 0.0f;
-    object->unknown084 = 0.0f;
-}
-}   // namespace f4m_141ede2d0
-
 // @f4 0x141ede2e0
 // hkbGetUpModifier::update   hkbgetupmodifier.cpp:205
 namespace f4m_141ede2f0 {

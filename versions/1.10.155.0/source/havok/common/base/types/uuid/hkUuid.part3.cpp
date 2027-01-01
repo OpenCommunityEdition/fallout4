@@ -8,62 +8,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x141ef6e80
-// hkUuid::hkUuid   hkuuid.cpp:111
-namespace f4m_141ef6e90 {
-// src: PC_PDB_2019 0x141ef6e90 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-struct unsigned_int_16B
-{
-    unsigned_int_16B(uint32_t aunk00, uint32_t aunk04, uint32_t aunk08, uint32_t aunk0C) : unk00(aunk00), unk04(aunk04), unk08(aunk08), unk0C(aunk0C) {}
-
-    uint32_t unk00;   // 00
-    uint32_t unk04;   // 04
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-class hkUuid
-{
-public:
-    hkUuid(unsigned int, unsigned int, unsigned int, unsigned int);
-
-    unsigned_int_16B m_data;   // 00 unsigned int[16B]
-};
-
-hkUuid::hkUuid(unsigned int d0, unsigned int d1, unsigned int d2, unsigned int d3)
-    : m_data((uint32_t)d0, (uint32_t)d1, (uint32_t)d2, (uint32_t)d3)
-{
-}
-}   // namespace f4m_141ef6e90
-
-// @f4 0x141ef6ea0
-// hkUuid::hkUuid   hkuuid.cpp:120
-namespace f4m_141ef6eb0 {
-// src: PC_PDB_2019 0x141ef6eb0
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
-class hkUuid {
-public:
-    hkUuid(class hkFinishLoadedObjectFlag);
-};
-
-hkUuid::hkUuid(class hkFinishLoadedObjectFlag)
-{
-}
-}   // namespace f4m_141ef6eb0
-
-// @f4 0x141ef6eb0
-// hkUuid::getNil   hkuuid.cpp:63
-namespace f4m_141ef6ec0 {
-extern unsigned char s_nilUuid_f[];
-
-void* hkUuid_getNil()
-{
-    return s_nilUuid_f;
-}
-}   // namespace f4m_141ef6ec0
-
 // @f4 0x141ef6ec0
 // hkUuid::isValidUuidString   hkuuid.cpp:70
 namespace f4m_141ef6ed0 {

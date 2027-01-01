@@ -5,39 +5,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9ae0
-// hkcdPlanarSolid::staticClass   hkcdplanarsolidreflection.cpp:219
-namespace f4m_141de9af0 {
-extern unsigned char hkcdPlanarSolidClass_f[];
-
-void* hkcdPlanarSolid_staticClass()
-{
-    return hkcdPlanarSolidClass_f;
-}
-}   // namespace f4m_141de9af0
-
-// @f4 0x141de9af0
-// hkcdPlanarSolid::NodeStorage::staticClass   hkcdplanarsolidreflection.cpp:84
-namespace f4m_141de9b00 {
-extern unsigned char hkcdPlanarSolidNodeStorageClass_f[];
-
-void* hkcdPlanarSolid_NodeStorage_staticClass()
-{
-    return hkcdPlanarSolidNodeStorageClass_f;
-}
-}   // namespace f4m_141de9b00
-
-// @f4 0x141de9b00
-// hkcdPlanarSolid::Node::staticClass   hkcdplanarsolidreflection.cpp:162
-namespace f4m_141de9b10 {
-extern unsigned char hkcdPlanarSolidNodeClass_f[];
-
-void* hkcdPlanarSolid_Node_staticClass()
-{
-    return hkcdPlanarSolidNodeClass_f;
-}
-}   // namespace f4m_141de9b10
-
 // @f4 0x141de9b10
 // finishLoadedObjecthkcdPlanarSolidNodeStorage   hkcdplanarsolidreflection.cpp:91
 namespace f4m_141de9b20 {

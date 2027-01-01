@@ -1817,47 +1817,6 @@ extern "C" void CombatPathingGoalPolicyDistract_LoadGame(Object_14111cb10* self,
 }
 }   // namespace f4m_14111cb10
 
-// @f4 0x14111d490
-// <lambda_046cf4b8d48cea5112bb0ba0d08b3ace>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14111d4a0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_046cf4b8_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14111d4a0
-
-// @f4 0x14111d5a0
-// <lambda_8786da4666d2cce7fc6c368ed03a3a5a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14111d5b0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8786da46_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14111d5b0
-
-// @f4 0x14111d5c0
-// <lambda_8786da4666d2cce7fc6c368ed03a3a5a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14111d5d0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_8786da46(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14111d5d0
-
 // @f4 0x14111d6d0
 // <lambda_600aafb83368a0bdf5bae2906e982b0d>::operator()   combatsharedpath.inl:260
 namespace f4m_14111d6e0 {
@@ -3039,33 +2998,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatFlankingSearchData
     return object;
 }
 }   // namespace f4m_1411263f0
-
-// @f4 0x141128d10
-// CombatFlankingSearchData::`scalar deleting destructor'
-namespace f4m_141128d20 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatFlankingSearchData;
-
-void CombatObjectBase_dtor(CombatFlankingSearchData* object);  // CombatFlankingSearchData's destructor
-
-// src: RTTI (slot 0 of CombatFlankingSearchData's vtable, .?AVCombatFlankingSearchData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CombatFlankingSearchData* object, unsigned int flags)
-{
-    CombatObjectBase_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141128d20
 
 // @f4 0x14112c400
 // BSTDerivedCreator<CombatFlankingSearchData,CombatObjectBase>::Create   bstcreatefactory.h:110
@@ -8199,18 +8131,6 @@ extern "C" void CombatPathingSearchPolicyDistract_Setup(Cls_1411397c0* self, voi
 }
 }   // namespace f4m_1411397c0
 
-// @f4 0x142abd650
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142abd660 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142abd660
-
 // @f4 0x142abd750
 // `dynamic initializer for 'FlankingMovementTree''   combatbehaviorflankingmovement.cpp:112
 namespace f4m_142abd760 {
@@ -8372,19 +8292,6 @@ void init_autoRegisterCombatPathingGoalPolicyFlankDistant() {
 }
 }   // namespace f4m_142abd8e0
 
-// @f4 0x142abd970
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142abd980 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142abd980
-
 // @f4 0x142abd9f0
 // `dynamic initializer for 'registerCombatFlankingSearchData''   combatbehaviorflankingmovement.cpp:260
 namespace f4m_142abda00 {
@@ -8401,48 +8308,6 @@ int init_registerCombatFlankingSearchData()
     return atexit_f(destroy_registerCombatFlankingSearchData);
 }
 }   // namespace f4m_142abda00
-
-// @f4 0x142abda10
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142abda20 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad9354;
-extern float DAT_145ad9358;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad9354 = fBS2HkScaleSC_f;
-	DAT_145ad9358 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142abda20
-
-// @f4 0x142abda40
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142abda50 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad9344;
-extern float DAT_145ad9348;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad9344 = fHk2BSScaleSC;
-	DAT_145ad9348 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142abda50
-
-// @f4 0x142bec210
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bec220 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bec220
 
 // @f4 0x142bec220
 // `dynamic atexit destructor for 'FlankingMovementTree''

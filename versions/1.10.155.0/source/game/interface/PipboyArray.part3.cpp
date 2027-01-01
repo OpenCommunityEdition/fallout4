@@ -6,24 +6,6 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x140c04250
-// PipboyArray::GetSize   pipboyarray.cpp:35
-namespace f4m_140c04260 {
-struct ObjectWithValue28 {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
-  uint32_t value28;
-};
-
-// src: reasoned name: reads the 32-bit value at offset 0x28.
-uint32_t ReadValue28(const ObjectWithValue28 *object) {
-  return object->value28;
-}
-}   // namespace f4m_140c04260
-
 // @f4 0x140c04260
 // PipboyArray::RemoveElement   pipboyarray.cpp:73
 namespace f4m_140c04270 {
@@ -981,30 +963,3 @@ void PipboyArray::RecordRemovedElement(unsigned id)
     SetDirty();
 }
 }   // namespace f4m_140c04b40
-
-// @f4 0x140c04d40
-// PipboyArray::`scalar deleting destructor'
-namespace f4m_140c04d50 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class PipboyArray;
-
-void PipboyArray_dtor(PipboyArray* object);  // PipboyArray's destructor
-
-// src: RTTI (slot 0 of PipboyArray's vtable, .?AVPipboyArray@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PipboyArray* object, unsigned int flags)
-{
-    PipboyArray_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c04d50

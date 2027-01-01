@@ -117,25 +117,6 @@ void* AllocAndConstruct_141f670a0(void* arg) {
 }
 }   // namespace f4m_141f670a0
 
-// @f4 0x141f670e0
-// BSEventOnDeactivateModifier::isValid   bseventondeactivatemodifier.cpp:72
-namespace f4m_141f670f0 {
-class BSEventOnDeactivateModifier;
-
-void hkStringPtr_op_assign(void* report, const char* message);
-
-// src: RTTI (slot 13 of BSEventOnDeactivateModifier's vtable); the function's name is not known. Validates the
-// modifier: reports a missing event (+0x58 is -1) and answers whether it has one.
-bool BSEventOnDeactivateModifier_isValid(BSEventOnDeactivateModifier* object, void* unused, void* report)
-{
-    const int* event = reinterpret_cast<const int*>(reinterpret_cast<char*>(object) + 0x58);
-    if (*event == -1) {
-        hkStringPtr_op_assign(report, "Event On Deactivate Modifier needs event set.");
-    }
-    return *event != -1;
-}
-}   // namespace f4m_141f670f0
-
 // @f4 0x141f671e0
 // BSEventOnDeactivateModifier::~BSEventOnDeactivateModifier
 namespace f4m_141f671f0 {

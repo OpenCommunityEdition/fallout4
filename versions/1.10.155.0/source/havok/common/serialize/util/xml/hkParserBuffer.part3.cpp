@@ -78,21 +78,6 @@ void* hkParserBuffer_dtor(Object* apArg1)
 }
 }   // namespace f4m_1419419e0
 
-// @f4 0x141941a80
-// hkParserBuffer::match   hkparserbuffer.cpp:155
-namespace f4m_141941a90 {
-uint32_t hkString_strLen(void* arg);
-
-void hkParserBuffer_match(void* self, void* data, void* context, uint32_t value);
-
-void* hkParserBuffer_match_2(void* self, void* data, void* context)
-{
-    uint32_t value = hkString_strLen(context);
-    hkParserBuffer_match(self, data, context, value);
-    return data;
-}
-}   // namespace f4m_141941a90
-
 // @f4 0x141941ad0
 // hkParserBuffer::matchAndConsume   hkparserbuffer.cpp:160
 namespace f4m_141941ae0 {

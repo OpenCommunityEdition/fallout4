@@ -29,5 +29,6 @@ struct __declspec(dllexport) hkpStiffSpringConstraintAtom;
 struct __declspec(dllexport) hkpTwistLimitConstraintAtom;
 struct __declspec(dllexport) hkpWheelFrictionConstraintAtom;
 
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 

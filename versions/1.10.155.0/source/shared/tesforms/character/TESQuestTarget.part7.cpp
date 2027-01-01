@@ -579,37 +579,6 @@ void TESQuestTarget::UpdateTargetRef(TESObjectREFR* apUpdateRef)
 }
 }   // namespace f4m_1405fb3c0
 
-// @f4 0x1405fbb60
-// `anonymous namespace'::ProcessActiveTargetHelper   tesquesttarget.cpp:276
-namespace f4m_1405fbb70 {
-void CheckForDeferredBuildResults(void* object, uint8_t flag, uint8_t first, uint8_t second);
-void DeferredBuildPathToTarget_f(void* object, uint8_t first, uint8_t second);
-
-struct ObjectState_1405fbb70
-{
-    char unk00[0x58];    
-    void* unk58;         
-    uint8_t unk60;       
-};
-
-void ProcessActiveTargetHelper_f(ObjectState_1405fbb70* object, uint8_t flag, uint8_t first, uint8_t second)
-{
-    if (!object)
-        return;
-
-    CheckForDeferredBuildResults(object, flag, first, second);
-
-    if (!flag && object->unk60 == flag)
-        return;
-
-    if (object->unk58 != 0)
-        return;
-
-    object->unk60 = 0;
-    DeferredBuildPathToTarget_f(object, first, second);
-}
-}   // namespace f4m_1405fbb70
-
 // @f4 0x1405fbfa0
 // <lambda_4145e4e0aeebb12719a1ee739466d5da>::operator()   tesquesttarget.cpp:388
 namespace f4m_1405fbfb0 {
@@ -642,51 +611,6 @@ int lambda_4145e4e0_op_call(Self* self, Other* a2)
     return 1;
 }
 }   // namespace f4m_1405fbfb0
-
-// @f4 0x1405fc080
-// <lambda_4dbb7d2d22b56c00768e334dece352ca>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405fc090 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4dbb7d2d_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1405fc090
-
-// @f4 0x1405fc1e0
-// <lambda_ed9cf08c0cfdc914528285df4955f741>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405fc1f0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_ed9cf08c_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1405fc1f0
-
-// @f4 0x1405fc200
-// <lambda_ed9cf08c0cfdc914528285df4955f741>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405fc210 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_ed9cf08c(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1405fc210
 
 // @f4 0x1405fc4b0
 // Find<TESQuestTarget::REF_DATA *,<lambda_626aef6787b3516652b6649afecaae58>,BSTArrayHeapAllocator,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bstarrayalg.h:197
@@ -1007,73 +931,6 @@ Object* TESQuestTarget_REF_DATA_ctor(Object* apThis)
 }
 }   // namespace f4m_1405fc8d0
 
-// @f4 0x1405fcef0
-// BSPathingRequest::SetDestination   bspathingrequest.h:134
-namespace f4m_1405fcf00 {
-struct Object;
-
-struct Member58_Object
-{
-	char data[0x2b];
-};
-
-struct Object
-{
-	char pad00[0x58];
-	Member58_Object k58;
-	unsigned char u83;
-};
-
-unsigned __int64 BSPathingLocation_op_assign(void*);
-
-void BSPathingRequest_SetDestination(Object* apThis)
-{
-	unsigned char v0 = apThis->u83;
-	unsigned __int64 r0 = BSPathingLocation_op_assign(&apThis->k58);
-	unsigned __int64 v1 = r0;
-	apThis->u83 = (unsigned char)v0;
-}
-}   // namespace f4m_1405fcf00
-
-// @f4 0x1405fcf40
-// BSPathingGoal::SetLocation   bspathinggoal.h:129
-namespace f4m_1405fcf50 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x2b];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-	unsigned char u3b;
-};
-
-unsigned __int64 BSPathingLocation_op_assign(void*);
-
-void BSPathingGoal_SetLocation(Object* apThis)
-{
-	unsigned char v0 = apThis->u3b;
-	unsigned __int64 r0 = BSPathingLocation_op_assign(&apThis->k10);
-	unsigned __int64 v1 = r0;
-	apThis->u3b = (unsigned char)v0;
-}
-}   // namespace f4m_1405fcf50
-
-// @f4 0x1429d77d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429d77e0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d77e0
-
 // @f4 0x1429d77e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_1429d77f0 {
@@ -1106,103 +963,6 @@ void* init_MaxKeyValue_6(void) {
     return atexit_f(&destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_1429d7810
-
-// @f4 0x1429d7860
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d7870 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d7870
-
-// @f4 0x1429d7880
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d7890 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d7890
-
-// @f4 0x1429d78a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d78b0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d78b0
-
-// @f4 0x1429d78c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d78d0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d78d0
-
-// @f4 0x1429d78e0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d78f0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db254;
-extern float DAT_1459db258;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db254 = fBS2HkScaleSC_f;
-	DAT_1459db258 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d78f0
-
-// @f4 0x1429d7910
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d7920 {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
-extern float fHk2BSScaleSC;
-extern Point3 vHk2BSScaleSC_f;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    const float component = fHk2BSScaleSC;
-    vHk2BSScaleSC_f.x = component;
-    vHk2BSScaleSC_f.y = component;
-    vHk2BSScaleSC_f.z = component;
-}
-}   // namespace f4m_1429d7920
-
-// @f4 0x142b6f3e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6f3f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_9()
-{
-}
-}   // namespace f4m_142b6f3f0
 
 // @f4 0x142b6f3f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

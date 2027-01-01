@@ -10,46 +10,6 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 
-// @f4 0x140ca07c0
-// DialogueItem::DialogueItem   dialogueitem.cpp:41
-namespace f4m_140ca07d0 {
-// Default constructor of a query object: it initialises the two sub-objects,
-// marks the index invalid and clears the four stored pointers and the trailing
-// small fields.  src: reasoned name
-struct QueryObject
-{
-    void* first;          // 0x00
-    uint32_t count;       // 0x08
-    unsigned char pad0c[4];
-    uint32_t kind;        // 0x10
-    unsigned char pad14[4];
-    void* valueA;         // 0x18
-    void* valueB;         // 0x20
-    void* valueC;         // 0x28
-    void* valueD;         // 0x30
-    int32_t index;        // 0x38
-    uint16_t flags;       // 0x3c
-    uint8_t moreFlags;    // 0x3e
-};
-
-extern "C" void BSTArrayHeapAllocator_ctor(QueryObject* self);
-extern "C" void BSTArrayBase_ctor(uint32_t* kind);
-
-extern "C" void* DialogueItem_ctor(QueryObject* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->kind);
-    self->index = -1;
-    self->valueA = 0;
-    self->valueB = 0;
-    self->valueC = 0;
-    self->valueD = 0;
-    self->flags = 0;
-    self->moreFlags = 0;
-    return self;
-}
-}   // namespace f4m_140ca07d0
-
 // @f4 0x140ca0810
 // DialogueItem::DialogueItem   dialogueitem.cpp:54
 namespace f4m_140ca0820 {
@@ -310,19 +270,6 @@ Record_140ca0ae0* DialogueItem_op_assign(Record_140ca0ae0* self, Record_140ca0ae
 }
 }   // namespace f4m_140ca0ae0
 
-// @f4 0x140ca0b90
-// DialogueItem::FirstResponse   dialogueitem.cpp:140
-namespace f4m_140ca0ba0 {
-struct Iter {
-    void** data; char pad[8]; unsigned int count; char pad2[0x24]; unsigned int index;
-    bool DialogueItem_FirstResponse();
-};
-bool Iter::DialogueItem_FirstResponse() {
-    index = 0;
-    return count != 0 && *data != 0;
-}
-}   // namespace f4m_140ca0ba0
-
 // @f4 0x140ca0bc0
 // DialogueItem::NextResponse   dialogueitem.cpp:151
 namespace f4m_140ca0bd0 {
@@ -342,52 +289,6 @@ bool TryAdvanceIndex_140ca0bd0(void* self)
     return advanced;
 }
 }   // namespace f4m_140ca0bd0
-
-// @f4 0x140ca0bf0
-// DialogueItem::HasNextResponse   dialogueitem.cpp:146
-namespace f4m_140ca0c00 {
-// Reasoned: whether the cursor (0x38) is before the last item (size at 0x10).
-struct FUN_140ca0c00_List
-{
-    bool DialogueItem_HasNextResponse() const;
-
-    uint8_t  unk00[0x10];
-    uint32_t size;   // 0x10
-    uint8_t  unk14[0x24];
-    uint32_t cursor; // 0x38
-};
-
-bool FUN_140ca0c00_List::DialogueItem_HasNextResponse() const
-{
-    if (size && cursor < size - 1)
-        return true;
-    return false;
-}
-}   // namespace f4m_140ca0c00
-
-// @f4 0x140ca0c10
-// DialogueItem::GetCurrentResponse   dialogueitem.cpp:161
-namespace f4m_140ca0c20 {
-// Reasoned: a list with a cursor (data at 0x00, size at 0x10, cursor at 0x38).
-struct FUN_140ca0c20_List
-{
-    void* DialogueItem_GetCurrentResponse() const;
-
-    void**   data;   // 0x00
-    uint64_t unk08;
-    uint32_t size;   // 0x10
-    uint8_t  unk14[0x24];
-    uint32_t cursor; // 0x38
-};
-
-// The item at the cursor, or NULL past the end.
-void* FUN_140ca0c20_List::DialogueItem_GetCurrentResponse() const
-{
-    if (cursor < size)
-        return data[cursor];
-    return NULL;
-}
-}   // namespace f4m_140ca0c20
 
 // @f4 0x140ca0c30
 // DialogueItem::RunResult   dialogueitem.cpp:174
@@ -525,64 +426,6 @@ int DialogueItem_GetDialogueResponseIndex(PointerArray* self, void* target) {
     return found == -1 ? 0 : found;
 }
 }   // namespace f4m_140ca0d90
-
-// @f4 0x140ca0df0
-// DialogueItem::QOnLastResponse   dialogueitem.cpp:205
-namespace f4m_140ca0e00 {
-struct TargetStruct
-{
-    uint8_t unk00[0x10];
-    uint32_t unk10;
-    uint8_t unk14[0x20];
-    uint32_t unk34;
-    uint32_t unk38;
-};
-
-extern "C" bool DialogueItem_QOnLastResponse(TargetStruct* self)
-{
-    uint32_t val = self->unk10;
-    if (val != 0)
-    {
-        if (self->unk38 == (val - 1))
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_140ca0e00
-
-// @f4 0x140ca0e10
-// DialogueItem::QSpeakingFirstResponse   dialogueitem.cpp:167
-namespace f4m_140ca0e20 {
-// src: reasoned name — the only caller uses this object to decide whether an
-// idle/teleport step may run; the layout is its own (non-shared) state block.
-struct PredicateState
-{
-    void** m_ppOwner;          // 0x00
-    uint8_t m_auGap08[8];      // 0x08
-    uint32_t m_uiFlags10;      // 0x10
-    uint8_t m_auGap14[0x24];   // 0x14
-    uint32_t m_uiFlags38;      // 0x38
-};
-
-bool DialogueItem_QSpeakingFirstResponse(PredicateState* self)
-{
-    return self->m_uiFlags10 != 0
-        && self->m_uiFlags38 == 0
-        && *self->m_ppOwner != 0;
-}
-}   // namespace f4m_140ca0e20
-
-// @f4 0x140ca0e40
-// DialogueItem::LogDialogueItem   dialogueitem.cpp:241
-namespace f4m_140ca0e50 {
-// Does nothing (an empty override or callback).
-void DialogueItem_LogDialogueItem()
-{
-}
-}   // namespace f4m_140ca0e50
 
 // @f4 0x140ca0e50
 // DialogueItem::SaveGame   dialogueitem.cpp:265
@@ -818,62 +661,6 @@ void DialogueItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&bEndResponse, sizeof(bool), sizeof(bool));
 }
 }   // namespace f4m_140ca0f70
-
-// @f4 0x140ca1250
-// <lambda_73dfd410a1e9a33f6e12e2c64244a63a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ca1260 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_73dfd410_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140ca1260
-
-// @f4 0x140ca13b0
-// <lambda_9d48eea35890707381ec9abebd0fa9ec>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ca13c0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_9d48eea3_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140ca13c0
-
-// @f4 0x140ca13d0
-// <lambda_9d48eea35890707381ec9abebd0fa9ec>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ca13e0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_9d48eea3(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140ca13e0
 
 // @f4 0x142a9a810
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

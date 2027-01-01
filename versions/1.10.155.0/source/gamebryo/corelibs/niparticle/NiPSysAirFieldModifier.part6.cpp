@@ -67,32 +67,6 @@ NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiClo
 }
 }   // namespace f4m_141c68230
 
-// @f4 0x141c682f0
-// NiPSysAirFieldModifier::CopyMembers   nipsysairfieldmodifier.cpp:314
-namespace f4m_141c68300 {
-struct Object;
-
-struct Member60_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x60];
-	Member60_Object k60;
-};
-
-void NiPSysFieldModifier_CopyMembers();
-void NiPSysAirFieldModifier_SetDirection(unsigned __int64, void*);
-
-void NiPSysAirFieldModifier_CopyMembers(Object* apThis, unsigned __int64 auiArg1)
-{
-	NiPSysFieldModifier_CopyMembers();
-	NiPSysAirFieldModifier_SetDirection(auiArg1, &apThis->k60);
-}
-}   // namespace f4m_141c68300
-
 // @f4 0x141c68330
 // NiPSysAirFieldModifier::LoadBinary   nipsysairfieldmodifier.cpp:351
 namespace f4m_141c68340 {
@@ -238,52 +212,6 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t argument1,int64_t argument2)
 
 }
 }   // namespace f4m_141c68490
-
-// @f4 0x141c68600
-// NiPSysAirFieldModifier::CreateObject   nipsysairfieldmodifier.cpp:348
-namespace f4m_141c68610 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* NiPSysAirFieldModifier_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-
-struct AutoTag_141c68610 {
-    uint32_t prev;
-
-    AutoTag_141c68610(uint32_t v)
-    {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-
-    ~AutoTag_141c68610()
-    {
-        etMemContextS = prev;
-    }
-};
-
-static inline void* GetMemMgr_141c68610()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and constructs a 0x88-byte object under TLS tag 0x3e.
-// src: reasoned name
-void* AllocWithTag_141c68610()
-{
-    AutoTag_141c68610 guard(0x3e);
-    void* obj = MemoryManager_Allocate(GetMemMgr_141c68610(), 0x88, 0, false);
-    if (obj) {
-        return NiPSysAirFieldModifier_ctor(obj);
-    }
-    return 0;
-}
-}   // namespace f4m_141c68610
 
 // @f4 0x141c68f70
 // NiPSysAirFieldModifier::ProcessClone   nipsysairfieldmodifier.cpp:321

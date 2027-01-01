@@ -7,24 +7,6 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x140150950
-// TESFileArray::GetFileArrayByIndex   tesfilecontainer.cpp:94
-namespace f4m_140150960 {
-extern uint32_t DAT_1458d36b0;
-extern uint64_t DAT_1458d36a0;
-
-uint64_t TESFileArray_GetFileArrayByIndex(uint64_t arg1)
-{
-    const uint32_t value1 = DAT_1458d36b0;
-    if (!(static_cast<uint32_t>(static_cast<uint8_t>(arg1)) >= value1)) {
-        const uint64_t value2 = DAT_1458d36a0;
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))) * 8));
-        return value3;
-    }
-    return static_cast<uint64_t>(0);
-}
-}   // namespace f4m_140150960
-
 // @f4 0x140150980
 // TESFileArray::GetIndexOf   tesfilecontainer.cpp:102
 namespace f4m_140150990 {

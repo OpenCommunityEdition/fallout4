@@ -3,20 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 
-// @f4 0x141a612f0
-// hkaAnimation::getNumDataChunks   hkaanimation.cpp:136
-namespace f4m_141a61300 {
-struct Obj_141a61300
-{
-    int hkaAnimation_getNumDataChunks();
-};
-
-int Obj_141a61300::hkaAnimation_getNumDataChunks()
-{
-    return 0;
-}
-}   // namespace f4m_141a61300
-
 // @f4 0x141a61300
 // hkaAnimation::getDataChunks   hkaanimation.cpp:141
 namespace f4m_141a61310 {
@@ -42,30 +28,6 @@ void hkaAnimation_getDataChunks()
     hkErrStream_dtor(message);
 }
 }   // namespace f4m_141a61310
-
-// @f4 0x141a61370
-// hkaAnimation::getMaxSizeOfCombinedDataChunks   hkaanimation.cpp:149
-namespace f4m_141a61380 {
-// hkaAnimation_getMaxSizeOfCombinedDataChunks: reports the maximum temporary buffer needed for decompression.
-int hkaAnimation_getMaxSizeOfCombinedDataChunks()
-{
-    return 0;
-}
-}   // namespace f4m_141a61380
-
-// @f4 0x141a61380
-// hkaAnimation::getMaxDecompressionTempBytes   hkaanimation.cpp:154
-namespace f4m_141a61390 {
-struct Obj_141a61390
-{
-    int hkaAnimation_getMaxDecompressionTempBytes();
-};
-
-int Obj_141a61390::hkaAnimation_getMaxDecompressionTempBytes()
-{
-    return 0;
-}
-}   // namespace f4m_141a61390
 
 // @f4 0x141a61450
 // hkaAnimation::getAnnotations   hkaanimation.cpp:68
@@ -157,39 +119,3 @@ hkUint32 hkaAnimation::getAnnotations(hkReal startTimeR, hkReal deltaTime, Track
     return numAnnotations;
 }
 }   // namespace f4m_141a61460
-
-// @f4 0x141a61640
-// hkaAnimation::requiresSkeleton   hkaanimation.cpp:159
-namespace f4m_141a61650 {
-bool hkaAnimation_requiresSkeleton()
-{
-    return false;
-}
-}   // namespace f4m_141a61650
-
-// @f4 0x141a61650
-// hkaAnimation::getSkeleton   hkaanimation.cpp:164
-namespace f4m_141a61660 {
-struct Obj_141a61660
-{
-    void* hkaAnimation_getSkeleton();
-};
-
-void* Obj_141a61660::hkaAnimation_getSkeleton()
-{
-    return 0;
-}
-}   // namespace f4m_141a61660
-
-// @f4 0x141a61660
-// hkaAnimation::setSkeleton   hkaanimation.cpp:169
-namespace f4m_141a61670 {
-struct Obj_141a61670
-{
-    void hkaAnimation_setSkeleton();
-};
-
-void Obj_141a61670::hkaAnimation_setSkeleton()
-{
-}
-}   // namespace f4m_141a61670

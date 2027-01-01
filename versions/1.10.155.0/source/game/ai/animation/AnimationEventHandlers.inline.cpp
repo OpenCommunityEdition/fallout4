@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CombatMotionStateChangeEvent;
 namespace RagdollSystemUtils { struct __declspec(dllexport) EaseInRagdollConstraints; }
+namespace AttachReference { struct __declspec(dllexport) Event; }
 namespace RagdollSystemUtils { struct __declspec(dllexport) GetRagdollPhysicsWorldFunctor; }
 class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) TESObjectWEAP;
@@ -13,18 +14,31 @@ class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) ActorState;
 
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationgraphmanager.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsanimation/ihandlerfunctor.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -41,8 +55,10 @@ class __declspec(dllexport) ActorState;
 #include "shared/ai/actorvalue.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/animation/ragdollsystemutils.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/searches/pathingrequestflyland.h"
 #include "shared/tempeffects/bsterraineffect.h"
 #include "shared/tesforms/character/bgsequipslot.h"
@@ -64,6 +80,7 @@ template void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils:
 template void IAnimationGraphManagerHolder::ForEachAnimationGraph<RagdollSystemUtils::GetRagdollPhysicsWorldFunctor>(RagdollSystemUtils::GetRagdollPhysicsWorldFunctor &);
 template unsigned int CombatEventUtilities::GetEventID<CombatMotionStateChangeEvent const>();
 template bool CombatEventSource::IsEventRegistered<CombatMotionStateChangeEvent const>() const;
+template bool CombatEventSource::IsRegistered<CombatMotionStateChangeEvent const>(CombatDelegateBase const &) const;
 template bool CombatEventSource::Notify<CombatMotionStateChangeEvent>(CombatMotionStateChangeEvent const &);
 template bool CombatEventSource::NotifyInternal<CombatMotionStateChangeEvent const>(CombatMotionStateChangeEvent const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor, BSFixedString>> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::NoOpPreviousValueFunctor &);

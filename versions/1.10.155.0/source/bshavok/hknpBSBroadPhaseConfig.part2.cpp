@@ -126,23 +126,6 @@ hknpBSBroadPhaseConfig::hknpBSBroadPhaseConfig()
 }
 }   // namespace f4m_141dcdaf0
 
-// @f4 0x141dcdbd0
-// hknpBSBroadPhaseConfig::getNumLayers   hknpbsbroadphaseconfig.cpp:44
-namespace f4m_141dcdbe0 {
-class hknpBSBroadPhaseConfig { public: virtual int getNumLayers() const; };
-// src: PC_PDB_2019 0x141dcdbe0
-int hknpBSBroadPhaseConfig::getNumLayers() const { return 7; }
-}   // namespace f4m_141dcdbe0
-
-// @f4 0x141dcdbe0
-// hknpBSBroadPhaseConfig::getLayer   hknpbsbroadphaseconfig.cpp:54
-namespace f4m_141dcdbf0 {
-uint64_t* hknpBSBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
-{
-    return base + (uint64_t)index + 2;
-}
-}   // namespace f4m_141dcdbf0
-
 // @f4 0x141dcdc00
 // hknpBSBroadPhaseConfig::getLayerIndices   hknpbsbroadphaseconfig.cpp:68
 namespace f4m_141dcdc10 {

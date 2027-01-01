@@ -110,7 +110,6 @@
 "?hknpActionManager_scalar_deleting_destructor@f4m_1414d68c0@@YAPEAUObject_1414d68c0@1@PEAU21@H@Z": "??_EhknpActionManager@@UEAAPEAXI@Z",
 "?hknpThreadSafetyCheck_acquireReadAccess@BodyAccessLock@hknpWorld@f4m_1414d4e00@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?hknpThreadSafetyCheck_releaseReadAccess@BodyAccessLock@hknpWorld@f4m_1414d4e00@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?hknpWorld_getBodyCapacity@f4m_1414d6e20@@YAIPEAUSelf@1@@Z": "?getBodyCapacity@hknpWorld@@QEBAIXZ",
 "?isActionAdded@hknpActionManager@f4m_1414d55c0@@QEBA_NPEAVhknpAction@2@@Z": "?isActionAdded@hknpActionManager@@QEBA_NPEAVhknpAction@@@Z",
 "?onBodyDestroyed@hknpActionManagerEx@f4m_1414d58b0@@QEAAXPEAUhknpWorld@2@UhknpBodyId@2@@Z": "?onBodyDestroyed@hknpActionManagerEx@?A0xf0a6284e@@QEAAXPEAVhknpWorld@@UhknpBodyId@@@Z",
 "?removeAction@hknpActionManager@f4m_1414d5440@@QEAA?AUhkResult@@PEAVhknpAction@2@@Z": "?removeAction@hknpActionManager@@QEAA?AUhkResult@@PEAVhknpAction@@@Z",

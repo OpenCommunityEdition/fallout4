@@ -4,19 +4,6 @@
 #include <new>
 #include "BSFixedString.h"
 
-// @f4 0x1412c7810
-// GameScript::BindBGSCameraShotTypeToScript   bgsbgscamerashot.cpp:18
-namespace f4m_1412c7820 {
-// src: STRING "CameraShot" (the script object type name it passes); reasoned name. It forwards the type id 0x63 and
-// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSCameraShotTypeToScript(void** owner)
-{
-    void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x63, "CameraShot");
-}
-}   // namespace f4m_1412c7820
-
 // @f4 0x142ad1e70
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad1e80 {

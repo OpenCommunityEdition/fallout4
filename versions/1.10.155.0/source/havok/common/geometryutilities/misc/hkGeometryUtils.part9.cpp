@@ -493,39 +493,6 @@ void hkGeometryUtils::computeVolume(const hkGeometry& geometry, hkSimdFloat32& v
 }
 }   // namespace f4m_1418343c0
 
-// @f4 0x141834550
-// hkGeometryUtils::Node::Node   hkgeometryutils.cpp:118
-namespace f4m_141834560 {
-// src: PC_PDB_2019 0x141834560 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-struct hkArray_hkGeometryUtils_Node_Edge_hkContainerHea_d564
-{
-    hkArray_hkGeometryUtils_Node_Edge_hkContainerHea_d564() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-namespace hkGeometryUtils {
-class Node
-{
-public:
-    Node(unsigned int);
-
-    unsigned int m_vertexIndex;   // 00
-    hkArray_hkGeometryUtils_Node_Edge_hkContainerHea_d564 m_edges;   // 08 hkArray<hkGeometryUtils::Node::Edge,hkContainerHeapAllocator>
-};
-}
-
-
-hkGeometryUtils::Node::Node(unsigned int vertexIndex)
-    : m_vertexIndex((unsigned int)vertexIndex), m_edges()
-{
-}
-}   // namespace f4m_141834560
-
 // @f4 0x1418348e0
 // hkGeometryUtils::Node::Triangle::Triangle   hkgeometryutils.cpp:111
 namespace f4m_1418348f0 {
@@ -1081,32 +1048,6 @@ void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *argument1,int a
   return;
 }
 }   // namespace f4m_1418351b0
-
-// @f4 0x141835560
-// `anonymous namespace'::hkTriangle_isDegenerate   hkgeometryutils.cpp:415
-namespace f4m_141835570 {
-class hkGeometry
-{
-public:
-    struct Triangle
-    {
-        int m_a;
-        int m_b;
-        int m_c;
-        int m_material;
-    };
-};
-
-namespace
-{
-    // A triangle is degenerate when any two of its vertex indices are the same.
-    // src: PC_PDB_2019 0x141835570
-    bool hkTriangle_isDegenerate(const hkGeometry::Triangle& a)
-    {
-        return a.m_a == a.m_b || a.m_a == a.m_c || a.m_b == a.m_c;
-    }
-}
-}   // namespace f4m_141835570
 
 // @f4 0x141835590
 // _sameTriangleConsideringWinding   hkgeometryutils.cpp:447

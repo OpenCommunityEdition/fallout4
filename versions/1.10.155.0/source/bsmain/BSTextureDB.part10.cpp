@@ -73,15 +73,6 @@ void* BSTextureDB_NameContext_ctor(char* apThis, const char* apName)
 }
 }   // namespace f4m_141c95d10
 
-// @f4 0x141c95d40
-// BSTextureDB::NameContext::~NameContext   bstexturedb.cpp:28
-namespace f4m_141c95d50 {
-// Does nothing (an empty override or callback).
-void BSTextureDB_NameContext_dtor()
-{
-}
-}   // namespace f4m_141c95d50
-
 // @f4 0x141c95e80
 // BSTextureDB::KillSDM   bstexturedb.cpp:216
 namespace f4m_141c95e90 {
@@ -1424,27 +1415,6 @@ void BSTextureDB_QueuedHandles_DoOnRequeue(void* apThis, void* apUnused, int aiV
 }
 }   // namespace f4m_141c981a0
 
-// @f4 0x141c981b0
-// BSTextureDB::QueuedHandles::OnErrorImpl   bstexturedb.cpp:446
-namespace f4m_141c981c0 {
-// Does nothing (an empty override or callback).
-void BSTextureDB_QueuedHandles_OnErrorImpl()
-{
-}
-}   // namespace f4m_141c981c0
-
-// @f4 0x141c981c0
-// BSTextureDB::QueuedHandles::TryCompleteTask   bstexturedb.cpp:486
-namespace f4m_141c981d0 {
-void BSQueuedResourceCollectionBase_RunRequeueOrPoll();
-
-void BSTextureDB_QueuedHandles_TryCompleteTask(void)
-{
-    BSQueuedResourceCollectionBase_RunRequeueOrPoll();
-    return;
-}
-}   // namespace f4m_141c981d0
-
 // @f4 0x141c981d0
 // BSTextureDB::InitNullTextures   bstexturedb.cpp:165
 namespace f4m_141c981e0 {
@@ -2761,73 +2731,6 @@ LockFreeEntryMap_141c995e0::LockFreeEntryMap_141c995e0() {
 }
 }   // namespace f4m_141c995e0
 
-// @f4 0x141c999a0
-// BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs::CArgs   bsresourceentrydb.h:436
-namespace f4m_141c999b0 {
-extern "C" void BSFixedString_ctor_3(void* self);
-
-struct Src_141c999b0 {
-    uint32_t unk00;
-    uint8_t unk04;
-    uint8_t unk05;
-    uint8_t unk06;
-    uint8_t unk07;
-    uint8_t unk08;
-};
-
-struct Dst_141c999b0 {
-    uint32_t unk00;
-    uint8_t unk04;
-    uint8_t unk05;
-    uint8_t unk06;
-    uint8_t unk07;
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0a;
-    uint8_t unk0b;
-    uint8_t unk0c;
-    uint8_t unk0d;
-    uint8_t unk0e;
-    uint8_t unk0f;
-};
-
-extern "C" Dst_141c999b0* EntryDBTraits_CArgs_ctor(Dst_141c999b0* self, Src_141c999b0* src, Src_141c999b0* src2)
-{
-    self->unk00 = src2->unk00;
-    self->unk04 = src2->unk04;
-    self->unk05 = src2->unk05;
-    self->unk06 = src2->unk06;
-    self->unk07 = src2->unk07;
-    self->unk08 = src2->unk08;
-    BSFixedString_ctor_3(reinterpret_cast<uint8_t*>(self) + 0x10);
-    return self;
-}
-}   // namespace f4m_141c999b0
-
-// @f4 0x141c999f0
-// BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs::CArgs   bsresourceentrydb.h:440
-namespace f4m_141c99a00 {
-uint64_t BSFixedString_ctor_3(uint64_t, uint64_t);
-
-uint64_t EntryDBTraits_CArgs_ctor_2(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0xc);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0xc) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0xb);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0xb) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0xa);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value7));
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0x9);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value9));
-    const uint8_t value11 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0x8);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
-    BSFixedString_ctor_3((arg1 + 16), (arg2 + 16));
-    return arg1;
-}
-}   // namespace f4m_141c99a00
-
 // @f4 0x141c99ff0
 // BSTextureDB::`anonymous namespace'::NiTextureDBForwarded::`scalar deleting destructor'
 namespace f4m_141c9a000 {
@@ -3160,83 +3063,6 @@ BSResource::ResourceState BSResource_REntryCache_PollStateImpl(const void* cache
 }
 }   // namespace f4m_141c9b470
 
-// @f4 0x141c9bbf0
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> > >::QueueToStreamer   bsresourceentrydb.h:549
-namespace f4m_141c9bc00 {
-namespace BSResource {
-
-struct Entry_141c9bc00 {
-    uint32_t pad00[3];
-    uint32_t uiState;
-};
-
-struct BSFixedString_141c9bc00 {
-    const char* pData;
-};
-
-struct CArgs_141c9bc00 {
-    uint32_t f0;
-    uint8_t b4;
-    uint8_t b5;
-    uint8_t b6;
-    uint8_t b7;
-    uint8_t b8;
-    BSFixedString_141c9bc00 str;
-};
-
-} // namespace BSResource
-
-extern "C" {
-BSResource::BSFixedString_141c9bc00* BSFixedString_ctor(BSResource::BSFixedString_141c9bc00* dst, const char* src);
-BSResource::BSFixedString_141c9bc00* BSFixedString_ctor_3(BSResource::BSFixedString_141c9bc00* dst, const BSResource::BSFixedString_141c9bc00* src);
-void BSFixedString_dtor(BSResource::BSFixedString_141c9bc00* str);
-bool BSResource_Streamer_Request(void* streamer, BSResource::Entry_141c9bc00* entry, uint32_t prio, const BSResource::CArgs_141c9bc00* args);
-bool BSResource_EntryDBBase_PopIfSameOrBetter(void* db, uint32_t prio, bool flag);
-void BSResource_EntryDBBase_LoadEntryFromQueue(void* db, BSResource::Entry_141c9bc00* entry, const BSResource::CArgs_141c9bc00* args, uint32_t flag);
-}
-
-namespace BSResource {
-
-struct EntryDBBase_141c9bc00 {
-    uint8_t pad0[0x100];
-    uint8_t kStreamer[8];
-
-    uint32_t QueueToStreamer(const char* apPath, Entry_141c9bc00* apEntry, uint32_t auiPriority, const CArgs_141c9bc00& arArgs);
-};
-
-// Queues a resource entry to the streamer or loads it synchronously if the streamer queue is full.
-// src: PC_PDB_2019 0x141c9bc00
-uint32_t EntryDBBase_141c9bc00::QueueToStreamer(const char* apPath, Entry_141c9bc00* apEntry, uint32_t auiPriority, const CArgs_141c9bc00& arArgs) {
-    BSFixedString_141c9bc00 tmp;
-    BSFixedString_141c9bc00* pTmp = BSFixedString_ctor(&tmp, apPath);
-
-    CArgs_141c9bc00 local;
-    local.f0 = arArgs.f0;
-    local.b4 = arArgs.b4;
-    local.b5 = arArgs.b5;
-    local.b6 = arArgs.b6;
-    local.b7 = arArgs.b7;
-    local.b8 = arArgs.b8;
-    BSFixedString_ctor_3(&local.str, pTmp);
-    BSFixedString_dtor(&tmp);
-
-    uint32_t minPrio = auiPriority ? (auiPriority - 1) : 0;
-    uint32_t res = 6;
-    while (!BSResource_Streamer_Request(kStreamer, apEntry, auiPriority, &local)) {
-        if (!BSResource_EntryDBBase_PopIfSameOrBetter(this, minPrio, true)) {
-            BSResource_EntryDBBase_LoadEntryFromQueue(this, apEntry, &local, 0);
-            res = ((apEntry->uiState & 0x70000000u) != 0x30000000u) ? 1u : 0u;
-            break;
-        }
-    }
-
-    BSFixedString_dtor(&local.str);
-    return res;
-}
-
-} // namespace BSResource
-}   // namespace f4m_141c9bc00
-
 // @f4 0x141c9c260
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::Ent   bsresourcestreamer.h:478
 namespace f4m_141c9c270 {
@@ -3481,17 +3307,6 @@ void BSTextureDB_NiTextureDBForwarded_SetTexture(void*, void* value)
     BSTextureDB_SetTexture(value);
 }
 }   // namespace f4m_141c9c890
-
-// @f4 0x141c9c8a0
-// ITextureDB::Uninstall   nitexture.h:70
-namespace f4m_141c9c8b0 {
-extern void* ITextureDB_pHandler;
-
-void ITextureDB_Uninstall()
-{
-    ITextureDB_pHandler = 0;
-}
-}   // namespace f4m_141c9c8b0
 
 // @f4 0x141c9c8d0
 // BSResource::EntryDB<BSTextureDB::DBTraits>::UserFlush   bsresourceentrydb.h:1377

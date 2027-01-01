@@ -2288,50 +2288,6 @@ void EffectSettingDataSaveStruct_CopyTo(uint32_t *argument1,uint32_t *argument2)
 }
 }   // namespace f4m_140070580
 
-// @f4 0x1400706e0
-// <lambda_eec18c97a8f89e3eab12a63e9bf5fa3f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1400706e0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_eec18c97_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1400706e0
-
-// @f4 0x1400707f0
-// <lambda_df3495162f0beb30e3a53a3d5beba9bf>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1400707f0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_df349516_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1400707f0
-
-// @f4 0x140070810
-// <lambda_df3495162f0beb30e3a53a3d5beba9bf>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140070810 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_df349516(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140070810
-
 // @f4 0x140070bd0
 // TESFile::GetChunkDataStructArrayStream<EffectSetting::SoundPair>   tesfile.h:665
 namespace f4m_140070bd0 {
@@ -2507,19 +2463,6 @@ void* EffectSetting::EffectSetting_scalar_deleting_destructor(unsigned int flags
 }
 }   // namespace f4m_1400717e0
 
-// @f4 0x1429a4100
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429a4110 {
-void destroy_MaxKeyValue_2();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_2()
-{
-    return atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429a4110
-
 // @f4 0x1429a4110
 // `anonymous namespace'::`dynamic initializer for 'sEffectSettingFactory''   effectsetting.cpp:52
 namespace f4m_1429a4120 {
@@ -2536,13 +2479,3 @@ void init_sEffectSettingFactory()
 	atexit_f(destroy_sEffectSettingFactory);
 }
 }   // namespace f4m_1429a4120
-
-// @f4 0x142b53080
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b53090 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b53090

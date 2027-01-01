@@ -1286,93 +1286,6 @@ void* MatrixPoolImpl_HMatrix_GetUserDataFloat(Holder_14214d4b0** holder)
 }
 }   // namespace f4m_14244fb60
 
-// @f4 0x14244fb90
-// Scaleform::Render::BundleEntryRange::Init   render_bundle.h:444
-namespace f4m_14244fba0 {
-// src: reasoned
-struct Triple_14244fba0
-{
-    void Render_BundleEntryRange_Init(void* a, void* b, uint32_t c);
-
-    void*    first;  // 0x00
-    void*    second; // 0x08
-    uint32_t third;  // 0x10
-};
-
-// Sets all three fields.
-void Triple_14244fba0::Render_BundleEntryRange_Init(void* a, void* b, uint32_t c)
-{
-    first = a;
-    second = b;
-    third = c;
-}
-}   // namespace f4m_14244fba0
-
-// @f4 0x14244fbb0
-// Scaleform::Render::BundleEntry::SetNextPattern   render_bundle.h:361
-namespace f4m_14244fbc0 {
-struct Object_14244fbc0
-{
-    uint64_t value; // 0x00
-};
-
-// Sets the 64-bit field at offset 0x0.
-void Render_BundleEntry_SetNextPattern(Object_14244fbc0* object, uint64_t value)
-{
-    object->value = value;
-}
-}   // namespace f4m_14244fbc0
-
-// @f4 0x14244fbc0
-// Scaleform::Render::MatrixPoolImpl::HMatrix::SetUserDataFloat   render_matrixpool.h:347
-namespace f4m_14244fbd0 {
-void MatrixPoolImpl_HMatrix_SetUserData(void* a, void* b, uint64_t bytes);
-
-// Reasoned: MatrixPoolImpl_HMatrix_SetUserData for a count of 32-bit items.
-void MatrixPoolImpl_HMatrix_SetUserDataFloat(void* a, void* b, uint64_t count)
-{
-    MatrixPoolImpl_HMatrix_SetUserData(a, b, count * 4);
-}
-}   // namespace f4m_14244fbd0
-
-// @f4 0x142450300
-// Scaleform::Render::BlendModeEffect::UpdateCxform   render_cacheeffect.cpp:313
-namespace f4m_142450310 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x98];
-    unsigned char m98; // +0x98
-};
-
-void MatrixPoolImpl_HMatrix_SetCxform(void*);
-
-void Render_BlendModeEffect_UpdateCxform(Object* apArg1)
-{
-    MatrixPoolImpl_HMatrix_SetCxform(&apArg1->m98);
-}
-}   // namespace f4m_142450310
-
-// @f4 0x142450310
-// Scaleform::Render::FilterEffect::UpdateCxform   render_cacheeffect.cpp:454
-namespace f4m_142450320 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
-};
-
-void MatrixPoolImpl_HMatrix_SetCxform(void*);
-
-void Render_FilterEffect_UpdateCxform(Object* apArg1)
-{
-    MatrixPoolImpl_HMatrix_SetCxform(&apArg1->ma0);
-}
-}   // namespace f4m_142450320
-
 // @f4 0x142450320
 // Scaleform::Render::CacheEffectChain::UpdateEffects   render_cacheeffect.cpp:81
 namespace f4m_142450330 {
@@ -1617,41 +1530,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_142450330
-
-// @f4 0x1424504b0
-// Scaleform::Render::BlendModeEffect::UpdateMatrix   render_cacheeffect.cpp:304
-namespace f4m_1424504c0 {
-extern "C" void MatrixPoolImpl_HMatrix_SetMatrix2D(void* param_rcx);
-
-bool Render_BlendModeEffect_UpdateMatrix(void* param_rcx)
-{
-    MatrixPoolImpl_HMatrix_SetMatrix2D((uint8_t*)param_rcx + 0x98);
-    return true;
-}
-}   // namespace f4m_1424504c0
-
-// @f4 0x142450ad0
-// Scaleform::Render::MaskEffect::UpdateMatrix   render_cacheeffect.cpp:177
-namespace f4m_142450ae0 {
-struct Sub_142450ae0 {
-    char data[8];
-};
-
-struct Obj_142450ae0 {
-    char pad[0xd8];
-    int value;
-    char pad2[4];
-    Sub_142450ae0 sub;
-};
-
-void MatrixPoolImpl_HMatrix_SetMatrix2D(Sub_142450ae0* sub, void* arg);
-
-bool Render_MaskEffect_UpdateMatrix(Obj_142450ae0* self, int expected, void* arg)
-{
-    MatrixPoolImpl_HMatrix_SetMatrix2D(&self->sub, arg);
-    return expected != self->value;
-}
-}   // namespace f4m_142450ae0
 
 // @f4 0x142450b10
 // Scaleform::Render::UserDataEffect::rebuildBundles   render_cacheeffect.cpp:641

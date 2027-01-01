@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbScriptAssetLoader;
 
 #include "havok/behavior/utilities/utils/hkbscriptassetloader.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/stringmap/hkstoragestringmap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"

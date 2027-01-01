@@ -28,41 +28,6 @@ void* BSGameDataSystemUtility_QInstance()
 }
 }   // namespace f4m_14292ca40
 
-// @f4 0x14292ca90
-// BSWin32GameDataSystemUtility::BSWin32GameDataSystemUtility   bsgamedatasystemutility_win32.cpp:40
-namespace f4m_14292caa0 {
-struct DispatchObject14292caa0 { const void* dispatch; };
-extern const char DAT_1430a1fb8[];
-void BSGameDataSystemUtility_ctor(DispatchObject14292caa0* self);
-
-DispatchObject14292caa0* BSWin32GameDataSystemUtility_ctor(DispatchObject14292caa0* self)
-{
-    BSGameDataSystemUtility_ctor(self);
-    self->dispatch = DAT_1430a1fb8;
-    return self;
-}
-}   // namespace f4m_14292caa0
-
-// @f4 0x14292cae0
-// BSWin32GameDataSystemUtility::FindAndRegisterDLC   bsgamedatasystemutility_win32.cpp:53
-namespace f4m_14292caf0 {
-class Object_14292caf0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Release(bool flag);  // slot 3
-};
-
-// When asked to, calls slot 3 with false.
-void BSWin32GameDataSystemUtility_FindAndRegisterDLC(Object_14292caf0* object, bool release)
-{
-    if (release) {
-        object->Release(false);
-    }
-}
-}   // namespace f4m_14292caf0
-
 // @f4 0x14292ccb0
 // <lambda_c2bc34709639fb47a42d508d7cb786f6>::operator()   bsgamedatasystemutility_win32.cpp:81
 namespace f4m_14292ccc0 {

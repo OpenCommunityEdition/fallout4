@@ -4,40 +4,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x1424f9d60
-// BSNavmeshCoverEdge::BSNavmeshCoverEdge   bsnavmeshcoveredge.cpp:52
-namespace f4m_1424f9d70 {
-struct Pair_1424f9d70
-{
-    uint16_t low;
-    uint16_t high;
-    uint32_t extra;
-    Pair_1424f9d70() : low(0), high(0), extra(0) {}
-    Pair_1424f9d70(uint16_t l, uint16_t h) : low(l), high(h), extra(0) {}
-};
-
-Pair_1424f9d70* BSNavmeshCoverEdge_ctor(Pair_1424f9d70* self, uint16_t l, uint16_t h)
-{
-    uint16_t* w = &self->low;
-    self->extra = 0;
-    w[0] = l;
-    w[1] = h;
-    return self;
-}
-}   // namespace f4m_1424f9d70
-
-// @f4 0x1424f9e60
-// BSNavmeshCoverEdge::GetVertexPositionIndex   bsnavmeshcoveredge.cpp:156
-namespace f4m_1424f9e70 {
-extern volatile const float DAT_142c4c1a0;
-
-// src: reasoned - scales input by DAT_142c4c1a0 and truncates to int64
-long long BSNavmeshCoverEdge_GetVertexPositionIndex(float value)
-{
-    return (long long)(value * DAT_142c4c1a0);
-}
-}   // namespace f4m_1424f9e70
-
 // @f4 0x1424f9e80
 // BSNavmeshCoverEdge::Write   bsnavmeshcoveredge.cpp:164
 namespace f4m_1424f9e90 {
@@ -99,20 +65,6 @@ extern "C" void BSNavmeshCoverEdge_Read(void* dst, FUN_1424f9ee0_Object* obj)
     vt->unk20(obj, static_cast<uint8_t*>(dst) + 4);
 }
 }   // namespace f4m_1424f9ee0
-
-// @f4 0x1424f9f20
-// BSNavmeshCoverEdge::SetHeight   bsnavmeshcoveredge.cpp:60
-namespace f4m_1424f9f30 {
-extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_MASK;  // the field's mask
-extern uint32_t DAT_1438a55cc;  // the field's position
-extern uint32_t DAT_1438a55d0;  // the shift applied to the value first
-
-// Stores a value into the bit field of the 32-bit word at offset 4 that the globals BSNavmeshCoverEdgeBase_HEIGHT_MASK/cc/d0 describe.
-void BSNavmeshCoverEdge_SetHeight(uint32_t* object, uint32_t value)
-{
-    object[1] = (object[1] & ~BSNavmeshCoverEdgeBase_HEIGHT_MASK) | ((value >> DAT_1438a55d0) << DAT_1438a55cc);
-}
-}   // namespace f4m_1424f9f30
 
 // @f4 0x1424f9f50
 // BSNavmeshCoverEdge::SetConnectionData   bsnavmeshcoveredge.cpp:72
@@ -216,29 +168,6 @@ void BSNavmeshCoverEdge::SetExtendEdge(bool abExtendLeft, bool abExtendRight)
     SetField(FIELD_EXTEND_RIGHT, abExtendRight);
 }
 }   // namespace f4m_1424fa0c0
-
-// @f4 0x1424fa100
-// BSNavmeshCoverEdge::SetData   bsnavmeshcoveredge.cpp:109
-namespace f4m_1424fa110 {
-// The bit-field description: which bits the caller owns and where the value goes.
-struct DataMask {
-    uint32_t clearMask;
-    uint32_t position;
-};
-
-// A record whose data word is updated inside a bit field.
-struct MaskedData {
-    uint16_t unk00;
-    uint16_t unk02;
-    uint32_t value;
-};
-
-// Clear the caller's bits of the data word and store the shifted value there.
-void BSNavmeshCoverEdge_SetData(MaskedData* self, uint32_t data, const DataMask* mask)
-{
-    self->value = (self->value & ~mask->clearMask) | (data << mask->position);
-}
-}   // namespace f4m_1424fa110
 
 // @f4 0x1424fa120
 // BSNavmeshCoverUtilities::FindConnectedCoverEdge   bsnavmeshcoveredge.cpp:197
@@ -731,18 +660,6 @@ bool FindOverlappingEdgeRange(const EdgeMesh* mesh, uint16_t edge, const NavPoin
     return false;
 }
 }   // namespace f4m_1424fa7b0
-
-// @f4 0x1424fa9d0
-// BSNavmeshCoverUtilities::GetCoverEdgeVertices   bsnavmeshcoveredge.cpp:438
-namespace f4m_1424fa9e0 {
-void* BSNavmeshCoverUtilities_GetCoverEdgeVertices(void* object, uint16_t from, uint16_t to, void* first, void* second);
-
-// Calls BSNavmeshCoverUtilities_GetCoverEdgeVertices with the same 16-bit id as both its start and end ids.
-void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_2(void* object, uint16_t id, void* first, void* second)
-{
-    return BSNavmeshCoverUtilities_GetCoverEdgeVertices(object, id, id, first, second);
-}
-}   // namespace f4m_1424fa9e0
 
 // @f4 0x1424fa9f0
 // BSNavmeshCoverUtilities::GetCoverEdgeVertices   bsnavmeshcoveredge.cpp:449

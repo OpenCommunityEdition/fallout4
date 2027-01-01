@@ -6615,92 +6615,6 @@ int lambda_dbde230e_op_call(void* const& source, Callback* callback)
 }
 }   // namespace f4m_1411df9a0
 
-// @f4 0x1411df9d0
-// <lambda_a03e4fea567082fcf097a989bc468991>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1411df9e0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_a03e4fea_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1411df9e0
-
-// @f4 0x1411dfae0
-// <lambda_ec1db0d21c0dde835371332b84bd9dd4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1411dfaf0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_ec1db0d2_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1411dfaf0
-
-// @f4 0x1411dfb00
-// <lambda_ec1db0d21c0dde835371332b84bd9dd4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1411dfb10 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_ec1db0d2(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1411dfb10
-
-// @f4 0x1411dfd40
-// BSTArray<BSPathingGoal,BSTArrayHeapAllocator>::BSTArray<BSPathingGoal,BSTArrayHeapAllocator><BSPathingGoal,BSScrapArrayAllocator>   bstarray.inl:121
-namespace f4m_1411dfd50 {
-void BSTArrayHeapAllocator_ctor(void* self) throw();
-void BSTArrayBase_ctor(void* self) throw();
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-struct Entry_1411dfd50 { char data[0x50]; };
-
-struct EntryArray_1411dfd50
-{
-	uint64_t header;           // 0x00
-	Entry_1411dfd50* entries;  // 0x08
-	uint32_t capacity;         // 0x10
-	uint32_t pad;
-	uint32_t size;             // 0x18
-
-	Entry_1411dfd50* begin() { return size == 0 ? 0 : entries; }
-	Entry_1411dfd50* end() { return size == 0 ? 0 : entries + size; }
-};
-
-class Copy_1411dfd50
-{
-public:
-	Copy_1411dfd50* BSTArray_ctor_2(EntryArray_1411dfd50* other);
-	void BSTArray_Add(Entry_1411dfd50* e);
-
-	BSTArrayHeapAllocator allocator;   // 0x00
-	BSTArrayBase base;                 // 0x10
-};
-
-Copy_1411dfd50* Copy_1411dfd50::BSTArray_ctor_2(EntryArray_1411dfd50* other)
-{
-	BSTArrayHeapAllocator_ctor(&allocator);
-	BSTArrayBase_ctor(&base);
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-	BSTArrayBase_InitialReserve(&base, functor, other->size, 0x50);
-	Entry_1411dfd50* it = other->begin();
-	Entry_1411dfd50* last = other->end();
-	for (; it != last; ++it)
-		BSTArray_Add(it);
-	return this;
-}
-}   // namespace f4m_1411dfd50
-
 // @f4 0x1411e00a0
 // CombatPath::ForEachPathController<<lambda_46fd67cfc4501e5b091df4aa8c50cd2d> >   combatpath.cpp:1000
 namespace f4m_1411e00b0 {
@@ -6857,32 +6771,6 @@ void CombatPath_ForEachPathController_4(Owner* self, void** value)
 }
 }   // namespace f4m_1411e0170
 
-// @f4 0x1411e1ea0
-// CombatPathController::QNextController   combatpath.h:663
-namespace f4m_1411e1eb0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* CombatPathController_QNextController(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_1411e1eb0
-
-// @f4 0x142ac01a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142ac01b0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ac01b0
-
 // @f4 0x142ac01b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142ac01c0 {
@@ -6895,77 +6783,6 @@ void init_MaxKeyValue_4()
 }
 }   // namespace f4m_142ac01c0
 
-// @f4 0x142ac0250
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ac0260 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac0260
-
-// @f4 0x142ac02d0
-// `dynamic initializer for 'registerCombatAnimatedPath''   combatpath.cpp:1960
-namespace f4m_142ac02e0 {
-struct RuntimeRegistry;
-
-extern RuntimeRegistry registerCombatAnimatedPath_f;
-extern void AutoRegisterCombatObject_ctor(RuntimeRegistry* registry);
-extern void destroy_registerCombatAnimatedPath();
-extern int atexit_f(void (*cleanup)());
-
-int init_registerCombatAnimatedPath() {
-    AutoRegisterCombatObject_ctor(&registerCombatAnimatedPath_f);
-    return atexit_f(destroy_registerCombatAnimatedPath);
-}
-}   // namespace f4m_142ac02e0
-
-// @f4 0x142ac02f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ac0300 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ada534;
-extern float DAT_145ada538;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ada534 = fBS2HkScaleSC_f;
-	DAT_145ada538 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ac0300
-
-// @f4 0x142ac0320
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ac0330 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ada524;
-extern float DAT_145ada528;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ada524 = fHk2BSScaleSC;
-	DAT_145ada528 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac0330
-
-// @f4 0x142bed800
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bed810 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bed810
-
 // @f4 0x142bed810
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142bed820 {
@@ -6975,17 +6792,3 @@ void destroy_MaxKeyValue_4()
 {
 }
 }   // namespace f4m_142bed820
-
-// @f4 0x142bed820
-// `dynamic atexit destructor for 'registerCombatAnimatedPath''
-namespace f4m_142bed830 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d096b8;
-extern void* registerCombatAnimatedPath_f;
-
-void destroy_registerCombatAnimatedPath()
-{
-    registerCombatAnimatedPath_f = &DAT_142d096b8;
-}
-}   // namespace f4m_142bed830

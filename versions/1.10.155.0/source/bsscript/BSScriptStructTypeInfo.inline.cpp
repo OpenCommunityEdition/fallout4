@@ -7,6 +7,7 @@ namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptstructtypeinfo.h"
 #include "bssystem/bsfixedstring.h"
 

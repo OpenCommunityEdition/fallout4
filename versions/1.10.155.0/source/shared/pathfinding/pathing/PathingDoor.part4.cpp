@@ -7,39 +7,6 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x140777990
-// PathingDoor::~PathingDoor   pathingdoor.cpp:54
-namespace f4m_1407779a0 {
-struct Member18
-{
-	char data[0x30];
-};
-
-struct Member48
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
-	Member48 k48;
-};
-extern void* DAT_142cffa28[];
-void BSPathingLocation_dtor(void* apThis);
-extern void* DAT_142cff988[];
-
-void PathingDoor_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142cffa28;
-	BSPathingLocation_dtor(&apThis->k48);
-	BSPathingLocation_dtor(&apThis->k18);
-	apThis->pVtable = DAT_142cff988;
-}
-}   // namespace f4m_1407779a0
-
 // @f4 0x140777a30
 // PathingDoor::GetClassType   pathingdoor.cpp:70
 namespace f4m_140777a40 {
@@ -79,24 +46,6 @@ uint32_t PathingDoor::GetType()
     return type;
 }
 }   // namespace f4m_140777a70
-
-// @f4 0x140777a90
-// PathingDoor::GetNumericID   pathingdoor.cpp:88
-namespace f4m_140777aa0 {
-// An object with a 32-bit field at 0x10; the words below it are not read here.
-struct Word10Holder
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t word10;   // 0x10
-};
-
-// Reads the object's 32-bit field at 0x10.
-uint32_t PathingDoor_GetNumericID(Word10Holder* target)
-{
-    return target->word10;
-}
-}   // namespace f4m_140777aa0
 
 // @f4 0x140777aa0
 // PathingDoor::Write   pathingdoor.cpp:99
@@ -181,33 +130,6 @@ void PathingDoor_Read(Object* object, Source* source)
     object->unknown014 = BSUntypedPointerHandle_hNull;
 }
 }   // namespace f4m_140777ad0
-
-// @f4 0x140777b00
-// PathingDoor::FixupNumericID   pathingdoor.cpp:120
-namespace f4m_140777b10 {
-struct FUN_140777b10_Data;
-
-class FUN_140777b10_Visitor
-{
-public:
-    virtual void Unk00();
-    virtual void Visit(FUN_140777b10_Data* data); // 0x08
-};
-
-// Reasoned: hands this object's data (at 0x10) to a visitor.
-struct FUN_140777b10_Owner
-{
-    void PathingDoor_FixupNumericID(FUN_140777b10_Visitor* visitor);
-
-    uint8_t unk00[0x10];
-    uint8_t data[8]; // 0x10
-};
-
-void FUN_140777b10_Owner::PathingDoor_FixupNumericID(FUN_140777b10_Visitor* visitor)
-{
-    visitor->Visit(reinterpret_cast<FUN_140777b10_Data*>(data));
-}
-}   // namespace f4m_140777b10
 
 // @f4 0x140778010
 // PathingDoor::GetOtherSideDoorLoc   pathingdoor.cpp:228
@@ -1054,133 +976,6 @@ BSPointerHandle<TESObjectREFR> PathingDoor::QDoor() const
 }
 }   // namespace f4m_1407789b0
 
-// @f4 0x140778a30
-// <lambda_2fe951356b2efd8f0d0977a93b58728b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140778a40 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2fe95135_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140778a40
-
-// @f4 0x140778ab0
-// <lambda_e5f6539b84468769473e93cc612cc2ef>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140778ac0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e5f6539b_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140778ac0
-
-// @f4 0x140778b60
-// <lambda_37b7f8fb46b9dc5e2da18432697f9840>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140778b70 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_37b7f8fb_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140778b70
-
-// @f4 0x140778bb0
-// <lambda_37b7f8fb46b9dc5e2da18432697f9840>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140778bc0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_37b7f8fb(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140778bc0
-
-// @f4 0x140778c30
-// <lambda_781539b910e7e0205ca1a32dbfd5ca3d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140778c40 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_781539b9_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140778c40
-
-// @f4 0x140778c50
-// <lambda_781539b910e7e0205ca1a32dbfd5ca3d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140778c60 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_781539b9(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140778c60
-
 // @f4 0x140778f60
 // AutoRegisterCreator<PathingDoor,BSTSmartPointerPathingFactoryManager<BSPathingDoor,64> >::AutoRegisterCreator<PathingDoor,BSTSmartPointerPathingFactoryManager<BSPathingDoor,64> >   bstcreatefactory.h:124
 namespace f4m_140778f70 {
@@ -1368,68 +1163,6 @@ BSTDerivedCreator_PathingDoor *BSTDerivedCreator_scalar_deleting_destructor(BSTD
     return thisPtr;
 }
 }   // namespace f4m_1407793f0
-
-// @f4 0x140779520
-// PathingDoor::`scalar deleting destructor'
-namespace f4m_140779530 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-struct Member_FUN_1424891c0
-{
-	~Member_FUN_1424891c0() throw();
-	char data[0x10];
-};
-
-class BSPathingDoor
-{
-public:
-	virtual ~BSPathingDoor() throw() {}
-	char pad08[0x10];
-};
-
-// src: RTTI (class name)
-class PathingDoor : public BSPathingDoor
-{
-public:
-	virtual ~PathingDoor() throw() {}
-
-	static void operator delete(void* memory)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		((MemoryManager*)&DAT_1438cc980)->Deallocate(memory, false);
-	}
-
-	void* PathingDoor_scalar_deleting_destructor(uint32_t flags);
-
-	Member_FUN_1424891c0 first;     // 0x18
-	char pad28[0x20];
-	Member_FUN_1424891c0 second;    // 0x48
-};
-
-void* PathingDoor::PathingDoor_scalar_deleting_destructor(uint32_t flags)
-{
-	this->PathingDoor::~PathingDoor();
-	if (flags & 1)
-		operator delete(this);
-	return this;
-}
-}   // namespace f4m_140779530
-
-// @f4 0x142a65620
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a65630 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a65630
 
 // @f4 0x142a65630
 // `anonymous namespace'::`dynamic initializer for 'ExpensivePathingDoorDO_SC''   pathingdoor.cpp:39

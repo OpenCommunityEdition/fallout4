@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ExtraDataCell.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/havok/cellhfcollision.h"

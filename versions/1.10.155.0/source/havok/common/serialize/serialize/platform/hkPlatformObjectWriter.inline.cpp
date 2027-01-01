@@ -5,6 +5,7 @@ class __declspec(dllexport) hkObjectWriter;
 class __declspec(dllexport) hkPlatformObjectWriter;
 
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/serialize/copier/hkobjectcopier.h"
 #include "havok/common/serialize/serialize/hkobjectwriter.h"

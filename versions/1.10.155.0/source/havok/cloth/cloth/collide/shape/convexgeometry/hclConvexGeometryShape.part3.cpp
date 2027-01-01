@@ -32,37 +32,6 @@ extern "C" void hclConvexGeometryShape_createConvexGeometry(void* a, void* b, ui
 }
 }   // namespace f4m_141f82a00
 
-// @f4 0x141f82a50
-// hclConvexGeometryShape::createConvexGeometry   hclconvexgeometryshape.cpp:452
-namespace f4m_141f82a60 {
-// Builds a temporary 0x30-byte object, fills it from a_source/a_arg (createConvexGeometry_f), hands it to a_target
-// (hkgpConvexHull_fetchPlanes) and destroys it.
-
-struct Temp141f82a60
-{
-	void hkgpConvexHull_ctor() throw();
-	void hkgpConvexHull_dtor() throw();
-	void createConvexGeometry_f(void* a_source, void* a_arg, bool a_flag) throw();
-	void hkgpConvexHull_fetchPlanes(void* a_target) throw();
-
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	uint64_t unk20;  // 20
-	uint64_t unk28;  // 28
-};
-
-void hclConvexGeometryShape_createConvexGeometry_2(void* a_source, void* a_arg, void* a_target, bool a_flag)
-{
-	Temp141f82a60 temp;
-	temp.hkgpConvexHull_ctor();
-	temp.createConvexGeometry_f(a_source, a_arg, a_flag);
-	temp.hkgpConvexHull_fetchPlanes(a_target);
-	temp.hkgpConvexHull_dtor();
-}
-}   // namespace f4m_141f82a60
-
 // @f4 0x141f82d40
 // hclConvexGeometryShape::createTransformedShape   hclconvexgeometryshape.cpp:491
 namespace f4m_141f82d50 {

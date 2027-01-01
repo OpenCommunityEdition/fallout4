@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbProjectData;
 
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/project/hkbprojectdata.h"
 #include "havok/source/behavior/behavior/project/hkbprojectstringdata.h"
 #include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"

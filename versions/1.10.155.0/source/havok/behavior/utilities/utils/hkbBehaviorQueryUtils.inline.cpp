@@ -3,9 +3,11 @@
 struct __declspec(dllexport) hkbAssetBundleStringData;
 
 #include "havok/behavior/utilities/utils/hkbbehaviorqueryutils.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hklocalpointermap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -18,6 +20,7 @@ struct __declspec(dllexport) hkbAssetBundleStringData;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::construct<hkbUtils::NodeBehaviorPair>(hkbUtils::NodeBehaviorPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkbAssetBundleStringData>(hkbAssetBundleStringData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkbFootIkTransforms>(hkbFootIkTransforms *, int, hkTrait::TraitBool<0>);
@@ -79,7 +82,3 @@ template void hkPointerMap<int, bool, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hkbAnimationBindingWithTriggers const *, hkContainerHeapAllocator>::reserveExactly(int);
 template hkResult hkArray<hkbAssetBundle const *, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkArray<hkbAssetBundleStringData, hkContainerHeapAllocator>::setSize(int);
-
-#ifdef BETAVERSION
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
-#endif

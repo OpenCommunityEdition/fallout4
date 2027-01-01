@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BShkbGraphInspection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbBlendingTransitionEffect;
+class __declspec(dllexport) hkbBehaviorGraph;
 class __declspec(dllexport) hkbStateMachine;
 class __declspec(dllexport) hkbModifierGenerator;
-class __declspec(dllexport) hkbBehaviorGraph;
 class __declspec(dllexport) hkbLayerGenerator;
 class __declspec(dllexport) hkbBlenderGenerator;
 class __declspec(dllexport) hkbBlenderGeneratorChild;
@@ -13,14 +13,18 @@ namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
 #endif
 
 #include "bsanimation/bshkbgraphinspection.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergenerator.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergeneratorchild.h"
 #include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
@@ -100,4 +104,5 @@ template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry
 template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<hkbNode *>::Entry::SetValue(hkbNode *const &);
+template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 #endif

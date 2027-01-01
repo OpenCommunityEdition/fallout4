@@ -4,16 +4,13 @@
 "?setRotatedDir@hkFourTransposedPointsf@f4m_141802530@@QEAAXAEBVhkMatrix3f@@AEBV12@@Z": "?setRotatedDir@hkFourTransposedPointsf@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z"
 },
 "3": {
-"?hkFourTransposedPointsf_copyVertexData@f4m_141802600@@YAXPEBVhkVector4f@@HAEAV?$hkArray@VhkFourTransposedPointsf@f4m_141802600@@UhkContainerHeapAllocator@@@@@Z": "?copyVertexData@hkFourTransposedPointsf@@SAXPEIBVhkVector4f@@HAEAV?$hkArray@VhkFourTransposedPointsf@@UhkContainerHeapAllocator@@@@@Z",
-"?set@hkFourTransposedPointsf@f4m_141802c70@@QEAAXAEBVhkVector4f@@000@Z": "?set@hkFourTransposedPointsf@@QEAAXAEBVhkVector4f@@000@Z"
+"?hkFourTransposedPointsf_copyVertexData@f4m_141802600@@YAXPEBVhkVector4f@@HAEAV?$hkArray@VhkFourTransposedPointsf@f4m_141802600@@UhkContainerHeapAllocator@@@@@Z": "?copyVertexData@hkFourTransposedPointsf@@SAXPEIBVhkVector4f@@HAEAV?$hkArray@VhkFourTransposedPointsf@@UhkContainerHeapAllocator@@@@@Z"
 },
 "4": {
 "?_setTransformedInverseDir@hkFourTransposedPointsf@f4m_141802a60@@QEAAXAEBVhkMatrix3f@@AEBV12@@Z": "?_setTransformedInverseDir@hkFourTransposedPointsf@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
 "?getOriginalVertices@hkFourTransposedPointsf@f4m_1418027d0@@SAXPEBV12@HPEAVhkcdVertex@2@@Z": "?getOriginalVertices@hkFourTransposedPointsf@@SAXPEBV1@HPEAVhkcdVertex@@@Z",
 "?hkFourTransposedPointsf_setTransformedInverseDir@f4m_1418024d0@@YAXPEAX00@Z": "?setTransformedInverseDir@hkFourTransposedPointsf@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
-"?hkFourTransposedPointsf_setTransformedInverseDir@f4m_141802b30@@YAXPEAX00@Z": "?setTransformedInverseDir@hkFourTransposedPointsf@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
 "?hkFourTransposedPointsf_setTransformedInversePos@f4m_1418024d0@@YAXPEAXPEAUObject_1418024d0@1@PEAUVec_1418024d0@1@@Z": "?setTransformedInversePos@hkFourTransposedPointsf@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
-"?hkFourTransposedPointsf_setTransformedInversePos_2@f4m_141802b30@@YAXPEAXPEAUActor_141802b30@1@PEAUVec_141802b30@1@@Z": "?_setTransformedInversePos@hkFourTransposedPointsf@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
 "?setTransformedInverseDir@hkFourTransposedPointsf@f4m_1418023f0@@QEAAXAEBVhkMatrix3f@@AEBV12@@Z": "?setTransformedInverseDir@hkFourTransposedPointsf@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z"
 }
 }

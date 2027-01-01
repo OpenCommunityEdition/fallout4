@@ -19,8 +19,6 @@
 "?hclConvexGeometryShapeClass_f@f4m_142b0c2f0@@3PAEA": "?hclConvexGeometryShapeClass@@3VhkClass@@B",
 "?hclConvexGeometryShapeTypeInfo_f@f4m_142b0c360@@3PEBXEB": "?hclConvexGeometryShapeTypeInfo@@3VhkTypeInfo@@B",
 "?hclConvexGeometryShape_Members@f4m_142b0c2f0@@3PAEA": "?Members@hclConvexGeometryShape@@2QBUhkInternalClassMember@@B",
-"?hclConvexGeometryShape_createTransformedShape@f4m_141dfadc0@@YAXXZ": "?createTransformedShape@hclConvexGeometryShape@@QEBAPEAV1@AEBVhkTransformf@@AEAUhclShapeBufferStorage@hclShape@@@Z",
-"?hclConvexGeometryShape_createTransformedShapeVirtual@f4m_141dfadc0@@YAXXZ": "?createTransformedShapeVirtual@hclConvexGeometryShape@@UEBAPEAVhclShape@@AEBVhkTransformf@@AEAUhclShapeBufferStorage@2@@Z",
 "?hclConvexGeometryShape_ctor@f4m_141dface0@@YAPEAUObject@1@PEAU21@@Z": "??0hclConvexGeometryShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hclConvexGeometryShape_getClosestPoint4@f4m_141dfadd0@@YAXPEAUContext@1@PEBT__m128@@1PEBG11PEAT3@@Z": "?getClosestPoint4@hclConvexGeometryShape@@QEBAXQEBVhkVector4f@@AEBV2@QEBGQEAV2@3AEAV2@@Z",
 "?hclConvexGeometryShape_getClosestPoint4Virtual@f4m_141dfaf40@@YAXPEAUContext@1@PEBT__m128@@1PEBG11PEAT3@@Z": "?getClosestPoint4Virtual@hclConvexGeometryShape@@UEBAXQEBVhkVector4f@@AEBV2@QEBGQEAV2@3AEAV2@@Z",

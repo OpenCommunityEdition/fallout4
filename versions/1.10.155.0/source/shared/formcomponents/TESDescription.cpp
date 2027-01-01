@@ -1,6 +1,11 @@
 #include "bscore/bsstring.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesdescription.h"
 #include "shared/formcomponents/tesdescription.local.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace {
 
@@ -9,6 +14,26 @@ DescriptionReplaceTagsFunc::DescriptionReplaceTagsFunc(const char *apBeginTagFor
     pEndTagFormat = apEndTagFormat;
 }
 
+const char *DescriptionReplaceTagsFunc::operator()(const char *apString, const char *apString2, const char *apString3) {
+    cBuffer.Set("", 0);
+    cBuffer.SPrintF("%s%s%s", pBeginTagFormat, apString, pEndTagFormat);
+    return cBuffer.QString();
+}
+
 }  // namespace
 
+void TESDescription::InitializeDataComponent() {
+    uiFileOffset = 0;
+    uiChunkOffset = 0;
+}
+
 void TESDescription::ClearDataComponent() {}
+
+void TESDescription::LoadDescriptionData(TESDescription *apDesc, TESFile *apFile) {
+    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    if (apDesc && apFile) {
+        apDesc->DescriptionText.LoadChunk(*apFile);
+        apDesc->uiFileOffset = apFile->GetOffset();
+        apDesc->uiChunkOffset = apFile->GetOffsetChunk();
+    }
+}

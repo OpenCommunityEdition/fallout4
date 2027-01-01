@@ -3,40 +3,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x141df4390
-// hclBendLinkConstraintSet::staticClass   hclbendlinkconstraintsetreflection.cpp:113
-namespace f4m_141df43a0 {
-extern char hclBendLinkConstraintSetClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclBendLinkConstraintSet_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_staticClass() const
-{
-    return &hclBendLinkConstraintSetClass_f;
-}
-}   // namespace f4m_141df43a0
-
-// @f4 0x141df43a0
-// hclBendLinkConstraintSet::Link::staticClass   hclbendlinkconstraintsetreflection.cpp:65
-namespace f4m_141df43b0 {
-extern char hclBendLinkConstraintSetLinkClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclBendLinkConstraintSet_Link_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_Link_staticClass() const
-{
-    return &hclBendLinkConstraintSetLinkClass_f;
-}
-}   // namespace f4m_141df43b0
-
 // @f4 0x141df43b0
 // cleanupLoadedObjecthclBendLinkConstraintSetLink   hclbendlinkconstraintsetreflection.cpp:72
 namespace f4m_141df43c0 {

@@ -5,17 +5,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9710
-// hkcdPlanarGeometry::staticClass   hkcdplanargeometryreflection.cpp:67
-namespace f4m_141de9720 {
-extern unsigned char hkcdPlanarGeometryClass_f[];
-
-void* hkcdPlanarGeometry_staticClass()
-{
-    return hkcdPlanarGeometryClass_f;
-}
-}   // namespace f4m_141de9720
-
 // @f4 0x141de9720
 // finishLoadedObjecthkcdPlanarGeometry   hkcdplanargeometryreflection.cpp:74
 namespace f4m_141de9730 {

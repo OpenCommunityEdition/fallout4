@@ -4,11 +4,14 @@ class __declspec(dllexport) hknpEventDispatcher;
 struct __declspec(dllexport) hknpEmptyEvent;
 struct __declspec(dllexport) hknpEvent;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"

@@ -1,0 +1,21 @@
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/animation/animation/animation/hkaanimation.h"
+#include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
+
+void hkbClipGenerator::getNumTracksNumFloatTracksAndAnimation(const hkbContext &arHkbContext, int aiValue, int &arValue, int &arValue2,
+                                                              hkaAnimation *&arValue3) {}
+
+void hkbClipGenerator::computeAnimationData(const hkbContext &arHkbContext, int aiValue) {}
+
+void hkbClipGenerator::setLocalLocalTime(float afValue) {
+    m_localTime = afValue;
+}
+
+float hkbClipGenerator::getLocalLocalTime() const {
+    return m_localTime;
+}
+
+void hkbClipGenerator::deactivateInternal() {
+    m_ignoreStartTime = false;
+}

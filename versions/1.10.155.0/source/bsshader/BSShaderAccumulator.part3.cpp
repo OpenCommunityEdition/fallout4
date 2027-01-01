@@ -3334,52 +3334,6 @@ void RenderDebugGeo_Recursive(Target_14282f580* object, Accumulator_14282f580* a
 }
 }   // namespace f4m_14282f580
 
-// @f4 0x14282f780
-// <lambda_d0967536366ea068b6c4c1f2e1366c77>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14282f790 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_d0967536_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14282f790
-
-// @f4 0x14282f810
-// <lambda_84e2b824caf7e653b4913167274f6aa2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14282f820 {
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_84e2b824_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_14282f820
-
-// @f4 0x14282f830
-// <lambda_84e2b824caf7e653b4913167274f6aa2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14282f840 {
-struct ResourceRegistry;
-struct ResourceEntry;
-
-extern ResourceRegistry* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(ResourceRegistry* registry, ResourceEntry* const& entry);
-
-bool lambda_84e2b824(ResourceEntry* const& entry)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, entry);
-    return true;
-}
-}   // namespace f4m_14282f840
-
 // @f4 0x14282f890
 // BSShaderAccumulator::`scalar deleting destructor'
 namespace f4m_14282f8a0 {

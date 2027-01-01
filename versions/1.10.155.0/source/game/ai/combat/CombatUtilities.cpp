@@ -27,17 +27,23 @@ float CombatUtilities::GetTargetRadius(TESObjectREFR *apTarget) {
     return 0.0f;
 }
 
+CheckMagicFunctor::CheckMagicFunctor(CombatFlagsT<int> aFlags) : Flags(aFlags) {}
+
 bool CheckMagicFunctor::QMagic() const {
     return (Flags.QFlags() & ~0x7FFFFFFF) != 0;
 }
 
 namespace CombatNavmeshUtilities {
 
-bool CheckNavmeshLineOfSightFilter::operator()(const BSFastNavmeshEdgeHandle &arFastNavmeshEdgeHandle, const BSFastNavmeshEdgeHandle &arFastNavmeshEdgeHandle2, EDGE_EXTRA_INFO_TYPE aeEDGE_EXTRA_INFO_TYPE) const {
+bool CheckNavmeshLineOfSightFilter::operator()(const BSFastNavmeshEdgeHandle &arFastNavmeshEdgeHandle,
+                                             const BSFastNavmeshEdgeHandle &arFastNavmeshEdgeHandle2,
+                                             EDGE_EXTRA_INFO_TYPE aeEDGE_EXTRA_INFO_TYPE) const {
     return static_cast<unsigned int>(aeEDGE_EXTRA_INFO_TYPE - 1) > 1;
 }
 
-bool CheckPathingLineOfSightFilter::operator()(const BSFastNavmeshEdgeHandle &arFastNavmeshEdgeHandle, const BSFastNavmeshEdgeHandle &arFastNavmeshEdgeHandle2, EDGE_EXTRA_INFO_TYPE aeEDGE_EXTRA_INFO_TYPE) const {
+bool CheckPathingLineOfSightFilter::operator()(const BSFastNavmeshEdgeHandle &arFastNavmeshEdgeHandle,
+                                             const BSFastNavmeshEdgeHandle &arFastNavmeshEdgeHandle2,
+                                             EDGE_EXTRA_INFO_TYPE aeEDGE_EXTRA_INFO_TYPE) const {
     return aeEDGE_EXTRA_INFO_TYPE != EIT_LEDGE_UP;
 }
 

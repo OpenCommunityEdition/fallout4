@@ -3,58 +3,6 @@
 #include <string.h>
 #include <d3d11.h>
 
-// @f4 0x14214f6d0
-// Scaleform::ArrayDataBase<Scaleform::Render::HAL::RenderTargetEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> >::ResizeNoConstruct   sf_array.h:176
-namespace f4m_14214f6e0 {
-namespace Scaleform {
-    typedef unsigned __int64 UPInt;
-
-    namespace Render { namespace HAL { struct RenderTargetEntry { char data[0x310]; }; } }
-
-    template <class T, int Stat>
-    struct AllocatorLH {};
-
-    template <int MinCap, int Gran, int NoShrink>
-    struct ArrayConstPolicy {
-        UPInt Capacity;
-        UPInt GetCapacity() const { return Capacity; }
-    };
-
-    template <class T>
-    struct ConstructorMov {
-        static void DestructArray(T* p, UPInt count);
-    };
-
-    template <class T, class Allocator, class SizePolicy>
-    struct ArrayDataBase {
-        T* Data;
-        UPInt Size;
-        SizePolicy Policy;
-
-        void Reserve(const void* pheapAddr, UPInt newCapacity);
-        void ResizeNoConstruct(const void* pheapAddr, UPInt newSize);
-    };
-
-    // src: PC_PDB_2019 0x14214f6e0
-    template <>
-    void ArrayDataBase<Render::HAL::RenderTargetEntry, AllocatorLH<Render::HAL::RenderTargetEntry, 2>, ArrayConstPolicy<0, 8, 1> >::ResizeNoConstruct(const void* pheapAddr, UPInt newSize)
-    {
-        UPInt oldSize = Size;
-        if (newSize < oldSize)
-        {
-            ConstructorMov<Render::HAL::RenderTargetEntry>::DestructArray(Data + newSize, oldSize - newSize);
-            if (newSize < (Policy.GetCapacity() >> 1))
-                Reserve(pheapAddr, newSize);
-        }
-        else if (newSize > Policy.GetCapacity())
-        {
-            Reserve(pheapAddr, newSize + (newSize >> 2));
-        }
-        Size = newSize;
-    }
-}
-}   // namespace f4m_14214f6e0
-
 // @f4 0x14214f780
 // Scaleform::Render::D3D1x::HAL::RestoreAfterReset   d3d1x_hal.cpp:223
 namespace f4m_14214f790 {

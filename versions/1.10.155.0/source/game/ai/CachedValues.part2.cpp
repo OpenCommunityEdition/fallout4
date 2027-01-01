@@ -44,98 +44,6 @@ void CachedValueData_SaveGame(CachedValueData* apThis, BGSSaveFormBuffer* apSave
 }
 }   // namespace f4m_140e91cb0
 
-// @f4 0x140e91d20
-// CachedValueData::LoadGame   cachedvalues.cpp:89
-namespace f4m_140e91d30 {
-struct SaveStream;
-
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* data, uint32_t size, uint32_t count);
-
-struct CountAndFlag
-{
-    uint32_t count;
-    uint8_t flag;
-
-    void CachedValueData_LoadGame(SaveStream* stream);
-};
-
-// Writes the count and the flag byte to the stream.
-void CountAndFlag::CachedValueData_LoadGame(SaveStream* stream)
-{
-    BGSLoadGameBuffer_LoadDataEndian(stream, &count, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &flag, 1, 1);
-}
-}   // namespace f4m_140e91d30
-
-// @f4 0x140e91d90
-// CachedValues::CachedValues   cachedvalues.cpp:43
-namespace f4m_140e91da0 {
-struct Object;
-
-struct Member30_Object
-{
-	char data[0x10];
-};
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
-struct Member48_Object
-{
-	char data[0x10];
-};
-
-struct Member58_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	Member30_Object k30;
-	Member40_Object k40;
-	Member48_Object k48;
-	Member58_Object k58;
-};
-
-extern unsigned int ActorValue_iFullCacheIndexCounter;
-extern unsigned int ActorValue_iPermanentCacheIndexCounter;
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-void BSTArray_SetSize(void*, unsigned int);
-
-Object* CachedValues_ctor(Object* apThis)
-{
-	apThis->u0 = 0xbf800000;
-	apThis->u4 = 0xbf800000;
-	apThis->u8 = 0xbf800000;
-	apThis->uc = 0xbf800000;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u10 = 0xbf800000;
-	apThis->u14 = 0xbf800000;
-	BSTArrayHeapAllocator_ctor(&apThis->k30);
-	BSTArrayBase_ctor(&apThis->k40);
-	BSTArrayHeapAllocator_ctor(&apThis->k48);
-	BSTArrayBase_ctor(&apThis->k58);
-	BSTArray_SetSize(&apThis->k30, ActorValue_iFullCacheIndexCounter);
-	BSTArray_SetSize(&apThis->k48, ActorValue_iPermanentCacheIndexCounter);
-	return apThis;
-}
-}   // namespace f4m_140e91da0
-
 // @f4 0x140e91e40
 // CachedValues::~CachedValues   cachedvalues.cpp:51
 namespace f4m_140e91e50 {
@@ -419,41 +327,6 @@ void FUN_140e923c0_Table::CachedValues_SetPermanentActorValueDirty(const FUN_140
 }
 }   // namespace f4m_140e923c0
 
-// @f4 0x140e923d0
-// CachedValues::GetCachedActorValue   cachedvalues.cpp:219
-namespace f4m_140e923e0 {
-// The indexed argument; only the signed index is read.  src: reasoned name
-struct LookupArg {
-    uint8_t m_pad00[0x17c];
-    int32_t m_index17c;  // +0x17c
-};
-
-// One eight-byte slot of the value table.  src: reasoned name
-struct ValueSlot {
-    float m_value0;      // +0x00
-    uint32_t m_unused4;  // +0x04
-};
-
-// The object holding the value table.  src: reasoned name
-struct ValueOwner {
-    uint8_t m_pad00[0x30];
-    ValueSlot* m_slots30;  // +0x30
-};
-
-// src: reasoned name — returns the slot selected by the argument's index, or 0.
-float CachedValues_GetCachedActorValue(ValueOwner* self, LookupArg* arg)
-{
-    int32_t index = arg->m_index17c;
-    if (index >= 0)
-    {
-        uint32_t slot = (uint32_t)index;
-        return self->m_slots30[slot].m_value0;
-    }
-
-    return 0.0f;
-}
-}   // namespace f4m_140e923e0
-
 // @f4 0x140e923f0
 // CachedValues::GetCachedActorValue   cachedvalues.cpp:230
 namespace f4m_140e92400 {
@@ -499,39 +372,6 @@ void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
     }
 }
 }   // namespace f4m_140e92430
-
-// @f4 0x140e92450
-// CachedValues::GetCachedPermanentActorValue   cachedvalues.cpp:274
-namespace f4m_140e92460 {
-struct FUN_140e92460_Slot
-{
-    float    value;
-    uint32_t unk04;
-};
-
-struct FUN_140e92460_Item
-{
-    uint8_t unk000[0x180];
-    int32_t slot; // 0x180
-};
-
-// Reasoned: the value of the item's slot (slots at 0x48), or 0.
-struct FUN_140e92460_Table
-{
-    float CachedValues_GetCachedPermanentActorValue(const FUN_140e92460_Item* item) const;
-
-    uint8_t             unk00[0x48];
-    FUN_140e92460_Slot* slots; // 0x48
-};
-
-float FUN_140e92460_Table::CachedValues_GetCachedPermanentActorValue(const FUN_140e92460_Item* item) const
-{
-    int32_t slot = item->slot;
-    if (slot >= 0)
-        return slots[(uint32_t)slot].value;
-    return 0.0f;
-}
-}   // namespace f4m_140e92460
 
 // @f4 0x140e92470
 // CachedValues::GetCachedPermanentActorValue   cachedvalues.cpp:285
@@ -687,46 +527,6 @@ void LoadCachedActorValues(BGSLoadFormBuffer* apLoadGameBuffer, BSTArray<CachedV
 }  // namespace
 }   // namespace f4m_140e92530
 
-// @f4 0x140e92660
-// <lambda_0862fbf3a80a280b6d8f6f2df8351104>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e92670 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_0862fbf3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e92670
-
-// @f4 0x140e926f0
-// <lambda_4275883ecd6c99631fbc345c861a74c9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e92700 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_4275883e_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140e92700
-
-// @f4 0x140e92710
-// <lambda_4275883ecd6c99631fbc345c861a74c9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e92720 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_4275883e(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140e92720
-
 // @f4 0x140e92740
 // `anonymous namespace'::SaveCachedActorValues<ActorValueInfo const * __cdecl(unsigned int)>   cachedvalues.cpp:110
 namespace f4m_140e92750 {
@@ -853,26 +653,3 @@ void SaveCachedActorValues_f(BGSSaveFormBuffer* apSaveGameBuffer, BSTArray<Cache
     }
 }
 }   // namespace f4m_140e92750
-
-// @f4 0x142aa9660
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa9670 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa9670
-
-// @f4 0x142be0050
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be0060 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142be0060

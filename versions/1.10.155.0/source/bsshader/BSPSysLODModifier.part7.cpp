@@ -1,43 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1428c7c00
-// BSPSysLODModifier::CopyMembers   bspsyslodmodifier.cpp:100
-namespace f4m_1428c7c10 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-};
-
-struct Arg1
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-};
-
-void NiPSysModifier_CopyMembers();
-
-void BSPSysLODModifier_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	unsigned int v0 = apThis->u3c;
-	apArg1->u3c = v0;
-}
-}   // namespace f4m_1428c7c10
-
 // @f4 0x1428c7c40
 // BSPSysLODModifier::LoadBinary   bspsyslodmodifier.cpp:114
 namespace f4m_1428c7c50 {
@@ -106,30 +69,6 @@ void LoadBinary(BSPSysLODModifierLoadView* object, PairStream& stream)
     object->value18 = 1;
 }
 }   // namespace f4m_1428c7c50
-
-// @f4 0x1428c7cf0
-// BSPSysLODModifier::LinkObject   bspsyslodmodifier.cpp:126
-namespace f4m_1428c7d00 {
-void NiPSysModifier_LinkObject();
-
-void BSPSysLODModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_1428c7d00
-
-// @f4 0x1428c7d00
-// BSPSysLODModifier::RegisterStreamables   bspsyslodmodifier.cpp:131
-namespace f4m_1428c7d10 {
-void NiPSysModifier_RegisterStreamables();
-
-void BSPSysLODModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_1428c7d10
 
 // @f4 0x1428c7d10
 // BSPSysLODModifier::SaveBinary   bspsyslodmodifier.cpp:136

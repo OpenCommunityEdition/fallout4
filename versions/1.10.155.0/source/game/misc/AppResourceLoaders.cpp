@@ -5,4 +5,6 @@ void Pause() {}
 
 void Resume() {}
 
+void KillSDM() {}
+
 }  // namespace AppResourceLoaders

@@ -2716,34 +2716,6 @@ void ActorMagicCaster_FinishLoadGame(ActorMagicCaster* apThis)
 }
 }   // namespace f4m_140c54350
 
-// @f4 0x140c543b0
-// ActorMagicCaster::SaveReticuleController   actormagiccaster.cpp:302
-namespace f4m_140c543c0 {
-// src: reasoned name
-
-extern unsigned char DAT_143786528[];
-void* ReticuleController_SaveGame(void*, void*);
-
-void* ActorMagicCaster_SaveReticuleController(char* rcx)
-{
-    return ReticuleController_SaveGame(DAT_143786528, rcx);
-}
-}   // namespace f4m_140c543c0
-
-// @f4 0x140c543d0
-// ActorMagicCaster::LoadReticuleController   actormagiccaster.cpp:306
-namespace f4m_140c543e0 {
-// src: reasoned name
-
-extern unsigned char DAT_143786528[];
-void* ReticuleController_LoadGame(void*, void*);
-
-void* ActorMagicCaster_LoadReticuleController(char* rcx)
-{
-    return ReticuleController_LoadGame(DAT_143786528, rcx);
-}
-}   // namespace f4m_140c543e0
-
 // @f4 0x140c543f0
 // ActorMagicCaster::ReAddLight   actormagiccaster.cpp:1304
 namespace f4m_140c54400 {
@@ -4119,47 +4091,6 @@ bool SourceActionMap::DoAction(TESObjectREFR* apCaster, DEFAULT_OBJECT aeAction)
 }
 }   // namespace f4m_140c550b0
 
-// @f4 0x140c552f0
-// <lambda_07e7c2e402521d43eb23a2d06c342891>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c55300 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_07e7c2e4_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c55300
-
-// @f4 0x140c554d0
-// <lambda_df6408861d7b9b1bb8b5dc50c2ae1241>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c554e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_df640886_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c554e0
-
-// @f4 0x140c554f0
-// <lambda_df6408861d7b9b1bb8b5dc50c2ae1241>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c55500 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_df640886(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140c55500
-
 // @f4 0x140c558c0
 // BSTArray<NiPointer<BSTempEffect>,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::ClearControllerEnchantmentEffectsVisitor>   bstarray.h:688
 namespace f4m_140c558d0 {
@@ -4530,27 +4461,6 @@ bool AcceptTimedFirstKey(TimedInlineWordArray *object, uint32_t key) {
 }
 }   // namespace f4m_140c56370
 
-// @f4 0x140c56410
-// BSLight::GetLight   bslight.h:240
-namespace f4m_140c56420 {
-class NiLight;
-
-class BSLight
-{
-public:
-    NiLight* GetLight() const;
-
-    char pad00[0xB8];
-    NiLight* spLight;   // 0xB8
-};
-
-// src: PC_PDB_2019 0x140c56420
-NiLight* BSLight::GetLight() const
-{
-    return spLight;
-}
-}   // namespace f4m_140c56420
-
 // @f4 0x140c564b0
 // `anonymous namespace'::ReticuleController::LoadGame   actormagiccaster.cpp:280
 namespace f4m_140c564c0 {
@@ -4661,18 +4571,6 @@ void InitIdentityMatrix_142a94500()
 }
 }   // namespace f4m_142a94500
 
-// @f4 0x142a94570
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a94580 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a94580
-
 // @f4 0x142a94580
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a94590 {
@@ -4698,31 +4596,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142a945a0
 
-// @f4 0x142a94600
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a94610 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a94610
-
-// @f4 0x142a94640
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a94650 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a94650
-
 // @f4 0x142a946a0
 // `anonymous namespace'::`dynamic initializer for 'reticuleController''   actormagiccaster.cpp:297
 namespace f4m_142a946b0 {
@@ -4739,49 +4612,6 @@ void init_reticuleController()
     atexit_f(destroy_reticuleController);
 }
 }   // namespace f4m_142a946b0
-
-// @f4 0x142a946d0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a946e0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69f54;
-extern float DAT_145a69f58;
-
-// src: reasoned name (static initializer: fills a uniform three-component value from a scalar)
-void InitUniformVector_145a69f50()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a69f54 = fBS2HkScaleSC_f;
-    DAT_145a69f58 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a946e0
-
-// @f4 0x142a94700
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a94710 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69f44;
-extern float DAT_145a69f48;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a69f44 = fHk2BSScaleSC;
-	DAT_145a69f48 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a94710
-
-// @f4 0x142bd48d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bd48e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bd48e0
 
 // @f4 0x142bd48e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

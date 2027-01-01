@@ -26,3 +26,7 @@ template bool BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObject
 template unsigned int BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template void BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Reserve();
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

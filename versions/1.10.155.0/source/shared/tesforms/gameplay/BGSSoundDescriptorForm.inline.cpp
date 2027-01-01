@@ -16,6 +16,9 @@ class __declspec(dllexport) BSISoundDescriptor;
 #include "shared/tesforms/gameplay/bgssounddescriptor.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/gameplay/bgssounddescriptorform.local.h"
+#endif
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, 8, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<IBSTCreator<BGSSoundDescriptor> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<BGSSoundDescriptor> const *&) const;
 template ConcreteFormFactory<BGSSoundDescriptorForm, 132>::ConcreteFormFactory(char const *);

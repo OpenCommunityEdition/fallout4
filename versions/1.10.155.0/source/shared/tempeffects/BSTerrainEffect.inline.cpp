@@ -1,34 +1,52 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSTerrainEffect.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiPSysModifier;
 class __declspec(dllexport) BSTerrainEffect;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) ITweenerNodeFollowerSetup;
 class __declspec(dllexport) hkVector4f;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/bgsplayerevents.h"
 #include "game/ai/movement/itweenernodefollowersetup.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/gamebryoenums.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tempeffects/bsterraineffect.h"
+#include "shared/tempeffects/bsterraineffect.local.h"
 
 template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PositionPlayerEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PositionPlayerEvent> *const &);
 template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
 template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);
 template bool IsInArray<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
 template bool IsInArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<EffectBoneFunctor>(NiAVObject *, EffectBoneFunctor &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<InstallPhysHandlerFunctor>(NiAVObject *, InstallPhysHandlerFunctor &);
 template BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTerrainEffect::BoneAdjustment>::BSTArrayConstIterator(BSTerrainEffect::BoneAdjustment const *);
 template BSTArrayIterator<BSTerrainEffect::BoneAdjustment>::BSTArrayIterator(BSTerrainEffect::BoneAdjustment *);

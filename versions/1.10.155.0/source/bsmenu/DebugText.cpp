@@ -1,11 +1,28 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/bsmenuenums.h"
 #include "bsmenu/debugtext.h"
+#include "bsmenu/idebugtextdefs.h"
+#include "bsmenu/uimessagequeue.h"
+#include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+
+extern MEM_CONTEXT etMemContextS;
+namespace InterfaceStrings { const BSFixedString &QDebugTextMenu(); }
 
 SettingT<INISettingCollection> iDebugTextTopBottomOffset("iDebugTextTopBottomOffset:Display", 20);
 SettingT<INISettingCollection> iDebugTextLeftRightOffset("iDebugTextLeftRightOffset:Display", 10);
 SettingT<INISettingCollection> xDebugTextColor("rDebugTextColor:Menu", MakeRGBA(255, 251, 233, 255));
+
+void DebugText::Free() {
+    if (pInstance) {
+        delete pInstance;
+        pInstance = 0;
+    }
+}
 
 void DebugText::ToggleDebugPages() {
     bDebugPages = !bDebugPages;
@@ -17,12 +34,37 @@ void DebugText::ToggleFullHelp() {
     ResetDebugMenu();
 }
 
+void DebugText::ResetDebugMenu() {
+    AutoMemContext memContext(MC_DEBUG_SYSTEM, true, __FILE__, __LINE__);
+    Instance(true)->DeleteAllDebugText();
+    UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QDebugTextMenu(), bFullHelp || bDebugPages ? UIMT_SHOW : UIMT_HIDE);
+}
+
+void DebugText::SkipLine(DEBUGTEXT_LOCATION aeLocation, int aiSkip) {
+    iHeight[aeLocation] += iFontHeight * aiSkip;
+}
+
+int DebugText::GetCurrentLine(DEBUGTEXT_LOCATION aeLocation) {
+    return iHeight[aeLocation];
+}
+
+int DebugText::GetLineHeight() const {
+    return iFontHeight;
+}
+
 void DebugText::HandleQueuedPrints() {}
 
-NiNode *DebugText::CreateDebugText(const char *apString, float afValue, float afValue2, int aiValue, int aiValue2, const NiColorA *apColorA) {
+NiNode *DebugText::CreateDebugText(const char *apString, float afValue, float afValue2, int aiValue, int aiValue2,
+                                   const NiColorA *apColorA) {
     return 0;
 }
 
 bool DebugText::AddFloatingText(NiNode *apTarget, const char *apString, int aiHeight, float afDie) {
+    return false;
+}
+
+bool DebugText::AddFloatingText(NiAVObject *apTarget, const char *apString, int aiHeight, float afDie) {
+    if (apTarget)
+        apTarget->IsNode();
     return false;
 }

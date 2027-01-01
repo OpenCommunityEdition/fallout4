@@ -3,7 +3,9 @@
 class __declspec(dllexport) hkbMoveBoneAttachmentModifier;
 
 #include "havok/behavior/behavior/modifier/attachment/hkbmoveboneattachmentmodifier.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/animation/animation/rig/hkaboneattachment.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/common/base/container/array/hkarray.h"

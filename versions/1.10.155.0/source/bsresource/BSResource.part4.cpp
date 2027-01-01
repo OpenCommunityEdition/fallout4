@@ -57,18 +57,6 @@ const char* BSResource_PrepareName(char* buffer, uint32_t bufferSize,
 }
 }   // namespace f4m_141b7cd40
 
-// @f4 0x141b7ce40
-// BSResource::SkipPrefix   bsresource.cpp:1669
-namespace f4m_141b7ce50 {
-void* BSTSingletonImplicit_QInstance(void*);
-void BSResource_SkipPrefix(void*, void*, void*);
-
-void BSResource_SkipPrefix_2(void* object, void* object2)
-{
-    BSResource_SkipPrefix(object, object2, BSTSingletonImplicit_QInstance(object));
-}
-}   // namespace f4m_141b7ce50
-
 // @f4 0x141b7ce80
 // BSResource::ArchiveRegisteredEvent::ArchiveRegisteredEvent   bsresource.cpp:85
 namespace f4m_141b7ce90 {
@@ -200,19 +188,6 @@ extern "C" void BSResource_KillSDM()
 }
 }   // namespace f4m_141b7d050
 
-// @f4 0x141b7d0f0
-// BSResource::SetAllowRuntimeStreamCreation   bsresource.cpp:1131
-namespace f4m_141b7d100 {
-// mov byte ptr [rip -> BSResource_AllowRuntimeStreamCreation], cl. // src: reasoned name
-
-extern "C" { extern unsigned char BSResource_AllowRuntimeStreamCreation; }
-
-void BSResource_SetAllowRuntimeStreamCreation(char v)
-{
-    BSResource_AllowRuntimeStreamCreation = v;
-}
-}   // namespace f4m_141b7d100
-
 // @f4 0x141b7d100
 // BSResource::RegisterLocation   bsresource.cpp:1148
 namespace f4m_141b7d110 {
@@ -280,18 +255,6 @@ namespace BSResource
     }
 }
 }   // namespace f4m_141b7d160
-
-// @f4 0x141b7d1e0
-// BSResource::UnregisterLocation   bsresource.cpp:1156
-namespace f4m_141b7d1f0 {
-extern void* DAT_145c07eb8;
-void BSResource_GlobalLocations_Unregister(void*, void*);
-
-void BSResource_UnregisterLocation(void* apArg1)
-{
-    BSResource_GlobalLocations_Unregister(DAT_145c07eb8, apArg1);
-}
-}   // namespace f4m_141b7d1f0
 
 // @f4 0x141b7d200
 // BSResource::UnmountGlobalLocations   bsresource.cpp:1163
@@ -395,18 +358,6 @@ extern "C" void BSResource_UnregisterGlobalPath(Cls_141b7d2e0* self)
     BSFixedString_dtor(buf);
 }
 }   // namespace f4m_141b7d2e0
-
-// @f4 0x141b7d3c0
-// BSResource::UnregisterDBExtension   bsresource.cpp:1250
-namespace f4m_141b7d3d0 {
-extern void* DAT_145c07ed0;
-void BSResource_ExtensionToDB_Unregister(void*, int, void*);
-
-void BSResource_UnregisterDBExtension(int apArg1, void* apArg2)
-{
-    BSResource_ExtensionToDB_Unregister(DAT_145c07ed0, apArg1, apArg2);
-}
-}   // namespace f4m_141b7d3d0
 
 // @f4 0x141b7d430
 // BSResource::GetOrCreateStream   bsresource.cpp:1313
@@ -684,37 +635,6 @@ void* BSResource_RegisterArchive2List(void* object, void* first, void* second)
 }
 }   // namespace f4m_141b7da00
 
-// @f4 0x141b7da20
-// BSResource::RegisterNameFoundEventSink   bsresource.cpp:1518
-namespace f4m_141b7da30 {
-struct Object
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
-extern Object* DAT_145c07ed8;
-
-void BSTEventSource_RegisterSink(uint8_t* field, void* object);
-
-void BSResource_RegisterNameFoundEventSink(void* object)
-{
-    BSTEventSource_RegisterSink(&DAT_145c07ed8->unknown010, object);
-}
-}   // namespace f4m_141b7da30
-
-// @f4 0x141b7da40
-// BSResource::UnregisterNameFoundEventSink   bsresource.cpp:1524
-namespace f4m_141b7da50 {
-extern void *DAT_145c07ed8;
-void BSTEventSource_UnregisterSink(void *adjusted, void *object);
-
-void BSResource_UnregisterNameFoundEventSink(void *object) {
-  char *adjusted = static_cast<char *>(DAT_145c07ed8) + 0x10;
-  BSTEventSource_UnregisterSink(adjusted, object);
-}
-}   // namespace f4m_141b7da50
-
 // @f4 0x141b7da60
 // BSResource::RegisterPrefix   bsresource.cpp:1536
 namespace f4m_141b7da70 {
@@ -790,27 +710,6 @@ void* BSResource_RegisterPrefixList(void* object, void* first, void* second)
     return BSResource_TraverseNameTextList_3(object, Pair_141b7db30(first, second));
 }
 }   // namespace f4m_141b7db30
-
-// @f4 0x141b7db50
-// BSResource::Update   bsresource.cpp:1600
-namespace f4m_141b7db60 {
-extern void* DAT_145c07eb8;
-void BSResource_GlobalLocations_FlushPendingMounts(void*);
-
-void BSResource_Update()
-{
-    BSResource_GlobalLocations_FlushPendingMounts(DAT_145c07eb8);
-}
-}   // namespace f4m_141b7db60
-
-// @f4 0x141b7db70
-// UnitTestBSResource   bsresource.cpp:1680
-namespace f4m_141b7db80 {
-// Does nothing (an empty override or callback).
-void UnitTestBSResource()
-{
-}
-}   // namespace f4m_141b7db80
 
 // @f4 0x141b7db80
 // BSResource::DAP::Allocate   bsresource.cpp:1674
@@ -2756,23 +2655,6 @@ void BSResource_EventSources_dtor(Object* apThis)
 }
 }   // namespace f4m_141b80a40
 
-// @f4 0x141b80a60
-// BSResource::`anonymous namespace'::ExtensionToDB::~ExtensionToDB   bsresource.cpp:1017
-namespace f4m_141b80a70 {
-extern "C" {
-    void BSTScatterTableBase_dtor(void* param_rcx);
-}
-
-extern "C" uint64_t DAT_145c07ed0;
-
-void BSResource_ExtensionToDB_dtor(void* param_rcx)
-{
-    void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x18);
-    BSTScatterTableBase_dtor(param_rcx_adj);
-    DAT_145c07ed0 = 0;
-}
-}   // namespace f4m_141b80a70
-
 // @f4 0x141b80aa0
 // BSResource::`anonymous namespace'::GlobalLocations::~GlobalLocations   bsresource.cpp:260
 namespace f4m_141b80ab0 {
@@ -3255,33 +3137,6 @@ void* BSResource::StreamBase::DevNull_NullStream_scalar_deleting_destructor(uint
 }
 }   // namespace f4m_141b81250
 
-// @f4 0x141b81290
-// BSResource::`anonymous namespace'::RegisterFoundStreamTraverser::`scalar deleting destructor'
-namespace f4m_141b812a0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e13828[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_142e13828;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141b812a0
-
 // @f4 0x141b812e0
 // `BSResource::ReplicateAt'::`9'::ReplicateFoundFunctor::`scalar deleting destructor'
 namespace f4m_141b812f0 {
@@ -3473,15 +3328,6 @@ void DevNull_NullStream_DoClone(Object* apThis, unsigned __int64 auiArg1)
 	BSTSmartPointer_op_assign(auiArg1, r1);
 }
 }   // namespace f4m_141b81760
-
-// @f4 0x141b817d0
-// BSResource::`anonymous namespace'::DevNull::NullStream::DoClose   bsresource.cpp:974
-namespace f4m_141b817e0 {
-// Does nothing (an empty override or callback).
-void DevNull_NullStream_DoClose()
-{
-}
-}   // namespace f4m_141b817e0
 
 // @f4 0x141b817e0
 // BSResource::`anonymous namespace'::GlobalLocations::DoCreateAsyncStream   bsresource.cpp:343
@@ -3857,76 +3703,6 @@ BSResource::ErrorCode BSResource_LocationTree_DoGetInfo_2(BSResource::LocationTr
 }
 }   // namespace f4m_141b81cf0
 
-// @f4 0x141b81d50
-// BSResource::`anonymous namespace'::DevNull::DoMount   bsresource.cpp:989
-namespace f4m_141b81d60 {
-namespace BSResource {
-namespace {
-
-// Null-object resource standing in where a real resource would be. (src: RTTI)
-class DevNull {
-public:
-    virtual int BSResource_DevNull_DoMount();
-};
-
-} // namespace
-} // namespace BSResource
-
-int BSResource::DevNull::BSResource_DevNull_DoMount()
-{
-    return 0;
-}
-}   // namespace f4m_141b81d60
-
-// @f4 0x141b81e40
-// BSResource::`anonymous namespace'::DevNull::NullStream::DoOpen   bsresource.cpp:967
-namespace f4m_141b81e50 {
-int DevNull_NullStream_DoOpen()
-{
-    return 0;
-}
-}   // namespace f4m_141b81e50
-
-// @f4 0x141b81e50
-// BSResource::`anonymous namespace'::DevNull::NullStream::DoRead   bsresource.cpp:969
-namespace f4m_141b81e60 {
-// A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
-// The first three arguments are not read.
-int DevNull_NullStream_DoRead(void* a_unused1, void* a_unused2, void* a_unused3, void** a_out)
-{
-	*a_out = 0;
-	return 0;
-}
-}   // namespace f4m_141b81e60
-
-// @f4 0x141b81e60
-// BSResource::`anonymous namespace'::DevNull::NullStream::DoSeek   bsresource.cpp:971
-namespace f4m_141b81e70 {
-// A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
-// The first three arguments are not read.
-int DevNull_NullStream_DoSeek(void* a_unused1, void* a_unused2, void* a_unused3, void** a_out)
-{
-	*a_out = 0;
-	return 0;
-}
-}   // namespace f4m_141b81e70
-
-// @f4 0x141b81e70
-// BSResource::`anonymous namespace'::DevNull::DoTraversePrefix   bsresource.cpp:1004
-namespace f4m_141b81e80 {
-namespace BSResource {
-namespace { class DevNull; }
-class LocationTraverser;
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
-
-// src: RTTI and the modding community virtual interface.
-ErrorCode DoTraversePrefix(DevNull*, const char*, LocationTraverser&)
-{
-    return ErrorCode::kNotExist;
-}
-}
-}   // namespace f4m_141b81e80
-
 // @f4 0x141b81f20
 // BSResource::`anonymous namespace'::GlobalPaths::DoTraversePrefix   bsresource.cpp:933
 namespace f4m_141b81f30 {
@@ -3980,27 +3756,6 @@ uint64_t BSResource_LocationTree_DoTraversePrefix(int64_t argument1,uint64_t arg
 
 }
 }   // namespace f4m_141b81f50
-
-// @f4 0x141b81fa0
-// BSResource::`anonymous namespace'::DevNull::DoUnmount   bsresource.cpp:991
-namespace f4m_141b81fb0 {
-// Does nothing (an empty override or callback).
-void BSResource_DevNull_DoUnmount()
-{
-}
-}   // namespace f4m_141b81fb0
-
-// @f4 0x141b82020
-// BSResource::`anonymous namespace'::DevNull::NullStream::DoWrite   bsresource.cpp:973
-namespace f4m_141b82030 {
-// A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
-// The first three arguments are not read.
-int DevNull_NullStream_DoWrite(void* a_unused1, void* a_unused2, void* a_unused3, void** a_out)
-{
-	*a_out = 0;
-	return 0;
-}
-}   // namespace f4m_141b82030
 
 // @f4 0x141b82200
 // BSResource::`anonymous namespace'::ExtensionToDB::GetDB   bsresource.cpp:1042
@@ -4073,86 +3828,6 @@ bool BSResource_ExtensionToDB_GetDB(HashTable* self, int32_t key, void** out)
 }
 }   // namespace f4m_141b82210
 
-// @f4 0x141b82380
-// BSTSingletonSDM<BSResource::`anonymous namespace'::DevNull,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141b82390 {
-extern unsigned char DAT_145c07f60[];
-extern void* DAT_145c07ec8;
-void* BSResource_DevNull_ctor(void*);
-
-void BSTSingletonSDM_InitSDM()
-{
-    if (DAT_145c07ec8 == 0)
-    {
-        DAT_145c07ec8 = BSResource_DevNull_ctor(DAT_145c07f60);
-    }
-}
-}   // namespace f4m_141b82390
-
-// @f4 0x141b823b0
-// BSTSingletonSDM<BSResource::`anonymous namespace'::EventSources,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141b823c0 {
-extern unsigned char DAT_145c08bd0[];
-extern void* DAT_145c07ed8;
-void* BSResource_EventSources_ctor(void*);
-
-void BSTSingletonSDM_InitSDM_2()
-{
-    if (DAT_145c07ed8 == 0)
-    {
-        DAT_145c07ed8 = BSResource_EventSources_ctor(DAT_145c08bd0);
-    }
-}
-}   // namespace f4m_141b823c0
-
-// @f4 0x141b82460
-// BSTSingletonSDM<BSResource::`anonymous namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141b82470 {
-extern unsigned char DAT_145c07f20[];
-extern void* DAT_145c07ec0;
-void* BSResource_GlobalPaths_ctor(void*);
-
-void BSTSingletonSDM_InitSDM_3()
-{
-    if (DAT_145c07ec0 == 0)
-    {
-        DAT_145c07ec0 = BSResource_GlobalPaths_ctor(DAT_145c07f20);
-    }
-}
-}   // namespace f4m_141b82470
-
-// @f4 0x141b82490
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::DevNull,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::DevNull> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141b824a0 {
-extern unsigned char DAT_145c07f60[];
-extern void* DAT_145c07ec8;
-void* BSResource_DevNull_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (DAT_145c07ec8 == 0)
-    {
-        DAT_145c07ec8 = BSResource_DevNull_ctor(DAT_145c07f60);
-    }
-}
-}   // namespace f4m_141b824a0
-
-// @f4 0x141b824c0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::EventSources,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::EventSources> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141b824d0 {
-extern unsigned char DAT_145c08bd0[];
-extern void* DAT_145c07ed8;
-void* BSResource_EventSources_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM_2()
-{
-    if (DAT_145c07ed8 == 0)
-    {
-        DAT_145c07ed8 = BSResource_EventSources_ctor(DAT_145c08bd0);
-    }
-}
-}   // namespace f4m_141b824d0
-
 // @f4 0x141b824f0
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::ExtensionToDB,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::ExtensionToDB> > >::InitSDM   bstsingleton.h:101
 namespace f4m_141b82500 {
@@ -4184,69 +3859,6 @@ void BSTSingletonSDMBase_InitSDM_3()
 }
 }   // namespace f4m_141b82500
 
-// @f4 0x141b825d0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalPaths> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141b825e0 {
-extern unsigned char DAT_145c07f20[];
-extern void* DAT_145c07ec0;
-void* BSResource_GlobalPaths_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM_4()
-{
-    if (DAT_145c07ec0 == 0)
-    {
-        DAT_145c07ec0 = BSResource_GlobalPaths_ctor(DAT_145c07f20);
-    }
-}
-}   // namespace f4m_141b825e0
-
-// @f4 0x141b82860
-// BSTSingletonSDM<BSResource::`anonymous namespace'::DevNull,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141b82870 {
-struct GlobalService
-{
-    virtual void Destroy(unsigned flags);
-};
-
-extern GlobalService* DAT_145c07ec8;
-
-void BSTSingletonSDM_KillSDM()
-{
-    if (DAT_145c07ec8)
-    {
-        DAT_145c07ec8->Destroy(0);
-        DAT_145c07ec8 = 0;
-    }
-}
-}   // namespace f4m_141b82870
-
-// @f4 0x141b82890
-// BSTSingletonSDM<BSResource::`anonymous namespace'::EventSources,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141b828a0 {
-// BSResource::`anonymous_namespace'::EventSources: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_EventSources {
-public:
-    virtual ~BSResource_Anonymous_namespace_EventSources();
-};
-
-extern BSResource_Anonymous_namespace_EventSources* g_145c07ed8;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<BSResource::`anonymous_namespace'::EventSources,BSTSingletonSDMOpStaticBuffer>
-struct BSResource_Anonymous_namespace_EventSourcesSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_Anonymous_namespace_EventSourcesSDM::KillSDM()
-{
-    if (g_145c07ed8) {
-        g_145c07ed8->~BSResource_Anonymous_namespace_EventSources();
-        g_145c07ed8 = nullptr;
-    }
-}
-}   // namespace f4m_141b828a0
-
 // @f4 0x141b828c0
 // BSTSingletonSDM<BSResource::`anonymous namespace'::ExtensionToDB,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_141b828d0 {
@@ -4265,108 +3877,6 @@ void BSTSingletonSDM_KillSDM_2()
 }
 }   // namespace f4m_141b828d0
 
-// @f4 0x141b828f0
-// BSTSingletonSDM<BSResource::`anonymous namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141b82900 {
-// Polymorphic singleton owned by a global pointer.
-class GlobalSingletonObject {
-public:
-    virtual ~GlobalSingletonObject();
-};
-
-extern GlobalSingletonObject* DAT_145c07eb8;
-
-// src: reasoned name; destroys the global singleton in place and clears the pointer.
-void ShutdownGlobalSingleton()
-{
-    if (DAT_145c07eb8) {
-        DAT_145c07eb8->~GlobalSingletonObject();
-        DAT_145c07eb8 = 0;
-    }
-}
-}   // namespace f4m_141b82900
-
-// @f4 0x141b82920
-// BSTSingletonSDM<BSResource::`anonymous namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141b82930 {
-// BSResource::`anonymous_namespace'::GlobalPaths: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_GlobalPaths {
-public:
-    virtual ~BSResource_Anonymous_namespace_GlobalPaths();
-};
-
-extern BSResource_Anonymous_namespace_GlobalPaths* g_145c07ec0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<BSResource::`anonymous_namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer>
-struct BSResource_Anonymous_namespace_GlobalPathsSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_Anonymous_namespace_GlobalPathsSDM::KillSDM()
-{
-    if (g_145c07ec0) {
-        g_145c07ec0->~BSResource_Anonymous_namespace_GlobalPaths();
-        g_145c07ec0 = nullptr;
-    }
-}
-}   // namespace f4m_141b82930
-
-// @f4 0x141b82950
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::DevNull,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::DevNull> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141b82960 {
-// BSResource::`anonymous_namespace'::DevNull: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_DevNull {
-public:
-    virtual ~BSResource_Anonymous_namespace_DevNull();
-};
-
-extern BSResource_Anonymous_namespace_DevNull* g_145c07ec8;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::DevNull,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::DevNull>>>
-struct BSResource_Anonymous_namespace_DevNullSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_Anonymous_namespace_DevNullSDMBase::KillSDM()
-{
-    if (g_145c07ec8) {
-        g_145c07ec8->~BSResource_Anonymous_namespace_DevNull();
-        g_145c07ec8 = nullptr;
-    }
-}
-}   // namespace f4m_141b82960
-
-// @f4 0x141b82980
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::EventSources,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::EventSources> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141b82990 {
-// BSResource::`anonymous_namespace'::EventSources: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_EventSources {
-public:
-    virtual ~BSResource_Anonymous_namespace_EventSources();
-};
-
-extern BSResource_Anonymous_namespace_EventSources* g_145c07ed8;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::EventSources,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::EventSources>>>
-struct BSResource_Anonymous_namespace_EventSourcesSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_Anonymous_namespace_EventSourcesSDMBase::KillSDM()
-{
-    if (g_145c07ed8) {
-        g_145c07ed8->~BSResource_Anonymous_namespace_EventSources();
-        g_145c07ed8 = nullptr;
-    }
-}
-}   // namespace f4m_141b82990
-
 // @f4 0x141b829b0
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::ExtensionToDB,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::ExtensionToDB> > >::KillSDM   bstsingleton.h:128
 namespace f4m_141b829c0 {
@@ -4384,60 +3894,6 @@ void BSTSingletonSDMBase_KillSDM()
     }
 }
 }   // namespace f4m_141b829c0
-
-// @f4 0x141b829e0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalLocations> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141b829f0 {
-// BSResource::`anonymous_namespace'::GlobalLocations: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_GlobalLocations {
-public:
-    virtual ~BSResource_Anonymous_namespace_GlobalLocations();
-};
-
-extern BSResource_Anonymous_namespace_GlobalLocations* g_145c07eb8;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::GlobalLocations>>>
-struct BSResource_Anonymous_namespace_GlobalLocationsSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_Anonymous_namespace_GlobalLocationsSDMBase::KillSDM()
-{
-    if (g_145c07eb8) {
-        g_145c07eb8->~BSResource_Anonymous_namespace_GlobalLocations();
-        g_145c07eb8 = nullptr;
-    }
-}
-}   // namespace f4m_141b829f0
-
-// @f4 0x141b82a10
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalPaths> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141b82a20 {
-// BSResource::`anonymous_namespace'::GlobalPaths: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_GlobalPaths {
-public:
-    virtual ~BSResource_Anonymous_namespace_GlobalPaths();
-};
-
-extern BSResource_Anonymous_namespace_GlobalPaths* g_145c07ec0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::GlobalPaths>>>
-struct BSResource_Anonymous_namespace_GlobalPathsSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_Anonymous_namespace_GlobalPathsSDMBase::KillSDM()
-{
-    if (g_145c07ec0) {
-        g_145c07ec0->~BSResource_Anonymous_namespace_GlobalPaths();
-        g_145c07ec0 = nullptr;
-    }
-}
-}   // namespace f4m_141b82a20
 
 // @f4 0x141b82a40
 // BSResource::`anonymous namespace'::GlobalPaths::MakeName   bsresource.cpp:729
@@ -4500,30 +3956,6 @@ namespace BSResource
 }
 }   // namespace f4m_141b82a50
 
-// @f4 0x141b82b00
-// BSResource::Location::Mount   bsresourcelocation.h:73
-namespace f4m_141b82b10 {
-class Job_141b82b10 {
-public:
-    virtual void Slot00();
-    virtual int Slot01();
-    bool done;  // 08
-};
-
-// src: reasoned; runs the job once (slot 1) and marks it done on success; returns the job result. Name unknown.
-int BSResource_Location_Mount(Job_141b82b10* job)
-{
-    if (!job->done) {
-        int result = job->Slot01();
-        if (result == 0) {
-            job->done = true;
-        }
-        return result;
-    }
-    return 0;
-}
-}   // namespace f4m_141b82b10
-
 // @f4 0x141b82ea0
 // BSResource::`anonymous namespace'::RegisterFoundStreamTraverser::ProcessName   bsresource.cpp:171
 namespace f4m_141b82eb0 {
@@ -4539,247 +3971,6 @@ extern "C" void BSResource_RegisterFoundStreamTraverser_ProcessName(void* self, 
     SDirectory2_HandlePolicy_ReleaseWriter(local);
 }
 }   // namespace f4m_141b82eb0
-
-// @f4 0x141b82ef0
-// BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::DevNull>::QBuffer   bstsingleton.h:212
-namespace f4m_141b82f00 {
-extern char DAT_145c07f60;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer() const
-{
-    return &DAT_145c07f60;
-}
-}   // namespace f4m_141b82f00
-
-// @f4 0x141b82f00
-// BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::EventSources>::QBuffer   bstsingleton.h:212
-namespace f4m_141b82f10 {
-extern char DAT_145c08bd0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer_2() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_2() const
-{
-    return &DAT_145c08bd0;
-}
-}   // namespace f4m_141b82f10
-
-// @f4 0x141b82f10
-// BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::ExtensionToDB>::QBuffer   bstsingleton.h:212
-namespace f4m_141b82f20 {
-extern char DAT_145c07f90;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer_3() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_3() const
-{
-    return &DAT_145c07f90;
-}
-}   // namespace f4m_141b82f20
-
-// @f4 0x141b82f20
-// BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalLocations>::QBuffer   bstsingleton.h:212
-namespace f4m_141b82f30 {
-extern char DAT_145c07ee0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer_4() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_4() const
-{
-    return &DAT_145c07ee0;
-}
-}   // namespace f4m_141b82f30
-
-// @f4 0x141b82f30
-// BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalPaths>::QBuffer   bstsingleton.h:212
-namespace f4m_141b82f40 {
-extern char DAT_145c07f20;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer_5() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_5() const
-{
-    return &DAT_145c07f20;
-}
-}   // namespace f4m_141b82f40
-
-// @f4 0x141b82f40
-// BSTSingletonSDM<BSResource::`anonymous namespace'::DevNull,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_141b82f50 {
-extern void* DAT_145c07ec8;
-
-void* BSTSingletonSDM_QInstance()
-{
-    return DAT_145c07ec8;
-}
-}   // namespace f4m_141b82f50
-
-// @f4 0x141b82f50
-// BSTSingletonSDM<BSResource::`anonymous namespace'::EventSources,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_141b82f60 {
-extern void* DAT_145c07ed8;
-
-void* BSTSingletonSDM_QInstance_2()
-{
-    return DAT_145c07ed8;
-}
-}   // namespace f4m_141b82f60
-
-// @f4 0x141b82f70
-// BSTSingletonSDM<BSResource::`anonymous namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_141b82f80 {
-extern void* DAT_145c07eb8;
-
-void* BSTSingletonSDM_QInstance_4()
-{
-    return DAT_145c07eb8;
-}
-}   // namespace f4m_141b82f80
-
-// @f4 0x141b82f80
-// BSTSingletonSDM<BSResource::`anonymous namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_141b82f90 {
-extern void* DAT_145c07ec0;
-
-void* BSTSingletonSDM_QInstance_5()
-{
-    return DAT_145c07ec0;
-}
-}   // namespace f4m_141b82f90
-
-// @f4 0x141b82f90
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::DevNull,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::DevNull> > >::QInstance   bstsingleton.h:138
-namespace f4m_141b82fa0 {
-extern void* DAT_145c07ec8;
-
-void* BSTSingletonSDMBase_QInstance()
-{
-    return DAT_145c07ec8;
-}
-}   // namespace f4m_141b82fa0
-
-// @f4 0x141b82fa0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::EventSources,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::EventSources> > >::QInstance   bstsingleton.h:138
-namespace f4m_141b82fb0 {
-extern void* DAT_145c07ed8;
-
-void* BSTSingletonSDMBase_QInstance_2()
-{
-    return DAT_145c07ed8;
-}
-}   // namespace f4m_141b82fb0
-
-// @f4 0x141b82fc0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalLocations> > >::QInstance   bstsingleton.h:138
-namespace f4m_141b82fd0 {
-extern void* DAT_145c07eb8;
-
-void* BSTSingletonSDMBase_QInstance_4()
-{
-    return DAT_145c07eb8;
-}
-}   // namespace f4m_141b82fd0
-
-// @f4 0x141b82fd0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalPaths> > >::QInstance   bstsingleton.h:138
-namespace f4m_141b82fe0 {
-extern void* DAT_145c07ec0;
-
-void* BSTSingletonSDMBase_QInstance_5()
-{
-    return DAT_145c07ec0;
-}
-}   // namespace f4m_141b82fe0
-
-// @f4 0x141b82fe0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::DevNull,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::DevNull> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_141b82ff0 {
-extern char DAT_145c07ec8;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr() const
-{
-    return &DAT_145c07ec8;
-}
-}   // namespace f4m_141b82ff0
-
-// @f4 0x141b82ff0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::EventSources,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::EventSources> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_141b83000 {
-extern char DAT_145c07ed8;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr_2() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_2() const
-{
-    return &DAT_145c07ed8;
-}
-}   // namespace f4m_141b83000
-
-// @f4 0x141b83010
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalLocations> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_141b83020 {
-extern char DAT_145c07eb8;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr_4() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_4() const
-{
-    return &DAT_145c07eb8;
-}
-}   // namespace f4m_141b83020
-
-// @f4 0x141b83020
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::GlobalPaths> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_141b83030 {
-extern char DAT_145c07ec0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr_5() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_5() const
-{
-    return &DAT_145c07ec0;
-}
-}   // namespace f4m_141b83030
 
 // @f4 0x141b83080
 // BSResource::`anonymous namespace'::ExtensionToDB::Register   bsresource.cpp:1033
@@ -4831,19 +4022,6 @@ bool Owner_141b83090::BSResource_ExtensionToDB_Register(int key, void* value)
     return result;
 }
 }   // namespace f4m_141b83090
-
-// @f4 0x141b830e0
-// BSResource::`anonymous namespace'::GlobalLocations::Register   bsresource.cpp:523
-namespace f4m_141b830f0 {
-void BSResource_GlobalLocations_FlushPendingMounts(void*, void*, int);
-void BSResource_GlobalLocations_Insert(void*, void*, int);
-
-void BSResource_GlobalLocations_Register(void* apArg1, void* apArg2, int apArg3)
-{
-    BSResource_GlobalLocations_FlushPendingMounts(apArg1, apArg2, apArg3);
-    BSResource_GlobalLocations_Insert(apArg1, apArg2, apArg3);
-}
-}   // namespace f4m_141b830f0
 
 // @f4 0x141b83520
 // BSResource::`anonymous namespace'::GlobalPaths::RemovePath   bsresource.cpp:787

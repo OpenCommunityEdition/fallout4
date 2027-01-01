@@ -529,75 +529,6 @@ uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMateria
 }
 }   // namespace f4m_142825e70
 
-// @f4 0x142826330
-// BSLightingShaderMaterialBase::GetDefault   bslightingshadermaterial.cpp:175
-namespace f4m_142826340 {
-extern void* BSLightingShaderMaterialBase_pLightingDefault;
-
-void* BSLightingShaderMaterialBase_GetDefault()
-{
-    return BSLightingShaderMaterialBase_pLightingDefault;
-}
-}   // namespace f4m_142826340
-
-// @f4 0x1428266d0
-// BSLightingShaderMaterialBase::ClearTextures   bslightingshadermaterial.cpp:827
-namespace f4m_1428266e0 {
-// One reference-counted object: vtable at +0x00 (slot 1 is DeleteThis), refcount at +0x08.
-class RefObject {
-public:
-    virtual ~RefObject() {}
-    virtual void DeleteThis() {}
-
-    void IncRefCount() {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount() {
-        long refCount = _InterlockedDecrement(&m_uiRefCount);
-        if (refCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;  // +0x08
-};
-
-// Owns one reference to a RefObject; assigning null releases the old object.
-template <class T>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer& operator=(T* rhs) {
-        if (m_pObject != rhs) {
-            if (rhs) rhs->IncRefCount();
-            T* old = m_pObject;
-            m_pObject = rhs;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-class BSLightingShaderMaterial {
-public:
-    char m_unk00[0x48];
-    BSTSmartPointer<RefObject> m_diffuseTexture;      // +0x48
-    BSTSmartPointer<RefObject> m_normalTexture;       // +0x50
-    BSTSmartPointer<RefObject> m_specularTexture;     // +0x58
-    BSTSmartPointer<RefObject> m_environmentTexture;  // +0x60
-};
-
-// src: RTTI (BSLightingShaderMaterial, virtual function slot 10)
-void BSLightingShaderMaterialBase_ClearTextures(BSLightingShaderMaterial* self) {
-    self->m_diffuseTexture = 0;
-    self->m_normalTexture = 0;
-    self->m_specularTexture = 0;
-    self->m_environmentTexture = 0;
-}
-}   // namespace f4m_1428266e0
-
 // @f4 0x142826760
 // BSLightingShaderMaterialBase::GetTextures   bslightingshadermaterial.cpp:846
 namespace f4m_142826770 {
@@ -695,21 +626,6 @@ void BSLightingShaderMaterial::SaveBinary(NiStream* stream) {
 }
 }   // namespace f4m_1428267d0
 
-// @f4 0x142826c80
-// BSLightingShaderMaterialBase::GetFeature   bslightingshadermaterial.cpp:342
-namespace f4m_142826c90 {
-int BSLightingShaderMaterialBase_GetFeature()
-{
-    return 0;
-}
-}   // namespace f4m_142826c90
-
-// @f4 0x142826c90
-// BSLightingShaderMaterialBase::GetType   bslightingshadermaterial.cpp:350
-namespace f4m_142826ca0 {
-int BSLightingShaderMaterialBase_GetType(void* self) { return 2; }
-}   // namespace f4m_142826ca0
-
 // @f4 0x142827260
 // BSLightingShaderMaterialBase::OnPrefetchTextures   bslightingshadermaterial.cpp:750
 namespace f4m_142827270 {
@@ -722,61 +638,6 @@ void* BSLightingShaderMaterialBase_OnPrefetchTextures(void* unused1, void* b, vo
     return BSTextureSet_AttemptPrefetch(a, b, DAT_1430967d8, 5, 0);
 }
 }   // namespace f4m_142827270
-
-// @f4 0x142827290
-// BSLightingShaderMaterialBase::OnLoadTextureSet   bslightingshadermaterial.cpp:700
-namespace f4m_1428272a0 {
-void BSLightingShaderMaterialBase_LoadBaseTextures();
-
-void BSLightingShaderMaterialBase_OnLoadTextureSet(void)
-{
-    BSLightingShaderMaterialBase_LoadBaseTextures();
-    return;
-}
-}   // namespace f4m_1428272a0
-
-// @f4 0x1428272a0
-// BSLightingShaderMaterialBase::OnLoadTextureSet   bslightingshadermaterial.cpp:707
-namespace f4m_1428272b0 {
-void BSLightingShaderMaterialBase_LoadBaseTextures_2();
-
-void BSLightingShaderMaterialBase_OnLoadTextureSet_2(void)
-{
-    BSLightingShaderMaterialBase_LoadBaseTextures_2();
-    return;
-}
-}   // namespace f4m_1428272b0
-
-// @f4 0x1428272b0
-// BSLightingShaderMaterialBase::DoReceiveValuesFromRootMaterial   bslightingshadermaterial.cpp:288
-namespace f4m_1428272c0 {
-class BSLightingShaderMaterial;
-
-void BSLightingShaderMaterialBase_DoReceiveValuesFromRootMaterial(BSLightingShaderMaterial*)
-{
-}
-}   // namespace f4m_1428272c0
-
-// @f4 0x1428272c0
-// BSLightingShaderMaterialBase::DoIsCopy   bslightingshadermaterial.cpp:283
-namespace f4m_1428272d0 {
-void BSLightingShaderMaterialBase_IsBaseCopy();
-
-void BSLightingShaderMaterialBase_DoIsCopy(void)
-{
-    BSLightingShaderMaterialBase_IsBaseCopy();
-    return;
-}
-}   // namespace f4m_1428272d0
-
-// @f4 0x142827380
-// BSLightingShaderMaterial::GetFeature   bslightingshadermaterial.cpp:966
-namespace f4m_142827390 {
-int BSLightingShaderMaterial_GetFeature()
-{
-    return 0;
-}
-}   // namespace f4m_142827390
 
 // @f4 0x142827390
 // BSLightingShaderMaterial::CreateDefault   bslightingshadermaterial.cpp:975
@@ -842,24 +703,6 @@ void BSLightingShaderMaterial_CreateDefault()
     }
 }
 }   // namespace f4m_1428273a0
-
-// @f4 0x1428273f0
-// BSLightingShaderMaterial::DestroyDefault   bslightingshadermaterial.cpp:988
-namespace f4m_142827400 {
-struct Registry;
-struct Registration;
-
-extern Registry* DAT_1459d96a0;
-extern Registration* BSLightingShaderMaterialBase_pLightingDefault;
-
-void BSMaterialManager_UnregisterMaterial(Registry* registry, Registration* registration);
-
-void BSLightingShaderMaterial_DestroyDefault()
-{
-    BSMaterialManager_UnregisterMaterial(DAT_1459d96a0, BSLightingShaderMaterialBase_pLightingDefault);
-    BSLightingShaderMaterialBase_pLightingDefault = 0;
-}
-}   // namespace f4m_142827400
 
 // @f4 0x142827420
 // BSLightingShaderMaterialEnvmap::BSLightingShaderMaterialEnvmap   bslightingshadermaterial.cpp:1017
@@ -1255,132 +1098,6 @@ uint32_t BSLightingShaderMaterialEnvmap::BSLightingShaderMaterialEnvmap_ComputeC
 }
 }   // namespace f4m_142827690
 
-// @f4 0x1428276f0
-// BSLightingShaderMaterialEnvmap::ClearTextures   bslightingshadermaterial.cpp:1161
-namespace f4m_142827700 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-// A counted pointer with assignment from a raw pointer (the new object's count raised, the old one released).
-template <class T>
-class NiPointerAssign : public NiPointer<T>
-{
-public:
-	NiPointerAssign& operator=(T* a_rhs)
-	{
-		if (this->m_object != a_rhs) {
-			if (a_rhs) {
-				_InterlockedIncrement(&a_rhs->m_refCount);
-			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-};
-
-// A derived part with two counted pointers at +0xc0 and +0xc8; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0C8B : CountedCopyBase
-{
-	NiPointerAssign<NiRefObject> m_objectC0;  // c0
-	NiPointerAssign<NiRefObject> m_objectC8;  // c8
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialEnvmap_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets each counted pointer at +0xc0 and +0xc8 to null,
-// releasing what it held (store before release).
-void CountedResetC0C8B::BSLightingShaderMaterialEnvmap_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	m_objectC0 = 0;
-	m_objectC8 = 0;
-}
-}   // namespace f4m_142827700
-
 // @f4 0x142827760
 // BSLightingShaderMaterialEnvmap::GetTextures   bslightingshadermaterial.cpp:1175
 namespace f4m_142827770 {
@@ -1455,12 +1172,6 @@ uint32_t GetTextures(BSLightingShaderMaterialEnvmap* material, NiSourceTexture**
     return count;
 }
 }   // namespace f4m_142827770
-
-// @f4 0x1428277f0
-// BSLightingShaderMaterialEnvmap::GetFeature   bslightingshadermaterial.cpp:1193
-namespace f4m_142827800 {
-int BSLightingShaderMaterialEnvmap_GetFeature(void* self) { return 1; }
-}   // namespace f4m_142827800
 
 // @f4 0x142827800
 // BSLightingShaderMaterialEnvmap::SaveBinary   bslightingshadermaterial.cpp:1203
@@ -1778,27 +1489,6 @@ void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(const BSTextureSet* apText
         spEnvTexture = DAT_146541fc8;
 }
 }   // namespace f4m_142827a70
-
-// @f4 0x142827b30
-// BSLightingShaderMaterialEnvmap::DoReceiveValuesFromRootMaterial   bslightingshadermaterial.cpp:1054
-namespace f4m_142827b40 {
-struct Source_142827b40 {
-    char pad00[0x54];
-    bool value;  // 54
-};
-struct Object_142827b40 {
-    char pad00[0xd5];
-    bool value;  // D5
-};
-
-// Takes the source's flag (+0x54) unless the object's flag (+0xd5) is already set.
-void BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial(Object_142827b40* object, Source_142827b40* source)
-{
-    if (!object->value) {
-        object->value = source->value;
-    }
-}
-}   // namespace f4m_142827b40
 
 // @f4 0x142827b50
 // BSLightingShaderMaterialEye::BSLightingShaderMaterialEye   bslightingshadermaterial.cpp:1347
@@ -2243,132 +1933,6 @@ uint32_t BSLightingShaderMaterialEye::ComputeCRC32(uint32_t unique, bool combini
 }
 }   // namespace f4m_142827e40
 
-// @f4 0x142827f00
-// BSLightingShaderMaterialEye::ClearTextures   bslightingshadermaterial.cpp:1477
-namespace f4m_142827f10 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-// A counted pointer with assignment from a raw pointer (the new object's count raised, the old one released).
-template <class T>
-class NiPointerAssign : public NiPointer<T>
-{
-public:
-	NiPointerAssign& operator=(T* a_rhs)
-	{
-		if (this->m_object != a_rhs) {
-			if (a_rhs) {
-				_InterlockedIncrement(&a_rhs->m_refCount);
-			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-};
-
-// A derived part with two counted pointers at +0xc0 and +0xc8; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0C8 : CountedCopyBase
-{
-	NiPointerAssign<NiRefObject> m_objectC0;  // c0
-	NiPointerAssign<NiRefObject> m_objectC8;  // c8
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialEye_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets each counted pointer at +0xc0 and +0xc8 to null,
-// releasing what it held (store before release).
-void CountedResetC0C8::BSLightingShaderMaterialEye_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	m_objectC0 = 0;
-	m_objectC8 = 0;
-}
-}   // namespace f4m_142827f10
-
 // @f4 0x142827f70
 // BSLightingShaderMaterialEye::GetTextures   bslightingshadermaterial.cpp:1491
 namespace f4m_142827f80 {
@@ -2443,12 +2007,6 @@ uint32_t GetTextures(BSLightingShaderMaterialEye* material, NiSourceTexture** te
     return count;
 }
 }   // namespace f4m_142827f80
-
-// @f4 0x142828000
-// BSLightingShaderMaterialEye::GetFeature   bslightingshadermaterial.cpp:1509
-namespace f4m_142828010 {
-int BSLightingShaderMaterialEye_GetFeature(void* self) { return 16; }
-}   // namespace f4m_142828010
 
 // @f4 0x142828010
 // BSLightingShaderMaterialEye::SaveBinary   bslightingshadermaterial.cpp:1519
@@ -3494,116 +3052,6 @@ unsigned int GlowmapMaterialHash::BSLightingShaderMaterialGlowmap_ComputeCRC32()
 }
 }   // namespace f4m_1428283c0
 
-// @f4 0x142828410
-// BSLightingShaderMaterialGlowmap::ClearTextures   bslightingshadermaterial.cpp:1755
-namespace f4m_142828420 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-
-// A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0B : CountedCopyBase
-{
-	NiPointer<NiRefObject> m_objectC0;  // c0
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialGlowmap_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
-// held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0B::BSLightingShaderMaterialGlowmap_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	NiRefObject* old = m_objectC0.m_object;
-	if (old) {
-		m_objectC0.m_object = 0;
-		if (_InterlockedDecrement(&old->m_refCount) == 0) {
-			old->DeleteThis();
-		}
-	}
-}
-}   // namespace f4m_142828420
-
 // @f4 0x142828460
 // BSLightingShaderMaterialGlowmap::GetTextures   bslightingshadermaterial.cpp:1768
 namespace f4m_142828470 {
@@ -3674,12 +3122,6 @@ uint32_t GetTextures(BSLightingShaderMaterialGlowmap* material, NiSourceTexture*
     return count;
 }
 }   // namespace f4m_142828470
-
-// @f4 0x1428284d0
-// BSLightingShaderMaterialGlowmap::GetFeature   bslightingshadermaterial.cpp:1784
-namespace f4m_1428284e0 {
-int BSLightingShaderMaterialGlowmap_GetFeature(void* self) { return 2; }
-}   // namespace f4m_1428284e0
 
 // @f4 0x1428284e0
 // BSLightingShaderMaterialGlowmap::OnLoadTextureSet   bslightingshadermaterial.cpp:1737
@@ -4491,116 +3933,6 @@ unsigned int ParallaxMaterialHash::BSLightingShaderMaterialParallax_ComputeCRC32
 }
 }   // namespace f4m_142828740
 
-// @f4 0x142828790
-// BSLightingShaderMaterialParallax::ClearTextures   bslightingshadermaterial.cpp:1963
-namespace f4m_1428287a0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-
-// A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0C : CountedCopyBase
-{
-	NiPointer<NiRefObject> m_objectC0;  // c0
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialParallax_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
-// held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0C::BSLightingShaderMaterialParallax_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	NiRefObject* old = m_objectC0.m_object;
-	if (old) {
-		m_objectC0.m_object = 0;
-		if (_InterlockedDecrement(&old->m_refCount) == 0) {
-			old->DeleteThis();
-		}
-	}
-}
-}   // namespace f4m_1428287a0
-
 // @f4 0x1428287e0
 // BSLightingShaderMaterialParallax::GetTextures   bslightingshadermaterial.cpp:1976
 namespace f4m_1428287f0 {
@@ -4671,12 +4003,6 @@ uint32_t GetTextures(BSLightingShaderMaterialParallax* material, NiSourceTexture
     return count;
 }
 }   // namespace f4m_1428287f0
-
-// @f4 0x142828850
-// BSLightingShaderMaterialParallax::GetFeature   bslightingshadermaterial.cpp:2010
-namespace f4m_142828860 {
-int BSLightingShaderMaterialParallax_GetFeature(void* self) { return 3; }
-}   // namespace f4m_142828860
 
 // @f4 0x142828860
 // BSLightingShaderMaterialParallax::OnPrefetchTextures   bslightingshadermaterial.cpp:1932
@@ -5583,116 +4909,6 @@ unsigned int ParallaxOccMaterialHash::BSLightingShaderMaterialParallaxOcc_Comput
 }
 }   // namespace f4m_142828b60
 
-// @f4 0x142828be0
-// BSLightingShaderMaterialParallaxOcc::ClearTextures   bslightingshadermaterial.cpp:2209
-namespace f4m_142828bf0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-
-// A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0D : CountedCopyBase
-{
-	NiPointer<NiRefObject> m_objectC0;  // c0
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialParallaxOcc_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
-// held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0D::BSLightingShaderMaterialParallaxOcc_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	NiRefObject* old = m_objectC0.m_object;
-	if (old) {
-		m_objectC0.m_object = 0;
-		if (_InterlockedDecrement(&old->m_refCount) == 0) {
-			old->DeleteThis();
-		}
-	}
-}
-}   // namespace f4m_142828bf0
-
 // @f4 0x142828c30
 // BSLightingShaderMaterialParallaxOcc::GetTextures   bslightingshadermaterial.cpp:1994
 namespace f4m_142828c40 {
@@ -5763,12 +4979,6 @@ uint32_t GetTextures(BSLightingShaderMaterialParallaxOcc* material, NiSourceText
     return count;
 }
 }   // namespace f4m_142828c40
-
-// @f4 0x142828ca0
-// BSLightingShaderMaterialParallaxOcc::GetFeature   bslightingshadermaterial.cpp:2220
-namespace f4m_142828cb0 {
-int BSLightingShaderMaterialParallaxOcc_GetFeature(void* self) { return 7; }
-}   // namespace f4m_142828cb0
 
 // @f4 0x142828cb0
 // BSLightingShaderMaterialParallaxOcc::SaveBinary   bslightingshadermaterial.cpp:2230
@@ -6687,116 +5897,6 @@ unsigned int BSLightingShaderMaterialDismemberment_ComputeCRC32(BSLightingShader
 }
 }   // namespace f4m_142829070
 
-// @f4 0x1428290c0
-// BSLightingShaderMaterialDismemberment::ClearTextures   bslightingshadermaterial.cpp:2472
-namespace f4m_1428290d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-
-// A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0 : CountedCopyBase
-{
-	NiPointer<NiRefObject> m_objectC0;  // c0
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialDismemberment_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
-// held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0::BSLightingShaderMaterialDismemberment_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	NiRefObject* old = m_objectC0.m_object;
-	if (old) {
-		m_objectC0.m_object = 0;
-		if (_InterlockedDecrement(&old->m_refCount) == 0) {
-			old->DeleteThis();
-		}
-	}
-}
-}   // namespace f4m_1428290d0
-
 // @f4 0x142829110
 // BSLightingShaderMaterialDismemberment::GetTextures   bslightingshadermaterial.cpp:2345
 namespace f4m_142829120 {
@@ -6867,36 +5967,6 @@ uint32_t GetTextures(BSLightingShaderMaterialDismemberment* material, NiSourceTe
     return count;
 }
 }   // namespace f4m_142829120
-
-// @f4 0x142829180
-// BSLightingShaderMaterialDismemberment::GetFeature   bslightingshadermaterial.cpp:2483
-namespace f4m_142829190 {
-int BSLightingShaderMaterialDismemberment_GetFeature(void* self) { return 20; }
-}   // namespace f4m_142829190
-
-// @f4 0x142829190
-// BSLightingShaderMaterialDismemberment::SaveBinary   bslightingshadermaterial.cpp:2493
-namespace f4m_1428291a0 {
-void BSLightingShaderMaterialBase_SaveBinary();
-
-void BSLightingShaderMaterialDismemberment_SaveBinary(void)
-{
-    BSLightingShaderMaterialBase_SaveBinary();
-    return;
-}
-}   // namespace f4m_1428291a0
-
-// @f4 0x1428291a0
-// BSLightingShaderMaterialDismemberment::LoadBinary   bslightingshadermaterial.cpp:2503
-namespace f4m_1428291b0 {
-void BSLightingShaderMaterialBase_LoadBinary();
-
-void BSLightingShaderMaterialDismemberment_LoadBinary(void)
-{
-    BSLightingShaderMaterialBase_LoadBinary();
-    return;
-}
-}   // namespace f4m_1428291b0
 
 // @f4 0x1428291b0
 // BSLightingShaderMaterialDismemberment::OnPrefetchTextures   bslightingshadermaterial.cpp:2434
@@ -7786,116 +6856,6 @@ unsigned int FaceMaterialHash::BSLightingShaderMaterialFace_ComputeCRC32()
 }
 }   // namespace f4m_142829490
 
-// @f4 0x1428294e0
-// BSLightingShaderMaterialFace::ClearTextures   bslightingshadermaterial.cpp:2717
-namespace f4m_1428294f0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-
-// A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0E : CountedCopyBase
-{
-	NiPointer<NiRefObject> m_objectC0;  // c0
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialFace_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
-// held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0E::BSLightingShaderMaterialFace_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	NiRefObject* old = m_objectC0.m_object;
-	if (old) {
-		m_objectC0.m_object = 0;
-		if (_InterlockedDecrement(&old->m_refCount) == 0) {
-			old->DeleteThis();
-		}
-	}
-}
-}   // namespace f4m_1428294f0
-
 // @f4 0x142829530
 // BSLightingShaderMaterialFace::GetTextures   bslightingshadermaterial.cpp:2730
 namespace f4m_142829540 {
@@ -7966,25 +6926,6 @@ uint32_t GetTextures(BSLightingShaderMaterialFace* material, NiSourceTexture** t
     return count;
 }
 }   // namespace f4m_142829540
-
-// @f4 0x1428295a0
-// BSLightingShaderMaterialFace::GetFeature   bslightingshadermaterial.cpp:2746
-namespace f4m_1428295b0 {
-int BSLightingShaderMaterialFace_GetFeature(void* self) { return 4; }
-}   // namespace f4m_1428295b0
-
-// @f4 0x1428295b0
-// BSLightingShaderMaterialFace::OnPrefetchTextures   bslightingshadermaterial.cpp:2648
-namespace f4m_1428295c0 {
-extern char ctextures_6[];
-void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
-
-// Calls BSTextureSet_AttemptPrefetch for the third argument with the 6-entry table at 0x143096828.
-void* BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* b, void* a)
-{
-    return BSTextureSet_AttemptPrefetch(a, b, ctextures_6, 6, 0);
-}
-}   // namespace f4m_1428295c0
 
 // @f4 0x1428295e0
 // BSLightingShaderMaterialFace::OnLoadTextureSet   bslightingshadermaterial.cpp:2668
@@ -8156,41 +7097,6 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet_2(Object2* apArg1, Object* ap
 }
 }   // namespace f4m_1428296e0
 
-// @f4 0x1428297e0
-// BSLightingShaderMaterialSkinTint::BSLightingShaderMaterialSkinTint   bslightingshadermaterial.cpp:2822
-namespace f4m_1428297f0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0xb8];
-	unsigned __int64 uc0;
-	unsigned __int64 uc8;
-};
-extern void* DAT_1430962c8[];
-void BSLightingShaderMaterialBase_ctor(Object* apThis);
-
-Object* BSLightingShaderMaterialSkinTint_ctor(Object* apThis)
-{
-	BSLightingShaderMaterialBase_ctor(apThis);
-	apThis->pVtable = DAT_1430962c8;
-	apThis->uc0 = 0;
-	apThis->uc8 = 0;
-	return apThis;
-}
-}   // namespace f4m_1428297f0
-
-// @f4 0x142829820
-// BSLightingShaderMaterialSkinTint::~BSLightingShaderMaterialSkinTint   bslightingshadermaterial.cpp:2829
-namespace f4m_142829830 {
-struct Obj {
-    void* m_value;
-};
-
-extern "C" char DAT_1430962c8;
-extern "C" void BSLightingShaderMaterialBase_dtor(Obj*);
-void BSLightingShaderMaterialSkinTint_dtor(Obj* self) { self->m_value = &DAT_1430962c8; BSLightingShaderMaterialBase_dtor(self); }
-}   // namespace f4m_142829830
-
 // @f4 0x142829840
 // BSLightingShaderMaterialSkinTint::Create   bslightingshadermaterial.cpp:2837
 namespace f4m_142829850 {
@@ -8280,87 +7186,6 @@ uint32_t BSLightingShaderMaterialSkinTint_ComputeCRC32(Object_142829930* object)
     return result;
 }
 }   // namespace f4m_142829930
-
-// @f4 0x142829960
-// BSLightingShaderMaterialSkinTint::GetFeature   bslightingshadermaterial.cpp:2887
-namespace f4m_142829970 {
-int BSLightingShaderMaterialSkinTint_GetFeature(void* self) { return 5; }
-}   // namespace f4m_142829970
-
-// @f4 0x142829970
-// BSLightingShaderMaterialSkinTint::SaveBinary   bslightingshadermaterial.cpp:2897
-namespace f4m_142829980 {
-struct NiStream;
-struct ColorChannels { float red, green, blue; };
-
-struct SkinTintMaterial {
-    char base[0xC0];
-    ColorChannels tint;
-};
-
-void BSLightingShaderMaterialBase_SaveBinary(SkinTintMaterial* material, NiStream* stream);
-void NiColorA_SaveBinary(const ColorChannels* tint, NiStream* stream);
-
-void BSLightingShaderMaterialSkinTint_SaveBinary(SkinTintMaterial* material, NiStream* stream) {
-    BSLightingShaderMaterialBase_SaveBinary(material, stream);
-    NiColorA_SaveBinary(&material->tint, stream);
-}
-}   // namespace f4m_142829980
-
-// @f4 0x1428299b0
-// BSLightingShaderMaterialSkinTint::LoadBinary   bslightingshadermaterial.cpp:2908
-namespace f4m_1428299c0 {
-struct NiStream;
-
-struct SkinTintColor {
-    float red;
-    float green;
-    float blue;
-};
-
-struct SkinTintMaterial {
-    char base[0xc0];
-    SkinTintColor tint;
-};
-
-extern void BSLightingShaderMaterialBase_LoadBinary(SkinTintMaterial*, NiStream*);
-extern void NiColorA_LoadBinary(SkinTintColor*, NiStream*);
-
-void BSLightingShaderMaterialSkinTint_LoadBinary(SkinTintMaterial* material, NiStream* stream)
-{
-    BSLightingShaderMaterialBase_LoadBinary(material, stream);
-    NiColorA_LoadBinary(&material->tint, stream);
-}
-}   // namespace f4m_1428299c0
-
-// @f4 0x1428299f0
-// BSLightingShaderMaterialHairTint::BSLightingShaderMaterialHairTint   bslightingshadermaterial.cpp:2999
-namespace f4m_142829a00 {
-struct HairTintMaterial
-{
-    const void* dispatch;
-    uint8_t baseMaterial[0xb8];
-    float tintRed;
-    float tintGreen;
-    float tintBlue;
-};
-
-extern const void* DAT_143096368[];
-extern const float NiColor_WHITE;
-extern const float DAT_143848c24;
-extern const float DAT_143848c28;
-void BSLightingShaderMaterialBase_ctor(HairTintMaterial* material);
-
-HairTintMaterial* BSLightingShaderMaterialHairTint_ctor(HairTintMaterial* material)
-{
-    BSLightingShaderMaterialBase_ctor(material);
-    material->dispatch = DAT_143096368;
-    memcpy(&material->tintRed, &NiColor_WHITE, sizeof(float));
-    memcpy(&material->tintGreen, &DAT_143848c24, sizeof(float));
-    memcpy(&material->tintBlue, &DAT_143848c28, sizeof(float));
-    return material;
-}
-}   // namespace f4m_142829a00
 
 // @f4 0x142829a40
 // BSLightingShaderMaterialHairTint::Create   bslightingshadermaterial.cpp:3007
@@ -8485,123 +7310,6 @@ uint32_t BSLightingShaderMaterialHairTint::BSLightingShaderMaterialHairTint_Comp
     return result;
 }
 }   // namespace f4m_142829b30
-
-// @f4 0x142829b60
-// BSLightingShaderMaterialHairTint::GetFeature   bslightingshadermaterial.cpp:3060
-namespace f4m_142829b70 {
-int BSLightingShaderMaterialHairTint_GetFeature(void* self) { return 6; }
-}   // namespace f4m_142829b70
-
-// @f4 0x142829b70
-// BSLightingShaderMaterialHairTint::SaveBinary   bslightingshadermaterial.cpp:3070
-namespace f4m_142829b80 {
-// Saves a hair tint lighting material: the base material's data, then its tint color.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-// Private stand-ins until include/ has the types.
-struct NiStream;
-
-// Layout after CommonLibF4 NiColor.h.
-class NiColor
-{
-public:
-    void NiColor_SaveBinary(NiStream* stream);   // writes the color
-
-    float r;
-    float g;
-    float b;
-};
-
-class BSLightingShaderMaterial
-{
-public:
-    void SaveBinary(NiStream* stream);   // name from the shared symbol map
-};
-
-// src: RTTI (BSLightingShaderMaterialBase)
-class BSLightingShaderMaterialBase : public BSLightingShaderMaterial
-{
-public:
-    unsigned char unknown000[0xC0];
-};
-
-// src: RTTI (BSLightingShaderMaterialHairTint); the tint color as F4SE NiMaterials.h names it (saved as three
-// components, so a color without alpha).
-class BSLightingShaderMaterialHairTint : public BSLightingShaderMaterialBase
-{
-public:
-    void BSLightingShaderMaterialHairTint_SaveBinary(NiStream* stream);
-
-    NiColor kTintColor;
-};
-
-void BSLightingShaderMaterialHairTint::BSLightingShaderMaterialHairTint_SaveBinary(NiStream* stream)
-{
-    BSLightingShaderMaterial::SaveBinary(stream);
-    kTintColor.NiColor_SaveBinary(stream);
-}
-}   // namespace f4m_142829b80
-
-// @f4 0x142829bb0
-// BSLightingShaderMaterialHairTint::LoadBinary   bslightingshadermaterial.cpp:3081
-namespace f4m_142829bc0 {
-// Loads a hair tint lighting material: the base material's data, then its tint color; files older than version
-// 0x7A kept the lookup scale in the tint's first component.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; the stream's header after CommonLibF4 NiStream.h.
-struct BSStreamHeader
-{
-    uint32_t version;
-};
-
-struct NiStream
-{
-    unsigned char unknown000[0x8];
-    BSStreamHeader header;
-};
-
-// Layout after CommonLibF4 NiColor.h.
-class NiColor
-{
-public:
-    void NiColor_LoadBinary(NiStream* stream);   // reads the color
-
-    float r;
-    float g;
-    float b;
-};
-
-// src: RTTI (BSLightingShaderMaterialBase); fLookupScale as F4SE NiMaterials.h names it.
-class BSLightingShaderMaterialBase
-{
-public:
-    void BSLightingShaderMaterialBase_LoadBinary(NiStream* stream);   // BSLightingShaderMaterialBase::LoadBinary
-
-    unsigned char unknown000[0xB8];
-    float fLookupScale;
-    unsigned char unknown0BC[0x4];
-};
-
-// src: RTTI (BSLightingShaderMaterialHairTint); the tint color as F4SE NiMaterials.h names it (saved as three
-// components, so a color without alpha).
-class BSLightingShaderMaterialHairTint : public BSLightingShaderMaterialBase
-{
-public:
-    void BSLightingShaderMaterialHairTint_LoadBinary(NiStream* stream);
-
-    NiColor kTintColor;
-};
-
-void BSLightingShaderMaterialHairTint::BSLightingShaderMaterialHairTint_LoadBinary(NiStream* stream)
-{
-    BSLightingShaderMaterialBase::BSLightingShaderMaterialBase_LoadBinary(stream);
-    kTintColor.NiColor_LoadBinary(stream);
-    if (stream->header.version < 0x7A)
-        fLookupScale = kTintColor.r;
-}
-}   // namespace f4m_142829bc0
 
 // @f4 0x142829c10
 // BSLightingShaderMaterialLandscape::BSLightingShaderMaterialLandscape   bslightingshadermaterial.cpp:3178
@@ -9131,43 +7839,6 @@ uint32_t BSLightingShaderMaterialLandscape::BSLightingShaderMaterialLandscape_Ge
 }
 }   // namespace f4m_14282a320
 
-// @f4 0x14282a410
-// BSLightingShaderMaterialLandscape::GetFeature   bslightingshadermaterial.cpp:3318
-namespace f4m_14282a420 {
-int BSLightingShaderMaterialLandscape_GetFeature(void* self) { return 19; }
-}   // namespace f4m_14282a420
-
-// @f4 0x14282a420
-// BSLightingShaderMaterialLandscape::InitINISettings   bslightingshadermaterial.cpp:3328
-namespace f4m_14282a430 {
-extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecScale;
-extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecPowerScale;
-extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecMin;
-extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_EnvMapScale;
-extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_FresnelPower;
-extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_Metalness;
-extern uint8_t DAT_1438c7ca0;
-extern float DAT_1438c7cb8;
-extern float DAT_1438c7cd0;
-extern float DAT_1438c7ce8;
-extern float DAT_1438c7d00;
-extern float DAT_1438c7d18;
-extern float DAT_1438c7d30;
-extern uint8_t BSLightingShaderMaterialLandscape_bCachedDefaultLandscape_WetnessControl_UseScreenSpaceRef;
-
-uint32_t BSLightingShaderMaterialLandscape_InitINISettings()
-{
-    BSLightingShaderMaterialLandscape_bCachedDefaultLandscape_WetnessControl_UseScreenSpaceRef = DAT_1438c7ca0;
-    BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecScale = DAT_1438c7cb8;
-    BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecPowerScale = DAT_1438c7cd0;
-    BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecMin = DAT_1438c7ce8;
-    BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_EnvMapScale = DAT_1438c7d00;
-    BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_FresnelPower = DAT_1438c7d18;
-    BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_Metalness = DAT_1438c7d30;
-    return DAT_1438c7ca0;
-}
-}   // namespace f4m_14282a430
-
 // @f4 0x14282a4a0
 // BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape   bslightingshadermaterial.cpp:3466
 namespace f4m_14282a4b0 {
@@ -9526,134 +8197,6 @@ void BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape_
 }
 }   // namespace f4m_14282a6c0
 
-// @f4 0x14282a7a0
-// BSLightingShaderMaterialLODLandscape::ClearTextures   bslightingshadermaterial.cpp:3512
-namespace f4m_14282a7b0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-// A counted pointer with assignment from a raw pointer (the new object's count raised, the old one released).
-template <class T>
-class NiPointerAssign : public NiPointer<T>
-{
-public:
-	NiPointerAssign& operator=(T* a_rhs)
-	{
-		if (this->m_object != a_rhs) {
-			if (a_rhs) {
-				_InterlockedIncrement(&a_rhs->m_refCount);
-			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-};
-
-// A derived part with three counted pointers at +0xc0, +0xc8 and +0xd0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0D0 : CountedCopyBase
-{
-	NiPointerAssign<NiRefObject> m_objectC0;  // c0
-	NiPointerAssign<NiRefObject> m_objectC8;  // c8
-	NiPointerAssign<NiRefObject> m_objectD0;  // d0
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialLODLandscape_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets each counted pointer at +0xc0, +0xc8, +0xd0 to null,
-// releasing what it held (store before release).
-void CountedResetC0D0::BSLightingShaderMaterialLODLandscape_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	m_objectC0 = 0;
-	m_objectC8 = 0;
-	m_objectD0 = 0;
-}
-}   // namespace f4m_14282a7b0
-
 // @f4 0x14282a830
 // BSLightingShaderMaterialLODLandscape::GetTextures   bslightingshadermaterial.cpp:3527
 namespace f4m_14282a840 {
@@ -9732,41 +8275,6 @@ uint32_t GetTextures(BSLightingShaderMaterialLODLandscape* material, NiSourceTex
     return count;
 }
 }   // namespace f4m_14282a840
-
-// @f4 0x14282a8d0
-// BSLightingShaderMaterialLODLandscape::GetFeature   bslightingshadermaterial.cpp:3547
-namespace f4m_14282a8e0 {
-int BSLightingShaderMaterialLODLandscape_GetFeature(void* self) { return 18; }
-}   // namespace f4m_14282a8e0
-
-// @f4 0x14282a8e0
-// BSLightingShaderMaterialSnow::BSLightingShaderMaterialSnow   bslightingshadermaterial.cpp:3644
-namespace f4m_14282a8f0 {
-struct SnowMaterial
-{
-    const void* dispatch;
-    uint8_t baseMaterial[0xb8];
-    uint32_t snowParameters[4];
-};
-
-extern const void* DAT_143096548[];
-extern uint32_t NiColorA_WHITE;
-extern uint32_t DAT_143848ca4;
-extern uint32_t DAT_143848ca8;
-extern uint32_t DAT_143848cac;
-void BSLightingShaderMaterialBase_ctor(SnowMaterial* material);
-
-SnowMaterial* BSLightingShaderMaterialSnow_ctor(SnowMaterial* material)
-{
-    BSLightingShaderMaterialBase_ctor(material);
-    material->dispatch = DAT_143096548;
-    material->snowParameters[0] = NiColorA_WHITE;
-    material->snowParameters[1] = DAT_143848ca4;
-    material->snowParameters[2] = DAT_143848ca8;
-    material->snowParameters[3] = DAT_143848cac;
-    return material;
-}
-}   // namespace f4m_14282a8f0
 
 // @f4 0x14282a940
 // BSLightingShaderMaterialSnow::Create   bslightingshadermaterial.cpp:3652
@@ -9878,72 +8386,6 @@ uint32_t BSLightingShaderMaterialSnow_ComputeCRC32(Object_14282aa50* object)
     return result;
 }
 }   // namespace f4m_14282aa50
-
-// @f4 0x14282aa80
-// BSLightingShaderMaterialSnow::GetFeature   bslightingshadermaterial.cpp:3704
-namespace f4m_14282aa90 {
-int BSLightingShaderMaterialSnow_GetFeature(void* self) { return 14; }
-}   // namespace f4m_14282aa90
-
-// @f4 0x14282aa90
-// BSLightingShaderMaterialSnow::SaveBinary   bslightingshadermaterial.cpp:3714
-namespace f4m_14282aaa0 {
-struct NiStream;
-
-struct SnowColor {
-    float red;
-    float green;
-    float blue;
-};
-
-// src: RTTI and SaveBinary symbol
-class BSLightingShaderMaterial {
-public:
-    void SaveBinary(NiStream* stream);
-    char base[0xc0];
-};
-
-struct SnowMaterial : BSLightingShaderMaterial {
-    SnowColor tint;
-};
-
-extern void NiColorA_SaveBinary(const SnowColor* color, NiStream* stream);
-
-void BSLightingShaderMaterialSnow_SaveBinary(SnowMaterial* material, NiStream* stream)
-{
-    material->SaveBinary(stream);
-    NiColorA_SaveBinary(&material->tint, stream);
-}
-}   // namespace f4m_14282aaa0
-
-// @f4 0x14282aad0
-// BSLightingShaderMaterialSnow::LoadBinary   bslightingshadermaterial.cpp:3725
-namespace f4m_14282aae0 {
-struct SnowMaterialStream_14282aae0;
-
-struct SnowColor_14282aae0 {
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
-
-struct BSLightingShaderMaterialSnow {
-    char unknown[0xc0];
-    SnowColor_14282aae0 color;
-
-    void BSLightingShaderMaterialSnow_LoadBinary(SnowMaterialStream_14282aae0* stream);
-};
-
-void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialSnow* material, SnowMaterialStream_14282aae0* stream);
-void NiColorA_LoadBinary(SnowColor_14282aae0* color, SnowMaterialStream_14282aae0* stream);
-
-void BSLightingShaderMaterialSnow::BSLightingShaderMaterialSnow_LoadBinary(SnowMaterialStream_14282aae0* stream)
-{
-    BSLightingShaderMaterialBase_LoadBinary(this, stream);
-    NiColorA_LoadBinary(&color, stream);
-}
-}   // namespace f4m_14282aae0
 
 // @f4 0x14282ab10
 // BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLayerParallax   bslightingshadermaterial.cpp:3822
@@ -10371,134 +8813,6 @@ uint32_t BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32(uint32_t uniqu
 }
 }   // namespace f4m_14282ae40
 
-// @f4 0x14282af10
-// BSLightingShaderMaterialMultiLayerParallax::ClearTextures   bslightingshadermaterial.cpp:3962
-namespace f4m_14282af20 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
-// counted pointers at +0x48 to +0x68 and +0x78, and the words at +0x38 to +0x40, +0x70 and +0x80 to +0xb8.
-struct CountedCopyBase
-{
-	void* m_unk00;  // 00
-	int m_unk08;  // 08
-	int m_unk0c;  // 0c
-	int m_unk10;  // 10
-	int m_unk14;  // 14
-	int m_unk18;  // 18
-	int m_unk1c;  // 1c
-	int m_unk20;  // 20
-	int m_unk24;  // 24
-	int m_unk28;  // 28
-	int m_unk2c;  // 2c
-	void* m_unk30;  // 30
-	int m_unk38;  // 38
-	int m_unk3c;  // 3c
-	int m_unk40;  // 40
-	int m_unk44;  // 44
-	NiPointer<NiRefObject> m_object48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
-	NiPointer<NiRefObject> m_object58;  // 58
-	NiPointer<NiRefObject> m_object60;  // 60
-	NiPointer<NiRefObject> m_object68;  // 68
-	int m_unk70;  // 70
-	int m_unk74;  // 74
-	NiPointer<NiRefObject> m_object78;  // 78
-	int m_unk80;  // 80
-	int m_unk84;  // 84
-	int m_unk88;  // 88
-	int m_unk8c;  // 8c
-	int m_unk90;  // 90
-	int m_unk94;  // 94
-	int m_unk98;  // 98
-	int m_unk9c;  // 9c
-	int m_unka0;  // a0
-	int m_unka4;  // a4
-	int m_unka8;  // a8
-	int m_unkac;  // ac
-	int m_unkb0;  // b0
-	int m_unkb4;  // b4
-	int m_unkb8;  // b8
-	int m_unkbc;  // bc
-
-	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
-};
-
-// A counted pointer with assignment from a raw pointer (the new object's count raised, the old one released).
-template <class T>
-class NiPointerAssign : public NiPointer<T>
-{
-public:
-	NiPointerAssign& operator=(T* a_rhs)
-	{
-		if (this->m_object != a_rhs) {
-			if (a_rhs) {
-				_InterlockedIncrement(&a_rhs->m_refCount);
-			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-};
-
-// A derived part with three counted pointers at +0xc0, +0xc8 and +0xd0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0D0B : CountedCopyBase
-{
-	NiPointerAssign<NiRefObject> m_objectC0;  // c0
-	NiPointerAssign<NiRefObject> m_objectC8;  // c8
-	NiPointerAssign<NiRefObject> m_objectD0;  // d0
-
-	void BSLightingShaderMaterialBase_ClearTextures();
-	void BSLightingShaderMaterialMultiLayerParallax_ClearTextures();
-};
-
-// Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets each counted pointer at +0xc0, +0xc8, +0xd0 to null,
-// releasing what it held (store before release).
-void CountedResetC0D0B::BSLightingShaderMaterialMultiLayerParallax_ClearTextures()
-{
-	BSLightingShaderMaterialBase_ClearTextures();
-	m_objectC0 = 0;
-	m_objectC8 = 0;
-	m_objectD0 = 0;
-}
-}   // namespace f4m_14282af20
-
 // @f4 0x14282afa0
 // BSLightingShaderMaterialMultiLayerParallax::GetTextures   bslightingshadermaterial.cpp:3977
 namespace f4m_14282afb0 {
@@ -10577,12 +8891,6 @@ uint32_t GetTextures(BSLightingShaderMaterialMultiLayerParallax* material, NiSou
     return count;
 }
 }   // namespace f4m_14282afb0
-
-// @f4 0x14282b040
-// BSLightingShaderMaterialMultiLayerParallax::GetFeature   bslightingshadermaterial.cpp:3997
-namespace f4m_14282b050 {
-int BSLightingShaderMaterialMultiLayerParallax_GetFeature(void* self) { return 11; }
-}   // namespace f4m_14282b050
 
 // @f4 0x14282b050
 // BSLightingShaderMaterialMultiLayerParallax::SaveBinary   bslightingshadermaterial.cpp:4007
@@ -10920,51 +9228,6 @@ void BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_2(MultiLayerPar
 }
 }   // namespace f4m_14282b300
 
-// @f4 0x14282b400
-// <lambda_f565485964f39554d9cc514a873ae33b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14282b410 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f5654859_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14282b410
-
-// @f4 0x14282b500
-// <lambda_f5c7006099f0ec37a21f0b93ef3b7d66>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14282b510 {
-extern void* DAT_1458cf070;
-
-void BSResource_EntryDB_Force_2(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_f5c70060_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, item);
-    return true;
-}
-}   // namespace f4m_14282b510
-
-// @f4 0x14282b520
-// <lambda_f5c7006099f0ec37a21f0b93ef3b7d66>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14282b530 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1458cf070;
-
-void BSResource_EntryDB_Force_2(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_f5c70060(void* item)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, item);
-    return true;
-}
-}   // namespace f4m_14282b530
-
 // @f4 0x14282b550
 // BSCRC32::CRC<`BSLightingShaderMaterialBase::ComputeCRC32'::`2'::Databuffer>   bscrc32.h:107
 namespace f4m_14282b560 {
@@ -11077,62 +9340,6 @@ uint32_t BSCRC32_CRC_8(uint64_t* source, uint32_t scale, uint32_t count)
     return value;
 }
 }   // namespace f4m_14282b6a0
-
-// @f4 0x14282b6b0
-// BSCRC32::CRC<NiColor>   bscrc32.h:107
-namespace f4m_14282b6c0 {
-void BSCRC32_GenerateCRC_2(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
-
-// Returns the checksum of the 0xC-byte object, continuing from seed.
-uint32_t BSCRC32_CRC_9(const void* object, uint32_t seed)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC_2(&result, object, 0xC, seed);
-    return result;
-}
-}   // namespace f4m_14282b6c0
-
-// @f4 0x14282b6e0
-// BSCRC32::CRC<NiColor,BSIntToType<12> >   bscrc32.h:71
-namespace f4m_14282b6f0 {
-void BSCRC32_GenerateCRC_2(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
-
-// Returns the checksum of the 0xC-byte object, continuing from seed.
-uint32_t BSCRC32_CRC_10(const void* object, uint32_t seed, void* unused)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC_2(&result, object, 0xC, seed);
-    return result;
-}
-}   // namespace f4m_14282b6f0
-
-// @f4 0x14282b710
-// BSCRC32::CRC<NiColorA>   bscrc32.h:107
-namespace f4m_14282b720 {
-void BSCRC32_GenerateCRC_2(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
-
-// Returns the checksum of the 0x10-byte object, continuing from seed.
-uint32_t BSCRC32_CRC_11(const void* object, uint32_t seed)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC_2(&result, object, 0x10, seed);
-    return result;
-}
-}   // namespace f4m_14282b720
-
-// @f4 0x14282b740
-// BSCRC32::CRC<NiColorA,BSIntToType<16> >   bscrc32.h:71
-namespace f4m_14282b750 {
-void BSCRC32_GenerateCRC_2(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
-
-// Returns the checksum of the 0x10-byte object, continuing from seed.
-uint32_t BSCRC32_CRC_12(const void* object, uint32_t seed, void* unused)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC_2(&result, object, 0x10, seed);
-    return result;
-}
-}   // namespace f4m_14282b750
 
 // @f4 0x14282b8b0
 // BSLightingShaderMaterialBase::`scalar deleting destructor'
@@ -11449,30 +9656,6 @@ void* BSLightingShaderMaterialGlowmap_scalar_deleting_destructor(MaterialObject_
 }
 }   // namespace f4m_14282bb40
 
-// @f4 0x14282bbe0
-// BSLightingShaderMaterialHairTint::`scalar deleting destructor'
-namespace f4m_14282bbf0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSLightingShaderMaterialBase_dtor(void*, int);
-
-void* BSLightingShaderMaterialHairTint_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSLightingShaderMaterialBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14282bbf0
-
 // @f4 0x14282bc40
 // BSLightingShaderMaterialLODLandscape::`scalar deleting destructor'
 namespace f4m_14282bc50 {
@@ -11706,64 +9889,6 @@ void* BSLightingShaderMaterialParallaxOcc_scalar_deleting_destructor(Object_1428
 }
 }   // namespace f4m_14282be20
 
-// @f4 0x14282bec0
-// BSLightingShaderMaterialSkinTint::`scalar deleting destructor'
-namespace f4m_14282bed0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BSLightingShaderMaterialBase_dtor(void* object);
-
-// src: RTTI (BSLightingShaderMaterialSkinTint, vtable slot 0 is its scalar deleting destructor)
-class BSLightingShaderMaterialSkinTint
-{
-public:
-	virtual ~BSLightingShaderMaterialSkinTint() { BSLightingShaderMaterialBase_dtor(this); }
-
-	void* BSLightingShaderMaterialSkinTint_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSLightingShaderMaterialSkinTint::BSLightingShaderMaterialSkinTint_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSLightingShaderMaterialSkinTint::~BSLightingShaderMaterialSkinTint();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14282bed0
-
-// @f4 0x14282bf20
-// BSLightingShaderMaterialSnow::`scalar deleting destructor'
-namespace f4m_14282bf30 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSLightingShaderMaterialBase_dtor(void*, int);
-
-void* BSLightingShaderMaterialSnow_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSLightingShaderMaterialBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14282bf30
-
 // @f4 0x14282bfe0
 // BSLightingShaderMaterialBase::LoadBaseTextures   bslightingshadermaterial.cpp:664
 namespace f4m_14282bff0 {
@@ -11884,25 +10009,3 @@ void* BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* b, 
     return BSTextureSet_AttemptPrefetch(a, b, DAT_1430967d8, 5, 0);
 }
 }   // namespace f4m_14282c1d0
-
-// @f4 0x142b4b880
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4b890 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142b4b890
-
-// @f4 0x142c091b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c091c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142c091c0

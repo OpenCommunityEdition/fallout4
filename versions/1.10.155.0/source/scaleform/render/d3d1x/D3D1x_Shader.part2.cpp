@@ -270,17 +270,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14233b480
 
-// @f4 0x14233b8c0
-// Scaleform::Render::D3D1x::ShaderManager::GetShaderVersion   d3d1x_shader.h:136
-namespace f4m_14233b8d0 {
-struct Obj {
-    char m_pad[0x37168];
-    int m_value;
-};
-
-int D3D1x_ShaderManager_GetShaderVersion(Obj* self) { return self->m_value; }
-}   // namespace f4m_14233b8d0
-
 // @f4 0x14233b8e0
 // Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc,Scaleform::Render::D3D1x::VertexShaderDesc,Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderInterface,Scale   render_shader.h:536
 namespace f4m_14233b8f0 {

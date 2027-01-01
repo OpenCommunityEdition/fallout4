@@ -2,10 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkServerProcessHandler;
 class __declspec(dllexport) hkVisualDebugger;
+class __declspec(dllexport) hkStopwatch;
 class __declspec(dllexport) hkRemoteObjectProcess;
 class __declspec(dllexport) hkSocket;
-class __declspec(dllexport) hkStopwatch;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringptr.h"
@@ -15,6 +16,7 @@ class __declspec(dllexport) hkStopwatch;
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
 #include "havok/common/base/system/stopwatch/hkstopwatch.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/visualize/hkprocess.h"
 #include "havok/common/visualize/hkprocesscontext.h"

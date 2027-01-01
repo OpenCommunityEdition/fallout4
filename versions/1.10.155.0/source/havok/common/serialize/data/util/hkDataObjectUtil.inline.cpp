@@ -1,25 +1,33 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDataObjectUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkDataObjectToNative;
 class __declspec(dllexport) hkObjectResource;
 class __declspec(dllexport) hkPackfileData;
 struct __declspec(dllexport) hkDataObject_Handle;
 class __declspec(dllexport) hkDataObject;
 class __declspec(dllexport) hkDataObject_Value;
+class __declspec(dllexport) hkTypeManager;
 class __declspec(dllexport) hkDataArray;
 class __declspec(dllexport) hkDataClass;
 class __declspec(dllexport) hkReferencedObject;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
 #include "havok/common/serialize/data/util/hkdataobjecttonative.h"
 #include "havok/common/serialize/data/util/hkdataobjectutil.local.h"
+#include "havok/common/serialize/packfile/hkpackfiledata.h"
+#include "havok/common/serialize/resource/hkobjectresource.h"
+#include "havok/common/serialize/typemanager/hktypemanager.h"
 #include "havok/common/serialize/util/hkserializemultimap.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"

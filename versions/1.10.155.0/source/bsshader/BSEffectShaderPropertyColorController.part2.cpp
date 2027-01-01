@@ -64,65 +64,6 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Cr
 }
 }   // namespace f4m_1428c6140
 
-// @f4 0x1428c6210
-// BSEffectShaderPropertyColorController::CopyMembers   bseffectshaderpropertycolorcontroller.cpp:31
-namespace f4m_1428c6220 {
-extern "C" {
-    void NiPoint3InterpController_CopyMembers(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint32_t unk_field_50;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint64_t unk_field_17;
-    uint64_t unk_field_18;
-    uint64_t unk_field_19;
-    uint64_t unk_field_20;
-    uint64_t unk_field_21;
-    uint64_t unk_field_22;
-    uint64_t unk_field_23;
-    uint64_t unk_field_24;
-    uint64_t unk_field_25;
-    uint64_t unk_field_26;
-    uint64_t unk_field_27;
-    uint64_t unk_field_28;
-    uint64_t unk_field_29;
-    uint64_t unk_field_30;
-    uint64_t unk_field_31;
-    uint64_t unk_field_32;
-    uint64_t unk_field_33;
-    uint64_t unk_field_34;
-    uint64_t unk_field_35;
-    uint64_t unk_field_36;
-    uint64_t unk_field_37;
-    uint64_t unk_field_38;
-    uint64_t unk_field_39;
-    uint64_t unk_field_40;
-    uint64_t unk_field_41;
-    uint64_t unk_field_42; 
-};
-
-void BSEffectShaderPropertyColorController_CopyMembers(TargetObject* self, TargetObject* target) {
-    NiPoint3InterpController_CopyMembers(self);
-    target->unk_field_50 = self->unk_field_50;
-}
-}   // namespace f4m_1428c6220
-
 // @f4 0x1428c6240
 // BSEffectShaderPropertyColorController::LoadBinary   bseffectshaderpropertycolorcontroller.cpp:44
 namespace f4m_1428c6250 {
@@ -166,30 +107,6 @@ void BSEffectShaderPropertyColorController_LoadBinary(WrittenObject* self, Write
 }
 }   // namespace f4m_1428c6250
 
-// @f4 0x1428c6290
-// BSEffectShaderPropertyColorController::LinkObject   bseffectshaderpropertycolorcontroller.cpp:57
-namespace f4m_1428c62a0 {
-void NiPoint3InterpController_LinkObject();
-
-void BSEffectShaderPropertyColorController_LinkObject(void)
-{
-    NiPoint3InterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_1428c62a0
-
-// @f4 0x1428c62a0
-// BSEffectShaderPropertyColorController::RegisterStreamables   bseffectshaderpropertycolorcontroller.cpp:67
-namespace f4m_1428c62b0 {
-void NiPoint3InterpController_RegisterStreamables();
-
-void BSEffectShaderPropertyColorController_RegisterStreamables(void)
-{
-    NiPoint3InterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_1428c62b0
-
 // @f4 0x1428c62b0
 // BSEffectShaderPropertyColorController::SaveBinary   bseffectshaderpropertycolorcontroller.cpp:78
 namespace f4m_1428c62c0 {
@@ -229,18 +146,6 @@ void Record::BSEffectShaderPropertyColorController_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 }   // namespace f4m_1428c62c0
-
-// @f4 0x1428c6300
-// BSEffectShaderPropertyColorController::IsEqual   bseffectshaderpropertycolorcontroller.cpp:90
-namespace f4m_1428c6310 {
-void NiPoint3InterpController_IsEqual();
-
-void BSEffectShaderPropertyColorController_IsEqual(void)
-{
-    NiPoint3InterpController_IsEqual();
-    return;
-}
-}   // namespace f4m_1428c6310
 
 // @f4 0x1428c6310
 // BSEffectShaderPropertyColorController::CreateObject   bseffectshaderpropertycolorcontroller.cpp:24
@@ -294,46 +199,6 @@ void* BSEffectShaderPropertyColorController_CreateObject()
     return object;
 }
 }   // namespace f4m_1428c6320
-
-// @f4 0x1428c63d0
-// BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController   bseffectshaderpropertycolorcontroller.cpp:112
-namespace f4m_1428c63e0 {
-// The constructor of BSEffectShaderPropertyColorController: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
-// src: RTTI (the vtable it stores)
-
-// The base part. Its out-of-line constructor (0x141c56350, which also sets the base's vtable) has no bound name yet, so
-// this stand-in only forwards to it.
-class __declspec(novtable) Base_1428c63e0 {
-public:
-    Base_1428c63e0() { NiPoint3InterpController_ctor(); }
-    virtual ~Base_1428c63e0();
-
-    void NiPoint3InterpController_ctor();  // the base part's constructor body
-
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-};
-
-// src: RTTI
-class BSEffectShaderPropertyColorController : public Base_1428c63e0 {
-public:
-    BSEffectShaderPropertyColorController();
-    virtual ~BSEffectShaderPropertyColorController();
-
-    uint32_t value;  // 50
-};
-
-BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController() : value(0)
-{
-}
-}   // namespace f4m_1428c63e0
 
 // @f4 0x1428c6400
 // BSEffectShaderPropertyColorController::Update   bseffectshaderpropertycolorcontroller.cpp:141
@@ -444,51 +309,6 @@ void BSEffectShaderPropertyColorController::Update(NiUpdateData& data)
 }
 }   // namespace f4m_1428c6410
 
-// @f4 0x1428c6550
-// BSEffectShaderPropertyColorController::InitSDM   bseffectshaderpropertycolorcontroller.cpp:184
-namespace f4m_1428c6560 {
-extern unsigned int BSEffectShaderPropertyColorController_uiOffsetTableA;
-
-void BSEffectShaderPropertyColorController_InitSDM()
-{
-    BSEffectShaderPropertyColorController_uiOffsetTableA = 0xffffffff;
-}
-}   // namespace f4m_1428c6560
-
-// @f4 0x1428c6570
-// BSEffectShaderPropertyColorController::InterpTargetIsCorrectType   bseffectshaderpropertycolorcontroller.cpp:122
-namespace f4m_1428c6580 {
-struct TypeInfo { const char* name; const TypeInfo* base; };
-extern TypeInfo BSEffectShaderProperty_ms_RTTI;
-struct Object
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual TypeInfo* GetType();
-};
-struct Controller
-{
-    bool BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(Object* target) const;
-};
-bool Controller::BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(Object* target) const
-{
-    if (target)
-    {
-        const TypeInfo* type = target->GetType();
-        if (type)
-        {
-            do
-            {
-                if (type == &BSEffectShaderProperty_ms_RTTI)
-                    return true;
-                type = type->base;
-            } while (type);
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1428c6580
-
 // @f4 0x1428c65c0
 // BSEffectShaderPropertyColorController::GetTargetPoint3Value   bseffectshaderpropertycolorcontroller.cpp:132
 namespace f4m_1428c65d0 {
@@ -518,50 +338,6 @@ void BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorControlle
     color.blue = source.blue;
 }
 }   // namespace f4m_1428c65d0
-
-// @f4 0x1428c65f0
-// CreateNS_BSEffectShaderPropertyColorController::Create   bseffectshaderpropertycolorcontroller.cpp:24
-namespace f4m_1428c6600 {
-void BSEffectShaderPropertyColorController_CreateObject();
-
-void CreateNS_BSEffectShaderPropertyColorController_Create(void)
-{
-    BSEffectShaderPropertyColorController_CreateObject();
-    return;
-}
-}   // namespace f4m_1428c6600
-
-// @f4 0x1428c6630
-// BSEffectShaderPropertyColorController::`scalar deleting destructor'
-namespace f4m_1428c6640 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void NiTimeController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSEffectShaderPropertyColorController_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[9]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    NiTimeController_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1428c6640
 
 // @f4 0x1428c66a0
 // BSEffectShaderPropertyColorController::GetCtlrID   bseffectshaderpropertycolorcontroller.h:59

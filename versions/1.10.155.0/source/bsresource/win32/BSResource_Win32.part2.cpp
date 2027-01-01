@@ -46,16 +46,6 @@ void BSResource_GetModulePath(char* buffer, uint32_t size)
 }
 }   // namespace f4m_141b87fa0
 
-// @f4 0x141b88080
-// BSResource::QPathSeparator   bsresource_win32.cpp:86
-namespace f4m_141b88090 {
-// Returns the fixed value 0x5c; what the value means is not known yet.
-int BSResource_QPathSeparator()
-{
-    return 0x5c;
-}
-}   // namespace f4m_141b88090
-
 // @f4 0x141b88090
 // BSResource::GetCacheDrive   bsresource_win32.cpp:82
 namespace f4m_141b880a0 {
@@ -268,32 +258,6 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
 }
 }   // namespace f4m_141b881d0
 
-// @f4 0x141b88390
-// BSResource::LooseFileLocation::LooseFileLocation   bsresourceloosefiles.h:45
-namespace f4m_141b883a0 {
-extern "C" void* DAT_142c5bbd8;
-extern "C" void BSFixedString_ctor(void* self);
-
-struct LooseFileLocation_141b883a0 {
-    void* vtable;
-    uint8_t unk08;
-    uint8_t unk09[7];
-    uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1c;
-};
-
-extern "C" LooseFileLocation_141b883a0* BSResource_LooseFileLocation_ctor(LooseFileLocation_141b883a0* self, uint32_t a2, uint32_t a3, uint8_t a4)
-{
-    self->unk08 = 0;
-    self->vtable = &DAT_142c5bbd8;
-    BSFixedString_ctor(&self->unk10);
-    self->unk18 = a3;
-    self->unk1c = a4;
-    return self;
-}
-}   // namespace f4m_141b883a0
-
 // @f4 0x141b88410
 // BSResource::`anonymous namespace'::DefaultLocationData::~DefaultLocationData   bsresource_win32.cpp:49
 namespace f4m_141b88420 {
@@ -340,89 +304,3 @@ struct DefaultLocationData {const void* vtable;void* field8;Child* first;Child* 
 DefaultLocationData* DefaultLocationData::BSResource_DefaultLocationData_scalar_deleting_destructor(unsigned flags){vtable=DAT_142e13ca0;delete first;delete second;delete third;DAT_145c08c40=0;if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.Deallocate(this,false);}return this;}
 }
 }   // namespace f4m_141b88480
-
-// @f4 0x141b88540
-// BSTSingletonSDM<BSResource::`anonymous namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141b88550 {
-extern unsigned char DAT_145c08c50[];
-extern void* DAT_145c08c40;
-void* BSResource_DefaultLocationData_ctor(void*);
-
-void BSTSingletonSDM_InitSDM()
-{
-    if (DAT_145c08c40 == 0)
-    {
-        DAT_145c08c40 = BSResource_DefaultLocationData_ctor(DAT_145c08c50);
-    }
-}
-}   // namespace f4m_141b88550
-
-// @f4 0x141b88570
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::DefaultLocationData> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141b88580 {
-extern unsigned char DAT_145c08c50[];
-extern void* DAT_145c08c40;
-void* BSResource_DefaultLocationData_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (DAT_145c08c40 == 0)
-    {
-        DAT_145c08c40 = BSResource_DefaultLocationData_ctor(DAT_145c08c50);
-    }
-}
-}   // namespace f4m_141b88580
-
-// @f4 0x141b885a0
-// BSTSingletonSDM<BSResource::`anonymous namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141b885b0 {
-// BSResource::`anonymous_namespace'::DefaultLocationData: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_DefaultLocationData {
-public:
-    virtual ~BSResource_Anonymous_namespace_DefaultLocationData();
-};
-
-extern BSResource_Anonymous_namespace_DefaultLocationData* g_145c08c40;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<BSResource::`anonymous_namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer>
-struct BSResource_Anonymous_namespace_DefaultLocationDataSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_Anonymous_namespace_DefaultLocationDataSDM::KillSDM()
-{
-    if (g_145c08c40) {
-        g_145c08c40->~BSResource_Anonymous_namespace_DefaultLocationData();
-        g_145c08c40 = nullptr;
-    }
-}
-}   // namespace f4m_141b885b0
-
-// @f4 0x141b885d0
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous namespace'::DefaultLocationData> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141b885e0 {
-// BSResource::`anonymous_namespace'::DefaultLocationData: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_DefaultLocationData {
-public:
-    virtual ~BSResource_Anonymous_namespace_DefaultLocationData();
-};
-
-extern BSResource_Anonymous_namespace_DefaultLocationData* g_145c08c40;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::DefaultLocationData>>>
-struct BSResource_Anonymous_namespace_DefaultLocationDataSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_Anonymous_namespace_DefaultLocationDataSDMBase::KillSDM()
-{
-    if (g_145c08c40) {
-        g_145c08c40->~BSResource_Anonymous_namespace_DefaultLocationData();
-        g_145c08c40 = nullptr;
-    }
-}
-}   // namespace f4m_141b885e0

@@ -2,32 +2,12 @@
 "2": {
 "?BSTBTreePolicy_Search@@YA_NPEBXAEBVBSFixedString@@AEAUSettingExtractValueFunctor@@@Z": "??$Search@UExtractValueFunctor@?$BSTBTreePolicy@VBSFixedString@@PEAVSetting@@UEntry@?$SettingCollectionMap@VSetting@@@@UBSTObjectArenaHeapAlloc@@$0IA@$0A@@@@?$BSTBTreePolicy@VBSFixedString@@PEAVSetting@@UEntry@?$SettingCollectionMap@VSetting@@@@UBSTObjectArenaHeapAlloc@@$0IA@$0A@@@CA_NPEBUNode@0@AEBVBSFixedString@@AEAUExtractValueFunctor@0@@Z"
 },
-"3": {
-"?DAT_1436ddd98@@3P6A_NAEAVSetting@@@ZEA": "?RWPolicy@GameSettingCollection@@0UReadWritePolicy@1@A+0x8"
-},
 "4": {
 "?BSTBTreePolicy_Search@@YA_NPEBXAEBVBSFixedString@@AEAU?$ExtractValueFunctor@VSetting@@@@@Z": "??$Search@UExtractValueFunctor@?$BSTBTreePolicy@VBSFixedString@@PEAVSetting@@UEntry@?$SettingCollectionMap@VSetting@@@@UBSTObjectArenaHeapAlloc@@$0IA@$0A@@@@?$BSTBTreePolicy@VBSFixedString@@PEAVSetting@@UEntry@?$SettingCollectionMap@VSetting@@@@UBSTObjectArenaHeapAlloc@@$0IA@$0A@@@CA_NPEBUNode@0@AEBVBSFixedString@@AEAUExtractValueFunctor@0@@Z"
 },
 "5": {
-"?BSResource_EntryDB_Force@f4m_140254f30@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
-"?BSResource_EntryDB_Force@f4m_140254f50@@YAXPEAXPEAPEAX@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
-"?BSResource_Streamer_RescheduleEntry@f4m_140254ea0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?DAT_1438ccfd8@f4m_140254ea0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1438ccfd8@f4m_140254f30@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1438ccfd8@f4m_140254f50@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DefaultReadSetting@f4m_140254d60@@YA_NPEAVTESFile@@AEAVSetting@@@Z": "?DefaultReadSetting@?A0x6e083596@@YA_NPEAVTESFile@@AEAVSetting@@@Z",
-"?DefaultWriteSetting_f@f4m_140254d50@@YA_NXZ": "?DefaultWriteSetting@?A0x6e083596@@YA_NAEAVSetting@@@Z",
-"?GameSettingCollection_Close@SettingCollection140254bf0@f4m_140254bf0@@QEAA_NXZ": "?Close@GameSettingCollection@@UEAA_NXZ",
 "?GameSettingCollection_Open@f4m_140254bd0@@YA_NPEAUObj@1@@Z": "?Open@GameSettingCollection@@UEAA_N_N@Z",
-"?GameSettingCollection_RWPolicy@f4m_140254bb0@@3P6AXPEAX@ZEA": "?RWPolicy@GameSettingCollection@@0UReadWritePolicy@1@A",
-"?GameSettingCollection_ReadSetting@FUN_140254bb0_Owner@f4m_140254bb0@@QEAAXXZ": "?ReadSetting@GameSettingCollection@@UEAA_NAEAVSetting@@@Z",
-"?atexit_f@f4m_1429bd150@@YAPEAXPEAX@Z": "atexit",
-"?destroy_MaxKeyValue@f4m_1429bd150@@3EA": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
-"?destroy_MaxKeyValue_2@f4m_142b60b80@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
-"?init_MaxKeyValue@f4m_1429bd150@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer * __ptr64,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >,16384>::MaxKeyValue''",
-"?lambda_4a016c36@f4m_140254f50@@YA_NPEAPEAX@Z": "<lambda_4a016c364d95f25a2f7801f2a5161cd0>::<helper_func_cdecl>",
-"?lambda_4a016c36_op_call@f4m_140254f30@@YA_NPEAX0@Z": "<lambda_4a016c364d95f25a2f7801f2a5161cd0>::operator()",
-"?lambda_d778b045_op_call@f4m_140254ea0@@YA_NAEBIAEBQEAX@Z": "<lambda_d778b04561a3b766ebd2c87faba4919d>::operator()",
 "BGSLocalizedString_LoadChunk": "?LoadChunk@BGSLocalizedString@@QEAAXAEAVTESFile@@@Z",
 "BGSLocalizedString_QString": "?QString@BGSLocalizedString@@QEBAPEBDXZ",
 "BGSLocalizedString_ctor": "??0BGSLocalizedString@@QEAA@XZ",

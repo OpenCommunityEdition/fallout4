@@ -7,32 +7,6 @@
 #include "BSFixedString.h"
 #include <new>
 
-// @f4 0x1413f21d0
-// GameScript::BindTESKeyTypeToScript   bgsteskeybindings.cpp:18
-namespace f4m_1413f21e0 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 47 as "Key".  src: STRING "Key"
-void GameScript_BindTESKeyTypeToScript(Holder* holder)
-{
-    holder->sink->Report(47, "Key");
-}
-}   // namespace f4m_1413f21e0
-
 // @f4 0x142adace0
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142adacf0 {

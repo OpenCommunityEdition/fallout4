@@ -3,7 +3,13 @@
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "shared/animation/bgsfootikraycastinterfacedb.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
@@ -11,17 +17,40 @@ void *CachedRaycastData::operator new(unsigned __int64 aiValue, void *apBuffer) 
     return apBuffer;
 }
 
-CachedRaycastData::CachedRaycastData() : hRefr(BSUntypedPointerHandle<21, 5>::hNull), pWorld(0), uiGroup(0), bUseWorldRaycast(true), bFree(true), bGraphSynced(false), bGraphCastResults(false), bGraphFootIKEnable(false) {}
+CachedRaycastData::CachedRaycastData() : hRefr(BSUntypedPointerHandle<21, 5>::hNull), pWorld(0), uiGroup(0), bUseWorldRaycast(true),
+                                     bFree(true), bGraphSynced(false), bGraphCastResults(false), bGraphFootIKEnable(false) {}
+
+bool CachedRaycastData::QFree() const {
+    return bFree;
+}
+
+bool CachedRaycastData::QGraphCastResults() const {
+    return bGraphCastResults;
+}
 
 void CachedRaycastData::SetGraphCastResults(bool abResults) {
     bGraphCastResults = abResults;
 }
 
+void CachedRaycastData::getNearbyRigidBodies(const hkVector4f &arVector4f, float afValue, unsigned int auiValue,
+                                             hkArray<hkReferencedObject *, hkContainerHeapAllocator> &arArray) const {}
+
+void CachedRaycastData::lock() {}
+
+void CachedRaycastData::unlock() {}
+
 namespace {
 
-RegisterFootIKDataFunctor::RegisterFootIKDataFunctor(BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> &arCharacterCastM, TESObjectREFR &arRefr) : rCharacterCastM(arCharacterCastM), rRefr(arRefr) {}
+RegisterFootIKDataFunctor::RegisterFootIKDataFunctor(BSTHashMap<const hkbCharacter *,
+                                                     BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>,
+                                                     BSTDefaultScatterTable> &arCharacterCastM, TESObjectREFR &arRefr) :
+                                                     rCharacterCastM(arCharacterCastM), rRefr(arRefr) {}
 
-ReleaseFootIKDataFunctor::ReleaseFootIKDataFunctor(BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> &arCharacterCastM, BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &arCachedRaycastA) : rCharacterCastM(arCharacterCastM), rCachedRaycastA(arCachedRaycastA) {}
+ReleaseFootIKDataFunctor::ReleaseFootIKDataFunctor(BSTHashMap<const hkbCharacter *,
+                                                   BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>,
+                                                   BSTDefaultScatterTable> &arCharacterCastM,
+                                                   BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &arCachedRaycastA) :
+                                                   rCharacterCastM(arCharacterCastM), rCachedRaycastA(arCachedRaycastA) {}
 
 }  // namespace
 
@@ -40,6 +69,11 @@ void CachedRaycastData::Clear() {
     uiGroup = 0;
 }
 
+hkBool CachedRaycastData::castRay(const hkVector4f &arVector4f, const hkVector4f &arVector4f2, unsigned int auiValue, float &arValue,
+                                  hkVector4f &arVector4f3) {
+    return castRay(arVector4f, arVector4f2, arValue, arVector4f3);
+}
+
 bool CachedRaycastData::ShouldUseWorldCast() {
     return bUseWorldRaycast;
 }
@@ -56,10 +90,25 @@ void CachedRaycastData::GetGraphData(bool &arbSync, bool &arbCastResults, bool &
     arbFootIKEnable = bGraphFootIKEnable;
 }
 
+float BGSFootIkRaycastInterfaceDB::GetPhysicsToAnimConversionImpl() const {
+    return 1.0f;
+}
+
 namespace {
 
-ExtractFootIKGraphVarFunctor::ExtractFootIKGraphVarFunctor(BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> &arCharacterCastM, BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &arCachedRaycastA, TESObjectREFR &arRefr) : rCharacterCastM(arCharacterCastM), rCachedRaycastA(arCachedRaycastA), rRefr(arRefr) {}
+ExtractFootIKGraphVarFunctor::ExtractFootIKGraphVarFunctor(BSTHashMap<const hkbCharacter *,
+                                                           BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>,
+                                                           BSTDefaultScatterTable> &arCharacterCastM,
+                                                           BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &arCachedRaycastA,
+                                                           TESObjectREFR &arRefr) : rCharacterCastM(arCharacterCastM),
+                                                           rCachedRaycastA(arCachedRaycastA), rRefr(arRefr) {}
 
-QueryFootIKGraphVarFunctor::QueryFootIKGraphVarFunctor(BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> &arCharacterCastM, BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &arCachedRaycastA, bool &arbSync, bool &arbCastResults, bool &arbFootIKEnable) : rCharacterCastM(arCharacterCastM), rCachedRaycastA(arCachedRaycastA), rbSync(arbSync), rbCastResults(arbCastResults), rbFootIKEnable(arbFootIKEnable) {}
+QueryFootIKGraphVarFunctor::QueryFootIKGraphVarFunctor(BSTHashMap<const hkbCharacter *,
+                                                       BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>,
+                                                       BSTDefaultScatterTable> &arCharacterCastM,
+                                                       BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &arCachedRaycastA, bool &arbSync,
+                                                       bool &arbCastResults, bool &arbFootIKEnable) : rCharacterCastM(arCharacterCastM),
+                                                       rCachedRaycastA(arCachedRaycastA), rbSync(arbSync), rbCastResults(arbCastResults),
+                                                       rbFootIKEnable(arbFootIKEnable) {}
 
 }  // namespace

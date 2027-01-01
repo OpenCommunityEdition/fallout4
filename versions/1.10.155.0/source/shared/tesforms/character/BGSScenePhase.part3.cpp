@@ -9,70 +9,6 @@
 #include "NiPointer.h"
 #include "BSTArray.h"
 
-// @f4 0x14059ed20
-// BGSScenePhase::BGSScenePhase   bgsscenephase.cpp:97
-namespace f4m_14059ed30 {
-extern "C" uint32_t _tls_index;
-// The allocation context of the current thread.  src: reasoned
-extern __declspec(thread) int32_t etMemContextS;
-
-// Sets the thread's allocation context until it is restored.  src: reasoned
-struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-
-    int32_t saved;
-};
-
-// A list of conditions.  src: PC_PDB_2019 0x14059ed30
-class TESCondition {
-public:
-    TESCondition();
-
-    void* head;
-};
-
-// A scene phase.  src: PC_PDB_2019 0x14059ed30
-class BGSScenePhase {
-public:
-    BGSScenePhase();
-
-    TESCondition StartConditions;
-    TESCondition CompletionConditions;
-    uint16_t iPhaseFlags;
-    bool bActive;
-    bool bScriptEndRun;
-    bool bRunEnd;
-};
-
-// src: PC_PDB_2019 0x14059ed30
-BGSScenePhase::BGSScenePhase()
-{
-    MemoryContextScope scope(0x1);
-    iPhaseFlags = 0;
-    bScriptEndRun = false;
-    bRunEnd = false;
-    bActive = false;
-}
-}   // namespace f4m_14059ed30
-
-// @f4 0x14059ed80
-// BGSScenePhase::~BGSScenePhase   bgsscenephase.cpp:115
-namespace f4m_14059ed90 {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
-
-void TESCondition_dtor(Object* obj);
-
-void BGSScenePhase_dtor(Object* obj)
-{
-    TESCondition_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
-    TESCondition_dtor(obj);
-}
-}   // namespace f4m_14059ed90
-
 // @f4 0x14059edb0
 // BGSScenePhase::Load   bgsscenephase.cpp:119
 namespace f4m_14059edc0 {
@@ -726,44 +662,6 @@ extern "C" void BGSScenePhase_CheckStartConditions(void* self, void* obj)
 }
 }   // namespace f4m_14059f720
 
-// @f4 0x14059f760
-// BGSScenePhase::LoadGame   bgsscenephase.cpp:416
-namespace f4m_14059f770 {
-struct Object;
-
-struct Member12_Object
-{
-	char data[0x1];
-};
-
-struct Member13_Object
-{
-	char data[0x1];
-};
-
-struct Member14_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x12];
-	Member12_Object k12;
-	Member13_Object k13;
-	Member14_Object k14;
-};
-
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-
-void BGSScenePhase_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k14, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k13, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k12, 1, 1);
-}
-}   // namespace f4m_14059f770
-
 // @f4 0x14059f7c0
 // BGSScenePhase::SaveGame   bgsscenephase.cpp:424
 namespace f4m_14059f7d0 {
@@ -811,111 +709,6 @@ extern "C" void BGSScenePhase_SaveGame(Src_14059f7d0* src, Dst_14059f7d0* dst)
     dst->size = idx;
 }
 }   // namespace f4m_14059f7d0
-
-// @f4 0x14059f870
-// BGSScenePhase::Revert   bgsscenephase.cpp:432
-namespace f4m_14059f880 {
-// Reasoned: clears three state bytes (0x12-0x14).
-struct FUN_14059f880_Object
-{
-    void BGSScenePhase_Revert();
-
-    uint8_t unk00[0x12];
-    uint8_t unk12;
-    uint8_t unk13;
-    uint8_t unk14;
-};
-
-void FUN_14059f880_Object::BGSScenePhase_Revert()
-{
-    unk13 = 0;
-    unk14 = 0;
-    unk12 = 0;
-}
-}   // namespace f4m_14059f880
-
-// @f4 0x14059f980
-// <lambda_ed24befc76d65b1b97d005b6485f66c6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14059f990 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ed24befc_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14059f990
-
-// @f4 0x14059fae0
-// <lambda_0980ae06361d958fb34b0cc3b812f107>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14059faf0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_0980ae06_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14059faf0
-
-// @f4 0x14059fb00
-// <lambda_0980ae06361d958fb34b0cc3b812f107>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14059fb10 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_0980ae06(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14059fb10
-
-// @f4 0x1405a00a0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>   tesobjectrefr_events.h:92
-namespace f4m_1405a00b0 {
-extern "C" void* DAT_142cb7de0;
-extern "C" void* imp_strncpy_s;
-extern "C" void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* self);
-
-struct Cls_1405a00b0 {
-    void* vtable;
-    char name[0x50];
-    void* unk58;
-};
-
-extern "C" Cls_1405a00b0* REFREventCallbacks_ConcreteEventCallbackFactory_ctor(Cls_1405a00b0* self, const char* src)
-{
-    self->unk58 = nullptr;
-    self->vtable = &DAT_142cb7de0;
-    strncpy_s(self->name, 0x50, src, 0x4F);
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
-    return self;
-}
-}   // namespace f4m_1405a00b0
-
-// @f4 0x1405a0270
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::~ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>   tesobjectrefr_events.h:96
-namespace f4m_1405a0280 {
-extern void* DAT_142cb7de0[];
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor(void** apThis)
-{
-	*apThis = DAT_142cb7de0;
-	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
-	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
-}
-}   // namespace f4m_1405a0280
 
 // @f4 0x1405a02d0
 // `anonymous namespace'::ScenePhaseResultsCallBack::operator()   bgsscenephase.cpp:43
@@ -1112,40 +905,6 @@ public:
 template class REFREventCallbacks::ConcreteEventCallbackFactory<ScenePhaseResultsCallBack>;
 }   // namespace f4m_1405a04c0
 
-// @f4 0x1405a06b0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::GetCallbackType   tesobjectrefr_events.h:104
-namespace f4m_1405a06c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1405a06c0
-
-// @f4 0x1405a0720
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::GetNext   tesobjectrefr_events.h:108
-namespace f4m_1405a0730 {
-struct ObjectWithPointer58 {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
-  void *unk28;
-  void *unk30;
-  void *unk38;
-  void *unk40;
-  void *unk48;
-  void *unk50;
-  void *pointer58;
-};
-
-void *REFREventCallbacks_ConcreteEventCallbackFactory_GetNext(ObjectWithPointer58 *object) { return object->pointer58; }
-}   // namespace f4m_1405a0730
-
 // @f4 0x1405a0730
 // `anonymous namespace'::ScenePhaseResultsCallBack::GetType   bgsscenephase.cpp:63
 namespace f4m_1405a0740 {
@@ -1298,45 +1057,6 @@ bool Object_1405a0ad0::ScenePhaseResultsCallBack_Save(Storage_1405a0ad0* a_stora
 }
 }   // namespace f4m_1405a0ad0
 
-// @f4 0x1405a0dd0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::SetNext   tesobjectrefr_events.h:115
-namespace f4m_1405a0de0 {
-// Replaces the handler stored at +0x58, handing the previous one to the new handler first.
-
-struct Handler58_1405a0de0
-{
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void TakeOver(Handler58_1405a0de0* a_previous);
-};
-
-struct Owner58_1405a0de0
-{
-	void*      field00;
-	void*      field08;
-	void*      field10;
-	void*      field18;
-	void*      field20;
-	void*      field28;
-	void*      field30;
-	void*      field38;
-	void*      field40;
-	void*      field48;
-	void*      field50;
-	Handler58_1405a0de0* current;
-};
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(Owner58_1405a0de0* a_this, Handler58_1405a0de0* a_new)
-{
-	if (a_this->current) {
-		a_new->TakeOver(a_this->current);
-	}
-	a_this->current = a_new;
-}
-}   // namespace f4m_1405a0de0
-
 // @f4 0x1429d5420
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429d5430 {
@@ -1369,17 +1089,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429d5460
 
-// @f4 0x1429d5480
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d5490 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d5490
-
 // @f4 0x1429d5490
 // `dynamic initializer for '`anonymous namespace'::ScenePhaseResultsCallBack::sCallbackTypeC''   bgsscenephase.cpp:85
 namespace f4m_1429d54a0 {
@@ -1408,55 +1117,6 @@ void* ScenePhaseInternal_init_AllQuestStageDataMap(void) {
 }
 }   // namespace f4m_1429d54d0
 
-// @f4 0x1429d5520
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d5530 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d5530
-
-// @f4 0x1429d5540
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d5550 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d5550
-
-// @f4 0x1429d5560
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d5570 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d5570
-
-// @f4 0x1429d5580
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d5590 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d5590
-
 // @f4 0x1429d55a0
 // `anonymous namespace'::`dynamic initializer for 'sScenPhaseResultsCallbackFactory''   bgsscenephase.cpp:86
 namespace f4m_1429d55b0 {
@@ -1482,38 +1142,6 @@ void init_sScenPhaseResultsCallbackFactory()
     atexit_f(destroy_sScenPhaseResultsCallbackFactory);
 }
 }   // namespace f4m_1429d55b0
-
-// @f4 0x1429d5600
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d5610 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459dab64;
-extern float DAT_1459dab68;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459dab64 = fBS2HkScaleSC_f;
-	DAT_1459dab68 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d5610
-
-// @f4 0x1429d5630
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d5640 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459dab54;
-extern float DAT_1459dab58;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459dab54 = fHk2BSScaleSC;
-	DAT_1459dab58 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d5640
 
 // @f4 0x142b6e010
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1544,16 +1172,6 @@ void DestroyNiPtrArray_142b6e020() {
     }
 }
 }   // namespace f4m_142b6e020
-
-// @f4 0x142b6e090
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6e0a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b6e0a0
 
 // @f4 0x142b6e0a0
 // `dynamic atexit destructor for '`anonymous namespace'::ScenePhaseResultsCallBack::sCallbackTypeC''

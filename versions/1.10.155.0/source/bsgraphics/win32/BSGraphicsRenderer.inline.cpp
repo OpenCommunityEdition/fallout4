@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSGraphicsRenderer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSGraphics { class __declspec(dllexport) Buffer; }
 namespace BSGraphics { class __declspec(dllexport) DynamicLineShape; }
 namespace BSGraphics { class __declspec(dllexport) DynamicTriShape; }
 struct __declspec(dllexport) GFSDK_SSAO_BackgroundAO;
@@ -22,6 +23,10 @@ namespace BSGraphics { class __declspec(dllexport) TriShape; }
 namespace BSGraphics { struct __declspec(dllexport) ResourceCacheAllocator; }
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
+namespace BSGraphics { class __declspec(dllexport) ComputeShader; }
+namespace BSGraphics { class __declspec(dllexport) DomainShader; }
+namespace BSGraphics { class __declspec(dllexport) HullShader; }
+namespace BSGraphics { class __declspec(dllexport) VertexShader; }
 class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BSDynamicTriShape;
 class __declspec(dllexport) BSMergeInstancedTriShape;
@@ -47,14 +52,17 @@ class __declspec(dllexport) BSCriticalSection;
 #include "bsgraphics/bsgraphicsresourcecache.h"
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsgraphics/win32/bsd3dresourcecreator.h"
+#include "bsgraphics/win32/bsgraphicsrenderer.local.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsgraphics/win32/directxtex/directxtex.h"
 #include "bsmain/bsiostream.h"
 #include "bsmain/bsmergeinstancedtrishape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bssubindextrishape.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmain/bstiostream.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
@@ -166,6 +174,7 @@ template void BSGraphics::ResourceCache<BSGraphics::TriShapeDataAccess>::Free(BS
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0>, unsigned int, 2, 0>::FreeObject(unsigned int *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 256, 0>, unsigned int, 128, 0>::FreeObject(unsigned int *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 32, 0>, unsigned int, 16, 0>::FreeObject(unsigned int *);
+template BSGraphics::DynamicLineShape * BSGraphics::ResourceCache<BSGraphics::DynamicLineShape>::Get() const;
 template BSGraphics::DynamicTriShape * BSGraphics::ResourceCache<BSGraphics::DynamicTriShape>::Get() const;
 template BSGraphics::LineShape * BSGraphics::ResourceCache<BSGraphics::LineShape>::Get() const;
 template BSGraphics::TriShape * BSGraphics::ResourceCache<BSGraphics::TriShape>::Get() const;

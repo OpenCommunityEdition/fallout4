@@ -7,32 +7,6 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1414517b0
-// GameScript::BindTESWordOfPowerTypeToScript   bgsteswordofpowerbindings.cpp:18
-namespace f4m_1414517c0 {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
-struct Holder {
-    Sink* sink;
-};
-
-// Reports entry 122 as "WordOfPower".  src: STRING "WordOfPower"
-void GameScript_BindTESWordOfPowerTypeToScript(Holder* holder)
-{
-    holder->sink->Report(122, "WordOfPower");
-}
-}   // namespace f4m_1414517c0
-
 // @f4 0x142add440
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142add450 {

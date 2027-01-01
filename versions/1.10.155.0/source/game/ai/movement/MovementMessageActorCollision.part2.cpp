@@ -4,61 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x140f3b130
-// MovementMessageActorCollision::MovementMessageActorCollision   movementmessageactorcollision.cpp:30
-namespace f4m_140f3b140 {
-struct RC { unsigned int rc; RC() : rc(0) {} };
-template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
-// src: RTTI
-struct MovementMessageActorCollision : RC { virtual ~MovementMessageActorCollision(); unsigned int pad0c; W<unsigned int> m10; MovementMessageActorCollision(); };
-// src: RTTI
-MovementMessageActorCollision::MovementMessageActorCollision() : m10(0) {}
-}   // namespace f4m_140f3b140
-
-// @f4 0x140f3b150
-// MovementMessageActorCollision::MovementMessageActorCollision   movementmessageactorcollision.cpp:39
-namespace f4m_140f3b160 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned int u10;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-extern void* DAT_142d48498[];
-
-Object* MovementMessageActorCollision_ctor(Object* apThis, Arg1* apArg1)
-{
-	apThis->u8 = 0;
-	apThis->pVtable = DAT_142d48498;
-	apThis->u10 = apArg1->u0;
-	return apThis;
-}
-}   // namespace f4m_140f3b160
-
-// @f4 0x140f3b170
-// MovementMessageActorCollision::~MovementMessageActorCollision   movementmessageactorcollision.cpp:45
-namespace f4m_140f3b180 {
-struct DispatchObject140f3b180 { const void* dispatch; };
-extern const char DAT_142d48498[];
-void MovementMessage_dtor(DispatchObject140f3b180* self);
-
-void MovementMessageActorCollision_dtor(DispatchObject140f3b180* self)
-{
-    self->dispatch = DAT_142d48498;
-    MovementMessage_dtor(self);
-}
-}   // namespace f4m_140f3b180
-
 // @f4 0x140f3b190
 // MovementMessageActorCollision::GetType   movementmessageactorcollision.cpp:52
 namespace f4m_140f3b1a0 {
@@ -94,73 +39,6 @@ uint32_t MovementMessageActorCollision_GetClassType()
     return icrc;
 }
 }   // namespace f4m_140f3b1f0
-
-// @f4 0x140f3b230
-// MovementMessageActorCollision::Write   movementmessageactorcollision.cpp:69
-namespace f4m_140f3b240 {
-class MovementMessageActorCollision;
-
-// src: RTTI (slot 3 of MovementMessageActorCollision's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void MovementMessageActorCollision_Write(MovementMessageActorCollision* object)
-{
-}
-}   // namespace f4m_140f3b240
-
-// @f4 0x140f3b240
-// MovementMessageActorCollision::Read   movementmessageactorcollision.cpp:77
-namespace f4m_140f3b250 {
-class MovementMessageActorCollision;
-
-// src: RTTI (slot 4 of MovementMessageActorCollision's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void MovementMessageActorCollision_Read(MovementMessageActorCollision* object)
-{
-}
-}   // namespace f4m_140f3b250
-
-// @f4 0x140f3b250
-// MovementMessageActorCollision::FixupNumericID   movementmessageactorcollision.cpp:85
-namespace f4m_140f3b260 {
-class MovementMessageActorCollision;
-
-// src: RTTI (slot 5 of MovementMessageActorCollision's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void MovementMessageActorCollision_FixupNumericID(MovementMessageActorCollision* object)
-{
-}
-}   // namespace f4m_140f3b260
-
-// @f4 0x140f3b890
-// MovementMessageActorCollision::`scalar deleting destructor'
-namespace f4m_140f3b8a0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void MovementMessage_dtor(void* object);
-
-// src: RTTI (MovementMessageActorCollision, vtable slot 0 is its scalar deleting destructor)
-class MovementMessageActorCollision
-{
-public:
-	virtual ~MovementMessageActorCollision() { MovementMessage_dtor(this); }
-
-	void* MovementMessageActorCollision_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* MovementMessageActorCollision::MovementMessageActorCollision_scalar_deleting_destructor(unsigned int flags)
-{
-	this->MovementMessageActorCollision::~MovementMessageActorCollision();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140f3b8a0
 
 // @f4 0x140f3b920
 // BSTDerivedCreator<MovementMessageActorCollision,MovementMessage>::Create   bstcreatefactory.h:110

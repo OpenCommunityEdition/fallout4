@@ -173,130 +173,6 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
 }
 }   // namespace f4m_14292b870
 
-// @f4 0x14292b9b0
-// BSGameDataSystemUtility::Initialize   bsgamedatasystemutility.cpp:93
-namespace f4m_14292b9c0 {
-class DispatchInterface14292b9c0_c {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface14292b9c0_15 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t ReadInCCList_f();
-
-uint64_t BSGameDataSystemUtility_Initialize(uint64_t arg1)
-{
-    reinterpret_cast<DispatchInterface14292b9c0_c*>(arg1)->Invoke();
-    reinterpret_cast<DispatchInterface14292b9c0_15*>(arg1)->Invoke();
-    return ReadInCCList_f();
-}
-}   // namespace f4m_14292b9c0
-
-// @f4 0x14292b9e0
-// BSGameDataSystemUtility::Destroy   bsgamedatasystemutility.cpp:106
-namespace f4m_14292b9f0 {
-class BSGameDataSystemUtility {
-public:
-    virtual ~BSGameDataSystemUtility();
-    virtual void VFunc1();
-    virtual void VFunc2();
-    virtual void VFunc3();
-    virtual void VFunc4();
-    virtual void VFunc5();
-    virtual void DoDestroy();
-    void Destroy();
-};
-
-// src: PC_PDB_2019 0x14292b9f0
-void BSGameDataSystemUtility::Destroy() {
-    DoDestroy();
-}
-}   // namespace f4m_14292b9f0
-
-// @f4 0x14292b9f0
-// BSGameDataSystemUtility::CheckSpace   bsgamedatasystemutility.cpp:113
-namespace f4m_14292ba00 {
-class FUN_14292ba00_Object {
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Update();
-
-    uint8_t pad[1];
-    uint8_t busy;
-};
-
-// Runs the update once, ignoring re-entrant calls made while it is running.
-void BSGameDataSystemUtility_CheckSpace(FUN_14292ba00_Object* object)
-{
-    if (!object->busy) {
-        object->busy = 1;
-        object->Update();
-        object->busy = 0;
-    }
-}
-}   // namespace f4m_14292ba00
-
-// @f4 0x14292ba20
-// BSGameDataSystemUtility::DataInit   bsgamedatasystemutility.cpp:124
-namespace f4m_14292ba30 {
-class DispatchInterface14292ba30_16 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-void BSGameDataSystemUtility_DataInit(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x9);
-    if (value1 != 0) {
-        return;
-    }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9) = 1;
-    reinterpret_cast<DispatchInterface14292ba30_16*>(arg1)->Invoke();
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9) = 0;
-    return;
-}
-}   // namespace f4m_14292ba30
-
-// @f4 0x14292ba80
-// BSGameDataSystemUtility::GetCCFileCount   bsgamedatasystemutility.cpp:196
-namespace f4m_14292ba90 {
-// mov eax, dword ptr [rip -> DAT_146733988]. // src: reasoned name
-
-extern "C" { extern int DAT_146733988; }
-
-int BSGameDataSystemUtility_GetCCFileCount(void)
-{
-    return DAT_146733988;
-}
-}   // namespace f4m_14292ba90
-
 // @f4 0x14292ba90
 // BSGameDataSystemUtility::IsCCFile   bsgamedatasystemutility.cpp:204
 namespace f4m_14292baa0 {
@@ -390,19 +266,6 @@ bool BSGameDataSystemUtility_IsDLCMasterFile(const char* name) {    int found = 
 }
 }   // namespace f4m_14292bb60
 
-// @f4 0x14292bbd0
-// BSGameDataSystemUtility::IsDLCMasterOrCCFile   bsgamedatasystemutility.cpp:250
-namespace f4m_14292bbe0 {
-bool BSGameDataSystemUtility_IsDLCMasterFile(void* object);
-bool BSGameDataSystemUtility_IsCCFile(void* object);
-
-// True when either check holds.
-bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(void* object)
-{
-    return BSGameDataSystemUtility_IsDLCMasterFile(object) || BSGameDataSystemUtility_IsCCFile(object);
-}
-}   // namespace f4m_14292bbe0
-
 // @f4 0x14292bc10
 // BSGameDataSystemUtility::ShouldRegisterArchive   bsgamedatasystemutility.cpp:274
 namespace f4m_14292bc20 {
@@ -448,22 +311,6 @@ uint8_t BSGameDataSystemUtility_ShouldRegisterArchive(char *argument1)
 
 }
 }   // namespace f4m_14292bc20
-
-// @f4 0x14292bc90
-// BSGameDataSystemUtility::GetDLCMasterFile   bsgamedatasystemutility.cpp:258
-namespace f4m_14292bca0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1438cbee0[];
-
-uint64_t BSGameDataSystemUtility_GetDLCMasterFile(uint64_t arg1)
-{
-    if (!(static_cast<uint32_t>(arg1) >= 7)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DAT_1438cbee0) + (static_cast<uint64_t>(static_cast<uint32_t>(arg1)) * 8));
-        return value1;
-    }
-    return reinterpret_cast<uintptr_t>(DAT_142c4bb83);
-}
-}   // namespace f4m_14292bca0
 
 // @f4 0x14292bcc0
 // BSGameDataSystemUtility::GetDLCTitleForDLCMasterFile   bsgamedatasystemutility.cpp:266

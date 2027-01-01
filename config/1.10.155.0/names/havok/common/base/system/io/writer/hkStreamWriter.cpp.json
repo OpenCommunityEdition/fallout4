@@ -1,8 +1,6 @@
 {
 "2": {
 "?hkStreamWriter_isBuffered@hkStreamWriter@f4m_1416dc4f0@@UEBA?AVhkBool@2@XZ": "?isBuffered@hkStreamWriter@@UEBA?AVhkBool@@XZ",
-"?hkStreamWriter_seek@f4m_1416dc4d0@@YAPEAUObject@1@PEAXPEAU21@@Z": "?seek@hkStreamWriter@@UEAA?AUhkResult@@HW4SeekWhence@1@@Z",
-"?isBuffered@hkStreamWriter@f4m_1416dc4c0@@UEBA?AVhkBool@2@XZ": "?seekTellSupported@hkStreamWriter@@UEBA?AVhkBool@@XZ",
-"?tell@hkStreamWriter@f4m_1416dc4e0@@QEBAHXZ": "?tell@hkStreamWriter@@UEBAHXZ"
+"?isBuffered@hkStreamWriter@f4m_1416dc4c0@@UEBA?AVhkBool@2@XZ": "?seekTellSupported@hkStreamWriter@@UEBA?AVhkBool@@XZ"
 }
 }

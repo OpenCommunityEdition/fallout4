@@ -14,7 +14,7 @@ bool NiPath::Standardize(char *pcPath) {
 
 void NiPath::ReplaceInvalidFilenameCharacters(char *pcFilename, char cReplacement) {
     unsigned __int64 uiLen = strlen(pcFilename);
-    char * pcString = pcFilename;
+    char *pcString = pcFilename;
     for (unsigned __int64 i = 0; i < uiLen; ++i, ++pcString) {
         switch (*pcString) {
         case '"':

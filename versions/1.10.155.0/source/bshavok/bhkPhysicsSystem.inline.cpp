@@ -4,9 +4,11 @@ class __declspec(dllexport) hknpRagdollData;
 class __declspec(dllexport) bhkPhysicsSystem;
 class __declspec(dllexport) bhkRagdollSystem;
 
+#include <xmmintrin.h>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkphysicssystem.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -17,6 +19,7 @@ class __declspec(dllexport) bhkRagdollSystem;
 #include "havok/source/animation/physicsbridge/ragdoll/hknpragdoll.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
@@ -25,11 +28,8 @@ class __declspec(dllexport) bhkRagdollSystem;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 #include "havok/source/physics/physics/extensions/shapeprocessing/shapescaling/hknpshapescalingutil.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void BSTArray<hknpMaterialId, BSScrapArrayAllocator>::ConstructItems<hknpMaterialId const &>(unsigned int, unsigned int, hknpMaterialId const &);
 template void BSTArray<hknpMotionId, BSScrapArrayAllocator>::ConstructItems<hknpMotionId const &>(unsigned int, unsigned int, hknpMotionId const &);
 template void BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::ConstructItems<hknpMotionPropertiesId const &>(unsigned int, unsigned int, hknpMotionPropertiesId const &);
@@ -102,7 +102,3 @@ template void hkArray<hknpShapeScalingUtil::ShapePair, hkContainerHeapAllocator>
 template void hkRefPtr<hknpPhysicsSystem>::setAndDontIncrementRefCount(hknpPhysicsSystem *);
 template void hkArray<hknpBodyCinfo, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hknpShapeScalingUtil::ShapePair>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

@@ -1,7 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSphereShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) hkFourTransposedPointsf;
+#endif
+
+#ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/math/vector/hkfourtransposedpointsf.h"
+#include "havok/source/common/base/math/vector/hkfourtransposedpointsf.h"
 #endif
 
 #ifdef BETAVERSION

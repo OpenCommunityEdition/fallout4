@@ -489,54 +489,6 @@ hkbParametricMotionGenerator::hkbParametricMotionGenerator(hkFinishLoadedObjectF
 }
 }   // namespace f4m_1419b12f0
 
-// @f4 0x1419b1330
-// hkbParametricMotionGenerator::hkbParametricMotionGenerator   hkbparametricmotiongenerator.cpp:61
-namespace f4m_1419b1340 {
-struct Base;
-struct Generator;
-
-void hkbProceduralBlenderGenerator_ctor_2(Base* base, void* flag) throw();
-void hkbParametricMotionGenerator_copyNode(Generator* generator, void* flag, void* a) throw();
-
-// src: RTTI hkbParametricMotionGenerator
-extern void* DAT_142de4568[];
-
-// src: Havok hkArray note
-struct HkArray {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-    HkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-};
-
-// src: reasoned name
-struct Base {
-    void** vtable;
-    char unknown008[0x90];
-    Base(void* flag) { hkbProceduralBlenderGenerator_ctor_2(this, flag); }
-};
-
-// src: RTTI hkbParametricMotionGenerator
-struct GeneratorHead : Base {
-    GeneratorHead(void* flag) : Base(flag) { vtable = DAT_142de4568; }
-};
-
-// src: RTTI hkbParametricMotionGenerator
-struct Generator : GeneratorHead {
-    HkArray motions;
-    char unknown0a8[0xd8 - 0xa8];
-    HkArray blendTree;
-
-    Generator(void* flag);
-};
-
-Generator::Generator(void* flag)
-    : GeneratorHead(flag)
-{
-    hkbParametricMotionGenerator_copyNode(this, flag, 0);
-}
-}   // namespace f4m_1419b1340
-
 // @f4 0x1419b13b0
 // hkbParametricMotionGenerator::isValid   hkbparametricmotiongenerator.cpp:199
 namespace f4m_1419b13c0 {
@@ -678,54 +630,6 @@ void hkbParametricMotionGenerator_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_1419b1850
 
-// @f4 0x1419b1c20
-// hkbParametricMotionGenerator::getNumGenerators   hkbparametricmotiongenerator.cpp:324
-namespace f4m_1419b1c30 {
-struct Record_1419b1c30
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    int value;
-};
-int hkbParametricMotionGenerator_getNumGenerators(const Record_1419b1c30* record)
-{
-    return record->value;
-}
-}   // namespace f4m_1419b1c30
-
-// @f4 0x1419b1c30
-// hkbParametricMotionGenerator::getGenerator   hkbparametricmotiongenerator.cpp:329
-namespace f4m_1419b1c40 {
-struct TableHolder_1419b1c40
-{
-    uint8_t unk00[0x98];
-    void** entries;              
-};
-
-void* hkbParametricMotionGenerator_getGenerator(TableHolder_1419b1c40* holder, int index)
-{
-    return holder->entries[index];
-}
-}   // namespace f4m_1419b1c40
-
 // @f4 0x1419b1c50
 // hkbParametricMotionGenerator::computeBlendWeights   hkbparametricmotiongenerator.cpp:334
 #pragma push_macro("g_vectorfConstants")
@@ -847,36 +751,6 @@ void hkbParametricMotionGenerator::computeBlendWeights(hkReal* blendWeightsOut) 
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("s_alloc")
 
-// @f4 0x1419b1e50
-// hkbParametricMotionGenerator::cleanup   hkbparametricmotiongenerator.cpp:375
-namespace f4m_1419b1e60 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    Object2* md0; // +0xd0
-};
-
-struct Object2
-{
-    virtual void vf0(int);
-};
-
-void hkbProceduralBlenderGenerator_cleanup(void*);
-
-void hkbParametricMotionGenerator_cleanup(Object* apArg1)
-{
-    hkbProceduralBlenderGenerator_cleanup(apArg1);
-    if (apArg1->md0 != 0)
-    {
-        apArg1->md0->vf0(1);
-    }
-    apArg1->md0 = 0;
-}
-}   // namespace f4m_1419b1e60
-
 // @f4 0x1419b1e90
 // hkbParametricMotionGenerator::paramToAnimationSpace   hkbparametricmotiongenerator.cpp:154
 #pragma push_macro("hkSse_DP1")
@@ -972,45 +846,6 @@ void hkbParametricMotionGenerator_1419b2180::hkbParametricMotionGenerator_clampA
     out.m_quad = _mm_or_ps(_mm_andnot_ps(r, out.m_quad), _mm_and_ps(m_min.m_quad, r));
 }
 }   // namespace f4m_1419b2180
-
-// @f4 0x1419b21c0
-// hkbParametricMotionGenerator::isValid   hkbparametricmotiongenerator.cpp:194
-namespace f4m_1419b21d0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkbGenerator;
-
-struct hkbParametricMotionGenerator_Array
-{
-    hkbGenerator** data;
-    int32_t count;
-    int32_t capacity;
-};
-
-struct hkbProceduralBlenderGenerator
-{
-    uint8_t unknown000[0x90];
-};
-
-struct hkbParametricMotionGenerator : hkbProceduralBlenderGenerator
-{
-    uint8_t unknown090[0x8];
-    hkbParametricMotionGenerator_Array m_generators;
-
-    bool hkbParametricMotionGenerator_isValid(int generatorIndex) const;
-};
-
-bool hkbParametricMotionGenerator::hkbParametricMotionGenerator_isValid(int generatorIndex) const
-{
-    if (generatorIndex >= 0 && generatorIndex < m_generators.count)
-    {
-        int64_t index = generatorIndex;
-        if (m_generators.data[index] != nullptr)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_1419b21d0
 
 // @f4 0x1419b21f0
 // hkbParametricMotionGenerator::sampleWeights   hkbparametricmotiongenerator.cpp:99
@@ -1216,39 +1051,3 @@ hkArray<hkSimdFloat32, hkContainerHeapAllocator>::operator=(const hkArray& a)
     return *this;
 }
 }   // namespace f4m_1419b28e0
-
-// @f4 0x1419b2b20
-// hkbParametricMotionGenerator::`scalar deleting destructor'
-namespace f4m_1419b2b30 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbParametricMotionGenerator_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1419b2b30(hkObj* self, uint32_t flags) {
-    hkbParametricMotionGenerator_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xf0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1419b2b30

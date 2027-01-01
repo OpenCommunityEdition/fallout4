@@ -1,8 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSParticleSystemManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSParticleSystemManager;
+class __declspec(dllexport) NiParticles;
 class __declspec(dllexport) BSMasterParticleSystem;
 class __declspec(dllexport) BSPSysMultiTargetEmitterCtlr;
-class __declspec(dllexport) BSParticleSystemManager;
 class __declspec(dllexport) NiParticleSystem;
 
 #include "bscore/bscoretypes.h"
@@ -15,10 +16,10 @@ class __declspec(dllexport) NiParticleSystem;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsvaluenode.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/niparticles.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
-#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
 template void ClearArray<BSParticleSystemManager::QueuedMPS, BSTArrayHeapAllocator>(BSTArray<BSParticleSystemManager::QueuedMPS *, BSTArrayHeapAllocator> &, bool);
 template void BSTArray<BSParticleSystemManager::QueuedMPS *, BSTArrayHeapAllocator>::ConstructItems<BSParticleSystemManager::QueuedMPS *const &>(unsigned int, unsigned int, BSParticleSystemManager::QueuedMPS *const &);

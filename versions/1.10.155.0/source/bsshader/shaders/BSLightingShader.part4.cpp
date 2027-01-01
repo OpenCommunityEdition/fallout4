@@ -73,41 +73,6 @@ __int64 BSLightingShader_ctor(__int64 obj)
 }
 }   // namespace f4m_14289ccf0
 
-// @f4 0x14289cde0
-// BSLightingShader::~BSLightingShader   bslightingshader.cpp:145
-namespace f4m_14289cdf0 {
-struct Object;
-
-struct Member128_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0x110];
-	Member128_Object k128;
-};
-
-extern unsigned __int64 BSLightingShader_pInstance;
-extern void* DAT_14309aab8[];
-extern void* DAT_14309ab28[];
-void BSTScatterTableBase_dtor(void*);
-void BSShader_dtor(Object*);
-
-void BSLightingShader_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_14309aab8;
-	apThis->pVtable10 = DAT_14309ab28;
-	BSLightingShader_pInstance = 0;
-	BSTScatterTableBase_dtor(&apThis->k128);
-	BSShader_dtor(apThis);
-}
-}   // namespace f4m_14289cdf0
-
 // @f4 0x14289ce30
 // BSLightingShader::RestoreTechnique   bslightingshader.cpp:423
 namespace f4m_14289ce40 {
@@ -792,22 +757,6 @@ void BSLightingShader::BSLightingShader_SetupMaterial(LightingMaterial* material
 }
 }   // namespace f4m_14289d410
 
-// @f4 0x14289dcf0
-// BSLightingShader::RestoreMaterial   bslightingshader.cpp:586
-namespace f4m_14289dd00 {
-class BSShaderMaterial;
-
-class BSLightingShader {
-public:
-    virtual void RestoreMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSLightingShader::RestoreMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_14289dd00
-
 // @f4 0x14289e4f0
 // BSLightingShader::RestoreGeometry   bslightingshader.cpp:771
 namespace f4m_14289e500 {
@@ -923,27 +872,6 @@ void BSLightingShader::BSLightingShader_RestoreGeometry(LightingPass* pass)
     StateOf(BSGraphics_pCurContext).ClearViewAndSlot(8);
 }
 }   // namespace f4m_14289e500
-
-// @f4 0x14289e6c0
-// BSLightingShader::FindLoadedTechniqueID   bslightingshader.cpp:226
-namespace f4m_14289e6d0 {
-int BSLightingShader_FindLoadedTechniqueID(int callerValue, int value)
-{
-    (void)callerValue;
-    return value;
-}
-}   // namespace f4m_14289e6d0
-
-// @f4 0x14289e6d0
-// BSLightingShader::IncrementFrameID   bslightingshader.cpp:161
-namespace f4m_14289e6e0 {
-// inc dword ptr [rcx + 0x150]. // src: reasoned name
-
-void BSLightingShader_IncrementFrameID(void* self, void* a2)
-{
-    ++(*(int*)((char*)self + 0x150));
-}
-}   // namespace f4m_14289e6e0
 
 // @f4 0x14289e6e0
 // BSLightingShader::GetTechniqueName   bslightingshader.cpp:1307
@@ -2759,112 +2687,3 @@ void BSLightingShader::MaterialSetupMultiTextureLandscapeTextures(const BSLighti
                                  BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 }
 }   // namespace f4m_1428a0650
-
-// @f4 0x1428a09d0
-// BSLightingShader::GetBonesVertexConstant   bslightingshader.cpp:803
-namespace f4m_1428a09e0 {
-class BSLightingShader;
-
-unsigned int BSLightingShader_GetBonesVertexConstant(const BSLightingShader*)
-{
-    return 2u;
-}
-}   // namespace f4m_1428a09e0
-
-// @f4 0x1428a0b90
-// <lambda_0b08dc2661326a012b25db657bfa2ce3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428a0ba0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_0b08dc26_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1428a0ba0
-
-// @f4 0x1428a0c20
-// <lambda_1c0507ebea0fff5fb9abff89538aed7f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428a0c30 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_1c0507eb_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428a0c30
-
-// @f4 0x1428a0c40
-// <lambda_1c0507ebea0fff5fb9abff89538aed7f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428a0c50 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_1c0507eb(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428a0c50
-
-// @f4 0x1428a0c70
-// BSLightingShader::`scalar deleting destructor'
-namespace f4m_1428a0c80 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// BSLightingShader (src: RTTI)
-struct BSLightingShader {
-    const void* const* vtable;
-    char unknown08[0x08];
-    const void* const* vtableBSReloadShaderI;
-    char unknown18[0x110];
-    char member128[8];
-};
-
-// src: RTTI vtable ??_7BSLightingShader@@6B@
-extern const void* const DAT_14309aab8[];
-// src: RTTI vtable ??_7BSLightingShader@@6BBSReloadShaderI@@@
-extern const void* const DAT_14309ab28[];
-extern void* BSLightingShader_pInstance;
-void BSTScatterTableBase_dtor(void* object);
-void BSShader_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the BSLightingShader vtable)
-BSLightingShader* BSLightingShader_ScalarDeletingDestructor(BSLightingShader* object, uint32_t flags)
-{
-    object->vtable = DAT_14309aab8;
-    object->vtableBSReloadShaderI = DAT_14309ab28;
-    BSLightingShader_pInstance = 0;
-    BSTScatterTableBase_dtor(object->member128);
-    BSShader_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1428a0c80

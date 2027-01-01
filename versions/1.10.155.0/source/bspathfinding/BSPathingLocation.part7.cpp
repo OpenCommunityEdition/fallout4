@@ -544,106 +544,6 @@ uint32_t * BSPathingLocation_ctor_7(uint32_t *argument1,uint32_t *argument2,uint
 }
 }   // namespace f4m_142489110
 
-// @f4 0x142489160
-// BSPathingLocation::BSPathingLocation   bspathinglocation.cpp:190
-namespace f4m_142489170 {
-void BSPathingLocation_SetupData(uint64_t, uint64_t, uint64_t);
-
-uint32_t *
-
-BSPathingLocation_ctor_8(uint32_t *argument1,uint32_t *argument2,uint64_t argument3,uint64_t argument4)
-
-
-
-{
-
-  *argument1 = *argument2;
-
-  argument1[1] = argument2[1];
-
-  argument1[2] = argument2[2];
-
-  *(uint64_t *)(argument1 + 4) = 0;
-
-  *(uint64_t *)(argument1 + 6) = 0;
-
-  *(uint64_t *)(argument1 + 8) = 0;
-
-  argument1[10] = 0xffff;
-
-  BSPathingLocation_SetupData((uint64_t)(argument1),(uint64_t)(argument3),(uint64_t)(argument4));
-
-  return argument1;
-
-}
-}   // namespace f4m_142489170
-
-// @f4 0x1424891b0
-// BSPathingLocation::~BSPathingLocation   bspathinglocation.cpp:52
-namespace f4m_1424891c0 {
-struct Counted_14253cdf0 {
-    virtual void DeletingDestructor(uint32_t flags);
-    volatile long refCount;
-};
-
-// Drops the reference the object holds at +0x20; the last reference destroys the pointee (deleting destructor).
-void BSPathingLocation_dtor(char* object)
-{
-    Counted_14253cdf0* released = *reinterpret_cast<Counted_14253cdf0**>(object + 0x20);
-    if (released && _InterlockedDecrement(&released->refCount) == 0) {
-        released->DeletingDestructor(1);
-    }
-}
-}   // namespace f4m_1424891c0
-
-// @f4 0x1424891e0
-// BSPathingLocation::operator=   bspathinglocation.cpp:119
-namespace f4m_1424891f0 {
-struct Object_1424891f0 {
-    virtual void unk00(int flags) = 0;
-
-    long refCount;
-    uint32_t unk0c;
-};
-
-struct CopyableRecord_1424891f0 {
-    uint32_t field00;                 
-    uint32_t unk04;                 
-    uint32_t unk08;                 
-    uint32_t unk0c;                 
-    uint64_t unk10;                 
-    uint64_t unk18;                 
-    Object_1424891f0* object;       
-    uint16_t unk28;                 
-    uint8_t unk2a;                  
-    uint8_t unk2b;                  
-};
-
-CopyableRecord_1424891f0* BSPathingLocation_op_assign(CopyableRecord_1424891f0* dest, const CopyableRecord_1424891f0* src)
-{
-    dest->field00 = src->field00;
-    dest->unk04 = src->unk04;
-    dest->unk08 = src->unk08;
-    dest->unk10 = src->unk10;
-    dest->unk18 = src->unk18;
-    dest->unk28 = src->unk28;
-    dest->unk2a = src->unk2a;
-
-    Object_1424891f0* incoming = src->object;
-    Object_1424891f0* previous = dest->object;
-    if (incoming != previous) {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-        dest->object = incoming;
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->unk00(1);
-    }
-
-    dest->unk2b = src->unk2b;
-    return dest;
-}
-}   // namespace f4m_1424891f0
-
 // @f4 0x142489270
 // BSPathingLocation::SetNavMeshInfo   bspathinglocation.cpp:354
 namespace f4m_142489280 {
@@ -741,23 +641,6 @@ void Record_1424892e0::BSPathingLocation_SetLocation(const Record_1424892e0* oth
         p->DeleteThis(1);
 }
 }   // namespace f4m_1424892e0
-
-// @f4 0x1424893b0
-// BSPathingLocation::SetTriangleIndex   bspathinglocation.cpp:393
-namespace f4m_1424893c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint16_t unk28;
-};
-
-void BSPathingLocation_SetTriangleIndex(UnkObject* self, uint16_t value) {
-    self->unk28 = value;
-}
-}   // namespace f4m_1424893c0
 
 // @f4 0x1424893c0
 // BSPathingLocation::SetLocationAndCell   bspathinglocation.cpp:232
@@ -937,90 +820,6 @@ bool Source::Fill(ScrapArray* out)
 }
 }   // namespace f4m_142489790
 
-// @f4 0x142489820
-// BSPathingLocation::GetNavMesh   bspathinglocation.cpp:491
-namespace f4m_142489830 {
-extern "C" void BSNavmeshInfo_GetNavMesh(void* self, void* ptr);
-
-struct RefCounted_142489830 {
-    void* vtable;
-    volatile long refCount;
-    uint32_t pad0c;
-};
-
-struct Cls_142489830 {
-    uint8_t unk00[0x10];
-    void* field10;
-};
-
-extern "C" bool BSPathingLocation_GetNavMesh(Cls_142489830* self, RefCounted_142489830** slot)
-{
-    RefCounted_142489830* obj = *slot;
-    if (obj != nullptr) {
-        *slot = nullptr;
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            typedef void (*DeletingDtor)(RefCounted_142489830*, int);
-            DeletingDtor dtor = *reinterpret_cast<DeletingDtor*>(obj->vtable);
-            dtor(obj, 1);
-        }
-    }
-    if (self->field10 != nullptr) {
-        BSNavmeshInfo_GetNavMesh(self->field10, slot);
-    }
-    return *slot != nullptr;
-}
-}   // namespace f4m_142489830
-
-// @f4 0x142489880
-// BSPathingLocation::GetNavMeshAndTriangle   bspathinglocation.cpp:506
-namespace f4m_142489890 {
-extern "C" bool BSNavmeshInfo_GetNavMesh_2(void* self);
-
-struct Cls_142489890 {
-    uint8_t unk00[0x10];
-    void* ptr10;
-    uint8_t unk18[0x10];
-    uint16_t field28;
-};
-
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle(Cls_142489890* self, uint64_t param2, uint16_t* out)
-{
-    void* p = self->ptr10;
-    if (p != nullptr && self->field28 != 0xFFFF) {
-        if (BSNavmeshInfo_GetNavMesh_2(p)) {
-            *out = self->field28;
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_142489890
-
-// @f4 0x1424898e0
-// BSPathingLocation::GetNavMeshAndTriangle   bspathinglocation.cpp:525
-namespace f4m_1424898f0 {
-extern "C" bool BSNavmeshInfo_GetNavMesh(void* self);
-
-struct Cls_142489890 {
-    uint8_t unk00[0x10];
-    void* ptr10;
-    uint8_t unk18[0x10];
-    uint16_t field28;
-};
-
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_2(Cls_142489890* self, uint64_t param2, uint16_t* out)
-{
-    void* p = self->ptr10;
-    if (p != nullptr && self->field28 != 0xFFFF) {
-        if (BSNavmeshInfo_GetNavMesh(p)) {
-            *out = self->field28;
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1424898f0
-
 // @f4 0x142489980
 // BSPathingLocation::GetFastNavMeshTriLocation   bspathinglocation.cpp:560
 namespace f4m_142489990 {
@@ -1088,22 +887,6 @@ struct Obj {
 void* BSPathingLocation_GetNavMesh_2(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x40) : 0; }
 }   // namespace f4m_142489a30
 
-// @f4 0x142489a40
-// BSPathingLocation::GetCell   bspathinglocation.cpp:1307
-namespace f4m_142489a50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-void* BSPathingLocation_GetCell(UnkObject* self) {
-    return &self->unk20;
-}
-}   // namespace f4m_142489a50
-
 // @f4 0x142489a50
 // BSPathingLocation::HasNavMeshData   bspathinglocation.cpp:585
 namespace f4m_142489a60 {
@@ -1164,19 +947,6 @@ void BSPathingLocation_ResolveNavMeshInfo_2(void* a_object)
 }
 }   // namespace f4m_142489a90
 
-// @f4 0x142489f60
-// BSPathingLocation::ForceResolveNavMeshInfo   bspathinglocation.cpp:809
-namespace f4m_142489f70 {
-void BSPathingLocation_ResolveNavMeshInfo(void* self);
-
-// src: reasoned - sets field +0x28 to 0xffff then tail-calls BSPathingLocation_ResolveNavMeshInfo
-void BSPathingLocation_ForceResolveNavMeshInfo(void* self)
-{
-    *(unsigned short*)((char*)self + 0x28) = 0xffff;
-    BSPathingLocation_ResolveNavMeshInfo(self);
-}
-}   // namespace f4m_142489f70
-
 // @f4 0x142489f80
 // BSPathingLocation::ResolveToClosestNavmeshAndTriangle   bspathinglocation.cpp:827
 namespace f4m_142489f90 {
@@ -1218,70 +988,6 @@ void BSPathingLocation_ResolveNavMeshLocation_2(void* a_object)
 	BSPathingLocation_ResolveNavMeshLocation(a_object, &DAT_1458ceb18->m_08);
 }
 }   // namespace f4m_14248a7f0
-
-// @f4 0x14248a880
-// BSPathingLocation::QValid   bspathinglocation.cpp:404
-namespace f4m_14248a890 {
-// BSPathingCell, virtual QValid at slot 8.  src: PDB 1.10.155
-class BSPathingCell {
-public:
-    virtual void unused0() = 0;
-    virtual void unused1() = 0;
-    virtual void unused2() = 0;
-    virtual void unused3() = 0;
-    virtual void unused4() = 0;
-    virtual void unused5() = 0;
-    virtual void unused6() = 0;
-    virtual void unused7() = 0;
-    virtual bool QValid() = 0;
-};
-
-// src: PDB 1.10.155 BSPathingLocation
-struct BSPathingLocation {
-    float Location[3];
-    void* pNavMesh;
-    void* pNavMeshes;
-    BSPathingCell* pCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
-
-// src: PDB 1.10.155 BSPathingLocation::QValid
-bool BSPathingLocation_QValid(BSPathingLocation* pLocation)
-{
-    bool result = true;
-    if ((pLocation->uiFlags & 2u) <= 0u) {
-        BSPathingCell* pCell = pLocation->pCell;
-        if (pCell == nullptr || !pCell->QValid())
-            return false;
-    }
-    return result;
-}
-}   // namespace f4m_14248a890
-
-// @f4 0x14248aa60
-// BSPathingLocation::ClearTriangleData   bspathinglocation.cpp:818
-namespace f4m_14248aa70 {
-// An object with a 16-bit value at +0x28.
-struct ShortValue_14248aa70
-{
-	void* unk00;             // 00
-	void* unk08;             // 08
-	void* unk10;             // 10
-	void* unk18;             // 18
-	void* unk20;             // 20
-	unsigned short m_value;  // 28
-
-	void BSPathingLocation_ClearTriangleData();
-};
-
-// Sets the 16-bit value to all ones.
-void ShortValue_14248aa70::BSPathingLocation_ClearTriangleData()
-{
-	m_value = 0xFFFF;
-}
-}   // namespace f4m_14248aa70
 
 // @f4 0x14248aa70
 // BSPathingLocation::PrintDebugText   bspathinglocation.cpp:1154

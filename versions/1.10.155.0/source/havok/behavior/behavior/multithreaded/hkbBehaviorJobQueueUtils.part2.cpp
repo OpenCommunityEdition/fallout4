@@ -117,10 +117,3 @@ hkJobQueue::JobPopFuncResult hkbBehaviorJobQueueUtils::popBehaviorJob(hkJobQueue
     return hkJobQueue::JOB_QUEUE_RESULT_OK;
 }
 }   // namespace f4m_141e1a8a0
-
-// @f4 0x141e1a930
-// hkbBehaviorJobQueueUtils::finishBehaviorJob   hkbbehaviorjobqueueutils.cpp:33
-namespace f4m_141e1a940 {
-// Same code as 0x142302720 (matched). Original name unknown.
-int hkbBehaviorJobQueueUtils_finishBehaviorJob_2(void* self) { return 1; }
-}   // namespace f4m_141e1a940

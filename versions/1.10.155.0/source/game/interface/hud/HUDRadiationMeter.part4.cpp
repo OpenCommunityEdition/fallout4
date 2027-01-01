@@ -7,25 +7,6 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-// @f4 0x140aa7580
-// HUDRadiationMeter::UpdateDisplayObject   hudradiationmeter.cpp:124
-namespace f4m_140aa7590 {
-// src: reasoned name. An object shut down in two steps.
-class TwoStepObject {
-public:
-    void HUDRadiationMeter_UpdateRadsCounter();  // first step
-    void HUDComponentBase_UpdateDisplayObject();  // second step
-    void HUDRadiationMeter_UpdateDisplayObject();
-};
-
-// Runs both shutdown steps.
-void TwoStepObject::HUDRadiationMeter_UpdateDisplayObject()
-{
-    HUDRadiationMeter_UpdateRadsCounter();
-    HUDComponentBase_UpdateDisplayObject();
-}
-}   // namespace f4m_140aa7590
-
 // @f4 0x140aa7820
 // HUDRadiationMeter::SetRadsNumber   hudradiationmeter.cpp:114
 namespace f4m_140aa7830 {
@@ -67,131 +48,6 @@ void HUDRadiationMeter::SetRadsNumber(StaticString16 const& nextRadsText)
     BSGFxDisplayObject_SetText((uint8_t*)this + 0xf8, (void*)curText.c_str());
 }
 }   // namespace f4m_140aa7830
-
-// @f4 0x140aa7940
-// <lambda_2377c59ee6e39c230e31d0f952df6745>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140aa7950 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2377c59e_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140aa7950
-
-// @f4 0x140aa79c0
-// <lambda_996ec5d64e34502dfcbb338aaf90c154>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140aa79d0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_996ec5d6_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140aa79d0
-
-// @f4 0x140aa7a50
-// <lambda_4ab58f079bba795fad12eff549590f4e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140aa7a60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4ab58f07_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140aa7a60
-
-// @f4 0x140aa7aa0
-// <lambda_4ab58f079bba795fad12eff549590f4e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140aa7ab0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4ab58f07(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140aa7ab0
-
-// @f4 0x140aa7b20
-// <lambda_c3b96594d10136a3f66e6a31e97815c1>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140aa7b30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c3b96594_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140aa7b30
-
-// @f4 0x140aa7b40
-// <lambda_c3b96594d10136a3f66e6a31e97815c1>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140aa7b50 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_c3b96594(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140aa7b50
 
 // @f4 0x140aa8840
 // HUDRadiationMeter::~HUDRadiationMeter
@@ -411,18 +267,6 @@ BSTValueEventSink<CurrentRadsDisplayMagnitude>::CopyEventData(CopyEventDataActio
     return result;
 }
 }   // namespace f4m_140aa8e80
-
-// @f4 0x142a80ec0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a80ed0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a80ed0
 
 // @f4 0x142bcac30
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

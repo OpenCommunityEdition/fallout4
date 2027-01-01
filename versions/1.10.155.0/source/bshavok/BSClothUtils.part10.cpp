@@ -288,43 +288,6 @@ BSClothUtils::BSInstantiationUtil::BSInstantiationUtil(NiAVObject* apCloth3d, BS
 }
 }   // namespace f4m_141dab330
 
-// @f4 0x141dab390
-// BSClothUtils::BSInstantiationUtil::getUserDisplayBuffer   bsclothutils.cpp:2606
-namespace f4m_141dab3a0 {
-void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
-
-void BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer(void)
-{
-    BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
-    return;
-}
-}   // namespace f4m_141dab3a0
-
-// @f4 0x141dab3a0
-// BSClothUtils::BSInstantiationUtil::getUserStaticBuffer   bsclothutils.cpp:2612
-namespace f4m_141dab3b0 {
-void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
-
-void BSClothUtils_BSInstantiationUtil_getUserStaticBuffer(void)
-{
-    BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
-    return;
-}
-}   // namespace f4m_141dab3b0
-
-// @f4 0x141dab3b0
-// BSClothUtils::BSInstantiationUtil::instantiate   bsclothutils.cpp:2617
-namespace f4m_141dab3c0 {
-void BSClothUtils_BSInstantiationUtil_instantiateTransformSet(void*);
-void hclInstantiationUtil_instantiateBuffers(void*);
-
-void BSClothUtils_BSInstantiationUtil_instantiate(void* apArg1)
-{
-    hclInstantiationUtil_instantiateBuffers(apArg1);
-    BSClothUtils_BSInstantiationUtil_instantiateTransformSet(apArg1);
-}
-}   // namespace f4m_141dab3c0
-
 // @f4 0x141dab710
 // BSClothUtils::BSInstantiationUtil::instantiateBSTriShapeBuffer   bsclothutils.cpp:2668
 namespace f4m_141dab720 {
@@ -557,36 +520,6 @@ void BSTransformSet::Teleport(const hkQsTransformf &arWorldDelta,
 }   // namespace f4m_141dad380
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141dad820
-// BSClothUtils::BSTransformSet::BeginFrame   bsclothutils.cpp:1804
-namespace f4m_141dad830 {
-// Sets a four-value range and its mode, and resets the progress counter.
-// src: reasoned name unknown; kept as the placeholder.
-
-struct Object141dad830 {
-    uint8_t unk00[0x18c];
-    int32_t mode;
-    int32_t progress;
-    uint8_t unk194[0x10];
-    float valueC;
-    float valueD;
-    float valueA;
-    float valueB;
-
-    void BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, int32_t newMode);
-};
-
-void Object141dad830::BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, int32_t newMode)
-{
-    valueC = c;
-    progress = 0;
-    mode = newMode;
-    valueA = a;
-    valueB = b;
-    valueD = d;
-}
-}   // namespace f4m_141dad830
-
 // @f4 0x141dad9f0
 // BSClothUtils::BSTransformSet::TransformUnparentedBones   bsclothutils.cpp:1834
 namespace f4m_141dada00 {
@@ -644,17 +577,6 @@ void TransformOwner::BSClothUtils_BSTransformSet_TransformUnparentedBones(const 
 }
 }   // namespace f4m_141dada00
 
-// @f4 0x141dada40
-// BSClothUtils::BSTransformSet::ResetPrediction   bsclothutils.cpp:1862
-namespace f4m_141dada50 {
-// Sets the two flag bytes at +0x1B4 and +0x1B5 of the object.
-void BSClothUtils_BSTransformSet_ResetPrediction(char* object)
-{
-    object[0x1B4] = 1;
-    object[0x1B5] = 1;
-}
-}   // namespace f4m_141dada50
-
 // @f4 0x141daf330
 // BSClothUtils::BSTransformSet::getDebugDisplayTransform   bsclothutils.cpp:2406
 namespace f4m_141daf340 {
@@ -704,26 +626,6 @@ char* BSClothUtils_BSTransformSet_GetRootTransform(const char* object)
     return &NiTransform_IDENTITY;
 }
 }   // namespace f4m_141daf380
-
-// @f4 0x141daf3a0
-// BSClothUtils::BSTransformSet::QClothSupportsLOD   bsclothutils.cpp:2422
-namespace f4m_141daf3b0 {
-// One entry of the object under test.
-struct Object
-{
-    unsigned char m_pad000[0x198];  // 0x000
-    int m_field198;                 // 0x198
-    int m_field19c;                 // 0x19c
-};
-
-extern "C" unsigned char DAT_143853860;
-
-// True while both tracked handles are set and the feature is enabled.
-bool BSClothUtils_BSTransformSet_QClothSupportsLOD(Object* self)
-{
-    return self->m_field19c != -1 && self->m_field198 != -1 && DAT_143853860 != 0;
-}
-}   // namespace f4m_141daf3b0
 
 // @f4 0x141daf3d0
 // BSClothUtils::BSTransformSet::GatherDeformationBones   bsclothutils.cpp:2429
@@ -1391,33 +1293,6 @@ unsigned int lambda_0e919126_op_call(Object* apThis, Arg1* apArg1)
 	return !apThis->p0->p0;
 }
 }   // namespace f4m_141db0390
-
-// @f4 0x141db0580
-// hkBitFieldImpl::inplaceBitwiseOp<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >,unsigned int (__cdecl*)(unsigned    hkbitfield.inl:209
-namespace f4m_141db0590 {
-struct hkBitFieldWords
-{
-    uint32_t* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkBitFieldStorage
-{
-    hkBitFieldWords m_words;
-    int m_numBits;
-};
-
-// Applies op to each word of ret and the matching word of a, storing the result in ret.
-void hkBitFieldImpl_inplaceBitwiseOp(hkBitFieldStorage& ret, const hkBitFieldStorage& a, uint32_t (*op)(uint32_t, uint32_t))
-{
-    int64_t numWords = a.m_words.m_size;
-    uint32_t* dst = ret.m_words.m_data;
-    const uint32_t* src = a.m_words.m_data;
-    while (numWords--)
-        dst[numWords] = op(dst[numWords], src[numWords]);
-}
-}   // namespace f4m_141db0590
 
 // @f4 0x141db0790
 // BSTObjectArena<BSClothUtils::BSInstantiationUtil::Mesh,BSTObjectArenaScrapAlloc,32>::ForEach<<lambda_0e9191264550e60cb5e92cea8e20e451> >   bstobjectarena.h:401
@@ -2810,18 +2685,6 @@ void hclTransformSet_getDebugDisplayTransform(hclTransformSet* object, __m128* o
 }
 }   // namespace f4m_141db3d90
 
-// @f4 0x141db3e10
-// hkMatrix4UtilImpl<float>::invert   hkmatrix4util.inl:113
-namespace f4m_141db3e20 {
-void hkMatrix4UtilAlgo_invert(void* apThis);
-
-void* hkMatrix4UtilImpl_invert(void* apThis)
-{
-	hkMatrix4UtilAlgo_invert(apThis);
-	return apThis;
-}
-}   // namespace f4m_141db3e20
-
 // @f4 0x141db3e50
 // BSClothUtils::BSTriShapeBuffer::notifyBeginAccess   bsclothutils.cpp:1249
 namespace f4m_141db3e60 {
@@ -2984,35 +2847,6 @@ void InitializeCachedGeomNameFixedString()
     atexit_f(destroy_CachedNameExtraDataNameSC);
 }
 }   // namespace f4m_142af7f70
-
-// @f4 0x142af81d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af81e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af81e0
-
-// @f4 0x142af8340
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af8350 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146544244;
-extern float DAT_146544248;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_146544244 = fBS2HkScaleSC_f;
-	DAT_146544248 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142af8350
 
 // @f4 0x142c00110
 // `anonymous namespace'::`dynamic atexit destructor for 'CachedNameExtraDataNameSC''

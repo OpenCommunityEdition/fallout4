@@ -7110,34 +7110,6 @@ void InventoryKill_NotifyOfInventoryKill(uint64_t first, uint64_t second, uint64
 }
 }   // namespace f4m_140fd9990
 
-// @f4 0x140fd99b0
-// `anonymous namespace'::SetupActiveSound   projectile.cpp:207
-namespace f4m_140fd99c0 {
-struct AudioSource;
-struct AudioListener {
-    uint64_t unk00;
-};
-struct AudioEmitterBase {
-    uint8_t unk00[0x20];
-};
-struct AudioEmitter : public AudioEmitterBase, public AudioListener {
-};
-
-struct AudioManager;
-AudioManager* BSAudioManager_QInstance();
-void BSAudioManager_GetSoundHandle(AudioManager* manager, AudioSource* source, AudioListener* listener, float volume, uint32_t flags, void* callback);
-bool BSSoundHandle_IsValid(AudioSource* source);
-
-// Plays the source for the emitter unless it is muted.
-void SetupActiveSound_f(AudioSource* source, AudioEmitter* emitter, float volume) {
-    if (BSSoundHandle_IsValid(source)) {
-        return;
-    }
-    AudioListener* listener = emitter;
-    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), source, listener, volume, 0x10, 0);
-}
-}   // namespace f4m_140fd99c0
-
 // @f4 0x140fd9a20
 // `anonymous namespace'::UpdateJob   projectile.cpp:267
 namespace f4m_140fd9a30 {
@@ -8378,20 +8350,6 @@ extern "C" uint32_t lambda_198dabe5_op_call(Cls_140fda970* self, RefCounted_140f
 }
 }   // namespace f4m_140fda970
 
-// @f4 0x140fdaa90
-// <lambda_1960066f9d46cd33da55893b55ca490e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140fdaaa0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_1960066f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140fdaaa0
-
 // @f4 0x140fdab10
 // <lambda_802bcb618df3292a510499aa1024a9d2>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140fdab20 {
@@ -8405,33 +8363,6 @@ bool lambda_802bcb61_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140fdab20
-
-// @f4 0x140fdac70
-// <lambda_f4504bd45d375a5604e5f9d20ddfef72>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140fdac80 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_f4504bd4_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140fdac80
-
-// @f4 0x140fdac90
-// <lambda_f4504bd45d375a5604e5f9d20ddfef72>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140fdaca0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_f4504bd4(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140fdaca0
 
 // @f4 0x140fdace0
 // <lambda_3c86ea2e7e9328fecf9a3bf759509fa4>::operator()   bsqueuedresourcecollection.h:251
@@ -10031,80 +9962,6 @@ extern "C" int ApplyTypedDamageFunctor_op_call(Cls_140fdd5b0* self, Cls_140fdd5b
 }
 }   // namespace f4m_140fdd5b0
 
-// @f4 0x140fdd6f0
-// `anonymous namespace'::ApplyTypedDamageFunctor::`scalar deleting destructor'
-namespace f4m_140fdd700 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVMagicItemTraversalFunctor@@)
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
-
-// src: RTTI (.?AVApplyTypedDamageFunctor@?A0x3b4f66ec@@; in an anonymous namespace in the original)
-class ApplyTypedDamageFunctor : public MagicItemTraversalFunctor {
-public:
-    virtual ~ApplyTypedDamageFunctor() {}
-
-    void* ScalarDeletingDestructor(unsigned int flags);
-};
-
-// src: RTTI (slot 0 of ApplyTypedDamageFunctor's vtable: its scalar deleting destructor, written out). Runs the destructor chain,
-// which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ApplyTypedDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
-{
-    this->ApplyTypedDamageFunctor::~ApplyTypedDamageFunctor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140fdd700
-
-// @f4 0x140fdd7a0
-// HealthDamageFunctor::`scalar deleting destructor'
-namespace f4m_140fdd7b0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVMagicItemTraversalFunctor@@)
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
-
-// src: RTTI (.?AVHealthDamageFunctor@@)
-class HealthDamageFunctor : public MagicItemTraversalFunctor {
-public:
-    virtual ~HealthDamageFunctor() {}
-
-    void* ScalarDeletingDestructor(unsigned int flags);
-};
-
-// src: RTTI (slot 0 of HealthDamageFunctor's vtable: its scalar deleting destructor, written out). Runs the destructor chain,
-// which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* HealthDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
-{
-    this->HealthDamageFunctor::~HealthDamageFunctor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140fdd7b0
-
 // @f4 0x140fdd7f0
 // Projectile::`scalar deleting destructor'
 namespace f4m_140fdd800 {
@@ -10131,126 +9988,6 @@ void* ScalarDeletingDestructor(Projectile* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140fdd800
-
-// @f4 0x140fdd980
-// BSTArray<Projectile::ImpactData,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_140fdd990 {
-extern const void* const DAT_142c4a948[];
-extern void BSTArray_ConstructDefaultItems(uint8_t*, uint32_t, uint32_t);
-
-// src: REASONED adds a slot, initializes one new entry on success, and returns the index.
-uint32_t AppendDefaultHeapEntryOfSize60(uint8_t* fields) {
-    const void* callback[] = {DAT_142c4a948, fields};
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x8);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x60);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructDefaultItems(fields, index, 1);
-    }
-    return index;
-}
-}   // namespace f4m_140fdd990
-
-// @f4 0x140fddc40
-// BSTArray<Projectile::ImpactData,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_140fddc50 {
-extern "C" const float NiPoint3_ZERO;
-extern "C" const float DAT_145c08da4;
-extern "C" const float DAT_145c08da8;
-extern "C" const uint32_t BSUntypedPointerHandle_hNull;
-
-namespace bst_cdi_140fddc50 {
-struct Vec3 {
-    float x, y, z;
-    __forceinline Vec3() : x(NiPoint3_ZERO), y(DAT_145c08da4), z(DAT_145c08da8) {}
-};
-struct HandleVal {
-    uint32_t v;
-    __forceinline HandleVal() : v(BSUntypedPointerHandle_hNull) {}
-};
-struct Elem {
-    Vec3 v00;
-    Vec3 v0c;
-    uint64_t f18;
-    HandleVal f20;
-    uint32_t f24;
-    uint64_t f28;
-    uint64_t f30;
-    uint32_t f38;
-    uint32_t f3c;
-    uint64_t f40;
-    uint64_t f48;
-    uint32_t f50;
-    uint32_t f54;
-    uint32_t f58;
-    uint32_t f5c;
-    __forceinline Elem()
-        : f18(static_cast<uint64_t>(-1))
-        , f20()
-        , f28(0)
-        , f30(0)
-        , f38(0xffffffffu)
-        , f3c(0)
-        , f40(0)
-        , f48(0)
-        , f50(0xffffffffu)
-        , f54(0)
-        , f58(0) {}
-};
-struct Arr {
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-};
-} // namespace bst_cdi_140fddc50
-
-extern "C" void BSTArray_ConstructDefaultItems(bst_cdi_140fddc50::Arr* self, uint32_t startIdx, uint32_t count) {
-    using namespace bst_cdi_140fddc50;
-    Elem* p = static_cast<Elem*>(self->alloc.data) + startIdx;
-    for (uint32_t i = 0; i < count; ++i, ++p) {
-        if (p) {
-            ::new (p) Elem();
-        }
-    }
-}
-}   // namespace f4m_140fddc50
-
-// @f4 0x140fddd00
-// Projectile::Manager::ContainsProjectile   projectile.h:376
-namespace f4m_140fddd10 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void*& operator[](uint32_t index) { return static_cast<void**>(data)[index]; }
-
-    // The index of the first element equal to the item, or 0xFFFFFFFF.
-    uint32_t Find(void* const& item)
-    {
-        uint32_t result = 0xFFFFFFFF;
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count && result == 0xFFFFFFFF; ++i) {
-            if ((*this)[i] == item) {
-                result = i;
-            }
-        }
-        return result;
-    }
-};
-
-// Three lists of the same kind of item.
-struct TripleList {
-    bool Projectile_Manager_ContainsProjectile(void* item);
-
-    uint64_t unk00;
-    PointerArray first;
-    PointerArray second;
-    PointerArray third;
-};
-
-// Whether the item is in any of the three lists.
-bool TripleList::Projectile_Manager_ContainsProjectile(void* item)
-{
-    return first.Find(item) != 0xFFFFFFFF || second.Find(item) != 0xFFFFFFFF || third.Find(item) != 0xFFFFFFFF;
-}
-}   // namespace f4m_140fddd10
 
 // @f4 0x140fdf0e0
 // BSTArray<Projectile::ImpactData,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
@@ -10435,18 +10172,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ab5bb0
 
-// @f4 0x142ab5be0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142ab5bf0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142ab5bf0
-
 // @f4 0x142ab5bf0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142ab5c00 {
@@ -10554,109 +10279,6 @@ void InitializeFProjectilePowerFixedString()
     atexit_f(destroy_ProjectilePowerStrFloat);
 }
 }   // namespace f4m_142ab5e50
-
-// @f4 0x142ab5f90
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab5fa0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab5fa0
-
-// @f4 0x142ab5fb0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ab5fc0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab5fc0
-
-// @f4 0x142ab5fd0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ab5fe0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab5fe0
-
-// @f4 0x142ab61b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ab61c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab61c0
-
-// @f4 0x142ab61d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ab61e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab61e0
-
-// @f4 0x142ab61f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab6200 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad6f64;
-extern float DAT_145ad6f68;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145ad6f64 = fBS2HkScaleSC_f;
-    DAT_145ad6f68 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ab6200
-
-// @f4 0x142ab6220
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab6230 {
-extern const float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f[3];
-
-// Fills a static three-float vector with the same value in every component.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f[0] = fHk2BSScaleSC;
-    vHk2BSScaleSC_f[1] = fHk2BSScaleSC;
-    vHk2BSScaleSC_f[2] = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab6230
-
-// @f4 0x142be8c30
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142be8c40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142be8c40
 
 // @f4 0x142be8c40
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

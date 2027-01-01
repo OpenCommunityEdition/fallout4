@@ -4,25 +4,6 @@
 #include <vector>
 #include <ostream>
 
-// @f4 0x1414980a0
-// Json::Value::isDouble   jsoncpp.cpp:3686
-namespace f4m_1414980b0 {
-bool Json_Value_isInt64(void* value);
-bool Json_Value_isUInt64(void* value);
-
-// src: modding community (jsoncpp Json::Value layout: the type byte at +8)
-struct Value_1414980b0 {
-    void* value;         // 00
-    unsigned char type;  // 08
-};
-
-// src: reasoned; true for type 3 (real) or when either test holds (a numeric check). Name unknown.
-bool Json_Value_isDouble(Value_1414980b0* value)
-{
-    return value->type == 3 || Json_Value_isInt64(value) || Json_Value_isUInt64(value);
-}
-}   // namespace f4m_1414980b0
-
 // @f4 0x141498100
 // Json::Value::isInt64   jsoncpp.cpp:3638
 namespace f4m_141498110 {
@@ -123,19 +104,6 @@ bool Value::isInt() const {
 }
 }   // namespace f4m_1414981b0
 
-// @f4 0x141498230
-// Json::Value::isIntegral   jsoncpp.cpp:3678
-namespace f4m_141498240 {
-bool Json_Value_isInt64(void* value);
-bool Json_Value_isUInt64(void* value);
-
-// src: reasoned; true when either test (Json_Value_isInt64, then Json_Value_isUInt64) holds. Name unknown.
-bool Json_Value_isIntegral(void* value)
-{
-    return Json_Value_isInt64(value) || Json_Value_isUInt64(value);
-}
-}   // namespace f4m_141498240
-
 // @f4 0x141498260
 // Json::Value::isMember   jsoncpp.cpp:3547
 namespace f4m_141498270 {
@@ -162,20 +130,6 @@ bool Json_Value_isMember(const char* arg1, const StringObj* s)
     return Json_Value_find(arg1, first, last) != 0;
 }
 }   // namespace f4m_141498270
-
-// @f4 0x1414982a0
-// Json::Value::isMember   jsoncpp.cpp:3538
-namespace f4m_1414982b0 {
-// Json_Value_isMember_2: 20 bytes.
-// Nullary predicate: reports whether the callee returns a non-null result.
-
-void* Json_Value_find();
-
-bool Json_Value_isMember_2()
-{
-    return Json_Value_find() != 0;
-}
-}   // namespace f4m_1414982b0
 
 // @f4 0x1414982c0
 // Json::Value::isMember   jsoncpp.cpp:3543
@@ -407,33 +361,6 @@ bool StyledWriter::isMultineArray(Value const& value) {
 }
 }   // namespace f4m_1414985e0
 
-// @f4 0x141498750
-// Json::Value::isNumeric   jsoncpp.cpp:3688
-namespace f4m_141498760 {
-namespace Json
-{
-    class Value
-    {
-    public:
-        bool Json_Value_isInt64() const;  // isInt64
-        bool Json_Value_isUInt64() const;  // isUInt64
-
-        bool IsIntegral() const { return Json_Value_isInt64() || Json_Value_isUInt64(); }
-        bool IsDouble() const { return type == 3 || IsIntegral(); }
-        bool isNumeric() const;
-
-        double value;  // 00
-        int8_t type;   // 08
-    };
-
-    // src: RTTI (Json::Value from the jsoncpp classes in the executable); isNumeric is the library's name.
-    bool Value::isNumeric() const
-    {
-        return IsIntegral() || IsDouble();
-    }
-}
-}   // namespace f4m_141498760
-
 // @f4 0x1414987d0
 // Json::Value::isUInt64   jsoncpp.cpp:3658
 namespace f4m_1414987e0 {
@@ -522,18 +449,6 @@ bool Value::isUInt() const {
 }
 }
 }   // namespace f4m_141498860
-
-// @f4 0x1414988f0
-// Json::Value::isValidIndex   jsoncpp.cpp:3403
-namespace f4m_141498900 {
-unsigned int Json_Value_size(void* object);
-
-// src: reasoned; true when the index is below Json_Value_size's count. Name unknown.
-bool Json_Value_isValidIndex(void* object, unsigned int index)
-{
-    return index < Json_Value_size(object);
-}
-}   // namespace f4m_141498900
 
 // @f4 0x141498a30
 // std::_Tree<std::_Tmap_traits<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString const ,Json::Value> >,0> >::lower_bound   xtree:1571

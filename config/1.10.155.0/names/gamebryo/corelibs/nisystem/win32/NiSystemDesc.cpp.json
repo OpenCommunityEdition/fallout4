@@ -1,17 +1,5 @@
 {
 "2": {
-"?DAT_1438cc980@f4m_141b40120@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_141b401b0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141b40120@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_141b401b0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@f4m_141b40120@@YAPEAXPEA_K_KHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_Deallocate@f4m_141b401b0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141b40120@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_141b401b0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiSystemDesc_InitSystemDesc@f4m_141b40120@@YAXXZ": "?InitSystemDesc@NiSystemDesc@@SAXXZ",
-"?NiSystemDesc_ShutdownSystemDesc@f4m_141b401b0@@YAXXZ": "?ShutdownSystemDesc@NiSystemDesc@@SAXXZ",
-"?NiSystemDesc_ctor@f4m_141b40200@@YAPEAUPlatform_141b40200@1@PEAU21@@Z": "??0NiSystemDesc@@IEAA@XZ",
-"?NiSystemDesc_ms_pkSystemDesc@f4m_141b40120@@3PEAXEA": "?ms_pkSystemDesc@NiSystemDesc@@1PEAV1@EA",
-"?NiSystemDesc_ms_pkSystemDesc@f4m_141b401b0@@3PEAXEA": "?ms_pkSystemDesc@NiSystemDesc@@1PEAV1@EA"
+"?NiSystemDesc_ctor@f4m_141b40200@@YAPEAUPlatform_141b40200@1@PEAU21@@Z": "??0NiSystemDesc@@IEAA@XZ"
 }
 }

@@ -20,8 +20,10 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 #include "scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.h"
 #include "scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h"
 #include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/render_matrix3x4.h"
 #include "scaleform/render/render_matrix4x4.h"
 #include "scaleform/render/render_point3.h"
 #include "scaleform/render/render_types2d.h"
@@ -210,6 +212,13 @@ template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::AS3::Instances::fl_geom::
 template Scaleform::Render::Matrix2x4<double>::Matrix2x4(Scaleform::Render::Matrix2x4<double> const &);
 template Scaleform::Render::Matrix2x4<double>::Matrix2x4(double, double, double, double, double, double);
 template Scaleform::Render::Matrix2x4<double>::Matrix2x4(double, double, double, double, double, double, double, double);
+template Scaleform::Render::Matrix3x4<float>::Matrix3x4(Scaleform::Render::Matrix4x4<float> const &);
+template Scaleform::Render::Matrix3x4<double>::Matrix3x4(Scaleform::Render::Matrix4x4<double> const &);
+template Scaleform::Render::Matrix4x4<double>::Matrix4x4(Scaleform::Render::Matrix4x4<double> const &, Scaleform::Render::Matrix4x4<double> const &);
+template Scaleform::Render::Matrix4x4<double>::Matrix4x4(Scaleform::Render::Matrix4x4<double> const &);
+template Scaleform::Render::Matrix4x4<double>::Matrix4x4(double, double, double, double, double, double, double, double, double, double, double, double, double, double, double, double);
+template Scaleform::Render::Matrix4x4<double>::Matrix4x4(Scaleform::Render::Matrix4x4<double>::NoInitType);
+template Scaleform::Render::Matrix4x4<double>::Matrix4x4();
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform>::Pickable(Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform *);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>::Pickable(Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D *);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>::Pickable(Scaleform::GFx::AS3::Instances::fl_geom::Matrix *);
@@ -218,6 +227,7 @@ template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Point>::Pi
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle>::Pickable(Scaleform::GFx::AS3::Instances::fl_geom::Rectangle *);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Transform>::Pickable(Scaleform::GFx::AS3::Instances::fl_geom::Transform *);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D>::Pickable(Scaleform::GFx::AS3::Instances::fl_geom::Vector3D *);
+template Scaleform::Render::Point3<double>::Point3(Scaleform::Render::Point3<double> const &);
 template Scaleform::Render::Point3<double>::Point3(double, double, double);
 template Scaleform::Render::Point3<double>::Point3();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform>::SPtr(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform> const &);
@@ -297,11 +307,16 @@ template Scaleform::GFx::AS3::UnboxArgV2<bool, Scaleform::GFx::AS3::Instances::f
 template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value const, double, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D *, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D *>::~UnboxArgV3();
 template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D *, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D *, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D *>::~UnboxArgV3();
 template Scaleform::GFx::AS3::UnboxArgV3<bool, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D *, double, bool>::~UnboxArgV3();
+template Scaleform::Render::Matrix4x4<double> const & Scaleform::Render::Matrix4x4<double>::operator=(Scaleform::Render::Matrix4x4<double> const &);
+template Scaleform::Render::Point3<double> const & Scaleform::Render::Point3<double>::operator=(Scaleform::Render::Point3<double> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle> const &);
+template float Scaleform::Render::Matrix4x4<float>::operator[](int);
+template double Scaleform::Render::Matrix4x4<double>::operator[](int);
+template double Scaleform::Render::Matrix4x4<double>::operator[](int) const;
 template Scaleform::GFx::AS3::Instances::fl_geom::Vector3D * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D>::operator->() const;
 template Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>::operator->() const;
 template Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection>::operator->() const;
@@ -315,7 +330,10 @@ template Scaleform::Render::Matrix2x4<double> & Scaleform::Render::Matrix2x4<dou
 template Scaleform::Render::Matrix2x4<double> & Scaleform::Render::Matrix2x4<double>::AppendRotation(double);
 template Scaleform::Render::Matrix2x4<double> & Scaleform::Render::Matrix2x4<double>::AppendScaling(double, double);
 template Scaleform::Render::Matrix2x4<double> & Scaleform::Render::Matrix2x4<double>::Append_NonOpt(Scaleform::Render::Matrix2x4<double> const &);
+template void Scaleform::Render::Matrix4x4<double>::Clear();
 template void Scaleform::Render::Point3<double>::Cross(Scaleform::Render::Point3<double> const &, Scaleform::Render::Point3<double> const &);
+template double * Scaleform::Render::Matrix4x4<double>::Data();
+template double const * Scaleform::Render::Matrix4x4<double>::Data() const;
 template double Scaleform::Render::Point3<double>::Dot(Scaleform::Render::Point3<double> const &) const;
 template double Scaleform::Render::Point3<double>::Dot(double, double, double) const;
 template void Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D, 1, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D>>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
@@ -405,7 +423,9 @@ template void Scaleform::GFx::AS3::ThunkFunc3<Scaleform::GFx::AS3::Instances::fl
 template void Scaleform::GFx::AS3::ThunkFunc3<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D, 20, Scaleform::GFx::AS3::Value const, double, double, double>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc3<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D, 13, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>, Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D *, Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D *, double>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc3<Scaleform::GFx::AS3::Classes::fl_geom::Point, 1, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Point>, Scaleform::GFx::AS3::Instances::fl_geom::Point *, Scaleform::GFx::AS3::Instances::fl_geom::Point *, double>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
+template double Scaleform::Render::Matrix4x4<double>::GetDeterminant() const;
 template struct Emit<Scaleform::Render::Matrix4x4<double> & (Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D::*)(), &Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D::GetMatrix3D>;
+template double Scaleform::Render::Matrix4x4<double>::GetMinor(Scaleform::Render::Matrix4x4<double> const &, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64) const;
 template struct Emit<Scaleform::Render::Point<float> & (Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection::*)(), &Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection::GetProjectionCenter>;
 template Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>::GetPtr() const;
@@ -428,25 +448,49 @@ template Scaleform::GFx::AS3::VM & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GF
 template Scaleform::GFx::AS3::VM & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>>::GetVM() const;
 template Scaleform::GFx::AS3::VM & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection>>::GetVM() const;
 template Scaleform::Render::Matrix2x4<double> & Scaleform::Render::Matrix2x4<double>::Invert();
+template double Scaleform::Render::Point3<double>::Magnitude() const;
+template void Scaleform::Render::Matrix4x4<double>::MultiplyMatrix(Scaleform::Render::Matrix4x4<double> const &, Scaleform::Render::Matrix4x4<double> const &);
+template void Scaleform::Render::Matrix4x4<double>::MultiplyMatrix_NonOpt(Scaleform::Render::Matrix4x4<double> const &, Scaleform::Render::Matrix4x4<double> const &);
+template void Scaleform::Render::Point3<double>::Normalize();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D>::Pick(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D>);
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform>::Release();
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>::Release();
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>::Release();
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection>::Release();
 template Scaleform::Render::Matrix2x4<double> Scaleform::Render::Matrix2x4<double>::Rotation(double);
+template Scaleform::Render::Matrix4x4<double> Scaleform::Render::Matrix4x4<double>::Rotation(double, Scaleform::Render::Point3<double> const &, Scaleform::Render::Point3<double> const &);
+template Scaleform::Render::Matrix4x4<double> Scaleform::Render::Matrix4x4<double>::Scaling(double, double, double);
+template void Scaleform::Render::Matrix4x4<double>::Set(Scaleform::Render::Matrix4x4<double> const &);
+template void Scaleform::Render::Matrix4x4<double>::Set(double const *, int);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform>::Set(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>::Set(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>::Set(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection>::Set(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle>::Set(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle> const &);
+template void Scaleform::Render::Matrix4x4<double>::SetIdentity();
 template void Scaleform::Render::Matrix2x4<double>::SetMatrix(double, double, double, double, double, double);
 template void Scaleform::Render::Matrix2x4<double>::SetMatrix(double, double, double, double, double, double, double, double);
+template void Scaleform::Render::Point3<double>::SetPoint(Scaleform::Render::Point3<double> const &);
 template void Scaleform::Render::Point3<double>::SetPoint(double, double, double);
 template double const & Scaleform::Render::Matrix2x4<double>::Shx() const;
 template double const & Scaleform::Render::Matrix2x4<double>::Shy() const;
 template double const & Scaleform::Render::Matrix2x4<double>::Sx() const;
 template double const & Scaleform::Render::Matrix2x4<double>::Sy() const;
+template Scaleform::Render::Point3<double> Scaleform::Render::Matrix4x4<double>::Transform(Scaleform::Render::Point3<double> const &) const;
+template Scaleform::Render::Matrix4x4<double> Scaleform::Render::Matrix4x4<double>::Translation(double, double, double);
 template double const & Scaleform::Render::Matrix2x4<double>::Tx() const;
+template double & Scaleform::Render::Matrix4x4<double>::Tx();
+template double const & Scaleform::Render::Matrix4x4<double>::Tx() const;
 template double const & Scaleform::Render::Matrix2x4<double>::Ty() const;
+template double & Scaleform::Render::Matrix4x4<double>::Ty();
+template double const & Scaleform::Render::Matrix4x4<double>::Ty() const;
+template double & Scaleform::Render::Matrix4x4<double>::Tz();
+template double const & Scaleform::Render::Matrix4x4<double>::Tz() const;
+template void Scaleform::Render::Matrix3x4<double>::View(Scaleform::Render::Point3<double> const &, Scaleform::Render::Point3<double> const &, Scaleform::Render::Point3<double> const &);
+template void Scaleform::Render::Matrix4x4<double>::ViewRH(Scaleform::Render::Point3<double> const &, Scaleform::Render::Point3<double> const &, Scaleform::Render::Point3<double> const &);
 template double Scaleform::Render::Matrix2x4<double>::_cos(double);
 template double Scaleform::Render::Matrix2x4<double>::_sin(double);
+
+#ifdef BETAVERSION
+template Scaleform::Render::Matrix4x4<float>::Matrix4x4(Scaleform::Render::Matrix3x4<float> const &);
+#endif

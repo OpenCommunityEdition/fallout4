@@ -216,18 +216,3 @@ void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, floa
     arfYOut = scale * afYNormalized;
 }
 }   // namespace f4m_141b2e4d0
-
-// @f4 0x141b2e550
-// BSGamepadDevice::NormalizeTriggerValue   bsgamepaddevice.cpp:132
-namespace f4m_141b2e560 {
-extern "C" float DAT_142c75d78;
-
-float BSGamepadDevice_NormalizeTriggerValue(uint64_t argument1,int argument2,float argument3)
-{
-  argument3 = argument3 * DAT_142c75d78;
-  if (((float)argument2 >= argument3) && (argument3 != DAT_142c75d78)) {
-    return ((float)argument2 - argument3) / (DAT_142c75d78 - argument3);
-  }
-  return 0.0;
-}
-}   // namespace f4m_141b2e560

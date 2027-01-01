@@ -117,36 +117,6 @@ hkpStiffSpringConstraintData_14192d150* hkpStiffSpringConstraintData_14192d150::
 }
 }   // namespace f4m_14192d150
 
-// @f4 0x14192d1e0
-// hkpStiffSpringConstraintData::getType   hkpstiffspringconstraintdata.cpp:50
-namespace f4m_14192d1f0 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int hkpStiffSpringConstraintData_getType()
-{
-    return 8;
-}
-}   // namespace f4m_14192d1f0
-
-// @f4 0x14192d1f0
-// hkpStiffSpringConstraintData::getConstraintInfo   hkpstiffspringconstraintdata.cpp:23
-namespace f4m_14192d200 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpStiffSpringConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x4c, apArg2);
-}
-}   // namespace f4m_14192d200
-
 // @f4 0x14192d210
 // hkpStiffSpringConstraintData::getRuntimeInfo   hkpstiffspringconstraintdata.cpp:29
 namespace f4m_14192d220 {

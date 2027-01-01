@@ -5,12 +5,17 @@ class __declspec(dllexport) BSBoxConstructor;
 #endif
 
 #ifdef BETAVERSION
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmain/bsshapeconstructor.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #endif
 
 #ifdef BETAVERSION

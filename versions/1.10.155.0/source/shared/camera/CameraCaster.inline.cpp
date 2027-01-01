@@ -1,25 +1,37 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CameraCaster.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) bhkCollisionQueryRequest;
+struct __declspec(dllexport) bhkCollisionQueryResult;
 struct __declspec(dllexport) bhkCollisionQueryResultHandle;
+class __declspec(dllexport) bhkCollisionQueryRequest;
 struct __declspec(dllexport) hknpShapeCastQueryResult;
 
+#include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bshavok/bhkcollisionquery.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsspring.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/dialoguecamerastate.h"
-#include "game/ai/combat/vats.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "shared/camera/cameracaster.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -36,17 +48,17 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BSSpring::SpringState<NiPoint2>::SpringState();
-template hkRefPtr<hknpShape>::hkRefPtr(hknpShape *);
-template struct Emit<const NiPointer<TESObjectREFR> & (DialogueCameraState::*)() const, &DialogueCameraState::QTarget>;
-template struct Emit<const NiPointer<TESObjectREFR> & (VATS::*)() const, &VATS::QTarget>;
-template struct Emit<void (BSSpring::SpringState<NiPoint2>::*)(), &BSSpring::SpringState<NiPoint2>::Reset>;
-
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+template BSSpring::SpringState<NiPoint2>::SpringState();
+template hkRefPtr<hknpShape>::hkRefPtr(hknpShape *);
+template struct Emit<const NiPointer<TESObjectREFR> & (DialogueCameraState::*)() const, &DialogueCameraState::QTarget>;
+template struct Emit<void (BSSpring::SpringState<NiPoint2>::*)(), &BSSpring::SpringState<NiPoint2>::Reset>;
+template void BSSpring::SpringState<NiPoint2>::Simulate(float, NiPoint2 const &);
+
+#ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkDisplayGeometry *>(hkDisplayGeometry **, int, hkDisplayGeometry *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkDisplayGeometry *>(hkDisplayGeometry **, int, hkTrait::TraitBool<1>);
 template hkArray<hkDisplayGeometry *, hkContainerHeapAllocator>::hkArray(hkDisplayGeometry **, int, int);

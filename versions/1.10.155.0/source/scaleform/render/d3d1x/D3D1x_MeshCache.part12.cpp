@@ -128,43 +128,6 @@ Object* D3D1x_MeshBufferSetImpl_ctor_2(Object* apThis, void*, unsigned __int64 a
 }
 }   // namespace f4m_142336b80
 
-// @f4 0x142336ca0
-// Scaleform::Render::D3D1x::MeshBufferSet::MeshBufferSet   d3d1x_meshcache.h:174
-namespace f4m_142336cb0 {
-struct Object;
-
-struct Member20_Object
-{
-	char data[0x18];
-};
-
-struct Object
-{
-	char* p0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	Member20_Object k20;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-};
-
-extern char DAT_142eeb5d0[];
-void Scaleform_AllocAddr_ctor(void*);
-
-Object* D3D1x_MeshBufferSet_ctor(Object* apThis, void*, unsigned __int64 auiArg2)
-{
-	apThis->p0 = DAT_142eeb5d0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	Scaleform_AllocAddr_ctor(&apThis->k20);
-	apThis->u38 = auiArg2;
-	apThis->u40 = 0;
-	return apThis;
-}
-}   // namespace f4m_142336cb0
-
 // @f4 0x1423370a0
 // Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer,Scaleform::Render::D3D1x::IndexBuffer>::~MeshBufferImpl<ID3D11Buffer,Scaleform::Render::D3D1x::IndexBuffer>
 namespace f4m_1423370b0 {
@@ -311,25 +274,6 @@ void D3D1x_IndexBuffer_dtor(Object_1423371b0* self)
     self->vtable = (const Vtable_1423371b0*)&DAT_142eeb5a0;
 }
 }   // namespace f4m_1423371b0
-
-// @f4 0x1423371f0
-// Scaleform::Render::D3D1x::MeshBufferSet::~MeshBufferSet   d3d1x_meshcache.h:177
-namespace f4m_142337200 {
-extern "C" void Scaleform_AllocAddr_dtor(void* self);
-extern "C" void* DAT_142eeb5d0;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-extern "C" void D3D1x_MeshBufferSet_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142eeb5d0;
-    Scaleform_AllocAddr_dtor(p + 0x20);
-    void* obj = Scaleform_Memory_pGlobalHeap;
-    void** vtable = *reinterpret_cast<void***>(obj);
-    void* arg = *reinterpret_cast<void**>(p + 8);
-    reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(obj, arg);
-}
-}   // namespace f4m_142337200
 
 // @f4 0x142337230
 // Scaleform::Render::D3D1x::MeshCache::~MeshCache   d3d1x_meshcache.cpp:58
@@ -742,54 +686,6 @@ extern "C" void* D3D1x_MeshBuffer_scalar_deleting_destructor(void* self, uint32_
     return self;
 }
 }   // namespace f4m_142337550
-
-// @f4 0x142337580
-// Scaleform::Render::MeshBuffer::`scalar deleting destructor'
-namespace f4m_142337590 {
-extern "C" void* DAT_142eeb5a0;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-extern "C" void* Render_MeshBuffer_scalar_deleting_destructor(void* self, uint32_t flags)
-{
-    *reinterpret_cast<void**>(self) = &DAT_142eeb5a0;
-    if (flags & 1) {
-        void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_142337590
-
-// @f4 0x1423375c0
-// Scaleform::Render::D3D1x::MeshBufferSet::`scalar deleting destructor'
-namespace f4m_1423375d0 {
-extern "C" void* DAT_142eeb5d0;
-extern "C" void Scaleform_AllocAddr_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-extern "C" void op_delete(void* ptr);
-
-struct Cls_1423375d0 {
-    void* vtable;
-    void* unk08;
-    uint8_t unk10[0x10];
-    void* unk20;
-};
-
-extern "C" Cls_1423375d0* D3D1x_MeshBufferSet_scalar_deleting_destructor(Cls_1423375d0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142eeb5d0;
-    Scaleform_AllocAddr_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
-    void* obj = Scaleform_Memory_pGlobalHeap;
-    void* arg = self->unk08;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(obj, arg);
-    if (flags & 1) {
-        op_delete(self);
-    }
-    return self;
-}
-}   // namespace f4m_1423375d0
 
 // @f4 0x142337610
 // Scaleform::Render::D3D1x::MeshCache::`scalar deleting destructor'
@@ -1346,15 +1242,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142337730
 
-// @f4 0x142337a30
-// Scaleform::Render::D3D1x::MeshCache::BeginFrame   d3d1x_meshcache.cpp:224
-namespace f4m_142337a40 {
-// Does nothing (an empty override or callback).
-void D3D1x_MeshCache_BeginFrame()
-{
-}
-}   // namespace f4m_142337a40
-
 // @f4 0x142337af0
 // Scaleform::Render::D3D1x::MeshCache::ClearCache   d3d1x_meshcache.cpp:106
 namespace f4m_142337b00 {
@@ -1856,46 +1743,6 @@ void D3D1x_MeshBufferImpl_Unlock_2(void *holder, VirtualObject *object) {
   *reinterpret_cast<void **>(static_cast<char *>(holder) + 0x28) = nullptr;
 }
 }   // namespace f4m_142339400
-
-// @f4 0x142339420
-// Scaleform::Render::D3D1x::MeshBuffer::LockList::UnlockAll   d3d1x_meshcache.h:133
-namespace f4m_142339430 {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-
-void MeshBuffer_LockList_UnlockAll(int64_t *argument1,uint64_t argument2)
-
-
-
-{
-
-  int64_t *value1;
-
-  
-
-  value1 = (int64_t *)*argument1;
-
-  if (value1 != (int64_t *)0x0) {
-
-    do {
-
-      (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x18)))((uint64_t)(value1), (uint64_t)(argument2));
-
-      value1 = (int64_t *)value1[7];
-
-    } while (value1 != (int64_t *)0x0);
-
-    *argument1 = 0;
-
-    return;
-
-  }
-
-  *argument1 = 0;
-
-  return;
-
-}
-}   // namespace f4m_142339430
 
 // @f4 0x142339480
 // Scaleform::Render::D3D1x::MeshCache::UnlockBuffers   d3d1x_meshcache.cpp:363

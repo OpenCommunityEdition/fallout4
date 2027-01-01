@@ -311,50 +311,6 @@ UnkObject_142040f10* GFx_Loader_scalar_deleting_destructor(UnkObject_142040f10* 
 }
 }   // namespace f4m_142040f10
 
-// @f4 0x142040f60
-// Scaleform::GFx::ParseControl::`scalar deleting destructor'
-namespace f4m_142040f70 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char DAT_142eb8ff8[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
-
-void* GFx_ParseControl_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142eb8ff8;
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142040f70
-
 // @f4 0x142041030
 // Scaleform::GFx::URLBuilder::BuildURL   gfx_loader.cpp:49
 namespace f4m_142041040 {
@@ -604,25 +560,6 @@ done:
 }
 }   // namespace f4m_142041230
 
-// @f4 0x1420412c0
-// Scaleform::GFx::StateBag::GetFileOpener   gfx_loader.h:1350
-namespace f4m_1420412d0 {
-class DispatchInterface1420412d0_11 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-uint64_t GFx_StateBag_GetFileOpener(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1420412d0_11*>(arg1)->Invoke(12);
-    *reinterpret_cast<uint64_t*>(arg2) = callResult1;
-    return arg2;
-}
-}   // namespace f4m_1420412d0
-
 // @f4 0x1420412f0
 // Scaleform::GFx::Loader::GetMovieInfo   gfx_loader.cpp:370
 namespace f4m_142041300 {
@@ -667,31 +604,6 @@ void* GFx_Loader_GetResourceLib(C* self)
 }
 }   // namespace f4m_142041350
 
-// @f4 0x142041390
-// Scaleform::GFx::StateBag::GetStateAddRef   gfx_loader.h:1271
-namespace f4m_1420413a0 {
-class StateTarget {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void SetState(uint32_t state);
-};
-
-class StateSource {
-public:
-    virtual StateTarget* GetTarget();
-};
-
-// Forwards state to the source's target, when there is one.
-void GFx_StateBag_GetStateAddRef(StateSource* source, uint32_t state) {
-    StateTarget* target = source->GetTarget();
-    if (target) {
-        target->SetState(state);
-    }
-}
-}   // namespace f4m_1420413a0
-
 // @f4 0x1420413c0
 // Scaleform::GFx::Loader::GetStateBagImpl   gfx_loader.cpp:335
 namespace f4m_1420413d0 {
@@ -720,35 +632,6 @@ Member* Owner::GFx_Loader_GetStateBagImpl() const
     return part ? &part->member : 0;
 }
 }   // namespace f4m_1420413d0
-
-// @f4 0x1420413e0
-// Scaleform::GFx::StateBag::GetStatesAddRef   gfx_loader.h:1280
-namespace f4m_1420413f0 {
-struct EventReceiver;
-struct EventSource;
-struct EventData;
-
-struct ReceiverDispatch {
-    void* lifecycle[4];
-    void (*deliver)(EventReceiver*, const EventSource*, const EventData*, uint32_t);
-};
-
-struct EventReceiver {
-    const ReceiverDispatch* dispatch;
-};
-
-struct ReceiverProvider {
-    virtual EventReceiver* GetReceiver();
-};
-
-void GFx_StateBag_GetStatesAddRef(ReceiverProvider* provider, const EventSource* source,
-    const EventData* event, uint32_t flags)
-{
-    EventReceiver* receiver = provider->GetReceiver();
-    if (receiver)
-        receiver->dispatch->deliver(receiver, source, event, flags);
-}
-}   // namespace f4m_1420413f0
 
 // @f4 0x1420414a0
 // Scaleform::GFx::System::Init   gfx_loader.cpp:449
@@ -1060,33 +943,6 @@ bool URLBuilder::IsProtocol(const String& path)
 }
 }   // namespace f4m_142041670
 
-// @f4 0x142041710
-// Scaleform::Log::LogError   sf_log.h:194
-namespace f4m_142041720 {
-struct Value
-{
-    uint32_t m_type;
-    uint32_t m_pad;
-    uint64_t m_data;
-};
-
-struct Self
-{
-    virtual void V0();
-    virtual void V1(Value* v, void* a2, void* a3);
-};
-
-void Scaleform_Log_LogError(Self* self, void* a2, ...)
-{
-    Value v;
-    v.m_type = 0x31000;
-    va_list ap;
-    va_start(ap, a2);
-    self->V1(&v, a2, ap);
-    va_end(ap);
-}
-}   // namespace f4m_142041720
-
 // @f4 0x142041750
 // Scaleform::GFx::StateBag::OpenFile   gfx_loader.cpp:260
 namespace f4m_142041760 {
@@ -1209,57 +1065,3 @@ void Scaleform::GFx::Loader::SetResourceLib(Scaleform::GFx::ResourceLib * plib)
     return;
 }
 }   // namespace f4m_142041860
-
-// @f4 0x1420418d0
-// Scaleform::GFx::StateBag::SetState   gfx_loader.h:1262
-namespace f4m_1420418e0 {
-class Target_1420418e0
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(uint32_t arg1, void* arg2);
-};
-
-class Owner_1420418e0
-{
-public:
-    virtual Target_1420418e0* GetTarget();
-
-    void GFx_StateBag_SetState(uint32_t arg1, void* arg2);
-};
-
-void Owner_1420418e0::GFx_StateBag_SetState(uint32_t arg1, void* arg2)
-{
-    Target_1420418e0* target = GetTarget();
-    if (target)
-        target->Slot2(arg1, arg2);
-}
-}   // namespace f4m_1420418e0
-
-// @f4 0x142041930
-// Scaleform::GFx::LoaderImpl::SetWeakResourceLib   gfx_loaderimpl.h:448
-namespace f4m_142041940 {
-extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
-extern "C" void Scaleform_RefCountImpl_Release(void* self);
-
-struct FUN_142041940_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-extern "C" void GFx_LoaderImpl_SetWeakResourceLib(FUN_142041940_Struct* self, void* ptr)
-{
-    if (ptr != nullptr) {
-        Scaleform_RefCountImpl_AddRef(ptr);
-    }
-    if (self->unk28 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->unk28);
-    }
-    self->unk28 = ptr;
-}
-}   // namespace f4m_142041940

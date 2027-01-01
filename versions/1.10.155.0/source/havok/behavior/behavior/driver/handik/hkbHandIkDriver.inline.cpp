@@ -5,7 +5,9 @@ class __declspec(dllexport) hkbHandle;
 class __declspec(dllexport) hkbHandIkDriver;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/modifier/handik/hkbhandikcontroldata.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
@@ -13,6 +15,7 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/driver/handik/hkbhandikdriver.h"
 #include "havok/source/behavior/behavior/driver/handik/hkbhandikdriverinfo.h"
@@ -20,10 +23,12 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
 template void hkArrayUtil::construct<hkbHandIkDriver::InternalHandData>(hkbHandIkDriver::InternalHandData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbHandIkDriver::InternalHandData>(hkbHandIkDriver::InternalHandData *, int, hkTrait::TraitBool<0>);
 template hkArray<hkbHandIkDriver::InternalHandData, hkContainerHeapAllocator>::hkArray();
@@ -43,11 +48,3 @@ template void hkArray<hkbHandIkDriver::InternalHandData, hkContainerHeapAllocato
 template int hkArrayBase<hkbHandIkDriver::InternalHandData>::getCapacity() const;
 template int hkArrayBase<hkbHandIkDriverInfo::Hand>::getSize() const;
 template void hkArray<hkbHandIkDriver::InternalHandData, hkContainerHeapAllocator>::setSize(int);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
-__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
-#endif

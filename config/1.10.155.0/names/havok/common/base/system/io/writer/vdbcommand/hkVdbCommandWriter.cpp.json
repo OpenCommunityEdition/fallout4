@@ -16,7 +16,6 @@
 "?hkVdbCommandWriter_dtor@f4m_141a9e020@@YAXPEAUCommandWriter_141a9e020@1@@Z": "??1hkVdbCommandWriter@@UEAA@XZ",
 "?hkVdbCommandWriter_flush@f4m_141a9e000@@YAXPEAUObject_141a9e000@1@@Z": "?flush@hkVdbCommandWriter@@UEAAXXZ",
 "?hkVdbCommandWriter_flush@f4m_141a9e020@@YAXPEAUObject_141a9e000@1@@Z": "?flush@hkVdbCommandWriter@@UEAAXXZ",
-"?hkVdbCommandWriter_isOk@f4m_141a9e090@@YAPEAXPEAUObject@1@PEAX@Z": "?isOk@hkVdbCommandWriter@@UEBA?AVhkBool@@XZ",
 "?hkVdbCommandWriter_writeCommand@f4m_141a9e000@@YAXPEAUObject_141a9e000@1@E@Z": "?writeCommand@hkVdbCommandWriter@@IEAAXVhkBool@@@Z",
 "?target_141a9e320@f4m_141a9e320@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkVdbCommandWriter@@UEAAPEAXI@Z",
 "?write@hkVdbCommandWriter@f4m_141a9e0c0@@UEAAHPEBXH@Z": "?write@hkVdbCommandWriter@@UEAAHPEBXH@Z",

@@ -5,28 +5,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9670
-// hkbKeyFrameControlData::staticClass   hkbrigidbodyragdollcontroldatareflection.cpp:257
-namespace f4m_141de9680 {
-extern unsigned char hkbKeyFrameControlDataClass_f[];
-
-void* hkbKeyFrameControlData_staticClass()
-{
-    return hkbKeyFrameControlDataClass_f;
-}
-}   // namespace f4m_141de9680
-
-// @f4 0x141de9680
-// hkbRigidBodyRagdollControlData::staticClass   hkbrigidbodyragdollcontroldatareflection.cpp:356
-namespace f4m_141de9690 {
-extern unsigned char hkbRigidBodyRagdollControlDataClass_f[];
-
-void* hkbRigidBodyRagdollControlData_staticClass()
-{
-    return hkbRigidBodyRagdollControlDataClass_f;
-}
-}   // namespace f4m_141de9690
-
 // @f4 0x141de9690
 // finishLoadedObjecthkbKeyFrameControlData   hkbrigidbodyragdollcontroldatareflection.cpp:264
 namespace f4m_141de96a0 {

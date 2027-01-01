@@ -22,17 +22,6 @@
 #include <string.h>
 #include <utility>
 
-// @f4 0x1409e6e00
-// BuildABot::QEnabled   buildabot.cpp:559
-namespace f4m_1409e6e10 {
-extern uint8_t BuildABot_bEnabled;
-
-uint32_t BuildABot_QEnabled()
-{
-    return BuildABot_bEnabled;
-}
-}   // namespace f4m_1409e6e10
-
 // @f4 0x1409e7940
 // BuildABot::SetBuildRobot   buildabot.cpp:547
 namespace f4m_1409e7950 {
@@ -44,22 +33,6 @@ void BuildABot_SetBuildRobot(const uint32_t* value)
     BuildABot_hBuildRobot = *value;
 }
 }   // namespace f4m_1409e7950
-
-// @f4 0x1409e7950
-// BuildABot::HasBuildRobot   buildabot.cpp:549
-namespace f4m_1409e7960 {
-// Compares two global counters for inequality. // src: reasoned name
-
-extern "C" {
-    extern int BSUntypedPointerHandle_hNull;
-    extern int BuildABot_hBuildRobot;
-}
-
-bool BuildABot_HasBuildRobot()
-{
-    return BuildABot_hBuildRobot != BSUntypedPointerHandle_hNull;
-}
-}   // namespace f4m_1409e7960
 
 // @f4 0x1409e7970
 // BuildABot::QBuildRobot   buildabot.cpp:548
@@ -91,54 +64,6 @@ void BuildABot_HandleActorCastPermanentMagicEvent(const uint32_t* id)
     BuildABot_QueuedPreviewMod = *id == BuildABot_hBuildRobot ? false : BuildABot_QueuedPreviewMod;
 }
 }   // namespace f4m_1409e7eb0
-
-// @f4 0x1409e7ed0
-// BuildABot::InputHandler::InputHandler   buildabot.cpp:1400
-namespace f4m_1409e7ee0 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	void** pVtable10;
-	unsigned char u18;
-	char pad19[0x7];
-	unsigned int u20;
-	unsigned char u24;
-};
-extern void* DAT_142d11c98[];
-extern void* DAT_142d11ca8[];
-
-Object* BuildABot_InputHandler_ctor(Object* apThis)
-{
-	apThis->u8 = 0xffffffff;
-	apThis->u18 = 1;
-	apThis->pVtable = DAT_142d11c98;
-	apThis->u20 = 0;
-	apThis->pVtable10 = DAT_142d11ca8;
-	apThis->u24 = 0;
-	return apThis;
-}
-}   // namespace f4m_1409e7ee0
-
-// @f4 0x1409e7f10
-// BuildABot::InputHandler::~InputHandler   buildabot.cpp:1403
-namespace f4m_1409e7f20 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-};
-extern void* DAT_142d11c98[];
-extern void* DAT_142c5fba8[];
-
-void BuildABot_InputHandler_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d11c98;
-	apThis->pVtable10 = DAT_142c5fba8;
-}
-}   // namespace f4m_1409e7f20
 
 // @f4 0x1409e7f30
 // BuildABot::InputHandler::ShouldHandleEvent   buildabot.cpp:1408
@@ -4295,17 +4220,6 @@ BSContainer::ForEachResult BuildABotAddLooseModFunctor::lambda_1ef4ff48_op_call(
 }
 }   // namespace f4m_1409eccf0
 
-// @f4 0x1409ecee0
-// BuildABot::QModPreviewQueued   buildabot.cpp:2126
-namespace f4m_1409ecef0 {
-extern uint8_t BuildABot_QueuedPreviewMod;
-
-uint32_t BuildABot_QModPreviewQueued()
-{
-    return BuildABot_QueuedPreviewMod;
-}
-}   // namespace f4m_1409ecef0
-
 // @f4 0x1409ed0c0
 // <lambda_6fb9b56f6872c5efc59082ea3a5341c4>::operator()   buildabot.cpp:2167
 namespace f4m_1409ed0d0 {
@@ -4489,19 +4403,6 @@ int lambda_c18696e4_op_call(LoadContext *context, FormPair *pair) {
   return true;
 }
 }   // namespace f4m_1409ed120
-
-// @f4 0x1409ed730
-// BuildABot::RevertMod   buildabot.cpp:2330
-namespace f4m_1409ed740 {
-extern unsigned char BuildABot_QueueRevertMod;
-void BuildABot_QueuePreviewMod(int, int);
-
-void BuildABot_RevertMod()
-{
-    BuildABot_QueuePreviewMod(0, 0);
-    BuildABot_QueueRevertMod = 1;
-}
-}   // namespace f4m_1409ed740
 
 // @f4 0x1409ed810
 // <lambda_0180d53094bc8a2d7c312d10ca0d9a79>::operator()   buildabot.cpp:2348
@@ -4859,38 +4760,6 @@ bool lambda_a2667641_op_call(Holder* self, void* context)
 }
 }   // namespace f4m_1409edc20
 
-// @f4 0x1409edcf0
-// <lambda_2fc8691ba9d4bdf9cd9b9a0966db9a6b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409edd00 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_2fc8691b_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409edd00
-
 // @f4 0x1409edd70
 // <lambda_26932a30ce6409c50aa4cd7fa8a37bfc>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1409edd80 {
@@ -4922,33 +4791,6 @@ bool lambda_26932a30_op_call(const RegistryKey* key, RegistryItem* const& item)
     return false;
 }
 }   // namespace f4m_1409edd80
-
-// @f4 0x1409eded0
-// <lambda_5819177236ca107d6e517d1d46c118fd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409edee0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_58191772_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1409edee0
-
-// @f4 0x1409edef0
-// <lambda_5819177236ca107d6e517d1d46c118fd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409edf00 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_58191772(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_1409edf00
 
 // @f4 0x1409edf20
 // <lambda_41deef7d3169bc3cb82511502f55dc4d>::operator()   bsqueuedresourcecollection.h:251
@@ -5437,50 +5279,6 @@ int BSTArray_ForEach_6(Object* apArg1, Object3* apArg2)
     return 1;
 }
 }   // namespace f4m_1409ef090
-
-// @f4 0x1409ef100
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_059a822cefd8cca11f4031d6b6262ff6> >   bstarray.h:712
-namespace f4m_1409ef110 {
-struct Item;
-
-// Arguments forwarded to each visit.
-struct VisitArgs
-{
-    void* first;   // 0x00
-    void* second;  // 0x08
-};
-
-uint32_t BGSEquipSlot_ForEachBaseSlot(Item* item, void* first, void* second);
-
-// BSTArray<Item*>: the shared heap block followed by the element count.
-struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    Item** items() const { return static_cast<Item**>(data); }
-    Item** begin() const { return size == 0 ? 0 : items(); }
-    Item** end() const { return size == 0 ? 0 : items() + size; }
-};
-
-// Holds the items being visited.
-struct ItemOwner
-{
-    ItemArray items;  // 0x00
-
-    uint32_t BSTArray_ForEach_7(const VisitArgs& args);
-};
-
-// Visits every item while the visit asks to continue (1); returns the result that stopped it.
-uint32_t ItemOwner::BSTArray_ForEach_7(const VisitArgs& args)
-{
-    uint32_t result = 1;
-    for (Item* item : items)
-    {
-        result = BGSEquipSlot_ForEachBaseSlot(item, args.first, args.second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_1409ef110
 
 // @f4 0x1409ef1f0
 // BSTArray<BSTTuple<BGSMod::Attachment::Mod const *,unsigned char>,BSScrapArrayAllocator>::ForEach<<lambda_30e194a1260464a5089e5104ab4eda25> >   bstarray.h:700
@@ -8871,63 +8669,6 @@ int32_t Action_1409f36c0::BuildABot_ChangeRegistrationForTransformDelta_op_call(
 }
 }   // namespace f4m_1409f36c0
 
-// @f4 0x1409f3910
-// BSInputEventSingleUser::`scalar deleting destructor'
-namespace f4m_1409f3920 {
-extern "C" void* DAT_142c5fba8;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct BSInputEventUser_1409f3920 {
-    uint8_t unk00[0x10];
-    void* vtable;
-};
-
-extern "C" BSInputEventUser_1409f3920* BSInputEventSingleUser_scalar_deleting_destructor(BSInputEventUser_1409f3920* self, uint32_t flags)
-{
-    self->vtable = &DAT_142c5fba8;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_1409f3920
-
-// @f4 0x1409f3960
-// BuildABot::InputHandler::`scalar deleting destructor'
-namespace f4m_1409f3970 {
-extern "C" void* DAT_142d11c98;
-extern "C" void* DAT_142c5fba8;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-struct InputHandler_1409f3970 {
-    void* vtable;
-    uint64_t unk08;
-    void* vtable10;
-};
-
-extern "C" InputHandler_1409f3970* BuildABot_InputHandler_scalar_deleting_destructor(InputHandler_1409f3970* self, uint32_t flags)
-{
-    self->vtable = &DAT_142d11c98;
-    self->vtable10 = &DAT_142c5fba8;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_1409f3970
-
 // @f4 0x1409f4880
 // BSTObjectArena<BSConnectPoint::ChildOrigin const *,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
 namespace f4m_1409f4890 {
@@ -9059,63 +8800,6 @@ void BSTObjectArena<BSTTupleBGSMod_Attachment_ModUcharItem, BSTObjectArenaScrapA
     --size;
 }
 }   // namespace f4m_1409f4920
-
-// @f4 0x1409f5270
-// BSInputEventUser::HandleInputEvent   bsinputevent.h:381
-namespace f4m_1409f5280 {
-struct InputEvent_1409f5280 {
-    char unk00[0x10];
-    int type;
-    char unk14[0x10];
-    int handled;
-};
-
-struct BSInputEventUser_1409f5280 {
-    virtual void v00();
-    virtual bool ShouldHandleEvent(const InputEvent_1409f5280* ev);
-    virtual void On6(const InputEvent_1409f5280* ev);
-    virtual void On5(const InputEvent_1409f5280* ev);
-    virtual void On4(const InputEvent_1409f5280* ev);
-    virtual void On2(const InputEvent_1409f5280* ev);
-    virtual void On1(const InputEvent_1409f5280* ev);
-    virtual void On3(const InputEvent_1409f5280* ev);
-    virtual void On0(const InputEvent_1409f5280* ev);
-    unsigned char enabled;
-
-    void HandleInputEvent(const InputEvent_1409f5280* ev);
-};
-
-// src: PC_PDB_2019 0x1409f5280
-void BSInputEventUser_1409f5280::HandleInputEvent(const InputEvent_1409f5280* ev) {
-    if (enabled && ev && ev->handled != 2 && ShouldHandleEvent(ev)) {
-        switch (ev->type) {
-        case 0:
-            On0(ev);
-            break;
-        case 3:
-            On3(ev);
-            break;
-        case 1:
-            On1(ev);
-            break;
-        case 2:
-            On2(ev);
-            break;
-        case 4:
-            On4(ev);
-            break;
-        case 5:
-            On5(ev);
-            break;
-        case 6:
-            On6(ev);
-            break;
-        default:
-            break;
-        }
-    }
-}
-}   // namespace f4m_1409f5280
 
 // @f4 0x1409f58b0
 // BSInputEventSingleUser::PerformInputProcessing   bsinputevent.h:420
@@ -9500,31 +9184,6 @@ void BuildABot_init_SelectionExcludedMods()
 }
 }   // namespace f4m_142a75a30
 
-// @f4 0x142a75a30
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a75a40 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a75a40
-
-// @f4 0x142a75ae0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a75af0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a75af0
-
 // @f4 0x142a75b40
 // BuildABot::`dynamic initializer for 'hBuildRobot''   buildabot.cpp:546
 namespace f4m_142a75b50 {
@@ -9574,38 +9233,6 @@ void BuildABot_init_spOriginalInstanceData()
     atexit_f(&BuildABot_destroy_spOriginalInstanceData);
 }
 }   // namespace f4m_142a75b80
-
-// @f4 0x142a75b80
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a75b90 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a5fa04;
-extern float DAT_145a5fa08;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a5fa04 = fBS2HkScaleSC_f;
-	DAT_145a5fa08 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a75b90
-
-// @f4 0x142a75bb0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a75bc0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a5f9f4;
-extern float DAT_145a5f9f8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a5f9f4 = fHk2BSScaleSC;
-	DAT_145a5f9f8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a75bc0
 
 // @f4 0x142bc6e60
 // BuildABot::`dynamic atexit destructor for 'AnimLoadFormBuffer''

@@ -3,6 +3,8 @@
 class __declspec(dllexport) HUDPerkVaultBoySwfDisplayEvent;
 class __declspec(dllexport) CountdownTimer;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -12,8 +14,11 @@ class __declspec(dllexport) CountdownTimer;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudevents.h"
 

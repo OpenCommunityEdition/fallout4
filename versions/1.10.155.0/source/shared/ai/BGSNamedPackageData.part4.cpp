@@ -10,31 +10,6 @@
 #include "BSScrapArray.h"
 #include <stdlib.h>
 
-// @f4 0x1406a6b60
-// BGSPackageDataList::BGSPackageDataList   bgsnamedpackagedata.cpp:40
-namespace f4m_1406a6b70 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And12(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint16_t*>(fields + 16) = 0;
-    fields[18] = 0;
-    return fields;
-}
-}   // namespace f4m_1406a6b70
-
-// @f4 0x1406a6b80
-// BGSPackageDataList::~BGSPackageDataList   bgsnamedpackagedata.cpp:44
-namespace f4m_1406a6b90 {
-void BGSPackageDataList_DeleteData();
-
-void BGSPackageDataList_dtor(void)
-{
-    BGSPackageDataList_DeleteData();
-    return;
-}
-}   // namespace f4m_1406a6b90
-
 // @f4 0x1406a6f20
 // BGSPackageDataList::InitItems   bgsnamedpackagedata.cpp:171
 namespace f4m_1406a6f30 {
@@ -220,32 +195,6 @@ void BGSPackageDataList::Copy(const BGSPackageDataList& apSource)
 }
 }   // namespace f4m_1406a6f80
 
-// @f4 0x1406a7110
-// BGSPackageDataList::GetByUID   bgsnamedpackagedata.cpp:230
-namespace f4m_1406a7120 {
-struct Object
-{
-    void** values;
-    uint8_t* keys;
-    uint16_t count;
-};
-
-void* BGSPackageDataList_GetByUID(Object* object, uint8_t key)
-{
-    void* result = nullptr;
-    uint16_t count = object->count;
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        if (object->keys[i] == key)
-        {
-            result = object->values[i];
-            i = count;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1406a7120
-
 // @f4 0x1406a7150
 // BGSPackageDataList::Remove   bgsnamedpackagedata.cpp:242
 namespace f4m_1406a7160 {
@@ -286,50 +235,6 @@ void BGSPackageDataList_Remove(PackageDataList* list, PackageData* entry)
     }
 }
 }   // namespace f4m_1406a7160
-
-// @f4 0x1406a71e0
-// BGSPackageDataList::RemoveByUID   bgsnamedpackagedata.cpp:257
-namespace f4m_1406a71f0 {
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
-class BGSPackageDataList
-{
-public:
-    void RemoveByUID(unsigned char aiUid);
-
-    IPackageData** pDataA;          // 0x00
-    unsigned char* pUIDsA;          // 0x08
-    uint16_t uiDataSize;            // 0x10
-    unsigned char ucNextUID;        // 0x12
-};
-
-// src: PC_PDB_2019 0x1406a71f0
-void BGSPackageDataList::RemoveByUID(unsigned char aiUid)
-{
-    uint32_t index = 0;
-    while (index < uiDataSize)
-    {
-        if (pUIDsA[index] == aiUid)
-        {
-            IPackageData* data = pDataA[index];
-            for (uint32_t i = index + 1; i < uiDataSize; ++i)
-            {
-                pDataA[i - 1] = pDataA[i];
-                pUIDsA[i - 1] = pUIDsA[i];
-            }
-            if (data)
-                delete data;
-            --uiDataSize;
-            return;
-        }
-        ++index;
-    }
-}
-}   // namespace f4m_1406a71f0
 
 // @f4 0x1406a7280
 // BGSPackageDataList::SetByUID   bgsnamedpackagedata.cpp:273
@@ -450,62 +355,6 @@ uint8_t Table_1406a74d0::BGSPackageDataList_GetUIDForData(uint64_t key) {
 }
 }   // namespace f4m_1406a74d0
 
-// @f4 0x1406a7520
-// BGSPackageDataList::MoveTowardFront   bgsnamedpackagedata.cpp:332
-namespace f4m_1406a7530 {
-struct IPackageData
-{
-    virtual ~IPackageData();
-};
-
-class BGSPackageDataList
-{
-public:
-    IPackageData** pDataA;
-    unsigned char* pUIDsA;
-    unsigned short uiDataSize;
-    unsigned char ucNextUID;
-
-    bool MoveTowardFront(IPackageData const* apData);
-};
-
-// src: PC_PDB_2019 0x1406a7530
-bool BGSPackageDataList::MoveTowardFront(IPackageData const* apData)
-{
-    unsigned int size = uiDataSize;
-    unsigned int found = 0xffffffff;
-    unsigned int i = 0;
-    if (size) {
-        do {
-            if (pDataA[i] == apData) {
-                found = i;
-                i = size;
-            }
-            ++i;
-        } while (i < size);
-        if (found == 0)
-            goto notFound;
-    }
-    if (found >= size) {
-notFound:
-        return false;
-    }
-    unsigned int prev = found - 1;
-    if (prev >= size)
-        return true;
-    IPackageData* tmp = pDataA[prev];
-    pDataA[prev] = pDataA[found];
-    pDataA[found] = tmp;
-    unsigned char* uids = pUIDsA;
-    unsigned char* a = &uids[found];
-    unsigned char* b = &uids[prev];
-    unsigned char t = *a;
-    *a = *b;
-    *b = t;
-    return true;
-}
-}   // namespace f4m_1406a7530
-
 // @f4 0x1406a75c0
 // BGSPackageDataList::MoveTowardEnd   bgsnamedpackagedata.cpp:344
 namespace f4m_1406a75d0 {
@@ -566,49 +415,6 @@ bool BGSPackageDataList_1406a75d0::BGSPackageDataList_MoveTowardEnd(const IPacka
 }
 }   // namespace f4m_1406a75d0
 
-// @f4 0x1406a7650
-// BGSPackageDataList::DeleteData   bgsnamedpackagedata.cpp:383
-namespace f4m_1406a7660 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint8_t DAT_1438cce00[];
-extern "C" uint8_t DAT_1438cc980[];
-
-struct Cls_1406a7660 {
-    void** data;
-    void* unk08;
-    uint16_t count;
-    uint8_t unk12;
-};
-
-extern "C" void BGSPackageDataList_DeleteData(Cls_1406a7660* self)
-{
-    if (self->count != 0) {
-        for (uint32_t i = 0; i < self->count; ++i) {
-            void* p = self->data[i];
-            if (p != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(p);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
-            }
-        }
-        void** data = self->data;
-        if (*reinterpret_cast<int*>(DAT_1438cce00) != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, data, false);
-        void* unk08 = self->unk08;
-        if (*reinterpret_cast<int*>(DAT_1438cce00) != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, unk08, false);
-    }
-    self->data = nullptr;
-    self->unk08 = nullptr;
-    self->count = 0;
-    self->unk12 = 0;
-}
-}   // namespace f4m_1406a7660
-
 // @f4 0x1406a7730
 // BGSPackageDataList::RemapInterruptData   bgsnamedpackagedata.cpp:358
 namespace f4m_1406a7740 {
@@ -643,52 +449,6 @@ void BGSPackageDataList_RemapInterruptData(ItemList* list, unsigned int a, unsig
     }
 }
 }   // namespace f4m_1406a7740
-
-// @f4 0x1406a77b0
-// BGSPackageDataList::QUsesCurrLoc   bgsnamedpackagedata.cpp:367
-namespace f4m_1406a77c0 {
-class Entry
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual bool unknown060();
-};
-
-struct Array
-{
-    Entry** entries;
-    uint8_t unknown008[0x8];
-    uint16_t count;
-};
-
-bool BGSPackageDataList_QUsesCurrLoc(Array* array)
-{
-    uint32_t index = 0;
-    bool found = false;
-    while (index < array->count)
-    {
-        Entry* entry = array->entries[index];
-        if (entry && entry->unknown060())
-        {
-            index = array->count;
-            found = true;
-        }
-        ++index;
-    }
-    return found;
-}
-}   // namespace f4m_1406a77c0
 
 // @f4 0x1406a7820
 // BGSPackageDataList::SaveGame   bgsnamedpackagedata.cpp:415
@@ -1046,53 +806,6 @@ void BGSPackageDataList_LoadGame(LoadedObjectOwner* owner, void* stream)
     }
 }
 }   // namespace f4m_1406a7a80
-
-// @f4 0x1406a7c10
-// BGSPackageDataList::GetNextUID   bgsnamedpackagedata.cpp:118
-namespace f4m_1406a7c20 {
-// src: PC_PDB_2019 0x1406a7c20
-// Hands out the next package data id that no entry in the list uses yet (0xff when all are taken).
-
-class BGSPackageDataList
-{
-public:
-    unsigned char GetNextUID();
-
-    void* pFirst;
-    unsigned char* pUIDs;
-    uint16_t usCount;
-    unsigned char ucNextUID;
-};
-
-unsigned char BGSPackageDataList::GetNextUID()
-{
-    unsigned char ucUID = ucNextUID;
-    bool bInUse = true;
-    unsigned int uiTries = 0;
-    while (bInUse && uiTries < 0xff)
-    {
-        ucUID = ucNextUID;
-        unsigned int uiCount = usCount;
-        ++uiTries;
-        unsigned char ucNext = ucUID + 1;
-        ucNextUID = ucNext;
-        if (ucNextUID >= 0xff)
-            ucNextUID = 0;
-        bInUse = false;
-        for (unsigned int i = 0; i < uiCount; ++i)
-        {
-            if (pUIDs[i] == ucUID)
-            {
-                bInUse = true;
-                i = uiCount;
-            }
-        }
-    }
-    if (bInUse)
-        ucUID = 0xff;
-    return ucUID;
-}
-}   // namespace f4m_1406a7c20
 
 // @f4 0x1406a7d30
 // BGSPackageDataNameMap::Remove   bgsnamedpackagedata.cpp:787

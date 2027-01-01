@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkxSparselyAnimatedInt;
 
+#include "havok/common/scenedata/attributes/hkxsparselyanimatedint.h"
 #include "havok/source/common/scenedata/attributes/hkxsparselyanimatedint.h"
 

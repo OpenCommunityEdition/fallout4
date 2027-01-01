@@ -2,38 +2,6 @@
 #include "BSFixedString.h"
 #include <string.h>
 
-// @f4 0x1410013a0
-// CombatBlackboardFlag::CombatBlackboardFlag   combatblackboard.cpp:33
-namespace f4m_1410013b0 {
-extern __declspec(thread) unsigned int etMemContextS;
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    const char* data;
-};
-class CombatBlackboardFlag;
-class CombatBlackboardManager { public: void AddFlag(const CombatBlackboardFlag*); };
-template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
-class ScriptContextGuard {
-    unsigned int previous;
-public:
-    ScriptContextGuard(unsigned int context) : previous(etMemContextS) { etMemContextS = context; }
-    ~ScriptContextGuard() { etMemContextS = previous; }
-};
-class CombatBlackboardFlag {
-public:
-    BSFixedString Name;
-    unsigned int uiFlag;
-    CombatBlackboardFlag(const char* apName, unsigned int auiIndex);
-};
-// src: PC_PDB_2019 0x1410013b0
-CombatBlackboardFlag::CombatBlackboardFlag(const char* apName, unsigned int auiIndex) : Name(apName) {
-    uiFlag = 1u << auiIndex;
-    ScriptContextGuard context(0x71);
-    BSTSingletonImplicit<CombatBlackboardManager>::QInstance().AddFlag(this);
-}
-}   // namespace f4m_1410013b0
-
 // @f4 0x141001470
 // CombatBlackboard::~CombatBlackboard   combatblackboard.cpp:50
 namespace f4m_141001480 {

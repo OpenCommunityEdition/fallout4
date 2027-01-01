@@ -27,10 +27,7 @@
 "??0NewPairSubTask@hknpNarrowPhaseTask@f4m_1418fd150@@QEAA@XZ": "??0NewPairSubTask@hknpNarrowPhaseTask@@QEAA@XZ",
 "?DAT_142dd4758@f4m_1418fc910@@3PAEA": "??_7hknpPrepare2ndRoundNarrowPhaseTask@@6B@",
 "?hkArrayUtil_construct@f4m_1418fd110@@YAXPEAUObject_1418fd110@1@H@Z": "??$construct@UNewPairSubTask@hknpNarrowPhaseTask@@@hkArrayUtil@@SAXPEAUNewPairSubTask@hknpNarrowPhaseTask@@HU?$TraitBool@$0A@@hkTrait@@@Z",
-"?hkStringBuf_op_assign@f4m_1418fd100@@YAXPEAXPEBD@Z": "??4hkStringBuf@@QEAAAEAV0@PEBD@Z",
 "?hknpPrepare2ndRoundNarrowPhaseTask_ctor@f4m_1418fc910@@YAPEAUObject@1@PEAU21@PEAX111@Z": "??0hknpPrepare2ndRoundNarrowPhaseTask@@QEAA@AEAVhknpSimulationContext@@AEAV?$hkBlockStream@UhknpBodyIdPair@@@@PEAUConstraintStates@hknpConstraintAtomSolverSetup@@PEAUConstraintGroups@4@@Z",
-"?hknpPrepare2ndRoundNarrowPhaseTask_getName@f4m_1418fd100@@YAXPEAX0@Z": "?getName@hknpPrepare2ndRoundNarrowPhaseTask@@UEBAXAEAVhkStringBuf@@PEAV2@@Z",
-"?setOutputTasks@hknpPrepare2ndRoundNarrowPhaseTask@f4m_1418fc960@@QEAAXPEAVhknpNarrowPhaseTask@2@0@Z": "?setOutputTasks@hknpPrepare2ndRoundNarrowPhaseTask@@QEAAXPEAVhknpNarrowPhaseTask@@0@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

@@ -239,46 +239,6 @@ void BSRootTwistModifier::modify(const hkbContext &arContext, hkbGeneratorOutput
 }
 }   // namespace f4m_141f75580
 
-// @f4 0x141f75990
-// BSRootTwistModifier::predictiveModify   bsroottwistmodifier.cpp:101
-namespace f4m_141f759a0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-};
-
-
-void BSRootTwistModifier_predictiveModify(Object* apArg1)
-{
-    apArg1->vf23();
-}
-}   // namespace f4m_141f759a0
-
 // @f4 0x141f759a0
 // BSRootTwistModifier::BSRootTwistModifier   bsroottwistmodifier.cpp:47
 namespace f4m_141f759b0 {

@@ -2,5 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) MovementVector;
 
+#include "bscore/bscoremath.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementtypes.h"
 

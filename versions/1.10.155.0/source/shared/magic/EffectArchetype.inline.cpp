@@ -4,8 +4,11 @@ class __declspec(dllexport) ActorValue;
 namespace MainStatus { struct __declspec(dllexport) StageEvent; }
 
 #include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/misc/mainstatus.h"
 #include "shared/ai/actorvalue.h"
 

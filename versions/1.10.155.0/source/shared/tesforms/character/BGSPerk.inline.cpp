@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSPerk.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace PerkAdded { struct __declspec(dllexport) Event; }
+namespace PerkValueEvents { struct __declspec(dllexport) PerkEntryUpdatedEvent; }
 class __declspec(dllexport) BGSPerkEntry;
 class __declspec(dllexport) TESConditionItem;
 class __declspec(dllexport) TESCondition;
@@ -10,14 +11,22 @@ class __declspec(dllexport) BGSAbilityPerkEntry;
 class __declspec(dllexport) BGSQuestPerkEntry;
 struct __declspec(dllexport) CONDITION_ITEM_DATA;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "shared/ai/tescondition.h"
 #include "shared/ai/tesconditionitem.h"
@@ -25,8 +34,10 @@ struct __declspec(dllexport) CONDITION_ITEM_DATA;
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsperk.h"
+#include "shared/tesforms/character/bgsperk.local.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #ifdef BETAVERSION
 #include "shared/fileio/tesfile.h"

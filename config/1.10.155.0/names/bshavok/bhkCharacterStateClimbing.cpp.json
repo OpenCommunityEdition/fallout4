@@ -1,7 +1,6 @@
 {
 "2": {
 "?bhkCharacterController_UpdateState@f4m_141e14a80@@YAXPEAUbhkCharacterController_141e14a80@1@@Z": "?UpdateState@bhkCharacterController@@QEAAXXZ",
-"?bhkCharacterStateClimbing_Update@bhkCharacterStateClimbing@f4m_141e14a80@@UEAAXPEAUbhkCharacterController_141e14a80@2@@Z": "?Update@bhkCharacterStateClimbing@@UEAAXAEAVbhkCharacterController@@@Z",
-"?bhkCharacterStateClimbing_getType@f4m_141e14a70@@YAIPEBVbhkCharacterStateClimbing@1@@Z": "?getType@bhkCharacterStateClimbing@@UEBA?AW4hknpCharacterStateType@hknpCharacterState@@XZ"
+"?bhkCharacterStateClimbing_Update@bhkCharacterStateClimbing@f4m_141e14a80@@UEAAXPEAUbhkCharacterController_141e14a80@2@@Z": "?Update@bhkCharacterStateClimbing@@UEAAXAEAVbhkCharacterController@@@Z"
 }
 }

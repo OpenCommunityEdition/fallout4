@@ -6,7 +6,9 @@ class __declspec(dllexport) NiBound;
 #endif
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nibound.h"

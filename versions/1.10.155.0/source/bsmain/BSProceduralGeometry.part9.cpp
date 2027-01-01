@@ -232,45 +232,6 @@ uint64_t Lightning_GenerationParams_LoadBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141cdab20
 
-// @f4 0x141cdaba0
-// BSProceduralGeometry::Lightning::operator==   bsproceduralgeometry.cpp:1041
-namespace f4m_141cdabb0 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned short u0;
-	unsigned short u2;
-	unsigned short u4;
-};
-
-struct Object
-{
-	unsigned short u0;
-	unsigned short u2;
-	unsigned short u4;
-};
-
-
-
-unsigned char BSProceduralGeometry_Lightning_op_equals(Object* apThis, Arg1* apArg1)
-{
-	if (apThis->u0 == (unsigned short)apArg1->u0)
-	{
-	if (apThis->u2 == (unsigned short)apArg1->u2)
-	{
-	unsigned short v0 = apArg1->u4;
-	if (apThis->u4 == (unsigned short)v0)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_141cdabb0
-
 // @f4 0x141cdabd0
 // BSProceduralGeometry::Lightning::ProcessParams::SaveBinary   bsproceduralgeometry.cpp:1051
 namespace f4m_141cdabe0 {
@@ -812,18 +773,6 @@ void AddSegment(BSScrapArray<NiPoint3>& arVerts, BSScrapArray<NiPoint3>& arNorms
 }
 }   // namespace f4m_141cdbdd0
 
-// @f4 0x141cdc6b0
-// BSProceduralGeometry::Lightning::GetBranchSubdivisions   bsproceduralgeometry.cpp:705
-namespace f4m_141cdc6c0 {
-uint32_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t value)
-{
-    if (value > 1) {
-        return value - 1;
-    }
-    return 0;
-}
-}   // namespace f4m_141cdc6c0
-
 // @f4 0x141cdc6d0
 // BSProceduralGeometry::Lightning::CreateBranches   bsproceduralgeometry.cpp:714
 namespace f4m_141cdc6e0 {
@@ -896,62 +845,6 @@ void BSProceduralGeometry_Lightning_CreateBranches(Array_141cdc6e0* array, uint3
     }
 }
 }   // namespace f4m_141cdc6e0
-
-// @f4 0x141cdca60
-// <lambda_05a7882dafb6abca10bbd4178ccd5b85>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141cdca70 {
-struct Item;
-
-// Manager singleton with an item registry at 0x200.
-struct ItemManager
-{
-    uint8_t header[0x200];
-    uint8_t registry[0x8];  // 0x200
-};
-
-extern ItemManager* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* registry, Item* item, uint32_t id);
-
-// Visitor: registers each present item under the visitor's id; never stops the walk.
-bool lambda_05a7882d_op_call(const uint32_t* id, Item* const* itemSlot)
-{
-    Item* item = *itemSlot;
-    if (item)
-        BSResource_Streamer_RescheduleEntry(DAT_1458d0800->registry, item, *id);
-    return false;
-}
-}   // namespace f4m_141cdca70
-
-// @f4 0x141cdcaf0
-// <lambda_7afe24afbde8123d7466b60dadd2485e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141cdcb00 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_7afe24af_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141cdcb00
-
-// @f4 0x141cdcb10
-// <lambda_7afe24afbde8123d7466b60dadd2485e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141cdcb20 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_7afe24af(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_141cdcb20
 
 // @f4 0x141cdcb80
 // BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo,BSTArrayHeapAllocator>::CopyTo<BSProceduralGeometry::Lightning::Instance::BranchInfo,BSTArrayHeapAllocator>   bstarray.inl:166
@@ -1030,92 +923,3 @@ bool BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHea
     return bResult;
 }
 }   // namespace f4m_141cdcb90
-
-// @f4 0x141cdcf90
-// BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_141cdcfa0 {
-// BSProceduralGeometry::Lightning::Instance::BranchInfo  src: modding community (Buffout 4 PDB, name); layout src: reasoned (from the default constructor)
-struct BranchInfo {
-    BranchInfo() : parent(-1), first(0), count(0) {}
-
-    int32_t parent;  // src: reasoned (-1: none)
-    uint32_t first;  // src: reasoned (0)
-    uint32_t count;  // src: reasoned (0)
-};
-
-// BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>
-struct BranchInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add();  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a default item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BranchInfoArray::Add()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BranchInfo));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BranchInfo*>(data)[index]) BranchInfo;
-    }
-    return index;
-}
-}   // namespace f4m_141cdcfa0
-
-// @f4 0x141cdd060
-// BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_141cdd070 {
-struct Entry
-{
-    uint32_t unknown000;
-    uint64_t unknown004;
-};
-
-
-struct Object
-{
-    Entry* entries;
-};
-
-void BSTArray_ConstructDefaultItems(Object* object, uint32_t index, uint32_t count)
-{
-    uint64_t elementIndex = index;
-    Entry* entry = object->entries + elementIndex;
-    if (count != 0)
-    {
-        uint64_t remaining = count;
-        uint64_t zero = 0;
-        do
-        {
-            if (entry != nullptr)
-            {
-                entry->unknown000 = 0xffffffff;
-                entry->unknown004 = zero;
-            }
-            ++entry;
-        } while (--remaining != 0);
-    }
-}
-}   // namespace f4m_141cdd070
-
-// @f4 0x142af4e00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142af4e10 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142af4e10
-
-// @f4 0x142bfe730
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bfe740 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfe740

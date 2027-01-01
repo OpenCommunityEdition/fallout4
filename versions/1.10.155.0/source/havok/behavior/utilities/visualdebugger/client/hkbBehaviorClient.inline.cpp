@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbBehaviorClient.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkRemoteObjectClientSideListener;
 class __declspec(dllexport) hkbAiControlCancelPathCommand;
 class __declspec(dllexport) hkbAiControlPathToCommand;
 class __declspec(dllexport) hkbCameraVariablesChangedCommand;
@@ -12,19 +13,22 @@ class __declspec(dllexport) hkbSetNodePropertyCommand;
 class __declspec(dllexport) hkbSetSelectedCharacterCommand;
 class __declspec(dllexport) hkbSetWordVariableCommand;
 class __declspec(dllexport) hkbSimulationControlCommand;
-class __declspec(dllexport) hkRemoteObjectClientSideListener;
 class __declspec(dllexport) hkbClientCharacterState;
 class __declspec(dllexport) hkbBehaviorClient;
 class __declspec(dllexport) hkbVariableInfo;
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/behavior/utilities/visualdebugger/client/hkbbehaviorclient.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/visualize/process/hkremoteobjectprocess.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
@@ -36,10 +40,8 @@ class __declspec(dllexport) hkbVariableInfo;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkReferencedObject * hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::LoadCast<hkReferencedObject *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::StoreCast<unsigned short>(unsigned short);
 template unsigned __int64 hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::StoreCast<hkReferencedObject *>(hkReferencedObject *);
@@ -133,7 +135,3 @@ template hkbLinkedSymbolInfo const * hkRefPtr<hkbLinkedSymbolInfo const>::val() 
 template hkbAuxiliaryNodeInfo * hkRefPtr<hkbAuxiliaryNodeInfo>::val() const;
 template hkbBehaviorGraphInternalState * hkRefPtr<hkbBehaviorGraphInternalState>::val() const;
 template hkbClientCharacterState * hkRefPtr<hkbClientCharacterState>::val() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

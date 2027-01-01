@@ -3,5 +3,6 @@
 class __declspec(dllexport) hkxSparselyAnimatedString;
 
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/scenedata/attributes/hkxsparselyanimatedstring.h"
 #include "havok/source/common/scenedata/attributes/hkxsparselyanimatedstring.h"
 

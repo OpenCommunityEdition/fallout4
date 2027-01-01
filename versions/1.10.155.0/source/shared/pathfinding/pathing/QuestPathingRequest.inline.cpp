@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for QuestPathingRequest.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IPathBuilderFactoryBase;
+class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) QuestPathingRequest;
+class __declspec(dllexport) BSPathingActorAttributes;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -10,12 +13,16 @@ class __declspec(dllexport) QuestPathingRequest;
 #include "bscore/bstsmallarray.h"
 #include "bscore/bststatichashmap.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -127,6 +134,7 @@ template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, IBST
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, IPathBuilderFactoryBase const *>::QKey() const;
 template unsigned int const & BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template unsigned int const & BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template struct Emit<const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & (BSPathingActorAttributes::*)() const, &BSPathingActorAttributes::QLockData>;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingRequest> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::QTerminatorAddr();
 template BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::QTerminatorAddr();
 template IBSTCreator<BSPathingRequest> const *const & BSTScatterTableDefaultKVStorage<unsigned int, IBSTCreator<BSPathingRequest> const *>::QValue() const;

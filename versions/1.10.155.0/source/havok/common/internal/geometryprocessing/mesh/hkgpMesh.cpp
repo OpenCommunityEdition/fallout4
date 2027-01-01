@@ -26,6 +26,8 @@ void hkgpMeshInternals::ConcaveEdgeJob::Handle::run() const {
     m_job->run();
 }
 
+hkgpMeshInternals::ConcaveEdgeJob::ConcaveEdgeJob(const hkgpMesh *apHkgpMesh) : m_mesh(apHkgpMesh) {}
+
 IConvexOverlapImpl::IConvexOverlapImpl() {}
 
 void hkgpMesh::setPartId(int aiValue) {

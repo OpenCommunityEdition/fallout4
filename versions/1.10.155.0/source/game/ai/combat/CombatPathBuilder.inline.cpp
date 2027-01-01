@@ -3,16 +3,22 @@
 struct __declspec(dllexport) BSNavmeshEdgeLocation;
 class __declspec(dllexport) CombatPathTeleportEvent;
 class __declspec(dllexport) CombatRayCastPath;
+struct __declspec(dllexport) ExpiredNavmeshesReadLock;
 class __declspec(dllexport) IPathBuilder;
 struct __declspec(dllexport) BSFastNavmeshTriLocation;
+class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) BSPrecisionTimer;
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSPathingGoal;
 class __declspec(dllexport) BSPathingStart;
 class __declspec(dllexport) BSPathingAvoidNode;
-class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) CombatPathingSearchPolicyStandard;
 class __declspec(dllexport) CombatNavmeshSearch;
+class __declspec(dllexport) BSNavmeshInfoSearch;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bsscraparray.h"
@@ -22,8 +28,11 @@ class __declspec(dllexport) CombatNavmeshSearch;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/astarnodeheap.h"
 #include "bspathfinding/astarqueue.h"
@@ -33,7 +42,9 @@ class __declspec(dllexport) CombatNavmeshSearch;
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bsnavmeshinfosearch.h"
 #include "bspathfinding/bsnavmeshraycast.h"
+#include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bspathfinding/bspathinggoal.h"
@@ -43,8 +54,10 @@ class __declspec(dllexport) CombatNavmeshSearch;
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bspathfinding/ipathbuilder.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/combat/combatdelegate.h"
@@ -84,6 +97,7 @@ template unsigned int Find<CombatNavmeshSearchNode, ArrayEqualFunctor<CombatNavm
 template unsigned int Find<CombatNavmeshSearchNode, BSTArrayHeapAllocator, CombatNavmeshSearchNode>(BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> const &, CombatNavmeshSearchNode const &);
 template unsigned int CombatEventUtilities::GetEventID<CombatPathTeleportEvent const>();
 template bool CombatEventSource::IsEventRegistered<CombatPathTeleportEvent const>() const;
+template bool CombatEventSource::IsRegistered<CombatPathTeleportEvent const>(CombatDelegateBase const &) const;
 template bool CombatEventSource::Notify<CombatPathTeleportEvent>(CombatPathTeleportEvent const &);
 template bool CombatEventSource::NotifyInternal<CombatPathTeleportEvent const>(CombatPathTeleportEvent const &);
 template void QuickSort<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>(BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> &);

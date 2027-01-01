@@ -1332,18 +1332,6 @@ bool BSNavmeshMath::Find2DIntersection(const NiPoint3A& arSegmentAStart, const N
 
 }   // namespace f4m_1424c6fb0
 
-// @f4 0x1424c70b0
-// BSNavmeshMath::LineSegment2DIntersection   bsnavmeshmath.cpp:1420
-namespace f4m_1424c70c0 {
-bool BSNavmeshMath_LineSegment2DIntersection(float *argument1,float *argument2,float *argument3,float *argument4)
-{
-  return ((*argument3 - *argument1) * (argument4[1] - argument1[1]) -
-         (*argument4 - *argument1) * (argument3[1] - argument1[1])) *
-         ((*argument3 - *argument2) * (argument4[1] - argument2[1]) -
-         (*argument4 - *argument2) * (argument3[1] - argument2[1])) <= 0.0;
-}
-}   // namespace f4m_1424c70c0
-
 // @f4 0x1424c7170
 // BSNavmeshMath::ClosestPointOnSegmentToLine   bsnavmeshmath.cpp:1438
 namespace f4m_1424c7180 {
@@ -2252,33 +2240,6 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSp
     return sumSquared;
 }
 }   // namespace f4m_1424c8ce0
-
-// @f4 0x1424c9150
-// BSNavmeshMath::AngleWithinRange   bsnavmeshmath.cpp:2251
-namespace f4m_1424c9160 {
-extern "C" const float TWOPI;
-
-bool BSNavmeshMath_AngleWithinRange(float value, float first, float second, bool flag)
-{
-    const float period = TWOPI;
-    if (period >= 0.0f) {
-        if (value > period) {
-            value = fmodf(value, period);
-        } else if (value < 0.0f) {
-            value = fmodf(value, period) + period;
-        }
-    }
-
-    if (flag) {
-        if (first > second)
-            return value >= first || value <= second;
-        return value >= first && value <= second;
-    }
-    if (first < second)
-        return value <= first || value >= second;
-    return value >= second && value <= first;
-}
-}   // namespace f4m_1424c9160
 
 // @f4 0x1424c9210
 // BSNavmeshMath::RandomPointOnTriangle   bsnavmeshmath.cpp:2343

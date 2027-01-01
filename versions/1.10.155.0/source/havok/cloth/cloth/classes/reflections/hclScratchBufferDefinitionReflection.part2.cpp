@@ -3,23 +3,6 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141dffb20
-// hclScratchBufferDefinition::staticClass   hclscratchbufferdefinitionreflection.cpp:82
-namespace f4m_141dffb30 {
-extern char hclScratchBufferDefinitionClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclScratchBufferDefinition_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclScratchBufferDefinition_staticClass() const
-{
-    return &hclScratchBufferDefinitionClass_f;
-}
-}   // namespace f4m_141dffb30
-
 // @f4 0x141dffb30
 // finishLoadedObjecthclScratchBufferDefinition   hclscratchbufferdefinitionreflection.cpp:89
 namespace f4m_141dffb40 {

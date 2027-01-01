@@ -268,28 +268,3 @@ bool hkUtf8_decodeLead_5(unsigned char value, unsigned int* out) {
     return false;
 }
 }   // namespace f4m_141896970
-
-// @f4 0x1418969f0
-// hkUtf8::Iterator::Iterator   hkutf8.h:112
-namespace f4m_141896a00 {
-// src: PC_PDB_2019 0x141896a00
-//
-// hkUtf8::Iterator::Iterator: starts a walk over a UTF-8 string at its first
-// byte, with the cached code point cleared.
-
-namespace hkUtf8
-{
-class Iterator
-{
-public:
-	Iterator(const char* s);
-
-	const unsigned char* m_utf8;   // +0
-	unsigned int m_current;        // +8
-};
-
-Iterator::Iterator(const char* s) : m_utf8((const unsigned char*)s), m_current(0xFFFFFFFF)
-{
-}
-}
-}   // namespace f4m_141896a00

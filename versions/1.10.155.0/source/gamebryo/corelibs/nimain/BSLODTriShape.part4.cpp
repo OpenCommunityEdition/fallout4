@@ -2,27 +2,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x141bd88e0
-// BSLODTriShape::CopyMembers   bslodtrishape.cpp:32
-namespace f4m_141bd88f0 {
-extern "C" void NiTriShape_CopyMembers(void* self, void* other);
-
-struct Obj_141bd88f0 {
-    uint8_t unk000[0x150];
-    uint32_t unk150;
-    uint32_t unk154;
-    uint32_t unk158;
-};
-
-extern "C" void BSLODTriShape_CopyMembers(Obj_141bd88f0* self, Obj_141bd88f0* other)
-{
-    NiTriShape_CopyMembers(self, other);
-    other->unk150 = self->unk150;
-    other->unk154 = self->unk154;
-    other->unk158 = self->unk158;
-}
-}   // namespace f4m_141bd88f0
-
 // @f4 0x141bd8930
 // BSLODTriShape::LoadBinary   bslodtrishape.cpp:46
 namespace f4m_141bd8940 {
@@ -202,30 +181,6 @@ void BSLODTriShape::BSLODTriShape_LoadBinary(Stream_141bd8940* stream) {
     binary->position += binary->Transfer(&value150, 12);
 }
 }   // namespace f4m_141bd8940
-
-// @f4 0x141bd8980
-// BSLODTriShape::LinkObject   bslodtrishape.cpp:53
-namespace f4m_141bd8990 {
-void NiTriShape_LinkObject();
-
-void BSLODTriShape_LinkObject(void)
-{
-    NiTriShape_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd8990
-
-// @f4 0x141bd8990
-// BSLODTriShape::RegisterStreamables   bslodtrishape.cpp:58
-namespace f4m_141bd89a0 {
-void NiTriShape_RegisterStreamables();
-
-void BSLODTriShape_RegisterStreamables(void)
-{
-    NiTriShape_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd89a0
 
 // @f4 0x141bd89a0
 // BSLODTriShape::SaveBinary   bslodtrishape.cpp:63
@@ -409,18 +364,6 @@ void BSLODTriShape::BSLODTriShape_SaveBinary(Stream_141bd89b0* stream) {
 }
 }   // namespace f4m_141bd89b0
 
-// @f4 0x141bd89f0
-// BSLODTriShape::IsEqual   bslodtrishape.cpp:70
-namespace f4m_141bd8a00 {
-void NiTriShape_IsEqual();
-
-void BSLODTriShape_IsEqual(void)
-{
-    NiTriShape_IsEqual();
-    return;
-}
-}   // namespace f4m_141bd8a00
-
 // @f4 0x141bd8a00
 // BSLODTriShape::CreateObject   bslodtrishape.cpp:43
 namespace f4m_141bd8a10 {
@@ -501,112 +444,6 @@ extern "C" BSLODTriShape_141bd8ac0* BSLODTriShape_ctor(BSLODTriShape_141bd8ac0* 
     return self;
 }
 }   // namespace f4m_141bd8ac0
-
-// @f4 0x141bd8b00
-// BSLODTriShape::BSLODTriShape   bslodtrishape.cpp:110
-namespace f4m_141bd8b10 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e1b428[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* BSLODTriShape_ctor_2();
-};
-// Base class constructor.
-void NiTriShape_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSLODTriShape_ctor_2()
-{
-    NiTriShape_ctor(this);
-    vftable = DAT_142e1b428;
-    return this;
-}
-}   // namespace f4m_141bd8b10
-
-// @f4 0x141bd8bd0
-// BSLODTriShape::GetRenderable   bslodtrishape.cpp:179
-namespace f4m_141bd8be0 {
-// src: PC_PDB_2019 0x141bd8be0
-class NiSkinPartition
-{
-public:
-    bool GetLevelActive(unsigned int partitionLevel, unsigned int lod);
-};
-
-class NiSkinInstance
-{
-public:
-    unsigned char baseAndSkinData[24];
-    NiSkinPartition* skinPartition;
-};
-
-class NiTriShape
-{
-protected:
-    unsigned char geometryState[312];
-    NiSkinInstance* skinInstance;
-    unsigned char remainingState[16];
-};
-
-class BSLODTriShape : public NiTriShape
-{
-public:
-    bool GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, bool abMeshLODFade);
-    unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const;
-
-private:
-    unsigned int uiNumPrimitivesA[3];
-};
-
-bool BSLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, bool abMeshLODFade)
-{
-    const unsigned int partitionFlag = 1u << 7;
-    bool renderable = true;
-    bool active;
-    if (skinInstance)
-        active = skinInstance->skinPartition->GetLevelActive((auiLODMode >> 7) & 1u, auiLODMode & ~partitionFlag);
-    else
-        active = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
-
-    bool fadeActive = abMeshLODFade;
-    if (abMeshLODFade)
-    {
-        if (skinInstance)
-            fadeActive = skinInstance->skinPartition->GetLevelActive((auiFadeLOD >> 7) & 1u, auiFadeLOD & ~partitionFlag);
-        else
-            fadeActive = GetNumPrimitivesAtLodMode(auiFadeLOD) != 0;
-    }
-    if (!active && !fadeActive)
-        renderable = false;
-    return renderable;
-}
-}   // namespace f4m_141bd8be0
-
-// @f4 0x141bd8d60
-// BSLODTriShape::`scalar deleting destructor'
-namespace f4m_141bd8d70 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiTriShape_dtor(void*, int);
-
-void* BSLODTriShape_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiTriShape_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bd8d70
 
 // @f4 0x142af0270
 // `dynamic initializer for 'BSLODTriShape::ms_RTTI''   bslodtrishape.cpp:24

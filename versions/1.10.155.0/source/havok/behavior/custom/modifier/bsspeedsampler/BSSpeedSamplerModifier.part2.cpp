@@ -293,23 +293,3 @@ void* DeleteBSSpeedSamplerModifier(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_141f75dd0
-
-// @f4 0x141f75e20
-// BSISpeedSamplerDB::QuerySpeed   bsispeedsamplerdb.h:24
-namespace f4m_141f75e30 {
-class ValueProvider {
-public:
-    virtual ~ValueProvider();
-    virtual float GetValue(void* object, uint32_t id, float value, float defaultValue);
-};
-
-extern ValueProvider* BSISpeedSamplerDB_pInstanceS;
-
-// Asks the installed provider for the value, or returns the default when none is installed.
-float BSISpeedSamplerDB_QuerySpeed(void* object, uint32_t id, float value, float defaultValue)
-{
-    if (BSISpeedSamplerDB_pInstanceS)
-        return BSISpeedSamplerDB_pInstanceS->GetValue(object, id, value, defaultValue);
-    return defaultValue;
-}
-}   // namespace f4m_141f75e30

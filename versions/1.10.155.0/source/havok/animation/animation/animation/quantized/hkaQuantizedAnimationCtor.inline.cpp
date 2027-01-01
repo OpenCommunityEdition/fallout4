@@ -2,16 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkaQuantizedAnimation;
 
+#include <xmmintrin.h>
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/animation/quantized/hkaquantizedanimation.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hkaQuantizedAnimationBuilder::Range * hkMemoryAllocator::_bufAlloc<hkaQuantizedAnimationBuilder::Range>(int &);
 template hkaQuantizedAnimation::TrackCompressionParams * hkMemoryAllocator::_bufAlloc<hkaQuantizedAnimation::TrackCompressionParams>(int &);
 template void hkArrayUtil::construct<hkaQuantizedAnimationBuilder::Range>(hkaQuantizedAnimationBuilder::Range *, int, hkTrait::TraitBool<0>);
@@ -105,8 +108,3 @@ template void hkArray<hkaQuantizedAnimationBuilder::DynamicRotation, hkContainer
 template void hkArray<hkaQuantizedAnimationBuilder::DynamicScalar, hkContainerHeapAllocator>::pushBack(hkaQuantizedAnimationBuilder::DynamicScalar const &);
 template void hkArray<hkaQuantizedAnimationBuilder::StaticRotation, hkContainerHeapAllocator>::pushBack(hkaQuantizedAnimationBuilder::StaticRotation const &);
 template void hkArray<hkaQuantizedAnimationBuilder::StaticScalar, hkContainerHeapAllocator>::pushBack(hkaQuantizedAnimationBuilder::StaticScalar const &);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

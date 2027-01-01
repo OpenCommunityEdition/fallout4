@@ -3,18 +3,19 @@
 class __declspec(dllexport) BGSHazard;
 class __declspec(dllexport) Hazard;
 
+#include <xmmintrin.h>
+#include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "game/ai/actor.h"
 #include "game/ai/combat/hazard.h"
+#include "game/ai/combat/hazard.local.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/objects/bgshazard.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
-#include "game/ai/combat/hazard.local.h"
 #include "game/ai/processlists.h"
 #endif
 
@@ -25,8 +26,13 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const &>(unsigned int, unsigned int, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int Find<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, ArrayEqualFunctor<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const &, unsigned int, ArrayEqualFunctor<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>> const &);
+template BSContainer::ForEachResult BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<CheckHazardLimitVisitor>(CheckHazardLimitVisitor &);
+template void Hazard::Manager::ForEach<CheckHazardLimitVisitor>(CheckHazardLimitVisitor &);
+template BSContainer::ForEachResult BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<RadiusCheckVisitor>(RadiusCheckVisitor &);
+template void Hazard::Manager::ForEach<RadiusCheckVisitor>(RadiusCheckVisitor &);
 template bool IsInArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, ArrayEqualFunctor<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const &, ArrayEqualFunctor<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>> const &);
 template bool IsInArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const &);
 template bool BGSLoadGameBuffer::LoadFormID<BGSHazard>(BGSHazard *&);
@@ -42,11 +48,11 @@ template unsigned int BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21
 template void BSPointerHandleManagerInterface<Hazard, HandleManager>::Destroy(BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> &);
 template void BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (Hazard::*)() const, &Hazard::QOwnerActor>;
+template struct Emit<void (Hazard::Manager::*)(unsigned int), &Hazard::Manager::RemoveAt>;
 template void BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template BSTArrayIterator<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>> BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>> BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void ProcessLists::ForHighProcessArray<FindTargetsHighProcessVisitor>(FindTargetsHighProcessVisitor &) const;
 #endif

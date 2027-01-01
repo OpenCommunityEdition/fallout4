@@ -1,21 +1,6 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x142557bd0
-// GroundPathRayValidator::ValidateCastResult   bspathingnodegenerator.cpp:544
-namespace f4m_142557be0 {
-struct GroundPathRayValidator;
-
-extern const float DAT_142c54434;  // the height tolerance
-
-// src: RTTI (slot 2 of GroundPathRayValidator's vtable); the function's name is not known. Accepts the step when the
-// height of the end point (+0x20) differs from the start point's (+0xC) by less than the tolerance DAT_142c54434.
-bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, const char* start, const char* end)
-{
-    return !(fabsf(*reinterpret_cast<const float*>(end + 0x20) - *reinterpret_cast<const float*>(start + 0xC)) >= DAT_142c54434);
-}
-}   // namespace f4m_142557be0
-
 // @f4 0x142557f40
 // PathSmootherAddNodeForWaterPath::operator()   bspathingnodegenerator.cpp:333
 namespace f4m_142557f50 {

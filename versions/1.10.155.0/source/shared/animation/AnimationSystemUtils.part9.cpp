@@ -2328,66 +2328,6 @@ int lambda_d21a29df_op_call(Object_140804240* apArg1, void* apArg2)
 }
 }   // namespace f4m_140804240
 
-// @f4 0x140804330
-// <lambda_d9f693eb62a67183db83e2219ab34177>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140804340 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_d9f693eb_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140804340
-
-// @f4 0x140804490
-// <lambda_016a79b42ed89794f6cd89b254b8b908>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1408044a0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_016a79b4_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1408044a0
-
-// @f4 0x1408044b0
-// <lambda_016a79b42ed89794f6cd89b254b8b908>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1408044c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_016a79b4(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1408044c0
-
 // @f4 0x1408044e0
 // BSTArray<AnimationSystemUtils::UtilsClipData,BSScrapArrayAllocator>::Add<ClipGeneratorData const *,BoundAnimationData const *>   bstarray.inl:641
 namespace f4m_1408044f0 {
@@ -2539,70 +2479,6 @@ void BSTScrapSet_ForEach(void* param_rcx, void* param_rdx)
     }
 }
 }   // namespace f4m_1408048c0
-
-// @f4 0x1408048f0
-// BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<`anonymous namespace'::SubBehaviorLoadedQueryFunctor> >   bsanimationgraphmanager.h:157
-namespace f4m_140804900 {
-// Under memory context 0x73 and the owner's lock: walks the owner's small
-// array and hands each element whose object has the wanted exact type to the
-// visitor, stopping once the visitor asks to stop.
-
-extern __declspec(thread) uint32_t etMemContextS;
-extern void* BShkbAnimationGraph_GraphTypeName;
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void** BShkbAnimationGraph_GetGraphTypeImpl(void* element);
-int SubBehaviorLoadedQueryFunctor_op_call(void* visitor, void* element);
-
-struct ContextSave_FUN_140804900
-{
-    explicit ContextSave_FUN_140804900(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
-    void Restore() { etMemContextS = old; }
-    uint32_t old;
-};
-
-struct LockGuard_FUN_140804900
-{
-    explicit LockGuard_FUN_140804900(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
-    void Release()
-    {
-        if (lock)
-        {
-            lock->Unlock();
-        }
-    }
-    BSSpinLock* lock;
-};
-
-struct Owner_FUN_140804900
-{
-    char pad00[0x40];
-    uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
-    char pad54[0xc8 - 0x54];
-    BSSpinLock lock;       // c8
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph_2(Owner_FUN_140804900* owner, void** visitor)
-{
-    ContextSave_FUN_140804900 save(0x73);
-    LockGuard_FUN_140804900 guard(&owner->lock);
-    int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
-    {
-        if (result != 1)
-            break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
-        void** slot = &data[i];
-        result = 1;
-        if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
-            result = SubBehaviorLoadedQueryFunctor_op_call(*visitor, *slot);
-    }
-    guard.Release();
-    save.Restore();
-}
-}   // namespace f4m_140804900
 
 // @f4 0x140804a10
 // BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<`anonymous namespace'::SubBehaviorReleaseFunctor> >   bsanimationgraphmanager.h:157
@@ -3079,38 +2955,6 @@ ForEachResult_140805a50 VisithkbGraphFunctor_140805a50::AnimationSystemUtils_Vis
     return FOREACH_CONTINUE;
 }
 }   // namespace f4m_140805a50
-
-// @f4 0x140805ab0
-// AnimationSystemUtils::VisithkbGraphFunctor<`anonymous namespace'::SubBehaviorLoadedQueryFunctor>::operator()   animationsystemutils_visitor.h:28
-namespace f4m_140805ac0 {
-struct UnkTyped_140805ac0
-{
-    void* type;  // 00
-};
-
-struct UnkOwner_140805ac0
-{
-    void* handler;  // 00
-};
-
-extern void* BShkbAnimationGraph_GraphTypeName;
-
-UnkTyped_140805ac0* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
-int SubBehaviorLoadedQueryFunctor_op_call(void* handler, void* object, UnkTyped_140805ac0* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_op_call_3(UnkOwner_140805ac0* owner, void** object)
-{
-    int result = 1;
-    if (*object)
-    {
-        UnkTyped_140805ac0* typed = BShkbAnimationGraph_GetGraphTypeImpl(*object);
-        if (typed->type == BShkbAnimationGraph_GraphTypeName)
-        {
-            result = SubBehaviorLoadedQueryFunctor_op_call(owner->handler, *object, typed);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140805ac0
 
 // @f4 0x140805b10
 // AnimationSystemUtils::VisithkbGraphFunctor<`anonymous namespace'::SubBehaviorReleaseFunctor>::operator()   animationsystemutils_visitor.h:28
@@ -3609,17 +3453,6 @@ void BSiStateTaggingListenerSingleton_KillSDM()
 }
 }   // namespace f4m_140807040
 
-// @f4 0x142a6baa0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a6bab0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a6bab0
-
 // @f4 0x142a6bab0
 // `anonymous namespace'::`dynamic initializer for 'ActionChangeAnimArchetypeDO_SC''   animationsystemutils.cpp:72
 namespace f4m_142a6bac0 {
@@ -3937,67 +3770,6 @@ int init_SyncPointEventNames()
 }
 }   // namespace f4m_142a6c060
 
-// @f4 0x142a6c0d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a6c0e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6c0e0
-
-// @f4 0x142a6c0f0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a6c100 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a6c100
-
-// @f4 0x142a6c110
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a6c120 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a6c120
-
-// @f4 0x142a6c1a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a6c1b0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a6c1b0
-
-// @f4 0x142a6c1c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a6c1d0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a6c1d0
-
 // @f4 0x142a6c1e0
 // `anonymous namespace'::`dynamic initializer for 'spQueuedAnimationTextData''   animationsystemutils.cpp:1502
 namespace f4m_142a6c1f0 {
@@ -4008,50 +3780,6 @@ void* init_spQueuedAnimationTextData(void) {
     return atexit_f(&destroy_spQueuedAnimationTextData);
 }
 }   // namespace f4m_142a6c1f0
-
-// @f4 0x142a6c2b0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a6c2c0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a58594;
-extern float DAT_145a58598;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a58594 = fBS2HkScaleSC_f;
-    DAT_145a58598 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a6c2c0
-
-// @f4 0x142a6c2e0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a6c2f0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a58584;
-extern float DAT_145a58588;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a58584 = fHk2BSScaleSC;
-    DAT_145a58588 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6c2f0
-
-// @f4 0x142bc2420
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bc2430 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bc2430
 
 // @f4 0x142bc2430
 // `anonymous namespace'::`dynamic atexit destructor for 'ActionChangeAnimArchetypeDO_SC''

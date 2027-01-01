@@ -8,50 +8,6 @@
 #include <cstring>
 #include <intrin.h>
 
-// @f4 0x141bd4be0
-// NiStringsExtraData::CopyMembers   nistringsextradata.cpp:117
-namespace f4m_141bd4bf0 {
-// Reference: FNV nistringsextradata.cpp; target preserves null entries.
-
-void* NiMalloc_f(unsigned __int64 bytes);
-struct StringData
-{
-    virtual void slot0();
-    void* field08;
-    void* field10;
-    unsigned int count;
-    char** strings;
-    void NiExtraData_CopyMembers(StringData* destination,void* cloning);
-    void NiStringsExtraData_CopyMembers(StringData* destination,void* cloning);
-};
-void StringData::NiStringsExtraData_CopyMembers(StringData* destination,void* cloning)
-{
-    unsigned int i;
-    size_t length;
-    NiExtraData_CopyMembers(destination,cloning);
-    if(strings && count>0)
-    {
-        destination->count=count;
-        destination->strings=static_cast<char**>(NiMalloc_f(count*sizeof(char*)));
-        for(i=0;i<count;++i)
-        {
-            if(strings[i])
-            {
-                length=strlen(strings[i])+1;
-                destination->strings[i]=static_cast<char*>(NiMalloc_f(length));
-                strcpy_s(destination->strings[i],length,strings[i]);
-            }
-            else destination->strings[i]=0;
-        }
-    }
-    else
-    {
-        destination->strings=0;
-        destination->count=0;
-    }
-}
-}   // namespace f4m_141bd4bf0
-
 // @f4 0x141bd4ce0
 // NiStringsExtraData::LoadBinary   nistringsextradata.cpp:157
 namespace f4m_141bd4cf0 {
@@ -179,49 +135,6 @@ extern void* NiMalloc_f(unsigned __int64);
 struct Data {void* field0;void* field8;void* field10;unsigned int count;void** objects;void NiExtraData_LoadBinary(Stream&);void NiStringsExtraData_LoadBinary(Stream&);};
 void Data::NiStringsExtraData_LoadBinary(Stream& stream){NiExtraData_LoadBinary(stream);Load(stream.underlying,&count,1);if(count>0){objects=(void**)NiMalloc_f(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;stream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
 }   // namespace f4m_141bd4cf0
-
-// @f4 0x141bd4dc0
-// NiStringsExtraData::SaveBinary   nistringsextradata.cpp:188
-namespace f4m_141bd4dd0 {
-struct SaveStream141bd4dd0 {
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual int64_t Write(const void* data, uint32_t length);
-
-    int64_t bytesWritten;
-};
-
-struct SaveContext141bd4dd0 {
-    char unk00[0x3a0];
-    SaveStream141bd4dd0* stream;
-};
-
-struct ObjectList141bd4dd0;
-void NiExtraData_SaveBinary(ObjectList141bd4dd0* list, SaveContext141bd4dd0* context);
-void NiStream_SaveCString(SaveContext141bd4dd0* context, void* object);
-
-struct ObjectList141bd4dd0 {
-    char unk00[0x18];
-    uint32_t count;
-    void** objects;
-
-    void Save(SaveContext141bd4dd0* context);
-};
-
-// src: reasoned name (writes the base data, the object count, then each object)
-void ObjectList141bd4dd0::Save(SaveContext141bd4dd0* context)
-{
-    NiExtraData_SaveBinary(this, context);
-    SaveStream141bd4dd0* stream = context->stream;
-    stream->bytesWritten += stream->Write(&count, 4);
-    for (uint32_t i = 0; i < count; ++i)
-        NiStream_SaveCString(context, objects[i]);
-}
-}   // namespace f4m_141bd4dd0
 
 // @f4 0x141bd4e50
 // NiStringsExtraData::IsEqual   nistringsextradata.cpp:200
@@ -395,12 +308,6 @@ void NiStringsExtraData::SetArray(uint32_t uiSize, const char** ppcValue) {
     }
 }
 }   // namespace f4m_141bd5060
-
-// @f4 0x141bd5240
-// NiStringsExtraData::NiStringsExtraData   nistringsextradata.inl:18
-namespace f4m_141bd5250 {
-extern void* DAT_142e1aa38[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiStringsExtraData_ctor_2();};Object* Object::NiStringsExtraData_ctor_2(){NiExtraData_ctor();vtable=DAT_142e1aa38;data=0;count=0;return this;}
-}   // namespace f4m_141bd5250
 
 // @f4 0x142af0120
 // `dynamic initializer for 'NiStringsExtraData::ms_RTTI''   nistringsextradata.cpp:19

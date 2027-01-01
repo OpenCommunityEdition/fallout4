@@ -86051,43 +86051,6 @@ void* CombatQueuedEvent::CombatQueuedEvent_scalar_deleting_destructor(unsigned i
 }
 }   // namespace f4m_140de7e60
 
-// @f4 0x140de7ea0
-// `anonymous namespace'::DeathItemAdder::`scalar deleting destructor'
-namespace f4m_140de7eb0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVIAliasFunctor@TESObjectREFRDef@@)
-namespace TESObjectREFRDef {
-    class IAliasFunctor {
-    public:
-        virtual ~IAliasFunctor() {}
-    };
-}
-
-// src: RTTI (.?AVDeathItemAdder@?A0xf44e5b54@@; in an anonymous namespace in the original)
-class DeathItemAdder : public TESObjectREFRDef::IAliasFunctor {
-public:
-    virtual ~DeathItemAdder() {}
-};
-
-// src: RTTI (slot 0 of DeathItemAdder's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(DeathItemAdder* object, unsigned int flags)
-{
-    object->DeathItemAdder::~DeathItemAdder();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140de7eb0
-
 // @f4 0x140de7ef0
 // `anonymous namespace'::DefaultMessageMap::`scalar deleting destructor'
 namespace f4m_140de7f00 {

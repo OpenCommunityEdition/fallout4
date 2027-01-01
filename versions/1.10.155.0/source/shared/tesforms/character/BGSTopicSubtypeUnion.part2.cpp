@@ -6,41 +6,6 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x1405a0e40
-// BGSTopicSubtypeUnion::BGSTopicSubtypeUnion   bgstopicsubtypeunion.cpp:40
-namespace f4m_1405a0e50 {
-struct Record_1405a0e50
-{
-    unsigned int first;
-    unsigned int second;
-};
-
-// src: reasoned - clears both record fields and returns the record.
-Record_1405a0e50* ClearRecordFields_1405a0e50(Record_1405a0e50* record)
-{
-    record->first = 0;
-    record->second = 0;
-    return record;
-}
-}   // namespace f4m_1405a0e50
-
-// @f4 0x1405a0e50
-// BGSTopicSubtypeUnion::~BGSTopicSubtypeUnion   bgstopicsubtypeunion.cpp:45
-namespace f4m_1405a0e60 {
-// The object whose leading two 32-bit fields this function clears.
-struct UnkPairHolder_1405a0e60
-{
-    int32_t unk00;     // 00
-    int32_t unk04;     // 04
-};
-
-void BGSTopicSubtypeUnion_dtor(UnkPairHolder_1405a0e60* self)
-{
-    self->unk00 = 0;
-    self->unk04 = 0;
-}
-}   // namespace f4m_1405a0e60
-
 // @f4 0x1405a0e60
 // BGSTopicSubtypeUnion::GetTopicInfo   bgstopicsubtypeunion.cpp:196
 namespace f4m_1405a0e70 {
@@ -122,63 +87,6 @@ TESTopicInfo_1405a0e70* BGSTopicSubtypeUnion_GetTopicInfo(
     return result;
 }
 }   // namespace f4m_1405a0e70
-
-// @f4 0x1405a0f20
-// BGSTopicSubtypeUnion::QTopicSpecific   bgstopicsubtypeunion.cpp:185
-namespace f4m_1405a0f30 {
-struct TargetStruct
-{
-    uint32_t unk00;
-    uint32_t unk04;
-};
-
-extern "C" uint32_t TESForm_GetFormByNumericID(uint32_t val);
-
-extern "C" uint32_t BGSTopicSubtypeUnion_QTopicSpecific(TargetStruct* self)
-{
-    if (self->unk00 == 0)
-    {
-        return TESForm_GetFormByNumericID(self->unk04);
-    }
-    return 0;
-}
-}   // namespace f4m_1405a0f30
-
-// @f4 0x1405a0f40
-// BGSTopicSubtypeUnion::SetTopic   bgstopicsubtypeunion.cpp:56
-namespace f4m_1405a0f50 {
-uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t arg1, uint64_t arg2)
-{
-    *reinterpret_cast<uint32_t*>(arg1) = 0;
-    if (arg2 == 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0;
-        return 0;
-    }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value2;
-    return value2;
-}
-}   // namespace f4m_1405a0f50
-
-// @f4 0x1405a0f60
-// BGSTopicSubtypeUnion::SetTopicSubtype   bgstopicsubtypeunion.cpp:67
-namespace f4m_1405a0f70 {
-// A 32-bit kind at +0x0 and a 32-bit value at +0x4.
-struct KindAndValue_1405a0f70
-{
-	int m_kind;   // 00
-	int m_value;  // 04
-
-	void BGSTopicSubtypeUnion_SetTopicSubtype(int a_value);
-};
-
-// Sets the kind to 1 and stores the value.
-void KindAndValue_1405a0f70::BGSTopicSubtypeUnion_SetTopicSubtype(int a_value)
-{
-	m_kind = 1;
-	m_value = a_value;
-}
-}   // namespace f4m_1405a0f70
 
 // @f4 0x1405a0f70
 // BGSTopicSubtypeUnion::GetDescription   bgstopicsubtypeunion.cpp:170
@@ -278,15 +186,6 @@ int Reference_1405a0f80::BGSTopicSubtypeUnion_GetDescription(BSString* out)
     return FormatBSString(out, "(%s)", pTopicSubtypeData[index].name);
 }
 }   // namespace f4m_1405a0f80
-
-// @f4 0x1405a1000
-// BGSTopicSubtypeUnion::InitItem   bgstopicsubtypeunion.cpp:74
-namespace f4m_1405a1010 {
-// Does nothing (an empty override or callback).
-void BGSTopicSubtypeUnion_InitItem()
-{
-}
-}   // namespace f4m_1405a1010
 
 // @f4 0x1405a1010
 // BGSTopicSubtypeUnion::Load   bgstopicsubtypeunion.cpp:134
@@ -409,39 +308,3 @@ bool BGSTopicSubtypeUnion_Compare(const Handle* a, const Handle* b)
     return result;
 }
 }   // namespace f4m_1405a1100
-
-// @f4 0x1405a1160
-// BGSTopicSubtypeUnion::SaveGame   bgstopicsubtypeunion.cpp:228
-namespace f4m_1405a1170 {
-uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-uint64_t BGSSaveGameBuffer_SaveFormID(uint64_t, uint32_t, uint32_t);
-
-uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t arg1, uint64_t arg2)
-{
-    BGSSaveGameBuffer_SaveDataEndian(arg2, arg1, 4, 4, 0);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
-    if (!(value2 != 0)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
-        return BGSSaveGameBuffer_SaveFormID(arg2, value3, 0);
-    }
-    const uint64_t callResult2 = BGSSaveGameBuffer_SaveDataEndian(arg2, arg1 + 0x4, 4, 4, 0);
-    return callResult2;
-}
-}   // namespace f4m_1405a1170
-
-// @f4 0x1405a11e0
-// BGSTopicSubtypeUnion::LoadGame   bgstopicsubtypeunion.cpp:239
-namespace f4m_1405a11f0 {
-uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
-
-uint64_t BGSTopicSubtypeUnion_LoadGame(uint64_t arg1, uint64_t arg2)
-{
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1, 4, 4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
-    if (!(value2 != 0)) {
-        return BGSLoadGameBuffer_LoadFormID(arg2, arg1 + 0x4);
-    }
-    return BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x4, 4, 4);
-}
-}   // namespace f4m_1405a11f0

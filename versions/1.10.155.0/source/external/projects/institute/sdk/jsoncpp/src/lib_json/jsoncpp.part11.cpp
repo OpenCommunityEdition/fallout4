@@ -1011,14 +1011,6 @@ Json::Value::CZString* Json::Value::CZString::Value_CZString_ctor(const Json::Va
 }
 }   // namespace f4m_141488940
 
-// @f4 0x141488a40
-// Json::Value::CommentInfo::CommentInfo   jsoncpp.cpp:2590
-namespace f4m_141488a50 {
-// Same code as 0x14007f520 (matched). Original name unknown.
-
-void* Value_CommentInfo_ctor(void** self) { *self = NULL; return self; }
-}   // namespace f4m_141488a50
-
 // @f4 0x141488c00
 // Json::FastWriter::FastWriter   jsoncpp.cpp:4232
 namespace f4m_141488c10 {
@@ -1040,24 +1032,6 @@ private:
 FastWriter::FastWriter() : yamlCompatiblityEnabled_(false), dropNullPlaceholders_(false), omitEndingLineFeed_(false) {}
 }
 }   // namespace f4m_141488c10
-
-// @f4 0x141488c30
-// Json::Features::Features   jsoncpp.cpp:233
-namespace f4m_141488c40 {
-struct Object_141488c40
-{
-    Object_141488c40* Json_Features_ctor();
-
-    uint32_t value; // 0x00
-};
-
-// Constructor: sets the field at 0x0 to 1.
-Object_141488c40* Object_141488c40::Json_Features_ctor()
-{
-    value = 1;
-    return this;
-}
-}   // namespace f4m_141488c40
 
 // @f4 0x141488e20
 // Json::Path::Path   jsoncpp.cpp:3811

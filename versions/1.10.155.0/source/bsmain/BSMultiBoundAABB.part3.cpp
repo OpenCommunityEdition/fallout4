@@ -70,96 +70,6 @@ virtual void SetTransform(const Transform*);void* field8;void* field10;void* fie
 Object* Object::BSMultiBoundAABB_CreateClone(Clone* clone){if(DAT_1438cce00!=2)MemoryManager_UpdateInitState(&DAT_1438cc980,&DAT_1438cce00);Object* result=(Object*)DAT_1438cc980.Allocate(0x40,16,true);if(result)result=result->BSMultiBoundAABB_ctor();else result=0;BSMultiBoundShape_CopyMembers(result,clone);result->SetTransform(&transform);result->field30=field30;result->field34=field34;result->field38=field38;return result;}
 }   // namespace f4m_141cab970
 
-// @f4 0x141caba10
-// BSMultiBoundAABB::CopyMembers   bsmultiboundaabb.cpp:63
-namespace f4m_141caba20 {
-extern "C" void BSMultiBoundShape_CopyMembers(void* self);
-
-struct VTable_141caba20 {
-    uint64_t unk_field_1[48];
-    void (*func180)(void* self, void* arg);
-};
-
-struct Obj_141caba20 {
-    uint64_t unk_field_2[6];
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-};
-
-extern "C" void BSMultiBoundAABB_CopyMembers(Obj_141caba20* self, void* other)
-{
-    BSMultiBoundShape_CopyMembers(self);
-    VTable_141caba20* vt = *reinterpret_cast<VTable_141caba20**>(other);
-    vt->func180(other, reinterpret_cast<uint8_t*>(self) + 0x20);
-    Obj_141caba20* o = reinterpret_cast<Obj_141caba20*>(other);
-    o->unk30 = self->unk30;
-    o->unk34 = self->unk34;
-    o->unk38 = self->unk38;
-}
-}   // namespace f4m_141caba20
-
-// @f4 0x141caba60
-// BSMultiBoundAABB::LoadBinary   bsmultiboundaabb.cpp:79
-namespace f4m_141caba70 {
-// Reads an axis-aligned multi-bound: its base shape data, then its position and its extent.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class NiStream;
-
-// Layout after CommonLibF4 NiPoint3.h.
-class NiPoint3
-{
-public:
-    void NiPoint3_LoadBinary(NiStream& stream);   // reads the point
-
-    float x;
-    float y;
-    float z;
-};
-
-// src: RTTI (BSMultiBoundShape)
-class BSMultiBoundShape
-{
-public:
-    void BSMultiBoundShape_LoadBinary(NiStream& stream);   // BSMultiBoundShape::LoadBinary, the base class's own
-
-    unsigned char unknown000[0x20];
-};
-
-// src: RTTI (BSMultiBoundAABB); its fields as the NIF format names them (NifTools nif.xml).
-class BSMultiBoundAABB : public BSMultiBoundShape
-{
-public:
-    void BSMultiBoundAABB_LoadBinary(NiStream& stream);
-
-    NiPoint3 position;
-    unsigned char unknown02C[0x4];
-    NiPoint3 extent;
-};
-
-void BSMultiBoundAABB::BSMultiBoundAABB_LoadBinary(NiStream& stream)
-{
-    BSMultiBoundShape::BSMultiBoundShape_LoadBinary(stream);
-    position.NiPoint3_LoadBinary(stream);
-    extent.NiPoint3_LoadBinary(stream);
-}
-}   // namespace f4m_141caba70
-
-// @f4 0x141cabaa0
-// BSMultiBoundAABB::LinkObject   bsmultiboundaabb.cpp:91
-namespace f4m_141cabab0 {
-void BSMultiBoundShape_LinkObject();
-
-void BSMultiBoundAABB_LinkObject(void)
-{
-    BSMultiBoundShape_LinkObject();
-    return;
-}
-}   // namespace f4m_141cabab0
-
 // @f4 0x141cabab0
 // BSMultiBoundAABB::RegisterStreamables   bsmultiboundaabb.cpp:103
 namespace f4m_141cabac0 {
@@ -171,39 +81,6 @@ bool BSMultiBoundAABB_RegisterStreamables()
     return result != 0;
 }
 }   // namespace f4m_141cabac0
-
-// @f4 0x141cabad0
-// BSMultiBoundAABB::SaveBinary   bsmultiboundaabb.cpp:117
-namespace f4m_141cabae0 {
-struct Object;
-
-struct Member20_Object
-{
-	char data[0x10];
-};
-
-struct Member30_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x20];
-	Member20_Object k20;
-	Member30_Object k30;
-};
-
-void BSMultiBoundShape_SaveBinary();
-void NiPoint3_SaveBinary(void*, unsigned __int64);
-
-void BSMultiBoundAABB_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
-{
-	BSMultiBoundShape_SaveBinary();
-	NiPoint3_SaveBinary(&apThis->k20, auiArg1);
-	NiPoint3_SaveBinary(&apThis->k30, auiArg1);
-}
-}   // namespace f4m_141cabae0
 
 // @f4 0x141cabba0
 // BSMultiBoundAABB::CreateObject   bsmultiboundaabb.cpp:147
@@ -234,67 +111,6 @@ Object_141cabbb0* BSMultiBoundAABB_CreateObject()
     return 0;
 }
 }   // namespace f4m_141cabbb0
-
-// @f4 0x141cabc00
-// BSMultiBoundAABB::BSMultiBoundAABB   bsmultiboundaabb.cpp:37
-namespace f4m_141cabc10 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	float f20;
-	float f24;
-	float f28;
-	char pad2c[0x4];
-	float f30;
-	float f34;
-	float f38;
-};
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-extern void* DAT_142c5b038[];
-void BSMultiBoundShape_ctor();
-
-Object* BSMultiBoundAABB_ctor(Object* apThis)
-{
-	BSMultiBoundShape_ctor();
-	apThis->pVtable = DAT_142c5b038;
-	apThis->f20 = NiPoint3_ZERO;
-	apThis->f24 = DAT_145c08da4;
-	apThis->f28 = DAT_145c08da8;
-	apThis->f30 = NiPoint3_ZERO;
-	float v0 = DAT_145c08da4;
-	apThis->f34 = v0;
-	apThis->f38 = DAT_145c08da8;
-	return apThis;
-}
-}   // namespace f4m_141cabc10
-
-// @f4 0x141cabc80
-// BSMultiBoundAABB::QType   bsmultiboundaabb.cpp:179
-namespace f4m_141cabc90 {
-class BSMultiBoundAABB;
-
-unsigned int BSMultiBoundAABB_QType(const BSMultiBoundAABB*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141cabc90
-
-// @f4 0x141cabc90
-// BSMultiBoundAABB::SetCenter   bsmultiboundaabb.cpp:41
-namespace f4m_141cabca0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0To20And4To24And8To28(uint32_t* dest, const uint32_t* src) {
-    dest[8] = src[0];
-    dest[9] = src[1];
-    dest[10] = src[2];
-}
-}   // namespace f4m_141cabca0
 
 // @f4 0x141cabcb0
 // BSMultiBoundAABB::GetVertices   bsmultiboundaabb.cpp:191

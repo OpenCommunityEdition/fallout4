@@ -4,66 +4,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c50c70
-// NiStepFloatKey::RegisterLoader   nistepfloatkey.cpp:23
-namespace f4m_141c50c80 {
-typedef void (*Handler)();
-
-extern bool bRegistered;
-extern uint8_t DAT_145c0b7e5;
-extern Handler DAT_145c0aa88;
-extern Handler DAT_145c0aba8;
-extern Handler DAT_145c0acc8;
-extern Handler DAT_145c0ade8;
-extern Handler DAT_145c0af08;
-extern Handler DAT_145c0b028;
-extern Handler DAT_145c0b148;
-extern Handler DAT_145c0b268;
-extern Handler DAT_145c0b388;
-extern Handler DAT_145c0b4a8;
-extern Handler DAT_145c0b5c8;
-extern Handler DAT_145c0b6e8;
-
-void NiStepFloatKey_CreateFromStream();
-void NiStepFloatKey_SaveToStream();
-void NiStepFloatKey_Copy();
-void NiStepFloatKey_CreateArray();
-void NiStepFloatKey_DeleteArray();
-void NiStepFloatKey_Interpolate();
-void NiStepFloatKey_Equal();
-void NiStepFloatKey_FillDerivedVals();
-void NiStepFloatKey_Insert();
-
-// Fills the handler table once; returns 1 on the first call and 0 afterwards.
-int NiStepFloatKey_RegisterLoader()
-{
-    if (bRegistered)
-        return 0;
-    bRegistered = true;
-    DAT_145c0aa88 = NiStepFloatKey_CreateFromStream;
-    DAT_145c0b7e5 = 8;
-    DAT_145c0b5c8 = NiStepFloatKey_SaveToStream;
-    DAT_145c0aba8 = 0;
-    DAT_145c0b148 = NiStepFloatKey_Copy;
-    DAT_145c0ade8 = 0;
-    DAT_145c0b268 = NiStepFloatKey_CreateArray;
-    DAT_145c0af08 = 0;
-    DAT_145c0b388 = NiStepFloatKey_DeleteArray;
-    DAT_145c0acc8 = NiStepFloatKey_Interpolate;
-    DAT_145c0b028 = NiStepFloatKey_Equal;
-    DAT_145c0b6e8 = NiStepFloatKey_FillDerivedVals;
-    DAT_145c0b4a8 = NiStepFloatKey_Insert;
-    return 1;
-}
-}   // namespace f4m_141c50c80
-
-// @f4 0x141c50eb0
-// NiStepFloatKey::SaveToStream   nistepfloatkey.cpp:144
-namespace f4m_141c50ec0 {
-void NiFloatKey_SaveBinary(void* self, void** e);
-void ProcessElements_141c50ec0(void* self, void** p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiFloatKey_SaveBinary(self, p + i); }
-}   // namespace f4m_141c50ec0
-
 // @f4 0x141c50f10
 // NiStepFloatKey::Copy   nistepfloatkey.cpp:63
 namespace f4m_141c50f20 {
@@ -88,19 +28,6 @@ void NiStepFloatKey_Interpolate(float weight, const Entry_141c511e0* left, const
         *result = right->value;
 }
 }   // namespace f4m_141c511e0
-
-// @f4 0x141c511f0
-// NiStepFloatKey::Equal   nistepfloatkey.cpp:46
-namespace f4m_141c51200 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiFloatKey_Equal();
-
-void NiStepFloatKey_Equal(void)
-{
-    NiFloatKey_Equal();
-    return;
-}
-}   // namespace f4m_141c51200
 
 // @f4 0x141c51250
 // NiStepFloatKey::`vector deleting destructor'

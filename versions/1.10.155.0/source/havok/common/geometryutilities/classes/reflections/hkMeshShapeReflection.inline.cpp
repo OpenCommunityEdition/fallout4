@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkMeshSectionCinfo;
 
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

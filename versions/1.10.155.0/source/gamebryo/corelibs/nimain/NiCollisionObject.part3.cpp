@@ -6,18 +6,6 @@
 #include <stdlib.h>
 #include <intrin.h>
 
-// @f4 0x142971c10
-// NiCollisionObject::CopyMembers   nicollisionobject.cpp:71
-namespace f4m_142971c20 {
-void NiObject_CopyMembers();
-
-void NiCollisionObject_CopyMembers(void)
-{
-    NiObject_CopyMembers();
-    return;
-}
-}   // namespace f4m_142971c20
-
 // @f4 0x142971d80
 // NiCollisionObject::NiCollisionObject   nicollisionobject.cpp:25
 namespace f4m_142971d90 {
@@ -124,18 +112,6 @@ NiCollisionObject* NiCollisionObject::NiCollisionObject_ctor(NiAVObject* a_scene
 	return this;
 }
 }   // namespace f4m_142971d90
-
-// @f4 0x142971e10
-// NiCollisionObject::~NiCollisionObject   nicollisionobject.cpp:35
-namespace f4m_142971e20 {
-struct Obj {
-    void* m_vt;
-};
-extern "C" char DAT_142c4cc38;
-extern "C" long NiRefObject_ms_uiObjects;
-extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void NiCollisionObject_dtor(Obj* self) { self->m_vt = &DAT_142c4cc38; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
-}   // namespace f4m_142971e20
 
 // @f4 0x142971e30
 // NiCollisionObject::SetSceneGraphObject   nicollisionobject.cpp:39

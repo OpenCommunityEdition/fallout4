@@ -5,23 +5,6 @@
 #include <stdlib.h>
 #include <windows.h>
 
-// @f4 0x141b3e610
-// NiPath::IsRelative   nipath_win32.cpp:60
-namespace f4m_141b3e620 {
-// src: reasoned classification of paths without a root or drive prefix.
-bool IsRelativeFilePath(const char *path) {
-  if (strlen(path) < 2)
-    return true;
-  char first = path[0];
-  if (first == '\\' || first == '/')
-    return false;
-  int upper = toupper(first);
-  if (path[1] == ':' && static_cast<uint8_t>(upper - 'A') <= 'Z' - 'A')
-    return false;
-  return true;
-}
-}   // namespace f4m_141b3e620
-
 // @f4 0x141b3e670
 // NiPath::GetCurrentWorkingDirectory   nipath_win32.cpp:94
 namespace f4m_141b3e680 {

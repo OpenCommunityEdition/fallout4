@@ -11,8 +11,10 @@ class __declspec(dllexport) BoundAnimationData;
 #include "bsanimation/bslinearinterpolator.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
@@ -24,12 +26,17 @@ class __declspec(dllexport) BoundAnimationData;
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #ifdef BETAVERSION
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -42,6 +49,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 template struct Emit<const NiPoint3 & (BSTInterpolatorData<NiPoint3>::*)() const, &BSTInterpolatorData<NiPoint3>::GetZeroItem>;
 template struct Emit<const NiQuaternion & (BSTInterpolatorData<NiQuaternion>::*)() const, &BSTInterpolatorData<NiQuaternion>::GetZeroItem>;
 template unsigned int BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::Add<float, BSFixedString const &>(float, BSFixedString const &);
+template void AllocateSufficient<AnimBoundDataTemp, BSScrapArrayAllocator>(BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator> &, unsigned int);
 template unsigned int ArrayPartitionRecursive<BSTTuple<float, BSFixedString>, TupleUtils::FirstObjectSortingFunctor<float, BSFixedString>, BSScrapArrayAllocator>(BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator> &, TupleUtils::FirstObjectSortingFunctor<float, BSFixedString> const &, unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<BSTTuple<float, BSFixedString>, TupleUtils::FirstObjectSortingFunctor<float, BSFixedString>, BSScrapArrayAllocator>(BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator> &, TupleUtils::FirstObjectSortingFunctor<float, BSFixedString> const &, unsigned int, unsigned int);
 template void BSSwap<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage> *>(BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage> *&, BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage> *&);
@@ -95,15 +103,19 @@ template BSScrapArray<BSTTuple<float, NiPoint3>>::BSScrapArray(unsigned int);
 template BSScrapArray<BSTTuple<float, NiPoint3>>::BSScrapArray();
 template BSScrapArray<BSTTuple<float, NiQuaternion>>::BSScrapArray(unsigned int);
 template BSScrapArray<BSTTuple<float, NiQuaternion>>::BSScrapArray();
+template BSScrapArray<AnimBoundDataTemp>::BSScrapArray();
 template BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<BSTTuple<float, NiQuaternion>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTTuple<float, NiQuaternion>, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTTuple<float, BSFixedString>>::BSTArrayConstIterator(BSTTuple<float, BSFixedString> const *);
+template BSTArrayConstIterator<AnimBoundDataTemp>::BSTArrayConstIterator(AnimBoundDataTemp const *);
+template BSTArrayIterator<AnimBoundDataTemp>::BSTArrayIterator(AnimBoundDataTemp *);
 template BSTDefaultScatterTable<SubgraphIdentifier, SubgraphClipData *>::BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSFixedString, BoundAnimationData *>::BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSFixedString, LoadedGraphData const *>::BSTDefaultScatterTable();
@@ -159,11 +171,17 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BoundAnimati
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage> const *);
 template AutoRegisterCreator<SubgraphAndOffsetDBData, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData>, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>>::~AutoRegisterFactory();
+template BSScrapArray<BSTTuple<float, BSFixedString>>::~BSScrapArray();
+template BSScrapArray<BSTTuple<float, NiPoint3>>::~BSScrapArray();
+template BSScrapArray<BSTTuple<float, NiQuaternion>>::~BSScrapArray();
 template BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<float, NiQuaternion>, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTTuple<float, BSFixedString>>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<AnimBoundDataTemp>::~BSTArrayConstIterator();
+template BSTArrayIterator<AnimBoundDataTemp>::~BSTArrayIterator();
 template BSTDefaultScatterTable<BSFixedString, ClipGeneratorData const *>::~BSTDefaultScatterTable();
 template BSTDefaultScrapScatterTable<BSFixedString, BSTTuple<float, bool>>::~BSTDefaultScrapScatterTable();
 template BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData>::~BSTDerivedCreator();
@@ -217,6 +235,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTupl
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSFixedString const &);
 template bool BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>::operator==(BoundAnimationData const *) const;
 template bool BSTArrayConstIterator<BSTTuple<float, BSFixedString>>::operator!=(BSTArrayConstIterator<BSTTuple<float, BSFixedString>> const &) const;
+template bool BSTArrayConstIterator<AnimBoundDataTemp>::operator!=(BSTArrayConstIterator<AnimBoundDataTemp> const &) const;
 template bool BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BoundAnimationData const *) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template BSTTuple<float, BSFixedString> & BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::operator[](unsigned int);
@@ -227,7 +246,9 @@ template BSTTuple<float, NiQuaternion> const & BSTArray<BSTTuple<float, NiQuater
 template BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<float, BSFixedString> const * BSTArrayConstIterator<BSTTuple<float, BSFixedString>>::operator->() const;
 template BoundAnimationData * BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template AnimBoundDataTemp & BSTArrayIterator<AnimBoundDataTemp>::operator*() const;
 template BSTArrayConstIterator<BSTTuple<float, BSFixedString>> & BSTArrayConstIterator<BSTTuple<float, BSFixedString>>::operator++();
+template BSTArrayIterator<AnimBoundDataTemp> & BSTArrayIterator<AnimBoundDataTemp>::operator++();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template void DefaultPlusAndMultiplyCalculationPolicy<NiPoint3>::operator()(NiPoint3 const &, NiPoint3 const &, float, NiPoint3 &) const;
 template int TupleUtils::FirstObjectSortingFunctor<float, BSFixedString>::operator()(BSTTuple<float, BSFixedString> const &, BSTTuple<float, BSFixedString> const &) const;
@@ -242,6 +263,7 @@ template unsigned int BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPoi
 template unsigned int BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<float, NiQuaternion>, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
@@ -253,6 +275,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float
 template void BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<float, NiQuaternion>, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage> *, SubgraphIdentifier const &, SubgraphClipData *const &);
@@ -276,6 +299,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTupl
 template void BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<float, NiQuaternion>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
 template float BSTInterpolatorData<NiPoint3>::EndTime() const;
@@ -336,6 +360,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BoundAn
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, LoadedGraphData const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, ClipGeneratorData const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, BSTTuple<float, bool> const &);
+template unsigned int BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::QAllocSize() const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(BSFixedString const &) const;
@@ -384,6 +409,7 @@ template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::RoundUp(unsigned int);
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::RoundUp(unsigned int);
 template void BSTTuple<float, bool>::Set(BSTTuple<float, bool> const &);
+template bool BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<SubgraphIdentifier, SubgraphClipData *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, LoadedGraphData const *, ::BSTScatterTableDefaultKVStorage> *);
@@ -426,7 +452,9 @@ template void BSTArray<BSTSmartPointer<BoundAnimationData, ::BSTSmartPointerIntr
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::Swap(BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>> &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SwapImpl(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>> &);
 template BSTArrayConstIterator<BSTTuple<float, BSFixedString>> BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::begin() const;
+template BSTArrayIterator<AnimBoundDataTemp> BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<BSTTuple<float, BSFixedString>> BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::end() const;
+template BSTArrayIterator<AnimBoundDataTemp> BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::end();
 
 #ifdef BETAVERSION
 template void BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphClipData *, BSTDefaultScatterTable<SubgraphIdentifier, SubgraphClipData *>>>::ClearEach<BSContainer::HashMapDeleter<SubgraphIdentifier, SubgraphClipData *>>(BSContainer::HashMapDeleter<SubgraphIdentifier, SubgraphClipData *> &, bool);
@@ -484,6 +512,7 @@ template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, ClipGeneratorData c
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, ClipGeneratorData const *, BSTDefaultScatterTable<BSFixedString, ClipGeneratorData const *>>>::GetAt(BSFixedString const &, ClipGeneratorData const *&) const;
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTTuple<float, bool>, BSTDefaultScrapScatterTable<BSFixedString, BSTTuple<float, bool>>>>::GetAt(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSFixedString &, BSTTuple<float, bool> &) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSFixedString, BSTDefaultScatterTable<BSFixedString, BSFixedString>>>::GetAt(BSFixedString const &, BSFixedString &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSFixedString &, ClipGeneratorData const *&) const;
 template BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage> const *);
 template char const * BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::PageEnd(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Page const *);
 template SubgraphIdentifier const * BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::PageEndT(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Page const *);

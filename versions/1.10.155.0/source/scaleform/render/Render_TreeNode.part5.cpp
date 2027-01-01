@@ -69,35 +69,6 @@ void ContextImpl_Context_CreateEntry(Object* apArg1, Object3* apArg2)
 }
 }   // namespace f4m_1421cc1a0
 
-// @f4 0x1421cc400
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeContainer::NodeData,Scaleform::Render::TreeNode::NodeData>::ContextData_ImplMixin<Scaleform::Render::TreeContainer::NodeDat   render_context.h:962
-namespace f4m_1421cc410 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eb4490[];
-void TreeNode_NodeData_ctor(void*, void*);
-
-void* ContextImpl_ContextData_ImplMixin_ctor(Object2* apArg1, Object* apArg2)
-{
-    void* tmp;
-    tmp = apArg2->m0;
-    TreeNode_NodeData_ctor(apArg1, &tmp);
-    apArg1->m0 = DAT_142eb4490;
-    return apArg1;
-}
-}   // namespace f4m_1421cc410
-
 // @f4 0x1421cc4b0
 // Scaleform::Render::Matrix3x4Ref<float>::Matrix3x4Ref<float>
 namespace f4m_1421cc4c0 {
@@ -183,189 +154,6 @@ uint64_t UserDataState_Data_ctor(uint64_t a0)
     return a0;
 }
 }   // namespace f4m_1421cc7d0
-
-// @f4 0x1421cc840
-// Scaleform::Render::TreeContainer::NodeData::NodeData   render_treenode.h:518
-namespace f4m_1421cc850 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x88];
-    void* m90; // +0x90
-    void* m98; // +0x98
-};
-
-extern unsigned char DAT_142eb44e0[];
-void TreeNode_NodeData_ctor(void*, void*);
-
-void* TreeContainer_NodeData_ctor(Object2* apArg1, Object* apArg2)
-{
-    void* tmp;
-    tmp = apArg2->m0;
-    TreeNode_NodeData_ctor(apArg1, &tmp);
-    apArg1->m0 = DAT_142eb44e0;
-    apArg1->m98 = 0;
-    apArg1->m90 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1421cc850
-
-// @f4 0x1421cc880
-// Scaleform::Render::TreeNode::NodeData::NodeData   render_treenode.h:74
-namespace f4m_1421cc890 {
-// The two render vtables the clone ctor installs: the entry data's first, then the
-// node data's own. They are written into the vtable slot explicitly (the class
-// stand-ins below are not polymorphic, so the compiler emits no vtable of its own).
-extern "C" char DAT_142eafc40[];
-extern "C" char DAT_142eafdc0[];
-
-namespace Scaleform {
-namespace Render {
-
-// A 2D rectangle: x1, y1, x2, y2.
-template <class T>
-struct RectData
-{
-    RectData() {}
-    RectData(T a, T b, T c, T d) : x1(a), y1(b), x2(c), y2(d) {}
-
-    T x1;
-    T y1;
-    T x2;
-    T y2;
-};
-
-template <class T>
-class Rect : public RectData<T>
-{
-public:
-    Rect() {}
-    Rect(const Rect& r) : RectData<T>(r.x1, r.y1, r.x2, r.y2) {}
-};
-
-// A 3x4 row-major affine matrix (12 floats).
-template <class T>
-struct Matrix3x4Data
-{
-    T M[3][4];
-};
-
-template <class T>
-class Matrix3x4 : public Matrix3x4Data<T>
-{
-public:
-    Matrix3x4() {}
-    Matrix3x4(const Matrix3x4& m) : Matrix3x4Data<T>(m) {}
-};
-
-// A color transform: two rows of four floats, copied as four 8-byte words.
-class Cxform
-{
-public:
-    union
-    {
-        float M[2][4];
-        unsigned long long Q[4];
-    };
-};
-
-// The reference-counted payload a StateBag holds.
-class StateData
-{
-public:
-    StateData() : ArraySize(0), DataValue(0) {}
-
-    union
-    {
-        void* pInterface;
-        unsigned long long ArraySize;
-    };
-    union
-    {
-        void* pData;
-        unsigned long long DataValue;
-    };
-};
-
-class StateBag : public StateData
-{
-public:
-    StateBag() : StateData() {}
-};
-
-namespace ContextImpl {
-
-// A by-value wrapper that marks its argument as cloned rather than shared.
-template <class T>
-struct NonlocalCloneArg
-{
-    NonlocalCloneArg(const T& c) : pC(&c) {}
-    NonlocalCloneArg(const NonlocalCloneArg& o) : pC(o.pC) {}
-    template <class U>
-    operator NonlocalCloneArg<U>() const { return NonlocalCloneArg<U>(*pC); }
-
-    const T* operator->() const { return pC; }
-
-    const T* pC;
-};
-
-// What the renderer keeps for one context entry: the class vtable, the entry type
-// and the entry flags. The vtable slot is volatile so that a clone ctor keeps both
-// of its vtable stores.
-class EntryData
-{
-public:
-    EntryData() : pVftable(0), Type(0), Flags(0) {}
-    EntryData(const NonlocalCloneArg<EntryData>& src)
-        : pVftable((void*)&DAT_142eafc40), Type(src->Type), Flags(src->Flags & 0xffcf)
-    {
-        pVftable = (void*)&DAT_142eafdc0;
-    }
-
-    volatile void* pVftable;    // 0x00
-    unsigned short Type;        // 0x08
-    unsigned short Flags;       // 0x0a
-};
-
-}  // namespace ContextImpl
-
-using ContextImpl::NonlocalCloneArg;
-
-// The per-node render data the render tree stores beside each node.
-class TreeNode
-{
-public:
-    class NodeData : public ContextImpl::EntryData
-    {
-    public:
-        NodeData(const NonlocalCloneArg<NodeData>& src);
-
-        Matrix3x4<float> M34;              // 0x10
-        StateBag States;                   // 0x40
-        Cxform Cx;                         // 0x50
-        Rect<float> AproxLocalBounds;      // 0x70
-        Rect<float> AproxParentBounds;     // 0x80
-    };
-};
-
-// src: PC_PDB_2019 0x1421cc890
-TreeNode::NodeData::NodeData(const NonlocalCloneArg<NodeData>& src)
-    : EntryData(src), M34(src->M34), States(), Cx(src->Cx),
-      AproxLocalBounds(src->AproxLocalBounds), AproxParentBounds(src->AproxParentBounds)
-{
-}
-
-}  // namespace Render
-}  // namespace Scaleform
-}   // namespace f4m_1421cc890
 
 // @f4 0x1421cc9c0
 // Scaleform::Render::Scale9GridRect::Scale9GridRect
@@ -1034,20 +822,6 @@ TreeNode_1421cd530* TreeContainer_NodeData_CloneCreate(const NodeData_1421cd530*
 }
 }   // namespace f4m_1421cd530
 
-// @f4 0x1421cd5a0
-// Scaleform::Render::TreeNode::NodeData::CloneCreate   render_treenode.cpp:166
-namespace f4m_1421cd5b0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int TreeNode_NodeData_CloneCreate();
-};
-
-int BGSActionData::TreeNode_NodeData_CloneCreate() {
-    return 0;
-}
-}   // namespace f4m_1421cd5b0
-
 // @f4 0x1421cd5b0
 // Scaleform::Render::TreeContainer::NodeData::CloneInit   render_treenode.cpp:1092
 namespace f4m_1421cd5c0 {
@@ -1607,48 +1381,6 @@ void Render_TreeNode_DisableBatching(void* source, uint8_t flag)
 }
 }   // namespace f4m_1421cdb20
 
-// @f4 0x1421cdc50
-// Scaleform::Render::TreeNode::GetBlendMode   render_treenode.h:256
-namespace f4m_1421cdc60 {
-struct HeapPageLookup_1421cdc60;
-
-struct HeapRegion_1421cdc60 {
-    uint8_t unk00[0x20];
-    HeapPageLookup_1421cdc60* lookup;  
-};
-
-struct HeapPageLookup_1421cdc60 {
-    uint8_t unk00[0x28];
-    void* slots[1];                    
-};
-
-struct HeapSlotOwner_1421cdc60 {
-    uint8_t unk00[0x40];
-    uint8_t handle;                    
-};
-
-struct HandleResult_1421cdc60 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t value;                    
-};
-
-HandleResult_1421cdc60* Render_StateBag_GetState(void* handle, int flag);
-
-uint32_t Render_TreeNode_GetBlendMode(void* block)
-{
-    uintptr_t address = (uintptr_t)block;
-    HeapRegion_1421cdc60* region = (HeapRegion_1421cdc60*)(address & 0xfffffffffffff000ULL);
-    int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
-    int64_t index = offset / 56;
-    HeapSlotOwner_1421cdc60* owner = (HeapSlotOwner_1421cdc60*)region->lookup->slots[(uint32_t)index];
-    HandleResult_1421cdc60* result = Render_StateBag_GetState(&owner->handle, 1);
-    if (result != 0)
-        return result->value;
-    return 0;
-}
-}   // namespace f4m_1421cdc60
-
 // @f4 0x1421cdd40
 // Scaleform::Render::TreeNode::GetProjectionMatrix3D   render_treenode.h:196
 namespace f4m_1421cdd50 {
@@ -1959,25 +1691,6 @@ void Render_TreeNode_GetState(uint64_t argument1,uint32_t argument2)
   return;
 }
 }   // namespace f4m_1421ce100
-
-// @f4 0x1421ce150
-// Scaleform::Render::State::GetType   render_statebag.h:196
-namespace f4m_1421ce160 {
-struct TaggedPtr_1421ce160
-{
-    uint64_t unk00;
-    uint32_t unk08;
-};
-
-uint32_t Render_State_GetType(const uint64_t* holder)
-{
-    uint64_t tagged = *holder;
-    TaggedPtr_1421ce160* ptr = (TaggedPtr_1421ce160*)(tagged & ~(uint64_t)1);
-    if (ptr != 0)
-        return ptr->unk08;
-    return 0;
-}
-}   // namespace f4m_1421ce160
 
 // @f4 0x1421ce1f0
 // Scaleform::Render::TreeNode::GetViewMatrix3D   render_treenode.h:185

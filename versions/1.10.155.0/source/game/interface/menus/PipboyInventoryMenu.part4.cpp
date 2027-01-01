@@ -8,26 +8,6 @@
 #include "MemoryManager.h"
 #include <utility>
 
-// @f4 0x140b8d580
-// PipboyInventoryMenu::PipboyInventoryMenu   pipboyinventorymenu.cpp:121
-namespace f4m_140b8d590 {
-extern char DAT_142d22780;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void PipboySubMenu_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* PipboyInventoryMenu_ctor(VtableObject* object)
-{
-    PipboySubMenu_ctor(object);
-    object->vtable = &DAT_142d22780;
-    return object;
-}
-}   // namespace f4m_140b8d590
-
 // @f4 0x140b8e380
 // PipboyInventoryMenu::UpdateItem3D   pipboyinventorymenu.cpp:153
 namespace f4m_140b8e390 {
@@ -124,42 +104,6 @@ void PipboyInventoryMenu_140b8e390::PipboyInventoryMenu_UpdateItem3D(uint32_t aS
 }
 }   // namespace f4m_140b8e390
 
-// @f4 0x140b8e460
-// PipboyInventoryMenu::OnSelectItem   pipboyinventorymenu.cpp:424
-namespace f4m_140b8e470 {
-extern void* DAT_1459da218;
-
-uint32_t PipboyInventoryMenu_DoSelectItem();
-void PlayerControls_DoAction(void*, int, int);
-void UIUtils_PlayPipboySound(const char*);
-
-void PipboyInventoryMenu_OnSelectItem()
-{
-    if (PipboyInventoryMenu_DoSelectItem() != 0) {
-        PlayerControls_DoAction(DAT_1459da218, 132, 2);
-        UIUtils_PlayPipboySound("UIPipBoyOKPress");
-    }
-}
-}   // namespace f4m_140b8e470
-
-// @f4 0x140b8e910
-// PipboyInventoryMenu::OnNewTab   pipboyinventorymenu.cpp:594
-namespace f4m_140b8e920 {
-extern uint32_t DAT_145a6809c;
-
-void PipboyInventoryMenu_UpdatePageFilter(void*);
-void PipboyInventoryMenu_UpdateStoredSelections(void*);
-void PipboyInventoryMenu_SetItemSortingForTab(void*);
-
-void PipboyInventoryMenu_OnNewTab(void* object, uint32_t value)
-{
-    DAT_145a6809c = value;
-    PipboyInventoryMenu_UpdatePageFilter(object);
-    PipboyInventoryMenu_SetItemSortingForTab(object);
-    PipboyInventoryMenu_UpdateStoredSelections(object);
-}
-}   // namespace f4m_140b8e920
-
 // @f4 0x140b8e940
 // PipboyInventoryMenu::DisableItem3D   pipboyinventorymenu.cpp:603
 namespace f4m_140b8e950 {
@@ -219,25 +163,6 @@ int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t key)
     return found;
 }
 }   // namespace f4m_140b8e9b0
-
-// @f4 0x140b8eaf0
-// PipboyInventoryMenu::ClearStoredSelections   pipboyinventorymenu.cpp:584
-namespace f4m_140b8eb00 {
-extern uint64_t DAT_143781470;
-extern uint64_t DAT_143781478;
-extern uint64_t DAT_143781480;
-extern uint32_t DAT_143781488;
-extern uint32_t DAT_145a6809c;
-
-void PipboyInventoryMenu_ClearStoredSelections()
-{
-    DAT_143781470 = 0xffffffffffffffffull;
-    DAT_143781478 = 0xffffffffffffffffull;
-    DAT_143781480 = 0xffffffffffffffffull;
-    DAT_143781488 = 0xffffffff;
-    DAT_145a6809c = 0;
-}
-}   // namespace f4m_140b8eb00
 
 // @f4 0x140b8eec0
 // PipboyInventoryMenu::HandleInventoryUpdate   pipboyinventorymenu.cpp:625
@@ -1688,51 +1613,6 @@ int lambda_c9117b68_op_call(Target** slot)
 }
 }   // namespace f4m_140b91e50
 
-// @f4 0x140b92070
-// <lambda_6187567d67477e5c870f2091160e9380>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b92080 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_6187567d_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b92080
-
-// @f4 0x140b92320
-// <lambda_6ed4ea952332409a56d372e7a1c06687>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b92330 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_6ed4ea95_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b92330
-
-// @f4 0x140b92340
-// <lambda_6ed4ea952332409a56d372e7a1c06687>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b92350 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_6ed4ea95(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b92350
-
 // @f4 0x140b92510
 // BSTArray<PipboyObject *,BSTArrayHeapAllocator>::ForEach<<lambda_a277bddf41834ff2969537d9f3b27922> >   bstarray.h:712
 namespace f4m_140b92520 {
@@ -1926,52 +1806,6 @@ void ItemArray::PipboyInventoryData_ForEachItem(ItemVisitor* visitor)
     }
 }
 }   // namespace f4m_140b92660
-
-// @f4 0x140b92c00
-// PipboyInventoryMenu::`scalar deleting destructor'
-namespace f4m_140b92c10 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct PipboyValueChangedEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UPipboyValueChangedEvent@@@@)
-template <>
-class BSTEventSink<PipboyValueChangedEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (.?AVPipboySubMenu@@)
-class PipboySubMenu : public BSTEventSink<PipboyValueChangedEvent> {
-public:
-    virtual ~PipboySubMenu() {}
-};
-
-// src: RTTI (.?AVPipboyInventoryMenu@@)
-class PipboyInventoryMenu : public PipboySubMenu {
-public:
-    virtual ~PipboyInventoryMenu() {}
-};
-
-// src: RTTI (slot 0 of PipboyInventoryMenu's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PipboyInventoryMenu* object, unsigned int flags)
-{
-    object->PipboyInventoryMenu::~PipboyInventoryMenu();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b92c10
 
 // @f4 0x140b92ce0
 // PipboySubMenu::UpdateCSStringDataEntry   pipboysubmenu.h:114
@@ -2167,27 +2001,6 @@ void PipboySubMenu::UpdateCSStringDataEntryIfPresent(const PipboyObject* apDataS
     }
 }
 }   // namespace f4m_140b92dd0
-
-// @f4 0x142a877d0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a877e0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a877e0
 
 // @f4 0x142a87800
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
@@ -3002,143 +2815,6 @@ int init_ScaleformValueKeySC()
     return atexit_f(destroy_ScaleformValueKeySC);
 }
 }   // namespace f4m_142a88140
-
-// @f4 0x142a881b0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a881c0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a881c0
-
-// @f4 0x142a881d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a881e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a881e0
-
-// @f4 0x142a881f0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a88200 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a88200
-
-// @f4 0x142a88210
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a88220 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a88220
-
-// @f4 0x142a88230
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a88240 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a88240
-
-// @f4 0x142a88250
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a88260 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a68254;
-extern float DAT_145a68258;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a68254 = fBS2HkScaleSC_f;
-    DAT_145a68258 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a88260
-
-// @f4 0x142a88280
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a88290 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a68244;
-extern float DAT_145a68248;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a68244 = fHk2BSScaleSC;
-    DAT_145a68248 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a88290
-
-// @f4 0x142bced00
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bced10 {
-struct ReferencedObject
-{
-    virtual void Destroy();
-    virtual void DeleteThis();
-    volatile long references;
-};
-
-struct ReferenceSlot
-{
-    ReferencedObject* object;
-    uint64_t handle;
-};
-
-const int32_t slotCount = 0x200000;
-extern ReferenceSlot DAT_1438cd038[slotCount];
-
-void destroy_HandleEntries()
-{
-    int32_t index = slotCount - 1;
-    ReferenceSlot* slot = DAT_1438cd038 + slotCount;
-    do
-    {
-        ReferencedObject* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->references) & 0x3ff) == 0)
-            object->DeleteThis();
-    } while (--index >= 0);
-}
-}   // namespace f4m_142bced10
-
-// @f4 0x142bceda0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bcedb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bcedb0
 
 // @f4 0x142bcedb0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

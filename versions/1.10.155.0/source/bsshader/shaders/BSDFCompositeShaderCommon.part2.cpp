@@ -244,15 +244,6 @@ ShaderDefine_1428de8c0* BSDFCompositeShaderMacros_Get(uint32_t technique, Shader
 }
 }   // namespace f4m_1428de8c0
 
-// @f4 0x1428deb40
-// BSDFCompositeShaderMacros::GetVertexShaderID   bsdfcompositeshadercommon.cpp:220
-namespace f4m_1428deb50 {
-uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t value)
-{
-    return value & 0xffe07011;
-}
-}   // namespace f4m_1428deb50
-
 // @f4 0x1428deb50
 // BSDFCompositeShaderMacros::GetPixelShaderID   bsdfcompositeshadercommon.cpp:247
 namespace f4m_1428deb60 {

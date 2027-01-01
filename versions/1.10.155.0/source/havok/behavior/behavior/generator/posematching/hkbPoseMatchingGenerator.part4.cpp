@@ -5,36 +5,6 @@
 #include <windows.h>
 #include <cstdint>
 
-// @f4 0x1419bc100
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_1419bc110 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_1419bc110
-
-// @f4 0x1419bc120
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_1419bc130 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_1419bc130
-
 // @f4 0x1419bc150
 // hkbPoseMatchingGenerator::hkbPoseMatchingGenerator   hkbposematchinggenerator.cpp:46
 #pragma push_macro("HK_FORCE_INLINE")
@@ -228,31 +198,6 @@ void hkbPoseMatchingGenerator_dtor(hkbPoseMatchingGenerator* self)
     return hkbBlenderGenerator_dtor(self);
 }
 }   // namespace f4m_1419bc280
-
-// @f4 0x1419bc310
-// hkbPoseMatchingGenerator::getClassType   hkbposematchinggenerator.cpp:74
-namespace f4m_1419bc320 {
-void hkbPoseMatchingGenerator_staticClass();
-
-void hkbPoseMatchingGenerator_getClassType(void)
-{
-    hkbPoseMatchingGenerator_staticClass();
-    return;
-}
-}   // namespace f4m_1419bc320
-
-// @f4 0x1419bcaa0
-// hkbPoseMatchingGenerator::update   hkbposematchinggenerator.cpp:369
-namespace f4m_1419bcab0 {
-void hkbPoseMatchingGenerator_updateInternal(void* self);
-void hkbBlenderGenerator_update(void* self, void* arg, float value);
-
-void hkbPoseMatchingGenerator_update(void* self, void* arg, float value)
-{
-    hkbPoseMatchingGenerator_updateInternal(self);
-    hkbBlenderGenerator_update(self, arg, value);
-}
-}   // namespace f4m_1419bcab0
 
 // @f4 0x1419bcae0
 // hkbPoseMatchingGenerator::handleEvent   hkbposematchinggenerator.cpp:378

@@ -7,39 +7,6 @@
 #include "BSSpinLock.h"
 #include <new>
 
-// @f4 0x14028d4d0
-// TESRegionDataList::TESRegionDataList   tesregiondatalist.cpp:23
-namespace f4m_14028d4e0 {
-// Initializes an object by storing a byte then zeroing two pointers. // src: reasoned name
-
-struct Holder {
-    void* first;
-    void* second;
-    char marker;
-};
-
-Holder* InitHolder(Holder* self, char marker)
-{
-    self->marker = marker;
-    self->first = 0;
-    self->second = 0;
-    return self;
-}
-}   // namespace f4m_14028d4e0
-
-// @f4 0x14028d4f0
-// TESRegionDataList::~TESRegionDataList   tesregiondatalist.cpp:31
-namespace f4m_14028d500 {
-void TESRegionDataList_Clear(void*);
-void BSSimpleList_dtor(void*);
-
-void TESRegionDataList_dtor(void* apArg1)
-{
-    TESRegionDataList_Clear(apArg1);
-    BSSimpleList_dtor(apArg1);
-}
-}   // namespace f4m_14028d500
-
 // @f4 0x14028d520
 // TESRegionDataList::Add   tesregiondatalist.cpp:43
 namespace f4m_14028d530 {

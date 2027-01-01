@@ -38,28 +38,6 @@ extern "C" void BSParticleShaderEmitter_dtor(BSParticleShaderEmitter_14284a840* 
 }
 }   // namespace f4m_14284a840
 
-// @f4 0x14284a8a0
-// BSParticleShaderEmitter::GetBoundsObject   bsparticleshaderemitter.cpp:188
-namespace f4m_14284a8b0 {
-class BSParticleShaderEmitter;
-
-int BSParticleShaderEmitter_GetBoundsObject(const BSParticleShaderEmitter*)
-{
-    return 0;
-}
-}   // namespace f4m_14284a8b0
-
-// @f4 0x14284a8b0
-// BSParticleShaderObjectEmitter::GetBoundsObject   bsparticleshaderemitter.cpp:196
-namespace f4m_14284a8c0 {
-struct Obj {
-    char m_pad_0x0[0xed0];
-    void* m_value;
-};
-
-void* BSParticleShaderObjectEmitter_GetBoundsObject(Obj* self) { return self->m_value; }
-}   // namespace f4m_14284a8c0
-
 // @f4 0x14284a8c0
 // BSParticleShaderGeometryEmitter::CollectObjects   bsparticleshaderemitter.cpp:210
 namespace f4m_14284a8d0 {
@@ -618,83 +596,6 @@ void Walker_14284ae30::BSParticleShaderCollisionEmitter_CollectObjects(Source_14
 }
 }   // namespace f4m_14284ae30
 
-// @f4 0x14284b460
-// BSParticleShaderCubeEmitter::Generate   bsparticleshaderemitter.cpp:570
-namespace f4m_14284b470 {
-class BSParticleShaderCubeEmitter;
-
-bool BSParticleShaderCubeEmitter_Generate(const BSParticleShaderCubeEmitter*)
-{
-    return false;
-}
-}   // namespace f4m_14284b470
-
-// @f4 0x14284b470
-// <lambda_632482aec02abc65ebb3a0f45386c193>::<lambda_632482aec02abc65ebb3a0f45386c193>   bsqueuedresourcecollection.h:216
-namespace f4m_14284b480 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_632482ae_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14284b480
-
-// @f4 0x14284b480
-// <lambda_632482aec02abc65ebb3a0f45386c193>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14284b490 {
-struct Manager14284b490 {
-    char pad000[0x200];
-    char handles[8];  // 200
-};
-extern Manager14284b490* DAT_1458d0800;
-// Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry(void* handles, void* object, uint32_t id);
-
-// Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor14284b490 {
-    uint32_t id;
-
-    bool lambda_632482ae_op_call(void* const* object);
-};
-
-bool Visitor14284b490::lambda_632482ae_op_call(void* const* object)
-{
-    if (*object != NULL)
-    {
-        BSResource_Streamer_RescheduleEntry(DAT_1458d0800->handles, *object, id);
-    }
-    return false;
-}
-}   // namespace f4m_14284b490
-
-// @f4 0x14284b510
-// <lambda_d0450b14f8813cf0aaf1878fb960c07a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14284b520 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d0450b14_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14284b520
-
-// @f4 0x14284b530
-// <lambda_d0450b14f8813cf0aaf1878fb960c07a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14284b540 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_d0450b14(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_14284b540
-
 // @f4 0x14284b560
 // BSTArray<BSParticleShaderGeometryEmitter::BonePair,BSTArrayHeapAllocator>::Add<BSFlattenedBoneRef,BSFlattenedBoneRef>   bstarray.inl:641
 namespace f4m_14284b570 {
@@ -875,25 +776,3 @@ bool BSFlattenedBoneRef::BSFlattenedBoneRef_GetParent(BSFlattenedBoneRef *arOutP
     }
 }
 }   // namespace f4m_14284bfc0
-
-// @f4 0x142b4bfb0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4bfc0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4bfc0
-
-// @f4 0x142c09560
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c09570 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c09570

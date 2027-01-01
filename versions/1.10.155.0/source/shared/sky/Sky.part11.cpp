@@ -210,49 +210,6 @@ Sky::Sky() {
 }
 }   // namespace f4m_14064c340
 
-// @f4 0x14064c970
-// Sky::SetWetnessEnvMap   sky.cpp:4357
-namespace f4m_14064c980 {
-struct FUN_14064c980_Object;
-void Precipitation_SetWetnessEnvMap(FUN_14064c980_Object* object);
-
-// Reasoned: hands on the object at 0xa0 when there is one.
-struct FUN_14064c980_Owner
-{
-    void Sky_SetWetnessEnvMap();
-
-    uint8_t               unk00[0xa0];
-    FUN_14064c980_Object* object; // 0xa0
-};
-
-void FUN_14064c980_Owner::Sky_SetWetnessEnvMap()
-{
-    if (object)
-        Precipitation_SetWetnessEnvMap(object);
-}
-}   // namespace f4m_14064c980
-
-// @f4 0x14064c990
-// Sky::GetFog   sky.cpp:334
-namespace f4m_14064c9a0 {
-struct FUN_14064c9a0_Object;
-uint32_t Atmosphere_GetFog(FUN_14064c9a0_Object* object);
-
-// Reasoned: Atmosphere_GetFog of the object at 0x70, or 0.
-struct FUN_14064c9a0_Owner
-{
-    uint32_t Sky_GetFog() const;
-
-    uint8_t         unk00[0x70];
-    FUN_14064c9a0_Object* object; // 0x70
-};
-
-uint32_t FUN_14064c9a0_Owner::Sky_GetFog() const
-{
-    return object ? Atmosphere_GetFog(object) : 0;
-}
-}   // namespace f4m_14064c9a0
-
 // @f4 0x14064c9b0
 // Sky::GetWindUpdateData   sky.cpp:1893
 namespace f4m_14064c9c0 {
@@ -483,19 +440,6 @@ void Sky_StartSkyBlend(InitObject* self)
     self->m_ui394 |= 0x800000;
 }
 }   // namespace f4m_14064d240
-
-// @f4 0x14064d530
-// Sky::SetFastTravel   sky.cpp:3416
-namespace f4m_14064d540 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt394Mask10(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[229] |= 0x10;
-    } else {
-        fields[229] &= ~0x10;
-    }
-}
-}   // namespace f4m_14064d540
 
 // @f4 0x14064e3d0
 // Sky::UpdateInterior   sky.cpp:840
@@ -963,27 +907,6 @@ unsigned int Sky_ForceWeather(Object* apThis, unsigned __int64 auiArg1, unsigned
 	return (v0 & 0xfffffffe) | 2;
 }
 }   // namespace f4m_140651be0
-
-// @f4 0x140651c70
-// Sky::ReleaseWeatherOverride   sky.cpp:4343
-namespace f4m_140651c80 {
-struct FUN_140651c80_Target
-{
-    uint8_t unk00[0x60];
-    uint64_t unk60;
-    uint8_t unk68[0x32c];
-    uint32_t unk394;
-};
-
-extern "C" void Sky_ReleaseWeatherOverride(FUN_140651c80_Target* self)
-{
-    if (self->unk60 != 0)
-    {
-        self->unk394 |= 0x200000;
-        self->unk60 = 0;
-    }
-}
-}   // namespace f4m_140651c80
 
 // @f4 0x140651ca0
 // Sky::DetermineDefaultWeather   sky.cpp:2504
@@ -1944,79 +1867,6 @@ void Sky_GetDirectionalAmbientColorsFromTemplate(LightingState* state, LightingT
 }
 }   // namespace f4m_140653d40
 
-// @f4 0x140654150
-// Sky::GetRegionForWeather   sky.cpp:4136
-namespace f4m_140654160 {
-uint64_t TESObjectCELL_GetSkyRegion(uint64_t);
-
-extern uint64_t tes_f;
-extern uint64_t DAT_1458d3300;
-
-uint64_t Sky_GetRegionForWeather()
-{
-    const uint64_t value1 = tes_f;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
-    if (value2 == 0) {
-        const uint64_t value3 = DAT_1458d3300;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
-        return value4;
-    }
-    const uint64_t callResult1 = TESObjectCELL_GetSkyRegion(value2);
-    if (callResult1 != 0) {
-        return callResult1;
-    }
-    const uint64_t value4 = DAT_1458d3300;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
-    return value5;
-}
-}   // namespace f4m_140654160
-
-// @f4 0x140654190
-// Sky::UnloadAllTextures   sky.cpp:3232
-namespace f4m_1406541a0 {
-struct Controller;
-struct Channel;
-struct Mixer;
-struct Output;
-
-// Object owning a set of sub-systems that are each shut down when present.
-struct SubsystemOwner
-{
-    uint8_t header[0x78];
-    Output* output;      // 0x78
-    Mixer* mixer;        // 0x80
-    Controller* controller;  // 0x88
-    Channel* primary;    // 0x90
-    Channel* secondary;  // 0x98
-
-    void Sky_UnloadAllTextures();
-};
-
-void Clouds_RemoveTextures(Controller* controller);
-void Clouds_ClearTransTextures(Controller* controller);
-void Moon_RemoveTextures(Channel* channel);
-void Sun_RemoveTextures(Mixer* mixer);
-void Stars_UnloadGeometry(Output* output);
-
-// Shuts down each present sub-system in turn.
-void SubsystemOwner::Sky_UnloadAllTextures()
-{
-    if (controller)
-    {
-        Clouds_RemoveTextures(controller);
-        Clouds_ClearTransTextures(controller);
-    }
-    if (primary)
-        Moon_RemoveTextures(primary);
-    if (secondary)
-        Moon_RemoveTextures(secondary);
-    if (mixer)
-        Sun_RemoveTextures(mixer);
-    if (output)
-        Stars_UnloadGeometry(output);
-}
-}   // namespace f4m_1406541a0
-
 // @f4 0x1406547f0
 // Sky::ActivateWeatherSounds   sky.cpp:3124
 namespace f4m_140654800 {
@@ -2662,264 +2512,6 @@ void Sky::LoadGame(BGSLoadGameBuffer* buffer)
 }
 }   // namespace f4m_140654d70
 
-// @f4 0x140655170
-// Sky::FinishLoadGame   sky.cpp:3524
-namespace f4m_140655180 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    uint8_t pad0[0x48];
-    void* m48;
-    void* m50;
-    uint8_t pad58[0x30];
-    Object4* m88;
-    uint8_t pad90[0x2dc];
-    int m36c;
-    uint8_t pad370[0x24];
-    int m394;
-    uint8_t pad398[0x88];
-    Object2* m420;
-    Object3* m428;
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void* vf50(void*);
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void* vf50(void*);
-};
-
-struct Object4
-{
-    uint8_t pad0[0x512];
-    unsigned char m512;
-};
-
-extern void* DAT_1458cee98;
-void* Clouds_SetBaseTexturesFromWeather(void*, void*);
-void Sky_Update(void*, float);
-void* ProcessLists_AddTempEffect(void*, void*);
-
-void Sky_FinishLoadGame(Object* apArg1, void* apArg2)
-{
-    if (apArg1->m420 != 0)
-    {
-        apArg1->m420->vf50(apArg2);
-        ProcessLists_AddTempEffect(DAT_1458cee98, apArg1->m420);
-    }
-    if (apArg1->m428 != 0)
-    {
-        apArg1->m428->vf50(apArg2);
-        ProcessLists_AddTempEffect(DAT_1458cee98, apArg1->m428);
-    }
-    if (apArg1->m88 != 0)
-    {
-        if (((unsigned int)(apArg1->m36c - 2)) <= 1)
-        {
-            apArg1->m88->m512 = 1;
-            void* weather = apArg1->m50;
-            if (weather != 0 || (weather = apArg1->m48) != 0)
-            {
-                Clouds_SetBaseTexturesFromWeather(apArg1->m88, weather);
-            }
-        }
-    }
-    apArg1->m394 &= -0x400001;
-    Sky_Update(apArg1, 0.0f);
-}
-}   // namespace f4m_140655180
-
-// @f4 0x140655240
-// Sky::Revert   sky.cpp:3554
-namespace f4m_140655250 {
-void Sky_ResetWeather(void*);
-void Sky_ClearSavedWeatherState(void*);
-
-void Sky_Revert(void* apArg1)
-{
-    Sky_ResetWeather(apArg1);
-    Sky_ClearSavedWeatherState(apArg1);
-}
-}   // namespace f4m_140655250
-
-// @f4 0x140655530
-// Sky::RemoveReferenceEffect   sky.cpp:4068
-namespace f4m_140655540 {
-// rewrite: vol (insights L0646)
-
-// src: PC_PDB_2019 0x140655540 (declaration types; members are read and written at byte offsets)
-
-extern uint64_t Sky_pInstance;
-
-struct Vol140655540_420_uint64_t
-{
-    uint8_t pad0[0x420];
-    uint64_t volatile f;
-};
-
-struct Vol140655540_428_uint64_t
-{
-    uint8_t pad0[0x428];
-    uint64_t volatile f;
-};
-
-void Sky_RemoveReferenceEffect(uint8_t* a0)
-{
-    uint64_t t0;
-    uint64_t t1;
-    int32_t r2;
-    uint64_t t3;
-    uint64_t t4;
-    int32_t r5;
-    t0 = Sky_pInstance;
-    if ((t0 != (uint64_t)0)) {
-        if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) == (uint64_t)a0)) {
-            t1 = ((Vol140655540_420_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
-            if ((t1 != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) = (uint64_t)0;
-                r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-                if ((r2 == 0)) {
-                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
-                    return;
-                } else {
-                    return;
-                }
-            } else {
-                return;
-            }
-        } else {
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x428);
-            if ((t3 == (uint64_t)a0)) {
-                t4 = ((Vol140655540_428_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
-                if ((t4 != (uint64_t)0)) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x428) = (uint64_t)0;
-                    r5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
-                    if ((r5 == 0)) {
-                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))(t4);
-                        return;
-                    } else {
-                        return;
-                    }
-                } else {
-                    return;
-                }
-            } else {
-                return;
-            }
-        }
-    } else {
-        return;
-    }
-}
-}   // namespace f4m_140655540
-
 // @f4 0x1406555a0
 // Sky::GetCurrentEffectArt   sky.cpp:4080
 namespace f4m_1406555b0 {
@@ -3009,86 +2601,6 @@ unsigned char Sky_ReferenceEffectRotatesWithCamera()
 	return 0;
 }
 }   // namespace f4m_1406555e0
-
-// @f4 0x140655610
-// Sky::ClearReferenceEffects   sky.cpp:3561
-namespace f4m_140655620 {
-// src: PC_PDB_2019 0x140655620
-// void Sky::ClearReferenceEffects() (Shared/Sky/Sky.cpp): detaches the current and the last reference effect from
-// their controllers and lets go of them.
-
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
-
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* old = m_pObject;
-            m_pObject = apObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (ReferenceEffect, reduced)
-class ReferenceEffect : public NiRefObject
-{
-public:
-    char unk10[0x30 - 0x10];
-    void* pController;   // 30
-};
-
-// src: PC_PDB_2019 (Sky, reduced)
-class Sky
-{
-public:
-    virtual ~Sky();
-
-    void ClearReferenceEffects();
-
-    char unk008[0x420 - 0x008];
-    NiPointer<ReferenceEffect> spCurrentReferenceEffect;   // 420
-    NiPointer<ReferenceEffect> spLastReferenceEffect;      // 428
-};
-
-void Sky::ClearReferenceEffects()
-{
-    if (spCurrentReferenceEffect) {
-        spCurrentReferenceEffect->pController = 0;
-        spCurrentReferenceEffect = 0;
-    }
-    if (spLastReferenceEffect) {
-        spLastReferenceEffect->pController = 0;
-        spLastReferenceEffect = 0;
-    }
-}
-}   // namespace f4m_140655620
 
 // @f4 0x1406556e0
 // Sky::StoreCloudTextures   sky.cpp:4448
@@ -4316,141 +3828,6 @@ bool lambda_d68f508c(void* const& item)
 }
 }   // namespace f4m_140656750
 
-// @f4 0x140656820
-// BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>::Add<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bstarray.inl:629
-namespace f4m_140656830 {
-// src: PC_PDB_2019 0x140656830
-
-class TESObjectREFR;
-
-// A handle's packed index/age bits.  src: PC_PDB_2019 (name)
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    uint32_t uiHandle;
-};
-
-// A typed handle to a game object.  src: PC_PDB_2019 (BSPointerHandle<T, Handle> : Handle)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
-
-namespace Sky {
-// A static reference the sky tracks.  src: PC_PDB_2019 (Sky::SkyStaticRefData, 8 bytes)
-class SkyStaticRefData {
-public:
-    SkyStaticRefData(BSPointerHandle<TESObjectREFR> ahRef) : hRef(ahRef), bAttached(false) {}
-    BSPointerHandle<TESObjectREFR> hRef;
-    bool bAttached;
-};
-}
-
-// The engine's dynamic array.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* QData() { return static_cast<T*>(this->data); }
-
-    template <class P0>
-    unsigned int Add(P0 aP0);
-
-private:
-    template <class P0>
-    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0) {
-        T* pItem = QData() + uiStart;
-        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
-            new (pItem) T(aP0);
-        }
-    }
-};
-
-// Appends an element built in place from aP0; returns its index, or -1.  src: PC_PDB_2019 0x140656830
-template <>
-template <>
-unsigned int BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::Add<BSPointerHandle<TESObjectREFR> >(BSPointerHandle<TESObjectREFR> aP0)
-{
-    unsigned int uiCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(Sky::SkyStaticRefData));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<BSPointerHandle<TESObjectREFR> >(uiIndex, 1, aP0);
-    }
-    return uiIndex;
-}
-}   // namespace f4m_140656830
-
-// @f4 0x140656910
-// Find<Sky::SkyStaticRefData,ArrayEqualFunctor<Sky::SkyStaticRefData,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator,BSPointerHandle<TESObjectREFR,BSUntypedPointerHa   bstarrayalg.h:197
-namespace f4m_140656920 {
-// src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
-    uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 2 + 0] == *key) {
-            result = i;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140656920
-
-// @f4 0x140656960
-// Find<Sky::SkyStaticRefData,BSTArrayHeapAllocator,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bstarrayalg.h:220
-namespace f4m_140656970 {
-struct Entry_140656970
-{
-    uint32_t key;       // 0x00
-    uint32_t value;     // 0x04
-};
-
-struct Key_140656970
-{
-    uint32_t key;
-};
-
-struct EntryArray_140656970
-{
-    uint32_t Find(const Key_140656970* wanted) const;
-
-    Entry_140656970* data;      // 0x00
-    uint64_t capacity;          // 0x08
-    uint32_t size;              // 0x10
-};
-
-uint32_t EntryArray_140656970::Find(const Key_140656970* wanted) const
-{
-    uint32_t result = 0xFFFFFFFF;
-    for (uint32_t i = 0; i < size && result == 0xFFFFFFFF; ++i)
-    {
-        if (data[i].key == wanted->key)
-            result = i;
-    }
-    return result;
-}
-}   // namespace f4m_140656970
-
-// @f4 0x140656c40
-// BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>::BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140656c50 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_3(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140656c50
-
 // @f4 0x140656c80
 // PlayerRegionState::Data::Data   playerregionstate.h:96
 namespace f4m_140656c90 {
@@ -4510,64 +3887,6 @@ VtableObject* TempLoadGameBuffer_ctor(VtableObject* object)
 }
 }   // namespace f4m_140656d30
 
-// @f4 0x140656df0
-// BSSimpleList<SkySound *>::~BSSimpleList<SkySound *>   bssimplelist.inl:40
-namespace f4m_140656e00 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_140656e00
-
-// @f4 0x140656f40
-// BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>::~BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140656f50 {
-struct Sky_SkyStaticRefData;  // Sky::SkyStaticRefData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>
-struct Sky_SkyStaticRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void Sky_SkyStaticRefDataArray::BSTArray_dtor_3()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140656f50
-
 // @f4 0x140656fa0
 // PlayerRegionState::Data::~Data
 namespace f4m_140656fb0 {
@@ -4602,25 +3921,6 @@ void PlayerRegionState_Data_dtor(FUN_140656fb0_ArrayPair_140125010_140656fb0* pa
     pair->first.~FUN_140656fb0_Array_140125010_140656fb0();
 }
 }   // namespace f4m_140656fb0
-
-// @f4 0x1406571f0
-// SkyStaticFindFunctor::operator()   sky.cpp:4196
-namespace f4m_140657200 {
-uint32_t SkyStaticFindFunctor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x14);
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-        if (!(value3 != value2)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
-            return 0;
-        }
-        return 1;
-    }
-    return 1;
-}
-}   // namespace f4m_140657200
 
 // @f4 0x140657210
 // NiColor::operator+=   nicolor.inl:102
@@ -4729,73 +4029,6 @@ void* TempLoadGameBuffer_scalar_deleting_destructor(void* object, uint32_t flags
 }
 }   // namespace f4m_140657440
 
-// @f4 0x1406574a0
-// BSSimpleList<SkySound *>::AddHead   bssimplelist.inl:93
-namespace f4m_1406574b0 {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
-// Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
-{
-    void* value = *source;
-    if (value == 0) {
-        return;
-    }
-    if (head->value == 0) {
-        head->value = value;
-        return;
-    }
-    ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
-    } else {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(ValueChainNode), 0, false);
-        node = memory ? new (memory) ValueChainNode(head->value) : 0;
-    }
-    node->next = head->next;
-    head->next = node;
-    head->value = *source;
-}
-}   // namespace f4m_1406574b0
-
-// @f4 0x140657580
-// BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140657590 {
-struct Sky_SkyStaticRefData;  // Sky::SkyStaticRefData
-
-// BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>
-struct Sky_SkyStaticRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Sky_SkyStaticRefDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(Sky::SkyStaticRefData) */);
-}
-}   // namespace f4m_140657590
-
 // @f4 0x1406575c0
 // BGSSaveLoadBuffer::AllocateBuffer   bgssaveloadbuffer.h:34
 namespace f4m_1406575d0 {
@@ -4874,28 +4107,6 @@ extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(Self* self, uint32_t size)
     guard.End();
 }
 }   // namespace f4m_140657660
-
-// @f4 0x1406577a0
-// BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1406577b0 {
-struct Sky_SkyStaticRefData;  // Sky::SkyStaticRefData
-
-// BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>
-struct Sky_SkyStaticRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Sky_SkyStaticRefDataArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1406577b0
 
 // @f4 0x1406577f0
 // Sky::ClearSavedWeatherState   sky.h:641
@@ -5302,15 +4513,6 @@ uint64_t TESWeather_GetImageSpace(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140658340
 
-// @f4 0x140658530
-// TempLoadGameBuffer::GetVersion   sky.cpp:4367
-namespace f4m_140658540 {
-unsigned char TempLoadGameBuffer_GetVersion(void* self)
-{
-    return 0xFF;
-}
-}   // namespace f4m_140658540
-
 // @f4 0x140658540
 // TESClimate::GetVolatilityIndex   tesclimate.h:116
 namespace f4m_140658550 {
@@ -5357,60 +4559,6 @@ bool FUN_140658590_Object::SkySound_IsFlaggedToBeKilled() const
     return (flags & 0x80000000) > 0;
 }
 }   // namespace f4m_140658590
-
-// @f4 0x140658590
-// Sky::SkyStaticRefData::IsValidForCurrentWeather   sky.h:407
-namespace f4m_1406585a0 {
-struct Object_1406585a0
-{
-    bool Sky_SkyStaticRefData_IsValidForCurrentWeather() const;
-
-    uint8_t unk00[0x4];
-    uint8_t flags; // 0x04
-};
-
-// Whether flag bit 0 is set.
-bool Object_1406585a0::Sky_SkyStaticRefData_IsValidForCurrentWeather() const
-{
-    return (flags & 1) != 0;
-}
-}   // namespace f4m_1406585a0
-
-// @f4 0x1406585a0
-// Sky::SkyStaticRefData::IsValidForLastWeather   sky.h:410
-namespace f4m_1406585b0 {
-struct Object_1406585b0
-{
-    uint32_t Sky_SkyStaticRefData_IsValidForLastWeather() const;
-
-    uint8_t unk00[0x4];
-    uint8_t unkBits : 1; // 0x04
-    uint8_t flag : 1;    // bit 1
-};
-
-// Returns flag bit 1.
-uint32_t Object_1406585b0::Sky_SkyStaticRefData_IsValidForLastWeather() const
-{
-    return flag;
-}
-}   // namespace f4m_1406585b0
-
-// @f4 0x1406585b0
-// BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_1406585c0 {
-struct Sky_SkyStaticRefData;  // Sky::SkyStaticRefData
-
-// BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>
-struct Sky_SkyStaticRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Sky_SkyStaticRefDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(Sky::SkyStaticRefData) */);
-}
-}   // namespace f4m_1406585c0
 
 // @f4 0x1406585f0
 // TESWeather::QAurora   tesweather.h:439
@@ -5464,24 +4612,6 @@ void BSSimpleList_RemoveAll_2(ItemList* list, NodeCallback callback, void* conte
 }
 }   // namespace f4m_140658860
 
-// @f4 0x1406588e0
-// BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_1406588f0 {
-void BSTArray_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
-}   // namespace f4m_1406588f0
-
 // @f4 0x140658970
 // BGSSaveLoadScrapBuffer::SetBufferSize   bgssaveloadbuffer.h:71
 namespace f4m_140658980 {
@@ -5525,17 +4655,6 @@ void InitIdentityMatrix_1429da5b0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429da5b0
-
-// @f4 0x1429da610
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429da620 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429da620
 
 // @f4 0x1429da620
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -5680,16 +4799,6 @@ void Globals_InitDefaultVector()
     DAT_1459db9f8 = value;
 }
 }   // namespace f4m_1429db880
-
-// @f4 0x142b70b30
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b70b40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b70b40
 
 // @f4 0x142b70b40
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

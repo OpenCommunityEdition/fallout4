@@ -45,22 +45,6 @@ DisplayConvex_1419292c0* hkDisplayConvex_ctor(DisplayConvex_1419292c0* self, voi
 }
 }   // namespace f4m_1419292c0
 
-// @f4 0x141929310
-// hkDisplayConvex::buildGeometry   hkdisplayconvex.cpp:19
-namespace f4m_141929320 {
-// src: PC_PDB_2019 (hkDisplayConvex), 112 bytes
-class hkDisplayConvex {
-public:
-    virtual void buildGeometry();
-};
-
-// The base display object draws no geometry.
-// src: PC_PDB_2019 0x141929320
-void hkDisplayConvex::buildGeometry()
-{
-}
-}   // namespace f4m_141929320
-
 // @f4 0x141929320
 // hkDisplayConvex::getWireframeGeometry   hkdisplayconvex.cpp:25
 namespace f4m_141929330 {

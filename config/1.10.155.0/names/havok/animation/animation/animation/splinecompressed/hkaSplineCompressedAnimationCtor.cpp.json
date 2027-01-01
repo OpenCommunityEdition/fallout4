@@ -1,9 +1,5 @@
 {
 "2": {
-"??0hkaAnimation@f4m_141ec7d70@@IEAA@AEBV01@@Z": "??0hkaAnimation@@IEAA@AEBV0@@Z",
-"??0hkaSplineCompressedAnimation@f4m_141ec7d70@@QEAA@AEBVhkaInterleavedUncompressedAnimation@1@AEBUPerTrackCompressionParams@01@AEBUAnimationCompressionParams@01@@Z": "??0hkaSplineCompressedAnimation@@QEAA@AEBVhkaInterleavedUncompressedAnimation@@AEBUPerTrackCompressionParams@0@AEBUAnimationCompressionParams@0@@Z",
-"??_7hkaSplineCompressedAnimation@f4m_141ec7d70@@6B@": "??_7hkaSplineCompressedAnimation@@6B@",
-"?initialize@hkaSplineCompressedAnimation@f4m_141ec7d70@@AEAAXAEBVhkaInterleavedUncompressedAnimation@2@AEBUPerTrackCompressionParams@12@AEBUAnimationCompressionParams@12@@Z": "?initialize@hkaSplineCompressedAnimation@@AEAAXAEBVhkaInterleavedUncompressedAnimation@@AEBUPerTrackCompressionParams@1@AEBUAnimationCompressionParams@1@@Z",
 "?initialize@hkaSplineCompressedAnimation@f4m_141ec8550@@AEAAXAEBVhkaInterleavedUncompressedAnimation@2@AEBUPerTrackCompressionParams@12@AEBUAnimationCompressionParams@12@@Z": "?initialize@hkaSplineCompressedAnimation@@AEAAXAEBVhkaInterleavedUncompressedAnimation@@AEBUPerTrackCompressionParams@1@AEBUAnimationCompressionParams@1@@Z",
 "?initialize@hkaSplineCompressedAnimation@f4m_141ec8550@@AEAAXAEBVhkaInterleavedUncompressedAnimation@2@AEBUTrackCompressionParams@12@AEBUAnimationCompressionParams@12@@Z": "?initialize@hkaSplineCompressedAnimation@@AEAAXAEBVhkaInterleavedUncompressedAnimation@@AEBUTrackCompressionParams@1@AEBUAnimationCompressionParams@1@@Z"
 },
@@ -34,8 +30,6 @@
 },
 "6": {
 "??0AnimationCompressionParams@hkaSplineCompressedAnimation@f4m_141ec7bc0@@QEAA@XZ": "??0AnimationCompressionParams@hkaSplineCompressedAnimation@@QEAA@XZ",
-"??0hkaSplineCompressedAnimation@f4m_141ec7be0@@QEAA@PEBX@Z": "??0hkaSplineCompressedAnimation@@QEAA@AEBVhkaInterleavedUncompressedAnimation@@@Z",
-"?ctor@hkaSplineCompressedAnimation@f4m_141ec7ca0@@QEAAPEAU12@AEBUhkaInterleavedUncompressedAnimation@2@AEBUTrackCompressionParams@12@AEBUAnimationCompressionParams@12@@Z": "??0hkaSplineCompressedAnimation@@QEAA@AEBVhkaInterleavedUncompressedAnimation@@AEBUTrackCompressionParams@0@AEBUAnimationCompressionParams@0@@Z",
 "?deinterleaveTransform@hkaSplineCompressedAnimation@f4m_141ec9600@@CAXPEBVhkQsTransformf@@HHHHAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@11@Z": "?deinterleaveTransform@hkaSplineCompressedAnimation@@CAXPEBVhkQsTransformf@@HHHHAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@11@Z",
 "?getMax@hkaSplineCompressedAnimation@f4m_141ec9a80@@CA?AVhkVector4f@2@AEBV?$hkArray@VhkVector4f@f4m_141ec9a80@@UhkContainerHeapAllocator@2@@2@@Z": "?getMin@hkaSplineCompressedAnimation@@CA?AVhkVector4f@@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
 "?handleEndianScalarControlPoints@hkaSplineCompressedAnimation@f4m_141ec9e00@@CAXEHW4ScalarQuantization@TrackCompressionParams@12@AEAPEAE@Z": "?handleEndianScalarControlPoints@hkaSplineCompressedAnimation@@CAXEHW4ScalarQuantization@TrackCompressionParams@1@AEAPEAE@Z",
@@ -85,8 +79,6 @@
 "?pack16@hkaSplineCompressedAnimation@f4m_141ec97e0@@CAGMMM@Z": "?pack16@hkaSplineCompressedAnimation@@CAGMMM@Z",
 "?pack8@hkaSplineCompressedAnimation@f4m_141ec83b0@@CAEMMM@Z": "?pack8@hkaSplineCompressedAnimation@@CAEMMM@Z",
 "?pack8@hkaSplineCompressedAnimation@f4m_141ec9770@@CAEMMM@Z": "?pack8@hkaSplineCompressedAnimation@@CAEMMM@Z",
-"?packMaskAndQuantizationType@hkaSplineCompressedAnimation@f4m_141ec9760@@SAEEW4ScalarQuantization@TrackCompressionParams@12@@Z": "?packMaskAndQuantizationType@hkaSplineCompressedAnimation@@CAEEW4ScalarQuantization@TrackCompressionParams@1@@Z",
-"?packQuantizationTypes@hkaSplineCompressedAnimation@f4m_141ec9740@@CAEW4ScalarQuantization@TrackCompressionParams@12@W4RotationQuantization@412@0@Z": "?packQuantizationTypes@hkaSplineCompressedAnimation@@CAEW4ScalarQuantization@TrackCompressionParams@1@W4RotationQuantization@31@0@Z",
 "?reverseEndian@hkaSplineCompressedAnimation@f4m_141ec9c40@@CAXHAEAPEAE@Z": "?reverseEndian@hkaSplineCompressedAnimation@@CAXHAEAPEAE@Z",
 "?reverseEndian@hkaSplineCompressedAnimation@f4m_141ec9e00@@CAXHAEAPEAE@Z": "?reverseEndian@hkaSplineCompressedAnimation@@CAXHAEAPEAE@Z",
 "?write16@hkaSplineCompressedAnimation@f4m_141ec8050@@CAXGAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z": "?write16@hkaSplineCompressedAnimation@@CAXGAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",

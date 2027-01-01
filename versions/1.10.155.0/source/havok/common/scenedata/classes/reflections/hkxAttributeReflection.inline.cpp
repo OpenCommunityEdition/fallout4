@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkxAttribute;
 
+#include "havok/common/scenedata/attributes/hkxattribute.h"
 #include "havok/source/common/scenedata/attributes/hkxattribute.h"
 

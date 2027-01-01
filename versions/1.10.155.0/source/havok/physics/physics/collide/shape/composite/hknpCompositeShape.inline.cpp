@@ -10,10 +10,13 @@ class __declspec(dllexport) hkStringBuf;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/collide/shape/composite/hknpcompositeshape.h"
+#include "havok/physics/physics/collide/shape/composite/hknpsparsecompactmap.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/shape/composite/hknpcompositeshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/hknpsparsecompactmap.h"
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::construct<char>(char *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hknpSparseCompactMapUtil::Entry>(hknpSparseCompactMapUtil::Entry *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<unsigned short>(unsigned short *, int, unsigned short const &, hkTrait::TraitBool<1>);
@@ -45,7 +48,3 @@ template void hkArrayBase<unsigned short>::pushBackUnchecked(unsigned short cons
 template hkResult hkArray<unsigned short, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hknpSparseCompactMapUtil::Entry, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<char, hkContainerTempAllocator>::setSize(int);
-
-#ifdef BETAVERSION
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
-#endif

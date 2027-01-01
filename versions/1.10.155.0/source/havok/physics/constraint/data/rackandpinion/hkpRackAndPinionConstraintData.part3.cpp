@@ -6,30 +6,6 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f76f60
-// hkpRackAndPinionConstraintData::getType   hkprackandpinionconstraintdata.cpp:116
-namespace f4m_141f76f70 {
-// The constraint-data hierarchy only needs the virtual slot that this function occupies;
-// the rest of the class is irrelevant to the value it returns.
-class hkpConstraintData
-{
-public:
-    virtual ~hkpConstraintData();
-};
-
-class hkpRackAndPinionConstraintData : public hkpConstraintData
-{
-public:
-    // src: PC_PDB_2019 0x141f76f70
-    virtual int getType() const;
-};
-
-int hkpRackAndPinionConstraintData::getType() const
-{
-    return 0x15;
-}
-}   // namespace f4m_141f76f70
-
 // @f4 0x141f76f70
 // hkpRackAndPinionConstraintData::isValid   hkprackandpinionconstraintdata.cpp:109
 namespace f4m_141f76f80 {
@@ -96,44 +72,6 @@ hkBool hkpRackAndPinionConstraintData::isValid() const
 }
 }   // namespace f4m_141f76f80
 
-// @f4 0x141f77020
-// hkpRackAndPinionConstraintData::getConstraintInfo   hkprackandpinionconstraintdata.cpp:121
-namespace f4m_141f77030 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpRackAndPinionConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
-}
-}   // namespace f4m_141f77030
-
-// @f4 0x141f77040
-// hkpRackAndPinionConstraintData::getRuntimeInfo   hkprackandpinionconstraintdata.cpp:126
-namespace f4m_141f77050 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-void hkpRackAndPinionConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
-{
-    apArg3->m4 = 1;
-    apArg3->m0 = 0x14;
-}
-}   // namespace f4m_141f77050
-
 // @f4 0x141f77050
 // hkpRackAndPinionConstraintData::Atoms::Atoms   hkprackandpinionconstraintdata.h:69
 namespace f4m_141f77060 {
@@ -152,12 +90,3 @@ Record* hkpRackAndPinionConstraintData_Atoms_ctor(Record* self)
     return self;
 }
 }   // namespace f4m_141f77060
-
-// @f4 0x141f77080
-// hkpRackAndPinionConstraintData::Atoms::getAtoms   hkprackandpinionconstraintdata.h:74
-namespace f4m_141f77090 {
-void* hkpRackAndPinionConstraintData_Atoms_getAtoms(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141f77090

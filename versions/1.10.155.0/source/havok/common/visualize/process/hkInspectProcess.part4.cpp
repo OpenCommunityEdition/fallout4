@@ -29,46 +29,6 @@ int64_t hkInspectProcess_create(uint64_t argument1)
 }
 }   // namespace f4m_141a8dab0
 
-// @f4 0x141a8db00
-// hkInspectProcess::registerProcess   hkinspectprocess.cpp:45
-namespace f4m_141a8db10 {
-extern int hkInspectProcess_m_tag;
-extern void* hkSingleton_s_instance;
-int hkProcessFactory_registerProcess(void*, const char*, void (*)());
-void hkInspectProcess_create();
-
-void hkInspectProcess_registerProcess()
-{
-    hkInspectProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_s_instance, "ObjectInspection", hkInspectProcess_create);
-}
-}   // namespace f4m_141a8db10
-
-// @f4 0x141a8db30
-// hkInspectProcess::getConsumableCommands   hkinspectprocess.cpp:232
-namespace f4m_141a8db40 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-extern unsigned char inspectProcess_cmds[];
-
-void* hkInspectProcess_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
-{
-    apArg2->m0 = inspectProcess_cmds;
-    apArg3->m0 = 5;
-    return inspectProcess_cmds;
-}
-}   // namespace f4m_141a8db40
-
 // @f4 0x141a8dfa0
 // hkInspectProcess::step   hkinspectprocess.cpp:132
 namespace f4m_141a8dfb0 {
@@ -677,22 +637,6 @@ hkObj* target_141a8ea10(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141a8ea10
-
-// @f4 0x141a8ec40
-// hkVisualDebugger::getTrackedObjects   hkvisualdebugger.h:163
-namespace f4m_141a8ec50 {
-struct Obj_141a8ec50
-{
-    char pad[64];
-    char f;
-    void* hkVisualDebugger_getTrackedObjects();
-};
-
-void* Obj_141a8ec50::hkVisualDebugger_getTrackedObjects()
-{
-    return &f;
-}
-}   // namespace f4m_141a8ec50
 
 // @f4 0x141a8ec50
 // hkIArchive::read32u   hkiarchive.inl:37

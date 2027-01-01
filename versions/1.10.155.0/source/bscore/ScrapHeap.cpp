@@ -1,7 +1,16 @@
+#include "bscore/memoryreportingstructs.h"
 #include "bscore/scrapheap.h"
 #include "bscore/scrapheap.local.h"
 
 namespace {
+
+bool FreeTreeNodeAccess::IsBlack(const ScrapHeap::FreeTreeNode *apBlock) {
+    return (apBlock->ParentAndBlack & 1) != 0;
+}
+
+bool FreeTreeNodeAccess::IsRed(const ScrapHeap::FreeTreeNode *apBlock) {
+    return (~static_cast<unsigned int>(apBlock->ParentAndBlack) & 1) != 0;
+}
 
 void FreeTreeNodeAccess::SetBlack(ScrapHeap::FreeTreeNode *apBlock, bool abBlack) {
     if (abBlack)
@@ -59,6 +68,40 @@ ScrapHeap::Block *GetPredecessor(const ScrapHeap::Block *apBlock) {
 
 }  // namespace
 
+bool ScrapHeap::IsHeapOf(const void *apMem) const {
+    return apMem >= pBaseAddress && apMem <= pEndAddress;
+}
+
+unsigned int ScrapHeap::GetSmallBlockIndex(unsigned __int64 aSize) {
+    return (aSize + 7 >> 3) - 1;
+}
+
+void ScrapHeap::SetKeepPages() {
+    ++KeepPagesRequest;
+}
+
+void ScrapHeap::ClearKeepPages() {
+    --KeepPagesRequest;
+    Clean();
+}
+
 void *ScrapHeap::Allocate(unsigned __int64 aiValue, const char *apString, int aiValue2, unsigned __int64 aiValue3) {
     return Allocate(aiValue, aiValue3);
 }
+
+bool ScrapHeap::ContainsBlockImpl(const void *apBlock) const {
+    return apBlock >= pBaseAddress && apBlock <= pEndAddress;
+}
+
+void *ScrapHeap::AllocateAlignImpl(unsigned __int64 aSize, unsigned int aAlignment) {
+    return Allocate(aSize, aAlignment);
+}
+
+void ScrapHeap::DeallocateAlignImpl(void *&apBlock) {
+    Deallocate(apBlock);
+    apBlock = 0;
+}
+
+void ScrapHeap::SetMaxMemory(unsigned int auiMaxMemory) {}
+
+void ScrapHeap::GetMemoryStats(MemoryStats *apMemoryStats) {}

@@ -6,6 +6,7 @@ class __declspec(dllexport) NiTimeController;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiTimeController>>(NiBinaryStream &, NiTFlags<unsigned short, NiTimeController> *, unsigned int);

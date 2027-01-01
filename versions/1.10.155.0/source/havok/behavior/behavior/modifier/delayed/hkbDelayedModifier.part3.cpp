@@ -70,27 +70,6 @@ void* hkbDelayedModifier_ctor_2(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_141eced10
 
-// @f4 0x141eced50
-// hkbDelayedModifier::activate   hkbdelayedmodifier.cpp:43
-namespace f4m_141eced60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x68];
-    int m68; // +0x68
-    unsigned char m6c; // +0x6c
-};
-
-unsigned char hkbDelayedModifier_isChildActive(Object*);
-
-void hkbDelayedModifier_activate(Object* apArg1)
-{
-    apArg1->m68 = 0;
-    apArg1->m6c = hkbDelayedModifier_isChildActive(apArg1);
-}
-}   // namespace f4m_141eced60
-
 // @f4 0x141eced80
 // hkbDelayedModifier::update   hkbdelayedmodifier.cpp:52
 namespace f4m_141eced90 {
@@ -274,54 +253,6 @@ void hkbDelayedModifier_cloneNode(uint64_t argument1)
   return;
 }
 }   // namespace f4m_141ecef00
-
-// @f4 0x141ecef40
-// hkbDelayedModifier::modify   hkbdelayedmodifier.cpp:89
-namespace f4m_141ecef50 {
-// src: PC_PDB_2019 0x141ecef50
-
-class hkbContext;
-class hkbModifier;
-class hkbGeneratorOutput;
-
-struct hkbModifierUtils
-{
-    static void modify(const hkbContext& context, hkbModifier& modifier, hkbGeneratorOutput& output,
-                       float timeOffset);
-};
-
-class hkbDelayedModifier
-{
-public:
-    virtual void modify(const hkbContext& context, hkbGeneratorOutput& output);
-
-    unsigned char m_reserved00[0x50];
-    hkbModifier*  m_pModifier;                        // +0x58
-    unsigned char m_reserved60[0x6c - 0x60];
-    bool          m_bEnabled;                         // +0x6c
-};
-
-void hkbDelayedModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
-{
-    if (m_bEnabled)
-        hkbModifierUtils::modify(context, *m_pModifier, output, 0.0f);
-}
-}   // namespace f4m_141ecef50
-
-// @f4 0x141ecef60
-// hkbDelayedModifier::predictiveModify   hkbdelayedmodifier.cpp:81
-namespace f4m_141ecef70 {
-extern void hkbModifierUtils_modify(uint64_t, uint64_t);
-
-void hkbDelayedModifier_predictiveModify(int64_t argument1,uint64_t argument2)
-{
-  if (*(char *)(argument1 + 0x6c) == '\0') {
-    return;
-  }
-  hkbModifierUtils_modify((uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x58)));
-  return;
-}
-}   // namespace f4m_141ecef70
 
 // @f4 0x141ecef80
 // hkbDelayedModifier::modifySyncInfo   hkbdelayedmodifier.cpp:97

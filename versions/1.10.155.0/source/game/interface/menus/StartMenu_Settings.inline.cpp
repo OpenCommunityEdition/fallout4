@@ -4,12 +4,20 @@ class __declspec(dllexport) BSAudioManager;
 class __declspec(dllexport) BGSSoundCategory;
 class __declspec(dllexport) BSInputDeviceManager;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bsaudio/bsaudiomanager.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstoptional.h"
 #include "bsdevices/bsinputdevicemanager.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/menus/startmenu_settings.local.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesdatahandler.h"

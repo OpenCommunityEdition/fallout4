@@ -2,10 +2,15 @@
 // Once the code there uses them itself, their lines can go.
 namespace TESHarvestEvent { struct __declspec(dllexport) ItemHarvested; }
 struct __declspec(dllexport) PickRefStateChangedEvent;
+class __declspec(dllexport) NiSwitchNode;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESProduceForm;
 class __declspec(dllexport) NiAlphaProperty;
+class __declspec(dllexport) BSGeometry;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -13,17 +18,26 @@ class __declspec(dllexport) NiAlphaProperty;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudevents.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/niswitchnode.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/formcomponents/tesproduceform.h"
+#include "shared/formcomponents/tesproduceform.local.h"
 #include "shared/tesforms/objects/tesobject.h"
 
 template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<TESHarvestEvent::ItemHarvested> *const &>(unsigned int, unsigned int, BSTEventSink<TESHarvestEvent::ItemHarvested> *const &);

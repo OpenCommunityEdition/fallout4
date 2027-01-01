@@ -10,53 +10,6 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x14175eb00
-// hknpMotionManager::MotionIterator::MotionIterator   hknpmotionmanager.cpp:29
-namespace f4m_14175eb10 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct MotionEntry
-{
-    uint8_t unknown000[0x3f];
-    uint8_t active;
-    uint8_t unknown040[0x40];
-};
-
-struct hknpMotionManager
-{
-    uint8_t unknown000[8];
-    MotionEntry* motions;
-    uint8_t unknown010[0x1c];
-    uint32_t count;
-};
-
-class MotionIterator
-{
-public:
-    const hknpMotionManager* motionManager;
-    uint32_t index;
-};
-
-MotionIterator* hknpMotionManager_MotionIterator_ctor(MotionIterator* object, const hknpMotionManager& manager)
-{
-    object->motionManager = &manager;
-    object->index = 1;
-    if (manager.count >= 1)
-    {
-        while (object->index <= manager.count)
-        {
-            int64_t slot = static_cast<int32_t>(object->index);
-            if (manager.motions[slot].active != 0)
-                return object;
-            uint32_t next = static_cast<uint32_t>(slot + 1);
-            object->index = next;
-        }
-    }
-    object->index = 0x7fffffff;
-    return object;
-}
-}   // namespace f4m_14175eb10
-
 // @f4 0x14175eb60
 // hknpMotionManager::hknpMotionManager   hknpmotionmanager.cpp:41
 namespace f4m_14175eb70 {
@@ -935,43 +888,6 @@ void hknpMotionManager::removeActiveMotion(hknpMotion& motion, hknpMotionId moti
 }
 }   // namespace f4m_14175fd80
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x14175fde0
-// hknpMotionManager::checkConsistency   hknpmotionmanager.cpp:569
-namespace f4m_14175fdf0 {
-class hknpMotionManager
-{
-public:
-    void checkConsistency() const;
-};
-
-// src: PC_PDB_2019 0x14175fdf0
-void hknpMotionManager::checkConsistency() const
-{
-}
-}   // namespace f4m_14175fdf0
-
-// @f4 0x14175fdf0
-// hkMath::min2<unsigned int,unsigned int>   hkssemathfuncs.inl:856
-namespace f4m_14175fe00 {
-int hkMath_min2(int apArg1, int apArg2)
-{
-    return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
-}
-}   // namespace f4m_14175fe00
-
-// @f4 0x14175fe00
-// hkMath::max2<unsigned int,unsigned int>   hkssemathfuncs.inl:823
-namespace f4m_14175fe10 {
-// Returns the larger of two unsigned values.
-unsigned int hkMath_max2(unsigned int a, unsigned int b)
-{
-    if (a > b) {
-        b = a;
-    }
-    return b;
-}
-}   // namespace f4m_14175fe10
 
 // @f4 0x14175fe10
 // hkArrayUtil::construct<hknpMotionManager::CellData>   hkarrayutil.inl:15

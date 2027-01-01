@@ -2,8 +2,7 @@
 #include <windows.h>
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nistring.h"
-
-void _NiFree(void * pvMem);
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 void NiString::Deallocate(char *&kHandle) {
     if (kHandle) {
@@ -18,7 +17,7 @@ int NiString::CompareNoCase(const char *pcString) const {
 
 bool NiString::ContainsNoCase(const char *pcStr) const {
     char * pcMyString = m_kHandle;
-    if (pcMyString == pcStr &&pcStr)
+    if (pcMyString == pcStr && pcStr)
         return true;
     if (!pcStr || !pcMyString)
         return false;
@@ -30,33 +29,33 @@ bool NiString::ContainsNoCase(const char *pcStr) const {
     return false;
 }
 
-NiString & NiString::operator=(NiString &stringSrc) {
+NiString &NiString::operator=(NiString &stringSrc) {
     if (stringSrc.m_kHandle != m_kHandle)
         SetBuffer(stringSrc.m_kHandle);
     return *this;
 }
 
-NiString & NiString::operator+=(char ch) {
+NiString &NiString::operator+=(char ch) {
     Concatenate(ch);
     return *this;
 }
 
-NiString & NiString::operator+=(NiString &stringSrc) {
+NiString &NiString::operator+=(NiString &stringSrc) {
     Concatenate(stringSrc.m_kHandle);
     return *this;
 }
 
-NiString & NiString::operator+=(char *lpsz) {
+NiString &NiString::operator+=(char *lpsz) {
     Concatenate(lpsz);
     return *this;
 }
 
-NiString & NiString::operator+=(const char *pcString) {
+NiString &NiString::operator+=(const char *pcString) {
     Concatenate(pcString);
     return *this;
 }
 
-NiString & NiString::operator+=(const BSFixedString &kString) {
+NiString &NiString::operator+=(const BSFixedString &kString) {
     Concatenate(kString.QString());
     return *this;
 }

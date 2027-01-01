@@ -2,20 +2,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141884350
-// LoadedBehavior::LoadedBehavior   bsloadedbehavior.cpp:19
-namespace f4m_141884360 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* LoadedBehavior_ctor(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_141884360
-
 // @f4 0x141884370
 // LoadedBehavior::LoadedBehavior   bsloadedbehavior.cpp:28
 namespace f4m_141884380 {

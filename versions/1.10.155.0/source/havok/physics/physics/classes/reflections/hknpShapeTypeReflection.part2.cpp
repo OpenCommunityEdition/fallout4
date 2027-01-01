@@ -5,28 +5,6 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1417b9e80
-// hknpShapeType::staticClass   hknpshapetypereflection.cpp:146
-namespace f4m_1417b9e90 {
-extern unsigned char hknpShapeTypeClass_f[];
-
-void* hknpShapeType_staticClass()
-{
-    return hknpShapeTypeClass_f;
-}
-}   // namespace f4m_1417b9e90
-
-// @f4 0x1417b9e90
-// hknpCollisionDispatchType::staticClass   hknpshapetypereflection.cpp:71
-namespace f4m_1417b9ea0 {
-extern unsigned char hknpCollisionDispatchTypeClass_f[];
-
-void* hknpCollisionDispatchType_staticClass()
-{
-    return hknpCollisionDispatchTypeClass_f;
-}
-}   // namespace f4m_1417b9ea0
-
 // @f4 0x1417b9ea0
 // cleanupLoadedObjecthknpCollisionDispatchType   hknpshapetypereflection.cpp:78
 namespace f4m_1417b9eb0 {

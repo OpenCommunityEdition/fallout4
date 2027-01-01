@@ -8,50 +8,6 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x141cd4c80
-// BSSubIndexTriShape::CopyMembers   bssubindextrishape.cpp:177
-namespace f4m_141cd4c90 {
-uint64_t BSTriShape_CopyMembers();
-uint64_t NiObject_Clone(uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141cd4c90_4b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t BSSubIndexTriShape_CopyMembers(uint64_t arg1, uint64_t arg2)
-{
-    BSTriShape_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
-    const uint64_t callResult281 = NiObject_Clone(value211);
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg2 + 0x170);
-    if (!(value331 == callResult281)) {
-        if (!(callResult281 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult281)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg2 + 0x170) = callResult281;
-        if (!(value331 == 0)) {
-            const uint32_t atomicValue661 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value));
-            if (!(atomicValue661 != 0)) {
-                const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value331);
-                const uint64_t callResult751 = reinterpret_cast<DispatchInterface141cd4c90_4b*>(value331)->Invoke();
-                return callResult751;
-            } else {
-                return callResult281;
-            }
-        } else {
-            return callResult281;
-        }
-    } else {
-        return callResult281;
-    }
-}
-}   // namespace f4m_141cd4c90
-
 // @f4 0x141cd4ce0
 // BSSubIndexTriShape::LoadBinary   bssubindextrishape.cpp:131
 namespace f4m_141cd4cf0 {
@@ -166,111 +122,6 @@ void BSSubIndexTriShape_LoadBinary(Object* apArg1, Object4* apArg2)
     BSGeometrySegmentData_EnableAllSegments(apArg1->m170);
 }
 }   // namespace f4m_141cd4cf0
-
-// @f4 0x141cd4db0
-// BSSubIndexTriShape::LinkObject   bssubindextrishape.cpp:145
-namespace f4m_141cd4dc0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x160];
-	unsigned int u160;
-	char pad164[0xc];
-	unsigned __int64 u170;
-};
-
-void BSTriShape_LinkObject();
-void BSGeometrySegmentData_ClampTotalNumPrimitives(unsigned __int64, unsigned int);
-
-void BSSubIndexTriShape_LinkObject(Object* apThis)
-{
-	BSTriShape_LinkObject();
-	BSGeometrySegmentData_ClampTotalNumPrimitives(apThis->u170, apThis->u160);
-}
-}   // namespace f4m_141cd4dc0
-
-// @f4 0x141cd4de0
-// BSSubIndexTriShape::RegisterStreamables   bssubindextrishape.cpp:156
-namespace f4m_141cd4df0 {
-void BSTriShape_RegisterStreamables();
-
-void BSSubIndexTriShape_RegisterStreamables(void)
-{
-    BSTriShape_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141cd4df0
-
-// @f4 0x141cd4df0
-// BSSubIndexTriShape::SaveBinary   bssubindextrishape.cpp:162
-namespace f4m_141cd4e00 {
-struct Object;
-class Type1_170;
-
-struct Object
-{
-	char pad00[0x170];
-	Type1_170* p170;
-};
-
-class Type1_170
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30(unsigned __int64);
-};
-
-void BSTriShape_SaveBinary();
-
-void BSSubIndexTriShape_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
-{
-	BSTriShape_SaveBinary();
-	apThis->p170->V30(auiArg1);
-}
-}   // namespace f4m_141cd4e00
-
-// @f4 0x141cd4e30
-// BSSubIndexTriShape::IsEqual   bssubindextrishape.cpp:169
-namespace f4m_141cd4e40 {
-void BSTriShape_IsEqual();
-
-void BSSubIndexTriShape_IsEqual(void)
-{
-    BSTriShape_IsEqual();
-    return;
-}
-}   // namespace f4m_141cd4e40
 
 // @f4 0x141cd4e40
 // BSSubIndexTriShape::CreateObject   bssubindextrishape.cpp:128
@@ -460,29 +311,6 @@ BSSubIndexTriShape* BSSubIndexTriShape_ctor(BSSubIndexTriShape* shape, uint32_t 
 }
 }   // namespace f4m_141cd4fd0
 
-// @f4 0x141cd50f0
-// BSSubIndexTriShape::KillCustomIndexBuffer   bssubindextrishape.cpp:89
-namespace f4m_141cd5100 {
-extern "C" void BSGraphics_Renderer_DecRef(void* self, void* ptr);
-extern "C" void* BSGraphics_gRenderer;
-
-struct FUN_141cd5100_Struct {
-    uint8_t unk00[0x178];
-    void* unk178;
-    uint32_t unk180;
-};
-
-extern "C" void BSSubIndexTriShape_KillCustomIndexBuffer(FUN_141cd5100_Struct* self)
-{
-    void* ptr = self->unk178;
-    if (ptr != nullptr) {
-        BSGraphics_Renderer_DecRef(&BSGraphics_gRenderer, ptr);
-        self->unk178 = nullptr;
-        self->unk180 = 0;
-    }
-}
-}   // namespace f4m_141cd5100
-
 // @f4 0x141cd5130
 // BSSubIndexTriShape::AdjustSegmentData   bssubindextrishape.cpp:107
 namespace f4m_141cd5140 {
@@ -575,110 +403,6 @@ void BSSubIndexTriShape_AdjustSegmentData(Object* apArg1, int apArg2, int apArg3
     }
 }
 }   // namespace f4m_141cd5140
-
-// @f4 0x141cd5250
-// BSSubIndexTriShape::CreateCustomIndexBuffer   bssubindextrishape.cpp:62
-namespace f4m_141cd5260 {
-// Global allocator/registry object used by both helpers below.
-extern char BSGraphics_gRenderer;
-
-// Releases the reference held on a previously installed block.
-extern "C" void BSGraphics_Renderer_DecRef(void* allocator, void* block);
-// Installs a block described by a count and a payload pointer; returns the block.
-extern "C" void* BSGraphics_Renderer_CreateIndexBuffer(void* allocator, uint32_t count, void* payload);
-
-struct Target {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
-    uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170;
-    void* block;
-    uint32_t count;
-};
-
-struct Source {
-    uint64_t unk00;
-    void* payload;
-    uint64_t unk10;
-    uint32_t count;
-};
-
-void BSSubIndexTriShape_CreateCustomIndexBuffer(Target* target, Source* source) {
-    if (target->block) {
-        BSGraphics_Renderer_DecRef(&BSGraphics_gRenderer, target->block);
-        target->block = 0;
-        target->count = 0;
-    }
-    target->block = BSGraphics_Renderer_CreateIndexBuffer(&BSGraphics_gRenderer, source->count, source->payload);
-    target->count = source->count;
-}
-}   // namespace f4m_141cd5260
-
-// @f4 0x141cd52c0
-// BSSubIndexTriShape::SetCustomIndexBuffer   bssubindextrishape.cpp:75
-namespace f4m_141cd52d0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x178];
-	unsigned __int64 u178;
-	unsigned int u180;
-};
-
-extern char BSGraphics_gRenderer[];
-void BSGraphics_Renderer_DecRef(void*, unsigned __int64);
-unsigned __int64 BSGraphics_Renderer_IncRef(void*, unsigned __int64);
-
-void BSSubIndexTriShape_SetCustomIndexBuffer(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	unsigned __int64 v0 = apThis->u178;
-	if (v0)
-	{
-	BSGraphics_Renderer_DecRef(BSGraphics_gRenderer, v0);
-	apThis->u178 = 0;
-	apThis->u180 = 0;
-	}
-	apThis->u178 = auiArg2;
-	unsigned __int64 r1 = BSGraphics_Renderer_IncRef(BSGraphics_gRenderer, auiArg2);
-	unsigned __int64 v1 = r1;
-	apThis->u180 = (unsigned int)auiArg1;
-}
-}   // namespace f4m_141cd52d0
-
-// @f4 0x141cd5330
-// BSSubIndexTriShape::BSSubIndexTriShape   bssubindextrishape.cpp:34
-namespace f4m_141cd5340 {
-extern uint8_t DAT_142e314e8[];
-void BSTriShape_ctor_2();
-
-uint64_t * BSSubIndexTriShape_ctor_2(uint64_t *argument1)
-
-{
-  BSTriShape_ctor_2();
-  *argument1 = (uint64_t)DAT_142e314e8;
-  argument1[0x2e] = 0;
-  argument1[0x2f] = 0;
-  *(uint32_t *)(argument1 + 0x30) = 0;
-  *(uint8_t *)(argument1 + 0x2b) = 8;
-  return argument1;
-}
-}   // namespace f4m_141cd5340
-
-// @f4 0x141cd5430
-// CreateNS_BSSubIndexTriShape::Create   bssubindextrishape.cpp:128
-namespace f4m_141cd5440 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSSubIndexTriShape_CreateObject();
-
-void CreateNS_BSSubIndexTriShape_Create(void)
-{
-    BSSubIndexTriShape_CreateObject();
-    return;
-}
-}   // namespace f4m_141cd5440
 
 // @f4 0x141cd54d0
 // NiObjectNET::GetOrCreateExtraData<<lambda_015c17859f0575e30197519f136997f7> >   niobjectnet.h:107
@@ -940,17 +664,6 @@ FUN_141cd5730_Object* BSSubIndexTriShape_scalar_deleting_destructor(FUN_141cd573
     return object;
 }
 }   // namespace f4m_141cd5730
-
-// @f4 0x141cd5880
-// BSSubIndexTriShape::GetSegmentData   bssubindextrishape.h:61
-namespace f4m_141cd5890 {
-struct Obj {
-    char m_pad_0x0[0x170];
-    void* m_value;
-};
-
-void* BSSubIndexTriShape_GetSegmentData(Obj* self) { return self->m_value; }
-}   // namespace f4m_141cd5890
 
 // @f4 0x141cd58b0
 // BSSubIndexTriShape::SetSegmentData   bssubindextrishape.h:63

@@ -642,20 +642,6 @@ void hkVisualDebugger::removeTrackedObjectCallback(TrackedObjectCallback callbac
 }
 }   // namespace f4m_1419c68e0
 
-// @f4 0x1419c6950
-// hkVisualDebugger::SupressPollForNewClient   hkvisualdebugger.cpp:294
-namespace f4m_1419c6960 {
-class hkVisualDebugger {
-public:
-    void SupressPollForNewClient(bool);
-};
-
-void hkVisualDebugger::SupressPollForNewClient(bool value)
-{
-    *reinterpret_cast<bool*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x18) = value;
-}
-}   // namespace f4m_1419c6960
-
 // @f4 0x1419c6960
 // hkVisualDebugger::deleteClient   hkvisualdebugger.cpp:240
 namespace f4m_1419c6970 {
@@ -857,30 +843,6 @@ hkObj* target_1419c72c0(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_1419c72c0
 
-// @f4 0x1419c7bf0
-// hkStopwatch::getElapsedSeconds   hkstopwatch.inl:94
-namespace f4m_1419c7c00 {
-extern uint64_t hkStopwatch_getTickCounter(void);
-extern uint64_t hkStopwatch_getTicksPerSecond(void);
-extern void hkStopwatch_divide64(uint64_t, uint64_t);
-
-void hkStopwatch_getElapsedSeconds(int64_t *argument1)
-{
-  int64_t value1;
-  uint64_t value2;
-  int64_t value3;
-
-  value3 = argument1[1];
-  if ((char)argument1[4] != '\0') {
-    value1 = hkStopwatch_getTickCounter();
-    value3 = value3 + (value1 - *argument1);
-  }
-  value2 = hkStopwatch_getTicksPerSecond();
-  hkStopwatch_divide64((uint64_t)(value3), (uint64_t)(value2));
-  return;
-}
-}   // namespace f4m_1419c7c00
-
 // @f4 0x1419c7c30
 // hkStopwatch::getElapsedTicks   hkstopwatch.inl:84
 namespace f4m_1419c7c40 {
@@ -972,23 +934,6 @@ int hkArrayBase<T>::indexOf(const T& t, int startIdx, int endIdx) const
 
 template int hkArrayBase<hkStringPtr>::indexOf(const hkStringPtr& t, int startIdx, int endIdx) const;
 }   // namespace f4m_1419c7d90
-
-// @f4 0x1419c8100
-// hkStopwatch::start   hkstopwatch.inl:26
-namespace f4m_1419c8110 {
-extern uint64_t hkStopwatch_getTickCounter(void);
-
-void hkStopwatch_start(uint64_t *argument1)
-{
-  uint64_t value1;
-
-  *(uint8_t *)(argument1 + 4) = 1;
-  value1 = hkStopwatch_getTickCounter();
-  *argument1 = value1;
-  argument1[2] = value1;
-  return;
-}
-}   // namespace f4m_1419c8110
 
 // @f4 0x1419c8120
 // hkStopwatch::stop   hkstopwatch.inl:34

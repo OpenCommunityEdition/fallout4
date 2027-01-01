@@ -4,22 +4,6 @@
 #include "BSSpinLock.h"
 #include <string.h>
 
-// @f4 0x142355770
-// Scaleform::Alg::Random::Generator::Generator   sf_random.cpp:73
-namespace f4m_142355780 {
-uint64_t Scaleform_Timer_GetTicksMs();
-uint64_t Random_Generator_SeedRandom(uint64_t, uint32_t);
-
-uint64_t Random_Generator_ctor(uint64_t arg1)
-{
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0x587c4;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 7;
-    const uint64_t callResult1 = Scaleform_Timer_GetTicksMs();
-    Random_Generator_SeedRandom(arg1, static_cast<uint32_t>(callResult1));
-    return arg1;
-}
-}   // namespace f4m_142355780
-
 // @f4 0x1423557a0
 // Scaleform::Alg::Random::Generator::GetUnitFloat   sf_random.cpp:125
 namespace f4m_1423557b0 {
@@ -178,18 +162,6 @@ void CMWCRandom::Seed(uint32_t seed)
     index = 7;
 }
 }   // namespace f4m_142355930
-
-// @f4 0x142355a30
-// Scaleform::Alg::Random::SeedRandom   sf_random.cpp:30
-namespace f4m_142355a40 {
-extern unsigned char Generator_1_f[];
-void Random_Generator_SeedRandom(void*, int);
-
-void Alg_Random_SeedRandom(int apArg1)
-{
-    Random_Generator_SeedRandom(Generator_1_f, apArg1);
-}
-}   // namespace f4m_142355a40
 
 // @f4 0x142b31700
 // Scaleform::Alg::`dynamic initializer for 'Generator_1''   sf_random.cpp:22

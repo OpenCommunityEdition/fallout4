@@ -2,11 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpHingeLimitsData;
 
-#include "havok/source/physics/constraint/data/hingelimits/hkphingelimitsdata.h"
-#ifdef BETAVERSION
 #include <xmmintrin.h>
-#endif
+#include "havok/physics/constraint/data/hingelimits/hkphingelimitsdata.h"
+#include "havok/source/physics/constraint/data/hingelimits/hkphingelimitsdata.h"
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

@@ -4,17 +4,6 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x141a97730
-// hkxIndexBuffer::staticClass   hkxindexbufferreflection.cpp:83
-namespace f4m_141a97740 {
-extern unsigned char hkxIndexBufferClass_f[];
-
-void* hkxIndexBuffer_staticClass()
-{
-    return hkxIndexBufferClass_f;
-}
-}   // namespace f4m_141a97740
-
 // @f4 0x141a97740
 // finishLoadedObjecthkxIndexBuffer   hkxindexbufferreflection.cpp:90
 namespace f4m_141a97750 {

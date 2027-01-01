@@ -5,39 +5,6 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x141897ac0
-// BSSpeedSampleStateData::BSSpeedSampleStateData   bsspeedsampledata.cpp:14
-namespace f4m_141897ad0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x7];
-    unsigned int m18; // +0x18
-    int m1c; // +0x1c
-    unsigned int m20; // +0x20
-    int m24; // +0x24
-    unsigned int m28; // +0x28
-};
-
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void* BSSpeedSampleStateData_ctor(Object* apArg1)
-{
-    BSTArrayHeapAllocator_ctor(apArg1);
-    BSTArrayBase_ctor(&apArg1->m10);
-    apArg1->m18 = 0xffffffff;
-    apArg1->m1c = 0x7f7fffff;
-    apArg1->m20 = 0xff7fffff;
-    apArg1->m24 = 0x7f7fffff;
-    apArg1->m28 = 0xff7fffff;
-    return apArg1;
-}
-}   // namespace f4m_141897ad0
-
 // @f4 0x141897b10
 // BSSpeedSampleStateData::LoadBinary   bsspeedsampledata.cpp:61
 namespace f4m_141897b20 {

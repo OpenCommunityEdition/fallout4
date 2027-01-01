@@ -6,33 +6,6 @@
 #include <Windows.h>
 #include <windows.h>
 
-// @f4 0x142016280
-// hkaPredictiveCompressedAnimation::TrackCompressionParams::TrackCompressionParams   hkapredictivecompressedanimation.cpp:25
-namespace f4m_142016290 {
-struct FloatData_142016290
-{
-    float f00;                               
-    float f04;                               
-    float f08;                               
-    float f0c;                               
-    uint64_t f10;                            
-    float f18;                               
-    float f1c;                               
-};
-
-FloatData_142016290* hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor(FloatData_142016290* data)
-{
-    data->f00 = 0.0001f;
-    data->f04 = 0.0001f;
-    data->f08 = 0.0001f;
-    data->f0c = 0.0001f;
-    *reinterpret_cast<uint64_t*>(&data->f10) = 0x38d1b717;
-    data->f18 = 0.0001f;
-    data->f1c = 0.0001f;
-    return data;
-}
-}   // namespace f4m_142016290
-
 // @f4 0x1420162c0
 // hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams   hkapredictivecompressedanimation.cpp:29
 namespace f4m_1420162d0 {
@@ -84,49 +57,6 @@ hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams() {
     m_parameterPalette.pushBack(TrackCompressionParams());
 }
 }   // namespace f4m_1420162d0
-
-// @f4 0x142016980
-// hkaPredictiveCompressedAnimation::sampleIndividualTransformTracks   hkapredictivecompressedanimation.cpp:1023
-namespace f4m_142016990 {
-// Empty stub: returns immediately without touching any state.
-void hkaPredictiveCompressedAnimation_sampleIndividualTransformTracks() {
-}
-}   // namespace f4m_142016990
-
-// @f4 0x142016990
-// hkaPredictiveCompressedAnimation::sampleIndividualFloatTracks   hkapredictivecompressedanimation.cpp:1019
-namespace f4m_1420169a0 {
-// Empty stub: returns immediately without touching any state.
-void hkaPredictiveCompressedAnimation_sampleIndividualFloatTracks() {
-}
-}   // namespace f4m_1420169a0
-
-// @f4 0x1420169a0
-// hkaPredictiveCompressedAnimation::getNumOriginalFrames   hkapredictivecompressedanimation.cpp:1027
-namespace f4m_1420169b0 {
-// hkaPredictiveCompressedAnimation::getNumOriginalFrames - returns the number
-// of original frames stored in m_numFrames at offset 0xa4.
-// src: PC_PDB_2019 0x1420169b0
-struct hkaPredictiveCompressedAnimation {
-    char m_padding[0xa4];
-    int m_numFrames;
-};
-
-int hkaPredictiveCompressedAnimation_getNumOriginalFrames(const hkaPredictiveCompressedAnimation* anim)
-{
-    return anim->m_numFrames;
-}
-}   // namespace f4m_1420169b0
-
-// @f4 0x1420169b0
-// hkaPredictiveCompressedAnimation::getNumDataChunks   hkapredictivecompressedanimation.cpp:849
-namespace f4m_1420169c0 {
-// Fixed result: always reports four.
-int hkaPredictiveCompressedAnimation_getNumDataChunks()
-{
-    return 4;
-}
-}   // namespace f4m_1420169c0
 
 // @f4 0x1420169c0
 // hkaPredictiveCompressedAnimation::getDataChunks   hkapredictivecompressedanimation.cpp:863
@@ -279,52 +209,6 @@ int hkaPredictiveCompressedAnimation::getMaxDecompressionTempBytes() const
     return static_cast<int>(tempBytes + 2 * boneCount * sizeof(hkQsTransform));
 }
 }   // namespace f4m_142016ab0
-
-// @f4 0x142016b00
-// hkaPredictiveCompressedAnimation::requiresSkeleton   hkapredictivecompressedanimation.cpp:1051
-namespace f4m_142016b10 {
-// Constant affirmative answer for the interior-cell world location query.
-bool hkaPredictiveCompressedAnimation_requiresSkeleton()
-{
-    return true;
-}
-}   // namespace f4m_142016b10
-
-// @f4 0x142016b10
-// hkaPredictiveCompressedAnimation::getSkeleton   hkapredictivecompressedanimation.cpp:1056
-namespace f4m_142016b20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
-};
-
-
-void* hkaPredictiveCompressedAnimation_getSkeleton(Object* apArg1)
-{
-    return apArg1->mb0;
-}
-}   // namespace f4m_142016b20
-
-// @f4 0x142016b20
-// hkaPredictiveCompressedAnimation::setSkeleton   hkapredictivecompressedanimation.cpp:1061
-namespace f4m_142016b30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
-};
-
-
-void hkaPredictiveCompressedAnimation_setSkeleton(Object* apArg1, void* apArg2)
-{
-    apArg1->mb0 = apArg2;
-}
-}   // namespace f4m_142016b30
 
 // @f4 0x142016b30
 // hkaPredictiveCompressedAnimation::recoverChunkData   hkapredictivecompressedanimation.cpp:854

@@ -89,41 +89,6 @@ NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace f4m_141bd40b0
 
-// @f4 0x141bd42e0
-// NiParticleMeshes::UpdateDownwardPass   niparticlemeshes.cpp:68
-namespace f4m_141bd42f0 {
-extern "C" void BSGeometry_UpdateDownwardPass(void* rcx, void* rdx);
-
-struct TargetData {
-    uint8_t unk00[0x10];
-    uint8_t flag;
-};
-
-void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* rdx) {
-    uint32_t* field_170 = (uint32_t*)((uint8_t*)rcx + 0x170);
-    uint32_t val_rdx = *(uint32_t*)rdx;
-    *field_170 = val_rdx;
-
-    uint8_t* field_174 = (uint8_t*)((uint8_t*)rcx + 0x174);
-    TargetData* data_rdx = (TargetData*)rdx;
-    *field_174 = data_rdx->flag & 1;
-
-    BSGeometry_UpdateDownwardPass(rcx, rdx);
-}
-}   // namespace f4m_141bd42f0
-
-// @f4 0x141bd4320
-// NiParticleMeshes::UpdateRigidDownwardPass   niparticlemeshes.cpp:90
-namespace f4m_141bd4330 {
-void BSGeometry_UpdateRigidDownwardPass(void *object);
-
-void NiParticleMeshes_UpdateRigidDownwardPass(void *object, const uint32_t *source) {
-  uint32_t value = *source;
-  *reinterpret_cast<uint32_t *>(static_cast<char *>(object) + 0x170) = value;
-  BSGeometry_UpdateRigidDownwardPass(object);
-}
-}   // namespace f4m_141bd4330
-
 // @f4 0x141bd4340
 // NiParticleMeshes::UpdateWorldData   niparticlemeshes.cpp:41
 namespace f4m_141bd4350 {

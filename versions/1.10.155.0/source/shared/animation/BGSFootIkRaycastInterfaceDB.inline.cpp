@@ -11,35 +11,53 @@ class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) hkVector4f;
 #endif
 
+#include <xmmintrin.h>
+#include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bssystem/bstsmartpointer.h"
 #include "havok/behavior/behavior/modifier/footik/bsifootikraycastinterfacedb.h"
 #include "havok/source/animation/animation/ik/footplacement/hkafootplacementiksolver.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbspatialqueryinterface.h"
+#include "shared/animation/animationsystemutils_visitor.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.local.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "bshavok/bhkworld.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template unsigned int BSCRC32::CRC<hkbCharacter const *>(hkbCharacter const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<hkbCharacter const *>(hkbCharacter const *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, hkbCharacter const *const &, BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
+template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<ExtractFootIKGraphVarFunctor>>(AnimationSystemUtils::VisithkbGraphFunctor<ExtractFootIKGraphVarFunctor> &);
+template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<QueryFootIKGraphVarFunctor>>(AnimationSystemUtils::VisithkbGraphFunctor<QueryFootIKGraphVarFunctor> &);
+template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<RegisterFootIKDataFunctor>>(AnimationSystemUtils::VisithkbGraphFunctor<RegisterFootIKDataFunctor> &);
+template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<ReleaseFootIKDataFunctor>>(AnimationSystemUtils::VisithkbGraphFunctor<ReleaseFootIKDataFunctor> &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>(BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, hkbCharacter const *const &, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (hkbCharacter const *const &, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> const &)>(void (&)(hkbCharacter const *const &, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, hkbCharacter const *const &, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> const &, BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
@@ -62,6 +80,10 @@ template BSTSingletonSDMBase<BSTSDMTraits<BGSFootIkRaycastInterfaceDB, BSTSingle
 template BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>::BSTSingletonSDMOpStaticBuffer();
 template BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>::BSTTuple(BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> const &);
 template BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>::BSTTuple();
+template AnimationSystemUtils::VisithkbGraphFunctor<ExtractFootIKGraphVarFunctor>::VisithkbGraphFunctor(ExtractFootIKGraphVarFunctor &);
+template AnimationSystemUtils::VisithkbGraphFunctor<QueryFootIKGraphVarFunctor>::VisithkbGraphFunctor(QueryFootIKGraphVarFunctor &);
+template AnimationSystemUtils::VisithkbGraphFunctor<RegisterFootIKDataFunctor>::VisithkbGraphFunctor(RegisterFootIKDataFunctor &);
+template AnimationSystemUtils::VisithkbGraphFunctor<ReleaseFootIKDataFunctor>::VisithkbGraphFunctor(ReleaseFootIKDataFunctor &);
 template BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> *);
 template BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<CachedRaycastData>::~BSTArrayConstIterator();
@@ -85,6 +107,10 @@ template CachedRaycastData & BSTArray<CachedRaycastData, BSTArrayHeapAllocator>:
 template CachedRaycastData const & BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template CachedRaycastData & BSTArrayIterator<CachedRaycastData>::operator*() const;
 template BSTArrayIterator<CachedRaycastData> & BSTArrayIterator<CachedRaycastData>::operator++();
+template BSContainer::ForEachResult AnimationSystemUtils::VisithkbGraphFunctor<ExtractFootIKGraphVarFunctor>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> &);
+template BSContainer::ForEachResult AnimationSystemUtils::VisithkbGraphFunctor<QueryFootIKGraphVarFunctor>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> &);
+template BSContainer::ForEachResult AnimationSystemUtils::VisithkbGraphFunctor<RegisterFootIKDataFunctor>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> &);
+template BSContainer::ForEachResult AnimationSystemUtils::VisithkbGraphFunctor<ReleaseFootIKDataFunctor>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbCharacter const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(hkbCharacter const *const &, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> const &) const;
 template BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::Clear(bool);
@@ -129,8 +155,3 @@ template void BSTScatterTableDefaultKVStorage<hkbCharacter const *, BSTTuple<BSP
 template void BSTScatterTableEntry<hkbCharacter const *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int> const &);
 template BSTArrayIterator<CachedRaycastData> BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<CachedRaycastData> BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::end();
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

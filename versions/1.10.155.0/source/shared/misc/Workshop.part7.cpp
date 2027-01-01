@@ -120,17 +120,6 @@ void BSFixedString_dtor(void *object);
 void GatherPowered_122_destroy_outputIsUndetermined() { BSFixedString_dtor(&DAT_1458e0ab8); }
 }   // namespace f4m_142b60260
 
-// @f4 0x142b60260
-// ``anonymous namespace'::IsValidSnapPoint'::`2'::`dynamic atexit destructor for 'parentNameStr''
-namespace f4m_142b60270 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char parentNameStr_f;
-void BSFixedString_dtor(void *object);
-
-void IsValidSnapPoint_2_destroy_parentNameStr() { BSFixedString_dtor(&parentNameStr_f); }
-}   // namespace f4m_142b60270
-
 // @f4 0x142b60270
 // ``anonymous namespace'::ForEachConnectPoint<<lambda_09033b360aa59d8c0bfd0730523e16da> >'::`20'::`dynamic atexit destructor for 'parentNameStr''
 namespace f4m_142b60280 {
@@ -153,17 +142,6 @@ void BSFixedString_dtor(void *object);
 void ForEachConnectPoint_20_destroy_parentNameStr_2() { BSFixedString_dtor(&DAT_1458e0b00); }
 }   // namespace f4m_142b60290
 
-// @f4 0x142b60290
-// ``anonymous namespace'::ForEachConnectPoint<<lambda_4b299c8a200705ad441c2845ed38a042> >'::`20'::`dynamic atexit destructor for 'parentNameStr''
-namespace f4m_142b602a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e0b10;
-void BSFixedString_dtor(void *object);
-
-void ForEachConnectPoint_20_destroy_parentNameStr_3() { BSFixedString_dtor(&DAT_1458e0b10); }
-}   // namespace f4m_142b602a0
-
 // @f4 0x142b602a0
 // ``anonymous namespace'::ForEachConnectPoint<<lambda_5a6045c16f6fe1a592ed05ef81bcbebb> >'::`20'::`dynamic atexit destructor for 'parentNameStr''
 namespace f4m_142b602b0 {
@@ -174,28 +152,6 @@ void BSFixedString_dtor(void *object);
 
 void ForEachConnectPoint_20_destroy_parentNameStr_4() { BSFixedString_dtor(&DAT_1458e0b30); }
 }   // namespace f4m_142b602b0
-
-// @f4 0x142b602b0
-// ``anonymous namespace'::ForEachConnectPoint<<lambda_711f7a2c204187dfe096886a41265be1> >'::`20'::`dynamic atexit destructor for 'parentNameStr''
-namespace f4m_142b602c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e0b40;
-void BSFixedString_dtor(void *object);
-
-void ForEachConnectPoint_20_destroy_parentNameStr_5() { BSFixedString_dtor(&DAT_1458e0b40); }
-}   // namespace f4m_142b602c0
-
-// @f4 0x142b602c0
-// ``anonymous namespace'::ForEachConnectPoint<<lambda_7cb1745168a5ef10ad8964deffaf0890> >'::`20'::`dynamic atexit destructor for 'parentNameStr''
-namespace f4m_142b602d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e0b20;
-void BSFixedString_dtor(void *object);
-
-void ForEachConnectPoint_20_destroy_parentNameStr_6() { BSFixedString_dtor(&DAT_1458e0b20); }
-}   // namespace f4m_142b602d0
 
 // @f4 0x142b602d0
 // ``anonymous namespace'::ForEachConnectPoint<<lambda_9dace97028ed6782c305bf9b35cffcb0> >'::`20'::`dynamic atexit destructor for 'parentNameStr''

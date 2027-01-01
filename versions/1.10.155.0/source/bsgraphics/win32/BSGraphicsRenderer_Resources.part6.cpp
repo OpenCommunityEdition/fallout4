@@ -25,14 +25,3 @@ bool DirectX_IsSRGB(int32_t kind)
     }
 }
 }   // namespace f4m_141d37ee0
-
-// @f4 0x141d37f50
-// BSGraphics::State::QImmediateTextureLoads   bsgraphicsstate.h:152
-namespace f4m_141d37f60 {
-// movzx eax, byte ptr [rcx + 0x3b1]. // src: reasoned name
-
-unsigned char BSGraphics_State_QImmediateTextureLoads(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x3b1);
-}
-}   // namespace f4m_141d37f60

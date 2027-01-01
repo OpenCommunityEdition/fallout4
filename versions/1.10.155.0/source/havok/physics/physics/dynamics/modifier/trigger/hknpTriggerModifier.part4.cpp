@@ -5,27 +5,6 @@
 #include <emmintrin.h>
 #include <cstddef>
 
-// @f4 0x14177e8d0
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_14177e8e0 {
-// Quad of four floats the engine's math helpers work on.
-typedef __m128 hkQuad;
-
-namespace hkMath
-{
-hkQuad hkMath_quadFabs(const hkQuad& q);
-}
-
-// src: PC_PDB_2019 0x14177e8e0
-hkQuad hkMath::hkMath_quadFabs(const hkQuad& q)
-{
-    __m128i i = _mm_castps_si128(q);
-    i = _mm_slli_epi32(i, 1);
-    i = _mm_srli_epi32(i, 1);
-    return _mm_castsi128_ps(i);
-}
-}   // namespace f4m_14177e8e0
-
 // @f4 0x14177e8f0
 // hknpTriggerModifier::manifoldCreatedCallback   hknptriggermodifier.cpp:24
 namespace f4m_14177e900 {
@@ -471,25 +450,3 @@ void hknpTriggerModifier::manifoldDestroyedCallback(const hknpSimulationThreadCo
     cache->m_solverFlags &= ~(hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED | hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING);
 }
 }   // namespace f4m_14177ec00
-
-// @f4 0x14177ec90
-// hknpTriggerModifier::postContactJacobianSetup   hknptriggermodifier.cpp:191
-namespace f4m_14177eca0 {
-extern uint64_t hknpContactJacobianUtil_accessPointEffectiveMass(uint32_t, uint64_t, uint32_t);
-
-void hknpTriggerModifier_postContactJacobianSetup(uint64_t argument1,int64_t argument2,uint64_t argument3,uint64_t argument4,uint64_t argument5,uint64_t argument6,int * argument7,uint64_t argument8)
-{
-  uint32_t *value1;
-  int value2;
-
-  value2 = 0;
-  if (0 < *argument7) {
-    do {
-      value1 = (uint32_t *)hknpContactJacobianUtil_accessPointEffectiveMass((uint32_t)(*(uint32_t *)(argument2 + 0x40)), (uint64_t)(argument8), (uint32_t)(value2));
-      value2 = value2 + 1;
-      *value1 = 0x3f800000;
-    } while (value2 < *argument7);
-  }
-  return;
-}
-}   // namespace f4m_14177eca0

@@ -944,18 +944,6 @@ void BSSystemMonitorMessagePageFault::DoEndianConvert()
 }
 }   // namespace f4m_14292b620
 
-// @f4 0x14292b7c0
-// `anonymous namespace'::Swap   bssystemmonitormessage.cpp:21
-namespace f4m_14292b7d0 {
-// Swaps two bytes.
-void Swap_f(uint8_t* a, uint8_t* b)
-{
-    uint8_t t = *a;
-    *a = *b;
-    *b = t;
-}
-}   // namespace f4m_14292b7d0
-
 // @f4 0x14292b7e0
 // `anonymous namespace'::Swap32   bssystemmonitormessage.cpp:32
 namespace f4m_14292b7f0 {

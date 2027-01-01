@@ -4,10 +4,15 @@
 #include <functional>
 #include <xmemory0>
 #include <xtr1common>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsstring.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #endif
 
@@ -31,8 +36,10 @@ template void BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::Init();
 template unsigned __int64 BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template char const * BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::QString() const;
 template int BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
+template bool BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
 template void BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
+template int BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
 template bool std::_Func_class<bool, BSFixedString const &, BSFixedStringCS &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<bool, BSFixedString const &, BSFixedStringCS &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<bool, BSFixedString const &, BSFixedStringCS &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<bool, BSFixedString const &, BSFixedStringCS &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();

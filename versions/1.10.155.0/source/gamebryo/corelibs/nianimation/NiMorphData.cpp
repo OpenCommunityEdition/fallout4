@@ -1,9 +1,24 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nimorphdata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+NiMorphData::MorphTarget::MorphTarget() : m_aTargetVerts(0), m_fLegacyWeight(0.0f) {
+    m_spLegacyInterpolator = 0;
+}
+
+void NiMorphData::MorphTarget::ReplaceTargetVerts(NiPoint3 *aTargetVerts) {
+    NiPoint3 *old = m_aTargetVerts;
+    MemoryManager::Instance().Deallocate(old);
+    m_aTargetVerts = aTargetVerts;
+}
 
 const BSFixedString &NiMorphData::MorphTarget::GetName() {
     return m_kName;
@@ -11,6 +26,12 @@ const BSFixedString &NiMorphData::MorphTarget::GetName() {
 
 void NiMorphData::MorphTarget::SetName(const BSFixedString &kName) {
     m_kName = kName;
+}
+
+void NiMorphData::MorphTarget::SaveBinary(NiStream &kStream, unsigned int uiNumVerts) {
+    kStream.SaveFixedString(m_kName);
+    if (uiNumVerts)
+        NiStreamSaveBinary(kStream, m_aTargetVerts, static_cast<unsigned __int64>(uiNumVerts));
 }
 
 void NiMorphData::MorphTarget::RegisterStreamables(NiStream &kStream) {
@@ -37,13 +58,25 @@ void NiMorphData::MorphTarget::SetLegacyInterpolator(NiInterpolator *pkInterp) {
     m_spLegacyInterpolator = pkInterp;
 }
 
+NiMorphData::NiMorphData() {
+    m_uiNumTargets = 0;
+    m_uiNumVertsPerTarget = 0;
+    m_aMorphTargets = 0;
+    m_bRelativeTargets = false;
+}
+
 namespace CreateNS_NiMorphData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiMorphData::CreateObject();
 }
 
 }  // namespace CreateNS_NiMorphData
+
+NiObject *NiMorphData::CreateObject() {
+    AutoMemContext tempMemContext5(MC_GB_ANIMATION, false, __FILE__, __LINE__);
+    return new NiMorphData;
+}
 
 void NiMorphData::LinkObject(NiStream &stream) {
     NiObject::LinkObject(stream);

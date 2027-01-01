@@ -32,7 +32,7 @@ void BGSKeywordForm::RemoveKeyword(BGSKeyword *apKeyword) {
     }
 }
 
-BGSKeywordForm * BGSKeywordForm::GetFormAsKeywordForm(TESForm *apForm) {
+BGSKeywordForm *BGSKeywordForm::GetFormAsKeywordForm(TESForm *apForm) {
     return const_cast<BGSKeywordForm *>(GetFormAsKeywordFormConst(apForm));
 }
 

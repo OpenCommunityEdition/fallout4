@@ -1,11 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDMeterBase.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstoptional.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 
 template std::default_delete<BSGFxShaderFXTarget> && std::forward<std::default_delete<BSGFxShaderFXTarget>>(std::default_delete<BSGFxShaderFXTarget> &);

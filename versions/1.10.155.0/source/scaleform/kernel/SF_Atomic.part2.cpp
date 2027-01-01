@@ -47,26 +47,3 @@ void* Scaleform_Lock_ctor(void* criticalSection, unsigned long spinCount)
     return criticalSection;
 }
 }   // namespace f4m_14211e2e0
-
-// @f4 0x14211e350
-// Scaleform::Lock::~Lock   sf_atomic.cpp:72
-namespace f4m_14211e360 {
-namespace Scaleform
-{
-    // src: PC_PDB_2019 0x14211e360
-    class Lock
-    {
-    public:
-        ~Lock();
-
-    private:
-        CRITICAL_SECTION cs;
-    };
-
-    // src: PC_PDB_2019 0x14211e360
-    Lock::~Lock()
-    {
-        DeleteCriticalSection(&cs);
-    }
-}
-}   // namespace f4m_14211e360

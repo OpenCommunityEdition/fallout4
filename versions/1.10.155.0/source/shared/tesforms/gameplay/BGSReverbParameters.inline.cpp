@@ -7,6 +7,7 @@
 #include "shared/tesforms/gameplay/bgsreverbparameters.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #ifdef BETAVERSION
+#include "bscore/bsstringutilities.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #endif
@@ -25,6 +26,7 @@ template OBJECT_TYPE ConcreteObjectFormFactory<BGSReverbParameters, 138, 102, 8>
 #ifdef BETAVERSION
 template unsigned int BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::Add<char *>(char *);
 template void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::ConstructItems<char *>(unsigned int, unsigned int, char *);
+template void BSStringUtilities::Split<BSFixedStringCS, BSTArrayHeapAllocator>(char const *, char const *, BSTArray<BSFixedStringCS, BSTArrayHeapAllocator> &, bool);
 template BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::~BSTArray();
 template unsigned int BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::Add(BSFixedStringCS &&);

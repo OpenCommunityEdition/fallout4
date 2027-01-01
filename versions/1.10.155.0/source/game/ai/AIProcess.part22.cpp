@@ -5677,47 +5677,6 @@ extern "C" int lambda_0eda5ac6_op_call(void* self, Cls_140e31e70* arg)
 }
 }   // namespace f4m_140e31e70
 
-// @f4 0x140e31f50
-// <lambda_50ecf55356c2e6426d1a4fc555408bfe>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e31f60 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_50ecf553_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e31f60
-
-// @f4 0x140e320d0
-// <lambda_633057867549006d7d75ec5fbbb22ca7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e320e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_63305786_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140e320e0
-
-// @f4 0x140e320f0
-// <lambda_633057867549006d7d75ec5fbbb22ca7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e32100 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_63305786(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140e32100
-
 // @f4 0x140e32250
 // <lambda_207bcdb486faa7dbf76e5393ec3bcc08>::operator()   tesobjectrefr.h:1015
 namespace f4m_140e32260 {
@@ -5939,38 +5898,6 @@ int BSTArray_ForEach(EntryArray_140e32970* self, void** context)
 }
 }   // namespace f4m_140e32970
 
-// @f4 0x140e32a00
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_3296a5ad4ba228bc72a986a86bc87596> >   bstarray.h:712
-namespace f4m_140e32a10 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_2(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140e32a10
-
 // @f4 0x140e32a80
 // BSTArray<BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<<lambda_643ddb6fe58234b93605e161defd9e4b> >   bstarray.h:700
 namespace f4m_140e32a90 {
@@ -6137,42 +6064,6 @@ int StackArray_140e32d20::BSTArray_ForEach_6(VisitState_140e32d20* visitor)
 }
 }   // namespace f4m_140e32d20
 
-// @f4 0x140e32db0
-// BGSInventoryList::ForEach<`anonymous namespace'::EvaluateInventoryFunctor>   bgsinventorylist.h:147
-namespace f4m_140e32dc0 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock140e32dc0 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock140e32dc0* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock140e32dc0* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard140e32dc0 {
-    explicit ReadLockGuard140e32dc0(ReadWriteLock140e32dc0* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard140e32dc0() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock140e32dc0* lock;
-};
-
-struct Collection140e32dc0 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock140e32dc0 lock;  // 78
-
-    void BGSInventoryList_ForEach_3(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach_6(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach_6 on the items under the read lock.
-void Collection140e32dc0::BGSInventoryList_ForEach_3(void* argument)
-{
-    ReadLockGuard140e32dc0 guard(&lock);
-    BSTArray_ForEach_6(items, argument);
-}
-}   // namespace f4m_140e32dc0
-
 // @f4 0x140e32e00
 // BGSEquipSlot::ForEachBaseSlot<<lambda_53d7a0a1fd8b49870dc0766381895211>,<lambda_0abed2774635d7eefb6804d0d777bef2> >   bgsequipslot.h:126
 namespace f4m_140e32e10 {
@@ -6316,166 +6207,6 @@ uint32_t TESContainer::TESContainer_ForEachContainerObject(const ContainerVisito
 }
 }   // namespace f4m_140e32ee0
 
-// @f4 0x140e32fa0
-// TESContainer::ForEachContainerObject<<lambda_d139ecb72b1447dc518c60580302c69a> >   tescontainer.h:183
-namespace f4m_140e32fb0 {
-struct Inner {
-    uint8_t field_00[0x20];
-    uint32_t limit;
-};
-
-struct Target {
-    void* field_00;
-    Inner* inner;
-};
-
-struct Record {
-    uint32_t count;
-    uint32_t field_04;
-    void* source;
-};
-
-struct RecordList {
-    uint64_t field_00;
-    Record** data;
-    uint32_t size;
-};
-
-struct Holder {
-    Target* target;
-    void* owner;
-};
-
-uint32_t BuildMultiTargetObjectListFunctor_op_call(void* owner, Target* target);
-
-// Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
-{
-    uint32_t result = 1;
-    if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
-        result = BuildMultiTargetObjectListFunctor_op_call(holder->owner, holder->target);
-    }
-    return result;
-}
-// Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_2(RecordList* list, Holder* holder)
-{
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
-        if (result != 1)
-            index = list->size;
-    }
-    return result;
-}
-}   // namespace f4m_140e32fb0
-
-// @f4 0x140e33030
-// TESContainer::ForEachContainerObject<<lambda_f96015946e0dd7991d09fa2a37e264de> >   tescontainer.h:183
-namespace f4m_140e33040 {
-struct Inner {
-    uint8_t field_00[0x20];
-    uint32_t limit;
-};
-
-struct Target {
-    void* field_00;
-    Inner* inner;
-};
-
-struct Record {
-    uint32_t count;
-    uint32_t field_04;
-    void* source;
-};
-
-struct RecordList {
-    uint64_t field_00;
-    Record** data;
-    uint32_t size;
-};
-
-struct Holder {
-    Target* target;
-    void* owner;
-};
-
-uint32_t AIProcessPriv_AddIfHelper_op_call(void* owner, Target* target);
-
-// Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
-{
-    uint32_t result = 1;
-    if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
-        result = AIProcessPriv_AddIfHelper_op_call(holder->owner, holder->target);
-    }
-    return result;
-}
-// Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_3(RecordList* list, Holder* holder)
-{
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
-        if (result != 1)
-            index = list->size;
-    }
-    return result;
-}
-}   // namespace f4m_140e33040
-
-// @f4 0x140e335e0
-// EvaluateForAcquire_Results::EvaluateForAcquire_Results   aiprocesspriv.h:95
-namespace f4m_140e335f0 {
-struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned int u38;
-	char pad3c[0x4];
-	Member40_Object k40;
-};
-
-void BSTArrayBase_ctor(void*);
-
-Object* EvaluateForAcquire_Results_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	BSTArrayBase_ctor(&apThis->k40);
-	return apThis;
-}
-}   // namespace f4m_140e335f0
-
 // @f4 0x140e33620
 // `anonymous namespace'::EvaluateGenericLocation_Results::EvaluateGenericLocation_Results   aiprocess.cpp:751
 namespace f4m_140e33630 {
@@ -6515,22 +6246,6 @@ Object* EvaluateGenericLocation_Results_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_140e33630
-
-// @f4 0x140e337f0
-// EvaluateForAcquire_Results::~EvaluateForAcquire_Results
-namespace f4m_140e33800 {
-extern "C" {
-    void BSTArray_Clear(void* self, uint8_t param);
-    void BSTArrayBase_dtor(void* self);
-}
-
-void EvaluateForAcquire_Results_dtor(void* self) {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint8_t* rbx = p + 0x28;
-    BSTArray_Clear(rbx, 1);
-    BSTArrayBase_dtor(rbx + 0x18);
-}
-}   // namespace f4m_140e33800
 
 // @f4 0x140e33820
 // `anonymous namespace'::EvaluateGenericLocation_Results::~EvaluateGenericLocation_Results
@@ -6681,51 +6396,6 @@ uint32_t AIProcessPriv_AddIfHelper_op_call(Helper_140e33960* self, Item_140e3396
 }   // namespace f4m_140e33960
 #pragma pop_macro("MemoryManager_140e33960")
 
-// @f4 0x140e33cc0
-// `anonymous namespace'::EvaluateInventoryFunctor::operator()   aiprocess.cpp:767
-namespace f4m_140e33cd0 {
-extern "C" bool BGSInventoryItem_IsEquipped(void* self, uint32_t value);
-extern "C" void TESPackage_FormMatchesPackageObjectType(void* self, uint32_t value);
-
-struct FUN_140e33cd0_Struct {
-    uint64_t* unk00;
-    uint8_t unk08;
-};
-
-extern "C" bool EvaluateInventoryFunctor_op_call(FUN_140e33cd0_Struct* self, void* param)
-{
-    if (!BGSInventoryItem_IsEquipped(param, 0)) {
-        uint64_t* p = self->unk00;
-        uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 8);
-        if (value != 0) {
-            TESPackage_FormMatchesPackageObjectType(*reinterpret_cast<void**>(param), value);
-        }
-    }
-    return self->unk08 == 0;
-}
-}   // namespace f4m_140e33cd0
-
-// @f4 0x140e33d10
-// `anonymous namespace'::SearchEquippedItemsFunctor::operator()   aiprocess.cpp:2471
-namespace f4m_140e33d20 {
-// An entry with an id and an optional text.  src: reasoned name
-struct Entry {
-    void* id;     // +0x00
-    char pad08[8];
-    void* text;   // +0x10
-};
-
-// Compares two texts.  src: reasoned name
-extern "C" bool BGSEquipSlot_CheckForSlotConflict(void* left, void* right);
-
-// Reports whether two entries identify the same thing.  src: reasoned name
-bool SearchEquippedItemsFunctor_op_call(void* unused, Entry* left, Entry* right)
-{
-    return left->id == right->id &&
-           (right->text == NULL || BGSEquipSlot_CheckForSlotConflict(left->text, right->text) != 0);
-}
-}   // namespace f4m_140e33d20
-
 // @f4 0x140e33dc0
 // BGSVisitProceduresInitActorAnimPose::`scalar deleting destructor'
 namespace f4m_140e33dd0 {
@@ -6762,48 +6432,6 @@ void* BGSVisitProceduresInitActorAnimPose::ScalarDeletingDestructor(unsigned int
     return this;
 }
 }   // namespace f4m_140e33dd0
-
-// @f4 0x140e33f00
-// BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_140e33f10 {
-struct RefCountedData {
-    long refCount;
-};
-
-struct SharedPointer {
-    SharedPointer(const SharedPointer& other) : object(other.object) {
-        if (other.object)
-            _InterlockedIncrement(&other.object->refCount);
-    }
-
-    RefCountedData* object;
-};
-
-struct ScrapEntry {
-    uint32_t id;
-    void* ptr;
-    uint32_t valueA;
-    uint32_t valueB;
-    SharedPointer shared;
-    uint32_t valueC;
-    uint8_t flagA;
-    uint8_t flagB;
-};
-
-struct ScrapEntryArray : BSScrapArrayAllocator {
-    BSTArrayBase base;
-};
-
-// Appends a copy of the entry and returns its index, or -1 when the array cannot grow.
-uint32_t BSTArray_Add_3(ScrapEntryArray* self, const ScrapEntry* entry) {
-    uint32_t currentCapacity = self->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
-    uint32_t index = self->base.AddUninitialized(functor, currentCapacity, sizeof(ScrapEntry));
-    if (index != 0xFFFFFFFF)
-        new (&static_cast<ScrapEntry*>(self->data)[index]) ScrapEntry(*entry);
-    return index;
-}
-}   // namespace f4m_140e33f10
 
 // @f4 0x140e34600
 // BSSimpleList<ObjectstoAcquire *>::Remove   bssimplelist.inl:125
@@ -6894,19 +6522,6 @@ void InitIdentityMatrix_142aa7d10()
 }
 }   // namespace f4m_142aa7d10
 
-// @f4 0x142aa7d80
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142aa7d90 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142aa7d90
-
 // @f4 0x142aa7d90
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142aa7da0 {
@@ -6932,73 +6547,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142aa7db0
-
-// @f4 0x142aa7e00
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aa7e10 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa7e10
-
-// @f4 0x142aa7e40
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aa7e50 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa7e50
-
-// @f4 0x142aa7ea0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aa7eb0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ac7434;
-extern float DAT_145ac7438;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ac7434 = fBS2HkScaleSC_f;
-	DAT_145ac7438 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aa7eb0
-
-// @f4 0x142aa7ed0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aa7ee0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ac7424;
-extern float DAT_145ac7428;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ac7424 = fHk2BSScaleSC;
-	DAT_145ac7428 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa7ee0
-
-// @f4 0x142bdf430
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bdf440 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bdf440
 
 // @f4 0x142bdf440
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -4,36 +4,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x140029fb0
-// BGSSceneFillerData::LoadGame   bgsscenefiller.cpp:48
-namespace f4m_140029fb0 {
-struct ActorRecordFields {
-    uint32_t actorHandle;
-    float angle;
-    uint8_t flags;
-};
-
-bool BGSLoadGameBuffer_LoadFormID(void* reader, uint32_t* actorHandle);
-void AITimeStamp_LoadGame(float* angle, void* reader);
-void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t size, uint32_t elementSize);
-
-// src: REASONED reads an actor handle, an angle and a trailing byte.
-void ReadActorRecordFields(ActorRecordFields* record, void* reader) {
-    BGSLoadGameBuffer_LoadFormID(reader, &record->actorHandle);
-    AITimeStamp_LoadGame(&record->angle, reader);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->flags, 1, 1);
-}
-}   // namespace f4m_140029fb0
-
-// @f4 0x14002a000
-// BGSSceneFillerSingleton::RegisterSceneFiller   bgsscenefiller.cpp:65
-namespace f4m_14002a000 {
-// Does nothing (an empty override or callback).
-void BGSSceneFillerSingleton_RegisterSceneFiller()
-{
-}
-}   // namespace f4m_14002a000
-
 // @f4 0x14002a010
 // BGSSceneFillerSingleton::UnRegisterSceneFiller   bgsscenefiller.cpp:88
 namespace f4m_14002a010 {
@@ -254,53 +224,6 @@ extern "C" void BGSSceneFillerSingleton_Revert(void* self)
 }
 }   // namespace f4m_14002a350
 
-// @f4 0x14002a390
-// <lambda_5b6b5f4818eed01a46822133d910f8fb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14002a390 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_5b6b5f48_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14002a390
-
-// @f4 0x14002a4a0
-// <lambda_98a9c93ddb01847b03419205f7f18879>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14002a4a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_98a9c93d_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14002a4a0
-
-// @f4 0x14002a4c0
-// <lambda_98a9c93ddb01847b03419205f7f18879>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14002a4c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_98a9c93d(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14002a4c0
-
 // @f4 0x14002a5c0
 // Find<BGSSceneFillerData,BGSSceneFillerData::MatchFunctor,BSTArrayHeapAllocator,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >   bstarrayalg.h:197
 namespace f4m_14002a5c0 {
@@ -409,86 +332,3 @@ template unsigned int RemoveAllEqual<BGSSceneFillerData, BGSSceneFillerData::Mat
     BSPointerHandle<Actor> >(BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>&, const BSPointerHandle<Actor>&,
     const BGSSceneFillerData::MatchFunctor&);
 }   // namespace f4m_14002a610
-
-// @f4 0x14002a8d0
-// Actor::GetWasInFrustum   actor.h:755
-namespace f4m_14002a8d0 {
-struct Obj {
-    char m_pad_0x0[0x2d0];
-    unsigned m_value;
-};
-
-unsigned Actor_GetWasInFrustum(Obj* self) { return (self->m_value >> 21) & 1; }
-}   // namespace f4m_14002a8d0
-
-// @f4 0x1429a20f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429a2100 {
-void destroy_MaxKeyValue_3();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_3()
-{
-    return atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429a2100
-
-// @f4 0x1429a2150
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a2160 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a2160
-
-// @f4 0x1429a21d0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a21e0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458cec04;
-extern "C" float DAT_1458cec08;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458cec04 = v;
-    DAT_1458cec08 = v;
-}
-}   // namespace f4m_1429a21e0
-
-// @f4 0x1429a2200
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a2210 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458cebf4;
-extern "C" float DAT_1458cebf8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458cebf4 = v;
-    DAT_1458cebf8 = v;
-}
-}   // namespace f4m_1429a2210
-
-// @f4 0x142b524c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b524d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b524d0

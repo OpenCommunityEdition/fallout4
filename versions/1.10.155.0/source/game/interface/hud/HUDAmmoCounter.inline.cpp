@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDAmmoCounter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -10,13 +12,19 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
 #include "shared/misc/enums.h"
 #ifdef BETAVERSION
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmenu/uidebug.h"
+#include "bspathfinding/movementdefines.h"
 #endif
 
 template void BSTArray<BSTEventSink<HUDExplosiveAmmoCounterData> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDExplosiveAmmoCounterData> *const &>(unsigned int, unsigned int, BSTEventSink<HUDExplosiveAmmoCounterData> *const &);

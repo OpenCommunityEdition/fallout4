@@ -20,12 +20,6 @@
 "?hkErrStream_dtor@f4m_141a61310@@YAXPEAX@Z": "??1hkErrStream@@UEAA@XZ",
 "?hkError_messageError@f4m_141a61310@@YAHIPEAXPEBDH@Z": "?messageError@hkError@@SAHHPEBD0H@Z",
 "?hkOstream_op_shift_left@f4m_141a61310@@YAXPEAXPEBD@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
-"?hkaAnimation_getDataChunks@f4m_141a61310@@YAXXZ": "?getDataChunks@hkaAnimation@@UEBAXIMPEAUDataChunk@1@H@Z",
-"?hkaAnimation_getMaxDecompressionTempBytes@Obj_141a61390@f4m_141a61390@@QEAAHXZ": "?getMaxDecompressionTempBytes@hkaAnimation@@UEBAHXZ",
-"?hkaAnimation_getMaxSizeOfCombinedDataChunks@f4m_141a61380@@YAHXZ": "?getMaxSizeOfCombinedDataChunks@hkaAnimation@@UEBAHXZ",
-"?hkaAnimation_getNumDataChunks@Obj_141a61300@f4m_141a61300@@QEAAHXZ": "?getNumDataChunks@hkaAnimation@@UEBAHIM@Z",
-"?hkaAnimation_getSkeleton@Obj_141a61660@f4m_141a61660@@QEAAPEAXXZ": "?getSkeleton@hkaAnimation@@UEBAPEBVhkaSkeleton@@XZ",
-"?hkaAnimation_requiresSkeleton@f4m_141a61650@@YA_NXZ": "?requiresSkeleton@hkaAnimation@@UEBA_NXZ",
-"?hkaAnimation_setSkeleton@Obj_141a61670@f4m_141a61670@@QEAAXXZ": "?setSkeleton@hkaAnimation@@UEAAXPEBVhkaSkeleton@@@Z"
+"?hkaAnimation_getDataChunks@f4m_141a61310@@YAXXZ": "?getDataChunks@hkaAnimation@@UEBAXIMPEAUDataChunk@1@H@Z"
 }
 }

@@ -3,7 +3,6 @@
 "?generateNumbers@hkMT19937RandomGenerator@f4m_141fd4d30@@IEAAXXZ": "?generateNumbers@hkMT19937RandomGenerator@@IEAAXXZ",
 "?generateNumbers@hkMT19937RandomGenerator@f4m_141fd4db0@@IEAAXXZ": "?generateNumbers@hkMT19937RandomGenerator@@IEAAXXZ",
 "?getRand@hkMT19937RandomGenerator@f4m_141fd4d30@@QEAAIXZ": "?getRand@hkMT19937RandomGenerator@@QEAAIXZ",
-"?hkMT19937RandomGenerator_ctor@f4m_141fd4c20@@YAPEAUObject@1@PEAU21@@Z": "??0hkMT19937RandomGenerator@@QEAA@XZ",
 "?hkMT19937RandomGenerator_dtor@f4m_141fd4c40@@YAX_J@Z": "??1hkMT19937RandomGenerator@@QEAA@XZ",
 "?hkMemoryRouter_s_memoryRouter@f4m_141fd4c40@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141fd4c90@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

@@ -14,13 +14,17 @@ class __declspec(dllexport) hknpHeightFieldShape;
 class __declspec(dllexport) hknpMaterial;
 class __declspec(dllexport) hkHalf;
 class __declspec(dllexport) NiCollisionObject;
+class __declspec(dllexport) NiAVObject;
 struct __declspec(dllexport) hkContainerHeapAllocator;
 class __declspec(dllexport) hknpBody;
 class __declspec(dllexport) hkVector4f;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
@@ -57,6 +61,7 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 
+int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add<bhkNPCollisionObject *>(bhkNPCollisionObject *);
 template unsigned int BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::Add<hkRefPtr<hknpShape>>(hkRefPtr<hknpShape>);
 template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::ConstructItems<bhkNPCollisionObject *>(unsigned int, unsigned int, bhkNPCollisionObject *);
@@ -212,7 +217,6 @@ template hknpShape * hkRefPtr<hknpShape>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>::valueUnchecked() const;
 
 #ifdef BETAVERSION
-int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template void hkRefPtr<hknpShape const>::operator delete(void *, void *);
 template int hkArrayBase<hknpBodyCinfo>::getSize() const;
 #endif

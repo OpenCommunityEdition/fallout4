@@ -1,9 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkInspectProcess.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkInspectProcess;
+class __declspec(dllexport) hkVisualDebugger;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
@@ -13,6 +16,13 @@ class __declspec(dllexport) hkInspectProcess;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void hkArrayUtil::construct<hkInspectProcess::ObjectPair>(hkInspectProcess::ObjectPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkInspectProcess::ObjectPair>(hkInspectProcess::ObjectPair *, int, hkTrait::TraitBool<0>);
@@ -32,4 +42,5 @@ template void hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::c
 template hkInspectProcess::ObjectPair & hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkInspectProcess::ObjectPair>::getCapacity() const;
 template int hkArrayBase<hkInspectProcess::ObjectPair>::getSize() const;
+template struct Emit<const hkArray<hkVisualDebuggerTrackedObject, hkContainerHeapAllocator> & (hkVisualDebugger::*)() const, &hkVisualDebugger::getTrackedObjects>;
 template void hkArrayBase<hkInspectProcess::ObjectPair>::removeAt(int);

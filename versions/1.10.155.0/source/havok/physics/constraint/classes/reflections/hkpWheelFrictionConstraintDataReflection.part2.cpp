@@ -1,39 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141df3340
-// hkpWheelFrictionConstraintData::Runtime::staticClass   hkpwheelfrictionconstraintdatareflection.cpp:59
-namespace f4m_141df3350 {
-extern unsigned char hkpWheelFrictionConstraintDataRuntimeClass_f[];
-
-void* hkpWheelFrictionConstraintData_Runtime_staticClass()
-{
-    return hkpWheelFrictionConstraintDataRuntimeClass_f;
-}
-}   // namespace f4m_141df3350
-
-// @f4 0x141df3350
-// hkpWheelFrictionConstraintData::Atoms::staticClass   hkpwheelfrictionconstraintdatareflection.cpp:105
-namespace f4m_141df3360 {
-extern unsigned char hkpWheelFrictionConstraintDataAtomsClass_f[];
-
-void* hkpWheelFrictionConstraintData_Atoms_staticClass()
-{
-    return hkpWheelFrictionConstraintDataAtomsClass_f;
-}
-}   // namespace f4m_141df3360
-
-// @f4 0x141df3360
-// hkpWheelFrictionConstraintData::staticClass   hkpwheelfrictionconstraintdatareflection.cpp:159
-namespace f4m_141df3370 {
-extern unsigned char hkpWheelFrictionConstraintDataClass_f[];
-
-void* hkpWheelFrictionConstraintData_staticClass()
-{
-    return hkpWheelFrictionConstraintDataClass_f;
-}
-}   // namespace f4m_141df3370
-
 // @f4 0x141df3370
 // cleanupLoadedObjecthkpWheelFrictionConstraintDataRuntime   hkpwheelfrictionconstraintdatareflection.cpp:66
 namespace f4m_141df3380 {

@@ -21,7 +21,6 @@
 "?DAT_142e9e2a8@f4m_141ecf220@@3PAEA": "??_7hkbDetectCloseToGroundModifier@@6B@",
 "?DAT_142e9e380@f4m_141ecf350@@3EA": "??_C@_0DO@HDBGAHCD@You?5must?5specify?5a?5valid?5bone?5in@",
 "?DAT_142e9e3c0@f4m_141ecf350@@3EA": "??_C@_0FH@OJKGCPKB@You?5cannot?5specify?5both?5a?5ragdol@",
-"?activate@hkbDetectCloseToGroundModifier@f4m_141ecf290@@UEAAXAEBVhkbContext@2@@Z": "?activate@hkbDetectCloseToGroundModifier@@UEAAXAEBVhkbContext@@@Z",
 "?enqueue@?$hkQueue@VhkbEvent@f4m_141ecf2a0@@@f4m_141ecf2a0@@QEAAXAEBVhkbEvent@2@@Z": "?enqueue@?$hkQueue@VhkbEvent@@@@QEAAXAEBVhkbEvent@@@Z",
 "?getNodeTemplate@hkbBehaviorGraph@f4m_141ecf2a0@@QEBAPEAVhkbNode@2@PEBV32@@Z": "?getNodeTemplate@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEBV2@@Z",
 "?getPhysicsInterface@hkbContext@f4m_141ecf460@@QEBAPEAVhkbPhysicsInterface@2@XZ": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ",

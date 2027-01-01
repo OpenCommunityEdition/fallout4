@@ -4,17 +4,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a4f0
-// hkbBehaviorGraphStringData::staticClass   hkbbehaviorgraphstringdatareflection.cpp:65
-namespace f4m_141a6a500 {
-extern unsigned char hkbBehaviorGraphStringDataClass_f[];
-
-void* hkbBehaviorGraphStringData_staticClass()
-{
-    return hkbBehaviorGraphStringDataClass_f;
-}
-}   // namespace f4m_141a6a500
-
 // @f4 0x141a6a500
 // finishLoadedObjecthkbBehaviorGraphStringData   hkbbehaviorgraphstringdatareflection.cpp:72
 namespace f4m_141a6a510 {

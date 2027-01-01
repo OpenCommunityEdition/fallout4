@@ -1,9 +1,17 @@
+#include "bscore/bssemaphore.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsthread.h"
+#include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
 #include "bssystem/bsjobs.local.h"
 
-namespace BSJobs { bool GetCPUInfo(BSJobs::cpuInfo_t & cpuInfo); }
+namespace BSJobs { bool GetCPUInfo(BSJobs::cpuInfo_t &cpuInfo); }
+namespace BSJobs { extern void (*pInitCallback)(const BSThread *, unsigned int); }
+namespace BSJobs { extern void (*pThreadEntryCallback)(const BSThread *); }
+namespace BSJobs { extern BSJobs::ThreadProperties DefaultThreadPropertiesA[32]; }
+extern bool bPrioritize;
 
 namespace BSJobs {
 
@@ -11,28 +19,30 @@ unsigned int CountSetBits(unsigned __int64 bitMask) {
     unsigned int bitSetCount = 0;
     unsigned __int64 bitTest = 0x8000000000000000;
     for (int i = 0; i < 64; ++i) {
-        bitSetCount += (bitMask &bitTest) != 0;
+        bitSetCount += (bitMask & bitTest) != 0;
         bitTest >>= 1;
     }
     return bitSetCount;
 }
 
 void GetCPUCount(int &arLogicalNum, int &arCoreNum, int &arPackageNum) {
-    BSJobs::cpuInfo_t cpuInfo;
-    BSJobs::GetCPUInfo(cpuInfo);
+    cpuInfo_t cpuInfo;
+    GetCPUInfo(cpuInfo);
     arCoreNum = cpuInfo.processorCoreCount;
     arLogicalNum = cpuInfo.logicalProcessorCount;
-    int iValue = cpuInfo.processorPackageCount;
-    arPackageNum = iValue;
+    arPackageNum = cpuInfo.processorPackageCount;
 }
 
-ThreadJobListState::ThreadJobListState(bool abSingleThreaded) : pJobList(0), Version(-1), SignalIndex(0), LastJobIndex(0), NextJobIndex(0), bSingleThreaded(abSingleThreaded), Priority(0) {}
+ThreadJobListState::ThreadJobListState(bool abSingleThreaded) : pJobList(0), Version(-1), SignalIndex(0), LastJobIndex(0), NextJobIndex(0),
+                                       bSingleThreaded(abSingleThreaded), Priority(0) {}
 
-ThreadJobListState::ThreadJobListState(int aVersion, bool abSingleThreaded) : pJobList(0), Version(aVersion), SignalIndex(0), LastJobIndex(0), NextJobIndex(0), bSingleThreaded(abSingleThreaded), Priority(0) {}
+ThreadJobListState::ThreadJobListState(int aVersion, bool abSingleThreaded) : pJobList(0), Version(aVersion), SignalIndex(0),
+                                       LastJobIndex(0), NextJobIndex(0), bSingleThreaded(abSingleThreaded), Priority(0) {}
 
 SubmitJobDesc::SubmitJobDesc() : pJobList(0), JobIndexStart(0), SignalIndexStart(0), Version(-1) {}
 
-SubmitJobDesc::SubmitJobDesc(JobListLocal *apJobList, unsigned int aJobIndexStart, unsigned int aSignalIndexStart, int aVersion) : pJobList(apJobList), JobIndexStart(aJobIndexStart), SignalIndexStart(aSignalIndexStart), Version(aVersion) {}
+SubmitJobDesc::SubmitJobDesc(JobListLocal *apJobList, unsigned int aJobIndexStart, unsigned int aSignalIndexStart, int aVersion) :
+                             pJobList(apJobList), JobIndexStart(aJobIndexStart), SignalIndexStart(aSignalIndexStart), Version(aVersion) {}
 
 unsigned int JobListLocal::QNumUsedThreads() const {
     return UsedThreads;
@@ -93,13 +103,13 @@ void JobListLocal::SetConcurrencyParameters(unsigned char aPriority, unsigned in
 
 }  // namespace BSJobs
 
-void BSJobs::JobListLocal::Nop(void *__formal) {
+void BSJobs::JobListLocal::Nop(void *) {
 }
 
 namespace BSJobs {
 
 bool JobListLocal::IsFlagSet(unsigned int aFlags) const {
-    return (Flags &aFlags) != 0;
+    return (Flags & aFlags) != 0;
 }
 
 unsigned int JobListLocal::GetFlag(unsigned int aFlags) const {
@@ -157,7 +167,45 @@ bool JobListLocal::QTerminatorAdded() const {
     return ((Flags >> 3) & 1) != 0;
 }
 
+void SetPrioritize(bool abTF) {
+    bPrioritize = abTF;
+}
+
+void SetCallback(void (*aFunc)(const BSThread *, unsigned int)) {
+    pInitCallback = aFunc;
+}
+
+void SetThreadEntryCallback(void (*aFunc)(const BSThread *)) {
+    pThreadEntryCallback = aFunc;
+}
+
+unsigned __int64 JobThread::SubmitRingBuffer::RingIndex(unsigned __int64 aValue) {
+    return static_cast<unsigned char>(aValue);
+}
+
 JobThread::SubmitRingBuffer::~SubmitRingBuffer() {}
+
+}  // namespace BSJobs
+
+void BSJobs::JobThread::Start(BSThread::StackSize aeStackSize, int aiCore, int aiPriority, unsigned int aThreadNum) {
+    char threadNameA[32];
+    ThreadNum = aThreadNum;
+    BSsprintf(&threadNameA[0], 32, "JobThread%u", aThreadNum);
+    void (*fn)(const BSThread *, unsigned int) = BSJobs::pInitCallback;
+    if (fn)
+        fn(this, aThreadNum);
+    if (aThreadNum >= 6) {
+        pRingBuffer = &SecondaryRingBuffer;
+        pSemaphore = &SecondaryNewWorkSema;
+    } else {
+        pRingBuffer = &PrimaryRingBuffer;
+        pSemaphore = &PrimaryNewWorkSema;
+    }
+    Initialize(aeStackSize, &threadNameA[0]);
+    SetThreadPriority(aiPriority);
+}
+
+namespace BSJobs {
 
 void JobThread::SetShutDown() {
     bShutDown = true;
@@ -175,6 +223,18 @@ void JobThread::StopThread() {
     if (!bShutDown)
         bShutDown = true;
 }
+
+}  // namespace BSJobs
+
+void BSJobs::JobThread::InitThreads(BSJobs::ThreadProperties *apThreadProperties, unsigned int auiNumProperties, unsigned int auiThreads) {
+    uiNumJobThreads = auiThreads;
+    for (unsigned int i = 0; i < uiNumJobThreads; ++i) {
+        BSJobs::ThreadProperties *src = i < auiNumProperties ? &apThreadProperties[i] : &BSJobs::DefaultThreadPropertiesA[i];
+        ThreadA[i].Start(src->eStackSize, src->uiAffinity, src->iPriority, i);
+    }
+}
+
+namespace BSJobs {
 
 const JobThread *JobThread::QJobThread(unsigned int auiIndex) {
     return &ThreadA[auiIndex];
@@ -252,6 +312,15 @@ void JobThread::Deactivate(unsigned int aState) {
 
 }  // namespace BSJobs
 
+BSJobs::JobList::~JobList() {
+    BSJobs::JobListLocal::Free(this);
+    BSJobs::JobListLocal *node = pJob;
+    if (node) {
+        node->~JobListLocal();
+        MemoryManager::Instance().Deallocate(node);
+    }
+}
+
 void BSJobs::JobList::InsertSyncPoint(BSJobs::SyncType aeSyncType) {
     pJob->InsertSyncPoint(aeSyncType);
 }
@@ -267,7 +336,7 @@ void BSJobs::JobList::Reset() {
 }
 
 bool BSJobs::JobList::TryWait() {
-    BSJobs::JobListLocal * state = pJob;
+    BSJobs::JobListLocal *state = pJob;
     if (state)
         return state->TryWait();
     return true;
@@ -280,7 +349,7 @@ void BSJobs::JobList::Submit(BSJobs::JobList *apWaitForJobList, bool abSingleThr
 namespace BSJobs {
 
 void ShutdownSystem() {
-    BSJobs::JobThread::ShutDown();
+    JobThread::ShutDown();
 }
 
 }  // namespace BSJobs

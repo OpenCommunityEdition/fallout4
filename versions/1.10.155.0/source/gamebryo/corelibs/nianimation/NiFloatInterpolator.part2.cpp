@@ -219,33 +219,6 @@ bool NiFloatInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float
 }
 }   // namespace f4m_141c1df80
 
-// @f4 0x141c1e120
-// NiFloatInterpolator::GetChannelPosed   nifloatinterpolator.cpp:103
-namespace f4m_141c1e130 {
-class ScaleHolder {
-public:
-    bool IsScaleSet();
-
-    uint8_t pad0[0x18];
-    float scale;
-    uint8_t pad1c[0x4];
-    void* owner;
-};
-
-bool ScaleHolder::IsScaleSet()
-{
-    if (owner != nullptr)
-    {
-        return false;
-    }
-    if (-3.402823466e+38f == scale)
-    {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141c1e130
-
 // @f4 0x141c1e150
 // NiFloatInterpolator::Collapse   nifloatinterpolator.cpp:113
 namespace f4m_141c1e160 {

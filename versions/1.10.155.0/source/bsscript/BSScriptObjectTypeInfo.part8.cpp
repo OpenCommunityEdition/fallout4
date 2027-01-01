@@ -84,24 +84,6 @@ void BSScript_ObjectTypeInfo_dtor(Object* apThis)
 }
 }   // namespace f4m_1426f3140
 
-// @f4 0x1426f31b0
-// BSScript::ObjectTypeInfo::GetRawType   bsscriptobjecttypeinfo.cpp:166
-namespace f4m_1426f31c0 {
-namespace BSScript {
-class ObjectTypeInfo;
-class TypeInfo {
-public:
-    enum class RawType : uint32_t { kObject = 1, kStruct = 7 };
-};
-
-// src: RTTI and the modding community script type interface.
-TypeInfo::RawType GetRawType(const ObjectTypeInfo*)
-{
-    return TypeInfo::RawType::kObject;
-}
-}
-}   // namespace f4m_1426f31c0
-
 // @f4 0x1426f31c0
 // BSScript::ObjectTypeInfo::HasUserFlag   bsscriptobjecttypeinfo.cpp:881
 namespace f4m_1426f31d0 {
@@ -632,19 +614,6 @@ bool BSScript_ObjectTypeInfo_VariableHasUserFlag(Container_1426f36e0* container,
     return (mask & result) != 0;
 }
 }   // namespace f4m_1426f36e0
-
-// @f4 0x1426f3780
-// BSScript::ObjectTypeInfo::GetVariableInitialValue   bsscriptobjecttypeinfo.cpp:1026
-namespace f4m_1426f3790 {
-uint32_t BSScript_ObjectTypeInfo_GetVariableIndex(void* object, void* key);
-void BSScript_ObjectTypeInfo_GetVariableInitialValue(void* object, uint32_t index, void* value, bool flag);
-
-// Looks up the key's index (BSScript_ObjectTypeInfo_GetVariableIndex) and runs BSScript_ObjectTypeInfo_GetVariableInitialValue with it.
-void BSScript_ObjectTypeInfo_GetVariableInitialValue_2(void* object, void* key, void* value, bool flag)
-{
-    BSScript_ObjectTypeInfo_GetVariableInitialValue(object, BSScript_ObjectTypeInfo_GetVariableIndex(object, key), value, flag);
-}
-}   // namespace f4m_1426f3790
 
 // @f4 0x1426f37d0
 // BSScript::ObjectTypeInfo::GetVariableInitialValue   bsscriptobjecttypeinfo.cpp:1036
@@ -1883,35 +1852,6 @@ void ObjectTypeInfo::GetVariableNameArray(BSScrapArray<BSFixedString>& arOut) co
 }
 }   // namespace f4m_1426f43a0
 
-// @f4 0x1426f4580
-// BSScript::ObjectTypeInfo::GetNameForVariable   bsscriptobjecttypeinfo.cpp:1330
-namespace f4m_1426f4590 {
-uint64_t BSScript_ObjectTypeInfo_GetVariableFromIndex(uint64_t, uint32_t);
-uint64_t BSFixedString_op_assign(uint64_t, uint64_t);
-
-bool BSScript_ObjectTypeInfo_GetNameForVariable(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint64_t callResult161 = BSScript_ObjectTypeInfo_GetVariableFromIndex(arg1, static_cast<uint32_t>(arg3));
-    if (!(callResult161 == 0)) {
-        BSFixedString_op_assign(arg2, callResult161);
-    }
-    return callResult161 != 0;
-}
-}   // namespace f4m_1426f4590
-
-// @f4 0x1426f48b0
-// BSScript::ObjectTypeInfo::MergePropertyGroups   bsscriptobjecttypeinfo.cpp:1366
-namespace f4m_1426f48c0 {
-void BSTArray_Clear(void*, unsigned char, int);
-void BSScript_ObjectTypeInfo_MergePropertyGroupsImpl(void*, void*, int);
-
-void BSScript_ObjectTypeInfo_MergePropertyGroups(void* apArg1, void* apArg2, int apArg3)
-{
-    BSTArray_Clear(apArg2, 1, apArg3);
-    BSScript_ObjectTypeInfo_MergePropertyGroupsImpl(apArg1, apArg2, apArg3);
-}
-}   // namespace f4m_1426f48c0
-
 // @f4 0x1426f4940
 // BSScript::ObjectTypeInfo::PropertyGroupHasUserFlag   bsscriptobjecttypeinfo.cpp:1390
 namespace f4m_1426f4950 {
@@ -2950,148 +2890,6 @@ int32_t ObjectTypeInfo::BSScript_ObjectTypeInfo_ForEachVariable_2(MemberArrayBui
 }
 }   // namespace f4m_1426f8d20
 
-// @f4 0x1426f8e20
-// BSScript::ObjectTypeInfo::ForEachVariable<BSScript::`anonymous namespace'::MemberHashBuilderFunctor>   bsscriptobjecttypeinfo.h:546
-namespace f4m_1426f8e30 {
-namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
-}
-
-namespace BSStringPool { class Entry; }
-class BSTSmartPointerIntrusiveRefCount;
-template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    T* pPtr;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
-
-class BSBitReader {
-public:
-    BSBitReader(uint64_t* apPtr) : pPtr(apPtr), uiBitOffset(0) {}
-
-    uint64_t Read(uint64_t auiBits)
-    {
-        uint64_t uiEnd = uiBitOffset + auiBits;
-        uint64_t uiValue = *pPtr >> uiBitOffset;
-        if (uiEnd > 64)
-            uiValue += pPtr[1] << (64 - uiBitOffset);
-        uiBitOffset = uiEnd & 63;
-        pPtr += uiEnd >> 6;
-        return uiValue & ((uint64_t(1) << auiBits) - 1);
-    }
-
-private:
-    uint64_t* pPtr;
-    uint64_t uiBitOffset;
-};
-
-namespace BSScript {
-class PropertyGroupInfo;
-class IComplexType;
-
-class TypeInfo {
-    IComplexType* pComplexType;
-};
-
-class IComplexType {
-public:
-    virtual ~IComplexType();
-    unsigned int uiRefCount;
-};
-
-namespace {
-struct MemberHashBuilderFunctor;
-}
-
-class ObjectTypeInfo : public IComplexType {
-public:
-    enum ParentTraversalOrder { kParentsFirst, kNoParents, kParentsLast };
-
-    template <class F>
-    BSContainer::ForEachResult ForEachVariable(F& arFunctor, ParentTraversalOrder aeTraverseParents) const;
-
-private:
-    struct VariableInfo {
-        BSFixedString sName;
-        TypeInfo kType;
-        bool bConst;    // name is a guess: passed straight to the functor
-    };
-
-    struct NamedStateInfo {
-        BSFixedString sName;
-        unsigned int uiFunctionCount : 9;
-        unsigned int uiFunctionOffset : 23;
-    };
-
-    BSFixedString sName;
-    BSTSmartPointer<ObjectTypeInfo> pParentTypeInfo;
-    BSFixedString sDocString;
-    BSTArray<BSTSmartPointer<PropertyGroupInfo> > kPropertyGroups;
-    unsigned int eLinkedValid : 2;
-    unsigned int bConst : 1;
-    unsigned int uiUserFlagCount : 5;
-    unsigned int uiVariableCount : 10;
-    unsigned int uiVariableUserFlagCount : 6;
-    unsigned int uiInitialValueCount : 10;
-    unsigned int uiPropertyCount : 10;
-    unsigned int uiStaticFunctionCount : 9;
-    unsigned int uiEmptyStateMemberFunctionCount : 11;
-    unsigned int uiNamedStateCount : 7;
-    void* pData;
-};
-
-}
-
-// BSScript::`anonymous namespace'::MemberHashBuilderFunctor::operator()
-BSContainer::ForEachResult BSScript_MemberHashBuilderFunctor_op_call(BSScript::MemberHashBuilderFunctor& arFunctor, const BSFixedString& asName,
-    const BSScript::TypeInfo& aType, uint32_t auiUserFlags, bool abConst);
-
-namespace BSScript {
-// src: PC_PDB_2019 0x1426f8e30
-template <class F>
-BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
-    F& arFunctor, ParentTraversalOrder aeTraverseParents) const
-{
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentsFirst && pParentTypeInfo.pPtr)
-            result = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsFirst);
-
-        const size_t flagOffset = sizeof(void*) * uiUserFlagCount + sizeof(VariableInfo) * uiVariableCount
-            + 24 * size_t(uiInitialValueCount) + 72 * size_t(uiPropertyCount)
-            + sizeof(void*) * uiStaticFunctionCount + sizeof(void*) * uiEmptyStateMemberFunctionCount
-            + sizeof(NamedStateInfo) * uiNamedStateCount;
-        BSBitReader kReader(reinterpret_cast<uint64_t*>(static_cast<char*>(pData) + flagOffset));
-        const VariableInfo* var = reinterpret_cast<const VariableInfo*>(
-            static_cast<const char*>(pData) + sizeof(void*) * uiUserFlagCount);
-        const VariableInfo* end = var + uiVariableCount;
-        for (; var != end && result == BSContainer::kContinue; ++var) {
-            uint32_t uiUserFlags = 0;
-            if (uiVariableUserFlagCount > 0) {
-                if (uiVariableUserFlagCount < 32) {
-                    const uint64_t uiBits = uiVariableUserFlagCount;
-                    uiUserFlags = (uint32_t)kReader.Read(uiBits);
-                } else {
-                    uiUserFlags = (uint32_t)kReader.Read(32);
-                }
-            }
-            result = BSScript_MemberHashBuilderFunctor_op_call(arFunctor, var->sName, var->kType, uiUserFlags, var->bConst);
-        }
-
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo.pPtr && result == BSContainer::kContinue)
-            result = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsLast);
-    }
-    return result;
-}
-
-template BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
-    MemberHashBuilderFunctor&, ParentTraversalOrder) const;
-}
-}   // namespace f4m_1426f8e30
-
 // @f4 0x1426f9100
 // BSScript::ObjectTypeInfo::LinearSearch<BSScript::ObjectTypeInfo::UserFlagInfo>   bsscriptobjecttypeinfo.cpp:1479
 namespace f4m_1426f9110 {
@@ -3407,18 +3205,6 @@ void BSScript_MemberArrayBuilderFunctor_dtor(void* self)
 }
 }   // namespace f4m_1426fa190
 
-// @f4 0x1426fa6a0
-// BSScript::`anonymous namespace'::MemberArrayBuilderFunctor::operator()   bsscriptobjecttypeinfo.cpp:112
-namespace f4m_1426fa6b0 {
-void BSTArray_Add();
-
-int BSScript_MemberArrayBuilderFunctor_op_call()
-{
-    BSTArray_Add();
-    return 1;
-}
-}   // namespace f4m_1426fa6b0
-
 // @f4 0x1426fa6c0
 // BSScript::`anonymous namespace'::MemberHashBuilderFunctor::operator()   bsscriptobjecttypeinfo.cpp:74
 namespace f4m_1426fa6d0 {
@@ -3555,30 +3341,6 @@ void* ObjectTypeInfo_NamedStateInfo_scalar_deleting_destructor(void* apArg1, int
     return apArg1;
 }
 }   // namespace f4m_1426fa850
-
-// @f4 0x1426fa8a0
-// BSScript::ObjectTypeInfo::`scalar deleting destructor'
-namespace f4m_1426fa8b0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_ObjectTypeInfo_dtor(void*, int);
-
-void* BSScript_ObjectTypeInfo_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_ObjectTypeInfo_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1426fa8b0
 
 // @f4 0x1426fa900
 // BSScript::ObjectTypeInfo::PropertyInfo::`scalar deleting destructor'
@@ -3799,36 +3561,6 @@ bool SmartPtrArray::BSTArray_SetSize(uint32_t newSize) {
     return ok;
 }
 }   // namespace f4m_1426fc710
-
-// @f4 0x1426fc970
-// BSBitWriter::Write   bsbitstream.h:215
-namespace f4m_1426fc980 {
-// src: PC_PDB_2019 0x1426fc980
-
-class BSBitWriter {
-public:
-    uint64_t* m_buf;
-    uint64_t m_bitOffset;
-
-    void Write(uint64_t aBits, uint64_t aCount);
-};
-
-void BSBitWriter::Write(uint64_t aBits, uint64_t aCount) {
-    uint64_t offset = m_bitOffset;
-    uint64_t newOffset = offset + aCount;
-    uint64_t mask = (1ULL << aCount) - 1;
-    aBits &= mask;
-
-    *m_buf = (*m_buf & ~(mask << offset)) | (aBits << offset);
-    if (newOffset > 64) {
-        uint64_t rem = 64 - m_bitOffset;
-        m_buf[1] = (m_buf[1] & ~(mask >> rem)) | (aBits >> rem);
-    }
-
-    m_bitOffset = newOffset & 63;
-    m_buf += newOffset >> 6;
-}
-}   // namespace f4m_1426fc980
 
 // @f4 0x1426fca00
 // BSBitWriter::ZeroToAlignment   bsbitstream.h:278

@@ -71,34 +71,6 @@ NiBillboardNode* NiBillboardNode::NiBillboardNode_CreateClone(NiCloningProcess& 
 }
 }   // namespace f4m_141bb78a0
 
-// @f4 0x141bb7980
-// NiBillboardNode::CopyMembers   nibillboardnode.cpp:279
-namespace f4m_141bb7990 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x140];
-	unsigned short u140;
-};
-
-struct Arg1
-{
-	char pad00[0x140];
-	unsigned short u140;
-};
-
-void NiNode_CopyMembers();
-
-void NiBillboardNode_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiNode_CopyMembers();
-	unsigned short v0 = apThis->u140;
-	apArg1->u140 = (unsigned short)v0;
-}
-}   // namespace f4m_141bb7990
-
 // @f4 0x141bb79c0
 // NiBillboardNode::LoadBinary   nibillboardnode.cpp:291
 namespace f4m_141bb79d0 {

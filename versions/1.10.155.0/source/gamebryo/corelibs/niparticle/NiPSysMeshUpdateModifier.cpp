@@ -5,7 +5,7 @@
 
 namespace CreateNS_NiPSysMeshUpdateModifier {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysMeshUpdateModifier::CreateObject();
 }
 

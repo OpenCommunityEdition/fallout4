@@ -52,37 +52,6 @@ extern "C" void ResponseListWrapper_ClearResponseList(List_14061f100* self)
 }
 }   // namespace f4m_14061f100
 
-// @f4 0x14061f300
-// TESTopicInfo::TESTopicInfo   testopicinfo.cpp:576
-namespace f4m_14061f310 {
-struct Member38
-{
-	char data[0x10];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x30];
-	Member38 k38;
-	unsigned __int64 u48;
-};
-void TESForm_ctor(Object* apThis);
-extern void* DAT_142cbdc98[];
-void TESCondition_ctor(void* apThis);
-void TESTopicInfo_InitializeData(Object* apThis);
-
-Object* TESTopicInfo_ctor(Object* apThis)
-{
-	TESForm_ctor(apThis);
-	apThis->pVtable = DAT_142cbdc98;
-	TESCondition_ctor(&apThis->k38);
-	apThis->u48 = 0;
-	TESTopicInfo_InitializeData(apThis);
-	return apThis;
-}
-}   // namespace f4m_14061f310
-
 // @f4 0x14061f340
 // TESTopicInfo::~TESTopicInfo   testopicinfo.cpp:587
 namespace f4m_14061f350 {
@@ -1040,20 +1009,6 @@ void TESTopicInfo::ClearData() {
 }
 }   // namespace f4m_140620920
 
-// @f4 0x140620b80
-// TESTopicInfo::RemoveInfoFromTopic   testopicinfo.cpp:683
-namespace f4m_140620b90 {
-extern "C" void TESTopic_RemoveTopicInfo(void* rcx, void* rdx);
-
-extern "C" void TESTopicInfo_RemoveInfoFromTopic(void* rcx, void* rdx)
-{
-    if (rdx != nullptr)
-    {
-        TESTopic_RemoveTopicInfo(rdx, rcx);
-    }
-}
-}   // namespace f4m_140620b90
-
 // @f4 0x140620ba0
 // TESTopicInfo::SetAltered   testopicinfo.cpp:935
 namespace f4m_140620bb0 {
@@ -1163,22 +1118,6 @@ void TESTopicInfo_CreateGroupData(uint64_t arg1, ObservedLayout2* typed2, const 
 }
 }   // namespace f4m_140620cb0
 
-// @f4 0x140620d60
-// TESTopicInfo::GetFormDetailedString   testopicinfo.cpp:1100
-namespace f4m_140620d70 {
-// src: RTTI .?AVTESTopicInfo@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class TESTopicInfo {
-public:
-    virtual void TESTopicInfo_GetFormDetailedString();  // vtable slot 26
-};
-
-// Does nothing in this class.
-void TESTopicInfo::TESTopicInfo_GetFormDetailedString()
-{
-}
-}   // namespace f4m_140620d70
-
 // @f4 0x140620d70
 // TESTopicInfo::GetTopicType   testopicinfo.cpp:1150
 namespace f4m_140620d80 {
@@ -1212,26 +1151,6 @@ uint32_t FUN_140620d80_Object::TESTopicInfo_GetTopicType() const
     return 8;
 }
 }   // namespace f4m_140620d80
-
-// @f4 0x140620da0
-// TESTopicInfo::SetInfoIndex   testopicinfo.cpp:2009
-namespace f4m_140620db0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
-};
-
-void TESTopicInfo_SetInfoIndex(UnkObject* self, uint16_t value) {
-    self->unk40 = value;
-}
-}   // namespace f4m_140620db0
 
 // @f4 0x140620db0
 // TESTopicInfo::GetInfoDisplayText   testopicinfo.cpp:2019
@@ -1697,28 +1616,6 @@ void TESTopicInfo::ClearChildInfoSaidData() {
     }
 }
 }   // namespace f4m_140621210
-
-// @f4 0x1406213b0
-// TESTopicInfo::SetHasPlayerHeardAlready   testopicinfo.cpp:1955
-namespace f4m_1406213c0 {
-struct Cls_1406213c0 {
-    void* vtable;
-    uint8_t unk08[0x3C];
-    uint16_t flags44;
-};
-
-extern "C" void TESTopicInfo_SetHasPlayerHeardAlready(Cls_1406213c0* self, bool enable)
-{
-    void** vt = *reinterpret_cast<void***>(self);
-    if (enable) {
-        reinterpret_cast<void(__fastcall*)(Cls_1406213c0*, uint32_t)>(vt[0x68 / 8])(self, 0x40000000U);
-        self->flags44 |= 0x4000U;
-    } else {
-        reinterpret_cast<void(__fastcall*)(Cls_1406213c0*, uint32_t)>(vt[0x70 / 8])(self, 0x40000000U);
-        self->flags44 &= 0xBFFFU;
-    }
-}
-}   // namespace f4m_1406213c0
 
 // @f4 0x1406213f0
 // TESTopicInfo::GetParentInfoGroup   testopicinfo.cpp:122
@@ -5104,43 +5001,6 @@ bool TESTopicInfo::CheckCondition(bool& abDispositionFailure, TESObjectREFR* apA
 }
 }   // namespace f4m_140623150
 
-// @f4 0x140623650
-// TESTopicInfo::ResetSaidOnceFlags   testopicinfo.cpp:1998
-namespace f4m_140623660 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14(unsigned int);
-	char pad08[0x3b];
-	unsigned char u43;
-};
-
-
-
-void TESTopicInfo_ResetSaidOnceFlags(Object* apThis)
-{
-	apThis->u43 = 0;
-	apThis->V14(0x80000000);
-}
-}   // namespace f4m_140623660
-
 // @f4 0x140623950
 // TESTopicInfo::SaveGameStaticData   testopicinfo.cpp:1185
 namespace f4m_140623960 {
@@ -5778,51 +5638,6 @@ int ConfigureObject(ConfigOwner* self, ConfigArg* arg, void* value)
 }
 }   // namespace f4m_140623ef0
 
-// @f4 0x140623fe0
-// <lambda_ffc574ff1d714a038da7620627a01685>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140623ff0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ffc574ff_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140623ff0
-
-// @f4 0x1406240f0
-// <lambda_088e6daaf470c6cd64a817836609b9f6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140624100 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_088e6daa_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140624100
-
-// @f4 0x140624110
-// <lambda_088e6daaf470c6cd64a817836609b9f6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140624120 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_088e6daa(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140624120
-
 // @f4 0x140624c00
 // BSTScatterTableBase<BSTScatterTableTraits<TESTopicInfo const *,enum CHARISMA_CHALLENGE_SUCCESS,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESTopicInfo const *>,BSTScatterTableHea   bstscattertable.h:1505
 namespace f4m_140624c10 {
@@ -5960,29 +5775,6 @@ void ChallengeTable::BSTScatterTableBase_ForEachImpl<SaveChallenges>(SaveChallen
 }
 }   // namespace f4m_140624c10
 
-// @f4 0x140628340
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>   tesobjectrefr_events.h:92
-namespace f4m_140628350 {
-// The callback factory object starts with its dispatch table, then a fixed-size
-// name buffer, then a single owner link.
-struct TopicCallbackFactory {
-    void* dispatch;          // +0x00
-    char name[0x50];         // +0x08
-    void* owner;             // +0x58
-};
-
-extern "C" char DAT_142cbe128[];
-extern "C" void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void*);
-
-TopicCallbackFactory* REFREventCallbacks_ConcreteEventCallbackFactory_ctor(TopicCallbackFactory* self, const char* source) {
-    self->owner = 0;
-    self->dispatch = DAT_142cbe128;
-    strncpy_s((char*)self->name, sizeof(self->name), source, sizeof(self->name) - 1);
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
-    return self;
-}
-}   // namespace f4m_140628350
-
 // @f4 0x1406283e0
 // `anonymous namespace'::PAFinder::PAFinder   testopicinfo.cpp:2164
 namespace f4m_1406283f0 {
@@ -6081,21 +5873,6 @@ void BSScrapArray_dtor(void* self)
     BSTArrayBase_dtor(base + 0x18);
 }
 }   // namespace f4m_140628500
-
-// @f4 0x140629350
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::~ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>   tesobjectrefr_events.h:96
-namespace f4m_140629360 {
-extern void* DAT_142cbe128[];
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor(void** apThis)
-{
-	*apThis = DAT_142cbe128;
-	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
-	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
-}
-}   // namespace f4m_140629360
 
 // @f4 0x1406293c0
 // `anonymous namespace'::PAFinder::~PAFinder
@@ -6220,31 +5997,6 @@ void* TESResponse_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_140629b60
-
-// @f4 0x140629bb0
-// TESTopicInfo::`scalar deleting destructor'
-namespace f4m_140629bc0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESTopicInfo_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESTopicInfo_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESTopicInfo_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140629bc0
 
 // @f4 0x140629c10
 // `anonymous namespace'::TopicResultCallBack::`scalar deleting destructor'
@@ -6380,42 +6132,6 @@ Result1* ConcreteFormFactory_Create()
 }
 }   // namespace f4m_14062a400
 
-// @f4 0x14062b3d0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::GetCallbackType   tesobjectrefr_events.h:104
-namespace f4m_14062b3e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_14062b3e0
-
-// @f4 0x14062b820
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::GetNext   tesobjectrefr_events.h:108
-namespace f4m_14062b830 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext(UnkObject* self) {
-    return self->unk58;
-}
-}   // namespace f4m_14062b830
-
 // @f4 0x14062b850
 // `anonymous namespace'::TopicResultCallBack::GetType   testopicinfo.cpp:1811
 namespace f4m_14062b860 {
@@ -6427,45 +6143,6 @@ void* TopicResultCallBack_GetType()
     return &DAT_1459db518;
 }
 }   // namespace f4m_14062b860
-
-// @f4 0x14062ed50
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::SetNext   tesobjectrefr_events.h:115
-namespace f4m_14062ed60 {
-// Replaces the handler stored at +0x58, handing the previous one to the new handler first.
-
-struct Handler58_14062ed60
-{
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void TakeOver(Handler58_14062ed60* a_previous);
-};
-
-struct Owner58_14062ed60
-{
-	void*      field00;
-	void*      field08;
-	void*      field10;
-	void*      field18;
-	void*      field20;
-	void*      field28;
-	void*      field30;
-	void*      field38;
-	void*      field40;
-	void*      field48;
-	void*      field50;
-	Handler58_14062ed60* current;
-};
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(Owner58_14062ed60* a_this, Handler58_14062ed60* a_new)
-{
-	if (a_this->current) {
-		a_new->TakeOver(a_this->current);
-	}
-	a_this->current = a_new;
-}
-}   // namespace f4m_14062ed60
 
 // @f4 0x14062f5d0
 // `anonymous namespace'::PAFinder::VisitStringsImpl   testopicinfo.cpp:2184
@@ -6552,17 +6229,6 @@ void InitIdentityMatrix_1429d88a0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429d88a0
-
-// @f4 0x1429d8900
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d8910 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d8910
 
 // @f4 0x1429d8910
 // `dynamic initializer for '`anonymous namespace'::TopicResultCallBack::sCallbackTypeC''   testopicinfo.cpp:1816
@@ -6724,55 +6390,6 @@ void* init_InfoMapLock(void) {
 }
 }   // namespace f4m_1429d8a60
 
-// @f4 0x1429d8a60
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d8a70 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d8a70
-
-// @f4 0x1429d8a80
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d8a90 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d8a90
-
-// @f4 0x1429d8aa0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d8ab0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d8ab0
-
-// @f4 0x1429d8ac0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d8ad0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d8ad0
-
 // @f4 0x1429d8e40
 // `anonymous namespace'::`dynamic initializer for 'sTopicInfoCallbackFactory''   testopicinfo.cpp:1817
 namespace f4m_1429d8e50 {
@@ -6817,38 +6434,6 @@ void init_sTopicInfoFactory()
 }
 }   // namespace f4m_1429d8eb0
 
-// @f4 0x1429d8ed0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d8ee0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db594;
-extern float DAT_1459db598;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db594 = fBS2HkScaleSC_f;
-	DAT_1459db598 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d8ee0
-
-// @f4 0x1429d8f00
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d8f10 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db584;
-extern float DAT_1459db588;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db584 = fHk2BSScaleSC;
-	DAT_1459db588 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d8f10
-
 // @f4 0x142b6fc90
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b6fca0 {
@@ -6884,16 +6469,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b6fca0
-
-// @f4 0x142b6fd10
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6fd20 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b6fd20
 
 // @f4 0x142b6fd20
 // `dynamic atexit destructor for '`anonymous namespace'::TopicResultCallBack::sCallbackTypeC''

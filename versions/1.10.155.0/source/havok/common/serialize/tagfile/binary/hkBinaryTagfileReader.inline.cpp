@@ -7,32 +7,33 @@ class __declspec(dllexport) hkDataArray;
 class __declspec(dllexport) hkDataObject;
 class __declspec(dllexport) hkDataClass;
 
-#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
 #include "havok/common/serialize/tagfile/binary/hkbinarytagfilereader.h"
+#include "havok/common/serialize/tagfile/binary/hkbinarytagfilereader.local.h"
+#include "havok/common/serialize/typemanager/hktypemanager.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template void hkArrayUtil::construct<_hkDataObject_MemberHandle const *>(_hkDataObject_MemberHandle const **, int, hkTrait::TraitBool<1>);
-template void hkArrayUtil::construct<hkDataClass::Cinfo::Member>(hkDataClass::Cinfo::Member *, int, hkTrait::TraitBool<0>);
-template void hkArrayUtil::constructWithArray<char *>(char **, int, char *const *, hkTrait::TraitBool<1>);
-template void hkArrayUtil::constructWithCopy<hkDataArray_Value>(hkDataArray_Value *, int, hkDataArray_Value const &, hkTrait::TraitBool<0>);
-template void hkArrayUtil::constructWithCopy<hkDataObject_Value>(hkDataObject_Value *, int, hkDataObject_Value const &, hkTrait::TraitBool<0>);
-template void hkArrayUtil::destruct<_hkDataObject_MemberHandle const *>(_hkDataObject_MemberHandle const **, int, hkTrait::TraitBool<1>);
-template void hkArrayUtil::destruct<hkDataArray_Value>(hkDataArray_Value *, int, hkTrait::TraitBool<0>);
-template void hkArrayUtil::destruct<hkDataObject_Value>(hkDataObject_Value *, int, hkTrait::TraitBool<0>);
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template hkDataArray_Value const * hkAddByteOffsetConst<hkDataArray_Value>(hkDataArray_Value const *, __int64);
 template hkDataObject_Value const * hkAddByteOffsetConst<hkDataObject_Value>(hkDataObject_Value const *, __int64);
-template _hkDataObject_MemberHandle const ** hkAllocateStack<_hkDataObject_MemberHandle const *>(int, char const *);
-template hkDataClass_MemberInfo * hkAllocateStack<hkDataClass_MemberInfo>(int, char const *);
 template void hkDeallocateStack<_hkDataObject_MemberHandle const *>(_hkDataObject_MemberHandle const **, int);
 template void hkDeallocateStack<hkDataClass_MemberInfo>(hkDataClass_MemberInfo *, int);
 template hkArray<unsigned char, hkContainerTempAllocator>::hkArray(int);
@@ -69,13 +70,11 @@ template _hkDataObject_MemberHandle const *& hkArrayBase<_hkDataObject_MemberHan
 template hkDataClass::Cinfo::Member & hkArrayBase<hkDataClass::Cinfo::Member>::operator[](int);
 template hkDataArray_Value & hkArrayBase<hkDataArray_Value>::operator[](int);
 template hkDataObject_Value & hkArrayBase<hkDataObject_Value>::operator[](int);
-template void hkArrayBase<char *>::_append(hkMemoryAllocator &, char *const *, int);
 template void hkArrayBase<_hkDataObject_MemberHandle const *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkDataArray_Value>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkDataObject_Value>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkDataArray_Value>::_pushBack(hkMemoryAllocator &, hkDataArray_Value const &);
 template void hkArrayBase<hkDataObject_Value>::_pushBack(hkMemoryAllocator &, hkDataObject_Value const &);
-template void hkArrayBase<float>::_setDataUnchecked(float *, int, int);
 template void hkArrayBase<hkDataClass::Cinfo::Member>::_setSize(hkMemoryAllocator &, int);
 template void hkArray<char *, hkContainerHeapAllocator>::append(char *const *, int);
 template void hkArrayBase<_hkDataObject_MemberHandle const *>::clear();
@@ -95,6 +94,7 @@ template int hkArrayBase<hkDataArray_Value>::getCapacity() const;
 template int hkArrayBase<hkDataObject_Value>::getCapacity() const;
 template int hkArrayBase<hkDataArray_Value>::getSize() const;
 template int hkArrayBase<hkDataObject_Value>::getSize() const;
+template struct Emit<hkBool (hkTypeManager::Type::*)() const, &hkTypeManager::Type::isVec>;
 template void hkArray<hkDataClassImpl *, hkContainerHeapAllocator>::pushBack(hkDataClassImpl *const &);
 template void hkArray<hkDataObjectImpl *, hkContainerHeapAllocator>::pushBack(hkDataObjectImpl *const &);
 template void hkArray<hkDataArray_Value, hkContainerHeapAllocator>::pushBack(hkDataArray_Value const &);

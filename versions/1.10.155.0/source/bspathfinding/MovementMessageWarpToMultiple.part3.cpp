@@ -182,16 +182,6 @@ extern "C" void BSPathingStream_Trait_Read(unsigned __int64, void*);
 void MovementMessageWarpToMultiple_Read(Obj* self, unsigned __int64 a) { BSPathingStream_Trait_Read(a, self->m_arr); }
 }   // namespace f4m_142535ee0
 
-// @f4 0x142535ef0
-// MovementMessageWarpToMultiple::FixupNumericID   movementmessagewarptomultiple.cpp:88
-namespace f4m_142535f00 {
-class MovementMessageWarpToMultiple;
-
-void MovementMessageWarpToMultiple_FixupNumericID(MovementMessageWarpToMultiple*)
-{
-}
-}   // namespace f4m_142535f00
-
 // @f4 0x142536400
 // MovementMessageWarpToMultiple::`scalar deleting destructor'
 namespace f4m_142536410 {

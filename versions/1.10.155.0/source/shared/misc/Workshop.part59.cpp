@@ -266,14 +266,3 @@ uint32_t lambda_77b646b0(uint64_t arg1)
     return 1;
 }
 }   // namespace f4m_140219cb0
-
-// @f4 0x140219ce0
-// Workshop::ExpandActiveEdit   workshop.cpp:13638
-namespace f4m_140219cf0 {
-extern unsigned char Workshop_ExpandActiveEditRequested;
-
-void Workshop_ExpandActiveEdit()
-{
-    Workshop_ExpandActiveEditRequested = 1;
-}
-}   // namespace f4m_140219cf0

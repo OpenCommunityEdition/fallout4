@@ -14,37 +14,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x14172cff0
-// BShkbUtils::SavedStateMachineData::SavedStateMachineData   bshkbsaveloadutils.cpp:129
-namespace f4m_14172d000 {
-struct TextureRegion
-{
-    const char* name;
-    void* texture;
-    uint32_t flags;
-    uint16_t left;
-    uint16_t top;
-    uint16_t right;
-    uint16_t bottom;
-};
-
-void BSFixedString_ctor(const char** name, const char* text);
-
-TextureRegion* BShkbUtils_SavedStateMachineData_ctor(TextureRegion* region, const char* name, void* const* texture,
-                             uint32_t flags, uint16_t left, uint16_t top,
-                             uint16_t right, uint16_t bottom)
-{
-    BSFixedString_ctor(&region->name, name);
-    region->texture = *texture;
-    region->flags = flags;
-    region->left = left;
-    region->top = top;
-    region->right = right;
-    region->bottom = bottom;
-    return region;
-}
-}   // namespace f4m_14172d000
-
 // @f4 0x14172f2e0
 // BShkbUtils::RestoreSaveInformation   bshkbsaveloadutils.cpp:929
 namespace f4m_14172f2f0 {
@@ -1657,19 +1626,6 @@ bool GetIdentifierForStateIndex_f(void* self, Owner_141730760* owner, int index,
 }
 }   // namespace f4m_141730760
 
-// @f4 0x1417307e0
-// `anonymous namespace'::GetIdentifierForStateID   bshkbsaveloadutils.cpp:106
-namespace f4m_1417307f0 {
-extern "C" uint32_t hkbStateMachine_getStateIndex(void* self, uint32_t value);
-extern "C" void GetIdentifierForStateIndex_f(void* self, void* ptr, uint32_t value, void* arg);
-
-extern "C" void GetIdentifierForStateID_f(void* self, void* ptr, uint32_t value, void* arg)
-{
-    uint32_t result = hkbStateMachine_getStateIndex(ptr, value);
-    GetIdentifierForStateIndex_f(self, ptr, result, arg);
-}
-}   // namespace f4m_1417307f0
-
 // @f4 0x141730830
 // `anonymous namespace'::CreateIntervalSaveInformationHelper   bshkbsaveloadutils.cpp:1135
 namespace f4m_141730840 {
@@ -1915,91 +1871,6 @@ unsigned int GetManualSelectorIndexFromIndexAndName(const hkbManualSelectorGener
 }
 }   // namespace f4m_141730ac0
 
-// @f4 0x141730b80
-// <lambda_3007bda638766d45481b1c6ed7ecf7ee>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141730b90 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3007bda6_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141730b90
-
-// @f4 0x141730c10
-// <lambda_b2285848f3cf9cd9bf309976657783ab>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141730c20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b2285848_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141730c20
-
-// @f4 0x141730c60
-// <lambda_b2285848f3cf9cd9bf309976657783ab>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141730c70 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b2285848(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141730c70
-
 // @f4 0x141731ac0
 // BShkbUtils::SavedDirectAtModifierData::SavedDirectAtModifierData   bshkbsaveloadutils.h:258
 namespace f4m_141731ad0 {
@@ -2140,43 +2011,6 @@ Obj_141731db0* BShkbUtils_SavedLookAtModifierData_ctor(Obj_141731db0* self, uint
 }
 }   // namespace f4m_141731db0
 
-// @f4 0x141733790
-// `anonymous namespace'::SaveDataRestoreFunctor::`scalar deleting destructor'
-namespace f4m_1417337a0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
-namespace BShkbUtils {
-    class GraphInspectionFunctor {
-    public:
-        virtual ~GraphInspectionFunctor() {}
-    };
-}
-
-// src: RTTI (.?AVSaveDataRestoreFunctor@?A0x0be10260@@; in an anonymous namespace in the original)
-class SaveDataRestoreFunctor : public BShkbUtils::GraphInspectionFunctor {
-public:
-    virtual ~SaveDataRestoreFunctor() {}
-};
-
-// src: RTTI (slot 0 of SaveDataRestoreFunctor's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(SaveDataRestoreFunctor* object, unsigned int flags)
-{
-    object->SaveDataRestoreFunctor::~SaveDataRestoreFunctor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1417337a0
-
 // @f4 0x141733ba0
 // IAnimationClipLoaderSingleton::CheckLoadingClip   ianimationcliploadersingleton.h:59
 namespace f4m_141733bb0 {
@@ -2223,31 +2057,6 @@ uint64_t hkbStateMachine_getStateInfoById(int64_t argument1)
 }
 }   // namespace f4m_1417348c0
 
-// @f4 0x141734910
-// hkbStateMachine::publicBeginTransition   hkbstatemachine.h:623
-namespace f4m_141734920 {
-// src: PC_PDB_2019 0x141734920
-
-class hkbContext;
-
-class hkbStateMachine
-{
-public:
-    struct ProspectiveTransitionInfo;
-
-    void publicBeginTransition(const hkbContext& context, ProspectiveTransitionInfo& info, int something);
-
-private:
-    void beginTransition(const hkbContext& context, ProspectiveTransitionInfo& info, bool a, bool b);
-};
-
-void hkbStateMachine::publicBeginTransition(const hkbContext& context, ProspectiveTransitionInfo& info,
-                                            int something)
-{
-    beginTransition(context, info, false, false);
-}
-}   // namespace f4m_141734920
-
 // @f4 0x141734960
 // hkbClipGenerator::resetInternalStateAfterLoad   hkbclipgenerator.h:250
 namespace f4m_141734970 {
@@ -2291,26 +2100,3 @@ void hkbClipGenerator_resetInternalStateAfterLoad(Object* apArg1)
     }
 }
 }   // namespace f4m_141734970
-
-// @f4 0x142ae13a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ae13b0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ae13b0
-
-// @f4 0x142bfca20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bfca30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfca30

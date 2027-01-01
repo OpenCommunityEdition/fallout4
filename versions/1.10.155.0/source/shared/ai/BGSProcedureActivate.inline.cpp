@@ -4,23 +4,34 @@ class __declspec(dllexport) BGSDeferredPathHelper;
 class __declspec(dllexport) BGSProcedureActivate;
 class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) TESPackage;
+class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) IMovementQueryPathingState;
 class __declspec(dllexport) CustomActorPackageData;
-class __declspec(dllexport) ActorPackage;
+class __declspec(dllexport) BSPathingActorAttributes;
 class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSPathingGoal;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/imovementquerypathingstate.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -30,22 +41,31 @@ class __declspec(dllexport) BSPathingGoal;
 #include "game/ai/aiprocess.h"
 #include "game/ai/custompackages/custompackage.h"
 #include "shared/ai/bgsdeferredpathhelper.h"
+#include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgsprocedureactivate.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/ai/ipackagedata.h"
 #include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/package.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template AutoRegisterCreator<BGSProcedureActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
+template BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::BGSProcedureTyped();
 template BSTDerivedCreator<BGSProcedureActivate, IProcedure>::BSTDerivedCreator();
 template AutoRegisterCreator<BGSProcedureActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
+template BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::~BGSProcedureTyped();
 template BSTDerivedCreator<BGSProcedureActivate, IProcedure>::~BSTDerivedCreator();
 template BSTEventSink<AttachReference::Event>::~BSTEventSink();
-template BSTEventSink<TESFurnitureEvent>::~BSTEventSink();
 template BSPathingNode const & BSTArray<BSPathingNode, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template IProcedure * BSTDerivedCreator<BGSProcedureActivate, IProcedure>::Create() const;
 template void BSTDerivedCreator<BGSProcedureActivate, IProcedure>::Destroy(IProcedure const *) const;
+template bool BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::GetParamRequired(unsigned int) const;
+template char const * BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::QExpectedParamName(unsigned int) const;
+template IPackageDataTypeCheck const & BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::QExpectedParamType(unsigned int) const;
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::QExpectedParamTypeName(unsigned int) const;
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::QType() const;
 template BSFixedString const & BGSTypedItem<BGSProcedureActivateExecState, IProcedureTreeExecState>::QType() const;
+template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::QTypeS();

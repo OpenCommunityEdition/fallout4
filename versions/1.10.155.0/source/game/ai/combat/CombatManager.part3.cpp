@@ -778,20 +778,3 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
     InitializeData();
 }
 }   // namespace f4m_141086db0
-
-// @f4 0x141089e30
-// CombatManager::QCombatMusicStarted   combatmanager.h:94
-namespace f4m_141089e40 {
-extern float DAT_142c4b1f4;
-
-uint8_t CombatManager_QCombatMusicStarted(uint64_t arg1)
-{
-    const float value1 = DAT_142c4b1f4;
-    const float value81 = *reinterpret_cast<const float*>(arg1 + 0x40);
-    if (!(value1 == value81)) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-}   // namespace f4m_141089e40

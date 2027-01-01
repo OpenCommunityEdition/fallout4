@@ -280,76 +280,6 @@ NiLight::NiLight()
 }
 }   // namespace f4m_141bb5ae0
 
-// @f4 0x141bb5e30
-// <lambda_fde513930c6eba31c5ed4e16af1270b1>::<lambda_fde513930c6eba31c5ed4e16af1270b1>   bsqueuedresourcecollection.h:216
-namespace f4m_141bb5e40 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_fde51393_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_141bb5e40
-
-// @f4 0x141bb5e40
-// <lambda_fde513930c6eba31c5ed4e16af1270b1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141bb5e50 {
-extern void* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* self, void* target, uint32_t key);
-
-// Forwards the key and the target pointer to BSResource_Streamer_RescheduleEntry when the target is set.
-bool lambda_fde51393_op_call(uint32_t* key, void** target) {
-    if (*target) {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, *target, *key);
-    }
-    return false;
-}
-}   // namespace f4m_141bb5e50
-
-// @f4 0x141bb5ed0
-// <lambda_515eba8c1bd2fe7187e1801c8fcdc567>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141bb5ee0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_515eba8c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141bb5ee0
-
-// @f4 0x141bb5ef0
-// <lambda_515eba8c1bd2fe7187e1801c8fcdc567>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141bb5f00 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_515eba8c(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_141bb5f00
-
-// @f4 0x142aef230
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142aef240 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aef240
-
 // @f4 0x142aef240
 // `dynamic initializer for 'NiLight::ms_RTTI''   nilight.cpp:26
 namespace f4m_142aef250 {
@@ -365,13 +295,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&NiLight_ms_RTTI, "NiLight", &NiAVObject_ms_RTTI);
 }
 }   // namespace f4m_142aef250
-
-// @f4 0x142bfe070
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bfe080 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfe080

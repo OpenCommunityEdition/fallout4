@@ -3,6 +3,8 @@
 class __declspec(dllexport) PathingRequestHide;
 class __declspec(dllexport) BSNavmesh;
 
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/movementdefines.h"
 #include "shared/pathfinding/searches/pathingrequesthide.h"
 

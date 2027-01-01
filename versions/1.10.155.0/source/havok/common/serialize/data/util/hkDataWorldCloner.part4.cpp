@@ -7,32 +7,6 @@
 #include "havok_base.h"
 #include <cstdint>
 
-// @f4 0x14193cd30
-// hkDataWorldCloner::hkDataWorldCloner   hkdataworldcloner.cpp:14
-namespace f4m_14193cd40 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
-    unsigned int m1c; // +0x1c
-};
-
-
-Object* hkDataWorldCloner_ctor(Object* apArg1, void* apArg2, void* apArg3)
-{
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m1c = 0xffffffff;
-    return apArg1;
-}
-}   // namespace f4m_14193cd40
-
 // @f4 0x14193cd60
 // hkDataWorldCloner::clone   hkdataworldcloner.cpp:349
 namespace f4m_14193cd70 {

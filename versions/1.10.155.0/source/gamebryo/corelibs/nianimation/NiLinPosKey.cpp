@@ -2,6 +2,7 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nilinposkey.h"
 #include "gamebryo/corelibs/nianimation/nilinposkey.local.h"
+#include "gamebryo/corelibs/nianimation/niposkey.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 extern int NiLinPosKeyautoloaderresult;
@@ -31,6 +32,16 @@ int NiLinPosKey::RegisterLoader() {
     return 1;
 }
 
+void NiLinPosKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, NiAnimationKey::KeyType eType) {
+    NiAnimationKey::ms_curves[eType + eContent * 3 * 2] = ComputeMaxCurvature;
+    NiAnimationKey::ms_interps[eType + eContent * 3 * 2] = Interpolate;
+    NiAnimationKey::ms_interpd1s[eType + eContent * 3 * 2] = InterpolateD1;
+    NiAnimationKey::ms_interpd2s[eType + eContent * 3 * 2] = InterpolateD2;
+    NiAnimationKey::ms_equals[eType + eContent * 3 * 2] = Equal;
+    NiAnimationKey::ms_fillderived[eType + eContent * 3 * 2] = FillDerivedVals;
+    NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = Insert;
+}
+
 float NiLinPosKey::ComputeMaxCurvature(NiAnimationKey *, unsigned int) {
     return 0.0f;
 }
@@ -40,4 +51,12 @@ void NiLinPosKey::DeleteArray(NiAnimationKey *pkKeyArray) {
         NiAnimationKey *rbx = &pkKeyArray[-1];
         MemoryManager::Instance().Deallocate(rbx);
     }
+}
+
+void NiLinPosKey::LoadBinary(NiStream &stream) {
+    NiPosKey::LoadBinary(stream);
+}
+
+void NiLinPosKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
+    NiPosKey::SaveBinary(stream, pkKey);
 }

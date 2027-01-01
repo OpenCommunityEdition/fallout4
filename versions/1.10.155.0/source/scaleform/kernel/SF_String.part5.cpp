@@ -507,50 +507,6 @@ Scaleform::String::String() {
 }
 }   // namespace f4m_142122ec0
 
-// @f4 0x142122ed0
-// Scaleform::StringBuffer::StringBuffer   sf_string.cpp:864
-namespace f4m_142122ee0 {
-extern char DAT_142c4bb83;
-
-struct SourceDesc_142122ee0 {
-    const char* name;     
-    uint64_t unk08;       
-    uint64_t unk10;       
-    uint64_t unk18;       
-    uint8_t flag;         
-};
-
-struct Target_142122ee0 {
-    uint64_t unk00;       
-    uint64_t unk08;       
-    uint64_t unk10;       
-    uint64_t unk18;       
-    uint8_t flag;         
-    uint64_t unk28;       
-};
-
-void Scaleform_StringBuffer_AppendString(Target_142122ee0* target, const char* name, uint64_t arg);
-
-Target_142122ee0* Scaleform_StringBuffer_ctor(Target_142122ee0* target, SourceDesc_142122ee0* source, uint64_t arg)
-{
-    Target_142122ee0* self = target;
-    self->unk18 = 0x200;
-    self->unk28 = arg;
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->flag = 0;
-
-    const char* name = source->name;
-    uint64_t extra = source->unk08;
-    const char* chosen = name != 0 ? name : &DAT_142c4bb83;
-    Scaleform_StringBuffer_AppendString(self, chosen, extra);
-
-    self->flag = source->flag;
-    return self;
-}
-}   // namespace f4m_142122ee0
-
 // @f4 0x142122f30
 // Scaleform::StringBuffer::StringBuffer   sf_string.cpp:858
 namespace f4m_142122f40 {
@@ -568,36 +524,6 @@ uint64_t * Scaleform_StringBuffer_ctor_2(uint64_t *argument1,uint64_t *argument2
   return argument1;
 }
 }   // namespace f4m_142122f40
-
-// @f4 0x142122f80
-// Scaleform::StringBuffer::StringBuffer   sf_string.cpp:835
-namespace f4m_142122f90 {
-// src: PC_PDB_2019 0x142122f90 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-namespace Scaleform { class MemoryHeap; }
-
-namespace Scaleform {
-class StringBuffer
-{
-public:
-    StringBuffer(Scaleform::MemoryHeap*);
-
-    void* pData;   // 00 char*
-    unsigned __int64 Size;   // 08
-    unsigned __int64 BufferSize;   // 10
-    unsigned __int64 GrowSize;   // 18
-    bool LengthIsSize;   // 20
-    void* pHeap;   // 28 Scaleform::MemoryHeap*
-};
-}
-
-
-Scaleform::StringBuffer::StringBuffer(Scaleform::MemoryHeap* pheap)
-    : pData(0), Size(0), BufferSize(0), GrowSize((unsigned __int64)0x200), LengthIsSize(false), pHeap((void*)pheap)
-{
-}
-}   // namespace f4m_142122f90
 
 // @f4 0x142122fa0
 // Scaleform::StringBuffer::StringBuffer   sf_string.cpp:846
@@ -637,37 +563,6 @@ StringBuffer::StringBuffer(const char* data, MemoryHeap* pheap)
 }
 }   // namespace f4m_142122fb0
 
-// @f4 0x142123020
-// Scaleform::StringBuffer::StringBuffer   sf_string.cpp:852
-namespace f4m_142123030 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    __int64 m18; // +0x18
-    unsigned char m20; // +0x20
-    uint8_t pad21[0x7];
-    void* m28; // +0x28
-};
-
-void Scaleform_StringBuffer_AppendString(Object*, void*, void*, void*);
-
-void* Scaleform_StringBuffer_ctor_3(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    apArg1->m18 = 0x200;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = apArg4;
-    Scaleform_StringBuffer_AppendString(apArg1, apArg2, apArg3, apArg4);
-    return apArg1;
-}
-}   // namespace f4m_142123030
-
 // @f4 0x142123060
 // Scaleform::StringBuffer::StringBuffer   sf_string.cpp:871
 namespace f4m_142123070 {
@@ -697,46 +592,6 @@ uint64_t * Scaleform_StringBuffer_ctor_4(uint64_t *argument1,uint8_t *argument2,
   return argument1;
 }
 }   // namespace f4m_142123070
-
-// @f4 0x1421230d0
-// Scaleform::StringBuffer::StringBuffer   sf_string.cpp:840
-namespace f4m_1421230e0 {
-struct HashTable_1421230e0
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    uint64_t capacity;
-    uint8_t unk20;
-    uint8_t pad21[7];
-    void* unk28;
-};
-
-uint8_t Scaleform_Alg_UpperBit(uint32_t value);
-
-HashTable_1421230e0* Scaleform_StringBuffer_ctor_5(HashTable_1421230e0* table, uint64_t count, void* allocator)
-{
-    table->capacity = 0x200;
-    table->unk28 = allocator;
-    table->unk00 = 0;
-    table->unk08 = 0;
-    table->unk10 = 0;
-    table->unk20 = 0;
-
-    if (count <= 0x10)
-    {
-        table->capacity = 0x10;
-        return table;
-    }
-
-    uint8_t shift = Scaleform_Alg_UpperBit((uint32_t)(count - 1));
-    int64_t rounded = (int64_t)(1 << shift);
-    if (rounded == (int64_t)count)
-        rounded = (int64_t)count;
-    table->capacity = (uint64_t)rounded;
-    return table;
-}
-}   // namespace f4m_1421230e0
 
 // @f4 0x142123150
 // Scaleform::StringDH::StringDH   sf_string.cpp:744
@@ -1305,50 +1160,6 @@ RefCountedHandle_1421236f0* Scaleform_StringLH_ctor_2(RefCountedHandle_1421236f0
     return result;
 }
 }   // namespace f4m_1421236f0
-
-// @f4 0x142123700
-// Scaleform::StringBuffer::~StringBuffer   sf_string.cpp:876
-namespace f4m_142123710 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class MemoryHeap
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(char* data);
-};
-
-struct StringBuffer
-{
-    char* pData;
-    uint64_t Size;
-    uint64_t BufferSize;
-    uint64_t GrowSize;
-    bool LengthIsSize;
-    uint8_t unknown021[0x07];
-    MemoryHeap* pHeap;
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_StringBuffer_dtor(StringBuffer* const object)
-{
-    char* data = object->pData;
-    if (data != 0)
-        Scaleform_Memory_pGlobalHeap->unknown060(data);
-}
-}   // namespace f4m_142123710
 
 // @f4 0x142123720
 // Scaleform::String::operator=   sf_string.cpp:332
@@ -1948,29 +1759,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_1421239a0
-
-// @f4 0x142123aa0
-// Scaleform::StringBuffer::operator=   sf_string.cpp:1007
-namespace f4m_142123ab0 {
-extern uint8_t DAT_142c4bb83[];
-extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
-
-void Scaleform_StringBuffer_op_assign(uint64_t *argument1,uint64_t *argument2)
-{
-  uint8_t *value1;
-
-  argument1[5] = argument2[5];
-  argument1[3] = argument2[3];
-  Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(argument2[1]));
-  value1 = (uint8_t *)DAT_142c4bb83;
-  if ((uint8_t *)*argument2 != (uint8_t *)0x0) {
-    value1 = (uint8_t *)*argument2;
-  }
-  memcpy((void *)(*argument1), (const void *)(value1), (size_t)(argument2[1]));
-  *(uint8_t *)(argument1 + 4) = *(uint8_t *)(argument2 + 4);
-  return;
-}
-}   // namespace f4m_142123ab0
 
 // @f4 0x142123b00
 // Scaleform::StringBuffer::operator=   sf_string.cpp:1001
@@ -3257,46 +3045,6 @@ void String::Clear()
 } // namespace Scaleform
 }   // namespace f4m_142124670
 
-// @f4 0x1421246b0
-// Scaleform::StringBuffer::Clear   sf_string.cpp:926
-namespace f4m_1421246c0 {
-namespace Scaleform {
-
-class MemoryHeap;
-
-class StringBuffer {
-public:
-    char* pData;
-    unsigned __int64 Size;
-    unsigned __int64 BufferSize;
-    unsigned __int64 GrowSize;
-    bool LengthIsSize;
-    MemoryHeap* pHeap;
-
-    void Resize(unsigned __int64 newSize);
-};
-
-} // namespace Scaleform
-
-// Clears the buffer by resizing it to zero length; the call is tail-jumped.
-void Scaleform_StringBuffer_Clear(Scaleform::StringBuffer* pThis)
-{
-    pThis->Resize(0);
-}
-}   // namespace f4m_1421246c0
-
-// @f4 0x1421246c0
-// Scaleform::String::CompareNoCase   sf_string.cpp:533
-namespace f4m_1421246d0 {
-void Scaleform_SFstricmp();
-
-void Scaleform_String_CompareNoCase(void)
-{
-    Scaleform_SFstricmp();
-    return;
-}
-}   // namespace f4m_1421246d0
-
 // @f4 0x1421246d0
 // Scaleform::String::CompareNoCase   sf_string.cpp:538
 namespace f4m_1421246e0 {
@@ -3809,23 +3557,6 @@ int64_t Scaleform_StringBuffer_GetLength(uint64_t *argument1)
   return value1;
 }
 }   // namespace f4m_142124fa0
-
-// @f4 0x142124ff0
-// Scaleform::String::GetNextChar   sf_string.cpp:242
-namespace f4m_142125000 {
-extern uint64_t Scaleform_UTF8Util_DecodeNextChar_Advance0(uint64_t);
-
-void Scaleform_String_GetNextChar(uint64_t argument1,int64_t *argument2)
-{
-  int value1;
-
-  value1 = (int)Scaleform_UTF8Util_DecodeNextChar_Advance0((uint64_t)(argument2));
-  if (value1 == 0) {
-    *argument2 = *argument2 + -1;
-  }
-  return;
-}
-}   // namespace f4m_142125000
 
 // @f4 0x142125010
 // Scaleform::StringDataPtr::GetNextToken   sf_string.cpp:1140
@@ -4397,34 +4128,6 @@ void Scaleform::StringBuffer::Resize(UPInt _size)
         pData[Size] = 0;
 }
 }   // namespace f4m_142125710
-
-// @f4 0x1421257c0
-// Scaleform::StringBuffer::SetGrowSize   sf_string.cpp:881
-namespace f4m_1421257d0 {
-struct CapacityHolder_1421257d0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t capacity;
-};
-
-uint8_t Scaleform_Alg_UpperBit(uint32_t value);
-
-void Scaleform_StringBuffer_SetGrowSize(CapacityHolder_1421257d0* self, uint64_t requested)
-{
-    if (requested <= 0x10)
-    {
-        self->capacity = 0x10;
-        return;
-    }
-
-    uint8_t shift = Scaleform_Alg_UpperBit((uint32_t)(requested - 1));
-    int64_t rounded = (int64_t)(1 << shift);
-    if (rounded == (int64_t)requested)
-        rounded = (int64_t)requested;
-    self->capacity = (uint64_t)rounded;
-}
-}   // namespace f4m_1421257d0
 
 // @f4 0x142125820
 // Scaleform::String::Substring   sf_string.cpp:413

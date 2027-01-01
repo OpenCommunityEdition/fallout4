@@ -3,6 +3,9 @@
 class __declspec(dllexport) hknpBallGun;
 class __declspec(dllexport) hknpFirstPersonGun;
 
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/queue/hkqueue.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpballgun.h"
 #include "havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpfirstpersongun.h"

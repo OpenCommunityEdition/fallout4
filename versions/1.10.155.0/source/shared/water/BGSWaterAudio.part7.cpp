@@ -107,155 +107,6 @@ extern "C" bool BGSWaterAudio_IsSoundNode(void* unused, TargetStruct* self)
 }
 }   // namespace f4m_1407d3ef0
 
-// @f4 0x1407d4070
-// `anonymous namespace'::EndSoundsIfPlaying   bgswateraudio.cpp:103
-namespace f4m_1407d4080 {
-extern float DAT_143749f70;
-extern unsigned char DAT_143749fc8[];
-extern unsigned char DAT_143749fd0[];
-
-uint8_t BSSoundHandle_IsPlaying(void*);
-void BSSoundHandle_FadeOutAndRelease(void*, uint32_t);
-uint16_t BSAudioUtil_ClampFadeTimeSeconds(float);
-
-void EndSoundsIfPlaying_f()
-{
-    if (BSSoundHandle_IsPlaying(DAT_143749fc8) != 0) {
-        BSSoundHandle_FadeOutAndRelease(DAT_143749fc8, BSAudioUtil_ClampFadeTimeSeconds(DAT_143749f70));
-    }
-    if (BSSoundHandle_IsPlaying(DAT_143749fd0) != 0) {
-        BSSoundHandle_FadeOutAndRelease(DAT_143749fd0, BSAudioUtil_ClampFadeTimeSeconds(DAT_143749f70));
-    }
-}
-}   // namespace f4m_1407d4080
-
-// @f4 0x1407d41e0
-// <lambda_2b96fc87e54bef8a8c4b11f4c16e0218>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407d41f0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2b96fc87_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407d41f0
-
-// @f4 0x1407d4260
-// <lambda_6620fe2d53386912ef28cc8d91c5160b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407d4270 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_6620fe2d_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407d4270
-
-// @f4 0x1407d42f0
-// <lambda_210f967be6f2ca7f454e5a8ac8d74823>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407d4300 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_210f967b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407d4300
-
-// @f4 0x1407d4310
-// <lambda_210f967be6f2ca7f454e5a8ac8d74823>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407d4320 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_210f967b(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407d4320
-
-// @f4 0x1407d43a0
-// <lambda_7c36c1649bd8a0eb422ddf81b6026ba6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407d43b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7c36c164_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407d43b0
-
-// @f4 0x1407d43f0
-// <lambda_7c36c1649bd8a0eb422ddf81b6026ba6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407d4400 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7c36c164(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407d4400
-
 // @f4 0x1407d4470
 // BSTArray<NiPoint3,BSTSmallArrayHeapAllocator<108> >::ConditionalRemove<<lambda_65388e111fa30917d77350efad2a1403> >   bstarray.h:614
 namespace f4m_1407d4480 {
@@ -532,73 +383,6 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, Functor& arFunc)
 template void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID, UnderwaterCategoryManipulator&);
 }   // namespace f4m_1407d4ab0
 
-// @f4 0x1407d4c70
-// BSTScatterTableBase<BSTScatterTableTraits<NiNode *,BSTArray<BSSoundHandle,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiNode *>,BSTScatterTableHeapAllocat   bstscattertable.h:962
-namespace f4m_1407d4c80 {
-// One chained hash-map slot.  src: reasoned name
-struct MapEntry_1407d4c80
-{
-    void* key;                      // 0x00
-    uint64_t value;                 // 0x08
-    MapEntry_1407d4c80* next;       // 0x10
-};
-
-// src: reasoned name
-struct HashMap_1407d4c80
-{
-    uint32_t unk00;
-    uint32_t count;                 // 0x04
-    uint32_t unk08;                 // 0x08
-    uint32_t unk0c;                 // 0x0c
-    uint32_t unk10;
-    uint32_t unk14;
-    uint64_t unk18;
-    MapEntry_1407d4c80* buckets;    // 0x20
-};
-
-// The object that receives each entry.  src: reasoned name
-struct EntryOwner_1407d4c80;
-
-extern uint64_t DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void SoundIDReleaseFunc_op_call(EntryOwner_1407d4c80* owner, void* key, uint64_t value);
-void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-struct OwnedObject;
-void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
-
-// Hands every chained entry to the owner, then frees the bucket block when asked to.
-void BSTScatterTableBase_KillTable_2(HashMap_1407d4c80* map, EntryOwner_1407d4c80* owner, bool freeBuckets)
-{
-    MapEntry_1407d4c80* entry = map->buckets;
-    if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    SoundIDReleaseFunc_op_call(owner, entry->key, entry->value);
-                    entry->next = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
-        }
-        if (freeBuckets) {
-            entry = map->buckets;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, (OwnedObject*)entry, false);
-            map->count = 0;
-            map->buckets = 0;
-        }
-    } else {
-        map->count = 0;
-    }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
-}
-}   // namespace f4m_1407d4c80
-
 // @f4 0x1407d53e0
 // BSTSmallArray<NiPoint3,9>::~BSTSmallArray<NiPoint3,9>
 namespace f4m_1407d53f0 {
@@ -649,20 +433,6 @@ void SmallArray_1407d53f0::BSTSmallArray_dtor()
     BSTArrayBase_dtor(&base);
 }
 }   // namespace f4m_1407d53f0
-
-// @f4 0x1407d54a0
-// `anonymous namespace'::SoundIDReleaseFunc::operator()   bgswateraudio.cpp:90
-namespace f4m_1407d54b0 {
-void BSSoundHandle_Stop(void*, void*);
-void BSSoundHandle_Release(void*, unsigned char);
-
-int SoundIDReleaseFunc_op_call_2(void* apArg1, void* apArg2)
-{
-    BSSoundHandle_Stop(apArg2, apArg2);
-    BSSoundHandle_Release(apArg2, 1);
-    return 1;
-}
-}   // namespace f4m_1407d54b0
 
 // @f4 0x1407d54d0
 // `anonymous namespace'::SoundIDReleaseFunc::operator()   bgswateraudio.cpp:81
@@ -838,28 +608,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
 }
 }   // namespace f4m_1407d5610
 
-// @f4 0x142a67ed0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a67ee0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a67ee0
-
-// @f4 0x142a67ee0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a67ef0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a67ef0
-
 // @f4 0x142a67ef0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a67f00 {
@@ -881,18 +629,6 @@ void init_AudioRegistrationLock()
     DAT_145a57a14 = 0;
 }
 }   // namespace f4m_142a67f10
-
-// @f4 0x142a67f10
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a67f20 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a67f20
 
 // @f4 0x142a67f20
 // `anonymous namespace'::`dynamic initializer for 'LastPosition''   bgswateraudio.cpp:59
@@ -956,26 +692,6 @@ int init_WaterPointsA()
     return atexit_f(destroy_WaterPointsA);
 }
 }   // namespace f4m_142a67fb0
-
-// @f4 0x142bbf2e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bbf2f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bbf2f0
-
-// @f4 0x142bbf2f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bbf300 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142bbf300
 
 // @f4 0x142bbf300
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

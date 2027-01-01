@@ -8,17 +8,6 @@
 #include <xmmintrin.h>
 #include <stddef.h>
 
-// @f4 0x141e05e70
-// hknpDestructionShapeProperties::staticClass   hknpdestructionshapepropertiesreflection.cpp:62
-namespace f4m_141e05e80 {
-extern unsigned char hknpDestructionShapePropertiesClass_f[];
-
-void* hknpDestructionShapeProperties_staticClass()
-{
-    return hknpDestructionShapePropertiesClass_f;
-}
-}   // namespace f4m_141e05e80
-
 // @f4 0x141e05e80
 // finishLoadedObjecthknpDestructionShapeProperties   hknpdestructionshapepropertiesreflection.cpp:69
 namespace f4m_141e05e90 {

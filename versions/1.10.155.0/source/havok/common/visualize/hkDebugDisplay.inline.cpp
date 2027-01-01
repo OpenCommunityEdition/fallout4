@@ -1,19 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDebugDisplay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkDebugDisplay;
+class __declspec(dllexport) hkColor;
 
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/object/hksingleton.h"
+#include "havok/common/base/types/color/hkcolor.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/visualize/hkdebugdisplay.h"
 #include "havok/common/visualize/hkdebugdisplayhandler.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/object/hksingleton.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::constructWithCopy<hkDebugDisplayHandler *>(hkDebugDisplayHandler **, int, hkDebugDisplayHandler *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkDebugDisplayHandler *>(hkDebugDisplayHandler **, int, hkTrait::TraitBool<1>);
 template hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator>::hkArray();
@@ -31,8 +35,3 @@ template int hkArrayBase<hkDebugDisplayHandler *>::getSize() const;
 template int hkArrayBase<hkDebugDisplayHandler *>::indexOf(hkDebugDisplayHandler *const &, int, int) const;
 template void hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator>::pushBack(hkDebugDisplayHandler *const &);
 template void hkArrayBase<hkDebugDisplayHandler *>::removeAt(int);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

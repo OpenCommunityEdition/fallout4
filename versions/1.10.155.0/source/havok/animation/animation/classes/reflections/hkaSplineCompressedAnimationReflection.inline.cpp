@@ -4,8 +4,10 @@ class __declspec(dllexport) hkaAnimation;
 class __declspec(dllexport) hkaSplineCompressedAnimation;
 
 #include "havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/animation/animation/animation/hkaannotationtrack.h"
 #include "havok/source/animation/animation/motion/hkaanimatedreferenceframe.h"

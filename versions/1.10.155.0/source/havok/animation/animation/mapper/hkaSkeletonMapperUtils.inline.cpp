@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkVector4fComparison;
 
+#include <xmmintrin.h>
 #include "havok/animation/animation/mapper/hkaskeletonmapperutils.h"
 #include "havok/animation/animation/mapper/hkaskeletonmapperutils.local.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -14,11 +17,12 @@ class __declspec(dllexport) hkVector4fComparison;
 #include "havok/source/animation/animation/mapper/hkaskeletonmapperdata.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#include "havok/common/base/math/functions/hkmathfuncs.h"
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+unsigned int (*phkMath_intInRange)(int, int, int) = &hkMath::intInRange;
 template void hkArrayUtil::construct<Match>(Match *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkaSkeletonMapperData::ChainMapping>(hkaSkeletonMapperData::ChainMapping *, int, hkaSkeletonMapperData::ChainMapping const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithArray<hkaSkeletonMapperData::SimpleMapping>(hkaSkeletonMapperData::SimpleMapping *, int, hkaSkeletonMapperData::SimpleMapping const *, hkTrait::TraitBool<1>);
@@ -90,11 +94,3 @@ template int hkArrayBase<hkaSkeletonMapperUtils::UserChain>::getSize() const;
 template int hkArrayBase<hkaSkeletonMapperUtils::UserMapping>::getSize() const;
 template void hkArray<hkaSkeletonMapperData::ChainMapping, hkContainerHeapAllocator>::pushBack(hkaSkeletonMapperData::ChainMapping const &);
 template void hkArray<hkaSkeletonMapperData::PartitionMappingRange, hkContainerHeapAllocator>::setSize(int, hkaSkeletonMapperData::PartitionMappingRange const &);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-float (*phkMath_fabs)(const float) = &hkMath::fabs;
-unsigned int (*phkMath_intInRange)(int, int, int) = &hkMath::intInRange;
-#endif

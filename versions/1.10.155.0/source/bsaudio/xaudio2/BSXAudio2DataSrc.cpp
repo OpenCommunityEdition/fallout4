@@ -1,8 +1,16 @@
 #include "bsaudio/bsaudiodatasrc.h"
 #include "bsaudio/xaudio2/bsxaudio2datasrc.h"
+#include "bsaudio/xaudio2/rifffileutils.h"
+#include "bscore/bstevent.h"
+#include "bsresource/bsresourceasyncstream.h"
 #include "bsresource/bsresourceid.h"
+#include "sdk/directx/include/audiodefs.h"
+
+extern const float fSecondsPerMillisecondC;
 
 namespace {
+
+void TrackInstance(bool abCreating) {}
 
 bool QXWMA(unsigned int auiFoundExt) {
     return auiFoundExt == BSXAudio2DataSrc::MusExt.AudID.QExt();
@@ -13,3 +21,32 @@ bool QStreamable(unsigned int auiFoundExt) {
 }
 
 }  // namespace
+
+unsigned int BSXAudio2DataSrc::SamplesToMilliseconds(unsigned int auiSamples) const {
+    return static_cast<unsigned int>(static_cast<__int64>(1000.0f / static_cast<float>(XA2Format.WavFmt.Format.nSamplesPerSec) * static_cast<float>(auiSamples)));
+}
+
+unsigned int BSXAudio2DataSrc::MillisecondsToSamples(unsigned int auiMilliseconds) const {
+    return static_cast<unsigned int>(static_cast<__int64>(static_cast<float>(XA2Format.WavFmt.Format.nSamplesPerSec) * fSecondsPerMillisecondC * static_cast<float>(auiMilliseconds)));
+}
+
+bool BSXAudio2DataSrc::IsLastStreamPacket(BSXAudio2DataSrc::StreamPacket &arPacket) {
+    return spAsyncStream && arPacket.uiDataOffset + arPacket.uiPlaybackBufferUtilization >= RiffData.uiDataSize;
+}
+
+unsigned int BSXAudio2DataSrc::GetStorageSize() const {
+    return LeadBuff.uiSize;
+}
+
+void BSXAudio2StreamState::ResetStream() {
+    bResetQueued = true;
+    iDesiredDataOffset = -1;
+}
+
+void BSXAudio2StreamState::RegisterForStreamEvents(BSTEventSink<BSXAudio2StreamEvent> *apSink) {
+    RegisterSink(apSink);
+}
+
+void BSXAudio2StreamState::UnregisterForStreamEvents(BSTEventSink<BSXAudio2StreamEvent> *apSink) {
+    UnregisterSink(apSink);
+}

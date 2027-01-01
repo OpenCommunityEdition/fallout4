@@ -206,46 +206,6 @@ void BSDynamicTriShape::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_141bc3090
 
-// @f4 0x141bc3130
-// BSDynamicTriShape::SaveBinary   bsdynamictrishape.cpp:331
-namespace f4m_141bc3140 {
-// A byte stream.  src: reasoned name
-struct Stream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
-};
-
-// The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
-    char unknown000[0x3a0];
-    Stream* stream;
-};
-
-// A record with a 4-byte field at +0x170.  src: reasoned name
-struct Record {
-    char unknown000[0x170];
-    uint32_t value;
-
-    void BSDynamicTriShape_SaveBinary(File* file);
-};
-
-void BSTriShape_SaveBinary(Record* record, File* file);
-
-// Reads the field from the file after the shared setup.
-void Record::BSDynamicTriShape_SaveBinary(File* file)
-{
-    BSTriShape_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
-}
-}   // namespace f4m_141bc3140
-
 // @f4 0x141bc3220
 // BSDynamicTriShape::BSDynamicTriShape   bsdynamictrishape.cpp:28
 namespace f4m_141bc3230 {

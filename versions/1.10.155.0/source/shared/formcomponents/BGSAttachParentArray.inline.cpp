@@ -8,6 +8,7 @@ namespace BSStreamer { class __declspec(dllexport) ScrapAllocator; }
 #endif
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"

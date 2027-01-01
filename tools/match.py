@@ -37,6 +37,9 @@ def pdb_name(name):
     return "::".join([*scopes, f"`dynamic {kind} for '{found[2]}''"])
 
 
+HASH = re.compile(r"\?A0x[0-9a-f]+")
+
+
 def family(name):
     """What kind of name that no two compilations share a function has, and the part of it that they do: lambdas have a hash in theirs, and so have unnamed
     namespaces; the PDB writes initializers of static members of templates and cleanup code in another way. None for an ordinary name."""
@@ -48,6 +51,10 @@ def family(name):
         return "lambda", "call" if re.match(r"\?\?R|operator\(\)", last) else ""
     if name.startswith(("??__E", "??__F")) or "`dynamic " in name:
         return "initializer" if name.startswith("??__E") or "`dynamic initializer" in name else "atexit", ""
+    # a class inside a function: the PDB and the compiler number the block in different ways
+    found = re.match(r"\?(\w+)@(?:\w+@)*\?[0-9A-P]+\?\?", name) or re.search(r"'::`\d+'::(?:\w+::)*(\w+)$", name)
+    if found:
+        return "local", found[1]
     if "?A0x" in name or "`anonymous namespace'" in name:
         found = re.match(r"\?(\w+)@", name) or re.search(r"(\w+)(?:<.*>)?$", name)
         return ("unnamed", found[1]) if found else None
@@ -107,10 +114,17 @@ class Original:
         for module in modules:
             wanted.update(self.functions.get(module, {}))
         results, unnamed, taken = [], {}, set()
+        hashed = {}  # public names of unnamed namespaces: each compilation has another hash in them
+        for address in wanted:
+            for name in symbols.public.get(address, ()):
+                if "?A0x" in name and "<lambda" not in name:
+                    hashed.setdefault(HASH.sub("?A0x", name), set()).add(address)
         for name, definitions in (obj.functions() if obj else {}).items():
             places = {a for a in symbols.places(pdb_name(name)) if a in wanted}
             if not places and re.fullmatch(r".*_\d+", name):  # the split numbers equal names of one object
                 places = {a for a in symbols.places(name.rsplit("_", 1)[0]) if a in wanted}
+            if not places and "?A0x" in name:
+                places = hashed.get(HASH.sub("?A0x", name), set())
             if not places:
                 continue
             answers = [(self.difference(obj, section, start, a, wanted[a], unnamed), a)
@@ -119,15 +133,15 @@ class Original:
             taken.add(address)
             results.append((name, address, wanted[address], why))
         if obj:
-            results += self.pair(obj, wanted, {a for _, a, _, why in results if why is None}, unnamed)
+            results += self.pair(obj, wanted, {a for _, a, _, why in results if why is None}, unnamed, {n for n, _, _, why in results if why is None and "?A0x" in n})
         return results, wanted
 
-    def pair(self, obj, wanted, taken, unnamed):
+    def pair(self, obj, wanted, taken, unnamed, paired=None):
         """Functions whose names say nothing: those with the same code, and the same functions and variables in it, are the same."""
-        ours, results = collections.defaultdict(list), []
+        ours, results, paired = collections.defaultdict(list), [], paired or set()
         for name, definitions in obj.functions().items():
             kind = family(name) or plain(name)
-            if kind and not self.symbols.places(name):
+            if kind and not self.symbols.places(name) and name not in paired:
                 ours[kind] += [(name, d) for d in definitions]
         if not ours:
             return results
@@ -139,13 +153,16 @@ class Original:
                 if kind:
                     names.setdefault(kind, []).append(address)
         for kind, addresses in names.items():
-            left = ours.get(kind, [])
+            left = {}
+            for name, (section, start) in ours.get(kind, []):
+                left.setdefault(obj.end(section, start) - start, []).append((name, section, start))
             for address in sorted(addresses):
                 size = wanted[address]
-                for i, (name, (section, start)) in enumerate(left):
-                    if len(obj.contents(section)) - start == size and self.difference(obj, section, start, address, size, dict(unnamed)) is None:
+                same = left.get(size, [])
+                for i, (name, section, start) in enumerate(same):
+                    if self.difference(obj, section, start, address, size, dict(unnamed)) is None:
                         results.append((name, address, size, None))
-                        del left[i]
+                        del same[i]
                         break
         return results
 
@@ -159,14 +176,14 @@ class Original:
 
     def difference(self, obj, section, start, address, size, unnamed):
         """None, or why the function at `start` in a section is not the one at `address`."""
-        ours = bytearray(obj.contents(section)[start:])
+        ours = bytearray(obj.contents(section)[start:obj.end(section, start)])
         theirs = self.program.read(address, len(ours))
         if len(ours) < size or len(theirs) != len(ours):
             return "size"
         program, found = self.program, []
         for offset, index, kind in obj.relocations(section):
             at = offset - start
-            if at < 0:
+            if not 0 <= at < len(ours):
                 continue
             width = 8 if kind == 1 else 4
             value = lambda data: int.from_bytes(data[at:at + width], "little", signed=True)

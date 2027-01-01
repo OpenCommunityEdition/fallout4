@@ -6,24 +6,6 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 
-// @f4 0x14020e110
-// <lambda_02b4f902a778904d66a50532ff27a5c8>::operator()   workshop.cpp:5687
-namespace f4m_14020e120 {
-uint64_t TESObjectREFR_CopyInventoryList(uint64_t, uint64_t, uint32_t, uint8_t);
-
-uint32_t lambda_02b4f902_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (value1 == 0) {
-        return 1;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-    TESObjectREFR_CopyInventoryList(value1, value3, 0, 1);
-    return 1;
-}
-}   // namespace f4m_14020e120
-
 // @f4 0x14020e140
 // Workshop::CreateSharedWorkshopContainer   workshop.cpp:5702
 namespace f4m_14020e150 {
@@ -384,12 +366,6 @@ bool Workshop::ItemHasScrapComponents(const TESObjectREFR& arRef)
     return result;
 }
 }   // namespace f4m_14020e260
-
-// @f4 0x14020e2d0
-// <lambda_aef25697d67694155821533938e47ba6>::<lambda_aef25697d67694155821533938e47ba6>   workshop.cpp:5757
-namespace f4m_14020e2e0 {
-void* lambda_aef25697_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_14020e2e0
 
 // @f4 0x14020e2e0
 // <lambda_aef25697d67694155821533938e47ba6>::operator()   workshop.cpp:5753

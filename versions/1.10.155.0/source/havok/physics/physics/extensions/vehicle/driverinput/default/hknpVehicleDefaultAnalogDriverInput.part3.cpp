@@ -155,69 +155,6 @@ void hknpVehicleDefaultAnalogDriverInput::calcDriverInput(float deltaTime, const
 }
 }   // namespace f4m_141f95b70
 
-// @f4 0x141f95c20
-// hknpVehicleDefaultAnalogDriverInput::calcAcceleratorInput   hknpvehicledefaultanalogdriverinput.cpp:36
-namespace f4m_141f95c30 {
-// virtual float hknpVehicleDefaultAnalogDriverInput::calcAcceleratorInput(float deltaTime, hknpVehicleInstance const* vehicle,
-//     hknpVehicleDriverInputAnalogStatus const* deviceStatus, hknpVehicleDriverInput::FilteredDriverInputOutput& input) const
-// src: PC_PDB_2019 0x141f95c30
-class hknpVehicleInstance
-{
-public:
-    char pad[0x118];
-    bool m_tryingToReverse;
-};
-
-class hknpVehicleDriverInputAnalogStatus
-{
-public:
-    char pad[0x10];
-    float m_positionX;
-    float m_positionY;
-    bool m_handbrakeButtonPressed;
-    bool m_reverseButtonPressed;
-};
-
-class hknpVehicleDriverInput
-{
-public:
-    struct FilteredDriverInputOutput
-    {
-        float m_acceleratorPedalInput;
-        float m_brakePedalInput;
-        float m_steeringWheelInput;
-        bool m_handbrakeOn;
-        bool m_tryingToReverse;
-    };
-};
-
-class hknpVehicleDefaultAnalogDriverInput
-{
-public:
-    virtual float calcAcceleratorInput(float deltaTime, const hknpVehicleInstance* vehicle,
-                                       const hknpVehicleDriverInputAnalogStatus* deviceStatus,
-                                       hknpVehicleDriverInput::FilteredDriverInputOutput& input) const;
-    void* pad;
-    float m_slopeChangePointX;
-    float m_initialSlope;
-    float m_deadZone;
-    bool m_autoReverse;
-};
-
-// src: PC_PDB_2019 0x141f95c30
-float hknpVehicleDefaultAnalogDriverInput::calcAcceleratorInput(float deltaTime, const hknpVehicleInstance* vehicle,
-                                                                const hknpVehicleDriverInputAnalogStatus* deviceStatus,
-                                                                hknpVehicleDriverInput::FilteredDriverInputOutput& input) const
-{
-    float acceleratorPedalInput = (vehicle->m_tryingToReverse && m_autoReverse) ? -deviceStatus->m_positionY : deviceStatus->m_positionY;
-    if (!m_autoReverse && vehicle->m_tryingToReverse)
-        return 1.0f;
-    if (acceleratorPedalInput > 0.0f)
-        return 0.0f;
-    return acceleratorPedalInput * -1.0f;
-}
-}   // namespace f4m_141f95c30
-
 // @f4 0x141f95cc0
 // hknpVehicleDefaultAnalogDriverInput::calcTryingToReverse   hknpvehicledefaultanalogdriverinput.cpp:117
 #pragma push_macro("g_vectorfConstants")

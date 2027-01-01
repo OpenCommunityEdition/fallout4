@@ -99,17 +99,6 @@ void* hclUpdateSomeVertexFramesOperator_ctor(Object* apArg1)
 }
 }   // namespace f4m_141e2f830
 
-// @f4 0x141e2f930
-// hclUpdateSomeVertexFramesOperator::spuElfsSupported   hclupdatesomevertexframesoperatorcpu.cpp:757
-namespace f4m_141e2f940 {
-class hclUpdateSomeVertexFramesOperator;
-
-unsigned int hclUpdateSomeVertexFramesOperator_spuElfsSupported(const hclUpdateSomeVertexFramesOperator*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141e2f940
-
 // @f4 0x141e2f940
 // hclUpdateSomeVertexFramesOperator::spuSupported   hclupdatesomevertexframesoperatorcpu.cpp:763
 namespace f4m_141e2f950 {
@@ -264,17 +253,6 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(Object* apArg1, void* apAr
     }
 }
 }   // namespace f4m_141e2fa30
-
-// @f4 0x141e2fbb0
-// hclUpdateSomeVertexFramesOperator::getTransformSetUsage   hclupdatesomevertexframesoperatorcpu.cpp:81
-namespace f4m_141e2fbc0 {
-class hclUpdateSomeVertexFramesOperator;
-
-// src: RTTI (slot 8 of hclUpdateSomeVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void hclUpdateSomeVertexFramesOperator_getTransformSetUsage(hclUpdateSomeVertexFramesOperator* object)
-{
-}
-}   // namespace f4m_141e2fbc0
 
 // @f4 0x141e2fbc0
 // hclUpdateSomeVertexFramesOperator::executeCpu   hclupdatesomevertexframesoperatorcpu.cpp:88

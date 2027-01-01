@@ -1,16 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_MeshKey.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKey; } }
+namespace Scaleform { namespace SIMD { namespace SSE { class __declspec(dllexport) InstructionSet; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySet; } }
 
+#include <xmmintrin.h>
+#include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_simd_sse.h"
+#include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_meshkey.h"
 #include "scaleform/render/render_primitive.h"
 
+template __m128 Scaleform::SIMD::SSE::InstructionSet::Constant<2147483647, 2147483647, 2147483647, 2147483647>();
 template Scaleform::Render::MeshKey * Scaleform::Construct<Scaleform::Render::MeshKey>(void *);
 template Scaleform::List<Scaleform::Render::MeshKey, Scaleform::Render::MeshKey>::List();
 template Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::Ptr(Scaleform::Render::MeshKeyManager *);
@@ -37,3 +45,4 @@ template void Scaleform::ListNode<Scaleform::Render::MeshKey>::RemoveNode();
 template void Scaleform::ListNode<Scaleform::Render::MeshKeySet>::RemoveNode();
 template void Scaleform::AtomicOps<Scaleform::Render::MeshKeyManager *>::Store_Release(Scaleform::Render::MeshKeyManager *volatile *, Scaleform::Render::MeshKeyManager *);
 template void Scaleform::AtomicValueBase<Scaleform::Render::MeshKeyManager *>::Store_Release(Scaleform::Render::MeshKeyManager *);
+template void Scaleform::Render::Matrix2x4<float>::Transform2x2(float *, float *) const;

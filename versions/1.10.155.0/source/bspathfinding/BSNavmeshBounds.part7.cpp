@@ -10,40 +10,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x142510180
-// BSNavmeshBounds::~BSNavmeshBounds   bsnavmeshbounds.cpp:57
-namespace f4m_142510190 {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
-extern "C" int DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct Cls_142510190 {
-    uint8_t unk00[0x18];
-    void* unk18;
-    void* unk20;
-};
-
-extern "C" void BSNavmeshBounds_dtor(Cls_142510190* self)
-{
-    if (self->unk18 != nullptr) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-        ScrapHeap_Deallocate(heap, self->unk18);
-    }
-    if (self->unk20 != nullptr) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-        ScrapHeap_Deallocate(heap, self->unk20);
-    }
-}
-}   // namespace f4m_142510190
-
 // @f4 0x142510210
 // BSNavmeshBounds::Read   bsnavmeshbounds.cpp:370
 namespace f4m_142510220 {
@@ -384,50 +350,6 @@ extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(Source_142510de0* sr
     vt->func30(obj, src->unk04);
 }
 }   // namespace f4m_142510de0
-
-// @f4 0x142510e20
-// BSCompressedNavmeshBounds::BSCompressedNavmeshBounds   bsnavmeshbounds.cpp:1040
-namespace f4m_142510e30 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-struct Vec3_142510e30
-{
-    float x, y, z;
-
-    void Reset()
-    {
-        x = NiPoint3_ZERO;
-        y = DAT_145c08da4;
-        z = DAT_145c08da8;
-    }
-};
-
-struct Bounds_142510e30
-{
-    Vec3_142510e30 min;     // 0x00
-    Vec3_142510e30 max;     // 0x0c
-    uint64_t a;             // 0x18
-    uint64_t b;             // 0x20
-    uint16_t flags;         // 0x28
-
-    Bounds_142510e30* Init()
-    {
-        min.Reset();
-        max.Reset();
-        a = 0;
-        b = 0;
-        flags = 0;
-        return this;
-    }
-};
-
-Bounds_142510e30* BSCompressedNavmeshBounds_ctor(Bounds_142510e30* self)
-{
-    return self->Init();
-}
-}   // namespace f4m_142510e30
 
 // @f4 0x142510e90
 // BSCompressedNavmeshBounds::~BSCompressedNavmeshBounds   bsnavmeshbounds.cpp:1046

@@ -2036,35 +2036,3 @@ void BSTArray<SaveForm, BSScrapArrayAllocator>::ConstructItems<unsigned, BGSForm
         new (item) SaveForm(aP0, aP1);
 }
 }   // namespace f4m_140ce0ed0
-
-// @f4 0x140ce1970
-// BGSSaveLoadChangesMap::SafeConditionalRemoveAt<`anonymous namespace'::ShouldRemoveFormFunctor>   bgssaveloadchangesmap.h:181
-namespace f4m_140ce1980 {
-struct Object;
-
-void BSReadWriteLock_LockForWrite(void*);
-void BSCRC32_GenerateCRC(unsigned int*, unsigned int, unsigned int);
-void BSReadWriteLock_UnlockWrite(void*);
-bool BSTScatterTableKernel_ConditionalRemoveAt(void*, void*, unsigned int, unsigned int*, void*);
-
-struct Guard
-{
-    explicit Guard(void* value) : pLock(value) {}
-    ~Guard() throw() { if (pLock != 0) BSReadWriteLock_UnlockWrite(pLock); }
-    void* pLock;
-};
-
-bool BGSSaveLoadChangesMap_SafeConditionalRemoveAt(Object* obj, unsigned int formID, void* functor)
-{
-    Guard guard((uint8_t*)obj + 0x30);
-    void* handler = functor;
-    unsigned int id = formID;
-    BSReadWriteLock_LockForWrite(guard.pLock);
-    uint8_t* base = (uint8_t*)obj + 8;
-    unsigned int crc;
-    BSCRC32_GenerateCRC(&crc, id, 0);
-    void* data = *(void**)(base + 0x20);
-    bool result = BSTScatterTableKernel_ConditionalRemoveAt(base, data, crc, &formID, handler);
-    return result;
-}
-}   // namespace f4m_140ce1980

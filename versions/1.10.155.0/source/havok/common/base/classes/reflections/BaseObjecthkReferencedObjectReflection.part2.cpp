@@ -5,17 +5,6 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1417b9d20
-// hkReferencedObject::staticClass   baseobjecthkreferencedobjectreflection.cpp:62
-namespace f4m_1417b9d30 {
-extern unsigned char hkReferencedObjectClass_f[];
-
-void* hkReferencedObject_staticClass()
-{
-    return hkReferencedObjectClass_f;
-}
-}   // namespace f4m_1417b9d30
-
 // @f4 0x1417b9d30
 // finishLoadedObjecthkReferencedObject   baseobjecthkreferencedobjectreflection.cpp:69
 namespace f4m_1417b9d40 {

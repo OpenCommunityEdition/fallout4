@@ -5,46 +5,6 @@
 #include "NiRefObject.h"
 #include <float.h>
 
-// @f4 0x141c36400
-// NiBSplineColorInterpolator::CopyMembers   nibsplinecolorinterpolator.cpp:147
-namespace f4m_141c36410 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-};
-
-struct Arg1
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-};
-
-void NiBSplineInterpolator_CopyMembers();
-
-void NiBSplineColorInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiBSplineInterpolator_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	unsigned int v0 = apThis->u40;
-	apArg1->u40 = v0;
-}
-}   // namespace f4m_141c36410
-
 // @f4 0x141c36450
 // NiBSplineColorInterpolator::LoadBinary   nibsplinecolorinterpolator.cpp:162
 namespace f4m_141c36460 {
@@ -247,56 +207,6 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SaveBinary(NiStream&
 }
 }   // namespace f4m_141c364e0
 
-// @f4 0x141c366a0
-// NiBSplineColorInterpolator::NiBSplineColorInterpolator   nibsplinecolorinterpolator.cpp:34
-namespace f4m_141c366b0 {
-// Constructor of NiBSplineColorInterpolator from a default color: no spline data or basis yet, the default value
-// copied, and the control-point handle invalid.  src: RTTI (class and vtable name)
-
-struct NiColorA
-{
-	float r;  // 00
-	float g;  // 04
-	float b;  // 08
-	float a;  // 0C
-};
-
-class __declspec(novtable) NiBSplineInterpolator
-{
-public:
-	// The NiBSplineInterpolator constructor (data, basis data), by placeholder.
-	NiBSplineInterpolator(void* a_data, void* a_basisData) { NiBSplineInterpolator_ctor(a_data, a_basisData); }
-
-	virtual void Unk00();
-
-	void NiBSplineInterpolator_ctor(void* a_data, void* a_basisData);
-
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	uint64_t unk20;  // 20
-	uint64_t unk28;  // 28
-};
-
-class NiBSplineColorInterpolator : public NiBSplineInterpolator  // src: RTTI
-{
-public:
-	NiBSplineColorInterpolator(const NiColorA& a_defaultValue);
-
-	virtual void Unk00();
-
-	NiColorA defaultValue;     // 30
-	uint32_t colorCPHandle;    // 40
-};
-
-NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA& a_defaultValue) :
-	NiBSplineInterpolator(0, 0),
-	defaultValue(a_defaultValue),
-	colorCPHandle(0xFFFF)
-{
-}
-}   // namespace f4m_141c366b0
-
 // @f4 0x141c36800
 // NiBSplineColorInterpolator::SetPoseValue   nibsplinecolorinterpolator.cpp:108
 namespace f4m_141c36810 {
@@ -394,31 +304,6 @@ uint32_t NiBSplineColorInterpolator::NiBSplineColorInterpolator_GetDegree(uint16
     return 0;
 }
 }   // namespace f4m_141c36890
-
-// @f4 0x141c368a0
-// NiBSplineColorInterpolator::GetChannelPosed   nibsplinecolorinterpolator.cpp:78
-namespace f4m_141c368b0 {
-// The check slot at 0x1e8.  src: reasoned name
-struct CheckVTable {
-    void* unknown[0x3d];
-    int32_t (*Test)(void* self, uint32_t value);  // 0x1e8
-};
-
-// The object carrying the check table.  src: reasoned name
-struct CheckObject {
-    CheckVTable* vtable;  // 0x00
-};
-
-// Tells whether the object reports no match for the zero id.
-// src: reasoned name
-bool CheckObject_IsEmpty(CheckObject* self, uint16_t id)
-{
-    for (uint16_t zero = 0; zero == id; ++zero)
-        return self->vtable->Test(self, 0) == 0;
-
-    return false;
-}
-}   // namespace f4m_141c368b0
 
 // @f4 0x142af1600
 // `dynamic initializer for 'NiBSplineColorInterpolator::ms_RTTI''   nibsplinecolorinterpolator.cpp:20

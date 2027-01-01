@@ -1,21 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpVehicleInstance.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/base/types/physics/contactpoint/hkcontactpoint.h"
 #include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
 #include "havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h"
+#include "havok/physics/physics/extensions/actions/hknpactionmanager.h"
 #include "havok/physics/physics/extensions/vehicle/hknpvehicleinstance.h"
 #include "havok/physics/physics/extensions/vehicle/wheelcollide/hknpvehiclewheelcollide.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -24,6 +26,9 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::construct<hknpVehicleInstance::WheelInfo>(hknpVehicleInstance::WheelInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>(hknpVehicleWheelCollide::CollisionDetectionWheelOutput *, int, hkTrait::TraitBool<0>);
 template hknpVehicleWheelCollide::CollisionDetectionWheelOutput * hkAllocateStack<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>(int, char const *);
@@ -56,9 +61,3 @@ template int hkArrayBase<hknpVehicleInstance::WheelInfo>::getSize() const;
 template struct Emit<void (hkpVehicleFrictionStatus::AxisStatus::*)(), &hkpVehicleFrictionStatus::AxisStatus::init>;
 template void hkArray<hknpVehicleInstance::WheelInfo, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

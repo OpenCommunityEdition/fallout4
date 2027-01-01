@@ -584,161 +584,6 @@ void DialogueCameraState::DialogueCameraState_HandleEvent(const DialogueCameraIn
 }
 }   // namespace f4m_14083abc0
 
-// @f4 0x14083b030
-// DialogueCameraState::GetTranslation   dialoguecamerastate.cpp:1076
-namespace f4m_14083b040 {
-// src: reasoned name. An object with a position at +0x200.
-class PositionedObject {
-public:
-    void DialogueCameraState_GetTranslation(NiPoint3* out) const;
-
-    char unk000[0x200];
-    NiPoint3 position;  // 200
-};
-
-// Copies the position out.
-void PositionedObject::DialogueCameraState_GetTranslation(NiPoint3* out) const
-{
-    *out = position;
-}
-}   // namespace f4m_14083b040
-
-// @f4 0x14083b060
-// DialogueCameraState::SetCameraRotation   dialoguecamerastate.cpp:1085
-namespace f4m_14083b070 {
-// src: reasoned name. The fields this function touches.
-struct Record_14083b070 {
-    char unk0[0x1f4];
-    float x;  // 1f4
-    float y;  // 1f8
-    float z;  // 1fc
-};
-
-// src: reasoned name. Stores the three floats at +0x1f4.
-void DialogueCameraState_SetCameraRotation(Record_14083b070* record, float x, float y, float z)
-{
-    record->x = x;
-    record->y = y;
-    record->z = z;
-}
-}   // namespace f4m_14083b070
-
-// @f4 0x14083b080
-// DialogueCameraState::SetCameraTranslation   dialoguecamerastate.cpp:1092
-namespace f4m_14083b090 {
-// src: reasoned name. An object whose position at +0x200 is set from a point.
-class PositionedTarget {
-public:
-    void DialogueCameraState_SetCameraTranslation(const NiPoint3& point);
-
-    char unk000[0x200];
-    NiPoint3 position;  // 200
-};
-
-// Sets the position.
-void PositionedTarget::DialogueCameraState_SetCameraTranslation(const NiPoint3& point)
-{
-    position = point;
-}
-}   // namespace f4m_14083b090
-
-// @f4 0x14083b0b0
-// DialogueCameraState::SetCameraTarget   dialoguecamerastate.cpp:1099
-namespace f4m_14083b0c0 {
-// src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class HandleRefObject {
-public:
-    virtual ~HandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long handleRefCount;  // 08
-};
-
-// src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct HandleTargetReference {
-    uint8_t unk00[0x20];
-    HandleRefObject handleRef;  // 20
-};
-
-// src: reasoned name. An object holding a reference at +0x180.
-struct ReferenceHolder180 {
-    char unk000[0x180];
-    HandleTargetReference* reference;  // 180
-};
-
-// src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
-// stores it and drops the old one's reference.
-void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTargetReference* const* source)
-{
-    HandleTargetReference* object = *source;
-    HandleTargetReference* old = holder->reference;
-    if (old != object) {
-        if (object) {
-            _InterlockedIncrement(&object->handleRef.handleRefCount);
-        }
-        holder->reference = object;
-        if (old) {
-            HandleRefObject* ref = &old->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
-                ref->DeleteThis();
-            }
-        }
-    }
-}
-}   // namespace f4m_14083b0c0
-
-// @f4 0x14083b100
-// DialogueCameraState::SetPlayOpening   dialoguecamerastate.cpp:1129
-namespace f4m_14083b110 {
-// src: reasoned name. The fields this function touches.
-struct Record_14083b110 {
-    char unk0[0x219];
-    bool flag;  // 219
-};
-
-extern bool DAT_14374d370;  // whether the flag may change
-
-// src: reasoned name. Stores the flag at +0x219 while DAT_14374d370 allows it.
-void DialogueCameraState_SetPlayOpening(Record_14083b110* record, bool flag)
-{
-    if (DAT_14374d370) {
-        record->flag = flag;
-    }
-}
-}   // namespace f4m_14083b110
-
-// @f4 0x14083b120
-// DialogueCameraState::SetEnteredFrom1stP   dialoguecamerastate.cpp:1137
-namespace f4m_14083b130 {
-// src: reasoned name. An object with a uint8_t field at +0x21b.
-struct FieldHolder_u8_21b {
-    char unk00[0x21b];
-    uint8_t field;  // 21b
-};
-
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void DialogueCameraState_SetEnteredFrom1stP(FieldHolder_u8_21b* holder, uint8_t value)
-{
-    holder->field = value;
-}
-}   // namespace f4m_14083b130
-
-// @f4 0x14083b130
-// DialogueCameraState::SetAllow1stP   dialoguecamerastate.cpp:1144
-namespace f4m_14083b140 {
-// src: reasoned name. An object with a uint8_t field at +0x21c.
-struct FieldHolder_u8_21c {
-    char unk00[0x21c];
-    uint8_t field;  // 21c
-};
-
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void DialogueCameraState_SetAllow1stP(FieldHolder_u8_21c* holder, uint8_t value)
-{
-    holder->field = value;
-}
-}   // namespace f4m_14083b140
-
 // @f4 0x14083b140
 // DialogueCameraState::PlayEventCamera   dialoguecamerastate.cpp:1153
 namespace f4m_14083b150 {
@@ -1047,22 +892,6 @@ void DialogueCameraState::PlayEventCamera(BGSCameraShot* apCamera, TESObjectREFR
 }
 }   // namespace f4m_14083b210
 
-// @f4 0x14083b300
-// DialogueCameraState::CheckClearData   dialoguecamerastate.cpp:964
-namespace f4m_14083b310 {
-extern unsigned char DAT_145a59161;
-void DialogueCameraState_ClearData();
-
-void DialogueCameraState_CheckClearData()
-{
-    if (DAT_145a59161 != 0)
-    {
-        DialogueCameraState_ClearData();
-        DAT_145a59161 = 0;
-    }
-}
-}   // namespace f4m_14083b310
-
 // @f4 0x14083b330
 // DialogueCameraState::ForceBackToLastSpeaker   dialoguecamerastate.cpp:1598
 namespace f4m_14083b340 {
@@ -1253,48 +1082,6 @@ void __fastcall DialogueCameraState_SaveGame(void *pDialogueCameraState, BGSSave
     pBuffer->iBufferPosition = newPosition;
 }
 }   // namespace f4m_14083b3f0
-
-// @f4 0x14083b440
-// DialogueCameraState::LoadGame   dialoguecamerastate.cpp:1637
-namespace f4m_14083b450 {
-extern "C" void ThirdPersonState_LoadGame(void* self);
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* a, uint32_t b, uint32_t c);
-extern "C" char DAT_14374d160;
-
-struct Cls_14083b450 {
-    void* vtable;
-};
-
-extern "C" void DialogueCameraState_LoadGame(Cls_14083b450* self, Cls_14083b450* arg)
-{
-    ThirdPersonState_LoadGame(self);
-    void** vtbl = *reinterpret_cast<void***>(arg);
-    typedef uint8_t (*Fn)(void*);
-    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(arg);
-    if (result >= 0x26) {
-        BGSLoadGameBuffer_LoadDataEndian(arg, &DAT_14374d160, 4, 4);
-    }
-}
-}   // namespace f4m_14083b450
-
-// @f4 0x14083b490
-// DialogueCameraState::Revert   dialoguecamerastate.cpp:1646
-namespace f4m_14083b4a0 {
-// src: reasoned name. An object torn down in two steps.
-class TwoStepObject {
-public:
-    void ThirdPersonState_Revert();  // first step
-    void DialogueCameraState_ClearData();  // second step
-    void DialogueCameraState_Revert();
-};
-
-// Runs both steps.
-void TwoStepObject::DialogueCameraState_Revert()
-{
-    ThirdPersonState_Revert();
-    DialogueCameraState_ClearData();
-}
-}   // namespace f4m_14083b4a0
 
 // @f4 0x14083b4c0
 // DialogueCameraState::SetCameraLocationAndTarget   dialoguecamerastate.cpp:1309
@@ -1911,38 +1698,6 @@ bool DialogueCameraState::FindNewCameraList()
 }
 }   // namespace f4m_14083bb00
 
-// @f4 0x14083be70
-// DialogueCameraState::ClearCurrentCamera   dialoguecamerastate.cpp:947
-namespace f4m_14083be80 {
-class ReleasedTarget;
-
-// src: reasoned name. An object with a target at +0x148 and the fields cleared with it.
-struct TargetCarrier {
-    char unk000[0x138];
-    void* targetData;          // 138
-    void* targetExtra;         // 140
-    ReleasedTarget* target;    // 148
-    char unk150[0x78];
-    void* cachedTarget;        // 1C8
-};
-
-void BGSCameraShot_FreeCamera(ReleasedTarget* target);  // lets the target go
-
-// src: reasoned name. Lets the target go and clears it with its data; a full reset also clears the extra fields.
-void DialogueCameraState_ClearCurrentCamera(TargetCarrier* carrier, bool full)
-{
-    if (carrier->target) {
-        BGSCameraShot_FreeCamera(carrier->target);
-    }
-    carrier->target = 0;
-    carrier->targetData = 0;
-    if (full) {
-        carrier->cachedTarget = 0;
-        carrier->targetExtra = 0;
-    }
-}
-}   // namespace f4m_14083be80
-
 // @f4 0x14083bed0
 // DialogueCameraState::ClearData   dialoguecamerastate.cpp:974
 namespace f4m_14083bee0 {
@@ -2164,100 +1919,6 @@ void DialogueCameraState_UpdatePlayerInput(Actor* self)
 }
 }   // namespace f4m_14083c380
 
-// @f4 0x14083cf20
-// <lambda_254be112faea3df247110f0014c12e9f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14083cf30 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_254be112_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_14083cf30
-
-// @f4 0x14083d050
-// <lambda_18948491a63950f37e4923dec8b24217>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14083d060 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_18948491_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14083d060
-
-// @f4 0x14083d070
-// <lambda_18948491a63950f37e4923dec8b24217>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14083d080 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_18948491(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14083d080
-
-// @f4 0x14083d290
-// ThirdPersonState::~ThirdPersonState   thirdpersonstate.h:28
-namespace f4m_14083d2a0 {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void* DAT_142d07a38;
-extern "C" void* DAT_142c5fba8;
-
-struct RefCounted_14083d2a0 {
-    void** vtable;
-    volatile long refCount;
-};
-
-struct ThirdPersonState_14083d2a0 {
-    void* vtable;
-    uint8_t unk08[0xC0];
-    void* unkC8;
-    uint8_t unkD0[0x10];
-    RefCounted_14083d2a0* unkE0;
-};
-
-extern "C" void ThirdPersonState_dtor(ThirdPersonState_14083d2a0* self)
-{
-    self->vtable = &DAT_142d07a38;
-    RefCounted_14083d2a0* ref = self->unkE0;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            reinterpret_cast<void(*)(RefCounted_14083d2a0*)>(ref->vtable[1])(ref);
-        }
-    }
-    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0xC8);
-    self->vtable = &DAT_142c5fba8;
-}
-}   // namespace f4m_14083d2a0
-
 // @f4 0x14083d330
 // DialogueCameraState::`scalar deleting destructor'
 namespace f4m_14083d340 {
@@ -2281,62 +1942,6 @@ void* DialogueCameraState_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14083d340
-
-// @f4 0x14083d390
-// ThirdPersonState::`scalar deleting destructor'
-namespace f4m_14083d3a0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0xc0];
-    unsigned char mc8; // +0xc8
-    uint8_t padc9[0x17];
-    Object2* me0; // +0xe0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void* vf1(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c5fba8[];
-extern unsigned char DAT_142d07a38[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*);
-
-void* ThirdPersonState_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d07a38;
-    if (apArg1->me0 != 0)
-    {
-        Object2* value = apArg1->me0;
-        if (_InterlockedDecrement((long*)&apArg1->me0->m8) == 0)
-        {
-            value->vf1(apArg2);
-        }
-    }
-    BSFixedString_dtor(&apArg1->mc8);
-    apArg1->m0 = DAT_142c5fba8;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14083d3a0
 
 // @f4 0x14083d470
 // UserEvents::QBack   usereventdefines.h:105
@@ -2508,19 +2113,6 @@ void InitIdentityMatrix_142a6eb80()
 }
 }   // namespace f4m_142a6eb80
 
-// @f4 0x142a6ebf0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a6ec00 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a6ec00
-
 // @f4 0x142a6ec00
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a6ec10 {
@@ -2547,31 +2139,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142a6ec20
 
-// @f4 0x142a6edf0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a6ee00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6ee00
-
-// @f4 0x142a6f5a0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a6f5b0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a6f5b0
-
 // @f4 0x142a6f600
 // `anonymous namespace'::`dynamic initializer for 'spInputLayer''   dialoguecamerastate.cpp:89
 namespace f4m_142a6f610 {
@@ -2584,50 +2151,6 @@ void init_spInputLayer()
     atexit_f(destroy_spInputLayer);
 }
 }   // namespace f4m_142a6f610
-
-// @f4 0x142a6f610
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a6f620 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a591b4;
-extern float DAT_145a591b8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a591b4 = fBS2HkScaleSC_f;
-    DAT_145a591b8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a6f620
-
-// @f4 0x142a6f640
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a6f650 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a591a4;
-extern float DAT_145a591a8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a591a4 = fHk2BSScaleSC;
-    DAT_145a591a8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6f650
-
-// @f4 0x142bc3a40
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bc3a50 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc3a50
 
 // @f4 0x142bc3a50
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

@@ -196,17 +196,6 @@ UnkObject *GFx_ImageFileKeyInterface_scalar_deleting_destructor(UnkObject *objec
 }
 }   // namespace f4m_1423a1cf0
 
-// @f4 0x1423a1d10
-// Scaleform::GFx::ImageFileKeyInterface::AddRef   gfx_imageresource.cpp:96
-namespace f4m_1423a1d20 {
-extern void Scaleform_RefCountImpl_AddRef(void* value);
-
-void GFx_ImageFileKeyInterface_AddRef(void*, void* value)
-{
-    Scaleform_RefCountImpl_AddRef(value);
-}
-}   // namespace f4m_1423a1d20
-
 // @f4 0x1423a1d20
 // Scaleform::GFx::ImageResource::CreateImageFileKey   gfx_imageresource.cpp:158
 namespace f4m_1423a1d30 {
@@ -341,16 +330,6 @@ unsigned __int64 GFx_ImageFileKeyInterface_GetHashCode(void*, Arg1* apArg1)
 }
 }   // namespace f4m_1423a1e50
 
-// @f4 0x1423a1e90
-// Scaleform::GFx::ImageFileKeyInterface::GetKeyType   gfx_imageresource.cpp:111
-namespace f4m_1423a1ea0 {
-// Returns the fixed type code 2.
-int GFx_ImageFileKeyInterface_GetKeyType()
-{
-    return 2;
-}
-}   // namespace f4m_1423a1ea0
-
 // @f4 0x1423a1eb0
 // Scaleform::GFx::ImageFileKeyInterface::KeyEquals   gfx_imageresource.cpp:123
 namespace f4m_1423a1ec0 {
@@ -456,17 +435,6 @@ bool ImageFileKeyInterface::KeyEquals(void* hdata, const ResourceKey& other) {
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1423a1ec0
-
-// @f4 0x1423a1f20
-// Scaleform::GFx::ImageFileKeyInterface::Release   gfx_imageresource.cpp:103
-namespace f4m_1423a1f30 {
-extern void Scaleform_RefCountImpl_Release(void* value);
-
-void GFx_ImageFileKeyInterface_Release(void*, void* value)
-{
-    Scaleform_RefCountImpl_Release(value);
-}
-}   // namespace f4m_1423a1f30
 
 // @f4 0x142b31ab0
 // Scaleform::GFx::`dynamic initializer for 'ImageFileKeyInterface_Instance''   gfx_imageresource.cpp:91

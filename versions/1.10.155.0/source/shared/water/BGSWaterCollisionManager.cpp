@@ -3,6 +3,7 @@
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/water/bgswatercollisionmanager.h"
 #include "shared/water/bgswatercollisionmanager.local.h"
 
 SettingT<INISettingCollection> fFloatingObjectFlattenedPrecisionMod("fFloatingObjectFlattenedPrecisionMod:Havok", 0.01f);
@@ -15,6 +16,10 @@ SettingT<INISettingCollection> fFloatingObjectBobbingForceMultiplier("fFloatingO
 SettingT<INISettingCollection> fWaterGravityFactor("fWaterGravityFactor:Havok", 0.1f);
 
 namespace BGSWaterCollisionManager {
+
+void Update(float afDeltaTime) {
+    BGSWaterUpdateI::UpdateAll(afDeltaTime);
+}
 
 const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &RefInWater::QRefHandle() const {
     return hRef;

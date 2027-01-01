@@ -60,55 +60,6 @@ FlatScreenModel::~FlatScreenModel()
 }
 }   // namespace f4m_140a01e60
 
-// @f4 0x140a01f20
-// FlatScreenModel::ProcessEvent   flatscreenmodel.cpp:76
-namespace f4m_140a01f30 {
-// A named render target of the interface (enabled flag at +0x4c).
-class UIRenderTarget
-{
-public:
-    char m_pad[0x4c];
-    bool enabled;  // +0x4c
-};
-
-class UI;
-
-UIRenderTarget* Interface3D_Renderer_GetByName(const BSFixedString& name);
-bool UI_CustomRendererHasQuads(UI* ui, const BSFixedString& menuName);
-void Interface3D_Renderer_Enable(UIRenderTarget* target, bool flag);
-void Interface3D_Renderer_Disable(UIRenderTarget* target);
-
-extern UI* DAT_1458d0898;
-
-// src: RTTI (FlatScreenModel vtable, slot 1)
-class FlatScreenModel
-{
-public:
-    int ProcessEvent(const void* event, void* source);
-
-    char m_pad[0x10];
-    BSFixedString menuName;  // +0x10
-};
-
-// src: reasoned name (event sink slot). Turns the menu's render target on or off to follow whether the menu is open.
-int FlatScreenModel::ProcessEvent(const void* event, void* source)
-{
-    UIRenderTarget* target = Interface3D_Renderer_GetByName(menuName);
-    if (target)
-    {
-        bool open = UI_CustomRendererHasQuads(DAT_1458d0898, menuName);
-        if (open != target->enabled)
-        {
-            if (open)
-                Interface3D_Renderer_Enable(target, false);
-            else
-                Interface3D_Renderer_Disable(target);
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140a01f30
-
 // @f4 0x140a01fa0
 // FlatScreenModel::InitModel   flatscreenmodel.cpp:100
 namespace f4m_140a01fb0 {

@@ -166,33 +166,6 @@ BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier() throw()
 }
 }   // namespace f4m_141f71de0
 
-// @f4 0x141f71ea0
-// BSRagdollContactListenerModifier::collectBindables   bsragdollcontactlistenermodifier.cpp:86
-namespace f4m_141f71eb0 {
-struct Visitor_141f71eb0 {
-    virtual void Visit(void* object);
-};
-
-struct Listener_141f71eb0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Accept(Visitor_141f71eb0* visitor);
-};
-
-// src: RTTI (slot 4 of BSRagdollContactListenerModifier's vtable); the function's name is not known. Lets the visitor
-// visit the modifier, then hands it to the modifier's listener (+0x68) when there is one.
-void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor_141f71eb0* visitor)
-{
-    visitor->Visit(object);
-    Listener_141f71eb0* listener = *reinterpret_cast<Listener_141f71eb0**>(object + 0x68);
-    if (listener) {
-        listener->Accept(visitor);
-    }
-}
-}   // namespace f4m_141f71eb0
-
 // @f4 0x141f71ee0
 // BSRagdollContactListenerModifier::cloneNode   bsragdollcontactlistenermodifier.cpp:79
 namespace f4m_141f71ef0 {
@@ -218,28 +191,6 @@ void* AllocAndConstruct_141f71ef0(void* arg) {
     return mem ? BSRagdollContactListenerModifier_ctor_3(mem, arg) : 0;
 }
 }   // namespace f4m_141f71ef0
-
-// @f4 0x141f71f30
-// BSRagdollContactListenerModifier::activate   bsragdollcontactlistenermodifier.cpp:99
-namespace f4m_141f71f40 {
-void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, unsigned char);
-
-void BSRagdollContactListenerModifier_activate(void* apArg1, void* apArg2)
-{
-    BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 1);
-}
-}   // namespace f4m_141f71f40
-
-// @f4 0x141f71f50
-// BSRagdollContactListenerModifier::deactivate   bsragdollcontactlistenermodifier.cpp:106
-namespace f4m_141f71f60 {
-void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, int);
-
-void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* apArg2)
-{
-    BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 0);
-}
-}   // namespace f4m_141f71f60
 
 // @f4 0x141f72300
 // BSRagdollContactListenerModifier::update   bsragdollcontactlistenermodifier.cpp:114

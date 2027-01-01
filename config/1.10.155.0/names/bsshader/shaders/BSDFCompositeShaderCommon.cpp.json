@@ -2,7 +2,6 @@
 "2": {
 "?BSDFCompositeShaderMacros_Get@f4m_1428de8c0@@YAPEAUShaderDefine_1428de8c0@1@IPEAU21@@Z": "?Get@BSDFCompositeShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?BSDFCompositeShaderMacros_GetPixelShaderID@f4m_1428deb60@@YAII@Z": "?GetPixelShaderID@BSDFCompositeShaderMacros@@YAII@Z",
-"?BSDFCompositeShaderMacros_GetVertexShaderID@f4m_1428deb50@@YAII@Z": "?GetVertexShaderID@BSDFCompositeShaderMacros@@YAII@Z",
 "?BSDFCompositeShaderSamplers_GetString@f4m_1428de7d0@@YAPEAEI@Z": "?GetString@BSDFCompositeShaderSamplers@@YAPEBDI@Z",
 "?DAT_143094008@f4m_1428de7d0@@3PAEA": "??_C@_0N@ECEABIMO@DepthSampler?$AA@",
 "?DAT_1430941b8@f4m_1428de7d0@@3PAEA": "??_C@_0O@MDJDOHLD@NormalSampler?$AA@",

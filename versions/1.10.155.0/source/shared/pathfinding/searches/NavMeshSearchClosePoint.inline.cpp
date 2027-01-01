@@ -3,10 +3,12 @@
 struct __declspec(dllexport) BSFastNavmeshTriLocation;
 struct __declspec(dllexport) BSNavmeshFlagFilters;
 struct __declspec(dllexport) BSFastNavmeshTriHandle;
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSNavmesh;
 class __declspec(dllexport) PathingRequestClosePoint;
 struct __declspec(dllexport) BSNavmeshTriangle;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -28,6 +30,8 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathinglockdata.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestclosepoint.h"
@@ -43,6 +47,8 @@ template void BSTArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHand
 template void BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshEdgeHandle const &>(unsigned int, unsigned int, BSFastNavmeshEdgeHandle const &);
 template void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshTriLocation const &>(unsigned int, unsigned int, BSFastNavmeshTriLocation const &);
 template unsigned int Find<BSNavmeshInfo const *, ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo *>, BSScrapArrayAllocator, BSNavmeshInfo *>(BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator> const &, BSNavmeshInfo *const &, unsigned int, ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo *> const &);
+template CREATE_ASTARNODE_RESULT AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::GetOrCreateAStarNode<CopyConstructNodeHelper<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>>(unsigned __int64, float, CopyConstructNodeHelper<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> const &, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *&);
+template CREATE_ASTARNODE_RESULT AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::GetOrCreateAStarNode<DefaultConstructNodeHelper<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>>(unsigned __int64, float, DefaultConstructNodeHelper<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> const &, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *&);
 template void AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::GetPathToNode<BSScrapArrayAllocator>(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> const *, BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator> &, BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator> &);
 template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::InsertEntry<BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor>(BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *&, unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor &, bool);
 template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::InsertEntryAtRoot<BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor>(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor &, bool);

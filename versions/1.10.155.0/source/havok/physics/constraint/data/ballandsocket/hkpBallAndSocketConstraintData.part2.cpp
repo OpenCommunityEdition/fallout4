@@ -1,32 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x14192d4f0
-// hkpBallAndSocketConstraintData::setMaximumLinearImpulse   hkpballandsocketconstraintdata.cpp:45
-namespace f4m_14192d500 {
-// src: PC_PDB_2019 0x14192d500
-
-class hkpBallAndSocketConstraintData
-{
-public:
-    virtual void setMaximumLinearImpulse(float maxLinearImpulse);
-
-private:
-    // The constraint's data block is not described by the shared headers; the
-    // impulse limit and the flag saying whether it is a real limit sit here.
-    unsigned char m_data[0x4c];
-    float m_maxLinearImpulse;
-    unsigned char m_state[0xd];
-    bool m_maxLinearImpulseSet;
-};
-
-void hkpBallAndSocketConstraintData::setMaximumLinearImpulse(float maxLinearImpulse)
-{
-    m_maxLinearImpulse = maxLinearImpulse;
-    m_maxLinearImpulseSet = maxLinearImpulse < 3.40282e38f;
-}
-}   // namespace f4m_14192d500
-
 // @f4 0x14192d5e0
 // hkpBallAndSocketConstraintData::getRuntimeInfo   hkpballandsocketconstraintdata.cpp:77
 namespace f4m_14192d5f0 {

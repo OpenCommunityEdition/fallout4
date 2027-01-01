@@ -1,0 +1,61 @@
+#include "bsmain/bsmultibound.h"
+#include "bsmain/bsmultiboundshape.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+BSMultiBound::BSMultiBound() {
+    spShape = 0;
+    uiBoundFrameCount = 0;
+    spShape = 0;
+}
+
+void BSMultiBound::CopyMembers(BSMultiBound *pDest, NiCloningProcess &arCloneData) {
+    NiObject::CopyMembers(pDest, arCloneData);
+    NiObject *pCreateClone = spShape->CreateClone(arCloneData);
+    pDest->spShape = static_cast<BSMultiBoundShape *>(pCreateClone);
+}
+
+void BSMultiBound::LoadBinary(NiStream &arStream) {
+    NiObject::LoadBinary(arStream);
+    arStream.ReadLinkID();
+}
+
+void BSMultiBound::LinkObject(NiStream &arStream) {
+    NiObject::LinkObject(arStream);
+    NiObject *pObjectFromLinkID = arStream.GetObjectFromLinkID();
+    spShape = static_cast<BSMultiBoundShape *>(pObjectFromLinkID);
+}
+
+bool BSMultiBound::RegisterStreamables(NiStream &arStream) {
+    if (!NiObject::RegisterStreamables(arStream))
+        return false;
+    spShape->RegisterStreamables(arStream);
+    return true;
+}
+
+void BSMultiBound::SaveBinary(NiStream &arStream) {
+    NiObject::SaveBinary(arStream);
+    arStream.SaveLinkID(spShape);
+}
+
+bool BSMultiBound::IsEqual(NiObject *apObject) {
+    NiObject::IsEqual(apObject);
+    return spShape == static_cast<BSMultiBound *>(apObject)->spShape &&
+        uiBoundFrameCount == static_cast<BSMultiBound *>(apObject)->uiBoundFrameCount;
+}
+
+namespace CreateNS_BSMultiBound {
+
+NiObject *Create() {
+    return BSMultiBound::CreateObject();
+}
+
+}  // namespace CreateNS_BSMultiBound
+
+bool BSMultiBound::GetPointWithin(const NiPoint3 &aPoint) const {
+    if (spShape)
+        return spShape->GetPointWithin(aPoint);
+    return false;
+}

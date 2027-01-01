@@ -10,6 +10,7 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nicollision/nicollisiondata.h"
 #include "gamebryo/corelibs/nicollision/nicollisiongroup.h"
 #include "gamebryo/corelibs/nicollision/nicollisiontraversals.h"
+#include "gamebryo/corelibs/nicollision/nicollisiontraversals.local.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"

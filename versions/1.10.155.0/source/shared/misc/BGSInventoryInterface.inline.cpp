@@ -6,19 +6,26 @@ class __declspec(dllexport) BGSInventoryInterface;
 namespace InventoryInterface { class __declspec(dllexport) Handle; }
 class __declspec(dllexport) BGSInventoryItem;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/misc/bgsinventoryequipslots.h"
 #include "shared/misc/bgsinventoryinterface.h"
+#include "shared/misc/bgsinventoryinterface.local.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
@@ -33,6 +40,7 @@ template void BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *,
 template void BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::ConstructItems<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>(unsigned int, unsigned int, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int);
 template unsigned int Find<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, ArrayEqualFunctor<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>(BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *> const &);
 template unsigned int Find<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>(BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const &);
+template unsigned int FindFirstGreaterEqualSorted<BGSInventoryInterface::Agent, BGSInventoryInterface, BSTArrayHeapAllocator, unsigned int>(BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator> const &, unsigned int const &, BGSInventoryInterface const &, bool &);
 template bool IsInArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, ArrayEqualFunctor<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>(BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const &, ArrayEqualFunctor<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *> const &);
 template bool IsInArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>(BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const &);
 template BSTArrayConstIterator<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *>::BSTArrayConstIterator(BSTEventSink<InventoryInterface::FavoriteChangedEvent> *const *);

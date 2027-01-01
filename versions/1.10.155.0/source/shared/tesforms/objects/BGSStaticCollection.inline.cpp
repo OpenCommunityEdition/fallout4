@@ -5,11 +5,14 @@ class __declspec(dllexport) hkHalf;
 class __declspec(dllexport) hkQuaternionf;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) bhkNPCollisionObject;
 class __declspec(dllexport) NiCloningProcess;
 
 #include <functional>
 #include <xtr1common>
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -19,8 +22,11 @@ class __declspec(dllexport) NiCloningProcess;
 #include "bscore/bstscattertable.h"
 #include "bshavok/bhkcollisionfilterdefs.h"
 #include "bshavok/bhknpcollisionobject.h"
+#include "bshavok/bhkphysicssystem.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/iomanagerdef.h"
+#include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceconstants.h"
@@ -40,6 +46,7 @@ class __declspec(dllexport) NiCloningProcess;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
@@ -48,6 +55,7 @@ class __declspec(dllexport) NiCloningProcess;
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgsstaticcollection.h"
+#include "shared/tesforms/objects/bgsstaticcollection.local.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
@@ -79,6 +87,7 @@ template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelD
 template COL_LAYER && std::move<COL_LAYER &>(COL_LAYER &);
 template void hkHalf::set<1>(float const &);
 template void hkHalf::setReal<1>(float const &);
+template BSAutoQueuedResourceCollection<QueuedBGSStaticCollection>::BSAutoQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *);
 template BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
@@ -96,6 +105,7 @@ template BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTSmartPointer<BGSStaticCollection::RootFacade::HandleArray, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BGSStaticCollection::RootFacade::HandleArray *);
+template BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount>::BSTSmartPointer(QueuedBGSStaticCollection *);
 template ConcreteFormFactory<BGSStaticCollection, 37>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSStaticCollection, 37, 69, 9>::ConcreteObjectFormFactory(char const *);
 template hkLocalArray<hknpBodyCinfo>::hkLocalArray(int);
@@ -106,6 +116,7 @@ template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::P
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSAutoQueuedResourceCollection<QueuedBGSStaticCollection>::~BSAutoQueuedResourceCollection();
 template BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::~BSTArray();
@@ -122,23 +133,29 @@ template BSTScatterTableDefaultHashPolicy<TESBoundObject *>::~BSTScatterTableDef
 template BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer();
 template ConcreteFormFactory<BGSStaticCollection, 37>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<BGSStaticCollection, 37, 69, 9>::~ConcreteObjectFormFactory();
 template std::_Func_class<void, TESBoundObject *, BGSStaticCollection::REF_COL_DATA const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<void (TESBoundObject *, BGSStaticCollection::REF_COL_DATA const &)>::~function();
 template hkLocalArray<hknpBodyCinfo>::~hkLocalArray();
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
+template BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount>::operator=(QueuedBGSStaticCollection *);
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> & BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>::operator=(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> &&);
 template SettingT<INISettingCollection> const & SettingT<INISettingCollection>::operator=(bool);
 template hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant> & hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>::operator=(hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>);
 template void hkRefPtr<hkLocalFrame>::operator=(hkRefPtr<hkLocalFrame> const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSSimpleList<BGSStaticCollection::REF_COL_DATA> *const &);
+template bool BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount>::operator!() const;
 template bool BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template struct Emit<bool (BGSStaticCollection::REF_COL_DATA::*)(const BGSStaticCollection::REF_COL_DATA &) const, &BGSStaticCollection::REF_COL_DATA::operator==>;
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template struct Emit<bool (BGSStaticCollection::REF_COL_DATA::*)(const BGSStaticCollection::REF_COL_DATA &) const, &BGSStaticCollection::REF_COL_DATA::operator!=>;
+template NiPointer<bhkPhysicsSystem>::operator bhkPhysicsSystem *() const;
+template BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount> const & BSAutoQueuedResourceCollection<QueuedBGSStaticCollection>::operator->();
 template BGSStaticCollection::RootFacade::HandleArray * BSTSmartPointer<BGSStaticCollection::RootFacade::HandleArray, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template QueuedBGSStaticCollection * BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRefCount>::operator->() const;
 template NiPointer<NiNode> & BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
@@ -212,8 +229,10 @@ template BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection
 template BSSimpleList<BGSStaticCollection::REF_COL_DATA> *const & BSTScatterTableDefaultKVStorage<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *>::QValue() const;
 template BSSimpleList<BGSStaticCollection::REF_COL_DATA> *const & BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template void BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTSmartPointerGamebryoRefCount<QueuedBGSStaticCollection>::Release(QueuedBGSStaticCollection *);
 template bool BSTHashMapBase<BSTHashMapTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, BSTDefaultScatterTable<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *>>>::Remove(TESBoundObject *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Remove(BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESBoundObject *const &);
+template void BSSimpleList<BGSStaticCollection::REF_COL_DATA>::RemoveAll(void (*)(BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, void *), void *);
 template void BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);

@@ -70,20 +70,6 @@ hclMeshBoneDeformOperator::hclMeshBoneDeformOperator()
 }
 }   // namespace f4m_141dfc3d0
 
-// @f4 0x141dfc470
-// hclMeshBoneDeformOperator::~hclMeshBoneDeformOperator   hclmeshbonedeformoperator.h:34
-namespace f4m_141dfc480 {
-struct ArrayAllocator;
-struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
-struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-extern void* DAT_142e88d48[];extern void* DAT_142e858f8[];extern void* DAT_142c4a7c0[];
-struct Subobject {unsigned long long unk00,unk08,unk10;void hkStringPtr_dtor();};
-struct Owner{void* vtable;unsigned long long unk08;Subobject sub;ArrayStorage first,second;void hclMeshBoneDeformOperator_dtor();};
-void Owner::hclMeshBoneDeformOperator_dtor(){vtable=DAT_142e88d48;second.release(2);first.release(80);vtable=DAT_142e858f8;sub.hkStringPtr_dtor();vtable=DAT_142c4a7c0;}
-}   // namespace f4m_141dfc480
-
 // @f4 0x142b0ca30
 // `dynamic initializer for 'hclMeshBoneDeformOperatorClass''   hclmeshbonedeformoperatorreflection.cpp:110
 namespace f4m_142b0ca40 {

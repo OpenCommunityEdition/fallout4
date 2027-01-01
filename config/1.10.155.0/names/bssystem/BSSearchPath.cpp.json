@@ -13,5 +13,10 @@
 "?NiSearchPath_ctor@f4m_141b672a0@@YAPEAUSearchPathA@1@PEAU21@@Z": "??0NiSearchPath@@QEAA@XZ",
 "?NiSearchPath_dtor@f4m_141b67350@@YAXPEAVBSSearchPath@1@@Z": "??1NiSearchPath@@UEAA@XZ",
 "?ScalarDeletingDestructor@f4m_141b67350@@YAPEAXPEAVBSSearchPath@1@I@Z": "??_EBSSearchPath@@UEAAPEAXI@Z"
+},
+"3": {
+"?BSSearchPath_Access@f4m_141b67290@@YA_NPEBVBSSearchPath@1@@Z": "?Access@BSSearchPath@@UEAA_NPEAD@Z",
+"?BSSearchPath_GetNextSearchPath@f4m_141b67250@@YA_NPEAULookup_141b67250@1@PEAD@Z": "?GetNextSearchPath@BSSearchPath@@UEAA_NPEADI@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z"
 }
 }

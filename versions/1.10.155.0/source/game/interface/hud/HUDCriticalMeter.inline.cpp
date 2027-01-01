@@ -5,10 +5,18 @@ class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) HUDMeter;
 class __declspec(dllexport) BSGFxObject;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/components/bsgfxobject.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudmeterbase.h"
 #include "scaleform/gfx/gfx_player.h"

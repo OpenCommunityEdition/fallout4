@@ -1,37 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x142451270
-// Scaleform::Render::RectPacker::RectPacker   render_rectpacker.cpp:31
-namespace f4m_142451280 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And4And20And28And30And38And48And50And58And60And70And78And80And88And98AndA0AndA8AndB0AndC0AndC8AndD0AndD8(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0x400;
-    *reinterpret_cast<uint32_t*>(fields + 4) = 0x400;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 48) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 96) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 112) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 120) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 128) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 136) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 152) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 160) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 168) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 176) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 192) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 200) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 208) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 216) = 0;
-    return fields;
-}
-}   // namespace f4m_142451280
-
 // @f4 0x142451440
 // Scaleform::Render::RectPacker::GetNumBytes   render_rectpacker.cpp:35
 namespace f4m_142451450 {

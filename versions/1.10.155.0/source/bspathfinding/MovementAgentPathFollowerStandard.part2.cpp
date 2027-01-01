@@ -2469,62 +2469,6 @@ void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerSt
 }
 }   // namespace f4m_14250a7b0
 
-// @f4 0x14250b580
-// PathIdleData::PathIdleData   pathfollowerstateplayidle.h:51
-namespace f4m_14250b590 {
-struct BSIntrusiveRefCounted
-{
-    uint32_t refCount;
-    BSIntrusiveRefCounted() : refCount(0) {}
-};
-
-struct MovementCorrection
-{
-    MovementCorrection();
-    ~MovementCorrection();
-    uint8_t correctionData[156];
-};
-
-struct IdleMovementData
-{
-    IdleMovementData();
-    ~IdleMovementData();
-    uint8_t movementData[208];
-};
-
-struct BSFixedString
-{
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
-struct IdleResultMovementData : IdleMovementData
-{
-    BSFixedString idleName;
-    uint32_t idleFlags;
-    IdleResultMovementData() : idleFlags(0) {}
-};
-
-class PathIdleData : public BSIntrusiveRefCounted
-{
-public:
-    PathIdleData();
-
-    MovementCorrection Correction;
-    IdleResultMovementData IdleData;
-    float StrafingZAngle;
-    bool UsingGoalAngle;
-    bool StrafingIdle;
-};
-
-// src: PC_PDB_2019 0x14250b590
-PathIdleData::PathIdleData()
-    : StrafingZAngle(0.0f), UsingGoalAngle(false), StrafingIdle(false)
-{
-}
-}   // namespace f4m_14250b590
-
 // @f4 0x142b3ae30
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterMovementAgentPathFollowerStandard''   movementagentpathfollowerstandard.cpp:280
 namespace f4m_142b3ae40 {

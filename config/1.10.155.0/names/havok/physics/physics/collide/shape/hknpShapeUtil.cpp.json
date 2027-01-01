@@ -75,7 +75,6 @@
 "10": {
 "??0hknpInplaceTriangleShape@f4m_1417bbb00@@QEAA@M@Z": "??0hknpInplaceTriangleShape@@QEAA@M@Z",
 "??_7hknpFlippedGetClosestPointsQueryCollector@f4m_1417be4a0@@6B@": "??_7hknpFlippedGetClosestPointsQueryCollector@@6B@",
-"?DAT_142dc27a0@f4m_1417b9f40@@3T__m128@@B": "__xmm@3727c5ac3727c5ac3727c5ac3727c5ac",
 "?DAT_143828480@f4m_1417bcdb0@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
 "?DAT_143828650@f4m_1417ba080@@3VhkQuaternionf@1@A": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
 "?DAT_143828680@f4m_1417bcdb0@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x230",
@@ -94,10 +93,6 @@
 "?hkArray_pushBack_3@f4m_1417bee70@@YAXPEAUEntryArray_1417bee70@1@PEBUObject_1417bee70@1@@Z": "?pushBack@?$hkArray@VhkTransformf@@UhkContainerHeapAllocator@@@@QEAAXAEBVhkTransformf@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_1417bee70@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerTempAllocator_s_alloc@f4m_1417be6c0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
-"?hkMath_equal@f4m_1417b9f40@@YA_NMM@Z": "hkMath::equal",
-"?hkMath_quadFabs@hkMath@f4m_1417b9f20@@YA?AT__m128@@AEBT3@@Z": "hkMath::quadFabs",
-"?hkMath_quadReciprocal@f4m_1417b9ed0@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
-"?hkMath_quadReciprocalSquareRoot@f4m_1417b9ef0@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
 "?hkTransformf_setMul@f4m_1417bcdb0@@YAXPEAVhkTransformf@@AEBV2@1@Z": "?setMul@hkTransformf@@QEAAXAEBV1@0@Z",
 "?hknpClosestPointFuncs_compoundVsCompound@f4m_1417bd0f0@@YAXPEAXPEAUDispatchSource@1@0PEAUDispatchField@1@_K33E3@Z": "?compoundVsCompound@hknpClosestPointFuncs@?A0x30a82f2d@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "?hknpClosestPointFuncs_compoundVsShape@f4m_1417bcdb0@@YAXPEAUhknpCollisionQueryContext@1@AEBUQueryTarget@1@AEBUhknpShapeQueryInfo@1@PEBX33AEBVhkTransformf@@_NPEAX@Z": "?compoundVsShape@hknpClosestPointFuncs@?A0x30a82f2d@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",

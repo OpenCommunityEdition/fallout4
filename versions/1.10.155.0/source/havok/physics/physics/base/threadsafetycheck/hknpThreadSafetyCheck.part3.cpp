@@ -255,47 +255,6 @@ void hknpThreadSafetyCheck::hknpThreadSafetyCheck_releaseWriteAccess()
 }
 }   // namespace f4m_1414b28c0
 
-// @f4 0x1414b2a00
-// hknpThreadSafetyCheck::setEnabled   hknpthreadsafetycheck.cpp:146
-namespace f4m_1414b2a10 {
-// src: PC_PDB_2019 0x1414b2a10  hknpThreadSafetyCheck::setEnabled
-struct hknpThreadSafetyCheck
-{
-    uint8_t pad0[0x30];      // 0x00
-    uint8_t enabled;          // 0x30
-    void setEnabled(bool enabled);
-};
-
-void hknpThreadSafetyCheck::setEnabled(bool enabled)
-{
-    this->enabled = enabled;
-}
-}   // namespace f4m_1414b2a10
-
-// @f4 0x1414b2a20
-// hknpThreadSafetyCheck::State::operator=   hknpthreadsafetycheck.h:91
-namespace f4m_1414b2a30 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-
-Object2* hknpThreadSafetyCheck_State_op_assign(Object2* apArg1, Object* apArg2)
-{
-    apArg1->m0 = apArg2->m0;
-    return apArg1;
-}
-}   // namespace f4m_1414b2a30
-
 // @f4 0x1414b2a30
 // BSHavokErrorStuff::BSHavokErrorIsTrue   hkbasedefs.h:303
 namespace f4m_1414b2a40 {
@@ -309,17 +268,3 @@ bool BSHavokErrorIsTrue()
 }
 }
 }   // namespace f4m_1414b2a40
-
-// @f4 0x1414b2a50
-// hknpThreadSafetyCheck::getThreadId   hknpthreadsafetycheck.h:79
-namespace f4m_1414b2a60 {
-extern uint64_t hkThread_getMyThreadId(void);
-
-uint32_t hknpThreadSafetyCheck_getThreadId(void)
-{
-  uint32_t value1;
-
-  value1 = (uint32_t)hkThread_getMyThreadId();
-  return value1 & 0xffffff;
-}
-}   // namespace f4m_1414b2a60

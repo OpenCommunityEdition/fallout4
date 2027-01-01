@@ -1,7 +1,12 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterlifespanctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
 NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
@@ -10,17 +15,32 @@ NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr(const char *pcModifierName)
 NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr() {
 }
 
+void NiPSysEmitterLifeSpanCtlr::GetTargetFloatValue(float &fValue) {
+    fValue = static_cast<NiPSysEmitter *>(m_pkModifier)->GetLifeSpan();
+}
+
+void NiPSysEmitterLifeSpanCtlr::SetTargetFloatValue(float fValue) {
+    static_cast<NiPSysEmitter *>(m_pkModifier)->SetLifeSpan(fValue);
+}
+
 void NiPSysEmitterLifeSpanCtlr::CopyMembers(NiPSysEmitterLifeSpanCtlr *pkDest, NiCloningProcess &kCloning) {
     NiPSysModifierFloatCtlr::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiPSysEmitterLifeSpanCtlr {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysEmitterLifeSpanCtlr::CreateObject();
 }
 
 }  // namespace CreateNS_NiPSysEmitterLifeSpanCtlr
+
+NiObject *NiPSysEmitterLifeSpanCtlr::CreateObject() {
+    AutoMemContext tempMemContext7(MC_GB_PARTICLES, false, __FILE__, __LINE__);
+    NiObject *pObject;
+    pObject = new NiPSysEmitterLifeSpanCtlr;
+    return pObject;
+}
 
 void NiPSysEmitterLifeSpanCtlr::LoadBinary(NiStream &kStream) {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);

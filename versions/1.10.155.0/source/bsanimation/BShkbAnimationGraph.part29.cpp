@@ -26,55 +26,6 @@
 #include <cstdint>
 #include <locale.h>
 
-// @f4 0x14161b6a0
-// BSAnimationGraphEventUtils::QStateEnterPayload   bshkbanimationgraph.cpp:99
-namespace f4m_14161b6b0 {
-extern int DAT_145b02e88;
-extern unsigned char StateEnterPayloadNameSC_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QStateEnterPayload_2_destroy_StateEnterPayloadNameSC();
-
-void* BSAnimationGraphEventUtils_QStateEnterPayload()
-{
-    if ((DAT_145b02e88 & 1) == 0)
-    {
-        DAT_145b02e88 = DAT_145b02e88 | 1;
-        BSFixedString_ctor(StateEnterPayloadNameSC_f, "Enter");
-        atexit_f(QStateEnterPayload_2_destroy_StateEnterPayloadNameSC);
-    }
-    return StateEnterPayloadNameSC_f;
-}
-}   // namespace f4m_14161b6b0
-
-// @f4 0x14161b700
-// BSAnimationGraphEventUtils::QStateExitPayload   bshkbanimationgraph.cpp:105
-namespace f4m_14161b710 {
-struct FixedString
-{
-    const char* text;
-};
-
-extern FixedString StateExitPayloadNameSC_f;
-extern uint32_t DAT_145b02e98;
-void QStateExitPayload_2_destroy_StateExitPayloadNameSC();
-
-void BSFixedString_ctor(FixedString* destination, const char* text);
-int atexit_f(void (*cleanup)());
-
-FixedString* BSAnimationGraphEventUtils_QStateExitPayload()
-{
-    const uint32_t initialized = 1;
-    if (!(DAT_145b02e98 & initialized))
-    {
-        DAT_145b02e98 |= initialized;
-        BSFixedString_ctor(&StateExitPayloadNameSC_f, "Exit");
-        atexit_f(QStateExitPayload_2_destroy_StateExitPayloadNameSC);
-    }
-    return &StateExitPayloadNameSC_f;
-}
-}   // namespace f4m_14161b710
-
 // @f4 0x14161baf0
 // BShkbAnimationGraph::~BShkbAnimationGraph   bshkbanimationgraph.cpp:630
 namespace f4m_14161bb00 {
@@ -1299,13 +1250,6 @@ void Owner_14161eb00::BShkbAnimationGraph_ResetGeneratingInternals()
         SetNumData(second, 0, inner->handle);
 }
 }   // namespace f4m_14161eb00
-
-// @f4 0x141620ea0
-// BShkbAnimationGraph::GetProjectNameImpl   bshkbanimationgraph.cpp:898
-namespace f4m_141620eb0 {
-struct Obj { char m_pad[1]; };
-Obj* BShkbAnimationGraph_GetProjectNameImpl(Obj* self) { return (Obj*)((char*)self + 0x360); }
-}   // namespace f4m_141620eb0
 
 // @f4 0x141621370
 // BShkbAnimationGraph::BroadcastQueuedEventsImpl   bshkbanimationgraph.cpp:1134
@@ -2620,23 +2564,6 @@ bool Owner_141622310::BShkbAnimationGraph_GetStateImpl(BSFixedString_141622310* 
 }
 }   // namespace f4m_141622310
 
-// @f4 0x141626990
-// BShkbAnimationGraph::GetGraphTypeImpl   bshkbanimationgraph.cpp:3036
-namespace f4m_1416269a0 {
-extern char BShkbAnimationGraph_GraphTypeName;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BShkbAnimationGraph_GetGraphTypeImpl() const;
-};
-
-const void* BGSProcedureRangeExecState::BShkbAnimationGraph_GetGraphTypeImpl() const
-{
-    return &BShkbAnimationGraph_GraphTypeName;
-}
-}   // namespace f4m_1416269a0
-
 // @f4 0x1416269a0
 // BShkbAnimationGraph::GetRootTransformImpl   bshkbanimationgraph.cpp:3645
 namespace f4m_1416269b0 {
@@ -2664,132 +2591,6 @@ bool BShkbAnimationGraph_GetRootTransformImpl(const Object_1416269b0* object, vo
     return true;
 }
 }   // namespace f4m_1416269b0
-
-// @f4 0x1416269f0
-// BShkbAnimationGraph::SetVariableImpl   bshkbanimationgraph.cpp:3092
-namespace f4m_141626a00 {
-void BShkbAnimationGraph_SetWordVariableImplHelper_2();
-
-void BShkbAnimationGraph_SetVariableImpl(void)
-{
-    BShkbAnimationGraph_SetWordVariableImplHelper_2();
-    return;
-}
-}   // namespace f4m_141626a00
-
-// @f4 0x141626a00
-// BShkbAnimationGraph::SetVariableImpl   bshkbanimationgraph.cpp:3100
-namespace f4m_141626a10 {
-void BShkbAnimationGraph_SetWordVariableImplHelper_3();
-
-void BShkbAnimationGraph_SetVariableImpl_2(void)
-{
-    BShkbAnimationGraph_SetWordVariableImplHelper_3();
-    return;
-}
-}   // namespace f4m_141626a10
-
-// @f4 0x141626a10
-// BShkbAnimationGraph::SetVariableImpl   bshkbanimationgraph.cpp:3108
-namespace f4m_141626a20 {
-void BShkbAnimationGraph_SetWordVariableImplHelper();
-
-void BShkbAnimationGraph_SetVariableImpl_3(void)
-{
-    BShkbAnimationGraph_SetWordVariableImplHelper();
-    return;
-}
-}   // namespace f4m_141626a20
-
-// @f4 0x141626a20
-// BShkbAnimationGraph::SetVariableImpl   bshkbanimationgraph.cpp:3116
-namespace f4m_141626a30 {
-struct Vector4
-{
-    Vector4(const NiPoint3& point) : x(point.x), y(point.y), z(point.z), w(0.0f) {}
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct VectorTarget;
-void BShkbAnimationGraph_SetQuadVariableImplHelper(VectorTarget* target, void* key, const Vector4& value);
-
-// Forwards a point as a four-component vector with w = 0.
-void BShkbAnimationGraph_SetVariableImpl_4(VectorTarget* target, void* key, const NiPoint3& point)
-{
-    BShkbAnimationGraph_SetQuadVariableImplHelper(target, key, Vector4(point));
-}
-}   // namespace f4m_141626a30
-
-// @f4 0x141626a70
-// BShkbAnimationGraph::SetVariableImpl   bshkbanimationgraph.cpp:3126
-namespace f4m_141626a80 {
-struct PhysicsPose;
-struct BoneName;
-
-struct ScalarFirstQuaternion
-{
-    float w, x, y, z;
-};
-
-struct __declspec(align(16)) PhysicsQuaternion
-{
-    float x, y, z, w;
-};
-
-bool BShkbAnimationGraph_SetQuadVariableImplHelper_2(PhysicsPose* pose, const BoneName& bone,
-                  const PhysicsQuaternion& rotation);
-
-bool BShkbAnimationGraph_SetVariableImpl_5(PhysicsPose* pose, const BoneName& bone,
-                  const ScalarFirstQuaternion& rotation)
-{
-    PhysicsQuaternion converted;
-    converted.x = rotation.x;
-    converted.y = rotation.y;
-    converted.z = rotation.z;
-    converted.w = rotation.w;
-    return BShkbAnimationGraph_SetQuadVariableImplHelper_2(pose, bone, converted);
-}
-}   // namespace f4m_141626a80
-
-// @f4 0x141626ae0
-// BShkbAnimationGraph::GetVariableImpl   bshkbanimationgraph.cpp:3186
-namespace f4m_141626af0 {
-void BShkbAnimationGraph_GetWordVariableImplHelper();
-
-void BShkbAnimationGraph_GetVariableImpl(void)
-{
-    BShkbAnimationGraph_GetWordVariableImplHelper();
-    return;
-}
-}   // namespace f4m_141626af0
-
-// @f4 0x141626af0
-// BShkbAnimationGraph::GetVariableImpl   bshkbanimationgraph.cpp:3194
-namespace f4m_141626b00 {
-void BShkbAnimationGraph_GetWordVariableImplHelper_2();
-
-void BShkbAnimationGraph_GetVariableImpl_2(void)
-{
-    BShkbAnimationGraph_GetWordVariableImplHelper_2();
-    return;
-}
-}   // namespace f4m_141626b00
-
-// @f4 0x141626b00
-// BShkbAnimationGraph::GetVariableImpl   bshkbanimationgraph.cpp:3202
-namespace f4m_141626b10 {
-void BShkbAnimationGraph_GetWordVariableImplHelper_3();
-
-void BShkbAnimationGraph_GetVariableImpl_3(void)
-{
-    BShkbAnimationGraph_GetWordVariableImplHelper_3();
-    return;
-}
-}   // namespace f4m_141626b10
 
 // @f4 0x141626b10
 // BShkbAnimationGraph::GetVariableImpl   bshkbanimationgraph.cpp:3210
@@ -2850,18 +2651,6 @@ extern "C" void BShkbAnimationGraph_GetVariableImpl_5(void* self, void* a2, floa
 }
 }   // namespace f4m_141626bb0
 
-// @f4 0x141626c00
-// BShkbAnimationGraph::GetVariableImpl   bshkbanimationgraph.cpp:3242
-namespace f4m_141626c10 {
-void BShkbAnimationGraph_GetQuadVariableImplHelper_2();
-
-void BShkbAnimationGraph_GetVariableImpl_6(void)
-{
-    BShkbAnimationGraph_GetQuadVariableImplHelper_2();
-    return;
-}
-}   // namespace f4m_141626c10
-
 // @f4 0x141626c10
 // BShkbAnimationGraph::HasRagdollImpl   bshkbanimationgraph.cpp:3653
 namespace f4m_141626c20 {
@@ -2913,48 +2702,6 @@ struct Obj {
 
 void BShkbAnimationGraph_SetPhysicsWorldImpl(Obj* self, void* v) { self->m_value = v; }
 }   // namespace f4m_141627180
-
-// @f4 0x141627180
-// BShkbAnimationGraph::ResetRagdollImpl   bshkbanimationgraph.cpp:3780
-namespace f4m_141627190 {
-struct Part;
-void hkbRagdollDriver_reset(Part* part);
-
-// An object with an optional part at +0x208.  src: reasoned name
-struct Owner {
-    char unknown000[0x208];
-    Part* part;
-
-    void BShkbAnimationGraph_ResetRagdollImpl();
-};
-
-// Hands the part on when there is one.
-void Owner::BShkbAnimationGraph_ResetRagdollImpl()
-{
-    if (part)
-        hkbRagdollDriver_reset(part);
-}
-}   // namespace f4m_141627190
-
-// @f4 0x141627350
-// BShkbAnimationGraph::UpdateRagdollConstraintsImpl   bshkbanimationgraph.cpp:3829
-namespace f4m_141627360 {
-class BShkbAnimationGraph;
-
-void BShkbAnimationGraph_UpdateRagdollConstraintsImpl(BShkbAnimationGraph*)
-{
-}
-}   // namespace f4m_141627360
-
-// @f4 0x1416277b0
-// BShkbAnimationGraph::RemoveAttachmentsFromWorldImpl   bshkbanimationgraph.cpp:3984
-namespace f4m_1416277c0 {
-class BShkbAnimationGraph;
-
-void BShkbAnimationGraph_RemoveAttachmentsFromWorldImpl(BShkbAnimationGraph*)
-{
-}
-}   // namespace f4m_1416277c0
 
 // @f4 0x1416277c0
 // BShkbAnimationGraph::RestoreOriginalMassInRagdollImpl   bshkbanimationgraph.cpp:3990
@@ -3347,26 +3094,6 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float afDuration) throw()
 }
 }   // namespace f4m_141627970
 
-// @f4 0x141627a60
-// BShkbAnimationGraph::SetConstraintsEnabledForUnlockedBonesImpl   bshkbanimationgraph.cpp:3974
-namespace f4m_141627a70 {
-class BShkbAnimationGraph;
-
-void BShkbAnimationGraph_SetConstraintsEnabledForUnlockedBonesImpl(BShkbAnimationGraph*)
-{
-}
-}   // namespace f4m_141627a70
-
-// @f4 0x141627a70
-// BShkbAnimationGraph::UpdateRagdollConstraintStateImpl   bshkbanimationgraph.cpp:3979
-namespace f4m_141627a80 {
-class BShkbAnimationGraph;
-
-void BShkbAnimationGraph_UpdateRagdollConstraintStateImpl(BShkbAnimationGraph*)
-{
-}
-}   // namespace f4m_141627a80
-
 // @f4 0x141627a80
 // BShkbAnimationGraph::GetRagdollPoseAABBImpl   bshkbanimationgraph.cpp:4008
 namespace f4m_141627a90 {
@@ -3637,44 +3364,6 @@ hkbBehaviorGraph* p = arContext.m_behavior ? arContext.m_behavior : arContext.m_
 }
 }
 }   // namespace f4m_141627da0
-
-// @f4 0x141627dc0
-// BShkbAnimationGraphHelpers::GetGraphFromRootBehavior   bshkbanimationgraph.cpp:4078
-namespace f4m_141627dd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* BShkbAnimationGraphHelpers_GetGraphFromRootBehavior(UnkObject* self) {
-    return self->unk30;
-}
-}   // namespace f4m_141627dd0
-
-// @f4 0x141627dd0
-// BShkbAnimationGraphHelpers::GetMinimumInterpolationDistance   bshkbanimationgraph.cpp:4085
-namespace f4m_141627de0 {
-extern float DAT_14382b518;
-
-float BShkbAnimationGraphHelpers_GetMinimumInterpolationDistance()
-{
-    return DAT_14382b518;
-}
-}   // namespace f4m_141627de0
-
-// @f4 0x141627de0
-// BShkbAnimationGraphHelpers::GetStringEventPayloadFromPayload   bshkbanimationgraph.cpp:4092
-namespace f4m_141627df0 {
-void* BShkbAnimationGraphHelpers_GetStringEventPayloadFromPayload(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141627df0
 
 // @f4 0x141627ee0
 // `anonymous namespace'::FindRootRagdollBoneChain   bshkbanimationgraph.cpp:401
@@ -4802,197 +4491,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 
 template BSContainer::ForEachResult BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>::ForEach(NonTransControllerTargetFinder&);
 }   // namespace f4m_14162a9a0
-
-// @f4 0x14162ab90
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStr   bstscattertable.h:1520
-namespace f4m_14162aba0 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager DAT_1438cc980;
-// Its init state (2 when ready).  src: reasoned
-extern uint32_t DAT_1438cce00;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-namespace BSContainer {
-// What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
-
-// A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct ArrayElementDeleter {
-    ForEachResult operator()(T*& item) const
-    {
-        delete item;
-        return kContinue;
-    }
-};
-}
-
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A hash table: variable names to values.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
-// entries at +0x20; an empty entry has no next)
-class VariableTable {
-public:
-    struct Entry {
-        BSFixedString key;
-        int32_t value;
-        Entry* next;
-    };
-
-    // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::SaveVariablesFunctor>  // src: modding community (Buffout 4 PDB)
-    template <class F>
-    void BSTScatterTableBase_ForEachImpl_2(F& functor);
-
-    uint32_t pad00;
-    uint32_t capacity;
-    uint8_t pad08[0x18];
-    Entry* entries;
-};
-
-namespace {
-// Saves each variable.  src: modding community (Buffout 4 PDB, name)
-struct SaveVariablesFunctor {
-    // SaveVariablesFunctor::operator()  // src: modding community (Buffout 4 PDB)
-    BSContainer::ForEachResult SaveVariablesFunctor_op_call(BSFixedString& key, int32_t value);
-
-    BSContainer::ForEachResult operator()(BSFixedString& key, int32_t& value) { return SaveVariablesFunctor_op_call(key, value); }
-};
-}
-
-// Calls the functor on each used entry until it says to stop.
-template <>
-void VariableTable::BSTScatterTableBase_ForEachImpl_2<SaveVariablesFunctor>(SaveVariablesFunctor& functor)
-{
-    Entry* entry = 0;
-    Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
-        bool found = false;
-        while (!found && entry < last) {
-            if (entry->next) {
-                found = true;
-            } else {
-                ++entry;
-            }
-        }
-    }
-    Entry* stop = entries ? entries + capacity : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
-        do {
-            ++entry;
-        } while (entry < last && !entry->next);
-    }
-}
-}   // namespace f4m_14162aba0
-
-// @f4 0x14162ae90
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BShkbUtils::SavedLookAtModifierData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAlloca   bstscattertable.h:342
-namespace f4m_14162aea0 {
-struct TextPart;
-void BSTArray_CopyTo(const TextPart* source, TextPart* destination) throw();
-
-// A part of a value that is copied by the engine's own code.
-struct TextPart {
-    TextPart& operator=(const TextPart& other) throw()
-    {
-        BSTArray_CopyTo(&other, this);
-        return *this;
-    }
-
-    uint64_t storage[4];
-};
-
-// What the table stores for a key.
-struct TableValue {
-    uint8_t flag0;
-    uint8_t flag1;
-    uint8_t flag2;
-    uint32_t number;
-    uint8_t flag3;
-    TextPart first;
-    TextPart second;
-};
-
-// A slot of the table: the key, the value and the chain link (null while the slot is free).
-struct TableEntry {
-    uint64_t key;
-    TableValue value;
-    TableEntry* next;
-};
-
-// The bookkeeping of a scatter table.  src: modding community (BSTScatterTable field names)
-struct ScatterTableState {
-    TableEntry* Find(TableEntry* entries, uint32_t hash, const uint64_t& key) const throw()
-    {
-        TableEntry* found = 0;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
-                do {
-                    if (entry->key == key) {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
-            }
-        }
-        return found;
-    }
-
-    bool BSTScatterTableKernel_GetAt(TableEntry* entries, uint32_t hash, const uint64_t& key, TableValue* value) const throw();
-
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    TableEntry* sentinel;
-};
-
-// Looks the key up and copies its value out; false when the key is not in the table.
-bool ScatterTableState::BSTScatterTableKernel_GetAt(TableEntry* entries, uint32_t hash, const uint64_t& key, TableValue* value) const throw()
-{
-    TableEntry* found = Find(entries, hash, key);
-    bool present = found != 0;
-    if (present) {
-        *value = found->value;
-    }
-    return present;
-}
-}   // namespace f4m_14162aea0
 
 // @f4 0x14162b320
 // BShkbAnimationGraph::GetQuadVariableImplHelper<hkQuaternionf>   bshkbanimationgraph.cpp:3170
@@ -6515,52 +6013,6 @@ int32_t SortedInsert_f(SortedPointerArray* entries, ArrayEntry* const& entry, En
 }
 }   // namespace f4m_14162ea90
 
-// @f4 0x14162eae0
-// BSVisit::TraverseScenegraphAVObjects<BShkbUtils::RemoveControllersFunctor>   bsnodevisitation.h:394
-namespace f4m_14162eaf0 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int BShkbUtils_RemoveControllersFunctor_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = BShkbUtils_RemoveControllersFunctor_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_14162eaf0
-
 // @f4 0x14162ebb0
 // BSVisit::TraverseScenegraphNPCollision<<lambda_48478ede97af8105924a2ddd4e3618d6> >   bsnodevisitation.h:241
 namespace f4m_14162ebc0 {
@@ -6843,153 +6295,6 @@ namespace BSVisit
     }
 }
 }   // namespace f4m_14162ed70
-
-// @f4 0x14162f460
-// hkAllocateStack<`anonymous namespace'::CachedBodyInitData>   hkmemoryrouter.h:372
-namespace f4m_14162f470 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
-
-struct hkLifoAllocator {
-    uint64_t unk00[2];
-    int32_t m_maxAllocSize;
-    uint32_t pad14;
-    uint8_t* m_cur;
-    uint8_t* m_end;
-};
-
-struct hkMemoryRouter {
-    hkLifoAllocator m_stack;
-};
-
-struct Elem { uint64_t d[12]; };
-
-Elem* hkAllocateStack_2(int numElems) {
-    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
-    uint8_t* cur = r->m_stack.m_cur;
-    uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
-        r->m_stack.m_cur = next;
-        return (Elem*)cur;
-    }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
-}
-}   // namespace f4m_14162f470
-
-// @f4 0x14162f5e0
-// hkDeallocateStack<`anonymous namespace'::CachedBodyInitData>   hkmemoryrouter.h:385
-namespace f4m_14162f5f0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct LifoAllocator_14162f5f0
-{
-    void* vtable;
-    uint64_t unk08;
-    int slabSize;
-    uint32_t unk14;
-    char* cur;
-    char* end;
-    char* firstNonLifoEnd;
-};
-
-void hkLifoAllocator_slowBlockFree(LifoAllocator_14162f5f0* allocator, void* p, int numBytes);
-
-void hkDeallocateStack_f(void* p, int count)
-{
-    int numBytes = (count * 96 + 127) & ~127;
-    LifoAllocator_14162f5f0* allocator = static_cast<LifoAllocator_14162f5f0*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    int alignedSize = (numBytes + 15) & ~15;
-    if (numBytes <= allocator->slabSize && static_cast<char*>(p) + alignedSize == allocator->cur &&
-        allocator->firstNonLifoEnd != p)
-    {
-        allocator->cur = static_cast<char*>(p);
-    }
-    else
-    {
-        hkLifoAllocator_slowBlockFree(allocator, p, alignedSize);
-    }
-}
-}   // namespace f4m_14162f5f0
-
-// @f4 0x14162f780
-// AutoRegisterFactory<`anonymous namespace'::BShkbAnimationGraphLoadScrapper,BSTFactoryManager<BSFixedString,BSAnimationGraphLoadScrapper,2,BSTSingletonImplicit> >::AutoRegisterFactory<`anonymous namesp   bstfactory.h:205
-namespace f4m_14162f790 {
-// The factory vtable this constructor installs; src: RTTI vtable symbol
-// ??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterCloak@@@@VCombatObjectBase@@@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@6B@
-extern void *DAT_142dbf2b0;
-
-// The object being registered.
-struct RegisterObject {
-    void **vtable;   // +0x00
-};
-
-// The registration manager the object registers itself with.
-struct RegisterManager {
-    uint64_t unk000;
-    uint64_t unk008;
-};
-
-RegisterManager *BSTSingletonImplicit_QInstance();
-void BSTScatterTableBase_SetAtImpl_15(void *manager, void *creator, RegisterObject **registered);
-
-void *AutoRegisterFactory_ctor(RegisterObject *self, void *creator)
-{
-    self->vtable = &DAT_142dbf2b0;
-
-    RegisterObject *registered = self;
-    BSTScatterTableBase_SetAtImpl_15(&BSTSingletonImplicit_QInstance()->unk008, creator, &registered);
-
-    return self;
-}
-}   // namespace f4m_14162f790
-
-// @f4 0x141632b50
-// hkLocalBuffer<`anonymous namespace'::CachedBodyInitData>::hkLocalBuffer<`anonymous namespace'::CachedBodyInitData>   hklocalbuffer.h:69
-namespace f4m_141632b60 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct Alloc632b60
-{
-	void*  unk00;    // 00
-	void*  unk08;    // 08
-	int    m_limit;  // 10: largest allocation served from the current slab
-	int    unk14;    // 14
-	void*  m_top;    // 18: next free address in the current slab
-	void*  m_floor;  // 20: end of the current slab
-	void*  unk28;    // 28
-};
-
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(Alloc632b60* a_allocator, int a_size);
-
-struct Buffer632b60
-{
-	void* m_storage;  // 00
-	int   m_capacity; // 08
-};
-
-// Reserves capacity 24-byte entries from the thread's lifo allocator.
-Buffer632b60* hkLocalBuffer_ctor(Buffer632b60* a_this, int capacity, char const* what)
-{
-	Alloc632b60* alloc = static_cast<Alloc632b60*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-	int size = ((capacity * 3) << 5) + 0x7f;
-	size &= ~0x7f;
-	void* storage = alloc->m_top;
-	void* new_top = static_cast<char*>(storage) + size;
-	if (size > alloc->m_limit || new_top > alloc->m_floor) {
-		storage = hkLifoAllocator_allocateFromNewSlab(alloc, size);
-	} else {
-		alloc->m_top = new_top;
-	}
-	a_this->m_storage = storage;
-	a_this->m_capacity = capacity;
-	return a_this;
-}
-}   // namespace f4m_141632b60
 
 // @f4 0x141633150
 // BShkNonTransformController::ConstructionInfo::ConstructionInfo   bshknontransformcontroller.h:74
@@ -7278,28 +6583,6 @@ BShkbUtils::SavedLookAtModifierBoneData::SavedLookAtModifierBoneData()
 }
 }   // namespace f4m_141633d30
 
-// @f4 0x141634140
-// hkaBone::hkaBone   hkabone.h:24
-namespace f4m_141634150 {
-extern "C" void hkStringPtr_ctor_2(void* self);
-extern "C" void hkStringPtr_op_assign(void* dst, void* src);
-
-struct Cls_141634150 {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-extern "C" Cls_141634150* hkaBone_ctor(Cls_141634150* self, Cls_141634150* other)
-{
-    hkStringPtr_ctor_2(self);
-    if (self != other) {
-        hkStringPtr_op_assign(self, other);
-        self->unk08 = other->unk08;
-    }
-    return self;
-}
-}   // namespace f4m_141634150
-
 // @f4 0x141634b00
 // BSScrapArray<BShkbUtils::SavedLayerData>::~BSScrapArray<BShkbUtils::SavedLayerData>
 namespace f4m_141634b10 {
@@ -7403,83 +6686,6 @@ void Obj_141637940::BSTSmallArray_dtor_2()
     BSTArrayBase_dtor(sub);
 }
 }   // namespace f4m_141637940
-
-// @f4 0x141638050
-// hkLocalBuffer<`anonymous namespace'::CachedBodyInitData>::~hkLocalBuffer<`anonymous namespace'::CachedBodyInitData>   hklocalbuffer.h:76
-namespace f4m_141638060 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-
-// The thread's scrap heap: a stack of blocks; the newest block can be handed back by moving the top down.
-struct ScrapHeap638060
-{
-	void*  unk00;    // 00
-	void*  unk08;    // 08
-	int    m_limit;  // 10: largest block served from the stack
-	int    unk14;    // 14
-	char*  m_top;    // 18: end of the newest block
-	void*  unk20;    // 20
-	void*  m_floor;  // 28
-};
-
-// The TLS slot that holds the thread's scrap heap.
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// The scrap heap's general free (block and its 16-byte aligned size).
-void hkLifoAllocator_slowBlockFree(ScrapHeap638060* a_heap, void* a_block, int a_size);
-
-// A block of 96-byte elements taken from the scrap heap: data at +0, element count at +8.
-struct ScrapBlock638060
-{
-	void*  m_data;   // 00
-	int    m_count;  // 08
-
-	void hkLocalBuffer_dtor();
-};
-
-// Gives the block back: when it is the newest block on the thread's scrap stack, the top just moves back down to it;
-// otherwise the heap's general free takes it.
-void ScrapBlock638060::hkLocalBuffer_dtor()
-{
-	void* block = m_data;
-	int size = (m_count * 96 + 0x7f) & ~0x7f;
-	ScrapHeap638060* heap = static_cast<ScrapHeap638060*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-	int aligned = (size + 0xf) & ~0xf;
-	if (size <= heap->m_limit && static_cast<char*>(block) + aligned == heap->m_top && heap->m_floor != block) {
-		heap->m_top = static_cast<char*>(block);
-		return;
-	}
-	hkLifoAllocator_slowBlockFree(heap, block, aligned);
-}
-}   // namespace f4m_141638060
-
-// @f4 0x1416383c0
-// `anonymous namespace'::BShkbAutoScrapTracks::~BShkbAutoScrapTracks   bshkbanimationgraph.cpp:239
-namespace f4m_1416383d0 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void ScrapHeap_Deallocate(void* self, void* ptr);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct Cls_1416383d0 {
-    void* ptr;
-    uint8_t flag8;
-};
-
-extern "C" void BShkbAutoScrapTracks_dtor(Cls_1416383d0* self)
-{
-    if (self->flag8 == 0) {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* mgr = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-        ScrapHeap_Deallocate(mgr, self->ptr);
-        self->ptr = nullptr;
-        return;
-    }
-    self->ptr = nullptr;
-}
-}   // namespace f4m_1416383d0
 
 // @f4 0x1416385d0
 // BShkbUtils::GraphTraverser::~GraphTraverser
@@ -7643,118 +6849,6 @@ void* LoadedBehavior_op_assign(void* apThis)
 }
 }   // namespace f4m_141639c90
 
-// @f4 0x141639e70
-// BShkbUtils::SavedLookAtModifierData::operator=   bshkbsaveloadutils.h:185
-namespace f4m_141639e80 {
-struct Arg1;
-struct Object;
-
-struct Member10_Arg1
-{
-	char data[0x20];
-};
-
-struct Member30_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-	char pad03[0x1];
-	unsigned int u4;
-	unsigned char u8;
-	char pad09[0x7];
-	Member10_Arg1 k10;
-	Member30_Arg1 k30;
-};
-
-struct Member10_Object
-{
-	char data[0x20];
-};
-
-struct Member30_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-	char pad03[0x1];
-	unsigned int u4;
-	unsigned char u8;
-	char pad09[0x7];
-	Member10_Object k10;
-	Member30_Object k30;
-};
-
-void BSTArray_CopyTo(void*, void*);
-
-Object* BShkbUtils_SavedLookAtModifierData_op_assign(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = (unsigned char)apArg1->u0;
-	apThis->u1 = (unsigned char)apArg1->u1;
-	apThis->u2 = (unsigned char)apArg1->u2;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = (unsigned char)apArg1->u8;
-	BSTArray_CopyTo(&apArg1->k10, &apThis->k10);
-	BSTArray_CopyTo(&apArg1->k30, &apThis->k30);
-	return apThis;
-}
-}   // namespace f4m_141639e80
-
-// @f4 0x141639f70
-// hkaBone::operator=   hkabone.h:29
-namespace f4m_141639f80 {
-uint64_t hkStringPtr_op_assign();
-
-uint64_t hkaBone_op_assign(uint64_t arg1, uint64_t arg2)
-{
-    if (arg1 == arg2) {
-        return arg1;
-    }
-    hkStringPtr_op_assign();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-    return arg1;
-}
-}   // namespace f4m_141639f80
-
-// @f4 0x14163a440
-// hkFixedArray<`anonymous namespace'::CachedBodyInitData>::operator[]   hklocalbuffer.h:89
-namespace f4m_14163a450 {
-// src: reasoned; a 96-byte element
-struct Element_14163a450 {
-    char data[0x60];
-};
-
-struct Array_14163a450 {
-    Element_14163a450* elements;  // 00
-};
-
-// src: reasoned; address of element i. Name unknown.
-Element_14163a450* hkFixedArray_op_at(const Array_14163a450* array, int i)
-{
-    return &array->elements[i];
-}
-}   // namespace f4m_14163a450
-
-// @f4 0x14163a450
-// hkPadSpu<`anonymous namespace'::CachedBodyInitData *>::operator `anonymous namespace'::CachedBodyInitData *   hkbasetypes.h:883
-namespace f4m_14163a460 {
-__int64 hkPadSpu_op_convert(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_14163a460
-
 // @f4 0x14163a480
 // hkRefPtr<hkaSkeletonMapper const >::operator hkaSkeletonMapper const *   hkrefptr.inl:157
 namespace f4m_14163a490 {
@@ -7781,26 +6875,6 @@ __int64 hkRefPtr_op_convert_10(const __int64* value)
     return *value;
 }
 }   // namespace f4m_14163a510
-
-// @f4 0x14163aa40
-// NonTransControllerSyncFunctor::operator()   bshkbanimationgraph.cpp:3342
-namespace f4m_14163aa50 {
-class Visitor_14163aa50 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02(void* value);
-};
-
-// src: reasoned; passes the held value to slot 2 of the visitor when there is one; returns 1. Name unknown.
-int NonTransControllerSyncFunctor_op_call(void* const* value, Visitor_14163aa50* visitor)
-{
-    if (visitor) {
-        visitor->Slot02(*value);
-    }
-    return 1;
-}
-}   // namespace f4m_14163aa50
 
 // @f4 0x14163aa70
 // NonTransControllerTargetFinder::operator()   bshkbanimationgraph.cpp:3407
@@ -7907,37 +6981,6 @@ uint32_t BShkbAnimationGraphInternal_PublishChannelsFunctor_op_call(uint64_t arg
 }
 }   // namespace f4m_14163aaf0
 
-// @f4 0x14163acd0
-// AutoRegisterFactory<`anonymous namespace'::BShkbAnimationGraphLoadScrapper,BSTFactoryManager<BSFixedString,BSAnimationGraphLoadScrapper,2,BSTSingletonImplicit> >::`scalar deleting destructor'
-namespace f4m_14163ace0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSAnimationGraphLoadScrapper, vtable slot 0 is its scalar deleting destructor)
-class BSAnimationGraphLoadScrapper
-{
-public:
-	virtual ~BSAnimationGraphLoadScrapper() {}
-
-	void* AutoRegisterFactory_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSAnimationGraphLoadScrapper::AutoRegisterFactory_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSAnimationGraphLoadScrapper::~BSAnimationGraphLoadScrapper();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14163ace0
-
 // @f4 0x14163b850
 // BShkbAnimationGraph::`scalar deleting destructor'
 namespace f4m_14163b860 {
@@ -7961,37 +7004,6 @@ void* BShkbAnimationGraph_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14163b860
-
-// @f4 0x14163b8b0
-// `anonymous namespace'::BShkbAnimationGraphLoadScrapper::`scalar deleting destructor'
-namespace f4m_14163b8c0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSAnimationGraphLoadScrapper, vtable slot 0 is its scalar deleting destructor)
-class BSAnimationGraphLoadScrapper
-{
-public:
-	virtual ~BSAnimationGraphLoadScrapper() {}
-
-	void* BShkbAnimationGraphLoadScrapper_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSAnimationGraphLoadScrapper::BShkbAnimationGraphLoadScrapper_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSAnimationGraphLoadScrapper::~BSAnimationGraphLoadScrapper();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14163b8c0
 
 // @f4 0x14163b950
 // `anonymous namespace'::GraphPhysicsStepListener::`scalar deleting destructor'
@@ -8556,69 +7568,6 @@ void BSTArray<BShkbUtils::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::C
 }
 }   // namespace f4m_14163fd10
 
-// @f4 0x141640cb0
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,BShkbUtils::SavedLookAtModifierData,BSTDefaultScrapScatterTable<BSFixedString,BShkbUtils::SavedLookAtModifierData> > >::GetAt   bsthashmap.h:211
-namespace f4m_141640cc0 {
-struct HashTable;
-
-void BSCRC32_GenerateCRC(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(hash, key, 0);
-        return BSTScatterTableKernel_GetAt(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_3(TableOwner* owner, void* const& key, void*& value)
-{
-    return owner->table.Lookup(key, value);
-}
-}   // namespace f4m_141640cc0
-
-// @f4 0x141641400
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BShkbUtils::SavedLookAtModifierData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocato   bstscattertable.h:1133
-namespace f4m_141641410 {
-// BSTScatterTableBase_GetAtImpl_4: hashes a pointer key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table_141641410
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_GetAt(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_4(void* const& a_key, void* a_value);
-};
-
-void Table_141641410::BSTScatterTableBase_GetAtImpl_4(void* const& a_key, void* a_value)
-{
-	Table_141641410* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt(t->entries, hash, a_key, a_value);
-}
-}   // namespace f4m_141641410
-
 // @f4 0x1416419a0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BShkbUtils::SavedLookAtModifierData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAlloca   bstscattertable.h:236
 namespace f4m_1416419b0 {
@@ -8907,119 +7856,6 @@ bool BSTArraySetSize_141647310::SetSize(uint32_t newSize) {
 }
 }   // namespace f4m_141647310
 
-// @f4 0x1416476f0
-// BSTScatterTableDefaultKVStorage<BSFixedString,BShkbUtils::SavedLookAtModifierData>::SetValue   bstscattertable.h:1617
-namespace f4m_141647700 {
-struct SettingsRecord;
-
-struct SettingsRecordArray
-{
-    void* allocator;
-    SettingsRecord* records;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-};
-
-void BSTArray_CopyTo(const SettingsRecordArray* source, SettingsRecordArray* destination);
-
-struct Settings
-{
-    uint8_t enabled;
-    uint8_t mode;
-    uint8_t quality;
-    uint32_t options;
-    uint8_t filter;
-    SettingsRecordArray primaryRecords;
-    SettingsRecordArray secondaryRecords;
-};
-
-struct SettingsObject
-{
-    virtual ~SettingsObject();
-    Settings settings;
-    void BSTScatterTableDefaultKVStorage_SetValue_2(const Settings& source);
-};
-
-void SettingsObject::BSTScatterTableDefaultKVStorage_SetValue_2(const Settings& source)
-{
-    settings.enabled = source.enabled;
-    settings.mode = source.mode;
-    settings.quality = source.quality;
-    settings.options = source.options;
-    settings.filter = source.filter;
-    BSTArray_CopyTo(&source.primaryRecords, &settings.primaryRecords);
-    return BSTArray_CopyTo(&source.secondaryRecords, &settings.secondaryRecords);
-}
-}   // namespace f4m_141647700
-
-// @f4 0x141647a40
-// BSTScatterTableEntry<BSFixedString,BShkbUtils::SavedLookAtModifierData,BSTScatterTableDefaultKVStorage>::SetValue   bstscattertable.h:79
-namespace f4m_141647a50 {
-struct Arg1;
-struct Object;
-
-struct Member10_Arg1
-{
-	char data[0x20];
-};
-
-struct Member30_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-	char pad03[0x1];
-	unsigned int u4;
-	unsigned char u8;
-	char pad09[0x7];
-	Member10_Arg1 k10;
-	Member30_Arg1 k30;
-};
-
-struct Member18_Object
-{
-	char data[0x20];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned char u8;
-	unsigned char u9;
-	unsigned char ua;
-	char pad0b[0x1];
-	unsigned int uc;
-	unsigned char u10;
-	char pad11[0x7];
-	Member18_Object k18;
-	Member38_Object k38;
-};
-
-void BSTArray_CopyTo(void*, void*);
-
-void BSTScatterTableEntry_SetValue_2(Object* apThis, Arg1* apArg1)
-{
-	apThis->u8 = (unsigned char)apArg1->u0;
-	apThis->u9 = (unsigned char)apArg1->u1;
-	apThis->ua = (unsigned char)apArg1->u2;
-	apThis->uc = apArg1->u4;
-	apThis->u10 = (unsigned char)apArg1->u8;
-	BSTArray_CopyTo(&apArg1->k10, &apThis->k18);
-	BSTArray_CopyTo(&apArg1->k30, &apThis->k38);
-}
-}   // namespace f4m_141647a50
-
 // @f4 0x141647cd0
 // `anonymous namespace'::SynchronizedClipNameVisitor::Visit   bshkbanimationgraph.cpp:443
 namespace f4m_141647ce0 {
@@ -9092,51 +7928,6 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t a1,uint8_t *a2)
     return 1;
 }
 }   // namespace f4m_141647ce0
-
-// @f4 0x1416494f0
-// hkArrayBase<hkaBone>::copy   hkarray.inl:99
-namespace f4m_141649500 {
-struct Payload_141649500
-{
-    char data[8];
-};
-
-void hkStringPtr_op_assign(Payload_141649500* dst, const Payload_141649500* src);
-
-struct Element_141649500
-{
-    Payload_141649500 payload;      // 0x00
-    uint8_t flag;                   // 0x08
-    char pad09[7];
-
-    Element_141649500& operator=(const Element_141649500& other)
-    {
-        if (this != &other)
-        {
-            hkStringPtr_op_assign(&payload, &other.payload);
-            flag = other.flag;
-        }
-        return *this;
-    }
-};
-
-void hkArrayBase_copy_5(Element_141649500* dst, const Element_141649500* src, int count)
-{
-    for (int i = 0; i < count; ++i)
-        dst[i] = src[i];
-}
-}   // namespace f4m_141649500
-
-// @f4 0x14164a250
-// `anonymous namespace'::hkBSFinishGraphPhysicsUpdateTask::getName   bshkbanimationgraph.cpp:279
-namespace f4m_14164a260 {
-void hkStringBuf_op_assign(void*, const char*);
-
-void hkBSFinishGraphPhysicsUpdateTask_getName(void* apArg1, void* apArg2)
-{
-    hkStringBuf_op_assign(apArg2, "Graph Finish Physics Step");
-}
-}   // namespace f4m_14164a260
 
 // @f4 0x14164a280
 // hkbRagdollInterface::getNumBones   hkbragdollinterface.inl:10
@@ -9375,18 +8166,6 @@ void InitializeIStateFixedString()
 }
 }   // namespace f4m_142ae0140
 
-// @f4 0x142ae05d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ae05e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ae05e0
-
 // @f4 0x142ae0660
 // `anonymous namespace'::`dynamic initializer for 'fminDynamicMotionLinVelSqrSC''   bshkbanimationgraph.cpp:3836
 namespace f4m_142ae0670 {
@@ -9508,22 +8287,6 @@ int init_s_stepListener()
 }
 }   // namespace f4m_142ae0770
 
-// @f4 0x142ae0780
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ae0790 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145b02e74;
-extern float DAT_145b02e78;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145b02e74 = fBS2HkScaleSC_f;
-	DAT_145b02e78 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ae0790
-
 // @f4 0x142bfc0e0
 // `dynamic atexit destructor for 'BShkbAnimationGraph::GraphTypeName''
 namespace f4m_142bfc0f0 {
@@ -9545,28 +8308,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_NoMoreVariablesNameSC() { BSFixedString_dtor(&NoMoreVariablesNameSC_f); }
 }   // namespace f4m_142bfc110
-
-// @f4 0x142bfc110
-// `BSAnimationGraphEventUtils::QStateEnterPayload'::`2'::`dynamic atexit destructor for 'StateEnterPayloadNameSC''
-namespace f4m_142bfc120 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char StateEnterPayloadNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void QStateEnterPayload_2_destroy_StateEnterPayloadNameSC() { BSFixedString_dtor(&StateEnterPayloadNameSC_f); }
-}   // namespace f4m_142bfc120
-
-// @f4 0x142bfc120
-// `BSAnimationGraphEventUtils::QStateExitPayload'::`2'::`dynamic atexit destructor for 'StateExitPayloadNameSC''
-namespace f4m_142bfc130 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char StateExitPayloadNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void QStateExitPayload_2_destroy_StateExitPayloadNameSC() { BSFixedString_dtor(&StateExitPayloadNameSC_f); }
-}   // namespace f4m_142bfc130
 
 // @f4 0x142bfc130
 // `anonymous namespace'::`dynamic atexit destructor for 'StateIDVariableNameSC''

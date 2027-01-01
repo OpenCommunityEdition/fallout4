@@ -3,32 +3,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x14243e440
-// Scaleform::RadixTreeMulti<Scaleform::AllocAddrNode,Scaleform::AllocAddr::SizeAccessor>::RadixTreeMulti<Scaleform::AllocAddrNode,Scaleform::AllocAddr::SizeAccessor>
-namespace f4m_14243e450 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* Scaleform_RadixTreeMulti_ctor(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_14243e450
-
-// @f4 0x14243e450
-// Scaleform::AllocAddr::AllocAddr   sf_allocaddr.cpp:30
-namespace f4m_14243e460 {
-// src: REASONED initializes selected object fields from the argument and defaults.
-uint8_t* InitializeFieldsFromArgumentAt0And8And10(uint8_t* fields, uint64_t value) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = value;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    return fields;
-}
-}   // namespace f4m_14243e460
-
 // @f4 0x14243e470
 // Scaleform::AllocAddr::AllocAddr   sf_allocaddr.cpp:35
 namespace f4m_14243e480 {
@@ -71,30 +45,6 @@ AllocAddr::AllocAddr(MemoryHeap* nodeHeap, uint64_t start, uint64_t size)
 
 }
 }   // namespace f4m_14243e480
-
-// @f4 0x14243e4d0
-// Scaleform::AllocAddr::~AllocAddr   sf_allocaddr.cpp:42
-namespace f4m_14243e4e0 {
-void Scaleform_AllocAddr_destroyAll();
-
-void Scaleform_AllocAddr_dtor(void)
-{
-    Scaleform_AllocAddr_destroyAll();
-    return;
-}
-}   // namespace f4m_14243e4e0
-
-// @f4 0x14243e4e0
-// Scaleform::AllocAddr::AddSegment   sf_allocaddr.cpp:265
-namespace f4m_14243e4f0 {
-void Scaleform_AllocAddr_Free();
-
-void Scaleform_AllocAddr_AddSegment(void)
-{
-    Scaleform_AllocAddr_Free();
-    return;
-}
-}   // namespace f4m_14243e4f0
 
 // @f4 0x14243e4f0
 // Scaleform::AllocAddr::Alloc   sf_allocaddr.cpp:191
@@ -332,83 +282,6 @@ size_t Scaleform::AllocAddr::GetFreeSize() const {
 }
 }   // namespace f4m_14243ea60
 
-// @f4 0x14243ebd0
-// Scaleform::RadixTreeMulti<Scaleform::AllocAddrNode,Scaleform::AllocAddr::SizeAccessor>::Insert   sf_radixtree.h:334
-namespace f4m_14243ebe0 {
-namespace Scaleform
-{
-typedef size_t UPInt;
-
-struct AllocAddrNode
-{
-    AllocAddrNode* pPrev;
-    AllocAddrNode* pNext;
-    AllocAddrNode* AddrParent;
-    AllocAddrNode* AddrChild[2];
-    AllocAddrNode* SizeParent;
-    AllocAddrNode* SizeChild[2];
-    UPInt Addr;
-    UPInt Size;
-};
-
-class AllocAddr
-{
-public:
-    struct SizeAccessor
-    {
-        static UPInt GetKey(const AllocAddrNode* n) { return n->Size; }
-        static AllocAddrNode** GetChildPtr(AllocAddrNode* n, UPInt i) { return &n->SizeChild[i]; }
-        static void SetParent(AllocAddrNode* n, AllocAddrNode* p) { n->SizeParent = p; }
-        static void ClearLinks(AllocAddrNode* n) { n->SizeParent = n->SizeChild[0] = n->SizeChild[1] = 0; }
-    };
-};
-
-template <class T, class Accessor>
-class RadixTreeMulti
-{
-public:
-    void Insert(T* node);
-
-    T* Root;
-};
-
-template <class T, class Accessor>
-void RadixTreeMulti<T, Accessor>::Insert(T* node)
-{
-    node->pPrev = node;
-    node->pNext = node;
-    Accessor::ClearLinks(node);
-    if (Root == 0) {
-        Root = node;
-        Accessor::SetParent(node, (T*)&Root);
-        return;
-    }
-
-    T* tree = Root;
-    UPInt key = Accessor::GetKey(node);
-    UPInt bits = key;
-    T** link;
-    while (Accessor::GetKey(tree) != key) {
-        link = Accessor::GetChildPtr(tree, bits >> (sizeof(UPInt) * 8 - 1));
-        bits <<= 1;
-        if (*link == 0) {
-            *link = node;
-            Accessor::SetParent(node, tree);
-            return;
-        }
-        tree = *link;
-    }
-    node->pNext = tree->pNext;
-    node->pPrev = tree;
-    tree->pNext = node;
-    node->pNext->pPrev = node;
-}
-
-// src: PC_PDB_2019 0x14243ebe0
-template void RadixTreeMulti<AllocAddrNode, AllocAddr::SizeAccessor>::Insert(AllocAddrNode* node);
-}  // namespace Scaleform
-}   // namespace f4m_14243ebe0
-
 // @f4 0x14243ef20
 // Scaleform::RadixTreeMulti<Scaleform::AllocAddrNode,Scaleform::AllocAddr::SizeAccessor>::Remove   sf_radixtree.h:353
 namespace f4m_14243ef30 {
@@ -450,43 +323,6 @@ void Scaleform_RadixTreeMulti_Remove(uint64_t arg1, uint64_t arg2)
     }
 }
 }   // namespace f4m_14243ef30
-
-// @f4 0x14243ef90
-// Scaleform::AllocAddr::RemoveSegment   sf_allocaddr.cpp:271
-namespace f4m_14243efa0 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	Member10_Object k10;
-};
-
-unsigned __int64 Scaleform_RadixTree_FindLeEq(void*);
-void Scaleform_RadixTreeMulti_Remove(void*, unsigned __int64);
-void Scaleform_RadixTree_Remove(void*, unsigned __int64);
-void Scaleform_AllocAddr_splitNode(Object*, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void Scaleform_AllocAddr_RemoveSegment(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	unsigned __int64 r0 = Scaleform_RadixTree_FindLeEq(&apThis->k10);
-	unsigned __int64 v0 = r0;
-	Scaleform_RadixTreeMulti_Remove(&apThis->k8, v0);
-	Scaleform_RadixTree_Remove(&apThis->k10, v0);
-	Scaleform_AllocAddr_splitNode(apThis, v0, auiArg1, auiArg2);
-}
-}   // namespace f4m_14243efa0
 
 // @f4 0x14243f050
 // Scaleform::calcTreeSize   sf_allocaddr.cpp:281
@@ -876,38 +712,6 @@ unsigned __int64 Scaleform_AllocAddr_pullBest(Object* apThis)
 	return v1;
 }
 }   // namespace f4m_14243f320
-
-// @f4 0x14243f370
-// Scaleform::AllocAddr::pullNode   sf_allocaddr.cpp:85
-namespace f4m_14243f380 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	Member10_Object k10;
-};
-
-void Scaleform_RadixTreeMulti_Remove(void*);
-void Scaleform_RadixTree_Remove(void*, unsigned __int64);
-
-void Scaleform_AllocAddr_pullNode(Object* apThis, unsigned __int64 auiArg1)
-{
-	Scaleform_RadixTreeMulti_Remove(&apThis->k8);
-	Scaleform_RadixTree_Remove(&apThis->k10, auiArg1);
-}
-}   // namespace f4m_14243f380
 
 // @f4 0x14243f3a0
 // Scaleform::AllocAddr::pushNode   sf_allocaddr.cpp:75

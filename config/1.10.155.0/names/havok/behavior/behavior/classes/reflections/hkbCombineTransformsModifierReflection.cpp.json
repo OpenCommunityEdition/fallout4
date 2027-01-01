@@ -16,12 +16,10 @@
 "?getVtablehkbCombineTransformsModifier_f@f4m_142afa650@@YAPEAXXZ": "getVtablehkbCombineTransformsModifier",
 "?hkClass_ctor@f4m_142afa5e0@@YAXPEAXPEBD0I_JH2H0I12HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkbCombineTransformsModifierClass_Members@f4m_142afa5e0@@3PAEA": "hkbCombineTransformsModifierClass_Members",
-"?hkbCombineTransformsModifierClass_f@f4m_141de0cd0@@3PAEA": "?hkbCombineTransformsModifierClass@@3VhkClass@@B",
 "?hkbCombineTransformsModifierClass_f@f4m_142afa5e0@@3PAEA": "?hkbCombineTransformsModifierClass@@3VhkClass@@B",
 "?hkbCombineTransformsModifierTypeInfo_f@f4m_142afa650@@3PEBXEB": "?hkbCombineTransformsModifierTypeInfo@@3VhkTypeInfo@@B",
 "?hkbCombineTransformsModifier_Default@f4m_142afa5e0@@3QBDB": "hkbCombineTransformsModifier_Default",
 "?hkbCombineTransformsModifier_ctor@f4m_141de0ce0@@YAXPEAX@Z": "??0hkbCombineTransformsModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbCombineTransformsModifier_staticClass@f4m_141de0cd0@@YAPEAXXZ": "?staticClass@hkbCombineTransformsModifier@@SAAEBVhkClass@@XZ",
 "?hkbModifierClass@f4m_142afa5e0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
 "?init_hkbCombineTransformsModifierClass@f4m_142afa5e0@@YAXXZ": "`dynamic initializer for 'hkbCombineTransformsModifierClass''",
 "?init_hkbCombineTransformsModifierTypeInfo@f4m_142afa650@@YAXXZ": "`dynamic initializer for 'hkbCombineTransformsModifierTypeInfo''"

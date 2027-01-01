@@ -1,9 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkcdPlanarGeometrySimplifier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h"
 #include "havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h"
@@ -32,6 +37,7 @@ template hkArray<hkndPlanarSimplificationImpl::PolyMtlPair, hkContainerHeapAlloc
 template hkArrayBase<hkndPlanarSimplificationImpl::EdgePolyPair>::hkArrayBase();
 template hkArrayBase<hkndPlanarSimplificationImpl::PolyMtlPair>::hkArrayBase();
 template hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>::hkHandle();
+template hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant>::hkHandle();
 template hkLocalArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::hkLocalArray(int);
 template hkArray<hkndPlanarSimplificationImpl::EdgePolyPair, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkndPlanarSimplificationImpl::PolyMtlPair, hkContainerHeapAllocator>::~hkArray();
@@ -39,6 +45,7 @@ template hkArrayBase<hkndPlanarSimplificationImpl::EdgePolyPair>::~hkArrayBase()
 template hkArrayBase<hkndPlanarSimplificationImpl::PolyMtlPair>::~hkArrayBase();
 template hkLocalArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::~hkLocalArray();
 template hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkcdPlanarGeometry>::~hkcdConvexCellsTree();
+template bool hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant>::operator!=(hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant>) const;
 template hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> const & hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::operator[](int) const;
 template hkndPlanarSimplificationImpl::EdgePolyPair & hkArrayBase<hkndPlanarSimplificationImpl::EdgePolyPair>::operator[](int);
 template hkndPlanarSimplificationImpl::EdgePolyPair const & hkArrayBase<hkndPlanarSimplificationImpl::EdgePolyPair>::operator[](int) const;
@@ -67,6 +74,8 @@ template int hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonC
 template int hkArrayBase<hkndPlanarSimplificationImpl::EdgePolyPair>::getSize() const;
 template int hkArrayBase<hkndPlanarSimplificationImpl::PolyMtlPair>::getSize() const;
 template hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>::invalid();
+template hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant> hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant>::invalid();
+template bool hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant>::isValid() const;
 template void hkArrayBase<hkndPlanarSimplificationImpl::EdgePolyPair>::popBack(int);
 template void hkArray<hkndPlanarSimplificationImpl::EdgePolyPair, hkContainerHeapAllocator>::pushBack(hkndPlanarSimplificationImpl::EdgePolyPair const &);
 template hkResult hkArray<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator>::reserve(int);

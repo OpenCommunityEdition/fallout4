@@ -10,6 +10,9 @@ class __declspec(dllexport) BSUIScaleformData;
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bssystem/bsfixedstring.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(BSUIScaleformData *, std::default_delete<BSUIScaleformData>);
 template std::default_delete<UIMessage>::default_delete(std::default_delete<BSUIScaleformData> const &, void **);
@@ -32,5 +35,6 @@ template BSUIScaleformData * std::pointer_traits<BSUIScaleformData *>::pointer_t
 template BSUIScaleformData * std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>>::release();
 
 #ifdef BETAVERSION
+template BSUIScaleformData & mustDerefHelper::mustDerefT<BSUIScaleformData>(BSUIScaleformData *, char const *);
 template BSUIScaleformData * std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>>::get() const;
 #endif

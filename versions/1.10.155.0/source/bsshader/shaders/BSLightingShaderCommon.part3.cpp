@@ -358,55 +358,6 @@ ShaderMacro* BSLightingShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 }
 }   // namespace f4m_1428bd7f0
 
-// @f4 0x1428bda80
-// BSLightingShaderMacros::GetVertexShaderID   bslightingshadercommon.cpp:263
-namespace f4m_1428bda90 {
-uint32_t BSLightingShaderMacros_GetVertexShaderID(uint32_t value)
-{
-    return value & 0x3f0f;
-}
-}   // namespace f4m_1428bda90
-
-// @f4 0x1428bda90
-// BSLightingShaderMacros::GetHullShaderID   bslightingshadercommon.cpp:293
-namespace f4m_1428bdaa0 {
-uint32_t BSLightingShaderMacros_GetHullShaderID(uint32_t value)
-{
-    return value;
-}
-}   // namespace f4m_1428bdaa0
-
-// @f4 0x1428bdaa0
-// BSLightingShaderMacros::GetDomainShaderID   bslightingshadercommon.cpp:298
-namespace f4m_1428bdab0 {
-int BSLightingShaderMacros_GetDomainShaderID(int value)
-{
-    return value;
-}
-}   // namespace f4m_1428bdab0
-
-// @f4 0x1428bdab0
-// BSLightingShaderMacros::GetPixelShaderID   bslightingshadercommon.cpp:281
-namespace f4m_1428bdac0 {
-// Reasoned: sets flag 1, and clears flag 2 unless flag 4 is set.
-uint32_t BSLightingShaderMacros_GetPixelShaderID(uint32_t flags)
-{
-    if (!(flags & 4))
-        flags &= ~2u;
-    flags |= 1;
-    return flags;
-}
-}   // namespace f4m_1428bdac0
-
-// @f4 0x1428bdad0
-// BSLightingShaderMacros::GetBaseID   bslightingshadercommon.cpp:304
-namespace f4m_1428bdae0 {
-uint32_t BSLightingShaderMacros_GetBaseID(uint32_t value)
-{
-    return value;
-}
-}   // namespace f4m_1428bdae0
-
 // @f4 0x1428bdae0
 // BSLightingShaderMacros::GetBaseIDName   bslightingshadercommon.cpp:314
 namespace f4m_1428bdaf0 {

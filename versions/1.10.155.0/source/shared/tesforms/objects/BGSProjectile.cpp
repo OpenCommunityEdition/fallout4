@@ -1,12 +1,89 @@
+#include "bshavok/bhkcollisionfilterdefs.h"
+#include "bsmain/setting.h"
+#include "shared/formulas/aiformulas.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/bgscollisionlayer.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/bgsprojectile.local.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+extern SettingT<GameSettingCollection> fDefaultRelaunchInterval;
+extern BGSDefaultObject DefaultRicochetSound_DO;
+
+BGSProjectileData::BGSProjectileData() {
+    iFlags = 0x10000;
+    fGravity = 0.0f;
+    fSpeed = 1000.0f;
+    fExplosionProximity = 0.0f;
+    fExplosionTimer = 0.0f;
+    pLight = 0;
+    pMuzzleFlashLight = 0;
+    pExplosionType = 0;
+    pActiveSoundLoop = 0;
+    fMuzzleFlashDuration = 0.0f;
+    fFadeOutTime = 0.0f;
+    fForce = 0.0f;
+    pCountdownSound = 0;
+    pDeactivateSound = 0;
+    pDefaultWeaponSource = 0;
+    fConeSpread = 0.0f;
+    fRange = 4000.0f;
+    fCollisionRadius = 10.0f;
+    fLifetime = 0.0f;
+    float fFloat = fDefaultRelaunchInterval.Float();
+    pDecalData = 0;
+    pCollisionLayer = 0;
+    fRelaunchInterval = fFloat;
+    pVATSProjectile = 0;
+    ucTracerFrequency = 0;
+}
 
 SettingT<GameSettingCollection> fDefaultRelaunchInterval("fDefaultRelaunchInterval", 0.25f);
 SettingT<GameSettingCollection> fArrowWobbleCurve("fArrowWobbleCurve", 1.0f);
 SettingT<GameSettingCollection> fArrowWobbleDuration("fArrowWobbleDuration", 1.0f);
 SettingT<GameSettingCollection> fArrowWobbleAmplitude("fArrowWobbleAmplitude", 0.1f);
 SettingT<GameSettingCollection> fArrowWobblePeriod("fArrowWobblePeriod", 0.05f);
+
+void BGSProjectileData::Initialize() {
+    iFlags = 0x10000;
+    fGravity = 0.0f;
+    fSpeed = 1000.0f;
+    fRange = 4000.0f;
+    fCollisionRadius = 10.0f;
+    fLifetime = 0.0f;
+    fExplosionProximity = 0.0f;
+    fExplosionTimer = 0.0f;
+    pLight = 0;
+    pMuzzleFlashLight = 0;
+    pExplosionType = 0;
+    pActiveSoundLoop = 0;
+    fMuzzleFlashDuration = 0.0f;
+    fFadeOutTime = 0.0f;
+    fForce = 0.0f;
+    pCountdownSound = 0;
+    pDeactivateSound = 0;
+    pDefaultWeaponSource = 0;
+    fConeSpread = 0.0f;
+    float fFloat = fDefaultRelaunchInterval.Float();
+    pDecalData = 0;
+    pCollisionLayer = 0;
+    fRelaunchInterval = fFloat;
+    pVATSProjectile = 0;
+    ucTracerFrequency = 0;
+}
+
+bool BGSProjectile::UsesCollisionRadius(BGSProjectile::BGSProjectileFlags aeMotionFlag) {
+    return aeMotionFlag == MOTION_MISSILE || aeMotionFlag == MOTION_GRENADE || aeMotionFlag == MOTION_CONE || aeMotionFlag == MOTION_ARROW;
+}
+
+void BGSProjectile::UnClone3D(TESObjectREFR *apRequester) {
+    ClearRequesterHandle(apRequester);
+    if (apRequester)
+        TESObject::UnClone3D(apRequester);
+}
 
 namespace {
 
@@ -36,3 +113,34 @@ void OldLoadData::CopyTo(BGSProjectileData &arData) {
 }
 
 }  // namespace
+
+void BGSProjectile::SetFlag(BGSProjectile::BGSProjectileFlags aeFlag, bool abValue) {
+    if (abValue)
+        Data.iFlags |= aeFlag;
+    else
+        Data.iFlags &= ~aeFlag;
+}
+
+BGSSoundDescriptorForm *BGSProjectile::GetRicochetSound() const {
+    return static_cast<BGSSoundDescriptorForm *>(DefaultRicochetSound_DO.QForm());
+}
+
+float BGSProjectile::GetRelaunchInterval(const BGSProjectile *apProjectile) {
+    if (apProjectile)
+        return apProjectile->Data.fRelaunchInterval;
+    return fDefaultRelaunchInterval.Float();
+}
+
+COL_LAYER BGSProjectile::GetCollisionLayer() const {
+    if (Data.pCollisionLayer)
+        return static_cast<COL_LAYER>(Data.pCollisionLayer->QCollisionIdx());
+    return L_PROJECTILE;
+}
+
+COL_LAYER BGSProjectile::GetDefaultCollisionLayer() const {
+    return L_PROJECTILE;
+}
+
+int BGSProjectile::GetSoundLevelValue() const {
+    return AiFormulas::GetSoundLevelValue(eSoundLevel, 1.0f);
+}

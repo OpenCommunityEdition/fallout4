@@ -97,25 +97,6 @@ ComputeAddBoneAnimModifier_141f62ab0* ComputeAddBoneAnimModifier_141f62ab0::BSCo
 }
 }   // namespace f4m_141f62ab0
 
-// @f4 0x141f62ae0
-// BSComputeAddBoneAnimModifier::isValid   bscomputeaddboneanimmodifier.cpp:106
-namespace f4m_141f62af0 {
-class BSComputeAddBoneAnimModifier;
-
-void hkStringPtr_printf(void* report, const char* message);
-
-// src: RTTI (slot 13 of BSComputeAddBoneAnimModifier's vtable); the function's name is not known. Validates the
-// modifier: without a bone index (+0x58 is -1) it reports the problem and answers false.
-bool BSComputeAddBoneAnimModifier_isValid(BSComputeAddBoneAnimModifier* object, void* unused, void* report)
-{
-    if (*reinterpret_cast<int16_t*>(reinterpret_cast<char*>(object) + 0x58) == -1) {
-        hkStringPtr_printf(report, "The BSComputeAddBoneAnimModifier requires that targeted bone has a valid index.");
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141f62af0
-
 // @f4 0x141f62b10
 // BSComputeAddBoneAnimModifier::cloneNode   bscomputeaddboneanimmodifier.cpp:65
 namespace f4m_141f62b20 {

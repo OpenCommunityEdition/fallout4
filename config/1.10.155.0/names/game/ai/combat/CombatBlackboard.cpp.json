@@ -1,9 +1,6 @@
 {
 "2": {
-"??0BSFixedString@f4m_1410013b0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??0CombatBlackboardFlag@f4m_1410013b0@@QEAA@PEBDI@Z": "??0CombatBlackboardFlag@@QEAA@PEBDI@Z",
 "??1CombatBlackboard@f4m_141001480@@QEAA@XZ": "??1CombatBlackboard@@QEAA@XZ",
-"?AddFlag@CombatBlackboardManager@f4m_1410013b0@@QEAAXPEBVCombatBlackboardFlag@2@@Z": "?AddFlag@CombatBlackboardManager@@QEAAXPEBVCombatBlackboardFlag@@@Z",
 "?BGSLoadGameBuffer_LoadStringA@f4m_1410017d0@@YAXPEAVBGSLoadGameBuffer@1@AEAVBSFixedStringCS@1@@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAXAEAVBSFixedString@@@Z",
 "?BSFixedString_ctor@f4m_1410017d0@@YAXPEAVBSFixedString@@@Z": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_1410017d0@@YAXPEAVBSFixedString@@@Z": "??1BSFixedString@@QEAA@XZ",
@@ -18,9 +15,7 @@
 "?LoadGame@CombatBlackboard@f4m_1410017d0@@QEAAXPEAVBGSLoadGameBuffer@2@@Z": "?LoadGame@CombatBlackboard@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
 "?LoadVariableSizedValue@BGSLoadGameBuffer@f4m_1410017d0@@QEAAIXZ": "?LoadVariableSizedValue@BGSLoadGameBuffer@@QEAAIXZ",
 "?MemoryManager_Deallocate@f4m_141001480@@YAXPEADPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141001480@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?QInstance@?$BSTSingletonImplicit@VCombatBlackboardManager@f4m_1410013b0@@@f4m_1410013b0@@SAAEAVCombatBlackboardManager@2@XZ": "?QInstance@?$BSTSingletonImplicit@VCombatBlackboardManager@@@@SAAEAVCombatBlackboardManager@@XZ",
-"?etMemContextS@f4m_1410013b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+"?MemoryManager_UpdateInitState@f4m_141001480@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 },
 "3": {
 "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVCombatBlackboardMemberBase@f4m_141001d50@@IUBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@PEBVCombatBlackboardMemberBase@f4m_141001d50@@@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@f4m_141001d50@@IUBSTScatterTableDefaultKVStorage@2@@f4m_141001d50@@@2@$07@f4m_141001d50@@@f4m_141001d50@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVCombatBlackboardMemberBase@f4m_141001d50@@IUBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@PEBVCombatBlackboardMemberBase@f4m_141001d50@@@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@f4m_141001d50@@IUBSTScatterTableDefaultKVStorage@2@@f4m_141001d50@@@2@$07@f4m_141001d50@@@f4m_141001d50@@QEAA_NPEAU?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@f4m_141001d50@@IUBSTScatterTableDefaultKVStorage@2@@1@IAEBQEBVCombatBlackboardMemberBase@1@AEBIAEAUNoOpPreviousValueFunctor@01@@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVCombatBlackboardMemberBase@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVCombatBlackboardMemberBase@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@@@IAEBQEBVCombatBlackboardMemberBase@@AEBIAEAUNoOpPreviousValueFunctor@0@@Z",
@@ -38,8 +33,6 @@
 "?BSCRC32_GenerateCRC_2@f4m_141001c90@@YAXPEAHHH@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
 "?BSFixedString_QString@f4m_141001670@@YAPEBDPEBVBSFixedString@@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
 "?BSFixedString_QString@f4m_141001f10@@YAPEBDPEBUFixedString@1@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
-"?BSFixedString_ctor@f4m_141001360@@YA_K_K@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_141001390@@YA_K_K000@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSTScatterTableBase_ForEachImpl@f4m_141002000@@YAXPEAUTable@1@PEAX@Z": "??$ForEachImpl@V<lambda_32632f4dce88e84a16f59050515ed382>@@@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVCombatBlackboardMemberBase@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBAXAEBV<lambda_32632f4dce88e84a16f59050515ed382>@@@Z",
 "?BSTScatterTableBase_Rehash@f4m_141001b70@@YAXPEAUObject4@1@@Z": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBVCombatBlackboardMemberBase@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBVCombatBlackboardMemberBase@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
 "?BSTScatterTableBase_Rehash_2@f4m_141001c90@@YAXPEAVFlagScatterTable@1@@Z": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEBVCombatBlackboardFlag@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEBVCombatBlackboardFlag@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
@@ -47,12 +40,6 @@
 "?BSTScatterTableKernel_SetAt_2@f4m_141001c90@@YA_NPEAVFlagScatterTable@1@PEAXIPEAIPEAPEBVCombatBlackboardFlag@1@PEAVNoOpPreviousValueFunctor@1@@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEBVCombatBlackboardFlag@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEBVCombatBlackboardFlag@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEBVCombatBlackboardFlag@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEBVCombatBlackboardFlag@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@IPEBVCombatBlackboardFlag@@UBSTScatterTableDefaultKVStorage@@@@IAEBIAEBQEBVCombatBlackboardFlag@@AEAUNoOpPreviousValueFunctor@0@@Z",
 "?CheckBuffer@CombatBehaviorStack@f4m_141001d50@@QEAAXI@Z": "?CheckBuffer@CombatBehaviorStack@@QEAAXI@Z",
 "?CombatBlackboardManager_AddMember@f4m_141001b70@@YAXPEAUObject2@1@PEAUObject@1@@Z": "?AddMember@CombatBlackboardManager@@QEAAXPEBVCombatBlackboardMemberBase@@@Z",
-"?CombatBlackboardMemberBase_ctor@f4m_141001360@@YA_K_K@Z": "??0CombatBlackboardMemberBase@@QEAA@PEBD@Z",
-"?CombatBlackboardMemberBase_dtor@f4m_141001390@@YA_K_K000@Z": "??1CombatBlackboardMemberBase@@UEAA@XZ",
-"?CombatBlackboardMemberBase_scalar_deleting_destructor@f4m_141002af0@@YAPEAXPEAPEAXI@Z": "??_ECombatBlackboardMemberBase@@UEAAPEAXI@Z",
-"?CombatBlackboard_ctor@f4m_141001430@@YAPEAUSelf@1@PEAU21@@Z": "??0CombatBlackboard@@QEAA@XZ",
-"?DAT_142d5a0a8@f4m_141001360@@3PAEA": "??_7CombatBlackboardMemberBase@@6B@",
-"?DAT_142d5a0a8@f4m_141001390@@3PAEA": "??_7CombatBlackboardMemberBase@@6B@",
 "?GenerateCRC@BSCRC32@f4m_141001d50@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVCombatBlackboardMemberBase@f4m_141001d50@@IUBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@PEBVCombatBlackboardMemberBase@f4m_141001d50@@@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@f4m_141001d50@@IUBSTScatterTableDefaultKVStorage@2@@f4m_141001d50@@@2@$07@f4m_141001d50@@@f4m_141001d50@@AEAAXXZ": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVCombatBlackboardMemberBase@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVCombatBlackboardMemberBase@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
 "?SaveGame@CombatBlackboard@f4m_141001670@@QEBAXPEAUBGSSaveGameBuffer@2@@Z": "?SaveGame@CombatBlackboard@@QEBAXPEAVBGSSaveGameBuffer@@@Z",

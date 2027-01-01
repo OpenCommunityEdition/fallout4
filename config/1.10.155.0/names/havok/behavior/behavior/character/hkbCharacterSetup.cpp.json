@@ -22,7 +22,6 @@
 "??0hkbCharacterSetup@f4m_141879670@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbCharacterSetup@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hkbCharacterSetup@f4m_141879670@@6B@": "??_7hkbCharacterSetup@@6B@",
 "?hkString_strCmp@f4m_141879540@@YA_K_K0@Z": "?strCmp@hkString@@YAHPEBD0@Z",
-"?hkbCharacterSetup_getCharacterPropertyIdMap@Obj_1418795d0@f4m_1418795d0@@QEAAPEAXXZ": "?getCharacterPropertyIdMap@hkbCharacterSetup@@QEBAPEBVhkbSymbolIdMap@@XZ",
 "?hkbCharacterSetup_getRetargetingSkeletonMapper@f4m_141879540@@YA_J_J_K@Z": "?getRetargetingSkeletonMapper@hkbCharacterSetup@@QEBAPEBVhkaSkeletonMapper@@PEBD@Z",
 "?hkbCharacterSetup_setUnscaledSkeleton@f4m_141879300@@YAXPEAUObject@1@PEAX@Z": "?setUnscaledSkeleton@hkbCharacterSetup@@QEAAXPEBVhkaSkeleton@@@Z",
 "?setCharacterPropertyIdMap@hkbCharacterSetup@f4m_1418795e0@@QEAAXPEAVhkbSymbolIdMap@2@@Z": "?setCharacterPropertyIdMap@hkbCharacterSetup@@QEAAXPEAVhkbSymbolIdMap@@@Z",

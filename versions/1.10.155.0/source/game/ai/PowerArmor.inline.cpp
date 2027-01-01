@@ -1,10 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PowerArmor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include <limits>
+#include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
-#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
@@ -24,7 +25,6 @@
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -45,6 +45,8 @@ template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ConstructItems<
 template void BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<TESObjectARMO *, unsigned int>(unsigned int, unsigned int, TESObjectARMO *, unsigned int);
 template unsigned int Find<NiAVObject *, ArrayEqualFunctor<NiAVObject *, NiAVObject *>, BSScrapArrayAllocator, NiAVObject *>(BSTArray<NiAVObject *, BSScrapArrayAllocator> const &, NiAVObject *const &, unsigned int, ArrayEqualFunctor<NiAVObject *, NiAVObject *> const &);
 template unsigned int Find<NiAVObject *, BSScrapArrayAllocator, NiAVObject *>(BSTArray<NiAVObject *, BSScrapArrayAllocator> const &, NiAVObject *const &);
+template BSContainer::ForEachResult BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>::ForEach<QueueAddonsFunctor>(QueueAddonsFunctor &) const;
+template void TESObjectREFR::ForEachEquippedItem<FindPowerArmorUnwearablesConditionFunctor>(FindPowerArmorUnwearablesConditionFunctor &) const;
 template void BGSOutfit::ForEachItem<PowerArmor::CheckOutfitKeywordFunctor>(PowerArmor::CheckOutfitKeywordFunctor &);
 template BGSMod::Attachment::Mod const *&& std::move<BGSMod::Attachment::Mod const *&>(BGSMod::Attachment::Mod const *&);
 template BSScrapArray<float>::BSScrapArray();
@@ -69,9 +71,6 @@ template BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArr
 template BSTArrayConstIterator<Explosion::ExplodedLimb>::~BSTArrayConstIterator();
 template BSTArrayIterator<TESObjectARMO *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayIterator();
-template BSTEventSink<TESTriggerEnterEvent>::~BSTEventSink();
-template BSTEventSink<TESTriggerLeaveEvent>::~BSTEventSink();
-template BSTEventSink<TESHitEvent>::~BSTEventSink();
 template bool BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator==(ExtraDataList const *) const;
 template bool BSTArrayConstIterator<TESObjectARMO *>::operator!=(BSTArrayConstIterator<TESObjectARMO *> const &) const;

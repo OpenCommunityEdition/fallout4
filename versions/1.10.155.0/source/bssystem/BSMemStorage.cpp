@@ -1,4 +1,7 @@
 #include "bssystem/bsmemstorage.h"
+#include "bssystem/bsstorage.h"
+
+BSStorage::~BSStorage() {}
 
 unsigned __int64 BSMemStorage::GetSize() const {
     return uiBufferSize;

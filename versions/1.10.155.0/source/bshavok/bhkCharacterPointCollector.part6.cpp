@@ -146,17 +146,6 @@ __m128 hkMath_cos(float angle)
 }
 }   // namespace f4m_141e1ad30
 
-// @f4 0x141e1b0c0
-// bhkCharacterPointCollector::addHit   bhkcharacterpointcollector.cpp:69
-namespace f4m_141e1b0d0 {
-void bhkCharacterPointCollector_addHit(void*, void*, unsigned char);
-
-void bhkCharacterPointCollector_addHit_2(void* apArg1, void* apArg2)
-{
-    bhkCharacterPointCollector_addHit(apArg1, apArg2, 1);
-}
-}   // namespace f4m_141e1b0d0
-
 // @f4 0x141e1b8f0
 // bhkCharacterPointCollector::reset   bhkcharacterpointcollector.cpp:51
 namespace f4m_141e1b900 {
@@ -668,19 +657,6 @@ void* bhkCharacterPointCollector_scalar_deleting_destructor(void* p, uint32_t fl
 }
 }   // namespace f4m_141e1c730
 
-// @f4 0x142b14b40
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142b14b50 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142b14b50
-
 // @f4 0x142b14b60
 // `anonymous namespace'::`dynamic initializer for 'fCosAngleToleranceG''   bhkcharacterpointcollector.cpp:22
 namespace f4m_142b14b70 {
@@ -756,19 +732,3 @@ void init_fCosAngleToleranceG()
     _mm_store_ss(&fCosAngleToleranceG_f, mask);
 }
 }   // namespace f4m_142b14b70
-
-// @f4 0x142b14ca0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142b14cb0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146577324;
-extern float DAT_146577328;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_146577324 = fBS2HkScaleSC_f;
-	DAT_146577328 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142b14cb0

@@ -3,31 +3,6 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x142871990
-// ImageSpaceEffectScalableAmbientObscurance::ImageSpaceEffectScalableAmbientObscurance   imagespaceeffectscalableambientobscurance.cpp:35
-namespace f4m_1428719a0 {
-struct Object
-{
-	void** pVtable;
-	unsigned char u8;
-	char pad09[0xa7];
-	unsigned int ub0;
-	unsigned char ub4;
-};
-extern void* DAT_143098ab8[];
-void ImageSpaceEffect_ctor(Object* apThis);
-
-Object* ImageSpaceEffectScalableAmbientObscurance_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor(apThis);
-	apThis->pVtable = DAT_143098ab8;
-	apThis->u8 = 0;
-	apThis->ub4 = 0;
-	apThis->ub0 = 0;
-	return apThis;
-}
-}   // namespace f4m_1428719a0
-
 // @f4 0x1428719d0
 // ImageSpaceEffectScalableAmbientObscurance::~ImageSpaceEffectScalableAmbientObscurance   imagespaceeffectscalableambientobscurance.cpp:43
 namespace f4m_1428719e0 {
@@ -485,22 +460,6 @@ bool ImageSpaceEffectScalableAmbientObscurance::UpdateParams(ImageSpaceEffectPar
 }
 }   // namespace f4m_142872da0
 
-// @f4 0x142873180
-// ImageSpaceEffectScalableAmbientObscurance::IsActive   imagespaceeffectscalableambientobscurance.cpp:406
-namespace f4m_142873190 {
-extern bool DAT_1438c9b28;
-struct Object_142873190 {
-    char pad00[8];
-    bool enabled;  // 08
-};
-
-// True when both the global flag at 0x1438c9b28 and the object's flag are set.
-bool ImageSpaceEffectScalableAmbientObscurance_IsActive(Object_142873190* object)
-{
-    return DAT_1438c9b28 && object->enabled;
-}
-}   // namespace f4m_142873190
-
 // @f4 0x1428731a0
 // ImageSpaceEffectScalableAmbientObscurance::Render   imagespaceeffectscalableambientobscurance.cpp:413
 namespace f4m_1428731b0 {
@@ -695,27 +654,3 @@ void ImageSpaceEffectScalableAmbientObscurance::ActivateEditorMode() {
     EditorMode = true;
 }
 }   // namespace f4m_142873300
-
-// @f4 0x142873560
-// ImageSpaceEffectScalableAmbientObscurance::`scalar deleting destructor'
-namespace f4m_142873570 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectScalableAmbientObscurance_dtor(void*, int);
-
-void* ImageSpaceEffectScalableAmbientObscurance_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectScalableAmbientObscurance_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142873570

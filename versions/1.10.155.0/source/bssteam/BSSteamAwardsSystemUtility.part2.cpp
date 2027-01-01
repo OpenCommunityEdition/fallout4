@@ -1,39 +1,6 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x141482070
-// BSSteamAwardsSystemUtility::BSSteamAwardsSystemUtility   bssteamawardssystemutility.cpp:23
-namespace f4m_141482080 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void BSAwardsSystemUtility_ctor(ConstructedObject* object);
-
-extern const char DAT_142db63a8;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* BSSteamAwardsSystemUtility_ctor(ConstructedObject* object)
-{
-    BSAwardsSystemUtility_ctor(object);
-    object->vtable = &DAT_142db63a8;
-    return object;
-}
-}   // namespace f4m_141482080
-
-// @f4 0x1414820a0
-// BSSteamAwardsSystemUtility::DoInitialize   bssteamawardssystemutility.cpp:30
-namespace f4m_1414820b0 {
-class BSSteamAwardsSystemUtility;
-
-void BSSteamAwardsSystemUtility_DoInitialize(BSSteamAwardsSystemUtility*)
-{
-}
-}   // namespace f4m_1414820b0
-
 // @f4 0x1414820b0
 // BSSteamAwardsSystemUtility::DoClearAward   bssteamawardssystemutility.cpp:45
 namespace f4m_1414820c0 {
@@ -76,16 +43,6 @@ void BSSteamAwardsSystemUtility::BSSteamAwardsSystemUtility_DoClearAward(uint32_
 }
 }   // namespace f4m_1414820c0
 
-// @f4 0x141482110
-// BSSteamAwardsSystemUtility::DoDestroy   bssteamawardssystemutility.cpp:38
-namespace f4m_141482120 {
-class BSSteamAwardsSystemUtility;
-
-void BSSteamAwardsSystemUtility_DoDestroy(BSSteamAwardsSystemUtility*)
-{
-}
-}   // namespace f4m_141482120
-
 // @f4 0x141482120
 // BSSteamAwardsSystemUtility::DoUnlockAward   bssteamawardssystemutility.cpp:70
 namespace f4m_141482130 {
@@ -124,17 +81,6 @@ void BSSteamAwardsSystemUtility_DoUnlockAward(int unused, int achievementIndex)
     }
 }
 }   // namespace f4m_141482130
-
-// @f4 0x141482180
-// BSSteamAwardsSystemUtility::DoGetUltimateAwardEarned   bssteamawardssystemutility.cpp:94
-namespace f4m_141482190 {
-class BSSteamAwardsSystemUtility;
-
-bool BSSteamAwardsSystemUtility_DoGetUltimateAwardEarned(const BSSteamAwardsSystemUtility*)
-{
-    return false;
-}
-}   // namespace f4m_141482190
 
 // @f4 0x141482190
 // BSSteamAwardsSystemUtility::`scalar deleting destructor'

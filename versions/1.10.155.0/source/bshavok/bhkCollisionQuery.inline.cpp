@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkCollisionQuery.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpFixedClosestHitCollector;
-class __declspec(dllexport) bhkCollisionQueryRequest;
 struct __declspec(dllexport) bhkCollisionQueryResultHandle;
+class __declspec(dllexport) bhkCollisionQueryRequest;
 
+#include <xmmintrin.h>
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhkcollisionquery.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/hknpfixedclosesthitcollector.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -16,13 +18,12 @@ struct __declspec(dllexport) bhkCollisionQueryResultHandle;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void hkArrayUtil::constructWithCopy<hknpShape const *>(hknpShape const **, int, hknpShape const *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hknpClosestPointsQuery>(hknpClosestPointsQuery *, int, hknpClosestPointsQuery const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hknpRayCastQuery>(hknpRayCastQuery *, int, hknpRayCastQuery const &, hkTrait::TraitBool<0>);
@@ -143,7 +144,3 @@ template hkBool hkLocalArray<hknpShapeCastQuery>::wasReallocated() const;
 template hkBool hkLocalArray<hkRotationf>::wasReallocated() const;
 template hkBool hkLocalArray<hkTransformf>::wasReallocated() const;
 template hkBool hkLocalArray<hknpBSCustomCollisionFilter>::wasReallocated() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-#endif

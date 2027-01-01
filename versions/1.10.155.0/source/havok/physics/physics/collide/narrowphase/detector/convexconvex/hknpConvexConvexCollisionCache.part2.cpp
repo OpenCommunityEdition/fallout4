@@ -629,33 +629,6 @@ hkSimdFloat32 hknpMaterial::getCombinedRestitution(const hknpMaterial& matA, con
 }
 }   // namespace f4m_1418eb890
 
-// @f4 0x1418eb900
-// hknpMaterial::getCombinedStaticFriction   hknpmaterial.inl:50
-namespace f4m_1418eb910 {
-struct hkSimdFloat32 { __m128 lanes; };
-
-struct hknpMaterial {
-    unsigned char pad00[0x14];  // +0x00 .. +0x13
-    short m_staticFriction;     // +0x14 (hkHalf)
-};
-
-static __forceinline __m128 halfToSimd(short h)
-{
-    __m128 v = _mm_castsi128_ps(_mm_cvtsi32_si128(((int)h) << 16));
-    return _mm_shuffle_ps(v, v, 0);
-}
-
-// src: PC_PDB_2019 0x1418eb910
-hkSimdFloat32 hknpMaterial_getCombinedStaticFriction(const hknpMaterial* matA, const hknpMaterial* matB)
-{
-    __m128 a = halfToSimd(matA->m_staticFriction);
-    __m128 b = halfToSimd(matB->m_staticFriction);
-    hkSimdFloat32 result;
-    result.lanes = _mm_max_ps(a, b);
-    return result;
-}
-}   // namespace f4m_1418eb910
-
 // @f4 0x1418eb930
 // hknpManifoldCollisionCache::getModifierPropertiesOffset   hknpconvexconvexcollisioncache.inl:280
 namespace f4m_1418eb940 {
@@ -677,35 +650,6 @@ int hknpManifoldCollisionCache::getModifierPropertiesOffset() const
     return m_propertyBufferOffsetDiv16 << 4;
 }
 }   // namespace f4m_1418eb940
-
-// @f4 0x1418eb940
-// hknpSignedDistanceFieldChildCollisionCache::getPointIds   hknpsigneddistancecollisioncache.inl:23
-namespace f4m_1418eb950 {
-class hknpManifoldCollisionCache {
-public:
-    uint8_t unk00[0x3b];
-    uint8_t m_numContactPoints; // +0x3B
-    uint8_t unk3C[0x50 - 0x3c];
-};
-
-class hknpSignedDistanceFieldChildCollisionCache : public hknpManifoldCollisionCache {
-public:
-    void getPointIds(unsigned int* idsOut) const;
-
-    unsigned short m_vertexIds[4]; // +0x50
-    unsigned short m_shapeTag;     // +0x58
-    unsigned char m_padding4[6];   // +0x5A
-};
-
-// Writes the vertex id of every contact point, widened to 32 bits.
-void hknpSignedDistanceFieldChildCollisionCache::getPointIds(unsigned int* idsOut) const
-// src: PC_PDB_2019 0x1418eb950
-{
-    for (int i = 0; i < m_numContactPoints; i++) {
-        idsOut[i] = m_vertexIds[i];
-    }
-}
-}   // namespace f4m_1418eb950
 
 // @f4 0x1418eb970
 // hkString_memCpy16Backwards   hknpconvexconvexcollisioncache.cpp:137

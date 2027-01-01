@@ -10,8 +10,10 @@ class __declspec(dllexport) BSFaceGenAnimationData;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -19,6 +21,7 @@ class __declspec(dllexport) BSFaceGenAnimationData;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bgshkphonemecontroller.local.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template <class Function, Function pFunction>
 struct Emit {

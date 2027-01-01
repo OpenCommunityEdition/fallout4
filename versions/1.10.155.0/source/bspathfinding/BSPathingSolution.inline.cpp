@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) BSPathingGoal;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -13,10 +14,12 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/bspathingsolution.local.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -99,3 +102,62 @@ template bool BSPathingStream::Trait<BSPathingNode>::Write(BSPathingStreamWrite 
 template bool BSPathingStream::Trait<BSVirtualPathingNode>::Write(BSPathingStreamWrite &, BSVirtualPathingNode const &);
 template BSTArrayConstIterator<BSVirtualPathingNode> BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::begin() const;
 template BSTArrayConstIterator<BSVirtualPathingNode> BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::end() const;
+
+#ifdef BETAVERSION
+template void BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::ConstructItems<BSPathSmootherPOVDebugPOV const &>(unsigned int, unsigned int, BSPathSmootherPOVDebugPOV const &);
+template void BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::ConstructItems<BSPathSmootherPOVDebugRayTest const &>(unsigned int, unsigned int, BSPathSmootherPOVDebugRayTest const &);
+template bool BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::CopyTo<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>(BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator> &) const;
+template bool BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::CopyTo<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>(BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator> &) const;
+template bool BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::CopyTo<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>(BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator> &) const;
+template BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSPathSmootherPOVDebugArcTest, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::BSTArray();
+template BSTArrayConstIterator<BSNavmeshSearchDebugData>::BSTArrayConstIterator(BSNavmeshSearchDebugData const *);
+template BSTArrayConstIterator<BSPathSmootherPOVDebugPOV>::BSTArrayConstIterator(BSPathSmootherPOVDebugPOV const *);
+template BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest>::BSTArrayConstIterator(BSPathSmootherPOVDebugRayTest const *);
+template BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSPathSmootherPOVDebugArcTest, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSNavmeshSearchDebugData>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSPathSmootherPOVDebugPOV>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest>::~BSTArrayConstIterator();
+template bool BSTArrayConstIterator<BSNavmeshSearchDebugData>::operator!=(BSTArrayConstIterator<BSNavmeshSearchDebugData> const &) const;
+template bool BSTArrayConstIterator<BSPathSmootherPOVDebugPOV>::operator!=(BSTArrayConstIterator<BSPathSmootherPOVDebugPOV> const &) const;
+template bool BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest>::operator!=(BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest> const &) const;
+template BSNavmeshSearchDebugData const & BSTArrayConstIterator<BSNavmeshSearchDebugData>::operator*() const;
+template BSPathSmootherPOVDebugPOV const & BSTArrayConstIterator<BSPathSmootherPOVDebugPOV>::operator*() const;
+template BSPathSmootherPOVDebugRayTest const & BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest>::operator*() const;
+template BSTArrayConstIterator<BSNavmeshSearchDebugData> & BSTArrayConstIterator<BSNavmeshSearchDebugData>::operator++();
+template BSTArrayConstIterator<BSPathSmootherPOVDebugPOV> & BSTArrayConstIterator<BSPathSmootherPOVDebugPOV>::operator++();
+template BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest> & BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest>::operator++();
+template unsigned int BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::Add(BSPathSmootherPOVDebugPOV const &);
+template unsigned int BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::Add(BSPathSmootherPOVDebugRayTest const &);
+template unsigned int BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSPathSmootherPOVDebugArcTest, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVDebugArcTest, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template unsigned int BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::QAllocSize() const;
+template unsigned int BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::QAllocSize() const;
+template unsigned int BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::QAllocSize() const;
+template bool BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template BSTArrayConstIterator<BSNavmeshSearchDebugData> BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<BSPathSmootherPOVDebugPOV> BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest> BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<BSNavmeshSearchDebugData> BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::end() const;
+template BSTArrayConstIterator<BSPathSmootherPOVDebugPOV> BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::end() const;
+template BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest> BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::end() const;
+#endif

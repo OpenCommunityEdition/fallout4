@@ -194,58 +194,6 @@ void* hkbProceduralBlenderGenerator_ctor_3(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_141a662b0
 
-// @f4 0x141a66340
-// hkbProceduralBlenderGenerator::activate   hkbproceduralblendergenerator.cpp:37
-namespace f4m_141a66350 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14(void*);
-};
-
-void hkbProceduralBlenderGenerator_updateWeights(Object*, void*);
-
-void hkbProceduralBlenderGenerator_activate(Object* apArg1, void* apArg2)
-{
-    apArg1->vf14(apArg2);
-    hkbProceduralBlenderGenerator_updateWeights(apArg1, apArg2);
-}
-}   // namespace f4m_141a66350
-
-// @f4 0x141a66380
-// hkbProceduralBlenderGenerator::getMaxNumChildren   hkbproceduralblendergenerator.cpp:45
-namespace f4m_141a66390 {
-struct Vtable_141a66390 {
-    void* pad0[30];
-    void (*unkf0)(void* self);
-};
-
-struct Object_141a66390 {
-    Vtable_141a66390* vtable;
-};
-
-int hkbProceduralBlenderGenerator_getMaxNumChildren(Object_141a66390* self, uint8_t flag) {
-    if (flag & 1)
-        return 1;
-    return ((int (*)(void*))self->vtable->unkf0)(self);
-}
-}   // namespace f4m_141a66390
-
 // @f4 0x141a663a0
 // hkbProceduralBlenderGenerator::getChildren   hkbproceduralblendergenerator.cpp:57
 #pragma push_macro("s_alloc")
@@ -323,28 +271,6 @@ void hkbProceduralBlenderGenerator::getChildren(int flags, ChildrenInfo &childre
 }
 }   // namespace f4m_141a663b0
 #pragma pop_macro("s_alloc")
-
-// @f4 0x141a66580
-// hkbProceduralBlenderGenerator::isValid   hkbproceduralblendergenerator.cpp:86
-namespace f4m_141a66590 {
-// src: PC_PDB_2019 0x141a66590
-
-class hkbCharacter;
-class hkStringPtr;
-
-// hkbProceduralBlenderGenerator, virtual function slot 13.
-// Only the members this stub needs are declared here.
-class hkbProceduralBlenderGenerator
-{
-public:
-    virtual bool isValid(hkbCharacter const* character, hkStringPtr& errorString) const;
-};
-
-bool hkbProceduralBlenderGenerator::isValid(hkbCharacter const* character, hkStringPtr& errorString) const
-{
-    return true;
-}
-}   // namespace f4m_141a66590
 
 // @f4 0x141a66590
 // hkbProceduralBlenderGenerator::precompute   hkbproceduralblendergenerator.cpp:92
@@ -428,21 +354,6 @@ void hkbProceduralBlenderGenerator_generate(Obj_141a66600* self, void** a, void*
     hkbReferencePoseGeneratorUtils_generateInternal(p, i20->field38, i20->field30);
 }
 }   // namespace f4m_141a66600
-
-// @f4 0x141a66640
-// hkbProceduralBlenderGenerator::canRecycleOutput   hkbproceduralblendergenerator.cpp:118
-namespace f4m_141a66650 {
-// hkbProceduralBlenderGenerator, virtual function slot 24: this generator's
-// output is always safe to recycle.
-struct hkbProceduralBlenderGenerator {
-    virtual bool canRecycleOutput() const;
-};
-
-// src: PC_PDB_2019 0x141a66650
-bool hkbProceduralBlenderGenerator::canRecycleOutput() const {
-    return true;
-}
-}   // namespace f4m_141a66650
 
 // @f4 0x141a66650
 // hkbProceduralBlenderGenerator::updateSync   hkbproceduralblendergenerator.cpp:123
@@ -536,48 +447,6 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
     }
 }
 }   // namespace f4m_141a66660
-
-// @f4 0x141a66770
-// hkbProceduralBlenderGenerator::preUpdate   hkbproceduralblendergenerator.cpp:138
-namespace f4m_141a66780 {
-void hkbProceduralBlenderGenerator_updateWeights();
-
-void hkbProceduralBlenderGenerator_preUpdate(void)
-{
-    hkbProceduralBlenderGenerator_updateWeights();
-    return;
-}
-}   // namespace f4m_141a66780
-
-// @f4 0x141a66780
-// hkbProceduralBlenderGenerator::cleanup   hkbproceduralblendergenerator.cpp:143
-namespace f4m_141a66790 {
-void hkbProceduralBlenderGenerator_destroyBlender();
-
-void hkbProceduralBlenderGenerator_cleanup(void)
-{
-    hkbProceduralBlenderGenerator_destroyBlender();
-    return;
-}
-}   // namespace f4m_141a66790
-
-// @f4 0x141a66790
-// hkbProceduralBlenderGenerator::getBlender   hkbproceduralblendergenerator.cpp:148
-namespace f4m_141a667a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x88];
-    void* m88; // +0x88
-};
-
-
-void* hkbProceduralBlenderGenerator_getBlender(Object* apArg1)
-{
-    return apArg1->m88;
-}
-}   // namespace f4m_141a667a0
 
 // @f4 0x141a667a0
 // hkbProceduralBlenderGenerator::setBlender   hkbproceduralblendergenerator.cpp:153

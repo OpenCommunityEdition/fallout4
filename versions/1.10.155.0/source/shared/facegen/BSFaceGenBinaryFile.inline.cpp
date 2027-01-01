@@ -7,9 +7,13 @@ class __declspec(dllexport) FutBinaryFileC;
 #include <xmemory0>
 #include <xstring>
 #include <xutility>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestream.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "facegen/binaryfile.hpp"
 #include "gamebryo/corelibs/nimain/bsresourcenibinarystream.h"

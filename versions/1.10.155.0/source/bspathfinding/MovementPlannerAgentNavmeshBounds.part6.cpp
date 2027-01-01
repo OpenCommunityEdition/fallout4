@@ -214,35 +214,6 @@ void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlanne
 }
 }   // namespace f4m_1425491f0
 
-// @f4 0x142549220
-// MovementPlannerAgentNavmeshBounds::RegisterWithController   movementplanneragentnavmeshbounds.cpp:95
-namespace f4m_142549230 {
-struct Setter142549230 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* value30;
-};
-
-void MovementPlannerAgentNavmeshBounds_RegisterWithController(Setter142549230* self, void* value) {
-    self->value30 = value;
-}
-}   // namespace f4m_142549230
-
-// @f4 0x142549230
-// MovementPlannerAgentNavmeshBounds::UnregisterWithController   movementplanneragentnavmeshbounds.cpp:106
-namespace f4m_142549240 {
-struct Obj {
-    char m_pad_0x0[0x30];
-    void* m_value;
-};
-
-void MovementPlannerAgentNavmeshBounds_UnregisterWithController(Obj* self) { if (self->m_value) self->m_value = 0; }
-}   // namespace f4m_142549240
-
 // @f4 0x142549250
 // MovementPlannerAgentNavmeshBounds::Activate   movementplanneragentnavmeshbounds.cpp:127
 namespace f4m_142549260 {
@@ -261,62 +232,6 @@ void MovementPlannerAgentNavmeshBounds_Activate(MovementPlannerAgentNavmeshBound
     *reinterpret_cast<uint32_t*>(bytes + 0x28) = (*reinterpret_cast<Source_142549260**>(bytes + 0x10))->GetValue();
 }
 }   // namespace f4m_142549260
-
-// @f4 0x142549280
-// MovementPlannerAgentNavmeshBounds::GetAgentType   movementplanneragentnavmeshbounds.cpp:136
-namespace f4m_142549290 {
-extern int DAT_146594e68;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementPlannerAgentNavmeshBounds_GetAgentType()
-{
-    if ((DAT_146594e68 & 1) == 0)
-    {
-        DAT_146594e68 = DAT_146594e68 | 1;
-        BSFixedString_ctor(typeString_f, "NavMesh Bounds");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142549290
-
-// @f4 0x1425492e0
-// MovementPlannerAgentNavmeshBounds::QClassAgentType   movementplanneragentnavmeshbounds.cpp:144
-namespace f4m_1425492f0 {
-extern int DAT_146594e68;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementPlannerAgentNavmeshBounds_QClassAgentType()
-{
-    if ((DAT_146594e68 & 1) == 0)
-    {
-        DAT_146594e68 = DAT_146594e68 | 1;
-        BSFixedString_ctor(typeString_f, "NavMesh Bounds");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_1425492f0
-
-// @f4 0x142549340
-// MovementPlannerAgentNavmeshBounds::GetAgentSaveType   movementplanneragentnavmeshbounds.cpp:153
-namespace f4m_142549350 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementPlannerAgentNavmeshBounds_GetAgentSaveType() { return 15; }
-}   // namespace f4m_142549350
-
-// @f4 0x142549350
-// MovementPlannerAgentNavmeshBounds::QClassAgentSaveType   movementplanneragentnavmeshbounds.cpp:161
-namespace f4m_142549360 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementPlannerAgentNavmeshBounds_QClassAgentSaveType() { return 15; }
-}   // namespace f4m_142549360
 
 // @f4 0x142549360
 // MovementPlannerAgentNavmeshBounds::GetPlannerAgentType   movementplanneragentnavmeshbounds.cpp:168
@@ -394,16 +309,6 @@ void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused
 }
 }   // namespace f4m_1425493b0
 
-// @f4 0x1425493e0
-// MovementPlannerAgentNavmeshBounds::UpdateLargeDelta   movementplanneragentnavmeshbounds.cpp:199
-namespace f4m_1425493f0 {
-class MovementPlannerAgentNavmeshBounds;
-
-void MovementPlannerAgentNavmeshBounds_UpdateLargeDelta(MovementPlannerAgentNavmeshBounds*)
-{
-}
-}   // namespace f4m_1425493f0
-
 // @f4 0x1425493f0
 // MovementPlannerAgentNavmeshBounds::SetNewPath   movementplanneragentnavmeshbounds.cpp:211
 namespace f4m_142549400 {
@@ -445,16 +350,6 @@ void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* plan
     planner->unk2F0 = (*agent)->data->Slot01();
 }
 }   // namespace f4m_142549400
-
-// @f4 0x1425496f0
-// MovementPlannerAgentNavmeshBounds::AddRestrictionsForRepath   movementplanneragentnavmeshbounds.cpp:512
-namespace f4m_142549700 {
-class MovementPlannerAgentNavmeshBounds;
-
-void MovementPlannerAgentNavmeshBounds_AddRestrictionsForRepath(MovementPlannerAgentNavmeshBounds*)
-{
-}
-}   // namespace f4m_142549700
 
 // @f4 0x142549700
 // MovementPlannerAgentNavmeshBounds::ClearPath   movementplanneragentnavmeshbounds.cpp:519
@@ -1009,37 +904,6 @@ void AllocatorArray::CheckPathAgainstPolygonFunctor_dtor()
 }
 }   // namespace f4m_14254a790
 
-// @f4 0x14254a7b0
-// BSTSmartPointer<NavmeshBoundsBuildObstacleOperation,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_14254a7c0 {
-struct SharedBuffer
-{
-    long references;
-};
-
-void BSTSmartPointerIntrusiveRefCount_Release(SharedBuffer* buffer);
-
-struct BufferReference
-{
-    SharedBuffer* buffer;
-
-    BufferReference& BSTSmartPointer_op_assign_2(SharedBuffer* replacement);
-};
-
-BufferReference& BufferReference::BSTSmartPointer_op_assign_2(SharedBuffer* replacement)
-{
-    SharedBuffer* previous = buffer;
-    if (replacement != previous)
-    {
-        if (replacement)
-            _InterlockedIncrement(&replacement->references);
-        buffer = replacement;
-        BSTSmartPointerIntrusiveRefCount_Release(previous);
-    }
-    return *this;
-}
-}   // namespace f4m_14254a7c0
-
 // @f4 0x14254a8a0
 // `anonymous namespace'::CheckPathAgainstPolygonFunctor::operator()   movementplanneragentnavmeshbounds.cpp:449
 namespace f4m_14254a8b0 {
@@ -1128,42 +992,6 @@ void* MovementPlannerAgentNavmeshBounds_scalar_deleting_destructor(void* apArg1,
 }
 }   // namespace f4m_14254ab10
 
-// @f4 0x142b3e990
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3e9a0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3e9a0
-
-// @f4 0x142b3ea90
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3eaa0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3eaa0
-
-// @f4 0x142b3eab0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3eac0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3eac0
-
 // @f4 0x142c03a50
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementPlannerAgentNavmeshBounds''
 namespace f4m_142c03a60 {
@@ -1177,14 +1005,3 @@ void destroy_autoRegisterMovementPlannerAgentNavmeshBounds()
     DAT_146594e58 = &DAT_142c69048;
 }
 }   // namespace f4m_142c03a60
-
-// @f4 0x142c03ae0
-// `MovementPlannerAgentNavmeshBounds::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03af0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03af0

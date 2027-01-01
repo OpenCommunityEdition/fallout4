@@ -2641,38 +2641,6 @@ void NodeList::hkSignal1_fire_2(void* argument)
 }
 }   // namespace f4m_1414d6d50
 
-// @f4 0x1414d6e10
-// hknpWorld::getBodyCapacity   hknpworld.inl:64
-namespace f4m_1414d6e20 {
-// Prepares the sub-object.  src: reasoned name
-extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* aSub);
-
-// Finishes the sub-object.  src: reasoned name
-extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* aSub);
-
-// The owner.  src: reasoned name
-struct Self
-{
-    char pad000[0x2c];
-    unsigned int m_u2c;   // 0x2c
-    char pad030[0x660];
-    char m_sub690[0x08];  // 0x690
-};
-
-// Rebuilds the sub-object and returns the masked flags.
-// src: reasoned name
-unsigned int hknpWorld_getBodyCapacity(Self* self)
-{
-    struct SubHandle { void* m_pSub; };
-    SubHandle handle;
-    handle.m_pSub = (char*)self + 0x690;
-    hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
-    unsigned int flags = self->m_u2c & 0x3fffffff;
-    hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
-    return flags;
-}
-}   // namespace f4m_1414d6e20
-
 // @f4 0x1414d6eb0
 // hkSignal1<hknpWorld *>::MemberSlot<`anonymous namespace'::hknpActionManagerEx,void (__cdecl A0xf0a6284e::hknpActionManagerEx::*)(hknpWorld *)>::matchMethod   hksignalslots.hxx:61
 namespace f4m_1414d6ec0 {

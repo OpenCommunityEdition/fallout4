@@ -1,11 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Workshop.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <xmmintrin.h>
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bstevent.h"
+#include "bscore/bsthashmaputils.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstsmallarray.h"
@@ -19,13 +22,18 @@
 #include "game/ai/bgsplayerevents.h"
 #include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/source/common/base/types/geometry/aabb/hkaabbutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "shared/extradata/extradatalist.h"
+#include "shared/extradata/extradataobjects.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/misc/workshop.h"
 #include "shared/misc/workshop.local.h"
+#include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsacousticspace.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
@@ -35,10 +43,15 @@
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
+__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template bool BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::Add<TESBoundObject *, unsigned int>(TESBoundObject *, unsigned int);
 template unsigned int BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::Add<TESForm *, unsigned int>(TESForm *, unsigned int);
@@ -132,6 +145,10 @@ template unsigned int Find<hknpBodyId, ArrayEqualFunctor<hknpBodyId, hknpBodyId>
 template unsigned int Find<hknpBodyId, BSTObjectArenaScrapAlloc, hknpBodyId, 32>(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32> const &, hknpBodyId const &);
 template BSContainer::ForEachResult BSTArray<Workshop::DeletedItemInfo *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<Workshop::DeletedItemInfo>>(BSContainer::ArrayElementDeleter<Workshop::DeletedItemInfo> &);
 template BSContainer::ForEachResult BSTArray<PowerUtils::PowerGrid *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<PowerUtils::PowerGrid>>(BSContainer::ArrayElementDeleter<PowerUtils::PowerGrid> &);
+template void ExtraDataList::ForEachLinkedRefChild<Workshop::IsLocationValidPrimitiveVisitor>(Workshop::IsLocationValidPrimitiveVisitor &, BGSKeyword *);
+template void ExtraDataList::ForEachLinkedRefChild<Workshop::RecalculateResourcesLinkedRefChildVisitor>(Workshop::RecalculateResourcesLinkedRefChildVisitor &, BGSKeyword *);
+template void ExtraDataList::ForEachPowerLink<SplineUtils::GatherDirectlyConnectedSplines>(SplineUtils::GatherDirectlyConnectedSplines &);
+template void ExtraDataList::ForEachPowerLink<Workshop::UpdateAllSplinesFunc>(Workshop::UpdateAllSplinesFunc &);
 template bool TESFile::GetChunkDataStruct<PowerUtils::GridSaveLoadData>(PowerUtils::GridSaveLoadData &);
 template BGSAcousticSpace * GetFormAsTypeChecked<BGSAcousticSpace>(TESForm *);
 template BGSConstructibleObject * GetFormAsTypeChecked<BGSConstructibleObject>(TESForm *);
@@ -158,17 +175,11 @@ template bool IsInArray<BSTEventSink<Workshop::PlacementStatusEvent> *, ArrayEqu
 template bool IsInArray<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PlacementStatusEvent> *>(BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PlacementStatusEvent> *const &);
 template bool IsInArray<BSTEventSink<Workshop::PowerOffEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOffEvent> *, BSTEventSink<Workshop::PowerOffEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOffEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOffEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOffEvent> *, BSTEventSink<Workshop::PowerOffEvent> *> const &);
 template bool IsInArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOffEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOffEvent> *const &);
-template bool IsInArray<BSTEventSink<Workshop::PowerOnEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOnEvent> *, BSTEventSink<Workshop::PowerOnEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOnEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOnEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOnEvent> *, BSTEventSink<Workshop::PowerOnEvent> *> const &);
-template bool IsInArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOnEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOnEvent> *const &);
-template bool IsInArray<BSTEventSink<Workshop::WorkshopModeEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTEventSink<Workshop::WorkshopModeEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::WorkshopModeEvent> *>(BSTArray<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::WorkshopModeEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTEventSink<Workshop::WorkshopModeEvent> *> const &);
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-__m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
-__m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void ClearArray<Workshop::WorkshopMenuNode, BSTArrayHeapAllocator>(BSTArray<Workshop::WorkshopMenuNode *, BSTArrayHeapAllocator> &, bool);
+template bool BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::CopyTo<BSTArrayHeapAllocator>(BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator> &) const;
+template void ExtraDataList::ForEachLinkedRefChild<Workshop::RunBedChecksLinkedRefChildVisitor>(Workshop::RunBedChecksLinkedRefChildVisitor &, BGSKeyword *);
 template BGSComponent * GetFormAsTypeChecked<BGSComponent>(TESForm *);
+template bool IsInArray<BSTEventSink<Workshop::PowerOnEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOnEvent> *, BSTEventSink<Workshop::PowerOnEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOnEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOnEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOnEvent> *, BSTEventSink<Workshop::PowerOnEvent> *> const &);
 #endif

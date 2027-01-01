@@ -2,8 +2,6 @@
 "2": {
 "?GetActiveTimeRange@NiEulerRotKey@f4m_141c2cd80@@QEBAXAEAM0@Z": "?GetActiveTimeRange@NiEulerRotKey@@QEBAXAEAM0@Z",
 "?GetActiveTimeRangeImpl@NiKeyBasedInterpolator@f4m_141c2cd80@@EEBAXAEAM0@Z": "?GetActiveTimeRangeImpl@NiKeyBasedInterpolator@@EEBAXAEAM0@Z",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af11c0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af11e0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
 "DAT_142c5d278": "__real@bf000000",
 "DAT_142d055b0": "__real@3f758559",
 "DAT_142d055b4": "__real@3f800a31",
@@ -14,9 +12,7 @@
 "?GetAllocatedSize@NiKeyBasedInterpolator@f4m_141c2c9f0@@QEBAIG@Z": "?GetAllocatedSize@NiKeyBasedInterpolator@@QEBAIG@Z",
 "?NiAnimationKey_ms_fillderived@f4m_141c2cb00@@3PAP6AHPEAXHE@ZA": "?ms_fillderived@NiAnimationKey@@1PAP6AXPEAV1@IE@ZA",
 "?NiEulerRotKey_GetActiveTimeRange@f4m_141c2cc80@@YAXPEBEPEAM1@Z": "?GetActiveTimeRange@NiEulerRotKey@@QEBAXAEAM0@Z",
-"?NiInterpolator_CopyMembers@f4m_141c2c970@@YAXXZ": "?CopyMembers@NiInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiInterpolator_ms_RTTI@f4m_142af11a0@@3UTypeInfo@1@A": "?ms_RTTI@NiInterpolator@@2VNiRTTI@@B",
-"?NiKeyBasedInterpolator_CopyMembers@f4m_141c2c970@@YAXXZ": "?CopyMembers@NiKeyBasedInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiKeyBasedInterpolator_FillDerivedValues@Obj_141c2cb00@f4m_141c2cb00@@QEAAHG@Z": "?FillDerivedValues@NiKeyBasedInterpolator@@QEAAXG@Z",
 "?NiKeyBasedInterpolator_GetChannelTimeRange@VertexSource@f4m_141c2cc80@@QEAAXGPEAM0@Z": "?GetChannelTimeRange@NiKeyBasedInterpolator@@IEBAXGAEAM0@Z",
 "?NiKeyBasedInterpolator_GetKeyAt@KeyOwner@f4m_141c2caa0@@QEBAPEAEIG@Z": "?GetKeyAt@NiKeyBasedInterpolator@@QEBAPEAVNiAnimationKey@@IG@Z",

@@ -2,8 +2,17 @@
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/tesidleform.h"
 
+BGSIdleCollection::BGSIdleCollection() : cIdleFlags(0), cIdleCount(0), pIdleArray(0), fTimerCheckForIdle(0.0f) {}
+
 BGSIdleCollection::~BGSIdleCollection() {
     BGSIdleCollection::ClearDataComponent();
+}
+
+void BGSIdleCollection::InitializeDataComponent() {
+    cIdleFlags = 0;
+    cIdleCount = 0;
+    pIdleArray = 0;
+    fTimerCheckForIdle = 0.0f;
 }
 
 bool BGSIdleCollection::IsValidChunk(CHUNK_ID aeChunk) {
@@ -11,13 +20,13 @@ bool BGSIdleCollection::IsValidChunk(CHUNK_ID aeChunk) {
 }
 
 BGSIdleCollection::PICK_TYPE BGSIdleCollection::GetPickType() {
-    return static_cast<BGSIdleCollection::PICK_TYPE>(cIdleFlags &1);
+    return static_cast<BGSIdleCollection::PICK_TYPE>(cIdleFlags & 1);
 }
 
 void BGSIdleCollection::SwapIdles(unsigned int aiIndex1, unsigned int aiIndex2) {
     if (aiIndex1 < cIdleCount) {
         if (aiIndex2 < cIdleCount) {
-            TESIdleForm * pIdleForm = pIdleArray[aiIndex1];
+            TESIdleForm *pIdleForm = pIdleArray[aiIndex1];
             pIdleArray[aiIndex1] = pIdleArray[aiIndex2];
             pIdleArray[aiIndex2] = pIdleForm;
         }

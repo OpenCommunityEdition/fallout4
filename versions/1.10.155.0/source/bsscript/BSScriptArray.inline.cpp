@@ -6,6 +6,7 @@ namespace BSScript { class __declspec(dllexport) Array; }
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptarray.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptvariable.h"

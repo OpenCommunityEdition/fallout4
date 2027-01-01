@@ -1,9 +1,0 @@
-{
-"2": {
-"?DAT_142e8da18@f4m_141f8b8a0@@3PAPEAXA": "??_7hclStaticShadowBufferDefinition@@6B@",
-"?hclBufferDefinition_checkBufferValidity@f4m_141f8b930@@YAXPEAX0@Z": "?checkBufferValidity@hclBufferDefinition@@UEBA?AVhkBool@@PEBVhclBuffer@@@Z",
-"?hclBufferDefinition_ctor@f4m_141f8b8a0@@YAXPEAUObject@1@@Z": "??0hclBufferDefinition@@QEAA@XZ",
-"?hclStaticShadowBufferDefinition_checkBufferValidity@f4m_141f8b930@@YAPEAXPEAX0@Z": "?checkBufferValidity@hclStaticShadowBufferDefinition@@UEBA?AVhkBool@@PEBVhclBuffer@@@Z",
-"?hclStaticShadowBufferDefinition_ctor@f4m_141f8b8a0@@YAPEAUObject@1@PEAU21@@Z": "??0hclStaticShadowBufferDefinition@@QEAA@XZ"
-}
-}

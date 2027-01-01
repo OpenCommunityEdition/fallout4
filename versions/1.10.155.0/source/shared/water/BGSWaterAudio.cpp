@@ -1,5 +1,13 @@
+#include "bsaudio/bssoundhandle.h"
+#include "bscore/bscoretypes.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "shared/water/bgswateraudio.local.h"
+
+namespace { extern BSSoundHandle hAWSound; }
+namespace { extern SettingT<INISettingCollection> fWaterAudioFadeOutSeconds; }
+namespace BSAudioUtil { unsigned short ClampFadeTimeSeconds(float); }
+namespace { extern BSSoundHandle hAWSound2D; }
 
 namespace {
 
@@ -10,6 +18,19 @@ SettingT<INISettingCollection> uiWaterAudioAxisSamplePoints("uWaterAudioAxisSamp
 SettingT<INISettingCollection> uiWaterAudioAmbientAttenuation("uWaterAudioAmbientAttenuation:Audio", 2200u);
 
 SoundIDReleaseFunc::SoundIDReleaseFunc() {}
+
+BSContainer::ForEachResult SoundIDReleaseFunc::operator()(BSSoundHandle &arHandle) {
+    arHandle.Stop();
+    arHandle.Release(true);
+    return BSContainer::Continue;
+}
+
+void EndSoundsIfPlaying() {
+    if (hAWSound.IsPlaying())
+        hAWSound.FadeOutAndRelease(BSAudioUtil::ClampFadeTimeSeconds(fWaterAudioFadeOutSeconds.Float()));
+    if (hAWSound2D.IsPlaying())
+        hAWSound2D.FadeOutAndRelease(BSAudioUtil::ClampFadeTimeSeconds(fWaterAudioFadeOutSeconds.Float()));
+}
 
 UnderwaterCategoryManipulator::UnderwaterCategoryManipulator(bool abMute) {
     bMute = abMute;

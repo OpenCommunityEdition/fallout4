@@ -10,20 +10,6 @@
 #include "Setting.h"
 #include <atomic>
 
-// @f4 0x140c89160
-// <lambda_7a00565e8e31c0a622001fb3ba0320d7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c89170 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_7a00565e_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c89170
-
 // @f4 0x140c89260
 // <lambda_71b333517ed2569176fbc418d8b7c479>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c89270 {
@@ -37,33 +23,6 @@ bool lambda_71b33351_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c89270
-
-// @f4 0x140c892f0
-// <lambda_8a65ab00ca03a77666d8dffab30b2ebb>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c89300 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8a65ab00_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c89300
-
-// @f4 0x140c89310
-// <lambda_8a65ab00ca03a77666d8dffab30b2ebb>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c89320 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_8a65ab00(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140c89320
 
 // @f4 0x140c89410
 // <lambda_dee8ad7b27850aa8f10110c9e9ed6568>::operator()   bsqueuedresourcecollection.h:251
@@ -383,29 +342,6 @@ void* ScalarDeletingDestructor(TelekinesisEffect* object, unsigned int flags)
 }
 }   // namespace f4m_140c89a20
 
-// @f4 0x140c8a210
-// TelekinesisEffect::Finish   telekinesiseffect.cpp:261
-namespace f4m_140c8a220 {
-void TelekinesisEffect_RemoveSpring();
-
-void TelekinesisEffect_Finish(void)
-{
-    TelekinesisEffect_RemoveSpring();
-    return;
-}
-}   // namespace f4m_140c8a220
-
-// @f4 0x140c8a240
-// TelekinesisEffect::GetNoRecastString   telekinesiseffect.cpp:468
-namespace f4m_140c8a250 {
-extern void* DAT_14372da78;
-
-void* TelekinesisEffect_GetNoRecastString()
-{
-    return DAT_14372da78;
-}
-}   // namespace f4m_140c8a250
-
 // @f4 0x140c8a360
 // TelekinesisEffect::RemoveSpring   telekinesiseffect.cpp:430
 namespace f4m_140c8a370 {
@@ -526,19 +462,6 @@ void TelekinesisEffect_Start(TelekinesisEffectView* effect)
 }
 }   // namespace f4m_140c8a400
 
-// @f4 0x142a99250
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a99260 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a99260
-
 // @f4 0x142a99260
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a99270 {
@@ -565,19 +488,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a99280
 
-// @f4 0x142a992d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a992e0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a992e0
-
 // @f4 0x142a99350
 // `anonymous namespace'::`dynamic initializer for 'telekinesisRegistrar''   telekinesiseffect.cpp:485
 namespace f4m_142a99360 {
@@ -592,48 +502,6 @@ void init_telekinesisRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6afe0, 20, TelekinesisEffect_Instantiate, TelekinesisEffect_CheckCastFunction, 0);
 }
 }   // namespace f4m_142a99360
-
-// @f4 0x142a99390
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a993a0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a6b004;
-extern float DAT_145a6b008;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a6b004 = fBS2HkScaleSC_f;
-	DAT_145a6b008 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a993a0
-
-// @f4 0x142a993c0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a993d0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a6aff4;
-extern float DAT_145a6aff8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a6aff4 = fHk2BSScaleSC;
-	DAT_145a6aff8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a993d0
-
-// @f4 0x142bd6440
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd6450 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd6450
 
 // @f4 0x142bd6450
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

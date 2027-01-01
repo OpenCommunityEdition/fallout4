@@ -217,67 +217,6 @@ NiObject* BSLookIKNote::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace f4m_141c48e20
 
-// @f4 0x141c48ec0
-// BSLookIKNote::CopyMembers   bslookiknote.cpp:71
-namespace f4m_141c48ed0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-};
-
-struct Arg1
-{
-	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-};
-
-void BSAnimNote_CopyMembers();
-
-void BSLookIKNote_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	BSAnimNote_CopyMembers();
-	apArg1->u18 = apThis->u18;
-	unsigned int v0 = apThis->u1c;
-	apArg1->u1c = v0;
-}
-}   // namespace f4m_141c48ed0
-
-// @f4 0x141c48f00
-// BSLookIKNote::BSLookIKNote   bslookiknote.cpp:36
-namespace f4m_141c48f10 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned int u10;
-	float f14;
-	float f18;
-	unsigned int u1c;
-};
-
-extern void* DAT_142e246e8[];
-void NiObject_ctor();
-
-Object* BSLookIKNote_ctor(Object* apThis, float afArg1, float afArg2, unsigned int auiArg3)
-{
-	NiObject_ctor();
-	apThis->f14 = afArg1;
-	apThis->pVtable = DAT_142e246e8;
-	apThis->f18 = afArg2;
-	apThis->u10 = 2;
-	apThis->u1c = (unsigned int)auiArg3;
-	return apThis;
-}
-}   // namespace f4m_141c48f10
-
 // @f4 0x141c48fc0
 // BSLookIKNote::BSLookIKNote   bslookiknote.cpp:46
 namespace f4m_141c48fd0 {

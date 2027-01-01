@@ -8,51 +8,6 @@
 #include "BSSimpleList.h"
 #include <stdint.h>
 
-// @f4 0x140288910
-// QuestPathingRequest::QuestPathingRequest   questpathingrequest.cpp:33
-namespace f4m_140288920 {
-extern "C" void BSPathingRequest_ctor(void* self);
-extern "C" void TeleportPath_ctor(void* self);
-extern "C" void TeleportPath_Clear(void* self);
-extern "C" void* DAT_142c69cb8;
-
-extern "C" void* QuestPathingRequest_ctor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSPathingRequest_ctor(p);
-    *reinterpret_cast<void**>(p) = &DAT_142c69cb8;
-    TeleportPath_ctor(p + 0x140);
-    TeleportPath_Clear(p + 0x140);
-    return p;
-}
-}   // namespace f4m_140288920
-
-// @f4 0x140288960
-// QuestPathingRequest::~QuestPathingRequest   questpathingrequest.cpp:39
-namespace f4m_140288970 {
-struct Member140
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x138];
-	Member140 k140;
-};
-extern void* DAT_142c69cb8[];
-void TeleportPath_dtor(void* apThis);
-void BSPathingRequest_dtor(Object* apThis);
-
-void QuestPathingRequest_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c69cb8;
-	TeleportPath_dtor(&apThis->k140);
-	BSPathingRequest_dtor(apThis);
-}
-}   // namespace f4m_140288970
-
 // @f4 0x1402889a0
 // QuestPathingRequest::GetType   questpathingrequest.cpp:44
 namespace f4m_1402889b0 {
@@ -84,70 +39,6 @@ int QuestPathingRequest_GetClassType()
     return crc_f;
 }
 }   // namespace f4m_1402889f0
-
-// @f4 0x140288a20
-// QuestPathingRequest::SetStraightLinePath   questpathingrequest.cpp:61
-namespace f4m_140288a30 {
-struct Obj {
-    char m_pad[0x139];
-    unsigned char m_value;
-};
-
-void QuestPathingRequest_SetStraightLinePath(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140288a30
-
-// @f4 0x140288a30
-// QuestPathingRequest::GetStraightLinePath   questpathingrequest.cpp:68
-namespace f4m_140288a40 {
-// movzx eax, byte ptr [rcx + 0x139]. // src: reasoned name
-
-unsigned char QuestPathingRequest_GetStraightLinePath(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x139);
-}
-}   // namespace f4m_140288a40
-
-// @f4 0x140288a40
-// QuestPathingRequest::AddOptionalStart   questpathingrequest.cpp:74
-namespace f4m_140288a50 {
-// Does nothing (an empty override or callback).
-void QuestPathingRequest_AddOptionalStart()
-{
-}
-}   // namespace f4m_140288a50
-
-// @f4 0x140288a50
-// QuestPathingRequest::SetFallbackStartAndEnd   questpathingrequest.cpp:85
-namespace f4m_140288a60 {
-extern "C" void BSPathingRequest_AddOptionalStart(void* self, void* a, uint32_t b, float c, uint8_t d);
-extern "C" float DAT_142c4b1f0;
-
-extern "C" void QuestPathingRequest_SetFallbackStartAndEnd(void* self, void* a, void* b)
-{
-    BSPathingRequest_AddOptionalStart(self, a, 0, DAT_142c4b1f0, 0);
-    BSPathingRequest_AddOptionalStart(self, b, 0, DAT_142c4b1f0, 0);
-}
-}   // namespace f4m_140288a60
-
-// @f4 0x140288ab0
-// QuestPathingRequest::Write   questpathingrequest.cpp:93
-namespace f4m_140288ac0 {
-extern "C" void BSPathingRequest_Write(void* self, void* stream);
-// src: PC_PDB_2019 0x140288ac0
-void QuestPathingRequest_Write(void* self, void* stream) { BSPathingRequest_Write(self, stream); }
-}   // namespace f4m_140288ac0
-
-// @f4 0x140288ac0
-// QuestPathingRequest::Read   questpathingrequest.cpp:100
-namespace f4m_140288ad0 {
-void BSPathingRequest_Read();
-
-void QuestPathingRequest_Read(void)
-{
-    BSPathingRequest_Read();
-    return;
-}
-}   // namespace f4m_140288ad0
 
 // @f4 0x140288ad0
 // QuestPathingRequestBuilder::BuildPath   questpathingrequest.cpp:109
@@ -330,70 +221,6 @@ bool QuestPathingRequestBuilder::BuildPathInternal(
         (BSPathingLockData*)lockData, (BSPathing::DOOR_LOCK_DISPOSITION)(arspRequest.pPtr->IsLocked() ? 1 : 2), true);
 }
 }   // namespace f4m_140288c30
-
-// @f4 0x140289ea0
-// QuestPathingRequest::`scalar deleting destructor'
-namespace f4m_140289eb0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142c69cb8[];
-void TeleportPath_dtor(void* ptr);
-void BSPathingRequest_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* QuestPathingRequest_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142c69cb8;
-    TeleportPath_dtor(reinterpret_cast<uint8_t*>(self) + 0x140);
-    BSPathingRequest_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140289eb0
-
-// @f4 0x140289f70
-// BSPathingSolution::AddVirtualPathingNode   bspathingsolution.h:311
-namespace f4m_140289f80 {
-struct Localm38;
-struct Object;
-
-struct Localm38
-{
-	char pad00[0x30];
-};
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-};
-
-unsigned __int64 BSPathingLocation_ctor(void*);
-void BSTArray_Add(void*, unsigned __int64);
-
-void BSPathingSolution_AddVirtualPathingNode(Object* apThis)
-{
-	Localm38 kLocalm38;
-	unsigned __int64 r0 = BSPathingLocation_ctor(&kLocalm38);
-	BSTArray_Add(&apThis->k8, r0);
-}
-}   // namespace f4m_140289f80
 
 // @f4 0x140289fc0
 // AutoRegisterPathBuilderFactory<QuestPathingRequest,QuestPathingRequestBuilder>::BuildPath   bspathfind.h:563
@@ -583,42 +410,6 @@ void init_autoRegisterQuestPathingRequest()
     atexit_f(destroy_autoRegisterQuestPathingRequest);
 }
 }   // namespace f4m_1429bf540
-
-// @f4 0x1429bf580
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429bf590 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429bf590
-
-// @f4 0x1429bf5a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429bf5b0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429bf5b0
-
-// @f4 0x1429bf5c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429bf5d0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429bf5d0
 
 // @f4 0x142b61bf0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterQuestPathBuilder''

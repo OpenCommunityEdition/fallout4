@@ -18,6 +18,7 @@ class __declspec(dllexport) NiSkinInstance;
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/bsdynposdata.h"

@@ -7,28 +7,6 @@
 #include <intrin.h>
 #include <stddef.h>
 
-// @f4 0x1413b1870
-// GameScript::BindBGSPerkTypeToScript   bgsbgsperkbindings.cpp:26
-namespace f4m_1413b1880 {
-// src: STRING "Perk" (the script object type name it passes); reasoned name. It forwards the type id 0x5F and
-// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSPerkTypeToScript(void** owner)
-{
-    void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x5F, "Perk");
-}
-}   // namespace f4m_1413b1880
-
-// @f4 0x1413b1890
-// GameScript::BindBGSPerkToScript   bgsbgsperkbindings.cpp:33
-namespace f4m_1413b18a0 {
-// Does nothing (an empty override or callback).
-void GameScript_BindBGSPerkToScript()
-{
-}
-}   // namespace f4m_1413b18a0
-
 // @f4 0x142ad77d0
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad77e0 {

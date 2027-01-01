@@ -2,25 +2,33 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSIntrusiveRefCounted;
 class __declspec(dllexport) BSSpinLock;
+class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSTSmallArrayHeapAllocatorCore;
 class __declspec(dllexport) BSPathingLocation;
 class __declspec(dllexport) BSPathingStart;
-class __declspec(dllexport) BSPathingRequest;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstintrusiverbtree.h"
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/bspathmanager.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"

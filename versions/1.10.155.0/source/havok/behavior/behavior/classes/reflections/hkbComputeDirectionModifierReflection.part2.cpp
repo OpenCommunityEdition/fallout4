@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141de10a0
-// hkbComputeDirectionModifier::staticClass   hkbcomputedirectionmodifierreflection.cpp:185
-namespace f4m_141de10b0 {
-extern unsigned char hkbComputeDirectionModifierClass_f[];
-
-void* hkbComputeDirectionModifier_staticClass()
-{
-    return hkbComputeDirectionModifierClass_f;
-}
-}   // namespace f4m_141de10b0
-
 // @f4 0x141de10b0
 // finishLoadedObjecthkbComputeDirectionModifier   hkbcomputedirectionmodifierreflection.cpp:192
 namespace f4m_141de10c0 {

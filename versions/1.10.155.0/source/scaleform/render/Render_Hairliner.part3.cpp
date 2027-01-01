@@ -6,104 +6,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x14238e360
-// Scaleform::Alg::LowerBound<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType,4,16>,unsigned int,bool (__cdecl*)(Scaleform::Render::Hairliner::FanEdgeType const &,unsigned int)>   sf_alg.h:564
-namespace f4m_14238e370 {
-void Scaleform_Alg_LowerBoundSliced(void* apThis, int aiA, void* apB, void* apC, void* apD);
-
-void Scaleform_Alg_LowerBound(void** apThis, void* apA, void* apB)
-{
-	Scaleform_Alg_LowerBoundSliced(apThis, 0, apThis[1], apA, apB);
-}
-}   // namespace f4m_14238e370
-
-// @f4 0x14238e380
-// Scaleform::Alg::LowerBoundSliced<Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::FanEdgeType,4,16>,unsigned int,bool (__cdecl*)(Scaleform::Render::Hairliner::FanEdgeType const &,unsigned i   sf_alg.h:515
-namespace f4m_14238e390 {
-// A 12-byte element.
-struct Element_14238e390
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
-
-// A deque-style container: blocks of 16 elements reached through a block map.
-struct Deque_14238e390
-{
-    uint8_t             unk00[0x20];
-    Element_14238e390** map; // 0x20
-};
-
-typedef bool (*Less_14238e390)(const Element_14238e390* element, uint32_t key);
-
-// lower_bound: the first position in [first, last) whose element is not less than the key.
-int64_t Scaleform_Alg_LowerBoundSliced(Deque_14238e390* deque, int64_t first, int64_t last, const uint32_t* key, Less_14238e390 less)
-{
-    int64_t count = last - first;
-    while (count > 0)
-    {
-        int64_t half = count >> 1;
-        int64_t middle = first + half;
-        if (less(&deque->map[static_cast<uint64_t>(middle) >> 4][middle & 0xF], *key))
-        {
-            first = middle + 1;
-            count -= half + 1;
-        }
-        else
-        {
-            count = half;
-        }
-    }
-    return first;
-}
-}   // namespace f4m_14238e390
-
-// @f4 0x14238e430
-// Scaleform::Alg::QuickSort<Scaleform::Render::ArrayPaged<unsigned int,4,16>,Scaleform::Render::Hairliner::CmpScanbeams>   sf_alg.h:401
-namespace f4m_14238e440 {
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* ptr;
-};
-
-struct ByVal
-{
-    ~ByVal() {}
-    uint64_t val;
-};
-
-uint64_t Scaleform_Alg_QuickSortSliced(Object* obj, int a, void* b, void* c);
-
-uint64_t Scaleform_Alg_QuickSort(Object* obj, void* arg, ByVal v)
-{
-    return Scaleform_Alg_QuickSortSliced(obj, 0, obj->ptr, arg);
-}
-}   // namespace f4m_14238e440
-
-// @f4 0x14238fa40
-// Scaleform::Alg::Swap<Scaleform::Render::Hairliner::HorizontalEdgeType>   sf_alg.h:31
-namespace f4m_14238fa50 {
-// A 20-byte value.
-struct Value_14238fa50
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-};
-
-// Swaps the two values.
-void Scaleform_Alg_Swap(Value_14238fa50& left, Value_14238fa50& right)
-{
-    Value_14238fa50 temp = left;
-    left = right;
-    right = temp;
-}
-}   // namespace f4m_14238fa50
-
 // @f4 0x14238fa90
 // Scaleform::Render::Math2D::TurnRatio<Scaleform::Render::Hairliner::OutVertexType,Scaleform::Render::Hairliner::OutVertexType,Scaleform::Render::Hairliner::OutVertexType>   render_math2d.h:219
 namespace f4m_14238faa0 {
@@ -216,46 +118,6 @@ Object_14238fc90* Render_Hairliner_ctor(Object_14238fc90* self, void* allocator)
     return self;
 }
 }   // namespace f4m_14238fc90
-
-// @f4 0x1423900a0
-// Scaleform::Render::Hairliner::CmpScanbeams::operator()   render_hairliner.h:167
-namespace f4m_1423900b0 {
-namespace Scaleform { namespace Render {
-
-template <class T, unsigned PageShift, unsigned PageSize>
-struct ArrayPaged {
-    void* heap;
-    size_t size;
-    size_t pageCount;
-    size_t pageCapacity;
-    T** pages;
-
-    const T& operator[](size_t index) const {
-        return pages[index >> PageShift][index & (PageSize - 1)];
-    }
-};
-
-class Hairliner {
-public:
-    struct SrcVertexType {
-        float x;
-        float y;
-    };
-
-    struct CmpScanbeams {
-        const ArrayPaged<SrcVertexType, 4, 16>& Ver;
-        bool operator()(unsigned int left, unsigned int right) const;
-    };
-};
-
-// src: PC_PDB_2019 0x1423900b0
-bool Hairliner::CmpScanbeams::operator()(unsigned int left, unsigned int right) const
-{
-    return Ver[left].y < Ver[right].y;
-}
-
-}}
-}   // namespace f4m_1423900b0
 
 // @f4 0x1423900e0
 // Scaleform::Render::Hairliner::`scalar deleting destructor'
@@ -870,36 +732,6 @@ uint32_t Hairliner::GetVertices(TessMesh* mesh, TessVertex* vertices, uint32_t n
 }  // namespace Render
 }  // namespace Scaleform
 }   // namespace f4m_142390850
-
-// @f4 0x142390ef0
-// Scaleform::Render::Hairliner::SetToleranceParam   render_hairliner.cpp:93
-namespace f4m_142390f00 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned int u0;
-	char pad04[0x8];
-	unsigned int uc;
-};
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
-};
-
-
-
-void Render_Hairliner_SetToleranceParam(Object* apThis, Arg1* apArg1)
-{
-	apThis->u10 = apArg1->u0;
-	unsigned int v0 = apArg1->uc;
-	apThis->u14 = v0;
-}
-}   // namespace f4m_142390f00
 
 // @f4 0x142390f00
 // Scaleform::Render::Hairliner::StretchTo   render_hairliner.cpp:1167
@@ -2385,36 +2217,6 @@ void Hairliner::buildGraph()
 }}
 }   // namespace f4m_142392660
 
-// @f4 0x142392be0
-// Scaleform::Render::Hairliner::cmpEdges   render_hairliner.cpp:133
-namespace f4m_142392bf0 {
-struct Entry_142392bf0 { unsigned key, unknown; float value; };
-
-int Render_Hairliner_cmpEdges(const Entry_142392bf0* left, const Entry_142392bf0* right)
-{
-    return left->key != right->key ? left->key < right->key : left->value < right->value;
-}
-}   // namespace f4m_142392bf0
-
-// @f4 0x142392c00
-// Scaleform::Render::Hairliner::cmpHorizontalEdges   render_hairliner.cpp:127
-namespace f4m_142392c10 {
-// Same code as 0x142377440 (matched). Original name unknown.
-
-struct FloatKey_142392c10
-{
-	void* unk00;
-	float m_key;
-
-	bool Render_Hairliner_cmpHorizontalEdges(const FloatKey_142392c10& a_other) const;
-};
-
-bool FloatKey_142392c10::Render_Hairliner_cmpHorizontalEdges(const FloatKey_142392c10& a_other) const
-{
-	return a_other.m_key > m_key;
-}
-}   // namespace f4m_142392c10
-
 // @f4 0x142392c10
 // Scaleform::Render::Hairliner::cmpMonoChains   render_hairliner.cpp:103
 namespace f4m_142392c20 {
@@ -2773,60 +2575,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_142393380
-
-// @f4 0x142393520
-// Scaleform::Render::Hairliner::emitEdge   render_hairliner.cpp:597
-namespace f4m_142393530 {
-struct Arg1;
-
-struct Arg1
-{
-	char pad00[0x10];
-	unsigned int u10;
-};
-
-void Render_Hairliner_emitEdge(unsigned __int64, unsigned int);
-
-void Render_Hairliner_emitEdge_2(unsigned __int64 auiArg0, Arg1* apArg1, unsigned int auiArg2)
-{
-	unsigned int v0 = apArg1->u10;
-	if (v0 != 0xffffffff)
-	{
-	if (v0 != (unsigned int)auiArg2)
-	{
-	Render_Hairliner_emitEdge(auiArg0, v0);
-	}
-	}
-	apArg1->u10 = (unsigned int)auiArg2;
-}
-}   // namespace f4m_142393530
-
-// @f4 0x142393550
-// Scaleform::Render::Hairliner::emitEdge   render_hairliner.cpp:587
-namespace f4m_142393560 {
-struct Arg1;
-
-struct Arg1
-{
-	char pad00[0x18];
-	unsigned int u18;
-};
-
-void Render_Hairliner_emitEdge(unsigned __int64, unsigned int);
-
-void Render_Hairliner_emitEdge_3(unsigned __int64 auiArg0, Arg1* apArg1, unsigned int auiArg2)
-{
-	unsigned int v0 = apArg1->u18;
-	if (v0 != 0xffffffff)
-	{
-	if (v0 != (unsigned int)auiArg2)
-	{
-	Render_Hairliner_emitEdge(auiArg0, v0);
-	}
-	}
-	apArg1->u18 = (unsigned int)auiArg2;
-}
-}   // namespace f4m_142393560
 
 // @f4 0x142393660
 // Scaleform::Render::Hairliner::generateContourAA   render_hairliner.cpp:829

@@ -3,31 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 
-// @f4 0x1416582b0
-// hknpCollisionQueryContext::hknpCollisionQueryContext   hknpcollisionquery.cpp:23
-namespace f4m_1416582c0 {
-void* hknpTriangleShape_createEmptyTriangleShape(float value);
-
-struct FunctionState_1416582c0
-{
-    uint64_t unk00;   
-    uint64_t unk08;   
-    void* unk10;      
-    void* unk18;      
-    uint32_t unk20;   
-};
-
-FunctionState_1416582c0* hknpCollisionQueryContext_ctor(FunctionState_1416582c0* self)
-{
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk20 = 0;
-    self->unk10 = hknpTriangleShape_createEmptyTriangleShape(0.0f);
-    self->unk18 = hknpTriangleShape_createEmptyTriangleShape(0.0f);
-    return self;
-}
-}   // namespace f4m_1416582c0
-
 // @f4 0x1416582f0
 // hknpCollisionQueryContext::initializeFromWorld   hknpcollisionquery.cpp:36
 namespace f4m_141658300 {
@@ -83,54 +58,3 @@ void hknpCollisionQueryContext::initializeFromWorld(hknpWorld* world)
     m_queryDispatcher = world->m_collisionQueryDispatcher;
 }
 }   // namespace f4m_141658300
-
-// @f4 0x141658350
-// hknpWorld::getShapeTagCodec   hknpworld.inl:199
-namespace f4m_141658360 {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    unsigned char m_pad_0000[8];
-};
-
-class hknpShapeTagCodec
-{
-public:
-    unsigned char m_pad_0000[24];
-};
-
-class hknpWorld
-{
-public:
-    hknpShapeTagCodec const* getShapeTagCodec() const;
-
-    unsigned char m_pad_0000[0x638];                        // +0x000
-    hknpShapeTagCodec* m_shapeTagCodec;                     // +0x638
-    unsigned char m_pad_0640[0x690 - 0x640];                // +0x640
-    mutable hknpThreadSafetyCheck m_threadSafetyCheck;      // +0x690
-};
-
-namespace
-{
-class ReadAccess
-{
-public:
-    ReadAccess(hknpThreadSafetyCheck& rCheck) : m_rCheck(rCheck) { m_rCheck.acquireReadAccess(); }
-    ~ReadAccess() { m_rCheck.releaseReadAccess(); }
-
-private:
-    hknpThreadSafetyCheck& m_rCheck;
-};
-}
-
-// src: PC_PDB_2019 0x141658360
-hknpShapeTagCodec const* hknpWorld::getShapeTagCodec() const
-{
-    ReadAccess kAccess(m_threadSafetyCheck);
-
-    return m_shapeTagCodec;
-}
-}   // namespace f4m_141658360

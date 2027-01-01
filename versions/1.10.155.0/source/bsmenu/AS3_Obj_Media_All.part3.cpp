@@ -3314,39 +3314,6 @@ void* Owner_Destroy_1423bb800(Owner* object, unsigned int flags)
 }
 }   // namespace f4m_1423bb800
 
-// @f4 0x1423bb830
-// Scaleform::GFx::AS3::Instances::fl_media::SoundLoaderContext::`scalar deleting destructor'
-namespace f4m_1423bb840 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void AS3_Instance_dtor(void* apThis);
-
-void* fl_media_SoundLoaderContext_scalar_deleting_destructor_2(void* apThis, unsigned int auiFlags)
-{
-	AS3_Instance_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423bb840
-
 // @f4 0x1423bb870
 // Scaleform::GFx::AS3::ClassTraits::fl_media::SoundMixer::`scalar deleting destructor'
 namespace f4m_1423bb880 {

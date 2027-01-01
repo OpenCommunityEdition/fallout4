@@ -78,42 +78,6 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_4(TargetStruct* self, Targ
 }
 }   // namespace f4m_1402360a0
 
-// @f4 0x1402360b0
-// BSTObjectArena<PowerUtils::GridSaveLoadData,BSTObjectArenaScrapAlloc,32>::Iterator::Iterator   bstobjectarena.h:526
-namespace f4m_1402360c0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTObjectArena_Iterator_ctor_5(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1402360c0
-
-// @f4 0x1402360c0
-// BSTObjectArena<PowerUtils::GridSaveLoadData,BSTObjectArenaScrapAlloc,32>::Iterator::Iterator   bstobjectarena.h:474
-namespace f4m_1402360d0 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_6(TargetStruct* self, TargetStruct* source)
-{
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-
-    return self;
-}
-}   // namespace f4m_1402360d0
-
 // @f4 0x140236110
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned i   bstscattertable.h:906
 namespace f4m_140236120 {
@@ -287,61 +251,6 @@ PlacementItemData::PlacementItemData()
 
 }
 }   // namespace f4m_140236410
-
-// @f4 0x140236480
-// PowerUtils::PowerGrid::PowerGrid   workshop.cpp:2213
-namespace f4m_140236490 {
-// The end marks of the hash maps.  src: reasoned (.data)
-extern uint32_t DAT_1436dc3a4;
-
-// A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
-// PDB, name); layout src: reasoned
-template <uint32_t* Sentinel>
-struct BSTHashMap {
-    BSTHashMap() : capacity(0), free(0), lastFree(0), sentinel(Sentinel), entries(0) {}
-
-    uint64_t unknown00;
-    uint32_t unknown08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint32_t* sentinel;
-    uint64_t unknown20;
-    void* entries;
-};
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-namespace PowerUtils {
-// The objects of a workshop joined by power wires.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class PowerGrid {
-public:
-    PowerGrid();
-
-    BSTHashMap<&DAT_1436dc3a4> nodes;
-    BSTArray generators;
-    void* unknown48;
-    BSTArray consumers;
-    void* workshop;
-};
-
-// src: modding community (Buffout 4 PDB)
-PowerGrid::PowerGrid() : workshop(0)
-{
-}
-}
-}   // namespace f4m_140236490
 
 // @f4 0x140236500
 // TESObjectREFR::RemoveItemData::RemoveItemData   tesobjectrefr.h:971

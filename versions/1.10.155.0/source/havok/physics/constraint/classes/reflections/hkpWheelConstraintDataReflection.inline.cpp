@@ -4,6 +4,8 @@ struct __declspec(dllexport) hkpLinSoftConstraintAtom;
 struct __declspec(dllexport) hkpSetLocalRotationsConstraintAtom;
 class __declspec(dllexport) hkpWheelConstraintData;
 
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/wheel/hkpwheelconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/wheel/hkpwheelconstraintdata.h"
 

@@ -330,17 +330,6 @@ void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGene
 }
 }   // namespace f4m_141f772f0
 
-// @f4 0x141f77390
-// DynamicAnimationTaggingGenerator::canRecycleOutput   dynamicanimationtagginggenerator.cpp:114
-namespace f4m_141f773a0 {
-class DynamicAnimationTaggingGenerator;
-
-bool DynamicAnimationTaggingGenerator_canRecycleOutput(const DynamicAnimationTaggingGenerator*)
-{
-    return true;
-}
-}   // namespace f4m_141f773a0
-
 // @f4 0x141f773a0
 // DynamicAnimationTaggingGenerator::updateSync   dynamicanimationtagginggenerator.cpp:120
 namespace f4m_141f773b0 {

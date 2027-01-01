@@ -7,6 +7,7 @@ class __declspec(dllexport) NiAlphaProperty;
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiProperty>>(NiBinaryStream &, NiTFlags<unsigned short, NiProperty> *, unsigned int);

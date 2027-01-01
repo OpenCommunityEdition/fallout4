@@ -9,20 +9,6 @@
 #include <stdint.h>
 #include <type_traits>
 
-// @f4 0x140c7ac80
-// <lambda_8cb51f919bbab5651b3920c9697537a3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c7ac90 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_8cb51f91_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c7ac90
-
 // @f4 0x140c7ad00
 // <lambda_cc1d1b7e5065a800b607eb643c3606df>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c7ad10 {
@@ -36,37 +22,6 @@ bool lambda_cc1d1b7e_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c7ad10
-
-// @f4 0x140c7ae60
-// <lambda_3aaa7fdf03fa6e62987c7f784bb244de>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c7ae70 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_3aaa7fdf_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c7ae70
-
-// @f4 0x140c7ae80
-// <lambda_3aaa7fdf03fa6e62987c7f784bb244de>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c7ae90 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_3aaa7fdf(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c7ae90
 
 // @f4 0x140c7aed0
 // <lambda_264cb8b7ee16701d1fc2b32025aeb0e2>::operator()   bsqueuedresourcecollection.h:251
@@ -100,59 +55,6 @@ bool lambda_264cb8b7_op_call(void* context, Entry140c7aee0** item)
     return true;
 }
 }   // namespace f4m_140c7aee0
-
-// @f4 0x140c7b070
-// ReanimateEffect::ReanimateEffect   reanimateeffect.cpp:60
-namespace f4m_140c7b080 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x98];
-	unsigned char ua0;
-	unsigned char ua1;
-};
-
-extern void* DAT_142d31408[];
-void CommandEffect_ctor();
-
-Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, unsigned char auiArg4)
-{
-	CommandEffect_ctor();
-	apThis->pVtable = DAT_142d31408;
-	apThis->ua0 = 1;
-	apThis->ua1 = (unsigned char)((unsigned char)auiArg4);
-	return apThis;
-}
-}   // namespace f4m_140c7b080
-
-// @f4 0x140c7b0c0
-// ReanimateEffect::`scalar deleting destructor'
-namespace f4m_140c7b0d0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class ReanimateEffect;
-
-void CommandEffect_dtor(ReanimateEffect* object);  // ReanimateEffect's destructor
-
-// src: RTTI (slot 0 of ReanimateEffect's vtable, .?AVReanimateEffect@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ReanimateEffect* object, unsigned int flags)
-{
-    CommandEffect_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c7b0d0
 
 // @f4 0x140c7b120
 // ReanimateEffect::CheckTarget   reanimateeffect.cpp:83
@@ -491,53 +393,6 @@ ActiveEffect* ReanimateEffect::InstantiatePermanent(Actor* apCaster, MagicItem* 
 }
 }   // namespace f4m_140c7b3e0
 
-// @f4 0x140c7b4a0
-// ReanimateEffect::LoadGame   reanimateeffect.cpp:127
-namespace f4m_140c7b4b0 {
-// Loads the effect: reads the byte at +0xA0, then loads as any command effect.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSLoadFormBuffer)
-class BGSLoadFormBuffer
-{
-public:
-    void BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);   // reads data
-};
-
-// src: RTTI (ActiveEffect)
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-};
-
-// src: RTTI (CommandEffect)
-class CommandEffect : public ActiveEffect
-{
-public:
-    void CommandEffect_LoadGame(BGSLoadFormBuffer* buffer);   // the command effect's own LoadGame
-};
-
-// src: RTTI (ReanimateEffect); the byte is named by its offset
-class ReanimateEffect : public CommandEffect
-{
-public:
-    void ReanimateEffect_LoadGame(BGSLoadFormBuffer* buffer);   // LoadGame
-
-    unsigned char unknown008[0x98];
-    bool unknown0A0;   // 0A0
-};
-
-void ReanimateEffect::ReanimateEffect_LoadGame(BGSLoadFormBuffer* buffer)
-{
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&unknown0A0, 1, 1);
-    CommandEffect::CommandEffect_LoadGame(buffer);
-}
-}   // namespace f4m_140c7b4b0
-
 // @f4 0x140c7b500
 // ReanimateEffect::SaveGame   reanimateeffect.cpp:118
 namespace f4m_140c7b510 {
@@ -601,65 +456,6 @@ void ReanimateEffect::ReanimateEffect_SaveGame(BGSSaveFormBuffer* buffer)
 }
 }   // namespace f4m_140c7b510
 
-// @f4 0x140c7b5a0
-// ReanimateEffect::ShouldDispelOnDeath   reanimateeffect.cpp:135
-namespace f4m_140c7b5b0 {
-// Whether the effect is dispelled when its target dies: not while the byte at +0xA0 is set, otherwise as any active effect.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    bool ActiveEffect_ShouldDispelOnDeath() const;   // the active effect's own test
-
-};
-
-// src: RTTI (ReanimateEffect)
-class ReanimateEffect : public ActiveEffect
-{
-public:
-    bool ReanimateEffect_ShouldDispelOnDeath() const;
-
-    unsigned char unknown008[0x98];
-    bool unknown0A0;   // 0A0
-};
-
-bool ReanimateEffect::ReanimateEffect_ShouldDispelOnDeath() const
-{
-    return !unknown0A0 && ActiveEffect::ActiveEffect_ShouldDispelOnDeath();
-}
-}   // namespace f4m_140c7b5b0
-
-// @f4 0x142a97b50
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a97b60 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a97b60
-
-// @f4 0x142a97b90
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a97ba0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a97ba0
-
 // @f4 0x142a97bf0
 // `anonymous namespace'::`dynamic initializer for 'permanentReanimateRegistrar''   reanimateeffect.cpp:238
 namespace f4m_142a97c00 {
@@ -689,35 +485,3 @@ void init_reanimateRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ac44, 22, ReanimateEffect_Instantiate, 0, ReanimateEffect_CheckTarget);
 }
 }   // namespace f4m_142a97c30
-
-// @f4 0x142a97c50
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a97c60 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a6ac64;
-extern float DAT_145a6ac68;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a6ac64 = fBS2HkScaleSC_f;
-	DAT_145a6ac68 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a97c60
-
-// @f4 0x142a97c80
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a97c90 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a6ac54;
-extern float DAT_145a6ac58;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a6ac54 = fHk2BSScaleSC;
-	DAT_145a6ac58 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a97c90

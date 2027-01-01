@@ -2,8 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/matrix/hkmatrix3util.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #endif
 
 #ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+template void hkMatrix3UtilImpl<float>::_setDiagonal(hkVector4f const &, hkMatrix3f &);
 #endif

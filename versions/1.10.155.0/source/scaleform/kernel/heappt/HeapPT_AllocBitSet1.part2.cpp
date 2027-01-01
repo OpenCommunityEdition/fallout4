@@ -390,39 +390,6 @@ void AllocBitSet1::InitSegment(HeapSegment* seg)
 }}
 }   // namespace f4m_142458880
 
-// @f4 0x142458910
-// Scaleform::HeapPT::AllocBitSet1::ReleaseSegment   heappt_allocbitset1.cpp:38
-namespace f4m_142458920 {
-// One allocated block descriptor.  src: reasoned name
-struct Block
-{
-    uint8_t m_auGap00[0x38];
-    void* m_pMemory;   // 0x38
-};
-
-// The allocator embedded in the owner at +0x10.  src: reasoned name
-struct Allocator
-{
-    uint8_t m_auData[8];
-};
-
-// The object whose allocator returns the block.  src: reasoned name
-struct Owner
-{
-    uint8_t m_auGap00[0x10];
-    Allocator m_kAllocator;   // 0x10
-};
-
-// Returns the block's memory to the allocator.  src: reasoned name
-extern "C" void HeapPT_FreeBin_Pull(Allocator* allocator, void* memory);
-
-// src: reasoned name — frees the block through the owner's allocator.
-void HeapPT_AllocBitSet1_ReleaseSegment(Owner* self, Block* block)
-{
-    HeapPT_FreeBin_Pull(&self->m_kAllocator, block->m_pMemory);
-}
-}   // namespace f4m_142458920
-
 // @f4 0x142458920
 // Scaleform::HeapPT::AllocBitSet1::clrBit   heappt_allocbitset1.h:76
 namespace f4m_142458930 {

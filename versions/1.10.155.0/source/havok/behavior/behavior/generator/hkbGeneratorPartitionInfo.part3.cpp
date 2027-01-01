@@ -3,47 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141872480
-// hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo   hkbgeneratorpartitioninfo.cpp:20
-namespace f4m_141872490 {
-// src: PC_PDB_2019 0x141872490 (class name, constructor)
-// src: PDB 1.10.155 (member names and types)
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkbGeneratorPartitionInfo();
-
-    unsigned int m_boneMask[8];
-    unsigned int m_partitionMask[1];
-    short m_numBones;
-    short m_numMaxPartitions;
-};
-
-void hkString_memSet(void* dst, const int c, int n);  // hkString::memSet (src: PDB 1.10.155)
-
-hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo()
-    : m_numBones(0), m_numMaxPartitions(0)
-{
-    hkString_memSet(m_partitionMask, 0, sizeof(m_partitionMask));
-    hkString_memSet(m_boneMask, 0, sizeof(m_boneMask));
-}
-}   // namespace f4m_141872490
-
-// @f4 0x1418724c0
-// hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo   hkbgeneratorpartitioninfo.cpp:28
-namespace f4m_1418724d0 {
-extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
-
-int64_t hkbGeneratorPartitionInfo_ctor(int64_t argument1,int64_t argument2)
-{
-  *(uint16_t *)(argument1 + 0x24) = *(uint16_t *)(argument2 + 0x24);
-  *(uint16_t *)(argument1 + 0x26) = *(uint16_t *)(argument2 + 0x26);
-  hkString_memCpy((uint64_t)(argument1 + 0x20), (uint64_t)(argument2 + 0x20), (uint64_t)(4));
-  hkString_memCpy((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(0x20));
-  return argument1;
-}
-}   // namespace f4m_1418724d0
-
 // @f4 0x141872520
 // hkbGeneratorPartitionInfo::initWithPartitionIndices   hkbgeneratorpartitioninfo.cpp:34
 namespace f4m_141872530 {

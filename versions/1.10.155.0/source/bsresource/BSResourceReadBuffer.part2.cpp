@@ -139,17 +139,6 @@ namespace ReadBuffer
 }
 }   // namespace f4m_141b8ef10
 
-// @f4 0x141b8efd0
-// BSResource::ReadBuffer::Allocate   bsresourcereadbuffer.cpp:180
-namespace f4m_141b8efe0 {
-void BSResource_ReadBuffer_AllocateAlign(void*, int);
-
-void BSResource_ReadBuffer_Allocate(void* apArg1)
-{
-    BSResource_ReadBuffer_AllocateAlign(apArg1, 0x10);
-}
-}   // namespace f4m_141b8efe0
-
 // @f4 0x141b8efe0
 // BSResource::ReadBuffer::Deallocate   bsresourcereadbuffer.cpp:190
 namespace f4m_141b8eff0 {
@@ -204,78 +193,6 @@ void BSResource::ReadBuffer::Deallocate(void* apPtr)
         inst->lock.Unlock();
 }
 }   // namespace f4m_141b8eff0
-
-// @f4 0x141b8f050
-// BSResource::ReadBuffer::Contains   bsresourcereadbuffer.cpp:204
-namespace f4m_141b8f060 {
-// src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
-struct Block_145c08d50 {
-    void* unk00;      // 00
-    const char* begin;  // 08
-    void* unk10;      // 10
-    const char* end;    // 18
-};
-
-extern Block_145c08d50* DAT_145c08d50;
-
-// src: reasoned; true when the address lies inside the global block. Name unknown.
-bool BSResource_ReadBuffer_Contains(const char* address)
-{
-    Block_145c08d50* block = DAT_145c08d50;
-    return address >= block->begin && address < block->end;
-}
-}   // namespace f4m_141b8f060
-
-// @f4 0x141b8f070
-// BSTSingletonSDM<`anonymous namespace'::BufferDesc,BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<`anonymous namespace'::BufferDesc,BSTSingletonSDMOpStaticBuffer>   bstsingleton.h:173
-namespace f4m_141b8f080 {
-// src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
-struct Block_145c08d50 {
-    void* unk00;      // 00
-    const char* begin;  // 08
-    void* unk10;      // 10
-    const char* end;    // 18
-};
-
-extern Block_145c08d50* DAT_145c08d50;
-
-// src: reasoned; installs the global block and returns it. Name unknown.
-Block_145c08d50* BSTSingletonSDM_ctor(Block_145c08d50* block)
-{
-    DAT_145c08d50 = block;
-    return block;
-}
-}   // namespace f4m_141b8f080
-
-// @f4 0x141b8f080
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::BufferDesc,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::BufferDesc> > >::BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::BufferD   bstsingleton.h:85
-namespace f4m_141b8f090 {
-// src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
-struct Block_145c08d50 {
-    void* unk00;      // 00
-    const char* begin;  // 08
-    void* unk10;      // 10
-    const char* end;    // 18
-};
-
-extern Block_145c08d50* DAT_145c08d50;
-
-// src: reasoned; installs the global block and returns it (a second setter). Name unknown.
-Block_145c08d50* BSTSingletonSDMBase_ctor(Block_145c08d50* block)
-{
-    DAT_145c08d50 = block;
-    return block;
-}
-}   // namespace f4m_141b8f090
-
-// @f4 0x141b8f090
-// BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::BufferDesc>::BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::BufferDesc>   bstsingleton.h:209
-namespace f4m_141b8f0a0 {
-void* BSTSingletonSDMOpStaticBuffer_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141b8f0a0
 
 // @f4 0x141b8f0a0
 // `anonymous namespace'::BufferDesc::BufferDesc   bsresourcereadbuffer.cpp:39
@@ -419,38 +336,6 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_Destroy(void* self)
     DAT_145c08d50 = nullptr;
 }
 }   // namespace f4m_141b8f330
-
-// @f4 0x141b8f370
-// BSTSingletonSDM<`anonymous namespace'::BufferDesc,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141b8f380 {
-extern unsigned char DAT_145c08d60[];
-extern void* DAT_145c08d50;
-void* BufferDesc_ctor(void*);
-
-void BSTSingletonSDM_InitSDM()
-{
-    if (DAT_145c08d50 == 0)
-    {
-        DAT_145c08d50 = BufferDesc_ctor(DAT_145c08d60);
-    }
-}
-}   // namespace f4m_141b8f380
-
-// @f4 0x141b8f3a0
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::BufferDesc,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::BufferDesc> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141b8f3b0 {
-extern unsigned char DAT_145c08d60[];
-extern void* DAT_145c08d50;
-void* BufferDesc_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (DAT_145c08d50 == 0)
-    {
-        DAT_145c08d50 = BufferDesc_ctor(DAT_145c08d60);
-    }
-}
-}   // namespace f4m_141b8f3b0
 
 // @f4 0x141b8f3d0
 // BSTSingletonSDM<`anonymous namespace'::BufferDesc,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197

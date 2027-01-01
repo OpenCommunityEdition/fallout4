@@ -4,6 +4,7 @@ struct __declspec(dllexport) AngleSinCos;
 class __declspec(dllexport) NiPoint2;
 struct __declspec(dllexport) Segment;
 
+#include "bscore/bscoremath.h"
 #include "bspathfinding/anglesincos.h"
 #include "bspathfinding/bsnavmeshprimitives.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"

@@ -4,28 +4,6 @@
 #include "havok_base.h"
 #include <stdint.h>
 
-// @f4 0x1418bc6f0
-// BSiStateTaggingGenerator::staticClass   bsistatetagginggeneratorreflection.cpp:116
-namespace f4m_1418bc700 {
-extern unsigned char BSiStateTaggingGeneratorClass_f[];
-
-void* BSiStateTaggingGenerator_staticClass()
-{
-    return BSiStateTaggingGeneratorClass_f;
-}
-}   // namespace f4m_1418bc700
-
-// @f4 0x1418bc700
-// BSiStateTaggingStateListener::staticClass   bsistatetagginggeneratorreflection.cpp:186
-namespace f4m_1418bc710 {
-extern unsigned char BSiStateTaggingStateListenerClass_f[];
-
-void* BSiStateTaggingStateListener_staticClass()
-{
-    return BSiStateTaggingStateListenerClass_f;
-}
-}   // namespace f4m_1418bc710
-
 // @f4 0x1418bc710
 // finishLoadedObjectBSiStateTaggingGenerator   bsistatetagginggeneratorreflection.cpp:123
 namespace f4m_1418bc720 {

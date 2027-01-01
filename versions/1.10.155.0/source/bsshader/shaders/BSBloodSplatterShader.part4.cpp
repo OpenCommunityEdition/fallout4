@@ -283,22 +283,6 @@ bool BSBloodSplatterShader::SetupTechnique(unsigned int auiCurrentPass) {
 }
 }   // namespace f4m_142832cb0
 
-// @f4 0x142833430
-// BSBloodSplatterShader::RestoreGeometry   bsbloodsplattershader.cpp:209
-namespace f4m_142833440 {
-class BSRenderPass;
-
-class BSBloodSplatterShader {
-public:
-    virtual void RestoreGeometry(BSRenderPass* currentPass);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSBloodSplatterShader::RestoreGeometry(BSRenderPass* currentPass)
-{
-}
-}   // namespace f4m_142833440
-
 // @f4 0x142833440
 // BSBloodSplatterShader::GetTechniqueName   bsbloodsplattershader.cpp:220
 namespace f4m_142833450 {
@@ -319,47 +303,6 @@ void BSBloodSplatterShader::BSBloodSplatterShader_GetTechniqueName(uint32_t tech
         strcat_s(buffer, bufferSize, "Flare");
 }
 }   // namespace f4m_142833450
-
-// @f4 0x1428337b0
-// <lambda_fcd1d6f33c3050755db104b5371fd506>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428337c0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_fcd1d6f3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1428337c0
-
-// @f4 0x142833840
-// <lambda_9af8c162adef7d79984b3aba5dcb7309>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142833850 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_9af8c162_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_142833850
-
-// @f4 0x142833860
-// <lambda_9af8c162adef7d79984b3aba5dcb7309>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142833870 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_9af8c162(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_142833870
 
 // @f4 0x142833890
 // BSBloodSplatterShader::`scalar deleting destructor'
@@ -472,18 +415,6 @@ __m128 BSShaderUtil_SetW(const __m128* a, const __m128* b)
 }
 }   // namespace f4m_142833a20
 
-// @f4 0x142b4bcb0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4bcc0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4bcc0
-
 // @f4 0x142b4bcc0
 // `dynamic initializer for 'BSBloodSplatterShader::spDefaultFlareTexture''   bsbloodsplattershader.cpp:36
 namespace f4m_142b4bcd0 {
@@ -495,16 +426,6 @@ void init_spDefaultFlareTexture()
     atexit_f(destroy_spDefaultFlareTexture);
 }
 }   // namespace f4m_142b4bcd0
-
-// @f4 0x142c093e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c093f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c093f0
 
 // @f4 0x142c093f0
 // `dynamic atexit destructor for 'BSBloodSplatterShader::spDefaultFlareTexture''

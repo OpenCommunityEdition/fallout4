@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbBehaviorGraph.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbEvent;
+struct __declspec(dllexport) hkbNodeInfo;
 class __declspec(dllexport) hkbNodeInternalStateInfo;
 class __declspec(dllexport) hkbVariableValueSet;
 class __declspec(dllexport) hkDisableError;
@@ -9,34 +10,43 @@ class __declspec(dllexport) hkaDefaultAnimationControl;
 class __declspec(dllexport) hkbBehaviorGraph;
 class __declspec(dllexport) hkbGeneratorOutput;
 class __declspec(dllexport) hkbGeneratorPartitionInfo;
-struct __declspec(dllexport) hkbNodeInfo;
 class __declspec(dllexport) hkbReferencedGeneratorSyncInfo;
 class __declspec(dllexport) hkRefVariant;
 class __declspec(dllexport) IBehaviorGraphSymbolSwapSingleton;
 class __declspec(dllexport) hkbNode;
 class __declspec(dllexport) hkbGenerator;
 class __declspec(dllexport) hkbSequence;
+class __declspec(dllexport) hkbGeneratorSyncInfo;
 class __declspec(dllexport) hkbStateMachine;
 #ifdef BETAVERSION
 class __declspec(dllexport) hkbEventBase;
 struct __declspec(dllexport) hkbNodeChildInfo;
-class __declspec(dllexport) hkbGeneratorSyncInfo;
+class __declspec(dllexport) hkbCharacter;
 class __declspec(dllexport) hkaAnimationControl;
 class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #endif
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/behavior/behavior/sequence/hkbsequence.h"
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
 #include "havok/common/base/algorithm/pseudorandom/hkpseudorandomgenerator.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/bitfield/hkbitfield.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/container/pointermap/hklocalpointermap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/container/stringmap/hkcachedhashmap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/system/error/hkerror.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hkrefvariant.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/copier/hkobjectcopier.h"
@@ -65,12 +75,12 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/common/base/container/pointermap/hkmap.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
+#include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/generator/behaviorreference/hkbbehaviorreferencegenerator.h"
 #endif
 
@@ -81,6 +91,9 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template int hkPointerMap<hkbGenerator *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template hkbBehaviorGraph * hkPointerMap<hkbBehaviorGraph *, hkbBehaviorGraph *, hkContainerHeapAllocator>::LoadCast<hkbBehaviorGraph *>(unsigned __int64);
 template hkbGeneratorOutput * hkPointerMap<hkbNode *, hkbGeneratorOutput *, hkContainerHeapAllocator>::LoadCast<hkbGeneratorOutput *>(unsigned __int64);
@@ -98,6 +111,7 @@ template unsigned __int64 hkPointerMap<hkbNode *, hkbNode *, hkContainerHeapAllo
 template unsigned __int64 hkPointerMap<hkbNode *, hkbGeneratorOutput *, hkContainerHeapAllocator>::StoreCast<hkbNode *>(hkbNode *);
 template unsigned __int64 hkPointerMap<hkbStateListener *, hkbStateListener *, hkContainerHeapAllocator>::StoreCast<hkbStateListener *>(hkbStateListener *);
 template unsigned __int64 hkPointerMap<short, hkbNodeInternalStateInfo const *, hkContainerHeapAllocator>::StoreCast<hkbNodeInternalStateInfo const *>(hkbNodeInternalStateInfo const *);
+template hkbNodeInfo & hkbBehaviorGraph::accessNodeInfo<1>(hkbNode const *);
 template void hkArrayUtil::constructWithArray<hkbNodeChildInfo>(hkbNodeChildInfo *, int, hkbNodeChildInfo const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<short>(short *, int, short const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbNodeInfo *>(hkbNodeInfo **, int, hkbNodeInfo *const &, hkTrait::TraitBool<1>);
@@ -115,6 +129,7 @@ template void hkArrayUtil::destruct<hkbStateListener *>(hkbStateListener **, int
 template void hkArrayUtil::destruct<hkbUtils::NodeBehaviorPair>(hkbUtils::NodeBehaviorPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkRefVariant>(hkRefVariant *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbVariableValue>(hkbVariableValue *, int, hkTrait::TraitBool<1>);
+template hkbGeneratorSyncInfo const & hkbBehaviorGraph::getSyncInfo<1>(hkbGenerator const *) const;
 template hkRefPtr<hkbNodeInternalStateInfo> const * hkAddByteOffsetConst<hkRefPtr<hkbNodeInternalStateInfo>>(hkRefPtr<hkbNodeInternalStateInfo> const *, __int64);
 template float * hkAllocate<float>(int, int);
 template hkbNodeInfo ** hkAllocateStack<hkbNodeInfo *>(int, char const *);
@@ -398,17 +413,17 @@ template hkBool hkLocalArray<hkbNode *>::wasReallocated() const;
 template hkBool hkLocalArray<hkbStateListener *>::wasReallocated() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template unsigned __int64 hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::StoreCast<unsigned short>(unsigned short);
 template unsigned __int64 hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::StoreCast<hkArray<int, hkContainerHeapAllocator> *>(hkArray<int, hkContainerHeapAllocator> *);
 template unsigned __int64 hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::StoreCast<hkbStateMachine *>(hkbStateMachine *);
+template hkbGeneratorSyncInfo & hkbBehaviorGraph::accessSyncInfo<1>(hkbGenerator const *);
 template void hkArrayUtil::construct<hkbNodeChildInfo>(hkbNodeChildInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<short>(short *, int, short const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbBehaviorGraph::StateMachineInfo>(hkbBehaviorGraph::StateMachineInfo *, int, hkbBehaviorGraph::StateMachineInfo const &, hkTrait::TraitBool<0>);
+template void hkbBehaviorGraph::copySyncInfo<0, 1>(hkbGenerator const *, hkbGenerator const *);
 template void hkArrayUtil::destruct<hkbBehaviorGraph::StateMachineInfo>(hkbBehaviorGraph::StateMachineInfo *, int, hkTrait::TraitBool<0>);
+template hkbGeneratorSyncInfo const & hkbBehaviorGraph::getSyncInfo<0>(hkbGenerator const *) const;
 template hkbBehaviorGraph::StateMachineInfo const * hkAddByteOffsetConst<hkbBehaviorGraph::StateMachineInfo>(hkbBehaviorGraph::StateMachineInfo const *, __int64);
 template float * hkAllocateStack<float>(int, char const *);
 template void hkDeallocateStack<float>(float *, int);
@@ -444,6 +459,7 @@ template hkbBehaviorGraph::StateMachineInfo & hkArrayBase<hkbBehaviorGraph::Stat
 template float & hkFixedArray<float>::operator[](int);
 template hkPadSpu<float *>::operator float *() const;
 template hkRefPtr<hkaAnimationBinding const>::operator hkaAnimationBinding const *() const;
+template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::operator hkbBehaviorGraph::GlobalTransitionData *() const;
 template hkbBehaviorGraph::GlobalTransitionData * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::operator->() const;
 template unsigned __int64 hkPointerMapCast<unsigned short, unsigned __int64>::StoreCast(unsigned short);
 template unsigned __int64 hkPointerMapCast<hkArray<int, hkContainerHeapAllocator> *, unsigned __int64>::StoreCast(hkArray<int, hkContainerHeapAllocator> *);

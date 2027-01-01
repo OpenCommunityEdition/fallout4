@@ -450,20 +450,6 @@ bool KindFilter140c68ca0::Accepts(Reference140c68ca0* reference) const
 }
 }   // namespace f4m_140c68ca0
 
-// @f4 0x140c68ef0
-// <lambda_f94118290364dd1d043b0b783ef8a666>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c68f00 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f9411829_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c68f00
-
 // @f4 0x140c68f70
 // <lambda_a33d9f8c7a07d847871c23cf37cc877b>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c68f80 {
@@ -477,37 +463,6 @@ bool lambda_a33d9f8c_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c68f80
-
-// @f4 0x140c690d0
-// <lambda_2d22699f820b90abe8636582c60c38f9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c690e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_2d22699f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c690e0
-
-// @f4 0x140c690f0
-// <lambda_2d22699f820b90abe8636582c60c38f9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c69100 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_2d22699f(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c69100
 
 // @f4 0x140c69140
 // <lambda_88029055a3da63080fc79e34499c26a7>::operator()   bsqueuedresourcecollection.h:251
@@ -1037,60 +992,3 @@ bool ActorTargetCheck::IsValid(Actor* apActor)
     return false;
 }
 }   // namespace f4m_140c69cd0
-
-// @f4 0x142a96af0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a96b00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a96b00
-
-// @f4 0x142a96c10
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a96c20 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a96c20
-
-// @f4 0x142a96c70
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a96c80 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a6a534;
-extern float DAT_145a6a538;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a6a534 = fBS2HkScaleSC_f;
-	DAT_145a6a538 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a96c80
-
-// @f4 0x142a96ca0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a96cb0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a6a524;
-extern float DAT_145a6a528;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a6a524 = fHk2BSScaleSC;
-	DAT_145a6a528 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a96cb0

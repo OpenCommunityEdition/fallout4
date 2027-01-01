@@ -85,31 +85,6 @@ int hkMemoryStreamReader_skip(Buffer* b, int n)
 }
 }   // namespace f4m_141935960
 
-// @f4 0x141935980
-// hkMemoryStreamReader::isOk   hkmemorystreamreader.cpp:60
-namespace f4m_141935990 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x24];
-    unsigned char m24; // +0x24
-};
-
-struct Object2
-{
-    unsigned char m0; // +0x0
-};
-
-
-Object2* hkMemoryStreamReader_isOk(Object* apArg1, Object2* apArg2)
-{
-    apArg2->m0 = (apArg1->m24 == 0);
-    return apArg2;
-}
-}   // namespace f4m_141935990
-
 // @f4 0x1419359a0
 // hkMemoryStreamReader::peek   hkmemorystreamreader.cpp:65
 namespace f4m_1419359b0 {
@@ -201,23 +176,6 @@ hkResult hkMemoryStreamReader::seek(int relOffset, SeekWhence whence)
 	return result;
 }
 }   // namespace f4m_1419359f0
-
-// @f4 0x141935a50
-// hkMemoryStreamReader::tell   hkmemorystreamreader.cpp:103
-namespace f4m_141935a60 {
-// src: PC_PDB_2019 0x141935a60  virtual int hkMemoryStreamReader::tell() const
-struct hkMemoryStreamReader_tell
-{
-    uint8_t pad0[0x18];   // 0x00
-    int value;                // 0x18
-    int get() const;
-};
-
-int hkMemoryStreamReader_tell::get() const
-{
-    return value;
-}
-}   // namespace f4m_141935a60
 
 // @f4 0x141935a60
 // hkMath::min2<int,int>   hkssemathfuncs.inl:856

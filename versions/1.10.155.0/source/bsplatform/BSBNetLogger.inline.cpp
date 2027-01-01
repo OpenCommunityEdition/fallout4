@@ -5,6 +5,7 @@ namespace BSPlatform { class __declspec(dllexport) BSAsyncRequestBase; }
 namespace bnet { class __declspec(dllexport) AccountAuthenticationStatus; }
 namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 
+#include "bscore/bscoremath.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsbnetenvironment.h"
 #include "bsplatform/bsbnetlogger.h"

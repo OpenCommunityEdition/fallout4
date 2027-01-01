@@ -71,51 +71,6 @@ void hkLoader_load_2(Handler_141748820* handler, void* arg)
 }
 }   // namespace f4m_141748820
 
-// @f4 0x141748850
-// hkLoader::load   hkloader.cpp:45
-namespace f4m_141748860 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*, void*, void*);
-};
-
-extern unsigned char hkRootLevelContainerClass[];
-
-void hkLoader_load_3(Object* apArg1, void* apArg2, void* apArg3)
-{
-    apArg1->vf5(apArg2, hkRootLevelContainerClass, apArg3);
-}
-}   // namespace f4m_141748860
-
-// @f4 0x141748870
-// hkLoader::load   hkloader.cpp:50
-namespace f4m_141748880 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, void*, void*);
-};
-
-extern unsigned char hkRootLevelContainerClass[];
-
-void hkLoader_load_4(Object* apArg1, void* apArg2, void* apArg3)
-{
-    apArg1->vf4(apArg2, hkRootLevelContainerClass, apArg3);
-}
-}   // namespace f4m_141748880
-
 // @f4 0x141748890
 // hkLoader::load   hkloader.cpp:55
 namespace f4m_1417488a0 {
@@ -238,25 +193,3 @@ void* hkLoader_load_7(Object2* apArg1, void* apArg2, void* apArg3, void* apArg4)
     return value5;
 }
 }   // namespace f4m_141748940
-
-// @f4 0x141748ac0
-// hkSerializeUtil::ErrorDetails::ErrorDetails   hkserializeutil.h:37
-namespace f4m_141748ad0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
-};
-
-void hkStringPtr_ctor(void*);
-
-void* hkSerializeUtil_ErrorDetails_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    hkStringPtr_ctor(&apArg1->m8);
-    return apArg1;
-}
-}   // namespace f4m_141748ad0

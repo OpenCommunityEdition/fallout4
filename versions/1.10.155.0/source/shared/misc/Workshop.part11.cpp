@@ -3,72 +3,6 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 
-// @f4 0x14023f080
-// PowerUtils::PowerGrid::AddEdge   workshop.cpp:2273
-namespace f4m_14023f090 {
-struct LinkTable;
-
-void PowerUtils_PowerGrid_AddEdgeToNode(LinkTable* table, uint32_t first, uint32_t second, uint32_t flags);
-
-// Applies the link operation in both directions between two distinct entries.
-void PowerUtils_PowerGrid_AddEdge(LinkTable* table, uint32_t first, uint32_t second, uint32_t flags)
-{
-    if (first != second)
-    {
-        PowerUtils_PowerGrid_AddEdgeToNode(table, first, second, flags);
-        PowerUtils_PowerGrid_AddEdgeToNode(table, second, first, flags);
-    }
-}
-}   // namespace f4m_14023f090
-
-// @f4 0x14023f0d0
-// PowerUtils::PowerGrid::AddEdge   workshop.cpp:2262
-namespace f4m_14023f0e0 {
-struct Arg3;
-struct Arg2;
-struct Arg1;
-
-struct Arg3
-{
-	char pad00[0x14];
-	unsigned int u14;
-};
-
-struct Arg2
-{
-	char pad00[0x14];
-	unsigned int u14;
-};
-
-struct Arg1
-{
-	char pad00[0x14];
-	unsigned int u14;
-};
-
-void PowerUtils_PowerGrid_AddEdgeToNode(unsigned __int64, unsigned int, unsigned int, unsigned int);
-
-void PowerUtils_PowerGrid_AddEdge_2(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
-{
-	unsigned int v0;
-	if (apArg3)
-	{
-	v0 = apArg3->u14;
-	}
-	else
-	{
-	v0 = 0;
-	}
-	unsigned int v1 = apArg2->u14;
-	unsigned int v2 = apArg1->u14;
-	if (v2 != v1)
-	{
-	PowerUtils_PowerGrid_AddEdgeToNode(auiArg0, v2, v1, v0);
-	PowerUtils_PowerGrid_AddEdgeToNode(auiArg0, v1, v2, v0);
-	}
-}
-}   // namespace f4m_14023f0e0
-
 // @f4 0x14023f480
 // BSTArray<Workshop::DeletedItemInfo *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_14023f490 {
@@ -373,26 +307,6 @@ uint32_t BhkNPCollisionObjectPtrArray::AddUninitialized()
 }
 }   // namespace f4m_14023f8d0
 
-// @f4 0x14023fa00
-// BSTArray<PowerUtils::GridConnection,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14023fa10 {
-struct PowerUtils_GridConnection;  // PowerUtils::GridConnection
-class ScrapHeap;
-
-// BSTArray<PowerUtils::GridConnection, BSScrapArrayAllocator>
-struct PowerUtils_GridConnectionArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t PowerUtils_GridConnectionArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(PowerUtils::GridConnection) */);
-}
-}   // namespace f4m_14023fa10
-
 // @f4 0x14023fa40
 // BSTArray<Workshop::MovingStackedItem,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_14023fa50 {
@@ -411,26 +325,6 @@ uint32_t Workshop_MovingStackedItemArray::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 112  /* sizeof(Workshop::MovingStackedItem) */);
 }
 }   // namespace f4m_14023fa50
-
-// @f4 0x14023fa80
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14023fa90 {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-class ScrapHeap;
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace f4m_14023fa90
 
 // @f4 0x14023fac0
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
@@ -451,49 +345,6 @@ uint32_t BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceTESObjectREFR
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>>) */);
 }
 }   // namespace f4m_14023fad0
-
-// @f4 0x14023fb00
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
-namespace f4m_14023fb10 {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager g_1438cc980;  // the MemoryManager singleton
-extern uint32_t g_1438cce00;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (g_1438cce00 != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&g_1438cc980), &g_1438cce00);
-    }
-    return g_1438cc980;
-}
-
-// BSTScatterTableEntry<uint, BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy>*>: one slot of the hash table.
-struct UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntry {
-    uint32_t key;
-    void* value;
-    UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint, BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy>*>>
-struct UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntryAllocator::BSTScatterTableHeapAllocator_Allocate(uint32_t count)
-{
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntry), 0, false);
-}
-}   // namespace f4m_14023fb10
 
 // @f4 0x14023fb50
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR *,BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
@@ -604,33 +455,3 @@ Cursor* BSTObjectArena_Begin_2(Container* container, Cursor* result)
     return result;
 }
 }   // namespace f4m_14023feb0
-
-// @f4 0x14023ff10
-// BSTObjectArena<PowerUtils::GridSaveLoadData,BSTObjectArenaScrapAlloc,32>::Begin   bstobjectarena.h:554
-namespace f4m_14023ff20 {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary180(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x180) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x180);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace f4m_14023ff20

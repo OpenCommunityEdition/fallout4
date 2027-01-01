@@ -8,26 +8,6 @@
 #include "Setting.h"
 #include <stdint.h>
 
-// @f4 0x141243140
-// FirstPersonState::~FirstPersonState   firstpersonstate.cpp:94
-namespace f4m_141243150 {
-// src: RTTI
-class BSInputEventUser
-{
-public:
-    BSInputEventUser() {}
-    virtual ~BSInputEventUser();
-
-    void FirstPersonState_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void BSInputEventUser::FirstPersonState_dtor()
-{
-    this->BSInputEventUser::BSInputEventUser();
-}
-}   // namespace f4m_141243150
-
 // @f4 0x141243160
 // FirstPersonState::Begin   firstpersonstate.cpp:98
 namespace f4m_141243170 {
@@ -162,90 +142,6 @@ void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQua
     }
 }
 }   // namespace f4m_141243ad0
-
-// @f4 0x141243b90
-// FirstPersonState::GetTranslation   firstpersonstate.cpp:369
-namespace f4m_141243ba0 {
-// FirstPersonState::GetTranslation: the first-person camera's position: the world position of its camera node minus
-// the camera's current offset (FirstPersonState_GetGeometryOffset), or the origin when there is no camera node.
-// src: modding community (CommonLibF4's TESCameraState virtual functions: this is the GetTranslation slot of
-// FirstPersonState's vtable)
-
-// A point or direction in world space.  src: modding community
-struct NiPoint3 {
-    NiPoint3& operator-=(const NiPoint3& a_other)
-    {
-        x -= a_other.x;
-        y -= a_other.y;
-        z -= a_other.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
-
-// A scene graph object; only its world position is used here.  src: modding community (NiAVObject's world transform)
-struct NiAVObject_141243ba0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    NiPoint3 worldTranslate;  // A0
-};
-
-// The first-person camera state.  src: RTTI
-class FirstPersonState {
-public:
-    void FirstPersonState_GetGeometryOffset(NiPoint3& a_offset) const;  // the camera's current offset
-    void GetTranslation(NiPoint3& a_translation) const;
-
-    uint64_t              unk00;         // 00
-    uint64_t              unk08;         // 08
-    uint64_t              unk10;         // 10
-    uint64_t              unk18;         // 18
-    uint64_t              unk20;         // 20
-    uint64_t              unk28;         // 28
-    uint64_t              unk30;         // 30
-    uint64_t              unk38;         // 38
-    uint64_t              unk40;         // 40
-    uint64_t              unk48;         // 48
-    NiAVObject_141243ba0* cameraNode;    // 50
-};
-
-void FirstPersonState::GetTranslation(NiPoint3& a_translation) const
-{
-    if (cameraNode) {
-        a_translation = cameraNode->worldTranslate;
-        NiPoint3 offset;
-        FirstPersonState_GetGeometryOffset(offset);
-        a_translation -= offset;
-    } else {
-        a_translation.x = NiPoint3_ZERO.x;
-        a_translation.y = NiPoint3_ZERO.y;
-        a_translation.z = NiPoint3_ZERO.z;
-    }
-}
-}   // namespace f4m_141243ba0
 
 // @f4 0x141243c30
 // FirstPersonState::Init3D   firstpersonstate.cpp:464
@@ -421,18 +317,6 @@ void FirstPersonState::Init3D(NiAVObject& ar3DRoot, NiAVObject* apCameraParent)
 }
 }   // namespace f4m_141243c40
 
-// @f4 0x141243dd0
-// FirstPersonState::Clear3D   firstpersonstate.cpp:493
-namespace f4m_141243de0 {
-struct Record_141243de0 { unsigned char unknown[0x50]; void* first; void* last; };
-
-void FirstPersonState_Clear3D(Record_141243de0* self)
-{
-    self->first = 0;
-    self->last = 0;
-}
-}   // namespace f4m_141243de0
-
 // @f4 0x141243df0
 // FirstPersonState::ShouldHandleEvent   firstpersonstate.cpp:501
 namespace f4m_141243e00 {
@@ -576,125 +460,6 @@ extern "C" void FirstPersonState_SaveGame(Src_1412441e0* src, Dst_1412441e0* dst
     dst->size = idx;
 }
 }   // namespace f4m_1412441e0
-
-// @f4 0x141244320
-// FirstPersonState::LoadGame   firstpersonstate.cpp:585
-namespace f4m_141244330 {
-class FirstPersonStateLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(FirstPersonStateLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
-
-// src: RTTI (.?AVFirstPersonState@@, a camera state); fields from this function
-struct FirstPersonStateLoadView {
-    uint8_t unk00[0x60];
-    uint32_t unk60;    // 60
-    uint32_t unk64;    // 64
-    uint32_t unk68;    // 68
-    uint32_t unk6C;    // 6C
-    uint8_t unk70[0x10];
-    uint8_t unk80;     // 80
-    uint8_t unk81;     // 81
-    uint8_t unk82;     // 82
-};
-
-// src: RTTI (slot 15 of FirstPersonState's vtable); the function's name is not known. Reads the 4-byte fields at
-// +0x60 to +0x6C and the bytes at +0x80, +0x81 and +0x82.
-void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, FirstPersonStateLoadBuffer* buffer)
-{
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk60, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk64, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk68, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk6C, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk80, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk81, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk82, 1, 1);
-}
-}   // namespace f4m_141244330
-
-// @f4 0x1412443e0
-// FirstPersonState::Revert   firstpersonstate.cpp:597
-namespace f4m_1412443f0 {
-// FirstPersonState::Revert: puts the first-person camera's state back to its defaults (scales to 1, offsets to zero,
-// the last position to "none yet" (FLT_MAX), the flags cleared, one flag set).
-// src: modding community (CommonLibF4's TESCameraState virtual functions: this is the Revert slot of FirstPersonState's
-// vtable)
-
-struct BGSLoadFormBuffer;  // src: RTTI
-
-// A point or direction in world space.  src: modding community
-struct NiPoint3 {
-    NiPoint3& operator-=(const NiPoint3& a_other)
-    {
-        x -= a_other.x;
-        y -= a_other.y;
-        z -= a_other.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
-
-// Copies a point component by component.
-inline void CopyPoint_1412443f0(NiPoint3& a_to, const NiPoint3& a_from)
-{
-    a_to.x = a_from.x;
-    a_to.y = a_from.y;
-    a_to.z = a_from.z;
-}
-
-// A scene graph object; only its world position is used here.  src: modding community (NiAVObject's world transform)
-struct NiAVObject_141243ba0;
-
-// The first-person camera state (the fields its GetTranslation and Revert use).  src: RTTI
-class FirstPersonState {
-public:
-    void FirstPersonState_GetGeometryOffset(NiPoint3& a_offset) const;  // the camera's current offset
-    void GetTranslation(NiPoint3& a_translation) const;
-    void Revert(BGSLoadFormBuffer* a_buffer);
-
-    uint64_t              unk00;         // 00
-    uint64_t              unk08;         // 08
-    uint64_t              unk10;         // 10
-    uint64_t              unk18;         // 18
-    uint64_t              unk20;         // 20
-    NiPoint3              lastPosition;  // 28
-    NiPoint3              offset;        // 34
-    uint64_t              unk40;         // 40
-    uint64_t              unk48;         // 48
-    NiAVObject_141243ba0* cameraNode;    // 50
-    uint64_t              unk58;         // 58
-    uint64_t              unk60;         // 60
-    float                 scale68;       // 68
-    float                 scale6C;       // 6C
-    uint32_t              unk70;         // 70
-    uint32_t              unk74;         // 74
-    uint32_t              unk78;         // 78
-    float                 scale7C;       // 7C
-    bool                  flag80;        // 80
-    bool                  flag81;        // 81
-    bool                  flag82;        // 82
-};
-
-void FirstPersonState::Revert(BGSLoadFormBuffer* a_buffer)
-{
-    scale68 = 1.0f;
-    scale6C = 1.0f;
-    unk70 = 0;
-    unk60 = 0;
-    unk74 = 0;
-    CopyPoint_1412443f0(offset, NiPoint3_ZERO);
-    scale7C = 1.0f;
-    lastPosition.x = 3.402823466e+38f;
-    lastPosition.y = 3.402823466e+38f;
-    lastPosition.z = 3.402823466e+38f;
-    flag80 = false;
-    flag81 = false;
-    flag82 = true;
-}
-}   // namespace f4m_1412443f0
 
 // @f4 0x141244450
 // FirstPersonState::GetGeometryOffset   firstpersonstate.cpp:389
@@ -1198,34 +963,6 @@ void FirstPersonState::Set3rdPersonSittingValues()
 }
 }   // namespace f4m_1412447c0
 
-// @f4 0x141244c60
-// <lambda_109f17f65b9b7e857d72f788a14699cc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141244c70 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_109f17f6_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141244c70
-
-// @f4 0x141244ce0
-// <lambda_44772406a7b34a4acfa2181197bcef3b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141244cf0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_44772406_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141244cf0
-
 // @f4 0x141244d60
 // <lambda_3ec4664be5b8f30195b257985671a15e>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_141244d70 {
@@ -1239,103 +976,6 @@ bool lambda_3ec4664b_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_141244d70
-
-// @f4 0x141244e60
-// <lambda_810e3d2a07cc5f2626f9df5c41b6b2af>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141244e70 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_810e3d2a_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141244e70
-
-// @f4 0x141244ef0
-// <lambda_32235bafc2fce2ccc2eb9480532121e9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141244f00 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_32235baf_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_141244f00
-
-// @f4 0x141244f10
-// <lambda_32235bafc2fce2ccc2eb9480532121e9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141244f20 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_32235baf(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_141244f20
-
-// @f4 0x141244f60
-// <lambda_8864f03b9b288cfeda7034c870c68e24>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141244f70 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8864f03b_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141244f70
-
-// @f4 0x141244fb0
-// <lambda_8864f03b9b288cfeda7034c870c68e24>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141244fc0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8864f03b(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141244fc0
 
 // @f4 0x141245030
 // <lambda_a7d51d10c4a9a80be2e8f2fbcfd678e3>::operator()   bsqueuedresourcecollection.h:251
@@ -1364,54 +1004,6 @@ bool lambda_a7d51d10_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_141245040
-
-// @f4 0x141245130
-// <lambda_739c62639e658829ec8e7e4c0ea93a23>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141245140 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_739c6263_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_141245140
-
-// @f4 0x141245150
-// <lambda_739c62639e658829ec8e7e4c0ea93a23>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141245160 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* owner, void* entry);
-
-bool lambda_739c6263(void* entry)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, entry);
-    return true;
-}
-}   // namespace f4m_141245160
-
-// @f4 0x142ac2b50
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142ac2b60 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142ac2b60
 
 // @f4 0x142ac2b80
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
@@ -1442,45 +1034,6 @@ void InitIdentityMatrix_142ac2ba0()
 }
 }   // namespace f4m_142ac2ba0
 
-// @f4 0x142ac2c00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142ac2c10 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ac2c10
-
-// @f4 0x142ac2c10
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142ac2c20 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142ac2c20
-
-// @f4 0x142ac2c20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142ac2c30 {
-void destroy_MaxKeyValue_5();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142ac2c30
-
 // @f4 0x142ac2c30
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142ac2c40 {
@@ -1493,31 +1046,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142ac2c40
-
-// @f4 0x142ac2ca0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ac2cb0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ac2cb0
-
-// @f4 0x142ac31f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ac3200 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac3200
 
 // @f4 0x142ac3280
 // `dynamic initializer for 'fFirstPersonSittingAngleLimit_G''   firstpersonstate.cpp:48
@@ -1551,170 +1079,6 @@ void init_fFirstPersonSittingAngleLimit_G()
 }
 }   // namespace f4m_142ac3290
 
-// @f4 0x142ac3450
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ac3460 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac3460
-
-// @f4 0x142ac3470
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ac3480 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac3480
-
-// @f4 0x142ac3490
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ac34a0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac34a0
-
-// @f4 0x142ac34b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ac34c0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac34c0
-
-// @f4 0x142ac3540
-// `anonymous namespace'::`dynamic initializer for 'strPitchOffset''   firstpersonstate.cpp:89
-namespace f4m_142ac3550 {
-class BSFixedString;
-
-extern BSFixedString strPitchOffset_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_strPitchOffset();
-
-// src: The initializer's string literal supplies the name.
-void InitializePitchOffsetFixedString()
-{
-    BSFixedString_ctor(&strPitchOffset_f, "PitchOffset");
-    atexit_f(destroy_strPitchOffset);
-}
-}   // namespace f4m_142ac3550
-
-// @f4 0x142ac3570
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ac3580 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adaf34;
-extern float DAT_145adaf38;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adaf34 = fBS2HkScaleSC_f;
-	DAT_145adaf38 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ac3580
-
-// @f4 0x142ac35a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ac35b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adaf24;
-extern float DAT_145adaf28;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adaf24 = fHk2BSScaleSC;
-	DAT_145adaf28 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac35b0
-
-// @f4 0x142bee660
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bee670 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bee670
-
-// @f4 0x142bee6e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142bee6f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bee6f0
-
-// @f4 0x142bee6f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bee700 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bee700
-
-// @f4 0x142bee700
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bee710 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bee710
-
 // @f4 0x142bee710
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
 namespace f4m_142bee720 {
@@ -1724,14 +1088,3 @@ void destroy_MaxKeyValue_6()
 {
 }
 }   // namespace f4m_142bee720
-
-// @f4 0x142beeba0
-// `anonymous namespace'::`dynamic atexit destructor for 'strPitchOffset''
-namespace f4m_142beebb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strPitchOffset_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strPitchOffset() { BSFixedString_dtor(&strPitchOffset_f); }
-}   // namespace f4m_142beebb0

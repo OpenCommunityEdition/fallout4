@@ -8,55 +8,6 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 
-// @f4 0x14171c1a0
-// BShkVisibilityControllerForceRef   bshkvisibilitycontroller.cpp:76
-namespace f4m_14171c1b0 {
-// Does nothing (an empty override or callback).
-void BShkVisibilityControllerForceRef()
-{
-}
-}   // namespace f4m_14171c1b0
-
-// @f4 0x14171c3d0
-// BShkVisibilityController::`scalar deleting destructor'
-namespace f4m_14171c3e0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	NiRefObject* p10;
-};
-extern void* DAT_142ce9a18[];
-
-Object* BShkVisibilityController_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142ce9a18;
-	if (NiRefObject* p10 = apThis->p10)
-	{
-		if (_InterlockedDecrement(&p10->m_uiRefCount) == 0)
-			p10->DeleteThis();
-	}
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_14171c3e0
-
 // @f4 0x14171c4c0
 // BShkVisibilityController::QAVObjectTarget   bshkvisibilitycontroller.cpp:42
 namespace f4m_14171c4d0 {

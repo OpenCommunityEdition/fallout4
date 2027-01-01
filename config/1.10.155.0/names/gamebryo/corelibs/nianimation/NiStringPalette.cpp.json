@@ -1,25 +1,14 @@
 {
 "2": {
-"??0NiObject_NiObject_ctor@f4m_141c465e0@@QEAA@XZ": "??0NiObject@@IEAA@XZ",
-"??_7NiStringPalette@f4m_141c465e0@@6B@": "??_7NiStringPalette@@6B@",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_142e23ec8@f4m_141c466b0@@3PAPEAXA": "??_7NiStringPalette@@6B@",
-"?DAT_1438cc980@f4m_141c465e0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c465e0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?LoadBinary@NiStringPalette@f4m_141c463f0@@QEAAXPEAUNiStream@2@@Z": "?LoadBinary@NiStringPalette@@UEAAXAEAVNiStream@@@Z",
-"?MemoryManager_UpdateInitState@f4m_141c465e0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiMalloc@f4m_141c463f0@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?NiObject_LoadBinary@f4m_141c463f0@@YAXPEAUNiStringPalette@1@PEAUNiStream@1@@Z": "?LoadBinary@NiObject@@UEAAXAEAVNiStream@@@Z",
-"?NiObject_ctor@f4m_141c466b0@@YAXPEAUObject@1@@Z": "??0NiObject@@IEAA@XZ",
 "?NiObject_ms_RTTI@f4m_142af1cf0@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af1cf0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiStringPalette_CreateObject@f4m_141c465e0@@YAPEAVNiStringPalette@1@XZ": "?CreateObject@NiStringPalette@@SAPEAVNiObject@@XZ",
-"?NiStringPalette_ctor@f4m_141c466b0@@YAPEAUObject@1@PEAU21@@Z": "??0NiStringPalette@@IEAA@XZ",
 "?NiStringPalette_ms_RTTI@f4m_142af1cf0@@3UTypeRegistration@1@A": "?ms_RTTI@NiStringPalette@@2VNiRTTI@@B",
 "?SaveBinary@NiObject@f4m_141c464c0@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiObject@@UEAAXAEAVNiStream@@@Z",
 "?SaveBinary@NiStringPalette@f4m_141c464c0@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiStringPalette@@UEAAXAEAVNiStream@@@Z",
-"?Unk00@NiObject_NiObject_ctor@f4m_141c465e0@@UEAAXXZ": "??0NiObject@@IEAA@XZ",
-"?etMemContextS@f4m_141c465e0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af1cf0@@YAXXZ": "`dynamic initializer for 'NiStringPalette::ms_RTTI''"
 }
 }

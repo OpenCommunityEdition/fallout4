@@ -1,6 +1,9 @@
+#include <intrin.h>
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
@@ -10,7 +13,7 @@ NiPSysModifier::NiPSysModifier(const BSFixedString &kName, unsigned int uiOrder)
     m_uiOrder = uiOrder;
     m_pkTarget = 0;
     m_bActive = true;
-    m_kName = kName;
+    SetName(kName);
 }
 
 NiPSysModifier::NiPSysModifier() {
@@ -19,7 +22,10 @@ NiPSysModifier::NiPSysModifier() {
     m_bActive = true;
 }
 
-void NiPSysModifier::Initialize(NiPSysData *__formal, unsigned short __formal_, NiPoint3 *__formal__) {
+NiPSysModifier::~NiPSysModifier() {
+}
+
+void NiPSysModifier::Initialize(NiPSysData *, unsigned short, NiPoint3 *) {
 }
 
 void NiPSysModifier::HandleReset() {
@@ -29,7 +35,27 @@ void NiPSysModifier::SetSystemPointer(NiParticleSystem *pkTarget) {
     m_pkTarget = pkTarget;
 }
 
+void NiPSysModifier::CopyMembers(NiPSysModifier *pkDest, NiCloningProcess &kCloning) {
+    NiObject::CopyMembers(pkDest, kCloning);
+    pkDest->SetName(m_kName);
+    pkDest->m_uiOrder = m_uiOrder;
+    pkDest->m_bActive = m_bActive;
+}
+
 void NiPSysModifier::LinkObject(NiStream &kStream) {
     NiObject::LinkObject(kStream);
     kStream.GetObjectFromLinkID();
+}
+
+bool NiPSysModifier::RegisterStreamables(NiStream &kStream) {
+    if (!NiObject::RegisterStreamables(kStream))
+        return false;
+    kStream.RegisterFixedString(m_kName);
+    return true;
+}
+
+bool NiPSysModifier::IsEqual(NiObject *pkObject) {
+    return NiObject::IsEqual(pkObject) && operator==(m_kName, static_cast<NiPSysModifier *>(pkObject)->m_kName)
+        && m_uiOrder == static_cast<NiPSysModifier *>(pkObject)->m_uiOrder
+        && m_bActive == static_cast<NiPSysModifier *>(pkObject)->m_bActive;
 }

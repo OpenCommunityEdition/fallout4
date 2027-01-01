@@ -206,66 +206,6 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldInheritVelocityCtlrView* controller
 }
 }   // namespace f4m_141c68080
 
-// @f4 0x141c68110
-// NiPSysAirFieldInheritVelocityCtlr::GetTargetFloatValue   nipsysairfieldinheritvelocityctlr.cpp:49
-namespace f4m_141c68120 {
-// The inherited velocity of the controlled air field.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
-class NiPSysModifier : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-    bool active;   // 028
-};
-
-// src: RTTI (NiPSysFieldModifier); the field as the NIF format names it (src: nif.xml (NifTools), Max Distance), with
-// its square after it (our own words).
-class NiPSysFieldModifier : public NiPSysModifier
-{
-public:
-    unsigned char unknown030[0x14];
-    float maxDistance;          // 044
-    float maxDistanceSquared;   // 048
-};
-
-// src: RTTI (NiPSysAirFieldModifier); the fields as the NIF format names them (src: nif.xml (NifTools), Air Friction,
-// Inherit Velocity, Spread).
-class NiPSysAirFieldModifier : public NiPSysFieldModifier
-{
-public:
-    unsigned char unknown050[0x28];
-    float airFriction;       // 078
-    float inheritVelocity;   // 07C
-    unsigned char unknown080[0x4];
-    float spread;            // 084
-};
-
-// src: RTTI (NiPSysModifierCtlr; bases NiSingleInterpController, NiInterpController, NiTimeController); the modifier
-// it controls (found by the modifier name the NIF format stores) is named in our own words.
-class NiPSysModifierCtlr : public NiObject
-{
-public:
-    unsigned char unknown010[0x48];
-    NiPSysModifier* modifier;   // 058
-};
-
-// src: RTTI (NiPSysAirFieldInheritVelocityCtlr; base NiPSysModifierFloatCtlr)
-class NiPSysAirFieldInheritVelocityCtlr : public NiPSysModifierCtlr
-{
-public:
-    void NiPSysAirFieldInheritVelocityCtlr_GetTargetFloatValue(float& value) const;
-};
-
-void NiPSysAirFieldInheritVelocityCtlr::NiPSysAirFieldInheritVelocityCtlr_GetTargetFloatValue(float& value) const
-{
-    value = static_cast<NiPSysAirFieldModifier*>(modifier)->inheritVelocity;
-}
-}   // namespace f4m_141c68120
-
 // @f4 0x141c68120
 // NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue   nipsysairfieldinheritvelocityctlr.cpp:54
 namespace f4m_141c68130 {
@@ -295,40 +235,6 @@ void NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue(float fValue)
     m_pTarget->m_fInheritVelocity = fValue;
 }
 }   // namespace f4m_141c68130
-
-// @f4 0x141c681f0
-// NiPSysAirFieldModifier::SetInheritVelocity   nipsysairfieldmodifier.inl:76
-namespace f4m_141c68200 {
-class Cls141c68200 {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint32_t unk78;
-    float m_f7c;
-
-    void NiPSysAirFieldModifier_SetInheritVelocity(float v);
-};
-void Cls141c68200::NiPSysAirFieldModifier_SetInheritVelocity(float v)
-{
-    float t = v;
-    if (!(v >= 0.0f)) { t = 0.0f; }
-    else if (v > 1.0f) { t = 1.0f; }
-    m_f7c = t;
-}
-}   // namespace f4m_141c68200
 
 // @f4 0x142af2db0
 // `dynamic initializer for 'NiPSysAirFieldInheritVelocityCtlr::ms_RTTI''   nipsysairfieldinheritvelocityctlr.cpp:21

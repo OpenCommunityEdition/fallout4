@@ -422,20 +422,6 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext &context) {
 }
 }   // namespace f4m_1418d38f0
 
-// @f4 0x1418d3b40
-// hkbGeneratorTransitionEffect::isDone   hkbgeneratortransitioneffect.cpp:407
-namespace f4m_1418d3b50 {
-uint8_t hkbGeneratorTransitionEffect_isDone(int64_t argument1)
-{
-  if (((0.0 < *(float *)(argument1 + 0xbc)) &&
-      (*(float *)(argument1 + 0xc0) - *(float *)(argument1 + 0xbc) <= 0.0)) &&
-     (*(char *)(argument1 + 0xcc) == '\x03')) {
-    return 1;
-  }
-  return 0;
-}
-}   // namespace f4m_1418d3b50
-
 // @f4 0x1418d3ba0
 // hkbGeneratorTransitionEffect::SetTimeInTransition   hkbgeneratortransitioneffect.cpp:472
 namespace f4m_1418d3bb0 {

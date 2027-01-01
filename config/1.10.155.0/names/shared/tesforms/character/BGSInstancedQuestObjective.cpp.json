@@ -1,12 +1,10 @@
 {
 "2": {
 "?BGSInstancedQuestObjective_GetDisplayText@f4m_1405684f0@@YAX_K0@Z": "?GetDisplayText@BGSInstancedQuestObjective@@QEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",
-"?BGSInstancedQuestObjective_IsValid@f4m_1405686b0@@YA_NPEBQEAX@Z": "?IsValid@BGSInstancedQuestObjective@@QEBA_NXZ",
 "?BGSInstancedQuestObjective_LoadGame@f4m_1405685f0@@YA_K_K0@Z": "?LoadGame@BGSInstancedQuestObjective@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?BGSInstancedQuestObjective_RefreshState@f4m_1405684d0@@YAXPEAUOuter579@1@@Z": "?RefreshState@BGSInstancedQuestObjective@@QEAAXXZ",
 "?BGSInstancedQuestObjective_ctor@FUN_140568460_Entry@f4m_140568460@@QEAAPEAU12@PEAUFUN_140568460_Form@2@I@Z": "??0BGSInstancedQuestObjective@@QEAA@PEAVBGSQuestObjective@@I@Z",
 "?BGSInstancedQuestObjective_op_differs@FUN_1405684a0_Pair@f4m_1405684a0@@QEBA_NAEBU12@@Z": "??9BGSInstancedQuestObjective@@QEBA_NAEBV0@@Z",
-"?BGSInstancedQuestObjective_op_equals@f4m_140568480@@YA_NAEBUValue@1@0@Z": "??8BGSInstancedQuestObjective@@QEBA_NAEBV0@@Z",
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_1405685f0@@YA_K_K0II@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?BGSLoadGameBuffer_LoadFormID@f4m_1405685f0@@YA_K_K0@Z": "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
 "?BGSLocalizedString_QString@f4m_1405684f0@@YA_K_K@Z": "?QString@BGSLocalizedString@@QEBAPEBDXZ",

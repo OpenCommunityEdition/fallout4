@@ -3,40 +3,6 @@
 #include "MemoryManager.h"
 #include <math.h>
 
-// @f4 0x141c4cff0
-// NiBoolKey::RegisterSupportedFunctions   niboolkey.cpp:31
-namespace f4m_141c4d000 {
-typedef void (*Handler)();
-
-// Handler tables indexed by [first kind][second kind].
-extern Handler NiAnimationKey_ms_curves[][6];
-extern Handler NiAnimationKey_ms_interps[][6];
-extern Handler NiAnimationKey_ms_interpd1s[][6];
-extern Handler NiAnimationKey_ms_interpd2s[][6];
-extern Handler NiAnimationKey_ms_equals[][6];
-extern Handler NiAnimationKey_ms_inserts[][6];
-extern Handler NiAnimationKey_ms_fillderived[][6];
-
-void NiBoolKey_ComputeMaxCurvature();
-void NiBoolKey_Interpolate();
-void NiBoolKey_InterpolateD1();
-void NiBoolKey_InterpolateD2();
-void NiBoolKey_Equal();
-void NiBoolKey_FillDerivedVals();
-
-// Registers the handlers for one pair of kinds.
-void NiBoolKey_RegisterSupportedFunctions(int first, int second)
-{
-    NiAnimationKey_ms_curves[first][second] = NiBoolKey_ComputeMaxCurvature;
-    NiAnimationKey_ms_inserts[first][second] = 0;
-    NiAnimationKey_ms_interps[first][second] = NiBoolKey_Interpolate;
-    NiAnimationKey_ms_interpd1s[first][second] = NiBoolKey_InterpolateD1;
-    NiAnimationKey_ms_interpd2s[first][second] = NiBoolKey_InterpolateD2;
-    NiAnimationKey_ms_equals[first][second] = NiBoolKey_Equal;
-    NiAnimationKey_ms_fillderived[first][second] = NiBoolKey_FillDerivedVals;
-}
-}   // namespace f4m_141c4d000
-
 // @f4 0x141c4d120
 // NiBoolKey::SaveBinary   niboolkey.cpp:176
 namespace f4m_141c4d130 {
@@ -133,49 +99,6 @@ bool NiBoolKey_GenInterpDefault(float a_time, BoolKey* a_keys, uint32_t a_keyTyp
     return NiBoolKey_ms_bDefault;
 }
 }   // namespace f4m_141c4d3b0
-
-// @f4 0x141c4d430
-// NiBoolKey::ComputeMaxCurvature   niboolkey.inl:72
-namespace f4m_141c4d440 {
-// Same code as 0x14104dbb0 (matched). Original name unknown.
-float NiBoolKey_ComputeMaxCurvature_2()
-{
-    return 0.0f;
-}
-}   // namespace f4m_141c4d440
-
-// @f4 0x141c4d490
-// NiBoolKey::Interpolate   niboolkey.inl:42
-namespace f4m_141c4d4a0 {
-extern unsigned char NiBoolKey_ms_bDefault;
-
-void NiBoolKey_Interpolate_2(void*, void*, void*, unsigned char* result)
-{
-    *result = NiBoolKey_ms_bDefault;
-}
-}   // namespace f4m_141c4d4a0
-
-// @f4 0x141c4d4a0
-// NiBoolKey::InterpolateD1   niboolkey.inl:50
-namespace f4m_141c4d4b0 {
-extern unsigned char NiBoolKey_ms_bDefault;
-
-void NiBoolKey_InterpolateD1_2(void*, void*, void*, unsigned char* result)
-{
-    *result = NiBoolKey_ms_bDefault;
-}
-}   // namespace f4m_141c4d4b0
-
-// @f4 0x141c4d4b0
-// NiBoolKey::InterpolateD2   niboolkey.inl:58
-namespace f4m_141c4d4c0 {
-extern unsigned char NiBoolKey_ms_bDefault;
-
-void NiBoolKey_InterpolateD2_2(void*, void*, void*, unsigned char* result)
-{
-    *result = NiBoolKey_ms_bDefault;
-}
-}   // namespace f4m_141c4d4c0
 
 // @f4 0x142af1fc0
 // `dynamic initializer for 'theNiBoolKeyautoloader''   niboolkey.cpp:23

@@ -6,5 +6,6 @@ class __declspec(dllexport) NiAVObject;
 
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #endif
 

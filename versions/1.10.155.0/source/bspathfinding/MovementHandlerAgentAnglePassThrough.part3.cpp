@@ -5,78 +5,6 @@
 #include <DirectXMath.h>
 #include <intrin.h>
 
-// @f4 0x142547f20
-// MovementHandlerAgentAnglePassThrough::MovementHandlerAgentAnglePassThrough   movementhandleragentanglepassthrough.cpp:23
-namespace f4m_142547f30 {
-extern void* DAT_143034888[];
-extern void* DAT_143034900[];
-void MovementHandlerAgent_ctor(void* apThis);
-
-void** MovementHandlerAgentAnglePassThrough_ctor(void** apThis)
-{
-	MovementHandlerAgent_ctor(apThis);
-	apThis[0] = DAT_143034888;
-	apThis[3] = DAT_143034900;
-	return apThis;
-}
-}   // namespace f4m_142547f30
-
-// @f4 0x142547f60
-// MovementHandlerAgentAnglePassThrough::GetAgentType   movementhandleragentanglepassthrough.cpp:30
-namespace f4m_142547f70 {
-extern int DAT_146594df0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentAnglePassThrough_GetAgentType()
-{
-    if ((DAT_146594df0 & 1) == 0)
-    {
-        DAT_146594df0 = DAT_146594df0 | 1;
-        BSFixedString_ctor(typeString_f, "Angle Pass Through");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142547f70
-
-// @f4 0x142547fc0
-// MovementHandlerAgentAnglePassThrough::QClassAgentType   movementhandleragentanglepassthrough.cpp:38
-namespace f4m_142547fd0 {
-extern int DAT_146594df0;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentAnglePassThrough_QClassAgentType()
-{
-    if ((DAT_146594df0 & 1) == 0)
-    {
-        DAT_146594df0 = DAT_146594df0 | 1;
-        BSFixedString_ctor(typeString_f, "Angle Pass Through");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_142547fd0
-
-// @f4 0x142548020
-// MovementHandlerAgentAnglePassThrough::GetAgentSaveType   movementhandleragentanglepassthrough.cpp:47
-namespace f4m_142548030 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementHandlerAgentAnglePassThrough_GetAgentSaveType() { return 4; }
-}   // namespace f4m_142548030
-
-// @f4 0x142548030
-// MovementHandlerAgentAnglePassThrough::QClassAgentSaveType   movementhandleragentanglepassthrough.cpp:55
-namespace f4m_142548040 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementHandlerAgentAnglePassThrough_QClassAgentSaveType() { return 4; }
-}   // namespace f4m_142548040
-
 // @f4 0x142548040
 // MovementHandlerAgentAnglePassThrough::UpdateSmallDelta   movementhandleragentanglepassthrough.cpp:63
 namespace f4m_142548050 {
@@ -141,40 +69,6 @@ void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AngleP
 }
 }   // namespace f4m_142548050
 
-// @f4 0x1425480c0
-// MovementHandlerAgentAnglePassThrough::UpdateLargeDelta   movementhandleragentanglepassthrough.cpp:75
-namespace f4m_1425480d0 {
-class MovementHandlerAgentAnglePassThrough;
-
-void MovementHandlerAgentAnglePassThrough_UpdateLargeDelta(MovementHandlerAgentAnglePassThrough*)
-{
-}
-}   // namespace f4m_1425480d0
-
-// @f4 0x142548390
-// MovementHandlerAgentAnglePassThrough::`scalar deleting destructor'
-namespace f4m_1425483a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementHandlerAgent_dtor(void*, int);
-
-void* MovementHandlerAgentAnglePassThrough_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementHandlerAgent_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1425483a0
-
 // @f4 0x1425483f0
 // BSTDerivedCreator<MovementHandlerAgentAnglePassThrough,MovementAgent>::Create   bstcreatefactory.h:110
 namespace f4m_142548400 {
@@ -215,67 +109,6 @@ MovementHandlerAgentAnglePassThrough* CreateMovementHandlerAgentAnglePassThrough
 }
 }   // namespace f4m_142548400
 
-// @f4 0x142b3e370
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142b3e380 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142b3e380
-
-// @f4 0x142b3e390
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142b3e3a0 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142b3e3a0
-
-// @f4 0x142b3e4d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3e4e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3e4e0
-
-// @f4 0x142b3e4f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3e500 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3e500
-
-// @f4 0x142b3e510
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3e520 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3e520
-
 // @f4 0x142c039f0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentAnglePassThrough''
 namespace f4m_142c03a00 {
@@ -289,14 +122,3 @@ void destroy_autoRegisterMovementHandlerAgentAnglePassThrough()
     DAT_146594de0 = &DAT_142c69048;
 }
 }   // namespace f4m_142c03a00
-
-// @f4 0x142c03a00
-// `MovementHandlerAgentAnglePassThrough::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03a10 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03a10

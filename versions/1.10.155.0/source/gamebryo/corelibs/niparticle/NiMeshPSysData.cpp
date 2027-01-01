@@ -6,6 +6,13 @@
 #include "gamebryo/corelibs/niparticle/nimeshpsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 
+void NiMeshPSysData::CopyMembers(NiMeshPSysData *pkDest, NiCloningProcess &kCloning) {
+    NiPSysData::CopyMembers(pkDest, kCloning);
+    NiObject *pCreateClone = m_spParticleMeshes->CreateClone(kCloning);
+    pkDest->m_spParticleMeshes = static_cast<NiNode *>(pCreateClone);
+    pkDest->m_bFillPoolsOnLoad = m_bFillPoolsOnLoad;
+}
+
 void NiMeshPSysData::ProcessClone(NiCloningProcess &kCloning) {
     NiObject::ProcessClone(kCloning);
     m_spParticleMeshes->ProcessClone(kCloning);
@@ -13,11 +20,17 @@ void NiMeshPSysData::ProcessClone(NiCloningProcess &kCloning) {
 
 namespace CreateNS_NiMeshPSysData {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiMeshPSysData::CreateObject();
 }
 
 }  // namespace CreateNS_NiMeshPSysData
+
+void NiMeshPSysData::LinkObject(NiStream &kStream) {
+    NiPSysData::LinkObject(kStream);
+    NiObject *pObjectFromLinkID = kStream.GetObjectFromLinkID();
+    m_spParticleMeshes = static_cast<NiNode *>(pObjectFromLinkID);
+}
 
 bool NiMeshPSysData::RegisterStreamables(NiStream &kStream) {
     if (!NiPSysData::RegisterStreamables(kStream))

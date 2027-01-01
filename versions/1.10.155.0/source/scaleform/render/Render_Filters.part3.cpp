@@ -532,137 +532,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142327c40
 
-// @f4 0x142327d10
-// Scaleform::Array<Scaleform::Ptr<Scaleform::Render::Filter>,2,Scaleform::ArrayDefaultPolicy>::~Array<Scaleform::Ptr<Scaleform::Render::Filter>,2,Scaleform::ArrayDefaultPolicy>
-namespace f4m_142327d20 {
-void Scaleform_RefCountImpl_Release(void* element);
-
-struct PointerArray
-{
-    void** elements;
-    uint64_t count;
-};
-
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* memory);
-};
-
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_Array_dtor(PointerArray* array)
-{
-    uint64_t remaining = array->count;
-    void** current = array->elements + (remaining - 1);
-    while (remaining != 0)
-    {
-        void* element = *current;
-        if (element)
-            Scaleform_RefCountImpl_Release(element);
-        --current;
-        --remaining;
-    }
-    if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
-}
-}   // namespace f4m_142327d20
-
-// @f4 0x142327f50
-// Scaleform::Render::FilterSet::~FilterSet   render_filters.cpp:180
-namespace f4m_142327f60 {
-// Scaleform's reference-counted core: a vtable pointer followed by the count.
-// src: RTTI (??_7RefCountImplCore@Scaleform@@6B@ seen on the base destructor).
-struct RefCountImplCore {
-    void* vtbl;
-    int32_t refCount;
-};
-
-// Decrements the reference count and destroys at zero.  src: RTTI (the only
-// callee that touches [rcx+8] with a locked decrement).
-void Scaleform_RefCountImpl_Release(RefCountImplCore* obj);
-
-// Base destructor: reinstalls the RefCountImplCore vtable.  src: RTTI.
-void Scaleform_RefCountImplCore_dtor(RefCountImplCore* obj);
-
-// The derived class's vtable, kept as data.  src: RTTI.
-extern char DAT_142eeb020;
-
-// The allocator functor used by the array.  src: RTTI (its virtual
-// deallocate is slot 12, at offset 0x60 in the vtable).
-class IArrayAllocator {
-public:
-    virtual void slot00() = 0;
-    virtual void slot01() = 0;
-    virtual void slot02() = 0;
-    virtual void slot03() = 0;
-    virtual void slot04() = 0;
-    virtual void slot05() = 0;
-    virtual void slot06() = 0;
-    virtual void slot07() = 0;
-    virtual void slot08() = 0;
-    virtual void slot09() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void Deallocate(void* block) = 0;
-};
-
-// The global functor instance.  src: the code that loads it as a virtual call.
-extern IArrayAllocator* Scaleform_Memory_pGlobalHeap;
-
-// One graph node: a vtable, the array of owned children and one owned child.
-// src: reasoned (layout from the destructor's field accesses).
-struct GraphNode {
-    void* vtbl;                     // +0x00
-    int32_t refCount;               // +0x08
-    int32_t pad0c;                  // +0x0c
-    RefCountImplCore** children;    // +0x10
-    uint64_t childCount;            // +0x18
-    void* pad20;                    // +0x20
-    void* pad28;                    // +0x28
-    RefCountImplCore* extraChild;   // +0x30
-};
-
-// Tears the node down: reinstall its vtable, release the extra child, release
-// every owned child back to front, free the array, then run the base destructor.
-// src: reasoned (destructor-shaped teardown of a Scaleform ref-counted child array)
-void ReleaseGraphNodeChildren(GraphNode* self)
-{
-    self->vtbl = &DAT_142eeb020;
-
-    if (self->extraChild)
-        Scaleform_RefCountImpl_Release(self->extraChild);
-
-    uint64_t count = self->childCount;
-    RefCountImplCore** children = self->children;
-    RefCountImplCore** last = children + (count - 1);
-    if (count) {
-        do {
-            RefCountImplCore* child = *last;
-            if (child)
-                Scaleform_RefCountImpl_Release(child);
-            --last;
-        } while (--count);
-    }
-
-    if (self->children)
-        Scaleform_Memory_pGlobalHeap->Deallocate(self->children);
-
-    Scaleform_RefCountImplCore_dtor((RefCountImplCore*)self);
-}
-}   // namespace f4m_142327f60
-
 // @f4 0x142328110
 // Scaleform::Render::BevelFilter::`scalar deleting destructor'
 namespace f4m_142328120 {
@@ -706,43 +575,6 @@ void* Object_FUN_14210ead0::Render_BevelFilter_scalar_deleting_destructor(uint32
     return this;
 }
 }   // namespace f4m_142328120
-
-// @f4 0x142328230
-// Scaleform::Render::FilterSet::`scalar deleting destructor'
-namespace f4m_142328240 {
-// The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown0A();
-    virtual void Unknown0B();
-    virtual void Free(void* block);
-};
-
-struct GraphNode;
-
-void ReleaseGraphNodeChildren(GraphNode* node);
-
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// src: reasoned name (releases the node's children, then frees it from the global heap when flag bit 0 is set)
-void* GraphNode_Destroy_142328240(GraphNode* object, unsigned int flags)
-{
-    ReleaseGraphNodeChildren(object);
-    if (flags & 1)
-        Scaleform_Memory_pGlobalHeap->Free(object);
-    return object;
-}
-}   // namespace f4m_142328240
 
 // @f4 0x142328270
 // Scaleform::Render::FilterSet::AddFilter   render_filters.cpp:214
@@ -802,56 +634,6 @@ void Owner_142328280::Render_FilterSet_AddFilter(Value_142328280* value)
 }
 }   // namespace f4m_142328280
 
-// @f4 0x142328330
-// Scaleform::Render::BevelFilter::CanCacheAcrossTransform   render_filters.cpp:92
-namespace f4m_142328340 {
-extern "C" bool Render_BevelFilter_CanCacheAcrossTransform(void* arg1, void* arg2, uint8_t arg3, uint8_t arg4)
-{
-    if (arg3 != 0 || arg4 != 0)
-    {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_142328340
-
-// @f4 0x142328340
-// Scaleform::Render::BlurFilterImpl::CanCacheAcrossTransform   render_filters.cpp:23
-namespace f4m_142328350 {
-// Returns true when the low byte of the fourth argument is zero.
-bool Render_BlurFilterImpl_CanCacheAcrossTransform(int a1, int a2, int a3, unsigned char a4)
-{
-    return a4 == 0;
-}
-}   // namespace f4m_142328350
-
-// @f4 0x142328350
-// Scaleform::Render::CacheAsBitmapFilter::CanCacheAcrossTransform   render_filters.h:316
-namespace f4m_142328360 {
-bool Render_CacheAsBitmapFilter_CanCacheAcrossTransform(const void*, const void*, const void*, unsigned char value)
-{
-    return value == 0;
-}
-}   // namespace f4m_142328360
-
-// @f4 0x142328360
-// Scaleform::Render::ColorMatrixFilter::CanCacheAcrossTransform   render_filters.h:297
-namespace f4m_142328370 {
-bool Render_ColorMatrixFilter_CanCacheAcrossTransform(const void*, const void*, const void*, unsigned char value)
-{
-    return value == 0;
-}
-}   // namespace f4m_142328370
-
-// @f4 0x142328370
-// Scaleform::Render::DisplacementMapFilter::CanCacheAcrossTransform   render_filters.h:339
-namespace f4m_142328380 {
-bool Render_DisplacementMapFilter_CanCacheAcrossTransform(const void*, const void*, const void*, unsigned char value)
-{
-    return value == 0;
-}
-}   // namespace f4m_142328380
-
 // @f4 0x142328380
 // Scaleform::Render::FilterSet::CanCacheAcrossTransform   render_filters.cpp:331
 namespace f4m_142328390 {
@@ -881,19 +663,6 @@ bool Render_FilterSet_CanCacheAcrossTransform(ChildList14232* list, bool a, bool
     return true;
 }
 }   // namespace f4m_142328390
-
-// @f4 0x142328410
-// Scaleform::Render::ShadowFilter::CanCacheAcrossTransform   render_filters.cpp:57
-namespace f4m_142328420 {
-extern "C" bool Render_ShadowFilter_CanCacheAcrossTransform(void* arg1, void* arg2, uint8_t arg3, uint8_t arg4)
-{
-    if (arg3 != 0 || arg4 != 0)
-    {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_142328420
 
 // @f4 0x142328430
 // Scaleform::Render::BevelFilter::Clone   render_filters.cpp:79
@@ -1149,68 +918,6 @@ namespace Scaleform
 }
 }   // namespace f4m_142328990
 
-// @f4 0x142328af0
-// Scaleform::Render::FilterSet::Freeze   render_filters.cpp:184
-namespace f4m_142328b00 {
-struct FUN_142328b00_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    void** unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
-};
-
-extern "C" void Render_FilterSet_Freeze(FUN_142328b00_Struct* self)
-{
-    if (self->unk28 == 0) {
-        for (uint64_t i = 0; i < self->unk18; ++i) {
-            uint8_t* item = reinterpret_cast<uint8_t*>(self->unk10[i]);
-            item[0x14] = 1;
-        }
-        self->unk28 = 1;
-    }
-}
-}   // namespace f4m_142328b00
-
-// @f4 0x142328b30
-// Scaleform::Render::FilterSet::GetCacheAsBitmap   render_filters.cpp:267
-namespace f4m_142328b40 {
-// Owner of a one-byte flag at 0x29; the class is not identified yet.
-class Unknown142328b40 {
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    unsigned char unk28;
-    bool unk29;
-
-    bool Render_FilterSet_GetCacheAsBitmap();
-};
-
-// Returns the flag stored at 0x29.
-bool Unknown142328b40::Render_FilterSet_GetCacheAsBitmap()
-{
-    return unk29;
-}
-}   // namespace f4m_142328b40
-
-// @f4 0x142328b50
-// Scaleform::Render::FilterSet::GetFilter   render_filters.cpp:201
-namespace f4m_142328b60 {
-struct Holder {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t* arr;
-};
-
-uint64_t Render_FilterSet_GetFilter(Holder* self, size_t idx) {
-    return self->arr[idx];
-}
-}   // namespace f4m_142328b60
-
 // @f4 0x142328b60
 // Scaleform::Render::FilterSet::GetFilterCount   render_filters.cpp:195
 namespace f4m_142328b70 {
@@ -1347,20 +1054,6 @@ unsigned char Render_BlurFilter_IsContributing(Object* apThis)
 }
 }   // namespace f4m_142328d30
 
-// @f4 0x142328d60
-// Scaleform::Render::ColorMatrixFilter::IsContributing   render_filters.cpp:118
-namespace f4m_142328d70 {
-uint64_t memcmp(uint64_t, uint64_t, uint32_t, uint64_t);
-
-extern unsigned char ColorMatrix_Identity_f[];
-
-bool Render_ColorMatrixFilter_IsContributing(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    const uint64_t value1 = memcmp((arg1 + 0x18), reinterpret_cast<uintptr_t>(ColorMatrix_Identity_f), 0x50, arg4);
-    return static_cast<uint32_t>(value1) != 0;
-}
-}   // namespace f4m_142328d70
-
 // @f4 0x142328da0
 // Scaleform::Render::FilterSet::IsContributing   render_filters.cpp:313
 namespace f4m_142328db0 {
@@ -1395,56 +1088,6 @@ bool Render_FilterSet_IsContributing(Container* object)
     return false;
 }
 }   // namespace f4m_142328db0
-
-// @f4 0x142328e10
-// Scaleform::Render::GlowFilter::IsContributing   render_filters.cpp:72
-namespace f4m_142328e20 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x1c];
-	unsigned int u1c;
-	char pad20[0x17];
-	unsigned char u37;
-};
-
-
-
-unsigned char Render_GlowFilter_IsContributing(Object* apThis)
-{
-	if (apThis->u37 > 0)
-	{
-	if (apThis->u1c > 0)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_142328e20
-
-// @f4 0x142328e30
-// Scaleform::Render::ShadowFilter::IsContributing   render_filters.cpp:52
-namespace f4m_142328e40 {
-// Reasoned: whether both the byte at 0x37 and the count at 0x1c are nonzero.
-struct FUN_142328e40_Object
-{
-    bool Render_ShadowFilter_IsContributing() const;
-
-    uint8_t  unk00[0x1c];
-    uint32_t count;  // 0x1c
-    uint8_t  unk20[0x17];
-    uint8_t  level;  // 0x37
-};
-
-bool FUN_142328e40_Object::Render_ShadowFilter_IsContributing() const
-{
-    if (level > 0 && count > 0)
-        return true;
-    return false;
-}
-}   // namespace f4m_142328e40
 
 // @f4 0x1423293f0
 // Scaleform::Render::FilterSet::SetCacheAsBitmap   render_filters.cpp:272

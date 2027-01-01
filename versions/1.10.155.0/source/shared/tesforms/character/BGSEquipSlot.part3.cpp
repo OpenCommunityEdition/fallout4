@@ -210,44 +210,6 @@ void BGSEquipSlot::InitEquipSlots()
 }
 }   // namespace f4m_140563aa0
 
-// @f4 0x140563b90
-// BGSEquipSlot::InitializeData   bgsequipslot.cpp:43
-namespace f4m_140563ba0 {
-// Gives the form its default data: no flags and no condition actor value.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-class ActorValueInfo;
-
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
-
-// src: RTTI (BGSEquipSlot); members after CommonLibF4 TESForms.h
-class BGSEquipSlot : public TESForm
-{
-public:
-    void BGSEquipSlot_InitializeData();   // InitializeData (src: CommonLibF4 TESForms.h, TESForm slot 07)
-
-    unsigned char unknown020[0x18];          // parentSlots
-    uint32_t flags;                          // 038
-    ActorValueInfo* conditionActorValue;     // 040
-};
-
-void BGSEquipSlot::BGSEquipSlot_InitializeData()
-{
-    flags = 0;
-    conditionActorValue = 0;
-}
-}   // namespace f4m_140563ba0
-
 // @f4 0x1405640e0
 // BGSEquipSlot::CheckForSlotConflict   bgsequipslot.cpp:182
 namespace f4m_1405640f0 {
@@ -924,83 +886,6 @@ BSContainer::ForEachResult Lambda_140564860::lambda_5ff2689f_op_call(BGSEquipSlo
 }
 }   // namespace f4m_140564860
 
-// @f4 0x140564980
-// <lambda_c24f0aca08c1d6fe866787711a9ff0d3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140564990 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c24f0aca_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140564990
-
-// @f4 0x140564a10
-// <lambda_b1fb29756cdff201064538affc5e8c98>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140564a20 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_b1fb2975_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140564a20
-
-// @f4 0x140564a30
-// <lambda_b1fb29756cdff201064538affc5e8c98>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140564a40 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_b1fb2975(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140564a40
-
-// @f4 0x140564e00
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_38fb61b1fbc282994bbd08958e470505> >   bstarray.h:712
-namespace f4m_140564e10 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachSlot_2(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachSlot_2(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140564e10
-
 // @f4 0x140564e80
 // BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_3afcc274fcaff1d14786d9ff0ac63938> >   bstarray.h:712
 namespace f4m_140564e90 {
@@ -1313,20 +1198,6 @@ int Node::BGSEquipSlot_ForEachBaseSlot_2(void* context, int** counter)
     return 1;
 }
 }   // namespace f4m_1405652e0
-
-// @f4 0x140565370
-// BGSEquipSlot::ForEachBaseSlot<<lambda_7dc701eea729b29fca9d9941e0270faa> >   bgsequipslot.h:78
-namespace f4m_140565380 {
-// An empty tag object.
-struct Tag140565380 {
-};
-void BGSEquipSlot_ForEachBaseSlot_4(void* a, const Tag140565380& tag, void* b);
-
-void BGSEquipSlot_ForEachBaseSlot_6(void* a, void* b)
-{
-    BGSEquipSlot_ForEachBaseSlot_4(a, Tag140565380(), b);
-}
-}   // namespace f4m_140565380
 
 // @f4 0x140565390
 // BGSEquipSlot::ForEachBaseSlot<<lambda_90a1e0211edad0f40b11738845825046>,<lambda_7dc701eea729b29fca9d9941e0270faa> >   bgsequipslot.h:126
@@ -2033,19 +1904,6 @@ BGSEquipSlot* BGSEquipSlot_scalar_deleting_destructor(BGSEquipSlot* slot, uint32
 }
 }   // namespace f4m_140565d10
 
-// @f4 0x1429d3a90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d3aa0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d3aa0
-
 // @f4 0x1429d3aa0
 // `anonymous namespace'::`dynamic initializer for 'sEquipSlotFactory''   bgsequipslot.cpp:22
 namespace f4m_1429d3ab0 {
@@ -2062,13 +1920,3 @@ void init_sEquipSlotFactory()
 	atexit_f(destroy_sEquipSlotFactory);
 }
 }   // namespace f4m_1429d3ab0
-
-// @f4 0x142b6d2c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6d2d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142b6d2d0

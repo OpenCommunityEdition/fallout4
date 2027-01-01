@@ -1,18 +1,22 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatTargetMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) CombatPathBuilder;
-class __declspec(dllexport) CombatPathingGoalPolicyFindTargetLocation;
+class __declspec(dllexport) CombatTargetArc;
 class __declspec(dllexport) CombatTargetLocation;
+class __declspec(dllexport) CombatTargetLocationAngle;
+struct __declspec(dllexport) CombatTargetLocationData;
 class __declspec(dllexport) CombatTargetLocationSearch;
 class __declspec(dllexport) CombatTargetLocationSearchResult;
+class __declspec(dllexport) CombatPathBuilder;
+class __declspec(dllexport) CombatPathingGoalPolicyFindTargetLocation;
 class __declspec(dllexport) CombatPathingRequest;
-class __declspec(dllexport) CombatTargetLocationAngle;
-class __declspec(dllexport) CombatTargetArc;
 class __declspec(dllexport) CombatNavmeshSearch;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSDiskConstructor;
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -22,9 +26,12 @@ class __declspec(dllexport) BSDiskConstructor;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
@@ -32,7 +39,9 @@ class __declspec(dllexport) BSDiskConstructor;
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -269,6 +278,9 @@ template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>
 template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationActor>::CloneRequest();
 template CombatPathingRequest * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationActor>::CloneRequest();
 template CombatPathingRequest * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationActor>::CloneRequest();
+template void BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<CombatTargetArc, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, CombatTargetReservation *const &);
 template void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::CopyTo(BSPathingRequest *) const;
 template CombatObjectBase * BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationActor>, CombatObjectBase>::Create() const;
@@ -276,7 +288,9 @@ template CombatObjectBase * BSTDerivedCreator<CombatPathT<CombatSharedPathT<Comb
 template CombatObjectBase * BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationActor>, CombatObjectBase>::Create() const;
 template CombatObjectBase * BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationActor>, CombatObjectBase>::Create() const;
 template BSPathingRequest * BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, BSPathingRequest>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatTargetLocation, CombatObjectBase>::Create() const;
 template CombatObjectBase * BSTDerivedCreator<CombatTargetLocationSearch, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatTargetLocationSearchResult, CombatObjectBase>::Create() const;
 template CombatPathBuilder * CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::CreateBuilder(BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatNavmeshSearch * CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::CreateNavmeshSearch();
 template CombatPathingRequest * CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::CreateRequest();
@@ -375,6 +389,7 @@ template CombatTargetMap & BSTSingletonSDM<CombatTargetMap, ::BSTSingletonSDMOpS
 template CombatTargetMap & BSTSingletonSDMBase<BSTSDMTraits<CombatTargetMap, BSTSingletonSDMOpStaticBuffer<CombatTargetMap>>>::QInstance();
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, CombatTargetReservation *>::QKey() const;
 template unsigned int const & BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (CombatTargetLocation::*)() const, &CombatTargetLocation::QOwner>;
 template CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> & CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::QSearchPolicy();
 template CombatPathingSearchPolicyStandard & CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::QSearchPolicy();
 template CombatPathingSearchPolicyStandard & CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::QSearchPolicy();
@@ -405,6 +420,9 @@ template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, CombatTargetReservat
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, CombatTargetReservation *const &);
 template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>>::SetRequest(CombatPathingRequest *);
+template bool BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<CombatTargetArc, BSScrapArrayAllocator>::SetSize(unsigned int);
+template bool BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned int, CombatTargetReservation *>::SetValue(CombatTargetReservation *const &);
 template void BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>::SetValue(CombatTargetReservation *const &);
@@ -447,4 +465,5 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatTargetRes
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
 template BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage> const *);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, CombatTargetReservation *, BSTDefaultScatterTable<unsigned int, CombatTargetReservation *>>>::GetValue(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, CombatTargetReservation *&) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetValueImpl(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, CombatTargetReservation *&) const;
 #endif

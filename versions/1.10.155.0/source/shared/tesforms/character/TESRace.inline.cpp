@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BGSCharacterMorph { struct __declspec(dllexport) BONE_MODIFIER_MIN_MAX; }
 struct __declspec(dllexport) EquipSlotData;
+namespace BGSCharacterMorph { class __declspec(dllexport) FacialBoneRegion; }
 namespace BGSCharacterMorph { struct __declspec(dllexport) Group; }
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Groups; } }
 struct __declspec(dllexport) IDLE_CHATTER_VALUE;
@@ -16,7 +17,6 @@ class __declspec(dllexport) BGSMovementType;
 class __declspec(dllexport) BoundAnimationData;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSHeadPart;
-namespace BGSCharacterMorph { class __declspec(dllexport) FacialBoneRegion; }
 #ifdef BETAVERSION
 class __declspec(dllexport) BGSAttackDataMap;
 #endif
@@ -27,6 +27,7 @@ class __declspec(dllexport) BGSAttackDataMap;
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -61,6 +62,7 @@ class __declspec(dllexport) BGSAttackDataMap;
 #include "shared/tesforms/character/bgsmovementtype.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/character/tesrace.local.h"
 #include "shared/tesforms/gameplay/bgscolorform.h"
 #include "shared/tesforms/gameplay/bgstextureset.h"
 #include "shared/tesforms/objects/bgsdebris.h"
@@ -118,6 +120,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSChar
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSCharacterMorph::Slider *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSCharacterMorph::Slider *>(BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BGSCharacterMorph::Slider *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESRace const *, IDLE_CHATTER_VALUE, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESRace const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESRace const *, IDLE_CHATTER_VALUE, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<IDLE_CHATTER_VALUE>(BSTScatterTableEntry<TESRace const *, IDLE_CHATTER_VALUE, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESRace const *const &, IDLE_CHATTER_VALUE &) const;
 template bool TESFile::GetChunkDataArray<int>(int *, unsigned int);
+template bool TESFile::GetChunkDataStruct<AgeTextureSetLoadStruct>(AgeTextureSetLoadStruct &);
 template bool TESFile::GetChunkDataStructStream<RACE_DATA>(RACE_DATA &);
 template bool TESForm::InitItemT<BGSDebris>(BGSDebris *&, unsigned int &);
 template bool TESForm::InitItemT<BGSDebris>(BGSDebris *&, unsigned int &, TESForm *);
@@ -563,6 +566,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSA
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
 template BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> const *);
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPointer<BGSAttackData>, BSTDefaultScatterTable<BSFixedString, NiPointer<BGSAttackData>>>>::GetValue(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, NiPointer<BGSAttackData> &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetValueImpl(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, NiPointer<BGSAttackData> &) const;
 template bool BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::Insert(unsigned int, BSTTuple<float, BGSAttackData *> const &);
 template bool BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 template NiPoint3 const & AnimationStanceFireLocationData<NiPoint3>::QFireLocation(BSTPoint2<char, BSTPointDefaultOps<char>> const &) const;

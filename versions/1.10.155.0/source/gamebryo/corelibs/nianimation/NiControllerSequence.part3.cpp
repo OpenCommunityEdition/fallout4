@@ -246,26 +246,6 @@ bool NiControllerSequence::IsEqual(NiObject* pkObject)
 }
 }   // namespace f4m_141c12a70
 
-// @f4 0x141c14620
-// NiControllerSequence::GetKeyTimeAtDivFreq   nicontrollersequence.cpp:481
-namespace f4m_141c14630 {
-float NiControllerSequence_GetKeyTimeAt();
-
-extern float DAT_142c4b1f4;
-
-float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t arg1)
-{
-    const float callResult91 = NiControllerSequence_GetKeyTimeAt();
-    const float value141 = DAT_142c4b1f4;
-    if (!(callResult91 != value141)) {
-        return value141;
-    } else {
-        const float value361 = *reinterpret_cast<const float*>(arg1 + 0x44);
-        return (callResult91 / value361);
-    }
-}
-}   // namespace f4m_141c14630
-
 // @f4 0x141c14c70
 // NiControllerSequence::Update   nicontrollersequence.cpp:547
 namespace f4m_141c14c80 {
@@ -475,65 +455,6 @@ void NiControllerSequence::Update(float fTime, bool bUpdateInterpolators)
     }
 }
 }   // namespace f4m_141c14c80
-
-// @f4 0x141c157a0
-// NiControllerSequence::Deactivate   nicontrollersequence.cpp:1312
-namespace f4m_141c157b0 {
-// src: RTTI (.?AVNiControllerSequence@@); fields from this function, state values and the frequency, offset and partner names from the modding community (Gamebryo), the rest reasoned
-struct ControllerSequenceView {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    uint32_t unk40;
-    float frequency;                     // 44
-    void* unk48;
-    float lastTime;                      // 50
-    float weightedLastTime;              // 54
-    void* unk58;
-    ControllerSequenceView* partnerSequence;  // 60
-    int state;                           // 68 0 inactive, 3 ease out, 4 transition destination, 5 morph source
-    float offset;                        // 6C
-    float easeStartTime;                 // 70 (reset to -FLT_MAX)
-    float easeOutTime;                   // 74
-    float activationTime;                // 78 (reset to -FLT_MAX)
-    uint32_t unk7C;
-    void* unk80;                         // 80
-};
-
-void NiControllerManager_StopTransSourceSequence(ControllerSequenceView* sequence, float time);  // the partner sequence's matching step
-void NiControllerSequence_DetachInterpolators(ControllerSequenceView* sequence);              // detaches the sequence's interpolators
-
-// src: modding community (NiControllerSequence::Deactivate(easeOutTime, transition), slot 40) and RTTI. With an ease
-// time it starts easing out (or a transition); otherwise it stops at once, keeping its time offset.
-bool Deactivate(ControllerSequenceView* sequence, float easeOutTime, bool transition)
-{
-    if (sequence->state == 0) {
-        return false;
-    }
-    if (easeOutTime > 0.0f) {
-        sequence->easeOutTime = easeOutTime;
-        sequence->easeStartTime = -FLT_MAX;
-        sequence->state = transition ? 4 : 3;
-        return true;
-    }
-    if (sequence->lastTime != -FLT_MAX) {
-        sequence->offset += sequence->weightedLastTime / sequence->frequency - sequence->lastTime;
-    }
-    if (sequence->state == 5 && sequence->partnerSequence) {
-        NiControllerManager_StopTransSourceSequence(sequence->partnerSequence, 0.0f);
-    }
-    sequence->activationTime = -FLT_MAX;
-    sequence->state = 0;
-    sequence->unk80 = 0;
-    NiControllerSequence_DetachInterpolators(sequence);
-    return true;
-}
-}   // namespace f4m_141c157b0
 
 // @f4 0x141c158f0
 // NiControllerSequence::StartBlend   nicontrollersequence.cpp:1387

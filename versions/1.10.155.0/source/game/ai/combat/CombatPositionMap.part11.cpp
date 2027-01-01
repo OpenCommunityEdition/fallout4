@@ -56,18 +56,6 @@ void CombatPosition_SaveGame(Vector4_1408bf8a0* value, Writer_1408bf8a0* writer)
 }
 }   // namespace f4m_1408bf8a0
 
-// @f4 0x1408bf940
-// CombatPosition::LoadGame   combatpositionmap.cpp:61
-namespace f4m_1408bf950 {
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t size, uint32_t align);
-
-extern "C" void CombatPosition_LoadGame(void* self, void* writer)
-{
-    BGSLoadGameBuffer_LoadDataEndian(writer, self, 0xC, 4);
-    BGSLoadGameBuffer_LoadDataEndian(writer, reinterpret_cast<uint8_t*>(self) + 0xC, 4, 4);
-}
-}   // namespace f4m_1408bf950
-
 // @f4 0x1408bf990
 // CombatPositionMap::CombatPositionMap   combatpositionmap.cpp:68
 namespace f4m_1408bf9a0 {
@@ -155,22 +143,6 @@ CombatPositionMap::CombatPositionMap()
     static_assert(offsetof(CombatPositionMap, lock) == 0x38, "position map lock layout");
 }
 }   // namespace f4m_1408bf9a0
-
-// @f4 0x1408bf9e0
-// CombatPositionMap::~CombatPositionMap   combatpositionmap.cpp:73
-namespace f4m_1408bf9f0 {
-extern "C" {
-    void BSTScatterTableBase_dtor(void* param_rcx);
-    extern uint64_t DAT_145a5cd58;
-}
-
-void CombatPositionMap_dtor(void* param_rcx)
-{
-    void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x10);
-    BSTScatterTableBase_dtor(param_rcx_adj);
-    DAT_145a5cd58 = 0;
-}
-}   // namespace f4m_1408bf9f0
 
 // @f4 0x1408c0750
 // CombatPositionMap::ReservePosition   combatpositionmap.cpp:284
@@ -383,25 +355,6 @@ void CombatPositionMap::ReservePosition(Actor* apActor, NiPoint3 const& arLocati
     Map.SetAt(key, pos);
 }
 }   // namespace f4m_1408c0760
-
-// @f4 0x1408c0880
-// CombatPositionMap::UnreservePosition   combatpositionmap.cpp:294
-namespace f4m_1408c0890 {
-// src: reasoned name. What the lookup fills in.
-struct LookupScratch {
-    void* value;  // 00
-};
-
-void* Actor_GetActorHandle(void* key, LookupScratch* scratch);           // looks the key up
-void* CombatPositionMap_UnreservePosition(void* owner, void* found, uint32_t flags);    // handles what was found
-
-// src: reasoned name. Looks the key up and hands the result to the owner with the flags.
-void* CombatPositionMap_UnreservePosition_2(void* owner, void* key, uint32_t flags)
-{
-    LookupScratch scratch;
-    return CombatPositionMap_UnreservePosition(owner, Actor_GetActorHandle(key, &scratch), flags);
-}
-}   // namespace f4m_1408c0890
 
 // @f4 0x1408c1780
 // CombatPositionMap::LoadGame   combatpositionmap.cpp:605
@@ -722,20 +675,6 @@ void CombatPositionMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_1408c1790
 
-// @f4 0x1408c1a20
-// CombatPositionMap::CalculateLOFRadius   combatpositionmap.cpp:479
-namespace f4m_1408c1a30 {
-extern float DAT_142c4b1a0;  // the scale
-
-float Actor_GetWidth(void* object);  // the measured value
-
-// src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by DAT_142c4b1a0.
-float CombatPositionMap_CalculateLOFRadius(void* owner, void* object)
-{
-    return Actor_GetWidth(object) * DAT_142c4b1a0;
-}
-}   // namespace f4m_1408c1a30
-
 // @f4 0x1408c1c70
 // CombatPositionMap::CalculatePositionRadius   combatpositionmap.cpp:517
 namespace f4m_1408c1c80 {
@@ -748,24 +687,6 @@ float CombatPositionMap_CalculatePositionRadius(void*, void* target)
     return DAT_143720168 + value;
 }
 }   // namespace f4m_1408c1c80
-
-// @f4 0x1408c1cc0
-// CombatPositionMap::CheckReservedActorValid   combatpositionmap.cpp:534
-namespace f4m_1408c1cd0 {
-uint8_t Actor_IsInCombatWithActor(void*, void*);
-
-bool CombatPositionMap_CheckReservedActorValid(void*, void* object, void* object2)
-{
-    if (object2 != 0) {
-        if (object2 != object) {
-            if (Actor_IsInCombatWithActor(object, object2) == 0) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1408c1cd0
 
 // @f4 0x1408c2080
 // CombatPositionTracker::SaveGame   combatpositionmap.cpp:689
@@ -1120,64 +1041,6 @@ uint64_t lambda_522c9eb8_op_call(uint64_t *a1,uint32_t *a2,uint8_t *a3)
 }
 }   // namespace f4m_1408c23e0
 
-// @f4 0x1408c24a0
-// <lambda_6450b810d50690e3358abde7586319be>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1408c24b0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_6450b810_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1408c24b0
-
-// @f4 0x1408c25b0
-// <lambda_aa1eb00c8eb87ffd4a87cbbd5e8d054f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1408c25c0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_aa1eb00c_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1408c25c0
-
-// @f4 0x1408c25d0
-// <lambda_aa1eb00c8eb87ffd4a87cbbd5e8d054f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1408c25e0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_aa1eb00c(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_1408c25e0
-
 // @f4 0x1408c28a0
 // CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker,void,CombatMovementEvent const &>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>   combatdelegate.h:88
 namespace f4m_1408c28b0 {
@@ -1332,146 +1195,6 @@ void PositionTable::BSTScatterTableBase_ForEachImpl<Work522c9eb8>(Work522c9eb8& 
 }
 }   // namespace f4m_1408c2910
 
-// @f4 0x1408c37f0
-// CombatPositionTracker::`scalar deleting destructor'
-namespace f4m_1408c3800 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatPositionTracker_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatPositionTracker_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatPositionTracker_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1408c3800
-
-// @f4 0x1408c3980
-// BSTDerivedCreator<CombatPositionTracker,CombatObjectBase>::Create   bstcreatefactory.h:110
-namespace f4m_1408c3990 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager DAT_1438cc980;
-// Its init state (2 when ready).  src: reasoned
-extern uint32_t DAT_1438cce00;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
-template <class T, class Base>
-struct BSTDerivedCreator {
-    Base* Create();
-};
-
-// How many NiRefObjects exist.  src: reasoned (.data)
-extern long volatile NiRefObject_ms_uiObjects;
-
-// An object with a reference count.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class NiRefObject {
-public:
-    NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-
-    uint32_t refCount;
-};
-
-// The base of the combat AI objects.  src: modding community (Buffout 4 PDB, name)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase();
-};
-
-// A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
-
-    T* object;
-};
-
-// A number that starts at zero.  src: reasoned
-struct Counter {
-    Counter() : value(0) {}
-
-    uint32_t value;
-};
-
-// A time that starts at the lowest float.  src: reasoned
-struct Timestamp {
-    Timestamp() : value(-3.402823466e+38f) {}
-
-    float value;
-};
-
-// Tracks where a combat target was.  src: RTTI (vtable name); layout src: reasoned
-class CombatPositionTracker : public CombatObjectBase {
-public:
-    CombatPositionTracker()
-    {
-    }
-    ~CombatPositionTracker();
-
-    Counter count;
-};
-
-// Allocates and constructs a new CombatPositionTracker.  src: modding community (Buffout 4 PDB)
-template <>
-CombatObjectBase* BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>::Create()
-{
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x18, 0, false);  // sizeof(CombatPositionTracker)
-    return memory ? new (memory) CombatPositionTracker : 0;
-}
-}   // namespace f4m_1408c3990
-
-// @f4 0x142a72840
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a72850 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_3;
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a72850
-
 // @f4 0x142a72870
 // `dynamic initializer for 'CombatEventT<CombatPathStateChangeEvent>::uiEventID''   combatevent.inl:23
 namespace f4m_142a72880 {
@@ -1485,19 +1208,6 @@ void init_uiEventID_2()
     DAT_145a594e0 = value + 1;
 }
 }   // namespace f4m_142a72880
-
-// @f4 0x142a729a0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a729b0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a729b0
 
 // @f4 0x142a72a20
 // `anonymous namespace'::`dynamic initializer for 'registerCombatPositionTracker''   combatpositionmap.cpp:39
@@ -1513,48 +1223,6 @@ void init_registerCombatPositionTracker()
     atexit_f(destroy_registerCombatPositionTracker);
 }
 }   // namespace f4m_142a72a30
-
-// @f4 0x142a72a40
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a72a50 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a5cf24;
-extern float DAT_145a5cf28;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a5cf24 = fBS2HkScaleSC_f;
-	DAT_145a5cf28 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a72a50
-
-// @f4 0x142a72a70
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a72a80 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a5cf14;
-extern float DAT_145a5cf18;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a5cf14 = fHk2BSScaleSC;
-	DAT_145a5cf18 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a72a80
-
-// @f4 0x142bc5ba0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bc5bb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bc5bb0
 
 // @f4 0x142bc5bf0
 // `anonymous namespace'::`dynamic atexit destructor for 'registerCombatPositionTracker''

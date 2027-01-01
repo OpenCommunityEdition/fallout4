@@ -27,20 +27,6 @@ void BSScript_IStackCallbackFunctor_dtor(void* self)
 }
 }   // namespace f4m_142701ac0
 
-// @f4 0x142701ad0
-// BSScript::IStackCallbackFunctor::CanSave   bsscriptstack.cpp:245
-namespace f4m_142701ae0 {
-namespace BSScript {
-class IStackCallbackFunctor;
-
-// src: RTTI and the Fallout 4 modding community scripting interface
-bool CanSave(const IStackCallbackFunctor*)
-{
-    return false;
-}
-}
-}   // namespace f4m_142701ae0
-
 // @f4 0x142701ae0
 // BSScript::IProfilePolicy::~IProfilePolicy   bsscriptstack.cpp:251
 namespace f4m_142701af0 {
@@ -1354,36 +1340,6 @@ void EntryOwner::BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BS
     etMemContextS = saved.value;
 }
 }   // namespace f4m_142704350
-
-// @f4 0x142705360
-// BSScript::Stack::DumpDebugInfo   bsscriptstack.cpp:1164
-namespace f4m_142705370 {
-uint64_t BSScript_Stack_DumpBaseDebugInfo();
-uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
-
-extern unsigned char DAT_142ca034c[];
-
-uint64_t BSScript_Stack_DumpDebugInfo(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult211 = BSScript_Stack_DumpBaseDebugInfo();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
-    if (value261 == 0) {
-        return callResult211;
-    } else {
-        uint64_t loopValue1 = value261;
-        for (;;) {
-            const uint64_t callResult691 = BSScript_Stack_DumpFrameDebugInfo(arg1, loopValue1, reinterpret_cast<uintptr_t>(DAT_142ca034c), arg2, 1);
-            const uint64_t value741 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x8);
-            loopValue1 = value741;
-            if (loopValue1 != 0) {
-                continue;
-            } else {
-                return callResult691;
-            }
-        }
-    }
-}
-}   // namespace f4m_142705370
 
 // @f4 0x142705bf0
 // BSScript::Stack::CalculateVariablePosition   bsscriptstack.cpp:1518

@@ -395,28 +395,6 @@ int lambda_074c1d2b_op_call(FleeToAllyLambda* self, TESObjectREFR& arRef)
 }
 }   // namespace f4m_14113e060
 
-// @f4 0x141142700
-// CombatBlackboardUtilities::MergeObjects<BSTTuple<TESObjectREFR *,AITimeStamp> >   combatblackboard.inl:421
-namespace f4m_141142710 {
-extern "C" uint32_t CombatBlackboardUtilities_MergeObjects(void* a, void* b);
-
-struct Pair_141142710 {
-    void* unk00;
-    float unk08;
-};
-
-extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_2(Pair_141142710* self, Pair_141142710* other)
-{
-    float* selfVal = &self->unk08;
-    float* otherVal = &other->unk08;
-    bool less = *selfVal < *otherVal;
-    float* chosen = less ? otherVal : selfVal;
-    self->unk08 = *chosen;
-    uint32_t result = CombatBlackboardUtilities_MergeObjects(self->unk00, other->unk00);
-    return result | (uint32_t)less;
-}
-}   // namespace f4m_141142710
-
 // @f4 0x1411472d0
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::AddGoalNode   combatpathbuilder.inl:266
 namespace f4m_1411472e0 {
@@ -2063,32 +2041,6 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,
   return true;
 }
 }   // namespace f4m_14114aef0
-
-// @f4 0x14114d060
-// CombatBlackboardMember<CombatBlackboardMemberBase,BSTTuple<TESObjectREFR *,AITimeStamp> >::MergeObjects   combatblackboard.inl:470
-namespace f4m_14114d070 {
-inline const float& FUN_14114d070_Max(const float& a, const float& b)
-{
-    return a < b ? b : a;
-}
-
-struct FUN_14114d070_Value
-{
-    uint64_t unk00;
-    float    value; // 0x08
-};
-
-// Reasoned: raises a value to at least another one (the owner is not used).
-struct FUN_14114d070_Owner
-{
-    void CombatBlackboardMember_MergeObjects(FUN_14114d070_Value* target, const FUN_14114d070_Value* other) const;
-};
-
-void FUN_14114d070_Owner::CombatBlackboardMember_MergeObjects(FUN_14114d070_Value* target, const FUN_14114d070_Value* other) const
-{
-    target->value = FUN_14114d070_Max(target->value, other->value);
-}
-}   // namespace f4m_14114d070
 
 // @f4 0x14114def0
 // CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::Search   combattunnelpath.inl:103

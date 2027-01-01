@@ -90,52 +90,6 @@ void NVGodrays_Shutdown()
 }
 }   // namespace f4m_142878560
 
-// @f4 0x142878570
-// NVGodrays::IsEnabled   nvgodrays.cpp:300
-namespace f4m_142878580 {
-extern uint8_t DAT_1438c9ef0;
-extern uint8_t NVGodrays_override_disable;
-
-bool NVGodrays_IsEnabled()
-{
-    if (DAT_1438c9ef0 != 0) {
-        if (NVGodrays_override_disable == 0) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_142878580
-
-// @f4 0x142878590
-// NVGodrays::GetBufferProperties   nvgodrays.cpp:306
-namespace f4m_1428785a0 {
-extern uint64_t NVGodrays_quality_settings;
-
-void NVGodrays_GetBufferProperties(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg1 == 0)) {
-        const uint64_t value1 = NVGodrays_quality_settings;
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
-        *reinterpret_cast<uint32_t*>(arg1) = value2;
-        if (!(arg2 == 0)) {
-            const uint64_t value4 = NVGodrays_quality_settings;
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + 0x4);
-            *reinterpret_cast<uint32_t*>(arg2) = value5;
-            return;
-        }
-        return;
-    }
-    if (!(arg2 == 0)) {
-        const uint64_t value1 = NVGodrays_quality_settings;
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x4);
-        *reinterpret_cast<uint32_t*>(arg2) = value2;
-        return;
-    }
-    return;
-}
-}   // namespace f4m_1428785a0
-
 // @f4 0x142878db0
 // NVGodrays::SetupDepthPass   nvgodrays.cpp:411
 namespace f4m_142878dc0 {
@@ -284,47 +238,6 @@ void NVGodrays::EndAccumulation()
 	GFSDK_GodraysLib_EndAccumulation(NVGodrays_godrays_ctx, BSGraphics_pContext);
 }
 }   // namespace f4m_14287a450
-
-// @f4 0x14287a9d0
-// <lambda_5b7e26c90d16e37d66c0eba1935ba5dd>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14287a9e0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_5b7e26c9_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14287a9e0
-
-// @f4 0x14287aa60
-// <lambda_5e0ff5a463c7242bea0419b6ca1ab031>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14287aa70 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_5e0ff5a4_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14287aa70
-
-// @f4 0x14287aa80
-// <lambda_5e0ff5a463c7242bea0419b6ca1ab031>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14287aa90 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_5e0ff5a4(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_14287aa90
 
 // @f4 0x142b4ddc0
 // NVGodrays::`dynamic initializer for 'absorption_color''   nvgodrays.cpp:176

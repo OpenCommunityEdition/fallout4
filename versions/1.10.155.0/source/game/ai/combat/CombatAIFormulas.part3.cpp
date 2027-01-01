@@ -5,38 +5,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14123b6e0
-// CombatAIFormulas::CalcOffensiveMult   combataiformulas.cpp:27
-namespace f4m_14123b6f0 {
-// The object passed in is forwarded unchanged to the helper; its result carries a
-// float at offset 0x20 which is returned to the caller.
-struct ResultWithFloatAt20 {
-    char pad[0x20];
-    float value;
-};
-
-extern "C" ResultWithFloatAt20* Actor_GetCombatStyle(void* object);
-
-// CombatAIFormulas_CalcOffensiveMult: name unknown (flagged Q9).
-float CombatAIFormulas_CalcOffensiveMult(void* object) {
-    return Actor_GetCombatStyle(object)->value;
-}
-}   // namespace f4m_14123b6f0
-
-// @f4 0x14123b700
-// CombatAIFormulas::CalcDefensiveMult   combataiformulas.cpp:39
-namespace f4m_14123b710 {
-char* Actor_GetCombatStyle(void* object);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcDefensiveMult(void* p0)
-{
-    char* r1 = Actor_GetCombatStyle(p0);
-    float v2 = *reinterpret_cast<float*>((r1 + 0x24));
-    return v2;
-}
-}   // namespace f4m_14123b710
-
 // @f4 0x14123b720
 // CombatAIFormulas::CalcOffensiveMultOffset   combataiformulas.cpp:51
 namespace f4m_14123b730 {
@@ -214,16 +182,6 @@ float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
 }
 }   // namespace f4m_14123b8e0
 
-// @f4 0x14123ba20
-// CombatAIFormulas::Interpolate   combataiformulas.cpp:127
-namespace f4m_14123ba30 {
-// Linear interpolation from start to end by t, with t passed first.  src: reasoned name
-float LerpByFactor(float t, float start, float end)
-{
-    return (end - start) * t + start;
-}
-}   // namespace f4m_14123ba30
-
 // @f4 0x14123ba80
 // CombatAIFormulas::Interpolate   combataiformulas.cpp:150
 namespace f4m_14123ba90 {
@@ -240,16 +198,6 @@ float CombatAIFormulas_Interpolate(float fFactor, float fFrom, float fMiddle, fl
     return fResult;
 }
 }   // namespace f4m_14123ba90
-
-// @f4 0x14123bb40
-// CombatAIFormulas::Approach   combataiformulas.cpp:185
-namespace f4m_14123bb50 {
-// Linear interpolation from start to end by t.  src: reasoned name
-float Lerp(float start, float end, float t)
-{
-    return (end - start) * t + start;
-}
-}   // namespace f4m_14123bb50
 
 // @f4 0x14123bb60
 // <lambda_b234320dd108571be0a9083bc9c196d4>::operator()   combatmathutilities.h:346
@@ -279,111 +227,3 @@ bool lambda_b234320d(UnkObject_14123bb80* obj, uint16_t candidate)
     return obj->unk00 == candidate;
 }
 }   // namespace f4m_14123bb80
-
-// @f4 0x14123bcf0
-// <lambda_e0b06ff4b4a2bfd20f1ab09989415214>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14123bd00 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_e0b06ff4_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14123bd00
-
-// @f4 0x14123be00
-// <lambda_133d217a216a0e37652e929fce09d15d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14123be10 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_133d217a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14123be10
-
-// @f4 0x14123be20
-// <lambda_133d217a216a0e37652e929fce09d15d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14123be30 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_133d217a(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14123be30
-
-// @f4 0x142ac1790
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142ac17a0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ac17a0
-
-// @f4 0x142ac1810
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ac1820 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac1820
-
-// @f4 0x142ac1890
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ac18a0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adac34;
-extern float DAT_145adac38;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adac34 = fBS2HkScaleSC_f;
-	DAT_145adac38 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ac18a0
-
-// @f4 0x142ac18c0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ac18d0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adac24;
-extern float DAT_145adac28;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adac24 = fHk2BSScaleSC;
-	DAT_145adac28 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac18d0
-
-// @f4 0x142bedfa0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bedfb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bedfb0

@@ -1,17 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSImpactDataSet.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscrapset.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsimpactdata.h"
 #include "shared/tesforms/gameplay/bgsimpactdataset.h"
+#include "shared/tesforms/gameplay/bgsimpactdataset.local.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/gameplay/bgstextureset.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
@@ -20,6 +27,7 @@ template void BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSIm
 template void BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode<BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node **, BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode<BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node **, BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template void TESDataHandler::ForEachFormOfType<ImpactDataSetUtilFunctor>(ENUM_FORM_ID, ImpactDataSetUtilFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSImpactData *>(BSTScatterTableEntry<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSMaterialType const *const &, BGSImpactData *&) const;
 template bool BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, BGSImpactData *const &, BGSImpactData *const &, BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template bool BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, BGSTextureSet *const &, BGSTextureSet *const &, BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);

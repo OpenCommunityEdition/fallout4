@@ -204,22 +204,6 @@ void ImageSpaceBaseData_Blend(ImageSpaceBaseData &result, const ImageSpaceBaseDa
 }
 }   // namespace f4m_14284c8d0
 
-// @f4 0x14284cb10
-// ImageSpaceData::ClearModData   imagespacedata.cpp:185
-namespace f4m_14284cb20 {
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFieldsACAnd58And60And68And70And8CAndA4And98(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 172) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 96) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 104) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 112) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 140) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 164) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 152) = 0;
-}
-}   // namespace f4m_14284cb20
-
 // @f4 0x14284cb50
 // ImageSpaceData::SetBaseData   imagespacedata.cpp:170
 namespace f4m_14284cb60 {

@@ -86,30 +86,6 @@ uint64_t BGSInstanceNamingRules_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3
 }
 }   // namespace f4m_1402d2640
 
-// @f4 0x1402d26b0
-// BGSInstanceNamingRules::InitializeData   bgsinstancenamingrules.cpp:50
-namespace f4m_1402d26c0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-};
-
-
-void BGSInstanceNamingRules_InitializeData(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
-    return;
-}
-}   // namespace f4m_1402d26c0
-
 // @f4 0x1402d26c0
 // BGSInstanceNamingRules::InitItemImpl   bgsinstancenamingrules.cpp:56
 namespace f4m_1402d26d0 {
@@ -496,67 +472,6 @@ void BGSInstanceNamingRules::Copy(TESForm* apCopy)
     }
 }
 }   // namespace f4m_1402d2bd0
-
-// @f4 0x1402d2fb0
-// BGSInstanceNamingRules::RuleData::RuleData   bgsinstancenamingrules.cpp:199
-namespace f4m_1402d2fc0 {
-struct Obj_1402d2fc0
-{
-    char pad00[0x08];
-    char member08[0x20];    // 0x08
-    uint32_t field28;       // 0x28
-    uint32_t field2c;       // 0x2c
-    uint8_t field30;        // 0x30
-};
-
-void BGSLocalizedString_ctor(void* self) throw();
-void BGSKeywordForm_ctor(void* self) throw();
-
-Obj_1402d2fc0* BGSInstanceNamingRules_RuleData_ctor(Obj_1402d2fc0* self)
-{
-    BGSLocalizedString_ctor(self);
-    BGSKeywordForm_ctor(self->member08);
-    self->field2c = 0x271000ff;
-    self->field30 = 0;
-    self->field28 = 0;
-    return self;
-}
-}   // namespace f4m_1402d2fc0
-
-// @f4 0x1402d2ff0
-// BGSInstanceNamingRules::RuleData::RuleData   bgsinstancenamingrules.cpp:211
-namespace f4m_1402d3000 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x20];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned char u30;
-};
-
-void BGSLocalizedString_ctor();
-void BGSKeywordForm_ctor(void*);
-void BGSLocalizedString_LoadChunk(Object*, unsigned __int64);
-
-Object* BGSInstanceNamingRules_RuleData_ctor_2(Object* apThis, unsigned __int64 auiArg1)
-{
-	BGSLocalizedString_ctor();
-	BGSKeywordForm_ctor(&apThis->k8);
-	apThis->u2c = 0x271000ff;
-	apThis->u30 = 0;
-	apThis->u28 = 0;
-	BGSLocalizedString_LoadChunk(apThis, auiArg1);
-	return apThis;
-}
-}   // namespace f4m_1402d3000
 
 // @f4 0x1402d3040
 // BGSInstanceNamingRules::RuleData::RuleData   bgsinstancenamingrules.cpp:228

@@ -32,28 +32,6 @@ void hknpBSMaterialProperties_postFinish(int64_t argument1)
 }
 }   // namespace f4m_141e12540
 
-// @f4 0x141e12560
-// hknpBSMaterial::staticClass   hknpbsmaterialreflection.cpp:62
-namespace f4m_141e12570 {
-extern unsigned char hknpBSMaterialClass_f[];
-
-void* hknpBSMaterial_staticClass()
-{
-    return hknpBSMaterialClass_f;
-}
-}   // namespace f4m_141e12570
-
-// @f4 0x141e12570
-// hknpBSMaterialProperties::staticClass   hknpbsmaterialreflection.cpp:137
-namespace f4m_141e12580 {
-extern unsigned char hknpBSMaterialPropertiesClass_f[];
-
-void* hknpBSMaterialProperties_staticClass()
-{
-    return hknpBSMaterialPropertiesClass_f;
-}
-}   // namespace f4m_141e12580
-
 // @f4 0x141e12580
 // finishLoadedObjecthknpBSMaterial   hknpbsmaterialreflection.cpp:69
 namespace f4m_141e12590 {

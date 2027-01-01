@@ -22,7 +22,6 @@
 "??_7BGShkMatFadeController@f4m_140f9a920@@6B@": "??_7BGShkMatFadeController@@6B@",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BGShkMatFadeController_QAVObjectTarget@f4m_140f9a9b0@@YAPEAXPEAUUnkObject@1@@Z": "?QAVObjectTarget@BGShkMatFadeController@@QEBAPEAVNiAVObject@@XZ",
-"?BGShkMatFadeController_Reset@f4m_140f9a9c0@@YAXPEAUSelf140f9a9c0@1@@Z": "?Reset@BGShkMatFadeController@@QEAAXXZ",
 "?BGShkMatFadeController_scalar_deleting_destructor@f4m_140f9a8b0@@YAPEAUObject@1@PEAU21@I@Z": "??_EBGShkMatFadeController@@UEAAPEAXI@Z",
 "?Create@?$BSTDerivedCreator@VBGShkMatFadeController@f4m_140f9a920@@VBShkNonTransformController@2@@f4m_140f9a920@@UEBAPEAVBShkNonTransformController@2@XZ": "?Create@?$BSTDerivedCreator@VBGShkMatFadeController@@VBShkNonTransformController@@@@UEBAPEAVBShkNonTransformController@@XZ",
 "?DAT_142ce9a18@f4m_140f9a8b0@@3PAPEAXA": "??_7BShkNonTransformController@@6B@",

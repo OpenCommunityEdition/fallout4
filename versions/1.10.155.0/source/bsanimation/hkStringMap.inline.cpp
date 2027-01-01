@@ -3,6 +3,8 @@
 struct __declspec(dllexport) hkStringMapOperations;
 
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/stringmap/hkcachedhashmap.h"
+#include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/stringmap/hkcachedhashmap.h"

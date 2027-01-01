@@ -7,28 +7,6 @@
 #include <intrin.h>
 #include "TESForm.h"
 
-// @f4 0x140ba13a0
-// PlayBinkMenu::~PlayBinkMenu   playbinkmenu.cpp:118
-namespace f4m_140ba13b0 {
-void GameMenuBase_dtor(char*);
-void BSFixedString_dtor(char*);
-extern char DAT_142d23f10[];
-extern char DAT_142d23f28[];
-extern char DAT_142d23fd8[];
-extern char DAT_142d24028[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PlayBinkMenu_dtor(char* arg0)
-{
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0xF8)) = DAT_142d23f28;
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0xE8)) = DAT_142d23fd8;
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0x18)) = DAT_142d24028;
-    BSFixedString_dtor((arg0 + 0xF8));
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = DAT_142d23f10;
-    GameMenuBase_dtor(arg0);
-}
-}   // namespace f4m_140ba13b0
-
 // @f4 0x140ba1770
 // PlayBinkMenu::ShouldHandleEvent   playbinkmenu.cpp:230
 namespace f4m_140ba1780 {
@@ -227,146 +205,6 @@ char* nsPlayBinkMenu_GetInitDataFromMessage(char* arg0)
 }
 }   // namespace f4m_140ba1980
 
-// @f4 0x140ba19a0
-// <lambda_fb5c2ee65ae4318dea14e1753d95db6c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ba19b0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_fb5c2ee6_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140ba19b0
-
-// @f4 0x140ba1a20
-// <lambda_b85ec7461bdaceb3d59fe6abb68d6319>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ba1a30 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_b85ec746_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140ba1a30
-
-// @f4 0x140ba1ab0
-// <lambda_23a33e4c44ec12dccd4f238931483ec4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ba1ac0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_23a33e4c_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140ba1ac0
-
-// @f4 0x140ba1b00
-// <lambda_23a33e4c44ec12dccd4f238931483ec4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ba1b10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_23a33e4c(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140ba1b10
-
-// @f4 0x140ba1b80
-// <lambda_c3dba1ed9ccccd939b96d439b5b77151>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ba1b90 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c3dba1ed_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140ba1b90
-
-// @f4 0x140ba1ba0
-// <lambda_c3dba1ed9ccccd939b96d439b5b77151>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ba1bb0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_c3dba1ed(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140ba1bb0
-
-// @f4 0x140ba2160
-// TMenuFactory<PlayBinkMenu,&g_pPlayBinkMenuNameA>::TMenuFactory<PlayBinkMenu,&g_pPlayBinkMenuNameA>   tmenufactory.h:39
-namespace f4m_140ba2170 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the PlayBinkMenu creator with the UI, creating the UI on first use.  src: STRING "PlayBinkMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "PlayBinkMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140ba2170
-
 // @f4 0x140ba2220
 // nsPlayBinkMenu::InitDataMessage::InitDataMessage   playbinkmenu.cpp:76
 namespace f4m_140ba2230 {
@@ -476,75 +314,6 @@ extern "C" void* nsPlayBinkMenu_InitDataMessage_scalar_deleting_destructor(void*
 }
 }   // namespace f4m_140ba2550
 
-// @f4 0x140ba25b0
-// PlayBinkMenu::`scalar deleting destructor'
-namespace f4m_140ba25c0 {
-// The primary vtable of PlayBinkMenu.  src: RTTI
-extern "C" void* DAT_142d23f28[];
-
-// The BSInputEventUser base vtable.  src: RTTI
-extern "C" void* DAT_142d23fd8[];
-
-// The BinkMovieStoppedPlayingEvent sink vtable.  src: RTTI
-extern "C" void* DAT_142d24028[];
-
-// The base BSTEventSink vtable restored before the base destructor.  src: RTTI
-extern "C" void* DAT_142d23f10[];
-
-// The global allocation manager.  src: reasoned name
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-// Destroys the base PlayBinkMenu part.  src: traced callee
-extern "C" void GameMenuBase_dtor(void* self);
-
-// The engine fixed string, only its destructor is needed.  src: RTTI
-struct BSFixedString {
-    ~BSFixedString();
-};
-
-// The menu being destroyed.  src: RTTI
-struct PlayBinkMenu {
-    void** vtable;          // 0x000
-    uint8_t pad08[0x08];    // 0x008
-    void** inputVtable;     // 0x010
-    uint8_t pad18[0xc8];    // 0x018
-    void** sinkVtable;      // 0x0e0
-    uint8_t padE8[0x10];    // 0x0e8
-    BSFixedString string;   // 0x0f8
-};
-
-// The deleter interface of the global manager.  src: reasoned name
-struct ManagerVtable {
-    uint8_t pad00[0x60];
-    void (*release)(void* manager, void* object);  // 0x60
-};
-
-// The global manager object.  src: reasoned name
-struct Manager {
-    ManagerVtable* vtable;  // 0x00
-};
-
-// Scalar deleting destructor of PlayBinkMenu.  src: RTTI
-PlayBinkMenu* PlayBinkMenu_Destroy(PlayBinkMenu* self, uint32_t flag)
-{
-    self->vtable = DAT_142d23f28;
-    self->inputVtable = DAT_142d23fd8;
-    self->sinkVtable = DAT_142d24028;
-
-    self->string.~BSFixedString();
-
-    self->sinkVtable = DAT_142d23f10;
-    GameMenuBase_dtor(self);
-
-    if ((flag & 1) != 0) {
-        Manager* manager = (Manager*)Scaleform_Memory_pGlobalHeap;
-        manager->vtable->release(manager, self);
-    }
-
-    return self;
-}
-}   // namespace f4m_140ba25c0
-
 // @f4 0x142a89d00
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a89d10 {
@@ -605,34 +374,6 @@ void InitIdentityMatrix_142a89d50()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a89d50
-
-// @f4 0x142a89da0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a89db0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a89db0
-
-// @f4 0x142a89db0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a89dc0 {
-struct GlobalObject;
-
-extern GlobalObject EmptyIdentifierSC_f;
-
-void SubgraphIdentifier_ctor(GlobalObject* object, int value);
-
-// Initializes the global object at startup.
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-    SubgraphIdentifier_ctor(&EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a89dc0
 
 // @f4 0x142a89dc0
 // `dynamic initializer for 'g_PlayBinkMenuFactory''   playbinkmenu.cpp:32
@@ -699,13 +440,3 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bcfa50
-
-// @f4 0x142bcfab0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bcfac0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bcfac0

@@ -2,8 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) MovementAvoidBoxQuery;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bspathfinding/movementavoidboxmanager.h"
 #include "bspathfinding/movementavoidboxmanager.local.h"
 #include "bspathfinding/movementavoidboxquery.h"

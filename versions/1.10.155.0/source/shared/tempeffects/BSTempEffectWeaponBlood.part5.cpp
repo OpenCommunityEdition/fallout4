@@ -397,23 +397,6 @@ void BSTempEffectWeaponBlood_dtor(Object* apArg1)
 }
 }   // namespace f4m_1407393a0
 
-// @f4 0x140739500
-// BSTempEffectWeaponBlood::GetType   bstempeffectweaponblood.cpp:193
-namespace f4m_140739510 {
-// src: RTTI .?AVBSTempEffectWeaponBlood@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BSTempEffectWeaponBlood {
-public:
-    virtual uint32_t BSTempEffectWeaponBlood_GetType();  // vtable slot 47
-};
-
-// Returns the constant 1 for this class.
-uint32_t BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_GetType()
-{
-    return 1;
-}
-}   // namespace f4m_140739510
-
 // @f4 0x140739510
 // RemoveEffectAt   bstempeffectweaponblood.cpp:82
 namespace f4m_140739520 {

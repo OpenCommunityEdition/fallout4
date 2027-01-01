@@ -2,25 +2,39 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESCondition;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "shared/ai/tescondition.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesleveledlist.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/bgsartobject.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
+#include "shared/tesforms/objects/bgsconstructibleobject.local.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
@@ -28,6 +42,8 @@ template unsigned int BSCRC32::CRC<BGSConstructibleObject const *>(BGSConstructi
 template unsigned int BSCRC32::CRC<BGSConstructibleObject const *>(BGSConstructibleObject const *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BGSConstructibleObject const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template unsigned int Find<BSTTuple<TESBoundObject *, unsigned int>, TupleUtils::FirstObjectComparisonFunctor<TESBoundObject *, unsigned int>, BSScrapArrayAllocator, TESBoundObject *>(BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator> const &, TESBoundObject *const &, unsigned int, TupleUtils::FirstObjectComparisonFunctor<TESBoundObject *, unsigned int> const &);
+template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<ComponentFinder>(ComponentFinder &) const;
+template void BGSInventoryList::ForEach<ComponentFinder>(ComponentFinder &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSArtObject *>(BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSConstructibleObject const *const &, BGSArtObject *&) const;
 template bool TESFile::GetChunkDataStruct<BGSConstructibleObject::ConstructibleObjectData>(BGSConstructibleObject::ConstructibleObjectData &);
 template bool TESFile::GetChunkFormID<BGSArtObject>(BGSArtObject *&);

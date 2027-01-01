@@ -3,11 +3,18 @@
 class __declspec(dllexport) hkTaskQueue;
 class __declspec(dllexport) hkTaskScheduler;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/minheap/hkminheap.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/thread/task/hktaskqueue.h"
+#include "havok/common/base/thread/task/hktaskscheduler.h"
+#include "havok/common/base/types/hkbasedefs.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
@@ -25,6 +32,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::construct<hkFreeListArrayElement<hkTaskQueue::GraphInfo>>(hkFreeListArrayElement<hkTaskQueue::GraphInfo> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkTaskQueue::PrioritizedTask>(hkTaskQueue::PrioritizedTask *, int, hkTaskQueue::PrioritizedTask const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkFreeListArrayElement<hkTaskQueue::GraphInfo>>(hkFreeListArrayElement<hkTaskQueue::GraphInfo> *, int, hkTrait::TraitBool<1>);
@@ -114,8 +123,3 @@ template void hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>::setIndex
 template struct Emit<void (hkTaskQueue::PrioritizedTask::*)(unsigned char, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>), &hkTaskQueue::PrioritizedTask::setPriorityAndTaskId>;
 template unsigned char hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::value() const;
 template unsigned short hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::value() const;
-
-#ifdef BETAVERSION
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
-#endif

@@ -6,24 +6,32 @@ class __declspec(dllexport) hkbEventBase;
 class __declspec(dllexport) hkbEventProperty;
 class __declspec(dllexport) hkbStateMachine;
 class __declspec(dllexport) IStateMachineCallbackSingleton;
+class __declspec(dllexport) hkbBehaviorGraph;
+class __declspec(dllexport) hkbStateListener;
 #ifdef BETAVERSION
 class __declspec(dllexport) hkbGeneratorSyncInfo;
 class __declspec(dllexport) hkStringBuf;
-class __declspec(dllexport) hkbBehaviorGraph;
 class __declspec(dllexport) hkbTransitionEffect;
 #endif
 
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
 #include "havok/behavior/behavior/utils/hkbcustomidselector.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hklocalpointermap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/util/hkmemutil.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/behavior/behavior/statemachine/istatemachinecallbacksingleton.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
@@ -32,8 +40,9 @@ class __declspec(dllexport) hkbTransitionEffect;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/container/string/hkstringbuf.h"
-#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h"
 #include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
@@ -46,6 +55,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template int hkPointerMap<hkbStateMachine::TransitionInfo *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkbStateMachine::TransitionInfo *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkbStateMachine::TransitionInfo *, int, hkContainerHeapAllocator>::StoreCast<hkbStateMachine::TransitionInfo *>(hkbStateMachine::TransitionInfo *);
@@ -59,12 +69,14 @@ template void hkArrayUtil::constructWithCopy<hkbStateMachine::StateInfo *>(hkbSt
 template void hkArrayUtil::constructWithCopy<hkbStateMachine::ProspectiveTransitionInfo>(hkbStateMachine::ProspectiveTransitionInfo *, int, hkbStateMachine::ProspectiveTransitionInfo const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkbStateMachine::TransitionInfo>(hkbStateMachine::TransitionInfo *, int, hkbStateMachine::TransitionInfo const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkbEventProperty>(hkbEventProperty *, int, hkbEventProperty const &, hkTrait::TraitBool<0>);
+template void hkbBehaviorGraph::copySyncInfo<1, 1>(hkbGenerator const *, hkbGenerator const *);
 template void hkArrayUtil::destruct<hkbStateMachine::StateInfo *>(hkbStateMachine::StateInfo **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbBindable *>(hkbBindable **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbStateMachine::DelayedTransitionInfo>(hkbStateMachine::DelayedTransitionInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbStateMachine::TransitionInfoReference>(hkbStateMachine::TransitionInfoReference *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbStateMachine::TransitionInfo>(hkbStateMachine::TransitionInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbEventProperty>(hkbEventProperty *, int, hkTrait::TraitBool<0>);
+template hkbNodeInfo const & hkbBehaviorGraph::getNodeInfo<1>(hkbNode const *) const;
 template hkbStateMachine::ProspectiveTransitionInfo const * hkAddByteOffsetConst<hkbStateMachine::ProspectiveTransitionInfo>(hkbStateMachine::ProspectiveTransitionInfo const *, __int64);
 template hkbStateMachine::TransitionInfo const * hkAddByteOffsetConst<hkbStateMachine::TransitionInfo>(hkbStateMachine::TransitionInfo const *, __int64);
 template hkbEventProperty const * hkAddByteOffsetConst<hkbEventProperty>(hkbEventProperty const *, __int64);
@@ -168,6 +180,7 @@ template void hkArrayBase<hkbStateMachine::DelayedTransitionInfo>::clear();
 template void hkArrayBase<hkbStateMachine::TransitionInfoReference>::clear();
 template void hkArrayBase<hkbStateMachine::TransitionInfo>::clear();
 template void hkArrayBase<hkbEventProperty>::clear();
+template struct Emit<void (hkbStateMachine::ProspectiveTransitionInfo::*)(), &hkbStateMachine::ProspectiveTransitionInfo::clear>;
 template struct Emit<void (hkbStateMachine::TransitionInfoReference::*)(), &hkbStateMachine::TransitionInfoReference::clear>;
 template void hkArray<hkbStateMachine::StateInfo *, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkbBindable *, hkContainerHeapAllocator>::clearAndDeallocate();

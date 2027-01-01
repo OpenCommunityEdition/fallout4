@@ -8,44 +8,6 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1417696c0
-// hkBlockStreamCommandWriter::hkBlockStreamCommandWriter   hkcommandstream.cpp:16
-namespace f4m_1417696d0 {
-// src: PC_PDB_2019 0x1417696d0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkSecondaryCommandDispatcher
-{
-public:
-    hkSecondaryCommandDispatcher() : unk08((uint32_t)0xffff0001) {}
-    virtual ~hkSecondaryCommandDispatcher();
-
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
-
-struct hkBlockStream_hkCommand_Writer
-{
-    hkBlockStream_hkCommand_Writer() : unk00(0) {}
-
-    uint64_t unk00;   // 00
-    uint8_t pad08[0x20];
-};
-
-class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher
-{
-public:
-    hkBlockStreamCommandWriter();
-
-    hkBlockStream_hkCommand_Writer m_writer;   // 10 hkBlockStream<hkCommand>::Writer
-};
-
-hkBlockStreamCommandWriter::hkBlockStreamCommandWriter()
-    : m_writer()
-{
-}
-}   // namespace f4m_1417696d0
-
 // @f4 0x1417696f0
 // hkBlockStreamCommandWriter::exec   hkcommandstream.cpp:35
 namespace f4m_141769700 {
@@ -251,65 +213,6 @@ void SetHavokReference_141769950(hkRefPtr_141769950* references, int index, hkRe
 }
 }   // namespace f4m_141769950
 
-// @f4 0x1417699e0
-// hkPrimaryCommandDispatcher::exec   hkcommandstream.cpp:80
-namespace f4m_1417699f0 {
-// src: reasoned; a message whose byte at +3 selects the handler
-struct Message_1417699f0 {
-    unsigned char unk00[3];
-    unsigned char kind;  // 03
-};
-
-class Handler_1417699f0 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04(const Message_1417699f0* message);
-};
-
-struct Dispatcher_1417699f0 {
-    Handler_1417699f0* handlers[1];
-};
-
-// src: reasoned; passes the message to slot 4 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher_exec(const Dispatcher_1417699f0* dispatcher, const Message_1417699f0* message)
-{
-    return dispatcher->handlers[message->kind]->Slot04(message);
-}
-}   // namespace f4m_1417699f0
-
-// @f4 0x141769a00
-// hkPrimaryCommandDispatcher::print   hkcommandstream.cpp:86
-namespace f4m_141769a10 {
-// src: reasoned; a message whose byte at +3 selects the handler
-struct Message_141769a10 {
-    unsigned char unk00[3];
-    unsigned char kind;  // 03
-};
-
-class Handler_141769a10 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04(const Message_141769a10* message);
-    virtual void* Slot05(const Message_141769a10* message);
-};
-
-struct Dispatcher_141769a10 {
-    Handler_141769a10* handlers[1];
-};
-
-// src: reasoned; passes the message to slot 5 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher_print(const Dispatcher_141769a10* dispatcher, const Message_141769a10* message)
-{
-    return dispatcher->handlers[message->kind]->Slot05(message);
-}
-}   // namespace f4m_141769a10
-
 // @f4 0x141769a10
 // ErrorCommandDispatcher::ErrorCommandDispatcher
 namespace f4m_141769a20 {
@@ -327,20 +230,6 @@ Object* ErrorCommandDispatcher_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141769a20
-
-// @f4 0x141769a30
-// hkBlockStream<hkCommand>::Writer::Writer
-namespace f4m_141769a40 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* hkBlockStream_Writer_ctor(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_141769a40
 
 // @f4 0x141769a40
 // ErrorCommandDispatcher::~ErrorCommandDispatcher
@@ -380,26 +269,6 @@ void* DeleteErrorCommandDispatcher(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_141769af0
-
-// @f4 0x141769ba0
-// ErrorCommandDispatcher::exec   hkcommandstream.cpp:48
-namespace f4m_141769bb0 {
-class ErrorCommandDispatcher;
-
-void ErrorCommandDispatcher_exec(ErrorCommandDispatcher*)
-{
-}
-}   // namespace f4m_141769bb0
-
-// @f4 0x141769bb0
-// ErrorCommandDispatcher::print   hkcommandstream.cpp:52
-namespace f4m_141769bc0 {
-class ErrorCommandDispatcher;
-
-void ErrorCommandDispatcher_print(ErrorCommandDispatcher*)
-{
-}
-}   // namespace f4m_141769bc0
 
 // @f4 0x142ae1a30
 // `dynamic initializer for 'g_errorDispatcher''   hkcommandstream.cpp:55

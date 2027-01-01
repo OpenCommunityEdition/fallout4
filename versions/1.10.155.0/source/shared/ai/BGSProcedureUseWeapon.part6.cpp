@@ -12,23 +12,6 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 
-// @f4 0x14070edc0
-// BGSProcedureUseWeapon::GetNumParamsExpected   bgsprocedureuseweapon.cpp:215
-namespace f4m_14070edd0 {
-// src: RTTI .?AVBGSProcedureUseWeapon@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureUseWeapon {
-public:
-    virtual uint32_t BGSProcedureUseWeapon_GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 20 for this class.
-uint32_t BGSProcedureUseWeapon::BGSProcedureUseWeapon_GetNumParamsExpected()
-{
-    return 20;
-}
-}   // namespace f4m_14070edd0
-
 // @f4 0x14070f100
 // BGSProcedureUseWeapon::InitActorLocation   bgsprocedureuseweapon.cpp:388
 namespace f4m_14070f110 {
@@ -835,29 +818,6 @@ BGSProcedureUseWeaponExecState::BGSProcedureUseWeaponExecState() throw() : ptr10
     TESObjectWEAP_RegisterWeaponFiredEvent(static_cast<BSTEventSink<WeaponFiredEvent>*>(this));
 }
 }   // namespace f4m_1407115c0
-
-// @f4 0x140711620
-// BGSProcedureUseWeaponExecState::~BGSProcedureUseWeaponExecState   bgsprocedureuseweapon.cpp:1422
-namespace f4m_140711630 {
-uint64_t BGSProcedureUseWeaponExecState_RecycleChildren();
-uint64_t TESObjectWEAP_UnregisterWeaponFiredEvent(uint64_t);
-
-extern unsigned char DAT_142cfa968[];
-extern unsigned char DAT_142cfa9b8[];
-extern unsigned char DAT_142cfa948[];
-extern unsigned char DAT_142c49808[];
-
-uint64_t BGSProcedureUseWeaponExecState_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cfa968);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142cfa9b8);
-    BGSProcedureUseWeaponExecState_RecycleChildren();
-    TESObjectWEAP_UnregisterWeaponFiredEvent(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142cfa948);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c49808);
-    return reinterpret_cast<uintptr_t>(DAT_142c49808);
-}
-}   // namespace f4m_140711630
 
 // @f4 0x140711680
 // BGSProcedureUseWeaponExecState::ProcessEvent   bgsprocedureuseweapon.cpp:1433
@@ -1922,56 +1882,6 @@ void DestroyNamedEntry_1407126f0() {
 }
 }   // namespace f4m_1407126f0
 
-// @f4 0x1407127a0
-// <lambda_56e7361f839c83a13c8e66b6e894baa7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407127b0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_56e7361f_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407127b0
-
-// @f4 0x1407128d0
-// <lambda_b9c0aa90a26542307a47a42feb98cb98>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407128e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_b9c0aa90_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407128e0
-
-// @f4 0x1407128f0
-// <lambda_b9c0aa90a26542307a47a42feb98cb98>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140712900 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_b9c0aa90(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140712900
-
 // @f4 0x140712d60
 // Find<InteractionUtils::InteractionCombatData,<lambda_462fdddb444bead400786d1fb7711db2>,BSScrapArrayAllocator,BSFixedString>   bstarrayalg.h:197
 namespace f4m_140712d70 {
@@ -2489,48 +2399,6 @@ void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_
 }
 }   // namespace f4m_1407137c0
 
-// @f4 0x140713970
-// BGSProcedureUseWeaponExecState::`scalar deleting destructor'
-namespace f4m_140713980 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c49808[];
-extern unsigned char DAT_142cfa948[];
-extern unsigned char DAT_142cfa968[];
-extern unsigned char DAT_142cfa9b8[];
-extern unsigned char DAT_1438cc980[];
-void* TESObjectWEAP_UnregisterWeaponFiredEvent(void*);
-void* BGSProcedureUseWeaponExecState_RecycleChildren(Object*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSProcedureUseWeaponExecState_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142cfa968;
-    apArg1->m8 = DAT_142cfa9b8;
-    BGSProcedureUseWeaponExecState_RecycleChildren(apArg1, apArg2);
-    TESObjectWEAP_UnregisterWeaponFiredEvent(&apArg1->m8);
-    apArg1->m8 = DAT_142cfa948;
-    apArg1->m0 = DAT_142c49808;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140713980
-
 // @f4 0x140713be0
 // AIProcess::GetEquippedWeapon   aiprocess.h:1386
 namespace f4m_140713bf0 {
@@ -2675,27 +2543,6 @@ bool AIProcess::GetEquippedWeapon(BGSEquipIndex aEquipIndex, EquippedWeapon& arW
 }
 }   // namespace f4m_140713bf0
 
-// @f4 0x142a61210
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a61220 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a61220
-
 // @f4 0x142a61240
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
 namespace f4m_142a61250 {
@@ -2707,19 +2554,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a61250
-
-// @f4 0x142a61280
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a61290 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a61290
 
 // @f4 0x142a612b0
 // `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
@@ -2907,67 +2741,6 @@ int init_TypeName_11()
     return atexit_f(destroy_TypeName_11);
 }
 }   // namespace f4m_142a61440
-
-// @f4 0x142a614e0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a614f0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a614f0
-
-// @f4 0x142a61500
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a61510 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a61510
-
-// @f4 0x142a61520
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a61530 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a61530
-
-// @f4 0x142a61540
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a61550 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a61550
-
-// @f4 0x142a61560
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a61570 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a61570
 
 // @f4 0x142a61580
 // `dynamic initializer for 'kProcedureUseWeaponParamTypes''   bgsprocedureuseweapon.cpp:103
@@ -3201,80 +2974,6 @@ void init_kProcedureUseWeaponParamTypes()
     kProcedureUseWeaponParamTypes_f[19].unk10 = false;
 }
 }   // namespace f4m_142a61590
-
-// @f4 0x142a61b40
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a61b50 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a05a74;
-extern float DAT_145a05a78;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a05a74 = fBS2HkScaleSC_f;
-    DAT_145a05a78 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a61b50
-
-// @f4 0x142a61b70
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a61b80 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a05a64;
-extern float DAT_145a05a68;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a05a64 = fHk2BSScaleSC;
-    DAT_145a05a68 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a61b80
-
-// @f4 0x142bbc200
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bbc210 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bbc210() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bbc210
-
-// @f4 0x142bbc290
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bbc2a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bbc2a0
 
 // @f4 0x142bbc2b0
 // `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName''

@@ -6,38 +6,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bc4490
-// NiIntegersExtraData::CopyMembers   niintegersextradata.cpp:90
-namespace f4m_141bc44a0 {
-void* NiMalloc_f(size_t size);
-
-struct IndexedData {
-    void NiIntegersExtraData_CopyMembers(IndexedData* copy);
-
-    uint8_t unk00[0x18];
-    uint32_t count;
-    uint32_t unk1c;
-    uint32_t* indices;
-};
-
-void NiExtraData_CopyMembers(IndexedData* data, IndexedData* copy);
-
-// Copies the base part, then duplicates the index array into copy.
-void IndexedData::NiIntegersExtraData_CopyMembers(IndexedData* copy) {
-    NiExtraData_CopyMembers(this, copy);
-    if (indices && count) {
-        copy->count = count;
-        copy->indices = static_cast<uint32_t*>(NiMalloc_f(static_cast<size_t>(count) * sizeof(uint32_t)));
-        for (uint32_t i = 0; i < count; ++i) {
-            copy->indices[i] = indices[i];
-        }
-    } else {
-        copy->indices = 0;
-        copy->count = 0;
-    }
-}
-}   // namespace f4m_141bc44a0
-
 // @f4 0x141bc4520
 // NiIntegersExtraData::LoadBinary   niintegersextradata.cpp:120
 namespace f4m_141bc4530 {
@@ -310,12 +278,6 @@ NiIntegersExtraData* NiIntegersExtraData_CreateObject()
     return nullptr;
 }
 }   // namespace f4m_141bc46d0
-
-// @f4 0x141bc4930
-// NiIntegersExtraData::NiIntegersExtraData   niintegersextradata.inl:18
-namespace f4m_141bc4940 {
-extern void* DAT_142e17dd8[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiIntegersExtraData_ctor_2();};Object* Object::NiIntegersExtraData_ctor_2(){NiExtraData_ctor();vtable=DAT_142e17dd8;data=0;count=0;return this;}
-}   // namespace f4m_141bc4940
 
 // @f4 0x142aef5e0
 // `dynamic initializer for 'NiIntegersExtraData::ms_RTTI''   niintegersextradata.cpp:19

@@ -3,6 +3,8 @@
 class __declspec(dllexport) hknpBuildConstraintJacobiansTask;
 class __declspec(dllexport) hknpPrepareConstraintsTask;
 
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpconstraintsetuptask.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
 #include "havok/source/common/base/container/array/hkarray.h"

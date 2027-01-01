@@ -1,15 +1,13 @@
 #include "gamebryo/corelibs/nimain/niobjectgroup.h"
-
-void * _NiMalloc(unsigned __int64 stSizeInBytes);
-void _NiFree(void * pvMem);
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 NiObjectGroup::NiObjectGroup(unsigned int uiBytes) {
     m_uiSize = uiBytes;
-    if (uiBytes != 0)
+    if (uiBytes)
         m_pvBuffer = _NiMalloc(uiBytes);
     else
         m_pvBuffer = 0;
-    void * data = m_pvBuffer;
+    void *data = m_pvBuffer;
     m_uiRefCount = 0;
     m_pvFree = data;
 }

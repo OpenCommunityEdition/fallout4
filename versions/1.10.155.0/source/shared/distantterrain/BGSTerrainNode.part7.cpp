@@ -693,95 +693,6 @@ BGSDistantTreeBlock* BGSTerrainNode::GetTreeBlockForPoint(const NiPoint3& aPoint
 }
 }   // namespace f4m_1407c61e0
 
-// @f4 0x1407c62b0
-// BGSTerrainNode::GetNodeForPoint   bgsterrainnode.cpp:963
-namespace f4m_1407c62c0 {
-struct Point2
-{
-    float x;
-    float y;
-};
-
-struct TerrainNode;
-bool BGSTerrainNode_GetPointIsInNode(const TerrainNode* node, const Point2& point);
-
-struct TerrainNode
-{
-    uint8_t nodeData[0x30];
-    TerrainNode* children;
-    TerrainNode* parent;
-    uint32_t packedSize;
-    uint32_t nodeFlags;
-    int16_t originX;
-    int16_t originY;
-
-    TerrainNode* Child(uint32_t index)
-    {
-        return children ? children + index : 0;
-    }
-
-    TerrainNode* BGSTerrainNode_GetNodeForPoint(const Point2& point, uint32_t size);
-};
-
-TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& point, uint32_t size)
-{
-    TerrainNode* found = 0;
-    if (BGSTerrainNode_GetPointIsInNode(this, point))
-    {
-        if (size == ((packedSize >> 21) & 0x3fc))
-            return this;
-
-        if (children)
-        {
-            for (int32_t index = 0; index < 4; ++index)
-            {
-                found = Child(index)->BGSTerrainNode_GetNodeForPoint(point, size);
-                if (found)
-                    break;
-            }
-        }
-    }
-    return found;
-}
-}   // namespace f4m_1407c62c0
-
-// @f4 0x1407c6850
-// BGSTerrainNode::DistToSquareSq   bgsterrainnode.cpp:863
-namespace f4m_1407c6860 {
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
-float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPoint2 const& aPt)
-{
-    NiPoint2 corner = aCenter;
-    float halfWidth = afWidth * 0.5f;
-    corner.x -= halfWidth;
-    corner.y -= halfWidth;
-
-    float dx = 0.0f;
-    if (aPt.x > corner.x) {
-        corner.x += afWidth;
-        if (aPt.x > corner.x)
-            dx = aPt.x - corner.x;
-    } else {
-        dx = corner.x - aPt.x;
-    }
-
-    float dy = 0.0f;
-    if (aPt.y > corner.y) {
-        corner.y += afWidth;
-        if (aPt.y > corner.y)
-            dy = aPt.y - corner.y;
-    } else {
-        dy = corner.y - aPt.y;
-    }
-
-    return dy * dy + dx * dx;
-}
-}   // namespace f4m_1407c6860
-
 // @f4 0x1407c68f0
 // BGSTerrainNode::SetMapMode   bgsterrainnode.cpp:1507
 namespace f4m_1407c6900 {
@@ -1574,55 +1485,6 @@ bool BGSTerrainNode::CheckNodeIntersectsViewFrustum2D()
 }
 }   // namespace f4m_1407c6f30
 
-// @f4 0x1407c7060
-// BGSTerrainNode::RefreshSettings   bgsterrainnode.cpp:1697
-namespace f4m_1407c7070 {
-extern "C" float DAT_1437498b8;
-extern "C" float DAT_1437498d0;
-extern "C" float DAT_1437498e8;
-extern "C" float DAT_143749900;
-extern "C" float DAT_143749918;
-extern "C" float DAT_1437498a0;
-extern "C" uint32_t DAT_143749978;
-extern "C" uint32_t DAT_143749990;
-extern "C" uint32_t DAT_1436d9b50;
-
-extern "C" float BGSTerrainNode_Settings;
-extern "C" float DAT_145a54554;
-extern "C" float DAT_145a54558;
-extern "C" float DAT_145a5455c;
-extern "C" float DAT_145a54560;
-extern "C" float DAT_145a54564;
-extern "C" uint32_t DAT_145a54568;
-extern "C" uint32_t DAT_145a5456c;
-extern "C" uint32_t DAT_145a54570;
-
-// Fills the derived float table from the source values, squaring five of
-// them and copying the remaining settings.  src: reasoned name
-void InitGlobals()
-{
-    float a = DAT_1437498b8;
-    float b = DAT_1437498d0;
-    float c = DAT_1437498e8;
-
-    DAT_145a54568 = DAT_143749978;
-    DAT_145a5456c = DAT_143749990;
-
-    BGSTerrainNode_Settings = a * a;
-    DAT_145a54554 = b * b;
-    DAT_145a54570 = DAT_1436d9b50;
-    DAT_145a54558 = c * c;
-
-    float d = DAT_143749900;
-    DAT_145a5455c = d * d;
-
-    float e = DAT_143749918;
-    DAT_145a54560 = e * e;
-
-    DAT_145a54564 = DAT_1437498a0;
-}
-}   // namespace f4m_1407c7070
-
 // @f4 0x1407c7100
 // BGSTerrainNode::CreateChildren   bgsterrainnode.cpp:1716
 namespace f4m_1407c7110 {
@@ -1786,37 +1648,6 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& viewPosition)
     return (distanceSq * distantLODMult > rangeSq) ? 1 : 0;
 }
 }   // namespace f4m_1407c72f0
-
-// @f4 0x1407c73e0
-// BGSTerrainNode::ShouldLoadBlock   bgsterrainnode.cpp:842
-namespace f4m_1407c73f0 {
-extern float DAT_145a5455c;
-float BGSTerrainNode_GetRangeSq(void* a);
-
-bool BGSTerrainNode_ShouldLoadBlock(void* a)
-{
-    return DAT_145a5455c > BGSTerrainNode_GetRangeSq(a);
-}
-}   // namespace f4m_1407c73f0
-
-// @f4 0x1407c7410
-// BGSTerrainNode::ShouldLoadTrees   bgsterrainnode.cpp:848
-namespace f4m_1407c7420 {
-extern float DAT_145a54560;  // threshold
-
-struct ThresholdSubject
-{
-	float BGSTerrainNode_GetRangeSq();  // current value
-
-	bool BGSTerrainNode_ShouldLoadTrees();
-};
-
-// src: reasoned - true while the subject's value is below the threshold.
-bool ThresholdSubject::BGSTerrainNode_ShouldLoadTrees()
-{
-	return BGSTerrainNode_GetRangeSq() < DAT_145a54560;
-}
-}   // namespace f4m_1407c7420
 
 // @f4 0x1407c7440
 // BGSTerrainNode::CheckNodeVisible   bgsterrainnode.cpp:1380
@@ -2221,17 +2052,6 @@ void ObjectListOwner::BGSTerrainManager_AddUpdateNode(ListedObject* object)
     objects.PushBack(object);
 }
 }   // namespace f4m_1407c7f50
-
-// @f4 0x1407c8030
-// BGSTerrainNode::GetInRangeSq   bgsterrainnode.cpp:741
-namespace f4m_1407c8040 {
-float BGSTerrainNode_GetRangeSq(void* a, void* b);
-
-bool BGSTerrainNode_GetInRangeSq(void* a, void* b, float limit)
-{
-    return limit > BGSTerrainNode_GetRangeSq(a, b);
-}
-}   // namespace f4m_1407c8040
 
 // @f4 0x1407c8080
 // BGSTerrainNode::GetRangeSq   bgsterrainnode.cpp:749

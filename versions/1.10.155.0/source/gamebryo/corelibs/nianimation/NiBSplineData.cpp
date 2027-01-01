@@ -1,12 +1,28 @@
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nibsplinedata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 NiBSplineData::NiBSplineData() {
     m_pafControlPoints = 0;
     m_pasCompactControlPoints = 0;
     m_uiControlPointCount = 0;
     m_uiCompactControlPointCount = 0;
+}
+
+NiBSplineData::~NiBSplineData() {
+    _NiFree(m_pafControlPoints);
+    _NiFree(m_pasCompactControlPoints);
+}
+
+const float *NiBSplineData::GetControlPoint(unsigned int kHandle, unsigned int uiIndex, unsigned int uiDimension) const {
+    return &m_pafControlPoints[static_cast<unsigned __int64>(uiIndex * uiDimension) + kHandle];
+}
+
+const short *NiBSplineData::GetCompactControlPoint(unsigned int kHandle, unsigned int uiIndex, unsigned int uiDimension) const {
+    return &m_pasCompactControlPoints[static_cast<unsigned __int64>(uiIndex * uiDimension) + kHandle];
 }
 
 namespace CreateNS_NiBSplineData {

@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_Stream.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { struct __declspec(dllexport) StreamContext; } }
+
 #include "scaleform/gfx/gfx_log.h"
 #include "scaleform/gfx/gfx_stream.h"
+#include "scaleform/gfx/gfx_streamcontext.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_file.h"

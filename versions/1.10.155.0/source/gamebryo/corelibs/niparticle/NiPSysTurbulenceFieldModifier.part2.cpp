@@ -5,31 +5,6 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141c7ae10
-// NiPSysTurbulenceFieldModifier::CopyMembers   nipsysturbulencefieldmodifier.cpp:201
-namespace f4m_141c7ae20 {
-extern "C" void NiPSysFieldModifier_CopyMembers(void* self);
-
-struct Cls_141c7ae20 {
-    uint8_t unk00[0x50];
-    float f50;
-    float f54;
-};
-
-extern "C" void NiPSysTurbulenceFieldModifier_CopyMembers(Cls_141c7ae20* self, Cls_141c7ae20* dst)
-{
-    NiPSysFieldModifier_CopyMembers(self);
-    float v = self->f50;
-    if (v < 0.0001f) {
-        dst->f50 = v;
-        dst->f54 = 10000.0f;
-        return;
-    }
-    dst->f50 = v;
-    dst->f54 = 1.0f / v;
-}
-}   // namespace f4m_141c7ae20
-
 // @f4 0x141c7b110
 // NiPSysTurbulenceFieldModifier::Update   nipsysturbulencefieldmodifier.cpp:63
 namespace f4m_141c7b120 {
@@ -226,44 +201,3 @@ bool NiPSysTurbulenceFieldModifier::Update(float fTime, NiPSysData* pkData, NiPo
     return true;
 }
 }   // namespace f4m_141c7b120
-
-// @f4 0x142af3e20
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142af3e30 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_ADDITIVE_CONSTANT_f;
-
-void init_ISQRT_ADDITIVE_CONSTANT()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142d055b4;
-    
-    float sqrt_val = std::sqrt(val1);
-    float result = val2 / sqrt_val;
-
-    ISQRT_ADDITIVE_CONSTANT_f = result;
-}
-}   // namespace f4m_142af3e30
-
-// @f4 0x142af3e40
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142af3e50 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142c5d278;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_FACTOR_f;
-
-void init_ISQRT_FACTOR()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142c5d278;
-    float val3 = DAT_142d055b4;
-
-    float sqrt_val = std::sqrt(val1);
-    float product = sqrt_val * val1;
-    float result = (val2 / product) * val3;
-
-    ISQRT_FACTOR_f = result;
-}
-}   // namespace f4m_142af3e50

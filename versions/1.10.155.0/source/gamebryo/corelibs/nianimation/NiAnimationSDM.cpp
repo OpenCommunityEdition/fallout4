@@ -4,6 +4,6 @@
 extern int siCounter;
 
 NiAnimationSDM::NiAnimationSDM() {
-    if (siCounter++ == 0)
+    if (!siCounter++)
         NiStaticDataManager::AddLibrary(Init, Shutdown);
 }

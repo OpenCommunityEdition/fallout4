@@ -1,10 +1,20 @@
+#include <intrin.h>
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 NiCollisionObject::NiCollisionObject() {
     m_pkSceneObject = 0;
+}
+
+NiCollisionObject::~NiCollisionObject() {
+}
+
+void NiCollisionObject::CopyMembers(NiCollisionObject *pDest, NiCloningProcess &kCloning) {
+    NiObject::CopyMembers(pDest, kCloning);
 }
 
 void NiCollisionObject::LoadBinary(NiStream &kStream) {
@@ -33,7 +43,7 @@ void NiCollisionObject::SaveBinary(NiStream &kStream) {
 bool NiCollisionObject::IsEqual(NiObject *pkObject) {
     if (!NiObject::IsEqual(pkObject))
         return false;
-    if ((m_pkSceneObject && !pkObject) || (!m_pkSceneObject &&pkObject))
+    if ((m_pkSceneObject && !pkObject) || (!m_pkSceneObject && pkObject))
         return false;
     return true;
 }

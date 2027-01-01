@@ -722,123 +722,6 @@ bool BGSMultiTechniqueAttach::Detach(const BSAttachTechniques::AttachTechniqueIn
 }
 }   // namespace f4m_140172270
 
-// @f4 0x140172540
-// <lambda_216db81f82f36cad4cb9d1061960c943>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140172550 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_216db81f_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140172550
-
-// @f4 0x1401725c0
-// <lambda_08eebf0ad63513cc9c2e7bd4b2b570fe>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401725d0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_08eebf0a_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401725d0
-
-// @f4 0x140172650
-// <lambda_337daa4602a554b46d7caa0a5b723e78>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140172660 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_337daa46_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140172660
-
-// @f4 0x1401726a0
-// <lambda_337daa4602a554b46d7caa0a5b723e78>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401726b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_337daa46(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401726b0
-
-// @f4 0x140172720
-// <lambda_e5f51dd177207b3286d6514c857eec1b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140172730 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_e5f51dd1_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140172730
-
-// @f4 0x140172740
-// <lambda_e5f51dd177207b3286d6514c857eec1b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140172750 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e5f51dd1(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140172750
-
 // @f4 0x140172a50
 // BGSKeywordForm::ForEachKeyword<BGSAttachTechniquesUtil::AttachTechniqueKeywordFinder>   bgskeywordform.h:64
 namespace f4m_140172a60 {
@@ -932,98 +815,6 @@ int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* v
     return result;
 }
 }   // namespace f4m_140173200
-
-// @f4 0x1401732c0
-// BSVisit::TraverseScenegraphAVObjects<BGSParticleArrayAttach::AttachNodeVisitor>   bsnodevisitation.h:394
-namespace f4m_1401732d0 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int BGSParticleArrayAttach_AttachNodeVisitor_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_3(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = BGSParticleArrayAttach_AttachNodeVisitor_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects_3(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1401732d0
-
-// @f4 0x140173390
-// BSVisit::TraverseScenegraphAVObjects<BGSParticleArrayAttach::EmitterVisitor>   bsnodevisitation.h:394
-namespace f4m_1401733a0 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int BGSParticleArrayAttach_EmitterVisitor_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_2(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = BGSParticleArrayAttach_EmitterVisitor_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects_2(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1401733a0
 
 // @f4 0x140173750
 // BGSAttachTechniquesUtil::AttachTechniqueKeywordFinder::AttachTechniqueKeywordFinder   bgsattachtechniques.cpp:110
@@ -2783,18 +2574,6 @@ int BGSAttachTechniquesUtil_init_AttachPrefix()
 }
 }   // namespace f4m_1429ad490
 
-// @f4 0x1429ad500
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429ad510 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429ad510
-
 // @f4 0x1429ad510
 // BGSAttachTechniquesUtil::`dynamic initializer for 'attachTag''   bgsattachtechniques.cpp:51
 namespace f4m_1429ad520 {
@@ -2812,55 +2591,6 @@ int BGSAttachTechniquesUtil_init_attachTag()
 }
 }   // namespace f4m_1429ad520
 
-// @f4 0x1429ad540
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429ad550 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429ad550
-
-// @f4 0x1429ad560
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429ad570 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429ad570
-
-// @f4 0x1429ad580
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429ad590 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429ad590
-
-// @f4 0x1429ad5a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429ad5b0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429ad5b0
-
 // @f4 0x1429ad5c0
 // `dynamic initializer for 'kBGSMultiTechniqueAttachTag''   bgsattachtechniques.cpp:942
 namespace f4m_1429ad5d0 {
@@ -2877,42 +2607,6 @@ int init_kBGSMultiTechniqueAttachTag()
     return atexit_f(destroy_kBGSMultiTechniqueAttachTag);
 }
 }   // namespace f4m_1429ad5d0
-
-// @f4 0x1429ad5f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429ad600 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458d44e4;
-extern "C" float DAT_1458d44e8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458d44e4 = v;
-    DAT_1458d44e8 = v;
-}
-}   // namespace f4m_1429ad600
-
-// @f4 0x1429ad620
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429ad630 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458d44d4;
-extern "C" float DAT_1458d44d8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458d44d4 = v;
-    DAT_1458d44d8 = v;
-}
-}   // namespace f4m_1429ad630
 
 // @f4 0x142b586d0
 // `dynamic atexit destructor for 'BGSParticleArrayAttach::ExcludeListA''

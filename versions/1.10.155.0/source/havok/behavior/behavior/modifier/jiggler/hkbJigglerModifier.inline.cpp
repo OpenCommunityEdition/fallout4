@@ -3,7 +3,9 @@
 class __declspec(dllexport) hkbJigglerGroup;
 class __declspec(dllexport) hkbJigglerModifier;
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/modifier/jiggler/hkbjigglergroup.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
@@ -13,10 +15,9 @@ class __declspec(dllexport) hkbJigglerModifier;
 #include "havok/source/behavior/behavior/modifier/jiggler/hkbjigglermodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::constructWithCopy<hkbJigglerGroup *>(hkbJigglerGroup **, int, hkbJigglerGroup *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbJigglerGroup *>(hkbJigglerGroup **, int, hkTrait::TraitBool<1>);
 template hkArray<hkbJigglerGroup *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
@@ -38,8 +39,3 @@ template int hkArrayBase<hkbJigglerGroup *>::getCapacity() const;
 template int hkArrayBase<hkbJigglerGroup *>::getSize() const;
 template void hkArray<hkbJigglerGroup *, hkContainerHeapAllocator>::pushBack(hkbJigglerGroup *const &);
 template void hkArray<hkQsTransformf, hkContainerHeapAllocator>::pushBack(hkQsTransformf const &);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

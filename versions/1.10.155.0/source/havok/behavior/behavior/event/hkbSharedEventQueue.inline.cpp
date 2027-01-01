@@ -2,8 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/behavior/behavior/event/hkbeventqueue.h"
 #include "havok/behavior/behavior/event/hkbsharedeventqueue.h"
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"

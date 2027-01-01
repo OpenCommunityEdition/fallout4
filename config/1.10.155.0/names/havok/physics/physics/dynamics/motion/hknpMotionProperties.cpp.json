@@ -6,7 +6,6 @@
 },
 "3": {
 "??$min2@EE@hkMath@f4m_1417bf560@@YAEEE@Z": "hkMath::min2<unsigned char,unsigned char>",
-"?hknpMotionProperties_ctor@f4m_1417bf060@@YAPEAXPEAX@Z": "??0hknpMotionProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?mergeWith@hknpMotionProperties@f4m_1417bf3e0@@QEAAXAEBV12@@Z": "?mergeWith@hknpMotionProperties@@QEAAXAEBV1@@Z",
 "?setAdvancedDeactivationParameters@hknpMotionProperties@f4m_1417bf360@@QEAAXMMMEM@Z": "?setAdvancedDeactivationParameters@hknpMotionProperties@@QEAAXMMMEM@Z",
 "?setDeactivationParameters@hknpMotionProperties@f4m_1417bf070@@QEAAXMMW4DeactivationStrategy@12@@Z": "?setDeactivationParameters@hknpMotionProperties@@QEAAXMMW4DeactivationStrategy@1@@Z",

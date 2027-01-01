@@ -2,14 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSOffsetAnimationGenerator;
 
-#include "havok/source/behavior/custom/generator/bsoffsetanimation/bsoffsetanimationgenerator.h"
-#ifdef BETAVERSION
 #include <xmmintrin.h>
-#endif
+#include "havok/source/behavior/custom/generator/bsoffsetanimation/bsoffsetanimationgenerator.h"
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 float (*phkMath_fabs)(const float) = &hkMath::fabs;
 __m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
-#endif

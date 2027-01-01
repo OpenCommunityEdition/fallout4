@@ -4,64 +4,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c4fee0
-// NiStepBoolKey::RegisterLoader   nistepboolkey.cpp:23
-namespace f4m_141c4fef0 {
-extern void (*DAT_145c0ab78)();
-extern void* DAT_145c0ac98;
-extern void (*DAT_145c0adb8)();
-extern void* DAT_145c0aed8;
-extern void* DAT_145c0aff8;
-extern void (*DAT_145c0b118)();
-extern void (*DAT_145c0b238)();
-extern void (*DAT_145c0b358)();
-extern void (*DAT_145c0b478)();
-extern void (*DAT_145c0b598)();
-extern void (*DAT_145c0b6b8)();
-extern void (*DAT_145c0b7d8)();
-extern uint8_t DAT_145c0b803;
-extern bool bRegistered;
-
-void NiStepBoolKey_CreateFromStream();
-void NiStepBoolKey_SaveToStream();
-void NiStepBoolKey_Copy();
-void NiStepBoolKey_CreateArray();
-void NiStepBoolKey_DeleteArray();
-void NiStepBoolKey_Insert();
-void NiStepBoolKey_Interpolate();
-void NiStepBoolKey_Equal();
-void NiStepBoolKey_FillDerivedVals();
-
-uint32_t NiStepBoolKey_RegisterLoader()
-{
-    if (bRegistered) {
-        return 0;
-    }
-    bRegistered = true;
-    DAT_145c0ab78 = NiStepBoolKey_CreateFromStream;
-    DAT_145c0b803 = 8;
-    DAT_145c0b6b8 = NiStepBoolKey_SaveToStream;
-    DAT_145c0ac98 = 0;
-    DAT_145c0b238 = NiStepBoolKey_Copy;
-    DAT_145c0aed8 = 0;
-    DAT_145c0b358 = NiStepBoolKey_CreateArray;
-    DAT_145c0aff8 = 0;
-    DAT_145c0b478 = NiStepBoolKey_DeleteArray;
-    DAT_145c0adb8 = NiStepBoolKey_Interpolate;
-    DAT_145c0b118 = NiStepBoolKey_Equal;
-    DAT_145c0b7d8 = NiStepBoolKey_FillDerivedVals;
-    DAT_145c0b598 = NiStepBoolKey_Insert;
-    return 1;
-}
-}   // namespace f4m_141c4fef0
-
-// @f4 0x141c50120
-// NiStepBoolKey::SaveToStream   nistepboolkey.cpp:132
-namespace f4m_141c50130 {
-void NiBoolKey_SaveBinary(void* self, void** e);
-void ProcessElements_141c50130(void* self, void** p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiBoolKey_SaveBinary(self, p + i); }
-}   // namespace f4m_141c50130
-
 // @f4 0x141c50180
 // NiStepBoolKey::Copy   nistepboolkey.cpp:51
 namespace f4m_141c50190 {
@@ -73,28 +15,6 @@ void NiStepBoolKey_Copy(Record_141c50190* dest, const Record_141c50190* source)
     dest->flag = source->flag;
 }
 }   // namespace f4m_141c50190
-
-// @f4 0x141c50240
-// NiStepBoolKey::DeleteArray   nistepboolkey.cpp:65
-namespace f4m_141c50250 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void NiStepBoolKey_DeleteArray(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, rbx, 0);
-    }
-}
-}   // namespace f4m_141c50250
 
 // @f4 0x141c50440
 // NiStepBoolKey::Interpolate   nistepboolkey.cpp:40

@@ -76,30 +76,6 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
 }
 }   // namespace f4m_141c46b70
 
-// @f4 0x141c46d70
-// NiTextKeyExtraData::NiTextKeyExtraData   nitextkeyextradata.inl:17
-namespace f4m_141c46d80 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned int u18;
-	char pad1c[0x4];
-	unsigned __int64 u20;
-};
-extern void* DAT_142e24018[];
-void NiExtraData_ctor(Object* apThis);
-
-Object* NiTextKeyExtraData_ctor(Object* apThis)
-{
-	NiExtraData_ctor(apThis);
-	apThis->pVtable = DAT_142e24018;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c46d80
-
 // @f4 0x142af1d00
 // `dynamic initializer for 'NiTextKeyExtraData::ms_RTTI''   nitextkeyextradata.cpp:20
 namespace f4m_142af1d10 {

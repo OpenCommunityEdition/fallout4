@@ -78,28 +78,6 @@ int field1e0,field1e4,field1e8,field1ec;ArrayState first,second;Object* BSTreeNo
 Object* Object::BSTreeNode_CreateClone(Clone* clone){if(DAT_1438cce00!=2)MemoryManager_UpdateInitState(&DAT_1438cc980,&DAT_1438cce00);Object* result=(Object*)DAT_1438cc980.Allocate(sizeof(Object),16,true);if(result)result=result->BSTreeNode_ctor();else result=0;BSLeafAnimNode_CopyMembers(result,clone);first.BSTArray_CopyTo(&result->first);second.BSTArray_CopyTo(&result->second);result->field1e0=field1e0;result->field1e4=field1e4;result->field1e8=field1e8;return result;}
 }   // namespace f4m_1427d3cc0
 
-// @f4 0x1427d3d80
-// BSTreeNode::CopyMembers   bstreenode.cpp:299
-namespace f4m_1427d3d90 {
-// Copy the base subobject, the two trailing arrays and the three scalar fields.
-
-void BSLeafAnimNode_CopyMembers(char* a, char* b);
-void BSTArray_CopyTo(char* a, char* b);
-
-void BSTreeNode_CopyMembers(char* self, char* other)
-{
-    BSLeafAnimNode_CopyMembers(self, other);
-    BSTArray_CopyTo(self + 0x1f0, other + 0x1f0);
-    BSTArray_CopyTo(self + 0x208, other + 0x208);
-
-    int* s = (int*)(self + 0x1e0);
-    int* o = (int*)(other + 0x1e0);
-    o[0] = s[0];
-    o[1] = s[1];
-    o[2] = s[2];
-}
-}   // namespace f4m_1427d3d90
-
 // @f4 0x1427d3df0
 // BSTreeNode::LoadBinary   bstreenode.cpp:85
 namespace f4m_1427d3e00 {
@@ -382,18 +360,6 @@ void BSTreeNode::BSTreeNode_SaveBinary(NiStream* stream)
 }
 }   // namespace f4m_1427d40d0
 
-// @f4 0x1427d41b0
-// BSTreeNode::IsEqual   bstreenode.cpp:258
-namespace f4m_1427d41c0 {
-void BSLeafAnimNode_IsEqual();
-
-void BSTreeNode_IsEqual(void)
-{
-    BSLeafAnimNode_IsEqual();
-    return;
-}
-}   // namespace f4m_1427d41c0
-
 // @f4 0x1427d41c0
 // BSTreeNode::CreateObject   bstreenode.cpp:75
 namespace f4m_1427d41d0 {
@@ -530,18 +496,6 @@ BSTreeNode::BSTreeNode() throw() : first(0), second(0)
 }
 }   // namespace f4m_1427d4310
 
-// @f4 0x1427d44a0
-// BSTreeNode::OnVisible   bstreenode.cpp:268
-namespace f4m_1427d44b0 {
-void BSLeafAnimNode_OnVisible();
-
-void BSTreeNode_OnVisible(void)
-{
-    BSLeafAnimNode_OnVisible();
-    return;
-}
-}   // namespace f4m_1427d44b0
-
 // @f4 0x1427d44b0
 // BSTreeNode::KillSkinnedTreeData   bstreenode.cpp:207
 namespace f4m_1427d44c0 {
@@ -573,38 +527,6 @@ unsigned int BSTreeNode_KillSkinnedTreeData(Object* apThis)
 	return 0;
 }
 }   // namespace f4m_1427d44c0
-
-// @f4 0x1427d44e0
-// BSTreeNode::GetMultiBoundNode   bstreenode.cpp:364
-namespace f4m_1427d44f0 {
-class FUN_1427d44f0_Object
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();    virtual void* Get(); // 0x38
-};
-
-// Reasoned: Get of the object behind the handle at 0x128, or NULL.
-struct FUN_1427d44f0_Owner
-{
-    void* BSTreeNode_GetMultiBoundNode();
-
-    uint8_t                 unk000[0x128];
-    FUN_1427d44f0_Object** handle; // 0x128
-};
-
-void* FUN_1427d44f0_Owner::BSTreeNode_GetMultiBoundNode()
-{
-    if (FUN_1427d44f0_Object* o = *handle)
-        return o->Get();
-    return NULL;
-}
-}   // namespace f4m_1427d44f0
 
 // @f4 0x1427d4500
 // BSTreeNode::ProcessClone   bstreenode.cpp:311
@@ -878,52 +800,6 @@ void* FindFirstBoneWithCollision_f(void* object)
     return value;
 }
 }   // namespace f4m_1427d47b0
-
-// @f4 0x1427d4960
-// BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::DoFindBones>   bsnodevisitation.h:394
-namespace f4m_1427d4970 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int DoFindBones_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = DoFindBones_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1427d4970
 
 // @f4 0x1427d4a30
 // BSVisit::TraverseScenegraphNodes<`anonymous namespace'::DoFindBoneWithCollision>   bsnodevisitation.h:55

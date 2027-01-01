@@ -2,8 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkStackTracer;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/system/stacktracer/hkstacktracer.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -12,6 +15,7 @@ class __declspec(dllexport) hkStackTracer;
 template void hkArrayUtil::construct<hkStackTracer::CallTree::Node>(hkStackTracer::CallTree::Node *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithArray<hkStackTracer::CallTree::Node>(hkStackTracer::CallTree::Node *, int, hkStackTracer::CallTree::Node const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkStackTracer::CallTree::Node>(hkStackTracer::CallTree::Node *, int, hkTrait::TraitBool<1>);
+template void hkMath::swap<hkMemoryAllocator *>(hkMemoryAllocator *&, hkMemoryAllocator *&);
 template hkStackTracer::CallTree::Node & hkArrayBase<hkStackTracer::CallTree::Node>::operator[](int);
 template hkStackTracer::CallTree::Node const & hkArrayBase<hkStackTracer::CallTree::Node>::operator[](int) const;
 template void hkArrayBase<hkStackTracer::CallTree::Node>::_clearAndDeallocate(hkMemoryAllocator &);

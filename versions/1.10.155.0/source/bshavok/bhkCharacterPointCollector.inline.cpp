@@ -1,18 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkCharacterPointCollector.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <xmmintrin.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bshavok/bhkcharacterpointcollector.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<bhkCharacterPointCollector::CollisionData const &>(unsigned int, unsigned int, bhkCharacterPointCollector::CollisionData const &);
 template BSContainer::ForEachResult BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::ForEach<bhkCharacterPointCollector::CollisionHandlerFunc>(bhkCharacterPointCollector::CollisionHandlerFunc &);
 template BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray();
@@ -47,8 +49,3 @@ template BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData> BSTArr
 template BSTArrayIterator<bhkCharacterPointCollector::CollisionData> BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::end();
 template BSTArrayConstIterator<bhkCharacterPointCollector::CollisionData> BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::end() const;
 template hknpCollisionResult & hkArray<hknpCollisionResult, hkContainerHeapAllocator>::expandOne();
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

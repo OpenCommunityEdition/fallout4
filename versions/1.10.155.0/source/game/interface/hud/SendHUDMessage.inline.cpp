@@ -12,18 +12,26 @@ class __declspec(dllexport) PlayerCharacter;
 
 #include <memory>
 #include <xmemory0>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudevents.h"
@@ -34,6 +42,9 @@ class __declspec(dllexport) PlayerCharacter;
 #include "gamebryo/corelibs/nimain/nirect.h"
 #include "shared/misc/enums.h"
 #include "shared/tesforms/character/bgsbasealias.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -144,5 +155,6 @@ template HUDData * std::pointer_traits<HUDData *>::pointer_to(HUDData &);
 template HUDData * std::unique_ptr<HUDData, std::default_delete<HUDData>>::release();
 
 #ifdef BETAVERSION
+template HUDData & mustDerefHelper::mustDerefT<HUDData>(HUDData *, char const *);
 template HUDData * std::unique_ptr<HUDData, std::default_delete<HUDData>>::get() const;
 #endif

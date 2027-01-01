@@ -6,9 +6,11 @@ namespace BSScript { class __declspec(dllexport) Stack; }
 
 #include <functional>
 #include <xtr1common>
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptstack.h"

@@ -143,29 +143,3 @@ ShaderMacro* BSDistantTreeShaderMacros_Get(uint32_t mode, ShaderMacro* macros)
     return macros;
 }
 }   // namespace f4m_1428dfb40
-
-// @f4 0x1428dfb70
-// BSDistantTreeShaderMacros::GetVertexShaderID   bsdistanttreeshadercommon.cpp:129
-namespace f4m_1428dfb80 {
-// Returns the value it was given unchanged.
-int BSDistantTreeShaderMacros_GetVertexShaderID(int value)
-{
-    return value;
-}
-}   // namespace f4m_1428dfb80
-
-// @f4 0x1428dfb80
-// BSDistantTreeShaderMacros::GetPixelShaderID   bsdistanttreeshadercommon.cpp:135
-namespace f4m_1428dfb90 {
-// Returns the value it was given unchanged.
-int BSDistantTreeShaderMacros_GetPixelShaderID(int value)
-{
-    return value;
-}
-}   // namespace f4m_1428dfb90
-
-// @f4 0x1428dfb90
-// BSDistantTreeShaderMacros::GetShaderVersion   bsdistanttreeshadercommon.cpp:141
-namespace f4m_1428dfba0 {
-int BSDistantTreeShaderMacros_GetShaderVersion(void* self) { return 7; }
-}   // namespace f4m_1428dfba0

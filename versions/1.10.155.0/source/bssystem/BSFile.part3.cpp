@@ -347,73 +347,6 @@ extern "C" void BSFile_dtor(Cls_141b54da0* self)
 }
 }   // namespace f4m_141b54da0
 
-// @f4 0x141b54e20
-// BSFile::EnableReadThroughStreamer   bsfile.cpp:1397
-namespace f4m_141b54e30 {
-class Object;
-
-struct Member6c_Object
-{
-	char data[0x134];
-};
-
-struct Member1a0_Object
-{
-	char data[0x4];
-};
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7(unsigned __int64, unsigned int);
-	char pad08[0x20];
-	unsigned __int64 u28;
-	char pad30[0x18];
-	unsigned int u48;
-	char pad4c[0x20];
-	Member6c_Object k6c;
-	Member1a0_Object k1a0;
-	unsigned int u1a4;
-	char pad1a8[0x1];
-	unsigned char u1a9;
-};
-
-extern unsigned int NiFile_ms_iSeekSet;
-unsigned char BSSystemFileStreamer_QEnabled();
-void BSSystemFileStreamer_GetIDForPath(void*, void*);
-
-void BSFile_EnableReadThroughStreamer(Object* apThis, unsigned char auiArg1, unsigned int auiArg2)
-{
-	apThis->u1a4 = (unsigned int)auiArg2;
-	if ((unsigned char)auiArg1 != apThis->u1a9)
-	{
-	if (!(unsigned char)auiArg1)
-	{
-	apThis->V7(apThis->u28, NiFile_ms_iSeekSet);
-	apThis->u1a9 = (unsigned char)((unsigned char)auiArg1);
-	return;
-	}
-	if (!apThis->u48)
-	{
-	unsigned char r1 = BSSystemFileStreamer_QEnabled();
-	if ((unsigned char)r1)
-	{
-	BSSystemFileStreamer_GetIDForPath(&apThis->k1a0, &apThis->k6c);
-	apThis->u1a9 = (unsigned char)((unsigned char)auiArg1);
-	}
-	}
-	}
-}
-}   // namespace f4m_141b54e30
-
 // @f4 0x141b54ea0
 // BSFile::GetLastSaveTime   bsfile.cpp:1835
 namespace f4m_141b54eb0 {
@@ -878,43 +811,6 @@ unsigned __int64 BSFile::ReadString(BSStringT<char, -1, DynamicMemoryManagementP
 }
 }   // namespace f4m_141b55500
 
-// @f4 0x141b55610
-// BSFile::GetLine   bsfile.cpp:764
-namespace f4m_141b55620 {
-struct Cls_141b55620 {
-    virtual uint64_t Read(void* out, uint32_t count);
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-extern "C" uint64_t BSFile_GetLine(Cls_141b55620* self, char* buf, uint64_t size, uint16_t terminator)
-{
-    uint64_t total = 0;
-    uint64_t written = 0;
-    if (size > 1) {
-        uint64_t idx = 1;
-        do {
-            void** vtbl = *reinterpret_cast<void***>(self);
-            char ch;
-            uint64_t n = reinterpret_cast<uint64_t(*)(Cls_141b55620*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
-            self->unk08 += n;
-            total += n;
-            if (n != 1) {
-                break;
-            }
-            if (static_cast<int32_t>(ch) == static_cast<int32_t>(terminator)) {
-                break;
-            }
-            buf[idx - 1] = ch;
-            ++idx;
-            ++written;
-        } while (idx < size);
-    }
-    buf[written] = 0;
-    return total;
-}
-}   // namespace f4m_141b55620
-
 // @f4 0x141b556c0
 // BSFile::WriteString   bsfile.cpp:685
 namespace f4m_141b556d0 {
@@ -1242,26 +1138,6 @@ void BSFile::Seek(__int64 aiOffset, int aiWhence)
 }
 }   // namespace f4m_141b558f0
 
-// @f4 0x141b55a10
-// BSFile::GetFileSize   bsfile.cpp:453
-namespace f4m_141b55a20 {
-struct FUN_141b55a20_Struct {
-    uint64_t unk00[0x31];
-    void* unk188;
-};
-
-extern "C" void* BSFile_GetFileSize(FUN_141b55a20_Struct* self)
-{
-    if (self->unk188 == nullptr) {
-        void** vtable = *reinterpret_cast<void***>(self);
-        typedef void* (*GetFunc)(FUN_141b55a20_Struct*);
-        GetFunc func = reinterpret_cast<GetFunc>(vtable[0x58 / 8]);
-        func(self);
-    }
-    return self->unk188;
-}
-}   // namespace f4m_141b55a20
-
 // @f4 0x141b55a50
 // BSFile::DoRead   bsfile.cpp:1627
 namespace f4m_141b55a60 {
@@ -1374,33 +1250,6 @@ unsigned char BSFile_Prefetch(Object* apThis, unsigned __int64 auiArg1, unsigned
 	return 0;
 }
 }   // namespace f4m_141b55b10
-
-// @f4 0x141b55bc0
-// BSFile::SetPageCache   bsfile.cpp:1871
-namespace f4m_141b55bd0 {
-struct Object;
-
-struct Member198_Object
-{
-	char data[0x10];
-};
-
-struct Object
-{
-	char pad00[0x198];
-	Member198_Object k198;
-	unsigned char u1a8;
-};
-
-unsigned __int64 BSTSmartPointer_op_assign(void*);
-
-void BSFile_SetPageCache(Object* apThis, void*, unsigned char auiArg2)
-{
-	unsigned __int64 r0 = BSTSmartPointer_op_assign(&apThis->k198);
-	unsigned __int64 v0 = r0;
-	apThis->u1a8 = (unsigned char)((unsigned char)auiArg2);
-}
-}   // namespace f4m_141b55bd0
 
 // @f4 0x141b55c20
 // BSFile::ReadUsingExtraFeatures   bsfile.cpp:1426
@@ -1559,48 +1408,6 @@ BSFile* BSFile_ctor(BSFile* file)
     return file;
 }
 }   // namespace f4m_141b55d50
-
-// @f4 0x141b55ee0
-// BSFile::AllocateBuffer   bsfile.cpp:1812
-namespace f4m_141b55ef0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-	char pad18[0x18];
-	unsigned __int64 u30;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSFile_AllocateBuffer(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 v0 = apThis->u30;
-	if (v0)
-	{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v0, false);
-	apThis->u30 = 0;
-	}
-	apThis->u10 = auiArg1;
-	if (auiArg1)
-	{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	unsigned __int64 r3 = (unsigned __int64)DAT_1438cc980.Allocate(auiArg1, 0, false);
-	apThis->u30 = r3;
-	}
-}
-}   // namespace f4m_141b55ef0
 
 // @f4 0x141b55f90
 // BSFile::FreeBuffer   bsfile.cpp:1827

@@ -361,19 +361,6 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMod
 }
 }   // namespace f4m_1428bd270
 
-// @f4 0x1428bd3c0
-// CreateNS_BSMeshLODTriShape::Create   bsmeshlodtrishape.cpp:48
-namespace f4m_1428bd3d0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSMeshLODTriShape_CreateObject();
-
-void CreateNS_BSMeshLODTriShape_Create(void)
-{
-    BSMeshLODTriShape_CreateObject();
-    return;
-}
-}   // namespace f4m_1428bd3d0
-
 // @f4 0x1428bd3e0
 // BSMeshLODTriShape::`scalar deleting destructor'
 namespace f4m_1428bd3f0 {

@@ -975,74 +975,6 @@ bool Argument::WriteToStorage(
 } // namespace BSScript
 }   // namespace f4m_1427898e0
 
-// @f4 0x14278a030
-// BSScript::ByteCode::PackedInstructionStream::PackedInstructionStream   bsscriptbytecode.cpp:867
-namespace f4m_14278a040 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* ByteCode_PackedInstructionStream_ctor(TwoPointers* ptr)
-{
-    ptr->first = nullptr;
-    ptr->second = nullptr;
-    return ptr;
-}
-}   // namespace f4m_14278a040
-
-// @f4 0x14278a050
-// BSScript::ByteCode::PackedInstructionStream::~PackedInstructionStream   bsscriptbytecode.cpp:871
-namespace f4m_14278a060 {
-void ByteCode_PackedInstructionStream_RemoveInstructions();
-
-void ByteCode_PackedInstructionStream_dtor(void)
-{
-    ByteCode_PackedInstructionStream_RemoveInstructions();
-    return;
-}
-}   // namespace f4m_14278a060
-
-// @f4 0x14278a060
-// BSScript::ByteCode::PackedInstructionStream::Adopt   bsscriptbytecode.cpp:879
-namespace f4m_14278a070 {
-extern "C" void ByteCode_PackedInstructionStream_RemoveInstructions(void* self);
-
-struct Cls_14278a070 {
-    uint32_t f00;
-    uint16_t f04;
-    uint8_t f06;
-    uint8_t f07;
-    void* f08;
-};
-
-extern "C" uint32_t ByteCode_PackedInstructionStream_Adopt(Cls_14278a070* self, Cls_14278a070* src)
-{
-    ByteCode_PackedInstructionStream_RemoveInstructions(self);
-    self->f00 = src->f00;
-    self->f04 = src->f04;
-    self->f06 = src->f06;
-    self->f07 = src->f07;
-    self->f08 = src->f08;
-    src->f00 = 0;
-    src->f04 = 0;
-    src->f06 = 0;
-    src->f07 = 0;
-    src->f08 = nullptr;
-    return 0;
-}
-}   // namespace f4m_14278a070
-
-// @f4 0x14278a0c0
-// BSScript::ByteCode::PackedInstructionStream::GetInstructionCount   bsscriptbytecode.cpp:920
-namespace f4m_14278a0d0 {
-extern void ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* context, unsigned int value);
-void ByteCode_PackedInstructionStream_GetInstructionCount(unsigned int* value)
-{
-    ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(value, *value);
-}
-}   // namespace f4m_14278a0d0
-
 // @f4 0x14278a0d0
 // BSScript::ByteCode::PackedInstructionStream::GetOffsetForInstructionNumber   bsscriptbytecode.cpp:962
 namespace f4m_14278a0e0 {
@@ -1172,21 +1104,6 @@ int32_t PackedInstructionStream::GetInstructionNumberForOffset(uint32_t offset) 
 }
 }   // namespace f4m_14278a1b0
 
-// @f4 0x14278a240
-// BSScript::ByteCode::PackedInstructionStream::InstructionFunctor::~InstructionFunctor   bsscriptbytecode.cpp:1106
-namespace f4m_14278a250 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_143082010[];
-}
-
-void PackedInstructionStream_InstructionFunctor_dtor(void* self)
-{
-    *(void**)self = DAT_143082010;
-}
-}   // namespace f4m_14278a250
-
 // @f4 0x14278a5e0
 // BSScript::ByteCode::PackedInstructionStream::GetChecksum   bsscriptbytecode.cpp:1251
 namespace f4m_14278a5f0 {
@@ -1213,29 +1130,6 @@ uint32_t BitArrayView::ByteCode_PackedInstructionStream_GetChecksum() const
     return 0;
 }
 }   // namespace f4m_14278a5f0
-
-// @f4 0x14278a630
-// BSScript::ByteCode::PackedInstructionStream::PackedInstructionStream   bsscriptbytecode.cpp:861
-namespace f4m_14278a640 {
-struct Key_14278a640 {
-    uint32_t id;     // 00
-    uint16_t index;  // 04
-    uint8_t a;       // 06
-    uint8_t b;       // 07
-    void* object;    // 08
-};
-
-// Fills in all the fields.
-Key_14278a640* ByteCode_PackedInstructionStream_ctor_2(Key_14278a640* key, void* object, uint32_t id, uint16_t index, uint8_t a, uint8_t b)
-{
-    key->id = id;
-    key->index = index;
-    key->a = a;
-    key->object = object;
-    key->b = b;
-    return key;
-}
-}   // namespace f4m_14278a640
 
 // @f4 0x14278a660
 // BSScript::ByteCode::PackedInstructionStream::ScanInstruction   bsscriptbytecode.cpp:994
@@ -1374,33 +1268,6 @@ void ByteCode_PackedInstructionStream_RemoveInstructions(uint32_t *a1)
 }
 }   // namespace f4m_14278a880
 
-// @f4 0x14278a980
-// BSScript::ByteCode::PackedInstructionStream::InstructionFunctor::`scalar deleting destructor'
-namespace f4m_14278a990 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_143082010[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* PackedInstructionStream_InstructionFunctor_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_143082010;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_14278a990
-
 // @f4 0x142b490d0
 // `dynamic initializer for 'BSScript::ByteCode::Argument::NoneArgument''   bsscriptbytecode.cpp:21
 namespace f4m_142b490e0 {
@@ -1422,141 +1289,3 @@ void init_NoneArgument() {
     atexit_f(&destroy_NoneArgument);
 }
 }   // namespace f4m_142b490e0
-
-// @f4 0x142b490f0
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142b49100 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142b49100
-
-// @f4 0x142b49120
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142b49130 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142b49130
-
-// @f4 0x142b49150
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142b49160 {
-class BSFixedString;
-
-extern BSFixedString sSelfVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sSelfVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142b49160
-
-// @f4 0x142b49180
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142b49190 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142b49190
-
-// @f4 0x142b491b0
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142b491c0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142b491c0
-
-// @f4 0x142c07b80
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142c07b90 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142c07b90
-
-// @f4 0x142c07b90
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142c07ba0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142c07ba0
-
-// @f4 0x142c07ba0
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142c07bb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142c07bb0
-
-// @f4 0x142c07bb0
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142c07bc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142c07bc0
-
-// @f4 0x142c07bc0
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142c07bd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142c07bd0

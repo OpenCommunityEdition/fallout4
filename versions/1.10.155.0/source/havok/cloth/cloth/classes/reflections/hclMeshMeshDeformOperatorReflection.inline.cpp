@@ -3,6 +3,7 @@
 class __declspec(dllexport) hclMeshMeshDeformOperator;
 
 #include "havok/cloth/cloth/operator/meshmeshdeform/hclmeshmeshdeformoperator.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

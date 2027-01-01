@@ -4,67 +4,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1401d5070
-// JetpackUtils::GetJetpackThrustSound   jetpackutils.cpp:30
-namespace f4m_1401d5080 {
-extern void* DAT_1458d55b8;
-
-void* JetpackUtils_GetJetpackThrustSound()
-{
-    return DAT_1458d55b8;
-}
-}   // namespace f4m_1401d5080
-
-// @f4 0x1401d5080
-// JetpackUtils::GetActionJetpack   jetpackutils.cpp:34
-namespace f4m_1401d5090 {
-struct UnknownData
-{
-    uint8_t unknown000[0x1a];
-    uint8_t unknown01a;
-};
-
-extern UnknownData* DAT_1458d55f0;
-
-UnknownData* JetpackUtils_GetActionJetpack()
-{
-    UnknownData* object = DAT_1458d55f0;
-    if (object != NULL && object->unknown01a == 6)
-        return object;
-    return NULL;
-}
-}   // namespace f4m_1401d5090
-
-// @f4 0x1401d50a0
-// JetpackUtils::GetActionPostJetpack   jetpackutils.cpp:38
-namespace f4m_1401d50b0 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
-
-// src: RTTI (class key) (form type 6)
-class BGSAction;
-
-// The default object's form.  src: reasoned (a default object's form pointer)
-extern TESForm* DAT_1458d5628;
-
-namespace JetpackUtils {
-
-// The default object's form when it is a BGSAction, else null.  src: modding community (Buffout 4 PDB)
-BGSAction* GetActionPostJetpack()
-{
-    TESForm* form = DAT_1458d5628;
-    if (form && form->formType == 6) {
-        return reinterpret_cast<BGSAction*>(form);
-    }
-    return 0;
-}
-}
-}   // namespace f4m_1401d50b0
-
 // @f4 0x1429b23f0
 // `dynamic initializer for 'ActionJetpackDO_SC''   jetpackutils.cpp:25
 namespace f4m_1429b2400 {

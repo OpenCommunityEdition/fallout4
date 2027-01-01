@@ -4,10 +4,12 @@ class __declspec(dllexport) hkaMirroredSkeleton;
 class __declspec(dllexport) hkbCharacterSetup;
 class __declspec(dllexport) hkbCharacterData;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/animation/mirrored/hkamirroredskeleton.h"
 #include "havok/source/animation/animation/mapper/hkaskeletonmapper.h"

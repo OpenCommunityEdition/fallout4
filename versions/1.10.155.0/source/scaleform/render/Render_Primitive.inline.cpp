@@ -1,21 +1,33 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Primitive.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) GradientKey; } }
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) HMatrix; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBase; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) MeshStagingNode; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) PrimitiveFillData; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) ImageFillMode; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) VertexElement; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) VertexFormat; } }
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) DataHeader; } } }
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { struct __declspec(dllexport) EntryHandle; } } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveBatch; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) MeshCacheItemUseNode; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveFill; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ComplexMesh; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GradientImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ProjectionMatrix3DPrimitive; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ViewMatrix3DPrimitive; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) RQEmitBuffer; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Mesh; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) CacheablePrimitive; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/render_buffer.h"
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_gradients.h"
 #include "scaleform/render/render_image.h"
@@ -25,6 +37,13 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) GradientDat
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_queue.h"
 #include "scaleform/render/render_vertex.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void Scaleform::HashSet<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::Add<Scaleform::Render::GradientImage *>(Scaleform::Render::GradientImage *const &);
 template void Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::Add<Scaleform::Render::GradientImage *>(void *, Scaleform::Render::GradientImage *const &);
@@ -37,6 +56,7 @@ template void Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scalefo
 template void Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::PrimitiveFill *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>>::add<Scaleform::Render::PrimitiveFill *>(void *, Scaleform::Render::PrimitiveFill *const &, unsigned __int64);
 template __int64 Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::findIndexAlt<Scaleform::Render::GradientKey>(Scaleform::Render::GradientKey const &) const;
 template __int64 Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::findIndexCore<Scaleform::Render::GradientKey>(Scaleform::Render::GradientKey const &, unsigned __int64) const;
+template __int64 Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::PrimitiveFill *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>>::findIndexCore<Scaleform::Render::PrimitiveFillData>(Scaleform::Render::PrimitiveFillData const &, unsigned __int64) const;
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexMesh::FillRecord, Scaleform::AllocatorLH<Scaleform::Render::ComplexMesh::FillRecord, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -117,8 +137,11 @@ template bool Scaleform::Ptr<Scaleform::Render::Mesh>::operator!=(Scaleform::Ren
 template Scaleform::Render::ComplexMesh::FillRecord & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexMesh::FillRecord, Scaleform::AllocatorLH<Scaleform::Render::ComplexMesh::FillRecord, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::MatrixPoolImpl::HMatrix & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
+template Scaleform::Ptr<Scaleform::Render::Mesh>::operator Scaleform::Render::Mesh *() const;
 template Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator Scaleform::Render::MeshProvider *() const;
 template Scaleform::Render::MeshProvider * Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator->() const;
+template struct Emit<unsigned __int64 (Scaleform::Render::GradientImage::PtrHashFunctor::*)(const Scaleform::Render::GradientKey &) const, &Scaleform::Render::GradientImage::PtrHashFunctor::operator()>;
+template struct Emit<unsigned __int64 (Scaleform::Render::GradientImage::PtrHashFunctor::*)(const Scaleform::Render::GradientImage *) const, &Scaleform::Render::GradientImage::PtrHashFunctor::operator()>;
 template void Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::CheckExpand(void *);
 template void Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::PrimitiveFill *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>>::CheckExpand(void *);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
@@ -128,10 +151,12 @@ template void Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *, Scalefo
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexMesh::FillRecord>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexMesh::FillRecord>::Construct(void *, Scaleform::Render::ComplexMesh::FillRecord const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::Construct(void *);
+template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::Construct(void *, Scaleform::Render::Primitive::MeshEntry const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix2x4<float>>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix2x4<float>>::Construct(void *, Scaleform::Render::Matrix2x4<float> const &);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Image>>::Construct(void *, Scaleform::Ptr<Scaleform::Render::Image> const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::Construct(void *);
+template void Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::Construct(void *, Scaleform::Render::MatrixPoolImpl::HMatrix const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexMesh::FillRecord>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix2x4<float>>::ConstructArray(void *, unsigned __int64);
@@ -165,6 +190,8 @@ template Scaleform::Render::PrimitiveBatch * Scaleform::List<Scaleform::Render::
 template Scaleform::Render::Texture * Scaleform::Ptr<Scaleform::Render::Texture>::GetPtr() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Matrix2x4<float>, Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template unsigned __int64 Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Render::MeshCacheItem *, 2>::GetSize() const;
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry, Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::Render::Primitive::MeshEntry const &);
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::MatrixPoolImpl::HMatrix, Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::Render::MatrixPoolImpl::HMatrix const &);
 template void Scaleform::ListNode<Scaleform::Render::PrimitiveBatch>::InsertNodeBefore(Scaleform::Render::PrimitiveBatch *);
 template bool Scaleform::List<Scaleform::Render::PrimitiveBatch, Scaleform::Render::PrimitiveBatch>::IsEmpty() const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>::IsEndOfChain() const;

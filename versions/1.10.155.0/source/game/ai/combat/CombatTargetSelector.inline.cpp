@@ -10,9 +10,17 @@ class __declspec(dllexport) CombatTarget;
 class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) CombatUnreachableTargetAddedEvent;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/combat/combatdelegate.h"
@@ -27,12 +35,14 @@ class __declspec(dllexport) CombatUnreachableTargetAddedEvent;
 #ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
 #include "game/ai/actor.h"
 #include "game/ai/combat/combatdefs.h"
 #endif
 
 template CombatPtr::operator CombatTargetSelectorStandard *() const;
+template CombatDelegateUtilities::CombatDelegateFactory1<CombatTargetSelectorStandard, void, CombatUnreachableTargetAddedEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatTargetSelectorStandard, void, CombatUnreachableTargetAddedEvent const &>(void (CombatTargetSelectorStandard::*)(CombatUnreachableTargetAddedEvent const &));
 template void CombatEventSource::Register<CombatUnreachableTargetAddedEvent const>(CombatDelegate<void (CombatUnreachableTargetAddedEvent const &)> const &);
 template void CombatEventSource::Unregister<CombatUnreachableTargetAddedEvent const>(CombatPtr const &);
 template AutoRegisterCombatObject<CombatTargetSelectorFixed>::AutoRegisterCombatObject();
@@ -68,6 +78,10 @@ template BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase>::~BSTDer
 template BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase>::~BSTDerivedCreator();
+template CombatObjectBase * BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase>::Create() const;
+template CombatObjectBase * BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase>::Create() const;
 template void BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase>::Destroy(CombatObjectBase const *) const;

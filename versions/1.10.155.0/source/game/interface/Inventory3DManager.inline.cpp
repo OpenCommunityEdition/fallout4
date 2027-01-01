@@ -8,36 +8,50 @@ namespace Interface3D { class __declspec(dllexport) Renderer; }
 namespace nsInventory3DManager { class __declspec(dllexport) NewInventoryMenuItemLoadTask; }
 class __declspec(dllexport) BGSTransform;
 class __declspec(dllexport) TESObjectLIGH;
+class __declspec(dllexport) TESBoundObject;
 
 #include <iosfwd>
 #include <string>
 #include <xmemory0>
 #include <xstddef>
 #include <xstring>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmenu/bstinterpolator.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsresource/bsresourceutil.h"
 #include "bsshader/bsshaderdata.h"
 #include "bsshader/bsshadertextureset.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/interface3drenderer.h"
 #include "game/interface/inventory3dmanager.h"
+#include "game/interface/inventory3dmanager.local.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "game/misc/bgscreatedobjectmanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -48,6 +62,7 @@ class __declspec(dllexport) TESObjectLIGH;
 #include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/globalfunc.h"
 #include "shared/tesforms/gameplay/bgsmaterialswap.h"
 #include "shared/tesforms/gameplay/bgstransform.h"
 #include "shared/tesforms/objects/teslight.h"
@@ -276,6 +291,8 @@ template void BSTScatterTableDefaultKVStorage<NiPointer<NiAVObject>, NiNode *>::
 template void BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy>::SetValue(Inventory3DManager *const &);
 template void BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage>::SetValue(NiNode *const &);
 template void BSTSetKeyValuePolicy<Inventory3DManager *, Inventory3DManager *>::SetValue(Inventory3DManager *const &);
+template void BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, ::GetCurrentRotationPositionFunctor>::StartInterpolation(EaseInEaseOutInterpolator &, GetCurrentRotationPositionFunctor<RotationPositionInfo> &, RotationPositionInfo, RotationPositionInfo, float, float);
+template void BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, ::GetCurrentRotationPositionFunctor>::StartInterpolation(RotationPositionInfo, RotationPositionInfo, float, float);
 template void BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<BSTTuple<BSFixedString, bool>> BSTArray<BSTTuple<BSFixedString, bool>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::HandleEntry> BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::begin();
@@ -285,8 +302,13 @@ template BSTArrayIterator<BSQueuedResourceCollection<BSResource::EntryDB<BSMater
 template BSTArrayIterator<LoadedInventoryModel> BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template unsigned int BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::Add<TESForm *, TESBoundObject *, NiPointer<NiAVObject>, float, unsigned __int64, NiCamera *>(TESForm *, TESBoundObject *, NiPointer<NiAVObject>, float, unsigned __int64, NiCamera *);
 template BSTScatterTableBase<BSTScatterTableTraits<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<Inventory3DManager *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
+template BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::~BSTArray();
+template void BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::DoGetBusyHandleCount();
 template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::DoGetBusyHandleCount();
+template void BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 #endif

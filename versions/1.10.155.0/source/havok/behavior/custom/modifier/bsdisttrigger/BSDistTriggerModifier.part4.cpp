@@ -125,17 +125,6 @@ DistTriggerModifier_141f664f0* DistTriggerModifier_141f664f0::BSDistTriggerModif
 }
 }   // namespace f4m_141f664f0
 
-// @f4 0x141f66520
-// BSDistTriggerModifier::isValid   bsdisttriggermodifier.cpp:95
-namespace f4m_141f66530 {
-class BSDistTriggerModifier;
-
-bool BSDistTriggerModifier_isValid(const BSDistTriggerModifier*)
-{
-    return true;
-}
-}   // namespace f4m_141f66530
-
 // @f4 0x141f66530
 // BSDistTriggerModifier::cloneNode   bsdisttriggermodifier.cpp:62
 namespace f4m_141f66540 {

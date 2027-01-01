@@ -269,26 +269,6 @@ void hkFixedBlockStreamAllocator_clear(int64_t argument1)
 }
 }   // namespace f4m_1419bf310
 
-// @f4 0x1419bf360
-// hkFixedBlockStreamAllocator::freeAllRemainingAllocations   hkfixedblockstreamallocator.cpp:90
-namespace f4m_1419bf370 {
-struct Object_1419bf370 {
-    char pad00[0x50];
-    uint32_t field50;
-    uint32_t field54;
-    uint32_t field58;
-};
-
-void hkFixedBlockStreamAllocator_rebuildFreelist(Object_1419bf370* object);
-
-void hkFixedBlockStreamAllocator_freeAllRemainingAllocations(Object_1419bf370* object)
-{
-    uint32_t value = object->field58;
-    if (object->field50 != value)
-        hkFixedBlockStreamAllocator_rebuildFreelist(object);
-}
-}   // namespace f4m_1419bf370
-
 // @f4 0x1419bf380
 // hkFixedBlockStreamAllocator::hkFixedBlockStreamAllocator   hkfixedblockstreamallocator.cpp:31
 namespace f4m_1419bf390 {
@@ -382,45 +362,6 @@ void* hkFixedBlockStreamAllocator_dtor(Object* apArg1)
     return DAT_142c4a7c0;
 }
 }   // namespace f4m_1419bf400
-
-// @f4 0x1419bf470
-// hkFixedBlockStreamAllocator::getMemoryStatistics   hkfixedblockstreamallocator.cpp:129
-namespace f4m_1419bf480 {
-namespace hkMemoryAllocator {
-struct MemoryStatistics
-{
-    int64_t m_allocated;
-    int64_t m_inUse;
-    int64_t m_peakInUse;
-    int64_t m_available;
-    int64_t m_totalAvailable;
-    int64_t m_largestBlock;
-};
-}
-
-class hkFixedBlockStreamAllocator
-{
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5();
-    virtual int getSize6() const;
-    virtual int getSize7() const;
-    virtual int getSize8() const;
-    virtual void v9();
-    virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& statsOut) const;
-};
-
-// src: PC_PDB_2019 0x1419bf480
-void hkFixedBlockStreamAllocator::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& statsOut) const
-{
-    statsOut.m_allocated = getSize8();
-    statsOut.m_inUse = getSize6();
-    statsOut.m_peakInUse = getSize7();
-    statsOut.m_available = statsOut.m_allocated - getSize6();
-    statsOut.m_totalAvailable = statsOut.m_available;
-    statsOut.m_largestBlock = 0x1000;
-}
-}   // namespace f4m_1419bf480
 
 // @f4 0x1419bf4e0
 // hkFixedBlockStreamAllocator::rebuildFreelist   hkfixedblockstreamallocator.cpp:69

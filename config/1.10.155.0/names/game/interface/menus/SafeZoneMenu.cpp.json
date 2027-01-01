@@ -1,21 +1,9 @@
 {
-"2": {
-"?CreateMenu@?$TMenuFactory@VSafeZoneMenu@f4m_1412afb70@@$1?g_pSafeZoneMenuName@2@3PEADEA@f4m_1412afb70@@SAPEAVIMenu@2@AEAVUIMessage@2@@Z": "?CreateMenu@?$TMenuFactory@VSafeZoneMenu@@$1?g_pSafeZoneMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
-"?SafeZoneMenu_ctor@SafeZoneMenu@f4m_1412afb70@@QEAAPEAV12@AEAVUIMessage@2@@Z": "??0SafeZoneMenu@@QEAA@AEBVUIMessage@@@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_1412afb70@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?etMemContextS@f4m_1412afb70@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
-"?DAT_1458d0898@f4m_1412afa90@@3PEAUUI@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
 "?DAT_1458d0898@f4m_142ace9d0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
-"?DAT_145a66dd0@f4m_1412afa90@@3UUIPool@1@A": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VUI@@@@SAPEAXXZ@4PADA",
 "?DAT_145a66dd0@f4m_142ace9d0@@3DA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VUI@@@@SAPEAXXZ@4PADA",
-"?TMenuFactory_CreateMenu@f4m_1412afa90@@YAPEAUMenu@1@PEAUArgument@1@@Z": "?CreateMenu@?$TMenuFactory@VSafeZoneMenu@@$1?g_pSafeZoneMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
 "?TMenuFactory_CreateMenu@f4m_142ace9d0@@YAXXZ": "?CreateMenu@?$TMenuFactory@VSafeZoneMenu@@$1?g_pSafeZoneMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
-"?TMenuFactory_ctor@f4m_1412afa90@@YAPEAURegistration@1@PEAU21@PEAUArgument@1@@Z": "??0?$TMenuFactory@VSafeZoneMenu@@$1?g_pSafeZoneMenuNameA@@3PADA@@QEAA@P6AXXZ@Z",
-"?UI_RegisterMenu@f4m_1412afa90@@YAXPEAUUI@1@PEBDP6APEAUMenu@1@PEAUArgument@1@@Z2@Z": "?RegisterMenu@UI@@QEAAXPEBDP6APEAVIMenu@@AEBVUIMessage@@@ZP6AXXZ@Z",
 "?UI_RegisterMenu@f4m_142ace9d0@@YA_KPEAXPEBD0H@Z": "?RegisterMenu@UI@@QEAAXPEBDP6APEAVIMenu@@AEBVUIMessage@@@ZP6AXXZ@Z",
-"?UI_ctor@f4m_1412afa90@@YAPEAUUI@1@PEAUUIPool@1@@Z": "??0UI@@QEAA@XZ",
 "?UI_ctor@f4m_142ace9d0@@YAPEAXPEBD@Z": "??0UI@@QEAA@XZ",
 "?init_g_SafeZoneMenuFactory@f4m_142ace9d0@@YA_KXZ": "`dynamic initializer for 'g_SafeZoneMenuFactory''",
 "BSScaleformManager_LoadMovie": "?LoadMovie@BSScaleformManager@@QEAA_NAEAVIMenu@@AEAV?$Ptr@VMovie@GFx@Scaleform@@@Scaleform@@PEBD2W4ScaleModeType@Movie@GFx@4@M@Z",

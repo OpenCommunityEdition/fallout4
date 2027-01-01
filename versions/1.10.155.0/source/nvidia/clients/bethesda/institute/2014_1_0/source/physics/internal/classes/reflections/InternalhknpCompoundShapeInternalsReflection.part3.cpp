@@ -7,36 +7,6 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 
-// @f4 0x141994e50
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141994e60 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_141994e60
-
-// @f4 0x141994e80
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_141994e90 {
-// src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
-
-__m128 hkMath_quadFabs(const __m128& v)
-{
-    const __m128i shifted = _mm_slli_epi32(_mm_castps_si128(v), 1);
-    return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
-}
-}   // namespace f4m_141994e90
-
 // @f4 0x141994ea0
 // `anonymous namespace'::notImplementedClosestPoints   hknpcollisionquerydispatcher.inl:151
 namespace f4m_141994eb0 {

@@ -484,17 +484,6 @@ bool Scaleform::String::HasExtension(const char* path)
 }
 }   // namespace f4m_142126270
 
-// @f4 0x1421262e0
-// Scaleform::String::HasProtocol   sf_string_pathutil.cpp:139
-namespace f4m_1421262f0 {
-void* Scaleform_ScanPathProtocol();
-
-bool Scaleform_String_HasProtocol()
-{
-    return (Scaleform_ScanPathProtocol() != 0);
-}
-}   // namespace f4m_1421262f0
-
 // @f4 0x142126300
 // Scaleform::ScanFilePath   sf_string_pathutil.cpp:27
 namespace f4m_142126310 {

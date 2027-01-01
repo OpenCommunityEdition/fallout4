@@ -97,77 +97,6 @@ void PathIdleData_Read(PathIdleData* self, BSPathingStreamRead* arStream) { // P
 }
 }   // namespace f4m_142567ab0
 
-// @f4 0x142567b10
-// PathFollowerStatePlayIdle::PathFollowerStatePlayIdle   pathfollowerstateplayidle.cpp:54
-namespace f4m_142567b20 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
-};
-extern void* DAT_1430366c8[];
-void IPathFollowerState_ctor(Object* apThis);
-
-Object* PathFollowerStatePlayIdle_ctor(Object* apThis)
-{
-	IPathFollowerState_ctor(apThis);
-	apThis->pVtable = DAT_1430366c8;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_142567b20
-
-// @f4 0x142567b40
-// PathFollowerStatePlayIdle::~PathFollowerStatePlayIdle   pathfollowerstateplayidle.cpp:60
-namespace f4m_142567b50 {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MovementCorrection_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void IPathFollowerState_dtor(void* self);
-extern "C" void* DAT_1430366c8;
-extern "C" int DAT_1438cce00;
-extern "C" int DAT_1438cc980;
-
-struct PathFollowerStatePlayIdle_142567b50 {
-    void* vtable;
-    long* ref;
-};
-
-extern "C" void PathFollowerStatePlayIdle_dtor(PathFollowerStatePlayIdle_142567b50* self)
-{
-    long* ref = self->ref;
-    self->vtable = &DAT_1430366c8;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(ref) == 0) {
-            BSFixedString_dtor(reinterpret_cast<uint8_t*>(ref) + 0x170);
-            MovementCorrection_dtor(reinterpret_cast<uint8_t*>(ref) + 4);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, ref, false);
-        }
-    }
-    IPathFollowerState_dtor(self);
-}
-}   // namespace f4m_142567b50
-
-// @f4 0x142567bc0
-// PathFollowerStatePlayIdle::Init   pathfollowerstateplayidle.cpp:68
-namespace f4m_142567bd0 {
-extern const float NiPoint3_ZERO[3];  // the zero point
-
-void PathFollowerStatePlayIdle_Init(void* object, void* first, void* second, const float* offset, float radius, void* third);
-
-// Calls PathFollowerStatePlayIdle_Init with the zero point NiPoint3_ZERO as the offset and a radius of 0.
-void PathFollowerStatePlayIdle_Init_2(void* object, void* first, void* second, void* third)
-{
-    PathFollowerStatePlayIdle_Init(object, first, second, NiPoint3_ZERO, 0.0f, third);
-}
-}   // namespace f4m_142567bd0
-
 // @f4 0x142567de0
 // PathFollowerStatePlayIdle::OnPlayIdleResult   pathfollowerstateplayidle.cpp:160
 namespace f4m_142567df0 {
@@ -366,27 +295,3 @@ void PathFollowerStatePlayIdle_LoadGame(TargetObject_142567f20* target, SourceOb
     target->result = value;
 }
 }   // namespace f4m_142567f20
-
-// @f4 0x142568030
-// PathFollowerStatePlayIdle::`scalar deleting destructor'
-namespace f4m_142568040 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void PathFollowerStatePlayIdle_dtor(void*, int);
-
-void* PathFollowerStatePlayIdle_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    PathFollowerStatePlayIdle_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142568040

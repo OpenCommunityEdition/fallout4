@@ -4,17 +4,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a560
-// hkbBlendCurveUtils::staticClass   hkbblendcurveutilsreflection.cpp:68
-namespace f4m_141a6a570 {
-extern unsigned char hkbBlendCurveUtilsClass_f[];
-
-void* hkbBlendCurveUtils_staticClass()
-{
-    return hkbBlendCurveUtilsClass_f;
-}
-}   // namespace f4m_141a6a570
-
 // @f4 0x141a6a570
 // cleanupLoadedObjecthkbBlendCurveUtils   hkbblendcurveutilsreflection.cpp:75
 namespace f4m_141a6a580 {

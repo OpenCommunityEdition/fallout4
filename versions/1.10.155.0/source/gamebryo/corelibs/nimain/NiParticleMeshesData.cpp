@@ -10,9 +10,28 @@ void NiParticleMeshesData::SetMeshAt(unsigned short usIndex, NiAVObject *pkMesh)
     m_spParticleMeshes->SetAt(usIndex, pkMesh);
 }
 
+void NiParticleMeshesData::SetActiveVertexCount(unsigned short usActive) {
+    for (unsigned short i = usActive; i < m_usActive; ++i)
+        m_spParticleMeshes->DetachChildAt(i);
+    m_usActive = usActive <= m_usVertices ? usActive : m_usVertices;
+}
+
 void NiParticleMeshesData::LoadBinary(NiStream &kStream) {
     NiParticlesData::LoadBinary(kStream);
     kStream.ReadLinkID();
+}
+
+void NiParticleMeshesData::LinkObject(NiStream &kStream) {
+    NiParticlesData::LinkObject(kStream);
+    NiObject *pObjectFromLinkID = kStream.GetObjectFromLinkID();
+    m_spParticleMeshes = static_cast<NiNode *>(pObjectFromLinkID);
+}
+
+bool NiParticleMeshesData::RegisterStreamables(NiStream &kStream) {
+    if (!NiParticlesData::RegisterStreamables(kStream))
+        return false;
+    m_spParticleMeshes->RegisterStreamables(kStream);
+    return true;
 }
 
 void NiParticleMeshesData::SaveBinary(NiStream &kStream) {

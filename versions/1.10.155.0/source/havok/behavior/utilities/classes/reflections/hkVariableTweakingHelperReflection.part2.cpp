@@ -3,61 +3,6 @@
 #include <intrin.h>
 #include <windows.h>
 
-// @f4 0x141def6d0
-// hkVariableTweakingHelper::staticClass   hkvariabletweakinghelperreflection.cpp:287
-namespace f4m_141def6e0 {
-extern unsigned char hkVariableTweakingHelperClass_f[];
-
-void* hkVariableTweakingHelper_staticClass()
-{
-    return hkVariableTweakingHelperClass_f;
-}
-}   // namespace f4m_141def6e0
-
-// @f4 0x141def6e0
-// hkVariableTweakingHelper::BoolVariableInfo::staticClass   hkvariabletweakinghelperreflection.cpp:65
-namespace f4m_141def6f0 {
-extern unsigned char hkVariableTweakingHelperBoolVariableInfoClass_f[];
-
-void* hkVariableTweakingHelper_BoolVariableInfo_staticClass()
-{
-    return hkVariableTweakingHelperBoolVariableInfoClass_f;
-}
-}   // namespace f4m_141def6f0
-
-// @f4 0x141def6f0
-// hkVariableTweakingHelper::IntVariableInfo::staticClass   hkvariabletweakinghelperreflection.cpp:118
-namespace f4m_141def700 {
-extern unsigned char hkVariableTweakingHelperIntVariableInfoClass_f[];
-
-void* hkVariableTweakingHelper_IntVariableInfo_staticClass()
-{
-    return hkVariableTweakingHelperIntVariableInfoClass_f;
-}
-}   // namespace f4m_141def700
-
-// @f4 0x141def700
-// hkVariableTweakingHelper::RealVariableInfo::staticClass   hkvariabletweakinghelperreflection.cpp:171
-namespace f4m_141def710 {
-extern unsigned char hkVariableTweakingHelperRealVariableInfoClass_f[];
-
-void* hkVariableTweakingHelper_RealVariableInfo_staticClass()
-{
-    return hkVariableTweakingHelperRealVariableInfoClass_f;
-}
-}   // namespace f4m_141def710
-
-// @f4 0x141def710
-// hkVariableTweakingHelper::Vector4VariableInfo::staticClass   hkvariabletweakinghelperreflection.cpp:227
-namespace f4m_141def720 {
-extern unsigned char hkVariableTweakingHelperVector4VariableInfoClass_f[];
-
-void* hkVariableTweakingHelper_Vector4VariableInfo_staticClass()
-{
-    return hkVariableTweakingHelperVector4VariableInfoClass_f;
-}
-}   // namespace f4m_141def720
-
 // @f4 0x141def720
 // finishLoadedObjecthkVariableTweakingHelperBoolVariableInfo   hkvariabletweakinghelperreflection.cpp:72
 namespace f4m_141def730 {

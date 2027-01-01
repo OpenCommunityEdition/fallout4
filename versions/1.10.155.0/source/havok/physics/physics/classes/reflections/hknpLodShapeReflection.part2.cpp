@@ -4,28 +4,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141e06410
-// hknpLodShape::LevelOfDetailInfo::staticClass   hknplodshapereflection.cpp:65
-namespace f4m_141e06420 {
-extern unsigned char hknpLodShapeLevelOfDetailInfoClass_f[];
-
-void* hknpLodShape_LevelOfDetailInfo_staticClass()
-{
-    return hknpLodShapeLevelOfDetailInfoClass_f;
-}
-}   // namespace f4m_141e06420
-
-// @f4 0x141e06420
-// hknpLodShape::staticClass   hknplodshapereflection.cpp:119
-namespace f4m_141e06430 {
-extern unsigned char hknpLodShapeClass_f[];
-
-void* hknpLodShape_staticClass()
-{
-    return hknpLodShapeClass_f;
-}
-}   // namespace f4m_141e06430
-
 // @f4 0x141e06430
 // cleanupLoadedObjecthknpLodShapeLevelOfDetailInfo   hknplodshapereflection.cpp:72
 namespace f4m_141e06440 {

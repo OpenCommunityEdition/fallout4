@@ -1321,133 +1321,6 @@ uint32_t lambda_caf8147c_op_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_140344ff0
 
-// @f4 0x140345020
-// <lambda_baf34b6d7a6c57298ba679373bcf0ac3>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140345030 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_baf34b6d_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140345030
-
-// @f4 0x1403450a0
-// <lambda_ad4efa00a2fe3aecad51c1633f8eb27b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403450b0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ad4efa00_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403450b0
-
-// @f4 0x140345130
-// <lambda_7d4c07765bffe96ffaf85dc81324dea0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140345140 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_7d4c0776_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140345140
-
-// @f4 0x140345180
-// <lambda_7d4c07765bffe96ffaf85dc81324dea0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140345190 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7d4c0776(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140345190
-
-// @f4 0x140345200
-// <lambda_d29d5df3d22534e856ba2e0331b85959>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140345210 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_d29d5df3_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140345210
-
-// @f4 0x140345220
-// <lambda_d29d5df3d22534e856ba2e0331b85959>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140345230 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d29d5df3(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140345230
-
 // @f4 0x140345aa0
 // TESObjectMISC::`scalar deleting destructor'
 namespace f4m_140345ab0 {
@@ -1471,44 +1344,6 @@ Obj* TESObjectMISC_scalar_deleting_destructor(Obj* self, int flag)
     return self;
 }
 }   // namespace f4m_140345ab0
-
-// @f4 0x1429c63f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429c6400 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429c6400
-
-// @f4 0x1429c6400
-// `anonymous namespace'::`dynamic initializer for 'DefaultModMap''   tesobjectmisc.cpp:51
-namespace f4m_1429c6410 {
-void destroy_DefaultModMap();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_DefaultModMap()
-{
-    atexit_f(destroy_DefaultModMap);
-}
-}   // namespace f4m_1429c6410
-
-// @f4 0x1429c6410
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c6420 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c6420
 
 // @f4 0x1429c6420
 // `anonymous namespace'::`dynamic initializer for 'MISCregister''   tesobjectmisc.cpp:49
@@ -1539,16 +1374,6 @@ void init_sMiscItemFactory()
 	atexit_f(destroy_sMiscItemFactory);
 }
 }   // namespace f4m_1429c6450
-
-// @f4 0x142b65550
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b65560 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b65560
 
 // @f4 0x142b65560
 // `anonymous namespace'::`dynamic atexit destructor for 'DefaultModMap''

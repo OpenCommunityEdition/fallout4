@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TriFileIO.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) FffTriHeaderS;
+struct __declspec(dllexport) FffTriMorphS;
+
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "facegen/trifileio.hpp"

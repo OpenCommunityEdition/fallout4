@@ -23,54 +23,6 @@
 #include "BSFixedString.h"
 #include <emmintrin.h>
 
-// @f4 0x14007fd70
-// BSExtraData::Compare   extradatalist.cpp:260
-namespace f4m_14007fd70 {
-struct ExtraData {
-    virtual void slot0();
-    virtual bool isEqual();
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t type;
-};
-
-bool BSExtraData_Compare(ExtraData* self, ExtraData* other)
-{
-    if (other && self->type == other->type)
-        return self->isEqual();
-    return true;
-}
-}   // namespace f4m_14007fd70
-
-// @f4 0x14007fd90
-// BSExtraData::CompareImpl   extradatalist.cpp:272
-namespace f4m_14007fd90 {
-// Always false (a trivial override).
-bool BSExtraData_CompareImpl()
-{
-    return false;
-}
-}   // namespace f4m_14007fd90
-
-// @f4 0x14007fda0
-// BSExtraData::CompareForUI   extradatalist.cpp:2699
-namespace f4m_14007fda0 {
-struct ExtraData {
-    virtual void slot0();
-    virtual bool isEqual();
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t type;
-};
-
-bool BSExtraData_CompareForUI(ExtraData* self, ExtraData* other)
-{
-    if (other && self->type == other->type)
-        return self->isEqual();
-    return true;
-}
-}   // namespace f4m_14007fda0
-
 // @f4 0x14007fdc0
 // BaseExtraList::SetHasExtra   extradatalist.cpp:549
 namespace f4m_14007fdc0 {
@@ -304,37 +256,6 @@ ExtraData* BaseExtraList_AddExtra(ExtraDataRecords* records, ExtraData* record)
 }
 }   // namespace f4m_140080410
 
-// @f4 0x140080480
-// BaseExtraList::RemoveExtra   extradatalist.cpp:680
-namespace f4m_140080480 {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-uint64_t BaseExtraList_UnlinkExtra(uint64_t, uint64_t);
-
-void BaseExtraList_RemoveExtra(uint64_t argument1,int64_t argument2,char argument3)
-
-
-
-{
-
-  uint64_t *value1;
-
-  
-
-  if (((argument2 != 0) &&
-
-      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra((uint64_t)(argument1),(uint64_t)(*(uint8_t *)(argument2 + 0x12))),
-
-      value1 != (uint64_t *)0x0)) && (argument3 != '\0')) {
-
-    (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(1));
-
-  }
-
-  return;
-
-}
-}   // namespace f4m_140080480
-
 // @f4 0x1400804c0
 // BaseExtraList::RemoveExtra   extradatalist.cpp:697
 namespace f4m_1400804c0 {
@@ -563,27 +484,6 @@ uint32_t BaseExtraList_ItemsInList(ListHolder* self)
 }
 }   // namespace f4m_1400806e0
 
-// @f4 0x140080710
-// BaseExtraList::HasExtra   extradatalist.cpp:512
-namespace f4m_140080710 {
-struct BitSet {
-    char pad10[0x10];
-    uint8_t* data;
-};
-
-bool BaseExtraList_HasExtra(BitSet* self, uint8_t index)
-{
-    uint8_t* d = self->data;
-    bool result = false;
-    if (d) {
-        uint32_t byte = index >> 3;
-        if (byte < 0x1b)
-            result = (d[byte] & (1u << (index & 7))) != 0;
-    }
-    return result;
-}
-}   // namespace f4m_140080710
-
 // @f4 0x140080750
 // ExtraDataList::ExtraDataList   extradatalist.cpp:780
 namespace f4m_140080750 {
@@ -801,30 +701,6 @@ bool ExtraDataList::ShouldClearFor(EXTRA_DATA_TYPE aeType, CLEAR_FOR aeFor)
     return result;
 }
 }   // namespace f4m_1400824e0
-
-// @f4 0x1400828b0
-// ExtraDataList::CompareListForContainer   extradatalist.cpp:2639
-namespace f4m_1400828b0 {
-void ExtraDataList_CompareList(void*, void*, void (*)());
-void ComparisonQualifiers_ContainerQualifier();
-
-void ExtraDataList_CompareListForContainer(void* apArg1, void* apArg2)
-{
-    ExtraDataList_CompareList(apArg1, apArg2, ComparisonQualifiers_ContainerQualifier);
-}
-}   // namespace f4m_1400828b0
-
-// @f4 0x1400828d0
-// ExtraDataList::CompareListForUI   extradatalist.cpp:2647
-namespace f4m_1400828d0 {
-void ExtraDataList_CompareList(void*, void*, void (*)());
-void ComparisonQualifiers_UIQualifier();
-
-void ExtraDataList_CompareListForUI(void* apArg1, void* apArg2)
-{
-    ExtraDataList_CompareList(apArg1, apArg2, ComparisonQualifiers_UIQualifier);
-}
-}   // namespace f4m_1400828d0
 
 // @f4 0x140085bb0
 // ExtraDataList::SetAnimationGraphManager   extradatalist.cpp:6423
@@ -1502,30 +1378,6 @@ void ExtraDataList_SetRank(ExtraDataList* list, int32_t value)
     scope.Leave();
 }
 }   // namespace f4m_140086ab0
-
-// @f4 0x140086e60
-// ExtraDataList::SetHealth   extradatalist.cpp:6781
-namespace f4m_140086e60 {
-// Resolves the source object for the request.  src: reasoned name
-extern "C" void* ExtraDataList_GetInstanceData(void* owner);
-// Counts the uses of the resolved object.  src: reasoned name
-extern "C" uint32_t TESHealthForm_GetFormHealth(void* request, void* object);
-// Applies the computed volume scale to the owner.  src: reasoned name
-extern "C" void ExtraDataList_SetHealthPerc(void* owner, float scale);
-
-// Scales the requested volume by the object's use count, when it has one.
-// src: reasoned name
-void ScaleVolumeByUseCount(void* owner, void* request, float volume)
-{
-    void* object = ExtraDataList_GetInstanceData(owner);
-    uint32_t count = TESHealthForm_GetFormHealth(request, object);
-
-    if (count != 0) {
-        float scale = volume / (float)count;
-        ExtraDataList_SetHealthPerc(owner, scale);
-    }
-}
-}   // namespace f4m_140086e60
 
 // @f4 0x140087160
 // ExtraDataList::SetCurrentCharge   extradatalist.cpp:6838
@@ -12044,28 +11896,6 @@ Out* ExtraDataList_GetStartingLocation(void* a, Out* out, void* b)
     return out;
 }
 }   // namespace f4m_140096130
-
-// @f4 0x140096170
-// ExtraDataList::GetStartingAnglePtr   extradatalist.cpp:7271
-namespace f4m_140096170 {
-extern void* ExtraDataList_SetStartingPositionPtr();
-
-void* ExtraDataList_GetStartingAnglePtr()
-{
-    return (char*)ExtraDataList_SetStartingPositionPtr() + 0x24;
-}
-}   // namespace f4m_140096170
-
-// @f4 0x140096190
-// ExtraDataList::GetStartingLocationPtr   extradatalist.cpp:7279
-namespace f4m_140096190 {
-extern void* ExtraDataList_SetStartingPositionPtr();
-
-void* ExtraDataList_GetStartingLocationPtr()
-{
-    return (char*)ExtraDataList_SetStartingPositionPtr() + 0x18;
-}
-}   // namespace f4m_140096190
 
 // @f4 0x140096250
 // ExtraDataList::SetStartingWorldOrCell   extradatalist.cpp:7302
@@ -28087,39 +27917,6 @@ void* Pair_1400b0650::RoomRefData_scalar_deleting_destructor(uint32_t flags)
 }
 }   // namespace f4m_1400b0650
 
-// @f4 0x1400b06c0
-// `anonymous namespace'::SearchLinkedRefChildrenFunctor::`scalar deleting destructor'
-namespace f4m_1400b06c0 {
-struct MemoryManager;
-struct SearchLinkedRefChildrenFunctor
-{
-    const void* vtable;
-
-    SearchLinkedRefChildrenFunctor* SearchLinkedRefChildrenFunctor_scalar_deleting_destructor(uint32_t deletionFlags);
-};
-
-extern const char DAT_142c51f90;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-SearchLinkedRefChildrenFunctor* SearchLinkedRefChildrenFunctor::SearchLinkedRefChildrenFunctor_scalar_deleting_destructor(
-    uint32_t deletionFlags)
-{
-    vtable = &DAT_142c51f90;
-    const uint32_t freeStorage = 1;
-    if (deletionFlags & freeStorage)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400b06c0
-
 // @f4 0x1400b0710
 // ExtraAnimSounds::SoundData::`scalar deleting destructor'
 namespace f4m_1400b0710 {
@@ -28153,40 +27950,6 @@ ObjectWithState* ExtraAnimSounds_SoundData_scalar_deleting_destructor(ObjectWith
     return object;
 }
 }   // namespace f4m_1400b0710
-
-// @f4 0x1400b0770
-// `anonymous namespace'::VoiceTypeFinder::`scalar deleting destructor'
-namespace f4m_1400b0770 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c51f78;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* VoiceTypeFinder_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c51f78;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1400b0770
 
 // @f4 0x1400b08a0
 // BSTArray<unsigned int,BSTArrayHeapAllocator>::Add   bstarray.inl:584

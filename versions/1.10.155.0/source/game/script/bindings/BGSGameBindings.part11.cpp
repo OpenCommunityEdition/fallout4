@@ -15,72 +15,6 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 
-// @f4 0x1413bfbd0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_1413bfbe0 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_1413bfbe0
-
-// @f4 0x1413bfc30
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_1413bfc40 {
-namespace {
-
-// A single byte-sized state flag stored by the owner.
-struct StateFlag {
-    bool value;
-};
-
-// The polymorphic helper consulted by the owner.
-struct StateProbe {
-    virtual void probe0() = 0;
-    virtual void probe1() = 0;
-    virtual void probe2() = 0;
-    virtual void probe3() = 0;
-    virtual bool evaluate(StateFlag* flag) = 0;
-};
-
-// Owner layout: byte flags first, the probe object second.
-struct StateOwner {
-    StateFlag* flags;
-    StateProbe* probe;
-};
-
-} // namespace
-
-// lambda_8070c6ed_op_call: 43 bytes.
-// If a flag is supplied, ask the probe to evaluate it and fold the
-// answer into the owner's flag byte. Always succeeds.
-int lambda_8070c6ed_op_call(StateOwner* self, void* unused, StateFlag* flag)
-{
-    if (flag)
-        self->flags->value &= self->probe->evaluate(flag);
-    return true;
-}
-}   // namespace f4m_1413bfc40
-
 // @f4 0x1413bfd30
 // GameScript::`anonymous namespace'::PlayBinkFunctor::operator()   bgsgamebindings.cpp:140
 namespace f4m_1413bfd40 {
@@ -703,29 +637,6 @@ void GameScript_st_Game_Error(Object_1413c02f0* apArg1, int apArg2, void* apArg3
     BSScript_ICachedErrorMessage_dtor(&tmp);
 }
 }   // namespace f4m_1413c02f0
-
-// @f4 0x1413c0390
-// GameScript::`anonymous namespace'::st_Game_FadeOutGame   bgsgamebindings.cpp:289
-namespace f4m_1413c03a0 {
-namespace BSScript { class IVirtualMachine; }
-
-class IFadeDoneCallback;
-
-namespace SendUIMessage {
-void ShowFaderMenu(bool abFadingOut, bool abBlackFade, float afFadeDuration, bool abStayFaded, float afSecsBeforeFade,
-    IFadeDoneCallback* apCallback, bool abPauseGame, unsigned int auiStackID);
-}
-
-namespace GameScript {
-
-// src: STRING "FadeOutGame" (native function of the script class Game)
-void st_Game_FadeOutGame(BSScript::IVirtualMachine*, unsigned int, void*, bool abFadingOut, bool abBlackFade, float afSecsBeforeFade, float afFadeDuration, bool abStayFaded)
-{
-    SendUIMessage::ShowFaderMenu(abFadingOut, abBlackFade, afFadeDuration, abStayFaded, afSecsBeforeFade, 0, true, 0);
-}
-
-}
-}   // namespace f4m_1413c03a0
 
 // @f4 0x1413c03d0
 // GameScript::`anonymous namespace'::st_Game_FastTravel   bgsgamebindings.cpp:300
@@ -1906,19 +1817,6 @@ float GameScript_st_Game_GetRealHoursPassed(void)
 }
 }   // namespace f4m_1413c15c0
 
-// @f4 0x1413c1630
-// GameScript::`anonymous namespace'::st_Game_GetXPForLevel   bgsgamebindings.cpp:711
-namespace f4m_1413c1640 {
-float GamePlayFormulas_GetRequiredExperiencePoints(int index);
-
-int64_t GameScript_st_Game_GetXPForLevel(int32_t unk0, int32_t unk1, int32_t unk2, int32_t index)
-{
-    if (index != 0)
-        return (int64_t)GamePlayFormulas_GetRequiredExperiencePoints(index);
-    return 0;
-}
-}   // namespace f4m_1413c1640
-
 // @f4 0x1413c1660
 // GameScript::`anonymous namespace'::st_Game_IncrementSkill   bgsgamebindings.cpp:726
 namespace f4m_1413c1670 {
@@ -2174,86 +2072,6 @@ void st_Game_IncrementStat(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 }
 }   // namespace f4m_1413c1750
 
-// @f4 0x1413c18f0
-// GameScript::`anonymous namespace'::st_Game_IsActivateControlsEnabled   bgsgamebindings.cpp:765
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1900 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsActivateControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->OtherEventEnabled(2);
-}
-}   // namespace f4m_1413c1900
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1910
-// GameScript::`anonymous namespace'::st_Game_IsVATSControlsEnabled   bgsgamebindings.cpp:776
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1920 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsVATSControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->OtherEventEnabled(0x10);
-}
-}   // namespace f4m_1413c1920
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1930
-// GameScript::`anonymous namespace'::st_Game_IsCamSwitchControlsEnabled   bgsgamebindings.cpp:787
-namespace f4m_1413c1940 {
-// Same code as 0x140181c00 (matched). Original name unknown.
-
-extern void* DAT_1459da218;
-void PlayerControls_QAllowChangePOV(void*);
-
-void GameScript_st_Game_IsCamSwitchControlsEnabled()
-{
-    PlayerControls_QAllowChangePOV(DAT_1459da218);
-}
-}   // namespace f4m_1413c1940
-
-// @f4 0x1413c1950
-// GameScript::`anonymous namespace'::st_Game_IsFastTravelControlsEnabled   bgsgamebindings.cpp:798
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1960 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsFastTravelControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->OtherEventEnabled(4);
-}
-}   // namespace f4m_1413c1960
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
 // @f4 0x1413c1970
 // GameScript::`anonymous namespace'::st_Game_IsFastTravelEnabled   bgsgamebindings.cpp:809
 namespace f4m_1413c1980 {
@@ -2290,156 +2108,6 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* arg0, uint32_t arg1)
 }
 }   // namespace f4m_1413c1980
 
-// @f4 0x1413c19f0
-// GameScript::`anonymous namespace'::st_Game_IsFavoritesControlsEnabled   bgsgamebindings.cpp:821
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1a00 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsFavoritesControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->OtherEventEnabled(0x20);
-}
-}   // namespace f4m_1413c1a00
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1a10
-// GameScript::`anonymous namespace'::st_Game_IsFightingControlsEnabled   bgsgamebindings.cpp:832
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1a20 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsFightingControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->UserEventEnabled(0x40);
-}
-}   // namespace f4m_1413c1a20
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1a30
-// GameScript::`anonymous namespace'::st_Game_IsJournalControlsEnabled   bgsgamebindings.cpp:843
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1a40 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsJournalControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->OtherEventEnabled(1);
-}
-}   // namespace f4m_1413c1a40
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1a50
-// GameScript::`anonymous namespace'::st_Game_IsJumpingControlsEnabled   bgsgamebindings.cpp:854
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1a60 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsJumpingControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->UserEventEnabled(0x400);
-}
-}   // namespace f4m_1413c1a60
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1a70
-// GameScript::`anonymous namespace'::st_Game_IsLookingControlsEnabled   bgsgamebindings.cpp:865
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1a80 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsLookingControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->UserEventEnabled(2);
-}
-}   // namespace f4m_1413c1a80
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1a90
-// GameScript::`anonymous namespace'::st_Game_IsMenuControlsEnabled   bgsgamebindings.cpp:876
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1aa0 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsMenuControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->UserEventEnabled(0x100);
-}
-}   // namespace f4m_1413c1aa0
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1ab0
-// GameScript::`anonymous namespace'::st_Game_IsMovementControlsEnabled   bgsgamebindings.cpp:887
-namespace f4m_1413c1ac0 {
-extern void* DAT_1458d0780;
-
-uint8_t BSInputEnableManager_UserEventEnabled(void*, uint32_t);
-
-bool GameScript_st_Game_IsMovementControlsEnabled()
-{
-    if (BSInputEnableManager_UserEventEnabled(DAT_1458d0780, 1) != 0) {
-        if (BSInputEnableManager_UserEventEnabled(DAT_1458d0780, 1024) != 0) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1413c1ac0
-
 // @f4 0x1413c1b00
 // GameScript::`anonymous namespace'::st_Game_IsPluginInstalled   bgsgamebindings.cpp:899
 namespace f4m_1413c1b10 {
@@ -2460,40 +2128,6 @@ bool GameScript_st_Game_IsPluginInstalled(void*, void*, void*, void* object)
     return false;
 }
 }   // namespace f4m_1413c1b10
-
-// @f4 0x1413c1b40
-// GameScript::`anonymous namespace'::st_Game_IsSneakingControlsEnabled   bgsgamebindings.cpp:911
-#pragma push_macro("F4_INPUT_ENABLE_DECL")
-namespace f4m_1413c1b50 {
-#ifndef F4_INPUT_ENABLE_DECL
-#define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
-#endif
-extern void* DAT_1458d0780;
-
-bool GameScript_st_Game_IsSneakingControlsEnabled()
-{
-    return static_cast<const BSInputEnableManager*>(DAT_1458d0780)->UserEventEnabled(0x80);
-}
-}   // namespace f4m_1413c1b50
-#pragma pop_macro("F4_INPUT_ENABLE_DECL")
-
-// @f4 0x1413c1b60
-// GameScript::`anonymous namespace'::st_Game_PassTime   bgsgamebindings.cpp:922
-namespace f4m_1413c1b70 {
-void TaskQueueInterface_QueuePlayerPassTime(void*, unsigned, unsigned);
-extern void* TaskQueueInterface_pInstance;
-
-void GameScript_st_Game_PassTime(void*, void*, void*, unsigned value)
-{
-    TaskQueueInterface_QueuePlayerPassTime(TaskQueueInterface_pInstance, value, 0);
-}
-}   // namespace f4m_1413c1b70
 
 // @f4 0x1413c1c70
 // GameScript::`anonymous namespace'::st_Game_QueryStat   bgsgamebindings.cpp:965
@@ -2635,23 +2269,6 @@ void GameScript_st_Game_QuitToMainMenu()
 	SendUIMessage_StartLoadingScreenFade(1, 1.0f, r1, 0.0f);
 }
 }   // namespace f4m_1413c1d50
-
-// @f4 0x1413c1db0
-// GameScript::`anonymous namespace'::st_Game_RequestAutosave   bgsgamebindings.cpp:994
-#pragma push_macro("F4_QUEUE_MANAGER_DECL")
-namespace f4m_1413c1dc0 {
-#ifndef F4_QUEUE_MANAGER_DECL
-#define F4_QUEUE_MANAGER_DECL
-class Manager140cf1220 { public: void QueueTask(unsigned); };
-#endif
-extern void* pSaveLoadManager;
-
-void GameScript_st_Game_RequestAutosave()
-{
-    static_cast<Manager140cf1220*>(pSaveLoadManager)->QueueTask(1);
-}
-}   // namespace f4m_1413c1dc0
-#pragma pop_macro("F4_QUEUE_MANAGER_DECL")
 
 // @f4 0x1413c1dd0
 // GameScript::`anonymous namespace'::st_Game_RequestModel   bgsgamebindings.cpp:1005
@@ -2827,23 +2444,6 @@ namespace GameScript
     }
 }
 }   // namespace f4m_1413c1de0
-
-// @f4 0x1413c1e70
-// GameScript::`anonymous namespace'::st_Game_RequestSave   bgsgamebindings.cpp:1017
-#pragma push_macro("F4_QUEUE_MANAGER_DECL")
-namespace f4m_1413c1e80 {
-#ifndef F4_QUEUE_MANAGER_DECL
-#define F4_QUEUE_MANAGER_DECL
-class Manager140cf1220 { public: void QueueTask(unsigned); };
-#endif
-extern void* pSaveLoadManager;
-
-void GameScript_st_Game_RequestSave()
-{
-    static_cast<Manager140cf1220*>(pSaveLoadManager)->QueueTask(2);
-}
-}   // namespace f4m_1413c1e80
-#pragma pop_macro("F4_QUEUE_MANAGER_DECL")
 
 // @f4 0x1413c1e90
 // GameScript::`anonymous namespace'::st_Game_RewardPlayerXP   bgsgamebindings.cpp:1029
@@ -4186,62 +3786,6 @@ void f_41_st_Game_UsingGamepad_Game_UsingGamepad()
 }
 }   // namespace f4m_1413c5b50
 
-// @f4 0x1413c5b70
-// <lambda_c9b04b667951b72c68e3d5e2c9a635d7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1413c5b80 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_c9b04b66_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1413c5b80
-
-// @f4 0x1413c5c80
-// <lambda_4621e94e44b8c5d36bfb79bee303f232>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1413c5c90 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_4621e94e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1413c5c90
-
-// @f4 0x1413c5ca0
-// <lambda_4621e94e44b8c5d36bfb79bee303f232>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1413c5cb0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_4621e94e(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_1413c5cb0
-
 // @f4 0x1413c5e00
 // BSScript::Internal::CreateVarFromValue<TESObjectREFR>   bsscripttypetraitsobject.inl:44
 namespace f4m_1413c5e10 {
@@ -5504,28 +5048,6 @@ void* Internal_CachedErrorMessageImpl_ctor(CachedErrorMessageImpl* object, void*
     return object;
 }
 }   // namespace f4m_1413c7630
-
-// @f4 0x1413c7660
-// GameScript::ConcreteDelayFunctorFactory<GameScript::`anonymous namespace'::PlayBinkFunctor,25>::ConcreteDelayFunctorFactory<GameScript::`anonymous namespace'::PlayBinkFunctor,25>   bgsgamescriptdelayfunctor.h:131
-namespace f4m_1413c7670 {
-// GameScript::ConcreteDelayFunctorFactory<PlayBinkFunctor, 25>
-struct PlayBinkFunctorFactory
-{
-    const void* vtable;
-};
-
-extern const void* const DAT_142d9ce98[];  // ConcreteDelayFunctorFactory<PlayBinkFunctor, 25> vftable
-
-void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, PlayBinkFunctorFactory* factory);  // DelayFunctorFactory registry: register type
-
-// src: RTTI ConcreteDelayFunctorFactory<PlayBinkFunctor,25> (constructor: vtable store, then registers the factory)
-PlayBinkFunctorFactory* PlayBinkFunctorFactory_Construct(PlayBinkFunctorFactory* factory)
-{
-    factory->vtable = DAT_142d9ce98;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x19, factory);
-    return factory;
-}
-}   // namespace f4m_1413c7670
 
 // @f4 0x1413c7690
 // BSScript::NativeFunction0<BSScript::StaticFunctionTag,int>::NativeFunction0<BSScript::StaticFunctionTag,int>   bsscriptnativefunctionimpl.inl:56
@@ -6941,29 +6463,6 @@ void Internal_CachedErrorMessageImpl_dtor(void* object) {
 }
 }   // namespace f4m_1413c97d0
 
-// @f4 0x1413c97e0
-// GameScript::ConcreteDelayFunctorFactory<GameScript::`anonymous namespace'::PlayBinkFunctor,25>::~ConcreteDelayFunctorFactory<GameScript::`anonymous namespace'::PlayBinkFunctor,25>   bgsgamescriptdelayfunctor.h:132
-namespace f4m_1413c97f0 {
-// GameScript::ConcreteDelayFunctorFactory<PlayBinkFunctor, 25>
-struct PlayBinkFunctorFactory
-{
-    const void* vtable;
-};
-
-extern const void* const DAT_142d9ce98[];  // ConcreteDelayFunctorFactory<PlayBinkFunctor, 25> vftable
-
-void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
-void GameScript_DelayFunctorFactory_dtor(PlayBinkFunctorFactory* factory);  // DelayFunctorFactory base destructor
-
-// src: RTTI ConcreteDelayFunctorFactory<PlayBinkFunctor,25> (destructor: unregisters the type, then the base destructor)
-void PlayBinkFunctorFactory_Destruct(PlayBinkFunctorFactory* factory)
-{
-    factory->vtable = DAT_142d9ce98;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x19);
-    GameScript_DelayFunctorFactory_dtor(factory);
-}
-}   // namespace f4m_1413c97f0
-
 // @f4 0x1413c9a50
 // GameScript::`anonymous namespace'::PlayBinkFunctor::~PlayBinkFunctor
 namespace f4m_1413c9a60 {
@@ -7021,41 +6520,6 @@ CachedErrorMessageImpl_5d7495b6* CachedErrorMessageImpl_5d7495b6::ScalarDeleting
     return this;
 }
 }   // namespace f4m_1413c9ab0
-
-// @f4 0x1413c9b10
-// GameScript::ConcreteDelayFunctorFactory<GameScript::`anonymous namespace'::PlayBinkFunctor,25>::`scalar deleting destructor'
-namespace f4m_1413c9b20 {
-// GameScript::ConcreteDelayFunctorFactory<PlayBinkFunctor, 25>
-struct PlayBinkFunctorFactory
-{
-    const void* vtable;
-};
-
-extern const void* const DAT_142d9ce98[];  // ConcreteDelayFunctorFactory<PlayBinkFunctor, 25> vftable
-
-extern int DAT_1438cce00;       // memory manager init state
-extern uint8_t DAT_1438cc980[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
-void GameScript_DelayFunctorFactory_dtor(PlayBinkFunctorFactory* factory);  // DelayFunctorFactory base destructor
-
-// src: RTTI ConcreteDelayFunctorFactory<PlayBinkFunctor,25>, virtual slot 0 (scalar deleting destructor)
-PlayBinkFunctorFactory* PlayBinkFunctorFactory_ScalarDeletingDestructor(PlayBinkFunctorFactory* factory, uint32_t flags)
-{
-    factory->vtable = DAT_142d9ce98;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x19);
-    GameScript_DelayFunctorFactory_dtor(factory);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, factory, false);
-    }
-    return factory;
-}
-}   // namespace f4m_1413c9b20
 
 // @f4 0x1413c9b80
 // BSScript::NativeFunction0<BSScript::StaticFunctionTag,int>::`scalar deleting destructor'
@@ -7911,37 +7375,6 @@ void* BSScript_NativeLatentFunction6_scalar_deleting_destructor(void* apArg1, in
     return apArg1;
 }
 }   // namespace f4m_1413ca850
-
-// @f4 0x1413ca8a0
-// GameScript::`anonymous namespace'::FadeThenMainMenuCallback::`scalar deleting destructor'
-namespace f4m_1413ca8b0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IFadeDoneCallback, vtable slot 0 is its scalar deleting destructor)
-class IFadeDoneCallback
-{
-public:
-	virtual ~IFadeDoneCallback() {}
-
-	void* GameScript_FadeThenMainMenuCallback_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IFadeDoneCallback::GameScript_FadeThenMainMenuCallback_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IFadeDoneCallback::~IFadeDoneCallback();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1413ca8b0
 
 // @f4 0x1413ca8f0
 // GameScript::`anonymous namespace'::PlayBinkFunctor::`scalar deleting destructor'
@@ -10120,43 +9553,6 @@ void* ScriptArrayRef::BSScript_TypeTraits_GetFromStackFrame(unsigned int a_index
 }
 }   // namespace f4m_1413cc4b0
 
-// @f4 0x1413cc4e0
-// GameScript::ConcreteDelayFunctorFactory<GameScript::`anonymous namespace'::PlayBinkFunctor,25>::GetFunctorType   bgsgamescriptdelayfunctor.h:140
-namespace f4m_1413cc4f0 {
-namespace GameScript {
-namespace {
-class PlayBinkFunctor;
-}
-
-template <class Functor, uint32_t TypeID>
-class ConcreteDelayFunctorFactory;
-
-const uint32_t kPlayBinkFunctorTypeID = 25;
-
-// src: RTTI identifies the functor and its type ID in the factory specialization.
-uint32_t GetFunctorTypeID(const ConcreteDelayFunctorFactory<PlayBinkFunctor, kPlayBinkFunctorTypeID>*)
-{
-    return kPlayBinkFunctorTypeID;
-}
-}
-}   // namespace f4m_1413cc4f0
-
-// @f4 0x1413cc4f0
-// GameScript::`anonymous namespace'::PlayBinkFunctor::GetType   bgsgamebindings.cpp:120
-namespace f4m_1413cc500 {
-namespace GameScript {
-namespace {
-class PlayBinkFunctor;
-}
-
-// src: RTTI identifies the functor and the matching ID in its factory specialization.
-uint32_t GetFunctorTypeID(const PlayBinkFunctor*)
-{
-    return 25;
-}
-}
-}   // namespace f4m_1413cc500
-
 // @f4 0x1413cc500
 // BSScript::NativeFunction0<BSScript::StaticFunctionTag,int>::HasStub   bsscriptnativefunctionimpl.inl:160
 namespace f4m_1413cc510 {
@@ -10693,16 +10089,6 @@ bool BSScript_NativeFunction6_HasStub(Attached12ed* self)
     return self->attached != NULL;
 }
 }   // namespace f4m_1413cc720
-
-// @f4 0x1413cc720
-// GameScript::`anonymous namespace'::PlayBinkFunctor::IsLatent   bgsgamebindings.cpp:113
-namespace f4m_1413cc730 {
-// Always true (a trivial override).
-bool GameScript_PlayBinkFunctor_IsLatent()
-{
-    return true;
-}
-}   // namespace f4m_1413cc730
 
 // @f4 0x1413cc730
 // BSScript::NativeFunction0<BSScript::StaticFunctionTag,int>::MarshallAndDispatch   bsscriptnativefunctionimpl.inl:149
@@ -14015,19 +13401,6 @@ bool NativeFunction_1413ce660::MarshallAndDispatch(
 }
 }   // namespace f4m_1413ce660
 
-// @f4 0x1413ce870
-// GameScript::`anonymous namespace'::FadeThenMainMenuCallback::OnFadeComplete   bgsgamebindings.cpp:954
-namespace f4m_1413ce880 {
-extern char* appMain;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameScript_FadeThenMainMenuCallback_OnFadeComplete()
-{
-    char* v1 = appMain;
-    *reinterpret_cast<uint8_t*>((v1 + 0x25)) = 0x1;
-}
-}   // namespace f4m_1413ce880
-
 // @f4 0x1413ce880
 // BSScript::TypeTraits<ActorValueInfo *>::QTypeInfo   bsscripttypetraitsobject.inl:287
 namespace f4m_1413ce890 {
@@ -14195,79 +13568,6 @@ bool __fastcall CheckSlot_1413cec70(void* obj) {
 }
 }   // namespace f4m_1413cec70
 
-// @f4 0x1413cecd0
-// GameScript::`anonymous namespace'::PlayBinkFunctor::WantsRequeue   bgsgamebindings.cpp:107
-namespace f4m_1413cece0 {
-extern void* DAT_1458d0898;
-
-void UI_GetMenuOpen(void*, void*);
-void* InterfaceStrings_QPlayBinkMenu();
-
-void GameScript_PlayBinkFunctor_WantsRequeue()
-{
-    void* value = DAT_1458d0898;
-    UI_GetMenuOpen(value, InterfaceStrings_QPlayBinkMenu());
-}
-}   // namespace f4m_1413cece0
-
-// @f4 0x142ad8e00
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ad8e10 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad8e10
-
-// @f4 0x142ad8e40
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ad8e50 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ad8e50
-
-// @f4 0x142ad8ea0
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142ad8eb0 {
-class BSFixedString;
-extern BSFixedString sBaseObjectNameC_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sBaseObjectNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor_2(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142ad8eb0
-
-// @f4 0x142ad8ed0
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142ad8ee0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor_2(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142ad8ee0
-
 // @f4 0x142ad8f00
 // GameScript::`anonymous namespace'::`dynamic initializer for 'sPlayBinkFunctorFactory''   bgsgamebindings.cpp:135
 namespace f4m_142ad8f10 {
@@ -14282,127 +13582,6 @@ void GameScript_init_sPlayBinkFunctorFactory()
     atexit_f(GameScript_destroy_sPlayBinkFunctorFactory);
 }
 }   // namespace f4m_142ad8f10
-
-// @f4 0x142ad8f30
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142ad8f40 {
-class BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sSelfVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor_2(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142ad8f40
-
-// @f4 0x142ad8f60
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142ad8f70 {
-class BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sStateVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor_2(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142ad8f70
-
-// @f4 0x142ad8f90
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142ad8fa0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor_2(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142ad8fa0
-
-// @f4 0x142ad8fc0
-// ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
-namespace f4m_142ad8fd0 {
-class BSFixedString;
-extern BSFixedString sUserFlagConditional_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void ScriptShared_destroy_sUserFlagConditional();
-int atexit_f(void (*cleanup)());
-
-void ScriptShared_init_sUserFlagConditional()
-{
-    BSFixedString_ctor_2(&sUserFlagConditional_f, "conditional");
-    atexit_f(ScriptShared_destroy_sUserFlagConditional);
-}
-}   // namespace f4m_142ad8fd0
-
-// @f4 0x142ad8ff0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ad9000 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ade644;
-extern float DAT_145ade648;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ade644 = fBS2HkScaleSC_f;
-	DAT_145ade648 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ad9000
-
-// @f4 0x142ad9020
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ad9030 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ade634;
-extern float DAT_145ade638;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ade634 = fHk2BSScaleSC;
-	DAT_145ade638 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ad9030
-
-// @f4 0x142bf96b0
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bf96c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bf96c0
-
-// @f4 0x142bf96c0
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bf96d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142bf96d0
 
 // @f4 0x142bf96d0
 // GameScript::`anonymous namespace'::`dynamic atexit destructor for 'sPlayBinkFunctorFactory''
@@ -14426,47 +13605,3 @@ void GameScript_destroy_sPlayBinkFunctorFactory()
     GameScript_DelayFunctorFactory_dtor(&sPlayBinkFunctorFactory_f);
 }
 }   // namespace f4m_142bf96e0
-
-// @f4 0x142bf9700
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bf9710 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142bf9710
-
-// @f4 0x142bf9710
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bf9720 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142bf9720
-
-// @f4 0x142bf9720
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bf9730 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142bf9730
-
-// @f4 0x142bf9730
-// ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''
-namespace f4m_142bf9740 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUserFlagConditional_f;
-void BSFixedString_dtor(void *object);
-
-void ScriptShared_destroy_sUserFlagConditional() { BSFixedString_dtor(&sUserFlagConditional_f); }
-}   // namespace f4m_142bf9740

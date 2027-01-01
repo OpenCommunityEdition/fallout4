@@ -1,10 +1,6 @@
 {
 "2": {
 "?BSGrassShaderMacros_Get@f4m_142825260@@YAPEAUShaderDefine@1@IPEAU21@@Z": "?Get@BSGrassShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
-"?BSGrassShaderMacros_GetPixelShaderID@f4m_142825480@@YAHH@Z": "?GetPixelShaderID@BSGrassShaderMacros@@YAII@Z",
-"?BSGrassShaderMacros_GetShaderVersion@f4m_142825490@@YAHPEAX@Z": "?GetShaderVersion@BSGrassShaderMacros@@YAIXZ",
-"?BSGrassShaderMacros_GetVertexShaderID@f4m_142825470@@YAHH@Z": "?GetVertexShaderID@BSGrassShaderMacros@@YAII@Z",
-"?GrassParam_ctor@f4m_142825230@@YAPEAUObject_142825230@1@PEAU21@@Z": "??0GrassParam@@QEAA@XZ",
 "__ImageBase": "_sub_140000000"
 }
 }

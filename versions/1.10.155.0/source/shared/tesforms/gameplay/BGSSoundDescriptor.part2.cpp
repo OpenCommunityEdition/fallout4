@@ -6,22 +6,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x1404be960
-// BGSSoundDescriptor::~BGSSoundDescriptor   bgssounddescriptor.cpp:18
-namespace f4m_1404be970 {
-// The destructor of BSISoundDescriptor: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-};
-
-BSISoundDescriptor::~BSISoundDescriptor()
-{
-}
-}   // namespace f4m_1404be970
-
 // @f4 0x1404be980
 // BGSSoundDescriptor::InitItem   bgssounddescriptor.cpp:24
 namespace f4m_1404be990 {
@@ -86,14 +70,3 @@ void MovementSettings::BGSSoundDescriptor_Load(RecordReader* reader)
     }
 }
 }   // namespace f4m_1404bea00
-
-// @f4 0x1404bea70
-// BGSSoundDescriptor::DoHasChildForm   bgssounddescriptor.cpp:64
-namespace f4m_1404bea80 {
-class BGSSoundDescriptor;
-
-bool BGSSoundDescriptor_DoHasChildForm(const BGSSoundDescriptor*)
-{
-    return false;
-}
-}   // namespace f4m_1404bea80

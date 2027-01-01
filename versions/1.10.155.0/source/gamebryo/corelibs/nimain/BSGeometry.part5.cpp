@@ -61,36 +61,6 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* a1, uint8_t* a2)
 }
 }   // namespace f4m_141bb0890
 
-// @f4 0x141bb0970
-// BSGeometry::LoadBinary   bsgeometry.cpp:350
-namespace f4m_141bb0980 {
-uint64_t NiAVObject_LoadBinary();
-uint64_t NiBound_LoadBinary(uint64_t, uint64_t);
-uint64_t NiStream_ReadLinkID(uint64_t);
-class DispatchInterface141bb0980_56 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint64_t BSGeometry_LoadBinary(uint64_t arg1, uint64_t arg2)
-{
-    NiAVObject_LoadBinary();
-    NiBound_LoadBinary(arg1 + 0x120, arg2);
-    NiStream_ReadLinkID(arg2);
-    NiStream_ReadLinkID(arg2);
-    NiStream_ReadLinkID(arg2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0980_56*>(value6)->Invoke(arg1 + 0x150, 8);
-    *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult6);
-    return callResult6;
-}
-}   // namespace f4m_141bb0980
-
 // @f4 0x141bb09e0
 // BSGeometry::LinkObject   bsgeometry.cpp:364
 namespace f4m_141bb09f0 {
@@ -1610,45 +1580,6 @@ void BSGeometry_SetRendererData(HandleHolder* self, void* handle)
 }
 }   // namespace f4m_141bb15e0
 
-// @f4 0x141bb15f0
-// BSGeometry::SetVertexDesc   bsgeometry.cpp:460
-namespace f4m_141bb1600 {
-// Reasoned: sets the value at 0x150 and mirrors it into the optional slot at 0x148.
-struct FUN_141bb1600_Object
-{
-    void BSGeometry_SetVertexDesc(void* value);
-
-    uint8_t unk000[0x148];
-    void**  mirror; // 0x148
-    void*   value;  // 0x150
-};
-
-void FUN_141bb1600_Object::BSGeometry_SetVertexDesc(void* v)
-{
-    void** m = mirror;
-    value = v;
-    if (m)
-        *m = v;
-}
-}   // namespace f4m_141bb1600
-
-// @f4 0x141bb1610
-// BSGeometry::GetVertexDesc   bsgeometry.cpp:475
-namespace f4m_141bb1620 {
-struct Obj_141bb1620 {
-    char pad[0x148];
-    void** primary;
-    void* fallback;
-};
-
-void* BSGeometry_GetVertexDesc(Obj_141bb1620* self)
-{
-    if (self->primary)
-        return *self->primary;
-    return self->fallback;
-}
-}   // namespace f4m_141bb1620
-
 // @f4 0x141bb1630
 // BSGeometry::BSGeometry   bsgeometry.cpp:43
 namespace f4m_141bb1640 {
@@ -1727,37 +1658,6 @@ void* BSGeometry_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141bb1830
-
-// @f4 0x141bb1890
-// BSGeometry::AttachProperty   bsgeometry.h:139
-namespace f4m_141bb18a0 {
-class ParticleData {
-public:
-    virtual void Reserved();
-    virtual void Destroy();
-
-    long referenceCount;
-};
-
-struct Particles {
-    char base[0x130];
-    ParticleData* data;
-};
-
-void BSGeometry_AttachProperty(Particles* particles, ParticleData* replacement)
-{
-    ParticleData* previous = particles->data;
-    if (previous == replacement)
-        return;
-
-    if (replacement)
-        _InterlockedIncrement(&replacement->referenceCount);
-
-    particles->data = replacement;
-    if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
-        previous->Destroy();
-}
-}   // namespace f4m_141bb18a0
 
 // @f4 0x141bb1930
 // BSShaderProperty::SetFlagNoRenderPassClear   bsshaderproperty.h:378

@@ -3,36 +3,6 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x141ac0e70
-// hkTrackerScanCalculator::createSnapshot   hktrackerscancalculator.cpp:16
-namespace f4m_141ac0e80 {
-struct Manager_141ac0e80
-{
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-};
-
-extern void* hkMemoryTracker_s_singleton;
-
-void hkTrackerTypeInit_registerTypes(Manager_141ac0e80* manager);
-uint64_t hkTrackerScanCalculator_createSnapshot(uint64_t arg1, uint64_t arg2, uint64_t arg3);
-
-uint64_t hkTrackerScanCalculator_createSnapshot_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    hkTrackerTypeInit_registerTypes((*reinterpret_cast<Manager_141ac0e80**>(&hkMemoryTracker_s_singleton)));
-    uint64_t result = hkTrackerScanCalculator_createSnapshot(arg1, arg2, arg3);
-    if ((*reinterpret_cast<Manager_141ac0e80**>(&hkMemoryTracker_s_singleton)) != 0)
-        (*reinterpret_cast<Manager_141ac0e80**>(&hkMemoryTracker_s_singleton))->unk38();
-    return result;
-}
-}   // namespace f4m_141ac0e80
-
 // @f4 0x141ac1620
 // hkTrackerLayoutBlock::`scalar deleting destructor'
 namespace f4m_141ac1630 {

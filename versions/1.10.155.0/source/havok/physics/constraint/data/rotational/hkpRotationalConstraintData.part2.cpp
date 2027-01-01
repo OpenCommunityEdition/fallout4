@@ -5,30 +5,6 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f77660
-// hkpRotationalConstraintData::setInWorldSpace   hkprotationalconstraintdata.cpp:23
-namespace f4m_141f77670 {
-void hkRotationf_set(void* member, void* value);
-
-// Hands the first value to the member at +0x30 and the second to the member at +0x60 (hkRotationf_set each).
-void hkpRotationalConstraintData_setInWorldSpace(char* object, void* first, void* second)
-{
-    hkRotationf_set(object + 0x30, first);
-    hkRotationf_set(object + 0x60, second);
-}
-}   // namespace f4m_141f77670
-
-// @f4 0x141f776a0
-// hkpRotationalConstraintData::getType   hkprotationalconstraintdata.cpp:59
-namespace f4m_141f776b0 {
-// hkpRotationalConstraintData::getType - virtual function slot 4.
-// Returns the constraint data type identifier.
-int hkpRotationalConstraintData_getType()
-{
-    return 16;
-}
-}   // namespace f4m_141f776b0
-
 // @f4 0x141f776b0
 // hkpRotationalConstraintData::isValid   hkprotationalconstraintdata.cpp:54
 namespace f4m_141f776c0 {
@@ -64,25 +40,6 @@ void* hkpRotationalConstraintData_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_141f776c0
-
-// @f4 0x141f77720
-// hkpRotationalConstraintData::getConstraintInfo   hkprotationalconstraintdata.cpp:35
-namespace f4m_141f77730 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpRotationalConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x80, apArg2);
-}
-}   // namespace f4m_141f77730
 
 // @f4 0x141f77740
 // hkpRotationalConstraintData::getRuntimeInfo   hkprotationalconstraintdata.cpp:40
@@ -145,17 +102,3 @@ Object* hkpRotationalConstraintData_Atoms_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_141f77770
-
-// @f4 0x141f77780
-// hkpRotationalConstraintData::Atoms::getAtoms   hkprotationalconstraintdata.h:48
-namespace f4m_141f77790 {
-struct Obj_141f77790
-{
-    void* hkpRotationalConstraintData_Atoms_getAtoms();
-};
-
-void* Obj_141f77790::hkpRotationalConstraintData_Atoms_getAtoms()
-{
-    return this;
-}
-}   // namespace f4m_141f77790

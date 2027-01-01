@@ -15,19 +15,12 @@
 "?BGSMod_Property_CompareWithin@FUN_1402f09e0_Value@f4m_1402f09e0@@QEBA_NPEBUFUN_1402f09e0_Range@2@@Z": "??$CompareWithin@H@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
 "?BGSMod_Property_Funcs@Property@BGSMod@f4m_1402f0ad0@@3QAY06Q6A_NVValue@Filter@23@PEBV4523@@ZA": "?Funcs@Property@BGSMod@@3PAY06P6A_NVValue@Filter@2@PEBV342@@ZA",
 "?BGSMod_Property_Funcs@f4m_1402f0ba0@@3PAY06P6A_NUValue@Property@BGSMod@1@PEBUMod@341@@ZA": "?Funcs@Property@BGSMod@@3PAY06P6A_NVValue@Filter@2@PEBV342@@ZA",
-"?BSResource_EntryDBBase_ForceLoadEntry@f4m_1402f0a80@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
-"?BSResource_Streamer_RescheduleEntry@f4m_1402f0a30@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?Compare@BridgeI@Property@BGSMod@f4m_1402f0ad0@@QEBA_NIPEBVTBO_InstanceData@4@PEBVValue@Filter@34@@Z": "?Compare@BridgeI@Property@BGSMod@@QEBA_NIPEBVTBO_InstanceData@@PEBVValue@Filter@3@@Z",
-"?DAT_1458cd0a0@f4m_1402f0a30@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458cd0a0@f4m_1402f0a80@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DoCompare@Property@BGSMod@f4m_1402f0ba0@@SA_NUValue@123@PEBUMod@123@@Z": "?DoCompare@Property@BGSMod@@YA_NVValue@Filter@2@PEBV342@@Z",
 "?IsLeftFloatNotGreater@f4m_1402f0950@@YA_NPEBURecord_1402f0950@1@0@Z": "??$CompareGE@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
 "?IsRecordValueGreater@f4m_1402f09a0@@YA_NPEBURecord_1402f09a0@1@0@Z": "??$CompareLT@H@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
 "?IsRecordValueGreaterOrEqual@f4m_1402f09b0@@YA_NPEBURecord_1402f09b0@1@0@Z": "??$CompareLE@H@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
 "?IsRecordValueLess@f4m_1402f09c0@@YA_NPEBURecord_1402f09c0@1@0@Z": "??$CompareGT@H@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
-"?IsRightFloatNotGreater@f4m_1402f0930@@YA_NPEBURecord_1402f0930@1@0@Z": "??$CompareLE@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z",
-"?lambda_3917b636_ctor@f4m_1402f0a20@@YAPEAIPEAIPEBI@Z": "<lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>",
-"?lambda_3917b636_op_call@f4m_1402f0a30@@YA_NAEBIAEBQEAX@Z": "<lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()",
-"?lambda_4b841932_op_call@f4m_1402f0a80@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_4b8419320259b2f2cc53891aa22d910e>::operator()"
+"?IsRightFloatNotGreater@f4m_1402f0930@@YA_NPEBURecord_1402f0930@1@0@Z": "??$CompareLE@M@Property@BGSMod@@YA_NVValue@Filter@1@PEBV231@@Z"
 }
 }

@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkxAnimatedQuaternion;
 
+#include "havok/common/scenedata/attributes/hkxanimatedquaternion.h"
 #include "havok/source/common/scenedata/attributes/hkxanimatedquaternion.h"
 

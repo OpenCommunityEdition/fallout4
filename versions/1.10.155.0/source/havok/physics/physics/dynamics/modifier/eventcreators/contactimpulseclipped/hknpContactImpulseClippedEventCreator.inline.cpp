@@ -2,5 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpSimulationThreadContext;
 
+#include "havok/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
+#include "havok/physics/physics/dynamics/solver/event/hknpsolverevents.h"
 #include "havok/source/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
 

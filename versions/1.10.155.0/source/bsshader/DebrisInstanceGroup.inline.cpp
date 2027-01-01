@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace NVFlex { class __declspec(dllexport) DebrisInstanceGroup; }
 namespace NVFlex { class __declspec(dllexport) DebrisInstanceNode; }
+class __declspec(dllexport) BSShader;
 class __declspec(dllexport) NiAVObject;
 namespace NVFlex { class __declspec(dllexport) DebrisInstanceGroupPass; }
 
@@ -13,7 +14,10 @@ namespace NVFlex { class __declspec(dllexport) DebrisInstanceGroupPass; }
 #include "bscore/bstarrayalg.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsshader.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/debrisinstancedata.h"
 #include "bsshader/debrisinstancegroup.h"

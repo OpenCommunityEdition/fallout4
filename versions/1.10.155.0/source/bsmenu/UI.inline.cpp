@@ -3,6 +3,7 @@
 struct __declspec(dllexport) BlurEvent;
 class __declspec(dllexport) MenuModeChangeEvent;
 class __declspec(dllexport) MenuOpenCloseEvent;
+class __declspec(dllexport) UI;
 class __declspec(dllexport) IMenu;
 
 #include <memory>
@@ -22,6 +23,9 @@ class __declspec(dllexport) IMenu;
 #include "bsmenu/uimessagequeue.h"
 #include "bssystem/bsfixedstring.h"
 #include "scaleform/kernel/sf_refcount.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template BSScrapArray<Scaleform::Ptr<IMenu>>::BSScrapArray(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> const &);
 template BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator>::BSTArray(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> const &);
@@ -30,6 +34,9 @@ template void BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator>::ConstructI
 template void BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::ConstructItems<Scaleform::Ptr<IMenu> const &>(unsigned int, unsigned int, Scaleform::Ptr<IMenu> const &);
 template unsigned int Find<Scaleform::Ptr<IMenu>, ArrayEqualFunctor<Scaleform::Ptr<IMenu>, Scaleform::Ptr<IMenu>>, BSTArrayHeapAllocator, Scaleform::Ptr<IMenu>>(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> const &, Scaleform::Ptr<IMenu> const &, unsigned int, ArrayEqualFunctor<Scaleform::Ptr<IMenu>, Scaleform::Ptr<IMenu>> const &);
 template unsigned int FindFirstGreaterThanSorted<Scaleform::Ptr<IMenu>, int (Scaleform::Ptr<IMenu> const &, Scaleform::Ptr<IMenu> const &), BSTArrayHeapAllocator, Scaleform::Ptr<IMenu>>(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> const &, Scaleform::Ptr<IMenu> const &, int (&)(Scaleform::Ptr<IMenu> const &, Scaleform::Ptr<IMenu> const &));
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, UIMenuEntry, BSTDefaultScatterTable<BSFixedString, UIMenuEntry>>>::ForEach<SetCaptureThreadIDFunc>(SetCaptureThreadIDFunc &) const;
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, UIMenuEntry, BSTDefaultScatterTable<BSFixedString, UIMenuEntry>>>::ForEach<CloseAllMenusFunctor>(CloseAllMenusFunctor &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<CloseAllMenusFunctor>(CloseAllMenusFunctor &) const;
 template bool IsInArray<Scaleform::Ptr<IMenu>, ArrayEqualFunctor<Scaleform::Ptr<IMenu>, Scaleform::Ptr<IMenu>>, BSTArrayHeapAllocator, Scaleform::Ptr<IMenu>>(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> const &, Scaleform::Ptr<IMenu> const &, ArrayEqualFunctor<Scaleform::Ptr<IMenu>, Scaleform::Ptr<IMenu>> const &);
 template bool IsInArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator, Scaleform::Ptr<IMenu>>(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> const &, Scaleform::Ptr<IMenu> const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, UIMenuEntry const &)>(void (&)(BSFixedString const &, UIMenuEntry const &), bool);
@@ -249,9 +256,24 @@ template BSTArrayConstIterator<Scaleform::Ptr<IMenu>> BSTArray<Scaleform::Ptr<IM
 template BSTArrayIterator<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>> BSTArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>, BSTSmallArrayHeapAllocator<512>>::end();
 
 #ifdef BETAVERSION
+template IMenu & mustDerefHelper::mustDerefT<IMenu>(IMenu *, char const *);
+template BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArrayConstIterator<BSTEventSink<DebugOverlayUpdateEvent> *>::BSTArrayConstIterator(BSTEventSink<DebugOverlayUpdateEvent> *const *);
+template BSTArrayIterator<BSTEventSink<DebugOverlayUpdateEvent> *>::BSTArrayIterator(BSTEventSink<DebugOverlayUpdateEvent> **);
+template BSTEventSource<DebugOverlayUpdateEvent>::BSTEventSource();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
+template BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<DebugOverlayUpdateEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<DebugOverlayUpdateEvent> *>::~BSTArrayIterator();
+template bool BSTArrayConstIterator<BSTEventSink<DebugOverlayUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<DebugOverlayUpdateEvent> *> const &) const;
+template BSTEventSink<DebugOverlayUpdateEvent> *& BSTArrayIterator<BSTEventSink<DebugOverlayUpdateEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<DebugOverlayUpdateEvent> *> & BSTArrayIterator<BSTEventSink<DebugOverlayUpdateEvent> *>::operator++();
+template void BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, UIMenuEntry, BSTDefaultScatterTable<BSFixedString, UIMenuEntry>>>::GetValue(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, UIMenuEntry &) const;
+template void BSTEventSource<DebugOverlayUpdateEvent>::Notify(DebugOverlayUpdateEvent const &);
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, UIMenuEntry, BSTDefaultScatterTable<BSFixedString, UIMenuEntry>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
+template BSTArrayIterator<BSTEventSink<DebugOverlayUpdateEvent> *> BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<DebugOverlayUpdateEvent> *> BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::end();
 #endif

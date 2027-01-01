@@ -67,17 +67,6 @@ void hkbHandIkControlsModifier_cloneNode(uint64_t argument1)
 }
 }   // namespace f4m_141edfa40
 
-// @f4 0x141edfa80
-// hkbHandIkControlsModifier::modify   hkbhandikcontrolsmodifier.cpp:84
-namespace f4m_141edfa90 {
-void hkbHandIkControlsModifierUtils_modifyInternal(void*, void*, void*);
-
-void hkbHandIkControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
-{
-    hkbHandIkControlsModifierUtils_modifyInternal(apArg1, apArg3, apArg3);
-}
-}   // namespace f4m_141edfa90
-
 // @f4 0x141edfa90
 // hkbHandIkControlsModifier::hkbHandIkControlsModifier   hkbhandikcontrolsmodifier.cpp:25
 namespace f4m_141edfaa0 {

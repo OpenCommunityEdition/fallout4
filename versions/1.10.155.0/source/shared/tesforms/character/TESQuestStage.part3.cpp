@@ -527,25 +527,6 @@ unsigned char TESQuestStageItem_Load(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_1405f9210
 
-// @f4 0x1405f92a0
-// TESQuestStageItem::LoadLogEntry   tesqueststage.cpp:310
-namespace f4m_1405f92b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void BGSLocalizedStringDL_LoadChunk(void*);
-
-void TESQuestStageItem_LoadLogEntry(Object* apArg1)
-{
-    BGSLocalizedStringDL_LoadChunk(&apArg1->m10);
-}
-}   // namespace f4m_1405f92b0
-
 // @f4 0x1405f92b0
 // TESQuestStageItem::InitItem   tesqueststage.cpp:332
 namespace f4m_1405f92c0 {
@@ -830,51 +811,6 @@ extern "C" int lambda_fd7e2e76_op_call(Cls_1405f99c0* self, Cls_1405f99c0_arg* a
     return 1;
 }
 }   // namespace f4m_1405f99c0
-
-// @f4 0x1405f9aa0
-// <lambda_28a45d4a76a7b4afce4d7afe6d59b60d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405f9ab0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_28a45d4a_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1405f9ab0
-
-// @f4 0x1405f9c00
-// <lambda_fcf00974730d86d624cf8e3a61b92b10>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405f9c10 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_fcf00974_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1405f9c10
-
-// @f4 0x1405f9c20
-// <lambda_fcf00974730d86d624cf8e3a61b92b10>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405f9c30 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_fcf00974(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1405f9c30
 
 // @f4 0x1405f9c70
 // ClearArray<TESQuestStageItem,BSTArrayHeapAllocator>   bstarrayalg.h:137
@@ -1187,38 +1123,6 @@ int BSTArray_ForEach_3(Arr* arr, Args* args)
 }
 }   // namespace f4m_1405fa010
 
-// @f4 0x1405fa330
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>   tesobjectrefr_events.h:92
-namespace f4m_1405fa340 {
-uint64_t REFREventCallbacks_IEventCallbackFactory_RegisterFactory(uint64_t);
-
-extern unsigned char DAT_142cbbd30[];
-
-uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor(uint64_t arg1, uint64_t arg2)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cbbd30);
-    static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((arg1 + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(arg2), static_cast<size_t>(0x4f)));
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(arg1);
-    return arg1;
-}
-}   // namespace f4m_1405fa340
-
-// @f4 0x1405fa440
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::~ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>   tesobjectrefr_events.h:96
-namespace f4m_1405fa450 {
-extern void* DAT_142cbbd30[];
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor(void** apThis)
-{
-	*apThis = DAT_142cbbd30;
-	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
-	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
-}
-}   // namespace f4m_1405fa450
-
 // @f4 0x1405fa4b0
 // BSContainer::ArrayElementDeleter<TESQuestStageItem>::operator()   bstarrayalg.h:114
 namespace f4m_1405fa4c0 {
@@ -1459,42 +1363,6 @@ void ConcreteEventCallbackFactory<StageItemFinishedCallback>::Create(
 } // namespace REFREventCallbacks
 }   // namespace f4m_1405fa750
 
-// @f4 0x1405fa7f0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::GetCallbackType   tesobjectrefr_events.h:104
-namespace f4m_1405fa800 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1405fa800
-
-// @f4 0x1405fa810
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::GetNext   tesobjectrefr_events.h:108
-namespace f4m_1405fa820 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext(UnkObject* self) {
-    return self->unk58;
-}
-}   // namespace f4m_1405fa820
-
 // @f4 0x1405fa820
 // `anonymous namespace'::StageItemFinishedCallback::GetType   tesqueststage.cpp:69
 namespace f4m_1405fa830 {
@@ -1679,39 +1547,6 @@ bool StageItemFinishedCallback_Save(SourcePacket_1405fa990* source, StreamWriter
 }
 }   // namespace f4m_1405fa990
 
-// @f4 0x1405faac0
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::SetNext   tesobjectrefr_events.h:115
-namespace f4m_1405faad0 {
-struct StateNode;
-
-struct StateNodeDispatch
-{
-    void (*stateMethods[4])();
-    void (*InheritState)(StateNode* replacement, StateNode* previous);
-};
-
-struct StateNode
-{
-    const StateNodeDispatch* dispatch;
-};
-
-struct StateOwner
-{
-    uint8_t ownerState[0x58];
-    StateNode* current;
-
-    void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(StateNode* replacement);
-};
-
-void StateOwner::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(StateNode* replacement)
-{
-    StateNode* previous = current;
-    if (previous)
-        replacement->dispatch->InheritState(replacement, previous);
-    current = replacement;
-}
-}   // namespace f4m_1405faad0
-
 // @f4 0x1429d7530
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429d7540 {
@@ -1744,17 +1579,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429d7570
 
-// @f4 0x1429d7590
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d75a0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d75a0
-
 // @f4 0x1429d75a0
 // `dynamic initializer for '`anonymous namespace'::StageItemFinishedCallback::sCallbackTypeC''   tesqueststage.cpp:98
 namespace f4m_1429d75b0 {
@@ -1785,55 +1609,6 @@ void init_LogEntryS()
 }
 }   // namespace f4m_1429d7630
 
-// @f4 0x1429d7630
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d7640 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d7640
-
-// @f4 0x1429d7650
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d7660 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d7660
-
-// @f4 0x1429d7670
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d7680 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d7680
-
-// @f4 0x1429d7690
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d76a0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d76a0
-
 // @f4 0x1429d76b0
 // `anonymous namespace'::`dynamic initializer for 'sQuestStageCallbackFactory''   tesqueststage.cpp:99
 namespace f4m_1429d76c0 {
@@ -1859,38 +1634,6 @@ void init_sQuestStageCallbackFactory()
     atexit_f(destroy_sQuestStageCallbackFactory);
 }
 }   // namespace f4m_1429d76c0
-
-// @f4 0x1429d7710
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d7720 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459db214;
-extern float DAT_1459db218;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459db214 = fBS2HkScaleSC_f;
-	DAT_1459db218 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d7720
-
-// @f4 0x1429d7740
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d7750 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db204;
-extern float DAT_1459db208;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459db204 = fHk2BSScaleSC;
-	DAT_1459db208 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d7750
 
 // @f4 0x142b6f230
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1921,16 +1664,6 @@ void DestroyNiPtrArray_142b6f240() {
     }
 }
 }   // namespace f4m_142b6f240
-
-// @f4 0x142b6f2b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6f2c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b6f2c0
 
 // @f4 0x142b6f2c0
 // `dynamic atexit destructor for '`anonymous namespace'::StageItemFinishedCallback::sCallbackTypeC''

@@ -18,6 +18,7 @@ namespace BSScript { class __declspec(dllexport) Stack; }
 #include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternalcodetasklet.h"
 #include "bsscript/bsscriptinternalscriptfunction.h"

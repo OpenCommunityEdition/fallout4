@@ -161,18 +161,6 @@ void* hkMonitorStreamColorTable_ColorPair_ctor(void* apArg1)
 }
 }   // namespace f4m_141aa9300
 
-// @f4 0x141aa9320
-// hkMonitorStreamFrameInfo::hkMonitorStreamFrameInfo   hkmonitorstreamanalyzer.h:122
-namespace f4m_141aa9330 {
-void hkStringPtr_ctor(void*);
-
-void* hkMonitorStreamFrameInfo_ctor(void* apArg1)
-{
-    hkStringPtr_ctor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141aa9330
-
 // @f4 0x141aa95d0
 // hkMonitorStreamColorTable::`scalar deleting destructor'
 namespace f4m_141aa95e0 {

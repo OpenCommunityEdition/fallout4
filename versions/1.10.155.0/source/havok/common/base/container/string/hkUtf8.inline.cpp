@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace hkUtf8 { class __declspec(dllexport) Iterator; }
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkutf8.h"

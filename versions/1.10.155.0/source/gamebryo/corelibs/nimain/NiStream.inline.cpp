@@ -22,6 +22,7 @@ class __declspec(dllexport) ITextureDB;
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointermap.h"
 #include "gamebryo/corelibs/nimain/nitstringmap.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nifile.h"
 #include "gamebryo/corelibs/nisystem/nimemstream.h"

@@ -74,12 +74,6 @@ void bhkMultithreadedSystem_AcquireMTResources(Object* apThis, unsigned char aui
 }
 }   // namespace f4m_141db9050
 
-// @f4 0x141db9090
-// bhkMultithreadedSystem::QMaxNumHavokJobThreads   bhkmultithreadedsystem.cpp:403
-namespace f4m_141db90a0 {
-int bhkMultithreadedSystem_QMaxNumHavokJobThreads(void* self) { return 6; }
-}   // namespace f4m_141db90a0
-
 // @f4 0x141db9450
 // hkJobQueueCinfo::hkJobQueueCinfo   hkjobqueue.h:119
 namespace f4m_141db9460 {
@@ -561,17 +555,6 @@ void* hkThreadPool::hkThreadPool_scalar_deleting_destructor(unsigned int auiFlag
 }
 }   // namespace f4m_141db96a0
 
-// @f4 0x141db96f0
-// bhkThreadPool::ProcessJobQueueFn   bhkmultithreadedsystem.cpp:158
-namespace f4m_141db9700 {
-// Same code as 0x140390920 (matched). Original name unknown.
-extern void hkJobQueue_processAllJobs(void* context, bool flag);
-void bhkThreadPool_ProcessJobQueueFn(void* context)
-{
-    hkJobQueue_processAllJobs(context, true);
-}
-}   // namespace f4m_141db9700
-
 // @f4 0x141db9700
 // bhkThreadPool::ProcessTaskQueueFn   bhkmultithreadedsystem.cpp:164
 namespace f4m_141db9710 {
@@ -583,84 +566,6 @@ void bhkThreadPool_ProcessTaskQueueFn(const QueueOptions* options)
     options->queue->processTasks(options->mode);
 }
 }   // namespace f4m_141db9710
-
-// @f4 0x141db9710
-// bhkThreadPool::appendTimerData   bhkmultithreadedsystem.cpp:243
-namespace f4m_141db9720 {
-class bhkThreadPool;
-
-// src: RTTI (slot 10 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkThreadPool_appendTimerData(bhkThreadPool* object)
-{
-}
-}   // namespace f4m_141db9720
-
-// @f4 0x141db9720
-// bhkThreadPool::clearTimerData   bhkmultithreadedsystem.cpp:247
-namespace f4m_141db9730 {
-class bhkThreadPool;
-
-// src: RTTI (slot 11 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkThreadPool_clearTimerData(bhkThreadPool* object)
-{
-}
-}   // namespace f4m_141db9730
-
-// @f4 0x141db9730
-// bhkThreadPool::gcThreadMemoryOnNextCompletion   bhkmultithreadedsystem.cpp:255
-namespace f4m_141db9740 {
-class bhkThreadPool;
-
-// src: RTTI (slot 12 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkThreadPool_gcThreadMemoryOnNextCompletion(bhkThreadPool* object)
-{
-}
-}   // namespace f4m_141db9740
-
-// @f4 0x141db9740
-// bhkThreadPool::getNumThreads   bhkmultithreadedsystem.cpp:233
-namespace f4m_141db9750 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-};
-int bhkThreadPool_getNumThreads(const UnknownRecord* record)
-{
-    return record->unk34;
-}
-}   // namespace f4m_141db9750
-
-// @f4 0x141db9750
-// bhkThreadPool::isProcessing   bhkmultithreadedsystem.cpp:225
-namespace f4m_141db9760 {
-extern bool BSJobs_JobList_IsSubmitted(void* object);
-extern bool BSJobs_JobList_TryWait(void* object);
-
-// src: reasoned name; reports when either required child condition is not satisfied.
-bool HasUnsatisfiedChildCondition(void* owner)
-{
-    void* child = *reinterpret_cast<void**>(static_cast<char*>(owner) + 0x20);
-    if (BSJobs_JobList_IsSubmitted(child)) {
-        child = *reinterpret_cast<void**>(static_cast<char*>(owner) + 0x20);
-        if (BSJobs_JobList_TryWait(child))
-            return false;
-    }
-    return true;
-}
-}   // namespace f4m_141db9760
 
 // @f4 0x141db9790
 // bhkThreadPool::processJobQueue   bhkmultithreadedsystem.cpp:190
@@ -813,32 +718,6 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
     return;
 }
 }   // namespace f4m_141db9870
-
-// @f4 0x141db9950
-// bhkThreadPool::setNumThreads   bhkmultithreadedsystem.cpp:237
-namespace f4m_141db9960 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-};
-void bhkThreadPool_setNumThreads(UnknownRecord* record, int value)
-{
-    record->unk34 = value;
-}
-}   // namespace f4m_141db9960
 
 // @f4 0x141db9960
 // bhkThreadPool::waitForCompletion   bhkmultithreadedsystem.cpp:229

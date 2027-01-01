@@ -179,83 +179,6 @@ int NavMesh_QNavmeshID(int* field)
 }
 }   // namespace f4m_14073db80
 
-// @f4 0x14073db80
-// NavMesh::CanChangeNavmesh   navmesh.cpp:194
-namespace f4m_14073db90 {
-// Always true (a trivial override).
-bool NavMesh_CanChangeNavmesh()
-{
-    return true;
-}
-}   // namespace f4m_14073db90
-
-// @f4 0x14073db90
-// NavMesh::OnNavmeshChanged   navmesh.cpp:203
-namespace f4m_14073dba0 {
-// Reasoned: calls virtual 0x148 with true.
-class FUN_14073dba0_Object
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01A();
-    virtual void Unk01B();
-    virtual void Unk01C();
-    virtual void Unk01D();
-    virtual void Unk01E();
-    virtual void Unk01F();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();    virtual void Set(bool value); // 0x148
-
-    void NavMesh_OnNavmeshChanged();
-};
-
-void FUN_14073dba0_Object::NavMesh_OnNavmeshChanged()
-{
-    Set(true);
-}
-}   // namespace f4m_14073dba0
-
-// @f4 0x14073dbb0
-// NavMesh::OnNavmeshErrorDetected   navmesh.cpp:208
-namespace f4m_14073dbc0 {
-// Does nothing (an empty override or callback).
-void NavMesh_OnNavmeshErrorDetected()
-{
-}
-}   // namespace f4m_14073dbc0
-
 // @f4 0x14073dbc0
 // NavMesh::ClearNavMesh   navmesh.cpp:216
 namespace f4m_14073dbd0 {
@@ -318,17 +241,6 @@ extern "C" void NavMesh_DeleteDoorPortalFromTriangle_2(Cls_14073e240* self, uint
     *reinterpret_cast<uint32_t*>(base + off * 8 + 0x10) &= 0xfffffbffU;
 }
 }   // namespace f4m_14073e240
-
-// @f4 0x14073e3d0
-// NavMesh::SetNavMeshInfo   navmesh.cpp:3021
-namespace f4m_14073e3e0 {
-struct Obj {
-    char m_pad_0x0[0x210];
-    void* m_value;
-};
-
-void NavMesh_SetNavMeshInfo(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_14073e3e0
 
 // @f4 0x14073e8c0
 // NavMesh::CreateDoorConnectionsFromNavmesh   navmesh.cpp:636
@@ -646,26 +558,6 @@ bool NavMesh::NavMesh_TryFixPortalEdgeIndices() {
 }
 } // namespace Navigation
 }   // namespace f4m_14073ebb0
-
-// @f4 0x14073f0d0
-// NavMesh::FixPortalsFromNavMeshDeletion   navmesh.cpp:1610
-namespace f4m_14073f0e0 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-unsigned __int64 BSNavmesh_QNavmeshInfo(unsigned __int64);
-void NavMesh_FixPortalsFromNavMeshDeletion(unsigned __int64);
-
-void NavMesh_FixPortalsFromNavMeshDeletion_2(Object* apThis)
-{
-	unsigned __int64 r0 = BSNavmesh_QNavmeshInfo(apThis->u0 + 0x28);
-	NavMesh_FixPortalsFromNavMeshDeletion(r0);
-}
-}   // namespace f4m_14073f0e0
 
 // @f4 0x14073f100
 // NavMesh::FixPortalsFromNavMeshDeletion   navmesh.cpp:1618
@@ -2167,56 +2059,6 @@ int lambda_8ece5a94_op_call(Object* apArg1, unsigned short apArg2, void* apArg3)
     return 1;
 }
 }   // namespace f4m_140742300
-
-// @f4 0x140742430
-// <lambda_aa029c54ec4efcdc22216da2285b32eb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140742440 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_aa029c54_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140742440
-
-// @f4 0x1407425d0
-// <lambda_c8bfad9ace32752cf54f5df810ee6911>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407425e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c8bfad9a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407425e0
-
-// @f4 0x1407425f0
-// <lambda_c8bfad9ace32752cf54f5df810ee6911>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140742600 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_c8bfad9a(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140742600
 
 // @f4 0x140742d70
 // BSTHashMapBase<BSTHashMapTraits<unsigned short,unsigned short,BSTDefaultScatterTable<unsigned short,unsigned short> > >::CopyTo<BSTHashMapTraits<unsigned short,unsigned short,BSTDefaultScatterTable<un   bsthashmap.inl:35
@@ -4342,19 +4184,6 @@ bool DynArray::BSTArray_SetSize_5(uint32_t newSize) {
 }
 }   // namespace f4m_140748de0
 
-// @f4 0x142a646d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a646e0 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a646e0
-
 // @f4 0x142a646e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a646f0 {
@@ -4381,19 +4210,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a64700
 
-// @f4 0x142a64770
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a64780 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a64780
-
 // @f4 0x142a64790
 // `anonymous namespace'::`dynamic initializer for 'sNavMeshFactory''   navmesh.cpp:44
 namespace f4m_142a647a0 {
@@ -4408,50 +4224,6 @@ void init_sNavMeshFactory()
     atexit_f(destroy_sNavMeshFactory);
 }
 }   // namespace f4m_142a647a0
-
-// @f4 0x142a64880
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a64890 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a05f84;
-extern float DAT_145a05f88;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a05f84 = fBS2HkScaleSC_f;
-    DAT_145a05f88 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a64890
-
-// @f4 0x142a648b0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a648c0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a05f74;
-extern float DAT_145a05f78;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a05f74 = fHk2BSScaleSC;
-    DAT_145a05f78 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a648c0
-
-// @f4 0x142bbd840
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bbd850 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bbd850
 
 // @f4 0x142bbd850
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

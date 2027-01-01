@@ -1,7 +1,6 @@
 {
 "2": {
 "?AppResourceLoaders_InitSDM@f4m_140d111e0@@YAXXZ": "?InitSDM@AppResourceLoaders@@YAXXZ",
-"?AppResourceLoaders_KillSDM@f4m_140d114b0@@YAXXZ": "?KillSDM@AppResourceLoaders@@YAXXZ",
 "?AppResourceLoaders_Register@f4m_140d11aa0@@YAXPEAUObject@1@I@Z": "??$Register@PEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@AppResourceLoaders@@YAXPEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@III@Z",
 "?AppResourceLoaders_Register_10@f4m_140d11c50@@YAXPEAXH@Z": "??$Register@PEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@AppResourceLoaders@@YAXPEAV?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@III@Z",
 "?AppResourceLoaders_Register_11@f4m_140d11c80@@YAXPEAXH@Z": "??$Register@PEAV?$EntryDB@UDBTraits@FG@BSFaceGenDB@@@BSResource@@@AppResourceLoaders@@YAXPEAV?$EntryDB@UDBTraits@FG@BSFaceGenDB@@@BSResource@@III@Z",
@@ -30,10 +29,6 @@
 "?DAT_145a1cc18@f4m_140d111e0@@3PEAU?$EntryDB@UDBTraits@BGSBttDB@f4m_140d111e0@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_145a40070@f4m_140d111e0@@3PEAU?$EntryDB@UDBTraits@BGSBtrDB@f4m_140d111e0@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_145a545b8@f4m_140d111e0@@3PEAU?$EntryDB@UDBTraits@BGSTerrainVisibilityDataDB@f4m_140d111e0@@@BSResource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_145a73a24@f4m_142a9e240@@3MA": "vHk2BSScaleSC+0x4",
-"?DAT_145a73a28@f4m_142a9e240@@3MA": "vHk2BSScaleSC+0x8",
-"?DAT_145a73a34@f4m_142a9e210@@3MA": "vBS2HkScaleSC+0x4",
-"?DAT_145a73a38@f4m_142a9e210@@3MA": "vBS2HkScaleSC+0x8",
 "?IOManager_RegisterResourceDB@f4m_140d111e0@@YAXPEAUResourceManager@1@PEAUResourceDatabase@1@II@Z": "?RegisterResourceDB@IOManager@@QEAAXPEAVIEntryDB@BSResource@@II@Z",
 "?IOManager_RegisterResourceDB@f4m_140d11aa0@@YAXPEAXPEAUObject@1@@Z": "?RegisterResourceDB@IOManager@@QEAAXPEAVIEntryDB@BSResource@@II@Z",
 "?IOManager_RegisterResourceDB@f4m_140d11ad0@@YAXPEAX0@Z": "?RegisterResourceDB@IOManager@@QEAAXPEAVIEntryDB@BSResource@@II@Z",
@@ -49,14 +44,7 @@
 "?IOManager_RegisterResourceDB@f4m_140d11cb0@@YAXPEAX0@Z": "?RegisterResourceDB@IOManager@@QEAAXPEAVIEntryDB@BSResource@@II@Z",
 "?IOManager_RegisterResourceDB@f4m_140d11ce0@@YAXPEAX0@Z": "?RegisterResourceDB@IOManager@@QEAAXPEAVIEntryDB@BSResource@@II@Z",
 "?IOManager_RegisterResourceDB@f4m_140d11d10@@YAXPEAX0@Z": "?RegisterResourceDB@IOManager@@QEAAXPEAVIEntryDB@BSResource@@II@Z",
-"?bhkConvert_init_fBS2HkScaleSC@f4m_142a9e1f0@@YAMXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
-"?bhkConvert_init_vBS2HkScaleSC@f4m_142a9e210@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
-"?bhkConvert_init_vHk2BSScaleSC@f4m_142a9e240@@YAXXZ": "bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''",
 "?etMemContextS@f4m_140d111e0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fBS2HkScaleSC_f@f4m_142a9e1f0@@3MA": "fBS2HkScaleSC",
-"?fBS2HkScaleSC_f@f4m_142a9e210@@3MA": "fBS2HkScaleSC",
-"?fHk2BSScaleSC@f4m_142a9e1f0@@3MA": "fHk2BSScaleSC",
-"?fHk2BSScaleSC@f4m_142a9e240@@3MA": "fHk2BSScaleSC",
 "?pIOManager@f4m_140d111e0@@3PEAUResourceManager@1@EA": "?pIOManager@@3PEAVIOManager@@EA",
 "?pIOManager@f4m_140d11aa0@@3PEAXEA": "?pIOManager@@3PEAVIOManager@@EA",
 "?pIOManager@f4m_140d11ad0@@3PEAXEA": "?pIOManager@@3PEAVIOManager@@EA",
@@ -71,8 +59,6 @@
 "?pIOManager@f4m_140d11c80@@3PEAXEA": "?pIOManager@@3PEAVIOManager@@EA",
 "?pIOManager@f4m_140d11cb0@@3PEAXEA": "?pIOManager@@3PEAVIOManager@@EA",
 "?pIOManager@f4m_140d11ce0@@3PEAXEA": "?pIOManager@@3PEAVIOManager@@EA",
-"?pIOManager@f4m_140d11d10@@3PEAXEA": "?pIOManager@@3PEAVIOManager@@EA",
-"?vBS2HkScaleSC_f@f4m_142a9e210@@3MA": "vBS2HkScaleSC",
-"?vHk2BSScaleSC_f@f4m_142a9e240@@3MA": "vHk2BSScaleSC"
+"?pIOManager@f4m_140d11d10@@3PEAXEA": "?pIOManager@@3PEAVIOManager@@EA"
 }
 }

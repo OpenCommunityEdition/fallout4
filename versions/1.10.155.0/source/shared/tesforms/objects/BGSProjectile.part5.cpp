@@ -1033,87 +1033,6 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
 }
 }   // namespace f4m_1402faa30
 
-// @f4 0x1402fab50
-// BGSProjectile::UnClone3D   bgsprojectile.cpp:340
-namespace f4m_1402fab60 {
-void TESObject_UnClone3D(void*, void*);
-void TESObject_ClearRequesterHandle(void*, void*);
-
-void BGSProjectile_UnClone3D(void* apArg1, void* apArg2)
-{
-    TESObject_ClearRequesterHandle(apArg1, apArg2);
-    if (apArg2 != 0)
-    {
-        TESObject_UnClone3D(apArg1, apArg2);
-    }
-}
-}   // namespace f4m_1402fab60
-
-// @f4 0x1402fab90
-// BGSProjectile::GetRicochetSound   bgsprojectile.cpp:719
-namespace f4m_1402faba0 {
-extern void* DAT_1458e30d0;
-
-void* BGSProjectile_GetRicochetSound()
-{
-    return DAT_1458e30d0;
-}
-}   // namespace f4m_1402faba0
-
-// @f4 0x1402faba0
-// BGSProjectile::GetRelaunchInterval   bgsprojectile.cpp:728
-namespace f4m_1402fabb0 {
-extern float DAT_1436e2448; // the default value
-
-struct FUN_1402fabb0_Object
-{
-    uint8_t unk000[0x12c];
-    float   value; // 0x12c
-};
-
-// Reasoned: the object's value, or the default without an object.
-float BGSProjectile_GetRelaunchInterval(const FUN_1402fabb0_Object* object)
-{
-    if (object)
-        return object->value;
-    return DAT_1436e2448;
-}
-}   // namespace f4m_1402fabb0
-
-// @f4 0x1402fabc0
-// BGSProjectile::GetCollisionLayer   bgsprojectile.cpp:734
-namespace f4m_1402fabd0 {
-struct FUN_1402fabd0_Data
-{
-    uint8_t  unk00[0x38];
-    uint32_t value; // 0x38
-};
-
-// Reasoned: the value of the data at 0x138, or 6 without data.
-struct FUN_1402fabd0_Object
-{
-    uint32_t BGSProjectile_GetCollisionLayer() const;
-
-    uint8_t             unk000[0x138];
-    FUN_1402fabd0_Data* data; // 0x138
-};
-
-uint32_t FUN_1402fabd0_Object::BGSProjectile_GetCollisionLayer() const
-{
-    if (data)
-        return data->value;
-    return 6;
-}
-}   // namespace f4m_1402fabd0
-
-// @f4 0x1402fabe0
-// BGSProjectile::GetDefaultCollisionLayer   bgsprojectile.cpp:740
-namespace f4m_1402fabf0 {
-// BGSProjectile_GetDefaultCollisionLayer: returns the constant 6.
-// src: reasoned â€” immediate-return shape.
-int BGSProjectile_GetDefaultCollisionLayer(void* self) { return 6; }
-}   // namespace f4m_1402fabf0
-
 // @f4 0x1402fabf0
 // BGSProjectile::CollidesWithSmallTransparentLayer   bgsprojectile.cpp:747
 namespace f4m_1402fac00 {
@@ -1140,27 +1059,6 @@ bool BGSProjectile::CollidesWithSmallTransparentLayer() const {
     return collides;
 }
 }   // namespace f4m_1402fac00
-
-// @f4 0x1402fac30
-// BGSProjectile::SetFlag   bgsprojectile.cpp:581
-namespace f4m_1402fac40 {
-// Reasoned: sets or clears flag bits in the word at 0xc0.
-struct FUN_1402fac40_Object
-{
-    void BGSProjectile_SetFlag(uint32_t mask, bool on);
-
-    uint8_t  unk00[0xc0];
-    uint32_t flags; // 0xc0
-};
-
-void FUN_1402fac40_Object::BGSProjectile_SetFlag(uint32_t mask, bool on)
-{
-    if (on)
-        flags |= mask;
-    else
-        flags &= ~mask;
-}
-}   // namespace f4m_1402fac40
 
 // @f4 0x1402fac50
 // BGSProjectile::GetProjectileRefFormType   bgsprojectile.cpp:695
@@ -1207,47 +1105,6 @@ int BGSProjectile_GetProjectileRefFormType(Object_1402fac60* object)
     return result;
 }
 }   // namespace f4m_1402fac60
-
-// @f4 0x1402facd0
-// BGSProjectile::UsesCollisionRadius   bgsprojectile.cpp:318
-namespace f4m_1402face0 {
-unsigned char BGSProjectile_UsesCollisionRadius(unsigned int auiArg0)
-{
-	if ((unsigned int)auiArg0 != 0x10000)
-	{
-	if ((unsigned int)auiArg0 != 0x20000)
-	{
-	if ((unsigned int)auiArg0 != 0x100000)
-	{
-	if ((unsigned int)auiArg0 != 0x400000)
-	{
-	return 0;
-	}
-	}
-	}
-	}
-	return 1;
-}
-}   // namespace f4m_1402face0
-
-// @f4 0x1402fad00
-// BGSProjectile::GetSoundLevelValue   bgsprojectile.cpp:796
-namespace f4m_1402fad10 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x180];
-	unsigned int u180;
-};
-
-void AiFormulas_GetSoundLevelValue(unsigned int, float);
-
-void BGSProjectile_GetSoundLevelValue(Object* apThis)
-{
-	AiFormulas_GetSoundLevelValue(apThis->u180, 1.0f);
-}
-}   // namespace f4m_1402fad10
 
 // @f4 0x1402fb080
 // BGSProjectile::GetActivateText   bgsprojectile.cpp:635
@@ -1583,50 +1440,6 @@ void BGSProjectile_QueueModelsImpl(Node_1402fb240* object, void* argument, uint3
 }
 }   // namespace f4m_1402fb240
 
-// @f4 0x1402fb3b0
-// <lambda_57ee0ef9b63ef869d53bdd86d0f53344>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402fb3c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_57ee0ef9_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402fb3c0
-
-// @f4 0x1402fb510
-// <lambda_2a3b83db41a95715cfe5d1e9f7f78751>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402fb520 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_2a3b83db_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1402fb520
-
-// @f4 0x1402fb530
-// <lambda_2a3b83db41a95715cfe5d1e9f7f78751>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402fb540 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_2a3b83db(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1402fb540
-
 // @f4 0x1402fb9a0
 // BGSProjectile::`scalar deleting destructor'
 namespace f4m_1402fb9b0 {
@@ -1719,55 +1532,6 @@ void init_DefaultRicochetSound_DO()
 }
 }   // namespace f4m_1429c2320
 
-// @f4 0x1429c2520
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429c2530 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429c2530
-
-// @f4 0x1429c25b0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429c25c0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c25c0
-
-// @f4 0x1429c25d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429c25e0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c25e0
-
-// @f4 0x1429c25f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429c2600 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c2600
-
 // @f4 0x1429c2610
 // `anonymous namespace'::`dynamic initializer for 'sProjectileFactory''   bgsprojectile.cpp:63
 namespace f4m_1429c2620 {
@@ -1784,42 +1548,6 @@ void init_sProjectileFactory()
 	atexit_f(destroy_sProjectileFactory);
 }
 }   // namespace f4m_1429c2620
-
-// @f4 0x1429c2640
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429c2650 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e3104;
-extern "C" float DAT_1458e3108;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e3104 = v;
-    DAT_1458e3108 = v;
-}
-}   // namespace f4m_1429c2650
-
-// @f4 0x1429c2670
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429c2680 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e30f4;
-extern "C" float DAT_1458e30f8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e30f4 = v;
-    DAT_1458e30f8 = v;
-}
-}   // namespace f4m_1429c2680
 
 // @f4 0x142b633f0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

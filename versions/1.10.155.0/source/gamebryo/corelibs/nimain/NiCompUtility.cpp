@@ -1,6 +1,5 @@
 #include "gamebryo/corelibs/nimain/nicomputility.h"
-
-void * _NiMalloc(unsigned __int64 stSizeInBytes);
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 NiCompUtility::NiCompArray NiCompUtility::CompressFloatArray(const float *pfSrcArray, unsigned int uiSrcCount) {
     float fMin;

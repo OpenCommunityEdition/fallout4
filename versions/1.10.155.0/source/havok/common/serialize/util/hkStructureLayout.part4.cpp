@@ -7,49 +7,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x1417fa090
-// hkStructureLayout::hkStructureLayout   hkstructurelayout.cpp:77
-namespace f4m_1417fa0a0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-extern int hkStructureLayout_HostLayoutRules;
-
-Object* hkStructureLayout_ctor(Object* apArg1)
-{
-    apArg1->m0 = hkStructureLayout_HostLayoutRules;
-    return apArg1;
-}
-}   // namespace f4m_1417fa0a0
-
-// @f4 0x1417fa0b0
-// hkStructureLayout::hkStructureLayout   hkstructurelayout.cpp:120
-namespace f4m_1417fa0c0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-
-Object2* hkStructureLayout_ctor_2(Object2* apArg1, Object* apArg2)
-{
-    apArg1->m0 = apArg2->m0;
-    return apArg1;
-}
-}   // namespace f4m_1417fa0c0
-
 // @f4 0x1417fa0c0
 // hkStructureLayout::computeMemberOffsetsInplace   hkstructurelayout.cpp:436
 namespace f4m_1417fa0d0 {

@@ -56,51 +56,6 @@ bool BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc(void* unused,
 }
 }   // namespace f4m_141d1f490
 
-// @f4 0x141d1f620
-// BSGraphics::ResourceCache<BSGraphics::DynamicLineShape>::Get   bsgraphicsresourcecache.h:78
-namespace f4m_141d1f630 {
-extern "C" {
-    void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate(void* param_rcx);
-}
-
-struct FUN_141d1f630_Param {
-    uint8_t unk00[0x40];
-    void* ptr_40;
-};
-
-struct FUN_141d1f630_Result {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-};
-
-extern "C" FUN_141d1f630_Result* BSGraphics_ResourceCache_Get(FUN_141d1f630_Param* param_rcx)
-{
-    void* ptr = param_rcx->ptr_40;
-    FUN_141d1f630_Result* result = static_cast<FUN_141d1f630_Result*>(BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate(ptr));
-
-    if (result != nullptr)
-    {
-        uint64_t zero = 0;
-        result->unk00 = zero;
-        result->unk08 = zero;
-        result->unk10 = zero;
-        result->unk18 = static_cast<uint32_t>(zero);
-        result->unk20 = zero;
-        result->unk28 = 0xFFFFFFFFU;
-    }
-    else
-    {
-        result = nullptr;
-    }
-
-    return result;
-}
-}   // namespace f4m_141d1f630
-
 // @f4 0x141d1f6e0
 // BSGraphics::ResourceCache<BSGraphics::Texture>::Get   bsgraphicsresourcecache.h:78
 namespace f4m_141d1f6f0 {

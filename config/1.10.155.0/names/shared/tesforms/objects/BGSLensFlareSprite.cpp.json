@@ -15,7 +15,6 @@
 "?ms_uiObjects@NiRefObject@@2IA": "?ms_uiObjects@NiRefObject@@0IA"
 },
 "4": {
-"?BGSLensFlareSpriteData_LoadFrom@f4m_1402f05f0@@YAPEAXPEAX0@Z": "?LoadFrom@BGSLensFlareSpriteData@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
 "?BGSLensFlareSprite_Load@f4m_1402f0520@@YAEPEAUObject@1@_K@Z": "?Load@BGSLensFlareSprite@@QEAA_NPEAVTESFile@@@Z",
 "?BGSLensFlareSprite_StartTextureLoad@f4m_1402f04f0@@YAXPEAUObject@1@@Z": "?StartTextureLoad@BGSLensFlareSprite@@UEAAXXZ",
 "?BGSLensFlareSprite_ctor@f4m_1402f04c0@@YAPEAUObject@1@PEAU21@@Z": "??0BGSLensFlareSprite@@QEAA@XZ",
@@ -27,8 +26,6 @@
 "?BSLensFlareSpriteRenderData_dtor@f4m_1402f07f0@@YAXPEAX@Z": "??1BSLensFlareSpriteRenderData@@UEAA@XZ",
 "?BSLensFlareSpriteRenderData_dtor@f4m_1402f0860@@YAXPEAX@Z": "??1BSLensFlareSpriteRenderData@@UEAA@XZ",
 "?BSLensFlareSpriteRenderData_scalar_deleting_destructor@f4m_1402f0860@@YAPEAXPEAXI@Z": "??_EBSLensFlareSpriteRenderData@@UEAAPEAXI@Z",
-"?BSStreamer_ScrapAllocator_Allocate@f4m_1402f05f0@@YAPEAXPEAX0@Z": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
-"?BSStreamer_ScrapAllocator_Free@f4m_1402f05f0@@YAPEAXPEAX@Z": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
 "?DAT_142c70f00@f4m_1402f04c0@@3PAPEAXA": "??_7BGSLensFlareSprite@@6B@",
 "?DAT_1438cc980@f4m_1402f07f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_1402f0860@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -40,9 +37,7 @@
 "?MemoryManager_UpdateInitState@f4m_1402f07f0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1402f0860@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ReadNineByteQuartets@f4m_1402f0290@@YAXPEAUQuartet@record_detail@1@PEAUReader@31@@Z": "?LoadFrom@BGSLensFlareSpriteData@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
-"?TESFile_GetChunkData@f4m_1402f05f0@@YAEPEAUObject_1402f05f0@1@PEAXH@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
 "?TESFile_GetChunkDataStructStream@f4m_1402f0520@@YAX_KPEAX@Z": "??$GetChunkDataStructStream@UBGSLensFlareSpriteData@@@TESFile@@QEAA_NAEAUBGSLensFlareSpriteData@@@Z",
-"?TESFile_GetChunkDataStructStream@f4m_1402f05f0@@YAHPEAUObject_1402f05f0@1@PEAX@Z": "??$GetChunkDataStructStream@UBGSLensFlareSpriteData@@@TESFile@@QEAA_NAEAUBGSLensFlareSpriteData@@@Z",
 "?TESFile_GetTESChunk@f4m_1402f0520@@YAI_K@Z": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
 "?TESFile_NextChunk@f4m_1402f0520@@YAX_K@Z": "?NextChunk@TESFile@@QEAA_NXZ",
 "?TESTexture_LoadTextureChunk@f4m_1402f0520@@YAXPEAX_K@Z": "?LoadTextureChunk@TESTexture@@SAXPEAV1@PEAVTESFile@@@Z",

@@ -1,45 +1,60 @@
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectgroup.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+NiObject::NiObject() {
+}
 
 unsigned int NiObject::GetBlockAllocationSize() const {
     return 0;
 }
 
-NiObjectGroup * NiObject::GetGroup() const {
+NiObjectGroup *NiObject::GetGroup() const {
     return 0;
 }
 
-void NiObject::SetGroup(NiObjectGroup *__formal) {
+void NiObject::SetGroup(NiObjectGroup *) {
 }
 
-NiControllerManager * NiObject::IsNiControllerManager() {
+NiControllerManager *NiObject::IsNiControllerManager() {
     return 0;
 }
 
-NiObject * NiObject::CreateClone(NiCloningProcess &__formal) {
+NiObject *NiObject::Clone(NiCloningProcess &kCloning) {
+    NiObject *pClone = CreateClone(kCloning);
+    ProcessClone(kCloning);
+    return pClone;
+}
+
+NiObject *NiObject::CreateClone(NiCloningProcess &) {
     return this;
 }
 
-void NiObject::LoadBinary(NiStream &__formal) {
+void NiObject::LoadBinary(NiStream &) {
 }
 
-void NiObject::LinkObject(NiStream &__formal) {
+void NiObject::LinkObject(NiStream &) {
 }
 
-void NiObject::PostLinkObject(NiStream &__formal) {
+void NiObject::PostLinkObject(NiStream &) {
 }
 
-void NiObject::SaveBinary(NiStream &__formal) {
+bool NiObject::RegisterStreamables(NiStream &stream) {
+    return stream.RegisterSaveObject(this);
+}
+
+void NiObject::SaveBinary(NiStream &) {
 }
 
 bool NiObject::StreamCanSkip() {
     return false;
 }
 
-const NiRTTI * NiObject::GetStreamableRTTI() const {
+const NiRTTI *NiObject::GetStreamableRTTI() const {
     return const_cast<NiObject *>(this)->GetRTTI();
 }

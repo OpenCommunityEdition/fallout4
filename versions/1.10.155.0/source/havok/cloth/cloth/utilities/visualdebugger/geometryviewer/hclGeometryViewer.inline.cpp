@@ -3,12 +3,15 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) hclClothPickingAction;
 class __declspec(dllexport) hclGeometryViewer;
+class __declspec(dllexport) hclBufferUtils;
 class __declspec(dllexport) hkVector4f;
 #endif
 
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/cloth/cloth/buffer/utils/hclbufferutils.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"

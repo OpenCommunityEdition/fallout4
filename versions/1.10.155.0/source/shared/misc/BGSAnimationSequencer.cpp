@@ -1,3 +1,4 @@
+#include <windows.h>
 #include "bssystem/bsfixedstring.h"
 #include "shared/misc/bgsactiondata.h"
 #include "shared/misc/bgsanimationsequencer.h"
@@ -13,4 +14,8 @@ void ClearFunctor::operator()(const BSFixedString &arFixedString, const BGSActio
 
 BGSActionData *BGSAnimationSequencer::Do_TriggerNextAnim(const BSFixedString &arEvent) {
     return RemoveSequence(arEvent);
+}
+
+bool BGSAnimationSequencer::NoAnimationEvent(const BSFixedString &arEvent) {
+    return _strnicmp(arEvent.QString(), "NA_", 3) == 0;
 }

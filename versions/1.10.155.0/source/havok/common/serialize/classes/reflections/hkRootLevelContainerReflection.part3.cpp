@@ -6,28 +6,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x14174c630
-// hkRootLevelContainer::staticClass   hkrootlevelcontainerreflection.cpp:115
-namespace f4m_14174c640 {
-extern unsigned char hkRootLevelContainerClass_f[];
-
-void* hkRootLevelContainer_staticClass()
-{
-    return hkRootLevelContainerClass_f;
-}
-}   // namespace f4m_14174c640
-
-// @f4 0x14174c640
-// hkRootLevelContainer::NamedVariant::staticClass   hkrootlevelcontainerreflection.cpp:63
-namespace f4m_14174c650 {
-extern unsigned char hkRootLevelContainerNamedVariantClass_f[];
-
-void* hkRootLevelContainer_NamedVariant_staticClass()
-{
-    return hkRootLevelContainerNamedVariantClass_f;
-}
-}   // namespace f4m_14174c650
-
 // @f4 0x14174c650
 // finishLoadedObjecthkRootLevelContainerNamedVariant   hkrootlevelcontainerreflection.cpp:70
 namespace f4m_14174c660 {

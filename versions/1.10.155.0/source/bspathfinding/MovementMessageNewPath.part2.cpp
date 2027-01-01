@@ -5,43 +5,6 @@
 #include <atomic>
 #include <locale>
 
-// @f4 0x1425540b0
-// MovementMessage::~MovementMessage   movementmessagenewpath.cpp:35
-namespace f4m_1425540c0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142d48458[];
-}
-
-void MovementMessage_dtor(void* self)
-{
-    *(void**)self = DAT_142d48458;
-}
-}   // namespace f4m_1425540c0
-
-// @f4 0x1425540d0
-// MovementMessage::FixupNumericID   movementmessagenewpath.cpp:41
-namespace f4m_1425540e0 {
-class MovementMessage;
-
-// src: RTTI (slot 5 of MovementMessage's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void MovementMessage_FixupNumericID(MovementMessage* object)
-{
-}
-}   // namespace f4m_1425540e0
-
-// @f4 0x1425540e0
-// MovementMessage::GetPathFollowerActionInterface   movementmessagenewpath.cpp:46
-namespace f4m_1425540f0 {
-class MovementMessage;
-
-int MovementMessage_GetPathFollowerActionInterface(const MovementMessage*)
-{
-    return 0;
-}
-}   // namespace f4m_1425540f0
-
 // @f4 0x1425540f0
 // MovementMessagePathEvent::~MovementMessagePathEvent   movementmessagenewpath.cpp:69
 namespace f4m_142554100 {
@@ -122,28 +85,6 @@ void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, Receiver_14
     receiver->Receive(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace f4m_142554170
-
-// @f4 0x142554180
-// MovementMessagePathEvent::FixupNumericID   movementmessagenewpath.cpp:92
-namespace f4m_142554190 {
-class MovementMessageNewPath;
-
-// src: RTTI (slot 5 of MovementMessageNewPath's vtable, shared with 5 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void MovementMessagePathEvent_FixupNumericID(MovementMessageNewPath* object)
-{
-}
-}   // namespace f4m_142554190
-
-// @f4 0x142554190
-// MovementMessagePathEvent::MovementMessagePathEvent   movementmessagenewpath.cpp:54
-namespace f4m_1425541a0 {
-struct RC { unsigned int rc; RC() : rc(0) {} };
-template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
-// src: RTTI
-struct MovementMessagePathEvent : RC { virtual ~MovementMessagePathEvent(); W<void*> m10; MovementMessagePathEvent(); };
-// src: RTTI
-MovementMessagePathEvent::MovementMessagePathEvent() : m10(0) {}
-}   // namespace f4m_1425541a0
 
 // @f4 0x1425541b0
 // MovementMessagePathEvent::MovementMessagePathEvent   movementmessagenewpath.cpp:63
@@ -1013,42 +954,6 @@ void init_autoRegisterMovementMessagePathFailed()
     atexit_f(destroy_autoRegisterMovementMessagePathFailed);
 }
 }   // namespace f4m_142b3fb90
-
-// @f4 0x142b3fbd0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3fbe0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3fbe0
-
-// @f4 0x142b3fbf0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3fc00 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3fc00
-
-// @f4 0x142b3fc10
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3fc20 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3fc20
 
 // @f4 0x142c03e70
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementMessageNewPath''

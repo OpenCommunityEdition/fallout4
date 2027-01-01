@@ -2,17 +2,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7870
-// hkFourTransposedPointsf::staticClass   hkfourtransposedpointsfreflection.cpp:58
-namespace f4m_141de7880 {
-extern unsigned char hkFourTransposedPointsfClass_f[];
-
-void* hkFourTransposedPointsf_staticClass()
-{
-    return hkFourTransposedPointsfClass_f;
-}
-}   // namespace f4m_141de7880
-
 // @f4 0x141de7880
 // cleanupLoadedObjecthkFourTransposedPointsf   hkfourtransposedpointsfreflection.cpp:65
 namespace f4m_141de7890 {

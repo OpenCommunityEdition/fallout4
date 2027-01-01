@@ -2,48 +2,6 @@
 #include "BSTArray.h"
 #include <atomic>
 
-// @f4 0x1406ae9d0
-// ObjectListItem::operator>   bgspackagedataobjectlist.cpp:83
-namespace f4m_1406ae9e0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x24];
-    uint32_t unk24;
-    float unk28;
-};
-
-extern "C" bool ObjectListItem_op_greater(TargetStruct* self, TargetStruct* other)
-{
-    if (self->unk24 == other->unk24)
-    {
-        return (other->unk28 < self->unk28);
-    }
-
-    return (self->unk24 > other->unk24);
-}
-}   // namespace f4m_1406ae9e0
-
-// @f4 0x1406aea00
-// ObjectListItem::operator>=   bgspackagedataobjectlist.cpp:94
-namespace f4m_1406aea10 {
-struct TargetStruct
-{
-    uint8_t unk00[0x24];
-    uint32_t unk24;
-    float unk28;
-};
-
-extern "C" bool ObjectListItem_op_at_least(TargetStruct* self, TargetStruct* other)
-{
-    if (self->unk24 == other->unk24)
-    {
-        return (other->unk28 <= self->unk28);
-    }
-
-    return (self->unk24 >= other->unk24);
-}
-}   // namespace f4m_1406aea10
-
 // @f4 0x1406aee20
 // BGSPackageDataObjectList::Compare   bgspackagedataobjectlist.cpp:373
 namespace f4m_1406aee30 {

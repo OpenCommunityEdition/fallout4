@@ -8,6 +8,7 @@ class __declspec(dllexport) hclVolumeConstraintMx;
 #ifdef BETAVERSION
 #include "havok/cloth/cloth/constraint/volume/hclvolumeconstraint.h"
 #include "havok/cloth/cloth/constraint/volume/hclvolumeconstraintmx.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

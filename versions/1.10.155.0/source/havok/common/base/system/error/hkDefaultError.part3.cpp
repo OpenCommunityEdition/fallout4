@@ -4,82 +4,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x1419971e0
-// hkDefaultError::hkDefaultError   hkdefaulterror.cpp:17
-namespace f4m_1419971f0 {
-// addr: 0x1419971f0
-// src: reasoned name
-
-class function;
-
-class Err_1419971f0
-{
-public:
-    Err_1419971f0() : unk08((uint32_t)0xffff0001) // init
-    {}
-    virtual ~Err_1419971f0();
-
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
-
-struct Map_1419971f0
-{
-    Map_1419971f0() : unk00(0), unk08(0), unk0C((uint32_t)0xffffffff)
-    // init
-    {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-struct Arr_1419971f0
-{
-    Arr_1419971f0() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000)
-    // init
-    {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-struct Msg_1419971f0
-{
-    Msg_1419971f0() : unk00(0)
-    // init
-    {}
-
-    uint32_t unk00;   // 00
-    uint8_t pad04[0x4];
-};
-
-class hkDefaultError : public Err_1419971f0
-{
-public:
-    hkDefaultError(void (__cdecl* errorReportFunction)(char const*,void*), void* errorReportObject)
-        : m_disabledAssertIds(), m_sectionIds(), m_errorFunction((function*)errorReportFunction)
-    // init
-    {
-        m_errorObject = errorReportObject;
-        m_minimumMessageLevel.unk00 = 0;
-    }
-
-    Map_1419971f0 m_disabledAssertIds;   // 10 hkPointerMap<int,int,hkContainerHeapAllocator>
-    Arr_1419971f0 m_sectionIds;   // 20 hkArray<int,hkContainerHeapAllocator>
-    function* m_errorFunction;   // 30
-    void* m_errorObject;   // 38
-    Msg_1419971f0 m_minimumMessageLevel;   // 40 hkError::Message
-};
-
-hkDefaultError* hkDefaultError_ctor(hkDefaultError* self, void (__cdecl* f)(char const*,void*), void* o)
-{
-    self->hkDefaultError::hkDefaultError(f, o);
-    return self;
-}
-}   // namespace f4m_1419971f0
-
 // @f4 0x141997230
 // hkDefaultError::setEnabled   hkdefaulterror.cpp:29
 namespace f4m_141997240 {
@@ -155,40 +79,6 @@ void hkDefaultError_enableAll(Object* apArg1)
     hkMapBase_clear(&apArg1->m10);
 }
 }   // namespace f4m_1419972b0
-
-// @f4 0x1419972c0
-// hkDefaultError::setMinimumMessageLevel   hkdefaulterror.cpp:53
-namespace f4m_1419972d0 {
-// src: PC_PDB_2019 0x1419972d0  virtual hkError::Message hkDefaultError::getMinimumMessageLevel()
-struct hkDefaultError_setMinimumMessageLevel
-{
-    uint8_t pad0[0x40];   // 0x00
-    int value;                // 0x40
-    void set(int v);
-};
-
-void hkDefaultError_setMinimumMessageLevel::set(int v)
-{
-    value = v;
-}
-}   // namespace f4m_1419972d0
-
-// @f4 0x1419972d0
-// hkDefaultError::getMinimumMessageLevel   hkdefaulterror.cpp:59
-namespace f4m_1419972e0 {
-// src: PC_PDB_2019 0x1419972e0  virtual hkError::Message hkDefaultError::getMinimumMessageLevel()
-struct hkDefaultError_getMinimumMessageLevel
-{
-    uint8_t pad0[0x40];   // 0x00
-    int value;                // 0x40
-    int get() const;
-};
-
-int hkDefaultError_getMinimumMessageLevel::get() const
-{
-    return value;
-}
-}   // namespace f4m_1419972e0
 
 // @f4 0x1419972e0
 // hkDefaultError::message   hkdefaulterror.cpp:117
@@ -335,39 +225,3 @@ void hkDefaultError_sectionEnd::dec()
     --value;
 }
 }   // namespace f4m_141997430
-
-// @f4 0x141997660
-// hkDefaultError::`scalar deleting destructor'
-namespace f4m_141997670 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkDefaultError_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141997670(hkObj* self, uint32_t flags) {
-    hkDefaultError_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x48 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141997670

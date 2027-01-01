@@ -71,27 +71,6 @@ void hkaDefaultAnimatedReferenceFrame::getReferenceFrame(float time, hkQsTransfo
 }
 }   // namespace f4m_141f9ea30
 
-// @f4 0x141f9f2a0
-// hkaDefaultAnimatedReferenceFrame::getDuration   hkadefaultanimatedreferenceframe.cpp:30
-namespace f4m_141f9f2b0 {
-struct Record_141f9f2b0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    float value;
-};
-float hkaDefaultAnimatedReferenceFrame_getDuration(const Record_141f9f2b0* record)
-{
-    return record->value;
-}
-}   // namespace f4m_141f9f2b0
-
 // @f4 0x141f9f470
 // sampleReferenceFrame   hkadefaultanimatedreferenceframe.cpp:35
 namespace f4m_141f9f480 {

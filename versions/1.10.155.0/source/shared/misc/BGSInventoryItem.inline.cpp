@@ -6,22 +6,37 @@ class __declspec(dllexport) BGSInventoryItem;
 class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) BGSLoadFormData;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/misc/bgsinventoryequipslots.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventoryitem.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -37,6 +52,7 @@ template void BSSwap<BSTSmartPointer<BGSInventoryItem::Stack, ::BSTSmartPointerI
 template void BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BGSInventoryItemEvent::Event> *const &>(unsigned int, unsigned int, BSTEventSink<BGSInventoryItemEvent::Event> *const &);
 template unsigned int Find<BSTEventSink<BGSInventoryItemEvent::Event> *, ArrayEqualFunctor<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTEventSink<BGSInventoryItemEvent::Event> *>, BSTArrayHeapAllocator, BSTEventSink<BGSInventoryItemEvent::Event> *>(BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSInventoryItemEvent::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTEventSink<BGSInventoryItemEvent::Event> *> const &);
 template unsigned int Find<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator, BSTEventSink<BGSInventoryItemEvent::Event> *>(BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSInventoryItemEvent::Event> *const &);
+template BSContainer::ForEachResult BGSInventoryItem::ForEachStack<BGSInventoryItem::GetEquippedStackFunctor>(BGSInventoryItem::GetEquippedStackFunctor &) const;
 template bool IsInArray<BSTEventSink<BGSInventoryItemEvent::Event> *, ArrayEqualFunctor<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTEventSink<BGSInventoryItemEvent::Event> *>, BSTArrayHeapAllocator, BSTEventSink<BGSInventoryItemEvent::Event> *>(BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSInventoryItemEvent::Event> *const &, ArrayEqualFunctor<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTEventSink<BGSInventoryItemEvent::Event> *> const &);
 template bool IsInArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator, BSTEventSink<BGSInventoryItemEvent::Event> *>(BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSInventoryItemEvent::Event> *const &);
 template bool BGSLoadGameBuffer::LoadFormID<TESBoundObject>(TESBoundObject *&);
@@ -65,6 +81,7 @@ template BSTEventSink<BGSInventoryItemEvent::Event> *const & BSTArray<BSTEventSi
 template BSTEventSink<BGSInventoryItemEvent::Event> *& BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::operator*() const;
 template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> & BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTEventSink<BGSInventoryItemEvent::Event> *>::operator()(BSTEventSink<BGSInventoryItemEvent::Event> *const &, BSTEventSink<BGSInventoryItemEvent::Event> *const &) const;
+template struct Emit<BSContainer::ForEachResult (BGSInventoryItem::GetEquippedStackFunctor::*)(const BGSInventoryItem::Stack &), &BGSInventoryItem::GetEquippedStackFunctor::operator()>;
 template BGSInventoryItem::Stack * BSTSmartPointerIntrusiveRefCount<BGSInventoryItem::Stack>::Acquire(BGSInventoryItem::Stack *);
 template unsigned int BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSInventoryItemEvent::Event> *const &);
 template unsigned int BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::Add(BGSEquipSlot const *&&);
@@ -92,3 +109,7 @@ template struct Emit<void (BGSInventoryItem::Stack::*)(unsigned short, bool), &B
 template void BSTEventSource<BGSInventoryItemEvent::Event>::UnregisterSink(BSTEventSink<BGSInventoryItemEvent::Event> *);
 template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template TESBoundObject & mustDerefHelper::mustDerefT<TESBoundObject>(TESBoundObject *, char const *);
+#endif

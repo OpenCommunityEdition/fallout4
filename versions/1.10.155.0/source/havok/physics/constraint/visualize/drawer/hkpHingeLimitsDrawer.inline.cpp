@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/physics/constraint/data/hingelimits/hkphingelimitsdata.h"
 #endif
 
 #ifdef BETAVERSION

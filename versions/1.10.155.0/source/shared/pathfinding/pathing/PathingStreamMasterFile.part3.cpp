@@ -221,72 +221,6 @@ extern "C" bool PathingStreamMasterFileRead_DoReadNumericID(FUN_14077c1a0_Struct
 }
 }   // namespace f4m_14077c1a0
 
-// @f4 0x14077c1e0
-// PathingStreamMasterFileRead::DoReadNumericID   pathingstreammasterfile.cpp:124
-namespace f4m_14077c1f0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-};
-
-
-void PathingStreamMasterFileRead_DoReadNumericID_2(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
-    return;
-}
-}   // namespace f4m_14077c1f0
-
-// @f4 0x14077c300
-// PathingStreamMasterFileRead::GetStaticDataVersionNumber   pathingstreammasterfile.cpp:152
-namespace f4m_14077c310 {
-struct Object;
-struct Type1_10;
-
-struct Object
-{
-	char pad00[0x10];
-	Type1_10* p10;
-};
-
-struct Type1_10
-{
-	char pad00[0x2b0];
-	unsigned short u2b0;
-};
-
-
-
-unsigned int PathingStreamMasterFileRead_GetStaticDataVersionNumber(Object* apThis)
-{
-
-	return apThis->p10->u2b0;
-}
-}   // namespace f4m_14077c310
-
-// @f4 0x14077c320
-// PathingStreamMasterFileRead::GetDynamicDataVersionNumber   pathingstreammasterfile.cpp:160
-namespace f4m_14077c330 {
-class PathingStreamMasterFileRead;
-
-int PathingStreamMasterFileRead_GetDynamicDataVersionNumber(const PathingStreamMasterFileRead*)
-{
-    return 0;
-}
-}   // namespace f4m_14077c330
-
 // @f4 0x14077c330
 // MasterFilePathingStreamWriteToBuffer::GetType   pathingstreammasterfile.cpp:343
 namespace f4m_14077c340 {
@@ -543,17 +477,3 @@ int MasterFilePathingStreamGetSize_GetType()
     return DAT_145a07450;
 }
 }   // namespace f4m_14077c6b0
-
-// @f4 0x14077c790
-// MasterFilePathingStreamGetSize::DoWrite   pathingstreammasterfile.cpp:335
-namespace f4m_14077c7a0 {
-uint64_t BSFixedString_QLength(uint64_t);
-
-uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t arg1, uint64_t arg2)
-{
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 4);
-    const uint64_t callResult1 = BSFixedString_QLength(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + static_cast<uint32_t>(callResult1));
-    return 1;
-}
-}   // namespace f4m_14077c7a0

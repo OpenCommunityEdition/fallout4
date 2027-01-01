@@ -7,7 +7,6 @@
 "?DAT_142c4a948@f4m_141b03500@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
 "?ParseChunk@?A0x@f4m_141b03500@@YA_NAEAURiffChunkHeader@12@PEAEIIAEAURiffMetaData@RiffFile@2@@Z": "?ParseChunk@?A0xaf8f09f7@@YA_NAEAURiffChunkHeader@1@PEAEIIAEAURiffMetaData@RiffFile@@@Z",
 "?ParseChunk_f@f4m_141b031a0@@YA_NAEAURiffChunkHeader@1@PEAEIIAEAURiffMetaData@RiffFile@1@@Z": "?ParseChunk@?A0xaf8f09f7@@YA_NAEAURiffChunkHeader@1@PEAEIIAEAURiffMetaData@RiffFile@@@Z",
-"?RiffFile_QRiffChunkHeaderSize@f4m_141b032f0@@YAIXZ": "?QRiffChunkHeaderSize@RiffFile@@YAIXZ",
 "?ScanRiff@RiffFile@f4m_141b031a0@@YAXPEAXIIAEAURiffMetaData@12@AEAI@Z": "?ScanRiff@RiffFile@@YAXPEAXIIAEAURiffMetaData@1@AEAI@Z"
 }
 }

@@ -61,20 +61,6 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(hkFinishLoadedObj
 }
 }   // namespace f4m_1414fea90
 
-// @f4 0x1414feac0
-// hknpCompressedHeightFieldShape::calcSize   hknpcompressedheightfieldshape.cpp:116
-namespace f4m_1414fead0 {
-struct Obj_1414fead0
-{
-    int hknpCompressedHeightFieldShape_calcSize();
-};
-
-int Obj_1414fead0::hknpCompressedHeightFieldShape_calcSize()
-{
-    return 0x120;
-}
-}   // namespace f4m_1414fead0
-
 // @f4 0x1414fead0
 // hknpCompressedHeightFieldShape_getHeightAt   hknpcompressedheightfieldshape.inl:21
 namespace f4m_1414feae0 {
@@ -232,57 +218,6 @@ hknpHeightFieldShape::hknpHeightFieldShape(hkFinishLoadedObjectFlag flag)
     : hknpCompositeShape(flag) {
 }
 }   // namespace f4m_1414fec90
-
-// @f4 0x1414fecd0
-// hknpCompressedHeightFieldShape::~hknpCompressedHeightFieldShape
-namespace f4m_1414fece0 {
-struct Allocator {
-    virtual void vf0() {}
-    virtual void vf1() {}
-    virtual void vf2() {}
-    virtual void vf3() {}
-    virtual void Free(void* ptr, int size) {}
-};
-
-extern void* hkContainerHeapAllocator_s_alloc;
-void hknpSparseCompactMap_dtor(void*);
-void hknpMinMaxQuadTree_dtor(void*);
-void hknpShape_dtor(void*);
-
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-
-    ~Array() throw() {
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * 2);
-        }
-        data = 0;
-        capacityAndFlags = (int32_t)0x80000000;
-    }
-};
-
-struct Object {
-    uint8_t pad0[0x30];
-    unsigned char m30;
-    uint8_t pad31[0x7f];
-    unsigned char mb0;
-    uint8_t padb1[0x3f];
-    Array mf0;
-    Array m100;
-};
-
-void hknpCompressedHeightFieldShape_dtor(Object* apArg1)
-{
-    apArg1->m100.~Array();
-    apArg1->mf0.~Array();
-    hknpMinMaxQuadTree_dtor(&apArg1->mb0);
-    hknpSparseCompactMap_dtor(&apArg1->m30);
-    hknpShape_dtor(apArg1);
-}
-}   // namespace f4m_1414fece0
 
 // @f4 0x1414feeb0
 // hknpCompressedHeightFieldShape::`scalar deleting destructor'

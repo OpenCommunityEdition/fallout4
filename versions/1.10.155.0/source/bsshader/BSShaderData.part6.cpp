@@ -482,53 +482,6 @@ void BSShaderData_SetupShaderFlags(LightingOptions &options, BSShaderProperty *p
 }
 }   // namespace f4m_1427be080
 
-// @f4 0x1427be440
-// BSShaderData::SetupWaterShaderFlags   bsshaderdata.cpp:526
-namespace f4m_1427be450 {
-struct FlagSource_1427be450 {
-    uint8_t unk000[0x188];
-    uint8_t flag188;   
-    uint8_t unk189;
-    uint8_t flag18a;   
-    uint8_t flag18b;   
-    uint8_t flag18c;   
-    uint8_t flag18d;   
-};
-
-struct FlagTarget_1427be450 {
-    uint8_t unk00[0x70];
-    uint32_t flags;    
-};
-
-void BSShaderData_SetupWaterShaderFlags(FlagSource_1427be450* source, FlagTarget_1427be450* target)
-{
-    if (source->flag188)
-        target->flags |= 0x40;
-    else
-        target->flags &= ~0x40u;
-
-    if (source->flag18a)
-        target->flags |= 0x80;
-    else
-        target->flags &= ~0x80u;
-
-    if (source->flag18b)
-        target->flags |= 4;
-    else
-        target->flags &= ~4u;
-
-    if (source->flag18c)
-        target->flags |= 0x100;
-    else
-        target->flags &= ~0x100u;
-
-    if (source->flag18d)
-        target->flags |= 0x200;
-    else
-        target->flags &= ~0x200u;
-}
-}   // namespace f4m_1427be450
-
 // @f4 0x1427be680
 // BSShaderData::SetupTexturesLightingShader   bsshaderdata.cpp:478
 namespace f4m_1427be690 {
@@ -4403,50 +4356,6 @@ int lambda_7c49c534()
 }
 }   // namespace f4m_1427c97e0
 
-// @f4 0x1427c9890
-// <lambda_46d5e3f6d184a163d338fa97c4dfcc49>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1427c98a0 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_46d5e3f6_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1427c98a0
-
-// @f4 0x1427c9990
-// <lambda_45173be8f26577fd6540a88e8272ddf8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1427c99a0 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_45173be8_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_1427c99a0
-
-// @f4 0x1427c99b0
-// <lambda_45173be8f26577fd6540a88e8272ddf8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1427c99c0 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1458cf070;
-
-void BSResource_EntryDB_Force_2(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_45173be8(void* item)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, item);
-    return true;
-}
-}   // namespace f4m_1427c99c0
-
 // @f4 0x1427c99e0
 // BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><NiColor>   bsbasicstreamer.h:157
 namespace f4m_1427c99f0 {
@@ -4755,32 +4664,6 @@ void SetNestedDwordAt58Offset70(uint32_t* const* fields, uint32_t value) {
     fields[11][28] = value;
 }
 }   // namespace f4m_1427ca050
-
-// @f4 0x1427ca050
-// NiAlphaProperty::SetEnableEditorAlphaRef   nialphaproperty.inl:115
-namespace f4m_1427ca060 {
-// NiAlphaProperty_SetEnableEditorAlphaRef: sets or clears flag 0x8000 of the 16-bit flags at +0x28.
-// src: reasoned (name unknown)
-struct Object_1427ca060 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint16_t flags;  // 28
-
-    void NiAlphaProperty_SetEnableEditorAlphaRef(bool a_set);
-};
-
-void Object_1427ca060::NiAlphaProperty_SetEnableEditorAlphaRef(bool a_set)
-{
-    if (a_set) {
-        flags |= 0x8000;
-    } else {
-        flags &= ~0x8000;
-    }
-}
-}   // namespace f4m_1427ca060
 
 // @f4 0x1427ca070
 // BSEffectShaderProperty::SetEnvMapScale   bseffectshaderproperty.h:191
@@ -5320,29 +5203,6 @@ void BSLightingShaderProperty_SetTextureSet(Owner_1427ca230* owner, RefObject_14
 }
 }   // namespace f4m_1427ca230
 
-// @f4 0x1427ca250
-// NiAlphaProperty::SetUnique   nialphaproperty.h:102
-namespace f4m_1427ca260 {
-// An object with 16-bit flags at +0x28.
-struct Flags_1427ca260
-{
-	void* unk00;             // 00
-	void* unk08;             // 08
-	void* unk10;             // 10
-	void* unk18;             // 18
-	void* unk20;             // 20
-	unsigned short m_flags;  // 28
-
-	void NiAlphaProperty_SetUnique();
-};
-
-// Sets flag 0x4000.
-void Flags_1427ca260::NiAlphaProperty_SetUnique()
-{
-	m_flags |= 0x4000;
-}
-}   // namespace f4m_1427ca260
-
 // @f4 0x1427ca2c0
 // BSLightingShaderProperty::SetWetnessControl_ScreenSpaceReflection   bslightingshaderproperty.h:496
 namespace f4m_1427ca2d0 {
@@ -5367,18 +5227,6 @@ void Obj_1427ca2d0::BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflec
 }
 }   // namespace f4m_1427ca2d0
 
-// @f4 0x142b49bf0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b49c00 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142b49c00
-
 // @f4 0x142b49c00
 // `anonymous namespace'::`dynamic initializer for 'ALPHA_MODE_BLEND_NAMES''   bsshaderdata.cpp:997
 namespace f4m_142b49c10 {
@@ -5400,13 +5248,3 @@ void* init_ALPHA_MODE_BLEND_NAMES()
     return DAT_1438c4b40;
 }
 }   // namespace f4m_142b49c10
-
-// @f4 0x142c07fe0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c07ff0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142c07ff0

@@ -3,13 +3,17 @@
 class __declspec(dllexport) hkTrackerScanSnapshot;
 class __declspec(dllexport) hkTrackerSnapshot;
 
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/tracker/layoutcalculator/hktrackerlayoutcalculator.h"
 #include "havok/common/base/memory/tracker/scancalculator/hktrackerscansnapshot.h"
 #include "havok/common/base/memory/tracker/scancalculator/hktrackersnapshot.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"

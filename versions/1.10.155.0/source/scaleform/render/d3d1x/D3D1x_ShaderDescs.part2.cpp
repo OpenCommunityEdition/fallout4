@@ -8,111 +8,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x142340dd0
-// Scaleform::Render::D3D1x::ComputeShaderDesc::GetDesc   d3d1x_shaderdescs.cpp:59874
-namespace f4m_142340de0 {
-struct Entry24_142340de0 { int value; char pad[20]; };
-extern Entry24_142340de0 DAT_142eeb8a4[][4];
-extern void* D3D1x_ComputeShaderDesc_Descs[];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer_142340de0(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return D3D1x_ComputeShaderDesc_Descs[DAT_142eeb8a4[k][i].value]; }
-}   // namespace f4m_142340de0
-
-// @f4 0x142340e10
-// Scaleform::Render::D3D1x::DomainShaderDesc::GetDesc   d3d1x_shaderdescs.cpp:59791
-namespace f4m_142340e20 {
-struct Entry24_142340e20 { int value; char pad[20]; };
-extern Entry24_142340e20 DAT_142eeb8a0[][4];
-extern void* D3D1x_DomainShaderDesc_Descs[];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer_142340e20(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return D3D1x_DomainShaderDesc_Descs[DAT_142eeb8a0[k][i].value]; }
-}   // namespace f4m_142340e20
-
-// @f4 0x142340e50
-// Scaleform::Render::D3D1x::FragShaderDesc::GetDesc   d3d1x_shaderdescs.cpp:59542
-namespace f4m_142340e60 {
-struct Entry24_142340e60 { int value; char pad[20]; };
-extern Entry24_142340e60 DAT_142eeb894[][4];
-extern void* D3D1x_FragShaderDesc_Descs[];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer_142340e60(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return D3D1x_FragShaderDesc_Descs[DAT_142eeb894[k][i].value]; }
-}   // namespace f4m_142340e60
-
-// @f4 0x142340e90
-// Scaleform::Render::D3D1x::GeometryShaderDesc::GetDesc   d3d1x_shaderdescs.cpp:59625
-namespace f4m_142340ea0 {
-struct Entry24_142340ea0 { int value; char pad[20]; };
-extern Entry24_142340ea0 DAT_142eeb898[][4];
-extern void* D3D1x_GeometryShaderDesc_Descs[];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer_142340ea0(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return D3D1x_GeometryShaderDesc_Descs[DAT_142eeb898[k][i].value]; }
-}   // namespace f4m_142340ea0
-
-// @f4 0x142340ed0
-// Scaleform::Render::D3D1x::HullShaderDesc::GetDesc   d3d1x_shaderdescs.cpp:59708
-namespace f4m_142340ee0 {
-struct Entry24_142340ee0 { int value; char pad[20]; };
-extern Entry24_142340ee0 DAT_142eeb89c[][4];
-extern void* D3D1x_HullShaderDesc_Descs[];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer_142340ee0(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return D3D1x_HullShaderDesc_Descs[DAT_142eeb89c[k][i].value]; }
-}   // namespace f4m_142340ee0
-
-// @f4 0x142340f10
-// Scaleform::Render::D3D1x::VertexShaderDesc::GetDesc   d3d1x_shaderdescs.cpp:39531
-namespace f4m_142340f20 {
-struct Entry24_142340f20 { int value; char pad[20]; };
-extern Entry24_142340f20 ShaderIndexingData[][4];
-extern void* D3D1x_VertexShaderDesc_Descs[];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-void* LookupTablePointer_142340f20(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return D3D1x_VertexShaderDesc_Descs[ShaderIndexingData[k][i].value]; }
-}   // namespace f4m_142340f20
-
-// @f4 0x142340fb0
-// Scaleform::Render::D3D1x::ComputeShaderDesc::GetShaderIndex   d3d1x_shaderdescs.cpp:59879
-namespace f4m_142340fc0 {
-struct Entry24_142340fc0 { int value; char pad[20]; };
-extern Entry24_142340fc0 DAT_142eeb8a4[][4];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue_142340fc0(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return DAT_142eeb8a4[k][i].value; }
-}   // namespace f4m_142340fc0
-
-// @f4 0x142340fe0
-// Scaleform::Render::D3D1x::DomainShaderDesc::GetShaderIndex   d3d1x_shaderdescs.cpp:59796
-namespace f4m_142340ff0 {
-struct Entry24_142340ff0 { int value; char pad[20]; };
-extern Entry24_142340ff0 DAT_142eeb8a0[][4];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue_142340ff0(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return DAT_142eeb8a0[k][i].value; }
-}   // namespace f4m_142340ff0
-
-// @f4 0x142341010
-// Scaleform::Render::D3D1x::FragShaderDesc::GetShaderIndex   d3d1x_shaderdescs.cpp:59547
-namespace f4m_142341020 {
-struct Entry24_142341020 { int value; char pad[20]; };
-extern Entry24_142341020 DAT_142eeb894[][4];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue_142341020(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return DAT_142eeb894[k][i].value; }
-}   // namespace f4m_142341020
-
-// @f4 0x142341040
-// Scaleform::Render::D3D1x::GeometryShaderDesc::GetShaderIndex   d3d1x_shaderdescs.cpp:59630
-namespace f4m_142341050 {
-struct Entry24_142341050 { int value; char pad[20]; };
-extern Entry24_142341050 DAT_142eeb898[][4];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue_142341050(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return DAT_142eeb898[k][i].value; }
-}   // namespace f4m_142341050
-
-// @f4 0x142341070
-// Scaleform::Render::D3D1x::HullShaderDesc::GetShaderIndex   d3d1x_shaderdescs.cpp:59713
-namespace f4m_142341080 {
-struct Entry24_142341080 { int value; char pad[20]; };
-extern Entry24_142341080 DAT_142eeb89c[][4];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue_142341080(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return DAT_142eeb89c[k][i].value; }
-}   // namespace f4m_142341080
-
 // @f4 0x1423410a0
 // Scaleform::Render::D3D1x::ShaderDesc::GetShaderIndex   d3d1x_shaderdescs.cpp:125
 namespace f4m_1423410b0 {
@@ -964,15 +859,6 @@ int32_t D3D1x_ShaderDesc_GetShaderIndex(int32_t glyphCode)
     }
 }
 }   // namespace f4m_1423410b0
-
-// @f4 0x142343c20
-// Scaleform::Render::D3D1x::VertexShaderDesc::GetShaderIndex   d3d1x_shaderdescs.cpp:39536
-namespace f4m_142343c30 {
-struct Entry24_142343c30 { int value; char pad[20]; };
-extern Entry24_142343c30 ShaderIndexingData[][4];
-int D3D1x_ShaderDesc_GetShaderIndex(void* self);
-int LookupTableValue_142343c30(void* self, int i) { int k = D3D1x_ShaderDesc_GetShaderIndex(self); return ShaderIndexingData[k][i].value; }
-}   // namespace f4m_142343c30
 
 // @f4 0x142343cc0
 // Scaleform::Render::D3D1x::ShaderDesc::IsShaderVersionSupported   d3d1x_shaderdescs.cpp:81

@@ -5,15 +5,6 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 
-// @f4 0x141b8f5e0
-// BSResource::CacheDrive::FlushCache   bsresourcecachedrive_win32.cpp:30
-namespace f4m_141b8f5f0 {
-// Does nothing (an empty override or callback).
-void BSResource_CacheDrive_FlushCache()
-{
-}
-}   // namespace f4m_141b8f5f0
-
 // @f4 0x141b8f5f0
 // BSResource::CacheDrive::Task::InfoEqual   bsresourcecachedrive_win32.cpp:34
 namespace f4m_141b8f600 {
@@ -75,32 +66,3 @@ bool BSResource::CacheDrive::Task::InfoEqual(const BSResource::Info& arLhs, cons
     return false;
 }
 }   // namespace f4m_141b8f600
-
-// @f4 0x141b8f690
-// BSResource::CacheDrive::SetupDrive   bsresourcecachedrive_win32.cpp:15
-namespace f4m_141b8f6a0 {
-// Always false (a trivial override).
-bool BSResource_CacheDrive_SetupDrive()
-{
-    return false;
-}
-}   // namespace f4m_141b8f6a0
-
-// @f4 0x141b8f6a0
-// BSResource::CacheDrive::GetShouldValidate   bsresourcecachedrive_win32.cpp:21
-namespace f4m_141b8f6b0 {
-// Always false (a trivial override).
-bool BSResource_CacheDrive_GetShouldValidate()
-{
-    return false;
-}
-}   // namespace f4m_141b8f6b0
-
-// @f4 0x141b8f6b0
-// BSResource::CacheDrive::PostValidate   bsresourcecachedrive_win32.cpp:26
-namespace f4m_141b8f6c0 {
-// Does nothing (an empty override or callback).
-void BSResource_CacheDrive_PostValidate()
-{
-}
-}   // namespace f4m_141b8f6c0

@@ -9,26 +9,6 @@
 #include <math.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141aeb9a0
-// BSIAudioEffectChain::~BSIAudioEffectChain   bsiaudioeffect.cpp:15
-namespace f4m_141aeb9b0 {
-// src: RTTI
-class BSIAudioEffectChain
-{
-public:
-    BSIAudioEffectChain() {}
-    virtual ~BSIAudioEffectChain();
-
-    void BSIAudioEffectChain_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void BSIAudioEffectChain::BSIAudioEffectChain_dtor()
-{
-    this->BSIAudioEffectChain::BSIAudioEffectChain();
-}
-}   // namespace f4m_141aeb9b0
-
 // @f4 0x141aeb9c0
 // BSAudioEffects::ForEachEffectTypeImpl   bsiaudioeffect.cpp:50
 namespace f4m_141aeb9d0 {
@@ -109,40 +89,6 @@ unsigned int BSOverdrive_141aebac0::GetTypeCRC() const
     return uiid;
 }
 }   // namespace f4m_141aebac0
-
-// @f4 0x141aebb00
-// BSAudioEffects::BSOverdriveParams::GetNameS   bsiaudioeffect.cpp:69
-namespace f4m_141aebb10 {
-extern char BSAudioEffects_sBSOverdriveParamsNameC;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSAudioEffects_BSOverdriveParams_GetNameS() const;
-};
-
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetNameS() const
-{
-    return &BSAudioEffects_sBSOverdriveParamsNameC;
-}
-}   // namespace f4m_141aebb10
-
-// @f4 0x141aebb10
-// BSAudioEffects::BSOverdriveParams::GetName   bsiaudioeffect.cpp:69
-namespace f4m_141aebb20 {
-extern char BSAudioEffects_sBSOverdriveParamsNameC;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSAudioEffects_BSOverdriveParams_GetName() const;
-};
-
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetName() const
-{
-    return &BSAudioEffects_sBSOverdriveParamsNameC;
-}
-}   // namespace f4m_141aebb20
 
 // @f4 0x141aebb20
 // BSAudioEffects::BSOverdriveParams::Clone   bsiaudioeffect.cpp:76
@@ -482,21 +428,6 @@ namespace BSAudioEffects
 }
 }   // namespace f4m_141aebf40
 
-// @f4 0x141aec090
-// BSAudioEffects::BSStateVariableFilterParams::CalculateMaxCenterFreq   bsiaudioeffect.cpp:172
-namespace f4m_141aec0a0 {
-float asinf(float, float, float);
-
-float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float arg1, float arg2)
-{
-    const float value41 = 2.0f;
-    const float value201 = 1.0f;
-    const float callResult391 = asinf((value201 - (value201 / (arg2 * value41))), (arg2 * value41), (value201 / (arg2 * value41)));
-    const float value441 = 0.318309873f;
-    return (callResult391 * (arg1 * value441));
-}
-}   // namespace f4m_141aec0a0
-
 // @f4 0x141aec0e0
 // BSAudioEffects::BSStateVariableFilterParams::GetKeyS   bsiaudioeffect.cpp:154
 namespace f4m_141aec0f0 {
@@ -543,40 +474,6 @@ unsigned int BSStateVariableFilter_141aec140::GetTypeCRC() const
     return uiid_2;
 }
 }   // namespace f4m_141aec140
-
-// @f4 0x141aec180
-// BSAudioEffects::BSStateVariableFilterParams::GetNameS   bsiaudioeffect.cpp:154
-namespace f4m_141aec190 {
-extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSAudioEffects_BSStateVariableFilterParams_GetNameS() const;
-};
-
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterParams_GetNameS() const
-{
-    return &BSAudioEffects_sBSStateVariableFilterParamsNameC;
-}
-}   // namespace f4m_141aec190
-
-// @f4 0x141aec190
-// BSAudioEffects::BSStateVariableFilterParams::GetName   bsiaudioeffect.cpp:154
-namespace f4m_141aec1a0 {
-extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSAudioEffects_BSStateVariableFilterParams_GetName() const;
-};
-
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterParams_GetName() const
-{
-    return &BSAudioEffects_sBSStateVariableFilterParamsNameC;
-}
-}   // namespace f4m_141aec1a0
 
 // @f4 0x141aec1a0
 // BSAudioEffects::BSStateVariableFilterParams::Clone   bsiaudioeffect.cpp:181
@@ -1012,40 +909,6 @@ unsigned int BSDelayEffect_141aec6d0::GetTypeCRC() const
 }
 }   // namespace f4m_141aec6d0
 
-// @f4 0x141aec710
-// BSAudioEffects::BSDelayEffectParams::GetNameS   bsiaudioeffect.cpp:256
-namespace f4m_141aec720 {
-extern char BSAudioEffects_sBSDelayEffectParamsNameC;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSAudioEffects_BSDelayEffectParams_GetNameS() const;
-};
-
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNameS() const
-{
-    return &BSAudioEffects_sBSDelayEffectParamsNameC;
-}
-}   // namespace f4m_141aec720
-
-// @f4 0x141aec720
-// BSAudioEffects::BSDelayEffectParams::GetName   bsiaudioeffect.cpp:256
-namespace f4m_141aec730 {
-extern char BSAudioEffects_sBSDelayEffectParamsNameC;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSAudioEffects_BSDelayEffectParams_GetName() const;
-};
-
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetName() const
-{
-    return &BSAudioEffects_sBSDelayEffectParamsNameC;
-}
-}   // namespace f4m_141aec730
-
 // @f4 0x141aec730
 // BSAudioEffects::BSDelayEffectParams::Clone   bsiaudioeffect.cpp:271
 namespace f4m_141aec740 {
@@ -1464,29 +1327,6 @@ uint32_t ItemArray::BSTArray_ForEach(Visitor* visitor) const
 }
 }   // namespace f4m_141aecc10
 
-// @f4 0x141aed070
-// BSTArray<`anonymous namespace'::EffectIDData *,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::EffectIDData *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_141aed080 {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace f4m_141aed080
-
 // @f4 0x141aed180
 // `anonymous namespace'::EffectIDData::EffectIDData   bsiaudioeffect.cpp:26
 namespace f4m_141aed190 {
@@ -1513,32 +1353,6 @@ Registered EffectIDData_ctor(void* owner, uint32_t id) {
     return Registered(owner, id);
 }
 }   // namespace f4m_141aed190
-
-// @f4 0x141aed260
-// BSTArray<`anonymous namespace'::EffectIDData *,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::EffectIDData *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141aed270 {
-struct Anonymous_namespace_EffectIDData;  // `anonymous_namespace'::EffectIDData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<`anonymous_namespace'::EffectIDData*, BSTArrayHeapAllocator>
-struct Anonymous_namespace_EffectIDDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void Anonymous_namespace_EffectIDDataPtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141aed270
 
 // @f4 0x141aed770
 // BSAudioEffects::BSOverdriveParams::`scalar deleting destructor'
@@ -1614,71 +1428,6 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSStateVariableFilterParams* obje
 }
 }   // namespace f4m_141aed7d0
 
-// @f4 0x141aed810
-// BSTArray<`anonymous namespace'::EffectIDData *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_141aed820 {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
-    }
-    return index;
-}
-}   // namespace f4m_141aed820
-
-// @f4 0x141aed870
-// BSTArray<`anonymous namespace'::EffectIDData *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141aed880 {
-struct Anonymous_namespace_EffectIDData;  // `anonymous_namespace'::EffectIDData
-
-// BSTArray<`anonymous_namespace'::EffectIDData*, BSTArrayHeapAllocator>
-struct Anonymous_namespace_EffectIDDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_EffectIDDataPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Anonymous_namespace_EffectIDData*));
-}
-}   // namespace f4m_141aed880
-
-// @f4 0x141aed8c0
-// BSTArray<`anonymous namespace'::EffectIDData *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141aed8d0 {
-struct Anonymous_namespace_EffectIDData;  // `anonymous_namespace'::EffectIDData
-
-// BSTArray<`anonymous_namespace'::EffectIDData*, BSTArrayHeapAllocator>
-struct Anonymous_namespace_EffectIDDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_EffectIDDataPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141aed8d0
-
 // @f4 0x141aed910
 // BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams,BSIAudioEffectParameters>::Create   bstcreatefactory.h:110
 namespace f4m_141aed920 {
@@ -1732,15 +1481,6 @@ BSIAudioEffectParameters* BSTDerivedCreator<DelayParams, BSIAudioEffectParameter
     return new DelayParams;
 }
 }   // namespace f4m_141aed920
-
-// @f4 0x141aedaa0
-// BSTArray<`anonymous namespace'::EffectIDData *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141aedab0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_141aedab0
 
 // @f4 0x142aeb4d0
 // BSAudioEffects::`dynamic initializer for 'BSDelayEffectParamsEffectIDData''   bsiaudioeffect.cpp:256

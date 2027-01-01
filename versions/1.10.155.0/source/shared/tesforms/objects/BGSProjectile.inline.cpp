@@ -4,10 +4,18 @@ class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) Projectile;
 class __declspec(dllexport) BGSCollisionLayer;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/combat/projectile.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
@@ -16,6 +24,9 @@ class __declspec(dllexport) BGSCollisionLayer;
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/objects/bgsprojectile.local.h"
+#endif
 
 template unsigned int BSLimit<unsigned int>(unsigned int, unsigned int, unsigned int);
 template bool TESFile::GetChunkDataStructStream<BGSProjectileData>(BGSProjectileData &);

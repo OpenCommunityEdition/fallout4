@@ -4,6 +4,7 @@
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstsingleton.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/bgsgamevm.h"

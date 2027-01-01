@@ -3,17 +3,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de5cd0
-// hkbPoweredRagdollControlsModifier::staticClass   hkbpoweredragdollcontrolsmodifierreflection.cpp:150
-namespace f4m_141de5ce0 {
-extern unsigned char hkbPoweredRagdollControlsModifierClass_f[];
-
-void* hkbPoweredRagdollControlsModifier_staticClass()
-{
-    return hkbPoweredRagdollControlsModifierClass_f;
-}
-}   // namespace f4m_141de5ce0
-
 // @f4 0x141de5ce0
 // finishLoadedObjecthkbPoweredRagdollControlsModifier   hkbpoweredragdollcontrolsmodifierreflection.cpp:157
 namespace f4m_141de5cf0 {

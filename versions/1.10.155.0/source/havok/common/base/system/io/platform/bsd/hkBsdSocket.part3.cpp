@@ -5,81 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141a604d0
-// hkBsdSocket::hkBsdSocket   hkbsdsocket.cpp:104
-namespace f4m_141a604e0 {
-extern uint8_t DAT_142dfe5d8[];
-extern void hkSocket_ctor(void);
-extern void hkBsdSocket_createSocket(uint64_t, uint64_t);
-
-uint64_t * hkBsdSocket_ctor(uint64_t *argument1,int64_t argument2)
-{
-  uint8_t buffer8 [8];
-
-  hkSocket_ctor();
-  argument1[8] = argument2;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dfe5d8);
-  if (argument2 == -1) {
-    hkBsdSocket_createSocket((uint64_t)(argument1), (uint64_t)(buffer8));
-  }
-  return argument1;
-}
-}   // namespace f4m_141a604e0
-
-// @f4 0x141a60520
-// hkBsdSocket::~hkBsdSocket   hkbsdsocket.cpp:199
-namespace f4m_141a60530 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-    uint8_t pad18[0x10];
-    void* m28; // +0x28
-};
-
-extern unsigned char DAT_142c4a7c0[];
-extern unsigned char DAT_142dfe5d8[];
-void hkBsdSocket_close(Object*);
-
-void* hkBsdSocket_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dfe5d8;
-    hkBsdSocket_close(apArg1);
-    apArg1->m28 = DAT_142c4a7c0;
-    apArg1->m10 = DAT_142c4a7c0;
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_141a60530
-
-// @f4 0x141a60560
-// hkBsdSocket::isOk   hkbsdsocket.cpp:112
-namespace f4m_141a60570 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    void* m40; // +0x40
-};
-
-struct Object2
-{
-    unsigned char m0; // +0x0
-};
-
-
-Object2* hkBsdSocket_isOk(Object* apArg1, Object2* apArg2)
-{
-    apArg2->m0 = ((unsigned __int64)apArg1->m40 != -1);
-    return apArg2;
-}
-}   // namespace f4m_141a60570
-
 // @f4 0x141a60580
 // hkBsdSocket::close   hkbsdsocket.cpp:117
 namespace f4m_141a60590 {
@@ -590,14 +515,6 @@ void hkBsdNetworkInit()  // src: PC_PDB_2019 0x141a60e20
     }
 }
 }   // namespace f4m_141a60e20
-
-// @f4 0x141a60ea0
-// hkBsdNetworkQuit   hkbsdsocket.cpp:98
-namespace f4m_141a60eb0 {
-void hkBsdNetworkQuit_f()
-{
-}
-}   // namespace f4m_141a60eb0
 
 // @f4 0x141a60eb0
 // hkBsdGetAddressString   hkbsdsocket.cpp:509

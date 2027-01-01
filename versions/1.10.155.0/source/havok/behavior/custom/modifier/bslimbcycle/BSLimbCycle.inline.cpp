@@ -1,16 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSLimbCycle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::construct<hkArray<short, hkContainerHeapAllocator>>(hkArray<short, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkArray<short, hkContainerHeapAllocator>>(hkArray<short, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
@@ -32,7 +36,3 @@ template int hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::getCapacity(
 template int hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::getSize() const;
 template void hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hkQsTransformf>::wasReallocated() const;
-
-#ifdef BETAVERSION
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-#endif

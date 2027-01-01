@@ -5,17 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a89530
-// hknpConstraint::staticClass   hknpconstraintreflection.cpp:104
-namespace f4m_141a89540 {
-extern unsigned char hknpConstraintClass_f[];
-
-void* hknpConstraint_staticClass()
-{
-    return hknpConstraintClass_f;
-}
-}   // namespace f4m_141a89540
-
 // @f4 0x141a89540
 // cleanupLoadedObjecthknpConstraint   hknpconstraintreflection.cpp:111
 namespace f4m_141a89550 {

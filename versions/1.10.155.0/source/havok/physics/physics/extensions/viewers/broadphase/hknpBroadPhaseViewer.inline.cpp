@@ -6,6 +6,8 @@ class __declspec(dllexport) hkDisplayAABB;
 
 #ifdef BETAVERSION
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/visualize/shape/hkdisplayaabb.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #endif

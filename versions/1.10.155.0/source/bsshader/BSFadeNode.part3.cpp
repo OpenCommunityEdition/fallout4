@@ -950,27 +950,3 @@ float BSFadeNode::ComputeFadeAmount(const FadeUpdateData& arData, float& afDist)
     return fFade;
 }
 }   // namespace f4m_1427d2710
-
-// @f4 0x1427d32c0
-// BSFadeNode::QFading   bsfadenode.h:296
-namespace f4m_1427d32d0 {
-extern "C" {
-    extern float DAT_142c48d60;
-}
-
-struct TargetStruct
-{
-    uint8_t unk00[0x1a0];
-    float value;
-};
-
-extern "C" bool BSFadeNode_QFading(TargetStruct* self)
-{
-    if (self->value > 0.0f && self->value < DAT_142c48d60)
-    {
-        return true;
-    }
-
-    return false;
-}
-}   // namespace f4m_1427d32d0

@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSBDKHelpers.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include <utility>
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bststatichashmap.h"

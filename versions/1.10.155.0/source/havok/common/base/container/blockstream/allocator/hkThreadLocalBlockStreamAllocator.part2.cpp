@@ -125,39 +125,3 @@ void hkThreadLocalBlockStreamAllocator::blockFreeBatch(hkBlockStreamBase::Block*
     m_numFreeBlocks += nblocks;
 }
 }   // namespace f4m_141764e60
-
-// @f4 0x141764f20
-// hkThreadLocalBlockStreamAllocator::clear   hkthreadlocalblockstreamallocator.cpp:65
-namespace f4m_141764f30 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    Object2* m8; // +0x8
-    int m10; // +0x10
-    uint8_t pad14[0x4];
-    unsigned char m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*, int);
-};
-
-
-void hkThreadLocalBlockStreamAllocator_clear(Object* apArg1)
-{
-    if (apArg1->m10 != 0)
-    {
-        apArg1->m8->vf5(&apArg1->m18, apArg1->m10);
-        apArg1->m10 = 0;
-    }
-}
-}   // namespace f4m_141764f30

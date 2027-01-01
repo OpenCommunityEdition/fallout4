@@ -964,63 +964,6 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
 }
 }   // namespace f4m_14015d1e0
 
-// @f4 0x14015d3c0
-// TESLeveledList::AddScriptAddedLeveledObject   tesleveledlist.cpp:269
-namespace f4m_14015d3d0 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct AutoMemoryContext {
-    uint32_t uiSavedContext;
-    AutoMemoryContext(uint32_t auiContext) {
-        uiSavedContext = etMemContextS;
-        etMemContextS = auiContext;
-    }
-    ~AutoMemoryContext() {
-        etMemContextS = uiSavedContext;
-    }
-};
-
-struct LEVELED_OBJECT;
-struct ContainerItemExtra;
-
-struct BaseFormComponent {
-    virtual ~BaseFormComponent() {}
-};
-
-struct TESForm : public BaseFormComponent {
-    virtual void vfn1() {}
-    virtual void vfn2() {}
-    virtual void vfn3() {}
-    virtual void vfn4() {}
-    virtual void vfn5() {}
-    virtual void vfn6() {}
-    virtual void vfn7() {}
-    virtual void vfn8() {}
-    virtual void vfn9() {}
-    virtual void vfn10() {}
-    virtual void vfn11() {}
-    virtual void vfn12() {}
-    virtual void AddChange(uint32_t auiChangeFlags) {}
-};
-
-class TESLeveledList : public BaseFormComponent {
-public:
-    LEVELED_OBJECT* InsertLeveledEntry(uint16_t asLevel, uint16_t asCount, int8_t acChanceNone, TESForm* apForm, ContainerItemExtra* apExtra);
-    void AppendPointerToScriptAddedList(LEVELED_OBJECT* apEntry);
-    void AddScriptAddedLeveledObject(TESForm* apOwner, unsigned short asLevel, unsigned short asCount, TESForm* apForm);
-};
-
-// src: PC_PDB_2019 0x14015d3d0
-void TESLeveledList::AddScriptAddedLeveledObject(TESForm* apOwner, unsigned short asLevel, unsigned short asCount, TESForm* apForm) {
-    AutoMemoryContext guard(0x62);
-    LEVELED_OBJECT* pEntry = InsertLeveledEntry(asLevel, asCount, 0, apForm, nullptr);
-    if (pEntry) {
-        AppendPointerToScriptAddedList(pEntry);
-        apOwner->AddChange(0x80000000);
-    }
-}
-}   // namespace f4m_14015d3d0
-
 // @f4 0x14015e170
 // BSTArray<CALCED_OBJECT,BSScrapArrayAllocator>::ConstructItems<CALCED_OBJECT const &>   bstarray.inl:1352
 namespace f4m_14015e180 {

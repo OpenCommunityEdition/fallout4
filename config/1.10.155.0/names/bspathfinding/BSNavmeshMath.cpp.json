@@ -40,7 +40,6 @@
 "?DoCircleAndSegmentIntersect@BSNavmeshMath@f4m_1424c86b0@@SA_NAEBVNiPoint3@@M00@Z": "?DoCircleAndSegmentIntersect@BSNavmeshMath@@SA_NAEBVNiPoint3@@M00@Z"
 },
 "12": {
-"?BSNavmeshMath_AngleWithinRange@f4m_1424c9160@@YA_NMMM_N@Z": "?AngleWithinRange@BSNavmeshMath@@SA_NMMM_N@Z",
 "?BSNavmeshMath_CircleLineIntersection@f4m_1424c8830@@YA_NAEBUCircle3@1@AEBUSegment3@1@AEAULineCircleHit@1@@Z": "?CircleLineIntersection@BSNavmeshMath@@SA_NAEBUSphere@@AEBUSegment@@AEAUCSIResults@1@@Z",
 "?BSNavmeshMath_CircleLineIntersection@f4m_1424c8a80@@YA_NAEBUFlatCircle@1@AEBUCircleSegment@1@AEAUCircleIntersections@1@@Z": "?CircleLineIntersection@BSNavmeshMath@@SA_NAEBUSphere@@AEBUSegment@@AEAUCSIResults@1@@Z",
 "?BSNavmeshMath_CircleSegmentIntersection@f4m_1424c8a80@@YA_NAEBUFlatCircle@1@AEBUCircleSegment@1@AEAUCircleIntersections@1@@Z": "?CircleSegmentIntersection@BSNavmeshMath@@SA_NAEBUSphere@@AEBUSegment@@AEAUCSIResults@1@@Z",
@@ -55,7 +54,6 @@
 "?BSNavmeshMath_IsPointInsideTriangle@f4m_1424ca030@@YA_NAEBUNiPoint3@1@000AEAMMM@Z": "?IsPointInsideTriangle@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAMMM@Z",
 "?BSNavmeshMath_IsPointLeft@f4m_1424c5010@@YA_NAEBUVec2@1@00@Z": "?IsPointLeft@BSNavmeshMath@@SA_NAEBVNiPoint3@@00@Z",
 "?BSNavmeshMath_IsSphereContained@f4m_1424c8650@@YA_NAEBUNiPoint3@1@M0M@Z": "?IsSphereContained@BSNavmeshMath@@SA_NAEBVNiPoint3@@M0M@Z",
-"?BSNavmeshMath_LineSegment2DIntersection@f4m_1424c70c0@@YA_NPEAM000@Z": "?LineSegment2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint2@@000@Z",
 "?BSNavmeshMath_SqrLengthFromVerticalSegment@f4m_1424c9680@@YAM_K0M@Z": "?SqrLengthFromVerticalSegment@BSNavmeshMath@@SAMAEBVNiPoint3@@0M@Z",
 "?CalculateTriangleNormalAndArea@BSNavmeshMath@f4m_1424ca620@@SAMAEBVNiPoint3@2@00AEAV32@@Z": "?CalculateTriangleNormalAndArea@BSNavmeshMath@@SAMAEBVNiPoint3@@00AEAV2@@Z",
 "?CheckSegmentsOverlap@BSNavmeshMath@f4m_1424c7ee0@@SA_NAEBVNiPoint3@@000@Z": "?CheckSegmentsOverlap@BSNavmeshMath@@SA_NAEBVNiPoint3@@000@Z",

@@ -6,6 +6,7 @@ class __declspec(dllexport) NiFogProperty;
 #include "gamebryo/corelibs/nimain/nifogproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiFogProperty>>(NiBinaryStream &, NiTFlags<unsigned short, NiFogProperty> *, unsigned int);

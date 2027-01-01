@@ -4,7 +4,9 @@
 #include "bssystem/bsstreamparser.h"
 #include "scaleform/gfx/gfx_loader.h"
 #ifdef BETAVERSION
+#include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmenu/bsscaleformtranslator.local.h"
 #include "bssystem/bsfixedstring.h"
 #endif
 
@@ -25,6 +27,8 @@ template struct Emit<const wchar_t * (Scaleform::GFx::Translator::TranslateInfo:
 template void BSStringT<wchar_t, -1, ::DynamicMemoryManagementPol>::Init();
 
 #ifdef BETAVERSION
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedStringWCS, BSFixedStringWCS, BSTDefaultScatterTable<BSFixedStringWCS, BSFixedStringWCS>>>::ForEach<WriteMapEntry>(WriteMapEntry &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<WriteMapEntry>(WriteMapEntry &) const;
 template BSStringT<wchar_t, -1, ::DynamicMemoryManagementPol>::BSStringT(wchar_t const *);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();

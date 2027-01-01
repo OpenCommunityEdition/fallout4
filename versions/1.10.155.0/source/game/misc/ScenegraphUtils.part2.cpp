@@ -183,24 +183,6 @@ bool ReparentChildrenByName(NiAVObject* apSceneRoot, const BSFixedString& arFrom
 }
 }   // namespace f4m_140d562f0
 
-// @f4 0x140d56400
-// ScenegraphUtils::AccumulateTransformToChild   scenegraphutils.cpp:233
-namespace f4m_140d56410 {
-void NiTransform_MakeIdentity(char*);
-void ScenegraphUtils_AccumulateTransformToChildRec(char*, char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScenegraphUtils_AccumulateTransformToChild(char* arg0, char* arg1, char* arg2)
-{
-    NiTransform_MakeIdentity(arg2);
-    if (arg0 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x6C));
-        *reinterpret_cast<uint32_t*>((arg2 + 0x3C)) = value2;
-    }
-    ScenegraphUtils_AccumulateTransformToChildRec(arg0, arg1, arg2);
-}
-}   // namespace f4m_140d56410
-
 // @f4 0x140d56450
 // `anonymous namespace'::FindbhkNiCollisionObject   scenegraphutils.cpp:44
 namespace f4m_140d56460 {
@@ -474,18 +456,3 @@ namespace BSVisit
     template BSVisitControl TraverseScenegraphAVObjects<FindCollisionObjectFunctor>(NiAVObject* apAVObject, FindCollisionObjectFunctor& visitor);
 }
 }   // namespace f4m_140d56620
-
-// @f4 0x140d566d0
-// `anonymous namespace'::FindCollisionObjectFunctor::operator()   scenegraphutils.cpp:37
-namespace f4m_140d566e0 {
-char* bhkNPCollisionObject_GetbhkNPCollisionObject(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t FindCollisionObjectFunctor_op_call(char* arg0, char* arg1)
-{
-    char* result1 = bhkNPCollisionObject_GetbhkNPCollisionObject(arg1);
-    *reinterpret_cast<char**>(arg0) = result1;
-    bool value2 = result1 != 0;
-    return value2;
-}
-}   // namespace f4m_140d566e0

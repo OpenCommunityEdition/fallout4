@@ -16,4 +16,8 @@ DDSDescr::DDSDescr() {
 
 DDSFileImageSource::~DDSFileImageSource() {}
 
+unsigned int DDSFileImageSource::GetMipmapCount() const {
+    return HeaderInfo.MipmapCount;
+}
+
 }}}  // namespace Scaleform::Render::DDS

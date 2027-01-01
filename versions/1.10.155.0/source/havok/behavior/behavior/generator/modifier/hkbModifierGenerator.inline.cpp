@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbModifierGenerator;
 
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/generator/modifier/hkbmodifiergenerator.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/types/hkrefptr.h"

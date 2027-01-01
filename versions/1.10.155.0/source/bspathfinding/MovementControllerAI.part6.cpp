@@ -10,65 +10,6 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-// @f4 0x1424ec500
-// MovementControllerAI::~MovementControllerAI   movementcontrollerai.cpp:185
-namespace f4m_1424ec510 {
-extern "C" void* DAT_14302ef18;
-extern "C" void* DAT_14302eee0;
-extern "C" void MovementControllerAI_DestroyAllAgents(void* self);
-extern "C" void BSTArray_dtor(void* self);
-extern "C" void BSTArray_dtor_2(void* self);
-extern "C" void BSTArray_dtor_3(void* self);
-
-extern "C" void MovementControllerAI_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_14302ef18;
-    MovementControllerAI_DestroyAllAgents(p);
-    BSTArray_dtor(p + 0x48);
-    BSTArray_dtor_2(p + 0x30);
-    BSTArray_dtor_3(p + 0x10);
-    *reinterpret_cast<void**>(p) = &DAT_14302eee0;
-}
-}   // namespace f4m_1424ec510
-
-// @f4 0x1424ec550
-// MovementControllerAI::QCurrentState   movementcontrollerai.cpp:258
-namespace f4m_1424ec560 {
-class MovementControllerNPC;
-
-extern const void* MovementManager_CurrentMovementStateInterfaceName;  // an interface id
-
-void* BSTSingletonImplicit_QInstance();
-
-struct Self_1424ec560 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void* Find(const void* const* id);
-};
-
-// src: RTTI (slot 5 of the vtables of MovementControllerNPC and MovementControllerAI); the function's name is not known.
-// Returns the controller's own interface for MovementManager_CurrentMovementStateInterfaceName, or BSTSingletonImplicit_QInstance's answer when it has none.
-void* MovementControllerAI_QCurrentState(Self_1424ec560* object)
-{
-    void* found = object->Find(&MovementManager_CurrentMovementStateInterfaceName);
-    if (found) {
-        return found;
-    }
-    return BSTSingletonImplicit_QInstance();
-}
-}   // namespace f4m_1424ec560
-
-// @f4 0x1424ec580
-// MovementControllerAI::Init   movementcontrollerai.cpp:271
-namespace f4m_1424ec590 {
-class MovementControllerAI;
-
-void MovementControllerAI_Init(MovementControllerAI*)
-{
-}
-}   // namespace f4m_1424ec590
-
 // @f4 0x1424ec8c0
 // MovementControllerAI::GetInterface   movementcontrollerai.cpp:216
 namespace f4m_1424ec8d0 {
@@ -616,56 +557,6 @@ void MovementControllerAI::DestroyAllAgents() {
 }
 }   // namespace f4m_1424ee750
 
-// @f4 0x1424ee960
-// MovementControllerAI::PreUpdateSmallDelta   movementcontrollerai.cpp:976
-namespace f4m_1424ee970 {
-class MovementControllerAI;
-
-void MovementControllerAI_PreUpdateSmallDelta(MovementControllerAI*)
-{
-}
-}   // namespace f4m_1424ee970
-
-// @f4 0x1424ee970
-// MovementControllerAI::PostUpdateSmallDelta   movementcontrollerai.cpp:979
-namespace f4m_1424ee980 {
-class MovementControllerAI;
-
-void MovementControllerAI_PostUpdateSmallDelta(MovementControllerAI*)
-{
-}
-}   // namespace f4m_1424ee980
-
-// @f4 0x1424ef0c0
-// IMovementInterface::~IMovementInterface   movementcontrollerai.cpp:56
-namespace f4m_1424ef0d0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c692d0[];
-}
-
-void IMovementInterface_dtor(void* self)
-{
-    *(void**)self = DAT_142c692d0;
-}
-}   // namespace f4m_1424ef0d0
-
-// @f4 0x1424ef0e0
-// IPipelineStageInterface::~IPipelineStageInterface   movementcontrollerai.cpp:66
-namespace f4m_1424ef0f0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c692a0[];
-}
-
-void IPipelineStageInterface_dtor(void* self)
-{
-    *(void**)self = DAT_142c692a0;
-}
-}   // namespace f4m_1424ef0f0
-
 // @f4 0x1424ef100
 // IMovementControllerDataTracker::~IMovementControllerDataTracker   movementcontrollerai.cpp:70
 namespace f4m_1424ef110 {
@@ -736,65 +627,6 @@ void IMovementQueryDesiredDeltas_dtor(void* self)
 }
 }   // namespace f4m_1424ef180
 
-// @f4 0x1424ef190
-// `anonymous namespace'::FindArbiterByNameFunctor   movementcontrollerai.cpp:378
-namespace f4m_1424ef1a0 {
-struct Self_1424ef1a0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void** GetKey();
-};
-
-// Answers whether the object exists and the key its third virtual function reports equals the key given.
-bool FindArbiterByNameFunctor_f(Self_1424ef1a0* object, void* const* key)
-{
-    if (object && *object->GetKey() == *key) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1424ef1a0
-
-// @f4 0x1424ef1d0
-// `anonymous namespace'::FindArbiterByStageFunctor   movementcontrollerai.cpp:387
-namespace f4m_1424ef1e0 {
-struct ObjectKey
-{
-    uint64_t value;
-};
-
-struct KeyedObject
-{
-    virtual ~KeyedObject();
-    virtual const ObjectKey& GetKey() const;
-};
-
-bool FindArbiterByStageFunctor_f(const KeyedObject* object, const ObjectKey& key)
-{
-    return object && object->GetKey().value == key.value;
-}
-}   // namespace f4m_1424ef1e0
-
-// @f4 0x1424ef210
-// `anonymous namespace'::FindAgentByNameFunctor   movementcontrollerai.cpp:396
-namespace f4m_1424ef220 {
-// src: reasoned (an object whose key is returned by slot 1)
-class Keyed_1424ef220
-{
-public:
-    virtual void         Unk00();
-    virtual const void** GetKey(); // slot 1
-};
-
-// Whether the object exists and its key equals the given key.
-bool FindAgentByNameFunctor_f(Keyed_1424ef220* object, const void* const* key)
-{
-    if (object && *object->GetKey() == *key)
-        return true;
-    return false;
-}
-}   // namespace f4m_1424ef220
-
 // @f4 0x1424ef280
 // MovementControllerAI::Activate<MovementControllerAI::ActiveAgentSmartPtr>   movementcontrollerai.cpp:813
 namespace f4m_1424ef290 {
@@ -836,92 +668,6 @@ uint32_t MovementControllerAI_Activate_2(uintptr_t* tagged)
     return 1;
 }
 }   // namespace f4m_1424ef2b0
-
-// @f4 0x1424efbf0
-// Find<MovementControllerAI::ActiveAgentSmartPtr,bool __cdecl(MovementAgent const *,BSFixedString const &),BSTSmallArrayHeapAllocator<8>,BSFixedString>   bstarrayalg.h:197
-namespace f4m_1424efc00 {
-class BSFixedString;
-class MovementAgent;
-class MovementControllerAI {
-public:
-    class ActiveAgentSmartPtr {
-        uintptr_t taggedAgent;
-    public:
-        operator const MovementAgent*() const {
-            return reinterpret_cast<const MovementAgent*>(taggedAgent & ~uintptr_t(1));
-        }
-    };
-};
-template<unsigned N>
-class BSTSmallArrayHeapAllocator {
-protected:
-    unsigned capacity;
-    union {
-        void* heap;
-        unsigned char local[N];
-    } storage;
-};
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        const void* entries = (this->capacity & 0x80000000u) ? this->storage.local : this->storage.heap;
-        return static_cast<const T*>(entries)[index];
-    }
-};
-template<class T, class F, class A, class V>
-// src: PC_PDB_2019 0x1424efc00
-unsigned Find(const BSTArray<T, A>& arArray, const V& arValue, unsigned aiStartIndex, F& arFunctor) {
-    unsigned found = ~0u;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
-        if (arFunctor(arArray[i], arValue))
-            found = i;
-    }
-    return found;
-}
-typedef MovementControllerAI::ActiveAgentSmartPtr AgentPtr;
-typedef bool AgentPredicate(const MovementAgent*, const BSFixedString&);
-typedef BSTSmallArrayHeapAllocator<8> AgentAllocator;
-template unsigned Find<AgentPtr, AgentPredicate, AgentAllocator, BSFixedString>(
-    const BSTArray<AgentPtr, AgentAllocator>&, const BSFixedString&, unsigned, AgentPredicate&);
-}   // namespace f4m_1424efc00
-
-// @f4 0x1424efc90
-// Find<MovementControllerAI::ActiveArbiterSmartPtr,bool __cdecl(MovementArbiter const *,BSFixedString const &),BSTSmallArrayHeapAllocator<16>,BSFixedString>   bstarrayalg.h:197
-namespace f4m_1424efca0 {
-struct TaggedPointerArray_1424efca0 {
-    uint32_t flags;                  
-    uint32_t unk04;                  
-    union {
-        uintptr_t* heapItems;
-        uintptr_t inlineItems[2];
-    };
-    BSTArrayBase base;               
-};
-
-typedef bool (*FindPredicate_1424efca0)(void* item, void* context);
-
-uint32_t Find_f(TaggedPointerArray_1424efca0* array, void* context, uint32_t startIndex, FindPredicate_1424efca0 predicate)
-{
-    uint32_t count = array->base.size;
-    uint32_t found = UINT32_MAX;
-
-    for (uint32_t index = startIndex; index < count && found == UINT32_MAX; ++index)
-    {
-        uintptr_t* slots;
-        if (array->flags & 0x80000000)
-            slots = array->inlineItems;
-        else
-            slots = array->heapItems;
-        void* item = reinterpret_cast<void*>(slots[index] & ~static_cast<uintptr_t>(1));
-        if (predicate(item, context))
-            found = index;
-    }
-
-    return found;
-}
-}   // namespace f4m_1424efca0
 
 // @f4 0x1424efd30
 // MovementControllerAI::ForEachAgentMapping<unsigned int __cdecl(BSTTuple<unsigned int,unsigned int> const &),enum BSContainer::ForEachResult __cdecl(MovementControllerAI::ActiveAgentSmartPtr &),BSTTupl   movementcontrollerai.cpp:1137
@@ -1815,36 +1561,6 @@ uint32_t RegisterWithController_op_call_2(void** object, Visitor_1424f16f0* visi
 }
 }   // namespace f4m_1424f16f0
 
-// @f4 0x1424f1700
-// `anonymous namespace'::AddAgentToArbiters::AddAgentToArbiter::operator()   movementcontrollerai.cpp:688
-namespace f4m_1424f1710 {
-struct Visitor_1424f1710 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Visit(void* object);
-};
-
-// Lets the visitor it is given visit the object (the visitor's sixteenth virtual function); returns 1.
-uint32_t AddAgentToArbiters_AddAgentToArbiter_op_call(void* object, Visitor_1424f1710* visitor)
-{
-    visitor->Visit(object);
-    return 1;
-}
-}   // namespace f4m_1424f1710
-
 // @f4 0x1424f1720
 // `anonymous namespace'::AddAgentToArbiters::operator()   movementcontrollerai.cpp:667
 namespace f4m_1424f1730 {
@@ -1952,41 +1668,6 @@ BSContainer::ForEachResult AddAgentToArbiters::operator()(MovementAgent* apAgent
 }
 }   // namespace f4m_1424f1730
 
-// @f4 0x1424f17e0
-// MovementControllerAI::KillAgentFunctor::DetachAgentFromArbiter::operator()   movementcontrollerai.cpp:779
-namespace f4m_1424f17f0 {
-class Node_1424f17f0
-{
-public:
-    virtual void v0();
-    virtual void* GetKey();
-    virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15();
-    virtual void Visit(void* context);
-};
-
-class Lookup_1424f17f0
-{
-public:
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual void* Find(void* key);
-};
-
-struct Context_1424f17f0
-{
-    Lookup_1424f17f0* lookup;
-};
-
-uint64_t KillAgentFunctor_DetachAgentFromArbiter_op_call(Context_1424f17f0* context, Node_1424f17f0* node)
-{
-    Lookup_1424f17f0* lookup = context->lookup;
-    if (lookup->Find(node->GetKey()))
-        node->Visit(context);
-    return 1;
-}
-}   // namespace f4m_1424f17f0
-
 // @f4 0x1424f1c00
 // BSPathingStreamSimpleBufferRead::`scalar deleting destructor'
 namespace f4m_1424f1c10 {
@@ -2048,92 +1729,6 @@ void* IMovementControllerDataTracker::IMovementControllerDataTracker_scalar_dele
 	return this;
 }
 }   // namespace f4m_1424f1c60
-
-// @f4 0x1424f1ca0
-// IMovementControllerRegisterInterface::`scalar deleting destructor'
-namespace f4m_1424f1cb0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IMovementControllerRegisterInterface, vtable slot 0 is its scalar deleting destructor)
-class IMovementControllerRegisterInterface
-{
-public:
-	virtual ~IMovementControllerRegisterInterface() {}
-
-	void* IMovementControllerRegisterInterface_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IMovementControllerRegisterInterface::IMovementControllerRegisterInterface_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IMovementControllerRegisterInterface::~IMovementControllerRegisterInterface();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1424f1cb0
-
-// @f4 0x1424f1cf0
-// MovementControllerAI::`scalar deleting destructor'
-namespace f4m_1424f1d00 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member10
-{
-	char data[0x20];
-};
-
-struct Member30
-{
-	char data[0x18];
-};
-
-struct Member48
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10 k10;
-	Member30 k30;
-	Member48 k48;
-};
-extern void* DAT_14302ef18[];
-void MovementControllerAI_DestroyAllAgents(Object* apThis);
-void BSTArray_dtor(void* apThis);
-void BSTArray_dtor_2(void* apThis);
-void BSTArray_dtor_3(void* apThis);
-extern void* DAT_14302eee0[];
-
-Object* MovementControllerAI_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_14302ef18;
-	MovementControllerAI_DestroyAllAgents(apThis);
-	BSTArray_dtor(&apThis->k48);
-	BSTArray_dtor_2(&apThis->k30);
-	BSTArray_dtor_3(&apThis->k10);
-	apThis->pVtable = DAT_14302eee0;
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_1424f1d00
 
 // @f4 0x1424f1d80
 // MovementControllerNullDataTracker::`scalar deleting destructor'
@@ -2282,13 +1877,6 @@ uint32_t TaggedPointerList::BSTArray_Add_5(const TaggedPointer* pointer) {
 }
 }   // namespace f4m_1424f1fa0
 
-// @f4 0x1424f2180
-// `anonymous namespace'::ArrayIndexMapping   movementcontrollerai.cpp:613
-namespace f4m_1424f2190 {
-// Returns the argument unchanged.
-int ArrayIndexMapping_f(int value) { return value; }
-}   // namespace f4m_1424f2190
-
 // @f4 0x1424f29c0
 // MovementControllerAI::KillArbiter   movementcontrollerai.cpp:720
 namespace f4m_1424f29d0 {
@@ -2430,12 +2018,6 @@ StaticObject* BSTSingletonImplicit_QInstance_2()
     return &DAT_1465946c8;
 }
 }   // namespace f4m_1424f2bd0
-
-// @f4 0x1424f31f0
-// `anonymous namespace'::TupleFirstIndexMapping   movementcontrollerai.cpp:621
-namespace f4m_1424f3200 {
-int TupleFirstIndexMapping_f(void* p) { return *(int*)p; }
-}   // namespace f4m_1424f3200
 
 // @f4 0x142b39830
 // `dynamic initializer for 'IMovementMessageInterface::TypeString''   movementcontrollerai.cpp:89

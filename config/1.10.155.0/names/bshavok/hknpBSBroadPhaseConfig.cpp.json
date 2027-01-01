@@ -5,8 +5,6 @@
 "?getBroadphaseLayer@hknpBSBroadPhaseConfigUtil@f4m_141dcdce0@@YAEAEBVhknpBody@2@@Z": "?getBroadphaseLayer@hknpBSBroadPhaseConfigUtil@@YAEAEBVhknpBody@@@Z",
 "?getBroadphaseLayerAsActive@hknpBSBroadPhaseConfigUtil@f4m_141dcdd20@@YAEAEBVhknpBody@2@@Z": "?getBroadphaseLayerAsActive@hknpBSBroadPhaseConfigUtil@@YAEAEBVhknpBody@@@Z",
 "?getLayerIndices@hknpBSBroadPhaseConfig@f4m_141dcdc10@@UEBAXPEBUhknpBodyId@2@HPEAVhknpBody@2@PEAE@Z": "?getLayerIndices@hknpBSBroadPhaseConfig@@UEBAXPEBUhknpBodyId@@HPEAVhknpBody@@PEAE@Z",
-"?getNumLayers@hknpBSBroadPhaseConfig@f4m_141dcdbe0@@UEBAHXZ": "?getNumLayers@hknpBSBroadPhaseConfig@@UEBAHXZ",
-"?hknpBSBroadPhaseConfig_getLayer@f4m_141dcdbf0@@YAPEA_KPEA_KE@Z": "?getLayer@hknpBSBroadPhaseConfig@@UEBAAEBULayer@hknpBroadPhaseConfig@@E@Z",
 "?isCollisionEnabled@hknpBSBroadPhaseConfigUtil@f4m_141dcdc90@@YA_NHH@Z": "?isCollisionEnabled@hknpBSBroadPhaseConfigUtil@@YA_NHH@Z"
 }
 }

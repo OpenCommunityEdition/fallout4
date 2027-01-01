@@ -1,14 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSKeywordFunc.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSConnectPoint { class __declspec(dllexport) ChildOrigin; }
-namespace BSConnectPoint { class __declspec(dllexport) Parent; }
 namespace BSConnectPoint { class __declspec(dllexport) Parents; }
+namespace BSConnectPoint { class __declspec(dllexport) Parent; }
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bshavok/bsconnectpoint.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

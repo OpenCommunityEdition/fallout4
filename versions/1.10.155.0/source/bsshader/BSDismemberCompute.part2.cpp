@@ -35,36 +35,3 @@ void BSDismemberCompute_InitSDM(unsigned __int64 auiArg0)
 	BSComputeShader_LoadTechniquesFromStream(v0, auiArg0);
 }
 }   // namespace f4m_14283afd0
-
-// @f4 0x14283b030
-// BSDismemberCompute::ReloadShaders   bsdismembercompute.cpp:40
-namespace f4m_14283b040 {
-extern void* BSDismemberCompute_pDismemberCS;
-void BSComputeShader_FreeComputeShaders(void*);
-
-void BSDismemberCompute_ReloadShaders()
-{
-    BSComputeShader_FreeComputeShaders(BSDismemberCompute_pDismemberCS);
-}
-}   // namespace f4m_14283b040
-
-// @f4 0x14283b050
-// BSDismemberCompute::KillSDM   bsdismembercompute.cpp:68
-namespace f4m_14283b060 {
-extern void* BSDismemberCompute_pDismemberCS;
-void BSComputeShader_FreeComputeShaders(void*);
-
-void BSDismemberCompute_KillSDM()
-{
-    BSComputeShader_FreeComputeShaders(BSDismemberCompute_pDismemberCS);
-}
-}   // namespace f4m_14283b060
-
-// @f4 0x14283b070
-// BSDismemberCompute::CompileShaders   bsdismembercompute.cpp:22
-namespace f4m_14283b080 {
-// Does nothing (an empty override or callback).
-void BSDismemberCompute_CompileShaders()
-{
-}
-}   // namespace f4m_14283b080

@@ -8,17 +8,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141994770
-// hknpShapeSignals::staticClass   hknpshapesignalsreflection.cpp:77
-namespace f4m_141994780 {
-extern unsigned char hknpShapeSignalsClass_f[];
-
-void* hknpShapeSignals_staticClass()
-{
-    return hknpShapeSignalsClass_f;
-}
-}   // namespace f4m_141994780
-
 // @f4 0x141994780
 // cleanupLoadedObjecthknpShapeSignals   hknpshapesignalsreflection.cpp:84
 namespace f4m_141994790 {

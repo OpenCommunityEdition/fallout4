@@ -43,48 +43,6 @@ void* hkbGravityModifier_ctor(Object* apArg1)
 }
 }   // namespace f4m_141f50b40
 
-// @f4 0x141f50b90
-// hkbGravityModifier::activate   hkbgravitymodifier.cpp:33
-namespace f4m_141f50ba0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkbContext;
-
-class hkbGravityModifier
-{
-public:
-    virtual void activate(const hkbContext& context);
-
-    uint8_t unknown008[0x58];
-    __m128 unknown060;
-    uint8_t unknown070[0x10];
-    __m128 unknown080;
-    uint32_t unknown090;
-};
-
-void hkbGravityModifier_activate(hkbGravityModifier* object, const hkbContext& context)
-{
-    __m128 value = object->unknown060;
-    object->unknown090 = 0;
-    object->unknown080 = value;
-}
-}   // namespace f4m_141f50ba0
-
-// @f4 0x141f50bb0
-// hkbGravityModifier::update   hkbgravitymodifier.cpp:65
-namespace f4m_141f50bc0 {
-struct Object_141f50bc0
-{
-    uint8_t unk00[0x90];   
-    float value;           
-};
-
-void hkbGravityModifier_update(Object_141f50bc0* object, float unused, float delta)
-{
-    object->value += delta;
-}
-}   // namespace f4m_141f50bc0
-
 // @f4 0x141f50bd0
 // hkbGravityModifier::modify   hkbgravitymodifier.cpp:39
 namespace f4m_141f50be0 {

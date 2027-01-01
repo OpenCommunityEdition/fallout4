@@ -1,19 +1,33 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DetectionManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ActorKnowledge;
+
+#include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbinaryheap.h"
 #include "bscore/bstpriorityqueue.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectionlistener.h"
 #include "game/ai/detection/detectionmanager.h"
 #include "game/ai/detection/detectionstate.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/lipsynchanimdb.h"
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<ActorKnowledge> const &>(unsigned int, unsigned int, NiPointer<ActorKnowledge> const &);
 template void BSTArray<NiPointer<DetectionState>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<DetectionState> const &>(unsigned int, unsigned int, NiPointer<DetectionState> const &);
 template unsigned int Find<NiPointer<ActorKnowledge>, ArrayEqualFunctor<NiPointer<ActorKnowledge>, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator, NiPointer<ActorKnowledge>>(BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator> const &, NiPointer<ActorKnowledge> const &, unsigned int, ArrayEqualFunctor<NiPointer<ActorKnowledge>, NiPointer<ActorKnowledge>> const &);

@@ -8,6 +8,7 @@ class __declspec(dllexport) hkbWorldViewerBase;
 
 #ifdef BETAVERSION
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/visualize/process/hkremoteobjectprocess.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"

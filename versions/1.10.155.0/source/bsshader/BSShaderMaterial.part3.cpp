@@ -62,21 +62,6 @@ BSShaderMaterial::BSShaderMaterial() : hashKey(-1), uniqueCode(0)
 }
 }   // namespace f4m_14283ab50
 
-// @f4 0x14283ab90
-// BSShaderMaterial::~BSShaderMaterial   bsshadermaterial.cpp:69
-namespace f4m_14283aba0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_143097a68[];
-}
-
-void BSShaderMaterial_dtor(void* self)
-{
-    *(void**)self = DAT_143097a68;
-}
-}   // namespace f4m_14283aba0
-
 // @f4 0x14283ac70
 // BSShaderMaterial::Create   bsshadermaterial.cpp:86
 namespace f4m_14283ac80 {
@@ -234,17 +219,6 @@ unsigned int BSShaderMaterial_ComputeCRC32(Object* apThis, unsigned int auiArg1)
 }
 }   // namespace f4m_14283ad90
 
-// @f4 0x14283ade0
-// BSShaderMaterial::GetDefault   bsshadermaterial.cpp:77
-namespace f4m_14283adf0 {
-extern void* BSShaderMaterial_pDefault;
-
-void* BSShaderMaterial_GetDefault()
-{
-    return BSShaderMaterial_pDefault;
-}
-}   // namespace f4m_14283adf0
-
 // @f4 0x14283adf0
 // BSShaderMaterial::CreateDefault   bsshadermaterial.cpp:30
 namespace f4m_14283ae00 {
@@ -287,31 +261,6 @@ void BSShaderMaterial_CreateDefault()
 }
 }   // namespace f4m_14283ae00
 
-// @f4 0x14283ae70
-// BSShaderMaterial::DestroyDefault   bsshadermaterial.cpp:43
-namespace f4m_14283ae80 {
-extern void* DAT_1459d96a0;
-extern void* BSShaderMaterial_pDefault;
-void BSMaterialManager_UnregisterMaterial(void*, void*);
-
-void BSShaderMaterial_DestroyDefault()
-{
-    BSMaterialManager_UnregisterMaterial(DAT_1459d96a0, BSShaderMaterial_pDefault);
-    BSShaderMaterial_pDefault = 0;
-}
-}   // namespace f4m_14283ae80
-
-// @f4 0x14283aea0
-// BSShaderMaterial::DoIsCopy   bsshadermaterial.cpp:106
-namespace f4m_14283aeb0 {
-class BSShaderMaterial;
-
-bool BSShaderMaterial_DoIsCopy(const BSShaderMaterial*)
-{
-    return true;
-}
-}   // namespace f4m_14283aeb0
-
 // @f4 0x14283aeb0
 // BSCRC32::CRC<`BSShaderMaterial::ComputeCRC32'::`2'::Databuffer>   bscrc32.h:107
 namespace f4m_14283aec0 {
@@ -345,37 +294,6 @@ uint32_t BSCRC32_CRC_2(const void* object, uint32_t seed, void* unused)
     return result;
 }
 }   // namespace f4m_14283aef0
-
-// @f4 0x14283af10
-// BSShaderMaterial::`scalar deleting destructor'
-namespace f4m_14283af20 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSShaderMaterial, vtable slot 0 is its scalar deleting destructor)
-class BSShaderMaterial
-{
-public:
-	virtual ~BSShaderMaterial() {}
-
-	void* BSShaderMaterial_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSShaderMaterial::BSShaderMaterial_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSShaderMaterial::~BSShaderMaterial();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14283af20
 
 // @f4 0x142b4be10
 // `dynamic initializer for 'BSShaderMaterialExtraData::TagS''   bsshadermaterial.cpp:23

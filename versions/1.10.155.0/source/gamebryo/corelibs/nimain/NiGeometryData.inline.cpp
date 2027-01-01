@@ -5,6 +5,7 @@ class __declspec(dllexport) NiBound;
 class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) NiGeometryData;
 class __declspec(dllexport) NiAdditionalGeometryData;
+class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) NiPoint3;
 
 #include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"

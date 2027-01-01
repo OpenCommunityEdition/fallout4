@@ -40,30 +40,6 @@ extern "C" void* BSDebrisNode_CreateClone(void* self, void* arg)
 }
 }   // namespace f4m_141cc0570
 
-// @f4 0x141cc0600
-// BSDebrisNode::LoadBinary   bsdebrisnode.cpp:75
-namespace f4m_141cc0610 {
-void BSRangeNode_LoadBinary();
-
-void BSDebrisNode_LoadBinary(void)
-{
-    BSRangeNode_LoadBinary();
-    return;
-}
-}   // namespace f4m_141cc0610
-
-// @f4 0x141cc0610
-// BSDebrisNode::LinkObject   bsdebrisnode.cpp:84
-namespace f4m_141cc0620 {
-void BSRangeNode_LinkObject();
-
-void BSDebrisNode_LinkObject(void)
-{
-    BSRangeNode_LinkObject();
-    return;
-}
-}   // namespace f4m_141cc0620
-
 // @f4 0x141cc0620
 // BSDebrisNode::RegisterStreamables   bsdebrisnode.cpp:96
 namespace f4m_141cc0630 {
@@ -75,30 +51,6 @@ bool BSDebrisNode_RegisterStreamables()
     return result != 0;
 }
 }   // namespace f4m_141cc0630
-
-// @f4 0x141cc0640
-// BSDebrisNode::SaveBinary   bsdebrisnode.cpp:110
-namespace f4m_141cc0650 {
-void BSRangeNode_SaveBinary();
-
-void BSDebrisNode_SaveBinary(void)
-{
-    BSRangeNode_SaveBinary();
-    return;
-}
-}   // namespace f4m_141cc0650
-
-// @f4 0x141cc0650
-// BSDebrisNode::IsEqual   bsdebrisnode.cpp:120
-namespace f4m_141cc0660 {
-void BSRangeNode_IsEqual();
-
-void BSDebrisNode_IsEqual(void)
-{
-    BSRangeNode_IsEqual();
-    return;
-}
-}   // namespace f4m_141cc0660
 
 // @f4 0x141cc0660
 // BSDebrisNode::CreateObject   bsdebrisnode.cpp:131
@@ -132,19 +84,6 @@ Result1* BSDebrisNode_CreateObject()
 	return r1;
 }
 }   // namespace f4m_141cc0670
-
-// @f4 0x141cc06d0
-// CreateNS_BSDebrisNode::Create   bsdebrisnode.cpp:134
-namespace f4m_141cc06e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSDebrisNode_CreateObject();
-
-void CreateNS_BSDebrisNode_Create(void)
-{
-    BSDebrisNode_CreateObject();
-    return;
-}
-}   // namespace f4m_141cc06e0
 
 // @f4 0x142af4890
 // `dynamic initializer for 'BSDebrisNode::ms_RTTI''   bsdebrisnode.cpp:23

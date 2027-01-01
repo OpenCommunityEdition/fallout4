@@ -109,23 +109,6 @@ void BSPathingFaceTarget::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace f4m_142534630
 
-// @f4 0x1425346b0
-// BSPathingFaceTarget::HasFaceTarget   bspathingfacetarget.cpp:53
-namespace f4m_1425346c0 {
-struct Object_1425346c0
-{
-    bool BSPathingFaceTarget_HasFaceTarget() const;
-
-    uint32_t value; // 0x00
-};
-
-// Compares the field with zero.
-bool Object_1425346c0::BSPathingFaceTarget_HasFaceTarget() const
-{
-    return value != 0;
-}
-}   // namespace f4m_1425346c0
-
 // @f4 0x1425346c0
 // BSPathingFaceTarget::ComputeTargetAngle   bspathingfacetarget.cpp:62
 namespace f4m_1425346d0 {

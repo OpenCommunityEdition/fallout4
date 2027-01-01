@@ -249,28 +249,6 @@ void BSStream::ObjectRefRec(NiObjectNET* apObject, unsigned int aiLevels)
 }
 }   // namespace f4m_141cdfb40
 
-// @f4 0x141cdfde0
-// BSStream::FreeAllObjects   bsstream.cpp:396
-namespace f4m_141cdfdf0 {
-// The object being reset; its spin lock sits at +0x3a8.
-struct Self
-{
-    unsigned char pad3a8[0x3a8];
-    BSSpinLock field3a8;      // 0x3a8
-};
-
-extern "C" void NiStream_RemoveAllObjects(void* self);
-extern "C" void NiStream_FreeLoadData(void* self);
-
-// Resets the sub-object, clears the lock and tears the rest down.
-extern "C" void BSStream_FreeAllObjects(Self* self)
-{
-    NiStream_RemoveAllObjects(self);
-    memset(&self->field3a8, 0, sizeof(self->field3a8));
-    NiStream_FreeLoadData(self);
-}
-}   // namespace f4m_141cdfdf0
-
 // @f4 0x141cdfe10
 // BSStream::Load   bsstream.cpp:122
 namespace f4m_141cdfe20 {
@@ -326,17 +304,6 @@ bool BSStream::BSStream_Load(const char* apFileName, NiBinaryStream* apStream)
 }
 }   // namespace f4m_141cdfe20
 
-// @f4 0x141cdfed0
-// BSStream::Load   bsstream.cpp:154
-namespace f4m_141cdfee0 {
-void BSStream_Load(void*, void*, int);
-
-void BSStream_Load_2(void* apArg1, void* apArg2)
-{
-    BSStream_Load(apArg1, apArg2, 0);
-}
-}   // namespace f4m_141cdfee0
-
 // @f4 0x141cdfee0
 // BSStream::Save   bsstream.cpp:163
 namespace f4m_141cdfef0 {
@@ -380,54 +347,6 @@ bool BSStream::BSStream_Save(const char* name) throw()
     return false;
 }
 }   // namespace f4m_141cdfef0
-
-// @f4 0x141ce0190
-// BSStream::Load   bsstream.cpp:61
-namespace f4m_141ce01a0 {
-void NiStream_Load_2();
-
-void BSStream_Load_3(void)
-{
-    NiStream_Load_2();
-    return;
-}
-}   // namespace f4m_141ce01a0
-
-// @f4 0x141ce01a0
-// BSStream::Save   bsstream.cpp:62
-namespace f4m_141ce01b0 {
-void NiStream_Save_2();
-
-void BSStream_Save_2(void)
-{
-    NiStream_Save_2();
-    return;
-}
-}   // namespace f4m_141ce01b0
-
-// @f4 0x141ce01b0
-// BSStream::Load   bsstream.cpp:64
-namespace f4m_141ce01c0 {
-void NiStream_Load();
-
-void BSStream_Load_4(void)
-{
-    NiStream_Load();
-    return;
-}
-}   // namespace f4m_141ce01c0
-
-// @f4 0x141ce01c0
-// BSStream::Save   bsstream.cpp:65
-namespace f4m_141ce01d0 {
-void NiStream_Save();
-
-void BSStream_Save_3(void)
-{
-    NiStream_Save();
-    return;
-}
-}   // namespace f4m_141ce01d0
 
 // @f4 0x141ce01d0
 // BSStream::RegisterLoadersINI   bsstream.cpp:429
@@ -861,71 +780,6 @@ void BSStream::GetModifiedTextureFilename(char* out, const char* path, const cha
 }
 }   // namespace f4m_141ce0b60
 
-// @f4 0x141ce0cc0
-// <lambda_a599df83f462fb7f1be819307c782967>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141ce0cd0 {
-struct Resource;
-struct ResourcePriorityQueue;
-
-struct ResourceManager
-{
-    ResourcePriorityQueue& GetPriorityQueue()
-    {
-        const size_t priorityQueueOffset = 0x200;
-        return *reinterpret_cast<ResourcePriorityQueue*>(reinterpret_cast<char*>(this) + priorityQueueOffset);
-    }
-};
-
-extern ResourceManager* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(ResourcePriorityQueue* queue, Resource* resource, uint32_t priority);
-
-struct SetResourcePriority
-{
-    uint32_t priority;
-
-    bool lambda_a599df83_op_call(Resource* const& entry) const;
-};
-
-bool SetResourcePriority::lambda_a599df83_op_call(Resource* const& entry) const
-{
-    Resource* resource = entry;
-    if (resource)
-        BSResource_Streamer_RescheduleEntry(&DAT_1458d0800->GetPriorityQueue(), resource, priority);
-    return false;
-}
-}   // namespace f4m_141ce0cd0
-
-// @f4 0x141ce0d50
-// <lambda_e53af82e074ad980d1891ca72ae65c24>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141ce0d60 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e53af82e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141ce0d60
-
-// @f4 0x141ce0d70
-// <lambda_e53af82e074ad980d1891ca72ae65c24>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141ce0d80 {
-struct Manager {
-    void BSResource_EntryDB_Force(void* item);
-};
-
-extern Manager* DAT_1458d0800;
-
-// Hands the item to the manager; always returns true.
-bool lambda_e53af82e(void* item)
-{
-    DAT_1458d0800->BSResource_EntryDB_Force(item);
-    return true;
-}
-}   // namespace f4m_141ce0d80
-
 // @f4 0x141ce0ef0
 // BSTScatterTableKernel<BSTScatterTableTraits<char const *,NiObjectNET *,BSStreamObjectRefMap::KVSPol,BSTScatterTableDefaultHashPolicy<char const *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<cha   bstscattertable.h:438
 namespace f4m_141ce0f00 {
@@ -1205,61 +1059,6 @@ void BSNodeReferences_dtor(NodeReferences_141ce1330* object)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 }   // namespace f4m_141ce1330
-
-// @f4 0x141ce1390
-// BSReference::~BSReference   bsreference.h:59
-namespace f4m_141ce13a0 {
-extern "C" void* DAT_142e32838;
-extern "C" void* DAT_142c4cc38;
-extern "C" void BSReference_SetName(void* self, int32_t arg);
-extern "C" volatile long NiRefObject_ms_uiObjects;
-
-extern "C" void BSReference_dtor(void* self)
-{
-    *reinterpret_cast<void**>(self) = &DAT_142e32838;
-    BSReference_SetName(self, 0);
-    *reinterpret_cast<void**>(self) = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-}
-}   // namespace f4m_141ce13a0
-
-// @f4 0x141ce1630
-// BSReference::`scalar deleting destructor'
-namespace f4m_141ce1640 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-extern int DAT_1438cce00;
-extern int NiRefObject_ms_uiObjects;
-extern unsigned char DAT_142c4cc38[];
-extern unsigned char DAT_142e32838[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, Object*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSReference_SetName(Object*, int);
-
-Object* BSReference_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e32838;
-    BSReference_SetName(apArg1, 0);
-    apArg1->m0 = DAT_142c4cc38;
-    _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ce1640
 
 // @f4 0x141ce1750
 // BSTScatterTableKernel<BSTScatterTableTraits<char const *,NiObjectNET *,BSStreamObjectRefMap::KVSPol,BSTScatterTableDefaultHashPolicy<char const *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<cha   bstscattertable.h:209

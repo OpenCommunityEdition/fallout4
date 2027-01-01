@@ -708,24 +708,6 @@ void NiAVObject_SetAppCulled(Object* apArg1, unsigned char apArg2)
 }
 }   // namespace f4m_141ba3d30
 
-// @f4 0x141ba3d90
-// NiAVObject::GetObjectByName   niavobject.cpp:426
-namespace f4m_141ba3da0 {
-// Reasoned: this node when it has the key, else NULL.
-struct FUN_141ba3da0_Node
-{
-    FUN_141ba3da0_Node* NiAVObject_GetObjectByName(void* const* key);
-
-    uint8_t unk00[0x10];
-    void*   key; // 0x10
-};
-
-FUN_141ba3da0_Node* FUN_141ba3da0_Node::NiAVObject_GetObjectByName(void* const* k)
-{
-    return key == *k ? this : NULL;
-}
-}   // namespace f4m_141ba3da0
-
 // @f4 0x141ba3db0
 // NiAVObject::SetSelectiveUpdateFlags   niavobject.cpp:361
 namespace f4m_141ba3dc0 {

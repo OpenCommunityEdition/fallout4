@@ -9,27 +9,6 @@
 #include "BSFixedString.h"
 #include <new>
 
-// @f4 0x140a3bd60
-// HUDMarkerUtils::GetLocationMaxDistance   hudmarkerutils.cpp:211
-namespace f4m_140a3bd70 {
-class ModeSource;
-
-extern ModeSource* pPlayer_f;  // the object asked
-extern float DAT_1437304a8;  // the value in mode 6
-extern float DAT_143730310;  // the value otherwise
-
-uint32_t PlayerCharacter_GetDifficultyLevel(ModeSource* source);  // the current mode
-
-// src: reasoned name. Picks the setting for the current mode (6 or any other).
-float HUDMarkerUtils_GetLocationMaxDistance()
-{
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer_f) == 6) {
-        return DAT_1437304a8;
-    }
-    return DAT_143730310;
-}
-}   // namespace f4m_140a3bd70
-
 // @f4 0x140a3bda0
 // HUDMarkerUtils::GetHostileEnemyMaxDistance   hudmarkerutils.cpp:218
 namespace f4m_140a3bdb0 {
@@ -413,54 +392,6 @@ uint32_t CollectFunctor::lambda_67e68ebd_op_call(const ObjectRefHandle& handle) 
 }
 }   // namespace f4m_140a3cd00
 
-// @f4 0x140a3cdc0
-// <lambda_5b45d9f59a2128755cb0eb861fba1b32>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a3cdd0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_5b45d9f5_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140a3cdd0
-
-// @f4 0x140a3ced0
-// <lambda_82d2024c82be19c0827cfad2dae8b19f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a3cee0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_82d2024c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140a3cee0
-
-// @f4 0x140a3cef0
-// <lambda_82d2024c82be19c0827cfad2dae8b19f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a3cf00 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_82d2024c(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140a3cf00
-
 // @f4 0x140a3d170
 // BSTArray<unsigned int,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_e16ddf2766488de3515c3a6b5dab2970> >   bstarray.h:614
 namespace f4m_140a3d180 {
@@ -737,70 +668,3 @@ void InitIdentityMatrix_142a7a930()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a7a930
-
-// @f4 0x142a7a990
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a7a9a0 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_3;
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a7a9a0
-
-// @f4 0x142a7a9f0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a7aa00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a7aa00
-
-// @f4 0x142a7aa70
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a7aa80 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a61b54;
-extern float DAT_145a61b58;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a61b54 = fBS2HkScaleSC_f;
-	DAT_145a61b58 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a7aa80
-
-// @f4 0x142a7aaa0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a7aab0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a61b44;
-extern float DAT_145a61b48;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a61b44 = fHk2BSScaleSC;
-	DAT_145a61b48 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a7aab0
-
-// @f4 0x142bc9570
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bc9580 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bc9580

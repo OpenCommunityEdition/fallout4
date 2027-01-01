@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace bnet { namespace Entitlements { class __declspec(dllexport) Item; } }
 
+#include "bscore/bscoremath.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/entitlements/entitlementsitem.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/fixedstring.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/stdallocator.h"

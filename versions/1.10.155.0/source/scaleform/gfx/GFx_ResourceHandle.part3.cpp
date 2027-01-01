@@ -71,27 +71,6 @@ Object* GFx_ResourceBinding_ctor(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_1421ece10
 
-// @f4 0x1421ece30
-// Scaleform::GFx::ResourceBinding::~ResourceBinding   gfx_resourcehandle.cpp:34
-namespace f4m_1421ece40 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void Scaleform_Lock_dtor(void*);
-void GFx_ResourceBinding_Destroy(void*);
-
-void GFx_ResourceBinding_dtor(Object* apArg1)
-{
-    GFx_ResourceBinding_Destroy(apArg1);
-    Scaleform_Lock_dtor(&apArg1->m18);
-}
-}   // namespace f4m_1421ece40
-
 // @f4 0x1421ece90
 // Scaleform::GFx::ResourceBinding::Destroy   gfx_resourcehandle.cpp:39
 namespace f4m_1421ecea0 {

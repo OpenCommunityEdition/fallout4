@@ -4,7 +4,9 @@ class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) BSMeshLODTriShape;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsmeshlodtrishape.h"
 

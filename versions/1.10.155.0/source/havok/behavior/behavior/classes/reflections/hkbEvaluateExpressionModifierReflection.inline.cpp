@@ -4,6 +4,7 @@ struct __declspec(dllexport) hkbExpressionData;
 class __declspec(dllexport) hkbExpressionDataArray;
 class __declspec(dllexport) hkbEvaluateExpressionModifier;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

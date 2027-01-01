@@ -18,7 +18,8 @@ void ShadowSceneNode::RemoveFadeNodeFromPropertyLights(BSFadeNode *apFadeNode) {
 
 namespace {
 
-void AddToLight(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *apTArray, NiAVObject *apAVObject, BSLight *apLight, BSCullingProcess *apCullingProcess, bool abValue) {
+void AddToLight(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *apTArray, NiAVObject *apAVObject, BSLight *apLight,
+                BSCullingProcess *apCullingProcess, bool abValue) {
     apLight->AddObject(apAVObject, apCullingProcess, abValue);
 }
 

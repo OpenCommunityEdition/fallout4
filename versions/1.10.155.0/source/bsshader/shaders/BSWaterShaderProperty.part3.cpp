@@ -62,25 +62,6 @@ BSWaterShaderProperty* BSWaterShaderProperty::CreateClone(void* cloneContext)
 }
 }   // namespace f4m_1428316e0
 
-// @f4 0x142831760
-// BSWaterShaderProperty::CopyMembers   bswatershaderproperty.cpp:206
-namespace f4m_142831770 {
-struct Object_142831770 {
-    char pad00[0x70];
-    uint32_t a;  // 70
-    uint32_t b;  // 74
-};
-void BSShaderProperty_CopyMembers(Object_142831770* object, Object_142831770* other);
-
-// Copies through BSShaderProperty_CopyMembers, then the two values at +0x70.
-void BSWaterShaderProperty_CopyMembers(Object_142831770* object, Object_142831770* other)
-{
-    BSShaderProperty_CopyMembers(object, other);
-    other->a = object->a;
-    other->b = object->b;
-}
-}   // namespace f4m_142831770
-
 // @f4 0x1428317a0
 // BSWaterShaderProperty::LoadBinary   bswatershaderproperty.cpp:36
 namespace f4m_1428317b0 {
@@ -162,27 +143,6 @@ void BSWaterShaderProperty_LinkObject(int64_t argument1)
 }
 }   // namespace f4m_142831870
 
-// @f4 0x1428318e0
-// BSWaterShaderProperty::RegisterStreamables   bswatershaderproperty.cpp:76
-namespace f4m_1428318f0 {
-// src: PC_PDB_2019 0x1428318f0
-class NiStream;
-
-class BSWaterShaderProperty
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);
-};
-
-extern bool BSShaderProperty_RegisterStreamables(BSWaterShaderProperty* property, NiStream& kStream);
-
-// src: PC_PDB_2019 0x1428318f0
-bool BSWaterShaderProperty::RegisterStreamables(NiStream& kStream)
-{
-    return BSShaderProperty_RegisterStreamables(this, kStream);
-}
-}   // namespace f4m_1428318f0
-
 // @f4 0x1428318f0
 // BSWaterShaderProperty::SaveBinary   bswatershaderproperty.cpp:85
 namespace f4m_142831900 {
@@ -222,75 +182,6 @@ void Record::BSWaterShaderProperty_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 }   // namespace f4m_142831900
-
-// @f4 0x142831940
-// BSWaterShaderProperty::IsEqual   bswatershaderproperty.cpp:96
-namespace f4m_142831950 {
-class BSWaterShaderProperty;
-
-bool BSWaterShaderProperty_IsEqual(const BSWaterShaderProperty*)
-{
-    return false;
-}
-}   // namespace f4m_142831950
-
-// @f4 0x142831950
-// BSWaterShaderProperty::CreateObject   bswatershaderproperty.cpp:28
-namespace f4m_142831960 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* BSWaterShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-
-struct AutoTag_142831960 {
-    uint32_t prev;
-
-    AutoTag_142831960(uint32_t v)
-    {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-
-    ~AutoTag_142831960()
-    {
-        etMemContextS = prev;
-    }
-};
-
-static inline void* GetMemMgr_142831960()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and constructs a 0xc0-byte object under TLS tag 0x3b.
-// src: reasoned name
-void* AllocWithTag_142831960()
-{
-    AutoTag_142831960 guard(0x3b);
-    void* obj = MemoryManager_Allocate(GetMemMgr_142831960(), 0xc0, 0, false);
-    if (obj) {
-        return BSWaterShaderProperty_ctor(obj);
-    }
-    return 0;
-}
-}   // namespace f4m_142831960
-
-// @f4 0x1428319e0
-// BSWaterShaderProperty::PostLinkObject   bswatershaderproperty.cpp:101
-namespace f4m_1428319f0 {
-void NiObjectNET_PostLinkObject();
-
-void BSWaterShaderProperty_PostLinkObject(void)
-{
-    NiObjectNET_PostLinkObject();
-    return;
-}
-}   // namespace f4m_1428319f0
 
 // @f4 0x142831a70
 // BSWaterShaderProperty::~BSWaterShaderProperty   bswatershaderproperty.cpp:122
@@ -354,17 +245,6 @@ BSWaterShaderProperty::~BSWaterShaderProperty() throw()
     BSShaderProperty_RenderPassArray_Clear(&first);
 }
 }   // namespace f4m_142831a80
-
-// @f4 0x142831af0
-// BSWaterShaderProperty::QShader   bswatershaderproperty.cpp:130
-namespace f4m_142831b00 {
-class BSWaterShaderProperty;
-
-unsigned int BSWaterShaderProperty_QShader(const BSWaterShaderProperty*)
-{
-    return 10u;
-}
-}   // namespace f4m_142831b00
 
 // @f4 0x142831b00
 // BSWaterShaderProperty::GetRenderPasses   bswatershaderproperty.cpp:285
@@ -1029,50 +909,6 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t arg1)
     }
 }
 }   // namespace f4m_142832440
-
-// @f4 0x1428324b0
-// BSWaterShaderProperty::DoClearRenderPasses   bswatershaderproperty.cpp:654
-namespace f4m_1428324c0 {
-struct Object;
-
-struct Member88_Object
-{
-	char data[0x8];
-};
-
-struct Member90_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x88];
-	Member88_Object k88;
-	Member90_Object k90;
-};
-
-void BSShaderProperty_RenderPassArray_Clear(void*);
-
-void BSWaterShaderProperty_DoClearRenderPasses(Object* apThis)
-{
-	BSShaderProperty_RenderPassArray_Clear(&apThis->k88);
-	BSShaderProperty_RenderPassArray_Clear(&apThis->k90);
-}
-}   // namespace f4m_1428324c0
-
-// @f4 0x1428324e0
-// CreateNS_BSWaterShaderProperty::Create   bswatershaderproperty.cpp:28
-namespace f4m_1428324f0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSWaterShaderProperty_CreateObject();
-
-void CreateNS_BSWaterShaderProperty_Create(void)
-{
-    BSWaterShaderProperty_CreateObject();
-    return;
-}
-}   // namespace f4m_1428324f0
 
 // @f4 0x1428324f0
 // BSWaterShaderProperty::`scalar deleting destructor'

@@ -2,85 +2,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1428c6c00
-// BSPSysSimpleColorModifier::CopyMembers   bspsyssimplecolormodifier.cpp:264
-namespace f4m_1428c6c10 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
-	unsigned int u6c;
-	unsigned int u70;
-	unsigned int u74;
-};
-
-struct Arg1
-{
-	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
-	unsigned int u6c;
-	unsigned int u70;
-	unsigned int u74;
-};
-
-void NiPSysModifier_CopyMembers();
-
-void BSPSysSimpleColorModifier_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	apArg1->u50 = apThis->u50;
-	apArg1->u54 = apThis->u54;
-	apArg1->u58 = apThis->u58;
-	apArg1->u5c = apThis->u5c;
-	apArg1->u60 = apThis->u60;
-	apArg1->u64 = apThis->u64;
-	apArg1->u68 = apThis->u68;
-	apArg1->u6c = apThis->u6c;
-	apArg1->u70 = apThis->u70;
-	unsigned int v0 = apThis->u74;
-	apArg1->u74 = v0;
-}
-}   // namespace f4m_1428c6c10
-
 // @f4 0x1428c6ca0
 // BSPSysSimpleColorModifier::LoadBinary   bspsyssimplecolormodifier.cpp:285
 namespace f4m_1428c6cb0 {
@@ -144,30 +65,6 @@ void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStr
     NiColorA_LoadBinary(&self->colors[2], stream);
 }
 }   // namespace f4m_1428c6cb0
-
-// @f4 0x1428c6db0
-// BSPSysSimpleColorModifier::LinkObject   bspsyssimplecolormodifier.cpp:302
-namespace f4m_1428c6dc0 {
-void NiPSysModifier_LinkObject();
-
-void BSPSysSimpleColorModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_1428c6dc0
-
-// @f4 0x1428c6dc0
-// BSPSysSimpleColorModifier::RegisterStreamables   bspsyssimplecolormodifier.cpp:307
-namespace f4m_1428c6dd0 {
-void NiPSysModifier_RegisterStreamables();
-
-void BSPSysSimpleColorModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_1428c6dd0
 
 // @f4 0x1428c6dd0
 // BSPSysSimpleColorModifier::SaveBinary   bspsyssimplecolormodifier.cpp:312
@@ -451,45 +348,6 @@ void BSPSysSimpleColorModifier::BSPSysSimpleColorModifier_SetSystemPointer()
 }
 }   // namespace f4m_1428c7460
 
-// @f4 0x1428c74c0
-// BSPSysSimpleColorModifier::BSPSysSimpleColorModifier   bspsyssimplecolormodifier.cpp:67
-namespace f4m_1428c74d0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned char u78;
-};
-extern void* DAT_14309d6a8[];
-void NiPSysModifier_ctor(Object* apThis);
-
-Object* BSPSysSimpleColorModifier_ctor(Object* apThis)
-{
-	NiPSysModifier_ctor(apThis);
-	apThis->pVtable = DAT_14309d6a8;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	apThis->u60 = 0;
-	apThis->u68 = 0;
-	apThis->u70 = 0;
-	apThis->u78 = 0;
-	return apThis;
-}
-}   // namespace f4m_1428c74d0
-
 // @f4 0x1428c7510
 // BSPSysSimpleColorModifier::EnsureUniqueMaterials   bspsyssimplecolormodifier.cpp:202
 namespace f4m_1428c7520 {
@@ -699,19 +557,6 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
 }
 }   // namespace f4m_1428c7520
 
-// @f4 0x1428c7950
-// CreateNS_BSPSysSimpleColorModifier::Create   bspsyssimplecolormodifier.cpp:282
-namespace f4m_1428c7960 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPSysSimpleColorModifier_CreateObject();
-
-void CreateNS_BSPSysSimpleColorModifier_Create(void)
-{
-    BSPSysSimpleColorModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_1428c7960
-
 // @f4 0x1428c7960
 // BSVisit::TraverseScenegraphGeometries<`anonymous namespace'::CreateUniqueMaterialFunctor>   bsnodevisitation.h:130
 namespace f4m_1428c7970 {
@@ -816,54 +661,6 @@ struct CreateUniqueMaterialFunctor
 
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<CreateUniqueMaterialFunctor>(NiAVObject*, CreateUniqueMaterialFunctor&);
 }   // namespace f4m_1428c7970
-
-// @f4 0x1428c7a40
-// `anonymous namespace'::CreateUniqueMaterialFunctor::operator()   bspsyssimplecolormodifier.cpp:189
-namespace f4m_1428c7a50 {
-struct Inner_1428c7a50 {
-    char pad00[0x58];
-    void* value;  // 58
-};
-struct Source_1428c7a50 {
-    char pad00[0x138];
-    Inner_1428c7a50* inner;  // 138
-};
-void BSShaderProperty_SetMaterial(Inner_1428c7a50* inner, void* value, bool flag);
-
-// Runs BSShaderProperty_SetMaterial on the source's inner object (+0x138) when there is one; answers 0.
-uint32_t CreateUniqueMaterialFunctor_op_call(void* unused, Source_1428c7a50* source)
-{
-    Inner_1428c7a50* inner = source->inner;
-    if (inner) {
-        BSShaderProperty_SetMaterial(inner, inner->value, true);
-    }
-    return 0;
-}
-}   // namespace f4m_1428c7a50
-
-// @f4 0x1428c7a70
-// BSPSysSimpleColorModifier::`scalar deleting destructor'
-namespace f4m_1428c7a80 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* BSPSysSimpleColorModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428c7a80
 
 // @f4 0x142b4fc30
 // `dynamic initializer for 'BSPSysSimpleColorModifier::ms_RTTI''   bspsyssimplecolormodifier.cpp:19

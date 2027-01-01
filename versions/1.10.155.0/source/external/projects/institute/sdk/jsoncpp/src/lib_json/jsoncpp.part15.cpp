@@ -205,51 +205,6 @@ Value Value::get(std::string const& key, Value const& defaultValue) const { retu
 }
 }   // namespace f4m_1414962c0
 
-// @f4 0x141496310
-// Json::Value::get   jsoncpp.cpp:3398
-namespace f4m_141496320 {
-struct ScaleformValue;
-
-extern const ScaleformValue* Json_Value_nullRef;
-
-const ScaleformValue* Json_Value_op_at(const ScaleformValue* array, uint32_t index,
-                                   uint32_t indexContext, const ScaleformValue* fallback, uint32_t flags);
-void Json_Value_ctor(ScaleformValue* result, const ScaleformValue* value);
-
-ScaleformValue* Json_Value_get(const ScaleformValue* array, ScaleformValue* result,
-                              uint32_t index, const ScaleformValue* fallback)
-{
-    const ScaleformValue* value = Json_Value_op_at(array, index, index, fallback, 0);
-    Json_Value_ctor(result, value == Json_Value_nullRef ? fallback : value);
-    return result;
-}
-}   // namespace f4m_141496320
-
-// @f4 0x141496360
-// Json::Value::get   jsoncpp.cpp:3456
-namespace f4m_141496370 {
-// src: PC_PDB_2019 0x141496370
-// src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::get(key, end, default))
-
-namespace Json {
-class Value {
-public:
-  ~Value();
-  Value(const Value& other);
-  Value const* find(char const* key, char const* end) const;
-  Value get(char const* key, char const* end, Value const& defaultValue) const;
-  Value get(char const* key, Value const& defaultValue) const;
-  Value get(std::string const& key, Value const& defaultValue) const;
-private:
-  void* value_;
-  unsigned char type_;
-  unsigned char allocated_;
-  void* comments_;
-};
-Value Value::get(char const* key, char const* end, Value const& defaultValue) const { Value const* found = find(key, end); return !found ? defaultValue : *found; }
-}
-}   // namespace f4m_141496370
-
 // @f4 0x1414963a0
 // Json::Value::get   jsoncpp.cpp:3461
 namespace f4m_1414963b0 {
@@ -301,19 +256,6 @@ std::string Value::getComment(CommentPlacement placement) const {
 }
 }
 }   // namespace f4m_1414963f0
-
-// @f4 0x141496470
-// Json::Reader::getFormatedErrorMessages   jsoncpp.cpp:1020
-namespace f4m_141496480 {
-void Json_Reader_getFormattedErrorMessages(void* a, void* result, void* c, void* d, unsigned int e);
-
-// src: reasoned; Json_Reader_getFormattedErrorMessages with a zero fifth argument, returning the result pointer it filled. Name unknown.
-void* Json_Reader_getFormatedErrorMessages(void* a, void* result, void* c, void* d)
-{
-    Json_Reader_getFormattedErrorMessages(a, result, c, d, 0);
-    return result;
-}
-}   // namespace f4m_141496480
 
 // @f4 0x14149f0a0
 // Json::Path::resolve   jsoncpp.cpp:3869

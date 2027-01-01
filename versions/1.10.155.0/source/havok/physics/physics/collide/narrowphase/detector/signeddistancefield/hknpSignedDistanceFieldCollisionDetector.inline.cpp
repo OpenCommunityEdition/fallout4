@@ -3,19 +3,18 @@
 class __declspec(dllexport) hkHalf;
 struct __declspec(dllexport) hknpManifoldCollisionCache;
 
+#include <xmmintrin.h>
+#include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
+#include "havok/physics/physics/collide/narrowphase/detector/signeddistancefield/hknpsigneddistancefieldcollisiondetector.local.h"
+#include "havok/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkVector4f::setConstant<3>();
 template hknpShape::SdfContactPoint const * hkBlockStream<hknpShape::SdfContactPoint>::Reader::access();
 template hknpShape::SdfContactPoint const * hkBlockStream<hknpShape::SdfContactPoint>::Reader::advanceAndAccessNext(int);
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-#endif

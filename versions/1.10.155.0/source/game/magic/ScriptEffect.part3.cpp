@@ -4,99 +4,6 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 
-// @f4 0x140c7eb80
-// ScriptEffect::ScriptEffect   scripteffect.cpp:44
-namespace f4m_140c7eb90 {
-extern "C" void ActiveEffect_ctor(void* self);
-extern "C" void* EffectItem_GetScript(void* self);
-extern "C" void* DAT_142d31bd8;
-
-extern "C" void* ScriptEffect_ctor(void* self, void* a2, void* a3, void* a4)
-{
-    ActiveEffect_ctor(self);
-    *(void**)self = &DAT_142d31bd8;
-    void* result = EffectItem_GetScript(a4);
-    *(void**)((uint8_t*)self + 0x98) = result;
-    *(void**)((uint8_t*)self + 0xA0) = nullptr;
-    return self;
-}
-}   // namespace f4m_140c7eb90
-
-// @f4 0x140c7ebd0
-// ScriptEffect::~ScriptEffect   scripteffect.cpp:51
-namespace f4m_140c7ebe0 {
-extern void* DAT_142d31bd8[];
-void ActiveEffect_ClearTarget(void* apThis);
-void ActiveEffect_dtor(void* apThis);
-
-void ScriptEffect_dtor(void** apThis)
-{
-	*apThis = DAT_142d31bd8;
-	ActiveEffect_ClearTarget(apThis);
-	ActiveEffect_dtor(apThis);
-}
-}   // namespace f4m_140c7ebe0
-
-// @f4 0x140c7ec00
-// ScriptEffect::ClearTargetImpl   scripteffect.cpp:57
-namespace f4m_140c7ec10 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-void ScriptLocals_dtor(char*);
-void ActiveEffect_ClearTargetImpl(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScriptEffect_ClearTargetImpl(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xA0));
-    if (value1 != 0) {
-        ScriptLocals_dtor(value1);
-        int value3 = DAT_1438cce00;
-        if (value3 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(value1, false);
-    }
-    ActiveEffect_ClearTargetImpl(arg0);
-}
-}   // namespace f4m_140c7ec10
-
-// @f4 0x140c7ed50
-// ScriptEffect::Start   scripteffect.cpp:79
-namespace f4m_140c7ed60 {
-extern "C" void* Script_CloneLocals(void* self);
-extern "C" void Script_RunScriptEffectStart(void* a, void* b, void* c);
-
-struct Cls_140c7ed60 {
-    uint8_t unk00[0x58];
-    void* ptr58;
-    uint8_t unk60[0x38];
-    void* ptr98;
-    void* ptrA0;
-};
-
-extern "C" void ScriptEffect_Start(Cls_140c7ed60* self)
-{
-    void* p98 = self->ptr98;
-    if (p98 == nullptr) {
-        return;
-    }
-    if (self->ptr58 == nullptr) {
-        return;
-    }
-    void* r = Script_CloneLocals(p98);
-    void* p58 = self->ptr58;
-    self->ptrA0 = r;
-    void** vtbl = *reinterpret_cast<void***>(p58);
-    typedef void* (*Fn)(void*);
-    void* v = reinterpret_cast<Fn>(vtbl[2])(p58);
-    Script_RunScriptEffectStart(self->ptr98, v, r);
-}
-}   // namespace f4m_140c7ed60
-
 // @f4 0x140c7edb0
 // ScriptEffect::Finish   scripteffect.cpp:89
 namespace f4m_140c7edc0 {
@@ -134,46 +41,6 @@ void ScriptEffect_Finish(char* arg0)
     }
 }
 }   // namespace f4m_140c7edc0
-
-// @f4 0x140c7ee50
-// ScriptEffect::Update   scripteffect.cpp:106
-namespace f4m_140c7ee60 {
-struct Object;
-class Type1_58;
-
-struct Object
-{
-	char pad00[0x58];
-	Type1_58* p58;
-	char pad60[0x38];
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
-};
-
-class Type1_58
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual unsigned __int64 V2();
-};
-
-void Script_RunScriptEffectUpdate(unsigned __int64, unsigned __int64, unsigned __int64, float);
-
-void ScriptEffect_Update(Object* apThis, float afArg1)
-{
-	if (apThis->u98)
-	{
-	Type1_58* v0 = apThis->p58;
-	if (v0)
-	{
-	unsigned __int64 r0 = v0->V2();
-	Script_RunScriptEffectUpdate(apThis->u98, r0, apThis->ua0, afArg1);
-	}
-	}
-}
-}   // namespace f4m_140c7ee60
 
 // @f4 0x140c7eeb0
 // ScriptEffect::SaveGame   scripteffect.cpp:116
@@ -325,20 +192,6 @@ extern "C" void ScriptEffect_LoadGame(Cls_140c7ef50* self, void* arg)
 }
 }   // namespace f4m_140c7ef50
 
-// @f4 0x140c7f080
-// <lambda_37e0beb8d4921224953703d2302ecf9d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c7f090 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_37e0beb8_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c7f090
-
 // @f4 0x140c7f100
 // <lambda_075645f586ddd87f3e218ab54db6fc6c>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c7f110 {
@@ -352,37 +205,6 @@ bool lambda_075645f5_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c7f110
-
-// @f4 0x140c7f260
-// <lambda_e6b961f6010a8b58270843ee11d8fb8f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c7f270 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_e6b961f6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c7f270
-
-// @f4 0x140c7f280
-// <lambda_e6b961f6010a8b58270843ee11d8fb8f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c7f290 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_e6b961f6(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c7f290
 
 // @f4 0x140c7f2b0
 // <lambda_7279a5ced472cb6657f0f0927238690a>::operator()   bsqueuedresourcecollection.h:251
@@ -411,41 +233,6 @@ bool lambda_7279a5ce_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140c7f2c0
-
-// @f4 0x140c7f3e0
-// Explosion::Manager::ForEach<FindExplosionFunctor>   explosion.h:243
-namespace f4m_140c7f3f0 {
-// BSSpinLock::Lock  // src: PDB 1.10.155
-extern void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArray<BSPointerHandle<Explosion>,BSTArrayHeapAllocator>::ForEach<FindExplosionFunctor>  // src: PDB 1.10.155
-extern void BSTArray_ForEach(void* listData, void* functor);
-
-// Explosion::Manager  // src: PDB 1.10.155
-struct ExplosionManager {
-    uint32_t field_0;
-    BSSpinLock ManagerLock;   // src: PDB 1.10.155
-    uint8_t pad[4];
-    uint8_t listData[1];      // src: PDB 1.10.155
-};
-
-// Holds the manager's spin lock.
-struct LockHolder {
-    BSSpinLock* lock;
-    LockHolder(ExplosionManager* manager) : lock(&manager->ManagerLock) {}
-};
-
-// Explosion::Manager::ForEach<FindExplosionFunctor>  // src: PDB 1.10.155
-void Explosion_Manager_ForEach(ExplosionManager* manager, void* functor)
-{
-    LockHolder holder(manager);
-    BSSpinLock_Lock(holder.lock, nullptr);
-    BSTArray_ForEach(&manager->listData, functor);
-    if (holder.lock != nullptr) {
-        holder.lock->Unlock();
-    }
-}
-}   // namespace f4m_140c7f3f0
 
 // @f4 0x140c7f4e0
 // ScriptedRefEffect::ScriptedRefEffect   scripteffect.cpp:194
@@ -525,32 +312,6 @@ void ScriptedRefEffect_dtor(void** apThis)
 }
 }   // namespace f4m_140c7f630
 
-// @f4 0x140c7f880
-// ScriptEffect::`scalar deleting destructor'
-namespace f4m_140c7f890 {
-void ActiveEffect_ClearTarget(void* object);
-extern const void* const DAT_142d31bd8[];
-void ActiveEffect_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI ScriptEffect; REASONED destroys the object and conditionally releases its storage.
-void* DeleteScriptEffect(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d31bd8;
-    ActiveEffect_ClearTarget(object);
-    ActiveEffect_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c7f890
-
 // @f4 0x140c7f8f0
 // ScriptedRefEffect::`scalar deleting destructor'
 namespace f4m_140c7f900 {
@@ -576,67 +337,6 @@ void* DeleteScriptedRefEffect(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_140c7f900
-
-// @f4 0x142a98110
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a98120 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a98120
-
-// @f4 0x142a98170
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a98180 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a98180
-
-// @f4 0x142a98190
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a981a0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a981a0
-
-// @f4 0x142a981b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a981c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a981c0
-
-// @f4 0x142a981d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a981e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a981e0
 
 // @f4 0x142a981f0
 // `anonymous namespace'::`dynamic initializer for 'scriptRegistrar''   scripteffect.cpp:237
@@ -666,46 +366,3 @@ void init_spawnScriptedRegistar()
     ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ad40, 43, ScriptedRefEffect_Instantiate, 0, ScriptedRefEffect_CheckTarget);
 }
 }   // namespace f4m_142a98230
-
-// @f4 0x142a98250
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a98260 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a6ad64;
-extern float DAT_145a6ad68;
-
-// Copies one float constant into three float globals.
-void bhkConvert_init_vBS2HkScaleSC() {
-    float value = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = value;
-    DAT_145a6ad64 = value;
-    DAT_145a6ad68 = value;
-}
-}   // namespace f4m_142a98260
-
-// @f4 0x142a98280
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a98290 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a6ad54;
-extern float DAT_145a6ad58;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a6ad54 = fHk2BSScaleSC;
-	DAT_145a6ad58 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a98290
-
-// @f4 0x142bd5ef0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bd5f00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd5f00

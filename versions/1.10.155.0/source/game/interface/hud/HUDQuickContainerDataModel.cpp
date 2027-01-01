@@ -34,7 +34,8 @@ float HUDQuickContainerDataModel::GetHoldDownTime() const {
 }
 
 int HUDQuickContainerDataModel::GetMaxItemsToShow() const {
-    return TotalItemCount < (TopItemIndex + 4 >= TotalItemCount - 1 ? 5 : 4) ? TotalItemCount : TopItemIndex + 4 >= TotalItemCount - 1 ? 5 : 4;
+    return TotalItemCount < (TopItemIndex + 4 >= TotalItemCount - 1 ? 5 : 4) ? TotalItemCount : TopItemIndex + 4 >= TotalItemCount - 1 ?
+        5 : 4;
 }
 
 bool HUDQuickContainerDataModel::ShowElipses() const {

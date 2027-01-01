@@ -1,13 +1,26 @@
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendquaternioninterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator(bool bManagerControlled, float fWeightThreshold,
+    unsigned char ucArraySize) : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize),
+    m_kQuaternionValue(INVALID_QUATERNION) {
+}
+
+NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator() : m_kQuaternionValue(INVALID_QUATERNION) {
+}
+
 bool NiBlendQuaternionInterpolator::IsQuaternionValueSupported() const {
     return true;
+}
+
+bool NiBlendQuaternionInterpolator::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator) const {
+    return pkInterpolator->IsQuaternionValueSupported();
 }
 
 bool NiBlendQuaternionInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue) {
@@ -20,6 +33,11 @@ bool NiBlendQuaternionInterpolator::Update(float fTime, NiObjectNET *pkInterpTar
     }
     m_fLastTime = fTime;
     return bReturnValue;
+}
+
+void NiBlendQuaternionInterpolator::CopyMembers(NiBlendQuaternionInterpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBlendInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_kQuaternionValue = m_kQuaternionValue;
 }
 
 namespace CreateNS_NiBlendQuaternionInterpolator {
@@ -51,10 +69,7 @@ void NiBlendQuaternionInterpolator::SaveBinary(NiStream &kStream) {
 bool NiBlendQuaternionInterpolator::IsEqual(NiObject *pkObject) {
     if (!NiBlendInterpolator::IsEqual(pkObject))
         return false;
-    if (m_kQuaternionValue.m_fW != static_cast<NiBlendQuaternionInterpolator *>(pkObject)->m_kQuaternionValue.m_fW
-        || m_kQuaternionValue.m_fX != static_cast<NiBlendQuaternionInterpolator *>(pkObject)->m_kQuaternionValue.m_fX
-            || m_kQuaternionValue.m_fY != static_cast<NiBlendQuaternionInterpolator *>(pkObject)->m_kQuaternionValue.m_fY
-                || m_kQuaternionValue.m_fZ != static_cast<NiBlendQuaternionInterpolator *>(pkObject)->m_kQuaternionValue.m_fZ)
+    if (m_kQuaternionValue != static_cast<NiBlendQuaternionInterpolator *>(pkObject)->m_kQuaternionValue)
         return false;
     return true;
 }

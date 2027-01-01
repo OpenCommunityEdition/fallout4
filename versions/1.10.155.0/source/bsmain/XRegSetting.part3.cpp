@@ -140,28 +140,3 @@ extern "C" bool RegSettingCollection_Close(Cls_141cf79d0* self) {
     return true;
 }
 }   // namespace f4m_141cf79d0
-
-// @f4 0x141cf7a00
-// RegSettingCollection::GetType   xregsetting.cpp:226
-namespace f4m_141cf7a10 {
-struct Request;
-
-int Setting_DataType(Request* request);
-
-struct RequestHandle
-{
-    uint8_t unk00[0x10];
-    Request* request;  // 0x10
-
-    int RegSettingCollection_GetType();
-};
-
-// Maps the request's state: 3 when idle, 1 when finished (state 6), 4 otherwise.
-int RequestHandle::RegSettingCollection_GetType()
-{
-    int state = Setting_DataType(request);
-    if (state)
-        return state != 6 ? 4 : 1;
-    return 3;
-}
-}   // namespace f4m_141cf7a10

@@ -2,17 +2,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7170
-// hkContactPointMaterial::staticClass   hkcontactpointmaterialreflection.cpp:100
-namespace f4m_141de7180 {
-extern unsigned char hkContactPointMaterialClass_f[];
-
-void* hkContactPointMaterial_staticClass()
-{
-    return hkContactPointMaterialClass_f;
-}
-}   // namespace f4m_141de7180
-
 // @f4 0x141de7180
 // cleanupLoadedObjecthkContactPointMaterial   hkcontactpointmaterialreflection.cpp:107
 namespace f4m_141de7190 {

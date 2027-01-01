@@ -119,42 +119,6 @@ __m128 InstructionSet::SSE_InstructionSet_Shuffle_5(__m128 r0, __m128 r1)
 } } }
 }   // namespace f4m_1421ad660
 
-// @f4 0x1421ad660
-// Scaleform::SIMD::SSE::InstructionSet::Add   sf_simd_sse.h:179
-namespace f4m_1421ad670 {
-// src: PC_PDB_2019 0x1421ad670
-__m128 SSE_InstructionSet_Add(const __m128 *r0, const __m128 *r1)
-{
-    return _mm_add_ps(*r0, *r1);
-}
-}   // namespace f4m_1421ad670
-
-// @f4 0x1421ad670
-// Scaleform::SIMD::SSE::InstructionSet::And   sf_simd_sse.h:209
-namespace f4m_1421ad680 {
-// SSE instruction-set helpers: the renderer picks this set at start-up.
-namespace Scaleform
-{
-namespace SIMD
-{
-namespace SSE
-{
-class InstructionSet
-{
-public:
-    static __m128 And(const __m128& r0, const __m128& r1);
-};
-}
-}
-}
-
-// src: PC_PDB_2019 0x1421ad680
-__m128 Scaleform::SIMD::SSE::InstructionSet::And(const __m128& r0, const __m128& r1)
-{
-    return _mm_and_ps(r0, r1);
-}
-}   // namespace f4m_1421ad680
-
 // @f4 0x1421ad680
 // Scaleform::Render::Matrix2x4<float>::Append   render_matrix2x4.cpp:500
 namespace f4m_1421ad690 {
@@ -262,89 +226,6 @@ namespace Scaleform { namespace Render
     }
 } }
 }   // namespace f4m_1421ad710
-
-// @f4 0x1421ad770
-// Scaleform::SIMD::SSE::InstructionSet::LoadAligned   sf_simd_sse.h:84
-namespace f4m_1421ad780 {
-namespace Scaleform {
-namespace SIMD {
-namespace SSE {
-
-class InstructionSet {
-public:
-    // src: PC_PDB_2019 0x1421ad780
-    static __m128 LoadAligned(float const* p);
-};
-
-__m128 InstructionSet::LoadAligned(float const* p)
-{
-    return _mm_load_ps(p);
-}
-
-} // namespace SSE
-} // namespace SIMD
-} // namespace Scaleform
-}   // namespace f4m_1421ad780
-
-// @f4 0x1421ad780
-// Scaleform::SIMD::SSE::InstructionSet::Max   sf_simd_sse.h:203
-namespace f4m_1421ad790 {
-// src: PC_PDB_2019 0x1421ad790
-__m128 SSE_InstructionSet_Max(const __m128* a, const __m128* b)
-{
-    return _mm_max_ps(_mm_load_ps(reinterpret_cast<const float*>(a)),
-                      _mm_load_ps(reinterpret_cast<const float*>(b)));
-}
-}   // namespace f4m_1421ad790
-
-// @f4 0x1421ad790
-// Scaleform::SIMD::SSE::InstructionSet::Min   sf_simd_sse.h:197
-namespace f4m_1421ad7a0 {
-namespace Scaleform { namespace SIMD { namespace SSE {
-
-struct InstructionSet
-{
-    static __m128 Min(__m128 r0, __m128 r1);
-};
-
-} } }
-
-// src: PC_PDB_2019 0x1421ad7a0
-__m128 Scaleform::SIMD::SSE::InstructionSet::Min(__m128 r0, __m128 r1)
-{
-    return _mm_min_ps(r0, r1);
-}
-}   // namespace f4m_1421ad7a0
-
-// @f4 0x1421ad7a0
-// Scaleform::SIMD::SSE::InstructionSet::Multiply   sf_simd_sse.h:159
-namespace f4m_1421ad7b0 {
-// Multiplies two four-component vectors held in memory.
-__m128 SSE_InstructionSet_Multiply(const __m128* a, const __m128* b)
-{
-    return _mm_mul_ps(*a, *b);
-}
-}   // namespace f4m_1421ad7b0
-
-// @f4 0x1421ad7b0
-// Scaleform::SIMD::SSE::InstructionSet::MultiplyAdd   sf_simd_sse.h:191
-namespace f4m_1421ad7c0 {
-namespace Scaleform { namespace SIMD { namespace SSE {
-
-class InstructionSet
-{
-public:
-    static __m128 MultiplyAdd(__m128 r0, __m128 r1, __m128 r2);
-};
-
-} } }
-
-// src: PC_PDB_2019 0x1421ad7c0
-__m128 Scaleform::SIMD::SSE::InstructionSet::MultiplyAdd(__m128 r0, __m128 r1, __m128 r2)
-{
-    return _mm_add_ps(_mm_mul_ps(r0, r1), r2);
-}
-}   // namespace f4m_1421ad7c0
 
 // @f4 0x1421ad7c0
 // Scaleform::Render::Matrix2x4<float>::SetToAppend   render_matrix2x4.cpp:459

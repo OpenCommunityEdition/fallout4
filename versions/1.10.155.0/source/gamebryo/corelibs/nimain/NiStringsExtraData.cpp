@@ -1,8 +1,12 @@
 #include <string.h>
+#include "bscore/win32/bsstring_win32.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nistringsextradata.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 void * _NiMalloc(unsigned __int64 stSizeInBytes);
 void _NiFree(void * pvMem);
@@ -35,6 +39,28 @@ char *NiStringsExtraData::GetValue(unsigned int uiIndex) const {
     return 0;
 }
 
+void NiStringsExtraData::CopyMembers(NiStringsExtraData *pDest, NiCloningProcess &kCloning) {
+    unsigned int i;
+    unsigned __int64 uiLen;
+    NiExtraData::CopyMembers(pDest, kCloning);
+    if (m_ppcValue && m_uiSize > 0) {
+        pDest->m_uiSize = m_uiSize;
+        pDest->m_ppcValue = static_cast<char **>(_NiMalloc(static_cast<unsigned __int64>(m_uiSize) * 8));
+        for (i = 0; i < m_uiSize; ++i) {
+            if (m_ppcValue[i]) {
+                uiLen = strlen(m_ppcValue[i]) + 1;
+                pDest->m_ppcValue[i] = static_cast<char *>(_NiMalloc(uiLen));
+                BSstrcpy(pDest->m_ppcValue[i], uiLen, m_ppcValue[i]);
+            } else {
+                pDest->m_ppcValue[i] = 0;
+            }
+        }
+    } else {
+        pDest->m_ppcValue = 0;
+        pDest->m_uiSize = 0;
+    }
+}
+
 namespace CreateNS_NiStringsExtraData {
 
 NiObject *Create() {
@@ -49,4 +75,12 @@ void NiStringsExtraData::LinkObject(NiStream &kStream) {
 
 bool NiStringsExtraData::RegisterStreamables(NiStream &kStream) {
     return NiExtraData::RegisterStreamables(kStream);
+}
+
+void NiStringsExtraData::SaveBinary(NiStream &kStream) {
+    NiExtraData::SaveBinary(kStream);
+    NiBinaryStream *stream = &kStream.Ostr();
+    stream->Write(&m_uiSize, 4);
+    for (unsigned int i = 0; i < m_uiSize; ++i)
+        kStream.SaveCString(m_ppcValue[i]);
 }

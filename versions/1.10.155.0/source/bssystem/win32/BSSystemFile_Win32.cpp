@@ -1,6 +1,8 @@
 #include <windows.h>
 #include "bssystem/bssystemfile.h"
 
+BSSystemFile::ErrorCode BSTranslateFileError(unsigned long adwError);
+
 BSSystemFile::BSSystemFile(BSSystemFile &aRhs) {
     uiFlags = aRhs.uiFlags;
     hFile = aRhs.hFile;
@@ -11,6 +13,57 @@ BSSystemFile::BSSystemFile(BSSystemFile &&aRhs) {
     uiFlags = aRhs.uiFlags;
     hFile = aRhs.hFile;
     aRhs.Invalidate();
+}
+
+BSSystemFile::ErrorCode BSSystemFile::DoReadAt(void *apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos,
+    unsigned __int64 &auiRead) const {
+    unsigned long dwBytesRead = 0;
+    _OVERLAPPED ol;
+    ol.Offset = auiPos;
+    ol.OffsetHigh = auiPos >> 32;
+    auiRead = 0;
+    ol.hEvent = 0;
+    BSSystemFile::ErrorCode eResult = EC_NONE;
+    if (!ReadFile(hFile, apvBuffer, static_cast<unsigned long>(auiBytes), &dwBytesRead, &ol)) {
+        unsigned long dwerror = GetLastError();
+        if (dwerror == 997 && GetOverlappedResult(hFile, &ol, &dwBytesRead, 1)) {
+            auiRead = dwBytesRead;
+        } else {
+            if (dwerror == 997)
+                dwerror = GetLastError();
+            if (dwerror == 38)
+                auiRead = dwBytesRead;
+            else
+                eResult = BSTranslateFileError(dwerror);
+        }
+    } else {
+        auiRead = dwBytesRead;
+    }
+    return eResult;
+}
+
+BSSystemFile::ErrorCode BSSystemFile::DoWriteAt(const void *apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos,
+    unsigned __int64 &auiWrite) const {
+    _OVERLAPPED ol;
+    ol.Offset = auiPos;
+    ol.OffsetHigh = auiPos >> 32;
+    unsigned long dwBytesWrite = 0;
+    auiWrite = 0;
+    ol.hEvent = 0;
+    BSSystemFile::ErrorCode eResult = EC_NONE;
+    if (!WriteFile(hFile, apvBuffer, static_cast<unsigned long>(auiBytes), &dwBytesWrite, &ol)) {
+        unsigned long dwerror = GetLastError();
+        if (dwerror == 997 && GetOverlappedResult(hFile, &ol, &dwBytesWrite, 1)) {
+            auiWrite = dwBytesWrite;
+        } else {
+            if (dwerror == 997)
+                dwerror = GetLastError();
+            eResult = BSTranslateFileError(dwerror);
+        }
+    } else {
+        auiWrite = dwBytesWrite;
+    }
+    return eResult;
 }
 
 BSSystemFile::ErrorCode BSSystemFile::DoFlush() const {
@@ -27,7 +80,7 @@ void BSSystemFileAsyncFunctor::ExecuteUserCB(BSSystemFile::ErrorCode aeErrorCode
 }
 
 bool BSSystemFileAsyncFunctor::Test() {
-    bool bresult = uiState == 0;
+    bool bresult = !uiState;
     if (!bresult) {
         if (GetCurrentThreadId() == RequestingThread && uiState == 1) {
             uiState = 0;

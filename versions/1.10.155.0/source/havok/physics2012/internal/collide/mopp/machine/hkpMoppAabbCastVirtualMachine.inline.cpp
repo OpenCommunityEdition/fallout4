@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #endif
 
 #ifdef BETAVERSION

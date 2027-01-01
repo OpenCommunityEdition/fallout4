@@ -17,18 +17,3 @@ DispatchObject141f927b0* hknpDestructionShapeProperties_ctor(DispatchObject141f9
     return self;
 }
 }   // namespace f4m_141f927b0
-
-// @f4 0x141f927c0
-// hknpDestructionShapeProperties::~hknpDestructionShapeProperties   hknpdestructionshapeproperties.cpp:34
-namespace f4m_141f927d0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c4a7c0[];
-}
-
-void hknpDestructionShapeProperties_dtor(void* self)
-{
-    *(void**)self = DAT_142c4a7c0;
-}
-}   // namespace f4m_141f927d0

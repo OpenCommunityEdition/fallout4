@@ -10,7 +10,7 @@ void NiHalfSpaceBV::SetPlane(const NiPlane &kPlane) {
     float fLength = kPlane.m_kNormal.y;
     float fRecip = kPlane.m_kNormal.z;
     float distance = kPlane.m_fConstant;
-    float length = sqrtf(fConstant * fConstant + fLength * fLength + fRecip *fRecip);
+    float length = sqrtf(fConstant * fConstant + fLength * fLength + fRecip * fRecip);
     if (length > 1e-06f) {
         float reciprocal = 1.0f / length;
         fConstant *= reciprocal;
@@ -26,6 +26,16 @@ void NiHalfSpaceBV::SetPlane(const NiPlane &kPlane) {
     m_kPlane.m_kNormal.y = fLength;
     m_kPlane.m_kNormal.z = fRecip;
     m_kPlane.m_fConstant = distance / length;
+}
+
+bool NiHalfSpaceBV::operator!=(const NiBoundingVolume &kABV) const {
+    return !(*const_cast<NiHalfSpaceBV *>(this) == kABV);
+}
+
+void NiHalfSpaceBV::LoadBinary(NiStream &kStream) {
+    NiBoundingVolume::LoadBinary(kStream);
+    m_kPlane.LoadBinary(kStream);
+    m_kCenter.LoadBinary(kStream);
 }
 
 void NiHalfSpaceBV::SaveBinary(NiStream &kStream) {

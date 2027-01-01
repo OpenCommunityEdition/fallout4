@@ -53,62 +53,6 @@ Object* hkbLayer_ctor(Object* apArg1)
 }
 }   // namespace f4m_141ee9be0
 
-// @f4 0x141ee9e50
-// hkbLayer::~hkbLayer   hkblayer.cpp:64
-namespace f4m_141ee9e60 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x38];
-    void* m40; // +0x40
-};
-
-
-extern unsigned char DAT_142e9f7d8[];
-void hkbBindable_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void hkbLayer_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e9f7d8;
-    if (apArg1->m40 != 0)
-    {
-        HkRemoveReference(apArg1->m40);
-    }
-    apArg1->m40 = 0;
-    hkbBindable_dtor(apArg1);
-}
-}   // namespace f4m_141ee9e60
-
 // @f4 0x141ee9ec0
 // hkbLayer::hkbLayer   hkblayer.cpp:60
 namespace f4m_141ee9ed0 {
@@ -134,43 +78,3 @@ Object* hkbLayer_ctor_2(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_141ee9ed0
-
-// @f4 0x141ee9f30
-// hkbLayer::`scalar deleting destructor'
-namespace f4m_141ee9f40 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct hkMemoryAllocator {
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-struct hkMemoryRouter {
-    uint8_t m_pad[0x58];
-    hkMemoryAllocator* m_heap;
-};
-
-class hkbLayer {
-public:
-    uint16_t m_pad8;
-    uint16_t m_memSizeAndFlags;
-    uint8_t m_pad[0x60 - 0x0C];
-
-    virtual ~hkbLayer();
-};
-
-// src: PC_PDB_2019 0x141ee9f40
-void* hkbLayer_scalar_deleting_destructor(hkbLayer* self, unsigned int flags)
-{
-    self->hkbLayer::~hkbLayer();
-    if (flags & 1) {
-        uint16_t memSize = self->m_memSizeAndFlags;
-        int size = (memSize == 0xFFFF) ? static_cast<int>(sizeof(hkbLayer)) : static_cast<int>(memSize);
-        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->m_heap->blockFree(self, size);
-    }
-    return self;
-}
-}   // namespace f4m_141ee9f40

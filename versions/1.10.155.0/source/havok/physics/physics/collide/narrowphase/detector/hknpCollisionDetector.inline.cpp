@@ -3,6 +3,8 @@
 namespace hkBlockStreamBase { class __declspec(dllexport) Consumer; }
 
 #include "havok/common/base/container/blockstream/allocator/hkthreadlocalblockstreamallocator.h"
+#include "havok/common/base/container/blockstream/hkblockstream.h"
+#include "havok/common/base/container/blockstream/hkblockstreambaseiterators.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseiterators.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"

@@ -12,15 +12,6 @@
 #include <windows.h>
 #include "BSSpinLock.h"
 
-// @f4 0x140d0cba0
-// AppResourceCaching::`anonymous namespace'::CacheESMOp::NotifyCached   appresourcecaching.cpp:478
-namespace f4m_140d0cbb0 {
-// Does nothing (an empty override or callback).
-void AppResourceCaching_CacheESMOp_NotifyCached()
-{
-}
-}   // namespace f4m_140d0cbb0
-
 // @f4 0x140d0cbb0
 // AppResourceCaching::InitSDM   appresourcecaching.cpp:575
 namespace f4m_140d0cbc0 {
@@ -136,54 +127,6 @@ void AppResourceCaching_RegisterFileList(const char* input)
 }
 }   // namespace f4m_140d0cc80
 
-// @f4 0x140d0cdb0
-// AppResourceCaching::Pause   appresourcecaching.cpp:625
-namespace f4m_140d0cdc0 {
-struct Handle;
-void BSResource_GetCacheDrive(Handle** out);
-void BSResource_CacheDrive_Pause(Handle* handle, uint32_t value);
-
-// Fetches the current handle and resets it.
-void AppResourceCaching_Pause()
-{
-    Handle* handle;
-    BSResource_GetCacheDrive(&handle);
-    BSResource_CacheDrive_Pause(handle, 0);
-}
-}   // namespace f4m_140d0cdc0
-
-// @f4 0x140d0cde0
-// AppResourceCaching::Resume   appresourcecaching.cpp:632
-namespace f4m_140d0cdf0 {
-void BSResource_GetCacheDrive(uint64_t*);
-void BSResource_CacheDrive_Resume(uint64_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void AppResourceCaching_Resume()
-{
-    uint64_t out1;
-    BSResource_GetCacheDrive(&out1);
-    uint64_t value2 = out1;
-    BSResource_CacheDrive_Resume(value2);
-}
-}   // namespace f4m_140d0cdf0
-
-// @f4 0x140d0ce10
-// AppResourceCaching::Exit   appresourcecaching.cpp:639
-namespace f4m_140d0ce20 {
-void BSResource_GetCacheDrive(uint64_t*);
-void BSResource_CacheDrive_Exit(uint64_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void AppResourceCaching_Exit()
-{
-    uint64_t out1;
-    BSResource_GetCacheDrive(&out1);
-    uint64_t value2 = out1;
-    BSResource_CacheDrive_Exit(value2);
-}
-}   // namespace f4m_140d0ce20
-
 // @f4 0x140d0ce40
 // AppResourceCaching::KillSDM   appresourcecaching.cpp:646
 namespace f4m_140d0ce50 {
@@ -201,47 +144,6 @@ void AppResourceCaching_KillSDM() {
     }
 }
 }   // namespace f4m_140d0ce50
-
-// @f4 0x140d0ce80
-// <lambda_489a3598295f1da511cad1c3e6799b40>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d0ce90 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_489a3598_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d0ce90
-
-// @f4 0x140d0cf10
-// <lambda_73578b3f9a3ea9fa52b848ecde6fc4b4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d0cf20 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_73578b3f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140d0cf20
-
-// @f4 0x140d0cf30
-// <lambda_73578b3f9a3ea9fa52b848ecde6fc4b4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d0cf40 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_73578b3f(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140d0cf40
 
 // @f4 0x140d0d7a0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,unsigned int,BSTScatterTableDefaultKVStorage,AppResourceCaching::Internal::HPol<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<u   bstscattertable.h:1058
@@ -341,29 +243,6 @@ void BSResource_TraverseNameTextList(const char* text)
     }
 }
 }   // namespace f4m_140d0d960
-
-// @f4 0x140d0de30
-// AppResourceCaching::`anonymous namespace'::CacheESMOp::CacheESMOp   appresourcecaching.cpp:104
-namespace f4m_140d0de40 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void CacheDrive_Op_ctor(ConstructedObject* object);
-
-extern const char DAT_142d39fd8;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* AppResourceCaching_CacheESMOp_ctor(ConstructedObject* object)
-{
-    CacheDrive_Op_ctor(object);
-    object->vtable = &DAT_142d39fd8;
-    return object;
-}
-}   // namespace f4m_140d0de40
 
 // @f4 0x140d0de60
 // AppResourceCaching::`anonymous namespace'::Manager::Manager   appresourcecaching.cpp:259
@@ -686,30 +565,6 @@ Op::~Op() throw()
 }
 }   // namespace f4m_140d0e5c0
 
-// @f4 0x140d0e8b0
-// AppResourceCaching::`anonymous namespace'::CacheESMOp::`scalar deleting destructor'
-namespace f4m_140d0e8c0 {
-extern const void* const DAT_142d39fd8[];
-void CacheDrive_Op_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI AppResourceCachingCacheESMOp; REASONED destroys the object and conditionally releases its storage.
-void* DeleteAppResourceCachingCacheESMOp(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d39fd8;
-    CacheDrive_Op_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140d0e8c0
-
 // @f4 0x140d0e910
 // AppResourceCaching::`anonymous namespace'::Manager::`scalar deleting destructor'
 namespace f4m_140d0e920 {
@@ -983,94 +838,6 @@ bool BSTScatterTableBase_GetAtImpl(char* arg0, char* arg1, char* arg2)
 }
 }   // namespace f4m_140d0f600
 
-// @f4 0x140d0f940
-// BSTSingletonSDM<AppResourceCaching::`anonymous namespace'::Manager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d0f950 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a738d0;
-extern SingletonSource DAT_145a738e0;
-Singleton* AppResourceCaching_Manager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM()
-{
-    if (!DAT_145a738d0)
-        DAT_145a738d0 = AppResourceCaching_Manager_ctor(&DAT_145a738e0);
-}
-}   // namespace f4m_140d0f950
-
-// @f4 0x140d0f970
-// BSTSingletonSDMBase<BSTSDMTraits<AppResourceCaching::`anonymous namespace'::Manager,BSTSingletonSDMOpStaticBuffer<AppResourceCaching::`anonymous namespace'::Manager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d0f980 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a738d0;
-extern SingletonSource DAT_145a738e0;
-Singleton* AppResourceCaching_Manager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (!DAT_145a738d0)
-        DAT_145a738d0 = AppResourceCaching_Manager_ctor(&DAT_145a738e0);
-}
-}   // namespace f4m_140d0f980
-
-// @f4 0x140d0fa00
-// BSTSingletonSDM<AppResourceCaching::`anonymous namespace'::Manager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d0fa10 {
-class SharedObjectForShutdown {
-public:
-    virtual void Destroy(bool releaseStorage);
-};
-extern SharedObjectForShutdown* DAT_145a738d0;
-
-// src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTSingletonSDM_KillSDM() {
-    if (DAT_145a738d0) {
-        DAT_145a738d0->Destroy(false);
-        DAT_145a738d0 = nullptr;
-    }
-}
-}   // namespace f4m_140d0fa10
-
-// @f4 0x140d0fa30
-// BSTSingletonSDMBase<BSTSDMTraits<AppResourceCaching::`anonymous namespace'::Manager,BSTSingletonSDMOpStaticBuffer<AppResourceCaching::`anonymous namespace'::Manager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d0fa40 {
-// AppResourceCaching::`anonymous_namespace'::Manager: the singleton object (destroyed through its virtual destructor).
-class AppResourceCaching_Anonymous_namespace_Manager {
-public:
-    virtual ~AppResourceCaching_Anonymous_namespace_Manager();
-};
-
-extern AppResourceCaching_Anonymous_namespace_Manager* g_145a738d0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<AppResourceCaching::`anonymous_namespace'::Manager,BSTSingletonSDMOpStaticBuffer<AppResourceCaching::`anonymous_namespace'::Manager>>>
-struct AppResourceCaching_Anonymous_namespace_ManagerSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void AppResourceCaching_Anonymous_namespace_ManagerSDMBase::KillSDM()
-{
-    if (g_145a738d0) {
-        g_145a738d0->~AppResourceCaching_Anonymous_namespace_Manager();
-        g_145a738d0 = nullptr;
-    }
-}
-}   // namespace f4m_140d0fa40
-
-// @f4 0x140d0fa90
-// AppResourceCaching::`anonymous namespace'::CacheESMOp::OnComplete   appresourcecaching.cpp:115
-namespace f4m_140d0faa0 {
-// Does nothing (an empty override or callback).
-void AppResourceCaching_CacheESMOp_OnComplete()
-{
-}
-}   // namespace f4m_140d0faa0
-
 // @f4 0x140d0faa0
 // BSResource::CacheDrive::Op::OnComplete   bsresourcecachedrive.h:144
 namespace f4m_140d0fab0 {
@@ -1106,15 +873,6 @@ void CacheDrive_Op_OnPacketWrite()
 {
 }
 }   // namespace f4m_140d0fae0
-
-// @f4 0x140d0fae0
-// AppResourceCaching::`anonymous namespace'::CacheESMOp::OnValid   appresourcecaching.cpp:112
-namespace f4m_140d0faf0 {
-// Does nothing (an empty override or callback).
-void AppResourceCaching_CacheESMOp_OnValid()
-{
-}
-}   // namespace f4m_140d0faf0
 
 // @f4 0x140d0faf0
 // BSResource::CacheDrive::Op::OnValid   bsresourcecachedrive.h:141
@@ -1324,41 +1082,6 @@ namespace AppResourceCaching
     }
 }
 }   // namespace f4m_140d0fe70
-
-// @f4 0x140d0ffa0
-// AppResourceCaching::`anonymous namespace'::Manager::ProcessEvent   appresourcecaching.cpp:422
-namespace f4m_140d0ffb0 {
-namespace AppResourceCaching {
-namespace {
-class Manager {
-public:
-    virtual int AppResourceCaching_Manager_ProcessEvent() const;
-};
-
-int Manager::AppResourceCaching_Manager_ProcessEvent() const
-{
-    return 0;
-}
-}
-}
-}   // namespace f4m_140d0ffb0
-
-// @f4 0x140d0ffb0
-// BSTSingletonSDMOpStaticBuffer<AppResourceCaching::`anonymous namespace'::Manager>::QBuffer   bstsingleton.h:212
-namespace f4m_140d0ffc0 {
-extern char DAT_145a738e0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer() const
-{
-    return &DAT_145a738e0;
-}
-}   // namespace f4m_140d0ffc0
 
 // @f4 0x140d100a0
 // AppResourceCaching::`anonymous namespace'::Manager::RegisterForEvents   appresourcecaching.cpp:233
@@ -2128,19 +1851,6 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 a0, __int64 a1, __int64 a2
 }
 }   // namespace f4m_140d11160
 
-// @f4 0x142a9e0a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a9e0b0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a9e0b0
-
 // @f4 0x142a9e0b0
 // AppResourceCaching::`anonymous namespace'::`dynamic initializer for 'ArchiveExt''   appresourcecaching.cpp:79
 namespace f4m_142a9e0c0 {
@@ -2176,13 +1886,3 @@ void AppResourceCaching_init_FullDir()
     BSResource_ID_ctor(FullDir_f, "*");
 }
 }   // namespace f4m_142a9e100
-
-// @f4 0x142bd8c30
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd8c40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd8c40

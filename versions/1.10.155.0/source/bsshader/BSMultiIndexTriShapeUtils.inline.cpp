@@ -1,20 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSMultiIndexTriShapeUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4; }
+class __declspec(dllexport) BSMaterialObject;
 class __declspec(dllexport) BSMultiIndexTriShape;
+class __declspec(dllexport) BSLODMultiIndexTriShape;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsmaterialobject.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bslodmultiindextrishape.h"
 #include "bsshader/bsmultiindextrishape.h"
+#include "bsshader/bsmultiindextrishapeutils.local.h"
 #include "bsshader/bsshaderproperty.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/gamebryoenums.h"
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
-#include "bsshader/bsmultiindextrishapeutils.local.h"
 #endif
 
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<BSMultiIndexTriShapeUtils::DoProcessMultiIndexProjection>(NiAVObject *, BSMultiIndexTriShapeUtils::DoProcessMultiIndexProjection &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<BSMultiIndexTriShapeUtils::DoProcessShaderProperty>(NiAVObject *, BSMultiIndexTriShapeUtils::DoProcessShaderProperty &);
 template BSTArrayConstIterator<NiPointer<NiProperty>>::BSTArrayConstIterator(NiPointer<NiProperty> const *);
 template BSTArrayIterator<NiPointer<NiProperty>>::BSTArrayIterator(NiPointer<NiProperty> *);
 template NiPointer<BSMultiIndexTriShape>::NiPointer(BSMultiIndexTriShape *);

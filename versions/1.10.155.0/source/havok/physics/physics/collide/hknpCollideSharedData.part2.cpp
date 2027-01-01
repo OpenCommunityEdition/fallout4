@@ -4,37 +4,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1418f2280
-// hknpModifierSharedData::initSt   hknpcollideshareddata.cpp:30
-namespace f4m_1418f2290 {
-struct Source_1418f2290
-{
-    uint8_t unk000[0x170];
-    void* unk170;                    
-    uint8_t unk178[0x1e0 - 0x178];
-    uint8_t unk1e0[16];              
-    uint8_t unk1f0[0x330 - 0x1f0];
-    uint8_t unk330;                  
-};
-
-struct Result_1418f2290
-{
-    uint8_t unk00[8];
-    void* unk08;                     
-    uint8_t unk10[8];
-    void* unk18;                     
-    uint8_t unk20[16];               
-};
-
-void hknpModifierSharedData_initSt(Result_1418f2290* result, Source_1418f2290* source)
-{
-    __m128 value = *(__m128*)source->unk1e0;
-    result->unk18 = &source->unk330;
-    result->unk08 = source->unk170;
-    *(__m128*)result->unk20 = value;
-}
-}   // namespace f4m_1418f2290
-
 // @f4 0x1418f22b0
 // hknpInternalCollideSharedData::hknpInternalCollideSharedData   hknpcollideshareddata.cpp:16
 namespace f4m_1418f22c0 {

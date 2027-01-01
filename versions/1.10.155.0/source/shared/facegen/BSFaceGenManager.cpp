@@ -19,6 +19,15 @@ SettingT<INISettingCollection> BSFaceGenManager::bLoadBackgroundFaceGen("bLoadBa
 
 namespace {
 
-ApplyCharGenMorphFunctor::ApplyCharGenMorphFunctor(BSFaceGenNiNode *apHeadNode, const TESNPC *apNPC, const BSFixedString &arsMorphName, float afModifierValue) : pHeadNode(apHeadNode), pNPC(apNPC), sMorphName(arsMorphName), fModifierValue(afModifierValue) {}
+ApplyCharGenMorphFunctor::ApplyCharGenMorphFunctor(BSFaceGenNiNode *apHeadNode, const TESNPC *apNPC, const BSFixedString &arsMorphName,
+                                                   float afModifierValue) : pHeadNode(apHeadNode), pNPC(apNPC), sMorphName(arsMorphName),
+                                                   fModifierValue(afModifierValue) {}
 
 }  // namespace
+
+void BSFaceGenManager::SignalFinishUpdateCustomization(const BSFaceGenManager::PendingCustomizationData &arData) {
+    if (arData.spPendingHeadData)
+        arData.spPendingHeadData->SetCustomizationPending(false);
+    if (arData.pOnFinish)
+        arData.pOnFinish(arData.pOnFinishData);
+}

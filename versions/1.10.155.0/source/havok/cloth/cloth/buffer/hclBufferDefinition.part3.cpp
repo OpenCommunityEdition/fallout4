@@ -6,51 +6,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141f80430
-// hclBufferDefinition::hclBufferDefinition   hclbufferdefinition.cpp:15
-namespace f4m_141f80440 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	Member10_Object k10;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned __int64 u20;
-	Member28_Object k28;
-};
-
-extern char DAT_142cbbfc0[];
-extern void* DAT_142e868c8[];
-void hkStringPtr_ctor(void*, void*);
-void hclBufferLayout_ctor(void*);
-
-Object* hclBufferDefinition_ctor(Object* apThis)
-{
-	apThis->u8 = 0xffff0001;
-	apThis->pVtable = DAT_142e868c8;
-	hkStringPtr_ctor(&apThis->k10, DAT_142cbbfc0);
-	apThis->u18 = 0;
-	apThis->u1c = 0xffffffff;
-	apThis->u20 = 0;
-	hclBufferLayout_ctor(&apThis->k28);
-	return apThis;
-}
-}   // namespace f4m_141f80440
-
 // @f4 0x141f80490
 // hclBufferDefinition::checkBufferValidity   hclbufferdefinition.cpp:68
 namespace f4m_141f804a0 {
@@ -219,23 +174,3 @@ unsigned char hkEnum_operator_enum_hclBufferLayout_TriangleFormat(const unsigned
     return *value;
 }
 }   // namespace f4m_141f80780
-
-// @f4 0x141f80790
-// hclBufferUsage::isComponentUsed   hclbufferusage.inl:36
-namespace f4m_141f807a0 {
-struct Bool_141f807a0 {
-    char value;
-    Bool_141f807a0(bool b) : value(b) {}
-};
-
-struct Flags_141f807a0 {
-    char entries[1];
-    Bool_141f807a0 hclBufferUsage_isComponentUsed(int index) const;
-};
-
-// Answers (as a one-byte boolean returned by value) whether flag byte `index` is set.
-Bool_141f807a0 Flags_141f807a0::hclBufferUsage_isComponentUsed(int index) const
-{
-    return Bool_141f807a0(entries[index] != 0);
-}
-}   // namespace f4m_141f807a0

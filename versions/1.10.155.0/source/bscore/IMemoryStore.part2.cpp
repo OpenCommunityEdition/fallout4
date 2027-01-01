@@ -9,35 +9,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @f4 0x141b1df70
-// IMemoryStoreBase::IMemoryStoreBase   imemorystore.cpp:17
-namespace f4m_141b1df80 {
-struct DispatchObject141b1df80 { const void* dispatch; };
-extern const char DAT_142e0b428[];
-
-DispatchObject141b1df80* IMemoryStoreBase_ctor(DispatchObject141b1df80* self)
-{
-    self->dispatch = DAT_142e0b428;
-    return self;
-}
-}   // namespace f4m_141b1df80
-
-// @f4 0x141b1df90
-// IMemoryStoreBase::~IMemoryStoreBase   imemorystore.cpp:19
-namespace f4m_141b1dfa0 {
-// The destructor of IMemoryStoreBase: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class IMemoryStoreBase {
-public:
-    virtual ~IMemoryStoreBase();
-};
-
-IMemoryStoreBase::~IMemoryStoreBase()
-{
-}
-}   // namespace f4m_141b1dfa0
-
 // @f4 0x141b1dfb0
 // IMemoryStore::IMemoryStore   imemorystore.cpp:23
 namespace f4m_141b1dfc0 {
@@ -70,17 +41,6 @@ void IMemoryStoreBase::IMemoryStore_dtor()
     this->IMemoryStoreBase::IMemoryStoreBase();
 }
 }   // namespace f4m_141b1dfe0
-
-// @f4 0x141b1dff0
-// IMemoryStore::TryAllocateImpl   imemorystore.cpp:36
-namespace f4m_141b1e000 {
-class ScrapHeap;
-
-int IMemoryStore_TryAllocateImpl(const ScrapHeap*)
-{
-    return 0;
-}
-}   // namespace f4m_141b1e000
 
 // @f4 0x141b1e000
 // IMemoryStore::`scalar deleting destructor'

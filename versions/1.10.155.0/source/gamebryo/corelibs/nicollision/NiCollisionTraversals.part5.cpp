@@ -11,19 +11,6 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 
-// @f4 0x141bdc220
-// NiCollisionTraversals::IFindIntersections::IFindIntersections   nicollisiontraversals.cpp:102
-namespace f4m_141bdc230 {
-extern void* DAT_142e1bd68[];
-
-void** NiCollisionTraversals_IFindIntersections_ctor(void** apThis)
-{
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
-	*apThis = DAT_142e1bd68;
-	return apThis;
-}
-}   // namespace f4m_141bdc230
-
 // @f4 0x141bdc260
 // NiCollisionTraversals::InstallSpecializedIntersection   nicollisiontraversals.cpp:111
 namespace f4m_141bdc270 {
@@ -2628,34 +2615,6 @@ unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, Arg1* apArg1, Arg2* apAr
 }
 }   // namespace f4m_141bde2d0
 
-// @f4 0x141bde360
-// NiCollisionTraversals::Test_NIBOUNDvsNIBOUND   nicollisiontraversals.cpp:1661
-namespace f4m_141bde370 {
-struct CollisionState {
-    uint32_t GetLayer() const { return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x30); }
-    int NiCollisionData_TestCollisionProcessing(uint32_t layerA, uint32_t layerB);
-};
-
-struct CollisionBody {
-    CollisionState* GetState() const {
-        return *reinterpret_cast<CollisionState* const*>(reinterpret_cast<const uint8_t*>(this) + 0x100);
-    }
-};
-
-bool NiCollisionUtils_BoundingVolumeTestIntersect(float time, CollisionBody* bodyA, CollisionBody* bodyB);
-
-// Tests the pair at the given time; reports a contact and whether the pair's layers collide.
-int NiCollisionTraversals_Test_NIBOUNDvsNIBOUND(float time, CollisionBody* bodyA, CollisionBody* bodyB, bool* contact) {
-    if (NiCollisionUtils_BoundingVolumeTestIntersect(time, bodyA, bodyB)) {
-        *contact = true;
-        CollisionState* state = bodyA->GetState();
-        if (state->NiCollisionData_TestCollisionProcessing(state->GetLayer(), bodyB->GetState()->GetLayer()) == 1)
-            return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_141bde370
-
 // @f4 0x141bde3d0
 // NiCollisionTraversals::Test_OBBvsOBB   nicollisiontraversals.cpp:1693
 namespace f4m_141bde3e0 {
@@ -2717,151 +2676,6 @@ namespace NiCollisionTraversals
 	}
 }
 }   // namespace f4m_141bde3e0
-
-// @f4 0x141bde4a0
-// NiCollisionTraversals::Test_OBBvsTRI   nicollisiontraversals.cpp:1717
-namespace f4m_141bde4b0 {
-// src: PC_PDB_2019 0x141bde4b0 (declaration types; members are read and written at byte offsets)
-
-bool NiCollisionData_TestOBBCollisions(uint8_t*, float, uint8_t*, uint8_t*, uint8_t*, int32_t, int32_t);
-void NiCollisionData_CreateWorldVertices(uint64_t);
-void NiCollisionData_UpdateWorldVertices(uint64_t);
-void NiCollisionData_CreateOBB(uint8_t*, int32_t);
-
-bool NiCollisionTraversals_Test_OBBvsTRI(float a0, uint8_t* a1, uint8_t* a2, uint8_t* a3, uint8_t* a4)
-{
-    uint64_t t0;
-    uint64_t t1;
-    uint32_t t2;
-    uint32_t t3;
-    uint64_t t4;
-    uint64_t t5;
-    bool r6;
-    t0 = *(uint64_t*)(a1 + 0x100);
-    t1 = *(uint64_t*)(a2 + 0x100);
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x60) == (uint64_t)0)) {
-        NiCollisionData_CreateWorldVertices(t0);
-    }
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x60) == (uint64_t)0)) {
-        NiCollisionData_CreateWorldVertices(t1);
-    }
-    NiCollisionData_UpdateWorldVertices(t0);
-    NiCollisionData_UpdateWorldVertices(t1);
-    NiCollisionData_CreateOBB((uint8_t*)t0, (int32_t)*(uint32_t*)(a3 + 0x1c));
-    NiCollisionData_CreateOBB((uint8_t*)t1, (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)a4 + 0x1c));
-    t2 = *(uint32_t*)((uint8_t*)(uint8_t*)a4 + 0x18);
-    t3 = *(uint32_t*)(a3 + 0x18);
-    t4 = *(uint64_t*)((uint8_t*)(uint8_t*)a4 + 0x10);
-    t5 = *(uint64_t*)(a3 + 0x10);
-    r6 = NiCollisionData_TestOBBCollisions((uint8_t*)t0, a0, (uint8_t*)t1, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
-    return r6;
-}
-}   // namespace f4m_141bde4b0
-
-// @f4 0x141bde570
-// NiCollisionTraversals::Test_OBBvsABV   nicollisiontraversals.cpp:1744
-namespace f4m_141bde580 {
-// The collision object reached through each source.  src: reasoned name
-struct CollisionObject { uint8_t m_pad00[0x60]; void* m_field60; };
-// A collision source: its object pointer sits at +0x100.  src: reasoned name
-struct CollisionSource { uint8_t m_pad00[0x100]; CollisionObject* m_object; };
-// The per-source transform parameters.  src: reasoned name
-struct TransformParams { uint8_t m_pad00[0x10]; void* m_field10; uint32_t m_field18; uint32_t m_field1c; };
-// The extra argument used by the general intersection routine.  src: reasoned name
-struct ExtraParams { uint8_t m_pad00[0x10]; };
-
-// Updates the object before the intersection test.  src: traced callee
-extern "C" void NiCollisionData_UpdateWorldVertices(CollisionObject* object);
-// Stores a per-object value used by the test.  src: traced callee
-extern "C" void NiCollisionData_CreateOBB(CollisionObject* object, uint32_t value);
-// Runs the narrow-phase intersection test.  src: traced callee
-extern "C" bool NiCollisionData_TestOBBCollisions(CollisionObject* first, float distance,
-                              CollisionObject* second, void* firstData,
-                              void* secondData, uint32_t firstExtra,
-                              uint32_t secondExtra);
-// Runs the general intersection test.  src: traced callee
-extern "C" bool NiCollisionUtils_TriToBndVolTestIntersect(float distance, CollisionSource* first,
-                              CollisionSource* second, ExtraParams* extra);
-
-// Tests two collision sources against each other, using the quick path when
-// both objects have their bounding data.  src: reasoned name
-int TestIntersection(float distance, CollisionSource* first,
-                      CollisionSource* second, TransformParams* firstParams,
-                      TransformParams* secondParams, ExtraParams* extra)
-{
-    CollisionObject* objectA = first->m_object;
-    CollisionObject* objectB = second->m_object;
-
-    if (objectA->m_field60 == 0 || objectB->m_field60 == 0)
-        return NiCollisionUtils_TriToBndVolTestIntersect(distance, first, second, extra);
-
-    NiCollisionData_UpdateWorldVertices(objectA);
-    NiCollisionData_UpdateWorldVertices(objectB);
-    NiCollisionData_CreateOBB(objectA, firstParams->m_field1c);
-    NiCollisionData_CreateOBB(objectB, secondParams->m_field1c);
-
-    void* firstData = firstParams->m_field10;
-    void* secondData = secondParams->m_field10;
-    uint32_t firstExtra = firstParams->m_field18;
-    uint32_t secondExtra = secondParams->m_field18;
-    return NiCollisionData_TestOBBCollisions(objectA, distance, objectB, firstData, secondData,
-                         firstExtra, secondExtra);
-}
-}   // namespace f4m_141bde580
-
-// @f4 0x141bde640
-// NiCollisionTraversals::Test_TRIvsTRI   nicollisiontraversals.cpp:1768
-namespace f4m_141bde650 {
-struct Arg1;
-struct Type1_100;
-struct Arg2;
-struct Type3_100;
-
-struct Arg1
-{
-	char pad00[0x100];
-	Type1_100* p100;
-};
-
-struct Type1_100
-{
-	char pad00[0x60];
-	unsigned __int64 u60;
-};
-
-struct Arg2
-{
-	char pad00[0x100];
-	Type3_100* p100;
-};
-
-struct Type3_100
-{
-	char pad00[0x60];
-	unsigned __int64 u60;
-};
-
-void NiCollisionData_CreateWorldVertices(void*);
-void NiCollisionData_UpdateWorldVertices(void*);
-void NiCollisionUtils_TriTriTestIntersect(float, Arg1*, Arg2*, unsigned __int64);
-
-void NiCollisionTraversals_Test_TRIvsTRI(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
-{
-	Type1_100* v0 = (Type1_100*)apArg1->p100;
-	Type3_100* v1 = (Type3_100*)apArg2->p100;
-	if (!apArg1->p100->u60)
-	{
-	NiCollisionData_CreateWorldVertices(v0);
-	}
-	if (!v1->u60)
-	{
-	NiCollisionData_CreateWorldVertices(v1);
-	}
-	NiCollisionData_UpdateWorldVertices(v0);
-	NiCollisionData_UpdateWorldVertices(v1);
-	NiCollisionUtils_TriTriTestIntersect(afArg0, apArg1, apArg2, auiArg3);
-}
-}   // namespace f4m_141bde650
 
 // @f4 0x141bde700
 // NiCollisionTraversals::Test_ABVvsABV   nicollisiontraversals.cpp:1798
@@ -3365,49 +3179,6 @@ NiPick::Record::Record(NiAVObject* pObject)
     m_color = NiColorA_BLACK;
 }
 }   // namespace f4m_141bdede0
-
-// @f4 0x141bdf0c0
-// NiCollisionTraversals::`anonymous namespace'::InstalledIntersectionTests::FindApplicableTest::operator()   nicollisiontraversals.cpp:52
-namespace f4m_141bdf0d0 {
-struct Candidate
-{
-    virtual ~Candidate();
-    virtual bool Accepts(const void* criteria);
-
-    long references;
-};
-
-struct CandidateSearch
-{
-    const void* criteria;
-    Candidate* selected;
-
-    uint32_t InstalledIntersectionTests_FindApplicableTest_op_call(Candidate* const& entry);
-};
-
-uint32_t CandidateSearch::InstalledIntersectionTests_FindApplicableTest_op_call(Candidate* const& entry)
-{
-    if (entry->Accepts(criteria))
-    {
-        Candidate* next = entry;
-        Candidate* previous = selected;
-        if (next != previous)
-        {
-            if (next)
-            {
-                _InterlockedIncrement(&next->references);
-            }
-            selected = next;
-            if (previous && _InterlockedDecrement(&previous->references) == 0)
-            {
-                delete previous;
-            }
-        }
-        return 0;
-    }
-    return 1;
-}
-}   // namespace f4m_141bdf0d0
 
 // @f4 0x141bdf2d0
 // NiCollisionTraversals::`anonymous namespace'::InstalledIntersectionTests::AddIntersectionTest   nicollisiontraversals.cpp:78

@@ -71,67 +71,6 @@ void* BSDistantTreeShaderProperty::BSDistantTreeShaderProperty_dtor()
 }
 }   // namespace f4m_1428890b0
 
-// @f4 0x142889110
-// BSDistantTreeShaderProperty::QShader   bsdistanttreeshaderproperty.cpp:50
-namespace f4m_142889120 {
-class BSDistantTreeShaderProperty;
-
-unsigned int BSDistantTreeShaderProperty_QShader(const BSDistantTreeShaderProperty*)
-{
-    return 2u;
-}
-}   // namespace f4m_142889120
-
-// @f4 0x142889120
-// BSDistantTreeShaderProperty::SetupGeometry   bsdistanttreeshaderproperty.cpp:107
-namespace f4m_142889130 {
-class BSDistantTreeShaderProperty;
-
-bool BSDistantTreeShaderProperty_SetupGeometry(const BSDistantTreeShaderProperty*)
-{
-    return true;
-}
-}   // namespace f4m_142889130
-
-// @f4 0x142889130
-// BSDistantTreeShaderProperty::GetRenderPasses   bsdistanttreeshaderproperty.cpp:114
-namespace f4m_142889140 {
-struct BSRenderPass {
-    uint8_t unk00[0x4c];
-    uint8_t unk4C;
-};
-
-struct RenderPassList {
-    BSRenderPass* head;
-
-    BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* technique, void* property, void* geometry, uint32_t passEnum, bool flag,
-                                void* lightA, void* lightB, void* lightC, void* lightD);
-};
-
-extern void* BSDistantTreeShader_pInstance;
-
-struct BSDistantTreeShaderProperty {
-    const void* const* vtable;
-    uint8_t unk08[0x30];
-    RenderPassList renderPasses;  // 38
-
-    RenderPassList* BSShaderProperty_GetSilhouetteRenderPass(void* geometry);
-    RenderPassList* BSDistantTreeShaderProperty_GetRenderPasses(void* geometry, uint32_t renderMode);
-};
-
-// Builds the render pass list for the given render mode.
-RenderPassList* BSDistantTreeShaderProperty::BSDistantTreeShaderProperty_GetRenderPasses(void* geometry, uint32_t renderMode)
-{
-    if (renderMode - 13 <= 4)
-        return 0;
-    if (renderMode - 22 <= 1)
-        return BSShaderProperty_GetSilhouetteRenderPass(geometry);
-    if (renderPasses.head == 0)
-        renderPasses.BSShaderProperty_RenderPassArray_Add(BSDistantTreeShader_pInstance, this, geometry, 0, false, 0, 0, 0, 0)->unk4C = 8;
-    return &renderPasses;
-}
-}   // namespace f4m_142889140
-
 // @f4 0x1428891b0
 // BSDistantTreeShaderProperty::GetRenderDepthPass   bsdistanttreeshaderproperty.cpp:139
 namespace f4m_1428891c0 {

@@ -384,34 +384,6 @@ void BSLookAtModifier::update(const hkbContext& context, float timestep) {
 }
 }   // namespace f4m_141f6d390
 
-// @f4 0x141f6dad0
-// BSLookAtModifier::ResetGains   bslookatmodifier.cpp:442
-namespace f4m_141f6dae0 {
-struct Entry_141f6dae0 {
-    uint8_t unk00[0xb0];
-    uint32_t value;
-    uint8_t unkB4[0x210 - 0xb4];
-};
-
-struct Container_141f6dae0 {
-    uint8_t unk000[0x270];
-    Entry_141f6dae0* firstList;
-    int firstCount;
-    uint8_t unk27c[0x4];
-    Entry_141f6dae0* secondList;
-    int secondCount;
-};
-
-void BSLookAtModifier_ResetGains(Container_141f6dae0* container)
-{
-    for (int i = 0; i < container->firstCount; ++i)
-        container->firstList[i].value = 0;
-
-    for (int i = 0; i < container->secondCount; ++i)
-        container->secondList[i].value = 0;
-}
-}   // namespace f4m_141f6dae0
-
 // @f4 0x141f6db50
 // BSLookAtModifier::BlendBoneRefPoseData   bslookatmodifier.cpp:452
 namespace f4m_141f6db60 {

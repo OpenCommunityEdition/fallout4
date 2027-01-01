@@ -11,17 +11,6 @@
 #include <string.h>
 #include "BSSpinLock.h"
 
-// @f4 0x1427d4dc0
-// BSShaderManager::GetShader   bsshadermanager.cpp:808
-namespace f4m_1427d4dd0 {
-extern void* BSShaderManager_pspShader[];
-
-void* BSShaderManager_GetShader(int32_t index)
-{
-    return BSShaderManager_pspShader[index];
-}
-}   // namespace f4m_1427d4dd0
-
 // @f4 0x1427d4de0
 // BSShaderManager::Free   bsshadermanager.cpp:559
 namespace f4m_1427d4df0 {
@@ -532,21 +521,6 @@ void BSShaderManager_State_dtor(uint64_t arg1)
 }
 }   // namespace f4m_1427d60b0
 
-// @f4 0x1427d60f0
-// BSShaderManager::SetInterior   bsshadermanager.cpp:544
-namespace f4m_1427d6100 {
-extern uint8_t DAT_146721bc4;
-extern float BSShadowLight_fFadeDistance;
-extern float BSShadowLight_fFadeDistanceSquared;
-
-void BSShaderManager_SetInterior(uint8_t value)
-{
-    DAT_146721bc4 = value;
-    BSShadowLight_fFadeDistance = 200000.0f;
-    BSShadowLight_fFadeDistanceSquared = 40000000000.0f;
-}
-}   // namespace f4m_1427d6100
-
 // @f4 0x1427d6120
 // BSShaderManager::SetEmittanceRecurse   bsshadermanager.cpp:731
 namespace f4m_1427d6130 {
@@ -577,43 +551,6 @@ extern "C" void BSShaderManager_SetExternalEmittanceRecurse(void* param_rcx, voi
 }
 }   // namespace f4m_1427d6160
 
-// @f4 0x1427d6180
-// BSShaderManager::SetShadowSceneNode   bsshadermanager.cpp:784
-namespace f4m_1427d6190 {
-extern void* BSShaderManager_St[];
-
-// Stores value in slot index of the global table at 0x146721b70.
-void BSShaderManager_SetShadowSceneNode(int32_t index, void* value)
-{
-    BSShaderManager_St[index] = value;
-}
-}   // namespace f4m_1427d6190
-
-// @f4 0x1427d61a0
-// BSShaderManager::SetFogProperty   bsshadermanager.cpp:798
-namespace f4m_1427d61b0 {
-extern void* BSShaderManager_St[];
-void ShadowSceneNode_SetFogProperty(void* entry);
-
-// Calls ShadowSceneNode_SetFogProperty on slot index of the table at 0x146721b70.
-void BSShaderManager_SetFogProperty(int32_t index)
-{
-    ShadowSceneNode_SetFogProperty(BSShaderManager_St[index]);
-}
-}   // namespace f4m_1427d61b0
-
-// @f4 0x1427d61c0
-// BSShaderManager::GetFogProperty   bsshadermanager.cpp:793
-namespace f4m_1427d61d0 {
-extern void* BSShaderManager_St[];
-
-// The pointer at +0x230 of entry index of the table at 0x146721b70.
-void* BSShaderManager_GetFogProperty(int32_t index)
-{
-    return *reinterpret_cast<void**>(static_cast<char*>(BSShaderManager_St[index]) + 0x230);
-}
-}   // namespace f4m_1427d61d0
-
 // @f4 0x1427d6380
 // BSShaderManager::ReloadTexture   bsshadermanager.cpp:1072
 namespace f4m_1427d6390 {
@@ -628,32 +565,6 @@ bool BSShaderManager_ReloadTexture(const char* text)
     return true;
 }
 }   // namespace f4m_1427d6390
-
-// @f4 0x1427d63b0
-// BSShaderManager::SetRenderMode   bsshadermanager.cpp:1097
-namespace f4m_1427d63c0 {
-extern uint32_t BSShaderManager_usRenderMode;
-extern void* BSShaderAccumulator_pRegisterObjectFunc[];
-extern void* BSShaderAccumulator_pFinishAccumulatingFunc[];
-extern void* BSShaderAccumulator_RegisterObjectCurrent;
-extern void* BSShaderAccumulator_FinishAccumulatingCurrent;
-
-// Selects entry index of both tables (entry 0 when it is empty) as the current pair.
-void BSShaderManager_SetRenderMode(uint32_t index)
-{
-    BSShaderManager_usRenderMode = index;
-    void* first = BSShaderAccumulator_pRegisterObjectFunc[index];
-    if (!first) {
-        first = BSShaderAccumulator_pRegisterObjectFunc[0];
-    }
-    BSShaderAccumulator_RegisterObjectCurrent = first;
-    void* second = BSShaderAccumulator_pFinishAccumulatingFunc[index];
-    if (!second) {
-        second = BSShaderAccumulator_pFinishAccumulatingFunc[0];
-    }
-    BSShaderAccumulator_FinishAccumulatingCurrent = second;
-}
-}   // namespace f4m_1427d63c0
 
 // @f4 0x1427d6410
 // BSShaderManager::SetFlatAmbientColor   bsshadermanager.cpp:1398
@@ -1019,81 +930,6 @@ void BSShaderManager_GetLocalDirectionalAmbientColors(AxisLine* lines, bool cach
 }
 }   // namespace f4m_1427d6c20
 
-// @f4 0x1427d6e20
-// BSShaderManager::UpdateSLIMode   bsshadermanager.cpp:1599
-namespace f4m_1427d6e30 {
-// Does nothing (an empty override or callback).
-void BSShaderManager_UpdateSLIMode()
-{
-}
-}   // namespace f4m_1427d6e30
-
-// @f4 0x1427d6e30
-// BSShaderManager::ReloadShaders   bsshadermanager.cpp:818
-namespace f4m_1427d6e40 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint8_t BSShaderManager_pspShader[];
-extern uint64_t ImageSpaceManager_pInstance;
-extern void BSSystemFileStreamer_UncacheAll(uint8_t);
-extern void ImageSpaceManager_ReloadShaders(uint64_t);
-extern void BSDismemberCompute_ReloadShaders(void);
-extern void BSDFDecals_Compute_ReloadShaders(void);
-extern void BSSkinnedDecalCompute_ReloadShaders(void);
-extern void BSMeshCombinerComputeShader_ReloadShaders(void);
-
-void BSShaderManager_ReloadShaders(uint8_t argument1)
-{
-  int64_t *value1;
-  int64_t *value2;
-  int64_t value3;
-
-  BSSystemFileStreamer_UncacheAll((uint8_t)(1));
-  value2 = (int64_t *)BSShaderManager_pspShader;
-  value3 = 0xd;
-  do {
-    value1 = (int64_t *)*value2;
-    if (value1 != (int64_t *)0x0) {
-      ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(argument1));
-    }
-    value2 = value2 + 1;
-    value3 = value3 + -1;
-  } while (value3 != 0);
-  ImageSpaceManager_ReloadShaders((uint64_t)(ImageSpaceManager_pInstance));
-  BSDFDecals_Compute_ReloadShaders();
-  BSDismemberCompute_ReloadShaders();
-  BSSkinnedDecalCompute_ReloadShaders();
-  BSMeshCombinerComputeShader_ReloadShaders();
-  return;
-}
-}   // namespace f4m_1427d6e40
-
-// @f4 0x1427d6eb0
-// BSShaderManager::ReloadShaders   bsshadermanager.cpp:858
-namespace f4m_1427d6ec0 {
-// Does nothing (an empty override or callback).
-void BSShaderManager_ReloadShaders_2()
-{
-}
-}   // namespace f4m_1427d6ec0
-
-// @f4 0x1427d6ec0
-// BSShaderManager::RegisterShaderLoader   bsshadermanager.cpp:883
-namespace f4m_1427d6ed0 {
-// Does nothing (an empty override or callback).
-void BSShaderManager_RegisterShaderLoader()
-{
-}
-}   // namespace f4m_1427d6ed0
-
-// @f4 0x1427d6ed0
-// BSShaderManager::UnregisterShaderLoader   bsshadermanager.cpp:900
-namespace f4m_1427d6ee0 {
-// Does nothing (an empty override or callback).
-void BSShaderManager_UnregisterShaderLoader()
-{
-}
-}   // namespace f4m_1427d6ee0
-
 // @f4 0x1427d6ee0
 // BSShaderManager::SetLoadedRange   bsshadermanager.cpp:916
 namespace f4m_1427d6ef0 {
@@ -1162,28 +998,6 @@ void BSShaderManager_ClearAllRenderPasses()
 }
 }   // namespace f4m_1427d6f60
 
-// @f4 0x1427d6fe0
-// BSShaderManager::GetCurrentAccumulator   bsshadermanager.cpp:694
-namespace f4m_1427d6ff0 {
-extern void* BSShaderManager_pCurrentShaderAccumulator;
-
-void* BSShaderManager_GetCurrentAccumulator()
-{
-    return BSShaderManager_pCurrentShaderAccumulator;
-}
-}   // namespace f4m_1427d6ff0
-
-// @f4 0x1427d6ff0
-// BSShaderManager::SetCurrentAccumulator   bsshadermanager.cpp:702
-namespace f4m_1427d7000 {
-extern void* BSShaderManager_pCurrentShaderAccumulator;
-
-void BSShaderManager_SetCurrentAccumulator(void* rcx)
-{
-    BSShaderManager_pCurrentShaderAccumulator = rcx;
-}
-}   // namespace f4m_1427d7000
-
 // @f4 0x1427d7000
 // BSShaderManager::RecursiveSetForcedDarkness   bsshadermanager.cpp:1139
 namespace f4m_1427d7010 {
@@ -1246,15 +1060,6 @@ void BSShaderManager_RecursiveSetForcedDarkness(Parent_1427d7010* parent, float 
     }
 }
 }   // namespace f4m_1427d7010
-
-// @f4 0x1427d70c0
-// BSShaderManager::ClearAllShaderPassStages   bsshadermanager.cpp:1180
-namespace f4m_1427d70d0 {
-// Does nothing (an empty override or callback).
-void BSShaderManager_ClearAllShaderPassStages()
-{
-}
-}   // namespace f4m_1427d70d0
 
 // @f4 0x1427d70d0
 // BSShaderManager::SetFOV   bsshadermanager.cpp:1188
@@ -1648,154 +1453,6 @@ void BSTScatterTableBase_KillTable_3(HashMap_1427d79e0* map, EntryOwner_1427d79e
     map->unk0c = map->count;
 }
 }   // namespace f4m_1427d79e0
-
-// @f4 0x1427d7c90
-// BSVisit::TraverseScenegraphAVObjects<DoAddToInstanceMap>   bsnodevisitation.h:394
-namespace f4m_1427d7ca0 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int DoAddToInstanceMap_op_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = DoAddToInstanceMap_op_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1427d7ca0
-
-// @f4 0x1427d7d60
-// BSVisit::TraverseScenegraphGeometries<SetEmittanceFunctor>   bsnodevisitation.h:130
-namespace f4m_1427d7d70 {
-struct Node_1427d7d70;
-struct Leaf_1427d7d70;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_1427d7d70 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_1427d7d70* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_1427d7d70* AsLeaf();
-};
-
-struct Node_1427d7d70 {
-    uint8_t unk00[0x128];
-    Object_1427d7d70** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int SetEmittanceFunctor_op_call(void* visitor, Leaf_1427d7d70* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries(Object_1427d7d70* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_1427d7d70* leaf = object->AsLeaf()) {
-            result = SetEmittanceFunctor_op_call(visitor, leaf);
-        } else if (Node_1427d7d70* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_1427d7d70* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1427d7d70
-
-// @f4 0x1427d7e20
-// BSVisit::TraverseScenegraphGeometries<SetExternalEmittanceFunctor>   bsnodevisitation.h:130
-namespace f4m_1427d7e30 {
-struct Node_1427d7e30;
-struct Leaf_1427d7e30;
-
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object_1427d7e30 {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node_1427d7e30* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf_1427d7e30* AsLeaf();
-};
-
-struct Node_1427d7e30 {
-    uint8_t unk00[0x128];
-    Object_1427d7e30** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int SetExternalEmittanceFunctor_op_call(void* visitor, Leaf_1427d7e30* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_2(Object_1427d7e30* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf_1427d7e30* leaf = object->AsLeaf()) {
-            result = SetExternalEmittanceFunctor_op_call(visitor, leaf);
-        } else if (Node_1427d7e30* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object_1427d7e30* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_2(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1427d7e30
 
 // @f4 0x1427d8710
 // DoAddToInstanceMap::operator()   bsshadermanager.cpp:1233

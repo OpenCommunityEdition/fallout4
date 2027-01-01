@@ -81,13 +81,3 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
     hkTrackerLayoutCalculator_getReferencesRecursive(layoutCalc, curBlock, curData, (const hkTrackerTypeTreeNode*)node, newBlocks);
 }
 }   // namespace f4m_141ac61a0
-
-// @f4 0x141ac6230
-// hkTrackerSetLayoutHandler::getSize   hktrackersetlayouthandler.cpp:37
-namespace f4m_141ac6240 {
-// Returns the fixed layout size reported for this handler.
-unsigned int hkTrackerSetLayoutHandler_getSize()
-{
-    return 24u;
-}
-}   // namespace f4m_141ac6240

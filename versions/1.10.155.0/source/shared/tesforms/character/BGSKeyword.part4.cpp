@@ -30,24 +30,6 @@ uint64_t BGSKeyword_ctor(uint64_t arg1)
 }
 }   // namespace f4m_140568740
 
-// @f4 0x140568780
-// BGSKeyword::~BGSKeyword   bgskeyword.cpp:41
-namespace f4m_140568790 {
-uint64_t BGSKeyword_ClearData();
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t TESForm_dtor(uint64_t);
-
-extern unsigned char DAT_142cb5188[];
-
-uint64_t BGSKeyword_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cb5188);
-    BGSKeyword_ClearData();
-    BSFixedString_dtor(arg1 + 0x20);
-    return TESForm_dtor(arg1);
-}
-}   // namespace f4m_140568790
-
 // @f4 0x1405687c0
 // BGSKeyword::KillSDM   bgskeyword.cpp:48
 namespace f4m_1405687d0 {
@@ -78,18 +60,6 @@ void BGSKeyword_KillSDM()
     }
 }
 }   // namespace f4m_1405687d0
-
-// @f4 0x140568810
-// BGSKeyword::InitializeData   bgskeyword.cpp:57
-namespace f4m_140568820 {
-void TESForm_InitializeData();
-
-void BGSKeyword_InitializeData(void)
-{
-    TESForm_InitializeData();
-    return;
-}
-}   // namespace f4m_140568820
 
 // @f4 0x140568820
 // BGSKeyword::ClearData   bgskeyword.cpp:70
@@ -208,17 +178,6 @@ void BGSKeyword::ClearData()
     DAT_143713b70.RemoveAt(this);
 }
 }   // namespace f4m_140568830
-
-// @f4 0x140568cc0
-// BGSKeyword::IsType   bgskeyword.cpp:232
-namespace f4m_140568cd0 {
-uint16_t BGSKeyword_GetIndexForTypedKeyword();
-
-bool BGSKeyword_IsType()
-{
-    return BGSKeyword_GetIndexForTypedKeyword() != 0xffff;
-}
-}   // namespace f4m_140568cd0
 
 // @f4 0x140568ce0
 // BGSKeyword::InitItemImpl   bgskeyword.cpp:242
@@ -395,18 +354,6 @@ void BGSKeyword::InitItemImpl()
 }
 }   // namespace f4m_140568cf0
 
-// @f4 0x140568f50
-// BGSKeyword::GetDisplayName   bgskeyword.cpp:174
-namespace f4m_140568f60 {
-void TESFullName_GetFullName();
-
-void BGSKeyword_GetDisplayName(void)
-{
-    TESFullName_GetFullName();
-    return;
-}
-}   // namespace f4m_140568f60
-
 // @f4 0x140568f60
 // BGSKeyword::GetAttractionRuleForKeyword   bgskeyword.cpp:277
 namespace f4m_140568f70 {
@@ -531,27 +478,6 @@ unsigned short BGSKeyword::GetIndexForTypedKeyword(const BGSKeyword* keyword, Ke
 }
 }   // namespace f4m_140568ff0
 
-// @f4 0x140569060
-// BGSKeyword::GetTypedKeywordByIndex   bgskeyword.cpp:206
-namespace f4m_140569070 {
-struct FormTable {
-    void** entries;
-    uint32_t reserved0;
-    uint32_t reserved1;
-    uint32_t capacity;
-    uint32_t reserved2;
-};
-
-extern FormTable BGSKeyword_pTypedKeywordsA[];
-
-void* BGSKeyword_GetTypedKeywordByIndex(int type, uint16_t index) {
-    if (type > 0 && type < 19) {
-        if (index < BGSKeyword_pTypedKeywordsA[type].capacity) return BGSKeyword_pTypedKeywordsA[type].entries[index];
-    }
-    return 0;
-}
-}   // namespace f4m_140569070
-
 // @f4 0x1405690a0
 // BGSKeyword::ClearTypedKeywordArrays   bgskeyword.cpp:220
 namespace f4m_1405690b0 {
@@ -573,45 +499,6 @@ void BGSKeyword_ClearTypedKeywordArrays()
     }
 }
 }   // namespace f4m_1405690b0
-
-// @f4 0x140569d10
-// BGSKeyword::`scalar deleting destructor'
-namespace f4m_140569d20 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    unsigned char m20; // +0x20
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142cb5188[];
-extern unsigned char DAT_1438cc980[];
-void* TESForm_dtor(void*);
-void* BGSKeyword_ClearData(Object*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*);
-
-void* BGSKeyword_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142cb5188;
-    BGSKeyword_ClearData(apArg1, apArg2);
-    BSFixedString_dtor(&apArg1->m20);
-    TESForm_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140569d20
 
 // @f4 0x140569ec0
 // ConcreteFormFactory<BGSKeyword,4>::Create   tesform.h:210
@@ -697,19 +584,6 @@ void init_pTypedKeywordsA()
     atexit_f(destroy_pTypedKeywordsA);
 }
 }   // namespace f4m_1429d3c20
-
-// @f4 0x1429d3c60
-// `anonymous namespace'::`dynamic initializer for 'KeywordToRuleMap''   bgskeyword.cpp:23
-namespace f4m_1429d3c70 {
-void destroy_KeywordToRuleMap();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_KeywordToRuleMap()
-{
-    atexit_f(destroy_KeywordToRuleMap);
-}
-}   // namespace f4m_1429d3c70
 
 // @f4 0x1429d3c70
 // `anonymous namespace'::`dynamic initializer for 'sKeywordFactory''   bgskeyword.cpp:20

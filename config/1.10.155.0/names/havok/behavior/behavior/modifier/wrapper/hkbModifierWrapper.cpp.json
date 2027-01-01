@@ -7,10 +7,7 @@
 "??_7hkbModifierWrapper@f4m_141ef0fc0@@6B@": "??_7hkbModifierWrapper@@6B@",
 "?DAT_142e591e8@f4m_141ef0f80@@3PADA": "??_7hkbModifierWrapper@@6B@",
 "?DAT_142e591e8@f4m_141ef1050@@3PAEA": "??_7hkbModifierWrapper@@6B@",
-"?hkStringPtr_op_assign@f4m_141ef10c0@@YAX_K0@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
-"?hkbModifierWrapper_cloneNode@BGSActionData@f4m_141ef10f0@@UEAAHXZ": "?cloneNode@hkbModifierWrapper@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
 "?hkbModifierWrapper_dtor@f4m_141ef1050@@YAXPEAUObject@1@@Z": "??1hkbModifierWrapper@@UEAA@XZ",
-"?hkbModifierWrapper_isValid@f4m_141ef10c0@@YAE_J_K1@Z": "?isValid@hkbModifierWrapper@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
 "?hkbNode_ctor@f4m_141ef0f80@@YAPEAXPEAXW4hkbNodeType@1@@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
 "?hkbNode_dtor@f4m_141ef1050@@YAXPEAX@Z": "??1hkbNode@@UEAA@XZ",
 "?setModifier@hkbModifierWrapper@f4m_141ef1100@@QEAAXPEAVhkbModifier@2@@Z": "?setModifier@hkbModifierWrapper@@QEAAXPEAVhkbModifier@@@Z"

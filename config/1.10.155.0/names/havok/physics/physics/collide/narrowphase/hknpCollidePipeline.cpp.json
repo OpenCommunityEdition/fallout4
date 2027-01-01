@@ -14,9 +14,6 @@
 "4": {
 "?hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock@f4m_1418f34c0@@YAXPEAUPointerHolder_1418f3480@1@@Z": "?consumeCurrentBlock@RandomAccessConsumer@hkBlockStreamBase@@IEAAXXZ",
 "?hkBlockStreamBase_Writer_allocateAndAccessNewBlock@f4m_1418f3d10@@YAPEAEPEAE@Z": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
-"?hkMath_min2@f4m_1418f23b0@@YAHHH@Z": "hkMath::min2<int,int>",
-"?hkMath_prefetch128@f4m_1418f23a0@@YAXPEBX@Z": "hkMath::prefetch128",
-"?hkMath_quadReciprocalSquareRoot@f4m_1418f2370@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
 "?hknpCollidePipeline_exportActivePair_f@f4m_1418f3d10@@YAX_K0PEAE@Z": "?hknpCollidePipeline_exportActivePair@@YAXPEIBVhknpMotion@@0AEAVhknpCdPairWriter@@@Z",
 "?hknpCvxCvxCdDetector_buildJacobians_f@f4m_1418f3330@@YAX_J0PEA_K10H_K2@Z": "hknpCvxCvxCdDetector_buildJacobians",
 "?hknpJacobianConsumer_dtor@f4m_1418f34c0@@YAXPEAUPointerHolder_1418f34c0@1@@Z": "??1hknpJacobianConsumer@@QEAA@XZ"

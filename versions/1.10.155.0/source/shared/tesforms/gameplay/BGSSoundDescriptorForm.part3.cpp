@@ -42,31 +42,6 @@ BGSSoundDescriptorForm::BGSSoundDescriptorForm()
 }
 }   // namespace f4m_1404bea90
 
-// @f4 0x1404beac0
-// BGSSoundDescriptorForm::~BGSSoundDescriptorForm   bgssounddescriptorform.cpp:127
-namespace f4m_1404bead0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	void** pVtable20;
-};
-extern void* DAT_142c921a8[];
-extern void* DAT_142c92400[];
-void BGSSoundDescriptorForm_ClearData(Object* apThis);
-extern void* DAT_142c6c228[];
-void TESForm_dtor(Object* apThis);
-
-void BGSSoundDescriptorForm_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c921a8;
-	apThis->pVtable20 = DAT_142c92400;
-	BGSSoundDescriptorForm_ClearData(apThis);
-	apThis->pVtable20 = DAT_142c6c228;
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_1404bead0
-
 // @f4 0x1404beb10
 // BGSSoundDescriptorForm::InitItemImpl   bgssounddescriptorform.cpp:198
 namespace f4m_1404beb20 {
@@ -495,27 +470,6 @@ bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_Load(TESFile* file)
 }
 }   // namespace f4m_1404bec30
 
-// @f4 0x1404bf020
-// BGSSoundDescriptorForm::InitSDM   bgssounddescriptorform.cpp:106
-namespace f4m_1404bf030 {
-extern uint8_t DAT_1436efff8;
-void* MainStatus_RegisterForStageEvents(void*);
-
-void* BGSSoundDescriptorForm_InitSDM(void) {
-    return MainStatus_RegisterForStageEvents(&DAT_1436efff8);
-}
-}   // namespace f4m_1404bf030
-
-// @f4 0x1404bf040
-// BGSSoundDescriptorForm::GetClassFormType   bgssounddescriptorform.cpp:114
-namespace f4m_1404bf050 {
-// Returns the fixed size of the buffer this class family allocates.
-int32_t BGSSoundDescriptorForm_GetClassFormType()
-{
-    return 0x84;
-}
-}   // namespace f4m_1404bf050
-
 // @f4 0x1404bf050
 // BGSSoundDescriptorForm::GetMaxAudibleDistance   bgssounddescriptorform.cpp:274
 namespace f4m_1404bf060 {
@@ -613,21 +567,6 @@ bool Owner::BGSSoundDescriptorForm_HasChildForm() const
     return part && part->Check();
 }
 }   // namespace f4m_1404bf0b0
-
-// @f4 0x1404bf0d0
-// BGSSoundDescriptorForm::SetFormEditorID   bgssounddescriptorform.cpp:299
-namespace f4m_1404bf0e0 {
-class BGSSoundDescriptorForm;
-
-void BGSAudio_RegisterSoundForm(const char* editorID, BGSSoundDescriptorForm* descriptor);
-
-// src: BGSSoundDescriptorForm primary vtable and TESForm::SetFormEditorID.
-bool SetSoundDescriptorFormEditorID(BGSSoundDescriptorForm* descriptor, const char* editorID)
-{
-    BGSAudio_RegisterSoundForm(editorID, descriptor);
-    return true;
-}
-}   // namespace f4m_1404bf0e0
 
 // @f4 0x1404bf0f0
 // BGSSoundDescriptorForm::DoAudibilityTest   bgssounddescriptorform.cpp:171
@@ -949,47 +888,6 @@ void* AlternatesInitializer_scalar_deleting_destructor(PolymorphicObject* object
     return object;
 }
 }   // namespace f4m_1404bf630
-
-// @f4 0x1404bf670
-// BGSSoundDescriptorForm::`scalar deleting destructor'
-namespace f4m_1404bf680 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// BGSSoundDescriptorForm (src: RTTI)
-struct BGSSoundDescriptorForm {
-    const void* const* vtable;
-    char unknown08[0x18];
-    const void* const* vtableBSISoundDescriptor;
-};
-
-// src: RTTI vtable ??_7BSISoundDescriptor@@6B@
-extern const void* const DAT_142c6c228[];
-// src: RTTI vtable ??_7BGSSoundDescriptorForm@@6B@
-extern const void* const DAT_142c921a8[];
-// src: RTTI vtable ??_7BGSSoundDescriptorForm@@6BBSISoundDescriptor@@@
-extern const void* const DAT_142c92400[];
-void BGSSoundDescriptorForm_ClearData(void* object);
-void TESForm_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the BGSSoundDescriptorForm vtable)
-BGSSoundDescriptorForm* BGSSoundDescriptorForm_ScalarDeletingDestructor(BGSSoundDescriptorForm* object, uint32_t flags)
-{
-    object->vtable = DAT_142c921a8;
-    object->vtableBSISoundDescriptor = DAT_142c92400;
-    BGSSoundDescriptorForm_ClearData(object);
-    object->vtableBSISoundDescriptor = DAT_142c6c228;
-    TESForm_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404bf680
 
 // @f4 0x1404bf730
 // ConcreteFormFactory<BGSSoundDescriptorForm,132>::Create   tesform.h:210

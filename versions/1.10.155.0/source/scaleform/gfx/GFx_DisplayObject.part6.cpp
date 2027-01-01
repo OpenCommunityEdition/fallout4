@@ -20,18 +20,6 @@ void* Scaleform_Render_op_times(void* apArg1)
 }
 }   // namespace f4m_1421e38b0
 
-// @f4 0x1421e3910
-// Scaleform::Render::Matrix3x4<float>::Matrix3x4<float>   render_matrix3x4.h:122
-namespace f4m_1421e3920 {
-void Render_Matrix3x4_MultiplyMatrix(void*);
-
-void* Render_Matrix3x4_ctor(void* apArg1)
-{
-    Render_Matrix3x4_MultiplyMatrix(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_1421e3920
-
 // @f4 0x1421e3b90
 // Scaleform::GFx::DisplayObject::DisplayObject   gfx_displayobject.cpp:1621
 namespace f4m_1421e3ba0 {
@@ -848,78 +836,6 @@ const Scaleform::Ptr<Scaleform::GFx::CharacterHandle>& Scaleform::Ptr<Scaleform:
 }
 }   // namespace f4m_1421e4130
 
-// @f4 0x1421e4400
-// Scaleform::GFx::DisplayObject::`scalar deleting destructor'
-namespace f4m_1421e4410 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void GFx_DisplayObject_dtor(void*, int);
-
-void* GFx_DisplayObject_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GFx_DisplayObject_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421e4410
-
-// @f4 0x1421e4440
-// Scaleform::GFx::DisplayObjectBase::`scalar deleting destructor'
-namespace f4m_1421e4450 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void GFx_DisplayObjectBase_dtor(void*, int);
-
-void* GFx_DisplayObjectBase_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GFx_DisplayObjectBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421e4450
-
 // @f4 0x1421e4480
 // Scaleform::GFx::DisplayObject::ScrollRectInfo::`scalar deleting destructor'
 namespace f4m_1421e4490 {
@@ -1435,38 +1351,6 @@ MovieImpl* DisplayObjectBase::FindMovieImpl() const
 }
 }   // namespace f4m_1421e5660
 
-// @f4 0x1421e5680
-// Scaleform::GFx::MovieImpl::FindTarget   gfx_playerimpl.h:1596
-namespace f4m_1421e5690 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-};
-
-
-void GFx_MovieImpl_FindTarget(Object* apArg1)
-{
-    apArg1->m18->vf8();
-}
-}   // namespace f4m_1421e5690
-
 // @f4 0x1421e5690
 // Scaleform::GFx::CharacterHandle::ForceResolveCharacter   gfx_displayobject.cpp:2125
 namespace f4m_1421e56a0 {
@@ -1505,43 +1389,6 @@ void GFx_CharacterHandle_ForceResolveCharacter(Object3* apArg1, Object* apArg2)
     apArg2->m18->vf8(&apArg1->m18, apArg1);
 }
 }   // namespace f4m_1421e56a0
-
-// @f4 0x1421e56b0
-// Scaleform::GFx::DisplayObject::GetAVMVersion   gfx_displayobject.h:880
-namespace f4m_1421e56c0 {
-// src: PC_PDB_2019 0x1421e56c0
-
-namespace Scaleform
-{
-    namespace GFx
-    {
-        // The AVM object of a display object: its AVM version byte sits at 0x20.
-        class AvmObj
-        {
-        public:
-            uint8_t m_reserved[0x20];
-            uint8_t AVMVersion;
-        };
-
-        // A display object; the AVM object pointer sits at 0x20.
-        class DisplayObject
-        {
-        public:
-            int GetAVMVersion() const;
-
-        private:
-            uint8_t m_reserved[0x20];
-            AvmObj* pAvmObj;
-        };
-
-        // src: PC_PDB_2019 0x1421e56c0
-        int DisplayObject::GetAVMVersion() const
-        {
-            return pAvmObj->AVMVersion;
-        }
-    }
-}
-}   // namespace f4m_1421e56c0
 
 // @f4 0x1421e56c0
 // Scaleform::GFx::DisplayObject::GetAbsolutePath   gfx_displayobject.cpp:1754
@@ -1945,37 +1792,6 @@ void* GFx_DisplayObjectBase_GetCxform(Object_1421e59a0* object)
 }
 }   // namespace f4m_1421e59a0
 
-// @f4 0x1421e59e0
-// Scaleform::Render::TreeNode::GetCxform   render_treenode.h:217
-namespace f4m_1421e59f0 {
-struct HeapPageLookup_1421e59f0;
-
-struct HeapRegion_1421e59f0 {
-    uint8_t unk00[0x20];
-    HeapPageLookup_1421e59f0* lookup;  
-};
-
-struct HeapPageLookup_1421e59f0 {
-    uint8_t unk00[0x28];
-    void* slots[1];                    
-};
-
-struct HeapSlotOwner_1421e59f0 {
-    uint8_t unk00[0x50];
-    uint8_t data50;                    
-};
-
-uint8_t* Render_TreeNode_GetCxform(void* block)
-{
-    uintptr_t address = (uintptr_t)block;
-    HeapRegion_1421e59f0* region = (HeapRegion_1421e59f0*)(address & 0xfffffffffffff000ULL);
-    int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
-    int64_t index = offset / 56;
-    HeapSlotOwner_1421e59f0* owner = (HeapSlotOwner_1421e59f0*)region->lookup->slots[(uint32_t)index];
-    return &owner->data50;
-}
-}   // namespace f4m_1421e59f0
-
 // @f4 0x1421e5a20
 // Scaleform::GFx::DisplayObjectBase::GetFOV   gfx_displayobject.cpp:406
 namespace f4m_1421e5a30 {
@@ -2024,25 +1840,6 @@ void* GFx_DisplayObjectBase_GetFilters(void* object)
     return 0;
 }
 }   // namespace f4m_1421e5a50
-
-// @f4 0x1421e5a90
-// Scaleform::Render::TreeNode::GetFilters   render_treenode.h:270
-namespace f4m_1421e5aa0 {
-extern uint64_t Render_TreeNode_GetState(uint64_t, uint64_t);
-extern void Render_FilterState_GetFilters(uint64_t);
-
-void Render_TreeNode_GetFilters(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = Render_TreeNode_GetState((uint64_t)(argument1), (uint64_t)(3));
-  if (value1 == 0) {
-    return;
-  }
-  Render_FilterState_GetFilters((uint64_t)(value1));
-  return;
-}
-}   // namespace f4m_1421e5aa0
 
 // @f4 0x1421e5ac0
 // Scaleform::GFx::DisplayObjectBase::GetFocalLength   gfx_displayobject.cpp:430
@@ -2691,31 +2488,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_1421e5ff0
-
-// @f4 0x1421e61e0
-// Scaleform::GFx::DisplayObjectBase::GetMovieImpl   gfx_displayobject.h:688
-namespace f4m_1421e61f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-
-void* GFx_DisplayObjectBase_GetMovieImpl(Object* apArg1)
-{
-    return apArg1->m20->m10;
-}
-}   // namespace f4m_1421e61f0
 
 // @f4 0x1421e6200
 // Scaleform::GFx::DisplayObject::GetName   gfx_displayobject.cpp:1745
@@ -5928,31 +5700,6 @@ bool DisplayObjectBase::Is3D(bool inherit) const
 }
 }   // namespace f4m_1421e71c0
 
-// @f4 0x1421e7230
-// Scaleform::GFx::DisplayObject::IsAVM1   gfx_displayobject.h:881
-namespace f4m_1421e7240 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-
-bool GFx_DisplayObject_IsAVM1(Object* apArg1)
-{
-    return (apArg1->m20->m20 == 1);
-}
-}   // namespace f4m_1421e7240
-
 // @f4 0x1421e7240
 // Scaleform::GFx::DisplayObjectBase::IsAncestor   gfx_displayobject.cpp:1424
 namespace f4m_1421e7250 {
@@ -6058,34 +5805,6 @@ bool DisplayObjectBase::IsVerboseAction() const
 }}
 }   // namespace f4m_1421e7310
 
-// @f4 0x1421e7340
-// Scaleform::GFx::MovieImpl::IsVerboseAction   gfx_playerimpl.h:972
-namespace f4m_1421e7350 {
-// src: PC_PDB_2019 0x1421e7350
-
-namespace Scaleform
-{
-namespace GFx
-{
-
-class MovieImpl
-{
-public:
-    bool IsVerboseAction() const;
-
-    unsigned char m_unk0000[0x2f80];  // 0x0000
-    unsigned long Flags;              // 0x2f80
-};
-
-}  // namespace GFx
-}  // namespace Scaleform
-
-bool Scaleform::GFx::MovieImpl::IsVerboseAction() const
-{
-    return (Flags >> 2) & 1;
-}
-}   // namespace f4m_1421e7350
-
 // @f4 0x1421e7360
 // Scaleform::GFx::DisplayObjectBase::IsVerboseActionErrors   gfx_displayobject.cpp:818
 namespace f4m_1421e7370 {
@@ -6149,33 +5868,6 @@ bool DisplayObjectBase::IsVerboseActionErrors() const
 }
 }}
 }   // namespace f4m_1421e7370
-
-// @f4 0x1421e7960
-// Scaleform::GFx::DisplayObjectBase::LocalToGlobal   gfx_displayobject.h:448
-namespace f4m_1421e7970 {
-struct Vec2_1421e7970 {
-    float x; 
-    float y; 
-};
-
-struct Vec3_1421e7970 {
-    float x; 
-    float y; 
-    float z; 
-};
-
-void GFx_DisplayObjectBase_Local3DToGlobal(void* self, void* out, Vec3_1421e7970* vec);
-
-void* GFx_DisplayObjectBase_LocalToGlobal(void* self, void* out, const Vec2_1421e7970* src)
-{
-    Vec3_1421e7970 vec;
-    vec.x = src->x;
-    vec.y = src->y;
-    vec.z = 0.0f;
-    GFx_DisplayObjectBase_Local3DToGlobal(self, out, &vec);
-    return out;
-}
-}   // namespace f4m_1421e7970
 
 // @f4 0x1421e79e0
 // Scaleform::GFx::DisplayObject::OnEvent   gfx_displayobject.cpp:2035
@@ -6649,168 +6341,6 @@ Scaleform::GFx::DisplayObject* GFx_CharacterHandle_ResolveCharacter(
 }
 }   // namespace f4m_1421e7e40
 
-// @f4 0x1421e7ec0
-// Scaleform::Render::Matrix3x4<float>::RotationX   render_matrix3x4.h:618
-namespace f4m_1421e7ed0 {
-namespace Scaleform { namespace Render {
-
-template <class T>
-struct Matrix3x4Data
-{
-    T M[3][4];
-};
-
-template <class T>
-class Matrix3x4 : public Matrix3x4Data<T>
-{
-public:
-    Matrix3x4() { memset(this->M, 0, sizeof(this->M)); }
-    static Matrix3x4<T> RotationX(T angle);
-};
-
-// src: PC_PDB_2019 0x1421e7ed0
-template <>
-Matrix3x4<float> Matrix3x4<float>::RotationX(float angle)
-{
-    Matrix3x4<float> m;
-    float c = cosf(angle);
-    float s = sinf(angle);
-    m.M[0][0] = 1;
-    m.M[0][1] = 0;
-    m.M[1][0] = 0;
-    m.M[1][1] = c;
-    m.M[2][0] = 0;
-    m.M[0][2] = 0;
-    m.M[2][1] = s;
-    m.M[2][2] = c;
-    m.M[1][2] = -s;
-    return m;
-}
-
-} }
-}   // namespace f4m_1421e7ed0
-
-// @f4 0x1421e7f40
-// Scaleform::Render::Matrix3x4<float>::RotationY   render_matrix3x4.h:639
-namespace f4m_1421e7f50 {
-namespace Scaleform
-{
-namespace Render
-{
-
-template<typename T>
-class Matrix3x4
-{
-public:
-    void Clear() { memset(M, 0, sizeof(M)); }
-
-    // The matrix rotating by angle radians about the y axis.
-    // src: PC_PDB_2019 0x1421e7f50
-    static Matrix3x4 RotationY(T angle)
-    {
-        Matrix3x4 m;
-        m.Clear();
-        T cosAngle = cosf(angle);
-        T sinAngle = sinf(angle);
-        m.M[0][0] = cosAngle;
-        m.M[1][0] = 0;
-        m.M[2][0] = -sinAngle;
-        m.M[0][1] = 0;
-        m.M[1][1] = 1;
-        m.M[2][1] = 0;
-        m.M[0][2] = sinAngle;
-        m.M[1][2] = 0;
-        m.M[2][2] = cosAngle;
-        return m;
-    }
-
-    T M[3][4];
-};
-
-template Matrix3x4<float> Matrix3x4<float>::RotationY(float angle);
-
-}
-}
-}   // namespace f4m_1421e7f50
-
-// @f4 0x1421e7fc0
-// Scaleform::Render::Matrix3x4<float>::RotationZ   render_matrix3x4.h:660
-namespace f4m_1421e7fd0 {
-namespace Scaleform
-{
-namespace Render
-{
-
-template<typename T>
-class Matrix3x4
-{
-public:
-    void Clear() { memset(M, 0, sizeof(M)); }
-
-    // The matrix rotating by angle radians about the z axis.
-    // src: PC_PDB_2019 0x1421e7fd0
-    static Matrix3x4 RotationZ(T angle)
-    {
-        Matrix3x4 m;
-        m.Clear();
-        T cosAngle = cosf(angle);
-        T sinAngle = sinf(angle);
-        m.M[0][0] = cosAngle;
-        m.M[1][0] = sinAngle;
-        m.M[2][0] = 0;
-        m.M[0][1] = -sinAngle;
-        m.M[1][1] = cosAngle;
-        m.M[2][1] = 0;
-        m.M[0][2] = 0;
-        m.M[1][2] = 0;
-        m.M[2][2] = 1;
-        return m;
-    }
-
-    T M[3][4];
-};
-
-template Matrix3x4<float> Matrix3x4<float>::RotationZ(float angle);
-
-}
-}
-}   // namespace f4m_1421e7fd0
-
-// @f4 0x1421e8040
-// Scaleform::Render::Matrix3x4<float>::Scaling   render_matrix3x4.h:754
-namespace f4m_1421e8050 {
-// src: PC_PDB_2019 0x1421e8050
-
-namespace Scaleform
-{
-    namespace Render
-    {
-        template <class T>
-        class Matrix3x4
-        {
-        public:
-            Matrix3x4()
-            {
-                memset(this, 0, sizeof(*this));
-            }
-
-            static Matrix3x4 Scaling(T sX, T sY, T sZ)
-            {
-                Matrix3x4 m;
-                m.M[0][0] = sX;
-                m.M[1][1] = sY;
-                m.M[2][2] = sZ;
-                return m;
-            }
-
-            T M[3][4];
-        };
-    }
-}
-
-template class Scaleform::Render::Matrix3x4<float>;
-}   // namespace f4m_1421e8050
-
 // @f4 0x1421e80a0
 // Scaleform::GFx::DisplayObject::SetAcceptAnimMoves   gfx_displayobject.cpp:1761
 namespace f4m_1421e80b0 {
@@ -6932,30 +6462,6 @@ void DisplayObject::SetAcceptAnimMoves(bool accept)
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1421e80b0
-
-// @f4 0x1421e81c0
-// Scaleform::GFx::DisplayObject::SetAcceptAnimMovesFlag   gfx_displayobject.h:856
-namespace f4m_1421e81d0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform { namespace GFx {
-
-struct DisplayObject
-{
-    uint8_t unknown000[0x88];
-    uint16_t Flags;
-};
-
-void GFx_DisplayObject_SetAcceptAnimMovesFlag(DisplayObject* const object, bool v)
-{
-    if (v)
-        object->Flags |= 8;
-    else
-        object->Flags &= 0xfff7;
-}
-
-} }
-}   // namespace f4m_1421e81d0
 
 // @f4 0x1421e81e0
 // Scaleform::GFx::DisplayObjectBase::SetAlpha   gfx_displayobject.cpp:1265
@@ -7175,73 +6681,6 @@ namespace Scaleform { namespace GFx
     }
 } }
 }   // namespace f4m_1421e8440
-
-// @f4 0x1421e8460
-// Scaleform::Render::TreeNode::SetCxform   render_treenode.h:212
-namespace f4m_1421e8470 {
-namespace Scaleform { namespace Render
-{
-    class __declspec(align(16)) Cxform
-    {
-    public:
-        float M[2][4];
-    };
-
-    namespace ContextImpl
-    {
-        class EntryData
-        {
-        };
-
-        class Entry
-        {
-        public:
-            template<class D>
-            D* GetWritableData(unsigned changeBits)
-            {
-                return static_cast<D*>(getWritableData(changeBits));
-            }
-
-        protected:
-            EntryData* getWritableData(unsigned changeBits);
-        };
-    }
-
-    enum ChangeBits
-    {
-        Change_CxForm = 0x2
-    };
-
-    class TreeNode : public ContextImpl::Entry
-    {
-    public:
-        class NodeData : public ContextImpl::EntryData
-        {
-        public:
-                uint64_t unk00;
-                uint64_t unk08;
-                uint64_t unk10;
-                uint64_t unk18;
-                uint64_t unk20;
-                uint64_t unk28;
-                uint64_t unk30;
-                uint64_t unk38;
-                uint64_t unk40;
-                uint64_t unk48;
-                Cxform   Cx;
-        };
-
-        void SetCxform(const Cxform& cx);
-    };
-
-    // src: PC_PDB_2019 0x1421e8470
-    void TreeNode::SetCxform(const Cxform& cx)
-    {
-        NodeData* data = GetWritableData<NodeData>(Change_CxForm);
-        data->Cx = cx;
-    }
-} }
-}   // namespace f4m_1421e8470
 
 // @f4 0x1421e8490
 // Scaleform::GFx::DisplayObjectBase::SetDirtyFlag   gfx_displayobject.cpp:1435
@@ -8405,77 +7844,6 @@ void DisplayObjectBase::SetMatrix(const Matrix& m)
 }}
 }   // namespace f4m_1421e9780
 
-// @f4 0x1421e9970
-// Scaleform::GFx::CharacterHandle::SetOriginalName   gfx_displayobject.h:765
-namespace f4m_1421e9980 {
-namespace Scaleform { namespace GFx
-{
-    class ASStringManager;
-
-    class ASStringNode
-    {
-    public:
-        void AddRef() { RefCount++; }
-        void Release()
-        {
-            if (--RefCount == 0)
-                ReleaseNode();
-        }
-
-        void ReleaseNode();
-
-        const char*      pData;
-        ASStringManager* pManager;
-        ASStringNode*    pNextAlloc;
-        uint32_t         RefCount;
-        uint32_t         HashFlags;
-        uint32_t         Size;
-    };
-
-    class ASConstString
-    {
-    protected:
-        void AssignNode(ASStringNode* pnode) const
-        {
-            pnode->AddRef();
-            pNode->Release();
-            pNode = pnode;
-        }
-
-        mutable ASStringNode* pNode;
-    };
-
-    class ASString : public ASConstString
-    {
-    public:
-        void operator=(const ASString& src) { AssignNode(src.pNode); }
-    };
-} }
-
-namespace Scaleform { namespace GFx
-{
-    class DisplayObject;
-
-    class CharacterHandle
-    {
-    public:
-        void SetOriginalName(const ASString& on);
-
-        int            RefCount;
-        DisplayObject* pCharacter;
-        ASString       Name;
-        ASString       NamePath;
-        ASString       OriginalName;
-    };
-
-    // src: PC_PDB_2019 0x1421e9980
-    void CharacterHandle::SetOriginalName(const ASString& on)
-    {
-        OriginalName = on;
-    }
-} }
-}   // namespace f4m_1421e9980
-
 // @f4 0x1421e99a0
 // Scaleform::GFx::DisplayObject::SetOriginalName   gfx_displayobject.cpp:1729
 namespace f4m_1421e99b0 {
@@ -9370,48 +8738,6 @@ void DisplayObjectBase::SetZScale(double zscale)
 }}
 }   // namespace f4m_1421eb860
 
-// @f4 0x1421eb950
-// Scaleform::Render::Matrix4x4<float>::TransformHomogeneous   render_matrix4x4.h:354
-namespace f4m_1421eb960 {
-namespace Scaleform
-{
-namespace Render
-{
-
-template<typename T>
-class Point3
-{
-public:
-    Point3(T x0, T y0, T z0) : x(x0), y(y0), z(z0) {}
-
-    T x;
-    T y;
-    T z;
-};
-
-template<typename T>
-class Matrix4x4
-{
-public:
-    // Transforms p as (x, y, z, 1) and divides by the resulting w.
-    // src: PC_PDB_2019 0x1421eb960
-    Point3<T> TransformHomogeneous(const Point3<T>& p) const
-    {
-        T w = M[3][0] * p.x + M[3][1] * p.y + M[3][2] * p.z + M[3][3];
-        return Point3<T>((M[0][0] * p.x + M[0][1] * p.y + M[0][2] * p.z + M[0][3]) / w,
-                         (M[1][0] * p.x + M[1][1] * p.y + M[1][2] * p.z + M[1][3]) / w,
-                         (M[2][0] * p.x + M[2][1] * p.y + M[2][2] * p.z + M[2][3]) / w);
-    }
-
-    T M[4][4];
-};
-
-template Point3<float> Matrix4x4<float>::TransformHomogeneous(const Point3<float>& p) const;
-
-}
-}
-}   // namespace f4m_1421eb960
-
 // @f4 0x1421ec050
 // Scaleform::GFx::DisplayObject::TransformPointToLocalAndCheckBounds   gfx_displayobject.cpp:2043
 namespace f4m_1421ec060 {
@@ -9489,37 +8815,6 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_1421ec060
-
-// @f4 0x1421ec120
-// Scaleform::Render::Matrix3x4<float>::Translation   render_matrix3x4.h:729
-namespace f4m_1421ec130 {
-struct Object_1421ec130 {
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
-    float m20;
-    float m21;
-    float m22;
-    float m23;
-};
-
-Object_1421ec130* Render_Matrix3x4_Translation(Object_1421ec130* matrix, float x, float y, float z)
-{
-    memset(matrix, 0, 0x30);
-    matrix->m03 = x;
-    matrix->m13 = y;
-    matrix->m23 = z;
-    matrix->m00 = 1.0f;
-    matrix->m11 = 1.0f;
-    matrix->m22 = 1.0f;
-    return matrix;
-}
-}   // namespace f4m_1421ec130
 
 // @f4 0x142b1af40
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_array.h:100

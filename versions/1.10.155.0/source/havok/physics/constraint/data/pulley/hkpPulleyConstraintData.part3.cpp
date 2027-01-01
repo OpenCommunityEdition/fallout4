@@ -88,31 +88,6 @@ hkpPulleyConstraintData::hkpPulleyConstraintData()
 }
 }   // namespace f4m_141930db0
 
-// @f4 0x141930e00
-// hkpPulleyConstraintData::getType   hkppulleyconstraintdata.cpp:48
-namespace f4m_141930e10 {
-struct Obj_141930e10
-{
-    int hkpPulleyConstraintData_getType();
-};
-
-int Obj_141930e10::hkpPulleyConstraintData_getType()
-{
-    return 0xf;
-}
-}   // namespace f4m_141930e10
-
-// @f4 0x141930e40
-// hkpPulleyConstraintData::getConstraintInfo   hkppulleyconstraintdata.cpp:24
-namespace f4m_141930e50 {
-void hkpConstraintData_getConstraintInfoUtil(void* dest, uint32_t size, const void* src);
-
-void hkpPulleyConstraintData_getConstraintInfo(char* object, const void* src)
-{
-    hkpConstraintData_getConstraintInfoUtil(object + 0x20, 0x70, src);
-}
-}   // namespace f4m_141930e50
-
 // @f4 0x141930e60
 // hkpPulleyConstraintData::getRuntimeInfo   hkppulleyconstraintdata.cpp:29
 namespace f4m_141930e70 {

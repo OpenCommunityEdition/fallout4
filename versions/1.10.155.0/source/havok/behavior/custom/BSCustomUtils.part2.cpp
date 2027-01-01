@@ -26,42 +26,6 @@ float CalcTimeDeltaAdjustedGain(float aGain, float aTimeStep)
 }
 }   // namespace f4m_142008b00
 
-// @f4 0x142008b40
-// BSCustomUtils::Wrap   bscustomutils.cpp:31
-namespace f4m_142008b50 {
-struct Object_142008b50;
-
-struct Object_142008b50
-{
-    float m0; // +0x0
-};
-
-float fmodf(float, float);
-
-void BSCustomUtils_Wrap(Object_142008b50* apArg1, float apArg2, float apArg3)
-{
-    if (apArg2 <= apArg3)
-    {
-        float value3;
-        if (apArg1->m0 > apArg3)
-        {
-            float result = fmodf(apArg1->m0 - apArg2, apArg3 - apArg2);
-            value3 = result + apArg2;
-        }
-        else
-        {
-            if (apArg1->m0 >= apArg2)
-            {
-                return;
-            }
-            float result2 = fmodf(apArg1->m0 - apArg2, apArg3 - apArg2);
-            value3 = result2 + apArg3;
-        }
-        apArg1->m0 = value3;
-    }
-}
-}   // namespace f4m_142008b50
-
 // @f4 0x142008c30
 // BSCustomUtils::ComputeYawOffsetBetweenVectors   bscustomutils.cpp:64
 namespace f4m_142008c40 {

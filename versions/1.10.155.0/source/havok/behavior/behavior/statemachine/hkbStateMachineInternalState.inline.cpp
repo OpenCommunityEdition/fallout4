@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbStateMachineInternalState;
 
 #include "havok/behavior/behavior/statemachine/hkbstatemachineinternalstate.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

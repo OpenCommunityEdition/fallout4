@@ -2,14 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkMatrix4f;
 
-#include "havok/common/base/math/matrix/hkmatrix4f.h"
-#ifdef BETAVERSION
 #include <xmmintrin.h>
-#endif
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 
-#ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
 void (*phkMath_forcePrefetch_512)(const void *) = &hkMath::forcePrefetch<512>;
-#endif

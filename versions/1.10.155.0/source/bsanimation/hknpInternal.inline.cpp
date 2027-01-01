@@ -1,0 +1,5 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpInternal.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+
+__int64 (*phkMath_abs___int64)(__int64) = &hkMath::abs<__int64>;

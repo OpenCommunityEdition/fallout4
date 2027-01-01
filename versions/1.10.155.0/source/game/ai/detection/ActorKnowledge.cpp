@@ -1,7 +1,19 @@
+#include "bscore/bstarray.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectiondefs.h"
+#include "game/ai/detection/detectionstate.h"
 
 extern float fPriorityThresholds[6][2];
+
+void ActorKnowledge::SetDetectionState(DetectionState *apState) {
+    spDetectionState = apState;
+    if (ListenerArray.QSize() != 0)
+        QueueDetectionListenerUpdate(this);
+}
+
+void ActorKnowledge::ClearDetectionState() {
+    spDetectionState = 0;
+}
 
 float ActorKnowledge::CalculatePriorityMinThreshold(DETECTION_PRIORITY aePriority) {
     return fPriorityThresholds[aePriority][0];

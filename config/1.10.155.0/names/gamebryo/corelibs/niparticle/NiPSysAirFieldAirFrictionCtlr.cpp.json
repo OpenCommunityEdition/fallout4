@@ -1,11 +1,7 @@
 {
 "2": {
 "?DAT_142c48d60@f4m_141c67d30@@3MA": "__real@3f800000",
-"?DAT_142c48d60@f4m_141c67e10@@3MA": "__real@3f800000",
 "?NiPSysAirFieldAirFrictionCtlr_SetTargetFloatValue@f4m_141c67d30@@YAXPEAXM@Z": "?SetTargetFloatValue@NiPSysAirFieldAirFrictionCtlr@@MEAAXM@Z",
-"?NiPSysAirFieldModifier_SetAirFriction@Object_141c67e10@f4m_141c67e10@@QEAAXM@Z": "?SetAirFriction@NiPSysAirFieldModifier@@QEAAXM@Z",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af2d70@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af2d90@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
 "DAT_142c5d278": "__real@bf000000",
 "DAT_142d055b0": "__real@3f758559",
 "DAT_142d055b4": "__real@3f800a31",
@@ -27,7 +23,6 @@
 "?MemoryManager_UpdateInitState@f4m_141c67b70@@YAXPEAUMemoryManager@1@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPSysAirFieldAirFrictionCtlr_CreateClone@f4m_141c67a40@@YAPEAVNiObject@@PEAUNiPSysAirFieldAirFrictionCtlr@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysAirFieldAirFrictionCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysAirFieldAirFrictionCtlr_CreateObject@f4m_141c67b70@@YAPEAUNiPSysAirFieldAirFrictionCtlr@1@XZ": "?CreateObject@NiPSysAirFieldAirFrictionCtlr@@SAPEAVNiObject@@XZ",
-"?NiPSysAirFieldAirFrictionCtlr_GetTargetFloatValue@NiPSysAirFieldAirFrictionCtlr@f4m_141c67d20@@QEBAXAEAM@Z": "?GetTargetFloatValue@NiPSysAirFieldAirFrictionCtlr@@MEAAXAEAM@Z",
 "?NiPSysAirFieldAirFrictionCtlr_ms_RTTI@f4m_142af2d50@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysAirFieldAirFrictionCtlr@@2VNiRTTI@@B",
 "?NiPSysAirFieldModifier_ms_RTTI@f4m_141c67c80@@3UPSysCtlrRTTI@1@A": "?ms_RTTI@NiPSysAirFieldModifier@@2VNiRTTI@@B",
 "?NiPSysModifierCtlr_InterpTargetIsCorrectType@f4m_141c67c80@@YA_NPEAUNiPSysAirFieldAirFrictionCtlrView@1@PEAUPSysCtlrSystem@1@@Z": "?InterpTargetIsCorrectType@NiPSysModifierCtlr@@MEBA_NPEAVNiObjectNET@@@Z",

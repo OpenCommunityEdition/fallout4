@@ -4162,54 +4162,6 @@ bool lambda_c802a36f_op_call(StampSourceHolder* holder)
 }
 }   // namespace f4m_140adc6e0
 
-// @f4 0x140adc7e0
-// <lambda_de02b083c190567badb6d376dd29eb89>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140adc7f0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_de02b083_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140adc7f0
-
-// @f4 0x140adc940
-// <lambda_23cc784d585d37c6e29712928f126db2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140adc950 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_23cc784d_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140adc950
-
-// @f4 0x140adc960
-// <lambda_23cc784d585d37c6e29712928f126db2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140adc970 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_23cc784d(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140adc970
-
 // @f4 0x140add820
 // BSTCachedCalculation<<lambda_773cb59d12b1684b87f2ff5af1ca4804> >::~BSTCachedCalculation<<lambda_773cb59d12b1684b87f2ff5af1ca4804> >
 namespace f4m_140add830 {
@@ -7275,50 +7227,3 @@ BSTValueEventSink<VATSCommandTargetEvent>::CopyEventData(CopyEventDataAction eAc
     return result;
 }
 }   // namespace f4m_140adf710
-
-// @f4 0x142a81b90
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a81ba0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a81ba0
-
-// @f4 0x142a81cd0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a81ce0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a66a84;
-extern float DAT_145a66a88;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a66a84 = fBS2HkScaleSC_f;
-    DAT_145a66a88 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a81ce0
-
-// @f4 0x142a81d00
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a81d10 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a66a74;
-extern float DAT_145a66a78;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a66a74 = fHk2BSScaleSC;
-    DAT_145a66a78 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a81d10

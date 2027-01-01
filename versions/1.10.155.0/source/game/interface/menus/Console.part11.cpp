@@ -15,18 +15,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x14125b360
-// Console::MapCodeObjectFunctions   console.cpp:744
-namespace f4m_14125b370 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void Console_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "executeCommand", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onHideComplete", 1);
-}
-}   // namespace f4m_14125b370
-
 // @f4 0x14125bb20
 // Console::SetTargetREFR   console.cpp:1694
 namespace f4m_14125bb30 {
@@ -135,17 +123,6 @@ void Console_SetTargetREFR(const uint32_t* commandId)
 }
 }   // namespace f4m_14125bb30
 
-// @f4 0x14125bc70
-// Console::SetScopeQuest   console.cpp:1708
-namespace f4m_14125bc80 {
-extern void* Console_pScopeQuest;
-
-void Console_SetScopeQuest(void* rcx)
-{
-    Console_pScopeQuest = rcx;
-}
-}   // namespace f4m_14125bc80
-
 // @f4 0x14125bc80
 // Console::PickNextRef   console.cpp:1716
 namespace f4m_14125bc90 {
@@ -232,38 +209,6 @@ BSPointerHandle<TESObjectREFR> Console::PickNextRef(bool abActorsOnly)
 }
 }   // namespace f4m_14125bc90
 
-// @f4 0x14125bdd0
-// Console::CreateConsoleMenu   console.cpp:1750
-namespace f4m_14125bde0 {
-extern "C" void* DAT_1458d0ac8;
-extern "C" uint8_t Console_bCreated;
-extern "C" void* InterfaceStrings_QConsole();
-extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
-
-extern "C" void Console_CreateConsoleMenu()
-{
-    if (Console_bCreated != 0) {
-        return;
-    }
-    void* rbx = DAT_1458d0ac8;
-    void* rax = InterfaceStrings_QConsole();
-    UIMessageQueue_AddMessage(rbx, rax, 1);
-    rbx = DAT_1458d0ac8;
-    rax = InterfaceStrings_QConsole();
-    UIMessageQueue_AddMessage(rbx, rax, 3);
-    Console_bCreated = 1;
-}
-}   // namespace f4m_14125bde0
-
-// @f4 0x14125be40
-// Console::ToggleOpenConsoleToggles   console.cpp:1766
-namespace f4m_14125be50 {
-// Does nothing (an empty override or callback).
-void Console_ToggleOpenConsoleToggles()
-{
-}
-}   // namespace f4m_14125be50
-
 // @f4 0x14125be50
 // Console::InitSDM   console.cpp:698
 namespace f4m_14125be60 {
@@ -332,30 +277,6 @@ void Console_KillSDM()
     }
 }
 }   // namespace f4m_14125bf00
-
-// @f4 0x14125bf80
-// Console::ProcessHotkeyManagerInput   console.cpp:721
-namespace f4m_14125bf90 {
-extern void* DAT_145a5fa60;
-extern void* DAT_145adb510;
-void BSInputEventQueue_StartInputProcessing(void*, void*);
-
-void Console_ProcessHotkeyManagerInput()
-{
-    BSInputEventQueue_StartInputProcessing(DAT_145a5fa60, DAT_145adb510);
-}
-}   // namespace f4m_14125bf90
-
-// @f4 0x14125bfa0
-// Console::GetVMBridge   console.cpp:1812
-namespace f4m_14125bfb0 {
-extern void* Console_pVMBridge;
-
-void* Console_GetVMBridge()
-{
-    return Console_pVMBridge;
-}
-}   // namespace f4m_14125bfb0
 
 // @f4 0x14125d700
 // `anonymous namespace'::GetNextWord   console.cpp:111
@@ -1070,47 +991,6 @@ unsigned char lambda_8a87c8c0(void* apArg1, void* apArg2)
     return value3;
 }
 }   // namespace f4m_14125f780
-
-// @f4 0x14125f880
-// <lambda_ae3901e2b8407a4348f17c4a56b9d346>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14125f890 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_ae3901e2_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14125f890
-
-// @f4 0x14125f9e0
-// <lambda_f21365fe47fdce42af7d4bf4812ea203>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14125f9f0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_f21365fe_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14125f9f0
-
-// @f4 0x14125fa00
-// <lambda_f21365fe47fdce42af7d4bf4812ea203>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14125fa10 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_f21365fe(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14125fa10
 
 // @f4 0x14125fb70
 // ArrayPartitionRecursive<`anonymous namespace'::ConsoleHotkey,<lambda_18d7ce68704a0c0c67912ab68e3b5c97>,BSTArrayHeapAllocator>   bstarrayalg.inl:49
@@ -2249,83 +2129,6 @@ void QuickSort_4(CountedList* list, void* key) {
 }
 }   // namespace f4m_141260b90
 
-// @f4 0x141261220
-// BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_141261230 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_2: construct the array allocator and base, then return it.
-void* BSTArray_ctor_2(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_141261230
-
-// @f4 0x141261240
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_141261250 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_3: construct the array allocator and base, then return it.
-void* BSTArray_ctor_3(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_141261250
-
-// @f4 0x141261300
-// TMenuFactory<Console,&g_pConsoleNameA>::TMenuFactory<Console,&g_pConsoleNameA>   tmenufactory.h:39
-namespace f4m_141261310 {
-extern unsigned char g_pConsoleNameA_f[];
-extern void* DAT_1458d0898;
-extern unsigned char DAT_145a66dd0[];
-
-void TMenuFactory_CreateMenu();
-void* UI_ctor(void*);
-void UI_RegisterMenu(void*, void*, void (*)(), void*);
-
-void* TMenuFactory_ctor(void* object, void* object2)
-{
-    if (DAT_1458d0898 == 0) {
-        DAT_1458d0898 = UI_ctor(DAT_145a66dd0);
-    }
-    UI_RegisterMenu(DAT_1458d0898, g_pConsoleNameA_f, TMenuFactory_CreateMenu, object2);
-    return object;
-}
-}   // namespace f4m_141261310
-
-// @f4 0x141261360
-// ConsoleCommand::ConsoleCommand   console.cpp:671
-namespace f4m_141261370 {
-void TESForm_SetTemporary(char*);
-void Script_ctor(char*);
-extern char* Console_pScopeQuest;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ConsoleCommand_ctor(char* p0)
-{
-    Script_ctor(p0);
-    Script_ctor((p0 + 0x80));
-    TESForm_SetTemporary(p0);
-    TESForm_SetTemporary((p0 + 0x80));
-    char* v5 = Console_pScopeQuest;
-    *reinterpret_cast<char**>((p0 + 0x58)) = v5;
-    char* v6 = Console_pScopeQuest;
-    *reinterpret_cast<char**>((p0 + 0xD8)) = v6;
-    return p0;
-}
-}   // namespace f4m_141261370
-
 // @f4 0x141261550
 // `anonymous namespace'::ConsoleMacro::ConsoleMacro   console.cpp:134
 namespace f4m_141261560 {
@@ -2383,136 +2186,6 @@ TextCommand* TextCommand::ConsoleMacro_ctor(const char* nameText, const char* fo
     return this;
 }
 }   // namespace f4m_141261560
-
-// @f4 0x141261700
-// BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141261710 {
-void ConsoleHotkey_dtor(uint64_t);
-void BSTArrayHeapAllocator_Deallocate(uint64_t);
-void BSTArrayBase_dtor(uint64_t);
-void BSTArrayHeapAllocator_dtor(uint64_t);
-
-void BSTArray_dtor_2(int64_t *argument1)
-
-{
-  int64_t value1;
-  uint64_t value2;
-  
-  value1 = *argument1;
-  if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
-      do {
-        ConsoleHotkey_dtor((uint64_t)(value1));
-        value1 = value1 + 0x30;
-        value2 = value2 - 1;
-      } while (value2 != 0);
-    }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
-  }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141261710
-
-// @f4 0x141261770
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141261780 {
-void ConsoleMacro_dtor(uint64_t);
-void BSTArrayHeapAllocator_Deallocate(uint64_t);
-void BSTArrayBase_dtor(uint64_t);
-void BSTArrayHeapAllocator_dtor(uint64_t);
-
-void BSTArray_dtor_3(int64_t *argument1)
-
-{
-  int64_t value1;
-  uint64_t value2;
-  
-  value1 = *argument1;
-  if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
-      do {
-        ConsoleMacro_dtor((uint64_t)(value1));
-        value1 = value1 + 0x30;
-        value2 = value2 - 1;
-      } while (value2 != 0);
-    }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
-  }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141261780
-
-// @f4 0x141261850
-// `anonymous namespace'::ConsoleHotkey::~ConsoleHotkey
-namespace f4m_141261860 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ConsoleHotkey_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    if (value1 != 0) {
-        int value2 = DAT_1438cce00;
-        if (value2 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(value1, false);
-        *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
-    }
-    char* value5 = *reinterpret_cast<char**>(arg0);
-    if (value5 != 0) {
-        int value6 = DAT_1438cce00;
-        if (value6 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(value5, false);
-        *reinterpret_cast<char**>(arg0) = 0;
-    }
-}
-}   // namespace f4m_141261860
-
-// @f4 0x141261920
-// `anonymous namespace'::ConsoleMacro::~ConsoleMacro
-namespace f4m_141261930 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ConsoleMacro_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    if (value1 != 0) {
-        int value2 = DAT_1438cce00;
-        if (value2 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(value1, false);
-        *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
-    }
-    char* value5 = *reinterpret_cast<char**>(arg0);
-    if (value5 != 0) {
-        int value6 = DAT_1438cce00;
-        if (value6 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(value5, false);
-        *reinterpret_cast<char**>(arg0) = 0;
-    }
-}
-}   // namespace f4m_141261930
 
 // @f4 0x1412619d0
 // `anonymous namespace'::ConsoleHotkey::operator=
@@ -2626,30 +2299,6 @@ void* Rumble_AutoRumblePause_scalar_deleting_destructor(void* apArg1, int apArg2
 }
 }   // namespace f4m_141261b90
 
-// @f4 0x141261ca0
-// `anonymous namespace'::ConsoleHotkey::`scalar deleting destructor'
-namespace f4m_141261cb0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void ConsoleHotkey_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* ConsoleHotkey_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ConsoleHotkey_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141261cb0
-
 // @f4 0x141261d00
 // `anonymous namespace'::ConsoleHotkeyManager::`scalar deleting destructor'
 namespace f4m_141261d10 {
@@ -2722,30 +2371,6 @@ ConsoleLogPrinter* ConsoleLogPrinter::ConsoleLogPrinter_scalar_deleting_destruct
     return this;
 }
 }   // namespace f4m_141261d70
-
-// @f4 0x141261db0
-// `anonymous namespace'::ConsoleMacro::`scalar deleting destructor'
-namespace f4m_141261dc0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void ConsoleMacro_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* ConsoleMacro_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ConsoleMacro_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141261dc0
 
 // @f4 0x141261e10
 // IStringForwarder::`scalar deleting destructor'
@@ -2851,194 +2476,6 @@ uint32_t ConsoleMacroArray::Add()
 }
 }   // namespace f4m_141261fa0
 
-// @f4 0x141262030
-// BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141262040 {
-struct Anonymous_namespace_ConsoleHotkey;  // `anonymous_namespace'::ConsoleHotkey
-
-// BSTArray<`anonymous_namespace'::ConsoleHotkey, BSTArrayHeapAllocator>
-struct Anonymous_namespace_ConsoleHotkeyArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_ConsoleHotkeyArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(`anonymous_namespace'::ConsoleHotkey) */);
-}
-}   // namespace f4m_141262040
-
-// @f4 0x141262070
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141262080 {
-struct Anonymous_namespace_ConsoleMacro;  // `anonymous_namespace'::ConsoleMacro
-
-// BSTArray<`anonymous_namespace'::ConsoleMacro, BSTArrayHeapAllocator>
-struct Anonymous_namespace_ConsoleMacroArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_ConsoleMacroArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(`anonymous_namespace'::ConsoleMacro) */);
-}
-}   // namespace f4m_141262080
-
-// @f4 0x141262130
-// BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141262140 {
-// `anonymous_namespace'::ConsoleHotkey (48 bytes)
-struct Anonymous_namespace_ConsoleHotkey {
-    // `anonymous_namespace'::ConsoleHotkey::~ConsoleHotkey  // src: modding community (Buffout 4 PDB)
-    void ConsoleHotkey_dtor();
-
-    uint8_t bytes[48];
-};
-
-// BSTArray<`anonymous_namespace'::ConsoleHotkey, BSTArrayHeapAllocator>
-struct Anonymous_namespace_ConsoleHotkeyArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array: destroys every item; frees the block too when freeMemory is set.
-void Anonymous_namespace_ConsoleHotkeyArray::Clear(bool freeMemory)
-{
-    if (data) {
-        Anonymous_namespace_ConsoleHotkey* items = static_cast<Anonymous_namespace_ConsoleHotkey*>(data);
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; i++) {
-            items[i].ConsoleHotkey_dtor();
-        }
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141262140
-
-// @f4 0x1412621a0
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1412621b0 {
-// `anonymous_namespace'::ConsoleMacro (48 bytes)
-struct Anonymous_namespace_ConsoleMacro {
-    // `anonymous_namespace'::ConsoleMacro::~ConsoleMacro  // src: modding community (Buffout 4 PDB)
-    void ConsoleMacro_dtor();
-
-    uint8_t bytes[48];
-};
-
-// BSTArray<`anonymous_namespace'::ConsoleMacro, BSTArrayHeapAllocator>
-struct Anonymous_namespace_ConsoleMacroArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array: destroys every item; frees the block too when freeMemory is set.
-void Anonymous_namespace_ConsoleMacroArray::Clear(bool freeMemory)
-{
-    if (data) {
-        Anonymous_namespace_ConsoleMacro* items = static_cast<Anonymous_namespace_ConsoleMacro*>(data);
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; i++) {
-            items[i].ConsoleMacro_dtor();
-        }
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1412621b0
-
-// @f4 0x141262460
-// BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141262470 {
-// The same machine code as BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::DestructItems(uint,uint) (0x140790860); the declarations below are named after that copy's types.
-
-// BSPathingLocation (48 bytes)
-struct BSPathingLocation {
-    // BSPathingLocation::~BSPathingLocation  // src: modding community (Buffout 4 PDB)
-    void ConsoleHotkey_dtor();
-
-    uint8_t bytes[48];
-};
-
-// BSTArray<BSPathingLocation, BSTArrayHeapAllocator>
-struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_DestructItems_2(uint32_t start, uint32_t count);  // BSTArray::DestructItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Runs the destructor of count items from start (the block stays).
-void BSPathingLocationArray::BSTArray_DestructItems_2(uint32_t start, uint32_t count)
-{
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
-        item->ConsoleHotkey_dtor();
-        ++item;
-    }
-}
-}   // namespace f4m_141262470
-
-// @f4 0x1412624a0
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1412624b0 {
-// The same machine code as BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::DestructItems(uint,uint) (0x140790860); the declarations below are named after that copy's types.
-
-// BSPathingLocation (48 bytes)
-struct BSPathingLocation {
-    // BSPathingLocation::~BSPathingLocation  // src: modding community (Buffout 4 PDB)
-    void ConsoleMacro_dtor();
-
-    uint8_t bytes[48];
-};
-
-// BSTArray<BSPathingLocation, BSTArrayHeapAllocator>
-struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_DestructItems_3(uint32_t start, uint32_t count);  // BSTArray::DestructItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Runs the destructor of count items from start (the block stays).
-void BSPathingLocationArray::BSTArray_DestructItems_3(uint32_t start, uint32_t count)
-{
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
-        item->ConsoleMacro_dtor();
-        ++item;
-    }
-}
-}   // namespace f4m_1412624b0
-
-// @f4 0x141262500
-// `anonymous namespace'::ConsoleLogPrinter::Forward   console.cpp:80
-namespace f4m_141262510 {
-extern void* DAT_1458e0ae0;
-void ConsoleLog_PrintLine(void*, const char*, void*);
-
-void ConsoleLogPrinter_Forward(void* apArg1, void* apArg2)
-{
-    ConsoleLog_PrintLine(DAT_1458e0ae0, "> %s", apArg2);
-}
-}   // namespace f4m_141262510
-
-// @f4 0x141262520
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::GetAt   bstarray.inl:481
-namespace f4m_141262530 {
-struct Item
-{
-    uint8_t unknown000[0x30];
-};
-
-Item* BSTArray_GetAt(Item** items, uint32_t index)
-{
-    return &(*items)[index];
-}
-}   // namespace f4m_141262530
-
 // @f4 0x141262590
 // BSTSingletonSDM<`anonymous namespace'::ConsoleHotkeyManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_1412625a0 {
@@ -3076,40 +2513,6 @@ void BSTSingletonSDMBase_InitSDM()
     }
 }
 }   // namespace f4m_1412625e0
-
-// @f4 0x141262700
-// BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_141262710 {
-struct Anonymous_namespace_ConsoleHotkey;  // `anonymous_namespace'::ConsoleHotkey
-
-// BSTArray<`anonymous_namespace'::ConsoleHotkey, BSTArrayHeapAllocator>
-struct Anonymous_namespace_ConsoleHotkeyArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_ConsoleHotkeyArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 48  /* sizeof(`anonymous_namespace'::ConsoleHotkey) */);
-}
-}   // namespace f4m_141262710
-
-// @f4 0x141262730
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_141262740 {
-struct Anonymous_namespace_ConsoleMacro;  // `anonymous_namespace'::ConsoleMacro
-
-// BSTArray<`anonymous_namespace'::ConsoleMacro, BSTArrayHeapAllocator>
-struct Anonymous_namespace_ConsoleMacroArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_ConsoleMacroArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 48  /* sizeof(`anonymous_namespace'::ConsoleMacro) */);
-}
-}   // namespace f4m_141262740
 
 // @f4 0x141262a30
 // UserEvents::QPickNext   usereventdefines.h:150
@@ -3152,181 +2555,6 @@ void* UserEvents_QPickPrevious()
     return DAT_145adb500;
 }
 }   // namespace f4m_141262aa0
-
-// @f4 0x141262b30
-// BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_141262b40 {
-// BSTArray_Remove: removes a run of 0x30-byte records from an array, keeping the order. When the run is as long as the
-// array, every record is destroyed (ConsoleHotkey_dtor) and the size becomes 0; otherwise the run's records are destroyed,
-// the records after the run move down over it and the size drops by the run's length. The array uses include/
-// BSTArray.h; the record is a private stand-in.
-
-struct Record
-{
-    void ConsoleHotkey_dtor();   // destroys the record
-
-    uint8_t unknown000[0x30];
-};
-
-struct RecordArray
-{
-    void BSTArray_Remove(uint32_t index, uint32_t count);
-
-    Record* data() { return static_cast<Record*>(allocator.data); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void RecordArray::BSTArray_Remove(uint32_t index, uint32_t count)
-{
-    uint32_t size = base.size;
-    if (count == size)
-    {
-        Record* records = data();
-        if (records)
-        {
-            for (uint32_t i = 0; i < size; ++i)
-                records[i].ConsoleHotkey_dtor();
-            base.size = 0;
-        }
-    }
-    else
-    {
-        Record* records = data() + index;
-        for (uint32_t i = 0; i < count; ++i)
-            records[i].ConsoleHotkey_dtor();
-        base.MoveItems(allocator.data, index, index + count, base.size - index - count, sizeof(Record));
-        base.size -= count;
-    }
-}
-}   // namespace f4m_141262b40
-
-// @f4 0x141262bf0
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_141262c00 {
-struct ArrayRecord {
-    uint64_t state[6];
-};
-void ConsoleMacro_dtor(ArrayRecord*);
-void BSTArrayBase_MoveItems(uint32_t* count, ArrayRecord* entries, uint32_t destination,
-                   uint32_t source, uint32_t moveCount, uint32_t stride);
-
-struct RecordArray {
-    ArrayRecord* records;
-    uint32_t capacity;
-    uint32_t allocation;
-    uint32_t count;
-
-    static void Destroy(ArrayRecord* first, uint32_t length)
-    {
-        if (length) {
-            size_t remaining = length;
-            do {
-                ConsoleMacro_dtor(first++);
-            } while (--remaining);
-        }
-    }
-
-    void Clear()
-    {
-        if (records) {
-            Destroy(records, count);
-            count = 0;
-        }
-    }
-
-    void BSTArray_Remove_2(uint32_t index, uint32_t length);
-};
-
-void RecordArray::BSTArray_Remove_2(uint32_t index, uint32_t length)
-{
-    if (length == count) {
-        Clear();
-    } else {
-        Destroy(records + index, length);
-        BSTArrayBase_MoveItems(&count, records, index, index + length, count - index - length,
-                      sizeof(ArrayRecord));
-        count -= length;
-    }
-}
-}   // namespace f4m_141262c00
-
-// @f4 0x141262cc0
-// BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::Swap   bstarray.inl:1300
-namespace f4m_141262cd0 {
-struct Entry
-{
-    uint8_t unknown000[0x30];
-};
-
-struct Container
-{
-    Entry* entries;
-};
-
-void BSTArrayInternal_SwapElements(Entry* first, Entry* second, uint8_t* result, uint32_t size);
-
-void BSTArray_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
-{
-    uint8_t result[0x30];
-    Entry* entries = object->entries;
-    Entry* secondEntry = &entries[secondIndex];
-    BSTArrayInternal_SwapElements(&entries[firstIndex], secondEntry, result, 0x30);
-}
-}   // namespace f4m_141262cd0
-
-// @f4 0x141262d00
-// BSTArray<`anonymous namespace'::ConsoleMacro,BSTArrayHeapAllocator>::Swap   bstarray.inl:1300
-namespace f4m_141262d10 {
-struct Entry
-{
-    uint8_t unknown000[0x30];
-};
-
-struct Container
-{
-    Entry* entries;
-};
-
-void BSTArrayInternal_SwapElements(Entry* first, Entry* second, uint8_t* result, uint32_t size);
-
-void BSTArray_Swap_2(Container* object, uint32_t firstIndex, uint32_t secondIndex)
-{
-    uint8_t result[0x30];
-    Entry* entries = object->entries;
-    Entry* secondEntry = &entries[secondIndex];
-    BSTArrayInternal_SwapElements(&entries[firstIndex], secondEntry, result, 0x30);
-}
-}   // namespace f4m_141262d10
-
-// @f4 0x141262d40
-// BSTArrayInternal::SwapItems<`anonymous namespace'::ConsoleHotkey,48>::Swap   bstarray.inl:1231
-namespace f4m_141262d50 {
-void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, uint32_t itemSize);  // swaps two items through the temporary
-
-// src: reasoned name (one instance of a BSTArray template). Swaps two 0x30-byte items, using a temporary on the
-// stack.
-void BSTArrayInternal_SwapItems_Swap(void* first, void* second)
-{
-    char temporary[0x30];
-    BSTArrayInternal_SwapElements(first, second, temporary, 0x30);
-}
-}   // namespace f4m_141262d50
-
-// @f4 0x141262d60
-// BSTArrayInternal::SwapItems<`anonymous namespace'::ConsoleMacro,48>::Swap   bstarray.inl:1231
-namespace f4m_141262d70 {
-void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, uint32_t itemSize);  // swaps two items through the temporary
-
-// src: reasoned name (one instance of a BSTArray template). Swaps two 0x30-byte items, using a temporary on the
-// stack.
-void BSTArrayInternal_SwapItems_Swap_2(void* first, void* second)
-{
-    char temporary[0x30];
-    BSTArrayInternal_SwapElements(first, second, temporary, 0x30);
-}
-}   // namespace f4m_141262d70
 
 // @f4 0x142ac6f60
 // `dynamic initializer for 'Console::ConsolePickRefs''   console.cpp:681
@@ -3425,67 +2653,6 @@ void init_ConsoleMacroArray()
 }
 }   // namespace f4m_142ac7110
 
-// @f4 0x142ac71e0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ac71f0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac71f0
-
-// @f4 0x142ac7200
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ac7210 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac7210
-
-// @f4 0x142ac7220
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ac7230 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac7230
-
-// @f4 0x142ac7240
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ac7250 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac7250
-
-// @f4 0x142ac7260
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ac7270 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac7270
-
 // @f4 0x142ac7280
 // `dynamic initializer for 'g_ConsoleFactory''   console.cpp:679
 namespace f4m_142ac7290 {
@@ -3505,38 +2672,6 @@ uint64_t init_g_ConsoleFactory()
     return UI_RegisterMenu(DAT_1458d0898, "Console", (void*)&TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142ac7290
-
-// @f4 0x142ac7620
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ac7630 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adb4e4;
-extern float DAT_145adb4e8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adb4e4 = fBS2HkScaleSC_f;
-	DAT_145adb4e8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ac7630
-
-// @f4 0x142ac7650
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ac7660 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adb4d4;
-extern float DAT_145adb4d8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adb4d4 = fHk2BSScaleSC;
-	DAT_145adb4d8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac7660
 
 // @f4 0x142bf0940
 // `dynamic atexit destructor for 'Console::ConsolePickRefs''

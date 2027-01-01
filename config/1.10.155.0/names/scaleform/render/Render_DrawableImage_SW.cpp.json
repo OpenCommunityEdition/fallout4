@@ -30,8 +30,6 @@
 "?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1423fcd00@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 },
 "4": {
-"?DAT_142c48d60@f4m_1423fb960@@3MB": "__real@3f800000",
-"?DAT_142c4b1a0@f4m_1423fb960@@3MB": "__real@3f000000",
 "?ExecuteSW@DICommand_Compare@Render@Scaleform@f4m_1423fbff0@@UEBAXAEAUDICommandContext@234@AEAVImageData@234@PEAPEAV6234@@Z": "?ExecuteSW@DICommand_Compare@Render@Scaleform@@UEBAXAEAUDICommandContext@23@AEAVImageData@23@PEAPEAV523@@Z",
 "?ExecuteSW@DICommand_FillRect@Render@Scaleform@f4m_1423fcbb0@@UEBAXAEAUDICommandContext@234@AEAVImageData@234@PEAPEAV6234@@Z": "?ExecuteSW@DICommand_FillRect@Render@Scaleform@@UEBAXAEAUDICommandContext@23@AEAVImageData@23@PEAPEAV523@@Z",
 "?ExecuteSW@DICommand_GetColorBoundsRect@Render@Scaleform@f4m_1423fd110@@UEBAXAEAUDICommandContext@234@AEAVImageData@234@PEAPEAV6234@@Z": "?ExecuteSW@DICommand_GetColorBoundsRect@Render@Scaleform@@UEBAXAEAUDICommandContext@23@AEAVImageData@23@PEAPEAV523@@Z",
@@ -41,14 +39,12 @@
 "?GetPlane@ImageData@Render@Scaleform@f4m_1423fbff0@@QEBAXIPEAUImagePlane@234@@Z": "?GetPlane@ImageData@Render@Scaleform@@QEBAXIPEAUImagePlane@23@@Z",
 "?Init@Holder@f4m_1423fec40@@QEAAXPEAUProviderRequest@2@PEAX@Z": "?ExecuteSW@DICommand_SetPixel32@Render@Scaleform@@UEBAXAEAUDICommandContext@23@AEAVImageData@23@PEAPEAV523@@Z",
 "?InitIdentityMatrix142b365b0@f4m_142b365b0@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
-"?Interpolate@CosineInterpolator@f4m_1423fb960@@QEBAMMMM@Z": "?CosInterpolate@PerlinGenerator@Render@Scaleform@@AEAAMMMM@Z",
 "?InterpolatedNoise@PerlinGenerator@Render@Scaleform@f4m_1423fe250@@QEAAMMM@Z": "?InterpolatedNoise@PerlinGenerator@Render@Scaleform@@QEAAMMM@Z",
 "?InterpolatedNoise@PerlinGenerator@Render@Scaleform@f4m_1423ff1b0@@QEAAMMM@Z": "?InterpolatedNoise@PerlinGenerator@Render@Scaleform@@QEAAMMM@Z",
 "?Render_DICommand_Clear_ExecuteSW@Self_1423fb9e0@f4m_1423fb9e0@@QEAAXPEAUHolder_1423fb9e0@2@PEAUGrid_1423fb9e0@2@@Z": "?ExecuteSW@DICommand_Clear@Render@Scaleform@@UEBAXAEAUDICommandContext@23@AEAVImageData@23@PEAPEAV523@@Z",
 "?Render_DICommand_GetPixel32_ExecuteSW@f4m_1423fd2a0@@YAXPEAUDrawOperation@1@AEBUDrawRequest@1@PEBX@Z": "?ExecuteSW@DICommand_GetPixel32@Render@Scaleform@@UEBAXAEAUDICommandContext@23@AEAVImageData@23@PEAPEAV523@@Z",
 "?Render_DICommand_GetPixels_ExecuteSW@f4m_1423fd340@@YAXPEAUObject5@1@PEAUObject@1@PEAX@Z": "?ExecuteSW@DICommand_GetPixels@Render@Scaleform@@UEBAXAEAUDICommandContext@23@AEAVImageData@23@PEAPEAV523@@Z",
 "?Render_DICommand_SetPixels_ExecuteSW@f4m_1423fed00@@YAXPEAURegionFill@1@PEAUImageHolder@1@PEAX@Z": "?ExecuteSW@DICommand_SetPixels@Render@Scaleform@@UEBAXAEAUDICommandContext@23@AEAVImageData@23@PEAPEAV523@@Z",
-"?Render_ImageSwizzlerContext_GetPixelInScanline@f4m_1423ff160@@YA_KPEAUObject@1@_KI@Z": "?GetPixelInScanline@ImageSwizzlerContext@Render@Scaleform@@QEAA?AVColor@23@I@Z",
 "?Render_LFSR_FeedbackPoly@f4m_1423fe630@@3QBIB": "?FeedbackPoly@LFSR@Render@Scaleform@@0QBIB",
 "?Render_Matrix3x4_Identity@f4m_142b365b0@@3UMatrix3x4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Render_PerlinGenerator_NoisePrimeFactors@Render@Scaleform@f4m_1423fe250@@3QBUNoisePrimeSet@123@B": "?NoisePrimeFactors@PerlinGenerator@Render@Scaleform@@0QBUNoisePrimeSet@123@B",

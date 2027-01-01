@@ -4,72 +4,6 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 
-// @f4 0x1428d9500
-// BSShadowFrustumLight::~BSShadowFrustumLight   bsshadowfrustumlight.cpp:62
-namespace f4m_1428d9510 {
-uint64_t BSShadowLight_dtor(uint64_t);
-class DispatchInterface1428d9510_52 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual void ReservedSlot15() = 0;
-    virtual void ReservedSlot16() = 0;
-    virtual void ReservedSlot17() = 0;
-    virtual void ReservedSlot18() = 0;
-    virtual void ReservedSlot19() = 0;
-    virtual void ReservedSlot20() = 0;
-    virtual void ReservedSlot21() = 0;
-    virtual void ReservedSlot22() = 0;
-    virtual void ReservedSlot23() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-class DispatchInterface1428d9510_34 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-extern unsigned char DAT_14309e548[];
-
-uint64_t BSShadowFrustumLight_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_14309e548);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0x40);
-    if (!(value261 == 0)) {
-        *reinterpret_cast<uint64_t*>(value191 + 0x40) = 0;
-        const uint32_t atomicValue431 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue431 != 0)) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value261);
-            reinterpret_cast<DispatchInterface1428d9510_34*>(value261)->Invoke();
-        }
-    }
-    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
-    const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
-    if (!(value621 == 0)) {
-        const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value621);
-        reinterpret_cast<DispatchInterface1428d9510_52*>(value621)->Invoke(1);
-    }
-    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
-    *reinterpret_cast<uint64_t*>(value881 + 0xe0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x140) = 0;
-    return BSShadowLight_dtor(arg1);
-}
-}   // namespace f4m_1428d9510
-
 // @f4 0x1428d9590
 // BSShadowFrustumLight::Accumulate   bsshadowfrustumlight.cpp:276
 namespace f4m_1428d95a0 {
@@ -297,24 +231,6 @@ void AccumulateShadowGeometry(BSShadowFrustumLight* light, void* argument)
 }
 }   // namespace f4m_1428d95a0
 
-// @f4 0x1428d9640
-// BSShadowFrustumLight::Render   bsshadowfrustumlight.cpp:301
-namespace f4m_1428d9650 {
-uint64_t BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(uint64_t);
-uint64_t BSShadowLight_RenderShadowMap(uint64_t, uint64_t);
-
-extern unsigned char BSGraphics_gRenderTargetManager[];
-
-uint64_t BSShadowFrustumLight_Render(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
-    const uint64_t callResult1 = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(reinterpret_cast<uintptr_t>(BSGraphics_gRenderTargetManager));
-    *reinterpret_cast<uint32_t*>(value1 + 0x50) = static_cast<uint32_t>(callResult1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
-    return BSShadowLight_RenderShadowMap(arg1, value4);
-}
-}   // namespace f4m_1428d9650
-
 // @f4 0x1428d9690
 // BSShadowFrustumLight::SetLight   bsshadowfrustumlight.cpp:324
 namespace f4m_1428d96a0 {
@@ -521,47 +437,6 @@ bool lambda_3c24d8d7_op_call(Target_1428da500*** holder, Item_1428da500* item)
     return true;
 }
 }   // namespace f4m_1428da500
-
-// @f4 0x1428da530
-// <lambda_95253e3456f7c2e2fa13d5c038a87b24>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428da540 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_95253e34_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1428da540
-
-// @f4 0x1428da5c0
-// <lambda_0b2c2920b95352da66fd1631a808410f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428da5d0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_0b2c2920_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428da5d0
-
-// @f4 0x1428da5e0
-// <lambda_0b2c2920b95352da66fd1631a808410f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428da5f0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_0b2c2920(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428da5f0
 
 // @f4 0x1428da610
 // BSFadeNode::ForEachGeomArrayItem<<lambda_3c24d8d76bf66b3fad4dba04ccbbde84> >   bsfadenode.h:327

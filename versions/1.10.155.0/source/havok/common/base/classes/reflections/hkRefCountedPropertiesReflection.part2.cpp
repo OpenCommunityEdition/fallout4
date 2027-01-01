@@ -5,28 +5,6 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1417b9d80
-// hkRefCountedProperties::staticClass   hkrefcountedpropertiesreflection.cpp:128
-namespace f4m_1417b9d90 {
-extern unsigned char hkRefCountedPropertiesClass_f[];
-
-void* hkRefCountedProperties_staticClass()
-{
-    return hkRefCountedPropertiesClass_f;
-}
-}   // namespace f4m_1417b9d90
-
-// @f4 0x1417b9d90
-// hkRefCountedProperties::Entry::staticClass   hkrefcountedpropertiesreflection.cpp:76
-namespace f4m_1417b9da0 {
-extern unsigned char hkRefCountedPropertiesEntryClass_f[];
-
-void* hkRefCountedProperties_Entry_staticClass()
-{
-    return hkRefCountedPropertiesEntryClass_f;
-}
-}   // namespace f4m_1417b9da0
-
 // @f4 0x1417b9da0
 // finishLoadedObjecthkRefCountedPropertiesEntry   hkrefcountedpropertiesreflection.cpp:83
 namespace f4m_1417b9db0 {

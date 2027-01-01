@@ -3,5 +3,9 @@
 class __declspec(dllexport) HeapBlock;
 class __declspec(dllexport) HeapBlockFreeHead;
 
+#include "bscore/bscoreutils.h"
 #include "bscore/heapblocks.h"
+#include "bscore/heapblocks.local.h"
 
+template void BSSwap<HeapBlockFreeHead *>(HeapBlockFreeHead *&, HeapBlockFreeHead *&);
+template HeapBlockFreeHead *&& std::move<HeapBlockFreeHead *&>(HeapBlockFreeHead *&);

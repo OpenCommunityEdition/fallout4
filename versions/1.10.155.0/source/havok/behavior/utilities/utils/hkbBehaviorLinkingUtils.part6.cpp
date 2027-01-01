@@ -75,63 +75,6 @@ void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors(Owner* self, Item* item, 
 }
 }   // namespace f4m_1418b1cc0
 
-// @f4 0x1418b1da0
-// hkbBehaviorLinkingUtils::linkCharacterAndBehaviors   hkbbehaviorlinkingutils.cpp:39
-namespace f4m_1418b1db0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x80];
-	unsigned __int64 u80;
-};
-
-void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_2(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	hkbBehaviorLinkingUtils_linkCharacterAndBehaviors(apThis, apThis->u80, auiArg1, auiArg2, auiArg3, auiArg4);
-}
-}   // namespace f4m_1418b1db0
-
-// @f4 0x1418b1dd0
-// hkbBehaviorLinkingUtils::unlinkCharacterAndBehaviors   hkbbehaviorlinkingutils.cpp:84
-namespace f4m_1418b1de0 {
-// src: reasoned layout: a flag at +0x1ab
-struct Item_1418b1de0 {
-    char unk000[0x1ab];
-    bool active;  // 1ab
-};
-
-void hkbBehaviorLinkingUtils_unlinkBehavior(Item_1418b1de0* item);
-
-// src: reasoned; hkbBehaviorLinkingUtils_unlinkBehavior on the item when it is set and active. Name unknown.
-void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(void* unused, Item_1418b1de0* item)
-{
-    if (item && item->active) {
-        hkbBehaviorLinkingUtils_unlinkBehavior(item);
-    }
-}
-}   // namespace f4m_1418b1de0
-
-// @f4 0x1418b1df0
-// hkbBehaviorLinkingUtils::unlinkCharacterAndBehaviors   hkbbehaviorlinkingutils.cpp:79
-namespace f4m_1418b1e00 {
-// src: reasoned layout: an item pointer at +0x80
-struct Owner_1418b1e00 {
-    char unk00[0x80];
-    void* item;  // 80
-};
-
-void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(void* unused, void* item);
-
-// src: reasoned; hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors on the owner and its +0x80 item. Name unknown.
-void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_2(Owner_1418b1e00* owner)
-{
-    hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(owner, owner->item);
-}
-}   // namespace f4m_1418b1e00
-
 // @f4 0x1418b2440
 // hkbBehaviorLinkingUtils::linkBehaviorVariables   hkbbehaviorlinkingutils.cpp:498
 namespace f4m_1418b2450 {

@@ -173,39 +173,6 @@ void BGSRelationship_dtor(BGSRelationship* relationship)
 }
 }   // namespace f4m_140588250
 
-// @f4 0x140588370
-// BGSRelationship::InitializeData   bgsrelationship.cpp:142
-namespace f4m_140588380 {
-// Sets a relationship form's data to its defaults: no NPCs, no association type, packed data 3.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-class TESNPC;
-class BGSAssociationType;
-
-// src: RTTI (BGSRelationship)
-class BGSRelationship
-{
-public:
-    void BGSRelationship_InitializeData();
-
-    unsigned char unknown000[0x20];
-    TESNPC* npc1;
-    TESNPC* npc2;
-    BGSAssociationType* assocType;
-    uint32_t packedData;
-};
-
-void BGSRelationship::BGSRelationship_InitializeData()
-{
-    npc1 = 0;
-    npc2 = 0;
-    assocType = 0;
-    packedData = 3;
-}
-}   // namespace f4m_140588380
-
 // @f4 0x140588390
 // BGSRelationship::Load   bgsrelationship.cpp:193
 namespace f4m_1405883a0 {
@@ -605,145 +572,6 @@ unsigned int BGSRelationship_GetRelationshipLevel(const Record_1405887b0* record
 }
 }   // namespace f4m_1405887b0
 
-// @f4 0x1405887b0
-// BGSRelationship::SetRelationshipLevel   bgsrelationship.cpp:359
-namespace f4m_1405887c0 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
-	char pad08[0x30];
-	unsigned int u38;
-};
-
-
-
-void BGSRelationship_SetRelationshipLevel(Object* apThis, unsigned int auiArg1)
-{
-	apThis->u38 = apThis->u38 & 0x80000000;
-	apThis->u38 = apThis->u38 | (unsigned int)auiArg1;
-	apThis->V13(2);
-}
-}   // namespace f4m_1405887c0
-
-// @f4 0x1405887d0
-// BGSRelationship::GetSecret   bgsrelationship.cpp:373
-namespace f4m_1405887e0 {
-struct Record_1405887e0
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-};
-unsigned int BGSRelationship_GetSecret(const Record_1405887e0* record)
-{
-    return record->unk38 >> 0x1fu;
-}
-}   // namespace f4m_1405887e0
-
-// @f4 0x1405887e0
-// BGSRelationship::SetSecret   bgsrelationship.cpp:380
-namespace f4m_1405887f0 {
-struct FUN_1405887f0_Obj {
-    void* vtable;
-    uint8_t unk08[0x30];
-    uint32_t flags;
-};
-
-extern "C" void BGSRelationship_SetSecret(FUN_1405887f0_Obj* self, uint8_t dl)
-{
-    if (dl != 0)
-    {
-        self->flags |= 0x80000000U;
-    }
-    else
-    {
-        self->flags &= 0x7FFFFFFFU;
-    }
-
-    void* vtable = self->vtable;
-    typedef void (*VFunc)(void*, uint32_t);
-    VFunc fn = *reinterpret_cast<VFunc*>(reinterpret_cast<uint8_t*>(vtable) + 0x68);
-    fn(self, 2);
-}
-}   // namespace f4m_1405887f0
-
-// @f4 0x140588810
-// BGSRelationship::GetParentAssociationLabel   bgsrelationship.cpp:394
-namespace f4m_140588820 {
-uint64_t TESActorBase_GetSex(uint64_t);
-uint64_t BGSAssociationType_GetAssociationLabel(uint64_t, uint32_t, uint32_t);
-
-uint64_t BGSRelationship_GetParentAssociationLabel(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-        if (!(value2 == 0)) {
-            const uint64_t callResult1 = TESActorBase_GetSex(value1);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-            return BGSAssociationType_GetAssociationLabel(value4, 0, static_cast<uint32_t>(callResult1));
-        }
-        return static_cast<uint64_t>(0);
-    }
-    return static_cast<uint64_t>(0);
-}
-}   // namespace f4m_140588820
-
-// @f4 0x140588850
-// BGSRelationship::GetChildAssociationLabel   bgsrelationship.cpp:406
-namespace f4m_140588860 {
-extern "C" int TESActorBase_GetSex(void* self);
-extern "C" int BGSAssociationType_GetAssociationLabel(void* self, int a, int b);
-
-struct FUN_140588860_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-    void* unk30;
-};
-
-extern "C" int BGSRelationship_GetChildAssociationLabel(FUN_140588860_Struct* self)
-{
-    if (self->unk28 == nullptr || self->unk30 == nullptr) {
-        return 0;
-    }
-    int sex = TESActorBase_GetSex(self->unk28);
-    return BGSAssociationType_GetAssociationLabel(self->unk30, 1, sex);
-}
-}   // namespace f4m_140588860
-
 // @f4 0x1405888a0
 // BGSRelationship::GetFamilyRelationship   bgsrelationship.cpp:418
 namespace f4m_1405888b0 {
@@ -889,50 +717,6 @@ uint32_t BGSRelationship_GetRelationshipFavorPointsValue()
     return fallbackID;
 }
 }   // namespace f4m_140588ca0
-
-// @f4 0x140588d00
-// BGSRelationship::GetRelationshipValue   bgsrelationship.cpp:625
-namespace f4m_140588d10 {
-extern "C" {
-    extern void* RelationshipValue[];
-}
-
-int32_t BGSRelationship_GetRelationshipValue(int32_t index) {
-    void* ptr = RelationshipValue[index];
-    struct Target {
-        uint64_t unk00;
-        uint32_t val;
-    };
-    Target* target = (Target*)ptr;
-    return target->val;
-}
-}   // namespace f4m_140588d10
-
-// @f4 0x140588d20
-// BGSRelationship::GetFavorPointsValue   bgsrelationship.cpp:648
-namespace f4m_140588d30 {
-struct DataEntry
-{
-    uint8_t unk00[0x8];
-    int32_t value;
-};
-
-extern "C" {
-    extern DataEntry* FavorPointsValue[];
-}
-
-extern "C" int32_t BGSRelationship_GetFavorPointsValue(int32_t index)
-{
-    DataEntry* entry = FavorPointsValue[index];
-
-    if (entry != nullptr)
-    {
-        return entry->value;
-    }
-
-    return 0;
-}
-}   // namespace f4m_140588d30
 
 // @f4 0x140588d40
 // BGSRelationship::SaveGame   bgsrelationship.cpp:660
@@ -1169,138 +953,6 @@ void* BGSRelationship_GetRelationship(Object_1405891a0* a, Object_1405891a0* b)
 }
 }   // namespace f4m_1405891a0
 
-// @f4 0x140589290
-// <lambda_255561d021b732b5186f9f8d0a8753ba>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405892a0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_255561d0_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1405892a0
-
-// @f4 0x140589310
-// <lambda_d6f5579a6b794aecf8a19a38cc507410>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140589320 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d6f5579a_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140589320
-
-// @f4 0x1405893a0
-// <lambda_a46d01c507c5949455e678aec706589a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405893b0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_a46d01c5_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1405893b0
-
-// @f4 0x1405893c0
-// <lambda_a46d01c507c5949455e678aec706589a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405893d0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_a46d01c5(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1405893d0
-
-// @f4 0x140589410
-// <lambda_bc5d60b415bd447ec5235e81ef3acf80>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140589420 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_bc5d60b4_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140589420
-
-// @f4 0x140589460
-// <lambda_bc5d60b415bd447ec5235e81ef3acf80>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140589470 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bc5d60b4(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140589470
-
 // @f4 0x140589c70
 // BGSRelationship::`scalar deleting destructor'
 namespace f4m_140589c80 {
@@ -1371,22 +1023,6 @@ Result1* ConcreteFormFactory_Create()
 }
 }   // namespace f4m_140589d50
 
-// @f4 0x140589f80
-// BGSRelationship::GetRelationshipKey   bgsrelationship.h:133
-namespace f4m_140589f90 {
-// Reasoned: a 64-bit key for an unordered pair of ids (larger id in the high half).
-uint64_t BGSRelationship_GetRelationshipKey(uint32_t a, uint32_t b)
-{
-    if (a < b)
-    {
-        uint32_t t = b;
-        b = a;
-        a = t;
-    }
-    return ((uint64_t)a << 32) | b;
-}
-}   // namespace f4m_140589f90
-
 // @f4 0x1429d4970
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429d4980 {
@@ -1419,28 +1055,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429d49b0
 
-// @f4 0x1429d49c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429d49d0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d49d0
-
-// @f4 0x1429d49d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429d49e0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d49e0
-
 // @f4 0x1429d49e0
 // `dynamic initializer for 'BGSRelationship::RelationshipMap''   bgsrelationship.cpp:44
 namespace f4m_1429d49f0 {
@@ -1451,67 +1065,6 @@ void* init_RelationshipMap(void) {
     return atexit_f(&destroy_RelationshipMap);
 }
 }   // namespace f4m_1429d49f0
-
-// @f4 0x1429d4a30
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429d4a40 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429d4a40
-
-// @f4 0x1429d4a40
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429d4a50 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d4a50
-
-// @f4 0x1429d4a60
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d4a70 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d4a70
-
-// @f4 0x1429d4a80
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d4a90 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d4a90
-
-// @f4 0x1429d4aa0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d4ab0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d4ab0
 
 // @f4 0x1429d4ac0
 // `anonymous namespace'::`dynamic initializer for 'sRelationshipFactory''   bgsrelationship.cpp:25
@@ -1529,38 +1082,6 @@ void init_sRelationshipFactory()
 	atexit_f(destroy_sRelationshipFactory);
 }
 }   // namespace f4m_1429d4ad0
-
-// @f4 0x1429d4af0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429d4b00 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459da8a4;
-extern float DAT_1459da8a8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459da8a4 = fBS2HkScaleSC_f;
-	DAT_1459da8a8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429d4b00
-
-// @f4 0x1429d4b20
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429d4b30 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459da894;
-extern float DAT_1459da898;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_1459da894 = fHk2BSScaleSC;
-	DAT_1459da898 = fHk2BSScaleSC;
-}
-}   // namespace f4m_1429d4b30
 
 // @f4 0x142b6dbe0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1591,26 +1112,6 @@ void DestroyNiPtrArray_142b6dbf0() {
     }
 }
 }   // namespace f4m_142b6dbf0
-
-// @f4 0x142b6dc50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6dc60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b6dc60
-
-// @f4 0x142b6dc60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b6dc70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b6dc70
 
 // @f4 0x142b6dc70
 // `dynamic atexit destructor for 'BGSRelationship::RelationshipMap''

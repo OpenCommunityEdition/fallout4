@@ -526,17 +526,6 @@ void BeginFrame()
 }
 }   // namespace f4m_142809910
 
-// @f4 0x142809a80
-// BSPreCulledObjects::EndFrame   bspreculledobjects.cpp:274
-namespace f4m_142809a90 {
-void BSPreCulledObjects_ClearPreCulledData(int);
-
-void BSPreCulledObjects_EndFrame()
-{
-    BSPreCulledObjects_ClearPreCulledData(0);
-}
-}   // namespace f4m_142809a90
-
 // @f4 0x142809a90
 // BSPreCulledObjects::AddPreCulledID   bspreculledobjects.cpp:298
 namespace f4m_142809aa0 {
@@ -640,92 +629,6 @@ void BSPreCulledObjects_ClearPreCulledData(char argument1)
   return;
 }
 }   // namespace f4m_142809b10
-
-// @f4 0x142809c70
-// BSPreCulledObjects::QPreCulledIDs   bspreculledobjects.cpp:309
-namespace f4m_142809c80 {
-extern char BSPreCulledObjects_PreCulledIDA;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSPreCulledObjects_QPreCulledIDs() const;
-};
-
-const void* BGSProcedureRangeExecState::BSPreCulledObjects_QPreCulledIDs() const
-{
-    return &BSPreCulledObjects_PreCulledIDA;
-}
-}   // namespace f4m_142809c80
-
-// @f4 0x142809c80
-// BSPreCulledObjects::QPreCulledObjects   bspreculledobjects.cpp:316
-namespace f4m_142809c90 {
-// A global singleton pointer.
-extern void* BSPreCulledObjects_pPreCulledDynamicObjectsA;
-
-// Returns the singleton stored at BSPreCulledObjects_pPreCulledDynamicObjectsA.
-void* BSPreCulledObjects_QPreCulledObjects()
-{
-    return BSPreCulledObjects_pPreCulledDynamicObjectsA;
-}
-}   // namespace f4m_142809c90
-
-// @f4 0x142809c90
-// BSPreCulledObjects::QPreCulledShadowIDs   bspreculledobjects.cpp:323
-namespace f4m_142809ca0 {
-extern char BSPreCulledObjects_PreCulledShadowIDA;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSPreCulledObjects_QPreCulledShadowIDs() const;
-};
-
-const void* BGSProcedureRangeExecState::BSPreCulledObjects_QPreCulledShadowIDs() const
-{
-    return &BSPreCulledObjects_PreCulledShadowIDA;
-}
-}   // namespace f4m_142809ca0
-
-// @f4 0x142809ca0
-// BSPreCulledObjects::QPreCulledShadowObjects   bspreculledobjects.cpp:330
-namespace f4m_142809cb0 {
-extern void* BSPreCulledObjects_pPreCulledDynamicShadowObjectsA;
-
-void* BSPreCulledObjects_QPreCulledShadowObjects()
-{
-    return BSPreCulledObjects_pPreCulledDynamicShadowObjectsA;
-}
-}   // namespace f4m_142809cb0
-
-// @f4 0x142809cb0
-// BSPreCulledObjects::QPreCulledRainIDs   bspreculledobjects.cpp:337
-namespace f4m_142809cc0 {
-extern char BSPreCulledObjects_PreCulledRainIDA;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSPreCulledObjects_QPreCulledRainIDs() const;
-};
-
-const void* BGSProcedureRangeExecState::BSPreCulledObjects_QPreCulledRainIDs() const
-{
-    return &BSPreCulledObjects_PreCulledRainIDA;
-}
-}   // namespace f4m_142809cc0
-
-// @f4 0x142809cc0
-// BSPreCulledObjects::QPreCulledRainObjects   bspreculledobjects.cpp:344
-namespace f4m_142809cd0 {
-extern void* BSPreCulledObjects_pPreCulledDynamicRainObjectsA;
-
-void* BSPreCulledObjects_QPreCulledRainObjects()
-{
-    return BSPreCulledObjects_pPreCulledDynamicRainObjectsA;
-}
-}   // namespace f4m_142809cd0
 
 // @f4 0x142809cd0
 // BSPreCulledObjects::TrackVisibility   bspreculledobjects.cpp:87
@@ -855,90 +758,6 @@ void BSPreCulledObjects_TrackVisibility(__int64 a0)
     (int)((int)(v1111));
 }
 }   // namespace f4m_142809ce0
-
-// @f4 0x142809e20
-// BSPreCulledObjects::QEnabled   bspreculledobjects.cpp:143
-namespace f4m_142809e30 {
-extern uint8_t DAT_1438c7890;
-extern uint8_t BSPreCulledObjects_bWantEnabled;
-extern uint8_t BSPreCulledObjects_bTempDisabled;
-
-bool BSPreCulledObjects_QEnabled()
-{
-    if (BSPreCulledObjects_bWantEnabled != 0) {
-        if (DAT_1438c7890 != 0) {
-            if (BSPreCulledObjects_bTempDisabled == 0) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-}   // namespace f4m_142809e30
-
-// @f4 0x142809e50
-// BSPreCulledObjects::QWantEnabled   bspreculledobjects.cpp:150
-namespace f4m_142809e60 {
-extern uint8_t BSPreCulledObjects_bWantEnabled;
-
-uint32_t BSPreCulledObjects_QWantEnabled()
-{
-    return BSPreCulledObjects_bWantEnabled;
-}
-}   // namespace f4m_142809e60
-
-// @f4 0x142809e60
-// BSPreCulledObjects::SetWantEnabled   bspreculledobjects.cpp:157
-namespace f4m_142809e70 {
-extern bool BSPreCulledObjects_bWantEnabled;
-extern bool DAT_1438c7890;
-extern bool BSPreCulledObjects_bTempDisabled;
-void BSPreCulledObjects_TriggerAllVisibilityCallbacks();
-
-void BSPreCulledObjects_SetWantEnabled(bool enabled)
-{
-    BSPreCulledObjects_bWantEnabled = enabled;
-    if (!enabled || !DAT_1438c7890 || BSPreCulledObjects_bTempDisabled)
-    {
-        BSPreCulledObjects_TriggerAllVisibilityCallbacks();
-    }
-}
-}   // namespace f4m_142809e70
-
-// @f4 0x142809e90
-// BSPreCulledObjects::QTempDisabled   bspreculledobjects.cpp:166
-namespace f4m_142809ea0 {
-extern uint8_t BSPreCulledObjects_bTempDisabled;
-
-uint32_t BSPreCulledObjects_QTempDisabled()
-{
-    return BSPreCulledObjects_bTempDisabled;
-}
-}   // namespace f4m_142809ea0
-
-// @f4 0x142809ea0
-// BSPreCulledObjects::SetTempDisabled   bspreculledobjects.cpp:174
-namespace f4m_142809eb0 {
-extern uint8_t BSPreCulledObjects_bWantEnabled;
-extern uint8_t BSPreCulledObjects_bTempDisabled;
-extern uint8_t DAT_1438c7890;
-
-void BSPreCulledObjects_TriggerAllVisibilityCallbacks(void);
-
-void BSPreCulledObjects_SetTempDisabled(uint8_t enable, uint8_t forceUpdate)
-{
-    bool wasEnabled = BSPreCulledObjects_bWantEnabled != 0;
-    BSPreCulledObjects_bTempDisabled = enable;
-    if (wasEnabled && DAT_1438c7890 != 0) {
-        if (enable == 0) {
-            return;
-        }
-    }
-    if (forceUpdate != 0) {
-        BSPreCulledObjects_TriggerAllVisibilityCallbacks();
-    }
-}
-}   // namespace f4m_142809eb0
 
 // @f4 0x142809ed0
 // BSPreCulledObjects::AddToCullingGroup   bspreculledobjects.cpp:352

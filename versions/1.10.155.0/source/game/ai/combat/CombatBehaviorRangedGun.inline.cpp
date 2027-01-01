@@ -6,21 +6,33 @@ class __declspec(dllexport) CombatRange;
 class __declspec(dllexport) CombatTargetPtrProxy;
 class __declspec(dllexport) CombatTargetPtr;
 class __declspec(dllexport) AITimer;
+class __declspec(dllexport) CombatAimController;
 class __declspec(dllexport) CombatBehaviorAccessors;
 class __declspec(dllexport) CombatAnimatedPath;
+class __declspec(dllexport) CombatState;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) CombatAnimationEvent;
-class __declspec(dllexport) CombatMovementAnimation;
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) CombatProjectileAimController;
-class __declspec(dllexport) CombatState;
+class __declspec(dllexport) CombatMovementAnimation;
+class __declspec(dllexport) CombatBehaviorContextGun;
+class __declspec(dllexport) CombatController;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
@@ -59,7 +71,6 @@ class __declspec(dllexport) CombatState;
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actordefshared.h"
-#include "shared/animation/animationsystemutils.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -353,6 +364,7 @@ template bool CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatB
 template bool CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextGun, bool (CombatBehaviorContextGun::*)() const>>>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<IndexChildSelector>>::Validate(CombatBehaviorTreeNode const *) const;
+template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoopFallbackSelector<NextChildSelector>>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunBurstFire>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFire>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFireCharge>::Validate(CombatBehaviorTreeNode const *) const;

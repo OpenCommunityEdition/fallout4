@@ -91,49 +91,6 @@ extern "C" void ZeroOverheadHeap_dtor(void* self)
 }
 }   // namespace f4m_141b1aac0
 
-// @f4 0x141b1aaf0
-// ZeroOverheadHeap::GetName   zerooverheadheap.cpp:53
-namespace f4m_141b1ab00 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* ZeroOverheadHeap_GetName(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_141b1ab00
-
-// @f4 0x141b1ab00
-// ZeroOverheadHeap::Allocate   zerooverheadheap.cpp:89
-namespace f4m_141b1ab10 {
-class Heap_141b1ab10 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04(unsigned long long size, unsigned int alignment);
-};
-
-// src: reasoned; allocates the size with 8-byte alignment through vtable slot 4. Name unknown.
-void* ZeroOverheadHeap_Allocate(Heap_141b1ab10* heap, unsigned long long size)
-{
-    return heap->Slot04(size, 8);
-}
-}   // namespace f4m_141b1ab10
-
-// @f4 0x141b1ab20
-// ZeroOverheadHeap::Deallocate   zerooverheadheap.cpp:94
-namespace f4m_141b1ab30 {
-class ZeroOverheadHeap;
-
-void ZeroOverheadHeap_Deallocate(ZeroOverheadHeap*)
-{
-}
-}   // namespace f4m_141b1ab30
-
 // @f4 0x141b1ab30
 // ZeroOverheadHeap::PointerInHeap   zerooverheadheap.cpp:103
 namespace f4m_141b1ab40 {
@@ -164,33 +121,6 @@ int64_t ZeroOverheadHeap_Size(void*, int64_t* p)
     return *(p - 1) - (int64_t)p;
 }
 }   // namespace f4m_141b1ab70
-
-// @f4 0x141b1ab70
-// ZeroOverheadHeap::TotalSize   zerooverheadheap.cpp:154
-namespace f4m_141b1ab80 {
-class Object_141b1ab80 {
-public:
-    virtual void Slot00();
-    virtual char* Slot01();
-};
-
-// src: reasoned; four bytes past what vtable slot 1 returns. Name unknown.
-char* ZeroOverheadHeap_TotalSize(Object_141b1ab80* object)
-{
-    return object->Slot01() + 4;
-}
-}   // namespace f4m_141b1ab80
-
-// @f4 0x141b1ab90
-// ZeroOverheadHeap::GetPageSize   zerooverheadheap.cpp:160
-namespace f4m_141b1aba0 {
-class ZeroOverheadHeap;
-
-int ZeroOverheadHeap_GetPageSize(const ZeroOverheadHeap*)
-{
-    return 0;
-}
-}   // namespace f4m_141b1aba0
 
 // @f4 0x141b1aba0
 // ZeroOverheadHeap::GetHeapStats   zerooverheadheap.cpp:108
@@ -285,17 +215,6 @@ uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141b1ac40
 
-// @f4 0x141b1ac90
-// ZeroOverheadHeap::ShouldTrySmallBlockPools   zerooverheadheap.cpp:170
-namespace f4m_141b1aca0 {
-class ZeroOverheadHeap;
-
-bool ZeroOverheadHeap_ShouldTrySmallBlockPools(const ZeroOverheadHeap*)
-{
-    return false;
-}
-}   // namespace f4m_141b1aca0
-
 // @f4 0x141b1aca0
 // ZeroOverheadHeap::AllocateAlignImpl   zerooverheadheap.cpp:60
 namespace f4m_141b1acb0 {
@@ -370,30 +289,6 @@ bool ZeroOverheadHeap_ContainsBlockImpl(const Block_141b1ad80* block, const char
     return address > block->base && address < block->base + block->size;
 }
 }   // namespace f4m_141b1ad80
-
-// @f4 0x141b1ada0
-// UnitTestZeroOverheadHeap::UnitTestZeroOverheadHeap   zerooverheadheap.cpp:225
-namespace f4m_141b1adb0 {
-extern void* DAT_142e0b2c8[];
-
-struct FUN_141b1adb0_Heap;
-void ZeroOverheadHeap_ctor(FUN_141b1adb0_Heap* heap, uint64_t size);
-
-// Reasoned: UnitTestZeroOverheadHeap constructor: base heap set-up, then its own vtable.
-struct FUN_141b1adb0_Heap
-{
-    FUN_141b1adb0_Heap* UnitTestZeroOverheadHeap_ctor(uint32_t size);
-
-    void** vtable;
-};
-
-FUN_141b1adb0_Heap* FUN_141b1adb0_Heap::UnitTestZeroOverheadHeap_ctor(uint32_t size)
-{
-    ZeroOverheadHeap_ctor(this, size);
-    vtable = DAT_142e0b2c8;
-    return this;
-}
-}   // namespace f4m_141b1adb0
 
 // @f4 0x141b1add0
 // UnitTestZeroOverheadHeap::~UnitTestZeroOverheadHeap   zerooverheadheap.cpp:229

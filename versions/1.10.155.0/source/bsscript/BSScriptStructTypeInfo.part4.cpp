@@ -7,62 +7,6 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-// @f4 0x142719c40
-// BSScript::StructTypeInfo::~StructTypeInfo   bsscriptstructtypeinfo.cpp:17
-namespace f4m_142719c50 {
-extern "C" void* DAT_14307bf38;
-extern "C" void BSTScatterTableBase_dtor(void* self);
-extern "C" void BSTArray_dtor(void* self);
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSScript_IComplexType_dtor(void* self);
-
-struct RefCounted_142719c50 {
-    void** vtable;
-    volatile long refCount;
-};
-
-struct StructTypeInfo_142719c50 {
-    void* vtable;
-    uint64_t unk08;
-    RefCounted_142719c50* ref18;
-    uint64_t unk20[4];
-    uint64_t unk40;
-};
-
-extern "C" void BSScript_StructTypeInfo_dtor(StructTypeInfo_142719c50* self)
-{
-    self->vtable = &DAT_14307bf38;
-    BSTScatterTableBase_dtor(reinterpret_cast<uint8_t*>(self) + 0x40);
-    BSTArray_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
-    RefCounted_142719c50* ref = *reinterpret_cast<RefCounted_142719c50**>(reinterpret_cast<uint8_t*>(self) + 0x18);
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            reinterpret_cast<void(__fastcall*)(RefCounted_142719c50*, int)>(ref->vtable[0])(ref, 1);
-        }
-    }
-    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
-    BSScript_IComplexType_dtor(self);
-}
-}   // namespace f4m_142719c50
-
-// @f4 0x142719ca0
-// BSScript::StructTypeInfo::GetRawType   bsscriptstructtypeinfo.cpp:24
-namespace f4m_142719cb0 {
-namespace BSScript {
-class StructTypeInfo;
-class TypeInfo {
-public:
-    enum class RawType : uint32_t { kObject = 1, kStruct = 7 };
-};
-
-// src: RTTI and the modding community script type interface.
-TypeInfo::RawType GetRawType(const StructTypeInfo*)
-{
-    return TypeInfo::RawType::kStruct;
-}
-}
-}   // namespace f4m_142719cb0
-
 // @f4 0x142719cb0
 // BSScript::StructTypeInfo::GetUserFlagValue   bsscriptstructtypeinfo.cpp:34
 namespace f4m_142719cc0 {
@@ -2018,19 +1962,3 @@ extern "C" void* StructTypeInfo_StructVar_op_assign(void* self, void* other)
     return self;
 }
 }   // namespace f4m_14271b060
-
-// @f4 0x14271b100
-// BSScript::StructTypeInfo::`scalar deleting destructor'
-namespace f4m_14271b110 {
-// Reference: saved FNV nimaterialcolorcontroller.cpp scalar-deleting retained-member teardown; target member sequence independently resolved.
-struct Child {virtual ~Child();long count;};inline void Release(Child* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
-struct BSFixedString {void* data;~BSFixedString();};
-struct Member20 {void* field0;void* field8;void* field10;void* field18;void BSTArray_dtor();};
-struct Member40 {void* field0;void BSTScatterTableBase_dtor();};
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager DAT_1438cc980;extern int DAT_1438cce00;extern const unsigned char DAT_14307bf38[];
-namespace BSScript {
-// src: original RTTI StructTypeInfo under BSScript. ABI storage prefix; member40 extent not asserted.
-struct StructTypeInfo {const void* vtable;void* field8;BSFixedString name;Child* child;Member20 member20;Member40 member40;void BSScript_IComplexType_dtor();StructTypeInfo* BSScript_StructTypeInfo_scalar_deleting_destructor(unsigned);};
-StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_destructor(unsigned flags){vtable=DAT_14307bf38;member40.BSTScatterTableBase_dtor();member20.BSTArray_dtor();Release(child);name.~BSFixedString();BSScript_IComplexType_dtor();if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.Deallocate(this,false);}return this;}
-}
-}   // namespace f4m_14271b110

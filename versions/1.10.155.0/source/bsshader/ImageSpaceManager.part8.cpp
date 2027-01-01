@@ -140,53 +140,6 @@ void ImageSpaceManager_ShutdownGeometry(ObservedLayout1* typed1)
 }
 }   // namespace f4m_1427e1360
 
-// @f4 0x1427e13d0
-// ImageSpaceManager::PrepareEndOfFrameEffects   imagespacemanager.cpp:925
-namespace f4m_1427e13e0 {
-class DispatchInterface1427e13e0_40 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-extern uint32_t ImageSpaceManager_iLastEffect;
-extern uint32_t ImageSpaceManager_iActiveEffectsCount;
-
-void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t arg1)
-{
-    ImageSpaceManager_iLastEffect = 0xffffffffu;
-    ImageSpaceManager_iActiveEffectsCount = 0;
-    uint32_t loopValue1 = 0;
-    uint64_t loopValue2 = static_cast<uint64_t>(0);
-    for (;;) {
-        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-        const uint64_t value521 = *reinterpret_cast<const uint64_t*>(loopValue2 + value481);
-        if (!(value521 == 0)) {
-            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value521);
-            const uint64_t callResult641 = reinterpret_cast<DispatchInterface1427e13e0_40*>(value521)->Invoke();
-            if (!(static_cast<uint8_t>(callResult641) == 0)) {
-                ImageSpaceManager_iActiveEffectsCount = (ImageSpaceManager_iActiveEffectsCount + 1);
-                ImageSpaceManager_iLastEffect = loopValue1;
-            }
-        }
-        loopValue1 = (loopValue1 + 1);
-        loopValue2 = (loopValue2 + 8);
-        if (static_cast<int32_t>(loopValue1) <= static_cast<int32_t>(0x15)) {
-            continue;
-        } else {
-            return;
-        }
-    }
-}
-}   // namespace f4m_1427e13e0
-
 // @f4 0x1427e1450
 // ImageSpaceManager::PrepareEffectRange   imagespacemanager.cpp:933
 namespace f4m_1427e1460 {
@@ -484,62 +437,6 @@ void lambda_f7114b51_op_call(Lambda_1427e16d0* self, Texture_1427e16d0** arspTex
         spstream->decRef_1427e16d0();
 }
 }   // namespace f4m_1427e16d0
-
-// @f4 0x1427e1800
-// <lambda_f9c7a5c47391dedbf13d9a9b66042cf2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1427e1810 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_f9c7a5c4_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1427e1810
-
-// @f4 0x1427e18c0
-// <lambda_c3d2559e1f4a47a685773b363b73de6f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1427e18d0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c3d2559e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1427e18d0
-
-// @f4 0x1427e18e0
-// <lambda_c3d2559e1f4a47a685773b363b73de6f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1427e18f0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_c3d2559e(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1427e18f0
 
 // @f4 0x1427e1910
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acq   bsresourceentrycache.h:415

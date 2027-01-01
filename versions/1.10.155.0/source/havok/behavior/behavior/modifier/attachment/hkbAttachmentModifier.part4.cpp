@@ -232,35 +232,6 @@ void hkbAttachmentModifier::deactivate()
 }
 }   // namespace f4m_141ecb060
 
-// @f4 0x141ecb110
-// hkbAttachmentModifier::update   hkbattachmentmodifier.cpp:135
-namespace f4m_141ecb120 {
-class hkbContext;
-struct hkbAttachmentInstance;
-
-class hkbAttachmentModifier
-{
-public:
-    virtual void update(const hkbContext& context, float timeStep);
-
-private:
-    void attach(const hkbContext& context);
-
-    unsigned char m_pad0[200 - sizeof(void*)];
-    hkbAttachmentInstance* m_attachment;
-};
-
-// src: PC_PDB_2019 0x141ecb120
-void hkbAttachmentModifier::update(const hkbContext& context, float timeStep)
-{
-    (void)timeStep;
-    if (!m_attachment)
-    {
-        attach(context);
-    }
-}
-}   // namespace f4m_141ecb120
-
 // @f4 0x141ecb190
 // hkbAttachmentModifier::setAttachmentSetup   hkbattachmentmodifier.cpp:163
 namespace f4m_141ecb1a0 {

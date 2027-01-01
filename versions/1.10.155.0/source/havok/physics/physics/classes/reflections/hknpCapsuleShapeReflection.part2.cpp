@@ -3,17 +3,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141dea050
-// hknpCapsuleShape::staticClass   hknpcapsuleshapereflection.cpp:61
-namespace f4m_141dea060 {
-extern unsigned char hknpCapsuleShapeClass_f[];
-
-void* hknpCapsuleShape_staticClass()
-{
-    return hknpCapsuleShapeClass_f;
-}
-}   // namespace f4m_141dea060
-
 // @f4 0x141dea060
 // finishLoadedObjecthknpCapsuleShape   hknpcapsuleshapereflection.cpp:68
 namespace f4m_141dea070 {

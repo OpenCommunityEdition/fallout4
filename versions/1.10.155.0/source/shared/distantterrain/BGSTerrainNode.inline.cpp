@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTerrainNode.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/scrapheap.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceutil.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"

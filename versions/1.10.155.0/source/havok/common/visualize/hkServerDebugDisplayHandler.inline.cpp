@@ -3,8 +3,10 @@
 class __declspec(dllexport) hkServerDebugDisplayHandler;
 class __declspec(dllexport) hkMatrix4f;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
@@ -13,6 +15,7 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
 
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::construct<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>(hkServerDebugDisplayHandler::UnbuiltGeometryInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>(hkServerDebugDisplayHandler::UnbuiltGeometryInfo *, int, hkTrait::TraitBool<0>);
 template hkArray<hkDisplayGeometry *, hkContainerHeapAllocator>::hkArray();
@@ -37,7 +40,3 @@ template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::getV
 template void hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::remove(Dummy *);
 template void hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::removeAt(int);
 template void hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::setValue(Dummy *, int);
-
-#ifdef BETAVERSION
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-#endif

@@ -1,11 +1,6 @@
 {
 "2": {
-"?getMyThreadId@hkThread@f4m_14174e2e0@@SA_KXZ": "?getMyThreadId@hkThread@@SA_KXZ",
-"?hkThread_ctor@f4m_14174e1a0@@YAPEAUObject@1@PEAU21@@Z": "??0hkThread@@QEAA@XZ",
-"?hkThread_dtor@f4m_14174e1c0@@YAXXZ": "??1hkThread@@QEAA@XZ",
 "?hkThread_getStatus@f4m_14174e280@@YAIPEAUThreadState_14174e280@1@@Z": "?getStatus@hkThread@@QEAA?AW4Status@1@XZ",
-"?hkThread_joinThread@f4m_14174e1c0@@YAXXZ": "?joinThread@hkThread@@QEAAXXZ",
-"?hkThread_joinThread@f4m_14174e240@@YAXPEA_J@Z": "?joinThread@hkThread@@QEAAXXZ",
 "?hkThread_startThread@f4m_14174e1d0@@YAPEAUThreadStatus_14174e1d0@1@PEAUThreadState_14174e1d0@1@PEAU21@P6AKPEAX@Z2IH@Z": "?startThread@hkThread@@QEAA?AUhkResult@@P6APEAXPEAX@Z0PEBDH@Z"
 }
 }

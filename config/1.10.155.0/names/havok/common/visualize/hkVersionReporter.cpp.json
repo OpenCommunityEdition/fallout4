@@ -1,15 +1,6 @@
 {
 "2": {
-"??0hkDisplaySerializeOStream@f4m_141a785a0@@QEAA@PEAVhkStreamWriter@1@@Z": "??0hkDisplaySerializeOStream@@QEAA@PEAVhkStreamWriter@@@Z",
-"??1hkOArchive@f4m_141a785a0@@UEAA@XZ": "??1hkOArchive@@UEAA@XZ",
-"?DAT_143830bfd@f4m_141a785a0@@3EA": "?HostLayoutRules@hkStructureLayout@@2ULayoutRules@1@B+0x1",
-"?DAT_143830bfe@f4m_141a785a0@@3EA": "?HostLayoutRules@hkStructureLayout@@2ULayoutRules@1@B+0x2",
-"?DAT_143830bff@f4m_141a785a0@@3EA": "?HostLayoutRules@hkStructureLayout@@2ULayoutRules@1@B+0x3",
-"?hkOArchive_write32u@hkOArchive@f4m_141a785a0@@QEAAXI@Z": "?write32u@hkOArchive@@QEAAXI@Z",
-"?hkOArchive_write8u@hkOArchive@f4m_141a785a0@@QEAAXE@Z": "?write8u@hkOArchive@@QEAAXE@Z",
-"?hkStructureLayout_HostLayoutRules@f4m_141a785a0@@3EA": "?HostLayoutRules@hkStructureLayout@@2ULayoutRules@1@B",
 "?hkVersionReporter_sendVersionInformation@f4m_141a783c0@@YA?AULocalResult@1@PEAVhkStreamWriter@1@@Z": "?sendVersionInformation@hkVersionReporter@@SA?AUhkResult@@PEAVhkStreamWriter@@@Z",
-"?sendStructureLayout@hkVersionReporter@f4m_141a785a0@@SA?AUhkResult@2@PEAVhkStreamWriter@2@@Z": "?sendStructureLayout@hkVersionReporter@@SA?AUhkResult@@PEAVhkStreamWriter@@@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkContainerTempAllocator_s_alloc": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "hkDisplaySerializeOStream_ctor": "??0hkDisplaySerializeOStream@@QEAA@PEAVhkStreamWriter@@@Z",
@@ -26,10 +17,6 @@
 },
 "3": {
 "??4hkStringPtr@f4m_141a786c0@@QEAAAEAV01@PEBD@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
-"?hkDisplaySerializeIStream_ctor@f4m_141a78640@@YAX_K@Z": "??0hkDisplaySerializeIStream@@QEAA@PEAVhkStreamReader@@@Z",
-"?hkIArchive_dtor@f4m_141a78640@@YAX_K@Z": "??1hkIArchive@@UEAA@XZ",
-"?hkVersionReporter_receiveVersionInformation@f4m_141a78640@@YAX_K00000@Z": "?receiveVersionInformation@hkVersionReporter@@SA?AUhkResult@@AEAVhkDisplaySerializeIStream@@AEAH1AEAVhkStringPtr@@2@Z",
-"?hkVersionReporter_receiveVersionInformation_2@f4m_141a78640@@YA_K_K00000@Z": "?receiveVersionInformation@hkVersionReporter@@SA?AUhkResult@@PEAVhkStreamReader@@AEAH1AEAVhkStringPtr@@2@Z",
 "?readArrayGeneric@hkIArchive@f4m_141a786c0@@QEAAXPEAXHH@Z": "?readArrayGeneric@hkIArchive@@QEAAXPEAXHH@Z",
 "?readRaw@hkIArchive@f4m_141a786c0@@QEAAHPEAXH@Z": "?readRaw@hkIArchive@@QEAAHPEAXH@Z",
 "hkArrayUtil_reserve": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",

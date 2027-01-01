@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkaLosslessCompressedAnimation;
 
 #include "havok/animation/animation/animation/lossless/hkalosslessanimation.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/types/hkbasetypes.h"

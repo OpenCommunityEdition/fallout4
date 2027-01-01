@@ -5,57 +5,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1425384f0
-// MovementMessageSetStaticPath::MovementMessageSetStaticPath   movementmessagesetstaticpath.cpp:31
-namespace f4m_142538500 {
-extern void* DAT_143033118[];
-
-void** MovementMessageSetStaticPath_ctor(void** apThis)
-{
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
-	*apThis = DAT_143033118;
-	return apThis;
-}
-}   // namespace f4m_142538500
-
-// @f4 0x142538510
-// MovementMessageSetStaticPath::MovementMessageSetStaticPath   movementmessagesetstaticpath.cpp:40
-namespace f4m_142538520 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned char u10;
-};
-
-extern void* DAT_143033118[];
-
-Object* MovementMessageSetStaticPath_ctor_2(Object* apThis, unsigned char auiArg1)
-{
-	apThis->u8 = 0;
-	apThis->u10 = (unsigned char)auiArg1;
-	apThis->pVtable = DAT_143033118;
-	return apThis;
-}
-}   // namespace f4m_142538520
-
-// @f4 0x142538530
-// MovementMessageSetStaticPath::~MovementMessageSetStaticPath   movementmessagesetstaticpath.cpp:46
-namespace f4m_142538540 {
-struct DispatchObject142538540 { const void* dispatch; };
-extern const char DAT_143033118[];
-void MovementMessage_dtor(DispatchObject142538540* self);
-
-void MovementMessageSetStaticPath_dtor(DispatchObject142538540* self)
-{
-    self->dispatch = DAT_143033118;
-    MovementMessage_dtor(self);
-}
-}   // namespace f4m_142538540
-
 // @f4 0x142538550
 // MovementMessageSetStaticPath::GetType   movementmessagesetstaticpath.cpp:53
 namespace f4m_142538560 {
@@ -150,40 +99,6 @@ void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, Rec
     receiver->Receive(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace f4m_142538600
-
-// @f4 0x142538900
-// MovementMessageSetStaticPath::`scalar deleting destructor'
-namespace f4m_142538910 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void MovementMessage_dtor(void* object);
-
-// src: RTTI (MovementMessageSetStaticPath, vtable slot 0 is its scalar deleting destructor)
-class MovementMessageSetStaticPath
-{
-public:
-	virtual ~MovementMessageSetStaticPath() { MovementMessage_dtor(this); }
-
-	void* MovementMessageSetStaticPath_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* MovementMessageSetStaticPath::MovementMessageSetStaticPath_scalar_deleting_destructor(unsigned int flags)
-{
-	this->MovementMessageSetStaticPath::~MovementMessageSetStaticPath();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_142538910
 
 // @f4 0x142538960
 // BSTDerivedCreator<MovementMessageSetStaticPath,MovementMessage>::Create   bstcreatefactory.h:110

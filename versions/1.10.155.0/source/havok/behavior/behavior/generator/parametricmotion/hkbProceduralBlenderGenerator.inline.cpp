@@ -4,9 +4,11 @@ class __declspec(dllexport) hkbProceduralBlenderGenerator;
 
 #include "havok/behavior/behavior/generator/blender/hkbblendergenerator.h"
 #include "havok/behavior/behavior/generator/parametricmotion/hkbproceduralblendergenerator.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"

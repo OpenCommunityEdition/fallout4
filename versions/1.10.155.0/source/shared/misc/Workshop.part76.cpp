@@ -3,74 +3,6 @@
 #include "Setting.h"
 #include "havok_base.h"
 
-// @f4 0x1401ef120
-// Workshop::GetObjectCount   workshop.cpp:15531
-namespace f4m_1401ef130 {
-struct HandleRefCount
-{
-    virtual ~HandleRefCount();
-    virtual void DeleteThis();
-    volatile long count;
-};
-
-struct VisitTarget;
-struct Item;
-struct VisitFilter;
-
-struct Reference
-{
-    uint64_t objectPrefix[4];
-    HandleRefCount handle;
-    uint64_t referenceState[26];
-    VisitTarget* target;
-};
-
-struct ReferencePointer
-{
-    Reference* object;
-
-    void Release()
-    {
-        if (object)
-        {
-            HandleRefCount& handle = object->handle;
-            if (!(_InterlockedDecrement(&handle.count) & 0x3ff))
-            {
-                handle.DeleteThis();
-            }
-        }
-    }
-};
-
-struct VisitContext
-{
-    Item* item;
-    uint32_t* result;
-};
-
-extern uint32_t Workshop_hCurrentWorkshop;
-extern VisitFilter* DAT_1458dff40;
-
-void BSPointerHandleManagerInterface_GetSmartPointer(const uint32_t& handle, Reference*& reference);
-void ExtraDataList_ForEachLinkedRefChild(VisitTarget* target, VisitContext* context, VisitFilter* filter);
-
-uint32_t Workshop_GetObjectCount(Item* item)
-{
-    uint32_t result = 0;
-    ReferencePointer resolved = {0};
-    BSPointerHandleManagerInterface_GetSmartPointer(Workshop_hCurrentWorkshop, resolved.object);
-    ReferencePointer found = resolved;
-    if (found.object)
-    {
-        VisitContext context = {item, &result};
-        ExtraDataList_ForEachLinkedRefChild(found.object->target, &context, DAT_1458dff40);
-    }
-    const uint32_t value = result;
-    found.Release();
-    return value;
-}
-}   // namespace f4m_1401ef130
-
 // @f4 0x1401ef1c0
 // Workshop::ToggleWorkshopMode   workshop.cpp:15309
 namespace f4m_1401ef1d0 {
@@ -106,17 +38,6 @@ void Workshop_SetWorkshopAdjustInputMode(uint8_t enable)
     BSInputEnableManager_EnableUserEvent(DAT_1458d0780, *Workshop_spInputLayer, 2, disabled, 2);
 }
 }   // namespace f4m_1401ef200
-
-// @f4 0x1401ef260
-// Workshop::QEnabled   workshop.cpp:15331
-namespace f4m_1401ef270 {
-extern uint8_t Workshop_bEnabled;
-
-uint32_t Workshop_QEnabled()
-{
-    return Workshop_bEnabled;
-}
-}   // namespace f4m_1401ef270
 
 // @f4 0x1401ef270
 // Workshop::InitSDM   workshop.cpp:16513

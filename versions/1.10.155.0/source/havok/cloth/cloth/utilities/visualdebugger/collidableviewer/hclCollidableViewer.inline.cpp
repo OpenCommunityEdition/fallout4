@@ -10,6 +10,7 @@ class __declspec(dllexport) hclCollidable;
 #ifdef BETAVERSION
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/collide/shape/convexheightfield/hclconvexheightfieldshape.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/collide/hclcollidable.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/collidableviewer/hclcollidableviewer.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/hclclothcontext.h"

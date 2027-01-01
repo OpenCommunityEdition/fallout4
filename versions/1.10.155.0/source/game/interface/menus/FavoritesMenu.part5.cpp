@@ -368,30 +368,6 @@ void FavoritesManager_dtor(Manager_14126f510* manager)
 }
 }   // namespace f4m_14126f510
 
-// @f4 0x14126f650
-// FavoritesManager::RegisterPlayer   favoritesmenu.cpp:78
-namespace f4m_14126f660 {
-struct FUN_14126f660_Manager;
-struct FUN_14126f660_Part
-{
-    uint8_t data[8];
-};
-extern FUN_14126f660_Manager* pPlayer;
-void TESObjectREFR_RegisterInventoryEventSink(FUN_14126f660_Manager* manager, FUN_14126f660_Part* part);
-
-struct FUN_14126f660_Object
-{
-    uint8_t            unk00[0x20];
-    FUN_14126f660_Part part; // 0x20
-};
-
-// Reasoned: hands the object's part (0x20), or none, to the manager.
-void FavoritesManager_RegisterPlayer(FUN_14126f660_Object* object)
-{
-    TESObjectREFR_RegisterInventoryEventSink(pPlayer, object ? &object->part : NULL);
-}
-}   // namespace f4m_14126f660
-
 // @f4 0x14126f680
 // FavoritesManager::UnregisterPlayer   favoritesmenu.cpp:84
 namespace f4m_14126f690 {
@@ -2020,19 +1996,6 @@ Result_141271670* FavoritesManager_GetQuickkeyInvEntry(void* unused, uint32_t id
 }
 }   // namespace f4m_141271670
 
-// @f4 0x141271da0
-// FavoritesMenu::MapCodeObjectFunctions   favoritesmenu.cpp:723
-namespace f4m_141271db0 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void FavoritesMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "useQuickkey", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "closeMenu", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlaySound", 2);
-}
-}   // namespace f4m_141271db0
-
 // @f4 0x141271df0
 // FavoritesMenu::Call   favoritesmenu.cpp:733
 namespace f4m_141271e00 {
@@ -2660,20 +2623,6 @@ int Equipper_1412724c0::lambda_91747953_op_call(Source_1412724c0* source)
 }
 }   // namespace f4m_1412724c0
 
-// @f4 0x141272af0
-// <lambda_d00599393f7a5c7191ecbd219670d7bb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141272b00 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_d0059939_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141272b00
-
 // @f4 0x141272b70
 // <lambda_88ae3bb1f55d9dca11cfc60c21d530b7>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_141272b80 {
@@ -2687,33 +2636,6 @@ bool lambda_88ae3bb1_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_141272b80
-
-// @f4 0x141272cd0
-// <lambda_71b9b4ca269aba778e3c5e42371f1c48>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141272ce0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_71b9b4ca_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_141272ce0
-
-// @f4 0x141272cf0
-// <lambda_71b9b4ca269aba778e3c5e42371f1c48>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141272d00 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_71b9b4ca(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_141272d00
 
 // @f4 0x141272d40
 // <lambda_af817ee8ccd788b92381428cc0e0b4cf>::operator()   bsqueuedresourcecollection.h:251
@@ -3750,31 +3672,6 @@ int ListedFormList::VisitForType(ListedFormIndexSearch* search)
 }
 }   // namespace f4m_141273860
 
-// @f4 0x141274380
-// TMenuFactory<FavoritesMenu,&g_pFavoritesMenuNameA>::TMenuFactory<FavoritesMenu,&g_pFavoritesMenuNameA>   tmenufactory.h:39
-namespace f4m_141274390 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the FavoritesMenu creator with the UI, creating the UI on first use.  src: STRING "FavoritesMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "FavoritesMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_141274390
-
 // @f4 0x1412744e0
 // BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::~BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>
 namespace f4m_1412744f0 {
@@ -4334,67 +4231,6 @@ void* UserEvents_QQuickkeys()
 }
 }   // namespace f4m_141275d90
 
-// @f4 0x142ac8ad0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ac8ae0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac8ae0
-
-// @f4 0x142ac8af0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ac8b00 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac8b00
-
-// @f4 0x142ac8b10
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ac8b20 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac8b20
-
-// @f4 0x142ac8b30
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ac8b40 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac8b40
-
-// @f4 0x142ac8b50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ac8b60 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac8b60
-
 // @f4 0x142ac8b70
 // `dynamic initializer for 'g_FavoritesMenuFactory''   favoritesmenu.cpp:48
 namespace f4m_142ac8b80 {
@@ -4427,68 +4263,6 @@ void init_spInputLayer()
     atexit_f(destroy_spInputLayer);
 }
 }   // namespace f4m_142ac8bc0
-
-// @f4 0x142ac8bc0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ac8bd0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145adb6a4;
-extern float DAT_145adb6a8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145adb6a4 = fBS2HkScaleSC_f;
-	DAT_145adb6a8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ac8bd0
-
-// @f4 0x142ac8bf0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ac8c00 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145adb694;
-extern float DAT_145adb698;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145adb694 = fHk2BSScaleSC;
-	DAT_145adb698 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ac8c00
-
-// @f4 0x142bf1840
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bf1850 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bf1850() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bf1850
 
 // @f4 0x142bf18e0
 // `UserEvents::QQuickkey10'::`2'::`dynamic atexit destructor for 'Quickkey10Str''

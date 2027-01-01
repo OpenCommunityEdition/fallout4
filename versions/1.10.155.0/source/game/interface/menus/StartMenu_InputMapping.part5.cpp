@@ -177,121 +177,6 @@ bool StartMenuBase_QIsInRemapMode()
 }
 }   // namespace f4m_140bbfa10
 
-// @f4 0x140bbfc40
-// <lambda_d2441e78b89a1b5c03288a859c8bb408>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bbfc50 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_d2441e78_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bbfc50
-
-// @f4 0x140bbfcc0
-// <lambda_d6659c28afcf40a1ffdaea66ff016949>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bbfcd0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_d6659c28_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bbfcd0
-
-// @f4 0x140bbfd50
-// <lambda_c6a2f001ac91d46713c35438a379c813>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bbfd60 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c6a2f001_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140bbfd60
-
-// @f4 0x140bbfd70
-// <lambda_c6a2f001ac91d46713c35438a379c813>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bbfd80 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_c6a2f001(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140bbfd80
-
-// @f4 0x140bbfdc0
-// <lambda_4b7e02537b46a81dc9a979d5fa963e14>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bbfdd0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b7e0253_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bbfdd0
-
-// @f4 0x140bbfe10
-// <lambda_4b7e02537b46a81dc9a979d5fa963e14>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bbfe20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b7e0253(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bbfe20
-
 // @f4 0x140bbfe70
 // ControlMap::ForEachRemappableEntry<nsStartMenu_InputMapping::InputMappingCollector>   controlmap.h:51
 namespace f4m_140bbfe80 {
@@ -345,32 +230,6 @@ void Table_140bbfe80::ControlMap_ForEachRemappableEntry(Request_140bbfe80* reque
     }
 }
 }   // namespace f4m_140bbfe80
-
-// @f4 0x140bc02a0
-// nsStartMenu_InputMapping::InputMappingCollector::InputMappingCollector   startmenu_inputmapping.cpp:34
-namespace f4m_140bc02b0 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned char u18;
-};
-
-
-
-Object* nsStartMenu_InputMapping_InputMappingCollector_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
-{
-	apThis->u0 = auiArg1;
-	apThis->u8 = (unsigned int)auiArg2;
-	apThis->u18 = (unsigned char)((unsigned char)auiArg4);
-	apThis->u10 = auiArg3;
-	return apThis;
-}
-}   // namespace f4m_140bc02b0
 
 // @f4 0x140bc02c0
 // nsStartMenu_InputMapping::RemapHandler::RemapHandler   startmenu_inputmapping.cpp:109
@@ -644,43 +503,6 @@ void InitIdentityMatrix_142a8af00()
 }
 }   // namespace f4m_142a8af00
 
-// @f4 0x142a8af50
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a8af60 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a8af60
-
-// @f4 0x142a8af60
-// nsStartMenu_InputMapping::`dynamic initializer for 'CurrentMappingsA''   startmenu_inputmapping.cpp:28
-namespace f4m_142a8af70 {
-void atexit_f(void (*)());
-void nsStartMenu_InputMapping_destroy_CurrentMappingsA();
-
-void nsStartMenu_InputMapping_init_CurrentMappingsA()
-{
-    atexit_f(nsStartMenu_InputMapping_destroy_CurrentMappingsA);
-}
-}   // namespace f4m_142a8af70
-
-// @f4 0x142a8af70
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a8af80 {
-extern uint8_t EmptyIdentifierSC_f[];
-extern void* SubgraphIdentifier_ctor(void* object, void* value);
-
-// Static initializer: constructs the global holder with a null value.
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-    SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a8af80
-
 // @f4 0x142a8af80
 // nsStartMenu_InputMapping::`dynamic initializer for 'RemappingHandler_G''   startmenu_inputmapping.cpp:175
 namespace f4m_142a8af90 {
@@ -730,16 +552,6 @@ void destroy_HandleEntries() {
     } while (--index >= 0);
 }
 }   // namespace f4m_142bd02c0
-
-// @f4 0x142bd0320
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd0330 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd0330
 
 // @f4 0x142bd0330
 // nsStartMenu_InputMapping::`dynamic atexit destructor for 'CurrentMappingsA''

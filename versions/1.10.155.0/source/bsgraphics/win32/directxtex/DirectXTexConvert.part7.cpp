@@ -852,58 +852,6 @@ extern "C" int DirectX_ConvertToR32G32B32A32(Cls_141d44370* self, void* arg)
 }
 }   // namespace f4m_141d44370
 
-// @f4 0x141d444a0
-// DirectX::_ConvertFromR32G32B32A32   directxtexconvert.cpp:1482
-namespace f4m_141d444b0 {
-// src: PC_PDB_2019 0x141d444b0
-// src: DirectXTex jan2013 DirectXTexConvert.cpp
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0
-};
-
-namespace DirectX
-{
-
-struct Image
-{
-    size_t width;
-    size_t height;
-    DXGI_FORMAT format;
-    size_t rowPitch;
-    size_t slicePitch;
-    uint8_t* pixels;
-};
-
-bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const __m128* pSource, size_t count);
-
-long _ConvertFromR32G32B32A32(const Image& srcImage, const Image& destImage)
-{
-    if (!srcImage.pixels || !destImage.pixels)
-        return static_cast<long>(0x80004003);
-
-    if (srcImage.width != destImage.width || srcImage.height != destImage.height)
-        return static_cast<long>(0x80004005);
-
-    const uint8_t* pSrc = srcImage.pixels;
-    uint8_t* pDest = destImage.pixels;
-
-    for (size_t h = 0; h < srcImage.height; ++h)
-    {
-        if (!_StoreScanline(pDest, destImage.rowPitch, destImage.format, reinterpret_cast<const __m128*>(pSrc), srcImage.width))
-            return static_cast<long>(0x80004005);
-
-        pSrc += srcImage.rowPitch;
-        pDest += destImage.rowPitch;
-    }
-
-    return 0;
-}
-
-}
-}   // namespace f4m_141d444b0
-
 // @f4 0x141d44560
 // DirectX::_ConvertFromR32G32B32A32   directxtexconvert.cpp:1507
 namespace f4m_141d44570 {

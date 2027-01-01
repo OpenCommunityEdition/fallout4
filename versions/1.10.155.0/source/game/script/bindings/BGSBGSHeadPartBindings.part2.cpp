@@ -4,19 +4,6 @@
 #include <new>
 #include "BSFixedString.h"
 
-// @f4 0x1412c7830
-// GameScript::BindBGSHeadPartTypeToScript   bgsbgsheadpartbindings.cpp:23
-namespace f4m_1412c7840 {
-// src: STRING "HeadPart" (the script object type name it passes); reasoned name. It forwards the type id 0xF and
-// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSHeadPartTypeToScript(void** owner)
-{
-    void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0xF, "HeadPart");
-}
-}   // namespace f4m_1412c7840
-
 // @f4 0x142ad1f60
 // BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
 namespace f4m_142ad1f70 {

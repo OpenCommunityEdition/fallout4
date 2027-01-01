@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiExtraDataContainer;
 class __declspec(dllexport) NiObjectNET;
 
+#include "bscore/bscoreutils.h"
 #include "bscore/bsstring.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"

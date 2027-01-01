@@ -1,13 +1,8 @@
 {
 "2": {
 "??_7BSCacheDriveSystemUtility@f4m_14292d3f0@@6B@": "??_7BSCacheDriveSystemUtility@@6B@",
-"?BSCacheDriveSystemUtility_Destroy@f4m_14292d3a0@@YAX_J@Z": "?Destroy@BSCacheDriveSystemUtility@@QEAAXXZ",
 "?BSCacheDriveSystemUtility_Initialize@f4m_14292d340@@YAXPEAVTaskState@1@_N@Z": "?Initialize@BSCacheDriveSystemUtility@@QEAAX_N@Z",
-"?BSCacheDriveSystemUtility_QPartitionPrefix@f4m_14292d3b0@@YAPEAXPEBXI@Z": "?QPartitionPrefix@BSCacheDriveSystemUtility@@QEBAPEBDI@Z",
-"?BSCacheDriveSystemUtility_ctor@f4m_14292d3d0@@YAPEAUObject@1@PEAU21@@Z": "??0BSCacheDriveSystemUtility@@IEAA@XZ",
-"?BSCacheDriveSystemUtility_dtor@f4m_14292d320@@YAXPEAX@Z": "??1BSCacheDriveSystemUtility@@UEAA@XZ",
 "?BSCacheDriveSystemUtility_scalar_deleting_destructor@BSCacheDriveSystemUtility@f4m_14292d3f0@@QEAAPEAXI@Z": "??_EBSCacheDriveSystemUtility@@UEAAPEAXI@Z",
-"?DAT_1430a21b8@f4m_14292d3d0@@3PAPEAXA": "??_7BSCacheDriveSystemUtility@@6B@",
 "?DAT_1438cc980@f4m_14292d3f0@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14292d3f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Deallocate@f4m_14292d3f0@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

@@ -479,25 +479,6 @@ namespace BSScript
 }
 }   // namespace f4m_14270e280
 
-// @f4 0x14270e300
-// BSScript::Internal::ReadableStringTable::StringEntry::StringEntry   bsscriptutilities.cpp:196
-namespace f4m_14270e310 {
-extern "C" {
-    void BSFixedString_ctor_2(void* param1);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-};
-
-TargetObject* ReadableStringTable_StringEntry_ctor(TargetObject* self) {
-    self->unk_field_0 = 0;
-    BSFixedString_ctor_2(&self->unk_field_1);
-    return self;
-}
-}   // namespace f4m_14270e310
-
 // @f4 0x14270e330
 // BSScript::Internal::ReadableStringTable::StringEntry::GetString   bsscriptutilities.cpp:203
 namespace f4m_14270e340 {
@@ -1337,12 +1318,6 @@ namespace BSScript
 }
 }   // namespace f4m_14270ec50
 
-// @f4 0x14270ed30
-// BSScript::Internal::ReadableTypeTable::ReadableTypeTable   bsscriptutilities.cpp:558
-namespace f4m_14270ed40 {
-void* Internal_ReadableTypeTable_ctor(void** self) { *self = NULL; return self; }
-}   // namespace f4m_14270ed40
-
 // @f4 0x14270ed50
 // BSScript::Internal::ReadableTypeTable::~ReadableTypeTable   bsscriptutilities.cpp:562
 namespace f4m_14270ed60 {
@@ -2040,22 +2015,6 @@ bool ReadableTypeTable::ReadStructTable(const BSStorage &aInput,
 } // namespace Internal
 } // namespace BSScript
 }   // namespace f4m_14270f660
-
-// @f4 0x14270fa00
-// BSScript::Internal::WritableTypeTable::WritableTypeTable   bsscriptutilities.cpp:772
-namespace f4m_14270fa10 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* Internal_WritableTypeTable_ctor(TwoPointers* ptr)
-{
-    ptr->first = nullptr;
-    ptr->second = nullptr;
-    return ptr;
-}
-}   // namespace f4m_14270fa10
 
 // @f4 0x14270fa20
 // BSScript::Internal::WritableTypeTable::~WritableTypeTable   bsscriptutilities.cpp:776
@@ -3320,77 +3279,6 @@ bool BSScript::Internal::WritableTypeTable::WriteStructMap(
 }
 }   // namespace f4m_142710150
 
-// @f4 0x142710220
-// BSScript::Internal::NativeFunctionStub::GetName   bsscriptutilities.cpp:974
-namespace f4m_142710230 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* Internal_NativeFunctionStub_GetName(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_142710230
-
-// @f4 0x142710230
-// BSScript::Internal::NativeFunctionStub::GetObjectTypeName   bsscriptutilities.cpp:978
-namespace f4m_142710240 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void* Internal_NativeFunctionStub_GetObjectTypeName(UnkObject* self) {
-    return &self->unk18;
-}
-}   // namespace f4m_142710240
-
-// @f4 0x142710240
-// BSScript::Internal::NativeFunctionStub::GetStateName   bsscriptutilities.cpp:982
-namespace f4m_142710250 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-void* Internal_NativeFunctionStub_GetStateName(UnkObject* self) {
-    return &self->unk20;
-}
-}   // namespace f4m_142710250
-
-// @f4 0x142710250
-// BSScript::Internal::NativeFunctionStub::GetReturnType   bsscriptutilities.cpp:986
-namespace f4m_142710260 {
-// An eight-byte value returned through memory.
-struct Value_142710260
-{
-    Value_142710260(const Value_142710260& other) : value(other.value) {}
-
-    uint64_t value;
-};
-
-struct Object_142710260
-{
-    Value_142710260 Internal_NativeFunctionStub_GetReturnType() const;
-
-    uint8_t unk00[0x28];
-    Value_142710260 value; // 0x28
-};
-
-// Returns a copy of the value.
-Value_142710260 Object_142710260::Internal_NativeFunctionStub_GetReturnType() const
-{
-    return value;
-}
-}   // namespace f4m_142710260
-
 // @f4 0x142710270
 // BSScript::Internal::NativeFunctionStub::GetParamCount   bsscriptutilities.cpp:990
 namespace f4m_142710280 {
@@ -3413,25 +3301,6 @@ uint16_t Internal_NativeFunctionStub_GetParamCount(NativeFunctionStub* self)
     return self->unk38;
 }
 }   // namespace f4m_142710280
-
-// @f4 0x142710280
-// BSScript::Internal::NativeFunctionStub::GetParam   bsscriptutilities.cpp:998
-namespace f4m_142710290 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
-};
-
-void Internal_VDescTable_GetParam(void*);
-
-void Internal_NativeFunctionStub_GetParam(Object* apArg1)
-{
-    Internal_VDescTable_GetParam(&apArg1->m30);
-}
-}   // namespace f4m_142710290
 
 // @f4 0x142710290
 // BSScript::Internal::NativeFunctionStub::GetStackFrameSize   bsscriptutilities.cpp:1004
@@ -3469,132 +3338,6 @@ uint32_t NativeFunctionStub::Internal_NativeFunctionStub_GetStackFrameSize() con
 }
 }
 }   // namespace f4m_1427102a0
-
-// @f4 0x1427102a0
-// BSScript::Internal::NativeFunctionStub::GetIsNative   bsscriptutilities.cpp:1008
-namespace f4m_1427102b0 {
-namespace BSScript {
-namespace Internal {
-class NativeFunctionStub;
-
-// src: RTTI and the Fallout 4 modding community scripting interface
-bool GetIsNative(const NativeFunctionStub*)
-{
-    return true;
-}
-}
-}
-}   // namespace f4m_1427102b0
-
-// @f4 0x1427102b0
-// BSScript::Internal::NativeFunctionStub::GetIsStatic   bsscriptutilities.cpp:1012
-namespace f4m_1427102c0 {
-// src: RTTI (these are slots of BSScript::Internal::NativeFunctionStub). Stand-in
-// for the wider part of that object, which holds a byte at offset 0x40.
-struct NativeFunctionStubBytes {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint16_t unk3a;
-    uint32_t unk3c;
-    uint8_t unk40;
-};
-
-// Returns the byte at offset 0x40.
-uint8_t Internal_NativeFunctionStub_GetIsStatic(NativeFunctionStubBytes* self)
-{
-    return self->unk40;
-}
-}   // namespace f4m_1427102c0
-
-// @f4 0x1427102c0
-// BSScript::Internal::NativeFunctionStub::GetIsEmpty   bsscriptutilities.cpp:1016
-namespace f4m_1427102d0 {
-namespace BSScript {
-namespace Internal {
-class NativeFunctionStub;
-
-// src: RTTI and the Fallout 4 modding community scripting interface
-bool GetIsEmpty(const NativeFunctionStub*)
-{
-    return false;
-}
-}
-}
-}   // namespace f4m_1427102d0
-
-// @f4 0x1427102d0
-// BSScript::Internal::NativeFunctionStub::GetFunctionType   bsscriptutilities.cpp:1020
-namespace f4m_1427102e0 {
-namespace BSScript {
-class IFunction {
-public:
-    enum class FunctionType { kNormal, kPropertyGetter, kPropertySetter };
-};
-
-namespace Internal {
-class NativeFunctionStub;
-
-// src: RTTI and the modding community Papyrus function interface
-IFunction::FunctionType GetFunctionType(const NativeFunctionStub*)
-{
-    return IFunction::FunctionType::kNormal;
-}
-}
-}
-}   // namespace f4m_1427102e0
-
-// @f4 0x1427102e0
-// BSScript::Internal::NativeFunctionStub::GetUserFlags   bsscriptutilities.cpp:1024
-namespace f4m_1427102f0 {
-// Reads the 32-bit field at offset 0x44.
-// src: reasoned name (field getter)
-
-uint32_t Internal_NativeFunctionStub_GetUserFlags(void* self)
-{
-    return *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x44);
-}
-}   // namespace f4m_1427102f0
-
-// @f4 0x1427102f0
-// BSScript::Internal::NativeFunctionStub::GetDocString   bsscriptutilities.cpp:1028
-namespace f4m_142710300 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint8_t unk48;
-};
-
-void* Internal_NativeFunctionStub_GetDocString(UnkObject* self) {
-    return &self->unk48;
-}
-}   // namespace f4m_142710300
-
-// @f4 0x142710300
-// BSScript::Internal::NativeFunctionStub::InsertLocals   bsscriptutilities.cpp:1032
-namespace f4m_142710310 {
-namespace BSScript {
-namespace Internal {
-class NativeFunctionStub;
-}
-}
-
-void Internal_NativeFunctionStub_InsertLocals(BSScript::Internal::NativeFunctionStub*)
-{
-}
-}   // namespace f4m_142710310
 
 // @f4 0x142710310
 // BSScript::Internal::NativeFunctionStub::Call   bsscriptutilities.cpp:1042
@@ -3737,73 +3480,6 @@ int Internal_NativeFunctionStub_Call(Stub_142710320* aThis, Stack_142710320*& aS
     return 0;
 }
 }   // namespace f4m_142710320
-
-// @f4 0x142710440
-// BSScript::Internal::NativeFunctionStub::GetSourceFilename   bsscriptutilities.cpp:1063
-namespace f4m_142710450 {
-extern char sNativeFileNameC_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* Internal_NativeFunctionStub_GetSourceFilename() const;
-};
-
-const void* BGSProcedureRangeExecState::Internal_NativeFunctionStub_GetSourceFilename() const
-{
-    return &sNativeFileNameC_f;
-}
-}   // namespace f4m_142710450
-
-// @f4 0x142710450
-// BSScript::Internal::NativeFunctionStub::TranslateIPToLineNumber   bsscriptutilities.cpp:1069
-namespace f4m_142710460 {
-// Clears the result and returns false.
-bool Internal_NativeFunctionStub_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
-{
-    *result = 0.0f;
-    return false;
-}
-}   // namespace f4m_142710460
-
-// @f4 0x142710550
-// BSScript::Internal::NativeFunctionStub::CanBeCalledFromTasklets   bsscriptutilities.cpp:1087
-namespace f4m_142710560 {
-// src: RTTI (these are slots of BSScript::Internal::NativeFunctionStub). Stand-in
-// for the wider part of that object, which holds a flag byte at offset 0x41.
-struct NativeFunctionStubFlags {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint16_t unk3a;
-    uint32_t unk3c;
-    uint8_t unk40;
-    uint8_t flag41;
-};
-
-// Returns the flag byte at offset 0x41.
-uint8_t Internal_NativeFunctionStub_CanBeCalledFromTasklets(NativeFunctionStubFlags* self)
-{
-    return self->flag41;
-}
-}   // namespace f4m_142710560
-
-// @f4 0x142710560
-// BSScript::Internal::NativeFunctionStub::SetCallableFromTasklets   bsscriptutilities.cpp:1091
-namespace f4m_142710570 {
-// Writes the byte field at offset 0x41.
-// src: reasoned name (field setter)
-
-void Internal_NativeFunctionStub_SetCallableFromTasklets(void* self, char value)
-{
-    *reinterpret_cast<char*>(static_cast<char*>(self) + 0x41) = value;
-}
-}   // namespace f4m_142710570
 
 // @f4 0x142710570
 // BSScript::TypeAsString   bsscriptutilities.cpp:1115

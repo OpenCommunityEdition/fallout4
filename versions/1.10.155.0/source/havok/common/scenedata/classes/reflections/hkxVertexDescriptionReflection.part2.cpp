@@ -2,28 +2,6 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141ab49f0
-// hkxVertexDescription::staticClass   hkxvertexdescriptionreflection.cpp:154
-namespace f4m_141ab4a00 {
-extern unsigned char hkxVertexDescriptionClass_f[];
-
-void* hkxVertexDescription_staticClass()
-{
-    return hkxVertexDescriptionClass_f;
-}
-}   // namespace f4m_141ab4a00
-
-// @f4 0x141ab4a00
-// hkxVertexDescription::ElementDecl::staticClass   hkxvertexdescriptionreflection.cpp:102
-namespace f4m_141ab4a10 {
-extern unsigned char hkxVertexDescriptionElementDeclClass_f[];
-
-void* hkxVertexDescription_ElementDecl_staticClass()
-{
-    return hkxVertexDescriptionElementDeclClass_f;
-}
-}   // namespace f4m_141ab4a10
-
 // @f4 0x141ab4a10
 // finishLoadedObjecthkxVertexDescriptionElementDecl   hkxvertexdescriptionreflection.cpp:109
 namespace f4m_141ab4a20 {

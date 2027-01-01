@@ -1,17 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for SummonCreatureEffect.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) CheckLineOfSightFilterMisc;
 class __declspec(dllexport) ActiveEffect;
 class __declspec(dllexport) SummonCreatureEffect;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathingavoidnode.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/summoncreatureeffect.h"
 #include "game/magic/summoncreatureeffect.local.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tempeffects/bstempeffect.h"
 
 template BSPathingAvoidNode && std::move<BSPathingAvoidNode &>(BSPathingAvoidNode &);

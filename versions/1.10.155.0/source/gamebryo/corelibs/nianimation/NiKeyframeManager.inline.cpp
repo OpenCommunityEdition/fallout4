@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiKeyframeManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiKeyframeManager;
+class __declspec(dllexport) NiSequence;
 
 #include "gamebryo/corelibs/nianimation/nikeyframemanager.h"
 #include "gamebryo/corelibs/nianimation/nisequence.h"

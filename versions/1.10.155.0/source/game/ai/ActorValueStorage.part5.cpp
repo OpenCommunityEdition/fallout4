@@ -799,47 +799,6 @@ void SomeClass::CopyArraysLocked(const SomeClass& other) {
 }
 }   // namespace f4m_140e26450
 
-// @f4 0x140e267b0
-// <lambda_c51f23734ea408a9240c0919ff65dd08>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e267c0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_c51f2373_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e267c0
-
-// @f4 0x140e26840
-// <lambda_40c5c1bc54a0669a6cf180f0fea251e5>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e26850 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_40c5c1bc_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140e26850
-
-// @f4 0x140e26860
-// <lambda_40c5c1bc54a0669a6cf180f0fea251e5>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e26870 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_40c5c1bc(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140e26870
-
 // @f4 0x140e26c20
 // BSTArray<BSTTuple<unsigned int,Modifiers>,BSTArrayHeapAllocator>::ConstructItems<BSTTuple<unsigned int,Modifiers> const &>   bstarray.inl:1352
 namespace f4m_140e26c30 {
@@ -1127,26 +1086,3 @@ bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
     return ok;
 }
 }   // namespace f4m_140e27c90
-
-// @f4 0x142aa7cb0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa7cc0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa7cc0
-
-// @f4 0x142bdf390
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bdf3a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bdf3a0

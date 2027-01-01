@@ -4,19 +4,31 @@ class __declspec(dllexport) FaderMenuDisplayState;
 struct __declspec(dllexport) FaderData;
 class __declspec(dllexport) FaderMenu;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/imenu.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/menus/fadermenu.h"
 #include "game/interface/uimessagedata.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template FaderData * BSBetaDyncast<FaderData *, IUIMessageData *>(IUIMessageData *);
 template void BSTGlobalEvent::Notify<FaderMenuDisplayState>(FaderMenuDisplayState const &);
@@ -30,6 +42,7 @@ template BSTSmartPointer<IFadeDoneCallback, ::BSTSmartPointerIntrusiveRefCount>:
 template BSTValueEvent<NiColorA>::BSTValueEvent(NiColorA const &);
 template BSTValueEvent<NiColorA>::BSTValueEvent();
 template BSTValueEventSource<FaderMenuDisplayState>::BSTValueEventSource();
+template TMenuFactory<FaderMenu, g_pFaderMenuNameA>::TMenuFactory(void (*)());
 template BSTArrayConstIterator<BSTEventSink<FaderMenuDisplayState> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *>::~BSTArrayIterator();
 template BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>::~BSTEventSink();
@@ -47,6 +60,7 @@ template IFadeDoneCallback * BSTSmartPointerIntrusiveRefCount<IFadeDoneCallback>
 template void BSTValueEventSource<FaderMenuDisplayState>::BroadcastEvent();
 template void BSTValueEventSource<FaderMenuDisplayState>::ClearValue();
 template void BSTValueEventSource<FaderMenuDisplayState>::ClearValueIfHasValue();
+template IMenu * TMenuFactory<FaderMenu, g_pFaderMenuNameA>::CreateMenu(UIMessage const &);
 template bool BSTOptional<NiColorA>::IsEqualValue(NiColorA const &) const;
 template void BSTEventSource<FaderMenuDisplayState>::Notify(FaderMenuDisplayState const &);
 template BSEventNotifyControl BSTValueEventSource<FaderMenuDisplayState>::ProcessEvent(BSTValueRequestEvent<FaderMenuDisplayState> const &, BSTEventSource<BSTValueRequestEvent<FaderMenuDisplayState>> *);
@@ -57,3 +71,7 @@ template bool BSTValueEventSource<FaderMenuDisplayState>::SetValueIfDifferent(Ni
 template void BSTEventSource<BSTValueRequestEvent<FaderMenuDisplayState>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *);
 template BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *> BSTArray<BSTEventSink<FaderMenuDisplayState> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *> BSTArray<BSTEventSink<FaderMenuDisplayState> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template FaderData & mustDerefHelper::mustDerefT<FaderData>(FaderData *, char const *);
+#endif

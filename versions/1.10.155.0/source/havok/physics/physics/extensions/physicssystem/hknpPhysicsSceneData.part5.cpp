@@ -96,34 +96,6 @@ void* hknpPhysicsSceneData_getBodyCinfo(void* self, int index)
 }
 }   // namespace f4m_141f93c30
 
-// @f4 0x141f93c60
-// hknpPhysicsSceneData::accessBodyCinfo   hknpphysicsscenedata.cpp:95
-namespace f4m_141f93c70 {
-// src: PC_PDB_2019 0x141f93c70
-
-struct hknpBodyCinfo;
-
-struct hknpBodyId
-{
-    unsigned int m_value;
-};
-
-class hknpPhysicsSceneData
-{
-public:
-    const hknpBodyCinfo* getBodyCinfo(hknpBodyId bodyId) const;
-
-    // Mutable access for the scene builder; the shape data itself is read-only
-    // through the const accessor.
-    hknpBodyCinfo* accessBodyCinfo(hknpBodyId bodyId);
-};
-
-hknpBodyCinfo* hknpPhysicsSceneData::accessBodyCinfo(hknpBodyId bodyId)
-{
-    return const_cast<hknpBodyCinfo*>(getBodyCinfo(bodyId));
-}
-}   // namespace f4m_141f93c70
-
 // @f4 0x141f93c80
 // hknpPhysicsSceneData::tryRemoveShape   hknpphysicsscenedata.cpp:128
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

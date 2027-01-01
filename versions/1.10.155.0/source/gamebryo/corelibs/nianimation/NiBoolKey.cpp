@@ -31,6 +31,16 @@ int NiBoolKey::RegisterLoader() {
     return 1;
 }
 
+void NiBoolKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, NiAnimationKey::KeyType eType) {
+    NiAnimationKey::ms_curves[eType + eContent * 3 * 2] = ComputeMaxCurvature;
+    NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = 0;
+    NiAnimationKey::ms_interps[eType + eContent * 3 * 2] = Interpolate;
+    NiAnimationKey::ms_interpd1s[eType + eContent * 3 * 2] = InterpolateD1;
+    NiAnimationKey::ms_interpd2s[eType + eContent * 3 * 2] = InterpolateD2;
+    NiAnimationKey::ms_equals[eType + eContent * 3 * 2] = Equal;
+    NiAnimationKey::ms_fillderived[eType + eContent * 3 * 2] = FillDerivedVals;
+}
+
 void NiBoolKey::SetDefault(bool bDefault) {
     ms_bDefault = bDefault;
 }

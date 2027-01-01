@@ -218,32 +218,6 @@ bool TESRegionPointList::LoadPoints(TESFile *apFile) {
 }
 }   // namespace f4m_1402970b0
 
-// @f4 0x1402972b0
-// TESRegionPointList::GetDistanceInsideAtMax   tesregionpointlist.cpp:182
-namespace f4m_1402972c0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402972c0 {
-    uint8_t unknown0[44];
-    int value;
-};
-
-// Reads the value through argument 1.
-int TESRegionPointList_GetDistanceInsideAtMax(Owner_1402972c0* p) { return p->value; }
-}   // namespace f4m_1402972c0
-
-// @f4 0x1402972c0
-// TESRegionPointList::SetDistanceInsideAtMax   tesregionpointlist.cpp:190
-namespace f4m_1402972d0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1402972d0 {
-    uint8_t unknown0[44];
-    int value;
-};
-
-// Stores the incoming value into the object's field.
-void TESRegionPointList_SetDistanceInsideAtMax(Owner_1402972d0* p, int value) { p->value = value; }
-}   // namespace f4m_1402972d0
-
 // @f4 0x140297660
 // TESRegionPointList::RemoveRPL   tesregionpointlist.cpp:309
 namespace f4m_140297670 {
@@ -814,123 +788,6 @@ bool TESRegionPointList::SegmentIntersects(const TESRegionPoint* start, const TE
 }
 }   // namespace f4m_140298800
 
-// @f4 0x1402989d0
-// <lambda_0e671296c02f687274e2de47bd3e9482>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402989e0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_0e671296_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402989e0
-
-// @f4 0x140298a50
-// <lambda_e10049c86b9d4766c0b5fc9628913aad>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140298a60 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e10049c8_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140298a60
-
-// @f4 0x140298ae0
-// <lambda_e9d86f48fd1022ba11aa9c51245cb88f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140298af0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e9d86f48_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140298af0
-
-// @f4 0x140298b30
-// <lambda_e9d86f48fd1022ba11aa9c51245cb88f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140298b40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e9d86f48(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140298b40
-
-// @f4 0x140298bb0
-// <lambda_9278667ee9a10238c51f2caf53e9a602>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140298bc0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_9278667e_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140298bc0
-
-// @f4 0x140298bd0
-// <lambda_9278667ee9a10238c51f2caf53e9a602>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140298be0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_9278667e(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140298be0
-
 // @f4 0x140298c30
 // TESRegionPointList::ScaleResult::ScaleResult
 namespace f4m_140298c40 {
@@ -1143,15 +1000,3 @@ void BSSimpleList_RemoveHead(ItemList* list, NodeCallback callback, void* contex
     }
 }
 }   // namespace f4m_140299090
-
-// @f4 0x1429bf780
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429bf790 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429bf790

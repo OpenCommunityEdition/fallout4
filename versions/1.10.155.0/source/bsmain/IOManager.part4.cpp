@@ -74,28 +74,6 @@ void BSTaskThread_dtor(BSTaskThread* object)
 }
 }   // namespace f4m_141ca2200
 
-// @f4 0x141ca2230
-// BSTaskThread::SignalTask   iomanager.cpp:70
-namespace f4m_141ca2240 {
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
-
-struct Thread_141ca2240 {
-    char unk00[0x40];
-    unsigned long threadId;  // 40
-    char unk44[0x44];
-    void* event;             // 88
-};
-
-// src: Windows imports (GetCurrentThreadId, SetEvent); wakes the thread unless called from it. Name unknown.
-void BSTaskThread_SignalTask(Thread_141ca2240* thread)
-{
-    if (GetCurrentThreadId() != thread->threadId) {
-        SetEvent(thread->event);
-    }
-}
-}   // namespace f4m_141ca2240
-
 // @f4 0x141ca2270
 // BSTaskThread::Pause   iomanager.cpp:94
 namespace f4m_141ca2280 {
@@ -1295,35 +1273,6 @@ extern "C" void IOManager_Pause(Cls_141ca40a0* self)
 }
 }   // namespace f4m_141ca40a0
 
-// @f4 0x141ca40f0
-// IOManager::Resume   iomanager.cpp:1521
-namespace f4m_141ca4100 {
-extern "C" bool BSTaskThread_Resume(void* self);
-extern "C" void BSTEventSource_Notify(void* self, void* arg);
-
-struct Cls_141ca4100 {
-    uint8_t unk00[0x8];
-    uint8_t unk08[0x13b8];
-    void* ptr13c0;
-    uint8_t unk13c8[0x50];
-    void (*fn1418)();
-    uint8_t unk1420[0x18];
-    uint8_t flag1438;
-};
-
-extern "C" void IOManager_Resume(Cls_141ca4100* self)
-{
-    if (BSTaskThread_Resume(self->ptr13c0)) {
-        if (self->fn1418 != nullptr) {
-            self->fn1418();
-        }
-        self->flag1438 = 0;
-    }
-    uint32_t local = 3;
-    BSTEventSource_Notify(&self->unk08[0], &local);
-}
-}   // namespace f4m_141ca4100
-
 // @f4 0x141ca4150
 // IOManager::GetCumulativeBucketCount   iomanager.cpp:1489
 namespace f4m_141ca4160 {
@@ -1350,25 +1299,6 @@ unsigned int IOManager::GetCumulativeBucketCount(unsigned int aiBucket) const
     return uiTotal;
 }
 }   // namespace f4m_141ca4160
-
-// @f4 0x141ca4180
-// IOManager::RegisterResourceDB   iomanager.cpp:1588
-namespace f4m_141ca4190 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x1380];
-    unsigned char m1380; // +0x1380
-};
-
-void BSTArray_Add(void*);
-
-void IOManager_RegisterResourceDB(Object* apArg1)
-{
-    BSTArray_Add(&apArg1->m1380);
-}
-}   // namespace f4m_141ca4190
 
 // @f4 0x141ca41a0
 // IOManager::UnregisterAllResourceDB   iomanager.cpp:1594
@@ -2119,15 +2049,6 @@ void IOManager_InstallSystemTask(PendingRegistry* registry, PendingEntry* entry)
     scope.Leave();
 }
 }   // namespace f4m_141ca44b0
-
-// @f4 0x141ca45b0
-// IOManager::SetThreadAffinityEnabled   iomanager.cpp:1800
-namespace f4m_141ca45c0 {
-// Does nothing (an empty override or callback).
-void IOManager_SetThreadAffinityEnabled()
-{
-}
-}   // namespace f4m_141ca45c0
 
 // @f4 0x141ca45c0
 // IOManager::OnTaskLoopExit   iomanager.cpp:1649
@@ -3053,59 +2974,6 @@ bool IOTask_GetDescription(void* receiver, char* dest, unsigned int count)
 }
 }   // namespace f4m_141ca4c50
 
-// @f4 0x141ca4c70
-// IOTask::Run   iomanager.cpp:442
-namespace f4m_141ca4c80 {
-class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask;
-
-void IOTask_Run(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask*)
-{
-}
-}   // namespace f4m_141ca4c80
-
-// @f4 0x141ca4c80
-// IOTask::Cancel   iomanager.cpp:472
-namespace f4m_141ca4c90 {
-class AttachDistant3DTask;
-
-void IOTask_Cancel(AttachDistant3DTask*)
-{
-}
-}   // namespace f4m_141ca4c90
-
-// @f4 0x141ca4c90
-// IOTask::Process   iomanager.cpp:455
-namespace f4m_141ca4ca0 {
-class AddCellGrassTask;
-
-bool IOTask_Process(const AddCellGrassTask*)
-{
-    return false;
-}
-}   // namespace f4m_141ca4ca0
-
-// @f4 0x141ca4ca0
-// IOTask::PostProcess   iomanager.cpp:459
-namespace f4m_141ca4cb0 {
-class AudioLoadForPlaybackTask;
-
-void IOTask_PostProcess(AudioLoadForPlaybackTask*)
-{
-}
-}   // namespace f4m_141ca4cb0
-
-// @f4 0x141ca4cb0
-// IOTask::Requeue   iomanager.cpp:467
-namespace f4m_141ca4cc0 {
-extern void* pIOManager;
-void IOManager_RequeueTask(void*, void*, int);
-
-void IOTask_Requeue(void* apArg1, int apArg2)
-{
-    IOManager_RequeueTask(pIOManager, apArg1, apArg2);
-}
-}   // namespace f4m_141ca4cc0
-
 // @f4 0x141ca4cd0
 // IOTask::GenerateKey   iomanager.cpp:462
 namespace f4m_141ca4ce0 {
@@ -3131,57 +2999,6 @@ void IOTask::GenerateKey() {
     key.value = static_cast<unsigned short>(sequence) + ((uint64_t(4) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
 }   // namespace f4m_141ca4ce0
-
-// @f4 0x141ca4d20
-// IOTask::TryCompleteTask   iomanager.cpp:448
-namespace f4m_141ca4d30 {
-class Task_141ca4d30 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-};
-
-// src: reasoned; runs vtable slot 2 and returns true. Name unknown.
-bool IOTask_TryCompleteTask(Task_141ca4d30* task)
-{
-    task->Slot02();
-    return true;
-}
-}   // namespace f4m_141ca4d30
-
-// @f4 0x141ca4d40
-// IOSystemTask::IOSystemTask   iomanager.cpp:1790
-namespace f4m_141ca4d50 {
-template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
-struct B { unsigned int m8; B() : m8(0) {} };
-// src: RTTI
-struct IOSystemTask : B { virtual ~IOSystemTask(); char p10[4]; unsigned __int64 m10; unsigned __int64 m18; IOSystemTask(); };
-// src: RTTI
-IOSystemTask::IOSystemTask() : m10(0), m18(0) {}
-}   // namespace f4m_141ca4d50
-
-// @f4 0x141ca4d70
-// IOSystemTask::~IOSystemTask   iomanager.cpp:1794
-namespace f4m_141ca4d80 {
-// The destructor of IOSystemTask: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class IOSystemTask {
-public:
-    virtual ~IOSystemTask();
-};
-
-IOSystemTask::~IOSystemTask()
-{
-}
-}   // namespace f4m_141ca4d80
-
-// @f4 0x141ca4d90
-// <lambda_05ba3c6c356cefee3a53f3eba55e51c1>::<lambda_05ba3c6c356cefee3a53f3eba55e51c1>   iomanager.cpp:191
-namespace f4m_141ca4da0 {
-void* lambda_05ba3c6c_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_141ca4da0
 
 // @f4 0x141ca4da0
 // <lambda_05ba3c6c356cefee3a53f3eba55e51c1>::operator()   iomanager.cpp:191
@@ -3640,107 +3457,6 @@ void lambda_15ebfcc2adbc6197d977024eab38e4a6::operator()(NiPointer<IOTask>& arsp
     __this->Ctrl.Decrement();
 }
 }   // namespace f4m_141ca4f30
-
-// @f4 0x141ca5070
-// <lambda_c980855c2dd0fa23efe263bc6f07a664>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141ca5080 {
-struct BSResource_Entry;
-
-struct BSResource_RHandleType {
-    unsigned int pEntry;
-};
-
-extern void *DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void *pStreamer, BSResource_Entry *pEntry, unsigned int pEntryInt);
-
-// Lambda operator for IOManager texture rescheduling // src: PDB 1.10.155
-bool lambda_c980855c_op_call(BSResource_RHandleType *aHandle, BSResource_Entry **ppEntry)
-{
-    BSResource_Entry *pEntry = *ppEntry;
-    if (pEntry != nullptr) {
-        void *pStreamer = (void *)((char *)DAT_1458d0800 + 0x200);
-        unsigned int entryId = aHandle->pEntry;
-        BSResource_Streamer_RescheduleEntry(pStreamer, pEntry, entryId);
-    }
-    return false;
-}
-}   // namespace f4m_141ca5080
-
-// @f4 0x141ca5100
-// <lambda_f470e759128660766c96343c8b7a179b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141ca5110 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_f470e759_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141ca5110
-
-// @f4 0x141ca5120
-// <lambda_f470e759128660766c96343c8b7a179b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141ca5130 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1458d0800;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_f470e759(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, item);
-    return true;
-}
-}   // namespace f4m_141ca5130
-
-// @f4 0x141ca5150
-// BSTArray<IOManager::DBEntry,BSTArrayHeapAllocator>::Add<BSResource::IEntryDB *,unsigned int,unsigned int>   bstarray.inl:653
-namespace f4m_141ca5160 {
-struct Object;
-struct Elem1_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Elem1_0
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned char u14;
-	char pad15[0x3];
-};
-
-
-
-unsigned int BSTArray_Add(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
-	{
-	v1->u0 = auiArg1;
-	v1->u8 = (unsigned int)auiArg2;
-	v1->uc = (unsigned int)auiArg3;
-	v1->u10 = (unsigned int)auiArg2;
-	v1->u14 = 0;
-	}
-	}
-	return r0;
-}
-}   // namespace f4m_141ca5160
 
 // @f4 0x141ca5560
 // BSTIntrusiveRBTree<IOTask,unsigned __int64,IOManagerScheduleAccess>::Iterate<BSTIntrusiveRBTree<IOTask,unsigned __int64,IOManagerScheduleAccess>::LeftRight>   bstintrusiverbtree.h:45
@@ -4403,37 +4119,6 @@ IOManagerThread* IOManagerThread_scalar_deleting_destructor(IOManagerThread* sel
 }
 }   // namespace f4m_141ca63a0
 
-// @f4 0x141ca6400
-// IOSystemTask::`scalar deleting destructor'
-namespace f4m_141ca6410 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (IOSystemTask, vtable slot 0 is its scalar deleting destructor)
-class IOSystemTask
-{
-public:
-	virtual ~IOSystemTask() {}
-
-	void* IOSystemTask_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IOSystemTask::IOSystemTask_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IOSystemTask::~IOSystemTask();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141ca6410
-
 // @f4 0x141ca6450
 // IOTask::`scalar deleting destructor'
 namespace f4m_141ca6460 {
@@ -4737,26 +4422,3 @@ void WaitForWorkerCompletion(const void *worker) {
   }
 }
 }   // namespace f4m_141ca7a90
-
-// @f4 0x142af43d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142af43e0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142af43e0
-
-// @f4 0x142bfe380
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bfe390 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfe390

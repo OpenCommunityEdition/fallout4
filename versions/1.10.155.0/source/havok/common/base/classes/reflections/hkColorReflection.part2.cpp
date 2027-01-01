@@ -2,17 +2,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de70c0
-// hkColor::staticClass   hkcolorreflection.cpp:54
-namespace f4m_141de70d0 {
-extern unsigned char hkColorClass_f[];
-
-void* hkColor_staticClass()
-{
-    return hkColorClass_f;
-}
-}   // namespace f4m_141de70d0
-
 // @f4 0x141de70d0
 // cleanupLoadedObjecthkColor   hkcolorreflection.cpp:61
 namespace f4m_141de70e0 {

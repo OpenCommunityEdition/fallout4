@@ -5,6 +5,7 @@ class __declspec(dllexport) NiPathController;
 #include "gamebryo/corelibs/nianimation/nipathcontroller.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiPathController>>(NiBinaryStream &, NiTFlags<unsigned short, NiPathController> *, unsigned int);

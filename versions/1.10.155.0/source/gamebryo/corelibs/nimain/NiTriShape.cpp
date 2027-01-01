@@ -1,3 +1,4 @@
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitribasedgeom.h"
@@ -11,6 +12,14 @@ NiTriShape::NiTriShape() {
 }
 
 NiTriShape::~NiTriShape() {
+}
+
+void NiTriShape::CopyMembers(NiTriShape *pkDest, NiCloningProcess &kCloning) {
+    NiTriBasedGeom::CopyMembers(pkDest, kCloning);
+}
+
+void NiTriShape::CopyTo(NiTriShape *pkDest, NiCloningProcess &kCloning) {
+    NiTriBasedGeom::CopyMembers(pkDest, kCloning);
 }
 
 namespace CreateNS_NiTriShape {

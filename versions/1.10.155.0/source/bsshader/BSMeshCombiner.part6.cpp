@@ -370,47 +370,6 @@ int lambda_3b1d1956_op_call(Captures* c, Source* source) {
 }
 }   // namespace f4m_14283e890
 
-// @f4 0x14283e930
-// <lambda_a07f230ebf57d5f27bd674ca16ed3a43>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14283e940 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_a07f230e_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14283e940
-
-// @f4 0x14283ea40
-// <lambda_8b4ae03970f72a6a38080ce2d066df0a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14283ea50 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8b4ae039_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_14283ea50
-
-// @f4 0x14283ea60
-// <lambda_8b4ae03970f72a6a38080ce2d066df0a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14283ea70 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_8b4ae039(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_14283ea70
-
 // @f4 0x14283eec0
 // BSTBTreePolicy<void const *,unsigned short,MeshOffsetsEntry,BSTObjectArenaScrapAlloc,128,0>::InsertEntry<BSTBTreePolicy<void const *,unsigned short,MeshOffsetsEntry,BSTObjectArenaScrapAlloc,128,0>::Pr   bstbtree.h:531
 namespace f4m_14283eed0 {
@@ -945,18 +904,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_3(Tree_1428412d0* tree, const uint64_t
 }
 }   // namespace f4m_1428412d0
 
-// @f4 0x142b4be70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4be80 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142b4be80
-
 // @f4 0x142b4be80
 // `anonymous namespace'::`dynamic initializer for 'MarkerName''   bsmeshcombiner.cpp:49
 namespace f4m_142b4be90 {
@@ -973,16 +920,6 @@ void init_MarkerName()
     atexit_f(destroy_MarkerName);
 }
 }   // namespace f4m_142b4be90
-
-// @f4 0x142c094c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c094d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142c094d0
 
 // @f4 0x142c094d0
 // `anonymous namespace'::`dynamic atexit destructor for 'MarkerName''

@@ -27,14 +27,12 @@ struct __declspec(dllexport) hkpSetLocalTransformsConstraintAtom;
 struct __declspec(dllexport) hkpSetLocalTranslationsConstraintAtom;
 struct __declspec(dllexport) hkpSetupStabilizationAtom;
 
-#include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
-#ifdef BETAVERSION
 #include "havok/common/base/math/functions/hkmathfuncs.h"
-#endif
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/hkpconstraintinfo.h"
+#include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 
-template hkpConstraintAtom const * hkAddByteOffsetConst<hkpConstraintAtom const>(hkpConstraintAtom const *, __int64);
-
-#ifdef BETAVERSION
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 int (*phkMath__max2_int)(int, int) = &hkMath::_max2<int>;
-#endif
+template hkpConstraintAtom const * hkAddByteOffsetConst<hkpConstraintAtom const>(hkpConstraintAtom const *, __int64);

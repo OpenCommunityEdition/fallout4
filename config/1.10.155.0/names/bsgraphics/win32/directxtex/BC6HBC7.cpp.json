@@ -73,7 +73,6 @@
 "?DirectX_D3DXEncodeBC6HU@f4m_141d62a00@@YAXPEAX0@Z": "?D3DXEncodeBC6HU@DirectX@@YAXPEAEPEBT__m128@@K@Z",
 "?DirectX_D3DXEncodeBC7@f4m_141d62a20@@YAXXZ": "?D3DXEncodeBC7@DirectX@@YAXPEAEPEBT__m128@@K@Z",
 "?DirectX_D3DX_BC6H_Encode@f4m_141d62a00@@YAXPEAXH0@Z": "?Encode@D3DX_BC6H@DirectX@@QEAAX_NQEBVHDRColorA@2@@Z",
-"?DirectX_D3DX_BC6H_FinishUnquantize@f4m_141d5c180@@YAHH_N@Z": "?FinishUnquantize@D3DX_BC6H@DirectX@@CAHH_N@Z",
 "?DirectX_D3DX_BC6H_MapColors@f4m_141d5dff0@@YAMPEBUBC6HEncoder@1@PEBUBC6HEncodeParams@1@_K2PEB_K@Z": "?MapColors@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@_K1PEB_K@Z",
 "?DirectX_D3DX_BC6H_MapColorsQuantized@f4m_141d5cac0@@YAMPEBUBC6HEncoder@1@PEBUBC6HEncodeParams@1@PEBUBC6HIntegerColor@1@_KAEBUBC6HEndpointPair@1@@Z": "?MapColorsQuantized@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KAEBUINTEndPntPair@2@@Z",
 "?DirectX_D3DX_BC6H_PerturbOne@f4m_141d5cac0@@YAMPEBUBC6HEncoder@1@PEBUBC6HEncodeParams@1@PEBUBC6HIntegerColor@1@_KEAEBUBC6HEndpointPair@1@AEAU51@MH@Z": "?PerturbOne@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KEAEBUINTEndPntPair@2@AEAU52@MH@Z",

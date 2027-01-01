@@ -5,6 +5,7 @@ namespace ActorUtils { class __declspec(dllexport) ArmorRatingVisitorBase; }
 class __declspec(dllexport) ActorValue;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -12,18 +13,11 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bsttuple.h"
-#include "bsmain/bsmodeldb.h"
-#include "bsmain/bsqueuedresourcecollection.h"
-#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/misc/actorutils.h"
+#include "game/misc/actorutils.local.h"
 #include "shared/ai/actorvalue.h"
-#include "shared/fileio/tesdatahandler.h"
-#include "shared/formcomponents/tesform.h"
-#include "shared/misc/bgsinventoryitem.h"
-#include "shared/misc/bgsinventorylist.h"
-#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdamagetype.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
@@ -33,6 +27,7 @@ class __declspec(dllexport) ActorValue;
 template unsigned int BSTObjectArena<BSTTuple<ActorValueInfo const &, float>, BSTObjectArenaScrapAlloc, 32>::Add<ActorValueInfo const &, float>(ActorValueInfo const &, float);
 template unsigned int BSCRC32::CRC<BGSDamageType const *>(BGSDamageType const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BGSDamageType const *>(BGSDamageType const *const &, unsigned int, BSIntToType<8>);
+template void TESObjectREFR::ForEachEquippedItem<DamageResistanceCollector>(DamageResistanceCollector &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<int>(BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSDamageType const *const &, int &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSDamageType const *const &, int const &)>(void (&)(BGSDamageType const *const &, int const &), bool);
 template void ActorUtils::ModifyActorValueProperties<TESObjectARMO::InstanceData>(Actor &, TESObjectARMO::InstanceData const *, bool);
@@ -130,6 +125,7 @@ template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSScrapArrayAlloc
 
 #ifdef BETAVERSION
 template bool BSTArray<EquippedItem, BSTArrayHeapAllocator>::CopyTo<EquippedItem, BSScrapArrayAllocator>(BSTArray<EquippedItem, BSScrapArrayAllocator> &) const;
+template void TESObjectREFR::ForEachEquippedItem<ResistanceCollection>(ResistanceCollection &) const;
 template BSTScatterTableBase<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template void BSTObjectArena<BSTTuple<ActorValueInfo const &, float>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);

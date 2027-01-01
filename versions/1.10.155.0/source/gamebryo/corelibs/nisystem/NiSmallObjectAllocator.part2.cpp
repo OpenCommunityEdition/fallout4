@@ -202,41 +202,6 @@ extern "C" Cls_141b41580* NiFixedAllocator_ctor(Cls_141b41580* self)
 }
 }   // namespace f4m_141b41580
 
-// @f4 0x141b415c0
-// NiFixedAllocator::~NiFixedAllocator   nismallobjectallocator.cpp:203
-namespace f4m_141b415d0 {
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* apCriticalSection);
-void NiExternalAlignedFree(void* apMemory);
-void NiExternalFree(void* apMemory);
-
-struct NiFixedChunk
-{
-    void* pData;
-    uint64_t uiSize;
-};
-
-class NiFixedAllocator
-{
-public:
-    ~NiFixedAllocator();
-
-    char pad0[0x10];
-    NiFixedChunk* m_pChunks;
-    size_t m_uiNumChunks;
-    char pad20[0x20];
-    char m_kCriticalSection[0x28];
-};
-
-// src: PC_PDB_2019 0x141b415d0
-NiFixedAllocator::~NiFixedAllocator()
-{
-    for (size_t i = 0; i < m_uiNumChunks; ++i)
-        NiExternalAlignedFree(m_pChunks[i].pData);
-    NiExternalFree(m_pChunks);
-    DeleteCriticalSection(m_kCriticalSection);
-}
-}   // namespace f4m_141b415d0
-
 // @f4 0x141b41680
 // NiFixedAllocator::Allocate   nismallobjectallocator.cpp:253
 namespace f4m_141b41690 {
@@ -322,30 +287,6 @@ void* NiFixedAllocator::Allocate() {
     return result;
 }
 }   // namespace f4m_141b41690
-
-// @f4 0x141b41830
-// NiFixedAllocator::Deallocate   nismallobjectallocator.cpp:315
-namespace f4m_141b41840 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern "C" void* NiFixedAllocator_VicinityFind(void* self, void* arg);
-extern "C" void NiFixedAllocator_DoDeallocate(void* self, void* arg);
-
-struct Cls_141b41840 {
-    uint8_t unk00[0x30];
-    void* field30;
-    uint8_t unk38[0x8];
-    uint8_t cs40[0x28];
-};
-
-extern "C" void NiFixedAllocator_Deallocate(Cls_141b41840* self, void* arg)
-{
-    EnterCriticalSection(self->cs40);
-    self->field30 = NiFixedAllocator_VicinityFind(self, arg);
-    NiFixedAllocator_DoDeallocate(self, arg);
-    LeaveCriticalSection(self->cs40);
-}
-}   // namespace f4m_141b41840
 
 // @f4 0x141b41890
 // NiSmallObjectAllocator::NiSmallObjectAllocator   nismallobjectallocator.cpp:446

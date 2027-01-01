@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoremath.h"
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/imovementselectidle.h"
@@ -7,6 +8,7 @@
 #include "bspathfinding/movementarbitrationmaxweight.h"
 #include "bspathfinding/movementarbitrationscheme.h"
 #include "bspathfinding/movementarbitrationvectoradd.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmanager.h"
 #include "bspathfinding/movementmanager.local.h"
 #include "bspathfinding/movementmessageblocked.h"

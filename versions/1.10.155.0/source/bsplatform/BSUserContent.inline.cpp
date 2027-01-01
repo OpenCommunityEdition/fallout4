@@ -7,6 +7,7 @@
 #include "bsplatform/bsusercontent.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/arrayview.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/fixedstring.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/iterator.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedvector.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/stdallocator.h"
@@ -100,6 +101,10 @@ template unsigned int BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::QA
 template unsigned int BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::QAllocSize() const;
 template unsigned int BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::QAllocSize() const;
 template unsigned int BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::QAllocSize() const;
+template struct Emit<const char * (BSPlatform::BSUserContent::ReleaseNote::*)() const, &BSPlatform::BSUserContent::ReleaseNote::QDescription>;
+template struct Emit<const char * (BSPlatform::BSUserContent::ReleaseNote::*)() const, &BSPlatform::BSUserContent::ReleaseNote::QPublishedDate>;
+template struct Emit<const char * (BSPlatform::BSUserContent::ReleaseNote::*)() const, &BSPlatform::BSUserContent::ReleaseNote::QUpdatedDate>;
+template struct Emit<const char * (BSPlatform::BSUserContent::ReleaseNote::*)() const, &BSPlatform::BSUserContent::ReleaseNote::QVersionName>;
 template void BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>>);

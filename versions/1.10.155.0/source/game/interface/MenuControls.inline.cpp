@@ -8,6 +8,10 @@ class __declspec(dllexport) UI;
 class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) ControlMap;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -17,16 +21,25 @@ class __declspec(dllexport) ControlMap;
 #include "bscore/bstvalueevent.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsdevices/controlmap.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmenu/bsgfxeventbuffer.h"
 #include "bsmenu/ui.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menucontrols.h"
+#include "game/interface/menucontrols.local.h"
 #include "game/interface/pipboymanager.h"
 #include "shared/events/bgsapppausedevent.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 
 template void BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BGSAppPausedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BGSAppPausedEvent> *const &);

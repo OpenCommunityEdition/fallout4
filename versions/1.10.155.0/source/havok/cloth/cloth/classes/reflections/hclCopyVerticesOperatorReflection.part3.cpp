@@ -4,23 +4,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141dfb640
-// hclCopyVerticesOperator::staticClass   hclcopyverticesoperatorreflection.cpp:65
-namespace f4m_141dfb650 {
-extern char hclCopyVerticesOperatorClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hclCopyVerticesOperator_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hclCopyVerticesOperator_staticClass() const
-{
-    return &hclCopyVerticesOperatorClass_f;
-}
-}   // namespace f4m_141dfb650
-
 // @f4 0x141dfb690
 // cleanupLoadedObjecthclCopyVerticesOperator   hclcopyverticesoperatorreflection.cpp:78
 namespace f4m_141dfb6a0 {
@@ -105,95 +88,6 @@ hclCopyVerticesOperator::hclCopyVerticesOperator()
     type = 4;
 }
 }   // namespace f4m_141dfb6e0
-
-// @f4 0x141dfb710
-// hclCopyVerticesOperator::~hclCopyVerticesOperator   hclcopyverticesoperator.h:33
-namespace f4m_141dfb720 {
-struct Member10
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10 k10;
-};
-extern void* DAT_142e858f8[];
-void hkStringPtr_dtor(void* apThis);
-extern void* DAT_142c4a7c0[];
-
-void hclCopyVerticesOperator_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e858f8;
-	hkStringPtr_dtor(&apThis->k10);
-	apThis->pVtable = DAT_142c4a7c0;
-}
-}   // namespace f4m_141dfb720
-
-// @f4 0x141dfb7a0
-// hclCopyVerticesOperator::`scalar deleting destructor'
-namespace f4m_141dfb7b0 {
-struct Object;
-struct Result1;
-class Type2_58;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x2];
-	unsigned short ua;
-	char pad0c[0x4];
-	Member10_Object k10;
-};
-
-struct Result1
-{
-	char pad00[0x58];
-	Type2_58* p58;
-};
-
-class Type2_58
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2(Object*, unsigned int);
-};
-
-extern unsigned int hkMemoryRouter_s_memoryRouter;
-extern void* DAT_142e858f8[];
-extern void* DAT_142c4a7c0[];
-void hkStringPtr_dtor(void*);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-
-Object* hclCopyVerticesOperator_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->pVtable = DAT_142e858f8;
-	hkStringPtr_dtor(&apThis->k10);
-	apThis->pVtable = DAT_142c4a7c0;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	unsigned short v0 = apThis->ua;
-	unsigned int v1;
-	v1 = 0x38;
-	if ((unsigned short)v0 != 0xffff)
-	{
-	v1 = (unsigned short)v0;
-	}
-	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(apThis, v1);
-	}
-	return apThis;
-}
-}   // namespace f4m_141dfb7b0
 
 // @f4 0x142b0c550
 // `dynamic initializer for 'hclCopyVerticesOperatorClass''   hclcopyverticesoperatorreflection.cpp:62

@@ -3,11 +3,14 @@
 class __declspec(dllexport) hkxEnum;
 class __declspec(dllexport) hkxSparselyAnimatedEnum;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/scenedata/attributes/hkxsparselyanimatedenum.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/scenedata/attributes/hkxsparselyanimatedenum.h"

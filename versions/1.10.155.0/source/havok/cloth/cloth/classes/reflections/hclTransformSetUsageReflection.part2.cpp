@@ -3,28 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141e0a350
-// hclTransformSetUsage::staticClass   hcltransformsetusagereflection.cpp:144
-namespace f4m_141e0a360 {
-extern unsigned char hclTransformSetUsageClass_f[];
-
-void* hclTransformSetUsage_staticClass()
-{
-    return hclTransformSetUsageClass_f;
-}
-}   // namespace f4m_141e0a360
-
-// @f4 0x141e0a360
-// hclTransformSetUsage::TransformTracker::staticClass   hcltransformsetusagereflection.cpp:91
-namespace f4m_141e0a370 {
-extern unsigned char hclTransformSetUsageTransformTrackerClass_f[];
-
-void* hclTransformSetUsage_TransformTracker_staticClass()
-{
-    return hclTransformSetUsageTransformTrackerClass_f;
-}
-}   // namespace f4m_141e0a370
-
 // @f4 0x141e0a370
 // finishLoadedObjecthclTransformSetUsageTransformTracker   hcltransformsetusagereflection.cpp:98
 namespace f4m_141e0a380 {

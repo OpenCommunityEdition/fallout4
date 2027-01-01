@@ -169,40 +169,6 @@ BGSSoundKeywordMapping::BGSSoundKeywordMapping() : pDescriptor(0), pExteriorTail
 }
 }   // namespace f4m_1402dad70
 
-// @f4 0x1402dade0
-// BGSSoundKeywordMapping::~BGSSoundKeywordMapping   bgssoundkeywordmapping.cpp:37
-namespace f4m_1402dadf0 {
-struct Member28
-{
-	char data[0x30];
-};
-
-struct Member58
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x20];
-	Member28 k28;
-	Member58 k58;
-};
-extern void* DAT_142c6d9e8[];
-void BSTScatterTableBase_dtor(void* apThis);
-void BSTScatterTableBase_dtor_2(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-void BGSSoundKeywordMapping_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c6d9e8;
-	BSTScatterTableBase_dtor(&apThis->k58);
-	BSTScatterTableBase_dtor_2(&apThis->k28);
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_1402dadf0
-
 // @f4 0x1402dae20
 // BGSSoundKeywordMapping::GetReverbDescriptor   bgssoundkeywordmapping.cpp:219
 namespace f4m_1402dae30 {
@@ -251,22 +217,6 @@ void* ScatterTableFindValue_1402dae30(Owner_1402dae30* table, uint32_t key)
     return value;
 }
 }   // namespace f4m_1402dae30
-
-// @f4 0x1402db140
-// BGSSoundKeywordMapping::InitializeData   bgssoundkeywordmapping.cpp:42
-namespace f4m_1402db150 {
-extern float DAT_1436e1068;
-
-float BGSSoundKeywordMapping_InitializeData(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x90) = static_cast<uint64_t>(0);
-    const float value4 = DAT_1436e1068;
-    *reinterpret_cast<float*>(arg1 + 0x98) = value4;
-    return value4;
-}
-}   // namespace f4m_1402db150
 
 // @f4 0x1402db170
 // BGSSoundKeywordMapping::ClearData   bgssoundkeywordmapping.cpp:51
@@ -1552,51 +1502,6 @@ void BSTTupleUintBGSKeywordArrayScrap::BSScrapArray_dtor()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_1402dd380
-
-// @f4 0x1402dd930
-// BGSSoundKeywordMapping::`scalar deleting destructor'
-namespace f4m_1402dd940 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member28
-{
-	char data[0x30];
-};
-
-struct Member58
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x20];
-	Member28 k28;
-	Member58 k58;
-};
-extern void* DAT_142c6d9e8[];
-void BSTScatterTableBase_dtor(void* apThis);
-void BSTScatterTableBase_dtor_2(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-Object* BGSSoundKeywordMapping_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142c6d9e8;
-	BSTScatterTableBase_dtor(&apThis->k58);
-	BSTScatterTableBase_dtor_2(&apThis->k28);
-	TESForm_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_1402dd940
 
 // @f4 0x1429c0dc0
 // `anonymous namespace'::`dynamic initializer for 'sSoundKeywordMappingFactory''   bgssoundkeywordmapping.cpp:24

@@ -4,18 +4,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bc9ae0
-// NiTriBasedGeom::CopyMembers   nitribasedgeom.cpp:49
-namespace f4m_141bc9af0 {
-void NiGeometry_CopyMembers();
-
-void NiTriBasedGeom_CopyMembers(void)
-{
-    NiGeometry_CopyMembers();
-    return;
-}
-}   // namespace f4m_141bc9af0
-
 // @f4 0x141bc9b70
 // NiTriBasedGeom::GetRenderableTris   nitribasedgeom.cpp:99
 namespace f4m_141bc9b80 {

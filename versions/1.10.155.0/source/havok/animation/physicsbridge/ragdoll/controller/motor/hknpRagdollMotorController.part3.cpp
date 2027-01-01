@@ -5,52 +5,6 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a745e0
-// hknpRagdollMotorController::hknpRagdollMotorController   hknpragdollmotorcontroller.cpp:24
-namespace f4m_141a745f0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x38];
-	unsigned char uiValue;
-};
-extern void* DAT_142e002c8[];
-void hknpRagdollController_ctor(Object* apThis);
-
-Object* hknpRagdollMotorController_ctor(Object* apThis)
-{
-	hknpRagdollController_ctor(apThis);
-	apThis->pVtable = DAT_142e002c8;
-	apThis->uiValue = 1;
-	return apThis;
-}
-}   // namespace f4m_141a745f0
-
-// @f4 0x141a74610
-// hknpRagdollMotorController::~hknpRagdollMotorController   hknpragdollmotorcontroller.cpp:28
-namespace f4m_141a74620 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned int u18;
-	char pad1c[0x24];
-	unsigned char u40;
-};
-extern void* DAT_142e002c8[];
-void hknpRagdollMotorController_updateMotors(Object* apThis);
-void hknpRagdollController_dtor(Object* apThis);
-
-void hknpRagdollMotorController_dtor(Object* apThis)
-{
-	apThis->u18 = 0;
-	apThis->pVtable = DAT_142e002c8;
-	apThis->u40 = 1;
-	hknpRagdollMotorController_updateMotors(apThis);
-	hknpRagdollController_dtor(apThis);
-}
-}   // namespace f4m_141a74620
-
 // @f4 0x141a748e0
 // hknpRagdollMotorController::updateMotors   hknpragdollmotorcontroller.cpp:37
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -912,39 +866,3 @@ int hknpRagdollMotorController::updateMotors()
 }
 }   // namespace f4m_141a748f0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x141a74af0
-// hknpRagdollMotorController::`scalar deleting destructor'
-namespace f4m_141a74b00 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpRagdollMotorController_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141a74b00(hkObj* self, uint32_t flags) {
-    hknpRagdollMotorController_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x48 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141a74b00

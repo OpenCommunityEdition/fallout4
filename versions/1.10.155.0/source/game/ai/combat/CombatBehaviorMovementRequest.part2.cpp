@@ -164,53 +164,6 @@ void CombatMovementRequestFollowActor::Update()
 }
 }   // namespace f4m_140882c70
 
-// @f4 0x140883940
-// CombatBehaviorTree::AddConditionalSequenceNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard,bool (__cdecl CombatBlackboard::*)(CombatBlackboardFlag const *)const,CombatBlackboar   combatbehaviortree.inl:26
-namespace f4m_140883950 {
-// CombatBehaviorTree_AddConditionalSequenceNode: creates a node with CombatBehaviorTree_CreateConditionalNode, names it "ConditionalNode - <name>", hands it the context, and
-// returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
-// the result are private stand-ins in own words; BSFixedString's constructor and destructor and FormatTextBuffer are
-// bound by name; the format text is a shared global.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    void BSFixedString_op_assign(const BSFixedString& other);   // assignment
-
-    uint8_t unknown000[0x8];
-};
-
-struct Node
-{
-    uint8_t unknown000[0x8];
-    BSFixedString name;
-};
-
-class Result;
-class Creator;
-class Context;
-
-int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char DAT_142d0ca68[];   // "ConditionalNode - %s"
-Node* CombatBehaviorTree_CreateConditionalNode(Creator* creator, int unknown);
-void CombatBehaviorTreeNode_AddChild(Node* node, Context* context);
-void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* context);
-
-Result* CombatBehaviorTree_AddConditionalSequenceNode(Result* result, const char* name, Creator* creator, Context* context)
-{
-    Node* node = CombatBehaviorTree_CreateConditionalNode(creator, 0);
-    char text[0x104];
-    FormatTextBuffer(text, sizeof(text), DAT_142d0ca68, name);
-    node->name.BSFixedString_op_assign(BSFixedString(text));
-    CombatBehaviorTreeNode_AddChild(node, context);
-    CombatBehaviorTree_AddNode(result, name, context);
-    return result;
-}
-}   // namespace f4m_140883950
-
 // @f4 0x1408859e0
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::Enter   combatbehaviortreenode.inl:260
 namespace f4m_1408859f0 {

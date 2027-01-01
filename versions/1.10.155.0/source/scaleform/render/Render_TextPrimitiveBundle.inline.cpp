@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_TextPrimitiveBundle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) TextLayerPrimitive; } }
+namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) HMatrix; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextMeshProvider; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) RQEmitBuffer; } }
 
@@ -9,6 +11,7 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) RQEmitBuff
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_bundle.h"
 #include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_matrixpool.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_queue.h"
 #include "scaleform/render/render_textmeshprovider.h"

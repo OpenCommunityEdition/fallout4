@@ -1709,24 +1709,6 @@ void TerminalMenuUtils_PlayHolotapeMovie(void* object)
 }
 }   // namespace f4m_140bcba60
 
-// @f4 0x140bcbab0
-// TerminalMenuUtils::StopHolotapeMovie   terminalmenu.cpp:359
-namespace f4m_140bcbac0 {
-extern "C" void* TerminalMenuUtils_pHolotapeMovie;
-extern "C" void* DAT_1458d0ac8;
-extern "C" void* InterfaceStrings_QTerminalMenu();
-extern "C" void UIMessageQueue_AddMessage(void* self, void* arg, int flag);
-
-extern "C" void TerminalMenuUtils_StopHolotapeMovie(void* param)
-{
-    if (TerminalMenuUtils_pHolotapeMovie == param) {
-        void* rbx = DAT_1458d0ac8;
-        void* rax = InterfaceStrings_QTerminalMenu();
-        UIMessageQueue_AddMessage(rbx, rax, 1);
-    }
-}
-}   // namespace f4m_140bcbac0
-
 // @f4 0x140bcbb00
 // HackingGame::WordBucket::Shuffle   terminalmenu.cpp:1298
 namespace f4m_140bcbb10 {
@@ -2135,25 +2117,6 @@ int HackingGame_GetRowNum(uint32_t index)
     return -1;
 }
 }   // namespace f4m_140bcdec0
-
-// @f4 0x140bcdf00
-// HackingGame::GetColNum   terminalmenu.cpp:1270
-namespace f4m_140bcdf10 {
-extern float DAT_142d27274;
-extern float DAT_142c49180;
-
-int HackingGame_GetColNum(uint32_t value)
-{
-    if (value < 0x180)
-    {
-        float scaled = static_cast<float>(value);
-        scaled = scaled * DAT_142d27274;
-        scaled = scaled * DAT_142c49180;
-        return static_cast<int64_t>(scaled);
-    }
-    return -1;
-}
-}   // namespace f4m_140bcdf10
 
 // @f4 0x140bcdf40
 // HackingGame::CommonPositions   terminalmenu.cpp:1284
@@ -2773,20 +2736,6 @@ int lambda_3b6d3d398dc710432da1801cf3e1cafb::operator()(PipboyObject* apEntry) c
 }
 }   // namespace f4m_140bce840
 
-// @f4 0x140bcea00
-// <lambda_d9eb38892195049cbc1f64dac7f809fb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bcea10 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_d9eb3889_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bcea10
-
 // @f4 0x140bcea80
 // <lambda_4fb0397741f15ef09f0e8d2585aeb924>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140bcea90 {
@@ -2800,51 +2749,6 @@ bool lambda_4fb03977_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140bcea90
-
-// @f4 0x140bceb80
-// <lambda_58351bc37463869de2ac7648b08205f9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bceb90 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_58351bc3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bceb90
-
-// @f4 0x140bcece0
-// <lambda_df75aa3a3d0c6369a6ad7c8037cb59a5>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bcecf0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_df75aa3a_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140bcecf0
-
-// @f4 0x140bced00
-// <lambda_df75aa3a3d0c6369a6ad7c8037cb59a5>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bced10 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_df75aa3a(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140bced10
 
 // @f4 0x140bced50
 // <lambda_468933603d5582004b956517bb76717d>::operator()   bsqueuedresourcecollection.h:251
@@ -2873,37 +2777,6 @@ bool lambda_46893360_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140bced60
-
-// @f4 0x140bcee50
-// <lambda_6ff1789eaab3b6c8b42e1c1e5262ab70>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bcee60 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_6ff1789e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140bcee60
-
-// @f4 0x140bcee70
-// <lambda_6ff1789eaab3b6c8b42e1c1e5262ab70>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bcee80 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_6ff1789e(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, sink);
-    return true;
-}
-}   // namespace f4m_140bcee80
 
 // @f4 0x140bcef40
 // <lambda_8ca1b96e2a1cb43473b02f641bed68ba>::operator()   tesobjectrefr.h:1042
@@ -4590,65 +4463,6 @@ int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* v
 }
 }   // namespace f4m_140bd0a50
 
-// @f4 0x140bd0e20
-// TMenuFactory<TerminalMenu,&g_pTerminalMenuNameA>::TMenuFactory<TerminalMenu,&g_pTerminalMenuNameA>   tmenufactory.h:39
-namespace f4m_140bd0e30 {
-struct TerminalMenuRegistration;
-struct UIRegistry;
-struct UIRegistryStorage;
-struct MenuOpenContext;
-struct Menu;
-struct MenuContext;
-
-extern UIRegistry* DAT_1458d0898;
-extern UIRegistryStorage DAT_145a66dd0;
-UIRegistry* UI_ctor(UIRegistryStorage* storage);
-Menu* TMenuFactory_CreateMenu(const MenuContext& context);
-void UI_RegisterMenu(UIRegistry* registry, const char* name, Menu* (*create)(const MenuContext&), MenuOpenContext* context);
-
-inline UIRegistry* GetMenuRegistry()
-{
-    UIRegistry* registry = DAT_1458d0898;
-    if (!registry)
-    {
-        registry = UI_ctor(&DAT_145a66dd0);
-        DAT_1458d0898 = registry;
-    }
-    return registry;
-}
-
-TerminalMenuRegistration* TMenuFactory_ctor(TerminalMenuRegistration* registration, MenuOpenContext* context)
-{
-    UI_RegisterMenu(GetMenuRegistry(), "TerminalMenu", TMenuFactory_CreateMenu, context);
-    return registration;
-}
-}   // namespace f4m_140bd0e30
-
-// @f4 0x140bd0e80
-// TMenuFactory<TerminalMenuButtons,&g_pTerminalMenuButtonsNameA>::TMenuFactory<TerminalMenuButtons,&g_pTerminalMenuButtonsNameA>   tmenufactory.h:39
-namespace f4m_140bd0e90 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu_2(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the TerminalMenuButtons creator with the UI, creating the UI on first use.  src: STRING "TerminalMenuButtons"
-Registration* TMenuFactory_ctor_2(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "TerminalMenuButtons", TMenuFactory_CreateMenu_2, argument);
-    return registration;
-}
-}   // namespace f4m_140bd0e90
-
 // @f4 0x140bd0ee0
 // HolotapeMenuItemHandler::HolotapeMenuItemHandler   terminalmenu.cpp:86
 namespace f4m_140bd0ef0 {
@@ -5214,30 +5028,6 @@ namespace TerminalMenuUtils
 }
 }   // namespace f4m_140bd26f0
 
-// @f4 0x140bd2a90
-// BGSTerminal::MenuItem::GetDisplayText   bgsterminal.h:140
-namespace f4m_140bd2aa0 {
-struct Object140bd2aa0 {
-    char pad00[0x10];
-    void* child;       // 10
-    char pad18[0x0a];
-    uint8_t flags;     // 22
-    uint64_t BGSTerminal_MenuItem_GetDisplayText();
-};
-
-uint64_t BGSLocalizedString_QString(void* child);
-
-uint64_t Object140bd2aa0::BGSTerminal_MenuItem_GetDisplayText()
-{
-    if (flags & 8) {
-        void* c = child;
-        if (c)
-            return BGSLocalizedString_QString(c);
-    }
-    return 0;
-}
-}   // namespace f4m_140bd2aa0
-
 // @f4 0x140bd2ac0
 // HackingGame::GetLockedOut   terminalmenu.cpp:471
 namespace f4m_140bd2ad0 {
@@ -5252,26 +5042,6 @@ uint32_t HackingGame_GetLockedOut()
     return value3;
 }
 }   // namespace f4m_140bd2ad0
-
-// @f4 0x140bd2b40
-// HackingGame::GetNumCharsPerColumn   terminalmenu.cpp:476
-namespace f4m_140bd2b50 {
-// src: reasoned — constant 0xc0
-int HackingGame_GetNumCharsPerColumn()
-{
-    return 0xc0;
-}
-}   // namespace f4m_140bd2b50
-
-// @f4 0x140bd2b50
-// HackingGame::GetNumSelectableChars   terminalmenu.cpp:477
-namespace f4m_140bd2b60 {
-// Returns the fixed size 0x180.
-int HackingGame_GetNumSelectableChars()
-{
-    return 0x180;
-}
-}   // namespace f4m_140bd2b60
 
 // @f4 0x140bd2b60
 // HackingGame::GetPositionDirty   terminalmenu.cpp:470
@@ -5302,23 +5072,6 @@ uint32_t HackingGame_GetReplenishUsed()
     return value3;
 }
 }   // namespace f4m_140bd2b90
-
-// @f4 0x140bd2b90
-// HackingGame::GetStarted   terminalmenu.cpp:469
-namespace f4m_140bd2ba0 {
-struct Flags_140bd2ba0
-{
-    uint8_t enabled : 1; // bit 0
-};
-
-extern Flags_140bd2ba0 HackingGame_ucFlags;
-
-// Returns the global enabled bit.
-uint32_t HackingGame_GetStarted()
-{
-    return HackingGame_ucFlags.enabled;
-}
-}   // namespace f4m_140bd2ba0
 
 // @f4 0x140bd2ba0
 // TerminalRunResultsCallback::GetType   terminalmenu.cpp:161
@@ -5653,67 +5406,6 @@ void HackingGame_init_UsedBonuses()
 }
 }   // namespace f4m_142a8c350
 
-// @f4 0x142a8c370
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a8c380 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8c380
-
-// @f4 0x142a8c390
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a8c3a0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8c3a0
-
-// @f4 0x142a8c3b0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a8c3c0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8c3c0
-
-// @f4 0x142a8c3d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a8c3e0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8c3e0
-
-// @f4 0x142a8c3f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a8c400 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8c400
-
 // @f4 0x142a8c410
 // `dynamic initializer for 'g_TerminalMenuButtonsFactory''   terminalmenu.cpp:55
 namespace f4m_142a8c420 {
@@ -5848,40 +5540,6 @@ void InitializeHolotapeActivateFixedString()
     atexit_f(TerminalMenuUtils_destroy_strHolotapeActivate);
 }
 }   // namespace f4m_142a8c520
-
-// @f4 0x142a8c540
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a8c550 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a68f04;
-extern float DAT_145a68f08;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a68f04 = fBS2HkScaleSC_f;
-    DAT_145a68f08 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a8c550
-
-// @f4 0x142a8c570
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a8c580 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a68ef4;
-extern float DAT_145a68ef8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a68ef4 = fHk2BSScaleSC;
-    DAT_145a68ef8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8c580
 
 // @f4 0x142bd0e10
 // `dynamic atexit destructor for 'TerminalRunResultsCallback::RunCallbackCS''

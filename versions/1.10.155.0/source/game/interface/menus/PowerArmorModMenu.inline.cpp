@@ -2,15 +2,28 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) PowerArmorModMenu;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "game/interface/menus/powerarmormodmenu.h"
@@ -51,6 +64,7 @@ template BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableD
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<BGSKeyword *, unsigned int>::BSTScrapHashMap();
+template TMenuFactory<PowerArmorModMenu, g_pPowerArmorModMenuNameA>::TMenuFactory(void (*)());
 template BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::~BSTArray();
 template BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>::~BSTDefaultScrapScatterTable();
 template BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, unsigned int, BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>>>::~BSTHashMapBase();
@@ -71,6 +85,7 @@ template BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefau
 template void BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BGSKeyword *const &, unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, TESBoundObject *const &, unsigned int const &);
+template IMenu * TMenuFactory<PowerArmorModMenu, g_pPowerArmorModMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSKeyword *, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);

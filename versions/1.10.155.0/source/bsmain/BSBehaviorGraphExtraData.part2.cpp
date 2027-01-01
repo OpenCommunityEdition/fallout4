@@ -7,26 +7,6 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 
-// @f4 0x141ccb540
-// BSBehaviorGraphExtraData::CreateClone   bsbehaviorgraphextradata.cpp:39
-namespace f4m_141ccb550 {
-class BSBehaviorGraphExtraData;
-
-BSBehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateClone(BSBehaviorGraphExtraData* self)
-{
-    return self;
-}
-}   // namespace f4m_141ccb550
-
-// @f4 0x141ccb550
-// BSBehaviorGraphExtraData::CopyMembers   bsbehaviorgraphextradata.cpp:47
-namespace f4m_141ccb560 {
-// Does nothing (an empty override or callback).
-void BSBehaviorGraphExtraData_CopyMembers()
-{
-}
-}   // namespace f4m_141ccb560
-
 // @f4 0x141ccb560
 // BSBehaviorGraphExtraData::LoadBinary   bsbehaviorgraphextradata.cpp:57
 namespace f4m_141ccb570 {
@@ -54,49 +34,6 @@ extern "C" void BSBehaviorGraphExtraData_LoadBinary(Cls_141ccb570* self, Cls_141
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
 }
 }   // namespace f4m_141ccb570
-
-// @f4 0x141ccb5b0
-// BSBehaviorGraphExtraData::LinkObject   bsbehaviorgraphextradata.cpp:68
-namespace f4m_141ccb5c0 {
-void NiExtraData_LinkObject();
-
-void BSBehaviorGraphExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141ccb5c0
-
-// @f4 0x141ccb5c0
-// BSBehaviorGraphExtraData::RegisterStreamables   bsbehaviorgraphextradata.cpp:78
-namespace f4m_141ccb5d0 {
-// The engine's object stream; only the slot used here is named.
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual bool RegisterFixedString(const void* str);
-};
-
-bool NiExtraData_RegisterStreamables(void* object, NiStream* stream);   // the base class's RegisterStreamables
-
-// RegisterStreamables of an object that keeps a second fixed string at +0x18: registers the base class's
-// streamables, then the string.
-bool BSBehaviorGraphExtraData_RegisterStreamables(void** object, NiStream* stream)
-{
-    bool registered = NiExtraData_RegisterStreamables(object, stream);
-    if (registered) {
-        stream->RegisterFixedString(object + 3);
-    }
-    return registered;
-}
-}   // namespace f4m_141ccb5d0
 
 // @f4 0x141ccb610
 // BSBehaviorGraphExtraData::SaveBinary   bsbehaviorgraphextradata.cpp:90
@@ -152,31 +89,6 @@ void BSBehaviorGraphExtraData::SaveBinary_141ccb620(NiStream* stream)
     SaveBinary(stream->output, controlsBaseSkeleton);
 }
 }   // namespace f4m_141ccb620
-
-// @f4 0x141ccb660
-// BSBehaviorGraphExtraData::IsEqual   bsbehaviorgraphextradata.cpp:101
-namespace f4m_141ccb670 {
-// src: PC_PDB_2019 0x141ccb670
-class NiObject;
-
-class NiExtraData
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
-
-class BSBehaviorGraphExtraData : public NiExtraData
-{
-public:
-    virtual bool IsEqual(NiObject* apObject) override;
-};
-
-// src: PC_PDB_2019 0x141ccb670
-bool BSBehaviorGraphExtraData::IsEqual(NiObject* apObject)
-{
-    return NiExtraData::IsEqual(apObject);
-}
-}   // namespace f4m_141ccb670
 
 // @f4 0x141ccb670
 // BSBehaviorGraphExtraData::CreateObject   bsbehaviorgraphextradata.cpp:111
@@ -239,84 +151,6 @@ BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
     return data;
 }
 }   // namespace f4m_141ccb680
-
-// @f4 0x141ccb720
-// BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData   bsbehaviorgraphextradata.cpp:31
-namespace f4m_141ccb730 {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* data;
-};
-
-// Stand-in for BSExtraData; its destructor is NiExtraData_dtor.
-class ExtraDataBase_FUN_141b96670
-{
-public:
-    virtual ~ExtraDataBase_FUN_141b96670() throw();
-
-    char pad08[0x18 - 8];
-};
-
-// src: RTTI (class name)
-class BSBehaviorGraphExtraData : public ExtraDataBase_FUN_141b96670
-{
-public:
-    virtual ~BSBehaviorGraphExtraData() throw();
-
-    BSFixedString behaviorGraphName;    // 0x18
-};
-
-BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData() throw()
-{
-}
-}   // namespace f4m_141ccb730
-
-// @f4 0x141ccb770
-// CreateNS_BSBehaviorGraphExtraData::Create   bsbehaviorgraphextradata.cpp:119
-namespace f4m_141ccb780 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSBehaviorGraphExtraData_CreateObject();
-
-void CreateNS_BSBehaviorGraphExtraData_Create(void)
-{
-    BSBehaviorGraphExtraData_CreateObject();
-    return;
-}
-}   // namespace f4m_141ccb780
-
-// @f4 0x141ccb7b0
-// BSBehaviorGraphExtraData::`scalar deleting destructor'
-namespace f4m_141ccb7c0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e30f98[];
-void BSFixedString_dtor(void* ptr);
-void NiExtraData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSBehaviorGraphExtraData_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142e30f98;
-    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 24);
-    NiExtraData_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141ccb7c0
 
 // @f4 0x142af4c00
 // `dynamic initializer for 'BSBehaviorGraphExtraData::TagS''   bsbehaviorgraphextradata.cpp:27

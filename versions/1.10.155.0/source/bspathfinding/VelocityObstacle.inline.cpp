@@ -1,9 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for VelocityObstacle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-struct __declspec(dllexport) Sphere;
 namespace VelocityObstacle { struct __declspec(dllexport) MovingSphere; }
+struct __declspec(dllexport) Sphere;
 namespace VelocityObstacle { class __declspec(dllexport) Polygon; }
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
@@ -12,6 +13,7 @@ namespace VelocityObstacle { class __declspec(dllexport) Polygon; }
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshprimitives.h"
 #include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"

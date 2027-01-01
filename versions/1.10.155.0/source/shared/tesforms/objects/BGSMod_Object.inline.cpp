@@ -8,17 +8,23 @@ class __declspec(dllexport) BSQueuedResourceCollectionBase;
 class __declspec(dllexport) BGSKeyword;
 #endif
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -35,8 +41,12 @@ class __declspec(dllexport) BGSKeyword;
 #include "shared/tesforms/objects/tesobjectmisc.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include "bscore/bscoremath.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bstobjectarena.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/formcomponents/bgsattachparentarray.h"
 #include "shared/formcomponents/bgsmod_container.h"
@@ -209,6 +219,7 @@ template BSTArray<TESForm const *, BSScrapArrayAllocator>::BSTArray();
 template BSTArrayConstIterator<TESForm const *>::BSTArrayConstIterator(TESForm const *const *);
 template BSTArrayIterator<TESForm const *>::BSTArrayIterator(TESForm const **);
 template BSTBTree<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree();
+template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy();
 template BSTHashMapBase<BSTHashMapTraits<TESFormUtils::IDComparator, TESForm const *, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase();
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
@@ -252,6 +263,7 @@ template bool BSTHashMapBase<BSTHashMapTraits<TESFormUtils::IDComparator, TESFor
 template bool BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(TESFormUtils::IDComparator const &, TESForm const *const &);
 template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
+template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<TESForm const *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<TESForm const *> BSTArray<TESForm const *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<TESForm const *> BSTArray<TESForm const *, BSScrapArrayAllocator>::end();

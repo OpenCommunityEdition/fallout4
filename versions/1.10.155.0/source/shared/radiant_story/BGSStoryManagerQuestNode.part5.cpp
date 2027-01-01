@@ -513,32 +513,6 @@ uint32_t BGSStoryManagerQuestNode::GetQuestFlags(TESQuest* quest) const
 }
 }   // namespace f4m_1407f5120
 
-// @f4 0x1407f5430
-// BGSStoryManagerQuestNode::GetChild   bgsstorymanagerquestnode.cpp:423
-namespace f4m_1407f5440 {
-// BGSStoryManagerQuestNode_GetChild: returns entry a_index of the pointer array whose data is at +0x48.
-// src: reasoned (name unknown)
-struct Object_1407f5440 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    void**   data;  // 48
-
-    void* BGSStoryManagerQuestNode_GetChild(uint32_t a_index);
-};
-
-void* Object_1407f5440::BGSStoryManagerQuestNode_GetChild(uint32_t a_index)
-{
-    return data[a_index];
-}
-}   // namespace f4m_1407f5440
-
 // @f4 0x1407f5450
 // BGSStoryManagerQuestNode::ClearData   bgsstorymanagerquestnode.cpp:64
 namespace f4m_1407f5460 {
@@ -857,29 +831,6 @@ bool BGSStoryManagerQuestNode::Load(TESFile* apFile)
     return true;
 }
 }   // namespace f4m_1407f5550
-
-// @f4 0x1407f5f70
-// BGSStoryManagerQuestNode::AcceptVisitor   bgsstorymanagerquestnode.cpp:417
-namespace f4m_1407f5f80 {
-class FUN_1407f5f80_Visitor
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Visit(void* object, bool flag); // 0x10
-};
-
-// Reasoned: presents this object to a visitor (with the flag set).
-struct FUN_1407f5f80_Object
-{
-    void BGSStoryManagerQuestNode_AcceptVisitor(FUN_1407f5f80_Visitor* visitor);
-};
-
-void FUN_1407f5f80_Object::BGSStoryManagerQuestNode_AcceptVisitor(FUN_1407f5f80_Visitor* visitor)
-{
-    visitor->Visit(this, true);
-}
-}   // namespace f4m_1407f5f80
 
 // @f4 0x1407f5f90
 // BGSStoryManagerQuestNode::GetQuestsStarted   bgsstorymanagerquestnode.cpp:461

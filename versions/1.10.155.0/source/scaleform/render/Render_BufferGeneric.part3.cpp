@@ -128,37 +128,6 @@ void* RBGenericImpl_RenderBufferManager_ctor(Object* apArg1, int apArg2, void* a
 }
 }   // namespace f4m_14233cc70
 
-// @f4 0x14233cdc0
-// Scaleform::Render::RBGenericImpl::DepthStencilBuffer::~DepthStencilBuffer
-namespace f4m_14233cdd0 {
-extern "C" void Scaleform_RefCountImpl_Release(void* self);
-extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* DAT_142ebb990;
-
-struct Cls_14233cdd0 {
-    void* vtable;
-    uint8_t unk08[0x18];
-    void* ptr20;
-    uint8_t unk28[0x30];
-    void* ptr58;
-};
-
-extern "C" void RBGenericImpl_DepthStencilBuffer_dtor(Cls_14233cdd0* self)
-{
-    if (self->ptr58 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr58);
-    }
-    void* p = self->ptr20;
-    self->vtable = &DAT_142ebb990;
-    if (p != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
-        self->ptr20 = nullptr;
-    }
-    Scaleform_RefCountImplCore_dtor(self);
-}
-}   // namespace f4m_14233cdd0
-
 // @f4 0x14233ce10
 // Scaleform::Render::RBGenericImpl::RenderBufferManager::~RenderBufferManager   render_buffergeneric.cpp:93
 namespace f4m_14233ce20 {
@@ -212,52 +181,6 @@ void RenderBufferManager::RBGenericImpl_RenderBufferManager_dtor() {
 }
 }   // namespace f4m_14233ce20
 
-// @f4 0x14233cf50
-// Scaleform::Render::RBGenericImpl::DepthStencilBuffer::`scalar deleting destructor'
-namespace f4m_14233cf60 {
-extern "C" void Scaleform_RefCountImpl_Release(void* self);
-extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* DAT_142ebb990;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-struct FUN_14233cf60_Struct {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-extern "C" FUN_14233cf60_Struct* RBGenericImpl_DepthStencilBuffer_scalar_deleting_destructor(FUN_14233cf60_Struct* self, uint32_t flags)
-{
-    void* p58 = self->unk58;
-    if (p58 != nullptr) {
-        Scaleform_RefCountImpl_Release(p58);
-    }
-    void* p20 = self->unk20;
-    self->vtable = &DAT_142ebb990;
-    if (p20 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p20);
-        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p20, 1);
-        self->unk20 = nullptr;
-    }
-    Scaleform_RefCountImplCore_dtor(self);
-    if (flags & 1) {
-        void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_14233cf60
-
 // @f4 0x14233cfc0
 // Scaleform::Render::RBGenericImpl::RenderBufferManager::`scalar deleting destructor'
 namespace f4m_14233cfd0 {
@@ -309,48 +232,6 @@ RenderBufferManager* RBGenericImpl_RenderBufferManager_scalar_deleting_destructo
     return manager;
 }
 }   // namespace f4m_14233cfd0
-
-// @f4 0x14233d100
-// Scaleform::Render::RBGenericImpl::DepthStencilBuffer::AddRef   render_buffergeneric.cpp:587
-namespace f4m_14233d110 {
-struct Record_14233d110
-{
-    int unk00;
-    int unk04;
-    int unk08;
-};
-void RBGenericImpl_DepthStencilBuffer_AddRef(Record_14233d110* record)
-{
-    ++record->unk08;
-}
-}   // namespace f4m_14233d110
-
-// @f4 0x14233d110
-// Scaleform::Render::RBGenericImpl::RenderTarget::AddRef   render_buffergeneric.cpp:544
-namespace f4m_14233d120 {
-struct Record_14233d120
-{
-    int unk00;
-    int unk04;
-    int unk08;
-};
-void RBGenericImpl_RenderTarget_AddRef(Record_14233d120* record)
-{
-    ++record->unk08;
-}
-}   // namespace f4m_14233d120
-
-// @f4 0x14233d130
-// Scaleform::Render::RBGenericImpl::RenderBufferManager::BeginFrame   render_buffergeneric.cpp:124
-namespace f4m_14233d140 {
-void RBGenericImpl_RenderBufferManager_evictOverReuseLimit(void*, int);
-
-void RBGenericImpl_RenderBufferManager_BeginFrame(void* apArg1)
-{
-    RBGenericImpl_RenderBufferManager_evictOverReuseLimit(apArg1, 6);
-    RBGenericImpl_RenderBufferManager_evictOverReuseLimit(apArg1, 4);
-}
-}   // namespace f4m_14233d140
 
 // @f4 0x14233d460
 // Scaleform::Render::RBGenericImpl::RenderBufferManager::CreateRenderTarget   render_buffergeneric.cpp:183
@@ -1216,21 +1097,6 @@ void RenderTarget::Release()
 }
 }
 }   // namespace f4m_14233da60
-
-// @f4 0x14233db20
-// Scaleform::Render::RBGenericImpl::RenderBufferManager::Reset   render_buffergeneric.cpp:155
-namespace f4m_14233db30 {
-void RBGenericImpl_RenderBufferManager_evictAll(void*, int);
-
-void RBGenericImpl_RenderBufferManager_Reset(void* apArg1)
-{
-    RBGenericImpl_RenderBufferManager_evictAll(apArg1, 2);
-    RBGenericImpl_RenderBufferManager_evictAll(apArg1, 3);
-    RBGenericImpl_RenderBufferManager_evictAll(apArg1, 4);
-    RBGenericImpl_RenderBufferManager_evictAll(apArg1, 5);
-    RBGenericImpl_RenderBufferManager_evictAll(apArg1, 6);
-}
-}   // namespace f4m_14233db30
 
 // @f4 0x14233dbe0
 // Scaleform::Render::RBGenericImpl::RenderTarget::SetInUse   render_buffergeneric.cpp:512

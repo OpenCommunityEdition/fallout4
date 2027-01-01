@@ -1206,47 +1206,6 @@ void CombatBehaviorCircleDistant_LoadGame(Holder1410fb2c0* self, Res1410fb2c0* p
 }
 }   // namespace f4m_1410fb2c0
 
-// @f4 0x1410fc660
-// <lambda_f68005b33443bf9445bc86b1e4532c5d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1410fc670 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f68005b3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1410fc670
-
-// @f4 0x1410fc770
-// <lambda_edc3d35bef65305c41238c2084aac60c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1410fc780 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_edc3d35b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1410fc780
-
-// @f4 0x1410fc790
-// <lambda_edc3d35bef65305c41238c2084aac60c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1410fc7a0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_edc3d35b(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1410fc7a0
-
 // @f4 0x1410fc8d0
 // <lambda_241d80b5f286e37e0c84bca1e5f08f42>::operator()   combatsharedpath.inl:260
 namespace f4m_1410fc8e0 {
@@ -1713,29 +1672,6 @@ ReflectedBlock* ReflectedBlock::CombatStaticBlackboard_ctor()
 }
 }   // namespace f4m_1410ff430
 
-// @f4 0x1410ff550
-// CombatBehaviorTreeCloseMovement::CombatBehaviorTreeCloseMovement   combatbehaviorclosemovement.cpp:51
-namespace f4m_1410ff560 {
-// The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
-struct CombatBehaviorTreeCloseMovement {
-    const void* const* vtable;
-};
-
-// vtable of CombatBehaviorTreeCloseMovement (src: RTTI)
-extern const void* const DAT_142d69b20[];
-
-// CombatBehaviorTree base constructor (tree name).
-void CombatBehaviorTree_ctor(void* tree, const char* name);
-
-// src: RTTI + STRING "CloseMovement": constructor of CombatBehaviorTreeCloseMovement
-CombatBehaviorTreeCloseMovement* ConstructCombatBehaviorTreeCloseMovement(CombatBehaviorTreeCloseMovement* tree)
-{
-    CombatBehaviorTree_ctor(tree, "CloseMovement");
-    tree->vtable = DAT_142d69b20;
-    return tree;
-}
-}   // namespace f4m_1410ff560
-
 // @f4 0x1411041a0
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::LoadGame   combatbehaviortreenode.inl:70
 namespace f4m_1411041b0 {
@@ -1960,17 +1896,6 @@ uint64_t CombatBehaviorTreeCreateContextNode_SaveGame(uint64_t arg1, uint64_t ar
     return CombatObjectT_Save(arg3, value6);
 }
 }   // namespace f4m_141104df0
-
-// @f4 0x141104e40
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_141104e50 {
-void CombatObjectT_Save(void* apA, void* apB);
-
-void CombatBehaviorTreeNodeObjectBase_SaveGame_2(void* apUnused, char* apThis, void* apArg)
-{
-	CombatObjectT_Save(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
-}
-}   // namespace f4m_141104e50
 
 // @f4 0x141104e60
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>::SaveGame   combatbehaviortreenode.inl:59
@@ -2654,109 +2579,3 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicySt
     return eState;
 }
 }   // namespace f4m_141105570
-
-// @f4 0x142abcf40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142abcf50 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142abcf50
-
-// @f4 0x142abcf50
-// `dynamic initializer for 'CloseMovementTree''   combatbehaviorclosemovement.cpp:94
-namespace f4m_142abcf60 {
-// The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
-struct CombatBehaviorTreeCloseMovement {
-    const void* const* vtable;
-};
-
-// the global tree instance
-extern CombatBehaviorTreeCloseMovement CloseMovementTree_f;
-// vtable of CombatBehaviorTreeCloseMovement (src: RTTI)
-extern const void* const DAT_142d69b20[];
-
-// CombatBehaviorTree base constructor (tree name).
-void CombatBehaviorTree_ctor(void* tree, const char* name);
-// destroys the global tree at exit
-extern void destroy_CloseMovementTree();
-int atexit_f(void (*func)());
-
-// src: RTTI + STRING "CloseMovement": dynamic initializer of the global CombatBehaviorTreeCloseMovement
-void InitCombatBehaviorTreeCloseMovement()
-{
-    CombatBehaviorTree_ctor(&CloseMovementTree_f, "CloseMovement");
-    CloseMovementTree_f.vtable = DAT_142d69b20;
-    atexit_f(destroy_CloseMovementTree);
-}
-}   // namespace f4m_142abcf60
-
-// @f4 0x142abd020
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142abd030 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142abd030
-
-// @f4 0x142abd0a0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142abd0b0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad9014;
-extern float DAT_145ad9018;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad9014 = fBS2HkScaleSC_f;
-	DAT_145ad9018 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142abd0b0
-
-// @f4 0x142abd0d0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142abd0e0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad9004;
-extern float DAT_145ad9008;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad9004 = fHk2BSScaleSC;
-	DAT_145ad9008 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142abd0e0
-
-// @f4 0x142bebec0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bebed0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bebed0
-
-// @f4 0x142bebed0
-// `dynamic atexit destructor for 'CloseMovementTree''
-namespace f4m_142bebee0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char CloseMovementTree_f;
-void CombatBehaviorTree_dtor(void *object);
-
-void destroy_CloseMovementTree_2() { CombatBehaviorTree_dtor(&CloseMovementTree_f); }
-}   // namespace f4m_142bebee0

@@ -11,11 +11,19 @@ NiAVObject *BSTestObjects::CreateSquare(float afRadius, const NiPoint3 *apCenter
     return 0;
 }
 
-NiAVObject *BSTestObjects::CreateTorus(float afInnerRadius, float afOuterRadius, unsigned short aiSlices, unsigned short aiStacks, const NiColorA *apColor) {
+NiAVObject *BSTestObjects::CreateBox(const NiPoint3 &arCenter, float afRadius, const NiColorA *apColor) {
+    NiPoint3 kPoint3(arCenter.x, arCenter.y - afRadius, arCenter.z);
+    NiPoint3 kPoint32(arCenter.x, arCenter.y + afRadius, arCenter.z);
+    return CreateBox(kPoint3, kPoint32, afRadius, afRadius, afRadius, afRadius, apColor, apColor);
+}
+
+NiAVObject *BSTestObjects::CreateTorus(float afInnerRadius, float afOuterRadius, unsigned short aiSlices, unsigned short aiStacks,
+                                       const NiColorA *apColor) {
     return 0;
 }
 
-NiAVObject *BSTestObjects::CreateCylinder(float afBaseRadius, float afTopRadius, float afHeight, unsigned short aiSlices, unsigned short aiStacks, const NiColorA *apColor) {
+NiAVObject *BSTestObjects::CreateCylinder(float afBaseRadius, float afTopRadius, float afHeight, unsigned short aiSlices,
+                                          unsigned short aiStacks, const NiColorA *apColor) {
     return 0;
 }
 
@@ -35,7 +43,8 @@ NiAVObject *BSTestObjects::CreateDirArrow(const NiPoint3 &arDir, const NiColorA 
     return 0;
 }
 
-NiAVObject *BSTestObjects::Create3DArrow(const NiPoint3 &arStart, const NiPoint3 &arFinish, float afSize, float afHeight, const NiColorA *apStartColor, const NiColorA *apEndColor) {
+NiAVObject *BSTestObjects::Create3DArrow(const NiPoint3 &arStart, const NiPoint3 &arFinish, float afSize, float afHeight,
+                                         const NiColorA *apStartColor, const NiColorA *apEndColor) {
     return 0;
 }
 

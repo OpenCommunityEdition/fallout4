@@ -16,23 +16,6 @@
 #include <xapo.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141af1260
-// BSXAudio2Audio::GetSystemName   bsxaudio2audio.cpp:775
-namespace f4m_141af1270 {
-extern char DAT_145b0d6b0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSXAudio2Audio_GetSystemName() const;
-};
-
-const void* BGSProcedureRangeExecState::BSXAudio2Audio_GetSystemName() const
-{
-    return &DAT_145b0d6b0;
-}
-}   // namespace f4m_141af1270
-
 // @f4 0x141af1270
 // BSXAudio2Audio::BSXAudio2Audio   bsxaudio2audio.cpp:795
 namespace f4m_141af1280 {
@@ -57,33 +40,6 @@ Object* BSXAudio2Audio_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141af1280
-
-// @f4 0x141af12b0
-// BSXAudio2Audio::~BSXAudio2Audio   bsxaudio2audio.cpp:801
-namespace f4m_141af12c0 {
-extern "C" void* DAT_142e09978;
-extern "C" void BSXAudio2GameSound_ClearDefaultOutputMatrices();
-extern "C" void BSAudio_dtor(void* self);
-
-struct BSXAudio2Audio_141af12c0 {
-    void* vtable;
-    void* unk08;
-};
-
-extern "C" void BSXAudio2Audio_dtor(BSXAudio2Audio_141af12c0* self)
-{
-    self->vtable = &DAT_142e09978;
-    void* p = self->unk08;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        typedef void (*Fn)(void*, int);
-        reinterpret_cast<Fn>(vt[0])(p, 1);
-    }
-    self->unk08 = nullptr;
-    BSXAudio2GameSound_ClearDefaultOutputMatrices();
-    BSAudio_dtor(self);
-}
-}   // namespace f4m_141af12c0
 
 // @f4 0x141af1300
 // BSXAudio2Audio::QMasteringVoice   bsxaudio2audio.cpp:812
@@ -354,54 +310,6 @@ long BSXAudio2Audio_SetSpeedOfSound(Listener_141af1e20* listener, float speedOfS
 }
 }   // namespace f4m_141af1e20
 
-// @f4 0x141af1e30
-// BSXAudio2Audio::GetDeviceInfo   bsxaudio2audio.cpp:1086
-namespace f4m_141af1e40 {
-// src: reasoned; the global audio object at 0x145b0d6c0 (pointer at +8, channel mask at +0x128)
-struct Audio_145b0d6c0 {
-    void* unk000;
-    void* device;               // 008
-    char unk010[0x118];
-    unsigned int channelMask;   // 128
-};
-
-extern Audio_145b0d6c0* DAT_145b0d6c0;
-
-void BSXAudio2Graph_GetDeviceInfo(Audio_145b0d6c0* audio);
-
-// src: reasoned; BSXAudio2Graph_GetDeviceInfo on the global audio object when there is one. Name unknown.
-void BSXAudio2Audio_GetDeviceInfo()
-{
-    Audio_145b0d6c0* audio = DAT_145b0d6c0;
-    if (audio) {
-        BSXAudio2Graph_GetDeviceInfo(audio);
-    }
-}
-}   // namespace f4m_141af1e40
-
-// @f4 0x141af1f80
-// BSXAudio2Audio::KillSDM   bsxaudio2audio.cpp:787
-namespace f4m_141af1f90 {
-class Object_145b0d6a0 {
-public:
-    virtual void DeletingDestructor(unsigned int flags);
-};
-
-extern Object_145b0d6a0* registerBSXAudio2Audio;
-
-void BSXAudio2DataSrc_KillSDM();
-
-// src: reasoned; BSXAudio2DataSrc_KillSDM, then deletes the global object and clears it. Name unknown.
-void BSXAudio2Audio_KillSDM()
-{
-    BSXAudio2DataSrc_KillSDM();
-    if (registerBSXAudio2Audio) {
-        registerBSXAudio2Audio->DeletingDestructor(1);
-    }
-    registerBSXAudio2Audio = 0;
-}
-}   // namespace f4m_141af1f90
-
 // @f4 0x141af1fd0
 // `anonymous namespace'::CreateGraphs   bsxaudio2audio.cpp:757
 namespace f4m_141af1fe0 {
@@ -591,76 +499,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(Functor& functor)
 
 template BSContainer::ForEachResult BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128> >::ForEach<MonitorReleaser>(MonitorReleaser& functor);
 }   // namespace f4m_141af2140
-
-// @f4 0x141af24e0
-// BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >   bstarray.inl:43
-namespace f4m_141af24f0 {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-struct TargetObject {
-    uint32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint32_t unk_field_17;
-};
-
-TargetObject* BSTArray_ctor_2(TargetObject* self) {
-    self->unk_field_0 = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)self + 0x88);
-    return self;
-}
-}   // namespace f4m_141af24f0
-
-// @f4 0x141af25b0
-// BSTSmallArray<`anonymous namespace'::XAudio2Monitor,8>::BSTSmallArray<`anonymous namespace'::XAudio2Monitor,8>   bstsmallarray.inl:129
-namespace f4m_141af25c0 {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-struct TargetObject {
-    uint32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint32_t unk_field_17;
-};
-
-TargetObject* BSTSmallArray_ctor(TargetObject* self) {
-    self->unk_field_0 = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)self + 0x88);
-    return self;
-}
-}   // namespace f4m_141af25c0
 
 // @f4 0x141af2600
 // `anonymous namespace'::BSXAudio2Graph::BSXAudio2Graph   bsxaudio2audio.cpp:467
@@ -854,59 +692,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_141af28d0
 
-// @f4 0x141af2920
-// BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::~BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >   bstarray.inl:155
-namespace f4m_141af2930 {
-// BSTArray_dtor_2: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_141af2930 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_141af2930 {
-    void BSTArray_dtor_2();
-
-    SmallArrayAllocator_141af2930 allocator;  // 00
-    BSTArrayBase              base;       // 88
-};
-
-void SmallArray_141af2930::BSTArray_dtor_2()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_141af2930
-
 // @f4 0x141af2990
 // BSTSmallArray<`anonymous namespace'::XAudio2Monitor,8>::~BSTSmallArray<`anonymous namespace'::XAudio2Monitor,8>
 namespace f4m_141af29a0 {
@@ -959,123 +744,6 @@ void SmallArray_141af29a0::BSTSmallArray_dtor()
     BSTArrayBase_dtor(&base);
 }
 }   // namespace f4m_141af29a0
-
-// @f4 0x141af2a00
-// `anonymous namespace'::BSXAudio2Graph::~BSXAudio2Graph   bsxaudio2audio.cpp:477
-namespace f4m_141af2a10 {
-// The engine-callback interface the graph implements: the three slots of its
-// vtable.  src: RTTI (??_7BSXAudio2Graph@?A0x10161111@@6B@ lists exactly these)
-class IXAudio2EngineCallback {
-public:
-    virtual void OnProcessingPassStart() = 0;
-    virtual void OnProcessingPassEnd() = 0;
-    virtual void OnCriticalError(long error) = 0;
-};
-
-// The voice interface the graph destroys; DestroyVoice is its last slot.
-// src: modding community (XAudio2)
-class IXAudio2Voice {
-public:
-    virtual unsigned int GetVoiceDetails(void* details) = 0;
-    virtual void SetOutputVoices(const void* sendList) = 0;
-    virtual void SetEffectChain(const void* effectChain) = 0;
-    virtual void EnableEffect(unsigned int effectIndex) = 0;
-    virtual void DisableEffect(unsigned int effectIndex) = 0;
-    virtual bool GetEffectState(unsigned int effectIndex) = 0;
-    virtual void SetEffectParameters(unsigned int effectIndex, const void* parameters) = 0;
-    virtual void GetEffectParameters(unsigned int effectIndex, void* parameters) = 0;
-    virtual void SetFilterParameters(const void* parameters) = 0;
-    virtual void GetFilterParameters(void* parameters) = 0;
-    virtual void SetOutputFilterParameters(IXAudio2Voice* destination, const void* parameters) = 0;
-    virtual void GetOutputFilterParameters(IXAudio2Voice* destination, void* parameters) = 0;
-    virtual void SetVolume(float volume) = 0;
-    virtual float GetVolume() = 0;
-    virtual void SetChannelVolumes(unsigned int channels, const float* volumes) = 0;
-    virtual void GetChannelVolumes(unsigned int channels, float* volumes) = 0;
-    virtual void SetOutputMatrix(IXAudio2Voice* destination, unsigned int sourceChannels, unsigned int destinationChannels, const float* levelMatrix) = 0;
-    virtual void GetOutputMatrix(IXAudio2Voice* destination, unsigned int sourceChannels, unsigned int destinationChannels, float* levelMatrix) = 0;
-    virtual void DestroyVoice() = 0;
-};
-
-// The engine interface the graph drives: Initialize, the callback registration
-// and COM reference counting.  src: modding community (XAudio2)
-class IXAudio2 {
-public:
-    virtual long QueryInterface(const void* iid, void** object) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-    virtual unsigned int GetDeviceCount() = 0;
-    virtual long GetDeviceDetails(unsigned int index, void* details) = 0;
-    virtual long Initialize(unsigned int flags, unsigned int processor) = 0;
-    virtual long RegisterForCallbacks(IXAudio2EngineCallback* callback) = 0;
-    virtual void UnregisterForCallbacks(IXAudio2EngineCallback* callback) = 0;
-};
-
-// One rendering-format block of the graph: thirteen 32-bit words, the last of
-// which is the sample rate.  src: reasoned (layout the constructor fills)
-struct AudioFormatDesc {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2C;
-    uint32_t sampleRate;
-};
-
-// One XAudio2 graph: the engine, its mastering voice and the rendering formats.
-// src: RTTI (??_R0?AVBSXAudio2Graph@?A0x10161111@@@8)
-class BSXAudio2Graph {
-public:
-    ~BSXAudio2Graph();
-
-    void* vtable;                   // +0x00 ??_7BSXAudio2Graph@?A0x10161111@@6B@
-    IXAudio2* engine;               // +0x08 the engine, driven through its own vtable
-    IXAudio2Voice* masteringVoice;  // +0x10 destroyed before the engine is released
-    AudioFormatDesc formatsA[2];    // +0x18
-    void* unk80;                    // +0x80
-    void* unk88;                    // +0x88
-    void* unk90;                    // +0x90
-    void* unk98;                    // +0x98
-    AudioFormatDesc formatsB[2];    // +0xa0
-    void* unk108;                   // +0x108
-    void* unk110;                   // +0x110
-    void* unk118;                   // +0x118
-    void* unk120;                   // +0x120
-    void* unk128;                   // +0x128
-    bool callbacksRegistered;       // +0x130 the callbacks are still registered
-    bool ready;                     // +0x131
-    bool initialised;               // +0x132
-};
-
-// The graph's vtable, kept as data because the class is not re-created here.
-extern char DAT_142e09ac8;
-
-// Tears the graph down: destroys the mastering voice, unregisters the engine
-// callbacks when they are still registered and releases the engine.
-BSXAudio2Graph::~BSXAudio2Graph()
-{
-    vtable = &DAT_142e09ac8;
-
-    if (masteringVoice) {
-        masteringVoice->DestroyVoice();
-        masteringVoice = 0;
-    }
-
-    if (engine) {
-        if (callbacksRegistered)
-            engine->UnregisterForCallbacks(reinterpret_cast<IXAudio2EngineCallback*>(this));
-        engine->Release();
-        engine = 0;
-    }
-}
-}   // namespace f4m_141af2a10
 
 // @f4 0x141af2a70
 // BSTSmartPointer<`anonymous namespace'::BSXAudio2Graph,BSTSmartPointerAutoPtr>::operator=   bstsmartpointer.h:175
@@ -1141,57 +809,6 @@ int MonitorReleaser_op_call(void* self, ObjectHolder* holder)
     return 1;
 }
 }   // namespace f4m_141af2b70
-
-// @f4 0x141af2ce0
-// BSXAudio2Audio::`scalar deleting destructor'
-namespace f4m_141af2cf0 {
-// BSXAudio2Audio::`scalar deleting destructor' // src: PDB 1.10.155
-
-extern const unsigned char DAT_142e09978[];  // BSXAudio2Audio::`vftable' // src: PDB 1.10.155
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-void __fastcall BSXAudio2GameSound_ClearDefaultOutputMatrices();                                  // BSXAudio2GameSound::ClearDefaultOutputMatrices // src: PDB 1.10.155
-void __fastcall BSAudio_dtor(void* thisptr);                     // BSAudio::~BSAudio // src: PDB 1.10.155
-void __fastcall MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* uinitFence);
-void __fastcall MemoryManager_Deallocate(unsigned char* cbuffer, void* ptr, int a3);
-
-struct BSAudioListener;  // src: PDB 1.10.155
-
-struct BSAudioListenerVtbl  // src: PDB 1.10.155
-{
-    void (__fastcall* dtor)(BSAudioListener*, int);  // dtr_BSAudioListener // src: PDB 1.10.155
-};
-
-struct BSAudioListener  // src: PDB 1.10.155
-{
-    const BSAudioListenerVtbl* vftable;  // src: PDB 1.10.155
-};
-
-struct BSXAudio2Audio  // src: PDB 1.10.155
-{
-    const unsigned char* vftable;
-    BSAudioListener* pListener;  // src: PDB 1.10.155
-};
-
-BSXAudio2Audio* __fastcall BSXAudio2Audio_scalar_deleting_destructor(BSXAudio2Audio* thisptr, int deallocate)
-{
-    thisptr->vftable = DAT_142e09978;
-    BSAudioListener* pListener = thisptr->pListener;
-    if (pListener != nullptr)
-        pListener->vftable->dtor(pListener, 1);
-    thisptr->pListener = nullptr;
-    BSXAudio2GameSound_ClearDefaultOutputMatrices();
-    BSAudio_dtor(thisptr);
-    if (deallocate & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, thisptr, 0);
-    }
-    return thisptr;
-}
-}   // namespace f4m_141af2cf0
 
 // @f4 0x141af2d70
 // `anonymous namespace'::BSXAudio2Graph::`scalar deleting destructor'
@@ -1303,143 +920,6 @@ void* MonitorAPO_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141af2e30
 
-// @f4 0x141af2e90
-// BSTArray<XAUDIO2_SEND_DESCRIPTOR,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_141af2ea0 {
-struct IXAudio2Voice;
-
-#pragma pack(push, 1)
-struct XAUDIO2_SEND_DESCRIPTOR
-{
-    uint32_t Flags;
-    IXAudio2Voice* pOutputVoice;
-};
-#pragma pack(pop)
-
-class BSScrapArrayAllocator
-{
-public:
-    void* heap;
-    XAUDIO2_SEND_DESCRIPTOR* data;
-    uint32_t capacity;
-};
-
-class ScrapArray_141af2ea0 : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;
-
-    uint32_t Add(const XAUDIO2_SEND_DESCRIPTOR& aValue);
-};
-
-uint32_t ScrapArray_141af2ea0::Add(const XAUDIO2_SEND_DESCRIPTOR& aValue)
-{
-    uint32_t capacity = this->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(XAUDIO2_SEND_DESCRIPTOR));
-    if (index != 0xffffffff)
-        new (data + index) XAUDIO2_SEND_DESCRIPTOR(aValue);
-    return index;
-}
-}   // namespace f4m_141af2ea0
-
-// @f4 0x141af2f00
-// BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::Add   bstarray.inl:584
-namespace f4m_141af2f10 {
-// The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
-    uint32_t GetCapacity() const { return capacity & ~0x80000000; }
-
-    uint32_t capacity;          // 0x00: high bit set = stored inline
-    union
-    {
-        void* heap;
-        char local[N];
-    };                          // 0x08
-};
-
-struct Element_141af2f10
-{
-    uint64_t a;
-    uint64_t b;
-};
-
-struct ElementArray_141af2f10 : public BSTSmallArrayHeapAllocator<0x80>
-{
-    BSTArrayBase base;          // 0x88
-
-    uint32_t BSTArray_Add(const Element_141af2f10* source);
-};
-
-uint32_t ElementArray_141af2f10::BSTArray_Add(const Element_141af2f10* source)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x80> > functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(Element_141af2f10));
-    if (index != 0xFFFFFFFF)
-    {
-        Element_141af2f10* element = &((Element_141af2f10*)GetData())[index];
-        if (element)
-        {
-            element->a = source->a;
-            element->b = source->b;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_141af2f10
-
-// @f4 0x141af2fa0
-// BSTArray<XAUDIO2_SEND_DESCRIPTOR,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141af2fb0 {
-struct XAUDIO2_SEND_DESCRIPTOR;  // XAUDIO2_SEND_DESCRIPTOR
-class ScrapHeap;
-
-// BSTArray<XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>
-struct XAUDIO2_SEND_DESCRIPTORArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t XAUDIO2_SEND_DESCRIPTORArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(XAUDIO2_SEND_DESCRIPTOR) */);
-}
-}   // namespace f4m_141af2fb0
-
-// @f4 0x141af2fe0
-// BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::AddUninitialized   bstarray.inl:731
-namespace f4m_141af2ff0 {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x80>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x80> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 16);
-}
-}   // namespace f4m_141af2ff0
-
 // @f4 0x141af3030
 // `anonymous namespace'::BSXAudio2Graph::ApplyReverbType   bsxaudio2audio.cpp:593
 namespace f4m_141af3040 {
@@ -1521,58 +1001,6 @@ void ChannelSet::BSXAudio2Graph_ApplyReverbType(uint8_t index, Provider* source,
 }
 }   // namespace f4m_141af3040
 
-// @f4 0x141af3440
-// BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::Clear   bstarray.inl:1188
-namespace f4m_141af3450 {
-// BSTArray_Clear_2: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_141af3450 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-};
-
-struct SmallArray_141af3450 {
-    void BSTArray_Clear_2(bool a_freeMemory);
-
-    SmallArrayAllocator_141af3450 allocator;  // 00
-    BSTArrayBase              base;       // 88
-};
-
-void SmallArray_141af3450::BSTArray_Clear_2(bool a_freeMemory)
-{
-    if (allocator.Data()) {
-        if (a_freeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace f4m_141af3450
-
 // @f4 0x141af34f0
 // BSTDerivedCreator<BSXAudio2Audio,BSAudio>::Create   bstcreatefactory.h:110
 namespace f4m_141af3500 {
@@ -1612,45 +1040,6 @@ Result1* BSTDerivedCreator_Create()
 	return r1;
 }
 }   // namespace f4m_141af3500
-
-// @f4 0x141af3560
-// `anonymous namespace'::BSXAudio2Graph::CreateMonitorSubmix   bsxaudio2audio.cpp:509
-namespace f4m_141af3570 {
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual int32_t unknown048(uint64_t first, uint64_t second, uint64_t third, uint32_t fourth, uint32_t fifth, uint64_t sixth, uint64_t seventh);
-};
-
-struct Source
-{
-    uint8_t unknown000[8];
-    Handler* handler;
-};
-
-bool BSXAudio2Graph_CreateMonitorSubmix(Source* source, uint64_t first, uint64_t second, uint64_t third, uint64_t value)
-{
-    Handler* target = source->handler;
-    return target->unknown048(first, second, third, 0, 0xffffffff, 0, value) >= 0;
-}
-}   // namespace f4m_141af3570
-
-// @f4 0x141af35d0
-// BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::DestructItems   bstarray.inl:1452
-namespace f4m_141af35e0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_2()
-{
-}
-}   // namespace f4m_141af35e0
 
 // @f4 0x141af3830
 // `anonymous namespace'::BSXAudio2Graph::GetDeviceInfo   bsxaudio2audio.cpp:659
@@ -1736,71 +1125,6 @@ void BSXAudio2Graph_GetDeviceInfo(Context_141af3840* context, void* output)
     BSStringT_op_add(output, buffer);
 }
 }   // namespace f4m_141af3840
-
-// @f4 0x141af3b40
-// `anonymous namespace'::MonitorAPO::LockForProcess   bsxaudio2audio.cpp:161
-namespace f4m_141af3b50 {
-// src: PC_PDB_2019 0x141af3b50  (`anonymous namespace'::MonitorAPO::LockForProcess)
-long MonitorAPO_LockForProcess(CXAPOBase* pThis, unsigned int auiInputParamCount,
-                   const XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS* apInputParams,
-                   unsigned int auiOutputParamCount,
-                   const XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS* apOutputParams)
-{
-    if (auiInputParamCount && apInputParams)
-    {
-        float ratio = 1.0f;
-        const WAVEFORMATEX* pFormat = apInputParams[0].pFormat;
-        *(unsigned int*)((char*)pThis + 0x30) = pFormat->nChannels;
-        ratio /= (float)apInputParams[0].pFormat->nSamplesPerSec * *(float*)((char*)pThis + 0x3c);
-        float r = powf(0.5f, ratio);
-        *(float*)((char*)pThis + 0x38) = powf(r, (float)apInputParams[0].MaxFrameCount);
-    }
-    else
-    {
-        *(unsigned int*)((char*)pThis + 0x30) = 0;
-        *(unsigned int*)((char*)pThis + 0x38) = 0;
-    }
-    // Qualified member call suppresses virtual dispatch -> direct tail call to
-    // the decorated CXAPOBase::LockForProcess symbol, as in the original.
-    return pThis->CXAPOBase::LockForProcess(auiInputParamCount, apInputParams, auiOutputParamCount, apOutputParams);
-}
-}   // namespace f4m_141af3b50
-
-// @f4 0x141af3bf0
-// BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::MoveItems   bstarray.inl:1478
-namespace f4m_141af3c00 {
-// Stand-in for the container this move request runs on.  src: layout from the call site —
-// a flag dword, an 8-byte item-buffer slot, and the BSTArrayBase part at +0x88.
-struct ItemContainer {
-    unsigned int flags;        // bit 31 set: use the buffer slot's address as-is
-    unsigned int pad04;
-    void* items;               // inline buffer start; read as a block pointer when bit 31 is clear
-    unsigned char pad10[0x78];
-    BSTArrayBase base;         // +0x88: the part that receives the MoveItems call
-};
-
-// Forwards a move request to the container's base part: the item buffer (its address, or the
-// block pointer stored in the slot when flag bit 31 is clear) plus a fixed 16-byte item size.
-void BSTArray_MoveItems(ItemContainer* container, unsigned int destIndex, unsigned int srcIndex, unsigned int count)
-{
-    void* items;
-    if ((container->flags & 0x80000000u) != 0) {
-        items = &container->items;
-    } else {
-        items = container->items;
-    }
-    container->base.MoveItems(items, destIndex, srcIndex, count, 0x10);
-}
-}   // namespace f4m_141af3c00
-
-// @f4 0x141af3c30
-// `anonymous namespace'::BSXAudio2Graph::OnCriticalError   bsxaudio2audio.cpp:747
-namespace f4m_141af3c40 {
-// Does nothing (an empty override or callback).
-void BSXAudio2Graph_OnCriticalError()
-{
-}
-}   // namespace f4m_141af3c40
 
 // @f4 0x141af3c40
 // `anonymous namespace'::BSXAudio2Graph::OnProcessingPassEnd   bsxaudio2audio.cpp:702
@@ -1896,40 +1220,6 @@ void BSXAudio2Graph::UpdateReverb() {
 }
 }   // namespace f4m_141af3c50
 
-// @f4 0x141af3eb0
-// `anonymous namespace'::BSXAudio2Graph::OnProcessingPassStart   bsxaudio2audio.cpp:746
-namespace f4m_141af3ec0 {
-// Does nothing (an empty override or callback).
-void BSXAudio2Graph_OnProcessingPassStart()
-{
-}
-}   // namespace f4m_141af3ec0
-
-// @f4 0x141af41e0
-// `anonymous namespace'::BSXAudio2Graph::QChannelMask   bsxaudio2audio.cpp:495
-namespace f4m_141af41f0 {
-struct Obj {
-    char m_pad[0x128];
-    int m_value;
-};
-
-int BSXAudio2Graph_QChannelMask(Obj* self) { return self->m_value; }
-}   // namespace f4m_141af41f0
-
-// @f4 0x141af4200
-// `anonymous namespace'::BSXAudio2Graph::QMasteringVoice   bsxaudio2audio.cpp:494
-namespace f4m_141af4210 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* BSXAudio2Graph_QMasteringVoice(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_141af4210
-
 // @f4 0x141af4210
 // `anonymous namespace'::QMonitorVoice   bsxaudio2audio.cpp:213
 namespace f4m_141af4220 {
@@ -1971,26 +1261,6 @@ void* QMonitorVoice_f(uint32_t auiID)
 }
 }   // namespace f4m_141af4220
 
-// @f4 0x141af4280
-// `anonymous namespace'::BSXAudio2Graph::QOutputChannels   bsxaudio2audio.cpp:496
-namespace f4m_141af4290 {
-struct Obj {
-    char m_pad[0x12c];
-    int m_value;
-};
-
-int BSXAudio2Graph_QOutputChannels(Obj* self) { return self->m_value; }
-}   // namespace f4m_141af4290
-
-// @f4 0x141af4290
-// `anonymous namespace'::QPreferredProcessor   bsxaudio2audio.cpp:223
-namespace f4m_141af42a0 {
-int QPreferredProcessor_f()
-{
-    return -1;
-}
-}   // namespace f4m_141af42a0
-
 // @f4 0x141af42a0
 // `anonymous namespace'::BSXAudio2Graph::QReverbVoiceForIndex   bsxaudio2audio.cpp:415
 namespace f4m_141af42b0 {
@@ -2005,67 +1275,6 @@ void* GetTypedTableEntry_141af42b0(void* base, uint8_t type)
     return *(void**)((char*)base + (static_cast<uint64_t>(index) + 1) * 0x88);
 }
 }   // namespace f4m_141af42b0
-
-// @f4 0x141af42d0
-// `anonymous namespace'::QSourceVoiceFlags   bsxaudio2audio.cpp:254
-namespace f4m_141af42e0 {
-// Small stub that returns zero; purpose in this block not identified yet.
-int QSourceVoiceFlags_f()
-{
-    return 0;
-}
-}   // namespace f4m_141af42e0
-
-// @f4 0x141af42e0
-// `anonymous namespace'::BSXAudio2Graph::QValid   bsxaudio2audio.cpp:497
-namespace f4m_141af42f0 {
-// movzx eax, byte ptr [rcx + 0x131]. // src: reasoned name
-
-unsigned char BSXAudio2Graph_QValid(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x131);
-}
-}   // namespace f4m_141af42f0
-
-// @f4 0x141af42f0
-// `anonymous namespace'::QXAudio2InitFlags   bsxaudio2audio.cpp:234
-namespace f4m_141af4300 {
-// QXAudio2InitFlags_f: returns zero.
-int QXAudio2InitFlags_f()
-{
-    return 0;
-}
-}   // namespace f4m_141af4300
-
-// @f4 0x141af4300
-// `anonymous namespace'::BSXAudio2Graph::QXAudio2Instance   bsxaudio2audio.cpp:493
-namespace f4m_141af4310 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BSXAudio2Graph_QXAudio2Instance(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_141af4310
-
-// @f4 0x141af44a0
-// BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::RemoveFast   bstarray.inl:1146
-namespace f4m_141af44b0 {
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize10_141af44b0(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x88);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0x10);
-    entries->size -= count;
-}
-}   // namespace f4m_141af44b0
 
 // @f4 0x141af4520
 // `anonymous namespace'::MonitorAPO::Reset   bsxaudio2audio.cpp:126
@@ -2085,24 +1294,6 @@ void MonitorAPO_Reset(Fade_141af4530* fade, float duration)
     fade->duration = duration > 0.001f ? duration : 0.001f;
 }
 }   // namespace f4m_141af4530
-
-// @f4 0x141af4710
-// BSTArray<XAUDIO2_SEND_DESCRIPTOR,BSScrapArrayAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_141af4720 {
-struct ScrapArray_141af4720 : public BSScrapArrayAllocator, public BSTArrayBase
-{
-    void BSTArray_SetAllocSize(uint32_t newCapacity);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize);
-
-void ScrapArray_141af4720::BSTArray_SetAllocSize(uint32_t newCapacity)
-{
-    uint32_t cap = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, cap, newCapacity, 0xc);
-}
-}   // namespace f4m_141af4720
 
 // @f4 0x141af4980
 // `anonymous namespace'::BSXAudio2Graph::SetMonitorSendOnVoice   bsxaudio2audio.cpp:639

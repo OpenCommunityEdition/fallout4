@@ -26,30 +26,6 @@ void hkaPredictiveBlockCompression_decodeWholeBlock(void)
 }
 }   // namespace f4m_1420141d0
 
-// @f4 0x1420141d0
-// hkaPredictiveBlockCompression::decodeSingleFrame   hkapredictiveblockcompression.cpp:113
-namespace f4m_1420141e0 {
-void hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame();
-
-void hkaPredictiveBlockCompression_decodeSingleFrame(void)
-{
-    hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame();
-    return;
-}
-}   // namespace f4m_1420141e0
-
-// @f4 0x1420141e0
-// hkaPredictiveBlockCompression::decodeAdjacentFrames   hkapredictiveblockcompression.cpp:117
-namespace f4m_1420141f0 {
-void hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames();
-
-void hkaPredictiveBlockCompression_decodeAdjacentFrames(void)
-{
-    hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames();
-    return;
-}
-}   // namespace f4m_1420141f0
-
 // @f4 0x1420141f0
 // hkaPredictiveBlockCompression::ScalarDecoder::decodeSingleFrame   hkapredictiveblockcompression.cpp:879
 namespace f4m_142014200 {

@@ -7,10 +7,6 @@
 "?calcAabb@hkAabbUtil@f4m_1417c3db0@@YAXAEBUhkQTransform@@AEBVhkAabb@@AEAV4@@Z": "?calcAabb@hkAabbUtil@@YAXAEBUhkQTransform@@AEBVhkAabb@@AEAV3@@Z",
 "?calcAabb@hkAabbUtil@f4m_1417c4480@@YAXAEBVhkTransformf@@AEBVhkVector4f@@1AEBVhkSimdFloat32@@AEAVhkAabb@@@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkVector4f@@1AEBVhkSimdFloat32@@AEAVhkAabb@@@Z",
 "?hkAabbUtil_calcAabb@f4m_1417c3a70@@YAXPEBQEBUhkVector4f@1@HAEAUhkAabb@1@@Z": "?calcAabb@hkAabbUtil@@YAXPEBQEBVhkVector4f@@HAEAVhkAabb@@@Z",
-"?hkMath_hkSse_floatHalf@f4m_1417c43a0@@3T__m128@@A": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatThree@f4m_1417c43a0@@3T__m128@@A": "?hkSse_floatThree@hkMath@@3QBHB",
-"?hkRotationf_set@f4m_1417c43a0@@YAXPEAUhkRotationf1417c43a0@1@PEBUhkQuaternionf1417c43a0@1@@Z": "?set@hkRotationf@@QEAAXAEBVhkQuaternionf@@@Z",
-"?hkSweptTransformf_approxTransformAt@hkSweptTransformf1417c43a0@f4m_1417c43a0@@QEBAXAEBUhkSimdFloat321417c43a0@2@AEAUhkTransformf1417c43a0@2@@Z": "?_approxTransformAt@hkSweptTransformf@@QEBAXAEBVhkSimdFloat32@@AEAVhkTransformf@@@Z",
 "?initOffsetAabbInput@hkAabbUtil@f4m_1417c3ec0@@YAXPEBVhkMotionState@2@AEAUOffsetAabbInput@12@@Z": "?initOffsetAabbInput@hkAabbUtil@@YAXPEBVhkMotionState@@AEAUOffsetAabbInput@1@@Z",
 "DAT_143828660": "?g_vectorfConstants@@3QBT__m128@@B+0x210"
 }

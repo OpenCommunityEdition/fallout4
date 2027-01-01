@@ -159,20 +159,6 @@ float BSRandom_Float0To1() {
 }
 }   // namespace f4m_141b12ec0
 
-// @f4 0x141b12f00
-// BSRandom::Float0To1Seed   bsrandom.cpp:146
-namespace f4m_141b12f10 {
-// src: reasoned name — indexed float table lookup, target index masked to 9 bits.
-extern "C" {
-    extern float DAT_145b5aea0[];
-}
-
-float BSRandom_Float0To1Seed(int index)
-{
-    return DAT_145b5aea0[index & 0x1ff];
-}
-}   // namespace f4m_141b12f10
-
 // @f4 0x141b12f20
 // BSRandom::FloatNeg1To1   bsrandom.cpp:155
 namespace f4m_141b12f30 {

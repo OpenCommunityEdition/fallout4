@@ -12,7 +12,6 @@
 "?hkUtf8_decodeLead_5@f4m_141896790@@YA_NEAEAI@Z": "hkUtf8::decodeLead<6>"
 },
 "4": {
-"??0Iterator@hkUtf8@f4m_141896a00@@QEAA@PEBD@Z": "??0Iterator@hkUtf8@@QEAA@PEBD@Z",
 "?advance@Iterator@hkUtf8@f4m_1418964e0@@QEAA_NPEAH@Z": "?advance@Iterator@hkUtf8@@QEAA_NPEAH@Z",
 "?hkArrayUtil_reserve@f4m_141896670@@YAXPEAX0PEAUObject@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?hkArrayUtil_reserveMore@f4m_141896670@@YAXPEAXPEAUObject@1@H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",

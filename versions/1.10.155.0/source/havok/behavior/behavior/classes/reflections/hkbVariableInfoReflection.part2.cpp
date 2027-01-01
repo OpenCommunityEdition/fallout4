@@ -3,17 +3,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x1419b4040
-// hkbVariableInfo::staticClass   hkbvariableinforeflection.cpp:83
-namespace f4m_1419b4050 {
-extern unsigned char hkbVariableInfoClass_f[];
-
-void* hkbVariableInfo_staticClass()
-{
-    return hkbVariableInfoClass_f;
-}
-}   // namespace f4m_1419b4050
-
 // @f4 0x1419b4050
 // cleanupLoadedObjecthkbVariableInfo   hkbvariableinforeflection.cpp:90
 namespace f4m_1419b4060 {

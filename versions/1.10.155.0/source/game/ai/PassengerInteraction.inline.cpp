@@ -3,16 +3,27 @@
 class __declspec(dllexport) PassengerInteraction;
 class __declspec(dllexport) RefrInteraction;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -20,6 +31,7 @@ class __declspec(dllexport) RefrInteraction;
 #include "game/ai/passengerinteraction.h"
 #include "game/ai/refrinteraction.h"
 #include "shared/extradata/extradataobjects.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 template BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PassengerInteraction *);
 template BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PassengerInteraction *);

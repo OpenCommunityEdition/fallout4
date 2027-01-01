@@ -54,18 +54,6 @@ void* CreateGuardedProperty_141bcf340(void* self, void* arg) {
 }
 }   // namespace f4m_141bcf340
 
-// @f4 0x141bcf400
-// NiShadeProperty::CopyMembers   nishadeproperty.cpp:31
-namespace f4m_141bcf410 {
-void NiProperty_CopyMembers();
-
-void NiShadeProperty_CopyMembers(void)
-{
-    NiProperty_CopyMembers();
-    return;
-}
-}   // namespace f4m_141bcf410
-
 // @f4 0x141bcf460
 // NiShadeProperty::CreateObject   nishadeproperty.cpp:39
 namespace f4m_141bcf470 {
@@ -168,72 +156,6 @@ extern "C" void NiShadeProperty_SDMInit()
     }
 }
 }   // namespace f4m_141bcf530
-
-// @f4 0x141bcf5c0
-// NiShadeProperty::_SDMShutdown   nishadeproperty.cpp:96
-namespace f4m_141bcf5d0 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-extern RefCounted* NiShadeProperty_ms_spDefault;
-
-void NiShadeProperty_SDMShutdown()
-{
-	RefCounted* pObject = NiShadeProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiShadeProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
-			pObject->DeleteThis();
-	}
-}
-}   // namespace f4m_141bcf5d0
-
-// @f4 0x141bcf610
-// NiShadeProperty::NiShadeProperty   nishadeproperty.inl:22
-namespace f4m_141bcf620 {
-struct DispatchObject141bcf620 { const void* dispatch; };
-extern const char DAT_142e19308[];
-void NiObjectNET_ctor(DispatchObject141bcf620* self);
-
-DispatchObject141bcf620* NiShadeProperty_ctor(DispatchObject141bcf620* self)
-{
-    NiObjectNET_ctor(self);
-    self->dispatch = DAT_142e19308;
-    return self;
-}
-}   // namespace f4m_141bcf620
-
-// @f4 0x141bcf6b0
-// NiShadeProperty::`scalar deleting destructor'
-namespace f4m_141bcf6c0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class NiShadeProperty;
-
-void NiObjectNET_dtor(NiShadeProperty* object);  // NiShadeProperty's destructor
-
-// src: RTTI (slot 0 of NiShadeProperty's vtable, .?AVNiShadeProperty@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiShadeProperty* object, unsigned int flags)
-{
-    NiObjectNET_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141bcf6c0
 
 // @f4 0x142aefd10
 // `dynamic initializer for 'NiShadeProperty::ms_RTTI''   nishadeproperty.cpp:20

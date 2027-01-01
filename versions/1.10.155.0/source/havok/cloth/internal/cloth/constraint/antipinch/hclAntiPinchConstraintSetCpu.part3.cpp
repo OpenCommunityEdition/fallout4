@@ -6,54 +6,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141f78350
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141f78360 {
-extern "C" {
-    extern __m128 hkMath_hkSse_floatThree; 
-    extern __m128 hkMath_hkSse_floatHalf; 
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-__m128 hkMath_quadReciprocalSquareRoot(__m128 input)
-{
-    __m128 three = hkMath_hkSse_floatThree;
-    __m128 half = hkMath_hkSse_floatHalf;
-
-    __m128 rsqrt_val = _mm_rsqrt_ps(input);
-    
-    
-    __m128 inv_input = _mm_mul_ps(input, rsqrt_val);
-    inv_input = _mm_mul_ps(inv_input, rsqrt_val);
-
-    
-    __m128 diff = _mm_sub_ps(three, inv_input);
-
-    
-    __m128 scale = _mm_mul_ps(half, rsqrt_val);
-    __m128 result = _mm_mul_ps(diff, scale);
-
-    return result;
-}
-}   // namespace f4m_141f78360
-
 // @f4 0x141f78510
 // hclAntiPinchConstraintInstanceData::step   hclantipinchconstraintsetcpu.cpp:37
 namespace f4m_141f78520 {
@@ -100,37 +52,6 @@ void hclAntiPinchConstraintInstanceData::step(float timeStep)
 	}
 }
 }   // namespace f4m_141f78520
-
-// @f4 0x141f785a0
-// hclAntiPinchConstraintSet::hclAntiPinchConstraintSet   hclantipinchconstraintsetcpu.cpp:69
-namespace f4m_141f785b0 {
-// The derived-class vtable.  src: RTTI (??_7hclAntiPinchConstraintSet@@6B@)
-extern "C" void* DAT_142e84318[];
-
-// The base-class constructor.  src: traced callee
-extern "C" void hclConstraintSet_ctor(void* self, uint32_t type);
-
-// The anti-pinch constraint set.  src: RTTI (hclAntiPinchConstraintSet)
-struct Object
-{
-    void*    m_pVTable;    // +0x00
-    uint8_t  m_pad08[0x18];
-    uint64_t m_uField20;   // +0x20
-    uint32_t m_uField28;   // +0x28
-    volatile uint32_t m_uField2c;   // +0x2c
-};
-
-// Initialises the constraint set and its defaults.  src: RTTI
-Object* hclAntiPinchConstraintSet_ctor(Object* self)
-{
-    hclConstraintSet_ctor(self, 0x13);
-    self->m_pVTable = DAT_142e84318;
-    self->m_uField2c = 0x80000000;
-    self->m_uField20 = 0;
-    self->m_uField28 = 0;
-    return self;
-}
-}   // namespace f4m_141f785b0
 
 // @f4 0x141f78650
 // hclAntiPinchConstraintSet::createInstanceData   hclantipinchconstraintsetcpu.cpp:77
@@ -179,67 +100,6 @@ hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet::hclAntiPinchConstr
     return memory ? hclAntiPinchConstraintInstanceData_ctor(memory, context, this) : 0;
 }
 }   // namespace f4m_141f78660
-
-// @f4 0x141f786b0
-// hclAntiPinchConstraintSet::spuSupported   hclantipinchconstraintsetcpu.cpp:264
-namespace f4m_141f786c0 {
-unsigned char* hclAntiPinchConstraintSet_spuSupported(const void* context, unsigned char* value)
-{
-    *value = 0x1u;
-    return value;
-}
-}   // namespace f4m_141f786c0
-
-// @f4 0x141f786c0
-// hclAntiPinchConstraintSet::spuElfsSupported   hclantipinchconstraintsetcpu.cpp:270
-namespace f4m_141f786d0 {
-class hclAntiPinchConstraintSet {
-public:
-    int hclAntiPinchConstraintSet_spuElfsSupported() const;
-};
-
-int hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_spuElfsSupported() const
-{
-    return 1;
-}
-}   // namespace f4m_141f786d0
-
-// @f4 0x141f786d0
-// hclAntiPinchConstraintSet::getBufferUsage   hclantipinchconstraintsetcpu.cpp:276
-namespace f4m_141f786e0 {
-// hclAntiPinchConstraintSet_getBufferUsage: hclAntiPinchConstraintSet, virtual function slot 7.
-struct TransitionEntry_141f786e0 {
-    uint16_t a;
-    uint16_t index;
-};
-
-void hclBufferUsageTracker_flagVertexRead(void* target, int value, int index, int zero);
-
-class hclAntiPinchConstraintSet {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void hclAntiPinchConstraintSet_getBufferUsage(void* target);
-
-    char pad8[0x18];
-    TransitionEntry_141f786e0* entries;
-    int count;
-    char pad2c[0x10];
-    int value;
-};
-
-void hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_getBufferUsage(void* target)
-{
-    for (int i = 0; i < count; ++i) {
-        hclBufferUsageTracker_flagVertexRead(target, value, entries[i].index, 0);
-    }
-}
-}   // namespace f4m_141f786e0
 
 // @f4 0x141f78740
 // hclAntiPinchConstraintSet::apply   hclantipinchconstraintsetcpu.cpp:84

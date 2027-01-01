@@ -7,16 +7,29 @@ class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) ActorValueInfo;
 class __declspec(dllexport) CombatState;
+class __declspec(dllexport) ActorState;
 
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationgraphmanager.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actor_actorvalueowner.local.h"
+#include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/combat/combatstate.h"
@@ -26,6 +39,7 @@ class __declspec(dllexport) CombatState;
 #include "shared/ai/actorvalue.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/tesrace.h"

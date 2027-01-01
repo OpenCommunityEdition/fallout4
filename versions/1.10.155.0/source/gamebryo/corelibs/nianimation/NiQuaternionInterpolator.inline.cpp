@@ -11,6 +11,7 @@ template NiPointer<NiRotData>::NiPointer(NiRotData *);
 template NiPointer<NiRotData>::~NiPointer();
 template NiPointer<NiRotData> & NiPointer<NiRotData>::operator=(NiPointer<NiRotData> const &);
 template NiPointer<NiRotData> & NiPointer<NiRotData>::operator=(NiRotData *);
+template NiPointer<NiRotData>::operator NiRotData *() const;
 template NiRotData * NiPointer<NiRotData>::operator->() const;
 template NiRotData * NiPointer<NiRotData>::Acquire(NiRotData *);
 template void NiPointer<NiRotData>::Release(NiRotData *);

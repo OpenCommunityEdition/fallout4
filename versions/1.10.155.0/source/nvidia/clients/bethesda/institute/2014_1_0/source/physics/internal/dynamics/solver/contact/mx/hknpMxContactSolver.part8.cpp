@@ -5,65 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
 
-// @f4 0x1417a9110
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_1417a9120 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_1417a9120
-
-// @f4 0x1417a9130
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_1417a9140 {
-struct Vector4
-{
-    __m128 value;
-};
-
-// Reciprocal square root of four values with one Newton-Raphson refinement step.
-__m128 hkMath_quadReciprocalSquareRoot(const Vector4* vector)
-{
-    const __m128 estimate = _mm_rsqrt_ps(vector->value);
-    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
-    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
-    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
-}
-}   // namespace f4m_1417a9140
-
-// @f4 0x1417a9160
-// hkMath::prefetch128   hkssemathfuncs.inl:639
-namespace f4m_1417a9170 {
-// src: PC_PDB_2019 0x1417a9170
-// src: Havok Content Tools 2012.1.0
-
-namespace hkMath
-{
-    // Non-temporal prefetch hint for the cache line holding the given address.
-    void prefetch128(const void* p)
-    {
-        _mm_prefetch((const char*)p, _MM_HINT_NTA);
-    }
-}
-}   // namespace f4m_1417a9170
-
-// @f4 0x1417a9170
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_1417a9180 {
-// src: PC_PDB_2019 0x1417a9180
-
-__m128 hkMath_quadFabs(void* self)
-{
-    __m128i v = _mm_load_si128((const __m128i*)self);
-    v = _mm_srli_epi32(_mm_slli_epi32(v, 1), 1);
-    return _mm_castsi128_ps(v);
-}
-}   // namespace f4m_1417a9180
-
 // @f4 0x1417a9190
 // hkHalf8Util::unpackSecond   hkssehalf8futil.inl:65
 namespace f4m_1417a91a0 {
@@ -109,35 +50,6 @@ void hkHalf8Util_unpackInterleaved(const hkIntVector_141997c40& v, hkVector4f_14
     hi.m_quad = _mm_castsi128_ps(t1);
 }
 }   // namespace f4m_1417a91c0
-
-// @f4 0x1417a91e0
-// hkHalf8Util::unpackFirstInterleaved   hkssehalf8futil.inl:129
-namespace f4m_1417a91f0 {
-void hkHalf8Util_unpackFirstInterleaved(const __m128i* src, __m128i* dst)
-{
-    __m128i value = _mm_load_si128(src);
-    value = _mm_srli_epi32(value, 16);
-    value = _mm_slli_epi32(value, 16);
-    _mm_store_ps((float*)dst, _mm_castsi128_ps(value));
-}
-}   // namespace f4m_1417a91f0
-
-// @f4 0x1417a9200
-// hkHalf8Util::unpackSecondInterleaved   hkssehalf8futil.inl:134
-namespace f4m_1417a9210 {
-// src: PC_PDB_2019 0x1417a9210
-// hkHalf8Util::unpackSecondInterleaved
-// Moves the odd half-float lanes of an interleaved half vector into the low halves
-// of the destination words.
-
-namespace hkHalf8Util
-{
-    void unpackSecondInterleaved(__m128i const& packedHalf8, __m128& v1)
-    {
-        v1 = _mm_castsi128_ps(_mm_slli_epi32(packedHalf8, 16));
-    }
-}
-}   // namespace f4m_1417a9210
 
 // @f4 0x1417a9220
 // hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateInverseDirectionH   hkmxvectorfutil.inl:1390
@@ -1632,25 +1544,6 @@ void hknpMxContactSolver_setMergeFriction(void* apArg1, Object* apArg2, int apAr
     apArg2->m8a0 = apArg3;
 }
 }   // namespace f4m_1417ab030
-
-// @f4 0x1417ac6c0
-// hknpMxContactSolver::initConstants   hknpmxcontactsolver.cpp:227
-namespace f4m_1417ac6d0 {
-// src: PC_PDB_2019 0x1417ac6d0
-// hknpMxContactSolver, virtual function slot 14 (RTTI): forwards the two
-// solver constants to the shared setup helper.
-
-class hknpMxContactSolverSetup
-{
-public:
-    static void initConstants(float a, float b);
-};
-
-extern "C" void hknpMxContactSolver_initConstants(void* self, float a, float b)
-{
-    hknpMxContactSolverSetup::initConstants(a, b);
-}
-}   // namespace f4m_1417ac6d0
 
 // @f4 0x1417ac6e0
 // hknpMxContactSolver::hintUsingSameBodies   hknpmxcontactsolver.cpp:232

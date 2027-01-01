@@ -7,7 +7,8 @@ namespace PathBuilderLOS { bool BuildLOSPath(const BSTSmartPointer<PathingReques
 
 namespace PathBuilderLOS {
 
-bool PathBuilderLOSPath::BuildPath(const BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount> &aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
+bool PathBuilderLOSPath::BuildPath(const BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount> &aspRequest,
+                                   BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &aspRetSolution) const {
     return BuildLOSPath(aspRequest, aspRetSolution);
 }
 

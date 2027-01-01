@@ -9,12 +9,6 @@ void TESRaceForm::InitializeDataComponent() {
 
 void TESRaceForm::ClearDataComponent() {}
 
-const char * TESRaceForm::GetFormRaceEditorID() {
-    if (pFormRace)
-        return pFormRace->GetFormEditorID();
-    return "";
-}
-
 bool TESRaceForm::SwitchRace(TESRace *apRace) {
     pFormRace = apRace;
     return true;

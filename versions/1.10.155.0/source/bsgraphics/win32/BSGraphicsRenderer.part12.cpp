@@ -3,19 +3,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x142af5af0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142af5b00 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142af5b00
-
 // @f4 0x142af5b00
 // `anonymous namespace'::`dynamic initializer for 'EventQueryPool''   bsgraphicsrenderer.cpp:199
 namespace f4m_142af5b10 {

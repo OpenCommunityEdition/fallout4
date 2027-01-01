@@ -1,6 +1,5 @@
 {
 "3": {
-"?DAT_142dbd288@f4m_141506b70@@3PAEA": "??_7hkLifoAllocator@@6B@",
 "?allocateFromNewSlab@hkLifoAllocator@f4m_141506d40@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?allocateFromNewSlab@hkLifoAllocator@f4m_141506dc0@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?blockAlloc@hkLifoAllocator@f4m_141506d40@@UEAAPEAXH@Z": "?blockAlloc@hkLifoAllocator@@UEAAPEAXH@Z",
@@ -9,7 +8,6 @@
 "?hkLifoAllocator_allocateFromNewSlab@Lifo_141506f20@f4m_141506f20@@QEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?hkLifoAllocator_blockFree@f4m_141506d80@@YAXPEAUObject_141506d80@1@PEAXI@Z": "?blockFree@hkLifoAllocator@@UEAAXPEAXH@Z",
 "?hkLifoAllocator_bufRealloc@f4m_141506e40@@YAPEAXPEAVAllocator_141506e40@1@PEAXIPEAI@Z": "?bufRealloc@hkLifoAllocator@@UEAAPEAXPEAXHAEAH@Z",
-"?hkLifoAllocator_ctor@f4m_141506b70@@YAPEAUObject@1@PEAU21@H@Z": "??0hkLifoAllocator@@QEAA@H@Z",
 "?hkLifoAllocator_init@f4m_141506b90@@YAXPEAUResult_141506b90@1@_K1PEAUAllocator_141506b90@1@@Z": "?init@hkLifoAllocator@@QEAAXPEAVhkMemoryAllocator@@00@Z",
 "?hkLifoAllocator_insertNonLifoFree@f4m_141507190@@YAXPEAVhkLifoAllocator@1@PEAXH@Z": "?insertNonLifoFree@hkLifoAllocator@@IEAAXPEAXH@Z",
 "?hkLifoAllocator_insertNonLifoFree@hkLifoAllocatorAccess@f4m_1415071e0@@QEAAXPEAXH@Z": "?insertNonLifoFree@hkLifoAllocator@@IEAAXPEAXH@Z",

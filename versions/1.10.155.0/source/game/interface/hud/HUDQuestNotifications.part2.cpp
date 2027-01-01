@@ -8,44 +8,6 @@
 #include "Setting.h"
 #include <intrin.h>
 
-// @f4 0x140a83bb0
-// HUDQuestVaultBoy::~HUDQuestVaultBoy   hudquestnotifications.cpp:39
-namespace f4m_140a83bc0 {
-class BSFixedString {void* pData;public: ~BSFixedString();};
-struct ApplyColorUpdateEvent;
-class HUDQuestVaultBoySwfName;
-template<class T> class BSTEventSink {public: virtual ~BSTEventSink() {}};
-template<class T> class BSTEventSource {public: void UnregisterSink(BSTEventSink<T>*);};
-struct HUDQuestEventSource {unsigned char owner[16];BSTEventSource<HUDQuestVaultBoySwfName> source;};
-extern HUDQuestEventSource* DAT_145a61b80;
-template<class T> class BSTOptional
-{
-    unsigned __int64 storage;
-    bool initialized;
-public:
-    ~BSTOptional() {if(initialized) {reinterpret_cast<T*>(&storage)->~T();initialized=false;}}
-};
-template<class T> class BSTValueEventSink : public BSTEventSink<T>
-{
-    struct BSTEventValueData {BSTOptional<BSFixedString> OptionalValue;bool EventReceived;} EventDataStruct;
-    BSSpinLock DataLock;
-public:
-    virtual ~BSTValueEventSink() {if(DAT_145a61b80) DAT_145a61b80->source.UnregisterSink(this);}
-};
-class BSGFxDisplayObject {unsigned char displayLayout[72];public: virtual ~BSGFxDisplayObject();};
-class BSGFxShaderFXTarget : public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char shaderLayout[88];};
-class HUDComponentBase : public BSGFxShaderFXTarget {unsigned char componentLayout[72];public: virtual ~HUDComponentBase();};
-class HUDQuestVaultBoy : public HUDComponentBase
-{
-    BSTValueEventSink<HUDQuestVaultBoySwfName> QuestVaultBoySwfName;
-    bool QueueUnloadSwfAfterFadeOut;
-public:
-    virtual ~HUDQuestVaultBoy();
-};
-// src: PC_PDB_2019 0x140a83bc0
-HUDQuestVaultBoy::~HUDQuestVaultBoy() {}
-}   // namespace f4m_140a83bc0
-
 // @f4 0x140a83c40
 // HUDQuestVaultBoy::UpdateDisplayObject   hudquestnotifications.cpp:44
 namespace f4m_140a83c50 {
@@ -702,40 +664,6 @@ HUDQuestUpdates::HUDQuestUpdates(const Scaleform::GFx::Value& arFlashObject, con
     QuestName_tf.SetText(0);
 }
 }   // namespace f4m_140a84740
-
-// @f4 0x140a84890
-// HUDQuestUpdates::~HUDQuestUpdates   hudquestnotifications.cpp:161
-namespace f4m_140a848a0 {
-class BSFixedStringCS {const char* data;public:~BSFixedStringCS();};
-struct HUDNotificationDisplayData {BSFixedStringCS PrefixText,MessageText;};
-template<class T> class BSTOptional {
- typename std::aligned_storage<sizeof(T),__alignof(T)>::type storage;bool initialized;
-public:~BSTOptional() {if(initialized){reinterpret_cast<T*>(&storage)->~T();initialized=false;}}
-};
-template<class T> class BSTValueEvent {BSTOptional<T> OptionalValue;};
-class HUDNotificationDisplayEvent:public BSTValueEvent<HUDNotificationDisplayData> {};
-template<class T> class BSTEventSink {public:virtual ~BSTEventSink(){};};
-template<class T> class BSTEventSource {public:void UnregisterSink(BSTEventSink<T>*);};
-namespace BSTGlobalEvent {template<class T> class EventSource {unsigned char base[16];public:BSTEventSource<T> source;};}
-extern BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>* DAT_145a64c38;
-template<class T> class BSTValueEventSink:public BSTEventSink<T> {
-public:
- struct BSTEventValueData {BSTOptional<HUDNotificationDisplayData> OptionalValue;bool EventReceived;} EventDataStruct;
- BSSpinLock DataLock;
- virtual ~BSTValueEventSink() {if(DAT_145a64c38)DAT_145a64c38->source.UnregisterSink(this);}
-};
-struct ApplyColorUpdateEvent;
-class BSGFxDisplayObject {unsigned char storage[72];public:virtual ~BSGFxDisplayObject();};
-class BSGFxShaderFXTarget:public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char storage[88];public:virtual ~BSGFxShaderFXTarget();};
-class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
-class HUDQuestUpdates:public HUDComponentBase {
- BSTValueEventSink<HUDNotificationDisplayEvent> QuestUpdateDisplayData;
- BSGFxShaderFXTarget UpdateType_tf,QuestName_tf;
-public:virtual ~HUDQuestUpdates();
-};
-// src: PC_PDB_2019 0x140a848a0
-HUDQuestUpdates::~HUDQuestUpdates() {}
-}   // namespace f4m_140a848a0
 
 // @f4 0x140a84950
 // HUDQuestUpdates::UpdateDisplayObject   hudquestnotifications.cpp:166

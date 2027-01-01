@@ -2,66 +2,6 @@
 #include "hkPlanarPrelude.h"
 #include <windows.h>
 
-// @f4 0x1419eb9d0
-// hkXmlLexAnalyzer::hkXmlLexAnalyzer   hkxmllexanalyzer.cpp:33
-namespace f4m_1419eb9e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x3f];
-    int m50; // +0x50
-};
-
-extern unsigned char DAT_142df05b8[];
-void hkParserBuffer_ctor(void*);
-
-void* hkXmlLexAnalyzer_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142df05b8;
-    hkParserBuffer_ctor(&apArg1->m10);
-    apArg1->m50 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1419eb9e0
-
-// @f4 0x1419eba10
-// hkXmlLexAnalyzer::advance   hkxmllexanalyzer.cpp:278
-namespace f4m_1419eba20 {
-struct Object_1419eba20
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t flags;      
-};
-
-void hkParserBuffer_lexemeCommit(void* sub);
-void hkXmlLexAnalyzer_matchInBrackets(Object_1419eba20* self);
-void hkXmlLexAnalyzer_matchOutsideBrackets(Object_1419eba20* self);
-
-void hkXmlLexAnalyzer_advance(Object_1419eba20* self)
-{
-    hkParserBuffer_lexemeCommit(&self->unk10);
-    if (self->flags & 1)
-        hkXmlLexAnalyzer_matchInBrackets(self);
-    else
-        hkXmlLexAnalyzer_matchOutsideBrackets(self);
-}
-}   // namespace f4m_1419eba20
-
 // @f4 0x1419eba50
 // hkXmlLexAnalyzer::_lexComment   hkxmllexanalyzer.cpp:37
 namespace f4m_1419eba60 {
@@ -569,15 +509,6 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexQuotedString()
 }
 }   // namespace f4m_1419ebf90
 
-// @f4 0x1419ec030
-// hkXmlLexAnalyzer::_handleError   hkxmllexanalyzer.cpp:272
-namespace f4m_1419ec040 {
-// _handleError reports a lexical error token to the caller.
-int hkXmlLexAnalyzer_handleError(char const* desc) {
-    return 12;
-}
-}   // namespace f4m_1419ec040
-
 // @f4 0x1419ec040
 // hkXmlLexAnalyzer::_lexIdentifier   hkxmllexanalyzer.cpp:96
 namespace f4m_1419ec050 {
@@ -779,69 +710,6 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexWhiteSpace()
 	}
 }
 }   // namespace f4m_1419ec0e0
-
-// @f4 0x1419ec1b0
-// hkXmlLexAnalyzer::`scalar deleting destructor'
-namespace f4m_1419ec1c0 {
-void hkParserBuffer_dtor(void* self);
-
-extern char DAT_142c4a7c0;
-extern DWORD hkMemoryRouter_s_memoryRouter;
-
-struct Allocator_1419ec1c0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
-};
-
-struct TlsBlock_1419ec1c0 {
-    char pad00[0x58];
-    Allocator_1419ec1c0* allocator;
-};
-
-struct Object_1419ec1c0 {
-    void* vtable;
-    char pad08[0x2];
-    uint16_t size0a;
-};
-
-Object_1419ec1c0* hkXmlLexAnalyzer_scalar_deleting_destructor(Object_1419ec1c0* self, int flags)
-{
-    hkParserBuffer_dtor((char*)self + 0x10);
-    self->vtable = &DAT_142c4a7c0;
-
-    if (flags & 1)
-    {
-        uint32_t size = 0x58;
-        if (self->size0a != 0xffff)
-            size = self->size0a;
-
-        TlsBlock_1419ec1c0* tls = (TlsBlock_1419ec1c0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator_1419ec1c0* allocator = tls->allocator;
-        allocator->unk10(self, size);
-    }
-
-    return self;
-}
-}   // namespace f4m_1419ec1c0
-
-// @f4 0x1419ec230
-// hkParserBuffer::getChar   hkparserbuffer.inl:11
-namespace f4m_1419ec240 {
-extern void hkParserBuffer_read(uint64_t, uint64_t);
-
-char hkParserBuffer_getChar(int64_t argument1)
-{
-  char value1;
-
-  value1 = **(char **)(argument1 + 0x18);
-  if (value1 == '\0') {
-    hkParserBuffer_read((uint64_t)(argument1), (uint64_t)(0x100));
-    value1 = **(char **)(argument1 + 0x18);
-  }
-  return value1;
-}
-}   // namespace f4m_1419ec240
 
 // @f4 0x1419ec2b0
 // hkParserBuffer::nextChar   hkparserbuffer.inl:60

@@ -10,6 +10,7 @@ class __declspec(dllexport) hclShape;
 #include "havok/common/base/math/vector/hkvector4f.h"
 #ifdef BETAVERSION
 #include "havok/cloth/cloth/collide/shape/hclshape.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/collide/shape/hclshape.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #endif

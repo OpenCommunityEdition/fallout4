@@ -4,10 +4,18 @@ class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESRegionDataWeather;
 class __declspec(dllexport) TESRegion;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bssimplelist.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -41,5 +49,6 @@ template BSSimpleList<TESRegionPointList *> * BSSimpleList<TESRegionPointList *>
 template struct Emit<TESRegionDataManager * (TESDataHandler::*)(), &TESDataHandler::GetRegionDataManager>;
 template struct Emit<BSSimpleList<TESRegionPointList *> * (TESRegion::*)() const, &TESRegion::GetRegionPointLists>;
 template bool BSSimpleList<TESRegionPointList *>::IsEmpty() const;
+template void BSSimpleList<TESRegionPointList *>::Remove(TESRegionPointList *const &, void (*)(BSSimpleList<TESRegionPointList *> *, void *), void *);
 template void BSSimpleList<TESRegionPointList *>::RemoveAll(void (*)(BSSimpleList<TESRegionPointList *> *, void *), void *);
 template void BSSimpleList<TESRegionPointList *>::RemoveHead(void (*)(BSSimpleList<TESRegionPointList *> *, void *), void *);

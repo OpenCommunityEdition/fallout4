@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpLinearClearanceConstraintData;
 
+#include "havok/physics/constraint/data/clearance/hkplinearclearanceconstraintdata.h"
 #include "havok/source/physics/constraint/data/clearance/hkplinearclearanceconstraintdata.h"
 

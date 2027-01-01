@@ -3,18 +3,6 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141bda5a0
-// NiAccumulator::CopyMembers   niaccumulator.cpp:48
-namespace f4m_141bda5b0 {
-void NiObject_CopyMembers();
-
-void NiAccumulator_CopyMembers(void)
-{
-    NiObject_CopyMembers();
-    return;
-}
-}   // namespace f4m_141bda5b0
-
 // @f4 0x142af0350
 // `dynamic initializer for 'NiAccumulator::ms_RTTI''   niaccumulator.cpp:19
 namespace f4m_142af0360 {

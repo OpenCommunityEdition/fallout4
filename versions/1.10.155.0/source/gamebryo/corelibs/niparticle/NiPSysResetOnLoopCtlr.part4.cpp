@@ -75,51 +75,6 @@ NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr_CreateObject()
 }
 }   // namespace f4m_141c77d60
 
-// @f4 0x141c77e00
-// NiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr   nipsysresetonloopctlr.cpp:25
-namespace f4m_141c77e10 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned int uiValue;
-};
-extern void* DAT_142e2c208[];
-void NiTimeController_ctor(Object* apThis);
-
-Object* NiPSysResetOnLoopCtlr_ctor(Object* apThis)
-{
-	NiTimeController_ctor(apThis);
-	apThis->pVtable = DAT_142e2c208;
-	apThis->uiValue = 0xff7fffff;
-	return apThis;
-}
-}   // namespace f4m_141c77e10
-
-// @f4 0x141c77f10
-// NiPSysResetOnLoopCtlr::`scalar deleting destructor'
-namespace f4m_141c77f20 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiTimeController_dtor(void*, int);
-
-void* NiPSysResetOnLoopCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiTimeController_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c77f20
-
 // @f4 0x142af3bd0
 // `dynamic initializer for 'NiPSysResetOnLoopCtlr::ms_RTTI''   nipsysresetonloopctlr.cpp:20
 namespace f4m_142af3be0 {

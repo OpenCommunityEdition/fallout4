@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScriptInternalCodeTasklet.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSScript { class __declspec(dllexport) Array; }
+class __declspec(dllexport) BSBitReader;
 namespace BSScript { class __declspec(dllexport) Object; }
 namespace BSScript { class __declspec(dllexport) Struct; }
 namespace BSScript { class __declspec(dllexport) Stack; }
@@ -14,8 +15,10 @@ namespace BSScript { class __declspec(dllexport) StackFrame; }
 #include "bscore/bstarray.h"
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
+#include "bsmain/bsbitstream.h"
 #include "bsscript/bsscriptarray.h"
 #include "bsscript/bsscriptbytecode.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternalcodetasklet.h"
 #include "bsscript/bsscriptinternalifunccallquery.h"

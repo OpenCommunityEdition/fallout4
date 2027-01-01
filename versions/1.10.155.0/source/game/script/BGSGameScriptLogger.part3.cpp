@@ -1,81 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x14131bae0
-// GameScript::Logger::~Logger   bgsgamescriptlogger.cpp:18
-namespace f4m_14131baf0 {
-// The engine's fixed string; only its destructor is needed here.  src: reasoned name
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* m_pData;  // 0x00
-};
-
-// The manager instance and its initialisation guard.  src: reasoned name
-extern "C" uint8_t DAT_1438cc980[];
-extern "C" uint32_t DAT_1438cce00;
-
-extern "C" void MemoryManager_UpdateInitState(void* pObject, uint32_t* puiState);
-extern "C" void BSLog_dtor(void* pBuffer);
-
-// The manager, initialising the instance on first use.  src: reasoned name
-inline MemoryManager* GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    return (MemoryManager*)DAT_1438cc980;
-}
-
-// The script log writer's base, whose destructor is the next step of the chain.  src: reasoned name
-class _FUN_14270a220
-{
-public:
-    virtual ~_FUN_14270a220();
-};
-
-namespace GameScript
-{
-// The script log writer.  src: RTTI (class key)
-class Logger : public _FUN_14270a220
-{
-public:
-    virtual ~Logger() throw();
-
-    uint8_t m_auUnk008[0x98];
-    BSFixedString m_kName;  // 0xA0
-    void* m_pBuffer;        // 0xA8
-};
-}
-
-// Frees the log buffer and the name.  src: reasoned name
-GameScript::Logger::~Logger() throw()
-{
-    void* pBuffer = m_pBuffer;
-    if (pBuffer != NULL)
-    {
-        BSLog_dtor(pBuffer);
-        GetMemoryManager()->Deallocate(pBuffer, false);
-    }
-}
-}   // namespace f4m_14131baf0
-
-// @f4 0x14131bb60
-// GameScript::Logger::Flush   bgsgamescriptlogger.cpp:25
-namespace f4m_14131bb70 {
-struct Obj { uint8_t unknown0[0x28]; uint32_t f28; };
-Obj* GameScript_Logger_GetLog();
-void BSLog_FlushBuffer(Obj* p, uint32_t v, bool flag);
-// Resolves the current object and forwards it with its field set.
-void GameScript_Logger_Flush()
-{
-    Obj* p = GameScript_Logger_GetLog();
-    if (p)
-        BSLog_FlushBuffer(p, p->f28, true);
-}
-}   // namespace f4m_14131bb70
-
 // @f4 0x14131bb90
 // GameScript::Logger::PostErrorImpl   bgsgamescriptlogger.cpp:35
 namespace f4m_14131bba0 {
@@ -173,27 +98,3 @@ void* LazyResourceOwner14131bc40::GetResource()
     return result;
 }
 }   // namespace f4m_14131bc40
-
-// @f4 0x14131bd00
-// GameScript::Logger::`scalar deleting destructor'
-namespace f4m_14131bd10 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void GameScript_Logger_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* GameScript_Logger_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GameScript_Logger_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14131bd10

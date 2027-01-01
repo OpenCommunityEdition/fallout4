@@ -84,15 +84,6 @@ void AppResourceLoaders_InitSDM()
 }
 }   // namespace f4m_140d111e0
 
-// @f4 0x140d114a0
-// AppResourceLoaders::KillSDM   appresourceloaders.cpp:70
-namespace f4m_140d114b0 {
-// Does nothing (an empty override or callback).
-void AppResourceLoaders_KillSDM()
-{
-}
-}   // namespace f4m_140d114b0
-
 // @f4 0x140d11a90
 // AppResourceLoaders::Register<BSResource::EntryDB<BGSBtoDB::DBTraits> *>   appresourceloaders.cpp:32
 namespace f4m_140d11aa0 {
@@ -281,48 +272,3 @@ void AppResourceLoaders_Register_14(void* apArg1, int aInt)
     *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
 }
 }   // namespace f4m_140d11d10
-
-// @f4 0x142a9e1e0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a9e1f0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9e1f0
-
-// @f4 0x142a9e200
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a9e210 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a73a34;
-extern float DAT_145a73a38;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a73a34 = fBS2HkScaleSC_f;
-	DAT_145a73a38 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a9e210
-
-// @f4 0x142a9e230
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a9e240 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a73a24;
-extern float DAT_145a73a28;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a73a24 = fHk2BSScaleSC;
-	DAT_145a73a28 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9e240

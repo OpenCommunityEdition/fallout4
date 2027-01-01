@@ -2,10 +2,13 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
+#include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bsnavmeshinfo.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmesh/navmesh.local.h"
+#include "shared/pathfinding/navmeshinfo/navmeshinfo.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
@@ -16,7 +19,8 @@ SettingT<INISettingCollection> bFixPortalEdgeindices("bFixPortalEdgeindices:NavM
 
 namespace {
 
-NavMeshWarningTracker::NavMeshWarningTracker(BSTArray<NavMeshWarningData, BSTArrayHeapAllocator> *apWarningArrayA) : pWarningArrayA(apWarningArrayA), uiWarningCount(0) {}
+NavMeshWarningTracker::NavMeshWarningTracker(BSTArray<NavMeshWarningData, BSTArrayHeapAllocator> *apWarningArrayA) :
+                                             pWarningArrayA(apWarningArrayA), uiWarningCount(0) {}
 
 void NavMeshWarningTracker::Warn(const NavMeshWarningData &arWarning) {
     ++uiWarningCount;
@@ -39,19 +43,42 @@ unsigned int GetTriangleThresholdForCell(TESObjectCELL *apCell) {
 
 }  // namespace
 
+bool NavMesh::CanChangeNavmesh() {
+    return true;
+}
+
+void NavMesh::OnNavmeshChanged() {
+    SetAltered(true);
+}
+
+void NavMesh::OnNavmeshErrorDetected() {}
+
 void NavMesh::ClearTriangleLinks() {}
 
 void NavMesh::LinkAllTriangles() {}
 
+void NavMesh::FixPortalsFromNavMeshDeletion(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &apNavmesh) {
+    FixPortalsFromNavMeshDeletion(static_cast<NavMeshInfo *>(apNavmesh->QNavmeshInfo()));
+}
+
 void NavMesh::CleanUpPortals() {}
 
-void NavMesh::GetUnconnectedBorderEdges(bool abVerticalEdge, float afEdgeX, float afEdgeY, BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> *apReturnEdges) {}
+void NavMesh::GetUnconnectedBorderEdges(bool abVerticalEdge, float afEdgeX, float afEdgeY,
+                                        BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> *apReturnEdges) {}
 
-bool NavMesh::CheckUnconnectedBorderEdges(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &aspMesh1, const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &aspMesh2, bool abVerticalEdge, bool abMinEdge, float afEdgeX, float afEdgeY) {
+bool NavMesh::CheckUnconnectedBorderEdges(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &aspMesh1,
+                                          const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &aspMesh2, bool abVerticalEdge,
+                                          bool abMinEdge, float afEdgeX, float afEdgeY) {
     return true;
 }
 
-NavMeshWarningData::NavMeshWarningData(NAV_WARNING_LEVEL aeLevel, NAV_WARNING_TYPE aeType, unsigned int aNavmeshID, unsigned short aiTriangle0, unsigned short aiTriangle1) : NavmeshID(aNavmeshID), iTriangle0(aiTriangle0), iTriangle1(aiTriangle1), eLevel(aeLevel), eType(aeType) {
+void NavMesh::SetNavMeshInfo(NavMeshInfo *apNavMeshInfo) {
+    pNavmeshInfo = apNavMeshInfo;
+}
+
+NavMeshWarningData::NavMeshWarningData(NAV_WARNING_LEVEL aeLevel, NAV_WARNING_TYPE aeType, unsigned int aNavmeshID,
+                                       unsigned short aiTriangle0, unsigned short aiTriangle1) : NavmeshID(aNavmeshID),
+                                       iTriangle0(aiTriangle0), iTriangle1(aiTriangle1), eLevel(aeLevel), eType(aeType) {
     if (aiTriangle1 < aiTriangle0) {
         iTriangle0 = aiTriangle1;
         iTriangle1 = aiTriangle0;

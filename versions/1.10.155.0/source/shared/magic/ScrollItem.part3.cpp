@@ -72,16 +72,6 @@ extern "C" Cls_14007c770* ScrollItem_ctor(Cls_14007c770* self)
 }
 }   // namespace f4m_14007c770
 
-// @f4 0x14007c8a0
-// ScrollItem::GetSkillUsageData   scrollitem.cpp:76
-namespace f4m_14007c8a0 {
-// Always false (a trivial override).
-bool ScrollItem_GetSkillUsageData()
-{
-    return false;
-}
-}   // namespace f4m_14007c8a0
-
 // @f4 0x14007c8b0
 // ScrollItem::InitItemImpl   scrollitem.cpp:46
 namespace f4m_14007c8b0 {
@@ -100,38 +90,6 @@ void ScrollItem_InitItemImpl(Object14007c8b0* object)
         SpellItem_InitItemImpl(object);
 }
 }   // namespace f4m_14007c8b0
-
-// @f4 0x14007c8d0
-// ScrollItem::GetSpellType   scrollitem.cpp:91
-namespace f4m_14007c8d0 {
-class ScrollItem;
-
-unsigned int ScrollItem_GetSpellType(const ScrollItem*)
-{
-    return 0xdu;
-}
-}   // namespace f4m_14007c8d0
-
-// @f4 0x14007c8e0
-// ScrollItem::GetCastingType   scrollitem.cpp:86
-namespace f4m_14007c8e0 {
-class ScrollItem;
-
-unsigned int ScrollItem_GetCastingType(const ScrollItem*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_14007c8e0
-
-// @f4 0x14007c8f0
-// ScrollItem::GetAssociatedSkill   scrollitem.cpp:82
-namespace f4m_14007c8f0 {
-// Returns zero.
-int ScrollItem_GetAssociatedSkill()
-{
-    return 0;
-}
-}   // namespace f4m_14007c8f0
 
 // @f4 0x14007c900
 // ScrollItem::LoadMagicItemChunk   scrollitem.cpp:57
@@ -226,123 +184,6 @@ void ScrollItem_LoadMagicItemChunk(ScrollItem* item, void* file, int32_t chunk)
 }
 }   // namespace f4m_14007c900
 
-// @f4 0x14007cb80
-// <lambda_fec70dffab1236b260ba74ebc7161a43>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14007cb80 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_fec70dff_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14007cb80
-
-// @f4 0x14007cc00
-// <lambda_123104b11bb222a86050c3952da1b838>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14007cc00 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_123104b1_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14007cc00
-
-// @f4 0x14007cc90
-// <lambda_8fe6ef03fd3b20cfb0bd304b4ee125ee>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14007cc90 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_8fe6ef03_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14007cc90
-
-// @f4 0x14007ccb0
-// <lambda_8fe6ef03fd3b20cfb0bd304b4ee125ee>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14007ccb0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8fe6ef03(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14007ccb0
-
-// @f4 0x14007cce0
-// <lambda_e1f14d73278778e724ee7429b737bc51>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14007cce0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e1f14d73_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14007cce0
-
-// @f4 0x14007cd30
-// <lambda_e1f14d73278778e724ee7429b737bc51>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14007cd30 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e1f14d73(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14007cd30
-
 // @f4 0x14007ce60
 // ScrollItem::~ScrollItem
 namespace f4m_14007ce60 {
@@ -398,32 +239,6 @@ void* ScrollItem_scalar_deleting_destructor(S* self, uint32_t flags)
 }
 }   // namespace f4m_14007d020
 
-// @f4 0x1429a5b80
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429a5b90 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429a5b90
-
-// @f4 0x1429a5b90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_1429a5ba0 {
-void destroy_MaxKeyValue_2();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_2()
-{
-    return atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429a5ba0
-
 // @f4 0x1429a5ba0
 // `anonymous namespace'::`dynamic initializer for 'sScrollItemFactory''   scrollitem.cpp:32
 namespace f4m_1429a5bb0 {
@@ -440,23 +255,3 @@ void init_sScrollItemFactory()
 	atexit_f(destroy_sScrollItemFactory);
 }
 }   // namespace f4m_1429a5bb0
-
-// @f4 0x142b541d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b541e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b541e0
-
-// @f4 0x142b541e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142b541f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b541f0

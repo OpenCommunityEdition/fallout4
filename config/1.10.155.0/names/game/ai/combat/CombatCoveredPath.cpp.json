@@ -1153,8 +1153,6 @@
 "?CombatSharedPathT_dtor_2@f4m_1408b37e0@@YAXPEAUCombatPathView_1408b37e0@1@@Z": "??1?$CombatSharedPathT@VCombatPath@@@@UEAA@XZ",
 "?CombatSharedPathT_dtor_2@f4m_1408b4970@@YAXPEAUCombatPathT_SharedPathT_Path_RequestCovered_DestinationNone@1@@Z": "??1?$CombatSharedPathT@VCombatPath@@@@UEAA@XZ",
 "?CombatState_QTargetUnknown@f4m_1408bce20@@YA_NPEBURecord_1408bce20@1@@Z": "?QTargetUnknown@CombatState@@QEBA_NXZ",
-"?CombatSuppressiveFireBehavior_QSelfSuppression@Counter_1408bce00@f4m_1408bce00@@QEBA_NXZ": "?QSelfSuppression@CombatSuppressiveFireBehavior@@QEBA_NXZ",
-"?CombatSuppressiveFireBehavior_QValid@f4m_1408bce90@@YA_NPEAUCountedBuffer@1@@Z": "?QValid@CombatSuppressiveFireBehavior@@QEBA_NXZ",
 "?CombatTunnelPathController_CalculateTunnelCost@f4m_1408bee00@@YAM_K@Z": "?CalculateTunnelCost@CombatTunnelPathController@@SAMAEBVCombatPathingRequest@@@Z",
 "?CombatUtilities_CalculateDistanceSquared@f4m_1408af9c0@@YAMPEAUReference_1408afa90@1@PEBX@Z": "?CalculateDistanceSquared@CombatUtilities@@SAMPEBVTESObjectREFR@@AEBVNiPoint3@@@Z",
 "?CombatUtilities_CalculateDistanceSquared@f4m_1408afa90@@YAMPEAUReference_1408afa90@1@PEBX@Z": "?CalculateDistanceSquared@CombatUtilities@@SAMPEBVTESObjectREFR@@AEBVNiPoint3@@@Z",

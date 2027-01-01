@@ -4,37 +4,6 @@
 #include <float.h>
 #include <stdint.h>
 
-// @f4 0x141c37780
-// NiBSplineCompPoint3Interpolator::CopyMembers   nibsplinecomppoint3interpolator.cpp:132
-namespace f4m_141c37790 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x40];
-	unsigned int u40;
-	unsigned int u44;
-};
-
-struct Arg1
-{
-	char pad00[0x40];
-	unsigned int u40;
-	unsigned int u44;
-};
-
-void NiBSplinePoint3Interpolator_CopyMembers();
-
-void NiBSplineCompPoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiBSplinePoint3Interpolator_CopyMembers();
-	apArg1->u40 = apThis->u40;
-	unsigned int v0 = apThis->u44;
-	apArg1->u44 = v0;
-}
-}   // namespace f4m_141c37790
-
 // @f4 0x141c378f0
 // NiBSplineCompPoint3Interpolator::CreateObject   nibsplinecomppoint3interpolator.cpp:145
 namespace f4m_141c37900 {

@@ -7,15 +7,22 @@ class __declspec(dllexport) BSIRagdollDriverSingleton;
 class __declspec(dllexport) hkbGeneratorOutput;
 class __declspec(dllexport) hkQsTransformf;
 class __declspec(dllexport) hkbPhysicsInterface;
+class __declspec(dllexport) hkbPhysicsUtils;
+class __declspec(dllexport) hkbRagdollUtils;
 class __declspec(dllexport) hkVector4f;
 
+#include <xmmintrin.h>
 #include "havok/animation/animation/rig/hkaposematchingutility.h"
+#include "havok/behavior/utilities/physics/hkbragdollutils.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -24,13 +31,11 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h"
 #include "havok/source/behavior/behavior/modifier/ragdoll/hkbworldfrommodelmodedata.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
+#include "havok/source/behavior/utilities/physics/hkbphysicsutils.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -39,6 +44,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template unsigned int hkPointerMap<hkReferencedObject *, unsigned int, hkContainerHeapAllocator>::LoadCast<unsigned int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkReferencedObject *, unsigned int, hkContainerHeapAllocator>::StoreCast<unsigned int>(unsigned int);
 template unsigned __int64 hkPointerMap<hkReferencedObject *, unsigned int, hkContainerHeapAllocator>::StoreCast<hkReferencedObject *>(hkReferencedObject *);
@@ -124,8 +131,3 @@ template float * hkPadSpu<float *>::val() const;
 template hkbRagdollDriver::KeyframeInfo * hkPadSpu<hkbRagdollDriver::KeyframeInfo *>::val() const;
 template hkQsTransformf * hkPadSpu<hkQsTransformf *>::val() const;
 template hkVector4f * hkPadSpu<hkVector4f *>::val() const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-#endif

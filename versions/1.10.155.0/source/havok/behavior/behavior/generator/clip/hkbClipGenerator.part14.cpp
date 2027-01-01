@@ -781,62 +781,6 @@ void hkbClipGenerator::removeAnnotationTriggers()
 }
 }   // namespace f4m_1418ac940
 
-// @f4 0x1418acad0
-// hkbClipGenerator::computeAnimationData   hkbclipgenerator.cpp:1028
-namespace f4m_1418acae0 {
-class hkbContext;
-
-// src: PC_PDB_2019 (hkbClipGenerator), 352 bytes
-class hkbClipGenerator {
-public:
-    void computeAnimationData(const hkbContext& context, int numPoseLocal);
-};
-
-// The base clip generator has no animation data to compute.
-// src: PC_PDB_2019 0x1418acae0
-void hkbClipGenerator::computeAnimationData(const hkbContext& context, int numPoseLocal)
-{
-}
-}   // namespace f4m_1418acae0
-
-// @f4 0x1418acc60
-// hkbClipGenerator::setLocalLocalTime   hkbclipgenerator.cpp:1098
-namespace f4m_1418acc70 {
-class hkbClipGenerator
-{
-public:
-    void hkbClipGenerator_setLocalLocalTime(float localTime);
-
-    char m_generatorData[320];
-    float m_localTime;
-};
-
-// Stores the clip's local playback time.
-// (The 2019 symbols put getLocalLocalTime here, but this code is a setter.)
-void hkbClipGenerator::hkbClipGenerator_setLocalLocalTime(float localTime)
-{
-    m_localTime = localTime;
-}
-}   // namespace f4m_1418acc70
-
-// @f4 0x1418acc70
-// hkbClipGenerator::getLocalLocalTime   hkbclipgenerator.cpp:1103
-namespace f4m_1418acc80 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x140];
-    float m140; // +0x140
-};
-
-
-float hkbClipGenerator_getLocalLocalTime(Object* apArg1)
-{
-    return apArg1->m140;
-}
-}   // namespace f4m_1418acc80
-
 // @f4 0x1418acc80
 // hkbClipGenerator::processCyclicTriggers   hkbclipgenerator.cpp:1481
 namespace f4m_1418acc90 {
@@ -2656,24 +2600,6 @@ void hkbClipGenerator::sortTriggers()
 }
 }   // namespace f4m_1418ad940
 
-// @f4 0x1418ae050
-// hkbClipGenerator::deactivateInternal   hkbclipgenerator.cpp:1208
-namespace f4m_1418ae060 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x151];
-    unsigned char m151; // +0x151
-};
-
-
-void hkbClipGenerator_deactivateInternal(Object* apArg1)
-{
-    apArg1->m151 = 0;
-}
-}   // namespace f4m_1418ae060
-
 // @f4 0x1418ae060
 // hkbClipGenerator::checkAtEnd   hkbclipgenerator.cpp:1810
 namespace f4m_1418ae070 {
@@ -2709,19 +2635,6 @@ void hkbClipGenerator_checkAtEnd(State_1418ae070* state)
         state->active = (value >= 0.0f);
 }
 }   // namespace f4m_1418ae070
-
-// @f4 0x1418ae0d0
-// hkbClipGenerator::getNumTracksNumFloatTracksAndAnimation   hkbclipgenerator.cpp:970
-namespace f4m_1418ae0e0 {
-struct Obj_1418ae0e0
-{
-    void hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation();
-};
-
-void Obj_1418ae0e0::hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation()
-{
-}
-}   // namespace f4m_1418ae0e0
 
 // @f4 0x1418ae460
 // _getDefaultAnimation   hkbclipgenerator.cpp:190
@@ -3763,28 +3676,6 @@ void hkArray_clearAndDeallocate(PhysicsArrayStorage* array) {
     array->capacityAndFlags = INT32_MIN;
 }
 }   // namespace f4m_1418b0560
-
-// @f4 0x1418b09c0
-// hkbClipGenerator::getEndOfClipLocalTime   hkbclipgenerator.inl:66
-namespace f4m_1418b09d0 {
-float hkbClipGenerator_getDurationLocalTime(void* object);
-
-struct Data_1418b09d0 {
-    char unk00[0x9c];
-    float bonus;  // 9c
-};
-
-struct Object_1418b09d0 {
-    char unk00[0xd0];
-    Data_1418b09d0* data;  // d0
-};
-
-// src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus. Name unknown.
-float hkbClipGenerator_getEndOfClipLocalTime(Object_1418b09d0* object)
-{
-    return hkbClipGenerator_getDurationLocalTime(object) + object->data->bonus;
-}
-}   // namespace f4m_1418b09d0
 
 // @f4 0x1418b0ac0
 // hkArray<hkbClipTrigger,hkContainerHeapAllocator>::pushBack   hkarray.h:345

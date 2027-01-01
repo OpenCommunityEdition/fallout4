@@ -270,65 +270,6 @@ uint64_t * PowerArmorHUDCompass_ctor(uint64_t *argument1,uint64_t argument2,uint
 }
 }   // namespace f4m_140a1cc50
 
-// @f4 0x140a1cd80
-// <lambda_ff1036ee287663daaa4a18b0cfcae1d2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a1cd90 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_ff1036ee_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a1cd90
-
-// @f4 0x140a1cee0
-// <lambda_df9ed1e293bc8a1492bdbbb944abff42>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a1cef0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_df9ed1e2_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140a1cef0
-
-// @f4 0x140a1cf00
-// <lambda_df9ed1e293bc8a1492bdbbb944abff42>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a1cf10 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_df9ed1e2(void* object) {
-    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
-    return true;
-}
-}   // namespace f4m_140a1cf10
-
 // @f4 0x140a1cf90
 // <lambda_5a2c7178788e68d1ef5562cad698a712>::operator()   hudcompass.cpp:109
 namespace f4m_140a1cfa0 {
@@ -827,18 +768,6 @@ void InitIdentityMatrix_142a78840()
 }
 }   // namespace f4m_142a78840
 
-// @f4 0x142a788a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a788b0 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_3;
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a788b0
-
 // @f4 0x142a788b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a788c0 {
@@ -862,61 +791,6 @@ void init_MaxKeyValue_5()
     atexit_f(&destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142a788d0
-
-// @f4 0x142a78a40
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a78a50 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a78a50
-
-// @f4 0x142a78ac0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a78ad0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a60a24;
-extern float DAT_145a60a28;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a60a24 = fBS2HkScaleSC_f;
-	DAT_145a60a28 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a78ad0
-
-// @f4 0x142a78af0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a78b00 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a60a14;
-extern float DAT_145a60a18;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a60a14 = fHk2BSScaleSC;
-	DAT_145a60a18 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a78b00
-
-// @f4 0x142bc8200
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bc8210 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142bc8210
 
 // @f4 0x142bc8210
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

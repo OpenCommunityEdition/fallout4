@@ -165,55 +165,6 @@ void Accept(BSBoneSwitchGenerator* generator, NodeVisitor& visitor)
 }
 }   // namespace f4m_141f5e860
 
-// @f4 0x141f5e8d0
-// BSBoneSwitchGenerator::activate   bsboneswitchgenerator.cpp:104
-namespace f4m_141f5e8e0 {
-struct Local8;
-class Object;
-struct Arg1;
-
-struct Local8
-{
-	char pad00[0x8];
-};
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned __int64, void*);
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-void hkStringPtr_ctor(void*);
-void hkStringPtr_dtor(void*);
-
-void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* apArg1)
-{
-	Local8 kLocal8;
-	hkStringPtr_ctor(&kLocal8);
-	apThis->V13(apArg1->u0, &kLocal8);
-	hkStringPtr_dtor(&kLocal8);
-}
-}   // namespace f4m_141f5e8e0
-
 // @f4 0x141f5e920
 // BSBoneSwitchGenerator::getMaxNumChildren   bsboneswitchgenerator.cpp:112
 namespace f4m_141f5e930 {
@@ -340,37 +291,6 @@ void* BSBoneSwitchGenerator_cloneNode(const BSBoneSwitchGenerator_141f5ed10* obj
     return 0;
 }
 }   // namespace f4m_141f5ed10
-
-// @f4 0x141f5ed50
-// BSBoneSwitchGenerator::generate   bsboneswitchgenerator.cpp:204
-namespace f4m_141f5ed60 {
-struct Arg2;
-
-struct Arg2
-{
-	unsigned __int64 u0;
-};
-
-void hkbGeneratorOutputUtils_copyGeneratorOutput(unsigned __int64, unsigned __int64);
-void BSBoneSwitchGeneratorUtils_generateInternal(unsigned __int64, Arg2*, unsigned __int64);
-
-void BSBoneSwitchGenerator_generate(unsigned __int64 auiArg0, void*, Arg2* apArg2, unsigned __int64 auiArg3)
-{
-	hkbGeneratorOutputUtils_copyGeneratorOutput(apArg2->u0, auiArg3);
-	BSBoneSwitchGeneratorUtils_generateInternal(auiArg0, apArg2, auiArg3);
-}
-}   // namespace f4m_141f5ed60
-
-// @f4 0x141f5eda0
-// BSBoneSwitchGenerator::canRecycleOutput   bsboneswitchgenerator.cpp:213
-namespace f4m_141f5edb0 {
-class BSBoneSwitchGenerator;
-
-bool BSBoneSwitchGenerator_canRecycleOutput(const BSBoneSwitchGenerator*)
-{
-    return false;
-}
-}   // namespace f4m_141f5edb0
 
 // @f4 0x141f5edb0
 // BSBoneSwitchGenerator::updateSync   bsboneswitchgenerator.cpp:219

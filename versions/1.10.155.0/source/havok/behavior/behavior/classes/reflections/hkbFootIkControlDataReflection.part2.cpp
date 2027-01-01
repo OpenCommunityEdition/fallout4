@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8d70
-// hkbFootIkControlData::staticClass   hkbfootikcontroldatareflection.cpp:85
-namespace f4m_141de8d80 {
-extern unsigned char hkbFootIkControlDataClass_f[];
-
-void* hkbFootIkControlData_staticClass()
-{
-    return hkbFootIkControlDataClass_f;
-}
-}   // namespace f4m_141de8d80
-
 // @f4 0x141de8d80
 // finishLoadedObjecthkbFootIkControlData   hkbfootikcontroldatareflection.cpp:92
 namespace f4m_141de8d90 {

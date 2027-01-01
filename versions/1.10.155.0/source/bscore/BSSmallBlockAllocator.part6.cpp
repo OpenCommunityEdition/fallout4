@@ -30,86 +30,6 @@ Owner_141b1b910* BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(
 }
 }   // namespace f4m_141b1b910
 
-// @f4 0x141b1b910
-// BSSmallBlockAllocatorUtil::Pool::Pool   bssmallblockallocator.cpp:127
-namespace f4m_141b1b920 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-extern "C" TargetStruct* BSSmallBlockAllocatorUtil_Pool_ctor(TargetStruct* self)
-{
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-
-    return self;
-}
-}   // namespace f4m_141b1b920
-
-// @f4 0x141b1b930
-// BSSmallBlockAllocatorUtil::Pool::~Pool   bssmallblockallocator.cpp:130
-namespace f4m_141b1b940 {
-// Does nothing (an empty override or callback).
-void BSSmallBlockAllocatorUtil_Pool_dtor()
-{
-}
-}   // namespace f4m_141b1b940
-
-// @f4 0x141b1b940
-// BSSmallBlockAllocatorUtil::Pool::RemovePage   bssmallblockallocator.cpp:136
-namespace f4m_141b1b950 {
-struct ListNode_141b1b950 {
-    ListNode_141b1b950* prev;     
-    ListNode_141b1b950* next;     
-    uint16_t unk10;     
-    uint16_t unk12;     
-    uint16_t unk14;     
-    uint16_t unk16;     
-    uint16_t unk18;     
-    uint16_t unk1a;     
-};
-
-struct ListHead_141b1b950 {
-    ListNode_141b1b950* head;     
-    ListNode_141b1b950* tail;     
-    uint32_t unk10;     
-    uint32_t unk14;     
-    uint32_t unk18;     
-};
-
-void BSSmallBlockAllocatorUtil_Pool_RemovePage(ListHead_141b1b950* list, ListNode_141b1b950* node)
-{
-    ListNode_141b1b950* next = node->next;
-
-    if (next == node) {
-        list->head = 0;
-    } else {
-        if (node == list->head)
-            list->head = next;
-        next->prev = node->prev;
-        node->prev->next = next;
-    }
-
-    if (node == list->tail)
-        list->tail = 0;
-
-    uint16_t end = node->unk1a;
-    list->unk10 -= end;
-    uint16_t start = node->unk18;
-    list->unk18 += 0xffffe000;
-    list->unk14 += (uint32_t)(end - start);
-
-    node->next = 0;
-    node->prev = 0;
-}
-}   // namespace f4m_141b1b950
-
 // @f4 0x141b1b9a0
 // BSSmallBlockAllocatorUtil::Pool::AddPageExternal   bssmallblockallocator.cpp:206
 namespace f4m_141b1b9b0 {
@@ -439,24 +359,6 @@ BSSmallBlockAllocatorUtil::UserPoolBase::UserPoolBase(BSSmallBlockAllocator* apO
 }
 }   // namespace f4m_141b1be00
 
-// @f4 0x141b1be50
-// BSSmallBlockAllocatorUtil::UserPoolBase::~UserPoolBase   bssmallblockallocator.cpp:1150
-namespace f4m_141b1be60 {
-// The destructor of BSSmallBlockAllocatorUtil::UserPoolBase: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace BSSmallBlockAllocatorUtil {
-// src: RTTI
-class UserPoolBase {
-public:
-    virtual ~UserPoolBase();
-};
-}
-
-BSSmallBlockAllocatorUtil::UserPoolBase::~UserPoolBase()
-{
-}
-}   // namespace f4m_141b1be60
-
 // @f4 0x141b1be70
 // BSSmallBlockAllocatorUtil::UserPoolBase::BaseAllocate   bssmallblockallocator.cpp:1155
 namespace f4m_141b1be80 {
@@ -673,59 +575,6 @@ bool BSSmallBlockAllocator::GetPoolStats(MemoryPoolStats* apStats, unsigned int 
 }
 }   // namespace f4m_141b1c280
 
-// @f4 0x141b1c360
-// BSSmallBlockAllocator::QTotalPools   bssmallblockallocator.cpp:691
-namespace f4m_141b1c370 {
-// Returns the fixed value 0x40; what the value means is not known yet.
-int BSSmallBlockAllocator_QTotalPools()
-{
-    return 0x40;
-}
-}   // namespace f4m_141b1c370
-
-// @f4 0x141b1c370
-// BSSmallBlockAllocator::QBlockInStore   bssmallblockallocator.cpp:686
-namespace f4m_141b1c380 {
-struct TargetStruct
-{
-    uint8_t unk00[0x1238];
-    uint64_t min;
-    uint8_t unk1230[8];
-    uint64_t max;
-};
-
-extern "C" bool BSSmallBlockAllocator_QBlockInStore(TargetStruct* self, uint64_t value)
-{
-    if (value >= self->min && value < self->max)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b1c380
-
-// @f4 0x141b1c3e0
-// BSSmallBlockAllocator::AllocateAlignImpl   bssmallblockallocator.cpp:1034
-namespace f4m_141b1c3f0 {
-void BSSmallBlockAllocator_BaseAllocate(void*, void*, void*, unsigned char);
-
-void BSSmallBlockAllocator_AllocateAlignImpl(void* apArg1, void* apArg2, void* apArg3)
-{
-    BSSmallBlockAllocator_BaseAllocate(apArg1, apArg2, apArg3, 1);
-}
-}   // namespace f4m_141b1c3f0
-
-// @f4 0x141b1c3f0
-// BSSmallBlockAllocator::TryAllocateImpl   bssmallblockallocator.cpp:1041
-namespace f4m_141b1c400 {
-void BSSmallBlockAllocator_BaseAllocate(void*, void*, void*, int);
-
-void BSSmallBlockAllocator_TryAllocateImpl(void* apArg1, void* apArg2, void* apArg3)
-{
-    BSSmallBlockAllocator_BaseAllocate(apArg1, apArg2, apArg3, 0);
-}
-}   // namespace f4m_141b1c400
-
 // @f4 0x141b1c400
 // BSSmallBlockAllocator::DeallocateAlignImpl   bssmallblockallocator.cpp:1047
 namespace f4m_141b1c410 {
@@ -879,27 +728,6 @@ void BSSmallBlockAllocator::DeallocateAlignImpl(void*& arpFreeBlock) throw()
     arpFreeBlock = 0;
 }
 }   // namespace f4m_141b1c410
-
-// @f4 0x141b1c560
-// BSSmallBlockAllocator::ContainsBlockImpl   bssmallblockallocator.cpp:1077
-namespace f4m_141b1c570 {
-struct TargetStruct
-{
-    uint8_t unk00[0x1238];
-    uint64_t min;
-    uint8_t unk1230[8];
-    uint64_t max;
-};
-
-extern "C" bool BSSmallBlockAllocator_ContainsBlockImpl(TargetStruct* self, uint64_t value)
-{
-    if (value >= self->min && value < self->max)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b1c570
 
 // @f4 0x141b1c580
 // BSSmallBlockAllocator::BaseAllocate   bssmallblockallocator.cpp:1016
@@ -1482,34 +1310,3 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocator* object, unsigned int flags
     return object;
 }
 }   // namespace f4m_141b1ce80
-
-// @f4 0x141b1ced0
-// BSSmallBlockAllocatorUtil::UserPoolBase::`scalar deleting destructor'
-namespace f4m_141b1cee0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVUserPoolBase@BSSmallBlockAllocatorUtil@@)
-namespace BSSmallBlockAllocatorUtil {
-    class UserPoolBase {
-    public:
-        virtual ~UserPoolBase() {}
-    };
-}
-
-// src: RTTI (slot 0 of BSSmallBlockAllocatorUtil::UserPoolBase's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSSmallBlockAllocatorUtil::UserPoolBase* object, unsigned int flags)
-{
-    object->BSSmallBlockAllocatorUtil::UserPoolBase::~UserPoolBase();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b1cee0

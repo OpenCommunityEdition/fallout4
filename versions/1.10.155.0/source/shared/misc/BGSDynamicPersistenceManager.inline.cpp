@@ -6,6 +6,10 @@ class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) IOTask;
 namespace BSResource { class __declspec(dllexport) IEntryDB; }
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -15,17 +19,26 @@ namespace BSResource { class __declspec(dllexport) IEntryDB; }
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/iomanager.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesfilecontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
+#include "shared/misc/bgsdynamicpersistencemanager.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -53,6 +66,7 @@ template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned in
 template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl<BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(unsigned int const &, unsigned int const &, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template UnloadedRefData const *&& std::move<UnloadedRefData const *&>(UnloadedRefData const *&);
 template BSScrapArray<NiPointer<QueuedPromoteReferencesTask>>::BSScrapArray(unsigned int);
+template BSTArray<QueuedDemote, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<UnloadedRefData>::BSTArrayConstIterator(UnloadedRefData const *);
@@ -73,6 +87,7 @@ template BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::E
 template BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(UnloadedRefData const **, BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTArray<QueuedDemote, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::~BSTArray();
@@ -97,6 +112,7 @@ template bool BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 
 template bool BSTArrayConstIterator<UnloadedRefData>::operator!=(BSTArrayConstIterator<UnloadedRefData> const &) const;
 template bool BSTArrayConstIterator<NiPointer<QueuedPromoteReferencesTask>>::operator!=(BSTArrayConstIterator<NiPointer<QueuedPromoteReferencesTask>> const &) const;
 template bool BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template QueuedDemote & BSTArray<QueuedDemote, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<QueuedPromoteReferencesTask> & BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::operator[](unsigned int);
 template NiPointer<QueuedPromoteReferencesTask> const & BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template QueuedPromoteReferencesTask * NiPointer<QueuedPromoteReferencesTask>::operator->() const;
@@ -116,17 +132,20 @@ template unsigned int BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapAr
 template unsigned int BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::Add(NiPointer<QueuedPromoteReferencesTask> const &);
 template unsigned int BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Add(UnloadedRefData const *&&);
 template bool BSTScrapSet<unsigned int>::AddElementUnique(unsigned int const &);
+template unsigned int BSTArray<QueuedDemote, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
 template BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTArray<QueuedDemote, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template void BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearImpl(bool);
 template void BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::DeleteNode(BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, bool);
+template void BSTArray<QueuedDemote, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -134,6 +153,7 @@ template BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template NiPointer<QueuedPromoteReferencesTask> const & BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template bool BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template void BSTArray<QueuedDemote, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::MoveToNode(BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NewNode();
@@ -147,6 +167,7 @@ template unsigned int BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScra
 template unsigned int const & BSTScrapSet<unsigned int>::Entry::QValue() const;
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::QWantsDelete>;
 template void NiPointer<QueuedPromoteReferencesTask>::Release(QueuedPromoteReferencesTask *);
+template void BSTArray<QueuedDemote, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Reserve();

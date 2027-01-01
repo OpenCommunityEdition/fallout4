@@ -18,18 +18,26 @@ class __declspec(dllexport) hkbWorld;
 class __declspec(dllexport) hkbBehaviorGraph;
 #endif
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/attachment/hkbattachmentmanager.h"
 #include "havok/behavior/behavior/event/hkbeventqueue.h"
 #include "havok/behavior/behavior/event/hkbsharedeventqueue.h"
 #include "havok/behavior/behavior/utils/hkbgenerateutils.h"
 #include "havok/behavior/behavior/utils/hkbscenemodifierutils.h"
 #include "havok/behavior/behavior/world/hkbworldlistener.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/container/pointermap/hklocalpointermap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/thread/jobqueue/hkjobqueue.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
@@ -44,11 +52,11 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #endif
 
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template unsigned __int64 hkPointerMap<hkbCharacter const *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkbCharacter const *, hkbEventQueue *, hkContainerHeapAllocator>::StoreCast<hkbEventQueue *>(hkbEventQueue *);
 template unsigned __int64 hkPointerMap<hkbCharacter const *, int, hkContainerHeapAllocator>::StoreCast<hkbCharacter const *>(hkbCharacter const *);
@@ -170,7 +178,6 @@ template hkbSceneModifier * hkRefPtr<hkbSceneModifier>::val() const;
 template hkBool hkLocalArray<hkbCharacter *>::wasReallocated() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkbCharacter *const & hkArrayBase<hkbCharacter *>::operator[](int) const;
 template int hkStringMap<int, hkContainerHeapAllocator>::getWithDefault(char const *, int) const;
 #endif

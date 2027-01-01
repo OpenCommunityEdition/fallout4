@@ -460,16 +460,6 @@ const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
 }
 }   // namespace f4m_141c94100
 
-// @f4 0x141c944c0
-// BSUtilities::HasMorpherController   bsutilities.cpp:645
-namespace f4m_141c944d0 {
-// Always false (a trivial override).
-bool BSUtilities_HasMorpherController()
-{
-    return false;
-}
-}   // namespace f4m_141c944d0
-
 // @f4 0x141c944d0
 // BSUtilities::HasParticleSystem   bsutilities.cpp:663
 namespace f4m_141c944e0 {
@@ -483,30 +473,6 @@ bool BSUtilities_HasParticleSystem(void* apThis)
 	return bResult;
 }
 }   // namespace f4m_141c944e0
-
-// @f4 0x141c94500
-// BSUtilities::ConvertFloatToHalf   bsutilities.cpp:695
-namespace f4m_141c94510 {
-void DirectX_PackedVector_XMConvertFloatToHalf();
-
-void BSUtilities_ConvertFloatToHalf(void)
-{
-    DirectX_PackedVector_XMConvertFloatToHalf();
-    return;
-}
-}   // namespace f4m_141c94510
-
-// @f4 0x141c94510
-// BSUtilities::ConvertHalfToFloat   bsutilities.cpp:700
-namespace f4m_141c94520 {
-void DirectX_PackedVector_XMConvertHalfToFloat();
-
-void BSUtilities_ConvertHalfToFloat(void)
-{
-    DirectX_PackedVector_XMConvertHalfToFloat();
-    return;
-}
-}   // namespace f4m_141c94520
 
 // @f4 0x141c94520
 // BSUtilities::RotateVector   bsutilities.cpp:923

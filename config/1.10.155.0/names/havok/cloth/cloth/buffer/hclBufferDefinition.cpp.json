@@ -5,16 +5,10 @@
 "?getVectorBuffer@f4m_141f80560@@YAAEBUhclVectorBuffer@1@PEBVhclBuffer@1@H@Z": "_getVectorBuffer"
 },
 "3": {
-"?DAT_142cbbfc0@f4m_141f80440@@3PADA": "??_C@_07EMPPFCON@Unnamed?$AA@",
-"?DAT_142e868c8@f4m_141f80440@@3PAPEAXA": "??_7hclBufferDefinition@@6B@",
 "?buffersOverlap@f4m_141f80740@@YAEPEAUObject@1@PEAUArg1@1@@Z": "_buffersOverlap",
 "?getVectorBuffer@f4m_141f80710@@YAPEADPEADH@Z": "_getVectorBuffer",
 "?hclBufferDefinition_checkBufferValidity@f4m_141f804a0@@YAPEAUObject2@1@PEAUObject3@1@PEIAU21@PEAUObject@1@@Z": "?checkBufferValidity@hclBufferDefinition@@UEBA?AVhkBool@@PEBVhclBuffer@@@Z",
-"?hclBufferDefinition_ctor@f4m_141f80440@@YAPEAUObject@1@PEAU21@@Z": "??0hclBufferDefinition@@QEAA@XZ",
-"?hclBufferLayout_ctor@f4m_141f80440@@YAXPEAX@Z": "??0hclBufferLayout@@QEAA@XZ",
-"?hclBufferUsage_isComponentUsed@Flags_141f807a0@f4m_141f807a0@@QEBA?AUBool_141f807a0@2@H@Z": "?isComponentUsed@hclBufferUsage@@QEBA?AVhkBool@@W4Component@1@@Z",
 "?hkEnum_operator_enum_hclBufferLayout_TriangleFormat@f4m_141f80780@@YAEPEBE@Z": "??B?$hkEnum@W4TriangleFormat@hclBufferLayout@@E@@QEBA?AW4TriangleFormat@hclBufferLayout@@XZ",
-"?hkMath_max2@f4m_141f80770@@YAIII@Z": "hkMath::max2<unsigned int,unsigned int>",
-"?hkStringPtr_ctor@f4m_141f80440@@YAXPEAX0@Z": "??0hkStringPtr@@QEAA@PEBD@Z"
+"?hkMath_max2@f4m_141f80770@@YAIII@Z": "hkMath::max2<unsigned int,unsigned int>"
 }
 }

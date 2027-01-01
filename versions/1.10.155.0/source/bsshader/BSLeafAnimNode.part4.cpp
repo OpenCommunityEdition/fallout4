@@ -39,42 +39,6 @@ BSLeafAnimNodeCloneView* CreateClone(BSLeafAnimNodeCloneView* object, NiCloningP
 }
 }   // namespace f4m_1427d38b0
 
-// @f4 0x1427d3930
-// BSLeafAnimNode::CopyMembers   bsleafanimnode.cpp:163
-namespace f4m_1427d3940 {
-void BSFadeNode_CopyMembers();
-
-void BSLeafAnimNode_CopyMembers(void)
-{
-    BSFadeNode_CopyMembers();
-    return;
-}
-}   // namespace f4m_1427d3940
-
-// @f4 0x1427d3940
-// BSLeafAnimNode::LoadBinary   bsleafanimnode.cpp:72
-namespace f4m_1427d3950 {
-void NiNode_LoadBinary();
-
-void BSLeafAnimNode_LoadBinary(void)
-{
-    NiNode_LoadBinary();
-    return;
-}
-}   // namespace f4m_1427d3950
-
-// @f4 0x1427d3950
-// BSLeafAnimNode::LinkObject   bsleafanimnode.cpp:81
-namespace f4m_1427d3960 {
-void NiNode_LinkObject();
-
-void BSLeafAnimNode_LinkObject(void)
-{
-    NiNode_LinkObject();
-    return;
-}
-}   // namespace f4m_1427d3960
-
 // @f4 0x1427d3960
 // BSLeafAnimNode::RegisterStreamables   bsleafanimnode.cpp:93
 namespace f4m_1427d3970 {
@@ -86,30 +50,6 @@ bool BSLeafAnimNode_RegisterStreamables()
     return result != 0;
 }
 }   // namespace f4m_1427d3970
-
-// @f4 0x1427d3980
-// BSLeafAnimNode::SaveBinary   bsleafanimnode.cpp:105
-namespace f4m_1427d3990 {
-void NiNode_SaveBinary();
-
-void BSLeafAnimNode_SaveBinary(void)
-{
-    NiNode_SaveBinary();
-    return;
-}
-}   // namespace f4m_1427d3990
-
-// @f4 0x1427d3990
-// BSLeafAnimNode::IsEqual   bsleafanimnode.cpp:116
-namespace f4m_1427d39a0 {
-void NiNode_IsEqual();
-
-void BSLeafAnimNode_IsEqual(void)
-{
-    NiNode_IsEqual();
-    return;
-}
-}   // namespace f4m_1427d39a0
 
 // @f4 0x1427d39a0
 // BSLeafAnimNode::CreateObject   bsleafanimnode.cpp:62
@@ -137,86 +77,6 @@ BSLeafAnimNode* BSLeafAnimNode_CreateObject()
     return node;
 }
 }   // namespace f4m_1427d39b0
-
-// @f4 0x1427d3a00
-// BSLeafAnimNode::BSLeafAnimNode   bsleafanimnode.cpp:32
-namespace f4m_1427d3a10 {
-extern "C" void BSFadeNode_ctor(void* self);
-extern "C" float BSRandom_FloatTwoPi();
-extern "C" void* DAT_143086328;
-extern "C" float DAT_1438c4fe0;
-extern "C" float DAT_1438c4ff8;
-
-struct BSLeafAnimNode_1427d3a10 {
-    void* vtable;
-    uint8_t unk08[0x1b8];
-    uint32_t unk1c0;
-    float f1c4;
-    float f1c8;
-    float f1cc;
-    uint32_t unk1d0;
-};
-
-extern "C" BSLeafAnimNode_1427d3a10* BSLeafAnimNode_ctor(BSLeafAnimNode_1427d3a10* self)
-{
-    BSFadeNode_ctor(self);
-    self->vtable = &DAT_143086328;
-    self->unk1c0 = 0;
-    self->f1c4 = DAT_1438c4fe0;
-    self->f1c8 = DAT_1438c4ff8;
-    self->unk1d0 = 0;
-    float f = BSRandom_FloatTwoPi();
-    self->f1cc = f;
-    return self;
-}
-}   // namespace f4m_1427d3a10
-
-// @f4 0x1427d3a70
-// BSLeafAnimNode::BSLeafAnimNode   bsleafanimnode.cpp:49
-namespace f4m_1427d3a80 {
-extern "C" void BSFadeNode_ctor_2(void* self);
-extern "C" float BSRandom_FloatTwoPi();
-extern "C" void* DAT_143086328;
-extern "C" float DAT_1438c4fe0;
-extern "C" float DAT_1438c4ff8;
-
-struct BSLeafAnimNode_1427d3a10 {
-    void* vtable;
-    uint8_t unk08[0x1b8];
-    uint32_t unk1c0;
-    float f1c4;
-    float f1c8;
-    float f1cc;
-    uint32_t unk1d0;
-};
-
-extern "C" BSLeafAnimNode_1427d3a10* BSLeafAnimNode_ctor_2(BSLeafAnimNode_1427d3a10* self)
-{
-    BSFadeNode_ctor_2(self);
-    self->vtable = &DAT_143086328;
-    self->unk1c0 = 0;
-    self->f1c4 = DAT_1438c4fe0;
-    self->f1c8 = DAT_1438c4ff8;
-    self->unk1d0 = 0;
-    float f = BSRandom_FloatTwoPi();
-    self->f1cc = f;
-    return self;
-}
-}   // namespace f4m_1427d3a80
-
-// @f4 0x1427d3ae0
-// BSLeafAnimNode::~BSLeafAnimNode   bsleafanimnode.cpp:54
-namespace f4m_1427d3af0 {
-struct DispatchObject1427d3af0 { const void* dispatch; };
-extern const char DAT_143086328[];
-void BSFadeNode_dtor(DispatchObject1427d3af0* self);
-
-void BSLeafAnimNode_dtor(DispatchObject1427d3af0* self)
-{
-    self->dispatch = DAT_143086328;
-    BSFadeNode_dtor(self);
-}
-}   // namespace f4m_1427d3af0
 
 // @f4 0x1427d3b00
 // BSLeafAnimNode::OnVisible   bsleafanimnode.cpp:126
@@ -280,22 +140,6 @@ void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* data)
 }
 }   // namespace f4m_1427d3b10
 
-// @f4 0x1427d3bb0
-// BSLeafAnimNode::GetAdjustedAmplitude   bsleafanimnode.cpp:168
-namespace f4m_1427d3bc0 {
-extern float BSLeafAnimNode_fWindNoise;
-struct Object_1427d3bc0 {
-    char pad00[0x1c4];
-    float value;  // 1C4
-};
-
-// The value at +0x1c4 scaled by the global at 0x1438c4fd0.
-float BSLeafAnimNode_GetAdjustedAmplitude(Object_1427d3bc0* object)
-{
-    return BSLeafAnimNode_fWindNoise * object->value;
-}
-}   // namespace f4m_1427d3bc0
-
 // @f4 0x1427d3bd0
 // CreateNS_BSLeafAnimNode::Create   bsleafanimnode.cpp:65
 namespace f4m_1427d3be0 {
@@ -315,30 +159,6 @@ void CreateNS_BSLeafAnimNode_Create()
         BSLeafAnimNode_ctor(slot);
 }
 }   // namespace f4m_1427d3be0
-
-// @f4 0x1427d3c20
-// BSLeafAnimNode::`scalar deleting destructor'
-namespace f4m_1427d3c30 {
-extern const void* const DAT_143086328[];
-void BSFadeNode_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSLeafAnimNode; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteBSLeafAnimNode(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_143086328;
-    BSFadeNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_1427d3c30
 
 // @f4 0x142b4ab70
 // `dynamic initializer for 'BSLeafAnimNode::ms_RTTI''   bsleafanimnode.cpp:18

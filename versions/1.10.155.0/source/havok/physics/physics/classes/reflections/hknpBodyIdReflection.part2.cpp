@@ -4,23 +4,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x141e039c0
-// hknpBodyReference::staticClass   hknpbodyidreflection.cpp:63
-namespace f4m_141e039d0 {
-extern char hknpBodyReferenceClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hknpBodyReference_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::hknpBodyReference_staticClass() const
-{
-    return &hknpBodyReferenceClass_f;
-}
-}   // namespace f4m_141e039d0
-
 // @f4 0x141e039d0
 // finishLoadedObjecthknpBodyReference   hknpbodyidreflection.cpp:70
 namespace f4m_141e039e0 {

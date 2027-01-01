@@ -3,17 +3,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de0cc0
-// hkbCombineTransformsModifier::staticClass   hkbcombinetransformsmodifierreflection.cpp:196
-namespace f4m_141de0cd0 {
-extern unsigned char hkbCombineTransformsModifierClass_f[];
-
-void* hkbCombineTransformsModifier_staticClass()
-{
-    return hkbCombineTransformsModifierClass_f;
-}
-}   // namespace f4m_141de0cd0
-
 // @f4 0x141de0cd0
 // finishLoadedObjecthkbCombineTransformsModifier   hkbcombinetransformsmodifierreflection.cpp:203
 namespace f4m_141de0ce0 {

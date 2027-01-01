@@ -9,44 +9,6 @@
 #include <emmintrin.h>
 #include "Setting.h"
 
-// @f4 0x14065ef80
-// CombatFormulas::GetDamageSkillMultiplier   combatformulas.cpp:1176
-namespace f4m_14065ef90 {
-struct Object_14065ef90;
-
-struct Object_14065ef90
-{
-    virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual unsigned char unk50();
-};
-
-extern float DAT_143728478;
-extern float DAT_143728490;
-extern float DAT_1437284a8;
-extern float DAT_1437284c0;
-
-float CombatFormulas_GetDamageSkillMultiplier(Object_14065ef90* apArg1, float apArg2)
-{
-    if (apArg1 != 0)
-    {
-        if (apArg1->unk50() != 0)
-        {
-            return ((DAT_1437284c0 - DAT_1437284a8) * (apArg2 * 0.01f)) + DAT_1437284a8;
-        }
-    }
-    return ((DAT_143728490 - DAT_143728478) * (apArg2 * 0.01f)) + DAT_143728478;
-}
-}   // namespace f4m_14065ef90
-
 // @f4 0x1406601e0
 // CombatFormulas::CalcExplosionStagger   combatformulas.cpp:1837
 namespace f4m_1406601f0 {
@@ -546,38 +508,6 @@ bool CombatFormulas_CheckKnockdown(Object_140660500* owner, int arg)
 }
 }   // namespace f4m_140660500
 
-// @f4 0x140660650
-// CombatFormulas::GetKnockbackSpeed   combatformulas.cpp:1945
-namespace f4m_140660660 {
-extern float DAT_143728778;
-extern const float DAT_142c66c1c;
-extern float DAT_143728760;
-extern float DAT_1437287a8;
-extern float DAT_143728790;
-// src: reasoned — evaluates an integer-scaled value with shared affine factors.
-float EvaluateScaledIntegerValue(void *context, int32_t value) {
-  (void)context;
-  float factor = DAT_142c66c1c * DAT_143728778 + DAT_143728760;
-  float result = static_cast<float>(value) * DAT_1437287a8 + DAT_143728790;
-  return result * factor;
-}
-}   // namespace f4m_140660660
-
-// @f4 0x1406606c0
-// CombatFormulas::GetArrowGravity   combatformulas.cpp:1975
-namespace f4m_1406606d0 {
-extern "C" float DAT_143728880;
-extern "C" float DAT_143728868;
-extern "C" float DAT_142c48d60;
-extern "C" float DAT_143728958;
-
-extern "C" float CombatFormulas_GetArrowGravity(float a, float b)
-{
-    float t = (DAT_143728868 - DAT_143728880 * b) * a + (DAT_142c48d60 - a) * DAT_143728958;
-    return t >= 0.0f ? t : 0.0f;
-}
-}   // namespace f4m_1406606d0
-
 // @f4 0x140660710
 // CombatFormulas::CalcArrowPower   combatformulas.cpp:1994
 namespace f4m_140660720 {
@@ -608,19 +538,6 @@ float CombatFormulas_CalcArrowPower(float value, float range, float fallbackRang
     return result;
 }
 }   // namespace f4m_140660720
-
-// @f4 0x140660780
-// CombatFormulas::GetArrowPowerSpeedMult   combatformulas.cpp:2033
-namespace f4m_140660790 {
-extern float DAT_143728910;
-extern float DAT_142c48d60;
-extern float DAT_143728928;
-
-float CombatFormulas_GetArrowPowerSpeedMult(float value)
-{
-    return (value - DAT_143728910) / (DAT_142c48d60 - DAT_143728910) * (DAT_142c48d60 - DAT_143728928) + DAT_143728928;
-}
-}   // namespace f4m_140660790
 
 // @f4 0x1406607c0
 // CombatFormulas::GetArrowWeaponSpeedMult   combatformulas.cpp:2039
@@ -702,49 +619,6 @@ float EvaluateOptionalObjectInterface(void *object) {
   return 0.0f;
 }
 }   // namespace f4m_140660980
-
-// @f4 0x140660ae0
-// CombatFormulas::CalcExplosionPower   combatformulas.cpp:1091
-namespace f4m_140660af0 {
-// The unit value.  src: reasoned name
-extern "C" float DAT_142c48d60;
-
-// Blends a value between two bounds and returns the falloff weight.
-// src: reasoned name
-float CombatFormulas_CalcExplosionPower(float value, float upper, float limit)
-{
-    if (value >= limit)
-        return DAT_142c48d60;
-
-    if (upper >= limit) {
-        float t = (limit - value) / (upper - value);
-        return DAT_142c48d60 - t * t;
-    }
-
-    return 0.0f;
-}
-}   // namespace f4m_140660af0
-
-// @f4 0x140660b90
-// CombatFormulas::GetGrenadeBounceTime   combatformulas.cpp:1146
-namespace f4m_140660ba0 {
-extern float DAT_1437293a8;
-extern float DAT_1437293c0;
-
-float CombatFormulas_GetGrenadeBounceTime()
-{
-    return ((DAT_1437293c0 - DAT_1437293a8) * 0.5f) + DAT_1437293a8;
-}
-}   // namespace f4m_140660ba0
-
-// @f4 0x140660bc0
-// CombatFormulas::GetBaseChanceToHitFromSize   combatformulas.cpp:1078
-namespace f4m_140660bd0 {
-// Does nothing (an empty override or callback).
-void CombatFormulas_GetBaseChanceToHitFromSize()
-{
-}
-}   // namespace f4m_140660bd0
 
 // @f4 0x140660c70
 // CombatFormulas::GetScreenSplatterCount   combatformulas.cpp:1157
@@ -1037,55 +911,6 @@ uint64_t lambda_ccbd8470_op_call(uint64_t arg1, uint64_t arg2)
     return static_cast<uint8_t>(value611 == static_cast<uint8_t>(0));
 }
 }   // namespace f4m_140662830
-
-// @f4 0x140662880
-// <lambda_d02714e6fa84c8c2248e8447b52131a5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140662890 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d02714e6_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140662890
-
-// @f4 0x140662990
-// <lambda_2238e3716d02e87db4e31fba93350ece>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406629a0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_2238e371_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1406629a0
-
-// @f4 0x1406629b0
-// <lambda_2238e3716d02e87db4e31fba93350ece>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406629c0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_2238e371(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1406629c0
 
 // @f4 0x140662bc0
 // <lambda_8b8b7bb9793f99a7d83f86719c1eff0b>::operator()   combatformulas.cpp:2504

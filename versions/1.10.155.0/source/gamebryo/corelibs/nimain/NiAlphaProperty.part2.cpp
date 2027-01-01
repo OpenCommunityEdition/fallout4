@@ -74,37 +74,6 @@ NiAlphaProperty* NiAlphaProperty::NiAlphaProperty_CreateClone(CloneContext* cont
 }
 }   // namespace f4m_141baaf90
 
-// @f4 0x141bab030
-// NiAlphaProperty::CopyMembers   nialphaproperty.cpp:40
-namespace f4m_141bab040 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x28];
-	unsigned short u28;
-	unsigned char u2a;
-};
-
-struct Arg1
-{
-	char pad00[0x28];
-	unsigned short u28;
-	unsigned char u2a;
-};
-
-void NiProperty_CopyMembers();
-
-void NiAlphaProperty_CopyMembers(Object* apThis, Arg1* apArg1)
-{
-	NiProperty_CopyMembers();
-	apArg1->u28 = (unsigned short)apThis->u28;
-	unsigned char v0 = apThis->u2a;
-	apArg1->u2a = (unsigned char)v0;
-}
-}   // namespace f4m_141bab040
-
 // @f4 0x141bab070
 // NiAlphaProperty::LoadBinary   nialphaproperty.cpp:53
 namespace f4m_141bab080 {
@@ -166,51 +135,6 @@ void LoadBinary(NiAlphaProperty* property, AlphaStream& stream)
     LoadBinaryValue(stream, property->testRef);
 }
 }   // namespace f4m_141bab080
-
-// @f4 0x141bab100
-// NiAlphaProperty::SaveBinary   nialphaproperty.cpp:70
-namespace f4m_141bab110 {
-class SaveStream
-{
-public:
-    virtual void Open();
-    virtual void Close();
-    virtual void Flush();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void Read();
-    virtual size_t Write(const void* source, size_t size);
-
-    size_t bytesWritten;
-
-    void WriteField(const void* source, size_t size)
-    {
-        bytesWritten += Write(source, size);
-    }
-};
-
-struct SaveContext
-{
-    uint8_t serializationState[0x3a0];
-    SaveStream* stream;
-};
-
-struct Record
-{
-    uint8_t baseRecord[0x28];
-    uint16_t flags;
-    uint8_t category;
-};
-
-void NiProperty_SaveBinary(Record* record, SaveContext* context);
-
-void NiAlphaProperty_SaveBinary(Record* record, SaveContext* context)
-{
-    NiProperty_SaveBinary(record, context);
-    context->stream->WriteField(&record->flags, sizeof(record->flags));
-    context->stream->WriteField(&record->category, sizeof(record->category));
-}
-}   // namespace f4m_141bab110
 
 // @f4 0x141bab170
 // NiAlphaProperty::IsEqual   nialphaproperty.cpp:79
@@ -379,30 +303,6 @@ void NiAlphaProperty_SDMInit()
     }
 }
 }   // namespace f4m_141bab2f0
-
-// @f4 0x141bab390
-// NiAlphaProperty::_SDMShutdown   nialphaproperty.cpp:216
-namespace f4m_141bab3a0 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-extern RefCounted* NiAlphaProperty_ms_spDefault;
-
-void NiAlphaProperty_SDMShutdown()
-{
-	RefCounted* pObject = NiAlphaProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiAlphaProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
-			pObject->DeleteThis();
-	}
-}
-}   // namespace f4m_141bab3a0
 
 // @f4 0x142aeefb0
 // `dynamic initializer for 'NiAlphaProperty::ms_RTTI''   nialphaproperty.cpp:20

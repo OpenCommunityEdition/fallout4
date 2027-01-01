@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbModifierWrapper;
 
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/modifier/wrapper/hkbmodifierwrapper.h"
 #include "havok/source/common/base/types/hkrefptr.h"

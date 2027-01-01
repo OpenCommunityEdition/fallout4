@@ -17,11 +17,7 @@
 "3": {
 "?hkContainerHeapAllocator_s_alloc@f4m_141ac1630@@3IA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141ac1630@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryTracker_s_singleton@f4m_141ac0e80@@3PEAXEA": "?s_singleton@hkMemoryTracker@@1PEAV1@EA",
 "?hkTrackerLayoutBlock_scalar_deleting_destructor@f4m_141ac1630@@YAPEAUValueBuffer_141ac1630@1@PEAU21@I@Z": "??_GhkTrackerLayoutBlock@@QEAAPEAXI@Z",
-"?hkTrackerScanCalculator_createSnapshot@f4m_141ac0e80@@YA_K_K00@Z": "?_createSnapshot@hkTrackerScanCalculator@@IEAAPEAVhkTrackerScanSnapshot@@PEBVhkTrackerSnapshot@@PEAVhkTrackerLayoutCalculator@@@Z",
-"?hkTrackerScanCalculator_createSnapshot_2@f4m_141ac0e80@@YA_K_K00@Z": "?createSnapshot@hkTrackerScanCalculator@@QEAAPEAVhkTrackerScanSnapshot@@PEBVhkTrackerSnapshot@@PEAVhkTrackerLayoutCalculator@@@Z",
-"?hkTrackerTypeInit_registerTypes@f4m_141ac0e80@@YAXPEAUManager_141ac0e80@1@@Z": "?registerTypes@hkTrackerTypeInit@@SAXPEAVhkMemoryTracker@@@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

@@ -1197,51 +1197,6 @@ bool CheckCanAccess_f(Owner* owner, Record* record)
 }
 }   // namespace f4m_14037ab10
 
-// @f4 0x14037aee0
-// <lambda_5a711aeda9d57439702f56ab72eb2a80>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14037aef0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_5a711aed_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14037aef0
-
-// @f4 0x14037b040
-// <lambda_43f7f6b8ba97852de6fdc966d8308ec2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14037b050 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_43f7f6b8_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14037b050
-
-// @f4 0x14037b060
-// <lambda_43f7f6b8ba97852de6fdc966d8308ec2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14037b070 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_43f7f6b8(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14037b070
-
 // @f4 0x14037b240
 // ArrayPartitionRecursive<FindObjectIterator::ObjectData,<lambda_76bb4c74429e970292e10479ea9705a4>,BSScrapArrayAllocator>   bstarrayalg.inl:49
 namespace f4m_14037b250 {
@@ -1330,42 +1285,6 @@ void ArrayQuickSortRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_
     }
 }
 }   // namespace f4m_14037b430
-
-// @f4 0x14037b620
-// LoadedReferenceMap::ForEach<`anonymous namespace'::RunEnumRefsFunc>   bgsloadedreferencecollection.h:57
-namespace f4m_14037b630 {
-void BSReadWriteLock_LockForRead(void*);
-void BSTScatterTableBase_ForEachImpl(void*, void*);
-void BSReadWriteLock_UnlockRead(void*);
-
-void LoadedReferenceMap_ForEach(void* apArg1, void* apArg2)
-{
-    BSReadWriteLock_LockForRead(apArg1);
-    BSTScatterTableBase_ForEachImpl((uint8_t*)apArg1 + 0x10, apArg2);
-    if (apArg1 != 0)
-    {
-        BSReadWriteLock_UnlockRead(apArg1);
-    }
-}
-}   // namespace f4m_14037b630
-
-// @f4 0x14037b670
-// LoadedReferenceMap::ForEach<`anonymous namespace'::RunEnumRefsSimplifiedFunc>   bgsloadedreferencecollection.h:57
-namespace f4m_14037b680 {
-void BSReadWriteLock_LockForRead(void*);
-void BSTScatterTableBase_ForEachImpl_2(void*, void*);
-void BSReadWriteLock_UnlockRead(void*);
-
-void LoadedReferenceMap_ForEach_2(void* apArg1, void* apArg2)
-{
-    BSReadWriteLock_LockForRead(apArg1);
-    BSTScatterTableBase_ForEachImpl_2((uint8_t*)apArg1 + 0x10, apArg2);
-    if (apArg1 != 0)
-    {
-        BSReadWriteLock_UnlockRead(apArg1);
-    }
-}
-}   // namespace f4m_14037b680
 
 // @f4 0x14037b6c0
 // LoadedReferenceMap::ForEach<<lambda_b7509ea5ddc90518bf629916c97b4875> >   bgsloadedreferencecollection.h:58
@@ -1585,104 +1504,6 @@ extern "C" unsigned int TESContainer_ForEachContainerObject(ItemList* list, Out*
     return 1;
 }
 }   // namespace f4m_14037b810
-
-// @f4 0x14037b8f0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTSc   bstscattertable.h:1520
-namespace f4m_14037b900 {
-struct HandleVisitor;
-int RunEnumRefsFunc_op_call(HandleVisitor* visitor, uint32_t key, const uint32_t& value);
-
-// One slot of a hash table: key, value and the chain link (null when the slot is empty).
-struct HandleEntry
-{
-    uint32_t key;
-    uint32_t value;
-    HandleEntry* next;
-};
-
-// A hash table whose slots live in one heap block.
-struct HandleTable
-{
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    HandleEntry* sentinel;
-    uint64_t unk18;
-    HandleEntry* entries;
-
-    void BSTScatterTableBase_ForEachImpl(HandleVisitor* visitor);
-};
-
-// Passes every used slot to the visitor until it returns something other than 1 (continue).
-void HandleTable::BSTScatterTableBase_ForEachImpl(HandleVisitor* visitor)
-{
-    HandleEntry* entry = 0;
-    HandleEntry* last = 0;
-    if (entries)
-    {
-        last = entries + capacity;
-        entry = entries;
-        bool found = false;
-        while (!found && entry < last)
-        {
-            if (entry->next)
-                found = true;
-            else
-                ++entry;
-        }
-    }
-    HandleEntry* end = 0;
-    if (entries)
-        end = entries + capacity;
-
-    int result = 1;
-    while (entry != end && result == 1)
-    {
-        uint32_t value = entry->value;
-        result = RunEnumRefsFunc_op_call(visitor, entry->key, value);
-        do
-            ++entry;
-        while (entry < last && !entry->next);
-    }
-}
-}   // namespace f4m_14037b900
-
-// @f4 0x14037b9a0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTSc   bstscattertable.h:1520
-namespace f4m_14037b9b0 {
-struct Entry { uint32_t key; uint32_t value; void* link; };
-struct Holder { uint32_t unk00; uint32_t count; uint32_t unk08; uint32_t unk0C; uint32_t unk10; uint32_t unk14; uint32_t unk18; uint32_t unk1C; Entry* entries; };
-int RunEnumRefsSimplifiedFunc_op_call(void* context, uint32_t key, uint32_t* value);
-
-static inline bool notValid(Entry* p, Entry* end) {
-    return p < end && p->link == nullptr;
-}
-
-void BSTScatterTableBase_ForEachImpl_2(Holder* holder, void* context) {
-    Entry* table = holder->entries;
-    Entry* it = nullptr;
-    Entry* limit = nullptr;
-    if (table != nullptr) {
-        limit = table + holder->count;
-        it = table;
-        while (notValid(it, limit))
-            ++it;
-    }
-    Entry* finish = nullptr;
-    if (table != nullptr)
-        finish = table + holder->count;
-
-    int result = 1;
-    while (it != finish) {
-        if (result != 1) break;
-        uint32_t value = it->value;
-        uint32_t key = it->key;
-        result = RunEnumRefsSimplifiedFunc_op_call(context, key, &value);
-        do { ++it; } while (it < limit && it->link == nullptr);
-    }
-}
-}   // namespace f4m_14037b9b0
 
 // @f4 0x14037ba50
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTSc   bstscattertable.h:1505

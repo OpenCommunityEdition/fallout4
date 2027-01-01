@@ -1,24 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkNPCollisionObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) bhkNPCollisionObjectBase;
 class __declspec(dllexport) NiCollisionObject;
 class __declspec(dllexport) bhkNPCollisionObject;
-class __declspec(dllexport) bhkNPCollisionObjectBase;
 class __declspec(dllexport) bhkNPCollisionObjectUnlinked;
 class __declspec(dllexport) bhkNPCollisionProxyObject;
 
+#include <xmmintrin.h>
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkphysicssystem.h"
+#include "bsmain/bsnodevisitation.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int BSCRC32::CRC<NiPointer<bhkNPCollisionObjectUnlinked>>(NiPointer<bhkNPCollisionObjectUnlinked> const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiPointer<bhkNPCollisionObjectUnlinked>>(NiPointer<bhkNPCollisionObjectUnlinked> const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> *, unsigned int, NiPointer<bhkNPCollisionObjectUnlinked> const &, BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor &);
@@ -100,6 +106,7 @@ template NiPointer<bhkNPCollisionObjectUnlinked>::NiPointer();
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> const *, unsigned int);
 template NiPointer<bhkNPCollisionObjectUnlinked> & NiPointer<bhkNPCollisionObjectUnlinked>::operator=(NiPointer<bhkNPCollisionObjectUnlinked> const &);
 template bool NiPointer<bhkPhysicsSystem>::operator==(bhkPhysicsSystem *) const;
+template BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> const * BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::GetAt(BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> const *, unsigned int, NiPointer<bhkNPCollisionObjectUnlinked> const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::GetAtImpl(NiPointer<bhkNPCollisionObjectUnlinked> const &, NiPointer<bhkNPCollisionObjectUnlinked> &) const;
 template bool BSTSetBase<BSTSetTraits<NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::GetIsElement(NiPointer<bhkNPCollisionObjectUnlinked> const &) const;
 template BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> const * BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::HashToEntry(BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> const *, unsigned int) const;

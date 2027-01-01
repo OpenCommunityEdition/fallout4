@@ -1,8 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSPrimitive.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSMultiBoundSphere;
 class __declspec(dllexport) BSPortal;
 class __declspec(dllexport) NiPoint3;
-class __declspec(dllexport) BSMultiBoundSphere;
+class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) BGSPrimitive;
 class __declspec(dllexport) BGSPrimitiveSphere;
 #ifdef BETAVERSION
@@ -12,12 +13,15 @@ class __declspec(dllexport) NiColorA;
 #include "bsmain/bsmultiboundsphere.h"
 #include "bsmain/bsportal.h"
 #include "bsshader/bsfadenode.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgsprimitive.h"
 #ifdef BETAVERSION
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"

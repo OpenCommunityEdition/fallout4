@@ -27,15 +27,6 @@ extern "C" void TimelineDef_Frame_DestroyTags(Cls_14239d820* self)
 }
 }   // namespace f4m_14239d820
 
-// @f4 0x14239d880
-// Scaleform::GFx::CharacterDef::Display   gfx_characterdef.cpp:34
-namespace f4m_14239d890 {
-// Does nothing (an empty override or callback).
-void GFx_CharacterDef_Display()
-{
-}
-}   // namespace f4m_14239d890
-
 // @f4 0x142b31a30
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   sf_hash.h:518
 namespace f4m_142b31a40 {

@@ -10,7 +10,7 @@ void NiGeometry::CalculateNormals() {
 
 void NiGeometry::UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags) {
     NiAVObject::UpdateDownwardPass(UpdateData, uFlags);
-    if (UpdateData.QFlags() & 1)
+    if (UpdateData.GetFlag(1))
         UpdatePropertyControllers(UpdateData);
 }
 

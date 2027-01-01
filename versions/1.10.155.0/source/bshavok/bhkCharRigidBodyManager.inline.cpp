@@ -4,6 +4,7 @@ class __declspec(dllexport) bhkCharRigidBodyController;
 class __declspec(dllexport) hknpBSCharacterRigidBody;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -11,6 +12,7 @@ class __declspec(dllexport) hknpBSCharacterRigidBody;
 #include "bshavok/bhkcharacterrigidbody.h"
 #include "bshavok/bhkcharrigidbodycontroller.h"
 #include "bshavok/bhkcharrigidbodymanager.h"
+#include "bshavok/bhkconvert.h"
 
 template unsigned int BSCRC32::CRC<bhkCharRigidBodyController *>(bhkCharRigidBodyController *const &, unsigned int);
 template unsigned int BSCRC32::CRC<bhkCharRigidBodyController *>(bhkCharRigidBodyController *const &, unsigned int, BSIntToType<8>);

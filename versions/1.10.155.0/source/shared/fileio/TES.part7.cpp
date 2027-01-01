@@ -434,42 +434,6 @@ int SetCullMarkersMultiBoundFunctor_op_call(Functor_140108730* self, RefHolder_1
 }
 }   // namespace f4m_140108730
 
-// @f4 0x140108890
-// BSTArray<BGSDefaultObject *,BSTArrayHeapAllocator>::`scalar deleting destructor'
-namespace f4m_1401088a0 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-void BSTArrayBase_dtor(void* object);
-void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
-
-// Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
-    BSTArrayHeapAllocator allocator;
-    uint32_t size;
-};
-
-// Releases the array contents, then frees the object itself when the
-// destructor flags ask for deallocation.
-void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
-{
-    if (object->allocator.data != 0) {
-        object->allocator.Deallocate();
-        object->size = 0;
-    }
-    BSTArrayBase_dtor(&object->size);
-    BSTArrayHeapAllocator_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1401088a0
-
 // @f4 0x140108bd0
 // AddCellGrassTask::`scalar deleting destructor'
 namespace f4m_140108be0 {

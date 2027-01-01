@@ -4,14 +4,16 @@ class __declspec(dllexport) ShowingFeaturedItemVaultBoyEvent;
 namespace InventoryInterface { class __declspec(dllexport) Handle; }
 class __declspec(dllexport) ExamineConfirmMenu;
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
-class __declspec(dllexport) WorkbenchMenuBase;
 class __declspec(dllexport) Inventory3DManager;
+class __declspec(dllexport) WorkbenchMenuBase;
 class __declspec(dllexport) BGSMessage;
 class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) PlayerControls;
 class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 
 #include <memory>
+#include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -24,8 +26,11 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/bsuimessagedata.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsmenu/imenu.h"
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/menucursor.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
 #include "bsshader/imagespaceeffecttemporalaa.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/playercontrols.h"
@@ -33,6 +38,7 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "game/interface/inventory3dmanager.h"
 #include "game/interface/menus/examineconfirmmenu.h"
 #include "game/interface/menus/examinemenu.h"
+#include "game/interface/menus/examinemenu.local.h"
 #include "game/interface/menus/workbenchmenubase.h"
 #include "game/interface/pipboymanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -40,6 +46,7 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
@@ -49,6 +56,10 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectmisc.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -78,6 +89,9 @@ template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAll
 template bool BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::CopyTo<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>(BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator> &) const;
 template unsigned int Find<unsigned short, ArrayEqualFunctor<unsigned short, unsigned int>, BSTSmallArrayHeapAllocator<8>, unsigned int>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &, unsigned int const &, unsigned int, ArrayEqualFunctor<unsigned short, unsigned int> const &);
 template unsigned int Find<unsigned short, BSTSmallArrayHeapAllocator<8>, unsigned int>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &, unsigned int const &);
+template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<MiscItemFinder>(MiscItemFinder &) const;
+template void BGSInventoryList::ForEach<MiscItemFinder>(MiscItemFinder &) const;
+template void TESObjectREFR::ForEachInventoryItem<MiscItemFinder>(MiscItemFinder &, bool) const;
 template BGSComponent * GetFormAsTypeChecked<BGSComponent>(TESForm *);
 template void BSTGlobalEvent::Notify<ShowingFeaturedItemVaultBoyEvent>(ShowingFeaturedItemVaultBoyEvent const &);
 template TESObjectARMO * BGSDefaultObject::QFormT<TESObjectARMO>() const;
@@ -104,6 +118,7 @@ template BSTTuple<TESForm *, unsigned int>::BSTTuple(BSTTuple<TESForm *, unsigne
 template BSTTuple<BSStringT<char, -1, ::DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo>::BSTTuple(BSTTuple<BSStringT<char, -1, ::DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo> const &);
 template BSTTuple<BSStringT<char, -1, ::DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo>::BSTTuple();
 template BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::BSTValueEventSource();
+template TMenuFactory<ExamineMenu, g_pExamineMenuNameA>::TMenuFactory(void (*)());
 template std::_Unique_ptr_base<ExamineMenu::FXExamineMenu, std::default_delete<ExamineMenu::FXExamineMenu>, 1>::_Unique_ptr_base(ExamineMenu::FXExamineMenu *);
 template std::default_delete<ExamineMenu::FXExamineMenu>::default_delete();
 template std::unique_ptr<ExamineMenu::FXExamineMenu, std::default_delete<ExamineMenu::FXExamineMenu>>::unique_ptr(ExamineMenu::FXExamineMenu *);
@@ -132,6 +147,7 @@ template TBO_InstanceData & BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerI
 template BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *> & BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::operator++();
 template BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>> & BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>::operator++();
 template void std::default_delete<ExamineMenu::FXExamineMenu>::operator()(ExamineMenu::FXExamineMenu *) const;
+template struct Emit<BSContainer::ForEachResult (ExamineMenu::ComponentBuilderFunctor::*)(TESForm *, unsigned int) const, &ExamineMenu::ComponentBuilderFunctor::operator()>;
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::Add(BSTTuple<TESBoundObject *, unsigned int> const &);
 template unsigned int BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<TESForm *, unsigned int> &&);
 template unsigned int BSTArray<BSTTuple<BSStringT<char, -1, ::DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo>, BSScrapArrayAllocator>::Add(BSTTuple<BSStringT<char, -1, ::DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo> const &);
@@ -145,6 +161,7 @@ template void BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>
 template void BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::ClearValue();
 template void BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template IMenu * TMenuFactory<ExamineMenu, g_pExamineMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTArray<BGSComponent *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -180,3 +197,8 @@ template BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>> BSTArray<BSTT
 template BSTArrayIterator<BSTTuple<TESForm *, unsigned int>> BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::end();
 template std::default_delete<ExamineMenu::FXExamineMenu> & std::_Unique_ptr_base<ExamineMenu::FXExamineMenu, std::default_delete<ExamineMenu::FXExamineMenu>, 1>::get_deleter();
 template ExamineMenu::FXExamineMenu * std::unique_ptr<ExamineMenu::FXExamineMenu, std::default_delete<ExamineMenu::FXExamineMenu>>::release();
+
+#ifdef BETAVERSION
+template ExamineMenu & mustDerefHelper::mustDerefT<ExamineMenu>(ExamineMenu *, char const *);
+template ExamineMenu::FXExamineMenu & mustDerefHelper::mustDerefT<ExamineMenu::FXExamineMenu>(ExamineMenu::FXExamineMenu *, char const *);
+#endif

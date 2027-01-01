@@ -1,22 +1,41 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSaveLoadGlobalData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) BGSActorCellEvent;
+struct __declspec(dllexport) BGSActorEvent;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) ImageSpaceModifierInstance;
 class __declspec(dllexport) TES;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsscript/bsscriptconstants.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/bgsactorevents.h"
 #include "game/savegame/bgsreconstructformsinallfilesmap.h"
 #include "game/savegame/bgssaveloadgame.h"
+#include "game/savegame/bgssaveloadglobaldata.local.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/ai/bgsprocedure.h"
+#include "shared/ai/bgstypeditem.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tes.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
@@ -32,6 +51,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 template unsigned int BSCRC32::CRC<TESGlobal *>(TESGlobal *const &, unsigned int);
 template unsigned int BSCRC32::CRC<TESGlobal *>(TESGlobal *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESGlobal *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
+template void TESDataHandler::ForEachFormOfType<AddToGlobalsMapFunctor>(ENUM_FORM_ID, AddToGlobalsMapFunctor &);
 template void BSTScatterTableBase<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (TESGlobal *const &, bool const &)>(void (&)(TESGlobal *const &, bool const &), bool);
 template bool BGSLoadGameBuffer::LoadFormID<TESImageSpaceModifier>(TESImageSpaceModifier *&);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESGlobal *const &, bool const &, BSTScatterTableKernel<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);

@@ -222,24 +222,6 @@ void hknpShape_calcAabb()
 }
 }   // namespace f4m_1414d86d0
 
-// @f4 0x1414d8730
-// hknpShape::getMutationSignals   hknpshape.cpp:197
-namespace f4m_1414d8740 {
-class hknpShapeSignals;
-
-class hknpShape
-{
-public:
-    virtual hknpShapeSignals* getMutationSignals();
-};
-
-// src: PC_PDB_2019 0x1414d8740
-hknpShapeSignals* hknpShape::getMutationSignals()
-{
-    return NULL;
-}
-}   // namespace f4m_1414d8740
-
 // @f4 0x1414d8740
 // hknpShape::getNumberOfSupportVertices   hknpshape.cpp:48
 namespace f4m_1414d8750 {
@@ -564,29 +546,6 @@ void hknpShape_castRayImpl()
 }
 }   // namespace f4m_1414d94d0
 
-// @f4 0x1414d9530
-// hknpShape::queryPointImpl   hknpshape.cpp:165
-namespace f4m_1414d9540 {
-class HknpShape;
-class HknpCollisionQueryContext;
-class HknpPointQuery;
-class HknpQueryFilterData;
-class HknpShapeQueryInfo;
-class HknpCollisionQueryCollector;
-
-void hknpShapeUtil_queryPointUsingSphereShape(HknpCollisionQueryContext* apQueryContext, const HknpPointQuery& arQuery, const HknpShape* apShape,
-                   const HknpQueryFilterData& arTargetShapeFilterData, const HknpShapeQueryInfo& arTargetShapeInfo,
-                   HknpCollisionQueryCollector* apCollector);
-
-// src: PC_PDB_2019 0x1414d9540
-void hknpShape_queryPointImpl(const HknpShape* apShape, HknpCollisionQueryContext* apQueryContext, const HknpPointQuery& arQuery,
-                   const HknpQueryFilterData& arTargetShapeFilterData, const HknpShapeQueryInfo& arTargetShapeInfo,
-                   HknpCollisionQueryCollector* apCollector)
-{
-    hknpShapeUtil_queryPointUsingSphereShape(apQueryContext, arQuery, apShape, arTargetShapeFilterData, arTargetShapeInfo, apCollector);
-}
-}   // namespace f4m_1414d9540
-
 // @f4 0x1414d9550
 // hknpShape::queryAabbImpl   hknpshape.cpp:141
 namespace f4m_1414d9560 {
@@ -645,25 +604,6 @@ void hknpShape_queryAabbImpl_2()
 }
 }   // namespace f4m_1414d95d0
 
-// @f4 0x1414d9630
-// hknpShape::selectLevelOfDetail   hknpshape.cpp:133
-namespace f4m_1414d9640 {
-struct hknpSolverInfo;
-struct hknpCdBody;
-
-class hknpShape
-{
-public:
-    virtual int selectLevelOfDetail(hknpSolverInfo const& si, hknpCdBody const& partner, int previousLevelOfDetail) const;
-};
-
-// src: PC_PDB_2019 0x1414d9640
-int hknpShape::selectLevelOfDetail(hknpSolverInfo const& si, hknpCdBody const& partner, int previousLevelOfDetail) const
-{
-    return 0;
-}
-}   // namespace f4m_1414d9640
-
 // @f4 0x1414d9640
 // hknpShape::buildMassProperties   hknpshape.cpp:208
 namespace f4m_1414d9650 {
@@ -681,39 +621,6 @@ void hknpShape_buildMassProperties(int64_t *argument1,uint64_t argument2,uint64_
   return;
 }
 }   // namespace f4m_1414d9650
-
-// @f4 0x1414d9690
-// hknpShape::buildSurfaceGeometry   hknpshape.cpp:215
-namespace f4m_1414d96a0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hknpShape_buildSurfaceGeometry(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 1;
-    return apArg2;
-}
-}   // namespace f4m_1414d96a0
-
-// @f4 0x1414d96a0
-// hknpShape::checkConsistency   hknpshape.cpp:220
-namespace f4m_1414d96b0 {
-class hknpShape
-{
-public:
-    virtual void checkConsistency() const;
-};
-
-// src: PC_PDB_2019 0x1414d96b0
-void hknpShape::checkConsistency() const
-{
-}
-}   // namespace f4m_1414d96b0
 
 // @f4 0x1414d96b0
 // hknpShapeMassProperties::hknpShapeMassProperties   hknpshape.cpp:179
@@ -898,93 +805,3 @@ void hknpShapeKeyIterator_256::next()
     }
 }
 }   // namespace f4m_1414da9b0
-
-// @f4 0x1414daa30
-// hkVector4UtilImpl<float>::transformPoints   hkvector4util.inl:659
-namespace f4m_1414daa40 {
-// src: PC_PDB_2019 0x1414daa40
-
-typedef __m128 hkQuadFloat32;
-
-class hkVector4f;
-typedef const hkVector4f& hkVector4fParameter;
-
-class hkMatrix3f;
-class hkRotationf;
-class hkTransformf;
-
-class hkVector4f {
-public:
-    hkQuadFloat32 m_quad;
-
-    inline void setAdd(hkVector4fParameter v0, hkVector4fParameter v1) {
-        m_quad = _mm_add_ps(v0.m_quad, v1.m_quad);
-    }
-
-    inline void _setRotatedDir(const hkMatrix3f& r, hkVector4fParameter b);
-    inline void _setTransformedPos(const hkTransformf& t, hkVector4fParameter b);
-};
-
-class hkMatrix3f {
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-
-    template <int N>
-    inline const hkVector4f& getColumn() const {
-        return (&m_col0)[N];
-    }
-};
-
-class hkRotationf : public hkMatrix3f {
-};
-
-class hkTransformf {
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-
-    inline const hkRotationf& getRotation() const { return m_rotation; }
-    inline const hkVector4f& getTranslation() const { return m_translation; }
-};
-
-inline void hkVector4f::_setRotatedDir(const hkMatrix3f& r, hkVector4fParameter b)
-{
-    const hkQuadFloat32 c0 = r.getColumn<0>().m_quad;
-    const hkQuadFloat32 c1 = r.getColumn<1>().m_quad;
-    const hkQuadFloat32 c2 = r.getColumn<2>().m_quad;
-
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
-
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2, b2);
-
-    m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
-}
-
-inline void hkVector4f::_setTransformedPos(const hkTransformf& t, hkVector4fParameter b)
-{
-    hkVector4f tb;
-    tb._setRotatedDir(t.getRotation(), b);
-    setAdd(tb, t.getTranslation());
-}
-
-template <typename FT>
-class hkVector4UtilImpl {
-public:
-    static void transformPoints(const hkTransformf& t, const hkVector4f* vectorsIn, int numVectors, hkVector4f* vectorsOut);
-};
-
-void hkVector4UtilImpl<float>::transformPoints(const hkTransformf& t, const hkVector4f* vectorsIn, int numVectors, hkVector4f* vectorsOut)
-{
-    hkTransformf unaliased = t;
-    int i = numVectors - 1;
-    do {
-        vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
-    } while (--i >= 0);
-}
-}   // namespace f4m_1414daa40

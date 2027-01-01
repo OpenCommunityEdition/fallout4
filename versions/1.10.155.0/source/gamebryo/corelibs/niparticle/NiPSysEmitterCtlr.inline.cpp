@@ -1,12 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiPSysEmitterCtlr.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiPSysEmitterCtlr;
 class __declspec(dllexport) NiPSysEmitterCtlrData;
 class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiPSysEmitter;
 class __declspec(dllexport) NiPSysModifierCtlr;
 class __declspec(dllexport) NiTimeController;
-class __declspec(dllexport) NiPSysEmitterCtlr;
+class __declspec(dllexport) NiBlendInterpolator;
+class __declspec(dllexport) NiBoolInterpolator;
+class __declspec(dllexport) NiFloatInterpolator;
 
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niboolinterpolator.h"
+#include "gamebryo/corelibs/nianimation/nifloatinterpolator.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"

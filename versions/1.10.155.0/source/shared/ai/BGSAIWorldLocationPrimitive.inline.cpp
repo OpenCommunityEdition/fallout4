@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAIWorldLocationPrimitive.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) NiPoint3A;
 class __declspec(dllexport) NiPoint4;
 class __declspec(dllexport) NiTransform;
+struct __declspec(dllexport) FindTriangleForLocationFilter;
 namespace DirectX { struct __declspec(dllexport) XMVECTORF32; }
 class __declspec(dllexport) BSHandleRefObject;
 class __declspec(dllexport) TESObjectCELL;
@@ -13,6 +15,8 @@ class __declspec(dllexport) BSPathingLocation;
 class __declspec(dllexport) BGSPrimitive;
 class __declspec(dllexport) NiRefObject;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstsingleton.h"
@@ -22,9 +26,13 @@ class __declspec(dllexport) NiRefObject;
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -38,6 +46,7 @@ class __declspec(dllexport) NiRefObject;
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsaiworldlocationprimitive.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsprimitive.h"
@@ -55,6 +64,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BGSLoadGameBuffer::LoadFormID<TESObjectREFR>(TESObjectREFR *&);
+template bool BGSLoadGameBuffer::LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &);
 template void BGSSaveGameBuffer::SaveFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int);
 template BSAutoLock<BSReadWriteLock, ::BSAutoLockWriteLockPolicy>::BSAutoLock(BSReadWriteLock &);
 template BSAutoLockWriteLockPolicy<BSReadWriteLock>::BSAutoLockWriteLockPolicy();
@@ -68,6 +78,7 @@ template NiPointer<TESObjectREFR>::NiPointer();
 template BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::Entry();
 template BSAutoLock<BSReadWriteLock, ::BSAutoLockWriteLockPolicy>::~BSAutoLock();
 template BSAutoLockWriteLockPolicy<BSReadWriteLock>::~BSAutoLockWriteLockPolicy();
+template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>::~BSPointerHandleSmartPointer();
 template NiPointer<BSHandleRefObject>::~NiPointer();
 template NiPointer<TESObjectREFR>::~NiPointer();
 template BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::~Entry();

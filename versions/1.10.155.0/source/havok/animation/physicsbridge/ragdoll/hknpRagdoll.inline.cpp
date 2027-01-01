@@ -3,11 +3,14 @@
 class __declspec(dllexport) hknpRagdoll;
 class __declspec(dllexport) hknpRagdollData;
 
+#include <xmmintrin.h>
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/physicsbridge/ragdoll/hknpragdoll.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -16,10 +19,11 @@ class __declspec(dllexport) hknpRagdollData;
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintcinfo.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkMemoryAllocator::_bufFree<int>(void *, int);
 template void hkArrayUtil::constructWithArray<hknpBodyCinfo>(hknpBodyCinfo *, int, hknpBodyCinfo const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkRefPtr<hkReferencedObject const>>(hkRefPtr<hkReferencedObject const> *, int, hkRefPtr<hkReferencedObject const> const *, hkTrait::TraitBool<0>);
@@ -44,7 +48,5 @@ template hkArrayBase<hkRefPtr<hkReferencedObject const>> & hkArrayBase<hkRefPtr<
 template hkArrayBase<hknpConstraintCinfo> & hkArrayBase<hknpConstraintCinfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hknpConstraintCinfo> const &, hkTrait::TraitBool<0>);
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hkRefPtr<hkaSkeleton const>::hkRefPtr(hkFinishLoadedObjectFlag);
 #endif

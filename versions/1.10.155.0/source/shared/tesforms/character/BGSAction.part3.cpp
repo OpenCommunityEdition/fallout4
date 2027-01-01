@@ -25,51 +25,6 @@ uint64_t BGSAction_ctor(uint64_t arg1)
 }
 }   // namespace f4m_14055aca0
 
-// @f4 0x14055ace0
-// BGSAction::~BGSAction   bgsaction.cpp:33
-namespace f4m_14055acf0 {
-extern void* DAT_142cb1da8[];
-void BGSKeyword_ClearData(void* apThis);
-void BGSKeyword_dtor(void* apThis);
-
-void BGSAction_dtor(void** apThis)
-{
-	*apThis = DAT_142cb1da8;
-	BGSKeyword_ClearData(apThis);
-	BGSKeyword_dtor(apThis);
-}
-}   // namespace f4m_14055acf0
-
-// @f4 0x14055aec0
-// BGSAction::`scalar deleting destructor'
-namespace f4m_14055aed0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Object
-{
-	void** pVtable;
-};
-extern void* DAT_142cb1da8[];
-void BGSKeyword_ClearData(Object* apThis);
-void BGSKeyword_dtor(Object* apThis);
-
-Object* BGSAction_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142cb1da8;
-	BGSKeyword_ClearData(apThis);
-	BGSKeyword_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_14055aed0
-
 // @f4 0x14055af30
 // ConcreteFormFactory<BGSAction,6>::Create   tesform.h:210
 namespace f4m_14055af40 {

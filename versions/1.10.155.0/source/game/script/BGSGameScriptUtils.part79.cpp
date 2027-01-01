@@ -662,37 +662,6 @@ namespace GameScript
 }
 }   // namespace f4m_1413593e0
 
-// @f4 0x141359460
-// GameScript::WriteFormIDToSave   bgsgamescriptutils.cpp:547
-namespace f4m_141359470 {
-struct Result
-{
-    uint8_t unknown000;
-    uint8_t unknown001;
-    uint8_t unknown002;
-};
-
-class Object
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(int kind, Result* result);
-};
-
-void BGSNumericIDIndex_SetNumericID(Result* result);
-
-bool GameScript_WriteFormIDToSave(Object* object)
-{
-    Result result = {0, 0, 0};
-    BGSNumericIDIndex_SetNumericID(&result);
-    return object->unknown028(3, &result) == 0;
-}
-}   // namespace f4m_141359470
-
 // @f4 0x1413594b0
 // GameScript::ReadFormIDFromSave   bgsgamescriptutils.cpp:559
 namespace f4m_1413594c0 {

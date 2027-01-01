@@ -8,6 +8,7 @@ class __declspec(dllexport) IMovementQueryDesiredDeltas;
 struct __declspec(dllexport) IPipelineStageInterface;
 namespace MovementLargeDelta { struct __declspec(dllexport) IdleSelectionData; }
 namespace Movement { struct __declspec(dllexport) MaxSpeeds; }
+struct __declspec(dllexport) MovementData;
 class __declspec(dllexport) MovementVector;
 class __declspec(dllexport) NiPoint3A;
 struct __declspec(dllexport) IMovementState;
@@ -19,6 +20,7 @@ struct __declspec(dllexport) IMovementSetPlayerControls;
 struct __declspec(dllexport) IMovementHandlerAgent;
 struct __declspec(dllexport) IMovementTweenerAgent;
 
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/idleselectionmovementdata.h"
@@ -32,6 +34,7 @@ struct __declspec(dllexport) IMovementTweenerAgent;
 #include "bspathfinding/ipipelinestageinterface.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementdefines.h"
+#include "bspathfinding/movementhandleroutputdata.h"
 #include "bspathfinding/movementlargedelta.h"
 #include "bspathfinding/movementtypes.h"
 #include "bssystem/bsfixedstring.h"

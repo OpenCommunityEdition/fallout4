@@ -56,22 +56,6 @@ HolotapeDataManager::HolotapeDataManager() throw()
 }
 }   // namespace f4m_140b81da0
 
-// @f4 0x140b81df0
-// HolotapeDataManager::~HolotapeDataManager   holotapemenu.cpp:58
-namespace f4m_140b81e00 {
-void BSTArray_dtor(char*);
-extern char DAT_142d21970[];
-extern char* DAT_145a67e60;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void HolotapeDataManager_dtor(char* p0)
-{
-    *reinterpret_cast<char**>(((p0 + 0x10) - 0x10)) = DAT_142d21970;
-    BSTArray_dtor((p0 + 0x10));
-    DAT_145a67e60 = 0;
-}
-}   // namespace f4m_140b81e00
-
 // @f4 0x140b81e20
 // HolotapeDataManager::QueryHolotapeData   holotapemenu.cpp:63
 namespace f4m_140b81e30 {
@@ -623,42 +607,6 @@ void HolotapeMenu_MapCodeObjectFunctions(char* arg0)
 }
 }   // namespace f4m_140b82720
 
-// @f4 0x140b831c0
-// HolotapeMenu::ShowHolotapeInPipboy   holotapemenu.cpp:458
-namespace f4m_140b831d0 {
-extern void* DAT_1458d0ac8;
-extern unsigned char HolotapeMenu_strHolotapePath[];
-
-void BSFixedString_op_assign(void*, void*);
-void* InterfaceStrings_QPipboyHolotapeMenu();
-void UIMessageQueue_AddMessage(void*, void*, int);
-
-void HolotapeMenu_ShowHolotapeInPipboy(void* object)
-{
-    BSFixedString_op_assign(HolotapeMenu_strHolotapePath, object);
-    void* value = DAT_1458d0ac8;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QPipboyHolotapeMenu(), 1);
-}
-}   // namespace f4m_140b831d0
-
-// @f4 0x140b83200
-// HolotapeMenu::ShowHolotapeInTerminal   holotapemenu.cpp:466
-namespace f4m_140b83210 {
-extern void* DAT_1458d0ac8;
-extern unsigned char HolotapeMenu_strHolotapePath[];
-
-void BSFixedString_op_assign(void*, void*);
-void* InterfaceStrings_QTerminalHolotapeMenu();
-void UIMessageQueue_AddMessage(void*, void*, int);
-
-void HolotapeMenu_ShowHolotapeInTerminal(void* object)
-{
-    BSFixedString_op_assign(HolotapeMenu_strHolotapePath, object);
-    void* value = DAT_1458d0ac8;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QTerminalHolotapeMenu(), 1);
-}
-}   // namespace f4m_140b83210
-
 // @f4 0x140b83240
 // HolotapeMenu::CanHandleWhenDisabled   holotapemenu.cpp:502
 namespace f4m_140b83250 {
@@ -846,20 +794,6 @@ uint32_t lambda_ea6bc415_op_call(char* arg0, char* arg1)
 }
 }   // namespace f4m_140b837c0
 
-// @f4 0x140b838c0
-// <lambda_024f705e1175b575f33c3a314609698f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b838d0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_024f705e_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b838d0
-
 // @f4 0x140b83940
 // <lambda_0a2d529af0efe555d6929433eaeda347>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140b83950 {
@@ -873,65 +807,6 @@ bool lambda_0a2d529a_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140b83950
-
-// @f4 0x140b839c0
-// <lambda_b00bfedc81bef0f8450ae38e0909222a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b839d0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_b00bfedc_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b839d0
-
-// @f4 0x140b83a40
-// <lambda_f4c58d944bd97a6d7c088e991dbd2052>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b83a50 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f4c58d94_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b83a50
-
-// @f4 0x140b83ba0
-// <lambda_9145afbe124330b592b006f44716cb98>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b83bb0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_9145afbe_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b83bb0
-
-// @f4 0x140b83bc0
-// <lambda_9145afbe124330b592b006f44716cb98>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b83bd0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_9145afbe(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b83bd0
 
 // @f4 0x140b83c10
 // <lambda_a70a734542a69f50f11cfae19a2d4800>::operator()   bsqueuedresourcecollection.h:251
@@ -960,68 +835,6 @@ bool lambda_a70a7345_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140b83c20
-
-// @f4 0x140b83cc0
-// <lambda_5e11f94344638d3900db2be368c12fba>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b83cd0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_5e11f943_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_140b83cd0
-
-// @f4 0x140b83ce0
-// <lambda_5e11f94344638d3900db2be368c12fba>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b83cf0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_5e11f943(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, sink);
-    return true;
-}
-}   // namespace f4m_140b83cf0
-
-// @f4 0x140b83d10
-// <lambda_ba16328c62f348a7679fe3e00dc1bd87>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b83d20 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_ba16328c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140b83d20
-
-// @f4 0x140b83d30
-// <lambda_ba16328c62f348a7679fe3e00dc1bd87>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b83d40 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_ba16328c(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, sink);
-    return true;
-}
-}   // namespace f4m_140b83d40
 
 // @f4 0x140b83e20
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_ea6bc415b72ed76184c974e4708e51b1> >   bstarray.h:712
@@ -1416,56 +1229,6 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject(const lambda_34c92a667274eb1602739241884cb969&);
 }   // namespace f4m_140b83f50
 
-// @f4 0x140b84180
-// TMenuFactory<PipboyHolotapeMenu,&g_pPipboyHolotapeMenuNameA>::TMenuFactory<PipboyHolotapeMenu,&g_pPipboyHolotapeMenuNameA>   tmenufactory.h:39
-namespace f4m_140b84190 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the PipboyHolotapeMenu creator with the UI, creating the UI on first use.  src: STRING "PipboyHolotapeMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "PipboyHolotapeMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b84190
-
-// @f4 0x140b841e0
-// TMenuFactory<TerminalHolotapeMenu,&g_pTerminalHolotapeMenuNameA>::TMenuFactory<TerminalHolotapeMenu,&g_pTerminalHolotapeMenuNameA>   tmenufactory.h:39
-namespace f4m_140b841f0 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu_2(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the TerminalHolotapeMenu creator with the UI, creating the UI on first use.  src: STRING "TerminalHolotapeMenu"
-Registration* TMenuFactory_ctor_2(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "TerminalHolotapeMenu", TMenuFactory_CreateMenu_2, argument);
-    return registration;
-}
-}   // namespace f4m_140b841f0
-
 // @f4 0x140b84270
 // HolotapeSaveData::HolotapeSaveData
 namespace f4m_140b84280 {
@@ -1544,138 +1307,6 @@ PipboyHolotapeMenu::PipboyHolotapeMenu(const void* arMessage)
 }
 }   // namespace f4m_140b842a0
 
-// @f4 0x140b84330
-// TerminalHolotapeMenu::TerminalHolotapeMenu   holotapemenu.cpp:573
-namespace f4m_140b84340 {
-struct Object;
-
-struct Member48_Object
-{
-	char data[0x98];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0x28];
-	unsigned __int64 u40;
-	Member48_Object k48;
-	void** pVtablee0;
-};
-
-extern void* DAT_142d21db8[];
-extern void* DAT_142d21e78[];
-extern void* DAT_142d21ec8[];
-void HolotapeMenu_ctor();
-unsigned __int64 InterfaceStrings_QTerminalMenu();
-void BSFixedString_op_assign(void*, unsigned __int64);
-void TESAudio_ActivateCategoryDucking(unsigned int);
-void TerminalMenuUtils_PlayHolotapeMovie(unsigned __int64);
-
-Object* TerminalHolotapeMenu_ctor(Object* apThis)
-{
-	HolotapeMenu_ctor();
-	apThis->pVtable = DAT_142d21db8;
-	apThis->pVtable10 = DAT_142d21e78;
-	apThis->pVtablee0 = DAT_142d21ec8;
-	unsigned __int64 r1 = InterfaceStrings_QTerminalMenu();
-	unsigned __int64 v0 = r1;
-	BSFixedString_op_assign(&apThis->k48, v0);
-	TESAudio_ActivateCategoryDucking(0);
-	TerminalMenuUtils_PlayHolotapeMovie(apThis->u40);
-	return apThis;
-}
-}   // namespace f4m_140b84340
-
-// @f4 0x140b84450
-// PipboyHolotapeMenu::~PipboyHolotapeMenu   holotapemenu.cpp:548
-namespace f4m_140b84460 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0xc8];
-	void** pVtablee0;
-};
-
-extern void* DAT_142d21c88[];
-extern void* DAT_142d21d48[];
-extern void* DAT_142d21d98[];
-unsigned __int64 TESAudio_DisableCategoryDucking(unsigned int);
-unsigned __int64 HUDMode_QHolotape();
-void SendHUDMessage_PopHudMode(unsigned __int64);
-void HolotapeMenu_dtor(Object*);
-
-void PipboyHolotapeMenu_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d21c88;
-	apThis->pVtable10 = DAT_142d21d48;
-	apThis->pVtablee0 = DAT_142d21d98;
-	unsigned __int64 r0 = TESAudio_DisableCategoryDucking(0);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = HUDMode_QHolotape();
-	SendHUDMessage_PopHudMode(r1);
-	HolotapeMenu_dtor(apThis);
-}
-}   // namespace f4m_140b84460
-
-// @f4 0x140b844a0
-// TerminalHolotapeMenu::~TerminalHolotapeMenu   holotapemenu.cpp:581
-namespace f4m_140b844b0 {
-void HolotapeMenu_dtor(char*);
-void TESAudio_DisableCategoryDucking(uint32_t);
-extern char DAT_142d21db8[];
-extern char DAT_142d21e78[];
-extern char DAT_142d21ec8[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void TerminalHolotapeMenu_dtor(char* arg0)
-{
-    *reinterpret_cast<char**>(arg0) = DAT_142d21db8;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = DAT_142d21e78;
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = DAT_142d21ec8;
-    TESAudio_DisableCategoryDucking(0);
-    HolotapeMenu_dtor(arg0);
-}
-}   // namespace f4m_140b844b0
-
-// @f4 0x140b84550
-// HolotapeDataManager::`scalar deleting destructor'
-namespace f4m_140b84560 {
-extern "C" void BSTArray_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* DAT_142d21970;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-extern "C" void* DAT_145a67e60;
-
-struct HolotapeDataManager_140b84560 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-extern "C" HolotapeDataManager_140b84560* HolotapeDataManager_scalar_deleting_destructor(HolotapeDataManager_140b84560* self, int flags)
-{
-    self->vtable = &DAT_142d21970;
-    BSTArray_dtor(&self->unk10);
-    DAT_145a67e60 = nullptr;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140b84560
-
 // @f4 0x140b845c0
 // HolotapeMenu::`scalar deleting destructor'
 namespace f4m_140b845d0 {
@@ -1716,225 +1347,6 @@ void *ObjectStub::HolotapeMenu_scalar_deleting_destructor(unsigned int flag)
     return this;
 }
 }   // namespace f4m_140b845d0
-
-// @f4 0x140b84670
-// PipboyHolotapeMenu::`scalar deleting destructor'
-namespace f4m_140b84680 {
-struct Object;
-class Type_146577eb0;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0xc8];
-	void** pVtablee0;
-};
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
-};
-
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-extern void* DAT_142d21c88[];
-extern void* DAT_142d21d48[];
-extern void* DAT_142d21d98[];
-unsigned __int64 TESAudio_DisableCategoryDucking(unsigned int);
-unsigned __int64 HUDMode_QHolotape();
-void SendHUDMessage_PopHudMode(unsigned __int64);
-void HolotapeMenu_dtor(Object*);
-
-Object* PipboyHolotapeMenu_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->pVtable = DAT_142d21c88;
-	apThis->pVtable10 = DAT_142d21d48;
-	apThis->pVtablee0 = DAT_142d21d98;
-	unsigned __int64 r0 = TESAudio_DisableCategoryDucking(0);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = HUDMode_QHolotape();
-	SendHUDMessage_PopHudMode(r1);
-	HolotapeMenu_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
-	}
-	return apThis;
-}
-}   // namespace f4m_140b84680
-
-// @f4 0x140b846f0
-// TerminalHolotapeMenu::`scalar deleting destructor'
-namespace f4m_140b84700 {
-struct Object;
-class Type_146577eb0;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	void** pVtable10;
-	char pad18[0xc8];
-	void** pVtablee0;
-};
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
-};
-
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-extern void* DAT_142d21db8[];
-extern void* DAT_142d21e78[];
-extern void* DAT_142d21ec8[];
-void TESAudio_DisableCategoryDucking(unsigned int);
-void HolotapeMenu_dtor(Object*);
-
-Object* TerminalHolotapeMenu_scalar_deleting_destructor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->pVtable = DAT_142d21db8;
-	apThis->pVtable10 = DAT_142d21e78;
-	apThis->pVtablee0 = DAT_142d21ec8;
-	TESAudio_DisableCategoryDucking(0);
-	HolotapeMenu_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
-	}
-	return apThis;
-}
-}   // namespace f4m_140b84700
-
-// @f4 0x140b848d0
-// TMenuFactory<PipboyHolotapeMenu,&g_pPipboyHolotapeMenuNameA>::CreateMenu   tmenufactory.h:49
-namespace f4m_140b848e0 {
-struct Object;
-struct ObjectDefinition;
-struct Allocator;
-
-struct AllocatorDispatch
-{
-    void (*otherOperations[10])();
-    Object* (*allocate)(Allocator* allocator, size_t bytes, uint32_t alignment);
-};
-
-struct Allocator
-{
-    const AllocatorDispatch* dispatch;
-};
-
-extern __declspec(thread) int32_t etMemContextS;
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-
-Object* PipboyHolotapeMenu_ctor(Object* object, const ObjectDefinition* definition);
-
-struct AllocationContextScope
-{
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-
-    void Leave() { etMemContextS = previous; }
-};
-
-Object* TMenuFactory_CreateMenu(const ObjectDefinition* definition)
-{
-    AllocationContextScope scope;
-    scope.Enter(0x42);
-
-    Allocator* allocator = Scaleform_Memory_pGlobalHeap;
-    Object* object = allocator->dispatch->allocate(allocator, 0x110, 0);
-    if (object)
-    {
-        Object* initialized = PipboyHolotapeMenu_ctor(object, definition);
-        scope.Leave();
-        return initialized;
-    }
-
-    scope.Leave();
-    return 0;
-}
-}   // namespace f4m_140b848e0
-
-// @f4 0x140b84a60
-// PipboyHolotapeMenu::ProcessCancel   holotapemenu.cpp:555
-namespace f4m_140b84a70 {
-extern "C" void* InterfaceStrings_QPipboyMenu();
-extern "C" void BSUIMessageData_SendUIBoolMessage(void* self, int mode, uint8_t flag);
-extern "C" void* InterfaceStrings_QPipboyHolotapeMenu();
-extern "C" void UIMessageQueue_AddMessage(void* self, void* arg, int mode);
-extern "C" void* DAT_1458d0ac8;
-
-struct FUN_140b84a70_Struct {
-    uint8_t unk00[0x108];
-    uint8_t unk108;
-};
-
-extern "C" void PipboyHolotapeMenu_ProcessCancel(FUN_140b84a70_Struct* self)
-{
-    if (self->unk108 == 0) {
-        void* obj = InterfaceStrings_QPipboyMenu();
-        BSUIMessageData_SendUIBoolMessage(obj, 1, 1);
-    }
-    void* global = DAT_1458d0ac8;
-    void* result = InterfaceStrings_QPipboyHolotapeMenu();
-    UIMessageQueue_AddMessage(global, result, 3);
-}
-}   // namespace f4m_140b84a70
-
-// @f4 0x140b84ab0
-// TerminalHolotapeMenu::ProcessCancel   holotapemenu.cpp:587
-namespace f4m_140b84ac0 {
-char* InterfaceStrings_QTerminalHolotapeMenu();
-void UIMessageQueue_AddMessage(char*, char*, uint32_t);
-void UIUtils_PlayMenuSound(const char*);
-void TerminalMenuUtils_StopHolotapeMovie(char*);
-extern char* DAT_1458d0ac8;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TerminalHolotapeMenu_ProcessCancel(char* arg0)
-{
-    char* value1 = DAT_1458d0ac8;
-    char* result2 = InterfaceStrings_QTerminalHolotapeMenu();
-    UIMessageQueue_AddMessage(value1, result2, 3);
-    UIUtils_PlayMenuSound("UITerminalHolotapeProgramQuit");
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x40));
-    TerminalMenuUtils_StopHolotapeMovie(value5);
-}
-}   // namespace f4m_140b84ac0
 
 // @f4 0x142a86c00
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -1986,42 +1398,6 @@ void InitIdentityMatrix_142a86c50()
 }
 }   // namespace f4m_142a86c50
 
-// @f4 0x142a86cb0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142a86cc0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a86cc0
-
-// @f4 0x142a86cc0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a86cd0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a86cd0
-
-// @f4 0x142a86cd0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a86ce0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_5();
-
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a86ce0
-
 // @f4 0x142a86ce0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a86cf0 {
@@ -2068,55 +1444,6 @@ int init_strHolotapePath()
 }
 }   // namespace f4m_142a86d30
 
-// @f4 0x142a86d90
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a86da0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a86da0
-
-// @f4 0x142a86db0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a86dc0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a86dc0
-
-// @f4 0x142a86dd0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a86de0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a86de0
-
-// @f4 0x142a86df0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a86e00 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a86e00
-
 // @f4 0x142a86e10
 // `dynamic initializer for 'g_PipboyHolotapeMenuFactory''   holotapemenu.cpp:613
 namespace f4m_142a86e20 {
@@ -2157,40 +1484,6 @@ void init_g_TerminalHolotapeMenuFactory()
 }
 }   // namespace f4m_142a86e60
 
-// @f4 0x142a86e90
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a86ea0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a67e54;
-extern float DAT_145a67e58;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a67e54 = fBS2HkScaleSC_f;
-    DAT_145a67e58 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a86ea0
-
-// @f4 0x142a86ec0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a86ed0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a67e44;
-extern float DAT_145a67e48;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a67e44 = fHk2BSScaleSC;
-    DAT_145a67e48 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a86ed0
-
 // @f4 0x142bce520
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bce530 {
@@ -2220,36 +1513,6 @@ void DestroyNiPtrArray_142bce530() {
     }
 }
 }   // namespace f4m_142bce530
-
-// @f4 0x142bce5a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142bce5b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bce5b0
-
-// @f4 0x142bce5b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bce5c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bce5c0
-
-// @f4 0x142bce5c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bce5d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bce5d0
 
 // @f4 0x142bce5d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

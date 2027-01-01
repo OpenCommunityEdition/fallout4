@@ -98,17 +98,3 @@ Object* hclStaticShadowBuffer_ctor(Object* apThis, Arg1* apArg1)
 	return apThis;
 }
 }   // namespace f4m_141fae280
-
-// @f4 0x141fae330
-// hclStaticShadowBuffer::~hclStaticShadowBuffer   hclstaticshadowbuffer.cpp:47
-namespace f4m_141fae340 {
-struct DispatchObject141fae340 { const void* dispatch; };
-extern const char DAT_142eaa888[];
-void hclBuffer_dtor(DispatchObject141fae340* self);
-
-void hclStaticShadowBuffer_dtor(DispatchObject141fae340* self)
-{
-    self->dispatch = DAT_142eaa888;
-    hclBuffer_dtor(self);
-}
-}   // namespace f4m_141fae340

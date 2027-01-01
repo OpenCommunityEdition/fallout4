@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingStreamWrite;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
@@ -11,6 +12,7 @@ class __declspec(dllexport) BSPathingStreamWrite;
 #include "bspathfinding/movementagentactorstate.h"
 #include "bspathfinding/movementagentpathfollowerstandard.h"
 #include "bspathfinding/movementcontrollerdescription.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/movement/movementcontrollernpcsetdescriptions.h"
 #include "game/ai/movement/movementhandleragentsprintactiontrigger.h"

@@ -1,4 +1,8 @@
+#include "bsmain/bsspring.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/bgscamerashot.h"
 #include "shared/tesforms/gameplay/bgscamerashot.local.h"
 
 SettingT<GameSettingCollection> bCameraShotAllowDeadzone("bCameraShotAllowDeadzone", true);
@@ -13,4 +17,48 @@ void BGSCameraShotContext::ResetPath() {
     bSynchronizedAnimActive = false;
     fCameraPosPitch = 0.0f;
     fCameraPosYaw = 0.0f;
+}
+
+void BGSCameraShot::ClearData() {
+    Conditions.ClearAllConditionItems();
+}
+
+const NiPoint3 &BGSCameraShot::QCurrentCameraPos() {
+    return rContext.CurrentCameraPos;
+}
+
+float BGSCameraShot::QCurrentLocationSpring() {
+    return rContext.LocationSpring.fSpringConstant;
+}
+
+float BGSCameraShot::QCurrentLocationPitchSpring() {
+    return rContext.LocationPitchSpring.Position;
+}
+
+float BGSCameraShot::QCurrentTargetSpring() {
+    return rContext.TargetSpring.fSpringConstant;
+}
+
+const NiPoint3 &BGSCameraShot::QLocationRadiusAdjustment() {
+    return rContext.LocationRadiusSpring.Position;
+}
+
+const NiPoint3 &BGSCameraShot::QRotationOffset() {
+    return rContext.RotationOffsetSpring.Position;
+}
+
+void BGSCameraShot::SetEnableFOVChange(bool abEnable) {
+    rContext.bEnableFOVChange = abEnable;
+}
+
+NiAVObject *BGSCameraShot::GetLocationNode() const {
+    return rContext.spLocationNode;
+}
+
+NiAVObject *BGSCameraShot::GetTargetNode() const {
+    return rContext.spTargetNode;
+}
+
+NiAVObject *BGSCameraShot::GetImagespaceTarget() const {
+    return rContext.spImagespaceTarget;
 }

@@ -5,6 +5,7 @@ class __declspec(dllexport) NiLookAtInterpolator;
 #include "gamebryo/corelibs/nianimation/nilookatinterpolator.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiLookAtInterpolator>>(NiBinaryStream &, NiTFlags<unsigned short, NiLookAtInterpolator> *, unsigned int);

@@ -921,26 +921,3 @@ void ArrayStaticBuffPOD_142397950::PushBack(const Elem_142397950& val) {
     Data[Size++] = val;
 }
 }   // namespace f4m_142397950
-
-// @f4 0x142397ab0
-// Scaleform::Render::Math2D::QuadCurvePath::QuadTo   render_hittest.cpp:330
-namespace f4m_142397ac0 {
-uint64_t Scaleform_ArrayStaticBuffPOD_PushBack(float, uint64_t);
-
-uint64_t Math2D_QuadCurvePath_QuadTo(uint64_t arg1, float arg2, float arg3, float arg4, float arg5)
-{
-    struct LocalHelperState1 {
-        float value1;
-        float value2;
-        float value3;
-        float value4;
-    };
-    LocalHelperState1 localState1;
-    localState1.value1 = arg2;
-    localState1.value2 = arg3;
-    localState1.value3 = arg4;
-    localState1.value4 = arg5;
-    const uint64_t callResult1 = Scaleform_ArrayStaticBuffPOD_PushBack(arg5, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
-}
-}   // namespace f4m_142397ac0

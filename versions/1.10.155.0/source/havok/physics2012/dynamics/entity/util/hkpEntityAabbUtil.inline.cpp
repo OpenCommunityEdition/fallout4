@@ -2,7 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include <xmmintrin.h>
+#include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #endif
 
 #ifdef BETAVERSION

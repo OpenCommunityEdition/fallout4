@@ -6,11 +6,9 @@
 "?hkSignal_destroy@f4m_141994790@@YAXPEAX@Z": "?destroy@hkSignal@@QEAAXXZ",
 "?hkSignal_destroy@f4m_1419947f0@@YAXPEAX@Z": "?destroy@hkSignal@@QEAAXXZ",
 "?hknpShapeSignalsClass_Members@f4m_142ae3c90@@3PAEA": "hknpShapeSignalsClass_Members",
-"?hknpShapeSignalsClass_f@f4m_141994780@@3PAEA": "?hknpShapeSignalsClass@@3VhkClass@@B",
 "?hknpShapeSignalsClass_f@f4m_142ae3c90@@3PAEA": "?hknpShapeSignalsClass@@3VhkClass@@B",
 "?hknpShapeSignalsEnums@f4m_142ae3c90@@3PAEA": "hknpShapeSignalsEnums",
 "?hknpShapeSignals_scalar_deleting_destructor@f4m_1419947f0@@YAPEAXPEAXI@Z": "??_GhknpShapeSignals@@QEAAPEAXI@Z",
-"?hknpShapeSignals_staticClass@f4m_141994780@@YAPEAXXZ": "?staticClass@hknpShapeSignals@@SAAEBVhkClass@@XZ",
 "?init_hknpShapeSignalsClass@f4m_142ae3c90@@YAXXZ": "`dynamic initializer for 'hknpShapeSignalsClass''"
 }
 }

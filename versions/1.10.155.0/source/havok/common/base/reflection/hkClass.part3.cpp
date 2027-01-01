@@ -3,58 +3,6 @@
 #include <cstddef>
 #include <emmintrin.h>
 
-// @f4 0x1414ff340
-// hkClass::hkClass   hkclass.cpp:47
-namespace f4m_1414ff350 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned __int64 u18;
-	unsigned int u20;
-	char pad24[0x4];
-	unsigned __int64 u28;
-	unsigned int u30;
-	char pad34[0x4];
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned int u48;
-	unsigned int u4c;
-};
-
-
-
-Object* hkClass_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, void*, unsigned int auiArg5, unsigned __int64 auiArg6, unsigned int auiArg7, unsigned __int64 auiArg8, unsigned int auiArg9, unsigned __int64 auiArg10, unsigned __int64 auiArg11, unsigned int auiArg12, unsigned int auiArg13)
-{
-	apThis->u0 = auiArg1;
-	apThis->u8 = auiArg2;
-	apThis->u14 = (unsigned int)auiArg5;
-	apThis->u10 = (unsigned int)auiArg3;
-	apThis->u18 = auiArg6;
-	apThis->u20 = (unsigned int)auiArg7;
-	apThis->u28 = auiArg8;
-	apThis->u30 = (unsigned int)auiArg9;
-	apThis->u38 = auiArg10;
-	apThis->u40 = auiArg11;
-	apThis->u48 = (unsigned int)auiArg12;
-	apThis->u4c = (unsigned int)auiArg13;
-	return apThis;
-}
-}   // namespace f4m_1414ff350
-
-// @f4 0x1414ff3a0
-// hkClass::getName   hkclass.cpp:63
-namespace f4m_1414ff3b0 {
-__int64 hkClass_getName(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1414ff3b0
-
 // @f4 0x1414ff3b0
 // hkClass::equals   hkclass.cpp:71
 namespace f4m_1414ff3c0 {
@@ -76,53 +24,6 @@ bool hkClass::hkClass_equals(const hkClass* other) const
         hkString_strCmp(hkClass_getName(this), hkClass_getName(other)) == 0) ? 1 : 0;
 }
 }   // namespace f4m_1414ff3c0
-
-// @f4 0x1414ff410
-// hkClass::getParent   hkclass.cpp:82
-namespace f4m_1414ff420 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* hkClass_getParent(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1414ff420
-
-// @f4 0x1414ff420
-// hkClass::getParent   hkclass.cpp:87
-namespace f4m_1414ff430 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* hkClass_getParent_2(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1414ff430
-
-// @f4 0x1414ff430
-// hkClass::getInheritanceDepth   hkclass.cpp:92
-namespace f4m_1414ff440 {
-struct Node_1414ff440
-{
-    void* pad00;
-    Node_1414ff440* next;   // 0x08
-};
-
-int hkClass_getInheritanceDepth(Node_1414ff440* node)
-{
-    int count = 0;
-    while (node)
-    {
-        node = node->next;
-        ++count;
-    }
-    return count;
-}
-}   // namespace f4m_1414ff440
 
 // @f4 0x1414ff460
 // hkClass::isSuperClass   hkclass.cpp:104
@@ -172,34 +73,6 @@ int hkClass_getNumInterfaces(const Node_1414ff500* node)
     return total;
 }
 }   // namespace f4m_1414ff500
-
-// @f4 0x1414ff520
-// hkClass::getDeclaredInterface   hkclass.cpp:139
-namespace f4m_1414ff530 {
-// src: reasoned; a stub that reports no value.
-int hkClass_getDeclaredInterface()
-{
-    return 0;
-}
-}   // namespace f4m_1414ff530
-
-// @f4 0x1414ff530
-// hkClass::getNumDeclaredInterfaces   hkclass.cpp:144
-namespace f4m_1414ff540 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-};
-int hkClass_getNumDeclaredInterfaces(const UnknownRecord* record)
-{
-    return record->unk14;
-}
-}   // namespace f4m_1414ff540
 
 // @f4 0x1414ff540
 // hkClass::getEnum   hkclass.cpp:154
@@ -254,29 +127,6 @@ const hkClassEnum& hkClass::getEnum(int enumIndex) const {
 }
 }   // namespace f4m_1414ff550
 
-// @f4 0x1414ff5b0
-// hkClass::getEnumByName   hkclass.cpp:173
-namespace f4m_1414ff5c0 {
-extern "C" int hkClass_getNumEnums(void* self);
-extern "C" void* hkClass_getEnum(void* self, int index);
-extern "C" int hkString_strCmp(void* a, void* b);
-
-extern "C" void* hkClass_getEnumByName(void* self, void* key)
-{
-    int index = 0;
-    if (hkClass_getNumEnums(self) > 0) {
-        do {
-            void* elem = hkClass_getEnum(self, index);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
-                return elem;
-            }
-            ++index;
-        } while (index < hkClass_getNumEnums(self));
-    }
-    return nullptr;
-}
-}   // namespace f4m_1414ff5c0
-
 // @f4 0x1414ff630
 // hkClass::getNumEnums   hkclass.cpp:149
 namespace f4m_1414ff640 {
@@ -300,73 +150,6 @@ int hkClass_getNumEnums(const Node_1414ff640* node)
     return total;
 }
 }   // namespace f4m_1414ff640
-
-// @f4 0x1414ff660
-// hkClass::getDeclaredEnum   hkclass.cpp:199
-namespace f4m_1414ff670 {
-// src: reasoned; a 40-byte element
-struct Element_1414ff670 {
-    void* unk[5];
-};
-
-// src: reasoned layout: an element array pointer at +0x18
-struct Table_1414ff670 {
-    void* unk00;                  // 00
-    void* unk08;                  // 08
-    void* unk10;                  // 10
-    Element_1414ff670* elements;  // 18
-};
-
-// src: reasoned; address of element i. Name unknown.
-Element_1414ff670* hkClass_getDeclaredEnum(const Table_1414ff670* table, int i)
-{
-    return &table->elements[i];
-}
-}   // namespace f4m_1414ff670
-
-// @f4 0x1414ff680
-// hkClass::getDeclaredEnumByName   hkclass.cpp:186
-namespace f4m_1414ff690 {
-extern "C" int hkClass_getNumDeclaredEnums(void* self);
-extern "C" void* hkClass_getDeclaredEnum(void* self, int index);
-extern "C" int hkString_strCmp(void* a, void* b);
-
-extern "C" void* hkClass_getDeclaredEnumByName(void* self, void* key)
-{
-    int index = 0;
-    if (hkClass_getNumDeclaredEnums(self) > 0) {
-        do {
-            void* elem = hkClass_getDeclaredEnum(self, index);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
-                return elem;
-            }
-            ++index;
-        } while (index < hkClass_getNumDeclaredEnums(self));
-    }
-    return nullptr;
-}
-}   // namespace f4m_1414ff690
-
-// @f4 0x1414ff700
-// hkClass::getNumDeclaredEnums   hkclass.cpp:205
-namespace f4m_1414ff710 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-};
-int hkClass_getNumDeclaredEnums(const UnknownRecord* record)
-{
-    return record->unk20;
-}
-}   // namespace f4m_1414ff710
 
 // @f4 0x1414ff710
 // hkClass::getMember   hkclass.cpp:215
@@ -411,85 +194,6 @@ void hkClass_getMember_2(void)
 }
 }   // namespace f4m_1414ff790
 
-// @f4 0x1414ff790
-// hkClass::getMemberByName   hkclass.cpp:264
-namespace f4m_1414ff7a0 {
-extern "C" int hkClass_getNumMembers(void* self);
-extern "C" void* hkClass_getMember(void* self, int index);
-extern "C" int hkString_strCmp(void* a, void* b);
-
-extern "C" void* hkClass_getMemberByName(void* self, void* key)
-{
-    int index = 0;
-    if (hkClass_getNumMembers(self) > 0) {
-        do {
-            void* elem = hkClass_getMember(self, index);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
-                return elem;
-            }
-            ++index;
-        } while (index < hkClass_getNumMembers(self));
-    }
-    return nullptr;
-}
-}   // namespace f4m_1414ff7a0
-
-// @f4 0x1414ff810
-// hkClass::getMemberIndexByName   hkclass.cpp:277
-namespace f4m_1414ff820 {
-// Stand-in for the owning list and one of its 40-byte string entries. The entry's
-// name pointer is the only field this lookup reads.
-struct NameList;
-struct NameListEntry {
-    const char* name;
-};
-
-extern "C" int hkClass_getNumMembers(NameList* list);
-extern "C" NameListEntry* hkClass_getMember(NameList* list, int index);
-extern "C" int hkString_strCmp(const char* a, const char* b);
-
-// Returns the first index whose entry name equals `name`, or -1 when none matches.
-int hkClass_getMemberIndexByName(NameList* list, const char* name)
-{
-    int index = 0;
-    int count = hkClass_getNumMembers(list);
-    if (count > 0) {
-        do {
-            NameListEntry* entry = hkClass_getMember(list, index);
-            if (hkString_strCmp(entry->name, name) == 0)
-                return index;
-            ++index;
-            count = hkClass_getNumMembers(list);
-        } while (index < count);
-    }
-    return -1;
-}
-}   // namespace f4m_1414ff820
-
-// @f4 0x1414ff890
-// hkClass::getMemberIndexByNameCaseInsensitive   hkclass.cpp:291
-namespace f4m_1414ff8a0 {
-extern "C" int hkClass_getNumMembers(void* self);
-extern "C" void* hkClass_getMember(void* self, uint32_t index);
-extern "C" int hkString_strCasecmp(void* a, void* b);
-
-extern "C" int hkClass_getMemberIndexByNameCaseInsensitive(void* self, void* key)
-{
-    int32_t i = 0;
-    int32_t count = hkClass_getNumMembers(self);
-    if (count > 0) {
-        do {
-            void* elem = hkClass_getMember(self, (uint32_t)i);
-            if (hkString_strCasecmp(*(void**)elem, key) == 0) {
-                return i;
-            }
-            ++i;
-        } while (i < hkClass_getNumMembers(self));
-    }
-    return -1;
-}
-}   // namespace f4m_1414ff8a0
-
 // @f4 0x1414ff910
 // hkClass::getNumMembers   hkclass.cpp:210
 namespace f4m_1414ff920 {
@@ -516,136 +220,6 @@ int hkClass_getNumMembers(const Node_1414ff920* node)
 }
 }   // namespace f4m_1414ff920
 
-// @f4 0x1414ff940
-// hkClass::getDeclaredMember   hkclass.cpp:245
-namespace f4m_1414ff950 {
-// src: reasoned; a 40-byte element
-struct Element_1414ff950 {
-    void* unk[5];
-};
-
-// src: reasoned layout: an element array pointer at +0x28
-struct Table_1414ff950 {
-    void* unk00;                  // 00
-    void* unk08;                  // 08
-    void* unk10;                  // 10
-    void* unk18;                  // 18
-    void* unk20;                  // 20
-    Element_1414ff950* elements;  // 28
-};
-
-// src: reasoned; address of element i. Name unknown.
-Element_1414ff950* hkClass_getDeclaredMember(const Table_1414ff950* table, int i)
-{
-    return &table->elements[i];
-}
-}   // namespace f4m_1414ff950
-
-// @f4 0x1414ff960
-// hkClass::getDeclaredMemberByName   hkclass.cpp:251
-namespace f4m_1414ff970 {
-extern "C" int hkClass_getNumDeclaredMembers(void* self);
-extern "C" void* hkClass_getDeclaredMember(void* self, int index);
-extern "C" int hkString_strCmp(void* a, void* b);
-
-extern "C" void* hkClass_getDeclaredMemberByName(void* self, void* key)
-{
-    int index = 0;
-    if (hkClass_getNumDeclaredMembers(self) > 0) {
-        do {
-            void* elem = hkClass_getDeclaredMember(self, index);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
-                return elem;
-            }
-            ++index;
-        } while (index < hkClass_getNumDeclaredMembers(self));
-    }
-    return nullptr;
-}
-}   // namespace f4m_1414ff970
-
-// @f4 0x1414ff9e0
-// hkClass::getDeclaredMemberIndexByName   hkclass.cpp:304
-namespace f4m_1414ff9f0 {
-extern "C" int hkClass_getNumDeclaredMembers(void* self);
-extern "C" void* hkClass_getDeclaredMember(void* self, uint32_t index);
-extern "C" int hkString_strCmp(void* a, void* b);
-
-extern "C" int hkClass_getDeclaredMemberIndexByName(void* self, void* key)
-{
-    int32_t i = 0;
-    int32_t count = hkClass_getNumDeclaredMembers(self);
-    if (count > 0) {
-        do {
-            void* elem = hkClass_getDeclaredMember(self, (uint32_t)i);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
-                return i;
-            }
-            ++i;
-        } while (i < hkClass_getNumDeclaredMembers(self));
-    }
-    return -1;
-}
-}   // namespace f4m_1414ff9f0
-
-// @f4 0x1414ffa60
-// hkClass::getNumDeclaredMembers   hkclass.cpp:240
-namespace f4m_1414ffa70 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-};
-int hkClass_getNumDeclaredMembers(const UnknownRecord* record)
-{
-    return record->unk30;
-}
-}   // namespace f4m_1414ffa70
-
-// @f4 0x1414ffa70
-// hkClass::getObjectSize   hkclass.cpp:317
-namespace f4m_1414ffa80 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-};
-int hkClass_getObjectSize(const UnknownRecord* record)
-{
-    return record->unk10;
-}
-}   // namespace f4m_1414ffa80
-
-// @f4 0x1414ffa80
-// hkClass::setObjectSize   hkclass.cpp:322
-namespace f4m_1414ffa90 {
-struct Object_1414ffa90
-{
-    uint8_t unk00[0x10];
-    uint32_t value; // 0x10
-};
-
-// Sets the 32-bit field at offset 0x10.
-void hkClass_setObjectSize(Object_1414ffa90* object, uint32_t value)
-{
-    object->value = value;
-}
-}   // namespace f4m_1414ffa90
-
 // @f4 0x1414ffa90
 // hkClass::hasVtable   hkclass.cpp:327
 namespace f4m_1414ffaa0 {
@@ -671,27 +245,6 @@ extern "C" uint8_t* hkClass_hasVtable(Node_1414ffaa0* self, uint8_t* out)
     return out;
 }
 }   // namespace f4m_1414ffaa0
-
-// @f4 0x1414ffae0
-// hkClass::hasDefault   hkclass.cpp:393
-namespace f4m_1414ffaf0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-Object* hkClass_retrieveMember(void*, void*, int, void*, void*);
-
-unsigned int hkClass_hasDefault(void* apThis, int memberIndex)
-{
-    __int64 tmp;
-    unsigned char tmp2[12];
-    int tmp3;
-    return ((hkClass_retrieveMember(apThis, &tmp3, memberIndex, tmp2, &tmp))->m0 == 0);
-}
-}   // namespace f4m_1414ffaf0
 
 // @f4 0x1414ffb20
 // hkClass::hasDeclaredDefault   hkclass.cpp:400
@@ -1100,103 +653,6 @@ extern "C" uint32_t hkClass_getSignature(Cls_1414fff60* self, uint32_t flags)
 }
 }   // namespace f4m_1414fff60
 
-// @f4 0x1414fffd0
-// hkClass::getDescribedVersion   hkclass.cpp:354
-namespace f4m_1414fffe0 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-};
-int hkClass_getDescribedVersion(const UnknownRecord* record)
-{
-    return record->unk4c;
-}
-}   // namespace f4m_1414fffe0
-
-// @f4 0x141500270
-// hkClass::getAttribute   hkclass.cpp:605
-namespace f4m_141500280 {
-struct Part;
-int hkCustomAttributes_getAttribute(Part* part);
-
-// An object with an optional part at +0x40.  src: reasoned name
-struct Owner {
-    char unknown000[0x40];
-    Part* part;
-
-    int hkClass_getAttribute();
-};
-
-// Hands the part on when there is one.
-int Owner::hkClass_getAttribute()
-{
-    if (part)
-        return hkCustomAttributes_getAttribute(part);
-    return 0;
-}
-}   // namespace f4m_141500280
-
-// @f4 0x141500290
-// hkClass::getFlags   hkclass.cpp:610
-namespace f4m_1415002a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint8_t unk48;
-};
-
-void* hkClass_getFlags(UnkObject* self) {
-    return &self->unk48;
-}
-}   // namespace f4m_1415002a0
-
-// @f4 0x1415002a0
-// hkClass::getFlags   hkclass.cpp:615
-namespace f4m_1415002b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint8_t unk48;
-};
-
-void* hkClass_getFlags_2(UnkObject* self) {
-    return &self->unk48;
-}
-}   // namespace f4m_1415002b0
-
 // @f4 0x1415002b0
 // hkClass::retrieveMember   hkclass.cpp:365
 #pragma push_macro("HK_CLASS_ZERO_DEFAULT")
@@ -1490,28 +946,6 @@ int hkCrcStreamWriter<T, poly>::write(const void* ptr, int nbytes)
 
 template class hkCrcStreamWriter<hkUint32, 0xedb88320>;
 }   // namespace f4m_141500670
-
-// @f4 0x141500670
-// hkTypedUnion::setEnum   hktypedunion.inl:161
-namespace f4m_141500680 {
-// src: reasoned layout: a tagged value (kind 0x18 holds a 32-bit value)
-struct Tagged_141500680 {
-    unsigned int kind;   // 00
-    unsigned int unk04;  // 04
-    void* unk08;         // 08
-    int value;           // 10
-    unsigned int unk14;  // 14
-    void* extra;         // 18
-};
-
-// src: reasoned; sets kind 0x18 with a 32-bit value and the extra pointer. Name unknown.
-void hkTypedUnion_setEnum(Tagged_141500680* tagged, int value, void* extra)
-{
-    tagged->kind = 0x18;
-    tagged->value = value;
-    tagged->extra = extra;
-}
-}   // namespace f4m_141500680
 
 // @f4 0x141500680
 // hkTypedUnion::setObject   hktypedunion.inl:154

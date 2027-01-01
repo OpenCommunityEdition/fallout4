@@ -1,12 +1,8 @@
 {
 "2": {
 "?BSPointerAllocatorSingleThread_SDMShutdown@f4m_141bd8410@@YAXXZ": "?_SDMShutdown@BSPointerAllocatorSingleThread@@SAXXZ",
-"?BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc@f4m_141bd86b0@@YAHPEAUObject@1@0@Z": "?ExternalAlloc@?$ExternalAllocHelper@UBSPointerAllocatorPageAllocatorSingleThread@?A0xc4017b68@@@BSSmallBlockAllocatorUtil@@QEAAPEAXAEAUPool@2@@Z",
-"?BSSmallBlockAllocatorUtil_Pool_AddPageExternal@f4m_141bd86b0@@YAPEAXPEAX0@Z": "?AddPageExternal@Pool@BSSmallBlockAllocatorUtil@@QEAAXPEAUBlockPage@2@@Z",
-"?BSSmallBlockAllocatorUtil_Pool_AllocateFromPage@f4m_141bd86b0@@YAHPEAX0@Z": "?AllocateFromPage@Pool@BSSmallBlockAllocatorUtil@@QEAAPEAXPEAUBlockPage@2@@Z",
 "?ExternalDealloc@?$ExternalAllocHelper@UBSPointerAllocatorPageAllocatorSingleThread@?A0x@BSSmallBlockAllocatorUtil@f4m_141bd8720@@@BSSmallBlockAllocatorUtil@f4m_141bd8720@@QEAA_NPEAXAEAUPool@23@@Z": "?ExternalDealloc@?$ExternalAllocHelper@UBSPointerAllocatorPageAllocatorSingleThread@?A0xc4017b68@@@BSSmallBlockAllocatorUtil@@QEAA_NPEAXAEAUPool@2@@Z",
 "?NiFree@f4m_141bd8410@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
-"?NiMalloc@f4m_141bd86b0@@YAPEAUBuffer@1@I@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?init_sBSPointerAllocatorSingleThreadInstance@f4m_142af0240@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'sBSPointerAllocatorSingleThreadInstance''",
 "BSPointerAllocatorSingleThread_Allocate": "?Allocate@BSPointerAllocatorSingleThread@@QEAAPEAXXZ",
 "BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal": "?QBlockStartAddressExternal@BlockPage@BSSmallBlockAllocatorUtil@@QEAAPEADXZ",

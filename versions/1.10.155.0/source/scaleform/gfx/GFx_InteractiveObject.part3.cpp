@@ -137,64 +137,6 @@ void GFx_InteractiveObject_dtor(Object* apArg1)
 }
 }   // namespace f4m_142203e10
 
-// @f4 0x142203e50
-// Scaleform::Ptr<Scaleform::GFx::CharacterHandle>::operator=   sf_refcount.h:447
-namespace f4m_142203e60 {
-namespace Scaleform {
-class MemoryHeap {
-public:
-    virtual void VUnk000();
-    virtual void VUnk001();
-    virtual void VUnk002();
-    virtual void VUnk003();
-    virtual void VUnk004();
-    virtual void VUnk005();
-    virtual void VUnk006();
-    virtual void VUnk007();
-    virtual void VUnk008();
-    virtual void VUnk009();
-    virtual void VUnk010();
-    virtual void VUnk011();
-    virtual void Free(void* p);   // 60
-};
-}
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Scaleform::Memory::pGlobalHeap
-namespace Scaleform {
-template <class C>
-class Ptr {
-public:
-    const Ptr<C>& operator=(const Ptr<C>& src);
-    C* pObject;
-};
-namespace GFx {
-class CharacterHandle {
-public:
-    ~CharacterHandle();
-    void operator delete(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-    void AddRef() { ++RefCount; }
-    void Release() {
-        if (--RefCount <= 0)
-            delete this;
-    }
-    int RefCount;   // 00
-};
-}
-}
-
-using namespace Scaleform;
-
-// src: PC_PDB_2019 0x142203e60
-template <>
-const Ptr<GFx::CharacterHandle>& Ptr<GFx::CharacterHandle>::operator=(const Ptr<GFx::CharacterHandle>& src) {
-    if (src.pObject)
-        src.pObject->AddRef();
-    if (pObject)
-        pObject->Release();
-    pObject = src.pObject;
-    return *this;
-}
-}   // namespace f4m_142203e60
-
 // @f4 0x142203ec0
 // Scaleform::GFx::InteractiveObject::`scalar deleting destructor'
 namespace f4m_142203ed0 {
@@ -1906,34 +1848,6 @@ void GFx_InteractiveObject_RemoveFromPlayList(uint8_t* self)
     }
 }
 }   // namespace f4m_142204b80
-
-// @f4 0x142204c70
-// Scaleform::GFx::InteractiveObject::SetEnabledFlag   gfx_interactiveobject.h:132
-namespace f4m_142204c80 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform {
-namespace GFx {
-
-class InteractiveObject
-{
-public:
-    uint8_t unknown000[0xb8];
-    uint32_t unknown0b8;
-};
-
-}
-
-void GFx_InteractiveObject_SetEnabledFlag(GFx::InteractiveObject* object, bool enabled)
-{
-    if (enabled)
-        object->unknown0b8 |= 0x10;
-    else
-        object->unknown0b8 &= ~0x10u;
-}
-
-}
-}   // namespace f4m_142204c80
 
 // @f4 0x142204ca0
 // Scaleform::GFx::InteractiveObject::SetNextUnloaded   gfx_interactiveobject.cpp:72

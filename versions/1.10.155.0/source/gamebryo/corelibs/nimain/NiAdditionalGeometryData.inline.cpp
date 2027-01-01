@@ -5,6 +5,7 @@ class __declspec(dllexport) NiAdditionalGeometryData;
 #include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 template <class Function, Function pFunction>

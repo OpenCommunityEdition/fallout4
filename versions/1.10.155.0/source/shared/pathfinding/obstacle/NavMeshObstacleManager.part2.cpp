@@ -3871,66 +3871,6 @@ add:
 }
 }   // namespace f4m_14075de00
 
-// @f4 0x140761ed0
-// BSNavmeshReferenceObstacleArray::BSNavmeshReferenceObstacleArray   bsnavmeshobstacledata.h:145
-namespace f4m_140761ee0 {
-// src: PC_PDB_2019 0x140761ee0
-// Shared/Pathfinding/Obstacle/NavMeshObstacleManager.cpp
-
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase (not declared in BSTArray.h yet; see there)
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* pAllocator);
-void BSTArrayBase_ctor(BSTArrayBase* pBase);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // The real constructor runs both base constructors; they are called by placeholder (see BSTArray.h).
-    // __assume stands in for base-subobject construction, which never null-checks this.
-    BSTArray()
-    {
-        __assume(this != 0);
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor(this);
-    }
-};
-
-extern unsigned int NiRefObject_ms_uiObjects;  // NiRefObject::ms_uiObjects
-
-class NiRefObject
-{
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(reinterpret_cast<long*>(&NiRefObject_ms_uiObjects)); }
-    virtual ~NiRefObject();
-
-    unsigned int m_uiRefCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-class BSNavmeshObstacleData;
-
-class BSNavmeshReferenceObstacleArray : public NiRefObject
-{
-public:
-    BSNavmeshReferenceObstacleArray();
-    virtual ~BSNavmeshReferenceObstacleArray();
-
-    unsigned int SourceFormID;
-    float SourceScale;
-    BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> Obstacles;
-};
-
-BSNavmeshReferenceObstacleArray::BSNavmeshReferenceObstacleArray() : SourceFormID(0xFFFFFFFF), SourceScale(1.0f)
-{
-}
-}   // namespace f4m_140761ee0
-
 // @f4 0x140762700
 // BSNavmeshReferenceObstacleArray::~BSNavmeshReferenceObstacleArray   bsnavmeshobstacledata.h:148
 namespace f4m_140762710 {

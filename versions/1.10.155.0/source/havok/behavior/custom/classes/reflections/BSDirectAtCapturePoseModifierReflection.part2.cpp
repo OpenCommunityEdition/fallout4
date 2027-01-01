@@ -1,23 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1070
-// BSDirectAtCapturePoseModifier::staticClass   bsdirectatcaptureposemodifierreflection.cpp:106
-namespace f4m_141df1080 {
-extern char BSDirectAtCapturePoseModifierClass_f;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSDirectAtCapturePoseModifier_staticClass() const;
-};
-
-const void* BGSProcedureRangeExecState::BSDirectAtCapturePoseModifier_staticClass() const
-{
-    return &BSDirectAtCapturePoseModifierClass_f;
-}
-}   // namespace f4m_141df1080
-
 // @f4 0x141df1080
 // finishLoadedObjectBSDirectAtCapturePoseModifier   bsdirectatcaptureposemodifierreflection.cpp:113
 namespace f4m_141df1090 {

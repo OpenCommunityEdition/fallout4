@@ -5,13 +5,8 @@
 },
 "3": {
 "??$_solveBatches@U?$hclMxBatchReaderCpu@UBatch@hclStretchLinkConstraintSetMx@f4m_141f8d840@@@f4m_141f8d840@@@hclStretchLinkConstraintSetMx@f4m_141f8d840@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z": "??$_solveBatches@U?$hclMxBatchReaderCpu@UBatch@hclStretchLinkConstraintSetMx@@@@@hclStretchLinkConstraintSetMx@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z",
-"?DAT_142e8e3a8@f4m_141f8d7d0@@3PAPEAXA": "??_7hclStretchLinkConstraintSetMx@@6B@",
 "?_solveSingles@hclStretchLinkConstraintSetMx@f4m_141f8d840@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z": "?_solveSingles@hclStretchLinkConstraintSetMx@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z",
 "?apply@hclStretchLinkConstraintSetMx@f4m_141f8d840@@UEBAXPEAVhclSimClothInstance@2@PEBVhclClothInstance@2@HM_N@Z": "?apply@hclStretchLinkConstraintSetMx@@UEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM_N@Z",
-"?hclConstraintSet_ctor@f4m_141f8d7d0@@YAXPEAXH@Z": "??0hclConstraintSet@@QEAA@W4hclConstraintSetType@@@Z",
-"?hclStretchLinkConstraintSetMx_ctor@ConstraintSet_141f8d7d0@f4m_141f8d7d0@@QEAAPEAU12@XZ": "??0hclStretchLinkConstraintSetMx@@QEAA@XZ",
-"?hclStretchLinkConstraintSetMx_spuElfsSupported@f4m_141f8d830@@YAIPEBVhclStretchLinkConstraintSetMx@1@@Z": "?spuElfsSupported@hclStretchLinkConstraintSetMx@@UEBAIXZ",
-"?hclStretchLinkConstraintSetMx_spuSupported@f4m_141f8d820@@YAPEAEPEBXPEAE@Z": "?spuSupported@hclStretchLinkConstraintSetMx@@UEBA?AVhkBool@@PEBVhclSimClothInstance@@@Z",
 "DAT_142c630d0": "??_C@_02DNLMNFDE@Et?$AA@",
 "hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
 }

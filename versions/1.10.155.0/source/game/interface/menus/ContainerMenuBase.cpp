@@ -1,3 +1,4 @@
+#include <float.h>
 #include "bsmain/xinisetting.h"
 #include "game/interface/menus/containermenubase.h"
 
@@ -11,6 +12,9 @@ SettingT<INISettingCollection> sHUDGlassMesh_Shadow("sHUDGlassMesh_Shadow:Interf
 SettingT<INISettingCollection> fUIHUDGlass_TranslateX("fUIHUDGlass_TranslateX:Interface", 0.0f);
 SettingT<INISettingCollection> fUIHUDGlass_TranslateY("fUIHUDGlass_TranslateY:Interface", 350.0f);
 SettingT<INISettingCollection> fUIHUDGlass_TranslateZ("fUIHUDGlass_TranslateZ:Interface", 0.0f);
+
+DisableHeavyItemsFunc::DisableHeavyItemsFunc() : fPlayerCurrEncumbrance(0.0f), fPlayerMaxEncumbrance(FLT_MAX),
+                                             fContainerCurrEncumbrance(0.0f), fContainerMaxEncumbrance(FLT_MAX) {}
 
 ContainerMenuBase::ItemSorter::ItemSorter() : CurrentTab(0) {
     for (unsigned int i = 0; i < nsContainerMenuUtils::ContainerFilterTabCount_G; ++i)

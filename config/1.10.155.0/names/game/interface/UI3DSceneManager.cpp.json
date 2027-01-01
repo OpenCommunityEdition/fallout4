@@ -69,7 +69,6 @@
 "?MemoryManager_UpdateInitState@f4m_1412b7b80@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MenuLight_ClearLights@f4m_1412b7560@@YAXPEAUObject_1412b7560@1@@Z": "?ClearLights@MenuLight@@QEAAXXZ",
 "?MenuLight_DeleteChildren@f4m_1412b76a0@@YAXPEAE@Z": "?DeleteChildren@MenuLight@@QEAAXXZ",
-"?MenuLight_SetLast@f4m_1412b7720@@YAXPEAUOwner@1@PEAX@Z": "?SetLast@MenuLight@@QEAAXPEAV1@@Z",
 "?MenuLight_scalar_deleting_destructor@f4m_1412b7b80@@YAPEAUObject@1@PEAU21@I@Z": "??_GMenuLight@@QEAAPEAXI@Z",
 "?NiAVObject_Update@f4m_1412b6bc0@@YAXPEAE0@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
 "?NiAVObject_Update@f4m_1412b6d20@@YAXPEAUType2_18@1@PEAX@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",

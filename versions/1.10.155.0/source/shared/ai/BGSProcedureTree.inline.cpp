@@ -11,24 +11,44 @@ class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) BGSProcedureTreeSequenceExecState;
 class __declspec(dllexport) BGSProcedureTreeStackedExecState;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/aiprocess.h"
+#include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgsproceduretree.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/bgstypeditem.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/misc/lipsynchanimdb.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void AllocateSufficient<IProcedureTreeItem *, BSTArrayHeapAllocator>(BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator> &, unsigned int);
 template BGSProcedureTreeConditionalItem * BSBetaDyncast<BGSProcedureTreeConditionalItem *, IProcedureTreeItem *>(IProcedureTreeItem *);
@@ -60,6 +80,7 @@ template BGSProcedureTreeSimultaneousExecState::ChildInfo & BSTArray<BGSProcedur
 template BGSProcedureTreeSimultaneousExecState::ChildInfo const & BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template IProcedureTreeItem *& BSTArrayIterator<IProcedureTreeItem *>::operator*() const;
 template BSTArrayIterator<IProcedureTreeItem *> & BSTArrayIterator<IProcedureTreeItem *>::operator++();
+template struct Emit<bool (BGSProcedureTreeSimultaneousExecState::ChildInfo::EqualityFunctor::*)(const BGSProcedureTreeSimultaneousExecState::ChildInfo &, unsigned int) const, &BGSProcedureTreeSimultaneousExecState::ChildInfo::EqualityFunctor::operator()>;
 template unsigned int BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator>::Add(IProcedureTreeItem *&&);
 template void BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template IProcedureTreeItem * BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>::Create(BSFixedString const &);

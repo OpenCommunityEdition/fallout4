@@ -3,13 +3,15 @@
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) BSGrassShaderProperty;
 class __declspec(dllexport) NiIntegersExtraData;
+class __declspec(dllexport) BSCombinedTriShape;
 class __declspec(dllexport) BSShaderManager;
+class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BSLightingShaderMaterialDismemberment;
 class __declspec(dllexport) BSLightingShaderMaterialParallaxOcc;
+namespace BSDismember { class __declspec(dllexport) BSShaderDismembermentExtraData; }
 class __declspec(dllexport) BSLightingShaderMaterialLODLandscape;
 class __declspec(dllexport) BSLightingShaderMaterialLandscape;
 class __declspec(dllexport) BSFadeNode;
-class __declspec(dllexport) BSCombinedTriShape;
 class __declspec(dllexport) BSLeafAnimNode;
 class __declspec(dllexport) NiTexture;
 class __declspec(dllexport) BSLightingShaderMaterialFace;
@@ -22,7 +24,9 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bscombinedtrishape.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsleafanimnode.h"
 #include "bsshader/bsshaderdismembermentdata.h"
@@ -30,6 +34,7 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "bsshader/bsshadertechniqueidmap.h"
 #include "bsshader/shaders/bsgrassshaderproperty.h"
 #include "bsshader/shaders/bslightingshadermaterial.h"
+#include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/niintegersextradata.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 

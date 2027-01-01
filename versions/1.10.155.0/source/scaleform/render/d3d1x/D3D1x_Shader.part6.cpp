@@ -255,23 +255,6 @@ void D3D1x_SysVertexFormat_dtor(void* self) {
 }
 }   // namespace f4m_14233aca0
 
-// @f4 0x14233aeb0
-// Scaleform::Render::D3D1x::ShaderManager::`scalar deleting destructor'
-namespace f4m_14233aec0 {
-void D3D1x_ShaderManager_dtor(void* apArg1, int apArg2);
-void FreeDefaultAlignedAllocation(void* apArg1);
-
-void* D3D1x_ShaderManager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    D3D1x_ShaderManager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        FreeDefaultAlignedAllocation(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14233aec0
-
 // @f4 0x14233aee0
 // Scaleform::Render::D3D1x::SysVertexFormat::`scalar deleting destructor'
 namespace f4m_14233aef0 {

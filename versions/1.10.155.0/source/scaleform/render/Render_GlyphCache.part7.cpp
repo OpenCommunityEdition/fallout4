@@ -819,48 +819,6 @@ void Render_GlyphQueue_dtor(Object_142432a30* object)
 }
 }   // namespace f4m_142432a30
 
-// @f4 0x142432b40
-// Scaleform::Render::GlyphRaster::~GlyphRaster
-namespace f4m_142432b50 {
-class Type_146577eb0;
-struct Object;
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(unsigned __int64);
-};
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountNTSImplCore_dtor(Object*);
-
-void Render_GlyphRaster_dtor(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u10;
-	Scaleform_Memory_pGlobalHeap->V12(v0);
-	Scaleform_RefCountNTSImplCore_dtor(apThis);
-}
-}   // namespace f4m_142432b50
-
 // @f4 0x142432bd0
 // Scaleform::Render::GlyphTextureMapper::~GlyphTextureMapper
 namespace f4m_142432be0 {
@@ -994,27 +952,6 @@ void Render_VectorGlyphShape_dtor(Object* apThis)
 }
 }   // namespace f4m_142432c60
 
-// @f4 0x1424333c0
-// Scaleform::Render::CacheBase::`scalar deleting destructor'
-namespace f4m_1424333d0 {
-void op_delete(void *object);
-
-extern void *DAT_142f1ae90;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *Render_CacheBase_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142f1ae90;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_1424333d0
-
 // @f4 0x1424333f0
 // Scaleform::Render::GlyphCache::EvictNotifier::`scalar deleting destructor'
 namespace f4m_142433400 {
@@ -1062,49 +999,6 @@ void* Render_GlyphCache_scalar_deleting_destructor(void* apThis, unsigned int au
 	return apThis;
 }
 }   // namespace f4m_142433490
-
-// @f4 0x1424334f0
-// Scaleform::Render::GlyphEvictNotifier::`scalar deleting destructor'
-namespace f4m_142433500 {
-extern void* DAT_142f1b000[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_GlyphEvictNotifier_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f1b000;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142433500
-
-// @f4 0x142433520
-// Scaleform::Render::GlyphRaster::`scalar deleting destructor'
-namespace f4m_142433530 {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-extern "C" void Scaleform_RefCountNTSImplCore_dtor(void* self);
-
-struct Cls_142433530 {
-    void* vtable;
-    uint64_t unk08;
-    void* unk10;
-};
-
-extern "C" Cls_142433530* Render_GlyphRaster_scalar_deleting_destructor(Cls_142433530* self, uint32_t flags)
-{
-    void* mgr = Scaleform_Memory_pGlobalHeap;
-    void** vt = *reinterpret_cast<void***>(mgr);
-    typedef void (*Fn60)(void*, void*);
-    reinterpret_cast<Fn60>(vt[0xc])(mgr, self->unk10);
-    Scaleform_RefCountNTSImplCore_dtor(self);
-    if (flags & 1) {
-        void* mgr2 = Scaleform_Memory_pGlobalHeap;
-        void** vt2 = *reinterpret_cast<void***>(mgr2);
-        reinterpret_cast<Fn60>(vt2[0xc])(mgr2, self);
-    }
-    return self;
-}
-}   // namespace f4m_142433530
 
 // @f4 0x1424335d0
 // Scaleform::Render::GlyphTextureImage::`scalar deleting destructor'
@@ -1171,78 +1065,6 @@ void* Render_VectorGlyphShape_scalar_deleting_destructor(void* apThis, unsigned 
 	return apThis;
 }
 }   // namespace f4m_142433650
-
-// @f4 0x142433680
-// Scaleform::Render::StrokeScaler::AddVertex   render_stroker.h:277
-namespace f4m_142433690 {
-class FUN_142433690_Child
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();    virtual void SetSize(float x, float y); // 0x20
-};
-
-// Reasoned: stores the size (0x18) and passes it, scaled (0x10), to the child (0x08).
-struct FUN_142433690_Object
-{
-    void Render_StrokeScaler_AddVertex(float x, float y);
-
-    uint64_t             unk00;
-    FUN_142433690_Child* child;  // 0x08
-    float                scaleX; // 0x10
-    float                scaleY; // 0x14
-    float                x;      // 0x18
-    float                y;      // 0x1c
-};
-
-void FUN_142433690_Object::Render_StrokeScaler_AddVertex(float newX, float newY)
-{
-    x = newX;
-    y = newY;
-    child->SetSize(newX * scaleX, newY * scaleY);
-}
-}   // namespace f4m_142433690
-
-// @f4 0x1424336b0
-// Scaleform::Render::TextureUpdatePacker::Allocate   render_glyphcache.h:208
-namespace f4m_1424336c0 {
-struct Cls_1424336c0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-};
-
-extern "C" bool Render_TextureUpdatePacker_Allocate(Cls_1424336c0* self, uint32_t a2, uint32_t a3, uint32_t* a4, uint32_t* a5)
-{
-    uint32_t ecx = self->unk08;
-    if (ecx + a2 <= self->unk00) {
-        uint32_t r10d = self->unk0c + a3;
-        if (r10d <= self->unk04) {
-            *a4 = ecx;
-            *a5 = self->unk0c;
-            self->unk08 += a2;
-            if (a3 > self->unk10) {
-                self->unk10 = a3;
-            }
-            return true;
-        }
-    }
-    self->unk0c += self->unk10;
-    uint32_t eax = self->unk0c;
-    if (eax + a3 <= self->unk04) {
-        *a4 = 0;
-        *a5 = self->unk0c;
-        self->unk08 = a2;
-        self->unk10 = a3;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1424336c0
 
 // @f4 0x1424337b0
 // Scaleform::Render::GlyphCache::EvictNotifier::ApplyInUseList   render_glyphcache.h:258
@@ -1865,37 +1687,6 @@ void GlyphCache_EvictNotifier_Evict(void*, void* value)
 }
 }   // namespace f4m_142434ab0
 
-// @f4 0x142434ab0
-// Scaleform::Render::GlyphCache::EvictText   render_glyphcache.cpp:784
-namespace f4m_142434ac0 {
-extern void Render_TextMeshProvider_OnEvictSlots(void* value);
-
-void Render_GlyphCache_EvictText(void*, void* value)
-{
-    Render_TextMeshProvider_OnEvictSlots(value);
-}
-}   // namespace f4m_142434ac0
-
-// @f4 0x142434ac0
-// Scaleform::Render::GlyphScanlineFilter::Filter   render_glyphcache.h:172
-namespace f4m_142434ad0 {
-uint32_t Render_GlyphScanlineFilter_Filter(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1) + 0x200);
-    *reinterpret_cast<uint8_t*>(arg3) = (*reinterpret_cast<const uint8_t*>(arg3) + static_cast<uint8_t>(static_cast<uint32_t>(value2)));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1) + 0x100);
-    *reinterpret_cast<uint8_t*>(arg3 + 0x1) = (*reinterpret_cast<const uint8_t*>(arg3 + 0x1) + static_cast<uint8_t>(static_cast<uint32_t>(value4)));
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1));
-    *reinterpret_cast<uint8_t*>(arg3 + 0x2) = (*reinterpret_cast<const uint8_t*>(arg3 + 0x2) + static_cast<uint8_t>(static_cast<uint32_t>(value6)));
-    const uint8_t value8 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1) + 0x100);
-    *reinterpret_cast<uint8_t*>(arg3 + 0x3) = (*reinterpret_cast<const uint8_t*>(arg3 + 0x3) + static_cast<uint8_t>(static_cast<uint32_t>(value8)));
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1) + 0x200);
-    *reinterpret_cast<uint8_t*>(arg3 + 0x4) = (*reinterpret_cast<const uint8_t*>(arg3 + 0x4) + static_cast<uint8_t>(static_cast<uint32_t>(value10)));
-    return static_cast<uint32_t>(value10);
-}
-}   // namespace f4m_142434ad0
-
 // @f4 0x142434b10
 // Scaleform::Render::GlyphCache::FindGlyph   render_glyphcache.cpp:732
 namespace f4m_142434b20 {
@@ -2147,61 +1938,6 @@ uint32_t Render_ShapeDataPacked_GetFillStyleCount(const Object_142434e90* object
 }
 }   // namespace f4m_142434e90
 
-// @f4 0x142434eb0
-// Scaleform::Render::GlyphParam::GetFontSize   render_glyphparam.h:114
-namespace f4m_142434ec0 {
-extern "C" float DAT_142c6a45c;
-
-float Render_GlyphParam_GetFontSize(uint8_t* obj)
-{
-    struct Target {
-        uint8_t unk00[0xA];
-        uint16_t val;
-    };
-    Target* target = (Target*)obj;
-    float factor = DAT_142c6a45c;
-    float fval = (float)target->val;
-    return fval * factor;
-}
-}   // namespace f4m_142434ec0
-
-// @f4 0x142434f30
-// Scaleform::Render::ImgBlurWrapperX::GetHeight   render_glyphcache.cpp:1255
-namespace f4m_142434f40 {
-struct Record_142434f40
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-};
-int Render_ImgBlurWrapperX_GetHeight(const Record_142434f40* record)
-{
-    return record->unk18;
-}
-}   // namespace f4m_142434f40
-
-// @f4 0x142434f40
-// Scaleform::Render::ImgBlurWrapperY::GetHeight   render_glyphcache.cpp:1280
-namespace f4m_142434f50 {
-struct Record_142434f50
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-};
-int Render_ImgBlurWrapperY_GetHeight(const Record_142434f50* record)
-{
-    return record->unk14;
-}
-}   // namespace f4m_142434f50
-
 // @f4 0x142434f60
 // Scaleform::Render::GlyphCache::GetImage   render_glyphcache.cpp:510
 namespace f4m_142434f70 {
@@ -2225,25 +1961,6 @@ extern "C" void* Render_GlyphCache_GetImage(InputContainer* self, uint32_t index
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(target) + 0x100);
 }
 }   // namespace f4m_142434f70
-
-// @f4 0x142434f90
-// Scaleform::Render::GlyphTextureMapper::GetImage   render_glyphcache.cpp:213
-namespace f4m_142434fa0 {
-// Reasoned: the object at 0x60, or the fallback at 0x68.
-struct FUN_142434fa0_Object
-{
-    void* Render_GlyphTextureMapper_GetImage() const;
-
-    uint8_t unk00[0x60];
-    void*   primary;  // 0x60
-    void*   fallback; // 0x68
-};
-
-void* FUN_142434fa0_Object::Render_GlyphTextureMapper_GetImage() const
-{
-    return primary ? primary : fallback;
-}
-}   // namespace f4m_142434fa0
 
 // @f4 0x142434fc0
 // Scaleform::Render::Font::GetLowerCaseTop   render_font.h:349
@@ -2273,98 +1990,6 @@ int Render_Font_GetLowerCaseTop(CachedShortObject* object)
 }
 }   // namespace f4m_142434fd0
 
-// @f4 0x142435070
-// Scaleform::Render::GlyphCache::GetNumTextures   render_glyphcache.cpp:327
-namespace f4m_142435080 {
-struct FUN_142435080_Slot
-{
-    uint8_t unk00[8];
-    bool    used; // +0x08
-    uint8_t unk09[0x77];
-};
-
-// Reasoned: the number of used slots.
-struct FUN_142435080_Pool
-{
-    uint32_t Render_GlyphCache_GetNumTextures() const;
-
-    uint8_t            unk00[0x80];
-    uint32_t           count; // 0x80
-    uint8_t            unk84[0xc];
-    FUN_142435080_Slot slots[1]; // 0x90
-};
-
-uint32_t FUN_142435080_Pool::Render_GlyphCache_GetNumTextures() const
-{
-    uint32_t used = 0;
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        if (slots[i].used)
-            ++used;
-    }
-    return used;
-}
-}   // namespace f4m_142435080
-
-// @f4 0x1424350a0
-// Scaleform::Render::GlyphCache::GetParams   render_glyphcache.h:294
-namespace f4m_1424350b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* Render_GlyphCache_GetParams(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1424350b0
-
-// @f4 0x1424350b0
-// Scaleform::Render::ImgBlurWrapperX::GetPixel   render_glyphcache.cpp:1256
-namespace f4m_1424350c0 {
-struct FUN_1424350c0_Context
-{
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-};
-
-extern "C" uint8_t Render_ImgBlurWrapperX_GetPixel(FUN_1424350c0_Context* self, uint32_t edx, uint32_t r8d)
-{
-    uint32_t val10 = self->unk10;
-    uint32_t val08 = self->unk08;
-    uint32_t val0c = self->unk0c;
-    uint64_t base = self->unk00;
-
-    uint32_t eax = val10 + r8d;
-    eax = (eax * val08) + val0c;
-    eax = eax + edx;
-
-    return static_cast<uint8_t>(*(uint8_t*)(static_cast<uintptr_t>(base) + eax));
-}
-}   // namespace f4m_1424350c0
-
-// @f4 0x1424350d0
-// Scaleform::Render::ImgBlurWrapperY::GetPixel   render_glyphcache.cpp:1281
-namespace f4m_1424350e0 {
-// A window onto a grid of bytes stored row after row.
-struct ByteGrid {
-    uint8_t Render_ImgBlurWrapperY_GetPixel(uint32_t row, uint32_t column) const;
-
-    uint8_t* cells;
-    uint32_t rowSize;
-    uint32_t firstColumn;
-    uint32_t firstRow;
-};
-
-// Returns the byte at a row and column of the window.
-uint8_t ByteGrid::Render_ImgBlurWrapperY_GetPixel(uint32_t row, uint32_t column) const
-{
-    return cells[(row + firstRow) * rowSize + firstColumn + column];
-}
-}   // namespace f4m_1424350e0
-
 // @f4 0x142435150
 // Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::GetStartingPos   render_shapedatapacked.h:457
 namespace f4m_142435160 {
@@ -2387,26 +2012,6 @@ int Render_ShapeDataPacked_GetStartingPos(const Record_142435160* record)
     return record->unk28;
 }
 }   // namespace f4m_142435160
-
-// @f4 0x142435160
-// Scaleform::Render::GlyphParam::GetStretch   render_glyphparam.h:118
-namespace f4m_142435170 {
-extern "C" float DAT_142c57a74;
-extern "C" float DAT_142c48d60;
-
-struct Obj_142435170 {
-    uint8_t unk00[0xc];
-    uint8_t flags;
-};
-
-extern "C" float Render_GlyphParam_GetStretch(Obj_142435170* self)
-{
-    if (self->flags & 0x4) {
-        return DAT_142c57a74;
-    }
-    return DAT_142c48d60;
-}
-}   // namespace f4m_142435170
 
 // @f4 0x142435180
 // Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::GetStrokeStyle   render_shapedatapacked.h:449
@@ -2523,103 +2128,6 @@ int Counter_1424351f0::Render_Font_GetUpperCaseTop()
 }
 }   // namespace f4m_1424351f0
 
-// @f4 0x142435260
-// Scaleform::Render::ImgBlurWrapperX::GetWidth   render_glyphcache.cpp:1254
-namespace f4m_142435270 {
-struct Record_142435270
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-};
-int Render_ImgBlurWrapperX_GetWidth(const Record_142435270* record)
-{
-    return record->unk14;
-}
-}   // namespace f4m_142435270
-
-// @f4 0x142435270
-// Scaleform::Render::ImgBlurWrapperY::GetWidth   render_glyphcache.cpp:1279
-namespace f4m_142435280 {
-struct Object_142435280
-{
-    uint8_t unk00[0x18];
-    uint32_t value; // 0x18
-};
-
-// Returns the 32-bit field at offset 0x18.
-uint32_t Render_ImgBlurWrapperY_GetWidth(const Object_142435280* object)
-{
-    return object->value;
-}
-}   // namespace f4m_142435280
-
-// @f4 0x142435280
-// Scaleform::Render::GlyphCache::GlyphFits   render_glyphcache.cpp:1598
-namespace f4m_142435290 {
-struct Obj_FUN_142435290
-{
-    char pad0[0x3c];
-    float scale;        // 0x3c
-    char pad40[0x84 - 0x40];
-    uint32_t count;     // 0x84
-
-    bool Render_GlyphCache_GlyphFits(uint32_t value);
-};
-
-bool Obj_FUN_142435290::Render_GlyphCache_GlyphFits(uint32_t value)
-{
-    return (float)value < (float)count * scale;
-}
-}   // namespace f4m_142435290
-
-// @f4 0x1424352b0
-// Scaleform::Render::Font::HasNativeHinting   render_font.h:307
-namespace f4m_1424352c0 {
-struct Object_1424352c0
-{
-    uint32_t Render_Font_HasNativeHinting() const;
-
-    uint8_t unk00[0x1C];
-    uint32_t unkBits : 5; // 0x1C
-    uint32_t flag : 1;    // bit 5
-};
-
-// Returns flag bit 5.
-uint32_t Object_1424352c0::Render_Font_HasNativeHinting() const
-{
-    return flag;
-}
-}   // namespace f4m_1424352c0
-
-// @f4 0x1424352c0
-// Scaleform::Render::GlyphCache::Initialize   render_glyphcache.cpp:424
-namespace f4m_1424352d0 {
-class DispatchInterface1424352d0_17 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t Render_GlyphCache_initialize(uint64_t);
-
-uint64_t Render_GlyphCache_Initialize(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = arg3;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1424352d0_17*>(arg2)->Invoke();
-    if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
-    }
-    return Render_GlyphCache_initialize(arg1);
-}
-}   // namespace f4m_1424352d0
-
 // @f4 0x142435340
 // Scaleform::Render::ShapeDataPacked<Scaleform::ArrayLH_POD<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::IsEmpty   render_shapedatapacked.h:426
 namespace f4m_142435350 {
@@ -2647,40 +2155,6 @@ bool FUN_142435350_Reader::Render_ShapeDataPacked_IsEmpty() const
     return false;
 }
 }   // namespace f4m_142435350
-
-// @f4 0x142435370
-// Scaleform::Render::MeshKeySet::IsEmpty   render_meshkey.h:219
-namespace f4m_142435380 {
-// Head of a doubly linked list of meshes.
-struct ListLink
-{
-    ListLink* prev;
-    ListLink* next;
-};
-
-// The meshes belonging to one glyph key set.
-struct MeshKeySet
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    ListLink meshes;
-};
-
-// True when no mesh is attached to the list.
-bool Render_MeshKeySet_IsEmpty(MeshKeySet* keySet)
-{
-    ListLink* root = &keySet->meshes;
-    return root->next == root;
-}
-}   // namespace f4m_142435380
 
 // @f4 0x142435380
 // Scaleform::Render::MeshKeySetHandle::IsEmpty   render_meshkey.h:233
@@ -2746,21 +2220,6 @@ bool FUN_1424353b0_Object::Render_MeshProvider_KeySupport_IsEmpty() const
     return !data || data->list.IsEmpty();
 }
 }   // namespace f4m_1424353b0
-
-// @f4 0x1424353d0
-// Scaleform::Render::TextMeshProvider::IsInUse   render_textmeshprovider.h:387
-namespace f4m_1424353e0 {
-extern "C" {
-    int32_t Render_TextMeshProvider_GetMeshUseStatus(void* param_rcx);
-}
-
-bool Render_TextMeshProvider_IsInUse(void* param_rcx)
-{
-    int32_t result = Render_TextMeshProvider_GetMeshUseStatus(param_rcx);
-
-    return (result >= 4);
-}
-}   // namespace f4m_1424353e0
 
 // @f4 0x142435470
 // Scaleform::Render::GlyphCache::LogError   render_glyphcache.cpp:2117
@@ -2884,25 +2343,6 @@ extern "C" void* Render_GlyphTextureMapper_Map(Cls_142435500* self)
 }
 }   // namespace f4m_142435500
 
-// @f4 0x142435550
-// Scaleform::Render::GlyphCache::MergeCacheSlots   render_glyphcache.cpp:443
-namespace f4m_142435560 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x1098];
-    unsigned char m1098; // +0x1098
-};
-
-void Render_GlyphQueue_MergeEmptySlots(void*);
-
-void Render_GlyphCache_MergeCacheSlots(Object* apArg1)
-{
-    Render_GlyphQueue_MergeEmptySlots(&apArg1->m1098);
-}
-}   // namespace f4m_142435560
-
 // @f4 0x142435560
 // Scaleform::Render::GlyphCache::OnBeginFrame   render_glyphcache.cpp:436
 namespace f4m_142435570 {
@@ -2978,15 +2418,6 @@ void GlyphCache::OnBeginFrame()
 }
 }
 }   // namespace f4m_142435570
-
-// @f4 0x1424355b0
-// Scaleform::Render::GlyphCache::OnEndFrame   render_glyphcache.cpp:449
-namespace f4m_1424355c0 {
-// Does nothing (an empty override or callback).
-void Render_GlyphCache_OnEndFrame()
-{
-}
-}   // namespace f4m_1424355c0
 
 // @f4 0x1424355c0
 // Scaleform::Render::GlyphCache::PrintMemStats   render_glyphcache.cpp:322
@@ -5080,62 +4511,6 @@ void RecordBlock::SetCapacity(size_t minCount, size_t extraCount)
 }
 }   // namespace f4m_142436d50
 
-// @f4 0x142437000
-// Scaleform::Render::GlyphCache::SetParams   render_glyphcache.cpp:312
-namespace f4m_142437010 {
-class DispatchInterface142437010_68 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t Render_GlyphCache_initialize(uint64_t);
-
-uint8_t Render_GlyphCache_SetParams(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x14) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x34) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0x34);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value27;
-    const uint64_t value29 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-    if (value29 == 0) {
-        return 1;
-    }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface142437010_68*>(value29)->Invoke();
-    if (static_cast<uint8_t>(callResult1) == 0) {
-        return 1;
-    }
-    Render_GlyphCache_initialize(arg1 - 0x18);
-    return 1;
-}
-}   // namespace f4m_142437010
-
 // @f4 0x1424370e0
 // Scaleform::Render::GlyphCache::SnapFontSizeToRamp   render_glyphcache.cpp:1581
 namespace f4m_1424370f0 {
@@ -5186,35 +4561,6 @@ float Curve_142437140::Render_GlyphCache_SnapShadowSizeToRamp(float position)
     return (float)value;
 }
 }   // namespace f4m_142437140
-
-// @f4 0x1424371f0
-// Scaleform::Render::StrokeScaler::StretchTo   render_stroker.h:288
-namespace f4m_142437200 {
-struct Arg1;
-
-#pragma pack(push, 1)
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned __int64 u14;
-	unsigned int u1c;
-};
-#pragma pack(pop)
-
-
-
-Arg1* Render_StrokeScaler_StretchTo(void*, Arg1* apArg1)
-{
-	apArg1->u0 = 0x3f800000;
-	apArg1->u14 = 0x3f800000;
-	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
-	return apArg1;
-}
-}   // namespace f4m_142437200
 
 // @f4 0x142437210
 // Scaleform::Render::GlyphCache::TextureLost   render_glyphcache.cpp:705
@@ -5289,28 +4635,6 @@ void GlyphCache::TextureLost(unsigned int textureId, unsigned int reason)
 
 } }
 }   // namespace f4m_142437220
-
-// @f4 0x142437300
-// Scaleform::Render::GlyphTextureImage::TextureLost   render_glyphcache.cpp:73
-namespace f4m_142437310 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x38];
-	unsigned __int64 u38;
-	unsigned int u40;
-};
-
-void Render_Image_releaseTexture();
-void Render_GlyphCache_TextureLost(unsigned __int64, unsigned int, unsigned int);
-
-void Render_GlyphTextureImage_TextureLost(Object* apThis, unsigned int auiArg1)
-{
-	Render_Image_releaseTexture();
-	Render_GlyphCache_TextureLost(apThis->u38, apThis->u40, (unsigned int)auiArg1);
-}
-}   // namespace f4m_142437310
 
 // @f4 0x142437340
 // Scaleform::Render::GlyphCache::UnlockBuffers   render_glyphcache.cpp:682
@@ -6203,25 +5527,6 @@ unsigned __int64 Render_GlyphCache_allocateGlyph(Object* apThis, unsigned __int6
 }
 }   // namespace f4m_142437e70
 
-// @f4 0x142437f70
-// Scaleform::Render::GlyphCache::cacheFullWarning   render_glyphcache.cpp:2127
-namespace f4m_142437f80 {
-uint64_t Render_GlyphCache_LogWarning(uint64_t, uint64_t);
-
-extern unsigned char DAT_142f1b200[];
-
-void Render_GlyphCache_cacheFullWarning(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1c94);
-    if (value1 == 0) {
-        return;
-    }
-    Render_GlyphCache_LogWarning(arg1, reinterpret_cast<uintptr_t>(DAT_142f1b200));
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1c94) = 0;
-    return;
-}
-}   // namespace f4m_142437f80
-
 // @f4 0x142437fa0
 // Scaleform::Render::GlyphCache::checkInitialization   render_glyphcache.cpp:2146
 namespace f4m_142437fb0 {
@@ -6768,25 +6073,6 @@ GlyphNode* GlyphCache::getPrerasterizedGlyph(GlyphRunData& data, TextMeshProvide
 }
 }
 }   // namespace f4m_142439850
-
-// @f4 0x14243a4b0
-// Scaleform::Render::GlyphCache::rasterTooBigWarning   render_glyphcache.cpp:2136
-namespace f4m_14243a4c0 {
-uint64_t Render_GlyphCache_LogWarning(uint64_t, uint64_t);
-
-extern unsigned char DAT_142f1b250[];
-
-void Render_GlyphCache_rasterTooBigWarning(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1c95);
-    if (value1 == 0) {
-        return;
-    }
-    Render_GlyphCache_LogWarning(arg1, reinterpret_cast<uintptr_t>(DAT_142f1b250));
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1c95) = 0;
-    return;
-}
-}   // namespace f4m_14243a4c0
 
 // @f4 0x14243a4e0
 // Scaleform::Render::GlyphCache::recursiveBlur   render_glyphcache.cpp:1383

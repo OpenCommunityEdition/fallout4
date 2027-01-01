@@ -89,70 +89,6 @@ IsActiveModifier_141f68b00* IsActiveModifier_141f68b00::BSIsActiveModifier_ctor(
 }
 }   // namespace f4m_141f68b00
 
-// @f4 0x141f68b30
-// BSIsActiveModifier::activate   bsisactivemodifier.cpp:69
-namespace f4m_141f68b40 {
-class Actor {
-public:
-    bool CheckCondition(uint8_t offset) const {
-        return *(uint8_t*)((uint8_t*)this + offset) == 0;
-    }
-};
-
-void BSIsActiveModifier_activate(Actor* actor)
-{
-    if (*(uint8_t*)((uint8_t*)actor + 0x50) != 0) {
-        *(uint8_t*)((uint8_t*)actor + 0x58) = actor->CheckCondition(0x59);
-        *(uint8_t*)((uint8_t*)actor + 0x5A) = actor->CheckCondition(0x5B);
-        *(uint8_t*)((uint8_t*)actor + 0x5C) = actor->CheckCondition(0x5D);
-        *(uint8_t*)((uint8_t*)actor + 0x5E) = actor->CheckCondition(0x5F);
-        *(uint8_t*)((uint8_t*)actor + 0x60) = actor->CheckCondition(0x61);
-    }
-}
-}   // namespace f4m_141f68b40
-
-// @f4 0x141f68b70
-// BSIsActiveModifier::update   bsisactivemodifier.cpp:84
-namespace f4m_141f68b80 {
-class Actor {
-public:
-    bool CheckCondition(uint8_t offset) const {
-        return *(uint8_t*)((uint8_t*)this + offset) == 0;
-    }
-};
-
-void BSIsActiveModifier_update(Actor* actor)
-{
-    if (*(uint8_t*)((uint8_t*)actor + 0x50) != 0) {
-        *(uint8_t*)((uint8_t*)actor + 0x58) = actor->CheckCondition(0x59);
-        *(uint8_t*)((uint8_t*)actor + 0x5A) = actor->CheckCondition(0x5B);
-        *(uint8_t*)((uint8_t*)actor + 0x5C) = actor->CheckCondition(0x5D);
-        *(uint8_t*)((uint8_t*)actor + 0x5E) = actor->CheckCondition(0x5F);
-        *(uint8_t*)((uint8_t*)actor + 0x60) = actor->CheckCondition(0x61);
-    }
-}
-}   // namespace f4m_141f68b80
-
-// @f4 0x141f68bb0
-// BSIsActiveModifier::deactivate   bsisactivemodifier.cpp:97
-namespace f4m_141f68bc0 {
-class BSIsActiveModifier;
-
-// src: RTTI (slot 10 of BSIsActiveModifier's vtable); the function's name is not known. While the modifier is enabled
-// (+0x50), copies each of its five "is active" inputs (+0x59, +0x5B, ...) into the output before it.
-void BSIsActiveModifier_deactivate(BSIsActiveModifier* object)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    if (bytes[0x50]) {
-        bytes[0x58] = bytes[0x59];
-        bytes[0x5A] = bytes[0x5B];
-        bytes[0x5C] = bytes[0x5D];
-        bytes[0x5E] = bytes[0x5F];
-        bytes[0x60] = bytes[0x61];
-    }
-}
-}   // namespace f4m_141f68bc0
-
 // @f4 0x141f68bf0
 // BSIsActiveModifier::cloneNode   bsisactivemodifier.cpp:110
 namespace f4m_141f68c00 {
@@ -178,17 +114,6 @@ void* AllocAndConstruct_141f68c00(void* arg) {
     return mem ? BSIsActiveModifier_ctor_2(mem, arg) : 0;
 }
 }   // namespace f4m_141f68c00
-
-// @f4 0x141f68c40
-// BSIsActiveModifier::isValid   bsisactivemodifier.cpp:118
-namespace f4m_141f68c50 {
-class BSIsActiveModifier;
-
-bool BSIsActiveModifier_isValid(const BSIsActiveModifier*)
-{
-    return true;
-}
-}   // namespace f4m_141f68c50
 
 // @f4 0x141f68c50
 // BSIsActiveModifier::BSIsActiveModifier   bsisactivemodifier.cpp:63

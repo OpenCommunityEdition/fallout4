@@ -1,46 +1,6 @@
 #include "f4_common.h"
 #include <d3d11.h>
 
-// @f4 0x14214d3f0
-// Scaleform::Render::PrimitiveFill::GetType   render_primitive.h:677
-namespace f4m_14214d400 {
-namespace Scaleform {
-namespace Render {
-
-enum RenderBufferType {
-    RenderBufferType_Invalid = 0,
-    RenderBufferType_Normal = 1
-};
-
-class RenderBufferManager;
-struct RenderTargetData;
-
-class RenderBuffer {
-public:
-    unsigned long unk00;
-    unsigned long unk04;
-    unsigned long unk08;
-    unsigned long unk0C;
-    const RenderBufferType Type;
-    unsigned long unk14;
-    RenderBufferManager* pManager;
-    RenderTargetData* pRenderTargetData;
-    unsigned long BufferWidth;
-    unsigned long BufferHeight;
-
-    RenderBufferType Render_PrimitiveFill_GetType() const;
-};
-
-} // namespace Render
-} // namespace Scaleform
-
-// src: PC_PDB_2019 0x14214d400
-Scaleform::Render::RenderBufferType Scaleform::Render::RenderBuffer::Render_PrimitiveFill_GetType() const
-{
-    return Type;
-}
-}   // namespace f4m_14214d400
-
 // @f4 0x14214d410
 // Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::GetUniformSize   render_shader.h:261
 namespace f4m_14214d420 {
@@ -168,24 +128,6 @@ int64_t MatrixPoolImpl_EntryHandle_GetUserDataPtr(int64_t *argument1)
          + 0x10 + *argument1;
 }
 }   // namespace f4m_14214d520
-
-// @f4 0x14214d540
-// Scaleform::Render::ComplexMesh::GetVertexMatrix   render_primitive.h:1202
-namespace f4m_14214d550 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    unsigned char md0; // +0xd0
-};
-
-
-void* Render_ComplexMesh_GetVertexMatrix(Object* apArg1)
-{
-    return &apArg1->md0;
-}
-}   // namespace f4m_14214d550
 
 // @f4 0x14214d550
 // Scaleform::Render::HAL::GetViewportScaling   render_hal.h:690
@@ -603,48 +545,6 @@ bool Render_HAL_IsPrepassRequired()
 }
 }   // namespace f4m_14214dae0
 
-// @f4 0x14214dae0
-// Scaleform::Render::D3D1x::HAL::IsRasterModeSupported   d3d1x_hal.cpp:444
-namespace f4m_14214daf0 {
-// src: PC_PDB_2019 0x14214daf0
-
-namespace Scaleform
-{
-namespace Render
-{
-
-class HAL
-{
-public:
-    // Raster modes the renderer distinguishes; the D3D1x backend rejects the third one.
-    enum RasterModeType
-    {
-        RasterMode_None     = 0,
-        RasterMode_Line     = 1,
-        RasterMode_LineAA   = 2,
-        RasterMode_Triangle = 3
-    };
-};
-
-namespace D3D1x
-{
-
-class HAL : public Scaleform::Render::HAL
-{
-public:
-    virtual bool IsRasterModeSupported(Scaleform::Render::HAL::RasterModeType mode) const;
-};
-
-bool HAL::IsRasterModeSupported(Scaleform::Render::HAL::RasterModeType mode) const
-{
-    return mode != RasterMode_LineAA;
-}
-
-}   // namespace D3D1x
-}   // namespace Render
-}   // namespace Scaleform
-}   // namespace f4m_14214daf0
-
 // @f4 0x14214daf0
 // Scaleform::Render::HAL::IsRasterModeSupported   render_hal.h:563
 namespace f4m_14214db00 {
@@ -673,115 +573,3 @@ void D3D1x_HAL_MapVertexFormat(Object* apArg1)
     D3D1x_ShaderManager_MapVertexFormat(&apArg1->m358);
 }
 }   // namespace f4m_14214db20
-
-// @f4 0x14214db20
-// Scaleform::Render::MeshCacheItem::MoveToCacheListFront   render_meshcache.h:316
-namespace f4m_14214db30 {
-// src: Scaleform GFx 4.3.28, Src/Render/Render_MeshCache.h, MeshCacheItem::MoveToCacheListFront
-// src: PC_PDB_2019 0x14214db30
-
-typedef size_t UPInt;
-
-namespace Scaleform {
-namespace Render {
-
-enum MeshCacheListType
-{
-    MCL_Uncached,
-    MCL_InFlight,
-    MCL_ThisFrame,
-    MCL_PrevFrame,
-    MCL_LRUTail,
-    MCL_PendingFree,
-    MCL_ItemCount
-};
-
-class MeshCacheListSet;
-
-class MeshCacheItem {
-public:
-    MeshCacheItem* pPrev;
-    MeshCacheItem* pNext;
-    MeshCacheListSet* pCacheList;
-    MeshCacheListType ListType;
-    unsigned int Type;
-    uint64_t unk20, unk28, unk30, unk38;
-    UPInt AllocSize;
-    void RemoveNode()
-    {
-        pPrev->pNext = pNext;
-        pNext->pPrev = pPrev;
-        pPrev = reinterpret_cast<MeshCacheItem*>(~UPInt(0));
-        pNext = reinterpret_cast<MeshCacheItem*>(~UPInt(0));
-    }
-    void MoveToCacheListFront(MeshCacheListType list);
-};
-
-class MeshCacheListRoot {
-public:
-    MeshCacheItem* RootPrev;
-    MeshCacheItem* RootNext;
-    UPInt Size;
-    void PushFront(MeshCacheItem* p)
-    {
-        p->pNext = RootNext;
-        p->pPrev = (MeshCacheItem*)this;
-        RootNext->pPrev = p;
-        RootNext = p;
-    }
-};
-
-class MeshCacheListSet {
-public:
-    void* pCache;
-    MeshCacheListRoot Slots[MCL_ItemCount];
-    void PushFront(MeshCacheListType type, MeshCacheItem* p)
-    {
-        p->ListType = type;
-        Slots[type].PushFront(p);
-        Slots[type].Size += p->AllocSize;
-    }
-    void RemoveNode(MeshCacheItem* p)
-    {
-        p->RemoveNode();
-        Slots[p->ListType].Size -= p->AllocSize;
-    }
-};
-
-void MeshCacheItem::MoveToCacheListFront(MeshCacheListType list)
-{
-    pCacheList->RemoveNode(this);
-    pCacheList->PushFront(list, this);
-}
-
-}  // namespace Render
-}  // namespace Scaleform
-}   // namespace f4m_14214db30
-
-// @f4 0x14214dc40
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::HAL::RenderTargetEntry,Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry,2>,Scaleform::ArrayConstPolicy<0,8,1> > >::PopBack   sf_array.h:519
-namespace f4m_14214dc50 {
-struct Container_14214f5a0;
-
-struct Container_14214dc50 {
-    void* data;          
-    uint64_t count;      
-};
-void Scaleform_ArrayDataBase_ResizeNoConstruct_2(Container_14214f5a0*,Container_14214f5a0*,uint64_t);
-void Scaleform_ConstructorMov_ConstructArray(void* element, uint64_t count);
-
-void Scaleform_ArrayBase_PopBack_2(Container_14214dc50* container, uint64_t newCount)
-{
-    uint64_t oldCount = container->count;
-    uint64_t removed = oldCount - newCount;
-
-    Scaleform_ArrayDataBase_ResizeNoConstruct_2((Container_14214f5a0*)container, (Container_14214f5a0*)container, removed);
-
-    if (removed > oldCount)
-    {
-        uint64_t extra = removed - oldCount;
-        void* element = reinterpret_cast<char*>(container->data) + oldCount * 0x310;
-        Scaleform_ConstructorMov_ConstructArray(element, extra);
-    }
-}
-}   // namespace f4m_14214dc50

@@ -9,10 +9,8 @@
 "3": {
 "??0ScaleBlock140309e40@f4m_140309e40@@QEAA@XZ": "??0Data@BGSZoomData@@QEAA@XZ",
 "??_7BGSZoomData@f4m_14030a150@@6B@": "??_7BGSZoomData@@6B@",
-"?BGSZoomData_Data_dtor@f4m_140309ec0@@YAXXZ": "??1Data@BGSZoomData@@QEAA@XZ",
 "?BGSZoomData_Data_scalar_deleting_destructor@f4m_14030a100@@YAPEAXPEAXE@Z": "??_GData@BGSZoomData@@QEAAPEAXI@Z",
 "?BGSZoomData_InitItemImpl@f4m_140309b80@@YAX_K0@Z": "?InitItemImpl@BGSZoomData@@UEAAXXZ",
-"?BGSZoomData_InitializeData@f4m_140309b70@@YAX_J@Z": "?InitializeData@BGSZoomData@@UEAAXXZ",
 "?BGSZoomData_ctor_2@f4m_140309b00@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0BGSZoomData@@QEAA@AEBV0@@Z",
 "?BGSZoomData_scalar_deleting_destructor@f4m_14030a0a0@@YAPEAXPEAXI@Z": "??_EBGSZoomData@@UEAAPEAXI@Z",
 "?Create@?$ConcreteFormFactory@VBGSZoomData@f4m_14030a150@@$0JC@@f4m_14030a150@@UEAAPEAVTESForm@2@XZ": "?Create@?$ConcreteFormFactory@VBGSZoomData@@$0JC@@@UEAAPEAVTESForm@@XZ",

@@ -1140,52 +1140,6 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_14003d770
 
-// @f4 0x14003d9b0
-// BGSObjectInstanceExtra::InitLoadGame   bgsobjectinstanceextra.cpp:995
-namespace f4m_14003d9b0 {
-struct SavedForm;
-struct FormData;
-struct SavedFormDispatch
-{
-    void (*inheritedMethods[51])();
-    FormData* (*getData)(SavedForm* form);
-};
-struct SavedForm
-{
-    SavedFormDispatch* dispatch;
-};
-
-struct SavedFormReference
-{
-    uint32_t formId;
-    uint32_t referenceKind;
-    void* owningPlugin;
-    SavedForm* resolvedForm;
-};
-
-struct ImportStream
-{
-    void* operations;
-    const uint8_t* data;
-    uint64_t chunkPosition;
-    uint64_t chunkSize;
-    uint32_t bufferSize;
-    uint32_t cursor;
-    SavedFormReference owner;
-};
-
-struct ActorImport;
-SavedForm* BGSLoadFormData_GetForm(SavedFormReference* reference);
-void BGSObjectInstanceExtra_RecreateSubsegmentDamage(ActorImport* importer, SavedForm* form, bool update);
-
-void BGSObjectInstanceExtra_InitLoadGame(ActorImport* importer, ImportStream* stream)
-{
-    SavedForm* form = BGSLoadFormData_GetForm(&stream->owner);
-    if (form && form->dispatch->getData(form))
-        BGSObjectInstanceExtra_RecreateSubsegmentDamage(importer, form, true);
-}
-}   // namespace f4m_14003d9b0
-
 // @f4 0x14003da00
 // BGSObjectInstanceExtra::SaveGame   bgsobjectinstanceextra.cpp:1009
 namespace f4m_14003da00 {
@@ -1289,23 +1243,6 @@ saveModCount:
 }
 }   // namespace f4m_14003da00
 
-// @f4 0x14003dba0
-// BGSObjectInstanceExtra::CreateBaseInstanceData   bgsobjectinstanceextra.cpp:886
-namespace f4m_14003dba0 {
-extern "C" void TESBoundObject_ApplyMods(void* recipient, void* context, const void* self);
-
-void DispatchIfValid(const void* self, void* recipient, void* context) // src: target disassembly
-{
-    if (recipient != 0) {
-        const uint8_t* fields = static_cast<const uint8_t*>(self);
-        if (*reinterpret_cast<void* const*>(fields + 0x18) != 0 ||
-            *reinterpret_cast<const uint16_t*>(fields + 0x20) != 0xffff) {
-            TESBoundObject_ApplyMods(recipient, context, self);
-        }
-    }
-}
-}   // namespace f4m_14003dba0
-
 // @f4 0x14003dbe0
 // BGSObjectInstanceExtra::CompareForUI   bgsobjectinstanceextra.cpp:874
 namespace f4m_14003dbe0 {
@@ -1404,32 +1341,6 @@ int lambda_5c8d6db0_op_call(S* self, void* arg)
     return 1;
 }
 }   // namespace f4m_14003dda0
-
-// @f4 0x14003dde0
-// `anonymous namespace'::AttachModAndIndex   bgsobjectinstanceextra.cpp:271
-namespace f4m_14003dde0 {
-// addr: 0x14003dde0
-// src: reasoned
-
-extern const char DAT_142c4bde0[];
-extern int FormatTextBuffer(char* dest, uint64_t cap, const char* fmt, ...);
-extern uint32_t Attachment_Mod_Attach3D(void* owner, void* arg, const char* text);
-
-uint32_t AttachModAndIndex_f(void* owner, uint8_t tag, void* arg)
-{
-    uint32_t ret = 0;
-    if (owner) {
-        const char* text = 0;
-        if (tag) {
-            char buffer[8];
-            FormatTextBuffer(buffer, ret + 8, DAT_142c4bde0, static_cast<uint32_t>(tag));
-            text = buffer;
-        }
-        ret = Attachment_Mod_Attach3D(owner, arg, text);
-    }
-    return ret;
-}
-}   // namespace f4m_14003dde0
 
 // @f4 0x14003de60
 // <lambda_d88ac1c49b33787ec1ad4df2e62afa19>::operator()   bgsobjectinstanceextra.cpp:322
@@ -2249,16 +2160,6 @@ bool FUN_Unknown(ResolvedForm* const* const* expected, Form* form)
 }
 }   // namespace f4m_14003ea30
 
-// @f4 0x14003eab0
-// `anonymous namespace'::IsDecal   bgsobjectinstanceextra.cpp:1160
-namespace f4m_14003eab0 {
-// src: the executable tests for the six-character "Decal:" prefix.
-bool HasDecalPrefix(const char* text)
-{
-    return strncmp(text, "Decal:", sizeof("Decal:") - 1) == 0;
-}
-}   // namespace f4m_14003eab0
-
 // @f4 0x14003eae0
 // `anonymous namespace'::DoUpdate   bgsobjectinstanceextra.cpp:1170
 namespace f4m_14003eae0 {
@@ -2787,23 +2688,6 @@ bool lambda_632b08b6_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_14003f0c0
 
-// @f4 0x14003f140
-// <lambda_0bc3f162b9933eaa9dd951a3ac2d17ba>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14003f140 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_0bc3f162_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14003f140
-
 // @f4 0x14003f280
 // <lambda_1aa752bfaf9cb3988408947b24393a79>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14003f280 {
@@ -2831,33 +2715,6 @@ bool lambda_1aa752bf_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14003f280
-
-// @f4 0x14003f350
-// <lambda_5774664158ef4efc759629a45fa07039>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14003f350 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_57746641_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14003f350
-
-// @f4 0x14003f370
-// <lambda_5774664158ef4efc759629a45fa07039>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14003f370 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_57746641(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14003f370
 
 // @f4 0x14003f450
 // <lambda_89d22ce315d3d0f2f5d2227b79cb4d48>::operator()   bgsobjectinstanceextra.h:164
@@ -5735,74 +5592,6 @@ void FUN_00000000(void* self, void*** context)
 }
 }   // namespace f4m_140041590
 
-// @f4 0x140041eb0
-// BSScrapArray<`anonymous namespace'::ModDamageData>::BSScrapArray<`anonymous namespace'::ModDamageData>   bsscraparray.inl:23
-namespace f4m_140041eb0 {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct PointerListB {
-    void* unk00;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-PointerListB* BSScrapArray_ctor_6(PointerListB* self)
-{
-    self->unk00 = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140041eb0
-
-// @f4 0x140042050
-// BSTArray<`anonymous namespace'::ModDamageData,BSScrapArrayAllocator>::BSTArray<`anonymous namespace'::ModDamageData,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_140042050 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140042050 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls140042050* BSTArray_ctor_6();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-Cls140042050* Cls140042050::BSTArray_ctor_6()
-{
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_140042050
-
-// @f4 0x140042530
-// BGSMod::Attachment::LoadData::LoadData   bgsmod_object.h:200
-namespace f4m_140042530 {
-struct ReferenceRegistry;
-struct RegistrySharedState;
-extern ReferenceRegistry* Attachment_LoadDataT_ctor(ReferenceRegistry* registry, void* source,
-                                      RegistrySharedState* shared, void* context, void* storage);
-
-// src: reasoned name; initializes a registry and returns the supplied registry object.
-ReferenceRegistry* InitializeReferenceRegistry(ReferenceRegistry* registry, void* source,
-                                               RegistrySharedState* shared, void* context, void* storage)
-{
-    Attachment_LoadDataT_ctor(registry, source, shared, context, storage);
-    return registry;
-}
-}   // namespace f4m_140042530
-
 // @f4 0x1400425b0
 // BSScrapArray<BGSKeyword *>::~BSScrapArray<BGSKeyword *>
 namespace f4m_1400425b0 {
@@ -5903,118 +5692,6 @@ void Anonymous_namespace_ModDamageDataArrayScrap::BSScrapArray_dtor_5()
 }
 }   // namespace f4m_140042670
 
-// @f4 0x140042760
-// BSTArray<`anonymous namespace'::ModDamageData,BSScrapArrayAllocator>::~BSTArray<`anonymous namespace'::ModDamageData,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_140042760 {
-struct ScrapArrayStorage {
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
-struct ScrapPointerArray {
-    ScrapArrayStorage allocator;
-    BSTArrayBase elements;
-};
-extern void BSScrapArrayAllocator_Deallocate(ScrapArrayStorage* allocator);
-extern void BSTArrayBase_dtor(BSTArrayBase* elements);
-
-// Releases scrap storage, clears its count when allocated, and destroys the array base.
-void BSTArray_dtor_5(ScrapPointerArray* array)
-{
-    if (array->allocator.data) {
-        BSScrapArrayAllocator_Deallocate(&array->allocator);
-        array->elements.size = 0;
-    }
-    BSTArrayBase_dtor(&array->elements);
-}
-}   // namespace f4m_140042760
-
-// @f4 0x1400429a0
-// BGSMod::Attachment::LoadData::~LoadData
-namespace f4m_1400429a0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A hundred reference-counted pointers at +8 and one more at +0x338; Attachment_LoadData_dtor releases the single one, then the
-// hundred last to first.
-struct PointerTable429a0
-{
-	void*                  unk000;       // 000
-	NiPointer<NiRefObject> m_items[100]; // 008
-	void*                  unk328;       // 328
-	void*                  unk330;       // 330
-	NiPointer<NiRefObject> m_extra;      // 338
-
-	void Attachment_LoadData_dtor();
-};
-
-void PointerTable429a0::Attachment_LoadData_dtor()
-{
-	m_extra.Release();
-	NiPointer<NiRefObject>* item = m_items + 100;
-	for (int i = 99; i >= 0; --i) {
-		--item;
-		item->Release();
-	}
-}
-}   // namespace f4m_1400429a0
-
-// @f4 0x140042b80
-// BSTArrayConstIterator<`anonymous namespace'::ModDamageData>::operator!=   bstarray.inl:1595
-namespace f4m_140042b80 {
-struct ObjectReferenceSlot { void* object; };
-
-// Compares the referenced object pointers for this pointer specialization.
-bool BSTArrayConstIterator_op_differs_2(const ObjectReferenceSlot* first, const ObjectReferenceSlot* second)
-{
-    return first->object != second->object;
-}
-}   // namespace f4m_140042b80
-
-// @f4 0x140042bd0
-// BSTArray<`anonymous namespace'::ModDamageData,BSScrapArrayAllocator>::operator[]   bstarray.inl:462
-namespace f4m_140042bd0 {
-struct ScrapArrayStorage { void* heap; void* data; uint32_t capacity; };
-struct ScrapPointerArray { ScrapArrayStorage allocator; BSTArrayBase elements; };
-struct ScrapArrayRecord { uint64_t payload[3]; };
-
-// src: reasoned name; returns the indexed 24-byte record in scrap storage.
-ScrapArrayRecord* GetScrapArrayRecord(ScrapPointerArray* array, uint32_t index)
-{
-    return static_cast<ScrapArrayRecord*>(array->allocator.data) + index;
-}
-}   // namespace f4m_140042bd0
-
 // @f4 0x140042be0
 // NiPointer<BSGeometry>::operator BSGeometry *   nismartpointer.h:125
 namespace f4m_140042be0 {
@@ -6029,93 +5706,6 @@ void* NiPointer_op_convert(FirstPointer* self)
     return self->unk00;
 }
 }   // namespace f4m_140042be0
-
-// @f4 0x140042c30
-// BSTArrayIterator<`anonymous namespace'::ModDamageData>::operator*   bstarray.inl:1707
-namespace f4m_140042c30 {
-struct FirstPointerD
-{
-    void* first;    // 0x00
-};
-
-// Returns the pointer held in the object's first field.
-void* BSTArrayIterator_op_times_2(FirstPointerD* object)
-{
-    return object->first;
-}
-}   // namespace f4m_140042c30
-
-// @f4 0x140042c70
-// BSTArrayIterator<`anonymous namespace'::ModDamageData>::operator++   bstarray.inl:1729
-namespace f4m_140042c70 {
-struct Obj {
-    unsigned __int64 m_value;
-};
-Obj* BSTArrayIterator_op_increment_2(Obj* self) { self->m_value += 0x18; return self; }
-}   // namespace f4m_140042c70
-
-// @f4 0x140042ca0
-// LEVELED_OBJECT::`vector deleting destructor'
-namespace f4m_140042ca0 {
-// src: PC_PDB_2019 0x140042ca0
-// Shared/ExtraData/BGSObjectInstanceExtra.cpp: LEVELED_OBJECT::`vector deleting destructor'
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (DAT_1438cce00 != 2)
-        UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-class TESForm;
-struct ContainerItemExtra;
-
-struct LEVELED_OBJECT
-{
-    ~LEVELED_OBJECT();
-
-    TESForm* pForm;
-    ContainerItemExtra* pItemExtra;
-    unsigned short sCount;
-    unsigned short sLevel;
-    unsigned char cChanceNone;
-};
-
-// Destroys one LEVELED_OBJECT, or (flag 2) an array of them whose element count is stored just before the first.
-void* LEVELED_OBJECT_vector_deleting_destructor(LEVELED_OBJECT* pObject, unsigned int uiFlags)
-{
-    if (uiFlags & 2)
-    {
-        unsigned __int64* puiBlock = reinterpret_cast<unsigned __int64*>(pObject) - 1;
-        int iCount = *reinterpret_cast<int*>(puiBlock);
-        LEVELED_OBJECT* pElement = pObject + iCount;
-        while (--iCount >= 0)
-            (--pElement)->~LEVELED_OBJECT();
-        if (uiFlags & 1)
-            MemoryManager::GetSingleton().Deallocate(puiBlock, false);
-        return puiBlock;
-    }
-
-    pObject->~LEVELED_OBJECT();
-    if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pObject, false);
-    return pObject;
-}
-}   // namespace f4m_140042ca0
 
 // @f4 0x140042d80
 // BSTDataBuffer<1,BSDataBufferHeapAllocator>::`scalar deleting destructor'
@@ -6138,118 +5728,6 @@ void* BSTDataBuffer_scalar_deleting_destructor(void* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140042d80
-
-// @f4 0x140042fa0
-// ExtraDataList::AddExtra   extradatalist.h:857
-namespace f4m_140042fa0 {
-struct BSReadWriteLock
-{
-    void BSReadWriteLock_LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-struct BSAutoWriteLock_140042fa0
-{
-    explicit BSAutoWriteLock_140042fa0(BSReadWriteLock* l) throw() : lock(l) { lock->BSReadWriteLock_LockForWrite(); }
-    ~BSAutoWriteLock_140042fa0() throw()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
-
-struct Table_140042fa0
-{
-    uint8_t pad[0x18];
-};
-
-struct Result_140042fa0;
-
-Result_140042fa0* BaseExtraList_AddExtra(void* table, void* key) throw();
-
-struct Registry_140042fa0
-{
-    uint8_t pad00[8];
-    uint8_t table[0x18];        // 0x08
-    BSReadWriteLock lock;       // 0x20
-
-    Result_140042fa0* ExtraDataList_AddExtra(void* key);
-};
-
-Result_140042fa0* Registry_140042fa0::ExtraDataList_AddExtra(void* key)
-{
-    BSAutoWriteLock_140042fa0 guard(&lock);
-    return BaseExtraList_AddExtra(table, key);
-}
-}   // namespace f4m_140042fa0
-
-// @f4 0x1400430b0
-// BSTArray<`anonymous namespace'::ModDamageData,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1400430b0 {
-struct Anonymous_namespace_ModDamageData;  // `anonymous_namespace'::ModDamageData
-class ScrapHeap;
-
-// BSTArray<`anonymous_namespace'::ModDamageData, BSScrapArrayAllocator>
-struct Anonymous_namespace_ModDamageDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_ModDamageDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(`anonymous_namespace'::ModDamageData) */);
-}
-}   // namespace f4m_1400430b0
-
-// @f4 0x1400431d0
-// BSsprintf   bsstring_win32.h:86
-namespace f4m_1400431d0 {
-// src: forwards formatting arguments to the imported vsprintf_s and returns its result.
-int FormatTextBuffer(char* output, size_t capacity, const char* format, ...)
-{
-    va_list args;
-    va_start(args, format);
-    int length = vsprintf_s(output, capacity, format, args);
-    va_end(args);
-    return length;
-}
-}   // namespace f4m_1400431d0
-
-// @f4 0x1400432d0
-// BSTArray<`anonymous namespace'::ModDamageData,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1400432d0 {
-extern "C" void BSScrapArrayAllocator_Deallocate(void* p);
-
-void BSTArray_Clear_5(void* self, bool flag)
-{
-    if (*(void**)((char*)self + 8)) {
-        if (flag) BSScrapArrayAllocator_Deallocate(self);
-        *(uint32_t*)((char*)self + 0x18) = 0;
-    }
-}
-}   // namespace f4m_1400432d0
-
-// @f4 0x1400439d0
-// Actor::IsPlayerTeammate   actor.h:1821
-namespace f4m_1400439d0 {
-struct Record_1400439d0
-{
-    unsigned char unknown[0x2d0];
-    unsigned value;
-};
-
-unsigned Actor_IsPlayerTeammate(const Record_1400439d0* self)
-{
-    return (self->value >> 0x1a) & 1;
-}
-}   // namespace f4m_1400439d0
 
 // @f4 0x140043a40
 // BGSMod::Container::PropertyMods   bgsmod_container.h:186
@@ -6319,20 +5797,6 @@ Property::Mod* Container::PropertyMods(unsigned int& arCount) const
 
 }
 }   // namespace f4m_140043a40
-
-// @f4 0x140043b90
-// BSFadeNode::FlattenedGeometryData::QGeometry   bsfadenode.h:111
-namespace f4m_140043b90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* BSFadeNode_FlattenedGeometryData_QGeometry(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_140043b90
 
 // @f4 0x140043db0
 // RandomFloat0To1   bsrandom.h:91
@@ -6470,64 +5934,3 @@ void BSTDataBuffer<N, Allocator>::_AllocateBuffer(unsigned int auiSize)
 // src: PC_PDB_2019 0x140044640
 template void BSTDataBuffer<1, BSDataBufferHeapAllocator>::_AllocateBuffer(unsigned int);
 }   // namespace f4m_140044640
-
-// @f4 0x1429a2650
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a2660 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a2660
-
-// @f4 0x1429a2690
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429a26a0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a26a0
-
-// @f4 0x1429a26f0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a2700 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458cee84;
-extern "C" float DAT_1458cee88;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458cee84 = v;
-    DAT_1458cee88 = v;
-}
-}   // namespace f4m_1429a2700
-
-// @f4 0x1429a2720
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a2730 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458cee74;
-extern "C" float DAT_1458cee78;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458cee74 = v;
-    DAT_1458cee78 = v;
-}
-}   // namespace f4m_1429a2730

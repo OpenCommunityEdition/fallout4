@@ -8193,62 +8193,6 @@ bool CheckCanComment_f(void* source)
 }
 }   // namespace f4m_140f13f20
 
-// @f4 0x140f14050
-// <lambda_3a66876bfd113c1d1e5c4e12e03b7dc0>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f14060 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3a66876b_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140f14060
-
-// @f4 0x140f14160
-// <lambda_d45bae11224ca1074b8634ff4446061a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f14170 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_d45bae11_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140f14170
-
-// @f4 0x140f14180
-// <lambda_d45bae11224ca1074b8634ff4446061a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f14190 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_d45bae11(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140f14190
-
 // @f4 0x140f14490
 // <lambda_d8d3e44b2bc95c132638f1d5ee33569c>::operator()   processlists.cpp:328
 namespace f4m_140f144a0 {
@@ -10351,75 +10295,6 @@ void TESObjectREFR_ForEachInteraction(uint32_t ownerId, RegistryKey key)
 }
 }   // namespace f4m_140f16a00
 
-// @f4 0x140f16a60
-// ProcessLists::ForEachMagicTempEffect<`anonymous namespace'::FindTempEffectFunctor>   processlists.h:486
-namespace f4m_140f16a70 {
-struct RecursiveLock
-{
-    volatile long ownerThread;
-    volatile long depth;
-};
-
-void BSSpinLock_Lock(RecursiveLock* lock, uint32_t spins);
-
-struct Record;
-
-struct RecordList
-{
-    Record* entries;
-    uint32_t capacity;
-    uint32_t count;
-    void* allocator;
-};
-
-void BSTArray_ForEach(RecordList* list, const Record& record);
-
-struct LockedRecords
-{
-    uint8_t recordState[0x118];
-    RecordList records;
-    RecursiveLock lock;
-};
-
-struct LockScope
-{
-    RecursiveLock* lock;
-
-    void Enter(RecursiveLock& target)
-    {
-        lock = &target;
-        BSSpinLock_Lock(lock, 0);
-    }
-
-    void Leave()
-    {
-        if (lock)
-        {
-            const long depth = lock->depth;
-            const long remaining = depth - 1;
-            if (!remaining)
-            {
-                lock->ownerThread = remaining;
-                _mm_mfence();
-                _InterlockedCompareExchange(&lock->depth, remaining, depth);
-            }
-            else
-            {
-                _InterlockedDecrement(&lock->depth);
-            }
-        }
-    }
-};
-
-void ProcessLists_ForEachMagicTempEffect_3(LockedRecords* owner, const Record& record)
-{
-    LockScope scope;
-    scope.Enter(owner->lock);
-    BSTArray_ForEach(&owner->records, record);
-    scope.Leave();
-}
-}   // namespace f4m_140f16a70
-
 // @f4 0x140f16c60
 // LoadedReferenceMap::ForEachRef<<lambda_8375d86d92962eb67fd0128aaf07661b> >   bgsloadedreferencecollection.h:59
 namespace f4m_140f16c70 {
@@ -10499,84 +10374,6 @@ void AccessLockedKeyTable_140f16cb0(LockedKeyCollection* collection, uintptr_t k
     }
 }
 }   // namespace f4m_140f16cb0
-
-// @f4 0x140f16ce0
-// TESObjectCELL::ForEachReference<`anonymous namespace'::ChangeProcessLevelFunctor>   tesobjectcell.h:798
-namespace f4m_140f16cf0 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-int ChangeProcessLevelFunctor_op_call(void* context, void* entry);
-
-struct EntryOwner {
-    uint8_t field_00[0x70];
-    BSTArrayHeapAllocator entries;
-    BSTArrayBase entryCount;
-    uint8_t field_84[0x3c];
-    BSSpinLock lock;
-};
-
-int TESObjectCELL_ForEachReference(EntryOwner* owner, void* context)
-{
-    BSSpinLock* lock = &owner->lock;
-    BSSpinLock_Lock(lock, NULL);
-
-    int result = 1;
-    for (uint32_t i = owner->entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
-        void** entries = static_cast<void**>(owner->entries.data);
-        result = ChangeProcessLevelFunctor_op_call(context, &entries[i]);
-    }
-
-    if (lock) {
-        uint32_t lockCount = lock->lockCount;
-        if (lockCount - 1 == 0) {
-            lock->owningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
-        } else {
-            _InterlockedDecrement((long*)&lock->lockCount);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140f16cf0
-
-// @f4 0x140f16d80
-// TESObjectCELL::ForEachReference<`anonymous namespace'::ProcessActorsAnimationPoseFunctor>   tesobjectcell.h:798
-namespace f4m_140f16d90 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-int ProcessActorsAnimationPoseFunctor_op_call(void* context, void* entry);
-
-struct EntryOwner {
-    uint8_t field_00[0x70];
-    BSTArrayHeapAllocator entries;
-    BSTArrayBase entryCount;
-    uint8_t field_84[0x3c];
-    BSSpinLock lock;
-};
-
-int TESObjectCELL_ForEachReference_2(EntryOwner* owner, void* context)
-{
-    BSSpinLock* lock = &owner->lock;
-    BSSpinLock_Lock(lock, NULL);
-
-    int result = 1;
-    for (uint32_t i = owner->entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
-        void** entries = static_cast<void**>(owner->entries.data);
-        result = ProcessActorsAnimationPoseFunctor_op_call(context, &entries[i]);
-    }
-
-    if (lock) {
-        uint32_t lockCount = lock->lockCount;
-        if (lockCount - 1 == 0) {
-            lock->owningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
-        } else {
-            _InterlockedDecrement((long*)&lock->lockCount);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140f16d90
 
 // @f4 0x140f16e20
 // ProcessLists::GetActorsWithinRangeOfPoint<`anonymous namespace'::GetActorsAsREFRsbyPtrFunctorFilter<BSScrapArrayAllocator> >   processlists.cpp:6143
@@ -10912,21 +10709,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_140f17960
 
-// @f4 0x140f17d60
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140f17d70 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140f17d70
-
 // @f4 0x140f18060
 // BSTLocklessQueue::ObjMultiProdCons<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,1024,0>::ObjMultiProdCons<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,1024,0>
 namespace f4m_140f18070 {
@@ -11104,32 +10886,6 @@ void AllocatorArray::BSScrapArray_dtor_2()
 }
 }   // namespace f4m_140f18670
 
-// @f4 0x140f18990
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::~BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140f189a0 {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-
-void BSTArray_DestructItems(Array* apThis, uint32_t auiStart, uint32_t auiCount);
-void BSTArrayBase_dtor(BSTArrayBase* apThis);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apThis);
-
-void BSTArray_dtor_5(Array* apThis)
-{
-	if (apThis->kAlloc.data)
-	{
-		BSTArray_DestructItems(apThis, 0, apThis->kBase.size);
-		apThis->kAlloc.Deallocate();
-		apThis->kBase.size = 0;
-	}
-	BSTArrayBase_dtor(&apThis->kBase);
-	BSTArrayHeapAllocator_dtor(&apThis->kAlloc);
-}
-}   // namespace f4m_140f189a0
-
 // @f4 0x140f18c60
 // `anonymous namespace'::ChangeProcessLevelFunctor::~ChangeProcessLevelFunctor
 namespace f4m_140f18c70 {
@@ -11161,39 +10917,6 @@ void AllocatorArray::ChangeProcessLevelFunctor_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_140f18c70
-
-// @f4 0x140f18ce0
-// `anonymous namespace'::PackageLocationsAwaitingPaths::~PackageLocationsAwaitingPaths
-namespace f4m_140f18cf0 {
-struct StringEntry140f18cf0 {
-    volatile long refCount;
-};
-
-struct RefCounted140f18cf0 {
-    virtual void DeleteThis(uint32_t flags);
-
-    volatile long refCount;
-};
-
-struct Holder140f18cf0 {
-    void* unk00;
-    RefCounted140f18cf0* object;
-    StringEntry140f18cf0* entry;
-};
-
-void BSActorPathingMessageQueue_scalar_deleting_destructor(StringEntry140f18cf0* entry, uint32_t flags);
-
-// Drops the holder's references to its string entry and its object.
-void PackageLocationsAwaitingPaths_dtor(Holder140f18cf0* holder)
-{
-    StringEntry140f18cf0* entry = holder->entry;
-    if (entry && _InterlockedDecrement(&entry->refCount) == 0)
-        BSActorPathingMessageQueue_scalar_deleting_destructor(entry, 1);
-    RefCounted140f18cf0* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
-        object->DeleteThis(1);
-}
-}   // namespace f4m_140f18cf0
 
 // @f4 0x140f19080
 // `anonymous namespace'::GetActorsAsREFRsbyPtrFunctorFilter<BSScrapArrayAllocator>::operator()   processlists.cpp:6265
@@ -11229,32 +10952,6 @@ uint64_t GetActorsAsREFRsbyPtrFunctorFilter_op_call(uint64_t arg1, uint64_t arg2
     }
 }
 }   // namespace f4m_140f19090
-
-// @f4 0x140f190e0
-// `anonymous namespace'::GetActorsbyPtrFunctorFilter<BSScrapArrayAllocator>::operator()   processlists.cpp:6245
-namespace f4m_140f190f0 {
-extern "C" void BSTArray_Add_9(void* self, void* arg);
-
-struct Obj_140f190f0 {
-    void* unk00;
-    void* unk08;
-};
-
-struct Vtbl_140f190f0 {
-    void* unk00;
-    bool (*fn08)(void* self, void* arg);
-};
-
-extern "C" void GetActorsbyPtrFunctorFilter_op_call(Obj_140f190f0* self, void* arg)
-{
-    void* inner = self->unk08;
-    Vtbl_140f190f0* vtbl = *reinterpret_cast<Vtbl_140f190f0**>(inner);
-    void* a = *reinterpret_cast<void**>(arg);
-    if (vtbl->fn08(inner, a)) {
-        BSTArray_Add_9(self->unk00, arg);
-    }
-}
-}   // namespace f4m_140f190f0
 
 // @f4 0x140f19120
 // `anonymous namespace'::ChangeProcessLevelFunctor::operator()   processlists.cpp:2543
@@ -11365,116 +11062,6 @@ int ChangeProcessLevelFunctor_op_call(Context* context, Topic** handle)
 }
 }   // namespace f4m_140f19130
 
-// @f4 0x140f19270
-// `anonymous namespace'::CountSavedTempEffectsVisitor::operator()   processlists.cpp:5021
-namespace f4m_140f19280 {
-struct Arg1;
-class Type1_0;
-struct Object;
-
-struct Arg1
-{
-	Type1_0* p0;
-};
-
-class Type1_0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual unsigned char V45();
-};
-
-struct Object
-{
-	unsigned int u0;
-};
-
-
-
-unsigned int CountSavedTempEffectsVisitor_op_call(Object* apThis, Arg1* apArg1)
-{
-	unsigned char r0 = apArg1->p0->V45();
-	if ((unsigned char)r0)
-	{
-	++apThis->u0;
-	}
-	return 1;
-}
-}   // namespace f4m_140f19280
-
-// @f4 0x140f192a0
-// `anonymous namespace'::DetachTempEffectFunctor::operator()   processlists.cpp:434
-namespace f4m_140f192b0 {
-extern "C" void TaskQueueInterface_QueueDetachTempEffect(void* self);
-extern "C" void* TaskQueueInterface_pInstance;
-
-struct Vtbl_140f192b0 {
-    uint8_t unk00[0x150];
-    void* (__fastcall* fn150)(void* self);
-};
-
-struct Obj_140f192b0 {
-    Vtbl_140f192b0* vtable;
-};
-
-extern "C" int DetachTempEffectFunctor_op_call(uint8_t* self, Obj_140f192b0* obj)
-{
-    if (obj != nullptr) {
-        if (*self != 0) {
-            obj->vtable->fn150(obj);
-            return 1;
-        }
-        TaskQueueInterface_QueueDetachTempEffect(TaskQueueInterface_pInstance);
-    }
-    return 1;
-}
-}   // namespace f4m_140f192b0
-
 // @f4 0x140f192e0
 // `anonymous namespace'::FindTempEffectFunctor::operator()   processlists.cpp:363
 namespace f4m_140f192f0 {
@@ -11507,107 +11094,6 @@ uint64_t FindTempEffectFunctor_op_call(uint64_t arg1, uint64_t arg2)
     return static_cast<uint8_t>(value831 == static_cast<uint64_t>(0));
 }
 }   // namespace f4m_140f192f0
-
-// @f4 0x140f19340
-// `anonymous namespace'::FinishLoadTempEffectVisitor::operator()   processlists.cpp:5072
-namespace f4m_140f19350 {
-struct Cls_140f19350_rdi {
-    void* ptr;
-};
-
-struct Cls_140f19350_rbx {
-    void* ptr;
-};
-
-extern "C" int FinishLoadTempEffectVisitor_op_call(Cls_140f19350_rdi* a, Cls_140f19350_rbx* b)
-{
-    void* obj = b->ptr;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    typedef bool (*Fn168)(void*);
-    bool result = reinterpret_cast<Fn168>(vtbl[0x168 / 8])(obj);
-    if (result) {
-        void* obj2 = b->ptr;
-        void* arg = a->ptr;
-        void** vtbl2 = *reinterpret_cast<void***>(obj2);
-        typedef void (*Fn190)(void*, void*);
-        reinterpret_cast<Fn190>(vtbl2[0x190 / 8])(obj2, arg);
-    }
-    return 1;
-}
-}   // namespace f4m_140f19350
-
-// @f4 0x140f193d0
-// `anonymous namespace'::MovementControllerAIAdapter::operator()   processlists.cpp:6432
-namespace f4m_140f193e0 {
-// MovementControllerAIAdapter_op_call: calls virtual function 1 of the object held at +0x08.
-// src: reasoned (name unknown)
-class Inner_140f193e0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();  // 08
-};
-
-struct Object_140f193e0 {
-    uint64_t unk00;  // 00
-    Inner_140f193e0* inner;  // 08
-
-    void MovementControllerAIAdapter_op_call();
-};
-
-void Object_140f193e0::MovementControllerAIAdapter_op_call()
-{
-    inner->Unk01();
-}
-}   // namespace f4m_140f193e0
-
-// @f4 0x140f193e0
-// `anonymous namespace'::PopMatchingEffectsFunctor::operator()   processlists.cpp:264
-namespace f4m_140f193f0 {
-struct Cls_140f193f0 {
-    void* vtable;
-};
-
-extern "C" int PopMatchingEffectsFunctor_op_call(Cls_140f193f0* self, Cls_140f193f0* other)
-{
-    if (other != nullptr) {
-        typedef bool (*Fn1a8)(void*);
-        if (reinterpret_cast<Fn1a8>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other->vtable) + 0x1a8))(other)) {
-            typedef bool (*Fn1b0)(void*, void*);
-            if (reinterpret_cast<Fn1b0>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other->vtable) + 0x1b0))(other, self->vtable)) {
-                typedef void (*Fn1c0)(void*);
-                reinterpret_cast<Fn1c0>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other->vtable) + 0x1c0))(other);
-            }
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_140f193f0
-
-// @f4 0x140f19530
-// `anonymous namespace'::PushMatchingEffectsFunctor::operator()   processlists.cpp:242
-namespace f4m_140f19540 {
-typedef uint64_t (*MemberCallback140f19540_1b)(uint64_t);
-typedef uint64_t (*MemberCallback140f19540_2e)(uint64_t, uint64_t);
-typedef uint64_t (*MemberCallback140f19540_3e)(uint64_t);
-
-uint32_t PushMatchingEffectsFunctor_op_call(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult271 = (*reinterpret_cast<const MemberCallback140f19540_1b*>(value211 + 0x1a8))(arg2);
-        if (!(static_cast<uint8_t>(callResult271) == 0)) {
-            const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arg2);
-            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg1);
-            const uint64_t callResult461 = (*reinterpret_cast<const MemberCallback140f19540_2e*>(value371 + 0x1b0))(arg2, value401);
-            if (!(static_cast<uint8_t>(callResult461) == 0)) {
-                const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg2);
-                (*reinterpret_cast<const MemberCallback140f19540_3e*>(value561 + 0x1b8))(arg2);
-            }
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_140f19540
 
 // @f4 0x140f195c0
 // `anonymous namespace'::SaveTempEffectVisitor::operator()   processlists.cpp:5045
@@ -11714,68 +11200,6 @@ MovementControllerAIAdapter* MovementControllerAIAdapter_scalar_deleting_destruc
     return adapter;
 }
 }   // namespace f4m_140f19a50
-
-// @f4 0x140f19a90
-// `anonymous namespace'::PackageLocationsAwaitingPaths::`scalar deleting destructor'
-namespace f4m_140f19aa0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    int m0; // +0x0
-};
-
-struct Object3
-{
-    virtual void vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSActorPathingMessageQueue_scalar_deleting_destructor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* PackageLocationsAwaitingPaths_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    if (apArg1->m10 != 0)
-    {
-        void* value = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m0) == 0)
-        {
-            BSActorPathingMessageQueue_scalar_deleting_destructor(value, 1);
-        }
-    }
-    if (apArg1->m8 != 0)
-    {
-        Object3* value2 = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
-        {
-            value2->vf0(1);
-        }
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140f19aa0
 
 // @f4 0x140f19b20
 // ProcessListMovementInterface::`scalar deleting destructor'
@@ -11888,84 +11312,6 @@ uint32_t BSTArray_Add_12(ActorProcessArray* this_)
 }
 }   // namespace f4m_140f19cc0
 
-// @f4 0x140f19d10
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140f19d20 {
-struct RefCountedA_140f19d20
-{
-    void* pad00;
-    uint32_t refCount;      // 0x08
-};
-
-struct RefCountedB_140f19d20
-{
-    uint32_t refCount;      // 0x00
-};
-
-struct PtrA_140f19d20
-{
-    PtrA_140f19d20(const PtrA_140f19d20& other) : ptr(other.ptr)
-    {
-        if (other.ptr)
-            _InterlockedIncrement((long*)&other.ptr->refCount);
-    }
-    RefCountedA_140f19d20* ptr;
-};
-
-struct PtrB_140f19d20
-{
-    PtrB_140f19d20(const PtrB_140f19d20& other) : ptr(other.ptr)
-    {
-        if (other.ptr)
-            _InterlockedIncrement((long*)&other.ptr->refCount);
-    }
-    RefCountedB_140f19d20* ptr;
-};
-
-struct Element_140f19d20
-{
-    Element_140f19d20(const Element_140f19d20& other) : id(other.id), first(other.first), second(other.second) {}
-
-    uint32_t id;                        // 0x00
-    PtrA_140f19d20 first;               // 0x08
-    PtrB_140f19d20 second;              // 0x10
-};
-
-struct Array_140f19d20 : public BSTArrayHeapAllocator
-{
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_Add_13(Array_140f19d20* array, const Element_140f19d20* element)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t capacity = array->capacity;
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Element_140f19d20));
-    if (index != 0xffffffff)
-        new ((Element_140f19d20*)array->data + index) Element_140f19d20(*element);
-    return index;
-}
-}   // namespace f4m_140f19d20
-
-// @f4 0x140f1a370
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140f1a380 {
-struct Anonymous_namespace_PackageLocationsAwaitingPaths;  // `anonymous_namespace'::PackageLocationsAwaitingPaths
-
-// BSTArray<`anonymous_namespace'::PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>
-struct Anonymous_namespace_PackageLocationsAwaitingPathsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Anonymous_namespace_PackageLocationsAwaitingPathsArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(`anonymous_namespace'::PackageLocationsAwaitingPaths) */);
-}
-}   // namespace f4m_140f1a380
-
 // @f4 0x140f1a4c0
 // LowListIndex::CheckTime   processlists.cpp:769
 namespace f4m_140f1a4d0 {
@@ -11983,34 +11329,6 @@ extern "C" uint8_t LowListIndex_CheckTime(uint8_t flag)
     return LowListIndex_bTimeout;
 }
 }   // namespace f4m_140f1a4d0
-
-// @f4 0x140f1a620
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140f1a630 {
-// BSTArray_Clear_5: empties a heap array: when it has a buffer, destroys its elements (BSTArray_DestructItems over the whole
-// range), gives the buffer back when asked, and sets the size to 0. The array uses include/ BSTArray.h; the owning
-// struct is a private stand-in in own words.
-
-struct ElementArray
-{
-    void BSTArray_Clear_5(bool release);
-    void BSTArray_DestructItems(uint32_t first, uint32_t count);   // destroys a range of elements
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void ElementArray::BSTArray_Clear_5(bool release)
-{
-    if (allocator.data)
-    {
-        BSTArray_DestructItems(0, base.size);
-        if (release)
-            allocator.Deallocate();
-        base.size = 0;
-    }
-}
-}   // namespace f4m_140f1a630
 
 // @f4 0x140f1a870
 // BSTObjectArena<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
@@ -12090,29 +11408,6 @@ void ProcessListMovementInterface_ForEachMovementController(void* a1, void* a2)
 }
 }   // namespace f4m_140f1abb0
 
-// @f4 0x140f1abd0
-// ProcessListMovementInterface::ForOneMovementController   processlists.cpp:6117
-namespace f4m_140f1abe0 {
-extern void* DAT_1458cee98;
-void ProcessLists_ForOneMovementController(void*);
-
-void ProcessListMovementInterface_ForOneMovementController()
-{
-    ProcessLists_ForOneMovementController(DAT_1458cee98);
-}
-}   // namespace f4m_140f1abe0
-
-// @f4 0x140f1ac20
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::GetIndex   bstarray.inl:865
-namespace f4m_140f1ac30 {
-typedef uint8_t Entry[24];
-
-// src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count18ByteEntriesFrom0To0_140f1ac30(const Entry* const* start, const Entry* const* finish) {
-    return finish[0] - start[0];
-}
-}   // namespace f4m_140f1ac30
-
 // @f4 0x140f1ac80
 // ProcessListMovementInterface::GetMovementState   processlists.cpp:6113
 namespace f4m_140f1ac90 {
@@ -12164,23 +11459,6 @@ void ProcessListMovementInterface_IsPlayerWaiting()
     PlayerCharacter_IsSleepingorResting(pPlayer_f);
 }
 }   // namespace f4m_140f1aed0
-
-// @f4 0x140f1aef0
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140f1af00 {
-struct Anonymous_namespace_PackageLocationsAwaitingPaths;  // `anonymous_namespace'::PackageLocationsAwaitingPaths
-
-// BSTArray<`anonymous_namespace'::PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>
-struct Anonymous_namespace_PackageLocationsAwaitingPathsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_PackageLocationsAwaitingPathsArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 24  /* sizeof(`anonymous_namespace'::PackageLocationsAwaitingPaths) */);
-}
-}   // namespace f4m_140f1af00
 
 // @f4 0x140f1b050
 // LowListIndex::Next   processlists.cpp:719
@@ -12669,122 +11947,6 @@ void BSSimpleList_Remove(ActorHandleList* apList, const ActorHandle& arItem, Act
 }
 }   // namespace f4m_140f1b4c0
 
-// @f4 0x140f1b5e0
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_140f1b5f0 {
-extern void BSTArray_DestructItems(uint8_t*, uint32_t, uint32_t);
-
-// src: REASONED destroys the selected elements before moving the survivors and updating the count.
-void DestroyAndEraseRangeOfItemSize18(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    if (count == entries->size) {
-        if (heap->data) {
-            BSTArray_DestructItems(fields, 0, entries->size);
-            entries->size = 0;
-        }
-        return;
-    }
-    BSTArray_DestructItems(fields, first, count);
-    uint32_t remaining = entries->size - first - count;
-    entries->MoveItems(heap->data, first, first + count, remaining, 0x18);
-    entries->size -= count;
-}
-}   // namespace f4m_140f1b5f0
-
-// @f4 0x140f1b9c0
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::RemoveAt   bstarray.inl:1076
-namespace f4m_140f1b9d0 {
-// An element of 24 bytes.
-struct Entry18
-{
-	uint64_t m_value00;
-	uint64_t m_value08;
-	uint64_t m_value10;
-};
-
-// An iterator over the array: a pointer to the element.
-struct EntryIterator
-{
-	EntryIterator(Entry18* a_entry) : m_entry(a_entry) {}
-
-	Entry18* m_entry;
-};
-
-// A BSTArray of 24-byte elements.
-struct EntryArray_140f1b9d0 : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-
-	void BSTArray_Remove_3(uint32_t a_index, uint32_t a_count);
-	EntryIterator BSTArray_RemoveAt(const EntryIterator& a_where);
-};
-
-// Removes the element the iterator points at and returns an iterator to the element that took its place.
-EntryIterator EntryArray_140f1b9d0::BSTArray_RemoveAt(const EntryIterator& a_where)
-{
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
-	BSTArray_Remove_3(index, 1);
-	if (size == 0)
-		return EntryIterator(0);
-	return EntryIterator((Entry18*)data + index);
-}
-}   // namespace f4m_140f1b9d0
-
-// @f4 0x140f1bac0
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1121
-namespace f4m_140f1bad0 {
-// An element of 24 bytes.
-struct Entry18
-{
-	uint64_t m_value00;
-	uint64_t m_value08;
-	uint64_t m_value10;
-};
-
-// An iterator over the array: a pointer to the element.
-struct EntryIterator
-{
-	EntryIterator(Entry18* a_entry) : m_entry(a_entry) {}
-
-	Entry18* m_entry;
-};
-
-// A BSTArray of 24-byte elements.
-struct EntryArray_140f1bad0 : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-
-	void BSTArray_RemoveFast_2(uint32_t a_index, uint32_t a_count);
-	EntryIterator BSTArray_RemoveFast_3(const EntryIterator& a_where);
-};
-
-// Removes the element the iterator points at and returns an iterator to the element that took its place.
-EntryIterator EntryArray_140f1bad0::BSTArray_RemoveFast_3(const EntryIterator& a_where)
-{
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
-	BSTArray_RemoveFast_2(index, 1);
-	if (size == 0)
-		return EntryIterator(0);
-	return EntryIterator((Entry18*)data + index);
-}
-}   // namespace f4m_140f1bad0
-
-// @f4 0x140f1bb50
-// BSTArray<`anonymous namespace'::PackageLocationsAwaitingPaths,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_140f1bb60 {
-extern void BSTArray_DestructItems(void* self, uint32_t index, uint32_t count);
-
-void BSTArray_RemoveFast_2(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    BSTArray_DestructItems(self, index, count);
-    base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x18);
-    base->size -= count;
-}
-}   // namespace f4m_140f1bb60
-
 // @f4 0x140f1bd00
 // BSSimpleList<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >::RemoveHead   bssimplelist.inl:190
 namespace f4m_140f1bd10 {
@@ -13008,18 +12170,6 @@ void ActorRelativeToPlayer_init_ActorsA()
 }
 }   // namespace f4m_142aad280
 
-// @f4 0x142aad290
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_142aad2a0 {
-void atexit_f(void (*)());
-void BSAttachTechniques_destroy_AttachTechniqueM();
-
-void BSAttachTechniques_init_AttachTechniqueM()
-{
-    atexit_f(BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_142aad2a0
-
 // @f4 0x142aad2f0
 // ProcessListJobs::`dynamic initializer for 'MFJobDataA''   processlists.cpp:1480
 namespace f4m_142aad300 {
@@ -13143,31 +12293,6 @@ void init_TempChangeListLock()
 }
 }   // namespace f4m_142aad410
 
-// @f4 0x142aad770
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aad780 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aad780
-
-// @f4 0x142aad890
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aad8a0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aad8a0
-
 // @f4 0x142aadb10
 // `dynamic initializer for 'processListMovementInterfaceSingleton''   processlists.cpp:6134
 namespace f4m_142aadb20 {
@@ -13182,38 +12307,6 @@ void init_processListMovementInterfaceSingleton()
     atexit_f(destroy_processListMovementInterfaceSingleton);
 }
 }   // namespace f4m_142aadb20
-
-// @f4 0x142aadbf0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aadc00 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad27e4;
-extern float DAT_145ad27e8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad27e4 = fBS2HkScaleSC_f;
-	DAT_145ad27e8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aadc00
-
-// @f4 0x142aadc20
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aadc30 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad27d4;
-extern float DAT_145ad27d8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad27d4 = fHk2BSScaleSC;
-	DAT_145ad27d8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aadc30
 
 // @f4 0x142be44a0
 // `dynamic atexit destructor for 'LowListIndex::EndEvent''
@@ -13297,17 +12390,6 @@ void DestroyActorProcessDataA()
     BSTArrayHeapAllocator_dtor(&ProcessListJobs_ActorProcessDataA);
 }
 }   // namespace f4m_142be4590
-
-// @f4 0x142be4610
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142be4620 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_143797988;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM() { BSTScatterTableBase_dtor(&DAT_143797988); }
-}   // namespace f4m_142be4620
 
 // @f4 0x142be4620
 // ProcessListJobs::`dynamic atexit destructor for 'MFJobDataA''

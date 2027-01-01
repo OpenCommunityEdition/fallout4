@@ -131,37 +131,3 @@ void hkDebugCommandProcessor::print(const hkCommand& command, hkOstream& stream)
     }
 }
 }   // namespace f4m_141769c40
-
-// @f4 0x141769d20
-// hkDebugLineCommand::printCommand   hkdebugcommands.cpp:33
-namespace f4m_141769d30 {
-class hkVector4f {
-public:
-    float m_quad[4];
-};
-
-class hkOstream {
-public:
-    hkOstream& operator<<(const char* str);
-    hkOstream& operator<<(const hkVector4f& v);
-    hkOstream& operator<<(unsigned int val);
-};
-
-struct hkDebugCommand {
-    uint64_t m_pad;
-};
-
-struct hkDebugLineCommand : hkDebugCommand {
-    unsigned int m_color;
-    uint32_t m_pad0C;
-    hkVector4f m_start;
-    hkVector4f m_end;
-
-    void printCommand(hkOstream& out) const;
-};
-
-// src: PC_PDB_2019 0x141769d30
-void hkDebugLineCommand::printCommand(hkOstream& out) const {
-    out << "hkDebugLineCommand Start=" << m_start << " End=" << m_end << " Color=" << m_color;
-}
-}   // namespace f4m_141769d30

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpVehicleBrake;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/physics/physics/extensions/vehicle/brake/default/hknpvehicledefaultbrake.h"
 #include "havok/physics/physics/extensions/vehicle/brake/hknpvehiclebrake.h"

@@ -5,17 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a89520
-// hkpConstraintData::staticClass   hkpconstraintdatareflection.cpp:121
-namespace f4m_141a89530 {
-extern unsigned char hkpConstraintDataClass_f[];
-
-void* hkpConstraintData_staticClass()
-{
-    return hkpConstraintDataClass_f;
-}
-}   // namespace f4m_141a89530
-
 // @f4 0x142ae9180
 // `dynamic initializer for 'hkpConstraintDataClass''   hkpconstraintdatareflection.cpp:118
 namespace f4m_142ae9190 {

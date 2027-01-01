@@ -191,34 +191,6 @@ BSGFxDisplayObject::DisplayObjectInit::DisplayObjectInit(const char* apSymbolNam
 }
 }   // namespace f4m_14210d040
 
-// @f4 0x14210d170
-// BSGFxDisplayObject::BSGFxDisplayObject   bsgfxdisplayobject.cpp:59
-namespace f4m_14210d180 {
-struct Member8
-{
-	char data[0x38];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-};
-void BSGFxObject_ctor(void* apThis);
-extern void* DAT_142eb4ba8[];
-
-Object* BSGFxDisplayObject_ctor(Object* apThis)
-{
-	BSGFxObject_ctor(&apThis->k8);
-	apThis->pVtable = DAT_142eb4ba8;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	return apThis;
-}
-}   // namespace f4m_14210d180
-
 // @f4 0x14210d1b0
 // BSGFxDisplayObject::BSGFxDisplayObject   bsgfxdisplayobject.cpp:71
 namespace f4m_14210d1c0 {
@@ -404,92 +376,6 @@ uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, u
     return a0;
 }
 }   // namespace f4m_14210d4d0
-
-// @f4 0x14210d5f0
-// BSGFxDisplayObject::GotoAndPlay   bsgfxdisplayobject.cpp:517
-namespace f4m_14210d600 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-	char pad10[0x8];
-	unsigned __int64 u18;
-};
-
-void Value_ObjectInterface_GotoAndPlay(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
-
-void BSGFxDisplayObject_GotoAndPlay(Object* apThis, unsigned __int64 auiArg1)
-{
-	Value_ObjectInterface_GotoAndPlay(apThis->u8, apThis->u18, auiArg1, 0);
-}
-}   // namespace f4m_14210d600
-
-// @f4 0x14210d610
-// BSGFxDisplayObject::GotoAndStop   bsgfxdisplayobject.cpp:527
-namespace f4m_14210d620 {
-void Value_ObjectInterface_GotoAndPlay(void* target, void* context, void* value, bool flag);
-
-// Reasoned: forwards the value to the target at 0x08 with the context at 0x18 (flag set).
-struct FUN_14210d620_Owner
-{
-    void BSGFxDisplayObject_GotoAndStop(void* value);
-
-    uint64_t unk00;
-    void*    target;  // 0x08
-    uint64_t unk10;
-    void*    context; // 0x18
-};
-
-void FUN_14210d620_Owner::BSGFxDisplayObject_GotoAndStop(void* value)
-{
-    Value_ObjectInterface_GotoAndPlay(target, context, value, true);
-}
-}   // namespace f4m_14210d620
-
-// @f4 0x14210d630
-// BSGFxDisplayObject::GotoAndPlayI   bsgfxdisplayobject.cpp:522
-namespace f4m_14210d640 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-	char pad10[0x8];
-	unsigned __int64 u18;
-};
-
-void Value_ObjectInterface_GotoAndPlay_2(unsigned __int64, unsigned __int64, unsigned int, unsigned int);
-
-void BSGFxDisplayObject_GotoAndPlayI(Object* apThis, unsigned int auiArg1)
-{
-	Value_ObjectInterface_GotoAndPlay_2(apThis->u8, apThis->u18, (unsigned int)auiArg1, 0);
-}
-}   // namespace f4m_14210d640
-
-// @f4 0x14210d650
-// BSGFxDisplayObject::GotoAndStopI   bsgfxdisplayobject.cpp:532
-namespace f4m_14210d660 {
-void Value_ObjectInterface_GotoAndPlay_2(void* target, void* context, uint32_t value, bool flag);
-
-// Reasoned: forwards the value to the target at 0x08 with the context at 0x18 (flag set).
-struct FUN_14210d660_Owner
-{
-    void BSGFxDisplayObject_GotoAndStopI(uint32_t value);
-
-    uint64_t unk00;
-    void*    target;  // 0x08
-    uint64_t unk10;
-    void*    context; // 0x18
-};
-
-void FUN_14210d660_Owner::BSGFxDisplayObject_GotoAndStopI(uint32_t value)
-{
-    Value_ObjectInterface_GotoAndPlay_2(target, context, value, true);
-}
-}   // namespace f4m_14210d660
 
 // @f4 0x14210d670
 // BSGFxDisplayObject::SetText   bsgfxdisplayobject.cpp:537

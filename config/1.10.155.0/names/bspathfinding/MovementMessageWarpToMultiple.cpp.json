@@ -22,7 +22,6 @@
 "?DAT_143032e38@f4m_142535db0@@3PAPEAXA": "??_7MovementMessageWarpToMultiple@@6B@",
 "?DAT_146594a80@f4m_142b3c500@@3PAEA": "?autoRegisterMovementMessageWarpToMultiple@?A0xb6446703@@3U?$AutoRegisterPathing@VMovementMessageWarpToMultiple@@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@A",
 "?DAT_146594a80@f4m_142c03180@@3PEAXEA": "?autoRegisterMovementMessageWarpToMultiple@?A0xb6446703@@3U?$AutoRegisterPathing@VMovementMessageWarpToMultiple@@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@A",
-"?MovementMessageWarpToMultiple_FixupNumericID@f4m_142535f00@@YAXPEAVMovementMessageWarpToMultiple@1@@Z": "?FixupNumericID@MovementMessageWarpToMultiple@@UEAAXAEAVBSPathingNumericIDVisitor@@@Z",
 "?MovementMessageWarpToMultiple_GetClassType@f4m_142535e20@@YAHXZ": "?GetClassType@MovementMessageWarpToMultiple@@SAIXZ",
 "?MovementMessageWarpToMultiple_GetType@f4m_142535de0@@YAHXZ": "?GetType@MovementMessageWarpToMultiple@@UEBAIXZ",
 "?MovementMessageWarpToMultiple_Read@f4m_142535ee0@@YAXPEAUObj@1@_K@Z": "?Read@MovementMessageWarpToMultiple@@UEAAXAEAVBSPathingStreamRead@@@Z",

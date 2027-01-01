@@ -19,17 +19,13 @@
 "?displayArrow@hkDebugDisplayHandler@f4m_1419cf930@@QEAAXAEBVhkVector4f@2@0IHH@Z": "?displayArrow@hkDebugDisplayHandler@@QEAAXAEBVhkVector4f@@0IHH@Z",
 "?displayArrow@hkDebugDisplayHandler@f4m_1419cfaf0@@QEAAXAEBVhkVector4f@@0IHH@Z": "?displayArrow@hkDebugDisplayHandler@@QEAAXAEBVhkVector4f@@0IHH@Z",
 "?displayFrame@hkDebugDisplayHandler@f4m_1419cf930@@QEAAXAEBVhkQsTransformf@2@MHH@Z": "?displayFrame@hkDebugDisplayHandler@@QEAAXAEBVhkQsTransformf@@MHH@Z",
-"?displayFrame@hkDebugDisplayHandler@f4m_1419cfa90@@QEAAXAEBVhkQsTransformf@2@MHH@Z": "?displayFrame@hkDebugDisplayHandler@@QEAAXAEBVhkQsTransformf@@MHH@Z",
-"?displayFrame@hkDebugDisplayHandler@f4m_1419cfa90@@QEAAXAEBVhkTransformf@2@MHH@Z": "?displayFrame@hkDebugDisplayHandler@@QEAAXAEBVhkTransformf@@MHH@Z",
 "?displayStar@hkDebugDisplayHandler@f4m_1419cfe60@@QEAAXAEBVhkVector4f@2@MIHH@Z": "?displayStar@hkDebugDisplayHandler@@QEAAXAEBVhkVector4f@@MIHH@Z",
 "?hkColor_BLUE@f4m_1419cf930@@3IB": "?BLUE@hkColor@@2IB",
 "?hkColor_GREEN@f4m_1419cf930@@3IB": "?GREEN@hkColor@@2IB",
 "?hkColor_RED@f4m_1419cf930@@3IB": "?RED@hkColor@@2IB",
-"?hkQsTransformf_setFromTransform@hkQsTransformf@f4m_1419cfa90@@QEAAXAEBVhkTransformf@2@@Z": "?setFromTransform@hkQsTransformf@@QEAAXAEBVhkTransformf@@@Z",
 "?set@hkMatrix4f@f4m_1419cf680@@QEAAXAEBVhkQsTransformf@2@@Z": "?set@hkMatrix4f@@QEAAXAEBVhkQsTransformf@@@Z",
 "?setTransformedPos@hkVector4f@f4m_1419cf930@@QEAAXAEBVhkQsTransformf@2@AEBV12@@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkQsTransformf@@AEBV1@@Z",
 "?skinGeometry@hkDebugDisplayHandler@f4m_1419cf790@@QEAA?AUhkResult@@PEA_KHPEBVhkQsTransformf@@HAEBV4@H@Z": "?skinGeometry@hkDebugDisplayHandler@@QEAA?AUhkResult@@PEA_KHPEBVhkQsTransformf@@HAEBV3@H@Z",
-"?updateGeometries@hkDebugDisplayHandler@f4m_1419cf6e0@@UEAA?AUhkResult@2@PEBVhkTransformf@2@PEB_KHH@Z": "?updateGeometries@hkDebugDisplayHandler@@UEAA?AUhkResult@@PEBVhkTransformf@@PEB_KHH@Z",
 "?updateGeometry@hkDebugDisplayHandler@f4m_1419cf680@@QEAA?AUhkResult@2@AEBVhkQsTransformf@2@_KH@Z": "?updateGeometry@hkDebugDisplayHandler@@QEAA?AUhkResult@@AEBVhkQsTransformf@@_KH@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }

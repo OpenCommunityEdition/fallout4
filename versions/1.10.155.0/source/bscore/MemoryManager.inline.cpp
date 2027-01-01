@@ -5,6 +5,7 @@ class __declspec(dllexport) IMemoryStore;
 namespace CompactingStore { class __declspec(dllexport) Store; }
 class __declspec(dllexport) MemoryManager;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -47,3 +48,8 @@ template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapA
 template void BSTEventSource<MemoryManagement::PMPEvent>::UnregisterSink(BSTEventSink<MemoryManagement::PMPEvent> *);
 template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *> BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *> BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template MemoryManagement::TrackExternalStoreEntry * BSAtomicCompareExchange<MemoryManagement::TrackExternalStoreEntry *>(MemoryManagement::TrackExternalStoreEntry *volatile *, MemoryManagement::TrackExternalStoreEntry *, MemoryManagement::TrackExternalStoreEntry *);
+template MemoryManagement::TrackExternalStoreEntry * BSAtomicCompareExchange<MemoryManagement::TrackExternalStoreEntry *>(MemoryManagement::TrackExternalStoreEntry *volatile *, MemoryManagement::TrackExternalStoreEntry *, MemoryManagement::TrackExternalStoreEntry *, BSIntToType<8>);
+#endif

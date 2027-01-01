@@ -1,8 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESScriptFunctions_Console.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSBitReader;
+struct __declspec(dllexport) BSPathingFaceTarget;
 class __declspec(dllexport) BSStream;
 class __declspec(dllexport) ConsoleData;
+struct __declspec(dllexport) DistanceFromPointToPathInfo;
 class __declspec(dllexport) IUIMessageData;
+class __declspec(dllexport) MobIterOperator;
 namespace BSScript { class __declspec(dllexport) PropertyTypeInfo; }
 namespace BSScript { class __declspec(dllexport) TypeInfo; }
 namespace BSScript { class __declspec(dllexport) Variable; }
@@ -14,19 +18,23 @@ class __declspec(dllexport) CombatDebugManager;
 class __declspec(dllexport) NavMeshCoverGenerator;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) Main;
+class __declspec(dllexport) Sky;
 namespace BSCoreUtils { struct __declspec(dllexport) StackTrace; }
 class __declspec(dllexport) ImageSpaceManager;
 class __declspec(dllexport) BGSImpactDataSet;
 class __declspec(dllexport) NiLight;
 class __declspec(dllexport) BGSTerrainManager;
 class __declspec(dllexport) NiTexture;
+class __declspec(dllexport) BSShaderManager;
 struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) NiRTTI;
 class __declspec(dllexport) TESQuestStageItem;
 class __declspec(dllexport) BSUtilities;
+class __declspec(dllexport) TESQuestTarget;
 class __declspec(dllexport) TESTopic;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) TESWaterSystem;
+class __declspec(dllexport) VatsEffectTarget;
 class __declspec(dllexport) BGSActionData;
 class __declspec(dllexport) NiStream;
 class __declspec(dllexport) ImageSpaceEffectAmbientOcclusion;
@@ -48,7 +56,7 @@ class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) ProcessLists;
 class __declspec(dllexport) Console;
-class __declspec(dllexport) bhkCharacterController;
+class __declspec(dllexport) BGSListForm;
 namespace BSScript { class __declspec(dllexport) Object; }
 class __declspec(dllexport) ActionOutput;
 class __declspec(dllexport) BSMeshCombinerComputeShader;
@@ -65,10 +73,12 @@ class __declspec(dllexport) TESImageSpaceModifier;
 class __declspec(dllexport) NiCamera;
 class __declspec(dllexport) BSPSysMultiTargetEmitterCtlr;
 class __declspec(dllexport) BSFaceGenAnimationData;
+class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) NiPSysEmitterCtlr;
 class __declspec(dllexport) BSTaskThread;
 class __declspec(dllexport) ImageSpaceModifierInstance;
 class __declspec(dllexport) MenuTopicManager;
+class __declspec(dllexport) CombatController;
 class __declspec(dllexport) Atmosphere;
 
 #include <functional>
@@ -80,8 +90,11 @@ class __declspec(dllexport) Atmosphere;
 #include <xrefwrap>
 #include <xtr1common>
 #include <xutility>
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bsperformancetimer.h"
@@ -104,8 +117,11 @@ class __declspec(dllexport) Atmosphere;
 #include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
-#include "bshavok/bhkcharactercontroller.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsbitstream.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsocclusionshape.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -114,6 +130,7 @@ class __declspec(dllexport) Atmosphere;
 #include "bsmain/bspsysmultitargetemitterctlr.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsreference.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bsstream.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/bsutilities.h"
@@ -125,14 +142,20 @@ class __declspec(dllexport) Atmosphere;
 #include "bsmenu/ui.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bspathfinding/bspathingfacetarget.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/imovementsetgoal.h"
 #include "bspathfinding/imovementsetstate.h"
 #include "bspathfinding/imovementstate.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsresource/bsresourceutil.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
@@ -143,15 +166,19 @@ class __declspec(dllexport) Atmosphere;
 #include "bsshader/bsfogproperty.h"
 #include "bsshader/bsmeshcombinercomputeshader.h"
 #include "bsshader/bsshaderaccumulator.h"
+#include "bsshader/bsshadermanager.h"
 #include "bsshader/imagespaceeffectambientocclusion.h"
 #include "bsshader/imagespaceeffectscalableambientobscurancecs.h"
 #include "bsshader/imagespacemanager.h"
+#include "bsshader/shadowscenenode.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/playercamera.h"
+#include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdebugmanager.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/movement/movementcontrollernpc.h"
@@ -164,9 +191,12 @@ class __declspec(dllexport) Atmosphere;
 #include "game/interface/uimessagedata.h"
 #include "game/interface/uisaveloadmanager.h"
 #include "game/magic/activeeffect.h"
+#include "game/magic/magictarget.h"
+#include "game/magic/referenceeffect.h"
 #include "game/misc/main.h"
 #include "game/savegame/bgssaveloadmanager.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/script/bgsgamescriptutils.h"
 #include "game/script/eventhandlers/bgsgamescriptdistanceeventhandler.h"
 #include "game/script/eventhandlers/bgsgamescriptloseventhandler.h"
 #include "game/script/eventhandlers/bgsgamescripttimereventhandler.h"
@@ -185,13 +215,21 @@ class __declspec(dllexport) Atmosphere;
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterctlr.h"
+#include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "shared/ai/bgsprocedure.h"
+#include "shared/ai/bgstypeditem.h"
 #include "shared/camera/tescamera.h"
+#include "shared/distantterrain/bgsdistantobjectblock.h"
+#include "shared/distantterrain/bgsdistanttreeblock.h"
+#include "shared/distantterrain/bgsterrainchunk.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
+#include "shared/facegen/bsfacegendb.h"
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/facegen/bsfacegenmodel.h"
 #include "shared/facegen/bsfacegenninode.h"
@@ -205,9 +243,12 @@ class __declspec(dllexport) Atmosphere;
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/misc/gridcell.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/localmap.h"
+#include "shared/misc/vatseffectcontrol.h"
 #include "shared/pathfinding/navmesh/navmeshcovergenerator.h"
 #include "shared/sky/atmosphere.h"
+#include "shared/sky/sky.h"
 #include "shared/speedtree/bstreemanager.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgscharactermorph.h"
@@ -221,7 +262,10 @@ class __declspec(dllexport) Atmosphere;
 #include "shared/tesforms/character/testopicinfo.h"
 #include "shared/tesforms/gameplay/bgsimpactdataset.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
+#include "shared/tesforms/gameplay/tesscript.h"
+#include "shared/tesforms/gameplay/tesscriptfunctions_console.local.h"
 #include "shared/tesforms/objects/tesobjecttree.h"
+#include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 #include "shared/tesforms/world/tesimagespacemodifier.h"
@@ -230,6 +274,7 @@ class __declspec(dllexport) Atmosphere;
 #include "shared/water/teswater.h"
 #ifdef BETAVERSION
 #include "bsanimation/bshkbanimationgraph.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
@@ -253,6 +298,7 @@ class __declspec(dllexport) Atmosphere;
 #include "game/ai/animation/bslookatmodifierinterface.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
+#include "game/interface/inventory3dmanager.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
@@ -263,10 +309,9 @@ class __declspec(dllexport) Atmosphere;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/serialize/util/hkserializeutil.h"
 #include "shared/animation/bgsbehaviorrootdata.h"
-#include "shared/distantterrain/bgsdistantobjectblock.h"
-#include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainnode.h"
-#include "shared/tesforms/gameplay/tesscriptfunctions_console.local.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesformdef.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -278,15 +323,24 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTThreadScrapFunction<void ()>::BSTThreadScrapFunction(std::nullptr_t &&);
 template std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> &, BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
+template std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(std::_Callable_obj<SetPapyrusVarFunctor, 0> &, BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
+template BSTThreadScrapFunction<BSContainer::ForEachResult (BSScript::Object *)>::BSTThreadScrapFunction(SetPapyrusVarFunctor &);
+template std::_Callable_base<SetPapyrusVarFunctor, 0>::_Callable_base(SetPapyrusVarFunctor &);
+template std::_Callable_obj<SetPapyrusVarFunctor, 0>::_Callable_obj(SetPapyrusVarFunctor &);
+template std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(SetPapyrusVarFunctor &, BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::_Callable_base<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>::_Callable_base(bool (*const &)(BSScrapArray<BSScript::Variable> &));
 template std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(bool (*const &)(BSScrapArray<BSScript::Variable> &), BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::function<bool (BSScrapArray<BSScript::Variable> &)>::function(std::allocator_arg_t, BSTThreadScrapSTLAllocator<void> const &, bool (*)(BSScrapArray<BSScript::Variable> &));
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(ConsoleData *, std::default_delete<ConsoleData>);
 template std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> &&, BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
+template std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(std::_Callable_obj<SetPapyrusVarFunctor, 0> &&, BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::function<void ()>::function(std::allocator_arg_t, BSTThreadScrapSTLAllocator<void> const &, std::nullptr_t);
 template std::default_delete<UIMessage>::default_delete(std::default_delete<ConsoleData> const &, void **);
 template std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::unique_ptr(std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>> &&, void **);
+template std::_Callable_base<SetPapyrusVarFunctor, 0>::_Callable_base(SetPapyrusVarFunctor &&);
+template std::function<BSContainer::ForEachResult (BSScript::Object *)>::function(std::allocator_arg_t, BSTThreadScrapSTLAllocator<void> const &, SetPapyrusVarFunctor);
 template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::BSTThreadScrapSTLAllocator(BSTThreadScrapSTLAllocator<void> const &);
+template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::BSTThreadScrapSTLAllocator(BSTThreadScrapSTLAllocator<void> const &);
 template bool BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::Add<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>(float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>);
 template unsigned int BGSStoryEventManager::AddEvent<BGSDialogueEvent>(BGSDialogueEvent const &);
@@ -301,17 +355,25 @@ template void ArrayQuickSortRecursive<BSFixedString, int (BSFixedString const &,
 template unsigned short BSLimit<unsigned short>(unsigned short, unsigned short, unsigned short);
 template void BSSwap<BSScript::TypeInfo>(BSScript::TypeInfo &, BSScript::TypeInfo &);
 template void BSSwap<unsigned __int64>(unsigned __int64 &, unsigned __int64 &);
+template void BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::ConstructItems<ForceReloadLoadingTask *const &>(unsigned int, unsigned int, ForceReloadLoadingTask *const &);
 template void BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::ConstructItems<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &>(unsigned int, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::ConstructItems<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &>(unsigned int, unsigned int, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &);
 template void BSTArray<BSScript::Variable, BSScrapArrayAllocator>::ConstructItems<BSScript::Variable const &>(unsigned int, unsigned int, BSScript::Variable const &);
 template void BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::ConstructItems<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>(unsigned int, unsigned int, float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>);
 template std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>> UIMessageDataFactory::CreateT<ConsoleData>();
+template std::function<BSContainer::ForEachResult (BSScript::Object *)> BSCore::CreateThreadScrapFunction<BSContainer::ForEachResult (BSScript::Object *), SetPapyrusVarFunctor &>(SetPapyrusVarFunctor &);
 template std::function<void ()> BSCore::CreateThreadScrapFunction<void (), std::nullptr_t>(std::nullptr_t &&);
 template std::function<bool (BSScrapArray<BSScript::Variable> &)> BSCore::CreateThreadScrapFunction<bool (BSScrapArray<BSScript::Variable> &), bool (&)(BSScrapArray<BSScript::Variable> &)>(bool (&)(BSScrapArray<BSScript::Variable> &));
 template unsigned int Find<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, TupleUtils::SecondObjectComparisonFunctor<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, unsigned int, TupleUtils::SecondObjectComparisonFunctor<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const &);
 template unsigned int Find<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ArrayEqualFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator> const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, unsigned int, ArrayEqualFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> const &);
 template unsigned int Find<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator> const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int FindFirstGreaterEqualSorted<BSFixedString, int (BSFixedString const &, BSFixedString const &), BSScrapArrayAllocator, BSFixedString>(BSTArray<BSFixedString, BSScrapArrayAllocator> const &, BSFixedString const &, int (&)(BSFixedString const &, BSFixedString const &), bool &);
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, BSTDefaultScatterTable<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>>>>::ForEach<OutputFaceGenModelsToFile>(OutputFaceGenModelsToFile &) const;
+template void ActiveEffectList::ForEach<PrintPapyrusObjectsOnMagicEffectToConsole>(PrintPapyrusObjectsOnMagicEffectToConsole &);
+template void BSTHashMapBase<BSTHashMapTraits<TESQuest *, QuestTargetArray *, BSTDefaultScatterTable<TESQuest *, QuestTargetArray *>>>::ForEach<ShowQuestTargetsFunctor>(ShowQuestTargetsFunctor &) const;
+template void MagicTarget::ForEachActiveEffect<PrintPapyrusObjectsOnMagicEffectToConsole>(PrintPapyrusObjectsOnMagicEffectToConsole &);
+template void BSTScatterTableBase<BSTScatterTableTraits<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<ShowQuestTargetsFunctor>(ShowQuestTargetsFunctor &) const;
+template void PlayerCharacter::ForEachQuestTarget<ShowQuestTargetsFunctor>(ShowQuestTargetsFunctor &);
 template TESNPC * GetFormAsTypeChecked<TESNPC>(TESForm *);
 template void BSTScatterTableBase<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::KillTable<void (char const *const &, NiObjectNET *const &)>(void (&)(char const *const &, NiObjectNET *const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>>::KillTable<void (BSFixedString const &, BSFixedString const &)>(void (&)(BSFixedString const &, BSFixedString const &), bool);
@@ -326,22 +388,28 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedSt
 template unsigned int SortedFind<BSFixedString, int (BSFixedString const &, BSFixedString const &), BSScrapArrayAllocator, BSFixedString>(BSTArray<BSFixedString, BSScrapArrayAllocator> const &, BSFixedString const &, int (&)(BSFixedString const &, BSFixedString const &));
 template BSResource::EntryCacheTryReleaseResult BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryRelease<bool (BSResource::ID const &, NiPointer<NiTexture> const &)>(BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, bool (&)(BSResource::ID const &, NiPointer<NiTexture> const &), bool);
 template BSContainer::ForEachResult TESTopic::VisitTopicInfos<BSContainer::ForEachResult (TESTopicInfo *)>(BSContainer::ForEachResult (&)(TESTopicInfo *)) const;
+template BSContainer::ForEachResult std::_Callable_obj<SetPapyrusVarFunctor, 0>::_ApplyX<BSContainer::ForEachResult, BSScript::Object *>(BSScript::Object *&&);
 template bool std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>::_ApplyX<bool, BSScrapArray<BSScript::Variable> &>(BSScrapArray<BSScript::Variable> &) const;
 template void std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Do_alloc<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>, bool (*const &)(BSScrapArray<BSScript::Variable> &), BSTThreadScrapSTLAllocator<void>>(bool (*const &)(BSScrapArray<BSScript::Variable> &), BSTThreadScrapSTLAllocator<void>);
+template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Do_alloc<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>, SetPapyrusVarFunctor &, BSTThreadScrapSTLAllocator<void>>(SetPapyrusVarFunctor &, BSTThreadScrapSTLAllocator<void>);
+template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Reset_alloc<SetPapyrusVarFunctor &, BSTThreadScrapSTLAllocator<void>>(SetPapyrusVarFunctor &, BSTThreadScrapSTLAllocator<void>);
 template void std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Reset_alloc<bool, BSScrapArray<BSScript::Variable> &, BSTThreadScrapSTLAllocator<void>>(bool (*const)(BSScrapArray<BSScript::Variable> &), BSTThreadScrapSTLAllocator<void>);
 template ConsoleData * std::addressof<ConsoleData>(ConsoleData &);
 template std::nullptr_t && std::forward<std::nullptr_t>(std::nullptr_t &);
 template std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> & std::forward<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> &>(std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> &);
+template std::_Callable_obj<SetPapyrusVarFunctor, 0> & std::forward<std::_Callable_obj<SetPapyrusVarFunctor, 0> &>(std::_Callable_obj<SetPapyrusVarFunctor, 0> &);
 template BSScrapArray<BSScript::Variable> & std::forward<BSScrapArray<BSScript::Variable> &>(BSScrapArray<BSScript::Variable> &);
 template unsigned int && std::forward<unsigned int>(unsigned int &);
 template float && std::forward<float>(float &);
 template Interface3D::Renderer *&& std::forward<Interface3D::Renderer *>(Interface3D::Renderer *&);
 template std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> && std::forward<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>>(std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> &);
+template std::_Callable_obj<SetPapyrusVarFunctor, 0> && std::forward<std::_Callable_obj<SetPapyrusVarFunctor, 0>>(std::_Callable_obj<SetPapyrusVarFunctor, 0> &);
 template std::default_delete<ConsoleData> && std::forward<std::default_delete<ConsoleData>>(std::default_delete<ConsoleData> &);
 template std::default_delete<UIMessage> && std::forward<std::default_delete<UIMessage>>(std::default_delete<UIMessage> &);
 template std::function<BSContainer::ForEachResult (BSScript::Object *)> && std::forward<std::function<BSContainer::ForEachResult (BSScript::Object *)>>(std::function<BSContainer::ForEachResult (BSScript::Object *)> &);
 template BSTriShape *&& std::move<BSTriShape *&>(BSTriShape *&);
 template std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> && std::move<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> &>(std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> &);
+template std::_Callable_obj<SetPapyrusVarFunctor, 0> && std::move<std::_Callable_obj<SetPapyrusVarFunctor, 0> &>(std::_Callable_obj<SetPapyrusVarFunctor, 0> &);
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> && std::move<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &>(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &);
 template std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>> && std::move<std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>> &>(std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>> &);
 template std::unique_ptr<UIMessage, std::default_delete<UIMessage>> && std::move<std::unique_ptr<UIMessage, std::default_delete<UIMessage>> &>(std::unique_ptr<UIMessage, std::default_delete<UIMessage>> &);
@@ -349,6 +417,7 @@ template BSScript::TypeInfo && std::move<BSScript::TypeInfo &>(BSScript::TypeInf
 template unsigned __int64 && std::move<unsigned __int64 &>(unsigned __int64 &);
 template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>::BSPointerHandleSmartPointer(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &);
 template BSScrapArray<BSTriShape *>::BSScrapArray(unsigned int);
+template BSScrapArray<ForceReloadLoadingTask *>::BSScrapArray(unsigned int);
 template BSScrapArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>::BSScrapArray(unsigned int);
 template BSScrapArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::BSScrapArray(unsigned int);
 template BSScrapArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>>::BSScrapArray(unsigned int);
@@ -360,6 +429,7 @@ template BSStaticStringT<1024>::BSStaticStringT();
 template BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::BSStringT();
 template BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::BSStringT();
 template BSTArray<BSTriShape *, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::BSTArray(unsigned int);
@@ -405,6 +475,8 @@ template BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRef
 template BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::BSTThreadScrapSTLAllocator(BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::BSTThreadScrapSTLAllocator();
+template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::BSTThreadScrapSTLAllocator(BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
+template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::BSTThreadScrapSTLAllocator();
 template BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::BSTTuple(float const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template TupleUtils::FirstObjectSortingFunctor<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::FirstObjectSortingFunctor();
 template FixedLengthMemoryManagementPol<char, 512>::FixedLengthMemoryManagementPol();
@@ -415,6 +487,8 @@ template NiPointer<BSOcclusionShape>::NiPointer(BSOcclusionShape *);
 template TupleUtils::SecondObjectComparisonFunctor<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::SecondObjectComparisonFunctor();
 template std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>::_Callable_fun(bool (*const &)(BSScrapArray<BSScript::Variable> &));
 template std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>::_Callable_fun(std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0> const &);
+template std::_Callable_obj<SetPapyrusVarFunctor, 0>::_Callable_obj(std::_Callable_obj<SetPapyrusVarFunctor, 0> &&);
+template std::_Callable_obj<SetPapyrusVarFunctor, 0>::_Callable_obj(std::_Callable_obj<SetPapyrusVarFunctor, 0> &);
 template std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_base();
 template std::_Unique_ptr_base<ConsoleData, std::default_delete<ConsoleData>, 1>::_Unique_ptr_base(ConsoleData *);
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(UIMessage *, std::default_delete<UIMessage>);
@@ -437,6 +511,7 @@ template BSSimpleList<TESQuestStageItem *>::~BSSimpleList();
 template BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template BSTArray<BSTriShape *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
@@ -486,6 +561,7 @@ template BSTThreadScrapFunction<BSContainer::ForEachResult (unsigned int, float)
 template BSTThreadScrapFunction<void ()>::~BSTThreadScrapFunction();
 template BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable> &)>::~BSTThreadScrapFunction();
 template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::~BSTThreadScrapSTLAllocator();
+template BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::~BSTThreadScrapSTLAllocator();
 template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>::~Entry();
 template FixedLengthMemoryManagementPol<char, 512>::~FixedLengthMemoryManagementPol();
 template FixedLengthMemoryManagementPol<char, 1024>::~FixedLengthMemoryManagementPol();
@@ -493,6 +569,8 @@ template BSStreamObjectRefMap::KVSPol<char const *, NiObjectNET *>::~KVSPol();
 template BSStreamObjectRefMap::MPol<char const *, NiObjectNET *>::~MPol();
 template NiPointer<BSFaceGenPendingHeadData>::~NiPointer();
 template NiPointer<BSNodeReferences>::~NiPointer();
+template std::_Callable_base<SetPapyrusVarFunctor, 0>::~_Callable_base();
+template std::_Callable_obj<SetPapyrusVarFunctor, 0>::~_Callable_obj();
 template std::_Func_base<BSContainer::ForEachResult, unsigned int, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<void, Interface3D::Renderer *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<void, char const *, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
@@ -504,6 +582,7 @@ template std::_Func_class<void, char const *, char const *, std::_Nil, std::_Nil
 template std::_Func_class<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_impl();
+template std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_impl();
 template std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char>>::~basic_stringbuf();
 template std::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>::~basic_stringstream();
 template std::function<BSContainer::ForEachResult (unsigned int, float)>::~function();
@@ -548,6 +627,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template TESQuestTarget::REF_DATA *const & BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template ForceReloadLoadingTask *& BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::operator[](unsigned int);
 template TESQuestTarget *& BSTArray<TESQuestTarget *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> & BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> const & BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::operator[](unsigned int) const;
@@ -590,6 +670,7 @@ template bool TupleUtils::SecondObjectComparisonFunctor<float, BSPointerHandle<T
 template void std::_Func_class<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()() const;
 template void std::default_delete<ConsoleData>::operator()(ConsoleData *) const;
 template void std::default_delete<UIMessage>::operator()(UIMessage *) const;
+template struct Emit<int (TESForm::FormSortFunc::*)(const TESForm *, const TESForm *) const, &TESForm::FormSortFunc::operator()>;
 template BSStaticStringT<512> & BSStaticStringT<512>::operator+=(char const *);
 template BSStaticStringT<1024> & BSStaticStringT<1024>::operator+=(char const *);
 template BSStringT<char, 512, ::FixedLengthMemoryManagementPol> & BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
@@ -601,6 +682,7 @@ template BSScript::Object * BSTSmartPointerIntrusiveRefCount<BSScript::Object>::
 template BSScript::PropertyGroupInfo * BSTSmartPointerIntrusiveRefCount<BSScript::PropertyGroupInfo>::Acquire(BSScript::PropertyGroupInfo *);
 template BSFaceGenPendingHeadData * NiPointer<BSFaceGenPendingHeadData>::Acquire(BSFaceGenPendingHeadData *);
 template unsigned int BSTArray<BSTriShape *, BSScrapArrayAllocator>::Add(BSTriShape *&&);
+template unsigned int BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::Add(ForceReloadLoadingTask *const &);
 template unsigned int BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::Add(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &&);
 template unsigned int BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::Add(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::Add(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> const &);
@@ -608,6 +690,7 @@ template unsigned int BSTArray<std::unique_ptr<UIMessage, std::default_delete<UI
 template unsigned int BSTArray<BSScript::Variable, BSScrapArrayAllocator>::Add(BSScript::Variable const &);
 template bool BSTSetBase<BSTSetTraits<BSFixedString, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::AddElement(BSFixedString const &);
 template unsigned int BSTArray<BSTriShape *, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::AddUninitialized();
@@ -622,6 +705,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *, ::B
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template void BSTArray<BSTriShape *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::Clear(bool);
 template void BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::Clear(bool);
@@ -646,6 +730,7 @@ template void BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiT
 template void BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::DestructEntry(BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *);
 template void BSTArray<BSTriShape *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
@@ -685,6 +770,7 @@ template void BSTSingletonSDMBase<BSTSDMTraits<BGSLOSGenerator, BSTSingletonSDMO
 template void BSTSingletonSDMBase<BSTSDMTraits<CombatDebugManager, BSTSingletonSDMOpStaticBuffer<CombatDebugManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<NavMeshCoverGenerator, BSTSingletonSDMOpStaticBuffer<NavMeshCoverGenerator>>>::InitSDM();
 template bool BSTArray<BSTriShape *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<ForceReloadLoadingTask *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
@@ -747,6 +833,7 @@ template unsigned __int64 BSStringT<char, 512, ::FixedLengthMemoryManagementPol>
 template unsigned __int64 BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::QLength() const;
 template unsigned __int64 BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template unsigned __int64 BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
+template struct Emit<TESObjectREFR * (*)(), &Script::QScopeRef>;
 template unsigned int BSTObjectArena<BSInputEnableManager::ActiveDisableLayerInfo, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template char const * BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::QString() const;
 template char const * BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::QString() const;
@@ -800,12 +887,18 @@ template int BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::VSPrintF(ch
 template int BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
 template bool SettingCollection<Setting>::WriteSettingsToFile(char const *);
 template std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Copy(void *);
+template std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Copy(void *);
 template void std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>>::_Delete();
 template void std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::_Delete();
 template void std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Delete_this(bool);
+template void std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Delete_this(bool);
 template bool std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Do_call(BSScrapArray<BSScript::Variable> &);
+template BSContainer::ForEachResult std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Do_call(BSScript::Object *&&);
 template bool std::_Func_class<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
+template SetPapyrusVarFunctor & std::_Callable_base<SetPapyrusVarFunctor, 0>::_Get();
+template SetPapyrusVarFunctor const & std::_Callable_base<SetPapyrusVarFunctor, 0>::_Get() const;
 template void const * std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Get() const;
+template void const * std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Get() const;
 template int std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char>>::_Getstate(int);
 template bool std::_Func_class<BSContainer::ForEachResult, unsigned int, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template bool std::_Func_class<void, Interface3D::Renderer *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
@@ -813,6 +906,7 @@ template bool std::_Func_class<void, char const *, char const *, std::_Nil, std:
 template bool std::_Func_class<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template bool std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Move(void *);
+template std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Move(void *);
 template void std::_Func_class<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Reset();
 template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
 template void std::_Func_class<BSContainer::ForEachResult, unsigned int, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<BSContainer::ForEachResult, unsigned int, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
@@ -821,11 +915,14 @@ template void std::_Func_class<void, char const *, char const *, std::_Nil, std:
 template void std::_Func_class<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template type_info const & std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Target_type() const;
+template type_info const & std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Target_type() const;
 template void std::_Func_class<BSContainer::ForEachResult, unsigned int, float, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
 template void std::_Func_class<void, Interface3D::Renderer *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
 template void std::_Func_class<void, char const *, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
 template void std::_Func_class<void, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
 template void std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
+template std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocate(unsigned __int64, void const *);
+template std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocate(unsigned __int64, void const *);
 template BSTArrayConstIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BGSLocation *> BSTArray<BGSLocation *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<NiAVObject *> BSTArray<NiAVObject *, BSScrapArrayAllocator>::begin();
@@ -836,7 +933,9 @@ template BSTArrayIterator<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusi
 template BSTArrayIterator<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BSScript::Variable> BSTArray<BSScript::Variable, BSScrapArrayAllocator>::begin() const;
 template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::deallocate(std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *, unsigned __int64);
+template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::deallocate(std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *, unsigned __int64);
 template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::destroy(std::_Func_impl<std::_Callable_fun<bool (*const)(BSScrapArray<BSScript::Variable> &), 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
+template void BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::destroy(std::_Func_impl<std::_Callable_obj<SetPapyrusVarFunctor, 0>, BSTThreadScrapSTLAllocator<void>, BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template BSTArrayConstIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BGSLocation *> BSTArray<BGSLocation *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<NiAVObject *> BSTArray<NiAVObject *, BSScrapArrayAllocator>::end();
@@ -869,6 +968,9 @@ template bool BSTArray<BSScript::Variable, BSScrapArrayAllocator>::CopyTo<BSScri
 template unsigned int Find<BSTEventSink<MenuOpenCloseEvent> *, ArrayEqualFunctor<BSTEventSink<MenuOpenCloseEvent> *, BSTEventSink<MenuOpenCloseEvent> *>, BSTArrayHeapAllocator, BSTEventSink<MenuOpenCloseEvent> *>(BSTArray<BSTEventSink<MenuOpenCloseEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<MenuOpenCloseEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<MenuOpenCloseEvent> *, BSTEventSink<MenuOpenCloseEvent> *> const &);
 template unsigned int Find<BSTEventSink<MenuOpenCloseEvent> *, BSTArrayHeapAllocator, BSTEventSink<MenuOpenCloseEvent> *>(BSTArray<BSTEventSink<MenuOpenCloseEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<MenuOpenCloseEvent> *const &);
 template unsigned int Find<BSFastNavmeshTriHandle, ArrayEqualFunctor<BSFastNavmeshTriHandle, BSFastNavmeshTriLocation>, BSScrapArrayAllocator, BSFastNavmeshTriLocation>(BSTArray<BSFastNavmeshTriHandle, BSScrapArrayAllocator> const &, BSFastNavmeshTriLocation const &, unsigned int, ArrayEqualFunctor<BSFastNavmeshTriHandle, BSFastNavmeshTriLocation> const &);
+template BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<OverlayDisplayFunctor>(OverlayDisplayFunctor &) const;
+template void TESDataHandler::ForEachFormOfType<AddSpellFunctor>(ENUM_FORM_ID, AddSpellFunctor &);
+template void TESDataHandler::ForEachFormOfType<ShowGlobalHelp>(ENUM_FORM_ID, ShowGlobalHelp &);
 template void ProcessLists::ForHighProcessArray<ClearDetectionStatesFunctor>(ClearDetectionStatesFunctor &) const;
 template bool IsInArray<BSFastNavmeshTriHandle, ArrayEqualFunctor<BSFastNavmeshTriHandle, BSFastNavmeshTriLocation>, BSScrapArrayAllocator, BSFastNavmeshTriLocation>(BSTArray<BSFastNavmeshTriHandle, BSScrapArrayAllocator> const &, BSFastNavmeshTriLocation const &, ArrayEqualFunctor<BSFastNavmeshTriHandle, BSFastNavmeshTriLocation> const &);
 template bool IsInArray<BSFastNavmeshTriHandle, BSScrapArrayAllocator, BSFastNavmeshTriLocation>(BSTArray<BSFastNavmeshTriHandle, BSScrapArrayAllocator> const &, BSFastNavmeshTriLocation const &);
@@ -1058,6 +1160,7 @@ template BSStringT<char, -1, ::DynamicMemoryManagementPol> const & BSTArray<BSSt
 template BSPathingAvoidNode const & BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template BSFastNavmeshTriLocation & BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::GetFirst();
 template BSFastNavmeshTriLocation & BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::GetLast();
+template LoadedInventoryModel const & BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::GetLast() const;
 template NiPoint3 & BSTArray<NiPoint3, BSTArrayHeapAllocator>::GetLast();
 template BShkbAnimationGraph * BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template void BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator>::IncRefCount();
@@ -1103,6 +1206,7 @@ template void BSTEventSource<MenuOpenCloseEvent>::RegisterSink(BSTEventSink<Menu
 template void BSTSmartPointerIntrusiveRefCount<BSGUIOverlay>::Release(BSGUIOverlay *);
 template void BSTSmartPointerIntrusiveRefCount<BSPathingLockData>::Release(BSPathingLockData *);
 template void BSTArray<BSTEventSink<MenuOpenCloseEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template bool BSStringT<char, 128, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
 template bool BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template void BSStringT<char, 128, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);

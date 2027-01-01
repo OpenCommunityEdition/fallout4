@@ -358,38 +358,6 @@ bool BSDFLightShader::SetupTechnique(uint32_t technique)
 }
 }   // namespace f4m_1428c06a0
 
-// @f4 0x1428c0750
-// BSDFLightShader::SetupMaterial   bsdflightshader.cpp:255
-namespace f4m_1428c0760 {
-class BSShaderMaterial;
-
-class BSDFLightShader {
-public:
-    virtual void SetupMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSDFLightShader::SetupMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_1428c0760
-
-// @f4 0x1428c0760
-// BSDFLightShader::RestoreMaterial   bsdflightshader.cpp:264
-namespace f4m_1428c0770 {
-class BSShaderMaterial;
-
-class BSDFLightShader {
-public:
-    virtual void RestoreMaterial(const BSShaderMaterial* material);
-};
-
-// src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSDFLightShader::RestoreMaterial(const BSShaderMaterial* material)
-{
-}
-}   // namespace f4m_1428c0770
-
 // @f4 0x1428c3190
 // BSDFLightShader::SetupPointLightGeometryStencil   bsdflightshader.cpp:966
 namespace f4m_1428c31a0 {
@@ -963,15 +931,6 @@ void BSDFLightShader::BSDFLightShader_RestoreGeometry()
 }
 }   // namespace f4m_1428c4290
 
-// @f4 0x1428c43a0
-// BSDFLightShader::GetShaderDeclFromID   bsdflightshader.cpp:126
-namespace f4m_1428c43b0 {
-int BSDFLightShader_GetShaderDeclFromID()
-{
-    return 0;
-}
-}   // namespace f4m_1428c43b0
-
 // @f4 0x1428c43b0
 // BSDFLightShader::GetTechniqueName   bsdflightshader.cpp:1163
 namespace f4m_1428c43c0 {
@@ -997,62 +956,6 @@ void BSDFLightShader::BSDFLightShader_GetTechniqueName(uint32_t flags, char* out
 }
 }   // namespace f4m_1428c43c0
 
-// @f4 0x1428c4440
-// <lambda_c9393e93558ea2c7bf6b6a09102769fd>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1428c4450 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_c9393e93_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1428c4450
-
-// @f4 0x1428c44d0
-// <lambda_f3711cc4feaee89a9e58f7ade062ca32>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1428c44e0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_f3711cc4_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_1428c44e0
-
-// @f4 0x1428c44f0
-// <lambda_f3711cc4feaee89a9e58f7ade062ca32>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1428c4500 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_f3711cc4(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_1428c4500
-
 // @f4 0x1428c45c0
 // BSDFLightShader::`scalar deleting destructor'
 namespace f4m_1428c45d0 {
@@ -1076,25 +979,3 @@ void* BSDFLightShader_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1428c45d0
-
-// @f4 0x142b4fa70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4fa80 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4fa80
-
-// @f4 0x142c0b7b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c0b7c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142c0b7c0

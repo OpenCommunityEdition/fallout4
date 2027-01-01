@@ -9,3 +9,7 @@ hkStaticClassNameRegistry::hkStaticClassNameRegistry(hkClass *const *apClasscons
     m_ready = 0;
     m_name = apString;
 }
+
+const char *hkStaticClassNameRegistry::getName() const {
+    return m_name;
+}

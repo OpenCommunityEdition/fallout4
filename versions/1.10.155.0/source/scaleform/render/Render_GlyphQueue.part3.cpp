@@ -177,64 +177,6 @@ void Scaleform_HashSetBase_RemoveAlt(Scaleform::GlyphHashSet* self, const Scalef
 }
 }   // namespace f4m_142472930
 
-// @f4 0x142472dc0
-// Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Render::GlyphParamHash,Scaleform::Render::GlyphNode *,Scaleform::Render::GlyphParamHash>,Scaleform::HashNode<Scaleform::Render::GlyphParamHash,Sca   sf_hash.h:700
-namespace f4m_142472dd0 {
-struct Key {
-    uint64_t first;
-    uint16_t w0;
-    uint16_t w1;
-    uint16_t w2;
-    uint16_t w3;
-    uint16_t w4;
-    uint16_t w5;
-
-    bool operator==(const Key& other) const
-    {
-        return first == other.first && w0 == other.w0 && w1 == other.w1 && w2 == other.w2 &&
-               w3 == other.w3 && w4 == other.w4 && w5 == other.w5;
-    }
-};
-
-struct Entry {
-    int64_t next;
-    uint64_t hash;
-    Key* key;
-    uint64_t value;
-};
-
-struct Storage {
-    char pad[0x10];
-    Entry entries[1];
-};
-
-struct KeyTable {
-    Storage* storage;
-};
-
-int64_t Scaleform_HashSetBase_findIndexCore(KeyTable* table, Key** keyPtr, uint64_t index)
-{
-    Storage* storage = table->storage;
-    Entry* entry = &storage->entries[index];
-    int64_t current = index;
-    if (entry->next == -2 || entry->hash != index) {
-        return -1;
-    }
-    for (;;) {
-        if (entry->hash == index) {
-            if (*entry->key == **keyPtr) {
-                return current;
-            }
-        }
-        current = entry->next;
-        if (current == -1) {
-            return -1;
-        }
-        entry = &storage->entries[current];
-    }
-}
-}   // namespace f4m_142472dd0
-
 // @f4 0x1424730d0
 // Scaleform::Render::GlyphQueue::GlyphQueue   render_glyphqueue.cpp:44
 namespace f4m_1424730e0 {
@@ -366,59 +308,6 @@ Object* Render_GlyphQueue_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1424730e0
-
-// @f4 0x1424731a0
-// Scaleform::Render::GlyphRect::GlyphRect   render_glyphqueue.h:59
-namespace f4m_1424731b0 {
-struct Object;
-
-struct Object
-{
-	unsigned short u0;
-	unsigned short u2;
-	unsigned short u4;
-	unsigned short u6;
-};
-
-
-
-Object* Render_GlyphRect_ctor(Object* apThis, unsigned short auiArg1, unsigned short auiArg2, unsigned short auiArg3, unsigned short auiArg4)
-{
-	apThis->u0 = (unsigned short)auiArg1;
-	apThis->u2 = (unsigned short)auiArg2;
-	apThis->u6 = (unsigned short)((unsigned short)auiArg4);
-	apThis->u4 = (unsigned short)auiArg3;
-	return apThis;
-}
-}   // namespace f4m_1424731b0
-
-// @f4 0x1424732f0
-// Scaleform::Render::GlyphParamHash::operator==   render_glyphqueue.h:191
-namespace f4m_142473300 {
-struct KeyData_142473300 {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint16_t unk0a;
-    uint16_t unk0c;
-    uint16_t unk0e;
-    uint16_t unk10;
-    uint16_t unk12;
-};
-
-bool Render_GlyphParamHash_op_equals(KeyData_142473300** lhs, KeyData_142473300** rhs)
-{
-    KeyData_142473300* b = *rhs;
-    KeyData_142473300* a = *lhs;
-
-    return a->unk00 == b->unk00
-        && a->unk08 == b->unk08
-        && a->unk0a == b->unk0a
-        && a->unk0c == b->unk0c
-        && a->unk0e == b->unk0e
-        && a->unk10 == b->unk10
-        && a->unk12 == b->unk12;
-}
-}   // namespace f4m_142473300
 
 // @f4 0x142473440
 // Scaleform::Render::GlyphParamHash::operator()   render_glyphqueue.h:180
@@ -1851,20 +1740,6 @@ GlyphNode* GlyphQueue::FindGlyph(const GlyphParam& gp)
 }
 }   // namespace f4m_142474080
 
-// @f4 0x142474170
-// Scaleform::Hash<Scaleform::Render::GlyphParamHash,Scaleform::Render::GlyphNode *,Scaleform::Render::GlyphParamHash,Scaleform::AllocatorLH<Scaleform::Render::GlyphParamHash,75>,Scaleform::HashNode<Scal   sf_hash.h:1349
-namespace f4m_142474180 {
-void* Scaleform_HashSetBase_GetAlt(void* first, void* second, void* third, void* fourth);
-
-void* Scaleform_Hash_Get(void* first, void* second, void* third, void* fourth)
-{
-    void* result = Scaleform_HashSetBase_GetAlt(first, second, third, fourth);
-    if (result != 0)
-        return (char*)result + 8;
-    return 0;
-}
-}   // namespace f4m_142474180
-
 // @f4 0x1424744a0
 // Scaleform::Render::GlyphQueue::Init   render_glyphqueue.cpp:83
 namespace f4m_1424744b0 {
@@ -2449,46 +2324,6 @@ void GlyphQueue::MergeEmptySlots()
 }
 }   // namespace f4m_1424746a0
 
-// @f4 0x142474860
-// Scaleform::Render::GlyphQueue::PinSlot   render_glyphqueue.cpp:98
-namespace f4m_142474870 {
-struct Record_142474870
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-};
-void Render_GlyphQueue_PinSlot(Record_142474870* record)
-{
-    ++record->unk48;
-}
-}   // namespace f4m_142474870
-
-// @f4 0x142474870
-// Scaleform::Render::GlyphQueue::PrintMemStats   render_glyphqueue.cpp:989
-namespace f4m_142474880 {
-// Does nothing (an empty override or callback).
-void Render_GlyphQueue_PrintMemStats()
-{
-}
-}   // namespace f4m_142474880
-
 // @f4 0x1424749c0
 // Scaleform::Render::GlyphQueue::RemoveNotifier   render_glyphqueue.cpp:750
 namespace f4m_1424749d0 {
@@ -2939,68 +2774,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1424750e0
 
-// @f4 0x142475270
-// Scaleform::Render::GlyphQueue::computeGlyphArea   render_glyphqueue.cpp:820
-namespace f4m_142475280 {
-struct BlkNode {
-    uint64_t field0;
-    uint8_t pad08[0x18];
-    BlkNode* child;
-    BlkNode* next;
-    uint8_t pad30[4];
-    uint16_t field34;
-    uint16_t field36;
-};
-
-void Render_GlyphQueue_computeGlyphArea(void* ctx, BlkNode* node, int* acc)
-{
-    if (!node)
-        return;
-
-    BlkNode* cur = node;
-    do {
-        if (cur->field0)
-            *acc += (int)cur->field36 * (int)cur->field34;
-        Render_GlyphQueue_computeGlyphArea(ctx, cur->child, acc);
-        cur = cur->next;
-    } while (cur);
-}
-}   // namespace f4m_142475280
-
-// @f4 0x1424752d0
-// Scaleform::Render::GlyphQueue::evictOldSlot   render_glyphqueue.cpp:711
-namespace f4m_1424752e0 {
-struct Provider_1424752e0
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-};
-
-struct Owner_1424752e0
-{
-    char pad00[0x140];
-    Provider_1424752e0* provider;     // 0x140
-
-    void* Render_GlyphQueue_evictOldSlot(uint32_t a, uint32_t b);
-};
-
-void* Render_GlyphQueue_evictOldSlot_2(Owner_1424752e0* self, uint32_t a, uint32_t b, uint32_t flag);
-
-void* Owner_1424752e0::Render_GlyphQueue_evictOldSlot(uint32_t a, uint32_t b)
-{
-    provider->Slot2();
-    void* result = Render_GlyphQueue_evictOldSlot_2(this, a, b, 0);
-    if (!result)
-    {
-        provider->Slot3();
-        result = Render_GlyphQueue_evictOldSlot_2(this, a, b, 1);
-    }
-    return result;
-}
-}   // namespace f4m_1424752e0
-
 // @f4 0x142475340
 // Scaleform::Render::GlyphQueue::evictOldSlot   render_glyphqueue.cpp:610
 namespace f4m_142475350 {
@@ -3404,38 +3177,6 @@ GlyphNode* GlyphQueue::evictOldSlot(unsigned w, unsigned h, unsigned pass)
 }
 }}
 }   // namespace f4m_142475350
-
-// @f4 0x142475650
-// Scaleform::Render::GlyphQueue::findFontInSlot   render_glyphqueue.cpp:924
-namespace f4m_142475660 {
-struct NodeKey;
-
-struct TreeNode
-{
-    const NodeKey* key;
-    std::aligned_storage<0x18, 8>::type nodeState;
-    TreeNode* firstChild;
-    TreeNode* nextSibling;
-};
-
-TreeNode* Render_GlyphQueue_findFontInSlot(TreeNode* node, const NodeKey* key)
-{
-    while (node)
-    {
-        if (node->key == key)
-        {
-            return node;
-        }
-        TreeNode* match = Render_GlyphQueue_findFontInSlot(node->firstChild, key);
-        if (match)
-        {
-            return match;
-        }
-        node = node->nextSibling;
-    }
-    return 0;
-}
-}   // namespace f4m_142475660
 
 // @f4 0x1424756a0
 // Scaleform::Render::GlyphQueue::findSpaceInSlots   render_glyphqueue.cpp:285

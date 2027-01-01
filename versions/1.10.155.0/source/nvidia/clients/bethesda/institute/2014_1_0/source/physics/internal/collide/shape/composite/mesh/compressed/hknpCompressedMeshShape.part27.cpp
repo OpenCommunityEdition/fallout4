@@ -191,39 +191,6 @@ float cos_14157b010(float r) {
 }  // namespace hkMath
 }   // namespace f4m_14157b010
 
-// @f4 0x14157b1a0
-// hknpCompressedMeshShape::optimizeForSpeed   hknpcompressedmeshshape.cpp:302
-namespace f4m_14157b1b0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x60];
-    Object2* m60; // +0x60
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x9f];
-    unsigned char mb0; // +0xb0
-};
-
-void hkcdStaticMeshTree_buildSimdTree(void*, void*);
-void hkcdSimdTree_clear(void*, unsigned char);
-
-void hknpCompressedMeshShape_optimizeForSpeed(Object* apArg1, unsigned char apArg2)
-{
-    hkcdSimdTree_clear(&apArg1->m60->mb0, apArg2);
-    if (apArg2 != 0)
-    {
-        hkcdStaticMeshTree_buildSimdTree(&apArg1->m60->m10, &apArg1->m60->mb0);
-    }
-}
-}   // namespace f4m_14157b1b0
-
 // @f4 0x14157b220
 // hknpCompressedMeshShape::createShapeKeyMask   hknpcompressedmeshshape.cpp:718
 namespace f4m_14157b230 {
@@ -942,31 +909,6 @@ void hknpCompressedMeshShape::mergeCoplanarTriangles(float tolerance) {
 }
 }   // namespace f4m_14157db80
 #pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x14157ff70
-// hknpCompressedMeshShape::getAabb   hknpcompressedmeshshape.cpp:337
-namespace f4m_14157ff80 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x60];
-    Object2* m60; // +0x60
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-
-void* hknpCompressedMeshShape_getAabb(Object* apArg1)
-{
-    return &apArg1->m60->m20;
-}
-}   // namespace f4m_14157ff80
 
 // @f4 0x14157ff80
 // hknpCompressedMeshShape::computeRuntimeInfo   hknpcompressedmeshshape.cpp:317
@@ -30757,22 +30699,6 @@ extern "C" Cls_1415d9470* hkArray_scalar_deleting_destructor(Cls_1415d9470* self
     return self;
 }
 }   // namespace f4m_1415d9470
-
-// @f4 0x1415d9570
-// `anonymous namespace'::CustomGeometryConverter::`scalar deleting destructor'
-namespace f4m_1415d9580 {
-extern const void* const DAT_142dbe070[];
-void op_delete(void* storage);
-
-// src: RTTI CustomGeometryConverter; REASONED destroys the object and conditionally releases its storage.
-void* DeleteCustomGeometryConverter(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142dbe070;
-    if (flags & 1) {
-        op_delete(object);
-    }
-    return object;
-}
-}   // namespace f4m_1415d9580
 
 // @f4 0x1415d95a0
 // hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int,unsigned __int64,11,21>,hknpCompressedMeshShapeTreeDataRun>::DynamicTree::`scalar deleting destructor'

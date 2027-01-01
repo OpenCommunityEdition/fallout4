@@ -1,18 +1,7 @@
 {
 "2": {
 "?BSBloodSplatterShaderMacros_Get@f4m_1428dc110@@YAPEAUNames_1428dc110@1@IPEAU21@@Z": "?Get@BSBloodSplatterShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
-"?BSBloodSplatterShaderMacros_GetPixelShaderID@f4m_1428dc180@@YAHH@Z": "?GetPixelShaderID@BSBloodSplatterShaderMacros@@YAII@Z",
-"?BSBloodSplatterShaderMacros_GetShaderVersion@f4m_1428dc190@@YAHPEAX@Z": "?GetShaderVersion@BSBloodSplatterShaderMacros@@YAIXZ",
-"?BSBloodSplatterShaderMacros_GetVertexShaderID@f4m_1428dc170@@YAHH@Z": "?GetVertexShaderID@BSBloodSplatterShaderMacros@@YAII@Z",
-"?BSBloodSplatterShaderPixelConstants_GetSize@f4m_1428dc0c0@@YAHH@Z": "?GetSize@BSBloodSplatterShaderPixelConstants@@YAIII@Z",
-"?BSBloodSplatterShaderPixelConstants_GetString@f4m_1428dc0a0@@YAPEBDI@Z": "?GetString@BSBloodSplatterShaderPixelConstants@@YAPEBDI@Z",
-"?BSBloodSplatterShaderSamplers_GetString@f4m_1428dc0d0@@YAPEBDI@Z": "?GetString@BSBloodSplatterShaderSamplers@@YAPEBDI@Z",
-"?BSBloodSplatterShaderTechniques_GetString@f4m_1428dc000@@YAPEBDI@Z": "?GetString@BSBloodSplatterShaderTechniques@@YAPEBDI@Z",
 "?BSBloodSplatterShaderVertexConstants_GetSize@f4m_1428dc070@@YAII@Z": "?GetSize@BSBloodSplatterShaderVertexConstants@@YAII@Z",
-"?BSBloodSplatterShaderVertexConstants_GetString@f4m_1428dc030@@YAPEBDI@Z": "?GetString@BSBloodSplatterShaderVertexConstants@@YAPEBDI@Z",
-"?DAT_142c4bb83@f4m_1428dc110@@3PADA": "??_C@_00CNPNBAHC@?$AA@",
-"?DAT_14309be70@f4m_1428dc030@@3QBDB": "??_C@_0EC@BBPKAFON@Add?9your?9constant?9to?9BSLightingS@",
-"?DAT_14309ea38@f4m_1428dc000@@3QBDB": "??_C@_0DN@POBPDDMO@Add?9your?9constant?9to?9BSLightingS@",
-"?DAT_14309ead0@f4m_1428dc0d0@@3QBDB": "??_C@_0DL@NOBAPIDF@Add?9your?9constant?9to?9BSLightingS@"
+"?DAT_142c4bb83@f4m_1428dc110@@3PADA": "??_C@_00CNPNBAHC@?$AA@"
 }
 }

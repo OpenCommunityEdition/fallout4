@@ -265,77 +265,6 @@ void Internal_ScriptFunction_dtor(Object* apThis)
 }
 }   // namespace f4m_1427ac9f0
 
-// @f4 0x1427aca90
-// BSScript::Internal::ScriptFunction::GetName   bsscriptinternalscriptfunction.cpp:88
-namespace f4m_1427acaa0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* Internal_ScriptFunction_GetName(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_1427acaa0
-
-// @f4 0x1427acaa0
-// BSScript::Internal::ScriptFunction::GetObjectTypeName   bsscriptinternalscriptfunction.cpp:92
-namespace f4m_1427acab0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void* Internal_ScriptFunction_GetObjectTypeName(UnkObject* self) {
-    return &self->unk18;
-}
-}   // namespace f4m_1427acab0
-
-// @f4 0x1427acab0
-// BSScript::Internal::ScriptFunction::GetStateName   bsscriptinternalscriptfunction.cpp:96
-namespace f4m_1427acac0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-void* Internal_ScriptFunction_GetStateName(UnkObject* self) {
-    return &self->unk20;
-}
-}   // namespace f4m_1427acac0
-
-// @f4 0x1427acac0
-// BSScript::Internal::ScriptFunction::GetReturnType   bsscriptinternalscriptfunction.cpp:100
-namespace f4m_1427acad0 {
-// An eight-byte value returned through memory.
-struct Value_1427acad0
-{
-    Value_1427acad0(const Value_1427acad0& other) : value(other.value) {}
-
-    uint64_t value;
-};
-
-struct Object_1427acad0
-{
-    Value_1427acad0 Internal_ScriptFunction_GetReturnType() const;
-
-    uint8_t unk00[0x28];
-    Value_1427acad0 value; // 0x28
-};
-
-// Returns a copy of the value.
-Value_1427acad0 Object_1427acad0::Internal_ScriptFunction_GetReturnType() const
-{
-    return value;
-}
-}   // namespace f4m_1427acad0
-
 // @f4 0x1427acae0
 // BSScript::Internal::ScriptFunction::GetParamCount   bsscriptinternalscriptfunction.cpp:104
 namespace f4m_1427acaf0 {
@@ -355,25 +284,6 @@ unsigned short Internal_ScriptFunction_GetParamCount(C* self)
     return self->unk38;
 }
 }   // namespace f4m_1427acaf0
-
-// @f4 0x1427acaf0
-// BSScript::Internal::ScriptFunction::GetParam   bsscriptinternalscriptfunction.cpp:158
-namespace f4m_1427acb00 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
-};
-
-void Internal_VDescTable_GetParam(void*);
-
-void Internal_ScriptFunction_GetParam(Object* apArg1)
-{
-    Internal_VDescTable_GetParam(&apArg1->m30);
-}
-}   // namespace f4m_1427acb00
 
 // @f4 0x1427acb00
 // BSScript::Internal::ScriptFunction::GetStackFrameSize   bsscriptinternalscriptfunction.cpp:108
@@ -399,46 +309,6 @@ int32_t Internal_ScriptFunction_GetStackFrameSize(Object_1427acb10* object)
 }
 }   // namespace f4m_1427acb10
 
-// @f4 0x1427acb30
-// BSScript::Internal::ScriptFunction::GetIsNative   bsscriptinternalscriptfunction.cpp:112
-namespace f4m_1427acb40 {
-namespace BSScript {
-namespace Internal {
-class ScriptFunction;
-
-// src: RTTI and the Fallout 4 modding community scripting interface
-bool GetIsNative(const ScriptFunction*)
-{
-    return false;
-}
-}
-}
-}   // namespace f4m_1427acb40
-
-// @f4 0x1427acb40
-// BSScript::Internal::ScriptFunction::GetIsStatic   bsscriptinternalscriptfunction.cpp:116
-namespace f4m_1427acb50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint16_t unk58;
-    uint8_t unk5A;
-};
-
-unsigned int Internal_ScriptFunction_GetIsStatic(UnkObject* self) {
-    return self->unk5A;
-}
-}   // namespace f4m_1427acb50
-
 // @f4 0x1427acb50
 // BSScript::Internal::ScriptFunction::GetIsEmpty   bsscriptinternalscriptfunction.cpp:120
 namespace f4m_1427acb60 {
@@ -456,74 +326,6 @@ bool Object_1427acb60::Internal_ScriptFunction_GetIsEmpty() const
     return value == 0;
 }
 }   // namespace f4m_1427acb60
-
-// @f4 0x1427acb60
-// BSScript::Internal::ScriptFunction::GetFunctionType   bsscriptinternalscriptfunction.cpp:124
-namespace f4m_1427acb70 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    unsigned short unk58;
-};
-
-unsigned short Internal_ScriptFunction_GetFunctionType(C* self)
-{
-    return self->unk58;
-}
-}   // namespace f4m_1427acb70
-
-// @f4 0x1427acb70
-// BSScript::Internal::ScriptFunction::GetUserFlags   bsscriptinternalscriptfunction.cpp:129
-namespace f4m_1427acb80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    int unk40;
-};
-
-int Internal_ScriptFunction_GetUserFlags(UnkObject* self) {
-    return self->unk40;
-}
-}   // namespace f4m_1427acb80
-
-// @f4 0x1427acb80
-// BSScript::Internal::ScriptFunction::GetDocString   bsscriptinternalscriptfunction.cpp:137
-namespace f4m_1427acb90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
-};
-
-void* Internal_ScriptFunction_GetDocString(UnkObject* self) {
-    return &self->unk60;
-}
-}   // namespace f4m_1427acb90
 
 // @f4 0x1427acb90
 // BSScript::Internal::ScriptFunction::InsertLocals   bsscriptinternalscriptfunction.cpp:165
@@ -663,33 +465,6 @@ int Internal_ScriptFunction_Call(void* object, Object* const& source, void* data
 }
 }   // namespace f4m_1427accb0
 
-// @f4 0x1427accf0
-// BSScript::Internal::ScriptFunction::GetSourceFilename   bsscriptinternalscriptfunction.cpp:141
-namespace f4m_1427acd00 {
-// Stand-in for the object whose member at +0x68 is handed out by address.
-struct OwnerAt68 {
-    void* unk00;    // +0x00
-    void* unk08;    // +0x08
-    void* unk10;    // +0x10
-    void* unk18;    // +0x18
-    void* unk20;    // +0x20
-    void* unk28;    // +0x28
-    void* unk30;    // +0x30
-    void* unk38;    // +0x38
-    void* unk40;    // +0x40
-    void* unk48;    // +0x48
-    void* unk50;    // +0x50
-    void* unk58;    // +0x58
-    void* unk60;    // +0x60
-    uint8_t mem68;  // +0x68
-};
-
-void* Internal_ScriptFunction_GetSourceFilename(OwnerAt68* self)
-{
-    return &self->mem68;
-}
-}   // namespace f4m_1427acd00
-
 // @f4 0x1427acd00
 // BSScript::Internal::ScriptFunction::TranslateIPToLineNumber   bsscriptinternalscriptfunction.cpp:212
 namespace f4m_1427acd10 {
@@ -755,37 +530,6 @@ bool BSScript::Internal::ScriptFunction::TranslateIPToLineNumber(unsigned int au
     return bResult;
 }
 }   // namespace f4m_1427acd10
-
-// @f4 0x1427ace60
-// BSScript::Internal::ScriptFunction::CanBeCalledFromTasklets   bsscriptinternalscriptfunction.cpp:251
-namespace f4m_1427ace70 {
-namespace BSScript {
-namespace Internal {
-class ScriptFunction;
-
-// src: RTTI and the Fallout 4 modding community scripting interface
-bool CanBeCalledFromTasklets(const ScriptFunction*)
-{
-    return true;
-}
-}
-}
-}   // namespace f4m_1427ace70
-
-// @f4 0x1427ace70
-// BSScript::Internal::ScriptFunction::SetCallableFromTasklets   bsscriptinternalscriptfunction.cpp:259
-namespace f4m_1427ace80 {
-namespace BSScript {
-namespace Internal {
-class ScriptFunction;
-
-// src: RTTI and the Fallout 4 modding community scripting interface
-void SetCallableFromTasklets(ScriptFunction*, bool)
-{
-}
-}
-}
-}   // namespace f4m_1427ace80
 
 // @f4 0x1427ace90
 // BSScript::Internal::ScriptFunction::`scalar deleting destructor'

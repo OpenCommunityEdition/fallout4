@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkcdPlanarEntity;
 
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/geometry/collide/datastructures/planar/hkcdplanarentity.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 

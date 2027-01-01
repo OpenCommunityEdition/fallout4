@@ -4,13 +4,16 @@ class __declspec(dllexport) hkDataWorldNative;
 class __declspec(dllexport) hkClassAccessor;
 class __declspec(dllexport) hkClassMember;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/relarray/hkrelarray.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassmember.h"
 #include "havok/common/base/reflection/hkclassmemberaccessor.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
 #include "havok/common/serialize/data/native/hkdataobjectnative.h"
 #include "havok/common/serialize/data/native/hkdataobjectnative.local.h"

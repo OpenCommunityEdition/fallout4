@@ -24,15 +24,9 @@
 "?BSTArray_Add@VirtualNodes@f4m_1407a6630@@QEAAIUNiPoint3@2@PEBUBSNavmeshInfo@2@@Z": "??$Add@VNiPoint3@@PEBVBSNavmeshInfo@@@?$BSTArray@VBSVirtualPathingNode@@V?$BSTSmallArrayHeapAllocator@$0HA@@@@@QEAAIVNiPoint3@@PEBVBSNavmeshInfo@@@Z",
 "?DAT_142c69d00@f4m_142bbe810@@3DA": "??_7IPathBuilderFactoryBase@@6B@",
 "?DAT_1458ceb18@f4m_1407a6630@@3PEAUPathing@1@EA": "?pInstanceS@?1??QinstancePtr@?$BSTSingletonExplicit@VBSPathing@@@@CAAEAPEAVBSPathing@@XZ@4PEAV3@EA",
-"?DEG_15_f@f4m_142a67030@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a67050@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a67070@@3MA": "DEG_1",
 "?ExpiredNavmeshesAutoReadLock_ctor@f4m_1407a6630@@YAXPEAULock@1@@Z": "??0ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
 "?ExpiredNavmeshesAutoReadLock_dtor@f4m_1407a6630@@YAXPEAULock@1@@Z": "??1ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
 "?FindTriangleForLocationTraversableFilter_ctor@f4m_1407a6630@@YAPEAUFilter@1@PEAU21@EMM@Z": "??0FindTriangleForLocationTraversableFilter@@QEAA@EMM@Z",
-"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a67030@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
-"?Movement_Constants_init_fSmallAngleS@f4m_142a67050@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
-"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a67070@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
 "?NavMeshSearchSLPoint_BuildPathToSafeStraightLine@f4m_1407a6630@@YA_NPEAT?$_Align_type@N$0CAA@@std@@AEAUTriLocation@1@1AEAUScrapArray@1@2@Z": "?BuildPathToSafeStraightLine@NavMeshSearchSLPoint@@QEAA_NAEAUBSFastNavmeshTriLocation@@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
 "?NavMeshSearchSLPoint_ctor@f4m_1407a6630@@YAXPEAT?$_Align_type@N$0CAA@@std@@AEBURequest@1@AEBUScrapArray@1@2@Z": "??0NavMeshSearchSLPoint@@QEAA@AEBVPathingRequestSafeStraightLine@@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
 "?NavMeshSearchSLPoint_dtor@f4m_1407a6630@@YAXPEAT?$_Align_type@N$0CAA@@std@@@Z": "??1NavMeshSearchSLPoint@@UEAA@XZ",
@@ -43,9 +37,6 @@
 "?PathBuilderSafeStraightLine_destroy_autoRegisterPathBuilderSafeStraightLinePath@f4m_142bbe810@@YAXXZ": "PathBuilderSafeStraightLine::`dynamic atexit destructor for 'autoRegisterPathBuilderSafeStraightLinePath''",
 "?PathBuilderSafeStraightLine_init_autoRegisterPathBuilderSafeStraightLinePath@f4m_142a67000@@YAXXZ": "PathBuilderSafeStraightLine::`dynamic initializer for 'autoRegisterPathBuilderSafeStraightLinePath''",
 "?PathingRequestSafeStraightLine_GetClassType@f4m_142a67000@@YAHXZ": "?GetClassType@PathingRequestSafeStraightLine@@SAIXZ",
-"?atexit_f@f4m_142a67000@@YAHP6AXXZ@Z": "atexit",
-"?fMaxAngleToConsiderForwardC_f@f4m_142a67030@@3MA": "fMaxAngleToConsiderForwardC",
-"?fSmallAngleS_f@f4m_142a67050@@3MA": "fSmallAngleS",
-"?fSmallAngleSpeedS_f@f4m_142a67070@@3MA": "fSmallAngleSpeedS"
+"?atexit_f@f4m_142a67000@@YAHP6AXXZ@Z": "atexit"
 }
 }

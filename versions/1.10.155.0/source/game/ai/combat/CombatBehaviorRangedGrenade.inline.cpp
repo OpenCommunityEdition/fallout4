@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorRangedGrenade.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatSuppressiveFireRequest;
+class __declspec(dllexport) CombatAimController;
 class __declspec(dllexport) AITimeStamp;
 class __declspec(dllexport) CombatBehaviorAccessors;
 class __declspec(dllexport) CombatController;
@@ -8,26 +10,33 @@ class __declspec(dllexport) ActorState;
 class __declspec(dllexport) CombatBlackboard;
 class __declspec(dllexport) CombatGroup;
 class __declspec(dllexport) CombatInventory;
-class __declspec(dllexport) CombatInventoryItemSlot;
 class __declspec(dllexport) CombatBehaviorContextGrenade;
-class __declspec(dllexport) CombatAimController;
-class __declspec(dllexport) CombatSuppressiveFireRequest;
+class __declspec(dllexport) CombatInventoryItemSlot;
 class __declspec(dllexport) CombatProjectileAimController;
 class __declspec(dllexport) CombatInventoryItem;
 class __declspec(dllexport) AITimer;
 class __declspec(dllexport) CombatState;
 class __declspec(dllexport) CombatRange;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
@@ -133,7 +142,7 @@ template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatBlac
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBlackboardMemberBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBlackboardMemberBase const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, CombatBlackboardMemberBase const *const &)>(void (&)(BSFixedString const &, CombatBlackboardMemberBase const *const &), bool);
 template void CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load<CombatProjectileAimController>(BGSLoadGameBuffer *, NiPointer<CombatProjectileAimController> &);
 template void CombatBlackboardUtilities::LoadObject<AITimeStamp>(BGSLoadGameBuffer *, AITimeStamp &);
-template struct Emit<bool (*)(AITimeStamp &, const AITimeStamp &), &CombatBlackboardUtilities::MergeObjects<class AITimeStamp>>;
+template bool CombatBlackboardUtilities::MergeObjects<AITimeStamp>(AITimeStamp &, AITimeStamp const &);
 template void CombatEventSource::Register<CombatSuppressiveFireRequest>(CombatDelegate<void (CombatSuppressiveFireRequest &)> const &);
 template void CombatBlackboardUtilities::SaveObject<AITimeStamp>(BGSSaveGameBuffer *, AITimeStamp &);
 template void CombatBlackboard::Set<AITimeStamp, float>(CombatBlackboardKey<AITimeStamp> const &, float const &);
@@ -367,12 +376,14 @@ template BSTArrayIterator<BSTTuple<NiPointer<Actor>, NiPoint3>> BSTArray<BSTTupl
 template BSTArrayIterator<BSTTuple<NiPointer<Actor>, NiPoint3>> BSTArray<BSTTuple<NiPointer<Actor>, NiPoint3>, BSScrapArrayAllocator>::end();
 
 #ifdef BETAVERSION
+template void CombatBlackboardUtilities::DisplayDebugText<AITimeStamp>(CombatDebugText const &, AITimeStamp const &);
 template unsigned int CombatBehaviorStack::GetObjectSize<CombatBehaviorEquipContext>();
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehaviorEquipContext>();
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>>::BSTSingletonImplicit();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>>::~BSTSingletonImplicit();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::~CombatStaticBlackboardMemberArray();
+template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimeStamp>::DisplayDebugText(CombatDebugText const &, void *) const;
 template unsigned int CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>::GetMemberSize();
 template unsigned int CombatBehaviorContext<CombatBehaviorEquipContext>::GetObjectExtraSize();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>> & BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>>::QInstance();

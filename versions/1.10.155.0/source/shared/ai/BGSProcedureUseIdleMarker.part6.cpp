@@ -9,23 +9,6 @@
 #include "BSScrapArray.h"
 #include <math.h>
 
-// @f4 0x1407094e0
-// BGSProcedureUseIdleMarker::GetNumParamsExpected   bgsprocedureuseidlemarker.cpp:69
-namespace f4m_1407094f0 {
-// src: RTTI .?AVBGSProcedureUseIdleMarker@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureUseIdleMarker {
-public:
-    virtual uint32_t BGSProcedureUseIdleMarker_GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker_GetNumParamsExpected()
-{
-    return 1;
-}
-}   // namespace f4m_1407094f0
-
 // @f4 0x1407094f0
 // BGSProcedureUseIdleMarker::InitExecState   bgsprocedureuseidlemarker.cpp:84
 namespace f4m_140709500 {
@@ -605,23 +588,6 @@ extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, void** ob
     }
 }
 }   // namespace f4m_140709a10
-
-// @f4 0x140709a50
-// BGSProcedureUseIdleMarkerExecState::RecycleChildren   bgsprocedureuseidlemarker.cpp:679
-namespace f4m_140709a60 {
-// src: RTTI .?AVBGSProcedureUseIdleMarkerExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureUseIdleMarkerExecState {
-public:
-    virtual void BGSProcedureUseIdleMarkerExecState_RecycleChildren();  // vtable slot 2
-    virtual void BGSProcedureUseIdleMarkerExecState_InitLoadGame();  // vtable slot 8
-};
-
-// Does nothing in this class.
-void BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState_RecycleChildren()
-{
-}
-}   // namespace f4m_140709a60
 
 // @f4 0x140709a60
 // BGSProcedureUseIdleMarkerExecState::ProcessEvent   bgsprocedureuseidlemarker.cpp:649
@@ -1344,23 +1310,6 @@ void BGSProcedureUseIdleMarkerExecState::LoadGame(BGSLoadFormBuffer* apLoadGameB
 }
 }   // namespace f4m_140709d00
 
-// @f4 0x140709e30
-// BGSProcedureUseIdleMarkerExecState::InitLoadGame   bgsprocedureuseidlemarker.cpp:587
-namespace f4m_140709e40 {
-// src: RTTI .?AVBGSProcedureUseIdleMarkerExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureUseIdleMarkerExecState {
-public:
-    virtual void BGSProcedureUseIdleMarkerExecState_RecycleChildren();  // vtable slot 2
-    virtual void BGSProcedureUseIdleMarkerExecState_InitLoadGame();  // vtable slot 8
-};
-
-// Does nothing in this class.
-void BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState_InitLoadGame()
-{
-}
-}   // namespace f4m_140709e40
-
 // @f4 0x140709e40
 // BGSProcedureUseIdleMarkerExecState::ProcessHigh   bgsprocedureuseidlemarker.cpp:198
 namespace f4m_140709e50 {
@@ -1615,138 +1564,6 @@ void DestroyNamedEntry_14070aaf0() {
 }
 }   // namespace f4m_14070aaf0
 
-// @f4 0x14070aba0
-// <lambda_fe16c2acdfbb9deaf9574d30c1624446>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14070abb0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_fe16c2ac_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14070abb0
-
-// @f4 0x14070ac20
-// <lambda_57df57c82811e6de79025bd0ef5b7b52>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14070ac30 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_57df57c8_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14070ac30
-
-// @f4 0x14070acd0
-// <lambda_fdd39f857ffccf547327c3a01a6fed85>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14070ace0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry14070ace0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager14070ace0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager14070ace0* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry14070ace0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_fdd39f85_op_call(void* context, Entry14070ace0** item)
-{
-    EntryManager14070ace0* manager = DAT_1438ccfd0;
-    Entry14070ace0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14070ace0
-
-// @f4 0x14070ad20
-// <lambda_fdd39f857ffccf547327c3a01a6fed85>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14070ad30 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fdd39f85(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14070ad30
-
-// @f4 0x14070ada0
-// <lambda_8f6aa29f2d1c50cf47a6c6a714d86fa4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14070adb0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_8f6aa29f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14070adb0
-
-// @f4 0x14070adc0
-// <lambda_8f6aa29f2d1c50cf47a6c6a714d86fa4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14070add0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_8f6aa29f(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14070add0
-
 // @f4 0x14070b170
 // BSScrapArray<TESIdleForm *>::~BSScrapArray<TESIdleForm *>
 namespace f4m_14070b180 {
@@ -1886,27 +1703,6 @@ float BSAngleWrap(float angle)
 }
 }   // namespace f4m_14070b4d0
 
-// @f4 0x142a60740
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a60750 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a60750
-
 // @f4 0x142a60770
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
 namespace f4m_142a60780 {
@@ -1918,32 +1714,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a60780
-
-// @f4 0x142a607a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a607b0 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a607b0
-
-// @f4 0x142a607b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a607c0 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a607c0
 
 // @f4 0x142a60820
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''   bgstypeditem.h:57
@@ -2098,79 +1868,6 @@ int init_TypeName_10()
 }
 }   // namespace f4m_142a60930
 
-// @f4 0x142a609a0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a609b0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a609b0
-
-// @f4 0x142a609b0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a609c0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a609c0
-
-// @f4 0x142a609d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a609e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a609e0
-
-// @f4 0x142a609f0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a60a00 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a60a00
-
-// @f4 0x142a60a10
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a60a20 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a60a20
-
-// @f4 0x142a60a30
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a60a40 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a60a40
-
 // @f4 0x142a60a50
 // `dynamic initializer for 'kProcedureUseIdleMarkerParamTypes''   bgsprocedureuseidlemarker.cpp:65
 namespace f4m_142a60a60 {
@@ -2195,94 +1892,6 @@ void* init_kProcedureUseIdleMarkerParamTypes()
     return &DAT_1458cd1a8;
 }
 }   // namespace f4m_142a60a60
-
-// @f4 0x142a60aa0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a60ab0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a059b4;
-extern float DAT_145a059b8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a059b4 = fBS2HkScaleSC_f;
-    DAT_145a059b8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a60ab0
-
-// @f4 0x142a60ad0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a60ae0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a059a4;
-extern float DAT_145a059a8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a059a4 = fHk2BSScaleSC;
-    DAT_145a059a8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a60ae0
-
-// @f4 0x142bbbed0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bbbee0 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot {
-    BSHandleRefObject* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142bbbee0
-
-// @f4 0x142bbbf50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bbbf60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bbbf60
-
-// @f4 0x142bbbf60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bbbf70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bbbf70
 
 // @f4 0x142bbbfa0
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''

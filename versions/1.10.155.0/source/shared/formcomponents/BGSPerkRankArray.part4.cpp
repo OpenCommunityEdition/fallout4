@@ -282,53 +282,6 @@ void BGSPerkRankArray::AllocatePerkRankArray(unsigned int auiCount)
 }
 }   // namespace f4m_140146a10
 
-// @f4 0x140146ad0
-// <lambda_a4023ab028cb91dea703c05fdfa0cde9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140146ae0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a4023ab0_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140146ae0
-
-// @f4 0x140146b60
-// <lambda_6666acb541ea698ec04d232acee98565>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140146b70 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_6666acb5_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140146b70
-
-// @f4 0x140146b80
-// <lambda_6666acb541ea698ec04d232acee98565>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140146b90 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_6666acb5(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140146b90
-
 // @f4 0x140146d00
 // `anonymous namespace'::InitItemPerkRankDataVisitor::operator()   bgsperkrankarray.cpp:62
 namespace f4m_140146d10 {
@@ -364,24 +317,3 @@ uint32_t InitItemPerkRankDataVisitor_op_call(uint64_t arg1, uint64_t arg2)
     return 1;
 }
 }   // namespace f4m_140146d10
-
-// @f4 0x1429ab240
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429ab250 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429ab250
-
-// @f4 0x142b57570
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57580 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b57580

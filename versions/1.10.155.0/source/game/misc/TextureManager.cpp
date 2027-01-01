@@ -1,12 +1,18 @@
 #include "bsmain/bstexturestreamer.h"
 #include "bsmain/xinisetting.h"
+#include "game/misc/main.h"
 #include "game/misc/texturemanager.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
 namespace BSTextureStreamer { void CreateTextureModifyBatchNoLimit(TextureModifyBatch *&); }
 extern volatile unsigned int LocalTag;
 extern unsigned int LocalTagValue;
+namespace BSTextureStreamer { void ReleaseBatch(TextureModifyBatch &); }
+namespace { void ResetAllToggles(); }
+namespace BSTextureStreamer { bool SubmitBatch(TextureModifyBatch &); }
+namespace BSTextureStreamer { bool TryAddToBatch(TextureModifyBatch &, NiTexture *, volatile unsigned int *, unsigned int &, unsigned int); }
 
 namespace {
 
@@ -49,12 +55,21 @@ void TextureUpdateStage::SetRestricted(bool abTF) {
 
 void TextureUpdateStage::OutputTotals() {}
 
+void TextureUpdateStage::EndBatch() {
+    bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*pCurTextureBatch);
+}
+
 void TextureUpdateStage::SetRoundToggle(bool abToggle) {
     bRoundToggleS = abToggle;
 }
 
 void TextureUpdateStage::CreateTextureModifyBatchForce() {
     BSTextureStreamer::CreateTextureModifyBatchNoLimit(pTextureBatchForce);
+}
+
+void TextureUpdateStage::DestroyTextureModifyBatchForce() {
+    delete pTextureBatchForce;
+    pTextureBatchForce = 0;
 }
 
 void TextureUpdateStage::SetCurrentTextureModifyBatch(BSTextureStreamer::TextureModifyBatch &arTextureBatch) {
@@ -73,6 +88,17 @@ BSTextureStreamer::TextureModifyBatch &TextureUpdateStage::QTextureModifyBatchFo
     return *pTextureBatchForce;
 }
 
+bool TextureUpdateStage::TryAddToBatch(NiTexture *apTexture, unsigned int aDegradeLevel) {
+    return BSTextureStreamer::TryAddToBatch(*pCurTextureBatch, apTexture, &uiTextureBatchTag, uiTextureBatchTagValue, aDegradeLevel);
+}
+
+void TextureUpdateStage::ResetBatch() {
+    BSTextureStreamer::ReleaseBatch(*pCurTextureBatch);
+    uiTextureBatchTag = 0;
+    uiTextureBatchTagValue = uiTextureBatchTag;
+    bBatchSubmitted = false;
+}
+
 void TextureUpdateStage::AddFrame() {
     ++uiFrameS;
 }
@@ -87,6 +113,18 @@ void TextureUpdateStage::NextStage() {
         uiUpdateStageS %= uiFuncCountS;
 }
 
+void TextureUpdateStage::Reset() {
+    if (!bBatchSubmitted || uiTextureBatchTag >= uiTextureBatchTagValue) {
+        BSTextureStreamer::ReleaseBatch(*pCurTextureBatch);
+        uiTextureBatchTag = 0;
+        uiTextureBatchTagValue = uiTextureBatchTag;
+        bBatchSubmitted = false;
+    }
+    StartOver();
+    ResetAllToggles();
+    uiUpdateStageS = 0;
+}
+
 bool ProcessObjectsLocal::QDone() const {
     return LocalTag == LocalTagValue;
 }
@@ -97,4 +135,17 @@ void ProcessObjectsLocal::SetRoot(NiAVObject *apRoot) {
 
 NiAVObject *ProcessObjectsLocal::QRoot() const {
     return pRoot;
+}
+
+ProcessObjectsCheck::~ProcessObjectsCheck() {
+    delete pProcess;
+}
+
+bool ProcessObjectsCheck::QReady() const {
+    return !bRunning && pProcess && pProcess->pRoot;
+}
+
+void ProcessObjectsCheck::Run() {
+    bRunning = true;
+    pProcess->Run();
 }

@@ -5,23 +5,6 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f777a0
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141f777b0 {
-extern __m128 hkMath_hkSse_floatThree;
-extern __m128 hkMath_hkSse_floatHalf;
-
-__m128 hkMath_quadReciprocalSquareRoot(const __m128& r)
-{
-    __m128 e = _mm_rsqrt_ps(r);
-    __m128 he = _mm_mul_ps(r, e);
-    he = _mm_mul_ps(he, e);
-    __m128 ree = _mm_sub_ps(hkMath_hkSse_floatThree, he);
-    __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
-    return _mm_mul_ps(ree, scaledE);
-}
-}   // namespace f4m_141f777b0
-
 // @f4 0x141f777d0
 // BSLookAtModifierBoneData::BSLookAtModifierBoneData   bslookatmodifierbonedata.cpp:52
 namespace f4m_141f777e0 {

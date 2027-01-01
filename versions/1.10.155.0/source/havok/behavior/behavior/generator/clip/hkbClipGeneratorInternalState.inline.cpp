@@ -3,4 +3,5 @@
 class __declspec(dllexport) hkbClipGeneratorInternalState;
 
 #include "havok/behavior/behavior/generator/clip/hkbclipgeneratorinternalstate.h"
+#include "havok/common/base/container/array/hkarray.h"
 

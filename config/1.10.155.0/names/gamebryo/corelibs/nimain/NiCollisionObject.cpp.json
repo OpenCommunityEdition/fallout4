@@ -1,12 +1,9 @@
 {
 "3": {
 "?DAT_1430a2ed8@f4m_142971d90@@3PEBXEB": "??_7NiCollisionObject@@6B@",
-"?NiCollisionObject_CopyMembers@f4m_142971c20@@YAXXZ": "?CopyMembers@NiCollisionObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiCollisionObject_SetSceneGraphObject@f4m_142971e40@@YAXPEAUSelfObject@1@PEAUUserObject@1@@Z": "?SetSceneGraphObject@NiCollisionObject@@UEAAXPEAVNiAVObject@@@Z",
 "?NiCollisionObject_ctor@NiCollisionObject@f4m_142971d90@@QEAAPEAV12@PEAUNiAVObject@2@@Z": "??0NiCollisionObject@@QEAA@PEAVNiAVObject@@@Z",
-"?NiCollisionObject_dtor@f4m_142971e20@@YAXPEAUObj@1@@Z": "??1NiCollisionObject@@UEAA@XZ",
 "?NiCollisionObject_ms_RTTI@f4m_142b51400@@3UNiRTTI@1@A": "?ms_RTTI@NiCollisionObject@@2VNiRTTI@@B",
-"?NiObject_CopyMembers@f4m_142971c20@@YAXXZ": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiObject_ctor@NiCollisionObject@f4m_142971d90@@QEAAXXZ": "??0NiObject@@IEAA@XZ",
 "?NiObject_ms_RTTI@f4m_142b51400@@3UNiRTTI@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142b51400@@YAXPEAUNiRTTI@1@PEBDPEBU21@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

@@ -3,6 +3,9 @@
 class __declspec(dllexport) HUDMessageDisplayDataEvent;
 class __declspec(dllexport) ManualCountdownTimer;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -12,9 +15,14 @@ class __declspec(dllexport) ManualCountdownTimer;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/scopedhudinventorychangemessagehelper.h"

@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathBuilderHide.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/builders/pathbuilderhide.local.h"
 #include "shared/pathfinding/searches/pathingrequesthide.h"

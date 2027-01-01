@@ -7,40 +7,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141f92900
-// hkMath::countBitsSet   hkssemathfuncs.inl:2300
-namespace f4m_141f92910 {
-extern "C" const volatile __m128i DAT_142dbc0f0;
-extern "C" const volatile __m128i DAT_142dbc100;
-extern "C" const volatile __m128i DAT_142dbc110;
-
-int hkMath_countBitsSet(unsigned int value) {
-    __m128i m55 = _mm_load_si128((const __m128i*)&DAT_142dbc110);
-    __m128i m33 = _mm_load_si128((const __m128i*)&DAT_142dbc100);
-    __m128i m0f = _mm_load_si128((const __m128i*)&DAT_142dbc0f0);
-    __m128i x = _mm_cvtsi32_si128((int)value);
-    __m128i y = x;
-    x = _mm_and_si128(x, m55);
-    y = _mm_srli_epi16(y, 1);
-    y = _mm_and_si128(y, m55);
-    y = _mm_add_epi8(y, x);
-    x = y;
-    y = _mm_and_si128(y, m33);
-    x = _mm_srli_epi16(x, 2);
-    x = _mm_and_si128(x, m33);
-    x = _mm_add_epi8(x, y);
-    __m128i z = x;
-    z = _mm_srli_epi16(z, 4);
-    z = _mm_add_epi8(z, x);
-    z = _mm_and_si128(z, m0f);
-    __m128i zero = _mm_setzero_si128();
-    z = _mm_sad_epu8(z, zero);
-    x = _mm_shuffle_epi32(z, 0x4e);
-    x = _mm_add_epi32(x, z);
-    return _mm_cvtsi128_si32(x);
-}
-}   // namespace f4m_141f92910
-
 // @f4 0x141f92b00
 // hknpLodShape::hknpLodShape   hknplodshape.cpp:55
 namespace f4m_141f92b10 {
@@ -117,55 +83,6 @@ void hknpLodShape_dtor(Object* apArg1)
     hknpShape_dtor(apArg1);
 }
 }   // namespace f4m_141f92b50
-
-// @f4 0x141f92b90
-// hknpLodShape::getType   hknplodshape.cpp:220
-namespace f4m_141f92ba0 {
-class hknpLodShape { public: virtual int calcSize() const; };
-// src: PC_PDB_2019 0x141f92ba0
-int hknpLodShape::calcSize() const { return 14; }
-}   // namespace f4m_141f92ba0
-
-// @f4 0x141f92ba0
-// hknpLodShape::calcAabb   hknplodshape.cpp:70
-namespace f4m_141f92bb0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x120];
-    unsigned char m120; // +0x120
-};
-
-void hkAabbUtil_calcAabb(void*, void*);
-
-void hknpLodShape_calcAabb(Object* apArg1, void* apArg2)
-{
-    hkAabbUtil_calcAabb(apArg2, &apArg1->m120);
-}
-}   // namespace f4m_141f92bb0
-
-// @f4 0x141f92bc0
-// hknpLodShape::calcSize   hknplodshape.cpp:75
-namespace f4m_141f92bd0 {
-class hknpLodShape
-{
-public:
-    virtual ~hknpLodShape();
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual int hknpLodShape_calcSize() const;
-};
-
-// src: PC_PDB_2019 0x141f92bd0
-// hknpLodShape_calcSize returns the size of the shape in bytes.
-int hknpLodShape::hknpLodShape_calcSize() const
-{
-    return 320;
-}
-}   // namespace f4m_141f92bd0
 
 // @f4 0x141f92bd0
 // hknpLodShape::selectLevelOfDetail   hknplodshape.cpp:139
@@ -825,85 +742,6 @@ void hknpLodShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hk
     m_shapes[lod]->castRayImpl(queryContext, query, targetShapeFilterData, targetLodShapeInfo, collector);
 }
 }   // namespace f4m_141f93090
-
-// @f4 0x141f931c0
-// hknpLodShape::buildSurfaceGeometry   hknplodshape.cpp:228
-namespace f4m_141f931d0 {
-struct IndexedObject_141f931d0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0(void* arg, void* range, void* extra);
-};
-
-struct Container_141f931d0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint32_t count;
-    uint32_t unk64;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    IndexedObject_141f931d0* items[1];
-};
-
-struct Range_141f931d0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    int32_t limit;
-};
-
-void* hknpLodShape_buildSurfaceGeometry(Container_141f931d0* container, void* result, Range_141f931d0* range, void* extra)
-{
-    int32_t index = (int32_t)container->count - 1;
-    if (range->limit < index)
-        index = range->limit;
-
-    IndexedObject_141f931d0* item = container->items[index];
-    item->unke0(result, range, extra);
-    return result;
-}
-}   // namespace f4m_141f931d0
 
 // @f4 0x141f93290
 // hknpLodShape::`scalar deleting destructor'

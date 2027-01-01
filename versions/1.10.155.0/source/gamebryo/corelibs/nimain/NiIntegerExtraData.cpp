@@ -1,7 +1,18 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niintegerextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+void NiIntegerExtraData::CopyMembers(NiIntegerExtraData *pDest, NiCloningProcess &kCloning) {
+    NiExtraData::CopyMembers(pDest, kCloning);
+    int iValue = m_iValue;
+    pDest->m_iValue = iValue;
+}
 
 namespace CreateNS_NiIntegerExtraData {
 
@@ -11,12 +22,23 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiIntegerExtraData
 
+NiObject *NiIntegerExtraData::CreateObject() {
+    AutoMemContext tempMemContext6(MC_GB_EXTRADATA, false, __FILE__, __LINE__);
+    return new NiIntegerExtraData;
+}
+
 void NiIntegerExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);
 }
 
 bool NiIntegerExtraData::RegisterStreamables(NiStream &kStream) {
     return NiExtraData::RegisterStreamables(kStream);
+}
+
+void NiIntegerExtraData::SaveBinary(NiStream &kStream) {
+    NiExtraData::SaveBinary(kStream);
+    NiBinaryStream *pBinaryStream = &kStream.Ostr();
+    pBinaryStream->Write(&m_iValue, 4);
 }
 
 bool NiIntegerExtraData::IsEqual(NiObject *pObject) {

@@ -2,26 +2,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fa1380
-// hkaInterleavedUncompressedAnimation::sampleTracks   hkainterleaveduncompressedanimation.cpp:71
-namespace f4m_141fa1390 {
-struct Self_141fa1390 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Run(float time, uint32_t first, void* argument, uint32_t second, void* other);
-};
-
-// Calls the object's sixth virtual function with the time, its two values (+0x18, +0x1C) and the two arguments.
-void hkaInterleavedUncompressedAnimation_sampleTracks(Self_141fa1390* object, float time, void* argument, void* other)
-{
-    const uint32_t* values = reinterpret_cast<const uint32_t*>(reinterpret_cast<char*>(object) + 0x18);
-    object->Run(time, values[0], argument, values[1], other);
-}
-}   // namespace f4m_141fa1390
-
 // @f4 0x141fa13b0
 // hkaInterleavedUncompressedAnimation::samplePartialTracks   hkainterleaveduncompressedanimation.cpp:76
 #pragma push_macro("g_vectorfConstants")
@@ -245,17 +225,6 @@ int64_t hkaInterleavedUncompressedAnimation_getSizeInBytes(int64_t argument1)
 }
 }   // namespace f4m_141fa1c70
 
-// @f4 0x141fa1c80
-// hkaInterleavedUncompressedAnimation::getNumOriginalFrames   hkainterleaveduncompressedanimation.cpp:56
-namespace f4m_141fa1c90 {
-// src: PC_PDB_2019 0x141fa1c90
-int hkaInterleavedUncompressedAnimation_getNumOriginalFrames(void* self) {
-    int divisor = *(int*)((char*)self + 0x18);
-    if (divisor) return *(int*)((char*)self + 0x40) / divisor;
-    return *(int*)((char*)self + 0x50) / *(int*)((char*)self + 0x1c);
-}
-}   // namespace f4m_141fa1c90
-
 // @f4 0x141fa1ca0
 // hkaInterleavedUncompressedAnimation::getNumDataChunks   hkainterleaveduncompressedanimation.cpp:184
 namespace f4m_141fa1cb0 {
@@ -343,13 +312,3 @@ void hkaInterleavedUncompressedAnimation::getDataChunks(unsigned int frame, floa
     }
 }
 }   // namespace f4m_141fa1ce0
-
-// @f4 0x141fa1d50
-// hkaInterleavedUncompressedAnimation::getMaxSizeOfCombinedDataChunks   hkainterleaveduncompressedanimation.cpp:225
-namespace f4m_141fa1d60 {
-int hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks(int64_t argument1)
-{
-  return (*(int *)(argument1 + 0x1c) * 8 + 0x1fU & 0xfffffff0) + (*(int *)(argument1 + 0x18) + 1) * 0x60
-  ;
-}
-}   // namespace f4m_141fa1d60

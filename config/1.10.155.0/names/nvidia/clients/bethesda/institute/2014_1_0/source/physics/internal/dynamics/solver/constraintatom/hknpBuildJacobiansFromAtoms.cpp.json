@@ -22,7 +22,6 @@
 "?hkMath_hkSse_piOver2@f4m_1419d2900@@3T__m128@@B": "?hkSse_piOver2@hkMath@@3QBHB",
 "?hkMath_hkSse_signMask@f4m_1419d2900@@3T__m128@@B": "?hkSse_signMask@hkMath@@3QBHB",
 "?hkMath_quadAtan@f4m_1419d2900@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadAtan",
-"?hknpBeginConstraints_f@f4m_1419d7a30@@YAXXZ": "?hknpBeginConstraints@@YAXAEBVhkpConstraintQueryIn@@AEAVhkpConstraintQueryOut@@PEAVhkpSolverResults@@H@Z",
 "?modulo3Table@f4m_1419d8890@@3PAEA": "modulo3Table",
 "?quadAtan2@hkMath@f4m_1419d29d0@@YA?AT__m128@@AEBT3@0@Z": "hkMath::quadAtan2",
 "?setPivots@hkpDeformableLinSchema@f4m_1419df1e0@@QEAAXAEBVhkVector4f@@0@Z": "?setPivots@hkpDeformableLinSchema@@QEAAXAEBVhkVector4f@@0@Z",

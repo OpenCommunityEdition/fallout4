@@ -1,10 +1,8 @@
 {
 "2": {
-"?getSize@hkTrackerJobQueueLayoutHandler@f4m_141ac6030@@UEAA_KPEBVhkTrackerTypeTreeNode@2@PEAVhkTrackerLayoutCalculator@2@@Z": "?getSize@hkTrackerJobQueueLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z",
 "?hkString_strCmp@f4m_141ac5ef0@@YA_K_K0@Z": "?strCmp@hkString@@YAHPEBD0@Z",
 "?hkString_strCmp@f4m_141ac6040@@YA_K_K0@Z": "?strCmp@hkString@@YAHPEBD0@Z",
 "?hkTrackerJobQueueDynamicDataLayoutHandler_getReferences@f4m_141ac6040@@YAX_K0_J010@Z": "?getReferences@hkTrackerJobQueueDynamicDataLayoutHandler@@UEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z",
-"?hkTrackerJobQueueDynamicDataLayoutHandler_getSize@f4m_141ac6160@@YA_KXZ": "?getSize@hkTrackerJobQueueDynamicDataLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z",
 "?hkTrackerJobQueueLayoutHandler_getReferences@f4m_141ac5ef0@@YAX_K0_J010@Z": "?getReferences@hkTrackerJobQueueLayoutHandler@@UEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z",
 "?hkTrackerLayoutCalculator_getLayout@f4m_141ac5ef0@@YA_K_K0@Z": "?getLayout@hkTrackerLayoutCalculator@@QEAAPEBVhkTrackerTypeLayout@@PEBVhkTrackerTypeTreeNode@@@Z",
 "?hkTrackerLayoutCalculator_getLayout@f4m_141ac6040@@YA_K_K0@Z": "?getLayout@hkTrackerLayoutCalculator@@QEAAPEBVhkTrackerTypeLayout@@PEBVhkTrackerTypeTreeNode@@@Z",

@@ -5,38 +5,6 @@
 #include <stddef.h>
 #include <string.h>
 
-// @f4 0x141c03550
-// NiOBBNode::~NiOBBNode   niobbnode.cpp:74
-namespace f4m_141c03560 {
-class DispatchInterface141c03560_27 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-class DispatchInterface141c03560_42 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern unsigned char DAT_142e1c338[];
-
-uint64_t NiOBBNode_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e1c338);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x88);
-    if (value2 == 0) {
-        return reinterpret_cast<uintptr_t>(DAT_142e1c338);
-    }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141c03560_27*>(value2)->Invoke(1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x90);
-    if (value5 == 0) {
-        return callResult1;
-    }
-    return reinterpret_cast<DispatchInterface141c03560_42*>(value5)->Invoke(1);
-}
-}   // namespace f4m_141c03560
-
 // @f4 0x141c035c0
 // NiOBBNode::TestCollision   niobbnode.cpp:450
 namespace f4m_141c035d0 {
@@ -679,49 +647,3 @@ NiOBBox::NiOBBox(NiOBBRoot* pRoot) : m_center(NiPoint3_ZERO), m_wCenter(NiPoint3
     memset((void*)m_wExtent, 0, sizeof(m_wExtent));
 }
 }   // namespace f4m_141c05240
-
-// @f4 0x141c052c0
-// NiOBBNode::`scalar deleting destructor'
-namespace f4m_141c052d0 {
-// Scalar deleting destructor of NiOBBNode. src: RTTI (??_7NiOBBNode@@6B@, vftable slot 0).
-extern "C" {
-    extern int  DAT_1438cce00;
-    extern char DAT_1438cc980;
-    void MemoryManager_UpdateInitState(void* heap, int* flag);
-    void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-}
-
-// Owned child node: slot 0 is the scalar deleting destructor. src: RTTI
-struct IBoundsNode {
-    virtual ~IBoundsNode();
-};
-
-class NiOBBNode {
-public:
-    virtual ~NiOBBNode()
-    {
-        if (m_firstChild) {
-            delete m_firstChild;
-            if (m_secondChild)
-                delete m_secondChild;
-        }
-    }
-
-    static void operator delete(void* block)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-    }
-
-private:
-    int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
-    int unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44;
-    int unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64;
-    int unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84;
-    IBoundsNode* m_firstChild;   // 0x88
-    IBoundsNode* m_secondChild;  // 0x90
-};
-
-NiOBBNode g_node;
-}   // namespace f4m_141c052d0

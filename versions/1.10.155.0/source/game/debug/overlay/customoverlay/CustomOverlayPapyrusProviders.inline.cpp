@@ -3,8 +3,8 @@
 #ifdef BETAVERSION
 namespace BSScript { class __declspec(dllexport) Struct; }
 namespace BSScript { class __declspec(dllexport) Array; }
-namespace BSScript { class __declspec(dllexport) Variable; }
 namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
+namespace BSScript { class __declspec(dllexport) Variable; }
 #endif
 
 #ifdef BETAVERSION
@@ -15,6 +15,7 @@ namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptarray.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptstruct.h"

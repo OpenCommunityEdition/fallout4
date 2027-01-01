@@ -1,6 +1,5 @@
 {
 "3": {
-"?BSGamepadDevice_NormalizeTriggerValue@f4m_141b2e560@@YAM_KHM@Z": "?NormalizeTriggerValue@BSGamepadDevice@@IEBAMHM@Z",
 "?BSTPoint2_ZERO@f4m_141b2e020@@3UNiPoint2@1@A": "?ZERO@?$BSTPoint2@MV?$BSTPointDefaultOps@M@@@@2V1@B",
 "?DAT_142c48d60@f4m_141b2e160@@3MA": "__real@3f800000",
 "?DAT_142c48d60@f4m_141b2e400@@3MB": "__real@3f800000",
@@ -26,7 +25,6 @@
 "??_7BSInputDevice@f4m_141b2ebf0@@6B@": "??_7BSInputDevice@@6B@",
 "?BSGamepadDevice_FLerp01@f4m_141b2e5d0@@YAMMMM@Z": "?FLerp01@BSGamepadDevice@@KAMMMM@Z",
 "?BSGamepadDevice_SetDeviceLight@f4m_141b2efe0@@YAXPEAVBSGamepadDevice@1@@Z": "?SetDeviceLight@BSGamepadDevice@@UEAAXAEAY02$$CBI@Z",
-"?BSGamepadDevice_SetDirectionRepeatRates@RangeSettings@f4m_141b2e330@@QEAAXMM_N@Z": "?SetDirectionRepeatRates@BSGamepadDevice@@UEAAXMM_N@Z",
 "?BSGamepadDevice_dtor@f4m_141b2ebf0@@YAXPEAVBSInputDevice@1@@Z": "??1BSGamepadDevice@@UEAA@XZ",
 "?BSGamepadDevice_scalar_deleting_destructor@f4m_141b2ed20@@YAPEAUBSGamepadDevice@1@PEAU21@H@Z": "??_EBSGamepadDevice@@UEAAPEAXI@Z",
 "?BSInputDevice_ClearButtonMap@f4m_141b2ebf0@@YAXPEAX@Z": "?ClearButtonMap@BSInputDevice@@IEAAXXZ",
@@ -50,8 +48,6 @@
 "?MemoryManager_Deallocate@f4m_141b2ed20@@YAXPEAEPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141b2ed20@@YAXPEAEPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NormalizeThumbstick@f4m_141b2e390@@YAXPEAUGamepadDevice@1@HHPEAM1@Z": "?NormalizeThumbstickValue@BSGamepadDevice@@MEBAXHHAEAM0@Z",
-"?RemapRange@f4m_141b2e5a0@@YAMMMMMM@Z": "?FLerp@BSGamepadDevice@@KAMMMMMM@Z",
-"?ResetRecordValues@f4m_141b2e1e0@@YAXPEAURecord_141b2e1e0@1@@Z": "?ResetRepeat@ThumbstickDirectionHandler@@IEAAXXZ",
 "?RestoreDirectionRepeatRates@BSGamepadDevice@f4m_141b2e360@@QEAAX_N@Z": "?RestoreDirectionRepeatRates@BSGamepadDevice@@UEAAX_N@Z",
 "BSInputDevice_ClearButtonMap": "?ClearButtonMap@BSInputDevice@@IEAAXXZ",
 "BSTScatterTableBase_dtor": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ",

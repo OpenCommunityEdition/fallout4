@@ -8,6 +8,8 @@ struct __declspec(dllexport) hclBufferLayout;
 
 #include "havok/source/cloth/cloth/buffer/scratchbuffer/hclscratchbufferdefinition.h"
 #ifdef BETAVERSION
+#include "havok/cloth/cloth/buffer/hclbufferdefinition.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferlayout.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

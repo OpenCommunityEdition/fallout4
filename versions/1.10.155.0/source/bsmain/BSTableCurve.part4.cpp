@@ -5,40 +5,6 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 
-// @f4 0x141d094a0
-// BSTableCurve::BSTableCurve   bstablecurve.cpp:113
-namespace f4m_141d094b0 {
-extern long NiRefObject_ms_uiObjects;
-
-struct NiRefObject
-{
-    virtual void unknown000();
-    uint32_t unknown008;
-
-    NiRefObject() : unknown008(0)
-    {
-        InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    }
-};
-
-struct BSTableCurve : NiRefObject
-{
-    void* unknown010;
-    uint32_t unknown018;
-
-    BSTableCurve() : unknown010(nullptr), unknown018(0)
-    {
-    }
-};
-
-BSTableCurve* BSTableCurve_ctor(BSTableCurve* object)
-{
-    __assume(object != nullptr);
-    new (object) BSTableCurve();
-    return object;
-}
-}   // namespace f4m_141d094b0
-
 // @f4 0x141d094e0
 // BSTableCurve::~BSTableCurve   bstablecurve.cpp:123
 namespace f4m_141d094f0 {

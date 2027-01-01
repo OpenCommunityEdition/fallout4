@@ -131,34 +131,6 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
 }
 }   // namespace f4m_14254b2c0
 
-// @f4 0x14254b3b0
-// MovementPathManagerAgentAvoidBox::RegisterWithController   movementpathmanageragentavoidbox.cpp:133
-namespace f4m_14254b3c0 {
-struct Setter14254b3c0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* value28;
-};
-
-void MovementPathManagerAgentAvoidBox_RegisterWithController(Setter14254b3c0* self, void* value) {
-    self->value28 = value;
-}
-}   // namespace f4m_14254b3c0
-
-// @f4 0x14254b3c0
-// MovementPathManagerAgentAvoidBox::UnregisterWithController   movementpathmanageragentavoidbox.cpp:144
-namespace f4m_14254b3d0 {
-struct Obj {
-    char m_pad_0x0[0x28];
-    void* m_value;
-};
-
-void MovementPathManagerAgentAvoidBox_UnregisterWithController(Obj* self) { if (self->m_value) self->m_value = 0; }
-}   // namespace f4m_14254b3d0
-
 // @f4 0x14254b3e0
 // MovementPathManagerAgentAvoidBox::Activate   movementpathmanageragentavoidbox.cpp:164
 namespace f4m_14254b3f0 {
@@ -204,91 +176,6 @@ void MovementPathManagerAgentAvoidBox_Activate(Object_14254b3f0* apArg1)
     }
 }
 }   // namespace f4m_14254b3f0
-
-// @f4 0x14254b430
-// MovementPathManagerAgentAvoidBox::Deactivate   movementpathmanageragentavoidbox.cpp:174
-namespace f4m_14254b440 {
-class FUN_14254b440_Interface
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();    virtual void Run(); // 0x30
-};
-
-// Reasoned: forwards to the interface member at 0x18.
-struct FUN_14254b440_Owner
-{
-    void MovementPathManagerAgentAvoidBox_Deactivate();
-
-    uint8_t                 unk00[0x18];
-    FUN_14254b440_Interface part; // 0x18
-};
-
-void FUN_14254b440_Owner::MovementPathManagerAgentAvoidBox_Deactivate()
-{
-    part.Run();
-}
-}   // namespace f4m_14254b440
-
-// @f4 0x14254b450
-// MovementPathManagerAgentAvoidBox::GetAgentType   movementpathmanageragentavoidbox.cpp:98
-namespace f4m_14254b460 {
-extern int DAT_146594ea8;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementPathManagerAgentAvoidBox_GetAgentType()
-{
-    if ((DAT_146594ea8 & 1) == 0)
-    {
-        DAT_146594ea8 = DAT_146594ea8 | 1;
-        BSFixedString_ctor(typeString_f, "Avoid Box");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_14254b460
-
-// @f4 0x14254b4b0
-// MovementPathManagerAgentAvoidBox::QClassAgentType   movementpathmanageragentavoidbox.cpp:106
-namespace f4m_14254b4c0 {
-extern int DAT_146594ea8;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementPathManagerAgentAvoidBox_QClassAgentType()
-{
-    if ((DAT_146594ea8 & 1) == 0)
-    {
-        DAT_146594ea8 = DAT_146594ea8 | 1;
-        BSFixedString_ctor(typeString_f, "Avoid Box");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_14254b4c0
-
-// @f4 0x14254b510
-// MovementPathManagerAgentAvoidBox::GetAgentSaveType   movementpathmanageragentavoidbox.cpp:115
-namespace f4m_14254b520 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementPathManagerAgentAvoidBox_GetAgentSaveType() { return 16; }
-}   // namespace f4m_14254b520
-
-// @f4 0x14254b520
-// MovementPathManagerAgentAvoidBox::QClassAgentSaveType   movementpathmanageragentavoidbox.cpp:123
-namespace f4m_14254b530 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementPathManagerAgentAvoidBox_QClassAgentSaveType() { return 16; }
-}   // namespace f4m_14254b530
 
 // @f4 0x14254b530
 // MovementPathManagerAgentAvoidBox::SetNewPath   movementpathmanageragentavoidbox.cpp:188
@@ -391,73 +278,6 @@ void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& ref, void* 
     }
 }
 }   // namespace f4m_14254b540
-
-// @f4 0x14254b620
-// MovementPathManagerAgentAvoidBox::PathManagerUpdate   movementpathmanageragentavoidbox.cpp:213
-namespace f4m_14254b630 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
-extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
-
-struct AutoWriteLock {
-    explicit AutoWriteLock(BSReadWriteLock* l) : target(l) {
-        BSReadWriteLock_LockForWrite(target);
-    }
-    ~AutoWriteLock() {
-        if (target) {
-            target->UnlockWrite();
-        }
-    }
-    BSReadWriteLock* target;
-};
-
-struct Out_14254b630 {
-    uint32_t status;
-    uint32_t unk04;
-    uint8_t data08[0x30];
-    float val38;
-};
-
-struct Obj_14254b630 {
-    uint8_t unk00[0x20];
-    uint8_t data20[0x58];
-    BSReadWriteLock lock78;
-};
-
-extern "C" {
-extern uint8_t DAT_1438ab6d8;
-extern float DAT_1438ab6f0;
-uint32_t MovementPathManagerAgentAvoidBox_Update(void* p, void* arg2);
-void BSPathingLocation_op_assign(void* dst, void* src);
-}
-
-void MovementPathManagerAgentAvoidBox_PathManagerUpdate(Obj_14254b630* self, void* arg2, Out_14254b630* out) {
-    out->status = 0;
-    if (DAT_1438ab6d8) {
-        AutoWriteLock guard(&self->lock78);
-        uint32_t st = MovementPathManagerAgentAvoidBox_Update(reinterpret_cast<uint8_t*>(self) - 0x18, arg2);
-        out->status = st;
-        if (st == 4) {
-            BSPathingLocation_op_assign(out->data08, self->data20);
-            out->val38 = DAT_1438ab6f0;
-        }
-    }
-}
-}   // namespace f4m_14254b630
-
-// @f4 0x14254b6b0
-// MovementPathManagerAgentAvoidBox::AddRestrictionsForRepath   movementpathmanageragentavoidbox.cpp:875
-namespace f4m_14254b6c0 {
-class MovementPathManagerAgentAvoidBox;
-
-void MovementPathManagerAgentAvoidBox_AddRestrictionsForRepath(MovementPathManagerAgentAvoidBox*)
-{
-}
-}   // namespace f4m_14254b6c0
 
 // @f4 0x14254b810
 // MovementPathManagerAgentAvoidBox::SaveGame   movementpathmanageragentavoidbox.cpp:974
@@ -910,35 +730,6 @@ void* IsClosedDoorOnPath_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_14254cf00
 
-// @f4 0x14254cf50
-// `anonymous namespace'::IsTeleportDoorOnPath::`scalar deleting destructor'
-namespace f4m_14254cf60 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct PathFollowingNodeVisitor
-{
-    void IMovementQueryPathFollowing_INodeVisitor_dtor();
-    PathFollowingNodeVisitor* IsTeleportDoorOnPath_scalar_deleting_destructor(uint32_t flags);
-};
-
-PathFollowingNodeVisitor* PathFollowingNodeVisitor::IsTeleportDoorOnPath_scalar_deleting_destructor(uint32_t flags)
-{
-    IMovementQueryPathFollowing_INodeVisitor_dtor();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_14254cf60
-
 // @f4 0x14254cfb0
 // MovementPathManagerAgentAvoidBox::`scalar deleting destructor'
 namespace f4m_14254cfc0 {
@@ -962,30 +753,6 @@ void* MovementPathManagerAgentAvoidBox_scalar_deleting_destructor(void* apArg1, 
     return apArg1;
 }
 }   // namespace f4m_14254cfc0
-
-// @f4 0x14254d010
-// `anonymous namespace'::SkipJumpNode::`scalar deleting destructor'
-namespace f4m_14254d020 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void IMovementQueryPathFollowing_INodeVisitor_dtor(void*, int);
-
-void* SkipJumpNode_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    IMovementQueryPathFollowing_INodeVisitor_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14254d020
 
 // @f4 0x14254d450
 // MovementAvoidBoxResultSignal::TryGet   movementavoidboxresultsignal.h:102
@@ -1102,14 +869,3 @@ void destroy_autoRegisterMovementPathManagerAgentAvoidBox()
     DAT_146594e98 = &DAT_142c69048;
 }
 }   // namespace f4m_142c03b00
-
-// @f4 0x142c03c00
-// `MovementPathManagerAgentAvoidBox::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142c03c10 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142c03c10

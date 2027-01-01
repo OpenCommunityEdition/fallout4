@@ -8,41 +8,6 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 
-// @f4 0x14030a320
-// DoorLock::DoorLock   doorlock.cpp:40
-namespace f4m_14030a330 {
-struct Object
-{
-	volatile unsigned char u0;
-	char pad01[0x7];
-	volatile unsigned __int64 u8;
-	volatile unsigned char u10;
-	char pad11[0x3];
-	volatile unsigned int u14;
-	volatile unsigned __int64 u18;
-	volatile unsigned __int64 u20;
-	volatile unsigned __int64 u28;
-	volatile unsigned int u30;
-	char pad34[0x4];
-	volatile unsigned __int64 u38;
-};
-
-
-Object* DoorLock_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u14 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u38 = 0;
-	apThis->u30 = 0xffffffff;
-	return apThis;
-}
-}   // namespace f4m_14030a330
-
 // @f4 0x14030a350
 // DoorLock::DoorLock   doorlock.cpp:51
 namespace f4m_14030a360 {
@@ -357,20 +322,6 @@ bool DoorLock::CanActorUnlockDoorLock(const ActorLockData &arActorLockData, TESO
 }
 }   // namespace f4m_14030aaf0
 
-// @f4 0x14030acb0
-// ActorLockData::ActorLockData   doorlock.cpp:437
-namespace f4m_14030acc0 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 32) = 0;
-    return fields;
-}
-}   // namespace f4m_14030acc0
-
 // @f4 0x14030acd0
 // ActorLockData::ActorLockData   doorlock.cpp:449
 namespace f4m_14030ace0 {
@@ -531,50 +482,6 @@ ActorLockData& ActorLockData::operator=(const ActorLockData& other)
     return *this;
 }
 }   // namespace f4m_14030b020
-
-// @f4 0x14030b210
-// <lambda_54bd2da8ab40cac7425783a9a10aa780>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14030b220 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_54bd2da8_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14030b220
-
-// @f4 0x14030b390
-// <lambda_12bbc860d0216c864343df4cfba8440c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14030b3a0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_12bbc860_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14030b3a0
-
-// @f4 0x14030b3b0
-// <lambda_12bbc860d0216c864343df4cfba8440c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14030b3c0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_12bbc860(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14030b3c0
 
 // @f4 0x14030b480
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<GatherKeysFunctor>   bstarray.h:688
@@ -964,88 +871,3 @@ uint32_t GatherKeysFunctor_op_call(Obj* self, Form** pp)
     return 1;
 }
 }   // namespace f4m_14030b940
-
-// @f4 0x1429c2ff0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429c3000 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429c3000
-
-// @f4 0x1429c3010
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429c3020 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c3020
-
-// @f4 0x1429c3030
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429c3040 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c3040
-
-// @f4 0x1429c3050
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429c3060 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c3060
-
-// @f4 0x1429c3070
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429c3080 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e3224;
-extern "C" float DAT_1458e3228;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e3224 = v;
-    DAT_1458e3228 = v;
-}
-}   // namespace f4m_1429c3080
-
-// @f4 0x1429c30a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429c30b0 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e3214;
-extern "C" float DAT_1458e3218;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e3214 = v;
-    DAT_1458e3218 = v;
-}
-}   // namespace f4m_1429c30b0

@@ -1,9 +1,6 @@
 {
 "2": {
-"?BSKeyboardDevice_ctor@f4m_141b32460@@YAXPEAUDispatchObject141b32460@1@@Z": "??0BSKeyboardDevice@@QEAA@XZ",
-"?BSVirtualKeyboardDevice_ctor@f4m_141b32460@@YAPEAUDispatchObject141b32460@1@PEAU21@@Z": "??0BSVirtualKeyboardDevice@@QEAA@XZ",
 "?BSVirtualKeyboardDevice_scalar_deleting_destructor@f4m_141b32490@@YAPEAUObj@1@PEAU21@I@Z": "??_EBSVirtualKeyboardDevice@@UEAAPEAXI@Z",
-"?DAT_142e0e7b8@f4m_141b32460@@3QBDB": "??_7BSVirtualKeyboardDevice@@6B@",
 "BSInputDevice_ClearButtonMap": "?ClearButtonMap@BSInputDevice@@IEAAXXZ",
 "BSTScatterTableBase_dtor": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedStringCS@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedStringCS@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedStringCS@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ",
 "BSTScatterTableBase_dtor_2": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ",

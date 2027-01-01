@@ -1017,46 +1017,6 @@ void* GFx_DrawTextManagerImpl_scalar_deleting_destructor(void* apArg1, int apArg
 }
 }   // namespace f4m_1422eae60
 
-// @f4 0x1422eae90
-// Scaleform::GFx::DrawTextManager::Capture   gfx_drawtext.cpp:977
-namespace f4m_1422eaea0 {
-extern void ContextImpl_Context_Capture(uint64_t);
-extern uint64_t ContextImpl_Context_HasChanges(uint64_t);
-
-void GFx_DrawTextManager_Capture(int64_t argument1,char argument2)
-{
-  char value1;
-
-  if (argument2 != '\0') {
-    value1 = (char)ContextImpl_Context_HasChanges((uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x70));
-    if (value1 == '\0') {
-      return;
-    }
-  }
-  ContextImpl_Context_Capture((uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x70));
-  return;
-}
-}   // namespace f4m_1422eaea0
-
-// @f4 0x1422eafb0
-// Scaleform::GFx::DrawTextImpl::ClearFilters   gfx_drawtext.cpp:314
-namespace f4m_1422eafc0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_ClearFilters(void*);
-
-void GFx_DrawTextImpl_ClearFilters(Object* apArg1)
-{
-    Render_TreeText_ClearFilters(apArg1->m18);
-}
-}   // namespace f4m_1422eafc0
-
 // @f4 0x1422eb110
 // Scaleform::GFx::DrawTextManager::CreateHtmlText   gfx_drawtext.cpp:761
 namespace f4m_1422eb120 {
@@ -1355,46 +1315,6 @@ void GFx_DrawTextImpl_GetAlignment(Object* apArg1)
 }
 }   // namespace f4m_1422eb7c0
 
-// @f4 0x1422eb7c0
-// Scaleform::GFx::DrawTextImpl::GetBackgroundColor   gfx_drawtext.cpp:252
-namespace f4m_1422eb7d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_GetBackgroundColor(void*, void*);
-
-void* GFx_DrawTextImpl_GetBackgroundColor(Object* apArg1, void* apArg2)
-{
-    Render_TreeText_GetBackgroundColor(apArg1->m18, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1422eb7d0
-
-// @f4 0x1422eb7e0
-// Scaleform::GFx::DrawTextImpl::GetBorderColor   gfx_drawtext.cpp:246
-namespace f4m_1422eb7f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_GetBorderColor(void*, void*);
-
-void* GFx_DrawTextImpl_GetBorderColor(Object* apArg1, void* apArg2)
-{
-    Render_TreeText_GetBorderColor(apArg1->m18, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1422eb7f0
-
 // @f4 0x1422eb800
 // Scaleform::GFx::DrawTextImpl::GetCxform   gfx_drawtext.cpp:175
 namespace f4m_1422eb810 {
@@ -1430,31 +1350,6 @@ uint8_t* GFx_DrawTextImpl_GetCxform(Holder_1422eb810* holder)
     return owner->payload;
 }
 }   // namespace f4m_1422eb810
-
-// @f4 0x1422eb840
-// Scaleform::GFx::DrawTextManager::GetDefaultTextParams   gfx_drawtext.cpp:648
-namespace f4m_1422eb850 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x38];
-    unsigned char m38; // +0x38
-};
-
-
-void* GFx_DrawTextManager_GetDefaultTextParams(Object* apArg1)
-{
-    return &apArg1->m18->m38;
-}
-}   // namespace f4m_1422eb850
 
 // @f4 0x1422eb850
 // Scaleform::GFx::DrawTextImpl::GetDepth   gfx_drawtext.cpp:328
@@ -1634,147 +1529,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1422eb860
 
-// @f4 0x1422eb950
-// Scaleform::GFx::DrawTextManager::GetDisplayHandle   gfx_drawtext.cpp:988
-namespace f4m_1422eb960 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x180];
-    unsigned char m180; // +0x180
-};
-
-
-void* GFx_DrawTextManager_GetDisplayHandle(Object* apArg1)
-{
-    return &apArg1->m18->m180;
-}
-}   // namespace f4m_1422eb960
-
-// @f4 0x1422eb960
-// Scaleform::GFx::DrawTextImpl::GetDocView   gfx_drawtext.cpp:350
-namespace f4m_1422eb970 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_GetDocView(void*);
-
-void GFx_DrawTextImpl_GetDocView(Object* apArg1)
-{
-    Render_TreeText_GetDocView(apArg1->m18);
-}
-}   // namespace f4m_1422eb970
-
-// @f4 0x1422eb980
-// Scaleform::GFx::DrawTextManager::GetFontManager   gfx_drawtext.cpp:945
-namespace f4m_1422eb990 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-
-void* GFx_DrawTextManager_GetFontManager(Object* apArg1)
-{
-    return apArg1->m18->m20;
-}
-}   // namespace f4m_1422eb990
-
-// @f4 0x1422eb990
-// Scaleform::GFx::DrawTextManager::GetFontManagerStates   gfx_drawtext.cpp:950
-namespace f4m_1422eb9a0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x28];
-    void* m28; // +0x28
-};
-
-
-void* GFx_DrawTextManager_GetFontManagerStates(Object* apArg1)
-{
-    return apArg1->m18->m28;
-}
-}   // namespace f4m_1422eb9a0
-
-// @f4 0x1422eb9a0
-// Scaleform::GFx::StateBag::GetFontProvider   gfx_loader.h:1390
-namespace f4m_1422eb9b0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3(int);
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-
-void* GFx_StateBag_GetFontProvider(Object* apArg1, Object2* apArg2)
-{
-    apArg2->m0 = apArg1->vf3(0x16);
-    return apArg2;
-}
-}   // namespace f4m_1422eb9b0
-
-// @f4 0x1422eb9c0
-// Scaleform::GFx::DrawTextImpl::GetHtmlText   gfx_drawtext.cpp:142
-namespace f4m_1422eb9d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_GetHtmlText(void*, void*);
-
-void* GFx_DrawTextImpl_GetHtmlText(Object* apArg1, void* apArg2)
-{
-    Render_TreeText_GetHtmlText(apArg1->m18, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1422eb9d0
-
 // @f4 0x1422ebf50
 // Scaleform::GFx::DrawTextImpl::GetMatrix   gfx_drawtext.cpp:163
 namespace f4m_1422ebf60 {
@@ -1881,26 +1635,6 @@ Scaleform::GFx::StateBag* GFx_DrawTextManager_GetStateBagImpl(const Scaleform::G
 }
 }   // namespace f4m_1422ec090
 
-// @f4 0x1422ec0a0
-// Scaleform::GFx::DrawTextImpl::GetText   gfx_drawtext.cpp:107
-namespace f4m_1422ec0b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_GetText(void*, void*);
-
-void* GFx_DrawTextImpl_GetText(Object* apArg1, void* apArg2)
-{
-    Render_TreeText_GetText(apArg1->m18, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1422ec0b0
-
 // @f4 0x1422ec5f0
 // Scaleform::GFx::DrawTextImpl::GetVAlignment   gfx_drawtext.cpp:238
 namespace f4m_1422ec600 {
@@ -1919,95 +1653,6 @@ void GFx_DrawTextImpl_GetVAlignment(Object* apArg1)
     Render_TreeText_GetVAlignment(apArg1->m18);
 }
 }   // namespace f4m_1422ec600
-
-// @f4 0x1422ec600
-// Scaleform::GFx::DrawTextManager::IsBeginDisplayInvokedFlagSet   gfx_drawtext.cpp:624
-namespace f4m_1422ec610 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
-};
-
-
-int GFx_DrawTextManager_IsBeginDisplayInvokedFlagSet(Object* apArg1)
-{
-    return apArg1->m18->m68 & 1;
-}
-}   // namespace f4m_1422ec610
-
-// @f4 0x1422ec610
-// Scaleform::GFx::DrawTextImpl::IsMultiline   gfx_drawtext.cpp:209
-namespace f4m_1422ec620 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_IsMultiline(void*);
-
-void GFx_DrawTextImpl_IsMultiline(Object* apArg1)
-{
-    Render_TreeText_IsMultiline(apArg1->m18);
-}
-}   // namespace f4m_1422ec620
-
-// @f4 0x1422ec620
-// Scaleform::GFx::DrawTextManager::IsShutdownRenderingComplete   gfx_drawtext.cpp:1003
-namespace f4m_1422ec630 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
-};
-
-void ContextImpl_Context_IsShutdownComplete(void*);
-
-void GFx_DrawTextManager_IsShutdownRenderingComplete(Object* apArg1)
-{
-    ContextImpl_Context_IsShutdownComplete(&apArg1->m18->m70);
-}
-}   // namespace f4m_1422ec630
-
-// @f4 0x1422ec630
-// Scaleform::GFx::DrawTextManagerImpl::IsShutdownRenderingComplete   gfx_drawtext.cpp:68
-namespace f4m_1422ec640 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
-};
-
-void ContextImpl_Context_IsShutdownComplete(void*);
-
-void GFx_DrawTextManagerImpl_IsShutdownRenderingComplete(Object* apArg1)
-{
-    ContextImpl_Context_IsShutdownComplete(&apArg1->m70);
-}
-}   // namespace f4m_1422ec640
 
 // @f4 0x1422ec640
 // Scaleform::GFx::DrawTextImpl::IsVisible   gfx_drawtext.cpp:346
@@ -2062,25 +1707,6 @@ bool GFx_DrawTextImpl_IsVisible(Holder_1422ec650* holder)
     return (entry->flags0a & 1) != 0;
 }
 }   // namespace f4m_1422ec650
-
-// @f4 0x1422ec690
-// Scaleform::GFx::DrawTextImpl::IsWordWrap   gfx_drawtext.cpp:220
-namespace f4m_1422ec6a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_IsWordWrap(void*);
-
-void GFx_DrawTextImpl_IsWordWrap(Object* apArg1)
-{
-    Render_TreeText_IsWordWrap(apArg1->m18);
-}
-}   // namespace f4m_1422ec6a0
 
 // @f4 0x1422ec6a0
 // Scaleform::Render::Text::DocView::ParseHtml   text_docview.h:407
@@ -2164,134 +1790,6 @@ void GFx_DrawTextImpl_SetAlignment(Object* apArg1)
     Render_TreeText_SetAlignment(apArg1->m18);
 }
 }   // namespace f4m_1422ecd50
-
-// @f4 0x1422ecd50
-// Scaleform::GFx::DrawTextImpl::SetBackgroundColor   gfx_drawtext.cpp:249
-namespace f4m_1422ecd60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetBackgroundColor(void*);
-
-void GFx_DrawTextImpl_SetBackgroundColor(Object* apArg1)
-{
-    Render_TreeText_SetBackgroundColor(apArg1->m18);
-}
-}   // namespace f4m_1422ecd60
-
-// @f4 0x1422ecd60
-// Scaleform::GFx::DrawTextManager::SetBeginDisplayInvokedFlag   gfx_drawtext.cpp:614
-namespace f4m_1422ecd70 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform
-{
-namespace GFx
-{
-
-struct DrawTextManagerImpl
-{
-    uint8_t unknown000[0x68];
-    uint8_t unknown068;
-};
-
-class DrawTextManager
-{
-public:
-    uint8_t unknown000[0x18];
-    DrawTextManagerImpl* pImpl;
-};
-
-}
-}
-
-void GFx_DrawTextManager_SetBeginDisplayInvokedFlag(Scaleform::GFx::DrawTextManager* object, bool v)
-{
-    Scaleform::GFx::DrawTextManagerImpl* impl = object->pImpl;
-    if (v)
-        impl->unknown068 |= 1;
-    else
-        impl->unknown068 &= 0xfe;
-}
-}   // namespace f4m_1422ecd70
-
-// @f4 0x1422ecd80
-// Scaleform::GFx::DrawTextImpl::SetBorderColor   gfx_drawtext.cpp:243
-namespace f4m_1422ecd90 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetBorderColor(void*);
-
-void GFx_DrawTextImpl_SetBorderColor(Object* apArg1)
-{
-    Render_TreeText_SetBorderColor(apArg1->m18);
-}
-}   // namespace f4m_1422ecd90
-
-// @f4 0x1422ecd90
-// Scaleform::GFx::DrawTextManager::SetCaptureThread   gfx_drawtext.cpp:993
-namespace f4m_1422ecda0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
-};
-
-void ContextImpl_Context_SetCaptureThreadId(void*);
-
-void GFx_DrawTextManager_SetCaptureThread(Object* apArg1)
-{
-    ContextImpl_Context_SetCaptureThreadId(&apArg1->m18->m70);
-}
-}   // namespace f4m_1422ecda0
-
-// @f4 0x1422ecda0
-// Scaleform::GFx::DrawTextImpl::SetColor   gfx_drawtext.cpp:180
-namespace f4m_1422ecdb0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetColor(void*, void*);
-
-void GFx_DrawTextImpl_SetColor(Object2* apArg1, Object* apArg2)
-{
-    int tmp;
-    void* value = apArg1->m18;
-    tmp = apArg2->m0;
-    Render_TreeText_SetColor(value, &tmp);
-}
-}   // namespace f4m_1422ecdb0
 
 // @f4 0x1422ecdc0
 // Scaleform::GFx::DrawTextImpl::SetCxform   gfx_drawtext.cpp:171
@@ -2378,62 +1876,6 @@ void DrawTextImpl::SetCxform(Render::Cxform const& cx)
 } // GFx
 } // Scaleform
 }   // namespace f4m_1422ecdd0
-
-// @f4 0x1422ecdf0
-// Scaleform::GFx::DrawTextManager::SetDefaultTextParams   gfx_drawtext.cpp:642
-namespace f4m_1422ece00 {
-struct SourceData_1422ece00
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint8_t unk20;
-    uint8_t unk21;
-    uint8_t unk22;
-};
-
-struct TargetData_1422ece00
-{
-    uint8_t unk00[0x38];
-    uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint8_t unk4c[0x50 - 0x4c];
-    uint8_t unk50[0x58 - 0x50];
-    uint8_t unk58;
-    uint8_t unk59;
-    uint8_t unk5a;
-};
-
-struct Holder_1422ece00
-{
-    uint8_t unk00[0x18];
-    TargetData_1422ece00* target;
-};
-
-void Scaleform_String_op_assign(void* dest, const void* src);
-
-void GFx_DrawTextManager_SetDefaultTextParams(Holder_1422ece00* holder, const SourceData_1422ece00* source)
-{
-    TargetData_1422ece00* target = holder->target;
-    target->unk38 = source->unk00;
-    target->unk3c = source->unk04;
-    target->unk40 = source->unk08;
-    target->unk44 = source->unk0c;
-    target->unk48 = source->unk10;
-    Scaleform_String_op_assign(target->unk50, &source->unk18);
-    target->unk58 = source->unk20;
-    target->unk59 = source->unk21;
-    target->unk5a = source->unk22;
-}
-}   // namespace f4m_1422ece00
 
 // @f4 0x1422ece50
 // Scaleform::GFx::DrawTextImpl::SetDepth   gfx_drawtext.cpp:319
@@ -2643,63 +2085,6 @@ void GFx_DrawTextImpl_SetFilters(Object* apArg1)
     Render_TreeText_SetFilters(apArg1->m18);
 }
 }   // namespace f4m_1422ecf40
-
-// @f4 0x1422ecf40
-// Scaleform::GFx::DrawTextImpl::SetFont   gfx_drawtext.cpp:184
-namespace f4m_1422ecf50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetFont(void*);
-
-void GFx_DrawTextImpl_SetFont(Object* apArg1)
-{
-    Render_TreeText_SetFont(apArg1->m18);
-}
-}   // namespace f4m_1422ecf50
-
-// @f4 0x1422ecf50
-// Scaleform::GFx::StateBag::SetFontProvider   gfx_loader.h:1389
-namespace f4m_1422ecf60 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int, void*);
-};
-
-
-void GFx_StateBag_SetFontProvider(Object* apArg1, void* apArg2)
-{
-    apArg1->vf2(0x16, apArg2);
-}
-}   // namespace f4m_1422ecf60
-
-// @f4 0x1422ecf60
-// Scaleform::GFx::DrawTextImpl::SetFontSize   gfx_drawtext.cpp:188
-namespace f4m_1422ecf70 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetFontSize(void*);
-
-void GFx_DrawTextImpl_SetFontSize(Object* apArg1)
-{
-    Render_TreeText_SetFontSize(apArg1->m18);
-}
-}   // namespace f4m_1422ecf70
 
 // @f4 0x1422ecf70
 // Scaleform::GFx::DrawTextImpl::SetFontStyle   gfx_drawtext.cpp:197
@@ -2950,44 +2335,6 @@ void GFx_DrawTextImpl_SetHtmlText_3(Object* apArg1, void* apArg2, void* apArg3)
 }
 }   // namespace f4m_1422ed110
 
-// @f4 0x1422ed1b0
-// Scaleform::GFx::DrawTextImpl::SetLetterSpacing   gfx_drawtext.cpp:192
-namespace f4m_1422ed1c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetLetterSpacing(void*);
-
-void GFx_DrawTextImpl_SetLetterSpacing(Object* apArg1)
-{
-    Render_TreeText_SetLetterSpacing(apArg1->m18);
-}
-}   // namespace f4m_1422ed1c0
-
-// @f4 0x1422ed260
-// Scaleform::GFx::DrawTextImpl::SetMultiline   gfx_drawtext.cpp:205
-namespace f4m_1422ed270 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetMultiline(void*);
-
-void GFx_DrawTextImpl_SetMultiline(Object* apArg1)
-{
-    Render_TreeText_SetMultiline(apArg1->m18);
-}
-}   // namespace f4m_1422ed270
-
 // @f4 0x1422ed2f0
 // Scaleform::GFx::DrawTextImpl::SetText   gfx_drawtext.cpp:102
 namespace f4m_1422ed300 {
@@ -3046,25 +2393,6 @@ void GFx_DrawTextImpl_SetText_3(Object* apArg1, void* apArg2, void* apArg3)
 }
 }   // namespace f4m_1422ed390
 
-// @f4 0x1422ed5e0
-// Scaleform::GFx::DrawTextImpl::SetUnderline   gfx_drawtext.cpp:201
-namespace f4m_1422ed5f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetUnderline(void*);
-
-void GFx_DrawTextImpl_SetUnderline(Object* apArg1)
-{
-    Render_TreeText_SetUnderline(apArg1->m18);
-}
-}   // namespace f4m_1422ed5f0
-
 // @f4 0x1422ed5f0
 // Scaleform::GFx::DrawTextImpl::SetVAlignment   gfx_drawtext.cpp:234
 namespace f4m_1422ed600 {
@@ -3083,89 +2411,6 @@ void GFx_DrawTextImpl_SetVAlignment(Object* apArg1)
     Render_TreeText_SetVAlignment(apArg1->m18);
 }
 }   // namespace f4m_1422ed600
-
-// @f4 0x1422ed6b0
-// Scaleform::GFx::DrawTextImpl::SetVisible   gfx_drawtext.cpp:341
-namespace f4m_1422ed6c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeNode_SetVisible(void*);
-
-void GFx_DrawTextImpl_SetVisible(Object* apArg1)
-{
-    Render_TreeNode_SetVisible(apArg1->m18);
-}
-}   // namespace f4m_1422ed6c0
-
-// @f4 0x1422ed6c0
-// Scaleform::GFx::DrawTextImpl::SetWordWrap   gfx_drawtext.cpp:215
-namespace f4m_1422ed6d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void Render_TreeText_SetWordWrap(void*);
-
-void GFx_DrawTextImpl_SetWordWrap(Object* apArg1)
-{
-    Render_TreeText_SetWordWrap(apArg1->m18);
-}
-}   // namespace f4m_1422ed6d0
-
-// @f4 0x1422ed6d0
-// Scaleform::GFx::DrawTextManager::ShutdownRendering   gfx_drawtext.cpp:998
-namespace f4m_1422ed6e0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
-};
-
-void ContextImpl_Context_Shutdown(void*);
-
-void GFx_DrawTextManager_ShutdownRendering(Object* apArg1)
-{
-    ContextImpl_Context_Shutdown(&apArg1->m18->m70);
-}
-}   // namespace f4m_1422ed6e0
-
-// @f4 0x1422ed6e0
-// Scaleform::GFx::DrawTextManagerImpl::ShutdownRendering   gfx_drawtext.cpp:65
-namespace f4m_1422ed6f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
-};
-
-void ContextImpl_Context_Shutdown(void*);
-
-void GFx_DrawTextManagerImpl_ShutdownRendering(Object* apArg1)
-{
-    ContextImpl_Context_Shutdown(&apArg1->m70);
-}
-}   // namespace f4m_1422ed6f0
 
 // @f4 0x1422ed6f0
 // Scaleform::GFx::DrawTextManager::SwapDepths   gfx_drawtext.cpp:960

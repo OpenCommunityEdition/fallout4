@@ -3026,51 +3026,6 @@ uint32_t lambda_500049ae_op_call(Context_140c219a0* context, Geometry_140c219a0*
 }
 }   // namespace f4m_140c219a0
 
-// @f4 0x140c21cc0
-// <lambda_134441064a69a2276a8769fa92d3f75e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c21cd0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_13444106_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c21cd0
-
-// @f4 0x140c21f70
-// <lambda_89e3078b14a2c88d8ef35048238d5a5b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c21f80 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_89e3078b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c21f80
-
-// @f4 0x140c21f90
-// <lambda_89e3078b14a2c88d8ef35048238d5a5b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c21fa0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_89e3078b(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c21fa0
-
 // @f4 0x140c22260
 // BSVisit::TraverseScenegraphGeometries<<lambda_500049ae4eff87bad52c8f353f0948f0> >   bsnodevisitation.h:165
 namespace f4m_140c22270 {
@@ -3184,18 +3139,6 @@ void InitIdentityMatrix_142a8fd50()
 }
 }   // namespace f4m_142a8fd50
 
-// @f4 0x142a8fdd0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a8fde0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_5();
-
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a8fde0
-
 // @f4 0x142a8fde0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a8fdf0 {
@@ -3204,67 +3147,6 @@ void atexit_f(void *object);
 
 void init_MaxKeyValue_6() { atexit_f(&destroy_MaxKeyValue_6); }
 }   // namespace f4m_142a8fdf0
-
-// @f4 0x142a8fea0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a8feb0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8feb0
-
-// @f4 0x142a8fec0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a8fed0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8fed0
-
-// @f4 0x142a8fee0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a8fef0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8fef0
-
-// @f4 0x142a90e50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a90e60 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a90e60
-
-// @f4 0x142a90e70
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a90e80 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a90e80
 
 // @f4 0x142a90e90
 // `anonymous namespace'::`dynamic initializer for 'screenDustGeomName''   pipboymanager.cpp:136
@@ -3496,48 +3378,6 @@ void InitializeFZeroToOneAngleFixedString()
     atexit_f(destroy_strZeroToOneAngle);
 }
 }   // namespace f4m_142a910e0
-
-// @f4 0x142a91400
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a91410 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69604;
-extern float DAT_145a69608;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a69604 = fBS2HkScaleSC_f;
-	DAT_145a69608 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a91410
-
-// @f4 0x142a91430
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a91440 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a695f4;
-extern float DAT_145a695f8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a695f4 = fHk2BSScaleSC;
-	DAT_145a695f8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a91440
-
-// @f4 0x142bd2bf0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bd2c00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bd2c00
 
 // @f4 0x142bd2c00
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

@@ -7,27 +7,6 @@
 #include "MemoryManager.h"
 #include <cstdint>
 
-// @f4 0x140d098a0
-// BGSSaveGameBuffer::BGSSaveGameBuffer   bgssavegamebuffer.cpp:25
-namespace f4m_140d098b0 {
-extern const void* const DAT_142d38e78[];
-
-struct SaveGameBuffer
-{
-    const void* const* dispatch;
-    unsigned char* data;
-    size_t size;
-};
-
-SaveGameBuffer* BGSSaveGameBuffer_ctor(SaveGameBuffer* buffer)
-{
-    buffer->dispatch = DAT_142d38e78;
-    buffer->data = 0;
-    buffer->size = 0;
-    return buffer;
-}
-}   // namespace f4m_140d098b0
-
 // @f4 0x140d098c0
 // BGSSaveGameBuffer::~BGSSaveGameBuffer   bgssavegamebuffer.cpp:32
 namespace f4m_140d098d0 {
@@ -67,18 +46,6 @@ BGSSaveGameBuffer::~BGSSaveGameBuffer() throw()
 {
 }
 }   // namespace f4m_140d098d0
-
-// @f4 0x140d09930
-// BGSSaveGameBuffer::GetVersion   bgssavegamebuffer.cpp:39
-namespace f4m_140d09940 {
-extern void* pSaveLoadManager;
-void BGSSaveLoadManager_GetMinorVersion(void*);
-
-void BGSSaveGameBuffer_GetVersion()
-{
-    BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
-}
-}   // namespace f4m_140d09940
 
 // @f4 0x140d09950
 // BGSSaveGameBuffer::Save   bgssavegamebuffer.cpp:46

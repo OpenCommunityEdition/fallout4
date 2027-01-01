@@ -7,7 +7,6 @@
 "?BSModifyOnceModifier_ctor_3@f4m_141f6f9c0@@YAPEAUObject@1@PEAU21@PEAUArg1@1@_K@Z": "??0BSModifyOnceModifier@@IEAA@AEBV0@AEAVhkbBehaviorGraph@@@Z",
 "?BSModifyOnceModifier_dtor@f4m_141f6f340@@YAXPEAUBSModifyOnceModifier@1@@Z": "??1BSModifyOnceModifier@@UEAA@XZ",
 "?BSModifyOnceModifier_dtor@f4m_141f6faf0@@YAXPEAUHavokObject@1@@Z": "??1BSModifyOnceModifier@@UEAA@XZ",
-"?BSModifyOnceModifier_getMaxNumChildren@f4m_141f6f810@@YAHPEAVBSModifyOnceModifier@1@E@Z": "?getMaxNumChildren@BSModifyOnceModifier@@UEAAHH@Z",
 "?BSModifyOnceModifier_precompute@f4m_141f6f710@@YAXPEAVBSModifyOnceModifier@1@PEAX@Z": "?precompute@BSModifyOnceModifier@@UEAAXAEBVhkbContext@@@Z",
 "?BSModifyOnceModifier_scalar_deleting_destructor@HavokObject@f4m_141f6faf0@@QEAAPEAU12@I@Z": "??_EBSModifyOnceModifier@@UEAAPEAXI@Z",
 "?DAT_142def588@f4m_141f6f9c0@@3PAPEAXA": "??_7hkbModifier@@6B@",

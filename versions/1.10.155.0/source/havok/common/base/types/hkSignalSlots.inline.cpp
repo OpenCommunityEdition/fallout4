@@ -3,6 +3,8 @@
 struct __declspec(dllexport) hkSignal;
 struct __declspec(dllexport) hkSlot;
 
+#include "havok/common/base/types/hkptrandint.h"
+#include "havok/common/base/types/hksignalslots.h"
 #include "havok/source/common/base/types/hkptrandint.h"
 #include "havok/source/common/base/types/hksignalslots.h"
 

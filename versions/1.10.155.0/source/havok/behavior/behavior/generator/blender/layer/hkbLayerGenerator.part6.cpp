@@ -62,30 +62,6 @@ void hkbLayerGenerator_collectBindables(Container_141eea350* container, Visitor_
 }
 }   // namespace f4m_141eea350
 
-// @f4 0x141eeaa30
-// hkbLayerGenerator::getMaxNumChildren   hkblayergenerator.cpp:213
-namespace f4m_141eeaa40 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x90];
-    int m90; // +0x90
-    uint8_t pad94[0x8];
-    int m9c; // +0x9c
-};
-
-
-int hkbLayerGenerator_getMaxNumChildren(Object* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 1) != 0)
-    {
-        return apArg1->m9c;
-    }
-    return apArg1->m90;
-}
-}   // namespace f4m_141eeaa40
-
 // @f4 0x141eeaa50
 // hkbLayerGenerator::getChildren   hkblayergenerator.cpp:225
 namespace f4m_141eeaa60 {
@@ -290,84 +266,6 @@ void hkbLayerGenerator::generate(const hkbContext& context, const hkbGeneratorOu
     hkbLayerGeneratorUtils::generateInternal(*this, *character->m_setup->m_animationSkeleton, *character->m_poseHolder->m_data->getPose(), activeChildrenOutput, output);
 }
 }   // namespace f4m_141eeaf70
-
-// @f4 0x141eeaf90
-// hkbLayerGenerator::canRecycleOutput   hkblayergenerator.cpp:426
-namespace f4m_141eeafa0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x9c];
-    int m9c; // +0x9c
-};
-
-
-bool hkbLayerGenerator_canRecycleOutput(Object* apArg1)
-{
-    return (apArg1->m9c == 1);
-}
-}   // namespace f4m_141eeafa0
-
-// @f4 0x141eeba60
-// hkbLayerGenerator::setLocalTime   hkblayergenerator.cpp:535
-namespace f4m_141eeba70 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-};
-
-
-void hkbLayerGenerator_setLocalTime(Object* apArg1)
-{
-    apArg1->vf25();
-}
-}   // namespace f4m_141eeba70
-
-// @f4 0x141eeba70
-// hkbLayerGenerator::startEcho   hkblayergenerator.cpp:540
-namespace f4m_141eeba80 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb0];
-    unsigned char mb0; // +0xb0
-};
-
-
-void hkbLayerGenerator_startEcho(Object* apArg1)
-{
-    apArg1->mb0 = 1;
-}
-}   // namespace f4m_141eeba80
 
 // @f4 0x141eec120
 // hkbLayerGenerator::`scalar deleting destructor'

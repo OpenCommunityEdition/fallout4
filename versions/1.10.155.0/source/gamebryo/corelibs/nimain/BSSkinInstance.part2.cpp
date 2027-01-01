@@ -10,63 +10,6 @@
 #include "NiPoint3A.h"
 #include <intrin.h>
 
-// @f4 0x141bb2e10
-// BSSkin::Instance::CreateObject   bsskininstance.cpp:748
-namespace f4m_141bb2e20 {
-extern __declspec(thread) int32_t etMemContextS;
-struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-    int32_t saved;
-};
-
-struct MemAccess;
-class MemoryManager {
-public:
-    friend struct MemAccess;
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-    friend class BSSkin;
-    friend class NiObject;
-};
-
-extern char DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-
-struct MemAccess {
-    static void Update() { MemoryManager::UpdateInitState(&DAT_1438cc980, &DAT_1438cce00); }
-};
-class BSSkin;
-class NiObject {
-public:
-    virtual void Slot0();
-    char pad[8];
-};
-
-class BSSkin {
-public:
-    class Instance : public NiObject {
-    public:
-        Instance() throw();
-        static NiObject* CreateObject();
-        static void* operator new(size_t size) {
-            if (DAT_1438cce00 != 2)
-                MemAccess::Update();
-            return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0x10, true);
-        }
-        char pad2[0xc0 - 16];
-    };
-};
-
-// src: PC_PDB_2019 0x141bb2e20
-NiObject* BSSkin::Instance::CreateObject()
-{
-    MemoryContextScope scope(0x3d);
-    return new BSSkin::Instance();
-}
-}   // namespace f4m_141bb2e20
-
 // @f4 0x141bb2ea0
 // BSSkin::Instance::Instance   bsskininstance.cpp:315
 namespace f4m_141bb2eb0 {

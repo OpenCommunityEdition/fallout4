@@ -745,28 +745,6 @@ void BGSKeywordFunc_KeywordFunctionParameters_dtor(void* self)
 }
 }   // namespace f4m_1401b22d0
 
-// @f4 0x1401b2820
-// BSConnectPoint::ChildOrigin::IncOrigin   bsconnectpoint.h:345
-namespace f4m_1401b2830 {
-struct FUN_1401b2830_Object
-{
-    uint64_t      unk00;
-    volatile long refCount; // 0x08
-};
-
-// Reasoned: adds a reference unless told the caller already holds one (the owner is not used).
-struct FUN_1401b2830_Owner
-{
-    void BSConnectPoint_ChildOrigin_IncOrigin(FUN_1401b2830_Object* object, bool alreadyHeld);
-};
-
-void FUN_1401b2830_Owner::BSConnectPoint_ChildOrigin_IncOrigin(FUN_1401b2830_Object* object, bool alreadyHeld)
-{
-    if (!alreadyHeld && object)
-        _InterlockedIncrement(&object->refCount);
-}
-}   // namespace f4m_1401b2830
-
 // @f4 0x1401b2c40
 // BSConnectPoint::ChildOrigin::SetOrigin   bsconnectpoint.h:316
 namespace f4m_1401b2c50 {

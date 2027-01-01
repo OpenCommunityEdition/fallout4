@@ -322,51 +322,6 @@ unsigned char CombatAnimation_ExecuteTween(Object* apThis, unsigned __int64 auiA
 }
 }   // namespace f4m_140ff98e0
 
-// @f4 0x140ff9b10
-// CombatAnimation::CanExecute   combatanimation.cpp:184
-namespace f4m_140ff9b20 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-	char pad10[0x8];
-	unsigned __int64 u18;
-};
-
-extern unsigned __int64 DAT_1458d0aa0;
-void TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
-
-void CombatAnimation_CanExecute(Object* apThis)
-{
-	TESIdleManager_HasAction(DAT_1458d0aa0, apThis->u8, apThis->u18);
-}
-}   // namespace f4m_140ff9b20
-
-// @f4 0x140ff9b30
-// CombatAnimation::GetEventData   combatanimation.cpp:211
-namespace f4m_140ff9b40 {
-struct EventSource
-{
-    uint8_t header[0x60];
-    uint8_t table[0x8];  // 0x60
-
-    bool CombatAnimation_LoadClipData();
-    bool CombatAnimation_GetEventData(void* key, void* value);
-};
-
-bool AnimationSystemUtils_GetEventTimeFromClipData(void* table, void* key, void* value, int flags);
-
-// Adds the entry to the table at 0x60 when the source is ready for it.
-bool EventSource::CombatAnimation_GetEventData(void* key, void* value)
-{
-    if (CombatAnimation_LoadClipData())
-        return AnimationSystemUtils_GetEventTimeFromClipData(table, key, value, 0);
-    return false;
-}
-}   // namespace f4m_140ff9b40
-
 // @f4 0x140ff9b90
 // CombatAnimation::GetEventData   combatanimation.cpp:230
 namespace f4m_140ff9ba0 {
@@ -778,28 +733,6 @@ float CombatAnimation::CombatAnimation_GetEventTime(const BSFixedString& arEvent
     return ftime;
 }
 }   // namespace f4m_140ff9ed0
-
-// @f4 0x140ff9f10
-// CombatAnimation::GetLength   combatanimation.cpp:307
-namespace f4m_140ff9f20 {
-// The object that owns the queried sub-object.
-struct Self
-{
-    unsigned char pad60[0x60];
-    float field60;            // 0x60
-};
-
-extern "C" bool CombatAnimation_LoadClipData(void* self);
-extern "C" float AnimationSystemUtils_GetAnimationEndTime(float* value);
-
-// Returns the sub-object's value when the owner is ready, otherwise zero.
-extern "C" float CombatAnimation_GetLength(Self* self)
-{
-    if (CombatAnimation_LoadClipData(self))
-        return AnimationSystemUtils_GetAnimationEndTime(&self->field60);
-    return 0.0f;
-}
-}   // namespace f4m_140ff9f20
 
 // @f4 0x140ffa060
 // CombatAnimation::FindAnimation   combatanimation.cpp:355
@@ -1248,25 +1181,6 @@ bool CombatMovementAnimation::FindAnimation(float minDistance, float maxDistance
 }
 }   // namespace f4m_140ffa940
 
-// @f4 0x140ffaa40
-// CombatMovementAnimation::Execute   combatanimation.cpp:489
-namespace f4m_140ffaa50 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xa0];
-	float fa0;
-};
-
-void CombatAnimation_ExecuteTween_2(Object*, float);
-
-void CombatMovementAnimation_Execute(Object* apThis)
-{
-	CombatAnimation_ExecuteTween_2(apThis, apThis->fa0);
-}
-}   // namespace f4m_140ffaa50
-
 // @f4 0x140ffaa60
 // <lambda_0dd91ace56884174836ae4572f3998c9>::operator()   combatanimation.cpp:356
 namespace f4m_140ffaa70 {
@@ -1334,47 +1248,6 @@ extern "C" void lambda_a537aee3_op_call(void* self, void* out)
     CombatAnimation_CheckAnimation(out, v0, v1, v2, v3);
 }
 }   // namespace f4m_140ffaac0
-
-// @f4 0x140ffab00
-// <lambda_628fd897b0783a82700d11d39f9ad5d9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ffab10 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_628fd897_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140ffab10
-
-// @f4 0x140ffac10
-// <lambda_57eace999681975adc351a63748a1a3e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ffac20 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_57eace99_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140ffac20
-
-// @f4 0x140ffac30
-// <lambda_57eace999681975adc351a63748a1a3e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ffac40 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_57eace99(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140ffac40
 
 // @f4 0x140ffaed0
 // CombatAnimation::FindAnimation<<lambda_a537aee3b724c4ec2751534dbc196acf> >   combatanimation.cpp:375
@@ -1532,56 +1405,6 @@ bool CombatAnimation::CombatAnimation_FindAnimation_3(const Finder& arFunctor) t
 }
 }   // namespace f4m_140ffaee0
 
-// @f4 0x140ffb1b0
-// CombatAnimation::SetEvent   combatanimation.h:103
-namespace f4m_140ffb1c0 {
-void BSFixedString_op_assign(BSSpinLock* lock);
-void AnimationSystemUtils_UtilsClipData_dtor(void* element);
-
-struct FUN_140ffb1c0_Object {
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	uint64_t unk20;
-	BSSpinLock lock;	// 0x28
-	uint64_t unk30;
-	uint64_t unk38;
-	uint64_t unk40;
-	uint64_t unk48;
-	uint64_t unk50;
-	uint64_t unk58;
-	uint64_t unk60;
-	uint8_t* data;		// 0x68
-	uint64_t unk70;
-	uint32_t count;		// 0x78
-	uint32_t unk7C;
-	uint32_t capacity;	// 0x80
-};
-
-void CombatAnimation_SetEvent(FUN_140ffb1c0_Object* self)
-{
-	BSFixedString_op_assign(&self->lock);
-
-	uint8_t* element = self->data;
-	if (element != NULL) {
-		uint32_t count = self->count;
-		if (count != 0) {
-			uintptr_t remaining = count;
-			do {
-				AnimationSystemUtils_UtilsClipData_dtor(element);
-				element += 0x20;
-				--remaining;
-			} while (remaining != 0);
-		}
-		self->count = 0;
-		self->capacity = 0;
-	} else {
-		self->capacity = 0;
-	}
-}
-}   // namespace f4m_140ffb1c0
-
 // @f4 0x142ab7640
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142ab7650 {
@@ -1615,99 +1438,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ab7680
 
-// @f4 0x142ab76a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142ab76b0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ab76b0
-
-// @f4 0x142ab7740
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab7750 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab7750
-
-// @f4 0x142ab7760
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ab7770 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab7770
-
-// @f4 0x142ab7780
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ab7790 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab7790
-
-// @f4 0x142ab77a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ab77b0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab77b0
-
-// @f4 0x142ab77c0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab77d0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad72f4;
-extern float DAT_145ad72f8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad72f4 = fBS2HkScaleSC_f;
-	DAT_145ad72f8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ab77d0
-
-// @f4 0x142ab77f0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab7800 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad72e4;
-extern float DAT_145ad72e8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad72e4 = fHk2BSScaleSC;
-	DAT_145ad72e8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab7800
-
 // @f4 0x142be9de0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142be9df0 {
@@ -1737,13 +1467,3 @@ void DestroyNiPtrArray_142be9df0() {
     }
 }
 }   // namespace f4m_142be9df0
-
-// @f4 0x142be9e60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142be9e70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be9e70

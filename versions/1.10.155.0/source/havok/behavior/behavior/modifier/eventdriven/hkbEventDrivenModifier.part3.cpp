@@ -53,26 +53,6 @@ uint64_t * hkbEventDrivenModifier_ctor_2(uint64_t *argument1,int64_t argument2)
 }
 }   // namespace f4m_141ed3720
 
-// @f4 0x141ed3760
-// hkbEventDrivenModifier::activate   hkbeventdrivenmodifier.cpp:53
-namespace f4m_141ed3770 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
-    unsigned char m69; // +0x69
-};
-
-
-int hkbEventDrivenModifier_activate(Object* apArg1)
-{
-    apArg1->m69 = apArg1->m68;
-    return apArg1->m68;
-}
-}   // namespace f4m_141ed3770
-
 // @f4 0x141ed3770
 // hkbEventDrivenModifier::getChildren   hkbeventdrivenmodifier.cpp:58
 namespace f4m_141ed3780 {
@@ -251,54 +231,6 @@ void hkbEventDrivenModifier_getActiveEvents(Object* apArg1, void* apArg2)
     }
 }
 }   // namespace f4m_141ed3940
-
-// @f4 0x141ed39a0
-// hkbEventDrivenModifier::modify   hkbeventdrivenmodifier.cpp:79
-namespace f4m_141ed39b0 {
-// src: PC_PDB_2019 0x141ed39b0
-
-class hkbContext;
-class hkbModifier;
-class hkbGeneratorOutput;
-
-struct hkbModifierUtils
-{
-    static void modify(const hkbContext& context, hkbModifier& modifier, hkbGeneratorOutput& output,
-                       float timeOffset);
-};
-
-class hkbEventDrivenModifier
-{
-public:
-    virtual void modify(const hkbContext& context, hkbGeneratorOutput& output);
-
-    unsigned char m_reserved00[0x50];
-    hkbModifier*  m_pModifier;                        // +0x58
-    unsigned char m_reserved60[0x69 - 0x60];
-    bool          m_bEnabled;                         // +0x69
-};
-
-void hkbEventDrivenModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
-{
-    if (m_bEnabled)
-        hkbModifierUtils::modify(context, *m_pModifier, output, 0.0f);
-}
-}   // namespace f4m_141ed39b0
-
-// @f4 0x141ed39c0
-// hkbEventDrivenModifier::predictiveModify   hkbeventdrivenmodifier.cpp:71
-namespace f4m_141ed39d0 {
-extern void hkbModifierUtils_modify(uint64_t, uint64_t);
-
-void hkbEventDrivenModifier_predictiveModify(int64_t argument1,uint64_t argument2)
-{
-  if (*(char *)(argument1 + 0x69) == '\0') {
-    return;
-  }
-  hkbModifierUtils_modify((uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x58)));
-  return;
-}
-}   // namespace f4m_141ed39d0
 
 // @f4 0x141ed3aa0
 // hkbEventDrivenModifier::hkbEventDrivenModifier   hkbeventdrivenmodifier.cpp:41

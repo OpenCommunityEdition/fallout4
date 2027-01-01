@@ -16,19 +16,28 @@ class __declspec(dllexport) NiQuaternion;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkReferencedObject;
 
+#include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsfurnituremarker.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/bspathingcell.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -54,10 +63,12 @@ class __declspec(dllexport) hkReferencedObject;
 #include "shared/animation/animationsystemutils.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/animation/bgsbehaviorrootdata.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/misc/bgsinteractionutils.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/tesidlemanager.h"
@@ -65,9 +76,6 @@ class __declspec(dllexport) hkReferencedObject;
 #include "shared/tesforms/objects/bgsterminal.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -76,6 +84,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template BSScrapArray<BGSKeyword const *>::BSScrapArray(BSTArray<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>> const &);
 template BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::BSTArray(BSTArray<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>> const &);
 template unsigned int BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::Add<BSFixedString const &, BSFixedString const &, SubgraphIdentifier const &, bool const>(BSFixedString const &, BSFixedString const &, SubgraphIdentifier const &, bool);
@@ -104,6 +113,7 @@ template unsigned int Find<SubgraphIdentifier, ArrayEqualFunctor<SubgraphIdentif
 template unsigned int Find<SubgraphIdentifier, BSScrapArrayAllocator, SubgraphIdentifier>(BSTArray<SubgraphIdentifier, BSScrapArrayAllocator> const &, SubgraphIdentifier const &);
 template unsigned int Find<BSFixedString, ArrayEqualFunctor<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, BSFixedString, 32>(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> const &, BSFixedString const &, ArrayEqualFunctor<BSFixedString, BSFixedString> const &);
 template unsigned int Find<BSFixedString, BSTObjectArenaScrapAlloc, BSFixedString, 32>(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> const &, BSFixedString const &);
+template void TESFurniture::ForEachEnabledMarker<CollectMarkerDataFunctor>(CollectMarkerDataFunctor &);
 template BGSTerminal * GetFormAsTypeChecked<BGSTerminal>(TESForm *);
 template TESFurniture * GetFormAsTypeChecked<TESFurniture>(TESForm *);
 template struct Emit<void (*)(const hkSimdFloat32 *, const hkVector4f *, hkVector4fComparison *), &hkMxRealf_Implementation::compareLessThanHR<1>>;
@@ -308,7 +318,6 @@ template void hkMxVectorf<4>::setSelect(hkMxMaskf<4> const &, hkMxVectorf<4> con
 template void hkMxSinglef<4>::setVector(hkVector4f const &);
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template unsigned int AddUnique<TESIdleForm const *, BSScrapArrayAllocator>(BSTArray<TESIdleForm const *, BSScrapArrayAllocator> &, TESIdleForm const *const &);
 template unsigned int Find<TESIdleForm const *, ArrayEqualFunctor<TESIdleForm const *, TESIdleForm const *>, BSScrapArrayAllocator, TESIdleForm const *>(BSTArray<TESIdleForm const *, BSScrapArrayAllocator> const &, TESIdleForm const *const &, unsigned int, ArrayEqualFunctor<TESIdleForm const *, TESIdleForm const *> const &);
 template unsigned int Find<TESIdleForm const *, BSScrapArrayAllocator, TESIdleForm const *>(BSTArray<TESIdleForm const *, BSScrapArrayAllocator> const &, TESIdleForm const *const &);

@@ -66,20 +66,6 @@ extern "C" BGSDefaultObjectManager_1404a8e80* BGSDefaultObjectManager_ctor(BGSDe
 }
 }   // namespace f4m_1404a8e80
 
-// @f4 0x1404a8ed0
-// BGSDefaultObjectManager::~BGSDefaultObjectManager   bgsdefaultobjectmanager.cpp:522
-namespace f4m_1404a8ee0 {
-struct DispatchObject1404a8ee0 { const void* dispatch; };
-extern const char DAT_142c8ebc8[];
-void TESForm_dtor(DispatchObject1404a8ee0* self);
-
-void BGSDefaultObjectManager_dtor(DispatchObject1404a8ee0* self)
-{
-    self->dispatch = DAT_142c8ebc8;
-    TESForm_dtor(self);
-}
-}   // namespace f4m_1404a8ee0
-
 // @f4 0x1404a8ef0
 // BGSDefaultObjectManager::Load   bgsdefaultobjectmanager.cpp:542
 namespace f4m_1404a8f00 {
@@ -229,19 +215,6 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
     return true;
 }
 }   // namespace f4m_1404a8f00
-
-// @f4 0x1404a90d0
-// BGSDefaultObjectManager::ClearAllData   bgsdefaultobjectmanager.cpp:528
-namespace f4m_1404a90e0 {
-extern "C" void* memset(void* dest, int value, size_t count);
-
-extern "C" void BGSDefaultObjectManager_ClearAllData(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    memset(p + 0x20, 0, 0xC50);
-    memset(p + 0xC70, 0, 0x18A);
-}
-}   // namespace f4m_1404a90e0
 
 // @f4 0x1404a9110
 // BGSDefaultObjectManager::InitItemImpl   bgsdefaultobjectmanager.cpp:648
@@ -470,30 +443,6 @@ void DefaultObjectsReadyEvent_EventSource::BSTEventSource_dtor()
     sinks.Destroy();
 }
 }   // namespace f4m_1404a95f0
-
-// @f4 0x1404a96e0
-// BGSDefaultObjectManager::`scalar deleting destructor'
-namespace f4m_1404a96f0 {
-extern const void* const DAT_142c8ebc8[];
-void TESForm_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BGSDefaultObjectManager; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBGSDefaultObjectManager(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c8ebc8;
-    TESForm_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1404a96f0
 
 // @f4 0x142b6b890
 // `DefaultObjectsReadyEvent::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''

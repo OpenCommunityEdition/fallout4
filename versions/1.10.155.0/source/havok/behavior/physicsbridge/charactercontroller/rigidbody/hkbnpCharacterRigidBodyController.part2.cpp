@@ -95,25 +95,6 @@ void* hkbnpCharacterRigidBodyController_ctor(Object* apArg1, void* apArg2, Objec
 }
 }   // namespace f4m_1419c0410
 
-// @f4 0x1419c04c0
-// hkbnpCharacterRigidBodyController::applyVelocityModifiers   hkbnpcharacterrigidbodycontroller.cpp:29
-namespace f4m_1419c04d0 {
-// src: PC_PDB_2019 0x1419c04d0
-struct hkbContext { int m_x; };
-struct hkbGeneratorOutput { int m_x; };
-struct hkVector4f { float m_x; };
-struct hkBinaryReal { unsigned int m_value; };
-void hkbnpCharacterController_applyVelocityModifiers(void*, hkbContext const&, hkbGeneratorOutput const&,
-    hkVector4f const&, hkBinaryReal, float, hkVector4f&);
-
-void hkbnpCharacterRigidBodyController_applyVelocityModifiers(void* self, hkbContext const& ctx,
-    hkbGeneratorOutput const& out, hkVector4f const& vec,
-    hkBinaryReal br, float n, hkVector4f& result)
-{
-    hkbnpCharacterController_applyVelocityModifiers(self, ctx, out, vec, br, n, result);
-}
-}   // namespace f4m_1419c04d0
-
 // @f4 0x1419c0500
 // hkbnpCharacterRigidBodyController::integrate   hkbnpcharacterrigidbodycontroller.cpp:45
 namespace f4m_1419c0510 {
@@ -168,23 +149,6 @@ void hkbnpCharacterRigidBodyController::integrate(hkVector4f const& newVelocity,
     m_characterRigidBody->setLinearVelocity(newVelocity, simdTimeStep, hkBool(true));
 }
 }   // namespace f4m_1419c0510
-
-// @f4 0x1419c0540
-// hkbnpCharacterRigidBodyController::isIntegratedWithPhysics   hkbnpcharacterrigidbodycontroller.cpp:56
-namespace f4m_1419c0550 {
-// Stand-in declaration of the owning class; only the target function is needed.
-class hkbnpCharacterRigidBodyController
-{
-public:
-    virtual bool isIntegratedWithPhysics() const;
-};
-
-// src: PC_PDB_2019 0x1419c0550
-bool hkbnpCharacterRigidBodyController::isIntegratedWithPhysics() const
-{
-    return true;
-}
-}   // namespace f4m_1419c0550
 
 // @f4 0x1419c0550
 // hkbnpCharacterRigidBodyController::getPosition   hkbnpcharacterrigidbodycontroller.cpp:61
@@ -274,25 +238,6 @@ void hkbnpCharacterRigidBodyController::getPosition(hkVector4f& positionOut) con
     positionOut = body.m_position;
 }
 }   // namespace f4m_1419c0560
-
-// @f4 0x1419c05c0
-// hkbnpCharacterRigidBodyController::setPosition   hkbnpcharacterrigidbodycontroller.cpp:66
-namespace f4m_1419c05d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    void* m50; // +0x50
-};
-
-void hknpCharacterRigidBody_setPosition(void*);
-
-void hkbnpCharacterRigidBodyController_setPosition(Object* apArg1)
-{
-    hknpCharacterRigidBody_setPosition(apArg1->m50);
-}
-}   // namespace f4m_1419c05d0
 
 // @f4 0x1419c05d0
 // hkbnpCharacterRigidBodyController::getLinearVelocity   hkbnpcharacterrigidbodycontroller.cpp:72
@@ -433,63 +378,6 @@ bool hkbnpCharacterRigidBodyController_checkSupport(Context0600_1419c0690* conte
     return enabled;
 }
 }   // namespace f4m_1419c0690
-
-// @f4 0x1419c06e0
-// hkbnpCharacterRigidBodyController::getWorld   hkbnpcharacterrigidbodycontroller.cpp:102
-namespace f4m_1419c06f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    Object2* m50; // +0x50
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-
-void* hkbnpCharacterRigidBodyController_getWorld(Object* apArg1)
-{
-    return apArg1->m50->m20;
-}
-}   // namespace f4m_1419c06f0
-
-// @f4 0x1419c06f0
-// hkbnpCharacterRigidBodyController::getBodyId   hkbnpcharacterrigidbodycontroller.cpp:97
-namespace f4m_1419c0700 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    Object2* m50; // +0x50
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    int m10; // +0x10
-};
-
-struct Object3
-{
-    int m0; // +0x0
-};
-
-
-void* hkbnpCharacterRigidBodyController_getBodyId(Object* apArg1, Object3* apArg2)
-{
-    apArg2->m0 = apArg1->m50->m10;
-    return apArg2;
-}
-}   // namespace f4m_1419c0700
 
 // @f4 0x1419c0930
 // hknpCharacterRigidBody::getLinearVelocity   hknpcharacterrigidbody.inl:20

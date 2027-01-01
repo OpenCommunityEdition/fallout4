@@ -386,20 +386,6 @@ void hknpCharacterProxy::setShape(const hknpShape* shape)
 }
 }   // namespace f4m_141a6e0d0
 
-// @f4 0x141a6e250
-// hknpCharacterProxy::getInternals   hknpcharacterproxy.cpp:97
-namespace f4m_141a6e260 {
-// src: PC_PDB_2019 0x141a6e260  static hknpCharacterProxyInternals* hknpCharacterProxy::getInternals(hknpCharacterProxy* proxy)
-struct hknpCharacterProxy_getInternals
-{
-    hknpCharacterProxy_getInternals();
-};
-
-hknpCharacterProxy_getInternals::hknpCharacterProxy_getInternals()
-{
-}
-}   // namespace f4m_141a6e260
-
 // @f4 0x141a6e260
 // hknpCharacterProxyInternals::QueryCollector::QueryCollector   hknpcharacterproxy.cpp:407
 namespace f4m_141a6e270 {
@@ -567,100 +553,6 @@ void QueryCollector::addHit(const hknpCollisionResult& hit)
 }
 }   // namespace f4m_141a6e2e0
 
-// @f4 0x141a6e380
-// hknpCharacterProxyInternals::QueryCollector::hasHit   hknpcharacterproxy.cpp:431
-namespace f4m_141a6e390 {
-struct Object_141a6e390 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-};
-
-struct Holder_141a6e390 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    Object_141a6e390* object;   
-};
-
-void hknpCharacterProxyInternals_QueryCollector_hasHit(Holder_141a6e390* holder)
-{
-    holder->object->unk20();
-}
-}   // namespace f4m_141a6e390
-
-// @f4 0x141a6e3a0
-// hknpCharacterProxyInternals::QueryCollector::getNumHits   hknpcharacterproxy.cpp:436
-namespace f4m_141a6e3b0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x70];
-    Object2* m70; // +0x70
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-
-void hknpCharacterProxyInternals_QueryCollector_getNumHits(Object* apArg1)
-{
-    apArg1->m70->vf5();
-}
-}   // namespace f4m_141a6e3b0
-
-// @f4 0x141a6e3c0
-// hknpCharacterProxyInternals::QueryCollector::getHits   hknpcharacterproxy.cpp:441
-namespace f4m_141a6e3d0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x70];
-    Object2* m70; // +0x70
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-
-void hknpCharacterProxyInternals_QueryCollector_getHits(Object* apArg1)
-{
-    apArg1->m70->vf6();
-}
-}   // namespace f4m_141a6e3d0
-
 // @f4 0x141a6e3e0
 // hknpCharacterProxyInternals::QueryCollector::reset   hknpcharacterproxy.cpp:446
 namespace f4m_141a6e3f0 {
@@ -689,78 +581,6 @@ void hknpCharacterProxyInternals_QueryCollector_reset(Object* apArg1)
     apArg1->m28 = 0;
 }
 }   // namespace f4m_141a6e3f0
-
-// @f4 0x141a6eb90
-// hknpCharacterProxyInternals::removePhantom   hknpcharacterproxy.cpp:935
-namespace f4m_141a6eba0 {
-extern "C" void hknpWorld_destroyBodies(void* self, void* lock, uint32_t count, uint32_t flag);
-
-struct FUN_141a6eba0_Struct {
-    uint8_t unk00[0x30];
-    uint32_t unk30;
-    uint32_t unk34;
-    void* unk38;
-};
-
-extern "C" void hknpCharacterProxyInternals_removePhantom(FUN_141a6eba0_Struct* self)
-{
-    if (self->unk30 != 0x7FFFFFFF) {
-        void* p = self->unk38;
-        if (p != nullptr) {
-            hknpWorld_destroyBodies(p, &self->unk30, 1, 1);
-        }
-        self->unk30 = 0x7FFFFFFF;
-    }
-}
-}   // namespace f4m_141a6eba0
-
-// @f4 0x141a6ebd0
-// hknpCharacterProxyInternals::updatePhantom   hknpcharacterproxy.cpp:949
-namespace f4m_141a6ebe0 {
-// The handle of a body in a Havok world.
-struct hknpBodyId {
-    bool isValid() const { return serialAndIndex != 0x7fffffff; }
-
-    uint32_t serialAndIndex;
-};
-
-class hkTransformf {
-public:
-    float data[16];
-};
-
-struct hknpActivationBehavior {
-    enum Enum { ZERO, ACTIVATE, ALL };
-};
-
-class hknpWorld {
-public:
-    void setBodyTransform(hknpBodyId bodyId, const hkTransformf& transform, hknpActivationBehavior::Enum activation);
-};
-
-class hknpCharacterProxy {
-public:
-    uint8_t unk00[0x30];
-    hknpBodyId bodyId;          // 0x30
-    uint32_t unk34;
-    hknpWorld* world;           // 0x38
-    hkTransformf transform;     // 0x40
-    uint8_t unk80[304 - 0x80];
-};
-
-class hknpCharacterProxyInternals : public hknpCharacterProxy {
-public:
-    void updatePhantom();
-};
-
-// Moves the phantom body to the proxy's transform when the proxy has one.
-// src: PC_PDB_2019 0x141a6ebe0
-void hknpCharacterProxyInternals::updatePhantom()
-{
-    if (bodyId.isValid())
-        world->setBodyTransform(bodyId, transform, hknpActivationBehavior::ACTIVATE);
-}
-}   // namespace f4m_141a6ebe0
 
 // @f4 0x141a6ec00
 // hknpCharacterProxyInternals::updateOverlappingTriggers   hknpcharacterproxy.cpp:349
@@ -964,49 +784,6 @@ void* hknpBodyManager_getProperty(void* manager, hknpBodyId bodyId, unsigned __i
 	return nullptr;
 }
 }   // namespace f4m_141a6f170
-
-// @f4 0x141a6f430
-// hknpWorld::setBodyProperty<hknpCharacterProxyProperty>   hknpworld.inl:431
-namespace f4m_141a6f440 {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
-
-struct BodyId_14063fbd0 {
-    unsigned int value;
-    BodyId_14063fbd0() {}
-};
-
-struct ThreadSafetyCheck_14063fbd0 {
-    uint8_t unk00[8];
-};
-
-struct BodyManager_14063fbd0 {
-    uint8_t unk00[0x680];
-};
-
-void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck_14063fbd0* check) throw();
-void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck_14063fbd0* check) throw();
-void hknpBodyManager_setProperty(BodyManager_14063fbd0* manager, BodyId_14063fbd0 id, unsigned short key, const float& value) throw();
-
-struct World_14063fbd0 {
-    uint8_t unk00[0x10];
-    BodyManager_14063fbd0 bodyManager;
-    ThreadSafetyCheck_14063fbd0 threadSafety;
-    void hknpWorld_setBodyProperty(BodyId_14063fbd0 bodyId, unsigned short key, const float& value);
-};
-
-struct WriteGuard_14063fbd0 {
-    ThreadSafetyCheck_14063fbd0& check;
-    WriteGuard_14063fbd0(ThreadSafetyCheck_14063fbd0& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
-    ~WriteGuard_14063fbd0() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
-};
-
-void World_14063fbd0::hknpWorld_setBodyProperty(BodyId_14063fbd0 bodyId, unsigned short key, const float& value)
-{
-    WriteGuard_14063fbd0 guard(threadSafety);
-    hknpBodyManager_setProperty(&bodyManager, bodyId, key, value);
-}
-}   // namespace f4m_141a6f440
 
 // @f4 0x141a6f4a0
 // hknpBodyManager::setProperty<hknpCharacterProxyProperty>   hknpbodymanager.inl:244

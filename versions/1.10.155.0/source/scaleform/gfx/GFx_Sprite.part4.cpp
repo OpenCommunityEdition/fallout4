@@ -93,51 +93,6 @@ uint64_t Text_FontHandle_ctor(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3
 }
 }   // namespace f4m_14226b010
 
-// @f4 0x14226b390
-// Scaleform::ListAllocDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement,50,2>::~ListAllocDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement,50,2>
-namespace f4m_14226b3a0 {
-struct Node
-{
-    uint8_t unknown000[0x15e0];
-    Node* unknown15e0;
-};
-
-struct Interface
-{
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
-    virtual void unknown048() = 0;
-    virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Node* node) = 0;
-};
-
-extern Interface* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_ListAllocDH_dtor(Node** object)
-{
-    Node* current = *object;
-    if (current == NULL)
-        return;
-    for (;;)
-    {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
-        Node* next = current->unknown15e0;
-        iface->unknown060(current);
-        current = next;
-        if (next == NULL)
-            break;
-    }
-}
-}   // namespace f4m_14226b3a0
-
 // @f4 0x14226b410
 // Scaleform::GFx::FontHandle::~FontHandle   gfx_fontmanager.h:260
 namespace f4m_14226b420 {
@@ -359,82 +314,6 @@ void GFx_Sprite_dtor(Object* apArg1)
 }
 }   // namespace f4m_14226b510
 
-// @f4 0x14226b5a0
-// Scaleform::GFx::TimelineSnapshot::~TimelineSnapshot   gfx_spritedef.h:315
-namespace f4m_14226b5b0 {
-struct ListNode_14226b5b0
-{
-    ListNode_14226b5b0* unk00;   
-    ListNode_14226b5b0* next;    
-};
-
-struct Disposable_14226b5b0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* arg);
-};
-
-extern void* Scaleform_Memory_pGlobalHeap;
-
-struct ListElement_14226b5b0
-{
-    uint8_t unk00[0x15e0];         
-    ListElement_14226b5b0* next;   
-};
-
-struct Owner_14226b5b0
-{
-    ListElement_14226b5b0* first;  
-    uint64_t unk08;                
-    uint64_t unk10;                
-    ListNode_14226b5b0* target;    
-    uint64_t unk20;                
-    void* arg;                     
-    uint64_t unk30;                
-    uint64_t unk38;                
-    uint64_t unk40;                
-    ListNode_14226b5b0 sentinel;   
-};
-
-void GFx_TimelineSnapshot_dtor(Owner_14226b5b0* owner)
-{
-    ListNode_14226b5b0* node = owner->sentinel.next;
-    ListNode_14226b5b0* sentinel = &owner->sentinel;
-
-    while (node != sentinel)
-    {
-        ListNode_14226b5b0* next = node->next;
-        node->unk00 = owner->target;
-        owner->target = node;
-        node = next;
-    }
-
-    sentinel->unk00 = sentinel;
-    sentinel->next = sentinel;
-
-    (*reinterpret_cast<Disposable_14226b5b0**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->arg);
-
-    ListElement_14226b5b0* element = owner->first;
-    while (element != 0)
-    {
-        ListElement_14226b5b0* next = element->next;
-        (*reinterpret_cast<Disposable_14226b5b0**>(&Scaleform_Memory_pGlobalHeap))->unk60(element);
-        element = next;
-    }
-}
-}   // namespace f4m_14226b5b0
-
 // @f4 0x14226b740
 // Scaleform::GFx::FontHandle::`scalar deleting destructor'
 namespace f4m_14226b750 {
@@ -533,56 +412,6 @@ Object_14226b790* Text_FontHandle_scalar_deleting_destructor(Object_14226b790* s
     return self;
 }
 }   // namespace f4m_14226b790
-
-// @f4 0x14226b7f0
-// Scaleform::GFx::TimelineSnapshot::SnapshotElement::`scalar deleting destructor'
-namespace f4m_14226b800 {
-extern void op_delete(void);
-
-uint64_t TimelineSnapshot_SnapshotElement_scalar_deleting_destructor(uint64_t argument1,uint8_t argument2)
-{
-  if ((argument2 & 1) != 0) {
-    op_delete();
-  }
-  return argument1;
-}
-}   // namespace f4m_14226b800
-
-// @f4 0x14226b810
-// Scaleform::GFx::Sprite::`scalar deleting destructor'
-namespace f4m_14226b820 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void GFx_Sprite_dtor(void*, int);
-
-void* GFx_Sprite_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GFx_Sprite_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14226b820
 
 // @f4 0x14226b850
 // Scaleform::GFx::Sprite::AddDisplayObject   gfx_sprite.cpp:1402
@@ -1300,24 +1129,6 @@ unsigned long Sprite::GetBytesLoaded() const
 }
 }   // namespace f4m_14226bf60
 
-// @f4 0x14226bf70
-// Scaleform::GFx::Sprite::GetCharacterDef   gfx_sprite.h:189
-namespace f4m_14226bf80 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x110];
-    void* m110; // +0x110
-};
-
-
-void* GFx_Sprite_GetCharacterDef(Object* apArg1)
-{
-    return apArg1->m110;
-}
-}   // namespace f4m_14226bf80
-
 // @f4 0x14226bf90
 // Scaleform::GFx::Sprite::GetDrawingContext   gfx_sprite.cpp:1652
 namespace f4m_14226bfa0 {
@@ -1476,62 +1287,6 @@ Sprite* Sprite::GFx_Sprite_GetHitArea() const
 
 }}
 }   // namespace f4m_14226c1b0
-
-// @f4 0x14226c200
-// Scaleform::GFx::MovieDataDef::GetInitActionListSize   gfx_moviedef.h:924
-namespace f4m_14226c210 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    void* m40; // +0x40
-};
-
-void MovieDataDef_LoadTaskData_GetInitActionListSize(void*);
-
-void GFx_MovieDataDef_GetInitActionListSize(Object* apArg1)
-{
-    MovieDataDef_LoadTaskData_GetInitActionListSize(apArg1->m40);
-}
-}   // namespace f4m_14226c210
-
-// @f4 0x14226c210
-// Scaleform::GFx::Sprite::GetLabeledFrame   gfx_sprite.h:298
-namespace f4m_14226c220 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x110];
-    Object2* m110; // +0x110
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-};
-
-
-void GFx_Sprite_GetLabeledFrame(Object* apArg1)
-{
-    apArg1->m110->vf13();
-}
-}   // namespace f4m_14226c220
 
 // @f4 0x14226c220
 // Scaleform::GFx::Sprite::GetLevel   gfx_sprite.cpp:1429
@@ -1692,26 +1447,6 @@ void* GFx_Sprite_GetMovieHeap(Object* apArg1)
     return apArg1->m20->m10->m40;
 }
 }   // namespace f4m_14226c290
-
-// @f4 0x14226c2a0
-// Scaleform::GFx::Sprite::GetPlayState   gfx_sprite.h:304
-namespace f4m_14226c2b0 {
-struct Object_14226c2b0
-{
-    uint8_t unk00[0x6a];
-    uint16_t flags;          
-    uint8_t unk6c[0x118 - 0x6c];
-    uint32_t value;          
-};
-
-uint32_t GFx_Sprite_GetPlayState(const Object_14226c2b0* object)
-{
-    uint16_t flags = object->flags;
-    if ((uint8_t)((flags >> 0xb) & 1))
-        return object->value;
-    return 1;
-}
-}   // namespace f4m_14226c2b0
 
 // @f4 0x14226c2c0
 // Scaleform::GFx::Sprite::GetRectBounds   gfx_sprite.cpp:281
@@ -3296,47 +3031,6 @@ bool GFx_Sprite_IsFocusEnabled(State_14226cb00* state, int action)
     return state->mode == 1;
 }
 }   // namespace f4m_14226cb00
-
-// @f4 0x14226cbb0
-// Scaleform::GFx::MovieImpl::IsKeyboardFocused   gfx_playerimpl.h:1083
-namespace f4m_14226cbc0 {
-namespace Scaleform {
-namespace GFx {
-
-class InteractiveObject;
-
-class FocusGroupDescr
-{
-public:
-    bool IsFocused(const InteractiveObject* ch) const;
-
-    char pad00[0x50];
-    bool bFlag50;                   // 0x50
-    char pad51[0x60 - 0x51];
-};
-
-class MovieImpl
-{
-public:
-    bool IsKeyboardFocused(const InteractiveObject* ch, unsigned int controllerIdx) const;
-
-    char pad00[10576];
-    FocusGroupDescr FocusGroups[16];            // 10576
-    unsigned int FocusGroupsCnt_pad;            // 12112
-    unsigned char FocusGroupIndexes[16];        // 12116
-};
-
-// src: PC_PDB_2019 0x14226cbc0
-bool MovieImpl::IsKeyboardFocused(const InteractiveObject* ch, unsigned int controllerIdx) const
-{
-    if (FocusGroups[FocusGroupIndexes[controllerIdx]].IsFocused(ch)
-        && FocusGroups[FocusGroupIndexes[controllerIdx]].bFlag50)
-        return true;
-    return false;
-}
-}
-}
-}   // namespace f4m_14226cbc0
 
 // @f4 0x14226cc20
 // Scaleform::GFx::Sprite::IsLevelMovie   gfx_sprite.cpp:1422
@@ -5289,35 +4983,6 @@ void Sprite::SetDirtyFlag()
 } // namespace Scaleform
 }   // namespace f4m_14226d6e0
 
-// @f4 0x14226d6e0
-// Scaleform::GFx::Sprite::SetHasLoopedPriv   gfx_sprite.h:151
-namespace f4m_14226d6f0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform
-{
-namespace GFx
-{
-
-class Sprite
-{
-public:
-    uint8_t unknown000[0x138];
-    uint8_t Flags;
-};
-
-}
-}
-
-void GFx_Sprite_SetHasLoopedPriv(Scaleform::GFx::Sprite* object, bool value)
-{
-    if (value)
-        object->Flags |= 2;
-    else
-        object->Flags &= 0xfd;
-}
-}   // namespace f4m_14226d6f0
-
 // @f4 0x14226d700
 // Scaleform::GFx::Sprite::SetHitArea   gfx_sprite.cpp:1689
 namespace f4m_14226d710 {
@@ -5703,34 +5368,6 @@ void GFx_Sprite_SetLoadedSeparately(Object_14226da00* object, uint8_t enable)
 }
 }   // namespace f4m_14226da00
 
-// @f4 0x14226da20
-// Scaleform::GFx::Sprite::SetLoadedSeparatelyFlag   gfx_sprite.h:147
-namespace f4m_14226da30 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform {
-namespace GFx {
-
-class Sprite
-{
-public:
-    uint8_t unknown000[0x138];
-    uint8_t Flags;
-    uint8_t unknown139[0x7];
-};
-
-}
-}
-
-void GFx_Sprite_SetLoadedSeparatelyFlag(Scaleform::GFx::Sprite* object, bool value)
-{
-    if (value)
-        object->Flags |= 0x10;
-    else
-        object->Flags &= 0xef;
-}
-}   // namespace f4m_14226da30
-
 // @f4 0x14226da40
 // Scaleform::GFx::Sprite::SetName   gfx_sprite.cpp:1719
 namespace f4m_14226da50 {
@@ -5814,33 +5451,6 @@ void GFx_Sprite_SetRootNodeLoadingStat(int64_t argument1,uint32_t argument2,uint
   return;
 }
 }   // namespace f4m_14226daf0
-
-// @f4 0x14226db20
-// Scaleform::GFx::Sprite::SetUpdateFrame   gfx_sprite.h:150
-namespace f4m_14226db30 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace Scaleform {
-namespace GFx {
-
-struct SpriteMember
-{
-    uint8_t unknown000[0x138];
-    uint8_t Flags;
-};
-
-}
-
-void GFx_Sprite_SetUpdateFrame(GFx::SpriteMember* object, bool update)
-{
-    if (update)
-        object->Flags |= 1;
-    else
-        object->Flags &= 0xfe;
-}
-
-}
-}   // namespace f4m_14226db30
 
 // @f4 0x14226db40
 // Scaleform::GFx::Sprite::SetVisible   gfx_sprite.cpp:1636

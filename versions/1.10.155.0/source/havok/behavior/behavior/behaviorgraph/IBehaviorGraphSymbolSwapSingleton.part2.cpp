@@ -58,23 +58,3 @@ uint32_t Object_1418a4d80::IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(
     return modifier->Adjust(value);
 }
 }   // namespace f4m_1418a4d80
-
-// @f4 0x1418a4dd0
-// IBehaviorGraphSymbolSwapSingleton::~IBehaviorGraphSymbolSwapSingleton   ibehaviorgraphsymbolswapsingleton.cpp:17
-namespace f4m_1418a4de0 {
-// src: RTTI
-class IBehaviorGraphSymbolSwapSingleton
-{
-public:
-    IBehaviorGraphSymbolSwapSingleton() {}
-    virtual ~IBehaviorGraphSymbolSwapSingleton();
-
-    void IBehaviorGraphSymbolSwapSingleton_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void IBehaviorGraphSymbolSwapSingleton::IBehaviorGraphSymbolSwapSingleton_dtor()
-{
-    this->IBehaviorGraphSymbolSwapSingleton::IBehaviorGraphSymbolSwapSingleton();
-}
-}   // namespace f4m_1418a4de0

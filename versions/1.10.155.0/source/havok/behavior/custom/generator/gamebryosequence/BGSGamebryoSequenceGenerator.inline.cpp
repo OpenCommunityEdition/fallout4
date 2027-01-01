@@ -6,6 +6,7 @@ class __declspec(dllexport) BGSGamebryoSequenceGenerator;
 class __declspec(dllexport) BGSGamebryoSequenceTrigger;
 class __declspec(dllexport) IGamebryoSequenceGeneratorHolderSingleton;
 
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

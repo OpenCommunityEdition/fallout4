@@ -675,21 +675,6 @@ int hknpConvexShape::calcSize() const
 }
 }   // namespace f4m_14164eb10
 
-// @f4 0x14164eb20
-// hknpConvexShape::getNumberOfSupportVertices   hknpconvexshape.cpp:566
-namespace f4m_14164eb30 {
-// src: PC_PDB_2019 0x14164eb30
-class hknpConvexShape {
-public:
-    virtual int getNumberOfSupportVertices() const;
-};
-
-int hknpConvexShape::getNumberOfSupportVertices() const
-{
-    return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 0x30);
-}
-}   // namespace f4m_14164eb30
-
 // @f4 0x14164eb30
 // hknpConvexShape::getSupportVertices   hknpconvexshape.cpp:571
 namespace f4m_14164eb40 {
@@ -856,48 +841,6 @@ void hknpConvexShape::getFaceInfo(int faceId, hkVector4f& planeOut, int& minHalf
 }   // namespace f4m_14164ec00
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x14164f950
-// hknpConvexShape::getShapeKeys   hknpconvexshape.cpp:540
-namespace f4m_14164f960 {
-uint64_t hknpConvexShape_getShapeKeys(uint64_t argument1,uint32_t *argument2,uint64_t argument3,int argument4, uint32_t *argument5)
-{
-  if (argument4 == -1) {
-    *argument2 = *argument5;
-    return 1;
-  }
-  return 0;
-}
-}   // namespace f4m_14164f960
-
-// @f4 0x14164f970
-// hknpConvexShape::getLeafShapes   hknpconvexshape.cpp:555
-namespace f4m_14164f980 {
-class hknpShape {
-public:
-    virtual ~hknpShape();
-};
-
-struct hknpShapeCollector {
-    uint8_t pad00[0x50];
-    unsigned int m_flags;
-    const hknpShape* m_shapeOut;
-};
-
-class hknpConvexShape : public hknpShape {
-public:
-    virtual int getLeafShapes(unsigned int const* keys, int numKeys, hknpShapeCollector* collector) const;
-};
-
-// src: PC_PDB_2019 0x14164f980
-int hknpConvexShape::getLeafShapes(unsigned int const* keys, int numKeys, hknpShapeCollector* collector) const {
-    (void)keys;
-    (void)numKeys;
-    collector->m_flags &= ~8u;
-    collector->m_shapeOut = this;
-    return 1;
-}
-}   // namespace f4m_14164f980
 
 // @f4 0x141650e00
 // hknpConvexShape::queryAabbImpl   hknpconvexshape.cpp:92
@@ -1296,33 +1239,6 @@ void hknpConvexShape::buildMassProperties(const MassConfig& massConfig, hkDiagon
 		hknpShape::buildMassProperties(massConfig, massPropertiesOut);
 }
 }   // namespace f4m_1416511d0
-
-// @f4 0x141651240
-// hknpConvexShape::buildSurfaceGeometry   hknpconvexshape.cpp:80
-namespace f4m_141651250 {
-struct BuildConfig {
-    unsigned int flags;
-};
-
-struct Geometry {
-    unsigned int version;
-};
-
-struct SurfaceShape {
-    unsigned int unused;
-};
-
-extern int hknpShapeUtil_createConvexHullGeometry(const BuildConfig* config, const SurfaceShape* shape,
-                         unsigned int version, unsigned int extra, int sentinel);
-
-// src: PC_PDB_2019 0x141651250
-BuildConfig* hknpConvexShape_buildSurfaceGeometry(SurfaceShape* self, const BuildConfig* config,
-                           const Geometry* geometryOut, unsigned int extra)
-{
-    hknpShapeUtil_createConvexHullGeometry(config, self, geometryOut->version, extra, 0xffff);
-    return (BuildConfig*)config;
-}
-}   // namespace f4m_141651250
 
 // @f4 0x141651270
 // hkcdPointSegmentDistanceSquared   hkcddistancepointline.inl:37

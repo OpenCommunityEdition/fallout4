@@ -4,6 +4,7 @@ class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSSaveGameBuffer;
 
 #include "bsanimation/bsanimationstream.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 

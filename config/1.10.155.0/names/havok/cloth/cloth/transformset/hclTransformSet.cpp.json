@@ -4,7 +4,6 @@
 "?DAT_143828650@f4m_141e19c00@@3VhkVector4f@1@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
 "?_reserve@hkArrayUtil@f4m_141e19a50@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?_reserve@hkArrayUtil@f4m_141e19c00@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?hclTransformSet_notifyBeginAccess@Object_141e19df0@f4m_141e19df0@@QEAA?AUResult_141e19df0@2@XZ": "?notifyBeginAccess@hclTransformSet@@UEAA?AUhkResult@@AEBUhclTransformSetUsage@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141e19a50@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141e19c00@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141e19cf0@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",

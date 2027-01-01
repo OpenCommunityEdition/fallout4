@@ -3,19 +3,25 @@
 class __declspec(dllexport) hkaDefaultAnimationControl;
 class __declspec(dllexport) hkaDefaultAnimationControlMapperData;
 
+#include <xmmintrin.h>
 #include "havok/animation/animation/playback/control/default/hkadefaultanimationcontrollistener.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/animation/animation/playback/control/default/hkadefaultanimationcontrol.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
+#include "havok/common/base/types/hkbasetypes.h"
 #endif
 
+int (*phkMath_hkToIntFast)(const float) = &hkMath::hkToIntFast;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkArrayUtil::destruct<hkaDefaultAnimationControlListener *>(hkaDefaultAnimationControlListener **, int, hkTrait::TraitBool<1>);
 template hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkaDefaultAnimationControlListener *>::hkArrayBase();
@@ -30,9 +36,6 @@ template int hkArrayBase<hkaDefaultAnimationControlListener *>::getCapacity() co
 template int hkArrayBase<hkaDefaultAnimationControlListener *>::getSize() const;
 
 #ifdef BETAVERSION
-int (*phkMath_hkToIntFast)(const float) = &hkMath::hkToIntFast;
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::operator->() const;
 template short * hkArrayBase<short>::begin();
 #endif

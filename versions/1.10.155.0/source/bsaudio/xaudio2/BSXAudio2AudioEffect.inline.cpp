@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSCXAPOWrapper;
 
 #include "bsaudio/xaudio2/bsxaudio2audioeffect.h"
+#include "bsaudio/xaudio2/bsxaudio2audioeffect.local.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 

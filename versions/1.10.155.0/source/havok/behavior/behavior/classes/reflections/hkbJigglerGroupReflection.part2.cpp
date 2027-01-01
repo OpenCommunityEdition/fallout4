@@ -5,17 +5,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de4810
-// hkbJigglerGroup::staticClass   hkbjigglergroupreflection.cpp:208
-namespace f4m_141de4820 {
-extern unsigned char hkbJigglerGroupClass_f[];
-
-void* hkbJigglerGroup_staticClass()
-{
-    return hkbJigglerGroupClass_f;
-}
-}   // namespace f4m_141de4820
-
 // @f4 0x141de4820
 // finishLoadedObjecthkbJigglerGroup   hkbjigglergroupreflection.cpp:215
 namespace f4m_141de4830 {

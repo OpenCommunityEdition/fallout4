@@ -71,61 +71,6 @@ PipboyPlayerInfoData::PipboyPlayerInfoData(PipboyDataGroupArg_FUN_140c05010* man
 }
 }   // namespace f4m_140c3ae40
 
-// @f4 0x140c3bb30
-// PipboyPlayerInfoData::DoClearData   pipboyplayerinfodata.cpp:83
-namespace f4m_140c3bb40 {
-// PipboyPlayerInfoData_DoClearData: passes the call on to the object held at +0x100.
-// src: reasoned (name unknown)
-struct Inner_140c3bb40 {
-    uint64_t unk00;  // 00
-
-    void PipboyObject_Clear();
-};
-
-struct Object_140c3bb40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    Inner_140c3bb40* inner;  // 100
-
-    void PipboyPlayerInfoData_DoClearData();
-};
-
-void Object_140c3bb40::PipboyPlayerInfoData_DoClearData()
-{
-    inner->PipboyObject_Clear();
-}
-}   // namespace f4m_140c3bb40
-
 // @f4 0x140c3bb50
 // PipboyPlayerInfoData::DoClearSink   pipboyplayerinfodata.cpp:91
 namespace f4m_140c3bb60 {
@@ -774,17 +719,6 @@ void PipboyPlayerInfoData::DoClearSink()
 }
 }   // namespace f4m_140c3bb60
 
-// @f4 0x140c3bcf0
-// PipboyPlayerInfoData::QDataObject   pipboyplayerinfodata.cpp:117
-namespace f4m_140c3bd00 {
-struct Obj {
-    char m_pad_0x0[0x100];
-    void* m_value;
-};
-
-void* PipboyPlayerInfoData_QDataObject(Obj* self) { return self->m_value; }
-}   // namespace f4m_140c3bd00
-
 // @f4 0x140c3bd00
 // PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:352
 namespace f4m_140c3bd10 {
@@ -1388,64 +1322,6 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const BGSInventoryListEv
 }
 }   // namespace f4m_140c3c130
 
-// @f4 0x140c3c250
-// PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:331
-namespace f4m_140c3c260 {
-uint64_t PipboyPlayerInfoData_FillArmorData(uint64_t, uint64_t);
-uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
-uint64_t PipboyPlayerInfoData_FillWeaponData(uint64_t, uint64_t);
-
-extern uint64_t pPlayer_f;
-
-uint32_t PipboyPlayerInfoData_ProcessEvent(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t result;
-    const uint64_t value41 = pPlayer_f;
-    const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    if (!(value111 != value41)) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value171);
-        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value211 + 0x1a);
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value241)) != 0x2b)) {
-            PipboyPlayerInfoData_FillWeaponData((arg1 + 0xffffffffffffff58ULL), value211);
-        } else {
-            if (!(static_cast<uint8_t>(static_cast<uint32_t>(value241)) != 0x1d)) {
-                PipboyPlayerInfoData_FillArmorData(arg1 - 0xa8, value211);
-                PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xa8);
-            }
-        }
-    }
-    result = 0;
-    return result;
-}
-}   // namespace f4m_140c3c260
-
-// @f4 0x140c3c2c0
-// PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:402
-namespace f4m_140c3c2d0 {
-uint64_t PipboyDataGroup_LockDataGroup(uint64_t);
-uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
-uint64_t PipboyPlayerInfoData_FillArmorData(uint64_t);
-uint64_t PipboyPlayerInfoData_FillWeaponData(uint64_t);
-uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
-
-extern uint32_t hPlayer;
-
-uint32_t PipboyPlayerInfoData_ProcessEvent_2(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value41 = hPlayer;
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg2);
-    if (!(value101 != value41)) {
-        PipboyDataGroup_LockDataGroup(arg1 - 0xc0);
-        PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xc0);
-        PipboyPlayerInfoData_FillArmorData(arg1 - 0xc0);
-        PipboyPlayerInfoData_FillWeaponData(arg1 - 0xc0);
-        PipboyDataGroup_UnlockDataGroup(arg1 - 0xc0);
-    }
-    return 0;
-}
-}   // namespace f4m_140c3c2d0
-
 // @f4 0x140c3c570
 // PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:611
 namespace f4m_140c3c580 {
@@ -1573,23 +1449,6 @@ int PipboyPlayerInfoData_140c3c580::PipboyPlayerInfoData_ProcessEvent_3(const vo
 }
 }   // namespace f4m_140c3c580
 
-// @f4 0x140c3c650
-// PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:620
-namespace f4m_140c3c660 {
-void PipboyDataGroup_LockDataGroup(char*);
-void PipboyDataGroup_UnlockDataGroup(char*);
-void PipboyPlayerInfoData_UpdateHPGain(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyPlayerInfoData_ProcessEvent_4(char* arg0)
-{
-    PipboyDataGroup_LockDataGroup((arg0 - 0xD8));
-    PipboyPlayerInfoData_UpdateHPGain((arg0 - 0xD8));
-    PipboyDataGroup_UnlockDataGroup((arg0 - 0xD8));
-    return 0;
-}
-}   // namespace f4m_140c3c660
-
 // @f4 0x140c3c690
 // PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:302
 namespace f4m_140c3c6a0 {
@@ -1645,38 +1504,6 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_5(void* sink, const PipboyInfoEvent* 
     return 0;
 }
 }   // namespace f4m_140c3c6a0
-
-// @f4 0x140c3c7e0
-// PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:631
-namespace f4m_140c3c7f0 {
-uint64_t PipboyDataGroup_LockDataGroup(uint64_t);
-uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
-uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
-
-uint32_t PipboyPlayerInfoData_ProcessEvent_6(uint64_t arg1)
-{
-    PipboyDataGroup_LockDataGroup(arg1 - 0xf0);
-    PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xf0);
-    PipboyDataGroup_UnlockDataGroup(arg1 - 0xf0);
-    return 0;
-}
-}   // namespace f4m_140c3c7f0
-
-// @f4 0x140c3c820
-// PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:433
-namespace f4m_140c3c830 {
-uint64_t PipboyDataGroup_LockDataGroup(uint64_t);
-uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
-uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
-
-uint32_t PipboyPlayerInfoData_ProcessEvent_7(uint64_t arg1)
-{
-    PipboyDataGroup_LockDataGroup(arg1 - 0xf8);
-    PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xf8);
-    PipboyDataGroup_UnlockDataGroup(arg1 - 0xf8);
-    return 0;
-}
-}   // namespace f4m_140c3c830
 
 // @f4 0x140c3d440
 // PipboyPlayerInfoData::UpdateGoldData   pipboyplayerinfodata.cpp:586
@@ -1879,51 +1706,6 @@ int lambda_5cbc311f_op_call(void** a, void* b)
     return 1;
 }
 }   // namespace f4m_140c3d890
-
-// @f4 0x140c3d910
-// <lambda_5e6b698f9f36e6caa5b915728c14b9ba>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c3d920 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_5e6b698f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c3d920
-
-// @f4 0x140c3da20
-// <lambda_031465138dd738ee078344fe81469133>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c3da30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_03146513_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c3da30
-
-// @f4 0x140c3da40
-// <lambda_031465138dd738ee078344fe81469133>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c3da50 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_03146513(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c3da50
 
 // @f4 0x140c3db50
 // <lambda_091428dacee7d7ba5f4f8cd0b7489d93>::operator()   tesobjectrefr.h:1072
@@ -2801,51 +2583,6 @@ void init_ValueKeySC()
     atexit_f(destroy_ValueKeySC);
 }
 }   // namespace f4m_142a92970
-
-// @f4 0x142a929e0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a929f0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a929f0
-
-// @f4 0x142a92a60
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a92a70 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a69a54;
-extern float DAT_145a69a58;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a69a54 = fBS2HkScaleSC_f;
-	DAT_145a69a58 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a92a70
-
-// @f4 0x142a92a90
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a92aa0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69a44;
-extern float DAT_145a69a48;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a69a44 = fHk2BSScaleSC;
-	DAT_145a69a48 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a92aa0
 
 // @f4 0x142bd3d90
 // `dynamic atexit destructor for 'PipboyPlayerInfoData::ActionPointKeySC''

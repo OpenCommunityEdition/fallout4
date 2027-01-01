@@ -1,0 +1,58 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bsshader/bslightingshaderpropertyushortcontroller.h"
+#include "bsshader/shaders/bslightingshaderproperty.h"
+#include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+extern MEM_CONTEXT etMemContextS;
+
+namespace CreateNS_BSLightingShaderPropertyUShortController {
+
+NiObject *Create() {
+    return BSLightingShaderPropertyUShortController::CreateObject();
+}
+
+}  // namespace CreateNS_BSLightingShaderPropertyUShortController
+
+void BSLightingShaderPropertyUShortController::CopyMembers(BSLightingShaderPropertyUShortController *pkDest, NiCloningProcess &kCloning) {
+    NiFloatInterpController::CopyMembers(pkDest, kCloning);
+    pkDest->uiType = uiType;
+}
+
+void BSLightingShaderPropertyUShortController::LinkObject(NiStream &kStream) {
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    NiFloatInterpController::LinkObject(kStream);
+}
+
+bool BSLightingShaderPropertyUShortController::RegisterStreamables(NiStream &kStream) {
+    return NiFloatInterpController::RegisterStreamables(kStream);
+}
+
+bool BSLightingShaderPropertyUShortController::IsEqual(NiObject *pkObject) {
+    return NiFloatInterpController::IsEqual(pkObject);
+}
+
+BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController() : uiType(0) {}
+
+bool BSLightingShaderPropertyUShortController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
+    if (pkTarget) {
+        const NiRTTI *pRTTI = pkTarget->GetRTTI();
+        for (const NiRTTI *pRTTI2 = pRTTI; pRTTI2; pRTTI2 = pRTTI2->GetBaseRTTI()) {
+            if (pRTTI2 == &BSLightingShaderProperty::ms_RTTI)
+                return true;
+        }
+    }
+    return false;
+}
+
+void BSLightingShaderPropertyUShortController::Update(NiUpdateData &arUpdateData) {}
+
+void BSLightingShaderPropertyUShortController::InitSDM() {
+    uiUShortOffsetTableA[0] >>= 1;
+    uiUShortOffsetTableA[1] = 0x7FFFFFFF;
+}

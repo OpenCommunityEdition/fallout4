@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { class __declspec(dllexport) Range; }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) StyledText; } } }
+namespace Scaleform { class __declspec(dllexport) WStringBuffer; }
+namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) Allocator; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) Paragraph; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) ParagraphFormat; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) TextFormat; } } }
 
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_memory.h"
@@ -13,6 +16,7 @@ namespace Scaleform { namespace Render { namespace Text { class __declspec(dllex
 #include "scaleform/kernel/sf_range.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
+#include "scaleform/kernel/sf_wstring.h"
 #include "scaleform/render/text/text_core.h"
 #include "scaleform/render/text/text_fontmanager.h"
 #include "scaleform/render/text/text_styledtext.h"
@@ -24,6 +28,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template int Scaleform::Render::Text::FixpToPixels<int>(int);
 template unsigned __int64 Scaleform::Format<float>(Scaleform::MsgFormat::Sink const &, char const *, float const &);
 template unsigned __int64 Scaleform::Format<Scaleform::String>(Scaleform::MsgFormat::Sink const &, char const *, Scaleform::String const &);
 template unsigned __int64 Scaleform::Format<Scaleform::StringLH>(Scaleform::MsgFormat::Sink const &, char const *, Scaleform::StringLH const &);
@@ -66,13 +71,19 @@ template Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextF
 template Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::Iterator(Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator const &);
 template Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::Iterator();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayData<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayDataBase<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template Scaleform::ArrayLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::Ptr<Scaleform::Render::Text::Allocator>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::Text::ParagraphFormat>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::Text::StyledText>::~Ptr();
 template Scaleform::Ptr<Scaleform::Render::Text::TextFormat>::~Ptr();
 template Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>::~RangeData();
+template Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::~RangeDataArray();
 template Scaleform::RefCountBaseNTS<Scaleform::Render::Text::StyledText, 74>::~RefCountBaseNTS();
 template void Scaleform::NewOverrideBase<74>::operator delete(void *);
 template Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc> const & Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc>::operator=(Scaleform::Ptr<Scaleform::Render::Text::HTMLImageTagDesc> const &);
@@ -125,6 +136,7 @@ template struct Emit<void (Scaleform::Render::Text::Paragraph::TextBuffer::*)(),
 template void Scaleform::ConstructorMov<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>>::Construct(void *, Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>> const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper>::Construct(void *);
+template void Scaleform::ConstructorMov<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper>::Construct(void *, Scaleform::Render::Text::StyledText::ParagraphPtrWrapper const &);
 template void Scaleform::ConstructorMov<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>>::ConstructArray(void *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>>::ConstructArray(void *, unsigned __int64, Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>> const *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper>::ConstructArray(void *, unsigned __int64);
@@ -150,18 +162,24 @@ template struct Emit<Scaleform::Render::Text::Paragraph * (Scaleform::Render::Te
 template struct Emit<const Scaleform::Render::Text::Paragraph * (Scaleform::Render::Text::StyledText::ParagraphPtrWrapper::*)() const, &Scaleform::Render::Text::StyledText::ParagraphPtrWrapper::GetPtr>;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
+template struct Emit<unsigned __int64 (Scaleform::Render::Text::Paragraph::TextBuffer::*)() const, &Scaleform::Render::Text::Paragraph::TextBuffer::GetSize>;
 template void Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::InsertAfter(Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>> const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>> const &);
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::Render::Text::StyledText::ParagraphPtrWrapper const &);
 template void Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::InsertBefore(Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>> const &);
 template bool Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>::IsDataEqual(Scaleform::Ptr<Scaleform::Render::Text::TextFormat> const &) const;
+template struct Emit<bool (Scaleform::Render::Text::Paragraph::CharactersIterator::*)() const, &Scaleform::Render::Text::Paragraph::CharactersIterator::IsFinished>;
 template bool Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::ConstIterator::IsFinished() const;
 template bool Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::ConstIterator::IsFinished() const;
+template struct Emit<bool (Scaleform::Render::Text::Paragraph::FormatRunIterator::*)() const, &Scaleform::Render::Text::Paragraph::FormatRunIterator::IsFinished>;
 template bool Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::Iterator::IsFinished() const;
 template bool Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::IsFinished() const;
 template bool Scaleform::ConstructorMov<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>>::IsMovable();
 template bool Scaleform::ConstructorMov<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper>::IsMovable();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::Iterator Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::Last();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::ConstIterator Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::Last() const;
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Render::Text::StyledText::ParagraphPtrWrapper const &);
+template void Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Render::Text::StyledText::ParagraphPtrWrapper const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::Iterator::Remove();
 template void Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::Remove();
 template void Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::RemoveAll();
@@ -173,6 +191,7 @@ template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text:
 template void Scaleform::ArrayData<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+template void Scaleform::ArrayDataBase<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>::SetData(Scaleform::Ptr<Scaleform::Render::Text::TextFormat> const &);
 template void Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::SetRange(__int64, unsigned __int64, Scaleform::Ptr<Scaleform::Render::Text::TextFormat> const &);
 template struct Emit<wchar_t * (Scaleform::Render::Text::Paragraph::TextBuffer::*)() const, &Scaleform::Render::Text::Paragraph::TextBuffer::ToWStr>;

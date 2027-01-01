@@ -3,9 +3,14 @@
 #include <vector>
 #include <xmemory0>
 #include <xutility>
+#include "bscore/bscoremath.h"
+#include "facegen/algs.hpp"
 #include "facegen/fanfgfile.hpp"
 #include "facegen/matrixvt.hpp"
 
+template unsigned char * std::_Allocate<unsigned char>(unsigned __int64, unsigned char *);
+template short * std::_Allocate<short>(unsigned __int64, short *);
+template FanFgResidualS * std::_Allocate<FanFgResidualS>(unsigned __int64, FanFgResidualS *);
 template void std::_Destroy_range<std::_Wrap_alloc<std::allocator<short>>>(short *, short *, std::_Wrap_alloc<std::allocator<short>> &);
 template void std::_Destroy_range<std::_Wrap_alloc<std::allocator<short>>>(short *, short *, std::_Wrap_alloc<std::allocator<short>> &, std::_Scalar_ptr_iterator_tag);
 template short * std::_Fill_n<short *, unsigned __int64, short>(short *, unsigned __int64, short const &);
@@ -89,22 +94,25 @@ template unsigned __int64 std::vector<FanFgResidualS, std::allocator<FanFgResidu
 template void std::vector<unsigned char, std::allocator<unsigned char>>::_Xlen() const;
 template void std::vector<short, std::allocator<short>>::_Xlen() const;
 template void std::vector<FanFgResidualS, std::allocator<FanFgResidualS>>::_Xlen() const;
+template unsigned char * std::_Wrap_alloc<std::allocator<unsigned char>>::allocate(unsigned __int64);
+template short * std::_Wrap_alloc<std::allocator<short>>::allocate(unsigned __int64);
+template FanFgResidualS * std::_Wrap_alloc<std::allocator<FanFgResidualS>>::allocate(unsigned __int64);
+template unsigned char * std::allocator<unsigned char>::allocate(unsigned __int64);
+template short * std::allocator<short>::allocate(unsigned __int64);
+template FanFgResidualS * std::allocator<FanFgResidualS>::allocate(unsigned __int64);
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<unsigned char>>> std::vector<unsigned char, std::allocator<unsigned char>>::begin();
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<short>>> std::vector<short, std::allocator<short>>::begin();
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<FanFgResidualS>>> std::vector<FanFgResidualS, std::allocator<FanFgResidualS>>::begin();
 template unsigned __int64 std::vector<unsigned char, std::allocator<unsigned char>>::capacity() const;
 template unsigned __int64 std::vector<short, std::allocator<short>>::capacity() const;
 template unsigned __int64 std::vector<FanFgResidualS, std::allocator<FanFgResidualS>>::capacity() const;
-template void std::vector<unsigned char, std::allocator<unsigned char>>::clear();
-template void std::vector<short, std::allocator<short>>::clear();
-template void std::vector<FanFgResidualS, std::allocator<FanFgResidualS>>::clear();
 template void std::_Wrap_alloc<std::allocator<FanFgResidualS>>::construct(FanFgResidualS *);
 template void std::allocator<FanFgResidualS>::construct(FanFgResidualS *);
+template void std::_Wrap_alloc<std::allocator<short>>::deallocate(short *, unsigned __int64);
+template void std::allocator<short>::deallocate(short *, unsigned __int64);
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<unsigned char>>> std::vector<unsigned char, std::allocator<unsigned char>>::end();
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<short>>> std::vector<short, std::allocator<short>>::end();
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<FanFgResidualS>>> std::vector<FanFgResidualS, std::allocator<FanFgResidualS>>::end();
-template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<unsigned char>>> std::vector<unsigned char, std::allocator<unsigned char>>::erase(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<unsigned char>>>, std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<unsigned char>>>);
-template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<short>>> std::vector<short, std::allocator<short>>::erase(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<short>>>, std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<short>>>);
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<FanFgResidualS>>> std::vector<FanFgResidualS, std::allocator<FanFgResidualS>>::erase(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<FanFgResidualS>>>, std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<FanFgResidualS>>>);
 template unsigned __int64 std::_Wrap_alloc<std::allocator<unsigned char>>::max_size() const;
 template unsigned __int64 std::_Wrap_alloc<std::allocator<short>>::max_size() const;

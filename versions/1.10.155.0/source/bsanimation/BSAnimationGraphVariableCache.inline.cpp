@@ -1,9 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSAnimationGraphVariableCache.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bsanimationgraphvariablecache.h"
 #include "bsanimation/bsanimationgraphvariablecache.local.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 
 template unsigned int Find<AnimVariableCacheInfo, bool (AnimVariableCacheInfo const &, char const *), BSTArrayHeapAllocator, char const *>(BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> const &, char const *const &, unsigned int, bool (&)(AnimVariableCacheInfo const &, char const *));

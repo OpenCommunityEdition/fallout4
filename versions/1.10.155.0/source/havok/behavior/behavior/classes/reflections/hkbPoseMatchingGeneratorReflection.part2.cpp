@@ -3,17 +3,6 @@
 #include "havok_base.h"
 #include <stdint.h>
 
-// @f4 0x1418d1490
-// hkbPoseMatchingGenerator::staticClass   hkbposematchinggeneratorreflection.cpp:280
-namespace f4m_1418d14a0 {
-extern unsigned char hkbPoseMatchingGeneratorClass_f[];
-
-void* hkbPoseMatchingGenerator_staticClass()
-{
-    return hkbPoseMatchingGeneratorClass_f;
-}
-}   // namespace f4m_1418d14a0
-
 // @f4 0x1418d14a0
 // finishLoadedObjecthkbPoseMatchingGenerator   hkbposematchinggeneratorreflection.cpp:287
 namespace f4m_1418d14b0 {

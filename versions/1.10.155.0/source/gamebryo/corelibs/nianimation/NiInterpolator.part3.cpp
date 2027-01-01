@@ -3,30 +3,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141c2bcb0
-// NiInterpolator::CopyMembers   niinterpolator.cpp:234
-namespace f4m_141c2bcc0 {
-void NiObject_CopyMembers();
-
-void NiInterpolator_CopyMembers(void)
-{
-    NiObject_CopyMembers();
-    return;
-}
-}   // namespace f4m_141c2bcc0
-
-// @f4 0x141c2bd10
-// NiInterpolator::~NiInterpolator   niinterpolator.cpp:45
-namespace f4m_141c2bd20 {
-struct Obj {
-    void* m_vt;
-};
-extern "C" char DAT_142c4cc38;
-extern "C" long NiRefObject_ms_uiObjects;
-extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void NiInterpolator_dtor(Obj* self) { self->m_vt = &DAT_142c4cc38; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
-}   // namespace f4m_141c2bd20
-
 // @f4 0x141c2be70
 // NiInterpolator::GetSequenceInterpolator   niinterpolator.cpp:183
 namespace f4m_141c2be80 {
@@ -143,73 +119,6 @@ NiInterpolator* NiInterpolator::NiInterpolator_GetSequenceInterpolator(float sta
     return clone;
 }
 }   // namespace f4m_141c2be80
-
-// @f4 0x141c2bed0
-// NiInterpolator::NiInterpolator   niinterpolator.cpp:41
-namespace f4m_141c2bee0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned int uiValue;
-};
-extern void* DAT_142e1f318[];
-void NiObject_ctor(Object* apThis);
-
-Object* NiInterpolator_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e1f318;
-	apThis->uiValue = 0xff7fffff;
-	return apThis;
-}
-}   // namespace f4m_141c2bee0
-
-// @f4 0x141c2bf00
-// NiInterpolator::`scalar deleting destructor'
-namespace f4m_141c2bf10 {
-// NiInterpolator_scalar_deleting_destructor: NiInterpolator, virtual function slot 0 (deleting destructor): the
-// NiRefObject teardown (drops the global object count), then returns the object to the
-// small-block pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
-extern InstancePool DAT_1438cc980;
-extern PoolState DAT_1438cce00;
-extern long NiRefObject_ms_uiObjects;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() {}
-
-    NiRefObject* NiInterpolator_scalar_deleting_destructor(unsigned int a_flags);
-};
-
-NiRefObject* NiRefObject::NiInterpolator_scalar_deleting_destructor(unsigned int a_flags)
-{
-    this->NiRefObject::~NiRefObject();
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    if (a_flags & 1) {
-        if (DAT_1438cce00.state != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_141c2bf10
 
 // @f4 0x142af10a0
 // `dynamic initializer for 'NiInterpolator::INVALID_QUATERNION''   niinterpolator.cpp:29

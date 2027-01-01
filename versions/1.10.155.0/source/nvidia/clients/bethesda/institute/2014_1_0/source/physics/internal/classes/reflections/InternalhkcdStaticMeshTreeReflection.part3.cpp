@@ -6,47 +6,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141e10600
-// hkMath::quadReciprocal   hkssemathfuncs.inl:74
-namespace f4m_141e10610 {
-// One Newton-Raphson step refining an approximate reciprocal of four floats.
-__m128 hkMath_quadReciprocal(const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace f4m_141e10610
-
-// @f4 0x141e10620
-// hkMath::quadReciprocalSquareRoot   hkssemathfuncs.inl:104
-namespace f4m_141e10630 {
-extern __m128 hkMath_hkSse_floatThree;
-extern __m128 hkMath_hkSse_floatHalf;
-
-__m128 hkMath_quadReciprocalSquareRoot(const __m128& r)
-{
-    __m128 e = _mm_rsqrt_ps(r);
-    __m128 he = _mm_mul_ps(r, e);
-    he = _mm_mul_ps(he, e);
-    __m128 ree = _mm_sub_ps(hkMath_hkSse_floatThree, he);
-    __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
-    return _mm_mul_ps(ree, scaledE);
-}
-}   // namespace f4m_141e10630
-
-// @f4 0x141e10650
-// hkMath::quadFabs   hkssemathfuncs.inl:691
-namespace f4m_141e10660 {
-// src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
-
-__m128 hkMath_quadFabs(const __m128& v)
-{
-    const __m128i shifted = _mm_slli_epi32(_mm_castps_si128(v), 1);
-    return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
-}
-}   // namespace f4m_141e10660
-
 // @f4 0x141e10670
 // `anonymous namespace'::notImplementedClosestPoints   hknpcollisionquerydispatcher.inl:151
 namespace f4m_141e10680 {

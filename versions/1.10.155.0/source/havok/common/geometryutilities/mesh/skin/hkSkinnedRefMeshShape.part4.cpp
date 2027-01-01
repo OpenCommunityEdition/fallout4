@@ -114,36 +114,6 @@ Object* hkSkinnedRefMeshShape_ctor_3(Object* apThis)
 }
 }   // namespace f4m_141f63510
 
-// @f4 0x141f638d0
-// hkSkinnedRefMeshShape::getNumSections   hkskinnedrefmeshshape.cpp:121
-namespace f4m_141f638e0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int hkSkinnedRefMeshShape_getNumSections();
-};
-
-int BGSActionData::hkSkinnedRefMeshShape_getNumSections() {
-    return 0;
-}
-}   // namespace f4m_141f638e0
-
-// @f4 0x141f638e0
-// hkSkinnedRefMeshShape::lockSection   hkskinnedrefmeshshape.cpp:130
-namespace f4m_141f638f0 {
-// Empty stub: returns immediately without touching any state.
-void hkSkinnedRefMeshShape_lockSection() {
-}
-}   // namespace f4m_141f638f0
-
-// @f4 0x141f638f0
-// hkSkinnedRefMeshShape::unlockSection   hkskinnedrefmeshshape.cpp:140
-namespace f4m_141f63900 {
-// Empty stub: returns immediately without touching any state.
-void hkSkinnedRefMeshShape_unlockSection() {
-}
-}   // namespace f4m_141f63900
-
 // @f4 0x141f63900
 // hkSkinnedRefMeshShape::getName   hkskinnedrefmeshshape.cpp:149
 namespace f4m_141f63910 {
@@ -174,36 +144,6 @@ uintptr_t hkSkinnedRefMeshShape::hkSkinnedRefMeshShape_getName() const
     return (uintptr_t)Name.GetText();
 }
 }   // namespace f4m_141f63910
-
-// @f4 0x141f63910
-// hkSkinnedRefMeshShape::setName   hkskinnedrefmeshshape.cpp:157
-namespace f4m_141f63920 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x38];
-    unsigned char m38; // +0x38
-};
-
-void hkStringPtr_op_assign(void*);
-
-void hkSkinnedRefMeshShape_setName(Object* apArg1)
-{
-    hkStringPtr_op_assign(&apArg1->m38);
-}
-}   // namespace f4m_141f63920
-
-// @f4 0x141f63920
-// hkSkinnedRefMeshShape::getClassType   hkskinnedrefmeshshape.cpp:165
-namespace f4m_141f63930 {
-extern unsigned char hkSkinnedRefMeshShapeClass[];
-
-void* hkSkinnedRefMeshShape_getClassType()
-{
-    return hkSkinnedRefMeshShapeClass;
-}
-}   // namespace f4m_141f63930
 
 // @f4 0x141f63b10
 // hkSkinnedRefMeshShape::`scalar deleting destructor'

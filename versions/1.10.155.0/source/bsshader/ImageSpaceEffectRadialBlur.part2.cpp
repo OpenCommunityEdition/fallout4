@@ -5,36 +5,6 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-// @f4 0x142899db0
-// ImageSpaceEffectRadialBlur::ImageSpaceEffectRadialBlur   imagespaceeffectradialblur.cpp:32
-namespace f4m_142899dc0 {
-struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x38];
-	Member40_Object k40;
-};
-
-extern void* DAT_14309a5e8[];
-void ImageSpaceEffect_ctor();
-void NiTArray_SetSize(void*, unsigned int);
-
-Object* ImageSpaceEffectRadialBlur_ctor(Object* apThis)
-{
-	ImageSpaceEffect_ctor();
-	apThis->pVtable = DAT_14309a5e8;
-	NiTArray_SetSize(&apThis->k40, 2);
-	return apThis;
-}
-}   // namespace f4m_142899dc0
-
 // @f4 0x142899df0
 // ImageSpaceEffectRadialBlur::~ImageSpaceEffectRadialBlur   imagespaceeffectradialblur.cpp:40
 namespace f4m_142899e00 {
@@ -136,33 +106,3 @@ bool ImageSpaceEffectRadialBlur_UpdateParams(ImageSpaceEffectRadialBlurView* eff
     return true;
 }
 }   // namespace f4m_142899ff0
-
-// @f4 0x14289a410
-// ImageSpaceEffectRadialBlur::`scalar deleting destructor'
-namespace f4m_14289a420 {
-struct ImageSpaceEffectRadialBlur
-{
-    ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur_scalar_deleting_destructor(uint32_t flags);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void ImageSpaceEffectRadialBlur_dtor(ImageSpaceEffectRadialBlur* effect);
-
-ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::ImageSpaceEffectRadialBlur_scalar_deleting_destructor(uint32_t flags)
-{
-    ImageSpaceEffectRadialBlur_dtor(this);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_14289a420

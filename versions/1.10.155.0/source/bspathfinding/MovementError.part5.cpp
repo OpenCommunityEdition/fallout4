@@ -7,46 +7,6 @@
 #include <float.h>
 #include <stdint.h>
 
-// @f4 0x14256a6b0
-// MovementErrorTracker::MovementErrorTracker   movementerror.cpp:37
-namespace f4m_14256a6c0 {
-struct Member10
-{
-	char data[0x8];
-};
-
-#pragma pack(push, 1)
-struct Object
-{
-	char pad00[0x10];
-	Member10 k10;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned __int64 u2c;
-	unsigned char u34;
-};
-#pragma pack(pop)
-void BSTArrayHeapAllocator_ctor(Object* apThis);
-void BSTArrayBase_ctor(void* apThis);
-
-Object* MovementErrorTracker_ctor(Object* apThis)
-{
-	BSTArrayHeapAllocator_ctor(apThis);
-	BSTArrayBase_ctor(&apThis->k10);
-	apThis->u18 = 0x40000000;
-	apThis->u1c = 0x7f7fffff;
-	apThis->u20 = 0x7f7fffff;
-	apThis->u24 = 0x7f7fffff;
-	apThis->u28 = 0x7f7fffff;
-	apThis->u2c = 0x7f7fffff;
-	apThis->u34 = 0;
-	return apThis;
-}
-}   // namespace f4m_14256a6c0
-
 // @f4 0x14256a710
 // MovementErrorTracker::~MovementErrorTracker   movementerror.cpp:43
 namespace f4m_14256a720 {
@@ -210,21 +170,6 @@ void MovementErrorTracker_Read(int64_t *a1,int64_t *a2)
   return;
 }
 }   // namespace f4m_14256abb0
-
-// @f4 0x14256ae20
-// MovementErrorTracker::IncrementCurrentIndex   movementerror.cpp:151
-namespace f4m_14256ae30 {
-// Advances the 16-bit counter at +0x32; when it reaches the limit at +0x30 it wraps to 0 and sets the flag at +0x34.
-void MovementErrorTracker_IncrementCurrentIndex(char* object)
-{
-    uint16_t& counter = *reinterpret_cast<uint16_t*>(object + 0x32);
-    ++counter;
-    if (counter >= *reinterpret_cast<uint16_t*>(object + 0x30)) {
-        object[0x34] = 1;
-        counter = 0;
-    }
-}
-}   // namespace f4m_14256ae30
 
 // @f4 0x14256ae40
 // MovementErrorTracker::WriteFrameBuffer   movementerror.cpp:197
@@ -413,37 +358,3 @@ uint32_t BSTArray_Add(Item34Array* array, const Item34& item)
     return index;
 }
 }   // namespace f4m_14256b6b0
-
-// @f4 0x14256b830
-// BSTArray<MovementErrorFrame,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_14256b840 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
-extern const NiPoint3 NiPoint3_INFINITY_POINT3;
-
-struct MovementErrorFrame {
-    NiPoint3 PredictedLocation, ActualLocation, PredictedDisplacement, ActualDisplacement;
-    float fFrameDelta;
-
-    MovementErrorFrame()
-        : PredictedLocation(NiPoint3_INFINITY_POINT3), ActualLocation(NiPoint3_INFINITY_POINT3),
-          PredictedDisplacement(NiPoint3_INFINITY_POINT3), ActualDisplacement(NiPoint3_INFINITY_POINT3), fFrameDelta(FLT_MAX) {}
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
-
-template<>
-// src: PC_PDB_2019 0x14256b840
-void BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    MovementErrorFrame* next = static_cast<MovementErrorFrame*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) MovementErrorFrame;
-}
-}   // namespace f4m_14256b840

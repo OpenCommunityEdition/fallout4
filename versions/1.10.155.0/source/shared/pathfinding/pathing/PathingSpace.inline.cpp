@@ -3,9 +3,13 @@
 class __declspec(dllexport) BSPathingSpace;
 
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathingspace.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/pathfinding/pathing/pathingspace.h"
 
 template BSTSmartPointer<PathingSpace, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingSpace *);

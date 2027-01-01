@@ -681,20 +681,6 @@ void hkpHingeLimitsData::setInWorldSpace(const hkTransformf& bodyATransform, con
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192cfa0
-// hkpHingeLimitsData::getType   hkphingelimitsdata.cpp:109
-namespace f4m_14192cfb0 {
-struct Obj_14192cfb0
-{
-    int hkpHingeLimitsData_getType();
-};
-
-int Obj_14192cfb0::hkpHingeLimitsData_getType()
-{
-    return 0x12;
-}
-}   // namespace f4m_14192cfb0
-
 // @f4 0x14192cfb0
 // hkpHingeLimitsData::isValid   hkphingelimitsdata.cpp:99
 namespace f4m_14192cfc0 {
@@ -730,44 +716,6 @@ void* hkpHingeLimitsData_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_14192cfc0
-
-// @f4 0x14192d020
-// hkpHingeLimitsData::getConstraintInfo   hkphingelimitsdata.cpp:85
-namespace f4m_14192d030 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
-
-void hkpHingeLimitsData_getConstraintInfo(Object* apArg1, void* apArg2)
-{
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x90, apArg2);
-}
-}   // namespace f4m_14192d030
-
-// @f4 0x14192d040
-// hkpHingeLimitsData::getRuntimeInfo   hkphingelimitsdata.cpp:90
-namespace f4m_14192d050 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-void hkpHingeLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
-{
-    apArg3->m4 = 3;
-    apArg3->m0 = 0x1c;
-}
-}   // namespace f4m_14192d050
 
 // @f4 0x14192d050
 // hkpHingeLimitsData::Atoms::Atoms   hkphingelimitsdata.h:55

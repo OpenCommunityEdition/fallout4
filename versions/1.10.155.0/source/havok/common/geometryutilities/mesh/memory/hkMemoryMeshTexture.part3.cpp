@@ -2,14 +2,6 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f5d3e0
-// hkMemoryMeshTexture::Sampler::sample   hkmemorymeshtexture.cpp:114
-namespace f4m_141f5d3f0 {
-// Empty stub: returns immediately without touching any state.
-void hkMemoryMeshTexture_Sampler_sample() {
-}
-}   // namespace f4m_141f5d3f0
-
 // @f4 0x141f5d3f0
 // hkMemoryMeshTexture::Sampler::getImage   hkmemorymeshtexture.cpp:123
 namespace f4m_141f5d400 {
@@ -69,22 +61,6 @@ hkImage* hkMemoryMeshTexture::Sampler::getImage(int mipLevel) const
     return hkImageDecoderUtil::loadFromFile(m_imgFilename.c_str());
 }
 }   // namespace f4m_141f5d400
-
-// @f4 0x141f5d410
-// hkMemoryMeshTexture::Sampler::Sampler   hkmemorymeshtexture.cpp:108
-namespace f4m_141f5d420 {
-extern uint8_t DAT_142ea3ce8[];
-extern void hkStringPtr_ctor(uint64_t, uint64_t);
-extern void hkMeshTexture_Sampler_ctor(void);
-
-uint64_t * hkMemoryMeshTexture_Sampler_ctor(uint64_t *argument1,uint64_t argument2)
-{
-  hkMeshTexture_Sampler_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142ea3ce8);
-  hkStringPtr_ctor((uint64_t)(argument1 + 2), (uint64_t)(argument2));
-  return argument1;
-}
-}   // namespace f4m_141f5d420
 
 // @f4 0x141f5d4a0
 // hkMemoryMeshTexture::getData   hkmemorymeshtexture.cpp:25
@@ -200,58 +176,6 @@ uint64_t hkMemoryMeshTexture_getFilename(UnkObject_141f5d580* obj)
 }
 }   // namespace f4m_141f5d580
 
-// @f4 0x141f5d580
-// hkMemoryMeshTexture::setFilename   hkmemorymeshtexture.cpp:58
-namespace f4m_141f5d590 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void hkStringPtr_op_assign(void*);
-
-void hkMemoryMeshTexture_setFilename(Object* apArg1)
-{
-    hkStringPtr_op_assign(&apArg1->m10);
-}
-}   // namespace f4m_141f5d590
-
-// @f4 0x141f5d590
-// hkMemoryMeshTexture::getHasMipMaps   hkmemorymeshtexture.cpp:63
-namespace f4m_141f5d5a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x29];
-    unsigned char m29; // +0x29
-};
-
-
-bool hkMemoryMeshTexture_getHasMipMaps(Object* apArg1)
-{
-    return (apArg1->m29 != 0);
-}
-}   // namespace f4m_141f5d5a0
-
-// @f4 0x141f5d5a0
-// hkMemoryMeshTexture::setHasMipMaps   hkmemorymeshtexture.cpp:68
-namespace f4m_141f5d5b0 {
-struct Obj_141f5d5b0
-{
-    char pad[41];
-    char f;
-};
-
-void hkMemoryMeshTexture_setHasMipMaps(Obj_141f5d5b0* p, char v)
-{
-    p->f = v;
-}
-}   // namespace f4m_141f5d5b0
-
 // @f4 0x141f5d5b0
 // hkMemoryMeshTexture::getFilterMode   hkmemorymeshtexture.cpp:73
 namespace f4m_141f5d5c0 {
@@ -308,36 +232,6 @@ void hkMemoryMeshTexture_setUsageHint(Obj_141f5d5f0* p, char v)
     p->f = v;
 }
 }   // namespace f4m_141f5d5f0
-
-// @f4 0x141f5d5f0
-// hkMemoryMeshTexture::getTextureCoordChannel   hkmemorymeshtexture.cpp:93
-namespace f4m_141f5d600 {
-// src: PC_PDB_2019 0x141f5d600
-class hkMemoryMeshTexture {
-public:
-    virtual int getTextureCoordChannel() const;
-};
-
-int hkMemoryMeshTexture::getTextureCoordChannel() const
-{
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x2c);
-}
-}   // namespace f4m_141f5d600
-
-// @f4 0x141f5d600
-// hkMemoryMeshTexture::setTextureCoordChannel   hkmemorymeshtexture.cpp:98
-namespace f4m_141f5d610 {
-// src: PC_PDB_2019 0x141f5d610
-class hkMemoryMeshTexture {
-public:
-    virtual void setTextureCoordChannel(int);
-};
-
-void hkMemoryMeshTexture::setTextureCoordChannel(int value)
-{
-    *reinterpret_cast<int*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x2c) = value;
-}
-}   // namespace f4m_141f5d610
 
 // @f4 0x141f5d610
 // hkMemoryMeshTexture::createSampler   hkmemorymeshtexture.cpp:132
@@ -492,40 +386,6 @@ bool hkMemoryMeshTexture::equals(const hkMeshTexture* other) const
 }
 }   // namespace f4m_141f5d670
 
-// @f4 0x141f5d760
-// hkMemoryMeshTexture::getClassType   hkmemorymeshtexture.cpp:166
-namespace f4m_141f5d770 {
-extern unsigned char hkMemoryMeshTextureClass_f[];
-
-void* hkMemoryMeshTexture_getClassType()
-{
-    return hkMemoryMeshTextureClass_f;
-}
-}   // namespace f4m_141f5d770
-
-// @f4 0x141f5d7f0
-// hkMemoryMeshTexture::Sampler::~Sampler
-namespace f4m_141f5d800 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
-};
-
-extern unsigned char DAT_142c4a7c0[];
-void hkStringPtr_dtor(void*);
-
-void* hkMemoryMeshTexture_Sampler_dtor(Object* apArg1)
-{
-    hkStringPtr_dtor(&apArg1->m10);
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_141f5d800
-
 // @f4 0x141f5d830
 // hkMemoryMeshTexture::Sampler::operator new   hkmemorymeshtexture.h:27
 namespace f4m_141f5d840 {
@@ -556,111 +416,3 @@ void hkMemoryMeshTexture_Sampler_op_new(unsigned long long value)
     data->handler->Handle(static_cast<uint32_t>(value));
 }
 }   // namespace f4m_141f5d840
-
-// @f4 0x141f5d860
-// hkMemoryMeshTexture::Sampler::operator delete   hkmemorymeshtexture.h:27
-namespace f4m_141f5d870 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkMemoryMeshTexture_Sampler_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141f5d870
-
-// @f4 0x141f5d940
-// hkMemoryMeshTexture::Sampler::`scalar deleting destructor'
-namespace f4m_141f5d950 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-// TLS slot holding the calling thread's hkMemoryRouter.
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-// hkBaseObject vtable.
-extern const void* DAT_142c4a7c0[];
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-// The router's heap allocator pointer sits at +0x58.
-inline hkMemoryAllocator& GetThreadHeap()
-{
-    void* router = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return **reinterpret_cast<hkMemoryAllocator**>(static_cast<uint8_t*>(router) + 0x58);
-}
-
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
-
-class hkMemoryMeshTexture
-{
-public:
-    struct Sampler
-    {
-        const void* const* vtable;
-        uint16_t m_referenceCount;
-        uint16_t m_memSize;
-        hkStringPtr m_imgFilename;
-
-        static void Free(void* p, size_t nbytes)
-        {
-            Sampler* object = static_cast<Sampler*>(p);
-            if (object->m_memSize != 0xffff)
-            {
-                nbytes = object->m_memSize;
-            }
-            GetThreadHeap().blockFree(p, static_cast<int>(nbytes));
-        }
-
-        void* hkMemoryMeshTexture_Sampler_scalar_deleting_destructor(unsigned int flags);
-    };
-};
-
-void* hkMemoryMeshTexture::Sampler::hkMemoryMeshTexture_Sampler_scalar_deleting_destructor(unsigned int flags)
-{
-    m_imgFilename.~hkStringPtr();
-    vtable = DAT_142c4a7c0;
-    if (flags & 1)
-    {
-        Free(this, sizeof(Sampler));
-    }
-    return this;
-}
-}   // namespace f4m_141f5d950

@@ -1,18 +1,9 @@
 {
 "2": {
 "??_7BSAwardsSystemUtility@f4m_14292d280@@6B@": "??_7BSAwardsSystemUtility@@6B@",
-"?BSAwardsSystemUtility_DoGetUltimateAwardEarned@f4m_14292d270@@YA_NPEBVBSAwardsSystemUtility@1@@Z": "?DoGetUltimateAwardEarned@BSAwardsSystemUtility@@EEBA_NXZ",
-"?BSAwardsSystemUtility_ctor@f4m_14292d200@@YAPEAUDispatchObject14292d200@1@PEAU21@@Z": "??0BSAwardsSystemUtility@@IEAA@XZ",
-"?BSAwardsSystemUtility_dtor@f4m_14292d1e0@@YAXPEAX@Z": "??1BSAwardsSystemUtility@@UEAA@XZ",
 "?BSAwardsSystemUtility_scalar_deleting_destructor@BSAwardsSystemUtility@f4m_14292d280@@QEAAPEAXI@Z": "??_EBSAwardsSystemUtility@@UEAAPEAXI@Z",
-"?DAT_1430a2158@f4m_14292d200@@3QBDB": "??_7BSAwardsSystemUtility@@6B@",
 "?DAT_1438cc980@f4m_14292d280@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14292d280@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DoClearAward@BSAwardsSystemUtility@f4m_14292d230@@UEAAXH@Z": "?DoClearAward@BSAwardsSystemUtility@@EEAAXH@Z",
-"?DoDestroy@BSAwardsSystemUtility@f4m_14292d240@@UEAAXXZ": "?DoDestroy@BSAwardsSystemUtility@@EEAAXXZ",
-"?DoInitialize@BSAwardsSystemUtility@f4m_14292d220@@UEAAXXZ": "?DoInitialize@BSAwardsSystemUtility@@EEAAXXZ",
-"?DoRegister@BSSteamAwardsSystemUtility@f4m_14292d250@@UEAAXXZ": "?DoRegister@BSAwardsSystemUtility@@EEAAXXZ",
-"?DoUnlockAward@BSAwardsSystemUtility@f4m_14292d260@@UEAAXH@Z": "?DoUnlockAward@BSAwardsSystemUtility@@EEAAXH@Z",
 "?MemoryManager_Deallocate@f4m_14292d280@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_14292d280@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "DAT_1430a2158": "??_7BSAwardsSystemUtility@@6B@"

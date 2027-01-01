@@ -2,15 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpMotion;
 
+#include <xmmintrin.h>
+#include "bsmain/bsnodevisitation.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkFlags<void, int>::andWith(int);
 template unsigned int hkFlags<void, int>::noneIsSet(int) const;
-
-#ifdef BETAVERSION
-__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#endif

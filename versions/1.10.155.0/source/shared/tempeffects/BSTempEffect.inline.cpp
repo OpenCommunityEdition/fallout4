@@ -3,5 +3,8 @@
 class __declspec(dllexport) BSTempEffect;
 
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tempeffects/bstempeffect.h"
 

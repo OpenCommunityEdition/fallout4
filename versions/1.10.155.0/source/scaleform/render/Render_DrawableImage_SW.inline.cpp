@@ -1,9 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_DrawableImage_SW.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ImageSwizzlerContext; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
+
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_color.h"
 #include "scaleform/render/render_drawableimage.h"
+#include "scaleform/render/render_image.h"
 #include "scaleform/render/render_types2d.h"
 
 template unsigned char Scaleform::Alg::Lerp<unsigned char, float>(unsigned char, unsigned char, float);
@@ -24,6 +30,7 @@ template Scaleform::Render::Point<long> & Scaleform::ArrayBase<Scaleform::ArrayD
 template void Scaleform::ConstructorMov<Scaleform::Render::Point<long>>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Point<long>>::Construct(void *, Scaleform::Render::Point<long> const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::Point<long>>::ConstructArray(void *, unsigned __int64);
+template bool Scaleform::Render::Rect<long>::Contains(Scaleform::Render::Point<long> const &) const;
 template void Scaleform::ConstructorMov<Scaleform::Render::Point<long>>::Destruct(Scaleform::Render::Point<long> *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Point<long>>::DestructArray(Scaleform::Render::Point<long> *, unsigned __int64);
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;

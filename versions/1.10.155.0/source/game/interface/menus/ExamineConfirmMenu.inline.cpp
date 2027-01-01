@@ -2,14 +2,23 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ThumbstickEvent;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/tmenufactory.h"
+#include "bsmenu/uimessage.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "game/interface/menus/examineconfirmmenu.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/tesobject.h"
 
@@ -24,6 +33,7 @@ template BSTScatterTable<TESBoundObject *, unsigned int, ::BSTScatterTableDefaul
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template TMenuFactory<ExamineConfirmMenu, g_pExamineConfirmMenuNameA>::TMenuFactory(void (*)());
 template BSTDefaultScatterTable<TESBoundObject *, unsigned int>::~BSTDefaultScatterTable();
 template BSTHashMap<TESBoundObject *, unsigned int, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<TESBoundObject *, unsigned int, BSTDefaultScatterTable<TESBoundObject *, unsigned int>>>::~BSTHashMapBase();
@@ -32,6 +42,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, unsigned in
 template BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template IMenu * TMenuFactory<ExamineConfirmMenu, g_pExamineConfirmMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTHashMapBase<BSTHashMapTraits<TESBoundObject *, unsigned int, BSTDefaultScatterTable<TESBoundObject *, unsigned int>>>::GetAt(TESBoundObject *const &, unsigned int &) const;

@@ -2,10 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CombatController;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
@@ -27,6 +36,7 @@ class __declspec(dllexport) CombatController;
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "shared/misc/enums.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/xgamesetting.h"
 
 template CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>::CombatBehaviorComposite(float const &);
@@ -123,6 +133,7 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBeh
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>::Enter();
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>, float>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection> *), SettingT<GameSettingCollection> *>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorWaitForCondition>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>::Exit();
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>>::Exit(CombatBehaviorThread *) const;

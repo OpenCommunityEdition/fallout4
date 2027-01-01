@@ -12,4 +12,5 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template struct Emit<NiPoint3 (NiMorphData::MorphTarget::*)(unsigned int) const, &NiMorphData::MorphTarget::GetTargetVert>;
 template struct Emit<NiPoint3 * (NiMorphData::MorphTarget::*)() const, &NiMorphData::MorphTarget::GetTargetVerts>;

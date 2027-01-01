@@ -10,7 +10,6 @@
 "?hkErrStream_dtor@f4m_14176a480@@YAXPEAX@Z": "??1hkErrStream@@UEAA@XZ",
 "?hkError_messageError@f4m_14176a480@@YAHIPEAXPEBDH@Z": "?messageError@hkError@@SAHHPEBD0H@Z",
 "?hkOstream_op_shift_left@f4m_14176a480@@YAXPEAXPEBD@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
-"?hknpCollisionDispatcher_createCollisionCache@f4m_14176a5c0@@YAX_JHH_K111@Z": "?createCollisionCache@hknpCollisionDispatcher@@QEBAXW4Enum@hknpCollisionDispatchType@@0AEBVhknpWorld@@AEBVhknpBody@@2PEAVhknpCollisionCacheWriter@@@Z",
 "?hknpCollisionDispatcher_ctor@f4m_14176a090@@YAPEAUObject@1@PEAU21@@Z": "??0hknpCollisionDispatcher@@QEAA@XZ",
 "?hknpCompositeCompositeCollisionCache_construct@f4m_14176a090@@YAXXZ": "?construct@hknpCompositeCompositeCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z",
 "?hknpConvexCompositeCollisionCache_construct@f4m_14176a090@@YAXXZ": "?construct@hknpConvexCompositeCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z",

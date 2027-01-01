@@ -17,8 +17,10 @@ class __declspec(dllexport) hkbGeneratorOutput;
 class __declspec(dllexport) hkbPhysicsUtils;
 #endif
 
+#include <xmmintrin.h>
 #include "havok/behavior/behavior/event/hkbeventqueue.h"
 #include "havok/behavior/behavior/world/hkbworldlistener.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
@@ -26,7 +28,9 @@ class __declspec(dllexport) hkbPhysicsUtils;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/base/types/properties/hksimpleproperty.h"
 #include "havok/source/animation/animation/rig/hkaboneattachment.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
@@ -44,7 +48,6 @@ class __declspec(dllexport) hkbPhysicsUtils;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"
 #ifdef BETAVERSION
-#include <xmmintrin.h>
 #include "havok/source/behavior/behavior/character/hkbmirroredskeletoninfo.h"
 #include "havok/source/behavior/behavior/driver/handik/hkbhandikdriverinfo.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
@@ -53,6 +56,8 @@ class __declspec(dllexport) hkbPhysicsUtils;
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #endif
 
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkArrayUtil::constructWithCopy<hkaBoneAttachment *>(hkaBoneAttachment **, int, hkaBoneAttachment *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbCharacter *>(hkbCharacter **, int, hkbCharacter *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkaBoneAttachment *>(hkaBoneAttachment **, int, hkTrait::TraitBool<1>);
@@ -137,8 +142,6 @@ template hkbCharacterControllerDriver * hkRefPtr<hkbCharacterControllerDriver>::
 template hkbDockingDriver * hkRefPtr<hkbDockingDriver>::val() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
-int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template hkRefPtr<hkbBehaviorGraph>::hkRefPtr(hkRefPtr<hkbBehaviorGraph> const &);
 template hkRefPtr<hkbHandIkDriver>::operator hkbHandIkDriver *() const;
 template hkRefPtr<hkbPhysicsInterface>::operator hkbPhysicsInterface *() const;

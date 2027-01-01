@@ -8,30 +8,6 @@
 #include <intrin.h>
 #include <type_traits>
 
-// @f4 0x1418f6ea0
-// hknpConstraintAtomSolverSetup::ConstraintStates::ConstraintStates   hknpconstraintatomsolversetup.cpp:520
-namespace f4m_1418f6eb0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
-    void* m10; // +0x10
-};
-
-
-Object* hknpConstraintAtomSolverSetup_ConstraintStates_ctor(Object* apArg1)
-{
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1418f6eb0
-
 // @f4 0x1418f6ec0
 // hknpConstraintAtomSolverSetup::ConstraintStates::clearAndDeallocate   hknpconstraintatomsolversetup.cpp:523
 namespace f4m_1418f6ed0 {

@@ -20,8 +20,6 @@
 "__ImageBase": "_sub_140000000"
 },
 "4": {
-"??0NiEulerRotKey@f4m_141c2c670@@QEAA@XZ": "??0NiEulerRotKey@@QEAA@XZ",
-"??0NiQuaternion@f4m_141c2c670@@QEAA@MMMM@Z": "??0NiQuaternion@@QEAA@MMMM@Z",
 "?CleanUp@NiEulerRotKey@f4m_141c2c840@@QEAAXXZ": "?CleanUp@NiEulerRotKey@@QEAAXXZ",
 "?DAT_1438cc980@f4m_141c2c720@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c2c720@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
@@ -29,8 +27,6 @@
 "?MemoryManager_Deallocate@f4m_141c2c720@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141c2c720@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiEulerRotKey_vector_deleting_destructor@f4m_141c2c720@@YAPEAXPEAXE@Z": "??_ENiEulerRotKey@@QEAAPEAXI@Z",
-"?NiQuaternion_ctor@f4m_141c2c6d0@@YAXPEAMMMMM@Z": "??0NiQuaternion@@QEAA@MMMM@Z",
-"?NiRotKey_ctor@f4m_141c2c6d0@@YAPEAUObject@1@PEAU21@@Z": "??0NiRotKey@@IEAA@XZ",
 "NiAnimationKey_ms_keysizes": "?ms_keysizes@NiAnimationKey@@1PAEA"
 }
 }

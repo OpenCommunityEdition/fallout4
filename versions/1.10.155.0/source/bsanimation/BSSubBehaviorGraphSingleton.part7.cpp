@@ -14,168 +14,6 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1417107f0
-// SharedBehaviorGraphData::SharedBehaviorGraphData   bssubbehaviorgraphsingleton.cpp:31
-namespace f4m_141710800 {
-extern const unsigned char DAT_14382e420;
-extern const unsigned char DAT_143827bd4;
-extern const unsigned char DAT_143827bd0;
-
-// BSTArrayBase::BSTArrayBase() (0x141b10d00); BSTArray.h does not declare it yet, so it is called by placeholder.
-void BSTArrayBase_ctor(BSTArrayBase* apArray);
-
-class BSFixedString;
-class hkbAnimationBindingWithTriggers;
-class hkbBehaviorGraph;
-class hkbStateMachine;
-class BShkbGlobalTransitionData;
-struct BSTSmartPointerHavokRefCount;
-
-template <class T, class RefManager = BSTSmartPointerHavokRefCount>
-struct BSTSmartPointer
-{
-    BSTSmartPointer() : pPtr(0) {}
-    T* pPtr;
-};
-
-template <class Key, class Value>
-struct BSTScatterTableDefaultKVStorage
-{
-    Key key;
-    Value value;
-};
-
-template <class Key, class Value, template <class, class> class Storage>
-struct BSTScatterTableEntry : Storage<Key, Value>
-{
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
-
-template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
-          unsigned int N>
-struct BSTScatterTableTraits
-{
-    typedef Key key_type;
-    typedef Value value_type;
-    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
-    typedef HashPolicy hash_policy_type;
-    typedef Allocator allocator_type;
-};
-
-template <class Traits>
-class BSTScatterTableKernel : public Traits, public Traits::hash_policy_type
-{
-public:
-    typedef typename Traits::entry_type entry_type;
-
-    BSTScatterTableKernel(const void* apTerminator)
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator((entry_type*)apTerminator) {}
-
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    entry_type* pTerminator;
-};
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::allocator_type
-{
-public:
-    BSTScatterTableBase(const void* apTerminator)
-        : BSTScatterTableKernel<Traits>(apTerminator), pTable(0) {}
-
-    typename Traits::entry_type* pTable;
-};
-
-template <class Key, class Value>
-struct BSTDefaultScatterTable
-    : public BSTScatterTableBase<BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage,
-          BSTScatterTableDefaultHashPolicy<Key>,
-          BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >, 8> >
-{
-    typedef BSTScatterTableBase<BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage,
-        BSTScatterTableDefaultHashPolicy<Key>,
-        BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >, 8> > base_type;
-    BSTDefaultScatterTable(const void* apTerminator) : base_type(apTerminator) {}
-};
-
-template <class Key, class Value, class Table>
-struct BSTHashMapTraits
-{
-    typedef Table table_type;
-};
-
-template <class Traits>
-class BSTHashMapBase : public Traits, public Traits::table_type
-{
-public:
-    BSTHashMapBase(const void* apTerminator) : Traits::table_type(apTerminator) {}
-};
-
-template <class Key, class Value, template <class, class> class Table = BSTDefaultScatterTable>
-class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key, Value> > >
-{
-public:
-    BSTHashMap(const void* apTerminator) : BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key, Value> > >(apTerminator) {}
-};
-
-// Capacity at +0 (top bit set while the elements use the local buffer), then the pointer or local buffer.
-template <unsigned N>
-struct BSTSmallArrayHeapAllocator
-{
-    BSTSmallArrayHeapAllocator() : uiCapacity(0x80000000u) {}
-    uint32_t uiCapacity;
-    union Data
-    {
-        void* pHeapBuffer;
-        char cLocalBuffer[N];   // real inline element storage of the small array
-    } kData;
-};
-
-template <class T, class Allocator>
-struct BSTArray : Allocator, BSTArrayBase
-{
-    BSTArray() { BSTArrayBase_ctor(this); }
-};
-
-template <class T, int N>
-struct BSTSmallArray : BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
-
-struct LoadedBehavior
-{
-    void* pUnknown00;   // meaning unknown
-};
-
-class SharedBehaviorGraphData
-{
-public:
-    SharedBehaviorGraphData();
-
-    BSTHashMap<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers> > AnimationBindingMap;
-    BSTHashMap<BSFixedString, int> mNameToEventID;
-    BSTHashMap<BSFixedString, int> mNameToVariableID;
-    BSTHashMap<BSFixedString, int> mNameToCharacterPropertyID;
-    hkbBehaviorGraph* pRootSubGraph;
-    BSTSmallArray<LoadedBehavior, 1> LoadedSubBehaviorA;
-    BSTHashMap<unsigned short, hkbStateMachine*> StateMachineTemplateMap;
-    BSTSmartPointer<BShkbGlobalTransitionData> spGlobalTransitionData;
-};
-
-// src: PC_PDB_2019 0x141710800
-SharedBehaviorGraphData::SharedBehaviorGraphData()
-    : AnimationBindingMap(&DAT_14382e420),
-      mNameToEventID(&DAT_143827bd4),
-      mNameToVariableID(&DAT_143827bd4),
-      mNameToCharacterPropertyID(&DAT_143827bd4),
-      pRootSubGraph(0),
-      StateMachineTemplateMap(&DAT_143827bd0)
-{
-}
-}   // namespace f4m_141710800
-
 // @f4 0x1417108a0
 // BSSubBehaviorGraphSingleton::BSSubBehaviorGraphSingleton   bssubbehaviorgraphsingleton.cpp:309
 namespace f4m_1417108b0 {
@@ -288,60 +126,6 @@ BSSubBehaviorGraphSingleton::BSSubBehaviorGraphSingleton() : SubBehaviorIDSetA(1
     }
 }
 }   // namespace f4m_1417108b0
-
-// @f4 0x141710990
-// BSSubBehaviorGraphSingleton::~BSSubBehaviorGraphSingleton   bssubbehaviorgraphsingleton.cpp:317
-namespace f4m_1417109a0 {
-class BSTArrayHeapAllocator_FUN_141b11250 : public BSTArrayHeapAllocator
-{
-public:
-    ~BSTArrayHeapAllocator_FUN_141b11250() throw();
-};
-
-struct BSTArrayBase_FUN_141b10fc0 : public BSTArrayBase
-{
-    ~BSTArrayBase_FUN_141b10fc0() throw();
-};
-
-template <class T>
-class BSTArray_1417109a0 : public BSTArrayHeapAllocator_FUN_141b11250, public BSTArrayBase_FUN_141b10fc0
-{
-public:
-    ~BSTArray_1417109a0() throw()
-    {
-        if (data)
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-
-class Member_FUN_141713670
-{
-public:
-    ~Member_FUN_141713670() throw();
-    char pad[0x28];
-};
-
-class Holder_1417109a0
-{
-public:
-    void BSSubBehaviorGraphSingleton_dtor();
-
-    char pad00[0x10];
-    Member_FUN_141713670 member;            // 0x10
-    BSTArray_1417109a0<void*> entries;      // 0x38
-};
-
-extern Holder_1417109a0* DAT_145b03590;
-
-void Holder_1417109a0::BSSubBehaviorGraphSingleton_dtor()
-{
-    this->Holder_1417109a0::~Holder_1417109a0();
-    DAT_145b03590 = 0;
-}
-}   // namespace f4m_1417109a0
 
 // @f4 0x1417109f0
 // BSSubBehaviorGraphSingleton::InitSDM   bssubbehaviorgraphsingleton.cpp:322
@@ -1500,34 +1284,6 @@ extern "C" Cls_141713390* BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTas
 }
 }   // namespace f4m_141713390
 
-// @f4 0x141713410
-// `anonymous namespace'::QueuedSubBehaviorHandles::QueuedSubBehaviorHandles   bssubbehaviorgraphsingleton.cpp:41
-namespace f4m_141713420 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x58];
-	void** pVtable60;
-	char pad68[0x18];
-	volatile unsigned char u80;
-	char pad81[0x5f];
-	volatile unsigned __int64 ue0;
-};
-extern void* DAT_142dc1e18[];
-void BShkbHkxDB_QueuedHandles_ctor(Object* apThis);
-extern void* DAT_142dc1ed0[];
-
-Object* QueuedSubBehaviorHandles_ctor(Object* apThis)
-{
-	BShkbHkxDB_QueuedHandles_ctor(apThis);
-	apThis->pVtable = DAT_142dc1e18;
-	apThis->pVtable60 = DAT_142dc1ed0;
-	apThis->ue0 = 0;
-	apThis->u80 = 0;
-	return apThis;
-}
-}   // namespace f4m_141713420
-
 // @f4 0x141713450
 // BSAutoQueuedResourceCollection<`anonymous namespace'::QueuedSubBehaviorHandles>::~BSAutoQueuedResourceCollection<`anonymous namespace'::QueuedSubBehaviorHandles>   bsqueuedresourcecollection.h:310
 namespace f4m_141713460 {
@@ -1808,37 +1564,6 @@ void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(Object* apArg1
     IOTask_dtor(apArg1);
 }
 }   // namespace f4m_141713c60
-
-// @f4 0x141713ce0
-// `anonymous namespace'::QueuedSubBehaviorHandles::~QueuedSubBehaviorHandles
-namespace f4m_141713cf0 {
-// A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    char unknown008[0x28];
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0xe0.  src: reasoned name
-struct Holder {
-    char unknown000[0xe0];
-    RefObject* object;
-
-    void QueuedSubBehaviorHandles_dtor();
-};
-
-void BShkbHkxDB_QueuedHandles_dtor(Holder* holder);
-
-// Drops the held reference, then finishes the teardown.
-void Holder::QueuedSubBehaviorHandles_dtor()
-{
-    if (RefObject* held = object) {
-        if (_InterlockedDecrement(&held->refCount) == 0)
-            delete held;
-    }
-    BShkbHkxDB_QueuedHandles_dtor(this);
-}
-}   // namespace f4m_141713cf0
 
 // @f4 0x141713de0
 // BSTSmartPointer<`anonymous namespace'::QueuedSubBehaviorHandles,BSTSmartPointerGamebryoRefCount>::operator=   bstsmartpointer.h:175
@@ -2166,51 +1891,6 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonDataAddToDeferredDelet
 }
 }   // namespace f4m_141714ea0
 
-// @f4 0x141714ef0
-// `anonymous namespace'::QueuedSubBehaviorHandles::`scalar deleting destructor'
-namespace f4m_141714f00 {
-// The refcounted member object with a virtual destructor.
-struct Member
-{
-    virtual ~Member();
-    unsigned char pad08[0x28];
-    volatile long refCount;   // 0x30
-};
-
-// The owning object.
-struct Self
-{
-    unsigned char pad[0xe0];
-    Member* member;           // 0xe0
-};
-
-extern "C" MemoryManager DAT_1438cc980;
-extern "C" int32_t DAT_1438cce00;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-extern "C" void BShkbHkxDB_QueuedHandles_dtor(void* self);
-
-// Destroys the object and, when deleting is set, frees its storage.
-extern "C" void* QueuedSubBehaviorHandles_scalar_deleting_destructor(Self* self, uint32_t deleting)
-{
-    Member* member = self->member;
-    if (member != 0)
-    {
-        if (_InterlockedDecrement(&member->refCount) == 0)
-            delete member;
-    }
-
-    BShkbHkxDB_QueuedHandles_dtor(self);
-
-    if ((deleting & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        DAT_1438cc980.Deallocate(self, false);
-    }
-    return self;
-}
-}   // namespace f4m_141714f00
-
 // @f4 0x141715050
 // CleanupQueue<`anonymous namespace'::BSSubBehaviorGraphSingletonDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
 namespace f4m_141715060 {
@@ -2228,41 +1908,6 @@ void CleanupQueue_Add(char* object, void* argument)
     etMemContextS = previous;
 }
 }   // namespace f4m_141715060
-
-// @f4 0x141715360
-// BSSubBehaviorGraphSingletonData::Cancel   bssubbehaviorgraphsingleton.cpp:115
-namespace f4m_141715370 {
-extern void* pIOManager;
-
-void IOManager_CancelTask(void* manager, void* item, void* extra);
-
-struct Object_141715370 {
-    char unk000[0x158];
-    void* item;      // 158
-    char unk160[0x43];
-    bool disabled;   // 1a3
-};
-
-// src: reasoned; IOManager_CancelTask on the global manager with the +0x158 item unless disabled. Name unknown.
-void BSSubBehaviorGraphSingletonData_Cancel(const Object_141715370* object)
-{
-    if (!object->disabled) {
-        IOManager_CancelTask(pIOManager, object->item, 0);
-    }
-}
-}   // namespace f4m_141715370
-
-// @f4 0x141715390
-// BSSubBehaviorGraphSingletonData::CancelSingletonDataTask   bssubbehaviorgraphsingleton.cpp:107
-namespace f4m_1417153a0 {
-extern void* pIOManager;
-void IOManager_CancelTask(void*, void*, int);
-
-void BSSubBehaviorGraphSingletonData_CancelSingletonDataTask(void* apArg1)
-{
-    IOManager_CancelTask(pIOManager, apArg1, 0);
-}
-}   // namespace f4m_1417153a0
 
 // @f4 0x1417153b0
 // CleanupQueue<`anonymous namespace'::BSSubBehaviorGraphSingletonDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanNextItem   ideferreddeleter.h:634
@@ -2364,69 +2009,6 @@ void Holder_1417157a0::BSTSingletonSDMOpStaticBuffer_Destroy()
     DAT_145b03590 = 0;
 }
 }   // namespace f4m_1417157a0
-
-// @f4 0x141715880
-// `anonymous namespace'::QueuedSubBehaviorHandles::DoClearHandles   bssubbehaviorgraphsingleton.cpp:57
-namespace f4m_141715890 {
-// Does nothing (an empty override or callback).
-void QueuedSubBehaviorHandles_DoClearHandles()
-{
-}
-}   // namespace f4m_141715890
-
-// @f4 0x141715890
-// `anonymous namespace'::QueuedSubBehaviorHandles::DoOnCanceled   bssubbehaviorgraphsingleton.cpp:52
-namespace f4m_1417158a0 {
-// QueuedSubBehaviorHandles_DoOnCanceled: QueuedSubBehaviorHandles, virtual function slot 13: drops the held behaviour
-// graph reference.
-
-struct BehaviorGraphRef
-{
-    virtual void DeleteThis(unsigned int a_flags);
-
-    unsigned char pad08[0x28];
-    long refCount;
-};
-
-struct QueuedSubBehaviorHandles
-{
-    void QueuedSubBehaviorHandles_DoOnCanceled();
-
-    unsigned char pad00[0xe0];
-    BehaviorGraphRef* graph;
-};
-
-void QueuedSubBehaviorHandles::QueuedSubBehaviorHandles_DoOnCanceled()
-{
-    BehaviorGraphRef* held = graph;
-    if (held) {
-        graph = 0;
-        if (_InterlockedDecrement(&held->refCount) == 0) {
-            held->DeleteThis(1);
-        }
-    }
-}
-}   // namespace f4m_1417158a0
-
-// @f4 0x141715920
-// BSSubBehaviorGraphSingletonData::Finish   bssubbehaviorgraphsingleton.cpp:234
-namespace f4m_141715930 {
-class BSSubBehaviorGraphSingletonData;
-
-void BSSubBehaviorGraphSingletonData_Finish(BSSubBehaviorGraphSingletonData*)
-{
-}
-}   // namespace f4m_141715930
-
-// @f4 0x141715930
-// BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask::Finish   bssubbehaviorgraphsingleton.cpp:300
-namespace f4m_141715940 {
-class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask;
-
-void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_Finish(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask*)
-{
-}
-}   // namespace f4m_141715940
 
 // @f4 0x141715b00
 // CleanupQueue<`anonymous namespace'::BSSubBehaviorGraphSingletonDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::GetName   ideferreddeleter.h:579

@@ -1216,47 +1216,6 @@ bool UI::IsMenuRegistered(const BSFixedString& aMenuName) throw()
 }
 }   // namespace f4m_142043e20
 
-// @f4 0x142043ef0
-// UI::UpdateControllerType   ui.cpp:1260
-namespace f4m_142043f00 {
-class BSFixedString;
-class UIMessageQueue;
-
-// The kinds of message a menu can get.  src: modding community (CommonLibF4 UI_MESSAGE_TYPE)
-enum UI_MESSAGE_TYPE {
-    kUpdate,
-    kShow,
-    kReshow,
-    kHide,
-    kForceHide,
-    kScaleformEvent,
-    kUserEvent,
-    kInventoryUpdate,
-    kUserProfileChange,
-    kMUStatusChange,
-    kResumeCaching,
-    kUpdateController
-};
-
-extern UIMessageQueue* DAT_1458d0ac8;
-
-const BSFixedString& InterfaceStrings_QTopMenu();
-void UIMessageQueue_AddMessage(UIMessageQueue* queue, const BSFixedString& menu, UI_MESSAGE_TYPE type);
-
-// The menu manager.  src: modding community (CommonLibF4 UI)
-class UI {
-public:
-    void UpdateControllerType();
-};
-
-// Tells the menu that the controller type changed.  src: modding community (CommonLibF4 + Address Library)
-void UI::UpdateControllerType()
-{
-    UIMessageQueue* queue = DAT_1458d0ac8;
-    UIMessageQueue_AddMessage(queue, InterfaceStrings_QTopMenu(), kUpdateController);
-}
-}   // namespace f4m_142043f00
-
 // @f4 0x142043f20
 // UI::CloseAllMenus   ui.cpp:1299
 namespace f4m_142043f30 {
@@ -3525,126 +3484,6 @@ void _142046650_TraverseEntries(_142046650_Table* table) {
 }
 }   // namespace f4m_142046650
 
-// @f4 0x1420466d0
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,UIMenuEntry,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BS   bstscattertable.h:1520
-namespace f4m_1420466e0 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager DAT_1438cc980;
-// Its init state (2 when ready).  src: reasoned
-extern uint32_t DAT_1438cce00;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-namespace BSContainer {
-// What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
-
-// A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct ArrayElementDeleter {
-    ForEachResult operator()(T*& item) const
-    {
-        delete item;
-        return kContinue;
-    }
-};
-}
-
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A registered menu.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (0x18 bytes)
-struct UIMenuEntry {
-    uint64_t data[3];
-};
-
-// A hash table: menu names to menu entries.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
-// entries at +0x20; an empty entry has no next)
-class MenuTable {
-public:
-    struct Entry {
-        BSFixedString key;
-        UIMenuEntry value;
-        Entry* next;
-    };
-
-    // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::CloseAllMenusFunctor>  // src: modding community (Buffout 4 PDB)
-    template <class F>
-    void BSTScatterTableBase_ForEachImpl(F& functor);
-
-    uint32_t pad00;
-    uint32_t capacity;
-    uint8_t pad08[0x18];
-    Entry* entries;
-};
-
-namespace {
-// Closes each menu.  src: modding community (Buffout 4 PDB, name)
-struct CloseAllMenusFunctor {
-    // CloseAllMenusFunctor::operator()  // src: modding community (Buffout 4 PDB)
-    BSContainer::ForEachResult CloseAllMenusFunctor_op_call(BSFixedString& key, UIMenuEntry& value);
-
-    BSContainer::ForEachResult operator()(BSFixedString& key, UIMenuEntry& value) { return CloseAllMenusFunctor_op_call(key, value); }
-};
-}
-
-// Calls the functor on each used entry until it says to stop.
-template <>
-void MenuTable::BSTScatterTableBase_ForEachImpl<CloseAllMenusFunctor>(CloseAllMenusFunctor& functor)
-{
-    Entry* entry = 0;
-    Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
-        bool found = false;
-        while (!found && entry < last) {
-            if (entry->next) {
-                found = true;
-            } else {
-                ++entry;
-            }
-        }
-    }
-    Entry* stop = entries ? entries + capacity : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
-        do {
-            ++entry;
-        } while (entry < last && !entry->next);
-    }
-}
-}   // namespace f4m_1420466e0
-
 // @f4 0x142046770
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,UIMenuEntry,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:342
 namespace f4m_142046780 {
@@ -3956,24 +3795,6 @@ uint64_t CloseAllMenusFunctor_op_call(uint64_t *argument1,int64_t *argument2,uin
 }
 }   // namespace f4m_142047f80
 
-// @f4 0x142048020
-// `anonymous namespace'::SetCaptureThreadIDFunc::operator()   ui.cpp:676
-namespace f4m_142048030 {
-extern "C" {
-    void IMenu_SetCaptureThreadID(void* param_rcx);
-}
-
-int32_t SetCaptureThreadIDFunc_op_call(void* param_rcx, void* param_rdx, void* param_r8) {
-    void* ptr = *(void**)param_r8;
-
-    if (ptr != nullptr) {
-        IMenu_SetCaptureThreadID(ptr);
-    }
-
-    return 1;
-}
-}   // namespace f4m_142048030
-
 // @f4 0x142048180
 // UI::`scalar deleting destructor'
 namespace f4m_142048190 {
@@ -4060,19 +3881,6 @@ void Table_1420489e0::BSTScatterTableBase_GetAtImpl(void* const& a_key, void* a_
 	t->BSTScatterTableKernel_GetAt(t->entries, hash, a_key, a_value);
 }
 }   // namespace f4m_1420489e0
-
-// @f4 0x142048a50
-// UI::GetMenuOpen   ui.h:248
-namespace f4m_142048a60 {
-void* UI_GetMenuOpen_3(void* a, void* b, void* scratch);
-
-// Calls UI_GetMenuOpen_3 with a scratch value in the third argument's slot.
-void* UI_GetMenuOpen_4(void* a, void* b)
-{
-    char scratch;
-    return UI_GetMenuOpen_3(a, b, &scratch);
-}
-}   // namespace f4m_142048a60
 
 // @f4 0x142048b00
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,UIMenuEntry,BSTDefaultScatterTable<BSFixedString,UIMenuEntry> > >::GetValue   bsthashmap.h:394

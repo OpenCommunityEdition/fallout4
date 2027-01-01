@@ -45,8 +45,6 @@
 "?NiCamera_LinkObject@f4m_141babf50@@YAXPEAX0@Z": "?LinkObject@NiCamera@@UEAAXAEAVNiStream@@@Z",
 "?NiCamera_LoadBinary@f4m_141babd50@@YAX_J0@Z": "?LoadBinary@NiCamera@@UEAAXAEAVNiStream@@@Z",
 "?NiCamera_ScreenSpaceBoundBoundNoClip@f4m_141bad300@@YAXAEBUCameraProjection@1@AEBUCameraSphere@1@AEAUCameraPoint@1@2M@Z": "?ScreenSpaceBoundBoundNoClip@NiCamera@@QEBAXAEBVNiBound@@AEAVNiPoint3@@1M@Z",
-"?NiCamera_SetViewFrustum@f4m_141bac520@@YAI_K0@Z": "?SetViewFrustum@NiCamera@@QEAAXAEBVNiFrustum@@@Z",
-"?NiCamera_UpdateWorldBound@NiCamera@f4m_141bae150@@QEAAXXZ": "?UpdateWorldBound@NiCamera@@MEAAXXZ",
 "?NiCamera_WorldPtToScreenPtNoClip@f4m_141bad940@@YAXPEAE0PEAM1M@Z": "?WorldPtToScreenPtNoClip@NiCamera@@QEBAXAEBVNiPoint3@@AEAM1M@Z",
 "?NiCamera_ms_RTTI@f4m_142aef040@@3UTypeRegistration@1@A": "?ms_RTTI@NiCamera@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142aef040@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

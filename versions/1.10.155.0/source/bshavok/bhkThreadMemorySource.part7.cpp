@@ -166,56 +166,6 @@ extern "C" void* bhkThreadMemorySource_bufRealloc(Cls_141e21fd0* self, void* dst
 }
 }   // namespace f4m_141e21fd0
 
-// @f4 0x141e22440
-// bhkThreadMemorySource::getMemoryStatistics   bhkthreadmemorysource.cpp:1672
-namespace f4m_141e22450 {
-class bhkThreadMemorySource;
-
-// src: RTTI (slot 8 of bhkThreadMemorySource's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void bhkThreadMemorySource_getMemoryStatistics(bhkThreadMemorySource* object)
-{
-}
-}   // namespace f4m_141e22450
-
-// @f4 0x141e22450
-// bhkThreadMemorySource::getAllocatedSize   bhkthreadmemorysource.cpp:1679
-namespace f4m_141e22460 {
-class MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-uint32_t MemoryManager_Size(MemoryManager*, void*) throw();
-
-class bhkThreadMemorySource
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual uint32_t bhkThreadMemorySource_getAllocatedSize(void* ptr, uint32_t size);
-
-    char pad08[0x70];
-    char* begin;    // 0x78
-    char pad80[0x20];
-    char* end;      // 0xa0
-};
-
-uint32_t bhkThreadMemorySource::bhkThreadMemorySource_getAllocatedSize(void* ptr, uint32_t size)
-{
-    if ((char*)ptr >= begin && (char*)ptr < end)
-        return (size + 15) & ~15u;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Size(&DAT_1438cc980, ptr);
-}
-}   // namespace f4m_141e22460
-
 // @f4 0x141e224b0
 // bhkThreadMemorySource::AttemptMergeAndDecommit   bhkthreadmemorysource.cpp:1735
 namespace f4m_141e224c0 {
@@ -278,28 +228,6 @@ void Manager_141e224c0::bhkThreadMemorySource_AttemptMergeAndDecommit()
     bhkThreadMemorySource_CleanEndBlocks(this);
 }
 }   // namespace f4m_141e224c0
-
-// @f4 0x141e22570
-// bhkThreadMemorySource::GetName   bhkthreadmemorysource.cpp:1881
-namespace f4m_141e22580 {
-extern void* pname;
-
-void* bhkThreadMemorySource_GetName()
-{
-    return pname;
-}
-}   // namespace f4m_141e22580
-
-// @f4 0x141e22580
-// bhkThreadMemorySource::GetPageSize   bhkthreadmemorysource.cpp:1886
-namespace f4m_141e22590 {
-class bhkThreadMemorySource;
-
-unsigned int bhkThreadMemorySource_GetPageSize(const bhkThreadMemorySource*)
-{
-    return 0x40000u;
-}
-}   // namespace f4m_141e22590
 
 // @f4 0x141e22590
 // bhkThreadMemorySource::Size   bhkthreadmemorysource.cpp:1762
@@ -415,93 +343,6 @@ void* bhkThreadMemorySource::Allocate(uint64_t aiSize, uint32_t)
     return pResult;
 }
 }   // namespace f4m_141e22640
-
-// @f4 0x141e226f0
-// bhkThreadMemorySource::Deallocate   bhkthreadmemorysource.cpp:1777
-namespace f4m_141e22700 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section) throw();
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section) throw();
-
-struct CriticalSection_141e22700
-{
-    char data[0x28];
-};
-
-struct BSCriticalSection_141e22700
-{
-    explicit BSCriticalSection_141e22700(CriticalSection_141e22700* s) throw() : section(s) { EnterCriticalSection(section); }
-    ~BSCriticalSection_141e22700() throw()
-    {
-        if (section)
-            LeaveCriticalSection(section);
-    }
-
-    CriticalSection_141e22700* section;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class bhkThreadMemorySource;
-
-class IMemoryHeap
-{
-public:
-    virtual ~IMemoryHeap();
-    void bhkThreadMemorySource_Deallocate(void* apMem);
-
-    CriticalSection_141e22700 Lock;     // 0x10 of bhkThreadMemorySource
-    char pad30[0xd8 - 0x38];
-};
-
-class bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap
-{
-public:
-private:
-    friend class IMemoryHeap;
-    void BaseNonRowBlockFree(void* apMem) throw();
-};
-
-void IMemoryHeap::bhkThreadMemorySource_Deallocate(void* apMem)
-{
-    bhkThreadMemorySource* self = (bhkThreadMemorySource*)((char*)this - 8);
-    BSCriticalSection_141e22700 guard(&Lock);
-    self->BaseNonRowBlockFree(apMem);
-}
-}   // namespace f4m_141e22700
-
-// @f4 0x141e22750
-// bhkThreadMemorySource::PointerInHeap   bhkthreadmemorysource.cpp:1782
-namespace f4m_141e22760 {
-class bhkThreadMemorySource
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual bool Owns(void* ptr);
-
-    char pad08[0x68];
-    char* begin;    // 0x70
-    char pad78[0x20];
-    char* end;      // 0x98
-};
-
-bool bhkThreadMemorySource::Owns(void* ptr)
-{
-    return (char*)ptr >= begin && (char*)ptr < end;
-}
-}   // namespace f4m_141e22760
 
 // @f4 0x141e22770
 // bhkThreadMemorySource::TotalSize   bhkthreadmemorysource.cpp:1786
@@ -649,101 +490,6 @@ void bhkThreadMemorySource::GetHeapStats(HeapStats* apStats, bool abFullBlockInf
 	apStats->iTotalFree = apStats->iMemFreeInBlocks - apStats->iMemAllocatedToBlocks + apStats->MemHeapSize;
 }
 }   // namespace f4m_141e227a0
-
-// @f4 0x141e22980
-// bhkThreadMemorySource::ShouldTrySmallBlockPools   bhkthreadmemorysource.cpp:1863
-namespace f4m_141e22990 {
-class bhkThreadMemorySource;
-
-// src: RTTI (slot 13 of bhkThreadMemorySource's vtable); the function's name is not known. Answers whether a block of
-// the given size is small enough (at most 0x200 bytes) for this source.
-bool bhkThreadMemorySource_ShouldTrySmallBlockPools(bhkThreadMemorySource* object, size_t size)
-{
-    return size <= 0x200;
-}
-}   // namespace f4m_141e22990
-
-// @f4 0x141e229a0
-// bhkThreadMemorySource::BlockPage::PopBlock   bhkthreadmemorysource.cpp:122
-namespace f4m_141e229b0 {
-uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value2;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x1a) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x1a) + static_cast<uint16_t>(0xffff));
-    return value1;
-}
-}   // namespace f4m_141e229b0
-
-// @f4 0x141e229c0
-// bhkThreadMemorySource::BlockPage::PushBlock   bhkthreadmemorysource.cpp:132
-namespace f4m_141e229d0 {
-struct FreeList_141e229d0 {
-    char unused0[0x10];
-    void* head;
-    char unused18[2];
-    uint16_t count;
-};
-
-// Pushes a free block onto the list: links it to the old head, counts it and makes it the new head.
-void bhkThreadMemorySource_BlockPage_PushBlock(FreeList_141e229d0* list, void** block)
-{
-    *block = list->head;
-    ++list->count;
-    list->head = block;
-}
-}   // namespace f4m_141e229d0
-
-// @f4 0x141e229e0
-// bhkThreadMemorySource::Row::RemoveFullPage   bhkthreadmemorysource.cpp:171
-namespace f4m_141e229f0 {
-struct Node_141e229f0 {
-    Node_141e229f0* next;
-    Node_141e229f0* prev;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
-    uint16_t unk1a;
-    uint32_t unk1c;
-};
-
-struct List_141e229f0 {
-    Node_141e229f0* head;
-    Node_141e229f0* tail;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-};
-
-extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List_141e229f0* self, Node_141e229f0* node)
-{
-    Node_141e229f0* next = node->prev;
-    if (next == node) {
-        self->head = nullptr;
-        self->tail = nullptr;
-    } else {
-        if (node == self->tail) {
-            self->tail = nullptr;
-        }
-        if (node == self->head) {
-            self->head = next;
-        }
-        Node_141e229f0* prev = node->next;
-        next->next = prev;
-        Node_141e229f0* prev2 = node->next;
-        prev2->prev = next;
-    }
-    uint32_t size = node->unk18;
-    node->prev = nullptr;
-    node->next = nullptr;
-    self->unk10 -= size;
-    self->unk18 += 0xFFFFE000U;
-}
-}   // namespace f4m_141e229f0
 
 // @f4 0x141e22a30
 // bhkThreadMemorySource::Row::AddPage   bhkthreadmemorysource.cpp:230
@@ -1446,48 +1192,6 @@ void* bhkThreadMemorySource_BaseBlockAllocate(Source_141e23540* source, uint64_t
 }
 }   // namespace f4m_141e23540
 
-// @f4 0x141e236a0
-// bhkThreadMemorySource::BaseAllocate   bhkthreadmemorysource.cpp:1159
-namespace f4m_141e236b0 {
-struct BSCriticalSection {
-    void* CriticalSection;
-};
-
-struct HeapBlock;
-
-struct hkMemoryAllocator {
-    void* vtable;
-};
-struct IMemoryHeap {
-    void* vtable;
-};
-
-struct bhkThreadMemorySource : hkMemoryAllocator, IMemoryHeap {
-    BSCriticalSection Lock;
-};
-
-extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
-
-extern "C" HeapBlock* __fastcall bhkThreadMemorySource_BaseBlockAllocate(bhkThreadMemorySource* thisPtr, unsigned __int64 alignedSize, int* arOutBytes);
-
-struct CriticalSectionGuard {
-    BSCriticalSection* section;
-    explicit CriticalSectionGuard(BSCriticalSection* p) : section(p) { EnterCriticalSection(&p->CriticalSection); }
-};
-
-HeapBlock* __fastcall bhkThreadMemorySource_BaseAllocate(bhkThreadMemorySource* thisPtr, unsigned __int64 ainBytes, int* arOutBytes) {
-    CriticalSectionGuard guard(&thisPtr->Lock);
-    HeapBlock* result = bhkThreadMemorySource_BaseBlockAllocate(thisPtr, (ainBytes + 15) & 0xFFFFFFFFFFFFFFF0ULL, arOutBytes);
-    HeapBlock* v8 = result;
-    if (guard.section != nullptr) {
-        LeaveCriticalSection(&guard.section->CriticalSection);
-        return v8;
-    }
-    return result;
-}
-}   // namespace f4m_141e236b0
-
 // @f4 0x141e23710
 // bhkThreadMemorySource::BaseNonRowBlockFree   bhkthreadmemorysource.cpp:1407
 namespace f4m_141e23720 {
@@ -1623,34 +1327,6 @@ void bhkThreadMemorySource::BaseRowBlockFree(bhkThreadMemorySource::Row & arRow,
     return;
 }
 }   // namespace f4m_141e237e0
-
-// @f4 0x141e23910
-// bhkThreadMemorySource::BaseBlockFree   bhkthreadmemorysource.cpp:1469
-namespace f4m_141e23920 {
-struct AllocMgr {
-    uint8_t unk00[0x38];
-    uint8_t* base38;
-    uint16_t* table40;
-    uint16_t* table48;
-    uint8_t unk50[0x98 - 0x50];
-    uint64_t lo98;
-    uint64_t hoa0;
-};
-
-extern void* bhkThreadMemorySource_BaseNonRowBlockFree(AllocMgr* mgr, uint64_t ptr, uint64_t sz);
-extern void* bhkThreadMemorySource_BaseRowBlockFree(AllocMgr* mgr, void* bin, uint64_t ptr);
-
-void* free_block(AllocMgr* mgr, uint64_t ptr, uint64_t sz) {
-    if (ptr < mgr->lo98 || ptr >= mgr->hoa0) {
-        return bhkThreadMemorySource_BaseNonRowBlockFree(mgr, ptr, sz);
-    }
-    int32_t idx = (int32_t)((sz + 0xf) >> 4);
-    if (idx < 0x29) {
-        return bhkThreadMemorySource_BaseRowBlockFree(mgr, mgr->base38 + ((uint64_t)mgr->table40[idx] << 5), ptr);
-    }
-    return bhkThreadMemorySource_BaseRowBlockFree(mgr, mgr->base38 + ((uint64_t)mgr->table48[(int32_t)((sz - 1) >> 10)] << 5), ptr);
-}
-}   // namespace f4m_141e23920
 
 // @f4 0x141e23990
 // bhkThreadMemorySource::BaseFree   bhkthreadmemorysource.cpp:1495
@@ -2460,53 +2136,6 @@ void bhkThreadMemorySource_ClearFullPages(BlockPageAllocator* alloc, PageList_14
     } while (cur && cur != first);
 }
 }   // namespace f4m_141e246f0
-
-// @f4 0x141e247d0
-// `anonymous namespace'::bhkThreadMemorySourceRunPMP   bhkthreadmemorysource.cpp:79
-namespace f4m_141e247e0 {
-struct Local20;
-
-struct Local20
-{
-	unsigned char u0;
-	char pad01[0x7];
-};
-
-extern unsigned int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_ProcessMemoryProblem(void*, unsigned __int64, unsigned int, void*, unsigned __int64);
-
-void bhkThreadMemorySourceRunPMP_f(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	Local20 kLocal20;
-	kLocal20.u0 = 0;
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-	}
-	MemoryManager_ProcessMemoryProblem(DAT_1438cc980, auiArg0, (unsigned int)auiArg1, &kLocal20, auiArg2);
-}
-}   // namespace f4m_141e247e0
-
-// @f4 0x141e24840
-// `anonymous namespace'::IsLargeRowBlockSize   bhkthreadmemorysource.cpp:98
-namespace f4m_141e24850 {
-// True for 1024, 2048, 4096 and 8192.  src: reasoned name
-// What the sizes are used for is not known yet.
-bool IsSize1KTo8K(int size)
-{
-    switch (size) {
-    case 0x400:
-    case 0x800:
-    case 0x1000:
-    case 0x2000:
-        return true;
-    default:
-        return false;
-    }
-}
-}   // namespace f4m_141e24850
 
 // @f4 0x141e24870
 // MemoryManager::AutoEnableFailedAlloc::AutoEnableFailedAlloc   memorymanager.h:405

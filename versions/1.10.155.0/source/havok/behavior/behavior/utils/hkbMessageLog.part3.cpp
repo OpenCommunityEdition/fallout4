@@ -60,25 +60,6 @@ void hkbMessageLog_dtor(int64_t *argument1)
 }
 }   // namespace f4m_141f2b0a0
 
-// @f4 0x141f2b0b0
-// hkbMessageLog::getNumMessages   hkbmessagelog.cpp:26
-namespace f4m_141f2b0c0 {
-struct Node_141f2b0c0
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int value;
-};
-struct Record_141f2b0c0
-{
-    Node_141f2b0c0* target;
-};
-unsigned int hkbMessageLog_getNumMessages(const Record_141f2b0c0* record)
-{
-    return record->target->value;
-}
-}   // namespace f4m_141f2b0c0
-
 // @f4 0x141f2b0c0
 // hkbMessageLog::getMessage   hkbmessagelog.cpp:31
 namespace f4m_141f2b0d0 {

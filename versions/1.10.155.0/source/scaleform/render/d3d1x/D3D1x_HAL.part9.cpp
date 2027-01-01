@@ -927,10 +927,3 @@ int64_t Render_StaticShaderManager_SetFill(uint64_t argument1,uint64_t argument2
   return argument6 + 0x1150;
 }
 }   // namespace f4m_1421506e0
-
-// @f4 0x142150750
-// Scaleform::Render::ProfileModifier::SetFillFlags   render_profiler.h:87
-namespace f4m_142150760 {
-struct Obj_142150760 { unsigned f; virtual void Render_ProfileModifier_SetFillFlags(int, unsigned flags); };
-void Obj_142150760::Render_ProfileModifier_SetFillFlags(int, unsigned flags) { f = flags; }
-}   // namespace f4m_142150760

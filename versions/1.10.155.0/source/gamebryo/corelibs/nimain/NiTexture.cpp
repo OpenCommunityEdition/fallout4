@@ -5,26 +5,26 @@
 
 namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
 
-BSTextureArray::Texture * NiTexture::IsBSTextureArray() {
+BSTextureArray::Texture *NiTexture::IsBSTextureArray() {
     return 0;
 }
 
 unsigned int NiTexture::GetMemorySize() const {
-    BSGraphics::Texture * key = pRendererTexture;
+    BSGraphics::Texture *key = pRendererTexture;
     if (key)
         return BSGraphics::gRenderer.GetTextureDataSize(key);
     return 0;
 }
 
 unsigned int NiTexture::GetTotalSize() const {
-    BSGraphics::Texture * key = pRendererTexture;
+    BSGraphics::Texture *key = pRendererTexture;
     if (key)
         return BSGraphics::gRenderer.GetTextureTotalSize(key);
     return 0;
 }
 
 void NiTexture::GetDimensions(unsigned int &arWidth, unsigned int &arHeight, unsigned int &arMipCount) const {
-    BSGraphics::Texture * pTexture = pRendererTexture;
+    BSGraphics::Texture *pTexture = pRendererTexture;
     if (pTexture) {
         BSGraphics::gRenderer.GetTextureDimensions(pTexture, arWidth, arHeight, arMipCount);
         return;
@@ -34,9 +34,8 @@ void NiTexture::GetDimensions(unsigned int &arWidth, unsigned int &arHeight, uns
     arMipCount = 0;
 }
 
-void NiTexture::GetDimensions(unsigned int &arWidth, unsigned int &arHeight, unsigned int &arMipCount,
-    unsigned int &arArrayCount) const {
-    BSGraphics::Texture * resource = pRendererTexture;
+void NiTexture::GetDimensions(unsigned int &arWidth, unsigned int &arHeight, unsigned int &arMipCount, unsigned int &arArrayCount) const {
+    BSGraphics::Texture *resource = pRendererTexture;
     if (resource) {
         BSGraphics::gRenderer.GetTextureDimensions(resource, arWidth, arHeight, arMipCount, arArrayCount);
     } else {

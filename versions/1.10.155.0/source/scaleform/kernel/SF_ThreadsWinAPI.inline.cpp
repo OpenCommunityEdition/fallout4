@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for SF_ThreadsWinAPI.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { struct __declspec(dllexport) AtomicOpsRaw_4ByteImpl; }
 namespace Scaleform { class __declspec(dllexport) Thread; }
+namespace Scaleform { struct __declspec(dllexport) AtomicOpsRaw_4ByteImpl; }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_atomic.h"

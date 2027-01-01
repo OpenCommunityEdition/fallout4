@@ -2,8 +2,5 @@
 "2": {
 "??9NiSegment@f4m_141c076f0@@QEBA_NAEBV01@@Z": "??9NiSegment@@QEBA_NAEBV0@@Z",
 "NiSegment_op_equals": "??8NiSegment@@QEBA_NAEBV0@@Z"
-},
-"3": {
-"?NiSegment_GetPoint@Segment@f4m_141c07660@@QEAA?AUPoint3@2@M@Z": "?GetPoint@NiSegment@@QEBA?AVNiPoint3@@M@Z"
 }
 }

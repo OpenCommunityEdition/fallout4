@@ -5,11 +5,20 @@ struct __declspec(dllexport) REFR_LOCK;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) ExtraLock;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
@@ -17,6 +26,7 @@ class __declspec(dllexport) ExtraLock;
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/testexture.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsnote.h"
 #include "shared/tesforms/objects/bgsterminal.h"
 #include "shared/tesforms/objects/tesobjectdef.h"

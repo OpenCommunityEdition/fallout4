@@ -1886,47 +1886,6 @@ void CombatPathingGoalPolicyInvestigateLocation_LoadGame(Object* apThis, unsigne
 }
 }   // namespace f4m_14119bfe0
 
-// @f4 0x14119c020
-// <lambda_bb001de6bb1a469e9832485efb6ce594>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14119c030 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_bb001de6_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14119c030
-
-// @f4 0x14119c130
-// <lambda_cdf753d6f6ea2f3312b8e24382eacbfd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14119c140 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_cdf753d6_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_14119c140
-
-// @f4 0x14119c150
-// <lambda_cdf753d6f6ea2f3312b8e24382eacbfd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14119c160 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_cdf753d6(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_14119c160
-
 // @f4 0x14119c280
 // <lambda_68147b7cce9d7b562cd40014d1478de9>::operator()   combatsharedpath.inl:260
 namespace f4m_14119c290 {
@@ -2084,76 +2043,6 @@ int lambda_e79d1101_op_call(Filter_14119c360* self, const uint32_t* ahPartner, u
     return 1;
 }
 }   // namespace f4m_14119c360
-
-// @f4 0x14119cd40
-// CombatBehaviorStack::Allocate<CombatBehaviorSearchCenter>   combatbehaviorstack.inl:74
-namespace f4m_14119cd50 {
-struct Elem8_14119cd50 { uint64_t unk00_64; };
-
-struct Iter_14119cd50 {
-    void* arr;
-    uint32_t off;
-    Iter_14119cd50(void* a, uint32_t o) : arr(a), off(o) {}
-};
-
-struct Arr_14119cd50 {
-    uint8_t* data;
-    uint32_t cap;
-    uint32_t sizeBytes;
-
-    void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
-    Iter_14119cd50 CombatBehaviorStack_Allocate();
-};
-
-// src: reasoned name (reserve 8 bytes, append element, return iterator)
-Iter_14119cd50 Arr_14119cd50::CombatBehaviorStack_Allocate() {
-    uint32_t newSize = sizeBytes + 8;
-    CombatBehaviorStack_CheckBuffer(newSize);
-    uint32_t oldSize = sizeBytes;
-    Iter_14119cd50 it(this, oldSize);
-    sizeBytes = newSize;
-    Elem8_14119cd50* p = reinterpret_cast<Elem8_14119cd50*>(data + oldSize);
-    if (p) {
-        p->unk00_64 = 0;
-    }
-    return it;
-}
-}   // namespace f4m_14119cd50
-
-// @f4 0x14119d050
-// CombatBehaviorStack::Allocate<CombatBehaviorSearchWander>   combatbehaviorstack.inl:74
-namespace f4m_14119d060 {
-struct Elem8_14119d060 { uint64_t unk00_64; };
-
-struct Iter_14119d060 {
-    void* arr;
-    uint32_t off;
-    Iter_14119d060(void* a, uint32_t o) : arr(a), off(o) {}
-};
-
-struct Arr_14119d060 {
-    uint8_t* data;
-    uint32_t cap;
-    uint32_t sizeBytes;
-
-    void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
-    Iter_14119d060 CombatBehaviorStack_Allocate_6();
-};
-
-// src: reasoned name (reserve 8 bytes, append element, return iterator)
-Iter_14119d060 Arr_14119d060::CombatBehaviorStack_Allocate_6() {
-    uint32_t newSize = sizeBytes + 8;
-    CombatBehaviorStack_CheckBuffer(newSize);
-    uint32_t oldSize = sizeBytes;
-    Iter_14119d060 it(this, oldSize);
-    sizeBytes = newSize;
-    Elem8_14119d060* p = reinterpret_cast<Elem8_14119d060*>(data + oldSize);
-    if (p) {
-        p->unk00_64 = 0;
-    }
-    return it;
-}
-}   // namespace f4m_14119d060
 
 // @f4 0x14119d180
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_68147b7cce9d7b562cd40014d1478de9> >   bstarray.h:614
@@ -2887,95 +2776,6 @@ InitializableObject* CombatStaticBlackboard_ctor(InitializableObject* object)
 }
 }   // namespace f4m_1411a3650
 
-// @f4 0x1411a36e0
-// CombatBehaviorContextSearch::CombatBehaviorContextSearch   combatbehaviorsearch.h:43
-namespace f4m_1411a36f0 {
-// src: PC_PDB_2019 0x1411a36f0
-// CombatBehaviorContextSearch::CombatBehaviorContextSearch(): the static blackboard base, then no cover location,
-// the investigate location at the default point, and the interrupt timer / search timestamp cleared to -FLT_MAX.
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
-
-extern const NiPoint3 NiPoint3_ZERO;   // default point
-
-class TESWorldSpace;
-class CombatCoverLocation;
-class CombatBehaviorContextBase;
-
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (BGSWorldLocation)
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation() : Location(NiPoint3_ZERO), pWorldSpace(0) {}
-    NiPoint3 Location;              // +00
-    TESWorldSpace* pWorldSpace;     // +10
-};
-
-// src: PC_PDB_2019 (AITimer)
-class AITimer
-{
-public:
-    AITimer() : fStartTime(-FLT_MAX), fTargetTime(-FLT_MAX) {}
-    float fStartTime;   // +00
-    float fTargetTime;  // +04
-};
-
-// src: PC_PDB_2019 (AITimeStamp)
-class AITimeStamp
-{
-public:
-    AITimeStamp() : fTimeStamp(-FLT_MAX) {}
-    float fTimeStamp;   // +00
-};
-
-template <class Context, class Base> class CombatBehaviorStaticBlackboardBase;
-
-// src: PC_PDB_2019 (CombatStaticBlackboard<T>)
-template <class T>
-class CombatStaticBlackboard
-{
-public:
-    CombatStaticBlackboard();
-};
-
-// src: PC_PDB_2019 (CombatBehaviorContext<T>)
-template <class T>
-class CombatBehaviorContext
-    : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<T, CombatBehaviorContextBase> >
-{
-};
-
-// src: PC_PDB_2019 (CombatBehaviorContextSearch)
-class CombatBehaviorContextSearch : public CombatBehaviorContext<CombatBehaviorContextSearch>
-{
-public:
-    CombatBehaviorContextSearch();
-
-    NiPointer<CombatCoverLocation> spCoverLocation;     // +00
-    BGSWorldLocation InvestigateLocation;               // +08
-    AITimer CheckInterruptTimer;                        // +20
-    AITimeStamp fCurrentSearchStartTimeStamp;           // +28
-    unsigned int uiCurrentSearchPriority;               // +2c
-};
-
-CombatBehaviorContextSearch::CombatBehaviorContextSearch() : uiCurrentSearchPriority(0)
-{
-}
-}   // namespace f4m_1411a36f0
-
 // @f4 0x1411a3740
 // CombatBehaviorSearch::CombatBehaviorSearch   combatbehaviorsearch.h:85
 namespace f4m_1411a3750 {
@@ -3092,26 +2892,6 @@ CombatBehaviorSearch::CombatBehaviorSearch(uint32_t auiPriority) :
 }
 }   // namespace f4m_1411a3750
 
-// @f4 0x1411a37c0
-// CombatBehaviorSearch::CombatBehaviorSearch   combatbehaviorsearch.h:84
-namespace f4m_1411a37d0 {
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-};
-
-
-Object* CombatBehaviorSearch_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 0xff7fffff;
-	apThis->uc = 0xff7fffff;
-	return apThis;
-}
-}   // namespace f4m_1411a37d0
-
 // @f4 0x1411a37e0
 // CombatBehaviorSearchAction::CombatBehaviorSearchAction   combatbehaviorsearch.h:74
 namespace f4m_1411a37f0 {
@@ -3195,15 +2975,6 @@ CombatBehaviorSearchAction::CombatBehaviorSearchAction(uint32_t auiPriority)
     pContext->kTime = AITimeStamp::GetCurrent();
 }
 }   // namespace f4m_1411a37f0
-
-// @f4 0x1411a3850
-// CombatBehaviorSearchAction::CombatBehaviorSearchAction   combatbehaviorsearch.h:73
-namespace f4m_1411a3860 {
-void* CombatBehaviorSearchAction_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_1411a3860
 
 // @f4 0x1411a3860
 // CombatBehaviorSearchCenter::CombatBehaviorSearchCenter   combatbehaviorsearch.h:149
@@ -3395,20 +3166,6 @@ CombatBehaviorSearchCenter::CombatBehaviorSearchCenter(unsigned int auiPriority)
 }
 }   // namespace f4m_1411a3870
 
-// @f4 0x1411a38d0
-// CombatBehaviorSearchCenter::CombatBehaviorSearchCenter   combatbehaviorsearch.h:148
-namespace f4m_1411a38e0 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* CombatBehaviorSearchCenter_ctor_2(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_1411a38e0
-
 // @f4 0x1411a3920
 // CombatBehaviorSearchLocation::CombatBehaviorSearchLocation   combatbehaviorsearch.h:122
 namespace f4m_1411a3930 {
@@ -3595,59 +3352,6 @@ CombatBehaviorSearchLocation::CombatBehaviorSearchLocation(unsigned int auiPrior
 {
 }
 }   // namespace f4m_1411a3930
-
-// @f4 0x1411a3a00
-// CombatBehaviorSearchLocation::CombatBehaviorSearchLocation   combatbehaviorsearch.h:121
-namespace f4m_1411a3a10 {
-extern "C" {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-}
-
-struct SubPart_1411a3a10 {
-    uint64_t unk00;           
-};
-
-struct InitTarget_1411a3a10 {
-    uint64_t unk00;           
-    uint64_t unk08;           
-    uint64_t unk10;           
-    uint64_t unk18;           
-    uint64_t unk20;           
-    uint32_t unk28;           
-    uint32_t unk2c;           
-    float unk30;              
-    float unk34;              
-    float unk38;              
-    uint64_t unk40;           
-    uint32_t unk48;           
-    uint32_t unk4c;           
-    uint32_t unk50;           
-    uint32_t unk54;           
-    uint32_t unk58;           
-    SubPart_1411a3a10 part;   
-};
-
-extern "C" void BSPathingLocation_ctor(SubPart_1411a3a10* part);
-
-InitTarget_1411a3a10* CombatBehaviorSearchLocation_ctor(InitTarget_1411a3a10* target)
-{
-    target->unk28 = 0xff7fffff;
-    target->unk2c = 0xff7fffff;
-    memset(&target->unk00, 0, 0x28);
-    target->unk30 = NiPoint3_ZERO;
-    target->unk34 = DAT_145c08da4;
-    __m128 third = _mm_load_ss(&DAT_145c08da8);
-    target->unk40 = 0;
-    _mm_store_ss(&target->unk38, third);
-    target->unk48 = 0;
-    target->unk50 = 0xff7fffff;
-    target->unk58 = 0;
-    BSPathingLocation_ctor(&target->part);
-    return target;
-}
-}   // namespace f4m_1411a3a10
 
 // @f4 0x1411a3ab0
 // CombatBehaviorSearchWander::CombatBehaviorSearchWander   combatbehaviorsearch.h:104
@@ -3838,20 +3542,6 @@ CombatBehaviorSearchWander::CombatBehaviorSearchWander(unsigned int auiPriority)
     spPath.m_pObject = 0;
 }
 }   // namespace f4m_1411a3ac0
-
-// @f4 0x1411a3b20
-// CombatBehaviorSearchWander::CombatBehaviorSearchWander   combatbehaviorsearch.h:103
-namespace f4m_1411a3b30 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* CombatBehaviorSearchWander_ctor_2(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_1411a3b30
 
 // @f4 0x1411a3b30
 // CombatBehaviorTreeSearch::CombatBehaviorTreeSearch   combatbehaviorsearch.cpp:91
@@ -4228,41 +3918,6 @@ CombatSearchLockData* DeleteCombatSearchLockData(CombatSearchLockData* object,
 }
 }   // namespace f4m_1411a8630
 
-// @f4 0x1411ab370
-// CombatBehaviorContextSearch::CheckForNewSearchLocation   combatbehaviorsearch.h:49
-namespace f4m_1411ab380 {
-extern NiPoint3 NiPoint3_ZERO;
-
-class CombatSearchLocation
-{
-public:
-    CombatSearchLocation() : kLocation(NiPoint3_ZERO), pData(0), iIndex(0), fScore(-3.402823466e+38F), iFlags(0) {}
-    NiPoint3 kLocation;
-    uint32_t pad0c;
-    void* pData;
-    uint32_t iIndex;
-    uint32_t pad1c;
-    float fScore;
-    uint32_t pad24;
-    uint32_t iFlags;
-    uint32_t pad2c;
-};
-
-class CombatBehaviorContextSearch
-{
-public:
-    bool CheckForNewSearchLocation();
-    bool FindSearchLocation(CombatSearchLocation& arLocation);
-};
-
-// src: PC_PDB_2019 0x1411ab380
-bool CombatBehaviorContextSearch::CheckForNewSearchLocation()
-{
-    CombatSearchLocation kLocation;
-    return FindSearchLocation(kLocation);
-}
-}   // namespace f4m_1411ab380
-
 // @f4 0x1411abdd0
 // BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::Create   bstcreatefactory.h:110
 namespace f4m_1411abde0 {
@@ -4295,50 +3950,6 @@ Result1* BSTDerivedCreator_Create_2()
 	return r1;
 }
 }   // namespace f4m_1411abde0
-
-// @f4 0x1411addf0
-// CombatBehaviorTreeNodeObject1<CombatBehaviorIdle,CombatBehaviorExpression<CombatBehaviorFunc2<float (__cdecl*)(Actor *,Actor *),CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBeh   combatbehaviortreenode.inl:107
-namespace f4m_1411ade00 {
-struct Object_1411ade00
-{
-    uint8_t* data;    
-    uint32_t unk08;   
-    uint32_t count;   
-};
-
-struct Context_1411ade00
-{
-    void* unk00;    
-    void* unk08;    
-    void* unk10;    
-    void* unk18;    
-    void* unk20;    
-    double (*evaluator)(void* object, void* key);    
-    uint8_t unk30;  
-    uint8_t unk31;  
-};
-
-void CombatBehaviorStack_CheckBuffer(Object_1411ade00* buffer, uint32_t size);
-void* CombatBehaviorTree_CombatBehaviorTarget_op_convert(uint8_t* field);
-void* CombatBehaviorTree_CombatBehaviorAttacker_op_convert(uint8_t* field);
-void CombatBehaviorIdle_ctor(uint8_t* dest, double value);
-
-void CombatBehaviorTreeNodeObject1_Enter(Context_1411ade00* context, Object_1411ade00* buffer)
-{
-    uint32_t newCount = buffer->count + 8;
-    CombatBehaviorStack_CheckBuffer(buffer, newCount);
-    uint32_t oldCount = buffer->count;
-    buffer->count = newCount;
-    uint8_t* dest = buffer->data + oldCount;
-    if (dest != 0)
-    {
-        void* key = CombatBehaviorTree_CombatBehaviorTarget_op_convert(&context->unk31);
-        void* object = CombatBehaviorTree_CombatBehaviorAttacker_op_convert(&context->unk30);
-        double result = context->evaluator(object, key);
-        CombatBehaviorIdle_ctor(dest, result);
-    }
-}
-}   // namespace f4m_1411ade00
 
 // @f4 0x1411ae130
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextSearch>::EnterContext   combatbehaviortreenode.inl:332
@@ -4833,27 +4444,6 @@ void CombatNavmeshSearchT_FinishSearch_2(ComponentState_1411ae5f0* state)
     CombatCoverSearch_FinishedSearch(state->result);
 }
 }   // namespace f4m_1411ae5f0
-
-// @f4 0x1411ae6e0
-// CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyStandard>::FinishedBuilding   combatpathingrequestgeneric.inl:50
-namespace f4m_1411ae6f0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x170];
-	unsigned __int64 u170;
-};
-
-void CombatPathingRequest_FinishedBuilding();
-void CombatCoverSearch_FinishedPath(unsigned __int64);
-
-void CombatPathingRequestGeneric_FinishedBuilding(Object* apThis)
-{
-	CombatPathingRequest_FinishedBuilding();
-	CombatCoverSearch_FinishedPath(apThis->u170);
-}
-}   // namespace f4m_1411ae6f0
 
 // @f4 0x1411afa90
 // CombatSearchLockData::GetClassType   combatbehaviorsearch.cpp:349
@@ -10295,63 +9885,6 @@ extern "C" void CombatPathingGoalPolicyInvestigateLocation_SetData(FUN_1411b8c20
 }
 }   // namespace f4m_1411b8c20
 
-// @f4 0x1411b8d30
-// CombatBehaviorSearchAction::SetSearchPriority   combatbehaviorsearch.h:77
-namespace f4m_1411b8d40 {
-struct CombatSearchOffsetEntry
-{
-    void* owner;
-    uint32_t offset;
-};
-
-struct CombatSearchOffsetTable
-{
-    char* base;
-    uint64_t unk08;
-    uint32_t sizeAndFlags;
-    uint32_t unk14;
-    CombatSearchOffsetEntry* entries;
-};
-
-struct CombatSearchContext
-{
-    char unk000[0x128];
-    CombatSearchOffsetTable* table;
-    uint64_t index;
-};
-
-extern __declspec(thread) CombatSearchContext* CombatBehaviorController_pCurrentThread;
-extern float AITimer_fTimer;
-
-struct CombatBehaviorContextSearch
-{
-    char unk000[1];
-};
-
-class CombatBehaviorSearchAction : public CombatBehaviorContextSearch
-{
-public:
-    void SetSearchPriority(unsigned int auiPriority);
-};
-
-// src: PC_PDB_2019 0x1411b8d40
-void CombatBehaviorSearchAction::SetSearchPriority(unsigned int auiPriority)
-{
-    CombatSearchContext* context = CombatBehaviorController_pCurrentThread;
-    CombatSearchOffsetTable* table = context->table;
-    uint64_t index = context->index;
-    CombatSearchOffsetEntry* entries;
-    if (table->sizeAndFlags & 0x80000000)
-        entries = (CombatSearchOffsetEntry*)&table->entries;
-    else
-        entries = table->entries;
-    char* entry = table->base + entries[(uint32_t)index].offset;
-    *(uint32_t*)(entry + 0x2c) = auiPriority;
-    float value = AITimer_fTimer;
-    *(uint32_t*)(entry + 0x28) = *(uint32_t*)&value;
-}
-}   // namespace f4m_1411b8d40
-
 // @f4 0x1411b8db0
 // CombatPathingGoalPolicyInvestigateLocation::Setup   combatbehaviorsearch.cpp:657
 namespace f4m_1411b8dc0 {
@@ -10371,114 +9904,6 @@ void CombatPathingGoalPolicyInvestigateLocation_Setup(uint64_t arg1, uint64_t ar
     return;
 }
 }   // namespace f4m_1411b8dc0
-
-// @f4 0x1411b9490
-// CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::StartSearch   combatpathbuilder.inl:361
-namespace f4m_1411b94a0 {
-class AttachOwner;
-
-// src: reasoned name. The object asked whether the owner may attach (virtual slot 9).
-class AttachChecker {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual bool Accepts(AttachOwner* owner);  // 09 (reasoned name)
-};
-
-// src: reasoned name. The owner: an attached object at +0x118, the checker at +0x170, a listener at +0x1d8.
-struct AttachOwnerView {
-    char unk000[0x118];
-    void* attached;            // 118
-    char unk120[0x50];
-    AttachChecker* checker;    // 170
-    char unk178[0x60];
-    void* listener;            // 1D8
-};
-
-void CombatCoverSearch_StartedSearch(void* listener);  // tells the listener
-
-// Whether the owner already has its attached object.
-inline bool HasAttached(AttachOwnerView* owner)
-{
-    return owner->attached != 0;
-}
-
-// src: reasoned name (one instance of a template). True when the owner already has its object; otherwise, when the
-// checker accepts the owner, tells the listener and returns true.
-bool CombatNavmeshSearchT_StartSearch(AttachOwnerView* owner)
-{
-    bool has = HasAttached(owner);
-    if (!has && owner->checker->Accepts(reinterpret_cast<AttachOwner*>(owner))) {
-        CombatCoverSearch_StartedSearch(owner->listener);
-        has = true;
-    }
-    return has;
-}
-}   // namespace f4m_1411b94a0
-
-// @f4 0x1411b94f0
-// CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyStandard>::StartSearch   combatpathbuilder.inl:361
-namespace f4m_1411b9500 {
-struct Owner_1411b9500;
-
-struct Source_1411b9500
-{
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual bool Provide(Owner_1411b9500* owner);   // 0x48
-};
-
-struct Owner_1411b9500
-{
-    char pad000[0x118];
-    void* current;               // 0x118
-    char pad120[0x170 - 0x120];
-    Source_1411b9500* source;    // 0x170
-    char pad178[0x1d8 - 0x178];
-    void* target;                // 0x1d8
-
-    bool CombatNavmeshSearchT_StartSearch_2();
-};
-
-void CombatCoverSearch_StartedSearch(void* target);
-
-bool Owner_1411b9500::CombatNavmeshSearchT_StartSearch_2()
-{
-    bool result = current != 0;
-    if (!result && source->Provide(this))
-    {
-        CombatCoverSearch_StartedSearch(target);
-        result = true;
-    }
-    return result;
-}
-}   // namespace f4m_1411b9500
-
-// @f4 0x142abf580
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142abf590 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142abf590
 
 // @f4 0x142abf590
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
@@ -10646,19 +10071,6 @@ void init_autoRegisterCombatPathingRequestSearchWander() {
 }
 }   // namespace f4m_142abf7c0
 
-// @f4 0x142abf850
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142abf860 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142abf860
-
 // @f4 0x142abf8d0
 // `dynamic initializer for 'registerCombatSearchLockData''   combatbehaviorsearch.cpp:353
 namespace f4m_142abf8e0 {
@@ -10731,48 +10143,6 @@ int InitCombatSearchLockDataCreator_142abf8e0() {
     return atexit(destroy_registerCombatSearchLockData);
 }
 }   // namespace f4m_142abf8e0
-
-// @f4 0x142abf9e0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142abf9f0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ada034;
-extern float DAT_145ada038;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ada034 = fBS2HkScaleSC_f;
-	DAT_145ada038 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142abf9f0
-
-// @f4 0x142abfa10
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142abfa20 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ada024;
-extern float DAT_145ada028;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ada024 = fHk2BSScaleSC;
-	DAT_145ada028 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142abfa20
-
-// @f4 0x142bed1b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bed1c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bed1c0
 
 // @f4 0x142bed1c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

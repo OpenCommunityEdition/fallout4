@@ -8,6 +8,10 @@ class __declspec(dllexport) ImageSpaceEffectGetHit;
 class __declspec(dllexport) ImageSpaceEffectRadialBlur;
 class __declspec(dllexport) OldScreenEffectControl;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
@@ -16,9 +20,17 @@ class __declspec(dllexport) OldScreenEffectControl;
 #include "bscore/bstpointbase.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/imagespaceeffectblur.h"
 #include "bsshader/imagespaceeffectgethit.h"
 #include "bsshader/imagespaceeffectradialblur.h"
@@ -27,7 +39,9 @@ class __declspec(dllexport) OldScreenEffectControl;
 #include "game/interface/interface3drenderer.h"
 #include "game/interface/menus/hudmenu.h"
 #include "game/interface/pipboymanager.h"
+#include "game/interface/pipboymanager.local.h"
 #include "game/magic/magictarget.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
 
 template void BSTGlobalEvent::Notify<IsPipboyActiveEvent>(IsPipboyActiveEvent const &);

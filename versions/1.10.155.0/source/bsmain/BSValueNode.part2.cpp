@@ -74,127 +74,6 @@ BSValueNode* BSValueNode::BSValueNode_CreateClone(NiCloningProcess_141cadff0* pr
 }
 }   // namespace f4m_141cadff0
 
-// @f4 0x141cae0a0
-// BSValueNode::CopyMembers   bsvaluenode.cpp:88
-namespace f4m_141cae0b0 {
-class BSNiNode;
-class NiCloningProcess;
-
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
-
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(rhs.m_pObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class BSValueNode;
-
-class BSNiNode
-{
-public:
-    // src: PC_PDB_2019 0x141cd4700
-    void CopyMembers(BSNiNode*, NiCloningProcess&);
-
-    uint8_t unknown000[0x140];
-};
-
-class BSValueNode : public BSNiNode
-{
-public:
-    void CopyMembers(BSValueNode*, NiCloningProcess&);
-
-    uint8_t unknown140;
-    uint8_t unknown141[0x3];
-    uint32_t iValue;
-    NiPointer<NiObject> spReservedObject;
-};
-
-// src: PC_PDB_2019 0x141cae0b0 (function name)
-// src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
-void BSValueNode::CopyMembers(BSValueNode* dest, NiCloningProcess& cloneData)
-{
-    BSNiNode::CopyMembers(dest, cloneData);
-    dest->iValue = this->iValue;
-    dest->unknown140 = this->unknown140;
-    dest->spReservedObject = this->spReservedObject;
-}
-}   // namespace f4m_141cae0b0
-
 // @f4 0x141cae120
 // BSValueNode::LoadBinary   bsvaluenode.cpp:105
 namespace f4m_141cae130 {
@@ -294,18 +173,6 @@ void LoadBinary(ValueNodeStreamView* node, PairStream& stream)
     PairLoadBinary(stream, node->valueFlags);
 }
 }   // namespace f4m_141cae130
-
-// @f4 0x141cae1a0
-// BSValueNode::LinkObject   bsvaluenode.cpp:126
-namespace f4m_141cae1b0 {
-void NiNode_LinkObject();
-
-void BSValueNode_LinkObject(void)
-{
-    NiNode_LinkObject();
-    return;
-}
-}   // namespace f4m_141cae1b0
 
 // @f4 0x141cae1b0
 // BSValueNode::RegisterStreamables   bsvaluenode.cpp:138
@@ -781,38 +648,6 @@ void ValueNode_141cae4e0::BSValueNode_SetAppCulled(bool flag)
 }
 }   // namespace f4m_141cae4e0
 
-// @f4 0x141cae570
-// BSValueNode::ReserveAssociatedObject   bsvaluenode.cpp:61
-namespace f4m_141cae580 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x148.  src: reasoned name
-struct Holder {
-    char unknown000[0x148];
-    RefObject* object;
-
-    void BSValueNode_ReserveAssociatedObject(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::BSValueNode_ReserveAssociatedObject(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_141cae580
-
 // @f4 0x141cae5b0
 // BSValueNode::UpdateWorldData   bsvaluenode.cpp:222
 namespace f4m_141cae5c0 {
@@ -873,19 +708,6 @@ void BSValueNode::UpdateWorldData(NiUpdateData* apData)
         m_kWorldRotate = NiMatrix3_IDENTITY;
 }
 }   // namespace f4m_141cae5c0
-
-// @f4 0x141cae6f0
-// CreateNS_BSValueNode::Create   bsvaluenode.cpp:187
-namespace f4m_141cae700 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSValueNode_CreateObject();
-
-void CreateNS_BSValueNode_Create(void)
-{
-    BSValueNode_CreateObject();
-    return;
-}
-}   // namespace f4m_141cae700
 
 // @f4 0x141cae710
 // <lambda_314b56da7c7a3f16916a0c129823dea9>::operator()   bsvaluenode.cpp:290
@@ -1035,19 +857,6 @@ void* BSValueNode::BSValueNode_scalar_deleting_destructor(uint32_t flags)
     return this;
 }
 }   // namespace f4m_141caea40
-
-// @f4 0x141caeaf0
-// BSValueNode::SetBillboardWorldZ   bsvaluenode.h:61
-namespace f4m_141caeb00 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt140Mask1(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[320] |= 0x1;
-    } else {
-        fields[320] &= ~0x1;
-    }
-}
-}   // namespace f4m_141caeb00
 
 // @f4 0x142af46b0
 // `dynamic initializer for 'BSValueNode::ms_RTTI''   bsvaluenode.cpp:26

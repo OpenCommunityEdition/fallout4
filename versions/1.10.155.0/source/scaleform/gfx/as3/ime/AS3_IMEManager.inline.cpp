@@ -1,21 +1,28 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_IMEManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) URLBuilder; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ASIMEManager; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) IMEManagerBase; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) IMEManager; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_gfx { class __declspec(dllexport) IMEEventEx; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) LoadQueueEntry; } } }
 
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_movieroot.h"
 #include "scaleform/gfx/as3/ime/as3_imemanager.h"
-#include "scaleform/gfx/as3/obj/display/as3_obj_display_loader.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeeventex.h"
-#include "scaleform/gfx/as3/obj/net/as3_obj_net_urlloader.h"
-#include "scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.h"
 #include "scaleform/gfx/gfx_asimemanager.h"
 #include "scaleform/gfx/gfx_loader.h"
-#include "scaleform/gfx/gfx_textfield.h"
 #include "scaleform/gfx/ime/gfx_imemanager.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager::IMEFuncHandler>::Ptr();
 template Scaleform::Ptr<Scaleform::GFx::AS3::IMEManager>::Ptr(Scaleform::GFx::AS3::IMEManager *);
@@ -36,4 +43,5 @@ template Scaleform::Ptr<Scaleform::GFx::ASIMEManager::IMEFuncHandler>::operator 
 template Scaleform::GFx::AS3::IMEManager * Scaleform::Ptr<Scaleform::GFx::AS3::IMEManager>::operator->() const;
 template Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::operator->() const;
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::AddRef() const;
+template struct Emit<Scaleform::Ptr<Scaleform::GFx::URLBuilder> (Scaleform::GFx::StateBag::*)() const, &Scaleform::GFx::StateBag::GetURLBuilder>;
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::Release();

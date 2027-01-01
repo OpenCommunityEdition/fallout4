@@ -2,37 +2,6 @@
 #include <stdint.h>
 #include <d3d11.h>
 
-// @f4 0x142338760
-// Scaleform::Render::MeshCacheListSet::GetSlotSize   render_meshcache.h:280
-namespace f4m_142338770 {
-// A 24-byte record whose first member is a pointer.
-struct Record24_142338770
-{
-	void* m_object;  // 00
-	void* m_unk08;   // 08
-	void* m_unk10;   // 10
-};
-
-// The object of the record after the one at the index.
-void* Render_MeshCacheListSet_GetSlotSize(Record24_142338770* a_records, int a_index)
-{
-	return a_records[a_index + 1].m_object;
-}
-}   // namespace f4m_142338770
-
-// @f4 0x142338770
-// Scaleform::Render::MeshCacheListSet::GetSlots   render_meshcache.h:279
-namespace f4m_142338780 {
-struct Self142338780 {
-    void* f00;
-    char value08;
-};
-
-void* Render_MeshCacheListSet_GetSlots(Self142338780* self) {
-    return &self->value08;
-}
-}   // namespace f4m_142338780
-
 // @f4 0x142338900
 // Scaleform::Render::D3D1x::MeshCache::Initialize   d3d1x_meshcache.cpp:65
 namespace f4m_142338910 {
@@ -196,15 +165,6 @@ uint8_t D3D1x_MeshCache_LockBuffers(uint64_t arg1)
     return 1;
 }
 }   // namespace f4m_142338b10
-
-// @f4 0x142338b30
-// Scaleform::Render::MeshCache::PostUpdateMesh   render_meshcache.h:654
-namespace f4m_142338b40 {
-// Does nothing (an empty override or callback).
-void Render_MeshCache_PostUpdateMesh()
-{
-}
-}   // namespace f4m_142338b40
 
 // @f4 0x142338fa0
 // Scaleform::Render::D3D1x::MeshCache::Reset   d3d1x_meshcache.cpp:94

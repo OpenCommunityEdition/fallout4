@@ -9,18 +9,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x1402a2c20
-// BGSCharacterMorph::Transform::operator=   bgscharactermorph.cpp:69
-namespace f4m_1402a2c30 {
-struct S_1402a2c30 { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
-void BGSCharacterMorph_Transform_op_assign(S_1402a2c30* self, S_1402a2c30* src)
-{
-    self->f0 = src->f0; self->f1 = src->f1; self->f2 = src->f2;
-    self->f3 = src->f3; self->f4 = src->f4; self->f5 = src->f5;
-    self->f6 = src->f6; self->f7 = src->f7; self->f8 = src->f8;
-}
-}   // namespace f4m_1402a2c30
-
 // @f4 0x1402a2cd0
 // BGSCharacterMorph::Transform::operator+=   bgscharactermorph.cpp:51
 namespace f4m_1402a2ce0 {

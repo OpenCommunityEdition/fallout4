@@ -11,40 +11,6 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 
-// @f4 0x140280b70
-// MovementHandlerAgentAnimationDriven::MovementHandlerAgentAnimationDriven   movementhandleragentanimationdriven.cpp:39
-namespace f4m_140280b80 {
-struct Member20
-{
-	char data[0x38];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	void** pVtable18;
-	Member20 k20;
-	unsigned __int64 u58;
-	unsigned int u60;
-};
-void MovementHandlerAgent_ctor(Object* apThis);
-extern void* DAT_142c68fa8[];
-extern void* DAT_142c69020[];
-void MovementHandlerAgentAnimationDriven_StateData_ctor(void* apThis);
-
-Object* MovementHandlerAgentAnimationDriven_ctor(Object* apThis)
-{
-	MovementHandlerAgent_ctor(apThis);
-	apThis->pVtable = DAT_142c68fa8;
-	apThis->pVtable18 = DAT_142c69020;
-	MovementHandlerAgentAnimationDriven_StateData_ctor(&apThis->k20);
-	apThis->u58 = 0;
-	apThis->u60 = 0;
-	return apThis;
-}
-}   // namespace f4m_140280b80
-
 // @f4 0x140280bf0
 // MovementHandlerAgentAnimationDriven::Activate   movementhandleragentanimationdriven.cpp:54
 namespace f4m_140280c00 {
@@ -179,108 +145,6 @@ void MovementHandlerAgentAnimationDriven_Deactivate(AnimationMovementHandler* ha
     handler->mode = 0;
 }
 }   // namespace f4m_140280cb0
-
-// @f4 0x140280d00
-// MovementHandlerAgentAnimationDriven::RegisterWithController   movementhandleragentanimationdriven.cpp:100
-namespace f4m_140280d10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void MovementHandlerAgentAnimationDriven_RegisterWithController(UnkObject* self, void* value) {
-    self->unk58 = value;
-}
-}   // namespace f4m_140280d10
-
-// @f4 0x140280d10
-// MovementHandlerAgentAnimationDriven::UnregisterWithController   movementhandleragentanimationdriven.cpp:108
-namespace f4m_140280d20 {
-struct Obj {
-    char m_pad_0x0[0x58];
-    void* m_value;
-};
-
-void MovementHandlerAgentAnimationDriven_UnregisterWithController(Obj* self) { if (self->m_value) self->m_value = 0; }
-}   // namespace f4m_140280d20
-
-// @f4 0x140280d30
-// MovementHandlerAgentAnimationDriven::GetAgentType   movementhandleragentanimationdriven.cpp:120
-namespace f4m_140280d40 {
-extern int DAT_1458e1488;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentAnimationDriven_GetAgentType()
-{
-    if ((DAT_1458e1488 & 1) == 0)
-    {
-        DAT_1458e1488 = DAT_1458e1488 | 1;
-        BSFixedString_ctor(typeString_f, "Animation Driven Handler Agent");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_140280d40
-
-// @f4 0x140280d90
-// MovementHandlerAgentAnimationDriven::QClassAgentType   movementhandleragentanimationdriven.cpp:128
-namespace f4m_140280da0 {
-extern int DAT_1458e1488;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentAnimationDriven_QClassAgentType()
-{
-    if ((DAT_1458e1488 & 1) == 0)
-    {
-        DAT_1458e1488 = DAT_1458e1488 | 1;
-        BSFixedString_ctor(typeString_f, "Animation Driven Handler Agent");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_140280da0
-
-// @f4 0x140280df0
-// MovementHandlerAgentAnimationDriven::GetAgentSaveType   movementhandleragentanimationdriven.cpp:137
-namespace f4m_140280e00 {
-// Returns a fixed byte-sized constant.
-unsigned char MovementHandlerAgentAnimationDriven_GetAgentSaveType() { return 0x82; }
-}   // namespace f4m_140280e00
-
-// @f4 0x140280e00
-// MovementHandlerAgentAnimationDriven::QClassAgentSaveType   movementhandleragentanimationdriven.cpp:145
-namespace f4m_140280e10 {
-// Returns a fixed flag byte.
-unsigned char MovementHandlerAgentAnimationDriven_QClassAgentSaveType()
-{
-    return 0x82;
-}
-}   // namespace f4m_140280e10
-
-// @f4 0x140281210
-// MovementHandlerAgentAnimationDriven::UpdateLargeDelta   movementhandleragentanimationdriven.cpp:225
-namespace f4m_140281220 {
-// Does nothing (an empty override or callback).
-void MovementHandlerAgentAnimationDriven_UpdateLargeDelta()
-{
-}
-}   // namespace f4m_140281220
 
 // @f4 0x140281220
 // MovementHandlerAgentAnimationDriven::SaveGame   movementhandleragentanimationdriven.cpp:233
@@ -478,123 +342,6 @@ void MovementHandlerAgentAnimationDriven::LoadGame(BSPathingStreamRead& arStream
 }
 }   // namespace f4m_1402812c0
 
-// @f4 0x140281380
-// <lambda_f683f703df81029a8778fbc5bbb28c15>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140281390 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f683f703_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140281390
-
-// @f4 0x140281400
-// <lambda_029f7e6b5bf8b4428d9c998c3ddded06>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140281410 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_029f7e6b_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140281410
-
-// @f4 0x140281490
-// <lambda_cc6e57e2a6f06ce4b367948519cef671>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402814a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cc6e57e2_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402814a0
-
-// @f4 0x1402814e0
-// <lambda_cc6e57e2a6f06ce4b367948519cef671>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402814f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cc6e57e2(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402814f0
-
-// @f4 0x140281560
-// <lambda_8103899690b1a0e2d3ed59ea4030cef4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140281570 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_81038996_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140281570
-
-// @f4 0x140281580
-// <lambda_8103899690b1a0e2d3ed59ea4030cef4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140281590 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_81038996(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140281590
-
 // @f4 0x140281c00
 // MovementVector::MovementVector   movementtypes.h:70
 namespace f4m_140281c10 {
@@ -641,52 +388,6 @@ S140281c10* MovementVector_ctor(S140281c10* self, int type, const V3_140281c10* 
     return self;
 }
 }   // namespace f4m_140281c10
-
-// @f4 0x140281ca0
-// MovementHandlerAgentAnimationDriven::StateData::StateData   movementhandleragentanimationdriven.h:90
-namespace f4m_140281cb0 {
-struct Object;
-
-struct Object
-{
-	unsigned int u0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
-	float f18;
-	float f1c;
-	float f20;
-	float f24;
-	float f28;
-	float f2c;
-	float f30;
-};
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-Object* MovementHandlerAgentAnimationDriven_StateData_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->f4 = NiPoint3_ZERO;
-	apThis->f8 = DAT_145c08da4;
-	apThis->fc = DAT_145c08da8;
-	apThis->f10 = NiPoint3_ZERO;
-	apThis->f14 = DAT_145c08da4;
-	apThis->f18 = DAT_145c08da8;
-	apThis->f1c = NiPoint3_ZERO;
-	apThis->f20 = DAT_145c08da4;
-	apThis->f24 = DAT_145c08da8;
-	apThis->f28 = NiPoint3_ZERO;
-	float v0 = DAT_145c08da4;
-	apThis->f2c = v0;
-	apThis->f30 = DAT_145c08da8;
-	return apThis;
-}
-}   // namespace f4m_140281cb0
 
 // @f4 0x1402822d0
 // MovementVector::GetDirection   movementtypes.h:106
@@ -829,65 +530,6 @@ int init_HandleEntries() {
 }
 }   // namespace f4m_1429be760
 
-// @f4 0x1429be790
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429be7a0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429be7a0
-
-// @f4 0x1429be7e0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429be7f0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429be7f0
-
-// @f4 0x1429be910
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429be920 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429be920
-
-// @f4 0x1429be930
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429be940 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429be940
-
-// @f4 0x1429be950
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429be960 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429be960
-
 // @f4 0x142b61750
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b61760 {
@@ -922,16 +564,6 @@ void ReleaseObjectHandleTable_142b61760()
 }
 }   // namespace f4m_142b61760
 
-// @f4 0x142b617c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b617d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b617d0
-
 // @f4 0x142b617d0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentAnimationDriven''
 namespace f4m_142b617e0 {
@@ -945,14 +577,3 @@ void destroy_autoRegisterMovementHandlerAgentAnimationDriven()
     DAT_1458e1478 = &DAT_142c69048;
 }
 }   // namespace f4m_142b617e0
-
-// @f4 0x142b617f0
-// `MovementHandlerAgentAnimationDriven::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142b61800 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142b61800

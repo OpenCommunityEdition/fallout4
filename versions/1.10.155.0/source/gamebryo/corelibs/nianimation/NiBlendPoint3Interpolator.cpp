@@ -1,13 +1,39 @@
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendpoint3interpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+NiBlendPoint3Interpolator::NiBlendPoint3Interpolator(bool bManagerControlled, float fWeightThreshold, unsigned char ucArraySize) :
+                                                     NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize),
+                                                     m_kPoint3Value(NiInterpolator::INVALID_POINT3), m_bValidValue(false) {}
+
+NiBlendPoint3Interpolator::NiBlendPoint3Interpolator() : m_kPoint3Value(NiInterpolator::INVALID_POINT3), m_bValidValue(false) {}
+
 bool NiBlendPoint3Interpolator::IsPoint3ValueSupported() const {
     return true;
+}
+
+bool NiBlendPoint3Interpolator::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator) const {
+    return pkInterpolator->IsPoint3ValueSupported();
+}
+
+bool NiBlendPoint3Interpolator::StoreSingleValue(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue) {
+    float fValue = (m_uFlags.QFlags() & 1) != 0 ? m_fSingleTime : fTime;
+    if (fValue != NiBlendInterpolator::INVALID_TIME) {
+        if (m_pkSingleInterpolator->Update(fValue, pkInterpTarget, m_kPoint3Value)) {
+            kValue = m_kPoint3Value;
+            return true;
+        }
+        m_kPoint3Value = NiInterpolator::INVALID_POINT3;
+        kValue = m_kPoint3Value;
+        return false;
+    }
+    return false;
 }
 
 bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue) {
@@ -20,6 +46,12 @@ bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET *pkInterpTarget,
     }
     m_fLastTime = fTime;
     return bReturnValue;
+}
+
+void NiBlendPoint3Interpolator::CopyMembers(NiBlendPoint3Interpolator *pkDest, NiCloningProcess &kCloning) {
+    NiBlendInterpolator::CopyMembers(pkDest, kCloning);
+    pkDest->m_kPoint3Value = m_kPoint3Value;
+    pkDest->m_bValidValue = m_bValidValue;
 }
 
 namespace CreateNS_NiBlendPoint3Interpolator {

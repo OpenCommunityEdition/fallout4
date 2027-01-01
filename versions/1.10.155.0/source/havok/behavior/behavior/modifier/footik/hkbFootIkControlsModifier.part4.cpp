@@ -6,45 +6,6 @@
 #include <new>
 #include <emmintrin.h>
 
-// @f4 0x141ed79f0
-// hkbFootIkControlsModifier::activate   hkbfootikcontrolsmodifier.cpp:64
-namespace f4m_141ed7a00 {
-struct Source_141ed7a00
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-struct Result_141ed7a00
-{
-    void* data;
-    uint32_t count;
-};
-
-Result_141ed7a00* hkbFootIkDriver_getInternalLegData(void* object);
-void hkbFootIkControlsModifierUtils_setLegOutputProperties(void* dest, void* data, uint32_t count);
-
-void hkbFootIkControlsModifier_activate(void* dest, Source_141ed7a00** source)
-{
-    void* object = (*source)->unk58;
-    if (object)
-    {
-        Result_141ed7a00* result = hkbFootIkDriver_getInternalLegData(object);
-        hkbFootIkControlsModifierUtils_setLegOutputProperties(dest, result->data, result->count);
-    }
-}
-}   // namespace f4m_141ed7a00
-
 // @f4 0x141ed7a30
 // hkbFootIkControlsModifier::update   hkbfootikcontrolsmodifier.cpp:95
 namespace f4m_141ed7a40 {

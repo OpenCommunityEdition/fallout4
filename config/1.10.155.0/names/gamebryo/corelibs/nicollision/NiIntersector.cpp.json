@@ -1,10 +1,5 @@
 {
 "2": {
 "?NiIntersector_Find@CollisionSolver@f4m_141bfbcc0@@QEAAXAEBUPoint3@2@0@Z": "?Find@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z"
-},
-"3": {
-"?DAT_142e1c1b8@f4m_141bfbc10@@3PAEA": "??_7NiIntersector@@6B@",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?NiIntersector_ctor@f4m_141bfbc10@@YAPEAUObject@1@PEAU21@MMMH@Z": "??0NiIntersector@@QEAA@MMMH@Z"
 }
 }

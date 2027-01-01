@@ -1,8 +1,6 @@
 {
 "2": {
-"?NiAVObjectPalette_CopyMembers@f4m_141bc9a70@@YAXXZ": "?CopyMembers@NiAVObjectPalette@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiAVObjectPalette_ms_RTTI@f4m_142aefad0@@3UTypeRegistration@1@A": "?ms_RTTI@NiAVObjectPalette@@2VNiRTTI@@B",
-"?NiObject_CopyMembers@f4m_141bc9a70@@YAXXZ": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiObject_ms_RTTI@f4m_142aefad0@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142aefad0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142aefad0@@YAXXZ": "`dynamic initializer for 'NiAVObjectPalette::ms_RTTI''"

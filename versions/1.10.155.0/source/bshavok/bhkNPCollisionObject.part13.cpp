@@ -6,28 +6,6 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 
-// @f4 0x141d7f250
-// bhkNPCollisionObject::IsbhkNPCollisionObject   bhknpcollisionobject.cpp:1078
-namespace f4m_141d7f260 {
-class bhkNPCollisionObject;
-
-bhkNPCollisionObject* bhkNPCollisionObject_IsbhkNPCollisionObject(bhkNPCollisionObject* self)
-{
-    return self;
-}
-}   // namespace f4m_141d7f260
-
-// @f4 0x141d7f260
-// bhkNPCollisionObject::Getbhk   bhknpcollisionobject.cpp:632
-namespace f4m_141d7f270 {
-struct Obj {
-    char m_pad_0x0[0x88];
-    void* m_value;
-};
-
-void* bhkNPCollisionObject_Getbhk(Obj* self) { return self->m_value; }
-}   // namespace f4m_141d7f270
-
 // @f4 0x141d7f270
 // bhkNPCollisionObject::Getbhk   bhknpcollisionobject.cpp:648
 namespace f4m_141d7f280 {
@@ -113,40 +91,6 @@ void* bhkNPCollisionObject_Getbhk_2(TableOwner* owner, const int* handle)
 }
 }   // namespace f4m_141d7f2f0
 
-// @f4 0x141d7f360
-// bhkNPCollisionObject::GetbhkNPCollisionObject   bhknpcollisionobject.cpp:655
-namespace f4m_141d7f370 {
-struct FUN_141d7f370_Object
-{
-    uint8_t unk00[0x100];
-    void* unk_100;
-};
-
-struct FUN_141d7f370_Target
-{
-    void* vtable;
-    uint8_t unk08[0xc8];
-    void* func;
-};
-
-extern "C" int32_t bhkNPCollisionObject_GetbhkNPCollisionObject(FUN_141d7f370_Object* self)
-{
-    if (self != nullptr)
-    {
-        void* target = self->unk_100;
-        if (target != nullptr)
-        {
-            FUN_141d7f370_Target* targetObj = (FUN_141d7f370_Target*)target;
-            void** vtable = (void**)targetObj->vtable;
-            typedef int32_t (*VFn)(void*);
-            return ((VFn*)vtable)[0xc8 / 8](targetObj);
-        }
-    }
-
-    return 0;
-}
-}   // namespace f4m_141d7f370
-
 // @f4 0x141d7f390
 // bhkNPCollisionObject::CreateInstance   bhknpcollisionobject.cpp:600
 namespace f4m_141d7f3a0 {
@@ -201,33 +145,6 @@ void Object_141d7f3a0::bhkNPCollisionObject_CreateInstance(void* arg)
     }
 }
 }   // namespace f4m_141d7f3a0
-
-// @f4 0x141d7f480
-// bhkNPCollisionObject::hktoNiTransform   bhknpcollisionobject.cpp:49
-namespace f4m_141d7f490 {
-// Does nothing (an empty override or callback).
-void bhkNPCollisionObject_hktoNiTransform()
-{
-}
-}   // namespace f4m_141d7f490
-
-// @f4 0x141d7f490
-// bhkNPCollisionObject::NitohkTransform   bhknpcollisionobject.cpp:50
-namespace f4m_141d7f4a0 {
-// Does nothing (an empty override or callback).
-void bhkNPCollisionObject_NitohkTransform()
-{
-}
-}   // namespace f4m_141d7f4a0
-
-// @f4 0x141d7f4a0
-// bhkNPCollisionObject::ClearVelocities   bhknpcollisionobject.cpp:51
-namespace f4m_141d7f4b0 {
-// Does nothing (an empty override or callback).
-void bhkNPCollisionObject_ClearVelocities()
-{
-}
-}   // namespace f4m_141d7f4b0
 
 // @f4 0x141d7f4b0
 // bhkNPCollisionObject::AddToWorld   bhknpcollisionobject.cpp:492
@@ -349,28 +266,6 @@ void bhkNPCollisionObject::AddToWorld(bhkWorld* arWorld) {
     }
 }
 }   // namespace f4m_141d7f4c0
-
-// @f4 0x141d7f630
-// bhkNPCollisionObject::RemoveFromWorld   bhknpcollisionobject.cpp:524
-namespace f4m_141d7f640 {
-struct Part;
-void bhkPhysicsSystem_RemoveFromWorld(Part* part);
-
-// An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
-    char unknown000[0x20];
-    Part* part;
-
-    void bhkNPCollisionObject_RemoveFromWorld();
-};
-
-// Hands the part on when there is one.
-void Owner::bhkNPCollisionObject_RemoveFromWorld()
-{
-    if (part)
-        bhkPhysicsSystem_RemoveFromWorld(part);
-}
-}   // namespace f4m_141d7f640
 
 // @f4 0x141d7f650
 // bhkNPCollisionObject::GetBody   bhknpcollisionobject.cpp:532
@@ -583,77 +478,6 @@ uint32_t* bhkNPCollisionObject_GetBodyId(IndexedSource_141d7f7c0* self, uint32_t
     return result;
 }
 }   // namespace f4m_141d7f7c0
-
-// @f4 0x141d7f800
-// bhkNPCollisionObject::GetShape   bhknpcollisionobject.cpp:978
-namespace f4m_141d7f810 {
-extern "C" void* bhkPhysicsSystem_getWorld(void* self);
-extern "C" void* bhkNPCollisionObject_GetBody(void* self);
-extern "C" void* bhkPhysicsSystem_GetBodyCinfo(void* self, uint32_t index);
-
-struct Cls_141d7f810 {
-    uint8_t unk00[0x20];
-    void* ptr20;
-    uint32_t unk28;
-};
-
-extern "C" void* bhkNPCollisionObject_GetShape(Cls_141d7f810* self)
-{
-    void* result = bhkPhysicsSystem_getWorld(self->ptr20);
-    if (result != nullptr) {
-        void* p = bhkNPCollisionObject_GetBody(self);
-        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x48);
-    }
-    void* p = bhkPhysicsSystem_GetBodyCinfo(self->ptr20, self->unk28);
-    return *reinterpret_cast<void**>(p);
-}
-}   // namespace f4m_141d7f810
-
-// @f4 0x141d7f850
-// bhkNPCollisionObject::GetWorld   bhknpcollisionobject.cpp:1003
-namespace f4m_141d7f860 {
-struct Part;
-int bhkPhysicsSystem_getWorld(Part* part);
-
-// An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
-    char unknown000[0x20];
-    Part* part;
-
-    int bhkNPCollisionObject_GetWorld();
-};
-
-// Hands the part on when there is one.
-int Owner::bhkNPCollisionObject_GetWorld()
-{
-    if (part)
-        return bhkPhysicsSystem_getWorld(part);
-    return 0;
-}
-}   // namespace f4m_141d7f860
-
-// @f4 0x141d7f870
-// bhkNPCollisionObject::AccessWorld   bhknpcollisionobject.cpp:1010
-namespace f4m_141d7f880 {
-struct Part;
-int bhkPhysicsSystem_accessWorld(Part* part);
-
-// An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
-    char unknown000[0x20];
-    Part* part;
-
-    int bhkNPCollisionObject_AccessWorld();
-};
-
-// Hands the part on when there is one.
-int Owner::bhkNPCollisionObject_AccessWorld()
-{
-    if (part)
-        return bhkPhysicsSystem_accessWorld(part);
-    return 0;
-}
-}   // namespace f4m_141d7f880
 
 // @f4 0x141d7f890
 // bhkNPCollisionObject::GetLinearVelocity   bhknpcollisionobject.cpp:662

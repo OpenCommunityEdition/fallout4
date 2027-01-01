@@ -27,7 +27,6 @@
 "??_7BSIStateManagerStateListener@BSIStateManagerModifier@f4m_141f67cf0@@6B@": "??_7BSIStateManagerStateListener@BSIStateManagerModifier@@6B@",
 "??_7BSIStateManagerStateListener@BSIStateManagerModifier@f4m_141f67d60@@6B@": "??_7BSIStateManagerStateListener@BSIStateManagerModifier@@6B@",
 "?AllocAndConstruct_141f67e30@f4m_141f67e30@@YAPEAXPEAX@Z": "?cloneNode@BSIStateManagerModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
-"?BSIStateManagerModifier_BSIStateManagerStateListener_clone@f4m_141f67fe0@@YAPEAXPEAX@Z": "?clone@BSIStateManagerStateListener@BSIStateManagerModifier@@UEAAPEAVhkbStateListener@@XZ",
 "?BSIStateManagerModifier_dtor@f4m_141f68530@@YAXPEAX@Z": "??1BSIStateManagerModifier@@UEAA@XZ",
 "?DeleteBSIStateManagerModifier@f4m_141f68530@@YAPEAXPEAXI@Z": "??_EBSIStateManagerModifier@@UEAAPEAXI@Z",
 "?OnStateEntry@BSIStateManagerModifier@f4m_141f68060@@IEAAXAEBVhkbContext@2@AEAVhkbStateMachine@2@@Z": "?OnStateEntry@BSIStateManagerModifier@@IEAAXAEBVhkbContext@@AEAVhkbStateMachine@@@Z",

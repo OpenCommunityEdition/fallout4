@@ -755,15 +755,6 @@ namespace BSMaterialDB
 }
 }   // namespace f4m_141c9d2f0
 
-// @f4 0x141c9d7b0
-// BSMaterialDB::QueuedHandles::OnErrorImpl   bsmaterialdb.cpp:291
-namespace f4m_141c9d7c0 {
-// Does nothing (an empty override or callback).
-void BSMaterialDB_QueuedHandles_OnErrorImpl()
-{
-}
-}   // namespace f4m_141c9d7c0
-
 // @f4 0x141c9d7c0
 // BSMaterialDB::QueuedHandles::TryCompleteTask   bsmaterialdb.cpp:298
 namespace f4m_141c9d7d0 {
@@ -794,56 +785,6 @@ void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apName)
 	return apThis;
 }
 }   // namespace f4m_141c9d800
-
-// @f4 0x141c9d830
-// BSMaterialDB::NameContext::~NameContext   bsmaterialdb.cpp:39
-namespace f4m_141c9d840 {
-// Does nothing (an empty override or callback).
-void BSMaterialDB_NameContext_dtor()
-{
-}
-}   // namespace f4m_141c9d840
-
-// @f4 0x141c9d850
-// <lambda_f80d9ef277df4c444c2c5035a2cabcf0>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141c9d860 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f80d9ef2_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141c9d860
-
-// @f4 0x141c9d9b0
-// <lambda_a4564b34b0c2960e3b7e091236be102c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141c9d9c0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_a4564b34_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141c9d9c0
-
-// @f4 0x141c9d9d0
-// <lambda_a4564b34b0c2960e3b7e091236be102c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141c9d9e0 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force_2(void* apManager, void* apArg);
-
-bool lambda_a4564b34(void* apArg)
-{
-	BSResource_EntryDB_Force_2(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_141c9d9e0
 
 // @f4 0x141c9da40
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acquire   bsresourceentrycache.h:415

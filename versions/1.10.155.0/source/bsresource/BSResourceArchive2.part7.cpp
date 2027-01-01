@@ -119,23 +119,6 @@ StreamOpenedEvent::StreamOpenedEvent(BSFixedString&& amStreamName, BSFixedString
 }
 }   // namespace f4m_141b6f440
 
-// @f4 0x141b6f480
-// BSResource::Archive2::StreamOpenedEvent::~StreamOpenedEvent   bsresourcearchive2.cpp:1920
-namespace f4m_141b6f490 {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
-
-void BSFixedString_dtor(Object* obj);
-
-void Archive2_StreamOpenedEvent_dtor(Object* obj)
-{
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
-    BSFixedString_dtor(obj);
-}
-}   // namespace f4m_141b6f490
-
 // @f4 0x141b6f5e0
 // BSResource::Archive2::DataReader::Reset   bsresourcearchive2.cpp:409
 namespace f4m_141b6f5f0 {
@@ -210,45 +193,6 @@ ErrorCode DataReader::Reset() const
 } // namespace Archive2
 } // namespace BSResource
 }   // namespace f4m_141b6f5f0
-
-// @f4 0x141b6f630
-// BSResource::Archive2::DataReader::GetData   bsresourcearchive2.cpp:386
-namespace f4m_141b6f640 {
-void* DataReader_DataLoader_GetData(void* owner, void* object, void* a, void* b);
-
-struct Object_141b6f640 {
-    void* unk00;   // 00
-    void* owner;   // 08
-};
-
-// src: reasoned; DataReader_DataLoader_GetData on the owner with this object and the two values. Name unknown.
-void* Archive2_DataReader_GetData(Object_141b6f640* object, void* a, void* b)
-{
-    return DataReader_DataLoader_GetData(object->owner, object, a, b);
-}
-}   // namespace f4m_141b6f640
-
-// @f4 0x141b6f650
-// BSResource::Archive2::DataReader::NextString   bsresourcearchive2.cpp:393
-namespace f4m_141b6f660 {
-int DataReader_StringLoader_NextString(void* resource, void* object);
-
-struct Object_141b6f660 {
-    void* unk00;      // 00
-    void* unk08;      // 08
-    void* resource;   // 10
-};
-
-// src: reasoned; DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource. Name unknown.
-int Archive2_DataReader_NextString(Object_141b6f660* object)
-{
-    void* resource = object->resource;
-    if (resource) {
-        return DataReader_StringLoader_NextString(resource, object);
-    }
-    return 8;
-}
-}   // namespace f4m_141b6f660
 
 // @f4 0x141b6f670
 // BSResource::Archive2::DataReader::QCurrentString   bsresourcearchive2.cpp:399
@@ -410,50 +354,6 @@ void KillArchive2ResourceManager()
 }
 }   // namespace f4m_141b70390
 
-// @f4 0x141b70480
-// BSResource::Archive2::ReaderStream::~ReaderStream   bsresourcearchive2.cpp:1458
-namespace f4m_141b70490 {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void* DAT_142e135b8;
-extern "C" void* DAT_142e134d8;
-
-struct Cls_141b70490 {
-    void* vtable;
-    uint8_t unk08[8];
-    void* unk10;
-    uint8_t unk18[0x10];
-    void* unk28;
-};
-
-struct RefCounted_141b70490 {
-    void* vtable;
-    uint8_t unk08[4];
-    volatile long refCount;
-};
-
-extern "C" void Archive2_ReaderStream_dtor(Cls_141b70490* self)
-{
-    self->vtable = &DAT_142e135b8;
-    BSFixedString_dtor(&self->unk28);
-    RefCounted_141b70490* rc = static_cast<RefCounted_141b70490*>(self->unk10);
-    if (rc != nullptr) {
-        long eax = rc->refCount;
-        long edx;
-        long r8d;
-        do {
-            edx = eax;
-            r8d = eax - 0x1000;
-            eax = _InterlockedCompareExchange(&rc->refCount, r8d, eax);
-        } while (eax != edx);
-        if ((r8d & 0xfffff000) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
-        }
-    }
-    self->vtable = &DAT_142e134d8;
-}
-}   // namespace f4m_141b70490
-
 // @f4 0x141b704f0
 // BSResource::Archive2::ReaderStream::ReaderStream   bsresourcearchive2.cpp:1454
 namespace f4m_141b70500 {
@@ -525,30 +425,6 @@ ReaderStream* Archive2_ReaderStream_ctor(ReaderStream* stream, const ReaderStrea
     return stream;
 }
 }   // namespace f4m_141b70500
-
-// @f4 0x141b705b0
-// BSResource::Archive2::ReaderStream::DoClone   bsresourcearchive2.cpp:1466
-namespace f4m_141b705c0 {
-// BSResource::Archive2::ReaderStream::DoClone  // src: PDB 1.10.155
-
-extern "C" unsigned char DAT_1438cc980[];
-extern "C" unsigned int DAT_1438cce00;
-
-void* MemoryManager_Allocate(void* cbuffer, uint32_t size, uint32_t alignment, bool alignmentRequired);
-void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);
-void* Archive2_ReaderStream_ctor(void* dst, void* src);
-void BSTSmartPointer_op_assign(void* result, void* stream);
-
-void Archive2_ReaderStream_DoClone(void* self, void* result)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    void* clone = MemoryManager_Allocate(DAT_1438cc980, 0x40, 0, false);
-    if (clone != nullptr)
-        clone = Archive2_ReaderStream_ctor(clone, self);
-    BSTSmartPointer_op_assign(result, clone);
-}
-}   // namespace f4m_141b705c0
 
 // @f4 0x141b70620
 // BSResource::Archive2::ReaderStream::DoOpen   bsresourcearchive2.cpp:1577
@@ -740,16 +616,6 @@ uint32_t ReaderStream::Archive2_ReaderStream_DoRead(void* buffer, uint64_t bytes
 }
 }   // namespace f4m_141b707a0
 
-// @f4 0x141b708d0
-// BSResource::Archive2::ReaderStream::DoWrite   bsresourcearchive2.cpp:1764
-namespace f4m_141b708e0 {
-// src: REASONED clears the output field and returns the constant result.
-uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* output) {
-    output[0] = 0;
-    return 0x8;
-}
-}   // namespace f4m_141b708e0
-
 // @f4 0x141b708f0
 // BSResource::Archive2::ReaderStream::DoPrefetchAll   bsresourcearchive2.cpp:1850
 namespace f4m_141b70900 {
@@ -806,49 +672,6 @@ ErrorCode ReaderStream::DoPrefetchAll(uint32_t priority) const
 }
 }   // namespace f4m_141b70900
 
-// @f4 0x141b70930
-// BSResource::Archive2::ReaderStream::DoClose   bsresourcearchive2.cpp:1636
-namespace f4m_141b70940 {
-class ReaderStream;
-
-void Archive2_ReaderStream_DestroyStandardContext(ReaderStream* stream);
-void Archive2_ReaderStream_DestroyPlatformContext(ReaderStream* stream);
-
-// A stream over a file inside an archive: its flags at 0x3c (0x100: zlib-compressed, 0x200: the other compression).  src: modding community (CommonLibF4 BSResource::Archive2::ReaderStream)
-class ReaderStream {
-public:
-    void DoClose();
-
-    char unk00[0x3c];
-    uint32_t flags;
-};
-
-// Closes the archived file: frees the decompressor it used and clears the compression bits.  src: modding community (CommonLibF4 + Address Library)
-void ReaderStream::DoClose()
-{
-    if (flags & 0x100) {
-        Archive2_ReaderStream_DestroyStandardContext(this);
-    } else if (flags & 0x200) {
-        Archive2_ReaderStream_DestroyPlatformContext(this);
-    }
-    flags &= ~0x300;
-}
-}   // namespace f4m_141b70940
-
-// @f4 0x141b70980
-// BSResource::Archive2::ReaderStream::DoGetName   bsresourcearchive2.cpp:1857
-namespace f4m_141b70990 {
-uint64_t BSFixedString_op_assign(uint64_t, uint64_t);
-uint64_t BSFixedString_QLength(uint64_t);
-
-bool Archive2_ReaderStream_DoGetName(uint64_t arg1, uint64_t arg2)
-{
-    BSFixedString_op_assign(arg2, arg1 + 0x28);
-    const uint64_t callResult2 = BSFixedString_QLength(arg1 + 0x28);
-    return static_cast<uint32_t>(callResult2) != 0;
-}
-}   // namespace f4m_141b70990
-
 // @f4 0x141b70c70
 // BSResource::Archive2::ReaderStream::DoGetKey   bsresourcearchive2.cpp:1869
 namespace f4m_141b70c80 {
@@ -880,22 +703,6 @@ uint64_t ReaderStream::DoGetKey() const
     return source->DoGetKey() | startOffset;
 }
 }   // namespace f4m_141b70c80
-
-// @f4 0x141b70ca0
-// BSResource::Archive2::ReaderStream::DoGetIsFromArchive   bsresourcearchive2.cpp:1907
-namespace f4m_141b70cb0 {
-namespace BSResource {
-    namespace Archive2 {
-        class ReaderStream;
-    }
-}
-
-// src: RTTI (slot 19 of BSResource::Archive2::ReaderStream's vtable); the function's name is not known. It returns true.
-bool Archive2_ReaderStream_DoGetIsFromArchive(BSResource::Archive2::ReaderStream* object)
-{
-    return true;
-}
-}   // namespace f4m_141b70cb0
 
 // @f4 0x141b70ec0
 // BSResource::Archive2::ReaderStream::StandardRead   bsresourcearchive2.cpp:1655
@@ -2831,33 +2638,6 @@ Object* Index_CursorWithEntry_ctor(Object* apThis)
 }
 }   // namespace f4m_141b74470
 
-// @f4 0x141b744a0
-// BSResource::Archive2::DataReader::DataLoader::DataLoader   bsresourcearchive2.cpp:79
-namespace f4m_141b744b0 {
-extern "C" void MemoryManager_AutoScrapBuffer_ctor_2(void* self, uint32_t size, uint32_t align);
-
-struct FUN_141b744b0_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
-extern "C" FUN_141b744b0_Struct* DataReader_DataLoader_ctor(FUN_141b744b0_Struct* self, uint64_t param)
-{
-    MemoryManager_AutoScrapBuffer_ctor_2(self, 0x100000, 8);
-    self->unk08 = 0;
-    self->unk10 = param;
-    std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk18 = param;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    return self;
-}
-}   // namespace f4m_141b744b0
-
 // @f4 0x141b74580
 // BSResource::Archive2::Index::Entry::Entry   bsresourcearchive2.cpp:549
 namespace f4m_141b74590 {
@@ -3794,50 +3574,6 @@ extern "C" void Index_CursorWithEntry_dtor(TargetObject* self)
 }
 }   // namespace f4m_141b75540
 
-// @f4 0x141b75560
-// BSResource::Archive2::DataReader::DataLoader::~DataLoader   bsresourcearchive2.cpp:81
-namespace f4m_141b75570 {
-class SharedResource
-{
-public:
-	virtual void DeletingDestructor(uint32_t a_flags);  // 00
-
-	void Release()
-	{
-		long current = state;
-		long expected;
-		long newValue;
-		do {
-			expected = current;
-			newValue = expected - 0x1000;
-			current = _InterlockedCompareExchange(&state, newValue, expected);
-		} while (current != expected);
-		if ((newValue & 0xFFFFF000) == 0)
-			DeletingDestructor(1);
-	}
-
-	uint32_t unk08;  // 08
-	long     state;  // 0C
-};
-
-class ResourceUser
-{
-public:
-	void MemoryManager_AutoScrapBuffer_dtor();  // base cleanup
-	void DataReader_DataLoader_dtor();
-
-	uint64_t        unk00;     // 00
-	SharedResource* resource;  // 08
-};
-
-void ResourceUser::DataReader_DataLoader_dtor()
-{
-	if (resource)
-		resource->Release();
-	MemoryManager_AutoScrapBuffer_dtor();
-}
-}   // namespace f4m_141b75570
-
 // @f4 0x141b755c0
 // BSResource::Archive2::Index::Entry::~Entry   bsresourcearchive2.cpp:579
 namespace f4m_141b755d0 {
@@ -4464,37 +4200,6 @@ void* Index_Loose_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141b76260
-
-// @f4 0x141b76370
-// BSResource::Archive2::ReaderStream::`scalar deleting destructor'
-namespace f4m_141b76380 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace BSResource {
-    namespace Archive2 {
-        class ReaderStream;
-    }
-}
-
-void Archive2_ReaderStream_dtor(BSResource::Archive2::ReaderStream* object);  // BSResource::Archive2::ReaderStream's destructor
-
-// src: RTTI (slot 0 of BSResource::Archive2::ReaderStream's vtable, .?AVReaderStream@Archive2@BSResource@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSResource::Archive2::ReaderStream* object, unsigned int flags)
-{
-    Archive2_ReaderStream_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b76380
 
 // @f4 0x141b763d0
 // BSResource::Archive2::ReaderStream::StandardContext::`scalar deleting destructor'

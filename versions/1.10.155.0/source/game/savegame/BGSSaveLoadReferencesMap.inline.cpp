@@ -6,10 +6,14 @@
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/savegame/bgssaveloadchangesmap.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/bgssaveloadreferencesmap.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 
 template <class Function, Function pFunction>
 struct Emit {

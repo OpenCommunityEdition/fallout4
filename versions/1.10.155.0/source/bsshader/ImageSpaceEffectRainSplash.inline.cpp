@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/imagespaceeffectrainsplash.h"
 
 template BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>::BSTArray();

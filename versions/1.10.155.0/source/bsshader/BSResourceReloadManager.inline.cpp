@@ -2,8 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstlist.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsresourcereloadmanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"

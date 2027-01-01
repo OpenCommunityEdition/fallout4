@@ -3,8 +3,10 @@
 class __declspec(dllexport) hkbStateMachine;
 
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/common/base/container/array/hkarray.h"

@@ -1,13 +1,26 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysinitialrotspeedvarctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
 
 NiPSysInitialRotSpeedVarCtlr::NiPSysInitialRotSpeedVarCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
 NiPSysInitialRotSpeedVarCtlr::NiPSysInitialRotSpeedVarCtlr() {
+}
+
+void NiPSysInitialRotSpeedVarCtlr::GetTargetFloatValue(float &fValue) {
+    fValue = static_cast<NiPSysRotationModifier *>(m_pkModifier)->GetInitialRotSpeedVar();
+}
+
+void NiPSysInitialRotSpeedVarCtlr::SetTargetFloatValue(float fValue) {
+    static_cast<NiPSysRotationModifier *>(m_pkModifier)->SetInitialRotSpeedVar(fValue);
 }
 
 void NiPSysInitialRotSpeedVarCtlr::CopyMembers(NiPSysInitialRotSpeedVarCtlr *pkDest, NiCloningProcess &kCloning) {
@@ -16,11 +29,18 @@ void NiPSysInitialRotSpeedVarCtlr::CopyMembers(NiPSysInitialRotSpeedVarCtlr *pkD
 
 namespace CreateNS_NiPSysInitialRotSpeedVarCtlr {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysInitialRotSpeedVarCtlr::CreateObject();
 }
 
 }  // namespace CreateNS_NiPSysInitialRotSpeedVarCtlr
+
+NiObject *NiPSysInitialRotSpeedVarCtlr::CreateObject() {
+    AutoMemContext tempMemContext7(MC_GB_PARTICLES, false, __FILE__, __LINE__);
+    NiObject *pObject;
+    pObject = new NiPSysInitialRotSpeedVarCtlr;
+    return pObject;
+}
 
 void NiPSysInitialRotSpeedVarCtlr::LoadBinary(NiStream &kStream) {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);

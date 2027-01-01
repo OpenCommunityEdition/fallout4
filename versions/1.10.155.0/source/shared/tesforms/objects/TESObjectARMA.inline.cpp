@@ -4,12 +4,20 @@ struct __declspec(dllexport) OBJ_ARMA;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) TESModel;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/fileio/tesfile.h"
@@ -17,6 +25,7 @@ class __declspec(dllexport) TESModel;
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesmodel.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/objects/tesobjectarma.h"
 #include "shared/tesforms/objects/tesobjectdef.h"

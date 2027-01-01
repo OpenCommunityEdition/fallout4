@@ -6,10 +6,14 @@ class __declspec(dllexport) hclUpdateSomeVertexFramesOperator;
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/cloth/cloth/operator/updatevertexframes/hclupdateallvertexframesoperator.h"
 #include "havok/cloth/cloth/operator/updatevertexframes/hclupdatesomevertexframesoperator.h"
+#include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/queue/hkqueue.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -18,6 +22,12 @@ class __declspec(dllexport) hclUpdateSomeVertexFramesOperator;
 #endif
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
+__m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
+float (*phkMath_ceil)(const float) = &hkMath::ceil;
+int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template void hkMemoryAllocator::_bufFree<hkBool>(void *, int);
 template void hkArrayUtil::construct<hkArray<unsigned int, hkContainerHeapAllocator>>(hkArray<unsigned int, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hclUpdateSomeVertexFramesOperator::Triangle>(hclUpdateSomeVertexFramesOperator::Triangle *, int, hclUpdateSomeVertexFramesOperator::Triangle const *, hkTrait::TraitBool<0>);

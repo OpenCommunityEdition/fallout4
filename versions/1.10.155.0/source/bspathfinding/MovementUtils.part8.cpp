@@ -103,39 +103,6 @@ float ComputePitchOffsetBetweenVectors(const NiPoint3& aVectorFrom, const NiPoin
 }
 }   // namespace f4m_1424ea060
 
-// @f4 0x1424ea100
-// MovementUtils::ComputeAngleBetweenVectors   movementutils.cpp:188
-namespace f4m_1424ea110 {
-namespace MovementUtils
-{
-    float MovementUtils_ComputeAngleBetweenVectors(const NiPoint3& aVector1, const NiPoint3& aVector2)
-    {
-        float fDot = aVector1.x * aVector2.x + aVector1.y * aVector2.y + aVector1.z * aVector2.z;
-        if (fDot > -1.0f)
-        {
-            if (fDot < 1.0f)
-                return acosf(fDot);
-            return 0.0f;
-        }
-        return 3.14159265f;
-    }
-}
-}   // namespace f4m_1424ea110
-
-// @f4 0x1424ea150
-// MovementUtils::ComputeCurrentSpeedForNormalizedDirection   movementutils.cpp:198
-namespace f4m_1424ea160 {
-void MovementUtils_ComputeCurrentSpeedForNormalizedDirection(void* object, void* context, uint32_t* first, uint32_t* second);
-
-// Calls MovementUtils_ComputeCurrentSpeedForNormalizedDirection with two scratch outputs whose values are not used.
-void MovementUtils_ComputeCurrentSpeedForNormalizedDirection_2(void* object, void* context)
-{
-    uint32_t first;
-    uint32_t second;
-    MovementUtils_ComputeCurrentSpeedForNormalizedDirection(object, context, &first, &second);
-}
-}   // namespace f4m_1424ea160
-
 // @f4 0x1424ea170
 // MovementUtils::ComputeCurrentSpeedForNormalizedDirection   movementutils.cpp:211
 namespace f4m_1424ea180 {
@@ -959,54 +926,6 @@ float MovementUtils_QuadraticSmoothing(float position, float velocity, float tar
 }
 }   // namespace f4m_1424ebff0
 
-// @f4 0x1424ec260
-// MovementUtils::CalcTimeDeltaAdjustedGain   movementutils.cpp:1084
-namespace f4m_1424ec270 {
-extern const float DAT_142c48d60;  // the upper limit
-extern const float DAT_142c6756c;  // a scale factor
-
-// Returns the product of the two values and the scale DAT_142c6756c, clamped to [0, DAT_142c48d60].
-float MovementUtils_CalcTimeDeltaAdjustedGain(float first, float second)
-{
-    float value = first * second * DAT_142c6756c;
-    if (value > DAT_142c48d60) {
-        return DAT_142c48d60;
-    }
-    if (value >= 0.0f) {
-        return value;
-    }
-    return 0.0f;
-}
-}   // namespace f4m_1424ec270
-
-// @f4 0x1424ec290
-// MovementUtils::InterpolateValue   movementutils.cpp:1097
-namespace f4m_1424ec2a0 {
-// Linear interpolation from start to end by t.
-float MovementUtils_InterpolateValue(float start, float end, float t)
-{
-    return (end - start) * t + start;
-}
-}   // namespace f4m_1424ec2a0
-
-// @f4 0x1424ec2b0
-// MovementUtils::InterpolateVector   movementutils.cpp:1107
-namespace f4m_1424ec2c0 {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
-void MovementUtils_InterpolateVector(const Vector3& start, const Vector3& end, float weight, Vector3* result)
-{
-    result->x = (end.x - start.x) * weight + start.x;
-    result->y = (end.y - start.y) * weight + start.y;
-    result->z = (end.z - start.z) * weight + start.z;
-}
-}   // namespace f4m_1424ec2c0
-
 // @f4 0x1424ec300
 // `anonymous namespace'::CheckIntersectionParameter   movementutils.cpp:815
 namespace f4m_1424ec310 {
@@ -1075,39 +994,3 @@ void MovementVector::SetDirectionAndSpeed(const NiPoint3& arDirection, float afS
     fSpeed = afSpeed;
 }
 }   // namespace f4m_1424ec3c0
-
-// @f4 0x142b397d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b397e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b397e0
-
-// @f4 0x142b397f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b39800 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b39800
-
-// @f4 0x142b39810
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b39820 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b39820

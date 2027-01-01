@@ -2341,20 +2341,6 @@ int MatchFunctor::lambda_f6114e88_op_call(const FormEvent* event)
 }
 }   // namespace f4m_140c283a0
 
-// @f4 0x140c28e70
-// <lambda_5aa250a89b2f6d7493ebbcce87bba04a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c28e80 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_5aa250a8_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c28e80
-
 // @f4 0x140c28f70
 // <lambda_cb9c432bce07454d1c196ff31484f534>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c28f80 {
@@ -2368,37 +2354,6 @@ bool lambda_cb9c432b_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c28f80
-
-// @f4 0x140c29000
-// <lambda_4da13f4644670558a28bdb2441822273>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c29010 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_4da13f46_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140c29010
-
-// @f4 0x140c29020
-// <lambda_4da13f4644670558a28bdb2441822273>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c29030 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_4da13f46(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140c29030
 
 // @f4 0x140c29120
 // <lambda_fee687d2ab0ffaefcb81257d6fa241da>::operator()   bsqueuedresourcecollection.h:251
@@ -5741,87 +5696,6 @@ void InitializeWorldFixedString()
 }
 }   // namespace f4m_142a91be0
 
-// @f4 0x142a91c50
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a91c60 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a91c60
-
-// @f4 0x142a91c70
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a91c80 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a91c80
-
-// @f4 0x142a91c90
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a91ca0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a91ca0
-
-// @f4 0x142a91cb0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a91cc0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a91cc0
-
-// @f4 0x142a91cd0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a91ce0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a697a4;
-extern float DAT_145a697a8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a697a4 = fBS2HkScaleSC_f;
-	DAT_145a697a8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a91ce0
-
-// @f4 0x142a91d00
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a91d10 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a69794;
-extern float DAT_145a69798;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a69794 = fHk2BSScaleSC;
-	DAT_145a69798 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a91d10
-
 // @f4 0x142bd3820
 // `dynamic atexit destructor for 'PipboyMapData::CurrCellNameKeySC''
 namespace f4m_142bd3830 {
@@ -5876,42 +5750,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_DungeonClearedStatusSC() { BSFixedString_dtor(&PipboyMapData_DungeonClearedStatusSC); }
 }   // namespace f4m_142bd3870
-
-// @f4 0x142bd3870
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd3880 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd3880
 
 // @f4 0x142bd38d0
 // `dynamic atexit destructor for 'PipboyMapData::LocalMarkerKeySC''

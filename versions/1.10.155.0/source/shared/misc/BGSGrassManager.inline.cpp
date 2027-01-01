@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSGrassManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSResource { class __declspec(dllexport) Location; }
-class __declspec(dllexport) NiMatrix3;
+namespace BSResource { class __declspec(dllexport) LooseFileLocation; }
 class __declspec(dllexport) NiCloningProcess;
+class __declspec(dllexport) NiMatrix3;
 namespace BSResource { struct __declspec(dllexport) ID; }
+class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) NiObjectNET;
 class __declspec(dllexport) TESObjectLAND;
 namespace BSResource { class __declspec(dllexport) StreamBase; }
@@ -17,10 +19,13 @@ struct __declspec(dllexport) BSIOStreamTraits;
 class __declspec(dllexport) BSGrassShaderProperty;
 class __declspec(dllexport) NiAVObject;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstlocklessqueue.h"
@@ -32,7 +37,9 @@ class __declspec(dllexport) NiAVObject;
 #include "bsmain/bsiostream.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultistreaminstancetrishape.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstiostream.h"
 #include "bsresource/bsresourcearchive2.local.h"
 #include "bsresource/bsresourceconstants.h"
@@ -41,15 +48,19 @@ class __declspec(dllexport) NiAVObject;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcelocation.h"
+#include "bsresource/bsresourceloosefiles.h"
 #include "bsresource/bsresourcesdirectory.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreambase.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsresource/bsresourceutil.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bsgrassshaderproperty.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
@@ -59,10 +70,20 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/misc/bgsgrassmanager.h"
 #include "shared/misc/bgsgrassmanager.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/tesland.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::Add<BSInstanceTriShape *>(BSInstanceTriShape *);
 template void AllocateSufficient<CellGrassData *, BSTArrayHeapAllocator>(BSTArray<CellGrassData *, BSTArrayHeapAllocator> &, unsigned int);
@@ -225,6 +246,7 @@ template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, GrassType *, BST
 template BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned __int64 const &, GrassType *&) const;
 template bool BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::GetEntry(BSResource::ID const &, BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *&, bool);
+template struct Emit<BSTArray<CellGrassData *, BSTArrayHeapAllocator> * (TESObjectCELL::*)(bool), &TESObjectCELL::GetGrassHandleArray>;
 template BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>::GetUserFlags(unsigned int &) const;
 template BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);

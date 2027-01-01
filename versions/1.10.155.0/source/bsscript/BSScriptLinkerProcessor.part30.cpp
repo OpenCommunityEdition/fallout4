@@ -167,86 +167,6 @@ void Internal_LinkedType_dtor(Object* apArg1)
 }
 }   // namespace f4m_142799190
 
-// @f4 0x142799300
-// BSScript::LinkerProcessor::LinkerProcessor   bsscriptlinkerprocessor.cpp:68
-namespace f4m_142799310 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    unsigned char m28; // +0x28
-    uint8_t pad29[0x7];
-    void* m30; // +0x30
-    void* m38; // +0x38
-    int m40; // +0x40
-    uint8_t pad44[0x4];
-    unsigned char m48; // +0x48
-    uint8_t pad49[0x7];
-    void* m50; // +0x50
-    void* m58; // +0x58
-    int m60; // +0x60
-    uint8_t pad64[0x4];
-    unsigned char m68; // +0x68
-    uint8_t pad69[0x7];
-    void* m70; // +0x70
-    void* m78; // +0x78
-    int m80; // +0x80
-    uint8_t pad84[0x4];
-    unsigned char m88; // +0x88
-    uint8_t pad89[0x7];
-    void* m90; // +0x90
-    void* m98; // +0x98
-};
-
-extern unsigned char DAT_1430828c8[];
-void BSTArrayBase_ctor(void*);
-
-Object* BSScript_LinkerProcessor_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    apArg1->m10 = apArg2;
-    apArg1->m0 = DAT_1430828c8;
-    apArg1->m8 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    (&apArg1->m28)[0] = 0;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    BSTArrayBase_ctor(&apArg1->m48);
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0;
-    BSTArrayBase_ctor(&apArg1->m68);
-    apArg1->m70 = 0;
-    apArg1->m78 = 0;
-    apArg1->m80 = 0;
-    BSTArrayBase_ctor(&apArg1->m88);
-    apArg1->m90 = apArg3;
-    apArg1->m98 = apArg4;
-    return apArg1;
-}
-}   // namespace f4m_142799310
-
-// @f4 0x142799b40
-// BSScript::LinkerProcessor::SetLoader   bsscriptlinkerprocessor.cpp:84
-namespace f4m_142799b50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void BSScript_LinkerProcessor_SetLoader(UnkObject* self, void* value) {
-    self->unk18 = value;
-}
-}   // namespace f4m_142799b50
-
 // @f4 0x14279abe0
 // BSScript::LinkerProcessor::ConvertProperties   bsscriptlinkerprocessor.cpp:423
 namespace f4m_14279abf0 {
@@ -7750,30 +7670,6 @@ void* std_Func_impl_scalar_deleting_destructor_3(void** self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_1427a8230
-
-// @f4 0x1427a8270
-// BSScript::LinkerProcessor::`scalar deleting destructor'
-namespace f4m_1427a8280 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_LinkerProcessor_dtor(void*, int);
-
-void* BSScript_LinkerProcessor_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_LinkerProcessor_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1427a8280
 
 // @f4 0x1427a8f40
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_1ab215191a5b2d792f6892cc57f2e7a6> >::GetErrorMsg   bsscripterrorlogger.h:164

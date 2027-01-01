@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbHandIkControlsModifier;
 
 #include "havok/behavior/behavior/modifier/handik/hkbhandikcontrolsmodifier.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"

@@ -4,11 +4,9 @@
 "?cleanupLoadedObjecthkbEventInfo_f@f4m_141a6a4f0@@YAXXZ": "cleanupLoadedObjecthkbEventInfo",
 "?hkClass_ctor@f4m_142ae81c0@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkbEventInfoClass_Members_f@f4m_142ae81c0@@3PAEA": "hkbEventInfoClass_Members",
-"?hkbEventInfoClass_f@f4m_141a6a4e0@@3PAEA": "?hkbEventInfoClass@@3VhkClass@@B",
 "?hkbEventInfoClass_f@f4m_142ae81c0@@3PAEA": "?hkbEventInfoClass@@3VhkClass@@B",
 "?hkbEventInfoEnums@f4m_142ae81c0@@3PAEA": "hkbEventInfoEnums",
 "?hkbEventInfoFlagsEnum@f4m_142ae8230@@3_KA": "?hkbEventInfoFlagsEnum@@3PEBVhkClassEnum@@EB",
-"?hkbEventInfo_staticClass@f4m_141a6a4e0@@YAPEAXXZ": "?staticClass@hkbEventInfo@@SAAEBVhkClass@@XZ",
 "?init_hkbEventInfoClass@f4m_142ae81c0@@YAXXZ": "`dynamic initializer for 'hkbEventInfoClass''",
 "?init_hkbEventInfoClass_Members@f4m_142ae8230@@YAXXZ": "`dynamic initializer for 'hkbEventInfoClass_Members''"
 }

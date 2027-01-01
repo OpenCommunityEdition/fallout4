@@ -323,106 +323,6 @@ void ChainExplosion_SetCurrentTarget(ReferenceTracker* tracker, ObjectReference*
 }
 }   // namespace f4m_140d20e50
 
-// @f4 0x140d212b0
-// <lambda_41d2a338fc0dc2a64c1e819d562cb036>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d212c0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_41d2a338_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d212c0
-
-// @f4 0x140d21410
-// <lambda_98aadadc7a55026002570d492588167a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d21420 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_98aadadc_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140d21420
-
-// @f4 0x140d21430
-// <lambda_98aadadc7a55026002570d492588167a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d21440 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_98aadadc(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140d21440
-
-// @f4 0x140d21650
-// BGSLoadGameBuffer::LoadFormID<Projectile,BSUntypedPointerHandle<21,5> >   bgsloadgamebuffer.h:136
-namespace f4m_140d21660 {
-struct TESForm;
-
-// The reference the cast produces; only the flag word at +0x28 is looked at.
-struct TESObjectREFR_140d21660
-{
-    char unk00[0x28];
-    unsigned int flags28;
-};
-
-// The game's own type descriptors: TESForm (the source type) and the target type.
-extern "C" const unsigned char DAT_1436cb140[];
-extern "C" const unsigned char DAT_14378a948[];
-// __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
-extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* srctype,
-                               const void* targettype, int flags);
-// Value written when the object carries none of the flags below.
-extern "C" int BSUntypedPointerHandle_hNull;
-extern "C" bool BGSLoadGameBuffer_LoadFormID(void* a_object, int* a_id);
-extern "C" TESForm* TESForm_GetFormByNumericID(int a_id);
-extern "C" void BSPointerHandleManagerInterface_CreateHandle_2(int* a_out, void* a_ref);
-
-// Writes the value that goes with this object into a_out; a_id comes back from the object.
-bool BGSLoadGameBuffer_LoadFormID_3(void* a_object, int* a_out)
-{
-    int* dst = a_out;
-    int id = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
-    TESObjectREFR_140d21660* ref = (TESObjectREFR_140d21660*)RTDynamicCast(
-        TESForm_GetFormByNumericID(id), 0, (const void*)DAT_1436cb140, (const void*)DAT_14378a948, 0);
-    if (ref && (ref->flags28 & 0x3ff) == 0) {
-        *dst = BSUntypedPointerHandle_hNull;
-        return ok;
-    }
-    int value;
-    BSPointerHandleManagerInterface_CreateHandle_2(&value, ref);
-    *dst = value;
-    return ok;
-}
-}   // namespace f4m_140d21660
-
-// @f4 0x140d217a0
-// ConcreteExplosionFactory<ChainExplosion,1>::ConcreteExplosionFactory<ChainExplosion,1>   explosion.h:111
-namespace f4m_140d217b0 {
-void IExplosionFactory_RegisterFactory(uint8_t kind, void* object);
-extern char DAT_142d3afc0[];
-
-// src: reasoned name (a constructor body written out: stores the vtable DAT_142d3afc0, then registers the object with
-// IExplosionFactory_RegisterFactory under kind 1).
-void** ConcreteExplosionFactory_ctor(void** object)
-{
-    object[0] = DAT_142d3afc0;
-    IExplosionFactory_RegisterFactory(1, object);
-    return object;
-}
-}   // namespace f4m_140d217b0
-
 // @f4 0x140d21810
 // ConcreteExplosionFactory<ChainExplosion,1>::~ConcreteExplosionFactory<ChainExplosion,1>   explosion.h:118
 namespace f4m_140d21820 {
@@ -474,33 +374,6 @@ void* ConcreteExplosionFactory_scalar_deleting_destructor(Object* apArg1, int ap
 }
 }   // namespace f4m_140d21950
 
-// @f4 0x140d219b0
-// `anonymous namespace'::ActorTargetCheck::`scalar deleting destructor'
-namespace f4m_140d219c0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142d30200[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* ActorTargetCheck_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_142d30200;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140d219c0
-
 // @f4 0x140d21a00
 // ChainExplosion::`scalar deleting destructor'
 namespace f4m_140d21a10 {
@@ -525,30 +398,6 @@ void* ChainExplosion_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140d21a10
 
-// @f4 0x140d21a60
-// IExplosionFactory::`scalar deleting destructor'
-namespace f4m_140d21a70 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void IExplosionFactory_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* IExplosionFactory_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    IExplosionFactory_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d21a70
-
 // @f4 0x140d21b60
 // ConcreteExplosionFactory<ChainExplosion,1>::Create   explosion.h:126
 namespace f4m_140d21b70 {
@@ -571,19 +420,6 @@ void ConcreteExplosionFactory_Create(void*, void* object)
 }
 }   // namespace f4m_140d21b70
 
-// @f4 0x142a9ecb0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a9ecc0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9ecc0
-
 // @f4 0x142a9ed30
 // `anonymous namespace'::`dynamic initializer for 'sDefaultChainExplosionFactory''   chainexplosion.cpp:49
 namespace f4m_142a9ed40 {
@@ -598,44 +434,6 @@ void init_sDefaultChainExplosionFactory()
     atexit_f(destroy_sDefaultChainExplosionFactory);
 }
 }   // namespace f4m_142a9ed40
-
-// @f4 0x142a9ed60
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a9ed70 {
-struct UniformFloatVector {
-    float x;
-    float y;
-    float z;
-};
-
-extern float fBS2HkScaleSC_f;
-extern UniformFloatVector vBS2HkScaleSC_f;
-
-// src: reasoned name from initializing all three global vector components from one scale.
-void InitializeUniformGlobalVector()
-{
-    const float scale = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f.x = scale;
-    vBS2HkScaleSC_f.y = scale;
-    vBS2HkScaleSC_f.z = scale;
-}
-}   // namespace f4m_142a9ed70
-
-// @f4 0x142a9ed90
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a9eda0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a73c64;
-extern float DAT_145a73c68;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a73c64 = fHk2BSScaleSC;
-	DAT_145a73c68 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9eda0
 
 // @f4 0x142bd94d0
 // `anonymous namespace'::`dynamic atexit destructor for 'sDefaultChainExplosionFactory''

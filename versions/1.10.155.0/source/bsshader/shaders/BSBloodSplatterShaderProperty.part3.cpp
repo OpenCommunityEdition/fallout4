@@ -101,17 +101,6 @@ Object* BSBloodSplatterShaderProperty_ctor(Object* apThis)
 }
 }   // namespace f4m_142832760
 
-// @f4 0x142832840
-// BSBloodSplatterShaderProperty::QShader   bsbloodsplattershaderproperty.cpp:105
-namespace f4m_142832850 {
-class BSBloodSplatterShaderProperty;
-
-unsigned int BSBloodSplatterShaderProperty_QShader(const BSBloodSplatterShaderProperty*)
-{
-    return 9u;
-}
-}   // namespace f4m_142832850
-
 // @f4 0x142832850
 // BSBloodSplatterShaderProperty::GetRenderPasses   bsbloodsplattershaderproperty.cpp:120
 namespace f4m_142832860 {
@@ -205,17 +194,6 @@ int BSBloodSplatterShaderProperty::BSBloodSplatterShaderProperty_ForEachTexture(
 }
 }   // namespace f4m_142832910
 
-// @f4 0x142832960
-// BSBloodSplatterShaderProperty::LoadTexture   bsbloodsplattershaderproperty.cpp:179
-namespace f4m_142832970 {
-uint64_t BSShaderManager_GetTexture(uint64_t, uint8_t, uint64_t, uint32_t, uint8_t, uint8_t);
-
-void BSBloodSplatterShaderProperty_LoadTexture(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    BSShaderManager_GetTexture(arg3, 1, (arg1 + 0x70) + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8), 0, 0, 0);
-}
-}   // namespace f4m_142832970
-
 // @f4 0x1428329a0
 // BSBloodSplatterShaderProperty::SetFadeSourceRecurse   bsbloodsplattershaderproperty.cpp:190
 namespace f4m_1428329b0 {
@@ -258,50 +236,6 @@ void* BSBloodSplatterShaderProperty_scalar_deleting_destructor(void* apArg1, int
     return apArg1;
 }
 }   // namespace f4m_142832a80
-
-// @f4 0x142832ad0
-// BSBloodSplatterShaderProperty::GetBaseTexture   bsbloodsplattershaderproperty.h:46
-namespace f4m_142832ae0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
-};
-
-void* BSBloodSplatterShaderProperty_GetBaseTexture(UnkObject* self) {
-    return self->unk70;
-}
-}   // namespace f4m_142832ae0
-
-// @f4 0x142832af0
-// BSBloodSplatterShaderProperty::QTexture   bsbloodsplattershaderproperty.h:83
-namespace f4m_142832b00 {
-struct Object_142832b00
-{
-    void* BSBloodSplatterShaderProperty_QTexture(uint32_t index) const;
-
-    uint8_t unk00[0x70];
-    void* items[1]; // 0x70
-};
-
-// Returns the item at the index.
-void* Object_142832b00::BSBloodSplatterShaderProperty_QTexture(uint32_t index) const
-{
-    return items[index];
-}
-}   // namespace f4m_142832b00
 
 // @f4 0x142b4bc90
 // `dynamic initializer for 'BSBloodSplatterShaderProperty::ms_RTTI''   bsbloodsplattershaderproperty.cpp:22

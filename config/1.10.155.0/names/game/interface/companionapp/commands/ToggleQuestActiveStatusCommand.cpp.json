@@ -1,29 +1,14 @@
 {
 "2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_142d12b80@f4m_1409fb6f0@@3PAPEAXA": "??_7ToggleQuestActiveStatusCommand@@6B@",
 "?DAT_1438cc980@f4m_1409fb790@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_1409fb850@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_1409fb8d0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1409fb790@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_1409fb850@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_1409fb8d0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Json_Value_asUInt@f4m_1409fb720@@YAI_K@Z": "?asUInt@Value@Json@@QEBAIXZ",
 "?Json_Value_op_at@f4m_1409fb720@@YA_K_KI@Z": "??AValue@Json@@QEAAAEAV01@I@Z",
-"?MemoryManager_Deallocate@f4m_1409fb8d0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1409fb790@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_1409fb850@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_1409fb8d0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?PipboyCommandResult_ctor@PipboyCommandResult@f4m_1409fb790@@QEAAPEAV12@I_N0@Z": "??0PipboyCommandResult@@QEAA@I_N0@Z",
-"?PipboyCommandResult_ctor@f4m_1409fb850@@YAX_KIEI@Z": "??0PipboyCommandResult@@QEAA@I_N0@Z",
-"?PipboyCommand_ctor@f4m_1409fb6f0@@YAXPEAUObject@1@@Z": "??0PipboyCommand@@QEAA@I@Z",
-"?PipboyCommand_dtor@f4m_1409fb8d0@@YAXPEAXH@Z": "??1PipboyCommand@@UEAA@XZ",
 "?PipboyQuestData_GetQuestFromInfo@f4m_1409fb790@@YAPEAVTESQuest@1@I@Z": "?GetQuestFromInfo@PipboyQuestData@@SAPEAVTESQuest@@I@Z",
-"?QuestMenuUtils_ToggleQuestActiveStatus@f4m_1409fb850@@YAXIII@Z": "?ToggleQuestActiveStatus@QuestMenuUtils@@SAXIIW4QUEST_TYPE@@@Z",
-"?ToggleQuestActiveStatusCommand_DoExecute@f4m_1409fb850@@YAXPEAUObject@1@@Z": "?DoExecute@ToggleQuestActiveStatusCommand@@UEAAPEBVPipboyCommandResult@@XZ",
 "?ToggleQuestActiveStatusCommand_DoValidate@ToggleQuestActiveStatusCommand@f4m_1409fb790@@QEAAPEAVPipboyCommandResult@2@XZ": "?DoValidate@ToggleQuestActiveStatusCommand@@UEBAPEBVPipboyCommandResult@@XZ",
-"?ToggleQuestActiveStatusCommand_Init@f4m_1409fb720@@YAXPEAUObject@1@_K@Z": "?Init@ToggleQuestActiveStatusCommand@@UEAAXAEAVValue@Json@@@Z",
-"?ToggleQuestActiveStatusCommand_ctor@f4m_1409fb6f0@@YAPEAUObject@1@PEAU21@@Z": "??0ToggleQuestActiveStatusCommand@@QEAA@I@Z",
-"?ToggleQuestActiveStatusCommand_scalar_deleting_destructor@f4m_1409fb8d0@@YAPEAXPEAXH@Z": "??_EToggleQuestActiveStatusCommand@@UEAAPEAXI@Z"
+"?ToggleQuestActiveStatusCommand_Init@f4m_1409fb720@@YAXPEAUObject@1@_K@Z": "?Init@ToggleQuestActiveStatusCommand@@UEAAXAEAVValue@Json@@@Z"
 }
 }

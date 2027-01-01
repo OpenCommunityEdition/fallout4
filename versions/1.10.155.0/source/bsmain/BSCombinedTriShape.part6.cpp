@@ -295,40 +295,6 @@ void BSCombinedTriShape_LoadBinary(BSCombinedTriShape*)
 }
 }   // namespace f4m_141cffd20
 
-// @f4 0x141cffd20
-// BSCombinedTriShape::LinkObject   bscombinedtrishape.cpp:223
-namespace f4m_141cffd30 {
-struct Object;
-struct Type1_1f0;
-
-struct Object
-{
-	char pad00[0x1e8];
-	unsigned __int64 u1e8;
-	Type1_1f0* p1f0;
-	unsigned int u1f8;
-	unsigned int u1fc;
-};
-
-struct Type1_1f0
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-};
-
-extern char BSGraphics_gRenderer[];
-void BSTriShape_LinkObject();
-unsigned __int64 BSGraphics_Renderer_CreateStructuredBuffer(void*, unsigned int, unsigned int, unsigned char, unsigned char, unsigned __int64, unsigned char, unsigned char);
-
-void BSCombinedTriShape_LinkObject(Object* apThis)
-{
-	BSTriShape_LinkObject();
-	unsigned __int64 r1 = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, apThis->u1fc, apThis->u1f8, 1, 1, apThis->p1f0->u8, 0, 0);
-	unsigned __int64 v0 = r1;
-	apThis->u1e8 = v0;
-}
-}   // namespace f4m_141cffd30
-
 // @f4 0x141cffd80
 // BSCombinedTriShape::RegisterStreamables   bscombinedtrishape.cpp:231
 namespace f4m_141cffd90 {
@@ -876,75 +842,6 @@ void BSCombinedTriShapeUtil_DecRef(Shared_141d00fd0* self)
 }
 }   // namespace f4m_141d00fd0
 
-// @f4 0x141d01020
-// CreateNS_BSCombinedTriShape::Create   bscombinedtrishape.cpp:214
-namespace f4m_141d01030 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSCombinedTriShape_CreateObject();
-
-void CreateNS_BSCombinedTriShape_Create(void)
-{
-    BSCombinedTriShape_CreateObject();
-    return;
-}
-}   // namespace f4m_141d01030
-
-// @f4 0x141d01040
-// <lambda_810dcafcef1a331aaa0cac648b499ff9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141d01050 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_810dcafc_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141d01050
-
-// @f4 0x141d010d0
-// <lambda_6c58e5f76bee7762a838e3ddf9cb9f4f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141d010e0 {
-// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* DAT_1458d0800;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_6c58e5f7_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1458d0800, handle);
-    return true;
-}
-}   // namespace f4m_141d010e0
-
-// @f4 0x141d010f0
-// <lambda_6c58e5f76bee7762a838e3ddf9cb9f4f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141d01100 {
-extern void* DAT_1458d0800;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_6c58e5f7(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1458d0800, apArg);
-	return true;
-}
-}   // namespace f4m_141d01100
-
 // @f4 0x141d018c0
 // BSCombinedTriShape::TextureFileNameArray::~TextureFileNameArray   bscombinedtrishape.cpp:86
 namespace f4m_141d018d0 {
@@ -1052,19 +949,6 @@ void* BSCombinedTriShape_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141d01dc0
 
-// @f4 0x142af5a40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142af5a50 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142af5a50
-
 // @f4 0x142af5a50
 // `dynamic initializer for 'BSCombinedTriShape::ms_RTTI''   bscombinedtrishape.cpp:165
 namespace f4m_142af5a60 {
@@ -1080,13 +964,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSCombinedTriShape_ms_RTTI, "BSCombinedTriShape", &BSTriShape_ms_RTTI);
 }
 }   // namespace f4m_142af5a60
-
-// @f4 0x142bfec50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bfec60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfec60

@@ -4,18 +4,24 @@ class __declspec(dllexport) NiExtraDataContainer;
 class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) BSXFlags;
 class __declspec(dllexport) BSPositionData;
+class __declspec(dllexport) NiPSysMeshEmitter;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) BSTriShape;
 class __declspec(dllexport) NiParticleSystem;
-class __declspec(dllexport) NiPSysMeshEmitter;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bsxflags.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bspositiondata.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"

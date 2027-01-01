@@ -7,10 +7,13 @@ namespace BShkbHkxDB { class __declspec(dllexport) hkxDBData; }
 namespace BSResource { class __declspec(dllexport) Stream; }
 #endif
 
+#include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bshkbglobaltransitiondata.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bsloadedbehavior.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstarray.h"
@@ -53,6 +56,9 @@ namespace BSResource { class __declspec(dllexport) Stream; }
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/serialize/resource/hkresource.h"
 #include "havok/source/common/serialize/util/hkloader.h"
+#ifdef BETAVERSION
+#include "bsanimation/bshkbhkxdb.local.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

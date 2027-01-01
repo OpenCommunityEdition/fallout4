@@ -79,38 +79,6 @@ MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl()
 }
 }   // namespace f4m_140f37bd0
 
-// @f4 0x140f37cf0
-// MovementHandlerAgentDirectControl::RegisterWithController   movementhandleragentdirectcontrol.cpp:51
-namespace f4m_140f37d00 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
-};
-
-void MovementHandlerAgentDirectControl_RegisterWithController(UnkObject* self, void* value) {
-    self->unk48 = value;
-}
-}   // namespace f4m_140f37d00
-
-// @f4 0x140f37d00
-// MovementHandlerAgentDirectControl::UnregisterWithController   movementhandleragentdirectcontrol.cpp:59
-namespace f4m_140f37d10 {
-struct Obj {
-    char m_pad_0x0[0x48];
-    void* m_value;
-};
-
-void MovementHandlerAgentDirectControl_UnregisterWithController(Obj* self) { if (self->m_value) self->m_value = 0; }
-}   // namespace f4m_140f37d10
-
 // @f4 0x140f37d20
 // MovementHandlerAgentDirectControl::Init   movementhandleragentdirectcontrol.cpp:72
 namespace f4m_140f37d30 {
@@ -165,77 +133,6 @@ void MovementHandlerAgentDirectControl_Init(Object* apThis)
 	v0->V8(&apThis->k30);
 }
 }   // namespace f4m_140f37d30
-
-// @f4 0x140f37d70
-// MovementHandlerAgentDirectControl::GetAgentType   movementhandleragentdirectcontrol.cpp:82
-namespace f4m_140f37d80 {
-extern int DAT_145ad39d8;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentDirectControl_GetAgentType()
-{
-    if ((DAT_145ad39d8 & 1) == 0)
-    {
-        DAT_145ad39d8 = DAT_145ad39d8 | 1;
-        BSFixedString_ctor(typeString_f, "Direct Control");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_140f37d80
-
-// @f4 0x140f37dd0
-// MovementHandlerAgentDirectControl::QClassAgentType   movementhandleragentdirectcontrol.cpp:90
-namespace f4m_140f37de0 {
-extern int DAT_145ad39d8;
-extern unsigned char typeString_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QClassAgentType_2_destroy_typeString();
-
-void* MovementHandlerAgentDirectControl_QClassAgentType()
-{
-    if ((DAT_145ad39d8 & 1) == 0)
-    {
-        DAT_145ad39d8 = DAT_145ad39d8 | 1;
-        BSFixedString_ctor(typeString_f, "Direct Control");
-        atexit_f(QClassAgentType_2_destroy_typeString);
-    }
-    return typeString_f;
-}
-}   // namespace f4m_140f37de0
-
-// @f4 0x140f37e30
-// MovementHandlerAgentDirectControl::GetAgentSaveType   movementhandleragentdirectcontrol.cpp:99
-namespace f4m_140f37e40 {
-uint8_t MovementHandlerAgentDirectControl_GetAgentSaveType()
-{
-    return 0x84;
-}
-}   // namespace f4m_140f37e40
-
-// @f4 0x140f37e40
-// MovementHandlerAgentDirectControl::QClassAgentSaveType   movementhandleragentdirectcontrol.cpp:107
-namespace f4m_140f37e50 {
-uint8_t MovementHandlerAgentDirectControl_QClassAgentSaveType()
-{
-    return 0x84;
-}
-}   // namespace f4m_140f37e50
-
-// @f4 0x140f38080
-// MovementHandlerAgentDirectControl::UpdateLargeDelta   movementhandleragentdirectcontrol.cpp:184
-namespace f4m_140f38090 {
-class MovementHandlerAgentDirectControl;
-
-// src: RTTI (slot 3 of MovementHandlerAgentDirectControl's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void MovementHandlerAgentDirectControl_UpdateLargeDelta(MovementHandlerAgentDirectControl* object)
-{
-}
-}   // namespace f4m_140f38090
 
 // @f4 0x140f38090
 // MovementHandlerAgentDirectControl::GetMovementDirectionEuler   movementhandleragentdirectcontrol.cpp:192
@@ -521,67 +418,6 @@ void MovementHandlerAgentDirectControl_SetRotationSpeed(Target* self, const Sour
 }
 }   // namespace f4m_140f38240
 
-// @f4 0x140f385c0
-// MovementHandlerAgentDirectControl::ClearForcedMovement   movementhandleragentdirectcontrol.cpp:312
-namespace f4m_140f385d0 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-struct Vec3_140f385d0
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct StateData_140f385d0
-{
-    Vec3_140f385d0 direction;
-    uint32_t flags;
-    Vec3_140f385d0 rotation;
-    uint32_t unk3c;
-    uint32_t unk40;
-    uint32_t unk44;
-};
-
-struct Agent_140f385d0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    StateData_140f385d0 state;
-    uint64_t pRegisterInterface;
-    uint64_t lock;
-    Vec3_140f385d0 targetDirection;
-    float targetSpeedMult;
-    Vec3_140f385d0 targetRotationSpeed;
-};
-
-// src: PC_PDB_2019 0x140f385d0
-void MovementHandlerAgentDirectControl_ClearForcedMovement(Agent_140f385d0* agent)
-{
-    agent->state.direction.x = NiPoint3_ZERO;
-    agent->state.direction.y = DAT_145c08da4;
-    agent->state.direction.z = DAT_145c08da8;
-    (&agent->state.flags)[0] = 0;
-    agent->state.rotation.x = NiPoint3_ZERO;
-    agent->state.rotation.y = DAT_145c08da4;
-    agent->state.rotation.z = DAT_145c08da8;
-    agent->targetDirection.x = NiPoint3_ZERO;
-    agent->targetDirection.y = DAT_145c08da4;
-    agent->targetDirection.z = DAT_145c08da8;
-    (&agent->targetSpeedMult)[0] = 0;
-    agent->targetRotationSpeed.x = NiPoint3_ZERO;
-    agent->targetRotationSpeed.y = DAT_145c08da4;
-    (&agent->targetRotationSpeed.z)[0] = DAT_145c08da8;
-    agent->state.unk3c = 0;
-    agent->state.unk40 = 0;
-    agent->state.unk44 = 0;
-}
-}   // namespace f4m_140f385d0
-
 // @f4 0x140f38670
 // `anonymous namespace'::RampValueAndDecrementTimer<float>   movementhandleragentdirectcontrol.cpp:123
 namespace f4m_140f38680 {
@@ -695,42 +531,6 @@ void init_autoRegisterMovementHandlerAgentAngleGain()
 }
 }   // namespace f4m_142aaeae0
 
-// @f4 0x142aaebf0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142aaec00 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142aaec00
-
-// @f4 0x142aaec10
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142aaec20 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142aaec20
-
-// @f4 0x142aaec30
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142aaec40 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142aaec40
-
 // @f4 0x142be5170
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentDirectControl''
 namespace f4m_142be5180 {
@@ -744,14 +544,3 @@ void destroy_autoRegisterMovementHandlerAgentDirectControl_2()
     DAT_145ad39c8 = &DAT_142c69048;
 }
 }   // namespace f4m_142be5180
-
-// @f4 0x142be5180
-// `MovementHandlerAgentDirectControl::QClassAgentType'::`2'::`dynamic atexit destructor for 'typeString''
-namespace f4m_142be5190 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char typeString_f;
-void BSFixedString_dtor(void *object);
-
-void QClassAgentType_2_destroy_typeString() { BSFixedString_dtor(&typeString_f); }
-}   // namespace f4m_142be5190

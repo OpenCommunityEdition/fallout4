@@ -2,58 +2,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1423e74a0
-// Scaleform::Alg::LowerBound<Scaleform::ArrayLH<Scaleform::Render::Text::HighlightDesc,2,Scaleform::ArrayDefaultPolicy>,unsigned int,int (__cdecl*)(Scaleform::Render::Text::HighlightDesc const &,unsigne   sf_alg.h:564
-namespace f4m_1423e74b0 {
-void Scaleform_Alg_LowerBoundSliced(void* apThis, int aiA, void* apB, void* apC, void* apD);
-
-void Scaleform_Alg_LowerBound(void** apThis, void* apA, void* apB)
-{
-	Scaleform_Alg_LowerBoundSliced(apThis, 0, apThis[1], apA, apB);
-}
-}   // namespace f4m_1423e74b0
-
-// @f4 0x1423e74c0
-// Scaleform::Alg::LowerBoundSliced<Scaleform::ArrayLH<Scaleform::Render::Text::HighlightDesc,2,Scaleform::ArrayDefaultPolicy>,unsigned int,int (__cdecl*)(Scaleform::Render::Text::HighlightDesc const &,u   sf_alg.h:515
-namespace f4m_1423e74d0 {
-extern "C" void* Scaleform_Alg_LowerBoundSliced(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int));
-
-extern "C" void* Scaleform_Alg_LowerBoundSliced(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int))
-{
-    int64_t count = last - first;
-    if (count > 0) {
-        do {
-            int64_t half = count >> 1;
-            int64_t mid = half + first;
-            void* elem = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + (mid << 6);
-            if (comp(elem, *value)) {
-                first = mid + 1;
-                count += -1 - half;
-            } else {
-                count = half;
-            }
-        } while (count > 0);
-    }
-    return reinterpret_cast<void*>(first);
-}
-}   // namespace f4m_1423e74d0
-
-// @f4 0x1423e76d0
-// Scaleform::Render::Text::Highlighter::Highlighter   text_highlight.cpp:100
-namespace f4m_1423e76e0 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20And28And30(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint16_t*>(fields + 48) = 0;
-    return fields;
-}
-}   // namespace f4m_1423e76e0
-
 // @f4 0x1423e76f0
 // Scaleform::Render::Text::HighlighterPosIterator::HighlighterPosIterator   text_highlight.cpp:516
 namespace f4m_1423e7700 {
@@ -167,80 +115,6 @@ Scaleform::Render::Text::HighlighterRangeIterator::HighlighterRangeIterator(Scal
 }
 }   // namespace f4m_1423e7750
 
-// @f4 0x1423e78b0
-// Scaleform::Render::Text::HighlighterRangeIterator::operator*   text_highlight.cpp:492
-namespace f4m_1423e78c0 {
-struct Src_1423e78c0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint8_t unk50;
-};
-
-struct Dst_1423e78c0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint8_t unk38;
-};
-
-extern "C" Dst_1423e78c0* Text_HighlighterRangeIterator_op_times(Src_1423e78c0* self, Dst_1423e78c0* out)
-{
-    out->unk00 = self->unk18;
-    out->unk08 = self->unk20;
-    out->unk10 = self->unk28;
-    out->unk18 = self->unk30;
-    out->unk20 = self->unk38;
-    out->unk28 = self->unk40;
-    out->unk2c = self->unk44;
-    out->unk30 = self->unk48;
-    out->unk34 = self->unk4c;
-    out->unk38 = self->unk50;
-    return out;
-}
-}   // namespace f4m_1423e78c0
-
-// @f4 0x1423e7900
-// Scaleform::Render::Text::HighlighterPosIterator::operator++   text_highlight.cpp:546
-namespace f4m_1423e7910 {
-extern "C" {
-    extern void Text_HighlighterPosIterator_InitCurDesc(void* rcx);
-}
-
-struct FUN_1423e7910_Object
-{
-    uint8_t unk00[0x8];
-    void* ptr;
-    void* end;
-};
-
-extern "C" void Text_HighlighterPosIterator_op_increment(FUN_1423e7910_Object* self)
-{
-    void* current = self->ptr;
-    if (current < self->end)
-    {
-        void* next = (void*)((uintptr_t)current + 1);
-        self->ptr = next;
-        Text_HighlighterPosIterator_InitCurDesc(self);
-    }
-}
-}   // namespace f4m_1423e7910
-
 // @f4 0x1423e7920
 // Scaleform::Render::Text::HighlighterRangeIterator::operator++   text_highlight.cpp:497
 namespace f4m_1423e7930 {
@@ -270,35 +144,6 @@ extern "C" void Text_HighlighterRangeIterator_op_increment(TargetStruct* self)
     }
 }
 }   // namespace f4m_1423e7930
-
-// @f4 0x1423e7940
-// Scaleform::Render::Text::HighlighterPosIterator::operator+=   text_highlight.cpp:555
-namespace f4m_1423e7950 {
-extern "C" {
-    extern void Text_HighlighterPosIterator_InitCurDesc(void* rcx);
-}
-
-struct FUN_1423e7950_Object
-{
-    uint8_t unk00[0x8];
-    void* ptr_a;
-    void* ptr_b;
-};
-
-extern "C" void Text_HighlighterPosIterator_op_add(FUN_1423e7950_Object* rcx, uint64_t rdx)
-{
-    void* rax = rcx->ptr_a;
-    if (rax < rcx->ptr_b)
-    {
-        if (rdx != 0)
-        {
-            void* new_ptr = (void*)((uintptr_t)rax + rdx);
-            rcx->ptr_a = new_ptr;
-            Text_HighlighterPosIterator_InitCurDesc(rcx);
-        }
-    }
-}
-}   // namespace f4m_1423e7950
 
 // @f4 0x1423e7960
 // Scaleform::Render::Text::Highlighter::Add   text_highlight.cpp:248
@@ -1741,25 +1586,6 @@ bool HighlightInfo::IsEqualWithFlags(const HighlightInfo& right, unsigned int fl
 } // namespace Scaleform
 }   // namespace f4m_1423e8650
 
-// @f4 0x1423e8790
-// Scaleform::Render::Text::HighlighterPosIterator::IsFinished   text_highlight.cpp:564
-namespace f4m_1423e87a0 {
-// Reasoned: whether the cursor (0x08) has reached the end (0x10).
-struct FUN_1423e87a0_Reader
-{
-    bool Text_HighlighterPosIterator_IsFinished() const;
-
-    uint64_t       unk00;
-    const uint8_t* cursor; // 0x08
-    const uint8_t* end;    // 0x10
-};
-
-bool FUN_1423e87a0_Reader::Text_HighlighterPosIterator_IsFinished() const
-{
-    return cursor >= end;
-}
-}   // namespace f4m_1423e87a0
-
 // @f4 0x1423e87a0
 // Scaleform::Render::Text::HighlighterRangeIterator::IsFinished   text_highlight.cpp:506
 namespace f4m_1423e87b0 {
@@ -2274,32 +2100,6 @@ template void ArrayData<Render::Text::HighlightDesc, AllocatorLH<Render::Text::H
 }
 }   // namespace f4m_1423e8c70
 
-// @f4 0x1423e8dd0
-// Scaleform::Render::Text::Highlighter::SetHighlighter   text_highlight.cpp:156
-namespace f4m_1423e8de0 {
-// rewrite: w16 (insights R1880)
-
-// src: PC_PDB_2019 0x1423e8de0 (declaration types; members are read and written at byte offsets)
-
-uint8_t* Text_Highlighter_GetHighlighterPtr(uint8_t*, uint32_t);
-
-bool Text_Highlighter_SetHighlighter(uint8_t* self, uint32_t a1, uint8_t* a2)
-{
-    uint8_t* r0;
-    r0 = Text_Highlighter_GetHighlighterPtr(self, a1);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        *(uint32_t*)(r0 + 0x2c) = *(uint32_t*)(a2);
-        *(uint32_t*)(r0 + 0x30) = *(uint32_t*)(a2 + 0x4);
-        *(uint32_t*)(r0 + 0x34) = *(uint32_t*)(a2 + 0x8);
-        *(uint8_t*)(r0 + 0x38) = (uint8_t)*(uint8_t*)(a2 + 0xc);
-        *(uint8_t*)(self + 0x30) = (uint8_t)0x0; *(uint8_t*)((self + 0x30) + 1) = (uint8_t)0x0;
-        return true;
-    } else {
-        return false;
-    }
-}
-}   // namespace f4m_1423e8de0
-
 // @f4 0x1423e8e20
 // Scaleform::Render::Text::Highlighter::SetSelectColor   text_highlight.cpp:405
 namespace f4m_1423e8e30 {
@@ -2340,53 +2140,6 @@ void RecordList::Text_Highlighter_SetSelectColor(const uint32_t& value)
     unk31 = 0;
 }
 }   // namespace f4m_1423e8e30
-
-// @f4 0x1423e8e50
-// Scaleform::Render::Text::HighlightInfo::SetUnderlineColor   text_highlight.h:125
-namespace f4m_1423e8e60 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned int u8;
-	unsigned char uc;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-
-
-void Text_HighlightInfo_SetUnderlineColor(Object* apThis, Arg1* apArg1)
-{
-	apThis->uc = apThis->uc | 0x20;
-	unsigned int v0 = apArg1->u0;
-	apThis->u8 = v0;
-}
-}   // namespace f4m_1423e8e60
-
-// @f4 0x1423e8e60
-// Scaleform::Render::Text::HighlightInfo::SetUnderlineStyle   text_highlight.h:113
-namespace f4m_1423e8e70 {
-// Reasoned: a 3-bit field in the low bits of the byte at 0x0c.
-struct FUN_1423e8e70_Object
-{
-    void Text_HighlightInfo_SetUnderlineStyle(uint8_t value);
-
-    uint8_t unk00[0xc];
-    uint8_t mode : 3; // 0x0c
-    uint8_t unkHigh : 5;
-};
-
-void FUN_1423e8e70_Object::Text_HighlightInfo_SetUnderlineStyle(uint8_t value)
-{
-    mode = value;
-}
-}   // namespace f4m_1423e8e70
 
 // @f4 0x1423e8e70
 // Scaleform::Render::Text::Highlighter::UpdateGlyphIndices   text_highlight.cpp:190

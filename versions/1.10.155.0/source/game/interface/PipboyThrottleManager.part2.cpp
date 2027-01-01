@@ -5,40 +5,6 @@
 #include <type_traits>
 #include <stdint.h>
 
-// @f4 0x140c46a70
-// PipboyThrottleManager::PipboyThrottleManager   pipboythrottlemanager.cpp:17
-namespace f4m_140c46a80 {
-extern char DAT_143786158;
-
-void* PipboyThrottleManager_ctor(void* rcx)
-{
-    *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
-    *(uint32_t*)((uint8_t*)rcx + 0x14) = 0;
-    *(void**)((uint8_t*)rcx + 0x18) = (void*)&DAT_143786158;
-    *(uint64_t*)((uint8_t*)rcx + 0x28) = 0;
-    return rcx;
-}
-}   // namespace f4m_140c46a80
-
-// @f4 0x140c46aa0
-// PipboyThrottleManager::~PipboyThrottleManager   pipboythrottlemanager.cpp:22
-namespace f4m_140c46ab0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_dtor(void*);
-
-void PipboyThrottleManager_dtor(Object* apArg1)
-{
-    BSTScatterTableBase_dtor(&apArg1->m8);
-}
-}   // namespace f4m_140c46ab0
-
 // @f4 0x140c46ab0
 // PipboyThrottleManager::Register   pipboythrottlemanager.cpp:29
 namespace f4m_140c46ac0 {

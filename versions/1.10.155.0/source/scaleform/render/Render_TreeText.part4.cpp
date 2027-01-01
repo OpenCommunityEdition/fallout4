@@ -679,13 +679,6 @@ void* Render_TreeText_GetDocView(uintptr_t address) {
 }
 }   // namespace f4m_1423f2190
 
-// @f4 0x1423f21c0
-// Scaleform::Render::Text::DocView::GetFilters   text_docview.h:550
-namespace f4m_1423f21d0 {
-struct Obj { char m_pad[1]; };
-Obj* Text_DocView_GetFilters(Obj* self) { return (Obj*)((char*)self + 0xe0); }
-}   // namespace f4m_1423f21d0
-
 // @f4 0x1423f21d0
 // Scaleform::Render::TreeText::GetFilters   render_treetext.cpp:693
 namespace f4m_1423f21e0 {
@@ -1322,18 +1315,6 @@ void Render_TreeText_SetAAMode(uint64_t argument1,int argument2)
 }
 }   // namespace f4m_1423f2d90
 
-// @f4 0x1423f2f50
-// Scaleform::Render::TreeText::SetBackgroundColor   render_treetext.cpp:565
-namespace f4m_1423f2f60 {
-void Render_TreeText_SetBackgroundColor(void* block, uint32_t value);
-
-// Forwards the value pointed to by the second argument to the block handler.
-void Render_TreeText_SetBackgroundColor_2(void* block, uint32_t* value)
-{
-    Render_TreeText_SetBackgroundColor(block, *value);
-}
-}   // namespace f4m_1423f2f60
-
 // @f4 0x1423f2f60
 // Scaleform::Render::TreeText::SetBackgroundColor   render_treetext.cpp:570
 namespace f4m_1423f2f70 {
@@ -1382,16 +1363,6 @@ void Render_TreeText_SetBackgroundColor(Node_1423f2f70* node, uint32_t index)
         ContextImpl_Entry_addToPropagateImpl(node);
 }
 }   // namespace f4m_1423f2f70
-
-// @f4 0x1423f2ff0
-// Scaleform::Render::TreeText::SetBorderColor   render_treetext.cpp:538
-namespace f4m_1423f3000 {
-extern void Render_TreeText_SetBorderColor(void* context, unsigned int value);
-void Render_TreeText_SetBorderColor_2(void* context, const unsigned int* value)
-{
-    Render_TreeText_SetBorderColor(context, *value);
-}
-}   // namespace f4m_1423f3000
 
 // @f4 0x1423f3000
 // Scaleform::Render::TreeText::SetBorderColor   render_treetext.cpp:543

@@ -16,7 +16,6 @@
 "?BSTSmallArray_dtor@SmallArray@f4m_142562e50@@QEAAXXZ": "??1?$BSTSmallArray@I$00@@QEAA@XZ",
 "?DAT_145ad2fc0@f4m_142562580@@3PEAVIMovementAvoidanceManager@1@EA": "?pInstanceS@?1??QinstancePtr@?$BSTSingletonExplicit@VIMovementAvoidanceManager@@@@CAAEAPEAVIMovementAvoidanceManager@@XZ@4PEAV3@EA",
 "?DAT_145ad2fc0@f4m_1425626d0@@3PEAVIMovementAvoidanceManager@1@EA": "?pInstanceS@?1??QinstancePtr@?$BSTSingletonExplicit@VIMovementAvoidanceManager@@@@CAAEAPEAVIMovementAvoidanceManager@@XZ@4PEAV3@EA",
-"?MovementActorAvoidanceParameters_CopyTo@f4m_142562a00@@YAXPEAUTargetObject@1@PEAUSourceObject@1@@Z": "?CopyTo@MovementActorAvoidanceParameters@@QEBAXAEAV1@@Z",
 "?MovementActorAvoidanceParameters_Read@f4m_1425629c0@@YAXPEADPEAUStream_1425629c0@1@@Z": "?Read@MovementActorAvoidanceParameters@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "?MovementActorAvoidanceParameters_RemoveActor@f4m_1425628e0@@YAXPEAUUint32Array_1425628e0@1@I@Z": "?RemoveActor@MovementActorAvoidanceParameters@@QEAAXI@Z",
 "?MovementActorAvoidanceParameters_Write@f4m_142562980@@YAXPEADPEAUStream_142562980@1@@Z": "?Write@MovementActorAvoidanceParameters@@QEBAXAEAVBSPathingStreamWrite@@@Z",

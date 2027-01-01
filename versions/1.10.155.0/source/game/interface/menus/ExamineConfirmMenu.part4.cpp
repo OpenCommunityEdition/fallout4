@@ -9,25 +9,6 @@
 #include <memory>
 #include <atomic>
 
-// @f4 0x140b14b90
-// ExamineConfirmMenu::InitData::InitData   examineconfirmmenu.cpp:37
-namespace f4m_140b14ba0 {
-void BSFixedString_ctor(char*);
-void BSFixedStringCS_ctor(char*, void*);
-extern char DAT_142d1bd50[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ExamineConfirmMenu_InitData_ctor(char* p0, void* p1, void* p2, uint8_t p3)
-{
-    *reinterpret_cast<char**>(((p0 + 0x8) - 0x8)) = DAT_142d1bd50;
-    BSFixedString_ctor((p0 + 0x8));
-    BSFixedStringCS_ctor((p0 + 0x10), p2);
-    *reinterpret_cast<uint8_t*>((p0 + 0x1C)) = p3;
-    *reinterpret_cast<uint32_t*>((p0 + 0x18)) = 0x0;
-    return p0;
-}
-}   // namespace f4m_140b14ba0
-
 // @f4 0x140b14bf0
 // ExamineConfirmMenu::InitDataBuild::InitDataBuild   examineconfirmmenu.cpp:45
 namespace f4m_140b14c00 {
@@ -223,59 +204,6 @@ extern "C" void ExamineConfirmMenu_dtor(ExamineConfirmMenu_140b14e60* self)
 }
 }   // namespace f4m_140b14e60
 
-// @f4 0x140b14ec0
-// ExamineConfirmMenu::QLastResult   examineconfirmmenu.cpp:30
-namespace f4m_140b14ed0 {
-extern uint8_t nsExamineConfirmMenu_LastResult;
-
-uint32_t ExamineConfirmMenu_QLastResult()
-{
-    return nsExamineConfirmMenu_LastResult;
-}
-}   // namespace f4m_140b14ed0
-
-// @f4 0x140b14ed0
-// ExamineConfirmMenu::SetConfirmCallback   examineconfirmmenu.cpp:301
-namespace f4m_140b14ee0 {
-extern "C" void* ExamineConfirmMenu_pConfirmCallback;
-extern "C" uint8_t ExamineConfirmMenu_ConfirmDebounce;
-
-extern "C" void ExamineConfirmMenu_SetConfirmCallback(void* obj)
-{
-    void* old = ExamineConfirmMenu_pConfirmCallback;
-    if (old != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(old);
-        reinterpret_cast<void (*)(void*, int)>(vtable[0])(old, 1);
-    }
-    ExamineConfirmMenu_pConfirmCallback = obj;
-    ExamineConfirmMenu_ConfirmDebounce = (obj != nullptr) ? 1 : 0;
-}
-}   // namespace f4m_140b14ee0
-
-// @f4 0x140b14f10
-// ExamineConfirmMenu::AdvanceMovie   examineconfirmmenu.cpp:195
-namespace f4m_140b14f20 {
-// src: PC_PDB_2019 0x140b14f20
-class GameMenuBase
-{
-public:
-    virtual ~GameMenuBase();
-    void AdvanceMovie(float afTimeDelta, unsigned int auiTime);
-};
-
-class ExamineConfirmMenu : public GameMenuBase
-{
-public:
-    virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-};
-
-// src: PC_PDB_2019 0x140b14f20
-void ExamineConfirmMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
-{
-    GameMenuBase::AdvanceMovie(afTimeDelta, static_cast<unsigned int>(auiTime));
-}
-}   // namespace f4m_140b14f20
-
 // @f4 0x140b14f20
 // ExamineConfirmMenu::Call   examineconfirmmenu.cpp:202
 namespace f4m_140b14f30 {
@@ -324,18 +252,6 @@ void ExamineConfirmMenu_Call(void* unused, MenuEvent* event)
     UIMessageQueue_AddMessage(manager, name, 3);
 }
 }   // namespace f4m_140b14f30
-
-// @f4 0x140b14f80
-// ExamineConfirmMenu::MapCodeObjectFunctions   examineconfirmmenu.cpp:186
-namespace f4m_140b14f90 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
-
-void ExamineConfirmMenu_MapCodeObjectFunctions(void* apArg1)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onAcceptPress", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onCancelPress", 1);
-}
-}   // namespace f4m_140b14f90
 
 // @f4 0x140b14fc0
 // ExamineConfirmMenu::ProcessMessage   examineconfirmmenu.cpp:226
@@ -1087,140 +1003,6 @@ int32_t lambda_bf116c57_op_call(ComponentVisitor* visitor, InventoryItem* entry)
 }
 }   // namespace f4m_140b15df0
 
-// @f4 0x140b16410
-// <lambda_e58296b95199868a7db8d613c5e4d2bc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b16420 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e58296b9_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b16420
-
-// @f4 0x140b16490
-// <lambda_c56ecb9e1d29d5225a3035a2281395bb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b164a0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c56ecb9e_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b164a0
-
-// @f4 0x140b16520
-// <lambda_d9a41000e9c7524935f68bab2821c3d9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b16530 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140b16530 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140b16530 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140b16530* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140b16530* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_d9a41000_op_call(void* context, Entry140b16530** item)
-{
-    EntryManager140b16530* manager = DAT_1438ccfd0;
-    Entry140b16530* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140b16530
-
-// @f4 0x140b16570
-// <lambda_d9a41000e9c7524935f68bab2821c3d9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b16580 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d9a41000(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b16580
-
-// @f4 0x140b165f0
-// <lambda_84e8574bde9aec4376ebe19b2096fe99>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b16600 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_84e8574b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140b16600
-
-// @f4 0x140b16610
-// <lambda_84e8574bde9aec4376ebe19b2096fe99>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b16620 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_84e8574b(EventSink* sink)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140b16620
-
 // @f4 0x140b167d0
 // BSTArray<BSTTuple<TESBoundObject *,unsigned int>,BSTArrayHeapAllocator>::ForEach<<lambda_739269c8c3c7aa23fb2cd3745b179630> >   bstarray.h:700
 namespace f4m_140b167e0 {
@@ -1412,47 +1194,6 @@ void BGSTypedFormValuePair_ForEachPair_2(void* self, Arr* arr) {
     }
 }
 }   // namespace f4m_140b169e0
-
-// @f4 0x140b16c60
-// TMenuFactory<ExamineConfirmMenu,&g_pExamineConfirmMenuNameA>::TMenuFactory<ExamineConfirmMenu,&g_pExamineConfirmMenuNameA>   tmenufactory.h:39
-namespace f4m_140b16c70 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the ExamineConfirmMenu creator with the UI, creating the UI on first use.  src: STRING "ExamineConfirmMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "ExamineConfirmMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140b16c70
-
-// @f4 0x140b16df0
-// ExamineConfirmMenu::InitData::~InitData   examineconfirmmenu.h:72
-namespace f4m_140b16e00 {
-void BSFixedString_dtor(char*);
-void BSFixedStringCS_dtor(char*);
-extern char DAT_142d1bd50[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ExamineConfirmMenu_InitData_dtor(char* p0)
-{
-    *reinterpret_cast<char**>(((p0 + 0x10) - 0x10)) = DAT_142d1bd50;
-    BSFixedStringCS_dtor((p0 + 0x10));
-    BSFixedString_dtor((p0 + 0x8));
-}
-}   // namespace f4m_140b16e00
 
 // @f4 0x140b16e20
 // ExamineConfirmMenu::InitDataBuild::~InitDataBuild
@@ -1656,38 +1397,6 @@ void* ExamineConfirmMenu::ExamineConfirmMenu_scalar_deleting_destructor(uint32_t
 #pragma pop_macro("GameMenuBase_140b16fa0")
 #pragma pop_macro("ObjectInterface_140b16fa0")
 #pragma pop_macro("Value_140b16fa0")
-
-// @f4 0x140b17020
-// ExamineConfirmMenu::InitData::`scalar deleting destructor'
-namespace f4m_140b17030 {
-extern "C" void* DAT_142d1bd50;
-extern "C" void BSFixedStringCS_dtor(void* self);
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct InitData_140b17030 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-extern "C" InitData_140b17030* ExamineConfirmMenu_InitData_scalar_deleting_destructor(InitData_140b17030* self, uint32_t flags)
-{
-    self->vtable = &DAT_142d1bd50;
-    BSFixedStringCS_dtor(&self->unk10);
-    BSFixedString_dtor(&self->unk08);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140b17030
 
 // @f4 0x140b17090
 // ExamineConfirmMenu::InitDataBuild::`scalar deleting destructor'
@@ -1899,30 +1608,6 @@ void InitIdentityMatrix_142a835f0()
 }
 }   // namespace f4m_142a835f0
 
-// @f4 0x142a83640
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a83650 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a83650
-
-// @f4 0x142a83650
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a83660 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a83660
-
 // @f4 0x142a83660
 // `dynamic initializer for 'g_ExamineConfirmMenuFactory''   examineconfirmmenu.cpp:11
 namespace f4m_142a83670 {
@@ -1978,16 +1663,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bcbf10
-
-// @f4 0x142bcbf70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bcbf80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bcbf80
 
 // @f4 0x142bcbf80
 // `UserEvents::QAccept'::`2'::`dynamic atexit destructor for 'AcceptStr''

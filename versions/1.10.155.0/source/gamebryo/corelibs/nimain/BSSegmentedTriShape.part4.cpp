@@ -3,32 +3,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bc5070
-// BSSegmentedTriShape::CopyMembers   bssegmentedtrishape.cpp:101
-namespace f4m_141bc5080 {
-struct Arg1;
-
-struct Member150_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x150];
-	Member150_Arg1 k150;
-};
-
-void NiTriShape_CopyMembers();
-void BSGeometrySegmentData_CopyMembers(void*, void*, unsigned __int64);
-
-void BSSegmentedTriShape_CopyMembers(void*, Arg1* apArg1, unsigned __int64 auiArg2)
-{
-	NiTriShape_CopyMembers();
-	BSGeometrySegmentData_CopyMembers(&apArg1->k150, &apArg1->k150, auiArg2);
-}
-}   // namespace f4m_141bc5080
-
 // @f4 0x141bc50b0
 // BSSegmentedTriShape::LoadBinary   bssegmentedtrishape.cpp:71
 namespace f4m_141bc50c0 {
@@ -135,38 +109,6 @@ BSSegmentedTriShape* BSSegmentedTriShape_CreateObject()
     return new BSSegmentedTriShape;
 }
 }   // namespace f4m_141bc5170
-
-// @f4 0x141bc5470
-// NiGeometry::AttachProperty   nigeometry.h:153
-namespace f4m_141bc5480 {
-// A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
-};
-
-// An object holding a counted pointer at +0x120.  src: reasoned name
-struct Holder {
-    char unknown000[0x120];
-    RefObject* object;
-
-    void NiGeometry_AttachProperty(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-void Holder::NiGeometry_AttachProperty(RefObject* other)
-{
-    RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
-    }
-}
-}   // namespace f4m_141bc5480
 
 // @f4 0x142aef670
 // `dynamic initializer for 'BSSegmentedTriShape::ms_RTTI''   bssegmentedtrishape.cpp:18

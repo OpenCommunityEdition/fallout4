@@ -82,23 +82,3 @@ void VMInitThread_dtor(HandleContainer* self) {
     BSThread_dtor(self);
 }
 }   // namespace f4m_140d48980
-
-// @f4 0x140d48990
-// PlayerCharacter::operator new   playercharacter.h:488
-namespace f4m_140d489a0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* PlayerCharacter_op_new(size_t bytes)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    return MemoryManager_Allocate(&DAT_1438cc980, bytes, 16, true);
-}
-}   // namespace f4m_140d489a0

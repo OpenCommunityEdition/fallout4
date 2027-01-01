@@ -639,31 +639,6 @@ void hkbBehaviorClient_addListener(PtrArrayOwner_141f44b10* owner, void* value)
 }
 }   // namespace f4m_141f44b10
 
-// @f4 0x141f44bd0
-// hkbBehaviorClient::getCharacterStateByIndex   hkbbehaviorclient.cpp:367
-namespace f4m_141f44be0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkbClientCharacterState;
-
-class hkbBehaviorClient
-{
-public:
-    hkbClientCharacterState* hkbBehaviorClient_getCharacterStateByIndex(int index) const;
-
-    uint8_t unknown000[0x20];
-    hkbClientCharacterState** characterStates;
-    int characterStateCount;
-};
-
-hkbClientCharacterState* hkbBehaviorClient::hkbBehaviorClient_getCharacterStateByIndex(int index) const
-{
-    if (characterStateCount > index)
-        return characterStates[index];
-    return nullptr;
-}
-}   // namespace f4m_141f44be0
-
 // @f4 0x141f44bf0
 // hkbBehaviorClient::getCharacterStateById   hkbbehaviorclient.cpp:379
 namespace f4m_141f44c00 {
@@ -962,29 +937,6 @@ void hkbBehaviorClient_selectCharacter(hkbBehaviorClient* object, uint64_t chara
     object->listener.sendObject(&command);
 }
 }   // namespace f4m_141f44de0
-
-// @f4 0x141f44e10
-// hkbBehaviorClient::rebuildScriptsAll   hkbbehaviorclient.cpp:329
-namespace f4m_141f44e20 {
-extern uint64_t hkbBehaviorClient_getCharacterStateByIndex(uint64_t, uint32_t);
-extern void hkbBehaviorClient_rebuildScripts(uint64_t, uint64_t);
-
-void hkbBehaviorClient_rebuildScriptsAll(int64_t argument1)
-{
-  int64_t value1;
-  int value2;
-
-  value2 = 0;
-  if (0 < *(int *)(argument1 + 0x28)) {
-    do {
-      value1 = hkbBehaviorClient_getCharacterStateByIndex((uint64_t)(argument1), (uint32_t)(value2));
-      hkbBehaviorClient_rebuildScripts((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(value1 + 0x70)));
-      value2 = value2 + 1;
-    } while (value2 < *(int *)(argument1 + 0x28));
-  }
-  return;
-}
-}   // namespace f4m_141f44e20
 
 // @f4 0x141f44e60
 // hkbBehaviorClient::rebuildScripts   hkbbehaviorclient.cpp:338
@@ -1651,32 +1603,6 @@ void hkbBehaviorClient::handleLinkedSymbolInfo(const hkbLinkedSymbolInfo& info)
     }
 }
 }   // namespace f4m_141f46fb0
-
-// @f4 0x141f47280
-// hkbBehaviorClient::handleCharacterSelectedInfo   hkbbehaviorclient.cpp:1100
-namespace f4m_141f47290 {
-typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
-
-void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t argument1,int64_t argument2)
-{
-  int64_t *value1;
-  int64_t value2;
-  int value3;
-
-  value3 = 0;
-  *(uint64_t *)(argument1 + 0x80) = *(uint64_t *)(argument2 + 0x10);
-  if (0 < *(int *)(argument1 + 0x38)) {
-    value2 = 0;
-    do {
-      value1 = *(int64_t **)(value2 + *(int64_t *)(argument1 + 0x30));
-      ((Callback4V)(*(uint64_t *)(*value1 + 0x50)))((uint64_t)(value1), (uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x10)), (uint64_t)(*(uint32_t *)(argument2 + 0x18)));
-      value3 = value3 + 1;
-      value2 = value2 + 8;
-    } while (value3 < *(int *)(argument1 + 0x38));
-  }
-  return;
-}
-}   // namespace f4m_141f47290
 
 // @f4 0x141f48450
 // hkPointerMap<unsigned short,hkReferencedObject *,hkContainerHeapAllocator>::`scalar deleting destructor'

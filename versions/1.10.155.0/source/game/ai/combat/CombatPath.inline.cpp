@@ -8,28 +8,38 @@ class __declspec(dllexport) CombatPathingRequestMultiGoal;
 class __declspec(dllexport) PathingRequestFlyHover;
 class __declspec(dllexport) CombatPathingRequestAdapter;
 class __declspec(dllexport) AITimer;
+class __declspec(dllexport) CombatPathController;
 class __declspec(dllexport) CombatPath;
 class __declspec(dllexport) CombatPathingRequest;
 class __declspec(dllexport) PathingRequestFlyOrbit;
 class __declspec(dllexport) PathingRequestFlyLand;
 struct __declspec(dllexport) IMovementState;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/imovementstate.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -45,6 +55,7 @@ struct __declspec(dllexport) IMovementState;
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/pathfinding/searches/pathingrequestfly.h"
 #include "shared/pathfinding/searches/pathingrequestflyaction.h"
 #include "shared/pathfinding/searches/pathingrequestflyhover.h"
@@ -54,6 +65,7 @@ struct __declspec(dllexport) IMovementState;
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(BSTArray<float, BSScrapArrayAllocator> const &);
+template BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSPathingGoal, BSScrapArrayAllocator> const &);
 template unsigned int BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::Add<BSPathingLocation, float, float>(BSPathingLocation, float, float);
 template unsigned int BSCRC32::CRC<CombatPath const *>(CombatPath const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<CombatPath const *>(CombatPath const *const &, unsigned int, BSIntToType<8>);
@@ -61,6 +73,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<CombatPath const *, Co
 template void BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::ConstructItems<BSPathingLocation, float, float>(unsigned int, unsigned int, BSPathingLocation, float, float);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<CombatPath const *, CombatPathManager::QueuedPathData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPath const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPath const *, CombatPathManager::QueuedPathData, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<CombatPathManager::QueuedPathData>(BSTScatterTableEntry<CombatPath const *, CombatPathManager::QueuedPathData, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, CombatPath const *const &, CombatPathManager::QueuedPathData &) const;
 template bool CombatEventSource::IsEventRegistered<CombatPathStateChangeEvent const>() const;
+template bool CombatEventSource::IsRegistered<CombatPathStateChangeEvent const>(CombatDelegateBase const &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<CombatPath const *, CombatPathManager::QueuedPathData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPath const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPath const *, CombatPathManager::QueuedPathData, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (CombatPath const *const &, CombatPathManager::QueuedPathData const &)>(void (&)(CombatPath const *const &, CombatPathManager::QueuedPathData const &), bool);
 template void CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load<CombatPathController>(BGSLoadGameBuffer *, NiPointer<CombatPathController> &);
 template bool CombatEventSource::Notify<CombatPathStateChangeEvent>(CombatPathStateChangeEvent const &);
@@ -116,6 +129,7 @@ template bool BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator
 template BSTTuple<BGSWorldLocation, float> & BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<BGSWorldLocation, float> const & BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template CombatPathingLocationWeightedGoal & BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::operator[](unsigned int);
+template NiPointer<CombatPathController>::operator CombatPathController *() const;
 template CombatPathController * NiPointer<CombatPathController>::operator->() const;
 template BSTTuple<BGSWorldLocation, float> const & BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator*() const;
 template BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>> & BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator++();

@@ -45,6 +45,7 @@ struct __declspec(dllexport) hknpSetMaterialFrictionCommand;
 struct __declspec(dllexport) hknpSetMaterialRestitutionCommand;
 struct __declspec(dllexport) hknpUpdateBodyFlagsCommand;
 
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpcommands.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"

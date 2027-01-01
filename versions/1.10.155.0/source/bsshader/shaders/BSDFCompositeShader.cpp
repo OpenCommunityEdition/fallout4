@@ -1,4 +1,5 @@
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsshadermaterial.h"
 #include "bsshader/shaders/bsdfcompositeshader.h"
 
 SettingT<INISettingCollection> fSSLRIntensity("fSSLRIntensity:SSLR", 1.0f);
@@ -13,6 +14,18 @@ SettingT<INISettingCollection> bSSLRMipmapGeneration("bSSLRMipmapGeneration:SSLR
 SettingT<INISettingCollection> fSSSSSPower("fSSSSSPower:SSSSS", 4.0f);
 SettingT<INISettingCollection> fSSSSSDepthCorrection("fSSSSSDepthCorrection:SSSSS", 2.5f);
 SettingT<INISettingCollection> fSSSSS1stPersonDepthMultiplier("fSSSSS1stPersonDepthMultiplier:SSSSS", 9.0f);
+
+unsigned int BSDFCompositeShader::GetShaderDeclFromID(unsigned int auiID) {
+    return auiID & 7;
+}
+
+void BSDFCompositeShader::SetupMaterial(const BSShaderMaterial *apShaderMaterial) {}
+
+void BSDFCompositeShader::RestoreMaterial(const BSShaderMaterial *apShaderMaterial) {}
+
+unsigned int BSDFCompositeShader::GetBonesVertexConstant() const {
+    return 3;
+}
 
 unsigned int BSDFCompositeShader::GetTechniqueCount() {
     return 0x200000;

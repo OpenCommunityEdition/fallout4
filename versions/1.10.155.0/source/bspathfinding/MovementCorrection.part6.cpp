@@ -5,29 +5,6 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 
-// @f4 0x142536d10
-// MovementCorrection::MovementCorrection   movementcorrection.cpp:45
-namespace f4m_142536d20 {
-// Clears the first 32-bit field and the 20 bytes at +0x7C (two 64-bit values and a 32-bit value); returns the object.
-char* MovementCorrection_ctor(char* object)
-{
-    *reinterpret_cast<uint32_t*>(object) = 0;
-    *reinterpret_cast<uint64_t*>(object + 0x7C) = 0;
-    *reinterpret_cast<uint64_t*>(object + 0x84) = 0;
-    *reinterpret_cast<uint32_t*>(object + 0x8C) = 0;
-    return object;
-}
-}   // namespace f4m_142536d20
-
-// @f4 0x142536d30
-// MovementCorrection::~MovementCorrection   movementcorrection.cpp:51
-namespace f4m_142536d40 {
-// Does nothing (an empty override or callback).
-void MovementCorrection_dtor()
-{
-}
-}   // namespace f4m_142536d40
-
 // @f4 0x142536d40
 // MovementCorrection::MovementCorrection   movementcorrection.cpp:63
 namespace f4m_142536d50 {
@@ -242,37 +219,6 @@ void MovementCorrection::SetupCorrectionUpdateToFaceTarget(const IdleResultMovem
 }
 }   // namespace f4m_142537000
 
-// @f4 0x142537120
-// MovementCorrection::ClearCorrection   movementcorrection.cpp:168
-namespace f4m_142537130 {
-struct Obj {
-    int m_value;
-};
-
-void MovementCorrection_ClearCorrection(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_142537130
-
-// @f4 0x142537130
-// MovementCorrection::ComputeCorrection   movementcorrection.cpp:178
-namespace f4m_142537140 {
-bool MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(void* object, void* first, void* second);
-bool MovementCorrection_ComputeCorrectionFixedDelta(void* object, void* first, void* second);
-
-// Dispatches on the kind in the first field: kinds 1 and 3 go to MovementCorrection_ComputeCorrectionTargetPosVelAndIdle, kind 2 to MovementCorrection_ComputeCorrectionFixedDelta; any other
-// kind answers false.
-bool MovementCorrection_ComputeCorrection(uint32_t* object, void* first, void* second)
-{
-    switch (*object) {
-    case 1:
-    case 3:
-        return MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(object, first, second);
-    case 2:
-        return MovementCorrection_ComputeCorrectionFixedDelta(object, first, second);
-    }
-    return false;
-}
-}   // namespace f4m_142537140
-
 // @f4 0x142537160
 // MovementCorrection::Write   movementcorrection.cpp:382
 namespace f4m_142537170 {
@@ -400,39 +346,3 @@ bool MovementCorrection_SetTargetLocation(Target_142537330* self, const Source_1
     return ok;
 }
 }   // namespace f4m_142537330
-
-// @f4 0x142b3c5d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3c5e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3c5e0
-
-// @f4 0x142b3c5f0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3c600 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3c600
-
-// @f4 0x142b3c610
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3c620 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3c620

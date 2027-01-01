@@ -2,9 +2,7 @@
 "2": {
 "?hkClass_ctor@f4m_142b023f0@@YAXPEAXPEBD0I_JI2H2H22IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkReferencedObjectClass_f@f4m_142b023f0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
-"?hkbPhysicsInterfaceClass_f@f4m_141dea450@@3PAEA": "?hkbPhysicsInterfaceClass@@3VhkClass@@B",
 "?hkbPhysicsInterfaceClass_f@f4m_142b023f0@@3PAEA": "?hkbPhysicsInterfaceClass@@3VhkClass@@B",
-"?hkbPhysicsInterface_staticClass@f4m_141dea450@@YAPEAXXZ": "?staticClass@hkbPhysicsInterface@@SAAEBVhkClass@@XZ",
 "?init_hkbPhysicsInterfaceClass@f4m_142b023f0@@YAXXZ": "`dynamic initializer for 'hkbPhysicsInterfaceClass''"
 }
 }

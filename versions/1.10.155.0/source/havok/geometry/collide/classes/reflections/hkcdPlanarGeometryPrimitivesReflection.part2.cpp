@@ -3,17 +3,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141dea000
-// hkcdPlanarGeometryPrimitives::Plane::staticClass   hkcdplanargeometryprimitivesreflection.cpp:82
-namespace f4m_141dea010 {
-extern unsigned char hkcdPlanarGeometryPrimitivesPlaneClass_f[];
-
-void* hkcdPlanarGeometryPrimitives_Plane_staticClass()
-{
-    return hkcdPlanarGeometryPrimitivesPlaneClass_f;
-}
-}   // namespace f4m_141dea010
-
 // @f4 0x141dea010
 // finishLoadedObjecthkcdPlanarGeometryPrimitivesPlane   hkcdplanargeometryprimitivesreflection.cpp:89
 namespace f4m_141dea020 {

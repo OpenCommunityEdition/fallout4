@@ -179,28 +179,6 @@ void Scaleform_Timer_GetTicksMs(void)
 }
 }   // namespace f4m_142122990
 
-// @f4 0x142122990
-// Scaleform::Timer::GetTimerOverride   sf_timer.cpp:365
-namespace f4m_1421229a0 {
-extern void* TimerOverrideInstance;
-
-void* Scaleform_Timer_GetTimerOverride()
-{
-    return TimerOverrideInstance;
-}
-}   // namespace f4m_1421229a0
-
-// @f4 0x1421229a0
-// Scaleform::Timer::SetTimerOverride   sf_timer.cpp:360
-namespace f4m_1421229b0 {
-extern void* TimerOverrideInstance;
-
-void Scaleform_Timer_SetTimerOverride(void* apArg1)
-{
-    TimerOverrideInstance = apArg1;
-}
-}   // namespace f4m_1421229b0
-
 // @f4 0x1421229b0
 // Scaleform::Timer::TicksToSeconds   sf_timer.h:83
 namespace f4m_1421229c0 {
@@ -222,19 +200,3 @@ double Timer::TicksToSeconds(unsigned __int64 ticks)
 
 } // namespace Scaleform
 }   // namespace f4m_1421229c0
-
-// @f4 0x1421229d0
-// Scaleform::Timer::initializeTimerSystem   sf_timer.cpp:81
-namespace f4m_1421229e0 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_Timer_initializeTimerSystem() {
-}
-}   // namespace f4m_1421229e0
-
-// @f4 0x1421229e0
-// Scaleform::Timer::shutdownTimerSystem   sf_timer.cpp:84
-namespace f4m_1421229f0 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_Timer_shutdownTimerSystem() {
-}
-}   // namespace f4m_1421229f0

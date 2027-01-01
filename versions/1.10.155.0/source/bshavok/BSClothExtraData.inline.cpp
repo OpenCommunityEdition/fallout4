@@ -1,11 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSClothExtraData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hclInstantiationOutput;
+class __declspec(dllexport) hkRootLevelContainer;
 class __declspec(dllexport) BSClothExtraData;
 class __declspec(dllexport) bhkWorld;
 namespace BSClothUtils { class __declspec(dllexport) BSTransformSet; }
 
+#include <xmmintrin.h>
 #include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstbtree.h"
@@ -14,6 +17,7 @@ namespace BSClothUtils { class __declspec(dllexport) BSTransformSet; }
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstset.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bsclothextradata.h"
 #include "bshavok/bsclothutils.h"
@@ -30,12 +34,12 @@ namespace BSClothUtils { class __declspec(dllexport) BSTransformSet; }
 #include "havok/source/cloth/cloth/simcloth/hclsimclothpose.h"
 #include "havok/source/cloth/cloth/utilities/instantiation/hclinstantiationutil.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/serialize/util/hkrootlevelcontainer.h"
-#ifdef BETAVERSION
-#include <xmmintrin.h>
-#endif
 
+__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template unsigned int BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>::Add<hclClothData *>(hclClothData *);
 template unsigned int BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::Add<hclClothInstance *>(hclClothInstance *);
 template unsigned int BSCRC32::CRC<hkRefPtr<hkaSkeleton>>(hkRefPtr<hkaSkeleton> const &, unsigned int);
@@ -185,8 +189,6 @@ template void hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocat
 template hclClothData * hkRefPtr<hclClothData>::val() const;
 
 #ifdef BETAVERSION
-__m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
-__m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy> const *, unsigned int);
 template void hkRefPtr<hclClothData>::operator delete(void *, void *);
 template void hkRefPtr<hclClothInstance>::operator delete(void *, void *);

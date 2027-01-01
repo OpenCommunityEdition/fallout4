@@ -173,87 +173,6 @@ void VatsEffectTarget_dtor(VatsEffectTarget* apThis)
 }
 }   // namespace f4m_1401e7e60
 
-// @f4 0x1401e7f30
-// VatsEffectTarget::AddTargetObject   vatseffectcontrol.cpp:259
-namespace f4m_1401e7f40 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTArray_Add_2(void*);
-
-void VatsEffectTarget_AddTargetObject(Object* apArg1)
-{
-    BSTArray_Add_2(&apArg1->m8);
-}
-}   // namespace f4m_1401e7f40
-
-// @f4 0x1401e7f40
-// VatsEffectTarget::CreateOcclusionQueries   vatseffectcontrol.cpp:266
-namespace f4m_1401e7f50 {
-struct SlotPool;
-extern char BSGraphics_gRenderer;
-void* BSGraphics_Renderer_CreateOcclusionQuery(void* table);
-
-struct SlotOwner {
-    char pad[0x88];
-    void* handles[2];
-    int indices[2];
-    void VatsEffectTarget_CreateOcclusionQueries();
-};
-
-void SlotOwner::VatsEffectTarget_CreateOcclusionQueries()
-{
-    for (int i = 0; i < 2; i++) {
-        handles[i] = BSGraphics_Renderer_CreateOcclusionQuery(&BSGraphics_gRenderer);
-        indices[i] = -1;
-    }
-}
-}   // namespace f4m_1401e7f50
-
-// @f4 0x1401e7fa0
-// VatsEffectTarget::RetrieveOcclusionResults   vatseffectcontrol.cpp:278
-namespace f4m_1401e7fb0 {
-extern uint8_t BSGraphics_gRenderer;
-
-uint32_t BSGraphics_Renderer_GetOcclusionQueryResults(void* manager, void* object, int a3, int a4);
-void BSGraphics_Renderer_DestroyOcclusionQuery(void* manager, void* object);
-
-struct Entry_1401e7fb0
-{
-    uint8_t unk00[0x88];
-    void* objects[2];
-    uint32_t results[2];
-};
-
-void VatsEffectTarget_RetrieveOcclusionResults(Entry_1401e7fb0* entry)
-{
-    void** objectSlot = entry->objects;
-    uint32_t* resultSlot = entry->results;
-    uint64_t remaining = 2;
-    while (remaining != 0)
-    {
-        void* object = *objectSlot;
-        if (object != 0)
-        {
-            *resultSlot = BSGraphics_Renderer_GetOcclusionQueryResults(&BSGraphics_gRenderer, object, 0, 0);
-        }
-        if (*resultSlot < 0xFFFFFFFF)
-        {
-            BSGraphics_Renderer_DestroyOcclusionQuery(&BSGraphics_gRenderer, *objectSlot);
-            *objectSlot = 0;
-        }
-        ++resultSlot;
-        ++objectSlot;
-        --remaining;
-    }
-}
-}   // namespace f4m_1401e7fb0
-
 // @f4 0x1401e8110
 // VatsEffectControl::KillSDM   vatseffectcontrol.cpp:851
 namespace f4m_1401e8120 {
@@ -667,35 +586,6 @@ uint64_t VatsEffectControl_FindAvailableParts(uint64_t arg1, uint64_t arg2)
     return callResult1;
 }
 }   // namespace f4m_1401e8780
-
-// @f4 0x1401e87a0
-// VatsEffectControl::SetCustomCamera   vatseffectcontrol.cpp:828
-namespace f4m_1401e87b0 {
-struct RefObject_1401e87b0
-{
-    virtual void Unk00();
-    virtual void Release();
-
-    long refCount;   
-};
-
-extern RefObject_1401e87b0* DAT_1458df5b0;
-
-void VatsEffectControl_SetCustomCamera(RefObject_1401e87b0* object)
-{
-    RefObject_1401e87b0* previous = DAT_1458df5b0;
-    if (previous == object)
-        return;
-
-    if (object != 0)
-        _InterlockedIncrement(&object->refCount);
-
-    DAT_1458df5b0 = object;
-
-    if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-        previous->Release();
-}
-}   // namespace f4m_1401e87b0
 
 // @f4 0x1401e95e0
 // VatsEffectControl::RenderDebugMask   vatseffectcontrol.cpp:537
@@ -2267,26 +2157,6 @@ uint32_t lambda_0194d087_op_call(void*, ResourcePair* const* pair)
 }
 }   // namespace f4m_1401eaa70
 
-// @f4 0x1401eaba0
-// `anonymous namespace'::ClearMask   vatseffectcontrol.cpp:720
-namespace f4m_1401eabb0 {
-extern unsigned char BSGraphics_gRenderTargetManager[];
-extern uint8_t DAT_1458df4c4;
-extern unsigned char BSGraphics_gRenderer[];
-
-void BSGraphics_Renderer_Flush(void*);
-void BSGraphics_Renderer_ClearColor(void*);
-void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void*, int, uint32_t, int);
-
-void ClearMask_f()
-{
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, 15, 0);
-    BSGraphics_Renderer_ClearColor(BSGraphics_gRenderer);
-    BSGraphics_Renderer_Flush(BSGraphics_gRenderer);
-    DAT_1458df4c4 = 0;
-}
-}   // namespace f4m_1401eabb0
-
 // @f4 0x1401eac10
 // <lambda_ea9a6ab57ba487fd7a3d1f5e3399c5f6>::operator()   vatseffectcontrol.cpp:777
 namespace f4m_1401eac20 {
@@ -3189,20 +3059,6 @@ void VatsEffectTarget_HighlightPart(Object* apThis, unsigned int auiArg1, unsign
 	apThis->ua0 = 1;
 }
 }   // namespace f4m_1401ed300
-
-// @f4 0x1401ed4e0
-// VatsEffectTarget::QPartLit   vatseffectcontrol.h:74
-namespace f4m_1401ed4f0 {
-extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
-unsigned __int64 BSGeometrySegmentFlagData_GetSegmentBoneName(unsigned __int64, unsigned int);
-void op_differs(void*, unsigned __int64);
-
-void VatsEffectTarget_QPartLit(unsigned __int64 auiArg0, unsigned char auiArg1)
-{
-	unsigned __int64 r0 = BSGeometrySegmentFlagData_GetSegmentBoneName(auiArg0 + 0x38, ((unsigned char)auiArg1 << 0x10) | 0xff00);
-	op_differs(BSGeometrySegmentFlagData_SegmentBoneDisabledC, r0);
-}
-}   // namespace f4m_1401ed4f0
 
 // @f4 0x1401ed650
 // BSTArray<BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040

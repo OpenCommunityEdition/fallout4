@@ -3,6 +3,7 @@
 class __declspec(dllexport) hclSkinOperator;
 
 #include "havok/cloth/cloth/operator/skin/hclskinoperator.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"

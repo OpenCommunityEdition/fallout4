@@ -3800,20 +3800,6 @@ uint32_t lambda_2af2606a_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140dfa140
 
-// @f4 0x140dfa2d0
-// <lambda_22a3eb46935ee81031ddf54d2381f00d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140dfa2e0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_22a3eb46_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140dfa2e0
-
 // @f4 0x140dfa350
 // <lambda_789c3fc26adede7d2355aa656d7800be>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140dfa360 {
@@ -3827,33 +3813,6 @@ bool lambda_789c3fc2_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140dfa360
-
-// @f4 0x140dfa4b0
-// <lambda_297fc74434e63bc34958b4bfe26f74f0>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140dfa4c0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_297fc744_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140dfa4c0
-
-// @f4 0x140dfa4d0
-// <lambda_297fc74434e63bc34958b4bfe26f74f0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140dfa4e0 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_297fc744(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140dfa4e0
 
 // @f4 0x140dfa520
 // <lambda_3d4dee58d7ae783eb47658763018863d>::operator()   bsqueuedresourcecollection.h:251
@@ -4139,38 +4098,6 @@ int HandleArray::BSTArray_ForEach(ResetFunctor& functor)
     return 1;
 }
 }   // namespace f4m_140dfaf30
-
-// @f4 0x140dfafe0
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_f6fdfcddf87910f66a6825e4c4cfd689> >   bstarray.h:712
-namespace f4m_140dfaff0 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_2(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140dfaff0
 
 // @f4 0x140dfb060
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<HoldWardSpellsActiveEffectVisitor>   bstarray.h:676
@@ -5538,110 +5465,6 @@ void InitIdentityMatrix_142aa6a10()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142aa6a10
-
-// @f4 0x142aa6a80
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142aa6a90 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142aa6a90
-
-// @f4 0x142aa6a90
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_142aa6aa0 {
-void BSAttachTechniques_destroy_AttachTechniqueM();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void BSAttachTechniques_init_AttachTechniqueM()
-{
-    atexit_f(BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_142aa6aa0
-
-// @f4 0x142aa6b50
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142aa6b60 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa6b60
-
-// @f4 0x142aa6b90
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aa6ba0 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa6ba0
-
-// @f4 0x142aa6bf0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142aa6c00 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ac6f94;
-extern float DAT_145ac6f98;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ac6f94 = fBS2HkScaleSC_f;
-	DAT_145ac6f98 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142aa6c00
-
-// @f4 0x142aa6c20
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142aa6c30 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ac6f84;
-extern float DAT_145ac6f88;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ac6f84 = fHk2BSScaleSC;
-	DAT_145ac6f88 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142aa6c30
-
-// @f4 0x142bde840
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bde850 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bde850
-
-// @f4 0x142bde850
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142bde860 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_143794518;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM() { BSTScatterTableBase_dtor(&DAT_143794518); }
-}   // namespace f4m_142bde860
 
 // @f4 0x142bde8a0
 // `DragonSoulGained::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''

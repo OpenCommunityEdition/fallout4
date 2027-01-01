@@ -11,13 +11,9 @@
 "?hkBsdSocket_ctor@f4m_1419978e0@@YAX_K0@Z": "??0hkBsdSocket@@QEAA@_K@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_1419978e0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkSocketCreate_f@f4m_1419978e0@@YAXXZ": "hkSocketCreate",
-"?hkSocket_ReaderAdapter_isOk@f4m_141997800@@YAPEAXPEAUObject@1@PEAX@Z": "?isOk@ReaderAdapter@hkSocket@@UEBA?AVhkBool@@XZ",
 "?hkSocket_ReaderAdapter_read@f4m_141997780@@YAHPEAUStream_141997780@1@PEAXH@Z": "?read@ReaderAdapter@hkSocket@@UEAAHPEAXH@Z",
-"?hkSocket_WriterAdapter_isOk@f4m_1419978b0@@YAPEAXPEAUObject@1@PEAX@Z": "?isOk@WriterAdapter@hkSocket@@UEBA?AVhkBool@@XZ",
 "?hkSocket_WriterAdapter_write@f4m_141997830@@YAHPEAUStream_141997830@1@PEADH@Z": "?write@WriterAdapter@hkSocket@@UEAAHPEBXH@Z",
 "?hkSocket_asyncSelect@f4m_141997bf0@@YAPEAUObject@1@PEAXPEAU21@@Z": "?asyncSelect@hkSocket@@UEAA?AUhkResult@@PEAXIW4SOCKET_EVENTS@1@@Z",
-"?hkSocket_getAddress@f4m_1419976d0@@YAX_K0PEAI@Z": "?getAddress@hkSocket@@UEBAXAEAVhkStringBuf@@AEAH@Z",
-"?hkSocket_s_platformGetAddressString@f4m_1419976d0@@3_KA": "?s_platformGetAddressString@hkSocket@@2P6AXAEAVhkStringBuf@@@ZEA",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

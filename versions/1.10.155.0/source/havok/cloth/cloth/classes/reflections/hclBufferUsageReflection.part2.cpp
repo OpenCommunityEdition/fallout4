@@ -3,17 +3,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141e07140
-// hclBufferUsage::staticClass   hclbufferusagereflection.cpp:88
-namespace f4m_141e07150 {
-extern unsigned char hclBufferUsageClass_f[];
-
-void* hclBufferUsage_staticClass()
-{
-    return hclBufferUsageClass_f;
-}
-}   // namespace f4m_141e07150
-
 // @f4 0x141e07150
 // cleanupLoadedObjecthclBufferUsage   hclbufferusagereflection.cpp:95
 namespace f4m_141e07160 {

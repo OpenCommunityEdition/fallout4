@@ -34,7 +34,8 @@ SettingT<INISettingCollection> strPlayerCharacterBehavior1stPGraphName("strPlaye
 
 namespace {
 
-WillEventChangeStateFunctor::WillEventChangeStateFunctor(const BSFixedString &arEventToCheck, bool &arbWillChangeState) : rEventToCheck(arEventToCheck), rbWillChangeState(arbWillChangeState) {
+WillEventChangeStateFunctor::WillEventChangeStateFunctor(const BSFixedString &arEventToCheck, bool &arbWillChangeState) :
+                                                         rEventToCheck(arEventToCheck), rbWillChangeState(arbWillChangeState) {
     arbWillChangeState = false;
 }
 
@@ -46,6 +47,7 @@ bool SubBehaviorLoadedQueryFunctor::QLoaded() {
     return bLoaded;
 }
 
-SubBehaviorReleaseFunctor::SubBehaviorReleaseFunctor(BSTSmallArray<SubgraphHandle, 2> &arHandleContainer) : rHandleContainer(arHandleContainer) {}
+SubBehaviorReleaseFunctor::SubBehaviorReleaseFunctor(BSTSmallArray<SubgraphHandle, 2> &arHandleContainer) :
+                                                     rHandleContainer(arHandleContainer) {}
 
 }  // namespace

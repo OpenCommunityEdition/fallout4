@@ -1,10 +1,7 @@
 {
 "2": {
-"?BSSpeedSampleStateData_ctor@f4m_141897ad0@@YAPEAXPEAUObject@1@@Z": "??0BSSpeedSampleStateData@@QEAA@XZ",
-"?BSTArrayBase_ctor@f4m_141897ad0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayHeapAllocator_Allocate@f4m_141897b20@@YA_NPEAVBSTArrayHeapAllocator@@II@Z": "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
 "?BSTArrayHeapAllocator_Reallocate@f4m_141897b20@@YA_NPEAVBSTArrayHeapAllocator@@IIIII@Z": "?Reallocate@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
-"?BSTArrayHeapAllocator_ctor@f4m_141897ad0@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?LoadBinary@BSSpeedSampleStateData@f4m_141897b20@@QEAAXAEAVNiBinaryStream@2@@Z": "?LoadBinary@BSSpeedSampleStateData@@QEAAXAEAVNiBinaryStream@@@Z",
 "?SetSize@?$BSTArray@UDirectionSampleData@BSSpeedSampleStateData@f4m_141897b20@@VBSTArrayHeapAllocator@@@f4m_141897b20@@QEAA_NI@Z": "?SetSize@?$BSTArray@UDirectionSampleData@BSSpeedSampleStateData@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ",

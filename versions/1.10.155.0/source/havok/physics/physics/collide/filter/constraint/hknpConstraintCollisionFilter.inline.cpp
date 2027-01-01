@@ -4,6 +4,8 @@ class __declspec(dllexport) hknpConstraintCollisionFilter;
 
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/collide/filter/constraint/hknpconstraintcollisionfilter.h"
 #include "havok/physics/physics/collide/filter/pair/hknppaircollisionfilter.h"
 #include "havok/source/common/base/types/hkbasetypes.h"

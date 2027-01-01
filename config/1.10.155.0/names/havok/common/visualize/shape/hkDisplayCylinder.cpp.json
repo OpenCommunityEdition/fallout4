@@ -8,7 +8,6 @@
 "?DAT_143828640@f4m_141aabd00@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
 "?hkDisplayCylinder_buildGeometry@f4m_141aabd90@@YAXPEAUObject4@1@@Z": "?buildGeometry@hkDisplayCylinder@@UEAAXXZ",
 "?hkDisplayCylinder_ctor@f4m_141aabd00@@YAPEAUhkDisplayCylinder@1@PEAU21@PEAUObject2@1@PEAUObject3@1@MHH@Z": "??0hkDisplayCylinder@@QEAA@AEBVhkVector4f@@0MHH@Z",
-"?hkDisplayCylinder_getWireframeGeometry@f4m_141aabe30@@YAXXZ": "?getWireframeGeometry@hkDisplayCylinder@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z",
 "?hkGeometryUtils_createCylinderGeometry@f4m_141aabd90@@YAXPEAX0MHHPEAUObject3@1@@Z": "?createCylinderGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@0MHHAEAUhkGeometry@@@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141aabd90@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",

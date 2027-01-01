@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSScript { class __declspec(dllexport) StackFrame; }
 
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscriptinternalcodetasklet.h"
 #include "bsscript/bsscriptstack.h"
 #include "bssystem/bstsmartpointer.h"

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpCallbackConstraintMotor;
 
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/motor/callback/hkpcallbackconstraintmotor.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

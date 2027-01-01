@@ -15,36 +15,6 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 
-// @f4 0x140335d10
-// BooksRead::RegisterSink   tesobjectbook.cpp:86
-namespace f4m_140335d20 {
-struct Object;
-struct Owner;
-Owner* BooksRead_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void BooksRead_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(BooksRead_QEventSource(object), object);
-}
-}   // namespace f4m_140335d20
-
-// @f4 0x140335d40
-// BooksRead::UnregisterSink   tesobjectbook.cpp:91
-namespace f4m_140335d50 {
-struct Object;
-struct Owner;
-Owner* BooksRead_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void BooksRead_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(BooksRead_QEventSource(object), object);
-}
-}   // namespace f4m_140335d50
-
 // @f4 0x140335d70
 // OBJ_BOOK::LoadFrom   tesobjectbook.cpp:561
 namespace f4m_140335d80 {
@@ -1639,115 +1609,6 @@ void __fastcall TESObjectBOOK::TESObjectBOOK_LoadGame(BGSLoadFormBuffer *buffer)
 }
 }   // namespace f4m_1403371b0
 
-// @f4 0x140337200
-// GetComponentsBOOK   tesobjectbook.cpp:61
-namespace f4m_140337210 {
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-};
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
-
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-};
-
-class TESIcon : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
-
-class TESValueForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
-
-class TESWeightForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
-
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
-
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
-
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
-
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
-
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
-
-class BGSFeaturedItemMessage : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
-
-// The first part of the class: up to the components this function returns.
-class TESObjectBOOK :
-    public TESBoundObject,
-    public TESFullName,
-    public BGSModelMaterialSwap,
-    public TESIcon,
-    public TESValueForm,
-    public TESWeightForm,
-    public TESDescription,
-    public BGSDestructibleObjectForm,
-    public BGSMessageIcon,
-    public BGSPickupPutdownSounds,
-    public BGSKeywordForm,
-    public BGSFeaturedItemMessage
-{
-};
-
-enum COMPONENT_ID
-{
-    COMPONENT_ID_FEIM = 0x4d494546   // the featured item message
-};
-
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
-// Returns the component with the given id of a book, or null.
-BaseFormComponent* GetComponentsBOOK(TESForm* form, unsigned int componentID)
-{
-    TESObjectBOOK* const item = static_cast<TESObjectBOOK*>(form);
-    if (componentID == COMPONENT_ID_FEIM)
-        return static_cast<BGSFeaturedItemMessage*>(item);
-    return 0;
-}
-}   // namespace f4m_140337210
-
 // @f4 0x140337220
 // BooksRead::`anonymous namespace'::QEventSource   tesobjectbook.cpp:79
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -1837,23 +1698,6 @@ void DispatchObjectFlagRequest(void *object, bool first, bool second) {
 }
 }   // namespace f4m_1403372d0
 
-// @f4 0x140337310
-// <lambda_f4ae87c7c168396c7d9509f831421a24>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140337320 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f4ae87c7_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140337320
-
 // @f4 0x140337390
 // <lambda_006455114f73be7face47f699f51e406>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1403373a0 {
@@ -1870,50 +1714,6 @@ bool lambda_00645511_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1403373a0
-
-// @f4 0x140337410
-// <lambda_0ce8b9294a2147bd507b5fe8987a5e7c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140337420 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_0ce8b929_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140337420
-
-// @f4 0x1403374a0
-// <lambda_9b236f733ff8767cf54b00e5e611ed47>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403374b0 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_9b236f73_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_1403374b0
-
-// @f4 0x1403374c0
-// <lambda_9b236f733ff8767cf54b00e5e611ed47>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1403374d0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_9b236f73(void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1403374d0
 
 // @f4 0x1403374f0
 // <lambda_386c627bc6712d8e95e9b5b58407752f>::operator()   bsqueuedresourcecollection.h:251
@@ -1942,62 +1742,6 @@ bool lambda_386c627b_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140337500
-
-// @f4 0x1403375c0
-// <lambda_e5f422881474100602e0159fb4f90a9e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403375d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e5f42288_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1403375d0
-
-// @f4 0x140337610
-// <lambda_e5f422881474100602e0159fb4f90a9e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140337620 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e5f42288(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140337620
 
 // @f4 0x1403377c0
 // TESFile::GetChunkDataStructStream<OLD_DATA>   tesfile.h:638
@@ -2244,32 +1988,6 @@ void* TESObjectBOOK_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140337f10
 
-// @f4 0x140338170
-// OLD_DATA::IsFlagSet   tesobjectbook.cpp:179
-namespace f4m_140338180 {
-bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t bit)
-{
-    return (*flags & (1 << bit)) != 0;
-}
-}   // namespace f4m_140338180
-
-// @f4 0x140338190
-// OBJ_BOOK::IsTeachingFlag   tesobjectbook.h:134
-namespace f4m_1403381a0 {
-// src: reasoned — recognizes the three even operation codes at the start of the
-// range.
-bool IsInitialEvenOperation(uint32_t operation) {
-  bool supported = false;
-  switch (operation) {
-  case 0:
-  case 2:
-  case 4:
-    supported = true;
-  }
-  return supported;
-}
-}   // namespace f4m_1403381a0
-
 // @f4 0x1403381b0
 // OLD_DATA::LoadFrom   tesobjectbook.cpp:182
 namespace f4m_1403381c0 {
@@ -2315,158 +2033,6 @@ void FlaggedId::OLD_DATA_LoadFrom(ReadBuffer& buffer)
 }
 }   // namespace f4m_1403381c0
 
-// @f4 0x140338770
-// TESObjectBOOK::SetAddsPerk   tesobjectbook.h:253
-namespace f4m_140338780 {
-// Per-object channel state; the flags byte comes first.
-struct ChannelBlock
-{
-    uint8_t flags;
-};
-
-void OBJ_BOOK_SetFlag(ChannelBlock* block, int channel, uint64_t value);
-
-// Object owning the channel state at 0x170.
-struct ChannelOwner
-{
-    uint8_t pad000[0x170];
-    ChannelBlock channels;  // 0x170
-
-    void TESObjectBOOK_SetAddsPerk(bool enable);
-};
-
-// Sets or clears flag 0x10; when setting it, resets channels 0 and 2.
-void ChannelOwner::TESObjectBOOK_SetAddsPerk(bool enable)
-{
-    ChannelBlock* block = &channels;
-    if (enable)
-    {
-        block->flags |= 0x10;
-        for (int channel = 0; channel < 5; ++channel)
-        {
-            if (channel == 0 || channel == 2)
-                OBJ_BOOK_SetFlag(block, channel, 0);
-        }
-    }
-    else
-    {
-        block->flags &= ~0x10;
-    }
-}
-}   // namespace f4m_140338780
-
-// @f4 0x1403387c0
-// TESObjectBOOK::SetAdvancesActorValue   tesobjectbook.h:243
-namespace f4m_1403387d0 {
-extern "C" void OBJ_BOOK_SetFlag(void* self, uint32_t index, uint32_t flag);
-
-extern "C" void TESObjectBOOK_SetAdvancesActorValue(void* self, uint8_t flag)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x170;
-    if (flag) {
-        *p |= 1;
-        for (int i = 0; i < 5; ++i) {
-            if ((i - 2) == 0 || (i - 2) == 2) {
-                OBJ_BOOK_SetFlag(p, i, 0);
-            }
-        }
-    } else {
-        *p &= 0xfe;
-    }
-}
-}   // namespace f4m_1403387d0
-
-// @f4 0x140338820
-// TESObjectBOOK::SetDoesNotTeach   tesobjectbook.h:262
-namespace f4m_140338830 {
-void OBJ_BOOK_SetFlag(void* group, unsigned int slot, unsigned int value);
-
-struct SlotOwner {
-    char unk00[0x170];
-    char groups[0x08];
-
-    void TESObjectBOOK_SetDoesNotTeach();
-};
-
-void SlotOwner::TESObjectBOOK_SetDoesNotTeach()
-{
-    for (int slot = 0; slot < 5; ++slot) {
-        switch (slot) {
-        case 0:
-        case 2:
-        case 4:
-            OBJ_BOOK_SetFlag(&this->groups, slot, 0);
-            break;
-        }
-    }
-}
-}   // namespace f4m_140338830
-
-// @f4 0x140338860
-// OBJ_BOOK::SetFlag   tesobjectbook.h:121
-namespace f4m_140338870 {
-void OBJ_BOOK_SetFlag(uint8_t* flags, int index, uint8_t set)
-{
-    if (set)
-    {
-        *flags |= 1 << index;
-        if ((index & 0xfffffff9) == 0 && index != 6)
-        {
-            for (int other = 0; other < 5; ++other)
-            {
-                if ((other & 0xfffffff9) == 0 && other != 6 && other != index)
-                    OBJ_BOOK_SetFlag(flags, other, 0);
-            }
-        }
-    }
-    else
-    {
-        *flags &= ~(1 << index);
-    }
-}
-}   // namespace f4m_140338870
-
-// @f4 0x140338900
-// TESObjectBOOK::SetTeachesSpell   tesobjectbook.h:250
-namespace f4m_140338910 {
-extern "C" void OBJ_BOOK_SetFlag(void* self, int index, int value);
-
-extern "C" void TESObjectBOOK_SetTeachesSpell(void* self, uint8_t flag)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x170;
-    if (flag) {
-        *p |= 4;
-        for (int i = 0; i < 5; ++i) {
-            if ((i & 0xfffffffb) == 0) {
-                OBJ_BOOK_SetFlag(p, i, 0);
-            }
-        }
-    } else {
-        *p &= 0xfb;
-    }
-}
-}   // namespace f4m_140338910
-
-// @f4 0x140338950
-// OBJ_BOOK::TurnOffTeachingFlagsExcept   tesobjectbook.h:153
-namespace f4m_140338960 {
-struct ModeFlags
-{
-    uint8_t enabled;
-};
-
-void OBJ_BOOK_SetFlag(ModeFlags* flags, int32_t mode, bool enable);
-
-void OBJ_BOOK_TurnOffTeachingFlagsExcept(ModeFlags* flags, int32_t keepMode)
-{
-    for (int32_t mode = 0; mode < 5; ++mode)
-    {
-        if ((mode == 0 || mode == 2 || mode == 4) && mode != keepMode)
-            OBJ_BOOK_SetFlag(flags, mode, false);
-    }
-}
-}   // namespace f4m_140338960
-
 // @f4 0x1429c58a0
 // `anonymous namespace'::`dynamic initializer for 'BOOKregister''   tesobjectbook.cpp:72
 namespace f4m_1429c58b0 {
@@ -2479,67 +2045,6 @@ void init_BOOKregister()
     RegisterComponentAccessFunction_ctor(DAT_1458e3960, 0x1e, GetComponentsBOOK_f);
 }
 }   // namespace f4m_1429c58b0
-
-// @f4 0x1429c5900
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c5910 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c5910
-
-// @f4 0x1429c5910
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429c5920 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429c5920
-
-// @f4 0x1429c5930
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429c5940 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c5940
-
-// @f4 0x1429c5950
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429c5960 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c5960
-
-// @f4 0x1429c5970
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429c5980 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c5980
 
 // @f4 0x1429c5990
 // `anonymous namespace'::`dynamic initializer for 'sBookFactory''   tesobjectbook.cpp:71
@@ -2557,42 +2062,6 @@ void init_sBookFactory()
 	atexit_f(destroy_sBookFactory);
 }
 }   // namespace f4m_1429c59a0
-
-// @f4 0x1429c59c0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429c59d0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458e3984;
-extern "C" float DAT_1458e3988;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458e3984 = v;
-    DAT_1458e3988 = v;
-}
-}   // namespace f4m_1429c59d0
-
-// @f4 0x1429c59f0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429c5a00 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458e3974;
-extern "C" float DAT_1458e3978;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458e3974 = v;
-    DAT_1458e3978 = v;
-}
-}   // namespace f4m_1429c5a00
 
 // @f4 0x142b64e80
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

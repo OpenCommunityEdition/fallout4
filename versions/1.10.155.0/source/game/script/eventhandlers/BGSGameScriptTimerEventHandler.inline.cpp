@@ -8,9 +8,6 @@
 #include "bscore/bstbinaryheap.h"
 #include "bscore/bstpriorityqueue.h"
 #include "bscore/bstsingleton.h"
-#include "bsmain/bsmodeldb.h"
-#include "bsmain/bsqueuedresourcecollection.h"
-#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
@@ -24,8 +21,13 @@ template void BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeap
 template void BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int Find<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template unsigned int Find<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTPriorityQueue<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, GameScript::TimerEventHandler::ScriptTimerCompare, ::BSTDefaultBinaryHeap>::Find<GameScript::FindTimerItemWithObjectAndIDFunctor>(GameScript::FindTimerItemWithObjectAndIDFunctor const &, BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount> &) const;
+template BSContainer::ForEachResult BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<GameScript::ScriptTimerRelayFunctor>(GameScript::ScriptTimerRelayFunctor &) const;
+template void BSTPriorityQueue<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, GameScript::TimerEventHandler::ScriptTimerCompare, ::BSTDefaultBinaryHeap>::ForEach<GameScript::ScriptTimerRelayFunctor>(GameScript::ScriptTimerRelayFunctor &) const;
+template void BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, GameScript::TimerEventHandler::ScriptTimerCompare, BSTArrayHeapAllocator>::ForEachImpl<GameScript::ScriptTimerRelayFunctor>(GameScript::ScriptTimerRelayFunctor &) const;
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[18]>(char const (&)[18], BSScript::ErrorLogger::Severity) const;
 template BSStorageDefs::ErrorCode BSStorage::Read<int>(int &) const;
+template bool BSTPriorityQueue<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, GameScript::TimerEventHandler::ScriptTimerCompare, ::BSTDefaultBinaryHeap>::RemoveAt<GameScript::FindTimerItemWithObjectAndIDFunctor>(GameScript::FindTimerItemWithObjectAndIDFunctor const &);
 template BSStorageDefs::ErrorCode BSStorage::Write<int>(int);
 template void BSStorageDefs::StreamBuffer::Write<int>(int);
 template BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::BSTArray(unsigned int);
@@ -122,3 +124,7 @@ template BSTArrayConstIterator<GameScript::TimerEventHandler::WaitingTimer> BSTA
 template BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<GameScript::TimerEventHandler::WaitingTimer> BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template unsigned int BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer, ::BSTSmartPointerIntrusiveRefCount>, GameScript::TimerEventHandler::ScriptTimerCompare, BSTArrayHeapAllocator>::FindInHeap<GameScript::FindTimerItemWithObjectAndIDFunctor>(GameScript::FindTimerItemWithObjectAndIDFunctor const &) const;
+#endif

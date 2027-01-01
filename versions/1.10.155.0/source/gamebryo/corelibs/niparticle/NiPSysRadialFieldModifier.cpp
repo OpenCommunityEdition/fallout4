@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysradialfieldmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() {
     m_fRadialType = 0.0f;
@@ -14,11 +15,17 @@ void NiPSysRadialFieldModifier::CopyMembers(NiPSysRadialFieldModifier *pkDest, N
 
 namespace CreateNS_NiPSysRadialFieldModifier {
 
-NiObject * Create() {
+NiObject *Create() {
     return NiPSysRadialFieldModifier::CreateObject();
 }
 
 }  // namespace CreateNS_NiPSysRadialFieldModifier
+
+void NiPSysRadialFieldModifier::LoadBinary(NiStream &kStream) {
+    NiPSysFieldModifier::LoadBinary(kStream);
+    NiBinaryStream *s = &kStream.Istr();
+    s->Read(&m_fRadialType, 4);
+}
 
 void NiPSysRadialFieldModifier::LinkObject(NiStream &kStream) {
     NiPSysFieldModifier::LinkObject(kStream);
@@ -26,6 +33,12 @@ void NiPSysRadialFieldModifier::LinkObject(NiStream &kStream) {
 
 bool NiPSysRadialFieldModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysFieldModifier::RegisterStreamables(kStream);
+}
+
+void NiPSysRadialFieldModifier::SaveBinary(NiStream &kStream) {
+    NiPSysFieldModifier::SaveBinary(kStream);
+    NiBinaryStream *s = &kStream.Ostr();
+    s->Write(&m_fRadialType, 4);
 }
 
 bool NiPSysRadialFieldModifier::IsEqual(NiObject *pkObject) {

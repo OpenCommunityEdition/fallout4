@@ -13,11 +13,9 @@
 "?getVtablehknpSphereShape_f@f4m_142b01350@@YAPEAXXZ": "getVtablehknpSphereShape",
 "?hkClass_ctor@f4m_142b012f0@@YAXPEAXPEBD0I_JH2H2H22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hknpConvexShapeClass@f4m_142b012f0@@3PAEA": "?hknpConvexShapeClass@@3VhkClass@@B",
-"?hknpSphereShapeClass_f@f4m_141de9270@@3PAEA": "?hknpSphereShapeClass@@3VhkClass@@B",
 "?hknpSphereShapeClass_f@f4m_142b012f0@@3PAEA": "?hknpSphereShapeClass@@3VhkClass@@B",
 "?hknpSphereShapeTypeInfo_f@f4m_142b01350@@3PEBDEB": "?hknpSphereShapeTypeInfo@@3VhkTypeInfo@@B",
 "?hknpSphereShape_ctor@f4m_141de9280@@YAXPEAX@Z": "??0hknpSphereShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpSphereShape_staticClass@f4m_141de9270@@YAPEAXXZ": "?staticClass@hknpSphereShape@@SAAEBVhkClass@@XZ",
 "?init_hknpSphereShapeClass@f4m_142b012f0@@YAXXZ": "`dynamic initializer for 'hknpSphereShapeClass''",
 "?init_hknpSphereShapeTypeInfo@f4m_142b01350@@YAXXZ": "`dynamic initializer for 'hknpSphereShapeTypeInfo''",
 "hknpSphereShape_ctor": "??0hknpSphereShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z"

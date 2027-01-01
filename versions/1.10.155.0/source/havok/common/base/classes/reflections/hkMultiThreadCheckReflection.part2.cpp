@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8a30
-// hkMultiThreadCheck::staticClass   hkmultithreadcheckreflection.cpp:86
-namespace f4m_141de8a40 {
-extern unsigned char hkMultiThreadCheckClass_f[];
-
-void* hkMultiThreadCheck_staticClass()
-{
-    return hkMultiThreadCheckClass_f;
-}
-}   // namespace f4m_141de8a40
-
 // @f4 0x141de8a40
 // cleanupLoadedObjecthkMultiThreadCheck   hkmultithreadcheckreflection.cpp:93
 namespace f4m_141de8a50 {

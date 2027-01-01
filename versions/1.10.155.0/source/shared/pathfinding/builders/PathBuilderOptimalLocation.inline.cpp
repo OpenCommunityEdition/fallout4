@@ -2,8 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NavMeshSearchMaxCost;
 
+#include "bscore/bscoremath.h"
 #include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/builders/pathbuilderoptimallocation.local.h"
 #include "shared/pathfinding/searches/navmeshsearchmaxcost.h"

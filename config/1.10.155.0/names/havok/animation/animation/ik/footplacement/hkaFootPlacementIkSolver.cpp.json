@@ -28,7 +28,6 @@
 "??0Setup@hkaFootPlacementIkSolver@f4m_14171eb80@@QEAA@XZ": "??0Setup@hkaFootPlacementIkSolver@@QEAA@XZ",
 "??0Setup@hkaTwoJointsIkSolver@f4m_1417201c0@@QEAA@XZ": "??0Setup@hkaTwoJointsIkSolver@@QEAA@XZ",
 "?DAT_143828470@f4m_14171eb80@@3UhkVector4f@1@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
-"?hkaFootPlacementIkSolver_castRay@f4m_141720310@@YA_NPEAXPEAUObject@1@_K222@Z": "?castRay@hkaFootPlacementIkSolver@@AEBA_NAEBUInput@1@AEBVhkVector4f@@1AEAMAEAV3@@Z",
 "?hkaRaycastInterface_castRay@f4m_14171eb60@@YAPEAEPEBXPEAE@Z": "?castRay@hkaRaycastInterface@@UEAA?AVhkBool@@AEBVhkVector4f@@0AEAMAEAV3@@Z",
 "?hkaRaycastInterface_castRay_2@f4m_14171eb70@@YAPEADPEAXPEAD@Z": "?castRay@hkaRaycastInterface@@UEAA?AVhkBool@@AEBVhkVector4f@@0IAEAMAEAV3@@Z",
 "?setFootNotPlanted@hkaFootPlacementIkSolver@f4m_141720130@@AEAAXAEBVhkVector4f@2@AEBVhkSimdFloat32@2@AEBVhkQsTransformf@2@0AEAUOutput@12@AEA_NAEAV42@5AEAV32@6@Z": "?setFootNotPlanted@hkaFootPlacementIkSolver@@AEAAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEBVhkQsTransformf@@0AEAUOutput@1@AEA_NAEAV3@5AEAV2@6@Z",

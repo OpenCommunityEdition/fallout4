@@ -6,42 +6,6 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x140295a60
-// TESRegionObjectList::TESRegionObjectList   tesregionobjectlist.cpp:21
-namespace f4m_140295a70 {
-struct SimpleListHead { SimpleListHead() : head(0), tail(0) {} void* head; void* tail; };
-class TESRegionObjectList : public SimpleListHead { public: TESRegionObjectList(bool owns); virtual ~TESRegionObjectList(); bool ownsObjects; uint32_t count; };
-TESRegionObjectList::TESRegionObjectList(bool owns) : ownsObjects(owns), count(0) {}
-}   // namespace f4m_140295a70
-
-// @f4 0x140295a90
-// TESRegionObjectList::~TESRegionObjectList   tesregionobjectlist.cpp:29
-namespace f4m_140295aa0 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8_Object k8;
-};
-
-extern void* DAT_142c6a548[];
-void TESRegionObjectList_Clear();
-void BSSimpleList_dtor(void*);
-
-void TESRegionObjectList_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c6a548;
-	TESRegionObjectList_Clear();
-	BSSimpleList_dtor(&apThis->k8);
-}
-}   // namespace f4m_140295aa0
-
 // @f4 0x140295ac0
 // TESRegionObjectList::Add   tesregionobjectlist.cpp:41
 namespace f4m_140295ad0 {
@@ -510,54 +474,6 @@ RegionObject* TESRegionObjectList_CheckForZeroRadius(const RegionObjectList* obj
     return 0;
 }
 }   // namespace f4m_1402960c0
-
-// @f4 0x1402962c0
-// TESRegionObjectList::`scalar deleting destructor'
-namespace f4m_1402962d0 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-// Stand-in for the member; its destructor is BSSimpleList_dtor.
-class Member_FUN_1402961d0
-{
-public:
-    ~Member_FUN_1402961d0() throw();
-
-    char data[0x18];
-};
-
-// src: RTTI
-class TESRegionObjectList
-{
-public:
-    static void operator delete(void* memory)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)&DAT_1438cc980)->Deallocate(memory, false);
-    }
-
-    virtual ~TESRegionObjectList() throw()
-    {
-        TESRegionObjectList_Clear();
-    }
-
-    void TESRegionObjectList_Clear() throw();
-    void* TESRegionObjectList_scalar_deleting_destructor(uint32_t flags);
-
-    Member_FUN_1402961d0 objects;   // 0x08
-};
-
-void* TESRegionObjectList::TESRegionObjectList_scalar_deleting_destructor(uint32_t flags)
-{
-    this->TESRegionObjectList::~TESRegionObjectList();
-    if (flags & 1)
-        operator delete(this);
-    return this;
-}
-}   // namespace f4m_1402962d0
 
 // @f4 0x140296420
 // TESRegionObject::IsFormBoundObject   tesregionobject.h:271

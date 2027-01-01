@@ -476,57 +476,6 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 template TESForm* ConcreteFormFactory<TESGlobal, 11>::Create();
 }   // namespace f4m_1404df5c0
 
-// @f4 0x1404df630
-// TESGlobal::GetFormEditorID   tesglobal.h:35
-namespace f4m_1404df640 {
-extern const char DAT_142c4bb83[];
-class TESGlobal_Stub {
-public:
-    virtual void v0();
-    char pad[0x18];
-    const char* name;
-    unsigned long long raw;
-};
-const char* TESGlobal_GetFormEditorID(TESGlobal_Stub* self) { return (unsigned long long)self->name >= 1 ? self->name : DAT_142c4bb83; }
-}   // namespace f4m_1404df640
-
-// @f4 0x1404df6a0
-// TESGlobal::SetFormEditorID   tesglobal.h:32
-namespace f4m_1404df6b0 {
-// Sets a global variable's editor ID: the string takes a copy of the text (its length measured).
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h and BSStringT.h.
-template <class CharT>
-class BSStringT
-{
-public:
-    void BSStringT_Set(const CharT* string, uint32_t length);   // copies the text; a length of 0 measures it
-
-    CharT* _data;
-    uint16_t _size;
-    uint16_t _capacity;
-};
-
-// src: RTTI (TESGlobal)
-class TESGlobal
-{
-public:
-    virtual ~TESGlobal();
-    bool TESGlobal_SetFormEditorID(const char* editorID);   // SetFormEditorID (src: CommonLibF4 TESForms.h, slot 0x3B)
-
-    unsigned char unknown008[0x18];
-    BSStringT<char> formEditorID;
-};
-
-bool TESGlobal::TESGlobal_SetFormEditorID(const char* editorID)
-{
-    formEditorID.BSStringT_Set(editorID, 0);
-    return true;
-}
-}   // namespace f4m_1404df6b0
-
 // @f4 0x1429d1250
 // `anonymous namespace'::`dynamic initializer for 'ValueIntSubTag''   tesglobal.cpp:77
 namespace f4m_1429d1260 {

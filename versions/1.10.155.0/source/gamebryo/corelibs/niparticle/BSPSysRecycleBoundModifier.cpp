@@ -1,4 +1,8 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -6,13 +10,31 @@
 #include "gamebryo/corelibs/niparticle/bspsysrecycleboundmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier() : NiPSysModifier(ModifierTagS, 6500), BoundOffset(NiPoint3::ZERO),
+    BoundExtents(NiPoint3::ZERO) {
+    spBound = 0;
+}
+
 void BSPSysRecycleBoundModifier::SetBoundObject(NiAVObject *apBound) {
     spBound = apBound;
 }
 
+void BSPSysRecycleBoundModifier::CopyMembers(BSPSysRecycleBoundModifier *apDest, NiCloningProcess &arCloning) {
+    NiPSysModifier::CopyMembers(apDest, arCloning);
+    apDest->BoundOffset = BoundOffset;
+    apDest->BoundExtents = BoundExtents;
+}
+
+NiObject *BSPSysRecycleBoundModifier::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new BSPSysRecycleBoundModifier;
+}
+
 namespace CreateNS_BSPSysRecycleBoundModifier {
 
-NiObject * Create() {
+NiObject *Create() {
     return BSPSysRecycleBoundModifier::CreateObject();
 }
 
@@ -32,15 +54,27 @@ void BSPSysRecycleBoundModifier::LoadBinary(NiStream &arStream) {
     arStream.ReadLinkID();
 }
 
+void BSPSysRecycleBoundModifier::LinkObject(NiStream &arStream) {
+    NiPSysModifier::LinkObject(arStream);
+    NiObject *pObjectFromLinkID = arStream.GetObjectFromLinkID();
+    spBound = static_cast<NiAVObject *>(pObjectFromLinkID);
+}
+
+bool BSPSysRecycleBoundModifier::RegisterStreamables(NiStream &arStream) {
+    bool bresult = NiPSysModifier::RegisterStreamables(arStream);
+    if (bresult) {
+        NiAVObject *obj = spBound;
+        if (obj)
+            obj->RegisterStreamables(arStream);
+    }
+    return bresult;
+}
+
 bool BSPSysRecycleBoundModifier::IsEqual(NiObject *apObject) {
     bool bequal = NiPSysModifier::IsEqual(apObject);
     if (bequal) {
-        bequal &= static_cast<BSPSysRecycleBoundModifier *>(apObject)->BoundOffset.x == BoundOffset.x
-            && static_cast<BSPSysRecycleBoundModifier *>(apObject)->BoundOffset.y == BoundOffset.y
-                && static_cast<BSPSysRecycleBoundModifier *>(apObject)->BoundOffset.z == BoundOffset.z;
-        bequal &= static_cast<BSPSysRecycleBoundModifier *>(apObject)->BoundExtents.x == BoundExtents.x
-            && static_cast<BSPSysRecycleBoundModifier *>(apObject)->BoundExtents.y == BoundExtents.y
-                && static_cast<BSPSysRecycleBoundModifier *>(apObject)->BoundExtents.z == BoundExtents.z;
+        bequal &= static_cast<BSPSysRecycleBoundModifier *>(apObject)->BoundOffset == BoundOffset;
+        bequal &= static_cast<BSPSysRecycleBoundModifier *>(apObject)->BoundExtents == BoundExtents;
     }
     return bequal;
 }

@@ -6,6 +6,7 @@ struct __declspec(dllexport) MovementTweenerAgentOutputData;
 struct __declspec(dllexport) IMovementSetCorrectionData;
 class __declspec(dllexport) MovementCorrection;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
@@ -15,6 +16,7 @@ class __declspec(dllexport) MovementCorrection;
 #include "bspathfinding/movementagentdatatracker.h"
 #include "bspathfinding/movementarbiter.h"
 #include "bspathfinding/movementcorrection.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementtweeneragentoutputdata.h"
 #include "bspathfinding/movementtweenerarbiter.h"
 #include "bssystem/bsfixedstring.h"

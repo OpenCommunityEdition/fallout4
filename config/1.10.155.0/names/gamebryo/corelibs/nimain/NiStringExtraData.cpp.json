@@ -22,15 +22,8 @@
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
-"?BSFixedString_op_assign@f4m_141ba9ed0@@YAXPEAX0@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"?NiExtraData_CopyMembers@f4m_141ba9ed0@@YAXXZ": "?CopyMembers@NiExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiExtraData_RegisterStreamables@NiExtraData@f4m_141ba9f60@@QEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiExtraData@@UEAA_NAEAVNiStream@@@Z",
 "?NiExtraData_ms_RTTI@f4m_142aeeee0@@3UTypeInfo@1@A": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142aeeee0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiStringExtraData_CopyMembers@f4m_141ba9ed0@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?CopyMembers@NiStringExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiStringExtraData_IsEqual@NiStringExtraData@f4m_141ba9ff0@@QEAA_NPEAVNiObject@@@Z": "?IsEqual@NiStringExtraData@@UEAA_NPEAVNiObject@@@Z",
-"?NiStringExtraData_RegisterStreamables@NiStringExtraData@f4m_141ba9f60@@QEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiStringExtraData@@UEAA_NAEAVNiStream@@@Z",
-"?NiStringExtraData_ctor@f4m_141baa150@@YAPEAUNiStringExtraData@1@PEAU21@@Z": "??0NiStringExtraData@@IEAA@XZ",
 "?NiStringExtraData_ms_RTTI@f4m_142aeeee0@@3UTypeRegistration@1@A": "?ms_RTTI@NiStringExtraData@@2VNiRTTI@@B",
 "?init_ms_RTTI@f4m_142aeeee0@@YAXXZ": "`dynamic initializer for 'NiStringExtraData::ms_RTTI''",
 "BSFixedString_ctor": "??0BSFixedString@@QEAA@XZ",

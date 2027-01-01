@@ -173,30 +173,6 @@ void* BSImagespaceShaderWaterBlendHeightmaps_scalar_deleting_destructor(void* ap
 }
 }   // namespace f4m_142801630
 
-// @f4 0x142801680
-// BSImagespaceShaderWaterDisplacementClearSimulation::`scalar deleting destructor'
-namespace f4m_142801690 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSImagespaceShader_dtor(void*, int);
-
-void* BSImagespaceShaderWaterDisplacementClearSimulation_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSImagespaceShader_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142801690
-
 // @f4 0x1428016e0
 // BSImagespaceShaderWaterDisplacementNormals::`scalar deleting destructor'
 namespace f4m_1428016f0 {
@@ -224,30 +200,6 @@ ImagespaceShader* BSImagespaceShaderWaterDisplacementNormals_scalar_deleting_des
     return object;
 }
 }   // namespace f4m_1428016f0
-
-// @f4 0x142801740
-// BSImagespaceShaderWaterDisplacementRainRipple::`scalar deleting destructor'
-namespace f4m_142801750 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSImagespaceShader_dtor(void*, int);
-
-void* BSImagespaceShaderWaterDisplacementRainRipple_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSImagespaceShader_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142801750
 
 // @f4 0x1428017a0
 // BSImagespaceShaderWaterDisplacementTexOffset::`scalar deleting destructor'

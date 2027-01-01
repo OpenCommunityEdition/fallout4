@@ -2900,51 +2900,6 @@ BSContainer::ForEachResult Lambda_140bb0e50::operator()(TESForm* apForm, uint32_
 }
 }   // namespace f4m_140bb0e50
 
-// @f4 0x140bb1220
-// <lambda_719a34a92ac3205e44111441e9b4a9b1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bb1230 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_719a34a9_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bb1230
-
-// @f4 0x140bb14d0
-// <lambda_b34ab00bf98f47121865231951300f66>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bb14e0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_b34ab00b_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140bb14e0
-
-// @f4 0x140bb14f0
-// <lambda_b34ab00bf98f47121865231951300f66>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bb1500 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1438ccfd8;
-void BSResource_EntryDB_Force_3(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_b34ab00b(EventSink* sink)
-{
-    BSResource_EntryDB_Force_3(DAT_1438ccfd8, sink);
-    return true;
-}
-}   // namespace f4m_140bb1500
-
 // @f4 0x140bb15e0
 // <lambda_95a4d1688d52be4c6f94e82681050918>::operator()   buildabot.h:154
 namespace f4m_140bb15f0 {
@@ -5434,31 +5389,6 @@ void BGSTypedFormValuePair_ForEachPair_4(Lambda_140bb3b10* arFunc, Array_140bb3b
 }
 }   // namespace f4m_140bb3b10
 
-// @f4 0x140bb4820
-// TMenuFactory<RobotModMenu,&g_pRobotModMenuNameA>::TMenuFactory<RobotModMenu,&g_pRobotModMenuNameA>   tmenufactory.h:39
-namespace f4m_140bb4830 {
-struct UI;
-struct UIPool;
-struct Menu;
-struct Registration;
-struct Argument;
-
-extern UI* DAT_1458d0898;
-extern UIPool DAT_145a66dd0;
-UI* UI_ctor(UIPool* pool);
-Menu* TMenuFactory_CreateMenu(Argument* argument);
-void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
-
-// Registers the RobotModMenu creator with the UI, creating the UI on first use.  src: STRING "RobotModMenu"
-Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
-{
-    if (!DAT_1458d0898)
-        DAT_1458d0898 = UI_ctor(&DAT_145a66dd0);
-    UI_RegisterMenu(DAT_1458d0898, "RobotModMenu", TMenuFactory_CreateMenu, argument);
-    return registration;
-}
-}   // namespace f4m_140bb4830
-
 // @f4 0x140bb4950
 // `anonymous namespace'::FavoriteMissingComponentsConfirmCallback::FavoriteMissingComponentsConfirmCallback   robotmodmenu.cpp:1136
 namespace f4m_140bb4960 {
@@ -5512,44 +5442,6 @@ _140bb4e30_ExtraObj::~_140bb4e30_ExtraObj() {
     vtbl = DAT_142c632e0;
 }
 }   // namespace f4m_140bb4e30
-
-// @f4 0x140bb50b0
-// `anonymous namespace'::BaseBotConfirmCallback::`scalar deleting destructor'
-namespace f4m_140bb50c0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
-class ExamineConfirmMenu {
-public:
-    class ICallback {
-    public:
-        virtual ~ICallback() {}
-    };
-};
-
-// src: RTTI (.?AVBaseBotConfirmCallback@?A0x3f9d3bca@@; in an anonymous namespace in the original)
-class BaseBotConfirmCallback : public ExamineConfirmMenu::ICallback {
-public:
-    virtual ~BaseBotConfirmCallback() {}
-};
-
-// src: RTTI (slot 0 of BaseBotConfirmCallback's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BaseBotConfirmCallback* object, unsigned int flags)
-{
-    object->BaseBotConfirmCallback::~BaseBotConfirmCallback();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bb50c0
 
 // @f4 0x140bb5100
 // `anonymous namespace'::FavoriteMissingComponentsConfirmCallback::`scalar deleting destructor'
@@ -5784,31 +5676,6 @@ void init_RobotRenamed_AV()
 }
 }   // namespace f4m_142a8a3f0
 
-// @f4 0x142a8a420
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a8a430 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8a430
-
-// @f4 0x142a8a460
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142a8a470 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8a470
-
 // @f4 0x142a8a4c0
 // `dynamic initializer for 'g_RobotModMenuFactory''   robotmodmenu.cpp:57
 namespace f4m_142a8a4d0 {
@@ -5834,40 +5701,6 @@ void init_g_RobotModMenuFactory()
     UI_RegisterMenu(ui, "RobotModMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a8a4d0
-
-// @f4 0x142a8a500
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a8a510 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a687c4;
-extern float DAT_145a687c8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145a687c4 = fBS2HkScaleSC_f;
-    DAT_145a687c8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a8a510
-
-// @f4 0x142a8a530
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a8a540 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a687b4;
-extern float DAT_145a687b8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145a687b4 = fHk2BSScaleSC;
-    DAT_145a687b8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a8a540
 
 // @f4 0x142bcfdd0
 // `anonymous namespace'::`dynamic atexit destructor for 'KeywordAndIndexIntoDefaultObj''
